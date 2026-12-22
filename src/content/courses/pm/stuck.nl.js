@@ -143,8 +143,8 @@ export default {
         {
           "q": "Je vraagt het team om het doel in één zin op te schrijven en iedereen schrijft hetzelfde. Daarna vraag je naar de volgende drie stappen en niemand kan ze noemen. Wat is je diagnose?",
           "options": [
-            "Onduidelijke weg: het doel is helder, het pad niet",
             "Onduidelijk doel: er zijn geen stappen bedacht",
+            "Onduidelijke weg: het doel is helder, het pad niet",
             "Mensenprobleem: iemand houdt de stappen tegen",
             "Capaciteitsprobleem: het team heeft geen uren voor stappen"
           ],
@@ -356,9 +356,9 @@ export default {
         {
           "q": "De cijfers in het systeem zien er goed uit, maar de ploeg bij de lijn zegt dat niemand de nieuwe werkwijze kent. Wat is de verstandigste conclusie?",
           "options": [
-            "Hier zit waarschijnlijk het probleem, dus je zoekt verder",
-            "Het systeem heeft gelijk en de ploeg overdrijft een beetje",
             "De ploeg heeft gelijk en de cijfers zijn waardeloos",
+            "Het systeem heeft gelijk en de ploeg overdrijft een beetje",
+            "Hier zit waarschijnlijk het probleem, dus je zoekt verder",
             "Je wacht tot de cijfers het probleem ook laten zien"
           ],
           "answer": "Hier zit waarschijnlijk het probleem, dus je zoekt verder",
@@ -378,8 +378,8 @@ export default {
         {
           "q": "Een team haalt week na week een PPC van 90%, maar de mijlpalen schuiven. Wat is een waarschijnlijke verklaring?",
           "options": [
-            "Het team zegt vooral makkelijke dingen toe",
             "De mijlpalen zijn door de sponsor te ambitieus gezet",
+            "Het team zegt vooral makkelijke dingen toe",
             "De PPC wordt verkeerd uitgerekend",
             "Het team rapporteert bewust te hoog"
           ],
@@ -495,9 +495,9 @@ export default {
           "q": "Een planner vergeet steeds de materiaalcheck. Wat is in de lijn van Deming de beste eerste vraag?",
           "options": [
             "“Wie moet hier persoonlijk op aangesproken worden?”",
-            "“Wat in het systeem maakt dat dit steeds gebeurt?”",
+            "“Hoe vaak ging het deze maand mis, en wanneer?”",
             "“Moet deze planner extra training krijgen?”",
-            "“Hoe vaak ging het deze maand mis, en wanneer?”"
+            "“Wat in het systeem maakt dat dit steeds gebeurt?”"
           ],
           "answer": "“Wat in het systeem maakt dat dit steeds gebeurt?”",
           "why": "Deming schatte dat de meeste problemen uit het systeem komen, niet uit de persoon. Training of aanspreken kan later nog."
@@ -598,8 +598,8 @@ export default {
         {
           "q": "De nachtploeg haalt de wekelijkse inspectie steeds niet. De sponsor wil de oorzaak weten. Welke zin beschrijft het verschil tussen symptoom en oorzaak het best?",
           "options": [
-            "Het symptoom is wat je ziet gebeuren; de oorzaak is wat het laat gebeuren",
             "Het symptoom is het kleine probleem; de oorzaak is het grote probleem",
+            "Het symptoom is wat je ziet gebeuren; de oorzaak is wat het laat gebeuren",
             "Het symptoom ligt bij de persoon; de oorzaak ligt bij het materiaal",
             "Het symptoom is wat de klant merkt; de oorzaak is wat de manager merkt"
           ],
@@ -734,9 +734,9 @@ export default {
           "q": "Een sponsor vraagt je een vastgelopen project van een collega door te lichten. Wat maakt zo’n review het meest geloofwaardig?",
           "options": [
             "Dat je de projectleider al lang goed kent",
-            "Dat je onafhankelijk bent en meerdere bronnen gebruikt",
+            "Dat de review binnen één dag klaar is",
             "Dat je je beperkt tot het lezen van de documenten",
-            "Dat de review binnen één dag klaar is"
+            "Dat je onafhankelijk bent en meerdere bronnen gebruikt"
           ],
           "answer": "Dat je onafhankelijk bent en meerdere bronnen gebruikt",
           "why": "Zonder belang bij de uitkomst en met meer dan één bron is je oordeel moeilijk weg te zetten."
@@ -847,8 +847,8 @@ export default {
         {
           "q": "Je geeft in het reviewrapport een slagingskans en niet alleen een kleur voor de huidige status. Waarom?",
           "options": [
-            "Het kijkt naar het doel, niet naar vandaag",
             "Het is gebruikelijk in een reviewrapport",
+            "Het kijkt naar het doel, niet naar vandaag",
             "De projectleider accepteert het makkelijker",
             "Dan zijn aanbevelingen minder nodig"
           ],
@@ -969,8 +969,8 @@ export default {
         {
           "q": "Een plantdirecteur stelt je in een overleg een vraag die je niet kunt beantwoorden. Welke reactie kost het meeste vertrouwen?",
           "options": [
-            "“Dat weet ik nog niet; ik kom er donderdag bij je op terug.”",
             "Een zelfverzekerde gok die later fout blijkt",
+            "“Dat weet ik nog niet; ik kom er donderdag bij je op terug.”",
             "“Goede vraag, ik check het even bij de engineer.”",
             "“Mijn eerste beeld is X, maar ik wil het bevestigen.”"
           ],
@@ -1116,9 +1116,9 @@ export default {
         {
           "q": "Een directeur dringt in een overleg aan op een besluit nu, maar jij hebt de cijfers pas morgen. Welke reactie past het best?",
           "options": [
-            "Een goed antwoord beloven en het tijdstip noemen",
-            "Je beste gok geven, want dat is beter dan niets",
             "Zeggen dat besluiten nemen niet jouw taak is",
+            "Je beste gok geven, want dat is beter dan niets",
+            "Een goed antwoord beloven en het tijdstip noemen",
             "Het besluit naar een volgend overleg doorschuiven"
           ],
           "answer": "Een goed antwoord beloven en het tijdstip noemen",
@@ -1127,10 +1127,10 @@ export default {
         {
           "q": "Je noemt in een overleg een getal dat je niet kunt onderbouwen, omdat je niet wilt toegeven dat je het niet weet. Wat is het meest waarschijnlijke gevolg?",
           "options": [
-            "Elk volgend getal dat je noemt wordt betwijfeld",
+            "Het valt niet op, want de data is niet bij de hand",
             "De klant waardeert dat je zekerheid uitstraalt",
             "Het getal wordt pas bij de eindrapportage nagelopen",
-            "Het valt niet op, want de data is niet bij de hand"
+            "Elk volgend getal dat je noemt wordt betwijfeld"
           ],
           "answer": "Elk volgend getal dat je noemt wordt betwijfeld",
           "why": "Controllers en engineers testen getallen. Eén verzonnen getal dat wordt ontdekt, laat ze al je andere getallen nalopen."
@@ -1632,8 +1632,8 @@ export default {
         {
           "q": "Een team wil een kleine wijziging na de proef terugdraaien, maar dat blijkt lastig. Waarom is dat vaak zo?",
           "options": [
-            "Mensen raken eraan gewend, en teruggaan kost vertrouwen",
             "Kleine wijzigingen zijn duurder dan grote",
+            "Mensen raken eraan gewend, en teruggaan kost vertrouwen",
             "De sponsor moet een wijziging eerst goedkeuren",
             "Een experiment kan niet worden stopgezet zodra het loopt"
           ],
@@ -1727,8 +1727,8 @@ export default {
         {
           "q": "Een team analyseert al twee maanden waarom de afzeggingen van klussen schommelen, en vindt steeds nieuwe oorzaken die samenhangen. Wat past het best?",
           "options": [
-            "Nog meer data verzamelen tot het patroon zichtbaar wordt",
             "Een paar kleine, veilige proeven doen en kijken wat werkt",
+            "Nog meer data verzamelen tot het patroon zichtbaar wordt",
             "Een externe expert de echte oorzaak laten bepalen",
             "De beste werkwijze van een andere regio kopiëren"
           ],
@@ -1864,9 +1864,9 @@ export default {
         {
           "q": "Een project heeft een technisch deel met een duidelijk antwoord en een adoptiedeel waar mensen onvoorspelbaar reageren. Wat doe je?",
           "options": [
-            "Het opknippen: techniek analyseren, adoptie uitproberen",
-            "Het hele project behandelen als een complex probleem",
             "Eerst de adoptie analyseren tot die helemaal duidelijk is",
+            "Het hele project behandelen als een complex probleem",
+            "Het opknippen: techniek analyseren, adoptie uitproberen",
             "Het hele project overdragen aan de technische expert"
           ],
           "answer": "Het opknippen: techniek analyseren, adoptie uitproberen",
@@ -2115,8 +2115,8 @@ export default {
         {
           "q": "Het gesprek levert niks op. Wat doe je voordat je escaleert naar de sponsor?",
           "options": [
-            "Het hem eerst zelf zeggen",
             "Zijn mensen direct benaderen",
+            "Het hem eerst zelf zeggen",
             "Eerst een paar weken aankijken of het beter wordt",
             "Het in het teamoverleg aankaarten"
           ],
@@ -2126,8 +2126,8 @@ export default {
         {
           "q": "Een planner zegt steeds “goed idee, maar nu even niet” en de nieuwe regel blijft liggen. Wat is dit meestal?",
           "options": [
-            "Blokkeren met uitstel en stilte, zonder hard nee",
             "Een open weigering die je recht moet bestrijden",
+            "Blokkeren met uitstel en stilte, zonder hard nee",
             "Een bewijs dat het idee zelf slecht is gekozen",
             "Een teken dat de planner de regel al kent"
           ],
@@ -2368,9 +2368,9 @@ export default {
         {
           "q": "Een klant wil maandag een volledige livegang. Welke aanpak past het best?",
           "options": [
-            "Twee of drie opties met het risico en je advies",
-            "Volledig ja zeggen en later bijsturen",
             "Volledig nee zeggen, want de planning staat vast",
+            "Volledig ja zeggen en later bijsturen",
+            "Twee of drie opties met het risico en je advies",
             "Eén optie voorleggen waarvan je zeker weet dat de klant instemt"
           ],
           "answer": "Twee of drie opties met het risico en je advies",
@@ -2609,9 +2609,9 @@ export default {
         {
           "q": "Een collega vindt dat politiek gedrag per definitie vies is. Waar ligt volgens deze les de grens?",
           "options": [
-            "Geen geruchten of coalities achter iemands rug",
-            "Geen gesprekken vooraf met stuurgroepleden",
             "Niets terugbrengen naar de stuurgroep",
+            "Geen gesprekken vooraf met stuurgroepleden",
+            "Geen geruchten of coalities achter iemands rug",
             "Afspraken vooral op papier vastleggen"
           ],
           "answer": "Geen geruchten of coalities achter iemands rug",
@@ -2620,8 +2620,8 @@ export default {
         {
           "q": "Een manager knikt in de stuurgroep en doet daarna niets. Wat is de nuttigste eerste gedachte?",
           "options": [
-            "Misschien durft de ander in het openbaar geen nee te zeggen",
             "Dit is kwade wil en moet meteen worden aangepakt door de sponsor",
+            "Misschien durft de ander in het openbaar geen nee te zeggen",
             "Het besluit was blijkbaar niet belangrijk genoeg voor deze afdeling",
             "Het besluit lost zichzelf wel op als je rustig afwacht"
           ],
@@ -2867,8 +2867,8 @@ export default {
         {
           "q": "Twee afdelingen botsen steeds opnieuw over hetzelfde project. Wat is vaak de structurele oplossing?",
           "options": [
-            "Een KPI aanpassen of een gedeeld doel invoeren",
             "Een van de twee hoofden laten vervangen",
+            "Een KPI aanpassen of een gedeeld doel invoeren",
             "Het project kleiner en eenvoudiger van opzet maken",
             "Een extra overleg per week met beide hoofden"
           ],
@@ -2984,8 +2984,8 @@ export default {
         {
           "q": "Welke activiteit van de sponsor draagt volgens enquêtes van het adviesbureau Prosci het meest bij aan het slagen van een verandering?",
           "options": [
-            "Het budget op tijd goedkeuren",
             "Actief en zichtbaar meedoen",
+            "Het budget op tijd goedkeuren",
             "De juiste projectleider kiezen",
             "De eindpresentatie zelf geven"
           ],
@@ -3132,10 +3132,10 @@ export default {
         {
           "q": "Je project zit vast en de sponsor heeft het druk. Wat doe je?",
           "options": [
-            "Vroeg een concreet besluit vragen, met naam en datum",
+            "Het team vragen om de sponsor te omzeilen",
             "Wachten tot je zeker weet dat je het zelf niet kunt oplossen",
             "Het project in de weekrapportage noemen en afwachten",
-            "Het team vragen om de sponsor te omzeilen"
+            "Vroeg een concreet besluit vragen, met naam en datum"
           ],
           "answer": "Vroeg een concreet besluit vragen, met naam en datum",
           "why": "Een sponsor die vroeg een duidelijke vraag krijgt, kan met een besluit het project los krijgen. Wachten laat het probleem groeien."
@@ -3143,10 +3143,10 @@ export default {
         {
           "q": "Wat is een typische fout in de omgang met je sponsor?",
           "options": [
-            "De sponsor pas informeren als het project niet meer te redden is",
+            "Leggen wat de sponsor toezegt vast en erop terugkomen",
             "Een dag vooraf een alinea sturen met het besluit dat je wilt vragen",
             "Vragen om een besluit met naam en datum erbij",
-            "Leggen wat de sponsor toezegt vast en erop terugkomen"
+            "De sponsor pas informeren als het project niet meer te redden is"
           ],
           "answer": "De sponsor pas informeren als het project niet meer te redden is",
           "why": "Wie slecht nieuws achterhoudt, haalt de sponsor uit het spel op het moment dat een besluit nog helpt."
@@ -3382,9 +3382,9 @@ export default {
         {
           "q": "Een vastgelopen team krijgt een nieuw plan. Waarom brengt dat alleen de energie meestal niet terug?",
           "options": [
-            "Het geeft nog geen vooruitgang die mensen zien",
-            "Het plan is meestal te gedetailleerd voor het team",
             "Mensen lezen een nieuw plan meestal niet door",
+            "Het plan is meestal te gedetailleerd voor het team",
+            "Het geeft nog geen vooruitgang die mensen zien",
             "Het kost het team extra werk om het te leren"
           ],
           "answer": "Het geeft nog geen vooruitgang die mensen zien",
@@ -3633,8 +3633,8 @@ export default {
         {
           "q": "Het statusrapport van je project staat al weken op groen, maar het doel schuift steeds verder weg. Wat is dit?",
           "options": [
-            "Een watermeloen: groen van buiten, rood van binnen",
             "Een teken dat het project goed op koers ligt",
+            "Een watermeloen: groen van buiten, rood van binnen",
             "Een vertraging in de statusrapportage van het project",
             "Een tijdelijke dip in het project die vanzelf herstelt"
           ],
@@ -3644,9 +3644,9 @@ export default {
         {
           "q": "Je twijfelt of je het herstartgesprek voert, omdat het beschamend voelt. Wat is het sterkste argument om het toch te doen?",
           "options": [
-            "Uitstel maakt het gesprek duurder en de opties kleiner",
-            "De sponsor wil dat je het gesprek zo snel mogelijk voert",
             "Het team verwacht dat er een nieuwe projectleider komt",
+            "De sponsor wil dat je het gesprek zo snel mogelijk voert",
+            "Uitstel maakt het gesprek duurder en de opties kleiner",
             "Je bureau schrijft zo’n gesprek voor bij een rood project"
           ],
           "answer": "Uitstel maakt het gesprek duurder en de opties kleiner",
@@ -3867,10 +3867,10 @@ export default {
         {
           "q": "Een sponsor zet bij elke wens “must have”. Wat zegt dat volgens MoSCoW over de planning?",
           "options": [
-            "Dat er niet gekozen is",
+            "Dat er meer budget nodig is",
             "Dat het team ambitieus is",
             "Dat het project goed is voorbereid",
-            "Dat er meer budget nodig is"
+            "Dat er niet gekozen is"
           ],
           "answer": "Dat er niet gekozen is",
           "why": "MoSCoW werkt alleen als een groot deel geen must is; dat is de ruimte voor tegenvallers."

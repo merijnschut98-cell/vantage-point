@@ -180,7 +180,7 @@ export default {
       pre: [
         {
           q: 'Een nieuwe wijk van 180 woningen vraagt bij de avondpiek zo’n 3 kVA per woning, al gerekend met het feit dat niet alle woningen tegelijk pieken. Welke standaardtransformator past het best?',
-          options: ['250 kVA', '400 kVA', '1.000 kVA', '630 kVA'],
+          options: ['250 kVA', '630 kVA', '1.000 kVA', '400 kVA'],
           answer: '630 kVA',
           why: '180 × 3 = 540 kVA. Een 400 kVA-transformator zou op 135% draaien; 630 kVA draait op zo’n 86% en houdt wat ruimte over. 1.000 kVA is meer dan nodig.',
         },
@@ -351,7 +351,7 @@ export default {
       pre: [
         {
           q: 'Een transformator van 630 kVA draait het grootste deel van het jaar op zo’n 25% van zijn vermogen. Welke verliezen bepalen dan vooral het energieverlies per jaar?',
-          options: ['De verliezen in de aftakschakelaar', 'De belastingverliezen in de wikkeling', 'De verliezen in de koelventilatoren', 'De nullastverliezen in de kern'],
+          options: ['De verliezen in de aftakschakelaar', 'De nullastverliezen in de kern', 'De verliezen in de koelventilatoren', 'De belastingverliezen in de wikkeling'],
           answer: 'De nullastverliezen in de kern',
           why: 'Bij 25% last zijn de belastingverliezen 0,25² = 6% van hun waarde bij vollast: zo’n 0,3 kW bij een Tier 2-transformator, tegen het hele jaar 0,54 kW nullastverlies.',
         },
@@ -441,7 +441,7 @@ export default {
       recall: [
         {
           q: 'Een Tier 2-transformator van 400 kVA heeft 0,387 kW nullastverlies. Welke uitspraak over zijn kernverlies in een jaar klopt?',
-          options: ['Het is enkele duizenden kWh, omdat de kern 8.760 uur per jaar verliest', 'Het is een paar honderd kWh, omdat de kern vooral bij de avondpiek verliest', 'Het is nul in een station zonder belasting', 'Het halveert in de zomer, als de belasting lager is'],
+          options: ['Het is nul in een station zonder belasting', 'Het is een paar honderd kWh, omdat de kern vooral bij de avondpiek verliest', 'Het is enkele duizenden kWh, omdat de kern 8.760 uur per jaar verliest', 'Het halveert in de zomer, als de belasting lager is'],
           answer: 'Het is enkele duizenden kWh, omdat de kern 8.760 uur per jaar verliest',
           hint: 'De kern verliest energie zolang de transformator onder spanning staat.',
           why: 'Nullastverlies loopt 8.760 uur per jaar, wat de belasting ook is: 0,387 kW geeft zo’n 3.390 kWh per jaar.',
@@ -460,7 +460,7 @@ export default {
         },
         {
           q: 'Welke grens geldt sinds juli 2021 voor de verliezen van een nieuwe distributietransformator van 630 kVA die in de EU verkocht wordt?',
-          options: ['Tier 2 van de Ecodesignverordening', 'Tier 1 van de Ecodesignverordening', 'Geen grens, maar wel een verplicht energielabel', 'De eigen A- en B-waarden van de netbeheerder'],
+          options: ['De eigen A- en B-waarden van de netbeheerder', 'Tier 1 van de Ecodesignverordening', 'Geen grens, maar wel een verplicht energielabel', 'Tier 2 van de Ecodesignverordening'],
           answer: 'Tier 2 van de Ecodesignverordening',
           why: 'Tier 2 van Verordening 548/2014 (gewijzigd door 2019/1783) geldt vanaf 1 juli 2021: voor 630 kVA hoogstens 540 W nullast- en 4.600 W belastingverlies.',
         },
@@ -605,7 +605,7 @@ export default {
       recall: [
         {
           q: 'Welke twee dingen bepalen hoeveel de spanning verandert over een stuk LS-kabel?',
-          options: ['De stroom en de weerstand van dat stuk', 'Het vermogen van de transformator en het aantal aftakkingen', 'De leeftijd van de kabel en het type isolatie', 'Het aantal woningen en het type omvormer'],
+          options: ['Het aantal woningen en het type omvormer', 'Het vermogen van de transformator en het aantal aftakkingen', 'De leeftijd van de kabel en het type isolatie', 'De stroom en de weerstand van dat stuk'],
           answer: 'De stroom en de weerstand van dat stuk',
           hint: 'Denk aan stroom maal weerstand.',
           why: 'De spanningsverandering langs een geleider is stroom maal weerstand: meer stroom, of een langere en dunnere kabel, geeft een grotere daling of stijging.',
@@ -690,7 +690,7 @@ export default {
       pre: [
         {
           q: 'Wat bepaalt vooral hoe snel een transformator veroudert?',
-          options: ['Het aantal schakelhandelingen dat hij maakte', 'Zijn leeftijd in kalenderjaren', 'De temperatuur van de papierisolatie', 'Het aantal jaren sinds het laatste onderhoud'],
+          options: ['De temperatuur van de papierisolatie', 'Zijn leeftijd in kalenderjaren', 'Het aantal schakelhandelingen dat hij maakte', 'Het aantal jaren sinds het laatste onderhoud'],
           answer: 'De temperatuur van de papierisolatie',
           why: 'Warmte breekt het cellulosepapier rond de wikkelingen af; heter betekent sneller verouderen.',
         },
@@ -941,7 +941,7 @@ export default {
       recall: [
         {
           q: 'Een transformator draait een paar uur per dag op een hotspot ruim boven 98 °C en de rest van de dag ruim eronder. Hoe beoordeel je die dag?',
-          options: ['Tel verouderingssnelheid maal uren per periode op en vergelijk met 24 normale uren', 'Neem de hoogste hotspot van de dag en gebruik de verouderingssnelheid daarvan voor de hele dag', 'Neem het gemiddelde van de twee temperaturen en negeer hoe lang de hete periode duurde', 'Lees de topolietemperatuur om twaalf uur af en gebruik die voor de dag'],
+          options: ['Lees de topolietemperatuur om twaalf uur af en gebruik die voor de dag', 'Neem de hoogste hotspot van de dag en gebruik de verouderingssnelheid daarvan voor de hele dag', 'Neem het gemiddelde van de twee temperaturen en negeer hoe lang de hete periode duurde', 'Tel verouderingssnelheid maal uren per periode op en vergelijk met 24 normale uren'],
           answer: 'Tel verouderingssnelheid maal uren per periode op en vergelijk met 24 normale uren',
           hint: 'Elke periode telt voor zijn eigen uren.',
           why: 'De gids telt snelheid × uren per periode op. Een korte hete periode kan betaald worden door een lange koele, dus het dagtotaal kan onder of boven 24 normale uren uitkomen.',
@@ -961,7 +961,7 @@ export default {
         },
         {
           q: 'Wat kan er gebeuren boven een hotspot van zo’n 140 °C, ook kortstondig?',
-          options: ['Er ontstaan gasbellen die een doorslag kunnen geven', 'De aftakschakelaar blokkeert vast in zijn huidige stand', 'De nullastverliezen stijgen blijvend', 'De olie wordt stroperig en stroomt niet meer naar de ribben'],
+          options: ['De olie wordt stroperig en stroomt niet meer naar de ribben', 'De aftakschakelaar blokkeert vast in zijn huidige stand', 'De nullastverliezen stijgen blijvend', 'Er ontstaan gasbellen die een doorslag kunnen geven'],
           answer: 'Er ontstaan gasbellen die een doorslag kunnen geven',
           why: 'Bij die temperaturen kan vocht in het papier gasbellen vormen, die de isolatie meteen verzwakken.',
         },
@@ -1195,7 +1195,7 @@ export default {
       pre: [
         {
           q: 'Een netbeheerder heeft 12.000 distributietransformatoren en registreert zo’n 60 storingen per jaar. Wat is de faalkans per transformator per jaar?',
-          options: ['0,05%', '5%', '0,5%', '20%'],
+          options: ['0,05%', '0,5%', '5%', '20%'],
           answer: '0,5%',
           why: '60 / 12.000 = 0,005, dus 0,5% per jaar.',
         },
@@ -1282,20 +1282,20 @@ export default {
       recall: [
         {
           q: 'Hoe achterhaal je of een health index meer toevoegt dan alleen de ouderdom?',
-          options: ['Leeftijd weglaten en kijken of de ranglijst de storingen van vorig jaar nog voorspelt', 'Meer invoer toevoegen tot de scores gelijkmatig over de schaal verdeeld zijn', 'De fabrikant vragen de score van de transformatoren in het park te bevestigen', 'Nagaan of de gewichten van de invoer in het rekenblad samen 100% zijn'],
+          options: ['Meer invoer toevoegen tot de scores gelijkmatig over de schaal verdeeld zijn', 'Leeftijd weglaten en kijken of de ranglijst de storingen van vorig jaar nog voorspelt', 'De fabrikant vragen de score van de transformatoren in het park te bevestigen', 'Nagaan of de gewichten van de invoer in het rekenblad samen 100% zijn'],
           answer: 'Leeftijd weglaten en kijken of de ranglijst de storingen van vorig jaar nog voorspelt',
           why: 'Een index die units alleen op leeftijd ordent, voegt niets toe. Voorspelt de ranglijst zonder leeftijd nog echte storingen, dan dragen de andere invoer informatie.',
         },
         {
           q: 'Een health index zegt dat twee units even waarschijnlijk binnenkort falen. De ene voedt een ziekenhuis, de andere een paar garages. Wat voeg je toe om te bepalen welke eerst gaat?',
-          options: ['Het gevolg van een storing: wie zonder stroom komt en wat dat kost', 'Een zwaarder gewicht voor leeftijd, zodat de oudste eerst gaat', 'Het type en de fabrikant van beide units in het bestand', 'Niets: gelijke scores betekenen gelijke prioriteit'],
+          options: ['Niets: gelijke scores betekenen gelijke prioriteit', 'Een zwaarder gewicht voor leeftijd, zodat de oudste eerst gaat', 'Het type en de fabrikant van beide units in het bestand', 'Het gevolg van een storing: wie zonder stroom komt en wat dat kost'],
           answer: 'Het gevolg van een storing: wie zonder stroom komt en wat dat kost',
           hint: 'De index zegt hoe waarschijnlijk een storing is, niet wat die kost.',
           why: 'De index rangschikt hoe waarschijnlijk units falen. Het gevolg, hoeveel klanten of welk ziekenhuis, is een aparte invoer; samen geven ze risico, en dat bepaalt de volgorde.',
         },
         {
           q: 'Een health-indexscore van 0 tot 100 zegt op zich weinig over hoe vaak een station faalt. Wat maakt er een faalkans van?',
-          options: ['Kalibreren tegen echte storingen', 'Meer invoer met kleinere gewichten', 'De score afronden op hele getallen', 'Goedkeuring van de index door de ACM'],
+          options: ['De score afronden op hele getallen', 'Meer invoer met kleinere gewichten', 'Kalibreren tegen echte storingen', 'Goedkeuring van de index door de ACM'],
           answer: 'Kalibreren tegen echte storingen',
           why: 'Alleen een vergelijking met echte storingen laat zien hoe vaak transformatoren met een bepaalde score echt falen.',
         },
@@ -1451,7 +1451,7 @@ export default {
       recall: [
         {
           q: 'Een lang kabeltracé komt op haspels van een paar honderd meter. Wat betekent dat voor het werk?',
-          options: ['Een mof tussen elk paar lengtes, een eindsluiting aan elk eind', 'Een mof per haspel, en geen nodig aan de uiteinden', 'Helemaal geen moffen, want de kabel wordt in één stuk gelegd', 'Een overgangsmof waar een nieuwe haspel begint, en verder niets'],
+          options: ['Een overgangsmof waar een nieuwe haspel begint, en verder niets', 'Een mof per haspel, en geen nodig aan de uiteinden', 'Helemaal geen moffen, want de kabel wordt in één stuk gelegd', 'Een mof tussen elk paar lengtes, een eindsluiting aan elk eind'],
           answer: 'Een mof tussen elk paar lengtes, een eindsluiting aan elk eind',
           hint: 'Tel de plekken waar de ene lengte ophoudt en de volgende begint.',
           why: 'Moffen zitten alleen tussen lengtes, dus een tracé van N lengtes heeft N − 1 moffen, plus een eindsluiting aan elk eind. Bij de moffen beginnen de meeste storingen.',
@@ -1622,7 +1622,7 @@ export default {
       recall: [
         {
           q: 'Een reflectiemeter stuurt een puls de foute kabel in en meet de echotijd. Waarom is de afstand tot de fout niet gewoon snelheid maal echotijd?',
-          options: ['De puls gaat heen en terug, dus de afstand is de helft daarvan', 'De puls vertraagt in de moffen, dus de tijd overschat de afstand', 'De echo komt van het verre eind van de kabel, niet van de fout', 'De puls gaat sneller in de tweede helft van de kabel'],
+          options: ['De puls vertraagt in de moffen, dus de tijd overschat de afstand', 'De puls gaat heen en terug, dus de afstand is de helft daarvan', 'De echo komt van het verre eind van de kabel, niet van de fout', 'De puls gaat sneller in de tweede helft van de kabel'],
           answer: 'De puls gaat heen en terug, dus de afstand is de helft daarvan',
           hint: 'Denk aan de weg die de puls heeft afgelegd als de echo aankomt.',
           why: 'De echotijd is heen en terug, dus je deelt door twee: een echo na 10 microseconden bij zo’n 160 m per microseconde zet de fout op ongeveer 800 m.',
@@ -1670,7 +1670,7 @@ export default {
         },
         {
           q: 'Waarvoor dient het normaal openpunt in een MS-ring?',
-          options: ['Na een storing kan het gezonde deel van de andere kant gevoed worden', 'De ring voert in normaal bedrijf twee keer zoveel stroom', 'De kortsluitverklikkers kunnen maandelijks getest worden', 'Klanten aan de ring krijgen een hogere spanning'],
+          options: ['De kortsluitverklikkers kunnen maandelijks getest worden', 'De ring voert in normaal bedrijf twee keer zoveel stroom', 'Na een storing kan het gezonde deel van de andere kant gevoed worden', 'Klanten aan de ring krijgen een hogere spanning'],
           answer: 'Na een storing kan het gezonde deel van de andere kant gevoed worden',
           why: 'De ring is als lus gebouwd maar wordt open bedreven, dus elke helft wordt van één kant gevoed. Na een storing voedt het sluiten van het openpunt het gezonde deel van de andere kant.',
         },
@@ -1805,7 +1805,7 @@ export default {
         },
         {
           q: 'Waarom tellen netbeheerders kabelstoringen per 100 km per jaar, uitgesplitst naar kabeltype, moftype en leeftijd?',
-          options: ['Zodat kabeltypes en netten van verschillende lengte te vergelijken zijn', 'Omdat een kabelhaspel in de praktijk 100 km kabel bevat', 'Omdat de ACM de eenheid voor kabelstoringen op 100 km vastlegt', 'Zodat een storing bij het dichtstbijzijnde station wordt geteld'],
+          options: ['Omdat de ACM de eenheid voor kabelstoringen op 100 km vastlegt', 'Omdat een kabelhaspel in de praktijk 100 km kabel bevat', 'Zodat kabeltypes en netten van verschillende lengte te vergelijken zijn', 'Zodat een storing bij het dichtstbijzijnde station wordt geteld'],
           answer: 'Zodat kabeltypes en netten van verschillende lengte te vergelijken zijn',
           hint: 'Denk aan het vergelijken van een kort en een lang net.',
           why: 'Een frequentie per lengte en per jaar maakt bestanden van verschillende grootte vergelijkbaar. Uitgesplitst naar type, moftype en leeftijd laat ze zien welke moftypes steeds weer falen, zodat je een campagne kunt starten.',
@@ -1973,13 +1973,13 @@ export default {
       recall: [
         {
           q: 'Welke van deze dingen verlaagt de belastbaarheid van een kabeltracé NIET?',
-          options: ['Vochtige grond met een lage thermische bodemweerstand', 'Een stadsverwarmingsleiding naast het tracé', 'De grond rond de kabel die uitdroogt', 'Een stuk dat dieper ligt dan de rest van het tracé'],
+          options: ['Een stuk dat dieper ligt dan de rest van het tracé', 'Een stadsverwarmingsleiding naast het tracé', 'De grond rond de kabel die uitdroogt', 'Vochtige grond met een lage thermische bodemweerstand'],
           answer: 'Vochtige grond met een lage thermische bodemweerstand',
           why: 'Vochtige grond, zo’n 1 K·m/W, voert warmte beter af dan droog zand met 2,5 of meer. Een warmteleiding, uitdroging en een dieper stuk verlagen de belastbaarheid wel.',
         },
         {
           q: 'Een kabel draait op 70% van zijn nominale stroom. Hoe verhoudt zijn temperatuurstijging boven de grond zich tot de stijging bij volle nominale stroom?',
-          options: ['Ongeveer de helft, want de stijging volgt het kwadraat van de stroom', 'Ongeveer 70%, omdat de stijging met de stroom meegaat', 'Ongeveer 30%, omdat de grond de rest van de warmte opneemt', 'Gelijk, omdat de grond de temperatuur bepaalt, niet de stroom'],
+          options: ['Ongeveer 30%, omdat de grond de rest van de warmte opneemt', 'Ongeveer 70%, omdat de stijging met de stroom meegaat', 'Ongeveer de helft, want de stijging volgt het kwadraat van de stroom', 'Gelijk, omdat de grond de temperatuur bepaalt, niet de stroom'],
           answer: 'Ongeveer de helft, want de stijging volgt het kwadraat van de stroom',
           hint: 'De stijging gaat mee met het kwadraat van de stroom.',
           why: 'De temperatuurstijging groeit met het kwadraat van de stroom, en 0,7 in het kwadraat is ongeveer 0,5, dus 70% van de stroom geeft ongeveer de helft van de stijging.',
@@ -2351,7 +2351,7 @@ export default {
         },
         {
           q: 'Een ontwerper begint aan een nieuw netstation. Wat verandert een standaard voor het ontwerpwerk?',
-          options: ['Een type kiezen uit een catalogus in plaats van ontwerpen', 'Het station ontwerpen maar een standaardkabel gebruiken', 'Eerst de transformator bestellen en daarna ontwerpen', 'Het dichtstbijzijnde bestaande station op de kaart kopiëren'],
+          options: ['Het dichtstbijzijnde bestaande station op de kaart kopiëren', 'Het station ontwerpen maar een standaardkabel gebruiken', 'Eerst de transformator bestellen en daarna ontwerpen', 'Een type kiezen uit een catalogus in plaats van ontwerpen'],
           answer: 'Een type kiezen uit een catalogus in plaats van ontwerpen',
           why: 'Met een standaard kiest de ontwerper een prefab type uit een catalogus, zodat elk station uren kost om te kiezen en aan te passen in plaats van een volledig ontwerp.',
         },
@@ -2479,7 +2479,7 @@ export default {
       recall: [
         {
           q: 'De levertijd loopt op van 30 naar 52 weken terwijl het weekverbruik gelijk blijft. Wat gebeurt er met het aantal transformatoren dat in bestelling moet staan?',
-          options: ['Het stijgt in de pas met de levertijd: meer weken verbruik in bestelling', 'Het blijft gelijk, omdat het verbruik per week niet verandert', 'Het daalt, omdat leveranciers bij een lange levertijd beter plannen', 'Het stijgt met het kwadraat van de levertijd, dus veel sneller'],
+          options: ['Het daalt, omdat leveranciers bij een lange levertijd beter plannen', 'Het blijft gelijk, omdat het verbruik per week niet verandert', 'Het stijgt in de pas met de levertijd: meer weken verbruik in bestelling', 'Het stijgt met het kwadraat van de levertijd, dus veel sneller'],
           answer: 'Het stijgt in de pas met de levertijd: meer weken verbruik in bestelling',
           hint: 'De pijplijn bevat evenveel weken verbruik als de levertijd.',
           why: 'Het aantal transformatoren in de pijplijn is het weekverbruik maal de levertijd, dus een langere levertijd betekent evenredig meer in bestelling, en eerder bestellen.',
@@ -2563,7 +2563,7 @@ export default {
       pre: [
         {
           q: 'Veel Nederlandse netstations zijn in de jaren zestig en zeventig gebouwd. Waarom is dat nu een planningsprobleem, los van de leeftijd zelf?',
-          options: ['Hun vergunningen lopen in dezelfde jaren af', 'Ze zijn toen met een andere netspanning gebouwd', 'Hun transformatoren bevatten geen olie', 'Veel bereiken in dezelfde jaren hun einde'],
+          options: ['Hun vergunningen lopen in dezelfde jaren af', 'Veel bereiken in dezelfde jaren hun einde', 'Hun transformatoren bevatten geen olie', 'Ze zijn toen met een andere netspanning gebouwd'],
           answer: 'Veel bereiken in dezelfde jaren hun einde',
           why: 'Een bult in de leeftijdsopbouw betekent een bult vervangingen, bovenop de uitbreiding voor de energietransitie.',
         },
@@ -2650,7 +2650,7 @@ export default {
       recall: [
         {
           q: 'Een netbeheerder heeft duizenden netstations uit de jaren zestig en zeventig. Waarom is elk jaar het aantal stations gedeeld door de gemiddelde levensduur vervangen niet genoeg?',
-          options: ['De leeftijdsopbouw heeft een bult, dus veel stations komen tegelijk aan de beurt', 'Stations uit de jaren zestig en zeventig gaan langer mee dan nieuwere', 'De wet dwingt vervanging van een station af na 50 jaar', 'Nieuwe stations gaan korter mee, dus de gemiddelde levensduur daalt'],
+          options: ['De wet dwingt vervanging van een station af na 50 jaar', 'Stations uit de jaren zestig en zeventig gaan langer mee dan nieuwere', 'De leeftijdsopbouw heeft een bult, dus veel stations komen tegelijk aan de beurt', 'Nieuwe stations gaan korter mee, dus de gemiddelde levensduur daalt'],
           answer: 'De leeftijdsopbouw heeft een bult, dus veel stations komen tegelijk aan de beurt',
           hint: 'Kijk naar hoeveel assets er per jaar geplaatst zijn.',
           why: 'In een evenwichtssituatie vervang je per jaar het aantal stations gedeeld door de gemiddelde levensduur, maar de leeftijdsopbouw heeft een grote bult uit de jaren zestig en zeventig, dus in sommige jaren komen veel meer stations aan de beurt dan het gemiddelde.',

@@ -180,7 +180,7 @@ export default {
       pre: [
         {
           q: 'A new neighbourhood of 180 homes needs about 3 kVA per home at the evening peak, after allowing for the fact that homes do not all peak at once. Which standard transformer fits best?',
-          options: ['250 kVA', '400 kVA', '1,000 kVA', '630 kVA'],
+          options: ['250 kVA', '630 kVA', '1,000 kVA', '400 kVA'],
           answer: '630 kVA',
           why: '180 × 3 = 540 kVA. A 400 kVA unit would run at 135%; 630 kVA runs at about 86% and leaves some room. 1,000 kVA is more than needed.',
         },
@@ -351,7 +351,7 @@ export default {
       pre: [
         {
           q: 'A 630 kVA transformer runs at about 25% of its rating most of the year. Which losses dominate its yearly energy loss?',
-          options: ['The losses in the tap changer', 'The load losses in the winding', 'The losses in the cooling fans', 'The no-load losses in the core'],
+          options: ['The losses in the tap changer', 'The no-load losses in the core', 'The losses in the cooling fans', 'The load losses in the winding'],
           answer: 'The no-load losses in the core',
           why: 'At 25% load the load losses are 0.25² = 6% of their full-load value: about 0.3 kW for a Tier 2 unit, against 0.54 kW of no-load losses all year.',
         },
@@ -441,7 +441,7 @@ export default {
       recall: [
         {
           q: 'A Tier 2 400 kVA transformer has no-load losses of 0.387 kW. Which statement about its yearly core loss is right?',
-          options: ['Several thousand kWh, because the core loses energy all year', 'It is a few hundred kWh, because the core loses mostly at the evening peak', 'It is zero in a station that carries no load for weeks', 'It roughly halves in summer, when the load is lower'],
+          options: ['It is zero in a station that carries no load for weeks', 'It is a few hundred kWh, because the core loses mostly at the evening peak', 'Several thousand kWh, because the core loses energy all year', 'It roughly halves in summer, when the load is lower'],
           answer: 'Several thousand kWh, because the core loses energy all year',
           hint: 'The core loses energy as long as the transformer is energised.',
           why: 'No-load losses run 8,760 hours a year, whatever the load: 0.387 kW gives about 3,390 kWh a year.',
@@ -460,7 +460,7 @@ export default {
         },
         {
           q: 'Since July 2021, which limit applies to the losses of a new 630 kVA distribution transformer sold in the EU?',
-          options: ['Tier 2 of the Ecodesign Regulation', 'Tier 1 of the Ecodesign Regulation', 'No limit, but a mandatory efficiency label', 'The operator’s own A and B values'],
+          options: ['The operator’s own A and B values', 'Tier 1 of the Ecodesign Regulation', 'No limit, but a mandatory efficiency label', 'Tier 2 of the Ecodesign Regulation'],
           answer: 'Tier 2 of the Ecodesign Regulation',
           why: 'Tier 2 of Regulation 548/2014 (amended by 2019/1783) applies from 1 July 2021: for 630 kVA at most 540 W no-load and 4,600 W load losses.',
         },
@@ -605,7 +605,7 @@ export default {
       recall: [
         {
           q: 'Which two things set how much the voltage changes over a stretch of LV cable?',
-          options: ['The current and the resistance of the stretch', 'The transformer rating and the number of taps', 'The age of the cable and the type of insulation', 'The number of homes and the type of inverter'],
+          options: ['The number of homes and the type of inverter', 'The transformer rating and the number of taps', 'The age of the cable and the type of insulation', 'The current and the resistance of the stretch'],
           answer: 'The current and the resistance of the stretch',
           hint: 'Think of current times resistance.',
           why: 'The voltage change along a conductor is current times resistance: more current, or a longer and thinner cable, gives a bigger drop or rise.',
@@ -690,7 +690,7 @@ export default {
       pre: [
         {
           q: 'What mainly determines how fast a transformer ages?',
-          options: ['The number of switching actions it has made', 'Its calendar age, counted in years', 'The temperature of its paper insulation', 'The number of years since its last maintenance'],
+          options: ['The temperature of its paper insulation', 'Its calendar age, counted in years', 'The number of switching actions it has made', 'The number of years since its last maintenance'],
           answer: 'The temperature of its paper insulation',
           why: 'Heat breaks down the cellulose paper around the windings; hotter means faster ageing.',
         },
@@ -941,7 +941,7 @@ export default {
       recall: [
         {
           q: 'A transformer runs a few hours a day at a hot spot well above 98 °C and the rest of the day well below it. How do you judge that day?',
-          options: ['Add up the ageing rate times hours per period and compare with 24 normal hours', 'Take the highest hot spot of the day and use its ageing rate for the whole day', 'Average the two temperatures and ignore how long the hot period lasted', 'Read the top-oil temperature at noon and use that for the whole day'],
+          options: ['Read the top-oil temperature at noon and use that for the whole day', 'Take the highest hot spot of the day and use its ageing rate for the whole day', 'Average the two temperatures and ignore how long the hot period lasted', 'Add up the ageing rate times hours per period and compare with 24 normal hours'],
           answer: 'Add up the ageing rate times hours per period and compare with 24 normal hours',
           hint: 'Each period counts for its own hours.',
           why: 'The guide sums rate × hours per period. A short hot period can be paid for by a long cool one, so the day total can end below or above 24 normal hours.',
@@ -961,7 +961,7 @@ export default {
         },
         {
           q: 'What can happen above a hot spot of about 140 °C, even for a short time?',
-          options: ['Gas bubbles can form and cause a breakdown', 'The tap changer locks itself in its current position', 'The no-load losses rise permanently', 'The oil turns thick and stops flowing to the fins'],
+          options: ['The oil turns thick and stops flowing to the fins', 'The tap changer locks itself in its current position', 'The no-load losses rise permanently', 'Gas bubbles can form and cause a breakdown'],
           answer: 'Gas bubbles can form and cause a breakdown',
           why: 'At these temperatures moisture in the paper can form gas bubbles, which weaken the insulation at once.',
         },
@@ -1195,7 +1195,7 @@ export default {
       pre: [
         {
           q: 'A grid operator has 12,000 distribution transformers and records about 60 failures a year. What is the failure rate per transformer per year?',
-          options: ['0.05%', '5%', '0.5%', '20%'],
+          options: ['0.05%', '0.5%', '5%', '20%'],
           answer: '0.5%',
           why: '60 / 12,000 = 0.005, so 0.5% a year.',
         },
@@ -1282,20 +1282,20 @@ export default {
       recall: [
         {
           q: 'How do you find out if a health index adds anything beyond age?',
-          options: ['Take age out and see whether the ranking still predicts last year’s failures', 'Add more inputs until the scores are spread evenly over the scale', 'Ask the manufacturer to confirm the score of the transformers in the fleet', 'Check that the weights of the inputs add up to 100% in the sheet'],
+          options: ['Add more inputs until the scores are spread evenly over the scale', 'Take age out and see whether the ranking still predicts last year’s failures', 'Ask the manufacturer to confirm the score of the transformers in the fleet', 'Check that the weights of the inputs add up to 100% in the sheet'],
           answer: 'Take age out and see whether the ranking still predicts last year’s failures',
           why: 'An index that only orders units by age adds nothing. If the ranking still predicts real failures without age, the other inputs carry information.',
         },
         {
           q: 'A health index says two units are equally likely to fail soon. One feeds a hospital, the other a few garages. What do you add to decide which goes first?',
-          options: ['The consequence of a failure: who loses power and what it costs', 'A heavier weight on age, so the older unit goes first', 'The type and the manufacturer of the two units involved', 'Nothing: equal scores mean equal priority for both'],
+          options: ['Nothing: equal scores mean equal priority for both', 'A heavier weight on age, so the older unit goes first', 'The type and the manufacturer of the two units involved', 'The consequence of a failure: who loses power and what it costs'],
           answer: 'The consequence of a failure: who loses power and what it costs',
           hint: 'The index says how likely a failure is, not what it costs.',
           why: 'The index ranks how likely units are to fail. The consequence, how many customers or which hospital, is a separate input; together they give risk, and that decides the order.',
         },
         {
           q: 'A health index score from 0 to 100 says little by itself about how often a station fails. What turns it into a probability of failure?',
-          options: ['Calibrating it against real failures', 'Adding more inputs with smaller weights', 'Rounding the score to whole numbers', 'Approval of the index by the regulator'],
+          options: ['Rounding the score to whole numbers', 'Adding more inputs with smaller weights', 'Calibrating it against real failures', 'Approval of the index by the regulator'],
           answer: 'Calibrating it against real failures',
           why: 'Only a comparison with real failures shows how often units with a given score actually fail.',
         },
@@ -1451,7 +1451,7 @@ export default {
       recall: [
         {
           q: 'A long cable route comes on drums of a few hundred metres. What does that mean for the work?',
-          options: ['One joint between each pair of lengths, a termination at each end', 'One joint per drum, and none needed at the cable ends', 'No joints, because the cable is laid in one piece from the drum', 'A transition joint wherever a new drum starts, and nothing else'],
+          options: ['A transition joint wherever a new drum starts, and nothing else', 'One joint per drum, and none needed at the cable ends', 'No joints, because the cable is laid in one piece from the drum', 'One joint between each pair of lengths, a termination at each end'],
           answer: 'One joint between each pair of lengths, a termination at each end',
           hint: 'Count the places where one length ends and the next begins.',
           why: 'Joints sit only between lengths, so a route of N lengths has N − 1 joints, plus a termination at each end. The joints are where most failures start.',
@@ -1622,7 +1622,7 @@ export default {
       recall: [
         {
           q: 'A reflectometer sends a pulse into a faulty cable and times the echo. Why is the distance to the fault not simply the speed times the echo time?',
-          options: ['The pulse goes to the fault and back, so the distance is half of that', 'The pulse slows down in the joints, so the time overstates the distance', 'The echo comes from the far end of the cable, not from the fault', 'The pulse runs faster in the second half of the cable'],
+          options: ['The pulse slows down in the joints, so the time overstates the distance', 'The pulse goes to the fault and back, so the distance is half of that', 'The echo comes from the far end of the cable, not from the fault', 'The pulse runs faster in the second half of the cable'],
           answer: 'The pulse goes to the fault and back, so the distance is half of that',
           hint: 'Think of the way the pulse has travelled when the echo arrives.',
           why: 'The echo time covers the way there and back, so you halve it: an echo after 10 microseconds at about 160 m per microsecond puts the fault some 800 m away.',
@@ -1670,7 +1670,7 @@ export default {
         },
         {
           q: 'What is the normally open point in an MV ring for?',
-          options: ['After a fault the healthy part is fed from the other side', 'The ring carries twice the current in normal operation', 'The fault indicators can be tested monthly', 'Customers on the ring get a higher voltage'],
+          options: ['The fault indicators can be tested monthly', 'The ring carries twice the current in normal operation', 'After a fault the healthy part is fed from the other side', 'Customers on the ring get a higher voltage'],
           answer: 'After a fault the healthy part is fed from the other side',
           why: 'The ring is built as a loop but run open, so each half is fed from one side. After a fault, closing the open point feeds the healthy part from the other side.',
         },
@@ -1805,7 +1805,7 @@ export default {
         },
         {
           q: 'Why do operators count cable faults per 100 km per year, split by cable type, joint type and age?',
-          options: ['So that cable types and fleets of different length compare fairly', 'Because the cable drums are 100 km long', 'Because the regulator ACM fixes the unit for cable faults at 100 km', 'So that a fault is counted against the nearest station'],
+          options: ['Because the regulator ACM fixes the unit for cable faults at 100 km', 'Because the cable drums are 100 km long', 'So that cable types and fleets of different length compare fairly', 'So that a fault is counted against the nearest station'],
           answer: 'So that cable types and fleets of different length compare fairly',
           hint: 'Think of comparing a short and a long network.',
           why: 'A rate per length and per year compares fleets of different size. Split by type, joint type and age it shows which joint types fail again and again, so you can run a campaign.',
@@ -1973,13 +1973,13 @@ export default {
       recall: [
         {
           q: 'Which of these does NOT lower the current rating of a cable route?',
-          options: ['Moist soil with a low thermal resistivity', 'A district heating pipe laid next to the route', 'The soil around the cable drying out', 'A stretch laid deeper than the rest of the route'],
+          options: ['A stretch laid deeper than the rest of the route', 'A district heating pipe laid next to the route', 'The soil around the cable drying out', 'Moist soil with a low thermal resistivity'],
           answer: 'Moist soil with a low thermal resistivity',
           why: 'Moist soil, about 1 K·m/W, carries heat away better than dry sand at 2.5 or more. A heat pipe, drying out and a deeper stretch all lower the rating.',
         },
         {
           q: 'A cable runs at 70% of its rated current. How does its temperature rise above the soil compare with the rise at full rated current?',
-          options: ['About half, because the rise follows the square of the current', 'About 70% of it, because the rise follows the current', 'About 30% of it, because the soil takes up the rest', 'The same, because the soil sets the temperature'],
+          options: ['About 30% of it, because the soil takes up the rest', 'About 70% of it, because the rise follows the current', 'About half, because the rise follows the square of the current', 'The same, because the soil sets the temperature'],
           answer: 'About half, because the rise follows the square of the current',
           hint: 'The rise follows the square of the current.',
           why: 'The temperature rise grows with the square of the current, and 0.7 squared is about 0.5, so 70% of the current gives about half the rise.',
@@ -2351,7 +2351,7 @@ export default {
         },
         {
           q: 'A designer starts on a new secondary substation. What does a standard change for that designer?',
-          options: ['They pick a type from a catalogue instead of designing', 'They design the station but use a standard cable', 'They order the transformer first and design afterwards', 'They copy the nearest existing station on the map'],
+          options: ['They copy the nearest existing station on the map', 'They design the station but use a standard cable', 'They order the transformer first and design afterwards', 'They pick a type from a catalogue instead of designing'],
           answer: 'They pick a type from a catalogue instead of designing',
           why: 'With a standard the designer picks a prefab type from a catalogue, so each station takes hours to choose and adapt instead of a full design.',
         },
@@ -2479,7 +2479,7 @@ export default {
       recall: [
         {
           q: 'Delivery times rise from 30 to 52 weeks while the weekly use stays the same. What happens to the number of units that must be on order?',
-          options: ['It rises in step with the delivery time: more weeks of use are on order', 'It stays the same, because the use per week is unchanged', 'It falls, because suppliers plan better with a long delivery time', 'It rises with the square of the delivery time'],
+          options: ['It falls, because suppliers plan better with a long delivery time', 'It stays the same, because the use per week is unchanged', 'It rises in step with the delivery time: more weeks of use are on order', 'It rises with the square of the delivery time'],
           answer: 'It rises in step with the delivery time: more weeks of use are on order',
           hint: 'The pipeline holds as many weeks of use as the delivery time.',
           why: 'Units in the pipeline equal the weekly use times the delivery time, so a longer delivery time means proportionally more units on order, and ordering earlier.',
@@ -2563,7 +2563,7 @@ export default {
       pre: [
         {
           q: 'Many Dutch secondary substations were built in the 1960s and 1970s. Why is that a planning problem now, beyond age itself?',
-          options: ['Their permits expire in the same years', 'They were built for a different grid voltage', 'Their transformers contain no oil', 'Many reach end of life in the same years'],
+          options: ['Their permits expire in the same years', 'Many reach end of life in the same years', 'Their transformers contain no oil', 'They were built for a different grid voltage'],
           answer: 'Many reach end of life in the same years',
           why: 'A hump in the age profile means a hump in replacements, on top of the build-out for the energy transition.',
         },
@@ -2650,7 +2650,7 @@ export default {
       recall: [
         {
           q: 'An operator has thousands of secondary substations built in the 1960s and 1970s. Why is replacing the fleet size divided by the average life each year not enough?',
-          options: ['The age profile has a hump, so many units come due in the same years', 'Stations built in the 1960s and 1970s last longer than newer ones', 'The law forces replacement of a station at 50 years', 'New stations wear out sooner, so the average lifetime is falling'],
+          options: ['The law forces replacement of a station at 50 years', 'Stations built in the 1960s and 1970s last longer than newer ones', 'The age profile has a hump, so many units come due in the same years', 'New stations wear out sooner, so the average lifetime is falling'],
           answer: 'The age profile has a hump, so many units come due in the same years',
           hint: 'Look at how many assets were installed in each year.',
           why: 'In a steady state you replace the fleet size divided by the average life each year, but the age profile has a big hump from the 1960s and 1970s, so far more units come due in some years than the average.',
