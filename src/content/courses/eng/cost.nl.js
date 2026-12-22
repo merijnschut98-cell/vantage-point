@@ -124,9 +124,9 @@ export default {
             "€12,00: uitval hoort bij kwaliteit, niet bij de kostprijs",
             "Minder dan €12,00: afgekeurde stuks brengen wat op",
             "Veel meer dan €12,00: uitval verdubbelt de kosten van de stuks",
-            "Iets meer dan €12,00: de goede stuks dragen de verloren stuks mee",
+            "Iets meer dan €12,00: de goede stuks dragen het verlies mee",
           ],
-          answer: "Iets meer dan €12,00: de goede stuks dragen de verloren stuks mee",
+          answer: "Iets meer dan €12,00: de goede stuks dragen het verlies mee",
           why: "De kosten van de afgekeurde stuks moeten de goede stuks terugverdienen, dus een goed stuk kost iets meer dan een gestart stuk.",
         },
         {
@@ -144,11 +144,11 @@ export default {
           q: "Een omstelling wordt door een slimmer opspansysteem veel korter. De seriegrootte blijft gelijk. Wat gebeurt er met de omstelkosten per stuk?",
           options: [
             "Ze dalen pas als de seriegrootte ook groter wordt",
-            "Ze dalen mee met de omsteltijd, want tarief en serie blijven gelijk",
+            "Ze dalen met de omsteltijd, want tarief en serie blijven gelijk",
             "Ze blijven per stuk gelijk, want de machine staat toch stil",
             "Ze stijgen, want een snellere omstelling vraagt meer wisselingen",
           ],
-          answer: "Ze dalen mee met de omsteltijd, want tarief en serie blijven gelijk",
+          answer: "Ze dalen met de omsteltijd, want tarief en serie blijven gelijk",
           why: "Een kortere omstelling betekent minder omsteltijd tegen hetzelfde tarief, gedeeld over dezelfde serie, dus minder kosten per stuk.",
         },
         {
@@ -327,12 +327,16 @@ export default {
       said: "Wat engineers zeggen: “Dat tarief gaat uit van 3.600 uur. Vorig jaar draaiden we er 2.400 op de oude. Offreer daarop.”",
       recall: [
         {
-          q: "Een machine kost in totaal €90.000 per jaar (afschrijving, rente, ruimte, energie, onderhoud). De machine draait 3.000 productieve uren per jaar. Wat is het machine-uurtarief, in euro per uur?",
-          number: 30,
-          tolerance: 0.1,
-          unit: "€/h",
-          hint: "Deel de jaarkosten van de machine door de productieve uren.",
-          why: "€90.000 / 3.000 uur = €30 per uur.",
+          q: "Het machine-uurtarief in je fabriek bevat de operator al. De kostprijsberekening van een onderdeel heeft een regel voor machinetijd tegen dat tarief, plus een arbeidsregel voor de operator aan die machine. Wat vind je daarvan?",
+          options: [
+            "Goed, want het loon van de operator staat los van de machinekosten",
+            "Fout, want zo wordt dezelfde operator twee keer doorberekend",
+            "Goed, want de tijd van de operator hoort op een eigen regel",
+            "Fout, want de operator hoort in de overheadopslag van de fabriek",
+          ],
+          answer: "Fout, want zo wordt dezelfde operator twee keer doorberekend",
+          hint: "Volg één minuut loon van de operator door de hele berekening.",
+          why: "Een tarief met operator rekent die tijd al door, dus een arbeidsregel voor hetzelfde werk telt hem dubbel. Zit de operator niet in het tarief, dan is de arbeidsregel juist nodig: vraag welke van de twee het is.",
         },
         {
           q: "Twee machines kosten evenveel in aanschaf en gaan even lang mee. Machine B is aan het eind van de levensduur naar verwachting veel meer waard dan machine A. Hoe verhouden hun afschrijvingen per jaar zich?",
@@ -775,7 +779,7 @@ export default {
         {
           q: "Een product volgt een leercurve van 85%. Wat zegt die 85%?",
           options: [
-            "Dat 85% van de stuks zonder fouten uit het proces komt",
+            "Dat 85% van de stuks zonder enige fout uit het proces komt",
             "Dat de tijd per stuk in het eerste jaar met 85% daalt",
             "Dat de tijd per stuk bij elke verdubbeling naar 85% zakt",
             "Dat de prijs naar 85% daalt als het volume verdubbelt",
@@ -1002,12 +1006,16 @@ export default {
       said: "Wat engineers zeggen: “Onder de kostprijs is de vraag niet. Boven de variabele kosten, op capaciteit die anders stilstaat, is het gewoon geld verdienen.”",
       recall: [
         {
-          q: "Een product verkoopt voor €25 per stuk. De variabele kosten zijn €17 per stuk. Wat is de dekkingsbijdrage per stuk, in euro?",
-          number: 8,
-          tolerance: 0.01,
-          unit: "€",
-          hint: "Prijs min de kosten die met elk stuk meebewegen.",
-          why: "€25 − €17 = €8 per stuk.",
+          q: "Een productmanager zegt: “Elk stuk dat we verkopen heeft een positieve dekkingsbijdrage, dus deze lijn maakt winst.” Wat is de beste reactie?",
+          options: [
+            "Klopt, want een stuk brengt meer op dan zijn variabele kosten",
+            "Klopt, want de vaste kosten zijn er ook als de lijn niets verkoopt",
+            "Onbewezen, want de som ervan moet boven de vaste kosten liggen",
+            "Onbewezen, want de variabele kosten moeten nog van de bijdrage af",
+          ],
+          answer: "Onbewezen, want de som ervan moet boven de vaste kosten liggen",
+          hint: "Denk aan de hele maand: wat moet er betaald worden?",
+          why: "Elke bijdrage gaat eerst naar de vaste kosten. De lijn maakt pas winst als alle bijdragen samen groter zijn dan die kosten; bij lage verkoop kan hij verlies lijden terwijl elk stuk iets bijdraagt.",
         },
         {
           q: "Een lijn heeft vaste kosten en elk verkocht stuk levert een dekkingsbijdrage. De prijs stijgt terwijl de variabele kosten per stuk gelijk blijven. Wat gebeurt er met het break-evenvolume?",
@@ -1227,12 +1235,16 @@ export default {
       said: "Wat engineers zeggen: “Die offerte zit onder onze kostprijs, ja. Maar de helft van die kostprijs blijft als het onderdeel de deur uit gaat. Vergelijk wat echt verdwijnt.”",
       recall: [
         {
-          q: "Een eigen onderdeel heeft een kostprijs van €30: materiaal €12, variabele machine- en arbeidskosten €8, en €10 toegerekende vaste kosten die blijven als je koopt. Wat zijn de relevante kosten van zelf maken voor een make-or-buybesluit, in euro?",
-          number: 20,
-          tolerance: 0.01,
-          unit: "€",
-          hint: "Tel alleen de kosten op die verdwijnen als je koopt.",
-          why: "Alleen de kosten die verdwijnen tellen: €12 + €8 = €20.",
+          q: "Of je een klephuis nu zelf maakt of koopt, je eigen mensen testen het vóór de montage op druk, op dezelfde testbank en even lang. Hoe telt die test mee in de make-or-buyvergelijking?",
+          options: [
+            "Bij zelf maken, want je eigen mensen doen dat werk",
+            "Bij kopen, want het controleert een onderdeel dat van buiten komt",
+            "Bij geen van beide, want testen voegt niets toe aan het onderdeel",
+            "Bij geen van beide, want die maakt voor de keuze niets uit",
+          ],
+          answer: "Bij geen van beide, want die maakt voor de keuze niets uit",
+          hint: "Zet beide opties naast elkaar en zoek wat er anders wordt.",
+          why: "De test vraagt bij beide opties hetzelfde werk, dus hij kan de keuze niet omdraaien en valt uit de vergelijking. Een extra controle die alleen gekochte delen nodig hebben, telt wel bij kopen.",
         },
         {
           q: "Je eigen capaciteit zit vol. Een onderdeel zelf maken betekent ander werk wegduwen dat een dekkingsbijdrage oplevert. Hoe telt die gemiste dekkingsbijdrage mee?",
@@ -2143,22 +2155,26 @@ export default {
       said: "Wat engineers zeggen: “Het verdient zich in één komma twee jaar terug als er vier mensen vertrekken. Wie gaan er weg? Noem ze, of we halveren de besparing.”",
       recall: [
         {
-          q: "Een project kost €150.000 en bespaart elk jaar €50.000 aan kasgeld. Wat is de eenvoudige terugverdientijd, in jaren?",
-          number: 3,
-          tolerance: 0.05,
-          unit: "jaar",
-          hint: "Deel de investering door de jaarlijkse kasbesparing.",
-          why: "€150.000 / €50.000 per jaar = 3 jaar.",
+          q: "Een voorstel voor een nieuw type afdichting toont één cijfer, de terugverdientijd. De leverancier zegt dat de afdichting eerder versleten is. Wat vind je van het voorstel?",
+          options: [
+            "Zwak, want de besparing stopt voordat het geld is terugverdiend",
+            "Goed, want de terugverdientijd rekent de levensduur al mee",
+            "Goed, want via de afschrijving komt het uitgegeven geld toch terug",
+            "Zwak, want de terugverdientijd telt de latere jaren niet mee",
+          ],
+          answer: "Zwak, want de besparing stopt voordat het geld is terugverdiend",
+          hint: "Volg de besparing vanaf de montage tot de afdichting versleten is.",
+          why: "De terugverdientijd zegt wanneer het geld terug zou zijn als de besparing doorloopt. Een versleten afdichting bespaart niets meer, dus de rest van het extra geld komt niet terug. Leg de levensduur altijd naast de terugverdientijd.",
         },
         {
           q: "Je ontvangt over twee jaar €10.000. Het vereiste rendement is 10% per jaar. Wat is dat vandaag waard?",
           options: [
             "Meer dan €10.000, want het groeit 10% per jaar terwijl je wacht",
             "Zo’n 80% van het bedrag, want 10% per jaar wordt gewoon twee keer afgetrokken",
-            "Zo’n 83% van het bedrag, want het wordt gedeeld door 1,10 voor elk jaar wachten",
+            "Zo’n 83% van het bedrag, want je deelt door 1,10 voor elk jaar wachten",
             "Het volle bedrag, want je weet zeker dat het komt",
           ],
-          answer: "Zo’n 83% van het bedrag, want het wordt gedeeld door 1,10 voor elk jaar wachten",
+          answer: "Zo’n 83% van het bedrag, want je deelt door 1,10 voor elk jaar wachten",
           why: "Disconteren deelt door 1,10 voor elk jaar wachten: over twee jaar is dat vandaag zo’n 83% van het bedrag. De rente laat later ontvangen geld krimpen; het laat het niet groeien.",
         },
         {
