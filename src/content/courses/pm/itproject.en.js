@@ -108,11 +108,16 @@ export default {
       said: 'What you hear from a key user: “Just make sure it can do everything the old system could. Then we’ll talk about extras.”',
       recall: [
         {
-          q: 'A workshop produces 300 wishes. 75 are duplicates. Of the rest, 20% serve no step in the to-be process and are parked. How many requirements remain?',
-          number: 180,
-          tolerance: 0.5,
-          unit: 'requirements',
-          why: '300 − 75 = 225. 20% of 225 is 45, so 225 − 45 = 180 remain.',
+          q: 'A warehouse manager’s list for a new system has the line: “Print a delivery summary every Friday.” She says the warehouse has always had it, but cannot say who reads it. What do you do with the line?',
+          options: [
+            'Keep it in the quote, because one extra report costs the vendor little',
+            'Make it testable: the summary is printed by Friday at 17:00',
+            'Set it aside until someone can say what the summary is used for',
+            'Mark it as a Must, because the warehouse has had that summary for years',
+          ],
+          answer: 'Set it aside until someone can say what the summary is used for',
+          why: 'A requirement should improve a step or a decision. If nobody can say which one, the line is probably habit, and the vendor would still price and build it.',
+          hint: 'Ask yourself what a requirement is meant to improve.',
         },
         {
           q: 'Which of these is a non-functional requirement?',
@@ -318,11 +323,16 @@ export default {
       said: 'What you hear in a prioritisation workshop: “Everything on my list is a Must. If it’s not in at go-live, we’ll never get it.”',
       recall: [
         {
-          q: 'A team has 250 person-days until go-live. Following DSDM’s rule of thumb, how many person-days may the Musts take at most?',
-          number: 150,
-          tolerance: 0.5,
-          unit: 'person-days',
-          why: 'Typically no more than 60% of the effort: 0.6 × 250 = 150 person-days.',
+          q: 'A project has 450 person-days of build capacity until go-live. Following DSDM’s rule of thumb, how many of those days may the Musts take at most?',
+          options: [
+            '90 person-days',
+            '180 person-days',
+            '270 person-days',
+            '360 person-days',
+          ],
+          answer: '270 person-days',
+          why: 'Musts typically take no more than 60% of the effort: 0.6 × 450 = 270 person-days.',
+          hint: 'Think of the share of the effort that DSDM allows the Musts.',
         },
         {
           q: 'What is the test question for a Must have?',
@@ -567,11 +577,16 @@ export default {
       said: 'What you hear from a plant manager: “We’re special. The standard is for companies that don’t know how they work.”',
       recall: [
         {
-          q: 'A company keeps 6 customisations. The vendor updates twice a year, and retesting one customisation takes 1.5 days per update. How many person-days of retesting is that over 5 years?',
-          number: 90,
-          tolerance: 0.5,
-          unit: 'person-days',
-          why: '6 × 2 × 1.5 × 5 = 90 person-days, on top of the build cost.',
+          q: 'A company keeps 7 customisations in its SaaS system. The vendor updates 4 times a year, and retesting one customisation takes 2 days per update. How many person-days of retesting is that over 3 years?',
+          options: [
+            '24 person-days',
+            '42 person-days',
+            '56 person-days',
+            '168 person-days',
+          ],
+          answer: '168 person-days',
+          why: '7 customisations × 4 updates × 2 days × 3 years = 168 person-days, on top of the build cost.',
+          hint: 'Customisation costs again at every update, for each piece of own code.',
         },
         {
           q: 'The planners want an extra approval step when closing a work order. The vendor says that can be done with a standard setting. What is that, and what does it mean at updates?',
@@ -808,11 +823,16 @@ export default {
       said: 'What you hear from a sponsor: “The date is fixed, the budget is fixed, and I want everything. That’s what we’re paying the partner for.”',
       recall: [
         {
-          q: 'A team of 8 people loses 3 weeks of 5 working days. How many person-days of scope must go to keep the date?',
-          number: 120,
-          tolerance: 0.5,
-          unit: 'person-days',
-          why: '8 × 5 × 3 = 120 person-days.',
+          q: 'A project with a fixed date loses 3 weeks: a team of 9 people, 5 working days a week. Its Coulds add up to 110 person-days and are dropped first. How many person-days of Shoulds must go as well?',
+          options: [
+            '0 person-days',
+            '25 person-days',
+            '135 person-days',
+            '245 person-days',
+          ],
+          answer: '25 person-days',
+          why: 'The lost capacity is 9 × 3 × 5 = 135 person-days. The Coulds cover 110, so 135 − 110 = 25 person-days of Shoulds must go too.',
+          hint: 'Work out the lost capacity first, then see what the reserve already covers.',
         },
         {
           q: 'A sponsor wants to understand the DSDM approach for a project with a hard go-live date. What does DSDM fix and what does it flex?',
@@ -1049,11 +1069,16 @@ export default {
       said: 'What you hear from an IT manager: “It’s SaaS, so the vendor handles everything. We just log in.”',
       recall: [
         {
-          q: 'A SaaS MES costs €110 per user per month for 80 users. What does that cost per year, in euros?',
-          number: 105600,
-          tolerance: 1,
-          unit: '€',
-          why: '80 × €110 = €8,800 per month; × 12 = €105,600 per year.',
+          q: 'A company picks a SaaS system for 40 users at €100 per user per month. The implementation partner quotes €130,000 to set it up, all billed in year one. What does the company pay in the first year?',
+          options: [
+            '€48,000',
+            '€134,000',
+            '€178,000',
+            '€1,608,000',
+          ],
+          answer: '€178,000',
+          why: 'The subscription is 40 × €100 × 12 = €48,000 a year. With the set-up of €130,000 the first year costs €178,000: much more than the licence price suggests.',
+          hint: 'The licence price is only part of the bill. Watch what is paid monthly and what once.',
         },
         {
           q: 'What does the implementation partner do?',
@@ -1293,12 +1318,16 @@ export default {
       said: 'What you hear after a vendor demo: “Did you see that dashboard? That’s exactly what we need.”',
       recall: [
         {
-          q: 'Weights: fit 50%, cost 40%, partner 10%. A vendor scores 5, 3 and 3. What is the weighted score?',
-          number: 4,
-          tolerance: 0.01,
-          unit: '',
-          why: '0.50 × 5 + 0.40 × 3 + 0.10 × 3 = 2.5 + 1.2 + 0.3 = 4.0.',
-          hint: 'Multiply each score by its weight, then add up the three results.',
+          q: 'A scoring matrix has these weights: fit 50%, cost 30%, partner 20%. A vendor scores 5 on fit, 2 on cost and 2 on partner. What is its weighted score?',
+          options: [
+            '2.6',
+            '3.0',
+            '3.5',
+            '9.0',
+          ],
+          answer: '3.5',
+          why: '0.50 × 5 + 0.30 × 2 + 0.20 × 2 = 2.5 + 0.6 + 0.4 = 3.5.',
+          hint: 'Each score counts in proportion to its own weight.',
         },
         {
           q: 'What makes a scripted demo different from an ordinary vendor demo?',
@@ -1520,11 +1549,16 @@ export default {
       said: 'What you hear in a board meeting: “The SaaS option is €120,000 a year. That’s a lot cheaper than what we spend on the old system.”',
       recall: [
         {
-          q: '5 key users spend 50% of their time on the project for 12 months. Backfill costs €6,000 per person per full-time month. What is the backfill cost, in euros?',
-          number: 180000,
-          tolerance: 1,
-          unit: '€',
-          why: '5 × 0.5 × 12 = 30 full-time months; × €6,000 = €180,000.',
+          q: '4 key users each spend 25% of their time on a project for 10 months. Backfill costs €5,000 per full-time month. What is the backfill cost over the project?',
+          options: [
+            '€12,500',
+            '€50,000',
+            '€60,000',
+            '€200,000',
+          ],
+          answer: '€50,000',
+          why: '4 × 0.25 × 10 = 10 full-time months; × €5,000 = €50,000.',
+          hint: 'First turn the part-time hours of all key users into full-time months.',
         },
         {
           q: 'A director compares two ERP quotes and looks only at the price of the licence or subscription. Which measure fits better?',
@@ -1751,11 +1785,16 @@ export default {
       said: 'What you hear from a partner’s account manager: “This is our standard contract. All our customers sign it as it is.”',
       recall: [
         {
-          q: 'An implementation costs €750,000. 18% is paid after UAT sign-off. How much is that, in euros?',
-          number: 135000,
-          tolerance: 1,
-          unit: '€',
-          why: '0.18 × €750,000 = €135,000.',
+          q: 'A dairy wants a new MES, but its processes are not yet described, so nobody can say what the system must do. The board still wants as much price certainty as is realistic. Which contract set-up fits?',
+          options: [
+            'A fixed price for the whole job, agreed before the design starts',
+            'Time and materials for the whole job, from the design to go-live',
+            'Time and materials for the design, and then a fixed price per phase',
+            'A fixed price for the design, and then time and materials for the rest',
+          ],
+          answer: 'Time and materials for the design, and then a fixed price per phase',
+          why: 'A fixed price only works once the scope is clear. Paying by the hour until the design is done, and then fixing the price per phase, gives certainty where it is realistic.',
+          hint: 'Ask at which point the scope is clear enough to put a price on it.',
         },
         {
           q: 'What is the main drawback of a fixed price for an implementation?',
@@ -1984,11 +2023,16 @@ export default {
       said: 'What you hear from a plant manager: “Just switch it all on in one go. Then the pain is over in a week.”',
       recall: [
         {
-          q: 'A dairy group with five equally large plants introduces a new MES in phases. The first plant goes live as the pilot. What percentage of the volume is at stake at that go-live?',
-          number: 20,
-          tolerance: 0.5,
-          unit: '%',
-          why: 'One of the five plants switches over, so 20% of the volume is at stake instead of 100% with a big bang.',
+          q: 'A wholesaler has one site, where sales, stock and purchasing handle each order within the hour. The project lead asks whether to switch these departments over together or one at a time. Which reasoning holds?',
+          options: [
+            'Big bang, because a split would send orders back and forth between systems',
+            'Big bang, because with one site there is little that can go wrong on the day',
+            'Phased, because temporary links are no longer needed after the first one',
+            'Phased, because the smaller steps then come at no extra cost to the project',
+          ],
+          answer: 'Big bang, because a split would send orders back and forth between systems',
+          why: 'With departments this tightly linked, going one at a time would need temporary links between old and new for almost every order. One switchover avoids them, at the price of more risk on that day.',
+          hint: 'Think about what has to run between the old and the new system during a split.',
         },
         {
           q: 'What does go-live mean?',
@@ -2218,11 +2262,16 @@ export default {
       said: 'What you hear from a project lead: “We’ll migrate everything and clean it up in the new system. That’s much easier.”',
       recall: [
         {
-          q: 'A mock migration should load 15,200 articles. 15,048 arrive. How many were rejected?',
-          number: 152,
-          tolerance: 0.5,
-          unit: 'articles',
-          why: '15,200 − 15,048 = 152 rejected articles, each with a cause to find.',
+          q: 'After a trial load, the article counts in old and new match exactly, yet the stock value in the new system is lower. The migration lead wants to close the check. What is the right step?',
+          options: [
+            'Trace the gap per article until it is explained, then have finance sign',
+            'Accept the load, since matching counts show that the articles have arrived',
+            'Have IT raise the total in the new system to the old value, then sign',
+            'Have finance sign now and look into the gap during the hypercare weeks',
+          ],
+          answer: 'Trace the gap per article until it is explained, then have finance sign',
+          why: 'Reconciliation means explaining every difference, in values as well as counts. The business signs for the result once it is understood.',
+          hint: 'A match on one measure says little about the other measures.',
         },
         {
           q: 'Which of these is master data?',
@@ -2439,11 +2488,16 @@ export default {
       said: 'What you hear at 02:00 on a cutover night: “We’re too far in to stop now. Let’s just push through.”',
       recall: [
         {
-          q: 'In the dress rehearsal, loading the data took 6 hours. The cutover plan adds 50% margin to that. How many hours does it plan?',
-          number: 9,
-          tolerance: 0.05,
-          unit: 'hours',
-          why: '6 × 1.5 = 9 hours.',
+          q: 'A cutover plan scripts each hour up to Monday’s first shift in the new system. A planner asks: “And if Saturday’s go/no-go says no?” What should the plan hold?',
+          options: [
+            'How the lines start Monday on the old system, weekend paperwork included',
+            'A second go/no-go on Sunday, with another chance to leave the old system',
+            'How the lines start Monday in the new system, with the partner on call',
+            'How the lines stay idle on Monday until the data load has been repeated',
+          ],
+          answer: 'How the lines start Monday on the old system, weekend paperwork included',
+          why: 'A no must lead somewhere. The plan has to say how Monday runs on the old system, and how anything recorded on paper over the weekend gets into it.',
+          hint: 'Work back from what the first shift needs if the answer is no.',
         },
         {
           q: 'On Friday at 18:00 the freeze from the cutover plan starts. What does that mean for the planners and the warehouse?',
@@ -2666,11 +2720,16 @@ export default {
       said: 'What you hear from a partner in week 3: “The ticket count is way down. We’re wrapping up hypercare on Friday as planned.”',
       recall: [
         {
-          q: 'New tickets fall from 200 in week 1 to 50 in week 4. By what percentage have they fallen?',
-          number: 75,
-          tolerance: 0.5,
-          unit: '%',
-          why: '(200 − 50) / 200 = 150 / 200 = 0.75, so 75%.',
+          q: 'A sauce maker goes live with a new ERP on Monday. Sales has planned a big promotion for that same week. What do you advise before go-live?',
+          options: [
+            'Move the promotion to a later week and build up some extra stock beforehand',
+            'Keep the promotion and put more of the partner’s consultants on the floor',
+            'Keep the promotion, and count the warehouse stock twice a day during that week',
+            'Move the promotion to a later week and end hypercare once week 1 is calm',
+          ],
+          answer: 'Move the promotion to a later week and build up some extra stock beforehand',
+          why: 'Performance usually dips in the first weeks. Planning for it means fewer orders in week 1 and stock built up before go-live.',
+          hint: 'Think about how much the first weeks after go-live can carry.',
         },
         {
           q: 'After go-live a problem from the night shift goes through emails and waiting for the partner before it is fixed. What do you set up in hypercare to shorten that?',
@@ -2899,11 +2958,16 @@ export default {
       said: 'What you hear from a partner: “We’ve tested everything already. The UAT is just a formality, a couple of days.”',
       recall: [
         {
-          q: '90 test scripts take 2 hours each. 6 key users are each freed for 15 hours a week. How many weeks does one round take?',
-          number: 2,
-          tolerance: 0.05,
-          unit: 'weeks',
-          why: '90 × 2 = 180 hours. 6 × 15 = 90 hours per week. 180 / 90 = 2 weeks.',
+          q: 'A UAT round has 50 test scripts of 3 hours each. 5 key users are each freed for 10 hours a week. How many weeks does one round take?',
+          options: [
+            '3 weeks',
+            '10 weeks',
+            '15 weeks',
+            '30 weeks',
+          ],
+          answer: '3 weeks',
+          why: '50 × 3 = 150 hours of testing. 5 × 10 = 50 hours a week. 150 / 50 = 3 weeks.',
+          hint: 'Compare the hours the round needs with the hours the team has each week.',
         },
         {
           q: 'What does the chain test check?',
@@ -3123,11 +3187,16 @@ export default {
       said: 'What you hear in a triage meeting: “That’s not a severity 1, there’s a workaround: they can just write the batch number on by hand.”',
       recall: [
         {
-          q: 'A UAT has 160 test scripts. The exit criterion is at least 95% passed. How many scripts must pass at least?',
-          number: 152,
-          tolerance: 0.5,
-          unit: 'scripts',
-          why: '0.95 × 160 = 152 scripts.',
+          q: 'In the last week of the UAT, the pass rate is just below the agreed 95%. The partner proposes to make the threshold 90%, so the phase can close on time. What is the best response?',
+          options: [
+            'Accept 90% and tell the steering group, since no severity 1 is open',
+            'Hold the agreed level and let the steering group weigh a later closing date',
+            'Drop the failed scripts from the set, so the pass rate reaches the agreed level',
+            'Hold the agreed level and let the partner lower the severity of open defects',
+          ],
+          answer: 'Hold the agreed level and let the steering group weigh a later closing date',
+          why: 'Exit criteria are agreed before the test so that they are not bent when the result disappoints. Missing them is a decision about time and risk, for the steering group.',
+          hint: 'Think about why the criteria were fixed before testing started.',
         },
         {
           q: 'What is the difference between severity and priority?',
@@ -3357,11 +3426,16 @@ export default {
       said: 'What you hear from an HR manager: “Just give everyone the full training. Then they can stand in for each other.”',
       recall: [
         {
-          q: '175 operators must be trained in groups of at most 7. How many sessions is that?',
-          number: 25,
-          tolerance: 0.5,
-          unit: 'sessions',
-          why: '175 / 7 = 25 sessions.',
+          q: 'Key users have trained their colleagues for a new MES. Operations wants them fully back in their own jobs from go-live day, as there is a helpdesk. What do you propose?',
+          options: [
+            'Keep them partly free in the first weeks, to help colleagues at the line',
+            'Send them back, and give the lines the helpdesk number and a quick card',
+            'Send them back, and have the partner’s consultants take calls from operators',
+            'Keep them partly free in the first weeks, to repeat the classroom sessions',
+          ],
+          answer: 'Keep them partly free in the first weeks, to help colleagues at the line',
+          why: 'The key users who trained are also the first help on the floor after go-live. A colleague explaining at the line works better than a phone number.',
+          hint: 'Think about who an operator turns to first when something goes wrong at the line.',
         },
         {
           q: 'The night shift of a meat processor has to work with the new MES on Monday. How do you best train the operators?',
@@ -3596,11 +3670,16 @@ export default {
       said: 'What you hear from a planner two months after go-live: “The system is fine for the bookkeeping. The real planning I still do in my own sheet.”',
       recall: [
         {
-          q: 'A line confirms 44 of its 80 orders within the shift. What percentage is that?',
-          number: 55,
-          tolerance: 0.5,
-          unit: '%',
-          why: '44 / 80 = 0.55, so 55%.',
+          q: 'A line confirms its orders in the MES in one batch the next morning. The weekly report shows that each order has been confirmed. Which conclusion is sound?',
+          options: [
+            'The report misses timing: during the shift the system was still out of date',
+            'The report shows use: the orders are in, so the line has adopted the system',
+            'The report misses money: a benefit in euros is what shows if they use it',
+            'The report shows a fault: the system cannot take confirmations during a shift',
+          ],
+          answer: 'The report misses timing: during the shift the system was still out of date',
+          why: 'Usage data also shows when something was recorded. Orders entered after the fact mean the system does not yet follow the work, even if each order ends up in it.',
+          hint: 'Ask what the report measures, and what it leaves open.',
         },
         {
           q: 'Months after go-live the planners still run their own Excel list next to the new MES. What do you call that, and what does it tell you?',
