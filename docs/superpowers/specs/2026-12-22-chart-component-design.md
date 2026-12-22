@@ -47,15 +47,15 @@ A chart sits in the module's picture file, `src/content/courses/pictures/<module
 | `small: true` | panels two by two, one key below | 2 to 6 panels, one series each; without it 2 to 4 panels, one under the other |
 | `type` | `line`; `columns` (upright, for time); `bars` (lying, for names); `dots` (one dot per case) | a panel may have its own type |
 | `axis` | `min`, `max`, `step`, optional `unit` | 2 to 5 whole steps (dots 6), numbers of at most 6 characters, unit 14 |
-| `decimals` | 0 or 1 | a value or axis number that needs more is an error |
-| `x` | `from` (week 1, 2, 3...) or `labels`; `title` on a line chart. Dots have no `x` | label length: line 5, bars 22 (small 7), columns 28 divided by the number of groups, at most 12 |
-| `series` | `look`, `label`, `values` | line and dots 1 or 2, bars and columns up to 4; line 24 points (`null` leaves a gap), bars and columns 6 groups, dots 40 cases |
-| `look` | `solid` actual, `outline` plan, `hatched` forecast, `light` last year | two series never share a look |
+| `decimals` | 0 or 1 | a value, axis number or step that needs more is an error |
+| `x` | `from` (week 1, 2, 3...) or `labels`; `title` on a line chart. Dots have no `x` | label length: line 5, bars 22 (small 7), columns 28 divided by the number of groups, at most 12. Month or number labels on a line or column chart go in even steps, so time is never squeezed |
+| `series` | `look`, `label`, `values` | line and dots 1 or 2, bars and columns up to 4; line 24 points, bars and columns 6 groups, dots 40 cases. `null` is a missing value on a line or column chart: it leaves a gap, and the words say "no value". No two series with one name |
+| `look` | `solid` actual, `outline` plan, `hatched` forecast, `light` last year | two series never share a look; dots have only `solid` and `outline` |
 | `refs` | labelled straight lines: `role` `average`, `limit`, `target` or `action`, and `at` | 3; two limits at most, one of the others |
-| `marks` | `at: [17]` rings points or bars (a second one is a square); `from` and `to` shade a stretch; `after: 6` breaks the line | 3; stretch and break only on a line chart |
+| `marks` | `at: [17]` rings points or bars (a second one is a square); `from` and `to` shade a stretch; `after: 6` breaks the line | 3; stretch and break only on a line chart; on bars and columns one ring per bar |
 | `cut: true` | bars or columns whose axis does not hold zero, as a bad example | an error on an axis that does hold zero |
 
-**The validator** checks all of this, plus: unknown fields at every level, both languages everywhere, no `<` or `>`, values on the axis, bars from zero unless `cut`, and a mark on a point that has a value. In a small chart one name has one look. Broken data gives errors and never throws.
+**The validator** checks all of this, plus: unknown fields at every level, both languages everywhere, no `<` or `>`, no list with an empty place, no word too long to wrap in a title or name, values on the axis, bars from zero unless `cut`, and a mark on a point that has a value. In a small chart one name has one look. Broken data gives errors and never throws.
 
 **Labels and the lesson text.** Series, reference line and mark names must occur in the lesson, like today's picture labels. Titles, units, x labels and numbers are exempt.
 

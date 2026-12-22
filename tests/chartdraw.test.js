@@ -92,3 +92,100 @@ test('every ch- class in the drawing has a style, with tokens only', () => {
   assert.ok(block.includes('@media (forced-colors: active)'));
   assert.ok(block.length > 500 && !/#[0-9a-f]{3,6}\b|rgb\(/i.test(block));
 });
+
+test('points, bars, lines and rings stand where the axis says', () => {
+  const L = (x) => ({ nl: x, en: x });
+  const at = (pic, cls) => chartLayout({ kind: 'chart', title: L('t'), ...pic }, 'en').items.filter((i) => i.attrs.class.split(' ').includes(cls)).map((i) => i.attrs);
+  const line = { type: 'line', x: { from: 1 }, axis: { min: 0, max: 10, step: 5 }, series: [{ look: 'solid', label: L('a'), values: [0, 5, null, 10, 10] }], refs: [{ role: 'average', at: 5, label: L('r') }], marks: [{ at: [4], label: L('m') }] };
+  const grid = at(line, 'ch-grid').map((a) => a.y1); // 0, 5, 10
+  assert.ok(grid[0] > grid[1] && grid[1] > grid[2], 'more is higher');
+  const dots = at(line, 'ch-dot-solid').slice(0, 4);
+  assert.deepEqual(dots.map((d) => d.cy), [grid[0], grid[1], grid[2], grid[2]]);
+  const step = dots[1].cx - dots[0].cx;
+  assert.ok(Math.abs(dots[2].cx - dots[1].cx - 2 * step) < 0.3 && Math.abs(dots[3].cx - dots[2].cx - step) < 0.3, 'equal time, equal room; the gap keeps its place');
+  assert.equal(at(line, 'ch-line').length, 3, 'two runs around the gap, one sample');
+  assert.equal(at(line, 'ch-ref')[0].y1, grid[1]);
+  assert.deepEqual([at(line, 'ch-ring')[0].cx, at(line, 'ch-ring')[0].cy], [dots[2].cx, dots[2].cy]);
+  const cols = { type: 'columns', x: { labels: [L('a'), L('b')] }, axis: { min: 0, max: 100, step: 50 }, series: [{ look: 'solid', label: L('a'), values: [50, 100] }] };
+  const rows = at(cols, 'ch-grid').map((a) => a.y1);
+  assert.deepEqual(at(cols, 'ch-bar').slice(0, 2).map((b) => [b.y, b.y + b.height]), [[rows[1], rows[0]], [rows[2], rows[0]]]);
+});
+
+const L = (x) => ({ nl: x, en: x });
+const itemsOf = (pic) => {
+  const full = { kind: 'chart', title: L('t'), ...pic };
+  const errs = [];
+  checkChart(full, 'x', errs);
+  assert.deepEqual(errs, []);
+  return chartLayout(full, 'en').items;
+};
+const has = (i, cls) => i.attrs.class.split(' ').includes(cls);
+const cols = (values, over = {}) => ({ type: 'columns', x: { labels: values.map((_, i) => L(`g${i}`)) }, axis: { min: 0, max: 100, step: 50 }, series: [{ look: 'solid', label: L('a'), values }], ...over });
+
+test('no reference line runs through a number on a column', () => {
+  const items = itemsOf(cols([72, 40], { refs: [{ role: 'target', at: 80, label: L('r') }] }));
+  const number = items.findIndex((i) => i.text === '72');
+  assert.ok(number > items.findLastIndex((i) => has(i, 'ch-ref') && i.attrs.x2 - i.attrs.x1 > 100), 'the number is drawn after the line');
+});
+
+test('a ring has an edge and no box, so the bar runs on inside it', () => {
+  for (const name of ['months', 'varb', 'regress']) {
+    assert.equal(of(name, 'ch-case-box').length, 0, name);
+    assert.ok(of(name, 'ch-case-ring').length >= 1, name);
+  }
+});
+
+test('on a low column the ring stands above the number, and above the base under zero', () => {
+  const items = itemsOf(cols([3, 90], { marks: [{ at: [1, 2], label: L('m') }] }));
+  const base = Math.max(...items.filter((i) => has(i, 'ch-grid')).map((i) => i.attrs.y1));
+  const [low, high] = items.filter((i) => has(i, 'ch-ring')).map((i) => i.attrs.cy);
+  assert.ok(low + 7.5 <= items.find((i) => i.text === '3').attrs.y - 14 + 1, 'clear of the number');
+  assert.ok(Math.abs(high - (base - 11)) < 0.2, 'a high column keeps its ring at the base');
+  const signed = itemsOf(cols([-2, 15], { axis: { min: -20, max: 20, step: 10 }, marks: [{ at: [1], label: L('m') }] }));
+  const zero = signed.filter((i) => has(i, 'ch-grid'))[2].attrs.y1;
+  assert.ok(Math.abs(signed.find((i) => has(i, 'ch-ring')).attrs.cy - (zero - 11)) < 0.2);
+});
+
+test('a missing column is not drawn as zero', () => {
+  const items = itemsOf(cols([50, null, 0]));
+  assert.equal(items.filter((i) => has(i, 'ch-bar')).length, 1 + 1, 'one column and the key sample');
+  assert.equal(items.filter((i) => has(i, 'ch-zero')).length, 1, 'only the real zero');
+  assert.ok(!/NaN|null/.test(JSON.stringify(items)));
+});
+
+test('a point between gaps shows in a small line chart with many points', () => {
+  const lone = Array.from({ length: 13 }, (_, i) => (i === 4 ? 5 : null));
+  const series = (values) => [{ look: 'solid', label: L('a'), values }];
+  const items = itemsOf({ type: 'line', small: true, x: { from: 1 }, axis: { min: 0, max: 10, step: 5 }, panels: [{ title: L('a'), series: series(lone) }, { title: L('b'), series: series(Array(13).fill(5)) }] });
+  assert.equal(items.filter((i) => has(i, 'ch-dot-solid')).length, 1 + 1, 'the lone point and the key sample');
+});
+
+test('on a cut axis below zero the value further from the top of the axis has the shorter bar', () => {
+  const axis = { min: -80, max: -60, step: 10 };
+  const [a, b] = itemsOf(cols([-61, -79], { axis, cut: true })).filter((i) => has(i, 'ch-bar'));
+  assert.ok(a.attrs.height < b.attrs.height, 'columns');
+  const [c, d] = itemsOf({ type: 'bars', cut: true, axis, x: { labels: [L('a'), L('b')] }, series: [{ look: 'solid', label: L('a'), values: [-61, -79] }] }).filter((i) => has(i, 'ch-bar'));
+  assert.ok(c.attrs.width < d.attrs.width, 'bars');
+});
+
+test('a reference line lies flat in the key, also for upright lines', () => {
+  for (const name of ['summary', 'regress', 'pairs']) {
+    const flat = chartLayout(CHARTS[name], 'en').items.filter((i) => has(i, 'ch-ref') && i.attrs.x1 === 2 && i.attrs.x2 === 30);
+    assert.ok(flat.length >= 1 && flat.every((i) => i.attrs.y1 === i.attrs.y2), name);
+  }
+});
+
+test('the styles: thin edges, a lighter look that is lighter, and system colours in high contrast', () => {
+  const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const block = css.slice(css.indexOf('/* Charts (src/ui/chart.js)'), css.indexOf('/* End of charts */'));
+  const [normal, forced] = block.split('@media (forced-colors: active)');
+  assert.match(normal, /\.ch-case \{ stroke: var\(--card\); stroke-width: 3; \}/);
+  assert.match(normal, /\.ch-ref-target \{ stroke-width: 2; \}/);
+  assert.match(normal, /\.ch-line-light \{ stroke: color-mix\(in srgb, var\(--ink-2\) 70%, var\(--card\)\); \}/);
+  assert.match(normal, /\.ch-dot-light \{[^}]*fill: color-mix\(in srgb, var\(--ink-2\) 70%, var\(--card\)\); \}/);
+  // a reel card is narrower than a plain card: without this, chart text is under 12 px on a 320 px phone
+  assert.match(normal, /@media \(max-width: 349px\) \{ \.reel-card:has\(\.chart\) \{ padding-left: 8px; padding-right: 8px; \} \}/);
+  assert.match(forced, /\.ch-bar-light \{ fill: CanvasText; \}/);
+  assert.match(forced, /\.ch-grid \{ stroke: CanvasText; stroke-opacity: 0\.35; \}/);
+  assert.match(forced, /\.ch-band \{ fill: none; \}/);
+});

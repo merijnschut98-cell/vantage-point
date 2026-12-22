@@ -1756,25 +1756,30 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .ch-line { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .ch-line-solid { stroke: var(--accent-dark); }
 .ch-line-hatched { stroke-dasharray: 5 5; }
+.ch-line-light { stroke: color-mix(in srgb, var(--ink-2) 70%, var(--card)); }
 .ch-dot-solid { fill: var(--accent-dark); }
 .ch-dot-outline { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.5; }
-.ch-dot-light, .ch-dot-hatched { fill: var(--ink-2); }
+.ch-dot-hatched { fill: var(--ink-2); }
+.ch-dot-light { fill: var(--ink-2); fill: color-mix(in srgb, var(--ink-2) 70%, var(--card)); }
 .ch-bar { stroke: var(--ink-2); stroke-width: 1.5; fill: var(--card); }
 .ch-bar-solid { fill: var(--accent-dark); stroke: var(--accent-dark); }
 .ch-bar-light { fill: var(--ink-2); fill-opacity: 0.35; }
 .ch-hatch { stroke: var(--ink-2); stroke-width: 1.5; }
 .ch-zero { stroke: var(--accent-dark); stroke-width: 3; }
-.ch-case { stroke: var(--card); stroke-width: 5; }
-.ch-case-box { fill: var(--card); }
+.ch-case { stroke: var(--card); stroke-width: 3; }
+.ch-case-ring { fill: none; stroke: var(--card); stroke-width: 5; }
 .ch-case-dot { stroke-width: 1.5; }
 .ch-ref { stroke: var(--ink); stroke-width: 1.5; }
 .ch-ref-average { stroke-dasharray: 10 4; }
 .ch-ref-limit { stroke-dasharray: 2 3; }
-.ch-ref-target { stroke-width: 2.5; }
+.ch-ref-target { stroke-width: 2; }
 .ch-ref-action { stroke-dasharray: 10 3 2 3; }
 .ch-break { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 3; }
 .ch-ring, .ch-bracket { fill: none; stroke: var(--ink); stroke-width: 2; }
 .ch-band { fill: var(--tint); }
+/* A reel card is narrower than a plain card; on the smallest phones a card with a chart has less padding at the sides,
+   its Back and Next row with it, so chart text stays 12 px or more. */
+@media (max-width: 349px) { .reel-card:has(.chart) { padding-left: 8px; padding-right: 8px; } }
 .chart-numbers { margin: 8px auto 0; max-width: 340px; }
 .chart-numbers > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--ink-2); font-size: var(--text-sm); }
 @media (forced-colors: active) {
@@ -1782,8 +1787,11 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
   .ch-halo { stroke: Canvas; }
   .ch-line, .ch-bar, .ch-hatch, .ch-axis, .ch-tick, .ch-ref, .ch-ring, .ch-bracket, .ch-break, .ch-zero, .ch-dot-outline { stroke: CanvasText; }
   .ch-bar-solid, .ch-dot-solid, .ch-dot-light, .ch-dot-hatched { fill: CanvasText; }
-  .ch-bar-outline, .ch-bar-hatched, .ch-dot-outline, .ch-case-box { fill: Canvas; }
-  .ch-case { stroke: Canvas; }
+  .ch-bar-outline, .ch-bar-hatched, .ch-dot-outline { fill: Canvas; }
+  .ch-case, .ch-case-ring { stroke: Canvas; }
+  .ch-bar-light { fill: CanvasText; }
+  .ch-grid { stroke: CanvasText; stroke-opacity: 0.35; }
+  .ch-band { fill: none; }
 }
 /* End of charts */
 .film-end { margin: 16px 0 0; }

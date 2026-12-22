@@ -803,7 +803,7 @@ export function renderLesson(app, params, root) {
             if (wolf) wolf.classList.add('ken-peek-up'); // never with flip (guide.js)
           }
         }
-        el.replaceChildren(...body.filter(Boolean), ...(peek ? [peek] : []), ...(row ? [row] : []));
+        el.replaceChildren(...body.flat(Infinity).filter(Boolean), ...(peek ? [peek] : []), ...(row ? [row] : [])); // picturesOf gives lists
         if (strips[i]) attachStrip(i);
       }
 

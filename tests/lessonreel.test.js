@@ -1056,3 +1056,23 @@ test('the film card of the last part closes the lesson: said line and figure, ea
     assert.equal([...card.querySelectorAll('.figure-wrap')].filter((n) => !n.className.includes('film-box')).length, 1);
   } finally { globalThis.fetch = realFetch; }
 });
+
+// picturesOf gives a list per block; the reel appends its card body with replaceChildren, which would print a list as text.
+test('a picture on a reel card is a figure, not the text of a list', async () => {
+  const { REEL_MODULES } = await import('../src/core/reel.js');
+  const picture = { id: 'pm.approach.families.map', alt: 'A table of method families.', after: 0 };
+  const withPicture = { ...mod, lessons: [{ ...lessonNl, pictures: [picture] }, ...mod.lessons.slice(1)] };
+  REEL_MODULES.push('pm.approach'); // a module with a picture file
+  try {
+    const { app } = fakeApp(withParts(done(), {}), withPicture);
+    const root = document.createElement('div');
+    stops.push(renderLesson(app, params('pm.approach'), root));
+    for (let i = 0; i < 20 && !root.querySelector('.trail-go'); i++) await tick();
+    root.querySelector('.trail-go').click();
+    key('PageDown');
+    const figures = () => cardsOf(root).flatMap((c) => [...c.querySelectorAll('.picture')]);
+    if (!figures().length) { const pre = cur(root); tap(pre, lessonNl.pre[0].options[0]); key('PageDown'); }
+    for (const card of cardsOf(root)) assert.ok(!card.textContent.includes('[object'), 'no list printed as text');
+    assert.equal(figures().length, 1);
+  } finally { REEL_MODULES.pop(); }
+});

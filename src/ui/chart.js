@@ -29,6 +29,7 @@ export function chartLayout(pic, lang) {
     if (look === 'hatched') for (let k = 6; k < w + h; k += 6) { const a = Math.max(0, k - h), b = Math.min(k, w); if (b - a > 1) line('ch-hatch', x + a, top + k - a, x + b, top + k - b); }
   };
   const ring = (n, cx, cy) => (n === 0 ? add('circle', 'ch-ring', { cx, cy, r: 7.5 }) : add('rect', 'ch-ring', { x: cx - 7, y: cy - 7, width: 14, height: 14 }));
+  const casedRing = (n, cx, cy) => { add(n === 0 ? 'circle' : 'rect', 'ch-case-ring', n === 0 ? { cx, cy, r: 7.5 } : { x: cx - 7, y: cy - 7, width: 14, height: 14 }); ring(n, cx, cy); };
   const bracket = (a, b, top) => poly('ch-bracket', [[a, top + 6], [a, top], [b, top], [b, top + 6]]);
   const atMarks = (p) => (p.marks || []).filter((m) => m.at).map((m, n) => ({ ...m, n }));
   const casedRef = (r, ...a) => { line('ch-case', ...a); line(`ch-ref ch-ref-${r.role}`, ...a); };
@@ -47,7 +48,8 @@ export function chartLayout(pic, lang) {
     for (const s of p.series) {
       let run = []; const flush = () => { if (run.length > 1) poly(`ch-line ch-line-${s.look}`, run); run = []; };
       s.values.forEach((v, i) => { if (v === null) flush(); else run.push([X(i), Y(v)]); if (cut && cut.after === i + 1) flush(); }); flush();
-      if (!small || n <= 12) s.values.forEach((v, i) => { if (v !== null) dot(X(i), Y(v), s.look); });
+      const alone = (i) => (i === 0 || s.values[i - 1] === null || (cut && cut.after === i)) && (i === n - 1 || s.values[i + 1] === null || (cut && cut.after === i + 1));
+      s.values.forEach((v, i) => { if (v !== null && (!small || n <= 12 || alone(i))) dot(X(i), Y(v), s.look); });
     }
     for (const m of atMarks(p)) for (const i of m.at) ring(m.n, X(i - 1), Y(p.series[(m.series || 1) - 1].values[i - 1]));
     y = top + h + 4;
@@ -66,7 +68,7 @@ export function chartLayout(pic, lang) {
     const pad = Math.ceil(Math.max(...tl.map(wid)) / 2) + 1;
     const x0 = ox + (beside ? Math.max(pad, Math.max(...p.x.labels.map((l) => wid(say(l)))) + 8) : pad);
     const x1 = ox + w - (beside && !small ? Math.max(pad, Math.max(...p.x.labels.map((_, i) => wid(vals(i)))) + 8) : pad);
-    const X = (v) => x0 + ((v - p.axis.min) / (p.axis.max - p.axis.min)) * (x1 - x0); const base = X(p.cut ? p.axis.min : 0);
+    const X = (v) => x0 + ((v - p.axis.min) / (p.axis.max - p.axis.min)) * (x1 - x0); const base = X(p.cut ? (p.axis.max < 0 ? p.axis.max : p.axis.min) : 0);
     const bh = k === 1 ? 14 : 11, body = k * bh + (k - 1) * 2, rowH = beside ? Math.max(LH, body) + 4 : LH + 4 + body + 8, top = y, bottom = top + p.x.labels.length * rowH;
     t.forEach((v, i) => { if (small && i && i < t.length - 1 && v !== 0) return; line('ch-grid', X(v), top, X(v), bottom); if (!(small && v === 0 && i && i < t.length - 1)) text(tl[i], X(v), bottom + 2, 'ch-muted', 'middle'); });
     p.x.labels.forEach((l, i) => {
@@ -75,22 +77,28 @@ export function chartLayout(pic, lang) {
       p.series.forEach((s, j) => { const v = X(s.values[i]); bar(Math.min(base, v), b0 + j * (bh + 2), Math.abs(v - base), bh, s.look); });
       line('ch-axis', base, b0 - 3, base, b0 + body + 3);
       for (const r of p.refs || []) casedRef(r, X(r.at), b0 - 3, X(r.at), b0 + body + 3);
-      for (const m of atMarks(p)) if (m.at.includes(i + 1)) { const j = (m.series || 1) - 1, v = p.series[j].values[i], d = v < 0 ? -1 : 1; let c = X(v) + d * 11; if (c + 8 > x1 + pad || c - 8 < x0 - pad) c = X(v) - d * 11; add('rect', 'ch-case-box', { x: c - 8.5, y: b0 + j * (bh + 2) + bh / 2 - 8.5, width: 17, height: 17 }); ring(m.n, c, b0 + j * (bh + 2) + bh / 2); }
+      for (const m of atMarks(p)) if (m.at.includes(i + 1)) { const j = (m.series || 1) - 1, v = p.series[j].values[i], d = v < 0 ? -1 : 1; let c = X(v) + d * 11; if (c + 8 > x1 + pad || c - 8 < x0 - pad) c = X(v) - d * 11; casedRing(m.n, c, b0 + j * (bh + 2) + bh / 2); }
     });
     y = bottom + LH + 6;
   }
   function columnPlot(p, ox, w, small) { // standing bars, for time
     const sg = isSigned(p), t = ticksOf(p.axis), tl = t.map((v) => num(p, v, sg)), n = p.x.labels.length, k = p.series.length;
     const x0 = ox + Math.max(...tl.map(wid)) + 8, x1 = ox + w - 4, h = small ? 64 : 120; const group = (x1 - x0) / n, bw = Math.min(28, (group * 0.78 - (k - 1) * 2) / k);
-    const widest = Math.max(...p.series.flatMap((s) => s.values.map((v) => wid(num(p, v, sg))))); const show = !small && widest <= (k === 1 ? group : bw + 2);
-    const top = y + (show ? LH : 0); const Y = (v) => top + h - ((v - p.axis.min) / (p.axis.max - p.axis.min)) * h; const base = Y(p.cut ? p.axis.min : 0);
+    const widest = Math.max(...p.series.flatMap((s) => s.values.map((v) => (v === null ? 0 : wid(num(p, v, sg)))))); const show = !small && widest <= (k === 1 ? group : bw + 2);
+    const top = y + (show ? LH : 0); const Y = (v) => top + h - ((v - p.axis.min) / (p.axis.max - p.axis.min)) * h; const base = Y(p.cut ? (p.axis.max < 0 ? p.axis.max : p.axis.min) : 0);
     t.forEach((v, i) => { if (small && i && i < t.length - 1) return; line('ch-grid', x0, Y(v), x1, Y(v)); text(tl[i], x0 - 5, Y(v) - 10, 'ch-muted', 'end'); });
     const below = p.axis.min < 0 ? LH : 0;
     p.x.labels.forEach((l, i) => { const gx = x0 + i * group + (group - k * bw - (k - 1) * 2) / 2;
-      p.series.forEach((s, j) => { const v = s.values[i], yy = Y(v), x = gx + j * (bw + 2); bar(x, Math.min(base, yy), bw, Math.abs(yy - base), s.look); if (show) text(num(p, v, sg), x + bw / 2, v < 0 ? yy + 1 : yy - LH, 'ch-halo ch-bold', 'middle'); });
-      if (!small || i === 0 || i === n - 1) text(say(l), x0 + (i + 0.5) * group, top + h + 4 + (show ? below : 0), 'ch-muted', 'middle');
-      for (const m of atMarks(p)) if (m.at.includes(i + 1)) { const j = (m.series || 1) - 1, x = gx + j * (bw + 2) + bw / 2; const c = base + (p.series[j].values[i] < 0 ? 11 : -11); add('rect', 'ch-case-box', { x: x - 8.5, y: c - 8.5, width: 17, height: 17 }); ring(m.n, x, c); } });
+      p.series.forEach((s, j) => { const v = s.values[i]; if (v === null) return; const yy = Y(v), x = gx + j * (bw + 2); bar(x, Math.min(base, yy), bw, Math.abs(yy - base), s.look); });
+      if (!small || i === 0 || i === n - 1) text(say(l), x0 + (i + 0.5) * group, top + h + 4 + (show ? below : 0), 'ch-muted', 'middle'); });
     line('ch-axis', x0, base, x1, base); for (const r of p.refs || []) casedRef(r, x0, Y(r.at), x1, Y(r.at));
+    p.x.labels.forEach((_, i) => p.series.forEach((s, j) => { // numbers and rings last, so no line runs through them
+      const v = s.values[i]; if (v === null) return;
+      const yy = Y(v), neg = v < 0, x = x0 + i * group + (group - k * bw - (k - 1) * 2) / 2 + j * (bw + 2) + bw / 2;
+      if (show) text(num(p, v, sg), x, neg ? yy + 1 : yy - LH, 'ch-halo ch-bold', 'middle');
+      const c = Math.abs(yy - base) >= 24 ? base + (neg ? 11 : -11) : neg ? base - 11 : yy - (show ? LH : 0) - 10;
+      for (const m of atMarks(p)) if ((m.series || 1) - 1 === j && m.at.includes(i + 1)) casedRing(m.n, x, c);
+    }));
     y = top + h + 4 + LH + (show ? below : 0) + 4;
   }
   function dotPlot(p, ox, w, small) { // one dot per case, stacked where they would touch
@@ -109,7 +117,7 @@ export function chartLayout(pic, lang) {
   // the key: a sample and its name per row
   const drawKey = (rows) => { for (const e of rows) { const cy = y + LH / 2 + 2; const ls = wrap(e.label, 30);
     if (e.look) { if (e.type === 'line') { poly(`ch-line ch-line-${e.look}`, [[2, cy], [30, cy]]); dot(16, cy, e.look); } else if (e.type === 'dots') add('circle', `ch-case-dot ch-dot-${e.look}`, { cx: 16, cy, r: 4 }); else bar(2, cy - 6, 28, 12, e.look); }
-    else if (e.role) (e.up ? line(`ch-ref ch-ref-${e.role}`, 16, cy - 8, 16, cy + 8) : line(`ch-ref ch-ref-${e.role}`, 2, cy, 30, cy));
+    else if (e.role) line(`ch-ref ch-ref-${e.role}`, 2, cy, 30, cy);
     else if (e.ring !== undefined) ring(e.ring, 16, cy); else if (e.band) bracket(4, 28, cy - 3); else line('ch-break', 16, cy - 8, 16, cy + 8);
     ls.forEach((l, i) => text(l, 38, y + i * LH)); y += ls.length * LH + 2; } };
 
