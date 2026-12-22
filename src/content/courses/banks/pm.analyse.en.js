@@ -310,14 +310,14 @@ export default {
       },
       "q": "You split the same 50 returns in four ways. Which group is furthest above its share of the orders?",
       "options": [
-        "North region: 20 of the returns, 10% of the orders",
+        "South region: 20 of the returns, 10% of the orders",
         "Night shift crew: 35 of the returns, 60% of the orders",
         "Web shop: 40 of the returns, 80% of the orders",
         "Export: 15 of the returns, 25% of the orders"
       ],
-      "answer": "North region: 20 of the returns, 10% of the orders",
+      "answer": "South region: 20 of the returns, 10% of the orders",
       "hint": "Turn the returns into a share of 50 first.",
-      "why": "North has 20 / 50 = 40% of the returns from 10% of the orders. The night shift has 70% from 60%, the web shop 80% from 80% and export 30% from 25%. A concentration is measured against the group’s share, not by its count."
+      "why": "South has 20 / 50 = 40% of the returns from 10% of the orders. The night shift has 70% from 60%, the web shop 80% from 80% and export 30% from 25%. A concentration is measured against the group’s share, not by its count."
     },
     {
       "id": "b16",

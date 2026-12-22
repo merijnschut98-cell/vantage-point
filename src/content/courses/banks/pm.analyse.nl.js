@@ -310,14 +310,14 @@ export default {
       },
       "q": "Je splitst dezelfde 50 retouren op vier manieren uit. Welke groep zit het verst boven haar aandeel in de orders?",
       "options": [
-        "Regio Noord: 20 van de retouren, 10% van de orders",
+        "Regio Zuid: 20 van de retouren, 10% van de orders",
         "Nachtdienst: 35 van de retouren, 60% van de orders",
         "Webwinkel: 40 van de retouren, 80% van de orders",
         "Export: 15 van de retouren, 25% van de orders"
       ],
-      "answer": "Regio Noord: 20 van de retouren, 10% van de orders",
+      "answer": "Regio Zuid: 20 van de retouren, 10% van de orders",
       "hint": "Reken de retouren eerst om naar een aandeel van 50.",
-      "why": "Noord heeft 20 / 50 = 40% van de retouren uit 10% van de orders. De nachtdienst 70% uit 60%, de webwinkel 80% uit 80% en export 30% uit 25%. Een concentratie meet je tegen het aandeel van de groep, niet aan het aantal."
+      "why": "Zuid heeft 20 / 50 = 40% van de retouren uit 10% van de orders. De nachtdienst 70% uit 60%, de webwinkel 80% uit 80% en export 30% uit 25%. Een concentratie meet je tegen het aandeel van de groep, niet aan het aantal."
     },
     {
       "id": "b16",
