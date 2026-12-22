@@ -11,6 +11,7 @@ import { applyLesson, applyPart, applyTopUp, lessonCards, seriesOf, partQuiz, pa
 import { metaOf, placeOf, loadOpeners, loadPictures } from '../content/courses/index.js';
 import { pictureSvg } from './picture.js';
 import { chartFigure } from './chart.js';
+import { hasChart, withCharts } from '../core/chart.js';
 import { openerCard } from './opener.js';
 import { placeLabel } from './coursehome.js';
 import { lessonView } from './lessonview.js';
@@ -206,7 +207,7 @@ export function renderLesson(app, params, root) {
     const meta = metaOf(moduleId);
     title.textContent = lesson.title;
     // v18 G1: the pictures load only for a lesson that lists them; without them the reading stands alone
-    const pics = lesson.pictures && lesson.pictures.length ? loadPictures(moduleId).catch(() => ({})) : Promise.resolve({});
+    const pics = (lesson.pictures && lesson.pictures.length) || (lesson.practice || []).some(hasChart) ? loadPictures(moduleId).catch(() => ({})) : Promise.resolve({});
     return pics.then((pictures) => { if (seq === app.navSeq) run(lesson, meta, glossary([{ ...mod, id: moduleId }]), mod, pictures); });
   }).catch(fail);
   return () => { closeFilms(); if (voiceLive) { voiceLive.cleanup(); voiceLive = null; } if (reelStop) { reelStop(); reelStop = null; } if (onLeave) onLeave(); };
@@ -214,6 +215,7 @@ export function renderLesson(app, params, root) {
   function run(lesson, meta, terms = [], mod = { lessons: [] }, pictures = {}) {
     // The pictures that sit after a teach block (or 'example'): figure with the drawing, alt text on the svg.
     const picturesOf = (after) => picturesAfter(lesson, after).filter((p) => pictures[p.id]).map((p) => pictureFigure(t, pictures[p.id], app.lang, p.alt));
+    const charted = (questions) => withCharts(questions, pictures); // a question whose chart did not load is not asked
     const filmLink = (level) => (filmAtEnd(lesson) ? h('div', { class: 'film-end' }, filmButton(app, lesson.film, level, { video: true, labelKey: 'filmAlso' })) : null);
     // Remembered, so the course home can bring him back here if he leaves (v16).
     app.setState(markOpened(app.state, subject, lesson.id, Date.now()));
@@ -431,7 +433,7 @@ export function renderLesson(app, params, root) {
         const box = h('div', {});
         show(box);
         renderQuiz(app, {
-          questions: partQuizFor(lesson, pi, mod, guesses),
+          questions: charted(partQuizFor(lesson, pi, mod, guesses)),
           termsOf: () => terms,
           onBack: () => { stage = 'read'; item = partItems(pi).length - 1; draw(); },
           onDone: (firstTry, sure) => finishPart(firstTry, sure),
@@ -524,7 +526,7 @@ export function renderLesson(app, params, root) {
       main.classList.remove('reel-on');
       window.scrollTo(0, 0);
       const rec = lessonsNow()[lesson.id] || {};
-      const pending = rec.passed ? seriesOf(rec, lessonCards(lesson, { earlier: earlierOf(lesson, mod) })).length : 0;
+      const pending = rec.passed ? seriesOf(rec, charted(lessonCards(lesson, { earlier: earlierOf(lesson, mod) }))).length : 0;
       const model = trailModel(app.state, meta, lesson, { filmMain: filmIsMain(lesson), pending });
       main.replaceChildren(...[placeText ? h('p', { class: 'lesson-place muted small' }, placeText) : null,
         lessonTrail(app, { lesson, model, onStart: (card) => openReel(card) })].filter(Boolean));
@@ -541,7 +543,7 @@ export function renderLesson(app, params, root) {
       const fromAgain = !!cards[startCard] && cards[startCard].kind === 'again';
       const answerable = (i) => !fromAgain && (passedAtOpen || !doneAtOpen.has(partIds[i]));
       const ai = cards.findIndex((c) => c.kind === 'again');
-      const pool = () => lessonCards(lesson, { earlier: earlierOf(lesson, mod) }); // no guesses: the guess-back question is a plain card
+      const pool = () => charted(lessonCards(lesson, { earlier: earlierOf(lesson, mod) })); // no guesses: the guess-back question is a plain card
       // The repeat series: what is pending in the record plus what was missed on a replay, in pool order, each once.
       const seriesNow = () => {
         const keep = new Set(seriesOf(lessonsNow()[lesson.id] || {}, pool()).map((q) => q.id));
@@ -754,7 +756,7 @@ export function renderLesson(app, params, root) {
           } else body.push(...exampleContent(() => unlock(i)), ...(lastRead(i) && isLastPart(i) ? endExtras() : []));
         } else if (c.kind === 'quiz') {
           el.classList.add('quiz-pane');
-          const questions = partQuizFor(lesson, c.part, mod, guesses);
+          const questions = charted(partQuizFor(lesson, c.part, mod, guesses));
           const first = !fromAgain && !passedAtOpen && !doneAtOpen.has(partIds[c.part]);
           const gatedCard = answerable(c.part);
           const box = h('div', { class: 'quiz-box' });
