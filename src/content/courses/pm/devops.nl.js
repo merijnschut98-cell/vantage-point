@@ -104,11 +104,16 @@ export default {
       said: 'Wat je hoort van een IT-manager: “Bij ons is elke release een weekendklus met pizza en zweet. Daarom doen we er maar vier per jaar.”',
       recall: [
         {
-          q: 'Een pipeline heeft een build van 2 minuten, tests van 9 minuten en installatie op de testomgeving van 4 minuten. Hoeveel minuten duurt het van commit tot testomgeving, als er geen wachttijd is?',
-          number: 15,
-          tolerance: 0.5,
-          unit: 'minuten',
-          why: '2 + 9 + 4 = 15 minuten. De stappen volgen elkaar op, dus je telt de tijden op.',
+          q: 'Een versie is op de testomgeving door de tests gekomen. Op vrijdag stelt een ontwikkelaar voor om de code voor de echte systemen opnieuw te bouwen, zodat de laatste kleine aanpassingen meekomen. Wat zeg je?',
+          options: [
+            'Akkoord: de buildstap maakt van de nieuwste code software die draait',
+            'Akkoord: de tests zijn deze week al geslaagd, dus ook voor die aanpassingen',
+            'Niet doen: die nieuwe build is een ander pakket dat niemand heeft getest',
+            'Niet doen: meer dan één build per week mag niet, dus dat wacht tot maandag',
+          ],
+          answer: 'Niet doen: die nieuwe build is een ander pakket dat niemand heeft getest',
+          hint: 'Waar hebben de tests eigenlijk naar gekeken?',
+          why: 'Een nieuwe build van nieuwere code is een nieuw pakket. Testresultaten horen bij het pakket dat getest is, dus de aanpassingen gaan eerst over de band.',
         },
         {
           q: 'Wat gebeurt er in een pipeline als een automatische test faalt?',
@@ -319,11 +324,16 @@ export default {
       said: 'Wat een tester zegt: “Die test is gewoon wankel, druk nog maar een keer op opnieuw. Meestal gaat hij dan wel.”',
       recall: [
         {
-          q: 'Een pipeline heeft 30 end-to-end-tests (tests die een hele handeling naspelen) van elk 30 seconden. Hoeveel minuten duren die samen, als ze na elkaar draaien?',
-          number: 15,
-          tolerance: 0.5,
-          unit: 'minuten',
-          why: '30 × 30 seconden = 900 seconden. 900 / 60 = 15 minuten.',
+          q: 'Een collega controleerde de functie voor de houdbaarheidsdatum met de hand toen die geschreven werd, en ze klopte. Maanden later past iemand de code eromheen aan. Wat voegt een unittest voor die functie in de pipeline dan toe?',
+          options: [
+            'Weinig: de functie is toen al gecontroleerd en ze bleek goed te werken',
+            'Veel: een foute datum valt nu al op, nog voordat die op een etiket komt',
+            'Weinig: een aanpassing eromheen laat de uitkomst van de functie zoals die was',
+            'Veel: het laat zien dat de etiketprinter en de database nog goed samenwerken',
+          ],
+          answer: 'Veel: een foute datum valt nu al op, nog voordat die op een etiket komt',
+          hint: 'Wat kan er gebeuren tussen de dag van de controle en nu?',
+          why: 'Een controle met de hand zegt alleen iets over die dag. De unittest herhaalt haar bij elke wijziging, zodat een bijwerking meteen opvalt.',
         },
         {
           q: 'Wat controleert een integratietest?',
@@ -545,11 +555,16 @@ export default {
       said: 'Wat je hoort van een ontwikkelaar: “Ik merge pas als mijn feature helemaal af is, anders maak ik de trunk kapot.”',
       recall: [
         {
-          q: 'Een team van 10 ontwikkelaars heeft per 4 weken 200 werkdagen. Elke 4 weken kosten merge-conflicten 18 ontwikkeldagen. Welk percentage van de capaciteit is dat, afgerond op hele procenten?',
-          number: 9,
-          tolerance: 0.6,
-          unit: '%',
-          why: '18 / 200 = 0,09, dus 9% van de capaciteit gaat naar samenvoegen.',
+          q: 'De branch van een ontwikkelaar is vier weken oud. Ze zegt dat het samenvoegen makkelijk wordt, omdat ze maar een paar regels veranderde. Hoe beoordeel je dat?',
+          options: [
+            'Ze heeft gelijk, want merge-conflicten komen van grote wijzigingen op een branch',
+            'Ze heeft gelijk, want versiebeheer past haar regels vanzelf in de trunk in',
+            'Ze heeft ongelijk, want een branch van die leeftijd kan niet meer terug in de trunk',
+            'Ze heeft ongelijk, want diezelfde regels kunnen intussen op de trunk veranderd zijn',
+          ],
+          answer: 'Ze heeft ongelijk, want diezelfde regels kunnen intussen op de trunk veranderd zijn',
+          hint: 'Denk aan wat er buiten haar branch gebeurt.',
+          why: 'De omvang van je eigen wijziging is maar de helft van het verhaal. Hoe langer de branch leeft, hoe meer anderen in de trunk veranderd hebben, misschien juist in jouw regels.',
         },
         {
           q: 'Een team zegt dat het continuous integration doet. Welke beschrijving past echt bij die werkwijze?',
@@ -1032,11 +1047,16 @@ export default {
       said: 'Wat een IT-manager zegt: “We halen alle deadlines, dus waarom zou ik DORA-cijfers bijhouden?”',
       recall: [
         {
-          q: 'Een team deed 12 deploys in productie; 3 daarvan moesten direct worden teruggedraaid. Wat is het faalpercentage van wijzigingen (change fail rate)?',
-          number: 25,
-          tolerance: 0.5,
-          unit: '%',
-          why: '3 / 12 = 0,25, dus 25% van de deploys had direct ingrijpen nodig.',
+          q: 'In één week brak een deployment het orderscherm en draaide het team hem terug. Twee dagen later had de internetprovider een storing en kwamen er geen orders binnen. Wat telt mee voor de failed deployment recovery time?',
+          options: [
+            'De storing van het orderscherm, want die kwam door iets wat het team live zette',
+            'De storing van de provider, want in die tijd konden gebruikers niets bestellen',
+            'Beide storingen, want het team moest beide keren iets doen om orders terug te krijgen',
+            'Geen van beide, want de eigen wijziging van het team is teruggedraaid en telt dan niet',
+          ],
+          answer: 'De storing van het orderscherm, want die kwam door iets wat het team live zette',
+          hint: 'Kijk waar elke storing vandaan kwam.',
+          why: 'De maat gaat over herstel van eigen deployments van het team die misgingen. Een rollback is zulk herstel; een storing bij een provider komt niet door een deployment.',
         },
         {
           q: 'Wat meet de doorlooptijd van een wijziging (change lead time) volgens DORA?',
@@ -1265,11 +1285,16 @@ export default {
       said: 'Wat je hoort in een overleg: “Onze gemiddelde doorlooptijd is ruim drie dagen, dus we zijn traag.” En dan blijkt het om één wijziging te gaan die twee weken op een handtekening wachtte.',
       recall: [
         {
-          q: 'Een team deed in 4 weken 40 deploys; 6 moesten direct worden teruggedraaid. Wat is het faalpercentage van wijzigingen?',
-          number: 15,
-          tolerance: 0.5,
-          unit: '%',
-          why: '6 / 40 = 0,15, dus 15%.',
+          q: 'Een team herstelt een kapotte deployment vaak na een kort bericht in de groepsapp, en niemand maakt een incident aan. Wat gebeurt er met de change fail rate die je uit de systemen haalt?',
+          options: [
+            'Hij lijkt slechter dan hij is, want een bericht in de app telt als extra storing',
+            'Hij lijkt beter dan hij is, want herstel dat niet in het systeem staat telt niet mee',
+            'Hij blijft kloppen, want de pipeline zelf legt al vast welke deployments stuk gingen',
+            'Hij blijft kloppen, want een snel herstelde deployment is niet echt mislukt',
+          ],
+          answer: 'Hij lijkt beter dan hij is, want herstel dat niet in het systeem staat telt niet mee',
+          hint: 'Waar komen de cijfers over mislukkingen vandaan?',
+          why: 'Mislukkingen lees je uit het incidentsysteem. Wat daar niet gemeld wordt, ontbreekt in de telling, hoe goed de pipeline de deployments ook vastlegt.',
         },
         {
           q: 'Waarom gebruik je voor doorlooptijden liever de mediaan dan het gemiddelde?',
@@ -1734,11 +1759,16 @@ export default {
       said: 'Wat een directeur zegt: “Prima, die DORA-cijfers. Dan zet ik per team een doel en wie het haalt, krijgt een bonus.”',
       recall: [
         {
-          q: 'Een wijziging staat 27 werkdagen van commit tot productie, waarvan 21 dagen in een wachtrij voor een controle. Welk percentage van de doorlooptijd is wachten op die controle, afgerond op hele procenten?',
-          number: 78,
-          tolerance: 1,
-          unit: '%',
-          why: '21 / 27 = 0,78, dus ongeveer 78% van de doorlooptijd zit in die ene wachtrij.',
+          q: 'Een team bouwt zijn software in minuten en installeert die in een uur, maar klare wijzigingen wachten op de maandelijkse releaseavond. De directie biedt geld om de doorlooptijd te verkorten. Waar stop je het in?',
+          options: [
+            'In een snellere buildserver, want de build is het begin van de hele keten',
+            'In een sneller installatiescript, want dat uur is de langste klus met de hand',
+            'In releasen zodra een wijziging klaar is, want daar wacht ze het allerlangst',
+            'In extra ontwikkelaars, want dan hoeven wijzigingen niet op vrije handen te wachten',
+          ],
+          answer: 'In releasen zodra een wijziging klaar is, want daar wacht ze het allerlangst',
+          hint: 'Volg één wijziging van begin tot eind en kijk op de klok.',
+          why: 'De maandelijkse avond houdt klaar werk weken vast. Een snellere build of installatie wint minuten, terwijl de wijziging nog op die datum wacht.',
         },
         {
           q: 'Een team praat over de capabilities van DORA. Wat bedoelt DORA daarmee?',
@@ -2187,11 +2217,16 @@ export default {
       said: 'Wat je hoort in een stuurgroep: “Kunnen we het nieuwe scherm al aanzetten voor één lijn, om te kijken wat de operators ervan vinden?” Het antwoord met flags: “Ja, morgen.”',
       recall: [
         {
-          q: 'Een systeem heeft 10 feature flags die elk aan of uit kunnen staan. Hoeveel combinaties zijn er in theorie?',
-          number: 1024,
-          tolerance: 0.5,
-          unit: 'combinaties',
-          why: 'Elke flag verdubbelt het aantal: 2 tot de macht 10 = 1.024. Daarom horen tijdelijke flags een einddatum te krijgen.',
+          q: 'Een systeem heeft een handvol feature flags. Voor een nieuwe plant een tester één test: de nieuwe flag aan, met de andere zoals ze vandaag staan. Wat zeg je?',
+          options: [
+            'Genoeg, want een flag schakelt zijn eigen code en laat de andere flags met rust',
+            'Genoeg, zolang de nieuwe flag een einddatum krijgt als het team hem aanmaakt',
+            'Te weinig, want een nieuwe flag kan één keer toevallig slagen, dus herhaal dat',
+            'Te weinig, want met andere standen van de overige flags kan hij anders werken',
+          ],
+          answer: 'Te weinig, want met andere standen van de overige flags kan hij anders werken',
+          hint: 'In hoeveel situaties kan de nieuwe code terechtkomen?',
+          why: 'Flags kunnen elkaar beïnvloeden. Eén test laat één combinatie zien, terwijl het aantal mogelijke combinaties met de nieuwe flag verdubbelt, dus kies de risicovolle om te testen.',
         },
         {
           q: 'Wat is het verschil tussen een deploy en een release?',
@@ -2421,11 +2456,16 @@ export default {
       said: 'Wat je hoort van een IT-architect: “Canary? Met dertig gebruikers is dat één kanarie. Daar leer je niks van.”',
       recall: [
         {
-          q: 'Een portaal heeft 5.000 gebruikers. Een canary release start bij 2%. Hoeveel gebruikers krijgen de nieuwe versie eerst?',
-          number: 100,
-          tolerance: 0.5,
-          unit: 'gebruikers',
-          why: '2% van 5.000 = 0,02 × 5.000 = 100 gebruikers. Gaat het mis, dan raakt het alleen hen.',
+          q: 'Een uur na de start van een canary release meldt de groep op de nieuwe versie wat fouten. Waar leg je die fouten naast voordat je de nieuwe versie de schuld geeft?',
+          options: [
+            'De fouten die vorige week in de testomgeving naar boven zijn gekomen',
+            'De fouten die gebruikers op de oude versie in datzelfde uur tegenkwamen',
+            'De fouten die per maand zijn toegestaan volgens de afspraak over beschikbaarheid',
+            'De fouten van de vorige release tijdens haar eerste uur, vorige maand',
+          ],
+          answer: 'De fouten die gebruikers op de oude versie in datzelfde uur tegenkwamen',
+          hint: 'Waaraan zie je of deze fouten nieuw zijn?',
+          why: 'Een canary werkt door oud en nieuw onder dezelfde omstandigheden te vergelijken. Geeft de oude versie in dat uur dezelfde fouten, dan ligt de oorzaak ergens anders.',
         },
         {
           q: 'Een team kiest voor blue-green deployment boven een rolling update. Wat is het grootste voordeel daarvan?',
@@ -2886,12 +2926,16 @@ export default {
       said: 'Wat je hoort op de vloer: “Bel de helpdesk maar weer, die zet hem wel uit en aan. Dat doen ze al een jaar.”',
       recall: [
         {
-          q: 'Een scanner valt om de week uit, twee jaar lang. Hoeveel incidenten zijn dat samen?',
-          number: 52,
-          tolerance: 0.5,
-          unit: 'incidenten',
-          hint: 'Tel de storingen per jaar en vermenigvuldig met het aantal jaren.',
-          why: 'Om de week is 26 per jaar, en 26 × 2 jaar = 52 incidenten. Misschien allemaal door hetzelfde ene probleem.',
+          q: 'De orderserver crashte vorige week en een herstart hielp; daarna gebeurde het niet meer. Een collega zegt dat er niets is voor problem management, want een probleem vraagt herhaalde storingen. Wat vind jij?',
+          options: [
+            'Terecht, want een enkele storing is een incident en is klaar na de herstart',
+            'Terecht, want problem management begint pas vanaf de derde melding erover',
+            'Onterecht, want een storing is zelf al een probleem en krijgt een eigen dossier',
+            'Onterecht, want een crash die niemand kan verklaren kan zo weer terugkomen',
+          ],
+          answer: 'Onterecht, want een crash die niemand kan verklaren kan zo weer terugkomen',
+          hint: 'Wat loste de herstart op, en wat bleef open?',
+          why: 'Eén incident is genoeg om een probleem te openen als de oorzaak onbekend is en het kan terugkomen. De herstart bracht de dienst terug, maar verklaarde niets.',
         },
         {
           q: 'Wat is in ITIL een probleem?',
@@ -3102,11 +3146,16 @@ export default {
       said: 'Wat je hoort van een plantmanager: “Volgens het rapport halen ze de SLA elke maand. Waarom staat mijn lijn dan steeds stil?”',
       recall: [
         {
-          q: 'Een dienst heeft 99,95% beschikbaarheid over twee maanden van samen 60 dagen (1.440 uur). Hoeveel minuten mag hij uitvallen, afgerond op hele minuten?',
-          number: 43,
-          tolerance: 0.6,
-          unit: 'minuten',
-          why: '0,05% van 1.440 uur = 0,72 uur. 0,72 × 60 = 43,2 minuten, afgerond 43.',
+          q: 'Een leverancier belooft 99,7% beschikbaarheid, gemeten over een kwartaal van 90 dagen, voor een fabriek die 24 uur per dag draait. Hoeveel uitval mag er ongeveer in dat kwartaal zijn?',
+          options: [
+            'Ongeveer 2,2 uur',
+            'Ongeveer 4,3 uur',
+            'Ongeveer 6,5 uur',
+            'Ongeveer 64,8 uur',
+          ],
+          answer: 'Ongeveer 6,5 uur',
+          hint: 'Reken eerst uit hoeveel uren de periode heeft.',
+          why: '90 dagen × 24 uur = 2.160 uur. 0,3% daarvan is 0,003 × 2.160 = 6,48, dus ongeveer 6,5 uur.',
         },
         {
           q: 'Wat is het verschil tussen responstijd en oplostijd?',
@@ -3339,11 +3388,16 @@ export default {
       said: 'Wat je hoort na een storing: “Jan heeft die update gedaan, dus Jan heeft het verpest.” En een week later: “Jan meldt niks meer.”',
       recall: [
         {
-          q: 'Een storing begon om 13:40 en alles werkte om 16:40 weer. Hoeveel minuten duurde de storing?',
-          number: 180,
-          tolerance: 0.5,
-          unit: 'minuten',
-          why: 'Van 13:40 tot 16:40 is 3 uur, en 3 × 60 = 180 minuten.',
+          q: 'In een post-mortem eindigt 5 keer waarom bij een volle schijf. De tijdlijn laat ook zien dat de waarschuwing naar een mailbox ging die niemand leest. Een collega zegt: we hebben de grondoorzaak, dus we kunnen sluiten. Je antwoord?',
+          options: [
+            'Doorgaan, want de ongelezen waarschuwing hielp mee en vraagt ook een actie',
+            'Sluiten, want de reeks waarom-vragen eindigt bij iets wat het team kan veranderen',
+            'Doorgaan, want de eerste oorzaak die een team vindt is zelden de echte',
+            'Sluiten, want de ongelezen waarschuwing maakte de schijf niet vol en is bijzaak',
+          ],
+          answer: 'Doorgaan, want de ongelezen waarschuwing hielp mee en vraagt ook een actie',
+          hint: 'Wat is er nodig om dezelfde storing een volgende keer te voorkomen?',
+          why: 'Grote storingen hebben vaak meer dan één oorzaak die meehelpt. Alleen de schijf oplossen laat de volgende waarschuwing ongelezen.',
         },
         {
           q: 'Een team houdt een schuldvrije (blameless) post-mortem na een grote storing. Wat houdt dat in?',
@@ -3562,11 +3616,16 @@ export default {
       said: 'Wat je hoort bij een CAB: “Het is gewoon een printer. Waarom moet ik daar een week voor wachten?”',
       recall: [
         {
-          q: 'Van 90 wijzigingen in een kwartaal zijn er 60 routine met laag risico. Welk percentage is dat, afgerond op hele procenten?',
-          number: 67,
-          tolerance: 1,
-          unit: '%',
-          why: '60 / 90 = 0,667, dus ongeveer 67%: twee derde van alle wijzigingen zou zonder overleg kunnen.',
+          q: 'Een wekelijkse aanpassing aan de besturingssoftware van een vulmachine heeft de lijn twee keer stilgelegd. Een collega wil er een standaardwijziging van maken, omdat ze zo vaak voorkomt. Wat vind jij?',
+          options: [
+            'Eens: een wijziging die wekelijks gebeurt is routine, en het team kent de risico’s',
+            'Eens: de lijn draaide snel weer, dus die twee stops tellen als een laag risico',
+            'Oneens: het risico is nog niet laag, dus eerst tests en een snelle weg terug',
+            'Oneens: een wijziging in machinesoftware is van nature een spoedwijziging',
+          ],
+          answer: 'Oneens: het risico is nog niet laag, dus eerst tests en een snelle weg terug',
+          hint: 'Waarmee verdient een wijziging het dat het overleg wordt overgeslagen?',
+          why: 'Vaak is niet hetzelfde als laag risico. Een wijziging die de lijn heeft stilgelegd, heeft eerst vangnetten en een goede staat van dienst nodig voordat ze vooraf goedgekeurd kan worden.',
         },
         {
           q: 'Een team wil meer wijzigingen zonder overleg laten doorgaan. Wat is een standaardwijziging in ITIL 4?',
