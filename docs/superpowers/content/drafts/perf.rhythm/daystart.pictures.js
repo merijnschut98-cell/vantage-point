@@ -20,8 +20,7 @@ export default {
       { label: L('Can someone get hurt?', 'Kan iemand gewond raken?'), note: L('Yes: make it safe first, then go on. No: next question', 'Ja: eerst veilig maken, dan verder. Nee: volgende vraag') },
       { label: L('Someone from outside needed?', 'Iemand van buiten nodig?'), note: L('Yes: one level up. No: next question', 'Ja: een laag hoger. Nee: volgende vraag') },
       { label: L('Small and known?', 'Klein en bekend?'), note: L('Yes: fix it now. No: next question', 'Ja: nu fixen. Nee: volgende vraag') },
-      { label: L('Does someone need to dig in?', 'Moet iemand het uitzoeken?'), note: L('Yes: afterwards, with two. No: next question', 'Ja: erna, met twee. Nee: volgende vraag') },
-      { label: L('All no?', 'Alles nee?'), note: L('Leave it', 'Laten') },
+      { label: L('Worth the effort?', 'Wel de moeite waard?'), note: L('Yes: afterwards, with two. No: leave it', 'Ja: erna, met twee. Nee: laten') },
     ],
   },
 };

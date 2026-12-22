@@ -265,8 +265,8 @@ export default {
       recall: [
         {
           q: 'Gisteren wachtte je tien minuten op laatkomers. Nu is het zeven uur en Kevin, die de storingscijfers bijhoudt, is er niet. Wat doe je?',
-          options: ['Beginnen, en zijn cijfers na de start bij Kevin ophalen', 'Wachten op Kevin, want zonder zijn cijfers mist er iets', 'Beginnen, en hem bij binnenkomst vragen waar hij bleef', 'Beginnen, en het stuk over gisteren vandaag maar overslaan'],
-          answer: 'Beginnen, en zijn cijfers na de start bij Kevin ophalen',
+          options: ['Beginnen, en na de start even de cijfers bij Kevin ophalen', 'Wachten op Kevin, want zonder zijn cijfers mist er iets', 'Beginnen, en hem bij binnenkomst vragen waar hij bleef', 'Beginnen, en het stuk over gisteren vandaag maar overslaan'],
+          answer: 'Beginnen, en na de start even de cijfers bij Kevin ophalen',
           why: 'Op tijd beginnen leert de groep dat de tijd telt. Alleen zijn cijfers komen later. Hem in de kring aanspreken haalt de aandacht van het werk, en de acties van gisteren kun je gewoon bespreken.',
         },
         {
@@ -365,8 +365,8 @@ export default {
           id: 'ways',
           title: 'Vier wegen',
           teach: [
-            'Kies per probleem snel een van vier wegen:\n• Nu fixen: klein, bekend en veilig te doen. Eén persoon regelt het meteen, de start gaat gewoon door.\n• Erna, met twee: uitzoeken, en dat kan het team zelf.\n• Een laag hoger: een andere afdeling is nodig, of iemand hoger beslist.\n• Laten: niet de moeite waard, en je zegt waarom.\n\nIets een laag hoger brengen heet escaleren. De regel daarvoor staat in Landen (Getrapt overleg en escaleren).\n\nDeze vier wegen komen uit de praktijk; onderzoek heeft ze niet getest.',
-            'Stel de vragen in een vaste volgorde.\n• Kan iemand gewond raken? Ja: eerst veilig maken, dan verder. Nee: volgende vraag.\n• Iemand van buiten nodig? Ja: een laag hoger. Nee: volgende vraag.\n• Klein en bekend? Ja: nu fixen. Nee: volgende vraag.\n• Moet iemand het uitzoeken? Ja: erna, met twee. Nee: volgende vraag.\n• Alles nee? Laten.\n\nVan buiten nodig is iemand ook als het team er niet over mag beslissen. Een veiligheidsmelding laat je nooit liggen.',
+            'Kies snel een van vier wegen:\n• Nu fixen: klein, bekend en veilig te doen. Eén persoon regelt het meteen, de start gaat gewoon door.\n• Erna, met twee: uitzoeken of meer werk, en dat kan het team zelf.\n• Een laag hoger: een andere afdeling is nodig, of iemand hoger beslist.\n• Laten: niet de moeite waard; zeg waarom.\n\nIets een laag hoger brengen heet escaleren. De regel daarvoor staat in Landen (Getrapt overleg en escaleren).\n\nDeze vier wegen komen uit de praktijk; onderzoek heeft ze niet getest.',
+            'Stel de vragen in een vaste volgorde.\n• Kan iemand gewond raken? Ja: eerst veilig maken, dan verder. Nee: volgende vraag.\n• Iemand van buiten nodig? Ja: een laag hoger. Nee: volgende vraag.\n• Klein en bekend? Ja: nu fixen. Nee: volgende vraag.\n• Wel de moeite waard? Ja: erna, met twee. Nee: laten.\n\nJe hebt ook iemand van buiten nodig als het team er niet over mag beslissen. Een veiligheidsmelding laat je nooit liggen.',
           ],
           why: [
             'Zonder keuze blijft een probleem in de kring hangen: iedereen praat erover en niemand pakt het. Een weg kiezen is nog niet oplossen.',
@@ -395,7 +395,7 @@ export default {
             kind: 'faded',
             text: 'Verzonnen voorbeeld. Dagstart van een onderhoudsploeg in een groot kantoor. Dit komt langs:\nA. Een trapleuning zit los.\nB. De lamp boven de balie knippert.\nC. De liftfirma reageert al een week niet.\nD. De klacht over tocht is er voor de derde keer en niemand weet waardoor.\nE. Gisteren bleef één klus liggen door een wolkbreuk.\nF. Een huurder wil dat de ploeg ook dozen gaat verhuizen.\nG. De zekeringen zijn op.\nH. Iemand vindt de nieuwe koffie niet lekker.',
             ask: 'Welke weg krijgt elk probleem?',
-            reveal: 'A: eerst veilig maken: afzetten, en dan meteen repareren. B en G: nu fixen, met een naam en een tijd. C en F: een laag hoger, want over het contract en de taken van de ploeg beslist het team niet. D: erna, met twee. E: de reden noteren, verder niets. H: laten, en zeggen dat het hier niet thuishoort.',
+            reveal: 'A: eerst veilig maken: afzetten, en dan meteen repareren. B en G: nu fixen, met een naam en een tijd. C en F: een laag hoger, want over het contract en de taken van de ploeg beslist het team niet. D: erna, met twee. E: nu fixen: de klus opnieuw inplannen en de reden noteren. H: laten, en zeggen dat het hier niet thuishoort.',
           },
           ask: ['r2', 'c0', 'c1'],
         },
@@ -706,7 +706,7 @@ export default {
         },
         {
           q: 'Bij een klant begeleid je de dagstart van team Montage, en die doet niets meer. De teamleider van Inpak vraagt je er met zijn team ook een te beginnen. Wat zeg je?',
-          options: ['“Graag. Kom maandag kijken en neem het bord en de agenda van Montage maar over.”', '“Liever niet. Ik denk dat een dagstart niet past bij hoe jullie hier werken.”', '“Graag, maar eerst help ik Montage weer op gang. Zullen we over een maand kijken?”', '“Prima, als jij dan die van Montage van me overneemt, want voor twee heb ik geen tijd.”'],
+          options: ['“Graag. Kom maandag kijken en neem het bord en de agenda van Montage maar over.”', '“Liever niet. Ik denk dat een dagstart niet past bij hoe jullie hier werken.”', '“Graag, maar eerst help ik Montage weer op gang. Zullen we over een maand kijken?”', '“Prima, als jij dan de dagstart van Montage overneemt, want voor twee heb ik geen tijd.”'],
           answer: '“Graag, maar eerst help ik Montage weer op gang. Zullen we over een maand kijken?”',
           why: 'Je houdt het aanbod open met een moment. Overnemen kopieert de lege vorm, afwijzen oordeelt te snel en ruilen lost niets op.',
         },
