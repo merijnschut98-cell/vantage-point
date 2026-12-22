@@ -77,7 +77,7 @@ export function chartLayout(pic, lang) {
       p.series.forEach((s, j) => { const v = X(s.values[i]); bar(Math.min(base, v), b0 + j * (bh + 2), Math.abs(v - base), bh, s.look); });
       line('ch-axis', base, b0 - 3, base, b0 + body + 3);
       for (const r of p.refs || []) casedRef(r, X(r.at), b0 - 3, X(r.at), b0 + body + 3);
-      for (const m of atMarks(p)) if (m.at.includes(i + 1)) { const j = (m.series || 1) - 1, v = p.series[j].values[i], d = v < 0 ? -1 : 1; let c = X(v) + d * 11; if (c + 8 > x1 + pad || c - 8 < x0 - pad) c = X(v) - d * 11; casedRing(m.n, c, b0 + j * (bh + 2) + bh / 2); }
+      for (const m of atMarks(p)) if (m.at.includes(i + 1)) { const j = (m.series || 1) - 1, v = p.series[j].values[i], d = v < 0 ? -1 : 1; let c = X(v) + d * 11; if (c + 8 > x1 + pad || c - 8 < x0 - pad) c = X(v) - d * 11; const cy = b0 + j * (bh + 2) + bh / 2; if ((c - X(v)) * d > 0) add(m.n === 0 ? 'circle' : 'rect', 'ch-case-fill', m.n === 0 ? { cx: c, cy, r: 7.5 } : { x: c - 7, y: cy - 7, width: 14, height: 14 }); casedRing(m.n, c, cy); }
     });
     y = bottom + LH + 6;
   }

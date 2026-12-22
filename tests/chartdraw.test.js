@@ -199,3 +199,9 @@ test('on a cut axis below zero the ring of a short column stays inside the plot,
   assert.ok(ring.cy - 7.5 >= top, 'the ring is not above the plot');
   assert.ok(ring.cy - 7.5 >= number.y, 'the ring stands under the number of the column');
 });
+
+test('a ring beside a bar gets a card-coloured disc, so the average line does not run through it', () => {
+  const discs = of('regress', 'ch-case-fill');
+  assert.ok(discs.length > 0);
+  assert.ok(discs.length <= of('regress', 'ch-ring').length);
+});

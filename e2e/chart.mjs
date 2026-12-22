@@ -23,10 +23,11 @@ async function measure(lang) {
   const main = document.createElement('main');
   main.className = 'screen';
   document.body.replaceChildren(main);
-  for (const [name, pic] of Object.entries(CHARTS)) {
+  for (const reel of window.innerWidth < 350 ? [false, true] : [false]) for (const [name, pic] of Object.entries(CHARTS)) {
     const card = document.createElement('section');
-    card.className = 'card';
-    card.id = `chart-${name}`;
+    card.className = reel ? 'card reel-card' : 'card';
+    if (reel) card.style.width = '268px'; // the reel card on a 320 px phone
+    card.id = `${reel ? 'reel' : 'chart'}-${name}`;
     card.append(chartFigure(translator(lang), pic, lang, name));
     main.append(card);
   }
@@ -57,7 +58,7 @@ for (const width of [390, 320]) for (const scheme of ['light', 'dark']) for (con
   const problems = [];
   page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
   await page.goto(server.base);
-  await page.waitForLoadState('networkidle');
+  await page.waitForFunction(() => window.__app);
   problems.push(...await page.evaluate(measure, lang));
   const tag = `${width} ${scheme} ${lang}`;
   await page.screenshot({ path: `${out}/${width}-${scheme}-${lang}.png`, fullPage: true });
