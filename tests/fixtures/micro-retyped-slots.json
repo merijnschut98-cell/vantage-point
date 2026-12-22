@@ -177,6 +177,6 @@
     "pm.consult.proposal#r0": "12 days x 1,200 = 14,400 fee sum (the card example), now: tap sum, which price to commit to for a 13-day diagnosis at 1,050 when the redesign is still a guess",
     "pm.consult.pricing#r0": "48,000 / 50 = 960 effective day rate sum, now: tap sum, 30,800 fixed for 28 estimated days that took 35",
     "pm.consult.practice#r0": "130 days x 1,200 = 156k revenue sum (the card example), now: tap sum, revenue from 180 working days with 35% non-billable at 1,100",
-    "pm.consult.practice#r1": "6 projects x 3 = 18 proposals sum (the card example), now: tap sum, proposals needed for 8 projects when 2 in 5 win"
+    "pm.consult.practice#r1": "6 projects x 3 = 18 proposals sum (the card example), now: tap sum, proposals needed for 10 projects when 2 in 5 win"
   }
 }
