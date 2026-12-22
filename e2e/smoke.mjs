@@ -1127,19 +1127,13 @@ await step('a lesson with a figure shows it under the last reading block', async
   await page.frameLocator('.figure-frame').locator('svg').first().waitFor({ timeout: 10000 });
   await page.waitForTimeout(800);
   await shot('67-figure');
-  // Most lessons end in an example or a film, and there the figure never comes (nor the "said" line and
-  // the explain box): the split flow draws them only on a last screen that is a read card.
-  const neck = await openAtPart(page, 'eng', 'flow', 'eng.flow.bottleneck', 4);
-  await knownBug('a split lesson that ends in an example never shows its figure (eng.flow.bottleneck)', async () => {
-    let figures = 0; // the wrap is there at once, the frame inside it only after a fetch
-    await readPart(page, neck, 4, { onScreen: async () => { figures += await page.locator('.figure-wrap').count(); } });
-    return figures === 0;
-  });
-  const cutting = await openAtPart(page, 'eng', 'machining', 'eng.machining.cutting', 4);
-  await knownBug('a split lesson that ends in its film never shows its figure (eng.machining.cutting)', async () => {
-    await readPart(page, cutting, 4, { stopAtLast: true });
-    return !(await page.locator('.figure-wrap').count());
-  });
+  // Most lessons end in an example or a film: there the figure stands under that.
+  for (const [slug, id] of [['flow', 'eng.flow.bottleneck'], ['machining', 'eng.machining.cutting']]) {
+    const lesson = await openAtPart(page, 'eng', slug, id, 4);
+    await readPart(page, lesson, 4, { stopAtLast: true });
+    await page.locator('.figure-wrap:not(.film-box) .figure-frame').waitFor();
+    if (await page.locator('.figure-wrap:not(.film-box) .figure-frame').count() !== 1) throw new Error(`${id}: more than one figure`);
+  }
   await page.evaluate(() => window.__app.go('home'));
 });
 
@@ -4062,12 +4056,12 @@ await step(`figures: phone layout at 360×640 and 390×844, levels 1–4 (scroll
   for (const [vw, vh] of [[360, 640], [390, 844]]) {
     const cf = await browser.newContext({ viewport: { width: vw, height: vh }, isMobile: true, hasTouch: true });
     const jobs = ids.flatMap((id) => [1, 2, 3, 4].map((lv) => [id, lv]));
-    // four pages side by side, so the sweep stays quick
-    await Promise.all([0, 1, 2, 3].map(async (w) => {
+    // two pages side by side: most of it is waiting for the figure to run
+    await Promise.all([0, 1].map(async (w) => {
       const pf = await cf.newPage();
       pf.on('pageerror', (e) => bad.push(`${vw}: ${e.message}`));
       await pf.goto(BASE);
-      for (let j = w; j < jobs.length; j += 4) {
+      for (let j = w; j < jobs.length; j += 2) {
         const [id, lv] = jobs[j];
         await pf.evaluate(async ({ src, width }) => {
           document.body.innerHTML = '';
@@ -4089,7 +4083,10 @@ await step(`figures: phone layout at 360×640 and 390×844, levels 1–4 (scroll
         const fr = pf.frames().find((f) => f !== pf.mainFrame());
         await fr.waitForSelector('html[data-vp-ready]', { timeout: 5000 });
         await pf.waitForTimeout(1300);
-        const issues = await fr.evaluate(PHONE_PROBE);
+        let issues = await fr.evaluate(PHONE_PROBE);
+        // A running figure enlarges a label that just appeared at its next check, up to 0.4 s later
+        // (measured: 0.25 s in eng.improve.doe). Only what is still wrong after that is a problem.
+        if (issues.length) { await pf.waitForTimeout(700); issues = await fr.evaluate(PHONE_PROBE); }
         if (issues.length) bad.push(`${id} L${lv} ${vw}×${vh}: ${issues.join('; ')}`);
       }
       await pf.close();
@@ -4573,8 +4570,8 @@ await step('extra test: button with a key, generated set, Klopt niet, cache, lis
 group('offline');
 await step('offline after first load', async () => {
   await page.goto(BASE);
-  await page.waitForFunction(() => navigator.serviceWorker.controller || navigator.serviceWorker.ready, null, { timeout: 5000 });
-  await page.waitForTimeout(800);
+  // The worker is ready once the whole shell (a few hundred files) is stored: that takes long on a busy machine.
+  await page.waitForFunction(() => navigator.serviceWorker.ready.then(() => !!navigator.serviceWorker.controller), null, { timeout: 60000 });
   // the film stub stays online: offline the video request must really fail
   await ctx.unroute(FILM_URL);
   await ctx.setOffline(true);
