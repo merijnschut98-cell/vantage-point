@@ -196,9 +196,10 @@ test('v18 F4: DMAIC is a project structure for any improvement, in the teach blo
   }
 });
 
+// Slot 3 was a number until the deck pass retyped it to a tap answer (fixtures/micro-retyped-slots.json).
 test('v18 F4: the families lesson keeps its four recall slots (kind and answer position)', async () => {
   const [en, nl] = [await lessonOf('en', 'pm.approach.families'), await lessonOf('nl', 'pm.approach.families')];
-  for (const l of [en, nl]) assert.deepEqual(l.recall.slice(0, 4).map((q) => ('number' in q ? 'num' : q.options.indexOf(q.answer))), [2, 3, 0, 'num']);
+  for (const l of [en, nl]) assert.deepEqual(l.recall.slice(0, 4).map((q) => ('number' in q ? 'num' : q.options.indexOf(q.answer))), [2, 3, 0, 3]);
   assert.equal(nl.pre[0].options.indexOf(nl.pre[0].answer), 2);
 });
 
