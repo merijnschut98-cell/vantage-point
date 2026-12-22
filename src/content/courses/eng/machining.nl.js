@@ -93,7 +93,7 @@ export default {
             'Het materiaal, want in een zacht metaal doet de diepte er amper toe',
             'De diameter, want diepte moet je afzetten tegen de dikte van de boor',
             'De machine, want een stijve spindel voorkomt dat de spanen vastlopen',
-            'De tolerantie, want door een krappe maat breken boren dieper in het gat',
+            'De tolerantie, want een krappe maat laat boren diep in het gat breken',
           ],
           answer: 'De diameter, want diepte moet je afzetten tegen de dikte van de boor',
           hint: 'Stel je voor hoe de spanen langs de boor naar buiten moeten. Wat bepaalt hoe lastig die weg is?',
@@ -703,7 +703,7 @@ export default {
           q: 'De buitenomtrek van een rechthoekige plaat wordt gefreesd met de zijkant van een vingerfrees. Een collega zegt: de frees is rond, dus de vier hoeken van de plaat worden ook rond. Wat antwoord je?',
           options: [
             'Ze worden rond, want een ronde frees laat zijn eigen straal achter in een hoek',
-            'Ze worden rond, want een dikke frees kan daar niet kort genoeg draaien',
+            'Ze worden rond, want de frees zwenkt aan de buitenkant in een boog voorbij',
             'Ze kunnen scherp worden, want de frees gaat er aan de buitenkant omheen',
             'Ze kunnen scherp worden, want de vlakke kop van de frees snijdt ze haaks af',
           ],
@@ -3188,16 +3188,16 @@ export default {
       said: 'Wat engineers zeggen: “In de machine meet hij perfect en op de 3D-meetmachine is hij ovaal. Je spant hem te hard, hij veert terug.”',
       recall: [
         {
-          q: 'Op de tekening zijn de gaten van een beugel gemaat vanaf de linkerkant, een referentievlak. De mal drukt de rechterkant tegen de aanslagen, en de ruwe beugels verschillen iets in breedte. Wat gebeurt er met de gaten?',
+          q: 'Op de tekening zijn de gaten van een beugel bemaat vanaf de linkerkant, een referentievlak. De mal drukt de rechterkant tegen de aanslagen, en de ruwe beugels verschillen iets in breedte. Wat gebeurt er met de gaten?',
           options: [
             'Vanaf links kloppen ze nog, want de machine boort op dezelfde plek',
             'Vanaf links kloppen ze nog, want de klemmen drukken de beugel stevig aan',
             'Vanaf links verschillen ze, want een bredere beugel wordt losser geklemd',
-            'Vanaf links verschillen ze, want de breedteverschillen komen daar terecht',
+            'Vanaf links verschillen ze, want die kant komt dan anders te liggen',
           ],
-          answer: 'Vanaf links verschillen ze, want de breedteverschillen komen daar terecht',
-          hint: 'Welk vlak ligt bij iedere beugel op dezelfde plek, en vanaf welk vlak zijn de gaten gemaat?',
-          why: 'De aanslagen bepalen waar de beugel ligt. Ligt de rechterkant ertegen, dan schuift de linkerkant mee met elk verschil in breedte, terwijl de gaten in de machine op hun plek blijven. Positioneer dus op het referentievlak van waaruit de tekening maat.',
+          answer: 'Vanaf links verschillen ze, want die kant komt dan anders te liggen',
+          hint: 'Welk vlak ligt bij iedere beugel op dezelfde plek, en vanaf welk vlak zijn de gaten bemaat?',
+          why: 'De aanslagen bepalen waar de beugel ligt. Ligt de rechterkant ertegen, dan schuift de linkerkant mee met elk verschil in breedte, terwijl de gaten in de machine op hun plek blijven. Positioneer dus op het referentievlak van waaruit de tekening bemaat is.',
         },
         {
           q: 'Waarom maakt een nulpuntpallet het omstellen veel korter?',
