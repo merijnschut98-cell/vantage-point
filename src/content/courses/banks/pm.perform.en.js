@@ -715,8 +715,8 @@ export default {
       kind: 'mc',
       q: 'At the weekly department meeting a team leader says that late supplier deliveries keep stopping their line and that they cannot solve this themselves. The department head answers: “Thanks, we will look into it.” What is missing?',
       options: [
-        'An owner and a date by which an answer comes back down to the team',
         'A chart of the late deliveries over the past year',
+        'An owner and a date by which an answer comes back down to the team',
         'A second meeting where the team leaders give their opinion',
         'A decision by the team leader themselves on which supplier to replace',
       ],

@@ -715,8 +715,8 @@ export default {
       kind: 'mc',
       q: 'In het wekelijkse afdelingsoverleg zegt een teamleider dat late leveringen van een leverancier zijn lijn blijven stilleggen en dat hij dat zelf niet kan oplossen. Het afdelingshoofd antwoordt: “Bedankt, we gaan ernaar kijken.” Wat ontbreekt er?',
       options: [
-        'Een eigenaar en een datum waarop er een antwoord terugkomt bij het team',
         'Een grafiek van de late leveringen over het afgelopen jaar',
+        'Een eigenaar en een datum waarop er een antwoord terugkomt bij het team',
         'Een tweede overleg waar de teamleiders hun mening geven',
         'Een besluit van de teamleider zelf over welke leverancier hij vervangt en wanneer',
       ],

@@ -163,12 +163,16 @@ export default {
         "lesson": "pm.measure.vsm",
         "quote": "Take the family where customers wait the most: volume times lead time."
       },
-      "q": "Family D has 520 requests a year with a lead time of 14 working days. How many request-days of customer waiting does that represent?",
-      "number": 7280,
-      "tolerance": 10,
-      "unit": "request-days",
-      "why": "520 × 14 = 7,280 request-days. Compare that figure across families to see where customers wait most.",
-      "hint": "Multiply the volume by the lead time."
+      "q": "Four request families share one team. In which family do customers wait the most in total?",
+      "options": [
+        "Family E: 40 a year, 150 working days each",
+        "Family F: 1,500 a year, 4 working days each",
+        "Family G: 90 a year, 70 working days each",
+        "Family D: 520 a year, 14 working days each"
+      ],
+      "answer": "Family D: 520 a year, 14 working days each",
+      "hint": "Total waiting is volume times lead time.",
+      "why": "D: 520 × 14 = 7,280 request-days. E: 40 × 150 = 6,000. F: 1,500 × 4 = 6,000. G: 90 × 70 = 6,300. Neither the longest lead time nor the largest volume decides it."
     },
     {
       "id": "b9",

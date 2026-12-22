@@ -379,8 +379,8 @@ export default {
       kind: 'mc',
       q: 'Je hebt een succesvol project bij een cementfabriek afgerond. Een manager van de enige andere cementfabriek van het land vraagt wat je daar deed. Wat doe je?',
       options: [
-        'Het project beschrijven zonder de naam van de klant, maar met de precieze besparingscijfers en het jaar waarin het is uitgevoerd, want de naam is waar het om gaat',
         'Vertellen wat meestal werkt en wat misgaat, zonder cijfers of details van die fabriek, en eerst de eerste klant vragen voordat je meer zegt',
+        'Het project beschrijven zonder de naam van de klant, maar met de precieze besparingscijfers en het jaar waarin het is uitgevoerd, want de naam is waar het om gaat',
         'Het hem ronduit vertellen, want het project is afgerond en hij is niet jouw klant',
         'Weigeren over enig eerder project te praten, ook in algemene termen'
       ],

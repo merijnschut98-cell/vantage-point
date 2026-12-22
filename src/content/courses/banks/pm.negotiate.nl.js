@@ -291,7 +291,7 @@ export default {
       level: 3,
       source: { lesson: 'pm.negotiate.terms', quote: 'Betaalafspraken zijn belangrijk voor een klein bureau: factureren per fase of per maand, betaald binnen 30 dagen, houdt je geld in de pas met je werk.' },
       q: 'Een bureau van drie mensen doet een project van vier maanden tegen vaste prijs, met de meeste kosten vooraf. Welke betaalafspraak houdt zijn geld het best in de pas met zijn werk?',
-      options: ['Betaling aan het eind, met een kleine korting als de klant snel betaalt', 'Eén factuur na definitieve acceptatie, te betalen binnen 60 dagen', 'Een aanbetaling van 10% nu en de rest na afloop van het boekjaar van de klant', 'Een factuur per fase, elk te betalen binnen 30 dagen'],
+      options: ['Betaling aan het eind, met een kleine korting als de klant snel betaalt', 'Een factuur per fase, elk te betalen binnen 30 dagen', 'Eén factuur na definitieve acceptatie, te betalen binnen 60 dagen', 'Een aanbetaling van 10% nu en de rest na afloop van het boekjaar van de klant'],
       answer: 'Een factuur per fase, elk te betalen binnen 30 dagen',
       why: 'Factureren per fase met een korte termijn brengt geld binnen terwijl het werk loopt. Eén factuur na acceptatie, te betalen na 60 dagen, laat een klein bureau het hele project voorfinancieren; een kleine aanbetaling en een late eindbetaling doen het nauwelijks beter.',
     },

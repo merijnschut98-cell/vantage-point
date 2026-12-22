@@ -391,8 +391,8 @@ export default {
       kind: 'mc',
       q: 'You finished a successful project at a cement works. A manager at the only other cement works in the country asks what you did there. What do you do?',
       options: [
-        'Describe the project without the client’s name, but with the exact savings figures and the year it was carried out, since the name is what matters',
         'Talk about what typically works and what goes wrong, with no figures or details of that works, and ask the first client before saying more',
+        'Describe the project without the client’s name, but with the exact savings figures and the year it was carried out, since the name is what matters',
         'Tell them openly, since the project is finished and they are not your client',
         'Decline to talk about any earlier project, even in general terms'
       ],
