@@ -1017,13 +1017,13 @@ export default {
         {
           q: 'De afdeling inkoop van een fabriek hoort niet bij het Scrum Team. Ze plant nog alsof de nieuwe software volgend jaar in één keer wordt opgeleverd, en mist zo de kansen om werkende delen te proberen. Wat doet de Scrum Master daarmee?',
           options: [
-            'Niets, want inkoop zit buiten het team en het werk van deze rol houdt daar op',
-            'Inkoop helpen om rond de sprints te plannen, want de rol reikt verder dan het team',
-            'Inkoop een jaarplanning met opleverdata geven, want dat houdt vragen bij het team weg',
-            'Inkoop verplichten om naar de reviews te komen, want de rol geeft gezag over anderen',
+            'Het aan de Product Owner laten, want de Scrum Master helpt het team en geen afdelingen',
+            'Samen met inkoop per sprint leren plannen, want ook andere afdelingen horen bij die rol',
+            'Het team één datum voor het hele pakket laten noemen, want dat neemt een belemmering weg',
+            'Inkoop na de sprint een verslag sturen, want de rol is om buitenstaanders in te lichten',
           ],
-          answer: 'Inkoop helpen om rond de sprints te plannen, want de rol reikt verder dan het team',
-          why: 'De Scrum Master helpt het team en ook de organisatie eromheen om Scrum goed te gebruiken, dus een afdeling die nog op één grote oplevering plant hoort bij het werk. De Scrum Master is geen baas die bevelen geeft, en een jaarplanning met opleverdata haalt de waterval weer terug.',
+          answer: 'Samen met inkoop per sprint leren plannen, want ook andere afdelingen horen bij die rol',
+          why: 'De Scrum Master helpt ook de organisatie rond het team om Scrum goed te gebruiken, dus een afdeling die nog op één oplevering plant hoort bij het werk. Een verslag informeert maar verandert niet hoe inkoop plant, en één datum voor het hele pakket haalt de waterval terug.',
         },
         {
           q: 'Welke drie verantwoordelijkheden kent de Scrum Guide van 2020?',

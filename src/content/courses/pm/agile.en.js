@@ -1017,13 +1017,13 @@ export default {
         {
           q: 'A factory’s purchasing department is not part of the Scrum Team. It still plans as if the new software will arrive in one delivery next year, and so misses the chances to try working parts. What should the Scrum Master do about it?',
           options: [
-            'Leave it be, since purchasing is outside the team and the job stops at the team',
-            'Help purchasing to plan around the sprints, since the job reaches beyond the team',
-            'Hand purchasing a one-year delivery plan, since that keeps questions off the team',
-            'Order purchasing to come to the reviews, since the job brings authority over others',
+            'Leave it to the Product Owner, since a Scrum Master helps the team, not departments',
+            'Work with purchasing on planning per sprint, since the job takes in other departments',
+            'Have the team promise one date for the whole package, since that removes an impediment',
+            'Send purchasing a report after the sprint, since the job is to keep outsiders informed',
           ],
-          answer: 'Help purchasing to plan around the sprints, since the job reaches beyond the team',
-          why: 'The Scrum Master helps the team and also the organisation around it to use Scrum well, so a department that still plans on one big delivery is part of the work. The Scrum Master is not a boss who gives orders, and a one-year delivery plan would bring the waterfall back.',
+          answer: 'Work with purchasing on planning per sprint, since the job takes in other departments',
+          why: 'The Scrum Master also helps the organisation around the team to use Scrum well, so a department that still plans on one delivery is part of the job. A report informs but does not change how purchasing plans, and one date for the whole package brings the waterfall back.',
         },
         {
           q: 'Which three accountabilities does the 2020 Scrum Guide name?',
