@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { SUPABASE_URL, SUPABASE_KEY } from '../src/core/cloud.js';
+import { createCloud, SUPABASE_URL, SUPABASE_KEY } from '../src/core/cloud.js';
 
 // Both SDKs are built once (scripts/vendor/build.sh) and served from the app's
 // own origin: no code runs from a third party.
@@ -60,11 +60,11 @@ test('the vendored files are the ones that were built', () => {
 test('the versions are pinned exactly', () => {
   const pkg = JSON.parse(read('scripts/vendor/package.json'));
   assert.equal(pkg.private, true);
-  assert.equal(pkg.devDependencies['@supabase/supabase-js'], '2.45.4');
+  assert.equal(pkg.devDependencies['@supabase/supabase-js'], '2.119.2');
   assert.equal(pkg.devDependencies['@anthropic-ai/sdk'], '0.133.0');
   assert.match(pkg.devDependencies.esbuild, /^\d+\.\d+\.\d+$/);
   const lock = JSON.parse(read('scripts/vendor/package-lock.json')).packages;
-  assert.equal(lock['node_modules/@supabase/supabase-js'].version, '2.45.4');
+  assert.equal(lock['node_modules/@supabase/supabase-js'].version, '2.119.2');
   assert.equal(lock['node_modules/@anthropic-ai/sdk'].version, '0.133.0');
   for (const [name, p] of Object.entries(lock)) if (name) assert.match(p.integrity || '', /^sha512-/, name);
 });
@@ -75,6 +75,96 @@ test('the vendored Supabase client loads and keeps the session where it was', as
   assert.equal(typeof c.from, 'function');
   assert.equal(c.auth.storageKey, 'sb-ysybqtdzcutmyabfwijl-auth-token');
   for (const n of ['signInWithOtp', 'verifyOtp', 'getSession', 'signOut']) assert.equal(typeof c.auth[n], 'function', n);
+});
+
+test('supabase-js is the version the ask backend uses', () => {
+  const pkg = JSON.parse(read('scripts/vendor/package.json'));
+  assert.equal(pkg.devDependencies['@supabase/supabase-js'], '2.119.2');
+});
+
+// Signed-in devices must stay signed in across an update of the client: same
+// storage key, and a session as the earlier client stored it is read as is.
+const STORAGE_KEY = 'sb-ysybqtdzcutmyabfwijl-auth-token';
+const memoryStorage = (seed = {}) => {
+  const m = new Map(Object.entries(seed));
+  return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); } };
+};
+const storedSession = (expiresIn) => ({
+  access_token: 'x.y.z', refresh_token: 'r', token_type: 'bearer',
+  expires_at: Math.floor(Date.now() / 1000) + expiresIn, expires_in: 3600,
+  user: { id: 'u1', email: 'me@example.com' },
+});
+const appClient = async (storage, autoRefreshToken = false) => {
+  const { createClient } = await import('../src/vendor/supabase.js');
+  return createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, detectSessionInUrl: false, flowType: 'implicit', autoRefreshToken, storage } });
+};
+const withFetch = async (fake, fn) => {
+  const real = globalThis.fetch;
+  globalThis.fetch = fake;
+  try { return await fn(); } finally { globalThis.fetch = real; }
+};
+
+test('the client still accepts the options the app passes', async () => {
+  const c = await appClient(memoryStorage());
+  assert.equal(c.auth.flowType, 'implicit');
+  assert.equal(c.auth.storageKey, STORAGE_KEY);
+  assert.equal((await c.auth.getSession()).data.session, null);
+  for (const m of ['signInWithOtp', 'verifyOtp', 'signOut', 'getSession']) assert.equal(typeof c.auth[m], 'function');
+});
+
+test('a session stored by the old version is read by the new one', async () => {
+  let calls = 0;
+  await withFetch(async () => { calls += 1; throw new Error('no network'); }, async () => {
+    const c = await appClient(memoryStorage({ [STORAGE_KEY]: JSON.stringify(storedSession(3600)) }));
+    const { data, error } = await c.auth.getSession();
+    assert.equal(error, null);
+    assert.equal(data.session.user.email, 'me@example.com');
+    assert.equal(data.session.refresh_token, 'r');
+  });
+  assert.equal(calls, 0);
+});
+
+// The usual case on a phone: the hour-long access token has run out.
+test('an expired stored session is refreshed with its own refresh token', async () => {
+  const storage = memoryStorage({ [STORAGE_KEY]: JSON.stringify(storedSession(-3600)) });
+  const seen = [];
+  await withFetch(async (url, init) => {
+    seen.push([String(url), JSON.parse(init.body)]);
+    const next = { ...storedSession(3600), access_token: 'x.y.z2', refresh_token: 'r2' };
+    return new Response(JSON.stringify(next), { status: 200, headers: { 'content-type': 'application/json' } });
+  }, async () => {
+    const c = await appClient(storage);
+    assert.equal((await c.auth.getSession()).data.session.user.email, 'me@example.com');
+  });
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0][0], `${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`);
+  assert.deepEqual(seen[0][1], { refresh_token: 'r' });
+  assert.equal(JSON.parse(storage.getItem(STORAGE_KEY)).refresh_token, 'r2');
+});
+
+// 2.119.2 answers from a cached failure for a minute after a refresh failed,
+// also once the network is back. Neither answer may read as "signed out": the
+// app would turn sync off.
+test('an expired session is kept while the network is down, and is not a sign-out', { timeout: 120_000 }, async () => {
+  const storage = memoryStorage({ [STORAGE_KEY]: JSON.stringify(storedSession(-3600)) });
+  const { createClient } = await import('../src/vendor/supabase.js');
+  let online = false;
+  let tableCalls = 0;
+  await withFetch(async (url) => {
+    if (!online) throw new TypeError('fetch failed');
+    if (String(url).includes('/rest/')) tableCalls += 1;
+    return new Response('[]', { status: 200, headers: { 'content-type': 'application/json' } });
+  }, async () => {
+    const cloud = createCloud({
+      load: async () => ({ createClient: (u, k, o) => createClient(u, k, { ...o, auth: { ...o.auth, storage, autoRefreshToken: false } }) }),
+      expect: () => 'me@example.com',
+    });
+    assert.equal((await cloud.pull()).error, 'network');
+    online = true;
+    assert.equal((await cloud.push({ settings: {} })).error, 'network');
+  });
+  assert.equal(tableCalls, 0);
+  assert.equal(JSON.parse(storage.getItem(STORAGE_KEY)).refresh_token, 'r');
 });
 
 test('the vendored Anthropic SDK loads with its error classes', async () => {
@@ -103,5 +193,5 @@ test('the bundles stay small and self-contained', () => {
 
 test('LICENSES.md names both SDKs and how to rebuild them', () => {
   const text = read('LICENSES.md');
-  for (const s of ['@supabase/supabase-js', '2.45.4', '@anthropic-ai/sdk', '0.133.0', 'bash scripts/vendor/build.sh']) assert.ok(text.includes(s), s);
+  for (const s of ['@supabase/supabase-js', '2.119.2', '@anthropic-ai/sdk', '0.133.0', 'bash scripts/vendor/build.sh']) assert.ok(text.includes(s), s);
 });
