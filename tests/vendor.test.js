@@ -178,6 +178,33 @@ test('an expired session is kept while the network is down, and is not a sign-ou
   assert.equal(JSON.parse(storage.getItem(STORAGE_KEY)).refresh_token, 'r');
 });
 
+// The exact string goes back to the server: microseconds and the '+' of the
+// offset must survive the address, or the row never matches.
+test('the vendored client sends the compare in one PATCH with the updated_at as it was given', async () => {
+  const rev = '2026-12-22T10:00:00.123456+00:00';
+  const seen = [];
+  await withFetch(async (url, init) => {
+    seen.push([init.method, new URL(String(url)), JSON.parse(init.body)]);
+    return new Response('[]', { status: 200, headers: { 'content-type': 'application/json' } });
+  }, async () => {
+    const storage = memoryStorage({ [STORAGE_KEY]: JSON.stringify(storedSession(3600)) });
+    const { createClient } = await import('../src/vendor/supabase.js');
+    const cloud = createCloud({
+      load: async () => ({ createClient: (u, k, o) => createClient(u, k, { ...o, auth: { ...o.auth, storage, autoRefreshToken: false } }) }),
+      expect: () => 'me@example.com',
+    });
+    assert.deepEqual(await cloud.pushIf({ xp: 5 }, rev), { ok: true, written: false, rev: null });
+  });
+  assert.equal(seen.length, 1);
+  const [method, url, body] = seen[0];
+  assert.equal(method, 'PATCH');
+  assert.equal(url.pathname, '/rest/v1/progress');
+  assert.equal(url.searchParams.get('user_id'), 'eq.u1');
+  assert.equal(url.searchParams.get('updated_at'), `eq.${rev}`);
+  assert.equal(url.searchParams.get('select'), 'updated_at');
+  assert.deepEqual(body, { state: { xp: 5 } });
+});
+
 test('the vendored Anthropic SDK loads with its error classes', async () => {
   const Anthropic = (await import('../src/vendor/anthropic.js')).default;
   for (const n of ['AuthenticationError', 'PermissionDeniedError', 'NotFoundError', 'RateLimitError', 'BadRequestError', 'APIConnectionError']) {

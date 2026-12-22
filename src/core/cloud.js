@@ -24,6 +24,9 @@ export function cleanCode(v) {
   return /^\d{6}$/.test(d) ? d : null;
 }
 
+// The updated_at of the row a write returned, or null.
+const revOf = (data) => (Array.isArray(data) && data[0] && typeof data[0].updated_at === 'string' ? data[0].updated_at : null);
+
 const rateLimited = (error) => error.status === 429 || /rate limit/i.test(error.message || '') || /rate_limit/.test(error.code || '');
 
 // expect: optional () => the address this device confirmed for sync. When it
@@ -95,12 +98,25 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
       if (error) return { ok: false, error: 'pull', detail: error.message };
       return { ok: true, state: data ? data.state : null };
     }),
+    // rev is the row's updated_at as the database set it for this write.
     push: (state) => safely(async () => {
       const c = await get();
       const { u, refused } = await account(c);
       if (refused) return refused;
-      const { error } = await c.from('progress').upsert({ user_id: u.id, state: syncable(state) });
-      return error ? { ok: false, error: 'push', detail: error.message } : { ok: true };
+      const { data, error } = await c.from('progress').upsert({ user_id: u.id, state: syncable(state) }).select('updated_at');
+      return error ? { ok: false, error: 'push', detail: error.message } : { ok: true, rev: revOf(data) };
+    }),
+    // Write only if the row still has the updated_at `rev`. The database makes
+    // the comparison in the update itself, so no other write can slip in
+    // between. written: false means nothing was changed.
+    pushIf: (state, rev) => safely(async () => {
+      if (typeof rev !== 'string' || !rev) return { ok: true, written: false, rev: null };
+      const c = await get();
+      const { u, refused } = await account(c);
+      if (refused) return refused;
+      const { data, error } = await c.from('progress').update({ state: syncable(state) }).eq('user_id', u.id).eq('updated_at', rev).select('updated_at');
+      if (error) return { ok: false, error: 'push', detail: error.message };
+      return { ok: true, written: Array.isArray(data) && data.length > 0, rev: revOf(data) };
     }),
     signOut: () => safely(async () => {
       const c = await get();

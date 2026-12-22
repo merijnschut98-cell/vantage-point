@@ -43,7 +43,11 @@ export function createClient(url, key, options) {
         rec('__calls', ['select', table]);
         return { eq: () => ({ maybeSingle: async () => (cfg().selectFail ? { data: null, error: { message: 'boom' } } : { data: null, error: null }) }) };
       },
-      upsert: async (row) => { rec('__calls', ['upsert', table, row]); return { error: null }; },
+      upsert: (row) => ({ select: async () => { rec('__calls', ['upsert', table, row]); return { data: [{ updated_at: 't1' }], error: null }; } }),
+      update: (row) => {
+        const q = { eq: () => q, select: async () => { rec('__calls', ['update', table, row]); return { data: [{ updated_at: 't2' }], error: null }; } };
+        return q;
+      },
     }),
   };
 }`;
@@ -249,7 +253,7 @@ export const accountSections = [
       Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
       document.dispatchEvent(new Event('visibilitychange'));
     });
-    const writes = async (page) => ((await win(page, '__calls')) || []).filter((c) => c[0] === 'upsert').length;
+    const writes = async (page) => ((await win(page, '__calls')) || []).filter((c) => c[0] === 'upsert' || c[0] === 'update').length;
     const start = { state: stateOf({ syncOn: true, syncEmail: 'me@example.com' }), cfg: { session: 'me@example.com', offline: true } };
     const page = await go(start);
     await page.waitForFunction(() => window.__app.syncer && window.__app.syncer.status().error === 'network');
@@ -261,7 +265,9 @@ export const accountSections = [
     const page2 = await go({ ...start, cfg: { session: 'me@example.com' } });
     await page2.waitForFunction(() => window.__app.syncer && window.__app.syncer.status().lastSync !== null);
     await hide(page2);
-    await page2.waitForFunction(() => (window.__calls || []).filter((c) => c[0] === 'upsert').length === 2, null, { timeout: 5000 });
+    // the sync's upsert, then the compare-and-write on the way out
+    await page2.waitForFunction(() => (window.__calls || []).some((c) => c[0] === 'update'), null, { timeout: 5000 });
+    check(await writes(page2) === 2, `${await writes(page2)} writes after leaving, not 2`);
   }),
 
   section('legacy mismatch: one question, nothing read or written before a yes', async ({ go, check, base }) => {

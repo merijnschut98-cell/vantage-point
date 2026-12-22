@@ -129,7 +129,11 @@ const FAKE_SUPABASE = `
       },
       from: () => ({
         select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: store.row, error: null }) }) }),
-        upsert: async (row) => { store.row = row; save(); return { error: null }; },
+        upsert: (row) => ({ select: async () => { store.row = { ...row, updated_at: 't1' }; save(); return { data: [{ updated_at: 't1' }], error: null }; } }),
+        update: (patch) => {
+          const q = { eq: () => q, select: async () => { store.row = { ...store.row, ...patch }; save(); return { data: [{ updated_at: 't1' }], error: null }; } };
+          return q;
+        },
       }),
     };
   }`;

@@ -18,7 +18,21 @@ function fakeSupabase({ user = { id: 'u1', email: 'm@example.com' }, row = null,
     },
     from: (table) => ({
       select: (cols) => { calls.push(['select', table, cols]); return { eq: (_c, id) => ({ maybeSingle: async () => (fail ? { data: null, error: { message: 'down' } } : { data: db.row && db.row.user_id === id ? db.row : null, error: null }) }) }; },
-      upsert: async (rowIn) => { calls.push(['upsert', table, rowIn]); if (fail) return { error: { message: 'down' } }; db.row = rowIn; return { error: null }; },
+      upsert: (rowIn) => ({ select: async () => { calls.push(['upsert', table, rowIn]); if (fail) return { data: null, error: { message: 'down' } }; db.row = { ...rowIn, updated_at: 't1' }; return { data: [{ updated_at: 't1' }], error: null }; } }),
+      update: (patch) => {
+        const where = [];
+        const q = {
+          eq: (col, v) => { where.push([col, v]); return q; },
+          select: async (cols) => {
+            calls.push(['update', table, patch, where, cols]);
+            if (fail) return { data: null, error: { message: 'down' } };
+            if (!db.row || !where.every(([col, v]) => db.row[col] === v)) return { data: [], error: null };
+            db.row = { ...db.row, ...patch, updated_at: 't2' };
+            return { data: [{ updated_at: 't2' }], error: null };
+          },
+        };
+        return q;
+      },
     }),
   };
 }
@@ -163,4 +177,30 @@ test('too many login emails is its own error, so the app can say when to try aga
   const res = await cloudWith(fake).signIn('a@b.nl');
   assert.equal(res.ok, false);
   assert.equal(res.error, 'rate');
+});
+
+test('push gives back the updated_at of the row it wrote', async () => {
+  assert.deepEqual(await cloudWith(fakeSupabase()).push({ xp: 1 }), { ok: true, rev: 't1' });
+});
+
+test('pushIf compares in the write itself: one request, filtered on the user and the updated_at', async () => {
+  const fake = fakeSupabase({ row: { user_id: 'u1', state: { xp: 1 }, updated_at: 't1' } });
+  const res = await cloudWith(fake).pushIf({ xp: 5, settings: { apiKey: 'sk-ant-test' }, ui: { a: 1 } }, 't1');
+  assert.deepEqual(res, { ok: true, written: true, rev: 't2' });
+  assert.deepEqual(fake.calls, [['update', 'progress', { state: { xp: 5 } }, [['user_id', 'u1'], ['updated_at', 't1']], 'updated_at']]);
+});
+
+test('pushIf on a row another device has written since changes nothing', async () => {
+  const fake = fakeSupabase({ row: { user_id: 'u1', state: { xp: 9 }, updated_at: 'later' } });
+  assert.deepEqual(await cloudWith(fake).pushIf({ xp: 5 }, 't1'), { ok: true, written: false, rev: null });
+  assert.deepEqual(fake.db.row.state, { xp: 9 });
+});
+
+test('pushIf without an updated_at, for another account or with a failing server writes nothing', async () => {
+  const fake = fakeSupabase({ row: { user_id: 'u1', state: {}, updated_at: 't1' } });
+  for (const rev of [null, undefined, '']) assert.equal((await cloudWith(fake).pushIf({ xp: 1 }, rev)).written, false);
+  const other = createCloud({ load: async () => ({ createClient: () => fake }), expect: () => 'x@example.com' });
+  assert.equal((await other.pushIf({ xp: 1 }, 't1')).error, 'account');
+  assert.equal(fake.calls.length, 0);
+  assert.equal((await cloudWith(fakeSupabase({ fail: true })).pushIf({ xp: 1 }, 't1')).error, 'push');
 });

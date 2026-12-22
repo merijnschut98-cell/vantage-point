@@ -14,6 +14,9 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
   // True only while the last sync succeeded and no new one has started: only
   // then is it safe to push without a pull first.
   let inStep = false;
+  // The row's updated_at as this device last wrote it: leaving() writes only
+  // while the row still has it.
+  let rev = null;
   const st = { lastSync: null, error: null };
 
   async function run() {
@@ -35,6 +38,7 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
       return pushed;
     }
     inStep = true;
+    rev = pushed.rev || null;
     st.lastSync = now();
     st.error = null;
     return { ok: true, changed };
@@ -56,10 +60,17 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
       }, PUSH_DELAY);
     },
     // The app goes to the background: one last push, with no pull, so only
-    // when in step. A skipped push loses nothing: the state is saved on the
-    // device and the next sync merges it.
+    // when in step, and only onto the row this device last wrote. If another
+    // device wrote since, nothing changes. A skipped push loses nothing: the
+    // state is saved on the device and the next sync merges it.
     leaving() {
-      return inStep ? cloud.push(getState()) : Promise.resolve(null);
+      if (!inStep || !rev) return Promise.resolve(null);
+      const seen = rev;
+      return cloud.pushIf(getState(), seen).then((res) => {
+        // A sync that ran meanwhile knows a newer one.
+        if (res.ok && res.written && rev === seen) rev = res.rev;
+        return res;
+      });
     },
     status: () => ({ ...st }),
   };
