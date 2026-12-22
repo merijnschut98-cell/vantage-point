@@ -10,7 +10,12 @@ export const LINE_MAX = 140;
 const B64_MAX = Math.ceil((LINE_MAX * 4 * 4) / 3); // 140 characters of up to 4 UTF-8 bytes each
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz0123456789';
 
-export function newNonce(rand = Math.random) {
+// Uniform in [0, 1) from the platform's secure generator (browsers and Node 19+).
+export function secureRand() {
+  return crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+}
+
+export function newNonce(rand = secureRand) {
   let s = '';
   for (let i = 0; i < 8; i += 1) s += ALPHABET[Math.floor(rand() * ALPHABET.length) % ALPHABET.length];
   return s;

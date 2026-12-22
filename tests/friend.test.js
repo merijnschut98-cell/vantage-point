@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { rateLink, parseRateLink, answerLink, parseAnswer, askFriend, addFriendRating, friendAverages, newNonce } from '../src/core/friend.js';
@@ -24,6 +25,13 @@ test('malformed rate links are rejected', () => {
 test('newNonce gives 8 chars of [a-z0-9]', () => {
   assert.match(newNonce(), /^[a-z0-9]{8}$/);
   assert.equal(newNonce(() => 0), 'aaaaaaaa');
+});
+
+test('newNonce does not use Math.random', () => {
+  const real = Math.random;
+  Math.random = () => { throw new Error('Math.random used'); };
+  try { assert.match(newNonce(), /^[a-z0-9]{8}$/); } finally { Math.random = real; }
+  assert.equal(readFileSync(new URL('../src/core/friend.js', import.meta.url), 'utf8').includes('Math.random'), false);
 });
 
 test('answer link round-trips scores and a UTF-8 line', () => {
