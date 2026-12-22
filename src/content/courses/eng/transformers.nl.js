@@ -106,12 +106,11 @@ export default {
           why: 'Het vermogen blijft bijna gelijk, dus een spanning die 25 keer lager is geeft een stroom die zo’n 25 keer hoger is: ruwweg 577 A op 400 V voor een transformator van 400 kVA, tegen ongeveer 23 A op 10 kV.',
         },
         {
-          q: 'Een transformator zet 20 kV om naar 400 V. Neem aan dat beide wikkelingen op dezelfde manier geschakeld zijn, zodat de wikkelverhouding gelijk is aan de spanningsverhouding. Hoeveel keer meer windingen heeft de 20 kV-wikkeling dan de 400 V-wikkeling?',
-          number: 50,
-          tolerance: 0.5,
-          unit: '',
-          hint: 'Deel de hoge spanning door de lage spanning, allebei in volt.',
-          why: '20.000 / 400 = 50: de MS-wikkeling heeft 50 keer zoveel windingen.',
+          q: 'Een monteur wil een lagere spanning halen uit een grote accubank en sluit die rechtstreeks aan op de hoogspanningswikkeling van een reservetransformator. Wat geeft de andere wikkeling, een tijdje na het inschakelen?',
+          options: ['Geen spanning: de wikkelingen zitten niet aan elkaar vast, dus er komt niets over', 'Geen spanning: een gelijkstroom geeft een stilstaand veld dat niets opwekt', 'Een lagere spanning: de wikkelverhouding werkt net zo goed bij gelijkstroom', 'Een lagere spanning: het veld blijft in de kern en voedt zo de tweede wikkeling'],
+          answer: 'Geen spanning: een gelijkstroom geeft een stilstaand veld dat niets opwekt',
+          hint: 'Bedenk wat er in de kern moet gebeuren voordat de tweede wikkeling spanning krijgt.',
+          why: 'Een wikkeling krijgt spanning van een magnetisch veld dat verandert. De wisselstroom uit het net houdt het veld in beweging; de stroom uit een accu loopt naar een vaste waarde, dus de andere wikkeling geeft niets.',
         },
         {
           q: 'Wat betekent ONAN?',
@@ -778,12 +777,11 @@ export default {
       said: 'Wat engineers zeggen: “De DGA laat acetyleen oplopen. Dat zijn vlambogen; we moeten erin voordat hij het begeeft.”',
       recall: [
         {
-          q: 'Een transformator draait 12 °C boven de ontwerp-hotspottemperatuur. Hoeveel keer sneller veroudert hij volgens de vuistregel dat elke 6 °C de verouderingssnelheid verdubbelt?',
-          number: 4,
-          tolerance: 0.2,
-          unit: '×',
-          hint: 'Tel hoeveel stappen van 6 °C de temperatuur steeg; elke stap verdubbelt de verouderingssnelheid.',
-          why: '12 / 6 = 2 verdubbelingen: 2 × 2 = 4 keer zo snel.',
+          q: 'Op een milde dag staat de olietemperatuurmeter van een zwaar belaste stationstransformator ruim onder de grens. Een collega zegt dat het papier dus langzaam veroudert. Wat antwoord je?',
+          options: ['Eens: het papier ligt in de olie en is daarom even warm als de meter aangeeft', 'Eens: op een milde dag houdt de buitenlucht de wikkeling zo koel als de tankwand', 'Oneens: onder last is de wikkeling heter dan de olie, en daar zit het papier', 'Oneens: zware belasting slijt het papier door trillingen, ook in een koele tank'],
+          answer: 'Oneens: onder last is de wikkeling heter dan de olie, en daar zit het papier',
+          hint: 'Bedenk waar het papier zit en wat de meter meet.',
+          why: 'De meter toont de olie. Een belaste wikkeling is heter dan de olie eromheen, en haar heetste punt bepaalt hoe snel het papier veroudert.',
         },
         {
           q: 'Welk gas in de DGA wijst op vlambogen?',
@@ -2140,12 +2138,11 @@ export default {
       said: 'Wat engineers zeggen: “De ploeg staat er twee dagen. Het gaat om de achttien weken eromheen.”',
       recall: [
         {
-          q: 'Een school vraagt een aansluiting aan: behandeling 1 week, ontwerp 4 weken, vergunning 9 weken, uitvoering 3 weken, na elkaar. Wat is de totale doorlooptijd, in weken?',
-          number: 17,
-          tolerance: 0.5,
-          unit: 'weken',
-          hint: 'De stappen lopen na elkaar, dus tel hun weken op.',
-          why: '1 + 4 + 9 + 3 = 17 weken.',
+          q: 'Om een week te winnen wil een planner het kabelontwerp van de straat ernaast overnemen, zonder deze straat te bekijken. Wat verwacht je voor de doorlooptijd?',
+          options: ['Korter: de tekening is eerder klaar en de ploeg regelt verrassingen wel ter plekke', 'Korter: ontwerpen is bureauwerk, dus een fout tracé is later snel opnieuw getekend', 'Langer: een laat ontdekt obstakel stuurt de klus voor weken terug naar de tekentafel', 'Langer: zonder ronde langs het tracé moet de capaciteitscheck nog een keer worden gedaan'],
+          answer: 'Langer: een laat ontdekt obstakel stuurt de klus voor weken terug naar de tekentafel',
+          hint: 'Wanneer komt de planner erachter wat er is veranderd, en wat gebeurt er dan?',
+          why: 'Een ontwerp dat niet past bij de straat geeft herstelwerk: opnieuw tekenen, mogelijk een nieuwe vergunning en een nieuwe plek in de ploegplanning. Dat kost veel meer dan de gewonnen week. De capaciteitscheck gaat over ruimte op het net, niet over wat er in de straat ligt.',
         },
         {
           q: 'Hoe wordt een kleine aansluiting tot 3 × 80 A meestal aangesloten?',
@@ -2310,12 +2307,11 @@ export default {
       said: 'Wat engineers zeggen: “Zet er gewoon een standaard 630 neer. Bouwt sneller, en over vijf jaar heb je hem toch nodig.”',
       recall: [
         {
-          q: 'Een netbeheerder ontwerpt 250 stations per jaar. Een standaard bespaart 30 ontwerpuren per station. Hoeveel ontwerpuren per jaar wordt er bespaard?',
-          number: 7500,
-          tolerance: 10,
-          unit: 'uur',
-          hint: 'Vermenigvuldig het aantal stations met de bespaarde uren per station.',
-          why: '250 × 30 = 7.500 uur.',
+          q: 'Een rij nieuwe bedrijfshallen krijgt het station uit de catalogus, al is een kleiner station op maat genoeg voor wat de bedrijven nu gebruiken. Ze willen van gas en dieselbusjes overstappen op elektrisch. Een collega van finance noemt de extra ruimte verlies. Wat antwoord je?',
+          options: ['Terecht: het goedkoopste ontwerp per plek geeft ook het voordeligste programma', 'Terecht: ruimte die bij de start leegstaat, verdient zich daarna niet meer terug', 'Onterecht: een herhaald ontwerp spaart elders werk, en deze marge kan vol raken', 'Onterecht: een grotere transformator verliest onbelast minder en betaalt zichzelf'],
+          answer: 'Onterecht: een herhaald ontwerp spaart elders werk, en deze marge kan vol raken',
+          hint: 'Bedenk waar het werk aan een stationsontwerp in gaat zitten.',
+          why: 'Eén keer ontwerpen en herhalen spaart engineeringuren over het hele programma, en dat weegt meestal op tegen de extra maat op één plek. De marge wordt hier mogelijk gebruikt als de bedrijven elektrisch gaan. Een grotere transformator verliest onbelast juist meer.',
         },
         {
           q: 'Wat is het grootste nadeel van standaardstations?',

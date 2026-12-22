@@ -106,12 +106,11 @@ export default {
           why: 'Power stays almost the same, so a voltage 25 times lower means a current about 25 times higher: roughly 577 A at 400 V for a 400 kVA unit, against about 23 A at 10 kV.',
         },
         {
-          q: 'A transformer steps 20 kV down to 400 V. Assume both windings are connected the same way, so the turns ratio equals the voltage ratio. How many times more turns does the 20 kV winding have than the 400 V winding?',
-          number: 50,
-          tolerance: 0.5,
-          unit: '',
-          hint: 'Divide the high voltage by the low voltage, with both in volts.',
-          why: '20,000 / 400 = 50: the MV winding has 50 times as many turns.',
+          q: 'To get a lower voltage from a large battery bank, a technician connects it straight to the high-voltage winding of a spare transformer. What does the other winding give, a while after switching on?',
+          options: ['No voltage: the windings are not wired together, so nothing can get across', 'No voltage: a steady current gives a field that sits still and induces nothing', 'A lower voltage: the turns ratio works just as well on a steady current', 'A lower voltage: the field stays in the core and so keeps feeding the second winding'],
+          answer: 'No voltage: a steady current gives a field that sits still and induces nothing',
+          hint: 'Think about what has to happen in the core before the second winding gets a voltage.',
+          why: 'A winding gets a voltage from a magnetic field that changes. The grid’s alternating current keeps the field changing; a battery’s current settles to a fixed value, so the other winding gives nothing.',
         },
         {
           q: 'What does ONAN mean?',
@@ -778,12 +777,11 @@ export default {
       said: 'What engineers say: “The DGA shows acetylene trending up. That’s arcing; we need to get inside before it lets go.”',
       recall: [
         {
-          q: 'A transformer runs 12 °C above its design hot-spot temperature. Using the rule of thumb that every 6 °C doubles the ageing rate, how many times faster does it age?',
-          number: 4,
-          tolerance: 0.2,
-          unit: '×',
-          hint: 'Count how many steps of 6 °C the temperature rose; each step doubles the ageing rate.',
-          why: '12 / 6 = 2 doublings: 2 × 2 = 4 times faster.',
+          q: 'On a mild day the oil temperature dial of a heavily loaded station transformer reads well within its limit. A colleague says the paper must be ageing slowly. What is your reply?',
+          options: ['Agree: the paper lies in the oil, so it has the same temperature as the dial shows', 'Agree: on a mild day the outside air keeps the winding as cool as the tank wall', 'Disagree: under load the winding is hotter than the oil, and the paper sits on it', 'Disagree: a high load wears the paper by vibration, even when the tank stays cool'],
+          answer: 'Disagree: under load the winding is hotter than the oil, and the paper sits on it',
+          hint: 'Think about where the paper is and what the dial measures.',
+          why: 'The dial shows the oil. The winding under load is hotter than the oil around it, and its hottest point sets how fast the paper ages.',
         },
         {
           q: 'Which gas in DGA points to arcing?',
@@ -2140,12 +2138,11 @@ export default {
       said: 'What engineers say: “The crew is there two days. It’s the eighteen weeks around it we need to talk about.”',
       recall: [
         {
-          q: 'A school applies for a connection: handling 1 week, design 4 weeks, permit 9 weeks, construction 3 weeks, one after the other. What is the total lead time, in weeks?',
-          number: 17,
-          tolerance: 0.5,
-          unit: 'weeks',
-          hint: 'The steps run one after the other, so add up their weeks.',
-          why: '1 + 4 + 9 + 3 = 17 weeks.',
+          q: 'To save a week, a planner wants to reuse the cable design of the street next door, without visiting this one. What do you expect for the lead time?',
+          options: ['Shorter: the drawing is ready sooner, and the crew sorts out surprises on the day', 'Shorter: design is desk work, so a wrong route is quickly drawn again later', 'Longer: an obstacle found late sends the job back to the drawing board for weeks', 'Longer: without a walk along the route, the capacity check has to be done again'],
+          answer: 'Longer: an obstacle found late sends the job back to the drawing board for weeks',
+          hint: 'When would the planner find out what has changed, and what happens then?',
+          why: 'A design that does not fit the street leads to rework: redrawing, perhaps a new permit and a new slot for the crew. That costs far more than the week saved. The capacity check is about room in the grid, not about what lies in the street.',
         },
         {
           q: 'How does a small connection up to 3 × 80 A usually connect?',
@@ -2310,12 +2307,11 @@ export default {
       said: 'What engineers say: “Just put a standard 630 in. It’s faster to build, and in five years you’ll need it anyway.”',
       recall: [
         {
-          q: 'An operator designs 250 stations a year. A standard saves 30 design hours per station. How many design hours a year are saved?',
-          number: 7500,
-          tolerance: 10,
-          unit: 'h',
-          hint: 'Multiply the number of stations by the hours saved per station.',
-          why: '250 × 30 = 7,500 hours.',
+          q: 'A row of new workshops gets the catalogue station, although a smaller custom one would cover what the firms use now. They plan to swap gas heating and diesel vans for electric. A finance colleague calls the extra capacity a loss. What is your reply?',
+          options: ['Fair: the cheapest design per site also adds up to the most economical programme', 'Fair: capacity that stands idle at the start does not earn itself back afterwards', 'Unfair: one repeated design saves work elsewhere, and this margin may get used', 'Unfair: a larger unit wastes less energy while idle, so it repays its own price'],
+          answer: 'Unfair: one repeated design saves work elsewhere, and this margin may get used',
+          hint: 'Think about where the work behind a station design goes.',
+          why: 'Designing once and repeating it saves engineering hours across the programme, which usually outweighs the extra size on one site. Here the margin may get used as the firms go electric. A larger unit loses more energy while idle, not less.',
         },
         {
           q: 'What is the main downside of standard stations?',
