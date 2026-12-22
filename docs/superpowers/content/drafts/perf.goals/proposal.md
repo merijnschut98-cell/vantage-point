@@ -184,3 +184,10 @@ Answer by letter. The recommended option is first and marked.
 5. **OGSM example**
    a. A made-up plant OGSM, marked as an example (recommended)
    b. You give an anonymised OGSM from your own work, and the Werkkennis and Gevorderd lessons are built on it
+
+## Decisions (Merijn, 22 Dec)
+1. Old calculation recall items: (c) keep all four as they are (smart r2, targets r2, hoshin r0, deming r1 stay number answers; nothing goes in micro-retyped-slots.json for them).
+2. Choosing between frameworks: (a) no separate topic; 20 lessons.
+3. Topic order: not asked; integrator ruling (a) theory first: goal, cascade, OGSM, OKR, 4DX. Merijn may overrule.
+4. Upper levels of OGSM, OKR, 4DX: (a) apply tested theory, with the evidence note.
+5. OGSM example: (a) a made-up plant OGSM, marked as an example.
