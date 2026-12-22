@@ -708,12 +708,16 @@ export default {
       "said": "Wat de productieleider zegt: “Cloud vind ik best. Maar als de provider eruit ligt, wil ik gewoon kunnen inpakken.”",
       "recall": [
         {
-          "q": "De internetlijn lag vorig jaar in totaal 6 uur plat. Lijn 2 maakt 150 stuks per uur en kan zonder het cloud-MES geen orders starten. Hoeveel stuks gingen daardoor verloren, als de lijn verder gewoon had kunnen draaien?",
-          "number": 900,
-          "tolerance": 0.5,
-          "unit": "stuks",
-          "hint": "Vermenigvuldig de uren zonder verbinding met de productie per uur.",
-          "why": "6 uur × 150 stuks per uur = 900 stuks die niet gemaakt zijn."
+          "q": "Een zuivelfabriek plakt draadloze IIoT-temperatuursensoren op haar motoren. Die sturen hun metingen zelf naar de cloud van een leverancier. Welke weg gaan de metingen, en wanneer ziet de SCADA-operator ze?",
+          "options": [
+            "Buiten SCADA om, dus daar verschijnen ze pas na een aparte koppeling",
+            "Via het MES, dus daar verschijnen ze pas als de dienst weer is afgesloten",
+            "Rechtstreeks in SCADA, dus daar verschijnen ze pas minuten later",
+            "Via de PLC, dus daar verschijnen ze pas als de motor is gestopt"
+          ],
+          "answer": "Buiten SCADA om, dus daar verschijnen ze pas na een aparte koppeling",
+          "hint": "Volg waar een meting heen gaat nadat die de sensor verlaat.",
+          "why": "Een sensor die zijn eigen data naar de cloud stuurt, slaat de keten over. SCADA weet er niets van tot iemand een koppeling bouwt."
         },
         {
           "q": "Een fabriek verhuist veel functies naar een cloud-MES. Waar hoort een taak die binnen enkele milliseconden moet reageren?",
@@ -2864,12 +2868,16 @@ export default {
       "said": "Wat de machinebouwer zegt: “Installeert u patches die wij niet hebben vrijgegeven, dan kunnen wij geen ondersteuning garanderen.”",
       "recall": [
         {
-          "q": "De reserveonderdelen voor een PLC-serie zijn gepland tot 2033. Het is nu 2026. Hoeveel jaar heb je nog om de vervanging te plannen en uit te voeren, als je uitgaat van het einde van 2033?",
-          "number": 7,
-          "tolerance": 0.5,
-          "unit": "jaar",
-          "hint": "Trek het huidige jaar af van het jaar waarin de reserveonderdelen stoppen.",
-          "why": "2033 − 2026 = 7 jaar. Bij tientallen PLC’s en beperkte stilstanden is dat niet ruim."
+          "q": "Een bouwer biedt een nieuwe palletiseerder aan die je ongeveer twintig jaar wilt gebruiken. Er zit een PLC in en een Windows-pc voor de bediening. Wat hoort vanaf het begin in het levenscyclusplan?",
+          "options": [
+            "Halverwege een nieuwere Windows op de pc, want patches stoppen eerder dan de machine",
+            "Dezelfde pc tot het eind, want de bouwer geeft patches vrij zolang de machine draait",
+            "Halverwege een nieuwere PLC, want een besturing raakt updates eerder kwijt dan Windows",
+            "Een nieuwere pc als het laatste reserveonderdeel op is, want tot dan werkt hij goed"
+          ],
+          "answer": "Halverwege een nieuwere Windows op de pc, want patches stoppen eerder dan de machine",
+          "hint": "Bedenk hoe lang de leverancier voor elk onderdeel blijft zorgen.",
+          "why": "Een Windows-versie krijgt ongeveer tien jaar patches, terwijl de machine en haar PLC twintig jaar mee kunnen. Plan de stap voor de pc dus vroeg, samen met de bouwer."
         },
         {
           "q": "Wat is een vrijgegeven patch?",
@@ -3084,12 +3092,16 @@ export default {
       "said": "Wat het hoofd automatisering zegt: “Online wijzigen mag bij een storing. Maar als het niet in het logboek staat, is het niet gebeurd, en morgen zoekt iedereen zich suf.”",
       "recall": [
         {
-          "q": "Een fabriek heeft 60 PLC’s. Bij 18 is de laatste back-up ouder dan een jaar. Welk percentage van de PLC’s heeft een verouderde back-up?",
-          "number": 30,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Deel het aantal PLC’s met een oude back-up door het totaal, en maak er een percentage van.",
-          "why": "18 / 60 = 0,30, dus 30% van de PLC’s heeft een back-up die ouder is dan een jaar."
+          "q": "Vier fabrieken beschrijven hun wijzigingsbeheer voor PLC’s. Welke beschrijving laat het best zien dat het echt werkt?",
+          "options": [
+            "Een formulier van één kantje, en iemand die elke week de PLC-verschillen langsloopt",
+            "Een uitgebreide procedure, en de handtekening van de directie onder de laatste versie",
+            "Een dik formulier, en een tool die de PLC-verschillen ’s nachts in een map opslaat",
+            "Een formulier van één kantje, en een back-up van de PLC’s, gemaakt bij de oplevering"
+          ],
+          "answer": "Een formulier van één kantje, en iemand die elke week de PLC-verschillen langsloopt",
+          "hint": "Bedenk hoe je erachter komt wat er vandaag in een PLC staat.",
+          "why": "Papier laat zien wat er zou moeten gebeuren. Wie regelmatig nakijkt waar de PLC’s afwijken, ziet wat er echt gebeurd is, met een kort of een lang formulier."
         },
         {
           "q": "Een team wil na een storing zien wat er in een PLC-programma is veranderd. Wat is de referentieversie waarmee ze vergelijken?",
@@ -3299,12 +3311,16 @@ export default {
       "said": "Wat de plantmanager zegt: “Ik wil best IT-standaarden volgen. Maar dan wil ik ook dat iemand van dat team weet wat een stilstand kost.”",
       "recall": [
         {
-          "q": "Een site heeft 90 lijn-pc’s met een geplande levensduur van 6 jaar. Hoeveel pc’s moeten er gemiddeld per jaar worden vervangen?",
-          "number": 15,
-          "tolerance": 0.5,
-          "unit": "pc’s per jaar",
-          "hint": "Deel het aantal pc’s door de levensduur in jaren.",
-          "why": "90 pc’s / 6 jaar = 15 pc’s per jaar. Dat getal hoort in het levenscyclusbudget."
+          "q": "Een groep heeft dit jaar geld gereserveerd om lijn-pc’s te vervangen waarop software van twee machinebouwers draait. IT stelt voor ze volgende week te wisselen, als de eigen mensen tijd hebben. Wat is een beter plan?",
+          "options": [
+            "In stilstanden die de lijnen toch al hebben, met beide machinebouwers erbij",
+            "Volgende week in de nachtdienst, met achteraf een bericht aan de bouwers",
+            "In een extra productiestop, met de oude software gekopieerd naar de nieuwe pc’s",
+            "Pas als een oude pc uitvalt, met software vooraf op een reservepc van IT"
+          ],
+          "answer": "In stilstanden die de lijnen toch al hebben, met beide machinebouwers erbij",
+          "hint": "Bedenk wat een wissel vraagt van de lijn en van de software erop.",
+          "why": "Een geplande stilstand kost geen extra productie, en de bouwers moeten bevestigen dat hun software op de nieuwe pc werkt."
         },
         {
           "q": "Een fabriek laat een integrator een systeem bouwen. Wie is volgens IEC 62443 de asseteigenaar?",

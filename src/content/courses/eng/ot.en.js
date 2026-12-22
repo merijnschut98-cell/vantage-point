@@ -708,12 +708,16 @@ export default {
       "said": "What the production manager says: “Cloud is fine by me. But if the provider goes down, I still want to pack.”",
       "recall": [
         {
-          "q": "Last year the internet line was down for 6 hours in total. Line 2 makes 150 pieces per hour and cannot start orders without the cloud MES. How many pieces were lost, assuming the line could otherwise have run normally?",
-          "number": 900,
-          "tolerance": 0.5,
-          "unit": "pieces",
-          "hint": "Multiply the hours without a connection by the output per hour.",
-          "why": "6 hours × 150 pieces per hour = 900 pieces not made."
+          "q": "A dairy plant sticks wireless IIoT temperature sensors on its motors. They send their readings themselves to a supplier’s cloud. Which way do the readings go, and when does the SCADA operator see them?",
+          "options": [
+            "Around SCADA, so they appear there only once someone builds a link",
+            "Through the MES, so they appear there only when the shift is closed",
+            "Directly into SCADA, so they appear there only a few minutes late",
+            "Through the PLC, so they appear there only once the motor stops"
+          ],
+          "answer": "Around SCADA, so they appear there only once someone builds a link",
+          "hint": "Trace where a reading goes after it leaves the sensor.",
+          "why": "A sensor that sends its own data to the cloud skips the chain. SCADA knows nothing about it until someone builds a link."
         },
         {
           "q": "A plant moves many functions to a cloud MES. Where does a task belong that must respond within a few milliseconds?",
@@ -2864,12 +2868,16 @@ export default {
       "said": "What the machine builder says: “If you install patches we haven’t qualified, we can’t guarantee support.”",
       "recall": [
         {
-          "q": "Spare parts for a PLC series are planned until 2033. It is now 2026. How many years do you have left to plan and carry out the replacement, counting to the end of 2033?",
-          "number": 7,
-          "tolerance": 0.5,
-          "unit": "years",
-          "hint": "Subtract the current year from the year in which spare parts stop.",
-          "why": "2033 − 2026 = 7 years. With dozens of PLCs and limited stops, that is not generous."
+          "q": "A builder offers a new palletiser that you expect to run for about twenty years. It has a PLC and a Windows PC for operation. What belongs in the lifecycle plan from the start?",
+          "options": [
+            "A newer Windows for the PC partway, since patches end before the machine does",
+            "The same PC to the end, since the builder qualifies patches as long as it runs",
+            "A newer PLC halfway, since controllers stop getting updates before Windows does",
+            "A newer PC once the last spare part is gone, since it works fine until then"
+          ],
+          "answer": "A newer Windows for the PC partway, since patches end before the machine does",
+          "hint": "Think about how long each part is looked after by its supplier.",
+          "why": "A Windows version gets patches for about ten years, while the machine and its PLC can last twenty. Plan the step for the PC early, with the builder."
         },
         {
           "q": "What is a qualified patch?",
@@ -3084,12 +3092,16 @@ export default {
       "said": "What the head of automation says: “Online changes are allowed during a fault. But if it’s not in the log, it didn’t happen, and tomorrow everyone searches for hours.”",
       "recall": [
         {
-          "q": "A plant has 60 PLCs. For 18 of them the last backup is more than a year old. What percentage of the PLCs has an outdated backup?",
-          "number": 30,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Divide the number of PLCs with an old backup by the total, and turn it into a percentage.",
-          "why": "18 / 60 = 0.30, so 30% of the PLCs have a backup more than a year old."
+          "q": "Four plants describe their change control for PLCs. Which description gives the best sign that it really works?",
+          "options": [
+            "A one-page form, and someone who goes through the PLC differences each week",
+            "A detailed procedure, and the board’s signature under its latest version",
+            "A thick form, and a tool that saves the PLC differences to a folder at night",
+            "A one-page form, and a backup of the PLCs taken on the day of commissioning"
+          ],
+          "answer": "A one-page form, and someone who goes through the PLC differences each week",
+          "hint": "Think about how you would find out what is in a PLC today.",
+          "why": "Paper shows what should happen. Someone who regularly checks where the PLCs differ finds what did happen, whether the form is short or long."
         },
         {
           "q": "A team wants to see what changed in a PLC program after a failure. What is the baseline version they compare against?",
@@ -3299,12 +3311,16 @@ export default {
       "said": "What the plant manager says: “I’m happy to follow IT standards. But then I want someone on that team who knows what a stop costs.”",
       "recall": [
         {
-          "q": "A site has 90 line PCs with a planned life of 6 years. How many PCs must be replaced on average per year?",
-          "number": 15,
-          "tolerance": 0.5,
-          "unit": "PCs per year",
-          "hint": "Divide the number of PCs by the life in years.",
-          "why": "90 PCs / 6 years = 15 PCs per year. That number belongs in the lifecycle budget."
+          "q": "A group has set aside money this year to replace line PCs that run software from two machine builders. IT proposes swapping them next week, when its own staff are free. What is the better plan?",
+          "options": [
+            "In stops the lines already have, with both machine builders joining in",
+            "Next week on the night shift, with the builders told once it is done",
+            "In one extra weekend stop, with IT copying the old software to the new PCs",
+            "When an old PC breaks down, with the software preloaded on an IT spare"
+          ],
+          "answer": "In stops the lines already have, with both machine builders joining in",
+          "hint": "Think about what a swap asks of the line and of the software on it.",
+          "why": "A planned stop costs no extra production, and the builders must confirm that their software works on the new PC."
         },
         {
           "q": "A plant has an integrator build a system. Who is the asset owner according to IEC 62443?",
