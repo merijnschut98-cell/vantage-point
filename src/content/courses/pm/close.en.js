@@ -1991,13 +1991,13 @@ export default {
           "q": "You are closing a warehouse move and going through the risk register. Which of these risks may you strike as lapsed?",
           "options": [
             "The permit may be refused; the application went in a week ago",
-            "A forklift may hit the new racking; the risk has not occurred yet",
+            "The temporary crew may misplace stock; their contract ends next month",
             "The old crane may fail during the lift; the crane has since left",
             "The trained planner may fall ill; she has had no sick days this year"
           ],
           "answer": "The old crane may fail during the lift; the crane has since left",
           "hint": "Look ahead from today, one risk at a time.",
-          "why": "A risk lapses when it can no longer happen. The lift is over and the crane has left, so it cannot fail any more. An application that is in, or a quiet spell so far, leaves the risk possible."
+          "why": "A risk lapses when it can no longer happen. The crane has left, so it cannot fail during the lift any more. An application that is in, a contract still running or a healthy year so far leaves the risk possible."
         },
         {
           "q": "Your project keeps three lists: a risk register, an issue log and a decision log. Where does “the client may cut the aftercare budget next year” go?",
@@ -2686,12 +2686,12 @@ export default {
           "options": [
             "Ask the group what the two have missed, and go through it again",
             "Ask the two what would have made the time worth it for them",
-            "Ask the others what went well, so the session ends on a good note",
+            "Ask the two to defend their score, so the others can respond",
             "Ask the sponsor whether two low scores call for a follow-up"
           ],
           "answer": "Ask the two what would have made the time worth it for them",
           "hint": "Think about what a low score can still give you.",
-          "why": "The two can tell you what was lacking, and that improves the next session. Explaining the content again, or ending on the high scores, loses that."
+          "why": "The two can tell you what was lacking, and that improves the next session. Explaining the content again, or making the two defend their score, loses that."
         },
         {
           "q": "Your 90-minute retro has gathered the data: the highs and lows are up on the timeline. A team member says: “We know enough, let’s pick actions.” Which phase of Derby and Larsen comes next?",
@@ -3647,16 +3647,16 @@ export default {
       "said": "What you hear on projects: “An evaluation form? I’ve had four already this month.”",
       "recall": [
         {
-          "q": "You asked 25 people how likely they are to recommend your firm. The scores came back as twelve 9s and 10s, eight 7s and 8s, and five scores of 6 or lower. Which NPS do you report?",
+          "q": "You asked 25 people how likely they are to recommend your firm. The scores came back as fourteen 9s and 10s, five 7s and 8s, and six scores of 6 or lower. Which NPS do you report?",
           "options": [
-            "48",
-            "28",
-            "60",
-            "41"
+            "56",
+            "32",
+            "52",
+            "40"
           ],
-          "answer": "28",
+          "answer": "32",
           "hint": "Think about which answers count, and out of how many.",
-          "why": "Promoters: 12 / 25 = 48%. Detractors: 5 / 25 = 20%. NPS: 48 − 20 = 28. 48 forgets the detractors, 60 counts the passives as promoters and 41 leaves the passives out of the total."
+          "why": "Promoters: 14 / 25 = 56%. Detractors: 6 / 25 = 24%. NPS: 56 − 24 = 32. 56 forgets the detractors, 52 counts the passives as promoters and 40 leaves the passives out of the total."
         },
         {
           "q": "A sponsor gives an 8 on the recommendation question and says the project went well. How do they count in the Net Promoter Score?",
@@ -3947,11 +3947,11 @@ export default {
             "The team says after a month that it can manage without you",
             "The planner leads it for a month with you sitting next to her",
             "The planner runs it for a month on her own, problems included",
-            "The planner has a written guide on how the meeting should run"
+            "The planner runs it once on her own and the team is satisfied"
           ],
           "answer": "The planner runs it for a month on her own, problems included",
-          "hint": "Think about what you could observe while you are away.",
-          "why": "A phase-out is done when the owner does the work alone. A month on her own, snags included, shows that. A team’s opinion, a month with you beside her or a written guide does not."
+          "hint": "Think about what would show that the handover has held.",
+          "why": "A phase-out is done when the owner does the work alone. A month on her own, snags included, shows that. A team’s opinion, a month with you beside her or a single good run does not."
         },
         {
           "q": "Your work with the client is coming to an end and you do not want to leave a dependency behind. Which question do you ask for each task you do now?",

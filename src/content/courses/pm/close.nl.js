@@ -1495,7 +1495,7 @@ export default {
           "why": "De AVG zegt dat persoonsgegevens niet langer bewaard worden dan nodig is voor het doel. De zeven jaar geldt voor financiële stukken."
         },
         {
-          "q": "Een project had een vast bedrag van 42.000 euro in zes gelijke termijnen, waarvan er vijf betaald zijn. De sponsor keurde schriftelijk een trainingsdag van 2.500 euro goed. Een extra bezoek aan de locatie van 1.500 euro is besproken maar nooit goedgekeurd. Wat is de eindfactuur?",
+          "q": "Een project had een vast bedrag van 42.000 euro in zes gelijke termijnen, waarvan er vijf betaald zijn. De sponsor keurde schriftelijk een trainingsdag van 2.500 euro goed. Een extra locatiebezoek van 1.500 euro is besproken maar nooit goedgekeurd. Wat is de eindfactuur?",
           "options": [
             "7.000 euro",
             "9.500 euro",
@@ -1991,13 +1991,13 @@ export default {
           "q": "Je sluit de verhuizing van een magazijn af en loopt het risicoregister door. Welk van deze risico’s mag je als vervallen schrappen?",
           "options": [
             "De vergunning kan geweigerd worden; de aanvraag ging vorige week de deur uit",
-            "Een heftruck kan de nieuwe stellingen raken; dat is tot nu toe niet gebeurd",
+            "De uitzendkrachten kunnen voorraad zoekmaken; hun contract loopt nog een maand",
             "De oude kraan kan uitvallen bij het hijsen; de kraan is intussen afgevoerd",
             "De getrainde planner kan ziek worden; ze is dit jaar nog niet ziek geweest"
           ],
           "answer": "De oude kraan kan uitvallen bij het hijsen; de kraan is intussen afgevoerd",
           "hint": "Kijk vanaf vandaag vooruit, risico voor risico.",
-          "why": "Een risico vervalt als het niet meer kan gebeuren. Het hijsen is voorbij en de kraan is weg, dus die kan niet meer uitvallen. Een ingediende aanvraag, of een rustige periode tot nu toe, laat het risico bestaan."
+          "why": "Een risico vervalt als het niet meer kan gebeuren. De kraan is weg, dus die kan bij het hijsen niet meer uitvallen. Een ingediende aanvraag, een lopend contract of een gezond jaar tot nu toe laat het risico bestaan."
         },
         {
           "q": "Je project houdt drie lijsten bij: een risicoregister, een issuelog en een besluitenlijst. Waar komt “de klant kan volgend jaar het budget voor nazorg schrappen” in?",
@@ -2686,12 +2686,12 @@ export default {
           "options": [
             "Vraag de groep wat die twee gemist hebben en loop dat nog eens door",
             "Vraag die twee wat de tijd voor hen de moeite waard had gemaakt",
-            "Vraag de anderen wat goed ging, zodat de sessie prettig eindigt",
-            "Vraag de sponsor of twee lage scores om een vervolg vragen"
+            "Vraag die twee hun score te verdedigen, zodat de rest kan reageren",
+            "Vraag de sponsor of er na twee lage scores een vervolg nodig is"
           ],
           "answer": "Vraag die twee wat de tijd voor hen de moeite waard had gemaakt",
           "hint": "Bedenk wat een lage score je nog kan opleveren.",
-          "why": "Die twee kunnen vertellen wat er ontbrak, en daar wordt de volgende sessie beter van. De inhoud nog eens uitleggen, of eindigen op de hoge scores, gooit dat weg."
+          "why": "Die twee kunnen vertellen wat er ontbrak, en daar wordt de volgende sessie beter van. De inhoud nog eens uitleggen, of die twee hun score laten verdedigen, gooit dat weg."
         },
         {
           "q": "Je terugblik van 90 minuten heeft de gegevens verzameld: de hoogte- en dieptepunten hangen op de tijdlijn. Een teamlid zegt: “We weten genoeg, laten we acties kiezen.” Welke fase van Derby en Larsen komt daarna?",
@@ -3647,16 +3647,16 @@ export default {
       "said": "Wat je hoort in projecten: “Een evaluatieformulier? Ik heb er deze maand al vier gekregen.”",
       "recall": [
         {
-          "q": "Je vroeg 25 mensen hoe waarschijnlijk ze je bureau aanbevelen. Je kreeg twaalf keer een 9 of 10, acht keer een 7 of 8 en vijf keer een 6 of lager. Welke NPS rapporteer je?",
+          "q": "Je vroeg 25 mensen hoe waarschijnlijk ze je bureau aanbevelen. Je kreeg veertien keer een 9 of 10, vijf keer een 7 of 8 en zes keer een 6 of lager. Welke NPS rapporteer je?",
           "options": [
-            "48",
-            "28",
-            "60",
-            "41"
+            "56",
+            "32",
+            "52",
+            "40"
           ],
-          "answer": "28",
+          "answer": "32",
           "hint": "Bedenk welke antwoorden meetellen, en van hoeveel in totaal.",
-          "why": "Promotors: 12 / 25 = 48%. Critici: 5 / 25 = 20%. NPS: 48 − 20 = 28. 48 vergeet de critici, 60 telt de passieven als promotor en 41 haalt de passieven uit het totaal."
+          "why": "Promotors: 14 / 25 = 56%. Critici: 6 / 25 = 24%. NPS: 56 − 24 = 32. 56 vergeet de critici, 52 telt de passieven als promotor en 40 haalt de passieven uit het totaal."
         },
         {
           "q": "Een sponsor geeft op de aanbevelingsvraag een 8 en zegt dat het project goed ging. Hoe telt hij mee in de Net Promoter Score?",
@@ -3947,11 +3947,11 @@ export default {
             "Het team zegt na een maand dat het ook zonder jou wel lukt",
             "De planner leidt het een maand lang terwijl jij naast haar zit",
             "De planner draait het een maand zelf, met haperingen en al",
-            "De planner heeft een handleiding waarin staat hoe het overleg loopt"
+            "De planner draait het één keer zelf en het team is tevreden"
           ],
           "answer": "De planner draait het een maand zelf, met haperingen en al",
-          "hint": "Bedenk wat je kunt waarnemen terwijl jij er niet bent.",
-          "why": "De afbouw is klaar als de eigenaar het werk alleen doet. Een maand zelf, met haperingen en al, laat dat zien. Een mening van het team, een maand met jou ernaast of een handleiding doet dat niet."
+          "hint": "Bedenk waaraan je ziet dat de overdracht standhoudt.",
+          "why": "De afbouw is klaar als de eigenaar het werk alleen doet. Een maand zelf, met haperingen en al, laat dat zien. Een mening van het team, een maand met jou ernaast of één geslaagde keer doet dat niet."
         },
         {
           "q": "Je werk bij de klant loopt af en je wilt geen afhankelijkheid achterlaten. Welke vraag stel je bij elke taak die je nu doet?",
