@@ -404,15 +404,15 @@ export default {
           why: 'Een uitsluiting zet de verwachting vooraf vast: de vraag heeft dan al een antwoord op papier. Een scherper doel helpt ook en zou winnen als de verwarring over het doel zelf ging (wat “doorlooptijd” meet), maar het zegt niet wat je uitsluit; de directeur moet het zelf afleiden.',
         },
         {
-          q: 'De scope-A4 van je verbeterproject is volgens de middenweg getekend: van 20% te late orders naar 5%, het magazijn buiten scope. Het team dacht aan nieuwe planningssoftware. Welke wijziging mag halverwege zonder terug te gaan naar de sponsor?',
+          q: 'De sponsor heeft de scope-A4 van je verbeterproject getekend volgens de middenweg: een deel ligt vast, een deel blijft open. Halverwege heeft het team veel geleerd. Welke wijziging mag het doorvoeren zonder terug te gaan naar de sponsor?',
           options: [
-            'Het software-idee loslaten en de overdracht herinrichten, want dat kan beter werken',
-            'Het doel van 5% te laat naar 6% laten schuiven, want dat ene punt scheelt weinig',
-            'Ook nieuwe labels voor het magazijn maken, want dat kost het team maar een middag',
-            'Een order die een dag te laat is als op tijd tellen, want zo blijft het doel haalbaar',
+            'De geplande software inruilen voor een andere ploegoverdracht, want die werkt beter',
+            'Het doel aanscherpen van 5% naar 3% te laat, want de eerste cijfers vallen erg mee',
+            'Het magazijn bij het project nemen, want daar blijkt het meeste oponthoud te beginnen',
+            'Gemiddeld aantal dagen te laat gaan meten, want daaraan zie je de vooruitgang beter',
           ],
-          answer: 'Het software-idee loslaten en de overdracht herinrichten, want dat kan beter werken',
-          why: 'De middenweg legt het doel en wat buiten scope valt vast, de oplossing niet. Een zachter doel, anders tellen of een beetje magazijnwerk veranderen wat getekend is, hoe klein ze ook lijken.',
+          answer: 'De geplande software inruilen voor een andere ploegoverdracht, want die werkt beter',
+          why: 'De middenweg legt het doel en wat buiten scope valt vast, de oplossing niet. Een strenger doel, een andere maat of het magazijn erbij veranderen wat getekend is, hoe verstandig ze ook klinken.',
         },
         {
           q: 'De planner zegt: “De MES-data klopt vanaf januari, daar reken ik op.” Wat doe je ermee op de A4?',
@@ -682,15 +682,15 @@ export default {
           why: 'Een groot deel van een productbeschrijving gaat over kwaliteit: zonder criterium weet niemand wanneer het af is, en de vraag “wie zegt dat dit goed is, en waaraan ziet hij dat?” beantwoord je hier. Het doel is ook nuttig en wint als niemand weet waarom het product er moet komen; bij getrainde werkvoorbereiders is het doel duidelijk, het controleerbare eindpunt niet.',
         },
         {
-          q: 'De pilot van een nieuwe inpakmethode kan niet starten zonder een testrapport van een extern lab. Het lab vraagt wanneer je het rapport nodig hebt. Wat antwoord je?',
+          q: 'De pilot van een nieuwe inpakmethode kan niet starten zonder een testrapport van een extern lab. Je team heeft dat rapport eerst nodig om de inpakmachine in te stellen. Het lab vraagt wanneer je het nodig hebt. Wat antwoord je?',
           options: [
-            'De dag die jullie lab het beste uitkomt, want dan plannen we de pilot daarna',
-            'Zo snel als het jullie lukt, want een rapport van buiten heeft bij ons haast',
-            'De dag waarop onze pilot moet beginnen, want een later rapport houdt ons op',
-            'We kunnen geen dag noemen, want we gaan niet over de planning van jullie lab',
+            'De dag waarop de pilot moet beginnen, want dan moet de machine zijn ingesteld',
+            'De dag waarop jullie klaar denken te zijn, want die datum halen jullie zeker',
+            'De dag waarop het team de machine gaat instellen, want dat werk kan niet zonder',
+            'De eerste dag die jullie lukt, want een vroeg rapport geeft ons de meeste ruimte',
           ],
-          answer: 'De dag waarop onze pilot moet beginnen, want een later rapport houdt ons op',
-          why: 'Voor iets van buiten noem je de datum waarop je het uiterlijk nodig hebt. Laat je het aan de leverancier over of vraag je om spoed, dan heeft niemand een datum om op te controleren en zie je het gat pas als het werk moet beginnen.',
+          answer: 'De dag waarop het team de machine gaat instellen, want dat werk kan niet zonder',
+          why: 'Voor iets van buiten noem je de datum waarop je het uiterlijk nodig hebt: als het eerste werk begint dat erop wacht. De pilotdatum is te laat voor het instellen, en de datum van het lab of “zo vroeg mogelijk” zeggen niets over wanneer je het nodig hebt.',
         },
         {
           q: 'Een team schrijft op wat het project maakt. Welke regel is een product in productgericht plannen?',
@@ -915,11 +915,11 @@ export default {
           why: 'Voorspel je dat een tolerantie overschreden wordt, dan meld je dat meteen als uitzondering, niet pas als het gebeurd is. Zelf de basislijn aanpassen kan niet buiten je marge; inhalen met overwerk is een oplossing die je de stuurgroep kunt voorleggen, geen vervanging van de melding.',
         },
         {
-          q: 'Een wijzigingsverzoek geeft 9 weken extra werk op het kritieke pad. De projectbuffer is 4 weken. De stuurgroep zegt ja en verder verschuift niets. Hoeveel schuift de einddatum?',
+          q: 'Een wijzigingsverzoek geeft 9 weken extra werk op het kritieke pad. De projectbuffer is 4 weken. De stuurgroep zegt ja en verder verschuift niets. Hoeveel schuift de einddatum op?',
           options: [
-            '0 weken',
             '4 weken',
             '5 weken',
+            '9 weken',
             '13 weken',
           ],
           answer: '5 weken',
@@ -1673,15 +1673,15 @@ export default {
       said: 'Wat je hoort in projecten: “Volgens MS Project hebben we nog twee weken speling. Welke taak eigenlijk?”',
       recall: [
         {
-          q: 'In een netwerk gaat A (5 weken) vooraf aan B (9 weken) en C (4 weken). D (6 weken) begint pas als B en C klaar zijn. Wat is de totale speling van C?',
+          q: 'In een netwerk gaat A (3 weken) vooraf aan B (9 weken) en C (4 weken). D (6 weken) begint pas als B en C klaar zijn. Wat is de totale speling van C?',
           options: [
             '5 weken',
-            '10 weken',
+            '8 weken',
             '11 weken',
-            '15 weken',
+            '13 weken',
           ],
           answer: '5 weken',
-          why: 'A-B-D duurt 5 + 9 + 6 = 20 weken, A-C-D 5 + 4 + 6 = 15 weken. C mag dus 20 − 15 = 5 weken uitlopen zonder dat het eind schuift.',
+          why: 'A-B-D duurt 3 + 9 + 6 = 18 weken, A-C-D 3 + 4 + 6 = 13 weken. C mag dus 18 − 13 = 5 weken uitlopen zonder dat het eind schuift.',
           hint: 'Hoeveel ruimte heeft de keten via C vergeleken met de langste?',
         },
         {
@@ -1933,7 +1933,7 @@ export default {
           why: 'Fast-tracking is activiteiten deels tegelijk doen: bestellen terwijl de tekening nog wijzigt. Een trainer, extra monteurs en overwerk zijn crashing: ze kosten vooral geld.',
         },
         {
-          q: 'Het kritieke pad moet 1 week korter, en elke optie kun je alleen in haar geheel nemen. X, op het kritieke pad: 3 weken korter voor € 15.000. Y, op het kritieke pad: 1 week voor € 6.000. Z, niet op het pad: 1 week voor € 2.000. Wat betaal je minstens om het einde een week te verschuiven?',
+          q: 'Het kritieke pad moet 1 week korter, en elke optie kun je alleen in zijn geheel nemen. X, op het kritieke pad: 3 weken korter voor € 15.000. Y, op het kritieke pad: 1 week voor € 6.000. Z, niet op het pad: 1 week voor € 2.000. Wat betaal je minstens om het einde een week te vervroegen?',
           options: [
             '€ 2.000',
             '€ 5.000',

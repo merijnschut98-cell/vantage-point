@@ -404,15 +404,15 @@ export default {
           why: 'An exclusion fixes the expectation in advance: the question already has an answer on paper. A sharper goal helps too and would win if the confusion were about the goal itself (what “lead time” measures), but it doesn’t say what you exclude; the director has to infer it.',
         },
         {
-          q: 'Your improvement project’s scope page was signed the middle way: late orders from 20% to 5%, the warehouse out of scope. The team had new planning software in mind. Halfway, which change can it make without going back to the sponsor?',
+          q: 'Your sponsor signed your improvement project’s scope page the middle way: some of it fixed, some of it open. Halfway, the team has learned a lot. Which change can it make without going back to the sponsor?',
           options: [
-            'Drop the software idea and redesign the shift handover, as that may work better',
-            'Let the target slip from 5% to 6% late, as that one point makes little difference',
-            'Make new labels for the warehouse too, as it takes the team just one afternoon',
-            'Count an order one day late as on time, as the target then stays within reach',
+            'Swap the planned software for a new shift handover, as that tackles the cause better',
+            'Tighten the target from 5% to 3% late orders, as the first results are ahead of plan',
+            'Add the warehouse to the project, as most of the delay turns out to start over there',
+            'Measure average days late instead of late orders, as that shows the progress better',
           ],
-          answer: 'Drop the software idea and redesign the shift handover, as that may work better',
-          why: 'The middle way fixes the goal and what is out of scope, not the solution. A softer target, another way of counting or a bit of warehouse work all change what was signed, however small they look.',
+          answer: 'Swap the planned software for a new shift handover, as that tackles the cause better',
+          why: 'The middle way fixes the goal and what is out of scope, not the solution. A tighter target, another measure or taking in the warehouse all change what was signed, however sensible they sound.',
         },
         {
           q: 'The planner says: “The MES data is reliable from January, I’m counting on that.” What do you do with it on the page?',
@@ -682,15 +682,15 @@ export default {
           why: 'A large part of a product description is about quality: without a criterion nobody knows when it is done, and this is where you answer “who says this is good, and how can they tell?”. The purpose is useful too and wins when nobody knows why the product is needed; for trained work planners the purpose is clear, the checkable end point is not.',
         },
         {
-          q: 'The pilot of a new packing method cannot start without a test report from an outside lab. The lab asks what date you need the report by. What do you answer?',
+          q: 'The pilot of a new packing method cannot start without a test report from an outside lab. Your team needs that report first, to set up the packing machine. The lab asks what date you need it by. What do you answer?',
           options: [
-            'The day that suits your lab best, as we will then plan our pilot to follow it',
-            'As soon as you can manage, as any report from outside is urgent for us',
-            'The day our pilot is due to start, as a later report would hold up our work',
-            'We cannot name a day, as we have no say in how your lab plans its own work',
+            'The day the pilot is due to start, as the machine must be set up by that date',
+            'The day your lab expects to finish, as a date you chose yourselves is sure to hold',
+            'The day the team starts on the machine, as that work cannot go ahead without it',
+            'The first day your lab can manage, as an early report leaves us the most room',
           ],
-          answer: 'The day our pilot is due to start, as a later report would hold up our work',
-          why: 'For something from outside you name the date by which you need it at the latest. Leaving it to the supplier or asking for speed gives nobody a date to check, and you only see the gap when the work has to start.',
+          answer: 'The day the team starts on the machine, as that work cannot go ahead without it',
+          why: 'For something from outside you name the date by which you need it at the latest: when the first work that needs it starts. The pilot date is too late for setting up the machine, and the lab’s own date or “as early as you can” say nothing about when you need it.',
         },
         {
           q: 'A team writes down what the project makes. Which line is a product in product-based planning?',
@@ -917,9 +917,9 @@ export default {
         {
           q: 'A change request adds 9 weeks of work on the critical path. The project buffer is 4 weeks. The steering group says yes and nothing else moves. How far does the end date move?',
           options: [
-            '0 weeks',
             '4 weeks',
             '5 weeks',
+            '9 weeks',
             '13 weeks',
           ],
           answer: '5 weeks',
@@ -1673,15 +1673,15 @@ export default {
       said: 'What you hear in projects: “According to MS Project we still have two weeks of float. On which task, actually?”',
       recall: [
         {
-          q: 'In a network, A (5 weeks) comes before B (9 weeks) and C (4 weeks). D (6 weeks) only starts when B and C are done. What is the total float of C?',
+          q: 'In a network, A (3 weeks) comes before B (9 weeks) and C (4 weeks). D (6 weeks) only starts when B and C are done. What is the total float of C?',
           options: [
             '5 weeks',
-            '10 weeks',
+            '8 weeks',
             '11 weeks',
-            '15 weeks',
+            '13 weeks',
           ],
           answer: '5 weeks',
-          why: 'A-B-D takes 5 + 9 + 6 = 20 weeks, A-C-D 5 + 4 + 6 = 15 weeks. So C may slip 20 − 15 = 5 weeks without moving the end.',
+          why: 'A-B-D takes 3 + 9 + 6 = 18 weeks, A-C-D 3 + 4 + 6 = 13 weeks. So C may slip 18 − 13 = 5 weeks without moving the end.',
           hint: 'How much room does the chain through C have compared with the longest one?',
         },
         {
@@ -1933,7 +1933,7 @@ export default {
           why: 'Fast-tracking is doing activities partly at the same time: ordering while the drawing may still change. A trainer, extra technicians and overtime are crashing: they mainly cost money.',
         },
         {
-          q: 'The critical path must be 1 week shorter, and each option can only be taken whole. X, on the critical path: 3 weeks shorter for €15,000. Y, on the critical path: 1 week for €6,000. Z, not on it: 1 week for €2,000. What is the least you pay to move the end by a week?',
+          q: 'The critical path must be 1 week shorter, and each option can only be taken whole. X, on the critical path: 3 weeks shorter for €15,000. Y, on the critical path: 1 week for €6,000. Z, not on it: 1 week for €2,000. What is the least you pay to bring the end forward by a week?',
           options: [
             '€2,000',
             '€5,000',
