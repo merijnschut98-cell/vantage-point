@@ -152,6 +152,8 @@
     "eng.lines.layout#r0": "300 s / 30 s = 10 buffer places sum, now: which buffer lets an upstream robot keep working while the next station stops (free places between the two)",
     "eng.lines.pokayoke#r0": "600 ppm x 10% escape = 60 ppm sum, now: whether a short trial full of faults shows that a check by eye will work on a line where the fault is very rare (it will not, attention drops)",
     "eng.lines.oee_auto#r0": "0.73 x 0.9 = 66% availability sum, now: whether line OEE counted at the first machine can be trusted (count at the end or the bottleneck)",
-    "eng.lines.business#r0": "240,000 / 80,000 = 3 years payback sum, now: how a plant takes a payback of about eight years on a long-lived product (pushback, plants want it back sooner)"
+    "eng.lines.business#r0": "240,000 / 80,000 = 3 years payback sum, now: how a plant takes a payback of about eight years on a long-lived product (pushback, plants want it back sooner)",
+    "eng.machining.processes#r0": "60 / 8 = 7.5 x D depth-to-diameter sum (calc rule), now: what to find out before calling a few-centimetre hole easy (the diameter, because depth is judged against it)",
+    "eng.machining.fixtures#r0": "3 + 2 + 1 = 6 degrees of freedom count, now: what locating on the edge opposite the datum does to the hole positions when the raw width varies (position the part on the datum faces)"
   }
 }

@@ -88,11 +88,16 @@ export default {
       said: 'What engineers say: “We turn it, mill the keyway, send it out for hardening, then grind the bearing seats. The grinding’s four minutes, the hardener’s three days.”',
       recall: [
         {
-          q: 'A hole of Ø8 mm (8 mm diameter) must be 60 mm deep. Depth divided by diameter: how many times the diameter is that?',
-          number: 7.5,
-          tolerance: 0.05,
-          unit: '× D',
-          why: '60 / 8 = 7.5: well beyond the 5 × D where drilling gets slow and risky.',
+          q: 'A colleague looks at a drawing and says: “That hole is just a few centimetres deep, so drilling it is easy.” What do you want to know before you agree?',
+          options: [
+            'The material, since in a soft metal the depth of a hole hardly matters',
+            'The diameter, since depth has to be judged against the width of the drill',
+            'The machine, since a stiff spindle is what keeps the chips from jamming',
+            'The tolerance, since a tight size is what makes a drill break deep down in a hole',
+          ],
+          answer: 'The diameter, since depth has to be judged against the width of the drill',
+          hint: 'Picture the chips climbing out along the drill. What decides how hard that trip is?',
+          why: 'Depth counts against the diameter: a few centimetres is shallow for a thick drill and deep for a thin one. Beyond about five times the diameter the chips jam and drills break.',
         },
         {
           q: 'Which process makes a keyway, the slot for a key, in a shaft?',
@@ -695,11 +700,16 @@ export default {
       said: 'What engineers say: “You can’t get a sharp inside corner with a ten-millimetre cutter. Ask the customer if a five-millimetre radius is fine; otherwise it’s a tiny cutter and a much longer cycle.”',
       recall: [
         {
-          q: 'A pocket is milled with a Ø10 end mill. What is the smallest radius the inside corners can get, in mm?',
-          number: 5,
-          tolerance: 0.1,
-          unit: 'mm',
-          why: 'The corner is as round as the cutter’s radius: 10 / 2 = 5 mm.',
+          q: 'The outline of a rectangular plate is milled with the side of an end mill. A colleague says the cutter is round, so the four corners of the plate will come out rounded too. What do you answer?',
+          options: [
+            'They come out rounded, since a round cutter leaves its own radius in a corner',
+            'They come out rounded, since the cutter swings in an arc along the outside',
+            'They can come out sharp, since the cutter passes around the outside of them',
+            'They can come out sharp, since the flat end of the cutter trims them square',
+          ],
+          answer: 'They can come out sharp, since the cutter passes around the outside of them',
+          hint: 'Sketch the plate and a circle rolling along its edge. What does the circle touch at the corner?',
+          why: 'A round cutter cannot fit into an inside corner, but on an outline it goes around the outside of the corner. Both straight sides are cut right to the end, so they meet in a sharp edge.',
         },
         {
           q: 'Which tool do you use to make the large top face of a block flat in a few passes?',
@@ -1432,11 +1442,16 @@ export default {
       said: 'What engineers say: “Drill it at nine-eight and ream it, then you’re right in the middle of the H7. Straight in with a ten-millimetre drill and you’re a few hundredths over.”',
       recall: [
         {
-          q: 'Which tap drill hole do you drill for M10, with a pitch of 1.5 mm, in mm?',
-          number: 8.5,
-          tolerance: 0.05,
-          unit: 'mm',
-          why: '10 − 1.5 = 8.5 mm.',
+          q: 'A new operator drills the hole for a thread clearly smaller than the tap drill size, hoping for a stronger thread, and then taps it. What do you expect?',
+          options: [
+            'The tap is more likely to snap, since it has far more metal to cut away',
+            'The tap is less likely to snap, since a tight hole holds it nicely straight',
+            'The tap cuts a smaller thread, since the hole sets what size it can cut',
+            'The tap is more likely to snap, since a smaller drill leaves a rough wall',
+          ],
+          answer: 'The tap is more likely to snap, since it has far more metal to cut away',
+          hint: 'Think about what is left for the tap to do once the drill is out.',
+          why: 'A smaller hole leaves more metal for the tap to remove. That takes more force and leaves the chips less room, so the tap breaks more easily, often scrapping an almost finished part.',
         },
         {
           q: 'A hole Ø10 H7 measures 9.995 mm. Is that allowed?',
@@ -3173,11 +3188,16 @@ export default {
       said: 'What engineers say: “It measures perfect in the machine and oval on the measuring machine. You’re clamping it too hard, it springs back.”',
       recall: [
         {
-          q: 'How many degrees of freedom (ways a loose part can move) does the 3-2-1 principle fix?',
-          number: 6,
-          tolerance: 0.5,
-          unit: '',
-          why: 'Three slides and three rotations: 3 + 2 + 1 = 6 points.',
+          q: 'A drawing gives the hole positions of a bracket from its left edge, a datum face. The fixture pushes the right edge against the stops, and the raw brackets differ a little in width. What happens to the holes?',
+          options: [
+            'They stay correct from the left edge, since the machine drills at the same spot',
+            'They stay correct from the left edge, since the clamps press the bracket firmly',
+            'They vary from the left edge, since a wider bracket gets clamped less firmly',
+            'They vary from the left edge, since that side lands elsewhere from part to part',
+          ],
+          answer: 'They vary from the left edge, since that side lands elsewhere from part to part',
+          hint: 'Which face lands in the same place each time, and from which face are the holes measured?',
+          why: 'The stops decide where the bracket lies. With the right edge against them, a difference in width moves the left edge while the holes stay put in the machine. So locate on the datum face the drawing measures from.',
         },
         {
           q: 'Why does a zero-point pallet make the changeover much shorter?',
