@@ -351,16 +351,16 @@ export default {
       "said": "Wat engineers zeggen: “Het handmatige log laat de lange stops zien. De PLC laat de honderden stops van twee minuten zien die niemand opschrijft.”",
       "recall": [
         {
-          "q": "Een verpakkingslijn legt stops nu automatisch vast: honderden per dienst, veel van een paar seconden. Een pop-up eist bij elke stop een reden en operators tikken maar iets aan om het scherm weg te krijgen. Wat pas je aan?",
+          "q": "Een fabriek legt stops automatisch vast en vraagt de operator pas boven een ingestelde duur om een reden. Het weektotaal laat veel meer stilstand zien dan de grafiek van stops per reden. Een manager zegt dat het systeem data kwijtraakt. Wat antwoord je?",
           "options": [
-            "Neem stops die korter duren dan een afgesproken tijd niet meer op in de data",
-            "Vraag de redenen in één keer als de dienst is afgelopen",
-            "Vraag pas een reden als een stop langer duurt dan een afgesproken tijd",
-            "Laat het systeem de reden kiezen op basis van hoe lang de stop duurde"
+            "Klopt: de sensoren hebben de stops zonder reden niet opgepikt",
+            "Klopt: een stop die geen reden krijgt, raakt ook zijn duur kwijt",
+            "Niet waar: korte stops tellen wel mee, maar krijgen geen reden",
+            "Niet waar: het totaal telt een deel van de lange stops een tweede keer"
           ],
-          "answer": "Vraag pas een reden als een stop langer duurt dan een afgesproken tijd",
-          "hint": "Bedenk wat de machine zelf kan leveren en wat van een mens moet komen.",
-          "why": "De machine kan elke stop en de duur ervan zonder hulp vastleggen. De reden moet van een mens komen, dus vraag die alleen boven een afgesproken duur, bijvoorbeeld twee minuten (een keuze, geen norm). Korte stops weglaten kost data, redenen na de dienst leunen op het geheugen, en de duur van een stop vertelt niet wat de oorzaak was."
+          "answer": "Niet waar: korte stops tellen wel mee, maar krijgen geen reden",
+          "hint": "Welke stops kunnen wel in het ene cijfer zitten en niet in het andere?",
+          "why": "De machine legt elke stop en de duur vast, dus in het totaal zitten ze allemaal. De reden is mensenwerk en wordt hier pas boven de ingestelde duur gevraagd. Kortere stops zitten wel in het totaal maar hebben geen reden, dus de grafiek per reden laat minder zien."
         },
         {
           "q": "Wat voegt OPC UA toe ten opzichte van een kale lijst waarden?",
@@ -3143,7 +3143,7 @@ export default {
         {
           "q": "Een model bewaakt de ventilatoren in een fabriek. Dit kwartaal bleek elke melding een echte storing te zijn, maar meerdere ventilatoren vielen zonder enige waarschuwing uit. Hoe beoordeel je het?",
           "options": [
-            "De detectiegraad is goed, want de gegeven meldingen klopten",
+            "De precisie is goed, dus de detectiegraad moet dat ook zijn",
             "De precisie is goed, maar de detectiegraad schiet tekort",
             "De detectiegraad is goed, maar de precisie schiet tekort",
             "De precisie en de detectiegraad schieten allebei tekort"
@@ -3639,16 +3639,16 @@ export default {
       "said": "Wat engineers zeggen: “Mooie animatie. Heeft iemand hem al gedraaid met de echte storingsdata?”",
       "recall": [
         {
-          "q": "Een simulatie van een verpakkingshal laat zien dat de kartonneermachine steeds weer stilstaat, terwijl de band van daaruit naar de dozeninpakker vol pakjes ligt. Wat concludeer je?",
+          "q": "Een simulatie van een verpakkingshal laat zien dat de kartonneermachine steeds weer stilstaat, terwijl de band naar de dozeninpakker vol pakjes ligt. Wat concludeer je?",
           "options": [
-            "De kartonneermachine loopt leeg, dus kijk wat de dozeninpakker ophoudt",
-            "De kartonneermachine loopt leeg, dus kijk naar de aanvoer van vlak karton",
+            "De kartonneermachine krijgt niets, dus kijk wat de dozeninpakker ophoudt",
+            "De kartonneermachine krijgt niets, dus kijk naar de aanvoer van vlak karton",
             "De kartonneermachine is geblokkeerd, dus kijk wat er eerder in de lijn misgaat",
             "De kartonneermachine is geblokkeerd, dus kijk wat de dozeninpakker ophoudt"
           ],
           "answer": "De kartonneermachine is geblokkeerd, dus kijk wat de dozeninpakker ophoudt",
           "hint": "Kijk wat er vóór en na de machine gebeurt.",
-          "why": "Een volle band na de kartonneermachine betekent dat hij zijn pakjes niet kwijt kan: hij is geblokkeerd, en de oorzaak ligt verderop, hier bij de dozeninpakker. Een machine die leegloopt is het omgekeerde geval: die wacht omdat er niets aankomt."
+          "why": "Een volle band na de kartonneermachine betekent dat hij zijn pakjes niet kwijt kan: hij is geblokkeerd, en de oorzaak ligt verderop, hier bij de dozeninpakker. Een machine die niets aangevoerd krijgt is het omgekeerde geval: die wacht omdat er niets aankomt."
         },
         {
           "q": "Wanneer voegt een discrete-event-simulatie het meest toe ten opzichte van een spreadsheet?",

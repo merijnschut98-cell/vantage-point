@@ -351,16 +351,16 @@ export default {
       "said": "What engineers say: “The manual log shows the long stops. The PLC shows the hundreds of two-minute stops nobody writes down.”",
       "recall": [
         {
-          "q": "A packing line now records its stops automatically, hundreds per shift, many lasting a few seconds. A pop-up demands a reason for each one, and operators tap anything to clear the screen. What do you change?",
+          "q": "A plant records its stops automatically and asks the operator for a reason only above a set length. The weekly total shows far more stop time than the chart of stops by reason. A manager says the system is losing data. What is your reply?",
           "options": [
-            "Stop recording the stops that are shorter than the agreed time",
-            "Ask for the reasons in one go when the shift has ended",
-            "Ask for a reason when a stop lasts longer than an agreed time",
-            "Let the system pick the reason from how long the stop lasted"
+            "Agreed: the sensors failed to pick up the stops with no reason",
+            "Agreed: a stop that gets no reason also loses its length",
+            "Not so: the short stops are counted but are not given a reason",
+            "Not so: the total counts a number of the longer stops a second time"
           ],
-          "answer": "Ask for a reason when a stop lasts longer than an agreed time",
-          "hint": "Think about what the machine can supply by itself and what has to come from a person.",
-          "why": "The machine can record every stop and its length without help. The reason has to come from a person, so ask for it only above an agreed length, such as two minutes (a choice, not a standard). Dropping short stops loses data, reasons given after the shift rest on memory, and the length of a stop does not tell you its cause."
+          "answer": "Not so: the short stops are counted but are not given a reason",
+          "hint": "Which stops can appear in one figure and not in the other?",
+          "why": "The machine records every stop and its length, so the total holds them all. The reason is a human field, asked here only above the set length. Shorter stops are in the total but have no reason, so the chart by reason shows less."
         },
         {
           "q": "What does OPC UA add compared with a plain list of values?",
@@ -3143,7 +3143,7 @@ export default {
         {
           "q": "A model watches the fans in a plant. This quarter each alert it raised turned out to be a real fault, yet several fans broke down without any warning. How do you judge it?",
           "options": [
-            "Its detection rate is good, since the alerts it raised were real",
+            "Its precision is good, so its detection rate must be too",
             "Its precision is good, but its detection rate falls short",
             "Its detection rate is good, but its precision falls short",
             "Its precision and its detection rate both fall short"
