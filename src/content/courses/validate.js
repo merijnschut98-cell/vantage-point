@@ -4,6 +4,7 @@
 import { containsAnswer } from '../../core/hint.js';
 import { KINDS, kindOf, gapKey } from '../../core/questionkinds.js';
 import { KINDS as PICTURE_KINDS, pictureLabels } from '../../ui/picture.js';
+import { checkChart, chartWords } from '../../core/chart.js';
 import { flatLesson } from '../../core/micro.js';
 import { BANKS } from './banklist.js';
 
@@ -896,7 +897,8 @@ const labelOk = (l) => (Array.isArray(l) ? l.length > 0 && l.every(isL) : isL(l)
 
 // The shape of one picture: its kind, and that every label has both languages.
 export function checkPictureData(pic, at, errs) {
-  if (!pic || !PICTURE_KINDS.includes(pic.kind)) { errs.push(`${at}: picture kind must be one of ${PICTURE_KINDS.join(', ')}`); return; }
+  if (pic && pic.kind === 'chart') { checkChart(pic, at, errs); return; }
+  if (!pic || !PICTURE_KINDS.includes(pic.kind)) { errs.push(`${at}: picture kind must be one of ${[...PICTURE_KINDS, 'chart'].join(', ')}`); return; }
   const bad = [];
   const add = (l) => { if (l != null && !labelOk(l)) bad.push(JSON.stringify(l)); };
   const node = (n) => { add(n.label); (n.children || []).forEach(node); };
@@ -953,7 +955,8 @@ export function checkPictureLabels(lesson, pictures, lang, errs) {
   for (const p of lesson.pictures || []) {
     const pic = pictures && pictures[p.id];
     if (!pic) continue;
-    for (const label of pictureLabels(pic, lang)) if (!text.includes(label.toLowerCase())) errs.push(`${lang} ${lesson.id}: picture label "${label}" does not occur in the lesson text`);
+    if (pic.kind === 'chart') { const bad = []; checkChart(pic, p.id, bad); if (bad.length) continue; } // reported by checkPictureData
+    for (const label of pic.kind === 'chart' ? chartWords(pic, lang) : pictureLabels(pic, lang)) if (!text.includes(label.toLowerCase())) errs.push(`${lang} ${lesson.id}: picture label "${label}" does not occur in the lesson text`);
   }
 }
 

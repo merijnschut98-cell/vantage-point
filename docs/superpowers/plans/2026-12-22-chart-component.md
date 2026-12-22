@@ -12,6 +12,12 @@
 
 **About the code in this plan.** The code below was run in a copy of the repo at v764, and its tests passed there. Copy it as it stands. The layout numbers were judged on screenshots at 320 and 390 px, so do not tidy them. If a diff no longer applies because the file moved on, make the same change by hand and say so in the report.
 
+**Tasks 1 to 3 are built and reviewed (22 Dec).** For those tasks the code in the repo wins over the code blocks below: the review's fixes are only in the repo. For Tasks 4 to 9 this means:
+
+- Dots have only the looks `solid` and `outline`. Columns, like lines, may hold `null`, a missing value. Month and number labels on a line or column chart go in even steps.
+- The fold names a missing value (`chartNoValue`) and, with two series, the series a mark is on. Test strings that list values must expect both.
+- A lesson card in the reel now flattens its lists, and on phones under 350 px a reel card with a `.chart` has 8 px side padding.
+
 ## Global Constraints
 
 - Branch `claude/improvisation-practice-game-voon91`; draft PR #1 is never merged. Each builder works in its own worktree. The integrator pushes.
@@ -1628,4 +1634,5 @@ Expected: all pass. Then push the branch.
 - Upright columns for time, lying bars for names, dots for single cases. Give every panel a neutral title in a test question.
 - A mix of dots and other types: put `x` on the panels that need it, not on the chart.
 - For "good" or "bad" write the word in the label.
+- Time goes in even steps. The validator sees a skipped month or year, but not a skipped quarter or a label like "wk 1". Give a missing period its own label with `null` as its value. For weeks on a line chart use `x: { from: 1 }`. The content reviewer checks this.
 - `perf.variation.smallcounts`, part 4, waits for the funnel plot (spec, section 7).
