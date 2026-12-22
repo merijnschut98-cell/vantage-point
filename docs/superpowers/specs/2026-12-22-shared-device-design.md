@@ -1,0 +1,131 @@
+# A shared phone: two people, two accounts
+
+Date: 22 Dec 2026. Fixes I3, M1, M2 and "T2 Minor 1" of `.superpowers/sdd/2026-12-21-security-hardening/final-review.md`. Built on branch `security-leave` (Task 13, `edd1169`). Plan: `docs/superpowers/plans/2026-12-22-shared-device.md`. No database change.
+
+Merijn is away and asked us to choose. What was decided before this design: the device remembers whose progress it holds, it asks before the first sync with another account, the safe choice starts with only the new account's progress, and the first person's progress is never lost.
+
+## 1. The rule
+
+**A pull or a push happens only when the session's address is the owner of the progress on the device.** Only a sign-in with no other owner, or an answer to the question, changes the owner.
+
+- The owner is a new device-only setting, `settings.syncOwner`: an address, `''` (nobody has signed in here), or `'?'` (there may be progress, nobody knows whose). Settings never sync.
+- The cloud layer already refuses a session for another address than the confirmed one. It now compares with `syncOwner` instead of `syncEmail`, and takes the owner at the moment of the call.
+- A sync that is under way when the owner changes stops, before it merges and before it counts as stored.
+- An open question needs no stored flag. Sync is switched on while the owner is still A and the session is B's, so every sync is refused, and that refusal is what asks. After a reload the first sync is refused again and asks again.
+
+## 2. The local copy of the first person
+
+**Choice: the copy goes as soon as it is certain that the person's own cloud row holds it. Until then a copy stays, out of sight, and goes back to that person at their next sign-in here.**
+
+*Certain* means: the last successful write put exactly this progress in the owner's row. After each such write the device stores a fingerprint (`settings.syncPrint`). If the fingerprint of today's progress is the same, everything is in the cloud. Fields that change with the date alone (daily quests, streak, freezes) do not count.
+
+| Option | Why (not) |
+|---|---|
+| Always keep a copy | Transcripts and work events stay on a phone that someone else now uses, for no gain when the cloud has them |
+| Always remove | Loses what was done offline or after signing out |
+| **Remove when certain, else keep** | Nothing is lost, and in the normal case nothing stays behind |
+
+- To make "certain" the normal case, "Turn off sync" first syncs once more (at most 5 seconds).
+- Doubt always means keep. The cost of a wrong "not certain" is an extra copy, never a loss.
+- Size: the largest row we know of is 65 kB and a phone allows about 5 MB, so a few copies fit. If a copy cannot be stored, the switch does not happen and the app says so.
+- A copy holds only what would have synced: no API key, settings or work context.
+- **Known limit:** a kept copy is hidden, not encrypted. Someone who can inspect the browser's storage can read it. That was already true of everything on the phone.
+
+## 3. What belongs to a person
+
+| On the device | Start with only my progress | Add to my account | Erase everything |
+|---|---|---|---|
+| Progress: history with transcripts, events, course and card reviews, notes, friend ratings | New account's only; the old copy per part 2 | Stays, goes to the new account | Gone |
+| API key, work context, reminder and its plan, other settings | Back to default; language and theme stay | Stay | Same as left |
+| Recordings (IndexedDB) | Deleted | Stay | Deleted |
+| Reminder text for the service worker (`spraakwater-meta`) | Rewritten, reminder off | Rewritten | Rewritten, reminder off |
+| State from before a restored backup, unreadable old states | Deleted | Stay | Deleted |
+| Generated test questions and reported questions | Deleted | Stay | Deleted |
+| Copies set aside for others (`spraakwater:v1:kept:…`) | Stay | Stay | Deleted, after a warning |
+| Login (`sb-…`) | The new person's | The new person's | Signed out and removed |
+| Films kept offline, app files, film sound and speed, microphone test | Stay: about the device, not a person | Stay | Stay |
+
+Recordings are not progress in the sense of the promise: they are the last 20 takes, never leave the device and cannot be given back through an account. The transcripts are in the history and are kept. The sheet says that recordings go before anyone chooses. A test fails when someone adds a stored key without giving it a place in this table.
+
+After a switch or an erase the page loads again. That clears whatever screens still held in memory.
+
+## 4. Every way in
+
+| Situation | What happens |
+|---|---|
+| First sign-in ever (owner `''`) | No question, as today: the progress goes to that account. The help text now says so |
+| The same person again | No question. A copy that was set aside comes back |
+| Another person, with progress | The question |
+| Another person, no progress | No question. Starts clean, so the first person's key and settings go too. With an unknown owner the settings stay: most often it is the same person |
+| From before this fix, sync on | Owner is `syncEmail` |
+| From before this fix, sync off with an address, or sync on without one | Owner is `'?'`: ask. Until 21 Dec the app stored an address as soon as a mail was asked for, so the address proves nothing, even when it is the one now signing in |
+| From before this fix, never an address | Same as a first sign-in |
+| Sync off and practising on | The owner stays; what is added is not "stored", so it is kept aside at a switch |
+| Erase everything | Clean device, signed out, no owner. The cloud row stays |
+| Sign-out without network | Sync goes off at once. With the new client the login is removed (a test covers it). Tried by hand with an expired token: that takes 25 seconds, so the screen waits at most 3 |
+| An old session of another account | The same question, or, with no progress, today's "is this you?" |
+| Restored backup | Brings its own owner. A backup from someone who never signed in has none and goes to the next person who signs in; restoring it is that person's own choice |
+
+**What it cannot see:** if A never signed in and B signs in on A's phone, that looks exactly like B's own first sign-in. Asking everyone at a first sign-in would make most people answer a question about their own progress, with a "recommended" answer that is wrong for them.
+
+## 5. Closed, reloaded or offline halfway
+
+| Moment | Result |
+|---|---|
+| Question open, app closed or offline | Nothing was read or written. Asked again at the next start. Without a usable login it is asked once there is a network |
+| Cancel or Escape | B is signed out, everything stays A's |
+| After the copy, before the switch | Still A's device; the copy is written over next time, or goes back to A |
+| The switch itself | One write of the whole state, with the new owner in it. It happened or it did not |
+| After the switch, before the clean-up is done | The new state carries a mark (`settings.leftovers`); the next start finishes the job. Recordings made since then stay |
+| Going back to A | The copy is merged in and saved first, then removed |
+| A sync or write of A still under way | Refused or ignored (part 1). The database also refuses a row that is not the session's own |
+| A second tab with A still in it | It loads again by itself when it sees the mark |
+
+The order is always: copy, check the copy, switch, clean up. No order sends one person's data to the other.
+
+## 6. Texts
+
+| | Nederlands | English |
+|---|---|---|
+| Title | Op dit apparaat staat voortgang van a@… | This device has progress from a@… |
+| Title, unknown | Van wie is de voortgang op dit apparaat? | Whose progress is on this device? |
+| Body | Je bent ingelogd als b@…. Er wordt niets verstuurd tot je kiest. Is dat niet jouw adres? Annuleer dan. | You are signed in as b@…. Nothing is sent until you choose. Is that not your address? Then cancel. |
+| Button 1 | Begin met alleen mijn voortgang | Start with only my progress |
+| Under it, all stored | De voortgang van a@… staat al in het eigen account van a@…. Van dit apparaat wordt die verwijderd. | The progress of a@… is already in their own account. It is removed from this device. |
+| Under it, not certain | De voortgang van a@… komt niet in jouw account. Een kopie blijft op dit apparaat tot a@… hier weer inlogt, want misschien staat nog niet alles in dat account. | The progress of a@… does not go into your account. A copy stays on this device until a@… signs in here again, because not all of it may be in their account yet. |
+| Under it, unknown | Deze voortgang komt niet in jouw account. Een kopie blijft op dit apparaat. Je vindt die in Instellingen, bij Synchroniseren. | This progress does not go into your account. A copy stays on this device. You can find it in Settings, under Sync. |
+| And always | Opnames, instellingen en de API-sleutel op dit apparaat worden gewist. | Recordings, settings and the API key on this device are deleted. |
+| Button 2 | Voeg deze voortgang toe aan mijn account | Add this progress to my account |
+| Under it | Alleen als a@… ook van jou is. Alles gaat naar het account van b@…. Je kunt dit niet terugdraaien. | Only if a@… is also you. Everything goes into the account of b@…. You cannot undo this. |
+| Under it, unknown | Alleen als deze voortgang van jou is. (verder gelijk) | Only if this progress is yours. (then the same) |
+| Button 3 | Annuleren en uitloggen | Cancel and sign out |
+| Storage full | Dat lukte niet: dit apparaat kon het niet opslaan. Er is niets veranderd. | That did not work: this device could not store it. Nothing has changed. |
+| Settings, a copy with a name | Op dit apparaat staat ook voortgang van a@… die misschien nog niet in dat account staat. a@… krijgt die terug door hier in te loggen. | This device also holds progress from a@… that may not be in their account yet. a@… gets it back by signing in here. |
+| Settings, a copy without a name | Op dit apparaat staat ook voortgang waarvan we niet weten van wie die is. [Dit is van mij: voeg toe] | This device also holds progress, and we do not know whose it is. [This is mine: add it] |
+| Confirm for that button | Deze voortgang bij die van jou voegen? Doe dit alleen als je die zelf hebt gemaakt. Je kunt dit niet terugdraaien. | Add this progress to yours? Only do this if you did it yourself. You cannot undo this. |
+| Erase everything | Alles op dit apparaat wissen? Je voortgang, opnames, instellingen en API-sleutel verdwijnen en je wordt uitgelogd. Dit kan niet ongedaan worden. (Ook de bewaarde voortgang van iemand anders op dit apparaat verdwijnt.) Wat in je account staat, blijft daar. | Delete everything on this device? Your progress, recordings, settings and API key go, and you are signed out. This cannot be undone. (Progress of someone else that is kept on this device goes too.) What is in your account stays there. |
+| Sync help, added | De voortgang op dit apparaat gaat dan naar jouw account. | The progress on this device then goes into your account. |
+
+Button 1 is the main button when the owner is known. When it is unknown neither choice stands out, because the progress is often the person's own. The focus starts on Cancel.
+
+After "add", an unsaved part of A's progress is also set aside for A. If B chose wrongly, A still gets everything back.
+
+## 7. A device that was already mixed
+
+It cannot be taken apart. Entries carry no name, and a merge removes nothing, so the mix is in the cloud row and on every device of that account. The app makes no attempt and says nothing about it on screen. From this version on the device belongs to the account that synced last, and nothing more is mixed in. Erasing the device does not help: the mix comes back from the cloud. If we learn of a mixed account, someone has to look at that row by hand, together with that person.
+
+## 8. Small fixes on the way
+
+- **M1.** `signOut` looks whether the session is gone and says so if not. A test runs the real client without a network.
+- **M2.** Erase signs out, stops a running sync from bringing the old row back, and removes the login from the device even without a network.
+- **T2 Minor 1.** "Cancel" turns sync off before it signs out, and with sync off nothing asks.
+
+## 9. Not in this design
+
+- No encryption of kept copies, no list of accounts, no switching without a code.
+- No new file in `src/`: a phone whose update was cut short lacks new modules (I1). The logic goes into `src/core/syncer.js`.
+- An older version of the app ignores the new settings. After a rollback the old problem is back; nothing breaks, and a later update asks again.
+
+## 10. Checked while designing
+
+A working version was made in a scratch copy of `security-leave`: 2403 unit tests pass, and the sign-in run in Chromium passes, with sections for the switch in both directions, a reload with the question open, a second tab and erase. One unit test closes the app at every single write of the switch. Removing any of fifteen guards from the code one at a time makes a test fail. Not checked: Safari, a real phone, the live service. The code in the plan is that version.
