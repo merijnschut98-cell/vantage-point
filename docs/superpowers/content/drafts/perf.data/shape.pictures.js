@@ -16,19 +16,19 @@ export default {
 
   // perf.data.summary: median, promised time, open cases and the slowest
   'perf.data.summary.orders': {
-    kind: 'chart', type: 'dots', title: L('Delivery times of 20 orders', 'Levertijden van 20 orders'), axis: { min: 0, max: 50, step: 10, unit: L('days', 'dagen') },
+    kind: 'chart', type: 'dots', title: L('20 orders, delivered and still open', '20 orders, geleverd en nog open'), axis: { min: 0, max: 50, step: 10, unit: L('days', 'dagen') },
     refs: [{ role: 'average', at: 12, label: L('median', 'mediaan') }, { role: 'target', at: 20, label: L('promised', 'beloofd') }],
     series: [
       { look: 'solid', label: L('delivered', 'geleverd'), values: [8, 9, 9, 10, 10, 11, 11, 12, 12, 12, 13, 14, 15, 18, 22, 46] },
       { look: 'outline', label: L('still open', 'nog open'), values: [16, 25, 31, 38] },
     ],
-    marks: [{ at: [16], label: L('slowest', 'traagste') }],
+    marks: [{ at: [16], label: L('slowest delivered', 'traagste geleverde') }],
   },
 
   // perf.data.mix: small, large and total in two months, then the counts
   'perf.data.mix.total': {
-    kind: 'chart', type: 'bars', title: L('On time, per kind of job', 'Op tijd, per soort klus'),
-    x: { labels: [L('small', 'klein'), L('large', 'groot'), L('total', 'totaal')] }, axis: { min: 0, max: 100, step: 25, unit: L('%') },
+    kind: 'chart', type: 'bars', title: L('Each kind better, total worse', 'Elke soort beter, totaal slechter'),
+    x: { labels: [L('small', 'klein'), L('large', 'groot'), L('total', 'totaal')] }, axis: { min: 0, max: 100, step: 25, unit: L('% on time', '% op tijd') },
     series: [
       { look: 'light', label: L('month 1', 'maand 1'), values: [90, 50, 82] },
       { look: 'solid', label: L('month 2', 'maand 2'), values: [95, 55, 71] },
@@ -36,10 +36,11 @@ export default {
   },
   'perf.data.mix.jobs': {
     kind: 'table',
-    head: [L('job', 'klus'), L('month 1', 'maand 1'), L('month 2', 'maand 2')],
+    head: [L('on time', 'op tijd'), L('month 1', 'maand 1'), L('month 2', 'maand 2')],
     rows: [
-      [L('small jobs', 'kleine klussen'), L('80'), L('40')],
-      [L('large jobs', 'grote klussen'), L('20'), L('60')],
+      [L('small jobs', 'kleine klussen'), L('72 of 80', '72 van 80'), L('38 of 40', '38 van 40')],
+      [L('large jobs', 'grote klussen'), L('10 of 20', '10 van 20'), L('33 of 60', '33 van 60')],
+      [L('total', 'totaal'), L('82 of 100', '82 van 100'), L('71 of 100', '71 van 100')],
     ],
   },
 
@@ -50,5 +51,16 @@ export default {
     axis: { min: 0, max: 20, step: 5, unit: L('days', 'dagen') },
     series: [{ look: 'solid', label: L('lead time', 'doorlooptijd'), values: [14, 15, 14, 13, 14, 14, 9, 10, 9, 9, 10, 9] }],
     marks: [{ after: 6, label: L('from here: median, not average', 'vanaf hier: mediaan, geen gemiddelde') }],
+  },
+
+  // perf.data.blindspot: the same year, both ways
+  'perf.data.blindspot.both': {
+    kind: 'chart', type: 'line', title: L('Same year, two calculations', 'Zelfde jaar, twee rekenwijzen'),
+    x: { labels: ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'].map((m, i) => L(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][i], m)) },
+    axis: { min: 0, max: 20, step: 5, unit: L('days', 'dagen') },
+    series: [
+      { look: 'solid', label: L('average', 'gemiddelde'), values: [14, 15, 14, 13, 14, 14, 14, 15, 14, 14, 15, 14] },
+      { look: 'outline', label: L('median', 'mediaan'), values: [9, 10, 9, 9, 10, 9, 9, 10, 9, 9, 10, 9] },
+    ],
   },
 };
