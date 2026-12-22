@@ -109,8 +109,8 @@ export default {
           q: 'To get a lower voltage from a large battery bank, a technician connects it straight to the high-voltage winding of a spare transformer. What does the other winding give, a while after switching on?',
           options: ['No voltage: the windings are not wired together, so nothing can get across', 'No voltage: a steady current gives a field that sits still and induces nothing', 'A lower voltage: the turns ratio works just as well on a steady current', 'A lower voltage: the field stays in the core and so keeps feeding the second winding'],
           answer: 'No voltage: a steady current gives a field that sits still and induces nothing',
-          hint: 'Think about how the current from a battery differs from the current from the grid.',
-          why: 'A winding gets a voltage from a magnetic field that changes. The grid’s alternating current keeps the field changing; a battery’s current settles to a fixed value, so the other winding gives nothing. The battery side would also draw a large current and heat up.',
+          hint: 'Think about what has to happen in the core before the second winding gets a voltage.',
+          why: 'A winding gets a voltage from a magnetic field that changes. The grid’s alternating current keeps the field changing; a battery’s current settles to a fixed value, so the other winding gives nothing.',
         },
         {
           q: 'What does ONAN mean?',
@@ -777,11 +777,11 @@ export default {
       said: 'What engineers say: “The DGA shows acetylene trending up. That’s arcing; we need to get inside before it lets go.”',
       recall: [
         {
-          q: 'A station transformer ran far too hot for several winters. Last spring part of its load moved to a new station, and it has run cool since. A manager wants it back in the plan as good as new. What do you say?',
-          options: ['Agree: the paper recovers over a few cool years, as the oil soaks back into it', 'Agree: filtering and drying the oil brings the paper back to the state it was in', 'Disagree: running cool slows further ageing, yet the damage already done stays', 'Disagree: after running hot, the paper keeps breaking down as fast, even when cool'],
-          answer: 'Disagree: running cool slows further ageing, yet the damage already done stays',
-          hint: 'Think about what heat does to the paper itself.',
-          why: 'Heat breaks the paper down, and that damage does not heal. Treating the oil can help the unit, but it does not rebuild the paper. A lower load does slow the ageing from now on, so plan with the life that is left.',
+          q: 'On a mild day the oil temperature dial of a heavily loaded station transformer reads well within its limit. A colleague says the paper must be ageing slowly. What is your reply?',
+          options: ['Agree: the paper lies in the oil, so it has the same temperature as the dial shows', 'Agree: on a mild day the outside air keeps the winding as cool as the tank wall', 'Disagree: under load the winding is hotter than the oil, and the paper sits on it', 'Disagree: a high load wears the paper by vibration, even when the tank stays cool'],
+          answer: 'Disagree: under load the winding is hotter than the oil, and the paper sits on it',
+          hint: 'Think about where the paper is and what the dial measures.',
+          why: 'The dial shows the oil. The winding under load is hotter than the oil around it, and its hottest point sets how fast the paper ages.',
         },
         {
           q: 'Which gas in DGA points to arcing?',
@@ -2138,7 +2138,7 @@ export default {
       said: 'What engineers say: “The crew is there two days. It’s the eighteen weeks around it we need to talk about.”',
       recall: [
         {
-          q: 'To save a week, a planner wants to design a cable route from an old map and skip the visit to the street, which has been rebuilt since. What do you expect for the lead time?',
+          q: 'To save a week, a planner wants to reuse the cable design of the street next door, without visiting this one. What do you expect for the lead time?',
           options: ['Shorter: the drawing is ready sooner, and the crew sorts out surprises on the day', 'Shorter: design is desk work, so a wrong route is quickly drawn again later', 'Longer: an obstacle found late sends the job back to the drawing board for weeks', 'Longer: without a walk along the route, the capacity check has to be done again'],
           answer: 'Longer: an obstacle found late sends the job back to the drawing board for weeks',
           hint: 'When would the planner find out what has changed, and what happens then?',
@@ -2307,11 +2307,11 @@ export default {
       said: 'What engineers say: “Just put a standard 630 in. It’s faster to build, and in five years you’ll need it anyway.”',
       recall: [
         {
-          q: 'In a street of older homes, the standard prescribes a station one size above what today’s load asks for. Residents are starting to buy electric cars. A controller calls the larger size wasted money. What is your reply?',
-          options: ['Fair: a station sized for today would probably be cheaper here, and that decides it', 'Fair: capacity that stands idle at the start does not earn itself back afterwards', 'Unfair: the gain shows across many jobs, and new demand may well fill the room', 'Unfair: the bigger unit is free, since the supplier charges one price for both sizes'],
-          answer: 'Unfair: the gain shows across many jobs, and new demand may well fill the room',
-          hint: 'Look beyond this one site and beyond this one year.',
-          why: 'The standard can cost more on one site, but it saves design time and stock trouble over the whole series of stations. The spare capacity here may well be used as electric cars arrive. A larger unit is not free.',
+          q: 'A row of new workshops gets the catalogue station, although a smaller custom one would cover what the firms use now. They plan to swap gas heating and diesel vans for electric. A finance colleague calls the extra capacity a loss. What is your reply?',
+          options: ['Fair: the cheapest design per site also adds up to the most economical programme', 'Fair: capacity that stands idle at the start does not earn itself back afterwards', 'Unfair: one repeated design saves work elsewhere, and this margin may get used', 'Unfair: a larger unit wastes less energy while idle, so it repays its own price'],
+          answer: 'Unfair: one repeated design saves work elsewhere, and this margin may get used',
+          hint: 'Think about where the work behind a station design goes.',
+          why: 'Designing once and repeating it saves engineering hours across the programme, which usually outweighs the extra size on one site. Here the margin may get used as the firms go electric. A larger unit loses more energy while idle, not less.',
         },
         {
           q: 'What is the main downside of standard stations?',

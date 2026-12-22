@@ -107,10 +107,10 @@ export default {
         },
         {
           q: 'Een monteur wil een lagere spanning halen uit een grote accubank en sluit die rechtstreeks aan op de hoogspanningswikkeling van een reservetransformator. Wat geeft de andere wikkeling, een tijdje na het inschakelen?',
-          options: ['Geen spanning: de wikkelingen zitten niet aan elkaar vast, dus er komt niets over', 'Geen spanning: een gelijkblijvende stroom geeft een stilstaand veld dat niets opwekt', 'Een lagere spanning: de wikkelverhouding werkt net zo goed bij een gelijkblijvende stroom', 'Een lagere spanning: het veld blijft in de kern en voedt zo de tweede wikkeling'],
-          answer: 'Geen spanning: een gelijkblijvende stroom geeft een stilstaand veld dat niets opwekt',
-          hint: 'Bedenk hoe de stroom uit een accu verschilt van de stroom uit het net.',
-          why: 'Een wikkeling krijgt spanning van een magnetisch veld dat verandert. De wisselstroom uit het net houdt het veld in beweging; de stroom uit een accu loopt naar een vaste waarde, dus de andere wikkeling geeft niets. De accukant zou bovendien veel stroom trekken en heet worden.',
+          options: ['Geen spanning: de wikkelingen zitten niet aan elkaar vast, dus er komt niets over', 'Geen spanning: een gelijkstroom geeft een stilstaand veld dat niets opwekt', 'Een lagere spanning: de wikkelverhouding werkt net zo goed bij gelijkstroom', 'Een lagere spanning: het veld blijft in de kern en voedt zo de tweede wikkeling'],
+          answer: 'Geen spanning: een gelijkstroom geeft een stilstaand veld dat niets opwekt',
+          hint: 'Bedenk wat er in de kern moet gebeuren voordat de tweede wikkeling spanning krijgt.',
+          why: 'Een wikkeling krijgt spanning van een magnetisch veld dat verandert. De wisselstroom uit het net houdt het veld in beweging; de stroom uit een accu loopt naar een vaste waarde, dus de andere wikkeling geeft niets.',
         },
         {
           q: 'Wat betekent ONAN?',
@@ -777,11 +777,11 @@ export default {
       said: 'Wat engineers zeggen: “De DGA laat acetyleen oplopen. Dat zijn vlambogen; we moeten erin voordat hij het begeeft.”',
       recall: [
         {
-          q: 'Een stationstransformator draaide een paar winters veel te heet. Vorig voorjaar ging een deel van de belasting naar een nieuw station en sindsdien draait hij koel. Een manager wil hem als zo goed als nieuw in het plan zetten. Wat zeg je?',
-          options: ['Eens: het papier herstelt na een paar koele jaren, doordat de olie er weer in trekt', 'Eens: gefilterde en gedroogde olie maakt het papier weer zo goed als het was', 'Oneens: koel draaien remt verdere veroudering, maar de opgelopen schade blijft', 'Oneens: na het hete draaien breekt het papier even snel verder af, ook nu het koel is'],
-          answer: 'Oneens: koel draaien remt verdere veroudering, maar de opgelopen schade blijft',
-          hint: 'Bedenk wat warmte met het papier zelf doet.',
-          why: 'Warmte breekt het papier af, en die schade herstelt niet. De olie behandelen kan de transformator helpen, maar bouwt het papier niet opnieuw op. Een lagere belasting remt de veroudering wel vanaf nu, dus reken met de levensduur die over is.',
+          q: 'Op een milde dag staat de olietemperatuurmeter van een zwaar belaste stationstransformator ruim onder de grens. Een collega zegt dat het papier dus langzaam veroudert. Wat antwoord je?',
+          options: ['Eens: het papier ligt in de olie en is daarom even warm als de meter aangeeft', 'Eens: op een milde dag houdt de buitenlucht de wikkeling zo koel als de tankwand', 'Oneens: onder last is de wikkeling heter dan de olie, en daar zit het papier', 'Oneens: zware belasting slijt het papier door trillingen, ook in een koele tank'],
+          answer: 'Oneens: onder last is de wikkeling heter dan de olie, en daar zit het papier',
+          hint: 'Bedenk waar het papier zit en wat de meter meet.',
+          why: 'De meter toont de olie. Een belaste wikkeling is heter dan de olie eromheen, en haar heetste punt bepaalt hoe snel het papier veroudert.',
         },
         {
           q: 'Welk gas in de DGA wijst op vlambogen?',
@@ -2138,7 +2138,7 @@ export default {
       said: 'Wat engineers zeggen: “De ploeg staat er twee dagen. Het gaat om de achttien weken eromheen.”',
       recall: [
         {
-          q: 'Om een week te winnen wil een planner een kabeltracé ontwerpen op een oude kaart, zonder in de straat te gaan kijken. De straat is sindsdien heringericht. Wat verwacht je voor de doorlooptijd?',
+          q: 'Om een week te winnen wil een planner het kabelontwerp van de straat ernaast overnemen, zonder deze straat te bekijken. Wat verwacht je voor de doorlooptijd?',
           options: ['Korter: de tekening is eerder klaar en de ploeg regelt verrassingen wel ter plekke', 'Korter: ontwerpen is bureauwerk, dus een fout tracé is later snel opnieuw getekend', 'Langer: een laat ontdekt obstakel stuurt de klus voor weken terug naar de tekentafel', 'Langer: zonder ronde langs het tracé moet de capaciteitscheck nog een keer worden gedaan'],
           answer: 'Langer: een laat ontdekt obstakel stuurt de klus voor weken terug naar de tekentafel',
           hint: 'Wanneer komt de planner erachter wat er is veranderd, en wat gebeurt er dan?',
@@ -2307,11 +2307,11 @@ export default {
       said: 'Wat engineers zeggen: “Zet er gewoon een standaard 630 neer. Bouwt sneller, en over vijf jaar heb je hem toch nodig.”',
       recall: [
         {
-          q: 'In een straat met oudere woningen schrijft de standaard een station voor dat een maat groter is dan de belasting van vandaag vraagt. Bewoners beginnen elektrische auto’s te kopen. Een controller noemt de grotere maat weggegooid geld. Wat antwoord je?',
-          options: ['Terecht: een station op de belasting van nu was hier vermoedelijk goedkoper, en dat telt', 'Terecht: ruimte die bij de start leegstaat, verdient zich daarna niet meer terug', 'Onterecht: de winst zit in de hele reeks klussen, en nieuwe vraag kan de ruimte vullen', 'Onterecht: de grotere maat is gratis, want de leverancier rekent voor beide dezelfde prijs'],
-          answer: 'Onterecht: de winst zit in de hele reeks klussen, en nieuwe vraag kan de ruimte vullen',
-          hint: 'Kijk verder dan deze ene plek en dit ene jaar.',
-          why: 'De standaard kan op één plek meer kosten, maar bespaart ontwerptijd en voorraadgedoe over de hele reeks stations. De extra ruimte wordt hier mogelijk gebruikt zodra de elektrische auto’s komen. Een grotere unit is niet gratis.',
+          q: 'Een rij nieuwe bedrijfshallen krijgt het station uit de catalogus, al is een kleiner station op maat genoeg voor wat de bedrijven nu gebruiken. Ze willen van gas en dieselbusjes overstappen op elektrisch. Een collega van finance noemt de extra ruimte verlies. Wat antwoord je?',
+          options: ['Terecht: het goedkoopste ontwerp per plek geeft ook het voordeligste programma', 'Terecht: ruimte die bij de start leegstaat, verdient zich daarna niet meer terug', 'Onterecht: een herhaald ontwerp spaart elders werk, en deze marge kan vol raken', 'Onterecht: een grotere transformator verliest onbelast minder en betaalt zichzelf'],
+          answer: 'Onterecht: een herhaald ontwerp spaart elders werk, en deze marge kan vol raken',
+          hint: 'Bedenk waar het werk aan een stationsontwerp in gaat zitten.',
+          why: 'Eén keer ontwerpen en herhalen spaart engineeringuren over het hele programma, en dat weegt meestal op tegen de extra maat op één plek. De marge wordt hier mogelijk gebruikt als de bedrijven elektrisch gaan. Een grotere transformator verliest onbelast juist meer.',
         },
         {
           q: 'Wat is het grootste nadeel van standaardstations?',
