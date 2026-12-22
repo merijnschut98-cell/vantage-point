@@ -613,7 +613,7 @@ export default {
         },
         {
           q: 'A new line is planned with weekly targets for output and for OEE during its ramp-up. What does OEE show in that plan?',
-          options: ['The number of stops per hour', 'The share of the ideal output that the line really makes', 'The time a station needs per product on the line', 'The cost of a product made'],
+          options: ['The number of stops per hour at the stations of the line', 'The share of the ideal output that the line really makes', 'The time a station needs to finish one product on the line', 'The cost of a product made on the line'],
           answer: 'The share of the ideal output that the line really makes',
           why: 'OEE is the share of the ideal output really made. Weekly targets for it show whether the line is climbing towards its design speed.',
         },
@@ -1304,7 +1304,7 @@ export default {
       recall: [
         {
           q: 'The risk assessment allows a cobot next to people only at reduced speed. Which time do you compare with the takt?',
-          options: ['The motion time from the datasheet at full speed', 'The cycle at that reduced speed, rest of the cycle included', 'The time an operator needs to walk to the cobot', 'The cycle of the slowest machine in the line'],
+          options: ['The motion time of the robot as the datasheet gives it at full speed', 'The cycle at that reduced speed, rest of the cycle included', 'The time an operator needs to walk to the cobot', 'The cycle of the slowest machine in the line'],
           answer: 'The cycle at that reduced speed, rest of the cycle included',
           why: 'Only the cycle at the allowed speed says whether the takt is met; the datasheet gives the fast value.',
         },
@@ -1645,10 +1645,10 @@ export default {
       said: 'What engineers say: “Don’t add an inspector, interlock it. No eight OKs, no release.” Interlock it means: the machine will not let the part go until the check is OK.',
       recall: [
         {
-          q: 'On a line that makes thousands of products a day, a washer is left out about once a month. An inspector is now asked to check each product by eye for that washer. What should you expect?',
-          options: ['The inspector should catch it, as there is a single clear thing to look for', 'The inspector may well miss it, as attention drifts when a fault is this rare', 'The inspector should catch it, as a rare fault stands out clearly among the good ones', 'The inspector may well miss it, as a washer is too small to be seen by eye'],
-          answer: 'The inspector may well miss it, as attention drifts when a fault is this rare',
-          why: 'Checking by eye misses a share of defects, and more when they are rare and the work is dull. The washer can be seen well enough; the hard part is staying sharp for something that hardly ever turns up.',
+          q: 'In a short trial where a third of the products lacked the washer, an inspector spotted every one. On the line the washer is missing about once a month. A planner wants to rely on this check. What is your reply?',
+          options: ['Agree: the trial showed that this inspector can tell when the washer is missing', 'Agree: the trial has now trained the inspector\'s eye for this particular fault', 'Disagree: attention holds up far worse for a fault that turns up this seldom', 'Disagree: after such a trial the inspector is likely to reject good products'],
+          answer: 'Disagree: attention holds up far worse for a fault that turns up this seldom',
+          why: 'A trial full of faults keeps the inspector sharp. On the line the fault hardly ever turns up, attention drifts, and more of them slip past.',
         },
         {
           q: 'Which of these is prevention rather than detection?',
@@ -2390,13 +2390,13 @@ export default {
         },
         {
           q: 'Which of these is external work?',
-          options: ['Unbolting the old gripper', 'Adjusting a guide rail on the stopped line', 'Bringing the change parts cart over before the stop', 'Running trial products on the line'],
+          options: ['Unbolting the old gripper from the robot', 'Adjusting a guide rail while the line stands still for the change', 'Bringing the change parts cart over before the stop', 'Running trial products on the line'],
           answer: 'Bringing the change parts cart over before the stop',
           why: 'It can be done while the line still runs the previous variant.',
         },
         {
           q: 'Why put change parts on fixed locating pins?',
-          options: ['They are cheaper', 'They make the recipe unnecessary', 'They let the line run faster', 'They sit right first time, so less adjusting'],
+          options: ['They are cheaper to buy', 'They make the recipe unnecessary', 'They let the line run faster, with fewer stops during the shift', 'They sit right first time, so less adjusting'],
           answer: 'They sit right first time, so less adjusting',
           why: 'Adjusting is often the biggest part of a changeover; pins cut most of it.',
         },
@@ -3772,7 +3772,7 @@ export default {
         },
         {
           q: 'The same cell runs on three shifts instead of two, with the same running costs. Why does its payback time get shorter?',
-          options: ['The robot works faster in the later shifts', 'The saving grows with the shifts, the investment stays about the same', 'The running costs fall as shifts are added', 'The integrator refunds part of the investment after a year'],
+          options: ['The robot works faster in the later shifts', 'The saving grows with the shifts, the investment stays about the same', 'The running costs fall as shifts are added', 'The integrator refunds a part of the investment once the cell has run a year'],
           answer: 'The saving grows with the shifts, the investment stays about the same',
           why: 'More shifts replace more operators for nearly the same investment, so the payback time gets shorter.',
         },
@@ -3929,7 +3929,7 @@ export default {
       recall: [
         {
           q: 'An engineer proposes a cell that takes about eight years to earn back its cost. The product will be made for a very long time yet, so she expects an easy yes. What do you tell her?',
-          options: ['Expect pushback, as a plant will want its money back a good deal sooner', 'Expect a yes, as the cell will have paid for itself long before the product ends', 'Expect a yes, as the saving on labour runs on for years after the cost is back', 'Expect pushback, as a payback time leaves out what the operators would cost'],
+          options: ['Expect pushback, as a plant will want its money back a good deal sooner', 'Expect a yes, as the cell will have paid for itself long before the product ends', 'Expect a yes, as the saving on labour runs on for years after the cost is back', 'Expect pushback, as a long product life makes any payback figure too uncertain'],
           answer: 'Expect pushback, as a plant will want its money back a good deal sooner',
           why: 'Earning the cost back before the product ends is not enough on its own: plants often want the money back within a few years, so eight is likely to meet resistance. Labour saved is in fact the main part of a payback.',
         },
@@ -3953,7 +3953,7 @@ export default {
         },
         {
           q: 'A quote promises a high output per hour for a new cell. Which question tests that promise best?',
-          options: ['How many grippers does the cell in the quote have?', 'Was that output measured after micro-stops, and in a real test?', 'How many people at the supplier worked on the quote?', 'How large is the output printed in the datasheet?'],
+          options: ['How many grippers does the cell in the quote have?', 'Was that output measured after micro-stops, and in a real test?', 'How many people at the supplier have worked on preparing the quote?', 'How large is the output printed in the datasheet?'],
           answer: 'Was that output measured after micro-stops, and in a real test?',
           why: 'An output on paper says little; ask whether it was measured after micro-stops and in a real test.',
         },
