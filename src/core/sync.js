@@ -5,8 +5,10 @@ import { cleanVoiceLog } from './voicelog.js';
 import { mergeUnclear, cleanUnclear } from './unclear.js';
 import { BADGES, FILMS_SEEN_CAP } from './badges.js';
 import { cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, cleanFolded, cleanCourseTitle, MEDAL_TIERS } from './storage.js';
-import { isObject as isObj, obj, perKey, minDefined, maxDefined, mergeLesson, mergePlans, higher, pickReview, mergeFolded, higherTitle } from './joins.js';
+import { isObject as isObj, obj, UNSAFE_KEYS, perKey, minDefined, maxDefined, mergeLesson, mergePlans, higher, pickReview, mergeFolded, higherTitle } from './joins.js';
 import { foldAliases } from './idalias.js';
+import { cleanEvents } from './realweek.js';
+import { cleanFriendAsks, cleanFriendRatings } from './friend.js';
 import { ALIAS_WAVES } from '../content/courses/aliases.js';
 
 const HISTORY_CAP = 200;
@@ -18,6 +20,15 @@ const SEEN_LEVELS_CAP = 1200; // as in course.js (v17 level openers)
 const LOCAL_ONLY = ['settings', 'ui', 'plan'];
 
 const arr = (v) => (Array.isArray(v) ? v : []);
+
+// A deep copy of plain JSON without the keys that reach a prototype. Deeper than 40 levels becomes null.
+const DEPTH_MAX = 40;
+export function stripUnsafeKeys(value, depth = 1) {
+  if (value === null || typeof value !== 'object') return value;
+  if (depth > DEPTH_MAX) return null;
+  if (Array.isArray(value)) return value.map((v) => stripUnsafeKeys(v, depth + 1));
+  return Object.fromEntries(Object.entries(value).filter(([k]) => !UNSAFE_KEYS.has(k)).map(([k, v]) => [k, stripUnsafeKeys(v, depth + 1)]));
+}
 
 // Badges: { id: ts } for known ids only, ts a finite number >= 0. The merge keeps the earlier ts, so an unlock never goes away.
 const BADGE_IDS = new Set(BADGES.map((b) => b.id));
@@ -115,10 +126,11 @@ function mergeBests(a, b) {
     if (!isObj(q)) return p;
     return lower ? (q.value < p.value ? q : p) : (q.value > p.value ? q : p);
   };
-  const out = { ...y, ...x };
+  const own = (o, k) => (Object.hasOwn(o, k) ? o[k] : undefined);
+  const out = {};
   for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) {
-    if (k === 'byDrill') continue;
-    out[k] = better(x[k], y[k], k === 'fillerRate');
+    if (k === 'byDrill' || UNSAFE_KEYS.has(k)) continue;
+    out[k] = better(own(x, k), own(y, k), k === 'fillerRate');
   }
   out.byDrill = perKey(x.byDrill, y.byDrill, (p, q) => ({ ...q, ...p, fillerRate: better(obj(p).fillerRate, obj(q).fillerRate, true) }));
   return out;
@@ -134,9 +146,30 @@ function laterStreak(a, b) {
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
 const validEntry = (e) => isObj(e) && typeof e.ts === 'number' && isObj(e.metrics);
 
-// A remote row is outside this device's control: keep only well-formed parts.
-function clean(r) {
+// An object with its own `toString` or `valueOf` (plain JSON can) throws as soon as it is compared, sorted or
+// made a number, which would stop every sync. It becomes null. The row and its direct fields are only read by
+// name (a map such as days may hold any key), so this starts one level below them.
+function defuse(v, depth = 0) {
+  if (v === null || typeof v !== 'object') return v;
+  if (depth > 1 && (Object.hasOwn(v, 'toString') || Object.hasOwn(v, 'valueOf'))) return null;
+  if (Array.isArray(v)) return v.map((x) => defuse(x, depth + 1));
+  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, defuse(x, depth + 1)]));
+}
+
+const finiteOnly = (v) => Object.fromEntries(Object.entries(obj(v)).filter(([, n]) => Number.isFinite(n)));
+
+// A remote row is outside this device's control: keep only well-formed parts. A key this version does not
+// know passes, so an older app never drops what a newer one syncs.
+function clean(row) {
+  const r = defuse(stripUnsafeKeys(row));
   const out = { ...r };
+  out.events = cleanEvents(r.events);
+  out.reviews = Object.fromEntries(Object.entries(obj(r.reviews)).filter(([, v]) => isObj(v)));
+  out.friendAsks = cleanFriendAsks(r.friendAsks);
+  out.friendRatings = cleanFriendRatings(r.friendRatings);
+  out.seen = finiteOnly(r.seen);
+  out.drillLevels = finiteOnly(r.drillLevels);
+  for (const k of ['programme', 'weekly', 'quests']) if (!isObj(out[k])) delete out[k];
   out.xp = num(r.xp);
   out.freezes = num(r.freezes);
   out.days = Object.fromEntries(Object.entries(obj(r.days)).filter(([, v]) => typeof v === 'number' && Number.isFinite(v)));

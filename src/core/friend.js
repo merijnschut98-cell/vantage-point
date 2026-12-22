@@ -103,6 +103,21 @@ export function addFriendRating(state, answer, ts) {
   return { ...state, friendRatings: { ...(state.friendRatings || {}), [answer.nonce]: { clear, structured, confident, line, ts } } };
 }
 
+// Asks and ratings from another device (sync) are untrusted: a nonce key and the exact shape, or the entry is dropped.
+const PROMPT_ID_MAX = 80;
+const DRILL_MAX = 40;
+const shortString = (v, max) => typeof v === 'string' && v.length <= max;
+const cleanByNonce = (v, pick) => Object.fromEntries(Object.entries(v !== null && typeof v === 'object' && !Array.isArray(v) ? v : {})
+  .filter(([k, x]) => NONCE_RE.test(k) && x !== null && typeof x === 'object')
+  .map(([k, x]) => [k, pick(x)]).filter(([, x]) => x));
+
+export const cleanFriendAsks = (v) => cleanByNonce(v, ({ promptId, drill, ts }) => (
+  shortString(promptId, PROMPT_ID_MAX) && shortString(drill, DRILL_MAX) && Number.isFinite(ts) ? { promptId, drill, ts } : null));
+
+export const cleanFriendRatings = (v) => cleanByNonce(v, ({ clear, structured, confident, line, ts }) => (
+  [clear, structured, confident].every(validScore) && typeof line === 'string' && Number.isFinite(ts)
+    ? { clear, structured, confident, line: cleanLine(line), ts } : null));
+
 const round1 = (x) => Math.round(x * 10) / 10;
 
 export function friendAverages(state) {

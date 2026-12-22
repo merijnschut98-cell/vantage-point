@@ -7,12 +7,12 @@ export const isDay = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(
 const isObj = isObject;
 export const obj = (v) => (isObj(v) ? v : {});
 
-const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+export const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 export function perKey(a, b, pick) {
   const out = Object.fromEntries(Object.entries(obj(a)).filter(([k]) => !UNSAFE_KEYS.has(k)));
   for (const [k, v] of Object.entries(obj(b))) {
     if (UNSAFE_KEYS.has(k)) continue;
-    out[k] = k in out ? pick(out[k], v) : v;
+    out[k] = Object.hasOwn(out, k) ? pick(out[k], v) : v;
   }
   return out;
 }

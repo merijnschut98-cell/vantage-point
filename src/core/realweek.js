@@ -1,5 +1,6 @@
 import { callClaude, withFallbacks, lastJson } from './claude.js';
 import { MODULES, isComing, isRetiring } from '../content/courses/index.js';
+import { UNSAFE_KEYS } from './joins.js';
 
 // "My real week": upcoming real events he wants to rehearse, and a short
 // reflection afterwards. Free text stays on the device and is only ever
@@ -50,6 +51,45 @@ export function addEvent(events, { type, date, text, topics }, id) {
 
 export const upcoming = (events, today) => (events || []).filter((e) => e.date >= today && !e.reflection).sort(byDate);
 export const needsReflection = (events, today) => (events || []).filter((e) => e.date < today && !e.reflection).sort(byDate);
+
+// Events from another device (sync) are untrusted: kept by shape, every string capped. A field this version
+// does not know survives when it is a plain value, so what a newer version adds is not lost.
+const EVENTS_CAP = 200;
+const ID_MAX = 40;
+const EXTRA_MAX = 500;
+const isRecord = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const isPlain = (v) => v === null || typeof v === 'boolean' || typeof v === 'string' || Number.isFinite(v);
+const cut = (v, max) => (typeof v === 'string' ? v.slice(0, max) : v);
+const rate = (v) => Math.min(5, Math.max(1, Math.round((typeof v === 'number' || typeof v === 'string' ? Number(v) : 0) || 3)));
+
+function cleanReflection(v) {
+  if (!isRecord(v)) return null;
+  return { rating: rate(v.rating), next: typeof v.next === 'string' ? v.next.slice(0, NOTE_MAX) : '', skills: Array.isArray(v.skills) ? SKILLS.filter((s) => v.skills.includes(s)) : [] };
+}
+
+function cleanEvent(e) {
+  if (!isRecord(e) || typeof e.id !== 'string' || !e.id || e.id.length > ID_MAX) return null;
+  if (!EVENT_TYPES.includes(e.type) || typeof e.date !== 'string' || !DATE_RE.test(e.date) || typeof e.text !== 'string' || !e.text) return null;
+  const out = [];
+  for (const [k, v] of Object.entries(e)) {
+    if (UNSAFE_KEYS.has(k)) continue;
+    if (k === 'text') out.push([k, v.slice(0, TEXT_MAX)]);
+    else if (k === 'reflection') out.push([k, cleanReflection(v)]);
+    else if (k === 'topics') { if (Array.isArray(v)) out.push([k, v.filter((x) => typeof x === 'string').slice(0, TOPICS_MAX).map((x) => x.slice(0, EXTRA_MAX))]); }
+    else if (k === 'shareWithCoach') { if (typeof v === 'boolean') out.push([k, v]); }
+    else if (isPlain(v)) out.push([k, cut(v, EXTRA_MAX)]);
+  }
+  if (!Object.hasOwn(e, 'reflection')) out.push(['reflection', null]);
+  return Object.fromEntries(out);
+}
+
+// At most 200: the ones with the latest dates, in the order they came.
+export function cleanEvents(v) {
+  const list = (Array.isArray(v) ? v : []).map(cleanEvent).filter(Boolean);
+  if (list.length <= EVENTS_CAP) return list;
+  const keep = new Set([...list].sort((a, b) => byDate(b, a)).slice(0, EVENTS_CAP));
+  return list.filter((e) => keep.has(e));
+}
 
 // Skills he can say he used in real life; the first four match a drill.
 export const SKILLS = ['frame', 'followUp', 'pressure', 'pause', 'other'];

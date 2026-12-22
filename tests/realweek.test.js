@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EVENT_TYPES, addEvent, upcoming, needsReflection, reflect, rehearsalPrompts, HARD_QUESTIONS } from '../src/core/realweek.js';
+import { EVENT_TYPES, addEvent, upcoming, needsReflection, reflect, rehearsalPrompts, HARD_QUESTIONS, cleanEvents } from '../src/core/realweek.js';
 
 const ev = (over = {}) => ({ type: 'client', date: '2026-10-29', text: 'Kick-off meeting with Philips', ...over });
 
@@ -130,4 +130,30 @@ test('addEvent keeps up to two known course topics and drops the rest; no topics
   assert.equal('topics' in junk, false);
   const [dup] = addEvent([], ev({ topics: ['eng.flow', 'eng.flow'] }), 'e4');
   assert.deepEqual(dup.topics, ['eng.flow']);
+});
+
+test('cleanEvents keeps well-formed events only, capped, with plain extra fields', () => {
+  const good = { id: 'e1', type: 'client', date: '2026-12-24', text: 't', reflection: null };
+  for (const bad of [null, 'str', 7, [], {}, { ...good, id: '' }, { ...good, id: 'x'.repeat(41) }, { ...good, id: 4 },
+    { ...good, type: 'heist' }, { ...good, date: '24-12-2026' }, { ...good, date: ['2026-12-24'] }, { ...good, text: '' }, { ...good, text: 5 }]) {
+    assert.deepEqual(cleanEvents([bad]), [], JSON.stringify(bad));
+  }
+  for (const v of [undefined, null, 'x', { a: good }]) assert.deepEqual(cleanEvents(v), []);
+  const [e] = cleanEvents([JSON.parse(`{ "id": "e1", "type": "client", "date": "2026-12-24", "text": "${'t'.repeat(5000)}",
+    "reflection": { "rating": "-3", "next": 9, "skills": "frame", "extra": 1 }, "topics": [3, "a", "${'b'.repeat(900)}", "c"],
+    "shareWithCoach": "yes", "n": 1, "b": false, "z": null, "s": "${'s'.repeat(900)}", "o": { "a": 1 }, "l": [1], "inf": 1e400,
+    "__proto__": "p", "constructor": "c" }`)]);
+  assert.deepEqual(e, { id: 'e1', type: 'client', date: '2026-12-24', text: 't'.repeat(120), reflection: { rating: 1, next: '', skills: [] },
+    topics: ['a', 'b'.repeat(500)], n: 1, b: false, z: null, s: 's'.repeat(500) });
+  assert.equal(cleanEvents([{ ...good, reflection: 'fine' }])[0].reflection, null);
+  assert.equal('topics' in cleanEvents([{ ...good, topics: 'eng.flow' }])[0], false);
+  assert.equal(cleanEvents([{ ...good, shareWithCoach: false }])[0].shareWithCoach, false);
+});
+
+test('cleanEvents keeps the 200 latest dates, in the order they came', () => {
+  const day = (i) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10);
+  const list = Array.from({ length: 250 }, (_, i) => ({ id: `e${i}`, type: 'other', date: day((i * 7) % 250), text: 't', reflection: null }));
+  const out = cleanEvents(list);
+  assert.equal(out.length, 200);
+  assert.deepEqual(out, list.filter((e) => e.date >= day(50)));
 });
