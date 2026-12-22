@@ -107,11 +107,11 @@ export default {
           q: 'Een versie is op de testomgeving door de tests gekomen. Op vrijdag stelt een ontwikkelaar voor om de code voor de echte systemen opnieuw te bouwen, zodat de laatste kleine aanpassingen meekomen. Wat zeg je?',
           options: [
             'Akkoord: de buildstap maakt van de nieuwste code software die draait',
-            'Akkoord: de tests zijn deze week al geslaagd, dus ook voor die aanpassingen',
-            'Niet doen: die nieuwe build is een ander pakket dat niemand heeft getest',
-            'Niet doen: meer dan één build per week mag niet, dus dat wacht tot maandag',
+            'Akkoord: het pakket kwam deze week door de tests, dus kleine aanpassingen ook',
+            'Niet doen: die nieuwe build is een ander pakket dat nog niemand heeft getest',
+            'Niet doen: op vrijdag bouw je niet meer, dus die aanpassingen wachten tot maandag',
           ],
-          answer: 'Niet doen: die nieuwe build is een ander pakket dat niemand heeft getest',
+          answer: 'Niet doen: die nieuwe build is een ander pakket dat nog niemand heeft getest',
           hint: 'Waar hebben de tests eigenlijk naar gekeken?',
           why: 'Een nieuwe build van nieuwere code is een nieuw pakket. Testresultaten horen bij het pakket dat getest is, dus de aanpassingen gaan eerst over de band.',
         },
@@ -326,12 +326,12 @@ export default {
         {
           q: 'Een collega controleerde de functie voor de houdbaarheidsdatum met de hand toen die geschreven werd, en ze klopte. Maanden later past iemand de code eromheen aan. Wat voegt een unittest voor die functie in de pipeline dan toe?',
           options: [
-            'Weinig: de functie is toen al gecontroleerd en ze bleek goed te werken',
-            'Veel: een foute datum valt nu al op, nog voordat die op een etiket komt',
+            'Weinig: de functie is toen al met de hand gecontroleerd, en daarbij bleek ze te kloppen',
+            'Veel: een foute datum valt al bij deze aanpassing op, voordat die op een etiket komt',
             'Weinig: een aanpassing eromheen laat de uitkomst van de functie zoals die was',
             'Veel: het laat zien dat de etiketprinter en de database nog goed samenwerken',
           ],
-          answer: 'Veel: een foute datum valt nu al op, nog voordat die op een etiket komt',
+          answer: 'Veel: een foute datum valt al bij deze aanpassing op, voordat die op een etiket komt',
           hint: 'Wat kan er gebeuren tussen de dag van de controle en nu?',
           why: 'Een controle met de hand zegt alleen iets over die dag. De unittest herhaalt haar bij elke wijziging, zodat een bijwerking meteen opvalt.',
         },
@@ -559,11 +559,11 @@ export default {
           options: [
             'Ze heeft gelijk, want merge-conflicten komen van grote wijzigingen op een branch',
             'Ze heeft gelijk, want versiebeheer past haar regels vanzelf in de trunk in',
-            'Ze heeft ongelijk, want een branch van die leeftijd kan niet meer terug in de trunk',
-            'Ze heeft ongelijk, want diezelfde regels kunnen intussen op de trunk veranderd zijn',
+            'Ze heeft ongelijk, want regels die weken op een branch blijven staan, verouderen vanzelf',
+            'Ze heeft ongelijk, want het hangt ook af van wat anderen intussen in de trunk deden',
           ],
-          answer: 'Ze heeft ongelijk, want diezelfde regels kunnen intussen op de trunk veranderd zijn',
-          hint: 'Denk aan wat er buiten haar branch gebeurt.',
+          answer: 'Ze heeft ongelijk, want het hangt ook af van wat anderen intussen in de trunk deden',
+          hint: 'Bedenk wat haar inschatting buiten beeld laat.',
           why: 'De omvang van je eigen wijziging is maar de helft van het verhaal. Hoe langer de branch leeft, hoe meer anderen in de trunk veranderd hebben, misschien juist in jouw regels.',
         },
         {
@@ -1287,12 +1287,12 @@ export default {
         {
           q: 'Een team herstelt een kapotte deployment vaak na een kort bericht in de groepsapp, en niemand maakt een incident aan. Wat gebeurt er met de change fail rate die je uit de systemen haalt?',
           options: [
-            'Hij lijkt slechter dan hij is, want een bericht in de app telt als extra storing',
-            'Hij lijkt beter dan hij is, want herstel dat niet in het systeem staat telt niet mee',
+            'Hij lijkt beter dan hij is, want het systeem telt herstel pas mee als dat lang heeft geduurd',
+            'Hij lijkt beter dan hij is, want herstel dat niet in het systeem staat, telt niet mee',
             'Hij blijft kloppen, want de pipeline zelf legt al vast welke deployments stuk gingen',
             'Hij blijft kloppen, want een snel herstelde deployment is niet echt mislukt',
           ],
-          answer: 'Hij lijkt beter dan hij is, want herstel dat niet in het systeem staat telt niet mee',
+          answer: 'Hij lijkt beter dan hij is, want herstel dat niet in het systeem staat, telt niet mee',
           hint: 'Waar komen de cijfers over mislukkingen vandaan?',
           why: 'Mislukkingen lees je uit het incidentsysteem. Wat daar niet gemeld wordt, ontbreekt in de telling, hoe goed de pipeline de deployments ook vastlegt.',
         },
@@ -1759,16 +1759,16 @@ export default {
       said: 'Wat een directeur zegt: “Prima, die DORA-cijfers. Dan zet ik per team een doel en wie het haalt, krijgt een bonus.”',
       recall: [
         {
-          q: 'Een team bouwt zijn software in minuten en installeert die in een uur, maar klare wijzigingen wachten op de maandelijkse releaseavond. De directie biedt geld om de doorlooptijd te verkorten. Waar stop je het in?',
+          q: 'Een team is er trots op dat het in een uur installeert. Klanten klagen dat een wijziging weken duurt, en de directie biedt geld voor een nog snellere installatie. Wat stel je voor?',
           options: [
-            'In een snellere buildserver, want de build is het begin van de hele keten',
-            'In een sneller installatiescript, want dat uur is de langste klus met de hand',
-            'In releasen zodra een wijziging klaar is, want daar wacht ze het allerlangst',
-            'In extra ontwikkelaars, want dan hoeven wijzigingen niet op vrije handen te wachten',
+            'Betaal de snellere installatie, want die stap zet een wijziging bij de gebruikers',
+            'Betaal een snellere build, want een wijziging moet daar als eerste doorheen',
+            'Volg eerst wat wijzigingen tot live, want de tijd kan tussen de stappen zitten',
+            'Meet eerst het installatiescript regel voor regel, want daar kent het team de weg',
           ],
-          answer: 'In releasen zodra een wijziging klaar is, want daar wacht ze het allerlangst',
-          hint: 'Volg één wijziging van begin tot eind en kijk op de klok.',
-          why: 'De maandelijkse avond houdt klaar werk weken vast. Een snellere build of installatie wint minuten, terwijl de wijziging nog op die datum wacht.',
+          answer: 'Volg eerst wat wijzigingen tot live, want de tijd kan tussen de stappen zitten',
+          hint: 'Van welke tijd weet je waar hij blijft, en wat neem je alleen aan?',
+          why: 'Een snellere stap helpt alleen als de keten daarop wacht. Door wijzigingen van commit tot live te volgen zie je waar de weken blijven voordat je geld uitgeeft.',
         },
         {
           q: 'Een team praat over de capabilities van DORA. Wat bedoelt DORA daarmee?',
@@ -2217,11 +2217,11 @@ export default {
       said: 'Wat je hoort in een stuurgroep: “Kunnen we het nieuwe scherm al aanzetten voor één lijn, om te kijken wat de operators ervan vinden?” Het antwoord met flags: “Ja, morgen.”',
       recall: [
         {
-          q: 'Een systeem heeft een handvol feature flags. Voor een nieuwe plant een tester één test: de nieuwe flag aan, met de andere zoals ze vandaag staan. Wat zeg je?',
+          q: 'Een systeem heeft een handvol feature flags. Voor een nieuwe flag wil een tester één test doen: de nieuwe flag aan, met de andere zoals ze vandaag staan. Wat zeg je?',
           options: [
             'Genoeg, want een flag schakelt zijn eigen code en laat de andere flags met rust',
             'Genoeg, zolang de nieuwe flag een einddatum krijgt als het team hem aanmaakt',
-            'Te weinig, want een nieuwe flag kan één keer toevallig slagen, dus herhaal dat',
+            'Te weinig, want pas na een test van de complete reeks standen mag hij live',
             'Te weinig, want met andere standen van de overige flags kan hij anders werken',
           ],
           answer: 'Te weinig, want met andere standen van de overige flags kan hij anders werken',
@@ -2460,8 +2460,8 @@ export default {
           options: [
             'De fouten die vorige week in de testomgeving naar boven zijn gekomen',
             'De fouten die gebruikers op de oude versie in datzelfde uur tegenkwamen',
-            'De fouten die per maand zijn toegestaan volgens de afspraak over beschikbaarheid',
-            'De fouten van de vorige release tijdens haar eerste uur, vorige maand',
+            'De fouten die het hele bedrijf op een gewone dag van vorige maand meldde',
+            'De fouten die de oude versie gaf in haar eerste uur, vorige maand',
           ],
           answer: 'De fouten die gebruikers op de oude versie in datzelfde uur tegenkwamen',
           hint: 'Waaraan zie je of deze fouten nieuw zijn?',
@@ -2926,7 +2926,7 @@ export default {
       said: 'Wat je hoort op de vloer: “Bel de helpdesk maar weer, die zet hem wel uit en aan. Dat doen ze al een jaar.”',
       recall: [
         {
-          q: 'De orderserver crashte vorige week en een herstart hielp; daarna gebeurde het niet meer. Een collega zegt dat er niets is voor problem management, want een probleem vraagt herhaalde storingen. Wat vind jij?',
+          q: 'De orderserver crashte vorige week en een herstart hielp; daarna gebeurde het niet meer. Een collega zegt dat dit geen zaak is voor problem management, want een probleem vraagt herhaalde storingen. Wat vind jij?',
           options: [
             'Terecht, want een enkele storing is een incident en is klaar na de herstart',
             'Terecht, want problem management begint pas vanaf de derde melding erover',
@@ -3620,10 +3620,10 @@ export default {
           options: [
             'Eens: een wijziging die wekelijks gebeurt is routine, en het team kent de risico’s',
             'Eens: de lijn draaide snel weer, dus die twee stops tellen als een laag risico',
-            'Oneens: het risico is nog niet laag, dus eerst tests en een snelle weg terug',
-            'Oneens: een wijziging in machinesoftware is van nature een spoedwijziging',
+            'Oneens: standaard vraagt een laag risico, en dat heeft deze nog niet laten zien',
+            'Oneens: wijzigingen in machinesoftware horen hoe dan ook langs het overleg',
           ],
-          answer: 'Oneens: het risico is nog niet laag, dus eerst tests en een snelle weg terug',
+          answer: 'Oneens: standaard vraagt een laag risico, en dat heeft deze nog niet laten zien',
           hint: 'Waarmee verdient een wijziging het dat het overleg wordt overgeslagen?',
           why: 'Vaak is niet hetzelfde als laag risico. Een wijziging die de lijn heeft stilgelegd, heeft eerst vangnetten en een goede staat van dienst nodig voordat ze vooraf goedgekeurd kan worden.',
         },
