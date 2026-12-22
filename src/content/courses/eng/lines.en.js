@@ -251,11 +251,10 @@ export default {
       said: 'What engineers say: “It’s hard-linked, there’s no buffer. Every hiccup at the press stops the whole line.” Hard-linked means no room for products between the stations.',
       recall: [
         {
-          q: 'A line makes one product every 30 seconds. One station further down has stops that typically last 5 minutes (300 seconds). How many products must the buffer in front of that station have room for, so the stations before it keep working through one such stop? Assume they keep their 30-second cycle.',
-          number: 10,
-          tolerance: 0.5,
-          unit: 'products',
-          why: '5 minutes = 300 seconds; 300 / 30 = 10 products.',
+          q: 'A glue station stops for about a minute a few times an hour. The weld robot just before it is costly, and the team wants it to keep working during those stops. Which buffer does that?',
+          options: ['One that is kept full, between the robot and the glue station', 'One with free places, between the glue station and the next one', 'One with free places, between the robot and the glue station', 'One that is kept full, between the robot and the station before it'],
+          answer: 'One with free places, between the robot and the glue station',
+          why: 'While the glue station stands still, the robot can only carry on if it has somewhere to put its products: empty places between the two. A full buffer there leaves it blocked, and a buffer elsewhere serves other stations.',
         },
         {
           q: 'What is the main downside of large buffers between stations?',
@@ -960,7 +959,7 @@ export default {
             'A rating clearly above 12 kg, so some margin remains',
             'A rating of 7 kg, since the part is what counts',
             'A rating of 5 kg, since the gripper is what counts',
-            'A rating of 12 kg, right at the edge',
+            'A rating of 12 kg, so that the capacity is used to the full',
           ],
           answer: 'A rating clearly above 12 kg, so some margin remains',
           why: 'The payload covers everything on the flange: gripper plus part, here 12 kg. The rating should be clearly above that.',
@@ -974,10 +973,10 @@ export default {
         {
           q: 'A cobot (a robot built to work next to people) is used in an application. What is still required?',
           options: [
-            'Little, because cobots are safe by design',
-            'A full fence around it',
+            'Very little, because cobots are safe by design',
+            'A full fence with interlocked doors around it',
             'A risk assessment of the whole application',
-            'A second operator watching it',
+            'A second operator who watches the robot',
           ],
           answer: 'A risk assessment of the whole application',
           why: 'Safety depends on the tool, the part, the speeds and the task, not just on the robot.',
@@ -1646,11 +1645,10 @@ export default {
       said: 'What engineers say: “Don’t add an inspector, interlock it. No eight OKs, no release.” Interlock it means: the machine will not let the part go until the check is OK.',
       recall: [
         {
-          q: 'A process makes 600 defective parts per million (ppm). The final check lets 10% of them through. How many defective parts per million reach the customer?',
-          number: 60,
-          tolerance: 1,
-          unit: 'ppm',
-          why: '10% escape: 600 × 0.1 = 60 ppm.',
+          q: 'On a line that makes thousands of products a day, a washer is left out about once a month. An inspector is now asked to check each product by eye for that washer. What should you expect?',
+          options: ['The inspector should catch it, as there is a single clear thing to look for', 'The inspector may well miss it, as attention drifts when a fault is this rare', 'The inspector should catch it, as a rare fault stands out clearly among the good ones', 'The inspector may well miss it, as a washer is too small to be seen by eye'],
+          answer: 'The inspector may well miss it, as attention drifts when a fault is this rare',
+          why: 'Checking by eye misses a share of defects, and more when they are rare and the work is dull. The washer can be seen well enough; the hard part is staying sharp for something that hardly ever turns up.',
         },
         {
           q: 'Which of these is prevention rather than detection?',
@@ -2574,7 +2572,7 @@ export default {
           options: [
             'Between the two, closer to A because A is the larger share',
             'At B, because the heaviest model decides',
-            'In the middle of the two, because there are two models',
+            'In the middle of the two, because both models count just as much',
             'Above B, because the models add up',
           ],
           answer: 'Between the two, closer to A because A is the larger share',
@@ -3283,11 +3281,10 @@ export default {
       said: 'What engineers say: “Look at the states, not the speeds. The labeller never starves, that’s your constraint.” Never starves means it never waits for bottles; the constraint is the machine that limits the line.',
       recall: [
         {
-          q: 'Four machines are hard-linked, without buffers, so when one stops all stop. Each has 90% availability, and their stops happen independently. Three of them together run 73% of the time. What is the availability of all four, in percent?',
-          number: 66,
-          tolerance: 1,
-          unit: '%',
-          why: '0.73 × 0.9 = 0.657, about 66%.',
+          q: 'A team reports line OEE by counting the parts that leave the first machine of a long line. That machine often runs ahead of the rest. Can you trust the figure?',
+          options: ['Yes, since the parts for the whole line have to pass through that one machine first', 'Yes, since the quickest machine shows what the line as a whole can turn out', 'No, since line OEE should be the average of the scores of the separate machines', 'No, since parts counted there can still queue up or be rejected further on'],
+          answer: 'No, since parts counted there can still queue up or be rejected further on',
+          why: 'Parts counted at the start may sit in the line as stock or be rejected later, so they say little about what the line delivers. Count at the end of the line or at the bottleneck, against the bottleneck’s ideal cycle.',
         },
         {
           q: 'A station on an automated line is “blocked” most of the time. What does that mean?',
@@ -3931,11 +3928,10 @@ export default {
       said: 'What engineers say: “Don’t automate a mess. Get the process stable first, then we talk robots.” Stable means it makes good parts in a predictable way, without frequent scrap or breakdowns.',
       recall: [
         {
-          q: 'An automation project costs €240,000 and saves €80,000 a year net (after the cell’s own running costs). What is the payback time, in years?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'years',
-          why: '€240,000 / €80,000 = 3 years.',
+          q: 'An engineer proposes a cell that takes about eight years to earn back its cost. The product will be made for a very long time yet, so she expects an easy yes. What do you tell her?',
+          options: ['Expect pushback, as a plant will want its money back a good deal sooner', 'Expect a yes, as the cell will have paid for itself long before the product ends', 'Expect a yes, as the saving on labour runs on for years after the cost is back', 'Expect pushback, as a payback time leaves out what the operators would cost'],
+          answer: 'Expect pushback, as a plant will want its money back a good deal sooner',
+          why: 'Earning the cost back before the product ends is not enough on its own: plants often want the money back within a few years, so eight is likely to meet resistance. Labour saved is in fact the main part of a payback.',
         },
         {
           q: 'A factory considers a new robot cell. Which situation argues most against automating now?',
