@@ -10,7 +10,7 @@ export default {
         {
           q: 'Een sportschool wil vijf euro vragen aan wie een les te laat afzegt. Wat kun je vooraf het beste zeggen?',
           options: [
-            'Het kan minder worden, en in het slechtste geval verandert er aan het afzeggen niets',
+            'Het kan minder worden, en erger dan nu wordt het te laat afzeggen niet',
             'Het kan minder worden, maar ook meer, als het te koop gaat lijken',
             'Het wordt vast meer, want boetes werken meestal averechts',
             'Het wordt vast minder, want niemand betaalt graag voor niets',
