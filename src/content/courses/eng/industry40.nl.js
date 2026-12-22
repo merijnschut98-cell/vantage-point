@@ -351,12 +351,16 @@ export default {
       "said": "Wat engineers zeggen: “Het handmatige log laat de lange stops zien. De PLC laat de honderden stops van twee minuten zien die niemand opschrijft.”",
       "recall": [
         {
-          "q": "Een lijn heeft 45 korte stops per dienst van gemiddeld 2,5 minuut, en geen enkele wordt met de hand gelogd. Hoeveel minuten per dienst ontbreken in het handmatige log?",
-          "number": 112.5,
-          "tolerance": 1,
-          "unit": "minuten",
-          "hint": "Vermenigvuldig het aantal korte stops met hun gemiddelde duur in minuten.",
-          "why": "45 × 2,5 = 112,5 minuten, bijna een kwart van een dienst van acht uur."
+          "q": "Een fabriek legt stops automatisch vast en vraagt de operator pas boven een ingestelde duur om een reden. Het weektotaal laat veel meer stilstand zien dan de grafiek van stops per reden. Een manager zegt dat het systeem data kwijtraakt. Wat antwoord je?",
+          "options": [
+            "Klopt: de sensoren hebben de stops zonder reden niet opgepikt",
+            "Klopt: een stop die geen reden krijgt, raakt ook zijn duur kwijt",
+            "Niet waar: korte stops tellen wel mee, maar krijgen geen reden",
+            "Niet waar: het totaal telt een deel van de lange stops een tweede keer"
+          ],
+          "answer": "Niet waar: korte stops tellen wel mee, maar krijgen geen reden",
+          "hint": "Welke stops kunnen wel in het ene cijfer zitten en niet in het andere?",
+          "why": "De machine legt elke stop en de duur vast, dus in het totaal zitten ze allemaal. De reden is mensenwerk en wordt hier pas boven de ingestelde duur gevraagd. Kortere stops zitten wel in het totaal maar hebben geen reden, dus de grafiek per reden laat minder zien."
         },
         {
           "q": "Wat voegt OPC UA toe ten opzichte van een kale lijst waarden?",
@@ -3137,12 +3141,16 @@ export default {
       "said": "Wat de onderhoudsengineer zegt: “Een anomalie vertelt me dat het anders is. Niet dat het kapot is. Iemand moet nog steeds gaan kijken.”",
       "recall": [
         {
-          "q": "In een jaar gaf een model 50 meldingen. Bij controle bleken daar 15 echte zich ontwikkelende storingen tussen te zitten. Wat was de precisie van de meldingen, in %?",
-          "number": 30,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Precisie vergelijkt de gevonden echte storingen met alle meldingen die het model gaf.",
-          "why": "15 ÷ 50 = 30%: zeven op de tien meldingen waren controles die niets vonden."
+          "q": "Een model bewaakt de ventilatoren in een fabriek. Dit kwartaal bleek elke melding een echte storing te zijn, maar meerdere ventilatoren vielen zonder enige waarschuwing uit. Hoe beoordeel je het?",
+          "options": [
+            "De precisie is goed, dus de detectiegraad moet dat ook zijn",
+            "De precisie is goed, maar de detectiegraad schiet tekort",
+            "De detectiegraad is goed, maar de precisie schiet tekort",
+            "De precisie en de detectiegraad schieten allebei tekort"
+          ],
+          "answer": "De precisie is goed, maar de detectiegraad schiet tekort",
+          "hint": "Kijk apart naar wat het model meldde en naar wat er kapotging.",
+          "why": "Precisie gaat over de meldingen: die klopten, dus die is goed. De detectiegraad gaat over de echte storingen: meerdere zijn niet gemeld, dus die schiet tekort. Een model kan elke keer gelijk hebben als het iets zegt en toch te vaak zwijgen."
         },
         {
           "q": "Waarom past anomaliedetectie bij fabrieken waar storingen zeldzaam zijn?",
@@ -3631,12 +3639,16 @@ export default {
       "said": "Wat engineers zeggen: “Mooie animatie. Heeft iemand hem al gedraaid met de echte storingsdata?”",
       "recall": [
         {
-          "q": "Twee machines achter elkaar zonder buffer hebben 90% en 85% beschikbaarheid. Wat is volgens de gangbare benadering de beschikbaarheid van de lijn?",
-          "number": 76.5,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Zonder buffer legt een stop op een van beide de lijn stil: combineer de twee beschikbaarheden als breuken.",
-          "why": "0,90 × 0,85 = 0,765; zonder buffer legt een stop op een van beide de lijn stil."
+          "q": "Een simulatie van een verpakkingshal laat zien dat de kartonneermachine steeds weer stilstaat, terwijl de band naar de dozeninpakker vol pakjes ligt. Wat concludeer je?",
+          "options": [
+            "De kartonneermachine krijgt niets, dus kijk wat de dozeninpakker ophoudt",
+            "De kartonneermachine krijgt niets, dus kijk naar de aanvoer van vlak karton",
+            "De kartonneermachine is geblokkeerd, dus kijk wat er eerder in de lijn misgaat",
+            "De kartonneermachine is geblokkeerd, dus kijk wat de dozeninpakker ophoudt"
+          ],
+          "answer": "De kartonneermachine is geblokkeerd, dus kijk wat de dozeninpakker ophoudt",
+          "hint": "Kijk wat er vóór en na de machine gebeurt.",
+          "why": "Een volle band na de kartonneermachine betekent dat hij zijn pakjes niet kwijt kan: hij is geblokkeerd, en de oorzaak ligt verderop, hier bij de dozeninpakker. Een machine die niets aangevoerd krijgt is het omgekeerde geval: die wacht omdat er niets aankomt."
         },
         {
           "q": "Wanneer voegt een discrete-event-simulatie het meest toe ten opzichte van een spreadsheet?",
