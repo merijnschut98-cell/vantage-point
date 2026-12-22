@@ -10,7 +10,7 @@ export default {
         {
           q: 'Een sportschool wil vijf euro vragen aan wie een les te laat afzegt. Wat kun je vooraf het beste zeggen?',
           options: [
-            'Het kan minder worden, en in het slechtste geval blijft het te laat afzeggen gelijk',
+            'Het kan minder worden, en in het slechtste geval verandert er aan het afzeggen niets',
             'Het kan minder worden, maar ook meer, als het te koop gaat lijken',
             'Het wordt vast meer, want boetes werken meestal averechts',
             'Het wordt vast minder, want niemand betaalt graag voor niets',
@@ -240,7 +240,7 @@ export default {
           id: 'page',
           title: 'Een regeling van één pagina',
           teach: [
-            'Zet per vraag één antwoord op één pagina, met je voorspelling eronder. Geef die aan de manager en HR. Over loon beslis jij niet. Jij laat zien wat de regeling waarschijnlijk doet.',
+            'Zet per vraag één antwoord op één pagina, met je voorspelling eronder. Laat je projectleider meelezen en geef de pagina aan de manager, voor HR. Over loon beslis jij niet. Jij laat zien wat de regeling waarschijnlijk doet.',
           ],
           why: ['Op één pagina zien zij in een minuut wat jij ziet, en kunnen ze erop reageren.'],
           simpler: ['Denk aan een bijsluiter. Niet jij schrijft het recept, maar je kunt wel op een rij zetten wat er kan gebeuren.'],
@@ -287,7 +287,7 @@ export default {
           q: 'Monteurs krijgen een bonus voor elke afspraak die doorgaat, maar vaak is de klant niet thuis. Wat zeg je tegen de manager?',
           options: [
             '“Dit geld hangt vooral aan iets wat zij niet in de hand hebben.”',
-            '“Prima, dan voelen ze zich ook voor de leverancier verantwoordelijk.”',
+            '“Prima, dan voelen ze zich ook voor de klant verantwoordelijk.”',
             '“Maak de bonus wat hoger, dan vinden ze zelf wel een oplossing.”',
             '“Meet het per dag, dan wordt hun invloed vanzelf een stuk groter.”',
           ],
@@ -303,7 +303,7 @@ export default {
             '“Welke orders halen ze nu naar voren, en wat blijft dan liggen?”',
           ],
           answer: '“Welke orders halen ze nu naar voren, en wat blijft dan liggen?”',
-          why: 'De andere vragen gaan over het halen van de grens. Deze laat zien welk gedrag de regeling uitlokt, en welk werk daardoor wacht.',
+          why: 'Vragen wat voorgaat en wat blijft liggen, laat zien welk gedrag de regeling uitlokt. De andere vragen gaan over de stand en over het halen van de grens.',
         },
         {
           kind: 'match',
@@ -412,7 +412,7 @@ export default {
           id: 'praise',
           title: 'Wanneer een compliment genoeg is',
           teach: [
-            'In een proef voerden ruim 300 mensen, vooral studenten, drie uur gegevens in. Sommige groepen kregen onverwacht bedankkaartjes. Die groepen presteerden daarna beter, ook als iedereen er een kreeg. Kaartjes voor alleen de besten leken iets meer te doen, maar dat verschil was niet zeker. Dan ging vooral vooruit wie geen kaartje kreeg. Het was een eenmalig klusje; voor een vast team is het niet bewezen.',
+            'In een proef voerden ruim 300 mensen, vooral studenten, drie uur gegevens in. Sommige groepen kregen onverwacht bedankkaartjes. Die groepen presteerden daarna beter, ook als iedereen er een kreeg. Kaartjes voor alleen de besten leken iets meer te doen, maar dat verschil was niet zeker. In die groep ging vooral vooruit wie geen kaartje kreeg. Het was een eenmalig klusje; voor een vast team is het niet bewezen.',
             'Hoe je een compliment zegt, staat in Mensen leiden (Feedback die aankomt).\n\nUit de praktijk: steeds dezelfde lof voor iedereen zegt weinig. En een compliment voelt goedkoop als mensen al lang om iets anders vragen.',
           ],
           why: [
@@ -487,7 +487,7 @@ export default {
             '“Dat kan, maar verwacht vooral winst bij de monteurs die zelf een kaartje krijgen.”',
           ],
           answer: '“Dat is getest bij één kort klusje. Voor een vast team is het niet bewezen.”',
-          why: 'Het was drie uur werk met een onverwacht kaartje. Of het elke maand in een ploeg werkt, weet je niet. Wie vooruitging, was vooral wie niets kreeg.',
+          why: 'Het was drie uur werk met een onverwacht kaartje. Of het elke maand in een ploeg werkt, weet je niet. En kregen alleen de besten er een, dan ging vooral vooruit wie geen kaartje had.',
         },
         {
           q: 'Een ploeg vraagt al maanden om een tweede scanner. De manager wil nu taart en een bedankje. Wat zeg je?',
@@ -655,10 +655,10 @@ export default {
           options: [
             '“Dat kan niemand vooraf weten, dus daar durf ik niets over te zeggen.”',
             '“Ja, dat kan, zolang de bonus klein blijft en jullie na een jaar terugkijken.”',
-            '“Nu nog niet: wie het invult, heeft er belang bij en nawerk telt niet mee.”',
+            '“Nu nog niet: wie het invult, heeft er belang bij en later herstelwerk telt niet mee.”',
             '“Laat mij het een half jaar zelf bijhouden, dan krijg je van mij een ja.”',
           ],
-          answer: '“Nu nog niet: wie het invult, heeft er belang bij en nawerk telt niet mee.”',
+          answer: '“Nu nog niet: wie het invult, heeft er belang bij en later herstelwerk telt niet mee.”',
           why: 'Met de reden erbij kan hij vragen wat er nodig is. Een ja, ook met een kleine bonus, neemt hij mee naar de invoering. Zeg je dat niemand het weet, dan haakt hij af. Zelf bijhouden maakt het cijfer afhankelijk van jou.',
         },
         {
@@ -737,11 +737,11 @@ export default {
       situation: {
         scene: 'Verzonnen situatie. Bij een netbeheerder zegt de operationeel directeur: “Volgend jaar hangt er een bonus aan jouw first time right. Zet jij de regeling even op?”',
         ask: 'Wat zeg je?',
-        model: 'Ik denk graag mee, maar de regeling is aan jou en HR. Wat ik kan doen: een half A4 over hoe sterk dit cijfer is. Nu vullen monteurs het zelf in en nawerk telt niet mee. Ik zou eerst drie maanden zonder geld proberen. Vraag HR ook of de ondernemingsraad iets te zeggen heeft. En ik stem dit af met mijn projectleider.',
+        model: 'Ik denk graag mee, maar de regeling is aan jou en HR. Wat ik kan doen: een half A4 over hoe sterk dit cijfer is. Nu vullen monteurs het zelf in en later herstelwerk telt niet mee. Ik zou eerst drie maanden zonder geld proberen. Vraag HR ook of de ondernemingsraad iets te zeggen heeft. En ik stem dit af met mijn projectleider.',
         rubric: ['Zegt dat de regeling niet van de consultant is', 'Noemt een zwakke plek van het cijfer', 'Biedt een concrete, kleinere stap aan'],
         pushback: {
           lines: ['Een half A4 is leuk, maar ik heb in januari een regeling nodig.', 'HR weet niets van dit cijfer, jij wel.'],
-          model: 'Januari kan krap worden, dat zeg ik liever nu. Daarom krijg je het half A4 deze week, dan kan HR erop verder. Juist omdat ik het cijfer ken, weet ik dat het nog niet klaar is voor geld. Ik ga graag met HR om tafel.',
+          model: 'Januari kan krap worden, dat zeg ik liever nu. Daarom krijg je het halve A4 deze week, dan kan HR erop verder. Juist omdat ik het cijfer ken, weet ik dat het nog niet klaar is voor geld. Ik ga graag met HR om tafel.',
           rubric: ['Is eerlijk over de tijd', 'Legt uit waarom kennis van het cijfer voorzichtig maakt', 'Biedt aan met HR samen te werken'],
         },
       },

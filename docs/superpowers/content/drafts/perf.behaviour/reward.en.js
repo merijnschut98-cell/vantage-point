@@ -239,7 +239,7 @@ export default {
         {
           id: 'page',
           title: 'A scheme on one page',
-          teach: ['Put one answer for each question on one page, with your prediction below. Give it to the manager and HR. You do not decide on pay. You show what the scheme will probably do.'],
+          teach: ['Put one answer for each question on one page, with your prediction below. Let your project lead read it and give it to the manager, for HR. You do not decide on pay. You show what the scheme will probably do.'],
           why: ['On one page they see in a minute what you see, and they can respond to it.'],
           simpler: ['Think of a medicine leaflet. You do not write the prescription yourself, but you can list for them what may happen.'],
           pictures: [
@@ -276,7 +276,7 @@ export default {
           q: 'Fitters get a bonus for every visit that goes ahead, but the customer is often not at home. What do you tell the manager?',
           options: [
             '“This money mostly hangs on something they do not control.”',
-            '“Fine, then they will feel responsible for the supplier too.”',
+            '“Fine, then they will feel responsible for the customer too.”',
             '“Make the bonus a bit higher, then they will find a solution.”',
             '“Measure it daily, then their influence grows by itself.”',
           ],
@@ -292,7 +292,7 @@ export default {
             '“Which orders are they pulling forward, and what gets left?”',
           ],
           answer: '“Which orders are they pulling forward, and what gets left?”',
-          why: 'The other questions are about reaching the limit. This one shows what behaviour the scheme calls up, and which work has to wait because of it.',
+          why: 'Asking what goes first and what gets left shows what behaviour the scheme calls up. The other questions are about the score and about reaching the limit.',
         },
         {
           kind: 'match',
@@ -472,7 +472,7 @@ export default {
             '“You can, but expect the gain mainly from the fitters who get a card themselves.”',
           ],
           answer: '“That was tested on one short job. It is not proven for a permanent team.”',
-          why: 'It was three hours of work with a card nobody expected. Whether it works every month in a crew, you do not know. Those who improved were mainly the ones who got nothing.',
+          why: 'It was three hours of work with a card nobody expected. Whether it works every month in a crew, you do not know. And where only the best got one, it was mainly those without a card who improved.',
         },
         {
           q: 'A crew has asked for a second scanner for months. The manager now wants cake and a thank-you. What do you say?',
