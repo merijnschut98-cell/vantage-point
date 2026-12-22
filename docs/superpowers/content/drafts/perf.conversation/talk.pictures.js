@@ -5,7 +5,7 @@ export default {
   // perf.conversation.purpose: “You're behind again” taken apart
   'perf.conversation.purpose.split': {
     kind: 'table',
-    head: [L('kind', 'soort'), L('about Ron', 'over Ron')],
+    head: [L('kind', 'soort'), L('what you can say', 'wat je kunt zeggen')],
     rows: [
       [L('Fact', 'Feit'), L('last week 7 of the 10 orders left on the planned day', 'vorige week gingen 7 van de 10 orders op de geplande dag weg')],
       [L('Explanation', 'Verklaring'), L('the sheet material arrives too late', 'het plaatmateriaal komt te laat')],

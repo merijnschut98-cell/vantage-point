@@ -77,6 +77,7 @@ All eight question slots carry over at the same place, and the answers stay.
 
 **Changes for the rule for red.** The line on six to eight points goes. The example gets a chart with limits over at least twenty weeks, with last week below the lower limit; the split of the missed jobs stays. `dialogue#r3` keeps its numbers. If an action line was agreed and it is crossed, the talk starts from what was agreed, as the shared rule says.
 
+- `dialogue` gets two appended slots, `r4` and `r5`, because part 3 is new.
 - No further sums in these two lessons.
 - `dialogue` goes from level 1 to 2. What the talk is for moves to the new Basis lesson. The question before the lesson stays answerable from the text.
 - `coach` keeps the counts of its example. "Apparently because they felt safe to" stays that careful.

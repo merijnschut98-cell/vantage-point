@@ -73,12 +73,12 @@ export default {
           title: 'Voorbeeld: “Je loopt weer achter”',
           example: {
             kind: 'worked',
-            text: 'Dit voorbeeld is verzonnen. Je helpt een fabriek met keukenkasten. Bij het dagbord hoor je jezelf bijna tegen ploegleider Ron zeggen: “Je loopt weer achter.” Haal die zin uit elkaar. In de tabel staat per soort wat er over Ron gezegd kan worden.\n\nFeit: vorige week gingen 7 van de 10 orders op de geplande dag weg.\nVerklaring: het plaatmateriaal komt te laat.\nOordeel: Ron plant slecht.\n\nHet woord “weer” klinkt als een oordeel over Ron, en “loopt achter” zegt niet hoeveel.\n\nWelk soort gesprek is dit? Je wilt het resultaat verbeteren, niet Ron beoordelen. Dan klinkt het zo: “Ron, vorige week gingen 7 van de 10 orders op de geplande dag weg. Ik wil met je kijken wat de andere 3 tegenhield. Heb je nu tien minuten?”',
+            text: 'Dit voorbeeld is verzonnen. Je helpt een fabriek met keukenkasten. Bij het dagbord hoor je jezelf bijna tegen ploegleider Ron zeggen: “Je loopt weer achter.” Haal die zin uit elkaar. In de tabel staat per soort wat je kunt zeggen.\n\nFeit: vorige week gingen 7 van de 10 orders op de geplande dag weg.\nVerklaring: het plaatmateriaal komt te laat.\nOordeel: Ron plant slecht.\n\nHet woord “weer” klinkt als een oordeel over Ron, en “loopt achter” zegt niet hoeveel.\n\nJe hebt vooraf nagekeken dat dit geen gewone week is. Hoe je dat doet, komt in de volgende les.\n\nWelk soort gesprek is dit? Je wilt het resultaat verbeteren, niet Ron beoordelen. Dan klinkt het zo: “Ron, vorige week gingen 7 van de 10 orders op de geplande dag weg. Ik wil met je kijken wat de andere 3 tegenhield. Heb je nu tien minuten?”',
           },
           pictures: [
             {
               id: 'perf.conversation.purpose.split',
-              alt: 'Tabel met drie rijen: feit, verklaring en oordeel, elk met de zin die daar over Ron bij hoort.',
+              alt: 'Tabel met drie rijen: feit, verklaring en oordeel, elk met een zin die erbij hoort.',
             },
           ],
           ask: ['r3', 'c1'],
@@ -90,12 +90,12 @@ export default {
           q: 'Je wilt van een werkvoorbereider alleen weten hoe het ervoor staat met zijn dossiers. Welke zin past bij dat gesprek?',
           options: ['“Even tussendoor: waarom lig je toch zo ver achter met de dossiers?”', '“Even tussendoor: hoeveel van de dossiers zijn vandaag al klaar?”', '“Even tussendoor: wat wil je bij deze dossiers nog leren?”', '“Even tussendoor: vind je zelf dat je genoeg dossiers afkrijgt?”'],
           answer: '“Even tussendoor: hoeveel van de dossiers zijn vandaag al klaar?”',
-          why: 'Bij “waarom lig je achter” gaat hij zich verdedigen, bij “wat wil je leren” denkt hij dat er iets mis is met zijn werk, en bij “vind je zelf” voelt hij zich beoordeeld. Alleen de vraag naar het aantal vraagt een stand.',
+          why: 'Bij “waarom lig je toch zo ver achter” gaat hij zich verdedigen, bij “wat wil je bij deze dossiers nog leren” denkt hij dat er iets mis is met zijn werk, en bij “vind je zelf” voelt hij zich beoordeeld. Alleen de vraag naar het aantal vraagt een stand.',
         },
         {
           q: 'Je bereidt een gesprek voor. Welke van deze zinnen zijn feiten die je samen kunt nakijken? Kies alles wat klopt.',
           kind: 'all',
-          options: ['De orders zijn te laat door het plaatmateriaal', 'Dinsdag stond lijn 3 vier uur stil', 'Van de 20 pallets gingen er 16 op tijd weg', 'Die ploeg denkt te weinig aan de pallets die weg moeten', 'Donderdag duurde het omstellen 50 minuten'],
+          options: ['De orders zijn te laat door het plaatmateriaal', 'Dinsdag stond lijn 3 vier uur stil', 'Van de 20 pallets gingen er 16 op tijd weg', 'Die ploeg neemt de orders niet serieus genoeg', 'Donderdag duurde het omstellen 50 minuten'],
           answers: ['Dinsdag stond lijn 3 vier uur stil', 'Van de 20 pallets gingen er 16 op tijd weg', 'Donderdag duurde het omstellen 50 minuten'],
           why: 'Een feit kun je terugzoeken. “Door het plaatmateriaal” is een verklaring die nog niemand heeft gecontroleerd, en “niet serieus genoeg” is een oordeel. Noem je die als feit, dan gaat de ander ertegen vechten.',
         },
@@ -128,7 +128,7 @@ export default {
           q: 'Ron zegt: “Zeg het maar gewoon: vind je dat ik slecht plan?” Wat zeg je?',
           options: ['“Dat weet ik niet. Ik zag 7 van de 10 op tijd en wil de rest begrijpen.”', '“Nee hoor, je doet het prima, het was gewoon een lastige week voor iedereen.”', '“Een beetje wel, maar met een beter schema kunnen we dat oplossen.”', '“Over jouw plannen wil ik het nu niet hebben, laten we doorgaan.”'],
           answer: '“Dat weet ik niet. Ik zag 7 van de 10 op tijd en wil de rest begrijpen.”',
-          why: 'Bij “je doet het prima” denkt Ron dat er niets te bespreken is. Bij “een beetje wel” gaat hij zijn planning verdedigen. Bij “niet nu” vermoedt hij dat je wel een oordeel hebt en het achterhoudt. Het eerlijke antwoord brengt hem terug bij het werk.',
+          why: 'Bij “je doet het prima” denkt Ron dat er niets te bespreken is. Bij “een beetje wel” gaat hij zijn planning verdedigen. Zeg je dat je het er nu niet over wilt hebben, dan vermoedt hij dat je wel een oordeel hebt en het achterhoudt. Het eerlijke antwoord brengt hem terug bij het werk.',
         },
       ],
       situation: {
@@ -142,12 +142,12 @@ export default {
         ],
         pushback: {
           lines: [
-            'Wie zegt er dat ik er met de pet naar gooi? De trainer zeker.',
+            'Heeft de trainer je soms gestuurd?',
             'Anderen missen ook trainingen. Waarom krijg ik dit praatje?',
           ],
-          model: 'Het gaat me niet om een etiket. Ik tel drie van de zes. Dat anderen ook wel eens niet komen, kan kloppen, en daar kijk ik ook naar. Nu wil ik weten hoe het met jou zit en welke trainingen je wel haalt.',
+          model: 'Hij begon erover, dat klopt. Maar ik vraag het ook voor mezelf: je was er drie van de zes keer niet en we missen je. Anderen spreek ik ook aan als ze vaak weg zijn. Hoe zit het bij jou, en welke trainingen lukken wel?',
           rubric: [
-            'Neemt het etiket niet over en gaat niet over de trainer discussiëren',
+            'Is eerlijk over de trainer, maar herhaalt zijn oordeel niet',
             'Blijft bij het aantal gemiste trainingen',
             'Vraagt wat wel lukt',
           ],
@@ -178,7 +178,7 @@ export default {
           title: 'Eerst de feiten',
           teach: [
             'In deze les ben je junior Lean-consultant bij een klant. Je helpt bij het weekgesprek; niemand daar werkt voor jou.\n\nEen prestatiegesprek is een kort, vast gesprek over de cijfers met wie er eigenaar van is. Het heeft drie stappen: feiten, oorzaak, afspraak.',
-            'Feiten eerst. Wat laat het cijfer zien? Over welke periode, tegen welk doel? Is het een echte verandering of een gewone week? Dat zie je aan een grafiek met grenzen (de les “Signaal en ruis in het overleg”).\n\nWordt de data betwist, los dan eerst de data op, anders wordt het overleg een discussie over de data.',
+            'Feiten eerst. Wat laat het cijfer zien? Over welke periode, tegen welk doel? Is het een echte verandering of een gewone week? Dat zie je aan een grafiek met grenzen (de les “Signaal en ruis in het overleg”). Is er een signaal, controleer dan eerst of er goed geteld is.\n\nWordt de data betwist, los dan eerst de data op, anders wordt het overleg een discussie over de data.',
           ],
           why: [
             'Zonder vaste volgorde springt een overleg van een rood cijfer naar “beter je best doen”. Dan verandert er niets aan het werk.',
@@ -217,8 +217,8 @@ export default {
           id: 'nosignal',
           title: 'Geen signaal: wat zeg je dan?',
           teach: [
-            'Is er geen signaal, zeg dat dan: “Binnen de gewone schommeling, deze week geen actie.” Vraag niet naar een oorzaak. Stop daar, of ga door naar het niveau.\n\nIs het niveau niet goed genoeg, spreek dan af wie het meeneemt naar een verbeterproject. Is een afgesproken actiegrens overschreden, begin dan bij wat er is afgesproken.',
-            'Zijn er te weinig weken voor een grafiek met grenzen, minder dan ongeveer tien, spreek dan af wie de grafiek regelt en wanneer jullie weer kijken.\n\nEén ernstig geval, zoals een veiligheidsincident, bespreek je altijd, ook zonder signaal. Over de notitie bij een rood cijfer gaat de les “Een prestatiebord dat stuurt”.',
+            'Is er geen signaal, zeg dat dan: “Binnen de gewone schommeling, deze week geen actie.” Vraag niet naar een oorzaak. Stop daar, of ga door naar het niveau.\n\nIs het niveau niet goed genoeg, spreek dan af wie het meeneemt naar een verbeterproject. Is er vooraf een grens afgesproken waarbij je iets doet, en is die overschreden, begin dan bij die afspraak.',
+            'Zijn er te weinig weken voor een grafiek met grenzen, minder dan ongeveer tien, spreek dan af wie de grafiek regelt en wanneer jullie weer kijken: “Dit is nog te vroeg om te zeggen. Sara maakt de grafiek, begin maart kijken we weer.”\n\nEén ernstig geval, zoals een veiligheidsincident, bespreek je altijd, ook zonder signaal. Over de notitie bij een rood cijfer gaat de les “Een prestatiebord dat stuurt”.',
           ],
           why: [
             'Een stabiel proces heeft geen aparte oorzaak voor een mindere week. Vraag je er toch naar, dan verzint iemand er een of voelt hij zich verdacht.',
@@ -247,7 +247,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Dit voorbeeld is verzonnen. Een netbeheerder, weekgesprek met ploegleider Mark. Je hebt 24 weken van “klussen gestart op de geplande dag” in een grafiek met grenzen: gemiddeld 84%, grenzen ongeveer 76 en 92%. Vorige week: 70%, 28 van de 40 klussen. Dat ligt onder de ondergrens, dus er is een signaal.\n\nMark begint: “Dat was het weer. Daar konden we niks aan doen.”\n\nJij: “Dat kan. Hoe zijn de 12 gemiste klussen verdeeld?” Mark zoekt het uit: 5 door de storm, 7 doordat het materiaal niet klaar was.\n\nDe storm accepteer je als eenmalig. Het materiaal ligt wel binnen zijn bereik. Dat neem je mee naar de afspraak.',
+            text: 'Dit voorbeeld is verzonnen. Een netbeheerder, weekgesprek met ploegleider Mark. Je hebt 24 weken van “klussen gestart op de geplande dag” in een grafiek met grenzen: gemiddeld 84%, grenzen ongeveer 76 en 92%. Vorige week: 70%, 28 van de 40 klussen. Dat ligt onder de ondergrens, dus er is een signaal. De telling klopt, dat heb je nagekeken.\n\nMark begint: “Dat was het weer. Daar konden we niks aan doen.”\n\nJij: “Dat kan. Hoe zijn de 12 gemiste klussen verdeeld?” Mark zoekt het uit: 5 door de storm, 7 doordat het materiaal niet klaar was.\n\nDe storm accepteer je als eenmalig. Het materiaal ligt wel binnen zijn bereik. Dat neem je mee naar de afspraak.',
           },
           ask: ['r2', 'r3'],
         },
@@ -255,7 +255,7 @@ export default {
           id: 'agreement',
           title: 'De afspraak',
           teach: [
-            'Sluit af met één of twee acties. Elke actie heeft een naam, een dag en een manier om te zien of het werkt. Vraag: “Wie doet wat, op welke dag?” Begin het volgende gesprek met die acties.',
+            'Sluit af met één of twee acties. Elke actie heeft een naam, een dag en een manier om te zien of het werkt. Vraag: “Wie doet wat, op welke dag?” Het antwoord klinkt bijvoorbeeld zo: “Ahmed zet maandag twee reservepompen klaar. Volgende week kijken we of er nog klussen op stilvielen.” Begin het volgende gesprek met die acties.',
             'De toon: hard op de cijfers, zacht op de mensen. Het doel is leren wat je moet doen, niet uitzoeken wie de schuld heeft.\n\nKomt iemand zijn afspraak niet na, dan is dat een ander gesprek (de les “Als een afspraak niet is nagekomen”).',
           ],
           why: [
@@ -281,7 +281,7 @@ export default {
           q: 'Welke van deze is een goede afspraak aan het eind van een prestatiegesprek?',
           options: ['“We gaan volgende week allemaal beter ons best doen en letten goed op de hele planning”', '“Mark checkt op donderdag het materiaal met het magazijn; volgende week evalueren we”', '“Iedereen let vanaf de dienst van morgen beter op de planning van de klussen”', '“We hebben het er in het maandoverleg nog eens over, met het hele team erbij”'],
           answer: '“Mark checkt op donderdag het materiaal met het magazijn; volgende week evalueren we”',
-          why: 'Er zit een eigenaar, een moment en een manier om te checken of het werkt in. De andere hebben niks daarvan.',
+          why: 'Er zit een eigenaar, een moment en een manier om te checken of het werkt in. De andere noemen geen eigenaar en niets wat je kunt nakijken.',
         },
         {
           q: 'Een teamleider schuift een gemist doel helemaal af op iets buiten de invloed van zijn team. Wat is de beste reactie?',
@@ -304,9 +304,9 @@ export default {
           why: 'Noem jij de planning, dan gaat hij op jouw idee reageren. Kijk jij het na, dan wordt het jouw probleem en denkt hij dat hij klaar is. Troost je hem, dan neemt hij aan dat er niets hoeft te gebeuren.',
         },
         {
-          q: 'Het weekcijfer is rood: 81%, doel 85%. De grenzen zijn ongeveer 76 en 92% en er is geen lange reeks. De plantmanager wil een verklaring. Wat zeg je?',
-          options: ['“De teamleider zoekt uit wat er deze week anders ging dan in de andere weken.”', '“Laten we gewoon tot volgende week wachten, dan is het weekcijfer vast wel weer groen.”', '“Dit is een gewone week. Als 85% te weinig blijft, wie pakt dat als verbetering op?”', '“We zetten een extra controle op de orders, dan komt het vanzelf wel weer goed.”'],
-          answer: '“Dit is een gewone week. Als 85% te weinig blijft, wie pakt dat als verbetering op?”',
+          q: 'Het weekcijfer is rood: 81%, doel 85%. Het gemiddelde is 84%, de grenzen zijn ongeveer 76 en 92% en er is geen lange reeks. De plantmanager wil een verklaring. Wat zeg je?',
+          options: ['“De teamleider zoekt uit wat er deze week anders ging dan in de andere weken.”', '“Laten we gewoon tot volgende week wachten, dan is het weekcijfer vast wel weer groen.”', '“Dit is een gewone week. Gemiddeld zitten we net onder de 85%: wie pakt dat op?”', '“We zetten een extra controle op de klussen, dan komt het vanzelf wel weer goed.”'],
+          answer: '“Dit is een gewone week. Gemiddeld zitten we net onder de 85%: wie pakt dat op?”',
           why: 'Vraag je om uit te zoeken wat anders ging, dan gaat de teamleider iets verzinnen. Wacht je op groen, dan denkt de manager dat je het wegwuift. Een extra controle kost het team werk voor iets wat toeval is.',
         },
       ],
@@ -315,16 +315,16 @@ export default {
           q: 'Je vraagt Mark naar de oorzaak. Hij zegt: “Geen idee, het liep gewoon niet.” Wat zeg je?',
           options: ['“Dan stel ik voor dat we vanaf nu samen de planning van de ochtend nalopen.”', '“Geeft niet, we zien wel hoe het volgende week gaat.”', '“Als eigenaar van dit cijfer zou je dat toch eigenlijk moeten weten.”', '“Snap ik. Neem de klus die het langst bleef liggen: wat gebeurde daar?”'],
           answer: '“Snap ik. Neem de klus die het langst bleef liggen: wat gebeurde daar?”',
-          why: 'Met een ochtendronde neem jij het over en wacht hij op jou. Bij “geeft niet” denkt hij dat het klaar is. Bij “zou je moeten weten” gaat hij zich verdedigen. Eén klus is klein genoeg om over te vertellen.',
+          why: 'Met een ochtendronde neem jij het over en wacht hij op jou. Bij “geeft niet” denkt hij dat het klaar is. Zeg je dat hij het eigenlijk moet weten, dan gaat hij zich verdedigen. Eén klus is klein genoeg om over te vertellen.',
         },
         {
           q: 'Mark antwoordt: “Die aan de Dorpsstraat? Daar stonden we zonder kabel.” Wat zeg je nu?',
           options: ['“Waar had die kabel vandaan moeten komen, en wanneer wist je dat hij er niet was?”', '“Dus het is de fout van het magazijn. Ik bel ze vanmiddag nog wel even.”', '“Oké, duidelijk. Dan weten we genoeg over die klus en kunnen we door naar de volgende.”', '“Had je die kabel de dag ervoor niet even kunnen controleren met het magazijn?”'],
           answer: '“Waar had die kabel vandaan moeten komen, en wanneer wist je dat hij er niet was?”',
-          why: 'Geef je het magazijn de schuld en bel je zelf, dan doet Mark niets meer. Stop je nu, dan komt de kabel volgende week weer niet. Met “had je niet kunnen controleren” gaat hij zich verweren in plaats van vertellen.',
+          why: 'Geef je het magazijn de schuld en bel je zelf, dan doet Mark niets meer. Stop je nu, dan komt de kabel volgende week weer niet. Vraag je of hij dat niet had kunnen controleren, dan gaat hij zich verweren in plaats van vertellen.',
         },
         {
-          q: 'Een teamleider zegt: “Ik heb weer rood. Moet ik nu uitleggen wat er mis was?” Het cijfer ligt binnen de grenzen. Wat zeg je?',
+          q: 'Een teamleider zegt: “Ik sta deze week op rood. Moet ik nu uitleggen wat er mis was?” Het cijfer ligt binnen de grenzen. Wat zeg je?',
           options: ['“Nee, dit past bij wat jullie normaal halen. We zoeken geen oorzaak voor deze week.”', '“Ja, noem kort wat er deze week speelde, dan staat het in ieder geval bij het cijfer genoteerd.”', '“Nee, een rood vakje zegt niets, dus die kleur kunnen we net zo goed van het bord halen.”', '“Maak er maar een actie van, dan zien ze dat je ermee bezig bent.”'],
           answer: '“Nee, dit past bij wat jullie normaal halen. We zoeken geen oorzaak voor deze week.”',
           why: 'Vraag je toch een oorzaak, dan leert hij die te verzinnen. Haal je rood van het bord, dan denkt hij dat het doel er niet meer toe doet. Een actie voor de show kost tijd en leert hem dat toneel loont.',
@@ -345,13 +345,13 @@ export default {
           kind: 'all',
           options: ['“We gaan de afspraken beter bewaken”', '“Mark belt dinsdag het magazijn over de kabels”', '“Mark gaat er binnenkort achteraan”', '“Sara zet vrijdag het ontbrekende materiaal op het bord”', '“Het materiaal krijgt wat meer aandacht”'],
           answers: ['“Mark belt dinsdag het magazijn over de kabels”', '“Sara zet vrijdag het ontbrekende materiaal op het bord”'],
-          why: 'Een nakijkbare afspraak heeft een naam, een dag en iets wat je kunt zien. “Binnenkort” en “beter opletten” kun je niet controleren, dus daar komt niemand op terug.',
+          why: 'Een nakijkbare afspraak heeft een naam, een dag en iets wat je kunt zien. “Binnenkort” en “wat meer aandacht” kun je niet controleren, dus daar komt niemand op terug.',
         },
       ],
       situation: {
         scene: 'Je bent junior Lean-consultant en begeleidt het maandgesprek bij een onderdelenfabrikant. De leverbetrouwbaarheid van één waardestroom (value stream: alle stappen die één productfamilie doorloopt, van order tot verzending) is gezakt van 92% naar 81%. De plantmanager draait zich waar iedereen bij is naar de teamleider: “Dit is onacceptabel. Wat ga je eraan doen?” De teamleider valt stil.',
         ask: 'Wat zeg je als begeleider?',
-        model: 'Ik zou rustig ingrijpen: “Zullen we eerst kijken wat de data laat zien? Dan komen we daarna bij de acties.” Ik pak de grafiek met grenzen erbij om te zien of dit een echte verandering is. Is het een signaal, dan stel ik de teamleider open vragen over waar orders bleven hangen. En ik sluit af met een of twee acties, elk met een naam en een dag, die we volgende maand als eerste bespreken.',
+        model: 'Ik zou rustig ingrijpen: “Zullen we eerst kijken wat de data laat zien? Dan komen we daarna bij de acties.” Ik pak de grafiek met grenzen erbij om te zien of dit een echte verandering is. Is het een signaal, dan stel ik de teamleider open vragen over waar orders bleven hangen. Zo niet, dan vraag ik wie het niveau als verbetering oppakt. En ik sluit af met een of twee acties, elk met een naam en een dag, die we volgende maand als eerste bespreken.',
         rubric: [
           'Brengt het overleg terug naar de feiten zonder de plantmanager aan te vallen',
           'Stelt open vragen over de oorzaak voordat het over acties gaat',
@@ -414,7 +414,7 @@ export default {
           id: 'unknown',
           title: 'Niemand weet het: ga kijken',
           teach: [
-            '“Ik weet het niet” is vaak gewoon waar. Stop dan met vragen aan tafel en ga samen kijken, op de plek waar het werk gebeurt. Spreek af wat je wilt zien: “Laten we een order volgen van aanvraag tot verzending.”',
+            '“Ik weet het niet” is vaak gewoon waar. Kijk eerst of er wel een signaal was: zo niet, dan is er misschien geen aparte oorzaak. Is dat er wel, stop dan met vragen aan tafel en ga samen kijken, op de plek waar het werk gebeurt. Spreek af wat je wilt zien: “Laten we een order volgen van aanvraag tot verzending.”',
             'Kan dat nu niet, stop dan en prik een moment: “Woensdag om negen uur bij de inpaktafel.” Zo blijft het onderwerp open zonder dat iemand een oorzaak verzint.',
           ],
           why: [
@@ -448,7 +448,7 @@ export default {
           id: 'defend',
           title: 'Hij verdedigt alles',
           teach: [
-            'Verdedigt hij elk punt, dan gaat het gesprek over gelijk krijgen. Stop met argumenten en zeg wat je ziet gebeuren: “We zijn nu aan het uitleggen waarom het niet aan jou ligt. Dat was niet mijn bedoeling.”',
+            'Verdedigt hij elk punt, dan gaat het gesprek over gelijk krijgen. Stop met argumenten en haal de schuld van tafel: “Volgens mij klinkt het alsof ik jou de schuld geef. Dat bedoel ik niet.”',
             'Zeg wat je wel wilt: “Ik wil weten hoe we volgende week minder orders missen.” Helpt dat niet, stop dan en prik een tijd.\n\nWat er onder zo’n gesprek speelt, staat in de les “Moeilijke gesprekken” van Mensen leiden.',
           ],
           why: [
@@ -507,9 +507,9 @@ export default {
         },
         {
           q: 'Je noemt drie late orders. Kees heeft bij elke order een reden waarom het niet aan hem lag. Wat zeg je?',
-          options: ['“Ik heb de orders zelf nagekeken. Die redenen houden volgens mij geen stand.”', '“Oké, dan laten we die orders zitten en kijken we volgende maand nog eens of het beter gaat.”', '“We zijn nu aan het verdedigen. Ik wil samen zorgen dat er minder blijft liggen.”', '“Zal ik de orders voortaan zelf nalopen, dan heb je dit gedoe niet meer?”'],
-          answer: '“We zijn nu aan het verdedigen. Ik wil samen zorgen dat er minder blijft liggen.”',
-          why: 'Met een tegenbewijs gaat hij harder verdedigen. Laat je het zitten, dan weet hij dat lang genoeg tegenhouden werkt. Neem je de planning over, dan hoort hij dat je hem niet vertrouwt.',
+          options: ['“Ik heb de orders zelf nagekeken. Die redenen houden volgens mij geen stand.”', '“Oké, dan laten we die orders zitten en kijken we volgende maand nog eens of het beter gaat.”', '“Het gaat me niet om schuld. Wat helpt om er volgende week minder te laten liggen?”', '“Zal ik de orders voortaan zelf nalopen, dan heb jij dit gedoe niet meer?”'],
+          answer: '“Het gaat me niet om schuld. Wat helpt om er volgende week minder te laten liggen?”',
+          why: 'Met een tegenbewijs gaat hij harder verdedigen. Laat je het zitten, dan weet hij dat lang genoeg tegenhouden werkt. Loop je de orders zelf na, dan hoort hij dat je hem niet vertrouwt.',
         },
         {
           q: 'Ingrid roept in het overleg: “Kees, dit is onacceptabel!” Kees zwijgt. Wat zeg jij eerst?',
@@ -524,7 +524,7 @@ export default {
           kind: 'all',
           options: ['“We komen aan tafel niet verder. Laten we samen gaan kijken.”', '“Oké, dan het volgende punt van de agenda.”', '“We kijken nog wel hoe de orders lopen.”', '“We praten nu over wie gelijk heeft. Ik stop even: morgen om tien verder.”', '“Hier is inkoop bij nodig, dus ik wil dit met hen erbij bespreken.”'],
           answers: ['“We komen aan tafel niet verder. Laten we samen gaan kijken.”', '“We praten nu over wie gelijk heeft. Ik stop even: morgen om tien verder.”', '“Hier is inkoop bij nodig, dus ik wil dit met hen erbij bespreken.”'],
-          why: 'De juiste zinnen noemen de keuze en de reden. Bij “volgende punt” en “we kijken wel” weet de ander niet of het onderwerp dood is, en komt niemand erop terug.',
+          why: 'De juiste zinnen noemen de keuze en de reden. Bij “het volgende punt” en “we kijken nog wel” weet de ander niet of het onderwerp dood is, en komt niemand erop terug.',
         },
         {
           q: 'Kees noemt een voorbeeld: een onderdeel kwam twee weken na de afgesproken dag. Inkoop moet iets veranderen. Wat doe je?',
@@ -536,7 +536,7 @@ export default {
           q: 'Kees zegt: “Ik verdedig me omdat ik hier steeds de schuld krijg.” Wat zeg je?',
           options: ['“Niemand geeft jou de schuld, dat beeld je je volgens mij een beetje in.”', '“Dat wil ik niet. Ik zoek waar orders blijven liggen, niet wie. Welke eerst?”', '“Dat gevoel ken ik goed. Laten we het dan maar over iets anders hebben.”', '“Als je gewoon met mij meekijkt naar de cijfers van de orders, komt dat vanzelf wel goed.”'],
           answer: '“Dat wil ik niet. Ik zoek waar orders blijven liggen, niet wie. Welke eerst?”',
-          why: 'Zeg je dat hij zich iets inbeeldt, dan bevestig je dat je tegenover hem staat. Van onderwerp wisselen laat zien dat het te gevaarlijk was. Met “komt vanzelf goed” gaat zijn zorg niet weg.',
+          why: 'Zeg je dat hij zich iets inbeeldt, dan bevestig je dat je tegenover hem staat. Van onderwerp wisselen laat zien dat het te gevaarlijk was. Zeg je dat het vanzelf goed komt, dan gaat zijn zorg niet weg.',
         },
         {
           q: 'Koppel elke situatie aan wat je dan doet.',
@@ -564,7 +564,7 @@ export default {
             'Ik heb hier al drie keer over gepraat. Het verandert toch niks.',
             'Ga jij maar met inkoop praten, jij bent de consultant.',
           ],
-          model: 'Drie keer praten zonder verandering, dan snap ik dat je er klaar mee bent. Ik ga niet zonder jou over inkoop praten. Wel regel ik met jou een halfuur met hen erbij. Neem een late order mee als voorbeeld. Past donderdag om tien uur?',
+          model: 'Drie keer praten zonder verandering, dan snap ik dat je er klaar mee bent. Ik ga niet zonder jou over inkoop praten. Vraag jij ze voor een halfuur, dan zit ik erbij. Neem een late order mee als voorbeeld. Lukt donderdag om tien uur?',
           rubric: [
             'Erkent zijn vermoeidheid zonder mee te klagen',
             'Neemt het probleem niet van hem over',
@@ -587,7 +587,7 @@ export default {
           q: 'Een manager zegt tegen je: “Het probleem is Hans.” Wat doe je als eerste?',
           options: ['Nagaan of een ander in hetzelfde werk hetzelfde resultaat zou halen', 'Met Hans gaan praten om te horen of het privé wel goed met hem gaat', 'De cijfers van Hans een maand bijhouden, zodat de manager iets in handen heeft', 'De manager aanraden Hans een andere taak te geven en het dan te bekijken'],
           answer: 'Nagaan of een ander in hetzelfde werk hetzelfde resultaat zou halen',
-          why: 'Zolang je niet weet of het aan het werk ligt, is “het is Hans” een vermoeden. Naar zijn privé vragen of een dossier opbouwen hoort niet bij jouw rol.',
+          why: 'Zolang je niet weet of het aan het werk ligt, is “het probleem is Hans” een vermoeden. Naar zijn privé vragen of een dossier opbouwen hoort niet bij jouw rol.',
         },
       ],
       parts: [
@@ -596,7 +596,7 @@ export default {
           title: 'Zou een ander het wél halen?',
           teach: [
             'In deze les ben je junior Lean-consultant bij een klant. Plantmanager Sandra zegt: “Het probleem is Hans.” Hans werkt niet voor jou.\n\nKijk eerst naar het werk: zou een ander op die plek, op dat moment, hetzelfde resultaat hebben gehaald?',
-            'Vergelijk de omstandigheden: dezelfde machine, dezelfde orders, dezelfde hulp en hetzelfde materiaal? Halen anderen het onder die omstandigheden ook niet, dan ligt het waarschijnlijk aan het werk. Zeg dat tegen Sandra, met wat je gezien hebt.',
+            'Vergelijk de omstandigheden: dezelfde machine, dezelfde orders, dezelfde hulp en hetzelfde materiaal? Kijk per dienst of per soort order, niet per naam. Gaat het onder die omstandigheden bij anderen ook mis, dan ligt het waarschijnlijk aan het werk. Zeg dat tegen Sandra, met wat je gezien hebt.',
           ],
           why: [
             'Een naam is sneller gevonden dan een oorzaak in het werk. Ligt het aan het werk, dan verandert er niets als je Hans vervangt.',
@@ -629,12 +629,12 @@ export default {
           id: 'role',
           title: 'Waar jouw rol ophoudt',
           teach: [
-            'Jouw rol is het werk en de cijfers. Je houdt geen dossier over Hans bij en je zegt niet wie er weg moet. Vraagt een klant wie van zijn mensen weg kan, dan is dat een apart dilemma (de les “Ethische dilemma’s midden in een opdracht”).',
+            'Jouw rol is het werk en de cijfers. Je houdt geen dossier over Hans bij en je zegt niet wie er weg moet. Blijft Sandra aandringen, bel dan je eigen projectleider voordat je iets opschrijft. Vraagt een klant wie van zijn mensen weg kan, dan is dat een apart dilemma (de les “Ethische dilemma’s midden in een opdracht”).',
             'Cijfers per persoon raken aan privacy en soms aan de ondernemingsraad. Vraag vooraf bij de klant wie dat regelt, meestal HR. Meer staat in de les “Meten aan het werk van mensen”.',
           ],
           why: [
             'Een consultant die notities over een medewerker bewaart, wordt deel van een personeelszaak. Dan praten mensen niet meer vrij met je over het werk.',
-            'Voor gegevens over personen gelden regels die elke organisatie zelf invult. Die hoef jij niet te kennen, wel te weten bij wie je moet zijn.',
+            'Voor gegevens over personen gelden wettelijke regels, ook voor jou. Je hoeft ze niet uit je hoofd te kennen, wel te weten wie je vraagt voordat je begint.',
           ],
           simpler: [
             'Denk aan een loodgieter die bij je thuis een lek zoekt. Hij houdt niet bij wie van het gezin te lang doucht. Doet hij dat wel, dan laat je hem de volgende keer niet meer binnen.',
@@ -646,11 +646,11 @@ export default {
           id: 'health',
           title: 'Ziekte: nooit vragen, niet opschrijven',
           teach: [
-            'Vraag nooit naar iemands gezondheid. Ook niet vriendelijk, en ook niet als je denkt dat het helpt. Vertelt Hans er zelf over, luister dan. Schrijf het niet op en geef het niet door.',
-            'Wil hij dat zijn leidinggevende het weet, dan vertelt hij het zelf. Is er direct gevaar, dan meld je dat meteen. Wat je met iets vertrouwelijks doet, staat in de les “Wat doe je met wat je hoort?”. Dit is geen juridisch advies.',
+            'Vraag nooit naar iemands gezondheid. “Hoe gaat het?” mag natuurlijk. Wat iemand heeft, vraag je niet, ook niet als je denkt dat het helpt. Vertelt Hans er zelf over, luister dan. Schrijf het niet op en geef het niet door.',
+            'Wil hij dat zijn leidinggevende het weet, dan vertelt hij het zelf. Zoekt hij hulp, dan kan hij ook naar de bedrijfsarts.\n\nIs er nu gevaar, bijvoorbeeld omdat iemand onwel wordt bij een machine, roep dan meteen de bhv’er en de leidinggevende op de vloer. Vertel wat zij nodig hebben om te helpen.\n\nVertelt iemand over pesten of intimidatie, wijs dan op de vertrouwenspersoon (de les “Wat doe je met wat je hoort?”). Dit is geen juridisch advies.',
           ],
           why: [
-            'Gezondheid is van hemzelf. Ook zijn werkgever mag bij een ziekmelding niet vragen wat hij heeft, en jij staat nog verder van hem af.',
+            'Gezondheid is van hemzelf. In Nederland mag ook zijn werkgever bij een ziekmelding niet vragen wat hij heeft, en jij staat nog verder van hem af.',
             'Wat je doorvertelt, kun je niet terughalen. En wie merkt dat zijn verhaal verder gaat, vertelt de volgende keer niets meer.',
           ],
           simpler: [
@@ -663,7 +663,7 @@ export default {
           id: 'handover',
           title: 'Netjes overdragen',
           teach: [
-            'Wordt het een personeelszaak, draag dan over aan zijn leidinggevende of HR. Zeg wat jouw gegevens laten zien en wat niet: “In deze zes weken haalde de nachtdienst minder stuks. Waarom, zie ik er niet aan.”',
+            'Wordt het een personeelszaak, draag dan over aan zijn leidinggevende of HR. Een tabel die je voor het proces maakte, stuur je niet zomaar mee: vraag HR eerst of dat mag. Zeg wat jouw gegevens laten zien en wat niet: “In deze zes weken haalde de nachtdienst minder stuks. Waarom, zie ik er niet aan.”',
             'Zeg ook dat jij niet verder gaat: “Vanaf hier is het voor jou en HR. Ik werk door aan het proces.” Zodra het om iemands baan kan gaan, gelden er regels. Die kent HR. Dit is geen juridisch advies.',
           ],
           why: [
@@ -694,9 +694,9 @@ export default {
         {
           q: 'Welke zinnen kan Sandra aan Hans vragen zonder het antwoord of een oordeel al in te vullen? Kies alles wat klopt.',
           kind: 'all',
-          options: ['“Je snapt niet hoe je deze stap doet, hè?”', '“Weet je hoe deze stap moet?”', '“Waarom doe je niet gewoon beter je best aan de machine?”', '“Wat heb je nodig om het te halen?”', '“Wat zit er in de weg bij deze order?”'],
+          options: ['“Zal ik je een training aan de machine geven, zodat het sneller gaat?”', '“Weet je hoe deze stap moet?”', '“Komt het door je tempo dat de kleine series blijven liggen?”', '“Wat heb je nodig om het te halen?”', '“Wat zit er in de weg bij deze order?”'],
           answers: ['“Weet je hoe deze stap moet?”', '“Wat heb je nodig om het te halen?”', '“Wat zit er in de weg bij deze order?”'],
-          why: 'De open vragen laten Hans vertellen. Bij “hè” en “je best” hoort hij het oordeel al, dus verdedigt hij zich of zwijgt.',
+          why: 'De open vragen laten Hans vertellen. Met de training is al besloten dat hij het niet kan, en bij “je tempo” hoort hij een oordeel. Dan zegt hij ja om ervan af te zijn, of hij verdedigt zich.',
         },
         {
           q: 'Sandra vraagt: “Houd jij deze maand bij wanneer Hans te laat begint?” Wat is het beste antwoord?',
@@ -707,16 +707,16 @@ export default {
           why: 'Eigen notities zijn ook een dossier. Het hele team meten om Hans te volgen is meten met een verborgen doel: als het uitkomt, vertrouwt niemand je meer. Harde cijfers leveren maakt jou deel van de zaak.',
         },
         {
-          q: 'Hans zegt aan de machine: “Eerlijk gezegd slaap ik slecht, ik heb iets met mijn hart.” Wat zeg je?',
-          options: ['“Wat vervelend voor je. Wat zegt de dokter ervan, en mag je dan eigenlijk wel werken?”', '“Dank dat je het zegt. Ik noteer niets. Moet Sandra het weten, dan vertel jij het.”', '“Dat moet ik aan Sandra doorgeven, dan kan ze er rekening mee houden.”', '“Daar ga ik niet over. Laten we weer naar de machine gaan kijken.”'],
-          answer: '“Dank dat je het zegt. Ik noteer niets. Moet Sandra het weten, dan vertel jij het.”',
-          why: 'Vraag je naar de dokter, dan ga je over zijn gezondheid. Geef je het door, dan vertelt hij je nooit meer iets. Kap je het af, dan voelt hij zich weggezet op een moment dat hij iets deelde.',
+          q: 'Bij de koffie zegt Hans: “Eerlijk gezegd gaat het niet zo goed. Ik loop in het ziekenhuis.” Wat zeg je?',
+          options: ['“Wat vervelend voor je. Wat zeggen de artsen ervan, en mag je dan eigenlijk wel werken?”', '“Dat is niet niks. Ik schrijf het niet op, en of Sandra het hoort, bepaal jij.”', '“Wat naar. Ik zeg het even tegen Sandra, dan kan ze rekening met je houden.”', '“Daar ga ik niet over. Zullen we het weer over de nachtdienst hebben?”'],
+          answer: '“Dat is niet niks. Ik schrijf het niet op, en of Sandra het hoort, bepaal jij.”',
+          why: 'Vraag je naar de artsen, dan moet hij over zijn ziekte praten terwijl hij dat misschien niet wil. Geef je het door, dan vertelt hij je nooit meer iets. Kap je het af, dan voelt hij zich weggezet op een moment dat hij iets deelde.',
         },
         {
-          q: 'Sandra wil jouw tabel over de nachtdienst naar HR sturen. Welke zin zet je erbij?',
-          options: ['“De cijfers laten zien dat Hans duidelijk achterblijft bij zijn collega.”', '“Deze cijfers zijn vertrouwelijk, gebruik ze liever niet voor dit doel.”', '“De nachtdienst haalde minder stuks, maar de tabel zegt niet waardoor dat komt.”', '“Hans doet in de nachtdienst zijn best, dat wil ik er als consultant wel bij zeggen.”'],
+          q: 'HR vindt het goed dat jouw tabel over de nachtdienst wordt meegestuurd. Welke zin zet je erbij?',
+          options: ['“De cijfers laten zien dat Hans duidelijk achterblijft bij zijn collega.”', '“’s Nachts zijn er meer storingen, dus aan Hans kan het niet liggen.”', '“De nachtdienst haalde minder stuks, maar de tabel zegt niet waardoor dat komt.”', '“Hans doet in de nachtdienst zijn best, dat wil ik er als consultant wel bij zeggen.”'],
           answer: '“De nachtdienst haalde minder stuks, maar de tabel zegt niet waardoor dat komt.”',
-          why: 'Schrijf je dat Hans achterblijft, dan leest HR jouw mening als bewijs. “Liever niet gebruiken” zegt niet waarom. Voor hem instaan is ook een oordeel, en dat kun je niet hard maken.',
+          why: 'Schrijf je dat Hans achterblijft, dan leest HR jouw mening als bewijs. “Meer storingen” is een verklaring die niet in de tabel staat, dus HR trekt een conclusie die niemand heeft nagekeken. Voor hem instaan is ook een oordeel, en dat kun je niet hard maken.',
         },
       ],
       practice: [
@@ -724,19 +724,19 @@ export default {
           q: 'Sandra zegt: “Jij hebt hem zien werken. Weet hij eigenlijk wel hoe het moet?” Wat zeg je?',
           options: ['“Vraag het hem zelf. Dan hoor je wat hij nodig heeft en wat in de weg zit.”', '“Volgens mij weet hij nog niet helemaal hoe het moet. Een training zou hem goed doen.”', '“Ik denk dat hij wel weet hoe het moet, maak je er niet druk om.”', '“Dat hangt ervan af. Ik houd het deze week wel even voor je bij.”'],
           answer: '“Vraag het hem zelf. Dan hoor je wat hij nodig heeft en wat in de weg zit.”',
-          why: 'Na “niet helemaal” gaat Sandra een training regelen op jouw gok. Bij “prima vent” voelt ze zich niet serieus genomen. Zeg je dat je het bijhoudt, dan wacht ze op jouw dossier.',
+          why: 'Na “niet helemaal” gaat Sandra een training regelen op jouw gok. Bij “maak je er niet druk om” voelt ze zich niet serieus genomen. Zeg je dat je het bijhoudt, dan wacht ze op jouw dossier.',
         },
         {
           q: 'Sandra dringt aan: “Kom op, jij bent de expert. Ligt het aan hem, ja of nee?” Wat zeg je?',
           options: ['“Nou, als je het zo vraagt: ik heb wel wat twijfels over zijn aanpak.”', '“Dat oordeel geef ik niet. Ik kan wel laten zien wat de cijfers zeggen en wat niet.”', '“Over hoe hij werkt wil ik me liever niet uitlaten, succes ermee.”', '“Laten we het meten: ik volg Hans drie dagen aan de machine en geef je dan mijn antwoord.”'],
           answer: '“Dat oordeel geef ik niet. Ik kan wel laten zien wat de cijfers zeggen en wat niet.”',
-          why: 'Twijfels uitspreken geeft haar een citaat van een expert. “Niet mee bemoeien” laat haar alleen met een gok over. Hem drie dagen volgen maakt van jou de controleur, en Hans merkt dat.',
+          why: 'Twijfels uitspreken geeft haar een citaat van een expert. Met “succes ermee” staat ze er alleen voor en gaat ze gokken. Hem drie dagen volgen maakt van jou de controleur, en Hans merkt dat.',
         },
         {
-          q: 'Hans zegt daarna: “Zeg jij het maar tegen haar, ik durf niet.” Wat zeg je?',
-          options: ['“Goed, ik vertel Sandra je verhaal vanmiddag wel, dan hoef jij het niet te doen.”', '“Dan laten we het zo, je hoeft er met niemand over te praten.”', '“Oké, ik zeg dat je het zwaar hebt, zonder verder de details.”', '“Dat verhaal is van jou. Ik kan haar wel vragen of ze tijd voor je heeft.”'],
-          answer: '“Dat verhaal is van jou. Ik kan haar wel vragen of ze tijd voor je heeft.”',
-          why: 'Vertel jij het, dan raakt hij de regie kwijt over wat ze hoort. Bij “met niemand praten” blijft hij ermee zitten. Ook “hij heeft het zwaar” is doorgeven, en Sandra gaat dan raden.',
+          q: 'Hans zegt daarna over zijn ziekte: “Zeg jij het maar tegen Sandra, ik durf niet.” Wat zeg je?',
+          options: ['“Goed, ik vertel Sandra je verhaal vanmiddag wel, dan hoef jij het niet te doen.”', '“Dan laten we het zo, je hoeft er met niemand over te praten.”', '“Oké, ik zeg dat je het zwaar hebt, zonder verder de details.”', '“Dat vertel je beter zelf. Zal ik vragen of ze vandaag tijd voor je heeft?”'],
+          answer: '“Dat vertel je beter zelf. Zal ik vragen of ze vandaag tijd voor je heeft?”',
+          why: 'Vertel jij het, dan raakt hij de regie kwijt over wat ze hoort. Zeg je dat hij met niemand hoeft te praten, dan blijft hij ermee zitten. Ook zeggen dat hij het zwaar heeft, is doorgeven, en Sandra gaat dan raden.',
         },
         {
           q: 'Zet de stappen in de juiste volgorde als een manager zegt dat iemand het probleem is.',
@@ -759,11 +759,11 @@ export default {
             'Ik betaal je om problemen te benoemen, niet om eromheen te draaien.',
             'Volgens mij is hij niet gezond. Kun jij dat niet eens voorzichtig uitvragen?',
           ],
-          model: 'Ik benoem wat het werk laat zien en wat niet. Over zijn gezondheid vraag ik niets, ook niet voorzichtig. Maak je je zorgen, praat dan zelf met hem en haal HR erbij. Donderdag kan ik het werk van dag en nacht eerlijk naast elkaar leggen.',
+          model: 'Ik benoem wat het werk laat zien en wat niet. Over zijn gezondheid vraag ik niets, ook niet voorzichtig. Maak je je zorgen, vraag dan HR hoe je dat goed aanpakt, eventueel met de bedrijfsarts. Donderdag kan ik het werk van dag en nacht eerlijk naast elkaar leggen.',
           rubric: [
             'Blijft bij wat het werk laat zien zonder boos te worden',
             'Vraagt niets over zijn gezondheid',
-            'Verwijst naar haar eigen gesprek en HR en biedt wel iets concreets',
+            'Verwijst voor de zorgen naar HR en biedt wel iets concreets',
           ],
         },
       },

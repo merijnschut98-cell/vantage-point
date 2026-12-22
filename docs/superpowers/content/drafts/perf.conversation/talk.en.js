@@ -22,7 +22,7 @@ export default {
           title: 'Four kinds of talk',
           teach: [
             'In this lesson you are a junior Lean consultant at a client. The people you talk to do not work for you.\n\nA conversation about a number can be four things: hearing how it stands, improving a result, judging a person, or helping someone learn.',
-            'Hearing how it stands: “How far are you?” Improving a result: “What held the orders up?” Judging is a verdict on the person himself, often with consequences for his job or pay. Helping someone learn: “What would you do differently next time?”\n\nJudging is his manager’s task, not yours.',
+            'Hearing how it stands: “How far along are you?” Improving a result: “What held the orders up?” Judging is a verdict on the person himself, often with consequences for his job or pay. Helping someone learn: “What would you do differently next time?”\n\nJudging is his manager’s task, not yours.',
           ],
           why: [
             'Someone who does not know what kind of talk this is assumes the worst. Then he chooses his words carefully and you hear less.',
@@ -73,12 +73,12 @@ export default {
           title: 'Example: “You’re behind again”',
           example: {
             kind: 'worked',
-            text: 'This example is made up. You help a factory that makes kitchen cabinets. At the daily board you catch yourself about to tell crew lead Ron: “You’re behind again.” Take that sentence apart. The table shows per kind what can be said about Ron.\n\nFact: last week 7 of the 10 orders left on the planned day.\nExplanation: the sheet material arrives too late.\nJudgement: Ron plans badly.\n\nThe word “again” sounds like a verdict on Ron, and “behind” does not say by how much.\n\nWhich kind of talk is this? You want to improve the result, not judge Ron. Then it sounds like this: “Ron, last week 7 of the 10 orders left on the planned day. I want to look with you at what held up the other 3. Do you have ten minutes now?”',
+            text: 'This example is made up. You help a factory that makes kitchen cabinets. At the daily board you catch yourself about to tell crew lead Ron: “You’re behind again.” Take that sentence apart. The table shows what you can say for each kind.\n\nFact: last week 7 of the 10 orders left on the planned day.\nExplanation: the sheet material arrives too late.\nJudgement: Ron plans badly.\n\nThe word “again” sounds like a verdict on Ron, and “behind” does not say by how much.\n\nYou checked beforehand that this is not a normal week. How you do that comes in the next lesson.\n\nWhich kind of talk is this? You want to improve the result, not judge Ron. Then it sounds like this: “Ron, last week 7 of the 10 orders left on the planned day. I want to look with you at what held up the other 3. Do you have ten minutes now?”',
           },
           pictures: [
             {
               id: 'perf.conversation.purpose.split',
-              alt: 'Table with three rows: fact, explanation and judgement, each with the matching sentence about Ron.',
+              alt: 'Table with three rows: fact, explanation and judgement, each with a matching sentence.',
             },
           ],
           ask: ['r3', 'c1'],
@@ -90,14 +90,14 @@ export default {
           q: 'You only want to know from a work planner how things stand with his files. Which sentence fits that talk?',
           options: ['“Quick one: why are you still so far behind with those files?”', '“Quick one: how many of your files are already finished today?”', '“Quick one: what would you still like to learn with these files?”', '“Quick one: do you think yourself that you finish enough files?”'],
           answer: '“Quick one: how many of your files are already finished today?”',
-          why: 'With “why are you behind” he starts defending himself, with “what would you like to learn” he thinks something is wrong with his work, and with “do you think yourself” he feels judged. Only the question about the count asks for a status.',
+          why: 'With “why are you still so far behind” he starts defending himself, with “what would you still like to learn” he thinks something is wrong with his work, and with “do you think yourself” he feels judged. Only the question about the count asks for a status.',
         },
         {
           q: 'You are preparing a talk. Which of these sentences are facts you can check together? Choose all that apply.',
           kind: 'all',
-          options: ['The orders are late because of the sheet material', 'On Tuesday line 3 stood still for four hours', 'Of the 20 pallets, 16 left on time', 'That crew does not take it seriously enough', 'On Thursday the changeover took 50 minutes'],
+          options: ['The orders are late because of the sheet material', 'On Tuesday line 3 stood still for four hours', 'Of the 20 pallets, 16 left on time', 'That crew does not take the orders seriously enough', 'On Thursday the changeover took 50 minutes'],
           answers: ['On Tuesday line 3 stood still for four hours', 'Of the 20 pallets, 16 left on time', 'On Thursday the changeover took 50 minutes'],
-          why: 'A fact can be looked up. “Because of the sheet material” is an explanation nobody has checked yet, and “not seriously enough” is a judgement. State those as facts and the other person will fight them.',
+          why: 'A fact can be looked up. “Because of the sheet material” is an explanation nobody has checked yet, and “does not take the orders seriously enough” is a judgement. State those as facts and the other person will fight them.',
         },
         {
           q: 'Every morning you ask how it stands and give a verdict after each answer. What will probably happen to the answers?',
@@ -119,7 +119,7 @@ export default {
           pairs: [
             ['Hearing how it stands', '“Is the new crane up yet?”'],
             ['Improving a result', '“What did the delivery get stuck on?”'],
-            ['Judging a person', '“I find you not good enough this quarter.”'],
+            ['Judging a person', '“You haven’t been good enough this quarter.”'],
             ['Helping someone learn', '“How would you tackle that measurement now?”'],
           ],
           why: 'A status is a short question, improving looks for what held it up, judging is a verdict on the person, and learning starts from his own approach.',
@@ -128,13 +128,13 @@ export default {
           q: 'Ron says: “Just say it: do you think I plan badly?” What do you say?',
           options: ['“I don’t know. I saw 7 of 10 on time and want to understand the rest.”', '“No no, you are doing fine, it was simply a tricky week for everyone.”', '“A bit, yes, but with a better schedule we can solve that.”', '“I don’t want to discuss your planning now, let us move on.”'],
           answer: '“I don’t know. I saw 7 of 10 on time and want to understand the rest.”',
-          why: 'With “you are doing fine” Ron thinks there is nothing to discuss. With “a bit, yes” he starts defending his planning. With “not now” he suspects you do have a verdict and are holding it back. The honest answer brings him back to the work.',
+          why: 'With “you are doing fine” Ron thinks there is nothing to discuss. With “a bit, yes” he starts defending his planning. Say you don’t want to discuss it now and he suspects you do have a verdict and are holding it back. The honest answer brings him back to the work.',
         },
       ],
       situation: {
         scene: 'Now you are not the consultant: you are captain of your own hockey team. Bram has missed three of the last six training sessions. The coach tells you: “Tell him he just can’t be bothered.” After the match you are standing next to Bram.',
         ask: 'What do you say to Bram?',
-        model: '“Bram, have you got a moment? You missed three of the last six training sessions. I want to understand what is going on and see what does work. What is in the way?” Then I keep quiet and let him talk. I do not use the coach’s words: that is a judgement, and I do not know the reason yet.',
+        model: '“Bram, have you got a moment? You missed three of the last six training sessions. I’d like to know what’s going on, and which sessions you can make. What’s getting in the way?” Then I keep quiet and let him talk. I do not use the coach’s words: that is a judgement, and I do not know the reason yet.',
         rubric: [
           'Names the fact: three of the last six sessions missed',
           'Leaves the coach’s judgement out',
@@ -142,12 +142,12 @@ export default {
         ],
         pushback: {
           lines: [
-            'Who says I can’t be bothered? The coach, I suppose.',
+            'Did the coach send you?',
             'Others miss training too. Why do I get this talk?',
           ],
-          model: 'I am not after a label. I count three out of six. That others sometimes do not come either may well be true, and I will look at that too. Right now I want to know how it is with you and which sessions you can make.',
+          model: 'He brought it up, that’s true. But I’m asking for myself too: you missed three out of six and we miss you out there. I talk to the others as well when they’re away a lot. What’s going on with you, and which sessions can you make?',
           rubric: [
-            'Does not take over the label and does not argue about the coach',
+            'Is honest about the coach, but does not repeat his judgement',
             'Stays with the number of missed sessions',
             'Asks what does work',
           ],
@@ -178,7 +178,7 @@ export default {
           title: 'Facts first',
           teach: [
             'In this lesson you are a junior Lean consultant at a client. You help with the weekly talk; nobody there works for you.\n\nA performance conversation is a short, regular talk about the numbers with whoever owns them. It has three steps: facts, cause, commitment.',
-            'Facts first. What does the number show? Over which period, against which target? Is it a real change or a normal week? A chart with limits shows you (the lesson “Signals and noise in the review”).\n\nIf the data is disputed, fix the data first, or the meeting turns into an argument about the data.',
+            'Facts first. What does the number show? Over which period, against which target? Is it a real change or a normal week? A chart with limits shows you (the lesson “Signals and noise in the review”). If there is a signal, first check that the count is right.\n\nIf the data is disputed, fix the data first, or the meeting turns into an argument about the data.',
           ],
           why: [
             'Without a fixed order a meeting jumps from a red number to “try harder”. Then nothing changes in the work.',
@@ -215,10 +215,10 @@ export default {
         },
         {
           id: 'nosignal',
-          title: 'No signal: what then?',
+          title: 'No signal: what do you say?',
           teach: [
-            'If there is no signal, say so: “Within normal variation, no action this week.” Do not ask for a cause. Stop there, or move on to the level.\n\nIf the level is not good enough, agree who takes it to an improvement project. If an agreed action line was crossed, start from what was agreed.',
-            'With too few weeks for a chart with limits, fewer than about ten, agree who arranges the chart and when you look again.\n\nOne serious case, such as a safety incident, is always discussed, also without a signal. For the note next to a red number, see the lesson “A performance board that steers”.',
+            'If there is no signal, say so: “Within normal variation, no action this week.” Do not ask for a cause. Stop there, or move on to the level.\n\nIf the level is not good enough, agree who takes it to an improvement project. If you agreed beforehand on a line where you act, and it was crossed, start from that agreement.',
+            'With too few weeks for a chart with limits, fewer than about ten, agree who arranges the chart and when you look again: “It’s too early to tell. Sara will make the chart, and we’ll look again in early March.”\n\nOne serious case, such as a safety incident, is always discussed, also without a signal. For the note next to a red number, see the lesson “A performance board that steers”.',
           ],
           why: [
             'A stable process has no separate cause for a weaker week. Ask for one anyway and someone makes one up or feels suspected.',
@@ -247,7 +247,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'This example is made up. A grid operator, weekly talk with crew lead Mark. You have 24 weeks of “jobs started on the planned day” in a chart with limits: average 84%, limits about 76 and 92%. Last week: 70%, 28 of the 40 jobs. That is below the lower limit, so there is a signal.\n\nMark opens: “It was the weather. Nothing we could do.”\n\nYou: “Could be. How do the 12 missed jobs split?” Mark checks: 5 due to the storm, 7 because the materials were not ready.\n\nYou accept the storm as a one-off. The materials are within his reach. That goes into the commitment.',
+            text: 'This example is made up. A grid operator, weekly talk with crew lead Mark. You have 24 weeks of “jobs started on the planned day” in a chart with limits: average 84%, limits about 76 and 92%. Last week: 70%, 28 of the 40 jobs. That is below the lower limit, so there is a signal. You checked the count, and it is right.\n\nMark opens: “It was the weather. Nothing we could do.”\n\nYou: “Could be. How do the 12 missed jobs split?” Mark checks: 5 due to the storm, 7 because the materials were not ready.\n\nYou accept the storm as a one-off. The materials are within his reach. That goes into the commitment.',
           },
           ask: ['r2', 'r3'],
         },
@@ -255,7 +255,7 @@ export default {
           id: 'agreement',
           title: 'The commitment',
           teach: [
-            'Close with one or two actions. Each action has a name, a day and a way to see whether it works. Ask: “Who does what, on which day?” Start the next talk with those actions.',
+            'Close with one or two actions. Each action has a name, a day and a way to see whether it works. Ask: “Who does what, on which day?” The answer sounds like this, for example: “Ahmed puts out two spare pumps on Monday. Next week we’ll see whether any jobs still stopped for lack of one.” Start the next talk with those actions.',
             'The tone: hard on the numbers, soft on the people. The goal is to learn what to do, not to find who to blame.\n\nIf someone does not keep his commitment, that is a different talk (the lesson “When an agreement was not kept”).',
           ],
           why: [
@@ -281,7 +281,7 @@ export default {
           q: 'Which of these is a good commitment at the end of a performance conversation?',
           options: ['“We’ll try much harder next week and keep a close eye on the planning”', '“Mark checks materials with the warehouse on Thursdays; we review next week”', '“People pay more attention to the planning, starting with tomorrow’s shift”', '“We’ll discuss it once more at next month’s review, with the whole team there”'],
           answer: '“Mark checks materials with the warehouse on Thursdays; we review next week”',
-          why: 'It has an owner, a date and a way to check whether it worked. The others have none of these.',
+          why: 'It has an owner, a date and a way to check whether it worked. The others name no owner and nothing you can check.',
         },
         {
           q: 'A team lead blames a missed target entirely on something outside the team’s control. What is the best response?',
@@ -304,9 +304,9 @@ export default {
           why: 'Name the planning and he reacts to your idea. Check it yourself and it becomes your problem, and he thinks he is done. Comfort him and he assumes nothing needs to happen.',
         },
         {
-          q: 'The weekly number is red: 81%, target 85%. The limits are about 76 and 92% and there is no long run. The plant manager wants an explanation. What do you say?',
-          options: ['“The team lead will find out what went differently this week than in other weeks.”', '“Let’s simply wait until next week, the number will surely be green again by then.”', '“This is a normal week. If 85% stays too little, who takes it up as an improvement?”', '“We’ll put an extra check on the orders, then it will surely sort itself out again.”'],
-          answer: '“This is a normal week. If 85% stays too little, who takes it up as an improvement?”',
+          q: 'The weekly number is red: 81%, target 85%. The average is 84%, the limits are about 76 and 92% and there is no long run. The plant manager wants an explanation. What do you say?',
+          options: ['“The team lead will find out what went differently this week than in other weeks.”', '“Let’s simply wait until next week, the number will surely be green again by then.”', '“This is a normal week. On average we’re just under the 85%: who’ll take that on?”', '“We’ll put an extra check on the jobs, then it will surely sort itself out again.”'],
+          answer: '“This is a normal week. On average we’re just under the 85%: who’ll take that on?”',
           why: 'Ask him to find what was different and the team lead will make something up. Wait for green and the manager thinks you are waving it away. An extra check costs the team work for something that is chance.',
         },
       ],
@@ -315,7 +315,7 @@ export default {
           q: 'You ask Mark about the cause. He says: “No idea, it just didn’t work out.” What do you say?',
           options: ['“Then I suggest we check the planning together in the mornings from now on.”', '“No worries, we’ll see how it goes next week.”', '“As the owner of this number you really ought to know that, surely.”', '“I get that. Take the job that was stuck longest: what happened there?”'],
           answer: '“I get that. Take the job that was stuck longest: what happened there?”',
-          why: 'With a morning round you take over and he waits for you. With “never mind” he thinks it is finished. With “you ought to know” he starts defending himself. One job is small enough to talk about.',
+          why: 'With a morning round you take over and he waits for you. With “no worries” he thinks it is finished. Tell him he ought to know and he starts defending himself. One job is small enough to talk about.',
         },
         {
           q: 'Mark answers: “The one on Dorpsstraat? We were there without a cable.” What do you say now?',
@@ -324,7 +324,7 @@ export default {
           why: 'Blame the warehouse and call them yourself, and Mark does nothing more. Stop now, and the cable fails to arrive again next week. With “couldn’t you have checked” he starts to defend himself instead of telling.',
         },
         {
-          q: 'A team lead says: “I’m red again. Do I have to explain now what went wrong?” The number is inside the limits. What do you say?',
+          q: 'A team lead says: “I’m red this week. Do I have to explain now what went wrong?” The number is inside the limits. What do you say?',
           options: ['“No, this fits what you normally do. We are not looking for a cause this week.”', '“Yes, briefly name what was going on this week, then at least it is written down by the number.”', '“No, a red box says nothing, so we can just as well take that colour off the board.”', '“Just make it an action, so they see you are working on it.”'],
           answer: '“No, this fits what you normally do. We are not looking for a cause this week.”',
           why: 'Ask for a cause anyway and he learns to make one up. Take red off the board and he thinks the target no longer matters. An action for show costs time and teaches him that acting pays.',
@@ -345,13 +345,13 @@ export default {
           kind: 'all',
           options: ['“We will guard our commitments better”', '“Mark calls the warehouse on Tuesday about the cables”', '“Mark will chase it up soon”', '“Sara puts the missing parts on the board on Friday”', '“The materials will get some more attention”'],
           answers: ['“Mark calls the warehouse on Tuesday about the cables”', '“Sara puts the missing parts on the board on Friday”'],
-          why: 'A commitment you can check has a name, a day and something you can see. “Soon” and “pay attention” cannot be checked, so nobody comes back to them.',
+          why: 'A commitment you can check has a name, a day and something you can see. “Soon” and “some more attention” cannot be checked, so nobody comes back to them.',
         },
       ],
       situation: {
         scene: 'You are a junior Lean consultant and facilitate the monthly review at a parts manufacturer. On-time delivery for one value stream (all the steps one product family goes through, from order to shipping) dropped from 92% to 81%. The plant manager turns to the team leader in front of everyone: “This is unacceptable. What are you going to do about it?” The team leader goes quiet.',
         ask: 'What do you say, as the facilitator?',
-        model: 'I’d step in calmly: “Can we first look at what the data shows? Then we’ll get to actions.” I bring out the chart with limits to see whether this is a real change. If it is a signal, I ask the team leader open questions about where orders got stuck. And I close with one or two actions, each with a name and a day, which we check first next month.',
+        model: 'I’d step in calmly: “Can we first look at what the data shows? Then we’ll get to actions.” I bring out the chart with limits to see whether this is a real change. If it is a signal, I ask the team leader open questions about where orders got stuck. If not, I ask who takes on the level as an improvement. And I close with one or two actions, each with a name and a day, which we check first next month.',
         rubric: [
           'Brings the meeting back to the facts without attacking the plant manager',
           'Asks open questions about the cause before actions',
@@ -382,12 +382,12 @@ export default {
     },
     {
       id: 'perf.conversation.stuck',
-      gist: 'When the talk gets stuck, choose out loud: go on, go and look together, stop and set a time, or continue with two.',
+      gist: 'If stuck, choose out loud: go on, go and look together, stop and set a time, or carry on with just the two of you.',
       title: 'When the conversation gets stuck',
       pre: [
         {
           q: 'Halfway through a talk about a number, the team lead says for the third time: “I really don’t know.” What is sensible now?',
-          options: ['Keep asking until he names a cause, or the talk has brought nothing', 'Name the likeliest cause yourself and ask him to put an action on it', 'Suggest going to the workplace together to see where the work gets stuck', 'Close the talk and simply put the number on the agenda of the meeting again next week'],
+          options: ['Keep asking until he names a cause, or the talk was a waste of time', 'Name the likeliest cause yourself and ask him to put an action on it', 'Suggest going to the workplace together to see where the work gets stuck', 'Close the talk and simply put the number on the agenda of the meeting again next week'],
           answer: 'Suggest going to the workplace together to see where the work gets stuck',
           why: 'Someone who does not know can only guess at the table. Pushing or filling it in yourself gives a guess, and closing without an agreement changes nothing.',
         },
@@ -398,7 +398,7 @@ export default {
           title: 'Four ways to get stuck',
           teach: [
             'In this lesson you are a junior Lean consultant at a client. The talk belongs to a team lead; you help him through it.\n\nFour things often stop such a talk: nobody knows the cause, it is another department’s fault, he defends every point, or his boss attacks.',
-            'You then have four choices: go on, go and look together, stop and set a time, or continue with two people. Say out loud what you choose and why: “We won’t get there like this. I suggest we go and look together.”\n\nThis is craft, not a proven method.',
+            'You then have four choices: go on, go and look together, stop and set a time, or carry on with just the two of you. Say out loud what you choose and why: “We won’t get there like this. I suggest we go and look together.”\n\nThis is craft, not a proven method.',
           ],
           why: [
             'Someone who does not notice that it is stuck keeps asking the same question. The other person gets tired or angry and gives less and less.',
@@ -414,7 +414,7 @@ export default {
           id: 'unknown',
           title: 'Nobody knows: go and look',
           teach: [
-            '“I don’t know” is often simply true. Then stop asking at the table and go and look together, where the work happens. Agree what you want to see: “Let’s follow one order from request to shipping.”',
+            '“I don’t know” is often simply true. First check that there was a signal: if not, there may be no separate cause. If there was, stop asking at the table and go and look together, where the work happens. Agree what you want to see: “Let’s follow one order from request to shipping.”',
             'If that is not possible now, stop and set a moment: “Wednesday at nine at the packing table.” That keeps the subject open without anyone making up a cause.',
           ],
           why: [
@@ -448,7 +448,7 @@ export default {
           id: 'defend',
           title: 'He defends everything',
           teach: [
-            'If he defends every point, the talk has become about being right. Stop arguing and say what you see happening: “We are now explaining why it is not your fault. That was not my intention.”',
+            'If he defends every point, the talk has become about being right. Stop arguing and take the blame off the table: “I think it sounds as if I’m blaming you. That’s not what I mean.”',
             'Say what you do want: “I want to know how we miss fewer orders next week.” If that does not help, stop and set a time.\n\nWhat goes on underneath such a talk is in the lesson “Difficult conversations” in Leading people.',
           ],
           why: [
@@ -465,7 +465,7 @@ export default {
           id: 'boss',
           title: 'When the boss attacks',
           teach: [
-            'If his boss attacks, for instance with “This really won’t do, what are you going to do?”, the team lead clams up. Protect the talk: “Can we first look at what happened?” If the boss keeps attacking, suggest stopping and setting a time, or continuing later with two people.',
+            'If his boss attacks, for instance with “This really won’t do, what are you going to do?”, the team lead clams up. Protect the talk: “Can we first look at what happened?” If the boss keeps attacking, suggest stopping and setting a time, or carrying on later with just the two of you.',
             'You are not there to correct the boss in front of the team. If you want to say something about his reaction, do it later in private. How, you learn in the lesson “Coaching the leader in the review”.',
           ],
           why: [
@@ -479,7 +479,7 @@ export default {
           example: {
             kind: 'faded',
             text: 'This example is made up. A pump factory. Team lead Kees and you talk about delivery time. First Kees says “That’s down to purchasing”, and you ask for an example. Then plant manager Ingrid walks in: “Late again? Kees, this is the umpteenth time.” Kees says nothing more.',
-            ask: 'What do you choose: go on, go and look together, stop with a time, or continue with two people? And what do you say to Ingrid and Kees?',
+            ask: 'What do you choose: go on, go and look together, stop and set a time, or carry on with just the two of you? And what do you say to Ingrid and Kees?',
             reveal: 'First one short attempt: “Ingrid, we were just at an example. Give us ten minutes and we will know more.” If she does not allow that, you stop: “Then we stop here. Kees, tomorrow at half past eight, just the two of us?” You say why: that way we get back to the work. About Ingrid’s reaction you talk with her later, not now.',
           },
           ask: ['r4', 'c3'],
@@ -497,7 +497,7 @@ export default {
           q: 'Team lead Kees says: “Honestly, I wouldn’t know. It has just been a rotten month.” What do you say?',
           options: ['“Think again carefully, something else must have gone differently than usual.”', '“I get that. Shall we let it rest for now and look again next month?”', '“I think it is the rush orders. Shall we put an action on those?”', '“Then we won’t guess. Walk through a late order with me tomorrow at ten?”'],
           answer: '“Then we won’t guess. Walk through a late order with me tomorrow at ten?”',
-          why: 'With “think again” he makes something up to be rid of it. With “leave it” he learns that nothing is needed. Name the rush orders and he nods, and it is your cause, not his.',
+          why: 'With “think again” he makes something up to be rid of it. With “let it rest” he learns that nothing is needed. Name the rush orders and he nods, and it is your cause, not his.',
         },
         {
           q: 'Kees says: “Purchasing simply orders too late, time and again.” What do you say?',
@@ -507,9 +507,9 @@ export default {
         },
         {
           q: 'You name three late orders. For each one Kees has a reason why it was not down to him. What do you say?',
-          options: ['“I have looked into the orders myself. I don’t think those reasons hold up.”', '“Okay, then we’ll leave those orders and look again next month to see if it goes better.”', '“We are now defending. I want us to make sure less gets stuck.”', '“Shall I chase the orders myself from now on?”'],
-          answer: '“We are now defending. I want us to make sure less gets stuck.”',
-          why: 'With counter-evidence he defends harder. Leave it and he knows that holding out long enough works. Take over the planning and he hears that you do not trust him.',
+          options: ['“I have looked into the orders myself. I don’t think those reasons hold up.”', '“Okay, then we’ll leave those orders and look again next month to see if it goes better.”', '“I’m not after blame. What would help us to get fewer of them stuck next week?”', '“Shall I chase the orders myself from now on, so you’re rid of this hassle?”'],
+          answer: '“I’m not after blame. What would help us to get fewer of them stuck next week?”',
+          why: 'With counter-evidence he defends harder. Leave it and he knows that holding out long enough works. Chase the orders yourself and he hears that you do not trust him.',
         },
         {
           q: 'Ingrid shouts in the meeting: “Kees, this is unacceptable!” Kees is silent. What do you say first?',
@@ -536,7 +536,7 @@ export default {
           q: 'Kees says: “I defend myself because I keep getting the blame here.” What do you say?',
           options: ['“Nobody is blaming you here, I really think you are imagining that a little bit.”', '“I don’t want that. I’m looking for where orders stick, not who. Which one first?”', '“I know that feeling well. Let’s talk about something else then.”', '“If you just look at the numbers of the orders with me, it will surely sort itself out.”'],
           answer: '“I don’t want that. I’m looking for where orders stick, not who. Which one first?”',
-          why: 'Say he is imagining it and you confirm that you are against him. Changing the subject shows that it was too dangerous. With “it will sort itself out” his worry does not go away.',
+          why: 'Say he is imagining it and you confirm that you are against him. Changing the subject shows that it was too dangerous. Tell him it will sort itself out and his worry does not go away.',
         },
         {
           q: 'Match each situation to what you then do.',
@@ -564,7 +564,7 @@ export default {
             'I have talked about this three times already. Nothing changes anyway.',
             'You go and talk to purchasing, you’re the consultant.',
           ],
-          model: 'Three talks and no change, I can see why you are done with it. I will not talk about purchasing without you. I will set up half an hour with them, with you there. Bring one late order as an example. Does Thursday at ten suit you?',
+          model: 'Three talks and no change, I can see why you are done with it. I will not talk about purchasing without you. You ask them for half an hour, and I’ll be there too. Bring one late order as an example. Would Thursday at ten work?',
           rubric: [
             'Acknowledges that he is tired of it without joining the complaint',
             'Does not take the problem off him',
@@ -587,7 +587,7 @@ export default {
           q: 'A manager tells you: “The problem is Hans.” What do you do first?',
           options: ['Check whether someone else doing the same work would get the same result', 'Go and talk to Hans to hear whether things are going well at home', 'Keep track of Hans’s numbers for a month, so the manager has something to hold', 'Advise the manager to give Hans another task and then look at it again'],
           answer: 'Check whether someone else doing the same work would get the same result',
-          why: 'As long as you do not know whether it lies in the work, “it is Hans” is a guess. Asking about his private life or building a file is not your role.',
+          why: 'As long as you do not know whether it lies in the work, “the problem is Hans” is a guess. Asking about his private life or building a file is not your role.',
         },
       ],
       parts: [
@@ -596,7 +596,7 @@ export default {
           title: 'Would someone else manage it?',
           teach: [
             'In this lesson you are a junior Lean consultant at a client. Plant manager Sandra says: “The problem is Hans.” Hans does not work for you.\n\nFirst look at the work: would someone else in that spot, at that time, have got the same result?',
-            'Compare the circumstances: the same machine, the same orders, the same help and the same material? If others do not manage it either under those circumstances, it probably lies in the work. Tell Sandra that, with what you have seen.',
+            'Compare the circumstances: the same machine, the same orders, the same help and the same material? Look per shift or per kind of order, not per name. If it goes wrong for others too under those circumstances, it probably lies in the work. Tell Sandra that, with what you have seen.',
           ],
           why: [
             'A name is found faster than a cause in the work. If it lies in the work, nothing changes when you replace Hans.',
@@ -629,12 +629,12 @@ export default {
           id: 'role',
           title: 'Where your role ends',
           teach: [
-            'Your role is the work and the numbers. You keep no file on Hans and you do not say who should go. If a client asks which of his people can go, that is a separate dilemma (the lesson “Ethical dilemmas mid-assignment”).',
+            'Your role is the work and the numbers. You keep no file on Hans and you do not say who should go. If Sandra keeps pressing, call your own project lead before you write anything down. If a client asks which of his people can go, that is a separate dilemma (the lesson “Ethical dilemmas mid-assignment”).',
             'Numbers per person touch on privacy and sometimes on the works council. Ask the client beforehand who arranges that, usually HR. More is in the lesson “Measuring people’s work”.',
           ],
           why: [
             'A consultant who keeps notes on an employee becomes part of a personnel matter. Then people no longer talk freely to you about the work.',
-            'Data about people come with rules that each organisation fills in itself. You do not need to know them, but you do need to know who to go to.',
+            'The law sets rules for data about people, and they apply to you too. You need not know them by heart, but you do need to know who to ask before you start.',
           ],
           simpler: [
             'Think of a plumber looking for a leak in your house. He does not note which family member showers too long. If he did, you would not let him in next time.',
@@ -646,11 +646,11 @@ export default {
           id: 'health',
           title: 'Illness: never ask, do not record',
           teach: [
-            'Never ask about someone’s health. Not kindly either, and not if you think it helps. If Hans talks about it himself, listen. Do not write it down and do not pass it on.',
-            'If he wants his manager to know, he tells her himself. If there is immediate danger, report that at once. What to do with something told in confidence is in the lesson “What do you do with what you hear?”. This is not legal advice.',
+            'Never ask about someone’s health. “How are you?” is fine, of course. You do not ask what someone has, not even if you think it helps. If Hans talks about it himself, listen. Do not write it down and do not pass it on.',
+            'If he wants his manager to know, he tells her himself. If he wants help, he can also go to the company doctor.\n\nIf there is danger now, for example because someone becomes unwell at a machine, call the first-aider and the supervisor on the floor at once. Tell them what they need to know to help.\n\nIf someone tells you about bullying or harassment, point to the confidential adviser (the lesson “What do you do with what you hear?”). This is not legal advice.',
           ],
           why: [
-            'His health is his own. Even his employer may not ask what is wrong when he calls in sick, and you stand further from him still.',
+            'His health is his own. In the Netherlands even his employer may not ask what is wrong when he calls in sick, and you stand further from him still.',
             'What you pass on you cannot take back. And someone who notices that his story travels tells you nothing next time.',
           ],
           simpler: [
@@ -663,7 +663,7 @@ export default {
           id: 'handover',
           title: 'Handing over properly',
           teach: [
-            'If it becomes a personnel matter, hand it over to his manager or HR. Say what your data show and what they do not: “In these six weeks the night shift made fewer pieces. Why, I cannot see from this.”',
+            'If it becomes a personnel matter, hand it over to his manager or HR. Do not just send along a table you made for the process: ask HR first whether that is allowed. Say what your data show and what they do not: “In these six weeks the night shift made fewer pieces. Why, I cannot see from this.”',
             'Also say that you go no further: “From here it is for you and HR. I will keep working on the process.” As soon as someone’s job may be at stake, rules apply. HR knows them. This is not legal advice.',
           ],
           why: [
@@ -694,29 +694,29 @@ export default {
         {
           q: 'Which sentences can Sandra ask Hans without filling in the answer or a verdict? Choose all that apply.',
           kind: 'all',
-          options: ['“You don’t get how that step should go, do you?”', '“Do you know how this step should go?”', '“Why don’t you just do your best?”', '“What do you need to manage it?”', '“What is in the way with this order?”'],
+          options: ['“Shall I give you some training at the machine, so it goes faster?”', '“Do you know how this step should go?”', '“Is it your pace that leaves the small batches waiting?”', '“What do you need to manage it?”', '“What is in the way with this order?”'],
           answers: ['“Do you know how this step should go?”', '“What do you need to manage it?”', '“What is in the way with this order?”'],
-          why: 'The open questions let Hans tell. In “do you?” and “your best” he already hears the verdict, so he defends himself or goes quiet.',
+          why: 'The open questions let Hans tell. The training already decides that he cannot do it, and in “your pace” he hears a verdict. Then he says yes to be rid of it, or he defends himself.',
         },
         {
           q: 'Sandra asks: “Will you keep track this month of when Hans starts late?” What is the best answer?',
           kind: 'best',
-          options: ['“Fine, but I will keep his numbers in my own notes and not share them.”', '“I can measure the whole team, so that Hans stands out less.”', '“I won’t keep that. If it worries you, it belongs with you and HR.”', '“Good, then you will soon have hard numbers on Hans for your talk.”'],
-          answer: '“I won’t keep that. If it worries you, it belongs with you and HR.”',
+          options: ['“Fine, but I will keep his numbers in my own notes and not share them.”', '“I can measure the whole team, so that Hans stands out less.”', '“I won’t keep track of that. If it worries you, take it up with HR.”', '“Good, then you will soon have hard numbers on Hans for your talk.”'],
+          answer: '“I won’t keep track of that. If it worries you, take it up with HR.”',
           close: '“I can measure the whole team, so that Hans stands out less.”',
           why: 'Your own notes are a file too. Measuring the whole team to follow Hans is measuring with a hidden purpose: if it comes out, nobody trusts you any more. Delivering hard numbers makes you part of the case.',
         },
         {
-          q: 'Hans says at the machine: “To be honest I sleep badly, I have a problem with my heart.” What do you say?',
-          options: ['“I’m sorry to hear that. What does the doctor say, and are you actually allowed to work?”', '“Thank you for telling me. I note nothing. If Sandra needs to know, you tell her.”', '“I will have to pass that on to Sandra, so that she can take account of it at work.”', '“That’s not for me. Let’s go and look at the machine again.”'],
-          answer: '“Thank you for telling me. I note nothing. If Sandra needs to know, you tell her.”',
-          why: 'Ask about the doctor and you go into his health. Pass it on and he will never tell you anything again. Cut it off and he feels brushed aside just when he shared something.',
+          q: 'Over coffee Hans says: “To be honest, I’m not doing so well. I’m being treated in hospital.” What do you say?',
+          options: ['“I’m sorry to hear that. What do the doctors say, and are you actually allowed to be at work?”', '“That’s a lot to deal with. I won’t write it down, and whether Sandra hears is up to you.”', '“That’s rough. I’ll have a quick word with Sandra, so she can take it into account.”', '“That’s not for me. Shall we get back to talking about the night shift?”'],
+          answer: '“That’s a lot to deal with. I won’t write it down, and whether Sandra hears is up to you.”',
+          why: 'Ask about the doctors and he has to talk about his illness when he may not want to. Pass it on and he will never tell you anything again. Cut it off and he feels brushed aside just when he shared something.',
         },
         {
-          q: 'Sandra wants to send your table about the night shift to HR. Which sentence do you add?',
-          options: ['“The numbers show that Hans is clearly lagging behind his colleague.”', '“These numbers are confidential, please rather not use them for this.”', '“The night shift made fewer pieces, but the table does not say why that is.”', '“Hans does his best on the night shift, I do want to add that as the consultant.”'],
+          q: 'HR agrees that your table about the night shift can be sent along. Which sentence do you add?',
+          options: ['“The numbers show that Hans is clearly lagging behind his colleague.”', '“There are more breakdowns at night, so it cannot be down to Hans.”', '“The night shift made fewer pieces, but the table does not say why that is.”', '“Hans does his best on the night shift, I do want to add that as the consultant.”'],
           answer: '“The night shift made fewer pieces, but the table does not say why that is.”',
-          why: 'Write that Hans lags behind and HR reads your opinion as proof. “Rather not use” does not say why. Vouching for him is a verdict too, and one you cannot back up.',
+          why: 'Write that Hans lags behind and HR reads your opinion as proof. “More breakdowns” is an explanation that is not in the table, so HR draws a conclusion nobody has checked. Vouching for him is a verdict too, and one you cannot back up.',
         },
       ],
       practice: [
@@ -724,19 +724,19 @@ export default {
           q: 'Sandra says: “You have watched him work. Does he actually know how to do it?” What do you say?',
           options: ['“Ask him yourself. Then you hear what he needs and what is in the way.”', '“I think he does not entirely know how yet. Some training would surely do him good.”', '“I think he does know how it is done, so do not worry about it.”', '“That depends. I will keep an eye on it for you this week.”'],
           answer: '“Ask him yourself. Then you hear what he needs and what is in the way.”',
-          why: 'After “not entirely” Sandra arranges training on your guess. With “fine fellow” she feels she is not taken seriously. Say you will keep an eye on it and she waits for your file.',
+          why: 'After “not entirely” Sandra arranges training on your guess. With “do not worry about it” she feels she is not taken seriously. Say you will keep an eye on it and she waits for your file.',
         },
         {
           q: 'Sandra presses: “Come on, you’re the expert. Is it down to him, yes or no?” What do you say?',
-          options: ['“Well, since you ask: I do have some doubts about his approach.”', '“I don’t give that verdict. I can show what the numbers do and don’t say.”', '“I would rather not comment on how he works, good luck.”', '“Let’s measure it: I’ll follow Hans for three days and then give you an answer.”'],
-          answer: '“I don’t give that verdict. I can show what the numbers do and don’t say.”',
-          why: 'Voicing doubts gives her a quote from an expert. “Not get involved” leaves her alone with a guess. Following him for three days makes you the inspector, and Hans notices.',
+          options: ['“Well, since you ask: I do have some doubts about his approach.”', '“That’s not for me to judge. I can show what the numbers do and don’t say.”', '“I would rather not comment on how he works, good luck.”', '“Let’s measure it: I’ll follow Hans for three days and then give you an answer.”'],
+          answer: '“That’s not for me to judge. I can show what the numbers do and don’t say.”',
+          why: 'Voicing doubts gives her a quote from an expert. With “good luck” she is on her own and starts guessing. Following him for three days makes you the inspector, and Hans notices.',
         },
         {
-          q: 'Hans then says: “You tell her, I don’t dare.” What do you say?',
-          options: ['“Fine, I will tell Sandra your story this afternoon, so you don’t have to.”', '“Then we’ll leave it, you don’t have to talk to anyone about it.”', '“Okay, I’ll say that you are having a hard time, without the details.”', '“That story is yours. I can ask her whether she has time for you.”'],
-          answer: '“That story is yours. I can ask her whether she has time for you.”',
-          why: 'If you tell it, he loses control over what she hears. With “not to anyone” he is left holding it. “He is having a hard time” is passing it on too, and Sandra starts guessing.',
+          q: 'Hans then says about his illness: “You tell Sandra, I don’t dare.” What do you say?',
+          options: ['“Fine, I will tell Sandra your story this afternoon, so you don’t have to.”', '“Then we’ll leave it, you don’t have to talk to anyone about it.”', '“Okay, I’ll say that you are having a hard time, without the details.”', '“It’s better coming from you. Shall I ask if she has time for you today?”'],
+          answer: '“It’s better coming from you. Shall I ask if she has time for you today?”',
+          why: 'If you tell it, he loses control over what she hears. Tell him he need not talk to anyone and he is left holding it. Saying that he is having a hard time is passing it on too, and Sandra starts guessing.',
         },
         {
           q: 'Put the steps in the right order for when a manager says that someone is the problem.',
@@ -759,11 +759,11 @@ export default {
             'I pay you to name problems, not to talk around them.',
             'I don’t think he is healthy. Can’t you carefully sound him out on that?',
           ],
-          model: 'I name what the work shows and what it does not. I ask nothing about his health, not carefully either. If you are worried, talk to him yourself and bring in HR. On Thursday I can put the work of days and nights fairly side by side.',
+          model: 'I name what the work shows and what it does not. I ask nothing about his health, not carefully either. If you are worried, ask HR how to handle that properly, with the company doctor if needed. On Thursday I can put the work of days and nights fairly side by side.',
           rubric: [
             'Stays with what the work shows without getting angry',
             'Asks nothing about his health',
-            'Points to her own talk and HR, and still offers something concrete',
+            'Points to HR for the worry, and still offers something concrete',
           ],
         },
       },
