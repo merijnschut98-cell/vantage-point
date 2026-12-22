@@ -2164,7 +2164,7 @@ export default {
           ],
           answer: "Weak, as the saving stops before the money spent is back",
           hint: "Follow the saving from the day the seal goes in until it is worn out.",
-          why: "Payback time says when the money would be back if the saving kept coming. A worn-out seal saves nothing more, so the rest of the extra money never returns. Set the life of an asset beside its payback time.",
+          why: "Payback time says when the money would be back if the saving kept coming. A worn-out seal saves nothing more, so the rest of the money spent never returns. Set the life of an asset beside its payback time.",
         },
         {
           q: "You will receive €10,000 two years from now. The required rate is 10% a year. What is that worth today?",

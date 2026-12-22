@@ -2155,7 +2155,7 @@ export default {
       said: "Wat engineers zeggen: “Het verdient zich in één komma twee jaar terug als er vier mensen vertrekken. Wie gaan er weg? Noem ze, of we halveren de besparing.”",
       recall: [
         {
-          q: "Een voorstel voor een nieuw type afdichting toont één cijfer, de terugverdientijd. De leverancier zegt dat de afdichting eerder versleten is. Wat vind je van het voorstel?",
+          q: "Een voorstel voor een nieuw type afdichting toont één cijfer, de terugverdientijd. De leverancier zegt dat de afdichting al vóór die tijd versleten zal zijn. Wat vind je van het voorstel?",
           options: [
             "Zwak, want de besparing stopt voordat het geld is terugverdiend",
             "Goed, want de terugverdientijd rekent de levensduur al mee",
@@ -2164,7 +2164,7 @@ export default {
           ],
           answer: "Zwak, want de besparing stopt voordat het geld is terugverdiend",
           hint: "Volg de besparing vanaf de montage tot de afdichting versleten is.",
-          why: "De terugverdientijd zegt wanneer het geld terug zou zijn als de besparing doorloopt. Een versleten afdichting bespaart niets meer, dus de rest van het extra geld komt niet terug. Leg de levensduur altijd naast de terugverdientijd.",
+          why: "De terugverdientijd zegt wanneer het geld terug zou zijn als de besparing doorloopt. Een versleten afdichting bespaart niets meer, dus de rest van het uitgegeven geld komt niet terug. Leg de levensduur altijd naast de terugverdientijd.",
         },
         {
           q: "Je ontvangt over twee jaar €10.000. Het vereiste rendement is 10% per jaar. Wat is dat vandaag waard?",
