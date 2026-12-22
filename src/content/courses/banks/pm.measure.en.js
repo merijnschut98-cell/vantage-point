@@ -590,12 +590,16 @@ export default {
         "lesson": "pm.measure.flowbasics",
         "quote": "If 90 of 100 requests pass the check at once, the FPY of that step is 90%."
       },
-      "q": "A packing desk prepares 200 parcels. 170 leave right the first time; for the other 30 the label or the contents must be corrected. What is the first pass yield of packing, in percent?",
-      "number": 85,
-      "tolerance": 0.1,
-      "unit": "%",
-      "why": "170 ÷ 200 = 0.85, so 85%. The 30 corrected parcels are hidden rework.",
-      "hint": "Divide the parcels that were right at once by all parcels."
+      "kind": "mc",
+      "q": "Of 200 parcels at a packing desk, 146 leave right at once, 30 are corrected at the desk and sent on, and 24 come back from the courier and leave on their second go. What is the first pass yield of packing?",
+      "options": [
+        "27%",
+        "58%",
+        "73%",
+        "88%"
+      ],
+      "answer": "73%",
+      "why": "Only the 146 that are right at once count: 146 ÷ 200 = 73%. 27% is the share that needed rework, 58% subtracts the corrected ones a second time and 88% counts them as right first time."
     },
     {
       "id": "b24",
@@ -606,12 +610,16 @@ export default {
         "lesson": "pm.measure.little",
         "quote": "With 120 open requests and 30 finished per week, the lead time is 120 ÷ 30 = 4 weeks."
       },
-      "q": "A team has 90 open requests and finishes 15 a week. By Little’s law, what is the average lead time, in weeks?",
-      "number": 6,
-      "tolerance": 0.05,
-      "unit": "weeks",
-      "why": "Lead time = work in progress ÷ throughput = 90 ÷ 15 = 6 weeks.",
-      "hint": "Divide the open requests by the weekly throughput."
+      "kind": "mc",
+      "q": "A team has 75 open requests of type A and finishes 5 of type A a week. It also has 45 of type B open and finishes 15 of type B a week. By Little’s law, how long does a type A request take on average?",
+      "options": [
+        "3 weeks",
+        "6 weeks",
+        "8 weeks",
+        "15 weeks"
+      ],
+      "answer": "15 weeks",
+      "why": "Open and finished must count the same items: 75 ÷ 5 = 15 weeks. 3 weeks is type B, 6 weeks mixes both types and 8 weeks divides all open requests by the type B rate."
     },
     {
       "id": "b25",
@@ -804,17 +812,21 @@ export default {
       "id": "b34",
       "topic": "trust",
       "level": 2,
-      "variant": "pm.measure.agree#r0",
+      "variant": "pm.measure.agree#r1",
       "source": {
         "lesson": "pm.measure.agree",
         "quote": "Count the agreement: 17 of 20 the same is 85%."
       },
-      "q": "Two inspectors grade the same 50 photos of damaged parcels as minor or major. They give the same grade to 43 of them. What is the agreement, in percent?",
-      "number": 86,
-      "tolerance": 0.1,
-      "unit": "%",
-      "why": "43 ÷ 50 = 0.86, so 86%. Look at the 7 photos they graded differently to sharpen the definitions of minor and major.",
-      "hint": "Divide the photos they agree on by all photos."
+      "kind": "mc",
+      "q": "Two inspectors grade photos of damaged parcels as minor or major. At first they give the same grade to 31 of 50 photos. After sharpening the definitions they agree on 44 of 50 new photos. By how many percentage points did the agreement rise?",
+      "options": [
+        "13 percentage points",
+        "26 percentage points",
+        "42 percentage points",
+        "88 percentage points"
+      ],
+      "answer": "26 percentage points",
+      "why": "31 ÷ 50 = 62% and 44 ÷ 50 = 88%, a rise of 26 percentage points. 13 counts the extra photos, 42 is the relative increase and 88 is the new level, not the rise."
     },
     {
       "id": "b35",

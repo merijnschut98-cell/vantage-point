@@ -270,12 +270,16 @@ export default {
         "lesson": "pm.analyse.pareto",
         "quote": "Hier staat de lijn na twee staven op 61% en na drie op 76%, daarna voegt een staaf minder dan 12 procentpunt toe."
       },
-      "q": "Een pareto van 80 klachten: de eerste twee staven, late levering en beschadigde goederen, hebben samen 56 klachten. Waar staat de opgetelde lijn na de tweede staaf, in procent?",
-      "number": 70,
-      "tolerance": 0.5,
-      "unit": "%",
-      "why": "56 ÷ 80 = 0,70, dus 70%. De lijn telt de staven van links naar rechts op en deelt door het totaal.",
-      "hint": "Deel de klachten van de eerste twee staven door het totaal."
+      "kind": "mc",
+      "q": "Een pareto van 60 klachten heeft staven van 21, 16, 11, 7, 3 en 2. Waar staat de cumulatieve lijn bij de derde staaf, in procenten?",
+      "options": [
+        "18%",
+        "62%",
+        "80%",
+        "92%"
+      ],
+      "answer": "80%",
+      "why": "21 + 16 + 11 = 48, en 48 ÷ 60 = 80%. 18% is de derde staaf alleen, bij 62% stop je na de tweede staaf en bij 92% tel je de vierde mee."
     },
     {
       "id": "b14",
@@ -659,17 +663,18 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.valueadd",
-        "quote": "Deel ook door de doorlooptijd: dat aandeel van de tijd heet flow efficiency (stroomrendement), en op kantoor is het vaak maar een paar procent."
+        "quote": "En noodzakelijk is niet voor altijd: vraag of de eis van de eigenaar kan veranderen."
       },
-      "q": "Een intake heeft vier stappen van 10, 5, 20 en 15 minuten werk, en de doorlooptijd is twee werkdagen. Alleen de stap van 20 minuten voegt waarde toe voor de klant. Welke uitspraak klopt?",
+      "kind": "mc",
+      "q": "Een planner is twee uur per maand kwijt aan een rapport waar een jaren oud klantcontract om vraagt. Het team noemde het noodzakelijk, en niemand weet of de klant het leest. Wat nu?",
       "options": [
-        "25% van het werk voegt waarde toe, want één stap van de vier doet dat",
-        "40% van het werk voegt waarde toe, en een veel kleiner deel van de doorlooptijd",
-        "40% van de doorlooptijd voegt waarde toe, want de wachttijd telt niet mee als tijd",
-        "Geen stap voegt waarde toe tot het wachten is weggenomen"
+        "Stop met het rapport, want een klant die het niet leest, zal het niet missen",
+        "Vraag de klant of die het nog nodig heeft en of het contract anders kan",
+        "Laat het staan: wat in een contract staat, blijft noodzakelijk",
+        "Noem het waarde toevoegend, want de klant tekende het contract dat erom vraagt"
       ],
-      "answer": "40% van het werk voegt waarde toe, en een veel kleiner deel van de doorlooptijd",
-      "why": "Het werk is 10 + 5 + 20 + 15 = 50 minuten, en 20 daarvan voegen waarde toe: 40% van het werk. Afgezet tegen twee werkdagen doorlooptijd is het waarde toevoegende deel maar een paar procent. Tel minuten, geen stappen."
+      "answer": "Vraag de klant of die het nog nodig heeft en of het contract anders kan",
+      "why": "Noodzakelijk is niet voor altijd: een eis heeft een eigenaar, hier de klant, die hem misschien wil aanpassen. Tot dan lever je het, want het contract geldt. Een contract maakt een stap niet waarde toevoegend."
     },
     {
       "id": "b34",
