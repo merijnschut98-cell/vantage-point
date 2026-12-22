@@ -174,6 +174,18 @@
     "eng.improve.verify#r0": "num→mc, rewritten read-and-judge (calc rule, 22 Dec): 2,000 x 0.5% = 10 expected defects sum, now: what a quiet week says for a frequent defect against a rare one (far more for the frequent one)",
     "eng.industry40.machinedata#r0": "112.5 minute sum (45 short stops of 2.5 minutes missing from the manual log), now: why the total exceeds the chart by reason when reasons are asked only above a set length",
     "eng.industry40.twin#r0": "76.5% series availability sum (90% x 85% without a buffer), now: whether a machine standing still behind a full belt is blocked or starved, and where to look",
-    "pm.stuck.experiment#r0": "30 calls x 8 minutes = 4 hours typed sum, now: the same kind of sum as a choice, 45 calls x 8 minutes = 6 hours (new numbers so the key is not the 4 hours in the worked example; distractors: calls left out, minutes per call left out, divided by 100)"
+    "pm.stuck.experiment#r0": "30 calls x 8 minutes = 4 hours typed sum, now: the same kind of sum as a choice, 45 calls x 8 minutes = 6 hours (new numbers so the key is not the 4 hours in the worked example; distractors: calls left out, minutes per call left out, divided by 100)",
+    "pm.close.results#r0": "5,000 h x 4 points x 300 euro = 60,000 typed sum, now: the same kind of sum as a choice with fresh numbers (distractors: sales price, variable costs, relative drop)",
+    "pm.close.runchart#r0": "seven-week median typed sum, now: median of six weeks as a choice (distractors: mean, unsorted middle weeks, one middle value)",
+    "pm.close.attribution#r0": "difference-in-differences typed sum (6 points), now: the same sum as a choice with fresh numbers (distractors: no comparison, drops added, comparison drop only)",
+    "pm.close.attribution#r2": "scrap per 1,000 typed sum (22.5), now: the same sum as a choice with fresh numbers (distractors: change in rate, per 100, extra scrap over extra volume)",
+    "pm.close.claim#r0": "payback typed sum (6 months), now: the same sum as a choice with fresh numbers (distractors: gross, costs added, divided by costs)",
+    "pm.close.claim#r3": "first-year ramp-up value typed sum (51,750 euro), now: the same sum as a choice with fresh numbers (distractors: no ramp-up, share not reached, 52 weeks)",
+    "pm.close.closeout#r3": "final invoice typed sum (18,000 euro), now: the same sum as a choice with fresh numbers and an unapproved extra (distractors: change forgotten, instalment forgotten, unapproved extra billed)",
+    "pm.close.stop#r0": "net value of worthwhile half-done pieces typed sum (7 thousand), now: the same sum as a choice with fresh numbers (distractors: losing piece included, costs left out, all returns)",
+    "pm.close.registers#r3": "count of risks to transfer (3) typed sum, now: which of four risks has really lapsed and may be struck",
+    "pm.close.formats#r0": "average ROTI (2.5) typed sum, now: what to do with two low ROTI scores before closing",
+    "pm.close.evaluation#r0": "NPS typed sum (20), now: the same sum as a choice with fresh numbers (distractors: detractors forgotten, passives as promoters, passives left out)",
+    "pm.close.exit#r3": "count of halvings (3 periods) typed sum, now: which success criterion shows a phase-out is done"
   }
 }
