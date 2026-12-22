@@ -231,6 +231,11 @@
     "pm.approach.toolcost#r0": "4 x 3 x 12 = 144 hours of retyping sum (worked-example numbers), now: what to arrange for an automatic link (someone who checks the figures arrive)",
     "pm.approach.guest#r1": "12 of 31 items = 39% done sum (worked-example numbers), now: the message to the sponsor when hours are level but one approval blocks six items (ask help, re-plan)",
     "pm.approach.recordof#r1": "3 days old report count (worked-example dates), now: which system is wrong when ERP and board count travel time differently (neither; agree the figure)",
-    "pm.approach.landscape#r3": "weeks 15 to 26 = 12 weeks count (fencepost, worked-example numbers), now: how to know beforehand a report survives an ERP upgrade (a test run)"
+    "pm.approach.landscape#r3": "weeks 15 to 26 = 12 weeks count (fencepost, worked-example numbers), now: how to know beforehand a report survives an ERP upgrade (a test run)",
+    "pm.portfolio.programme#r2": "0.9 to the fourth = 66% sum (the card’s own example), now: the same multiplication with three unequal chances, 95%, 85% and 75%, as a tap answer (61%)",
+    "pm.portfolio.prioritise#r0": "120k / 40 days = 3k per scarce day sum, now: risk-adjusted value per scarce day (60% of 480k over 32 days = 9k) as a tap answer",
+    "pm.portfolio.benefits#r1": "1,200 crew-days x 750 = 900k sum, now: yearly benefit of cutting wasted crew-days from 130 to 80 a month at 650 (390k) as a tap answer",
+    "pm.portfolio.capacity#r0": "30% of 190 = 57 days sum (the card’s own example), now: project days from 240 paper days, 45 + 15 lost and a 60% day job (72) as a tap answer",
+    "pm.portfolio.boardroom#r1": "20-minute slot, 5 minutes of talking number, now: what to change when the board interrupts early"
   }
 }

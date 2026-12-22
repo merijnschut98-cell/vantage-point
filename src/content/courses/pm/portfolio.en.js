@@ -86,12 +86,10 @@ export default {
           why: 'Each project manages itself; nobody manages what passes between them unless the programme does.',
         },
         {
-          q: 'A programme has four independent projects, each 90% likely to deliver on time. What is the chance, in percent, that all four do?',
-          number: 66,
-          tolerance: 1,
-          unit: '%',
-          why: '0.9 × 0.9 × 0.9 × 0.9 = 0.656, so about 66%. Dependencies multiply risk.',
-          hint: 'Write the chance per project as a decimal and multiply it by itself once for every project.',
+          q: 'Three independent projects have a 95%, 85% and 75% chance of delivering on time. What is the chance that all three do?',
+          options: ['55%', '75%', '61%', '85%'],
+          answer: '61%',
+          why: 'Multiply the three chances: 0.95 × 0.85 × 0.75 = 0.61. The weakest project alone (75%) or the average (85%) forgets that all three must make it, and subtracting the three risks from 100% is not how chances combine.',
         },
         {
           q: 'What does each line of a dependency list need?',
@@ -235,12 +233,10 @@ export default {
       said: 'What you hear in programmes: “The system is live. Why is everyone still working in their own spreadsheets?”',
       recall: [
         {
-          q: 'Tranche 1 of an ERP programme goes live at month 9 and brings €300k a year from then on. The programme ends at month 24. How much benefit, in thousands of euros, has tranche 1 delivered by then?',
-          number: 375,
-          tolerance: 5,
-          unit: 'k€',
-          why: 'From month 9 to month 24 is 15 months; €300k a year is €25k a month; 15 × €25k = €375k.',
-          hint: 'Count the months from go-live to the end, and work out the benefit per month.',
+          q: 'A programme lasts 30 months. A tranche goes into use with 14 of those months still to run, and from then on brings €480k a year. How much benefit has it brought when the programme ends?',
+          options: ['€40k', '€560k', '€480k', '€1,200k'],
+          answer: '€560k',
+          why: '€480k a year is €40k a month, and the tranche is in use for 14 months: €560k. €40k is one month, €480k one year, and €1,200k counts all 30 months, including the time before go-live.',
         },
         {
           q: 'Which MSP role makes sure the plant actually uses the new capabilities and the benefits come in?',
@@ -388,12 +384,10 @@ export default {
           why: 'You have no authority over outside parties, so you monitor them closely and protect the plan with time.',
         },
         {
-          q: 'Four paths merge into one go-live. Three are each 90% likely to be on time; the fourth, a supplier delivery, 70%. Assuming they are independent, what is the chance, in percent, that go-live holds?',
-          number: 51,
-          tolerance: 1,
-          unit: '%',
-          why: '0.9 × 0.9 × 0.9 × 0.7 = 0.51, so about 51%.',
-          hint: 'Write each on-time chance as a decimal and multiply all four.',
+          q: 'Three independent paths meet at one handover milestone. Their chances of being on time are 95%, 75% and 60%. What is the chance that the milestone is late?',
+          options: ['57%', '40%', '43%', '70%'],
+          answer: '57%',
+          why: 'On time is 0.95 × 0.75 × 0.60 = 0.43, so late is about 57%. 43% is the chance of being on time, 40% looks at the weakest path alone, and 70% simply adds the three risks.',
         },
         {
           q: 'Two paths into a milestone need the same engineer in the same weeks. What does that mean for your plan?',
@@ -540,12 +534,10 @@ export default {
           why: 'The review turns a tranche end into a real decision about the rest of the programme.',
         },
         {
-          q: 'A heatmap scores how hard each change hits the shift supervisors (0–3): ERP planning 3, changeovers 2, 5S 2, a new safety procedure 1. The site agreed that more than 5 points in one quarter is too much. If all four land in the same quarter, by how many points is it over the limit?',
-          number: 3,
-          tolerance: 0.5,
-          unit: 'points',
-          why: '3 + 2 + 2 + 1 = 8 points; 8 − 5 = 3 over the limit.',
-          hint: 'Add up the scores of the changes in that quarter, then compare with the limit.',
+          q: 'A site allows at most 4 points of change per group per quarter. In one quarter the planners get a new planning system (score 3), a new shift roster (score 2) and a new report tool (score 1). By how many points, if any, is the limit exceeded?',
+          options: ['0 points', '1 point', '6 points', '2 points'],
+          answer: '2 points',
+          why: 'Add the scores for the group in that quarter: 3 + 2 + 1 = 6, and 6 − 4 = 2 points over. Looking at each change on its own shows nothing over, 1 point uses a limit of 5, and 6 is the total before the limit comes off.',
         },
         {
           q: 'A programme has run for two years and the vision is partly achieved. When do you close it, in MSP thinking?',
@@ -671,12 +663,10 @@ export default {
       said: 'What you hear in projects: “Everything on this list is priority one.”',
       recall: [
         {
-          q: 'A project is worth €120k a year and needs 40 days of your scarce engineers. What is its value per scarce day, in thousands of euros?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'k€ per day',
-          why: '€120k divided by 40 days is €3k per scarce day.',
-          hint: 'Divide the yearly value by the number of days the scarce people spend on it.',
+          q: 'A project is worth €480k a year and needs 32 days of your scarce engineers. You are 60% confident that it delivers. What is its risk-adjusted value per scarce day?',
+          options: ['€6k', '€15k', '€9k', '€25k'],
+          answer: '€9k',
+          why: 'Correct the value first: 60% of €480k is €288k, and €288k over 32 days is €9k a day. €15k ignores the risk, €6k uses the 40% chance of failure, and €25k applies the 60% to the days.',
         },
         {
           q: 'Why rank by value per scarce day rather than by total value?',
@@ -826,12 +816,10 @@ export default {
       said: 'What you hear in projects: “Can’t we just borrow Fatima for a few days?”',
       recall: [
         {
-          q: 'An expert has 190 available days a year and spends 70% on the day job. How many project days do they have per year?',
-          number: 57,
-          tolerance: 1,
-          unit: 'days',
-          why: '30% of 190 is 57 days, about five a month.',
-          hint: 'Work out which share of their time is left after the day job, and take that share of the available days.',
+          q: 'A planner has 240 working days on paper. Leave, illness and training take 45, meetings and admin another 15. Her normal job takes 60% of what remains. How many project days does she have a year?',
+          options: ['78 days', '72 days', '96 days', '108 days'],
+          answer: '72 days',
+          why: '240 − 45 − 15 = 180 real days, and 40% of 180 is 72. 78 forgets the meetings, 96 takes 40% of the days on paper, and 108 is the share of her normal job.',
         },
         {
           q: 'What do you put in a capacity matrix?',
@@ -972,12 +960,10 @@ export default {
       said: 'What you hear in capex meetings: “It’s been waiting a year already, so another quarter won’t matter.”',
       recall: [
         {
-          q: 'A plant project will save €30k a month once live and needs 2 months of the engineering team. What is its CD3 (monthly cost of delay in thousands of euros, divided by the duration in months)?',
-          number: 15,
-          tolerance: 0.1,
-          unit: '',
-          why: '€30k a month ÷ 2 months = 15.',
-          hint: 'Divide the monthly saving, in thousands, by the number of months the team needs.',
+          q: 'A plant project will save €168k a year once live and needs 2 months of the engineering team. What is its CD3, with the cost of delay in thousands of euros per month?',
+          options: ['14', '28', '84', '7'],
+          answer: '7',
+          why: '€168k a year is €14k a month, and 14 ÷ 2 = 7. 14 leaves out the duration, 28 multiplies by it, and 84 divides the yearly figure.',
         },
         {
           q: 'A plant must have a new system running by a legal cut-off date. What does the urgency profile of that fixed date look like?',
@@ -1130,12 +1116,10 @@ export default {
           why: 'Buckets protect strategic work from being crowded out by small, safe projects.',
         },
         {
-          q: 'A plant has €3.0M of capex. Mandatory safety and environmental projects take €0.6M. The rest is split 50% run, 30% improve and 20% grow. How much goes to improve, in thousands of euros?',
-          number: 720,
-          tolerance: 5,
-          unit: 'k€',
-          why: '€3.0M − €0.6M = €2.4M; 30% of €2.4M = €720k.',
-          hint: 'Take the mandatory projects off first, then apply the improve share to what is left.',
+          q: 'A plant has €5.2M of capex, and mandatory projects take €1.2M of it. The rest is split 45% run, 35% improve and 20% grow. How much goes to improve?',
+          options: ['€1,400k', '€420k', '€620k', '€1,820k'],
+          answer: '€1,400k',
+          why: 'First €5.2M − €1.2M = €4.0M, then 35% of that: €1,400k. €420k takes 35% of the mandatory part, €620k subtracts the mandatory part after taking the share, and €1,820k never takes it off.',
         },
         {
           q: 'You are at a portfolio review and one project has been dragging on for years. Which question best exposes a zombie project?',
@@ -1273,7 +1257,7 @@ export default {
       recall: [
         {
           q: 'The project lead may decide within 10% on budget; beyond that, the steering group decides. A €400k project is now forecast at €450k. Who decides?',
-          options: ['The project lead', 'The steering group', 'The board', 'Finance'],
+          options: ['The project lead', 'The steering group', 'The board', 'The project controller'],
           answer: 'The steering group',
           why: '€50k on €400k is 12.5%, beyond the lead’s 10% but within the steering group’s range.',
         },
@@ -1285,7 +1269,7 @@ export default {
         },
         {
           q: 'When should a project lead escalate?',
-          options: ['Once the tolerance has actually been breached, with the figures', 'Whenever the sponsor asks for news on how the project is going', 'When a tolerance is breached or will be within two weeks, with options', 'At the monthly meeting, so the whole group sees it at once'],
+          options: ['Once the tolerance has actually been breached, with the figures in hand', 'Whenever the sponsor asks for news on how the project is going', 'When a tolerance is breached or will be within two weeks, with options', 'At the monthly meeting, so the whole group sees it at once'],
           answer: 'When a tolerance is breached or will be within two weeks, with options',
           why: 'Early escalation with options leaves room to act; late escalation only reports damage.',
         },
@@ -1432,12 +1416,10 @@ export default {
           why: 'Hold keeps a sound project on the shelf until resources free up; recycle is for missing work.',
         },
         {
-          q: 'A robot cell costs €360k and saves €120k a year. What is the simple payback period, in years?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'years',
-          why: '€360k ÷ €120k a year = 3 years.',
-          hint: 'Divide the investment by the yearly saving.',
+          q: 'A robot cell costs €585k plus €45k to install, and saves €15k a month. What is the simple payback period?',
+          options: ['0.3 years', '3.5 years', '3.25 years', '42 years'],
+          answer: '3.5 years',
+          why: 'The investment is €585k + €45k = €630k and the yearly saving 12 × €15k = €180k: 630 ÷ 180 = 3.5 years. 0.3 divides the wrong way round, 3.25 leaves out the installation, and 42 counts the months as years.',
         },
         {
           q: 'A manager splits a €400k investment into eight requests of €50k, each within their own approval limit. What is this called?',
@@ -1576,12 +1558,10 @@ export default {
           why: 'Readers stop after the first paragraph; it must contain the ask.',
         },
         {
-          q: 'You have a 20-minute slot. About how many minutes should you talk before the discussion starts?',
-          number: 5,
-          tolerance: 2,
-          unit: 'minutes',
-          why: 'Roughly a quarter talking and the rest discussion, because the board decides in the discussion.',
-          hint: 'Think of the slot as roughly a quarter talking and three quarters discussion.',
+          q: 'A colleague is unhappy: the board started asking questions a few minutes in, and she never finished her slides. What do you advise for next time?',
+          options: ['Ask the chair to hold questions to the end, so your case is heard whole', 'Keep your slides and pause between them, so they can ask as you go along', 'Plan a shorter talk, so there is plenty of room for questions like these', 'Make the talk shorter and quicker, so you finish before the questions start'],
+          answer: 'Plan a shorter talk, so there is plenty of room for questions like these',
+          why: 'The board decides in the discussion, so early questions are part of the work. Holding them back or talking faster saves the slides and loses the discussion, and pausing between the same slides still leaves too much talk.',
         },
         {
           q: 'You walk a board paper past a few board members before it reaches the agenda. Why do you do that?',
@@ -1734,12 +1714,10 @@ export default {
           why: 'Independence is the point: the reporter should not be the only judge.',
         },
         {
-          q: 'A data-migration test finds 2,700 of 15,000 item records failing the quality check. The go-live criterion is at most 2% failing. How many records, at minimum, must be fixed to meet it?',
-          number: 2400,
-          tolerance: 1,
-          unit: 'records',
-          why: '2% of 15,000 = 300 failing records allowed; 2,700 − 300 = 2,400.',
-          hint: 'Work out how many failing records the 2% allows, then compare with how many fail now.',
+          q: 'A data-migration test checks 8,000 customer records and 1,100 of them fail. The go-live criterion is at most 3% failing. How many records, at minimum, must be fixed?',
+          options: ['240 records', '1,067 records', '1,100 records', '860 records'],
+          answer: '860 records',
+          why: '3% of 8,000 is 240 failing records allowed, so 1,100 − 240 = 860 must be fixed. 240 is what may stay wrong, 1,067 takes 3% of the failing records, and 1,100 ignores the allowance.',
         },
       ],
       practice: [
@@ -1868,12 +1846,10 @@ export default {
           why: 'The benefit happens in the line after the project ends, so the line must own it.',
         },
         {
-          q: 'A project saves 1,200 crew-days a year at €750 per crew-day. What is the yearly benefit, in thousands of euros?',
-          number: 900,
-          tolerance: 1,
-          unit: 'k€',
-          why: '1,200 × €750 = €900,000.',
-          hint: 'Multiply the crew-days saved by the value of one crew-day, then convert to thousands.',
+          q: 'A readiness check brings wasted crew-days down from 130 to 80 a month. A crew-day costs €650. What is the yearly benefit?',
+          options: ['€390k', '€32.5k', '€624k', '€1,014k'],
+          answer: '€390k',
+          why: 'The check saves 50 crew-days a month: 50 × €650 × 12 = €390k. €32.5k is one month, €624k counts the 80 days that are still wasted, and €1,014k counts the old 130.',
         },
         {
           q: '“The new planning tool is live.” What is this?',
@@ -2024,12 +2000,10 @@ export default {
           why: 'Business changes sit between enablers and benefits: people working differently.',
         },
         {
-          q: 'Stock falls from €6.0M to €4.8M. The controller puts the yearly cost of holding stock at 15% of its value. What is the yearly saving in holding costs, in thousands of euros?',
-          number: 180,
-          tolerance: 1,
-          unit: 'k€',
-          why: '€6.0M − €4.8M = €1.2M; 15% of €1.2M = €180k a year.',
-          hint: 'Work out the drop in stock first, then take the holding-cost percentage of it.',
+          q: 'Stock falls from €8.5M to €7.1M. The controller puts the yearly cost of holding stock at 20% of its value. What is the yearly saving in holding costs?',
+          options: ['€1,420k', '€1,700k', '€280k', '€1,400k'],
+          answer: '€280k',
+          why: 'The drop is €1.4M and 20% of that is €280k a year. €1,400k is the one-off cash, €1,420k is the holding cost of the stock that remains, and €1,700k that of the old stock.',
         },
         {
           q: 'You find an enabler on the map with no line to any benefit. What does that suggest?',
@@ -2164,12 +2138,10 @@ export default {
       said: 'What you hear in portfolio reviews: “Each project hit its target, but the plant’s costs didn’t move.”',
       recall: [
         {
-          q: 'A benefit of €240k a year ramps up: 25% in the first quarter, 50% in the second, and 100% from the third. What is the benefit in the first year, in thousands of euros?',
-          number: 165,
-          tolerance: 1,
-          unit: 'k€',
-          why: 'Full is €60k a quarter: 15 + 30 + 60 + 60 = €165k.',
-          hint: 'Work out the full benefit per quarter, apply each quarter’s percentage and add the four up.',
+          q: 'A benefit of €480k a year ramps up: 20% in the first quarter, 60% in the second, full from the third. How much comes in during the first year?',
+          options: ['€96k', '€216k', '€288k', '€336k'],
+          answer: '€336k',
+          why: 'A full quarter is €120k: 24 + 72 + 120 + 120 = €336k. €96k stops after two quarters, €216k misses the fourth, and €288k averages three percentages over the year.',
         },
         {
           q: 'After go-live of an ERP planning module you want to see early whether the benefits are coming. Which indicator is a leading one?',
@@ -2322,12 +2294,10 @@ export default {
           why: 'It replaces the inside view of this project with the track record of similar ones.',
         },
         {
-          q: 'A business case promises €500k a year. Similar past projects delivered on average 70% of what they promised. What yearly benefit should the corrected case use, in thousands of euros?',
-          number: 350,
-          tolerance: 1,
-          unit: 'k€',
-          why: '70% of €500k = €350k a year.',
-          hint: 'Apply the past delivery percentage to the promised yearly benefit.',
+          q: 'A case promises €640k a year from packing automation. Your last comparable projects promised €2.0M between them and delivered €1.5M. Which yearly benefit should the case use?',
+          options: ['€640k', '€480k', '€160k', '€853k'],
+          answer: '€480k',
+          why: 'The earlier projects delivered 1.5 ÷ 2.0 = 75%, and 75% of €640k is €480k. €640k keeps the promise, €160k is the part that fell short, and €853k divides by 75% instead of multiplying.',
         },
         {
           q: 'Why hold a post-investment review 12–18 months after start-up?',
