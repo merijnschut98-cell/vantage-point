@@ -3945,15 +3945,15 @@ export default {
       said: 'What you hear in projects: “Nobody reports anything here. Either we’re perfect, or people are scared.”',
       recall: [
         {
-          q: 'On Edmondson’s 1–7 scale, an operator scores three negatively worded statements 2, 6 and 3. What is the operator’s average on these three, scored the way the survey is averaged?',
+          q: 'On Edmondson’s 1–7 scale, an operator scores three negatively worded statements 3, 5 and 2. What is the operator’s average on these three, scored as the survey intends?',
           options: [
             '3.33',
             '3.67',
-            '4.33',
-            '5.67',
+            '4.67',
+            '5.33',
           ],
-          answer: '4.33',
-          why: 'Reversed: 8 − 2 = 6, 8 − 6 = 2, 8 − 3 = 5. Together 13, divided by 3 is about 4.33.',
+          answer: '4.67',
+          why: 'Reversed: 8 − 3 = 5, 8 − 5 = 3, 8 − 2 = 6. Together 14, divided by 3 is about 4.67.',
           hint: 'Check what a high score on these statements means before you add them up.',
         },
         {

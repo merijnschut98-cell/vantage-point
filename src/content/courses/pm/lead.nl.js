@@ -3432,7 +3432,7 @@ export default {
             'Week 33',
           ],
           answer: 'Week 26',
-          why: 'Van week 14 tot week 38 is 24 weken. De helft is 12, en 14 + 12 = 26. Gersick zag projectteams met een deadline omgaan rond het midden van hun tijd.',
+          why: 'Van week 14 tot week 38 is 24 weken. De helft is 12, en 14 + 12 = 26. Gersick zag dat projectteams met een deadline rond het midden van hun tijd van koers veranderden.',
           hint: 'Tel de eigen tijd van het team, van de eerste week tot de deadline.',
         },
         {
@@ -3945,15 +3945,15 @@ export default {
       said: 'Wat je hoort in projecten: “Hier meldt niemand iets. Of we zijn perfect, of mensen zijn bang.”',
       recall: [
         {
-          q: 'Op Edmondsons schaal van 1 tot 7 scoort een operator drie negatief geformuleerde stellingen met 2, 6 en 3. Wat is het gemiddelde van de operator op deze drie, gescoord zoals de vragenlijst wordt gemiddeld?',
+          q: 'Op Edmondsons schaal van 1 tot 7 scoort een operator drie negatief geformuleerde stellingen met 3, 5 en 2. Welk gemiddelde krijgt de operator op deze drie, als je ze verwerkt zoals Edmondsons vragenlijst bedoeld is?',
           options: [
             '3,33',
             '3,67',
-            '4,33',
-            '5,67',
+            '4,67',
+            '5,33',
           ],
-          answer: '4,33',
-          why: 'Omgedraaid: 8 − 2 = 6, 8 − 6 = 2, 8 − 3 = 5. Samen 13, gedeeld door 3 is ongeveer 4,33.',
+          answer: '4,67',
+          why: 'Omgedraaid: 8 − 3 = 5, 8 − 5 = 3, 8 − 2 = 6. Samen 14, gedeeld door 3 is ongeveer 4,67.',
           hint: 'Kijk eerst wat een hoge score op deze stellingen betekent, en tel dan pas op.',
         },
         {

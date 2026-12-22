@@ -175,6 +175,6 @@
     "eng.industry40.machinedata#r0": "112.5 minute sum (45 short stops of 2.5 minutes missing from the manual log), now: why the total exceeds the chart by reason when reasons are asked only above a set length",
     "eng.industry40.twin#r0": "76.5% series availability sum (90% x 85% without a buffer), now: whether a machine standing still behind a full belt is blocked or starved, and where to look",
     "pm.outside.estimates#r1": "typed (4 + 4 x 6 + 14) / 6 = 7 weeks sum, now: the same three-point sum as a multiple-choice number (all to tap answers, 22 Dec)",
-    "pm.outside.progress#r3": "count of evidenced milestones (8 planned, 5 reported, 3 proven = 3), a repeat of the worked example, now: what to ask when a plan has nothing checkable for months (small working pieces every few weeks)"
+    "pm.outside.progress#r3": "count of evidenced milestones (8 planned, 5 reported, 3 proven = 3), a repeat of the worked example, now: what to ask when the supplier says nothing can be checked before the end (one order type working end to end on real data)"
   }
 }

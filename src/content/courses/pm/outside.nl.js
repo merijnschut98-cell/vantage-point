@@ -610,12 +610,12 @@ export default {
         {
           "q": "Wat staat in de vertrouwensformule van Maister, Green en Galford onder de streep, en deelt al het andere?",
           "options": [
-            "Geloofwaardigheid",
-            "Eigenbelang",
-            "Betrouwbaarheid",
-            "Nabijheid"
+            "Geloofwaardigheid, wat je zegt en weet",
+            "Eigenbelang, je aandacht voor jezelf",
+            "Betrouwbaarheid, wat je blijft doen",
+            "Nabijheid, veiligheid die men voelt"
           ],
-          "answer": "Eigenbelang",
+          "answer": "Eigenbelang, je aandacht voor jezelf",
           "why": "Hoe meer je op jezelf gericht lijkt, hoe meer het geloofwaardigheid, betrouwbaarheid en nabijheid tenietdoet."
         },
         {
@@ -3140,16 +3140,16 @@ export default {
           "why": "Fabrieksacceptatietest en locatieacceptatietest."
         },
         {
-          "q": "In het plan van een leverancier wordt het ontwerp in maart goedgekeurd, en daarna valt er niets te controleren tot de generale repetitie van de livegang in augustus. Tussendoor krijg je statusrapporten. Waar vraag je om?",
+          "q": "In het plan van een leverancier voor een nieuw ordersysteem wordt het ontwerp in maart goedgekeurd, en daarna valt er niets te controleren tot de generale repetitie van de livegang in augustus. Tussendoor krijg je statusrapporten. Volgens de leverancier heeft eerder controleren geen zin, omdat de onderdelen pas aan het eind samenkomen. Waar vraag je om?",
           "options": [
-            "Een wekelijks statusrapport, met een percentage per openstaande taak",
-            "Eén grote demo in juni, met het hele systeem op echte data",
-            "Om de paar weken een klein werkend stuk, getoond met echte data",
-            "Strenge acceptatiecriteria voor de repetitie in augustus, nu al getekend"
+            "Maandelijks per module een ontwerpdocument, getekend door hun teamleider",
+            "Binnen een paar weken één ordersoort van begin tot eind, met echte data",
+            "Om de twee weken een demo van de nieuwe schermen, met hun voorbeelddata",
+            "Een extra repetitie in juni met echte data, en nu al getekende criteria"
           ],
-          "answer": "Om de paar weken een klein werkend stuk, getoond met echte data",
-          "why": "Als er maanden niets te controleren valt, kan een probleem tot augustus verborgen blijven. Een korte demo met echte data om de twee tot vier weken laat vroeg zien of de onderdelen werken; rapporten beschrijven alleen voortgang.",
-          "hint": "Wat zou je in april zelf kunnen zien?"
+          "answer": "Binnen een paar weken één ordersoort van begin tot eind, met echte data",
+          "why": "Een dunne versie van één ordersoort, van begin tot eind op echte data, laat binnen een paar weken zien of de onderdelen passen. Documenten en schermen met voorbeelddata kunnen kloppen terwijl de koppelingen falen, en na een repetitie in juni is er weinig hersteltijd.",
+          "hint": "Wat kan er nog misgaan nadat zo’n controle is geslaagd?"
         },
         {
           "q": "Welke van deze is een goede mijlpaal voor een kabelleggingsproject?",

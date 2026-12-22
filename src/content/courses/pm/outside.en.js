@@ -610,12 +610,12 @@ export default {
         {
           "q": "In the trust equation of Maister, Green and Galford, what sits below the line, dividing everything else?",
           "options": [
-            "Professional credibility",
-            "Self-orientation",
-            "Reliability",
-            "Intimacy"
+            "Credibility, what you say and know",
+            "Self-orientation, your own focus",
+            "Reliability, what you keep doing",
+            "Intimacy, feeling safe with you"
           ],
-          "answer": "Self-orientation",
+          "answer": "Self-orientation, your own focus",
           "why": "The more you seem focused on yourself, the more it cancels out credibility, reliability and intimacy."
         },
         {
@@ -3140,16 +3140,16 @@ export default {
           "why": "Factory acceptance test and site acceptance test."
         },
         {
-          "q": "A supplier’s plan has the design approved in March, and then nothing you can check until a go-live rehearsal in August. In between you get status reports. What do you ask for?",
+          "q": "A supplier’s plan for a new order system has the design approved in March, and then nothing you can check until a go-live rehearsal in August. In between you get status reports. The supplier says earlier checks are pointless, because the parts only come together at the end. What do you ask for?",
           "options": [
-            "A written status report every week, with a percentage per open task",
-            "One big demo in June, with the whole system running on real data",
-            "A small working piece every few weeks, shown to you with real data",
-            "Strict acceptance criteria for the August rehearsal, agreed and signed now"
+            "A monthly design document per module, reviewed and signed by their lead",
+            "Within a few weeks one order type working end to end, shown with real data",
+            "A two-weekly demo of the new screens, filled with their sample data",
+            "An extra rehearsal in June on real data, with criteria agreed and signed now"
           ],
-          "answer": "A small working piece every few weeks, shown to you with real data",
-          "why": "With nothing to check for months, a problem can stay hidden until August. A short demo with real data every two to four weeks shows early whether the parts work; reports only describe progress.",
-          "hint": "What would you be able to see for yourself in April?"
+          "answer": "Within a few weeks one order type working end to end, shown with real data",
+          "why": "A thin version of one order type, end to end on real data, shows within weeks whether the parts fit. Documents and screens with sample data can look right while the links fail, and a June rehearsal leaves little time to repair.",
+          "hint": "What could still go wrong after each check has passed?"
         },
         {
           "q": "Which of these is a good milestone for a cable-laying project?",
