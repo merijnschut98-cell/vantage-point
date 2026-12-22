@@ -90,7 +90,7 @@ export default {
       recall: [
         {
           q: 'De ene matrijs maakt een vierkante fotolijst, de andere een dicht vierkant deksel met dezelfde buitenmaat, kunststof en wanddikte. De lijst is niet meer dan een smalle rand rond een groot gat. Hoe verhouden de sluitkrachten die ze nodig hebben zich tot elkaar?',
-          options: ['Gelijk: de buitenmaat is hetzelfde, dus beide werpen dezelfde schaduw in de pers', 'Minder voor de lijst: in de opening duwt geen smelt, daar raakt staal op staal', 'Meer voor de lijst: de smelt duwt ook zijwaarts tegen de extra binnenranden', 'Minder voor de lijst: die weegt veel minder, en het gewicht bepaalt de kracht'],
+          options: ['Gelijk: de buitenmaat is hetzelfde, dus beide werpen dezelfde schaduw in de pers', 'Minder voor de lijst: in de opening duwt geen smelt, daar raakt staal op staal', 'Meer voor de lijst: de smelt duwt ook zijwaarts tegen de extra binnenranden', 'Minder voor de lijst: die is veel lichter, en het gewicht bepaalt de kracht'],
           answer: 'Minder voor de lijst: in de opening duwt geen smelt, daar raakt staal op staal',
           why: 'Het gaat om het oppervlak waarop de smelt in de persrichting drukt. In de opening raken de twee stalen helften elkaar, dus daar duwt geen smelt ze uit elkaar, en wanden die zijwaarts worden geduwd openen de matrijs niet.',
         },
@@ -1387,7 +1387,7 @@ export default {
       said: 'Wat engineers zeggen: “Dat is splay. Check eerst het dauwpunt van de droger voordat je aan het proces zit.”',
       recall: [
         {
-          q: 'Een pers zet zijn nylonklus over op een matrijs met veel meer holtes en verbruikt nu veel meer korrels per uur. De droger houdt dezelfde instellingen en de droogtrechter blijft vol. Wat verwacht je?',
+          q: 'Op een pers gaat de nylonorder nu op een matrijs met veel meer holtes, en de pers verbruikt veel meer korrels per uur. De droger houdt dezelfde instellingen en de droogtrechter blijft vol. Wat verwacht je?',
           options: ['Geen risico: de trechter blijft vol, dus een korrel droogt even lang als voorheen', 'Geen risico: de drooglucht is even heet en droog, dus het resultaat blijft hetzelfde', 'Risico: de korrels blijven langer liggen door de grotere voorraad en kunnen vergelen', 'Risico: de korrels zijn sneller door de droger en komen mogelijk nat bij de schroef'],
           answer: 'Risico: de korrels zijn sneller door de droger en komen mogelijk nat bij de schroef',
           why: 'De droogtijd volgt uit wat de droger bevat en wat de pers verbruikt. Trek je per uur meer uit dezelfde inhoud, dan zit elke korrel korter in de droge lucht.',
@@ -3414,7 +3414,7 @@ export default {
       recall: [
         {
           q: 'Een fabriek plant SMED op persen die al twee dagen per week stilstaan door te weinig orders. De projectleider rekent de besparing als vrijgekomen uren maal het machinetarief. Wat vind je daarvan?',
-          options: ['Wankel: vrije uren op een pers leveren dat geld pas op als er werk is om ze te vullen', 'Klopt: een pers kost geld per uur, dus een uur dat vrijkomt is meteen geld op de bank', 'Klopt, zelfs voorzichtig: reken een vrij uur tegen de prijs van de producten eruit', 'Zinloos: met stille dagen is er ruimte voor lange wissels, dus kortere leveren niets op'],
+          options: ['Wankel: vrije uren op een pers leveren dat geld pas op als er werk is om ze te vullen', 'Klopt: een pers kost geld per uur, dus een uur dat vrijkomt is meteen geld op de bank', 'Klopt, zelfs voorzichtig: een vrij uur is de verkoopprijs van zijn producten waard', 'Zinloos: met stille dagen is er ruimte voor lange wissels, dus kortere leveren niets op'],
           answer: 'Wankel: vrije uren op een pers leveren dat geld pas op als er werk is om ze te vullen',
           why: 'Het machinetarief geeft de waarde van een uur perstijd. Een vrijgekomen uur betaalt zich terug als er verkoopbare producten in gemaakt worden, of als het overwerk of een extra dienst vervangt; een lege pers verdient er niets mee. Kortere wissels kunnen nog wel helpen, doordat kleinere series betaalbaar worden.',
         },

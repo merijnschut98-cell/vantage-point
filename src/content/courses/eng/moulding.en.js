@@ -90,7 +90,7 @@ export default {
       recall: [
         {
           q: 'One mould makes a square picture frame, another a closed square lid with the same outer size, plastic and wall thickness. The frame is just a narrow rim around a big hole. How do the clamp forces they need compare?',
-          options: ['The same: the outer size is equal, so both cast the same shadow in the press', 'Less for the frame: no melt pushes in the opening, where the steel halves meet', 'More for the frame: the melt also pushes sideways on its extra inner edges', 'Less for the frame: it weighs much less, and weight sets the force that is needed'],
+          options: ['The same: the outer size is equal, so both cast the same shadow in the press', 'Less for the frame: no melt pushes in the opening, where the steel halves meet', 'More for the frame: the melt also pushes sideways on its extra inner edges', 'Less for the frame: it is far lighter, and weight sets the force that is needed'],
           answer: 'Less for the frame: no melt pushes in the opening, where the steel halves meet',
           why: 'What counts is the area where melt presses in the press direction. Inside the opening the two steel halves meet, so no melt pushes them apart there, and walls that are pushed sideways do not open the mould.',
         },
@@ -3414,7 +3414,7 @@ export default {
       recall: [
         {
           q: 'A plant plans SMED on presses that already stand idle two days a week for lack of orders. The project lead values the saving as freed hours times the machine rate. What do you make of it?',
-          options: ['Shaky: hours freed on a press earn that money only if there is work to put in them', 'Sound: a press has a cost per hour, so an hour that is freed is money in the bank', 'Sound, even modest: a freed hour should be valued at the price of the parts it makes', 'Empty: with idle days there is room for long changes, so short ones bring nothing'],
+          options: ['Shaky: hours freed on a press earn that money only if there is work to put in them', 'Sound: a press has a cost per hour, so an hour that is freed is money in the bank', 'Sound, even cautious: a freed hour should be valued at the price of the parts it makes', 'Empty: with idle days there is room for long changes, so short ones bring nothing'],
           answer: 'Shaky: hours freed on a press earn that money only if there is work to put in them',
           why: 'The machine rate values an hour of press time. A freed hour pays off when it makes parts that can be sold, or replaces overtime or an extra shift; an empty press earns nothing from it. Shorter changes can still help by making smaller batches affordable.',
         },
