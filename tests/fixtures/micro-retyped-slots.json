@@ -106,7 +106,7 @@
     "eng.maintenance.condition#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec): 8 / 2 = 4 weeks half-interval sum, now: where a pump that still runs but no longer supplies the needed flow stands on the P-F line (at F, the functional failure)",
     "eng.maintenance.cmms#r1": "num→mc, rewritten read-and-judge (calc rule, 21 Dec): 84 / 120 = 70% PM compliance sum, now: which open CMMS item stays out of the backlog sum (a leak report not yet reviewed, since the backlog is approved work only; jobs waiting for parts, booked into a shutdown or overdue do count)",
     "eng.maintenance.metrics#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec): 750 / 15 = 50 hours MTBF sum, now: which figure looks better when one long breakdown is booked as two stops (the MTTR, as the same downtime is spread over more failures)",
-    "eng.improve.isisnot#r0": "1.7% reject rate of the other seven cavities (400 - 280 = 120 over 7,000 parts), now: what it says when 280 of 400 rejects sit on one cavity (the defect is concentrated: look at what is special about that cavity)",
+    "eng.improve.isisnot#r0": "1.7% reject rate of the other seven cavities (400 - 280 = 120 over 7,000 parts), now: what it says when 280 of 400 rejects sit on one cavity (the defect is concentrated: look at what sets that cavity apart)",
     "eng.improve.data#r0": "3 / 0.005 = 600 rule-of-three sum (good parts needed to claim a rate under 0.5%), now: how the number of good parts needed changes with the rate you want to claim (the lower the rate, the more parts)",
     "eng.improve.doe#r0": "16 runs = 2^4 sum for 4 factors, now: what happens to the number of runs of a full factorial when a factor is added (it doubles)",
     "eng.improve.doe#r1": "40 N main effect sum ((240 + 260) / 2 - (200 + 220) / 2), now: how a main effect is found (the average at the high level minus the average at the low level)",
@@ -166,6 +166,7 @@
     "eng.moulding.tooling#r0": "15 changes x 1.5 h = 22.5 h freed sum, now: whether freed hours are money on presses that lack orders (only if there is work to fill them)",
     "eng.joining.spot#r0": "minimum nugget sum (4 x root of 2.25 mm = 6 mm), now: whether welds that pass the usual rule of thumb are approved for another carmaker (their minimum may be higher, check it)",
     "eng.joining.bolting#r0": "lowest preload sum (25 kN x 0.75 = 18.75 kN), now: whether controlling thread friction alone is enough for less preload scatter (no, the face under the head takes even more torque)",
-    "eng.joining.bonding#r0": "shear load sum (25 x 20 mm x 20 MPa = 10 kN), now: whether a longer glued plate resists being pulled off at one end (hardly, peel sits on a thin line)"
+    "eng.joining.bonding#r0": "shear load sum (25 x 20 mm x 20 MPa = 10 kN), now: whether a longer glued plate resists being pulled off at one end (hardly, peel sits on a thin line)",
+    "eng.improve.verify#r0": "num→mc, rewritten read-and-judge (calc rule, 22 Dec): 2,000 x 0.5% = 10 expected defects sum, now: what a quiet week says for a frequent defect against a rare one (far more for the frequent one)"
   }
 }

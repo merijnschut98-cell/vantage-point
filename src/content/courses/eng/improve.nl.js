@@ -675,12 +675,16 @@ export default {
       said: "Wat engineers zeggen: “Kun je het aan- en uitzetten? Zo niet, dan heb je een correlatie, geen grondoorzaak.”",
       recall: [
         {
-          q: "Het foutpercentage was vóór de fix 0,5% van de delen. Sinds de fix zijn er 2.000 delen gemaakt. Hoeveel fouten verwacht je als de fix niks deed?",
-          number: 10,
-          tolerance: 0.5,
-          unit: "fouten",
-          hint: "Vermenigvuldig de delen sinds de fix met het oude foutpercentage, geschreven als breuk.",
-          why: "2.000 × 0,005 = 10; nul zien is sterk bewijs dat de fix werkt.",
+          q: "Op dezelfde dag zijn er twee fixes ingevoerd, op twee lijnen met ongeveer dezelfde productie. Fout A kwam vele keren per dienst voor, fout B een paar keer per maand. Beide zijn een week niet gezien. Hoe sterk is die week als bewijs dat elke fix werkt?",
+          options: [
+            "Even sterk voor B als voor A: beide lijnen zagen ongeveer evenveel delen",
+            "Sterker voor A dan voor B: van A had je er intussen veel meer moeten zien",
+            "Sterker voor B dan voor A: dat een zeldzame fout wegblijft, valt meer op",
+            "Sterker voor A dan voor B: een veelvoorkomende fout is makkelijker te verhelpen",
+          ],
+          answer: "Sterker voor A dan voor B: van A had je er intussen veel meer moeten zien",
+          hint: "Stel je dezelfde week op beide lijnen voor zonder enige fix.",
+          why: "Nul zegt iets als je er anders veel had gezien. Bij een zeldzame fout kan een week door toeval rustig zijn, dus moet je langer wachten.",
         },
         {
           q: "Het team claimt de grondoorzaak te hebben gevonden. Welk bewijs overtuigt je het meest?",
@@ -852,12 +856,16 @@ export default {
       said: "Wat engineers zeggen: “Laat me niet de grafiek zien, laat me het deel zien.”",
       recall: [
         {
-          q: "Het rapport zegt dat 2% van de profielen gekrast is. Op de vloer tel je in één dienst 31 gekraste profielen op 900. Welk kraspercentage zag jij, in procenten van de getelde profielen?",
-          number: 3.4,
-          tolerance: 0.1,
-          unit: "%",
-          hint: "Deel de gekraste profielen door alle profielen die je telde, en maak er een percentage van.",
-          why: "31 / 900 = 0,034, dus 3,4%: hoger dan het rapport, dat alleen telt wat iemand opschreef.",
+          q: "De eindinspectie heeft vijftien kastdeurtjes apart gezet, elk met een kleine deuk op dezelfde plek boven het onderste scharniergat. Een collega zegt: “De scharnierboor werkt precies daar, dus die maakt de deuk.” Wat zeg je?",
+          options: [
+            "Nog niet: één bron is waarschijnlijk, maar welke dat is moet je op de route zien",
+            "Eens: de boor werkt het dichtst bij die plek, dus die zal het deurtje raken",
+            "Nog niet: vijftien deurtjes zijn te weinig om van één gezamenlijke bron te spreken",
+            "Eens: een deuk op dezelfde plek komt van een machine, dus hanteren valt af",
+          ],
+          answer: "Nog niet: één bron is waarschijnlijk, maar welke dat is moet je op de route zien",
+          hint: "Vergelijk wat er tot nu toe is gezien met wat de collega concludeert.",
+          why: "Dezelfde plek wijst op één bron, maar zegt niet welke. Ook een mal, een rek of de manier van vastpakken kan die plek raken. Volg dus de route en ga kijken.",
         },
         {
           q: "Wat betekent genchi genbutsu?",
@@ -1257,7 +1265,7 @@ export default {
             "Een lange reeks punten aan één kant van de middellijn",
             "Eén punt dat ver van de andere punten af ligt",
             "Het laatste punt is het laagste van de grafiek",
-            "Twee punten op rij die dezelfde kant op gaan",
+            "Twee punten achter elkaar die allebei dezelfde kant op gaan",
           ],
           answer: "Een lange reeks punten aan één kant van de middellijn",
           why: "Een aanhoudende reeks, als vuistregel zo’n 8 punten, ontstaat zelden door toeval.",
@@ -1440,7 +1448,7 @@ export default {
             "Het gemiddelde van de runs bij hoge A min het gemiddelde van de runs bij lage A",
             "De beste run nemen min de slechtste run van de proef",
             "Het gemiddelde van de vier runs vergelijken met de doelwaarde",
-            "De twee runs bij lage B vergelijken en de runs bij hoge B negeren",
+            "De twee runs bij lage B met elkaar vergelijken en de twee runs bij hoge B negeren",
           ],
           answer: "Het gemiddelde van de runs bij hoge A min het gemiddelde van de runs bij lage A",
           why: "Het hoofdeffect is de gemiddelde respons op het hoge niveau min het gemiddelde op het lage niveau, met alle runs.",
@@ -2414,12 +2422,16 @@ export default {
       said: "Wat operators zeggen: “Weer een kaizenweek? Vorige keer zetten ze alles om en drie maanden later stond alles weer terug.”",
       recall: [
         {
-          q: "Een kaizen-event eindigt met een 30-dagenactielijst van 16 acties. Na 30 dagen staan er nog 6 open. Welk percentage van de lijst staat nog open?",
-          number: 37.5,
-          tolerance: 0.5,
-          unit: "%",
-          hint: "Deel de open acties door het totaal op de lijst.",
-          why: "6 / 16 = 37,5%.",
+          q: "Een manager keurt een kaizen-event bij de verpakking goed. Hij zegt erbij: “Het team kan gewoon diensten blijven draaien en aanschuiven als de lijn het toelaat.” Wat antwoord je het best?",
+          options: [
+            "Neem een week extra, zodat het team het tussen de orders door kan doen",
+            "Laat engineers de dagen doen, zodat de operators aan de lijn blijven",
+            "Regel nu al vervanging, zodat het team tijdens het event van de lijn is",
+            "Maak het team dag één vrij, zodat ze de methode leren en daarna weer draaien",
+          ],
+          answer: "Regel nu al vervanging, zodat het team tijdens het event van de lijn is",
+          hint: "Bedenk wat de teamleden op elke dag van het event moeten doen.",
+          why: "Bij een event werkt een team een paar dagen achter elkaar aan één gebied. Daarvoor moet het vooraf vrijgemaakt zijn van het gewone werk, anders worden het onderbroken vergaderingen.",
         },
         {
           q: "Wat is het verschil tussen dagelijkse kaizen en een kaizen-event?",
@@ -2624,12 +2636,16 @@ export default {
       said: "Wat engineers zeggen: “Vijfentwintig dagen doorlooptijd en drie minuten werk. De rest is wachten.”",
       recall: [
         {
-          q: "De klant neemt 600 delen per dag af. Vóór de lascel tel je 3.000 delen op voorraad. Hoeveel dagen voorraad is dat?",
-          number: 5,
-          tolerance: 0.1,
-          unit: "dagen",
-          hint: "Deel de voorraad door wat de klant per dag afneemt.",
-          why: "3.000 / 600 = 5 dagen voorraad.",
+          q: "De orders voor een beugel dalen, maar bij de lascel ligt nog dezelfde stapel delen te wachten als vorige maand. Wat gebeurt er met die stapel op de tijdlijn van de kaart?",
+          options: [
+            "Het telt als minder dagen, want de klant neemt nu minder van deze delen af",
+            "Het telt als evenveel dagen, want in de stapel liggen nog even veel delen",
+            "Het telt als meer dagen, want het lassen heeft nu meer tijd nodig voor deze delen",
+            "Het telt als meer dagen, want de klant heeft langer nodig om die te gebruiken",
+          ],
+          answer: "Het telt als meer dagen, want de klant heeft langer nodig om die te gebruiken",
+          hint: "Kijk hoe een stapel delen op de kaart in tijd wordt omgerekend.",
+          why: "Voorraaddagen zijn de stapel afgezet tegen wat de klant per dag afneemt. Bij dezelfde stapel en minder vraag lopen de dagen en de productiedoorlooptijd op.",
         },
         {
           q: "Waar begin je met het lopen van de waardestroom?",

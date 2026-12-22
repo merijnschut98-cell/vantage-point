@@ -474,11 +474,11 @@ export default {
           q: "A mould with eight cavities has made 8,000 parts, with 400 rejects. Cavity 5 accounts for 280 of them. What does that tell you?",
           options: [
             "The defect is spread evenly, so look at the material first",
-            "The defect is concentrated: look at what is special about cavity 5",
+            "The defect is concentrated: look at what sets cavity 5 apart",
             "The eight cavities are failing alike, so the whole mould is worn",
             "Cavity 5 is the best cavity, because it is checked most closely",
           ],
-          answer: "The defect is concentrated: look at what is special about cavity 5",
+          answer: "The defect is concentrated: look at what sets cavity 5 apart",
           why: "With most rejects on one cavity, the defect is local. A cause shared by every cavity would spread them evenly.",
         },
         {
@@ -675,12 +675,16 @@ export default {
       said: "What engineers say: “Can you turn it on and off? If not, you’ve got a correlation, not a root cause.”",
       recall: [
         {
-          q: "The defect rate before the fix was 0.5% of parts. Since the fix, 2,000 parts have been made. How many defects would you expect if the fix did nothing?",
-          number: 10,
-          tolerance: 0.5,
-          unit: "defects",
-          hint: "Multiply the parts made since the fix by the old defect rate, written as a fraction.",
-          why: "2,000 × 0.005 = 10; seeing zero is strong evidence the fix works.",
+          q: "Two fixes went in on the same day, on two lines with about the same output. Defect A used to turn up many times a shift, defect B a few times a month. Neither has been seen for a week. How strong is that week as proof that each fix works?",
+          options: [
+            "As strong for B as for A: both lines have seen about as many parts",
+            "Stronger for A than for B: by now you would have seen many more of A",
+            "Stronger for B than for A: a rare defect staying away is more striking",
+            "Stronger for A than for B: a common defect has a cause that is easier to fix",
+          ],
+          answer: "Stronger for A than for B: by now you would have seen many more of A",
+          hint: "Picture the same week on both lines with no fix at all.",
+          why: "Zero tells you something when you would otherwise have seen plenty. A rare defect can stay away for a week by chance, so it needs a longer wait.",
         },
         {
           q: "A team claims to have found the root cause. Which evidence convinces you most?",
@@ -698,10 +702,10 @@ export default {
           options: [
             "Read the machine 4 8D report aloud at the board to the operators",
             "Check the customer’s complaint data for machines 5 and 6",
-            "Check whether the same cause is there and apply the fix there too",
+            "See if the same cause is there and apply the fix there too",
             "Compare the results of the operators on the three machines",
           ],
-          answer: "Check whether the same cause is there and apply the fix there too",
+          answer: "See if the same cause is there and apply the fix there too",
           why: "The same cause often lives on sister equipment and similar designs.",
         },
         {
@@ -852,12 +856,16 @@ export default {
       said: "What engineers say: “Don’t show me the chart, show me the part.”",
       recall: [
         {
-          q: "The report says 2% of profiles are scratched. On the floor you count 31 scratched profiles out of 900 in one shift. What scratch rate did you see, in percent of the profiles counted?",
-          number: 3.4,
-          tolerance: 0.1,
-          unit: "%",
-          hint: "Divide the scratched profiles by all the profiles you counted, then turn it into a percentage.",
-          why: "31 / 900 = 0.034, so 3.4%: higher than the report, which only counts what someone wrote down.",
+          q: "Final inspection has set aside fifteen cabinet doors, each with a small dent in the same spot above the lower hinge hole. A colleague says: “The hinge drill works right there, so it makes the dent.” What do you say?",
+          options: [
+            "Not yet: one source is likely, but you have to see on the route which it is",
+            "Agreed: the drill works closest to that spot, so it must be what hits the door",
+            "Not yet: fifteen doors are too few to say that the dents share one source",
+            "Agreed: a dent in the same spot comes from a machine, so handling is ruled out",
+          ],
+          answer: "Not yet: one source is likely, but you have to see on the route which it is",
+          hint: "Compare what has been observed so far with what the colleague concludes.",
+          why: "The same spot points to one source, but it does not say which. A fixture, a rack or a way of holding the door can mark it too, so follow the route and look.",
         },
         {
           q: "What does genchi genbutsu mean?",
@@ -1260,7 +1268,7 @@ export default {
             "A long run of points on one side of the centre line",
             "One point lying far away from the other points",
             "The last point being the lowest on the chart",
-            "Two points in a row moving in the same direction",
+            "Two points in a row that both move in the same direction",
           ],
           answer: "A long run of points on one side of the centre line",
           why: "A sustained run, about 8 points as a rule of thumb, is unlikely by chance.",
@@ -1443,7 +1451,7 @@ export default {
             "Average the runs at high A, then subtract the average of the runs at low A",
             "Take the best run and subtract the worst run of the test",
             "Average the four runs and compare that average with the target",
-            "Compare the two runs at low B and ignore the runs at high B",
+            "Compare the two runs at low B with one another and set aside the two at high B",
           ],
           answer: "Average the runs at high A, then subtract the average of the runs at low A",
           why: "The main effect is the average response at the high level minus the average at the low level, using all runs.",
@@ -1452,7 +1460,7 @@ export default {
           q: "A higher temperature helps at low pressure but hurts at high pressure. What kind of effect between the two factors is this?",
           options: [
             "Two large main effects that you can simply add up for any setting",
-            "Confounding: the two factors were changed at the same time by mistake",
+            "Confounding: the two factors were changed together in the same runs by mistake",
             "An interaction: the effect of one factor depends on the level of the other",
             "Noise: the factors cancel one another out in the repeated runs",
           ],
@@ -2411,12 +2419,16 @@ export default {
       said: "What operators say: “Another kaizen week? Last time they moved everything and three months later it was all back.”",
       recall: [
         {
-          q: "A kaizen event ends with a 30-day action list of 16 actions. After 30 days, 6 are still open. What percentage of the list is still open?",
-          number: 37.5,
-          tolerance: 0.5,
-          unit: "%",
-          hint: "Divide the open actions by the total on the list.",
-          why: "6 / 16 = 37.5%.",
+          q: "A manager approves a kaizen event in the packing area. He adds: “The team can stay on their normal shifts and join when the line allows it.” What is the best reply?",
+          options: [
+            "Add a week, so that the team can fit the event in around the orders",
+            "Let engineers run the days, so that the operators can stay on the line",
+            "Arrange cover now, so that the team is off the line during the event",
+            "Free the team on day one, so that they learn the method and then do shifts",
+          ],
+          answer: "Arrange cover now, so that the team is off the line during the event",
+          hint: "Think about what the people in the team have to do on each day of the event.",
+          why: "An event is a team working on one area for a few days in a row. They have to be released from their normal work beforehand, or the days turn into interrupted meetings.",
         },
         {
           q: "What is the difference between daily kaizen and a kaizen event?",
@@ -2621,12 +2633,16 @@ export default {
       said: "What engineers say: “Twenty-five days of lead time and three minutes of work. The rest is waiting.”",
       recall: [
         {
-          q: "The customer takes 600 parts a day. In front of the welding cell you count 3,000 parts in stock. How many days of stock is that?",
-          number: 5,
-          tolerance: 0.1,
-          unit: "days",
-          hint: "Divide the stock by what the customer takes per day.",
-          why: "3,000 / 600 = 5 days of stock.",
+          q: "Orders for a bracket drop, but a walk past the welding cell shows the same pile of parts waiting there as last month. What happens to that pile on the timeline of the map?",
+          options: [
+            "It counts as fewer days, as the customer now takes fewer of these parts",
+            "It counts as the same days, as the pile still holds as many parts as before",
+            "It counts as more days, as welding now spends longer on these parts",
+            "It counts as more days, as the customer now needs longer to use it up",
+          ],
+          answer: "It counts as more days, as the customer now needs longer to use it up",
+          hint: "Look at how a pile of parts is turned into time on the map.",
+          why: "Stock days are the pile set against what the customer takes each day. With the same pile and lower demand, the days and the production lead time go up.",
         },
         {
           q: "Where do you start walking the value stream?",
