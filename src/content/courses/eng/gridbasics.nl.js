@@ -111,7 +111,7 @@ export default {
         {
           q: 'Een installateur wil het verwarmingselement in een elektrische boiler vervangen door een element met veel meer vermogen. Er moet evenveel water warm worden en warmteverlies telt niet mee. Wat verandert er?',
           options: [
-            'Hij vraagt meer kW, evenveel tijd als eerst, dus een vulling kost nu veel meer kWh',
+            'Hij vraagt meer kW, net zo lang als eerst, dus een vulling kost nu veel meer kWh',
             'Hij vraagt meer kW, maar heel kort, dus een vulling kost nu veel minder kWh',
             'Hij vraagt meer kW, korter dan eerst, dus een vulling kost ongeveer evenveel kWh',
             'Hij vraagt meer kW, korter dan eerst, dus de zekering heeft het wat makkelijker',

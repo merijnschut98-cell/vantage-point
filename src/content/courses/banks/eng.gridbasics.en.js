@@ -39,7 +39,7 @@ export default {
       level: 2,
       source: { lesson: 'eng.gridbasics.load', quote: 'The ratio kW / kVA is the power factor, usually 0.9 to 1 for homes' },
       q: 'A planner checks the room on a transformer by adding up the kW of new machines with motors and comparing that with its kVA rating. What is wrong with that?',
-      options: ['The transformer carries more than the useful kW, so there is less room than it seems', 'Motors send part of their kW back into the grid, so the transformer has room to spare', 'The kVA of a transformer are counted per year, so the kW say little about the room', 'Nothing is wrong, since kVA is just the grid operators’ word for the same kW'],
+      options: ['The transformer carries more than the useful kW, so there is less room than it seems', 'Motors send part of their useful kW back into the grid, so the transformer has room to spare', 'The kVA of a transformer are counted per year, so the kW say little about the room', 'Nothing is wrong, since kVA is just the grid operators’ word for the same kW'],
       answer: 'The transformer carries more than the useful kW, so there is less room than it seems',
       why: 'A transformer carries the apparent power in kVA, including a part that does no useful work. With motors that is more than the kW, so adding up kW overstates the room.',
     },

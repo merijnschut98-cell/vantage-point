@@ -39,7 +39,7 @@ export default {
       level: 2,
       source: { lesson: 'eng.gridbasics.load', quote: 'De verhouding kW / kVA heet de arbeidsfactor (cos φ), voor woningen meestal 0,9 tot 1' },
       q: 'Een netplanner kijkt hoeveel ruimte een trafo heeft: hij telt de kW van nieuwe machines met motoren op en vergelijkt dat met het vermogen in kVA. Wat gaat hier mis?',
-      options: ['De trafo voert meer dan de nuttige kW, dus is er minder ruimte dan het lijkt', 'Motoren sturen een deel van hun kW terug het net in, dus de trafo houdt ruimte over', 'De kVA van een trafo gelden per jaar, dus de kW zeggen weinig over de ruimte', 'Er gaat niets mis, want kVA is gewoon het woord van netbeheerders voor kW'],
+      options: ['De trafo voert meer dan de nuttige kW, dus is er minder ruimte dan het lijkt', 'Motoren sturen een deel van hun nuttige kW terug het net in, dus de trafo houdt ruimte over', 'De kVA van een trafo gelden per jaar, dus de kW zeggen weinig over de ruimte', 'Er gaat niets mis, want kVA is gewoon het woord van netbeheerders voor kW'],
       answer: 'De trafo voert meer dan de nuttige kW, dus is er minder ruimte dan het lijkt',
       why: 'Een trafo voert het schijnbare vermogen in kVA, inclusief een deel dat geen nuttig werk doet. Bij motoren is dat meer dan de kW, dus wie kW optelt, schat de ruimte te hoog.',
     },
