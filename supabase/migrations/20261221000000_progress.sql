@@ -5,6 +5,8 @@
 -- Live also has: the foreign key ON DELETE CASCADE (an account deleted in Auth takes its row along),
 -- no default on state, and trigger progress_touch (BEFORE INSERT OR UPDATE, touch_progress()) that sets
 -- updated_at. The trigger is not created here; it exists live and this file does not touch it.
+-- Applied 22 Dec 2026 after Push B (v757): changed nothing; the re-run check was identical. Security advisor:
+-- only "leaked password protection disabled" (Auth setting; sign-in is by emailed code).
 --
 -- pg_policies prints the source expression ((select auth.uid()) = user_id) as
 -- (( SELECT auth.uid() AS uid) = user_id); supabase/checks/progress.sql expects that form.
