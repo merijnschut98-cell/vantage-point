@@ -337,12 +337,16 @@ export default {
       "said": "What you hear on projects: “Let us just vote, then we know what the team thinks.”",
       "recall": [
         {
-          "q": "Two outputs: lead time (weight 10) and complaints (weight 5). A candidate scores 3 on lead time and 9 on complaints. What is its total?",
-          "number": 75,
-          "tolerance": 0.5,
-          "unit": "",
-          "why": "3 × 10 + 9 × 5 = 30 + 45 = 75. You multiply the score by the weight per output and then add up.",
-          "hint": "Multiply per output and add up."
+          "q": "A team fills in a cause-and-effect matrix for complaints about late deliveries. After ten minutes nearly every cell holds a 9, and the four candidates end a few points apart. What do you do?",
+          "options": [
+            "Plan an improvement action for each of the four high-scoring causes",
+            "Raise the weight of the top outcome until one candidate stands clear",
+            "Score the cells again and write next to each one which data it rests on",
+            "Report the candidate with the highest total as the cause that the data prove"
+          ],
+          "answer": "Score the cells again and write next to each one which data it rests on",
+          "why": "A 9 almost everywhere means the scores were not thought through, so the totals tell nothing apart. Scoring again with data and a reason per cell makes the matrix useful; changing weights steers the result, and a top total from these scores proves nothing.",
+          "hint": "Ask yourself what it says when a tool meant to separate candidates hardly separates them."
         },
         {
           "q": "After the fishbone session the team votes with three dots each. The design manager’s cause gets the most dots. What does that vote tell you?",
@@ -565,12 +569,16 @@ export default {
           "why": "For a cut-over, risks, dependencies and the fit-gap are the right work. The returns cause is close and wins if the 20% returns are the reason for the move; the pareto and the training plan do not answer the question."
         },
         {
-          "q": "The acceptance list has 40 criteria: 31 fit as delivered, 6 fit after a change and 3 do not. What percentage fits as delivered?",
-          "number": 77.5,
-          "tolerance": 0.1,
-          "unit": "%",
-          "why": "31 ÷ 40 = 0.775, so 77.5%. The 6 and the 3 each need a decision; they do not count as “fits”.",
-          "hint": "Divide 31 by 40."
+          "q": "A fit-gap has 50 requirements: 34 fit as delivered, 11 fit after a change and 5 do not fit. What share of the requirements still needs a decision?",
+          "options": [
+            "10%",
+            "32%",
+            "47%",
+            "68%"
+          ],
+          "answer": "32%",
+          "why": "Both the 11 changes and the 5 gaps need a decision: 16 of 50 is 32%. 10% counts only the gaps, 68% is the share that fits as delivered and 47% sets the 16 against the 34.",
+          "hint": "Ask which requirements still leave a choice open."
         },
         {
           "q": "Risks: migration of 120 requests (probability 3, impact 5), planners not trained (probability 4, impact 3), interface late (probability 2, impact 4). In which order do they get attention?",
@@ -1012,12 +1020,16 @@ export default {
       "said": "What you hear on projects: “They are all separate causes. Everything is equally important.”",
       "recall": [
         {
-          "q": "The bars of a pareto are 68, 54, 30, 22, 12, 8 and 6 (total 200). At which cumulative percentage is the line after the second bar?",
-          "number": 61,
-          "tolerance": 0.5,
-          "unit": "%",
-          "why": "68 + 54 = 122 and 122 ÷ 200 = 0.61, so 61%. The line adds up the bars from left to right.",
-          "hint": "Add the first two bars and divide by the total."
+          "q": "A pareto of 150 failed home visits has bars of 54, 39, 24, 18, 9 and 6. Where does the cumulative line stand at the third bar?",
+          "options": [
+            "16%",
+            "22%",
+            "62%",
+            "78%"
+          ],
+          "answer": "78%",
+          "why": "54 + 39 + 24 = 117 and 117 ÷ 150 = 78%. 16% is the third bar on its own, 62% stops at the second bar and 22% is what lies to the right of the third bar.",
+          "hint": "The line is a running total, read as a share of all the cases."
         },
         {
           "q": "What does the line in a pareto chart show?",
@@ -1212,12 +1224,16 @@ export default {
       "said": "What you hear on projects: “We already have the figures, it is just a few percent per region.”",
       "recall": [
         {
-          "q": "A team counted 120 returned quotes: wrong tariff 42, missing site data 30, wrong customer details 24, discount not approved 12, template 8, other 4. What cumulative percentage do the first three have together?",
-          "number": 80,
-          "tolerance": 0.5,
-          "unit": "%",
-          "why": "42 + 30 + 24 = 96 and 96 ÷ 120 = 0.80, so 80%. Add first, then divide by the total of 120.",
-          "hint": "Add the first three and divide by 120."
+          "q": "A team counted why 250 permit requests were rejected: other 45, wrong fee 25, missing drawing 80, wrong address 40, unsigned form 60. In a correctly built pareto, where does the cumulative line stand after the third bar?",
+          "options": [
+            "60%",
+            "72%",
+            "74%",
+            "88%"
+          ],
+          "answer": "72%",
+          "why": "Sort first, with “other” last: 80, 60, 40, 25, 45. The first three are 180 of 250, so 72%. 74% puts “other” third by its size, 60% adds the first three as listed and 88% leaves “other” out of the total.",
+          "hint": "Think about which order the bars go in before you add anything."
         },
         {
           "q": "Of the 30 quotes with missing site data, 24 come from region North, which supplies 25% of all requests. What do you read from this?",
@@ -1452,12 +1468,16 @@ export default {
           "why": "The sponsor counts lead time, so days; inside your scope that is design capacity, with a plan around the permit. By count is the close alternative and wins if the goal counts complaints or rework."
         },
         {
-          "q": "Design capacity causes 54 late requests with an average delay of 5 days; the total is 924 lost days. What percentage of the lost days is that?",
-          "number": 29.2,
-          "tolerance": 0.3,
-          "unit": "%",
-          "why": "54 × 5 = 270 days and 270 ÷ 924 = 0.292, so 29.2%. First multiply by the delay, then divide by the total.",
-          "hint": "Multiply 54 by 5 and divide by 924."
+          "q": "Late site visits: 40 had no access (4 lost days each), 20 missed a permit (9 days each) and 60 had a wrong phone number (1 day each). What share of the lost days does the permit bar have?",
+          "options": [
+            "17%",
+            "22%",
+            "45%",
+            "64%"
+          ],
+          "answer": "45%",
+          "why": "Lost days are 160, 180 and 60, together 400; the permit has 180, so 45%. 17% uses the counts only, 64% uses the days per case only and 22% adds count and days instead of multiplying.",
+          "hint": "A weighted bar combines how often with how heavy."
         },
         {
           "q": "In a pareto the “other” bar is 30%, larger than the first named bar. What do you do?",
@@ -1669,12 +1689,16 @@ export default {
           "why": "Narrowing with an explanation to the board is honest and gives the two categories the effort. A wide scope with priority is the close alternative and wins if the board requires the wide scope and the effort is split anyway."
         },
         {
-          "q": "The goal is to go from 33% to 15% late requests, with 600 requests per half year. Now 200 are late. How many late requests must disappear?",
-          "number": 110,
-          "tolerance": 1,
-          "unit": "",
-          "why": "15% of 600 is 90, so 200 − 90 = 110. That is 55% of the current late requests.",
-          "hint": "Compute 15% of 600 and subtract from 200."
+          "q": "A team wants the share of rejected invoices down from 25% to 10%, with 480 invoices a quarter. The two biggest categories hold 90 of today’s rejections. If nothing else changes, what share of those 90 must the two fixes remove at least?",
+          "options": [
+            "53%",
+            "60%",
+            "75%",
+            "80%"
+          ],
+          "answer": "80%",
+          "why": "Today 120 are rejected and the goal allows 48, so 72 must go: 72 of 90 is 80%. 53% takes the 48 that may remain, 60% sets the 72 against all 120 and 75% is the share the two categories have of the rejections.",
+          "hint": "First find how many must go, then see where they have to come from."
         },
         {
           "q": "A pareto shows seven bars of 10 to 18% and no bend. The sponsor asks for an improvement plan per bar. What do you say?",
@@ -2104,12 +2128,16 @@ export default {
       "said": "What you hear on projects: “Put it in a chart, then we will see.”",
       "recall": [
         {
-          "q": "Paper and e-mail: 120 requests, 60 late. Online: 180 requests, 40 late. What percentage of the online requests is late?",
-          "number": 22.2,
-          "tolerance": 0.2,
-          "unit": "%",
-          "why": "40 ÷ 180 = 0.222, so 22.2%. You divide the late requests by the number of requests of that group, not by the total of 300.",
-          "hint": "Divide 40 by 180."
+          "q": "Last month 49 of the 140 counter requests were late, and 42 of the 210 app requests. What share of the counter requests was late?",
+          "options": [
+            "14%",
+            "26%",
+            "35%",
+            "54%"
+          ],
+          "answer": "35%",
+          "why": "49 of 140 is 35%, divided by the size of its own group. 14% divides by all 350 requests, 26% is the late share of both channels together and 54% is the counter’s part of all 91 late requests.",
+          "hint": "Ask which group the share belongs to."
         },
         {
           "q": "A scatter plot of 10 weeks shows the wait at design rising from 1.5 to 6.4 days as the queue grows from 20 to 65 requests, with dots close to a line. What do you read?",
@@ -2577,12 +2605,16 @@ export default {
           "why": "Two levels let cost and reversibility decide what you must show. The highest level for both is the close alternative and wins if the organisation has one audit rule for all decisions; the rest leaves the costliest choice untested."
         },
         {
-          "q": "A six-week pilot with two temporary designers costs 2 × €95,000 × 6/52. How much is that in euros, rounded to a hundred?",
-          "number": 21900,
-          "tolerance": 100,
-          "unit": "€",
-          "why": "2 × 95,000 = 190,000 a year; × 6/52 = 21,923, rounded €21,900. That is about 8% of €285,000, the cost of a year for the three permanent staff.",
-          "hint": "Compute 190,000 times 6 divided by 52."
+          "q": "A planner costs €78,000 a year, and a temporary one about the same per week worked. What does a six-week pilot with three temporary planners cost?",
+          "options": [
+            "€4,500",
+            "€9,000",
+            "€27,000",
+            "€117,000"
+          ],
+          "answer": "€27,000",
+          "why": "3 × 78,000 × 6/52 = €27,000. €9,000 is one planner, €4,500 is one week with three planners and €117,000 counts the six weeks as six months.",
+          "hint": "Turn the yearly cost into the cost of the weeks actually worked."
         },
         {
           "q": "The design director, the highest paid in the room, says in advance that the cause is staffing. How do you handle it?",
@@ -2773,12 +2805,16 @@ export default {
       "said": "What you hear on projects: “Every step is needed, otherwise it would not be there.”",
       "recall": [
         {
-          "q": "Of the 3.5 hours of work, 1.5 hours is value-adding. What percentage of the process time is that?",
-          "number": 42.9,
-          "tolerance": 0.2,
-          "unit": "%",
-          "why": "1.5 ÷ 3.5 = 0.429, so 42.9%. That is the share of the work, not of the time.",
-          "hint": "Divide 1.5 by 3.5."
+          "q": "A claim takes 8 hours of work and has a lead time of 56 hours. Of the work, 2.8 hours add value. What share of the process time adds value?",
+          "options": [
+            "5%",
+            "35%",
+            "54%",
+            "65%"
+          ],
+          "answer": "35%",
+          "why": "Process time is the 8 hours of work: 2.8 ÷ 8 = 35%. 5% divides by the lead time, 65% is the work that adds no value and 54% sets the 2.8 against the other 5.2 hours.",
+          "hint": "Check which time the question divides by."
         },
         {
           "q": "The lead time is 72 hours, of which 1.5 hours is value-adding. What percentage of the lead time is that, to one decimal?",
@@ -2988,12 +3024,16 @@ export default {
       "said": "What you hear on projects: “Put a cap on the number of open requests, then the lead time is shorter by itself.”",
       "recall": [
         {
-          "q": "The lead time is 72 hours, the process time 3.5 hours. What percentage of the lead time is waiting, to one decimal?",
-          "number": 95.1,
-          "tolerance": 0.2,
-          "unit": "%",
-          "why": "72 − 3.5 = 68.5 hours of waiting and 68.5 ÷ 72 = 0.951, so 95.1%. It is the complement of the share of work.",
-          "hint": "Subtract the process time from 72 and divide by 72."
+          "q": "A permit request has a lead time of 6 working days of 8 hours. The work on it takes 12 hours. What share of the lead time is waiting?",
+          "options": [
+            "25%",
+            "33%",
+            "75%",
+            "92%"
+          ],
+          "answer": "75%",
+          "why": "6 days are 48 working hours, so 36 are waiting: 36 ÷ 48 = 75%. 25% is the share of the work, 33% sets the work against the waiting and 92% counts days of 24 hours.",
+          "hint": "Put lead time and work in the same unit first."
         },
         {
           "q": "Requests arrive evenly and design picks them up once a week, over five working days. How many working days does a request wait on average for the batch?",
@@ -3193,12 +3233,16 @@ export default {
       "said": "What you hear on projects: “We are at 90%, that is efficient, is it not?”",
       "recall": [
         {
-          "q": "Three designers with 28 productive hours give 84 hours of capacity. The demand is 30 requests of 2.5 hours. What utilisation is that, in percent to one decimal?",
-          "number": 89.3,
-          "tolerance": 0.2,
-          "unit": "%",
-          "why": "30 × 2.5 = 75 hours and 75 ÷ 84 = 0.893, so 89.3%. Demand divided by capacity.",
-          "hint": "Compute the demand in hours first and divide by 84."
+          "q": "A test step has three testers with 32 productive hours each. Every week 36 jobs arrive that take 2 hours each. What is the utilisation of the step?",
+          "options": [
+            "38%",
+            "75%",
+            "133%",
+            "225%"
+          ],
+          "answer": "75%",
+          "why": "Demand is 36 × 2 = 72 hours, capacity 3 × 32 = 96 hours: 72 ÷ 96 = 75%. 38% counts jobs instead of hours, 133% divides the wrong way round and 225% forgets two of the testers.",
+          "hint": "Put demand and capacity in hours per week before you compare them."
         },
         {
           "q": "The design team’s utilisation rises from 80% to 90%, with the same variation. What happens roughly to the average wait?",
@@ -3412,12 +3456,16 @@ export default {
           "why": "Two cheap moves deliver 3.0 days and change the stream. Extra design is the close alternative and wins if the constraint still limits after the first two and the sponsor will pay the €33,000; doing all four spreads attention, crew planning is local."
         },
         {
-          "q": "Design has 75 hours of demand per week. How many hours of capacity are needed for a utilisation of 80%?",
-          "number": 93.75,
-          "tolerance": 0.3,
-          "unit": "hours",
-          "why": "75 ÷ 0.8 = 93.75 hours. That is 9.75 hours more than the current 84 hours, about 0.35 fte at 28 hours.",
-          "hint": "Divide the demand by 0.8."
+          "q": "A desk has 60 hours of demand a week and 68 hours of capacity. You want it to run at 75% utilisation. How many extra hours of capacity does that take?",
+          "options": [
+            "12 hours",
+            "17 hours",
+            "20 hours",
+            "80 hours"
+          ],
+          "answer": "12 hours",
+          "why": "60 ÷ 0.75 = 80 hours are needed and 68 are there, so 12 extra. 80 is the total, 20 counts from the demand instead of the capacity and 17 adds 25% of the current capacity.",
+          "hint": "Find the capacity that fits the target, then compare it with what is there."
         },
         {
           "q": "The board judges planners on a utilisation of 95%. In the future state you want to plan design at 80%. What do you tell the sponsor?",
