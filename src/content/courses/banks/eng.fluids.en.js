@@ -89,9 +89,9 @@ export default {
         quote: 'Roughness is the height of the bumps on the inside wall.'
       },
       q: 'The pump of a new stainless line cannot reach the design flow. The inside of the welds turned out rough and crusty because no shielding gas was used when welding. Why do these welds cost flow?',
-      options: ['The welds make the liquid more viscous at the wall, so the friction factor and the pressure loss go up', 'The welds raise the wall roughness and with it the friction factor, so the same flow loses more pressure', 'The welds raise the wall roughness, but stainless is so smooth that a few welds hardly count, so check the pump', 'The welds raise the wall roughness, but that counts in laminar flow and not in turbulent flow, so look at the bends'],
+      options: ['The welds make the liquid more viscous at the wall, so the friction factor and the pressure loss go up', 'The welds raise the wall roughness and with it the friction factor, so the same flow loses more pressure', 'The welds raise the wall roughness, but the pressure lost at a weld comes back just after it, so check the pump', 'The welds raise the wall roughness, but that counts in laminar flow and not in turbulent flow, so look at the bends'],
       answer: 'The welds raise the wall roughness and with it the friction factor, so the same flow loses more pressure',
-      why: 'Roughness is the height of the bumps on the inside wall. At the same bore, a higher roughness raises the friction factor, so the same flow loses more pressure. Drawn stainless is among the smoothest pipes there is; rough welds undo that, and in a food line they also hold product, which is a hygiene problem.',
+      why: 'Roughness is the height of the bumps on the inside wall. At the same bore, a higher roughness raises the friction factor, so the same flow loses more pressure. Drawn stainless is among the smoothest pipes there is; rough welds undo that, and in a food line they also hold product, which is a hygiene problem. Pressure lost to friction does not come back further on.',
       hint: 'Think about what the pump has to overcome and what that depends on.'
     },
     {

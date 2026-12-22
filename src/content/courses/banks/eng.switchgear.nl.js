@@ -139,7 +139,7 @@ export default {
       level: 2,
       source: { lesson: 'eng.switchgear.automation', quote: 'een afstandsbediende schakelaar de ring in stukken verdeelt' },
       q: 'Een netbeheerder heeft op een ring afstandsbediende schakelaars geplaatst. Na een kabelstoring zit een winkel op die ring na twee uur nog zonder stroom, en een manager zegt dat de schakelaars gefaald hebben. Wat is de waarschijnlijkste verklaring?',
-      options: ['De winkel zit op het gestoorde stuk, dat uit blijft tot het is hersteld of langs een andere weg gevoed', 'Een schakelaar moet gefaald hebben, want met afstandsbediening is de hele ring binnen minuten terug', 'De ring herstelt zich niet zelf, dus er moet een monteur langs voordat een winkel terug is', 'De regelkamer wacht eerst op de reparatie van de kabel, zodat de hele ring in één keer weer stroom krijgt'],
+      options: ['De winkel zit op het gestoorde stuk, dat uit blijft tot het is hersteld of langs een andere weg gevoed', 'Een schakelaar moet gefaald hebben, want met afstandsbediening is de hele ring binnen minuten terug', 'De ring herstelt zich niet zelf, dus er moet een monteur langs voordat er ook maar één winkel terug is', 'De regelkamer wacht eerst op de reparatie van de kabel, zodat de hele ring in één keer weer stroom krijgt'],
       answer: 'De winkel zit op het gestoorde stuk, dat uit blijft tot het is hersteld of langs een andere weg gevoed',
       why: 'Afstandsbediende schakelaars verdelen de ring in stukken. De regelkamer zet het gestoorde stuk vrij en voedt de andere binnen minuten weer, maar de klanten op het gestoorde stuk zelf blijven uit. De winst zit in het aantal klanten dat snel terug is, niet in elke klant.',
     },

@@ -254,7 +254,7 @@ export default {
       level: 1,
       source: { lesson: 'eng.gridbasics.roles', quote: 'Netbeheerders sturen op de jaarlijkse uitvalduur per klant, in de wandeling de uitvalminuten' },
       q: 'Twee regionale netbeheerders hadden vorig jaar elk 30 miljoen klantminuten storing. Netbeheerder A heeft drie keer zoveel klanten als netbeheerder B. Wie deed het beter op het uitvalcijfer waarop netbeheerders sturen?',
-      options: ['Geen van beide: het cijfer is het totaal aan klantminuten, en beide hadden er 30 miljoen', 'B: die heeft minder klanten, dus er kunnen minder mensen zonder stroom hebben gezeten', 'B: het telt per klant, dus in een kleinere groep krijgt een klant minder van het totaal', 'A: het cijfer is minuten per klant, en A verdeelt ze over meer klanten, dus is zijn cijfer lager'],
+      options: ['Geen van beide: het cijfer is het totaal aan klantminuten, en beide hadden er 30 miljoen', 'B: die heeft minder klanten, dus er kunnen minder mensen zonder stroom hebben gezeten', 'B: er zijn minder klanten om de minuten over te verdelen, dus elke klant kreeg een kleiner deel', 'A: het cijfer is minuten per klant, en A verdeelt ze over meer klanten, dus is zijn cijfer lager'],
       answer: 'A: het cijfer is minuten per klant, en A verdeelt ze over meer klanten, dus is zijn cijfer lager',
       why: 'De uitvalminuten per klant zijn de klantminuten van een jaar gedeeld door het aantal klanten. Bij hetzelfde totaal heeft de netbeheerder met meer klanten het lagere gemiddelde, dus zijn klanten zaten gemiddeld korter zonder stroom. Het totaal alleen vergelijkt netbeheerders van verschillende omvang niet.',
     },

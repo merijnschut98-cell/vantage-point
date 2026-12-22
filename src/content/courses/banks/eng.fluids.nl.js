@@ -89,9 +89,9 @@ export default {
         quote: 'Wandruwheid (roughness) is de hoogte van de oneffenheden op de binnenwand.'
       },
       q: 'De pomp van een nieuwe rvs-leiding haalt het ontwerpdebiet niet. De binnenkant van de lassen bleek ruw en korstig omdat er bij het lassen geen beschermgas is gebruikt. Waardoor gaat door deze lassen debiet verloren?',
-      options: ['De lassen maken de vloeistof langs de wand stroperiger, dus stijgt de wrijvingsfactor en het drukverlies', 'De lassen verhogen de wandruwheid en daarmee de wrijvingsfactor, dus hetzelfde debiet verliest meer druk', 'De lassen verhogen de wandruwheid, maar rvs is zo glad dat een paar lassen amper meetellen, dus zoek bij de pomp', 'De lassen verhogen de wandruwheid, maar die telt bij laminaire stroming en niet bij turbulente, dus kijk naar de bochten'],
+      options: ['De lassen maken de vloeistof bij de wand stroperiger, dus stijgen wrijvingsfactor en drukverlies', 'De lassen verhogen de wandruwheid en daarmee de wrijvingsfactor, dus hetzelfde debiet verliest meer druk', 'De lassen verhogen de wandruwheid, maar de druk die een las kost komt er direct achter terug, dus zoek bij de pomp', 'De lassen verhogen de wandruwheid, maar die telt bij laminaire stroming en niet bij turbulente, dus kijk naar de bochten'],
       answer: 'De lassen verhogen de wandruwheid en daarmee de wrijvingsfactor, dus hetzelfde debiet verliest meer druk',
-      why: 'Wandruwheid is de hoogte van de oneffenheden op de binnenwand. Bij dezelfde doorsnede geeft een hogere ruwheid een hogere wrijvingsfactor, dus hetzelfde debiet verliest meer druk. Getrokken rvs is een van de gladste buizen die er zijn; ruwe lassen maken dat ongedaan, en in een voedingsleiding houden ze ook product vast, wat een hygiëneprobleem is.',
+      why: 'Wandruwheid is de hoogte van de oneffenheden op de binnenwand. Bij dezelfde doorsnede geeft een hogere ruwheid een hogere wrijvingsfactor, dus hetzelfde debiet verliest meer druk. Getrokken rvs is een van de gladste buizen die er zijn; ruwe lassen maken dat ongedaan, en in een voedingsleiding houden ze ook product vast, wat een hygiëneprobleem is. Druk die door wrijving verloren gaat, komt verderop niet terug.',
       hint: 'Bedenk wat de pomp moet overwinnen en waar dat van afhangt.'
     },
     {

@@ -254,7 +254,7 @@ export default {
       level: 1,
       source: { lesson: 'eng.gridbasics.roles', quote: 'Operators track outage minutes per customer per year, officially the annual outage duration' },
       q: 'Two regional operators each had 30 million customer minutes of outage last year. Operator A has three times as many customers as operator B. Which did better on the outage figure that operators track?',
-      options: ['Neither: the figure is the total of customer minutes, and both had 30 million', 'B: it has fewer customers, so fewer people can have been without power', 'B: it is counted per customer, so with a smaller group a customer gets less of the total', 'A: the figure is minutes per customer, and A spreads them over more, so its figure is lower'],
+      options: ['Neither: the figure is the total of customer minutes, and both had 30 million', 'B: it has fewer customers, so fewer people can have been without power', 'B: there are fewer customers to divide the minutes over, so each customer had fewer of them', 'A: the figure is minutes per customer, and A spreads them over more, so its figure is lower'],
       answer: 'A: the figure is minutes per customer, and A spreads them over more, so its figure is lower',
       why: 'Outage minutes per customer are the year\'s customer minutes divided by the number of customers. With the same total, the operator with more customers has the lower average, so its customers were on average without power for a shorter time. The total alone does not compare operators of different size.',
     },
