@@ -814,7 +814,7 @@ export default {
         },
         {
           q: 'After the cut-over of family C, both the number of open requests and the number finished a week are up by about half. The criterion says the lead time may not get longer. What do you report?',
-          options: ['Missed: open and finished both rose, so a busier team now needs longer for a request', 'Met: open and finished both rose, so the faster team gets a request through sooner', 'Missed: open and finished both rose, so the longer queue holds a request up more', 'Met: open and finished both rose in step, so a request takes about as long as before'],
+          options: ['Missed: open and finished both rose, so a busier team now needs longer for a request', 'Met: open and finished both rose, so the faster team gets a request through sooner', 'Missed: open and finished both rose in step, so the longer queue holds a request up more', 'Met: open and finished both rose in step, so a request takes about as long as before'],
           answer: 'Met: open and finished both rose in step, so a request takes about as long as before',
           why: 'Lead time is open requests divided by the number finished a week. When both grow by the same share, the result stays about the same. A longer queue or a busier team alone does not tell you it got longer.',
           hint: 'Think about where the lead time came from before the move.',

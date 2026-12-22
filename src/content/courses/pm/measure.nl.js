@@ -814,8 +814,8 @@ export default {
         },
         {
           q: 'Na de overgang van familie C liggen zowel het aantal openstaande aanvragen als het aantal afgeronde per week ongeveer de helft hoger. Volgens het criterium mag de doorlooptijd niet langer worden. Wat meld je?',
-          options: ['Niet gehaald: open en afgerond stegen allebei, dus het drukkere team doet langer over een aanvraag', 'Gehaald: open en afgerond stegen allebei, dus het team werkt sneller en is eerder klaar', 'Niet gehaald: open en afgerond stegen allebei, dus de langere rij houdt een aanvraag op', 'Gehaald: open en afgerond stegen allebei even hard, dus een aanvraag duurt net zo lang als eerst'],
-          answer: 'Gehaald: open en afgerond stegen allebei even hard, dus een aanvraag duurt net zo lang als eerst',
+          options: ['Niet gehaald: open en afgerond stegen allebei, dus het drukkere team doet langer over een aanvraag', 'Gehaald: open en afgerond stegen allebei, dus het team werkt sneller en is eerder klaar', 'Niet gehaald: open en afgerond stegen allebei even hard, dus de langere rij houdt een aanvraag op', 'Gehaald: open en afgerond stegen allebei even hard, dus een aanvraag duurt ongeveer even lang'],
+          answer: 'Gehaald: open en afgerond stegen allebei even hard, dus een aanvraag duurt ongeveer even lang',
           why: 'De doorlooptijd is het aantal openstaande aanvragen gedeeld door het aantal afgeronde per week. Groeien beide met hetzelfde aandeel, dan blijft de uitkomst ongeveer gelijk. Een langere rij of een drukker team zegt op zichzelf niet dat het langer duurt.',
           hint: 'Bedenk waar de doorlooptijd vóór de overgang vandaan kwam.',
         },
