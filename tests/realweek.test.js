@@ -157,3 +157,8 @@ test('cleanEvents keeps the 200 latest dates, in the order they came', () => {
   assert.equal(out.length, 200);
   assert.deepEqual(out, list.filter((e) => e.date >= day(50)));
 });
+
+test('cleanEvents keeps the tap order of the skills, each once, as reflect does', () => {
+  const e = { id: 'e1', type: 'client', date: '2026-12-24', text: 't', reflection: { rating: 3, next: '', skills: ['pause', 'frame', 'pause', 'evil'] } };
+  assert.deepEqual(cleanEvents([e])[0].reflection.skills, ['pause', 'frame']);
+});

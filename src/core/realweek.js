@@ -54,6 +54,8 @@ export const needsReflection = (events, today) => (events || []).filter((e) => e
 
 // Events from another device (sync) are untrusted: kept by shape, every string capped. A field this version
 // does not know survives when it is a plain value, so what a newer version adds is not lost.
+// The shape of `reflection` is exact: unknown fields inside it are dropped (as are objects and lists on the event),
+// so a newer version that adds data there must widen this cleaner first.
 const EVENTS_CAP = 200;
 const ID_MAX = 40;
 const EXTRA_MAX = 500;
@@ -64,7 +66,7 @@ const rate = (v) => Math.min(5, Math.max(1, Math.round((typeof v === 'number' ||
 
 function cleanReflection(v) {
   if (!isRecord(v)) return null;
-  return { rating: rate(v.rating), next: typeof v.next === 'string' ? v.next.slice(0, NOTE_MAX) : '', skills: Array.isArray(v.skills) ? SKILLS.filter((s) => v.skills.includes(s)) : [] };
+  return { rating: rate(v.rating), next: typeof v.next === 'string' ? v.next.slice(0, NOTE_MAX) : '', skills: Array.isArray(v.skills) ? [...new Set(v.skills.filter((s) => SKILLS.includes(s)))] : [] };
 }
 
 function cleanEvent(e) {

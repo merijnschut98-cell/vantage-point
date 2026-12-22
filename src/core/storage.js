@@ -5,7 +5,7 @@ import { cleanParts, cleanAgain, settleParts } from './micro.js';
 import { cleanUnclear } from './unclear.js';
 import { cleanVoiceLog } from './voicelog.js';
 import { MODULES } from '../content/courses/index.js';
-import { isObject, isDay, validPlan, cleanPlans } from './joins.js';
+import { isObject, isDay, validPlan, cleanPlans, validProgramme } from './joins.js';
 import { foldAliases, foldPlanDraft } from './idalias.js';
 import { ALIAS_WAVES } from '../content/courses/aliases.js';
 
@@ -186,8 +186,7 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   // A plan typed on the lesson-done card, not yet turned into a plan (device only).
   const pd = merged.ui.planDraft;
   if ('planDraft' in merged.ui && !(isObject(pd) && ['eng', 'pm', 'speak', 'perf'].includes(pd.subject) && typeof pd.lessonId === 'string' && typeof pd.text === 'string' && pd.text.trim())) delete merged.ui.planDraft;
-  const pr = merged.programme;
-  if (!(isObject(pr) && typeof pr.start === 'string' && isObject(pr.baseline) && typeof pr.baseline.promptId === 'string')) merged.programme = null;
+  if (!validProgramme(merged.programme)) merged.programme = null;
   // Micro lessons: a lesson whose parts are all done on this device (or came together from two) is passed.
   return settleParts(foldPlanDraft(foldAliases(merged, waves), waves), modules);
 }

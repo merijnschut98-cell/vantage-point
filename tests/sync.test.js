@@ -3,8 +3,11 @@ import assert from 'node:assert/strict';
 import { mergeStates, syncable, stripUnsafeKeys } from '../src/core/sync.js';
 import { defaultState } from '../src/core/storage.js';
 import { startProgramme } from '../src/core/programme.js';
-import { chooseFocus } from '../src/core/weekly.js';
-import { questsForDay } from '../src/core/quests.js';
+import { chooseFocus, weekFocus, weekOptions } from '../src/core/weekly.js';
+import { questsForDay, currentQuests, applyQuests } from '../src/core/quests.js';
+import { programmeWeek } from '../src/core/programme.js';
+import { todayPick } from '../src/core/today.js';
+import { isoWeekKey } from '../src/core/boss.js';
 import { pickableModules, addEvent, reflect, setShare } from '../src/core/realweek.js';
 import { seededRng } from '../src/core/lesson.js';
 import nl from '../src/content/prompts.nl.js';
@@ -403,7 +406,7 @@ test('perKey and bests never take an inherited name for a stored one', () => {
 function honestRow() {
   const topic = pickableModules('eng')[0].id;
   let events = addEvent([], { type: 'client', date: '2026-12-24', text: 'Kick-off with the client', topics: [topic] }, 'e1abc');
-  events = setShare(reflect(events, 'e1abc', { rating: 4, next: 'n', skills: ['frame', 'pause'] }), 'e1abc', true);
+  events = setShare(reflect(events, 'e1abc', { rating: 4, next: 'n', skills: ['pause', 'frame'] }), 'e1abc', true);
   events = addEvent(events, { type: 'presentation', date: '2026-12-28', text: 'Board update' }, 'e2abc');
   const d = defaultState();
   return JSON.parse(JSON.stringify({
@@ -436,6 +439,54 @@ test('a review entry from another device that is no object is dropped, so no rea
   assert.deepEqual(m.reviews, { 'nl|c': { box: 1, due: null }, 'nl|d': { box: 1, due: '2026-12-01' } });
 });
 
+// The home screen's readers, on a merged state.
+const TODAY = '2026-12-22';
+const NOW = new Date(2026, 11, 22, 12);
+function readHome(m) {
+  const items = currentQuests(m, TODAY);
+  assert.ok(Array.isArray(items) && items.every((q) => typeof q.id === 'string'));
+  applyQuests(m, { metrics: { words: 30, fillerRate: 1, fillerCount: 0 }, prompt: { drill: 'minute', extra: {} }, lang: 'nl', transcript: 't', ts: NOW.getTime() }, TODAY);
+  const week = programmeWeek(m, TODAY);
+  assert.ok(week === null || [1, 2, 3, 4].includes(week), `programme week ${week}`);
+  todayPick(m, TODAY, nl, 'nl', NOW.getTime());
+  weekFocus(m, NOW);
+  weekOptions(m, NOW);
+}
+const thisWeek = isoWeekKey(NOW);
+const baseline = { drill: 'minute', promptId: 'topic:t01', lang: 'nl' };
+
+for (const [name, row] of [
+  ['quests without items', { quests: { day: TODAY } }],
+  ['quests with a null item', { quests: { day: TODAY, items: [null] } }],
+  ['quests with items that are no list', { quests: { day: TODAY, items: 'abc' } }],
+  ['quests with an item without an id', { quests: { day: TODAY, items: [{ done: true }] } }],
+  ['quests with a day that is no date', { quests: { day: 'zzz', items: [] } }],
+  ['a programme that starts on a number', { programme: { start: 5, baseline } }],
+  ['a programme that starts on a list', { programme: { start: ['2026-12-01'], baseline } }],
+  ['a programme that starts on no date', { programme: { start: 'zzz', baseline } }],
+  ['a programme without a baseline', { programme: { start: TODAY } }],
+  ['an unknown week focus', { weekly: { week: thisWeek, focus: 'bogus' } }],
+  ['a week focus that is a number', { weekly: { week: thisWeek, focus: 5 } }],
+  ['a week focus that is an object', { weekly: { week: thisWeek, focus: {} } }],
+  ['a week that is a number', { weekly: { week: 9999, focus: 'frame' } }],
+]) {
+  test(`the home screen still reads after a row with ${name}`, () => {
+    readHome(mergeStates(defaultState(), JSON.parse(JSON.stringify(row))));
+  });
+}
+
+test('a bad programme, quests or week never replaces a good one on this device', () => {
+  const mine = mergeStates(defaultState(), honestRow());
+  const m = mergeStates(mine, { programme: { start: 'zzz', baseline }, quests: { day: 'zzz', items: [] }, weekly: { week: 9999, focus: 'frame' } });
+  for (const k of ['programme', 'quests', 'weekly']) assert.deepEqual(m[k], mine[k], k);
+});
+
+test('an unknown week focus keeps the week, so he is not asked again', () => {
+  const m = mergeStates(defaultState(), { weekly: { week: thisWeek, focus: 'a-newer-drill' } });
+  assert.deepEqual(m.weekly, { week: thisWeek, focus: null });
+  for (const focus of ['adaptive', 'frame', null]) assert.deepEqual(mergeStates(defaultState(), { weekly: { week: thisWeek, focus } }).weekly, { week: thisWeek, focus });
+});
+
 // Every place in a full row is replaced in turn by a value of the wrong type. {"toString":1,"valueOf":1} is
 // plain JSON that throws on any coercion to a string or a number.
 test('no single bad value anywhere in a row makes the merge throw or empties the rest', () => {
@@ -466,6 +517,7 @@ test('no single bad value anywhere in a row makes the merge throw or empties the
         let m;
         assert.doesNotThrow(() => { m = mergeStates(mine, row); }, where);
         assert.doesNotThrow(() => mergeStates(m, row), where);
+        assert.doesNotThrow(() => readHome(m), where);
       }
       if (path[0] !== 'xp') assert.equal(mergeStates(defaultState(), row).xp, full.xp, where);
     }

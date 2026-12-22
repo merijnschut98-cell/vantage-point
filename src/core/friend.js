@@ -104,6 +104,7 @@ export function addFriendRating(state, answer, ts) {
 }
 
 // Asks and ratings from another device (sync) are untrusted: a nonce key and the exact shape, or the entry is dropped.
+// Unknown fields of an ask or a rating are dropped, so a newer version that adds one must widen these cleaners first.
 const PROMPT_ID_MAX = 80;
 const DRILL_MAX = 40;
 const shortString = (v, max) => typeof v === 'string' && v.length <= max;
