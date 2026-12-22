@@ -708,16 +708,16 @@ export default {
       "said": "What the production manager says: “Cloud is fine by me. But if the provider goes down, I still want to pack.”",
       "recall": [
         {
-          "q": "A dairy plant sticks wireless IIoT temperature sensors on its motors. They send their readings themselves to a supplier’s cloud. Which way do the readings go, and when does the SCADA operator see them?",
+          "q": "Wireless sensors on a dairy plant’s motors send their readings straight to a supplier’s cloud, which raises an alarm when a motor runs hot. What has to be arranged before this helps the night shift?",
           "options": [
-            "Around SCADA, so they appear there only once someone builds a link",
-            "Through the MES, so they appear there only when the shift is closed",
-            "Directly into SCADA, so they appear there only a few minutes late",
-            "Through the PLC, so they appear there only once the motor stops"
+            "A route from that alarm to someone on the floor who has to act on it",
+            "A faster internet line, so the alarm is raised within a few milliseconds",
+            "A copy of the readings in the ERP, so the alarm lands on the running order",
+            "A weekly list for the maintenance planner of motors that ran hot"
           ],
-          "answer": "Around SCADA, so they appear there only once someone builds a link",
-          "hint": "Trace where a reading goes after it leaves the sensor.",
-          "why": "A sensor that sends its own data to the cloud skips the chain. SCADA knows nothing about it until someone builds a link."
+          "answer": "A route from that alarm to someone on the floor who has to act on it",
+          "hint": "Follow the alarm from where it is raised.",
+          "why": "These readings skip SCADA, so an alarm in the supplier’s cloud does not show up on the floor by itself. Someone has to receive it and know it is theirs to act on."
         },
         {
           "q": "A plant moves many functions to a cloud MES. Where does a task belong that must respond within a few milliseconds?",
@@ -2873,7 +2873,7 @@ export default {
             "A newer Windows for the PC partway, since patches end before the machine does",
             "The same PC to the end, since the builder qualifies patches as long as it runs",
             "A newer PLC halfway, since controllers stop getting updates before Windows does",
-            "A newer PC once the last spare part is gone, since it works fine until then"
+            "A newer PC once this one starts to fail, since it works fine until then"
           ],
           "answer": "A newer Windows for the PC partway, since patches end before the machine does",
           "hint": "Think about how long each part is looked after by its supplier.",
@@ -3311,16 +3311,16 @@ export default {
       "said": "What the plant manager says: “I’m happy to follow IT standards. But then I want someone on that team who knows what a stop costs.”",
       "recall": [
         {
-          "q": "A group has set aside money this year to replace line PCs that run software from two machine builders. IT proposes swapping them next week, when its own staff are free. What is the better plan?",
+          "q": "A group with three plants puts OT under its central IT department, which has no OT knowledge. A year later the network is tidy, but the plants are unhappy. Which complaint would you most expect?",
           "options": [
-            "In stops the lines already have, with both machine builders joining in",
-            "Next week on the night shift, with the builders told once it is done",
-            "In one extra weekend stop, with IT copying the old software to the new PCs",
-            "When an old PC breaks down, with the software preloaded on an IT spare"
+            "IT changes that land in busy weeks, planned by people far from the line",
+            "Network rules that differ per plant, since IT lets the plants write their own",
+            "Arguments inside one mixed team about which of its two bosses gets to decide",
+            "Machine builders kept out, since the plants refuse them remote access"
           ],
-          "answer": "In stops the lines already have, with both machine builders joining in",
-          "hint": "Think about what a swap asks of the line and of the software on it.",
-          "why": "A planned stop costs no extra production, and the builders must confirm that their software works on the new PC."
+          "answer": "IT changes that land in busy weeks, planned by people far from the line",
+          "hint": "Think about who now decides, and what they see of the daily work.",
+          "why": "OT under IT gives one network and security policy. The risk is that the people deciding have too little feel for production."
         },
         {
           "q": "A plant has an integrator build a system. Who is the asset owner according to IEC 62443?",

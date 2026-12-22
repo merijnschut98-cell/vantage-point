@@ -708,16 +708,16 @@ export default {
       "said": "Wat de productieleider zegt: “Cloud vind ik best. Maar als de provider eruit ligt, wil ik gewoon kunnen inpakken.”",
       "recall": [
         {
-          "q": "Een zuivelfabriek plakt draadloze IIoT-temperatuursensoren op haar motoren. Die sturen hun metingen zelf naar de cloud van een leverancier. Welke weg gaan de metingen, en wanneer ziet de SCADA-operator ze?",
+          "q": "Draadloze sensoren op de motoren van een zuivelfabriek sturen hun metingen rechtstreeks naar de cloud van een leverancier, die alarm geeft als een motor te warm wordt. Wat moet er geregeld zijn voor de nachtdienst hier iets aan heeft?",
           "options": [
-            "Buiten SCADA om, dus daar verschijnen ze pas na een aparte koppeling",
-            "Via het MES, dus daar verschijnen ze pas als de dienst weer is afgesloten",
-            "Rechtstreeks in SCADA, dus daar verschijnen ze pas minuten later",
-            "Via de PLC, dus daar verschijnen ze pas als de motor is gestopt"
+            "Een weg van dat alarm naar iemand op de vloer die er iets mee moet doen",
+            "Een snellere internetlijn, zodat het alarm binnen milliseconden afgaat",
+            "Een kopie van de metingen in het ERP, zodat het alarm bij de order staat",
+            "Een weeklijst voor de onderhoudsplanner met motoren die te warm werden"
           ],
-          "answer": "Buiten SCADA om, dus daar verschijnen ze pas na een aparte koppeling",
-          "hint": "Volg waar een meting heen gaat nadat die de sensor verlaat.",
-          "why": "Een sensor die zijn eigen data naar de cloud stuurt, slaat de keten over. SCADA weet er niets van tot iemand een koppeling bouwt."
+          "answer": "Een weg van dat alarm naar iemand op de vloer die er iets mee moet doen",
+          "hint": "Volg het alarm vanaf de plek waar het ontstaat.",
+          "why": "Deze metingen gaan buiten SCADA om, dus een alarm in de cloud van de leverancier komt niet vanzelf op de vloer. Iemand moet het ontvangen en weten dat hij erop moet handelen."
         },
         {
           "q": "Een fabriek verhuist veel functies naar een cloud-MES. Waar hoort een taak die binnen enkele milliseconden moet reageren?",
@@ -2872,8 +2872,8 @@ export default {
           "options": [
             "Halverwege een nieuwere Windows op de pc, want patches stoppen eerder dan de machine",
             "Dezelfde pc tot het eind, want de bouwer geeft patches vrij zolang de machine draait",
-            "Halverwege een nieuwere PLC, want een besturing raakt updates eerder kwijt dan Windows",
-            "Een nieuwere pc als het laatste reserveonderdeel op is, want tot dan werkt hij goed"
+            "Halverwege een nieuwere PLC, want een besturing krijgt eerder geen updates dan Windows",
+            "Een nieuwere pc zodra de oude storingen geeft, want tot dan draait de software goed"
           ],
           "answer": "Halverwege een nieuwere Windows op de pc, want patches stoppen eerder dan de machine",
           "hint": "Bedenk hoe lang de leverancier voor elk onderdeel blijft zorgen.",
@@ -3311,16 +3311,16 @@ export default {
       "said": "Wat de plantmanager zegt: “Ik wil best IT-standaarden volgen. Maar dan wil ik ook dat iemand van dat team weet wat een stilstand kost.”",
       "recall": [
         {
-          "q": "Een groep heeft dit jaar geld gereserveerd om lijn-pc’s te vervangen waarop software van twee machinebouwers draait. IT stelt voor ze volgende week te wisselen, als de eigen mensen tijd hebben. Wat is een beter plan?",
+          "q": "Een groep met drie fabrieken brengt OT onder bij de centrale IT-afdeling, die geen OT-kennis heeft. Een jaar later is het netwerk op orde, maar de fabrieken mopperen. Welke klacht verwacht je het eerst?",
           "options": [
-            "In stilstanden die de lijnen toch al hebben, met beide machinebouwers erbij",
-            "Volgende week in de nachtdienst, met achteraf een bericht aan de bouwers",
-            "In een extra productiestop, met de oude software gekopieerd naar de nieuwe pc’s",
-            "Pas als een oude pc uitvalt, met software vooraf op een reservepc van IT"
+            "IT-wijzigingen in drukke weken, gepland door mensen die ver van de lijn zitten",
+            "Netwerkregels die per fabriek verschillen, omdat IT de fabrieken zelf laat kiezen",
+            "Ruzie in één gemengd team over welke van de twee bazen er mag beslissen",
+            "Machinebouwers die buiten blijven, omdat de fabrieken geen toegang geven"
           ],
-          "answer": "In stilstanden die de lijnen toch al hebben, met beide machinebouwers erbij",
-          "hint": "Bedenk wat een wissel vraagt van de lijn en van de software erop.",
-          "why": "Een geplande stilstand kost geen extra productie, en de bouwers moeten bevestigen dat hun software op de nieuwe pc werkt."
+          "answer": "IT-wijzigingen in drukke weken, gepland door mensen die ver van de lijn zitten",
+          "hint": "Bedenk wie er nu beslist, en wat die van het dagelijkse werk ziet.",
+          "why": "OT onder IT geeft één netwerk- en securitybeleid. Het risico is dat de mensen die beslissen te weinig gevoel voor de productie hebben."
         },
         {
           "q": "Een fabriek laat een integrator een systeem bouwen. Wie is volgens IEC 62443 de asseteigenaar?",
