@@ -89,11 +89,10 @@ export default {
       said: 'Wat engineers zeggen: “Die matrijs geeft braam op de 200-tonner. Zet hem op de 300, hij heeft die tonnage nodig.”',
       recall: [
         {
-          q: 'Een product heeft een geprojecteerd oppervlak van 250 cm². De engineer rekent met 0,4 ton sluitkracht per cm². Hoeveel sluitkracht heeft de matrijs nodig, in ton, nog zonder veiligheidsmarge?',
-          number: 100,
-          tolerance: 2,
-          unit: 't',
-          why: '250 cm² × 0,4 ton per cm² = 100 ton, nog zonder veiligheidsmarge.',
+          q: 'De ene matrijs maakt een vierkante fotolijst, de andere een dicht vierkant deksel met dezelfde buitenmaat, kunststof en wanddikte. De lijst is niet meer dan een smalle rand rond een groot gat. Hoe verhouden de sluitkrachten die ze nodig hebben zich tot elkaar?',
+          options: ['Gelijk: de buitenmaat is hetzelfde, dus beide werpen dezelfde schaduw in de pers', 'Minder voor de lijst: in de opening duwt geen smelt, daar raakt staal op staal', 'Meer voor de lijst: de smelt duwt ook zijwaarts tegen de extra binnenranden', 'Minder voor de lijst: die is veel lichter, en het gewicht bepaalt de kracht'],
+          answer: 'Minder voor de lijst: in de opening duwt geen smelt, daar raakt staal op staal',
+          why: 'Het gaat om het oppervlak waarop de smelt in de persrichting drukt. In de opening raken de twee stalen helften elkaar, dus daar duwt geen smelt ze uit elkaar, en wanden die zijwaarts worden geduwd openen de matrijs niet.',
         },
         {
           q: 'Wat gebeurt er tijdens de nadruk?',
@@ -750,15 +749,14 @@ export default {
       said: 'Wat engineers zeggen: “Hij is koeltijd-gelimiteerd. Haal een millimeter uit die wand en we winnen seconden.” (Koeltijd-gelimiteerd: het koelen bepaalt de cyclus, niet de machine.)',
       recall: [
         {
-          q: 'Een 8-voudige matrijs (8 stuks per shot) loopt een cyclus van 30 seconden. Hoeveel stuks maakt hij per uur?',
-          number: 960,
-          tolerance: 5,
-          unit: 'stuks/uur',
-          why: '3.600 / 30 = 120 cycli per uur; 120 × 8 = 960 stuks.',
+          q: 'Een nieuwe inkoper ziet dat een matrijs voor wasknijpers een cyclus van een halve minuut draait en heel veel holtes heeft. Hij concludeert dat elke knijper een halve minuut perstijd kost. Wat zeg je hem?',
+          options: ['Dat klopt: een knijper moet zo lang koelen, hoeveel andere er ook tegelijk gemaakt worden', 'Meer: de holtes worden na elkaar gevuld, dus een knijper wacht ook nog op de andere', 'Minder: die tijd levert een heel shot op, en de knijpers daarin delen hem met elkaar', 'Minder: de pers is met een knijper maar bezig in het korte moment dat hij vol loopt'],
+          answer: 'Minder: die tijd levert een heel shot op, en de knijpers daarin delen hem met elkaar',
+          why: 'Eén cyclus levert een heel shot op, met een product uit elke holte, dus de perstijd per product is maar een deel van de cyclus. Daarom tellen voor de output de cyclustijd en de holtes samen.',
         },
         {
           q: 'Een ontwerper zet in een deksel met een dunne wand een massief nokje voor een schroef. Welk deel bepaalt de koeltijd van het hele product?',
-          options: ['Het gemiddelde van de wanden', 'Het massieve nokje: het dikste deel moet stijf zijn', 'De dunne wand: daar zit de meeste kunststof', 'De kolommen van de pers'],
+          options: ['Het gemiddelde van de wanden', 'Het massieve nokje: het dikste deel moet stijf zijn', 'De dunne wand: daar zit het grootste deel van de kunststof', 'De kolommen van de pers'],
           answer: 'Het massieve nokje: het dikste deel moet stijf zijn',
           why: 'Het product mag er pas uit als het dikste deel stijf genoeg is. Een massief nokje koelt veel langzamer dan de dunne wand eromheen.',
         },
@@ -1389,11 +1387,10 @@ export default {
       said: 'Wat engineers zeggen: “Dat is splay. Check eerst het dauwpunt van de droger voordat je aan het proces zit.”',
       recall: [
         {
-          q: 'Een pers verbruikt 20 kg PC per uur. Elke korrel moet 3 uur in de droger zitten. Hoeveel kg moet de droger minimaal bevatten om continu goed gedroogd materiaal te leveren?',
-          number: 60,
-          tolerance: 1,
-          unit: 'kg',
-          why: 'Elke korrel moet 3 uur in de droger zitten: 3 uur × 20 kg per uur = 60 kg.',
+          q: 'Op een pers gaat de nylonorder nu op een matrijs met veel meer holtes, en de pers verbruikt veel meer korrels per uur. De droger houdt dezelfde instellingen en de droogtrechter blijft vol. Wat verwacht je?',
+          options: ['Geen risico: de trechter blijft vol, dus een korrel droogt even lang als voorheen', 'Geen risico: de drooglucht is even heet en droog, dus het resultaat blijft hetzelfde', 'Risico: de korrels blijven langer liggen door de grotere voorraad en kunnen vergelen', 'Risico: de korrels zijn sneller door de droger en komen mogelijk nat bij de schroef'],
+          answer: 'Risico: de korrels zijn sneller door de droger en komen mogelijk nat bij de schroef',
+          why: 'De droogtijd volgt uit wat de droger bevat en wat de pers verbruikt. Trek je per uur meer uit dezelfde inhoud, dan zit elke korrel korter in de droge lucht.',
         },
         {
           q: 'Welke kunststof hoeft meestal niet gedroogd te worden?',
@@ -1403,7 +1400,7 @@ export default {
         },
         {
           q: 'Waarom beperken klanten het percentage maalgoed?',
-          options: ['Maalgoed is duurder dan nieuwe korrels', 'Maalgoed geeft het product een andere kleur', 'Elke ronde door de cilinder maakt de kunststof zwakker', 'Maalgoed blijft in de trechter hangen'],
+          options: ['Maalgoed is duurder dan nieuwe korrels', 'Maalgoed geeft het product een andere kleur', 'Elke ronde door de cilinder maakt de kunststof zwakker', 'Maalgoed klontert in de trechter en verstopt de toevoer'],
           answer: 'Elke ronde door de cilinder maakt de kunststof zwakker',
           why: 'Warmte en het wrijven in de schroef maken de lange moleculen korter, en dan daalt de sterkte.',
         },
@@ -2065,7 +2062,7 @@ export default {
         },
         {
           q: 'Waarom kan kromtrekken bij de machine door de controle komen en toch bij de klant fout zijn?',
-          options: ['Controleurs zijn niet goed genoeg getraind', 'Producten blijven uren na het spuitgieten krimpen en buigen', 'De klant gebruikt een andere meetmal dan de fabriek', 'Kromtrekken komt bij koud weer meer voor'],
+          options: ['Controleurs zijn niet goed genoeg getraind', 'Producten blijven uren na het spuitgieten krimpen en buigen', 'De klant gebruikt een andere meetmal dan de fabriek zelf gebruikt', 'Kromtrekken komt bij koud weer meer voor'],
           answer: 'Producten blijven uren na het spuitgieten krimpen en buigen',
           why: 'Krimp gaat door na het uitwerpen, dus een warm product kan nog bewegen.',
         },
@@ -2925,7 +2922,7 @@ export default {
         },
         {
           q: 'Waarom is “even bijdraaien” riskant?',
-          options: ['Instellingen beïnvloeden elkaar, en bijdraaien verstopt de oorzaak', 'Operators mogen niet aan de machine komen', 'De garantie op de machine vervalt door bijdraaien', 'Kleine bijstellingen maken niets uit voor het product zelf'],
+          options: ['Instellingen beïnvloeden elkaar, en bijdraaien verstopt de oorzaak', 'Operators mogen niet aan de machine komen', 'De garantie op de machine vervalt door bijdraaien', 'Kleine bijstellingen hebben geen merkbare invloed op het product zelf'],
           answer: 'Instellingen beïnvloeden elkaar, en bijdraaien verstopt de oorzaak',
           why: 'Elke wijziging verschuift andere variabelen, en de oorzaak blijft zitten.',
         },
@@ -3416,11 +3413,10 @@ export default {
       said: 'Wat engineers zeggen: “Die matrijs staat op 120.000 shots en is nog niet in de gereedschapmakerij geweest. Geen wonder dat hij braam geeft.”',
       recall: [
         {
-          q: 'Een pers doet 15 matrijswissels per week. SMED brengt elke wissel van 2 uur naar 30 minuten. Hoeveel uur perstijd per week komt er vrij?',
-          number: 22.5,
-          tolerance: 0.5,
-          unit: 'uur',
-          why: '15 × (2 − 0,5) = 15 × 1,5 = 22,5 uur.',
+          q: 'Een fabriek plant SMED op persen die al twee dagen per week stilstaan door te weinig orders. De projectleider rekent de besparing als vrijgekomen uren maal het machinetarief. Wat vind je daarvan?',
+          options: ['Wankel: vrije uren op een pers leveren dat geld pas op als er werk is om ze te vullen', 'Klopt: een pers kost geld per uur, dus een uur dat vrijkomt is meteen geld op de bank', 'Klopt, zelfs voorzichtig: een vrij uur is de verkoopprijs van zijn producten waard', 'Zinloos: met stille dagen is er ruimte voor lange wissels, dus kortere leveren niets op'],
+          answer: 'Wankel: vrije uren op een pers leveren dat geld pas op als er werk is om ze te vullen',
+          why: 'Het machinetarief geeft de waarde van een uur perstijd. Een vrijgekomen uur betaalt zich terug als er verkoopbare producten in gemaakt worden, of als het overwerk of een extra dienst vervangt; een lege pers verdient er niets mee. Kortere wissels kunnen nog wel helpen, doordat kleinere series betaalbaar worden.',
         },
         {
           q: 'Wat is het grootste voordeel van een heetkanaal?',

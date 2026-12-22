@@ -89,11 +89,10 @@ export default {
       said: 'What engineers say: “That tool is flashing on the 200-tonner. Move it to the 300, it needs the tonnage.” (Tool is shop talk for mould; flashing means it makes flash.)',
       recall: [
         {
-          q: 'A part has a projected area of 250 cm². The engineer uses 0.4 tonne of clamp force per cm². What clamp force does the mould need, in tonnes, before any safety margin?',
-          number: 100,
-          tolerance: 2,
-          unit: 't',
-          why: '250 cm² × 0.4 t per cm² = 100 tonnes, before any safety margin.',
+          q: 'One mould makes a square picture frame, another a closed square lid with the same outer size, plastic and wall thickness. The frame is just a narrow rim around a big hole. How do the clamp forces they need compare?',
+          options: ['The same: the outer size is equal, so both cast the same shadow in the press', 'Less for the frame: no melt pushes in the opening, where the steel halves meet', 'More for the frame: the melt also pushes sideways on its extra inner edges', 'Less for the frame: it is far lighter, and weight sets the force that is needed'],
+          answer: 'Less for the frame: no melt pushes in the opening, where the steel halves meet',
+          why: 'What counts is the area where melt presses in the press direction. Inside the opening the two steel halves meet, so no melt pushes them apart there, and walls that are pushed sideways do not open the mould.',
         },
         {
           q: 'What happens during the holding pressure phase?',
@@ -750,15 +749,14 @@ export default {
       said: 'What engineers say: “We’re cooling-limited. Take a millimetre out of that wall and we gain seconds.” (Cooling-limited: cooling, not the machine, sets the cycle.)',
       recall: [
         {
-          q: 'An 8-cavity mould (8 parts per shot) runs a 30-second cycle. How many parts per hour does it make?',
-          number: 960,
-          tolerance: 5,
-          unit: 'parts/h',
-          why: '3,600 / 30 = 120 cycles per hour; 120 × 8 = 960 parts.',
+          q: 'A new buyer sees that a mould for clothes pegs runs a cycle of half a minute and has a great many cavities. He concludes that each peg costs half a minute of press time. What do you tell him?',
+          options: ['That is right: a peg has to cool that long, however many others are moulded with it', 'More: the cavities are filled one after another, so a peg waits for the rest', 'Less: that time gives a whole shot, and the pegs that come out together share it', 'Less: the press is just busy with a peg for the short moment in which it is injected'],
+          answer: 'Less: that time gives a whole shot, and the pegs that come out together share it',
+          why: 'One cycle delivers a whole shot, with a part from each cavity, so the press time per part is only a share of the cycle. That is why output counts cycle time and cavities together.',
         },
         {
           q: 'A designer puts a solid boss for a screw in a lid with a thin wall. Which part decides the cooling time of the whole part?',
-          options: ['The average of the walls', 'The solid boss: the thickest part must be stiff', 'The thin wall: that is where most plastic is', 'The tie bars of the press'],
+          options: ['The average of the walls', 'The solid boss: the thickest part must be stiff', 'The thin wall: that is where most of the plastic is', 'The tie bars of the press'],
           answer: 'The solid boss: the thickest part must be stiff',
           why: 'The part may only leave when its thickest section is stiff enough. A solid boss cools much more slowly than the thin wall around it.',
         },
@@ -1389,11 +1387,10 @@ export default {
       said: 'What engineers say: “That’s splay. Check the dew point on the dryer before you touch the process.”',
       recall: [
         {
-          q: 'A press uses 20 kg of PC per hour. Every granule must spend 3 hours in the dryer. What is the minimum dryer content, in kg, to deliver properly dried material continuously?',
-          number: 60,
-          tolerance: 1,
-          unit: 'kg',
-          why: 'Every granule must stay 3 hours in the dryer: 3 h × 20 kg per hour = 60 kg.',
+          q: 'A press switches its nylon job to a mould with many more cavities and now uses far more granules per hour. The dryer keeps its settings and its hopper is kept full. What do you expect?',
+          options: ['No risk: the hopper stays full, so a granule gets as much drying time as before', 'No risk: the drying air is as hot and as dry as before, so the result is the same', 'A risk: granules stay in longer as more must be held ready, so they may yellow', 'A risk: granules pass through sooner and may reach the screw before they are dry'],
+          answer: 'A risk: granules pass through sooner and may reach the screw before they are dry',
+          why: 'Drying time follows from what the dryer holds and what the press uses. Draw more per hour from the same content and each granule spends less time in the dry air.',
         },
         {
           q: 'Which plastic usually needs no drying?',
@@ -1403,7 +1400,7 @@ export default {
         },
         {
           q: 'Why do customers limit the percentage of regrind?',
-          options: ['Regrind is more expensive than new granules', 'Regrind gives the part another colour', 'Each pass through the barrel weakens the plastic', 'Regrind sticks in the hopper and blocks it'],
+          options: ['Regrind is more expensive than new granules', 'Regrind gives the part another colour', 'Each pass through the barrel weakens the plastic', 'Regrind clumps in the hopper and blocks the granule feed'],
           answer: 'Each pass through the barrel weakens the plastic',
           why: 'Heat and the rubbing in the screw shorten the long molecules, which lowers strength.',
         },
@@ -2065,7 +2062,7 @@ export default {
         },
         {
           q: 'Why can warpage pass inspection at the machine and still fail at the customer?',
-          options: ['Inspectors are not trained well enough', 'Parts keep shrinking and bending for hours after moulding', 'The customer uses a different gauge than the factory', 'Warpage is more common in cold weather'],
+          options: ['Inspectors are not trained well enough', 'Parts keep shrinking and bending for hours after moulding', 'The customer measures with a different gauge than the factory does', 'Warpage is more common in cold weather'],
           answer: 'Parts keep shrinking and bending for hours after moulding',
           why: 'Shrinkage continues after ejection, so a warm part can still move.',
         },
@@ -3416,11 +3413,10 @@ export default {
       said: 'What engineers say: “The mould is at 120,000 shots and hasn’t seen the toolroom. No wonder it’s flashing.”',
       recall: [
         {
-          q: 'A press does 15 mould changes a week. SMED brings each change from 2 hours to 30 minutes. How many hours of press time per week are freed?',
-          number: 22.5,
-          tolerance: 0.5,
-          unit: 'h',
-          why: '15 × (2 − 0.5) = 15 × 1.5 = 22.5 hours.',
+          q: 'A plant plans SMED on presses that already stand idle two days a week for lack of orders. The project lead values the saving as freed hours times the machine rate. What do you make of it?',
+          options: ['Shaky: hours freed on a press earn that money only if there is work to put in them', 'Sound: a press has a cost per hour, so an hour that is freed is money in the bank', 'Sound, even cautious: a freed hour should be valued at the price of the parts it makes', 'Empty: with idle days there is room for long changes, so short ones bring nothing'],
+          answer: 'Shaky: hours freed on a press earn that money only if there is work to put in them',
+          why: 'The machine rate values an hour of press time. A freed hour pays off when it makes parts that can be sold, or replaces overtime or an extra shift; an empty press earns nothing from it. Shorter changes can still help by making smaller batches affordable.',
         },
         {
           q: 'What is the main advantage of a hot runner?',
