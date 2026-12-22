@@ -268,3 +268,81 @@ test('a film part with only an example still has text when no film can play', ()
   assert.equal(partFilmText({ id: 'x', film: true, teach: ['One.', 'Two.'] }), 'One.\n\nTwo.');
   assert.equal(partFilmText({ id: 'y', film: true, teach: ['One.'], example: { kind: 'worked', text: 'Ex.' } }), 'One.\n\nEx.');
 });
+
+// The said line, the figure and the explain box close the lesson: they belong on the last read screen of
+// the last part, whatever its kind (they used to show only when that screen was a teach block).
+const FIG = 'cutting';
+async function lastPart(edit) {
+  const m = normaliseModule(sampleModule('nl', (l) => { l.figure = FIG; edit(l); }));
+  const { app } = fakeApp(withParts(done('push', 'kwh', 'phases')));
+  app.state = { ...app.state, settings: { ...app.state.settings, apiKey: 'test' } };
+  app.openModule = () => Promise.resolve(m);
+  app.openModuleTerms = () => Promise.resolve(m);
+  const root = document.createElement('div');
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = () => new Promise(() => {});
+  const leave = renderLesson(app, params, root);
+  await tick();
+  return { root, stop: () => { leave(); globalThis.fetch = realFetch; } };
+}
+// The figure's box (a film box has the same class); its page is fetched, and here that fetch never answers.
+const figures = (root) => [...root.querySelectorAll('.figure-wrap')].filter((n) => !n.className.includes('film-box'));
+const extras = (root) => [root.querySelectorAll('.said').length, figures(root).length, root.querySelectorAll('.explain').length];
+const filled = (root) => root.querySelectorAll('.btn-primary').length;
+
+test('the last part ends in a worked example: said line, figure and explain box are there, one filled button', async () => {
+  const { root, stop } = await lastPart(() => {});
+  assert.ok(root.querySelector('.example-card'));
+  assert.deepEqual(extras(root), [1, 1, 1]);
+  assert.equal(root.querySelector('.said').textContent, lessonNl.said);
+  assert.equal(filled(root), 1);
+  stop();
+});
+
+test('the last part ends in a faded example: the extras come after the reveal, above the way on', async () => {
+  const { root, stop } = await lastPart((l) => { l.parts[3].example = { kind: 'faded', text: 'De piek.', ask: 'Wat nu?', reveal: 'Spreiden.' }; });
+  assert.deepEqual(extras(root), [0, 0, 0], 'nothing is given away before the reveal');
+  assert.equal(filled(root), 1);
+  root.querySelector('.reveal-btn').click();
+  assert.deepEqual(extras(root), [1, 1, 1]);
+  assert.equal(filled(root), 1);
+  const order = [...root.querySelector('.said').parentNode.children].map((n) => n.className.split(' ')[0]);
+  assert.deepEqual(order, ['teach-text', 'said', 'figure-wrap', 'explain', 'btn']);
+  stop();
+});
+
+test('the last part ends in its voice exercise: the extras are there and survive a redraw of the exercise', async () => {
+  const { root, stop } = await lastPart((l) => {
+    delete l.parts[3].example;
+    l.parts[3].voice = { ask: 'Zeg het.', text: 'Zeg het.', seconds: 20, check: ['calm'] };
+  });
+  assert.ok(root.querySelector('.voice-part'));
+  assert.deepEqual(extras(root), [1, 1, 1]);
+  root.querySelector('.voice-part .btn-primary').click(); // "said it": the exercise draws itself again
+  assert.ok(!root.querySelector('.voice-part .btn-primary'));
+  assert.deepEqual(extras(root), [1, 1, 1]);
+  stop();
+});
+
+test('the last part ends in a main film: the figure and the explain box join the said line', async () => {
+  const { root, stop } = await lastPart((l) => { l.film = 'cutting'; l.parts[3].film = true; });
+  assert.ok(root.querySelector('.film-card'));
+  assert.deepEqual(extras(root), [1, 1, 1]);
+  assert.equal(filled(root), 1);
+  stop();
+});
+
+test('the extras show once: not on an earlier part, nor on a teach block with the example still to come', async () => {
+  const { root, stop } = await lastPart((l) => { l.parts[3].teach = ['Nog een blok.']; });
+  assert.ok(root.querySelector('.teach-card'));
+  assert.deepEqual(extras(root), [0, 0, 0]);
+  primary(root).click();
+  assert.deepEqual(extras(root), [1, 1, 1]);
+  stop();
+  const early = await lastPart((l) => { l.parts[2].example = l.parts[3].example; });
+  [...early.root.querySelectorAll('button.part-jump')][2].click();
+  primary(early.root).click();
+  assert.ok(early.root.querySelector('.example-card'));
+  assert.deepEqual(extras(early.root), [0, 0, 0]);
+  early.stop();
+});

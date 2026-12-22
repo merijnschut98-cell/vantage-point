@@ -45,8 +45,8 @@ export default {
       q: 'At the monthly report of a bank’s mortgage programme, all three projects show green. The one figure the programme exists for, the share of applications processed within 5 days, has stayed at 61% for four months. What do you change first?',
       options: [
         'Ask the project leads for a more detailed status, with a list of milestones',
-        'Put the 61% on the first line of the report, next to the three project statuses',
         'Replace the project leads whose projects have not moved the figure in four months',
+        'Put the 61% on the first line of the report, next to the three project statuses',
         'Switch the project statuses from colours to percentages complete',
       ],
       answer: 'Put the 61% on the first line of the report, next to the three project statuses',
@@ -443,8 +443,8 @@ export default {
       q: 'Two weeks before the board meeting you walk your proposal through with the CEO and the COO, who support it. You skip the finance director, who opposed your last two proposals, to avoid giving her time to build a case. What is wrong with this approach?',
       options: [
         'The CEO and COO will feel their time was wasted, since they already support the proposal and had no questions',
-        'She hears the proposal for the first time in the room, where an unknown objection can sink it',
         'Pre-wiring should cover the whole board, as a partial round looks like backroom politics',
+        'She hears the proposal for the first time in the room, where an unknown objection can sink it',
         'Nothing, as long as the CEO and COO speak up for the proposal in the meeting',
       ],
       answer: 'She hears the proposal for the first time in the room, where an unknown objection can sink it',

@@ -1061,8 +1061,74 @@ const pitchSection = (width) => async ({ browser, server }) => {
   return errors;
 };
 
+// The said line and the figure close a split lesson outside the reel, whatever its last read screen is: a worked
+// example, a faded one (after the reveal) or a main film. Real lessons, opened on their last part.
+const END_CASES = [
+  { kind: 'worked', moduleId: 'eng.flow', lessonId: 'eng.flow.bottleneck' },
+  { kind: 'faded', moduleId: 'eng.maintenance', lessonId: 'eng.maintenance.condition' },
+  { kind: 'film', moduleId: 'eng.machining', lessonId: 'eng.machining.cutting' },
+];
+const endExtrasSection = (width) => async ({ browser, server, out }) => {
+  const runs = await Promise.all(END_CASES.map(async ({ kind, moduleId, lessonId }) => {
+    const errors = [];
+    const tag = `[lesson end ${width} ${kind}]`;
+    const check = (ok, msg) => { if (!ok) errors.push(`${tag} ${msg}`); };
+    const ctx = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
+    try {
+      await ctx.addInitScript(SKIP_WELCOME);
+      const page = await ctx.newPage();
+      // serviceWorkers: 'block' makes Playwright read navigator.serviceWorker in the sandboxed figure frame, which throws there: not the app's error (as in smoke.mjs)
+      page.on('pageerror', (e) => { if (!/serviceWorker.*sandboxed/.test(e.message)) errors.push(`${tag} ${e.message}`); });
+      await page.route(/\.mp4(\?|$)/, () => {}); // never answered: the video element stays
+      await page.goto(server.base);
+      await page.waitForFunction(() => window.__app);
+      const said = await page.evaluate(async ({ moduleId: m, lessonId: id }) => {
+        const app = window.__app;
+        const lesson = (await app.openModule('eng', m)).lessons.find((l) => l.id === id);
+        const parts = Object.fromEntries(lesson.parts.slice(0, -1).map((p, i) => [p.id, { ts: 100 + i, ok: true }]));
+        const eng = (app.state.courses || {}).eng || {};
+        app.setState({ ...app.state, courses: { ...app.state.courses, eng: { ...eng, lessons: { ...(eng.lessons || {}), [id]: { opened: 1, pre: 1, parts } } } } });
+        app.go('lesson', { subject: 'eng', moduleId: m, lessonId: id });
+        return lesson.said;
+      }, { moduleId, lessonId });
+      const card = page.locator(kind === 'film' ? '.film-card' : '.example-card');
+      for (let i = 0; i < 6; i++) { // over the last part's blocks to its last read screen
+        await page.locator('.teach-card, .example-card, .film-card').first().waitFor();
+        if (await card.count()) break;
+        await page.locator('.lesson > .btn-primary').click();
+      }
+      if (kind === 'faded') {
+        check(await page.locator('.said, .figure-frame').count() === 0, 'nothing is given away before the reveal');
+        await page.locator('.reveal-btn').click();
+      }
+      const frame = card.locator('iframe.figure-frame');
+      await card.locator('.figure-wrap:not(.film-box):not(.is-loading)').waitFor({ timeout: 10000 });
+      check(await frame.count() === 1, 'the figure is there, once');
+      check(await card.locator('.said').allTextContents().then((x) => x.length === 1 && x[0] === said), 'the said line is there, once');
+      check(await page.locator('.btn-primary:visible').count() === 1, 'one filled button');
+      await noOverflow(page, `${tag} last read screen`, check);
+      const boxes = await page.evaluate(() => {
+        const r = (el) => { const b = el.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom }; };
+        return { said: r(document.querySelector('.said')), fig: r(document.querySelector('.figure-frame')), cap: r(document.querySelector('.figure-wrap:not(.film-box) figcaption')), btn: r([...document.querySelectorAll('.lesson .btn-primary')].at(-1)), w: innerWidth };
+      });
+      check(boxes.fig.l >= 0 && boxes.fig.r <= boxes.w, `the figure runs off the screen (${boxes.fig.l} to ${boxes.fig.r})`);
+      check(boxes.said.b <= boxes.fig.t && boxes.fig.b <= boxes.btn.t, 'said line, figure and button stand under each other');
+      check(boxes.btn.t - boxes.cap.b >= 12, `the button sticks to the figure's caption (${boxes.btn.t - boxes.cap.b}px)`);
+      await frame.scrollIntoViewIfNeeded(); // a frame off screen is not painted
+      await card.frameLocator('iframe.figure-frame').locator('svg:visible, canvas:visible').first().waitFor({ timeout: 10000 });
+      await page.waitForTimeout(300);
+      await page.screenshot({ path: `${out}/micro-end-${kind}-${width}.png` });
+      await page.locator('.lesson .btn-primary').last().click();
+      await page.locator('.quiz-card').waitFor({ timeout: 5000 });
+    } catch (e) { check(false, e.message.split('\n')[0]); } finally { await ctx.close(); }
+    return errors;
+  }));
+  return runs.flat();
+};
+
 export const microSections = [
   ...[320, 360, 390].map((w) => ({ name: `micro lessons at ${w} px: split lesson, finish moment, reload resumes`, run: widthSection(w) })),
+  ...[320, 390].map((w) => ({ name: `the last read screen of a split lesson at ${w} px: said line and figure after an example or a film`, run: endExtrasSection(w) })),
   { name: 'micro lessons: reduced motion shows the finish moment settled', run: reducedSection },
   ...[320, 360, 390].map((w) => ({ name: `lesson reel at ${w} px: no scroll, the question card locks forward, the strip, reload resumes`, run: reelSection(w) })),
   { name: 'lesson reel: reduced motion changes cards without a slide', run: reelReducedSection },

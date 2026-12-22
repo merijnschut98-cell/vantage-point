@@ -1043,3 +1043,16 @@ test('T18 D6: a pilot lesson with a guess ends without the guess review', async 
   assert.equal(root.querySelector('.guess-review'), null);
   assert.equal(card.querySelector('details.more').querySelector('.guess-review'), null);
 });
+
+test('the film card of the last part closes the lesson: said line and figure, each once', async () => {
+  const m = normaliseModule(sampleModule('nl', (l) => { l.figure = 'cutting'; l.film = 'cutting'; l.parts[3].film = true; }));
+  const { app } = fakeApp(withParts(done('push', 'kwh', 'phases')), m);
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = () => new Promise(() => {}); // the figure's page never answers: its box stays
+  try {
+    const card = cur(await open(app));
+    assert.ok(card.classList.contains('film-card'));
+    assert.equal(card.querySelectorAll('.said').length, 1);
+    assert.equal([...card.querySelectorAll('.figure-wrap')].filter((n) => !n.className.includes('film-box')).length, 1);
+  } finally { globalThis.fetch = realFetch; }
+});

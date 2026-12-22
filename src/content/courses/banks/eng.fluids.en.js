@@ -88,14 +88,11 @@ export default {
         lesson: 'eng.fluids.friction',
         quote: 'Roughness is the height of the bumps on the inside wall.'
       },
-      kind: 'gap',
-      q: 'Fill in the missing word.',
-      text: 'The pump of a new stainless line cannot reach the design flow. The inside of the welds turned out rough and crusty because no shielding gas was used when welding. The extra friction comes from the higher ___ of the wall.',
-      accept: [
-        'roughness'
-      ],
-      why: 'Roughness is the height of the bumps on the inside wall. At the same bore, a higher roughness raises the friction factor, so the same flow loses more pressure. Drawn stainless is among the smoothest pipes there is; rough welds undo that, and in a food line they also hold product, which is a hygiene problem.',
-      hint: 'It is the height of the bumps on the inside wall.'
+      q: 'The pump of a new stainless line cannot reach the design flow. The inside of the welds turned out rough and crusty because no shielding gas was used when welding. Why do these welds cost flow?',
+      options: ['The welds make the liquid more viscous at the wall, so the friction factor and the pressure loss go up', 'The welds raise the wall roughness and with it the friction factor, so the same flow loses more pressure', 'The welds raise the wall roughness, but the pressure lost at a weld comes back just after it, so check the pump', 'The welds raise the wall roughness, but that counts in laminar flow and not in turbulent flow, so look at the bends'],
+      answer: 'The welds raise the wall roughness and with it the friction factor, so the same flow loses more pressure',
+      why: 'Roughness is the height of the bumps on the inside wall. At the same bore, a higher roughness raises the friction factor, so the same flow loses more pressure. Drawn stainless is among the smoothest pipes there is; rough welds undo that, and in a food line they also hold product, which is a hygiene problem. Pressure lost to friction does not come back further on.',
+      hint: 'Think about what the pump has to overcome and what that depends on.'
     },
     {
       id: 'b6',
@@ -252,13 +249,11 @@ export default {
         lesson: 'eng.fluids.pumps',
         quote: 'Hydraulic power = density × g × flow × head; the motor must supply that divided by the pump efficiency.'
       },
-      kind: 'num',
-      q: 'A centrifugal pump takes 20 kW at the shaft pumping water. The plant wants to pump a brine that is 1.25 times as dense as water, at the same flow and speed. How many kW does the pump take on the brine? Assume the efficiency stays the same.',
-      number: 25,
-      tolerance: 0.5,
-      unit: 'kW',
+      q: 'A centrifugal pump takes 20 kW at the shaft pumping water. The plant wants to pump a brine that is 1.25 times as dense as water, at the same flow and speed. What power does the pump take on the brine, if the efficiency stays the same?',
+      options: ['16 kW', '20 kW', '25 kW', '31 kW'],
+      answer: '25 kW',
       why: 'A centrifugal pump gives the same head in metres with any thin liquid at the same speed, so the hydraulic power = density × g × flow × head rises in proportion to the density. 20 kW × 1.25 = 25 kW. The discharge pressure rises by the same factor, so check the motor and the pipe class before changing the liquid.',
-      hint: 'The head in metres stays the same, so the power follows the density.'
+      hint: 'Start from the formula for hydraulic power and check which of its terms change.'
     },
     {
       id: 'b14',
@@ -509,15 +504,11 @@ export default {
         lesson: 'eng.fluids.heat',
         quote: 'A plate heat exchanger is a stack of thin corrugated plates with rubber gaskets: compact, efficient, easy to open and clean; common in food and building services, but limited in pressure and sensitive to particles.'
       },
-      kind: 'gap',
-      q: 'Fill in the missing word.',
-      text: 'A dairy needs a heat exchanger for a clean, low-pressure product that can be opened quickly for cleaning and inspection. The usual choice is a ___ heat exchanger.',
-      accept: [
-        'plate',
-        'plates'
-      ],
+      q: 'A dairy needs a heat exchanger for a clean, low-pressure product that can be opened quickly for cleaning and inspection. What is the usual choice, and why?',
+      options: ['A shell and tube exchanger, because its bundle slides out, so each surface is seen sooner than with plates', 'A shell and tube exchanger, because it is built stronger, which matters more for food than quick opening', 'A plate exchanger, because it is compact and efficient, and a smaller unit is also quicker to see inside', 'A plate exchanger, because its gasketed plates come apart, so that each surface can be reached and checked'],
+      answer: 'A plate exchanger, because its gasketed plates come apart, so that each surface can be reached and checked',
       why: 'A plate exchanger is a stack of thin plates with gaskets: compact, efficient and easy to open and clean, which suits food. It is limited in pressure and sensitive to particles; for high pressure, high temperature or a dirty stream, a shell and tube exchanger is the usual choice.',
-      hint: 'The type that is a stack of thin, ribbed sheets with gaskets.'
+      hint: 'Think about what you can reach in each type once it is open.'
     },
     {
       id: 'b27',

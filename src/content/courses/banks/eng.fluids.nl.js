@@ -88,14 +88,11 @@ export default {
         lesson: 'eng.fluids.friction',
         quote: 'Wandruwheid (roughness) is de hoogte van de oneffenheden op de binnenwand.'
       },
-      kind: 'gap',
-      q: 'Vul het ontbrekende woord in.',
-      text: 'De pomp van een nieuwe rvs-leiding haalt het ontwerpdebiet niet. De binnenkant van de lassen bleek ruw en korstig omdat er bij het lassen geen beschermgas is gebruikt. De extra wrijving komt van de hogere ___ van de wand.',
-      accept: [
-        'ruwheid'
-      ],
-      why: 'Wandruwheid is de hoogte van de oneffenheden op de binnenwand. Bij dezelfde doorsnede geeft een hogere ruwheid een hogere wrijvingsfactor, dus hetzelfde debiet verliest meer druk. Getrokken rvs is een van de gladste buizen die er zijn; ruwe lassen maken dat ongedaan, en in een voedingsleiding houden ze ook product vast, wat een hygiëneprobleem is.',
-      hint: 'Het is de hoogte van de oneffenheden op de binnenwand.'
+      q: 'De pomp van een nieuwe rvs-leiding haalt het ontwerpdebiet niet. De binnenkant van de lassen bleek ruw en korstig omdat er bij het lassen geen beschermgas is gebruikt. Waardoor gaat door deze lassen debiet verloren?',
+      options: ['De lassen maken de vloeistof bij de wand stroperiger, dus stijgen wrijvingsfactor en drukverlies', 'De lassen verhogen de wandruwheid en daarmee de wrijvingsfactor, dus hetzelfde debiet verliest meer druk', 'De lassen verhogen de wandruwheid, maar de druk die een las kost komt er direct achter terug, dus zoek bij de pomp', 'De lassen verhogen de wandruwheid, maar die telt bij laminaire stroming en niet bij turbulente, dus kijk naar de bochten'],
+      answer: 'De lassen verhogen de wandruwheid en daarmee de wrijvingsfactor, dus hetzelfde debiet verliest meer druk',
+      why: 'Wandruwheid is de hoogte van de oneffenheden op de binnenwand. Bij dezelfde doorsnede geeft een hogere ruwheid een hogere wrijvingsfactor, dus hetzelfde debiet verliest meer druk. Getrokken rvs is een van de gladste buizen die er zijn; ruwe lassen maken dat ongedaan, en in een voedingsleiding houden ze ook product vast, wat een hygiëneprobleem is. Druk die door wrijving verloren gaat, komt verderop niet terug.',
+      hint: 'Bedenk wat de pomp moet overwinnen en waar dat van afhangt.'
     },
     {
       id: 'b6',
@@ -252,13 +249,11 @@ export default {
         lesson: 'eng.fluids.pumps',
         quote: 'Hydraulisch vermogen = dichtheid × g × debiet × opvoerhoogte; de motor moet dat leveren gedeeld door het pomprendement.'
       },
-      kind: 'num',
-      q: 'Een centrifugaalpomp neemt 20 kW aan de as op bij het verpompen van water. De fabriek wil een pekel verpompen die 1,25 keer zo dicht is als water, bij gelijk debiet en toerental. Hoeveel kW neemt de pomp op bij de pekel? Neem aan dat het rendement gelijk blijft.',
-      number: 25,
-      tolerance: 0.5,
-      unit: 'kW',
+      q: 'Een centrifugaalpomp neemt 20 kW aan de as op bij het verpompen van water. De fabriek wil een pekel verpompen die 1,25 keer zo dicht is als water, bij gelijk debiet en toerental. Welk vermogen neemt de pomp op bij de pekel, als het rendement gelijk blijft?',
+      options: ['16 kW', '20 kW', '25 kW', '31 kW'],
+      answer: '25 kW',
       why: 'Een centrifugaalpomp geeft bij elke dunne vloeistof en gelijk toerental dezelfde opvoerhoogte in meters, dus het hydraulisch vermogen = dichtheid × g × debiet × opvoerhoogte stijgt evenredig met de dichtheid. 20 kW × 1,25 = 25 kW. De persdruk stijgt met dezelfde factor, dus controleer motor en drukklasse voordat je de vloeistof verandert.',
-      hint: 'De opvoerhoogte in meters blijft gelijk, dus het vermogen volgt de dichtheid.'
+      hint: 'Begin bij de formule voor het hydraulisch vermogen en ga na welke termen veranderen.'
     },
     {
       id: 'b14',
@@ -509,15 +504,11 @@ export default {
         lesson: 'eng.fluids.heat',
         quote: 'Een platenwarmtewisselaar is een pakket dunne, geprofileerde platen met rubberen pakkingen: compact, efficiënt, makkelijk open te maken en te reinigen; veel in voeding en installatietechniek, maar beperkt in druk en gevoelig voor deeltjes.'
       },
-      kind: 'gap',
-      q: 'Vul het ontbrekende woord in.',
-      text: 'Een zuivelfabriek heeft een warmtewisselaar nodig voor een schoon product bij lage druk, die snel open kan voor reiniging en inspectie. De gebruikelijke keuze is dan een ___wisselaar.',
-      accept: [
-        'platen',
-        'plaat'
-      ],
+      q: 'Een zuivelfabriek heeft een warmtewisselaar nodig voor een schoon product bij lage druk, die snel open kan voor reiniging en inspectie. Wat is de gebruikelijke keuze, en waarom?',
+      options: ['Een pijpenbundelwisselaar, want zijn bundel trek je uit de mantel, dus elk oppervlak is sneller te zien dan bij platen', 'Een pijpenbundelwisselaar, want hij is steviger gebouwd, en dat telt bij voeding zwaarder dan snel open kunnen', 'Een platenwisselaar, want hij is compact en efficiënt, en een kleiner apparaat is ook sneller van binnen te zien', 'Een platenwisselaar, want zijn platen met pakkingen gaan uit elkaar, dus je kunt daarna elk oppervlak controleren'],
+      answer: 'Een platenwisselaar, want zijn platen met pakkingen gaan uit elkaar, dus je kunt daarna elk oppervlak controleren',
       why: 'Een platenwisselaar is een pakket dunne platen met pakkingen: compact, efficiënt en makkelijk open te maken en te reinigen, wat past bij voeding. Hij is beperkt in druk en gevoelig voor deeltjes; bij hoge druk, hoge temperatuur of een vuile stroom is een pijpenbundelwisselaar de gebruikelijke keuze.',
-      hint: 'Het type dat uit een stapel dunne, geribbelde vellen met pakkingen bestaat.'
+      hint: 'Bedenk wat je van elk type kunt bereiken als het open is.'
     },
     {
       id: 'b27',

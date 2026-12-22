@@ -836,4 +836,29 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | pm.portfolio deck-ready + fix | sonnet | 34 | 23 min | 252k | approved after 1 round |
 | 2026-12-22 | pm.plan deck-ready + self-fix + fix | sonnet | 69 | 59 min | 250k | approved after 1 round |
 | 2026-12-22 | pm.run deck-ready + fix | sonnet | 32 | 23 min | 250k | approved after 1 round + integrator text |
-| 2026-12-22 | v765 review: back to the guess, look-back button, singular level | sonnet | 9 | 39 s | 126k | accepted (approved, no findings to fix) |
+| 2026-12-22 | bank pass 1 (8 items) + fix | sonnet | 33 | 11 min | 246k | approved after 1 round |
+| 2026-12-22 | proposal perf.data | opus | 52 | 4 min | 263k | done, review pending |
+| 2026-12-22 | proposal perf.variation | opus | 61 | 5 min | 268k | done, review pending |
+| 2026-12-22 | bank pass 2 eng (10 typed, 18 moved) | sonnet | 30 | 10 min | 222k | built, review pending |
+| 2026-12-22 | proposal perf.dashboards | opus | 77 | 6 min | 310k | done, changes needed |
+| 2026-12-22 | bank pass 2 pm (15 typed) | sonnet | 42 | 13 min | 276k | built, count incomplete, review pending |
+| 2026-12-22 | joint review of 3 perf proposals | opus | 44 | 5 min | 320k | 13 important findings |
+| 2026-12-22 | review bank pass 2 eng | sonnet | n/a | n/a | n/a | 4 important findings (usage lost in restart) |
+| 2026-12-22 | review bank pass 2 pm | sonnet | n/a | n/a | n/a | 10 important findings (usage lost in restart) |
+| 2026-12-22 | security T9 CSP | sonnet | n/a | n/a | n/a | done with concerns, review pending |
+| 2026-12-22 | security T10 Supabase client | sonnet | n/a | n/a | n/a | done with concerns, review pending |
+| 2026-12-22 | review security T9 | opus | 17 | 3 min | 174k | approved, 1 condition for Push C |
+| 2026-12-22 | review security T10 | opus | 26 | 5 min | 193k | changes requested: stale push after offline |
+| 2026-12-22 | review bank pass 2b (41 items) | sonnet | 31 | 5 min | 294k | 12 important findings |
+| 2026-12-22 | revision of 3 perf proposals | opus | 51 | 8 min | 275k | 6 findings left after re-review |
+| 2026-12-22 | re-review of 3 perf proposals | opus | n/a | n/a | n/a | exact replacement text given |
+| 2026-12-22 | re-review of 3 perf proposals (usage) | opus | 37 | 4 min | 220k | see line above |
+| 2026-12-22 | proposals rhythm, behaviour, conversation | opus | 95 | 9 min | 212k | done, review pending |
+| 2026-12-22 | fix security T10 round 1 | sonnet | 10 | 8 min | 146k | fixed, re-review pending |
+| 2026-12-22 | fix rounds bank eng (2 commits) | sonnet | 20 | 15 min | 181k | re-review pending |
+| 2026-12-22 | fix rounds bank pm (2 commits) | sonnet | 25 | 13 min | 223k | re-review pending |
+| 2026-12-22 | review rhythm, behaviour, conversation | opus | 44 | 5 min | 309k | 12 important findings, exact text |
+| 2026-12-22 | re-review security T10 | opus | 4 | 1 min | 214k | approved |
+| 2026-12-22 | re-review bank eng | sonnet | 10 | 1 min | 139k | 4 wording points |
+| 2026-12-22 | review lesson end extras (figure, said line) | opus | 6 | 1 min | 115k | approved, 1 nit taken |
+| 2026-12-22 | v767 review: back to the guess, look-back button, singular level | sonnet | 9 | 39 s | 126k | accepted (approved, no findings to fix) |

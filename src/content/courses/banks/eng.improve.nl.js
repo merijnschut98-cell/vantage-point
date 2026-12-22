@@ -135,8 +135,8 @@ export default {
       options: [
         "Station 60, de eindtest, omdat dat de laatste kans is om de huizen te stoppen vóór de verzending naar de klant",
         "Station 50, montage, omdat een verkeerd gat de delen slecht laat passen en daar zichtbaar wordt",
-        "Station 20, waar een positiemeter op het gat een versleten opspanning meteen na het boren vangt",
         "De ingangscontrole van de klant, omdat daar het defect gevonden en gemeten is, en de klant er last van had",
+        "Station 20, waar een positiemeter op het gat een versleten opspanning meteen na het boren vangt",
       ],
       answer: "Station 20, waar een positiemeter op het gat een versleten opspanning meteen na het boren vangt",
       why: "Het weglekpunt is de plek het dichtst bij de oorzaak waar het defect gevangen had moeten worden: direct na het boren bij station 20. Vangen bij station 60 is later, dus je verliest meer slechte delen en meer waarde, en de klant is helemaal geen controle. Alleen de eindtest aanpassen laat de oorzaak langer onzichtbaar dan nodig is.",

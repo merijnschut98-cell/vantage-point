@@ -401,13 +401,22 @@ export function renderLesson(app, params, root) {
     }
 
     // The example: a card, and its way on.
-    function exampleNodes(onNext, back) {
+    // extras(): what closes the lesson under it (endExtras), for a faded example only once the answer shows.
+    function exampleNodes(onNext, back, extras = () => []) {
       const nextBtn = (cls) => h('button', { class: cls, onclick: onNext }, t('quizNext'));
       if (lesson.example.kind === 'faded') {
-        return [h('section', { class: 'card example-card' }, ...exampleContent((reveal) => reveal.append(nextBtn('btn btn-primary')))), back];
+        return [h('section', { class: 'card example-card' }, ...exampleContent((reveal) => reveal.append(...extras().filter(Boolean), nextBtn('btn btn-primary')))), back];
       }
-      return [h('section', { class: 'card example-card' }, ...exampleContent()), nextBtn('btn btn-primary btn-big'), back];
+      return [h('section', { class: 'card example-card' }, ...exampleContent(), ...extras()), nextBtn('btn btn-primary btn-big'), back];
     }
+
+    // What closes a split lesson, on the last read screen of its last part whatever that screen is (a block, an
+    // example, a voice exercise, a film): the said line, the figure and, with a key, the explain box.
+    const endExtras = () => [
+      lesson.said ? h('p', { class: 'said' }, lesson.said) : null,
+      lesson.figure ? figureFrame(app, lesson.figure, place && place.level) : null,
+      app.state.settings.apiKey ? explainBox(lesson) : null,
+    ];
 
     // ---- Micro lessons (design 3.1): one part at a time ----
     // Read (one screen per block, then the example), then the part's questions, then the finish moment.
@@ -428,12 +437,15 @@ export function renderLesson(app, params, root) {
       const it = items[item];
       const lastItem = item === items.length - 1;
       const goOn = () => { if (lastItem) { stage = 'check'; item = 0; draw(); } else { item += 1; draw(); } };
-      if (it.kind === 'example') { show(...exampleNodes(goOn, back()).filter(Boolean)); return; }
+      const closes = lastItem && pi === parts.length - 1; // this screen carries the end extras
+      if (it.kind === 'example') { show(...exampleNodes(goOn, back(), closes ? endExtras : undefined)); return; }
       if (it.kind === 'voice') {
         // Record or say it aloud, look at the take, check yourself; the button is there once that is done.
         const next = h('button', { class: 'btn btn-primary btn-big', disabled: true, onclick: goOn }, t('quizNext'));
         voiceLive = voicePart(app, { lessonId: lesson.id, part, onChange: (ok) => { next.disabled = !ok; } });
-        show(voiceLive.el, next, back());
+        // the exercise redraws its own card, so the extras sit in a card of their own
+        const extras = closes ? endExtras().filter(Boolean) : [];
+        show(voiceLive.el, extras.length ? h('section', { class: 'card' }, ...extras) : null, next, back());
         return;
       }
       if (it.kind === 'film') {
@@ -447,7 +459,8 @@ export function renderLesson(app, params, root) {
         h('button', { class: 'btn btn-primary btn-big', onclick: goOn }, t('quizNext')), back());
     }
 
-    // The body of a main-film part's card (also the reel's film card).
+    // The body of a main-film part's card (also the reel's film card). A film is its part's only read screen,
+    // so on the last part it carries the end extras.
     function filmNodes(i) {
       const part = parts[i];
       const level = place && place.level;
@@ -456,7 +469,7 @@ export function renderLesson(app, params, root) {
         filmStep(app, lesson, level, { text: () => prose('teach-text', partFilmText(part), terms) }),
         whyBlock(t, part, 0),
         (part.teach || []).map((_, k) => picturesOf(starts[i] + k)),
-        i === parts.length - 1 && lesson.said ? h('p', { class: 'said' }, lesson.said) : null,
+        ...(i === parts.length - 1 ? endExtras() : []),
       ];
     }
 
@@ -478,9 +491,7 @@ export function renderLesson(app, params, root) {
         tail ? whyBlock(t, part, it.k) : null,
         tail ? helpBlock(app, lesson, part, it.k, { terms }) : null,
         last && filmHere && filmAtEnd(lesson) ? filmLink(level) : null,
-        last && lastPart ? h('p', { class: 'said' }, lesson.said) : null,
-        last && lastPart && lesson.figure ? figureFrame(app, lesson.figure, level) : null,
-        last && lastPart && app.state.settings.apiKey ? explainBox(lesson) : null,
+        ...(last && lastPart ? endExtras() : []),
       ];
     }
 
@@ -570,11 +581,6 @@ export function renderLesson(app, params, root) {
       // The last read card of its micro lesson: the question card follows.
       const lastRead = (i) => !!cards[i + 1] && cards[i + 1].kind === 'quiz' && cards[i].kind !== 'quiz' && cards[i].kind !== 'pre';
       const isLastPart = (i) => cards[i].part === parts.length - 1;
-      const endExtras = () => [
-        h('p', { class: 'said' }, lesson.said),
-        lesson.figure ? figureFrame(app, lesson.figure, level) : null,
-        app.state.settings.apiKey ? explainBox(lesson) : null,
-      ];
 
       const curPart = () => {
         const c = cards[pager.index()];
@@ -707,7 +713,7 @@ export function renderLesson(app, params, root) {
           body.push(...teachNodes(c.part, { k: c.k, g: c.g, text: c.text }, { first: i === firstCardOf(cards, c.part), last: lastRead(i), tail: c.piece === c.pieces - 1 }));
         } else if (c.kind === 'film') {
           el.classList.add('film-card');
-          body.push(...filmNodes(c.part), ...(lastRead(i) && isLastPart(i) ? [lesson.figure ? figureFrame(app, lesson.figure, level) : null, app.state.settings.apiKey ? explainBox(lesson) : null] : []));
+          body.push(...filmNodes(c.part));
         } else if (c.kind === 'voice') {
           el.classList.add('voice-card');
           voiceLive = voicePart(app, { lessonId: lesson.id, part, onChange: (ok) => setGate(i, ok) });
