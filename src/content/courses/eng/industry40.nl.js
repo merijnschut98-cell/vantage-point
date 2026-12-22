@@ -3551,7 +3551,7 @@ export default {
           "id": "kinds",
           "title": "Veel soorten digital twin",
           "teach": [
-            "“Digital twin” dekt heel verschillende dingen: een 3D-CAD-model, het technische ontwerp op het scherm; virtuele inbedrijfstelling, PLC-code testen op een gesimuleerde machine voordat de echte er staat; een discrete-event-simulatie (DES) van de materiaalstroom, in tools als Plant Simulation, FlexSim of AnyLogic; een fysisch model van een proces; of een live model dat met realtime data gevoed wordt.\n\nVraag altijd welke er bedoeld wordt. Anders dan een machine-learningmodel zijn de meeste twins gebouwd uit natuurkunde of stroomlogica, niet geleerd uit data."
+            "“Digital twin” dekt verschillende dingen: een 3D-CAD-model, het ontwerp op het scherm; virtuele inbedrijfstelling, PLC-code testen op een gesimuleerde machine voordat die gebouwd is; discrete-event-simulatie (DES) van materiaalstroom; een fysisch model; of een live model met realtime data.\n\nStrikt genomen blijft een twin gekoppeld aan live data van de echte lijn; zonder die koppeling is een simulatie een model, vaak het begin van een twin.\n\nVraag welke bedoeld wordt."
           ],
           "why": [
             "Het woord twin wordt gebruikt voor elk computermodel van een machine of lijn. Modellen verschillen in wat ze nabootsen en welke vraag ze kunnen beantwoorden, dus je kunt er geen beoordelen tot je weet welke soort het is."
