@@ -1744,6 +1744,47 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .pic-line, .pic-ring { stroke: color-mix(in srgb, var(--muted) 70%, var(--card)); stroke-width: 1.5; fill: none; }
 .pic-bar { fill: var(--ink); stroke: none; }
 .pic-arrow, .pic-dot { fill: var(--accent-dark); stroke: none; }
+/* Charts (src/ui/chart.js). Every colour is a token; looks also differ in fill, dash or shape. */
+.chart-svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; }
+.ch-text { fill: var(--ink); font-size: 14px; font-family: inherit; }
+.ch-bold { font-weight: 600; }
+.ch-muted { fill: var(--ink-2); }
+.ch-halo { paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
+.ch-grid { stroke: var(--hairline); stroke-width: 1; }
+.ch-axis, .ch-tick { stroke: var(--muted); stroke-width: 1.5; }
+.ch-line { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ch-line-solid { stroke: var(--accent-dark); }
+.ch-line-hatched { stroke-dasharray: 5 5; }
+.ch-dot-solid { fill: var(--accent-dark); }
+.ch-dot-outline { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.5; }
+.ch-dot-light, .ch-dot-hatched { fill: var(--ink-2); }
+.ch-bar { stroke: var(--ink-2); stroke-width: 1.5; fill: var(--card); }
+.ch-bar-solid { fill: var(--accent-dark); stroke: var(--accent-dark); }
+.ch-bar-light { fill: var(--ink-2); fill-opacity: 0.35; }
+.ch-hatch { stroke: var(--ink-2); stroke-width: 1.5; }
+.ch-zero { stroke: var(--accent-dark); stroke-width: 3; }
+.ch-case { stroke: var(--card); stroke-width: 5; }
+.ch-case-box { fill: var(--card); }
+.ch-case-dot { stroke-width: 1.5; }
+.ch-ref { stroke: var(--ink); stroke-width: 1.5; }
+.ch-ref-average { stroke-dasharray: 10 4; }
+.ch-ref-limit { stroke-dasharray: 2 3; }
+.ch-ref-target { stroke-width: 2.5; }
+.ch-ref-action { stroke-dasharray: 10 3 2 3; }
+.ch-break { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 3; }
+.ch-ring, .ch-bracket { fill: none; stroke: var(--ink); stroke-width: 2; }
+.ch-band { fill: var(--tint); }
+.chart-numbers { margin: 8px auto 0; max-width: 340px; }
+.chart-numbers > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--ink-2); font-size: var(--text-sm); }
+@media (forced-colors: active) {
+  .ch-text { fill: CanvasText; }
+  .ch-halo { stroke: Canvas; }
+  .ch-line, .ch-bar, .ch-hatch, .ch-axis, .ch-tick, .ch-ref, .ch-ring, .ch-bracket, .ch-break, .ch-zero, .ch-dot-outline { stroke: CanvasText; }
+  .ch-bar-solid, .ch-dot-solid, .ch-dot-light, .ch-dot-hatched { fill: CanvasText; }
+  .ch-bar-outline, .ch-bar-hatched, .ch-dot-outline, .ch-case-box { fill: Canvas; }
+  .ch-case { stroke: Canvas; }
+}
+/* End of charts */
 .film-end { margin: 16px 0 0; }
 .film-end .film-btn { width: auto; font-size: var(--text-sm); }
 /* A topic path with four levels, the flag and a test stop is 20 px too wide at 320 px: trim the cells and lines there. */
