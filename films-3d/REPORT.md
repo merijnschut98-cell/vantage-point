@@ -67,9 +67,9 @@ so the frames cannot simply be shared).
 - **The scrim behind a card** is widened from the 16:10 drawing to the full 16:9 frame (same colour and opacity): in the
   flat film the page around the drawing had the same dark colour, in 3D the cell runs to the frame edge.
 - **The focus glow** is a rim light on the 3D part instead of the flat glow (fix 1).
-- **The floor plate** of the flat drawing (a diorama base) is now a hall floor with a painted ochre boundary line; the
-  walkway tape is ochre and dark hazard stripes.
-- **Materials and colours of parts** (not in the original, which is monochrome): fence posts and light-curtain caps
+- **The floor plate** of the flat drawing (a diorama base) is now a hall floor with a painted boundary line (safety yellow since round 2); the
+  walkway tape is yellow and black hazard stripes.
+- **Materials and colours of parts** (not in the original, which is monochrome; round 1, replaced by real-world colours in round 2): fence posts and light-curtain caps
   ochre, robot and controller bone, power source navy, turntable screen and front curtains tinted green PVC, the
   table and pedestal dark slate, clamps with brick-red handles, copper gas nozzle, cardboard wire drum. Labels carry
   no readable words (the original had none).
@@ -78,7 +78,52 @@ so the frames cannot simply be shared).
 - **Camera:** perspective lens and a slow 5 degree sway; the framings and glide timing are the original's.
 - **The shipped page stays flat:** the HTML film in the app keeps its iso drawing, only the video becomes 3D.
 
-## Open questions for Merijn
+## Round 2 (22 Dec): Merijn's decisions applied
+
+Merijn's answers to the five questions: real-world colours; a hint of a hall; a stronger focus cue (a thicker rim
+plus dimming the rest, no blur); render the full film in both languages with a 3D poster while the in-app HTML film
+stays flat; keep the full-quality shadow map. New stills: `weldcell/stills/v2/` (start, middle, end).
+
+- **Colours.** Robot industrial orange (#E8701A); controller cabinet, door, pendant and torch-cleaning head light grey
+  (about RAL 7035); power source and wire feeder anthracite; pedestal, positioner and cart dark machine grey; fence
+  posts, light-curtain caps, floor line and hazard tape safety yellow (about RAL 1003) with black; welding screens and
+  curtains welding-screen green; clamp handles and the emergency stop signal red; the stack light's arc lamp amber
+  (it was the brand petrol). Brand colours remain in the haze, the floor's fade, the cards and the focus colour.
+- **Hall.** Two painted columns, a roller conveyor with cartons and the fence of a neighbouring cell, behind the cell.
+  They carry no dust pattern and their colours are veiled 55 % toward the floor, and an extra background blur
+  (from 1.12x the focus distance) keeps them soft, so the cell stays the subject. The camera looks down at 34 degrees,
+  so the frame only sees a few metres behind the cell; props further away never appear.
+- **Focus.** The rim is now a band over the grazing angle (smoothstep 0.5 to 0.86, gain 1.5) instead of a hairline,
+  and while a part of the cell is named every other material loses 38 % of its light. Cue strength is averaged over the
+  last 0.4 s (five samples), so the rim and the dimming fade in and out instead of switching. A card's cue (the closing
+  list) dims nothing. The light-curtain beams brighten and take the focus colour when the curtain is named.
+- Checked full size and in 2x and 3x crops: the orange paint keeps its dust and wear; the rim reads clearly on the
+  fixture and positioner in the middle still without washing their faces; the hall is visibly soft and lower in
+  contrast than the fence in front of it; the closing card is unchanged.
+
+## Rendering the full film
+
+`films-out/` is git-ignored, so frames, MP4s and the poster stay outside git.
+
+- Narration first (done once in this worktree): `node films/_kit/narrate.mjs eng.joining.weldcell --lang en,nl --local`
+  writes `films-out/eng.joining.weldcell/<lang>.wav`, `.timing.json`, `.vtt`. EN is 158.27 s (4,749 frames), NL
+  144.27 s (4,329 frames). The manifest says 158.3 and 143.8 s: the NL voice runs 0.5 s longer than the shipped film.
+- Frames: `render-frames.cjs --lang <en|nl> --start A --end B` renders frames A to B (inclusive) as PNG at t = f/30 on
+  the narration's clock, skips frames that exist, and writes each via a temporary name, so a stopped chunk resumes.
+  Smoke test: frames 0 to 30 in English at 5.6 to 5.8 s per frame (3 min for 31 frames); the rerun skipped all 31;
+  frames are 1920 x 1080 and steady (mean change between neighbours 1.6 of 255, mostly grain). At this speed a chunk
+  of 1,000 frames takes about 95 minutes, inside a 2-hour cap; EN needs 5 chunks, NL 5.
+- Assembly: `assemble.sh <lang>` refuses while a frame is missing, then encodes 1920 x 1080, 30 fps, H.264 yuv420p,
+  CRF 20 preset slow, GOP 120, the narration WAV as 64 kb/s mono AAC, faststart, cut to frames/30, and runs the listen
+  guard on the MP4. The flat film uses CRF 34 with the animation tune; the 3D picture's grain, haze and soft shadows
+  band at that setting, so the MP4 will be bigger (estimate 25 to 45 MB per language; to be measured). A trial encode
+  of the 31 smoke frames worked (h264 1920 x 1080 30/1, AAC).
+- Poster: `render-frames.cjs --poster` renders scene 1 at 80 % of its length on the NL timing (as the flat poster),
+  with both titles in the caption band; the 3D picture is lens-shifted up by half the band. It writes
+  `films-out/films-3d/eng.joining.weldcell/poster.jpg` and `poster-640.jpg`; copying it to
+  `src/content/courses/films/eng.joining.weldcell.jpg` is for the integrator, with the MP4 upload.
+
+## Open questions for Merijn (round 1, answered 22 Dec: see Round 2)
 
 1. Colours of real parts: is the mapping above right (ochre as the safety yellow, bone robot, navy power source,
    green screens), or should parts take their real-world colours (yellow or orange robot, grey cabinets), with the

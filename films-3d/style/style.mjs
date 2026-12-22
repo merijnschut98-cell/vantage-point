@@ -19,21 +19,24 @@ import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
 export const V = (p) => new THREE.Vector3(p[0], p[2], p[1]);
 
 // ---------------------------------------------------------------- palette
-// The six brand shades are near-identical dark green-to-navy; they carry the large areas (background and haze), the
-// accent petrol carries the focus, and the earthy semantics carry the safety colours a learner knows from the floor
-// (ochre for safety-yellow, brick for an emergency stop). Neutrals for real materials stay neutral so the materials read
-// as real: concrete grey, steel grey, bone for painted machine housings (the brand's own "bone" text colour).
+// Merijn, 22 Dec (after the first stills): machines take their REAL-WORLD colours, so a learner recognises the shop
+// floor; the brand stays only in the haze, the background and the flat cards (and the focus colour, which is the
+// film's own UI colour). The brand ground and haze are the six-shade ramp's petrol-green.
 export const PALETTE = {
   ground: '#0D252B', // brand-3: the space around the cell, and the far haze
   haze: '#18363D', // brand-3 lifted a little, so the haze reads as air (a lift, not a new hue)
-  petrol: '#276F81', // accent: light-curtain glass tint, the focus rim on light theme
-  petrolLight: '#5C9FAE', // accent on dark
+  petrolLight: '#5C9FAE', // the light-curtain beams at rest (a story device, drawn faint as in the flat film)
   focus: '#8FD3FF', // --fp-focus-glow (dark theme), the original's focus glow, now a rim light on the focused part
-  bone: '#E4DDCC', // painted machine housings (robot, controller): the brand bone, close to RAL 7035
-  ochre: '#A87433', // warn-500: fence posts, floor tape, light-curtain caps (the brand's safety yellow)
-  brick: '#7E3128', // danger-500: the emergency-stop and the arc lamp off-state
-  navy: '#1F3E73', // navy-700: the power source housing (a real one is dark; navy keeps it in the palette)
-  green: '#1A4530', // green-700: the turntable's welding screen (real screens are tinted green PVC)
+  robot: '#E8701A', // industrial orange, the common colour of welding robots
+  safety: '#F2B705', // safety yellow (about RAL 1003): fence posts, floor line, light-curtain caps
+  hazardDark: '#1E2124', // the black of black-and-yellow hazard tape
+  cabinet: '#C9CBC6', // light grey (about RAL 7035): controller, torch-cleaning head
+  powerSource: '#3E4448', // anthracite: the welding power source
+  machine: '#4A5056', // dark machine grey: pedestal, positioner, cart
+  screen: '#2F6B48', // welding-screen green: tinted PVC, as real screens and strip curtains are
+  red: '#C21E26', // signal red: clamp handles, the emergency stop
+  amber: '#FFB000', // the stack light's arc lamp when it burns
+  darkGlass: '#1C2A30', // displays and windows
   steel: '#8C9196', // bare steel (neutral)
   alu: '#C9CCCF', // aluminium extrusions (neutral)
   rubber: '#1B1E1F',
@@ -41,6 +44,7 @@ export const PALETTE = {
   cardboard: '#9C7F5A', // wire drum (paper material)
   paper: '#ECE6D8', // labels: beige-100 family
   figure: '#3A4A55', // the operator silhouette: neutral slate, no face, no detail
+  hall: '#8E9294', // the hall's columns and the neighbouring line: mid grey, close to the haze in value, low contrast
 };
 
 // ---------------------------------------------------------------- seeded noise (procedural textures and variation)
@@ -314,17 +318,20 @@ export function worldUV(geo, cm) {
 // Added to every material: (1) dust settles on faces that look up (a world-space noise decides where), lighter and
 // rougher; (2) grime darkens the lowest 12 cm of everything that stands on the floor (shoes, forklifts, mopping);
 // (3) each object gets its own small brightness and hue shift (uVary) so two identical posts are never identical;
-// (4) the focus rim: the part the narration names gets a thin rim light in the film's focus colour (uFocus 0..1), the
-// 3D form of the original's glow. Only the silhouette edge lights (pow 6 of the grazing angle; the dark paints are so dark that
-// even pow 3 tinted whole faces) plus a 0.2 % lift: a
-// full-surface glow turned steel into blue plastic in the first stills (fake no. 1).
+// (4) the focus: the part the narration names gets a rim light in the film's focus colour (uFocus 0..1), the 3D form of
+// the original's glow, and the rest of the cell dims a little (uDim). History: a full-surface glow turned steel into
+// blue plastic (first stills, fake no. 1); a pow-6 edge rim fixed that but was too thin to find (Merijn, 22 Dec: "a
+// bit stronger", plus dim the rest, never blur it). Now a band rim: smoothstep over the grazing angle, so curved and
+// bevelled edges carry a clear band while faces seen head-on stay their own material.
+export const FOCUS = { rimFrom: 0.5, rimTo: 0.86, rimGain: 1.5, dim: 0.38 /* the rest of the cell loses 38 % of its light */, fade: 0.4 /* s, cross-fade when the named part changes */ };
 export const WEAR = { dust: 0.22, dustColor: '#9C9A8F', dustRough: 0.35, grimeHeight: 12, grime: 0.28, vary: 0.06 };
-export function wear(mat, { dust = WEAR.dust, grime = WEAR.grime, vary = WEAR.vary, seed = 0 } = {}) {
+export function wear(mat, { dust = WEAR.dust, grime = WEAR.grime, vary = WEAR.vary, seed = 0, veil = 0 } = {}) {
   const r = rng(seed * 977 + 3);
   mat.userData.uniforms = {
-    uDust: { value: dust }, uGrime: { value: grime }, uFocus: { value: 0 },
+    uDust: { value: dust }, uGrime: { value: grime }, uFocus: { value: 0 }, uDim: { value: 0 },
     uVary: { value: new THREE.Vector3((r() - 0.5) * vary * 2, (r() - 0.5) * vary * 0.6, (r() - 0.5) * vary * 0.6) },
     uFocusCol: { value: new THREE.Color(PALETTE.focus) }, uDustCol: { value: new THREE.Color(WEAR.dustColor) },
+    uVeil: { value: veil }, uVeilCol: { value: new THREE.Color(PALETTE.concrete) }, // (5) the hall's veil, see HALL
   };
   mat.onBeforeCompile = function onWear(sh) {
     Object.assign(sh.uniforms, this.userData.uniforms); // `this`: each clone brings its own uniforms
@@ -334,13 +341,14 @@ export function wear(mat, { dust = WEAR.dust, grime = WEAR.grime, vary = WEAR.va
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>
 varying vec3 vWPos; varying vec3 vWNrm;
-uniform float uDust; uniform float uGrime; uniform float uFocus; uniform vec3 uVary; uniform vec3 uFocusCol; uniform vec3 uDustCol;
+uniform float uDust; uniform float uGrime; uniform float uFocus; uniform float uDim; uniform vec3 uVary; uniform vec3 uFocusCol; uniform vec3 uDustCol; uniform float uVeil; uniform vec3 uVeilCol;
 float h3(vec3 p){ p = fract(p*0.3183099+.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float n3(vec3 x){ vec3 i = floor(x); vec3 f = fract(x); f = f*f*(3.0-2.0*f);
   return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
 diffuseColor.rgb *= 1.0 + uVary.x;
+diffuseColor.rgb = mix(diffuseColor.rgb, uVeilCol, uVeil);
 diffuseColor.rgb += vec3(uVary.y, uVary.z, -uVary.y) * diffuseColor.rgb;
 float upF = smoothstep(0.55, 0.95, vWNrm.y);
 float dN = n3(vWPos * 0.09) * 0.65 + n3(vWPos * 0.5) * 0.35;
@@ -351,8 +359,10 @@ diffuseColor.rgb *= 1.0 - grimeM;`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
 roughnessFactor = clamp(roughnessFactor + dustM * ${WEAR.dustRough.toFixed(2)}, 0.04, 1.0);`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-{ vec3 vd = normalize(cameraPosition - vWPos); float rim = pow(1.0 - abs(dot(normalize(vWNrm), vd)), 6.0);
-  totalEmissiveRadiance += uFocusCol * uFocus * (0.002 + rim * 1.2); }`); // fix 1 (22 Dec): a thin rim, no wash over the surface
+{ vec3 vd = normalize(cameraPosition - vWPos); float rim = smoothstep(${FOCUS.rimFrom.toFixed(2)}, ${FOCUS.rimTo.toFixed(2)}, 1.0 - abs(dot(normalize(vWNrm), vd)));
+  totalEmissiveRadiance += uFocusCol * uFocus * rim * ${FOCUS.rimGain.toFixed(2)}; }`)
+      .replace('#include <opaque_fragment>', `outgoingLight *= 1.0 - uDim;
+#include <opaque_fragment>`);
   };
   mat.customProgramCacheKey = () => 'vantage-wear';
   return mat;
@@ -384,12 +394,12 @@ export const MAT = {
   },
   rubber(o = {}) { return wear(new THREE.MeshStandardMaterial({ color: PALETTE.rubber, roughness: 0.75, metalness: 0, envMapIntensity: 0.3 }), o); },
   plastic(color, o = {}) { return wear(new THREE.MeshStandardMaterial({ color, roughness: o.roughness ?? 0.5, metalness: 0, envMapIntensity: 0.5 }), o); },
-  // glass: a light-curtain window, a display; reflective, nearly clear, tinted with the accent
-  glass(tint = PALETTE.petrol, o = {}) {
+  // glass: a light-curtain window, a display; reflective, nearly clear, dark
+  glass(tint = PALETTE.darkGlass, o = {}) {
     return new THREE.MeshPhysicalMaterial({ color: tint, roughness: 0.06, metalness: 0, transparent: true, opacity: o.opacity ?? 0.35, envMapIntensity: 1.4, clearcoat: 1, clearcoatRoughness: 0.03, depthWrite: false });
   },
   // tinted PVC strip curtain: translucent, slightly glossy
-  pvc(color = PALETTE.green, o = {}) {
+  pvc(color = PALETTE.screen, o = {}) {
     return new THREE.MeshPhysicalMaterial({ color, roughness: 0.25, metalness: 0, transparent: true, opacity: o.opacity ?? 0.55, side: THREE.DoubleSide, envMapIntensity: 0.9, depthWrite: false });
   },
   paper(map, o = {}) { return wear(new THREE.MeshStandardMaterial({ color: '#ffffff', map, roughness: 0.85, metalness: 0, envMapIntensity: 0.3, polygonOffset: true, polygonOffsetFactor: -2 }), { dust: 0.1, ...o }); },
@@ -401,6 +411,45 @@ export const MAT = {
   figure() { return wear(new THREE.MeshStandardMaterial({ color: PALETTE.figure, roughness: 0.85, metalness: 0 }), { dust: 0, grime: 0, vary: 0 }); },
   bead() { return wear(new THREE.MeshStandardMaterial({ color: '#4C4F52', roughness: 0.45, metalness: 0.9, envMapIntensity: 0.9 }), { dust: 0, grime: 0 }); },
 };
+
+// ---------------------------------------------------------------- the hall (a hint, never the subject)
+// Merijn, 22 Dec: "a hint of a hall": a few columns and a neighbouring line, far out of focus and low in contrast, so
+// the cell reads as standing in a real shop but stays the subject. Mid-grey paint close to the haze in value, no
+// signage, no people, no colour accents. The film supplies the positions (behind and beside its subject, outside the
+// camera's near field); depth of field and the haze do the rest.
+export const HALL = { column: 40 /* cm square, a painted steel column */, height: 900, beltZ: 80, beltW: 70, boxEvery: 240, veil: 0.55 /* colours pulled 55 % toward the floor */ };
+export function addHall(scene, { columns = [], lines = [], fences = [] } = {}) {
+  const low = { dust: 0, grime: 0, vary: 0, veil: HALL.veil }; // low contrast: no dust pattern, colours veiled toward the floor
+  const hall = MAT.paint(PALETTE.hall, { ...low, seed: 91 });
+  const dark = MAT.paint('#6A6F72', { ...low, seed: 92 });
+  const belt = MAT.paint('#55595C', { ...low, seed: 93 });
+  const card = MAT.cardboard({ ...low, seed: 94 });
+  const meshM = MAT.mesh('#4A4F52', { ...low, seed: 95 });
+  const put = (w, h, d, mat, x, y, z, cast = true) => { // room x, room y, room z of the box centre; h is the height
+    const m = new THREE.Mesh(worldUV(new THREE.BoxGeometry(w, h, d), TEX_CM.paint), mat); m.position.copy(V([x, y, z])); m.castShadow = cast; m.receiveShadow = true; scene.add(m); return m;
+  };
+  const c = HALL.column;
+  for (const [x, y] of columns) {
+    put(c, HALL.height, c, hall, x, y, HALL.height / 2);
+    put(c + 16, 3, c + 16, dark, x, y, 1.5); // base plate
+    contactShadow(scene, x, y, c + 10, c + 10, 0.45);
+  }
+  for (const { x0, x1, y } of lines) { // a roller conveyor with cartons, on legs
+    const len = x1 - x0; const mid = (x0 + x1) / 2;
+    put(len, 4, HALL.beltW, belt, mid, y, HALL.beltZ);
+    for (const sy of [-1, 1]) put(len, 8, 3, hall, mid, y + sy * (HALL.beltW / 2 + 1.5), HALL.beltZ + 1);
+    for (let x = x0 + 20; x < x1; x += 200) for (const sy of [-1, 1]) put(5, HALL.beltZ, 5, dark, x, y + sy * (HALL.beltW / 2 - 4), HALL.beltZ / 2);
+    const r = rng(Math.round(x0 * 13 + y));
+    for (let x = x0 + 60; x < x1 - 40; x += HALL.boxEvery * (0.7 + r() * 0.6)) { const w = 40 + r() * 20; const h = 26 + r() * 18; put(w, h, 44, card, x, y, HALL.beltZ + 2 + h / 2); }
+    contactShadow(scene, mid, y, len, HALL.beltW, 0.35);
+  }
+  for (const { x0, x1, y, h = 200 } of fences) { // another cell's fence: posts and mesh
+    for (let x = x0; x <= x1 + 0.1; x += 150) { put(6, h, 6, dark, x, y, h / 2); contactShadow(scene, x, y, 10, 10, 0.4); }
+    const g = new THREE.PlaneGeometry(x1 - x0, h - 20); const uv = g.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) * (x1 - x0)) / 9, (uv.getY(i) * (h - 20)) / 9);
+    const m = new THREE.Mesh(g, meshM); m.position.copy(V([(x0 + x1) / 2, y, h / 2])); scene.add(m);
+  }
+}
 
 // ---------------------------------------------------------------- light
 // One main light: a large overhead source high at the back left (a hall light band), warm-neutral, casting soft shadows
@@ -493,16 +542,18 @@ export function glide(f0, f1, e) {
 // One full-screen pass after the scene: depth of field (focus on the subject, the background melts softly, the
 // foreground only a little), ACES tone mapping, a gentle vignette and a fine grain (a 3D product render, not a photo:
 // grain is barely there and only breaks up banding in the dark haze).
-export const POST = { exposure: 1.05, aperture: 9.0 /* px of blur per unit of relative defocus */, maxBlur: 7, nearScale: 0.5, vignette: 0.28, grain: 0.018, samples: 4 };
+// bgFrom/bgTo/bgBlur: an extra blur for the background beyond the subject (the hall), ramped from 1.12x to 1.45x the
+// focus distance, so the hall is clearly soft while the cell's back fence (about 1.1x) stays nearly sharp.
+export const POST = { exposure: 1.05, aperture: 9.0 /* px of blur per unit of relative defocus */, maxBlur: 9, bgFrom: 1.12, bgTo: 1.45, bgBlur: 6, nearScale: 0.5, vignette: 0.28, grain: 0.018, samples: 4 };
 export function makePost(renderer, w, h) {
   const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: POST.samples, depthTexture: new THREE.DepthTexture(w, h, THREE.FloatType) });
   const mat = new THREE.ShaderMaterial({
-    uniforms: { tC: { value: rt.texture }, tD: { value: rt.depthTexture }, uRes: { value: new THREE.Vector2(w, h) }, uNear: { value: 1 }, uFar: { value: 1000 }, uFocus: { value: 300 }, uAp: { value: POST.aperture }, uMax: { value: POST.maxBlur }, uNearS: { value: POST.nearScale }, uExp: { value: POST.exposure }, uVig: { value: POST.vignette }, uGrain: { value: POST.grain }, uSeed: { value: 0 } },
+    uniforms: { tC: { value: rt.texture }, tD: { value: rt.depthTexture }, uRes: { value: new THREE.Vector2(w, h) }, uNear: { value: 1 }, uFar: { value: 1000 }, uFocus: { value: 300 }, uAp: { value: POST.aperture }, uMax: { value: POST.maxBlur }, uNearS: { value: POST.nearScale }, uBgFrom: { value: POST.bgFrom }, uBgTo: { value: POST.bgTo }, uBgBlur: { value: POST.bgBlur }, uExp: { value: POST.exposure }, uVig: { value: POST.vignette }, uGrain: { value: POST.grain }, uSeed: { value: 0 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: `precision highp float; varying vec2 vUv;
-uniform sampler2D tC; uniform sampler2D tD; uniform vec2 uRes; uniform float uNear, uFar, uFocus, uAp, uMax, uNearS, uExp, uVig, uGrain, uSeed;
+uniform sampler2D tC; uniform sampler2D tD; uniform vec2 uRes; uniform float uNear, uFar, uFocus, uAp, uMax, uNearS, uBgFrom, uBgTo, uBgBlur, uExp, uVig, uGrain, uSeed;
 float lin(float d){ return uNear * uFar / (uFar - d * (uFar - uNear)); }
-float coc(vec2 uv){ float z = lin(texture2D(tD, uv).x); float r = (z - uFocus) / z; return clamp(r > 0.0 ? r * uAp : -r * uAp * uNearS, 0.0, uMax); }
+float coc(vec2 uv){ float z = lin(texture2D(tD, uv).x); float r = (z - uFocus) / z; float bg = smoothstep(uBgFrom, uBgTo, z / uFocus) * uBgBlur; return clamp((r > 0.0 ? r * uAp : -r * uAp * uNearS) + bg, 0.0, uMax); }
 vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }
 vec3 toSRGB(vec3 c){ return mix(c * 12.92, 1.055 * pow(c, vec3(1.0/2.4)) - 0.055, step(0.0031308, c)); }
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + uSeed) * 43758.5453); }

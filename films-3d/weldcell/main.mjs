@@ -11,7 +11,7 @@
 // the live constants TC, TR, TZ, PED, LINK, JOINTS, ... are read from the overlay's own C at runtime).
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/RoundedBoxGeometry.js';
-import { V, PALETTE, MAT, TEX_CM, worldUV, labelTex, spriteTex, addLights, addHaze, setHaze, contactShadow, makePost, placeCamera, glide, CAMERA, LIGHT, rng } from '../style/style.mjs';
+import { V, PALETTE, MAT, TEX_CM, worldUV, labelTex, spriteTex, addLights, addHaze, setHaze, contactShadow, addHall, FOCUS, makePost, placeCamera, glide, CAMERA, LIGHT, rng } from '../style/style.mjs';
 
 const Q = new URLSearchParams(location.search);
 const LANG = Q.get('lang') || 'en';
@@ -60,7 +60,8 @@ const post = makePost(renderer, W, H);
 const CUES = new Map(); // cue -> materials to light
 let seedN = 1;
 function tagCue(mesh, cue) { if (!cue) return; for (const c of [].concat(cue)) { if (!CUES.has(c)) CUES.set(c, new Set()); CUES.get(c).add(mesh.material); } }
-function own(mat) { const m = mat.clone(); m.onBeforeCompile = mat.onBeforeCompile; m.customProgramCacheKey = mat.customProgramCacheKey; m.userData = { uniforms: THREE.UniformsUtils.clone(mat.userData.uniforms || {}) }; if (mat.userData.uniforms) { const r = rng(seedN++ * 7919); m.userData.uniforms.uVary.value.set((r() - 0.5) * 0.12, (r() - 0.5) * 0.04, (r() - 0.5) * 0.04); } return m; }
+const ALLMATS = new Set(); // every material with the wear shader (they all take part in the focus dimming)
+function own(mat) { const m = mat.clone(); if (mat.userData.uniforms) ALLMATS.add(m); m.onBeforeCompile = mat.onBeforeCompile; m.customProgramCacheKey = mat.customProgramCacheKey; m.userData = { uniforms: THREE.UniformsUtils.clone(mat.userData.uniforms || {}) }; if (mat.userData.uniforms) { const r = rng(seedN++ * 7919); m.userData.uniforms.uVary.value.set((r() - 0.5) * 0.12, (r() - 0.5) * 0.04, (r() - 0.5) * 0.04); } return m; }
 function addMesh(geo, mat, { cue, cast = true, receive = true, parent = scene } = {}) {
   const m = new THREE.Mesh(geo, own(mat)); m.castShadow = cast; m.receiveShadow = receive; parent.add(m); tagCue(m, cue); return m;
 }
@@ -91,14 +92,15 @@ const UPY = new THREE.Vector3(0, 1, 0);
 function span3(mesh, a, b) { const d = b.clone().sub(a); mesh.position.copy(a).addScaledVector(d, 0.5); mesh.quaternion.setFromUnitVectors(UPY, d.normalize()); }
 
 // ---------------------------------------------------------------- materials (one family each; per-object variation in own())
-const M = {
-  concrete: MAT.concrete(), floorPaint: MAT.paint(PALETTE.ochre, { dust: 0.3, clearcoat: 0 }), floorDark: MAT.paint('#22272A', { dust: 0.3, clearcoat: 0 }),
-  fencePost: MAT.paint(PALETTE.ochre), fenceMesh: MAT.mesh('#23292B'), fenceFrame: MAT.paint('#2A3033'),
+const M = { // real-world colours (Merijn, 22 Dec): orange robot, grey cabinets and power source, safety-yellow guarding
+  concrete: MAT.concrete(), floorPaint: MAT.paint(PALETTE.safety, { dust: 0.3, clearcoat: 0 }), floorDark: MAT.paint(PALETTE.hazardDark, { dust: 0.3, clearcoat: 0 }),
+  fencePost: MAT.paint(PALETTE.safety), fenceMesh: MAT.mesh('#23292B'), fenceFrame: MAT.paint('#2A3033'),
   alu: MAT.brushed(PALETTE.alu), darkAlu: MAT.brushed('#5E6468'), steel: MAT.steel(), rawSteel: MAT.steel('#6F767C'), plate: MAT.plate(),
-  bone: MAT.paint(PALETTE.bone), navy: MAT.paint(PALETTE.navy), slate: MAT.paint('#3B4349'), black: MAT.paint('#1E2224', { clearcoat: 0.1 }),
+  robot: MAT.paint(PALETTE.robot), cabinet: MAT.paint(PALETTE.cabinet), powerSource: MAT.paint(PALETTE.powerSource), slate: MAT.paint(PALETTE.machine), black: MAT.paint('#1E2224', { clearcoat: 0.1 }),
   rubber: MAT.rubber(), copper: MAT.brushed('#C9895B', { dust: 0, roughness: 0.8 }), card: MAT.cardboard(),
-  glassDark: MAT.glass('#0B1A1F', { opacity: 0.8 }), glassPetrol: MAT.glass(PALETTE.petrol, { opacity: 0.5 }), pvc: MAT.pvc(PALETTE.green, { opacity: 0.62 }), pvcFront: MAT.pvc(PALETTE.green, { opacity: 0.55 }),
-  figure: MAT.figure(), bead: MAT.bead(), brick: MAT.plastic(PALETTE.brick, { roughness: 0.35 }), lampOff: MAT.plastic('#B9C3C6', { roughness: 0.3 }),
+  glassDark: MAT.glass('#0B1A1F', { opacity: 0.8 }), glassPetrol: MAT.glass(PALETTE.darkGlass, { opacity: 0.6 }), pvc: MAT.pvc(PALETTE.screen, { opacity: 0.62 }), pvcFront: MAT.pvc(PALETTE.screen, { opacity: 0.55 }),
+  figure: MAT.figure(), bead: MAT.bead(), brick: MAT.plastic(PALETTE.red, { roughness: 0.35 }), lampOff: MAT.plastic('#B9C3C6', { roughness: 0.3 }),
+  hall: MAT.paint(PALETTE.hall, { dust: 0.3 }), hallDark: MAT.paint('#6A6F72', { dust: 0.3 }),
 };
 
 // ---------------------------------------------------------------- the floor: a hall floor of concrete; the cell area is marked with a painted line
@@ -108,7 +110,7 @@ const M = {
   const line = 4; const z = [0, 0.15];
   const F = FLOOR;
   for (const p of [{ x: F.x, y: F.y, w: F.w, d: line }, { x: F.x, y: F.y + F.d - line, w: F.w, d: line }, { x: F.x, y: F.y, w: line, d: F.d }, { x: F.x + F.w - line, y: F.y, w: line, d: F.d }]) box(p, ...z, M.floorPaint, { r: 0.05, cast: false });
-  // the walkway tape at the loading side (room.mjs 123-128): hazard stripes, ochre and dark
+  // the walkway tape at the loading side (room.mjs 123-128): hazard stripes, yellow and black
   const tape = { x: LC[0] + 4, y: CUR_Y + 5, w: LC[1] - LC[0] - 8, d: 5 };
   for (let x = tape.x, i = 0; x < tape.x + tape.w - 0.1; x += 5, i++) box({ x, y: tape.y, w: Math.min(5, tape.x + tape.w - x), d: tape.d }, 0, 0.16, i % 2 ? M.floorDark : M.floorPaint, { r: 0.05, cast: false });
   // cable ducts on the floor (controller to robot, power source to robot)
@@ -173,7 +175,7 @@ const beamMat = new THREE.LineBasicMaterial({ color: PALETTE.petrolLight, transp
   for (let q = 0; q < 8; q++) { const a = (q / 8) * Math.PI * 2 + 0.2; cyl(px + 13.4 * Math.cos(a), py + 13.4 * Math.sin(a), 0.9, 2, 3.2, M.steel, { b: 0.25, seg: 6 }); }
   cyl(px, py, 10, 2, 26, M.slate, { b: 0.2 });
   cyl(px, py, 14, 26, 29, M.slate, { b: 0.5 });
-  cyl(px, py, 12, 29, 38, M.bone, { b: 1.0, cue: 'robot' });
+  cyl(px, py, 12, 29, 38, M.robot, { b: 1.0, cue: 'robot' });
   box({ x: px - 15.5, y: py - 4, w: 4, d: 8 }, 30, 36, M.black, { r: 0.5 });
 }
 // ---------------------------------------------------------------- the turntable positioner, static part (room.mjs 191-209)
@@ -250,7 +252,7 @@ function setStation(S, s) {
   const fy = PS.y + PS.d;
   box({ x: PS.x - 1.5, y: PS.y - 1.5, w: PS.w + 3, d: PS.d + 3 }, 3, 6, M.black, { r: 0.4 });
   for (const [x, y] of [[PS.x + 1, PS.y + 1], [PS.x + PS.w - 1, PS.y + 1], [PS.x + 1, PS.y + PS.d - 1], [PS.x + PS.w - 1, PS.y + PS.d - 1]]) cyl(x, y, 1.6, 0, 3, M.rubber, { b: 0.5, seg: 14 });
-  box(PS, 6, PS_H, M.navy, { r: 0.8, cue: 'feed' });
+  box(PS, 6, PS_H, M.powerSource, { r: 0.8, cue: 'feed' });
   for (let z = 14; z <= 30; z += 3) box({ x: PS.x + 4, y: fy - 0.2, w: 14, d: 0.5 }, z, z + 1.2, M.black, { r: 0.1 }); // grille slots
   const disp = addMesh(new RoundedBoxGeometry(10, 6, 0.4, 1, 0.1), M.glassPetrol, { cast: false, cue: 'feed' }); disp.position.copy(V([PS.x + 9, fy + 0.05, 55]));
   for (const [x, z] of [[PS.x + 17, 55], [PS.x + 17, 46], [PS.x + 12, 46], [PS.x + 7, 46]]) { const k = addMesh(roundCylGeo(0.9, 1.2, 0.3, 14), M.black); k.position.copy(V([x, fy + 0.6, z])); k.rotation.x = Math.PI / 2; }
@@ -270,7 +272,7 @@ function setStation(S, s) {
   box(plan(cx, cy, 14, 14), 0, 1.6, M.slate, { r: 0.3 });
   cyl(cx, cy, 3.4, 1.6, 58, M.slate, { b: 0.2, seg: 24, cue: 'clean' });
   const head = plan(cx, cy, 16, 11);
-  box(head, 58, 72, M.bone, { r: 0.6, cue: 'clean' });
+  box(head, 58, 72, M.cabinet, { r: 0.6, cue: 'clean' });
   const win = addMesh(new RoundedBoxGeometry(6, 4, 0.3, 1, 0.1), M.glassPetrol, { cast: false }); win.position.copy(V([head.x + 5, head.y + head.d + 0.05, 68]));
   cyl(cx - 3, cy, 2.6, 72, 75, M.alu, { b: 0.5, seg: 24, cue: 'clean', cm: TEX_CM.brushed });
   cyl(cx + 4, cy - 2, 1.2, 72, 74, M.copper, { b: 0.3, seg: 12 });
@@ -289,15 +291,15 @@ function setStation(S, s) {
 const stackArc = { mesh: null };
 {
   const fy = CAB.y + CAB.d;
-  box(CAB, 0, CAB_H, M.bone, { r: 0.6, cue: 'pendant' });
-  box({ x: CAB.x + 1.6, y: fy - 0.1, w: CAB.w - 3.2, d: 0.3 }, 3, CAB_H - 2, M.bone, { r: 0.12, cue: 'pendant' }); // the door leaf
+  box(CAB, 0, CAB_H, M.cabinet, { r: 0.6, cue: 'pendant' });
+  box({ x: CAB.x + 1.6, y: fy - 0.1, w: CAB.w - 3.2, d: 0.3 }, 3, CAB_H - 2, M.cabinet, { r: 0.12, cue: 'pendant' }); // the door leaf
   for (const z of [8, 11, 14]) box({ x: CAB.x + 6, y: fy + 0.1, w: 12, d: 0.3 }, z, z + 1.2, M.black, { r: 0.1 });
   const lab = addMesh(new THREE.PlaneGeometry(10, 6), MAT.paper(labelTex(7)), { cast: false }); lab.position.copy(V([CAB.x + 9, fy + 0.3, 75]));
   const sw = addMesh(roundCylGeo(3, 1.2, 0.4, 24), M.slate); sw.position.copy(V([CAB.x + CAB.w - 5, fy + 0.6, 56])); sw.rotation.x = Math.PI / 2;
   const kn = addMesh(roundCylGeo(1.6, 2, 0.5, 20), M.brick); kn.position.copy(V([CAB.x + CAB.w - 5, fy + 1.9, 56])); kn.rotation.x = Math.PI / 2;
   const sx = CAB.x + CAB.w;
   box({ x: sx, y: CAB.y + 12, w: 1.6, d: 6 }, 62, 64, M.black, { r: 0.2 });
-  box({ x: sx + 1.6, y: CAB.y + 9, w: 2.4, d: 12 }, 44, 62, M.bone, { r: 0.8, cue: 'pendant' });
+  box({ x: sx + 1.6, y: CAB.y + 9, w: 2.4, d: 12 }, 44, 62, M.cabinet, { r: 0.8, cue: 'pendant' });
   const scr = addMesh(new RoundedBoxGeometry(0.2, 7, 8, 1, 0.05), M.glassPetrol, { cast: false, cue: 'pendant' }); scr.position.copy(V([sx + 4.05, CAB.y + 15, 55.5]));
   cyl(sx + 2.8, CAB.y + 18, 1.1, 62, 63.6, M.brick, { b: 0.3, seg: 14 });
   const tx = CAB.x + 6; const ty = CAB.y + 6;
@@ -328,6 +330,15 @@ const stackArc = { mesh: null };
   cap([ox, oy, 64], [ox, oy, 69], 1.8);
   const head = addMesh(new THREE.SphereGeometry(3.7, 24, 16), M.figure, { cue: 'operator' }); head.scale.set(1, 1.15, 1); head.position.copy(V([ox, oy, 73.5]));
 }
+
+// ---------------------------------------------------------------- a hint of the hall (Merijn, 22 Dec): behind and beside the cell, out of focus
+addHall(scene, {
+  // the camera looks down at 34 degrees, so the frame's top edge meets the floor only about 3.5 m behind the wide
+  // shot's target: the hall must stand within that band to be seen at all (columns rise out of the top of the frame)
+  columns: [[-300, -175], [235, -255]],
+  lines: [{ x0: -560, x1: 120, y: -205 }],
+  fences: [{ x0: 190, x1: 430, y: -265, h: 180 }],
+});
 
 // ---------------------------------------------------------------- contact shadows (fix 3): a soft footprint under everything on the floor
 {
@@ -363,17 +374,17 @@ function poseOf(tcp) { // copied from stage-lib.js so the 3D arm reaches exactly
 const robot = {};
 {
   const unit = (geo, mat, cue = 'robot') => addMesh(geo, mat, { cue });
-  robot.turret = unit(worldUV(roundCylGeo(10, 8, 1.2, 40), TEX_CM.paint), M.bone);
-  robot.housing = unit(worldUV(new RoundedBoxGeometry(22, 16, 18, 3, 3), TEX_CM.paint), M.bone);
-  robot.shoulder = unit(worldUV(roundCylGeo(10.5, 18, 1.5, 48), TEX_CM.paint), M.bone);
+  robot.turret = unit(worldUV(roundCylGeo(10, 8, 1.2, 40), TEX_CM.paint), M.robot);
+  robot.housing = unit(worldUV(new RoundedBoxGeometry(22, 16, 18, 3, 3), TEX_CM.paint), M.robot);
+  robot.shoulder = unit(worldUV(roundCylGeo(10.5, 18, 1.5, 48), TEX_CM.paint), M.robot);
   robot.shoulderCap = unit(roundCylGeo(4.6, 19, 0.6, 32), M.slate);
-  robot.upper = unit(worldUV(new RoundedBoxGeometry(11, 1, 9, 3, 3.2), TEX_CM.paint), M.bone);
-  robot.elbow = unit(worldUV(roundCylGeo(7.4, 12, 1.2, 40), TEX_CM.paint), M.bone);
+  robot.upper = unit(worldUV(new RoundedBoxGeometry(11, 1, 9, 3, 3.2), TEX_CM.paint), M.robot);
+  robot.elbow = unit(worldUV(roundCylGeo(7.4, 12, 1.2, 40), TEX_CM.paint), M.robot);
   robot.elbowCap = unit(roundCylGeo(3, 12.6, 0.5, 24), M.slate);
   robot.motor = unit(worldUV(roundCylGeo(4.2, 10, 1, 32), TEX_CM.paint), M.slate);
-  robot.fore = unit(worldUV(new RoundedBoxGeometry(8.4, 1, 7.4, 3, 2.6), TEX_CM.paint), M.bone);
-  robot.wrist = unit(worldUV(roundCylGeo(4, 9.2, 0.8, 32), TEX_CM.paint), M.bone, 'torch');
-  robot.feeder = addMesh(worldUV(new RoundedBoxGeometry(6.6, 1, 6, 2, 1.6), TEX_CM.paint), M.navy, { cue: 'feed' });
+  robot.fore = unit(worldUV(new RoundedBoxGeometry(8.4, 1, 7.4, 3, 2.6), TEX_CM.paint), M.robot);
+  robot.wrist = unit(worldUV(roundCylGeo(4, 9.2, 0.8, 32), TEX_CM.paint), M.robot, 'torch');
+  robot.feeder = addMesh(worldUV(new RoundedBoxGeometry(6.6, 1, 6, 2, 1.6), TEX_CM.paint), M.powerSource, { cue: 'feed' });
   robot.flange = unit(roundCylGeo(4.2, 2, 0.4, 32), M.darkAlu, 'torch');
   robot.body = unit(new THREE.CapsuleGeometry(2.3, 1, 6, 20), M.black, 'torch');
   robot.neck = unit(new THREE.CapsuleGeometry(1.25, 1, 6, 16), M.black, 'torch');
@@ -431,7 +442,7 @@ function setArc(st) {
   const on = !!st.arc; const u = st.u || 0;
   glow.visible = on; sparks.forEach((s) => { s.visible = on; });
   lights.arc.intensity = on ? LIGHT.arc.intensity * (0.85 + 0.15 * Math.sin(u * 997) * Math.sin(u * 433)) : 0;
-  if (stackArc.mesh) { const m = stackArc.mesh.material; m.emissive = new THREE.Color(on ? PALETTE.petrolLight : '#000000'); m.emissiveIntensity = on ? 2.2 : 0; }
+  if (stackArc.mesh) { const m = stackArc.mesh.material; m.emissive = new THREE.Color(on ? PALETTE.amber : '#000000'); m.emissiveIntensity = on ? 2.2 : 0; }
   if (on) {
     const p = V(st.tcp); lights.arc.position.copy(p).add(new THREE.Vector3(0, 3, 0));
     glow.position.copy(p); const fl = 0.85 + 0.15 * Math.sin(u * 997) * Math.sin(u * 433); glow.scale.setScalar(16 * fl);
@@ -449,10 +460,16 @@ function setArc(st) {
 }
 
 // ---------------------------------------------------------------- focus (the original's glow on the part the narration names)
-function setFocus(on) { // ?nofocus: a debug view without the focus rim
-  if (Q.has('nofocus')) on = new Set();
-  for (const [cue, mats] of CUES) for (const m of mats) if (m.userData.uniforms && m.userData.uniforms.uFocus) m.userData.uniforms.uFocus.value = on.has(cue) ? 1 : 0;
-  beamMat.opacity = on.has('curtain') ? 0.55 : 0.16; beamMat.color.set(on.has('curtain') ? PALETTE.focus : PALETTE.petrolLight);
+// strength: cue -> 0..1 (cross-faded over FOCUS.fade seconds). The named part gets the rim; everything else in the
+// scene loses FOCUS.dim of its light while something is named. Only parts of the 3D world count (a card's cue, such
+// as the closing list, dims nothing: its own scrim already does).
+function setFocus(strength) { // ?nofocus: a debug view without the focus
+  if (Q.has('nofocus')) strength = new Map();
+  let any = 0; for (const [cue, v] of strength) if (CUES.has(cue)) any = Math.max(any, v);
+  const own = new Map(); for (const [cue, mats] of CUES) for (const m of mats) own.set(m, Math.max(own.get(m) || 0, strength.get(cue) || 0));
+  for (const m of ALLMATS) { const o = own.get(m) || 0; m.userData.uniforms.uFocus.value = o; m.userData.uniforms.uDim.value = FOCUS.dim * any * (1 - o); }
+  const c = strength.get('curtain') || 0;
+  beamMat.opacity = 0.16 + 0.39 * c; beamMat.color.set(PALETTE.petrolLight).lerp(new THREE.Color(PALETTE.focus), c);
 }
 
 // ---------------------------------------------------------------- camera from the film's beat framings
@@ -475,17 +492,26 @@ function cameraAt(si, k, p, t) {
 // ---------------------------------------------------------------- one frame
 window.__frame = (t) => {
   const t0 = performance.now();
-  OW.__film.seek(t);
-  const st = OW.__st3d; const kp = OW.__kp;
+  // the focus over the last FOCUS.fade seconds (5 samples), so a newly named part fades in and the old one out
+  const strength = new Map(); const N = 5;
+  for (let i = N - 1; i >= 0; i--) {
+    OW.__film.seek(Math.max(0, t - (FOCUS.fade * i) / (N - 1)));
+    const now = new Set([...OW.document.querySelectorAll('[data-cue][data-on]')].map((e) => e.getAttribute('data-cue')));
+    for (const c of now) strength.set(c, (strength.get(c) || 0) + 1 / N);
+  }
+  const st = OW.__st3d; const kp = OW.__kp; // the last seek above is t itself
   const { k, p } = OW.__wc.introBeat(kp.u, kp.d);
-  const on = new Set([...OW.document.querySelectorAll('[data-cue][data-on]')].map((e) => e.getAttribute('data-cue')));
+  const on = new Set([...strength.keys()]);
   table.rotation.y = -(st.theta || 0);
   st.stations.forEach((s, i) => setStation(stations[i], s));
-  setArm(st.tcp); setArc(st); setFocus(on);
+  setArm(st.tcp); setArc(st); setFocus(strength);
   const f = cameraAt(kp.si, k, p, t);
   setHaze(scene, f.dist);
   post.render(scene, camera, f.dist, Math.floor(t * 30));
   const gl = renderer.getContext(); const px = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); // wait for the GPU (software) to finish
-  return { si: kp.si, k, p, cues: [...on], ms: performance.now() - t0, arc: !!st.arc, theta: st.theta };
+  return { si: kp.si, k, p, cues: [...strength].map(([c, v]) => `${c}:${v.toFixed(1)}`), ms: performance.now() - t0, arc: !!st.arc, theta: st.theta };
 };
+// the poster: the caption band covers the bottom of the frame, so the picture moves up by half the band's height
+// (a lens shift, the framing itself is unchanged)
+window.__viewShift = (px) => { if (px) camera.setViewOffset(W, H, 0, px, W, H); else camera.clearViewOffset(); };
 window.__ready = true;
