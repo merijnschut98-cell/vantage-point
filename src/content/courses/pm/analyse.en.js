@@ -339,13 +339,13 @@ export default {
         {
           "q": "A team fills in a cause-and-effect matrix for complaints about late deliveries. After ten minutes nearly every cell holds a 9, and the four candidates end a few points apart. What do you do?",
           "options": [
-            "Plan an improvement action for each of the four high-scoring causes",
-            "Raise the weight of the top outcome until one candidate stands clear",
-            "Score the cells again and write next to each one which data it rests on",
-            "Report the candidate with the highest total as the cause that the data prove"
+            "Score again on a scale of 1 to 10, so that small differences seen in Measure show up",
+            "Score again and ask for each cell which finding in Measure supports so strong a link",
+            "Score again and let the most experienced colleague decide the cells still in doubt",
+            "Score again with all weights set equal, so that no outcome drowns out the other ones"
           ],
-          "answer": "Score the cells again and write next to each one which data it rests on",
-          "why": "A 9 almost everywhere means the scores were not thought through, so the totals tell nothing apart. Scoring again with data and a reason per cell makes the matrix useful; changing weights steers the result, and a top total from these scores proves nothing.",
+          "answer": "Score again and ask for each cell which finding in Measure supports so strong a link",
+          "why": "A 9 almost everywhere means the scores were not thought through. Asking what Measure shows for each cell brings the differences back. A finer scale or other weights leave the guesses in place, and the most experienced colleague gives an opinion, not evidence.",
           "hint": "Ask yourself what it says when a tool meant to separate candidates hardly separates them."
         },
         {
@@ -572,12 +572,12 @@ export default {
           "q": "A fit-gap has 50 requirements: 34 fit as delivered, 11 fit after a change and 5 do not fit. What share of the requirements still needs a decision?",
           "options": [
             "10%",
+            "22%",
             "32%",
-            "47%",
-            "68%"
+            "47%"
           ],
           "answer": "32%",
-          "why": "Both the 11 changes and the 5 gaps need a decision: 16 of 50 is 32%. 10% counts only the gaps, 68% is the share that fits as delivered and 47% sets the 16 against the 34.",
+          "why": "Both the 11 changes and the 5 gaps need a decision: 16 of 50 is 32%. 10% counts only the gaps, 22% counts only the changes and 47% sets the 16 against the 34.",
           "hint": "Ask which requirements still leave a choice open."
         },
         {
@@ -1020,15 +1020,15 @@ export default {
       "said": "What you hear on projects: “They are all separate causes. Everything is equally important.”",
       "recall": [
         {
-          "q": "A pareto of 150 failed home visits has bars of 54, 39, 24, 18, 9 and 6. Where does the cumulative line stand at the third bar?",
+          "q": "A pareto of 150 failed home visits has bars of 51, 45, 27, 15, 8 and 4. Where does the cumulative line stand at the third bar?",
           "options": [
-            "16%",
-            "22%",
-            "62%",
-            "78%"
+            "18%",
+            "64%",
+            "82%",
+            "92%"
           ],
-          "answer": "78%",
-          "why": "54 + 39 + 24 = 117 and 117 ÷ 150 = 78%. 16% is the third bar on its own, 62% stops at the second bar and 22% is what lies to the right of the third bar.",
+          "answer": "82%",
+          "why": "51 + 45 + 27 = 123 and 123 ÷ 150 = 82%. 18% is the third bar on its own, 64% stops at the second bar and 92% includes the fourth bar.",
           "hint": "The line is a running total, read as a share of all the cases."
         },
         {
@@ -1224,15 +1224,15 @@ export default {
       "said": "What you hear on projects: “We already have the figures, it is just a few percent per region.”",
       "recall": [
         {
-          "q": "A team counted why 250 permit requests were rejected: other 45, wrong fee 25, missing drawing 80, wrong address 40, unsigned form 60. In a correctly built pareto, where does the cumulative line stand after the third bar?",
+          "q": "A team counted why 250 permit requests were rejected: other 25, wrong fee 15, missing drawing 110, wrong address 20, unsigned form 80. In a correctly built pareto, where does the cumulative line stand after the third bar?",
           "options": [
             "60%",
-            "72%",
-            "74%",
-            "88%"
+            "84%",
+            "86%",
+            "93%"
           ],
-          "answer": "72%",
-          "why": "Sort first, with “other” last: 80, 60, 40, 25, 45. The first three are 180 of 250, so 72%. 74% puts “other” third by its size, 60% adds the first three as listed and 88% leaves “other” out of the total.",
+          "answer": "84%",
+          "why": "Sort first, with “other” last: 110, 80, 20, 15, 25. The first three are 210 of 250, so 84%. 86% puts “other” third by its size, 60% adds the first three as listed and 93% leaves “other” out of the total.",
           "hint": "Think about which order the bars go in before you add anything."
         },
         {
@@ -3403,7 +3403,7 @@ export default {
           "id": "space",
           "title": "Spare capacity costs money",
           "teach": [
-            "Spare capacity costs money and buys lead time. The design team has 75 hours of demand. At 89% utilisation (84 hours) the waiting factor, how strongly the wait rises with utilisation, is 8.3; at 80% (93.75 hours needed) it is 4: about half. That is 9.75 hours extra, 0.35 fte (full-time equivalent: one full-time employee is 1 fte) at 28 hours per fte: at €95,000 per fte about €33,000 a year. Put both numbers to the sponsor: what the slack costs and what the customer gains."
+            "Spare capacity costs money and buys lead time. The design team has 75 hours of demand. At 89% utilisation (84 hours) the waiting factor, how strongly the wait rises with utilisation, is 8.3; at 80% (93.75 hours needed: 75 ÷ 0.8) it is 4: about half. That is 9.75 hours extra, 0.35 fte (full-time equivalent: one full-time employee is 1 fte) at 28 hours per fte: at €95,000 per fte about €33,000 a year. Put both numbers to the sponsor: what the slack costs and what the customer gains."
           ],
           "why": [
             "Spare capacity means extra people or hours, and those cost money. Against that, the wait falls sharply at lower utilisation, so the sponsor weighs two numbers."

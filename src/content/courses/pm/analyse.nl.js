@@ -339,13 +339,13 @@ export default {
         {
           "q": "Een team vult een oorzaak-gevolgmatrix in voor klachten over late leveringen. Na tien minuten staat in bijna elk vakje een 9, en de vier kandidaten eindigen een paar punten uit elkaar. Wat doe je?",
           "options": [
-            "Plan voor de vier hoog scorende oorzaken een eigen verbeteractie",
-            "Verhoog het gewicht van de belangrijkste uitkomst tot er één uitspringt",
-            "Scoor de vakjes opnieuw en schrijf erbij op welke data elke score rust",
-            "Meld de kandidaat met het hoogste totaal als de oorzaak die de data bewijzen"
+            "Scoor opnieuw op een schaal van 1 tot 10, zodat kleine verschillen uit Measure blijken",
+            "Scoor opnieuw en vraag per vakje welke meting uit Measure zo’n sterk verband steunt",
+            "Scoor opnieuw en laat de meest ervaren collega beslissen over de vakjes met twijfel",
+            "Scoor opnieuw met gelijke gewichten, zodat geen uitkomst de andere kan overstemmen"
           ],
-          "answer": "Scoor de vakjes opnieuw en schrijf erbij op welke data elke score rust",
-          "why": "Bijna overal een 9 betekent dat er niet over de scores is nagedacht, dus de totalen onderscheiden niets. Opnieuw scoren met data en een reden per vakje maakt de matrix bruikbaar; aan de gewichten draaien stuurt de uitkomst, en een hoogste totaal uit deze scores bewijst niets.",
+          "answer": "Scoor opnieuw en vraag per vakje welke meting uit Measure zo’n sterk verband steunt",
+          "why": "Bijna overal een 9 betekent dat er niet over de scores is nagedacht. Per vakje vragen wat Measure laat zien brengt de verschillen terug. Een fijnere schaal of andere gewichten laten het giswerk staan, en de meest ervaren collega geeft een mening, geen bewijs.",
           "hint": "Vraag je af wat het zegt als een hulpmiddel dat kandidaten moet scheiden ze nauwelijks scheidt."
         },
         {
@@ -572,12 +572,12 @@ export default {
           "q": "Een fit-gap heeft 50 eisen: 34 passen zoals geleverd, 11 passen na een aanpassing en 5 passen niet. Welk deel van de eisen vraagt nog een besluit?",
           "options": [
             "10%",
+            "22%",
             "32%",
-            "47%",
-            "68%"
+            "47%"
           ],
           "answer": "32%",
-          "why": "De 11 aanpassingen en de 5 gaten vragen allebei een besluit: 16 van de 50 is 32%. Bij 10% tel je alleen de gaten, 68% is het deel dat past zoals geleverd en bij 47% deel je de 16 door de 34.",
+          "why": "De 11 aanpassingen en de 5 gaten vragen allebei een besluit: 16 van de 50 is 32%. Bij 10% tel je alleen de gaten, bij 22% tel je alleen de aanpassingen en bij 47% deel je de 16 door de 34.",
           "hint": "Vraag je af bij welke eisen nog een keuze openstaat."
         },
         {
@@ -1020,15 +1020,15 @@ export default {
       "said": "Wat je hoort in projecten: “Het zijn allemaal losse oorzaken. Alles is even belangrijk.”",
       "recall": [
         {
-          "q": "Een pareto van 150 mislukte huisbezoeken heeft staven van 54, 39, 24, 18, 9 en 6. Waar staat de cumulatieve lijn bij de derde staaf?",
+          "q": "Een pareto van 150 mislukte huisbezoeken heeft staven van 51, 45, 27, 15, 8 en 4. Waar staat de cumulatieve lijn bij de derde staaf?",
           "options": [
-            "16%",
-            "22%",
-            "62%",
-            "78%"
+            "18%",
+            "64%",
+            "82%",
+            "92%"
           ],
-          "answer": "78%",
-          "why": "54 + 39 + 24 = 117 en 117 ÷ 150 = 78%. 16% is de derde staaf alleen, 62% stopt bij de tweede staaf en 22% is wat rechts van de derde staaf ligt.",
+          "answer": "82%",
+          "why": "51 + 45 + 27 = 123 en 123 ÷ 150 = 82%. 18% is de derde staaf alleen, 64% stopt bij de tweede staaf en bij 92% tel je de vierde staaf mee.",
           "hint": "De lijn is een lopend totaal, gelezen als deel van alle gevallen."
         },
         {
@@ -1224,15 +1224,15 @@ export default {
       "said": "Wat je hoort in projecten: “We hebben de cijfers al, het scheelt gewoon een paar procent per regio.”",
       "recall": [
         {
-          "q": "Een team telde waarom 250 vergunningsaanvragen werden afgewezen: overig 45, verkeerd tarief 25, ontbrekende tekening 80, verkeerd adres 40, niet ondertekend 60. Waar staat in een goed gebouwde pareto de cumulatieve lijn na de derde staaf?",
+          "q": "Een team telde waarom 250 vergunningsaanvragen werden afgewezen: overig 25, verkeerd tarief 15, ontbrekende tekening 110, verkeerd adres 20, niet ondertekend 80. Waar staat in een goed gebouwde pareto de cumulatieve lijn na de derde staaf?",
           "options": [
             "60%",
-            "72%",
-            "74%",
-            "88%"
+            "84%",
+            "86%",
+            "93%"
           ],
-          "answer": "72%",
-          "why": "Sorteer eerst, met “overig” achteraan: 80, 60, 40, 25, 45. De eerste drie zijn 180 van 250, dus 72%. Bij 74% zet je “overig” op grootte als derde, bij 60% tel je de eerste drie van de lijst op en bij 88% laat je “overig” uit het totaal.",
+          "answer": "84%",
+          "why": "Sorteer eerst, met “overig” achteraan: 110, 80, 20, 15, 25. De eerste drie zijn 210 van 250, dus 84%. Bij 86% zet je “overig” op grootte als derde, bij 60% tel je de eerste drie van de lijst op en bij 93% laat je “overig” uit het totaal.",
           "hint": "Bedenk in welke volgorde de staven komen voordat je iets optelt."
         },
         {
@@ -1468,7 +1468,7 @@ export default {
           "why": "De sponsor telt doorlooptijd, dus dagen; binnen je scope ontwerpcapaciteit, met een plan rond de vergunning. Op aantal is het naaste alternatief en wint als het doel het aantal klachten of herwerk telt."
         },
         {
-          "q": "Te late locatiebezoeken: 40 keer geen toegang (elk 4 verloren dagen), 20 keer geen vergunning (elk 9 dagen) en 60 keer een verkeerd telefoonnummer (elk 1 dag). Welk deel van de verloren dagen heeft de staaf vergunning?",
+          "q": "Te late locatiebezoeken: 40 keer geen toegang (elk 4 verloren dagen), 20 keer geen vergunning (elk 9 dagen) en 60 keer een verkeerd telefoonnummer (elk 1 dag). Welk deel van de verloren dagen zit in de staaf vergunning?",
           "options": [
             "17%",
             "22%",
@@ -3403,7 +3403,7 @@ export default {
           "id": "space",
           "title": "Ruimte kost geld",
           "teach": [
-            "Ruimte kost geld en koopt doorlooptijd. Het ontwerpteam heeft 75 uur vraag. Op 89% bezetting (84 uur) is de wachtfactor, hoe sterk de wachttijd met de bezetting oploopt, 8,3; op 80% (93,75 uur nodig) is hij 4: ongeveer de helft. Dat zijn 9,75 uur extra, 0,35 fte (fulltime-equivalent: één voltijdmedewerker is 1 fte) bij 28 uur per fte: bij € 95.000 per fte ongeveer € 33.000 per jaar. Leg beide getallen aan de sponsor voor: wat de ruimte kost en wat de klant wint."
+            "Ruimte kost geld en koopt doorlooptijd. Het ontwerpteam heeft 75 uur vraag. Op 89% bezetting (84 uur) is de wachtfactor, hoe sterk de wachttijd met de bezetting oploopt, 8,3; op 80% (93,75 uur nodig: 75 ÷ 0,8) is hij 4: ongeveer de helft. Dat zijn 9,75 uur extra, 0,35 fte (fulltime-equivalent: één voltijdmedewerker is 1 fte) bij 28 uur per fte: bij € 95.000 per fte ongeveer € 33.000 per jaar. Leg beide getallen aan de sponsor voor: wat de ruimte kost en wat de klant wint."
           ],
           "why": [
             "Extra ruimte betekent extra mensen of uren, en die kosten geld. Daar staat tegenover dat de wachttijd bij lagere bezetting sterk daalt, dus de sponsor weegt twee getallen."
