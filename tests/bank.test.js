@@ -12,7 +12,7 @@ import { questionById } from '../src/core/course.js';
 
 const clone = (x) => structuredClone(x);
 const run = (en = bankEn, nl = bankNl, bp = blueprint, ls = lessons) => checkBank(en, nl, bp, meta, ls);
-// Merijn: no question should need typing. An Engineering bank uses every kind except num; a gap is optional and,
+// Merijn: no question should need typing. A bank uses every kind except num; a gap is optional and,
 // when present, is answered by tapping a word from `choices`.
 const assertTapKinds = (items, lang) => {
   const used = new Set(items.map(kindOf));
@@ -657,7 +657,7 @@ for (const [id, size] of [['pm.measure', 45], ['pm.analyse', 40]]) {
         assert.ok(new Set(mine.map(kindOf)).size >= 3, `${lang} ${t.id}: at least 3 kinds`);
         for (const level of [1, 2, 3, 4]) assert.ok(mine.filter((x) => x.level === level).length >= MIN_PER_TOPIC_LEVEL, `${lang} ${t.id} level ${level}`);
       }
-      assert.deepEqual([...new Set(items.map(kindOf))].sort(), [...KINDS].sort(), `${lang}: every kind is used`);
+      assertTapKinds(items, lang);
       // a few simple sums: at most 4 calculation items, and no typed item at level 4 (the senior level judges, it does not compute)
       const calc = calcItems(items);
       assert.ok(calc.length <= 4, `${lang}: ${calc.length} calculation items (${calc.map((x) => x.id).join(', ')}); at most 4`);
@@ -678,10 +678,10 @@ for (const [id, size] of [['pm.measure', 45], ['pm.analyse', 40]]) {
   });
 }
 
-// Projects (pm.*) is being converted separately; drop the subject filter when it is done.
-test('no Engineering bank item needs typing (no num, no gap without choices), nl and en', async () => {
+// Merijn, 22 Dec: all to tap answers. kindOf also reads an item with only a `number` as num.
+test('no bank item needs typing (no num, no gap without choices), nl and en', async () => {
   const typed = [];
-  for (const id of BANKS.filter((x) => x.startsWith('eng.'))) {
+  for (const id of BANKS) {
     for (const lang of ['en', 'nl']) {
       for (const x of (await loadBank(id, lang)).items) {
         if (kindOf(x) === 'num' || (kindOf(x) === 'gap' && !x.choices?.length)) typed.push(`${id} ${lang} ${x.id}`);

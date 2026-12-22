@@ -947,6 +947,7 @@ details.explain-back > summary { font-family: var(--font-display); font-weight: 
 .figure-wrap { margin: var(--space-4, 16px) 0 0; }
 .figure-frame { display: block; width: 100%; aspect-ratio: 1 / 1.05; border: 1px solid var(--line); border-radius: var(--radius-md, 6px); background: var(--card); }
 .figure-wrap figcaption { margin-top: 8px; }
+.example-card .said ~ .btn { margin-top: var(--space-4, 16px); } /* a faded example: the way on under what closes the lesson */
 .figure-wrap { position: relative; }
 .figure-close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 4px); left: 4px; z-index: 2; min-width: 44px; min-height: 44px; padding: 0; background: var(--card); }
 .figure-close[hidden] { display: none; }

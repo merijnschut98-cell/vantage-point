@@ -218,4 +218,4 @@ No paintings needed now.
 - The old sums stay. No film.
 - The day-care study gets a B, not an A.
 
-**Open:** the size of H2 is choice 1 for Merijn (end of `perf.rhythm/proposal.md`). If he chooses 1 b, H2 goes. The day-care story and the five questions become one part each in `gaming`, "what is not yours" becomes one part in `redesign`, and the bank gets 25 items with 7 at Basis. Three Basis items must then be added in H1 and H3, because the first level test needs 10.
+**Decided (Merijn, 22 Dec 2026):** H2 is a full topic of four lessons.
