@@ -1123,7 +1123,7 @@ export default {
         {
           q: 'Which of these is a behaviour in SBI terms?',
           options: [
-            'You weren’t interested in what the operators said',
+            'You weren’t really interested in what the operators said',
             'You’re too dominant when you lead a session',
             'You checked your phone four times during the session',
             'You don’t respect the team or their time',
@@ -2157,7 +2157,7 @@ export default {
         {
           q: 'How do you use your own experience without taking over?',
           options: [
-            'Tell the whole story, so they see you know it',
+            'Tell the whole story, so they can see that you know it',
             'Don’t mention it, because it is about them',
             'One sentence, then a question that hands it back',
             'Save it for the end of the meeting',
@@ -3154,7 +3154,7 @@ export default {
         {
           q: 'Which opening sounds most confident in a meeting with senior people?',
           options: [
-            '“Sorry, maybe a stupid question, but…”',
+            '“Sorry, this may be a stupid question, but…”',
             '“I’m just the consultant, but…”',
             '“I have one question about the numbers:”',
             '“I could be wrong, but maybe…”',
@@ -3424,12 +3424,16 @@ export default {
           why: 'After the polite start, people test goals, roles and methods.',
         },
         {
-          q: 'Your project team has 16 weeks until its deadline. Following Gersick’s finding, in which week would you plan a deliberate half-time review?',
-          number: 8,
-          tolerance: 1,
-          unit: 'week',
-          why: 'Half of 16 weeks is 8. Teams with a deadline tended to change course around the midpoint of their time.',
-          hint: 'Gersick saw the burst of change around the midpoint of the time the team had.',
+          q: 'A team starts in calendar week 14 and has to deliver in week 38. You want a deliberate review at the moment when, according to Gersick, project teams are ready to change. Which week do you pick?',
+          options: [
+            'Week 19',
+            'Week 24',
+            'Week 26',
+            'Week 33',
+          ],
+          answer: 'Week 26',
+          why: 'From week 14 to week 38 is 24 weeks. Half of that is 12, and 14 + 12 = 26. Gersick saw project teams with a deadline change course around the midpoint of their time.',
+          hint: 'Count the team’s own time, from its first week to its deadline.',
         },
         {
           q: 'What is a fair criticism of Tuckman’s model?',
@@ -3689,7 +3693,7 @@ export default {
         {
           q: 'As an outsider, how do you get quiet team members to speak?',
           options: [
-            'Wait until they volunteer, so nobody feels pushed',
+            'Wait until they volunteer, so that nobody feels pushed',
             'Ask their manager to tell them to speak up',
             'Send an anonymous survey after the meeting',
             'Go round the table and let the quietest speak first',
@@ -3941,12 +3945,16 @@ export default {
       said: 'What you hear in projects: “Nobody reports anything here. Either we’re perfect, or people are scared.”',
       recall: [
         {
-          q: 'On Edmondson’s 1–7 scale, an operator scores three negatively worded statements 2, 6 and 3. After reversing them, what is the average of the three?',
-          number: 4.33,
-          tolerance: 0.05,
-          unit: '',
+          q: 'On Edmondson’s 1–7 scale, an operator scores three negatively worded statements 2, 6 and 3. What is the operator’s average on these three, scored the way the survey is averaged?',
+          options: [
+            '3.33',
+            '3.67',
+            '4.33',
+            '5.67',
+          ],
+          answer: '4.33',
           why: 'Reversed: 8 − 2 = 6, 8 − 6 = 2, 8 − 3 = 5. Together 13, divided by 3 is about 4.33.',
-          hint: 'Reverse each score first by subtracting it from 8, then add the three and divide by three.',
+          hint: 'Check what a high score on these statements means before you add them up.',
         },
         {
           q: 'Someone raises a problem in your meeting. Which response best builds psychological safety?',
