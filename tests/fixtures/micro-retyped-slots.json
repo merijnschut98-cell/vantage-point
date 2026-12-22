@@ -183,6 +183,10 @@
     "pm.land.benefits#r0": "num→mc (all to tap answers, 22 Dec): same sum, 2% of 3,000,000 x 0.40 = 24,000 euros, now picked from four numbers that model the usual slips",
     "pm.land.savings#r1": "num→mc (all to tap answers, 22 Dec): same sum, 3 x 6 x 40 x 25 = 18,000 euros, now picked from four numbers that model the usual slips",
     "pm.outside.estimates#r1": "typed (4 + 4 x 6 + 14) / 6 = 7 weeks sum, now: the same three-point sum as a multiple-choice number (all to tap answers, 22 Dec)",
-    "pm.outside.progress#r3": "count of evidenced milestones (8 planned, 5 reported, 3 proven = 3), a repeat of the worked example, now: what to ask when the supplier says nothing can be checked before the end (one order type working end to end on real data)"
+    "pm.outside.progress#r3": "count of evidenced milestones (8 planned, 5 reported, 3 proven = 3), a repeat of the worked example, now: what to ask when the supplier says nothing can be checked before the end (one order type working end to end on real data)",
+    "pm.negotiate.batna#r1": "€1,050 − €900 = €150 ZOPA sum typed, now the same sum as a tap choice, with an opening rate added so that wrong bases give the other choices",
+    "pm.negotiate.anchor#r3": "€14,400 / 24 weeks = €600 sum typed, now the same framing sum as a tap choice (€10,800 / 24 weeks, so the figure does not repeat the €600 a week on the card)",
+    "pm.negotiate.scope#r0": "15 extra days on 60 = 25% sum typed, now the same sum as a tap choice",
+    "pm.negotiate.senior#r3": "98 / 140 = 70% sum typed, now: how to answer when a senior person pushes back in front of their team (calm, and take it one-on-one)"
   }
 }

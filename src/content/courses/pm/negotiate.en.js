@@ -99,11 +99,11 @@ export default {
           "q": "Which of these is an interest rather than a position?",
           "options": [
             "“The price must come down 10% before we sign anything”",
-            "“We need the final report on our desk by Friday”",
-            "Being able to show a saving to the board before the budget round",
+            "“We need the final report on our desk by Friday, before twelve o’clock”",
+            "“Our board has to see a saving from us before the budget round”",
             "“The price of a second phase must come down as well”"
           ],
-          "answer": "Being able to show a saving to the board before the budget round",
+          "answer": "“Our board has to see a saving from us before the budget round”",
           "why": "It is the reason behind a demand. The other three are demands, which can only be accepted or refused."
         },
         {
@@ -123,7 +123,7 @@ export default {
             "They show which side is right and which side should give way",
             "They allow trades: give what is cheap for you and valuable to them",
             "They give both sides a good reason to delay the decision for now",
-            "They prove the other side is being unreasonable about its demands"
+            "They prove that the other side is being unreasonable about what it demands"
           ],
           "answer": "They allow trades: give what is cheap for you and valuable to them",
           "why": "If both sides value the same things equally, every gain is the other’s loss. Differences create room for deals."
@@ -134,7 +134,7 @@ export default {
             "Whoever has the higher position in the project decides",
             "Splitting the difference between both estimates in two",
             "The actual days spent on three similar analyses last year",
-            "The number of days the client has in his budget"
+            "The number of days the client has set aside for it in this year’s budget"
           ],
           "answer": "The actual days spent on three similar analyses last year",
           "why": "Past data is a standard both sides can check, independent of who pushes hardest."
@@ -321,25 +321,29 @@ export default {
           "q": "What is the ZOPA?",
           "options": [
             "Your opening offer minus your own walk-away point, in euros",
-            "The range between your walk-away point and theirs",
+            "The range between your own walk-away point and the other side’s",
             "The average of both opening offers, which is where most deals end",
             "The time that is left before the deadline both sides agreed on"
           ],
-          "answer": "The range between your walk-away point and theirs",
+          "answer": "The range between your own walk-away point and the other side’s",
           "why": "Any deal inside it is better for both sides than walking away. Outside it, one side is better off without a deal."
         },
         {
-          "q": "You are a freelance consultant. The lowest day rate you will accept is €900. The highest day rate the client will pay, which you don’t know, is €1,050. How wide is the zone of possible agreement, in euros per day?",
-          "number": 150,
-          "tolerance": 0.5,
-          "unit": "€ per day",
-          "hint": "Subtract the lowest rate you accept from the highest rate the client will pay.",
-          "why": "Any rate between €900 and €1,050 works for both: €1,050 − €900 = €150 per day."
+          "q": "You are a freelance consultant. You open at €1,250 a day, but the lowest day rate you will accept is €900. The highest rate the client will pay, which you don’t know, is €1,050. How wide is the zone of possible agreement, in euros per day?",
+          "options": [
+            "€75 per day",
+            "€150 per day",
+            "€200 per day",
+            "€350 per day"
+          ],
+          "answer": "€150 per day",
+          "hint": "Decide first which of the three amounts are limits and which one is only what you ask.",
+          "why": "The zone runs between the two walk-away points: €1,050 − €900 = €150 per day. Your opening rate is what you ask, not a limit."
         },
         {
           "q": "You have a firm offer to work the same days for another client at €1,100 a day. Client A offers €1,040 a day. Assume the two jobs are equal in every other way: travel, how interesting the work is, relationship. What should you do?",
           "options": [
-            "Accept: a deal is ultimately better than leaving with nothing",
+            "Accept it: a deal is ultimately better than leaving with nothing",
             "Turn it down or negotiate upward: it is below your alternative",
             "Accept now and ask the client for a higher rate next year",
             "Split the difference at €1,070, so both sides give a little"
@@ -1034,7 +1038,7 @@ export default {
           "q": "The other side opens with a number you think is unreasonable. What should you do?",
           "options": [
             "Counter with a number just above theirs, to show goodwill",
-            "Argue point by point why their number is wrong and unfair",
+            "Argue point by point why their number is wrong, unrealistic and unfair",
             "Ask how they got there, then give your basis and your own number",
             "Split the difference right away so the talk can move on"
           ],
@@ -1042,12 +1046,16 @@ export default {
           "why": "Countering close to their number or arguing about it keeps their anchor at the centre."
         },
         {
-          "q": "A 24-week support contract costs €14,400 in total. You want to frame it per week. How much is that, in euros per week?",
-          "number": 600,
-          "tolerance": 0.5,
-          "unit": "€ per week",
-          "hint": "Divide the contract total by the number of weeks it runs.",
-          "why": "€14,400 / 24 weeks = €600 per week."
+          "q": "A support contract of 24 weeks costs €10,800 in total. You want to frame it per week. Which amount do you put in your sentence?",
+          "options": [
+            "€90 per week",
+            "€208 per week",
+            "€450 per week",
+            "€1,800 per week"
+          ],
+          "answer": "€450 per week",
+          "hint": "Use the length of this contract, in the unit the question asks for.",
+          "why": "€10,800 / 24 weeks = €450 per week."
         }
       ],
       "practice": [
@@ -1245,12 +1253,16 @@ export default {
           "why": "The condition ties your step to one of theirs, so nothing is given for free."
         },
         {
-          "q": "You open at 24 days. You plan three concessions of 2, 1 and 0.5 days. At how many days do you end after all three?",
-          "number": 20.5,
-          "tolerance": 0.05,
-          "unit": "days",
-          "hint": "Add up the three concessions, then subtract the total from your opening number.",
-          "why": "2 + 1 + 0.5 = 3.5 days of concessions; 24 − 3.5 = 20.5 days."
+          "q": "You open at 30 days. You then make three concessions of 4, 2 and 1 days. At how many days do you end after all three?",
+          "options": [
+            "13 days",
+            "23 days",
+            "24 days",
+            "26 days"
+          ],
+          "answer": "23 days",
+          "hint": "Think about how much of your opening number you have given away by the end.",
+          "why": "4 + 2 + 1 = 7 days of concessions; 30 − 7 = 23 days."
         },
         {
           "q": "You concede in three rounds: first €500, then €300, then €100. What does the other side read from that?",
@@ -1490,10 +1502,14 @@ export default {
         },
         {
           "q": "You score issues in points. Package A gives you 40 points on the fee, 20 on the scope and 10 on the start date. Package B gives you 30 on the fee and 25 on the scope. How many points must the start date give you in B for both packages to be worth the same to you?",
-          "number": 15,
-          "tolerance": 0.5,
-          "unit": "points",
-          "hint": "Add up the points of package A, then subtract what package B already gives you.",
+          "options": [
+            "10 points",
+            "15 points",
+            "20 points",
+            "25 points"
+          ],
+          "answer": "15 points",
+          "hint": "Compare what each package is worth to you as a whole.",
           "why": "A = 40 + 20 + 10 = 70 points. B needs 70 − 30 − 25 = 15 points from the start date."
         },
         {
@@ -1917,10 +1933,14 @@ export default {
       "recall": [
         {
           "q": "A fixed-price project was planned at 60 days of effort. The client added extra requests totalling 15 days, and you did them without changing the price or the plan. By what percentage did the effort grow compared with the plan?",
-          "number": 25,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Divide the extra days by the planned days, then write it as a percentage.",
+          "options": [
+            "15%",
+            "20%",
+            "25%",
+            "125%"
+          ],
+          "answer": "25%",
+          "hint": "Look at what the question compares the extra days with.",
           "why": "15 extra days on 60 planned days: 15 / 60 = 25% more work for the same price."
         },
         {
@@ -1948,12 +1968,12 @@ export default {
         {
           "q": "A client asks in passing for two extra days of analysis at no extra cost. What do you do before you agree?",
           "options": [
-            "First check with your own manager about the effect on the firm",
+            "First check with your own manager what effect this has on the firm",
             "Refuse the request, because extra work falls outside the agreement",
             "See whether the relationship with the client is good enough, then agree",
             "Schedule the days already and settle the cost with the client later"
           ],
-          "answer": "First check with your own manager about the effect on the firm",
+          "answer": "First check with your own manager what effect this has on the firm",
           "why": "Extra days cost your firm money or time, and the decision to give them may not be yours to make."
         }
       ],
@@ -2127,10 +2147,14 @@ export default {
       "recall": [
         {
           "q": "A buyer asks for 8% off your fixed price of €60,000. You keep your day rate of €1,200 and offer less work instead. How many days must come out of the plan to match the 8%?",
-          "number": 4,
-          "tolerance": 0.05,
-          "unit": "days",
-          "hint": "First work out what the requested discount is in euros, then divide by the day rate.",
+          "options": [
+            "4 days",
+            "4.3 days",
+            "8 days",
+            "46 days"
+          ],
+          "answer": "4 days",
+          "hint": "Start from the amount in euros that the buyer wants off.",
           "why": "8% × €60,000 = €4,800. €4,800 / €1,200 = 4 days."
         },
         {
@@ -3267,7 +3291,7 @@ export default {
         {
           "q": "A senior manager decides against your advice. It is not about safety or integrity. What do you do?",
           "options": [
-            "Raise it again in any meeting until he changes his mind",
+            "Keep raising it in the meetings until he finally changes his mind",
             "Go to his boss and explain why the decision is wrong",
             "Accept the decision, commit to it, and note what you advised",
             "Carry on quietly and do it your own way anyway"
@@ -3287,12 +3311,16 @@ export default {
           "why": "Those are not matters of taste. Everything else is his call once you have made your case."
         },
         {
-          "q": "Of 140 late orders in the last 12 weeks, 98 started late because a machine was down. What share of the late orders is that, in %?",
-          "number": 70,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Divide the orders with a breakdown by all late orders and write it as a percentage.",
-          "why": "98 / 140 = 0.70, so 70% of the late orders."
+          "q": "In a project meeting you said the go-live date looks hard to reach. The director answers sharply, in front of her team: “That date stands. We have planned this carefully.” How do you respond?",
+          "options": [
+            "Answer firmly and at once, and ask to go through it with her alone afterwards",
+            "Answer slowly and quietly, and ask to go through it with her alone afterwards",
+            "Answer slowly and quietly, and take her through your data while they listen",
+            "Answer firmly and at once, and take her through your data with the team present"
+          ],
+          "answer": "Answer slowly and quietly, and ask to go through it with her alone afterwards",
+          "hint": "Picture how this feels for her while her team is watching.",
+          "why": "She has stated her view in front of her team, so a second round in the room would make her defend it. A calm, low answer reads as confident, and a talk alone lets her take in your concern without losing face."
         },
         {
           "q": "You refute the director with hard numbers in the steering committee, in front of everyone. The numbers are right. What is the risk?",
