@@ -255,6 +255,17 @@ const step = async (name, fn) => {
     console.log('FAIL', name, took(), e.message.split('\n').slice(0, 3).join(' / ')); errors.push(`${name}: ${e.message}`);
     // What the screen showed when it failed.
     await page.screenshot({ path: `${out}/FAIL-${name.slice(0, 40).replace(/[^a-z0-9]+/gi, '-')}.png`, fullPage: true }).catch(() => {});
+    // And in the log, for a failure that comes only now and then on another machine: every open page.
+    for (const pg of browser.contexts().flatMap((c) => c.pages())) {
+      const seenThere = pg.evaluate((k) => {
+        const st = JSON.parse(localStorage.getItem(k) || '{}');
+        const app = window.__app;
+        return JSON.stringify({ url: location.pathname + location.search, ready: document.readyState, screen: (document.getElementById('app') || { dataset: {} }).dataset.screen,
+          weekly: st.weekly, weeklyInApp: app && app.state.weekly, updateReady: app && app.updateReady, controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
+          rounds: (st.history || []).slice(0, 12).map((r) => `${r.drill} ${new Date(r.ts).toISOString().slice(0, 16)}`), events: (st.events || []).length, text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 300) });
+      }, KEY).catch((err) => err.message.split('\n')[0]);
+      console.log('SEEN', await Promise.race([seenThere, new Promise((r) => { setTimeout(() => r('the page does not answer'), 5000); })]));
+    }
     // One broken step must not fail the next: go on from the state before it, on a new page.
     opening = before ? { state: before } : { fresh: false };
   }
