@@ -890,3 +890,11 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | review draft talk | opus | 30 | 6 min | 280k | 15 important, rules for later topics |
 | 2026-12-22 | talk fixes | sonnet | 9 | 2 min | 134k | in re-review |
 | 2026-12-22 | v767 review: back to the guess, look-back button, singular level | sonnet | 9 | 39 s | 126k | accepted (approved, no findings to fix) |
+| 2026-12-22 | re-review talk | opus | 5 | 1 min | 299k | 1 important, 1 minor |
+| 2026-12-22 | draft perf.rhythm cadence | sonnet | - | - | - | in review |
+| 2026-12-22 | chart stage 1, fix round 1 | sonnet | 53 | 31 min | 354k | in re-review |
+| 2026-12-22 | assemble Push C + offline fix | sonnet | 30 | 21 min | 176k | short opus look running |
+| 2026-12-22 | target final texts + draft red | sonnet | 27 | 8 min | 319k | target accepted, red in review |
+| 2026-12-22 | draft perf.rhythm cadence + fixes | sonnet | 27 | 13 min | 259k | in re-review |
+| 2026-12-22 | review draft cadence | sonnet | 28 | 4 min | 359k | 5 important |
+| 2026-12-22 | re-review cadence | sonnet | 10 | 3 min | 149k | 1 important, 3 minor, contradiction with a live lesson solved |
