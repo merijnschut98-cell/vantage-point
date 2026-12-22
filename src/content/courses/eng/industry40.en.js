@@ -351,12 +351,16 @@ export default {
       "said": "What engineers say: “The manual log shows the long stops. The PLC shows the hundreds of two-minute stops nobody writes down.”",
       "recall": [
         {
-          "q": "A line has 45 short stops per shift, averaging 2.5 minutes each, and none of them are logged by hand. How many minutes per shift are missing from the manual log?",
-          "number": 112.5,
-          "tolerance": 1,
-          "unit": "minutes",
-          "hint": "Multiply the number of short stops by their average length in minutes.",
-          "why": "45 × 2.5 = 112.5 minutes, almost a quarter of an eight-hour shift."
+          "q": "A packing line now records its stops automatically, hundreds per shift, many lasting a few seconds. A pop-up demands a reason for each one, and operators tap anything to clear the screen. What do you change?",
+          "options": [
+            "Stop recording the stops that are shorter than the agreed time",
+            "Ask for the reasons in one go when the shift has ended",
+            "Ask for a reason when a stop lasts longer than an agreed time",
+            "Let the system pick the reason from how long the stop lasted"
+          ],
+          "answer": "Ask for a reason when a stop lasts longer than an agreed time",
+          "hint": "Think about what the machine can supply by itself and what has to come from a person.",
+          "why": "The machine can record every stop and its length without help. The reason has to come from a person, so ask for it only above an agreed length, such as two minutes (a choice, not a standard). Dropping short stops loses data, reasons given after the shift rest on memory, and the length of a stop does not tell you its cause."
         },
         {
           "q": "What does OPC UA add compared with a plain list of values?",
@@ -3137,12 +3141,16 @@ export default {
       "said": "What the maintenance engineer says: “An anomaly tells me it’s different. It doesn’t tell me it’s broken. Someone still has to go and look.”",
       "recall": [
         {
-          "q": "Over a year a model raised 50 alerts. Checks found 15 real developing faults among them. What was the precision of the alerts, in %?",
-          "number": 30,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Precision compares the real faults found with all the alerts raised.",
-          "why": "15 ÷ 50 = 30%: seven in ten alerts were checks that found nothing."
+          "q": "A model watches the fans in a plant. This quarter each alert it raised turned out to be a real fault, yet several fans broke down without any warning. How do you judge it?",
+          "options": [
+            "Its detection rate is good, since the alerts it raised were real",
+            "Its precision is good, but its detection rate falls short",
+            "Its detection rate is good, but its precision falls short",
+            "Its precision and its detection rate both fall short"
+          ],
+          "answer": "Its precision is good, but its detection rate falls short",
+          "hint": "Look separately at what the model reported and at what broke down.",
+          "why": "Precision looks at the alerts: they were real, so it is good. The detection rate looks at the real faults: several were not flagged, so it falls short. A model can be right each time it speaks and still stay silent too often."
         },
         {
           "q": "Why does anomaly detection suit plants where failures are rare?",
@@ -3631,12 +3639,16 @@ export default {
       "said": "What engineers say: “Nice animation. Has anyone run it with the real breakdown data?”",
       "recall": [
         {
-          "q": "Two machines in series without a buffer have 90% and 85% availability. Using the common approximation, what is the line availability?",
-          "number": 76.5,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Without a buffer, a stop on either machine stops the line: combine the two availabilities as fractions.",
-          "why": "0.90 × 0.85 = 0.765; without a buffer, a stop on either one stops the line."
+          "q": "A simulation of a packing hall shows the cartoner standing still again and again, while the belt from it to the case packer is full of cartons. What do you conclude?",
+          "options": [
+            "The cartoner is starved, so check what holds up the case packer",
+            "The cartoner is starved, so check its supply of flat cartons",
+            "The cartoner is blocked, so check what goes wrong earlier in the line",
+            "The cartoner is blocked, so check what holds up the case packer"
+          ],
+          "answer": "The cartoner is blocked, so check what holds up the case packer",
+          "hint": "Look at what happens before and after the machine.",
+          "why": "A full belt after the cartoner means it cannot pass its cartons on: it is blocked, and the cause lies further down, here at the case packer. A starved machine is the opposite case: it waits because nothing arrives."
         },
         {
           "q": "When does a discrete-event simulation add most over a spreadsheet?",
