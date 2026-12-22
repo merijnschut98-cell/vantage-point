@@ -862,4 +862,71 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | re-review security T10 | opus | 4 | 1 min | 214k | approved |
 | 2026-12-22 | re-review bank eng | sonnet | 10 | 1 min | 139k | 4 wording points |
 | 2026-12-22 | review lesson end extras (figure, said line) | opus | 6 | 1 min | 115k | approved, 1 nit taken |
+| 2026-12-22 | re-review bank pm | sonnet | 25 | 7 min | 199k | 4 important, 1 minor, exact text |
+| 2026-12-22 | proposals rhythm, behaviour, conversation: review fixes | opus | 6 | 2 min | 244k | all applied |
+| 2026-12-22 | draft perf.data source | sonnet | 23 | 8 min | 278k | sent back once |
+| 2026-12-22 | draft perf.data collect | sonnet | 22 | 9 min | 286k | sent back once |
+| 2026-12-22 | design + plan chart component | opus | 76 | 29 min | 322k | in build |
+| 2026-12-22 | security combined check + Task 12 | opus | 24 | 20 min | 177k | approved |
+| 2026-12-22 | review Task 12 | opus | 12 | 2 min | 139k | approved, 1 follow-up task |
+| 2026-12-22 | review draft collect | sonnet | 19 | 3 min | 205k | 9 important |
+| 2026-12-22 | review draft source | sonnet | 18 | 3 min | 231k | 12 important |
+| 2026-12-22 | build chart component tasks 1-3 | sonnet | 30 | 17 min | 192k | in review |
+| 2026-12-22 | collect fixes | sonnet | 3 | 1 min | 304k | approved, 2 minors by integrator |
+| 2026-12-22 | re-review collect | sonnet | 19 | 1 min | 160k | approved |
+| 2026-12-22 | source fixes | sonnet | 6 | 2 min | 310k | sent back, exact text |
+| 2026-12-22 | re-review source | sonnet | 17 | 2 min | 194k | 1 important, 10 small |
+| 2026-12-22 | source fixes round 2 | sonnet | 3 | 1 min | 317k | accepted, lint 0 |
+| 2026-12-22 | review chart component tasks 1-3 | opus | 33 | 5 min | 241k | 9 important, 8 minor, exact diff |
+| 2026-12-22 | final review security branch | opus | 29 | 10 min | 226k | ship with conditions, 3 important |
+| 2026-12-22 | draft perf.rhythm daystart | sonnet | 31 | 11 min | 322k | in review |
+| 2026-12-22 | review draft daystart | sonnet | 22 | 3 min | 210k | 8 important |
+| 2026-12-22 | draft perf.behaviour target | sonnet | 43 | 14 min | 169k | in review |
+| 2026-12-22 | daystart fixes, 2 rounds | sonnet | 10 | 3 min | 348k | accepted |
+| 2026-12-22 | re-review daystart | sonnet | 8 | 1 min | 248k | 1 important, 3 minor |
+| 2026-12-22 | draft perf.conversation talk | sonnet | 37 | 12 min | 326k | in review |
+| 2026-12-22 | review draft target | sonnet | 44 | 5 min | 252k | 7 important, facts checked |
+| 2026-12-22 | target fixes | sonnet | 4 | 2 min | 195k | in re-review |
+| 2026-12-22 | re-review target | sonnet | 7 | 1 min | 297k | 1 important, 4 minor |
+| 2026-12-22 | review draft talk | opus | 30 | 6 min | 280k | 15 important, rules for later topics |
+| 2026-12-22 | talk fixes | sonnet | 9 | 2 min | 134k | in re-review |
 | 2026-12-22 | v767 review: back to the guess, look-back button, singular level | sonnet | 9 | 39 s | 126k | accepted (approved, no findings to fix) |
+| 2026-12-22 | re-review talk | opus | 5 | 1 min | 299k | 1 important, 1 minor |
+| 2026-12-22 | draft perf.rhythm cadence | sonnet | - | - | - | in review |
+| 2026-12-22 | chart stage 1, fix round 1 | sonnet | 53 | 31 min | 354k | in re-review |
+| 2026-12-22 | assemble Push C + offline fix | sonnet | 30 | 21 min | 176k | short opus look running |
+| 2026-12-22 | target final texts + draft red | sonnet | 27 | 8 min | 319k | target accepted, red in review |
+| 2026-12-22 | draft perf.rhythm cadence + fixes | sonnet | 27 | 13 min | 259k | in re-review |
+| 2026-12-22 | review draft cadence | sonnet | 28 | 4 min | 359k | 5 important |
+| 2026-12-22 | re-review cadence | sonnet | 10 | 3 min | 149k | 1 important, 3 minor, contradiction with a live lesson solved |
+| 2026-12-22 | re-review chart stage 1 | opus | 12 | 1 min | 305k | approved, 2 minor |
+| 2026-12-22 | talk final texts + draft feedback | sonnet | 40 | 9 min | 315k | talk accepted, feedback in review |
+| 2026-12-22 | look at Push C (I1 fix) | opus | 6 | 2 min | 256k | approved after one test line |
+| 2026-12-22 | review draft red | opus | - | - | - | 13 important of 28 |
+| 2026-12-22 | review draft feedback | sonnet | - | - | - | 12 important |
+| 2026-12-22 | red fixes | sonnet | 10 | 4 min | 155k | in re-review |
+| 2026-12-22 | feedback fixes | sonnet | 4 | 2 min | 343k | in re-review |
+| 2026-12-22 | chart tasks 4 and 5 | sonnet | - | - | - | whole-stage look running |
+| 2026-12-22 | cadence final texts + draft reward | sonnet | - | - | - | cadence accepted, reward in review |
+| 2026-12-22 | re-review feedback | sonnet | 7 | 1 min | 335k | approved, 7 minor |
+| 2026-12-22 | re-review red | opus | 5 | 1 min | 263k | 1 important, 3 minor |
+| 2026-12-22 | review draft reward | sonnet | 62 | 8 min | 318k | 14 important, sources opened |
+| 2026-12-22 | feedback final texts + draft hold | sonnet | 33 | 9 min | 228k | feedback accepted, hold in review |
+| 2026-12-22 | red final texts + draft trust | sonnet | 38 | 9 min | 324k | red accepted, trust in review |
+| 2026-12-22 | draft perf.data shape | sonnet | 28 | 6 min | 289k | in review, first topic with charts |
+| 2026-12-22 | reward fixes | sonnet | - | - | - | re-review queued |
+| 2026-12-22 | review draft hold | sonnet | - | - | - | 7 important |
+| 2026-12-22 | design smarter app update | fable | - | - | - | 19 rulings, measured, in review |
+| 2026-12-22 | review design shared device | opus | - | - | - | approved with 4 important, one extra task |
+| 2026-12-22 | hold fixes | sonnet | - | - | - | in re-review |
+| 2026-12-22 | re-review hold | sonnet | 4 | 1 min | 210k | 3 minor |
+| 2026-12-22 | review draft shape (first charts) | opus | - | - | - | 13 important of 26, 12 rules for chart lessons |
+| 2026-12-22 | review draft trust | sonnet | - | - | - | 11 important, charts rendered |
+| 2026-12-22 | shape fixes | sonnet | - | - | - | in re-review |
+| 2026-12-22 | re-review reward | sonnet | - | - | - | 2 important, 5 minor |
+| 2026-12-22 | trust fixes | sonnet | - | - | - | in re-review |
+| 2026-12-22 | re-review shape | opus | 7 | 1 min | 274k | approved, 4 minor |
+| 2026-12-22 | re-review trust | sonnet | 14 | 1.5 min | 252k | 2 texts, applied |
+| 2026-12-22 | draft perf.variation compare (7 charts) | sonnet | - | - | - | in review |
+| 2026-12-22 | reward last texts + draft perf.variation signal (charts) | sonnet | - | - | - | reward done, signal in review |
+| 2026-12-22 | recovery of the evening's work from the event log | main + haiku harvesters | - | about 2 h | - | nearly all commits proven identical by hash; film frames lost |
