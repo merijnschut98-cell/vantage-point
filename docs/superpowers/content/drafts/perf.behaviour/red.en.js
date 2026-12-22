@@ -10,7 +10,7 @@ export default {
       pre: [
         {
           q: 'A planner has known for a week that an order will be late and says nothing. What could well be behind this?',
-          options: ['He does not mind if the customer has to wait longer', 'He does not know this order is part of his planning', 'He hopes to catch up before anyone notices it', 'He wants the team leader to look foolish to the boss'],
+          options: ['He does not mind if the customer has to wait longer', 'He does not know the order is in his plan', 'He hopes to catch up before anyone notices it', 'He is waiting for someone to ask in the meeting'],
           answer: 'He hopes to catch up before anyone notices it',
           why: 'Silence often has an ordinary reason. Bad will is usually not the first place to look.',
         },
@@ -21,7 +21,7 @@ export default {
           title: 'Four ordinary reasons',
           teach: [
             'Red is a number or status that falls outside what was agreed. When someone does not tell you about it, you quickly think: he is hiding something. Often it is simpler.\n\nFour reasons come up a lot: fear of the reaction, the feeling that reporting changes nothing, loyalty to a colleague, and hoping to fix it first.',
-            'These four are a working division, not a law. Someone can have two at once. In a small interview study (Milliken and colleagues, 2003, 40 employees), the reason named most often was fear of being seen in a bad light.',
+            'These four are a handy way to sort what you meet in practice, not a law. Someone can have two at once. In a small interview study (Milliken and colleagues, 2003, 40 employees), the reason named most often was fear of being seen in a bad light.',
           ],
           why: [
             'Each reason asks something different of you. Think of hiding first and you will ask in the wrong tone.',
@@ -31,7 +31,7 @@ export default {
             'Think of a child with a broken vase. It may fear the angry voice, think it will not matter anyway, or want to glue it first. You always see the same thing: silence.',
             'Think of a weather forecast. It says what usually happens. Whether it rains on your street you only see when you look outside.',
           ],
-          ask: ['r0', 'c0'],
+          ask: ['r0'],
         },
         {
           id: 'scared',
@@ -59,10 +59,10 @@ export default {
             'You have no authority over the planning. The team leader can decide, and your project lead knows your assignment.',
           ],
           simpler: [
-            'Think of a leak under the sink. Turning it off yourself is fine. But if you do that without calling the landlord, the cellar may already be full before he knows.',
+            'Think of a leak under the sink. By all means put a bucket under it. But phone the landlord too. If he only hears about it after a month, the floor has rotted and there is far less he can do.',
             'Think of a new neighbour who asks for help. You help him carry things but you do not sign his contract. That is how you help someone report without taking over his decision.',
           ],
-          ask: ['r2'],
+          ask: ['r2', 'c0'],
         },
         {
           id: 'planner',
@@ -84,7 +84,7 @@ export default {
         },
         {
           q: 'A technician tells you something in a low voice and keeps glancing at the team leader’s door. What does he need most?',
-          options: ['A promise that something about the problem changes this week', 'A list of the faults he still has to record in the system', 'An instruction to try to sort it out himself once more', 'To talk where nobody listens in, and hear what you will do'],
+          options: ['A promise that something about the problem changes this week', 'A list of the faults he still has to tell the team leader', 'An instruction to try to sort it out himself once more', 'To talk where nobody listens in, and hear what you will do'],
           answer: 'To talk where nobody listens in, and hear what you will do',
           why: 'Watching the door points to fear of the reaction. A promise about the outcome is one you cannot keep.',
         },
@@ -109,7 +109,7 @@ export default {
           kind: 'match',
           pairs: [
             ['“I will end up with the blame.”', 'Knowing what happens with the news'],
-            ['“I have said that so often.”', 'Seeing that something is done with it'],
+            ['“They never do anything with it.”', 'Seeing that something is done with it'],
             ['“I will get it right myself.”', 'Room to report and keep working'],
             ['“I do not want to grass on Sanne.”', 'Knowing what this means for Sanne'],
           ],
@@ -130,9 +130,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'You notice that planner Iris says nothing in the daily stand-up about an order that is waiting for material and may be late. After the meeting you are both by the coffee.',
+        scene: 'The schedule shows that order 530 is waiting for a part and may be late. Planner Iris says nothing about it in the daily stand-up. After the meeting you are both at the coffee machine.',
         ask: 'What do you say to her?',
-        model: 'I saw order 412 is still waiting for that part. I don’t want to put you on the spot: is something making it hard to raise that in the meeting? We could look together at what you might propose to the team leader.',
+        model: 'I saw order 530 is still waiting for a part. I don’t want to put you on the spot, but is it hard to raise that in the meeting? We could look together at what you might propose to the team leader.',
         rubric: [
           'Names what you saw, without blame',
           'Asks what makes it hard instead of guessing',
@@ -155,7 +155,7 @@ export default {
       terms: [
         { term: 'Red', def: 'A number or status that falls outside what was agreed and needs attention.' },
         { term: 'Daily stand-up', def: 'A short team meeting at the start of the day, often by the board.' },
-        { term: 'Working division', def: 'A handy way to sort things that you should not treat as a proven rule.' },
+        { term: 'Given up', def: 'No longer believing that anything will change, and so no longer trying.' },
       ],
     },
     {
@@ -165,7 +165,7 @@ export default {
       pre: [
         {
           q: 'You want to know whether a delivery is at risk. Which question will probably get you the most?',
-          options: ['“Is everything going well with next week’s delivery?”', '“You have not been holding anything back about it, have you?”', '“What worries you most about next week’s delivery?”', '“Next week’s delivery is on time, that is right, isn’t it?”'],
+          options: ['“Is everything going well with next week’s delivery?”', '“You would have told me if anything was up, right?”', '“What worries you most about next week’s delivery?”', '“Next week’s delivery is on time, that is right, isn’t it?”'],
           answer: '“What worries you most about next week’s delivery?”',
           why: 'This question assumes there may be something to report. The other three invite a simple yes or no.',
         },
@@ -190,7 +190,7 @@ export default {
           title: 'A question that gets something',
           teach: [
             'Ask openly and concretely, and assume there is something: “What worries you most?” or “What could stop this?” Then wait. Silence is part of it.',
-            'In experiments (Minson and colleagues, 2018), a question that assumed a problem drew more admissions than one that did not. These were negotiations and job interviews, not shop floors. When someone asked about something rare, the asker was liked less.',
+            'In experiments (Minson and colleagues, 2018), people admitted a problem more often when the question assumed there was one. These were negotiations and job interviews, not shop floors. When someone asked about something rare, the asker was liked less.',
           ],
           why: [
             'A question about worries makes worries normal. Nobody has to prove first that it is really going wrong.',
@@ -206,7 +206,7 @@ export default {
           id: 'call',
           title: 'Phone when in doubt',
           teach: [
-            'Agree beforehand when someone phones: as soon as he starts to doubt, not only when he is certain. Make it concrete: “If you think: I may not make this, phone me.”\n\nSay too that one call for nothing is fine. Otherwise people still wait until they are sure it is going wrong.',
+            'Help the team leader agree beforehand when his people phone him: as soon as they have doubts, not only once they are certain. He can say: “If you think you may not make it, phone me.”\n\nHe also says that a call for nothing now and then is fine. Otherwise they still wait until it has certainly gone wrong.',
           ],
           why: [
             'Being sure usually comes too late. While there is doubt, there is still time to arrange something.',
@@ -220,7 +220,7 @@ export default {
           id: 'hour',
           title: 'The hour after',
           teach: [
-            'After the bad news comes one sentence as a first reaction; that is in the lesson Building psychological safety. Then you say three things: what happens now, who will hear it from you and when he hears back. And then you do it.\n\nAs a consultant you do not decide. Say who does, for instance the team leader, and talk to your own project lead if in doubt.',
+            'After the bad news comes one sentence as a first reaction; that is in the lesson Building psychological safety. Then you say three things: what happens now, who will hear it from you and when he hears back. And then you do it.\n\nAs a consultant you do not decide. Say who does, for instance the team leader, and talk to your own project lead if in doubt. Does a manager react badly to red? See the lesson Coaching the leader in the review.',
           ],
           why: [
             'Someone who reports something and hears nothing back will not report next time. So the hour after is the proof.',
@@ -230,7 +230,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'This example is made up. Operator Yara phones at ten: the filling machine is leaking and the evening order is in danger. After your first reaction you say: “I am getting the team leader now. You will hear from him or from me before eleven, even if nothing has been decided.”\n\nYou go straight to the team leader with what Yara saw. He decides about the machine and the order. At five to eleven you are back with her: the technician arrives at one.',
+            text: 'This example is made up. Operator Yara cannot reach her team leader and phones you at ten: the filling machine is leaking and the evening order is at risk. After your first reaction you say: “I’ll go and find him now. You will hear from him or from me before eleven, even if nothing has been decided.”\n\nYou go straight to the team leader with what Yara saw. He decides about the machine and the order. At five to eleven you are back with her: the technician arrives at one.',
           },
           ask: ['r3', 'c3'],
         },
@@ -239,27 +239,27 @@ export default {
       recall: [
         {
           q: 'A team leader asks the operators every morning whether all is well and never hears anything. What explains that best?',
-          options: ['The operators have no problems in this period', 'Put like that, agreeing takes less effort than objecting', 'The team leader asks the question too early in the day', 'The operators want to get to know him better first'],
-          answer: 'Put like that, agreeing takes less effort than objecting',
+          options: ['The operators have no problems in this period', 'Saying yes is easier for them than disagreeing', 'The team leader asks the question too early in the day', 'The operators want to get to know him better first'],
+          answer: 'Saying yes is easier for them than disagreeing',
           why: 'A question that invites yes gets yes. It says little about whether there are problems.',
         },
         {
           q: 'A new consultant wants to find where the plan could break. Which sentence should he say to the planner?',
           options: ['“I take it the plan holds this week, just say if that is so.”', '“Have you checked this week’s plan thoroughly enough?”', '“Are there problems with the plan you have not reported yet?”', '“Which order could go wrong first this week, and why?”'],
           answer: '“Which order could go wrong first this week, and why?”',
-          why: 'The planner starts thinking and names an order. After the first sentence he says yes; after the last two he defends himself and keeps the rest to himself.',
+          why: 'The planner starts thinking and names an order. Assume the plan holds and he says yes. Ask whether he checked well enough or left something out, and he defends himself.',
         },
         {
           q: 'A team leader says: “Phone me once you are sure the order will not make it.” What do you suggest to him?',
-          options: ['“Ask them to phone once the order officially shows as late in the system.”', '“Ask them to phone when it concerns a big customer.”', '“Ask them to phone as soon as they doubt, even if it turns out fine.”', '“Ask them to report it in writing at the end of the shift.”'],
+          options: ['“Ask them to phone once the order officially shows as late in the system.”', '“Ask them to phone when it concerns a big customer.”', '“Ask them to phone as soon as they doubt, even if it turns out fine.”', '“Ask them to report it in the logbook at the end of the shift.”'],
           answer: '“Ask them to phone as soon as they doubt, even if it turns out fine.”',
           why: 'Then they phone while there is still time. Waiting for the system or the end of the shift is too late, and with big customers only, the small ones stay silent.',
         },
         {
-          q: 'An operator phoned about a leak. What is best to say to her after your first reaction?',
-          options: ['“I am fetching the team leader; you will hear from us before eleven.”', '“I will look after it, you just carry on with your work.”', '“You had better have told the team leader about this straight away.”', '“Put it in the logbook and we will look at it on Thursday.”'],
-          answer: '“I am fetching the team leader; you will hear from us before eleven.”',
-          why: 'She waits calmly and phones again next time. After the first she keeps guessing, after the third she stops phoning, and after the fourth she hears nothing until Thursday.',
+          q: 'A packer phones you because the labels are coming off. You have already thanked him. What is best to say next?',
+          options: ['“I’m telling your team leader now. You’ll hear from me before two.”', '“It’ll be fine, I’ll see to it. You just carry on with the packing.”', '“Could you tell your team leader yourself? It’s up to him.”', '“I’ll put it on the list, and we’ll go over it with everyone on Thursday.”'],
+          answer: '“I’m telling your team leader now. You’ll hear from me before two.”',
+          why: 'He knows who will hear it and when he hears back. After “it’ll be fine” he keeps guessing. Send him elsewhere or make him wait until Thursday, and he may not phone next time.',
         },
       ],
       practice: [
@@ -275,9 +275,9 @@ export default {
         },
         {
           q: 'You ask operator Bram: “Where is the risk for you this week?” He says: “Oh, it’s all right. Only that one pump is acting up.” What do you say?',
-          options: ['“Fine, if it holds up, we will just look again next week.”', '“Surely you should have reported that pump a long time ago.”', '“Leave that pump to me, I will phone maintenance for you.”', '“Acting up how? What do you hear or see, and since when?”'],
+          options: ['“Fine, if it holds up, we will just look again next week.”', '“You really should have reported that pump long ago.”', '“Leave that pump to me, I will phone maintenance for you.”', '“Acting up how? What do you hear or see, and since when?”'],
           answer: '“Acting up how? What do you hear or see, and since when?”',
-          why: 'After the first he drops the pump. After the second he says nothing next time. With the last you lose his knowledge and take over his report.',
+          why: 'You now hear what he knows. Put it off for a week and he drops the subject. Blame him and he says nothing next time. Take it over and you miss what he knows.',
         },
         {
           q: 'Bram then says: “Since Monday. I didn’t want to make a fuss, it may be nothing.” What do you answer?',
@@ -330,7 +330,7 @@ export default {
           q: 'By the coffee a technician says: “I’ll tell you something, but you must not pass it on.” What do you answer?',
           options: ['“I’m glad to listen, but with danger or fraud I cannot keep quiet.”', '“Fine, whatever you say stays between us, I promise you that.”', '“Then I’d rather not hear it, take it to your team leader.”', '“Go ahead, I’ll decide afterwards myself who needs to know.”'],
           answer: '“I’m glad to listen, but with danger or fraud I cannot keep quiet.”',
-          why: 'He now chooses knowing the limit. After the first promise he later feels deceived, after the third answer he walks away, and after the last he tells nothing.',
+          why: 'He knows the limit and can now choose. Promise everything and he may feel deceived later. Send him away or leave the limit open and he will probably tell you nothing.',
         },
       ],
       parts: [
@@ -352,7 +352,7 @@ export default {
           id: 'name',
           title: 'With or without the name?',
           teach: [
-            'Ask: “May I pass this on, and may your name go with it?” Pass on what is needed and no more. Often the topic is enough, without a name.\n\nIf he says no and it is not danger, fraud or harassment, do not give his name. You can help him say it himself, or choose together what may be passed on.',
+            'Ask: “May I pass this on, and may your name go with it?” Pass on what is needed and no more. Often the topic is enough, without a name.\n\nIf he says no, do not give his name. You can help him say it himself, or choose together what may be passed on. Danger, fraud and harassment follow other agreements; they come next.',
           ],
           why: [
             'The name belongs to him. Give it away and nobody will tell you anything next time.',
@@ -360,13 +360,13 @@ export default {
           simpler: [
             'Think of a neighbour who says the bin is always put out too late. You can pass the complaint on without saying who made it, if she wishes.',
           ],
-          ask: ['r1', 'c0', 'c1'],
+          ask: ['r1'],
         },
         {
           id: 'five',
           title: 'A team of five',
           teach: [
-            'In a small team everyone knows who said something, even without a name. So if the complaint is in a team of five, “without a name” is not the same as anonymous.\n\nSay that honestly to the teller. Then he can choose: say it himself, with your help, or not yet.',
+            'In a small team everyone knows who said something, even without a name. So if the complaint comes from a team of five, “without a name” is not the same as anonymous.\n\nSay that honestly to the person who told you. Then he can choose: say it himself, with your help, or not yet.',
           ],
           why: [
             'Someone is counting on protection that is not there, and finds out only when the other person looks at him.',
@@ -380,94 +380,97 @@ export default {
           id: 'routes',
           title: 'Three routes',
           teach: [
-            'Three kinds of news do not stay with you.\n\nDanger: report it at once under the company’s rules, with what is needed to fix it, and say that you are doing so.\n\nSigns of fraud: tell your own lead, follow the company’s rules and do not investigate yourself.',
-            'Harassment: listen, do not promise silence, and point to the confidential adviser. The person chooses the next step, unless there is immediate danger or a rule obliges you to report. In doubt, ask that adviser or your own lead for advice, without the name. Ask at the start who that is at the client and at your firm.\n\nThis is not legal advice: check the client’s rules.',
+            'Three kinds of news are not yours to solve alone.\n\nDanger: tell the supervisor on the floor at once. In an emergency, alert the company’s first-aiders. Keep people away; do not repair or test anything yourself. Give a name only if needed. Then tell your project lead, and do that at once if nothing happens.\n\nSigns of fraud: tell your own project lead what you saw or heard. The name goes only to him. He follows the client’s rules. Do not dig and do not confront anyone.',
+            'Harassment: listen, and point to the confidential adviser at the company the person works for, or to HR if there is none. The person chooses the next step, unless there is immediate danger or a rule obliges you to report. Do not go to the team leader yourself; it may be him. In doubt, ask the adviser for advice, without the name.\n\nDoes it happen to you? Go to your own project lead or your own firm’s confidential adviser.\n\nThis is not legal advice: the client’s rules apply.',
           ],
           why: [
-            'With danger, waiting is itself the risk. With fraud, your own digging can spoil evidence and put people under suspicion wrongly.',
+            'With danger, waiting is itself the risk. Do tell the person who told you that you are reporting it. With fraud, your own digging can spoil evidence and put people under suspicion wrongly.',
             'Someone who is harassed may keep control. Take it away and often nothing more comes.',
           ],
           simpler: [
-            'Think of smoke, a missing cash box and a nasty remark. For smoke you phone at once, the cash box you leave to whoever handles it, and for the remark you ask what the other wants.',
+            'Think of smoke, an empty till and a nasty remark. With smoke you raise the alarm at once. The empty till you leave to whoever handles it. With the remark you ask what the other person wants.',
             'Think of a bunch of keys that is not yours. You take it to whoever handles it, you don’t go looking for the owner yourself, and you ask for advice when unsure.',
           ],
           pictures: [{ id: 'perf.behaviour.confidence.routes', alt: 'Table with four kinds of news: danger, signs of fraud, harassment and other news, with who hears it and whether the name goes along.' }],
-          ask: ['r3', 'c2'],
+          ask: ['r3', 'c0', 'c1'],
         },
         {
           id: 'day',
           title: 'Five things in one day',
           teach: [
-            'You pass other news to whoever can act on it, with as little of a name as you can. A name goes along only if the teller agrees. The table shows it as what you heard, who hears it and whether the name goes along.',
+            'You pass other news to whoever can act on it, with as little of a name as you can. A name goes along only if the person agrees. The table shows it as what you heard, who hears it and whether the name goes along.',
+            'Find this out before you need it. At the start of an assignment, ask four things: whom you tell about danger, where a suspicion of fraud goes, who the confidential adviser is at the client, and who it is at your own firm. If there is none, ask where people can go instead. Your project lead helps you with this.',
           ],
           why: [
             'Most news is just work. It can help someone else fix things without anyone being suspected.',
+            'When it happens you have to be quick. You do not want to start looking for the right person then.',
           ],
           simpler: [
             'Think of a complaint about the canteen. You tell the manager the soup is often cold, not who said so at the table.',
+            'Think of a hotel. You check where the emergency exit is when you arrive, not once there is a fire. In the same way you ask for these names on your first day.',
           ],
           example: {
             kind: 'faded',
             text: 'This example is made up. In one day you hear this: a technician says a guard has been taken off a machine and the machine is running. An operator suspects that hours are being booked that were not worked. A planner says a colleague makes remarks about her body. A welder finds the new board awkward. A team leader says an order will be late and that he will phone the customer himself on Friday.',
             ask: 'For each of the five, decide who hears it, whether the name goes along and when you act.',
-            reveal: 'The guard: report it at once under the company’s rules, and tell the technician you are doing so. The hours: your own lead, under the rules, no digging of your own. The remarks: listen, name the confidential adviser, she chooses the next step. The board: if he agrees, take the topic to whoever runs the board, without his name. The order: the team leader has it in hand; you do nothing but remember it.',
+            reveal: 'The guard: straight to the supervisor on the floor, so that the machine stops. You tell the technician you are doing so, and then tell your project lead. The hours: only your own project lead, no digging of your own. The remarks: listen, name the confidential adviser, or HR if there is none; she chooses the next step. The board: if he agrees, take the topic to whoever runs the board, without his name. The order: the team leader has it in hand; you do nothing but remember it.',
           },
-          ask: ['r4', 'c3'],
+          ask: ['r4', 'c2', 'c3'],
         },
       ],
       said: 'What you hear in projects: “I’m not telling you this officially, mind.”',
       recall: [
         {
-          q: 'An operator wants to tell you something and first asks whether it will stay secret. Which reaction fits best?',
-          options: ['“Go ahead, whatever you say stays between us here, I promise.”', '“Then keep it to yourself, as I can’t do anything with it.”', '“I can’t promise that about danger, fraud or harassment.”', '“Tell me first, then I’ll decide later whether it stays secret.”'],
-          answer: '“I can’t promise that about danger, fraud or harassment.”',
-          why: 'The operator knows the limit and chooses. A promise you break later; sent away he goes quiet, and deciding afterwards feels to him like a trap.',
+          q: 'An operator asks: “Can I tell you something without it going any further?” You do not know what it is about. Which reaction fits best?',
+          options: ['“Of course. Whatever you tell me now stays here at this table.”', '“Better not, because I discuss these things with my project lead.”', '“Mostly, yes. But if it’s dangerous, say, I can’t leave it there.”', '“Tell me first, and then I’ll say whether it can stay between us.”'],
+          answer: '“Mostly, yes. But if it’s dangerous, say, I can’t leave it there.”',
+          why: 'He knows the limit before he tells you and can choose. A promise made beforehand you may not be able to keep. Deciding afterwards feels like a trap. And if he hears that you will discuss it anyway, he keeps quiet.',
         },
         {
-          q: 'A technician says the planning is never right and does not want his name mentioned. What do you do with the topic?',
-          options: ['Give his name, or the complaint about planning goes nowhere', 'With his agreement, pass it to whoever plans, without the name', 'Leave it, since without a name a consultant can do little', 'Say it in the team meeting and ask who recognises it'],
-          answer: 'With his agreement, pass it to whoever plans, without the name',
-          why: 'No danger, fraud or harassment, so he decides about his name. In the team meeting everyone guesses who it was.',
+          q: 'A technician says the tools are never complete after the night shift. He does not want his name mentioned. What do you do?',
+          options: ['Give his name anyway, or nothing happens with the complaint', 'Ask if you may tell the shift leader, leaving out his name', 'Leave it, as without a name there is little you can do anyway', 'Say it in the team meeting and ask who else has noticed'],
+          answer: 'Ask if you may tell the shift leader, leaving out his name',
+          why: 'This is ordinary news about the work, so he decides about his name. Often the topic can still go further. In the team meeting everyone guesses who it was.',
         },
         {
-          q: 'A team of three people complains to you about shift handover. One of them does not want to be recognised. What do you tell him?',
-          options: ['“Without a name nobody will know it comes from you, don’t worry.”', '“Then I’ll just name another colleague as the source of the complaint.”', '“If you didn’t want to be recognised, you shouldn’t have told me.”', '“Even without a name they can guess it was you, in so small a team.”'],
-          answer: '“Even without a name they can guess it was you, in so small a team.”',
-          why: 'He hears honestly what the protection is worth and can then choose. Naming someone else is lying.',
+          q: 'A welder from a team of three complains to you about shift handover. He does not want to be recognised. What do you tell him?',
+          options: ['“Without a name nobody will know it comes from you, don’t worry.”', '“Then I’ll say the whole team complains, that stands out less.”', '“I’ll leave out your name but do say which day it went wrong.”', '“I won’t give your name, but with three of you they may guess.”'],
+          answer: '“I won’t give your name, but with three of you they may guess.”',
+          why: 'He hears honestly how much leaving out his name helps, and can then choose. With the day added they guess even sooner, and it is not true that the whole team complains.',
         },
         {
-          q: 'A worker says someone makes unwanted remarks and wants to do nothing yet. There is no immediate danger and no duty to report. What do you do?',
-          options: ['Tell the team leader at once, with the worker’s name', 'Take it up with the colleague yourself, without saying who told', 'Say who the confidential adviser is and let her choose the step', 'Promise to keep it secret for ever and ask nothing more'],
-          answer: 'Say who the confidential adviser is and let her choose the step',
-          why: 'She keeps control and knows where to find help. The other three take away her choice or promise too much.',
+          q: 'A packer says a colleague keeps leaving her out and laughing at her. She does not want to do anything about it yet. What do you do?',
+          options: ['Tell the team leader, so that it can stop today', 'Take it up with the colleague yourself, without saying who told', 'Tell her where she can go and then leave the choice to her', 'Promise that you will tell nobody, whatever happens'],
+          answer: 'Tell her where she can go and then leave the choice to her',
+          why: 'She keeps control and knows where help is: the confidential adviser, or HR. Bringing in the team leader or the colleague takes that choice away. Silence whatever happens is something you cannot promise.',
         },
         {
           q: 'An operator says an emergency stop does not work and asks you not to report it. What is your answer?',
-          options: ['“I’m reporting this now, by the company’s rules, and telling you.”', '“I understand, I’ll keep it to myself until tomorrow.”', '“You report it, then it is not my responsibility any more.”', '“I’ll first check for myself whether that stop really fails.”'],
-          answer: '“I’m reporting this now, by the company’s rules, and telling you.”',
-          why: 'He knows what you do and why. Waiting or testing yourself leaves people at a machine without an emergency stop, and passing it on often ends in nothing.',
+          options: ['“This can’t wait. I’m going to your team leader now. Coming with me?”', '“I understand. I’ll wait until you’ve raised it with your team tomorrow.”', '“You report it, then it is not my responsibility any more.”', '“I’ll first check for myself whether that stop really fails.”'],
+          answer: '“This can’t wait. I’m going to your team leader now. Coming with me?”',
+          why: 'This is immediate danger. He knows what you are doing and can come along. Waiting or testing it yourself leaves people at a machine without an emergency stop. Leave it to him and you do not know whether it happens.',
         },
       ],
       practice: [
         {
           q: 'A technician says: “It’s about a colleague who keeps making remarks about how I look.” What do you answer?',
-          options: ['“That’s unpleasant. I’ll keep your name out and have a word with them.”', '“I’m sure your colleague means no harm, don’t make a fuss.”', '“Then I’m reporting this to your team leader right now, I must.”', '“Glad you told me. A confidential adviser can help; you choose.”'],
-          answer: '“Glad you told me. A confidential adviser can help; you choose.”',
-          why: 'He hears you take it seriously and keeps control. After the first you lose it, after the third he goes quiet, after the last he stops trusting you.',
+          options: ['“That’s unpleasant. I’ll keep your name out and have a word with them.”', '“Could it be meant as a joke? Try saying that you don’t find it funny.”', '“Then I’m reporting this to your team leader right now, I must.”', '“I’m glad you told me. There’s a confidential adviser. Want the name?”'],
+          answer: '“I’m glad you told me. There’s a confidential adviser. Want the name?”',
+          why: 'He sees that you take him seriously, knows where to find help and chooses for himself. Confronting the colleague or reporting at once takes that choice away. Call it a joke and he tells you nothing more.',
         },
         {
           q: 'He then says: “Just say nothing, I don’t want any fuss.” Nobody is at risk at this moment. What do you say now?',
-          options: ['“Fine, then we forget this talk and you’ll never hear of it again.”', '“Your choice. I only speak up for danger or a duty, and you’ll know.”', '“I can’t do that. I’m taking this to your team leader now.”', '“Then I’ll talk to that colleague myself and leave your name out.”'],
-          answer: '“Your choice. I only speak up for danger or a duty, and you’ll know.”',
-          why: 'He knows where the limit lies and will come back more easily. Promising silence is impossible, and reporting or confronting takes away his choice.',
+          options: ['“Fine, then we forget this talk. Nobody will hear about it from me.”', '“It’s up to you. If I ever have to report it, I’ll tell you first.”', '“I can’t do that. I’m taking this to your team leader now.”', '“Then I’ll talk to that colleague myself and leave your name out.”'],
+          answer: '“It’s up to you. If I ever have to report it, I’ll tell you first.”',
+          why: 'He keeps control and knows there is a limit: immediate danger, or a rule that obliges you to report. You cannot promise silence for ever. Reporting or confronting takes away his choice.',
         },
         {
           q: 'Match each piece of news to the right route.',
           kind: 'match',
           pairs: [
-            ['A guard is gone from a running machine', 'Report at once and say so'],
-            ['Hours booked but not worked', 'Your own lead, no digging'],
-            ['Hurtful remarks about someone', 'Confidential adviser, the person chooses'],
+            ['A forklift is driving around with bad brakes', 'Straight to the supervisor on the floor'],
+            ['Invoices for goods that never arrived', 'Your own project lead, no digging'],
+            ['Hurtful remarks about someone', 'Confidential adviser or HR, the person chooses'],
             ['An awkward new form', 'Pass on with consent, as little name as possible'],
           ],
           why: 'The kind of news decides who hears it and who decides about the name.',
@@ -482,10 +485,10 @@ export default {
       situation: {
         scene: 'A technician says by the machine that the weekly plan is never right and he is always chasing it. His team has five people. He asks you not to mention his name.',
         ask: 'What do you say to him?',
-        model: 'Thanks for telling me. May I take the topic to the planner, without your name? To be honest, there are five of you, so he may guess. If you’d rather say it yourself, I’ll come with you. Just say what you’re comfortable with.',
+        model: 'Thanks for telling me. May I take the topic to the planner, without your name? To be honest, there are five of you, so he may guess. If you’d rather say it yourself, I’ll come with you. What would you prefer?',
         rubric: [
           'Asks permission before anything goes further',
-          'Is honest that a small team can guess the teller',
+          'Is honest that in a small team people can guess who said it',
           'Offers an alternative in which he chooses',
         ],
         pushback: {
@@ -501,22 +504,22 @@ export default {
           ],
         },
       },
-      sayIt: 'Explain in 60 seconds what you promise before someone tells you something, and which three kinds of news do not stay with you.',
+      sayIt: 'Explain in 60 seconds what you promise before someone tells you something, and which three kinds of news you do not solve alone.',
       terms: [
         { term: 'Confidential adviser', def: 'Someone who helps people with harassment and talks to them in confidence.' },
         { term: 'Harassment', def: 'Behaviour such as bullying, intimidation or sexual remarks that troubles someone.' },
-        { term: 'Duty to report', def: 'A rule that obliges you to pass something on even if the teller does not want you to.' },
+        { term: 'Duty to report', def: 'A rule that obliges you to pass something on even if the person who told you does not want that.' },
         { term: 'Anonymous', def: 'Nobody can trace who said something.' },
       ],
     },
     {
       id: 'perf.behaviour.blame',
-      gist: 'Where a company punishes red, put up no names yet, start with one team and put advice to your own lead.',
+      gist: 'Where a company punishes red, put up no names yet, start with one team and advise your own project lead.',
       title: 'Working in a blame culture',
       pre: [
         {
           q: 'On your first day with a client every figure on the board is green. What do you do with that observation?',
-          options: ['You first watch how people react when something turns red', 'You report that the plant has its processes well under control', 'You ask the director whether the figures are filled in honestly', 'You put up a board at once with the red figures per team'],
+          options: ['You first watch how people react when something turns red', 'You tell your project lead that the figures here are in order', 'You ask the director whether the figures are filled in honestly', 'You put up a board at once with the red figures per team'],
           answer: 'You first watch how people react when something turns red',
           why: 'All green may mean things go well, but also fear. What happens at red says more than the board.',
         },
@@ -527,7 +530,7 @@ export default {
           title: 'Spot it in your first week',
           teach: [
             'In a blame culture whoever reports red gets punishment or scorn. In your first week watch for: lots of green while something stumbles on the floor, talk after the meeting instead of in it, reasons that avoid names, and a boss who asks first who did it.',
-            'One sign proves nothing; two together are worth noting. Edmondson (1996) found in eight hospital units that those with better leaders and relationships reported more medication errors. One explanation is that people there dared to say more. Spotting this is craft, not a measuring tool.',
+            'One sign proves nothing; two together are worth noting. Edmondson (1996) looked at eight hospital units. Where leadership and relationships were better, more medication errors came to light. One explanation is that people there dared to say more. Spotting this is craft, not a measuring tool.',
           ],
           why: [
             'These signs are about what people dare, not about how good the work is. So you see them before the figures.',
@@ -543,7 +546,7 @@ export default {
           id: 'wait',
           title: 'What not to put up yet',
           teach: [
-            'Do not put up a public board with names or teams in red yet. In a company that punishes red, that mainly teaches people how to avoid red on paper. A scoreboard can become a pillory.\n\nStart without names and first look with the team itself at which kinds of problem keep coming back.',
+            'Do not put up a public board with names or teams in red yet. In a company that punishes red, that mainly teaches people how to avoid red on paper. A scoreboard can turn into public shaming.\n\nStart without names and first look with the team itself at which kinds of problem keep coming back. Who becomes visible on a screen is in the lesson Whose dashboard is it?',
           ],
           why: [
             'A public name turns a problem into a verdict. Then hiding it is the safest choice.',
@@ -557,8 +560,8 @@ export default {
           id: 'team',
           title: 'One team, one leader',
           teach: [
-            'Start with one team and a leader who says beforehand what happens at red. On the daily board you write the reason next to the missed day and say who helps. One missed day starts no search. If a reason comes back, it becomes an action with a name.',
-            'For a weekly or monthly figure with an agreed action line, do what was agreed when it is crossed; otherwise first check for a signal. The lesson on the daily board explains this. One serious case, such as a safety incident, you always look into, red or not. Agree an end date too, and what the leader will not do: tackle someone in the group on a red day.',
+            'Craft: start with one team and a leader who says beforehand what happens at red. On the daily board you write the reason next to the missed day and say who helps. One missed day starts no search. If a reason comes back, it becomes an action with an owner.',
+            'If a weekly or monthly figure crosses an agreed action line, do what was agreed. Otherwise check for a signal; with fewer than about ten weeks it is too early to tell. If the level is not good enough, it belongs in an improvement project. See the lesson A performance board that steers. One serious case you always look into.\n\nAgree an end date too. And the leader calls nobody out in the group on a red day.',
           ],
           why: [
             'Someone who knows beforehand what happens at red dares to report sooner than someone who has to wait and see.',
@@ -566,7 +569,7 @@ export default {
           ],
           simpler: [
             'Think of a new sport. You agree the rules with a small group first, before you let the whole club join in.',
-            'Think of a set of scales. One heavier day is no cause for alarm; three heavier weeks is. A fall down the stairs you look into at once.',
+            'Think of a set of scales. One heavier day says little. If you have been too heavy for months, you make a plan. And after a fall down the stairs you go to the doctor at once.',
           ],
           ask: ['r2', 'c1'],
         },
@@ -574,7 +577,7 @@ export default {
           id: 'middle',
           title: 'The leader in the middle',
           teach: [
-            'A team leader can only give the safety he gets himself. If he is told off from above at red, he can promise his team nothing. Ask him: “What happens to you if your team reports red?”\n\nCover from above is not yours to arrange. Ask your own project lead to raise it with the client.',
+            'A team leader can only give the safety he gets himself. If he is told off from above at red, he can promise his team nothing. Ask him: “What happens to you if your team reports red?”\n\nSupport from above is not yours to arrange. First ask him whether you may pass this on, and say honestly that his boss may guess who said it. If you may, ask your project lead to raise it with the client, without the name. If not, pass on only what you saw yourself.',
           ],
           why: [
             'A promise that the team leader’s boss breaks reaches the team as a deception.',
@@ -588,7 +591,7 @@ export default {
           id: 'advice',
           title: 'Go, go smaller or not yet',
           teach: [
-            'Finish with advice to your own project lead: go, go smaller or not yet. Add two things you saw, as observations and not as judgements of people. You do not decide alone.\n\nThe advice has three steps:\nWhat you saw, two things.\nYour choice: go, go smaller or not yet.\nPut it to your own project lead.',
+            'Finish with advice to your own project lead: go, go smaller or not yet. Add two things you saw, as observations and not as judgements of people. You do not decide alone. How a manager can react to red is in the lesson Coaching the leader in the review.\n\nThe advice has three steps:\nWhat you saw, two things.\nYour choice: go, go smaller or not yet.\nPut it to your own project lead.',
           ],
           why: [
             'With observations your project lead can hold the talk with the client. A judgement about the boss makes that hard.',
@@ -601,7 +604,7 @@ export default {
             kind: 'faded',
             text: 'This example is made up. At a client the plant manager says to a shift leader in the weekly meeting: “Red again, Joris? What is it this time?” After that the shift leaders keep quiet until the meeting is over. On the line you hear that stoppages are not written down “because it only causes trouble”. Your project lead asks whether the performance board can go up on Monday, with figures per shift.',
             ask: 'Write your advice: go, go smaller or not yet, with two observations.',
-            reveal: 'Go smaller. Observation one: the plant manager tackled a shift leader in the group over a red figure, after which the shift leaders went quiet. Observation two: on the line stoppages are not recorded because it causes trouble.\n\nPropose: one shift, with a leader who says beforehand what happens at red, no names on the board, an end date after six weeks. And ask your project lead to discuss with the plant manager how he reacts to red.',
+            reveal: 'Go smaller. Observation one: the plant manager called out a shift leader in front of everyone over a red figure, after which the shift leaders went quiet. Observation two: on the line stoppages are not recorded because it causes trouble.\n\nPropose: one shift, with a leader who says beforehand what happens at red, no names on the board, an end date after six weeks. And ask your project lead to discuss with the plant manager how he reacts to red.',
           },
           ask: ['r4', 'c3'],
         },
@@ -622,19 +625,19 @@ export default {
         },
         {
           q: 'A team leader wants to start. Which agreement belongs to the daily board when a day is red?',
-          options: ['Investigate a red day thoroughly for its cause at once', 'Have the shift explain the red day to the whole department', 'Discuss the red days that the plant manager notices himself', 'Jot down what went wrong and who helps; if it repeats, act'],
-          answer: 'Jot down what went wrong and who helps; if it repeats, act',
+          options: ['Investigate a red day thoroughly for its cause at once', 'Have the shift explain the red day to the whole department', 'Discuss the red days that the plant manager notices himself', 'Note the reason, arrange help, and act if it comes back'],
+          answer: 'Note the reason, arrange help, and act if it comes back',
           why: 'That makes a red day ordinary news. One missed day starts no search; repetition does lead to an action.',
         },
         {
-          q: 'A team leader says: “I would like to be open about red, but my boss tears me apart.” What do you do?',
-          options: ['Say he should simply promise his team that nothing will happen', 'Walk to his boss yourself and explain that he behaves wrongly', 'Ask your project lead to raise this with the client', 'Advise the team leader to soften the red figures for his boss'],
-          answer: 'Ask your project lead to raise this with the client',
-          why: 'Cover from above is not yours to arrange, nor his alone. An empty promise breaks later.',
+          q: 'A team leader says: “I’m happy to be open about red, but then my boss tears into me.” What do you do?',
+          options: ['Say he should simply promise his team that nothing will happen', 'Go to his boss yourself and explain what his reaction does', 'Ask him if you may tell your project lead, without his name', 'Advise the team leader to soften the red figures for his boss'],
+          answer: 'Ask him if you may tell your project lead, without his name',
+          why: 'He told you, so you ask him first. After that your project lead can talk to the client about it. A promise to the team that his boss breaks makes things worse.',
         },
         {
           q: 'After a week you see that people keep quiet about red figures. What do you write in your advice to your project lead?',
-          options: ['Go smaller or not yet, with two things you saw yourself', 'Go ahead, as measuring will move the culture by itself', 'Not yet, because the plant manager is clearly no good', 'Go ahead, provided the team leaders promise not to shout'],
+          options: ['Go smaller or not yet, with two things you saw yourself', 'Go ahead, as measuring will move the culture by itself', 'Not yet, because the plant manager is too hard on people', 'Go ahead, provided the team leaders promise not to shout'],
           answer: 'Go smaller or not yet, with two things you saw yourself',
           why: 'Your project lead can discuss an observation. A judgement about a person shuts the talk.',
         },
@@ -651,20 +654,20 @@ export default {
           q: 'Match each case on the daily board or for a weekly figure to what you do.',
           kind: 'match',
           pairs: [
-            ['One missed day', 'Write the reason and help'],
-            ['A reason keeps coming back', 'Action with a name'],
+            ['A weekly figure that has been too low for months', 'Propose an improvement project'],
+            ['A reason keeps coming back', 'Action with an owner'],
             ['A serious safety incident', 'Always look into it'],
             ['A red weekly figure, no action line crossed, no signal', 'Note: within normal variation'],
           ],
-          why: 'An action, a note or a look into it: each red gets one, never blame.',
+          why: 'Every red figure gets an answer that fits, and never blame.',
         },
         {
           kind: 'best',
-          q: 'After two weeks the team leader says: “They write down reasons now, but my boss still asks who it was.” What is the best next step?',
-          options: ['Stop the trial, as it clearly cannot be done here', 'Stop showing the reasons to the boss from now on', 'Ask the team leader to take it up with his boss himself', 'Ask your project lead to raise this with the client'],
-          answer: 'Ask your project lead to raise this with the client',
-          close: 'Ask the team leader to take it up with his boss himself',
-          why: 'The team leader runs the most risk there. Your project lead can raise it with the client. Hiding it makes things worse later.',
+          q: 'You ask the team leader whether your project lead may talk about his boss. He says: “Rather not, then he’ll know it came from me.” What is the best next step?',
+          options: ['Pass it on anyway, as it won’t work without support from above', 'Say nothing more about it and just let the trial run on', 'Ask him to go and discuss it with his boss himself then', 'Pass on only what you saw yourself in the weekly meeting'],
+          answer: 'Pass on only what you saw yourself in the weekly meeting',
+          close: 'Ask him to go and discuss it with his boss himself then',
+          why: 'What you saw yourself your project lead may know; his story stays with you. Passing it on anyway breaks his trust. Talking to his boss himself is possible, but then he runs the risk.',
         },
         {
           q: 'Put the steps of your advice in the right order.',
@@ -674,9 +677,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'On Monday the plant manager sharply tackled a shift leader in the group over a red figure. Your project lead asks whether you should still put up the performance board.',
+        scene: 'On Monday the plant manager told off a shift leader over a red figure in front of everyone. Only after the meeting, in the corridor, did the shift leaders bring up the real problems. Your project lead asks whether you should still put up the performance board.',
         ask: 'What do you say to your project lead?',
-        model: 'I’d go smaller. I saw two things: the plant manager called a shift leader to account in front of everyone, and on the line stoppages aren’t written down. My proposal: one shift, no names, with a leader who says beforehand what happens at red. Could you discuss the reaction to red with the plant manager?',
+        model: 'I’d go smaller. I saw two things: the plant manager called a shift leader to account in front of everyone, and the real problems only came up in the corridor. My proposal: one shift, no names, with a leader who says beforehand what happens at red. Could you discuss the reaction to red with the plant manager?',
         rubric: [
           'Names two observations, no judgement of people',
           'Proposes a smaller start without names',

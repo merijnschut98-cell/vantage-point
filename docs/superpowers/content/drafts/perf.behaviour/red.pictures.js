@@ -6,10 +6,10 @@ export default {
     kind: 'table',
     head: [L('what you heard', 'wat je hoorde'), L('who hears it', 'wie het hoort'), L('whether the name goes along', 'of de naam meegaat')],
     rows: [
-      [L('danger', 'gevaar'), L('report it at once', 'meld het direct'), L('what is needed to fix it', 'wat nodig is om het te verhelpen')],
-      [L('signs of fraud', 'tekenen van fraude'), L('your own lead', 'je eigen leidinggevende'), L('follow the company’s rules', 'volg de regels van het bedrijf')],
+      [L('danger', 'gevaar'), L('supervisor on the floor', 'leidinggevende op de vloer'), L('only if needed', 'alleen als dat nodig is')],
+      [L('signs of fraud', 'tekenen van fraude'), L('your own project lead', 'je eigen projectleider'), L('only to him', 'alleen naar hem')],
       [L('harassment', 'ongewenst gedrag'), L('confidential adviser', 'vertrouwenspersoon'), L('the person chooses', 'de persoon kiest')],
-      [L('other news', 'ander nieuws'), L('whoever can act', 'wie er iets mee kan'), L('only if the teller agrees', 'als de verteller dat goed vindt')],
+      [L('other news', 'ander nieuws'), L('whoever can act', 'wie er iets mee kan'), L('only if the person agrees', 'als de verteller dat goed vindt')],
     ],
   },
   'perf.behaviour.blame.advice': {
