@@ -288,10 +288,14 @@ export default {
       recall: [
         {
           q: 'After injection moulding, each part must cool for 135 seconds before the next step can handle it. Takt is 45 seconds, and one part is always in the mould. How many parts make up the standard work-in-process for this step, cooling rack and mould together?',
-          number: 4,
-          tolerance: 0.1,
-          unit: 'parts',
-          hint: 'Every takt one part goes into the rack. How many takts does a part stay there? Then add the part in the mould.',
+          options: [
+            '2 parts',
+            '3 parts',
+            '4 parts',
+            '5 parts',
+          ],
+          answer: '4 parts',
+          hint: 'Picture the station at one moment: where can an unfinished part be, and how many fit in each place?',
           why: '135 / 45 = 3 parts cooling, plus 1 in the mould = 4 parts. Fewer and the next step waits; more only hides problems.',
         },
         {
@@ -309,7 +313,7 @@ export default {
           q: 'The team leader asks whether the sheet with key points you wrote for new employees is the same as standardised work. What do you answer?',
           options: [
             'Yes, both record the steps of the task, the difference is the layout',
-            'No, standardised work covers the whole line and the instruction a single station',
+            'No, standardised work covers the whole line and the work instruction just a single station of it',
             'No, standardised work is for new employees and the instruction for experienced ones',
             'No, the instruction teaches the task and standardised work shows whether it runs as planned',
           ],
@@ -333,7 +337,7 @@ export default {
             'They work too slowly and must learn to work faster',
             'The takt must go up to 50 seconds, because that is what they manage',
             'The station does not meet demand, so the work or the sequence must change',
-            'Nothing is wrong, because the cycle time is simply what they do',
+            'Nothing is wrong, because the cycle time is simply what they do in practice',
           ],
           answer: 'The station does not meet demand, so the work or the sequence must change',
           why: 'The takt comes from the customer and is fixed. If the cycle time is longer, that is down to how the work is set up, not to the operator’s pace.',
@@ -505,10 +509,14 @@ export default {
         },
         {
           q: 'A line has 7 stations. Under the rule of three you want three people at L or higher per station. There are now 13 such qualifications, and no station has more than three. How many more qualifications must you train?',
-          number: 8,
-          tolerance: 0.1,
-          unit: 'qualifications',
-          hint: 'First work out how many qualifications you need in total: stations times three.',
+          options: [
+            '1 qualification',
+            '6 qualifications',
+            '8 qualifications',
+            '21 qualifications',
+          ],
+          answer: '8 qualifications',
+          hint: 'Start from what the rule asks of the whole line, then look at what you already have.',
           why: '7 × 3 = 21 needed; 21 − 13 = 8 more.',
         },
         {
@@ -924,7 +932,7 @@ export default {
           options: [
             'Kotter has eight steps for the organisation, ADKAR five steps one person goes through',
             'Kotter is meant for the shop floor and ADKAR for management',
-            'ADKAR has eight steps for the organisation and Kotter five for one person',
+            'ADKAR has eight steps for the whole organisation and Kotter five steps one person goes through',
             'Kotter is about resistance and ADKAR about communication',
           ],
           answer: 'Kotter has eight steps for the organisation, ADKAR five steps one person goes through',
@@ -1627,10 +1635,14 @@ export default {
       recall: [
         {
           q: 'On-time delivery went from 72% to 90%, then dropped to 81%. What percentage of the gain (the rise from 72% to 90%) was lost?',
-          number: 50,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Work out the gain in points first, then how many of those points were lost.',
+          options: [
+            '9%',
+            '10%',
+            '50%',
+            '90%',
+          ],
+          answer: '50%',
+          hint: 'First decide what the whole is that the lost part belongs to.',
           why: 'Gain was 18 points; 9 points lost; 9 / 18 = 50%.',
         },
         {
@@ -1792,10 +1804,14 @@ export default {
       recall: [
         {
           q: 'A supervisor works a 480-minute shift. Take the rough split quoted from Mann for this layer. Of that, 30 minutes go to the start-of-shift meeting and 60 minutes to the gemba walk. How many minutes of standard work are left for the other fixed checks?',
-          number: 150,
-          tolerance: 1,
-          unit: 'min',
-          hint: 'First take the supervisor’s share of the shift (about half), then subtract the fixed blocks.',
+          options: [
+            '150 min',
+            '195 min',
+            '240 min',
+            '294 min',
+          ],
+          answer: '150 min',
+          hint: 'Start with what the guide figure for this layer says about a whole shift.',
           why: '50% of 480 = 240 minutes; 240 − 30 − 60 = 150 minutes.',
         },
         {
@@ -2007,12 +2023,12 @@ export default {
           q: 'The start-of-shift now takes 45 minutes because everyone reads out their figures. What is your best proposal?',
           options: [
             'Split it into separate meetings per KPI, led by the KPI owners',
-            'Introduce a digital dashboard, so reading out figures is no longer needed',
+            'Introduce a digital dashboard, so reading out the figures is no longer needed',
             'Back to 15 minutes, the red items, with an action, owner and date per item',
             'Lead the meeting yourself from now on and speed it up',
           ],
           answer: 'Back to 15 minutes, the red items, with an action, owner and date per item',
-          close: 'Introduce a digital dashboard, so reading out figures is no longer needed',
+          close: 'Introduce a digital dashboard, so reading out the figures is no longer needed',
           why: 'A start-of-shift is a steering moment, not reporting: short, on deviations and with actions. A dashboard (runner-up) helps to see the red and wins when the board is needed at a distance or for several sites, but without the rule of red items with actions it remains a reading round.',
         },
       ],
@@ -2163,10 +2179,14 @@ export default {
         },
         {
           q: 'A department has 4 team leaders who each do one audit every working day, 3 supervisors who each do one audit every week, and a plant manager who audits twice a month. Use 21 working days and 4 weeks per month. How many audits is that per month?',
-          number: 98,
-          tolerance: 0.5,
-          unit: 'audits',
-          hint: 'Work per layer: number of people times how often per month. Add the three layers.',
+          options: [
+            '35 audits',
+            '89 audits',
+            '96 audits',
+            '98 audits',
+          ],
+          answer: '98 audits',
+          hint: 'Work out each layer on its own for one month before you add them.',
           why: '4 × 21 = 84; 3 × 4 = 12; 1 × 2 = 2; 84 + 12 + 2 = 98 audits.',
         },
         {
@@ -2327,10 +2347,14 @@ export default {
       recall: [
         {
           q: 'A line makes 3,000,000 pieces a year. Scrap drops from 5% to 3%, and each scrapped piece costs €0.40 in material. What is the yearly benefit in euros?',
-          number: 24000,
-          tolerance: 10,
-          unit: '€',
-          hint: 'First work out how many fewer pieces are scrapped per year.',
+          options: [
+            '€2,400',
+            '€24,000',
+            '€36,000',
+            '€60,000',
+          ],
+          answer: '€24,000',
+          hint: 'Follow the chain from percentages to pieces to money.',
           why: '5% − 3% = 2 percentage points; 2% of 3,000,000 = 60,000 pieces; 60,000 × €0.40 = €24,000 a year.',
         },
         {
@@ -2358,7 +2382,7 @@ export default {
         {
           q: 'The project is already under way and someone says: “we can reconstruct the baseline later”. Why do you prefer to record it now?',
           options: [
-            'Because the controller has made it mandatory for projects of this size',
+            'Because the controller has made this mandatory for projects of this size',
             'Because the steering group would otherwise not approve the project',
             'Because otherwise you cannot show afterwards what the project delivered',
             'Because the operators then still remember how the process ran before',
@@ -2527,10 +2551,14 @@ export default {
         },
         {
           q: 'Thanks to an improvement the Saturday shift is no longer needed. That shift had 3 operators who each worked 6 hours, at €40 an hour, on 25 Saturdays a year. What is the hard saving per year?',
-          number: 18000,
-          tolerance: 10,
-          unit: '€',
-          hint: 'First work out the cost of one Saturday.',
+          options: [
+            '€720',
+            '€6,000',
+            '€18,000',
+            '€37,440',
+          ],
+          answer: '€18,000',
+          hint: 'Which money stops going out over a whole year?',
           why: '3 × 6 × €40 = €720 per Saturday; 25 × €720 = €18,000 a year.',
         },
         {
@@ -2712,12 +2740,12 @@ export default {
         {
           q: 'After a project the review produces four proposals. Which learning point is the most usable?',
           options: [
-            '“The measuring sheet goes in as the first line of the changeover checklist; owner: the team leader”',
+            '“Measuring sheet tops the changeover checklist; owner: team leader”',
             '“Communication with the shop floor must really be a lot better next time”',
             '“We must involve the people in the change a lot earlier on”',
             '“Everyone must feel a stronger ownership of the result itself”',
           ],
-          answer: '“The measuring sheet goes in as the first line of the changeover checklist; owner: the team leader”',
+          answer: '“Measuring sheet tops the changeover checklist; owner: team leader”',
           why: 'Concrete, doable and with an owner. The other three are true, but too vague to change anything in the standard, the checklist or the timetable.',
         },
         {

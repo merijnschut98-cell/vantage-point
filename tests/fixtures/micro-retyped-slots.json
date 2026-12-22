@@ -173,6 +173,13 @@
     "eng.joining.bonding#r0": "shear load sum (25 x 20 mm x 20 MPa = 10 kN), now: whether a longer glued plate resists being pulled off at one end (hardly, peel sits on a thin line)",
     "eng.improve.verify#r0": "num→mc, rewritten read-and-judge (calc rule, 22 Dec): 2,000 x 0.5% = 10 expected defects sum, now: what a quiet week says for a frequent defect against a rare one (far more for the frequent one)",
     "eng.industry40.machinedata#r0": "112.5 minute sum (45 short stops of 2.5 minutes missing from the manual log), now: why the total exceeds the chart by reason when reasons are asked only above a set length",
-    "eng.industry40.twin#r0": "76.5% series availability sum (90% x 85% without a buffer), now: whether a machine standing still behind a full belt is blocked or starved, and where to look"
+    "eng.industry40.twin#r0": "76.5% series availability sum (90% x 85% without a buffer), now: whether a machine standing still behind a full belt is blocked or starved, and where to look",
+    "pm.land.standardwork#r0": "num→mc (all to tap answers, 22 Dec): same sum, 135 / 45 + 1 in the mould = 4 parts, now picked from four numbers that model the usual slips",
+    "pm.land.skills#r1": "num→mc (all to tap answers, 22 Dec): same sum, 7 x 3 - 13 = 8 qualifications, now picked from four numbers that model the usual slips",
+    "pm.land.sustain#r0": "num→mc (all to tap answers, 22 Dec): same sum, 9 of 18 points gained = 50% lost, now picked from four numbers that model the usual slips",
+    "pm.land.lsw#r0": "num→mc (all to tap answers, 22 Dec): same sum, 50% of 480 - 30 - 60 = 150 minutes, now picked from four numbers that model the usual slips",
+    "pm.land.audits#r1": "num→mc (all to tap answers, 22 Dec): same sum, 84 + 12 + 2 = 98 audits a month, now picked from four numbers that model the usual slips",
+    "pm.land.benefits#r0": "num→mc (all to tap answers, 22 Dec): same sum, 2% of 3,000,000 x 0.40 = 24,000 euros, now picked from four numbers that model the usual slips",
+    "pm.land.savings#r1": "num→mc (all to tap answers, 22 Dec): same sum, 3 x 6 x 40 x 25 = 18,000 euros, now picked from four numbers that model the usual slips"
   }
 }

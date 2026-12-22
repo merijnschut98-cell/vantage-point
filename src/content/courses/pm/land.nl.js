@@ -291,10 +291,14 @@ export default {
       recall: [
         {
           q: 'Na het spuitgieten moet elk onderdeel 135 seconden afkoelen voordat de volgende stap het kan pakken. De takt is 45 seconden, en er zit altijd één onderdeel in de matrijs. Hoeveel stuks vormen het standaard onderhanden werk voor deze stap, koelrek en matrijs samen?',
-          number: 4,
-          tolerance: 0.1,
-          unit: 'stuks',
-          hint: 'Elke takt gaat er één onderdeel het rek in. Hoeveel takten blijft een onderdeel daar liggen? Tel daarna het stuk in de matrijs erbij.',
+          options: [
+            '2 stuks',
+            '3 stuks',
+            '4 stuks',
+            '5 stuks',
+          ],
+          answer: '4 stuks',
+          hint: 'Stel je de stap op één moment voor: waar kan een onaf stuk liggen, en hoeveel passen er op elke plek?',
           why: '135 / 45 = 3 stuks die afkoelen, plus 1 in de matrijs = 4 stuks. Minder en de volgende stap wacht; meer verbergt alleen problemen.',
         },
         {
@@ -312,7 +316,7 @@ export default {
           q: 'De teamleider vraagt of het blad met kernpunten dat je voor nieuwe medewerkers schreef hetzelfde is als standaardwerk. Wat antwoord je?',
           options: [
             'Ja, beide leggen de stappen van de taak vast, het verschil zit in de opmaak',
-            'Nee, standaardwerk gaat over de hele lijn en de instructie over één station',
+            'Nee, standaardwerk gaat over de hele lijn en de werkinstructie over één van de stations op die lijn',
             'Nee, standaardwerk is voor nieuwe medewerkers en de instructie voor ervaren',
             'Nee, de instructie leert de taak en standaardwerk laat zien of het loopt zoals gepland',
           ],
@@ -336,7 +340,7 @@ export default {
             'Hij werkt te langzaam en moet sneller leren werken',
             'De takt moet omhoog naar 50 seconden, want dat haalt hij',
             'Het station haalt de vraag niet, dus het werk of de volgorde moet anders',
-            'Er is niets aan de hand, want de cyclustijd is gewoon wat hij doet',
+            'Er is niets aan de hand, want de cyclustijd is gewoon wat hij in de praktijk doet',
           ],
           answer: 'Het station haalt de vraag niet, dus het werk of de volgorde moet anders',
           why: 'De takt komt van de klant en staat vast. Is de cyclustijd langer, dan ligt dat aan de inrichting van het werk, niet aan het tempo van de operator.',
@@ -511,10 +515,14 @@ export default {
         },
         {
           q: 'Een lijn heeft 7 stations. Volgens de regel van drie wil je per station drie mensen op L of hoger. Nu zijn er 13 van zulke kwalificaties, en geen station heeft er meer dan drie. Hoeveel kwalificaties moet je er nog bij trainen?',
-          number: 8,
-          tolerance: 0.1,
-          unit: 'kwalificaties',
-          hint: 'Reken eerst uit hoeveel kwalificaties je in totaal nodig hebt: stations maal drie.',
+          options: [
+            '1 kwalificatie',
+            '6 kwalificaties',
+            '8 kwalificaties',
+            '21 kwalificaties',
+          ],
+          answer: '8 kwalificaties',
+          hint: 'Begin bij wat de regel van de hele lijn vraagt, en kijk dan wat je al hebt.',
           why: '7 × 3 = 21 nodig; 21 − 13 = 8 erbij.',
         },
         {
@@ -685,7 +693,7 @@ export default {
         {
           q: 'Een project bracht met PDCA de omsteltijd van 40 naar 30 minuten. Drie maanden later is die weer 38 minuten, omdat ploegen terugvallen op hun eigen manier. Welke stap is na de verbetering overgeslagen?',
           options: [
-            'PDCA nog een keer, nu met een scherper doel voor de omsteltijd',
+            'PDCA nog een keer doorlopen, nu met een scherper doel voor de omsteltijd',
             'Een nieuwe nulmeting en een nieuw projectplan voor de lijn',
             'SDCA: de nieuwe standaard vastleggen en checken of hij gevolgd wordt',
             'Een verbeterteam met een eigen coördinator voor de komende maanden',
@@ -930,7 +938,7 @@ export default {
           options: [
             'Kotter heeft acht stappen voor de organisatie, ADKAR vijf stappen die één persoon doorloopt',
             'Kotter is bedoeld voor de werkvloer en ADKAR voor het management',
-            'ADKAR heeft acht stappen voor de organisatie en Kotter vijf voor één persoon',
+            'ADKAR heeft acht stappen voor de hele organisatie en Kotter vijf stappen die één mens doorloopt',
             'Kotter gaat over weerstand en ADKAR over de communicatie',
           ],
           answer: 'Kotter heeft acht stappen voor de organisatie, ADKAR vijf stappen die één persoon doorloopt',
@@ -1488,7 +1496,7 @@ export default {
           kind: 'best',
           q: 'De planningsmanager zegt dat hij geen tijd heeft om het nieuwe overleg te draaien. Je hebt nog zes weken. Wat is de beste aanpak?',
           options: [
-            'Het overleg nog even voor hem blijven draaien tot het drukke seizoen voorbij is',
+            'Het overleg nog een tijdje voor hem blijven draaien tot het drukke seizoen helemaal voorbij is',
             'Zelf een andere eigenaar zoeken, iemand op de afdeling met meer tijd',
             'Vragen wat hij nodig heeft om het te draaien en naar de sponsor gaan als hij dat niet krijgt',
             'Het proces eerst versimpelen tot het hem weinig tijd kost en dan overdragen',
@@ -1633,10 +1641,14 @@ export default {
       recall: [
         {
           q: 'De leverbetrouwbaarheid ging van 72% naar 90% en zakte daarna naar 81%. Welk percentage van de verbetering (de stijging van 72% naar 90%) is verloren?',
-          number: 50,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Reken eerst de stijging in punten uit, en dan hoeveel van die punten weer weg zijn.',
+          options: [
+            '9%',
+            '10%',
+            '50%',
+            '90%',
+          ],
+          answer: '50%',
+          hint: 'Bepaal eerst wat het geheel is waar het verloren stuk bij hoort.',
           why: 'De verbetering was 18 punten; 9 punten verloren; 9 / 18 = 50%.',
         },
         {
@@ -1808,10 +1820,14 @@ export default {
       recall: [
         {
           q: 'Een afdelingsleider werkt een dienst van 480 minuten. Neem de grove verdeling die van Mann geciteerd wordt voor deze laag. Daarvan gaan 30 minuten naar de dagstart en 60 minuten naar de gembawalk. Hoeveel minuten standaardwerk blijven over voor zijn andere vaste checks?',
-          number: 150,
-          tolerance: 1,
-          unit: 'min',
-          hint: 'Neem eerst het aandeel van een afdelingsleider van de dienst (ongeveer de helft), en trek dan de vaste blokken eraf.',
+          options: [
+            '150 min',
+            '195 min',
+            '240 min',
+            '294 min',
+          ],
+          answer: '150 min',
+          hint: 'Begin met wat het richtgetal voor deze laag over een hele dienst zegt.',
           why: '50% van 480 = 240 minuten; 240 − 30 − 60 = 150 minuten.',
         },
         {
@@ -2182,16 +2198,20 @@ export default {
         },
         {
           q: 'Een afdeling heeft 4 teamleiders die elke werkdag één audit doen, 3 afdelingsleiders die elke week één audit doen, en een plantmanager die twee keer per maand audit. Reken met 21 werkdagen en 4 weken per maand. Hoeveel audits zijn dat per maand?',
-          number: 98,
-          tolerance: 0.5,
-          unit: 'audits',
-          hint: 'Reken per laag: aantal mensen maal hoe vaak per maand. Tel de drie lagen op.',
+          options: [
+            '35 audits',
+            '89 audits',
+            '96 audits',
+            '98 audits',
+          ],
+          answer: '98 audits',
+          hint: 'Reken elke laag apart uit voor één maand en tel ze daarna pas op.',
           why: '4 × 21 = 84; 3 × 4 = 12; 1 × 2 = 2; 84 + 12 + 2 = 98 audits.',
         },
         {
           q: 'Tijdens een gelaagde audit ziet de plantmanager dat een operator een kernstap overslaat. Wat doet hij als eerste?',
           options: [
-            'Het noteren en aan het eind van de dag aan de afdelingsleider doorgeven',
+            'Het noteren en aan het einde van de werkdag aan de afdelingsleider doorgeven',
             'Een herhaaltraining voor de ploeg in de volgende week inplannen',
             'Direct herstellen: het onderdeel apart zetten en de goede manier laten zien',
             'De afwijking op het actiebord zetten met een eigenaar en een datum',
@@ -2346,10 +2366,14 @@ export default {
       recall: [
         {
           q: 'Een lijn maakt 3.000.000 stuks per jaar. De afkeur daalt van 5% naar 3%, en elk afgekeurd stuk kost € 0,40 aan materiaal. Wat is de jaarlijkse baat in euro’s?',
-          number: 24000,
-          tolerance: 10,
-          unit: '€',
-          hint: 'Reken eerst uit hoeveel stuks afkeur er per jaar minder zijn.',
+          options: [
+            '€ 2.400',
+            '€ 24.000',
+            '€ 36.000',
+            '€ 60.000',
+          ],
+          answer: '€ 24.000',
+          hint: 'Volg de keten van procenten naar stuks naar geld.',
           why: '5% − 3% = 2 procentpunt; 2% van 3.000.000 = 60.000 stuks; 60.000 × € 0,40 = € 24.000 per jaar.',
         },
         {
@@ -2545,10 +2569,14 @@ export default {
         },
         {
           q: 'Door een verbetering is de zaterdagdienst niet meer nodig. Die dienst had 3 operators die elk 6 uur werkten, tegen € 40 per uur, op 25 zaterdagen per jaar. Wat is de harde besparing per jaar?',
-          number: 18000,
-          tolerance: 10,
-          unit: '€',
-          hint: 'Reken eerst de kosten van één zaterdag uit.',
+          options: [
+            '€ 720',
+            '€ 6.000',
+            '€ 18.000',
+            '€ 37.440',
+          ],
+          answer: '€ 18.000',
+          hint: 'Welk geld gaat er over een heel jaar niet meer uit?',
           why: '3 × 6 × € 40 = € 720 per zaterdag; 25 × € 720 = € 18.000 per jaar.',
         },
         {
@@ -2733,12 +2761,12 @@ export default {
         {
           q: 'Na een project levert de review vier voorstellen op. Welk leerpunt is het bruikbaarst?',
           options: [
-            '“Het meetblad komt als eerste regel in de omstelchecklist; eigenaar: de teamleider”',
+            '“Meetblad bovenaan de omstelchecklist; eigenaar: teamleider”',
             '“De communicatie met de werkvloer moet de volgende keer echt beter”',
             '“We moeten de mensen eerder bij de verandering betrekken”',
             '“Iedereen moet zich meer eigenaar voelen van het resultaat”',
           ],
-          answer: '“Het meetblad komt als eerste regel in de omstelchecklist; eigenaar: de teamleider”',
+          answer: '“Meetblad bovenaan de omstelchecklist; eigenaar: teamleider”',
           why: 'Concreet, uitvoerbaar en met een eigenaar. De andere drie zijn waar, maar te vaag om iets aan de standaard, de checklist of het rooster te veranderen.',
         },
         {
@@ -2919,7 +2947,7 @@ export default {
           q: 'Regio Oost wil meedoen met de gereedheidscheck, maar heeft geen lokale eigenaar. Wat is de beste aanpak?',
           options: [
             'Eerst een eigenaar regelen; tot die er is, wacht de uitrol daar',
-            'Toch starten; de eigenaar komt vanzelf als het werkt',
+            'Toch alvast starten; de eigenaar komt vanzelf boven als het werkt',
             'De teamleider van de modellijn tijdelijk eigenaar maken',
             'Het projectteam het daar laten draaien tot er iemand is',
           ],
