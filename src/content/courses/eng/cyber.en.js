@@ -119,12 +119,16 @@ export default {
           "why": "The system does not work when you need it: that is an availability problem, the most feared effect in plants."
         },
         {
-          "q": "The chance that a ransomware attack stops the plant is 5% per year, and the damage would be €3 million. What is the expected loss per year, in thousands of euros?",
-          "number": 150,
-          "tolerance": 1,
-          "unit": "thousand €",
-          "hint": "Multiply the chance by the damage.",
-          "why": "5% of €3 million is €150,000 per year."
+          "q": "A vendor offers a monitoring service for the plant at a yearly price far below the damage of one ransomware stop. A colleague says: “Then it pays for itself.” What is the right reply?",
+          "options": [
+            "Agreed: one stop costs far more than the service, so it saves money",
+            "Agreed: the service takes away the expected yearly loss, which is larger than its price",
+            "Not yet: it pays if it takes more off the expected yearly loss than it costs",
+            "Not yet: the expected yearly loss rests on a guess, so a price cannot be set against it"
+          ],
+          "answer": "Not yet: it pays if it takes more off the expected yearly loss than it costs",
+          "hint": "What is different about the plant’s risk once the service is running?",
+          "why": "The price is set against what the measure takes off the expected loss (chance times damage per year), not against the damage of one stop. A service that hardly changes chance or damage can cost more than it saves, however large one stop is."
         },
         {
           "q": "A server in the plant has a known flaw that has not been fixed for two years. What do you call that flaw?",
@@ -1456,12 +1460,16 @@ export default {
           "why": "Capability is what the product can do. What your zone reaches (SL-A) also depends on settings and the rest of the zone."
         },
         {
-          "q": "A zone has as its target level per foundational requirement 2, 2, 2, 1, 3, 2, 2. The achieved level is 2, 1, 2, 1, 2, 1, 2. On how many foundational requirements is there a gap?",
-          "number": 3,
-          "tolerance": 0.5,
-          "unit": "requirements",
-          "hint": "Compare the two rows place by place. Count the places where the achieved number is below the target.",
-          "why": "Requirement 2 (1 against 2), requirement 5 (2 against 3) and requirement 6 (1 against 2) fall short: 3 gaps. The other four meet the target."
+          "q": "An OT engineer reports on a cell zone: above target on identification and use control, below target on restricted data flow. A manager says: “On balance we meet the target.” What is the right reply?",
+          "options": [
+            "Agreed: two above target make up for one below it, so the zone passes",
+            "Agreed: login guards the way in, so the data flow requirement weighs far less",
+            "Not so: a requirement is met or missed on its own, so data flow is still a gap",
+            "Not so: a zone is rated at its weakest point, so the other two drop to that level too"
+          ],
+          "answer": "Not so: a requirement is met or missed on its own, so data flow is still a gap",
+          "hint": "Why would the standard give a row of levels instead of one number?",
+          "why": "A security level is a row of seven, and each foundational requirement has its own target and achieved level. Extra strength in identification does nothing to limit data flows, so that gap stays and needs its own measure."
         },
         {
           "q": "A buyer asks what kind of attacker a zone with security level 2 is designed for. What do you answer?",
@@ -2358,12 +2366,16 @@ export default {
           "why": "Proportionality is in the law: a mid-sized plant does not have to do what a bank does, but must manage its own risks."
         },
         {
-          "q": "An important entity has a worldwide annual turnover of €600 million. What is the maximum fine for breaching the duty of care, under NIS2 and the Dutch act, in millions of euros?",
-          "number": 8.4,
-          "tolerance": 0.05,
-          "unit": "million €",
-          "hint": "Work out 1.4% of the turnover and compare it with €7 million. The higher of the two is the maximum.",
-          "why": "1.4% of €600 million = €8.4 million. That is more than €7 million, so the maximum is €8.4 million."
+          "q": "A director of a mid-sized important entity says: “The fine for breaching the duty of care is a percentage of turnover, and our turnover is modest, so our maximum is small.” What is right?",
+          "options": [
+            "Right: the lower of the percentage and the fixed amount counts, which shields smaller firms",
+            "Right: the fixed amount is for essential entities, so yours is the percentage alone",
+            "Wrong: the higher of the two counts, so for your company the fixed amount is the ceiling",
+            "Wrong: the two are added, so your maximum is the fixed amount plus the percentage"
+          ],
+          "answer": "Wrong: the higher of the two counts, so for your company the fixed amount is the ceiling",
+          "hint": "Think about why a fixed figure stands next to the percentage.",
+          "why": "The maximum is the higher of the fixed amount (€7 million for an important entity) and 1.4% of worldwide annual turnover. With a modest turnover the fixed amount is therefore the ceiling; the percentage raises it for large companies. It is a maximum, not the fine you will get."
         },
         {
           "q": "A board member asks what the act demands of the board itself in cybersecurity, besides what the IT department does. What do you say?",
@@ -2595,12 +2607,16 @@ export default {
           "why": "The first report is short and quick. The assessment follows after 72 hours, the cause in the final report."
         },
         {
-          "q": "A company became aware of a significant incident on Thursday at 15:00. It is now Saturday 09:00. How many hours are left until the incident notification deadline?",
-          "number": 30,
-          "tolerance": 0.5,
-          "unit": "hours",
-          "hint": "First work out how many hours have passed since Thursday 15:00, and subtract that from the incident notification deadline.",
-          "why": "From Thursday 15:00 to Saturday 09:00 is 24 + 18 = 42 hours; 72 − 42 = 30 hours."
+          "q": "Ransomware at a machine builder: the early warning has gone out, the incident notification not yet. The team has found the addresses the attacker connected from and fingerprints of the malware files. The cause is unknown. The IT lead wants to save these findings for the final report. What do you advise?",
+          "options": [
+            "Put them in the incident notification, so others can look for the same things early",
+            "Keep them for the final report, so they can be verified and tied to a proven cause",
+            "Leave them out of the reports, since others have little use for details from your network",
+            "Add them to the notification once the cause is proven, even if that runs past the deadline"
+          ],
+          "answer": "Put them in the incident notification, so others can look for the same things early",
+          "hint": "Who besides your own team could use these findings, and how soon?",
+          "why": "The incident notification, due within 72 hours, carries a first assessment of severity and impact and, if you have them, indicators of compromise, such as attacker addresses and file fingerprints. Others can check their own networks with them, so they do not wait for the cause. The final report adds cause and measures."
         },
         {
           "q": "Ransomware was found on Friday evening and the investigation is still running. When does the clock of the reporting obligation start?",
