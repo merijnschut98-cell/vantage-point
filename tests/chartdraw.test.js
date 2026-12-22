@@ -189,3 +189,13 @@ test('the styles: thin edges, a lighter look that is lighter, and system colours
   assert.match(forced, /\.ch-grid \{ stroke: CanvasText; stroke-opacity: 0\.35; \}/);
   assert.match(forced, /\.ch-band \{ fill: none; \}/);
 });
+
+test('on a cut axis below zero the ring of a short column stays inside the plot, clear of the title above it', () => {
+  const axis = { min: -80, max: -60, step: 10 };
+  const items = itemsOf(cols([-61, -79], { axis, cut: true, marks: [{ at: [1], label: L('m') }] }));
+  const top = Math.min(...items.filter((i) => has(i, 'ch-grid')).map((i) => i.attrs.y1));
+  const ring = items.find((i) => has(i, 'ch-ring')).attrs;
+  const number = items.find((i) => i.text === '−61').attrs;
+  assert.ok(ring.cy - 7.5 >= top, 'the ring is not above the plot');
+  assert.ok(ring.cy - 7.5 >= number.y, 'the ring stands under the number of the column');
+});

@@ -96,7 +96,7 @@ export function chartLayout(pic, lang) {
       const v = s.values[i]; if (v === null) return;
       const yy = Y(v), neg = v < 0, x = x0 + i * group + (group - k * bw - (k - 1) * 2) / 2 + j * (bw + 2) + bw / 2;
       if (show) text(num(p, v, sg), x, neg ? yy + 1 : yy - LH, 'ch-halo ch-bold', 'middle');
-      const c = Math.abs(yy - base) >= 24 ? base + (neg ? 11 : -11) : neg ? base - 11 : yy - (show ? LH : 0) - 10;
+      const c = Math.abs(yy - base) >= 24 ? base + (neg ? 11 : -11) : neg && p.axis.max > 0 ? base - 11 : neg ? yy + (show ? LH : 0) + 10 : yy - (show ? LH : 0) - 10;
       for (const m of atMarks(p)) if ((m.series || 1) - 1 === j && m.at.includes(i + 1)) casedRing(m.n, x, c);
     }));
     y = top + h + 4 + LH + (show ? below : 0) + 4;
