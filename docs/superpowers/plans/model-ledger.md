@@ -879,3 +879,8 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | review chart component tasks 1-3 | opus | 33 | 5 min | 241k | 9 important, 8 minor, exact diff |
 | 2026-12-22 | final review security branch | opus | 29 | 10 min | 226k | ship with conditions, 3 important |
 | 2026-12-22 | draft perf.rhythm daystart | sonnet | 31 | 11 min | 322k | in review |
+| 2026-12-22 | review draft daystart | sonnet | 22 | 3 min | 210k | 8 important |
+| 2026-12-22 | draft perf.behaviour target | sonnet | 43 | 14 min | 169k | in review |
+| 2026-12-22 | daystart fixes, 2 rounds | sonnet | 10 | 3 min | 348k | accepted |
+| 2026-12-22 | re-review daystart | sonnet | 8 | 1 min | 248k | 1 important, 3 minor |
+| 2026-12-22 | draft perf.conversation talk | sonnet | 37 | 12 min | 326k | in review |
