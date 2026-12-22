@@ -148,6 +148,8 @@
     "eng.mechanics.forces#r0": "250 kg to 2,452.5 N weight sum, now: why a kg figure on a hoist cannot be compared straight with a kN rating on a data sheet (a mass must be turned into a force first)",
     "eng.mechanics.stress#r0": "20 kN on 400 mm2 = 50 MPa sum, now: where a bar with a thick body and a thin neck carries the highest stress (at the neck, the same pull over the least material)",
     "eng.mechanics.strength#r0": "355 / 142 = 2.5 safety factor sum, now: which question comes first when a supplier calls a hoist frame safe on a factor of 2 (against what, yield or breaking, and on which load, static or dynamic)",
-    "eng.safety.risk#r3": "3 x 6 x 15 = 270 Fine and Kinney sum, now: which factor of the score a layout change lowers when people pass a conveyor once a shift instead of working beside it (the exposure, how often people are near the hazard)"
+    "eng.safety.risk#r3": "3 x 6 x 15 = 270 Fine and Kinney sum, now: which factor of the score a layout change lowers when people pass a conveyor once a shift instead of working beside it (the exposure, how often people are near the hazard)",
+    "eng.machining.processes#r0": "60 / 8 = 7.5 x D depth-to-diameter sum (calc rule), now: what to find out before calling a few-centimetre hole easy (the diameter, because depth is judged against it)",
+    "eng.machining.fixtures#r0": "3 + 2 + 1 = 6 degrees of freedom count, now: what locating on the edge opposite the datum does to hole sizes when the raw width varies (same locating idea: position on the datum faces)"
   }
 }

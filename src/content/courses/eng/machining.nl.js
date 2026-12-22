@@ -88,11 +88,16 @@ export default {
       said: 'Wat engineers zeggen: “We draaien hem, frezen de spiebaan, sturen hem weg om te harden, en dan slijpen we de lagerzittingen. Het slijpen is vier minuten, de harderij drie dagen.”',
       recall: [
         {
-          q: 'Een gat van Ø8 mm (8 mm diameter) moet 60 mm diep. Diepte gedeeld door diameter: hoeveel keer de diameter is dat?',
-          number: 7.5,
-          tolerance: 0.05,
-          unit: '× D',
-          why: '60 / 8 = 7,5: ruim voorbij de 5 × D waar boren traag en riskant wordt.',
+          q: 'Een collega kijkt naar een tekening en zegt: “Dat gat is maar een paar centimeter diep, dus dat boren we zo.” Wat wil je weten voor je het daarmee eens bent?',
+          options: [
+            'Het materiaal, want in een zacht metaal doet de diepte er amper toe',
+            'De diameter, want diepte moet je afzetten tegen de dikte van de boor',
+            'De machine, want een stijve spindel voorkomt dat de spanen vastlopen',
+            'De tolerantie, want door een krappe maat breken boren dieper in het gat',
+          ],
+          answer: 'De diameter, want diepte moet je afzetten tegen de dikte van de boor',
+          hint: 'Stel je voor hoe de spanen langs de boor naar buiten moeten. Wat bepaalt hoe lastig die weg is?',
+          why: 'Diepte tel je ten opzichte van de diameter: een paar centimeter is ondiep voor een dikke boor en diep voor een dunne. Voorbij ongeveer vijf keer de diameter lopen de spanen vast en breken boren.',
         },
         {
           q: 'Met welk proces maak je een spiebaan, de sleuf voor een spie, in een as?',
@@ -695,11 +700,16 @@ export default {
       said: 'Wat engineers zeggen: “Een scherpe binnenhoek gaat niet met een frees van tien. Vraag de klant of er een radius van vijf mag; anders wordt het een klein freesje en een veel langere cyclus.”',
       recall: [
         {
-          q: 'Een kamer wordt gefreesd met een vingerfrees van Ø10. Wat is de kleinste radius die de binnenhoeken kunnen krijgen, in mm?',
-          number: 5,
-          tolerance: 0.1,
-          unit: 'mm',
-          why: 'De hoek wordt zo rond als de straal van de frees: 10 / 2 = 5 mm.',
+          q: 'De buitenomtrek van een rechthoekige plaat wordt gefreesd met de zijkant van een vingerfrees. Een collega zegt: de frees is rond, dus de vier hoeken van de plaat worden ook rond. Wat antwoord je?',
+          options: [
+            'Ze worden rond, want een ronde frees laat zijn eigen straal achter in een hoek',
+            'Ze worden rond, want een dikke frees kan daar niet kort genoeg draaien',
+            'Ze kunnen scherp worden, want de frees gaat er aan de buitenkant omheen',
+            'Ze kunnen scherp worden, want de vlakke kop van de frees snijdt ze haaks af',
+          ],
+          answer: 'Ze kunnen scherp worden, want de frees gaat er aan de buitenkant omheen',
+          hint: 'Teken de plaat en een cirkel die langs de rand rolt. Wat raakt de cirkel bij de hoek?',
+          why: 'Een ronde frees past niet helemaal in een binnenhoek, maar bij een buitenomtrek gaat hij buitenom de hoek. Beide rechte kanten worden tot het einde doorgesneden en komen dus scherp samen.',
         },
         {
           q: 'Welk gereedschap gebruik je om de grote bovenkant van een blok in een paar banen vlak te maken?',
@@ -1432,11 +1442,16 @@ export default {
       said: 'Wat engineers zeggen: “Boor hem op negen-acht en ruim hem na, dan zit je midden in de H7. Rechtstreeks met een tienmillimeterboor zit je er zo een paar honderdsten boven.”',
       recall: [
         {
-          q: 'Welk kerngat boor je voor M10, met een spoed van 1,5 mm, in mm?',
-          number: 8.5,
-          tolerance: 0.05,
-          unit: 'mm',
-          why: '10 − 1,5 = 8,5 mm.',
+          q: 'Een nieuwe operator boort het gat voor schroefdraad duidelijk kleiner dan de kerngatmaat, in de hoop op een sterkere draad, en gaat dan tappen. Wat verwacht je?',
+          options: [
+            'De tap breekt sneller, want hij moet dan veel meer metaal wegsnijden',
+            'De tap breekt minder snel, want een krap gat houdt hem mooi recht',
+            'De tap snijdt een kleinere draad, want het gat bepaalt welke maat eruit komt',
+            'De tap breekt sneller, want een dunnere boor laat een ruwe wand achter',
+          ],
+          answer: 'De tap breekt sneller, want hij moet dan veel meer metaal wegsnijden',
+          hint: 'Denk aan wat er voor de tap nog te doen is als de boor eruit is.',
+          why: 'Een kleiner gat laat meer metaal over voor de tap. Dat vraagt meer kracht en geeft de spanen minder ruimte, dus de tap breekt eerder, en dat betekent vaak afkeur van een bijna klaar werkstuk.',
         },
         {
           q: 'Een gat Ø10 H7 meet 9,995 mm. Mag dat?',
@@ -3173,11 +3188,16 @@ export default {
       said: 'Wat engineers zeggen: “In de machine meet hij perfect en op de 3D-meetmachine is hij ovaal. Je spant hem te hard, hij veert terug.”',
       recall: [
         {
-          q: 'Hoeveel vrijheidsgraden (manieren waarop een los werkstuk kan bewegen) legt het 3-2-1-principe vast?',
-          number: 6,
-          tolerance: 0.5,
-          unit: '',
-          why: 'Drie verschuivingen en drie rotaties: 3 + 2 + 1 = 6 punten.',
+          q: 'Op de tekening zijn de gaten van een beugel gemaat vanaf de linkerkant, een referentievlak. De mal drukt de rechterkant tegen de aanslagen, en de ruwe beugels verschillen iets in breedte. Wat gebeurt er met de gaten?',
+          options: [
+            'Vanaf links kloppen ze nog, want de machine boort op dezelfde plek',
+            'Vanaf links kloppen ze nog, want de klemmen drukken de beugel stevig aan',
+            'Vanaf links verschillen ze, want een bredere beugel wordt losser geklemd',
+            'Vanaf links verschillen ze, want de breedteverschillen komen daar terecht',
+          ],
+          answer: 'Vanaf links verschillen ze, want de breedteverschillen komen daar terecht',
+          hint: 'Welk vlak ligt bij iedere beugel op dezelfde plek, en vanaf welk vlak zijn de gaten gemaat?',
+          why: 'De aanslagen bepalen waar de beugel ligt. Ligt de rechterkant ertegen, dan schuift de linkerkant mee met elk verschil in breedte, terwijl de gaten in de machine op hun plek blijven. Positioneer dus op het referentievlak van waaruit de tekening maat.',
         },
         {
           q: 'Waarom maakt een nulpuntpallet het omstellen veel korter?',
