@@ -9,7 +9,7 @@ export default {
       pre: [
         {
           q: 'Je geeft je team een korte update en wilt dat het blijft hangen. Wat denk je dat de luisteraar het meest helpt?',
-          options: ['Op het kernpunt even stil zijn', 'Sneller praten om het kort te houden', 'Het hele verhaal herhalen, in hetzelfde tempo', 'Zachter praten, zodat de luisteraar beter oplet'],
+          options: ['Het hele verhaal herhalen, in hetzelfde tempo', 'Sneller praten om het kort te houden', 'Op het kernpunt even stil zijn', 'Zachter praten, zodat de luisteraar beter oplet'],
           answer: 'Op het kernpunt even stil zijn',
           why: 'Een korte stilte geeft het kernpunt ruimte en de luisteraar tijd om het te verwerken. Sneller praten doet het omgekeerde.',
         },
@@ -94,10 +94,10 @@ export default {
         {
           q: 'Wat doen zenuwen meestal met je tempo, en merk je dat zelf?',
           options: [
-            'Je gaat sneller praten en merkt het vaak niet',
+            'Je praat gelijkmatiger dan anders',
             'Je gaat trager praten en merkt het meteen',
             'Je tempo blijft gelijk, je toon verandert',
-            'Je praat gelijkmatiger dan anders',
+            'Je gaat sneller praten en merkt het vaak niet',
           ],
           answer: 'Je gaat sneller praten en merkt het vaak niet',
           why: 'Spanning versnelt adem en spraak, en je eigen tempo hoor je slecht. Een opname maakt het zichtbaar.',
@@ -287,10 +287,10 @@ export default {
         {
           q: 'Wat is een goede vervanger voor “eh” op de plek waar je nadenkt?',
           options: [
-            'Mond dicht en rustig door je neus ademen',
+            'De vorige zin nog eens herhalen om tijd te winnen',
             'Een ander opvulwoord, zoals “dus” of “zeg maar”',
             'Sneller doorpraten tot je weet wat je wilt zeggen',
-            'De vorige zin nog eens herhalen om tijd te winnen',
+            'Mond dicht en rustig door je neus ademen',
           ],
           answer: 'Mond dicht en rustig door je neus ademen',
           why: 'Een stilte houdt je beurt vast zonder geluid. Een ander opvulwoord blijft een opvuller.',
@@ -347,7 +347,7 @@ export default {
       pre: [
         {
           q: 'In je update zit context, een besluit dat je nodig hebt en een vraag aan het team. Welk deel zeg je het langzaamst?',
-          options: ['Het besluit dat je nodig hebt', 'De context van wat er gebeurd is', 'De vraag die je aan het team stelt', 'Overal in hetzelfde rustige tempo'],
+          options: ['Overal in hetzelfde rustige tempo', 'De context van wat er gebeurd is', 'De vraag die je aan het team stelt', 'Het besluit dat je nodig hebt'],
           answer: 'Het besluit dat je nodig hebt',
           why: 'Het besluit is wat ze na afloop moeten weten. Wat telt, zeg je trager, de context mag vlotter.',
         },
@@ -430,8 +430,8 @@ export default {
         {
           q: 'Een collega vraagt in het overleg hoe lang de ombouw duurt. Wat doe je als eerste, nog voor je antwoordt?',
           options: [
-            'Twee tellen stil zijn en dan antwoorden',
             'Meteen in een hoog tempo beginnen, om zeker te klinken',
+            'Twee tellen stil zijn en dan antwoorden',
             'De vraag herhalen zonder iets toe te voegen',
             'Eerst zeggen dat het een goede vraag is',
           ],
@@ -676,7 +676,7 @@ export default {
       pre: [
         {
           q: 'Twee collega’s lezen dezelfde update voor. De een blijft op één toon, de ander beweegt op en neer. Bij wie blijft de update volgens jou het best hangen?',
-          options: ['Bij de collega met een stem die beweegt', 'Bij de collega die op één toon blijft, want dat klinkt rustig', 'Bij de collega met de hoogste stem', 'Bij de collega die het zachtst praat'],
+          options: ['Bij de collega die het zachtst praat', 'Bij de collega die op één toon blijft, want dat klinkt rustig', 'Bij de collega met de hoogste stem', 'Bij de collega met een stem die beweegt'],
           answer: 'Bij de collega met een stem die beweegt',
           why: 'Beweging in je stem laat horen wat belangrijk is. Een stem op één toon geeft de luisteraar niets om zich aan vast te houden.',
         },
@@ -765,8 +765,8 @@ export default {
         {
           q: 'Wat is je comfortabele toonhoogte?',
           options: [
-            'De toon waar je stem zonder moeite werkt',
             'De hoogste toon die je met je stem kunt halen',
+            'De toon waar je stem zonder moeite werkt',
             'De toon die past bij de mensen om je heen',
             'De laagste toon die je nog net kunt halen',
           ],
@@ -848,7 +848,7 @@ export default {
       pre: [
         {
           q: 'Je wilt dat je team onthoudt dat de levering vrijdag komt, niet donderdag. Welk woord geef je de meeste nadruk?',
-          options: ['Vrijdag', 'De', 'Levering', 'Komt'],
+          options: ['Levering', 'De', 'Vrijdag', 'Komt'],
           answer: 'Vrijdag',
           why: 'De nadruk hoort op wat nieuw is of wat ze moeten onthouden. Hier is dat de dag.',
         },
@@ -964,10 +964,10 @@ export default {
         {
           q: 'Waarom kies je per zin maar één of twee woorden voor klemtoon?',
           options: [
-            'Als alles klemtoon krijgt, valt niets meer op',
+            'Klemtoon hoort alleen aan het begin van een zin',
             'Meer woorden raken je stem sneller kwijt',
             'De luisteraar kan maar twee woorden onthouden',
-            'Klemtoon hoort alleen aan het begin van een zin',
+            'Als alles klemtoon krijgt, valt niets meer op',
           ],
           answer: 'Als alles klemtoon krijgt, valt niets meer op',
           why: 'Klemtoon is een contrast. Zonder rustige woorden eromheen is er niets om uit te springen.',
@@ -1101,10 +1101,10 @@ export default {
         {
           q: 'Je kondigt een besluit aan voor je team. Welk einde van je zin past daar het beste bij?',
           options: [
-            'Dalend: het laatste woord landt lager',
+            'Het maakt voor de luisteraar niets uit',
             'Stijgend: zo blijft het vriendelijk',
             'Vlak: dan klinkt het neutraal',
-            'Het maakt voor de luisteraar niets uit',
+            'Dalend: het laatste woord landt lager',
           ],
           answer: 'Dalend: het laatste woord landt lager',
           why: 'Een dalend einde klinkt af en zeker. Een stijging maakt van je besluit een vraag.',
@@ -1124,8 +1124,8 @@ export default {
         {
           q: 'Je zegt een besluit met een dalend einde. Welke toevoeging maakt er toch weer een vraag van?',
           options: [
-            'Een woordje als “denk ik” of “oké?” erachter',
             'Een korte stilte direct na de laatste woorden',
+            'Een woordje als “denk ik” of “oké?” erachter',
             'Een rustige landing van je stem op het laatste woord',
             'Een tel stilte vóór je het besluit uitspreekt',
           ],
@@ -1749,9 +1749,9 @@ export default {
           q: 'Vijf minuten voor een belangrijk overleg voel je je hart kloppen. Wat helpt je adem het meest?',
           options: [
             'Een paar keer heel diep en snel inademen',
-            'Rustig inademen en langer uitademen dan je inademt',
-            'Je adem even inhouden tot je kalm bent',
             'Gewoon doorgaan, want je adem past zich vanzelf aan',
+            'Je adem even inhouden tot je kalm bent',
+            'Rustig inademen en langer uitademen dan je inademt',
           ],
           answer: 'Rustig inademen en langer uitademen dan je inademt',
           why: 'Een lange, rustige uitademing past bij een rustig lichaam, en veel mensen voelen zich er kalmer door. Snel en diep ademen kan je juist onrustig of duizelig maken.',
@@ -1928,9 +1928,9 @@ export default {
           q: 'Je begeleidt drie dagen workshops. Wat is voor je stem het slimst?',
           options: [
             'De hele dag zo hard praten dat ook de achterste rij je goed kan horen',
-            'Rustmomenten en water inplannen en de groep zelf laten werken',
-            'Je keel schrapen als hij schor wordt',
             'Pas water drinken als je keel pijn doet',
+            'Je keel schrapen als hij schor wordt',
+            'Rustmomenten en water inplannen en de groep zelf laten werken',
           ],
           answer: 'Rustmomenten en water inplannen en de groep zelf laten werken',
           why: 'Net als andere spieren raken je stemspieren moe van langdurig gebruik. Rust en een gemakkelijke manier van spreken houden ze langer fit.',
@@ -2402,8 +2402,8 @@ export default {
           options: [
             'Omdat je kaak te los staat om het laatste woord nog scherp uit te spreken',
             'Omdat je te duidelijk praat voor de ruimte',
-            'Omdat je lucht afneemt en je aandacht al bij de volgende zin ligt',
             'Omdat je te hard begint en dan moe wordt',
+            'Omdat je lucht afneemt en je aandacht al bij de volgende zin ligt',
           ],
           answer: 'Omdat je lucht afneemt en je aandacht al bij de volgende zin ligt',
           why: 'Er is aan het eind van de zin minder lucht over, en je denkt al aan wat komt. Daardoor zakt het laatste woord weg.',

@@ -10,9 +10,9 @@ export default {
         {
           q: 'You give your team a short update and want it to stick. What do you think helps the listener most?',
           options: [
-            'Going quiet for a moment at the key point',
-            'Talking faster to keep it short',
             'Repeating the whole story at the same pace',
+            'Talking faster to keep it short',
+            'Going quiet for a moment at the key point',
             'Talking softer so they listen harder',
           ],
           answer: 'Going quiet for a moment at the key point',
@@ -90,10 +90,10 @@ export default {
         {
           q: 'What do nerves usually do to your pace, and do you notice it yourself?',
           options: [
-            'You talk faster and often do not notice',
+            'You talk more evenly than usual',
             'You talk slower and notice at once',
             'Your pace stays the same, your tone changes',
-            'You talk more evenly than usual',
+            'You talk faster and often do not notice',
           ],
           answer: 'You talk faster and often do not notice',
           why: 'Stress speeds up breath and speech, and you hear your own pace poorly. A recording makes it visible.',
@@ -280,10 +280,10 @@ export default {
         {
           q: 'What is a good replacement for “um” at the spot where you think?',
           options: [
-            'Mouth closed and breathing calmly through your nose',
+            'Repeating the previous sentence once more, to buy time',
             'Another filler word, such as “so” or “you know”',
             'Talking faster until you know what to say next',
-            'Repeating the previous sentence once more, to buy time',
+            'Mouth closed and breathing calmly through your nose',
           ],
           answer: 'Mouth closed and breathing calmly through your nose',
           why: 'A silence keeps your turn without a sound. Another filler word is still a filler.',
@@ -335,7 +335,7 @@ export default {
       pre: [
         {
           q: 'Your update has context, a decision you need and a question for the team. Which part do you say the slowest?',
-          options: ['The decision you need', 'The context of what happened', 'The question you put to the team', 'The same calm pace throughout'],
+          options: ['The same calm pace throughout', 'The context of what happened', 'The question you put to the team', 'The decision you need'],
           answer: 'The decision you need',
           why: 'The decision is what they must know afterwards. You say what counts slower, the context can go brisker.',
         },
@@ -418,8 +418,8 @@ export default {
         {
           q: 'A colleague asks in the meeting how long the changeover will take. What do you do first, before you answer?',
           options: [
-            'Stay quiet for a count of two and then answer',
             'Start straight away at a brisk pace, to sound sure',
+            'Stay quiet for a count of two and then answer',
             'Repeat the question without adding anything to it',
             'First say that it is a good question, to buy a moment',
           ],
@@ -664,7 +664,7 @@ export default {
       pre: [
         {
           q: 'Two colleagues read out the same update. One stays on one note, the other moves up and down. Whose update do you think sticks best?',
-          options: ['The colleague whose voice moves', 'The colleague who stays on one note, because that sounds calm', 'The colleague with the highest voice', 'The colleague who speaks the softest'],
+          options: ['The colleague who speaks the softest', 'The colleague who stays on one note, because that sounds calm', 'The colleague with the highest voice', 'The colleague whose voice moves'],
           answer: 'The colleague whose voice moves',
           why: 'Movement in your voice shows what matters. A voice on one note gives the listener nothing to hold on to.',
         },
@@ -753,8 +753,8 @@ export default {
         {
           q: 'What is your comfortable pitch?',
           options: [
-            'The note where your voice works easily',
             'The highest note you can reach with your voice',
+            'The note where your voice works easily',
             'The note that fits the people around you',
             'The lowest note you can still reach',
           ],
@@ -836,7 +836,7 @@ export default {
       pre: [
         {
           q: 'You want your team to remember that the delivery comes on Friday, not Thursday. Which word do you stress most?',
-          options: ['Friday', 'The', 'Delivery', 'Comes'],
+          options: ['Delivery', 'The', 'Friday', 'Comes'],
           answer: 'Friday',
           why: 'The stress belongs on what is new or what they must remember. Here that is the day.',
         },
@@ -952,10 +952,10 @@ export default {
         {
           q: 'Why do you choose only one or two words per sentence for stress?',
           options: [
-            'If everything gets stress, nothing stands out',
+            'Stress belongs at the very start of a sentence',
             'More words than that wear your voice out sooner',
             'The listener cannot remember more than two words',
-            'Stress belongs at the very start of a sentence',
+            'If everything gets stress, nothing stands out',
           ],
           answer: 'If everything gets stress, nothing stands out',
           why: 'Stress is a contrast. Without calm words around it there is nothing to stand out from.',
@@ -1089,10 +1089,10 @@ export default {
         {
           q: 'You announce a decision to your team. Which ending of your sentence fits that best?',
           options: [
-            'Falling: the last word lands lower',
+            'It makes no difference to the listener',
             'Rising: that keeps it friendly',
             'Level: that sounds neutral',
-            'It makes no difference to the listener',
+            'Falling: the last word lands lower',
           ],
           answer: 'Falling: the last word lands lower',
           why: 'A falling end sounds finished and sure. A rise turns your decision into a question.',
@@ -1112,8 +1112,8 @@ export default {
         {
           q: 'You state a decision with a falling end. Which addition turns it back into a question?',
           options: [
-            'A small word like “I think” or “okay?” tacked on',
             'A short silence directly after the sentence ends',
+            'A small word like “I think” or “okay?” tacked on',
             'A calm, low landing of your voice on the last word',
             'A count of silence before you even say the decision',
           ],
@@ -1737,9 +1737,9 @@ export default {
           q: 'Five minutes before an important meeting you feel your heart pounding. What helps your breathing most?',
           options: [
             'Breathing in very deeply and quickly a few times',
-            'Breathing in calmly and breathing out for longer than you breathe in',
-            'Holding your breath until you are calm',
             'Just carrying on, because your breathing will adjust by itself in time',
+            'Holding your breath until you are calm',
+            'Breathing in calmly and breathing out for longer than you breathe in',
           ],
           answer: 'Breathing in calmly and breathing out for longer than you breathe in',
           why: 'A long, calm exhale fits a calm body, and many people feel calmer for it. Breathing fast and deep can make you restless or dizzy instead.',
@@ -1912,9 +1912,9 @@ export default {
           q: 'You are running three days of workshops. What is smartest for your voice?',
           options: [
             'Speak loudly the whole day so that even the back row can hear you well',
-            'Plan rest and water and let the group do some of the work',
-            'Clear your throat when it goes hoarse',
             'Drink water once your throat hurts',
+            'Clear your throat when it goes hoarse',
+            'Plan rest and water and let the group do some of the work',
           ],
           answer: 'Plan rest and water and let the group do some of the work',
           why: 'Like other muscles, your voice muscles tire from prolonged use. Rest and an easy way of speaking keep them fit for longer.',
@@ -2390,8 +2390,8 @@ export default {
           options: [
             'Because your jaw is too loose to pronounce the last word of a sentence sharply',
             'Because you speak too clearly for the room',
-            'Because your air runs low and your attention is already on the next sentence',
             'Because you start too loudly and then tire',
+            'Because your air runs low and your attention is already on the next sentence',
           ],
           answer: 'Because your air runs low and your attention is already on the next sentence',
           why: 'There is less air left at the end of the sentence, and you are already thinking of what comes next. So the last word fades.',

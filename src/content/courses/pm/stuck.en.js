@@ -143,8 +143,8 @@ export default {
         {
           "q": "You ask the team to write the goal in one sentence and everyone writes the same. Then you ask for the next three steps and nobody can name them. What is your diagnosis?",
           "options": [
-            "Unclear way: the goal is clear, the route is not",
             "Unclear goal: no steps have been thought of",
+            "Unclear way: the goal is clear, the route is not",
             "People problem: someone holds the steps back",
             "Capacity problem: the team has no hours for steps"
           ],
@@ -356,9 +356,9 @@ export default {
         {
           "q": "The figures in the system look fine, but the crew at the line says nobody knows the new way of working. What is the wisest conclusion?",
           "options": [
-            "This is probably where the problem sits, so you dig",
-            "The system is right and the crew is exaggerating a bit",
             "The crew is right and the figures are worthless",
+            "The system is right and the crew is exaggerating a bit",
+            "This is probably where the problem sits, so you dig",
             "You wait until the figures show the problem as well"
           ],
           "answer": "This is probably where the problem sits, so you dig",
@@ -378,8 +378,8 @@ export default {
         {
           "q": "A team hits a PPC of 90% week after week, but the milestones keep slipping. What is a likely explanation?",
           "options": [
-            "The team mostly commits to easy things",
             "The sponsor set the milestones too ambitiously",
+            "The team mostly commits to easy things",
             "The PPC is being calculated wrongly",
             "The team is deliberately reporting too high"
           ],
@@ -495,9 +495,9 @@ export default {
           "q": "A planner keeps forgetting the material check. In Deming’s line of thinking, what is the best first question?",
           "options": [
             "“Who needs to be held to account for this?”",
-            "“What in the system makes this keep happening?”",
+            "“How often did it go wrong this month, and when?”",
             "“Does this planner need extra training?”",
-            "“How often did it go wrong this month, and when?”"
+            "“What in the system makes this keep happening?”"
           ],
           "answer": "“What in the system makes this keep happening?”",
           "why": "Deming estimated that most problems come from the system, not the person. Training or a talk can still come later."
@@ -598,8 +598,8 @@ export default {
         {
           "q": "The night shift keeps missing the weekly inspection. The sponsor wants the cause. Which sentence best describes the difference between symptom and cause?",
           "options": [
-            "The symptom is what you see happening; the cause is what lets it happen",
             "The symptom is the small problem; the cause is the big problem",
+            "The symptom is what you see happening; the cause is what lets it happen",
             "The symptom sits with the person; the cause sits with the material",
             "The symptom is what the client notices; the cause is what the manager notices"
           ],
@@ -734,9 +734,9 @@ export default {
           "q": "A sponsor asks you to review a colleague’s stuck project. What makes such a review most credible?",
           "options": [
             "That you have known the project manager well for years",
-            "That you are independent and use several sources",
+            "That the review is finished within one day",
             "That you limit yourself to reading the documents",
-            "That the review is finished within one day"
+            "That you are independent and use several sources"
           ],
           "answer": "That you are independent and use several sources",
           "why": "With no stake in the outcome and more than one source, your verdict is hard to dismiss."
@@ -847,8 +847,8 @@ export default {
         {
           "q": "In the review report you give a delivery confidence, not only a colour for the current status. Why?",
           "options": [
-            "It looks at the goal, not at today",
             "It is common practice in a review report",
+            "It looks at the goal, not at today",
             "The project manager accepts it more easily",
             "It makes recommendations less necessary"
           ],
@@ -969,8 +969,8 @@ export default {
         {
           "q": "A plant director asks you a question in a meeting that you can’t answer. Which response loses the most trust?",
           "options": [
-            "“I don’t know yet; I’ll come back to you on Thursday.”",
             "A confident guess that later turns out to be wrong",
+            "“I don’t know yet; I’ll come back to you on Thursday.”",
             "“Good question, let me check with the engineer.”",
             "“My first view is X, but I want to confirm it.”"
           ],
@@ -1116,9 +1116,9 @@ export default {
         {
           "q": "In a meeting a director pushes for a decision now, but you will only have the figures tomorrow. Which response fits best?",
           "options": [
-            "Promise a good answer and name when you will come back",
-            "Give your best guess, since that beats nothing",
             "Say that making decisions is not your job here",
+            "Give your best guess, since that beats nothing",
+            "Promise a good answer and name when you will come back",
             "Push the decision to a later meeting of the group"
           ],
           "answer": "Promise a good answer and name when you will come back",
@@ -1127,10 +1127,10 @@ export default {
         {
           "q": "In a meeting you state a figure you cannot back up, because you do not want to admit you don’t know. What is the most likely result?",
           "options": [
-            "Every later figure you give is doubted",
+            "It goes unnoticed, as the data is not at hand",
             "The client appreciates that you radiate certainty",
             "The figure is checked at the final report",
-            "It goes unnoticed, as the data is not at hand"
+            "Every later figure you give is doubted"
           ],
           "answer": "Every later figure you give is doubted",
           "why": "Controllers and engineers test figures. One made-up figure that is found out makes them check all your other figures."
@@ -1632,8 +1632,8 @@ export default {
         {
           "q": "A team wants to undo a small change after the trial, but finds it hard. Why is that often so?",
           "options": [
-            "People get used to it, and going back costs trust",
             "Small changes are more expensive than large ones",
+            "People get used to it, and going back costs trust",
             "The sponsor has to approve a change first",
             "An experiment cannot be stopped once it is running"
           ],
@@ -1727,8 +1727,8 @@ export default {
         {
           "q": "A team has spent two months analysing why job cancellations fluctuate, and keeps finding new causes that interact. What fits best?",
           "options": [
-            "Collect more data until the pattern becomes visible",
             "Run a few small, safe trials and see what works",
+            "Collect more data until the pattern becomes visible",
             "Have an outside expert determine the real cause",
             "Copy the best way of working from another region"
           ],
@@ -1864,9 +1864,9 @@ export default {
         {
           "q": "A project has a technical part with a clear answer and an adoption part where people react unpredictably. What do you do?",
           "options": [
-            "Cut it up: analyse the technology, try out the adoption",
-            "Treat the whole project as a complex problem",
             "First analyse the adoption until it is fully worked out",
+            "Treat the whole project as a complex problem",
+            "Cut it up: analyse the technology, try out the adoption",
             "Hand the whole project to the technical expert"
           ],
           "answer": "Cut it up: analyse the technology, try out the adoption",
@@ -2115,8 +2115,8 @@ export default {
         {
           "q": "The conversation gets you nowhere. What do you do before escalating to the sponsor?",
           "options": [
-            "Tell them yourself first",
             "Approach their people directly",
+            "Tell them yourself first",
             "Give it a few weeks to see if it improves",
             "Raise it in the team meeting"
           ],
@@ -2126,8 +2126,8 @@ export default {
         {
           "q": "A planner keeps saying “good idea, but not right now” and the new rule goes nowhere. What is this usually?",
           "options": [
-            "Blocking by delay and silence, not a hard no",
             "An open refusal that you have to fight head on",
+            "Blocking by delay and silence, not a hard no",
             "Proof that the idea itself was badly chosen",
             "A sign that the planner already knows the rule"
           ],
@@ -2368,9 +2368,9 @@ export default {
         {
           "q": "A client wants a full go-live on Monday. Which approach fits best?",
           "options": [
-            "Two or three options with the risk and your advice",
-            "Say a full yes and adjust later",
             "Say a full no, since the plan is fixed",
+            "Say a full yes and adjust later",
+            "Two or three options with the risk and your advice",
             "Present one option you are sure the client will accept"
           ],
           "answer": "Two or three options with the risk and your advice",
@@ -2609,9 +2609,9 @@ export default {
         {
           "q": "A colleague thinks political behaviour is dirty by definition. According to this lesson, where is the limit?",
           "options": [
-            "No rumours or coalitions behind someone’s back",
-            "No conversations in advance with members",
             "Bringing nothing back to the steering group",
+            "No conversations in advance with members",
+            "No rumours or coalitions behind someone’s back",
             "Putting agreements mainly on paper"
           ],
           "answer": "No rumours or coalitions behind someone’s back",
@@ -2620,8 +2620,8 @@ export default {
         {
           "q": "A manager nods in the steering group and then does nothing. What is the most useful first thought?",
           "options": [
-            "Perhaps the other person dares not say no in public",
             "This is ill will and must be tackled right away",
+            "Perhaps the other person dares not say no in public",
             "The decision apparently was not important enough",
             "This will sort itself out if you wait"
           ],
@@ -2867,8 +2867,8 @@ export default {
         {
           "q": "Two departments keep clashing over the same project. What is often the structural solution?",
           "options": [
-            "Changing a KPI or introducing a shared goal",
             "Having one of the two heads replaced by someone else",
+            "Changing a KPI or introducing a shared goal",
             "Making the project smaller and simpler",
             "An extra weekly meeting with both heads"
           ],
@@ -2984,8 +2984,8 @@ export default {
         {
           "q": "According to surveys by the consulting firm Prosci, which sponsor activity contributes most to a change succeeding?",
           "options": [
-            "Approving the budget on time",
             "Taking part actively and visibly",
+            "Approving the budget on time",
             "Choosing the right project manager",
             "Giving the final presentation in person"
           ],
@@ -3132,10 +3132,10 @@ export default {
         {
           "q": "Your project is stuck and the sponsor is busy. What do you do?",
           "options": [
-            "Ask early for a concrete decision, with name and date",
+            "Ask the team to go around the sponsor",
             "Wait until you are sure you cannot solve it yourself",
             "Mention it in the weekly report and wait",
-            "Ask the team to go around the sponsor"
+            "Ask early for a concrete decision, with name and date"
           ],
           "answer": "Ask early for a concrete decision, with name and date",
           "why": "A sponsor who gets a clear question early can free the project with a decision. Waiting lets the problem grow."
@@ -3143,10 +3143,10 @@ export default {
         {
           "q": "What is a typical mistake in dealing with your sponsor?",
           "options": [
-            "Informing the sponsor only when the project can no longer be saved",
+            "Recording what the sponsor commits to and coming back to it",
             "Sending a paragraph the day before with the decision you want to ask for",
             "Asking for a decision with a name and date attached",
-            "Recording what the sponsor commits to and coming back to it"
+            "Informing the sponsor only when the project can no longer be saved"
           ],
           "answer": "Informing the sponsor only when the project can no longer be saved",
           "why": "Whoever holds back bad news takes the sponsor out of the game at the moment a decision can still help."
@@ -3382,9 +3382,9 @@ export default {
         {
           "q": "A stuck team gets a new plan. Why does that alone usually not bring back the energy?",
           "options": [
-            "It shows no progress people can see yet",
-            "The plan is usually too detailed for the team",
             "People do not read a new plan through",
+            "The plan is usually too detailed for the team",
+            "It shows no progress people can see yet",
             "It costs the team extra work to learn it"
           ],
           "answer": "It shows no progress people can see yet",
@@ -3633,8 +3633,8 @@ export default {
         {
           "q": "Your project’s status report has been green for weeks, but the goal keeps slipping away. What is this?",
           "options": [
-            "A watermelon: green outside, red inside",
             "A sign that the project is on course",
+            "A watermelon: green outside, red inside",
             "A delay in the status reporting of the project",
             "A temporary dip that will recover by itself"
           ],
@@ -3644,9 +3644,9 @@ export default {
         {
           "q": "You hesitate over holding the reset conversation, because it feels shameful. What is the strongest argument to do it anyway?",
           "options": [
-            "Delay makes the talk costlier and the options fewer",
-            "The sponsor wants you to hold the talk as soon as possible",
             "The team expects a new project lead to be appointed",
+            "The sponsor wants you to hold the talk as soon as possible",
+            "Delay makes the talk costlier and the options fewer",
             "Your firm prescribes such a talk when a project is red"
           ],
           "answer": "Delay makes the talk costlier and the options fewer",
@@ -3867,10 +3867,10 @@ export default {
         {
           "q": "A sponsor marks every wish “must have”. What does that say about the plan, in MoSCoW terms?",
           "options": [
-            "That no choice has been made",
+            "That more budget is needed",
             "That the team is ambitious",
             "That the project is well prepared",
-            "That more budget is needed"
+            "That no choice has been made"
           ],
           "answer": "That no choice has been made",
           "why": "MoSCoW only works if a large part is not a must; that is the room for setbacks."
