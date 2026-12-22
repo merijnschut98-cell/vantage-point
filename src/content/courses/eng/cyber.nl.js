@@ -78,7 +78,7 @@ export default {
             "Door kans en schade te vermenigvuldigen wordt een vage zorg een bedrag per jaar, dat je naast de prijs van een maatregel kunt leggen. Mensen zitten bijna altijd in de route, omdat zij klikken, typen en instellen."
           ],
           "simpler": [
-            "Denk aan een hagelverzekering voor een boomgaard. De fruitteler vraagt zich af hoe waarschijnlijk een hagelbui is en wat de verwoeste oogst zou kosten. Een zeldzame bui die veel verwoest en een veelvoorkomende die weinig verwoest, kunnen op hetzelfde bedrag uitkomen. Een hagelnet loont als het minder kost dan het verwachte verlies."
+            "Denk aan een hagelverzekering voor een boomgaard. De fruitteler vraagt zich af hoe waarschijnlijk een hagelbui is en wat de verwoeste oogst zou kosten. Een zeldzame bui die veel verwoest en een veelvoorkomende die weinig verwoest, kunnen op hetzelfde bedrag uitkomen. Een hagelnet loont als het verlies dat het per jaar voorkomt groter is dan wat het kost."
           ],
           "ask": [
             "r1"
@@ -119,12 +119,16 @@ export default {
           "why": "Het systeem werkt niet als je het nodig hebt: dat is een beschikbaarheidsprobleem, het meest gevreesde gevolg in fabrieken."
         },
         {
-          "q": "De kans dat een ransomware-aanval de fabriek stillegt is 5% per jaar, en de schade zou €3 miljoen zijn. Wat is het verwachte verlies per jaar, in duizenden euro’s?",
-          "number": 150,
-          "tolerance": 1,
-          "unit": "duizend euro",
-          "hint": "Vermenigvuldig de kans met de schade.",
-          "why": "5% van €3 miljoen is €150.000 per jaar."
+          "q": "Een leverancier biedt een bewakingsdienst voor de fabriek aan, met een jaarprijs die ver onder de schade van één ransomwarestop ligt. Een collega zegt: “Dan verdient die zichzelf terug.” Wat is het juiste antwoord?",
+          "options": [
+            "Mee eens: één stop kost veel meer dan de dienst, dus die bespaart geld",
+            "Mee eens: de dienst haalt het verwachte jaarverlies weg, en dat is veel hoger dan de prijs",
+            "Nog niet: het loont als de daling van het verwachte jaarverlies groter is dan de prijs",
+            "Nog niet: het loont pas als de fabriek een stop heeft gehad die de dienst had voorkomen"
+          ],
+          "answer": "Nog niet: het loont als de daling van het verwachte jaarverlies groter is dan de prijs",
+          "hint": "Wat is er anders aan het risico van de fabriek als de dienst draait?",
+          "why": "Je zet de prijs tegenover wat de maatregel van het verwachte verlies (kans maal schade per jaar) afhaalt, niet tegenover de schade van één stop. Een dienst die kans of schade nauwelijks verandert, kan meer kosten dan die bespaart, hoe groot één stop ook is."
         },
         {
           "q": "Een server in de fabriek heeft een bekende fout die al twee jaar niet is bijgewerkt. Hoe noem je die fout?",
@@ -1456,12 +1460,16 @@ export default {
           "why": "Capaciteit is wat het product kan. Wat je zone haalt (SL-A) hangt ook af van instellingen en de rest van de zone."
         },
         {
-          "q": "Een zone heeft als doelniveau per fundamentele eis 2, 2, 2, 1, 3, 2, 2. Het bereikte niveau is 2, 1, 2, 1, 2, 1, 2. Bij hoeveel fundamentele eisen is er een gat?",
-          "number": 3,
-          "tolerance": 0.5,
-          "unit": "eisen",
-          "hint": "Vergelijk de twee rijen plek voor plek. Tel de plekken waar het bereikte cijfer lager is dan het doel.",
-          "why": "Eis 2 (1 tegen 2), eis 5 (2 tegen 3) en eis 6 (1 tegen 2) blijven achter: 3 gaten. De andere vier halen het doel."
+          "q": "Een OT-engineer rapporteert over een celzone: boven het doel bij systeemintegriteit en beschikbaarheid van middelen, onder het doel bij vertrouwelijkheid van data. Een manager zegt: “Per saldo halen we het doel.” Wat is het juiste antwoord?",
+          "options": [
+            "Mee eens: twee boven het doel maken één eronder goed, dus de zone is in orde",
+            "Mee eens: in een fabriek gaat beschikbaarheid voor, dus dit gat telt niet mee",
+            "Niet mee eens: een eis telt apart, dus bij vertrouwelijkheid blijft er een gat",
+            "Niet mee eens: een zone telt als haar zwakste punt, dus de andere twee zakken mee"
+          ],
+          "answer": "Niet mee eens: een eis telt apart, dus bij vertrouwelijkheid blijft er een gat",
+          "hint": "Wat doet sterkte op het ene punt voor het andere?",
+          "why": "Een security level is een rij van zeven, en elke fundamentele eis heeft een eigen doelniveau en bereikt niveau. Extra sterkte bij integriteit of beschikbaarheid houdt geen gegevens geheim, dus dat gat blijft en vraagt een eigen maatregel."
         },
         {
           "q": "Een inkoper vraagt tegen wat voor aanvaller een zone met securitylevel 2 is ingericht. Wat antwoord je?",
@@ -2358,12 +2366,16 @@ export default {
           "why": "Proportionaliteit staat in de wet: een middelgrote fabriek hoeft niet te doen wat een bank doet, maar moet zijn eigen risico’s wel beheersen."
         },
         {
-          "q": "Een belangrijke entiteit heeft een wereldwijde jaaromzet van €600 miljoen. Wat is het maximum van de boete voor overtreding van de zorgplicht, volgens NIS2 en de Cyberbeveiligingswet, in miljoenen euro’s?",
-          "number": 8.4,
-          "tolerance": 0.05,
-          "unit": "miljoen euro",
-          "hint": "Reken 1,4% van de omzet uit en vergelijk dat met €7 miljoen. Het hoogste van de twee is het maximum.",
-          "why": "1,4% van €600 miljoen = €8,4 miljoen. Dat is meer dan €7 miljoen, dus het maximum is €8,4 miljoen."
+          "q": "Een bestuurder van een middelgrote belangrijke entiteit zegt: “De boete voor het schenden van de zorgplicht is een percentage van de omzet, en onze omzet is bescheiden, dus ons maximum is laag.” Wat klopt?",
+          "options": [
+            "Klopt: het hoogste van de twee telt, en bij bescheiden omzet is dat toch het percentage",
+            "Klopt: het vaste bedrag is voor essentiële entiteiten, dus voor jullie geldt het percentage",
+            "Klopt niet: het hoogste van de twee telt, dus voor jullie is het vaste bedrag de bovengrens",
+            "Klopt niet: de twee worden opgeteld, dus jullie maximum is het vaste bedrag plus het percentage"
+          ],
+          "answer": "Klopt niet: het hoogste van de twee telt, dus voor jullie is het vaste bedrag de bovengrens",
+          "hint": "Bedenk waarom er een vast bedrag naast het percentage staat.",
+          "why": "Het maximum is het hoogste van het vaste bedrag (€7 miljoen voor een belangrijke entiteit) en 1,4% van de wereldwijde jaaromzet. Bij een bescheiden omzet is het vaste bedrag dus de bovengrens; het percentage verhoogt die bij grote bedrijven. Het is een maximum, niet de boete die je krijgt."
         },
         {
           "q": "Een bestuurder vraagt wat de wet van het bestuur zelf vraagt bij cyberbeveiliging, naast wat de IT-afdeling doet. Wat zeg je?",
@@ -2477,7 +2489,7 @@ export default {
     },
     {
       "id": "eng.cyber.reporting",
-      "gist": "Een significant incident meld je in drie stappen: vroegtijdige waarschuwing binnen 24 uur, incidentmelding binnen 72 uur, eindrapport binnen een maand na afhandeling.",
+      "gist": "Een significant incident meld je in drie stappen: vroegtijdige waarschuwing binnen 24 uur, incidentmelding binnen 72 uur, eindrapport binnen een maand na de incidentmelding.",
       "title": "Incidenten melden: 24 uur, 72 uur, een maand",
       "pre": [
         {
@@ -2595,12 +2607,16 @@ export default {
           "why": "De eerste melding is kort en snel. De inschatting volgt na 72 uur, de oorzaak in het eindrapport."
         },
         {
-          "q": "Een bedrijf werd zich donderdag om 15:00 bewust van een significant incident. Het is nu zaterdag 09:00. Hoeveel uur is er nog tot de deadline van de incidentmelding?",
-          "number": 30,
-          "tolerance": 0.5,
-          "unit": "uur",
-          "hint": "Bereken eerst hoeveel uur er sinds donderdag 15:00 verstreken is, en trek dat af van de termijn van de incidentmelding.",
-          "why": "Van donderdag 15:00 tot zaterdag 09:00 is 24 + 18 = 42 uur; 72 − 42 = 30 uur."
+          "q": "Ransomware bij een machinebouwer: de vroege waarschuwing is verstuurd, de incidentmelding nog niet. Het team heeft de adressen gevonden waarvandaan de aanvaller verbinding maakte, en vingerafdrukken van de malwarebestanden. De oorzaak is onbekend. De IT-chef wil deze vondsten bewaren voor het eindrapport. Wat raad je aan?",
+          "options": [
+            "Zet ze in de incidentmelding, zodat anderen al snel naar dezelfde dingen kunnen zoeken",
+            "Bewaar ze voor het eindrapport, zodat ze nagekeken zijn en aan een bewezen oorzaak hangen",
+            "Laat ze uit de meldingen, omdat anderen weinig hebben aan details uit jullie netwerk",
+            "Geef ze aan de politie, want de melding gaat over ernst en gevolgen, niet over techniek"
+          ],
+          "answer": "Zet ze in de incidentmelding, zodat anderen al snel naar dezelfde dingen kunnen zoeken",
+          "hint": "Waar is de tweede melding voor, vergeleken met de laatste?",
+          "why": "De incidentmelding, binnen 72 uur, bevat een eerste inschatting van ernst en gevolgen en, als je die hebt, indicators of compromise, zoals adressen van de aanvaller en vingerafdrukken van bestanden. Anderen kunnen daarmee hun eigen netwerk nakijken, dus je wacht niet op de oorzaak. Het eindrapport voegt oorzaak en maatregelen toe."
         },
         {
           "q": "Er is vrijdagavond ransomware gevonden. Het onderzoek loopt nog. Op welk moment begint de klok van de meldplicht te lopen?",
