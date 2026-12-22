@@ -3485,7 +3485,7 @@ export default {
             'Je rapport een keer op de nieuwe versie laten draaien en de cijfers vergelijken',
           ],
           answer: 'Je rapport een keer op de nieuwe versie laten draaien en de cijfers vergelijken',
-          why: 'Alleen een proefdraai van je eigen rapport toont het resultaat vóór de overstap. Een werkende koppeling laat niet zien dat je rapport nog de juiste cijfers geeft; alleen een proefdraai van je eigen rapport doet dat. Releasenotes en een eerdere overstap testen het ook niet.',
+          why: 'Een werkende koppeling laat niet zien dat je rapport nog de juiste cijfers geeft; alleen een proefdraai van je eigen rapport doet dat. Releasenotes en een eerdere overstap testen het ook niet.',
           hint: 'Bedenk wat de sponsor elke week te lezen krijgt.',
         },
         {

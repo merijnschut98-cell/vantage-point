@@ -3476,7 +3476,7 @@ export default {
             'Have your report run once on the new version and compare the figures',
           ],
           answer: 'Have your report run once on the new version and compare the figures',
-          why: 'Only a test run of your own report shows the result before the switch. A working link does not show that your report still gives the right figures; only a run of your own report does. Release notes and an earlier switch do not test it either.',
+          why: 'A working link does not show that your report still gives the right figures; only a run of your own report does. Release notes and an earlier switch do not test it either.',
           hint: 'Think about what the sponsor gets to read each week.',
         },
         {
