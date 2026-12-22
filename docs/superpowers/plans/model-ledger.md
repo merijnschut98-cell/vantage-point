@@ -798,3 +798,11 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | Review Security Task 11 | opus | — | — | — | approved |
 | 2026-12-22 | perf.goals G2 draft | sonnet | 27 | 5.7 min | 235k | 16 micro lessons, 10 bank, 13 [check] |
 | 2026-12-22 | Review perf.goals G2 | opus | — | — | — | changes needed (3 I) |
+| 2026-12-22 | perf.goals G3 OGSM draft | sonnet | 31 | 6.7 min | 238k | 18 micro lessons, 10 bank, 9 [check] |
+| 2026-12-22 | films 3D weldcell stills + style | opus | 81 | 23 min | 312k | 3 stills, 3 fixes, style kit; awaiting Merijn |
+| 2026-12-22 | eng.lines deck-ready + fix | sonnet | 30 | 21 min | 441k | approved after 1 round |
+| 2026-12-22 | perf.goals G3 OGSM review + re-review | opus | 40+ | 8 min | 215k | approved after 1 round |
+| 2026-12-22 | perf.goals G4 OKR draft + 2 fix rounds | sonnet | 48 | 10 min | 297k | approved after 2 rounds |
+| 2026-12-22 | eng.machining deck-ready + fix | sonnet | 31 | 21 min | 419k | approved after 1 round |
+| 2026-12-22 | films 3D weldcell round 2 + renderer | opus | 52 | 17 min | 179k | v2 stills, chunked renderer, poster |
+| 2026-12-22 | perf.goals G5 4DX draft + fix + reviews | sonnet/opus | 70 | 20 min | 580k | approved after 1 round |
