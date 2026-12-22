@@ -108,11 +108,15 @@ export default {
       said: 'What you hear on the floor: “IT is doing it agile, so in a year nothing will be finished, but it will keep changing.”',
       recall: [
         {
-          q: 'A project lasts 30 weeks and works in iterations (short rounds, each with a working piece) of 3 weeks. How many iterations is that?',
-          number: 10,
-          tolerance: 0.5,
-          unit: 'iterations',
-          why: '30 weeks / 3 weeks per iteration = 10 iterations, so 10 chances to adjust to user reactions.',
+          q: 'A project runs 33 weeks. The first 6 weeks go to setting up, with nothing for users to try. Then the team works in iterations of 3 weeks, each ending in a working piece. How many working pieces do users get to try?',
+          options: [
+            '27',
+            '8',
+            '9',
+            '11',
+          ],
+          answer: '9',
+          why: '33 − 6 = 27 weeks of iterations, and 27 / 3 = 9. Each of those 9, the first one included, is a chance to adjust to what users say.',
         },
         {
           q: 'Which value is in the Agile Manifesto?',
@@ -1011,11 +1015,16 @@ export default {
       said: 'What you hear in teams: “Who is actually the Product Owner here? The IT manager, the production manager or the supplier?”',
       recall: [
         {
-          q: 'By the Scrum Guide, how many people does a Scrum Team typically have at most?',
-          number: 10,
-          tolerance: 0.5,
-          unit: 'people',
-          why: 'The Guide says typically ten or fewer: small enough to stay nimble, large enough to finish real work.',
+          q: 'A Scrum Team of nine has three testers. One of them proposes a separate test group inside the team, with its own lead who hands out the test work. Does that fit Scrum?',
+          hint: 'How does the Guide describe the inside of a Scrum Team?',
+          options: [
+            'Yes: the team is small enough, so it may set up its own groups and ranks',
+            'No: the team is a single unit, so it has no smaller groups or ranks inside it',
+            'Yes: testers do not count as Developers, so their group may have its own lead',
+            'No: the Scrum Master leads the team, so it is for that person to hand out test work',
+          ],
+          answer: 'No: the team is a single unit, so it has no smaller groups or ranks inside it',
+          why: 'The Guide says a Scrum Team has no sub-teams and no hierarchy, however small it is. Testers are Developers too, and the Scrum Master is not a boss who hands out work.',
         },
         {
           q: 'Which three accountabilities does the 2020 Scrum Guide name?',
@@ -1250,11 +1259,15 @@ export default {
       said: 'What you hear in teams: “That stand-up always runs to forty-five minutes, because the manager wants an update from everyone.”',
       recall: [
         {
-          q: 'A three-week sprint has 15 working days, with a 15-minute Daily Scrum every working day. How many minutes of Daily Scrum is that per person per sprint?',
-          number: 225,
-          tolerance: 1,
-          unit: 'minutes',
-          why: '15 × 15 = 225 minutes, almost four hours per person per sprint for a quarter of an hour a day.',
+          q: 'Six Developers work a three-week sprint. One day is a public holiday, so it has 14 working days. Each Daily Scrum takes the full 15 minutes. How many hours do the six spend on it together this sprint?',
+          options: [
+            '3.5 hours',
+            '31.5 hours',
+            '21 hours',
+            '22.5 hours',
+          ],
+          answer: '21 hours',
+          why: '14 working days × 15 minutes = 210 minutes, or 3.5 hours per person. For six Developers that is 21 hours. The Daily Scrum is held on working days, so the holiday does not count.',
         },
         {
           q: 'What is the maximum length of Sprint Planning for a one-month sprint?',
@@ -1742,11 +1755,15 @@ export default {
           why: 'The phases are still in sequence; only the boxes are smaller. Work is not done at the end of the sprint.',
         },
         {
-          q: 'A Product Owner waits 3 working days on average for each decision; the sprint has 15 working days. What share of the sprint is that, in percent?',
-          number: 20,
-          tolerance: 1,
-          unit: '%',
-          why: '3 / 15 = 0.2 = 20%. A fifth of the sprint goes on waiting for decisions.',
+          q: 'A team took on 20 items for its sprint. At the end, 13 are built and tested, 4 are built but still untested and 3 have not been started. What share of the items is really done?',
+          options: [
+            '65%',
+            '85%',
+            '76%',
+            '35%',
+          ],
+          answer: '65%',
+          why: 'Only the 13 built and tested items are done: 13 / 20 = 65%. Untested work is not done yet, and the items never started stay in the total of 20.',
         },
         {
           kind: 'match',
@@ -2386,11 +2403,15 @@ export default {
       said: 'What you hear from managers: “Team B does 40 points a sprint and team A only 25. What is team A doing wrong?”',
       recall: [
         {
-          q: 'Velocity over 4 sprints: 12, 15, 9, 16 points. What is the average velocity, in points per sprint?',
-          number: 13,
-          tolerance: 0.1,
-          unit: 'points per sprint',
-          why: '12 + 15 + 9 + 16 = 52; 52 / 4 = 13 points per sprint.',
+          q: 'A team finishes 37, 41, 23 and 39 points in four sprints. In the third sprint it also started a story of 8 points that was not finished. What is its average velocity, in points per sprint?',
+          options: [
+            '37',
+            '35',
+            '39',
+            '32',
+          ],
+          answer: '35',
+          why: 'Only finished points count: 37 + 41 + 23 + 39 = 140, and 140 / 4 = 35. The unfinished 8 points are not added, and the slow sprint stays in the average.',
         },
         {
           q: 'Which number comes after 8 in the common modified Fibonacci sequence?',
@@ -2616,11 +2637,15 @@ export default {
       said: 'What you hear in steering committees: “I don’t want probabilities, I want a date.”',
       recall: [
         {
-          q: 'A team estimates 5 months at the initial idea. By the cone of uncertainty, what is the upper end of the range, in months?',
-          number: 20,
-          tolerance: 0.5,
-          unit: 'months',
-          why: '4 × 5 = 20 months. The lower end is 0.25 × 5 = 1.25 months: a factor of 16 between low and high.',
+          q: 'A team estimates 9 months for a project that is still just an initial idea. By the cone of uncertainty, what is the upper end of the range?',
+          options: [
+            '13 months',
+            '45 months',
+            '2.25 months',
+            '36 months',
+          ],
+          answer: '36 months',
+          why: 'At the initial idea the range runs from 0.25 to 4 times the estimate. The upper end is 4 × 9 = 36 months, the lower end 0.25 × 9 = 2.25 months.',
         },
         {
           q: 'A steering committee asks for a probabilistic forecast of the delivery date. Which answer is that?',
@@ -3092,11 +3117,15 @@ export default {
       said: 'What you hear in teams: “If I’m not allowed to start anything new, I’ll just be sitting around waiting, won’t I?”',
       recall: [
         {
-          q: 'A team of 6 people has 30 work items in progress. How many is that on average per person?',
-          number: 5,
-          tolerance: 0.05,
-          unit: 'items per person',
-          why: '30 / 6 = 5 items per person, so a lot of switching and a lot of work lying idle.',
+          q: 'An engineer works 30 hours a week on 4 projects. By Weinberg’s rule of thumb, about 60% of the time is then lost to switching. If the rest is split evenly, how many hours does each project get a week?',
+          options: [
+            '3 hours',
+            '7.5 hours',
+            '18 hours',
+            '12 hours',
+          ],
+          answer: '3 hours',
+          why: '60% of 30 hours is lost, so 40% is left: 0.4 × 30 = 12 hours. Split over 4 projects that is 3 hours each.',
         },
         {
           q: 'What is a WIP limit?',
@@ -3327,11 +3356,15 @@ export default {
       said: 'What you hear in teams: “Our average throughput time is fine, but that one customer has been waiting four months.”',
       recall: [
         {
-          q: 'A team has on average 30 items in progress and finishes on average 6 a week, in a stable system. What is the average cycle time, in weeks?',
-          number: 5,
-          tolerance: 0.05,
-          unit: 'weeks',
-          why: 'Little’s law: 30 / 6 = 5 weeks.',
+          q: 'A stable team has on average 36 items in progress and finishes on average 16 items every two weeks. What is the average cycle time, in weeks?',
+          options: [
+            '2.25 weeks',
+            '28 weeks',
+            '4.5 weeks',
+            '0.22 weeks',
+          ],
+          answer: '4.5 weeks',
+          why: '16 items every two weeks is 8 a week. Little’s law: 36 / 8 = 4.5 weeks.',
         },
         {
           q: 'A Kanban team reports its cycle time per item. What exactly is being measured?',
@@ -3566,12 +3599,16 @@ export default {
       said: 'What you hear from managers: “I don’t pay those programmers to sit around. I want them planned at 100%.”',
       recall: [
         {
-          q: 'In the simplest queueing model, waiting time grows with utilisation / (1 − utilisation). What is that factor at 75% utilisation?',
-          hint: 'Write utilisation as a decimal and divide it by (1 minus that decimal).',
-          number: 3,
-          tolerance: 0.05,
-          unit: '',
-          why: '0.75 / (1 − 0.75) = 0.75 / 0.25 = 3. At 50% it is 1.',
+          q: 'A programmer has 40 hours a week and is booked for 35 of them. In the simplest queueing model, waiting time grows with utilisation / (1 − utilisation). What is that factor here?',
+          hint: 'First work out which share of the week is booked, and which share is still free.',
+          options: [
+            '1.14',
+            '0.875',
+            '0.14',
+            '7',
+          ],
+          answer: '7',
+          why: 'Utilisation is 35 / 40 = 0.875. The factor is 0.875 / (1 − 0.875) = 0.875 / 0.125 = 7.',
         },
         {
           q: 'Your team draws up a service level expectation for the steering committee from its own data. Which description fits it?',
