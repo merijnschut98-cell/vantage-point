@@ -578,7 +578,7 @@ export default {
           id: 'bent',
           title: 'Als cijfers niet kloppen',
           teach: [
-            'Zie je gevaar, meld het dan direct bij de leidinggevende op de vloer en zeg dat je dat doet.\n\nKloppen cijfers niet, kijk dan eerst of het een vergissing is: een andere definitie, een verkeerde datum, een dubbele telling. Zie je tekenen van fraude, vertel dan je eigen projectleider wat je zag of hoorde. Hij volgt de regels van de klant. Zoek niets uit en spreek niemand erop aan.',
+            'Zie je gevaar, meld het dan direct bij de leidinggevende op de vloer en zeg dat je dat doet.\n\nKloppen cijfers niet, kijk dan eerst of het een vergissing is: een andere definitie, een verkeerde datum, een dubbele telling. Zie je tekenen van fraude, vertel dan alleen je eigen projectleider wat je zag of hoorde. Hij volgt de regels van de klant. Zoek niets uit en spreek niemand erop aan. Meer hierover staat in de les Wat doe je met wat je hoort?',
             'Zijn die tekenen er niet, vraag dan de persoon die het invulde wat er gebeurde. Zeg vooraf dat je het niet voor jezelf kunt houden. Ga daarna naar de eigenaar van het cijfer. Spreek dan af wat er aan het cijfer verandert. Deze volgorde is vakwijsheid, geen bewezen methode. Hoe je corrigeert, staat in de lessen over data.',
           ],
           why: [

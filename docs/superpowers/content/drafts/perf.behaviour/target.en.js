@@ -578,7 +578,7 @@ export default {
           id: 'bent',
           title: 'If figures do not add up',
           teach: [
-            'If you see danger, tell the supervisor on the floor at once and say that you are doing so.\n\nIf figures do not add up, first check whether it is a mistake: a different definition, a wrong date, a double count. If you see signs of fraud, tell your own project lead what you saw or heard. He follows the client’s rules. Do not dig and do not confront anyone.',
+            'If you see danger, tell the supervisor on the floor at once and say that you are doing so.\n\nIf figures do not add up, first check whether it is a mistake: a different definition, a wrong date, a double count. If you see signs of fraud, tell only your own project lead what you saw or heard. He follows the client’s rules. Do not dig and do not confront anyone. There is more on this in the lesson What do you do with what you hear?',
             'If those signs are not there, ask the person who recorded it what happened. Say beforehand that you cannot keep it to yourself. Then go to the owner of the number. Then agree what changes in the number. This order is craft, not a proven method. How you correct is covered in the data lessons.',
           ],
           why: [

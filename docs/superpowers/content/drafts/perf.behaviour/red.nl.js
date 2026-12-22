@@ -381,11 +381,11 @@ export default {
           title: 'Drie routes',
           teach: [
             'Drie soorten nieuws los je niet alleen op.\n\nGevaar: zeg het direct tegen de leidinggevende op de vloer. Bij een noodgeval waarschuw je de bhv, de hulpverleners van het bedrijf. Houd mensen op afstand; repareer of test niets zelf. Een naam alleen als dat nodig is. Licht daarna je projectleider in; gebeurt er niets, dan meteen.\n\nTekenen van fraude: vertel je eigen projectleider wat je zag of hoorde. De naam gaat alleen naar hem. Hij volgt de regels van de klant. Zoek niets uit en spreek niemand erop aan.',
-            'Ongewenst gedrag: luister en wijs op de vertrouwenspersoon van het bedrijf waar de ander werkt, of op HR als die er niet is. De persoon kiest de volgende stap, tenzij er direct gevaar is of een regel je verplicht te melden. Ga niet zelf naar de teamleider; die kan het zijn. Twijfel je, vraag de vertrouwenspersoon dan om raad, zonder naam.\n\nOverkomt het jou? Ga naar je eigen projectleider of de vertrouwenspersoon van je eigen bedrijf.\n\nDit is geen juridisch advies: de regels van de klant gelden.',
+            'Ongewenst gedrag: luister en wijs op de vertrouwenspersoon van het bedrijf waar de ander werkt, of op HR als die er niet is. De persoon kiest de volgende stap, tenzij er direct gevaar is of een regel je verplicht te melden. Ga niet zelf naar de teamleider; die kan het zijn. Haal bij direct gevaar meteen hulp bij iemand die er niet bij betrokken is.\n\nOverkomt het jou? Ga naar je projectleider of de vertrouwenspersoon van je eigen bedrijf.\n\nDit is geen juridisch advies: de regels van de klant gelden.',
           ],
           why: [
             'Bij gevaar is wachten het risico zelf. Zeg wel tegen wie het je vertelde dat je het meldt. Bij fraude kan eigen speurwerk bewijs bederven en mensen onterecht verdacht maken.',
-            'Wie ongewenst gedrag meemaakt, mag de regie houden. Pak je die af, dan komt er vaak niets meer.',
+            'Wie ongewenst gedrag meemaakt, mag de regie houden. Pak je die af, dan komt er vaak niets meer. Twijfel je zelf, vraag de vertrouwenspersoon dan om raad, zonder naam.',
           ],
           simpler: [
             'Denk aan rook, een lege kassa en een nare opmerking. Bij rook waarschuw je direct. De lege kassa laat je over aan wie erover gaat. Bij de opmerking vraag je wat de ander wil.',
@@ -413,7 +413,7 @@ export default {
             kind: 'faded',
             text: 'Dit voorbeeld is verzonnen. Op één dag hoor je dit: een monteur zegt dat een beschermkap van een machine is gehaald en dat de machine draait. Een operator vermoedt dat uren worden geschreven die niet zijn gewerkt. Een planner vertelt dat een collega opmerkingen maakt over haar lichaam. Een lasser vindt het nieuwe bord onhandig. Een teamleider zegt dat een order later wordt en dat hij de klant zelf vrijdag belt.',
             ask: 'Bepaal voor elk van de vijf wie het hoort, of de naam meegaat en wanneer je iets doet.',
-            reveal: 'De kap: meteen naar de leidinggevende op de vloer, zodat de machine stopt. Je zegt de monteur dat je dat doet en licht daarna je projectleider in. De uren: alleen je eigen projectleider, niet zelf uitzoeken. De opmerkingen: luisteren, de vertrouwenspersoon noemen, of HR als die er niet is; zij kiest de volgende stap. Het bord: als hij het goed vindt, neem je het onderwerp mee naar wie over het bord gaat, zonder naam. De order: de teamleider heeft het in handen; jij doet niets, behalve het onthouden.',
+            reveal: 'De kap: meteen naar de leidinggevende op de vloer, zodat de machine stopt. Je zegt de monteur dat je dat doet en licht daarna je projectleider in. De uren: alleen je eigen projectleider, niet zelf uitzoeken. De opmerkingen: luisteren, de vertrouwenspersoon noemen, of HR als die er niet is. De planner kiest zelf de volgende stap. Het bord: als hij het goed vindt, neem je het onderwerp mee naar wie over het bord gaat, zonder naam. De order: de teamleider heeft het in handen; jij doet niets, behalve het onthouden.',
           },
           ask: ['r4', 'c2', 'c3'],
         },

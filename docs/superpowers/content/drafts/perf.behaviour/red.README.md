@@ -23,7 +23,7 @@ Files: `red.en.js`, `red.nl.js`, `red.pictures.js` (a table for `confidence`, a 
 |---|---|---|
 | Milliken, Morrison and Hewlin 2003 | fear of being seen badly named most (40 employees) | abstract page (IDEAS); full text not opened. The other three reasons are presented as a handy way to sort practice, not as this study |
 | Minson and others 2018 | questions that assume a problem; rare behaviour and liking | abstract page (IDEAS); full text not opened |
-| Edmondson 1996 | better led units reported more medication errors, one explanation | summary on AHRQ PSNet; paper not opened |
+| Edmondson 1996 | better led units had more medication errors detected, one explanation | summary on AHRQ PSNet; paper not opened |
 
 Left out: Rosen and Tesser 1970 (only second-hand accounts found), Detert and Edmondson 2011 and Morrison and Milliken 2000 (not needed for any claim). No law or regulation is named; `confidence` says it is not legal advice.
 
@@ -33,5 +33,5 @@ Left out: Rosen and Tesser 1970 (only second-hand accounts found), Detert and Ed
 - **Before this ships:** someone checks the state of the Dutch bill on a mandatory confidential adviser (35.592, https://www.eerstekamer.nl/wetsvoorstel/35592_initiatiefvoorstel_patijn). At review time it was still before the Senate, seen in search results only. The lesson names no legal duty.
 - The wording on danger, fraud and harassment has to be checked again before shipping, as the proposal says, against the rules then in force.
 - The four reasons, the signs of a blame culture, "start with one team" and the go / smaller / not yet advice are craft.
-- `blame` links to "the lesson on the daily board" without its name; name it when wired. Lesson names `Psychologische veiligheid opbouwen` and `Eerlijke status` are used.
+- `blame` names the lesson on the daily board (`Een prestatiebord dat stuurt`). Lesson names `Psychologische veiligheid opbouwen` and `Eerlijke status` are used.
 - The scene in `confidence` is a technician with a complaint about planning, on purpose not about danger.

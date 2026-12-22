@@ -381,11 +381,11 @@ export default {
           title: 'Three routes',
           teach: [
             'Three kinds of news are not yours to solve alone.\n\nDanger: tell the supervisor on the floor at once. In an emergency, alert the company’s first-aiders. Keep people away; do not repair or test anything yourself. Give a name only if needed. Then tell your project lead, and do that at once if nothing happens.\n\nSigns of fraud: tell your own project lead what you saw or heard. The name goes only to him. He follows the client’s rules. Do not dig and do not confront anyone.',
-            'Harassment: listen, and point to the confidential adviser at the company the person works for, or to HR if there is none. The person chooses the next step, unless there is immediate danger or a rule obliges you to report. Do not go to the team leader yourself; it may be him. In doubt, ask the adviser for advice, without the name.\n\nDoes it happen to you? Go to your own project lead or your own firm’s confidential adviser.\n\nThis is not legal advice: the client’s rules apply.',
+            'Harassment: listen, and point to the confidential adviser at the company the person works for, or to HR if there is none. The person chooses the next step, unless there is immediate danger or a rule obliges you to report. Do not go to the team leader yourself; it may be him. In immediate danger, get help at once from someone who is not involved.\n\nDoes it happen to you? Go to your project lead or your own firm’s confidential adviser.\n\nThis is not legal advice: the client’s rules apply.',
           ],
           why: [
             'With danger, waiting is itself the risk. Do tell the person who told you that you are reporting it. With fraud, your own digging can spoil evidence and put people under suspicion wrongly.',
-            'Someone who is harassed may keep control. Take it away and often nothing more comes.',
+            'Someone who is harassed may keep control. Take it away and often nothing more comes. If you are in doubt yourself, ask the adviser for advice, without the name.',
           ],
           simpler: [
             'Think of smoke, an empty till and a nasty remark. With smoke you raise the alarm at once. The empty till you leave to whoever handles it. With the remark you ask what the other person wants.',
@@ -413,7 +413,7 @@ export default {
             kind: 'faded',
             text: 'This example is made up. In one day you hear this: a technician says a guard has been taken off a machine and the machine is running. An operator suspects that hours are being booked that were not worked. A planner says a colleague makes remarks about her body. A welder finds the new board awkward. A team leader says an order will be late and that he will phone the customer himself on Friday.',
             ask: 'For each of the five, decide who hears it, whether the name goes along and when you act.',
-            reveal: 'The guard: straight to the supervisor on the floor, so that the machine stops. You tell the technician you are doing so, and then tell your project lead. The hours: only your own project lead, no digging of your own. The remarks: listen, name the confidential adviser, or HR if there is none; she chooses the next step. The board: if he agrees, take the topic to whoever runs the board, without his name. The order: the team leader has it in hand; you do nothing but remember it.',
+            reveal: 'The guard: straight to the supervisor on the floor, so that the machine stops. You tell the technician you are doing so, and then tell your project lead. The hours: only your own project lead, no digging of your own. The remarks: listen, name the confidential adviser, or HR if there is none. The planner herself chooses the next step. The board: if he agrees, take the topic to whoever runs the board, without his name. The order: the team leader has it in hand; you do nothing but remember it.',
           },
           ask: ['r4', 'c2', 'c3'],
         },
