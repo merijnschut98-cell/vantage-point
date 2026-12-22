@@ -1722,7 +1722,7 @@ export default {
             'Keep a short writing slot, so people who come without notes can still join in',
             'Start placing notes at once, so those who did the task are not held up',
             'Let the prepared ones open the session, so the rest can copy their notes',
-            'Open with the notes on the wall and ask those without any to add theirs later',
+            'Treat the notes people brought along as the complete list, and start ordering',
           ],
           answer: 'Keep a short writing slot, so people who come without notes can still join in',
           why: 'Not everyone does pre-work, so the plan must not depend on it. A short writing moment gives those without notes an equal start and costs the prepared little.',

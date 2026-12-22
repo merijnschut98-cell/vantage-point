@@ -1722,7 +1722,7 @@ export default {
             'Houd een kort schrijfmoment, zodat wie zonder briefjes komt ook mee kan doen',
             'Begin direct met plakken, zodat wie de taak deed niet hoeft te wachten',
             'Laat de voorbereiders beginnen, zodat de rest bij hen kan afkijken',
-            'Begin met de briefjes op de muur en vraag wie niets heeft om later aan te vullen',
+            'Neem de meegebrachte briefjes als de volledige lijst en begin meteen met ordenen',
           ],
           answer: 'Houd een kort schrijfmoment, zodat wie zonder briefjes komt ook mee kan doen',
           why: 'Voorwerk wordt niet door iedereen gedaan, dus je plan mag er niet op leunen. Een kort schrijfmoment geeft wie niets bij zich heeft een gelijke start en kost de rest weinig.',
