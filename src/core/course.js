@@ -568,8 +568,7 @@ export function courseTodayPick(state, subject, lang, today, modules = MODULES, 
   const done = all.filter((x) => lessons[x.lessonId] && lessons[x.lessonId].passed);
   const sit = done.find((x) => !lessons[x.lessonId].situation);
   if (sit) return { reason: 'situation', ...sit };
-  // A Speaking lesson has "Say it" only with a drill part (the index lists them, meta.drills).
-  const say = done.find((x) => !lessons[x.lessonId].sayIt && (subject !== 'speak' || (modules.find((m) => m.id === x.moduleId).drills || []).includes(x.lessonId)));
+  const say = done.find((x) => !lessons[x.lessonId].sayIt);
   if (say) return { reason: 'sayIt', ...say };
   if (due) return { reason: 'due', count: due };
   const last = (((state.courses || {})[subject]) || {}).lastMaintenance || null;

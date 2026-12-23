@@ -68,6 +68,61 @@ async function playPart(page) {
   throw new Error('part did not finish');
 }
 
+// A lesson part that starts a drill, through the real app: every way out of the round leads back to the lesson, an
+// ordinary round still ends on home, a reload reopens the lesson, a finished round counts once. The drill sits in the
+// first part of speak.voice.pace here (served from memory), so the module loads after a reload too.
+const drillSection = async ({ browser, server }) => {
+  const errors = [];
+  const check = (ok, msg) => { if (!ok) errors.push(`drill: ${msg}`); };
+  for (const l of ['nl', 'en']) {
+    const file = `src/content/courses/speak/voice.${l}.js`;
+    const src = fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8').replace('export default', 'const M =');
+    server.fake(`/${file}`, `${src}\nconst P = M.lessons[0].parts[0]; delete P.voice; P.drill = { id: 'real', promptId: 'work:w01' };\nexport default M;`);
+  }
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 720 }, serviceWorkers: 'block' });
+  try {
+    await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'speak', drillVisit: { subject: 'speak', moduleId: 'speak.voice', lessonId: 'speak.voice.pace', partId: 'words', guesses: ['x'], done: false, pending: true, ts: Date.now() } }, settings: { lang: 'nl' } })); } catch {}`);
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errors.push(`drill: ${e.message}`));
+    const ready = () => page.waitForFunction(() => window.__app);
+    const screen = () => page.evaluate(() => document.getElementById('app').dataset.screen);
+    const rounds = () => page.evaluate(() => window.__app.state.history.length);
+    const start = page.locator('.drill-start');
+    const cross = page.locator('.round-top .icon-btn');
+    const open = async () => { await start.click(); await page.locator('.intro-card').waitFor(); };
+    const say = () => page.evaluate(async () => {
+      const { drillPrompt } = await import('/src/core/lessondrill.js');
+      window.__app.go('feedback', { prompt: drillPrompt({ id: 'real', promptId: 'work:w01' }, window.__app.content), transcript: 'een twee drie vier vijf zes zeven acht', durationS: 20, targetS: 60, mode: 'type', audio: null });
+    });
+    await page.goto(server.base);
+    await start.waitFor(); // a round left halfway: the start opens its lesson
+    await noOverflow(page, 'drill card', check);
+    await open(); await cross.click(); await start.waitFor();
+    await open(); await page.goBack(); await start.waitFor();
+    await open(); await page.reload(); await ready(); await start.waitFor();
+    check(await rounds() === 0, 'a round broken off is not saved');
+    await open(); await say(); await page.goBack(); await page.locator('.drill-done').waitFor();
+    check(await rounds() === 1, 'a finished round counts once');
+    await page.evaluate(() => window.__app.go('home'));
+    await page.evaluate(() => window.__app.startDrill('real'));
+    await cross.click();
+    check(await screen() === 'home', 'an ordinary round ends on home');
+    // left through a shared link, then home: the next start stays home
+    await page.evaluate(() => { const s = window.__app.state; window.__app.setState({ ...s, ui: { ...s.ui, drillVisit: { ...s.ui.drillVisit, pending: true, ts: Date.now() } } }); });
+    await page.goto(`${server.base}?c=real.work:w02.nl`); await ready(); await cross.click();
+    await page.reload(); await ready(); await page.waitForTimeout(300);
+    check(await screen() === 'home', 'after a link and home the next start is home');
+    // speak.voice without a drill keeps its own "Say it" text
+    await page.evaluate(() => window.__app.startSayIt('speak', 'speak.voice', 'speak.voice.pause'));
+    await page.locator('.intro-card').waitFor();
+    check(await screen() === 'round', 'speak.voice keeps "Explain it out loud"');
+  } catch (e) { check(false, e.message.split('\n')[0]); } finally {
+    await ctx.close();
+    for (const l of ['nl', 'en']) { const file = `src/content/courses/speak/voice.${l}.js`; server.fake(`/${file}`, fs.readFileSync(new URL(`../${file}`, import.meta.url))); }
+  }
+  return errors;
+};
+
 const widthSection = (width) => async ({ browser, server, out }) => {
   const errors = [];
   const check = (ok, msg) => { if (!ok) errors.push(msg); };
@@ -1127,6 +1182,7 @@ const endExtrasSection = (width) => async ({ browser, server, out }) => {
 };
 
 export const microSections = [
+  { name: 'a drill in a lesson: every way out of the round, a reload, a link', run: drillSection },
   ...[320, 360, 390].map((w) => ({ name: `micro lessons at ${w} px: split lesson, finish moment, reload resumes`, run: widthSection(w) })),
   ...[320, 390].map((w) => ({ name: `the last read screen of a split lesson at ${w} px: said line and figure after an example or a film`, run: endExtrasSection(w) })),
   { name: 'micro lessons: reduced motion shows the finish moment settled', run: reducedSection },

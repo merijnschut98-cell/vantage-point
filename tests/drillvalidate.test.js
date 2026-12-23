@@ -29,14 +29,13 @@ test('a part has a voice or a drill, not both, and a drill is not on a film part
   assert.match(errsOf(withPart({ film: true })).join(), /film part cannot start a drill/);
 });
 
-test('a drill cannot sit in a lesson shown as a reel', () => {
-  const errs = errsOf(drillLesson('nl'), 'nl', { ...META, id: 'eng.gridbasics' });
-  assert.match(errs.join(), /reel/);
+test('a drill may sit in a lesson shown as a reel', () => {
+  assert.deepEqual(errsOf(drillLesson('nl'), 'nl', { ...META, id: 'eng.gridbasics' }), []);
 });
 
 test('every Speaking lesson has a part done out loud, and en and nl agree which', () => {
   const file = (l) => ({ lessons: [l] });
-  assert.deepEqual(checkVoiceModule(file(drillLesson('en')), file(drillLesson('nl')), { ...META, drills: [LESSON_ID] }), []);
+  assert.deepEqual(checkVoiceModule(file(drillLesson('en')), file(drillLesson('nl')), META), []);
   const none = checkVoiceModule(file(sampleLesson('en')), file(sampleLesson('nl')), META);
   assert.equal(none.filter((e) => /done out loud/.test(e)).length, 2);
   assert.deepEqual(checkVoiceModule(file(sampleLesson('en')), file(sampleLesson('nl')), SAMPLE_META), [], 'other subjects need none');

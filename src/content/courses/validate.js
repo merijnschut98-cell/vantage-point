@@ -8,7 +8,6 @@ import { checkChart, chartWords, checkChartQuestion, hasChart } from '../../core
 import { flatLesson } from '../../core/micro.js';
 import { DRILLS } from '../../core/progress.js';
 import { drillPrompt } from '../../core/lessondrill.js';
-import { reelOn } from '../../core/reel.js';
 import promptsEn from '../prompts.en.js';
 import promptsNl from '../prompts.nl.js';
 import { BANKS } from './banklist.js';
@@ -292,20 +291,15 @@ export function checkVoiceModule(en, nl, meta) {
     const drills = (l) => JSON.stringify(l.parts.map((p) => (p.drill ? [p.drill.id, p.drill.promptId] : null)));
     if (drills(a) !== drills(b)) errs.push(`${id}: drill parts differ between en and nl (the part, the drill id and the promptId must match)`);
   }
-  // The course home offers "Say it" from the index alone, so it must list exactly the lessons with a drill.
-  const has = meta.lessons.filter((id) => [en, nl].some((file) => ((file && file.lessons) || []).some((l) => l && l.id === id && (l.parts || []).some((p) => p && p.drill))));
-  const listed = meta.drills || [];
-  if (listed.join() !== has.join()) errs.push(`${meta.id}: index drills [${listed.join(', ')}] differ from the lessons with a drill part [${has.join(', ')}] (meta.drills, in lesson order)`);
   return errs;
 }
 
 // A part that starts a drill (speak-words-contract): a known drill and a prompt the app can rebuild in both
-// languages; never with a voice, a film or in a module shown as a reel (the way back opens the step screens).
-export function checkDrill(p, moduleId, w, errs) {
+// languages; never with a voice or a film.
+export function checkDrill(p, w, errs) {
   const d = p.drill;
   if ('voice' in p) errs.push(`${w}: a part has a voice or a drill, not both`);
   if (p.film) errs.push(`${w}: a film part cannot start a drill`);
-  if (reelOn(moduleId)) errs.push(`${w}: a module shown as a reel cannot have a drill part`);
   if (!d || typeof d !== 'object' || Array.isArray(d)) { errs.push(`${w}: drill must be an object { id, promptId }`); return; }
   for (const k of Object.keys(d)) if (k !== 'id' && k !== 'promptId') errs.push(`${w}: unknown drill field ${k}`);
   if (!DRILLS.includes(d.id)) { errs.push(`${w}: drill id must be one of ${DRILLS.join(', ')}`); return; }
@@ -445,7 +439,7 @@ export function checkParts(l, meta, lang, errs, whyPending = undefined) {
     if ('voice' in p) checkVoice(p.voice, w, errs);
     checkWhy(p, w, errs, Array.isArray(whyPending) && !whyPending.includes(l.id));
     checkSimpler(p, w, errs);
-    if ('drill' in p) checkDrill(p, meta && meta.id, w, errs);
+    if ('drill' in p) checkDrill(p, w, errs);
     const ask = p.ask;
     if (!Array.isArray(ask) || ask.length < 1 || ask.length > 3) { errs.push(`${w}: ask needs 1 to 3 questions`); return; }
     let hasRecall = false;

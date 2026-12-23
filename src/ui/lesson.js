@@ -30,7 +30,7 @@ import { goalProgress } from '../core/flair.js';
 import { CARD_XP, pendingAgain } from '../core/micro.js';
 import { cheerOn, play as playCue } from '../core/sound.js';
 import { voicePart } from './voicepart.js';
-import { drillCard, startDrillPart, hasSayIt } from './drillround.js';
+import { drillCard, startDrillPart, sayItLabel } from './drillround.js';
 import { visitOf, setVisit, clearVisit, cleanVisit } from '../core/lessondrill.js';
 import { unclearKey, hasUnclear, markUnclear } from '../core/unclear.js';
 
@@ -254,6 +254,14 @@ export function renderLesson(app, params, root) {
     const visit = visitOf(app.state, lesson.id, Date.now());
     const drillDone = new Set(visit && visit.done ? [visit.partId] : []);
     const visitNow = (partId, extra) => ({ subject, moduleId, lessonId: lesson.id, partId, from: (params || {}).from, guesses, done: drillDone.has(partId), ...extra });
+    // The card of a drill part, for the step screen and the reel. redraw(): he said it out loud, the part is ready.
+    const drillReady = (part) => drillDone.has(part.id) || partDone(lessonsNow(), lesson.id, part.id);
+    const drillNode = (part, redraw) => drillCard(app, {
+      drill: part.drill, ready: drillReady(part),
+      onStart: () => startDrillPart(app, visitNow(part.id), part.drill),
+      onSaid: () => { drillDone.add(part.id); app.setState(setVisit(app.state, cleanVisit(visitNow(part.id, { pending: false, ts: Date.now() })))); redraw(); },
+    });
+    const forgetVisit = (partId) => { if (visitOf(app.state, lesson.id, Date.now())?.partId === partId) app.setState(clearVisit(app.state)); };
     let planDraft = '';
     let planTimer = null;
     // While he types the draft is kept on this device; leaving turns it into the plan.
@@ -496,15 +504,9 @@ export function renderLesson(app, params, root) {
       }
       if (it.kind === 'drill') {
         // Start the drill (the round comes back here) or say it aloud; the button is there once one of the two is done.
-        const ready = drillDone.has(part.id) || partDone(lessonsNow(), lesson.id, part.id);
-        const card = drillCard(app, {
-          drill: part.drill, ready,
-          onStart: () => startDrillPart(app, visitNow(part.id), part.drill),
-          onSaid: () => { drillDone.add(part.id); app.setState(setVisit(app.state, cleanVisit(visitNow(part.id, { pending: false, ts: Date.now() })))); draw(); },
-        });
         const extras = closes ? endExtras().filter(Boolean) : [];
-        show(card, extras.length ? h('section', { class: 'card' }, ...extras) : null,
-          h('button', { class: 'btn btn-primary btn-big', disabled: !ready, onclick: goOn }, t('quizNext')), back());
+        show(drillNode(part, draw), extras.length ? h('section', { class: 'card' }, ...extras) : null,
+          h('button', { class: 'btn btn-primary btn-big', disabled: !drillReady(part), onclick: goOn }, t('quizNext')), back());
         return;
       }
       if (it.kind === 'film') {
@@ -677,6 +679,7 @@ export function renderLesson(app, params, root) {
         const before = app.state;
         const res = applyPart(before, { subject, lessonId: lesson.id, partId: parts[pidx].id, partIds, firstTry, sure, lang: app.lang, cards: cardList }, app.today(), Date.now());
         saveResult(before, res.state);
+        forgetVisit(parts[pidx].id);
         lastRes = res;
         runXp += res.xp;
         unlock(i);
@@ -778,6 +781,13 @@ export function renderLesson(app, params, root) {
           el.classList.add('voice-card');
           voiceLive = voicePart(app, { lessonId: lesson.id, part, onChange: (ok) => setGate(i, ok) });
           body.push(voiceLive.el, ...(lastRead(i) && isLastPart(i) ? endExtras() : []));
+        } else if (c.kind === 'drill') {
+          el.classList.add('drill-pane');
+          if (drillReady(part)) unlock(i); // back from the round, or said before
+          const host = h('div', {});
+          const drawDrill = () => host.replaceChildren(drillNode(part, () => { unlock(i); drawDrill(); if (nextBtns[i]) nextBtns[i].focus({ preventScroll: true }); }));
+          drawDrill();
+          body.push(host, ...(lastRead(i) && isLastPart(i) ? endExtras() : []));
         } else if (c.kind === 'example') {
           el.classList.add('example-card');
           if (c.faded && lesson.example.kind === 'faded') {
@@ -918,7 +928,7 @@ export function renderLesson(app, params, root) {
       const prev = app.state;
       const res = applyPart(prev, { subject, lessonId: lesson.id, partId: parts[pi].id, partIds, firstTry, sure, lang: app.lang }, app.today(), Date.now());
       saveResult(prev, res.state);
-      if (visitOf(app.state, lesson.id, Date.now())?.partId === parts[pi].id) app.setState(clearVisit(app.state));
+      forgetVisit(parts[pi].id);
       const passed = !!(lessonsNow()[lesson.id] || {}).passed;
       const to = passed ? pi + 1 : nextPart(lessonsNow(), lesson.id, partIds);
       if (res.lessonDone || to >= parts.length || to === pi) { done(res); return; }
@@ -1073,7 +1083,7 @@ export function renderLesson(app, params, root) {
         onBack: through(exit),
         more: [
           h('button', { class: 'btn btn-ghost', onclick: () => app.go('situation', nextParams(params, { subject, moduleId, lessonId: lesson.id })) }, ico('drama'), ' ', t('openSituation')),
-          hasSayIt(subject, lesson, app.content) ? h('button', { class: 'btn btn-ghost', onclick: () => app.startSayIt(subject, moduleId, lesson.id) }, ico('mic'), ' ', t(subject === 'speak' ? 'drillSayIt' : 'openSayIt')) : null,
+          h('button', { class: 'btn btn-ghost', onclick: () => app.startSayIt(subject, moduleId, lesson.id) }, ico('mic'), ' ', t(sayItLabel(subject, lesson, app.content))),
           explainBack(),
           planCard(),
           minimal ? null : guessCard(),
@@ -1098,6 +1108,7 @@ export function renderLesson(app, params, root) {
       item = partItems(pi).findIndex((x) => x.kind === 'drill');
       visit.guesses.forEach((g, i) => { if (g != null) guesses[i] = g; });
       app.setState(setVisit(app.state, { ...visit, pending: false }));
+      if (reelMode) { openReel(reelCards(lesson, { filmMain: filmIsMain(lesson) }).findIndex((c) => c.kind === 'drill' && c.part === at)); return; }
       stepped = true;
       draw();
       return;
