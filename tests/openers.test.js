@@ -104,8 +104,8 @@ for (const subject of SUBJECTS) {
     }
   });
 
-  test(`${subject}: no numbers from the lessons, only names such as N-1, SF6, A3, 8D, 3D, 5 whys or ISA-95`, () => {
-    const names = /\b(?:N-1|SF6|A3|8D|3D|ISA-95)\b|5 whys/g;
+  test(`${subject}: no numbers from the lessons, only names such as N-1, SF6, A3, 8D, 3D, 4DX, 5 whys or ISA-95`, () => {
+    const names = /\b(?:N-1|SF6|A3|8D|3D|ISA-95|4DX)\b|5 whys/g;
     for (const [key, levels] of Object.entries(OPENERS[subject])) {
       for (const level of [2, 3, 4]) for (const lang of ['nl', 'en']) {
         assert.ok(!/\d/.test(levels[level][lang].replace(names, '')), `${key} ${level} ${lang}: has a number`);

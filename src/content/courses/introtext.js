@@ -290,4 +290,10 @@ export default {
     en: ['A board full of numbers does not yet tell a team what it needs to work on. In this module you learn to choose the few numbers that matter, derive them from a goal and record them so that everyone counts the same thing. After it you can discuss with a client what stays and what can go.',
       'You start with The few that matter, about which numbers belong on the board. Then comes Leading and lagging: what you see in time and what only afterwards. Next is From goal to indicators. The last topic is Defining an indicator.'],
   },
+  'perf.goals': {
+    nl: ['Vrijwel elk bedrijf stelt doelen, en veel teams weten niet goed wat zij eraan kunnen doen. Deze module gaat over doelen die mensen geloofwaardig vinden en over de weg van het doel van de fabriek naar het werk van een team. Ook leer je bekende methoden invullen en eerlijk zeggen wat erover bewezen is.',
+      'Je begint met Een doel dat mensen halen. Dan volgt Doelen door de organisatie, van fabriek tot team. Daarna komen OGSM: strategie op één pagina en OKR: objectives and key results. Het laatste onderwerp is 4DX: de vier disciplines.'],
+    en: ['Nearly every company sets goals, and many teams are not sure what they can do about them. This module is about goals people find believable and about the road from the goal of a plant to the work of a team. You also learn to fill in well-known methods and to say honestly what has been shown about them.',
+      'You start with A goal people reach. Then comes Cascading goals, from plant to team. After that you meet OGSM: strategy on one page and OKR: objectives and key results. The last topic is 4DX: the four disciplines.'],
+  },
 };
