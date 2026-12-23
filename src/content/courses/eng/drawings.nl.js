@@ -52,7 +52,7 @@ export default {
           id: 'scale',
           title: 'Schaal en maten',
           teach: [
-            'De schaal zegt hoe groot de tekening is vergeleken met het echte onderdeel: 1:2 betekent op halve grootte getekend, 2:1 op dubbele grootte.\n\nMeet nooit met een liniaal op een print: papier rekt en prints worden verkleind om op het papier te passen. Lees de maten, de getallen op de tekening. Op veel tekeningen staat het er gewoon op: “niet schalen”.',
+            'De schaal zegt hoe groot de tekening is vergeleken met het echte onderdeel: 1:2 betekent op halve grootte getekend, 2:1 op dubbele grootte.\n\nMeet nooit met een liniaal op een print: papier rekt en prints worden verkleind om op het papier te passen. Lees de maten, de getallen op de tekening. Op veel tekeningen staat het er gewoon op: “niet schalen”. Het papier zelf is wel precies bedacht: A0 is zo goed als 1 m², en elke volgende maat is de helft. Een A4 is dus een zestiende vierkante meter.',
           ],
           why: [
             'Een groot onderdeel past niet op ware grootte op een blad, dus de tekening wordt verkleind of vergroot. De schaal zegt hoeveel. Een print kan daarna zelf krimpen of rekken, dus alleen het getal op de tekening klopt.',
@@ -873,7 +873,7 @@ export default {
           ],
           answer: 'De tekenkamer vragen welke waarde klopt',
           close: 'De ruimste van de twee waarden aanhouden',
-          why: 'Een dubbele maat met twee waarden is een tekenfout. Alleen de tekenkamer weet welke maat functioneel is en welke waarde klopt; zelf kiezen is gokken, ook als je de ruimste neemt.',
+          why: 'Een dubbele maat met twee waarden is een tekenfout. Alleen de tekenkamer weet welke maat functioneel is en welke waarde klopt; zelf kiezen is gokken, ook als je de ruimste neemt. En kijk altijd even naar de eenheid: mm, tenzij de tekening iets anders zegt. In 1999 ging de Mars Climate Orbiter van NASA, een onbemande sonde, verloren doordat Engelse eenheden niet naar metrisch waren omgerekend.',
         },
       ],
       practice: [
