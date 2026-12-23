@@ -23,6 +23,8 @@ One primer per Gemini chat, then one short request per picture. The primer fixes
 | Scenes perf.variation (12) | prompts ready, not started |
 | Scenes eng.maintenance (16) | prompts ready, not started |
 | Scenes eng.safety (16) | prompts ready, not started |
+| World knowledge: round picture and header (`world-paintings.md`) | prompts ready, not started |
+| Scenes world.money (16) | prompts ready, not started |
 | Read-card pictures (4 one-offs, below) | prompts ready, not started |
 | Scenes for the other 35 modules (592 lessons) | prompts still to write |
 | Badges | later, with their own primer |
