@@ -3,8 +3,12 @@
 // localStorage state, and asserts: no horizontal scroll; .bubble and img.guide inside the viewport; at most one .bubble
 // visible per screen; the summit dot inside the hero on the lesson end; the guide images loaded. One screenshot per screen
 // in e2e/out-look/. Prints "ok ..." / "FAIL ..." per check; exits non-zero on any FAIL.
+// Then two checks in nl and en: the smallest text in a lesson picture at 320 px is at least 11 CSS px as shown (one lesson
+// of every kind of picture: the kit kinds, the chart and the figure page), and the end screen opens at the top.
 // Run: node e2e/look.mjs [outDir]
 import { startServer } from './serve.mjs';
+import { loadModule, metaOf, partsOf } from '../src/content/courses/index.js';
+import { KINDS } from '../src/ui/picture.js';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -96,9 +100,9 @@ const toChoice = async (page) => {
   throw new Error('no choice question found');
 };
 // One step: turn, answer right or go on, like playToEnd but a single move.
-const playOne = (page) => page.evaluate(async ([moduleId, lessonId]) => {
+const playOne = (page, lang = 'nl') => page.evaluate(async ([moduleId, lessonId, language]) => {
   const { loadModule } = await import('/src/content/courses/index.js');
-  const mod = await loadModule('eng', moduleId, 'nl');
+  const mod = await loadModule('eng', moduleId, language);
   const all = mod.lessons.flatMap((x) => [...(x.pre || []), ...(x.practice || []), ...(x.recall || [])]);
   const scope = document.querySelector('.reel-card:not([aria-hidden])');
   const next = () => [...scope.querySelectorAll('.reel-next')].find((b) => !b.hidden && !b.closest('[hidden]'));
@@ -127,7 +131,7 @@ const playOne = (page) => page.evaluate(async ([moduleId, lessonId]) => {
     return check();
   }
   return (opts.find((o) => o.textContent === String(q.answer)) || opts[0]).click();
-}, [MODULE, LESSON]);
+}, [MODULE, LESSON, lang]);
 // The right and a wrong option of the choice question on screen, as indexes.
 const choiceIdx = (page) => page.evaluate(async ([moduleId, lessonId]) => {
   const { loadModule } = await import('/src/content/courses/index.js');
@@ -331,6 +335,266 @@ async function run(browser, server, out, size, scheme, screen) {
   return { tag, errors };
 }
 
+// ---- Picture text and the end screen, in nl and en at 320 px ----
+
+// Opens a lesson with these parts done. A lesson of the reel starts on its trail, which is passed here.
+async function openLesson(page, { subject, moduleId, lessonId, lang, done, passed }) {
+  const parts = Object.fromEntries(done.map((p, i) => [p, { ts: 100 + i, ok: true }]));
+  const lesson = { opened: 1, parts, ...(passed ? { read: 100, passed: 100 } : {}) };
+  await seed(page, { onboarded: true, ui: { subject }, settings: { lang }, courses: { [subject]: { lessons: { [lessonId]: lesson } } } });
+  await page.evaluate((params) => window.__app.go('lesson', params), { subject, moduleId, lessonId });
+  await page.locator('.lesson .part-bar, .lesson .trail-go').first().waitFor();
+  if (await page.locator('.trail-go').count()) { await page.locator('.trail-go').click(); await page.locator('.reel').waitFor(); }
+}
+
+// One read screen (or read card) further; false at the questions, where reading ends.
+const readOn = (page) => page.evaluate(() => {
+  const main = document.querySelector('main.lesson');
+  if (main.querySelector('.reel')) {
+    const card = main.querySelector('.reel-card:not([aria-hidden])');
+    const next = card.querySelector('.reel-next');
+    if (card.classList.contains('quiz-pane') || !next || next.hidden) return false;
+    next.click();
+    return true;
+  }
+  if (main.querySelector('.quiz-card')) return false;
+  const reveal = main.querySelector('.reveal-btn');
+  if (reveal) { reveal.click(); return true; }
+  const on = [...main.querySelectorAll('.btn-primary')].find((b) => !b.disabled && !b.closest('.figure-wrap, .explain') && (b.classList.contains('btn-big') || b.closest('.example-card')));
+  if (!on) return false;
+  on.click();
+  return true;
+});
+
+// One lesson for every kind of picture. Measured over all lessons with a picture (Dec 2026), each kind draws its
+// smallest text at one size whatever the lesson: kit kinds 11.8 px, charts 12.3 px, figure pages 11.0 px.
+const PICTURE_LESSONS = [
+  { subject: 'pm', moduleId: 'pm.scaled', lessonId: 'pm.scaled.roles', kinds: ['table', 'cycle'] },
+  { subject: 'pm', moduleId: 'pm.scaled', lessonId: 'pm.scaled.backlog', kinds: ['tree', 'timeline'] },
+  { subject: 'eng', moduleId: 'eng.moulding', lessonId: 'eng.moulding.defectdata', kinds: ['flow', 'grid'] },
+  { subject: 'perf', moduleId: 'perf.data', lessonId: 'perf.data.mix', kinds: ['chart', 'table'] },
+  { subject: 'eng', moduleId: 'eng.gridops', lessonId: 'eng.gridops.outage', kinds: ['figure'] },
+];
+const MIN_PX = 10.95; // 11 CSS px, with room for rounding (as in smoke.mjs)
+
+// The smallest text of each lesson picture on screen, at its shown size: font size times the drawing's scale.
+const pictureTexts = (page) => page.evaluate(() => [...document.querySelectorAll('.lesson .picture > svg')]
+  .filter((svg) => !svg.closest('.reel-card[aria-hidden]') && svg.getBoundingClientRect().width)
+  .map((svg) => {
+    const texts = [...svg.querySelectorAll('text')].map((t) => { const m = t.getScreenCTM(); return { px: parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b), text: t.textContent }; });
+    return { kind: svg.classList.contains('chart-svg') ? 'chart' : [...svg.classList].find((c) => c !== 'pic-svg').replace('pic-', ''), label: svg.getAttribute('aria-label'), min: texts.sort((a, b) => a.px - b.px)[0] };
+  }));
+
+// The smallest text a figure page shows, drawing and readout alike.
+const figureText = () => {
+  let min = null;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const el = n.parentElement;
+    if (!n.nodeValue.trim() || !el || /^(script|style|title|desc)$/i.test(el.tagName) || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    const r = range.getBoundingClientRect();
+    if (!(r.width > 1 && r.height > 1 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth)) continue;
+    let px = parseFloat(getComputedStyle(el).fontSize);
+    if (el instanceof SVGElement) { const m = el.getScreenCTM(); if (m) px *= Math.hypot(m.a, m.b); }
+    if (!min || px < min.px) min = { px, text: n.nodeValue.trim().slice(0, 30) };
+  }
+  return min;
+};
+
+async function pictureCheck(page, { subject, moduleId, lessonId, kinds }, lang, check) {
+  const lesson = (await loadModule(subject, moduleId, lang)).lessons.find((l) => l.id === lessonId);
+  const ids = partsOf(metaOf(moduleId), lessonId);
+  await openLesson(page, { subject, moduleId, lessonId, lang, done: ids, passed: true });
+  const seen = new Map();
+  let figure = null;
+  // The last part first is not possible (the part he is in has no button), so 2, 3, ... and then the first.
+  for (const i of [...ids.keys()].slice(1).concat(0)) {
+    await page.locator('.part-bar li').nth(i).locator('button').click();
+    for (let step = 0; step < 30; step++) {
+      for (const p of await pictureTexts(page)) seen.set(p.label, p);
+      if (kinds.includes('figure') && !figure) {
+        const wrap = page.locator('.lesson .figure-wrap:not(.film-box)');
+        if (await wrap.count()) {
+          const frame = wrap.locator('.figure-frame');
+          await frame.waitFor(); // the page is fetched first
+          const inner = await (await frame.elementHandle()).contentFrame();
+          await inner.waitForSelector('html[data-vp-ready]', { state: 'attached' });
+          await frame.scrollIntoViewIfNeeded();
+          await page.waitForTimeout(1300);
+          figure = await inner.evaluate(figureText);
+          // a label that has just appeared is enlarged at the figure's next check
+          if (figure && figure.px < MIN_PX) { await page.waitForTimeout(700); figure = await inner.evaluate(figureText); }
+          check(figure && figure.px >= MIN_PX, `figure ${lesson.figure}: smallest text ${figure && figure.px.toFixed(1)} px "${figure && figure.text}"`);
+        }
+      }
+      if (!(await readOn(page))) break;
+    }
+  }
+  const want = (lesson.pictures || []).length;
+  check(seen.size === want, `${seen.size} of ${want} pictures were on screen`);
+  for (const p of seen.values()) check(p.min && p.min.px >= MIN_PX, `${p.kind}: smallest text ${p.min && p.min.px.toFixed(1)} px "${p.min && p.min.text}"`);
+  for (const kind of kinds) check(kind === 'figure' ? !!figure : [...seen.values()].some((p) => p.kind === kind), `no ${kind} was measured`);
+}
+
+// The end of a lesson outside the reel: the last part ends on a long review, so its button is pressed scrolled down.
+async function endCheck(page, lang, check) {
+  const where = { subject: 'pm', moduleId: 'pm.land', lessonId: 'pm.land.savings' };
+  const mod = await loadModule(where.subject, where.moduleId, lang);
+  const lesson = mod.lessons.find((l) => l.id === where.lessonId);
+  const questions = mod.lessons.flatMap((l) => [...(l.pre || []), ...(l.practice || []), ...(l.recall || []), ...(l.parts || []).flatMap((p) => p.practice || [])]);
+  await openLesson(page, { ...where, lang, done: partsOf(metaOf(where.moduleId), lesson.id).slice(0, -1) });
+  for (let i = 0; i < 30 && await readOn(page); i++);
+  for (let i = 0; i < 30; i++) {
+    const review = page.locator('.lesson .quiz-review');
+    if (await review.count()) break;
+    await page.evaluate((all) => {
+      const card = document.querySelector('.lesson .quiz-card');
+      const text = card.querySelector('.quiz-q').textContent;
+      const q = all.find((x) => x.q === text) || {};
+      const item = (root, sel, t) => [...root.querySelectorAll(sel)].find((e) => (e.querySelector('.opt-text, .item') || e).textContent === t);
+      const set = (input, v) => { input.value = String(v); input.dispatchEvent(new Event('input', { bubbles: true })); };
+      const go = () => card.querySelector('.quiz-check, .quiz-actions > .btn-primary').click();
+      if (card.querySelector('.quiz-num')) { set(card.querySelector('.quiz-num'), q.number); go(); }
+      else if (card.querySelector('.kind-order')) { for (const it of q.items) item(card, '.order-pool .order-item', it).click(); go(); }
+      else if (card.querySelector('.kind-match')) { for (const [a, b] of q.pairs) { item(card.querySelector('.match-col:nth-child(1)'), '.match-item:not(.paired)', a).click(); item(card.querySelector('.match-col:nth-child(2)'), '.match-item:not(.paired)', b).click(); } go(); }
+      else if (card.querySelector('.kind-all')) { for (const o of q.answers) item(card, '.opt-tick', o).click(); go(); }
+      else if (card.querySelector('.kind-gap')) { const input = card.querySelector('.gap-input'); const a = String((q.accept && q.accept[0]) ?? [q.answer].flat()[0]); if (input) set(input, a); else item(card, '.gap-chip', a).click(); go(); }
+      else ([...card.querySelectorAll('.opt')].find((o) => o.textContent === String(q.answer)) || card.querySelector('.opt')).click();
+    }, questions);
+  }
+  // Right or wrong, the review's button leads on; after a miss the misses come again first.
+  const button = page.locator('.lesson .quiz-review > .btn-primary');
+  await button.waitFor();
+  const before = await page.evaluate(() => { window.scrollTo(0, document.body.scrollHeight); return window.scrollY; });
+  check(before > 100, `the last review is not long enough to scroll (${before})`);
+  await button.evaluate((b) => b.click()); // a Playwright click would scroll by itself
+  await page.locator('.lesson-done').waitFor();
+  await page.waitForTimeout(400);
+  const y = await page.evaluate(() => window.scrollY);
+  check(y === 0, `the end screen opens at scroll position ${y}, not 0`);
+}
+
+// The same on the reel, where the end screen is a card of its own: the cards before it are left scrolled down.
+async function reelEndCheck(page, lang, check) {
+  await openLesson(page, { subject: 'eng', moduleId: MODULE, lessonId: LESSON, lang, done: partsOf(metaOf(MODULE), LESSON).slice(0, -1) });
+  let scrolled = 0;
+  for (let i = 0; i < 80 && !await page.locator('.reel-card.reel-done:not([aria-hidden])').count(); i++) {
+    scrolled = Math.max(scrolled, await page.evaluate(() => { const c = document.querySelector('.reel-card:not([aria-hidden])'); c.scrollTop = c.scrollHeight; return c.scrollTop; }));
+    await playOne(page, lang);
+    await page.waitForTimeout(80);
+  }
+  await page.waitForTimeout(600);
+  check(scrolled > 0, 'no card of the last part was long enough to scroll');
+  const at = await page.evaluate(() => {
+    const c = document.querySelector('.reel-card.reel-done:not([aria-hidden])');
+    return c && { card: c.scrollTop, page: window.scrollY, reel: document.querySelector('.reel').scrollTop, top: Math.round(c.getBoundingClientRect().top) };
+  });
+  check(at && at.card === 0 && at.page === 0 && at.reel === 0 && at.top >= 0, `the end screen does not open at the top ${JSON.stringify(at)}`);
+}
+
+// Settings with all text at 150%: every element's own size is scaled, so pixel, rem and token sizes grow alike.
+async function settingsCheck(page, lang, check) {
+  await seed(page, { ...stateOf({ subject: 'eng' }), settings: { lang } });
+  await page.evaluate(() => window.__app.go('settings'));
+  await page.locator('.version-now', { hasText: /\w/ }).waitFor();
+  await page.waitForTimeout(700); // the screen fades in; a faded element counts as hidden
+  const bad = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const all = [...document.querySelectorAll('body, body *')];
+    const sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize));
+    all.forEach((e, i) => e.style.setProperty('font-size', `${sizes[i] * 1.5}px`, 'important'));
+    const out = [];
+    const W = document.documentElement.clientWidth;
+    if (document.documentElement.scrollWidth > W) out.push(`sideways scroll ${document.documentElement.scrollWidth} > ${W}`);
+    const vis = (e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !e.closest('.sr');
+    const name = (e) => `${e.tagName.toLowerCase()}.${String(e.className).split(' ')[0]} "${(e.textContent || '').trim().slice(0, 30)}"`;
+    const lines = [];
+    const walker = document.createTreeWalker(document.getElementById('app'), NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement;
+      if (!n.nodeValue.trim() || !vis(el) || el.closest('select')) continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      let layer = null; // the fixed nav bar lies over the page by design
+      for (let a = el; a && !layer; a = a.parentElement) if (/fixed|sticky/.test(getComputedStyle(a).position)) layer = a;
+      for (const r of range.getClientRects()) {
+        if (r.width < 1) continue;
+        lines.push({ n, el, r, layer });
+        if (r.left < -0.5 || r.right > W + 0.5) out.push(`text off the screen: ${name(el)}`);
+        for (let a = el; a && a !== document.body; a = a.parentElement) {
+          const s = getComputedStyle(a);
+          const b = a.getBoundingClientRect();
+          const clips = s.overflowX !== 'visible' || s.overflowY !== 'visible';
+          if ((clips || a.matches('button, .card, .segmented, label.file-btn')) && (r.left < b.left - 1 || r.right > b.right + 1 || (clips && (r.top < b.top - 2 || r.bottom > b.bottom + 2)))) { out.push(`cut text: ${name(el)} in ${name(a).split(' ')[0]}`); break; }
+        }
+      }
+    }
+    for (let i = 0; i < lines.length; i++) {
+      for (let j = i + 1; j < lines.length; j++) {
+        const a = lines[i];
+        const b = lines[j];
+        if (a.n === b.n || a.layer !== b.layer) continue;
+        const x = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+        const y = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+        if (x > 1.5 && y > 0.3 * Math.min(a.r.height, b.r.height)) out.push(`overlapping text: ${name(a.el)} and ${name(b.el)}`);
+      }
+    }
+    // What a field shows: the chosen option, the typed value or the placeholder.
+    const ctx = document.createElement('canvas').getContext('2d');
+    for (const e of document.querySelectorAll('#app select, #app input:not([type=checkbox]):not([type=file])')) {
+      if (!vis(e)) continue;
+      const s = getComputedStyle(e);
+      ctx.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+      const select = e.tagName === 'SELECT';
+      const text = select ? e.selectedOptions[0].textContent : e.value || e.placeholder;
+      // a select keeps its arrow's room (about 20 px); an input's text may run into its right padding
+      const room = e.clientWidth - parseFloat(s.paddingLeft) - (select ? parseFloat(s.paddingRight) + 20 : 0);
+      if (ctx.measureText(text).width > room + 1) out.push(`cut in a field: "${text}" needs ${Math.round(ctx.measureText(text).width)} px of ${Math.round(room)}`);
+    }
+    const controls = [...document.querySelectorAll('#app button, #app a[href], #app input:not(.file-input), #app select, #app textarea, #app summary, #app label.file-btn')].filter(vis);
+    for (const e of controls) {
+      e.scrollIntoView({ block: 'center' });
+      const r = e.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      const own = hit && (e.contains(hit) || (e.closest('label') && e.closest('label').contains(hit)));
+      if (!r.width || r.left < -0.5 || r.right > W + 0.5 || !own) out.push(`not reachable: ${name(e)}`);
+    }
+    if (controls.length < 30) out.push(`only ${controls.length} controls found`);
+    return [...new Set(out)];
+  });
+  check(!bad.length, bad.join('; '));
+}
+
+const PHONE_CHECKS = [
+  { name: 'settings text 150%', run: settingsCheck },
+  ...PICTURE_LESSONS.map((l) => ({ name: `picture-text ${l.lessonId} (${l.kinds.join(', ')})`, run: (page, lang, check) => pictureCheck(page, l, lang, check) })),
+  { name: 'end-at-top pm.land.savings', run: endCheck },
+  { name: `end-at-top ${LESSON} (reel)`, run: reelEndCheck },
+];
+
+async function phoneCheck(browser, server, lang, { name, run: body }) {
+  const tag = `${name} 320x640 ${lang}`;
+  const errors = [];
+  const check = (ok, msg) => { if (!ok) errors.push(`${tag}: ${msg}`); };
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 640 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
+  ctx.setDefaultTimeout(10000);
+  const page = await ctx.newPage();
+  // serviceWorkers: 'block' makes that read throw inside a sandboxed figure frame: the harness, not the app (as in smoke.mjs)
+  page.on('pageerror', (e) => { if (!/'serviceWorker' property from 'Navigator'.*sandboxed/.test(e.message)) errors.push(`${tag}: ${e.message}`); });
+  try {
+    await page.goto(server.base);
+    await page.waitForFunction(() => window.__app);
+    await body(page, lang, check);
+  } catch (e) {
+    errors.push(`${tag}: ${e.message.split('\n')[0]}`);
+    await page.screenshot({ path: `${out}/${name.split(' ').slice(0, 2).join('-')}-${lang}-FAIL.png` }).catch(() => {});
+  }
+  await ctx.close();
+  return { tag, errors };
+}
+
 const require = createRequire(import.meta.url);
 let playwright;
 try { playwright = require('playwright'); } catch { playwright = require(`${execSync('npm root -g').toString().trim()}/playwright`); }
@@ -340,8 +604,19 @@ const server = await startServer();
 const browser = await playwright.chromium.launch();
 const all = [];
 const DESKTOP = { w: 1280, h: 800 };
+let seenScreens = 0;
 for (const size of [...SIZES, DESKTOP]) for (const scheme of SCHEMES) for (const screen of SCREENS.filter((s) => size !== DESKTOP || s.desktop)) {
   const r = await run(browser, server, out, size, scheme, screen);
+  seenScreens += 1;
+  console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
+  all.push(...r.errors);
+}
+// Every kind of picture the app has is measured: a new kind needs a lesson in PICTURE_LESSONS.
+if (seenScreens < SCREENS.length * SIZES.length * SCHEMES.length) all.push(`only ${seenScreens} screens were looked at`);
+const unmeasured = [...KINDS, 'chart', 'figure'].filter((k) => !PICTURE_LESSONS.some((l) => l.kinds.includes(k)));
+if (unmeasured.length) all.push(`no lesson measures the picture kind(s): ${unmeasured.join(', ')}`);
+for (const lang of ['nl', 'en']) for (const one of PHONE_CHECKS) {
+  const r = await phoneCheck(browser, server, lang, one);
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
   all.push(...r.errors);
 }
