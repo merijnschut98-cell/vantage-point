@@ -790,7 +790,7 @@ export default {
     },
     4: {
       nl: 'Bij Expert stuur je op stroom. Het gaat om verwachtingen, om items die oud worden en om wat een hoge bezetting met de wachttijd doet. Daarna kun je een team adviseren welke bezetting nog gezond is.',
-      en: 'With Expert you steer on flow. It is about expectations, items that age and what high utilisation does to waiting time. Afterwards you can advise a team on which utilisation is still healthy.',
+      en: 'With Expert you manage flow. It is about expectations, items that age and what high utilisation does to waiting time. Afterwards you can advise a team on which utilisation is still healthy.',
     },
   },
   'pm.scaled/safe': {

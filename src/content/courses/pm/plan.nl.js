@@ -190,7 +190,7 @@ export default {
         },
         {
           q: 'Je WBS is klaar. Een teamlid zegt: “De toestemming van de ondernemingsraad moet ook geregeld worden, maar die staat nergens.” Wat zegt de 100%-regel hierover?',
-          hint: 'Loop na wat de boom moet dekken: alleen techniek, of al het werk dat nodig is?',
+          hint: 'Vraag je af waar de 100 in de regel op slaat: 100% waarvan?',
           options: [
             'Die toestemming hoort in de planning in plaats van in de boom, want de boom toont resultaten',
             'Die toestemming hoort als werkpakket onder een resultaat in de boom, anders doet niemand het',
@@ -1948,7 +1948,7 @@ export default {
         },
         {
           q: 'Een softwareproject loopt twee maanden achter. De manager wil vier ontwikkelaars toevoegen om de datum te halen. Wat voorspelt de wet van Brooks?',
-          hint: 'Nieuwe mensen moeten iets leren en met anderen praten. Wie doet dat werk erbij?',
+          hint: 'Bedenk wat er gebeurt in de eerste weken nadat de vier binnenkomen.',
           options: [
             'Een kleiner effect dan verwacht, want de nieuwe mensen werken parallel',
             'Hetzelfde tempo, want de inwerktijd valt weg tegen hun extra uren',
@@ -1960,7 +1960,7 @@ export default {
         },
         {
           q: 'In de mijlpaaltrendanalyse stijgt de verwachte datum van “pilot live” vier rapportages achter elkaar met een week, terwijl het team elke week “groen” meldt. Wat betekent dat?',
-          hint: 'Eén punt zegt weinig. Wat vertelt een lijn die steeds omhooggaat over de komende weken?',
+          hint: 'Vraag je af wat vier rapporten op rij zeggen dat één rapport niet kan.',
           options: [
             'Normaal: de datum beweegt mee met kleine, verwachte afwijkingen in het werk',
             'De basisplanning past zich aan, zodat de trend op de grafiek vlak blijft',
@@ -3132,7 +3132,7 @@ export default {
       pre: [
         {
           q: 'Je start een project en wilt vroeg risico’s vinden. Een collega stelt een pre-mortem voor. Wat doe je in zo’n sessie?',
-          hint: 'Pre betekent vooraf, mortem verwijst naar de dood. Waar plaats je jezelf dan in gedachten?',
+          hint: 'Vergelijk met een post-mortem en vraag wat er anders moet als je haar aan het begin houdt.',
           options: [
             'Je kijkt met het team terug op wat er in het vorige project misging',
             'Je berekent het budget dat voor risico’s nodig is',

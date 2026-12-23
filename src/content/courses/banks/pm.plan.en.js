@@ -356,7 +356,7 @@ export default {
       q: 'In a critical chain a planner hands over her task three days later than the estimate that is met half the time. What do you do with that?',
       options: ['Book the three days on the buffer and agree with her how she wins them back', 'Move part of the buffer into her next task, so that it does not happen again', 'Book them on the buffer and compare its use with the progress of the chain', 'Make the buffer three days larger, so that the protection stays as it was'],
       answer: 'Book them on the buffer and compare its use with the progress of the chain',
-      why: 'A task estimated to be met half the time overruns half the time, and the shared project buffer is there for that. Tasks are not judged on their own dates; you steer on how fast the buffer is used.',
+      why: 'A task estimated to be met half the time overruns half the time, and the shared project buffer is there for that. Tasks are not judged on their own dates; you watch how fast the buffer is used.',
     },
     {
       id: 'b32',

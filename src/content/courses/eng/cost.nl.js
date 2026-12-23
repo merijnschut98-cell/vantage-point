@@ -570,6 +570,7 @@ export default {
           why: "Het tarief is de poolkosten per gebeurtenis van de drijver. Dezelfde pool over twee keer zoveel gebeurtenissen geeft de helft per gebeurtenis.",
         },
         {
+          hint: 'Een tarief is een deling, en de naam zegt waarvan. Wat staat er boven de streep, en wat eronder?',
           q: "Je wilt een capaciteitskostentarief voor time-driven ABC. Welke twee getallen vraag je aan de afdeling?",
           options: [
             "De jaarkosten en het aantal orders dat ze heeft behandeld",
@@ -777,6 +778,7 @@ export default {
       said: "Wat engineers zeggen: “Onze should-cost zegt veertien. Voordat we gaan duwen: laat hun bewerkingsvolgorde eens zien. Als ze negen minuten nodig hebben, ligt het misschien aan onze tekening.”",
       recall: [
         {
+          hint: 'Het percentage hoort bij een vaste stap in het aantal gemaakte stuks. Wat is die stap, en waar is het een percentage van?',
           q: "Een product volgt een leercurve van 85%. Wat zegt die 85%?",
           options: [
             "Dat 85% van de stuks zonder enige fout uit het proces komt",
@@ -788,6 +790,7 @@ export default {
           why: "Het percentage wordt toegepast op de tijd per stuk bij elke verdubbeling van het totale volume dat tot nu toe is gemaakt.",
         },
         {
+          hint: 'Kijk hoe je van stuk 100 naar stuk 200 ging. Is de stap van 200 naar 400 net zo’n stap of niet?',
           q: "Op een leercurve van 85% kost stuk 100 40 minuten en stuk 200 34 minuten. Hoe verhoudt stuk 400 zich tot stuk 200?",
           options: [
             "Het kost dezelfde 34 minuten, want de curve vlakt af",
@@ -810,6 +813,7 @@ export default {
           why: "Gereedschapskosten die in de stukprijs verstopt zitten, blijf je betalen als het gereedschap allang betaald is, en het eigendom blijft vaag.",
         },
         {
+          hint: 'Een contract loopt jaren en de marktprijs van staal of aluminium niet stil. Waar moet de clausule dan voor zorgen?',
           q: "Een leverancier en een klant sluiten een meerjarig contract voor gedraaide onderdelen, met een materiaalindexclausule erin. Wat doet die clausule?",
           options: [
             "Die zet de materiaalprijs vast voor de hele looptijd van het contract",
@@ -1040,6 +1044,7 @@ export default {
           why: "Bij een volle bottleneck is de minuut daar het schaarse. Rangschik dus op dekkingsbijdrage per bottleneckminuut: wat een minuut daar oplevert, niet wat een stuk oplevert.",
         },
         {
+          hint: 'Stel dat de order niet doorgaat. Welke uitgaven blijven dan weg, en welke heb je toch?',
           q: "Je beoordeelt een eenmalige extra order op vrije capaciteit. Welke kosten horen bij de variabele kosten per stuk?",
           options: [
             "Materiaal, procesenergie en verpakking voor die order",
@@ -1502,6 +1507,7 @@ export default {
           why: "Op een volle bottleneck gaat elke minuut die deze order gebruikt af van werk dat throughput had opgeleverd, dus die gemiste throughput hoort bij de ondergrens.",
         },
         {
+          hint: 'In deze markt kun je niet meer vragen dan anderen. Wat betekent dat voor de volgorde waarin je prijs en kosten uitrekent?',
           q: "Een productteam gaat een nieuw product ontwerpen voor een markt waarin de prijs al ongeveer vastligt. Waar begint target costing?",
           options: [
             "Bij de kostprijs, met de gebruikelijke opslag erbovenop",
@@ -1714,6 +1720,7 @@ export default {
           why: "Alleen kosten die met de lijn verdwijnen tellen mee. Toegerekende overhead blijft, dus de fabriek geeft €120.000 bijdrage op en bespaart €70.000, een nettoverlies van €50.000. De foute conclusie ziet toerekening als besparing.",
         },
         {
+          hint: 'De curve telt de winst op, klant voor klant. Moet die lijn per se tot het eind blijven stijgen?',
           q: "Een verkoopmanager beweert dat elke klant winstgevend is. Er wordt een walviscurve van het klantenbestand getekend. Wat laat zo’n curve doorgaans zien?",
           options: [
             "Dat de winst per klant gelijk oploopt met de omzet van de klant",
@@ -1939,6 +1946,7 @@ export default {
           why: "Materiaal betaal je bij inkoop maar boek je als kosten als het product verkocht is, dus kasgeld en P&L bewegen in verschillende maanden.",
         },
         {
+          hint: 'Denk aan je eigen geld: welke uitgave is na het betalen op, en welke laat iets achter dat van jou is?',
           q: "Welke hiervan is capex?",
           options: [
             "De jaarlijkse stroomrekening voor het draaien van de hele lakstraat",
@@ -2178,6 +2186,7 @@ export default {
           why: "Disconteren deelt door 1,10 voor elk jaar wachten: over twee jaar is dat vandaag zo’n 83% van het bedrag. De rente laat later ontvangen geld krimpen; het laat het niet groeien.",
         },
         {
+          hint: 'Volg het geld: wat betaalt de fabriek volgende maand minder dan nu?',
           q: "Een case claimt “een halve fte vrijgespeeld per ploeg”. Wanneer is dat een echte kasbesparing?",
           options: [
             "Altijd: vrijgespeelde tijd is het uurtarief in geld waard",
@@ -2854,6 +2863,7 @@ export default {
           why: "Voorraaddagen = voorraad gedeeld door kostprijs van de omzet per dag. Een dubbele dagelijkse kostprijs bij dezelfde voorraad halveert de dagen, van zo’n 50 naar zo’n 25.",
         },
         {
+          hint: 'Bedenk wat er met een onderdeel kan gebeuren terwijl het jaar na jaar op de plank ligt.',
           q: "Welke hiervan hoort bij de voorraadkosten van een stuk op voorraad?",
           options: [
             "De inkoopprijs die aan de leverancier voor het stuk is betaald",
@@ -3081,6 +3091,7 @@ export default {
           why: "Omdat het herwerk in overwerk gebeurt, kost elk uur het loon plus de toeslag: bij 50% toeslag wordt €38 zo’n €57 per uur. Rekenen tegen €38 onderschat de kosten.",
         },
         {
+          hint: 'Ga de vier langs: is dit geld om een fout te voorkomen, te vinden, of omdat hij er is? En wie merkt hem?',
           q: "Welke hiervan zijn externe faalkosten?",
           options: [
             "Een garantieclaim van een klant voor lekkende pompen",
@@ -3331,6 +3342,7 @@ export default {
           why: "Meer maken dan je verkoopt schuift overhead naar de voorraad en tilt de winst op, en dat duwt naar grote series en hoge bezetting.",
         },
         {
+          hint: 'Een standaardkostenrapport praat vooral in geld. Waar kijkt een team op de vloer nog meer naar?',
           q: "Een Lean-team wil weten of het werk geld oplevert en vergelijkt een wekelijkse box score met het standaardkostprijsrapport. Wat laat de box score zien dat dat rapport niet laat zien?",
           options: [
             "De standaardkostprijs van de afzonderlijke artikelnummers in het ERP",

@@ -1,5 +1,5 @@
 // Lesson paintings (gouache, 960x640 WebP). sceneFor falls back lesson -> module -> mountain.
-// Add a scene here and to SHELL in sw.js. eng.quality controlplan and eightd follow.
+// Add a scene here and to SHELL in sw.js. eng.process buffers and debottleneck follow.
 export const SCENES = Object.freeze({
   'eng.gridbasics.backbone': 'brand/scenes/eng.gridbasics.backbone.webp',
   'eng.gridbasics.balance': 'brand/scenes/eng.gridbasics.balance.webp',
@@ -47,6 +47,22 @@ export const SCENES = Object.freeze({
   'eng.quality.spcpractice': 'brand/scenes/eng.quality.spcpractice.webp',
   'eng.quality.nonconform': 'brand/scenes/eng.quality.nonconform.webp',
   'eng.quality.fmea': 'brand/scenes/eng.quality.fmea.webp',
+  'eng.process.batch': 'brand/scenes/eng.process.batch.webp',
+  'eng.process.pinch': 'brand/scenes/eng.process.pinch.webp',
+  'eng.process.blending': 'brand/scenes/eng.process.blending.webp',
+  'eng.process.energy': 'brand/scenes/eng.process.energy.webp',
+  'eng.process.mass': 'brand/scenes/eng.process.mass.webp',
+  'eng.process.variability': 'brand/scenes/eng.process.variability.webp',
+  'eng.process.strategies': 'brand/scenes/eng.process.strategies.webp',
+  'eng.process.loops': 'brand/scenes/eng.process.loops.webp',
+  'eng.process.variables': 'brand/scenes/eng.process.variables.webp',
+  'eng.process.continuous': 'brand/scenes/eng.process.continuous.webp',
+  'eng.process.diagrams': 'brand/scenes/eng.process.diagrams.webp',
+  'eng.process.types': 'brand/scenes/eng.process.types.webp',
+  'eng.quality.eightd': 'brand/scenes/eng.quality.eightd.webp',
+  'eng.quality.controlplan': 'brand/scenes/eng.quality.controlplan.webp',
+  'eng.process.scheduling': 'brand/scenes/eng.process.scheduling.webp',
+  'eng.process.scaleup': 'brand/scenes/eng.process.scaleup.webp',
 });
 
 export const FALLBACK_SCENE = 'brand/mountain.webp';

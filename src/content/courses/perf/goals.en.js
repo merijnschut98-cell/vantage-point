@@ -294,9 +294,9 @@ export default {
     },
     {
      "id": "range",
-     "title": "Range and trigger",
+     "title": "Range and action line",
      "teach": [
-      "Use a target range, not a single point, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the trigger: the level at which we stop and look for a cause, such as any week below 80%. For that trigger, see the lesson Where do you set the action line? in the module Variation and decisions."
+      "Use a target range, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the action line (trigger): the level at which we stop and look for a cause, such as any week below 80%. To choose that line, see the lesson Where do you set the action line? in the module Variation and decisions."
      ],
      "why": [
       "No two weeks are alike. A band with a separate lower limit tells you when to leave things alone and when to act."
@@ -414,7 +414,7 @@ export default {
        "Stops a normal week counting as a failure"
       ],
       [
-       "Trigger",
+       "Action line",
        "Says when you stop and look for a cause"
       ],
       [
@@ -466,8 +466,8 @@ export default {
      "def": "A band with an aim in the middle, so normal variation isn’t read as success or failure."
     },
     {
-     "term": "Trigger",
-     "def": "The level at which the team stops and looks for a cause, separate from the target."
+     "term": "Action line",
+     "def": "The agreed value at which someone does something, separate from the target."
     }
    ]
   },

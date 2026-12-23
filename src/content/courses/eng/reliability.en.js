@@ -722,6 +722,7 @@ export default {
         },
         {
           q: 'A Crow-AMSAA plot of the failures of a compressor fleet has a slope of 1.4. What does that tell you?',
+          hint: 'One axis adds up the failures, the other the time. What slope do you expect if the time between two failures always stays the same?',
           options: [
             'Failures come faster and faster: the fleet is less reliable',
             'One component in the compressors is wearing slowly',
@@ -1018,6 +1019,7 @@ export default {
       pre: [
         {
           q: 'In an equipment FMEA, a table of how each part of a machine can fail and what happens then, the team writes “motor fails” as the only line for a conveyor drive. What is wrong with it?',
+          hint: 'Suppose you had to choose a maintenance task from this line. What would you still not know?',
           options: [
             'Nothing: the failure mode is there and the cause comes later',
             'Motors belong in a process FMEA, not in an equipment FMEA',
@@ -1113,6 +1115,7 @@ export default {
         },
         {
           q: 'What does an FMECA add to an FMEA?',
+          hint: 'Look at the extra letter C. What do you want to be able to do with a long list of failure modes?',
           options: [
             'A criticality score for each failure mode',
             'A cost estimate per repair of the asset',
@@ -1344,6 +1347,7 @@ export default {
         },
         {
           q: 'A grid operator says its high-voltage grid meets the N-1 criterion. What does that criterion ask of the grid?',
+          hint: 'Read the name as a sum: N is everything there is. What situation does that describe, and what must the grid then manage?',
           options: [
             'That one failure a year is the most allowed',
             'That supply continues if one component fails',
@@ -1525,6 +1529,7 @@ export default {
       recall: [
         {
           q: 'Which two numbers do you multiply for the risk in euros per year of an asset?',
+          hint: 'The result is in euros per year. Look for the two units that together give exactly that.',
           options: [
             'Yearly failure probability and consequence in euros',
             'The age of the asset and the price of a new one',
@@ -1547,6 +1552,7 @@ export default {
         },
         {
           q: 'A safety risk on an installation is higher than the company wants. What does the ALARP principle ask the company to do?',
+          hint: 'The L stands for low and the P for practicable. When may a company stop lowering it further?',
           options: [
             'Accept a risk as long as it stays below €1 million a year',
             'Bring the risk down to zero, even at very high cost',
@@ -1558,6 +1564,7 @@ export default {
         },
         {
           q: 'A transformer gets a health index based on oil tests and age. What does that score mainly feed in the risk model?',
+          hint: 'Risk is made of probability and consequence. Which of those two do oil and age say something about?',
           options: [
             'The consequence in euros of a failure',
             'The number of customers on the asset',
@@ -1754,6 +1761,7 @@ export default {
         },
         {
           q: 'Which of these is a secondary function of a pump that moves acid?',
+          hint: 'Pumping is the main job. What else do you expect, precisely because this is acid?',
           options: [
             'Pump 40 m³/h of acid to the reactor',
             'Keep the acid in, without leaks',
@@ -2178,6 +2186,7 @@ export default {
         },
         {
           q: 'Which of these is a leading indicator for a reliability programme?',
+          hint: 'Which measure can you already see moving this month, before there are fewer failures?',
           options: [
             'Downtime hours on the line last quarter',
             'MTBF of the bottleneck machine this year',
@@ -2200,6 +2209,7 @@ export default {
         },
         {
           q: 'When is a failure a repeat failure that calls for a root-cause analysis?',
+          hint: 'An analysis costs time. Think about what has to be the same, and how often it has to come back.',
           options: [
             'Same asset and mode, three times or more in a year',
             'A failure with the longest downtime of the year',
@@ -2269,6 +2279,7 @@ export default {
       pre: [
         {
           q: 'A company gets certified to ISO 55001. What does the certificate show?',
+          hint: 'Such a certificate does not test a single machine. What does a management system standard look at?',
           options: [
             'That the assets of the company are in good condition',
             'That it has a system to get value from assets',
@@ -2366,6 +2377,7 @@ export default {
       recall: [
         {
           q: 'You see a SAMP sitting above the asset management plans for pumps and medium-voltage cables. What is that document for in the line of sight?',
+          hint: 'Look at what sits above it and what sits below. Which step has to be taken in between?',
           options: [
             'It lists the spares for the asset classes',
             'It calculates the life-cycle costs of replacements',
@@ -2801,6 +2813,7 @@ export default {
       recall: [
         {
           q: 'Which two things set the operational availability of a machine?',
+          hint: 'Draw a week as a timeline with blocks of running and blocks of standstill. What changes the look of that line?',
           options: [
             'The purchase price of the machine and how old it is',
             'The number of operators of the machine and their shifts',
@@ -2937,7 +2950,7 @@ export default {
             'Each group has its own logic: use drives the ordering, repairables go back and forth, and an insurance spare is judged on risk. So you pick the right rule per part.',
           ],
           simpler: [
-            'In a first-aid box you use plasters often and refill them when the box is nearly empty. A defibrillator hangs for years unused but must not be missing. Plasters you steer on use, the defibrillator on risk.',
+            'In a first-aid box you use plasters often and refill them when the box is nearly empty. A defibrillator hangs for years unused but must not be missing. Plasters you manage by use, the defibrillator by risk.',
           ],
           ask: ['r4'],
         },
@@ -3248,6 +3261,7 @@ export default {
         },
         {
           q: 'You compare two pumps on life-cycle cost (LCC) for an investment proposal. What does that comparison need most to be fair?',
+          hint: 'Think of two quotes that each count different things. When would you trust the two totals?',
           options: [
             'The same period and all the costs for each option',
             'The lowest purchase price as the starting point for all options',
@@ -3277,6 +3291,7 @@ export default {
         },
         {
           q: 'Why do you work out equivalent annual cost when you decide on repair or replacement?',
+          hint: 'An amount per year makes comparable what was not comparable as a total. What can differ between two options, apart from the price?',
           options: [
             'To take the purchase price out of the comparison',
             'To take the energy out of the comparison',
