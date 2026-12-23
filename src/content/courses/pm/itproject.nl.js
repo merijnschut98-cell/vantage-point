@@ -336,6 +336,7 @@ export default {
         },
         {
           q: 'Wat is de toetsvraag voor een Must have?',
+          hint: 'Must betekent dat je niet zonder kunt. Zet dat om in een vraag over de startdag.',
           options: [
             'Als dit ontbreekt, stellen we de go-live dan uit?',
             'Heeft een senior manager er in de workshop om gevraagd?',
@@ -347,6 +348,7 @@ export default {
         },
         {
           q: 'Waarom gaat een Won’t have this time toch op de lijst?',
+          hint: 'Denk aan wat er gebeurt met een wens die nergens staat: wie vraagt er later weer naar?',
           options: [
             'Omdat de leverancier per regel op de requirementslijst rekent',
             'Zodat het vanzelf in de eerste sprint na de go-live wordt gebouwd',
@@ -358,6 +360,7 @@ export default {
         },
         {
           q: 'Hoe ziet een MVP voor een MES-go-live eruit?',
+          hint: 'Minimum zegt klein, viable zegt dat je ermee kunt werken. Kun je werken met een half proces?',
           options: [
             'De schermen van het nieuwe systeem, maar zonder de rapporten',
             'Het hele proces dun maar compleet, van order tot verzending',
@@ -601,6 +604,7 @@ export default {
         },
         {
           q: 'Wat verandert er in een fit-to-standard-workshop vergeleken met een klassieke requirementsworkshop?',
+          hint: 'Draai de volgorde om: wat laat je eerst zien, voordat je naar wensen vraagt?',
           options: [
             'Gebruikers zien de standaard werken en zeggen waarom die niet zou passen',
             'Gebruikers schrijven hun wensen gedetailleerder op, per scherm en per veld',
@@ -1082,6 +1086,7 @@ export default {
         },
         {
           q: 'Wat doet de implementatiepartner?',
+          hint: 'Het pakket komt van de maker. Wat moet er nog gebeuren voordat jouw bedrijf ermee kan werken?',
           options: [
             'Ontwikkelt het softwarepakket en brengt de updates ervoor uit',
             'Beheert de servers en het datacenter voor de SaaS-leverancier',
@@ -1331,6 +1336,7 @@ export default {
         },
         {
           q: 'Wat maakt een scripted demo anders dan een gewone demo van een leverancier?',
+          hint: 'Scripted betekent volgens een draaiboek. Wie schrijft dat, en voor wie is het gelijk?',
           options: [
             'Elke leverancier toont jouw scenario’s met jouw data, op één script',
             'De demo is korter dan gewoonlijk en laat de hoogtepunten zien',
@@ -2035,6 +2041,7 @@ export default {
         },
         {
           q: 'Wat betekent go-live?',
+          hint: 'Denk aan het moment dat het oude systeem niet meer telt voor nieuw werk.',
           options: [
             'De dag dat de leverancier de software en de eerste licenties levert',
             'De dag dat de eerste test begint in de nieuwe testomgeving',
@@ -2295,6 +2302,7 @@ export default {
         },
         {
           q: 'Wat doe je bij de afstemming?',
+          hint: 'Denk aan een kassa die je aan het eind van de dag telt: wat doe je als het niet klopt?',
           options: [
             'De data een tweede keer laden om zeker te weten dat alles is aangekomen',
             'De getallen in oud en nieuw vergelijken en elk verschil verklaren',
@@ -2498,6 +2506,7 @@ export default {
         },
         {
           q: 'Vrijdag 18:00 begint de freeze uit het cutoverdraaiboek. Wat betekent dat voor de planners en het magazijn?',
+          hint: 'Freeze is bevriezen: wat kan er niet meer bewegen, en waar?',
           options: [
             'Het nieuwe systeem gaat nog één keer uit voor een laatste testronde',
             'De partner stopt het configuratie- en testwerk tot de go/no-go',
@@ -2968,6 +2977,7 @@ export default {
         },
         {
           q: 'Wat controleert de ketentest?',
+          hint: 'Een keten heeft schakels. Test je er een, of de verbindingen ertussen?',
           options: [
             'Of een heel proces over alle systemen heen loopt',
             'Of één scherm op zichzelf goed werkt',
@@ -3208,6 +3218,7 @@ export default {
         },
         {
           q: 'Waarom draai je na een oplossing een regressietest?',
+          hint: 'Een reparatie kan iets anders raken. Waar kijk je dan naar, behalve naar de fout zelf?',
           options: [
             'Om te controleren of de oplossing echt werkt voor de vastgelegde bevinding',
             'Om de gebruikers te trainen op de veranderde schermen na de oplossing',
@@ -3457,6 +3468,7 @@ export default {
         },
         {
           q: 'Waarom train je in een trainingsomgeving en niet in het echte systeem?',
+          hint: 'Mensen maken fouten terwijl ze leren. Waar mogen die fouten niet terechtkomen?',
           options: [
             'Omdat het echte systeem te traag is als veel mensen tegelijk inloggen',
             'Zodat oefenorders nooit met echte mengen, op data die per sessie wordt teruggezet',
