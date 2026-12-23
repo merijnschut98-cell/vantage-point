@@ -340,7 +340,7 @@ export default {
           id: 'count',
           title: 'Aantal naast percentage',
           teach: [
-            'Toon het aantal naast het percentage, zoals 3 van 5. Dan ziet de lezer hoeveel het cijfer kan dragen. Bij kleine aantallen neem je perioden samen. Tel alle orders van die maanden op, tel ook alle orders op tijd op, en deel dan pas.\n\nBij ongevallencijfers speelt hetzelfde: zie Veiligheidsindicatoren: LTIF, voorlopende indicatoren en de wet van Campbell.',
+            'Toon het aantal naast het percentage, zoals 3 van 5. Dan ziet de lezer hoeveel het cijfer kan dragen. Bij kleine aantallen helpt perioden samennemen. Tel alle orders van die maanden op, tel ook alle orders op tijd op, en deel dan pas.\n\nBij ongevallencijfers speelt hetzelfde: zie Veiligheidsindicatoren: LTIF, voorlopende indicatoren en de wet van Campbell.',
           ],
           why: ['Een percentage zonder aantal nodigt uit tot vergelijken. Met het aantal erbij stelt de lezer zelf de goede vraag.'],
           simpler: ['Denk aan een restaurant met twee beoordelingen van vijf sterren. Je kijkt ook hoeveel mensen stemden. Over een heel jaar stemmen er meer, en dan zegt het cijfer meer.'],
@@ -350,7 +350,7 @@ export default {
           id: 'group',
           title: 'Rangschikken of groeperen',
           teach: [
-            'Een ranglijst geeft plek 1 tot 6, ook als het verschil toeval is. Groeperen is eerlijker: duidelijk beter, gewoon, duidelijk slechter, met de meeste in “gewoon”. Wat “duidelijk” is, bepaal je met grenzen; die staan in de volgende stap. Heeft een vestiging te weinig orders, zeg dat dan.\n\nWat een ranglijst met mensen doet, staat in Als het cijfer het doel wordt. Grenzen voor aantallen staan in De juiste regelkaart kiezen.',
+            'Een ranglijst geeft plek 1 tot 6, ook als het verschil toeval is. Groeperen is eerlijker: duidelijk beter, gewoon, duidelijk slechter, met de meeste in “gewoon”. Wat “duidelijk” is, bepaal je met grenzen; die staan in de volgende stap. Heeft een vestiging te weinig orders, zeg dat dan.\n\nWat een ranglijst met mensen doet, staat in de module Gedrag en prikkels. Grenzen voor aantallen staan in De juiste regelkaart kiezen.',
           ],
           why: ['Een volgorde suggereert dat plek 3 beter is dan plek 4. Een groep zegt wat je wel kunt zien.'],
           simpler: ['Denk aan cijfers voor een opstel. Een verschil van een tiende zegt weinig. Zeggen “goed, voldoende, onvoldoende” is eerlijker dan iedereen een eigen plek geven.'],
@@ -403,10 +403,10 @@ export default {
           kind: 'all',
           q: 'De manager vraagt om een ranglijst van acht depots. Wat kun je beter voorstellen? Kies alle juiste antwoorden.',
           options: [
-            'De depots met hun percentage en aantal ernaast',
-            'Drie groepen: duidelijk beter, gewoon, duidelijk slechter',
             'Een ranglijst met één cijfer achter de komma erbij',
+            'De depots met hun percentage en aantal ernaast',
             'Het gemiddelde van de acht percentages als één cijfer',
+            'Drie groepen: duidelijk beter, gewoon, duidelijk slechter',
             'Een lijst van de depots met het laagste percentage',
           ],
           answers: ['De depots met hun percentage en aantal ernaast', 'Drie groepen: duidelijk beter, gewoon, duidelijk slechter'],
@@ -530,7 +530,7 @@ export default {
           id: 'polite',
           title: 'Beleefd tegenspreken',
           teach: [
-            'Vraag de ander even apart, vóór de vergadering. Begin bij wat klopt: “Dat klopt, we zitten elf punten lager.” Leg dan jouw vergelijking ernaast, als vraag: “Mag ik je de andere maanden laten zien?” Laat hem die zelf aan de rest tonen.\n\nHoor je het pas in de vergadering, wacht dan tot na afloop. Valt er meteen een besluit, vraag dan: “Mag ik er één grafiek bij laten zien?”\n\nDit is ervaring uit de praktijk, niet onderzocht. Twijfel je, vraag dan eerst je projectleider.',
+            'Spreek de ander onder vier ogen, vóór de vergadering. Begin bij wat klopt: “Dat klopt, we zitten elf punten lager.” Leg dan jouw vergelijking ernaast, als vraag: “Mag ik je de andere maanden laten zien?” Laat hem die zelf aan de rest tonen.\n\nHoor je het pas in de vergadering, wacht dan tot na afloop. Valt er meteen een besluit, vraag dan: “Mag ik er één grafiek bij laten zien?”\n\nDit is ervaring uit de praktijk, niet onderzocht. Twijfel je, vraag dan eerst je projectleider.',
           ],
           why: ['Wie in een zaal gelijk krijgt, verliest vaak het gesprek daarna. Onder vier ogen kan de ander zijn beeld aanpassen zonder verlies.'],
           simpler: ['Denk aan spinazie tussen de tanden van je baas. Je zegt het niet in de vergadering, wel even apart en zonder ophef. Hij kan het zelf oplossen.'],

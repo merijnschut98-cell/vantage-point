@@ -340,7 +340,7 @@ export default {
           id: 'count',
           title: 'Count next to percentage',
           teach: [
-            'Show the number next to the percentage, such as 3 of 5. Then the reader sees how much the figure can carry. With small numbers you pool periods. Add up all orders of those months, add up all orders on time, and only then divide.\n\nAccident figures work the same way: see Safety indicators: LTIF, leading indicators and Campbell’s law.',
+            'Show the number next to the percentage, such as 3 of 5. Then the reader sees how much the figure can carry. With small numbers, pooling periods helps. Add up all orders of those months, add up all orders on time, and only then divide.\n\nAccident figures work the same way: see Safety indicators: LTIF, leading indicators and Campbell’s law.',
           ],
           why: ['A percentage without a number invites comparison. With the number beside it, the reader asks the right question by themselves.'],
           simpler: ['Picture a restaurant with two reviews of five stars. You also look at how many people voted. Over a whole year more people vote, and then the figure says more.'],
@@ -350,7 +350,7 @@ export default {
           id: 'group',
           title: 'Rank or group',
           teach: [
-            'A ranking gives places 1 to 6, even when the gap is chance. Grouping is fairer: clearly better, ordinary, clearly worse, with most sites in “ordinary”. Limits decide what “clearly” means; they are in the next step. If a site has too few orders, say so.\n\nWhat a ranking does to people is in When the number becomes the goal. Limits for counts are in Choosing the right control chart.',
+            'A ranking gives places 1 to 6, even when the gap is chance. Grouping is fairer: clearly better, ordinary, clearly worse, with most sites in “ordinary”. Limits decide what “clearly” means; they are in the next step. If a site has too few orders, say so.\n\nWhat a ranking does to people is in the module Behaviour and incentives. Limits for counts are in Choosing the right control chart.',
           ],
           why: ['An order suggests that place 3 is better than place 4. A group says what you can actually see.'],
           simpler: ['Picture marks for an essay. A difference of one tenth says little. Saying “good, pass, fail” is fairer than giving everyone a place of their own.'],
@@ -403,10 +403,10 @@ export default {
           kind: 'all',
           q: 'The manager asks for a ranking of eight depots. What can you better propose? Choose all correct answers.',
           options: [
-            'The depots with their percentage and number beside them',
-            'Three groups: clearly better, ordinary, clearly worse',
             'A ranking that shows one decimal place more',
+            'The depots with their percentage and number beside them',
             'The average of the eight percentages as one figure',
+            'Three groups: clearly better, ordinary, clearly worse',
             'A list of the depots with the lowest percentage',
           ],
           answers: ['The depots with their percentage and number beside them', 'Three groups: clearly better, ordinary, clearly worse'],

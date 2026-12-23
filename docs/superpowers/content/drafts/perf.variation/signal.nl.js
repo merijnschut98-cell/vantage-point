@@ -181,7 +181,7 @@ export default {
         {
           q: 'Je wilt in een grafiek laten zien hoe ver een weekcijfer normaal op en neer gaat. Waar haal je die grenzen vandaan?',
           options: [
-            'Uit het doel dat voor dit jaar is afgesproken',
+            'Uit het doel dat dit jaar voor dit cijfer geldt',
             'Uit wat de klant minstens van ons verwacht',
             'Uit de weken die dit cijfer al achter de rug heeft',
             'Uit de beste weken van de laatste twaalf maanden',
@@ -196,7 +196,7 @@ export default {
           title: 'De lijn en de twee grenzen',
           teach: [
             'Lees de grafiek zo. De lange streepjeslijn is het gemiddelde van de eerste twaalf weken, ongeveer 85. De twee stippellijnen zijn de bovengrens, ongeveer 93, en de ondergrens, ongeveer 77. Tussen de grenzen ligt de gewone ruis. Elk punt is een week levering op tijd; de as begint bij 70, niet bij nul.',
-            'De grenzen komen uit de eerste twaalf weken. Zo zie je hoe het cijfer normaal beweegt, en houd je de latere weken daartegen. Twaalf weken is weinig, dus de grenzen zijn voorlopig. Zo’n twintig weken, als die er zijn, is beter.',
+            'De grenzen komen uit de eerste twaalf weken. Zo zie je hoe het cijfer normaal beweegt, en houd je de latere weken daartegen. Twaalf weken is weinig, dus het zijn voorlopige grenzen. Zo’n twintig weken, als die er zijn, is beter.',
           ],
           why: [
             'Als je weet waar de lijnen vandaan komen, weet je dat ze geen doel en geen wens zijn.',
@@ -610,10 +610,6 @@ export default {
           term: 'Natuurlijke procesgrenzen',
           def: 'Het gemiddelde plus en min 2,66 keer het gemiddelde bewegend bereik: de bandbreedte die een stabiel proces uit zichzelf levert.',
         },
-        {
-          term: 'Signaal',
-          def: 'Een patroon dat onwaarschijnlijk uit gewone schommelingen komt, zoals een punt buiten de grenzen of een lange reeks aan één kant van het gemiddelde.',
-        },
       ],
     },
     {
@@ -707,7 +703,7 @@ export default {
           q: 'Een leidinggevende blijft bij elk rood cijfer om uitleg vragen, al levert dat weinig op. Waarom is dat hardnekkig?',
           options: [
             'De ploeg wil graag elke week over de eigen cijfers vertellen',
-            'Het is de snelste manier om de echte oorzaak te vinden',
+            'Rood meteen navragen is de snelste weg naar de oorzaak',
             'De vraag voelt als grip, en een verklaring komt er altijd wel',
             'Hij kent de formule van de grenzen niet, en dus blijft hij vragen',
           ],
@@ -794,7 +790,7 @@ export default {
       },
       sayIt: 'Vertel in 60 seconden hoe je een team anders naar rood laat kijken zonder iemand voor schut te zetten.',
       terms: [
-        { term: 'Procesgedragkaart', def: 'Wheelers naam voor een grafiek met grenzen op een managementcijfer.' },
+        { term: 'Rood-groenrapport', def: 'Een rapport dat elk cijfer rood of groen kleurt door het met een doel te vergelijken.' },
         { term: 'Loos alarm', def: 'Een signaal terwijl er niets is veranderd.' },
       ],
     },

@@ -23,6 +23,11 @@ const TABLE = {
       ['ogsm', 'OGSM: strategy on one page', 'OGSM: strategie op één pagina', ['onepage', 'ogsmrun', 'ogsmfit', 'ogsmtest']],
       ['okr', 'OKR: objectives and key results', 'OKR: objectives and key results', ['okrbasics', 'okrwrite', 'okrstretch', 'okrpay']],
       ['execution', '4DX: the four disciplines', '4DX: de vier disciplines', ['wig', 'wigrun', 'wigfit', 'wiglast']]] },
+  'perf.variation': { track: 'data', level: 2, title: ['Variation and decisions', 'Spreiding en besluiten'], files: ['signal', 'compare', 'decide'], pictures: ['signal.pictures', 'compare.pictures', 'decide.pictures'],
+    topics: [
+      ['signal', 'Signal and noise', 'Signaal en ruis', ['normal', 'readchart', 'signals', 'culture']],
+      ['compare', 'Fair comparisons', 'Eerlijk vergelijken', ['fair', 'regress', 'smallcounts', 'boardcompare']],
+      ['decide', 'From number to decision', 'Van cijfer naar besluit', ['react', 'nextdata', 'threshold', 'pressure']]] },
 };
 const T = TABLE[id];
 const [subject, slug] = id.split('.');
