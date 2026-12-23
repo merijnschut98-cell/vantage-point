@@ -5810,6 +5810,87 @@
       "team",
       "middle",
       "advice"
+    ],
+    "perf.conversation.purpose": [
+      "kinds",
+      "split",
+      "mix",
+      "example"
+    ],
+    "perf.conversation.dialogue": [
+      "facts",
+      "owner",
+      "nosignal",
+      "cause",
+      "agreement"
+    ],
+    "perf.conversation.stuck": [
+      "ways",
+      "unknown",
+      "other",
+      "defend",
+      "boss"
+    ],
+    "perf.conversation.person": [
+      "work",
+      "questions",
+      "role",
+      "health",
+      "handover"
+    ],
+    "perf.conversation.task": [
+      "harm",
+      "work",
+      "praise",
+      "example"
+    ],
+    "perf.conversation.teamnumbers": [
+      "chart",
+      "past",
+      "see",
+      "doubt",
+      "try"
+    ],
+    "perf.conversation.nohelp": [
+      "reasons",
+      "influence",
+      "unit",
+      "compare",
+      "stop"
+    ],
+    "perf.conversation.coach": [
+      "look",
+      "count",
+      "private",
+      "try"
+    ],
+    "perf.conversation.owner": [
+      "we",
+      "day",
+      "arrange",
+      "example"
+    ],
+    "perf.conversation.agree": [
+      "direct",
+      "check",
+      "no",
+      "if",
+      "repeat"
+    ],
+    "perf.conversation.promise": [
+      "first",
+      "once",
+      "twice",
+      "third",
+      "where",
+      "older"
+    ],
+    "perf.conversation.peers": [
+      "chase",
+      "own",
+      "between",
+      "mine",
+      "back"
     ]
   }
 }
