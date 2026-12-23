@@ -647,7 +647,7 @@ export default {
           title: 'Ziekte: nooit vragen, niet opschrijven',
           teach: [
             'Vraag nooit naar iemands gezondheid. “Hoe gaat het?” mag natuurlijk. Wat iemand heeft, vraag je niet, ook niet als je denkt dat het helpt. Vertelt Hans er zelf over, luister dan. Schrijf het niet op en geef het niet door.',
-            'Moet zijn leidinggevende het weten, dan vertelt hij het zelf. Voor hulp kan hij naar de bedrijfsarts.\n\nGevaar gaat voor. Wordt iemand onwel, roep dan de bhv’er. Zit iemand duizelig op de heftruck, laat hem stoppen en haal de leidinggevende op de vloer. Zeg dat het nu niet veilig is, niet wat hij heeft. Alleen hulpverleners vertel je meer.\n\nBij pesten of intimidatie wijs je op de vertrouwenspersoon (de les “Wat doe je met wat je hoort?”). Bij twijfel vraag je je projectleider, zonder naam. Dit is geen juridisch advies.',
+            'Moet zijn leidinggevende het weten, dan vertelt hij het zelf. Voor hulp kan hij naar de bedrijfsarts.\n\nGevaar gaat voor. Wordt iemand onwel, roep dan de bhv’er. Zit iemand duizelig op de heftruck, laat hem stoppen en haal de leidinggevende op de vloer. Zeg dat het nu niet veilig is, niet wat hij heeft. Alleen hulpverleners vertel je meer.\n\nBij pesten of intimidatie wijs je op de vertrouwenspersoon, of HR als die er niet is. Bij twijfel vraag je je projectleider, zonder naam. Dit is geen juridisch advies.',
           ],
           why: [
             'Gezondheid is van hemzelf. In Nederland mag ook zijn werkgever bij een ziekmelding niet vragen wat hij heeft, en jij staat nog verder van hem af.',

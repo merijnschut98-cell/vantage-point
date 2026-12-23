@@ -647,7 +647,7 @@ export default {
           title: 'Illness: never ask, do not record',
           teach: [
             'Never ask about someone’s health. “How are you?” is fine, of course. You do not ask what someone has, not even if you think it helps. If Hans talks about it himself, listen. Do not write it down and do not pass it on.',
-            'If his manager should know, he tells her himself. For help he can go to the company doctor.\n\nDanger comes first. If someone becomes unwell, call the first-aider. If someone is dizzy on the forklift, make him stop and fetch the floor supervisor. Say it is not safe now, not what he has. Only first-aiders hear more.\n\nFor bullying or harassment, point to the confidential adviser (the lesson “What do you do with what you hear?”). In doubt, ask your project lead, without the name. This is not legal advice.',
+            'If his manager should know, he tells her himself. For help he can go to the company doctor.\n\nDanger comes first. If someone becomes unwell, call the first-aider. If someone is dizzy on the forklift, make him stop and fetch the floor supervisor. Say it is not safe now, not what he has. Only first-aiders hear more.\n\nFor bullying or harassment, point to the confidential adviser, or HR if there is none. In doubt, ask your project lead, without the name. This is not legal advice.',
           ],
           why: [
             'His health is his own. In the Netherlands even his employer may not ask what is wrong when he calls in sick, and you stand further from him still.',
