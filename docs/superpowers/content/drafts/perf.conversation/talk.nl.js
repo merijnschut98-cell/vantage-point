@@ -294,7 +294,7 @@ export default {
           number: 60,
           tolerance: 0.5,
           unit: '%',
-          hint: 'Deel de klussen die door ontbrekend materiaal misliepen door alle gemiste klussen, niet door alle geplande.',
+          hint: 'Niet elk getal uit de opgave heb je nodig. Over welke groep klussen gaat de laatste zin?',
           why: '6 van de 10 gemiste klussen: 6 / 10 = 60%.',
         },
         {

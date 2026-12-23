@@ -618,7 +618,7 @@ export default {
           number: 12.5,
           tolerance: 0.5,
           unit: '%',
-          hint: 'Add questions and statements to get all his contributions, then take the questions’ share.',
+          hint: 'Read in the last sentence what you are taking a share of. Which of the things you tallied belong to it?',
           why: '42 + 6 = 48 contributions; 6 / 48 = 0.125, so 12.5% were questions.',
         },
         {

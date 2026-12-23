@@ -618,7 +618,7 @@ export default {
           number: 12.5,
           tolerance: 0.5,
           unit: '%',
-          hint: 'Tel vragen en uitspraken op voor al zijn bijdragen, en neem dan het aandeel van de vragen.',
+          hint: 'Lees in de laatste zin waarvan je een deel zoekt. Welke dingen die je turfde horen daarbij?',
           why: '42 + 6 = 48 bijdragen; 6 / 48 = 0,125, dus 12,5% waren vragen.',
         },
         {

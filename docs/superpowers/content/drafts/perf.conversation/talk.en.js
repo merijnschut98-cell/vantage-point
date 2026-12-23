@@ -294,7 +294,7 @@ export default {
           number: 60,
           tolerance: 0.5,
           unit: '%',
-          hint: 'Divide the jobs lost to missing materials by all missed jobs, not by all planned jobs.',
+          hint: 'You do not need every number in the question. Which group of jobs is the last sentence about?',
           why: '6 of the 10 missed jobs: 6 / 10 = 60%.',
         },
         {

@@ -43,7 +43,7 @@ All 15 Important and 15 Minor findings of the review are applied with its text.
 
 ## Doubts
 
-- **Before this ships, someone must open the privacy regulator's page in a browser.** The sentence "In the Netherlands even his employer may not ask what is wrong when he calls in sick" was read by the reviewer on 22 Dec only through a search engine (the site refused direct access, and no date was seen). Pages: [Rules for employers regarding sick employees](https://www.autoriteitpersoonsgegevens.nl/en/themes/employment-and-benefits/sick-employees/rules-for-employers-regarding-sick-employees) and [Mijn zieke werknemer](https://autoriteitpersoonsgegevens.nl/nl/onderwerpen/werk-en-uitkering/mijn-zieke-werknemer).
+- Checked before wave 7 (23 Dec): the sentence "In the Netherlands even his employer may not ask what is wrong when he calls in sick" holds. Source: Beleidsregels verwerking persoonsgegevens gezondheid zieke werknemers, [wetten.overheid.nl, BWBR0037896](https://wetten.overheid.nl/BWBR0037896), version of 3 December 2025, read through a search result: the employer may not ask for the nature or the cause of the illness at the sick report. No change to it in 2026 found.
 - The sentences on privacy and the works council ("ask the client who arranges it, usually HR") and on immediate danger are my wording of the proposal's border. A reviewer should read `person` parts 3 and 4 closely.
 - Some links point to lessons of this wave or earlier waves that are not built yet (`coach`, `promise`, `confidence`, the board and signals lessons); they are plain title sentences.
 - Craft, not evidence: the four ways a talk gets stuck, the four choices and the three questions. `stuck` says so.
