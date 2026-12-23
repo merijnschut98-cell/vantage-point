@@ -202,7 +202,7 @@ export default {
       "terms": [
         {
           "term": "Standpunt",
-          "def": "Wat iemand zegt te willen; een eis die je alleen kunt accepteren of weigeren."
+          "def": "Wat iemand zegt te willen of te vinden. Bij onderhandelen: een eis die je alleen kunt accepteren of weigeren."
         },
         {
           "term": "Belang",
@@ -229,6 +229,7 @@ export default {
       "pre": [
         {
           "q": "Je collega vraagt: “Wat is je BATNA voor dit gesprek?” Wat bedoelt hij?",
+          "hint": "Stel dat het gesprek morgen mislukt. Wat doe je dan, en waarom helpt het dat te weten?",
           "options": [
             "Je openingsbod, het eerste getal dat je op tafel legt",
             "Wat je echt gaat doen als jullie er niet uitkomen",
@@ -319,6 +320,7 @@ export default {
       "recall": [
         {
           "q": "Wat is de ZOPA?",
+          "hint": "Teken jouw grens en die van de ander op één lijn. Welk stuk is voor allebei aanvaardbaar?",
           "options": [
             "Je openingsbod min je eigen ondergrens, uitgedrukt in euro’s",
             "Het bereik tussen jouw ondergrens en die van de andere partij",
@@ -780,6 +782,7 @@ export default {
       "recall": [
         {
           "q": "Een klant zegt: “Jullie zijn 15% duurder dan de concurrent.” Wat is jouw waardepropositie in dit gesprek?",
+          "hint": "Denk aan wat de klant bij jou krijgt en niet elders, in zijn eigen woorden.",
           "options": [
             "Wat jij biedt dat hij niet makkelijk elders krijgt, in zijn eigen termen",
             "De laagste prijs waarvoor je bureau het werk nog goed kan leveren",
@@ -1491,6 +1494,7 @@ export default {
         },
         {
           "q": "Je wilt weten wat de klant het belangrijkst vindt zonder het hem rechtstreeks te vragen. Wat doe je volgens het MESO-idee?",
+          "hint": "Als de ander uit meerdere pakketten kiest, wat vertelt die keuze je dan?",
           "options": [
             "Eén sterk pakket aanbieden en het bij bezwaren stap voor stap afbouwen",
             "De open punten in één ronde bespreken en daarna één voorstel indienen",
@@ -1715,6 +1719,7 @@ export default {
         },
         {
           "q": "De klant verhoogt midden in het gesprek ineens zijn eis en je voelt je boos worden. Wat doe je als je “naar het balkon gaat”?",
+          "hint": "Je voelt de neiging om meteen te reageren. Wat koopt even afstand nemen je?",
           "options": [
             "Je neemt in gedachten afstand, zodat je niet impulsief reageert",
             "Je tilt het gesprek meteen naar een hoger niveau in de organisatie",
@@ -1945,6 +1950,7 @@ export default {
         },
         {
           "q": "Waarom houd je tijdens een project een wijzigingslog bij?",
+          "hint": "Stel dat aan het eind de uren oplopen. Wat wil je dan kunnen laten zien?",
           "options": [
             "Om de klant ieder uur en ieder klein verzoek in rekening te brengen",
             "Zodat het over feiten gaat: wat gevraagd is, hoeveel werk, wat besloten is",
@@ -2159,6 +2165,7 @@ export default {
         },
         {
           "q": "Wat betekent tariefvastheid?",
+          "hint": "Klanten praten met elkaar. Wat gebeurt er met je geloofwaardigheid als prijzen verschillen?",
           "options": [
             "Je tarief wordt ieder jaar gecontroleerd door een onafhankelijke accountant naar keuze",
             "Je tarief stijgt in januari automatisch mee met de inflatie, voor al je klanten",
@@ -2276,6 +2283,7 @@ export default {
       "pre": [
         {
           "q": "In je voorstel staat de aanname dat de klant in week 1 schone data aanlevert. In week 3 is er nog steeds geen data. Wat helpt je nu het meest?",
+          "hint": "Je prijs rekende op iets. Wat heb je in handen als dat niet waar blijkt?",
           "options": [
             "Een vriendelijke herinneringsmail aan de data-eigenaar bij de klant, met de sponsor in cc",
             "In de weekenden werken om de twee verloren weken in te halen",
@@ -2366,6 +2374,7 @@ export default {
         },
         {
           "q": "Een opdrachtgever blijft commentaar sturen op je rapport en keurt het niet goed. Wat had je vooraf met acceptatiecriteria kunnen regelen?",
+          "hint": "Zonder afgesproken einde kan het altijd nog beter. Wat had vooraf vast moeten liggen?",
           "options": [
             "Wanneer een oplevering als af telt",
             "Hoeveel iedere fase van het werk kost",
@@ -3036,6 +3045,7 @@ export default {
       "recall": [
         {
           "q": "Wat is assertiviteit?",
+          "hint": "Het zit tussen over je heen laten lopen en over de ander heen lopen.",
           "options": [
             "Je eigen zin krijgen en tegelijk de ander rustig en vriendelijk houden",
             "Beleefd toegeven om wrijving met mensen die hoger staan te vermijden",
@@ -3047,6 +3057,7 @@ export default {
         },
         {
           "q": "Wat is de grensillusie?",
+          "hint": "Vergelijk hoe hard je jezelf vond klinken met hoe anderen het hoorden.",
           "options": [
             "Denken dat je te passief overkwam terwijl anderen je opdringerig vonden",
             "Denken dat je te hard duwde terwijl anderen je passend assertief vonden",
@@ -3511,6 +3522,7 @@ export default {
       "recall": [
         {
           "q": "De klant dringt voor de derde keer aan op korting en je hebt al uitgelegd waarom dat niet kan. Wat doet de kapotte-plaattechniek hier?",
+          "hint": "Denk aan een oude plaat die blijft hangen. Wat blijft er steeds gelijk?",
           "options": [
             "Je herhaalt je sterkste argument iedere keer iets harder",
             "Je schrijft ieder bezwaar op zodat je het later kunt beantwoorden",
@@ -3522,6 +3534,7 @@ export default {
         },
         {
           "q": "Jij en de klantmanager komen er niet uit en het punt moet naar de sponsor. Hoe pak je een gezamenlijke escalatie aan?",
+          "hint": "Als je samen naar boven gaat, wat moet de beslisser dan in één keer kunnen zien?",
           "options": [
             "Jullie leggen het samen voor, met één gedeelde beschrijving van beide opties",
             "Je legt het eerst voor aan je eigen sponsor, de ander volgt dezelfde dag",
