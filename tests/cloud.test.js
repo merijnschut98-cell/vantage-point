@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createCloud, sameAccount, cleanCode } from '../src/core/cloud.js';
+import { authFetch, createCloud, sameAccount, cleanCode } from '../src/core/cloud.js';
 
 // A tiny stand-in for the Supabase client: one user, one row.
 function fakeSupabase({ user = { id: 'u1', email: 'm@example.com' }, row = null, fail = false, verifyResult = { data: { session: null }, error: null } } = {}) {
@@ -121,6 +121,19 @@ test('without a session nothing is sent; errors come back as ok:false, never thr
   assert.equal((await broken.pull()).ok, false);
 });
 
+// A refresh that failed for lack of network leaves no session in the answer,
+// but the device is still signed in: 'auth' would turn sync off.
+test('a session that could not be refreshed is a network error, a refused one is auth', async () => {
+  for (const [name, expected] of [['AuthRetryableFetchError', 'network'], ['AuthApiError', 'auth']]) {
+    const fake = fakeSupabase();
+    fake.auth.getSession = async () => ({ data: { session: null }, error: { name, message: 'x' } });
+    const cloud = cloudWith(fake);
+    assert.equal((await cloud.pull()).error, expected, name);
+    assert.equal((await cloud.push({ settings: {} })).error, expected, name);
+    assert.equal(fake.calls.length, 0);
+  }
+});
+
 test('an invalid email is refused before any request', async () => {
   const fake = fakeSupabase({ user: null });
   assert.equal((await cloudWith(fake).signIn('not-an-email')).ok, false);
@@ -150,4 +163,16 @@ test('too many login emails is its own error, so the app can say when to try aga
   const res = await cloudWith(fake).signIn('a@b.nl');
   assert.equal(res.ok, false);
   assert.equal(res.error, 'rate');
+});
+
+// The real SDK drops the stored session on any other answer to a refresh, and then sync is off until a new code.
+test('a refresh that meets a broken server is a 503 for the SDK; a refused refresh token passes', async (t) => {
+  const url = 'https://x.supabase.co/auth/v1/token?grant_type=refresh_token';
+  const answer = (status, type) => { t.mock.method(globalThis, 'fetch', async () => new Response('{}', { status, headers: { 'content-type': type } })); };
+  for (const [status, type, expected] of [[500, 'application/json', 503], [522, 'text/html', 503], [429, 'application/json', 503], [403, 'text/html', 503], [400, 'application/json', 400], [403, 'application/json', 403], [200, 'application/json', 200]]) {
+    answer(status, type);
+    assert.equal((await authFetch(url, {})).status, expected, `${status} ${type}`);
+  }
+  answer(500, 'application/json');
+  assert.equal((await authFetch('https://x.supabase.co/rest/v1/progress', {})).status, 500, 'only a refresh');
 });
