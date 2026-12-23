@@ -534,9 +534,9 @@ export default {
       q: 'A programme gives customers a self-service portal for orders. Which of these are dis-benefits that belong on the benefits map, each with an owner? Select all that apply.',
       options: [
         'Sales assistants lose the commission they earned on phone orders',
-        'Customers can order at night',
+        'Customers can now order in the evening and at weekends too',
         'Account managers must check customer data in a second tool',
-        'Order errors fall by 40%',
+        'Order errors fall by 40% because nobody has to retype an order',
         'Customers who order by phone get a slower answer during the roll-out',
       ],
       answers: [

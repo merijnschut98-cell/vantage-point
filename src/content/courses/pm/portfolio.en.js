@@ -1713,7 +1713,7 @@ export default {
         {
           q: 'What is the main purpose of a gateway review or health check?',
           hint: 'For each option, ask whether the project team could just as well do it itself.',
-          options: ['To replace the steering group for one important meeting', 'To give decision makers an independent view before a key decision', 'To audit the supplier’s invoices and hours against the signed contract', 'To prepare the programme’s monthly progress report'],
+          options: ['To rate how well the programme manager is doing the job', 'To give decision makers an independent view before a key decision', 'To audit the supplier’s invoices and hours against the signed contract', 'To prepare the programme’s monthly progress report'],
           answer: 'To give decision makers an independent view before a key decision',
           why: 'It tests readiness and confidence from outside, at the moment it matters.',
         },
@@ -2033,9 +2033,9 @@ export default {
         {
           q: 'You are making the benefits map for a programme. What belongs on it? Select all that apply.',
           kind: 'all',
-          options: ['The detailed planning of the projects', 'The business changes between enablers and benefits', 'The budget of the projects per quarter', 'The dis-benefits, with an owner'],
+          options: ['The detailed planning of the projects', 'The business changes between enablers and benefits', 'The project costs, set against the benefits', 'The dis-benefits, with an owner'],
           answers: ['The business changes between enablers and benefits', 'The dis-benefits, with an owner'],
-          why: 'A benefits map shows how enablers lead through business changes to benefits and goals, and includes the dis-benefits. Day planning and quarterly budget belong in the projects’ plan.',
+          why: 'A benefits map shows how enablers lead through business changes to benefits and goals, and includes the dis-benefits. Day planning belongs in the projects’ plan, and costs against benefits in the business case.',
         },
         {
           q: 'Put the steps for building a benefits map in the right order.',

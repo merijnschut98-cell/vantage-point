@@ -1713,7 +1713,7 @@ export default {
         {
           q: 'Wat is het belangrijkste doel van een Gateway-review of gezondheidscheck?',
           hint: 'Vraag bij elke optie of het projectteam dat net zo goed zelf kan doen.',
-          options: ['De stuurgroep voor één belangrijk overleg vervangen', 'Beslissers een onafhankelijke blik geven vóór een sleutelbesluit', 'De facturen en uren van de leverancier tegen het contract controleren', 'De maandelijkse voortgangsrapportage van het programma opstellen'],
+          options: ['Beoordelen hoe goed de programmamanager zijn werk doet', 'Beslissers een onafhankelijke blik geven vóór een sleutelbesluit', 'De facturen en uren van de leverancier tegen het contract controleren', 'De maandelijkse voortgangsrapportage van het programma opstellen'],
           answer: 'Beslissers een onafhankelijke blik geven vóór een sleutelbesluit',
           why: 'Het toetst gereedheid en vertrouwen van buitenaf, op het moment dat het ertoe doet.',
         },
@@ -2033,9 +2033,9 @@ export default {
         {
           q: 'Je maakt de batenkaart voor een programma. Wat hoort er op? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De detailplanning van de projecten', 'De bedrijfsveranderingen tussen middelen en baten', 'Het budget van de projecten per kwartaal', 'De negatieve baten, met een eigenaar'],
+          options: ['De detailplanning van de projecten', 'De bedrijfsveranderingen tussen middelen en baten', 'De projectkosten, afgezet tegen de baten', 'De negatieve baten, met een eigenaar'],
           answers: ['De bedrijfsveranderingen tussen middelen en baten', 'De negatieve baten, met een eigenaar'],
-          why: 'Een batenkaart laat zien hoe middelen via bedrijfsveranderingen tot baten en doelen leiden, en neemt de negatieve baten mee. Dagplanning en kwartaalbudget horen in het plan van de projecten.',
+          why: 'Een batenkaart laat zien hoe middelen via bedrijfsveranderingen tot baten en doelen leiden, en neemt de negatieve baten mee. Dagplanning hoort in het plan van de projecten, en kosten tegen baten in de businesscase.',
         },
         {
           q: 'Zet de stappen waarmee je een batenkaart opbouwt in de goede volgorde.',

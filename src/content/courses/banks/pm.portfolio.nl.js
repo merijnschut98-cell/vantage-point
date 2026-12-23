@@ -534,9 +534,9 @@ export default {
       q: 'Een programma geeft klanten een zelfbedieningsportaal voor bestellingen. Welke van deze zijn negatieve baten die op de batenkaart horen, elk met een eigenaar? Selecteer alles wat past.',
       options: [
         'Verkoopassistenten verliezen de commissie die ze verdienden op telefonische bestellingen',
-        'Klanten kunnen ’s nachts bestellen',
+        'Klanten kunnen voortaan ook ’s avonds en in het weekend zelf bestellen',
         'Accountmanagers moeten klantgegevens in een tweede tool controleren',
-        'De orderfouten dalen met 40%',
+        'Er komen 40% minder orderfouten, doordat niemand meer iets hoeft over te typen',
         'Klanten die telefonisch bestellen krijgen tijdens de uitrol een trager antwoord',
       ],
       answers: [
