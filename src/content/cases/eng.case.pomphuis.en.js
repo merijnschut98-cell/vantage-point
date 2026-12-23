@@ -1,6 +1,8 @@
-// Hard case draft (en). Same ids, tiers, flags and structure as eng.case.pomphuis.nl.js.
+// Hard case (en), loaded only on demand (index.js). Checked by ../courses/validatecases.js.
+// Truth table, sources and review: docs/superpowers/content/drafts/cases/eng.case.pomphuis/.
 export default {
   id: 'eng.case.pomphuis',
+  v: 1,
   title: 'Leaking pump housings',
   opening: {
     scene: 'Two weeks ago you started as a Lean consultant at a maker of hydraulic gear pumps in the Netherlands, on a flow project for line 3. Monday 7:45, the production meeting. Since last Tuesday the leak test has been rejecting about 3 percent of the pumps. Normal is 0.4 percent. On Friday, 900 pumps are due at the biggest customer, a builder of farm machinery. Ruud, the production leader, looks at you: "You\'re on that line all day. What do you think?"',
@@ -190,13 +192,13 @@ export default {
   ],
   ending: {
     variants: [
-      { flag: 'zwijg', text: 'In January machines start leaking on farms. The customer asks on what date you knew about the rough faces. After that answer he wants to inspect every delivery himself.' },
-      { flag: 'oring', text: 'At the customer audit in spring the auditor finds an O-ring that is not on the drawing. Nobody can show who reviewed the change. It becomes a major finding.' },
-      { flag: 'herkeur', text: 'In January a leaking pump comes back. The test log says: rejected first, passed the second time. The customer wants to know how a pump like that could leave.' },
-      { flag: 'geschrapt', text: 'Six months later the sealing faces are too rough again, this time after new tooling, and again nobody told you. The supplier\'s rating still says "excellent". Nobody makes the link.' },
-      { flag: 'ruw', text: 'In January three pumps from the Friday delivery come back leaking. All three passed the test first time, all three have a rough face. The customer asks why you shipped that Friday.' },
-      { flag: 'laat', text: 'Some of the suspect pumps were already in machines at dealers when you first reported. The customer sends the bill for checking them and asks why he did not hear sooner.' },
-      { flag: 'straf', text: 'The contract has ended and your single orders are at the back of the queue. In February the housings arrive two weeks late, and the second supplier has not been approved yet.' },
+      { flag: 'zwijg', month: 3, text: 'In January machines start leaking on farms. The customer asks on what date you knew about the rough faces. After that answer he wants to inspect every delivery himself.' },
+      { flag: 'oring', month: 6, text: 'At the customer audit in spring the auditor finds an O-ring that is not on the drawing. Nobody can show who reviewed the change. It becomes a major finding.' },
+      { flag: 'herkeur', month: 3, text: 'In January a leaking pump comes back. The test log says: rejected first, passed the second time. The customer wants to know how a pump like that could leave.' },
+      { flag: 'geschrapt', month: 7, text: 'Six months later the sealing faces are too rough again, this time after new tooling, and again nobody told you. The supplier\'s rating still says "excellent". Nobody makes the link.' },
+      { flag: 'ruw', month: 3, text: 'In January three pumps from the Friday delivery come back leaking. All three passed the test first time, all three have a rough face. The customer asks why you shipped that Friday.' },
+      { flag: 'laat', month: 1, text: 'Some of the suspect pumps were already in machines at dealers when you first reported. The customer sends the bill for checking them and asks why he did not hear sooner.' },
+      { flag: 'straf', month: 4, text: 'The contract has ended and your single orders are at the back of the queue. In February the housings arrive two weeks late, and the second supplier has not been approved yet.' },
     ],
     default: 'Rejects stay around 0.4 percent. In February the supplier sends a change notice for a new casting die, without being asked. Sandra sends you a photo of it, without a word.',
   },
@@ -229,5 +231,5 @@ export default {
       { text: '"Training" as a cause rarely explains a measurement. Close only once the effect is proven.', lessons: ['eng.improve.verify', 'eng.quality.eightd'] },
     ],
   },
-  sources: ['See sources.md in this folder.'],
+  sources: ['docs/superpowers/content/drafts/cases/eng.case.pomphuis/sources.md'],
 };

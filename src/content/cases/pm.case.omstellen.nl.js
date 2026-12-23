@@ -1,7 +1,8 @@
-// Hard case draft (nl). Format: docs/superpowers/specs/2026-12-18-hard-cases-design.md 9.1.
-// No review questions (Merijn, 23 Dec, D7 = c). Truth table and sources: ./truth.md, ./sources.md.
+// Hard case (nl), loaded only on demand (index.js). Checked by ../courses/validatecases.js.
+// Truth table, sources and review: docs/superpowers/content/drafts/cases/pm.case.omstellen/.
 export default {
   id: 'pm.case.omstellen',
+  v: 1,
   title: 'Het omstelproject dat stil valt',
   opening: {
     scene: 'Je leidt als Lean-consultant sinds acht weken een omstelproject bij een spuitgieterij van kunststof verpakkingen in Noord-Brabant, 180 mensen. Het charter, getekend door operationsmanager Hans: de omsteltijd op lijn 4 in twaalf weken van gemiddeld 90 naar 45 minuten. De nulmeting is klaar: gemiddeld 92 minuten over 20 omstellingen, van 70 tot 140. Van de laatste vier workshops gingen er twee niet door. Op de gang houdt Hans je staande.',
@@ -166,12 +167,12 @@ export default {
   ],
   ending: {
     variants: [
-      { flag: 'belofte', text: 'Bij de jaarafsluiting staat "omsteltijd lijn 4" voor 200.000 euro in het plan van Marloes, nog steeds op rood. Hans begint er niet meer over.' },
-      { flag: 'omheen', text: 'Het project wordt afgerond, maar bij het volgende vraagt Hans een ander bureau. "Ik wil geen mensen die achter mijn rug om naar boven gaan."' },
-      { flag: 'beste', text: 'De planning rekent met 50 minuten en loopt elke week uit. "Die 50 minuten" wordt een grap in de kantine. Peter vraagt voortaan eerst de ruwe cijfers.' },
-      { flag: 'bas', text: 'Buiten de ochtendploeg lukt het nog in zo\'n 55 minuten. Bas\' mensen zitten weer op 85. De zaterdagdienst draait gewoon door.' },
-      { flag: 'papier', text: 'In het kwartaalrapport zet Peter achter jouw bedrag: "niet terug te vinden". Marloes wil voortaan geen cijfer meer zien dat niet langs hem is geweest.' },
-      { flag: 'charter', text: 'Hans tekent de afsluiting en bedankt je netjes. "Dan heb ik mijn mensen weer terug", zegt hij. Naar lijn 2, waar het omstellen nog langer duurt, vraagt niemand.' },
+      { flag: 'belofte', month: 8, text: 'Bij de jaarafsluiting staat "omsteltijd lijn 4" voor 200.000 euro in het plan van Marloes, nog steeds op rood. Hans begint er niet meer over.' },
+      { flag: 'omheen', month: 6, text: 'Het project wordt afgerond, maar bij het volgende vraagt Hans een ander bureau. "Ik wil geen mensen die achter mijn rug om naar boven gaan."' },
+      { flag: 'beste', month: 2, text: 'De planning rekent met 50 minuten en loopt elke week uit. "Die 50 minuten" wordt een grap in de kantine. Peter vraagt voortaan eerst de ruwe cijfers.' },
+      { flag: 'bas', month: 3, text: 'Buiten de ochtendploeg lukt het nog in zo\'n 55 minuten. Bas\' mensen zitten weer op 85. De zaterdagdienst draait gewoon door.' },
+      { flag: 'papier', month: 4, text: 'In het kwartaalrapport zet Peter achter jouw bedrag: "niet terug te vinden". Marloes wil voortaan geen cijfer meer zien dat niet langs hem is geweest.' },
+      { flag: 'charter', month: 1, text: 'Hans tekent de afsluiting en bedankt je netjes. "Dan heb ik mijn mensen weer terug", zegt hij. Naar lijn 2, waar het omstellen nog langer duurt, vraagt niemand.' },
     ],
     default: 'In het najaar schrapt Marloes de zaterdagdienst op lijn 4, eerst voor twee maanden. De ochtendploeg werkt zelf met de nieuwe standaard. Hans vraagt of je eens op lijn 2 komt kijken.',
   },
@@ -203,5 +204,5 @@ export default {
       { text: 'Vrije uren zijn pas geld na een besluit.', lessons: ['pm.land.savings', 'pm.land.benefits'] },
     ],
   },
-  sources: ['See sources.md in this folder.'],
+  sources: ['docs/superpowers/content/drafts/cases/pm.case.omstellen/sources.md'],
 };
