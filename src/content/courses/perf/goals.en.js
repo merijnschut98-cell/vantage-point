@@ -296,7 +296,7 @@ export default {
      "id": "range",
      "title": "Range and action line",
      "teach": [
-      "Use a target range, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the action line (trigger): the level at which we stop and look for a cause, such as any week below 80%. Choosing that line is in the lesson Where do you set the action line? in the module Variation and decisions."
+      "Use a target range, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the action line (trigger): the level at which we stop and look for a cause, such as any week below 80%. To choose that line, see the lesson Where do you set the action line? in the module Variation and decisions."
      ],
      "why": [
       "No two weeks are alike. A band with a separate lower limit tells you when to leave things alone and when to act."
