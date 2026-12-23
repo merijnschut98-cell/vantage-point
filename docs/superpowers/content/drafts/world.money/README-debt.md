@@ -1,5 +1,7 @@
 # world.money, topic "Rente, schuld en de staat" (reviewed 23 December)
 
+> After the final review (23 December 2026) the live files lead: `src/content/courses/world/money.nl.js` and `money.en.js`. The draft lesson files in this folder were not updated; what changed is in `docs/superpowers/content/reviews/world.money-final-review.md`.
+
 Files: `debt.nl.js`, `debt.en.js`, `debt.openers.js` (levels 2 to 4). When wired, the lessons are appended to `src/content/courses/world/money.nl.js` and `money.en.js`, the openers go into `openers.world.js`.
 
 ## Lessons
@@ -57,6 +59,8 @@ questions: { 'world.money.loan': 6, 'world.money.budget': 6, 'world.money.bonds'
 | Blanchard: debt may have little cost if safe rates stay below growth; warns of risk premia; no plea for more debt | burden | Blanchard, PIIE WP 19-4, https://www.piie.com/sites/default/files/documents/wp19-4.pdf |
 | 90% threshold, the original finding (median about 1% lower above 90%), the errors admitted, corrected figures still lowest above 90% but without the drop; the authors' 2010 note that 89 against 91 is no cliff | burden | Reinhart and Rogoff, Errata, 5 May 2013, https://carmenreinhart.com/wp-content/uploads/2020/04/36_data.pdf |
 | 2.2% instead of -0.1%; critics find modestly lower growth | burden | Herndon, Ash and Pollin, PERI WP 322, https://peri.umass.edu/wp-content/uploads/joomla/images/WP322.pdf |
+| The Excel formula left out five of the twenty countries | burden | The Conversation, 22 April 2013, https://theconversation.com/the-reinhart-rogoff-error-or-how-not-to-excel-at-economics-13646 (final review, 23 December 2026; the PERI page could not be opened again then) |
+| Germany 2025: GDP in money +3.3% (4,386.9 to 4,529.7 billion) against a ten-year rate of 2.6% | burden | Eurostat nama_10_gdp and irt_lt_mcby_a, https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp (final review, 23 December 2026) |
 | Central banks may not buy debt directly from governments | burden | Article 123 TFEU, https://publications.europa.eu/resource/celex/12016E123 |
 | ECB bought government bonds on the market (asset purchase programme) | burden | ECB, https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/app.en.html |
 | Friedman 1970 quote; velocity swings | burden | St. Louis Fed (Nov 2026), https://www.stlouisfed.org/on-the-economy/2026/nov/does-money-supply-growth-predict-us-inflation |

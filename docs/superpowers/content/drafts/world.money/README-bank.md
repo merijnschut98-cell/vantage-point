@@ -15,6 +15,8 @@ Facts in an item rest on the lesson sentence named in the table (sources of the 
 
 Reviewed 23 December 2026 (`reviews/world.money-bank-review.md`): chart values compared again with the four Eurostat series, all equal.
 
+Final review, 23 December 2026: the options of b11 and b33 are all measured now (before, only the right one was), and b37 says “not yet, the common rule” instead of a flat “no”. The bank files here equal the live ones.
+
 ## Items
 
 | Id | Topic | Level | Kind | Idea tested | Source |

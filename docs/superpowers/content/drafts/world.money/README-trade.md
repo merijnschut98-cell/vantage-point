@@ -1,5 +1,7 @@
 # world.money, topic "Handel" / "Trade" (draft)
 
+> After the final review (23 December 2026) the live files lead: `src/content/courses/world/money.nl.js` and `money.en.js`. The draft lesson files in this folder were not updated; what changed is in `docs/superpowers/content/reviews/world.money-final-review.md`.
+
 Fourth topic of Wereldkennis / World knowledge (spec `docs/superpowers/specs/2026-12-18-the-world-design.md`, 2.3). Four lessons in parts, nl and en with the same shape and key positions.
 
 Files: `trade.nl.js`, `trade.en.js`, `trade.openers.js` (levels 2 to 4). When wired, the lessons are appended to `src/content/courses/world/money.{nl,en}.js` and the openers to `openers.world.js`.
@@ -66,6 +68,10 @@ Links, not repeated: make-or-buy and total cost of a supplier are in `eng.cost`;
 | At most 65% of a strategic raw material from one third country, benchmark 2030 | geo | European Commission, https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials/critical-raw-materials-act_en |
 | China shock: local wages and work down, one quarter of the fall in US manufacturing employment, 1990-2007 | geo | Autor, Dorn, Hanson 2013, https://www.ddorn.net/papers/Autor-Dorn-Hanson-ChinaSyndrome.pdf |
 | Against all US exports: net -0.2 to -0.3 million jobs 1991-2007, roughly balanced to 2011 | geo | Feenstra, Ma, Xu, 2017, https://conference.nber.org/conf_papers/f100632.pdf |
+| 25% US duty on light trucks since 1964, after European duties on chicken | tariffs | https://en.wikipedia.org/wiki/Chicken_tax and https://fee.org/articles/how-a-chicken-tax-has-protected-the-big-three-automakers-from-competition-for-decades/ (final review, 23 December 2026; secondary sources) |
+| Ford, vans from Turkey with temporary rear seats, 2.5% instead of 25%, settled for $365 million in March 2024, admits no liability | tariffs | https://www.carscoops.com/2024/03/ford-pays-u-s-365-million-to-settle-chicken-tax-dispute-on-turkish-made-transit-vans/ and https://www.clickondetroit.com/news/local/2024/03/11/ford-to-pay-365m-after-putting-fake-seats-in-vans-to-get-lower-duty-rate-during-import/ (final review; the justice.gov page would not open here) |
+| 80 countries and customs territories restricted exports because of COVID-19, mostly medical supplies | shocks | WTO, 23 April 2020, https://www.wto.org/english/news_e/news20_e/rese_23apr20_e.htm (final review) |
+| New US chip rules on 2 December 2024, the day before the Chinese ban | geo | BIS, https://www.bis.gov/press-release/commerce-strengthens-export-controls-restrict-chinas-capability-produce-advanced-semiconductors-military (final review) |
 
 Textbook ideas without their own source: trade balance, export and import of services, economies of scale, free trade area against customs union, rules of origin, single market, gains and losses unevenly spread, buffer and second supplier.
 

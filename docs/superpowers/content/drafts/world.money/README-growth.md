@@ -1,5 +1,7 @@
 # world.money, topic "Groei en werk" / "Growth and work" (draft)
 
+> After the final review (23 December 2026) the live files lead: `src/content/courses/world/money.nl.js` and `money.en.js`. The draft lesson files in this folder were not updated; what changed is in `docs/superpowers/content/reviews/world.money-final-review.md`.
+
 Third topic of the level proposal in the spec (2.3). Four lessons, 4 opening guesses, 24 recall and 8 practice questions per language.
 
 Files: `growth.nl.js`, `growth.en.js`, `growth.openers.js` (levels 2 to 4). When wired, the lessons are appended to `src/content/courses/world/money.nl.js` and `money.en.js`.
@@ -62,6 +64,8 @@ Dated facts: closed periods only, and final years where CBS has them (GDP and de
 | Open online survey, May 2021, spread through newsletters and organisations, 327 respondents: 48.7 dashboard, 5.9 one number, 45.4 both | broad | ESB, 25 Aug 2021, https://esb.nu/economen-vinden-sturen-op-welvaart-in-praktijk-nog-lastig/ |
 | A single headline figure draws attention and compares easily; large dashboards are heterogeneous (par. 135); shifting emphasis does not mean dismissing GDP | broad | Stiglitz report (above) |
 | Van den Bergh: alternatives do not repair GDP's gaps; no need for an aggregate progress figure in rich countries | broad | ESB, 11 April 2019, https://esb.nu/het-bbp-vervangen-door-een-brede-welvaartsmaat-is-moeilijk-en-onnodig/ |
+| GDP is also a sum of incomes: pay, taxes on production less subsidies, operating surplus and mixed income | gdp | Eurostat glossary, https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Income_approach (final review, 23 December 2026) |
+| Ireland 2015: +26%, assets (mainly intellectual property) moved there, “leprechaun economics” (Krugman), extra measure | broad | Irish Times, https://www.irishtimes.com/business/economy/cso-to-remove-leprechaun-from-economic-statistics-1.2962243 (final review; the figure was revised later, the lesson says “26 percent” for the first reports) |
 
 Textbook ideas without a source of their own: added value avoids double counting; volume against price; GDP per head; more hours or more per hour; a share can fall while the amount rises.
 

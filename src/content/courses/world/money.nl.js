@@ -1809,7 +1809,7 @@ export default {
           title: 'Wat het bbp niet ziet',
           teach: [
             'De commissie-Stiglitz wees in 2009 op gaten. Files kunnen het bbp verhogen. Vervuilde lucht zit er niet in. En stijgt het gemiddelde terwijl de ongelijkheid flink toeneemt, dan kunnen de meeste mensen erop achteruitgaan.\n\nNutteloos wordt het bbp daar niet van: het is de meest gebruikte maat voor economische activiteit, met internationale afspraken over de berekening.',
-            'Ierland maakte in 2015 iets vreemds mee: de economie groeide er volgens het CBS van dat land met 26 procent. Harder werken was de oorzaak niet. Grote internationale bedrijven hadden vooral patenten en ander bezit op papier naar Ierland verplaatst, en de opbrengst telde daar mee.\n\nEconoom Paul Krugman noemde het ‘leprechaun economics’, naar de kabouter met de pot goud. Ierland maakte daarna een extra maat die zulke posten eruit haalt.',
+            'Ierland maakte in 2015 iets vreemds mee: de economie groeide er volgens de cijfers van toen met 26 procent. Harder werken was de oorzaak niet. Grote internationale bedrijven hadden vooral patenten en ander bezit op papier naar Ierland verplaatst, en de opbrengst telde daar mee.\n\nEconoom Paul Krugman noemde het ‘leprechaun economics’, naar de kabouter met de pot goud. Ierland maakte daarna een extra maat die zulke posten eruit haalt.',
           ],
           why: [
             'Het bbp is gemaakt om productie te meten. Wie er het welzijn uit afleest, vraagt iets waarvoor het niet is gebouwd.',

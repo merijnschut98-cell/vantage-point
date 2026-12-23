@@ -1808,7 +1808,7 @@ export default {
           title: 'What GDP does not see',
           teach: [
             'The Stiglitz commission pointed to gaps in 2009. Traffic jams can raise GDP. Dirty air is not in it. And if the average rises while inequality grows sharply, most people can end up worse off.\n\nThat does not make GDP useless: it is the most widely used measure of economic activity, with international rules for calculating it.',
-            'Something odd happened to Ireland in 2015: according to its statistics office the economy grew by 26 percent. Harder work was not the cause. Large international companies had moved mostly patents and other assets to Ireland on paper, and the proceeds counted there.\n\nThe economist Paul Krugman called it “leprechaun economics”, after the gnome with the pot of gold. Ireland then made an extra measure that takes such items out.',
+            'Something odd happened to Ireland in 2015: by the figures of the time the economy grew by 26 percent. Harder work was not the cause. Large international companies had moved mostly patents and other assets to Ireland on paper, and the proceeds counted there.\n\nThe economist Paul Krugman called it “leprechaun economics”, after the gnome with the pot of gold. Ireland then made an extra measure that takes such items out.',
           ],
           why: [
             'GDP was built to measure production. Reading wellbeing from it asks for something it was not made for.',

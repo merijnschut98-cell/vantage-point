@@ -1,5 +1,7 @@
 # world.money, topic "Geld en inflatie" (draft)
 
+> After the final review (23 December 2026) the live files lead: `src/content/courses/world/money.nl.js` and `money.en.js`. The draft lesson files in this folder were not updated; what changed is in `docs/superpowers/content/reviews/world.money-final-review.md`.
+
 First topic of Wereldkennis (spec `docs/superpowers/specs/2026-12-18-the-world-design.md`, pilot D3). Four lessons, each split into parts, nl and en with the same shape and key positions.
 
 Files: `inflation.nl.js`, `inflation.en.js`, `openers.world.js` (levels 2 to 4). When wired, the two lesson files become `src/content/courses/world/money.nl.js` and `money.en.js`; later topics are appended to the same files.
@@ -38,6 +40,7 @@ Files: `inflation.nl.js`, `inflation.en.js`, `openers.world.js` (levels 2 to 4).
 | October 2023: all prices -0.4%, food (CPI011000, without drinks) +7.9%, energy -58.1%, against a year earlier | money pre | CBS StatLine 86141NED, https://opendata.cbs.nl/ODataApi/odata/86141NED |
 | Weights 2026: food 10,558, imputed rent 12,222, energy 3,459 (gas, electricity, district heating), motor fuels 2,497 (of 100,000) | measure | same table |
 | Annual inflation 2022 10.0, 2023 3.8, 2025 3.3 | money, measure, tradeoffs | CBS StatLine 70936ned, https://opendata.cbs.nl/ODataApi/odata/70936ned |
+| Note: the new series 86141NED (2025 = 100) gives 3.2 for 2025, the published 2015 = 100 series 3.3. The lessons use the published 3.3 | money, tradeoffs | CBS StatLine 86141NED and 83131NED (final review, 23 December 2026) |
 | 2022: CPI 10.0, HICP 11.6; the HICP leaves out the owned home | measure | CBS, "Inflatie 10 procent in 2022", https://www.cbs.nl/item?amp=&sc_itemid=5f0fc8ae-c18a-4bbf-bfac-3f3a19250f93&sc_lang=nl-nl |
 | Rents +3.0% in July 2022 (against energy) | measure (why) | CBS, https://www.cbs.nl/nl-nl/nieuws/2022/31/inflatie-stijgt-naar-10-3-procent-in-juli |
 | Sept 2022 14.5%, without energy and motor fuels 6.5% | measure | CBS, https://www.cbs.nl/nl-nl/nieuws/2022/40/inflatie-stijgt-naar-14-5-procent-in-september |
@@ -62,8 +65,9 @@ Files: `inflation.nl.js`, `inflation.en.js`, `openers.world.js` (levels 2 to 4).
 | Demand primary, also in the euro area | tradeoffs | Paper for the ECB Forum in Sintra (2024), https://www.ecb.europa.eu/pub/pdf/sintra/ecb.forumcentbankpub2024_Primiceri_paper.en.pdf |
 | Euro area since early 2022: profits 45%, import costs about 40%, labour 25%, taxes slightly negative | tradeoffs (in words) | IMF blog (June 2023), https://www.imf.org/en/Blogs/Articles/2023/06/26/europes-inflation-outlook-depends-on-how-corporate-profits-absorb-wage-gains |
 | Debate 2% versus 3% or a range | tradeoffs | OFCE blog (April 2024), https://www.ofce.sciences-po.fr/blog2024/en/2024/20240404_CBFS/index.html |
+| Blanchard argues that 3% may be the right target | tradeoffs | PIIE, https://www.piie.com/blogs/realtime-economics/piies-most-read-content-2022 (opened in the final review, 23 December 2026) |
 
-Views and their holders: for 3% "among others a former IMF chief economist" (Blanchard, named in the OFCE text; not named in the lesson); the credibility objection and the range are as OFCE reports them. Textbook ideas without a source of their own, kept because no economist disputes them: disinflation and deflation, purchasing power, one currency has one rate, demand against supply shock, wage-price spiral. "People delay purchases when prices fall" is softened to "may".
+Views and their holders: for 3% "among others a former IMF chief economist" (Blanchard, named in the OFCE text and, since the final review, in the lesson); the credibility objection and the range are as OFCE reports them. Textbook ideas without a source of their own, kept because no economist disputes them: disinflation and deflation, purchasing power, one currency has one rate, demand against supply shock, wage-price spiral. "People delay purchases when prices fall" is softened to "may".
 
 Do not use beside each other: agreed wages after inflation for 2023 (-1.6, CBS, which uses the research series for energy) and official inflation for 2023 (3.8). They rest on two methods and seem to contradict each other.
 
