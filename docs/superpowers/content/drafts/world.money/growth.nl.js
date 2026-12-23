@@ -7,11 +7,11 @@ export default {
       title: 'Wat het bbp meet',
       pre: [
         {
-          q: 'Raad eens: in euro’s was de Nederlandse economie in 2025 ongeveer 5 procent groter dan in 2024. Hoeveel meer werd er echt geproduceerd?',
+          q: 'Raad eens: in euro’s was de Nederlandse economie in 2024 ongeveer 6 procent groter dan in 2023. Hoeveel meer werd er echt geproduceerd?',
           hint: 'Denk aan wat er in dat jaar met de prijzen gebeurde.',
-          options: ['Ongeveer evenveel, zo’n 5 procent meer', 'Een stuk minder, nog geen 2 procent meer', 'Nog een stuk meer, ruim 7 procent', 'Niets, de hele stijging kwam door de prijzen'],
-          answer: 'Een stuk minder, nog geen 2 procent meer',
-          why: 'Volgens voorlopige cijfers van het CBS ging het van ongeveer 1.115 naar 1.171 miljard euro. Na aftrek van de prijsstijging bleef 1,6 procent groei over.',
+          options: ['Ongeveer evenveel, zo’n 6 procent meer', 'Veel minder, ongeveer 1 procent meer', 'Nog een stuk meer, ruim 8 procent', 'Niets, de hele stijging kwam door de prijzen'],
+          answer: 'Veel minder, ongeveer 1 procent meer',
+          why: 'Volgens het CBS ging het van ongeveer 1.050 naar 1.115 miljard euro. Na aftrek van de prijsstijging bleef 1,1 procent groei over.',
         },
       ],
       parts: [
@@ -29,7 +29,7 @@ export default {
           id: 'total',
           title: 'Een groot getal',
           teach: [
-            'In 2025 was het Nederlandse bbp ongeveer 1.171 miljard euro. Dat is een voorlopig cijfer van het CBS.\n\nMet het bbp zet je andere bedragen op schaal. De schuld van een land noem je daarom meestal als deel van het bbp. Eind 2025 was de Nederlandse staatsschuld ongeveer 44 procent ervan.',
+            'In 2024 was het Nederlandse bbp volgens het CBS ongeveer 1.115 miljard euro.\n\nMet het bbp zet je andere bedragen op schaal. De schuld van een land noem je daarom meestal als deel van het bbp. Eind 2024 was de Nederlandse staatsschuld ongeveer 44 procent ervan.',
           ],
           why: ['Een bedrag zegt weinig zonder iets om het naast te leggen. Het bbp laat zien hoe groot de economie is die de schuld moet dragen.'],
           simpler: ['Dezelfde schuld is zwaar voor een student en licht voor een groot bedrijf. Daarom zet je hem naast wat er binnenkomt. Voor een land doet het bbp ongeveer die dienst.'],
@@ -53,9 +53,9 @@ export default {
           id: 'outside',
           title: 'Wat niet meetelt',
           teach: [
-            'Kook je zelf, dan telt je werk niet mee. Eet je in een restaurant, dan telt het koken wel. Het bbp meet vooral wat via een markt loopt en een prijs in geld heeft.\n\nEr zijn uitzonderingen. Woon je in een eigen huis, dan telt er een soort huur mee die je aan jezelf betaalt, net als bij de inflatie.',
+            'Kook je zelf, dan telt je werk niet mee. Eet je in een restaurant, dan telt het koken wel. Het bbp meet vooral wat via een markt loopt en een prijs in geld heeft.\n\nEr zijn uitzonderingen. Politie en onderwijs worden niet verkocht, maar tellen mee tegen wat ze kosten. En woon je in een eigen huis, dan telt er een soort huur mee die je aan jezelf betaalt.',
           ],
-          why: ['Voor werk dat niemand verkoopt, is er geen prijs. Het meetellen zou vooral schatten worden.'],
+          why: ['Voor het werk dat je thuis doet, is er geen prijs en geen loon om van uit te gaan. Meetellen zou vooral schatten worden.'],
           simpler: ['Stel dat twee buren elkaars tuin gaan doen en elkaar daarvoor betalen. Het bbp gaat omhoog, terwijl de tuinen er niet anders uitzien dan toen ieder zijn eigen tuin deed.'],
           ask: ['r3', 'r4'],
         },
@@ -80,11 +80,11 @@ export default {
           why: 'Het hout telt al bij de zagerij. De toegevoegde waarde is meer dan de winst: ook zijn loon en de afschrijving van zijn zaag zitten erin.',
         },
         {
-          q: 'Waarom noemt men de staatsschuld meestal als deel van het bbp?',
-          hint: 'Waarmee wil je een schuld vergelijken?',
-          options: ['Dan zie je hoeveel rente de staat dit jaar betaalt', 'Dan zie je welk deel van de schuld bij buitenlanders ligt', 'Dan valt de prijsstijging van dit jaar uit het cijfer weg', 'Dan zie je de schuld naast de economie die hem draagt'],
-          answer: 'Dan zie je de schuld naast de economie die hem draagt',
-          why: 'Een miljard is voor een klein land veel en voor een groot land weinig. Rente en geldschieters zie je in andere cijfers.',
+          q: 'Land A en land B hebben allebei €500 miljard staatsschuld. Het bbp van A is twee keer zo groot als dat van B. Wat klopt?',
+          hint: 'Waar zet je een schuld naast om te zien hoe zwaar hij is?',
+          options: ['Voor B is die schuld lichter te dragen dan voor A', 'Die schuld is voor allebei even zwaar, want het bedrag is gelijk', 'A betaalt over die schuld ongeveer half zoveel rente', 'Voor A is die schuld lichter te dragen dan voor B'],
+          answer: 'Voor A is die schuld lichter te dragen dan voor B',
+          why: 'A heeft twee keer zoveel economie om dezelfde schuld te dragen: als deel van het bbp is de schuld daar half zo groot. Over de rente zegt dat niet genoeg.',
         },
         {
           q: 'Wat maakt de volumegroei van een land hoger? Kies alle juiste.',
@@ -104,7 +104,7 @@ export default {
         {
           q: 'Vul het woord in.',
           kind: 'gap',
-          hint: 'Denk aan de plek waar iets een prijs krijgt.',
+          hint: 'Denk aan het verschil tussen zelf koken en uit eten.',
           text: 'Het bbp meet vooral wat via een ___ loopt.',
           accept: ['markt'],
           choices: ['markt', 'gezin', 'vereniging', 'wet'],
@@ -137,9 +137,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'Aan de lunchtafel zegt een collega: “Het bbp ging in euro’s 5 procent omhoog. Dan maken we dus 5 procent meer spullen.”',
+        scene: 'Aan de lunchtafel zegt een collega: “Het bbp ging in euro’s 6 procent omhoog. Dan maken we dus 6 procent meer spullen.”',
         ask: 'Leg in twee of drie zinnen uit wat er mis is aan die stap.',
-        model: 'Een deel van die 5 procent is prijsstijging. Pas als je die eraf haalt, zie je hoeveel er echt meer is gemaakt. Bij de Nederlandse cijfers over 2025 was dat nog geen 2 procent.',
+        model: 'Een deel van die 6 procent is prijsstijging. Pas als je die eraf haalt, zie je hoeveel er echt meer is gemaakt. In de Nederlandse cijfers over 2024 bleef er ongeveer 1 procent over.',
         rubric: ['Je noemt de prijsstijging', 'Je noemt volumegroei of echt meer gemaakt', 'Je zegt het zonder de ander af te kappen'],
       },
       sayIt: 'Leg in twintig seconden uit waarom het bbp omhoog kan gaan als twee buren elkaars tuin gaan doen.',

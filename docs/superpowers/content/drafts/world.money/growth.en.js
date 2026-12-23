@@ -7,11 +7,11 @@ export default {
       title: 'What GDP measures',
       pre: [
         {
-          q: 'Take a guess: counted in euros, the Dutch economy was about 5 percent bigger in 2025 than in 2024. How much more was actually produced?',
+          q: 'Take a guess: counted in euros, the Dutch economy was about 6 percent bigger in 2024 than in 2023. How much more was actually produced?',
           hint: 'Think of what happened to prices that year.',
-          options: ['About as much, some 5 percent more', 'Far less, not even 2 percent more', 'Even more, well over 7 percent', 'Nothing, the whole rise came from prices'],
-          answer: 'Far less, not even 2 percent more',
-          why: 'On provisional figures from Statistics Netherlands (CBS), it went from about €1,115 billion to €1,171 billion. With price rises taken out, 1.6 percent growth remained.',
+          options: ['About as much, some 6 percent more', 'Far less, about 1 percent more', 'Even more, well over 8 percent', 'Nothing, the whole rise came from prices'],
+          answer: 'Far less, about 1 percent more',
+          why: 'According to Statistics Netherlands (CBS), it went from about €1,050 billion to €1,115 billion. With price rises taken out, 1.1 percent growth remained.',
         },
       ],
       parts: [
@@ -29,7 +29,7 @@ export default {
           id: 'total',
           title: 'A very large number',
           teach: [
-            'In 2025 Dutch GDP was about €1,171 billion. That is a provisional figure from CBS.\n\nGDP is used to put other amounts to scale. A country’s debt is usually given as a share of GDP. At the end of 2025 Dutch government debt was about 44 percent of it.',
+            'In 2024 Dutch GDP was about €1,115 billion, according to CBS.\n\nGDP is used to put other amounts to scale. A country’s debt is usually given as a share of GDP. At the end of 2024 Dutch government debt was about 44 percent of it.',
           ],
           why: ['An amount says little without something to set it against. GDP shows how big the economy is that has to carry the debt.'],
           simpler: ['The same debt is heavy for a student and light for a large firm. So you set it next to what comes in. For a country, GDP does roughly that job.'],
@@ -53,9 +53,9 @@ export default {
           id: 'outside',
           title: 'What does not count',
           teach: [
-            'If you cook at home, your work is not counted. If you eat in a restaurant, the cooking is. GDP mainly measures what goes through a market and has a price in money.\n\nThere are exceptions. If you own your home, a kind of rent that you pay to yourself is counted, just as with inflation.',
+            'If you cook at home, your work is not counted. If you eat in a restaurant, the cooking is. GDP mainly measures what goes through a market and has a price in money.\n\nThere are exceptions. Police and schools are not sold, but they count at what they cost. And if you own your home, a kind of rent that you pay to yourself is counted.',
           ],
-          why: ['Work that nobody sells has no price. Counting it would mostly mean guessing.'],
+          why: ['The work you do at home has no price and no wage to go by. Counting it would mostly mean guessing.'],
           simpler: ['Say two neighbours start doing each other’s gardens and pay each other for it. GDP goes up, although the gardens look no different from when each did their own.'],
           ask: ['r3', 'r4'],
         },
@@ -80,11 +80,11 @@ export default {
           why: 'The wood is already counted at the sawmill. Added value is more than profit: his wages and the wear on his saw are in it too.',
         },
         {
-          q: 'Why is government debt usually given as a share of GDP?',
-          hint: 'What would you want to compare a debt with?',
-          options: ['It shows how much interest the state pays this year', 'It shows what share of the debt is held abroad', 'It takes this year’s price rise out of the figure', 'It shows the debt next to the economy that carries it'],
-          answer: 'It shows the debt next to the economy that carries it',
-          why: 'A billion is a lot for a small country and little for a large one. Interest and lenders show up in other figures.',
+          q: 'Country A and country B both have €500 billion of government debt. The GDP of A is twice that of B. What is true?',
+          hint: 'What do you set a debt against to see how heavy it is?',
+          options: ['That debt is easier for B to carry than for A', 'That debt weighs the same on both, as the amount is equal', 'A pays roughly half as much interest on that debt', 'That debt is easier for A to carry than for B'],
+          answer: 'That debt is easier for A to carry than for B',
+          why: 'A has twice as much economy to carry the same debt: as a share of GDP its debt is half as big. That says too little about the interest.',
         },
         {
           q: 'What raises a country’s volume growth? Choose all that apply.',
@@ -104,7 +104,7 @@ export default {
         {
           q: 'Fill in the word.',
           kind: 'gap',
-          hint: 'Think of the place where something gets a price.',
+          hint: 'Think of the difference between cooking at home and eating out.',
           text: 'GDP mainly measures what goes through a ___.',
           accept: ['market'],
           choices: ['market', 'family', 'club', 'law'],
@@ -122,8 +122,8 @@ export default {
         {
           q: 'A client proudly reports 4 percent more sales. The prices of its products also went up 4 percent. What happened to output?',
           hint: 'Split sales into a number and a price.',
-          options: ['It grew by about 4 percent', 'It grew by about 8 percent', 'Per head it stayed about the same', 'It shrank by about 4 percent'],
-          answer: 'Per head it stayed about the same',
+          options: ['It grew by about 4 percent', 'It grew by about 8 percent', 'It stayed about the same', 'It shrank by about 4 percent'],
+          answer: 'It stayed about the same',
           why: 'The whole rise in sales comes from the price. The number of products stayed about the same, so there is no growth in volume.',
         },
         {
@@ -137,9 +137,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'At lunch a colleague says: “GDP went up 5 percent in euros. So we are making 5 percent more stuff.”',
+        scene: 'At lunch a colleague says: “GDP went up 6 percent in euros. So we are making 6 percent more stuff.”',
         ask: 'Explain in two or three sentences what is wrong with that step.',
-        model: 'Part of that 5 percent is price rises. Only when you take those out do you see how much more was really made. In the Dutch figures for 2025 that was not even 2 percent.',
+        model: 'Part of that 6 percent is price rises. Only when you take those out do you see how much more was really made. In the Dutch figures for 2024 about 1 percent was left.',
         rubric: ['You mention the price rise', 'You mention volume growth or really making more', 'You say it without shutting the other person down'],
       },
       sayIt: 'Explain in twenty seconds why GDP can go up when two neighbours start doing each other’s gardens.',
