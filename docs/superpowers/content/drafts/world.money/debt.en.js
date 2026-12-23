@@ -369,10 +369,17 @@ export default {
           id: 'ecb',
           title: 'The bank that can step in',
           teach: [
-            'In July 2012 the ECB president said the bank would, within its mandate, do whatever it took to save the euro. Rates then fell.\n\nSince 2022 the ECB also has a tool, the TPI, to buy bonds when markets get unsettled without good reason. Conditions apply, such as sustainable public finances.\n\nNot everyone likes this. In 2015, as the ECB began large-scale bond buying, the German central bank warned that such a buyer eases the pressure on governments to fix their budgets.',
+            'In July 2012 the ECB president said the bank would, within its mandate, do whatever it took to save the euro. Rates then fell.\n\nSince 2022 the ECB also has a tool, the TPI, to buy bonds when markets get unsettled without good reason. Conditions apply, such as sustainable public finances.',
+            'Not everyone likes this. In 2015, as the ECB began large-scale bond buying, the German central bank warned that such a buyer eases the pressure on governments to fix their budgets.',
           ],
-          why: ['A buyer with deep pockets standing by removes the fear that nobody will lend any more. Sometimes the threat alone is enough.'],
-          simpler: ['If a rich uncle promises to help in a panic, the queue at the bank gets shorter by itself, often without him paying a thing.'],
+          why: [
+            'A buyer with deep pockets standing by removes the fear that nobody will lend any more. Sometimes the threat alone is enough.',
+            'A rising rate is also a warning to a government. If a buyer takes it away, the hurry to cut or reform may fade.',
+          ],
+          simpler: [
+            'If a rich uncle promises to help in a panic, the queue at the bank gets shorter by itself, often without him paying a thing.',
+            'Say you are sure that uncle will always step in. You may then watch your own spending less closely, because the bill will be sorted out anyway.',
+          ],
           ask: ['r4'],
         },
         {

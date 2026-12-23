@@ -369,10 +369,17 @@ export default {
           id: 'ecb',
           title: 'De bank die kan ingrijpen',
           teach: [
-            'In juli 2012 zei de president van de ECB dat de bank binnen haar mandaat alles zou doen om de euro te bewaren. Daarna daalden de rentes weer.\n\nSinds 2022 heeft de ECB ook een instrument, TPI, om obligaties te kopen als de markt ongegrond onrustig wordt. Daar gelden voorwaarden voor, zoals houdbare overheidsfinanciën.\n\nNiet iedereen is daar gerust op. De Duitse centrale bank waarschuwde in 2015, toen de ECB grootschalig staatsobligaties ging kopen, dat zo’n koper de druk op regeringen kan verlagen om hun begroting op orde te brengen.',
+            'In juli 2012 zei de president van de ECB dat de bank binnen haar mandaat alles zou doen om de euro te bewaren. Daarna daalden de rentes weer.\n\nSinds 2022 heeft de ECB ook een instrument, TPI, om obligaties te kopen als de markt ongegrond onrustig wordt. Daar gelden voorwaarden voor, zoals houdbare overheidsfinanciën.',
+            'Niet iedereen is daar gerust op. De Duitse centrale bank waarschuwde in 2015, toen de ECB grootschalig staatsobligaties ging kopen, dat zo’n koper de druk op regeringen kan verlagen om hun begroting op orde te brengen.',
           ],
-          why: ['Een koper met veel geld die klaarstaat, haalt de angst weg dat niemand meer wil lenen. Soms is de dreiging al genoeg.'],
-          simpler: ['Als een rijke oom belooft dat hij bij paniek bijspringt, wordt de rij bij de bank vanzelf korter, vaak zonder dat hij iets betaalt.'],
+          why: [
+            'Een koper met veel geld die klaarstaat, haalt de angst weg dat niemand meer wil lenen. Soms is de dreiging al genoeg.',
+            'Een stijgende rente is ook een waarschuwing aan een regering. Neemt een koper die weg, dan kan de haast om te bezuinigen of te hervormen afnemen.',
+          ],
+          simpler: [
+            'Als een rijke oom belooft dat hij bij paniek bijspringt, wordt de rij bij de bank vanzelf korter, vaak zonder dat hij iets betaalt.',
+            'Stel dat je zeker weet dat die oom altijd bijspringt. Dan let je misschien minder goed op wat je zelf uitgeeft, want de rekening komt toch wel goed.',
+          ],
           ask: ['r4'],
         },
         {
