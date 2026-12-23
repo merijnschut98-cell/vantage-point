@@ -50,3 +50,14 @@ Facts in an item rest on the lesson sentence named in the table (sources of the 
 | b31 | trade | 3 | mc | wat een voorstander van de Chips Act over het OESO-model zou zeggen | lesson shocks: “Gericht een paar kritieke producten beschermen is daarmee niet getest.” |
 | b32 | trade | 4 | all | wat maakt een schakel tot chokepoint | lesson geo: “Zo'n schakel heet een chokepoint: wie hem beheerst, kan anderen de toegang ontzeggen.” |
 | b33 | trade | 4 | best | China-schok: periode en landsaldo verbergen verlies op plekken | lesson geo: “Per saldo: 0,2 tot 0,3 miljoen banen minder tot 2007, en tot 2011 ongeveer in evenwicht.” |
+| b34 | growth | 1 | mc, sum, playful | toegevoegde waarde bij een brouwer (simpele som, speels) | lesson gdp: “Het telt alleen wat ieder bedrijf toevoegt.” |
+| b35 | growth | 1 | all | wat wel en niet in het bbp telt | lesson gdp: “Het bbp meet vooral wat via een markt loopt en een prijs in geld heeft.” |
+| b36 | growth | 1 | mc, chart | grafiek: groei per inwoner naast groei van het geheel | Chart: Eurostat nama_10_gdp and nama_10_pc (4) |
+| b37 | growth | 2 | mc | één krimpkwartaal en een eerste raming zijn geen recessie | lesson cycle: “Een eerste cijfer is een snelle raming, en het CBS stelt het later bij.” |
+| b38 | growth | 2 | match | werkend, werkloos of buiten de beroepsbevolking | lesson cycle: “De beroepsbevolking is iedereen die werkt of werkloos is.” |
+| b39 | growth | 2 | mc, sum | productiviteit per uur vergelijken (simpele som) | lesson cycle: “Arbeidsproductiviteit is wat er per gewerkt uur wordt gemaakt.” |
+| b40 | growth | 3 | mc | arbeidsinkomensquote gaat over de marktsector | lesson wages: “Overheid, zorg en onderwijs horen niet bij de marktsector.” |
+| b41 | growth | 3 | mc | krapte aflezen uit vacatures per honderd werklozen | lesson wages: “Krapte betekent veel vacatures tegenover weinig mensen die zoeken.” |
+| b42 | growth | 3 | order | de stappen van het Baumol-effect | lesson wages: “Stijgen de lonen waar de productiviteit groeit, dan moet de rest mee, anders vertrekt het personeel.” |
+| b43 | growth | 4 | all | wat bbp per inwoner niet laat zien bij een nieuwe fabriek | lesson broad: “Vervuilde lucht zit er niet in.” |
+| b44 | growth | 4 | best | dashboard dat niemand leest: minder delen, niet optellen | lesson broad: “Een dashboard houdt de onderdelen apart: je ziet wat beter en slechter gaat, al leest een groot dashboard lastig.” |
