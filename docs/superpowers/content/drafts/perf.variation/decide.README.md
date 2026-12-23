@@ -28,7 +28,7 @@ All firms, people and figures are made up.
 
 ## The series in `perf.variation.threshold.lines`
 
-Weeks 1 to 12 are the module's base series (average 84.8, drawn 85; limits 77 and 93, provisional). Weeks 13 to 20: 79, 86, 72, 85, 79, 87, 76, 85. Against the lines: weeks 15 (72) and 19 (76) are below the lower limit and so signals; weeks 13 and 17 (79) are inside the limits. Longest run: three, so no run of eight. Line at 80: weeks 13, 15, 17, 19. Line at 74: week 15, so week 19 is a signal without an alarm. The upper limit is not drawn.
+Weeks 1 to 12 are the module's base series (average 84.8, drawn 85; limits 77 and 93, provisional). Weeks 13 to 20: 79, 86, 72, 85, 79, 87, 75, 85. Against the lines: weeks 15 (72) and 19 (75) are below the lower limit and so signals; weeks 13 and 17 (79) are inside the limits. Longest run: three, so no run of eight. Line at 80: weeks 13, 15, 17, 19. Line at 74: week 15, so week 19 is a signal without an alarm. The upper limit is not drawn.
 
 ## Choices
 

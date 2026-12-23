@@ -280,11 +280,11 @@ export default {
           options: [
             '“Vallen er veel in de avond, dan praten we over een extra monteur.”',
             '“Is de telling er, dan kiest de manager samen met de monteurs.”',
-            '“We tellen vier weken, en langer als het beeld nog niet duidelijk is.”',
-            '“Valt de helft of meer in de avond, dan een monteur, anders niet.”',
+            '“Valt de helft of meer in de avond, dan tellen we nog vier weken.”',
+            '“Tien of meer avondstoringen in vier weken: een monteur, anders niet.”',
           ],
-          answer: '“Valt de helft of meer in de avond, dan een monteur, anders niet.”',
-          why: 'Alleen deze regel wijst bij elke uitkomst de keuze aan. Bij “veel” of “dan kiest de manager” begint de discussie pas als het cijfer er is. Zet er nog bij wie telt en voor wanneer.',
+          answer: '“Tien of meer avondstoringen in vier weken: een monteur, anders niet.”',
+          why: 'Alleen deze regel wijst bij elke uitkomst de keuze aan. Bij “veel” of “dan kiest de manager” begint de discussie pas als het cijfer er is, en nog eens tellen kiest niets. Zet er nog bij wie telt.',
         },
       ],
       practice: [

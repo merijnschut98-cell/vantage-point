@@ -280,11 +280,11 @@ export default {
           options: [
             '“If many fall in the evening, we will talk about an extra mechanic.”',
             '“Once the count is in, the manager chooses with the mechanics.”',
-            '“We count for four weeks, and longer if the picture is not clear.”',
-            '“If half or more fall in the evening, a mechanic, otherwise not.”',
+            '“If half or more fall in the evening, we count for four more weeks.”',
+            '“Ten or more evening breakdowns in four weeks: a mechanic, otherwise not.”',
           ],
-          answer: '“If half or more fall in the evening, a mechanic, otherwise not.”',
-          why: 'Only this rule points to a choice whatever comes out. With “many” or “the manager chooses” the discussion starts once the number is in. Add who counts and by when.',
+          answer: '“Ten or more evening breakdowns in four weeks: a mechanic, otherwise not.”',
+          why: 'Only this rule points to a choice whatever comes out. With “many” or “the manager chooses” the discussion starts once the number is in, and counting again chooses nothing. Add who counts.',
         },
       ],
       practice: [

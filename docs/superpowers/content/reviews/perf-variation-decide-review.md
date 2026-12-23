@@ -749,3 +749,52 @@ The README says the lesson admits that no study was found for the agreement befo
 - Proposal, section 2, V3 Expert: part 2 has another Dutch title.
 - When the bank is written: do not use the near miss in a good month (T3) or the evening mechanic (N4) again.
 - At wiring: check the links to `perf.kpis`, `perf.data` and `perf.goals`, which are still drafts.
+
+## Re-review 1
+
+23 Dec 2026. Only the fixes, diff a6a8386e..84c7744c. The author's check gives zero findings, keys stand at 5, 4, 5 and 5. Weeks 13 to 20 recalculated: 13, 15, 17 and 19 below 80; 15 and 19 below 77; only 15 below 74; longest run three. Text, marks, alt text and questions agree. The pictures were rendered at 320 px, light, nl and en (nl looked at): no overlap. The deviations are accepted: "12 valt tussen 5 en 14" / "12 is between 5 and 14" (the old wording claimed something the stem did not say), "because a new order of work does no harm", and the alt text (the extra week 15 is correct; "At action line 80" keeps it within the 30-word limit).
+
+| Lesson | Verdict |
+|---|---|
+| `react` | Approved |
+| `nextdata` | **Changes needed**: 1 Important |
+| `threshold` | Approved, 1 Minor open |
+| `pressure` | Approved |
+
+### RR1. Important. `nextdata` `r3` can be answered by copying the example above it
+
+N2 moved the example into part `rule`, and `r3` (N4) is asked in that part. The example says "valt de helft of meer van de te late klussen op maandag, dan de tweede bus. Anders niet"; the key is the same sentence with other nouns. The new key has another kind of threshold, and one distractor borrows "de helft of meer" with a wrong conclusion.
+
+- **nl**
+  - Old: `'“We tellen vier weken, en langer als het beeld nog niet duidelijk is.”',`
+  - New: `'“Valt de helft of meer in de avond, dan tellen we nog vier weken.”',`
+- **nl, twice**
+  - Old: `“Valt de helft of meer in de avond, dan een monteur, anders niet.”`
+  - New: `“Tien of meer avondstoringen in vier weken: een monteur, anders niet.”`
+- **nl**
+  - Old: begint de discussie pas als het cijfer er is. Zet er nog bij wie telt en voor wanneer.
+  - New: begint de discussie pas als het cijfer er is, en nog eens tellen kiest niets. Zet er nog bij wie telt.
+- **en**
+  - Old: `'“We count for four weeks, and longer if the picture is not clear.”',`
+  - New: `'“If half or more fall in the evening, we count for four more weeks.”',`
+- **en, twice**
+  - Old: `“If half or more fall in the evening, a mechanic, otherwise not.”`
+  - New: `“Ten or more evening breakdowns in four weeks: a mechanic, otherwise not.”`
+- **en**
+  - Old: the discussion starts once the number is in. Add who counts and by when.
+  - New: the discussion starts once the number is in, and counting again chooses nothing. Add who counts.
+
+### RR2. Minor. `threshold`: week 19 barely shows below the lower limit
+
+At 320 px the dot at 76 touches the dotted line at 77 in the lower panel, while the text asks the learner to see it as a signal. At 75 it stands clear; all marks, counts, runs and lesson texts stay the same.
+
+- **decide.pictures.js**
+  - Old: `79, 86, 72, 85, 79, 87, 76, 85`
+  - New: `79, 86, 72, 85, 79, 87, 75, 85`
+- **decide.README.md**
+  - Old: `79, 86, 72, 85, 79, 87, 76, 85`
+  - New: `79, 86, 72, 85, 79, 87, 75, 85`
+  - Old: `19 (76)`
+  - New: `19 (75)`
+
+Both fixes were applied to a scratch copy: every old text was found as often as stated, and the author's check stays at zero findings.

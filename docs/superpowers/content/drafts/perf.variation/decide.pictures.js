@@ -1,7 +1,7 @@
 // perf.variation pictures for topic V3 (decide), DRAFT: plain data like src/content/courses/pictures/*.js; every label occurs in the lesson text. All values are made up; the series is described in decide.README.md.
 const L = (en, nl = en) => ({ en, nl });
 const b12 = [86, 83, 87, 84, 86, 82, 85, 88, 84, 86, 83, 84];
-const weeks = [...b12, 79, 86, 72, 85, 79, 87, 76, 85];
+const weeks = [...b12, 79, 86, 72, 85, 79, 87, 75, 85];
 const series = [{ look: 'solid', label: L('on-time delivery', 'levering op tijd'), values: weeks }];
 const refs = (line) => [
   { role: 'average', at: 85, label: L('average', 'gemiddelde') },
