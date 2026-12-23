@@ -956,3 +956,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | fix perf.dashboards decisions | sonnet | 21 | 1.6 min | 217k | merged |
 | 2026-12-23 | re-review perf.dashboards decisions | sonnet | 20 | 2 min | 175k | approved after 4 small texts |
 | 2026-12-23 | practice test perf.variation (13 charts) | sonnet | 46 | 10.4 min | 140k | in review |
+| 2026-12-23 | review app-update design | fable | 41 | 34 min | 266k | 8 Important, no redesign |
+| 2026-12-23 | review practice test perf.variation | opus | 29 | 5.1 min | 239k | 9 Important, exact texts |
+| 2026-12-23 | fix practice test perf.variation | sonnet | - | - | - | merged |
+| 2026-12-23 | draft perf.dashboards charts | sonnet | 37 | 8.7 min | 293k | in review |
