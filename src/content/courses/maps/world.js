@@ -11,19 +11,18 @@ const sec = (field, rows) => ({ field, label: LABEL[field], rows });
 
 const WIDE = wideLayout('world', [
   sec('world.field.works', [
-    { h: 104, items: [['world.how', 'machine'], ['world.earth', 'pylon'], ['world.history', 'board']] }]),
+    { h: 104, items: [['world.how', 'machine'], ['world.earth', 'road-stop']] }]),
   sec('world.field.society', [
-    { h: 104, items: [['world.money', 'dashboard'], ['world.power', 'gate'], ['world.business', 'handshake']] }]),
+    { h: 104, items: [['world.money', 'dashboard'], ['world.power', 'gate'], ['world.business', 'handshake'], ['world.history', 'contract']] }]),
 ]);
 
-// The phone: rows of two; the third place of a zone gets its own row.
+// The phone: rows of two.
 const PHONE = phoneLayout([
   sec('world.field.works', [
-    { cols: 2, h: 58, items: [['world.how', 'machine'], ['world.earth', 'pylon']] },
-    { cols: 1, h: 58, items: [['world.history', 'board']] }]),
+    { cols: 2, h: 58, items: [['world.how', 'machine'], ['world.earth', 'road-stop']] }]),
   sec('world.field.society', [
     { cols: 2, h: 58, items: [['world.money', 'dashboard'], ['world.power', 'gate']] },
-    { cols: 1, h: 58, items: [['world.business', 'handshake']] }]),
+    { cols: 2, h: 58, items: [['world.business', 'handshake'], ['world.history', 'contract']] }]),
 ]);
 
 export default { ...WIDE, phone: PHONE };

@@ -12,6 +12,7 @@ const { homeSubject } = today;
 const { shownTabs, SUBJECT_TABS } = await import('../src/ui/subjectbar.js');
 const { tourModel } = await import('../src/core/tour.js');
 const { awardFlair, newTitles, newMedals, SUBJECTS_TITLED } = await import('../src/core/flair.js');
+const { dueFor } = await import('../src/ui/flairui.js');
 const { STRINGS } = await import('../src/i18n.js');
 const nl = (await import('../src/content/prompts.nl.js')).default;
 const { mem } = await import('./fixtures/perf-gen.js');
@@ -29,13 +30,17 @@ test('one list of subjects, and World knowledge is in it but not on screen', () 
 
 test('no other file in the app keeps its own list of the subjects', () => {
   const dir = new URL('../src/', import.meta.url);
-  const own = fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.js'))
-    .filter((f) => /\[\s*'(speak|eng|pm|perf)'\s*,\s*'(speak|eng|pm|perf)'\s*,\s*'(speak|eng|pm|perf)'/.test(fs.readFileSync(new URL(f, dir), 'utf8')));
-  assert.deepEqual(own, ['content/courses/index.js']);
+  const files = fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.js')).map((f) => [f.replaceAll('\\', '/'), fs.readFileSync(new URL(f, dir), 'utf8')]);
+  // two subjects side by side is already a list; badges.js: the full-moon badge is about Engineering and Projects only
+  const list = files.filter(([, s]) => /\[\s*'(speak|eng|pm|perf|world)'\s*,\s*'(speak|eng|pm|perf|world)'/.test(s)).map(([f]) => f);
+  assert.deepEqual(list.sort(), ['content/courses/index.js', 'core/badges.js']);
+  // a condition that names them one by one is a list too
+  const chain = files.filter(([, s]) => /=== '(eng|pm|perf|world)' \|\| \w+(?:\.\w+)? === '(eng|pm|perf|world)'/.test(s)).map(([f]) => f);
+  assert.deepEqual(chain.sort(), ['content/courses/validate.js', 'core/tour.js'], 'validate: which subjects need a pushback; tour: the two that are always listed');
 });
 
 test('the six modules are coming, four topics and 16 lessons each', () => {
-  assert.deepEqual(world.map((m) => m.id), ['how', 'earth', 'history', 'money', 'power', 'business'].map((x) => `world.${x}`));
+  assert.deepEqual(world.map((m) => m.id), ['how', 'earth', 'money', 'power', 'business', 'history'].map((x) => `world.${x}`));
   for (const m of world) {
     assert.ok(isComing(m), m.id);
     assert.equal(m.comingTopics.length, 4, m.id);
@@ -50,6 +55,20 @@ test('the six modules are coming, four topics and 16 lessons each', () => {
     assert.equal(STRINGS[lang].subject_world, lang === 'nl' ? 'Wereldkennis' : 'World knowledge');
     assert.ok(STRINGS[lang].welcomeSubject_world);
   }
+});
+
+// Design 2026-12-23 (world history): the module sits after Companies and markets, in the zone Money, power and business.
+test('history has its four topics and stands last, in the second zone', () => {
+  const h = world.find((m) => m.id === 'world.history');
+  assert.deepEqual(h.comingTopics.map((t) => [t.id, t.title.nl, t.title.en]), [
+    ['accel', 'De grote versnelling', 'The great acceleration'],
+    ['empire', 'Rijken en hun einde', 'Empires and their end'],
+    ['wars', 'Twee wereldoorlogen', 'Two world wars'],
+    ['coldwar', 'Koude Oorlog en daarna', 'The Cold War and after'],
+  ]);
+  assert.equal(h.track, 'society');
+  assert.deepEqual(FIELDS.find((f) => f.id === 'world.field.society').modules, ['world.money', 'world.power', 'world.business', 'world.history']);
+  assert.deepEqual(FIELDS.find((f) => f.id === 'world.field.works').modules, ['world.how', 'world.earth']);
 });
 
 test('a coming world module loads empty, its openers file is empty, and each has an intro text', async () => {
@@ -69,6 +88,26 @@ test('nothing on screen shows it: bar, start screen, tour, shown subjects and a 
   if (today.startCards) assert.ok(!today.startCards(defaultState(), '2026-12-23', nl, 'nl', Date.parse('2026-12-23T12:00:00Z')).some((c) => c.subject === 'world'));
   assert.ok(!tourModel(null).some((s) => s.id === 'world'));
   assert.equal(homeSubject({ subject: 'world' }), 'start');
+});
+
+test('what waits in a subject that is not on screen is not in the total of the start screen', () => {
+  // a box of a lesson this version has, filed under a subject that is not on the bar: he could never open it
+  const m = MODULES.find((x) => x.subject === 'perf' && x.lessons.length);
+  const id = m.lessons[0];
+  const box = (subject) => ({ box: 1, due: '2020-01-01', lesson: id, subject, lang: 'nl' });
+  const app = (subject) => ({ state: { ...defaultState(), courseReviews: { [`nl|${id}#r0`]: box(subject) } }, lang: 'nl', t: (k) => k, today: () => '2026-12-23', dueReviews: () => [] });
+  assert.equal(dueFor(app('perf'), 'start'), 1);
+  assert.equal(dueFor(app('perf'), 'start', ['speak', 'eng', 'pm']), 0);
+  assert.equal(dueFor(app('world'), 'start'), 0);
+});
+
+test('every subject on the bar has its icon, its name and its words; a picture where this version has pictures', async () => {
+  const scenes = await import('../src/core/scenes.js');
+  for (const [id, icon] of shownTabs()) {
+    assert.ok(icon, id);
+    for (const lang of ['nl', 'en']) assert.ok(STRINGS[lang][`subject_${id}`] && STRINGS[lang][`welcomeSubject_${id}`], `${lang} ${id}`);
+    for (const table of ['SUBJECT_PICTURES', 'SUBJECT_SCENES']) if (scenes[table]) assert.ok(Object.hasOwn(scenes[table], id), `${table} ${id}`);
+  }
 });
 
 test('one switch opens it: the bar list decides whether and where it shows', () => {
@@ -111,4 +150,23 @@ test('a coming subject earns no title or medal, and a world id names its subject
   assert.ok(!awardFlair(defaultState(), 1).titles.some((t) => t.subject === 'world'));
   assert.equal(subjectOf('world.now.d20261228#r2'), 'world');
   assert.equal(moduleOf('world.now.d20261228#r2'), 'world.now');
+});
+
+test('subject names that reach a prototype are never read as a subject', () => {
+  const hostile = '{"xp":1,"history":[],"ui":{"subject":"constructor","planDraft":{"subject":"__proto__","lessonId":"a.b.c","text":"x"}},'
+    + '"titles":{"__proto__":{"rank":2,"ts":1},"constructor":{"rank":2,"ts":1}},'
+    + '"courses":{"__proto__":{"lessons":{"world.money.x":{"passed":1}},"title":{"rank":4,"ts":1}},"constructor":{"lessons":{}},"world":{"__proto__":{"title":{"rank":4,"ts":1}},"title":{"rank":"<b>","ts":1}}}}';
+  const s = load({ getItem: () => hostile, setItem() {} });
+  assert.deepEqual(Object.keys(s.courses), ALL_SUBJECTS);
+  assert.deepEqual(s.titles, {});
+  assert.deepEqual(s.courses.world.lessons, {});
+  assert.equal('title' in s.courses.world, false);
+  assert.equal('subject' in s.ui || 'planDraft' in s.ui, false);
+  const m = mergeStates(defaultState(), JSON.parse(hostile));
+  assert.deepEqual(Object.keys(m.courses).sort(), [...ALL_SUBJECTS].sort());
+  assert.deepEqual(m.titles, {});
+  assert.equal(m.courses.world.title, undefined);
+  for (const x of [s, m]) for (const o of [x.courses, x.courses.world, x.titles]) assert.equal(Object.getPrototypeOf(o), Object.prototype);
+  assert.equal(homeSubject({ subject: '__proto__' }), 'start');
+  assert.equal(homeSubject({ subject: ['world'] }), 'start');
 });

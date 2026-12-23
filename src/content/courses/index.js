@@ -594,7 +594,8 @@ export const MODULES = [
       { id: 'hold', title: { en: 'Agreements and holding people to them', nl: 'Afspraken en aanspreken' } },
     ],
     topics: [], lessons: [], questions: {} },
-  // World knowledge (design 2026-12-18): six modules, all still to come. Topics of history are a proposal.
+  // World knowledge (design 2026-12-18): six modules, all still to come. The topics and the place of history
+  // are a proposal (design 2026-12-23) that Merijn has not approved yet.
   { id: 'world.how', subject: 'world', track: 'planet', level: 1, coming: true, title: { en: 'How things work', nl: 'Hoe dingen werken' }, blurb: { en: 'Fire, weather, the body and chips: how the things around you work and how to judge a claim about them.', nl: 'Vuur, weer, het lichaam en chips: hoe de dingen om je heen werken en hoe je een bewering erover beoordeelt.' },
     comingTopics: [
       { id: 'fire', title: { en: 'Fire and energy', nl: 'Vuur en energie' } },
@@ -609,14 +610,6 @@ export const MODULES = [
       { id: 'climate', title: { en: 'Climate', nl: 'Klimaat' } },
       { id: 'resources', title: { en: 'Resources and water', nl: 'Grondstoffen en water' } },
       { id: 'people', title: { en: 'People and cities', nl: 'Mensen en steden' } },
-    ],
-    topics: [], lessons: [], questions: {} },
-  { id: 'world.history', subject: 'world', track: 'planet', level: 2, coming: true, title: { en: 'How we got here', nl: 'Hoe we hier kwamen' }, blurb: { en: 'The turning points that shaped the world of today, from the first empires to a united Europe.', nl: 'De keerpunten die de wereld van nu vormden, van de eerste rijken tot het verenigde Europa.' },
-    comingTopics: [
-      { id: 'early', title: { en: 'From farmers to empires', nl: 'Van boeren tot rijken' } },
-      { id: 'exchange', title: { en: 'Trade and colonies', nl: 'Handel en kolonies' } },
-      { id: 'industry', title: { en: 'The Industrial Revolution', nl: 'De industriële revolutie' } },
-      { id: 'century', title: { en: 'The twentieth century', nl: 'De twintigste eeuw' } },
     ],
     topics: [], lessons: [], questions: {} },
   { id: 'world.money', subject: 'world', track: 'society', level: 1, coming: true, title: { en: 'Money and the economy', nl: 'Geld en economie' }, blurb: { en: 'Inflation, interest, growth and trade: what lies behind the economic news.', nl: 'Inflatie, rente, groei en handel: wat er achter het economische nieuws zit.' },
@@ -641,6 +634,14 @@ export const MODULES = [
       { id: 'ownership', title: { en: 'Ownership and the stock market', nl: 'Eigendom en de beurs' } },
       { id: 'chains', title: { en: 'Supply chains and big players', nl: 'Ketens en grote spelers' } },
       { id: 'markets', title: { en: 'Markets and prices', nl: 'Markten en prijzen' } },
+    ],
+    topics: [], lessons: [], questions: {} },
+  { id: 'world.history', subject: 'world', track: 'society', level: 2, coming: true, title: { en: 'How we got here', nl: 'Hoe we hier kwamen' }, blurb: { en: 'Four turning points that shaped the world of today, from the first factories to the years after the Cold War.', nl: 'Vier keerpunten die de wereld van nu vormden, van de eerste fabrieken tot de jaren na de Koude Oorlog.' },
+    comingTopics: [
+      { id: 'accel', title: { en: 'The great acceleration', nl: 'De grote versnelling' } },
+      { id: 'empire', title: { en: 'Empires and their end', nl: 'Rijken en hun einde' } },
+      { id: 'wars', title: { en: 'Two world wars', nl: 'Twee wereldoorlogen' } },
+      { id: 'coldwar', title: { en: 'The Cold War and after', nl: 'Koude Oorlog en daarna' } },
     ],
     topics: [], lessons: [], questions: {} },
 ];
@@ -734,12 +735,12 @@ export const FIELDS = [
     modules: ['perf.rhythm', 'perf.behaviour', 'perf.conversation'] },
   { id: 'world.field.works', subject: 'world',
     title: { en: 'How the world works', nl: 'Hoe de wereld werkt' },
-    blurb: { en: 'How everyday things work, where things are and how the world got to where it is.', nl: 'Hoe alledaagse dingen werken, waar alles ligt en hoe de wereld geworden is wat ze is.' },
-    modules: ['world.how', 'world.earth', 'world.history'] },
+    blurb: { en: 'How everyday things work, and where everything is on the map.', nl: 'Hoe alledaagse dingen werken en waar alles ligt op de kaart.' },
+    modules: ['world.how', 'world.earth'] },
   { id: 'world.field.society', subject: 'world',
     title: { en: 'Money, power and business', nl: 'Geld, macht en bedrijven' },
-    blurb: { en: 'The economy, politics and companies behind the talk at work and the news.', nl: 'De economie, de politiek en de bedrijven achter de gesprekken op het werk en het nieuws.' },
-    modules: ['world.money', 'world.power', 'world.business'] },
+    blurb: { en: 'The economy, politics, companies and history behind the news and the talk at work.', nl: 'De economie, de politiek, de bedrijven en de geschiedenis achter het nieuws en de gesprekken op het werk.' },
+    modules: ['world.money', 'world.power', 'world.business', 'world.history'] },
 ];
 export const fieldOf = (moduleId, fields = FIELDS) => fields.find((f) => f.modules.includes(moduleId)) || null;
 
