@@ -1157,3 +1157,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | home screen design B | sonnet | 77 | 86 min | 363k | review running |
 | 2026-12-23 | model cards design and prototype | opus | 96 | 74 min | 349k | 551 models, 411 cards; six examples |
 | 2026-12-23 | first "Wereld nu" pack | sonnet | 60 | 7 min | 266k | ten items; opus fact check: five need changes |
+| 2026-12-23 | review home screen design B | sonnet | 67 | 48 min | 246k | good; a due "did you use it?" was unreachable, zero-medals note gone; merged for 794 |
