@@ -188,11 +188,12 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
     const o = cleanSpeakOpen(merged.ui.speakOpen);
     if (o) merged.ui.speakOpen = o; else delete merged.ui.speakOpen;
   }
-  // A plan typed on the lesson-done card, not yet turned into a plan (device only).
+  // The way back from a drill to the lesson that started it (device only).
   if ('drillVisit' in merged.ui) {
     const v = cleanVisit(merged.ui.drillVisit);
     if (v) merged.ui.drillVisit = v; else delete merged.ui.drillVisit;
   }
+  // A plan typed on the lesson-done card, not yet turned into a plan (device only).
   const pd = merged.ui.planDraft;
   if ('planDraft' in merged.ui && !(isObject(pd) && ALL_SUBJECTS.includes(pd.subject) && typeof pd.lessonId === 'string' && typeof pd.text === 'string' && pd.text.trim())) delete merged.ui.planDraft;
   if (!validProgramme(merged.programme)) merged.programme = null;

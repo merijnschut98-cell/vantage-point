@@ -76,3 +76,38 @@ test('medals and titles from the old drill groups survive both clients and the f
   assert.equal(a.xp, fx.state.xp);
   assert.deepEqual(a.history, fx.state.history);
 });
+
+test('the module "What you say" opens for someone with a speaking history: nothing is given or lost, on both clients', async () => {
+  const { MODULES, loadModule } = await import('../src/content/courses/index.js');
+  const { applyPart, partQuiz } = await import('../src/core/course.js');
+  const { awardFlair } = await import('../src/core/flair.js');
+  assert.equal(MODULES.find((m) => m.id === 'speak.words').coming, undefined);
+  const now = fx.expected.now;
+  // opening alone: no award, nothing changed
+  const before = awardFlair(newPhone(), now).state;
+  const again = awardFlair(before, now + 1);
+  assert.deepEqual([again.medals, again.speakMedals, again.titles, again.badges], [[], [], [], []]);
+  for (const k of KEPT) assert.deepEqual(again.state[k], fx.state[k], k);
+  // the whole module, every part once
+  const mod = await loadModule('speak', 'speak.words', 'nl');
+  const play = (s, l, i, ts) => applyPart(s, {
+    subject: 'speak', lessonId: l.id, partId: l.parts[i].id, partIds: l.parts.map((p) => p.id),
+    firstTry: Object.fromEntries(partQuiz(l, i, mod).map((q) => [q.id, true])), sure: {}, lang: 'nl',
+  }, '2026-12-24', ts);
+  let s = again.state;
+  for (const l of mod.lessons) l.parts.forEach((_, i) => { s = play(s, l, i, now + 10).state; });
+  s = reloadNew(awardFlair(s, now + 20).state);
+  assert.equal(s.courses.speak.medals['speak.words'].tier, 'silver');
+  // a part once more: no XP and no second award
+  const retake = play(s, mod.lessons[0], 0, now + 30);
+  assert.equal(retake.xp, 0);
+  assert.equal(retake.state.xp, s.xp);
+  assert.deepEqual(awardFlair(retake.state, now + 40).medals, []);
+  // the older phone in between, twice, and back
+  let { local: a, cloud } = syncNew(s, syncable(newPhone()));
+  let b = oldPhone();
+  for (let i = 0; i < 2; i++) { ({ local: b, cloud } = syncOld(b, cloud)); b = reloadOld(b); }
+  a = afterSync(syncNew(a, cloud).local, now + 50);
+  for (const k of [...KEPT, 'courseReviews']) assert.deepEqual(a[k], s[k], k);
+  assert.deepEqual(a.courses.speak, s.courses.speak);
+});
