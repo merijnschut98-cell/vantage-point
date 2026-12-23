@@ -138,12 +138,12 @@ export default {
           q: 'Koppel elk cijfer van een onderdelenfabrikant aan de invalshoek van de scorecard.',
           kind: 'match',
           pairs: [
-            ['Marge per order', 'Financieel'],
-            ['Leverbetrouwbaarheid tegen de gevraagde datum', 'Klant'],
-            ['Uitval in de perslijn', 'Interne processen'],
-            ['Aandeel operators dat zelfstandig kan omstellen', 'Leren en groeien'],
+            ['Kosten per geperst onderdeel', 'Financieel'],
+            ['Klachten over beschadigde onderdelen', 'Klant'],
+            ['Stilstand van de pers door storingen', 'Interne processen'],
+            ['Ingevoerde verbeterideeën van operators', 'Leren en groeien'],
           ],
-          why: 'Marge is wat de aandeelhouders zien, leverbetrouwbaarheid wat de klant merkt, uitval hoort bij hoe het werk loopt, en zelfstandig omstellen bij het vermogen om te blijven verbeteren.',
+          why: 'Kosten raken wat de aandeelhouders zien, beschadigde onderdelen merkt de klant, storingen horen bij hoe het werk loopt, en ideeën van operators bij het vermogen om te blijven verbeteren.',
         },
       ],
       situation: {
@@ -238,7 +238,7 @@ export default {
             'Stop met opdelen waar een team wekelijks op het cijfer kan handelen. Dieper gaan voegt vakjes toe waar niemand iets mee doet.\n\nOver de precieze diepte verschillen adviseurs van mening; de praktische toets is of iemand er deze week iets mee kan.',
           ],
           why: ['Een getekende boom is een vermoeden. Met cijfers per tak zie je waar het resultaat werkelijk van afhangt.', 'De boom verbindt het resultaat met werk. Is die verbinding er, dan kost verder tekenen tijd zonder dat er iets bij komt.'],
-          simpler: ['Denk aan een hoge stroomrekening. Je zoekt niet bij het lampje dat altijd hetzelfde gebruikt, maar bij het apparaat waar het meeste te winnen valt.', 'Denk aan een routebeschrijving. Straat en huisnummer zijn nuttig. Erbij zetten op welke stoeptegel je moet stappen, helpt niemand aankomen.'],
+          simpler: ['Denk aan een hoge stroomrekening. Je kijkt niet alleen bij wat de ene maand meer gebruikt dan de andere. Ook een oude koelkast die elke maand evenveel slurpt, kan de plek zijn waar het meeste te winnen valt.', 'Denk aan een routebeschrijving. Straat en huisnummer zijn nuttig. Erbij zetten op welke stoeptegel je moet stappen, helpt niemand aankomen.'],
           example: {
             kind: 'worked',
             text: 'Een netbeheerder wil de tijd verkorten van de aanvraag van een klant tot een werkende aansluiting voor kleinverbruikers, zoals woningen en kleine winkels. Gemiddeld is dat 26 weken. De stappen lopen na elkaar, en de data laat zien hoe lang elke stap gemiddeld duurt: intake 3 weken, ontwerp en vergunningen 9 weken, wachten op een ploeg 10 weken, uitvoering 1 week, meter plaatsen 3 weken.\n\nStap 1: omdat de stappen na elkaar lopen, is de doorlooptijd hun som: 3 + 9 + 10 + 1 + 3 = 26 weken. Dat is een rekenboom.\n\nStap 2: zoek de grote takken: wachten op een ploeg (10) en ontwerp en vergunningen (9). In de uitvoering (1) valt weinig te halen.\n\nStap 3: deel “wachten op een ploeg” verder op: is het ploegcapaciteit, of klussen die terugkomen omdat ze niet klaar waren? Geef elke stap één eigenaar en één wekelijks teamcijfer, zoals het aandeel klussen dat door de gereedheidscheck (readiness check) komt: een check dat ontwerp, vergunning en materiaal er zijn voordat er een ploeg wordt ingepland.',
@@ -284,7 +284,7 @@ export default {
         },
         {
           q: 'De goede output van een perslijn zakt in sommige weken flink. Over acht weken stonden de uren op 80, het draaiaandeel tussen 58 en 76%, de snelheid op 200 stuks per draaiuur en het aandeel goed op 97 of 98%. Welke tak splits je op om de slechte weken te verklaren?',
-          options: ['De uren, want zonder beschikbare uren komt er niets van de lijn', 'Het draaiaandeel, want daar zit het verschil tussen de weken', 'De snelheid, want sneller draaien geeft direct meer stuks', 'Het aandeel goed, want slechte stuks zijn verspilde tijd'],
+          options: ['De uren, want zonder beschikbare uren komt er niets van de lijn', 'Het draaiaandeel, want daar zit het verschil tussen de weken', 'De snelheid, want sneller draaien maakt een slechte week weer goed', 'Het aandeel goed, want slechte stuks zijn verspilde tijd'],
           answer: 'Het draaiaandeel, want daar zit het verschil tussen de weken',
           why: 'De andere drie staan bijna stil, dus zij maken een week niet goed of slecht. Ze doen er wel toe: een vaste tak die laag staat, kan een goede plek zijn om winst te zoeken. Dat is een andere vraag.',
         },
@@ -296,7 +296,7 @@ export default {
         },
         {
           q: 'Een magazijn tekent twee bomen. De eerste gaat over de kosten per maand: lonen, huur en transport. De tweede gaat over de vraag waarom ervaren medewerkers vertrekken. Welke soort boom past bij welke vraag?',
-          options: ['Voor beide een rekenboom, zodat je van de takken weet hoeveel ze wegen', 'Voor beide een logische boom, omdat een formule ook niet kan kloppen', 'Kosten: een rekenboom, want posten tellen op. Vertrek: een logische boom', 'Kosten: een logische boom, want posten verschillen. Vertrek: een rekenboom'],
+          options: ['Voor beide een rekenboom, zodat je van de takken weet hoeveel ze wegen', 'Voor beide een logische boom, omdat een formule er ook naast kan zitten', 'Kosten: een rekenboom, want posten tellen op. Vertrek: een logische boom', 'Kosten: een logische boom, want posten verschillen. Vertrek: een rekenboom'],
           answer: 'Kosten: een rekenboom, want posten tellen op. Vertrek: een logische boom',
           why: 'Lonen, huur en transport zijn samen echt de kosten. Voor vertrek kun je redenen noemen, maar er is geen som die van die redenen een aantal maakt. Een rekenboom zou daar preciezer lijken dan hij is.',
         },
@@ -528,7 +528,7 @@ export default {
           id: 'gaps',
           title: 'Gaten en eigen vakken',
           teach: [
-            'Loop de kaart ook andersom na: begin bij de doelen in plaats van bij de maatstaven. Een doel zonder enige maatstaf heet een gat.\n\nEen gat valt minder op dan een weescijfer. Een overbodig cijfer komt elke maand langs in het overleg. Wat niet gemeten wordt, staat op geen enkele lijst.',
+            'Loop de kaart ook andersom na: begin bij de doelen in plaats van bij de maatstaven. Een doel zonder enige maatstaf heet een gat.\n\nEen gat valt minder op dan een weescijfer. Een weescijfer komt elke maand langs in het overleg. Wat niet gemeten wordt, staat op geen enkele lijst.',
             'Wat misgaat: een kaart voor de jaarlijkse kick-off die nooit wordt getoetst, en elke directeur die een eigen vak eist. Bouw de kaart vanuit de strategie met het managementteam, niet vanuit de afdelingen. Een afdeling kan eigenaar zijn van een vak; haar andere cijfers blijven in de rapportage.',
           ],
           why: ['Een doel waar geen cijfer onder staat, kan jaren op de kaart blijven zonder dat iemand merkt dat er niets gebeurt.', 'Vakken per afdeling geven een organogram met pijlen. Vakken per doel laten zien wat de strategie van wie vraagt.'],

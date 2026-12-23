@@ -135,12 +135,12 @@ export default {
           q: 'Match each number of a parts manufacturer to the view of the scorecard.',
           kind: 'match',
           pairs: [
-            ['Margin per order', 'Financial'],
-            ['Delivery reliability against the requested date', 'Customer'],
-            ['Scrap on the press line', 'Internal processes'],
-            ['Share of operators who can change over on their own', 'Learning and growth'],
+            ['Cost per pressed part', 'Financial'],
+            ['Complaints about damaged parts', 'Customer'],
+            ['Press stoppages caused by breakdowns', 'Internal processes'],
+            ['Improvement ideas from operators put into use', 'Learning and growth'],
           ],
-          why: 'Margin is what the shareholders see, delivery reliability what the customer notices, scrap belongs to how the work runs, and changing over alone to the ability to keep improving.',
+          why: 'Costs affect what the shareholders see, damaged parts are what the customer notices, breakdowns belong to how the work runs, and operators’ ideas to the ability to keep improving.',
         },
       ],
       situation: {
@@ -232,7 +232,7 @@ export default {
             'Stop splitting where a team can act on the number every week. Going deeper adds boxes that nobody uses.\n\nPractitioners disagree about the exact depth; the practical test is whether someone can do something with it this week.',
           ],
           why: ['A drawn tree is a guess. With numbers for each branch you see what the result really depends on.', 'The tree connects the result to the work. Once that link is there, drawing further costs time and adds nothing.'],
-          simpler: ['Think of a high electricity bill. You do not start with the little lamp that always uses the same, but with the appliance where there is most to gain.', 'Think of directions. Street and house number help. Adding which paving stone to step on gets nobody there any sooner.'],
+          simpler: ['Think of a high electricity bill. You do not only look at what uses more one month than another. An old fridge that gulps the same amount every month can also be where there is most to gain.', 'Think of directions. Street and house number help. Adding which paving stone to step on gets nobody there any sooner.'],
           example: {
             kind: 'worked',
             text: 'A grid operator wants to shorten the time from a customer’s request to a working connection for small users, such as homes and small shops. The average is 26 weeks. The steps run one after another, and the data shows how long each step takes on average: intake 3 weeks, design and permits 9 weeks, waiting for a crew 10 weeks, execution 1 week, meter placement 3 weeks.\n\nStep 1: because the steps run one after another, lead time is their sum: 3 + 9 + 10 + 1 + 3 = 26 weeks. That is a math tree.\n\nStep 2: find the big branches: waiting for a crew (10) and design and permits (9). Execution (1) has little to win.\n\nStep 3: break “waiting for a crew” down further: is it crew capacity, or jobs bounced back because they weren’t ready? Give each step one owner and one weekly team number, such as the share of jobs that pass the readiness check, a check that design, permit and materials are in place before a crew is booked.',
@@ -278,7 +278,7 @@ export default {
         },
         {
           q: 'Good output of a press line drops sharply in some weeks. Over eight weeks the hours stood at 80, the running share between 58 and 76%, the rate at 200 parts per running hour and the good share at 97 or 98%. Which branch do you split to explain the bad weeks?',
-          options: ['The hours, since nothing comes off the line without them', 'The running share, since the weeks differ on that one', 'The rate, since running faster gives more parts at once', 'The good share, since bad parts are wasted time'],
+          options: ['The hours, since nothing comes off the line without them', 'The running share, since the weeks differ on that one', 'The rate, since running faster makes up for a bad week', 'The good share, since bad parts are wasted time'],
           answer: 'The running share, since the weeks differ on that one',
           why: 'The other three hardly move, so they do not make a week good or bad. They still matter: a steady branch that stands low can be a good place to look for gains. That is a different question.',
         },
@@ -519,7 +519,7 @@ export default {
           id: 'gaps',
           title: 'Gaps and boxes of their own',
           teach: [
-            'Go through the map the other way round too: start from the objectives instead of the measures. An objective with no measure at all is called a gap.\n\nA gap is harder to notice than an orphan. A needless number comes up in the meeting every month. What is not measured is on no list at all.',
+            'Go through the map the other way round too: start from the objectives instead of the measures. An objective with no measure at all is called a gap.\n\nA gap is harder to notice than an orphan. An orphan comes up in the meeting every month. What is not measured is on no list at all.',
             'What goes wrong: a map made for the annual kick-off and never tested, and every director demanding a box of their own. Build the map from the strategy with the management team, not from the departments. A department can own a box; its other numbers stay in the report.',
           ],
           why: ['An objective with no number under it can sit on the map for years without anyone noticing that nothing happens.', 'Boxes per department give you an organisation chart with arrows. Boxes per objective show what the strategy asks of whom.'],

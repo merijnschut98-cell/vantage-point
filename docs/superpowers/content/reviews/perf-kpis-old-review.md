@@ -586,3 +586,97 @@ Leave alone: "raad van bestuur" / "the board" in the `activity` situation (`lead
 On a copy with every replacement above, the 45 and the five extra ones: the author's `check.mjs` gives 0 findings over all sixteen lessons (parts, word limits, labels, duplicates, unique terms, nl/en shape and key positions). The slot check reports only the intended differences in text that is not pinned. The module lint is clean in Dutch and has one finding in English, `steer#r1 offtopic`, which is pinned text: give it `lintOk` at wiring, as the author says. `validate.js` and the browser suites do not read drafts and were not run.
 
 Copy and scripts: `/tmp/claude-0/s/442179695426/scratchpad/review-kpis-old/` (`apply.py` applies everything to `copy/`).
+
+## Re-review 1
+
+Commit af43a9a3, read against this review. **Verdict: approved with small texts.**
+
+- All 11 Important and 8 Minor findings are solved in nl and en. The drafts are identical to the checked copy of the first review; no half sentence, doubled word or broken reference found ("this this week" in `lead.en.js` is correct English).
+- New texts: facts and sums hold (100, 110, 121, 133, 146; 10 of 100 and 10 on 90), one defensible answer each, the tree data fit the stem, the cross-reference to "Voorspelt het echt?" exists and teaches the lag.
+- "Directie" and "senior management" fit every changed sentence in `define`, `lead` and `tree`; "raad van bestuur" / "the board" stays where the board is meant.
+- Over the sixteen lessons: 56 terms, no double; 142 questions, no question twice.
+
+Each Old line occurs exactly once in its file (checked); all were applied to a copy and both files still load. Files are in `drafts/perf.kpis/`.
+
+### 1. Minor: tree c3, the Dutch distractor says something else than the English
+"ook niet kan kloppen" reads as "a formula cannot be right either"; the English says it can turn out wrong. Option only, not the key.
+
+`old.nl.js`
+- nl old: `'Voor beide een logische boom, omdat een formule ook niet kan kloppen'`
+- nl new: `'Voor beide een logische boom, omdat een formule er ook naast kan zitten'`
+
+### 2. Minor: tree c1, only the key speaks of the weeks
+Stem "slechte weken", and only the key repeats it (checklist: only the key uses the question's words). Give one distractor the same word with a wrong conclusion.
+
+`old.nl.js`
+- nl old: `'De snelheid, want sneller draaien geeft direct meer stuks'`
+- nl new: `'De snelheid, want sneller draaien maakt een slechte week weer goed'`
+
+`old.en.js`
+- en old: `'The rate, since running faster gives more parts at once'`
+- en new: `'The rate, since running faster makes up for a bad week'`
+
+### 3. Minor: strategymap, part gaps, an orphan is called needless
+An orphan has no arrow, but the reveal below says some are needed by finance or the law.
+
+`old.nl.js`
+- nl old: `Een overbodig cijfer komt elke maand langs in het overleg.`
+- nl new: `Een weescijfer komt elke maand langs in het overleg.`
+
+`old.en.js`
+- en old: `A needless number comes up in the meeting every month.`
+- en new: `An orphan comes up in the meeting every month.`
+
+### 4. Minor: tree, part stop, the simpler text pulls against the repaired card
+The card now says a steady branch can be where most is to gain; "not the lamp that always uses the same" says to skip a steady one.
+
+`old.nl.js`
+- nl old: `Je zoekt niet bij het lampje dat altijd hetzelfde gebruikt, maar bij het apparaat waar het meeste te winnen valt.`
+- nl new: `Je kijkt niet alleen bij wat de ene maand meer gebruikt dan de andere. Ook een oude koelkast die elke maand evenveel slurpt, kan de plek zijn waar het meeste te winnen valt.`
+
+`old.en.js`
+- en old: `You do not start with the little lamp that always uses the same, but with the appliance where there is most to gain.`
+- en new: `You do not only look at what uses more one month than another. An old fridge that gulps the same amount every month can also be where there is most to gain.`
+
+### 5. Minor (carried block, not changed by the script): steer c3 repeats the card pair for pair
+The card just above gives all four examples with their view, so the match is copying. New examples, none used in r4 or c2; the picture and the card stay.
+
+`old.nl.js`
+- nl old: `['Marge per order', 'Financieel'],`
+- nl new: `['Kosten per geperst onderdeel', 'Financieel'],`
+
+`old.nl.js`
+- nl old: `['Leverbetrouwbaarheid tegen de gevraagde datum', 'Klant'],`
+- nl new: `['Klachten over beschadigde onderdelen', 'Klant'],`
+
+`old.nl.js`
+- nl old: `['Uitval in de perslijn', 'Interne processen'],`
+- nl new: `['Stilstand van de pers door storingen', 'Interne processen'],`
+
+`old.nl.js`
+- nl old: `['Aandeel operators dat zelfstandig kan omstellen', 'Leren en groeien'],`
+- nl new: `['Ingevoerde verbeterideeën van operators', 'Leren en groeien'],`
+
+`old.nl.js`
+- nl old: `why: 'Marge is wat de aandeelhouders zien, leverbetrouwbaarheid wat de klant merkt, uitval hoort bij hoe het werk loopt, en zelfstandig omstellen bij het vermogen om te blijven verbeteren.',`
+- nl new: `why: 'Kosten raken wat de aandeelhouders zien, beschadigde onderdelen merkt de klant, storingen horen bij hoe het werk loopt, en ideeën van operators bij het vermogen om te blijven verbeteren.',`
+
+`old.en.js`
+- en old: `['Margin per order', 'Financial'],`
+- en new: `['Cost per pressed part', 'Financial'],`
+
+`old.en.js`
+- en old: `['Delivery reliability against the requested date', 'Customer'],`
+- en new: `['Complaints about damaged parts', 'Customer'],`
+
+`old.en.js`
+- en old: `['Scrap on the press line', 'Internal processes'],`
+- en new: `['Press stoppages caused by breakdowns', 'Internal processes'],`
+
+`old.en.js`
+- en old: `['Share of operators who can change over on their own', 'Learning and growth'],`
+- en new: `['Improvement ideas from operators put into use', 'Learning and growth'],`
+
+`old.en.js`
+- en old: `why: 'Margin is what the shareholders see, delivery reliability what the customer notices, scrap belongs to how the work runs, and changing over alone to the ability to keep improving.',`
+- en new: `why: 'Costs affect what the shareholders see, damaged parts are what the customer notices, breakdowns belong to how the work runs, and operators’ ideas to the ability to keep improving.',`

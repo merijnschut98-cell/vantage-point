@@ -999,4 +999,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | fixes shared phone (I1, I2, M1-M9) | sonnet | 41 | 16.3 min | 214k | 13 commits, 2587 tests, in re-review |
 | 2026-12-23 | review practice test perf.goals | sonnet | 34 | 7.6 min | 333k | 18 Important, 18 Minor, exact texts tried on a copy |
 | 2026-12-23 | review reworked old lessons perf.kpis | opus | 51 | 6.8 min | 319k | 11 Important, 8 Minor, all text, applied by script |
-| 2026-12-23 | fixes practice test perf.goals | sonnet | - | - | - | 36 points plus blind notes, in re-review |
+| 2026-12-23 | fixes practice test perf.goals | sonnet | 28 | 3.2 min | 203k | 36 points plus blind notes, in re-review |
+| 2026-12-23 | re-review reworked old lessons perf.kpis | sonnet | 26 | 4.2 min | 207k | approved after 5 small texts |
