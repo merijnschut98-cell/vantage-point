@@ -1119,3 +1119,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | narration voice test, samples and plan | sonnet | 47 | 44 min | 212k | samples sent to Merijn; Supertonic 3 candidate, Chatterbox too slow |
 | 2026-12-23 | four extra frames in the frame drill | sonnet | 34 | 29 min | 213k | sw-frames 270b983fe, all checks green; opus review waits for a free place |
 | 2026-12-23 | measure and reduce app size | sonnet | - | - | - | app-size 45c2f581e: preload list, 0.4 s sooner first screen; opus review waits |
+| 2026-12-23 | sync tries again by itself, real client browser test | sonnet | - | - | - | sync-retry 3dd9325c0, all checks green; opus review running |
+| 2026-12-23 | question checker repaired, four pm modules gone through | sonnet | - | - | - | lint-all 7dd52d546; findings 475 to 464; opus review running |
+| 2026-12-23 | review question checker and rewritten questions | opus | - | - | - | 3 important; 17 questions repaired; findings 464 to 440; fixes applied on lint-all |
