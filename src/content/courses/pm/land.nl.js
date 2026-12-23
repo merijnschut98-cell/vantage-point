@@ -303,6 +303,7 @@ export default {
         },
         {
           q: 'Een blad bij het station geeft de stappen in volgorde, maar nog geen tempo of voorraadregel. Welke drie elementen horen volgens het Lean Enterprise Institute samen bij standaardwerk?',
+          hint: 'Kijk welke van de drie elementen op het blad ontbreken, en wat je dan nog wel hebt.',
           options: [
             'Takttijd, werkvolgorde en standaard onderhanden werk',
             'Cyclustijd, werkinstructie en standaard onderhanden werk',
@@ -692,6 +693,7 @@ export default {
       recall: [
         {
           q: 'Een project bracht met PDCA de omsteltijd van 40 naar 30 minuten. Drie maanden later is die weer 38 minuten, omdat ploegen terugvallen op hun eigen manier. Welke stap is na de verbetering overgeslagen?',
+          hint: 'De verbetering is gehaald. Welke kant van de twee cycli zorgt dat ze blijft?',
           options: [
             'PDCA nog een keer doorlopen, nu met een scherper doel voor de omsteltijd',
             'Een nieuwe nulmeting en een nieuw projectplan voor de lijn',
@@ -1854,6 +1856,7 @@ export default {
         },
         {
           q: 'Teamleider Kees vult zijn leiderstandaardwerk van vijftien punten elke vrijdag in één keer in. Wat doe je?',
+          hint: 'Denk aan wat er met de vaste ronde gebeurt als die alleen nog vakjes oplevert.',
           options: [
             'Samen terugbrengen tot drie of vier punten die hij echt dagelijks doet',
             'Hem vragen de kaart maandag in te vullen voor de hele week vooruit',
@@ -2031,6 +2034,7 @@ export default {
         },
         {
           q: 'Het team meldt een materiaalprobleem, maar er is geen afspraak over wanneer iets omhoog moet. Wat maakt een escalatieregel compleet?',
+          hint: 'Het team kan het zelf niet oplossen. Wat moet vooraf zijn afgesproken?',
           options: [
             'Een lijst met de managers per tier en hun plaatsvervangers bij afwezigheid',
             'Wanneer het omhoog gaat, en dat het antwoord terugkomt op het teambord',
@@ -2163,11 +2167,11 @@ export default {
           id: 'fatigue',
           title: 'Auditmoeheid',
           teach: [
-            'Pas op voor auditmoeheid (audit fatigue): na een paar maanden worden audits een ritueel. Auditors vinken af vanaf hun bureau, vragen zijn zo bekend dat ze altijd groen zijn, en niemand doet iets met de uitkomst.\n\nSignalen: een uitvoeringsgraad van 100% met nul bevindingen, audits die altijd op hetzelfde tijdstip gebeuren, of een stijgende afkeur bij groene audits. Ververs dan de vragen en laat een hogere laag eens meelopen.',
+            'Pas op voor auditmoeheid (audit fatigue): na een paar maanden worden audits een ritueel. Auditors vinken af vanaf hun bureau, vragen zijn zo bekend dat ze altijd groen zijn, en niemand doet iets met het resultaat.\n\nSignalen: een uitvoeringsgraad van 100% met nul bevindingen, audits die altijd op hetzelfde tijdstip gebeuren, of een stijgende afkeur bij groene audits. Ververs dan de vragen en laat een hogere laag eens meelopen.',
             'Experts twisten over scoren. Sommigen geven elke lijn een percentage en hangen ranglijsten op; anderen zeggen dat dat precies leidt tot gunstig invullen, en kijken liever naar welke bevindingen zijn opgelost.\n\nEen audit gaat over het proces, niet over het beoordelen van mensen. Zeg dat bij de start en gedraag je ernaar. Scherpe vraag aan de kwaliteitsmanager: “Welke audit heeft de afgelopen maand iets gevonden waar we iets aan veranderd hebben?”',
           ],
           why: [
-            'Wat steeds hetzelfde is, valt niet meer op. Bekende vragen en een vast tijdstip laten mensen zich voorbereiden, en als er niets met de uitkomst gebeurt, verdwijnt de reden om goed te kijken.',
+            'Wat steeds hetzelfde is, valt niet meer op. Bekende vragen en een vast tijdstip laten mensen zich voorbereiden, en als er niets met het resultaat gebeurt, verdwijnt de reden om goed te kijken.',
             'Een ranglijst maakt van de audit een beoordeling, en dan is gunstig invullen de slimste zet. Kijk je naar opgeloste bevindingen, dan beloon je juist het vinden en oplossen.',
           ],
           simpler: [
@@ -2669,6 +2673,7 @@ export default {
       pre: [
         {
           q: 'Het project haalde bijna zijn doel en de klant is tevreden. De sponsor wil de afsluiting zonder terugblik doen. Wat hoort er volgens hansei toch bij?',
+          hint: 'Bijna geslaagd is ook informatie. Wie kijk je dan als eerste aan?',
           options: [
             'Niets meer, want reflecteren is voor projecten die mislukt zijn',
             'Eerlijk kijken wat beter had gekund, ook al ging het goed',
@@ -2922,6 +2927,7 @@ export default {
       recall: [
         {
           q: 'Regio Zuid wil de gereedheidscheck van Noord overnemen. De planner zegt: “Dan sturen we gewoon hun sheet.” Wat bedoelen Lean-mensen met “kopiëren en verbeteren”?',
+          hint: 'De andere regio werkt net anders. Wat neem je dan mee: de oplossing of het denken?',
           options: [
             'De checklist van Noord exact overnemen, zodat de regio’s dezelfde werkwijze hebben',
             'Het denken erachter overnemen en de checklist aanpassen aan de eigen klussen',
@@ -2933,6 +2939,7 @@ export default {
         },
         {
           q: 'De directeur wil volgend kwartaal vanaf lijn 1 uitrollen, die sinds twee weken groene cijfers heeft. Wanneer is lijn 1 klaar als modellijn?',
+          hint: 'Overal tegelijk beginnen is verleidelijk. Waar leer je het goedkoopst wat er misgaat?',
           options: [
             'Zodra de eerste goede weken voorbij zijn en de cijfers groen blijven',
             'Als de directie de resultaten in een presentatie heeft gezien',
@@ -2957,6 +2964,7 @@ export default {
         },
         {
           q: 'De directeur stelt voor een centrale afdeling te vragen de verbeteringen te verzamelen. Wat is volgens het Lean Enterprise Institute de kern van yokoten?',
+          hint: 'Wie kent het werk op de lijn? Vergelijk voorschrijven met zelf laten aanpassen.',
           options: [
             'Een centrale afdeling die verbeteringen goedkeurt en voorschrijft',
             'Een jaarlijkse wedstrijd waarin lijnen hun beste verbetering presenteren',
