@@ -702,3 +702,22 @@ test('an owner that is not an address is nobody we know', () => {
   assert.equal(own({ syncOwner: ' A@Example.com ' }), A);
   assert.equal(own({ syncOn: true, syncEmail: 'abc' }), UNKNOWN);
 });
+
+// The app is closed, or a new version loads the page again, while the sign-out is still running.
+test('a sign-out that was cut off is finished at the next start', async () => {
+  const w = world({ state: stateA({ syncOn: true, syncEmail: A }), session: A });
+  await w.reload();
+  w.server.hold = new Promise(() => {}); // the last sync gets no answer
+  w.accounts.turnOff();
+  await new Promise((r) => { setTimeout(r, 5); }); // the sync waits for the server now, for good
+  assert.equal(w.store.getItem('sb-x-auth-token'), A);
+  await w.reload();
+  assert.equal(w.store.getItem('sb-x-auth-token'), null);
+  assert.equal(load(w.store).settings.syncOn, false);
+  assert.equal('leaving' in load(w.store).settings, false);
+  assert.equal(load(w.store).xp, 900);
+  w.server.hold = null;
+  await w.signIn(A);
+  await w.reload();
+  assert.equal(w.store.getItem('sb-x-auth-token'), A, 'a new sign-in stays');
+});

@@ -255,7 +255,7 @@ function keepSyncChoice(state, device) {
     for (const k of keys) { if (k in from) out[k] = from[k]; else delete out[k]; }
     return out;
   };
-  return { ...state, settings: keep(device.settings, { ...state.settings, syncOwner: ownerOf(state) }, ['syncOn', 'syncEmail', 'leftovers']), ui: keep(device.ui || {}, state.ui, ['syncPending']) };
+  return { ...state, settings: keep(device.settings, { ...state.settings, syncOwner: ownerOf(state) }, ['syncOn', 'syncEmail', 'leftovers', 'leaving']), ui: keep(device.ui || {}, state.ui, ['syncPending']) };
 }
 
 // Replaces the stored state with a backup, keeping the previous value aside. finish(backup) gives the state to
