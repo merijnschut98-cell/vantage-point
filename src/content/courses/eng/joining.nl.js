@@ -3699,7 +3699,7 @@ export default {
             'De lengte van het strookje gedeeld door de kracht',
           ],
           answer: 'Breukkracht gedeeld door het lijmvlak',
-          why: 'Sterkte is kracht per oppervlak. Deel je de breukkracht door het lijmvlak, dan krijg je de spanning in MPa waarbij de lijm brak.',
+          why: 'Sterkte is kracht per oppervlak. Deel je de breukkracht door het lijmvlak, dan krijg je de spanning in MPa waarbij de lijm brak. Sterkste is niet altijd beste. Spencer Silver van 3M wilde in 1968 een sterke lijm voor vliegtuigbouw maken en kreeg er een die je zo weer lostrekt. Jaren later zat die op de Post-it.',
         },
         {
           q: 'De lijn staat 40 minuten stil. De open tijd van de 2K-lijm is 20 minuten. Wat moet er gebeuren voordat je verder gaat?',
@@ -3953,7 +3953,7 @@ export default {
             'De kracht-wegcurve van de nagels vastleggen',
             'De curves over een venster uit de validatie leggen',
           ],
-          why: 'Het gereedschap legt de curve van de nagels vast en de besturing toetst die aan een venster uit de validatie. Doorzagen kan maar een paar keer per ploeg en de kleur van de kop zegt niets.',
+          why: 'Het gereedschap legt de curve van de nagels vast en de besturing toetst die aan een venster uit de validatie. Doorzagen kan maar een paar keer per ploeg en de kleur van de kop zegt niets. Klinken is geen klein vak: in de Eiffeltoren zitten ongeveer 2,5 miljoen klinknagels, die 18.038 delen bij elkaar houden. Stel je voor dat je die allemaal met een zaag moet controleren.',
         },
         {
           q: 'Op een doorsnede van een zelfponsende nagel zit de insluiting goed, maar de kop staat ver boven de plaat en onder de nagel blijft weinig dikte over. Waar maak je je het beste zorgen over?',
