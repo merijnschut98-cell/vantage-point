@@ -113,7 +113,7 @@ export function chartLayout(pic, lang) {
   }
   function funnelPlot(p, ox, w) { // one dot per site at its size and rate; straight lines between the limits of the sizes
     const t = ticksOf(p.axis), tl = t.map((v) => num(p, v)), f = funnelOf(p);
-    const x0 = ox + Math.max(...tl.map(wid)) + 8, x1 = ox + w - 10, h = p.h, top = y;
+    const x0 = ox + Math.max(...tl.map(wid)) + 8, x1 = ox + w - wid(String(p.x.max)) / 2 - 4, h = p.h, top = y; // the last number stands centred under the end
     const X = (n) => x0 + ((n - p.x.min) / (p.x.max - p.x.min)) * (x1 - x0);
     const Y = (v) => top + h - ((v - p.axis.min) / (p.axis.max - p.axis.min)) * h;
     t.forEach((v, k) => { line('ch-grid', x0, Y(v), x1, Y(v)); text(tl[k], x0 - 5, Y(v) - 10, 'ch-muted', 'end'); });
@@ -123,7 +123,7 @@ export function chartLayout(pic, lang) {
     for (const side of ['lo', 'hi']) poly('ch-ref ch-ref-limit ch-curve', sizes.map((s) => [X(s.n), Y(s[side])]));
     for (const s of f.sites) add('circle', `ch-case-dot ch-dot-${p.series[0].look}`, { cx: X(s.n), cy: Y(s.rate), r: 4 });
     for (const m of atMarks(p)) for (const i of m.at) ring(m.n, X(f.sites[i - 1].n), Y(f.sites[i - 1].rate));
-    for (const v of ticksOf(p.x)) { const s = String(v); line('ch-tick', X(v), top + h, X(v), top + h + 4); text(s, Math.min(X(v), ox + w - wid(s) / 2), top + h + 4, 'ch-muted', 'middle'); }
+    for (const v of ticksOf(p.x)) { const s = String(v); line('ch-tick', X(v), top + h, X(v), top + h + 4); text(s, X(v), top + h + 4, 'ch-muted', 'middle'); }
     y = top + h + 4 + LH;
     text(say(p.x.title), (x0 + x1) / 2, y, 'ch-muted', 'middle'); y += LH + 4;
   }
