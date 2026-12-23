@@ -40,7 +40,7 @@ Files: `inflation.nl.js`, `inflation.en.js`, `openers.world.js` (levels 2 to 4).
 | Annual inflation 2022 10.0, 2023 3.8 | money | CBS StatLine 70936ned, https://opendata.cbs.nl/ODataApi/odata/70936ned |
 | Sept 2022 14.5%, without energy and motor fuels 6.5% | measure | CBS, https://www.cbs.nl/nl-nl/nieuws/2022/40/inflatie-stijgt-naar-14-5-procent-in-september |
 | CPI method: transaction data, web scrapers, no shop price collectors since 2020, imputed rent, house purchase and loan interest excluded, yearly weights, CPI versus HICP, indexation use | measure | CBS, CPI long description 2026, https://www.cbs.nl/nl-nl/longread/diversen/2026/cpi-lange-onderzoeksbeschrijving?onepage=true |
-| HICP Nov 2026 NL 2.9, euro area 3.7 | measure | CBS November release (above); the figures were read through a search summary of that release, the reviewer should check them on the page |
+| HICP Nov 2026 NL 2.9, euro area 3.7 | measure | CBS November release (above), checked on the page |
 | Money is mostly bank money, created by lending, gone on repayment; three functions | money | ECB, "What is money?", https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/what_is_money.en.html |
 | Banks need not collect savings first; buffers limit lending | money | DNB, https://www.dnb.nl/algemeen-nieuws/achtergrond-2026/econoom-niels-gilbert-over-waarom-een-centrale-bank-niet-zomaar-even-geld-kan-bijdrukken/ |
 | Inflation is a broad rise, weighted basket | money | ECB, "What is inflation?", https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/what_is_inflation.en.html |
