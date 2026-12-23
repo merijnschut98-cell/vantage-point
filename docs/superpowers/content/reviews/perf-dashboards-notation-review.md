@@ -901,3 +901,121 @@ True: the old screen was rated easier and most were faster on the new one. But a
 4. **Bank (B3):** do not reuse the cases of the replaced questions either. “Is this variance good or bad” is now asked in `variance` r0, r2 and c0; the bank needs other measures. The two basic sums allowed are for the whole module bank.
 5. **`charts`:** `question.forms` draws South outlined. That is fine with S8 in place; do not call an outlined series “plan” there.
 6. **Links by title:** “Grafieken die misleiden” and “Een prestatiebord dat stuurt” must exist under those titles when the wave ships.
+
+## Re-review 1
+
+23 Dec 2026, fix commit aa3311e0. Scope: the fixes only.
+
+| Lesson | Verdict |
+|---|---|
+| `samelook` | **Ready** after one small English fix (R8) |
+| `variance` | **Ready** after one small fix (R7) |
+| `standard` | **Small fixes** (R2, R4, R5, R6) |
+| `convert` | **Changes needed, small** (R1 Important, R3) |
+
+**All 35 findings are applied, in both languages.** Checked by script: the edits of this file applied to aa3311e0~1 give the committed drafts, apart from the three deviations. The two words in `src/i18n.js` came with 0d865e46.
+
+**The three deviations are right.** `samelook` c0: “gaat niemand het verkeerd lezen” is natural spoken Dutch and says what the English says. `standard`, “Wie verkoopt wat hij zelf onderzocht”: the text given in the first review did not exist as a correct sentence in the draft it replaced, and this one is correct and matches the English. The comment: the chart is practice c0, so c0 is right.
+
+**The points asked about.**
+- New questions (12 replaced, answered before comparing with the key): all reach the key, one with doubt (`convert` c1, R1). No two are too alike within the topic, and none doubles `charts`, `decisions` or `perf.variation`.
+- Plus, minus, good and bad in the changed text: all right (cost above plan bad, sales above plan good). The numbers match the charts.
+- Red as “worse than plan” beside the rule for red: clear now. The card says what red says, what one red month is not, and what to ask first, in the words of `perf.variation`.
+- `standard` practice c0: move it (R4).
+- Study wording: it says what was measured. The line on 6 against 10 needs R2.
+- Read through in Dutch: natural, apart from R2 and R6.
+
+The author's check script gives zero findings on a copy with the edits below (`en` cards stay within 90 words). No browser suite was run.
+
+`\n` in an edit is a line break in the file.
+
+### R1. Important. `convert` c1: the key hides the sixth reader
+
+Six readers, five faster: about the sixth we do know, he was not faster. “Voor de rest weten we het niet” reads as if that one result is unknown, so a careful learner can reject the key.
+
+- **nl** (twice: option and answer)
+  - Old: `“Vijf van deze zes waren sneller; voor de rest weten we het niet.”`
+  - New: `“Vijf van de zes waren sneller; voor anderen weten we het niet.”`
+- **en** (twice: option and answer)
+  - Old: `“Five of these six were faster; for the others we do not know.”`
+  - New: `“Five of the six were faster; about other readers we do not know.”`
+
+### R2. Minor. `standard`, card on the gain: “Zo weinig mensen zeggen niet veel”
+
+In Dutch it first reads as people who do not talk much, and in both languages it does not say that the difference can be chance (p = 0.219).
+
+- **nl**
+  - Old: `Zo weinig mensen zeggen niet veel.`
+  - New: `Bij twaalf mensen kan zo’n verschil ook toeval zijn.`
+- **en**
+  - Old: `So few people do not tell you much.`
+  - New: `With twelve people such a difference can also be chance.`
+
+### R3. Minor. `convert`, card on slower readers: the twelfth is never called slower
+
+“Ze” then seems to point at the twelfth. All twelve rated the new screen as better suited.
+
+- **nl**
+  - Old: `De twaalfde werkte waarschijnlijk het vaakst met zulke schermen. Ze vonden het nieuwe geschikter, maar het oude makkelijker,`
+  - New: `De twaalfde was trager; die gebruikte het dashboard waarschijnlijk het vaakst. Alle twaalf vonden het nieuwe geschikter, maar het oude scoorde als makkelijker,`
+- **en**
+  - Old: `The twelfth probably used such screens the most. They found the new one better suited but the old one easier,`
+  - New: `The twelfth was slower, probably the most frequent user. All found the new one better suited; the old one was rated easier,`
+
+### R4. Minor. `standard` practice c0 stands in a part that does not teach it
+
+The phone card says nothing about claiming a standard. The faded example in the part on choosing does (“noem het niet volgens de norm”). The phone part keeps r4.
+
+- **nl**
+  - Old: `ask: ['r4', 'c0'],\n        },\n        {\n          id: 'choose',`
+  - New: `ask: ['r4'],\n        },\n        {\n          id: 'choose',`
+- **nl**
+  - Old: `ask: ['r5', 'c1'],\n        },\n      ],\n      said: 'Wat je hoort bij de klant: “Er is toch`
+  - New: `ask: ['r5', 'c0', 'c1'],\n        },\n      ],\n      said: 'Wat je hoort bij de klant: “Er is toch`
+- **en**
+  - Old: `ask: ['r4', 'c0'],\n        },\n        {\n          id: 'choose',`
+  - New: `ask: ['r4'],\n        },\n        {\n          id: 'choose',`
+- **en**
+  - Old: `ask: ['r5', 'c1'],\n        },\n      ],\n      said: 'What you hear at the client: “There is`
+  - New: `ask: ['r5', 'c0', 'c1'],\n        },\n      ],\n      said: 'What you hear at the client: “There is`
+
+### R5. Minor. `standard` r1: the explanation speaks of several reports
+
+The stem now has one report whose looks keep changing.
+
+- **nl**
+  - Old: `en niets afspreken laat de vormen per rapport wisselen.`
+  - New: `en niets afspreken laat de vormen blijven wisselen.`
+- **en**
+  - Old: `and agreeing nothing lets the looks change per report.`
+  - New: `and agreeing nothing lets the looks keep changing.`
+
+### R6. Minor. nl `standard` r3: “Voorleggen dat” is not Dutch
+
+One proposes or explains that something is so; “voorleggen” needs a thing or a question.
+
+- **nl** (twice: option and answer)
+  - Old: `Voorleggen dat rood al “slecht” betekent, en waar het merk wel kan`
+  - New: `Uitleggen dat rood al “slecht” betekent, en waar het merk wel kan`
+
+### R7. Minor. `variance` c1: only the key uses the card’s words
+
+“Richting” and “oordeel” are the card’s pair and stand only in the key (checklist). One wrong option now uses them with the wrong conclusion.
+
+- **nl**
+  - Old: `Ja, want plus betekent goed en min betekent slecht`
+  - New: `Ja, want het teken toont de richting en dus ook het oordeel`
+- **en**
+  - Old: `Yes, because plus means good and minus means bad`
+  - New: `Yes, because the sign shows the direction and so the verdict too`
+
+### R8. Minor. en `samelook` r2: “up to October” can include October
+
+It is October in the stem, so only the months before it have been measured.
+
+- **en**
+  - Old: `The months up to October should be hatched too, as the year is not over`
+  - New: `The months before October should be hatched too, as the year is not over`
+- **en**
+  - Old: `The months up to October have been measured and stay filled.`
+  - New: `The months before October have been measured and stay filled.`

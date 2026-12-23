@@ -355,7 +355,7 @@ export default {
         {
           q: 'Een rapport toont kosten en omzet met groene en rode staven, met plus of min bij elke staaf. Iemand drukt het af in zwart-wit. Is nu nog te zien wat goed is?',
           options: [
-            'Ja, want plus betekent goed en min betekent slecht',
+            'Ja, want het teken toont de richting en dus ook het oordeel',
             'Ja, want rood wordt op papier donkerder dan groen',
             'Nee, want het teken toont de richting, niet het oordeel',
             'Nee, want op papier valt een plus of min niet op',
@@ -428,7 +428,7 @@ export default {
           title: 'Wat een standaard oplevert',
           teach: [
             'Wat je zeker krijgt: elke vorm heeft één betekenis, en een nieuwe collega kan die opzoeken. Over sneller lezen is weinig bekend. In een labonderzoek met 90 studenten maakten zij opdrachten met gewone rapporten en met rapporten volgens IBCS. Met IBCS ging het sneller en met minder fouten. Het is geschreven door een adviesbureau dat zulke rapporten ontwerpt; wij lazen alleen de samenvatting.',
-            'Een studie met twaalf medewerkers van één bedrijf vergeleek een dashboard dat volgens IBCS was herbouwd met het oude. Ze waren gemiddeld sneller en over alle taken samen even vaak goed. Eén artikel opzoeken ging trager, en 6 van de 12 hadden het goed, tegen 10 van de 12 op het oude. Zo weinig mensen zeggen niet veel. Het ging om het hele ontwerp, niet om de vormen alleen.',
+            'Een studie met twaalf medewerkers van één bedrijf vergeleek een dashboard dat volgens IBCS was herbouwd met het oude. Ze waren gemiddeld sneller en over alle taken samen even vaak goed. Eén artikel opzoeken ging trager, en 6 van de 12 hadden het goed, tegen 10 van de 12 op het oude. Bij twaalf mensen kan zo’n verschil ook toeval zijn. Het ging om het hele ontwerp, niet om de vormen alleen.',
           ],
           why: [
             'Wie verkoopt wat hij zelf onderzocht, heeft belang bij de uitkomst. Dat maakt het niet fout, wel een reden om voorzichtig te zijn.',
@@ -458,7 +458,7 @@ export default {
           ],
           why: ['Wie op de telefoon andere vormen of kleuren gebruikt, moet de lezer twee keer iets laten leren.'],
           simpler: ['Een reisgids in zakformaat laat de grote foto’s weg, maar de plattegrond, de tekens erop en de uitleg van die tekens blijven gewoon hetzelfde.'],
-          ask: ['r4', 'c0'],
+          ask: ['r4'],
         },
         {
           id: 'choose',
@@ -474,7 +474,7 @@ export default {
             ask: 'Welke keuze leg je voor, en met welke prijs?',
             reveal: 'Eén mogelijk voorstel: een huisregel op één pagina die de vormen van IBCS overneemt voor werkelijk, plan, vorig jaar en verwachting, plus goed of slecht met teken en woord. De controller houdt hem bij. De prijs: je volgt IBCS niet volledig, dus noem het niet “volgens de norm”. Wil de toezichthouder de norm zelf, dan verandert het voorstel.',
           },
-          ask: ['r5', 'c1'],
+          ask: ['r5', 'c0', 'c1'],
         },
       ],
       said: 'Wat je hoort bij de klant: “Er is toch nu een ISO-norm? Dan doen we dat gewoon.”',
@@ -500,7 +500,7 @@ export default {
             'Een huisregel op één pagina met een vaste vorm per soort cijfer',
           ],
           answer: 'Een huisregel op één pagina met een vaste vorm per soort cijfer',
-          why: 'Bij weinig lezers en weinig rapporten is een korte eigen afspraak genoeg. De norm kost veel tijd, en niets afspreken laat de vormen per rapport wisselen.',
+          why: 'Bij weinig lezers en weinig rapporten is een korte eigen afspraak genoeg. De norm kost veel tijd, en niets afspreken laat de vormen blijven wisselen.',
         },
         {
           q: 'De directeur vraagt: “Lezen onze mensen met IBCS sneller?” Welk antwoord is eerlijk?',
@@ -519,9 +519,9 @@ export default {
             'De rode staven tekenen, want de huisstijl gaat voor de cijfers',
             'Zelf een andere merkkleur kiezen en die in de rapporten gebruiken',
             'Rood houden en eronder schrijven dat rood hier niet slecht betekent',
-            'Voorleggen dat rood al “slecht” betekent, en waar het merk wel kan',
+            'Uitleggen dat rood al “slecht” betekent, en waar het merk wel kan',
           ],
-          answer: 'Voorleggen dat rood al “slecht” betekent, en waar het merk wel kan',
+          answer: 'Uitleggen dat rood al “slecht” betekent, en waar het merk wel kan',
           why: 'Rood leest als “slecht”. Een zin eronder helpt niet bij elke blik. De merkkleur kan in kop en logo. Wie over de huisstijl gaat, beslist; jij en je projectleider leggen het voor.',
         },
         {
@@ -639,7 +639,7 @@ export default {
           id: 'slower',
           title: 'Lezers die het trager vinden',
           teach: [
-            'Zegt een ervaren lezer “ik ben nu trager”, neem dat serieus. Uit ervaring, niet uit onderzoek: laat hem het een paar weken proberen en kijk dan samen op echte vragen.\n\nIn het onderzoek met twaalf medewerkers waren er elf gemiddeld sneller op het nieuwe scherm. De twaalfde werkte waarschijnlijk het vaakst met zulke schermen. Ze vonden het nieuwe geschikter, maar het oude makkelijker, en één artikel opzoeken ging trager. Houd voor wie losse items opzoekt een tabel.',
+            'Zegt een ervaren lezer “ik ben nu trager”, neem dat serieus. Uit ervaring, niet uit onderzoek: laat hem het een paar weken proberen en kijk dan samen op echte vragen.\n\nIn het onderzoek met twaalf medewerkers waren er elf gemiddeld sneller op het nieuwe scherm. De twaalfde was trager; die gebruikte het dashboard waarschijnlijk het vaakst. Alle twaalf vonden het nieuwe geschikter, maar het oude scoorde als makkelijker, en één artikel opzoeken ging trager. Houd voor wie losse items opzoekt een tabel.',
           ],
           why: ['“Lastiger” en “trager” zijn niet hetzelfde. Meet het bij de taken die hij echt doet, dan weet je wat je moet aanpassen.'],
           simpler: ['Een nieuw toetsenbord voelt de eerste dagen onhandig. Of je er echt trager mee typt, zie je pas als je het telt.'],
@@ -759,11 +759,11 @@ export default {
           q: 'Zes lezers beantwoordden dezelfde vragen met oud en nieuw. Vijf waren met het nieuwe rapport sneller. Wat schrijf je aan het afdelingshoofd?',
           options: [
             '“De nieuwe stijl leest sneller, dat hebben we nu zelf gemeten.”',
-            '“Vijf van deze zes waren sneller; voor de rest weten we het niet.”',
+            '“Vijf van de zes waren sneller; voor anderen weten we het niet.”',
             '“Zes lezers is te weinig, dus de proef heeft niets opgeleverd.”',
             '“De afdeling zal met de nieuwe stijl sneller besluiten nemen.”',
           ],
-          answer: '“Vijf van deze zes waren sneller; voor de rest weten we het niet.”',
+          answer: '“Vijf van de zes waren sneller; voor anderen weten we het niet.”',
           why: 'Je zegt wat je zag, bij wie, en waar het ophoudt. Zes lezers zijn een aanwijzing. Van lezen naar besluiten is nog een stap, en die heb je niet gemeten.',
         },
         {

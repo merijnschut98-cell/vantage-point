@@ -108,10 +108,10 @@ export default {
             'The bars can stay, because almost certain is almost measured',
             'They should be outlined, because these months are not over yet',
             'They should be hatched, because it is an estimate made now',
-            'The months up to October should be hatched too, as the year is not over',
+            'The months before October should be hatched too, as the year is not over',
           ],
           answer: 'They should be hatched, because it is an estimate made now',
-          why: 'What you now think will come is a forecast, however certain. Outlined is for the plan: what you set out to reach beforehand. The months up to October have been measured and stay filled.',
+          why: 'What you now think will come is a forecast, however certain. Outlined is for the plan: what you set out to reach beforehand. The months before October have been measured and stay filled.',
         },
         {
           q: 'A report maker gives the plan a different look on every page, always with a key. Why is that not enough?',
@@ -355,7 +355,7 @@ export default {
         {
           q: 'A report shows costs and sales with green and red bars, with a plus or minus by each bar. Someone prints it in black and white. Can you still see what is good?',
           options: [
-            'Yes, because plus means good and minus means bad',
+            'Yes, because the sign shows the direction and so the verdict too',
             'Yes, because red prints darker than green',
             'No, because the sign shows the direction, not the verdict',
             'No, because a plus or minus does not stand out on paper',
@@ -428,7 +428,7 @@ export default {
           title: 'What a standard gives you',
           teach: [
             'What you do get: every look has one meaning, and a new colleague can look it up. Little is known about faster reading. In a lab study 90 students did tasks with ordinary reports and with reports designed to IBCS. With IBCS they were faster and made fewer errors. It was written by a consultancy that designs such reports; we only read the summary.',
-            'A study with twelve employees of one company compared a dashboard rebuilt to IBCS with the old one. On average they were faster, and right equally often over all tasks together. Looking up a single item was slower, and 6 of the 12 got it right, against 10 of the 12 on the old one. So few people do not tell you much. It tested the whole design, not the looks alone.',
+            'A study with twelve employees of one company compared a dashboard rebuilt to IBCS with the old one. On average they were faster, and right equally often over all tasks together. Looking up a single item was slower, and 6 of the 12 got it right, against 10 of the 12 on the old one. With twelve people such a difference can also be chance. It tested the whole design, not the looks alone.',
           ],
           why: [
             'Someone who sells what they studied has an interest in the result. That does not make it wrong, but it is a reason for care.',
@@ -458,7 +458,7 @@ export default {
           ],
           why: ['Using other looks or colours on the phone makes the reader learn something twice.'],
           simpler: ['A pocket-size travel guide leaves out the big photos, but the map, the symbols on it and the explanation of those symbols stay the same.'],
-          ask: ['r4', 'c0'],
+          ask: ['r4'],
         },
         {
           id: 'choose',
@@ -474,7 +474,7 @@ export default {
             ask: 'Which choice do you put forward, and at what price?',
             reveal: 'One possible proposal: a one-page house rule that takes over the IBCS looks for actual, plan, last year and forecast, plus good or bad with sign and word. The controller keeps it. The price: you do not follow IBCS fully, so do not call it “to the standard”. If the regulator wants the standard itself, the proposal changes.',
           },
-          ask: ['r5', 'c1'],
+          ask: ['r5', 'c0', 'c1'],
         },
       ],
       said: 'What you hear at the client: “There is an ISO standard now, isn’t there? Then we just do that.”',
@@ -500,7 +500,7 @@ export default {
             'A one-page house rule with a fixed look for each kind of number',
           ],
           answer: 'A one-page house rule with a fixed look for each kind of number',
-          why: 'With few readers and few reports a short agreement of your own is enough. The standard costs a lot of time, and agreeing nothing lets the looks change per report.',
+          why: 'With few readers and few reports a short agreement of your own is enough. The standard costs a lot of time, and agreeing nothing lets the looks keep changing.',
         },
         {
           q: 'The director asks: “Will our people read faster with IBCS?” Which answer is honest?',
@@ -639,7 +639,7 @@ export default {
           id: 'slower',
           title: 'Readers who find it slower',
           teach: [
-            'If an experienced reader says “I am slower now”, take it seriously. From experience, not from research: let them try it for a few weeks and then look together at real questions.\n\nIn the study with twelve employees, eleven were faster on average on the new screen. The twelfth probably used such screens the most. They found the new one better suited but the old one easier, and looking up one item was slower. Keep a table for those who look up single items.',
+            'If an experienced reader says “I am slower now”, take it seriously. From experience, not from research: let them try it for a few weeks and then look together at real questions.\n\nIn the study with twelve employees, eleven were faster on average on the new screen. The twelfth was slower, probably the most frequent user. All found the new one better suited; the old one was rated easier, and looking up one item was slower. Keep a table for those who look up single items.',
           ],
           why: ['“Harder” and “slower” are not the same. Measure it on the tasks they really do, then you know what to adjust.'],
           simpler: ['A new keyboard feels awkward the first days. Whether you really type more slowly on it, you only see when you count.'],
@@ -759,11 +759,11 @@ export default {
           q: 'Six readers answered the same questions with old and new. Five were faster with the new report. What do you write to the department head?',
           options: [
             '“The new style reads faster, we have now measured it ourselves.”',
-            '“Five of these six were faster; for the others we do not know.”',
+            '“Five of the six were faster; about other readers we do not know.”',
             '“Six readers are too few, so the trial has given us nothing.”',
             '“With the new style the department will take decisions faster.”',
           ],
-          answer: '“Five of these six were faster; for the others we do not know.”',
+          answer: '“Five of the six were faster; about other readers we do not know.”',
           why: 'You say what you saw, with whom, and where it stops. Six readers are a sign. From reading to deciding is another step, and you did not measure that.',
         },
         {
