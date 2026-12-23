@@ -3040,7 +3040,7 @@ export default {
         },
         {
           q: 'Een collega zegt: “De kritieke keten is gewoon het kritieke pad onder een andere naam.” Wat is hier het best tegenin te brengen?',
-          hint: 'Denk aan twee taken die niet van elkaar afhangen maar wel dezelfde persoon nodig hebben.',
+          hint: 'Waarom kan een planning die op papier klopt toch uitlopen, ook als niemand te laat begint?',
           options: [
             'De keten houdt ook rekening met gedeelde mensen en machines, en werkt met één gedeelde buffer',
             'De keten bevat de taken die inhoudelijk van elkaar afhankelijk zijn',

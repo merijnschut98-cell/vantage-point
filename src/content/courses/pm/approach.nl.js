@@ -1226,7 +1226,7 @@ export default {
         },
         {
           q: 'Een team heeft de offertetijd van 6 naar 3,4 dagen gebracht en wil sluiten. De teamleider zegt: “Het werkt, borgen is overbodig.” Wat is je antwoord?',
-          hint: 'Denk aan wat er gebeurt als de aandacht van het team weg is en niemand meer naar het cijfer kijkt.',
+          hint: 'Denk aan een verbetering die je een half jaar later nergens meer terugzag. Wat ontbrak daar?',
           options: [
             'Zonder eigenaar, vaste meting en afspraken zakt het getal terug zodra de aandacht weg is',
             'De test van drie weken is te kort; borgen is extra tijd om de oplossing echt te bewijzen',
@@ -2200,7 +2200,7 @@ export default {
         },
         {
           term: 'Eigenaar',
-          def: 'Degene die ergens verantwoordelijk voor is, zoals dat een kaart af komt.',
+          def: 'De ene persoon of partij die ergens verantwoordelijk voor is, zoals dat een kaart af komt.',
         },
         {
           term: 'Klaar-criterium',

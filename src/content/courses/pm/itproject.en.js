@@ -336,7 +336,7 @@ export default {
         },
         {
           q: 'What is the test question for a Must have?',
-          hint: 'Must means you cannot do without. Turn that into a question about the start day.',
+          hint: 'Ask of each answer: could something that scores yes here still be left out?',
           options: [
             'If it is missing, do we postpone go-live?',
             'Did a senior manager ask for it in the workshop?',
@@ -2041,7 +2041,7 @@ export default {
         },
         {
           q: 'What does go-live mean?',
-          hint: 'Think of the moment the old system no longer counts for new work.',
+          hint: 'It is not about delivering, testing or signing. What changes for the people who do the work?',
           options: [
             'The day the vendor delivers the software and the first licences',
             'The day the first test starts in the new test environment',

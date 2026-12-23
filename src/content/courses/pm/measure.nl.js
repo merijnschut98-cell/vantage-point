@@ -569,7 +569,7 @@ export default {
         },
         {
           q: 'Een collega wil de nulmeting nemen na de eerste snelle verbeteringen, “want dan zijn de getallen schoner”. Wat is daar mis mee?',
-          hint: 'Na de eerste verbeteringen is het proces al anders. Waarmee vergelijk je dan straks?',
+          hint: 'Stel je de vergelijking aan het eind van het project voor. Waar is de nulmeting dan voor?',
           options: ['Niets, zolang de snelle verbeteringen bij de nulmeting worden genoemd', 'Je meet een proces dat al veranderd is, dus de startlijn is beter dan de echte', 'De nulmeting zou gedaan worden door iemand anders dan de mensen die het werk doen', 'Snelle verbeteringen zijn niet toegestaan tijdens Measure, dus de getallen worden afgewezen'],
           answer: 'Je meet een proces dat al veranderd is, dus de startlijn is beter dan de echte',
           why: 'Een nulmeting beschrijft het proces voor elke verandering. De verbeteringen opsommen maakt ze niet ongedaan, en ze zijn niet verboden, ze komen alleen na de nulmeting.',

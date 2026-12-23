@@ -221,7 +221,7 @@ export default {
         },
         {
           term: 'Probleem',
-          def: 'Iets wat misgaat. Bij een intake: de oorzaak onder het symptoom, waar een project iets aan kan veranderen.',
+          def: 'Bij een intake: de oorzaak onder het symptoom, waar een project iets aan kan veranderen. In gewone taal ook: iets wat misgaat.',
         },
         {
           term: 'Doel',
@@ -1027,7 +1027,7 @@ export default {
       recall: [
         {
           q: 'Bij een netbeheerder moet het project de doorlooptijd van aansluitingen verkorten. Welke van deze personen is de sponsor?',
-          hint: 'Kijk niet wie het meest van het werk weet, maar wie over geld en resultaat gaat.',
+          hint: 'Denk aan wie je nodig hebt als het project extra geld vraagt of vastloopt.',
           options: [
             'Het hoofd werkvoorbereiding, dat het proces dagelijks runt en met de verandering moet leven',
             'De werkvoorbereider die het project als eerste aankaartte bij de directie',

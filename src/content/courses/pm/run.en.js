@@ -2552,7 +2552,7 @@ export default {
         { term: 'Decision criteria', def: 'What the options are judged on: cost, time, risk, impact on people.' },
         { term: 'Decision log', def: 'A list of decisions with date, who, why and rejected options.' },
         { term: 'Escalation path', def: 'Agreed levels and time limits for decisions the team can’t take.' },
-        { term: 'Default', def: 'What happens if no decision is taken by the deadline. In a contract, being in default means being legally late.' },
+        { term: 'Default', def: 'What happens if no decision is taken by the deadline. In a contract, being in default means failing to do what you owe, for example to deliver on time.' },
       ],
     },
     {

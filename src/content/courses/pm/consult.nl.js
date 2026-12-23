@@ -490,7 +490,7 @@ export default {
         },
         {
           q: 'Wat spreek je in het waardegesprek met de klant af voordat je een fee noemt?',
-          hint: 'Een fee kun je pas noemen als je weet waar de klant het aan afmeet. Wat moet dus vastliggen?',
+          hint: 'De fee hangt hier niet aan dagen. Waar moet je het dan eerst over eens worden?',
           options: ['Je dagtarief, het aantal dagen en de reiskosten', 'De doelen, hoe ze gemeten worden, en wat ze waard zijn', 'Wat de klant in het verleden aan adviseurs betaalde', 'Hoe de fee wordt gefactureerd en wanneer die betaald wordt'],
           answer: 'De doelen, hoe ze gemeten worden, en wat ze waard zijn',
           why: 'De fee is verankerd in een afgesproken waarde; zonder dat is het gewoon een hoge prijs.',
@@ -1403,7 +1403,7 @@ export default {
         },
         {
           q: 'Een verandering is te rommelig om vooraf helemaal uit te plannen. Wat is in die situatie een adaptieve stap?',
-          hint: 'Als je het eind niet kunt overzien, hoe groot maak je dan de eerste zet?',
+          hint: 'Als je het eind niet kunt overzien, hoe kom je er dan achter wat werkt?',
           options: [
             'Een volledig veranderplan, aangepast aan het budget van de klant',
             'Een plotselinge wissel van adviseur halverwege',
@@ -1415,7 +1415,7 @@ export default {
         },
         {
           q: 'Je klant noemt zijn probleem “ingewikkeld”. Welk kenmerk maakt het een warboel in plaats van een puzzel?',
-          hint: 'Een puzzel heeft één oplossing die je kunt vinden. Wat is er anders als het probleem blijft bewegen?',
+          hint: 'Denk aan het verschil tussen een legpuzzel en de drukte in de spits.',
           options: ['Het heeft één duidelijke oorzaak die experts kunnen vinden', 'Steeds anders, veel oorzaken, geen pasklare oplossing', 'Er zijn meer dan drie afdelingen tegelijk bij betrokken', 'Het kost meer dan het jaarbudget van de klant'],
           answer: 'Steeds anders, veel oorzaken, geen pasklare oplossing',
           why: 'Een puzzel heeft een antwoord; een warboel heeft alleen betere en slechtere volgende stappen.',
@@ -1770,7 +1770,7 @@ export default {
         },
         {
           q: 'Wat betekent dataminimalisatie in de praktijk?',
-          hint: 'Begin bij je vraag, niet bij wat er allemaal in het systeem staat.',
+          hint: 'Het woord zegt minimaal. Minimaal afgemeten aan wat?',
           options: [
             'Alleen de data vragen die je vraag nodig heeft',
             'Namen vervangen door codes zodat niemand de personen herkent',
@@ -2044,6 +2044,7 @@ export default {
           options: ['Als je moet instaan voor iets wat niet klopt', 'Als de sponsor het oneens is met een van je bevindingen', 'Als er een interessantere opdracht voorbijkomt', 'Als het project een week achterloopt op schema'],
           answer: 'Als je moet instaan voor iets wat niet klopt',
           why: 'Onenigheid is normaal; gevraagd worden je naam onder iets onwaars te zetten is de grens.',
+          hint: 'Denk aan het moment dat jouw naam onder het resultaat komt te staan.',
         },
       ],
       parts: [

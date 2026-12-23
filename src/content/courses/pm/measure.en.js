@@ -569,7 +569,7 @@ export default {
         },
         {
           q: 'A colleague wants to take the baseline after the first quick fixes, “because the numbers are cleaner then”. What is wrong with that?',
-          hint: 'After the first fixes the process is already different. What will you compare with later?',
+          hint: 'Picture the comparison at the end of the project. What is the baseline for then?',
           options: ['Nothing, as long as the quick fixes are listed with the baseline', 'You would measure a process that has already changed, so the starting line is better than the real one', 'The baseline would be measured by someone else than the people who do the work, so nobody in the team would trust it', 'Quick fixes are not allowed during Measure, so the numbers would be rejected'],
           answer: 'You would measure a process that has already changed, so the starting line is better than the real one',
           why: 'A baseline describes the process before any change. Listing the fixes does not undo them, and they are not forbidden, they only come after the baseline.',

@@ -9,7 +9,7 @@ export default {
       pre: [
         {
           q: 'What turns a set of projects into a programme, rather than just a list of projects?',
-          hint: 'Look at what the projects have to do with each other: the goal, not the plan or the boss.',
+          hint: 'Ask yourself what you lose if you drop one of the projects.',
           options: ['They share one budget, approved once by the board for all of them', 'They share one sponsor who signs off all of them', 'Together they deliver an outcome none of them achieves alone', 'They are similar in content and use the same method'],
           answer: 'Together they deliver an outcome none of them achieves alone',
           why: 'A shared budget or sponsor is administration. A programme exists because the goal needs the projects together.',
@@ -94,7 +94,7 @@ export default {
         },
         {
           q: 'What does each line of a dependency list need?',
-          hint: 'Imagine the receiver asks tomorrow: who arranges this, by when, and what if not?',
+          hint: 'Think of the last time you waited on another team. What would you have liked to know beforehand?',
           options: ['An owner, a date, and what happens if it slips', 'Mainly the items on the critical path (the chain of tasks that sets the end date)', 'A risk score from the programme’s standard matrix', 'The names of both teams and their project leads'],
           answer: 'An owner, a date, and what happens if it slips',
           why: 'Without an owner and a consequence, a dependency is just an observation.',
@@ -153,7 +153,7 @@ export default {
       pre: [
         {
           q: 'In MSP, the British programme method, who is accountable for the programme delivering its benefits?',
-          hint: 'Think of the one business person above the programme, not of who runs it day to day.',
+          hint: 'Benefits arise in the business, also after the projects end. Who can make things happen there?',
           options: ['The Senior Responsible Owner, a senior manager from the business', 'The programme manager, who runs the day-to-day work and the plan', 'The project managers jointly, per project for their own share of it', 'The programme office, which collects the reports and figures'],
           answer: 'The Senior Responsible Owner, a senior manager from the business',
           why: 'MSP puts accountability with one senior person from the business, because benefits only appear when the business changes how it works.',
@@ -528,7 +528,7 @@ export default {
       recall: [
         {
           q: 'Four projects land on the same shift leads in one quarter. Which description fits change saturation?',
-          hint: 'Look at who wants something from the same people at the same time.',
+          hint: 'Think of a sponge: what happens if you keep pouring?',
           options: ['More change hitting one group than it can absorb while running production', 'More projects in the portfolio than this year’s capex budget can pay for', 'The point at which a project has fully realised its benefits', 'A workforce that resists change on principle'],
           answer: 'More change hitting one group than it can absorb while running production',
           why: 'Saturation is about one group’s absorption limit, not about budget or attitude.',
@@ -829,7 +829,7 @@ export default {
         },
         {
           q: 'What do you put in a capacity matrix?',
-          hint: 'A matrix has rows, columns and cells. What do you want to see in it for scarce people?',
+          hint: 'A matrix has rows, columns and cells. What do you want to see at a glance before you say yes to one more project?',
           options: ['The total headcount of the departments involved in the projects', 'The scarce people, their days per project and their real availability', 'The budget per project and how much of it has already been spent so far', 'The hours booked on projects last year, per person per month'],
           answer: 'The scarce people, their days per project and their real availability',
           why: 'Conflicts live in a few named people, not in the totals.',
@@ -1705,7 +1705,7 @@ export default {
       recall: [
         {
           q: 'In the Three Lines Model, where does a PMO that checks and challenges project reports usually sit?',
-          hint: 'A PMO helps management. Which part of the model looks on independently, from a distance?',
+          hint: 'Separate three things: doing the work, helping and looking over it, and checking it independently. Where does this PMO belong?',
           options: ['First line, because it runs the projects itself', 'Third line, because it reports to the board directly', 'Outside the model, because it is a temporary unit', 'Second line, supporting and challenging management'],
           answer: 'Second line, supporting and challenging management',
           why: 'Support and challenge is the second line; independent assurance is internal audit’s role.',

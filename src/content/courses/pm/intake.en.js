@@ -222,7 +222,7 @@ export default {
         },
         {
           term: 'Problem',
-          def: 'Something that goes wrong. In an intake: the cause underneath the symptom that a project can change.',
+          def: 'In an intake: the cause underneath the symptom that a project can change. In everyday talk also: something that goes wrong.',
         },
         {
           term: 'Goal',
@@ -1032,7 +1032,7 @@ export default {
       recall: [
         {
           q: 'At a grid operator the project has to shorten connection lead times. Which of these people is the sponsor?',
-          hint: 'Do not look for who knows the work best, but for who holds the money and the result.',
+          hint: 'Think about whom you need when the project needs extra money or gets stuck.',
           options: [
             'The head of work preparation, who runs the process daily and has to live with the change',
             'The planner who first raised the project with management',

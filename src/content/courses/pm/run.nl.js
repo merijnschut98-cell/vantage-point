@@ -2370,7 +2370,7 @@ export default {
         { term: 'Issue', def: 'Een probleem dat nu speelt en actie vraagt.' },
         { term: 'Risico', def: 'Iets dat misschien gaat gebeuren en het project zou raken.' },
         { term: 'Issuelog', def: 'De lijst van open problemen met gevolg, prioriteit, eigenaar, volgende actie en datum.' },
-        { term: 'Eigenaar', def: 'De ene persoon met naam die ergens voor instaat, zoals een issue dat opgelost moet worden.' },
+        { term: 'Eigenaar', def: 'De ene persoon met naam die ergens verantwoordelijk voor is, zoals het oplossen van een issue.' },
         { term: 'Prioriteit', def: 'Hoe dringend iets is, zoals een issue, op basis van gevolg en urgentie.' },
       ],
     },

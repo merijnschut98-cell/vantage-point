@@ -128,7 +128,7 @@ export default {
         },
         {
           q: 'Wat is een artefact in een pipeline?',
-          hint: 'Denk aan wat er na de eerste stap klaarligt, en of de testomgeving iets anders krijgt dan de echte.',
+          hint: 'Denk aan wat de build oplevert, en of de testomgeving iets anders krijgt dan de echte.',
           options: [
             'Het vaste pakket gebouwde software dat niet meer verandert',
             'Het verslag met de uitkomsten en bevindingen van de tests bij die versie',
@@ -1316,7 +1316,7 @@ export default {
         },
         {
           q: 'Wat meet het herwerkpercentage (deployment rework rate), de meting die DORA in 2024 toevoegde?',
-          hint: 'Herwerk is werk dat je niet van plan was. Welke deploys zijn dat, en waarom gebeuren ze?',
+          hint: 'Herwerk is iets opnieuw moeten doen. Wat moet er bij deploys opnieuw, en wat dwingt daartoe?',
           options: [
             'Het aandeel code dat binnen een maand opnieuw is geschreven',
             'Het aandeel ongeplande deploys om een storing op te lossen',
@@ -3058,7 +3058,7 @@ export default {
         },
         {
           term: 'Probleem',
-          def: 'Iets wat misgaat. In ITIL: de oorzaak of mogelijke oorzaak van een of meer incidenten; doel: voorkomen dat het terugkomt.',
+          def: 'In ITIL: de oorzaak of mogelijke oorzaak van een of meer incidenten; doel: voorkomen dat het terugkomt. In gewone taal ook: iets wat misgaat.',
         },
         {
           term: 'Wijziging',

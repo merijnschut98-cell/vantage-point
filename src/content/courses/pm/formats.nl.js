@@ -122,7 +122,7 @@ export default {
       recall: [
         {
           q: 'Een collega noemt een middag met de planners “een werksessie”. Waaraan merk je dat het er echt een is?',
-          hint: 'Vraag je af wat er aan het eind van de middag op tafel ligt, en wie daaraan gewerkt heeft.',
+          hint: 'Vergelijk met een presentatie of een voortgangsoverleg: wat doen de deelnemers in een werksessie anders?',
           options: [
             'De sponsor neemt in de zaal de besluiten over de planning',
             'De groep maakt samen iets dat na afloop zichtbaar is',
@@ -1448,7 +1448,7 @@ export default {
         },
         {
           q: 'Je brown-papersessie van drie uur loopt af en de huidige situatie hangt op de muur. Wat doe je als laatste, nog in de sessie zelf?',
-          hint: 'De plaat hangt er, maar straks gaat iedereen weg. Wat wordt anders niet opgevolgd?',
+          hint: 'Straks gaat iedereen weg en het papier gaat van de muur. Waar wil je dan zeker van zijn?',
           options: [
             'De kaart van links naar rechts samen nog eens doorlopen en daarna fotograferen',
             'Meteen de gewenste situatie tekenen, terwijl iedereen er nog is',
@@ -3202,7 +3202,7 @@ export default {
         },
         {
           q: 'Je start op een afdeling die je niet kent en je weet nog niet wat de mensen vinden. Wanneer plan je de interviewronde?',
-          hint: 'Wat je van mensen hoort, stuurt je latere keuzes. Wanneer wil je dat dus weten?',
+          hint: 'Denk aan wat je met de antwoorden wilt gaan doen.',
           options: [
             'Na de demo, om de reacties van de gebruikers te verzamelen',
             'Aan het eind, om te toetsen of het resultaat is overgekomen',

@@ -228,7 +228,7 @@ export default {
       "terms": [
         {
           "term": "Director",
-          "def": "Like a film director: the project leader who decides what the work is for and steers the process, without doing the technical work. In a job title, a senior manager."
+          "def": "Like a film director: the project leader who decides what the work is for and steers the process, without doing or judging the technical work. In a job title, a senior manager."
         },
         {
           "term": "Subject matter expert",

@@ -395,7 +395,7 @@ export default {
         },
         {
           q: 'Welke toets scheidt overtuigen van manipulatie?',
-          hint: 'Vraag je af wat de ander zou doen als hij alles wist wat jij weet.',
+          hint: 'Snelheid en eerder succes zeggen niets over eerlijkheid. Wat wel?',
           options: [
             'Is het waar, en zou hij instemmen als hij wist wat je deed?',
             'Levert het sneller een ja op dan een argument met data?',
@@ -898,7 +898,7 @@ export default {
         },
         {
           q: 'Waarom bouw je een coalitie in plaats van te leunen op één sterke sponsor?',
-          hint: 'Wat gebeurt er met je verandering als die ene persoon volgend jaar ander werk krijgt?',
+          hint: 'Denk aan een tafel op één poot.',
           options: [
             'Zodat de verandering niet hangt aan één persoon die kan vertrekken of afhaken',
             'Omdat sponsors een project meestal niet in hun eentje mogen steunen',
@@ -1374,7 +1374,7 @@ export default {
       recall: [
         {
           q: 'Wat zijn de twee assen van Radical Candor?',
-          hint: 'De naam heeft twee kanten: wat je voor iemand voelt, en wat je durft te zeggen.',
+          hint: 'Denk aan iemand van wie je harde feedback kon hebben. Wat deed die, waardoor je het aannam?',
           options: [
             'Hoe snel en hoe vaak je feedback geeft',
             'Persoonlijk betrokken zijn en direct uitdagen',
@@ -2129,7 +2129,7 @@ export default {
       recall: [
         {
           q: 'Wat is het verschil tussen reflecteren en parafraseren?',
-          hint: 'Het ene gaat over wat je voelt klinken, het andere over wat er gezegd werd.',
+          hint: 'In parafraseren zit het woord frase, een zin. Begin daar.',
           options: [
             'Reflecteren is voor de inhoud, parafraseren voor het gevoel',
             'Reflecteren is een vraag, parafraseren een stelling',

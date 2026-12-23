@@ -2722,7 +2722,7 @@ export default {
         },
         {
           "q": "For a short project you choose the 4Ls as the format for collecting data. Which four questions do you ask the group?",
-          "hint": "The four Ls stand for four verbs about enjoying, learning, missing and wishing.",
+          "hint": "Two of the Ls are “liked” and “learned”. What could the other two be?",
           "options": [
             "What went well, what went wrong, what do we change and who does it",
             "What do you want to keep, stop, start and speed up",
@@ -2935,7 +2935,7 @@ export default {
       "recall": [
         {
           "q": "A firm starts with a full value stream map at every client. Which reaction from a consultant is double-loop learning?",
-          "hint": "Look for the reaction that not only improves the doing but also questions the habit itself.",
+          "hint": "Ask of each reaction: is the same work done better afterwards, or could different work come out of it?",
           "options": [
             "Questioning whether a full value stream map is really needed for a small client with one line",
             "Making the value stream map faster by requesting the client’s data beforehand",
@@ -3181,7 +3181,7 @@ export default {
       "recall": [
         {
           "q": "You write the final report of a project. What must be on the one page?",
-          "hint": "A reader has one minute. What did you want, what came out, and what is still to be done?",
+          "hint": "A reader has one minute and must then be able to act. What do they need for that, and what can wait?",
           "options": [
             "The project history week by week, so the reader can follow the whole route and check it",
             "Goal, result in numbers, what has changed, open items with owners and the next step",

@@ -336,7 +336,7 @@ export default {
         },
         {
           q: 'Wat is de toetsvraag voor een Must have?',
-          hint: 'Must betekent dat je niet zonder kunt. Zet dat om in een vraag over de startdag.',
+          hint: 'Vraag bij elk antwoord: kan iets dat hierop ja scoort toch gemist worden?',
           options: [
             'Als dit ontbreekt, stellen we de go-live dan uit?',
             'Heeft een senior manager er in de workshop om gevraagd?',
@@ -2041,7 +2041,7 @@ export default {
         },
         {
           q: 'Wat betekent go-live?',
-          hint: 'Denk aan het moment dat het oude systeem niet meer telt voor nieuw werk.',
+          hint: 'Het gaat niet om leveren, testen of tekenen. Wat verandert er voor de mensen die het werk doen?',
           options: [
             'De dag dat de leverancier de software en de eerste licenties levert',
             'De dag dat de eerste test begint in de nieuwe testomgeving',

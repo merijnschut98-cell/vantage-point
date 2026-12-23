@@ -2652,7 +2652,7 @@ export default {
       pre: [
         {
           q: 'The project nearly reached its goal and the client is satisfied. The sponsor wants to close without a review. What still belongs to it according to hansei?',
-          hint: 'Almost succeeding is information too. Whom do you look at first then?',
+          hint: 'Almost succeeding is information too. What would you yourself do with it next time?',
           options: [
             'Nothing more, because reflecting is for projects that failed',
             'Honestly looking at what could have been better, even if it went well',
@@ -2919,7 +2919,7 @@ export default {
         },
         {
           q: 'The director wants to roll out from line 1 next quarter, which has had green figures for two weeks. When is line 1 ready as a model line?',
-          hint: 'Starting everywhere at once is tempting. Where do you learn most cheaply what goes wrong?',
+          hint: 'Two green weeks can also come from the extra attention. What do you want to see before others copy this line?',
           options: [
             'Once the first good weeks are over and the figures stay green',
             'When management has seen the results in a presentation',

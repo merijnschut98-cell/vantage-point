@@ -3857,7 +3857,7 @@ export default {
         },
         {
           "q": "Het project is vastgelopen en je schrijft een herstelplan. Wat staat er in een goed herstelplan?",
-          "hint": "Een vastgelopen team wil snel zien of het weer lukt. Wat hoort er dan per week op papier?",
+          "hint": "Een vastgelopen team moet snel weer merken dat iets lukt. Hoe ver vooruit plan je dan?",
           "options": [
             "Een nieuwe visie voor de komende twee jaar",
             "Een lijst met wat er misging",

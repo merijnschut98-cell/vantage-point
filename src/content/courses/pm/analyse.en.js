@@ -1047,7 +1047,7 @@ export default {
         },
         {
           "q": "What did Juran mean by “the vital few” in a pareto chart?",
-          "hint": "Juran set this against the “useful many”. Which group is then small but heavy?",
+          "hint": "Picture a pareto chart: what stands out about the bars at the far left?",
           "options": [
             "The first few categories that together cause most of the loss",
             "The categories that are cheapest to fix",

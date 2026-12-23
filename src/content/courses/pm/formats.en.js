@@ -122,7 +122,7 @@ export default {
       recall: [
         {
           q: 'A colleague calls an afternoon with the planners “a workshop”. How can you tell it really is one?',
-          hint: 'Ask yourself what lies on the table at the end of the afternoon, and who worked on it.',
+          hint: 'Compare it with a presentation or a progress meeting: what do the people in a workshop do differently?',
           options: [
             'The sponsor takes the decisions about the planning in the room',
             'The group makes something together that is visible afterwards',
@@ -1448,7 +1448,7 @@ export default {
         },
         {
           q: 'Your three-hour brown paper session is ending and the as-is hangs on the wall. What do you do last, still in the session itself?',
-          hint: 'The map is up, but soon everyone leaves. What will otherwise not be followed up?',
+          hint: 'Soon everyone leaves and the paper comes off the wall. What do you want to be sure of by then?',
           options: [
             'Walk through the map from left to right together once more and photograph it',
             'Draw the to-be straight away, while everyone is still there',
@@ -3202,7 +3202,7 @@ export default {
         },
         {
           q: 'You start on a department you do not know and you do not yet know what the people think. When do you schedule the interview round?',
-          hint: 'What you hear from people steers your later choices. So when do you want to know it?',
+          hint: 'Think about what you want to use the answers for.',
           options: [
             'After the demo, to collect the users’ reactions',
             'At the end, to test whether the result has landed',

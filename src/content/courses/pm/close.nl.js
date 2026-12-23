@@ -2722,7 +2722,7 @@ export default {
         },
         {
           "q": "Je kiest voor een kort project de 4L als format om gegevens te verzamelen. Welke vier vragen stel je de groep?",
-          "hint": "De vier L’en staan voor vier Engelse werkwoorden over goed, leren, missen en verlangen.",
+          "hint": "Denk aan de Engelse woorden. Twee van de L’en zijn “liked” en “learned”; wat zouden de andere twee kunnen zijn?",
           "options": [
             "Wat ging goed, wat ging fout, wat veranderen we en wie doet dat",
             "Wat wil je houden, wat wil je stoppen, wat wil je beginnen en wat versnellen",
@@ -2935,7 +2935,7 @@ export default {
       "recall": [
         {
           "q": "Een bureau begint bij elke klant met een volledige waardestroomkaart. Welke reactie van een consultant is dubbele-lusleren?",
-          "hint": "Kijk welke reactie niet alleen de uitvoering verbetert, maar ook de vaste gewoonte zelf bevraagt.",
+          "hint": "Vraag bij elke reactie: gaat hetzelfde werk hierna beter, of kan er ook ander werk uit komen?",
           "options": [
             "Bevragen of een volledige waardestroomkaart bij een kleine klant met één lijn echt nodig is",
             "De waardestroomkaart sneller maken door vooraf de data van de klant op te vragen",
@@ -3181,7 +3181,7 @@ export default {
       "recall": [
         {
           "q": "Je schrijft het eindrapport van een project. Wat moet er op het A4 staan?",
-          "hint": "Een lezer heeft één minuut. Wat wilde je, wat kwam eruit, en wat moet hij nog doen?",
+          "hint": "Een lezer heeft één minuut en moet daarna iets kunnen doen. Wat heeft hij daarvoor nodig, en wat kan wachten?",
           "options": [
             "De projectgeschiedenis week voor week, zodat de lezer de hele route kan volgen en nalopen",
             "Doel, resultaat in cijfers, wat veranderd is, open punten met eigenaren en de volgende stap",

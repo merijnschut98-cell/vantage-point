@@ -1992,7 +1992,7 @@ export default {
         },
         {
           q: 'Wat is een epic?',
-          hint: 'Vergelijk met een verhaal dat te lang is om in één keer te vertellen.',
+          hint: 'Het woord komt van een lang heldenverhaal. Denk aan de omvang van het werk, niet aan de status of de prioriteit.',
           options: [
             'Een story die af is en in de review is getoond',
             'Een story te groot voor één sprint, die je later knipt',
@@ -2658,7 +2658,7 @@ export default {
         },
         {
           q: 'Een stuurgroep vraagt om een probabilistische voorspelling van de opleverdatum. Welk antwoord is dat?',
-          hint: 'Probabilistisch komt van kans. Welk antwoord laat zien hoe zeker het is?',
+          hint: 'Denk aan een weerbericht: wat vertelt het over morgen, behalve of het gaat regenen?',
           options: [
             'Een datum met een kans erbij, zoals 85% vóór 1 maart',
             'Een datum die het team zeker haalt, omdat hij op data rust',
@@ -2900,7 +2900,7 @@ export default {
         },
         {
           q: 'Hoe definieert de Kanban Guide Kanban?',
-          hint: 'De gids noemt het een strategie, niet alleen een bord. Waarvoor is die strategie?',
+          hint: 'Kanban schrijft geen vaste rollen of sprints voor. Wat wil het dan beter laten gaan?',
           options: [
             'Als methode met vaste rollen, sprints van twee weken en een planningsoverleg',
             'Als softwarepakket om taken en tickets op een scherm te beheren',

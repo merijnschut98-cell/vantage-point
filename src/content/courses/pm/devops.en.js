@@ -128,7 +128,7 @@ export default {
         },
         {
           q: 'What is an artefact in a pipeline?',
-          hint: 'Think about what is ready after the first step, and whether the test environment gets something different from the real one.',
+          hint: 'Think about what the build produces, and whether the test environment gets something different from the real one.',
           options: [
             'The fixed package of built software that no longer changes',
             'The report with the test results and the findings for that version',
@@ -1037,7 +1037,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'The IT team of a confectionery plant makes links between ERP and MES. You collect the numbers for the last 4 weeks.\n\nDeployment frequency: 8 deployments in 4 weeks, so 8 / 4 = 2 per week.\nChange lead time: a typical change is in production 6 working days after the commit, mainly because it waits for a weekly test slot.\nChange fail rate: 2 of the 8 deployments had to be rolled back at once. 2 / 8 = 25%.\nRecovery time: the two failed deployments were recovered after 1 hour and after 3 hours.\n\nConclusion: the team delivers fairly often, but one in four deployments goes wrong. That is where the first improvement lies.',
+            text: 'The IT team of a confectionery plant connects ERP and MES. You collect the numbers for the last 4 weeks.\n\nDeployment frequency: 8 deployments in 4 weeks, so 8 / 4 = 2 per week.\nChange lead time: a typical change is in production 6 working days after the commit, mainly because it waits for a weekly test slot.\nChange fail rate: 2 of the 8 deployments had to be rolled back at once. 2 / 8 = 25%.\nRecovery time: the two failed deployments were recovered after 1 hour and after 3 hours.\n\nConclusion: the team delivers fairly often, but one in four deployments goes wrong. That is where the first improvement lies.',
           },
           pictures: [
             {
@@ -1316,7 +1316,7 @@ export default {
         },
         {
           q: 'What does the rework rate, the metric DORA added in 2024, measure?',
-          hint: 'Rework is work you did not plan. Which deployments are those, and why do they happen?',
+          hint: 'Rework means having to do something again. What gets done again with deployments, and what forces it?',
           options: [
             'The share of code rewritten within a month',
             'The share of unplanned deployments to fix an incident',
@@ -3058,7 +3058,7 @@ export default {
         },
         {
           term: 'Problem',
-          def: 'Something that goes wrong. In ITIL: the cause or potential cause of one or more incidents; goal: preventing it from coming back.',
+          def: 'In ITIL: the cause or potential cause of one or more incidents; goal: preventing it from coming back. In everyday talk also: something that goes wrong.',
         },
         {
           term: 'Change',

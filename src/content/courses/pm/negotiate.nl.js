@@ -229,7 +229,7 @@ export default {
       "pre": [
         {
           "q": "Je collega vraagt: “Wat is je BATNA voor dit gesprek?” Wat bedoelt hij?",
-          "hint": "Stel dat het gesprek morgen mislukt. Wat doe je dan, en waarom helpt het dat te weten?",
+          "hint": "Het geeft je de ruimte om nee te zeggen. Wat moet je daarvoor weten?",
           "options": [
             "Je openingsbod, het eerste getal dat je op tafel legt",
             "Wat je echt gaat doen als jullie er niet uitkomen",
@@ -320,7 +320,7 @@ export default {
       "recall": [
         {
           "q": "Wat is de ZOPA?",
-          "hint": "Teken jouw grens en die van de ander op één lijn. Welk stuk is voor allebei aanvaardbaar?",
+          "hint": "De A in ZOPA staat voor agreement. Waar is een akkoord dan nog mogelijk?",
           "options": [
             "Je openingsbod min je eigen ondergrens, uitgedrukt in euro’s",
             "Het bereik tussen jouw ondergrens en die van de andere partij",
@@ -782,7 +782,7 @@ export default {
       "recall": [
         {
           "q": "Een klant zegt: “Jullie zijn 15% duurder dan de concurrent.” Wat is jouw waardepropositie in dit gesprek?",
-          "hint": "Denk aan wat de klant bij jou krijgt en niet elders, in zijn eigen woorden.",
+          "hint": "Korting beantwoordt de vraag niet. Waarom zou hij voor jou meer betalen?",
           "options": [
             "Wat jij biedt dat hij niet makkelijk elders krijgt, in zijn eigen termen",
             "De laagste prijs waarvoor je bureau het werk nog goed kan leveren",
@@ -1719,7 +1719,7 @@ export default {
         },
         {
           "q": "De klant verhoogt midden in het gesprek ineens zijn eis en je voelt je boos worden. Wat doe je als je “naar het balkon gaat”?",
-          "hint": "Je voelt de neiging om meteen te reageren. Wat koopt even afstand nemen je?",
+          "hint": "Vanaf een balkon zie je het hele toneel. Wat wil je zien voordat je antwoordt?",
           "options": [
             "Je neemt in gedachten afstand, zodat je niet impulsief reageert",
             "Je tilt het gesprek meteen naar een hoger niveau in de organisatie",
@@ -2165,7 +2165,7 @@ export default {
         },
         {
           "q": "Wat betekent tariefvastheid?",
-          "hint": "Klanten praten met elkaar. Wat gebeurt er met je geloofwaardigheid als prijzen verschillen?",
+          "hint": "Integriteit is hier: vasthouden. Vasthouden tegenover wie of wat?",
           "options": [
             "Je tarief wordt ieder jaar gecontroleerd door een onafhankelijke accountant naar keuze",
             "Je tarief stijgt in januari automatisch mee met de inflatie, voor al je klanten",
@@ -3045,7 +3045,7 @@ export default {
       "recall": [
         {
           "q": "Wat is assertiviteit?",
-          "hint": "Het zit tussen over je heen laten lopen en over de ander heen lopen.",
+          "hint": "Denk aan iemand die duidelijk nee zegt zonder dat het ruzie wordt. Wat doet die?",
           "options": [
             "Je eigen zin krijgen en tegelijk de ander rustig en vriendelijk houden",
             "Beleefd toegeven om wrijving met mensen die hoger staan te vermijden",

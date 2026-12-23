@@ -495,7 +495,7 @@ export default {
         },
         {
           q: 'In the value conversation, what do you agree with the client before you name a fee?',
-          hint: 'You can only name a fee once you know what the client measures it against. What must be fixed?',
+          hint: 'The fee does not hang on days here. What must you agree on first, then?',
           options: ['Your day rate, the number of days and travel costs', 'The objectives, how they are measured, and their worth', 'What the client paid consultants in the past', 'How the fee is invoiced and when it is paid'],
           answer: 'The objectives, how they are measured, and their worth',
           why: 'The fee is anchored in an agreed value; without that, it is just a high price.',
@@ -1379,14 +1379,14 @@ export default {
         },
         {
           q: 'A change is too messy to plan fully in advance. What is an adaptive move in that situation?',
-          hint: 'If you cannot see the end, how big do you make the first move?',
+          hint: 'If you cannot see the end, how do you find out what works?',
           options: ['A full change plan adapted to the client’s budget', 'A sudden change of consultant halfway through the work', 'Adapting your slides to the client’s own house style', 'A small joint step whose effect you watch together'],
           answer: 'A small joint step whose effect you watch together',
           why: 'In a mess you can’t plan everything, so each step also teaches you what the next should be.',
         },
         {
           q: 'Your client calls his problem “complicated”. What makes it a mess rather than a puzzle?',
-          hint: 'A puzzle has one solution you can find. What differs when the problem keeps moving?',
+          hint: 'Think of the difference between a jigsaw and rush-hour traffic.',
           options: ['It has one clear root cause that an expert can find and fix', 'It keeps changing, with many causes and no single fix', 'It involves more than three departments at the same time', 'It costs more than the client’s yearly budget'],
           answer: 'It keeps changing, with many causes and no single fix',
           why: 'A puzzle has an answer; a mess has only better and worse next steps.',
@@ -1520,7 +1520,7 @@ export default {
           id: 'conflict',
           title: 'Recognising conflicts of interest',
           teach: [
-            'A conflict of interest is a situation in which your own gain can bend your advice. It also comes in quieter forms. Working for two competing manufacturers on the same subject. Being hired to “confirm” a decision already made. Advising on a next project that you would carry out yourself.\n\nThe test: would you be fine with the client putting your reasoning and your invoice side by side? If not, disclose it or step back.',
+            'A conflict of interest is a situation in which your own gain can bend your advice. It also comes in quieter forms. Working for two competing manufacturers on the same subject. Being hired to “confirm” a decision already made. Advising on a later project that you would carry out yourself.\n\nThe test: would you be fine with the client putting your reasoning and your invoice side by side? If not, disclose it or step back.',
             'Professional bodies put this on paper. The Ooa, the Dutch professional association of organisation consultants, has a code of conduct on independence and confidentiality, and large clients put their own rules in the contract.\n\nWhere consultants differ: one will not work for a client’s competitor for a year; another does, with separate teams and clear walls. A sharp question: “Would I advise the same if it earned me nothing?”',
           ],
           why: [
@@ -1596,12 +1596,12 @@ export default {
             'Charging a fixed fee for your advice',
             'Being hired to confirm a decision already made',
             'Advising a client in a sector you know a lot about',
-            'Advising on a next project that you would carry out yourself',
+            'Advising on a later project that you would carry out yourself',
           ],
           answers: [
             'Working for two competing manufacturers on the same subject',
             'Being hired to confirm a decision already made',
-            'Advising on a next project that you would carry out yourself',
+            'Advising on a later project that you would carry out yourself',
           ],
           why: 'Working for two competitors on the same subject, being hired to confirm a decision and advising on a project you carry out yourself all bend your advice. A fixed fee or a client in their own sector do not.',
         },
@@ -1742,7 +1742,7 @@ export default {
         },
         {
           q: 'What does data minimisation mean in practice?',
-          hint: 'Start from your question, not from everything that is in the system.',
+          hint: 'The word says minimal. Minimal measured against what?',
           options: ['Ask only for the data your question needs', 'Replace names with codes so nobody recognises the people', 'Ask for all available data, so nothing is missing later', 'Keep the data as long as possible, for later projects'],
           answer: 'Ask only for the data your question needs',
           why: 'Less personal data means less risk and fewer rules to meet.',
@@ -1880,7 +1880,7 @@ export default {
           ],
           simpler: [
             'A teacher who accepts a present from a pupil just before the grade is no longer unbiased, even if they say they are. So they decline or waits until after the assessment. A consultant does the same with tickets or a dinner.',
-            'A quiet mistake in your accounts gets bigger if you hide it and smaller if you report it at once. Interests work the same: name them early and the client decides along. Whoever waits lets the client find out afterwards that there was something.',
+            'A quiet mistake in your bookkeeping gets bigger if you hide it and smaller if you report it at once. Interests work the same: name them early and the client decides along. Whoever waits lets the client find out afterwards that there was something.',
           ],
           ask: ['r1', 'r3'],
         },
@@ -1986,6 +1986,7 @@ export default {
           options: ['When you are asked to stand behind something untrue', 'When the sponsor disagrees with a finding', 'When a more interesting assignment comes along', 'When the project falls one week behind plan'],
           answer: 'When you are asked to stand behind something untrue',
           why: 'Disagreement is normal; being asked to put your name to something false is the line.',
+          hint: 'Think of the moment your name goes under the result.',
         },
       ],
       parts: [
@@ -1999,7 +2000,7 @@ export default {
             'Your name and your judgement are what a client buys. If you have to vouch for something that is not true, you damage that for all clients, and leaving costs less than staying.',
           ],
           simpler: [
-            'An accountant who must sign annual accounts that are not right refuses. Their signature is their worth. A consultant puts their name under a report. If they have to defend something the data contradicts, they would rather step out of the assignment.',
+            'An accountant who must sign financial statements that are not right refuses. Their signature is their worth. A consultant puts their name under a report. If they have to defend something the data contradicts, they would rather step out of the assignment.',
           ],
           ask: ['r4'],
         },

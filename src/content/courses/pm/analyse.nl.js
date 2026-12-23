@@ -1047,7 +1047,7 @@ export default {
         },
         {
           "q": "Wat bedoelde Juran met “de vitale weinigen” in een paretodiagram?",
-          "hint": "Juran zette dit tegenover de “nuttige velen”. Welke groep is dan klein maar zwaar?",
+          "hint": "Kijk in gedachten naar een paretodiagram: wat valt op aan de staven helemaal links?",
           "options": [
             "De weinige eerste categorieën die samen het grootste deel van het verlies veroorzaken",
             "De categorieën die het goedkoopst op te lossen zijn, ongeacht hun aandeel in het verlies",

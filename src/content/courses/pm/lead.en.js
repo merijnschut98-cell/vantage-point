@@ -395,7 +395,7 @@ export default {
         },
         {
           q: 'Which check separates persuasion from manipulation?',
-          hint: 'Ask yourself what the other person would do if they knew everything you know.',
+          hint: 'Speed and past success say nothing about fairness. What does?',
           options: [
             'Is it true, and would they agree if they knew what you were doing?',
             'Does it get a yes faster than an argument based on data would?',
@@ -898,7 +898,7 @@ export default {
         },
         {
           q: 'Why build a coalition instead of relying on one strong sponsor?',
-          hint: 'What happens to your change if that one person gets another job next year?',
+          hint: 'Think of a table with one leg.',
           options: [
             'So the change doesn’t depend on one person who may move or lose interest',
             'Because sponsors are usually not allowed to back a project alone',
@@ -1374,7 +1374,7 @@ export default {
       recall: [
         {
           q: 'What are the two axes of Radical Candor?',
-          hint: 'There are two sides: what you feel for someone, and what you dare to say.',
+          hint: 'Think of someone you could take hard feedback from. What did they do that made you accept it?',
           options: [
             'How quickly and how often you give feedback',
             'Care personally and challenge directly',
@@ -2129,7 +2129,7 @@ export default {
       recall: [
         {
           q: 'What is the difference between reflecting and paraphrasing?',
-          hint: 'One is about what you hear beneath the words, the other about the words themselves.',
+          hint: '“Paraphrase” contains “phrase”. Start there.',
           options: [
             'Reflecting is for the content, paraphrasing for the feeling',
             'Reflecting is a question, paraphrasing is a statement',

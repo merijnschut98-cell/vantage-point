@@ -3857,7 +3857,7 @@ export default {
         },
         {
           "q": "The project has stalled and you are writing a recovery plan. What goes into a good recovery plan?",
-          "hint": "A stalled team wants to see soon that it works again. What should be on paper for each week?",
+          "hint": "A stalled team needs to feel soon that something works. How far ahead should the plan look?",
           "options": [
             "A new vision for the next two years",
             "A list of what went wrong",

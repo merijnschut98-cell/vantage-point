@@ -3040,7 +3040,7 @@ export default {
         },
         {
           q: 'A colleague says: “The critical chain is just the critical path under another name.” What is the best counter?',
-          hint: 'Think of two tasks that do not depend on each other but need the same person.',
+          hint: 'Why can a plan that is right on paper still slip, even if nobody starts late?',
           options: [
             'The chain also takes shared people and machines into account, and works with one shared buffer',
             'The chain contains the tasks that depend on one another in content',

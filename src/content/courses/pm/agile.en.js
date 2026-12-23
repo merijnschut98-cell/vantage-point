@@ -1992,7 +1992,7 @@ export default {
         },
         {
           q: 'What is an epic?',
-          hint: 'Compare it with a tale too long to tell in one sitting.',
+          hint: 'The word comes from a long heroic tale. Think about the size of the work, not its status or priority.',
           options: [
             'A story that is done and has been shown in the review',
             'A story too big for one sprint, cut up later',
@@ -2658,7 +2658,7 @@ export default {
         },
         {
           q: 'A steering committee asks for a probabilistic forecast of the delivery date. Which answer is that?',
-          hint: 'Probabilistic comes from probability. Which answer shows how certain it is?',
+          hint: 'Think of a weather forecast: what does it tell you about tomorrow besides whether it will rain?',
           options: [
             'A date with a chance attached, such as 85% by 1 March',
             'A date the team will certainly hit, because it is based on data',
@@ -2900,7 +2900,7 @@ export default {
         },
         {
           q: 'How does the Kanban Guide define Kanban?',
-          hint: 'The guide calls it a strategy, not just a board. What is the strategy for?',
+          hint: 'Kanban prescribes no fixed roles or sprints. What does it try to make go better?',
           options: [
             'As a method with fixed roles, two-week sprints and a planning meeting',
             'As a software package for managing tasks and tickets on screen',

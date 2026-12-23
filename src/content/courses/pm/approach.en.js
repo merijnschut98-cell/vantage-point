@@ -1222,7 +1222,7 @@ export default {
         },
         {
           q: 'A team has brought the quote time from 6 to 3.4 days and wants to close. The team leader says: “It works, control is unnecessary.” What is your answer?',
-          hint: 'Think of what happens when the team’s attention is gone and nobody looks at the number any more.',
+          hint: 'Think of an improvement that had vanished six months later. What was missing there?',
           options: [
             'Without an owner and a fixed measurement the figure slides back once attention fades',
             'The three-week test is too short; control is extra time to really prove the solution',

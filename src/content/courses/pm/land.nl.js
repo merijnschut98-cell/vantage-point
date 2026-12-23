@@ -693,7 +693,7 @@ export default {
       recall: [
         {
           q: 'Een project bracht met PDCA de omsteltijd van 40 naar 30 minuten. Drie maanden later is die weer 38 minuten, omdat ploegen terugvallen op hun eigen manier. Welke stap is na de verbetering overgeslagen?',
-          hint: 'De verbetering is gehaald. Welke kant van de twee cycli zorgt dat ze blijft?',
+          hint: 'De verbetering is gehaald. Welke van de twee cycli zorgt dat ze blijft?',
           options: [
             'PDCA nog een keer doorlopen, nu met een scherper doel voor de omsteltijd',
             'Een nieuwe nulmeting en een nieuw projectplan voor de lijn',
@@ -2673,7 +2673,7 @@ export default {
       pre: [
         {
           q: 'Het project haalde bijna zijn doel en de klant is tevreden. De sponsor wil de afsluiting zonder terugblik doen. Wat hoort er volgens hansei toch bij?',
-          hint: 'Bijna geslaagd is ook informatie. Wie kijk je dan als eerste aan?',
+          hint: 'Bijna geslaagd is ook informatie. Wat zou je er zelf een volgende keer mee doen?',
           options: [
             'Niets meer, want reflecteren is voor projecten die mislukt zijn',
             'Eerlijk kijken wat beter had gekund, ook al ging het goed',
@@ -2939,7 +2939,7 @@ export default {
         },
         {
           q: 'De directeur wil volgend kwartaal vanaf lijn 1 uitrollen, die sinds twee weken groene cijfers heeft. Wanneer is lijn 1 klaar als modellijn?',
-          hint: 'Overal tegelijk beginnen is verleidelijk. Waar leer je het goedkoopst wat er misgaat?',
+          hint: 'Twee weken groen kan ook door de extra aandacht komen. Wat wil je zien voordat anderen deze lijn kopiëren?',
           options: [
             'Zodra de eerste goede weken voorbij zijn en de cijfers groen blijven',
             'Als de directie de resultaten in een presentatie heeft gezien',

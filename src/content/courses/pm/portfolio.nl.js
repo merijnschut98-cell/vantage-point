@@ -9,7 +9,7 @@ export default {
       pre: [
         {
           q: 'Wat maakt van een setje projecten een programma, en niet gewoon een lijstje projecten?',
-          hint: 'Kijk wat de projecten met elkaar te maken hebben: het doel, niet de planning of de baas.',
+          hint: 'Vraag je af wat je verliest als je één van de projecten schrapt.',
           options: ['Ze delen één budget, in één keer goedgekeurd door de directie', 'Ze hebben één sponsor die ze allemaal aftekent', 'Samen leveren ze een uitkomst die geen van hen alleen haalt', 'Ze lijken inhoudelijk op elkaar en gebruiken dezelfde methode'],
           answer: 'Samen leveren ze een uitkomst die geen van hen alleen haalt',
           why: 'Een gedeeld budget of een gedeelde sponsor is administratie. Een programma bestaat omdat het doel de projecten samen nodig heeft.',
@@ -94,7 +94,7 @@ export default {
         },
         {
           q: 'Wat moet er in elke regel van een afhankelijkhedenlijst staan?',
-          hint: 'Stel dat de ontvanger morgen vraagt: wie regelt dit, wanneer, en wat als niet?',
+          hint: 'Denk aan de laatste keer dat je op een ander team wachtte. Wat had je vooraf willen weten?',
           options: ['Een eigenaar, een datum, en wat er gebeurt als het uitloopt', 'Vooral de punten op het kritieke pad (de keten taken die de einddatum bepaalt)', 'Een risicoscore volgens de standaardmatrix van het programma', 'De namen van beide teams en hun projectleiders'],
           answer: 'Een eigenaar, een datum, en wat er gebeurt als het uitloopt',
           why: 'Zonder eigenaar en gevolg is een afhankelijkheid alleen een observatie.',
@@ -153,7 +153,7 @@ export default {
       pre: [
         {
           q: 'Wie is in MSP, de Britse programmamethode, eindverantwoordelijk voor de baten van een programma?',
-          hint: 'Denk aan de ene persoon uit de business boven het programma, niet aan wie het dagelijks leidt.',
+          hint: 'Baten ontstaan in de business, ook na de projecten. Wie kan daar iets afdwingen?',
           options: ['De Senior Responsible Owner, een senior manager uit de business', 'De programmamanager, die het dagelijkse werk en de planning draait', 'De projectmanagers samen, per project voor zijn eigen deel ervan', 'Het programmabureau, dat de rapportages en cijfers verzamelt'],
           answer: 'De Senior Responsible Owner, een senior manager uit de business',
           why: 'MSP legt de eindverantwoordelijkheid bij één senior persoon uit de business, omdat baten pas ontstaan als de business anders gaat werken.',
@@ -528,7 +528,7 @@ export default {
       recall: [
         {
           q: 'Vier projecten landen in één kwartaal bij dezelfde ploegleiders. Welke omschrijving past bij veranderverzadiging?',
-          hint: 'Kijk naar wie er allemaal tegelijk iets van dezelfde mensen wil.',
+          hint: 'Denk aan een spons: wat gebeurt er als je blijft gieten?',
           options: ['Meer verandering op één groep dan die naast de productie kan opnemen', 'Meer projecten in het portfolio dan het capexbudget van dit jaar kan betalen', 'Het punt waarop een project zijn baten volledig heeft gerealiseerd', 'Medewerkers die uit principe tegen verandering zijn'],
           answer: 'Meer verandering op één groep dan die naast de productie kan opnemen',
           why: 'Verzadiging gaat over wat één groep kan opnemen, niet over budget of houding.',
@@ -829,7 +829,7 @@ export default {
         },
         {
           q: 'Wat zet je in een capaciteitsmatrix?',
-          hint: 'Een matrix heeft rijen, kolommen en vakjes. Wat wil je er bij schaarse mensen in zien?',
+          hint: 'Een matrix heeft rijen, kolommen en vakjes. Wat wil je in één oogopslag zien voordat je ja zegt tegen nog een project?',
           options: ['De totale headcount van de afdelingen die bij de projecten horen', 'De schaarse mensen, hun dagen per project en hun echte beschikbaarheid', 'Het budget per project en hoeveel daarvan tot nu toe al is uitgegeven', 'De uren die per persoon vorig jaar per maand op projecten geboekt zijn'],
           answer: 'De schaarse mensen, hun dagen per project en hun echte beschikbaarheid',
           why: 'Conflicten zitten bij een paar mensen met een naam, niet in de totalen.',
@@ -1705,7 +1705,7 @@ export default {
       recall: [
         {
           q: 'Waar zit in het Three Lines Model meestal een PMO dat projectrapportages checkt en kritisch bevraagt?',
-          hint: 'Een PMO helpt het management. Wie in het model kijkt juist onafhankelijk van een afstand?',
+          hint: 'Scheid drie dingen: zelf het werk doen, helpen en meekijken, en onafhankelijk controleren. Waar hoort dit PMO?',
           options: ['Eerste lijn, omdat het de projecten zelf draait', 'Derde lijn, omdat het direct aan de directie rapporteert', 'Buiten het model, omdat het een tijdelijke eenheid is', 'Tweede lijn, ondersteunen en uitdagen van het management'],
           answer: 'Tweede lijn, ondersteunen en uitdagen van het management',
           why: 'Ondersteunen en uitdagen is de tweede lijn; onafhankelijke zekerheid is de rol van interne audit.',

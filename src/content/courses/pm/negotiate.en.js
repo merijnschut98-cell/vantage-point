@@ -229,7 +229,7 @@ export default {
       "pre": [
         {
           "q": "Your colleague asks: “What is your BATNA for this meeting?” What does he mean?",
-          "hint": "Suppose the talk fails tomorrow. What do you do then, and why does knowing that help?",
+          "hint": "It is what lets you say no. What do you need to know for that?",
           "options": [
             "Your opening offer, the first number you put on the table",
             "What you will actually do if you can’t reach a deal",
@@ -320,7 +320,7 @@ export default {
       "recall": [
         {
           "q": "What is the ZOPA?",
-          "hint": "Draw your limit and theirs on one line. Which stretch is acceptable to both?",
+          "hint": "The A in ZOPA stands for agreement. Where is an agreement still possible?",
           "options": [
             "Your opening offer minus your own walk-away point, in euros",
             "The range between your own walk-away point and the other side’s",
@@ -782,7 +782,7 @@ export default {
       "recall": [
         {
           "q": "A client says: “You are 15% more expensive than the competition.” What is your value proposition in this talk?",
-          "hint": "Think about what the client gets from you and not elsewhere, in their own words.",
+          "hint": "A discount does not answer the question. Why would he pay more for you?",
           "options": [
             "What you offer that he can’t easily get elsewhere, in his own terms",
             "The lowest price at which your firm can still deliver the work well",
@@ -1719,7 +1719,7 @@ export default {
         },
         {
           "q": "Midway through, the client suddenly raises his demand and you feel yourself getting angry. What do you do when you “go to the balcony”?",
-          "hint": "You feel the urge to answer at once. What does a moment of distance buy you?",
+          "hint": "From a balcony you see the whole stage. What do you want to see before you answer?",
           "options": [
             "You step back in your mind, so you don’t react on impulse",
             "You lift the talk straight up to a higher level in the organisation",
@@ -2165,7 +2165,7 @@ export default {
         },
         {
           "q": "What does rate integrity mean?",
-          "hint": "Clients talk to each other. What happens to your credibility if prices differ?",
+          "hint": "Integrity here means holding firm. Holding firm against whom or what?",
           "options": [
             "Your rate is checked yearly by an independent auditor of your choice",
             "Your rate rises automatically with inflation in January, for your whole client base",
@@ -3045,7 +3045,7 @@ export default {
       "recall": [
         {
           "q": "What is assertiveness?",
-          "hint": "It sits between being walked over and walking over the other person.",
+          "hint": "Think of someone who says no clearly without starting a fight. What do they do?",
           "options": [
             "Getting your own way while keeping the other side calm and friendly",
             "Giving way politely to avoid friction with more senior people",
