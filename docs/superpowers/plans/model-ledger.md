@@ -929,3 +929,9 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | draft perf.variation compare (7 charts) | sonnet | - | - | - | in review |
 | 2026-12-22 | reward last texts + draft perf.variation signal (charts) | sonnet | - | - | - | reward done, signal in review |
 | 2026-12-22 | recovery of the evening's work from the event log | main + haiku harvesters | - | about 2 h | - | nearly all commits proven identical by hash; film frames lost |
+| 2026-12-23 | review perf.conversation practice test | sonnet | 20 | 4.6 min | 250k | changes needed, exact texts |
+| 2026-12-23 | review security Task 13 | opus | 22 | 5.3 min | 160k | approved with a release condition (trigger check) |
+| 2026-12-23 | review signal, compare, chart stage 2 | opus | - | - | - | changes needed on all three |
+| 2026-12-23 | fix perf.conversation practice test | sonnet | 16 | 1.8 min | 197k | merged |
+| 2026-12-23 | fix perf.variation signal | sonnet | 27 | 2.2 min | 199k | merged, in re-review |
+| 2026-12-23 | fix perf.variation compare | sonnet | 28 | 2.2 min | 201k | merged, in re-review |
