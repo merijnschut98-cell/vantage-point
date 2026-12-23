@@ -10,6 +10,8 @@ const bars = (title, rows, label, values, axis) => ({ title: L(title), type: 'ba
 const cols = (title, rows, label, values, axis) => ({ title: L(title), type: 'columns', x: names(rows), axis, series: [s('solid', label, values)] });
 const line = (title, label, values, axis) => ({ title: L(title), type: 'line', x: { from: 1 }, axis, series: [s('solid', label, values)] });
 
+// a line over weeks, with “wk” under the axis (a small chart shows the first and last label only)
+const weekly = (title, label, values, axis) => ({ ...line(title, label, values, axis), x: names(values.map((_, i) => [`wk ${i + 1}`])) });
 const hours = L('hours', 'uren');
 const wait = L('days waiting', 'dagen wachten');
 const onTime = L('on time', 'op tijd');
@@ -29,16 +31,16 @@ export default {
     kind: 'chart', small: true, title: L('Time to answer a mail, in hours', 'Antwoordtijd per mail, in uren'),
     panels: [
       bars('A', [['team 1'], ['team 2'], ['team 3']], hours, [9, 6, 7], a12),
-      line('B', hours, [5, 6, 6, 7, 7, 8, 9, 9], a12),
-      bars('C', [['order'], ['bill', 'nota'], ['other', 'rest']], hours, [5, 11, 8], a12),
+      { ...line('B', hours, [3, 4, 4, 6, 7, 8, 10, 11], a12), x: names([['8:00'], ['9:00'], ['10:00'], ['11:00'], ['12:00'], ['13:00'], ['14:00'], ['15:00']]) },
+      { ...line('C', hours, [5, 6, 6, 7, 7, 8, 9, 9], a12), x: names([['wk 1'], ['wk 2'], ['wk 3'], ['wk 4'], ['wk 5'], ['wk 6'], ['wk 7'], ['wk 8']]) },
       cols('D', [['Mon', 'ma'], ['Tue', 'di'], ['Wed', 'wo'], ['Thu', 'do'], ['Fri', 'vr']], hours, [11, 9, 8, 7, 10], a12),
     ],
   },
-  // b12: what this chart cannot answer
+  // b12: reading a line that rises and then falls
   'perf.dashboards.test.desks': {
-    kind: 'chart', type: 'bars', title: L('Open questions per desk, today', 'Open vragen per balie, vandaag'),
-    x: names([['desk West', 'balie West'], ['desk South', 'balie Zuid'], ['desk East', 'balie Oost']]), axis: { min: 0, max: 30, step: 10 },
-    series: [s('solid', L('open questions', 'open vragen'), [24, 17, 9])],
+    kind: 'chart', type: 'line', title: L('Open questions per month', 'Open vragen per maand'),
+    x: names([['Jan', 'jan'], ['Feb', 'feb'], ['Mar', 'mrt'], ['Apr', 'apr'], ['May', 'mei'], ['Jun', 'jun']]), axis: { min: 0, max: 30, step: 10 },
+    series: [s('solid', L('open questions', 'open vragen'), [11, 16, 21, 27, 23, 18])],
   },
   // b14: months sorted by size, which loses the order in time
   'perf.dashboards.test.bymonth': {
@@ -56,10 +58,10 @@ export default {
   'perf.dashboards.test.sites': {
     kind: 'chart', small: true, title: L('On time per week, in percent', 'Op tijd per week, in procenten'),
     panels: [
-      line('A', onTime, [95, 93, 92, 90, 88, 87, 85, 83, 82, 80], a60),
-      line('B', onTime, [86, 85, 87, 86, 84, 62, 85, 87, 86, 85], a60),
-      line('C', onTime, [73, 71, 74, 72, 70, 73, 71, 74, 72, 73], a60),
-      line('D', onTime, [91, 93, 90, 92, 89, 92, 91, 93, 90, 92], a60),
+      weekly('A', onTime, [73, 71, 74, 72, 70, 73, 71, 74, 72, 73], a60),
+      weekly('B', onTime, [86, 85, 87, 86, 84, 62, 85, 87, 86, 85], a60),
+      weekly('C', onTime, [95, 93, 92, 90, 88, 87, 85, 83, 82, 80], a60),
+      weekly('D', onTime, [91, 93, 90, 92, 89, 92, 91, 93, 90, 92], a60),
     ],
   },
   // b18: stand-in for a bullet graph; the question is about movement
@@ -98,12 +100,12 @@ export default {
     x: names([['Jan', 'jan'], ['Feb', 'feb'], ['Mar', 'mrt'], ['Apr', 'apr']]), axis: { min: 0, max: 100, step: 50 },
     series: [s('outline', L('plan'), [80, 80, 80, 80]), s('solid', L('actual', 'werkelijk'), [79, 81, 78, 82])],
   },
-  // b27: the tool fills the first series, whatever it is
+  // b27: which column the tool fills
   'perf.dashboards.test.defaults': {
     kind: 'chart', type: 'columns', title: L('Hours worked, two pages', 'Gewerkte uren, twee pagina’s'),
     axis: { min: 0, max: 800, step: 400 },
     panels: [
-      { title: L('Page for January', 'Pagina over januari'), x: names([['Jan', 'jan']]), series: [s('solid', L('plan'), [640]), s('outline', L('actual', 'werkelijk'), [610])] },
+      { title: L('Page for January', 'Pagina over januari'), x: names([['Jan', 'jan']]), series: [s('solid', L('plan'), [560]), s('outline', L('actual', 'werkelijk'), [690])] },
       { title: L('Page for February', 'Pagina over februari'), x: names([['Feb', 'feb']]), series: [s('solid', L('actual', 'werkelijk'), [655]), s('outline', L('plan'), [620])] },
     ],
   },
@@ -133,9 +135,9 @@ export default {
     kind: 'chart', small: true, title: L('Waiting time, in days', 'Wachttijd, in dagen'),
     panels: [
       cols('A', [['wk 1'], ['wk 8']], wait, [13, 6], a16),
-      line('B', wait, [13, 13, 12, 13, 13, 12, 13, 6], a16),
+      weekly('B', wait, [13, 13, 12, 13, 13, 12, 13, 6], a16),
       bars('C', [['team 1'], ['team 2'], ['team 3']], wait, [8, 6, 4], a16),
-      line('D', wait, [13, 12, 11, 10, 9, 8, 7, 6], a16),
+      weekly('D', wait, [13, 12, 11, 10, 9, 8, 7, 6], a16),
     ],
   },
 };

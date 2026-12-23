@@ -33,10 +33,10 @@ export default {
     },
     charts: {
       1: L(
-        ['De vorm kiezen die bij de vraag past en zien welke vraag een grafiek niet beantwoordt.'],
-        ['Choose the form that suits the question and see which question a chart cannot answer.'],
-        ['Elke grafiek met dagen erin toont het verloop', 'Een groot getal spreekt voor zich', 'Een stand van vandaag zegt ook of het oploopt'],
-        ['Any chart with days in it shows how something moves', 'A large number speaks for itself', 'Today’s position also tells whether it is rising'],
+        ['De vorm kiezen die bij de vraag past en een lijn in de tijd goed lezen.'],
+        ['Choose the form that suits the question and read a line over time correctly.'],
+        ['Elke grafiek met dagen erin toont het verloop', 'Een groot getal spreekt voor zich', 'Een cijfer dat daalt, staat ook laag'],
+        ['Any chart with days in it shows how something moves', 'A large number speaks for itself', 'A number that is falling is also low'],
       ),
       2: L(
         ['Een grafiek bouwen en herstellen: volgorde, as, titel en onderdelen, met de vaste volgorde van maanden als uitzondering op sorteren.'],
@@ -53,8 +53,8 @@ export default {
       4: L(
         ['Een grafiek van een ander eerlijk maken en weten bij wie je uitkomt als de maker vasthoudt.'],
         ['Make someone else’s chart honest and know whom to go to when the maker holds on.'],
-        ['Een lijn mag zonder meer overal beginnen', 'Dan zet ik mijn versie in het overleg ernaast', 'Als de cijfers kloppen, klopt het beeld'],
-        ['A line may start anywhere without a word', 'Then I put my version beside it in the meeting', 'If the numbers are right, the picture is right'],
+        ['Met een zinnetje erbij is een afgekapte as altijd eerlijk', 'Dan zet ik mijn versie in het overleg ernaast', 'Als de cijfers kloppen, klopt het beeld'],
+        ['With a sentence below it a cut axis is always fair', 'Then I put my version beside it in the meeting', 'If the numbers are right, the picture is right'],
       ),
     },
     notation: {
