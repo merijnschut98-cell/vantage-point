@@ -2696,16 +2696,16 @@ export default {
           options: [
             'What data is this date based on?',
             'With what percentage of certainty is this date given?',
-            'Can we not simply set the date a bit higher to be safe?',
+            'How many points should a developer deliver per sprint?',
             'When do we update the forecast?',
-            'Which team member estimates slowest?',
+            'Which date is the committee hoping to hear?',
           ],
           answers: [
             'What data is this date based on?',
             'With what percentage of certainty is this date given?',
             'When do we update the forecast?',
           ],
-          why: 'Credible means asking for the source, the certainty and the update. Padding a date without data or singling out people gives false certainty.',
+          why: 'Credible means asking for the source, the certainty and the update. Steering on points per person, or naming the date people hope to hear, gives false certainty.',
         },
       ],
       practice: [
@@ -3514,7 +3514,7 @@ export default {
             'It gets shorter, because nobody is ever idle',
             'It rises sharply, faster the closer to 100%',
             'It stays the same, since capacity is fully used',
-            'It drops to zero, because work starts right away',
+            'It rises in step: 10% busier is 10% longer',
           ],
           answer: 'It rises sharply, faster the closer to 100%',
           why: 'With variation in arrivals and work, waiting time grows faster and faster as utilisation approaches 100%.',

@@ -2696,16 +2696,16 @@ export default {
           options: [
             'Op welke data is deze datum gebaseerd?',
             'Met hoeveel procent zekerheid is deze datum gegeven?',
-            'Kunnen we de datum niet gewoon wat hoger zetten voor de zekerheid?',
+            'Hoeveel punten moet een ontwikkelaar per sprint halen?',
             'Wanneer werken we de voorspelling bij?',
-            'Welk teamlid schat het langzaamst in?',
+            'Welke datum hoopt de stuurgroep te horen?',
           ],
           answers: [
             'Op welke data is deze datum gebaseerd?',
             'Met hoeveel procent zekerheid is deze datum gegeven?',
             'Wanneer werken we de voorspelling bij?',
           ],
-          why: 'Geloofwaardig is vragen naar de bron, de zekerheid en het bijwerken. Een datum opkrikken zonder data of op personen sturen geeft schijnzekerheid.',
+          why: 'Geloofwaardig is vragen naar de bron, de zekerheid en het bijwerken. Sturen op punten per persoon, of de datum noemen die men hoopt te horen, geeft schijnzekerheid.',
         },
       ],
       practice: [
@@ -3514,7 +3514,7 @@ export default {
             'Die wordt korter, want niemand staat ooit stil',
             'Die stijgt sterk, harder naarmate je dichter bij 100% komt',
             'Die blijft gelijk, want de capaciteit wordt volledig benut',
-            'Die wordt nul, want werk begint meteen',
+            'Die stijgt recht mee: 10% drukker is 10% langer',
           ],
           answer: 'Die stijgt sterk, harder naarmate je dichter bij 100% komt',
           why: 'Bij variatie in aankomst en werk groeit de wachttijd steeds sneller naarmate de bezetting richting 100% gaat.',
