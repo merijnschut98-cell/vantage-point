@@ -29,10 +29,10 @@ export default {
       options: [
         '“Five points in one week is a lot, so find out what happened in week 14.”',
         '“Nothing stands out, as the number goes up and down the whole time.”',
-        '“Week 14 fits the line. If you want to dig into something, take week 6.”',
+        '“Week 14 fits the row. If you want to dig into something, take week 6.”',
         '“Week 13 was the best one, so find out what we did better back then.”',
       ],
-      answer: '“Week 14 fits the line. If you want to dig into something, take week 6.”',
+      answer: '“Week 14 fits the row. If you want to dig into something, take week 6.”',
       why: 'Values around 85 turn up often, even though week 13 was higher. Week 6, at 72, lies far below all the other weeks: something probably happened there.',
     }),
     q('b4', 'signal', 1, 'normal', 'The line shows which values are ordinary for this number.', {
@@ -71,19 +71,30 @@ export default {
       ],
       why: 'Time along the axis shows the moment, the limits show what is ordinary, and “provisional” warns that the lines may still move.',
     }),
-    q('b8', 'signal', 3, 'signals', 'The natural process limits are the average plus and minus 2.66 times the average moving range.', {
-      q: 'For twelve weeks complaints lay between 38 and 46. The limits are about 29 and 54; a jump counts only above about 15. In week 13 there are 56, after 43. Is that a signal?',
+    q('b35', 'signal', 2, 'readchart', 'a point outside the limits is a signal', {
+      chart: 'perf.variation.test.high',
+      q: 'A glass merchant has limits set from the first twelve weeks. The axis starts at 70, not at zero. Which sentence fits this chart?',
       options: [
-        'Yes: 56 is above the limit of about 54, so there is something to look into',
-        'No: 56 is 14 above the average, and that is an ordinary swing for it',
-        'No: the jump from 43 to 56 stays below about 15, so this is noise',
-        'No: a signal first needs eight weeks in a row on the same side of the average',
+        '“No signal, as week 15 is actually a good week.”',
+        '“Week 15 is a signal, even though it is a good week.”',
+        '“Week 17 is a signal, as that is the lowest week.”',
+        '“No signal, as after week 15 it is back to before.”',
       ],
-      answer: 'Yes: 56 is above the limit of about 54, so there is something to look into',
-      why: 'A point outside the limits is a signal by itself. The jump and the run of eight are other rules; that they do not go off does not undo this signal.',
+      answer: '“Week 15 is a signal, even though it is a good week.”',
+      why: 'Week 15 is above the upper limit, and in the good direction that is a signal too: find out what helped. Week 17 is low, but it lies inside the limits.',
+    }),
+    q('b8', 'signal', 3, 'signals', 'A jump above the upper range limit (3.268 times the average moving range) counts too.', {
+      q: 'Complaints per week: average 60, limits about 44 and 76, upper range limit about 20. Week 13 has 50 complaints, week 14 has 73, so 23 more. Is that a signal?',
+      options: [
+        'Yes: from 50 to 73 is a bigger jump than is usual here',
+        'No: 50 and 73 both lie inside the limits of 44 and 76',
+        'Yes: 73 is far above the average, and that is enough',
+        'No: a signal needs eight weeks in a row on one side',
+      ],
+      answer: 'Yes: from 50 to 73 is a bigger jump than is usual here',
+      why: 'The jump of 23 is above the upper range limit of about 20. That is a rule of its own, even when both weeks lie inside the limits. Being above the average is not a signal by itself.',
     }),
     q('b9', 'signal', 3, 'signals', 'If the target lies inside them, you meet and miss it by chance.', {
-      kind: 'best',
       q: 'A call centre’s complaints are stable around 42 a week, with limits of 30 and 54. The target is at most 60. After twelve green weeks the director calls the problem solved. What is the best response?',
       options: [
         '“Agreed: twelve weeks below the target shows that things are better.”',
@@ -92,7 +103,6 @@ export default {
         '“First have new limits worked out over just these twelve green weeks.”',
       ],
       answer: '“Green says nothing here. Is about 42 a week good enough for customers?”',
-      close: '“Shall we set the target to 50, so the colour says something again?”',
       why: 'The target lies above the upper limit, so green comes by itself. Nothing has changed. A target of 50 sits in the middle of the noise. If 42 is too many, the work itself has to change.',
     }),
     q('b10', 'signal', 3, 'signals', 'Have the limits worked out again only after a real, explainable change', {
@@ -113,10 +123,10 @@ export default {
         '“Little: no week is below the lower limit, so it is ordinary noise.”',
         '“It shows that your green report is wrong and had better be dropped.”',
         '“It shows that week 20 needs explaining, as 86 is below the 88.”',
-        '“It shows eight weeks below the average, even though all are green.”',
+        '“It shows that the last eight weeks are all below the average.”',
       ],
-      answer: '“It shows eight weeks below the average, even though all are green.”',
-      why: 'Eight weeks in a row below the average is a signal, also above the target. The report is right and may stay; it just does not say whether something changed. No single week needs explaining on its own.',
+      answer: '“It shows that the last eight weeks are all below the average.”',
+      why: 'Eight weeks in a row below the average is a signal, also above the target. The report is right and may stay; it just does not say whether something changed. No single week needs explaining on its own. The upper limit, around 97, is not drawn here.',
     }),
     q('b12', 'signal', 4, 'culture', 'Pick one number that is often red and whose weeks are in the system.', {
       q: 'A health insurer wants to try looking at red differently with one number. Which number do you suggest?',
@@ -133,14 +143,14 @@ export default {
       kind: 'all',
       q: 'A director says: “In a hospital trial, use of control charts rose without training too. So training is pointless.” What can you truthfully say? Choose every correct answer.',
       options: [
-        '“The trial was too small to rule out a difference.”',
-        '“The trial did not look at whether boards decide better.”',
-        '“The trial proves that training does nothing for use.”',
-        '“The trial proves that training makes the decisions of boards better.”',
-        '“The trial was about hospitals, not about our firm.”',
+        '“With sixteen hospitals you can easily miss a difference.”',
+        '“It looked at the use of charts, not at the decisions.”',
+        '“Use rose after the training, so the training worked.”',
+        '“There were more control charts, so the decisions got better.”',
+        '“Those were hospitals; it may turn out differently here.”',
       ],
-      answers: ['“The trial was too small to rule out a difference.”', '“The trial did not look at whether boards decide better.”', '“The trial was about hospitals, not about our firm.”'],
-      why: 'Finding no difference in a small trial is not the same as showing there is none. It says nothing about decisions, and it was done in another sector.',
+      answers: ['“With sixteen hospitals you can easily miss a difference.”', '“It looked at the use of charts, not at the decisions.”', '“Those were hospitals; it may turn out differently here.”'],
+      why: 'Finding no difference in a small trial is not the same as showing there is none. That use rose after training says little: without training it rose about as much. The trial says nothing about decisions.',
     }),
 
     q('b14', 'compare', 1, 'fair', 'Is it the same period? A holiday week next to a normal week says little.', {
@@ -170,11 +180,11 @@ export default {
       q: 'A chain calls the store at the bottom of the league table to head office every week. The stores work equally well. What does this mainly lead to after six months?',
       options: [
         'The weakest store comes to light, because it has to come back more than the others',
-        'Stores take turns having to account for something that was down to chance',
+        'Time and again some store has to account for something that was chance',
         'The differences disappear, because the stores do not want to finish at the bottom',
         'The stores learn in this way which part of their work keeps lagging behind',
       ],
-      answer: 'Stores take turns having to account for something that was down to chance',
+      answer: 'Time and again some store has to account for something that was chance',
       why: 'Among equally good stores the last place moves around. Whoever then has to explain is explaining noise. No weakest store comes to light and a table keeps having a bottom.',
     }),
     q('b17', 'compare', 2, 'regress', 'Compare with the usual level over more weeks or months, not with the worst one.', {
@@ -205,16 +215,16 @@ export default {
       q: 'A haulier sends the three depots that were lowest last month on a training course. In a month senior management wants to judge the course by their rise. What do you say?',
       options: [
         '“Fine, three depots are enough to see whether the course does anything.”',
-        '“They will probably rise anyway. Keep a few without the course beside them.”',
+        '“They will probably rise anyway. Set weak depots without the course beside them.”',
         '“Rather send the three best, as they will take up new things faster.”',
         '“Then compare their figure after the course with that of the bad month before it.”',
       ],
-      answer: '“They will probably rise anyway. Keep a few without the course beside them.”',
+      answer: '“They will probably rise anyway. Set weak depots without the course beside them.”',
       why: 'Depots picked for a bad month usually come out higher by themselves. Only beside similar depots without the course can you see whether anything is added. Comparing with the bad month overstates the effect.',
     }),
     q('b20', 'compare', 3, 'smallcounts', 'How small a site is decides how far chance can push its figure.', {
       chart: 'perf.variation.test.sites',
-      q: 'With an average of 85, chance can give: 20 orders 55 to 100 percent, 100 orders 73 to 95, 400 orders 79 to 90. Which site do you check first?',
+      q: 'Four of a chain’s thirty sites. Behind each name is the number of orders, and in brackets the percentages that chance can give there. Which site do you check first?',
       options: [
         'Lochem, as at 65 percent it lies the furthest below the average',
         'Rijssen, as 92 percent is so high that there is something to learn',
@@ -250,11 +260,11 @@ export default {
     q('b23', 'compare', 4, 'boardcompare', 'For example the last twelve months in one line, or this month next to the usual level', {
       kind: 'best',
       chart: 'perf.variation.test.june',
-      q: 'Senior management asks: “Was June worse than we are used to?” Lines run by month up to June and start at 70, columns at zero. Which chart is best to put down?',
+      q: 'Senior management asks: “Was June worse than we are used to?” Lines run by month up to June and start at 70, columns at zero. Which chart is best to show them?',
       options: ['A', 'B', 'C', 'D'],
       answer: 'A',
-      close: 'B',
-      why: 'A puts June beside twelve months and the usual level. B measures against one month that may have been high, C against an estimate, and D adds June to the months before.',
+      close: 'C',
+      why: 'A puts June beside eleven other months and the average: 84 is quite ordinary. C shows five of them, but measures against an estimate. B measures against one month that may have been high, and D adds June to the months before.',
     }),
     q('b24', 'compare', 4, 'boardcompare', 'A budget is an estimate made months earlier, sometimes as a negotiation.', {
       q: 'A print shop stayed well under its paper budget this quarter. The director wants to praise the buyer. Far fewer jobs came in than expected. What do you suggest?',
@@ -305,10 +315,10 @@ export default {
       options: [
         'An estimate of what the result of the count is likely to be',
         'A breakdown of the complaints by dish, by day and by customer',
-        'Who counts, by when, and what happens if that does not work out',
+        'A name, a date and an agreement for when the count comes in late',
         'The target for the number of complaints in the next quarter',
       ],
-      answer: 'Who counts, by when, and what happens if that does not work out',
+      answer: 'A name, a date and an agreement for when the count comes in late',
       why: 'The rule already points to the choice, but nobody has the job and there is no date. Then the decision stays on the table. A guess, an extra breakdown or a target does not solve that.',
     }),
     q('b29', 'decide', 2, 'nextdata', 'If waiting costs less, ask for the number.', {
@@ -325,19 +335,19 @@ export default {
     q('b30', 'decide', 3, 'threshold', 'For a number that should be high, it lies below the average; for complaints, above it.', {
       kind: 'all',
       chart: 'perf.variation.test.complaints',
-      q: 'You put together an action line, early or late, for this complaints chart. Which proposals are right? Choose every correct answer.',
+      q: 'A help desk chooses an action line for these complaints. Which proposals are right? Choose every correct answer.',
       options: [
-        '“Around 26, if a missed problem costs a lot and checking little.”',
-        '“Around 36, if alarms are costly and one missed week no harm.”',
-        '“Around 14, if a missed problem costs a lot and checking little.”',
-        '“Around 20, if alarms are costly and one missed week no harm.”',
+        '“Around 26, if reacting a week late costs you customers.”',
+        '“Around 36, if an alarm brings in a costly expert.”',
+        '“Around 14, if reacting a week late costs you customers.”',
+        '“Around 20, if an alarm brings in a costly expert.”',
       ],
-      answers: ['“Around 26, if a missed problem costs a lot and checking little.”', '“Around 36, if alarms are costly and one missed week no harm.”'],
+      answers: ['“Around 26, if reacting a week late costs you customers.”', '“Around 36, if an alarm brings in a costly expert.”'],
       why: 'With complaints, high is bad. An early line lies between the average and the upper limit, a late one above it. At 14 or 20 the alarm goes off on good or perfectly ordinary weeks.',
     }),
     q('b31', 'decide', 3, 'threshold', 'A late line only postpones the costly step, not the search for the cause.', {
       chart: 'perf.variation.test.leadtime',
-      q: 'Agreed: above the action line an outside expert is called in. Look at week 14. The axis starts at 5 days. What do you do?',
+      q: 'Agreed: above the action line an outside expert is called in. It is now week 14. The axis starts at 5 days. What do you do?',
       options: [
         'Nothing, as long as the action line is not reached it is ordinary noise',
         'Call the expert, as 19 days is far above what is ordinary here',
@@ -348,7 +358,7 @@ export default {
       why: 'The action line is not crossed, so the costly step is not needed. Week 14 is above the upper limit, though: that is a signal and you look into it. Moving the line afterwards breaks the agreement.',
     }),
     q('b32', 'decide', 3, 'threshold', 'With an early line the first step is small, such as checking the count, because many alarms are noise.', {
-      q: 'At a laboratory a missed drop is serious, so you set the action line early, close to the average. Which first step do you agree for an alarm?',
+      q: 'A laboratory counts each week how many results are on time. A missed drop is serious, so the action line lies close to the average. Which first step do you agree for an alarm?',
       options: [
         'Hire extra staff the same day until the number is back above the line',
         'The analyst on duty checks that the count is right and what is still open',
@@ -362,7 +372,7 @@ export default {
       chart: 'perf.variation.test.run',
       q: 'Agreed beforehand: below 70, or on a signal, the sponsor hires a second van. They say: “Well above 70, so nothing.” The axis starts at 65. What do you say?',
       options: [
-        '“Right, we do not go below 70, so the agreement asks nothing now.”',
+        '“Right, no week is below the lower limit, so there is no signal.”',
         '“Put the line at 82 now, then it will still go off this very week.”',
         '“What does your gut say? If you are uneasy, do hire that van.”',
         '“Weeks below the average: that signal is part of the agreement too.”',
@@ -371,17 +381,15 @@ export default {
       why: 'The agreement named two triggers. The line is not crossed, but eight or more weeks below the average is a signal. Check the count as well. Moving the line or going by gut throws the agreement away.',
     }),
     q('b34', 'decide', 4, 'pressure', 'If they say “nothing”, the talk is not about the numbers.', {
-      kind: 'best',
       q: 'A sponsor wants an extra crew. You ask what would change their mind. They say: “Nothing. Whatever comes out.” What is it best to do in the meeting?',
       options: [
-        'Do not push on, and discuss afterwards with your project lead what to do',
-        'Show two more charts, until they can no longer get around the figures',
-        'Ask them in front of the group why they did want figures before now',
-        'Write down their choice in the note as a decision based on the figures',
+        'Let the point rest and talk to your project lead later about what to do',
+        'Let the point rest and come back next week with more figures',
+        'Ask the others in the meeting what they see in the figures, to bring them round',
+        'Write in the note that they chose the crew on the basis of the figures',
       ],
-      answer: 'Do not push on, and discuss afterwards with your project lead what to do',
-      close: 'Show two more charts, until they can no longer get around the figures',
-      why: 'If no result changes their choice, the talk is not about the numbers. More evidence or a question before the group digs them in. Writing that the figures carried the decision is not true.',
+      answer: 'Let the point rest and talk to your project lead later about what to do',
+      why: 'If no result changes their choice, the talk is not about the numbers. Bringing more figures next week does not alter that, and drawing in the group digs them in. Writing that the figures carried the decision is not true.',
     }),
   ],
   retired: [],

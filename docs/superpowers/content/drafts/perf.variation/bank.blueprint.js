@@ -13,16 +13,16 @@ export default {
         ['Lower than last week is something to explain', 'The lowest value in a row is unusual by itself', 'Sorting from high to low says as much as the order in time'],
       ),
       2: L(
-        ['Een grafiek met grenzen kiezen, herstellen en samenstellen: wat onderbouwt een verandering, en waar rusten de grenzen op.'],
-        ['Choose, repair and put together a chart with limits: what supports a change, and what the limits rest on.'],
+        ['Een grafiek met grenzen lezen, kiezen, herstellen en samenstellen: wat valt erbuiten (ook naar de goede kant), wat onderbouwt een verandering en waar rusten de grenzen op.'],
+        ['Read, choose, repair and put together a chart with limits: what falls outside (in the good direction too), what supports a change and what the limits rest on.'],
         ['Eén uitschieter bewijst dat het beter gaat', 'Twee waarden naast elkaar zijn genoeg', 'Grenzen uit een handvol weken zijn net zo goed', 'Het doel hoort als grens in de grafiek'],
         ['One outlier proves things got better', 'Two values side by side are enough', 'Limits from a handful of weeks are just as good', 'The target belongs in the chart as a limit'],
       ),
       3: L(
         ['Signaal, grens en doel uit elkaar houden en beslissen wat een overleg daarna doet, ook wanneer de grenzen opnieuw moeten.'],
         ['Keep signal, limit and target apart and decide what a review does next, also when the limits need working out again.'],
-        ['Ver boven het gemiddelde is nog geen reden om te kijken', 'Lang groen betekent dat het probleem is opgelost', 'Elk hoger niveau vraagt meteen om nieuwe grenzen'],
-        ['Far above the average is no reason to look yet', 'A long stretch of green means the problem is solved', 'Every higher level calls for new limits at once'],
+        ['Ver boven het gemiddelde is nog geen reden om te kijken', 'Lang groen betekent dat het probleem is opgelost', 'Elk hoger niveau vraagt meteen om nieuwe grenzen', 'Binnen de grenzen is een sprong tussen twee weken nooit een signaal'],
+        ['Far above the average is no reason to look yet', 'A long stretch of green means the problem is solved', 'Every higher level calls for new limits at once', 'Inside the limits a jump between two weeks is never a signal'],
       ),
       4: L(
         ['Een managementteam anders laten kijken: klein beginnen, ook bij groen naar signalen kijken en niet meer beloven dan het bewijs draagt.'],

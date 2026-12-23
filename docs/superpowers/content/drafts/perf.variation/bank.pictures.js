@@ -11,15 +11,13 @@ const upper = L('upper limit', 'bovengrens');
 const action = L('action line', 'actiegrens');
 const before = L('average before', 'gemiddelde ervoor');
 const usual = L('usual level', 'gewone niveau');
-const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun'];
-const nlm = { mar: 'mrt', may: 'mei' };
-const M = (m) => L(m, nlm[m] || m);
 
 // One small line panel per letter, for the "choose" items.
 const small = (title, axis, values, refs, from = 1) => ({ title: L(title), type: 'line', x: { from }, axis, series: [s('solid', ot, values)], ...(refs ? { refs } : {}) });
 const a4 = { min: 60, max: 100, step: 20 };
 const a5 = { min: 50, max: 90, step: 20 };
 const a23 = { min: 70, max: 100, step: 10 };
+const ref85 = [{ role: 'average', at: 85, label: L('12-month average', 'gemiddelde 12 maanden') }];
 const ref70 = [{ role: 'average', at: 70, label: before }];
 
 export default {
@@ -56,12 +54,19 @@ export default {
     refs: [{ role: 'average', at: 76, label: avg }, { role: 'limit', at: 91, label: upper }, { role: 'limit', at: 61, label: lower }],
     series: [s('solid', ot, [72, 78, 75, 81, 74])],
   },
-  // b11: everything green, yet eight weeks below the average
+  // b11: everything green, yet the last eight weeks below the average
   'perf.variation.test.green': {
     kind: 'chart', type: 'line', title: L('Rooms ready on time per week', 'Kamers op tijd klaar per week'),
     x: { from: 1, title: week }, axis: { min: 70, max: 100, step: 10, unit: pct },
     refs: [{ role: 'average', at: 88, label: avg }, { role: 'limit', at: 80, label: lower }, { role: 'target', at: 75, label: L('target', 'doel') }],
     series: [s('solid', ot, [89, 87, 91, 86, 90, 88, 85, 90, 88, 89, 86, 91, 87, 86, 85, 87, 84, 86, 85, 86])],
+  },
+  // b35: one week above the upper limit, the lowest week inside the limits
+  'perf.variation.test.high': {
+    kind: 'chart', type: 'line', title: L('Panes delivered on time per week', 'Ruiten op tijd geleverd per week'),
+    x: { from: 1, title: week }, axis: { min: 70, max: 100, step: 10, unit: pct },
+    refs: [{ role: 'average', at: 83, label: avg }, { role: 'limit', at: 91, label: upper }, { role: 'limit', at: 75, label: lower }],
+    series: [s('solid', ot, [83, 86, 82, 85, 81, 84, 86, 83, 80, 85, 81, 80, 84, 81, 95, 82, 79, 85])],
   },
   // b14: two teams, two different weeks
   'perf.variation.test.periods': {
@@ -78,7 +83,7 @@ export default {
   // b18: a team with a morning start after a weak month, and a team without a weak month
   'perf.variation.test.twocrews': {
     kind: 'chart', type: 'bars', title: L('On time, May and June', 'Op tijd, mei en juni'),
-    x: { labels: [M('may'), M('jun')] }, axis: { min: 0, max: 100, step: 50, unit: pct },
+    x: { labels: [L('May', 'mei'), L('June', 'jun')] }, axis: { min: 0, max: 100, step: 50, unit: pct },
     refs: [{ role: 'average', at: 84, label: usual }],
     panels: [
       { title: L('Crew Red, morning start from June', 'Ploeg Rood, dagstart vanaf juni'), series: [s('solid', ot, [73, 85])] },
@@ -88,19 +93,19 @@ export default {
   // b20: four sites with their counts
   'perf.variation.test.sites': {
     kind: 'chart', type: 'bars', title: L('Delivered on time per site', 'Op tijd geleverd per vestiging'),
-    x: { labels: [L('Lochem, 20 orders'), L('Goor, 100 orders'), L('Borne, 400 orders'), L('Rijssen, 100 orders')] },
+    x: { labels: [L('Lochem 20 (55–100)'), L('Goor 100 (73–95)'), L('Borne 400 (79–90)'), L('Rijssen 100 (73–95)')] },
     axis: { min: 0, max: 100, step: 25, unit: pct },
-    refs: [{ role: 'average', at: 85, label: avg }],
+    refs: [{ role: 'average', at: 85, label: L('chain average', 'gemiddelde van de keten') }],
     series: [s('solid', ot, [65, 80, 76, 92])],
   },
   // b23: which of four answers "was June worse than usual"
   'perf.variation.test.june': {
     kind: 'chart', small: true, title: L('On time, in percent', 'Op tijd, in procenten'),
     panels: [
-      small('A', a23, [85, 83, 87, 84, 86, 85, 86, 84, 87, 85, 86, 84], [{ role: 'average', at: 85, label: usual }]),
+      small('A', a23, [85, 83, 87, 84, 86, 85, 86, 84, 87, 85, 86, 84], ref85),
       { title: L('B'), type: 'columns', x: { labels: [L('Jun 25', 'jun 25'), L('Jun 26', 'jun 26')] }, axis: { min: 0, max: 100, step: 50 }, series: [s('solid', ot, [93, 84])] },
       small('C', a23, [86, 84, 87, 85, 86, 84], [{ role: 'target', at: 90, label: L('budget') }]),
-      { title: L('D'), type: 'line', x: { from: 1 }, axis: a23, series: [s('outline', L('year to date', 'jaar tot nu toe'), [86, 85, 86, 86, 86, 85])] },
+      { title: L('D'), type: 'line', x: { from: 1 }, axis: a23, refs: ref85, series: [s('outline', L('year to date', 'jaar tot nu toe'), [86, 85, 86, 86, 86, 85])] },
     ],
   },
   // b30: complaints, where high is bad
@@ -115,7 +120,7 @@ export default {
     kind: 'chart', type: 'line', title: L('Lead time per week', 'Doorlooptijd per week'),
     x: { from: 1, title: week }, axis: { min: 5, max: 25, step: 5, unit: L('days', 'dagen') },
     refs: [{ role: 'average', at: 12, label: avg }, { role: 'limit', at: 17, label: upper }, { role: 'action', at: 21, label: action }],
-    series: [s('solid', L('lead time', 'doorlooptijd'), [11, 13, 12, 10, 14, 12, 11, 13, 12, 11, 13, 12, 14, 19, 11, 12])],
+    series: [s('solid', L('lead time', 'doorlooptijd'), [11, 13, 12, 10, 14, 12, 11, 13, 12, 11, 13, 12, 14, 19])],
   },
   // b33: the action line is not crossed, but there is a run below the average
   'perf.variation.test.run': {
