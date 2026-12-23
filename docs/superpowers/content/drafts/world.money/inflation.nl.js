@@ -7,11 +7,11 @@ export default {
       title: 'Geld en prijzen',
       pre: [
         {
-          q: 'Raad eens: in november 2026 was de inflatie in Nederland 3,4 procent. Wat deden de prijzen van eten ten opzichte van een jaar eerder?',
-          hint: 'Het inflatiecijfer is één gemiddelde over heel veel soorten uitgaven. Denk ook aan gas en benzine.',
-          options: ['Ze lagen ongeveer 3,4 procent hoger', 'Ze lagen flink meer dan 3,4 procent hoger', 'Ze lagen iets lager dan een jaar eerder', 'Ze lagen vrijwel gelijk aan een jaar eerder'],
-          answer: 'Ze lagen iets lager dan een jaar eerder',
-          why: 'Eten was volgens het CBS 1,6 procent goedkoper dan een jaar eerder. Energie en motorbrandstoffen waren juist flink duurder. Het inflatiecijfer is een gemiddelde.',
+          q: 'Raad eens: in oktober 2023 lagen de prijzen in Nederland gemiddeld iets lager dan een jaar eerder. Wat deden de prijzen van eten?',
+          hint: 'Het inflatiecijfer is één gemiddelde over heel veel soorten uitgaven.',
+          options: ['Ze daalden ongeveer net zo hard als het gemiddelde', 'Ze daalden nog harder dan het gemiddelde', 'Ze stegen flink vergeleken met een jaar eerder', 'Ze bleven vrijwel gelijk aan een jaar eerder'],
+          answer: 'Ze stegen flink vergeleken met een jaar eerder',
+          why: 'Eten was volgens het CBS bijna 8 procent duurder dan een jaar eerder. Gas en stroom telden juist veel lager mee dan in het dure najaar van 2022. Het inflatiecijfer is een gemiddelde.',
         },
       ],
       parts: [
@@ -19,7 +19,7 @@ export default {
           id: 'use',
           title: 'Wat geld doet',
           teach: [
-            'Bij de kassa houd je je pas voor het apparaat en de winkel is tevreden. Geld werkt omdat iedereen het aanneemt.\n\nHet doet drie dingen. Je betaalt ermee. Je vergelijkt er prijzen mee, want alles staat in euro’s. En je bewaart het om later iets te kopen. Vooral dat laatste gaat minder goed als de prijzen stijgen.',
+            'Bij de kassa houd je je pas voor het apparaat en de winkel is tevreden. Geld werkt omdat iedereen het aanneemt.\n\nHet doet drie dingen. Je betaalt ermee: betaalmiddel. Je vergelijkt er prijzen mee, want alles staat in euro’s: rekeneenheid. En je bewaart het voor later: spaarmiddel. Vooral dat laatste gaat minder goed als de prijzen stijgen.',
           ],
           why: ['Zonder geld moet je iemand vinden die precies jouw spullen wil ruilen. Iets wat iedereen aanneemt, haalt dat zoekwerk weg.'],
           simpler: ['Denk aan de muntjes op een festival. Iedere bar neemt ze aan, je ziet aan de borden hoeveel iets kost, en wat je overhoudt kun je later op de dag gebruiken.'],
@@ -56,7 +56,7 @@ export default {
           simpler: ['Denk aan een auto die vaart mindert. De teller gaat omlaag, maar de auto rijdt nog vooruit en komt dus steeds verder van huis. Pas in zijn achteruit gaat hij terug.'],
           example: {
             kind: 'worked',
-            text: 'Je vaste boodschappen kosten dit jaar €80.\n\nStap 1: het eerste jaar is de inflatie 5 procent. Dan betaal je €80 × 1,05 = €84.\nStap 2: het tweede jaar is de inflatie 2 procent. Dan betaal je €84 × 1,02 = €85,68.\nStap 3: vergelijk. Het inflatiecijfer ging van 5 naar 2, maar de kar werd weer duurder.\n\nBij een inflatie van min 1 procent had je in het tweede jaar minder dan €84 betaald.',
+            text: 'Je vaste boodschappen kosten nu €80.\n\nStap 1: het eerste jaar is de inflatie 5 procent. Dan betaal je €80 × 1,05 = €84.\nStap 2: het tweede jaar is de inflatie 2 procent. Dan betaal je €84 × 1,02 = €85,68.\nStap 3: vergelijk. Het inflatiecijfer ging van 5 naar 2, maar de kar werd weer duurder.\n\nBij een inflatie van min 1 procent had je in het tweede jaar minder dan €84 betaald.',
           },
           ask: ['r3', 'r4'],
         },
@@ -67,7 +67,7 @@ export default {
             'Wat je met je loon kunt kopen, heet je koopkracht. Die hangt af van twee dingen: hoeveel je verdient en hoe duur alles is.\n\nStijgt je loon met 3 procent terwijl prijzen met 5 procent stijgen, dan krijg je meer euro’s en kun je toch minder kopen. Vergelijk loonsverhoging dus altijd met de inflatie.',
           ],
           why: ['Je leeft van spullen en diensten, niet van het bedrag zelf. Daarom telt de verhouding tussen je loon en de prijzen.'],
-          simpler: ['Stel dat je iets meer zakgeld krijgt, maar de snoepwinkel verhoogt zijn prijzen nog harder. Je hebt meer munten in je hand en komt toch met een kleiner zakje naar buiten.'],
+          simpler: ['Terug naar het festival. Je hebt dit jaar een paar muntjes meer op zak, maar de bar vraagt er voor elk biertje flink meer. Je telt meer muntjes en drinkt toch minder. Zo gaat het ook met loon en prijzen.'],
           ask: ['r5', 'c1'],
         },
       ],
@@ -125,9 +125,9 @@ export default {
         {
           q: 'Je buurman lost het laatste deel van zijn autolening af. Wat gebeurt er met dat geld?',
           hint: 'Denk aan wat er bij het afsluiten van de lening gebeurde, en draai het om.',
-          options: ['De bank zet het als biljetten terug in de kluis', 'Het gaat als belasting naar de centrale bank', 'Het blijft als nieuw geld op de rekening van de bank staan', 'Het verdwijnt, net zoals het bij de lening ontstond'],
-          answer: 'Het verdwijnt, net zoals het bij de lening ontstond',
-          why: 'Aflossen maakt de boeking ongedaan. De bank verdient aan de rente, maar het geleende bedrag zelf bestaat daarna niet meer.',
+          options: ['De bank zet het als biljetten terug in de kluis', 'Het gaat terug naar de centrale bank in Frankfurt', 'Het blijft als nieuw geld op de rekening van de bank staan', 'Het verdwijnt, want de boeking wordt weggestreept'],
+          answer: 'Het verdwijnt, want de boeking wordt weggestreept',
+          why: 'De lening en het geld waarmee hij aflost vallen tegen elkaar weg. De bank verdient aan de rente, maar het geleende bedrag zelf bestaat daarna niet meer.',
         },
         {
           q: 'Een pakket boodschappen kost €200. Het jaar daarop is de inflatie 4 procent. Wat kost het pakket dan, als het precies meestijgt?',
@@ -140,7 +140,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Verjaardag, een oom zegt: “Volgens het nieuws daalt de inflatie. Nou, dan kunnen de winkels de prijzen weer terugzetten.”',
+        scene: 'Op een verjaardag zegt een oom: “Volgens het nieuws daalt de inflatie. Nou, dan kunnen de winkels de prijzen weer terugzetten.”',
         ask: 'Leg in twee of drie zinnen uit wat een dalende inflatie wel en niet betekent.',
         model: 'Een lager inflatiecijfer betekent dat de prijzen minder snel stijgen, niet dat ze dalen. Wat je vorig jaar duurder zag worden, blijft dus meestal duur. Pas bij deflatie, onder nul, gaan prijzen gemiddeld omlaag.',
         rubric: ['Je zegt dat de prijzen nog stijgen', 'Je maakt het verschil met echte prijsdaling duidelijk', 'Je doet dat zonder de ander dom te laten voelen'],
