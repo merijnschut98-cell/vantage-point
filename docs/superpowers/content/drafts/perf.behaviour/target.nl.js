@@ -366,7 +366,7 @@ export default {
           title: 'Veiligheid als voorbeeld',
           teach: [
             'Veiligheid laat het scherp zien. Een bonus voor maanden zonder ongeval kan mensen ertoe brengen letsel te verzwijgen of als EHBO-geval te noteren, dus als klein letsel buiten de ongevallenregistratie. De Amerikaanse toezichthouder OSHA waarschuwde in een memo uit 2012 dat beloningen die mensen van melden weerhouden, onder de Amerikaanse wet onrechtmatig kunnen zijn. In 2018 schreef OSHA erbij dat een beloning voor weinig ongevallen mag, zolang die het melden niet ontmoedigt.',
-            'Ook een bijna-ongeval, een voorval waarbij iemand gewond had kunnen raken, wordt dan minder vaak gemeld. In de verzonnen grafiek dalen de registreerbare ongevallen en de gemelde bijna-ongevallen samen. Dat kan veiliger werk zijn, maar ook stilte. Vraag dus wat er gebeurt als iemand iets meldt. Een werkplek waar mensen problemen en bijna-ongevallen vroeg melden, heet een goede meldcultuur. Meer hierover staat in de veiligheidslessen van Engineering.',
+            'Ook een bijna-ongeval, een voorval waarbij iemand gewond had kunnen raken, wordt dan minder vaak gemeld. In de verzonnen grafiek dalen de registreerbare ongevallen en de gemelde bijna-ongevallen samen. Dat kan veiliger werk zijn, maar ook stilte. Vraag dus wat er gebeurt als iemand iets meldt. Een werkplek waar mensen problemen en bijna-ongevallen vroeg melden, heet een goede meldcultuur. Meer hierover staat in Veilig werken op de vloer en in het station (Veiligheidsindicatoren: LTIF, voorlopende indicatoren en de wet van Campbell).',
           ],
           why: [
             'De bonus beloont een laag aantal, niet veilig werken. Niet melden is de snelste manier om dat aantal laag te houden.',
@@ -607,7 +607,7 @@ export default {
             kind: 'faded',
             text: 'Dit voorbeeld is verzonnen. Een werkplaats wil het aandeel onderhoudsorders dat op de beloofde dag klaar is op het bord. Monteurs noemden twee achterdeuren: de beloofde datum verzetten, en een klus gereedmelden terwijl er nog iets na moet. Eén ploeg wil meedoen.',
             ask: 'Vul de vijf regels van het plan in.',
-            reveal: 'Het cijfer: aandeel orders klaar op de eerst beloofde dag. Het tweede cijfer: aantal verschoven datums. De steekproef: elke week loopt de teamleider vijf gereed gemelde klussen na. De einddatum: over zes weken, en de ploeg beslist mee. De stopregel: stoppen en aanpassen als meer dan een op de tien datums verschuift; de werkplaatschef beslist.\n\nSchrijf erbij wat de monteurs noemden, zonder namen.',
+            reveal: '• Het cijfer: aandeel orders klaar op de eerst beloofde dag.\n• Het tweede cijfer: aantal verschoven datums.\n• De steekproef: elke week loopt de teamleider vijf gereed gemelde klussen na.\n• De einddatum: over zes weken, en de ploeg beslist mee.\n• De stopregel: stoppen en aanpassen als meer dan een op de tien datums verschuift; de werkplaatschef beslist.\n\nSchrijf erbij wat de monteurs noemden, zonder namen.',
           },
           ask: ['r4'],
         },

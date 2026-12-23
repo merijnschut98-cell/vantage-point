@@ -366,7 +366,7 @@ export default {
           title: 'Safety as the example',
           teach: [
             'Safety shows it sharply. A bonus for months without injury can lead people to hide injuries or record them as first aid, that is, as minor injuries outside the accident register. The American regulator OSHA warned in a 2012 memo that incentives which stop people from reporting can be unlawful under American law. In 2018 OSHA added that rewarding a low injury count is allowed, as long as it does not discourage reporting.',
-            'Near misses, events in which someone could have been hurt, then get reported less too. In the made-up chart, recordable injuries and reported near misses fall together. That may be safer work, but it may also be silence. So ask what happens when someone reports something. A workplace where people report problems and near misses early has a good reporting culture. The Engineering lessons on safety say more.',
+            'Near misses, events in which someone could have been hurt, then get reported less too. In the made-up chart, recordable injuries and reported near misses fall together. That may be safer work, but it may also be silence. So ask what happens when someone reports something. A workplace where people report problems and near misses early has a good reporting culture. More is in Safety on the floor and in the substation (Safety indicators: LTIF, leading indicators and Campbell’s law).',
           ],
           why: [
             'The bonus rewards a low count, not safe work. Not reporting is the quickest way to keep that count low.',
@@ -607,7 +607,7 @@ export default {
             kind: 'faded',
             text: 'This example is made up. A workshop wants the share of maintenance orders ready on the promised day on the board. Technicians named two back doors: moving the promised date, and reporting a job as ready while something still has to follow. One crew is willing to take part.',
             ask: 'Fill in the five lines of the plan.',
-            reveal: 'The number: share of orders ready on the first promised day. The second number: number of moved dates. The spot check: every week the team leader walks through five jobs reported ready. The end date: in six weeks, and the crew has a say. The stop rule: stop and adjust if more than one date in ten moves; the workshop manager decides.\n\nWrite down what the technicians named, without names.',
+            reveal: '• The number: share of orders ready on the first promised day.\n• The second number: number of moved dates.\n• The spot check: every week the team leader walks through five jobs reported ready.\n• The end date: in six weeks, and the crew has a say.\n• The stop rule: stop and adjust if more than one date in ten moves; the workshop manager decides.\n\nWrite down what the technicians named, without names.',
           },
           ask: ['r4'],
         },
