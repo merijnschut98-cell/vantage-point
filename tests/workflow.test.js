@@ -81,7 +81,9 @@ test('the smoke test runs its app steps on every push, the sweeps when a film or
   assert.match(smoke, /^on:\n  push:\n  workflow_dispatch:\n/m);
   assert.match(job(smoke, 'smoke'), /^      - run: E2E_SET=app node e2e\/smoke\.mjs$/m);
   assert.match(job(sweeps, 'sweeps'), /^      - run: E2E_SET=sweeps node e2e\/smoke\.mjs$/m);
-  for (const p of ['src/content/courses/films/**', 'src/content/courses/figures/**', 'src/ui/film.js', 'src/ui/figure.js']) assert.ok(sweeps.includes(`      - ${p}\n`), p);
+  // what is swept, and what the sweeps load to do it: the app they boot, its styles and the script's own files
+  for (const p of ['src/content/courses/films/**', 'src/content/courses/figures/**', 'src/ui/**', 'src/core/**', 'src/app.js', 'index.html', 'styles.css', 'brand/tokens.css',
+    'e2e/smoke.mjs', 'e2e/micro.mjs', 'e2e/serve.mjs', 'e2e/workers.mjs', 'e2e/fixtures/**']) assert.ok(sweeps.includes(`      - ${p}\n`), p);
   for (const text of [smoke, sweeps]) {
     assert.match(text, /^permissions:\n  contents: read\n/m);
     assert.ok(!/write|continue-on-error|\|\| true/.test(text), 'read-only, and a failure shows as one');
