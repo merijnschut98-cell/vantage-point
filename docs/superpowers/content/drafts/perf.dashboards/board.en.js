@@ -574,7 +574,7 @@ export default {
           id: 'dying',
           title: 'A board that is dying',
           teach: [
-            'This is how a dead board comes about: it dies quietly. You see it in dates that are old, red boxes without a note, actions without an owner and a meeting in which nobody points at it.\n\nOne old date says little. Look back a few weeks and ask the team what the board gives them now. Do not look for blame in whoever fills it in: often the decision or the moment has gone.',
+            'A board can quietly turn into a dead board. You see it in dates that are old, red boxes without a note, actions without an owner and a meeting in which nobody points at it.\n\nOne old date says little. Look back a few weeks and ask the team what the board gives them now. Do not look for blame in whoever fills it in: often the decision or the moment has gone.',
           ],
           why: [
             'Conclude too early and you take away something the team still uses. Look too late and you let people fill it in for nothing.',
@@ -814,7 +814,7 @@ export default {
           id: 'ask',
           title: 'The question to senior management',
           teach: [
-            'End with what you want from senior management: a decision, help, or only that they know. Say which of the three it is.\n\nFor a decision or help, put a management question: one to which senior management can say yes or no. Say what, for how long and when you come back. Someone who can free up people or money then has to be in the room. For the paper and the meeting itself: “In front of the board” and “Closing report and presentation”.',
+            'End with what you want from senior management: a decision, help, or only that they know. Say which of the three it is.\n\nFor a decision or help, ask a management question: one that senior management can answer with yes or no. Say what you want, for how long and when you come back. Someone who can free up people or money then has to be in the room. For the paper and the meeting itself: “In front of the board” and “Closing report and presentation”.',
           ],
           why: ['Without a question everyone nods, the next slide comes up and the team is left with the same problem.'],
           simpler: [

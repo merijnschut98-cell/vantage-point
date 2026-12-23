@@ -259,7 +259,7 @@ export default {
           id: 'scale',
           title: 'Dezelfde schaal',
           teach: [
-            'Zet je twee grafieken naast elkaar om te vergelijken, geef ze dan een gelijke schaal: een staaf van dezelfde lengte betekent dan hetzelfde verschil. In de grafiek met kosten en omzet lopen beide van −10 tot +10.\n\nPassen de getallen niet op één schaal, toon dan procenten, of zeg er duidelijk bij dat de schalen verschillen. Meer over assen staat in “Grafieken die misleiden”.',
+            'Zet je twee grafieken naast elkaar om te vergelijken, geef ze dan dezelfde schaal: een staaf van dezelfde lengte betekent dan hetzelfde verschil. In de grafiek met kosten en omzet lopen beide van −10 tot +10.\n\nPassen de getallen niet op één schaal, toon dan procenten, of zeg er duidelijk bij dat de schalen verschillen. Meer over assen staat in “Grafieken die misleiden”.',
           ],
           why: ['Een programma kiest vaak per grafiek een eigen schaal. Dan lijkt een klein verschil net zo groot als een groot.'],
           simpler: ['Twee foto’s van kinderen, de ene van dichtbij en de andere van ver: je kunt niet zien wie langer is.'],
@@ -379,7 +379,7 @@ export default {
       terms: [
         { term: 'Spreiding', def: 'Hoeveel een cijfer uit zichzelf op en neer beweegt; dat gewone op en neer heet ook ruis.' },
         { term: 'Gunstige afwijking', def: 'Een verschil met het plan dat goed is, zoals lagere kosten of hogere omzet.' },
-        { term: 'Gelijke schaal', def: 'Dezelfde lengte betekent in beide grafieken hetzelfde verschil.' },
+        { term: 'Dezelfde schaal', def: 'Dezelfde lengte betekent in beide grafieken hetzelfde verschil.' },
       ],
     },
     {

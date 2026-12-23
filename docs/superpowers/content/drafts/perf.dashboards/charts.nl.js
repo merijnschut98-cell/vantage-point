@@ -552,7 +552,7 @@ export default {
           id: 'period',
           title: 'Wat er buiten beeld blijft',
           teach: [
-            'Elke grafiek is een uitsnede. Begint hij op een piek, dan zie je een daling; begint hij in een dal, dan zie je groei. Vraag daarom waarom de grafiek daar begint en wat er ervoor was.\n\nLet ook op wie ontbreekt. Als een vestiging, een ploeg of een productgroep is weggelaten, kan het totaal er heel anders uitzien. Zet erbij wat ontbreekt en waarom.',
+            'Elke grafiek toont een uitsnede. Begint hij op een piek, dan zie je een daling; begint hij in een dal, dan zie je groei. Vraag daarom waarom de grafiek daar begint en wat er ervoor was.\n\nLet ook op wie ontbreekt. Als een vestiging, een ploeg of een productgroep is weggelaten, kan het totaal er heel anders uitzien. Zet erbij wat ontbreekt en waarom.',
           ],
           why: ['De uitsnede bepaalt wat de lezer ziet, en hij weet niet wat hij niet ziet.'],
           simpler: ['Een vakantiefoto waarop de bouwput naast het hotel net buiten beeld valt: niets is nagemaakt, en toch krijg je een verkeerd idee van de plek.'],

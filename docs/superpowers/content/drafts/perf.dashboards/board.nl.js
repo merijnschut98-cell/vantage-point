@@ -578,7 +578,7 @@ export default {
           id: 'dying',
           title: 'Een bord dat doodgaat',
           teach: [
-            'Zo ontstaat een dood bord: het sterft stil. Je ziet het aan de datums die oud zijn, rode vakken zonder notitie, acties zonder eigenaar en een overleg waarin niemand ernaar wijst.\n\nEén oude datum zegt weinig. Kijk een paar weken terug en vraag het team wat het bord nu oplevert. Zoek de schuld niet bij wie het invult: vaak is het besluit of het moment verdwenen.',
+            'Een bord kan ongemerkt een dood bord worden. Je ziet het aan de datums die oud zijn, rode vakken zonder notitie, acties zonder eigenaar en een overleg waarin niemand ernaar wijst.\n\nEén oude datum zegt weinig. Kijk een paar weken terug en vraag het team wat het bord nu oplevert. Zoek de schuld niet bij wie het invult: vaak is het besluit of het moment verdwenen.',
           ],
           why: [
             'Wie te vroeg concludeert, haalt iets weg dat het team nog gebruikt. Wie te laat kijkt, laat mensen voor niets invullen.',
@@ -820,7 +820,7 @@ export default {
           id: 'ask',
           title: 'De vraag aan de directie',
           teach: [
-            'Eindig met wat je van de directie wilt: een besluit, hulp, of alleen dat ze het weet. Zeg welke van de drie het is.\n\nBij een besluit of hulp stel je een directievraag: een vraag waarop de directie ja of nee kan zeggen. Noem wat, hoelang en wanneer jullie terugkomen. Wie mensen of geld kan vrijmaken, moet dan in de zaal zitten. Het papier en het gesprek zelf: “Voor de directie” en “Eindrapport en eindpresentatie”.',
+            'Eindig met wat je van de directie wilt: een besluit, hulp, of alleen dat ze het weet. Zeg welke van de drie het is.\n\nBij een besluit of hulp stel je een directievraag: een vraag waarop de directie ja of nee kan zeggen. Zeg daarin wat je vraagt, voor hoelang en wanneer jullie terugkomen. Wie mensen of geld kan vrijmaken, moet dan in de zaal zitten. Het papier en het gesprek zelf: “Voor de directie” en “Eindrapport en eindpresentatie”.',
           ],
           why: ['Zonder vraag knikt iedereen, gaat de volgende dia aan en blijft het team met hetzelfde probleem zitten.'],
           simpler: [

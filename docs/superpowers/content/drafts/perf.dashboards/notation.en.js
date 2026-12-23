@@ -259,7 +259,7 @@ export default {
           id: 'scale',
           title: 'The same scale',
           teach: [
-            'If you put two charts side by side to compare them, give them an equal scale: a bar of the same length then means the same difference. In the chart with costs and sales both run from −10 to +10.\n\nIf the numbers do not fit on one scale, show percentages, or say clearly that the scales differ. More about axes is in “Charts that mislead”.',
+            'If you put two charts side by side to compare them, give them the same scale: a bar of the same length then means the same difference. In the chart with costs and sales both run from −10 to +10.\n\nIf the numbers do not fit on one scale, show percentages, or say clearly that the scales differ. More about axes is in “Charts that mislead”.',
           ],
           why: ['Software often picks its own scale for each chart. Then a small gap looks as big as a large one.'],
           simpler: ['Two photos of two children, one taken close up and the other from far away: from the pictures alone you cannot tell which child is taller.'],
@@ -379,7 +379,7 @@ export default {
       terms: [
         { term: 'Variation', def: 'How much a number moves up and down by itself; that ordinary movement is also called noise.' },
         { term: 'Favourable variance', def: 'A difference from plan that is good, such as lower costs or higher sales.' },
-        { term: 'Equal scale', def: 'The same length means the same difference in both charts.' },
+        { term: 'Same scale', def: 'The same length means the same difference in both charts.' },
       ],
     },
     {

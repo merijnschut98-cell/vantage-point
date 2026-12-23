@@ -1029,5 +1029,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | sync findings F1 to F4 fixed | sonnet | 31 | 18.1 min | 199k | 2484 tests pass; approved after diff C |
 | 2026-12-23 | perf.variation drafts pass the app validator and lint | sonnet | 28 | 7.3 min | 216k | 34 texts; approved after 2 small texts |
 | 2026-12-23 | review of the perf.variation repairs | sonnet | 30 | 3.4 min | 229k | 2 Minor, applied |
-| 2026-12-23 | perf.dashboards drafts pass the app validator and lint | sonnet | 29 | 7.2 min | 197k | 38 texts; in review |
+| 2026-12-23 | perf.dashboards drafts pass the app validator and lint | sonnet | 29 | 7.2 min | 197k | 38 texts; approved after 5 small texts |
 | 2026-12-23 | re-review of the sync fixes | opus | 35 | 17.2 min | 269k | 1 Medium, 4 Low, tested diff C applied; release v777 |
+| 2026-12-23 | review of the perf.dashboards repairs | sonnet | 22 | 6.3 min | 245k | 5 Minor, applied |
