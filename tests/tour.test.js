@@ -11,9 +11,9 @@ installFakeDom();
 const { tourModel, FEATURED_FILM } = await import('../src/core/tour.js');
 const manifest = JSON.parse(readFileSync(new URL('../src/content/courses/films/manifest.json', import.meta.url), 'utf8'));
 
-test('tourModel: the four subjects in order, counts computed from the data', () => {
+test('tourModel: the five subjects in order, counts computed from the data', () => {
   const m = tourModel(manifest);
-  assert.deepEqual(m.map((s) => s.id), ['speak', 'eng', 'pm', 'perf']);
+  assert.deepEqual(m.map((s) => s.id), ['speak', 'eng', 'pm', 'perf', 'world']);
   for (const id of ['eng', 'pm']) {
     const s = m.find((x) => x.id === id);
     const mods = MODULES.filter((x) => x.subject === id);

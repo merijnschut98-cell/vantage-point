@@ -8,10 +8,10 @@ import { flatLesson, partIdsOf } from '../../core/micro.js';
 
 // The one list of subjects. ALL_SUBJECTS: every subject the app knows (storage, sync, titles, content checks),
 // in storage order. SUBJECT_BAR: the subjects on screen, in the order of the subject bar, the start screen and
-// the welcome and tour lists. World knowledge opens by adding 'world' here; the start
-// screen's pictures (core/scenes.js) must be there first, which tests/worldsubject.test.js checks.
+// the welcome and tour lists. A new subject opens by adding it here; the start screen's pictures (core/scenes.js)
+// must be there first, which tests/worldsubject.test.js checks.
 export const ALL_SUBJECTS = ['eng', 'pm', 'speak', 'perf', 'world'];
-export const SUBJECT_BAR = ['speak', 'eng', 'pm', 'perf'];
+export const SUBJECT_BAR = ['speak', 'eng', 'pm', 'perf', 'world'];
 // Subjects whose title is also kept in courses.<subject>.title: an app from before the subject cleans them out of
 // state.titles, but carries the course record through a sync.
 export const TITLE_IN_COURSE = ['perf', 'world'];

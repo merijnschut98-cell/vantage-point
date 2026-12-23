@@ -67,7 +67,7 @@ test('the subject worked in last has no lesson left: the next subject that has o
 });
 
 test('everything finished: every course lesson passed and speaking done today is calm', () => {
-  const courses = Object.fromEntries(['eng', 'pm', 'perf', 'speak'].map((s) => [s, { lessons: passedAll(s), sessions: [] }]));
+  const courses = Object.fromEntries(['eng', 'pm', 'perf', 'speak', 'world'].map((s) => [s, { lessons: passedAll(s), sessions: [] }]));
   assert.equal(next({ ...defaultState(), courses, history: [round(NOW - 1000)] }).kind, 'done');
   // not done yet today: a drill is still offered
   assert.equal(next({ ...defaultState(), courses }).kind, 'drill');

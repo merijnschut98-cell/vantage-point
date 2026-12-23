@@ -1,4 +1,4 @@
-// World knowledge, design step 1: a fifth subject the code knows and nobody sees yet.
+// World knowledge, the fifth subject: on the subject bar since it opened, with Money written and five modules to come.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -19,11 +19,12 @@ const { mem } = await import('./fixtures/perf-gen.js');
 
 const reload = (s) => { const b = mem(); save(b, s); return load(b); };
 const world = MODULES.filter((m) => m.subject === 'world');
-const OPEN_BAR = [...SUBJECT_BAR, 'world'];
+// The bar without it, for the rules that keep a subject off the screen (the next one to come starts that way).
+const SHUT_BAR = SUBJECT_BAR.filter((s) => s !== 'world');
 
-test('one list of subjects, and World knowledge is in it but not on screen', () => {
+test('one list of subjects, and World knowledge is on the screen, last', () => {
   assert.deepEqual(ALL_SUBJECTS, ['eng', 'pm', 'speak', 'perf', 'world']);
-  assert.deepEqual(SUBJECT_BAR, ['speak', 'eng', 'pm', 'perf']);
+  assert.deepEqual(SUBJECT_BAR, ['speak', 'eng', 'pm', 'perf', 'world']);
   assert.equal(SUBJECTS_TITLED, ALL_SUBJECTS);
   assert.deepEqual(Object.keys(defaultState().courses), ALL_SUBJECTS);
 });
@@ -88,14 +89,13 @@ test('a coming world module loads empty, the openers are of Money only, and each
   for (const f of ['maps/world.js', 'openers.world.js', 'world/money.nl.js', 'world/money.en.js', 'pictures/world.money.js']) assert.ok(sw.includes(`'src/content/courses/${f}'`), f);
 });
 
-test('nothing on screen shows it: bar, start screen, tour, shown subjects and a remembered choice', () => {
-  assert.ok(!shownSubjects().includes('world'));
-  assert.ok(!shownTabs().some(([id]) => id === 'world'));
-  assert.ok(!SUBJECT_TABS.some(([id]) => id === 'world'));
-  assert.ok(!today.SUBJECTS.includes('world'));
-  if (today.startCards) assert.ok(!today.startCards(defaultState(), '2026-12-23', nl, 'nl', Date.parse('2026-12-23T12:00:00Z')).some((c) => c.subject === 'world'));
-  assert.ok(!tourModel(null).some((s) => s.id === 'world'));
-  assert.equal(homeSubject({ subject: 'world' }), 'start');
+test('it is on screen: bar, start screen, tour, shown subjects and a remembered choice', () => {
+  assert.deepEqual(shownSubjects(), ['eng', 'pm', 'speak', 'perf', 'world']);
+  assert.deepEqual(shownTabs().at(-1), ['world', 'globe']);
+  assert.deepEqual(SUBJECT_TABS.at(-1), ['world', 'globe']);
+  assert.equal(today.SUBJECTS.at(-1), 'world');
+  assert.deepEqual(tourModel(null).at(-1), { id: 'world', modules: 6, lessons: 16, films: null, drills: 0, hasMap: true, firstModule: 'world.money' });
+  assert.equal(homeSubject({ subject: 'world' }), 'world');
 });
 
 test('what waits in a subject that is not on screen is not in the total of the start screen', () => {
@@ -103,10 +103,30 @@ test('what waits in a subject that is not on screen is not in the total of the s
   const m = MODULES.find((x) => x.subject === 'perf' && x.lessons.length);
   const id = m.lessons[0];
   const box = (subject) => ({ box: 1, due: '2020-01-01', lesson: id, subject, lang: 'nl' });
-  const app = (subject) => ({ state: { ...defaultState(), courseReviews: { [`nl|${id}#r0`]: box(subject) } }, lang: 'nl', t: (k) => k, today: () => '2026-12-23', dueReviews: () => [] });
+  const own = MODULES.find((x) => x.id === 'world.money').lessons[0];
+  const app = (subject, lesson = id) => ({ state: { ...defaultState(), courseReviews: { [`nl|${lesson}#r0`]: { ...box(subject), lesson } } }, lang: 'nl', t: (k) => k, today: () => '2026-12-23', dueReviews: () => [] });
   assert.equal(dueFor(app('perf'), 'start'), 1);
   assert.equal(dueFor(app('perf'), 'start', ['speak', 'eng', 'pm']), 0);
-  assert.equal(dueFor(app('world'), 'start'), 0);
+  assert.equal(dueFor(app('world', own), 'start'), 1);
+  assert.equal(dueFor(app('world', own), 'start', SHUT_BAR), 0);
+});
+
+// No painting of World knowledge exists yet: it stands on the app's mountain, the header whole and a crop in the circle.
+test('without its paintings the subject shows the mountain, and the round picture is stored offline', async () => {
+  const scenes = await import('../src/core/scenes.js');
+  assert.equal(scenes.sceneFor('world.money', 'world.money.burden'), scenes.FALLBACK_SCENE);
+  assert.equal(scenes.sceneFor('world', null), scenes.FALLBACK_SCENE);
+  const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  for (const f of Object.values(scenes.SUBJECT_PICTURES)) {
+    assert.ok(fs.statSync(new URL(`../${f}`, import.meta.url)).size < 12 * 1024, f);
+    assert.ok(sw.includes(`'${f}'`), f);
+  }
+});
+
+// The count of subjects is written out in two sentences.
+test('the welcome and tour lines count as many subjects as the bar has', () => {
+  const word = { en: ['Four', 'Five', 'Six'], nl: ['Vier', 'Vijf', 'Zes'] };
+  for (const lang of ['nl', 'en']) for (const k of ['welcome1Title', 'tourIntro']) assert.ok(STRINGS[lang][k].startsWith(`${word[lang][SUBJECT_BAR.length - 4]} `), `${lang} ${k}`);
 });
 
 test('every subject on the bar has its icon, its name and its words; a picture where this version has pictures', async () => {
@@ -118,10 +138,10 @@ test('every subject on the bar has its icon, its name and its words; a picture w
   }
 });
 
-test('one switch opens it: the bar list decides whether and where it shows', () => {
-  assert.deepEqual(shownSubjects(MODULES, OPEN_BAR), ['eng', 'pm', 'speak', 'perf', 'world']);
-  assert.deepEqual(shownTabs(MODULES, OPEN_BAR).at(-1), ['world', 'globe']);
-  assert.deepEqual(shownTabs(MODULES, ['world', ...SUBJECT_BAR])[0], ['world', 'globe']);
+test('one switch decides it: the bar list says whether and where it shows', () => {
+  assert.deepEqual(shownSubjects(MODULES, SHUT_BAR), ['eng', 'pm', 'speak', 'perf']);
+  assert.ok(!shownTabs(MODULES, SHUT_BAR).some(([id]) => id === 'world'));
+  assert.deepEqual(shownTabs(MODULES, ['world', ...SHUT_BAR])[0], ['world', 'globe']);
 });
 
 test('storage keeps the world record, title, remembered subject and plan draft, cleaned by shape', () => {
@@ -152,42 +172,62 @@ test('a world title is also kept inside courses.world, and comes back from there
   assert.equal('title' in reload(defaultState()).courses.world, false);
 });
 
-// Money is written but the subject is not on the bar: nothing of it may show before the subject opens.
-test('a written module of a subject that is not on screen stays out of every list', async () => {
+// What opening may and may not do by itself: the written module can be picked for My real week; nothing is earned,
+// and no module still to come appears in any list.
+test('opening it adds the written module to the lists and gives nothing away', async () => {
   const { pickableModules } = await import('../src/core/realweek.js');
   const { newBadges } = await import('../src/core/badges.js');
   const { newLookBacks } = await import('../src/core/lookback.js');
   const fresh = defaultState();
-  assert.ok(!shownSubjects().flatMap((s) => pickableModules(s)).some((m) => m.subject === 'world'));
-  assert.doesNotMatch(JSON.stringify(awardFlair(fresh, 1)), /"world\.money|"tier"/);
+  assert.deepEqual(shownSubjects().flatMap((s) => pickableModules(s)).filter((m) => m.subject === 'world').map((m) => m.id), ['world.money']);
+  assert.doesNotMatch(JSON.stringify(awardFlair(fresh, 1)), /"world\.|"tier"/);
   assert.deepEqual(newBadges(fresh, 1), []);
   assert.doesNotMatch(JSON.stringify(newLookBacks(fresh)), /world\./);
-  assert.ok(!tourModel(null).some((s) => JSON.stringify(s).includes('world.money')));
 });
 
 // "I know this already" writes to the record and to spaced review, so it is closed in the rules, not only on screen.
-test('"I know this already" is closed for a module of a subject that is not on screen, and opens with the bar', async () => {
+test('"I know this already" is open for Money, closed for a subject off the bar and for a module to come', async () => {
   const { checkOpen, applyCheck } = await import('../src/core/levelcheck.js');
   const meta = MODULES.find((m) => m.id === 'world.money');
-  assert.equal(checkOpen(defaultState(), meta, 1), false);
-  assert.equal(checkOpen(defaultState(), meta, 1, OPEN_BAR), true);
+  assert.equal(checkOpen(defaultState(), meta, 1), true);
+  assert.equal(checkOpen(defaultState(), meta, 1, SHUT_BAR), false);
+  for (const m of world.filter(isComing)) assert.equal(checkOpen(defaultState(), m, 1), false, m.id);
   const lesson = (await loadModule('world', 'world.money', 'nl')).lessons[0];
   const questions = lesson.recall.map((q) => ({ ...q, topic: 'inflation', lessonId: lesson.id }));
   const results = Object.fromEntries(questions.map((q) => [q.id, true]));
-  assert.equal(applyCheck(defaultState(), { subject: 'world', meta, level: 1, questions, results, lang: 'nl' }, '2026-12-23', 1), null);
+  assert.ok(applyCheck(defaultState(), { subject: 'world', meta, level: 1, questions, results, lang: 'nl' }, '2026-12-23', 1));
 });
 
-// The start screen's next step, also with stored data that says he last worked in World knowledge: never the hidden
-// subject. "I know this already" sits on the module screen only, which the bar does not lead to.
-test('the start screen never offers the hidden subject, also when stored data says he worked there', async () => {
+// Opening changes nobody's next step: not for a new learner, and not for one in a running module of another subject.
+// Money is offered once it is the subject he worked in, and never a module still to come.
+test('the start screen keeps the next step of an existing learner; Money comes when he works there', async () => {
   const { startNext } = await import('../src/core/today.js');
-  const ids = MODULES.find((m) => m.id === 'world.money').lessons;
   const now = Date.parse('2026-12-23T12:00:00Z');
-  const worked = { ...defaultState(), courses: { world: { lessons: { [ids[0]]: { read: now - 1000 } }, sessions: [{ day: '2026-12-23', kind: 'lesson', ts: now - 500 }] } } };
-  for (const state of [defaultState(), worked]) {
-    const n = startNext(state, '2026-12-23', nl, 'nl', now);
-    assert.notEqual(n.subject, 'world');
-    assert.doesNotMatch(JSON.stringify(n), /world\./);
+  const run = (state) => { const { prompt, ...n } = startNext(state, '2026-12-23', nl, 'nl', now); return n; };
+  const without = MODULES.filter((m) => m.subject !== 'world');
+  const inCourse = (subject, id) => ({ ...defaultState(), courses: { ...defaultState().courses, [subject]: { lessons: { [id]: { read: now - 1000 } }, sessions: [{ day: '2026-12-23', kind: 'lesson', ts: now - 500 }] } } });
+  const states = [defaultState(), inCourse('eng', 'eng.flow.takt'), inCourse('pm', 'pm.plan.wbs'), inCourse('perf', 'perf.data.record'),
+    { ...defaultState(), history: [{ drill: 'minute', ts: now - 1000, metrics: {} }] }];
+  for (const state of states) {
+    const { prompt, ...before } = startNext(state, '2026-12-23', nl, 'nl', now, without);
+    assert.deepEqual(run(state), before);
+    assert.notEqual(before.subject, 'world');
+  }
+  const n = run(inCourse('world', 'world.money.money'));
+  assert.deepEqual([n.subject, n.moduleId, n.lessonId], ['world', 'world.money', 'world.money.money']);
+});
+
+test('opening changes no level, medal, title, badge or streak of an existing learner', async () => {
+  const { newBadges } = await import('../src/core/badges.js');
+  const speakFx = JSON.parse(fs.readFileSync(new URL('./fixtures/v19-state-before-speak-modules.json', import.meta.url), 'utf8')).state;
+  const { BEFORE } = await import('./fixtures/perf-gen.js');
+  const without = MODULES.filter((m) => m.subject !== 'world');
+  for (const st of [speakFx, BEFORE.state]) {
+    const s = load({ getItem: () => JSON.stringify(st), setItem() {} });
+    const strip = (r) => ({ ...r, state: undefined });
+    assert.deepEqual(strip(awardFlair(s, 5)), strip(awardFlair(s, 5, without)));
+    assert.deepEqual(awardFlair(s, 5).state, awardFlair(s, 5, without).state);
+    assert.deepEqual(newBadges(s, 5), newBadges(s, 5, { modules: without }));
   }
 });
 

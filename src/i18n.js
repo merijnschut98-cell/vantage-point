@@ -3,7 +3,7 @@ import { fmtNum } from './core/numfmt.js';
 const STRINGS = {
   en: {
     // First run: three short screens.
-    welcome1Title: 'Four subjects, one app',
+    welcome1Title: 'Five subjects, one app',
     welcome1Body: 'A few minutes a day, in whichever subject you pick.',
     welcomeSubject_speak: 'Short, timed speaking rounds.',
     welcomeSubject_eng: 'Factories, processes and the power grid.',
@@ -105,7 +105,7 @@ const STRINGS = {
     welcomeStart: "Let’s go",
     welcomeLook: 'Have a look around',
     tourTitle: 'What’s inside', tourEntry: 'What’s inside? Have a look around',
-    tourIntro: 'Four subjects, one app. A few minutes a day, in whichever subject you pick.',
+    tourIntro: 'Five subjects, one app. A few minutes a day, in whichever subject you pick.',
     tourSpeakNote: 'Practising uses your microphone; looking around does not.',
     tourModules: (n) => `${n} ${n === 1 ? 'module' : 'modules'}`, tourLessons: (n) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`,
     tourFilms: (n) => `${n} ${n === 1 ? 'film' : 'films'}`, tourDrills: (n) => `${n} speaking drills`,
@@ -737,7 +737,7 @@ const STRINGS = {
   },
   nl: {
     // Eerste keer: drie korte schermen.
-    welcome1Title: 'Vier vakken, één app',
+    welcome1Title: 'Vijf vakken, één app',
     welcome1Body: 'Elke dag een paar minuten, in het vak dat je kiest.',
     welcomeSubject_speak: 'Korte spreekrondes op de klok.',
     welcomeSubject_eng: 'Fabrieken, processen en het stroomnet.',
@@ -839,7 +839,7 @@ const STRINGS = {
     welcomeStart: 'Aan de slag',
     welcomeLook: 'Ik kijk rond',
     tourTitle: 'Wat zit erin', tourEntry: 'Wat zit erin? Rondkijken',
-    tourIntro: 'Vier vakken, één app. Elke dag een paar minuten, in het vak dat je kiest.',
+    tourIntro: 'Vijf vakken, één app. Elke dag een paar minuten, in het vak dat je kiest.',
     tourSpeakNote: 'Oefenen gebruikt je microfoon; rondkijken niet.',
     tourModules: (n) => `${n} ${n === 1 ? 'module' : 'modules'}`, tourLessons: (n) => `${n} ${n === 1 ? 'les' : 'lessen'}`,
     tourFilms: (n) => `${n} ${n === 1 ? 'film' : 'films'}`, tourDrills: (n) => `${n} spreekoefeningen`,
