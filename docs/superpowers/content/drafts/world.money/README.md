@@ -109,3 +109,24 @@ First: demand or supply shock, transmission, wage-price spiral, three jobs of mo
 ## Pattern for the other topics
 
 See "For the other topics" in `docs/superpowers/content/reviews/world.money-inflation-review.md`; it replaces the list that stood here.
+
+## Charts in the app (`src/content/courses/pictures/world.money.js`)
+
+All sources opened 23 December 2026. The bank's five charts are listed in README-bank.md.
+
+| Chart | Source | Period |
+|---|---|---|
+| prices | CBS StatLine 70936ned, https://opendata.cbs.nl/ODataApi/odata/70936ned | 2021-2025 |
+| weights | CBS StatLine 86141NED (CPI weights), https://opendata.cbs.nl/ODataApi/odata/86141NED | 2026 |
+| rate | ECB data portal, https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV | end of 2014-2025 |
+| research | CBS, https://www.cbs.nl/en-gb/background/2023/26/cbs-switches-to-new-method-for-calculating-energy-prices-in-the-cpi | June 2021 to May 2023 |
+| ratio | Eurostat gov_10dd_edpt1, https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=NL | 2009-2025 |
+| spread | Eurostat gov_10dd_edpt1 (debt) and irt_lt_mcby_a, https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/irt_lt_mcby_a; NL rate as in README-debt.md | 2025 |
+| yields | Eurostat irt_lt_mcby_a, https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/irt_lt_mcby_a?geo=IT&geo=DE | 2007-2025 |
+| greece | Eurostat gov_10dd_edpt1, https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=EL | 2020-2025 |
+| volume, years | CBS StatLine 85879NED, https://opendata.cbs.nl/ODataApi/odata/85879NED | 2024; 2019-2024 |
+| share | CBS StatLine 85891NED (market sector), https://opendata.cbs.nl/ODataApi/odata/85891NED | 2000-2023 (2024 and 2025 provisional, left out) |
+| tight | CBS, https://www.cbs.nl/nl-nl/longread/de-nederlandse-economie/2026/de-nederlandse-economie-in-2025?onepage=true | second quarter 2016-2025 |
+| cents, exportgdp | CBS, https://www.cbs.nl/nl-nl/nieuws/2026/45/export-van-diensten-levert-meer-op-en-creeert-meer-banen | 2025; 2010-2025 |
+
+Left out for lack of complete data: the swap chart of trade by partner country (only Germany, Belgium and France given) and the geo chart of chip-machine exports by destination (no values).
