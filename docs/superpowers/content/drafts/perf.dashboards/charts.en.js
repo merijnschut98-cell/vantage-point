@@ -408,7 +408,7 @@ export default {
             kind: 'faded',
             text: 'Made-up example. A maintenance manager at a grid operator wants three things on his phone: this week\'s on-time delivery against the target, six areas over twelve weeks, and, in a list of thirty kinds of fault, which way they are heading.',
             ask: 'Which form do you choose for each wish, and what does he lose with it?',
-            reveal: 'This week against target: a bullet graph; he does not see the movement.\n• Six areas: small multiples on the same scale; exact values sit one click deeper.\n• Thirty kinds: a table with a sparkline per row and this week\'s number; he does not see the earlier level.',
+            reveal: '• This week against target: a bullet graph; he does not see the movement.\n• Six areas: small multiples on the same scale; exact values sit one click deeper.\n• Thirty kinds: a table with a sparkline per row and this week\'s number; he does not see the earlier level.',
           },
           ask: ['r3', 'c0'],
         },

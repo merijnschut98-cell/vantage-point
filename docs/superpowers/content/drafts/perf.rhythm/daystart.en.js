@@ -321,7 +321,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Made-up situation. At a parts manufacturer you lead the daily start these weeks, until team leader Sara, who is standing there, takes over. Halfway through, Henk, an operator for twenty years, starts at length on the planning that is “never any good”. Others nod along.',
+        scene: 'Made-up situation. At a parts manufacturer you lead the first few daily starts, until team leader Sara, who is standing there, takes over. Halfway through, Henk, an operator for twenty years, starts at length on the planning that is “never any good”. Others nod along.',
         ask: 'What do you say?',
         model: 'Henk, I hear that the planning is in your way, and I do not want to brush that aside. What goes wrong today because of it? … Okay. The rest is bigger than these ten minutes. Can you, Sara and the planner sit down for it at ten? Now then: who needs help today?',
         rubric: [

@@ -352,7 +352,7 @@ export default {
       sayIt: 'Explain in 60 seconds how a bowling chart and management by exception keep a monthly review short and useful.',
       terms: [
         { term: 'Monthly performance review', def: 'The plant manager’s monthly meeting on slow numbers and breakthrough objectives: trends, decisions, resources.' },
-        { term: 'Action line', def: 'The agreed value at which someone acts.' }, { term: 'Bowling chart', def: 'A table with one row per objective and twelve monthly columns of plan and actual, coloured red or green.' },
+        { term: 'Action line', def: 'The agreed value at which someone does something, separate from the target.' }, { term: 'Bowling chart', def: 'A table with one row per objective and twelve monthly columns of plan and actual, coloured red or green.' },
         { term: 'Year to date', def: 'The total or average from the start of the year up to now, compared with the plan for the same period.' },
         { term: 'Management by exception', def: 'Spending meeting time only on what is off track, plus results that look too good.' },
         { term: 'Countermeasure', def: 'A one-page response to a red row that needs action: gap, cause, action, owner, date and expected result.' },

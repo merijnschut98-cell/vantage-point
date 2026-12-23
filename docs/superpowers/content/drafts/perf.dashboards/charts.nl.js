@@ -408,7 +408,7 @@ export default {
             kind: 'faded',
             text: 'Verzonnen voorbeeld. Een onderhoudsmanager bij een netbeheerder wil op zijn telefoon drie dingen: de levering op tijd van deze week tegen het doel, zes wijken over twaalf weken, en in een lijst van dertig soorten storingen welke kant ze op gaan.',
             ask: 'Welke vorm kies je bij elke wens, en wat verliest hij daarmee?',
-            reveal: 'Deze week tegen doel: een bulletgrafiek; het verloop ziet hij niet.\n• Zes wijken: small multiples op dezelfde schaal; precieze waarden staan een klik dieper.\n• Dertig soorten: een tabel met een sparkline per regel en het getal van deze week; het niveau van vroeger ziet hij niet.',
+            reveal: '• Deze week tegen doel: een bulletgrafiek; het verloop ziet hij niet.\n• Zes wijken: small multiples op dezelfde schaal; precieze waarden staan een klik dieper.\n• Dertig soorten: een tabel met een sparkline per regel en het getal van deze week; het niveau van vroeger ziet hij niet.',
           },
           ask: ['r3', 'c0'],
         },

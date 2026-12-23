@@ -352,7 +352,7 @@ export default {
       sayIt: 'Leg in 60 seconden uit hoe een bowlingkaart en sturen op uitzonderingen een maandoverleg kort en nuttig houden.',
       terms: [
         { term: 'Maandelijks prestatieoverleg', def: 'Het maandelijkse overleg van de plantmanager over trage cijfers en doorbraakdoelen: trends, besluiten, middelen.' },
-        { term: 'Actiegrens', def: 'De afgesproken waarde waarbij iemand iets doet.' }, { term: 'Bowlingkaart', def: 'Een tabel met één regel per doel en twaalf maandkolommen met plan en werkelijk, rood of groen gekleurd.' },
+        { term: 'Actiegrens', def: 'De afgesproken waarde waarbij iemand iets doet, los van het doel.' }, { term: 'Bowlingkaart', def: 'Een tabel met één regel per doel en twaalf maandkolommen met plan en werkelijk, rood of groen gekleurd.' },
         { term: 'Jaar tot nu toe', def: 'Het totaal of gemiddelde vanaf het begin van het jaar tot nu, vergeleken met het plan over dezelfde periode.' },
         { term: 'Sturen op uitzonderingen', def: 'Overlegtijd alleen besteden aan wat uit koers ligt, plus resultaten die te mooi lijken.' },
         { term: 'Tegenmaatregel', def: 'Een antwoord op één pagina op een rode regel die actie vraagt: gat, oorzaak, actie, eigenaar, datum en verwacht resultaat.' },

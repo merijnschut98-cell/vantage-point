@@ -321,7 +321,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Verzonnen situatie. Bij een onderdelenfabriek leid jij deze weken de dagstart, tot teamleider Sara, die erbij staat, het overneemt. Halverwege begint Henk, al twintig jaar operator, uitgebreid over de planning die “nooit deugt”. Anderen knikken mee.',
+        scene: 'Verzonnen situatie. Bij een onderdelenfabriek leid jij de eerste keren de dagstart, tot teamleider Sara, die erbij staat, het overneemt. Halverwege begint Henk, al twintig jaar operator, uitgebreid over de planning die “nooit deugt”. Anderen knikken mee.',
         ask: 'Wat zeg je?',
         model: 'Henk, ik hoor dat de planning jullie dwarszit, en dat wil ik niet wegwuiven. Wat gaat daardoor vandaag mis? … Oké. De rest is groter dan deze tien minuten. Kunnen jij, Sara en de planner daar om tien uur voor gaan zitten? Dan nu: wie heeft er vandaag hulp nodig?',
         rubric: [
