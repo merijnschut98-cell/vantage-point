@@ -323,7 +323,7 @@ export default {
           "why": "Where the server stands does not change the task. In the network it does sit outside the plant, and that needs a safe route."
         },
         {
-          hint: 'Level 3 is still the plant, level 4 is the office. What does a security person like to put between them?',
+          hint: 'Half a level has no work of its own. Which of these is a place to pass through, not a working system?',
           "q": "What sits at level 3.5 in the Purdue model?",
           "options": [
             "The sensors and actuators on the machines themselves",
@@ -734,7 +734,7 @@ export default {
           "why": "Only the control at the machine reliably reaches such response times. A round trip to the cloud already takes tens of milliseconds, and the line can drop."
         },
         {
-          hint: 'Autonomy means standing on your own feet. What could fall away at group level, and what do you then want to know about the site?',
+          hint: 'The plant now leans on one cloud. What new risk does that bring, and how would you put a figure on it?',
           "q": "A group connects its plants to one cloud. What does site autonomy mean for a plant in that group?",
           "options": [
             "How long a site runs without central systems",
@@ -1989,7 +1989,7 @@ export default {
           "why": "The client sees not just 213, but “temperature zone 1 in °C” and where it belongs."
         },
         {
-          hint: 'A companion comes alongside something: here the base standard. What would every builder of the same kind of machine want to have alike?',
+          hint: 'The base standard cannot know what is special about a moulding machine or a robot. What is then still missing?',
           "q": "What is a companion specification?",
           "options": [
             "An agreed information model for one kind of machine",
@@ -2219,7 +2219,7 @@ export default {
           "why": "A last will is stored at the broker when the device connects and is sent if the device disappears without saying goodbye."
         },
         {
-          hint: 'A wildcard fills in what you leave open. Count how many parts between the slashes the plus sign replaces here.',
+          hint: 'MQTT has two wildcards that behave differently. Look at where this one sits: what comes before it and what comes after it?',
           "q": "A dashboard subscribes to plant/line1/+/status. What does the wildcard + mean in that subscription?",
           "options": [
             "Exactly one layer of the topic",
@@ -2459,7 +2459,7 @@ export default {
           "why": "The term became popular through consultants and suppliers; no standard defines it."
         },
         {
-          hint: 'Think of a scoreboard: you read how things stand at this moment. Which data suits that?',
+          hint: 'Think of what a scoreboard is for, and what you would rather look up in an archive or a mailbox.',
           "q": "A plant sets up a unified namespace. Which data fits it best?",
           "options": [
             "The current state, such as a machine status",
@@ -2662,7 +2662,7 @@ export default {
       "said": "What the head of automation says: “IT may patch that PC, but only once the builder has approved the update. That’s now on paper.”",
       "recall": [
         {
-          hint: 'In RACI each task has just one person with the A. What is their role when it goes wrong?',
+          hint: 'R does the work, C is consulted, I is informed. Which role is still missing then?',
           "q": "What does the A in a RACI table stand for?",
           "options": [
             "Assistant: helps with the work",
@@ -2919,7 +2919,7 @@ export default {
           "why": "Shielding makes the hole hard to reach. An unknown virus scanner can itself disrupt the operating software."
         },
         {
-          hint: 'Think of a car model that is no longer sold new. What can you still get, and for how long?',
+          hint: 'Think of a car model that the maker is stopping with. What changes for you at once, and what only much later?',
           "q": "What does phase-out mean for a PLC series?",
           "options": [
             "No more sales, but spare parts for a while",
@@ -3352,7 +3352,7 @@ export default {
           "why": "The asset owner stays ultimately responsible, even when suppliers and integrators do the work."
         },
         {
-          hint: 'Four departments at one table. What should they agree on, and what if they stay divided?',
+          hint: 'A steering group steers. Which of these four is steering, not doing the work itself?',
           "q": "A group with several plants sets up an OT steering group. What is the main task of that group?",
           "options": [
             "It sets standards together and makes the calls",

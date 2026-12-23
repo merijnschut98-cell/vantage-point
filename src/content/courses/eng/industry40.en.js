@@ -109,7 +109,7 @@ export default {
       "said": "What the data analyst says: “Every field is filled in, so the data are complete. Whether they are right is another question.”",
       "recall": [
         {
-          hint: 'It is about what is filled in, not what is missing. Which division goes with that?',
+          hint: 'Read the name of the dimension: completeness. What would a fully complete field score, and how far is this one from that?',
           "q": "A month has 2,400 recorded stops and 312 of them have no stop reason. Which statement about the completeness of the reason field is right?",
           "why": "Completeness is the share of records that pass: 2,088 of 2,400 have a reason, about 87%. The 13% is the gap, not the completeness.",
           "options": [
@@ -132,7 +132,7 @@ export default {
           "why": "A negative cycle time falls outside the allowed range, so it is invalid; a rule catches it without anyone looking."
         },
         {
-          hint: 'A typed-in 45 minutes looks fine. How would you ever know it was really 15?',
+          hint: 'Take a typed-in stop of 45 minutes. What can a rule on the screen check about it, and what not?',
           "q": "Why is accuracy the hardest dimension to check?",
           "options": [
             "A wrong value can look valid; only reality shows it",
@@ -365,7 +365,7 @@ export default {
           "why": "The machine records every stop and its length, so the total holds them all. The reason is a human field, asked here only above the set length. Shorter stops are in the total but have no reason, so the chart by reason shows less."
         },
         {
-          hint: 'Picture a row of bare numbers. What would you want to come with them, and who may get at them?',
+          hint: 'Bare numbers arrive from a machine you do not know. What would you want arranged before another system works with them?',
           "q": "What does OPC UA add compared with a plain list of values?",
           "options": [
             "A higher sampling rate than other industrial protocols",
@@ -834,7 +834,7 @@ export default {
           "answer": "Fewer than the weakest single check lets through"
         },
         {
-          hint: 'A manager wants to know how often the data get through the checks. Where and when does he want to see that?',
+          hint: 'He looks at a figure in the report and hesitates. What would he want to know about the data behind it?',
           "q": "A manager doubts whether he can trust a Power BI report. What does the data quality scorecard show him?",
           "options": [
             "Pass rates of the quality rules, next to the report",
@@ -1074,7 +1074,7 @@ export default {
           "why": "Poor changeovers cause scrap later, so this number moves before the scrap does. The others report results after the fact."
         },
         {
-          hint: 'Add up all the ink on the chart in your head and see which part tells you something. How do you make that part bigger?',
+          hint: 'Add up all the ink on the chart in your head and see which share tells you something. How do you raise that share?',
           "q": "What does raising the data-ink ratio of a chart mean?",
           "options": [
             "Adding more series so more data fit on one chart",
@@ -1297,7 +1297,7 @@ export default {
           "answer": "Divide the total productive time by the total planned time"
         },
         {
-          hint: 'Pick another week in the report. Which of the two calculates again, and which was already fixed?',
+          hint: 'Think about the moment each of the two gets its value. Does your click in the report come before that or after it?',
           "q": "What is the difference between a measure and a calculated column in Power BI?",
           "options": [
             "A measure follows the filter; a column is fixed per row",
@@ -2229,7 +2229,7 @@ export default {
           "answer": "The newest data come from the 23:00 export, 11 hours old"
         },
         {
-          hint: 'Watch the order of the letters. If the transformation later turns out wrong, what do you still have?',
+          hint: 'Watch the order of the letters. In each of the two, what has already happened to the data at the moment they are stored?',
           "q": "What is the main advantage of ELT over ETL?",
           "options": [
             "It needs no storage, because data stay in the source",
@@ -2932,7 +2932,7 @@ export default {
           "answer": "To give an honest score on data the model never saw"
         },
         {
-          hint: 'Compare practising with an answer book with sorting piles on your own. What does the model get in each case?',
+          hint: 'Compare practising with an answer book with sorting a heap into piles yourself. What is the model given in each case?',
           "q": "What is the difference between supervised and unsupervised learning?",
           "options": [
             "Supervised uses labels; unsupervised has none",
@@ -3166,7 +3166,7 @@ export default {
           "why": "Precision looks at the alerts: they were real, so it is good. The detection rate looks at the real faults: several were not flagged, so it falls short. A model can be right each time it speaks and still stay silent too often."
         },
         {
-          hint: 'If you hardly ever see a failure, what does the model have plenty of examples of?',
+          hint: 'Think of a night guard who has never seen a burglary. How can he still notice that something is off?',
           "q": "Why does anomaly detection suit plants where failures are rare?",
           "options": [
             "It needs a large set of past failures to learn from",
@@ -3436,7 +3436,7 @@ export default {
           "why": "With low defect rates, accuracy hides how many defects escape; you need escape and false-reject rates separately."
         },
         {
-          hint: 'A shadow moves along but touches nothing. What does that mean for the parts on the line?',
+          hint: 'You want it on the real line but do not trust it yet. What do those two wishes ask of the setup?',
           "q": "A supplier proposes running the vision system in shadow mode on the line first. What happens to its verdicts?",
           "options": [
             "It is tested at night, when the line runs slowly",

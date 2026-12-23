@@ -950,7 +950,7 @@ export default {
           why: 'The difference lies in movement on the key words. Speaking louder is not the point and leaves the melody untouched.',
         },
         {
-          hint: 'Imagine a sentence in which every single word jumps out equally. What does the listener hear then?',
+          hint: 'Think of a page that you go over with a marker. When does the marker stop helping?',
           q: 'Why do you choose only one or two words per sentence for stress?',
           options: [
             'Stress belongs at the very start of a sentence',
@@ -1843,7 +1843,7 @@ export default {
           why: 'The exercise is about a calm, long exhale, not about breathing deep or fast. If you feel dizzy or tingly, you go back to ordinary breathing.',
         },
         {
-          hint: 'You want calm back without breaking your sentence apart. When do you take it, and what do you do with your breath?',
+          hint: 'Think of what the listener needs from you and what your body needs. Which choice gives both without drawing attention to the slip?',
           q: 'In the middle of your update you notice you sound rushed. What is the best restart?',
           kind: 'best',
           options: [

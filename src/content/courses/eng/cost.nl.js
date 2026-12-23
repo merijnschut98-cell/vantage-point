@@ -570,7 +570,7 @@ export default {
           why: "Het tarief is de poolkosten per gebeurtenis van de drijver. Dezelfde pool over twee keer zoveel gebeurtenissen geeft de helft per gebeurtenis.",
         },
         {
-          hint: 'Een tarief per minuut is een deling. Wat moet er boven de streep staan, en wat eronder?',
+          hint: 'Een tarief is een deling, en de naam zegt waarvan. Wat staat er boven de streep, en wat eronder?',
           q: "Je wilt een capaciteitskostentarief voor time-driven ABC. Welke twee getallen vraag je aan de afdeling?",
           options: [
             "De jaarkosten en het aantal orders dat ze heeft behandeld",
@@ -1507,7 +1507,7 @@ export default {
           why: "Op een volle bottleneck gaat elke minuut die deze order gebruikt af van werk dat throughput had opgeleverd, dus die gemiste throughput hoort bij de ondergrens.",
         },
         {
-          hint: 'De prijs ligt al zo goed als vast. Welk gegeven heb je dan als eerste in handen, en wat wil je zelf nog overhouden?',
+          hint: 'In deze markt kun je niet meer vragen dan anderen. Wat betekent dat voor de volgorde waarin je prijs en kosten uitrekent?',
           q: "Een productteam gaat een nieuw product ontwerpen voor een markt waarin de prijs al ongeveer vastligt. Waar begint target costing?",
           options: [
             "Bij de kostprijs, met de gebruikelijke opslag erbovenop",
@@ -1720,7 +1720,7 @@ export default {
           why: "Alleen kosten die met de lijn verdwijnen tellen mee. Toegerekende overhead blijft, dus de fabriek geeft €120.000 bijdrage op en bespaart €70.000, een nettoverlies van €50.000. De foute conclusie ziet toerekening als besparing.",
         },
         {
-          hint: 'Stel je de klanten voor van meest naar minst winstgevend, en tel op. Wat doet de lijn als er achteraan verliesgevende klanten zitten?',
+          hint: 'De curve telt de winst op, klant voor klant. Moet die lijn per se tot het eind blijven stijgen?',
           q: "Een verkoopmanager beweert dat elke klant winstgevend is. Er wordt een walviscurve van het klantenbestand getekend. Wat laat zo’n curve doorgaans zien?",
           options: [
             "Dat de winst per klant gelijk oploopt met de omzet van de klant",
@@ -1946,7 +1946,7 @@ export default {
           why: "Materiaal betaal je bij inkoop maar boek je als kosten als het product verkocht is, dus kasgeld en P&L bewegen in verschillende maanden.",
         },
         {
-          hint: 'Vraag bij elke optie: heb je er na dit jaar nog jaren iets aan?',
+          hint: 'Denk aan je eigen geld: welke uitgave is na het betalen op, en welke laat iets achter dat van jou is?',
           q: "Welke hiervan is capex?",
           options: [
             "De jaarlijkse stroomrekening voor het draaien van de hele lakstraat",
@@ -3091,7 +3091,7 @@ export default {
           why: "Omdat het herwerk in overwerk gebeurt, kost elk uur het loon plus de toeslag: bij 50% toeslag wordt €38 zo’n €57 per uur. Rekenen tegen €38 onderschat de kosten.",
         },
         {
-          hint: 'Waar is het product op het moment dat de fout ontdekt wordt: nog binnen of al weg?',
+          hint: 'Ga de vier langs: is dit geld om een fout te voorkomen, te vinden, of omdat hij er is? En wie merkt hem?',
           q: "Welke hiervan zijn externe faalkosten?",
           options: [
             "Een garantieclaim van een klant voor lekkende pompen",

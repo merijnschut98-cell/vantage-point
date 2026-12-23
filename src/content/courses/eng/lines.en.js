@@ -326,7 +326,7 @@ export default {
         },
         {
           term: 'Cell',
-          def: 'A compact group of machines that belong together: often U-shaped and run by a few operators who walk with the work, or a guarded space with one or more robots.',
+          def: 'A compact group of machines that belong together, often U-shaped and run by a few operators who walk with the work. With robots: the workplace of one or more robots and what goes with them, often behind a fence.',
         },
         {
           term: 'Buffer',
@@ -518,7 +518,7 @@ export default {
       title: 'Line simulation, Little’s law and ramp-up',
       pre: [
         {
-          hint: 'The name says it: work that has started but is not finished. Where on a line can that be?',
+          hint: 'Imagine the line stops right now and you have to count the WIP. Where would you walk, and where not?',
           q: 'What does WIP (work in progress) mean on a line?',
           options: ['The products shipped last week', 'The products in the warehouse waiting for the customer', 'The products rejected at the end of the line', 'The products inside the line, in stations and buffers'],
           answer: 'The products inside the line, in stations and buffers',
@@ -616,7 +616,7 @@ export default {
           why: 'Little’s law says the products inside the line equal the output times the time a product spends in the line, so any two of them fix the third.',
         },
         {
-          hint: 'OEE does not just look at how much comes out, it compares that with something. What would a plan want to compare it with?',
+          hint: 'The plan already has a target for output. What can a second figure tell that the count alone cannot?',
           q: 'A new line is planned with weekly targets for output and for OEE during its ramp-up. What does OEE show in that plan?',
           options: ['The number of stops per hour at the stations of the line', 'The share of the ideal output that the line really makes', 'The time a station needs to finish one product on the line', 'The cost of a product made on the line'],
           answer: 'The share of the ideal output that the line really makes',
@@ -1688,7 +1688,7 @@ export default {
           why: 'False alarms destroy trust, and people find a way around the check.',
         },
         {
-          hint: 'A sensor cannot stop anything by itself. Who does it pass its reading to, and who decides?',
+          hint: 'Think of your own body: your eyes see something, but what makes your hand stop? Look for the same split in the station.',
           q: 'What do the sensors in the station do with what they see?',
           options: ['They stop the machine by themselves without a controller', 'They send a signal to the PLC, which decides', 'They store the data until the end of the shift', 'They adjust the screw order on the screen'],
           answer: 'They send a signal to the PLC, which decides',
@@ -1948,7 +1948,7 @@ export default {
       title: 'Error-proofing as a strategy: PFMEA, escapes and daily checks',
       pre: [
         {
-          hint: 'Keep two things apart: what gets made and what leaves the plant. Which one does this word belong to?',
+          hint: 'Ppm only says how often. What matters is where you count: follow a faulty part and note where it can be caught.',
           q: 'A plant reports escapes of 5 ppm. What does that figure count?',
           options: ['Defective parts per million made in the plant overall', 'Defective parts per million that reach the customer', 'Parts per million that inspection rejects', 'Parts per million that are reworked'],
           answer: 'Defective parts per million that reach the customer',
@@ -2230,7 +2230,7 @@ export default {
           why: 'Every minute of changeover is a minute without output, so the shift makes fewer products.',
         },
         {
-          hint: 'Look at the line as a whole: when does it last make something usable of the old type, and when again of the new one?',
+          hint: 'Look from the side of the output, not from the side of the mechanic. Which moments count there?',
           q: 'Where does a changeover start and end?',
           options: ['From stopping the line until you press start again at the panel', 'The time it takes to swap the tools on the stopped line, without adjusting', 'From the last good product of one variant to the first good one of the next', 'From the release of the order to the shipment of the product'],
           answer: 'From the last good product of one variant to the first good one of the next',
@@ -2398,7 +2398,7 @@ export default {
           why: 'SMED shortens the stop by doing in advance whatever can be done while the line runs.',
         },
         {
-          hint: 'Think of cooking: what do you write down so the same dish comes out the same next time? Translate that to a machine.',
+          hint: 'Think of cooking: what has to be the same every time for a dish to come out the same? Translate that to a machine.',
           q: 'What is a recipe on an automated line?',
           options: ['A work instruction on paper', 'A stored set of machine settings per variant of the line', 'The bill of materials with the parts of the variant', 'The order list for the day'],
           answer: 'A stored set of machine settings per variant of the line',
@@ -2872,7 +2872,7 @@ export default {
       title: 'PLC, sensors and actuators: how a machine thinks',
       pre: [
         {
-          hint: 'Separate the parts that observe or report something from the part that makes something move.',
+          hint: 'The word has to do with action. Which of the four is at the receiving end of a command, not the sending end?',
           q: 'On a machine, which of these is an actuator?',
           options: ['A pneumatic cylinder', 'A photoelectric sensor', 'A push button', 'A camera'],
           answer: 'A pneumatic cylinder',
@@ -2957,7 +2957,7 @@ export default {
           why: 'Sensors bring information in; valves, motors and lamps are outputs.',
         },
         {
-          hint: 'Think of the screen at the machine: what does an operator want to see there, and what to choose?',
+          hint: 'HMI stands for human-machine interface. What can you do while you stand in front of the machine with the cabinet closed?',
           q: 'What does the HMI let an operator do?',
           options: ['Rewire the sensors of the machine in the cabinet', 'Replace the PLC when it fails', 'Measure the parts that pass', 'See the machine state and alarms and pick recipes'],
           answer: 'See the machine state and alarms and pick recipes',
@@ -3124,7 +3124,7 @@ export default {
       said: 'What safety engineers say: “Which PL did the risk assessment ask for, and what did you build?” Required and built must match.',
       recall: [
         {
-          hint: 'The scale runs in letters. Think where it starts and ends, and which end stands for the most reliability.',
+          hint: 'PL stands for performance level. Which notation would carry that abbreviation, and is more reliability further along it or nearer the start?',
           q: 'Which range describes the performance levels of ISO 13849-1?',
           options: ['PL 1 to PL 5, with 1 the highest', 'Class A to class C', 'Level 0 to level 10, with 10 the highest', 'PL a to PL e, with e the highest'],
           answer: 'PL a to PL e, with e the highest',
@@ -3316,14 +3316,14 @@ export default {
           why: 'Blocked means the next station or buffer is full, so it has to hold its part.',
         },
         {
-          hint: 'The station that holds back the line rarely has to wait for others. How would that show in its states?',
+          hint: 'Picture the stations just before and just after the real bottleneck. What are they often doing, and how does the bottleneck differ from them?',
           q: 'A line misses its output and nobody knows why. Which pattern in the machine state data points to the hidden bottleneck?',
           options: ['Highest running time, rarely starved or blocked', 'A lot of starved time', 'The lowest speed on the datasheet of the supplier', 'The most planned maintenance'],
           answer: 'Highest running time, rarely starved or blocked',
           why: 'The bottleneck is always working; the others wait on it.',
         },
         {
-          hint: 'Think what an operator does with a stop of half a minute. Does it end up anywhere?',
+          hint: 'Watch one such stop from start to end in your head. Who notices it, and what happens next?',
           q: 'An automated line shows few stops, but its output stays low. Why are micro-stops often missed?',
           options: [
             'Operators log them as long breakdowns in the stop book',
@@ -3489,7 +3489,7 @@ export default {
           why: 'Micro-stops repeated often add up to more lost time than a rare, long breakdown.',
         },
         {
-          hint: 'One cause can set off a chain reaction of messages. Which message do you want to look at first, and why?',
+          hint: 'Picture a row of falling dominoes. If you want it not to happen again, which stone do you want to know more about?',
           q: 'After one fault the control reports dozens of alarms in a row. What is a first-out alarm?',
           options: ['The first alarm in a chain, usually the cause', 'The alarm with the most counts', 'The oldest alarm in the log', 'The alarm an operator confirms first on the HMI'],
           answer: 'The first alarm in a chain, usually the cause',
@@ -3672,7 +3672,7 @@ export default {
           why: 'The robot maker supplies the arm; the integrator turns it into a working cell.',
         },
         {
-          hint: 'Test it with this: who did the work before, and who does it now? The size of the machine does not matter.',
+          hint: 'Think of home: which chore have you handed over, and to what? Then look at the feed of the press.',
           q: 'A plant replaces the hand loading of a press with an automatic feed. Is that automation?',
           options: ['No, automation needs a robot arm in the cell', 'No, a press is a machine already', 'Yes, a machine now does work a person did', 'It depends on the brand of the press'],
           answer: 'Yes, a machine now does work a person did',
@@ -3736,7 +3736,7 @@ export default {
       title: 'Payback time: investment, yearly saving and shifts',
       pre: [
         {
-          hint: 'The name says something is paid back. What goes out first, and what comes back each year after that?',
+          hint: 'Picture the day the cell is bought: the bank balance drops at once. What does the signer want to know from then on?',
           q: 'What does the payback time of a cell tell you?',
           options: ['How long the cell lasts before it is worn out, in years', 'How much the cell costs per year to run', 'How many operators the cell replaces', 'After how many years the cell has earned back its cost'],
           answer: 'After how many years the cell has earned back its cost',
@@ -4127,7 +4127,7 @@ export default {
           why: 'Reusable robots keep value; product-specific tooling usually does not.',
         },
         {
-          hint: 'Sensitive means: how strongly the result reacts when you turn something. What would you turn, and how much of it at once?',
+          hint: 'A case rests on guesses about price, volume and uptime. What would you want to know about those guesses before you sign?',
           q: 'An analyst runs a sensitivity analysis on an automation case. What does that analysis show?',
           options: ['The exact NPV of the cell', 'How sure the supplier is of its quote', 'How the NPV changes when one assumption changes', 'Which integrator quotes the lowest price for the cell'],
           answer: 'How the NPV changes when one assumption changes',

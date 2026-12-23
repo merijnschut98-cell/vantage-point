@@ -962,7 +962,7 @@ export default {
           why: 'Het verschil zit in beweging op de kernwoorden. Harder praten is niet de bedoeling en laat de melodie onaangetast.',
         },
         {
-          hint: 'Stel je een zin voor waarin elk woord even hard uitspringt. Wat hoort de luisteraar dan?',
+          hint: 'Denk aan een bladzijde die je met een markeerstift bewerkt. Wanneer helpt die stift niet meer?',
           q: 'Waarom kies je per zin maar één of twee woorden voor klemtoon?',
           options: [
             'Klemtoon hoort alleen aan het begin van een zin',
@@ -1855,7 +1855,7 @@ export default {
           why: 'De oefening draait om een rustige, lange uitademing, niet om diep of snel ademen. Bij duizeligheid of tintelen ga je terug naar gewoon ademen.',
         },
         {
-          hint: 'Je wilt rust terug zonder dat je zin in stukken valt. Wanneer neem je die rust, en wat doe je met je adem?',
+          hint: 'Denk aan wat de luisteraar nodig heeft en wat je lijf nodig heeft. Welke keuze geeft allebei, zonder nadruk op de misser?',
           q: 'Midden in je update merk je dat je gejaagd klinkt. Wat is de beste herstart?',
           kind: 'best',
           options: [

@@ -108,7 +108,7 @@ export default {
           "why": "Adressen die met 192.168 beginnen zijn privé: ze werken binnen het bedrijfsnetwerk, niet op internet. Veel bedrijven gebruiken dezelfde nummers, dus een bezoeker van buiten heeft een andere, beveiligde ingang nodig."
         },
         {
-          hint: 'Je typt een naam in, maar berichten gaan naar een nummer. Wat moet er dus gebeuren?',
+          hint: 'Denk aan de contacten in je telefoon: je tikt op een persoon, niet op cijfers. Welke taak in een netwerk lijkt daarop?',
           "q": "Wat doet DNS?",
           "options": [
             "Het vertaalt een servernaam naar een IP-adres",
@@ -317,7 +317,7 @@ export default {
       "said": "Wat IT zegt: “Geef me bron, bestemming, poort en een eigenaar, dan zet ik de regel open. ‘Alles open voor de leverancier’ doe ik niet.”",
       "recall": [
         {
-          hint: 'De V staat voor virtueel: je koopt geen nieuwe kabels of kasten. Wat verandert er dan wel?',
+          hint: 'De V staat voor virtueel: de scheiding maak je niet door nieuwe kabels te trekken. Wat kan er dan veranderen?',
           "q": "Wat doet een VLAN?",
           "options": [
             "Het versleutelt het verkeer dat over het netwerk gaat",
@@ -560,7 +560,7 @@ export default {
           "why": "Patchen op de vloer vraagt planning met productie en de machinebouwer. Daarom leunt OT-beveiliging zwaar op segmentatie."
         },
         {
-          hint: 'Kantoor wil cijfers lezen, productie wil geen bezoek bij de machines. Waar kan die kopie dan staan, en wie komt waar?',
+          hint: 'Denk aan een doorgeefluik tussen keuken en restaurant. Waar dient het voor, en wie blijft aan welke kant?',
           "q": "Het kantoor wil productiecijfers in de rapportage. Waarom zet IT daarvoor een kopie van de historian in een DMZ?",
           "options": [
             "Zo heeft kantoor een back-up van de historian op een andere locatie",
@@ -782,7 +782,7 @@ export default {
       "said": "Wat de netwerkbeheerder zegt: “Alle lijnen hangen aan één coreswitch in hal 1. Gaat die eruit, dan staat de hele fabriek blind.”",
       "recall": [
         {
-          hint: 'Stel dat één laptop een virus meebrengt. Wat houdt het virus tegen als niets gescheiden is?',
+          hint: 'Denk aan een gebouw zonder één binnendeur. Waar zou je je daar het meest zorgen over maken?',
           "q": "Wat is het grootste risico van een plat netwerk in een fabriek?",
           "options": [
             "Het netwerk wordt te traag om alle machinedata te verwerken",
@@ -1011,7 +1011,7 @@ export default {
       "said": "Wat IT zegt: “Het MES draait als VM op het cluster in de serverruimte; de rapportage staat in Azure.”",
       "recall": [
         {
-          hint: 'Premises betekent het pand of terrein. Wat zegt dat over de plek en over wie ervoor zorgt?',
+          hint: 'Neem de cloud als tegenpool. Waar staat de server dan, en wie zorgt ervoor? Draai dat nu om.',
           "q": "Wat betekent on-premises?",
           "options": [
             "De software draait in een datacenter van een cloudaanbieder",
@@ -1023,7 +1023,7 @@ export default {
           "why": "On-prem: eigen ruimte, eigen hardware, eigen beheer. Huren in een datacenter van een aanbieder is cloud."
         },
         {
-          hint: 'Eén fysieke doos, meerdere computers in software. Wie moet er dan verdelen wat er in die doos zit?',
+          hint: 'In één doos draaien meerdere computers in software die niets van elkaar weten. Wat vraagt dat van de laag eronder?',
           "q": "Wat doet een hypervisor?",
           "options": [
             "Bewaakt de temperatuur en de koeling in de serverruimte",
@@ -1140,7 +1140,7 @@ export default {
       "title": "IaaS, PaaS en SaaS",
       "pre": [
         {
-          hint: 'Bij SaaS huur je de software als dienst en draait die niet bij jullie. Wie kan er dan bij om hem te vernieuwen?',
+          hint: 'Denk aan je webmail. Wanneer heb je daar voor het laatst zelf een update voor geïnstalleerd, en wat zegt dat?',
           "q": "Je bedrijf gebruikt een MES (het productiesysteem) als SaaS-dienst. Wie installeert de updates van de MES-software?",
           "options": [
             "Je eigen IT-afdeling, in een gepland weekend",
@@ -2030,7 +2030,7 @@ export default {
       "title": "Een SQL-query lezen",
       "pre": [
         {
-          hint: 'Lees de regel in stukjes: wat wordt er opgeteld, en na de laatste twee woorden per wat?',
+          hint: 'SELECT zegt wat je ziet, GROUP BY hoe rijen gebundeld worden. Waar staat één regel van het resultaat voor?',
           "q": "Een analist stuurt je deze regel: SELECT reden, SUM(minuten) FROM stilstanden GROUP BY reden. Wat krijg je terug?",
           "options": [
             "Het totaal aantal minuten stilstand per reden",
@@ -2154,7 +2154,7 @@ export default {
           "why": "SUM telt de waarden op, dus de minuten. COUNT geeft het aantal rijen en AVG de gemiddelde duur."
         },
         {
-          hint: 'Een gewone JOIN zoekt bij elke regel een partner in de andere tabel. Wat gebeurt er met een regel zonder partner?',
+          hint: 'Juist alle stilstanden van die ene machine zijn weg, niet zomaar een paar. Wat hebben die gemeen waar een JOIN naar kijkt?',
           "q": "Na een JOIN met de tabel met machines ontbreken stilstanden van één machine. Wat is de waarschijnlijkste oorzaak?",
           "options": [
             "De database is vol en gooit de oudste rijen weg",
@@ -3321,7 +3321,7 @@ export default {
           "why": "Een mappingfout geeft geen foutmelding, alleen verkeerde getallen. Dozen als stuks boeken geeft veel te veel stuks op voorraad."
         },
         {
-          hint: 'Een bericht komt daar pas na herhaalde pogingen. Als er na een maand zoveel staan, wat is er dan niet gebeurd?',
+          hint: 'Denk aan een bak met post die niet bezorgd kon worden. Wat zegt een volle bak over dat kantoor?',
           "q": "In de foutwachtrij van de koppeling MES-ERP staan 300 berichten van de afgelopen maand. Wat zegt dat?",
           "options": [
             "Niets bijzonders: een foutwachtrij is een archief van oude meldingen",

@@ -326,7 +326,7 @@ export default {
         },
         {
           term: 'Cel',
-          def: 'Een compacte groep machines die bij elkaar horen: vaak in een U met een paar operators die met het werk meelopen, of een afgeschermde plek met een of meer robots.',
+          def: 'Een compacte groep machines die bij elkaar horen, vaak in een U met een paar operators die met het werk meelopen. Bij robots: de werkplek van een of meer robots met wat erbij hoort, vaak achter een hek.',
         },
         {
           term: 'Buffer',
@@ -518,7 +518,7 @@ export default {
       title: 'Lijnsimulatie, de wet van Little en opstarten',
       pre: [
         {
-          hint: 'De naam zegt het al: werk waar al aan begonnen is maar dat nog niet klaar is. Waar op de lijn kan dat zitten?',
+          hint: 'Stel dat de lijn nu stopt en jij het WIP moet tellen. Waar loop je dan langs, en waar niet?',
           q: 'Wat betekent WIP (work in progress) op een lijn?',
           options: ['De producten die vorige week zijn verzonden', 'De producten in het magazijn die op de klant wachten', 'De producten die aan het eind van de lijn zijn afgekeurd', 'De producten in de lijn, in stations en buffers'],
           answer: 'De producten in de lijn, in stations en buffers',
@@ -616,7 +616,7 @@ export default {
           why: 'De wet van Little zegt dat de producten in de lijn gelijk zijn aan de output maal de tijd in de lijn, dus twee grootheden leggen de derde vast.',
         },
         {
-          hint: 'OEE kijkt niet alleen naar hoeveel er uitkomt, maar vergelijkt dat met iets. Met wat zou een plan dat willen vergelijken?',
+          hint: 'Het plan heeft al een doel voor de output. Wat kan een tweede cijfer vertellen dat het aantal alleen niet laat zien?',
           q: 'Een nieuwe lijn krijgt tijdens de opstart weekdoelen voor output en voor OEE. Wat laat OEE in dat plan zien?',
           options: ['Het aantal stops per uur', 'Het deel van de ideale output dat de lijn echt haalt', 'De tijd die een station per product nodig heeft op de lijn', 'De kosten van het gemaakte product'],
           answer: 'Het deel van de ideale output dat de lijn echt haalt',
@@ -1688,7 +1688,7 @@ export default {
           why: 'Vals alarm sloopt het vertrouwen, en mensen zoeken een weg om de check heen.',
         },
         {
-          hint: 'Een sensor kan zelf niets tegenhouden. Aan wie geeft hij door wat hij ziet, en wie beslist?',
+          hint: 'Denk aan je eigen lichaam: je ogen zien iets, maar wat laat je hand stoppen? Zoek dezelfde verdeling in het station.',
           q: 'Wat doen de sensoren in het station met wat ze zien?',
           options: ['Ze stoppen de machine zelf zonder besturing', 'Ze sturen een signaal naar de PLC, die beslist', 'Ze bewaren de gegevens tot het eind van de dienst', 'Ze passen de schroefvolgorde op het scherm aan'],
           answer: 'Ze sturen een signaal naar de PLC, die beslist',
@@ -1948,7 +1948,7 @@ export default {
       title: 'Foutvrij maken als strategie: PFMEA, escapes en dagelijkse checks',
       pre: [
         {
-          hint: 'Twee dingen om te scheiden: wat er gemaakt wordt en wat er de deur uit gaat. Waar hoort dit woord bij?',
+          hint: 'Ppm zegt alleen hoe vaak. Het gaat erom waar je telt: volg een fout deel en kijk waar het gevangen kan worden.',
           q: 'Een fabriek meldt escapes van 5 ppm. Wat telt dat getal?',
           options: ['Foute delen per miljoen die in de fabriek worden gemaakt', 'Foute delen per miljoen die de klant bereiken', 'Delen per miljoen die de inspectie afkeurt', 'Delen per miljoen die opnieuw worden bewerkt'],
           answer: 'Foute delen per miljoen die de klant bereiken',
@@ -2230,7 +2230,7 @@ export default {
           why: 'Elke minuut omstellen is een minuut zonder output, dus de dienst maakt minder producten.',
         },
         {
-          hint: 'Kijk vanuit de lijn als geheel: wanneer maakt hij voor het laatst iets bruikbaars van het oude, en wanneer weer van het nieuwe?',
+          hint: 'Kijk vanaf de kant van de productie, niet vanaf de kant van de monteur. Welke momenten tellen daar?',
           q: 'Waar begint en eindigt omstellen?',
           options: ['Van de lijn stilzetten tot weer op start drukken op het paneel', 'De tijd die het kost om het gereedschap te wisselen op de stilstaande lijn, zonder het bijstellen', 'Van het laatste goede product van de ene variant tot het eerste goede van de volgende', 'Van het vrijgeven van de order tot de verzending van het product'],
           answer: 'Van het laatste goede product van de ene variant tot het eerste goede van de volgende',
@@ -2398,7 +2398,7 @@ export default {
           why: 'SMED verkort de stop door werk dat bij een draaiende lijn kan, vooraf te doen.',
         },
         {
-          hint: 'Denk aan koken: wat leg je vast zodat hetzelfde gerecht de volgende keer weer hetzelfde wordt? Vertaal dat naar een machine.',
+          hint: 'Denk aan koken: wat moet elke keer hetzelfde zijn zodat een gerecht hetzelfde uitvalt? Vertaal dat naar een machine.',
           q: 'Wat is een recept op een geautomatiseerde lijn?',
           options: ['Een werkinstructie op papier bij de machine', 'Een opgeslagen set machine-instellingen per variant', 'De stuklijst met de onderdelen en hoeveelheden van de variant', 'De orderlijst van de dag voor de lijn'],
           answer: 'Een opgeslagen set machine-instellingen per variant',
@@ -2872,7 +2872,7 @@ export default {
       title: 'PLC, sensoren en actuatoren: hoe een machine denkt',
       pre: [
         {
-          hint: 'Scheid de onderdelen die iets waarnemen of melden van het onderdeel dat zelf iets doet bewegen.',
+          hint: 'Het woord heeft met actie te maken. Welke van de vier ontvangt een opdracht in plaats van er een te geven?',
           q: 'Welke van deze is op een machine een actuator?',
           options: ['Een pneumatische cilinder', 'Een foto-elektrische sensor', 'Een drukknop', 'Een camera'],
           answer: 'Een pneumatische cilinder',
@@ -2957,7 +2957,7 @@ export default {
           why: 'Sensoren brengen informatie binnen; ventielen, motoren en lampen zijn uitgangen.',
         },
         {
-          hint: 'Denk aan het scherm bij de machine: wat wil een operator daar kunnen zien, en wat kunnen kiezen?',
+          hint: 'HMI staat voor human-machine interface. Wat kun je doen terwijl je voor de machine staat en de kast dicht blijft?',
           q: 'Wat kan een operator met de HMI?',
           options: ['De sensoren van de machine opnieuw bedraden in de kast', 'De PLC vervangen als hij stuk is', 'De onderdelen meten die langskomen', 'De machinestatus en alarmen zien en recepten kiezen'],
           answer: 'De machinestatus en alarmen zien en recepten kiezen',
@@ -3124,7 +3124,7 @@ export default {
       said: 'Wat veiligheidskundigen zeggen: “Welk PL vroeg de risicobeoordeling, en wat hebben jullie gebouwd?” Vereist en gebouwd moeten kloppen.',
       recall: [
         {
-          hint: 'De schaal loopt met letters. Bedenk waar hij begint en eindigt, en welke kant voor de grootste betrouwbaarheid staat.',
+          hint: 'PL staat voor performance level. Welke notatie draagt die afkorting, en ligt meer betrouwbaarheid verderop in de reeks of juist vooraan?',
           q: 'Welke reeks beschrijft de performance levels van ISO 13849-1?',
           options: ['PL 1 tot PL 5, met 1 als hoogste', 'Klasse A tot klasse C', 'Niveau 0 tot niveau 10, met 10 als hoogste', 'PL a tot PL e, met e als hoogste'],
           answer: 'PL a tot PL e, met e als hoogste',
@@ -3316,14 +3316,14 @@ export default {
           why: 'Blocked betekent dat het volgende station of de buffer vol is, dus het moet zijn onderdeel vasthouden.',
         },
         {
-          hint: 'Het station dat de lijn tegenhoudt, hoeft zelden op anderen te wachten. Hoe zie je dat terug in zijn statussen?',
+          hint: 'Kijk naar de stations vlak voor en vlak na de echte bottleneck. Wat doen die vaak, en waarin verschilt de bottleneck daarvan?',
           q: 'Een lijn haalt zijn output niet en niemand weet waarom. Welk patroon in de machinestatussen wijst naar de verborgen bottleneck?',
           options: ['De hoogste draaitijd, zelden starved of blocked', 'Veel starved-tijd bij de machine', 'De laagste snelheid volgens de datasheet van de leverancier', 'Veel gepland onderhoud aan de machine'],
           answer: 'De hoogste draaitijd, zelden starved of blocked',
           why: 'De bottleneck is altijd aan het werk; de rest wacht op hem.',
         },
         {
-          hint: 'Bedenk wat een operator doet bij een stop van een halve minuut. Komt die dan ergens terecht?',
+          hint: 'Volg in gedachten één zo’n stop van begin tot eind. Wie merkt hem op, en wat gebeurt er daarna?',
           q: 'Een geautomatiseerde lijn laat weinig stops zien, maar de output blijft laag. Waarom worden microstops vaak gemist?',
           options: [
             'Operators noteren ze als lange storingen in het storingsboek',
@@ -3489,7 +3489,7 @@ export default {
           why: 'Vaak herhaalde microstops tellen op tot meer verloren tijd dan een zeldzame, lange storing.',
         },
         {
-          hint: 'Eén oorzaak kan een kettingreactie van meldingen geven. Welke melding wil je dan als eerste bekijken, en waarom?',
+          hint: 'Denk aan een rij vallende dominostenen. Wil je dat het niet weer gebeurt, over welke steen wil je dan meer weten?',
           q: 'Na één storing meldt de besturing tientallen alarmen vlak na elkaar. Wat is een first-out alarm?',
           options: ['Het eerste alarm in een keten, meestal de oorzaak', 'Het alarm dat het vaakst voorkomt', 'Het oudste alarm in de log', 'Het alarm dat een operator als eerste bevestigt in de HMI'],
           answer: 'Het eerste alarm in een keten, meestal de oorzaak',
@@ -3672,7 +3672,7 @@ export default {
           why: 'De robotfabrikant levert de arm; de integrator maakt er een werkende cel van.',
         },
         {
-          hint: 'Toets het aan de vraag: wie deed dit werk eerst, en wie doet het nu? De grootte van de machine doet er niet toe.',
+          hint: 'Denk aan thuis: welk karweitje heb je uit handen gegeven, en waaraan? Kijk daarna naar de aanvoer van de pers.',
           q: 'Een fabriek vervangt het handmatig beladen van een pers door een automatische aanvoer. Is dat automatisering?',
           options: ['Nee, automatisering vraagt echt een robotarm in de cel', 'Nee, een pers is al een machine', 'Ja, een machine doet nu werk dat een persoon deed', 'Dat hangt af van het merk van de pers'],
           answer: 'Ja, een machine doet nu werk dat een persoon deed',
@@ -3731,7 +3731,7 @@ export default {
       title: 'Terugverdientijd: investering, jaarlijkse besparing en diensten',
       pre: [
         {
-          hint: 'De naam zegt dat er iets terugverdiend wordt. Wat gaat er eerst uit, en wat komt er daarna elk jaar terug?',
+          hint: 'Denk aan de dag van aankoop: de bankrekening zakt in één keer. Wat wil degene die tekende vanaf dat moment weten?',
           q: 'Wat zegt de terugverdientijd van een cel?',
           options: ['Hoeveel de investering voor de cel bedraagt, inclusief het hek', 'Hoeveel de cel per jaar kost om te draaien', 'Hoeveel operators de cel vervangt', 'Na hoeveel jaar de cel zijn kosten heeft terugverdiend'],
           answer: 'Na hoeveel jaar de cel zijn kosten heeft terugverdiend',
@@ -4134,7 +4134,7 @@ export default {
           why: 'Herbruikbare robots houden waarde; productspecifieke tooling meestal niet.',
         },
         {
-          hint: 'Gevoelig betekent: hoe hard reageert de uitkomst als je aan iets draait. Waar zou je dan aan draaien, en hoeveel tegelijk?',
+          hint: 'Een case rust op schattingen van prijs, volume en draaitijd. Wat wil je over die schattingen weten voordat je tekent?',
           q: 'Een analist voert een gevoeligheidsanalyse uit op een automatiseringscase. Wat laat die analyse zien?',
           options: ['De exacte NPV van de cel', 'Hoe zeker de leverancier is van zijn offerte', 'Hoe de NPV verandert als één aanname verandert', 'Welke integrator de laagste prijs biedt voor de cel'],
           answer: 'Hoe de NPV verandert als één aanname verandert',

@@ -570,7 +570,7 @@ export default {
           why: "The rate is the pool cost per driver event. The same pool over twice the events gives half the rate per event.",
         },
         {
-          hint: 'A rate per minute is a division. What goes above the line, and what below it?',
+          hint: 'A rate is a division, and the name says of what. What goes above the line, and what below it?',
           q: "You want a capacity cost rate for time-driven ABC. Which two numbers do you ask the department for?",
           options: [
             "Its yearly cost and the number of orders it has handled",
@@ -1507,7 +1507,7 @@ export default {
           why: "On a full bottleneck every minute used by this order is taken from work that would have earned throughput, so that lost throughput is part of the floor.",
         },
         {
-          hint: 'The price is as good as fixed. Which figure do you hold first, then, and what do you still want to keep for yourself?',
+          hint: 'In this market you cannot ask more than others do. What does that mean for the order in which you work out price and cost?',
           q: "A product team is going to design a new product for a market where the price is already roughly fixed. Where does target costing start?",
           options: [
             "From the cost price, with the usual mark-up on top",
@@ -1720,7 +1720,7 @@ export default {
           why: "Only costs that disappear with the line count. Allocated overhead stays, so the plant gives up €120,000 of contribution and saves €70,000, a net loss of €50,000. The wrong conclusion treats allocation as saving.",
         },
         {
-          hint: 'Picture the customers from most to least profitable and add them up. What does the line do if loss-making ones sit at the end?',
+          hint: 'The curve adds up profit one customer at a time. Is that line bound to keep rising to the very end?',
           q: "A sales manager claims that every customer is profitable. A whale curve is drawn of the customer base. What does such a curve typically show?",
           options: [
             "That profit per customer grows in line with the revenue of the customer",
@@ -1946,7 +1946,7 @@ export default {
           why: "Material is paid when bought but booked as cost when the product is sold, so cash and the P&L move in different months.",
         },
         {
-          hint: 'Ask of each option: will you still be using it years after this one?',
+          hint: 'Think of your own money: which spending is used up once paid, and which leaves you with a thing you own?',
           q: "Which of these is capex?",
           options: [
             "The yearly electricity bill for running the whole paint line",
@@ -3091,7 +3091,7 @@ export default {
           why: "Because the rework runs on overtime, each hour costs the wage plus the premium: with a 50% premium, €38 becomes about €57 an hour. Pricing it at €38 understates the cost.",
         },
         {
-          hint: 'Where is the product when the fault is found: still in the plant or already gone?',
+          hint: 'Check all four: is this money to prevent a fault, to find it, or because it happened? And who notices it?',
           q: "Which of these is an external failure cost?",
           options: [
             "A customer’s warranty claim for leaking pumps",

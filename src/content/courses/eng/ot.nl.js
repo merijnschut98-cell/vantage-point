@@ -323,7 +323,7 @@ export default {
           "why": "Waar de server staat verandert de taak niet. In het netwerk staat het wel buiten de fabriek, en dat vraagt een veilige route."
         },
         {
-          hint: 'Niveau 3 is nog productie, niveau 4 al kantoor. Wat zet een beveiliger daar graag tussen?',
+          hint: 'Een half niveau is geen laag met eigen werk. Welke van deze is een tussenstation en niet een systeem dat zelf een taak doet?',
           "q": "Wat staat er in het Purdue-model op niveau 3.5?",
           "options": [
             "De sensoren en actuatoren aan de machines zelf",
@@ -734,7 +734,7 @@ export default {
           "why": "Alleen de besturing bij de machine haalt zulke reactietijden betrouwbaar. Een rondje naar de cloud kost al tientallen milliseconden, en de lijn kan wegvallen."
         },
         {
-          hint: 'Autonomie is op eigen benen staan. Wat zou bij de groep wegvallen, en wat wil je dan weten over de site?',
+          hint: 'De fabriek leunt nu voor veel werk op één cloud. Welk nieuw risico geeft dat, en hoe zou je daar een getal op zetten?',
           "q": "Een groep verbindt alle fabrieken met één cloud. Wat betekent site-autonomie voor een fabriek in die groep?",
           "options": [
             "Hoe lang een site zonder centrale systemen draait",
@@ -1989,7 +1989,7 @@ export default {
           "why": "De client ziet niet alleen 213, maar “temperatuur zone 1 in °C” en waar die bij hoort."
         },
         {
-          hint: 'Een companion is een metgezel: iets extra’s naast de basisstandaard. Wat zou elke bouwer van hetzelfde soort machine graag gelijk hebben?',
+          hint: 'De basisstandaard weet niet wat er bijzonder is aan een spuitgietmachine of een robot. Wat ontbreekt er dan nog?',
           "q": "Wat is een companion specification?",
           "options": [
             "Een afgesproken informatiemodel voor één soort machine",
@@ -2219,7 +2219,7 @@ export default {
           "why": "Een last will wordt bij de broker bewaard zodra het apparaat verbinding maakt, en verstuurd als het apparaat verdwijnt zonder af te melden."
         },
         {
-          hint: 'Een wildcard vult iets in dat je openlaat. Tel hoeveel stukken tussen de schuine strepen het plusje hier vervangt.',
+          hint: 'MQTT kent twee wildcards die zich verschillend gedragen. Kijk waar deze staat: wat komt ervoor en wat erna?',
           "q": "Een dashboard abonneert zich op fabriek/lijn1/+/status. Wat betekent de wildcard + in dat abonnement?",
           "options": [
             "Precies één laag van het topic",
@@ -2459,7 +2459,7 @@ export default {
           "why": "De term is populair geworden via consultants en leveranciers; er is geen norm die dat vastlegt."
         },
         {
-          hint: 'Denk aan een scoreboard: daar lees je hoe het er op dit moment voor staat. Welke gegevens passen daarbij?',
+          hint: 'Denk aan waar een scoreboard voor is, en wat je juist in een archief of een brievenbus zou zoeken.',
           "q": "Een fabriek zet een unified namespace op. Welke gegevens passen daar het best in?",
           "options": [
             "De huidige toestand, zoals een machinestatus",
@@ -2662,7 +2662,7 @@ export default {
       "said": "Wat het hoofd automatisering zegt: “IT mag die pc patchen, maar pas als de bouwer de update heeft goedgekeurd. Dat staat nu op papier.”",
       "recall": [
         {
-          hint: 'Bij RACI is er per taak maar één persoon met de A. Wat is zijn rol als het misgaat?',
+          hint: 'De R doet het werk, de C wordt geraadpleegd, de I geïnformeerd. Welke rol mist er dan nog?',
           "q": "Wat betekent de A in een RACI-tabel?",
           "options": [
             "Assistent: helpt bij de uitvoering",
@@ -2919,7 +2919,7 @@ export default {
           "why": "Afschermen maakt het lek moeilijk bereikbaar. Een onbekende virusscanner kan de bedieningssoftware zelf verstoren."
         },
         {
-          hint: 'Denk aan een auto die niet meer nieuw te koop is. Wat kun je dan nog wel krijgen, en hoe lang?',
+          hint: 'Denk aan een automodel waar de fabrikant mee stopt. Wat verandert er voor jou meteen, en wat pas veel later?',
           "q": "Wat betekent fase-uit bij een PLC-serie?",
           "options": [
             "Geen verkoop meer, wel nog een tijd onderdelen",
@@ -3352,7 +3352,7 @@ export default {
           "why": "De asseteigenaar blijft eindverantwoordelijk, ook als leveranciers en integrators het werk doen."
         },
         {
-          hint: 'Vier afdelingen aan één tafel. Waar zouden ze het over eens moeten worden, en wat als ze het oneens blijven?',
+          hint: 'Een stuurgroep stuurt. Welke van deze vier is sturen en niet zelf uitvoeren?',
           "q": "Een groep met meerdere fabrieken richt een OT-stuurgroep op. Wat is de belangrijkste taak van die stuurgroep?",
           "options": [
             "Samen standaarden vaststellen en knopen doorhakken",

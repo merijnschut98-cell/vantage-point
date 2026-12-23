@@ -108,7 +108,7 @@ export default {
           "why": "Addresses that start with 192.168 are private: they work inside the company network, not on the internet. Many companies use the same numbers, so a visitor from outside needs another, secured way in."
         },
         {
-          hint: 'You type a name, but messages go to a number. So what has to happen?',
+          hint: 'Think of the contacts in your phone: you tap a person, not digits. Which job in a network is like that?',
           "q": "What does DNS do?",
           "options": [
             "It translates a server name into an IP address",
@@ -317,7 +317,7 @@ export default {
       "said": "What IT says: “Give me source, destination, port and an owner, and I’ll open the rule. ‘Everything open for the supplier’ I won’t do.”",
       "recall": [
         {
-          hint: 'The V stands for virtual: you buy no new cables or boxes. So what does change?',
+          hint: 'The V stands for virtual: the split is not made by pulling new cables. So what can change?',
           "q": "What does a VLAN do?",
           "options": [
             "It encrypts the traffic that crosses the network",
@@ -462,7 +462,7 @@ export default {
           "id": "itot",
           "title": "IT and OT differ",
           "teach": [
-            "IT (information technology) is the office: email, ERP, laptops. OT (operational technology) is the technology that controls physical processes: PLCs, robots, operator screens (HMI), SCADA (the system that monitors and runs a whole installation).\n\nThe priorities differ. IT often puts confidentiality first. OT puts availability and safety first: a PLC that stops or acts wrongly costs production or worse. A virus scan that slows the control PC is a nuisance in the office and a danger on the floor."
+            "IT (information technology) is the office: email, ERP, laptops. OT (operational technology) is the technology that controls physical processes: PLCs, robots, operator screens (HMI), SCADA (the system that monitors and runs a whole installation).\n\nThe priorities differ. IT often puts confidentiality first. OT puts availability and safety first: a PLC that stops or misbehaves costs production or worse. A virus scan that slows the control PC is a nuisance in the office and a danger on the floor."
           ],
           "why": [
             "In the office a leaked file is the worst case, on the floor a machine that stops or moves wrongly. So each environment needs a different balance in its security."
@@ -560,7 +560,7 @@ export default {
           "why": "Patching on the floor needs planning with production and the machine builder. That is why OT security leans heavily on segmentation."
         },
         {
-          hint: 'The office wants to read figures, production wants no visitors at the machines. Where can the copy sit, and who gets where?',
+          hint: 'Think of a serving hatch between a kitchen and a dining room. What is it for, and who stays on which side?',
           "q": "The office wants production figures in its reporting. Why does IT put a copy of the historian in a DMZ for that?",
           "options": [
             "So the office has a backup of the historian at another location",
@@ -782,7 +782,7 @@ export default {
       "said": "What the network administrator says: “Every line hangs off one core switch in hall 1. If that goes, the whole plant is blind.”",
       "recall": [
         {
-          hint: 'Suppose one laptop brings in a virus. What stops it if nothing is separated?',
+          hint: 'Picture a building without a single inner door. What would worry you most about that?',
           "q": "What is the biggest risk of a flat network in a plant?",
           "options": [
             "The network gets too slow to handle all machine data",
@@ -1011,7 +1011,7 @@ export default {
       "said": "What IT says: “The MES runs as a VM on the cluster in the server room; the reporting is in Azure.”",
       "recall": [
         {
-          hint: 'Premises means your own building or site. What does that say about the place and about who looks after it?',
+          hint: 'Take the cloud as the opposite. Where is the server then, and who looks after it? Now turn that around.',
           "q": "What does on-premises mean?",
           "options": [
             "The software runs in a cloud provider’s data centre",
@@ -1023,7 +1023,7 @@ export default {
           "why": "On-prem: own room, own hardware, own management. Renting in a provider’s data centre is cloud."
         },
         {
-          hint: 'One physical box, several computers in software. Who then has to divide up what is inside the box?',
+          hint: 'Several computers in software run in one box and know nothing of each other. What does that ask of the layer underneath?',
           "q": "What does a hypervisor do?",
           "options": [
             "It monitors the temperature and cooling in the server room",
@@ -1140,7 +1140,7 @@ export default {
       "title": "IaaS, PaaS and SaaS",
       "pre": [
         {
-          hint: 'With SaaS you rent the software as a service and it does not run at your site. Who can get at it to renew it?',
+          hint: 'Think of your webmail. When did you last install an update for it yourself, and what does that tell you?',
           "q": "Your company uses an MES (the production system) as a SaaS service. Who installs the updates of the MES software?",
           "options": [
             "Your own IT department, on a planned weekend",
@@ -2030,7 +2030,7 @@ export default {
       "title": "Reading a SQL query",
       "pre": [
         {
-          hint: 'Read the line in pieces: what is added up, and, after the last words, per what?',
+          hint: 'SELECT says what you see, GROUP BY how rows are bundled. What does one line of the result stand for?',
           "q": "An analyst sends you this line: SELECT reason, SUM(minutes) FROM stops GROUP BY reason. What do you get back?",
           "options": [
             "The total minutes of downtime per reason",
@@ -2154,7 +2154,7 @@ export default {
           "why": "SUM adds up the values, so the minutes. COUNT gives the number of rows and AVG the average length."
         },
         {
-          hint: 'A plain JOIN looks for a partner in the other table for every line. What happens to a line without a partner?',
+          hint: 'All stops of just that one machine are gone, not a random few. What do they share that a JOIN looks at?',
           "q": "After a JOIN with the machine table, one machine’s stops are missing. What is the most likely cause?",
           "options": [
             "The database is full and drops the oldest rows",
@@ -3321,7 +3321,7 @@ export default {
           "why": "A mapping error gives no error message, only wrong numbers. Booking boxes as pieces gives far too many pieces in stock."
         },
         {
-          hint: 'A message only lands there after repeated attempts. If so many are there after a month, what has not happened?',
+          hint: 'Think of a tray for post that could not be delivered. What would a full tray tell you about that office?',
           "q": "The error queue of the MES-ERP interface holds 300 messages from the past month. What does that tell you?",
           "options": [
             "Nothing special: an error queue is an archive of old reports",
