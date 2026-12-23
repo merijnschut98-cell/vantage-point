@@ -1014,3 +1014,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | vary option order of select-all items in practice tests | sonnet | 37 | 64 min | 229k | right options evenly spread; opus review: merge, 2 test gaps closed |
 | 2026-12-23 | plan for wiring the eight perf modules | fable | 88 | 21.9 min | 180k | 18 tasks plus a recipe per wave, in review |
 | 2026-12-23 | second re-review shared phone | opus | 27 | 33.6 min | 227k | ready for the phone check; older live fault confirmed (restore overwrites the cloud) |
+| 2026-12-23 | review of the perf wiring plan | fable | - | - | - | build after fixes: 11 Important, 8 Minor, tried with the real old client |
