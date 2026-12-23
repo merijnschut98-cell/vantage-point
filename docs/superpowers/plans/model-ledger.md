@@ -1037,3 +1037,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review of the perf.rhythm repairs | sonnet | 29 | 4.5 min | 208k | 4 small findings, applied |
 | 2026-12-23 | review of perf foundation F1 to F3 | opus | 48 | 8.7 min | 316k | 4 Important, 1 small, tested diff applied |
 | 2026-12-23 | version line visible, from the code, with the offline state | sonnet | 22 | 18.4 min | 145k | found that the bottom bar covered the old line; in review |
+| 2026-12-23 | perf.behaviour drafts pass the app validator and lint | sonnet | - | - | - | 34 texts; in review |
