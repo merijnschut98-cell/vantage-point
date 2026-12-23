@@ -874,12 +874,13 @@ await step('where you left off: a lesson left before the end comes back on top o
   const saved = await page.evaluate(() => localStorage.getItem('spraakwater:v1'));
   await page.locator('.subject-tab', { hasText: 'Engineering' }).click();
   await page.locator('.course-today .today-go').waitFor();
-  // The card names the topic of the lesson: a fresh course starts with takt, not with the bottleneck.
+  // The card names the topic of the lesson: a fresh course starts with takt, in Capaciteit en flow. The lesson
+  // left open is in another module: inside the suggested module the next lesson would be it anyway.
   await page.locator('.course-today .today-go', { hasText: 'Verder met Takt' }).waitFor();
-  await page.evaluate(() => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.flow', lessonId: 'eng.flow.bottleneck' }));
+  await page.evaluate(() => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.machining', lessonId: 'eng.machining.processes' }));
   await page.locator('.pre-card').waitFor();
   await page.locator('.round-top .icon-btn').first().click();
-  await page.locator('.course-today .today-go', { hasText: 'Verder met Bottleneck' }).waitFor();
+  await page.locator('.course-today .today-go', { hasText: 'Verder met Draaien' }).waitFor();
   await page.locator('.course-today .guide-say', { hasText: 'microlessen in deze les' }).waitFor();
   await page.evaluate((s) => localStorage.setItem('spraakwater:v1', s), saved);
   await page.reload();
