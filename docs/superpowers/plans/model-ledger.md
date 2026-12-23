@@ -1162,3 +1162,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | "What you say": merges, wiring, checks | sonnet | 84 | 24 min | 488k | 3014 pass; final opus review running |
 | 2026-12-23 | fact check first "Wereld nu" | opus | - | - | - | six items changed, one replaced; advice: not without a second checker |
 | 2026-12-23 | Money wired (hidden), 14 lesson charts | sonnet | - | - | - | 2962 pass; final opus review running |
+| 2026-12-23 | Model cards: design, list of 411, prototype | fable | - | - | - | merged as docs; found the card edge fault in v795 |
+| 2026-12-23 | "Wereld nu": format, screen, storage, manual | sonnet | - | - | - | 2997 pass; opus review running |

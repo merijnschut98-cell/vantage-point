@@ -447,6 +447,9 @@ const deckSection = (width) => async ({ browser, server, out }) => {
   check(await page.locator('.deck-sheet').count() === 1, 'one back sheet under the stack');
   check(await reelIndex(page) === 3 && await page.locator(`${CUR}.teach-card`).count() === 1, 'it opens on the second micro lesson');
   check(await page.locator(`${CUR} .deck-scene`).count() === 0 && await page.locator(`${CUR} .deck-peek`).count() === 0, 'no painting or Ken on a later read card');
+  // the whole card is in view: the home stack's margin once pushed its lower edge out of the reel (v795)
+  const edge = await page.evaluate(() => { const r = document.querySelector('.reel.reel-x').getBoundingClientRect(); const c = document.querySelector('.reel-card:not([aria-hidden])').getBoundingClientRect(); return { top: c.top - r.top, bottom: r.bottom - c.bottom, screen: innerHeight - c.bottom }; });
+  check(edge.top >= 8 && edge.bottom >= 8 && edge.screen >= 8, `the card's upper and lower edge are in view (${JSON.stringify(edge)})`);
   // a short sideways mouse drag let go outside the reel: the card goes back and does not follow the hovering mouse
   {
     const box = await page.locator('.reel').boundingBox();
