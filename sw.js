@@ -31,6 +31,7 @@ const SHELL = [
   'src/content/courses/perf/goals.nl.js', 'src/content/courses/perf/goals.en.js', 'src/content/courses/banks/perf.goals.nl.js', 'src/content/courses/banks/perf.goals.en.js', 'src/content/courses/banks/perf.goals.blueprint.js',
   'src/content/courses/perf/variation.nl.js', 'src/content/courses/perf/variation.en.js', 'src/content/courses/pictures/perf.variation.js', 'src/content/courses/banks/perf.variation.nl.js', 'src/content/courses/banks/perf.variation.en.js', 'src/content/courses/banks/perf.variation.blueprint.js',
   'src/content/courses/perf/dashboards.nl.js', 'src/content/courses/perf/dashboards.en.js', 'src/content/courses/pictures/perf.dashboards.js', 'src/content/courses/banks/perf.dashboards.nl.js', 'src/content/courses/banks/perf.dashboards.en.js', 'src/content/courses/banks/perf.dashboards.blueprint.js',
+  'src/content/courses/perf/rhythm.nl.js', 'src/content/courses/perf/rhythm.en.js', 'src/content/courses/pictures/perf.rhythm.js', 'src/content/courses/banks/perf.rhythm.nl.js', 'src/content/courses/banks/perf.rhythm.en.js', 'src/content/courses/banks/perf.rhythm.blueprint.js',
   'src/content/courses/eng/industry40.en.js', 'src/content/courses/eng/industry40.nl.js',
   'src/content/courses/eng/itbasics.en.js', 'src/content/courses/eng/itbasics.nl.js',
   'src/content/courses/eng/ot.en.js', 'src/content/courses/eng/ot.nl.js',

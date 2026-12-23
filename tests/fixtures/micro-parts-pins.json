@@ -5652,6 +5652,86 @@
       "omit",
       "ask",
       "cannot"
+    ],
+    "perf.rhythm.meetings": [
+      "four",
+      "decides",
+      "wrong",
+      "example"
+    ],
+    "perf.rhythm.cadence": [
+      "often",
+      "agenda",
+      "chair",
+      "stops"
+    ],
+    "perf.rhythm.followup": [
+      "done",
+      "look",
+      "many",
+      "choose",
+      "hours"
+    ],
+    "perf.rhythm.calendar": [
+      "late",
+      "month",
+      "fixed",
+      "proposal",
+      "agree"
+    ],
+    "perf.rhythm.tenminutes": [
+      "purpose",
+      "order",
+      "not",
+      "example"
+    ],
+    "perf.rhythm.leadstart": [
+      "first",
+      "silent",
+      "long",
+      "test",
+      "close"
+    ],
+    "perf.rhythm.triage": [
+      "ways",
+      "eight",
+      "nothing",
+      "all",
+      "back"
+    ],
+    "perf.rhythm.moreteams": [
+      "condition",
+      "which",
+      "same",
+      "ritual",
+      "repair"
+    ],
+    "perf.rhythm.decidemonth": [
+      "speeds",
+      "row",
+      "ytd",
+      "example"
+    ],
+    "perf.rhythm.monthly": [
+      "chart",
+      "exceptions",
+      "signal",
+      "counter",
+      "before"
+    ],
+    "perf.rhythm.adjust": [
+      "ways",
+      "numbers",
+      "change",
+      "shift",
+      "practise"
+    ],
+    "perf.rhythm.quarter": [
+      "question",
+      "list",
+      "again",
+      "goals",
+      "stop"
     ]
   }
 }

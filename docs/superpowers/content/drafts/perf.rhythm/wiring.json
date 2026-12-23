@@ -1,0 +1,279 @@
+{
+ "entry": {
+  "id": "perf.rhythm",
+  "subject": "perf",
+  "track": "people",
+  "level": 2,
+  "topics": [
+   {
+    "id": "cadence",
+    "title": {
+     "en": "The rhythm of reviews",
+     "nl": "Het ritme van overleggen"
+    },
+    "levels": [
+     "perf.rhythm.meetings",
+     "perf.rhythm.cadence",
+     "perf.rhythm.followup",
+     "perf.rhythm.calendar"
+    ]
+   },
+   {
+    "id": "daystart",
+    "title": {
+     "en": "The daily start",
+     "nl": "De dagstart"
+    },
+    "levels": [
+     "perf.rhythm.tenminutes",
+     "perf.rhythm.leadstart",
+     "perf.rhythm.triage",
+     "perf.rhythm.moreteams"
+    ]
+   },
+   {
+    "id": "review",
+    "title": {
+     "en": "The monthly and quarterly review",
+     "nl": "De maand- en kwartaalreview"
+    },
+    "levels": [
+     "perf.rhythm.decidemonth",
+     "perf.rhythm.monthly",
+     "perf.rhythm.adjust",
+     "perf.rhythm.quarter"
+    ]
+   }
+  ],
+  "lessons": [
+   "perf.rhythm.meetings",
+   "perf.rhythm.cadence",
+   "perf.rhythm.followup",
+   "perf.rhythm.calendar",
+   "perf.rhythm.tenminutes",
+   "perf.rhythm.leadstart",
+   "perf.rhythm.triage",
+   "perf.rhythm.moreteams",
+   "perf.rhythm.decidemonth",
+   "perf.rhythm.monthly",
+   "perf.rhythm.adjust",
+   "perf.rhythm.quarter"
+  ],
+  "questions": {
+   "perf.rhythm.meetings": 5,
+   "perf.rhythm.cadence": 4,
+   "perf.rhythm.followup": 5,
+   "perf.rhythm.calendar": 5,
+   "perf.rhythm.tenminutes": 4,
+   "perf.rhythm.leadstart": 5,
+   "perf.rhythm.triage": 6,
+   "perf.rhythm.moreteams": 5,
+   "perf.rhythm.decidemonth": 4,
+   "perf.rhythm.monthly": 5,
+   "perf.rhythm.adjust": 5,
+   "perf.rhythm.quarter": 5
+  },
+  "parts": {
+   "perf.rhythm.meetings": [
+    "four",
+    "decides",
+    "wrong",
+    "example"
+   ],
+   "perf.rhythm.cadence": [
+    "often",
+    "agenda",
+    "chair",
+    "stops"
+   ],
+   "perf.rhythm.followup": [
+    "done",
+    "look",
+    "many",
+    "choose",
+    "hours"
+   ],
+   "perf.rhythm.calendar": [
+    "late",
+    "month",
+    "fixed",
+    "proposal",
+    "agree"
+   ],
+   "perf.rhythm.tenminutes": [
+    "purpose",
+    "order",
+    "not",
+    "example"
+   ],
+   "perf.rhythm.leadstart": [
+    "first",
+    "silent",
+    "long",
+    "test",
+    "close"
+   ],
+   "perf.rhythm.triage": [
+    "ways",
+    "eight",
+    "nothing",
+    "all",
+    "back"
+   ],
+   "perf.rhythm.moreteams": [
+    "condition",
+    "which",
+    "same",
+    "ritual",
+    "repair"
+   ],
+   "perf.rhythm.decidemonth": [
+    "speeds",
+    "row",
+    "ytd",
+    "example"
+   ],
+   "perf.rhythm.monthly": [
+    "chart",
+    "exceptions",
+    "signal",
+    "counter",
+    "before"
+   ],
+   "perf.rhythm.adjust": [
+    "ways",
+    "numbers",
+    "change",
+    "shift",
+    "practise"
+   ],
+   "perf.rhythm.quarter": [
+    "question",
+    "list",
+    "again",
+    "goals",
+    "stop"
+   ]
+  }
+ },
+ "parts": {
+  "perf.rhythm.meetings": [
+   "four",
+   "decides",
+   "wrong",
+   "example"
+  ],
+  "perf.rhythm.cadence": [
+   "often",
+   "agenda",
+   "chair",
+   "stops"
+  ],
+  "perf.rhythm.followup": [
+   "done",
+   "look",
+   "many",
+   "choose",
+   "hours"
+  ],
+  "perf.rhythm.calendar": [
+   "late",
+   "month",
+   "fixed",
+   "proposal",
+   "agree"
+  ],
+  "perf.rhythm.tenminutes": [
+   "purpose",
+   "order",
+   "not",
+   "example"
+  ],
+  "perf.rhythm.leadstart": [
+   "first",
+   "silent",
+   "long",
+   "test",
+   "close"
+  ],
+  "perf.rhythm.triage": [
+   "ways",
+   "eight",
+   "nothing",
+   "all",
+   "back"
+  ],
+  "perf.rhythm.moreteams": [
+   "condition",
+   "which",
+   "same",
+   "ritual",
+   "repair"
+  ],
+  "perf.rhythm.decidemonth": [
+   "speeds",
+   "row",
+   "ytd",
+   "example"
+  ],
+  "perf.rhythm.monthly": [
+   "chart",
+   "exceptions",
+   "signal",
+   "counter",
+   "before"
+  ],
+  "perf.rhythm.adjust": [
+   "ways",
+   "numbers",
+   "change",
+   "shift",
+   "practise"
+  ],
+  "perf.rhythm.quarter": [
+   "question",
+   "list",
+   "again",
+   "goals",
+   "stop"
+  ]
+ },
+ "shell": [
+  "src/content/courses/perf/rhythm.nl.js",
+  "src/content/courses/perf/rhythm.en.js",
+  "src/content/courses/pictures/perf.rhythm.js",
+  "src/content/courses/banks/perf.rhythm.nl.js",
+  "src/content/courses/banks/perf.rhythm.en.js",
+  "src/content/courses/banks/perf.rhythm.blueprint.js"
+ ],
+ "sizes": {
+  "src/content/courses/perf/rhythm.nl.js": {
+   "raw": 177427,
+   "gzip": 51274
+  },
+  "src/content/courses/perf/rhythm.en.js": {
+   "raw": 173917,
+   "gzip": 49254
+  },
+  "src/content/courses/pictures/perf.rhythm.js": {
+   "raw": 14795,
+   "gzip": 2623
+  },
+  "src/content/courses/banks/perf.rhythm.nl.js": {
+   "raw": 36277,
+   "gzip": 10359
+  },
+  "src/content/courses/banks/perf.rhythm.en.js": {
+   "raw": 35963,
+   "gzip": 10079
+  },
+  "src/content/courses/banks/perf.rhythm.blueprint.js": {
+   "raw": 7453,
+   "gzip": 3140
+  }
+ },
+ "total": {
+  "raw": 445832,
+  "gzip": 126729
+ }
+}

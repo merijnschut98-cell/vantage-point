@@ -70,7 +70,7 @@ test('pins: the new pins match the live content of the old lessons', () => {
   assert.ok(meta);
   // A moved lesson is pinned on its new id (test 21); its count there is the pin plus the slots its wave appended.
   const moved = lessonAlias();
-  const APPENDED = { 'perf.kpis.steer': 1, 'perf.variation.signals': 4, 'perf.dashboards.board': 3 };
+  const APPENDED = { 'perf.kpis.steer': 1, 'perf.variation.signals': 4, 'perf.dashboards.board': 3, 'perf.rhythm.monthly': 1 };
   for (const id of Object.keys(pins)) {
     const to = moved[id];
     if (!to) assert.equal(meta.questions[id], pins[id].questions, id);
@@ -111,20 +111,26 @@ const strings = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object'
 // a title may end in a question mark: split only where a new sentence starts
 const sentences = (lesson) => strings(lesson).flatMap((s) => s.split(/(?<=[.!?”])\s+(?=[\p{Lu}“(])|\n+/u));
 
+// The sentences that name a moved lesson, and among them those that do not say it is in Performance.
+const namesMoved = (lessons, titles, subject) => {
+  const named = [], unplaced = [];
+  for (const l of lessons) for (const s of sentences(l)) {
+    const t = titles.find((x) => s.includes(x));
+    if (!t) continue;
+    named.push(s);
+    if (!s.replace(t, '').includes(subject)) unplaced.push(`${l.id}: ${s}`);
+  }
+  return { named, unplaced };
+};
+
 test('a waiting lesson that names a moved lesson by its title says it is in Performance', async () => {
+  // failing case first: since W5 no waiting lesson names a moved one, so the check proves itself on a made-up one
+  assert.equal(namesMoved([{ id: 'x', teach: ['Zie de les Titel.'] }], ['Titel'], 'Prestaties').unplaced.length, 1);
+  assert.deepEqual(namesMoved([{ id: 'x', teach: ['Zie de les Titel in Prestaties.'] }], ['Titel'], 'Prestaties').unplaced, []);
   const waiting = MODULES.find((m) => m.id === 'pm.perform');
   for (const [lang, subject] of [['nl', 'Prestaties'], ['en', 'Performance']]) {
     const moved = (await Promise.all(Object.values(lessonAlias()).map(async (id) => (await loadModule('perf', id.split('.').slice(0, 2).join('.'), lang)).lessons.find((l) => l.id === id).title)));
-    let named = 0;
-    for (const l of (await loadModule('pm', waiting.id, lang)).lessons) {
-      for (const s of sentences(l)) {
-        const t = moved.find((x) => s.includes(x));
-        if (!t) continue;
-        named++;
-        assert.ok(s.replace(t, '').includes(subject), `${lang} ${l.id}: ${s}`);
-      }
-    }
-    assert.ok(named > 0, lang);
+    assert.deepEqual(namesMoved((await loadModule('pm', waiting.id, lang)).lessons, moved, subject).unplaced, [], lang);
   }
 });
 

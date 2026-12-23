@@ -18,7 +18,7 @@ const { pickableModules } = await import('../src/core/realweek.js');
 const sha = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
 const perf = mapFor('perf');
 const PERF = MODULES.filter((m) => m.subject === 'perf');
-const COMING = PERF.filter(isComing); // three; perf.data is open since D2, perf.kpis since W1, perf.goals since W2, perf.variation since W3, perf.dashboards since W4
+const COMING = PERF.filter(isComing); // two; perf.data is open since D2, perf.kpis since W1, perf.goals since W2, perf.variation since W3, perf.dashboards since W4, perf.rhythm since W5
 const TODAY = '2026-12-23';
 // perf.data as it will be once wired: live, with two lessons.
 const LIVE = ['perf.data.collect.basis', 'perf.data.trust.basis'];
@@ -33,8 +33,8 @@ test('the other maps are drawn byte for byte as before, in the film and in the a
   const pinned = {
     'eng nl null': ['00b5bdd3382b8664', '0cd36eaf993bb8e8'], 'eng nl phone': ['042be790ce593a8f', 'bd6ff65a588f77c2'],
     'eng en null': ['baf8feef028c28a0', '338ec294e2e0a8a8'], 'eng en phone': ['78654bbab08938a0', '4813865da2edd90f'],
-    // W1 to W4 changed only the counts in the app drawing of pm: pm.perform holds 6 lessons, its zone 70.
-    'pm nl phone': ['5ae4e8c76d074e34', '91dea5a791268fd3'], 'pm en phone': ['86819d7594b974f7', '727fabffee4935eb'],
+    // W1 to W5 changed only the counts in the app drawing of pm: pm.perform holds 4 lessons, its zone 68.
+    'pm nl phone': ['5ae4e8c76d074e34', '819bedc8c03a713d'], 'pm en phone': ['86819d7594b974f7', 'c673ba1405c88dc4'],
   };
   for (const [key, [plain, app]] of Object.entries(pinned)) {
     const [s, lang, l] = key.split(' ');
@@ -52,19 +52,19 @@ test('a coming place is a picture with a name, not a button, and says "komt nog"
     const svg = mapSvg(perf, { lang: 'nl', layout, interactive: true, progress: progressFor() });
     const g = groups(svg);
     assert.equal(g.length, 8);
-    const coming = g.filter((x) => !/data-module="perf\.(data|goals|kpis|variation|dashboards)"/.test(x));
-    assert.equal(coming.length, 3);
+    const coming = g.filter((x) => !/data-module="perf\.(data|goals|kpis|variation|dashboards|rhythm)"/.test(x));
+    assert.equal(coming.length, 2);
     for (const x of coming) {
       assert.match(x, /class="map-place coming"/);
       assert.match(x, /role="img"/);
       assert.doesNotMatch(x, /tabindex|role="button"|aria-label/);
     }
-    assert.equal((svg.match(/<title>[^<]+, komt nog<\/title>/g) || []).length, 3);
-    assert.equal((svg.match(/<text class="map-soon"[^>]*>komt nog<\/text>/g) || []).length, 3);
-    assert.equal((svg.match(/class="map-prog"/g) || []).length, 5, 'no empty bar on a coming place');
-    assert.equal((svg.match(/class="map-zone-count/g) || []).length, 2, 'no 0/0');
+    assert.equal((svg.match(/<title>[^<]+, komt nog<\/title>/g) || []).length, 2);
+    assert.equal((svg.match(/<text class="map-soon"[^>]*>komt nog<\/text>/g) || []).length, 2);
+    assert.equal((svg.match(/class="map-prog"/g) || []).length, 6, 'no empty bar on a coming place');
+    assert.equal((svg.match(/class="map-zone-count/g) || []).length, 3, 'no 0/0');
   }
-  assert.match(mapSvg(perf, { lang: 'en', interactive: true, progress: progressFor(MODULES, 'en') }), /<title>Rhythm and reviews, to come<\/title>/);
+  assert.match(mapSvg(perf, { lang: 'en', interactive: true, progress: progressFor(MODULES, 'en') }), /<title>Behaviour and incentives, to come<\/title>/);
 });
 
 test('a module that goes live becomes the one button of the map', () => {
@@ -81,7 +81,7 @@ test('a click, Enter or Space on a coming place opens nothing', () => {
   const opened = [];
   const wrap = subjectMap({ lang: 'nl' }, perf, { onPlace: (id) => opened.push(id), progress: progressFor() });
   const place = (cls, id) => { const el = document.createElement('g'); el.className = cls; el.setAttribute('data-module', id); return el; };
-  for (const [cls, id] of [['map-place coming', 'perf.rhythm'], ['map-place', 'perf.data']]) {
+  for (const [cls, id] of [['map-place coming', 'perf.behaviour'], ['map-place', 'perf.data']]) {
     const target = place(cls, id);
     wrap.dispatch('click', { target });
     wrap.dispatch('keydown', { target, key: 'Enter' });
@@ -91,7 +91,7 @@ test('a click, Enter or Space on a coming place opens nothing', () => {
 });
 
 test('the zones count live modules only; a zone with none has no count', () => {
-  assert.deepEqual(progressFor().zones, { 'perf.field.direction': { done: 0, total: 36 }, 'perf.field.data': { done: 0, total: 44 } });
+  assert.deepEqual(progressFor().zones, { 'perf.field.direction': { done: 0, total: 36 }, 'perf.field.data': { done: 0, total: 44 }, 'perf.field.people': { done: 0, total: 12 } });
   assert.deepEqual(progressFor(oneLive).zones, { 'perf.field.data': { done: 0, total: 2 } });
   for (const id of COMING.map((m) => m.id)) assert.deepEqual(progressFor().places[id], { done: 0, total: 0, label: 'komt nog', soon: true });
 });
@@ -99,7 +99,7 @@ test('the zones count live modules only; a zone with none has no count', () => {
 test('the course home lists a coming module as a plain block with its topics, never a button or a fold', () => {
   const el = courseHome(appOf(defaultState()), 'perf');
   const rows = Array.from(el.querySelectorAll('.module-coming'));
-  assert.equal(rows.length, 3);
+  assert.equal(rows.length, 2);
   for (const [i, row] of rows.entries()) {
     assert.equal(row.tagName, 'DIV');
     assert.equal(row.querySelectorAll('button').length + row.querySelectorAll('details').length + row.querySelectorAll('[tabindex]').length, 0);
@@ -118,17 +118,17 @@ test('the course home lists a coming module as a plain block with its topics, ne
 
 test('no step ever leads into a coming module', () => {
   const s = defaultState();
-  assert.equal(COMING.length, 3);
+  assert.equal(COMING.length, 2);
   assert.ok(COMING.every((m) => nextLesson(s, m) === null));
-  assert.deepEqual(pickableModules('perf').map((m) => m.id), ['perf.goals', 'perf.kpis', 'perf.data', 'perf.variation', 'perf.dashboards']);
+  assert.deepEqual(pickableModules('perf').map((m) => m.id), ['perf.goals', 'perf.kpis', 'perf.data', 'perf.variation', 'perf.dashboards', 'perf.rhythm']);
   const first = courseTodayPick(s, 'perf', 'nl', TODAY);
   assert.deepEqual([first.reason, first.moduleId, first.lessonId], ['lesson', 'perf.goals', 'perf.goals.smart']);
   // An event with only a coming topic never leads into it.
   const event = { id: 'e1', type: 'meeting', date: TODAY, text: 'review', reflection: null };
-  const only = { ...s, events: [{ ...event, topics: ['perf.rhythm'] }] };
+  const only = { ...s, events: [{ ...event, topics: ['perf.behaviour'] }] };
   assert.equal(courseTodayPick(only, 'perf', 'nl', TODAY).moduleId, 'perf.goals');
   // A coming topic before a live one: the live module's first lesson, not an empty button.
-  const both = { ...s, events: [{ ...event, topics: ['perf.rhythm', 'perf.data'] }] };
+  const both = { ...s, events: [{ ...event, topics: ['perf.behaviour', 'perf.data'] }] };
   const pick = courseTodayPick(both, 'perf', 'nl', TODAY, oneLive);
   assert.deepEqual([pick.moduleId, pick.lessonId], ['perf.data', LIVE[0]]);
   // With questions to refresh, the pick names the live module too: the map and the start card use that name.
