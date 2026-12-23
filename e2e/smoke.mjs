@@ -3664,7 +3664,7 @@ await step('module screen: open Verspanen from the Engineering list, the intro b
   if (await pm.locator('.module-intro-start').count()) throw new Error('a start line without topics');
   if (await pm.locator('.topic-row').count()) throw new Error('topics on a retiring module');
   await pm.locator('.lesson-list .lesson-row').first().waitFor();
-  if (await pm.locator('.lesson-list .lesson-row').count() !== 6) throw new Error(`lessons left: ${await pm.locator('.lesson-list .lesson-row').count()}`);
+  if (await pm.locator('.lesson-list .lesson-row').count() !== 4) throw new Error(`lessons left: ${await pm.locator('.lesson-list .lesson-row').count()}`);
   await onePrimary(q, 'module screen without an intro');
   await other.shotP('ms-module-nointro-nl');
   await q.evaluate(() => window.__app.updateSettings({ theme: 'dark' }));
