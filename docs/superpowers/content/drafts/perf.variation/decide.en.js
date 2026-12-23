@@ -478,7 +478,7 @@ export default {
       },
       sayIt: 'Explain in 60 seconds when you set an action line earlier or later than the lower limit.',
       terms: [
-        { term: 'Action line', def: 'The agreed value at which a named person does something.' },
+        { term: 'Action line', def: 'The agreed value at which someone does something, separate from the target.' },
         { term: 'Missed problem', def: 'A real change that nobody acts on.' },
       ],
     },

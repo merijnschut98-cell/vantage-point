@@ -238,11 +238,11 @@
  ],
  "sizes": {
   "src/content/courses/perf/variation.nl.js": {
-   "raw": 150420,
-   "gzip": 41719
+   "raw": 150424,
+   "gzip": 41715
   },
   "src/content/courses/perf/variation.en.js": {
-   "raw": 147179,
+   "raw": 147198,
    "gzip": 39745
   },
   "src/content/courses/pictures/perf.variation.js": {
@@ -263,7 +263,7 @@
   }
  },
  "total": {
-  "raw": 407015,
-  "gzip": 108820
+  "raw": 407038,
+  "gzip": 108816
  }
 }

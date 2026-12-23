@@ -478,7 +478,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wanneer je een actiegrens eerder of later legt dan de ondergrens.',
       terms: [
-        { term: 'Actiegrens', def: 'De afgesproken waarde waarbij een benoemde persoon iets doet.' },
+        { term: 'Actiegrens', def: 'De afgesproken waarde waarbij iemand iets doet, los van het doel.' },
         { term: 'Gemist probleem', def: 'Een echte verandering waarbij niemand in actie komt.' },
       ],
     },
