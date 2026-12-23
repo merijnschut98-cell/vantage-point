@@ -1032,3 +1032,18 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | perf.dashboards drafts pass the app validator and lint | sonnet | 29 | 7.2 min | 197k | 38 texts; approved after 5 small texts |
 | 2026-12-23 | re-review of the sync fixes | opus | 35 | 17.2 min | 269k | 1 Medium, 4 Low, tested diff C applied; release v777 |
 | 2026-12-23 | review of the perf.dashboards repairs | sonnet | 22 | 6.3 min | 245k | 5 Minor, applied |
+| 2026-12-23 | perf foundation F1 to F3 | sonnet | 54 | 90 min | 249k | approved after 5 fixes |
+| 2026-12-23 | perf.rhythm drafts pass the app validator and lint | sonnet | 27 | 6 min | 200k | 19 texts; approved after 8 replacements |
+| 2026-12-23 | review of the perf.rhythm repairs | sonnet | 29 | 4.5 min | 208k | 4 small findings, applied |
+| 2026-12-23 | review of perf foundation F1 to F3 | opus | 48 | 8.7 min | 316k | 4 Important, 1 small, tested diff applied |
+| 2026-12-23 | version line visible, from the code, with the offline state | sonnet | 22 | 18.4 min | 145k | found that the bottom bar covered the old line; approved after 3 fixes |
+| 2026-12-23 | perf.behaviour drafts pass the app validator and lint | sonnet | 32 | 7.1 min | 253k | 34 texts; approved after 13 replacements |
+| 2026-12-23 | review of the perf.behaviour repairs | sonnet | 24 | 3.6 min | 214k | 2 Major (terms that open the wrong meaning), 3 Minor, applied |
+| 2026-12-23 | restore and sync fixes ported to the security branch | sonnet | 38 | 24.7 min | 288k | 2628 tests pass; in review (opus) |
+| 2026-12-23 | review of the version line | sonnet | - | - | - | 1 Important, 2 Minor, tested diff applied |
+| 2026-12-23 | perf.conversation drafts pass the app validator and lint | sonnet | 30 | 7.2 min | 243k | 34 texts; approved after 8 replacements |
+| 2026-12-23 | review of the perf.conversation repairs | sonnet | 20 | 2.9 min | 212k | 5 Minor, applied |
+| 2026-12-23 | perf foundation F4, F11, F5 | sonnet | 49 | 21.7 min | 276k | 2499 tests pass; in review (opus) |
+| 2026-12-23 | perf foundation F6 to F10 | sonnet | - | - | - | 2502 tests pass; in review (opus) |
+| 2026-12-23 | app update: rescue, wiring, browser test, deploy step | sonnet | - | - | - | 2652 tests pass; final review after the merge with the restore port |
+| 2026-12-23 | terms that open the wrong meaning, six perf modules | sonnet | - | - | - | 111 replacements proposed; in review |

@@ -165,8 +165,7 @@ export default {
       sayIt: 'Explain in 60 seconds why a plant needs a monthly review next to the weekly meeting, and how you read a row.',
       terms: [
         { term: 'Monthly review', def: 'The plant manager’s monthly meeting on the trend of the figures and on people and money.' },
-        { term: 'Bowling chart', def: 'A table with one row per goal and for each month the plan and the actual figure.' },
-        { term: 'Year to date', def: 'Everything since January added up, compared with the plan for the same months.' },
+        { term: 'Plant manager', def: 'The person in charge of the whole plant, above the department heads.' },
       ],
     },
     {
@@ -187,7 +186,7 @@ export default {
           title: 'The bowling chart in brief',
           teach: [
             'The monthly performance review is where the plant manager and his department heads look at the slow numbers and the breakthrough objectives, often in 60 to 90 minutes. It deals with trends and with decisions about people and money, not with yesterday.\n\nIn hoshin kanri this is the monthly check on each objective (lesson “Hoshin kanri and catchball”).',
-            'The tool is the bowling chart: one row per objective or KPI, twelve monthly columns with plan and actual, red or green.\n\nAdd a year-to-date column: the actual so far this year against the plan so far. One green month can hide a red year. If it is a percentage and each month is about the same size, that is the average of the months.',
+            'The tool is the bowling chart: one row per objective or KPI, twelve monthly columns with plan and actual, red or green.\n\nAdd a column with the year to date: the actual so far this year against the plan so far. One green month can hide a red year. If it is a percentage and each month is about the same size, that is the average of the months.',
           ],
           why: ['A monthly meeting on slow numbers looks past the day, so that decisions about people and money have a place.', 'Plan next to actual per month shows at a glance which objectives are behind, without anyone having to tell a story.'],
           simpler: [null, 'Think of a school report with a mark per term and at the end the average so far. One good mark does not yet make a weak year good.'],
@@ -568,7 +567,7 @@ export default {
           id: 'list',
           title: 'Five boxes per decision',
           teach: [
-            'Make a list of last quarter’s decisions. Each decision is one row of the list, with five boxes: Decision, When and who, Known then, Expected and So far. Under Expected, also put when it should show.\n\nTake it from the team’s decision log, where each decision is noted at once, and from the minutes. Not from memory. See Run (Getting decisions made).',
+            'Make a list of last quarter’s decisions. Each decision is one row of the list, with five boxes: Decision, When and who, Known then, Expected and So far. Under Expected, put the expected result and when it should show.\n\nTake it from the team’s decision log, where each decision is noted at once, and from the minutes. Not from memory. See Run (Getting decisions made).',
             'The table gives an example, with the boxes below each other. Extra check on line 3. 14 April, quality manager. Known then: six complaints in March. Expected: three at most in June. So far: six in June.\n\nNo expectation written down? Say so honestly and don’t make one up afterwards. Do write down what you expect for the next decision.',
           ],
           why: [

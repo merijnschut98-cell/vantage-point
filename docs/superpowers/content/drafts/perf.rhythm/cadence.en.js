@@ -424,7 +424,7 @@ export default {
           id: 'look',
           title: 'Looking back at the number',
           teach: [
-            'Compare the number after the action with what was usual, so what it mostly did in the weeks before. Do not compare with the bad week that started the action, because a better one often follows by itself.\n\nWhy that happens is in Variation and decisions (After a bad week comes a better one).',
+            'First work out the usual level: what the number mostly did in the weeks before the action. Compare the number after the action with that. Do not compare with the bad week that started the action, because a better one often follows by itself.\n\nWhy that happens is in Variation and decisions (After a bad week comes a better one).',
             'If you cannot tell yet, write “cannot tell yet”, with a name and a date. That is an honest answer. Marking an action done and never looking back is not.',
           ],
           why: [
@@ -585,7 +585,6 @@ export default {
         { term: 'Done', def: 'The agreed work has been carried out.' },
         { term: 'Worked', def: 'The problem the work was for has become smaller.' },
         { term: 'Usual level', def: 'What a number mostly did in the weeks before.' },
-        { term: 'Owner', def: 'The person who makes sure an action happens and gets checked.' },
       ],
     },
     {
@@ -625,7 +624,7 @@ export default {
           title: 'The month on one page',
           teach: [
             'Draw the client’s month in weeks and put in what returns every time. A made-up example:\n• Week 1: month close, then the monthly review. Now: extra shifts, too late.\n• Week 2: group report.\n• Week 3: order plan for next month, ready on Wednesday. Proposal: decide here.\n• Week 4: roster for next month fixed.',
-            'Now the decision is made in week 1, for the month that is already running. At month close the bookkeeping closes the previous month. The group report goes to the parent company.\n\nPut two days next to the decision: the last day on which it can be made, here Friday in week 3, and the day the numbers are there, here Wednesday in week 3.',
+            'Now the decision is made in week 1, for the month that is already running. At month close the bookkeeping closes the previous month. The group report goes to the parent company.\n\nPut two days next to the decision: the latest day on which it can be made, here Friday in week 3, and the day the numbers are there, here Wednesday in week 3.',
           ],
           why: [
             'On one page you see the order, and where the decision sits now compared with the numbers.',

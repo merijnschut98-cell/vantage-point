@@ -154,7 +154,6 @@ export default {
       sayIt: 'Explain in 60 seconds why red often stays hidden, and what someone who is afraid needs that someone who has given up does not.',
       terms: [
         { term: 'Red', def: 'A number or status that falls outside what was agreed and needs attention.' },
-        { term: 'Daily stand-up', def: 'A short team meeting at the start of the day, often by the board.' },
         { term: 'Given up', def: 'No longer believing that anything will change, and so no longer trying.' },
       ],
     },
@@ -189,7 +188,7 @@ export default {
           id: 'worry',
           title: 'A question that gets something',
           teach: [
-            'Ask openly and concretely, and assume there is something: “What worries you most?” or “What could stop this?” Then wait. Silence is part of it.',
+            'Ask an open question, a concrete one, and assume there is something: “What worries you most?” or “What could stop this?” Then wait. Silence is part of it.',
             'In experiments (Minson and colleagues, 2018), people admitted a problem more often when the question assumed there was one. These were negotiations and job interviews, not shop floors. When someone asked about something rare, the asker was liked less.',
           ],
           why: [
@@ -206,7 +205,7 @@ export default {
           id: 'call',
           title: 'Phone when in doubt',
           teach: [
-            'Help the team leader agree beforehand when his people phone him: as soon as they have doubts, not only once they are certain. He can say: “If you think you may not make it, phone me.”\n\nHe also says that a call for nothing now and then is fine. Otherwise they still wait until it has certainly gone wrong.',
+            'Help the team leader agree beforehand when his people phone him: as soon as they have doubts, not only once they are certain. He can say: “If you think you may not make it, phone me.”\n\nHe also says that a call for nothing now and then is no problem. Otherwise they still wait until it has certainly gone wrong.',
           ],
           why: [
             'Being sure usually comes too late. While there is doubt, there is still time to arrange something.',
@@ -220,7 +219,7 @@ export default {
           id: 'hour',
           title: 'The hour after',
           teach: [
-            'After the bad news comes one sentence as a first reaction; that is in the lesson Building psychological safety. Then you say three things: what happens now, who will hear it from you and when he hears back. And then you do it.\n\nAs a consultant you do not decide. Say who does, for instance the team leader, and talk to your own project lead if in doubt. Does a manager react badly to red? See the lesson Coaching the leader in the review.',
+            'After the bad news comes one sentence as a first reaction; that is in the lesson Building psychological safety. Then you say three things: what happens now, who will hear it from you and when he hears back. And then you do it. Then you report back what happened.\n\nAs a consultant you do not decide. Say who does, for instance the team leader, and talk to your own project lead if in doubt. Does a manager react badly to red? See the lesson Coaching the leader in the review.',
           ],
           why: [
             'Someone who reports something and hears nothing back will not report next time. So the hour after is the proof.',
@@ -316,9 +315,8 @@ export default {
       },
       sayIt: 'Explain in 60 seconds how you ask so that bad news arrives in time.',
       terms: [
-        { term: 'Worry question', def: 'An open question that assumes there may be something to report.' },
+        { term: 'Open question', def: 'A question you cannot answer with just yes or no.' },
         { term: 'Report back', def: 'To let someone know what happened with what he reported.' },
-        { term: 'Line', def: 'The row of machines or stations a product passes along one after another.' },
       ],
     },
     {
@@ -381,7 +379,7 @@ export default {
           title: 'Three routes',
           teach: [
             'Three kinds of news are not yours to solve alone.\n\nDanger: tell the supervisor on the floor at once. In an emergency, alert the company’s first-aiders. Keep people away; do not repair or test anything yourself. Give a name only if needed. Then tell your project lead, and do that at once if nothing happens.\n\nSigns of fraud: tell your own project lead what you saw or heard. The name goes only to him. He follows the client’s rules. Do not dig and do not confront anyone.',
-            'Harassment: listen, and point to the confidential adviser at the company the person works for, or to HR if there is none. The person chooses the next step, unless there is immediate danger or a rule obliges you to report. Do not go to the team leader yourself; it may be him. In immediate danger, get help at once from someone who is not involved.\n\nDoes it happen to you? Go to your project lead or your own firm’s confidential adviser.\n\nThis is not legal advice: the client’s rules apply.',
+            'Harassment: listen, and point to the confidential adviser at the company the person works for, or to HR if there is none. The person chooses the next step, unless there is immediate danger or a duty to report applies. Do not go to the team leader yourself; it may be him. In immediate danger, get help at once from someone who is not involved.\n\nDoes it happen to you? Go to your project lead or your own firm’s confidential adviser.\n\nThis is not legal advice: the client’s rules apply.',
           ],
           why: [
             'With danger, waiting is itself the risk. Do tell the person who told you that you are reporting it. With fraud, your own digging can spoil evidence and put people under suspicion wrongly.',
@@ -701,7 +699,7 @@ export default {
       sayIt: 'Explain in 60 seconds how you see that red is punished and what you then propose to your project lead.',
       terms: [
         { term: 'Blame culture', def: 'A workplace where whoever reports bad news expects punishment or scorn.' },
-        { term: 'Client', def: 'The person at the company who gave the assignment and decides about it.' },
+        { term: 'Client', def: 'The company you do an assignment for, or the person there who gave it and decides about it.' },
         { term: 'Daily board', def: 'A board with the day’s figures that the team discusses together.' },
         { term: 'Signal', def: 'A change in a number that is more than normal variation.' },
       ],

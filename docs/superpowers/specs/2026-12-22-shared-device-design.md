@@ -30,6 +30,7 @@ Merijn is away and asked us to choose. What was decided before this design: the 
 - Size: the largest row we know of is 65 kB and a phone allows about 5 MB, so a few copies fit. If a copy cannot be stored, the switch does not happen and the app says so.
 - A copy holds only what would have synced: no API key, settings or work context.
 - **Known limit:** a kept copy is hidden, not encrypted. Someone who can inspect the browser's storage can read it. That was already true of everything on the phone. The text on the card says that the copy is not protected, also when nobody knows whose it is.
+- **Known limit:** restoring a backup file that names A as its owner brings A's kept copy back onto the screen of this phone. It asks first and never reaches the account of B.
 - **Known limit:** versions from before Push D can overwrite a row without looking. "Stored" can then be outdated. That is why this ships after Push D, in a push of its own.
 
 ## 3. What belongs to a person

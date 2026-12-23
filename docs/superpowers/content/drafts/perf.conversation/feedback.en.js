@@ -38,7 +38,7 @@ export default {
           title: 'The work or the person',
           teach: [
             '“You’re careless” is about the person. “Three of the ten labels were missing” is about the work. You can check the second one together, and the other person sees where to start.',
-            'A useful sentence names what you saw, where and when, and ends with a question. A fixed pattern for it, with situation, behaviour and impact, is in Leading people (Feedback that lands). You do not learn it again here.',
+            'A useful sentence names what you saw, where and when, and ends with a question. A fixed structure for it, with situation, behaviour and impact, is in Leading people (Feedback that lands). You do not learn it again here.',
           ],
           why: [
             'A word like careless does not say what has to change. He can only argue with it or swallow it, and the labels stay missing.',
@@ -55,7 +55,7 @@ export default {
           title: 'Praise is about the work too',
           teach: [
             'Good news counts too. “Well done, you’re stars” does not say what to do again. “This week every pallet had a label, even on the rush order” does.\n\nPraise you cannot check is a judgement with a friendly face.',
-            'Be as concrete about good news as about bad. First check that it is more than chance: one good day says little. Then name what you saw and ask what they did differently.',
+            'Give concrete praise for good news, and be as exact as you are with bad news. First check that it is more than chance: one good day says little. Then name what you saw and ask what they did differently.',
           ],
           why: [
             'Someone who knows what went well can do it again. With vague praise he keeps guessing, or thinks you are just saying something.',
@@ -241,7 +241,7 @@ export default {
           id: 'try',
           title: 'One thing to try',
           teach: [
-            'Close with one thing they want to try, in their own words. Ask: “What do you want to try over the next few weeks?” Write it down as they say it, with a name and a day when you look again.',
+            'Close with one thing to try, chosen by them and in their own words. Ask: “What do you want to try over the next few weeks?” Write it down as they say it, with a name and a day when you look again.',
             'If they have nothing, you need not force it. Say when you will be back. Invent the action yourself and it is your plan, and they wait and see.',
           ],
           why: [
@@ -367,7 +367,7 @@ export default {
           title: 'Four reasons',
           teach: [
             'In this lesson you are a junior Lean consultant at a client. A crew has had its numbers for months and nothing changes.\n\nDo not ask for more effort. First find which of four reasons is at play. This comes from practice; it is not a proven classification.',
-            'They cannot reach it, because the cause lies elsewhere. It comes too late, when nobody remembers what happened. They do not know what to do differently. Or it feels like a league table, and they protect themselves.',
+            'They have no influence on the number, because the cause lies elsewhere. It comes too late, when nobody remembers what happened. They do not know what to do differently. Or it feels like a league table, and they protect themselves.',
           ],
           why: [
             'Each reason asks for something different. Pick a remedy at random, such as an extra meeting, and it costs time while the cause stays.',
@@ -552,8 +552,8 @@ export default {
           id: 'look',
           title: 'Watch first',
           teach: [
-            'In this lesson you are a junior Lean consultant coaching a plant manager, who is not your boss. His first reaction to red decides whether people keep showing red.\n\nPsychological safety is a shared belief that the team is safe for taking risks with each other (Edmondson, 1999). More is in Leading people (Building psychological safety).',
-            'Don’t coach at once. First watch a whole review: who talks most, what he says first at a red number, and whether anyone brings a problem that is not on the board yet.',
+            'In this lesson you are a junior Lean consultant coaching a plant manager, who is not your boss. His first reaction to red decides whether people keep showing red.\n\nPsychological safety is a shared belief that the team is safe for interpersonal risk-taking (Edmondson, 1999). More is in Leading people (Building psychological safety).',
+            'Don’t coach at once. First watch a whole review, observation sheet in hand: who talks most, what he says first at a red number, and whether anyone brings a problem that is not on the board yet.',
           ],
           why: [
             'People daring to report is what the review needs: without reports the manager steers on a rosier picture than the real one.',
@@ -581,7 +581,7 @@ export default {
           title: 'In private, and soon',
           teach: [
             'Give feedback privately and soon after, about specific behaviour and its effect. So: what he did, what happened next. Ask what he wanted to achieve.',
-            'You know the pattern for it from Leading people (Feedback that lands). Speaking up to someone senior is in Negotiating and holding your ground (Disagreeing with someone more senior).\n\nSay what went well too: “At line 4 you first asked what had happened. Then Peter raised a second problem.”',
+            'You know the structure for it from Leading people (Feedback that lands). Speaking up to someone senior is in Negotiating and holding your ground (Disagreeing with someone more senior).\n\nSay what went well too: “At line 4 you first asked what had happened. Then Peter raised a second problem.”',
           ],
           why: [
             'In private he need not save face in front of his people. Soon after, he still remembers the moment.',

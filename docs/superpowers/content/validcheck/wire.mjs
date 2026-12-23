@@ -34,6 +34,21 @@ const TABLE = {
       ['charts', 'Choosing the chart', 'De juiste grafiek', ['question', 'clean', 'dense', 'mislead']],
       ['notation', 'One visual language', 'Eén beeldtaal', ['samelook', 'variance', 'standard', 'convert']],
       ['board', 'The board in use', 'Het bord in gebruik', ['readboard', 'board', 'alive', 'story']]] },
+  'perf.rhythm': { track: 'people', level: 2, title: ['Rhythm and reviews', 'Ritme en overleg'], files: ['cadence', 'daystart', 'review'], pictures: ['cadence.pictures', 'daystart.pictures', 'review.pictures'],
+    topics: [
+      ['cadence', 'The rhythm of reviews', 'Het ritme van overleggen', ['meetings', 'cadence', 'followup', 'calendar']],
+      ['daystart', 'The daily start', 'De dagstart', ['tenminutes', 'leadstart', 'triage', 'moreteams']],
+      ['review', 'The monthly and quarterly review', 'De maand- en kwartaalreview', ['decidemonth', 'monthly', 'adjust', 'quarter']]] },
+  'perf.behaviour': { track: 'people', level: 3, title: ['Behaviour and incentives', 'Gedrag en prikkels'], files: ['target', 'reward', 'red'], pictures: ['target.pictures', 'reward.pictures', 'red.pictures'],
+    topics: [
+      ['target', 'When a number becomes a target', 'Als een cijfer een target wordt', ['attention', 'gaming', 'campbell', 'redesign']],
+      ['reward', 'Rewards and recognition', 'Belonen en waarderen', ['fine', 'bonusread', 'recognise', 'payround']],
+      ['red', 'Getting red on the table', 'Rood boven tafel', ['hidden', 'askred', 'confidence', 'blame']]] },
+  'perf.conversation': { track: 'people', level: 3, title: ['The conversations', 'Gesprekken over prestaties'], files: ['talk', 'feedback', 'hold'], pictures: ['talk.pictures', 'feedback.pictures', 'hold.pictures'],
+    topics: [
+      ['talk', 'The performance conversation', 'Het prestatiegesprek', ['purpose', 'dialogue', 'stuck', 'person']],
+      ['feedback', 'Feedback on results', 'Feedback op resultaat', ['task', 'teamnumbers', 'nohelp', 'coach']],
+      ['hold', 'Agreements and holding people to them', 'Afspraken en aanspreken', ['owner', 'agree', 'promise', 'peers']]] },
 };
 const T = TABLE[id];
 const [subject, slug] = id.split('.');
@@ -61,7 +76,7 @@ for (const lang of ['nl', 'en']) {
 fs.copyFileSync(path.join(D, 'bank.blueprint.js'), path.join(C, 'banks', `${id}.blueprint.js`));
 shell.push(`src/content/courses/banks/${id}.blueprint.js`);
 const pics = {};
-for (const f of [...T.pictures.map((p) => (p.includes('.') ? `${p}.js` : `pictures.${p}.js`)), 'bank.pictures.js'].filter((x) => T.pictures.length || fs.existsSync(path.join(D, x)))) for (const [k, v] of Object.entries(await load(f))) { if (pics[k]) throw new Error(`picture twice ${k}`); pics[k] = v; }
+for (const f of [...T.pictures.map((p) => (p.includes('.') ? `${p}.js` : `pictures.${p}.js`)), 'bank.pictures.js'].filter((x) => x !== 'bank.pictures.js' || fs.existsSync(path.join(D, x)))) for (const [k, v] of Object.entries(await load(f))) { if (pics[k]) throw new Error(`picture twice ${k}`); pics[k] = v; }
 if (Object.keys(pics).length) { fs.writeFileSync(path.join(C, 'pictures', `${id}.js`), `export default ${j(pics, null, 1)};\n`); shell.push(`src/content/courses/pictures/${id}.js`); }
 shell.push(`src/content/courses/maps/${subject}.js`);
 const sub = (file, a, b) => { const p = path.join(out, file); const s = fs.readFileSync(p, 'utf8'); const t = s.replace(a, b); if (t === s) throw new Error(`no match in ${file}: ${a}`); fs.writeFileSync(p, t); };

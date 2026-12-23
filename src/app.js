@@ -475,7 +475,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     atHome: () => root.dataset.screen === 'home',
     reload: () => location.reload(),
   });
-  navigator.serviceWorker.register('./sw.js').then((reg) => { app.swReg = reg; app.update.start(reg); }).catch(() => {});
+  navigator.serviceWorker.register('./sw.js').then((reg) => { app.swReg = reg; app.update.start(reg); }).catch((err) => { app.swError = err && err.name; });
 }
 
 // Cover missed days with streak freezes: at boot and whenever the installed

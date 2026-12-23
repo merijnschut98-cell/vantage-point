@@ -375,7 +375,7 @@ export default {
         { term: 'Performance conversation', def: 'A short, regular talk about the numbers: facts, cause, commitment.' },
         { term: 'Open question', def: 'A question that can’t be answered with yes or no, such as “Where did the jobs get stuck?”' },
         { term: 'One-off', def: 'A cause that won’t repeat, like a storm, as opposed to a pattern.' },
-        { term: 'Pattern', def: 'A cause that keeps coming back, like materials that are late every Monday.' },
+        { term: 'Pattern', def: 'Something that keeps coming back, like materials that are late every Monday.' },
         { term: 'Commitment', def: 'An action with an owner, a date and a way to check whether it worked.' },
         { term: 'Signal', def: 'A sign that something has changed, such as a point outside the limits of the chart.' },
       ],
@@ -397,7 +397,7 @@ export default {
           id: 'ways',
           title: 'Four ways to get stuck',
           teach: [
-            'In this lesson you are a junior Lean consultant at a client. The talk belongs to a team lead; you help him through it.\n\nFour things often stop such a talk: nobody knows the cause, it is another department’s fault, he defends every point, or his boss attacks.',
+            'In this lesson you are a junior Lean consultant at a client. The talk belongs to a team lead; you help him through it.\n\nA stuck conversation often comes down to one of four things: nobody knows the cause, it is another department’s fault, he defends every point, or his boss attacks.',
             'You then have four choices: go on, go and look together, stop and set a time, or carry on with just the two of you. Say out loud what you choose and why: “We won’t get there like this. I suggest we go and look together.”\n\nThis is craft, not a proven method.',
           ],
           why: [
@@ -575,7 +575,7 @@ export default {
       sayIt: 'Explain in 60 seconds which four choices you have when a talk gets stuck, and how you pick one.',
       terms: [
         { term: 'Stuck conversation', def: 'A talk that brings nothing new, however long you carry on.' },
-        { term: 'Going to look', def: 'Seeing with your own eyes, where the work is done, what happens.' },
+        { term: 'Go and look', def: 'Going to see with your own eyes, where the work is done, what happens.' },
       ],
     },
     {
@@ -664,7 +664,7 @@ export default {
           title: 'Handing over properly',
           teach: [
             'If it becomes a personnel matter, hand it over to his manager or HR. Do not just send along a table you made for the process: ask HR first whether that is allowed. Say what your data show and what they do not: “In these six weeks the night shift made fewer pieces. Why, I cannot see from this.”',
-            'Also say that you go no further: “From here it is for you and HR. I will keep working on the process.” As soon as someone’s job may be at stake, rules apply. HR knows them. This is not legal advice.',
+            'When handing over, also say that you go no further: “From here it is for you and HR. I will keep working on the process.” As soon as someone’s job may be at stake, rules apply. HR knows them. This is not legal advice.',
           ],
           why: [
             'Numbers that travel without explanation are soon used as proof. If you add what they do not show, that becomes harder.',

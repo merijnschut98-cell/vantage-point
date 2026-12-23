@@ -5,7 +5,7 @@
 // module does not upgrade reliably. Reminder texts are precomputed by the page.
 
 const META = 'spraakwater-meta';
-const CACHE = 'vantage-point-v777';
+const CACHE = 'vantage-point-v778';
 // Films (v14b): MP4s from the public Supabase bucket, put here by the page after
 // a first full view (src/ui/film.js, cacheFilm). Never precached; kept across
 // shell versions.
@@ -229,7 +229,7 @@ function sweep(store) {
   });
 }
 
-// The empty cache named CACHE is what the version line in Settings reads. Every cache of an older worker goes,
+// The empty cache named CACHE only names the version for tests and tools; the app does not read it. Every cache of an older worker goes,
 // first: a full phone has room again for the rest.
 async function activateShell() {
   const keys = await caches.keys();
