@@ -422,8 +422,8 @@ export default {
         {
           q: 'Een schroefje kost bijna niets, maar je fabriek staat stil zonder en er is maar één leverancier. In welk vak van Kraljic hoort het, en wat doe je?',
           hint: 'Zet het schroefje eerst op de as van het geld en dan op de as van het risico.',
-          options: ['Hefboom: hard onderhandelen over de prijs', 'Routine: zo eenvoudig mogelijk bestellen', 'Strategisch: met de leverancier jaren vooruit plannen', 'Knelpunt: voorraad aanleggen en een tweede leverancier zoeken'],
-          answer: 'Knelpunt: voorraad aanleggen en een tweede leverancier zoeken',
+          options: ['Hefboom: hard onderhandelen over de prijs', 'Routine: zo eenvoudig mogelijk bestellen', 'Strategisch: met de leverancier jaren vooruit plannen', 'Knelpunt: voorraad opbouwen en een tweede adres zoeken'],
+          answer: 'Knelpunt: voorraad opbouwen en een tweede adres zoeken',
           why: 'Weinig winstbelang en hoog risico is een knelpunt. Onderhandelen helpt niet als je nergens anders heen kunt.',
         },
         {
