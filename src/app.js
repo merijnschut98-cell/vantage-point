@@ -49,6 +49,7 @@ import { renderListenback } from './ui/listenback.js';
 import { renderModule } from './ui/modulescreen.js';
 import { renderLevelCheck } from './ui/levelcheck.js';
 import { renderBadges } from './ui/badges.js';
+import { renderNow } from './ui/nowpack.js';
 import { routeLeave, inRound, stayHome, watchBack, resumeAtBoot, startSayItDrill } from './ui/drillround.js';
 
 const SCREENS = {
@@ -74,6 +75,7 @@ const SCREENS = {
   listenback: renderListenback,
   module: renderModule,
   badges: renderBadges,
+  now: renderNow,
 };
 
 // The service worker object, or nothing: some private windows have none, and a browser that blocks site storage throws on reading it.

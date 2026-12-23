@@ -206,7 +206,7 @@ export default {
 
 ### 3.4 Pack validator (`src/content/courses/validatenow.js`, run by `validate.js`)
 
-Fails on: a missing nl or en string; word counts outside the limits; `module` or `topic` that does not exist; `asOf` after `published`, or more than 21 days before it; `expires` after `published` plus 12 weeks, or before `published`; a source without an https URL, a date, or a tier; a source dated after `asOf`; fewer than one tier-A or two tier-B sources; `contested: true` without 2 to 4 views; a question that is not a tap kind (except a gap of one word); fewer than 8 or more than 12 items; fewer than four modules covered; a pack in `index.js` that is not in `SHELL`, or an expired pack still in the index.
+Fails on: a missing nl or en string; word counts outside the limits; `module` or `topic` that does not exist; `asOf` after `published`, or more than 21 days before it; `expires` after `published` plus 12 weeks, or before `published`; a source without an https URL, a date, or a tier; a source dated after `asOf`; fewer than one tier-A or two tier-B sources; `contested: true` without 2 to 4 views; a question that is not a tap kind (except a gap of one word); fewer than 8 or more than 12 items; fewer than four modules covered; a pack in `index.js` that is not in `SHELL`. An expired pack still in the index is a warning (ruling of 23 Dec): the app hides it, and it must not hold up another push.
 
 ### 3.5 How it appears in the app
 
@@ -215,7 +215,7 @@ Fails on: a missing nl or en string; word counts outside the limits; `module` or
 - **The pack screen** is the lesson reel (16 Dec): each item is one card (part) with title, text, the views when contested, the source line ("Bron: CBS, 12 dec 2026"), and a fold "Waarom het ertoe doet" with the `why` and a link to the lasting lesson. Then its one or two questions. XP per item as for a micro part.
 - **Progress**: a pack is stored as a lesson record in `courses.world.lessons['world.now.d20261228']`, with its done parts. The record stays after expiry (history); the pack screen does not.
 - **Review pile (D5)**: "Wereld nu" questions do **not** enter the spaced review. Their intervals (up to 120 days) outlive the news. What lasts is the topic: finishing an item offers the linked lesson. No medal, no title and no bank for `world.now`; it does not count toward the module or subject standing.
-- **Offline**: the index and the live packs are precached in `SHELL`.
+- **Offline**: the index and the live packs are precached in `SHELL`. For these files the service worker asks the network first (3 seconds, then the kept copy), so a corrected or withdrawn item is right at the next look (review of 23 Dec).
 - **Feedback**: the existing unclear tap ("Snap ik niet") on an item is read in the help-ladder report; an item Merijn flags is checked in the next pack session and corrected or withdrawn by a push.
 
 **If D5 = b:** pack questions go into the pile with `subject: 'world'`, and `dueCourseQuestions` and `dueCount` must skip boxes whose pack is not in the live index (an expired box must not count as due). Sync never deletes, so the filter, not a cleanup, is what keeps them out.
