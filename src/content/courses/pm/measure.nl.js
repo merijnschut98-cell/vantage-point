@@ -468,7 +468,7 @@ export default {
         },
         {
           q: 'Je zit bij de fasepoort van Measure. De sponsor vraagt wat de handtekening op de kaart van de huidige situatie voor het project betekent. Welk antwoord klopt?',
-          hint: 'Wat zegt een handtekening onder een kaart van vandaag, en wat nog niet?',
+          hint: 'Bedenk waar de mensen die het werk kennen eerlijk hun naam onder kunnen zetten.',
           options: ['Dat de kaart perfect is en het proces niet meer ter discussie staat', 'Dat de verbeteringen op de kaart zijn goedgekeurd en in de volgende fase worden doorgevoerd door de sponsor', 'Dat de kaart eigendom van de sponsor is en naar de directie gaat', 'Dat de baaneigenaren hem accepteren als hoe het proces nu loopt, met genoteerd wat hij weglaat'],
           answer: 'Dat de baaneigenaren hem accepteren als hoe het proces nu loopt, met genoteerd wat hij weglaat',
           why: 'De handtekening is akkoord over het uitgangspunt, niet over een oplossing en niet over perfectie. Daarom noteer je wat de kaart buiten beeld laat. Verbeteringen goedkeuren hoort bij Analyse en Improve.',
@@ -819,7 +819,7 @@ export default {
           options: ['Niet gehaald: open en afgerond stegen allebei, dus het drukkere team doet langer over een aanvraag', 'Gehaald: open en afgerond stegen allebei, dus het team werkt sneller en is eerder klaar', 'Niet gehaald: open en afgerond stegen allebei even hard, dus de langere rij houdt een aanvraag op', 'Gehaald: open en afgerond stegen allebei even hard, dus een aanvraag duurt ongeveer even lang'],
           answer: 'Gehaald: open en afgerond stegen allebei even hard, dus een aanvraag duurt ongeveer even lang',
           why: 'De doorlooptijd is het aantal openstaande aanvragen gedeeld door het aantal afgeronde per week. Groeien beide met hetzelfde aandeel, dan blijft de uitkomst ongeveer gelijk. Een langere rij of een drukker team zegt op zichzelf niet dat het langer duurt.',
-          hint: 'Bedenk waar de doorlooptijd vóór de overgang vandaan kwam.',
+          hint: 'Zet de open aanvragen en het aantal per week dat klaar komt naast elkaar, voor en na.',
         },
         {
           q: 'Je hebt vier dagen voor Measure bij de overgang van familie C, en het oude systeem gaat over zes weken uit. Wat is de beste aanpak?',
@@ -940,7 +940,7 @@ export default {
           options: ['Nog niet te zeggen: de bekeken weken liggen mogelijk hoog, dus vergelijk met weken ervoor', 'De verandering mislukte: een nulmeting waarbij mensen toekeken is de stevigste maatstaf', 'Nog niet te zeggen: het team doet het sindsdien misschien rustiger aan, dus kijk nog twee weken mee', 'De verandering werkte: wie bekeken wordt houdt zich in, dus dat niveau nu halen is duidelijk winst'],
           answer: 'Nog niet te zeggen: de bekeken weken liggen mogelijk hoog, dus vergelijk met weken ervoor',
           why: 'Wie bekeken wordt, werkt vaak sneller, dus die twee weken kunnen boven het gewone niveau liggen. Hetzelfde halen zegt dan nog niet dat er niets veranderde. Systeemdata van vóór het meekijken laten dat zien.',
-          hint: 'Welke van de twee periodes is onder ongewone omstandigheden gemeten?',
+          hint: 'Vraag je af wat de sponsor met wat vergelijkt, en hoe elk cijfer tot stand kwam.',
         },
         {
           q: 'De sponsor wil de nulmeting bij de fasepoort laten tekenen. De proceseigenaar weigert omdat de periode een ongewone maand bevatte. Wat is de beste stap?',
@@ -1213,7 +1213,7 @@ export default {
         },
         {
           q: 'Vier stappen hebben een first pass yield van 98%, 95%, 90% en 99%. Welke uitspraak over het ketenrendement klopt?',
-          hint: 'Elk stuk moet alle vier de stappen door. Wat doe je dan met de vier aandelen?',
+          hint: 'Volg een partij van 100 stuks door de stappen, de ene na de andere.',
           options: ['Ongeveer 95% van de items komt door, het gemiddelde van de vier stappen', 'Ongeveer 90% van de items komt door, het rendement van de zwakste stap', 'Ongeveer 83% van de items komt alle vier de stappen de eerste keer goed door', 'Ongeveer 99% van de items komt door, want de laatste stap controleert alles'],
           answer: 'Ongeveer 83% van de items komt alle vier de stappen de eerste keer goed door',
           why: 'Je vermenigvuldigt: 0,98 × 0,95 × 0,90 × 0,99 = 0,83. Een gemiddelde of de zwakste stap verbergt dat elke stap zijn deel verliest, en een laatste controle maakt eerder herwerk niet ongedaan.',
@@ -1346,7 +1346,7 @@ export default {
         },
         {
           q: 'De klant rapporteert al “gemiddelde offertetijd per maand” aan zijn toezichthouder. Jouw hoofdmaat is het aandeel binnen 10 dagen. Wat is de beste manier om daarmee om te gaan?',
-          hint: 'De klant kan niet stoppen met zijn getal. Hoe voorkom je twee verschillende verhalen bij de fasepoort?',
+          hint: 'Bedenk wat elk van de twee cijfers laat zien of verbergt, en wie het gaat lezen.',
           kind: 'best',
           options: ['Het gemiddelde van de toezichthouder als hoofdmaat gebruiken, zodat het resultaat past bij wat de klant rapporteert', 'Slechts je eigen maat rapporteren, want het gemiddelde verbergt de late offertes', 'Beide tonen voor de nulmetingsperiode en met de sponsor afspreken op welke het project wordt beoordeeld vóór de fasepoort', 'Het aandeel binnen 10 dagen laten vallen, want twee maten verwarren de directie'],
           answer: 'Beide tonen voor de nulmetingsperiode en met de sponsor afspreken op welke het project wordt beoordeeld vóór de fasepoort',

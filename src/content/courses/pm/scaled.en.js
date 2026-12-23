@@ -536,7 +536,7 @@ export default {
           id: 'obstacles',
           title: 'The RTE removes obstacles',
           teach: [
-            'Sanne, the RTE, does not make a task list per team. She keeps a list of obstacles: the control room’s test environment is not available, a team waits for a decision from a manager. She finds the owner, removes the obstacle or puts it with the right manager.\n\nIn the weekly meeting of the Scrum Masters, the Coach Sync, she sees where dependencies shift. That way she steers on the flow of work, not on tasks.',
+            'Sanne, the RTE, does not make a task list per team. She keeps a list of obstacles: the control room’s test environment is not available, a team waits for a decision from a manager. She finds the owner, removes the obstacle or puts it with the right manager.\n\nIn the weekly meeting of the Scrum Masters, the Coach Sync, she sees where dependencies shift. That way she focuses on the flow of work, not on tasks.',
           ],
           why: [
             'A team usually cannot solve an obstacle outside the train by itself, because it has no say over other departments. The RTE knows the owners and can put it with the right manager.',
@@ -580,7 +580,7 @@ export default {
             kind: 'faded',
             text: 'At the end of a PI at Digitaal Net the committed objectives together had 90 points of value from the Business Owners. 70 points were achieved. Sanne works out 70 / 90 = 78%.\n\nThe two missed objectives both depended on the capacity API from the Interfaces team, which already proved too slow in the System Demo of iteration 2. In Inspect and Adapt Kees asks: “This is below 80%. Should the teams take on a smaller plan next PI?”',
             ask: 'What do you say, and what do you have the train do in the workshop?',
-            reveal: 'The number alone says little: 78% is just under the 80 to 100% counted as healthy, but two failed objectives with one cause is a signal. A smaller promise does not remove the cause. Use the workshop to find the root: why did the capacity API stay behind after the System Demo of iteration 2, and why did nobody escalate? Possible measures: plan the API earlier, give Interfaces more room, or discuss the dependency as a risk at PI Planning. Prevent the train from steering on the number instead of on the work.',
+            reveal: 'The number alone says little: 78% is just under the 80 to 100% counted as healthy, but two failed objectives with one cause is a signal. A smaller promise does not remove the cause. Use the workshop to find the root: why did the capacity API stay behind after the System Demo of iteration 2, and why did nobody escalate? Possible measures: plan the API earlier, give Interfaces more room, or discuss the dependency as a risk at PI Planning. Keep the train from chasing the number instead of doing the work.',
           },
           pictures: [
             {
@@ -633,7 +633,7 @@ export default {
         },
         {
           q: 'Why does the train hold one shared System Demo every iteration instead of each team showing its own part?',
-          hint: 'Each team can have its own part right. What do you still not know then?',
+          hint: 'Compare what stakeholders can decide after separate demos and after a shared one.',
           options: [
             'Only the integrated whole shows whether the parts work together',
             'It saves the stakeholders time, because they come once',
@@ -1550,7 +1550,7 @@ export default {
           ],
           answer: 'Go on (persevere): the measurement supports the hypothesis',
           close: 'Run another MVP until the figure is far above the hypothesis',
-          why: 'The figure meets the hypothesis, so persevere. Another MVP costs time without changing the decision. Raising the hypothesis afterwards steers on the figure instead of on the work.',
+          why: 'The figure meets the hypothesis, so persevere. Another MVP costs time without changing the decision. Raising the hypothesis afterwards puts the figure ahead of the work.',
         },
         {
           q: 'There are nine epics in Analyzing, while the portfolio can carry out only three a year. Which measure helps best?',
@@ -3022,7 +3022,7 @@ export default {
         },
         {
           q: 'What belongs to LeSS for three teams that build one product together?',
-          hint: 'The name says it: how many of each thing remain when three teams work on one product?',
+          hint: 'LeSS starts from ordinary Scrum for one team. Ask what should change when three teams join.',
           options: [
             'An integration team that guards one working whole per sprint',
             'A train with an RTE who coaches the teams',

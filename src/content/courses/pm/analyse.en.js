@@ -361,7 +361,7 @@ export default {
         },
         {
           "q": "A batch of 40 quotes went out with the wrong tariff and customers are calling in anger. The root cause is still unclear. What do you do first?",
-          "hint": "Customers are already calling. What has to happen first, and what can only come after?",
+          "hint": "Picture tomorrow morning under each option. Which trouble is still there?",
           "options": [
             "Hold a fishbone session, so that the fix is right the first time",
             "Recall the 40 quotes, call the customers and then look for the cause",
@@ -458,7 +458,7 @@ export default {
       "pre": [
         {
           "q": "A plant manager is moving a production line to a new hall and says: “There is nothing to analyse, it is not a problem.” What is Analyse in such a delivery project?",
-          "hint": "Put the two side by side: is something being set up, or is something already running made better?",
+          "hint": "The manager links analysis to problems. Ask what else could be worth examining here.",
           "options": [
             "Judging what can stop the move and where the new set-up does not fit the current process",
             "Using a fishbone to look for the cause of the loss of output on the old line",
@@ -580,7 +580,7 @@ export default {
           ],
           "answer": "32%",
           "why": "Both the 11 changes and the 5 gaps need a decision: 16 of 50 is 32%. 10% counts only the gaps, 22% counts only the changes and 47% sets the 16 against the 34.",
-          "hint": "Ask which requirements still leave a choice open."
+          "hint": "Look at what happens next with each of the three groups."
         },
         {
           "q": "Risks: migration of 120 requests (probability 3, impact 5), planners not trained (probability 4, impact 3), interface late (probability 2, impact 4). In which order do they get attention?",
@@ -1035,7 +1035,7 @@ export default {
         },
         {
           "q": "What does the line in a pareto chart show?",
-          "hint": "Each bar shows its own share. What can a line add to that?",
+          "hint": "Picture the chart and follow the line to its very end. Where does it finish?",
           "options": [
             "The trend of the count per category over time, to see whether it improves",
             "The cumulative share of the total after each bar, from left to right",
@@ -1047,7 +1047,7 @@ export default {
         },
         {
           "q": "What did Juran mean by “the vital few” in a pareto chart?",
-          "hint": "Picture a pareto chart: what stands out about the bars at the far left?",
+          "hint": "Juran set them against the “useful many”. On what could he have split the two?",
           "options": [
             "The first few categories that together cause most of the loss",
             "The categories that are cheapest to fix",

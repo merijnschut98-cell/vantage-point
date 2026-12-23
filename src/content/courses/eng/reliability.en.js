@@ -2950,7 +2950,7 @@ export default {
             'Each group has its own logic: use drives the ordering, repairables go back and forth, and an insurance spare is judged on risk. So you pick the right rule per part.',
           ],
           simpler: [
-            'In a first-aid box you use plasters often and refill them when the box is nearly empty. A defibrillator hangs for years unused but must not be missing. Plasters you steer on use, the defibrillator on risk.',
+            'In a first-aid box you use plasters often and refill them when the box is nearly empty. A defibrillator hangs for years unused but must not be missing. Plasters you manage by use, the defibrillator by risk.',
           ],
           ask: ['r4'],
         },

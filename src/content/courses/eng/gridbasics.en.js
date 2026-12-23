@@ -1720,7 +1720,7 @@ export default {
           ],
           simpler: [
             'Outages mostly come from the neighbourhood, not the national grid: an excavator hits a cable, an old joint between two cable pieces gives way, a fuse blows. It is a leak in the street pipe, not the main pipe. MV cables run between the substations, LV cables to the homes.',
-            'Just as you count delay in minutes for a train service, a grid operator counts outage minutes: how many minutes a customer is without power in a year, on average. Unplanned outages give about twenty minutes, with planned work on top. Grid operators steer on that.',
+            'Just as you count delay in minutes for a train service, a grid operator counts outage minutes: how many minutes a customer is without power in a year, on average. Unplanned outages give about twenty minutes, with planned work on top. Grid operators watch that figure closely.',
           ],
           ask: ['r2', 'r0'],
         },
@@ -2311,7 +2311,7 @@ export default {
           title: 'From yardstick to actual costs',
           teach: [
             'Until 2026 the ACM used yardstick competition: the operators were compared with each other, and their tariffs followed the sector’s average costs. Whoever worked cheaper than average kept the difference as profit. Whoever worked more expensively lost out.',
-            'From 2027 that changes. Under cost-based regulation an operator gets back its actual efficient costs, plus a return the ACM sets in advance. Each year the tariffs are corrected from estimates to actual costs.\n\nThe reason: steering on average costs left too little room for the investment the energy transition needs.',
+            'From 2027 that changes. Under cost-based regulation an operator gets back its actual efficient costs, plus a return the ACM sets in advance. Each year the tariffs are corrected from estimates to actual costs.\n\nThe reason: regulating by average costs left too little room for the investment the energy transition needs.',
           ],
           why: [
             'Without a real competitor, comparing with the others imitates that pressure: whoever spends less than the average keeps the difference.',
@@ -2319,7 +2319,7 @@ export default {
           ],
           simpler: [
             'Up to and including 2026 it was a contest for the lowest cost. The ACM compared the grid operators and tariffs followed the sector’s average costs. Whoever worked cheaper kept the difference as profit. Whoever was dearer lost out.',
-            'From 2027 it works like an expense claim: you get your real, efficient costs back plus a return fixed in advance. Each year tariffs are adjusted from estimate to actual. The reason: steering on averages left too little room for the investments the energy transition needs.',
+            'From 2027 it works like an expense claim: you get your real, efficient costs back plus a return fixed in advance. Each year tariffs are adjusted from estimate to actual. The reason: regulating by averages left too little room for the investments the energy transition needs.',
           ],
           ask: ['r1', 'c0'],
         },

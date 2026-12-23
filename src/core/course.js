@@ -1022,7 +1022,8 @@ export function withEnglish(nlMod, enMod) {
       return {
         ...l,
         terms: l.terms.map((x, i) => {
-          const en = other.terms[i] && other.terms[i].term;
+          // "The minutes" is named so in the English course, or it would open on times; the note drops the article.
+          const en = other.terms[i] && other.terms[i].term && other.terms[i].term.replace(/^The (?=\p{Ll})/u, '');
           return en && en.trim().toLowerCase() !== x.term.trim().toLowerCase() ? { ...x, en } : x;
         }),
       };

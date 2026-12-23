@@ -1,6 +1,6 @@
 // The version line on the Settings screen: the number of the running code, then whether the app works offline.
 // VERSION is the number of CACHE in sw.js; a bump changes both (tests/versionline.test.js).
-export const VERSION = 782;
+export const VERSION = 784;
 
 // Files without which the app cannot start offline. All are in the SHELL list of sw.js.
 export const CORE = ['./', 'index.html', 'styles.css', 'src/ui/home.js', 'src/core/version.js'];
@@ -23,6 +23,7 @@ export async function offlineState({ nav, cachesApi, swReg, swError }) {
   try {
     if (!('serviceWorker' in nav)) return { id: 'unsupported' };
     const sw = nav.serviceWorker; // throws SecurityError when the browser blocks site storage
+    if (!sw) return { id: 'unsupported' }; // there in name only: some private windows
     if (!cachesApi) return { id: 'storage', name: 'NotSupportedError' };
     const stored = await shellReady(cachesApi);
     if (stored && sw.controller) return { id: 'ready' };

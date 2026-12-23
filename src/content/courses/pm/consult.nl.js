@@ -490,7 +490,7 @@ export default {
         },
         {
           q: 'Wat spreek je in het waardegesprek met de klant af voordat je een fee noemt?',
-          hint: 'De fee hangt hier niet aan dagen. Waar moet je het dan eerst over eens worden?',
+          hint: 'Bedenk wat duidelijk moet zijn voordat de klant een bedrag hoog of laag kan noemen.',
           options: ['Je dagtarief, het aantal dagen en de reiskosten', 'De doelen, hoe ze gemeten worden, en wat ze waard zijn', 'Wat de klant in het verleden aan adviseurs betaalde', 'Hoe de fee wordt gefactureerd en wanneer die betaald wordt'],
           answer: 'De doelen, hoe ze gemeten worden, en wat ze waard zijn',
           why: 'De fee is verankerd in een afgesproken waarde; zonder dat is het gewoon een hoge prijs.',
@@ -1226,7 +1226,7 @@ export default {
         },
         {
           q: 'Een manager blijft bezwaren maken, ook nadat je ze één voor één hebt beantwoord. Waaraan merk je het verschil tussen een echt bezwaar en weerstand?',
-          hint: 'Kijk wat er gebeurt nadat je netjes geantwoord hebt: is de zorg weg, of komt er een nieuwe?',
+          hint: 'Toets elk kenmerk op een stille scepticus en op een luide baas: werkt het dan nog?',
           options: ['Een echt bezwaar komt meestal van iemand die senior is', 'Een echt bezwaar verdwijnt als je het beantwoordt', 'Weerstand is meestal luid en openlijk vijandig', 'Weerstand komt vooral aan het begin van een project'],
           answer: 'Een echt bezwaar verdwijnt als je het beantwoordt',
           why: 'Weerstand komt terug in een andere vorm, hoe goed je antwoord ook was.',
@@ -1315,7 +1315,7 @@ export default {
       pre: [
         {
           q: 'Wat is in Scheins woorden een relatie op niveau 1?',
-          hint: 'Denk aan hoe je met iemand achter een loket praat: je kent zijn functie, en verder?',
+          hint: 'Schein kent ook een niveau onder 1 en niveaus erboven. Wat past daartussen?',
           options: ['Een persoonlijke band waarin je privézorgen deelt', 'Een relatie waarin de ene kant de andere uitbuit', 'Een rolgebonden, zakelijke relatie op afstand', 'Een langlopend raamcontract met een klant'],
           answer: 'Een rolgebonden, zakelijke relatie op afstand',
           why: 'Niveau 1 is de klassieke professionele relatie: rollen, een transactie en professionele afstand.',
@@ -1403,7 +1403,7 @@ export default {
         },
         {
           q: 'Een verandering is te rommelig om vooraf helemaal uit te plannen. Wat is in die situatie een adaptieve stap?',
-          hint: 'Als je het eind niet kunt overzien, hoe kom je er dan achter wat werkt?',
+          hint: 'Vraag bij elke optie wat er gebeurt als je eerste inschatting niet klopt.',
           options: [
             'Een volledig veranderplan, aangepast aan het budget van de klant',
             'Een plotselinge wissel van adviseur halverwege',
@@ -1770,7 +1770,7 @@ export default {
         },
         {
           q: 'Wat betekent dataminimalisatie in de praktijk?',
-          hint: 'Het woord zegt minimaal. Minimaal afgemeten aan wat?',
+          hint: 'Bedenk wat je doet voordat je de klant om een bestand vraagt.',
           options: [
             'Alleen de data vragen die je vraag nodig heeft',
             'Namen vervangen door codes zodat niemand de personen herkent',
@@ -1860,7 +1860,7 @@ export default {
       pre: [
         {
           q: 'Wat maakt een ethisch dilemma anders dan iets wat gewoon fout is?',
-          hint: 'Bij iets wat gewoon fout is weet je het antwoord. Wat maakt kiezen hier moeilijk?',
+          hint: 'Vergelijk wat je een collega zou zeggen die in elk van beide gevallen om raad vraagt.',
           options: ['Een dilemma gaat meestal over geld', 'Twee legitieme waarden botsen, dus geen optie is schoon', 'Een dilemma raakt vooral mensen buiten het bedrijf', 'Gewoon fout is wat de wet verbiedt'],
           answer: 'Twee legitieme waarden botsen, dus geen optie is schoon',
           why: 'Bij iets wat gewoon fout is, weet je wat je moet doen; bij een dilemma kost elke optie iets.',
@@ -2044,7 +2044,7 @@ export default {
           options: ['Als je moet instaan voor iets wat niet klopt', 'Als de sponsor het oneens is met een van je bevindingen', 'Als er een interessantere opdracht voorbijkomt', 'Als het project een week achterloopt op schema'],
           answer: 'Als je moet instaan voor iets wat niet klopt',
           why: 'Onenigheid is normaal; gevraagd worden je naam onder iets onwaars te zetten is de grens.',
-          hint: 'Denk aan het moment dat jouw naam onder het resultaat komt te staan.',
+          hint: 'Verdeel de situaties in wat je kunt bespreken en oplossen, en wat niet.',
         },
       ],
       parts: [
@@ -2331,7 +2331,7 @@ export default {
         },
         {
           q: 'Wat is een aangrenzend probleem?',
-          hint: 'Je zag het terwijl je aan iets anders werkte. Hoe verhoudt het zich tot je opdracht?',
+          hint: 'Vraag bij elke optie hoe je ervan te weten zou zijn gekomen.',
           options: [
             'Een probleem naast wat je oploste, gezien tijdens het werk',
             'Een probleem dat je zag bij de naaste concurrent van de klant',
@@ -2639,7 +2639,7 @@ export default {
       pre: [
         {
           q: 'Wat maakt van een post thought leadership?',
-          hint: 'Veel mensen herhalen wat iedereen al vindt. Wat moet een lezer er nieuw aan hebben?',
+          hint: 'Denk aan een consultant die je zou citeren. Waardoor is die je bijgebleven?',
           options: ['Hij krijgt veel likes en shares in het eerste uur', 'Hij vat een populair boek of een trend samen', 'Hij staat op een bekende zakelijke website', 'Hij kiest een standpunt waar klanten tegenin kunnen gaan'],
           answer: 'Hij kiest een standpunt waar klanten tegenin kunnen gaan',
           why: 'Een standpunt is een bewering; een samenvatting van trends niet.',
@@ -2924,7 +2924,7 @@ export default {
         },
         {
           q: 'Welk patroon vergroot voor een zelfstandige in Nederland het risico op schijnzelfstandigheid?',
-          hint: 'Kijk naar het patroon waarin de klant je behandelt als een eigen medewerker.',
+          hint: 'Denk aan wat ondernemen onderscheidt van een baan hebben.',
           options: ['Lang voor één klant werken, onder diens leiding', 'Drie klanten tegelijk hebben in verschillende sectoren', 'Ieder project tegen een vaste prijs doen', 'Je eigen laptop en methodes voor de klant gebruiken'],
           answer: 'Lang voor één klant werken, onder diens leiding',
           why: 'Lang werk onder leiding, ingebed bij één klant, lijkt op een dienstverband.',
