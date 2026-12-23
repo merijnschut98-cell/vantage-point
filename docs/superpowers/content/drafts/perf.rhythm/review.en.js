@@ -4,7 +4,7 @@ export default {
   lessons: [
     {
       id: 'perf.rhythm.decidemonth',
-      gist: 'A monthly review looks at the line over months and decides about people and money; always read the month and the year to date together.',
+      gist: 'A monthly review looks at the trend over months and decides about people and money; always read the month and the year to date together.',
       title: 'What a monthly review decides',
       pre: [
         {
@@ -24,8 +24,8 @@ export default {
           id: 'speeds',
           title: 'Faster and slower',
           teach: [
-            'A daily start and a weekly meeting are fast: they deal with what has to happen today or this week.\n\nSome questions cannot be answered that way. Has the maintenance crew been too small for months? Are completions slowly dropping? You only see that when you look at a line over several months.',
-            'That is what the monthly review is for: the monthly meeting of the plant manager and the department heads. There they can move people or money, for example a fitter from one crew to another, or money for extra tools.\n\nWhat is urgent today does not wait for it.',
+            'A daily start and a weekly meeting are fast: they deal with what has to happen today or this week.\n\nSome questions cannot be answered that way. Has the maintenance crew been too small for months? Are completions slowly dropping? You only see that in the trend: the direction of a number over several months.',
+            'That is what the monthly review is for: the monthly meeting of the plant manager and the department heads. There they can move people or money, for example a fitter from one crew to another, or money from one budget line to another.\n\nIt stays a matter of moving this year’s people and budget. A big new choice, such as a second supplier, belongs in the quarterly meeting (lesson “Which meeting for what?”).\n\nWhat is urgent today does not wait for it.',
           ],
           why: [
             'A team at the board cannot fetch a colleague from another department by itself. That takes someone who is in charge of both.',
@@ -41,7 +41,7 @@ export default {
           id: 'row',
           title: 'Reading one row',
           teach: [
-            'Many plants put the monthly figures on a bowling chart. Each goal gets a row. For each month it shows what the plan was and what the actual figure was. If the month meets the plan, the box is green, otherwise red.\n\nOn your phone the row below is turned on its side: one line per month. It is planned maintenance: the plan is at least 40 jobs done each month. Done: January 42, February 41, March 36, April 37.',
+            'Many plants put the monthly figures on a bowling chart. Each goal gets a row. For each month it shows what the plan was and what the actual figure was. If the month meets the plan, the box is green, otherwise red.\n\nOn your phone the row below is turned on its side: the months stand below each other. It is planned maintenance: the plan is at least 40 jobs done each month. Done: January 42, February 41, March 36, April 37.',
           ],
           why: ['With the plan next to the actual, nobody has to remember what was agreed. The gap is simply there.'],
           simpler: ['Think of a bowling score sheet. Each turn gets its own box, and at the end of the row you see how it has gone so far.'],
@@ -81,7 +81,7 @@ export default {
             '“Once a month you can calmly go back over the missed days to find their causes.”',
           ],
           answer: '“One week does not show the direction. Months do, and then you can move people or money.”',
-          why: 'The monthly review is for the line over months and for choices a team cannot make itself. Tidier notes, a report or going through missed days are not its purpose.',
+          why: 'The monthly review is for the trend over months and for choices a team cannot make itself. Tidier notes, a report or going through missed days are not its purpose.',
         },
         {
           q: 'A row of completed jobs: May 23 against a plan of 20, green. Year to date through May: 91 against a plan of 100, red. What do you say?',
@@ -96,14 +96,14 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each box of a bowling chart to what it tells you.',
+          q: 'Match each piece of a bowling chart to what it tells you.',
           pairs: [
-            ['Plan for June', 'What we wanted to reach in that one month'],
+            ['A whole row', 'How one goal is doing, month after month'],
+            ['Plan for June', 'What we wanted to reach in that month'],
             ['Actual for June', 'What really came out in that month'],
-            ['Plan to date', 'What should have been there since January'],
-            ['Actual to date', 'What is really there since January'],
+            ['Red in June', 'That the month did not meet the plan'],
           ],
-          why: 'The month boxes cover one month. The year to date column adds up everything since January.',
+          why: 'A row belongs to one goal. Plan and actual stand side by side for each month. Red only says that the plan was missed, not why.',
         },
         {
           kind: 'all',
@@ -139,19 +139,23 @@ export default {
           options: [
             'Who is driving to the fault in the south this morning?',
             'Has fixing faults taken longer than planned for months now?',
-            'Should there be money for a second test van?',
-            'Which fitter answers the phone today?',
+            'Does money move from training to tools for fixing faults?',
+            'Do we build a second workshop in the north next year?',
             'Do we move a planner from projects to faults?',
           ],
-          answers: ['Has fixing faults taken longer than planned for months now?', 'Should there be money for a second test van?', 'Do we move a planner from projects to faults?'],
-          why: 'The line over months and choices about money or people belong in the month. Who drives or answers today is arranged today.',
+          answers: [
+            'Has fixing faults taken longer than planned for months now?',
+            'Does money move from training to tools for fixing faults?',
+            'Do we move a planner from projects to faults?',
+          ],
+          why: 'The trend over months and moving people or money belong in the month. Who drives this morning is arranged today. A second workshop is a big new choice, for the quarter.',
         },
       ],
       situation: {
         scene: 'Made-up situation. You are helping at a parts manufacturer. The plant manager says: “I’ll skip that monthly meeting from now on. We already have a weekly one.”',
         ask: 'What do you say?',
-        model: 'I understand, you already see the figures every week. But one week can’t show you that something has been slipping for months, and nobody at the weekly meeting decides about an extra crew or about money. Shall we keep the monthly review short: one row per goal, with the month and the year to date, and only the choices you have to make?',
-        rubric: ['Acknowledges that the plant manager already sees the weekly figures', 'Names the line over months and choices about people or money', 'Proposes a short set-up instead of just saying no'],
+        model: 'I understand, you already see the figures every week. But one week can’t show you that something has been slipping for months, and nobody at the weekly meeting can free up a fitter from another department. Shall we keep the monthly review short: one row per goal, with the month and the year to date, and only the choices you have to make?',
+        rubric: ['Acknowledges that the plant manager already sees the weekly figures', 'Names the trend over months and choices about people or money', 'Proposes a short set-up instead of just saying no'],
         pushback: {
           lines: ['Everything I need to know, I hear during the week.', 'Another meeting costs my people an hour again.'],
           model: 'You certainly hear what is going on this week. The question is whether a week also tells you that something has been getting a little worse for four months. Try it twice with one hour and only the rows that need a choice from you. If nothing needs one, we finish early.',
@@ -160,14 +164,14 @@ export default {
       },
       sayIt: 'Explain in 60 seconds why a plant needs a monthly review next to the weekly meeting, and how you read a row.',
       terms: [
-        { term: 'Monthly review', def: 'The plant manager’s monthly meeting on the line of the figures and on people and money.' },
+        { term: 'Monthly review', def: 'The plant manager’s monthly meeting on the trend of the figures and on people and money.' },
         { term: 'Bowling chart', def: 'A table with one row per goal and for each month the plan and the actual figure.' },
         { term: 'Year to date', def: 'Everything since January added up, compared with the plan for the same months.' },
       ],
     },
     {
       id: 'perf.rhythm.monthly',
-      gist: 'The monthly review is about trends and decisions: a bowling chart with year-to-date shows where the year is off course, and you manage by exception.',
+      gist: 'The monthly review is about trends and decisions: the year to date shows where you are off course, and you manage by exception.',
       title: 'A monthly review that decides',
       pre: [
         {
@@ -204,11 +208,17 @@ export default {
           id: 'signal',
           title: 'First: is there a signal?',
           teach: [
-            'Anything serious, such as a safety incident, is always looked into, red or not.\n\nMissed hour or day: write the reason next to it; if it keeps coming back, it becomes an action with an owner. Weekly or monthly KPI: action line crossed, do what was agreed. Otherwise: is there a signal? Yes: check the count, then find the cause. No: note “within normal variation”. No chart with limits yet, or fewer than about ten points: “too early to tell”. Level not good enough, signal or not: improvement project.',
-            'A bowling chart has at most twelve points, and in spring only a few. So the owner of a red row brings the weekly figures behind it, or last year’s months.\n\nWith “too early to tell” goes who arranges the chart and when you look again. How to see a signal is in Variation and decisions (Signals and noise in the review).',
+            'Anything serious, such as a safety incident, is always looked into, red or not. That does not wait for this meeting.\n\nFor any other red row:\n1. Is the action line crossed? Do what was agreed.\n2. If not: is there a chart with limits and about ten points? No: “too early to tell”, with who arranges the chart and when you look again.\n3. Is there a signal? Yes: check the count, then find the cause. No: “within normal variation”.\n\nLevel not good enough, signal or not: improvement project.',
+            'A bowling chart has at most twelve points, and in spring only a few. So the owner of a red row brings more points than the chart shows: a shorter period per point, or last year as well.\n\nAn action line is the agreed value at which someone acts. How to see a signal is in Variation and decisions (Signals and noise in the review). Single missed days belong in the daily start, not here.',
           ],
-          why: ['Red says the plan was missed, not that something has changed. Without that question the meeting invents causes for ordinary noise.', 'A few monthly points show nothing yet, so you need the weeks behind them.'],
-          simpler: ['Think of the bathroom scales. A kilo more today says little. Only a series of readings shows whether something is shifting.', null],
+          why: [
+            'Red says the plan was missed, not that something has changed. Without that question the meeting invents causes for ordinary noise.',
+            'A few monthly points show nothing yet, so you need more of them.',
+          ],
+          simpler: [
+            'Think of the bathroom scales. A kilo more today says little. Only a series of readings shows whether something is shifting.',
+            null,
+          ],
           ask: ['r4', 'c1'],
         },
         {
@@ -231,8 +241,8 @@ export default {
           id: 'before',
           title: 'Two days before',
           teach: [
-            'Send everything two days before, so the meeting is for deciding, not reading. The steps: the owners fill in their rows and pages, you send them out, everyone reads, the decision is taken in the meeting, and next month you check those agreements first. Reading out sixty slides is not part of it.',
-            'A red row should already be known from the tier meetings; if this is the first place the problem shows up, escalation is broken. See Land (Tiered meetings and escalation). Ask each department head what the teams did about it, and use the same definitions as on the floor (lesson “A number without a definition is an opinion”).\n\nA sharp question: “Which decision do we need to take today that we couldn’t take in a daily meeting?”',
+            'Send everything two days before, so the meeting is for deciding, not reading. So the owners need to have their rows and pages ready earlier. The meeting itself opens with what was agreed last time. Reading out sixty slides is not part of it.',
+            'A red row should already be known from the tier meetings, the short daily meetings at each level; if this is the first place the problem shows up, escalation is broken. See Land (Tiered meetings and escalation). Ask each department head what the teams did about it, and use the same definitions as on the floor (lesson “A number without a definition is an opinion”).\n\nA sharp question: “Which decision do we need to take today that we couldn’t take in a daily meeting?”',
           ],
           why: ['Someone who has read the page need not listen to what is on it. Then there is time to choose.', 'That way the month surprises nobody and only hears what still needs a decision.'],
           simpler: ['Think of a family choosing a holiday. Send the options round first and the talk is about which one to pick, not about everything in the brochure.', null],
@@ -268,15 +278,15 @@ export default {
           why: 'It names an action, an owner and a date. The others promise attention, not change.',
         },
         {
-          q: 'On-time delivery is red in April for the first time this year: 91% against a plan of 93%. There is no action line and no weekly chart yet. What do you note?',
+          q: 'It is May. On-time delivery was red in April for the first time this year. The owner has four monthly figures and asks what else to bring. What do you say?',
           options: [
-            'A countermeasure, because a red month calls for a cause and an action',
-            '“Within normal variation”, as April sits two points under the plan',
-            '“Too early to tell”, with who arranges the chart and when',
-            'Nothing until there are twelve months on the chart to compare',
+            '“The cause of April, with an action and a date next to it.”',
+            '“The figure for April last year, to compare this one with.”',
+            '“Nothing, since four months can’t tell us anything anyway.”',
+            '“The weekly figures of the past six months, in time order.”',
           ],
-          answer: '“Too early to tell”, with who arranges the chart and when',
-          why: 'Four monthly points and no chart: you don’t know whether anything changed. A small gap does not prove ordinary variation, and you need not wait until December.',
+          answer: '“The weekly figures of the past six months, in time order.”',
+          why: 'Four monthly points don’t show whether anything changed; half a year of weeks can. April last year is only one point as well. And you look for a cause only once there is a signal.',
         },
       ],
       practice: [
@@ -294,15 +304,15 @@ export default {
           why: 'A jump like that without an explanation may be a counting fault. Compliments and copying can come later, if the drop proves real. Skipping or lowering the target builds on a number you don’t trust yet.',
         },
         {
-          kind: 'match',
-          q: 'Match each red row to what you do with it.',
-          pairs: [
-            ['The agreed action line is crossed', 'Do what was agreed'],
-            ['A point outside the limits', 'Check the count, then find the cause'],
-            ['Chart with limits, no signal, level good enough', '“Within normal variation”'],
-            ['Six monthly points, no chart yet', '“Too early to tell”'],
+          q: 'The lead time row has been red all year. The weekly chart with limits shows no signal. The owner says: “No signal, so note it and move on.” What do you answer?',
+          options: [
+            '“Then let’s find out now why the last month in particular was red.”',
+            '“Agreed, without a signal nothing needs to happen with this row.”',
+            '“True for this month. Who will lead a project to improve the level?”',
+            '“Have the limits calculated again, then the signal will show up.”',
           ],
-          why: 'The action line comes first. After that the chart decides whether there is a signal, and without enough points you don’t know yet.',
+          answer: '“True for this month. Who will lead a project to improve the level?”',
+          why: 'Without a signal you don’t look for the cause of one month. But a whole year in the red is not good enough as a level, and that calls for an improvement project with an owner. New limits solve nothing.',
         },
         {
           kind: 'all',
@@ -344,7 +354,7 @@ export default {
       terms: [
         { term: 'Monthly performance review', def: 'The plant manager’s monthly meeting on slow numbers and breakthrough objectives: trends, decisions, resources.' },
         { term: 'Bowling chart', def: 'A table with one row per objective and twelve monthly columns of plan and actual, coloured red or green.' },
-        { term: 'Year-to-date', def: 'The total or average from the start of the year up to now, compared with the plan for the same period.' },
+        { term: 'Year to date', def: 'The total or average from the start of the year up to now, compared with the plan for the same period.' },
         { term: 'Management by exception', def: 'Spending meeting time only on what is off track, plus results that look too good.' },
         { term: 'Countermeasure', def: 'A one-page response to a red row that needs action: gap, cause, action, owner, date and expected result.' },
       ],
@@ -375,14 +385,14 @@ export default {
             'These can be combined: work differently, add a crew and still say you expect less. Doing nothing and hoping for autumn is not a fifth way: then the decision falls in December, when there is nothing left to choose.',
           ],
           why: ['With four named ways someone chooses on purpose instead of hoping.', 'In June you can still change something. The later you choose, the fewer months a measure has left to work.'],
-          simpler: ['Think of a long drive where you are going to be late. You can take another route, get someone to help, ring to say you’ll be later, or move the appointment. Saying nothing and driving on is worst.', null],
+          simpler: ['Think of a long drive where you are going to be late. You can take another route, ask a colleague who is closer, ring to say you’ll be later, or move the appointment. Saying nothing and driving on is worst.', null],
           ask: ['r0'],
         },
         {
           id: 'numbers',
           title: 'Want, expect, give',
           teach: [
-            'Keep three numbers apart. What we want is the year goal: 1200. What we expect is the forecast if nothing changes. What we give it is the crews and the budget: four crews now.\n\nSome management books advise never to mix them up. That is an idea from practice, not a research result. How you set a goal is in the lesson “Targets people believe”.',
+            'Keep three numbers apart. What we want is the year goal: 1200. What we expect, the forecast, is an honest estimate of where we end up: at this pace 940. What we give it, the resources, is people and money: four crews now.\n\nIf you give it more, you estimate again. That does not change the goal.\n\nSome management books advise never to mix them up. That is an idea from practice, not a research result. How you set a goal is in the lesson “Targets people believe”.',
             'The chart adds up from January. The solid line is actual, up to June. The dashed line is the forecast: at this pace you reach 940. The level line is the year goal, 1200. So far about 80 came in a month. The goal needs more than 120 a month from July.',
           ],
           why: ['Put the goal down as the forecast and nobody sees the gap any more. Put the forecast down as the goal and the ambition is gone.', 'With the forecast as a dashed line next to the goal, you see the gap at a glance.'],
@@ -394,20 +404,20 @@ export default {
           id: 'change',
           title: 'When the goal may change',
           teach: [
-            'A goal may change when something it rested on is no longer true: a new rule from the council, a big customer leaving, a supplier going under. Not because it is hard.\n\nOnly whoever set the goal can change it. It happens openly: the old number stays visible, with the new one next to it, the reason and the date. Quietly adjusting is the expensive way.',
+            'A goal may change when something it rested on is no longer true: a new rule from the council, a big customer leaving, a supplier going under. Not because it is hard.\n\nAgree that only whoever set the goal, or is in charge of it now, changes it. That is a way of working from practice. It happens openly: the old number stays visible, with the new one next to it, the reason and the date. Quietly adjusting is the expensive way.',
             'You never change a goal yourself. You say what you see, first to your project lead, and together you put it to them.\n\nWhy quiet replanning goes wrong in projects is in Run (Replanning and reserves).',
           ],
           why: ['People who discover a shift for themselves start to distrust every figure. An open change can be explained and checked later.', 'The goal belongs to whoever set it, so that person needs to know what you see.'],
-          simpler: ['Think of a promise to paint the house before summer. If a new rule forbids painting the outside, you talk about it. If you just give up on it later, the other person feels fooled.', null],
+          simpler: ['Think of a promise to paint the house before summer. If a new rule forbids painting the outside, you talk about it. If you quietly let it drop, the other person feels fooled.', null],
           ask: ['r2', 'c0'],
         },
         {
           id: 'shift',
           title: 'Moving people or money',
           teach: [
-            'Moving something takes it away somewhere else. Have three things ready with each proposal: what it is estimated to bring, what is left undone because of it and until when, and who is in charge of those people or that money.\n\nIn the example: an extra crew from maintenance from August adds about 100 connections, so 1040 instead of 940. Maintenance that crew would have done is put back. The goal of 1200 stays out of reach.',
+            'Moving something takes it away somewhere else. Have three things ready with each proposal: what it is estimated to bring, what is left undone because of it and until when, and who is in charge of those people or that money.\n\nIn the example: an extra crew from maintenance from August adds about 100 connections, so 1040 instead of 940. Maintenance that crew would have done is put back. The goal of 1200 stays out of reach.\n\nSafety inspections stay. Ask the head of maintenance which ones those are.',
           ],
-          why: ['Whoever names only the gain lets the other person be startled later by what no longer gets done.'],
+          why: ['If you name only the gain, the other person gets a nasty surprise later about what no longer gets done.'],
           simpler: ['Think of a friend who comes to help you move house. Great for you, but that day his own job does not get finished. You agree that beforehand.'],
           ask: ['r3'],
         },
@@ -415,9 +425,9 @@ export default {
           id: 'practise',
           title: 'Practice: June',
           teach: [
-            'This is how to put it in June: first lay actual and forecast side by side, then say what working differently and moving people would bring, name what is still missing, and ask whoever set the goal to choose.',
+            'Bring it together with your project lead, and in a way that lets the other person choose. If you open by asking whether the goal may go down, you get a no before the facts are on the table.\n\nYou only know how much is missing once you count what you can still do yourselves. And that only means something once it is clear where things are heading now.',
           ],
-          why: ['In that order the other person chooses with all the facts on the table, and it does not look as if you have already given up on the goal.'],
+          why: ['That way the other person chooses with all the facts on the table, and it does not look as if you have already given up on the goal.'],
           simpler: ['Think of the mechanic who says: this is broken, this is what we can do, this is what will remain, what do you want? He does not decide for you.'],
           example: {
             kind: 'faded',
@@ -446,7 +456,7 @@ export default {
           options: [
             '“Then nobody knows what we will really reach. Keep both numbers.”',
             '“Fine, a forecast below the goal just takes the pressure off.”',
-            '“Fine, if we also roster the crews for 1200 connections.”',
+            '“Fine, then I’ll say in the notes that 1200 will be tight.”',
             '“Then let’s put the goal at 940, so that both of them agree.”',
           ],
           answer: '“Then nobody knows what we will really reach. Keep both numbers.”',
@@ -457,13 +467,13 @@ export default {
           q: 'A grid operator looks at its year goal in July. In which case is it best defensible to change the goal?',
           options: [
             'The first half went much worse than anyone had expected',
-            'A new council rule forbids digging for months on end',
+            'The substation for 400 connections will be ready a year late',
             'The crews find the goal discouraging and give up more often',
             'Another region chose a lower goal and does well with it',
           ],
-          answer: 'A new council rule forbids digging for months on end',
+          answer: 'The substation for 400 connections will be ready a year late',
           close: 'The first half went much worse than anyone had expected',
-          why: 'There something the goal rested on is no longer true. A disappointing half year first calls for working differently, moving people or openly expecting less.',
+          why: 'The goal counted on that substation, and it won’t be there this year. A disappointing half year first calls for working differently, moving people or openly expecting less.',
         },
         {
           kind: 'all',
@@ -481,7 +491,7 @@ export default {
         {
           kind: 'order',
           q: 'Put the sentences of a June conversation in the right order.',
-          items: ['“Up to June there are 40, at this pace we reach 85.”', '“One extra person and another way of working get us to about 95.”', '“That still leaves us 25 short of 120.”', '“You set the 120: does it stand, with 95 as the forecast?”'],
+          items: ['“Up to June there are 40, at this pace we reach 80.”', '“One extra person and another way of working get us to about 95.”', '“That still leaves us 25 short of 120.”', '“You set the 120: does it stand, with 95 as the forecast?”'],
           why: 'First where you stand and are heading, then what correcting brings, then what remains, and last the choice for whoever set the goal.',
         },
       ],
@@ -534,12 +544,12 @@ export default {
         {
           q: 'The monthly reviews go well. What does a quarterly review mainly add to them?',
           options: [
-            'Going through the decisions of then and choosing what goes on or stops',
+            'Going through past decisions and choosing what continues and what stops',
             'Adding up the three months, so senior management reads fewer pages',
             'Having the owners explain the red figures of the quarter once more',
             'Setting and dividing next year’s goals per department in advance',
           ],
-          answer: 'Going through the decisions of then and choosing what goes on or stops',
+          answer: 'Going through past decisions and choosing what continues and what stops',
           why: 'You already follow the figures each month. Three months later you can see whether a decision did what you expected of it, and learn from that.',
         },
       ],
@@ -548,7 +558,7 @@ export default {
           id: 'question',
           title: 'A different question',
           teach: [
-            'The monthly review asks: where is the number heading? The quarterly review asks: what did we decide, did it do what we expected, and what do we do now?\n\nThe managers chair it and judge their own decisions. You prepare the list, with your project lead looking over it. This way of working comes from practice. That it improves results has not been shown.',
+            'The monthly review asks: where is the number heading? The quarterly review asks: what did we decide, did it do what we expected, and what do we do now? Big new choices are made in this meeting too (lesson “Which meeting for what?”); this lesson is about looking back.\n\nThe managers chair it and judge their own decisions. You prepare the list, with your project lead looking over it. This way of working comes from practice. That it improves results has not been shown.',
           ],
           why: ['Whoever looks only at figures does not learn whether his own choices worked. Then you make the same kind of choice again in the same way.'],
           simpler: ['Think of cooking for guests. Afterwards you ask not only whether it tasted good, but whether next time you would choose this recipe and this shop again.'],
@@ -556,13 +566,26 @@ export default {
         },
         {
           id: 'list',
-          title: 'The list of decisions',
+          title: 'Five boxes per decision',
           teach: [
-            'Make a list of last quarter’s decisions. For each one: what was decided, when and by whom, what we knew then, what we expected and when that would show, and what has come out so far.\n\nTake it from the decision log and the minutes, not from memory. See Run (Getting decisions made).',
-            'No expectation written down? Say so honestly and don’t make one up afterwards. Do write down what you expect for the next decision.\n\nExample: an extra fitter on the night shift. 8 April, head of maintenance. Known then: machines stood still for long at night. Expected: shorter stops before July. So far: too few nights measured.',
+            'Make a list of last quarter’s decisions. Each decision is one row of the list, with five boxes: Decision, When and who, Known then, Expected and So far. Under Expected, also put when it should show.\n\nTake it from the team’s decision log, where each decision is noted at once, and from the minutes. Not from memory. See Run (Getting decisions made).',
+            'The table gives an example, with the boxes below each other. Extra check on line 3. 14 April, quality manager. Known then: six complaints in March. Expected: three at most in June. So far: six in June.\n\nNo expectation written down? Say so honestly and don’t make one up afterwards. Do write down what you expect for the next decision.',
           ],
-          why: ['With the same boxes for each decision you can fairly lay them side by side later.', 'Whoever writes it down from memory afterwards makes the expectation neater than it was.'],
-          simpler: ['Think of a bet with a friend. If you write down your prediction beforehand, nobody can say later that he knew all along.', null],
+          why: [
+            'With the same boxes for each decision you can fairly lay them side by side later.',
+            'Whoever writes it down from memory afterwards makes the expectation neater than it was.',
+          ],
+          simpler: [
+            'Think of a bet with a friend. If you write down your prediction beforehand, nobody can say later that he knew all along.',
+            null,
+          ],
+          pictures: [{ id: 'perf.rhythm.quarter.row', alt: 'Table with the five boxes of one decision: extra check on line 3, 14 April, six complaints in March, three at most expected, six in June.' }],
+          example: {
+            kind: 'faded',
+            text: 'Made-up example. The minutes of 8 April say: “From May the head of maintenance puts an extra fitter on the night shift. At night machines now wait 50 minutes for help on average. By the end of June that must be under 30.” On 30 June it is 35 minutes.',
+            ask: 'Turn this into one decision for the list, box by box. Write it down or say it aloud.',
+            reveal: 'Decision: extra fitter on the night shift. When and who: 8 April, head of maintenance. Known then: 50 minutes’ wait for help at night. Expected: under 30 minutes, end of June. So far: 35 minutes on 30 June.\n\nDid you write “nearly there” or “failed”? Take it out. The verdict is up to the managers.',
+          },
           ask: ['r1', 'c0'],
         },
         {
@@ -570,15 +593,16 @@ export default {
           title: 'Would we do it again?',
           teach: [
             'For each decision the managers ask: would we decide this again like this, with what we knew then? The answers: yes, no, yes but differently, or too early to say, with a date.\n\nA good decision can turn out badly. More about that is in Variation and decisions (Deciding under pressure).',
+            'Take the check on line 3. There were as many complaints as before. Still you start in April: what did we know then? Only after that: what do we expect from three more months?\n\nYou and your project lead do not say whether the decision was good. The managers choose: carry on with a date, do it differently or stop.',
           ],
-          why: ['If you judge only by the outcome, nobody dares to decide anything that could go wrong.'],
-          simpler: ['Think of taking an umbrella because rain was forecast. If it then stayed dry all day, taking it with you was still smart.'],
-          example: {
-            kind: 'faded',
-            text: 'Made-up example. On the list: an extra check on line 3, decided in April after complaints. Expected: fewer complaints before July. So far: the same number of complaints, as of 30 June. A department head says: “Oh, just let it run.”',
-            ask: 'Which question do you put to the managers?',
-            reveal: 'Ask first: what did we know in April, and would we do it again on that basis? Perhaps yes. Then: what do we expect from three more months, if nothing has moved so far?\n\nYou don’t say whether the decision was good. You put the row down and let them choose: carry on with a date, do it differently or stop.',
-          },
+          why: [
+            'If you judge only by the outcome, nobody dares to decide anything that could go wrong.',
+            'That way the verdict stays with whoever took the decision, and is not a grade from outside.',
+          ],
+          simpler: [
+            'Think of taking an umbrella because rain was forecast. If it then stayed dry all day, taking it with you was still smart.',
+            null,
+          ],
           ask: ['r2', 'c1'],
         },
         {
@@ -630,17 +654,15 @@ export default {
           why: 'The row records what was decided, what was known, what was expected and what shows so far. A verdict afterwards or your own preference does not belong in it.',
         },
         {
-          kind: 'best',
-          q: 'An extra supplier disappointed: it went bankrupt, and nobody could know that then. A manager says: “Bad decision.” What is the best question?',
-          options: [
-            '“What did we know then, and would we do it again on that?”',
-            '“Who failed to check that supplier well enough at the time?”',
-            '“What do we do now with our suppliers to secure the deliveries?”',
-            '“Now that we know how it ended: would we do it once more?”',
+          kind: 'match',
+          q: 'The managers go through four decisions. Match each sentence to the answer it gives to “would we do it again?”',
+          pairs: [
+            ['“The supplier went bankrupt. Nobody could have known that, and it was the best choice at the time.”', 'Yes'],
+            ['“In March we already knew that machine was going. We should not have spent anything more on it.”', 'No'],
+            ['“An extra planner was right, but we already knew then that things got stuck in purchasing.”', 'Yes, but differently'],
+            ['“The new layout has only been running for two weeks. We look on 1 September.”', 'Too early to say'],
           ],
-          answer: '“What did we know then, and would we do it again on that?”',
-          close: '“What do we do now with our suppliers to secure the deliveries?”',
-          why: 'Securing the deliveries matters too, but it does not answer whether the decision was good. You judge that with what was known then, not with the outcome.',
+          why: 'You judge with what was known then. A bad ending does not make a good choice wrong. What you already knew then and did not use does count. And too early to say is fine, with a date.',
         },
         {
           q: 'The goal “fewer rush orders” was there because one customer often asked for rush jobs. That customer left in May. What do you propose?',
@@ -668,7 +690,7 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Match each note to the column of the decision list.',
+          q: 'Match each note to the box it belongs in.',
           pairs: [
             ['“Extra planner on requests, from 1 May”', 'Decision'],
             ['“Requests were waiting three weeks”', 'Known then'],
