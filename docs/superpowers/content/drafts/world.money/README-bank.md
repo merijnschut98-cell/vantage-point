@@ -39,3 +39,14 @@ Facts in an item rest on the lesson sentence named in the table (sources of the 
 | b20 | debt | 3 | best | wat voorstanders van obligaties kopen door de ECB zouden zeggen | lesson bonds: “Anderen, zoals De Grauwe en Ji, vonden dat een flink deel van de sprong door paniek kwam, en ook dat beleggers ineens wel op hoge schulden gingen letten.” |
 | b21 | debt | 4 | best | wat ontbreekt: rente naast groei | lesson burden: “Een vuistregel: kijk naar de rente naast de groei.” |
 | b22 | debt | 4 | mc | Reinhart en Rogoff na de rekenfout: niet alles weg | lesson burden: “In hun herstelde cijfers groeiden die landen nog steeds het traagst, maar de diepe val was weg.” |
+| b23 | trade | 1 | mc, playful | comparatief voordeel op kantoor (speels) | lesson swap: “Het draait om het comparatieve voordeel: niet wie het snelst is, maar wie voor een taak het minst andere werk laat liggen.” |
+| b24 | trade | 1 | gap | zwaartekrachtmodel herkennen | lesson swap: “Jan Tinbergen beschreef in 1962 een patroon dat het zwaartekrachtmodel is gaan heten: twee landen handelen meer naarmate hun economieën groter zijn, en minder naarmate ze verder van elkaar liggen.” |
+| b25 | trade | 1 | all | uitvoer van goederen en diensten herkennen | lesson swap: “Uitvoer is wat een land aan het buitenland verkoopt, invoer wat het daar koopt.” |
+| b26 | trade | 2 | mc, chart | grafiek: doorverkoop geeft omzet, eigen product geeft meer verdiensten | Chart: invented practice data, no outside fact |
+| b27 | trade | 2 | mc, sum | wie draagt de heffing bij gedeeltelijk doorberekenen (simpele som) | lesson tariffs: “Daarna is de vraag wie het echt draagt: de buitenlandse verkoper die zijn prijs verlaagt, de importeur of de koper in de winkel.” |
+| b28 | trade | 2 | mc | vrijhandelszone: eigen buitentarief vraagt controle op herkomst | lesson tariffs: “Een vrijhandelszone is losser: de leden heffen onderling niets, maar ieder kiest zelf zijn tarief voor de rest.” |
+| b29 | trade | 3 | best | overbruggen met voorraad terwijl een tweede bron wordt gekeurd | lesson shocks: “Je kunt een schok opvangen met meer voorraad, met een tweede leverancier of door dichterbij te kopen.” |
+| b30 | trade | 3 | match | Kraljic-vakken toepassen | lesson shocks: “Peter Kraljic stelde in 1983 voor inkoop in te delen op twee assen: hoeveel het voor je winst betekent en hoe groot het leveringsrisico is.” |
+| b31 | trade | 3 | mc | wat een voorstander van de Chips Act over het OESO-model zou zeggen | lesson shocks: “Gericht een paar kritieke producten beschermen is daarmee niet getest.” |
+| b32 | trade | 4 | all | wat maakt een schakel tot chokepoint | lesson geo: “Zo'n schakel heet een chokepoint: wie hem beheerst, kan anderen de toegang ontzeggen.” |
+| b33 | trade | 4 | best | China-schok: periode en landsaldo verbergen verlies op plekken | lesson geo: “Per saldo: 0,2 tot 0,3 miljoen banen minder tot 2007, en tot 2011 ongeveer in evenwicht.” |
