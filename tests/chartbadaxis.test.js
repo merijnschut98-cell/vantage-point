@@ -45,6 +45,7 @@ const BAD = [
   ['without its name', (c) => { delete c.badAxis.label; }, 'badAxis label needs text in nl and en'],
   ['with markup in its name', (c) => { c.badAxis.label = { nl: '<i>', en: 'a' }; }, 'badAxis label may not contain < or >'],
   ['with an unknown field', (c) => { c.badAxis.cut = true; }, 'badAxis has an unknown field cut'],
+  ['with two long units', (c) => { c.axis.unit = c.badAxis.unit = { nl: 'twaalf tekens', en: 'twelve chars' }; }, 'badAxis: the units of the two axes are over 22 characters together'],
   ['with another number of steps', (c) => { c.badAxis.max = 33; }, 'badAxis needs as many whole steps as axis, so that both share the grid lines'],
   ['with numbers that need decimals', (c) => { c.badAxis = { ...c.badAxis, min: 29, max: 34.5, step: 1.1 }; }, 'badAxis numbers need more decimals'],
   ['with long numbers', (c) => { c.badAxis = { ...c.badAxis, min: 0, max: 5000000, step: 1000000 }; }, 'badAxis numbers are longer than 6 characters; use a larger unit'],

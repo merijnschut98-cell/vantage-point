@@ -312,6 +312,8 @@ export function checkChart(pic, at, errs) {
     only(b, ['min', 'max', 'step', 'unit', 'label'], 'badAxis');
     label(b.label, 16, 'badAxis label', false);
     if ('unit' in b) label(b.unit, 14, 'badAxis unit', false);
+    // both units stand on one line, one from each side
+    if (['nl', 'en'].some((l) => `${(p.axis.unit || {})[l] || ''}${(b.unit || {})[l] || ''}`.length > 22)) e('badAxis: the units of the two axes are over 22 characters together');
     const own = (b.max - b.min) / b.step;
     if (!whole(own) || Math.round(own) !== Math.round(steps)) { e('badAxis needs as many whole steps as axis, so that both share the grid lines'); return false; }
     if (Math.max(...ticksOf(b).map((v) => fmtValue(p, v, 'en').length)) > 6) e('badAxis numbers are longer than 6 characters; use a larger unit');
