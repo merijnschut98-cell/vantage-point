@@ -1586,7 +1586,7 @@ export default {
         },
         {
           q: 'What do you sort a Pareto chart of downtime by?',
-          hint: 'The aim is to see which cause costs you most. A stop of an hour and a stop of two minutes do not weigh the same then.',
+          hint: 'A stop of an hour and a stop of two minutes do not weigh the same. So what do you want to see?',
           options: ['The number of stops per cause', 'The date of the first report', 'The machine with the most operators', 'The minutes lost per cause'],
           answer: 'The minutes lost per cause',
           why: 'Lost time is what costs output. Many short stops can cost more time than one long one.',
@@ -1611,7 +1611,7 @@ export default {
         },
         {
           q: 'What belongs on an hourly board next to the line?',
-          hint: 'Someone from the next shift walks past and wants to see in ten seconds whether things go well, and if not, why.',
+          hint: 'The next shift wants to see in ten seconds whether things go well, and if not, why.',
           options: ['The OEE of the whole month, per machine and per shift', 'Per hour the plan, the actual count and a short reason when behind', 'The names of the operators who made too little that hour', 'The maintenance schedule for the line for the coming year'],
           answer: 'Per hour the plan, the actual count and a short reason when behind',
           why: 'The hourly board shows in the same shift where it goes wrong, so you can still correct.',

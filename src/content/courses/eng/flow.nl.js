@@ -1586,7 +1586,7 @@ export default {
         },
         {
           q: 'Waarop sorteer je een pareto-diagram van stilstand?',
-          hint: 'Het doel is zien welke oorzaak je het meeste kost. Een stop van een uur en een stop van twee minuten tellen dan niet even zwaar.',
+          hint: 'Een stop van een uur en een stop van twee minuten tellen niet even zwaar. Wat wil je dus zien?',
           options: ['Op het aantal stops per oorzaak', 'Op de datum van de eerste melding', 'Op de machine met de meeste operators', 'Op de verloren minuten per oorzaak'],
           answer: 'Op de verloren minuten per oorzaak',
           why: 'Verloren tijd is wat output kost. Veel korte stops kunnen meer tijd kosten dan één lange.',
@@ -1611,7 +1611,7 @@ export default {
         },
         {
           q: 'Wat hoort op een uurbord naast de lijn?',
-          hint: 'Iemand van de volgende ploeg loopt langs en wil in tien seconden zien of het goed gaat, en zo niet waardoor.',
+          hint: 'De volgende ploeg wil in tien seconden zien of het goed gaat, en zo niet waardoor.',
           options: ['De OEE van de hele maand, per machine en per dienst', 'Per uur het plan, het aantal en een korte reden bij achterstand', 'De namen van de operators die dat uur te weinig maakten', 'Het onderhoudsschema voor de lijn voor het komende jaar'],
           answer: 'Per uur het plan, het aantal en een korte reden bij achterstand',
           why: 'Het uurbord laat in dezelfde dienst zien waar het misloopt, zodat je kunt bijsturen.',
