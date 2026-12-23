@@ -39,12 +39,19 @@ test('no other file in the app keeps its own list of the subjects', () => {
   assert.deepEqual(chain.sort(), ['content/courses/validate.js', 'core/tour.js'], 'validate: which subjects need a pushback; tour: the two that are always listed');
 });
 
-test('the six modules are coming, four topics and 16 lessons each', () => {
+test('Money is written, the other five are coming, four topics and 16 lessons each', () => {
   assert.deepEqual(world.map((m) => m.id), ['how', 'earth', 'money', 'power', 'business', 'history'].map((x) => `world.${x}`));
   for (const m of world) {
-    assert.ok(isComing(m), m.id);
-    assert.equal(m.comingTopics.length, 4, m.id);
-    assert.deepEqual([m.topics, m.lessons, m.questions], [[], [], {}], m.id);
+    if (m.id === 'world.money') {
+      assert.ok(!isComing(m) && !m.comingTopics);
+      assert.equal(m.topics.length, 4);
+      assert.equal(m.lessons.length, 16);
+      assert.match(m.checkBy, /^\d{4}-\d{2}-\d{2}$/);
+    } else {
+      assert.ok(isComing(m), m.id);
+      assert.equal(m.comingTopics.length, 4, m.id);
+      assert.deepEqual([m.topics, m.lessons, m.questions], [[], [], {}], m.id);
+    }
     assert.ok(TRACKS.world.includes(m.track), m.id);
     for (const lang of ['nl', 'en']) assert.ok(m.title[lang] && m.blurb[lang] && STRINGS[lang][`track_${m.track}`], `${m.id} ${lang}`);
   }
@@ -71,13 +78,14 @@ test('history has its four topics and stands last, in the second zone', () => {
   assert.deepEqual(FIELDS.find((f) => f.id === 'world.field.works').modules, ['world.how', 'world.earth']);
 });
 
-test('a coming world module loads empty, its openers file is empty, and each has an intro text', async () => {
-  assert.deepEqual(await loadModule('world', 'world.money', 'nl'), { lessons: [] });
-  assert.deepEqual(await loadOpeners('world'), {});
+test('a coming world module loads empty, the openers are of Money only, and each has an intro text', async () => {
+  assert.deepEqual(await loadModule('world', 'world.how', 'nl'), { lessons: [] });
+  for (const lang of ['nl', 'en']) assert.equal((await loadModule('world', 'world.money', lang)).lessons.length, 16, lang);
+  assert.deepEqual(Object.keys(await loadOpeners('world')).sort(), ['debt', 'growth', 'inflation', 'trade'].map((t) => `world.money/${t}`).sort());
   const texts = await loadIntroTexts();
   for (const m of world) for (const lang of ['nl', 'en']) assert.equal(texts[m.id][lang].length, 2, `${m.id} ${lang}`);
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-  for (const f of ['maps/world.js', 'openers.world.js']) assert.ok(sw.includes(`'src/content/courses/${f}'`), f);
+  for (const f of ['maps/world.js', 'openers.world.js', 'world/money.nl.js', 'world/money.en.js', 'pictures/world.money.js']) assert.ok(sw.includes(`'src/content/courses/${f}'`), f);
 });
 
 test('nothing on screen shows it: bar, start screen, tour, shown subjects and a remembered choice', () => {
@@ -142,6 +150,21 @@ test('a world title is also kept inside courses.world, and comes back from there
   assert.deepEqual(mergeStates(reload(defaultState()), cloud).titles.world, { rank: 2, ts: 7 });
   // nothing is written for a subject without a title
   assert.equal('title' in reload(defaultState()).courses.world, false);
+});
+
+// Money is written but the subject is not on the bar: nothing of it may show before the subject opens.
+test('a written module of a subject that is not on screen stays out of every list', async () => {
+  const { pickableModules } = await import('../src/core/realweek.js');
+  const { newBadges } = await import('../src/core/badges.js');
+  const { newLookBacks } = await import('../src/core/lookback.js');
+  const fresh = defaultState();
+  assert.ok(!shownSubjects().flatMap((s) => pickableModules(s)).some((m) => m.subject === 'world'));
+  const cards = today.startCards(fresh, '2026-12-23', nl, 'nl', Date.parse('2026-12-23T12:00:00Z'));
+  assert.doesNotMatch(JSON.stringify(cards), /world\./);
+  assert.doesNotMatch(JSON.stringify(awardFlair(fresh, 1)), /"world\.money|"tier"/);
+  assert.deepEqual(newBadges(fresh, 1), []);
+  assert.doesNotMatch(JSON.stringify(newLookBacks(fresh)), /world\./);
+  assert.ok(!tourModel(null).some((s) => JSON.stringify(s).includes('world.money')));
 });
 
 test('a coming subject earns no title or medal, and a world id names its subject', () => {

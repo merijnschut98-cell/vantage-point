@@ -613,14 +613,16 @@ export const MODULES = [
       { id: 'people', title: { en: 'People and cities', nl: 'Mensen en steden' } },
     ],
     topics: [], lessons: [], questions: {} },
-  { id: 'world.money', subject: 'world', track: 'society', level: 1, coming: true, title: { en: 'Money and the economy', nl: 'Geld en economie' }, blurb: { en: 'Inflation, interest, growth and trade: what lies behind the economic news.', nl: 'Inflatie, rente, groei en handel: wat er achter het economische nieuws zit.' },
-    comingTopics: [
-      { id: 'inflation', title: { en: 'Money and inflation', nl: 'Geld en inflatie' } },
-      { id: 'debt', title: { en: 'Interest, debt and the state', nl: 'Rente, schuld en de staat' } },
-      { id: 'growth', title: { en: 'Growth and work', nl: 'Groei en werk' } },
-      { id: 'trade', title: { en: 'Trade', nl: 'Handel' } },
+  { id: 'world.money', subject: 'world', track: 'society', level: 1, checkBy: '2027-03-01', title: { en: 'Money and the economy', nl: 'Geld en economie' }, blurb: { en: 'Inflation, interest, growth and trade: what lies behind the economic news.', nl: 'Inflatie, rente, groei en handel: wat er achter het economische nieuws zit.' },
+    topics: [
+      { id: 'inflation', title: { en: 'Money and inflation', nl: 'Geld en inflatie' }, levels: ['world.money.money', 'world.money.measure', 'world.money.ecb', 'world.money.tradeoffs'] },
+      { id: 'debt', title: { en: 'Interest, debt and the state', nl: 'Rente, schuld en de staat' }, levels: ['world.money.loan', 'world.money.budget', 'world.money.bonds', 'world.money.burden'] },
+      { id: 'growth', title: { en: 'Growth and work', nl: 'Groei en werk' }, levels: ['world.money.gdp', 'world.money.cycle', 'world.money.wages', 'world.money.broad'] },
+      { id: 'trade', title: { en: 'Trade', nl: 'Handel' }, levels: ['world.money.swap', 'world.money.tariffs', 'world.money.shocks', 'world.money.geo'] },
     ],
-    topics: [], lessons: [], questions: {} },
+    lessons: ['world.money.money', 'world.money.measure', 'world.money.ecb', 'world.money.tradeoffs', 'world.money.loan', 'world.money.budget', 'world.money.bonds', 'world.money.burden', 'world.money.gdp', 'world.money.cycle', 'world.money.wages', 'world.money.broad', 'world.money.swap', 'world.money.tariffs', 'world.money.shocks', 'world.money.geo'],
+    questions: { 'world.money.money': 6, 'world.money.measure': 6, 'world.money.ecb': 6, 'world.money.tradeoffs': 6, 'world.money.loan': 6, 'world.money.budget': 6, 'world.money.bonds': 6, 'world.money.burden': 8, 'world.money.gdp': 6, 'world.money.cycle': 6, 'world.money.wages': 6, 'world.money.broad': 6, 'world.money.swap': 6, 'world.money.tariffs': 6, 'world.money.shocks': 6, 'world.money.geo': 6 },
+    parts: { 'world.money.money': ['use', 'bank', 'basket', 'slower', 'power'], 'world.money.measure': ['weights', 'home', 'yours', 'causes', 'index'], 'world.money.ecb': ['goal', 'lever', 'chain', 'pace', 'shock'], 'world.money.tradeoffs': ['who', 'two', 'target', 'cause', 'limits', 'wage'], 'world.money.loan': ['price', 'compound', 'repay', 'mortgage', 'compare'], 'world.money.budget': ['income', 'gap', 'ratio', 'loans', 'interest'], 'world.money.bonds': ['bond', 'price', 'spread', 'panic', 'ecb', 'rules'], 'world.money.burden': ['growth', 'cheap', 'limit', 'print', 'money', 'wtp', 'switch', 'debate'], 'world.money.gdp': ['value', 'total', 'real', 'outside', 'head'], 'world.money.cycle': ['recession', 'revise', 'jobless', 'hour', 'growth'], 'world.money.wages': ['room', 'share', 'dispute', 'barber', 'tight'], 'world.money.broad': ['blind', 'broad', 'picture', 'one', 'client'], 'world.money.swap': ['flows', 'why', 'compare', 'near', 'winners'], 'world.money.tariffs': ['duty', 'block', 'reason', 'hub', 'reexport', 'price'], 'world.money.shocks': ['shock', 'buffer', 'kraljic', 'reshore', 'sanctions', 'judge'], 'world.money.geo': ['chokepoint', 'controls', 'china', 'depend', 'jobs', 'weigh'] } },
   { id: 'world.power', subject: 'world', track: 'society', level: 2, coming: true, title: { en: 'Power and politics', nl: 'Macht en politiek' }, blurb: { en: 'Who decides in the Netherlands, in Europe and in the world, and by which rules.', nl: 'Wie beslist in Nederland, in Europa en in de wereld, en volgens welke regels.' },
     comingTopics: [
       { id: 'netherlands', title: { en: 'Governing the Netherlands', nl: 'Nederland bestuurd' } },
