@@ -3007,7 +3007,7 @@ export default {
             'A new version of the controller with an autotuner',
           ],
           answer: 'A loop health KPI, an owner and planned valve work',
-          why: 'Valves wear and products change, so a one-off action decays. What lasts is a number somebody reviews monthly, an owner who steers on it and valve work that is planned.',
+          why: 'Valves wear and products change, so a one-off action decays. What lasts is a number somebody reviews monthly, an owner who acts on it and valve work that is planned.',
         },
       ],
       practice: [

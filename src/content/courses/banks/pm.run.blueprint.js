@@ -79,7 +79,7 @@ export default {
       ),
       4: L(
         ['De communicatielast van een groep berekenen en een overlegsysteem voor werkstromen ontwerpen.', 'Sturen op de afhankelijkheden en een groene werkstroom niet voor een groen geheel houden.'],
-        ['Calculate the communication load of a group and design a meeting system for workstreams.', 'Steer on dependencies and not mistake green workstreams for a green whole.'],
+        ['Calculate the communication load of a group and design a meeting system for workstreams.', 'Manage the dependencies and not mistake green workstreams for a green whole.'],
         ['Het aantal communicatielijnen groeit evenredig met het team', 'Extra mensen op een laat project maken het sneller af', 'Het leidersoverleg bespreekt de details van elke werkstroom', 'Als alle werkstromen groen zijn, is het programma groen'],
         ['The number of communication channels grows in proportion to the team', 'Extra people on a late project finish it sooner', 'The leads’ meeting covers the details of each workstream', 'If all workstreams are green, the programme is green'],
       ),

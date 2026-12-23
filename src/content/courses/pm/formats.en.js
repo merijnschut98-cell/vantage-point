@@ -382,7 +382,7 @@ export default {
         },
         {
           q: 'The end of your 60-minute kick-off is in sight. Which five things must now be settled?',
-          hint: 'Think of Monday morning: what does everyone need to know to get started?',
+          hint: 'Count for each list how many of its items the people in the room can settle themselves.',
           options: [
             'A goal sentence, the roles, the meeting rhythm, working agreements and the first three actions',
             'The project plan, the schedule, the budget, the risk list and the first report',
@@ -1448,7 +1448,7 @@ export default {
         },
         {
           q: 'Your three-hour brown paper session is ending and the as-is hangs on the wall. What do you do last, still in the session itself?',
-          hint: 'Soon everyone leaves and the paper comes off the wall. What do you want to be sure of by then?',
+          hint: 'Think about what is only possible while these people are still in the room.',
           options: [
             'Walk through the map from left to right together once more and photograph it',
             'Draw the to-be straight away, while everyone is still there',
@@ -1602,7 +1602,7 @@ export default {
       pre: [
         {
           q: 'A process is carried out by 18 people at three sites, two hours’ travel apart. The sponsor wants one brown paper session in one room. What is the biggest problem?',
-          hint: 'One big session needs everyone in one place. What does that cost here, and what else could work?',
+          hint: 'Set the numbers in the question against what you know about a brown paper session.',
           options: [
             'The three to five metres of paper is too short for three sites',
             'One wall holds six to twelve people and the group must travel for it',
@@ -2444,7 +2444,7 @@ export default {
       recall: [
         {
           q: 'During the five minutes of silent writing the private mode is on. What does that prevent?',
-          hint: 'Suppose everyone watches while the first note goes up. What do the others do then?',
+          hint: 'Private mode only changes who sees what, and when. Check each option against that.',
           options: [
             'That a participant accidentally deletes the notes of someone else on the board',
             'That a first visible idea steers the ideas of the others',
@@ -3278,7 +3278,7 @@ export default {
       practice: [
         {
           q: 'A colleague says: “The figures in the report are clear, a gemba walk adds nothing.” What do you answer?',
-          hint: 'A report sums up what someone measured. What do you only see when you stand there yourself?',
+          hint: 'Trace a figure back: who writes down what, and when, before it lands in a report?',
           options: [
             'You are right, a report is more accurate than looking',
             'Figures show what is reported; on the floor you see what really happens',
