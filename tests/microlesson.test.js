@@ -346,3 +346,52 @@ test('the extras show once: not on an earlier part, nor on a teach block with th
   assert.deepEqual(extras(early.root), [0, 0, 0]);
   early.stop();
 });
+
+// Outside the reel "Verder" replaces the card it sat under: the new card takes focus, as a reel card does.
+const trackFocus = () => {
+  const proto = Object.getPrototypeOf(document.createElement('div'));
+  const orig = proto.focus;
+  proto.focus = function focus() { document.activeElement = this; };
+  return () => { proto.focus = orig; document.activeElement = null; };
+};
+
+test('after Verder the new step takes focus, through the questions to the lesson end; opening takes none', async () => {
+  const restore = trackFocus();
+  try {
+    const { app } = fakeApp(withParts(done('push', 'kwh', 'ledger')));
+    const root = document.createElement('div');
+    renderLesson(app, params, root);
+    await tick();
+    assert.equal(document.activeElement, null, 'on opening the screen title keeps the focus app.go gave it');
+    const card = () => root.querySelector('.lesson-done') || root.querySelector('.card');
+    const seen = new Set();
+    for (let i = 0; i < 40 && !root.querySelector('.lesson-done'); i++) {
+      // a tap on an answer redraws inside the quiz; only the steps the lesson draws are counted
+      const answering = !!root.querySelector('.quiz-card') || !!root.querySelector('.quiz-review');
+      document.activeElement = null;
+      const num = root.querySelector('.quiz-num'); // the guess back, a number
+      if (num) { num.value = String(all.find((x) => x.q === root.querySelector('.quiz-q').textContent).number); primary(root).click(); }
+      else if (root.querySelector('.kind-order')) {
+        for (const it of all.find((x) => x.q === root.querySelector('.quiz-q').textContent).items) [...root.querySelectorAll('.order-pool .order-item')].find((b) => b.textContent.endsWith(it)).click();
+        root.querySelector('.quiz-check').click();
+      } else if (root.querySelector('.kind-match')) {
+        const pick = (col, text) => [...root.querySelectorAll('.match-col')[col].querySelectorAll('.match-item')].find((b) => b.textContent.endsWith(text)).click();
+        for (const [a, b] of all.find((x) => x.q === root.querySelector('.quiz-q').textContent).pairs) { pick(0, a); pick(1, b); }
+        root.querySelector('.quiz-check').click();
+      } else if (root.querySelector('.kind-gap')) {
+        const q = all.find((x) => x.kind === 'gap' && x.text && root.textContent.includes(x.text.split('___')[0]));
+        [...root.querySelectorAll('.gap-chip')].find((b) => b.textContent === q.accept[0]).click();
+        root.querySelector('.quiz-check').click();
+      } else if (root.querySelector('.quiz-card')) answerQuestion(root);
+      else if (root.querySelector('.quiz-review')) root.querySelector('.quiz-review .btn-primary').click();
+      else primary(root).click();
+      await tick();
+      if (answering && !root.querySelector('.lesson-done')) continue;
+      seen.add(card().className);
+      assert.equal(document.activeElement, card(), `focus is on ${card().className}`);
+      assert.equal(card().getAttribute('tabindex'), '-1');
+    }
+    assert.ok(root.querySelector('.lesson-done'));
+    assert.ok(seen.size >= 3, [...seen].join(' | '));
+  } finally { restore(); }
+});
