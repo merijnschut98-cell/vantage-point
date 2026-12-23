@@ -960,3 +960,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review practice test perf.variation | opus | 29 | 5.1 min | 239k | 9 Important, exact texts |
 | 2026-12-23 | fix practice test perf.variation | sonnet | - | - | - | merged |
 | 2026-12-23 | draft perf.dashboards charts | sonnet | 37 | 8.7 min | 293k | in review |
+| 2026-12-23 | apply app-update design review | sonnet | - | - | - | 39 worker tests pass in a scratch build |
+| 2026-12-23 | draft perf.dashboards notation | sonnet | 45 | 8 min | 297k | in review |
+| 2026-12-23 | review perf.dashboards charts | opus | 45 | 7.9 min | 316k | 19 Important, exact texts |
