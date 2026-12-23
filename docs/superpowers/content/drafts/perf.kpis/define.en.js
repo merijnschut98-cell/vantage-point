@@ -79,7 +79,7 @@ export default {
           why: 'With two correct calculations the difference lies in the rule. An average of the two hides that, and who updated the data last does not explain a steady gap.',
         },
         {
-          q: 'Which four questions does an operational definition of a number answer?',
+          q: 'Which four questions does an operational definition of a number answer?', hint: 'Think of everything two people who measure could disagree about.',
           options: ['Who calculates it, who checks it, who reports it, who decides on it?', 'What counts and what not, how do you count, when, and from which source does the data come?', 'What is the number’s target, who owns it, what is the limit, which action follows?', 'What does measuring cost, how long does it take, who pays, what does it yield?'],
           answer: 'What counts and what not, how do you count, when, and from which source does the data come?',
           why: 'The definition fixes how the number comes about. Target, owner and limit belong on the KPI card, but they do not make two people arrive at the same number.',
@@ -222,7 +222,7 @@ export default {
           title: 'Rewriting history or not',
           teach: [
             'There are three ways to keep the series readable. Restating: you recalculate the old years with the new rule, from the raw data. A new series: you start over and say honestly that old and new cannot be compared. Or let both series run until the old target is finished.\n\nYou choose by what you still have and what you want to do with it.',
-            'Restating is only possible if the raw data still exists, such as the times of the call and the restoration, and not just the outcome per week. Never adjust past numbers by hand. Label restated numbers “restated with the new rule” and add the date.\n\nIf the raw data is gone, start a new series and say so.',
+            'Restating is only possible if the raw data still exists, such as the times of the call and the restoration, and not just the result per week. Never adjust past numbers by hand. Label restated numbers “restated with the new rule” and add the date.\n\nIf the raw data is gone, start a new series and say so.',
           ],
           why: [
             'Each way trades something: restating gives a long series but costs work and needs raw data. Starting anew is honest and cheap, but you lose the trend.',
@@ -481,7 +481,7 @@ export default {
       said: 'What you hear in projects: “Which number is the right one now? The one in the management report or the one in our own dashboard?”',
       recall: [
         {
-          q: 'An entry in a KPI dictionary holds something extra compared with the KPI card of a team. What is it?',
+          q: 'An entry in a KPI dictionary holds something extra compared with the KPI card of a team. What is it?', hint: 'Think of what you need when a definition changes later.',
           options: ['A target for next year and an action limit for the number', 'A version number, the effective date and what changed', 'A chart of the last five years with the trend', 'The names of the people who look at the number'],
           answer: 'A version number, the effective date and what changed',
           why: 'The dictionary is the card with a history. Target and action limit are already on the card, and a chart or a list of viewers does not belong there.',

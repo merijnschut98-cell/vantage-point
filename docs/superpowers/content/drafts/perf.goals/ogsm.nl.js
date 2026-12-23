@@ -354,7 +354,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit hoe je met een klant van een Objective naar acties komt.',
       terms: [
-        { term: 'Actieplan', def: 'De acties onder elke Strategy, met wat, wie en voor wanneer.' },
+        { term: 'Actieplan', def: 'De acties met wat, wie en voor wanneer, in OGSM onder elke Strategy.' },
         { term: 'Voorlopend cijfer', def: 'Een cijfer dat eerder beweegt dan het Goal, zodat je nog kunt bijsturen.' },
         { term: '“Nee”-lijst', def: 'De routes die een team bewust niet neemt.' },
       ],

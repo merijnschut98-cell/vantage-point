@@ -179,7 +179,7 @@ export default {
           title: 'Je eerste zin',
           teach: [
             'Begin op de afgesproken tijd, met wie er staat. Wie later komt, sluit aan. Herhaal niets voor hem in de kring.\n\nHeeft hij iets gemist wat hij moet weten, zoals een gevaar, dan vertel je dat hem meteen na de start.',
-            'Leg je eerste zin van tevoren klaar. Zeg de tijd, wat er nu gebeurt en stel een vraag:\n\n“Goedemorgen, het is zeven uur, we beginnen met veiligheid. Is er iets gevaarlijk of bijna misgegaan?”\n\nLaat je stem bij “we beginnen” omlaag gaan, dan klinkt het niet alsof je om toestemming vraagt. Zie Hoe je het zegt (Zinseinden).\n\nDaarna open je elke stap met één zin: “Gisteren: welke acties staan nog open?” “Vandaag: wat ontbreekt er?” “Wie heeft hulp nodig?”',
+            'Bedenk je eerste zin van tevoren. Zeg de tijd, wat er nu gebeurt en stel een vraag:\n\n“Goedemorgen, het is zeven uur, we beginnen met veiligheid. Is er iets gevaarlijk of bijna misgegaan?”\n\nLaat je stem bij “we beginnen” omlaag gaan, dan klinkt het niet alsof je om toestemming vraagt. Zie Hoe je het zegt (Zinseinden).\n\nDaarna open je elke stap met één zin: “Gisteren: welke acties staan nog open?” “Vandaag: wat ontbreekt er?” “Wie heeft hulp nodig?”',
           ],
           why: [
             'Wacht je vandaag vijf minuten, dan komt morgen niemand op tijd. Wie er wel stond, betaalt daarvoor.',
@@ -226,7 +226,7 @@ export default {
           id: 'test',
           title: 'Als iemand je test',
           teach: [
-            'Soms zegt iemand: “Jij loopt hier net een week. Wat weet jij van deze lijn?” Vaak is dat een test: blijf je rustig?\n\nVerdedig je niet en bijt niet terug. Geef toe wat klopt, vraag om zijn kennis en ga door: “Klopt, jij kent de lijn beter. Waar moet ik vandaag op letten?”',
+            'Soms zegt iemand: “Jij loopt hier net een week. Wat weet jij van deze lijn?” Vaak is dat een test: blijf je rustig?\n\nVerdedig je niet en bijt niet terug. Geef toe wat klopt, vraag om zijn kennis en ga door: “Klopt, jij kent deze lijn beter. Waar moet ik vandaag op letten?”',
             'Jij hoeft het werk niet beter te weten dan het team. Je leidt het overleg. En straks moet iemand uit de lijn, zoals de teamleider, dat zonder jou kunnen.',
           ],
           why: [
@@ -345,7 +345,7 @@ export default {
       sayIt: 'Zeg hardop je openingszin, en daarna de zin waarmee je iemand onderbreekt die te lang praat.',
       terms: [
         { term: 'Parkeren', def: 'Een onderwerp uit het overleg halen en het een eigen moment geven met de mensen die het aangaat.' },
-        { term: 'Lijn', def: 'De leidinggevenden en mensen die het werk elke dag zelf doen en aansturen, niet de adviseur.' },
+        { term: 'De lijn', def: 'De leidinggevenden en mensen die het werk elke dag zelf doen en aansturen, niet de adviseur.' },
       ],
     },
     {
@@ -544,7 +544,7 @@ export default {
       sayIt: 'Leg in 60 seconden de vier wegen uit aan een nieuwe teamleider, met één voorbeeld per weg.',
       terms: [
         { term: 'Workaround', def: 'Een noodoplossing waarmee mensen om een probleem heen werken in plaats van het te melden.' },
-        { term: 'Eigenaar', def: 'De persoon bij wie een actie ligt en die zegt wanneer ze klaar is.' },
+        { term: 'Eigenaar', def: 'De persoon die voor iets verantwoordelijk is; bij een actie zegt die ook wanneer die klaar is.' },
       ],
     },
     {

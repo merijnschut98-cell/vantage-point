@@ -24,7 +24,7 @@ export default {
           id: 'three',
           title: 'Drie reacties',
           teach: [
-            'Ligt er een cijfer op tafel, dan kun je drie dingen doen.\n\nIngrijpen: je verandert nu iets in het werk. Dat past als je weet wat er mis is en wat helpt.\n\nUitzoeken: je vraagt eerst wat er speelt, met een naam en een datum. Dat past als er iets lijkt te zijn, maar je weet niet wat.\n\nLaten: je verandert niets. Dat past als je niets bijzonders ziet en het niveau goed genoeg is.',
+            'Ligt er een cijfer op tafel, dan kun je drie dingen doen.\n\nIngrijpen: je verandert nu iets in het werk. Dat past als je weet wat er mis is en wat helpt.\n\nUitzoeken: je vraagt eerst wat er speelt, met een naam en een datum. Dat past als er iets lijkt te zijn, maar je weet niet wat.\n\nBewust laten: je verandert niets. Dat past als je niets bijzonders ziet en het niveau goed genoeg is.',
             'Dit gaat over gewone cijfers. Eén ernstig geval, zoals een veiligheidsincident, wordt altijd uitgezocht, rood of niet.',
           ],
           why: [
@@ -171,7 +171,7 @@ export default {
       terms: [
         { term: 'Ingrijpen', def: 'Nu iets veranderen in het werk.' },
         { term: 'Uitzoeken', def: 'Eerst nagaan wat er speelt, met een naam en een datum.' },
-        { term: 'Laten', def: 'Bewust niets veranderen en zeggen wanneer je weer kijkt.' },
+        { term: 'Bewust laten', def: 'Niets veranderen, als keuze, en zeggen wanneer je weer kijkt.' },
       ],
     },
     {

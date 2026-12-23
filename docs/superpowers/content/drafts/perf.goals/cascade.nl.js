@@ -9,7 +9,7 @@ export default {
       title: 'Van fabrieksdoel naar teamdoel',
       pre: [
         {
-          q: 'Een fabriek wil meer orders op tijd leveren. Wanneer heeft een assemblageteam zichtlijn?',
+          q: 'Een fabriek wil meer orders op tijd leveren. Wanneer heeft een assemblageteam zichtlijn?', hint: 'Stel je voor dat je een teamlid vraagt waarom zijn werk ertoe doet voor de fabriek.',
           options: ['Het kan het fabrieksdoel van dit jaar uit het hoofd opzeggen', 'Het kan zeggen wat zijn eigen cijfer met dat van de fabriek doet', 'Het ziet de resultaten van de fabriek eens per maand op een scherm', 'Het heeft hetzelfde percentage gekregen als de hele fabriek'],
           answer: 'Het kan zeggen wat zijn eigen cijfer met dat van de fabriek doet',
           why: 'Bij zichtlijn gaat het erom dat je weet wat je eigen werk bijdraagt aan het doel erboven, niet alleen dat je dat doel kent.',
@@ -83,7 +83,7 @@ export default {
       said: 'Wat je hoort in projecten: “Als dit cijfer omhooggaat, wat gebeurt er dan met het cijfer van de fabriek?”',
       recall: [
         {
-          q: 'Wat is een cascade van doelen?',
+          q: 'Wat is een cascade van doelen?', hint: 'Denk aan een waterval en welke kant het water op gaat.',
           options: ['Een jaarlijkse toespraak waarin de directeur het fabrieksdoel uitlegt', 'Een doel stap voor stap vertalen naar doelen dichter bij het werk', 'De afdelingen hetzelfde percentage geven waarmee ze moeten verbeteren', 'De teamcijfers omhoog melden in één dashboard van de fabriek'],
           answer: 'Een doel stap voor stap vertalen naar doelen dichter bij het werk',
           why: 'Elk niveau zoekt uit welk deel van het doel erboven het kan bewegen, en waarmee.',
@@ -330,7 +330,7 @@ export default {
       terms: [
         { term: 'Grip en invloed', def: 'Wat een team zelf kan veranderen, tegenover wat het alleen met hulp van anderen kan raken.' },
         { term: 'Pareto', def: 'Een grafiek met oorzaken van groot naar klein, zodat je ziet waar het meeste van het probleem vandaan komt.' },
-        { term: 'Middelen', def: 'De acties of veranderingen waarmee een team zijn doel gaat halen.' },
+        { term: 'Middelen', def: 'Waarmee een team zijn doel gaat halen: acties of veranderingen, en soms mensen en geld.' },
       ],
     },
     // Gevorderd. Voegt toe: kiezen wat een doorbraak is en wat dagelijkse sturing, hoe weinig, middelen omzetten in doelen van het niveau eronder, en catchball en de X-matrix met hun grenzen.
@@ -340,7 +340,7 @@ export default {
       title: 'Hoshin kanri en catchball',
       pre: [
         {
-          q: 'Wat is catchball in hoshin kanri?',
+          q: 'Wat is catchball in hoshin kanri?', hint: 'Denk aan de naam: wat doe je met een bal nadat je hem hebt gevangen?',
           options: ['Een jaarlijkse bijeenkomst waarin de directie de doelen presenteert', 'Iedere afdeling maandelijks scoren op haar doelen', 'Het doel van de fabriek gelijk verdelen over de afdelingen', 'Conceptdoelen heen en weer spelen tot beide niveaus akkoord zijn'],
           answer: 'Conceptdoelen heen en weer spelen tot beide niveaus akkoord zijn',
           why: 'Het concept gaat omlaag, het niveau eronder antwoordt met wat het kan en wat het nodig heeft, en het concept gaat weer omhoog.',
@@ -385,7 +385,7 @@ export default {
           id: 'catchball',
           title: 'Catchball',
           teach: [
-            'Catchball is hoe de doelen reizen. Een concept gaat omlaag; het niveau eronder antwoordt met wat het kan, wat het nodig heeft en waar het aan twijfelt; het concept gaat weer omhoog. Dat duurt weken, vaak in het najaar voor het planjaar.\n\nHet gaat om een plan waar mensen in geloven en eigenaar van zijn. Zo bouw je doelacceptatie, uit niveau 2 van het eerste onderwerp, in de planning zelf in. Zie een twijfel als informatie, niet als weerstand.',
+            'Catchball is hoe de doelen reizen. Een concept gaat omlaag; het niveau eronder antwoordt met wat het kan, wat het nodig heeft en waar het aan twijfelt; het concept gaat weer omhoog. Dat duurt weken, vaak in het najaar voor het planjaar.\n\nHet gaat om een plan waar mensen in geloven en dat zij als het hunne zien. Zo bouw je doelacceptatie, uit niveau 2 van het eerste onderwerp, in de planning zelf in. Zie een twijfel als informatie, niet als weerstand.',
           ],
           why: [
             'Het niveau eronder weet wat er in de weg zit. Vragen voordat het plan vaststaat is het goedkoopste moment om dat te horen.',
@@ -405,7 +405,7 @@ export default {
           id: 'matrix',
           title: 'Eén pagina en opvolgen',
           teach: [
-            'Veel praktijkmensen zetten het resultaat op één pagina, de X-matrix: een raster dat de doorbraakdoelen, de jaardoelen, de verbeterprioriteiten, de maatstaven en de eigenaren met elkaar verbindt, met stippen die laten zien wat bij elkaar hoort.\n\nTel de toezeggingen van de afdelingen op tegenover het doel en benoem elk gat. Daarna komt de check: elke maand werkelijk tegen plan per doel, en een nieuw plan waar het afwijkt. Plan, do, check, act.',
+            'Veel praktijkmensen zetten het resultaat op één pagina, de X-matrix: een raster dat de doorbraakdoelen, de jaardoelen, de verbeterprioriteiten, de maatstaven en de eigenaren met elkaar verbindt, met stippen die laten zien wat bij elkaar hoort.\n\nTel op wat de afdelingen toezeggen, leg dat naast het doel en benoem elk gat. Daarna komt de check: elke maand werkelijk tegen plan per doel, en een nieuw plan waar het afwijkt. Plan, do, check, act.',
             'Wat misgaat: vijftien “doorbraakdoelen”, wat betekent dat er geen enkele is; catchball als ritueel waarbij het antwoord vooraf vaststond; een X-matrix die wordt ingevuld om het invullen en daarna nooit meer opengaat.\n\nPraktijkmensen zijn het oneens over de X-matrix: de een noemt hem het hart van de methode, de ander extra papierwerk dat een simpele lijst net zo goed doet.\n\nEen scherpe vraag: “Welk van deze doelen laten we vallen als er morgen een nieuw bijkomt?”',
           ],
           why: [
@@ -430,7 +430,7 @@ export default {
           why: '20% × €2.500.000 = €500.000 gevraagd; 220 + 150 + 80 = €450.000 toegezegd; €50.000 nog niet gedekt.',
         },
         {
-          q: 'Wat onderscheidt een doorbraakdoel in het jaarplan van de dagelijkse sturing aan het bord?',
+          q: 'Wat onderscheidt een doorbraakdoel in het jaarplan van de dagelijkse sturing aan het bord?', hint: 'Denk aan wat dagelijkse sturing doet, en wat daar niet in past.',
           options: ['De plantmanager is eigenaar in plaats van de teamleiders', 'Het wordt in geld gemeten, terwijl dagelijkse sturing aantallen gebruikt', 'Het vraagt een nieuwe werkwijze, niet alleen standaard houden', 'Het wordt elke dag aan het tier 1-bord besproken in plaats van elke maand'],
           answer: 'Het vraagt een nieuwe werkwijze, niet alleen standaard houden',
           why: 'Dagelijkse sturing houdt het gewone werk op standaard; een doorbraak vraagt dat de werkwijze zelf verandert.',

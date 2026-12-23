@@ -78,7 +78,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Made-up example.\n\nObjective: by the end of next year, customers choose us because we deliver what we promise.\n\nGoals: orders on the promised day from 82% to 92% by December next year. Delivery complaints from 30 to 15 a month by December next year.\n\nStrategy 1: stabilise the two bottleneck machines before buying a third. Strategy 2: promise dates only from the real plan.\n\nDashboard for strategy 1: unplanned stop hours per week. For strategy 2: share of promised dates taken from the plan.\n\nAction, strategy 1: the maintenance lead tackles the most frequent fault by March.\n\nAction, strategy 2: the planning lead gives dates only from the plan from 1 February.',
+            text: 'Made-up example.\n\nObjective: by the end of next year, customers choose us because we deliver what we say we will.\n\nGoals: orders on the promised day from 82% to 92% by December next year. Delivery complaints from 30 to 15 a month by December next year.\n\nStrategy 1: stabilise the two bottleneck machines before buying a third. Strategy 2: give dates only from the real plan.\n\nDashboard for strategy 1: unplanned stop hours per week. For strategy 2: share of promised dates taken from the plan.\n\nAction, strategy 1: the maintenance lead tackles the most frequent fault by March.\n\nAction, strategy 2: the planning lead gives dates only from the plan from 1 February.',
           },
           ask: ['r3', 'c2'],
         },
@@ -354,7 +354,7 @@ export default {
       },
       sayIt: 'Explain in 60 seconds how you get from an Objective to actions with a client.',
       terms: [
-        { term: 'Action plan', def: 'The actions under each Strategy, with what, who and by when.' },
+        { term: 'Action plan', def: 'The actions with what, who and by when, in OGSM under each Strategy.' },
         { term: 'Leading number', def: 'A number that moves before the Goal does, so you can still change course.' },
         { term: '“No” list', def: 'The routes a team deliberately decided not to take.' },
       ],

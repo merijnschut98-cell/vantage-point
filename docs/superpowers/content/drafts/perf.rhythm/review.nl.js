@@ -174,7 +174,7 @@ export default {
       title: 'Een maandreview die beslist',
       pre: [
         {
-          q: 'Wat is een bowlingkaart in een maandelijks prestatieoverleg?',
+          q: 'Wat is een bowlingkaart in een maandelijks prestatieoverleg?', hint: 'Denk aan wat je over een heel jaar per doel naast elkaar wilt zien.',
           options: ['Een ranglijst die de teams rangschikt op hun maandscores', 'Een pareto van de grootste verliezen van het jaar, de grootste eerst', 'Een tabel met plan tegen werkelijk per doel en maand', 'Een grafiek van de dagproductie per dienst over de laatste maand'],
           answer: 'Een tabel met plan tegen werkelijk per doel en maand',
           why: 'Eén regel per doel, twaalf maandkolommen, zoals het scoreformulier bij bowlen.',
@@ -259,7 +259,7 @@ export default {
           why: '3,4 + 3,1 + 3,6 + 2,9 = 13,0; 13,0 / 4 = 3,25%, nog boven het plan van 3,0%.',
         },
         {
-          q: 'In een maandoverleg staan twintig regels op het bord en je hebt drie kwartier. Wat betekent sturen op uitzonderingen dan?',
+          q: 'In een maandoverleg staan twintig regels op het bord en je hebt drie kwartier. Wat betekent sturen op uitzonderingen dan?', hint: 'Denk aan welke regels de schaarse tijd verdienen.',
           options: ['Iedere regel kort bespreken zodat er niks gemist wordt', 'De rode regels bespreken, en groene die te mooi lijken', 'De regels bespreken die de plantmanager kiest', 'Uitzonderingen één keer per kwartaal behandelen in plaats van maandelijks'],
           answer: 'De rode regels bespreken, en groene die te mooi lijken',
           why: 'De tijd gaat naar waar actie nodig is; verdachte groene regels worden ook gecheckt.',
@@ -271,7 +271,7 @@ export default {
           why: 'Problemen horen binnen dagen omhoog te gaan. Als ze eerst in het maandoverleg opduiken, zijn ze ergens blijven hangen.',
         },
         {
-          q: 'Het maandoverleg bekijkt een rode regel voor uitval op lijn 2. Welke tegenmaatregel is bruikbaar?',
+          q: 'Het maandoverleg bekijkt een rode regel voor uitval op lijn 2. Welke tegenmaatregel is bruikbaar?', hint: 'Denk aan wat je een paar weken later kunt nakijken.',
           options: ['“Reinigingsstandaard matrijs lijn 2 aanpassen; Ana; voor 15 mei”', '“Uitval op lijn 2 de komende weken nauwlettend volgen en terugkoppelen”', '“Het bewustzijn rond uitval vergroten bij de operators in de diensten”', '“Uitval volgende maand opnieuw bespreken in het overleg met het hele team”'],
           answer: '“Reinigingsstandaard matrijs lijn 2 aanpassen; Ana; voor 15 mei”',
           why: 'Het noemt een actie, een eigenaar en een datum. De andere beloven aandacht, geen verandering.',
@@ -352,7 +352,7 @@ export default {
       sayIt: 'Leg in 60 seconden uit hoe een bowlingkaart en sturen op uitzonderingen een maandoverleg kort en nuttig houden.',
       terms: [
         { term: 'Maandelijks prestatieoverleg', def: 'Het maandelijkse overleg van de plantmanager over trage cijfers en doorbraakdoelen: trends, besluiten, middelen.' },
-        { term: 'Bowlingkaart', def: 'Een tabel met één regel per doel en twaalf maandkolommen met plan en werkelijk, rood of groen gekleurd.' },
+        { term: 'Actiegrens', def: 'De afgesproken waarde waarbij iemand iets doet.' }, { term: 'Bowlingkaart', def: 'Een tabel met één regel per doel en twaalf maandkolommen met plan en werkelijk, rood of groen gekleurd.' },
         { term: 'Jaar tot nu toe', def: 'Het totaal of gemiddelde vanaf het begin van het jaar tot nu, vergeleken met het plan over dezelfde periode.' },
         { term: 'Sturen op uitzonderingen', def: 'Overlegtijd alleen besteden aan wat uit koers ligt, plus resultaten die te mooi lijken.' },
         { term: 'Tegenmaatregel', def: 'Een antwoord op één pagina op een rode regel die actie vraagt: gat, oorzaak, actie, eigenaar, datum en verwacht resultaat.' },
@@ -414,7 +414,7 @@ export default {
           id: 'shift',
           title: 'Mensen of geld verschuiven',
           teach: [
-            'Een verschuiving haalt ergens iets weg. Leg bij elk voorstel drie dingen klaar: wat het naar schatting oplevert, wat daardoor blijft liggen en tot wanneer, en wie over die mensen of dat geld gaat.\n\nIn het voorbeeld: een extra ploeg van onderhoud vanaf augustus geeft ongeveer 100 aansluitingen erbij, dus 1040 in plaats van 940. Onderhoud dat die ploeg zou doen, schuift op. Het doel van 1200 blijft buiten bereik.\n\nVeiligheidskeuringen gaan gewoon door. Vraag het hoofd onderhoud welke dat zijn.',
+            'Een verschuiving haalt ergens iets weg. Neem bij elk voorstel drie dingen mee: wat het naar schatting oplevert, wat daardoor blijft liggen en tot wanneer, en wie over die mensen of dat geld gaat.\n\nIn het voorbeeld: een extra ploeg van onderhoud vanaf augustus geeft ongeveer 100 aansluitingen erbij, dus 1040 in plaats van 940. Onderhoud dat die ploeg zou doen, schuift op. Het doel van 1200 blijft buiten bereik.\n\nVeiligheidskeuringen gaan gewoon door. Vraag het hoofd onderhoud welke dat zijn.',
           ],
           why: ['Wie alleen de opbrengst noemt, laat de ander later schrikken van wat niet meer gebeurt.'],
           simpler: ['Denk aan een vriend die je komt helpen verhuizen. Fijn voor jou, maar hij maakt die dag zijn eigen klus niet af. Dat spreek je vooraf af.'],

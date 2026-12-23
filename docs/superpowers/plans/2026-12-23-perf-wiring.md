@@ -277,8 +277,8 @@ Tests first, `tests/chartquiz.test.js`: (1) a quiz of one chart question with pi
 
 `src/ui/practicetest.js`, the intro card built near line 170 (class `test-intro`): one muted line under the rules line. New i18n key `testMadeUp`:
 
-- nl: "De bedrijven, mensen en cijfers in de toets zijn verzonnen."
-- en: "The companies, people and numbers in the test are made up."
+- nl: "De situaties in de toets zijn verzonnen, ook de bedrijven, mensen en cijfers daarin."
+- en: "The situations in the test are made up, and so are the companies, people and numbers in them."
 
 Test: the intro card of a topic test, a level test and a final test each hold the line once, in both languages; the "coming" card (line 130) does not.
 

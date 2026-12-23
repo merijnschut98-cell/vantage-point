@@ -82,7 +82,7 @@ export default {
       said: 'Wat je hoort in projecten: “Dat is SMART, prima. Maar hoe gaan we daar komen?”',
       recall: [
         {
-          q: 'Waar staat de A van SMART voor in de oorspronkelijke versie van Doran uit 1981?',
+          q: 'Waar staat de A van SMART voor in de oorspronkelijke versie van Doran uit 1981?', hint: 'Het is niet ‘achievable’: dat woord kwam pas in latere versies.',
           options: ['Achievable: het is met inspanning te halen', 'Agreed: het team heeft ermee ingestemd', 'Ambitious: het rekt het team een beetje op', 'Assignable: er is iemand aangewezen die het doet'],
           answer: 'Assignable: er is iemand aangewezen die het doet',
           why: 'Doran schreef Assignable. Achievable kwam pas in latere versies.',
@@ -160,7 +160,7 @@ export default {
       terms: [
         { term: 'SMART', def: 'De criteria van Doran (1981) om een doel op te schrijven: specifiek, meetbaar, toewijsbaar, realistisch en tijdgebonden.' },
         { term: 'Toewijsbaar', def: 'De A in Dorans oorspronkelijke SMART (assignable): er is een persoon verantwoordelijk voor het doel.' },
-        { term: 'Doel', def: 'Wat je wilt bereiken en waarom, zoals minder klachten van klanten.' },
+        { term: 'Doel', def: 'Wat je wilt bereiken en waarom, zoals minder klachten van klanten. In OGSM zijn de Goals de Objective in cijfers.' },
         { term: 'Streefwaarde', def: 'Het niveau van een KPI waar je op een bepaalde datum op mikt, vaak de groene lijn op een bord.' },
       ],
     },
@@ -250,7 +250,7 @@ export default {
           why: 'Zonder acceptatie proberen mensen het niet, zonder vaardigheden kunnen ze het niet, en zonder feedback weten ze niet waar ze staan.',
         },
         {
-          q: 'Waarom werk je met een bandbreedte in plaats van één doelwaarde?',
+          q: 'Waarom werk je met een bandbreedte in plaats van één doelwaarde?', hint: 'Denk aan wat een cijfer doet als er aan het werk niets verandert.',
           options: ['Zodat gewone schommelingen niet als succes of falen tellen', 'Omdat een bandbreedte makkelijker te halen is dan één punt', 'Zodat het team iedere week zelf een getal erbinnen kan kiezen', 'Omdat één waarde niet nauwkeurig genoeg te meten is'],
           answer: 'Zodat gewone schommelingen niet als succes of falen tellen',
           why: 'Resultaten schommelen. Een bandbreedte laat zien wanneer een verandering echt is en actie verdient.',
@@ -393,7 +393,7 @@ export default {
           id: 'team',
           title: 'Team of persoon',
           teach: [
-            'Hangt het resultaat af van samenwerking, dan past een teamdoel. Persoonlijke doelen kunnen dan betekenen dat iemand zijn eigen cijfer redt ten koste van een collega. In onderzoek naar groepsdoelen (Kleingeld en collega’s, 2011) schaadden persoonlijke doelen gericht op de eigen score het groepsresultaat; persoonlijke doelen gericht op de eigen bijdrage aan de groep hielpen juist.\n\nBij werk dat iemand alleen doet, kan een eigen doel wel. Controleer dan dat het het teamdoel niet tegenwerkt.',
+            'Hangt het resultaat af van samenwerking, dan past een teamdoel. Persoonlijke doelen kunnen dan betekenen dat iemand zijn eigen cijfer redt ten koste van een collega. In onderzoek naar groepsdoelen (Kleingeld en collega’s, 2011) schaadden persoonlijke doelen gericht op het eigen resultaat het groepsresultaat; persoonlijke doelen gericht op de eigen bijdrage aan de groep hielpen juist.\n\nBij werk dat iemand alleen doet, kan een eigen doel wel. Controleer dan dat het het teamdoel niet tegenwerkt.',
           ],
           why: [
             'Een persoonlijk cijfer beloont wat binnen je eigen stukje zichtbaar is. Hulp aan een ander valt daarbuiten en verdwijnt dan.',
@@ -571,7 +571,7 @@ export default {
             kind: 'faded',
             text: 'De maandelijkse leverbetrouwbaarheid van een verspaningsbedrijf lag de afgelopen 12 maanden tussen 84% en 92%, gemiddeld 88%, zonder trend en zonder verandering in de werkwijze. Voor volgend jaar zet het concern een doel van 90%, met een bonus voor de fabrieksleiding als het jaargemiddelde dat haalt. Verder verandert er niks.',
             ask: 'Wat voorspel je, en wat stel je voor?',
-            reveal: 'Voorspel dat de meeste maanden rood worden: met hetzelfde systeem blijven de resultaten rond 88% schommelen. Verwacht elke maand uitleg, en misschien creatief tellen, zoals meten tegen nieuwe toezeggingen.\n\nStel voor eerst de methode te benoemen, bijvoorbeeld een materiaalgereedheidscheck en een vaste volgorde op de bottleneck, en het doel pas te zetten als het effect daarvan bekend is. Laat de natuurlijke bandbreedte van het cijfer zien (de module Spreiding en besluiten), en maak de bonus los van deze ene KPI.',
+            reveal: 'Voorspel dat de meeste maanden rood worden: met hetzelfde systeem blijven de resultaten rond 88% schommelen. Verwacht elke maand uitleg, en misschien creatief tellen, zoals meten tegen nieuwe leverbeloftes.\n\nStel voor eerst de methode te benoemen, bijvoorbeeld een materiaalgereedheidscheck en een vaste volgorde op de bottleneck, en het doel pas te zetten als het effect daarvan bekend is. Laat de natuurlijke bandbreedte van het cijfer zien (de module Spreiding en besluiten), en maak de bonus los van deze ene KPI.',
           },
           ask: ['r3', 'c2'],
         },
@@ -655,7 +655,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden het bezwaar van Deming tegen getalsdoelen uit, en wanneer doelen wel helpen.',
       terms: [
-        { term: 'Sturen op doelstellingen', def: 'Managen met getalsdoelen per niveau of persoon (management by objective); punt 11 van Deming vroeg om het af te schaffen.' },
+        { term: 'Management by objective', def: 'Managen met getalsdoelen per niveau of persoon (sturen op doelstellingen); punt 11 van Deming vroeg om het af te schaffen.' },
         { term: 'Stabiel proces', def: 'Een proces waarvan de resultaten alleen rond een vast gemiddelde schommelen, zodat het systeem, niet de week, het resultaat bepaalt.' },
         { term: 'Data vervormen', def: 'Een doel halen door te veranderen hoe het cijfer wordt geteld of geregistreerd, niet door het werk te veranderen.' },
       ],

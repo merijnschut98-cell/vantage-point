@@ -290,7 +290,7 @@ export default {
           why: 'Meer afspraken uitvoeren kan ten koste gaan van afgemaakt werk, en herbezoeken laten dat zien. De reistijd en het aantal monteurs zeggen daar niets over.',
         },
         {
-          q: 'Een persteam duwt op stuks per uur, met uitval in procenten als bewaker. De operators tellen de uitval zelf en worden beoordeeld op stuks per uur. Wat is hier het probleem?',
+          q: 'Een persteam duwt op stuks per uur, met uitval in procenten als bewaker. De operators tellen de uitval zelf en worden beoordeeld op stuks per uur. Wat is hier het probleem?', hint: 'Kijk wie wat telt, en wie daar belang bij heeft.',
           options: ['De bewaker wordt gemeten door wie op het duwcijfer wordt beoordeeld', 'Uitval is een te laat cijfer om er in dezelfde week mee te sturen', 'Een bewaker moet een gemiddelde zijn en geen percentage per dienst', 'Twee cijfers voor één team zijn te veel om in een weekoverleg te volgen'],
           answer: 'De bewaker wordt gemeten door wie op het duwcijfer wordt beoordeeld',
           why: 'Zolang de operators hun eigen bewaker tellen, kan hij er mooier uitzien dan het werk is. Een andere meter, bijvoorbeeld de kwaliteitsdienst, lost dat op. Twee cijfers zijn juist nodig.',

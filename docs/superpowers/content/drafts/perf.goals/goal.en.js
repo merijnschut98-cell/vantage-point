@@ -82,7 +82,7 @@ export default {
       said: 'What you hear in projects: “That’s SMART, fine. But how are we going to get there?”',
       recall: [
         {
-          q: 'In Doran’s original 1981 version, what does the A in SMART stand for?',
+          q: 'In Doran’s original 1981 version, what does the A in SMART stand for?', hint: 'It is not “achievable”: that word only came in later versions.',
           options: ['Achievable: it can be reached with effort', 'Agreed: the team has signed off on it', 'Ambitious: it stretches the team a little', 'Assignable: someone is named to do it'],
           answer: 'Assignable: someone is named to do it',
           why: 'Doran wrote Assignable. Achievable came in later versions.',
@@ -160,7 +160,7 @@ export default {
       terms: [
         { term: 'SMART', def: 'Doran’s 1981 criteria for writing a goal: specific, measurable, assignable, realistic and time-related.' },
         { term: 'Assignable', def: 'The A in Doran’s original SMART: a named person is responsible for the goal.' },
-        { term: 'Goal', def: 'What you want to achieve and why, such as fewer customer complaints.' },
+        { term: 'Goal', def: 'What you want to achieve and why, such as fewer customer complaints. In OGSM, the Goals are the Objective in numbers.' },
         { term: 'Target', def: 'The level of a KPI you aim for by a set date, often shown as the green line on a board.' },
       ],
     },
@@ -250,7 +250,7 @@ export default {
           why: 'Without acceptance people don’t try, without skills they can’t, and without feedback they don’t know where they stand.',
         },
         {
-          q: 'Why use a target range instead of a single point?',
+          q: 'Why use a target range instead of a single point?', hint: 'Think of what a number does when nothing about the work changes.',
           options: ['So normal variation isn’t read as failure or success', 'Because a range is easier to reach than a single point', 'So the team can choose its own number inside it from week to week', 'Because a single point can’t be measured precisely enough'],
           answer: 'So normal variation isn’t read as failure or success',
           why: 'Results vary. A range shows when a change is real and worth acting on.',
@@ -393,7 +393,7 @@ export default {
           id: 'team',
           title: 'Team or individual',
           teach: [
-            'If the result depends on working together, a team goal fits. Individual goals can then mean someone saves their own number at a colleague’s expense. In research on group goals (Kleingeld and colleagues, 2011), personal goals aimed at one’s own score hurt the group result, while personal goals aimed at one’s contribution to the group helped.\n\nFor work someone does alone, an individual goal is fine. Then check that it does not work against the team goal.',
+            'If the result depends on working together, a team goal fits. Individual goals can then mean someone saves their own number at a colleague’s expense. In research on group goals (Kleingeld and colleagues, 2011), personal goals aimed at one’s own result hurt the group result, while personal goals aimed at one’s contribution to the group helped.\n\nFor work someone does alone, an individual goal is fine. Then check that it does not work against the team goal.',
           ],
           why: [
             'A personal number rewards what shows inside your own piece. Helping someone else falls outside it and then disappears.',

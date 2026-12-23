@@ -359,7 +359,7 @@ export default {
         { term: 'Gemiddelde', def: 'De middellijn van de grafiek: de waarden opgeteld en gedeeld door het aantal.' },
         { term: 'Grenzen', def: 'De bovengrens en ondergrens: daartussen ligt de gewone ruis van dit cijfer.' },
         { term: 'Voorlopige grenzen', def: 'Grenzen uit weinig weken, die je later laat uitrekenen met meer weken.' },
-        { term: 'Reeks', def: 'Een aantal weken op rij aan dezelfde kant van het gemiddelde.' },
+        { term: 'Reeks', def: 'Zoveel weken op rij aan dezelfde kant van de middellijn dat het een signaal is.' },
       ],
     },
     {
@@ -506,7 +506,7 @@ export default {
           why: 'Een lange reeks aan één kant is bij toeval onwaarschijnlijk. De andere gebeuren gewoon in een stabiel proces.',
         },
         {
-          q: 'Je berekent natuurlijke procesgrenzen uit de weekdata van een team. Wat vertellen die grenzen je over het proces?',
+          q: 'Je berekent natuurlijke procesgrenzen uit de weekdata van een team. Wat vertellen die grenzen je over het proces?', hint: 'Denk aan het verschil tussen wat een proces doet en wat je ervan wilt.',
           options: [
             'De bandbreedte die dit proces uit zichzelf levert',
             'De bandbreedte aan waarden die de klant van de fabriek accepteert',
@@ -603,7 +603,7 @@ export default {
         },
         { term: 'Bewegend bereik', def: 'Het verschil tussen een waarde en de waarde ervoor, zonder op het teken te letten.' },
         {
-          term: 'Bovengrens',
+          term: 'Bovengrens van het bewegend bereik',
           def: 'De grens voor het bewegend bereik (upper range limit): 3,268 keer het gemiddelde bewegend bereik; een sprong daarboven is ook een signaal.',
         },
         {
