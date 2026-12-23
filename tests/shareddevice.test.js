@@ -521,7 +521,12 @@ test('every change of hands is later than the one before, also with the clock se
 // app.js cannot be loaded here: its wiring is read as text.
 test('app.js wires the guards of a shared device', () => {
   const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+  assert.match(app, /createCloud\(\{ expect: owner \}\)/);
+  assert.match(app, /\n\s+account: owner,\n/);
   assert.equal(app.split('if (this.accounts.closing || this.stale) return;').length, 3);
+  assert.match(app, /onAccount: \(email\) => \{\s+if \(!this\.state\.settings\.syncOn\) return;/);
+  assert.match(app, /if \(res\.ok && first && !this\.state\.settings\.syncOn\)/);
+  assert.match(app, /const \{ leftovers, \.\.\.settings \} = next\.settings;[^\n]*\n\s+this\.write\([^\n]*\n\s+this\.accounts\.boot\(\);/);
   assert.match(app, /write\(next\) \{\s+if \(this\.stale\) return false;/);
   assert.match(app, /if \(app\.stale\) return true;/);
   assert.match(app, /if \(handedOf\(other\) < handedOf\(app\.state\)\) \{ app\.write\(app\.state\); return false; \}/);
@@ -588,4 +593,73 @@ test('setting aside before a backup says when the device could not store it', as
 test('app.js sets the old progress aside before a backup of somebody else, and keeps it when that fails', () => {
   const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
   assert.match(app, /if \(ownerOf\(next\) !== ownerOf\(this\.state\) && !this\.accounts\.setAside\(\)\) \{\s+this\.write\(this\.state\);\s+return \{ ok: false, error: 'save' \};/);
+});
+
+test('no room to store the switch: the device stays with A, in memory too, and goes on saving', async () => {
+  const w = world({ state: stateA({ syncOwner: A, syncEmail: A }), rows: { [B]: rowB() } });
+  const undo = failKey(w);
+  assert.equal(await w.signIn(B), 'failed');
+  undo();
+  assert.equal(ownerOf(w.app.state), A);
+  assert.equal(w.accounts.closing, false);
+  w.play(2, 'after the failure');
+  assert.deepEqual(texts(load(w.store)), ['after the failure', 'secret of A']);
+});
+
+test('a second copy for the same person keeps what was in the first; a copy with a name cannot be claimed', async () => {
+  const w = world({ state: stateA({ syncOwner: A, syncEmail: A }), rows: { [B]: rowB() } });
+  w.store.setItem(`${KEY}:kept:${A}`, JSON.stringify({ history: [round(7, 'first copy')] }));
+  assert.deepEqual(w.accounts.kept(), [], 'the own copy is not shown as someone else\'s');
+  await w.signIn(B);
+  assert.deepEqual(w.accounts.kept().map((k) => texts(k.state)), [['first copy', 'secret of A']]);
+  assert.equal(w.accounts.takeBack(`${KEY}:kept:${A}`), false);
+  assert.deepEqual(texts(w.app.state), ['words of B']);
+});
+
+test('a copy the storage took but cannot give back does not count: no switch', async () => {
+  const w = world({ state: stateA({ syncOwner: A, syncEmail: A }), rows: { [B]: rowB() } });
+  const { setItem } = w.store;
+  w.store.setItem = (k, v) => { if (!k.includes(':kept:')) setItem(k, v); };
+  assert.equal(await w.signIn(B), 'failed');
+  assert.deepEqual(texts(w.app.state), ['secret of A']);
+});
+
+test('the same progress without a name is set aside once', async () => {
+  const w = world({ state: stateA({ syncOwner: UNKNOWN }) });
+  let at = 5000;
+  const acc = createAccounts({ store: w.store, getState: () => w.app.state, now: () => (at += 1) });
+  assert.equal(acc.setAside(), true);
+  assert.equal(acc.setAside(), true);
+  assert.equal(listKept(w.store).length, 1);
+});
+
+test('erase everything signs out, and not only removes the stored login', async () => {
+  const w = world({ state: stateA({ syncOn: true, syncOwner: A, syncEmail: A }) });
+  let out = 0;
+  const acc = createAccounts({ store: w.store, getState: () => w.app.state, write: (s) => { w.app.state = s; return true; }, cloud: { signOut: async () => { out += 1; } }, recordings: { available: false }, wait: () => new Promise(() => {}) });
+  await acc.erase();
+  assert.equal(out, 1);
+});
+
+test('what was practised while the question was open goes into the copy', async () => {
+  const w = world({ state: stateA({ syncOwner: A, syncEmail: A }), rows: { [B]: rowB() } });
+  w.answer = () => { w.play(2, 'during the question'); return 'fresh'; };
+  await w.signIn(B);
+  assert.deepEqual(w.accounts.kept().map((k) => texts(k.state)), [['during the question', 'secret of A']]);
+});
+
+test('a copy for the person who signs in comes back at once, not only at the next start', async () => {
+  const w = world({ state: { ...defaultState() } });
+  w.store.setItem(`${KEY}:kept:${A}`, JSON.stringify({ history: [round(7, 'set aside')] }));
+  assert.equal(await w.signIn(A), 'same');
+  assert.deepEqual(texts(w.app.state), ['set aside']);
+  assert.deepEqual(listKept(w.store), []);
+});
+
+test('signing out waits at most 3 seconds', async () => {
+  const w = world({ state: stateA({ syncOwner: A, syncEmail: A }) });
+  const waits = [];
+  const acc = createAccounts({ store: w.store, getState: () => w.app.state, write: (s) => { w.app.state = s; return true; }, cloud: { signOut: () => new Promise(() => {}) }, askWhose: async () => 'no', wait: async (ms) => { waits.push(ms); } });
+  const done = await Promise.race([acc.ask(B), new Promise((r) => { setTimeout(r, 500, 'still waiting'); })]);
+  assert.deepEqual([done, waits], ['no', [3000]]);
 });
