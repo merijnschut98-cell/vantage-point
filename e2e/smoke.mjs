@@ -270,12 +270,6 @@ const step = async (name, fn) => {
     opening = before ? { state: before } : { fresh: false };
   }
 };
-// A bug in the app that is reported and not fixed yet. The check stays and runs: `stillThere` returns
-// true while the bug is there. Once it is fixed the step fails here, so the marker comes out.
-const knownBug = async (what, stillThere) => {
-  if (!(await stillThere())) throw new Error(`fixed: replace this knownBug by a normal check (${what})`);
-  console.log('BUG ', what);
-};
 // The next step opens its own track (breadth-first by level), so a module row in
 // another track may sit in a closed fold: open it, then tap the row.
 const clickModuleRow = async (p, text) => {
