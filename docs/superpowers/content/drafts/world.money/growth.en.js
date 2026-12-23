@@ -504,7 +504,7 @@ export default {
           id: 'picture',
           title: 'What it shows',
           teach: [
-            'The 2026 monitor looks mainly at 2025. Almost 85 percent of Dutch people were satisfied with life, and incomes were among the highest in the EU.\n\nAt the same time the Netherlands had by far the largest nitrogen surplus in Europe, people had less social contact and trust fell. A mixed picture like that does not fit in one figure.',
+            'The 2026 monitor looks mainly at 2025. Almost 85 percent of Dutch people were satisfied with life, there was plenty of work and incomes were among the highest in the EU.\n\nAt the same time the Netherlands had by far the largest nitrogen surplus in Europe, people had less social contact and trust fell. A mixed picture like that does not fit in one figure.',
           ],
           why: ['Strong and weak points stand side by side. Add them up and the difference disappears from view.'],
           simpler: ['It is like a school report with a high mark for maths and a low one for gym. The average does not show you what to work on.'],
@@ -514,8 +514,8 @@ export default {
           id: 'one',
           title: 'One number or a dashboard',
           teach: [
-            'A composite measure adds several things into one number, like the UN’s Human Development Index: life expectancy, education and income. Such a number is quick to compare and remember.\n\nA dashboard keeps the parts separate. In a 2021 survey, 49 percent of the Dutch economists asked preferred that, 6 percent one number, and 45 percent found both side by side useful.',
-            'Economist Jeroen van den Bergh went further in 2019: the alternatives do not close all of GDP’s gaps, and in his view a rich country need not steer on such a total figure.\n\nAgainst that, GDP says a lot about production and material prosperity. The Stiglitz commission wanted to add to it, not scrap it.',
+            'A composite measure adds several things into one number, like the UN’s Human Development Index: life expectancy, education and income. What speaks for such a number is that it draws attention and is quick to compare.\n\nA dashboard keeps the parts separate. You see what gets better and what gets worse, although a large dashboard is hard to read. In an open 2021 survey of Dutch economists, about half chose a dashboard, 6 percent one number and 45 percent both side by side.',
+            'In 2019 the economist Jeroen van den Bergh called GDP a poor measure of wellbeing, but saw no need for a new total figure: a rich country can better steer on problems such as inequality and the environment.\n\nAgainst that, GDP says a lot about production and jobs. The Stiglitz commission did not want to discard it, but to put more weight on wellbeing.',
           ],
           why: [
             'Every total figure holds a weighting: how much health is a euro of income worth? That is a choice, not a measurement.',
@@ -542,12 +542,12 @@ export default {
       said: 'What you hear: “GDP is nonsense, it is about happiness.”',
       recall: [
         {
-          q: 'GDP rises, even after price rises are taken out. What can hide behind that? Choose all that apply.',
+          q: 'GDP rises, even after price rises are taken out. What can make that happen without life getting better? Choose all that apply.',
           kind: 'all',
-          hint: 'Look for what can go wrong without the total falling.',
-          options: ['That the air has become dirtier', 'That most people ended up worse off', 'That the extra spending came from traffic jams', 'That less was made for the market', 'That production by businesses shrank'],
-          answers: ['That the air has become dirtier', 'That most people ended up worse off', 'That the extra spending came from traffic jams'],
-          why: 'Air, sharing and jams can get worse unnoticed. Less production or fewer sales would push GDP down instead.',
+          hint: 'Ask of each: does the total go up, and does anyone really gain from it?',
+          options: ['More traffic jams mean more petrol is sold', 'Everything gets more expensive, but nothing extra is made', 'Factories make more and the air gets dirtier for it', 'A small group does far better, most people do not', 'People cook at home more often instead of eating out'],
+          answers: ['More traffic jams mean more petrol is sold', 'Factories make more and the air gets dirtier for it', 'A small group does far better, most people do not'],
+          why: 'Jams, dirty air and a lopsided split can go together with a higher total. Price rises are already taken out, and cooking at home pushes GDP down.',
         },
         {
           q: 'Match each example to the side of broad prosperity it belongs to.',

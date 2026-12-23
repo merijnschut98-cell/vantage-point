@@ -504,7 +504,7 @@ export default {
           id: 'picture',
           title: 'Wat hij laat zien',
           teach: [
-            'De monitor van 2026 kijkt vooral naar 2025. Bijna 85 procent van de Nederlanders was tevreden met het leven, en de inkomens hoorden bij de hoogste van de EU.\n\nTegelijk had Nederland met afstand het hoogste stikstofoverschot van Europa, hadden mensen minder sociaal contact en daalde het vertrouwen. Zo’n mengbeeld past niet in één cijfer.',
+            'De monitor van 2026 kijkt vooral naar 2025. Bijna 85 procent van de Nederlanders was tevreden met het leven, er was veel werk en de inkomens hoorden bij de hoogste van de EU.\n\nTegelijk had Nederland met afstand het hoogste stikstofoverschot van Europa, hadden mensen minder sociaal contact en daalde het vertrouwen. Zo’n mengbeeld past niet in één cijfer.',
           ],
           why: ['Sterke en zwakke punten staan naast elkaar. Tel je ze op, dan verdwijnt het verschil uit beeld.'],
           simpler: ['Het lijkt op een rapport met een hoog cijfer voor rekenen en een laag voor gym. Aan het gemiddelde zie je niet waar je aan moet werken.'],
@@ -514,8 +514,8 @@ export default {
           id: 'one',
           title: 'Eén getal of een dashboard',
           teach: [
-            'Een samengestelde maat telt meerdere dingen op tot één getal, zoals de Human Development Index van de VN: levensverwachting, onderwijs en inkomen. Zo’n getal is snel te vergelijken en te onthouden.\n\nEen dashboard houdt de onderdelen apart. In een enquête uit 2021 verkoos 49 procent van de ondervraagde Nederlandse economen dat, 6 procent één getal en 45 procent vond beide naast elkaar zinvol.',
-            'Econoom Jeroen van den Bergh ging in 2019 verder: de alternatieven herstellen niet alle gaten van het bbp, en een rijk land hoeft volgens hem niet op zo’n totaalcijfer te sturen.\n\nDaartegenover staat dat het bbp veel zegt over productie en materiële welvaart. De commissie-Stiglitz wilde het aanvullen, niet afschaffen.',
+            'Een samengestelde maat telt meerdere dingen op tot één getal, zoals de Human Development Index van de VN: levensverwachting, onderwijs en inkomen. Voor zo’n getal pleit dat het aandacht trekt en snel te vergelijken is.\n\nEen dashboard houdt de onderdelen apart. Je ziet wat beter en wat slechter gaat, al is een groot dashboard lastig te lezen. In een open enquête uit 2021 onder Nederlandse economen koos ongeveer de helft voor een dashboard, 6 procent voor één getal en 45 procent voor beide naast elkaar.',
+            'Econoom Jeroen van den Bergh noemde het bbp in 2019 een slechte maat voor welzijn, maar een nieuw totaalcijfer vond hij niet nodig: een rijk land kan beter sturen op problemen als ongelijkheid en milieu.\n\nDaartegenover staat dat het bbp veel zegt over productie en werkgelegenheid. De commissie-Stiglitz wilde het niet afdanken, wel meer nadruk leggen op welzijn.',
           ],
           why: [
             'In elk totaalcijfer zit een weging: hoeveel gezondheid is een euro inkomen waard? Dat is een keuze, geen meting.',
@@ -542,12 +542,12 @@ export default {
       said: 'Wat je hoort: “Het bbp is onzin, het gaat om geluk.”',
       recall: [
         {
-          q: 'Het bbp stijgt, ook na aftrek van de prijsstijging. Wat kan daarachter schuilgaan? Kies alle juiste.',
+          q: 'Het bbp stijgt, ook na aftrek van de prijsstijging. Waardoor kan dat gebeuren zonder dat het leven beter wordt? Kies alle juiste.',
           kind: 'all',
-          hint: 'Zoek wat mis kan gaan zonder dat het totaal daalt.',
-          options: ['Dat de lucht viezer is geworden', 'Dat de meeste mensen erop achteruitgingen', 'Dat de extra uitgaven door files kwamen', 'Dat er minder voor de markt is gemaakt', 'Dat de productie van bedrijven kromp'],
-          answers: ['Dat de lucht viezer is geworden', 'Dat de meeste mensen erop achteruitgingen', 'Dat de extra uitgaven door files kwamen'],
-          why: 'Lucht, verdeling en files kunnen ongemerkt slechter worden. Minder productie of verkoop zou het bbp juist omlaag duwen.',
+          hint: 'Vraag bij elk: gaat het totaal omhoog, en heeft iemand daar echt iets aan?',
+          options: ['Door meer files wordt er meer benzine verkocht', 'Alles wordt duurder, maar er wordt niets extra’s gemaakt', 'Fabrieken maken meer en de lucht wordt er viezer van', 'Een kleine groep gaat er flink op vooruit, de meesten niet', 'Mensen koken vaker zelf in plaats van uit eten te gaan'],
+          answers: ['Door meer files wordt er meer benzine verkocht', 'Fabrieken maken meer en de lucht wordt er viezer van', 'Een kleine groep gaat er flink op vooruit, de meesten niet'],
+          why: 'Files, vuile lucht en een scheve verdeling kunnen samengaan met een hoger totaal. Hogere prijzen zijn er al afgetrokken, en zelf koken duwt het bbp omlaag.',
         },
         {
           q: 'Koppel elk voorbeeld aan de kant van brede welvaart waar het bij hoort.',
