@@ -415,7 +415,7 @@ export default {
           id: 'stop',
           title: 'When do you stop?',
           teach: [
-            'Before you start, agree when you will stop or look again. An end date suits a question you answer once: “tally for four weeks where the downtime is”. A review date suits a number that stays: “on 1 April we check whether the fields are still right”.\n\nPut that date on the sheet, with a name. Whether you need the number at all is an earlier question; it belongs to the module Indicators that steer.',
+            'Before you start, agree when you will stop or look again. An end date suits a question you answer once: “tally for four weeks where the downtime is”. A review date suits a number that stays: “on 1 April we check whether the fields are still right”.\n\nPut that date on the sheet, with a name. Whether you need the number at all is an earlier question; it belongs to the lesson Choosing and retiring numbers in the module Indicators that steer.',
           ],
           why: [
             'Starting takes a decision, carrying on does not. Without a date on paper a temporary list stays around until someone wonders what it was for.',

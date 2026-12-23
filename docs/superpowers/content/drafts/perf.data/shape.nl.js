@@ -550,7 +550,7 @@ export default {
           title: 'De ergste gevallen ernaast',
           teach: [
             'Zoek voor elk rapport zelf de ergste gevallen op en zet ze naast de samenvatting: wat was het, hoe lang, en wat is er gedaan?',
-            'Kijk naar de slechtste drie, niet alleen naar het percentage. Spreek af wie het doet, anders doet niemand het. Dit is een werkwijze uit de praktijk, geen uitkomst van onderzoek.\n\nHoe je in één zin zegt wat een cijfer verbergt, hoort bij de module Indicatoren die sturen.',
+            'Kijk naar de slechtste drie, niet alleen naar het percentage. Spreek af wie het doet, anders doet niemand het. Dit is een werkwijze uit de praktijk, geen uitkomst van onderzoek.\n\nHoe je in één zin zegt wat een cijfer verbergt, staat in de les Wie is eigenaar van de definitie? van de module Indicatoren die sturen.',
           ],
           why: [
             'Een samenvatting is gemaakt om te vereenvoudigen. De ergste gevallen zet je er bewust weer in.',

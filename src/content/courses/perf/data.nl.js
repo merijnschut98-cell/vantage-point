@@ -587,7 +587,7 @@ export default {
      "id": "stop",
      "title": "Wanneer stop je?",
      "teach": [
-      "Spreek vóór je begint af wanneer je stopt of opnieuw kijkt. Een einddatum past bij een vraag die je één keer beantwoordt: “vier weken turven waar de stilstand zit”. Een herzieningsdatum past bij een cijfer dat blijft: “op 1 april kijken we of de velden nog kloppen”.\n\nZet die datum op het blad, met een naam. Of je het cijfer überhaupt nodig hebt, is een eerdere vraag; die hoort bij de module Indicatoren die sturen."
+      "Spreek vóór je begint af wanneer je stopt of opnieuw kijkt. Een einddatum past bij een vraag die je één keer beantwoordt: “vier weken turven waar de stilstand zit”. Een herzieningsdatum past bij een cijfer dat blijft: “op 1 april kijken we of de velden nog kloppen”.\n\nZet die datum op het blad, met een naam. Of je het cijfer überhaupt nodig hebt, is een eerdere vraag; die hoort bij de les Kiezen en schrappen in de module Indicatoren die sturen."
      ],
      "why": [
       "Beginnen vraagt een besluit, doorgaan niet. Zonder datum op papier blijft een tijdelijk lijstje liggen tot iemand zich afvraagt waar het voor was."
@@ -1549,7 +1549,7 @@ export default {
      "id": "five",
      "title": "Vijf vragen bij elk cijfer",
      "teach": [
-      "Laat iemand je een cijfer zien, stel dan vijf vragen.\n\n1. Waar komt het vandaan?\n2. Wat telt mee, en wat niet?\n3. Wat ontbreekt?\n4. Naar welke kant zou een fout het cijfer trekken?\n5. Welk besluit hangt eraan, en zou de fout dat besluit veranderen?\n\nDit is een handige lijst uit de praktijk, niet in onderzoek getest. Hoe je een cijfer controleert dat je zelf naar het bord stuurt, hoort bij de module Indicatoren die sturen."
+      "Laat iemand je een cijfer zien, stel dan vijf vragen.\n\n1. Waar komt het vandaan?\n2. Wat telt mee, en wat niet?\n3. Wat ontbreekt?\n4. Naar welke kant zou een fout het cijfer trekken?\n5. Welk besluit hangt eraan, en zou de fout dat besluit veranderen?\n\nDit is een handige lijst uit de praktijk, niet in onderzoek getest. Hoe je een cijfer controleert dat je zelf naar het bord stuurt, staat in de les Wie is eigenaar van de definitie? van de module Indicatoren die sturen."
      ],
      "why": [
       "De laatste vraag maakt de andere vier nuttig: een fout doet ertoe als hij verandert wat je doet."
@@ -3605,7 +3605,7 @@ export default {
      "title": "De ergste gevallen ernaast",
      "teach": [
       "Zoek voor elk rapport zelf de ergste gevallen op en zet ze naast de samenvatting: wat was het, hoe lang, en wat is er gedaan?",
-      "Kijk naar de slechtste drie, niet alleen naar het percentage. Spreek af wie het doet, anders doet niemand het. Dit is een werkwijze uit de praktijk, geen uitkomst van onderzoek.\n\nHoe je in één zin zegt wat een cijfer verbergt, hoort bij de module Indicatoren die sturen."
+      "Kijk naar de slechtste drie, niet alleen naar het percentage. Spreek af wie het doet, anders doet niemand het. Dit is een werkwijze uit de praktijk, geen uitkomst van onderzoek.\n\nHoe je in één zin zegt wat een cijfer verbergt, staat in de les Wie is eigenaar van de definitie? van de module Indicatoren die sturen."
      ],
      "why": [
       "Een samenvatting is gemaakt om te vereenvoudigen. De ergste gevallen zet je er bewust weer in.",

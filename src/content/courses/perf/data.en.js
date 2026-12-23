@@ -587,7 +587,7 @@ export default {
      "id": "stop",
      "title": "When do you stop?",
      "teach": [
-      "Before you start, agree when you will stop or look again. An end date suits a question you answer once: “tally for four weeks where the downtime is”. A review date suits a number that stays: “on 1 April we check whether the fields are still right”.\n\nPut that date on the sheet, with a name. Whether you need the number at all is an earlier question; it belongs to the module Indicators that steer."
+      "Before you start, agree when you will stop or look again. An end date suits a question you answer once: “tally for four weeks where the downtime is”. A review date suits a number that stays: “on 1 April we check whether the fields are still right”.\n\nPut that date on the sheet, with a name. Whether you need the number at all is an earlier question; it belongs to the lesson Choosing and retiring numbers in the module Indicators that steer."
      ],
      "why": [
       "Starting takes a decision, carrying on does not. Without a date on paper a temporary list stays around until someone wonders what it was for."
@@ -1549,7 +1549,7 @@ export default {
      "id": "five",
      "title": "Five questions for any number",
      "teach": [
-      "When someone shows you a number, ask five questions.\n\n1. Where does it come from?\n2. What counts, and what does not?\n3. What is missing?\n4. Which way would a mistake pull the number?\n5. Which decision hangs on it, and would the mistake change that decision?\n\nThis is a handy list from practice, not tested in research. How to check a number you send to the board yourself belongs to the module Indicators that steer."
+      "When someone shows you a number, ask five questions.\n\n1. Where does it come from?\n2. What counts, and what does not?\n3. What is missing?\n4. Which way would a mistake pull the number?\n5. Which decision hangs on it, and would the mistake change that decision?\n\nThis is a handy list from practice, not tested in research. How to check a number you send to the board yourself is in the lesson Who owns the definition? of the module Indicators that steer."
      ],
      "why": [
       "The last question makes the other four useful: an error matters if it changes what you do."
@@ -3605,7 +3605,7 @@ export default {
      "title": "The worst cases next to it",
      "teach": [
       "Before each report, look up the worst cases yourself and put them next to the summary: what was it, how long, and what was done?",
-      "Look at the worst three, not only at the percentage. Agree who does it, or nobody will. This is a way of working from practice, not a research finding.\n\nHow to say in one sentence what a number hides belongs to the module Indicators that steer."
+      "Look at the worst three, not only at the percentage. Agree who does it, or nobody will. This is a way of working from practice, not a research finding.\n\nHow to say in one sentence what a number hides is in the lesson Who owns the definition? of the module Indicators that steer."
      ],
      "why": [
       "A summary is made to simplify. You put the worst cases back in on purpose.",

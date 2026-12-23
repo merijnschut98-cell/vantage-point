@@ -415,7 +415,7 @@ export default {
           id: 'stop',
           title: 'Wanneer stop je?',
           teach: [
-            'Spreek vóór je begint af wanneer je stopt of opnieuw kijkt. Een einddatum past bij een vraag die je één keer beantwoordt: “vier weken turven waar de stilstand zit”. Een herzieningsdatum past bij een cijfer dat blijft: “op 1 april kijken we of de velden nog kloppen”.\n\nZet die datum op het blad, met een naam. Of je het cijfer überhaupt nodig hebt, is een eerdere vraag; die hoort bij de module Indicatoren die sturen.',
+            'Spreek vóór je begint af wanneer je stopt of opnieuw kijkt. Een einddatum past bij een vraag die je één keer beantwoordt: “vier weken turven waar de stilstand zit”. Een herzieningsdatum past bij een cijfer dat blijft: “op 1 april kijken we of de velden nog kloppen”.\n\nZet die datum op het blad, met een naam. Of je het cijfer überhaupt nodig hebt, is een eerdere vraag; die hoort bij de les Kiezen en schrappen in de module Indicatoren die sturen.',
           ],
           why: [
             'Beginnen vraagt een besluit, doorgaan niet. Zonder datum op papier blijft een tijdelijk lijstje liggen tot iemand zich afvraagt waar het voor was.',
