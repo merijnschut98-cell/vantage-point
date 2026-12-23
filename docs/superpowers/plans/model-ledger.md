@@ -1045,3 +1045,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review of the perf.conversation repairs | sonnet | 20 | 2.9 min | 212k | 5 Minor, applied |
 | 2026-12-23 | perf foundation F4, F11, F5 | sonnet | 49 | 21.7 min | 276k | 2499 tests pass; in review (opus) |
 | 2026-12-23 | perf foundation F6 to F10 | sonnet | - | - | - | 2502 tests pass; in review (opus) |
+| 2026-12-23 | app update: rescue, wiring, browser test, deploy step | sonnet | - | - | - | 2652 tests pass; final review after the merge with the restore port |
