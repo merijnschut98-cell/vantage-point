@@ -980,4 +980,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review practice test perf.behaviour | sonnet | 39 | 7.1 min | 306k | 12 Important, exact texts |
 | 2026-12-23 | fix practice test perf.data | sonnet | 28 | 2 min | 194k | in re-review |
 | 2026-12-23 | review practice test perf.rhythm | sonnet | 50 | 7.7 min | 318k | 7 Important, not blind |
-| 2026-12-23 | fix practice test perf.behaviour | sonnet | - | - | - | in re-review |
+| 2026-12-23 | fix practice test perf.behaviour | sonnet | 19 | 2.6 min | 171k | in re-review |
+| 2026-12-23 | re-review practice test perf.data | sonnet | 35 | 3.9 min | 236k | approved after 4 small texts |
+| 2026-12-23 | fix practice test perf.rhythm | sonnet | 21 | 2.1 min | 207k | in re-review |

@@ -378,3 +378,98 @@ en:
 - The proposal says 42 items. b43 makes it 43. To stay at 42, leave b43 out and accept the gap.
 - When you wire the bank, the validator will keep warning that there is no `num` item. That is fine: b34 is a number, but one you tap.
 - The bank does not say that its cases are made up; only a code comment does. The review of `perf.variation` asked for one line on the test screen; it is needed here too.
+
+## Re-review 1 (commit b790ddd6)
+
+23 Dec 2026. Changed and new items only.
+
+**Verdict: changes needed, small. 2 Important, 2 Minor. After these edits the bank is ready to wire.** All 15 Important and 12 Minor findings of the first review are solved in nl and en, the blueprint lines included. The four deviations are right:
+
+- b29 option 2 now also goes to the supervisor, so the key is not the only option that does.
+- The new quotes of b20 and b35 are card sentences in `ratings` and `summary`, and they fit what the items now ask.
+- The counts are right (43 items, the split, the kinds, key positions 6, 9, 7, 8, Dutch length ranks 8, 8, 7, 4 of 27, 7 of 9 charts in `shape`).
+
+**b29 is safe for a junior consultant:** ask the supervisor now. It does not send the learner to investigate or to decide anything about the gas. No change.
+
+**Replacements against the lessons.** The nearest is b43: its rule (who did not answer, and would they think differently) is that of `ratings` recall 4 (the 80 percent survey) and of the night crew pair in practice 2. It asks a new thing, a comparison where the higher response is the weaker one, and the lesson has only this one idea on response. Accepted. b18, b20, b35, b40 and b41 do not bring a lesson question back.
+
+**Blind answers.** b1 datum; b2 look-alike items; b5 linen, late check-out, repair; b7 same run; b8 how often incomplete, time between desk and result, reason for calling back; b11 process owner; b12 B; b16 busy and crews change; b18 who phones in; b19 missing, limit, propose, owner decides; b20 do not choose yet; b21 inspectors agree, fixed description, countable beside it; b22 system, falls file, weekly sheet; b23 rounding; b24 cancelled and open; b27 same date; b29 ask the supervisor now; b30 until when, who does and checks, who hears; b31 not alone; b33 one of ten; b34 5; b35 D; b37 one in ten; b40 South per kind; b41 July to August; b42 care home, school, bakery; b43 B lacks a group. All agree with the keys. Not fully blind: before answering I had seen b1 and b2 with their keys at the top of the file, the author's answer list for the first draft, and the chart comments in `bank.pictures.js` (b12, b33, b35).
+
+**Charts.** b12, b20, b33, b34 (no chart), b35, b40, b41 and b43 (no chart) looked at with their options at 320 px (nl light, en dark). The render script reports no problems for all nine charts in the four combinations. No chart gives its answer away; on b20 and b41 the option texts do (below).
+
+**Checked on a copy with all edits below** (`/tmp/claude-0/s/442179695426/scratchpad/rereview-data-bank/fix/`): 0 errors, 0 lint findings, same shape in nl and en.
+
+### Important
+
+**R1. b33: the fourth option can be defended.** "You cannot tell: an average does not show the separate quotes" is a true answer to the colleague, who draws his conclusion from the average, and it is what the `average` lesson teaches. The stem does not say that the colleague has seen the quotes. (This option came from the first review.)
+
+- **nl** b33, option and explanation
+  - Old: `“Dat weet je niet: aan een gemiddelde zie je de losse offertes niet.”`
+  - New: `“Ongeveer wel, want de meeste offertes liggen dicht bij de 10 dagen.”`
+  - Old: `Aan het gemiddelde alleen zie je dat niet, aan deze stippen wel.`
+  - New: `Dicht bij de 10 is niet hetzelfde als erboven: dat zie je aan de stippen.`
+- **en** b33, option and explanation
+  - Old: `“You cannot tell: an average does not show the separate quotes.”`
+  - New: `“Roughly, yes: most of the quotes lie close to the 10 days.”`
+  - Old: `The average alone does not show that, but these dots do.`
+  - New: `Close to 10 is not the same as above 10: the dots show which it is.`
+
+**R2. b41: the key shows without the chart.** "As that is where the lines part" is the rule itself and the only sound reason of the four. Without reasons the learner has to find the month in the chart. The opening words "On the board" keep the lint check quiet. Replace the key in `answer` too. (These options came from the first review.)
+
+- **nl** b41, four options
+  - Old: `Tussen mei en juni, want daar zakt het bord het verst`
+  - New: `Op het bord, tussen mei en juni`
+  - Old: `Tussen juli en augustus, want daar gaan de lijnen uit elkaar`
+  - New: `Op het bord, tussen juli en augustus`
+  - Old: `Tussen augustus en september, want daar staat het bord het laagst`
+  - New: `Op het bord, tussen augustus en september`
+  - Old: `Tussen juni en juli, want zo’n wissel valt vaak op een half jaar`
+  - New: `Op het bord, tussen juni en juli`
+- **en** b41, four options
+  - Old: `Between May and June, as that is where the board falls furthest`
+  - New: `On the board, between May and June`
+  - Old: `Between July and August, as that is where the lines part`
+  - New: `On the board, between July and August`
+  - Old: `Between August and September, where the board is at its lowest`
+  - New: `On the board, between August and September`
+  - Old: `Between June and July, as a switch often comes at mid-year`
+  - New: `On the board, between June and July`
+
+### Minor
+
+**R3. b20: the key is the only careful option,** so it can be picked without the chart. The "stricter" option is also the weakest one. The new one waits too, for a wrong reason.
+
+- **nl** b20, option 2 and explanation
+  - Old: `De scores van B volgen, want die is over het geheel strenger`
+  - New: `Nog niet kiezen: over een maand opnieuw scoren, dan middelt het uit`
+  - Old: `B is niet strenger: alleen op andere plekken.`
+  - New: `Over een maand opnieuw scoren lost niet op dat ze anders kijken.`
+- **en** b20, option 2 and explanation
+  - Old: `Go by the scores of B, who is the stricter of the two overall`
+  - New: `Do not choose yet: score again next month, so the gap averages out`
+  - Old: `B is not stricter, only in different places.`
+  - New: `Scoring again next month does not change that they look differently.`
+
+**R4. b16: "als het vol staat" does not say what is full.** Replace the key in `answer` too.
+
+- **nl** b16
+  - Old: `Herhaal de controle als het vol staat en de ploegen net wisselen`
+  - New: `Herhaal de controle als het druk is en de ploegen net wisselen`
+- **en** b16
+  - Old: `Repeat the check when the place is full and crews change over`
+  - New: `Repeat the check when it is busy and the crews change over`
+
+## Re-review 1, perf.variation
+
+Files: `docs/superpowers/content/drafts/perf.variation/bank.nl.js` and `bank.en.js`, items b8 and b35, answered blind: b8 yes, the jump is larger than usual here; b35 week 15 is a signal. Both agree with the keys, and the numbers hold (limits 91 and 75 from the first twelve weeks, no run of eight).
+
+**b8: no finding.** **b35: 1 Minor.** The chart is readable at 320 px. The signal in the good direction is wanted by the notes for chart tests, although "good news is no signal" and "the week after is normal again" are traps of `readchart` recall questions.
+
+**V1. b35 can be answered without the chart:** all three wrong options give a reason that is no rule. "The lowest week" also repeats a trap of `readchart`. With a claim about the lower limit, the learner has to look.
+
+- **nl** `bank.nl.js` b35, option 3
+  - Old: `“Week 17 is een signaal, want dat is de laagste week.”`
+  - New: `“Week 17 is een signaal, want die zakt onder de ondergrens.”`
+- **en** `bank.en.js` b35, option 3
+  - Old: `“Week 17 is a signal, as that is the lowest week.”`
+  - New: `“Week 17 is a signal, as it drops below the lower limit.”`

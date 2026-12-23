@@ -77,7 +77,7 @@ export default {
       options: [
         '“Geen signaal, want week 15 is juist een goede week.”',
         '“Week 15 is een signaal, ook al is het een goede week.”',
-        '“Week 17 is een signaal, want dat is de laagste week.”',
+        '“Week 17 is een signaal, want die zakt onder de ondergrens.”',
         '“Geen signaal, want na week 15 is het weer als ervoor.”',
       ],
       answer: '“Week 15 is een signaal, ook al is het een goede week.”',

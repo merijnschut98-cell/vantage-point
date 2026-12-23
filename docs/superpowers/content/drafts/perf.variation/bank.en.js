@@ -77,7 +77,7 @@ export default {
       options: [
         '“No signal, as week 15 is actually a good week.”',
         '“Week 15 is a signal, even though it is a good week.”',
-        '“Week 17 is a signal, as that is the lowest week.”',
+        '“Week 17 is a signal, as it drops below the lower limit.”',
         '“No signal, as after week 15 it is back to before.”',
       ],
       answer: '“Week 15 is a signal, even though it is a good week.”',
