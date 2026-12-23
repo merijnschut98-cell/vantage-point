@@ -1,0 +1,125 @@
+// "Wereld nu" (design 2026-12-18, section 3): the pack format and its validator. The pack in the fixture is made up.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { checkNowPack, checkNowIndex } from '../src/content/courses/validatenow.js';
+import { samplePack, sampleIndex } from './fixtures/nowpack-sample.js';
+
+const today = '2026-12-28';
+const errs = (change) => {
+  const p = samplePack();
+  delete p.fixture;
+  change(p, p.items[0]);
+  return checkNowPack(p, { today }).join('\n');
+};
+const words = (n) => ({ nl: 'woord '.repeat(n).trim(), en: 'word '.repeat(n).trim() });
+
+test('the made-up sample pack passes every rule', () => {
+  assert.deepEqual(checkNowPack(samplePack(), { today }), []);
+});
+
+test('both languages, and only plain text', () => {
+  assert.match(errs((p, i) => { delete i.title.en; }), /i1: title needs nl and en/);
+  assert.match(errs((p, i) => { i.ask[0].options[0] = { nl: 'ja' }; }), /option 0 needs nl and en/);
+  assert.match(errs((p, i) => { i.why.nl += ' <b>nu</b>'; }), /markup/);
+});
+
+test('lengths fit a phone', () => {
+  assert.match(errs((p, i) => { i.title = words(7); }), /title nl has 7 words \(1 to 6\)/);
+  assert.match(errs((p, i) => { i.text = words(39); }), /text nl has 39 words \(40 to 90\)/);
+  assert.match(errs((p, i) => { i.text = words(91); }), /text en has 91 words/);
+  assert.match(errs((p, i) => { i.why = words(14); }), /why nl has 14 words \(15 to 40\)/);
+  assert.match(errs((p, i) => { i.ask[0].options[0] = words(11); }), /option 0 nl has 11 words/);
+  assert.match(errs((p, i) => { i.title = { nl: 'x'.repeat(49), en: 'ok' }; }), /title nl has 49 characters/);
+});
+
+test('8 to 12 items, unique ids, four modules, proportion per country and conflict', () => {
+  assert.match(errs((p) => { p.items.pop(); }), /7 items \(8 to 12\)/);
+  assert.match(errs((p) => { while (p.items.length < 13) p.items.push({ ...p.items[0], id: `i${p.items.length + 1}` }); }), /13 items/);
+  assert.match(errs((p) => { p.items[1].id = 'i1'; }), /i1: id used twice/);
+  assert.match(errs((p, i) => { i.id = 'first'; }), /id must be i1, i2/);
+  assert.match(errs((p) => { p.items.forEach((i) => { i.module = 'world.money'; i.topic = 'inflation'; }); }), /1 modules covered \(at least 4\)/);
+  assert.match(errs((p) => { p.items.slice(0, 4).forEach((i) => { i.place = 'us'; }); }), /4 items on us \(at most 3\)/);
+  assert.match(errs((p) => { p.items.slice(0, 4).forEach((i) => { i.conflict = 'somewhere'; }); }), /4 items on somewhere/);
+  assert.match(errs((p, i) => { delete i.place; }), /place/);
+});
+
+test('module, topic and lesson exist', () => {
+  assert.match(errs((p, i) => { i.module = 'eng.flow'; }), /module eng.flow is not a World knowledge module/);
+  assert.match(errs((p, i) => { i.topic = 'nope'; }), /topic nope is not in world.money/);
+  assert.match(errs((p, i) => { i.lesson = 'world.money.nope'; }), /lesson world.money.nope does not exist/);
+});
+
+test('age of the pack and of each fact', () => {
+  assert.match(errs((p, i) => { i.asOf = '2026-12-29'; }), /asOf is after published/);
+  assert.match(errs((p, i) => { i.asOf = '2026-12-06'; }), /asOf is more than 21 days before published/);
+  assert.match(errs((p, i) => { i.expires = '2027-03-23'; }), /expires is more than 12 weeks after published/);
+  assert.match(errs((p, i) => { i.expires = '2026-12-27'; }), /expires before published/);
+  assert.match(errs((p) => { p.expires = '2027-02-05'; }), /pack expires must be the latest item expiry \(2027-02-04\)/);
+  assert.match(errs((p) => { p.published = '2027-01-05'; }), /published is in the future/);
+  assert.match(errs((p) => { p.id = 'world.now.d20261221'; }), /id and published do not match/);
+  assert.match(errs((p, i) => { i.asOf = '24-12-2026'; }), /asOf needs a date/);
+});
+
+test('two independent sources per item, each with a date, https and an allowed site', () => {
+  const src = (url, tier = 'B', date = '2026-12-24') => ({ name: 'x', url, tier, date });
+  assert.match(errs((p, i) => { i.sources = [i.sources[0]]; }), /two independent sources/);
+  assert.match(errs((p, i) => { i.sources = [src('https://nos.nl/a'), src('https://www.nos.nl/b')]; }), /two independent sources/);
+  assert.match(errs((p, i) => { i.sources = [src('https://www.bbc.com/a'), src('https://www.bbc.co.uk/b')]; }), /two independent sources/);
+  assert.equal(errs((p, i) => { i.sources = [src('https://nos.nl/a'), src('https://www.reuters.com/b')]; }), '');
+  assert.match(errs((p, i) => { i.sources = [src('https://nos.nl/a'), src('https://clingendael.org/b', 'C')]; }), /one tier-A or two tier-B/);
+  assert.match(errs((p, i) => { i.sources[0].url = 'http://www.cbs.nl/a'; }), /url must be https/);
+  assert.match(errs((p, i) => { i.sources[0].url = 'https://cbs.nl.example.com/a'; }), /not on the list of allowed sites/);
+  assert.match(errs((p, i) => { i.sources[0].url = 'https://user@www.cbs.nl/a'; }), /url must be https/);
+  assert.match(errs((p, i) => { i.sources[0].url = 'javascript:alert(1)'; }), /url must be https/);
+  assert.match(errs((p, i) => { i.sources[1].tier = 'A'; }), /tier A does not match the site \(B\)/);
+  assert.match(errs((p, i) => { delete i.sources[0].date; }), /source 0 needs a date/);
+  assert.match(errs((p, i) => { i.sources[0].date = '2026-12-25'; }), /dated after asOf/);
+});
+
+test('neutrality: views when contested, a hedge, no loaded words in the own voice', () => {
+  assert.match(errs((p, i) => { delete i.contested; }), /contested must be true or false/);
+  assert.match(errs((p, i) => { i.contested = true; }), /contested needs 2 to 4 views/);
+  assert.match(errs((p, i) => { i.views = p.items[2].views; }), /views only when contested/);
+  assert.match(errs((p, i) => { i.hedge = 'sure'; }), /hedge must be confirmed, reported, estimate or forecast/);
+  assert.match(errs((p, i) => { i.why.nl = `${i.why.nl} Een radicaal plan.`; }), /loaded word "radicaal"/);
+  assert.match(errs((p, i) => { i.title.en = 'A populist wins'; }), /loaded word "populist"/);
+  assert.equal(errs((p, i) => { i.text.nl = `${i.text.nl} Een criticus noemt het "een radicaal plan".`; }), '');
+});
+
+test('questions are one tap with one right answer', () => {
+  assert.match(errs((p, i) => { i.ask = []; }), /1 or 2 questions/);
+  assert.match(errs((p, i) => { i.ask.push(i.ask[1]); }), /1 or 2 questions/);
+  assert.match(errs((p, i) => { i.ask[0].options = [i.ask[0].options[0]]; }), /2 to 4 options/);
+  assert.match(errs((p, i) => { i.ask[0].answer = 2; }), /answer must be the number of an option/);
+  assert.match(errs((p, i) => { i.ask[0].kind = 'gap'; }), /only tap questions/);
+  assert.match(errs((p, i) => { i.ask[1].first = true; }), /only the first question can be asked first/);
+  assert.match(errs((p, i) => { delete i.ask[0].why; }), /why needs nl and en/);
+});
+
+test('the live index, the files and the service worker list agree', () => {
+  const pack = () => { const p = samplePack(); delete p.fixture; return p; };
+  const shell = ["'src/content/courses/world/now/d20261228.js'"];
+  const run = (index, packs, day = today, sw = shell.join()) => checkNowIndex(index, packs, { today: day, shell: sw }).join('\n');
+  assert.equal(run(sampleIndex(), { 'world.now.d20261228': pack() }), '');
+  assert.equal(run([], {}), '');
+  assert.match(run(sampleIndex(), {}), /file d20261228.js missing/);
+  assert.match(run(sampleIndex(), { 'world.now.d20261228': pack() }, today, ''), /not in SHELL/);
+  assert.match(run(sampleIndex(), { 'world.now.d20261228': pack() }, '2027-02-05'), /expired: take it out of the index/);
+  assert.match(run([{ ...sampleIndex()[0], expires: '2027-02-01' }], { 'world.now.d20261228': pack() }), /index and pack differ/);
+  assert.match(run(sampleIndex(), { 'world.now.d20261228': samplePack() }), /a test fixture is never published/);
+  assert.match(run(Array.from({ length: 7 }, () => sampleIndex()[0]), { 'world.now.d20261228': pack() }), /at most 6 packs/);
+});
+
+test('the shipped index passes, and no made-up pack is in the app', async () => {
+  const index = (await import('../src/content/courses/world/now/index.js')).default;
+  const packs = {};
+  for (const e of index) packs[e.id] = (await import(`../src/content/courses/world/now/${e.id.slice(10)}.js`)).default;
+  const shell = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  // the day of the oldest publication: expiry by the calendar is the validator's job before a push, not a test that goes red by itself
+  const day = index.map((e) => e.published).sort().at(-1) || today;
+  assert.deepEqual(checkNowIndex(index, packs, { today: day, shell }), []);
+  for (const f of fs.readdirSync(new URL('../src/content/courses/world/now/', import.meta.url))) {
+    assert.ok(!/VERZONNEN|MADE-UP|fixture: true/.test(fs.readFileSync(new URL(`../src/content/courses/world/now/${f}`, import.meta.url), 'utf8')), f);
+  }
+});
