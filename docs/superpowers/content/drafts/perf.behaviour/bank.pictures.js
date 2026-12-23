@@ -12,8 +12,8 @@ export default {
   'perf.behaviour.test.chats': {
     kind: 'chart', type: 'columns', title: L('Days per score in percent', 'Aantal dagen per score in procenten'),
     axis: { min: 0, max: 50, step: 10 },
-    x: { labels: ['76', '77', '78', '79', '80', '81'].map((v) => L(v)) },
-    series: [s(L('number of days', 'aantal dagen'), [14, 12, 3, 2, 44, 21])],
+    x: { labels: ['77', '78', '79', '80', '81', '82'].map((v) => L(v)) },
+    series: [s(L('number of days', 'aantal dagen'), [18, 4, 3, 47, 34, 20])],
   },
   // b8: which crew shows a side effect from week 7 on
   'perf.behaviour.test.returns': {
