@@ -27,14 +27,16 @@ const courseOf = (state, subject) => ((state && state.courses) || {})[subject] |
 // passed. Silver: bronze and a perfect quiz on ceil(75%) of the levels. Gold:
 // silver and the final test (the Expert level test) at 90 percent or more (v18),
 // or a perfect module check (one done earlier still counts: nobody loses a medal). A Speaking module with a set
-// piece (meta.spokenCheck) also needs a recording of it that he rates 4 or higher. A stored gold is never taken away.
+// piece (meta.spokenCheck) also needs a recording of it that he rates 4 or higher, except with that old perfect check:
+// nothing makes one any more, so it keeps the gold it gave. A stored gold is never taken away.
 export function goldSteps(state, meta) {
   const c = courseOf(state, meta.subject);
   const check = (c.checks || {})[meta.id];
+  const old = !!(check && check.perfect);
   const final = (c.tests || {})[finalTestId(meta.id)];
   return {
-    test: !((check && check.perfect) || (final && final.best >= GOLD_PCT)),
-    spoken: !!meta.spokenCheck && spokenRating(state, meta.id) < SPOKEN_GOLD,
+    test: !(old || (final && final.best >= GOLD_PCT)),
+    spoken: !!meta.spokenCheck && !old && spokenRating(state, meta.id) < SPOKEN_GOLD,
   };
 }
 
