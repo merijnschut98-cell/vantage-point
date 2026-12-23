@@ -141,12 +141,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Fill in the missing word.',
-          kind: 'gap',
-          text: 'A pause gives the listener time to ___.',
-          accept: ['process'],
-          choices: ['process', 'leave', 'forget', 'speed up'],
-          why: 'The listener still has to process your sentence while you have moved on.',
+          hint: 'Sit in your listener’s chair: what do they still have to do at the moment you carry on?',
+          q: 'In an update you give a new start time and go straight on to the next point. What is likely to happen for your listener?',
+          options: [
+            'They remember the time better, because your story flows on',
+            'They are still busy with the time while you have moved on',
+            'They take the time in anyway, as long as you speak clearly',
+            'They miss nothing, since they can ask you about it afterwards',
+          ],
+          answer: 'They are still busy with the time while you have moved on',
+          why: 'Hearing is not yet processing. Without a pause the listener has to work on the time while you are already saying the next thing, and speaking clearly does not change that.',
         },
       ],
       situation: {
@@ -627,12 +631,22 @@ export default {
       ],
       practice: [
         {
-          q: 'Fill in the missing word.',
-          kind: 'gap',
-          text: 'After a proposal of yours you let the ___ do the work.',
-          accept: ['silence'],
-          choices: ['silence', 'planning', 'appendix', 'deadline'],
-          why: 'If you stop after your proposal, you give the other person room and the proposal weight.',
+          hint: 'Imagine the director hearing each reaction. What would she then think about what you asked for?',
+          q: 'You have just made a proposal and nobody says anything. Which reactions make your own proposal smaller? Choose all that apply.',
+          kind: 'all',
+          options: [
+            'Saying the same thing again straight away, in other words',
+            'Keeping your mouth closed and your eyes on the group',
+            'Adding that it is just a first idea',
+            'Asking after a few seconds what they need in order to decide',
+            'Quickly offering that a short trial would be fine too',
+          ],
+          answers: [
+            'Saying the same thing again straight away, in other words',
+            'Adding that it is just a first idea',
+            'Quickly offering that a short trial would be fine too',
+          ],
+          why: 'Repeating and softening fill the silence and take weight away from your proposal. Staying quiet gives the other person room, and a question after a few seconds opens the talk without taking anything back.',
         },
       ],
       situation: {
@@ -804,12 +818,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Fill in the missing word.',
-          kind: 'gap',
-          text: 'A voice that hardly moves is called ___.',
-          accept: ['flat'],
-          choices: ['flat', 'lively', 'high', 'soft'],
-          why: 'A flat voice stays on one note. Lively is the opposite.',
+          hint: 'For each colleague, separate what is about loud or soft, about fast or slow and about the tone.',
+          q: 'Four colleagues give the same update. Which of them speaks in a flat voice?',
+          options: [
+            'Rob speaks softly, and his tone moves up and down',
+            'Ilse speaks slowly, and goes higher on what is new',
+            'Daan speaks low, and drops lower where a point is done',
+            'Noor speaks loudly, and stays on almost the same note',
+          ],
+          answer: 'Noor speaks loudly, and stays on almost the same note',
+          why: 'Flat is about how little the pitch moves. A soft, slow or low voice can be very lively, and a loud voice can be flat.',
         },
       ],
       situation: {
@@ -977,12 +995,22 @@ export default {
       ],
       practice: [
         {
-          q: 'Fill in the missing word.',
-          kind: 'gap',
-          text: 'On the word that matters, let your voice ___ slightly.',
-          accept: ['rise'],
-          choices: ['rise', 'drop', 'vanish', 'hide'],
-          why: 'A slight rise, with a little more time, makes the key word stand out.',
+          hint: 'Say the sentence aloud and notice what happens before, on and after the bold word.',
+          q: 'In your text, only the word “first” is bold in the sentence “The first is the sensor”. What do you do when you read it aloud? Choose all that apply.',
+          kind: 'all',
+          options: [
+            'Make a small jump in pitch on “first”',
+            'Read the whole sentence louder than the one before',
+            'Give the word “first” a little more time',
+            'Stress “sensor” just as much, to be on the safe side',
+            'Keep the other words in the sentence calm',
+          ],
+          answers: [
+            'Make a small jump in pitch on “first”',
+            'Give the word “first” a little more time',
+            'Keep the other words in the sentence calm',
+          ],
+          why: 'A bold word gets a small jump in pitch and a little more time. If the rest stays calm, the listener hears the difference.',
         },
       ],
       situation: {
@@ -1511,12 +1539,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Fill in the missing word.',
-          kind: 'gap',
-          text: 'With low breathing your ___ moves down.',
-          accept: ['diaphragm'],
-          choices: ['diaphragm', 'larynx', 'shoulder', 'tongue'],
-          why: 'The diaphragm is the muscle under your lungs that moves down as you breathe in.',
+          hint: 'Follow the air from your nose. Where can it go, and what moves in the meantime?',
+          q: 'In low breathing your belly comes out. A colleague says: “So the air goes into your belly.” What really happens?',
+          options: [
+            'Your diaphragm drops and your belly moves; the air is in your lungs',
+            'Some of the air sinks past your diaphragm and into your belly',
+            'Your belly muscles push forward and in that way draw the air in',
+            'Your lungs slide down below your ribs and so fill your belly',
+          ],
+          answer: 'Your diaphragm drops and your belly moves; the air is in your lungs',
+          why: 'The diaphragm is the large muscle under your lungs. When it goes down, your lungs get room and what lies below is pushed aside: that is why your belly comes out.',
         },
       ],
       situation: {
@@ -1700,12 +1732,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Fill in the missing word.',
-          kind: 'gap',
-          text: 'If you choose your breathing places beforehand, your breath coincides with a ___.',
-          accept: ['pause'],
-          choices: ['pause', 'sentence', 'tone', 'question'],
-          why: 'The breath falls at a pause, so the listener does not hear it as gasping.',
+          hint: 'Think about where in the text the silence falls, and what the listener expects at that point.',
+          q: 'You marked your breathing places beforehand, each at the end of an idea, and you breathe in calmly there. What does your listener most likely hear?',
+          options: [
+            'Doubt, because a stop sounds like searching for your words',
+            'Gasping, because a breath can be clearly heard in a room',
+            'A short pause that sounds as if you meant it to be there',
+            'Nothing, because a planned breath does not take any time',
+          ],
+          answer: 'A short pause that sounds as if you meant it to be there',
+          why: 'A breath where an idea ends sounds like a deliberate pause. It is mainly a breath in the middle of a group that sounds like searching or being out of breath.',
         },
       ],
       situation: {
@@ -1880,12 +1916,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Fill in the missing word.',
-          kind: 'gap',
-          text: 'With the long exhale you breathe out ___ than in.',
-          accept: ['longer'],
-          choices: ['longer', 'shorter', 'louder', 'deeper'],
-          why: 'It is about the calm, long exhale, not about a deeper or faster breath.',
+          hint: 'For each colleague, check which number belongs to which part of the breath.',
+          q: 'Colleagues count their breaths before a meeting. Whose breathing has the long exhale? Choose all that apply.',
+          kind: 'all',
+          options: [
+            'Sam: in for three counts and out for five',
+            'Kim: in for five counts and out for three',
+            'Bo: in for four counts and out for four',
+            'Lou: in for three, hold for five, out for three',
+            'Mo: in for four counts and out for seven',
+          ],
+          answers: ['Sam: in for three counts and out for five', 'Mo: in for four counts and out for seven'],
+          why: 'What matters is that breathing out takes longer than breathing in. Equal or shorter is not that, and holding your breath does not make the exhale any longer.',
         },
       ],
       situation: {
@@ -2265,12 +2307,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Fill in the missing word.',
-          kind: 'gap',
-          text: 'You make consonants with your lips and your ___.',
-          accept: ['tongue'],
-          choices: ['tongue', 'throat', 'nose', 'ears'],
-          why: 'Lips and tongue form the consonants. Your throat and nose give resonance, but do not make them.',
+          hint: 'Separate what gives your voice its sound from what makes a letter recognisable.',
+          q: 'A colleague’s t and k often get lost, so he wants to practise “from the throat”. What is the best advice?',
+          kind: 'best',
+          options: [
+            'Work on your throat, as that is where these letters get their shape',
+            'Work on your breath, as more air makes a t and k sharp by itself',
+            'Work on your nose, as that is where your sound moves forward',
+            'Work on your lips and tongue, as they are what make these sounds',
+          ],
+          answer: 'Work on your lips and tongue, as they are what make these sounds',
+          close: 'Work on your breath, as more air makes a t and k sharp by itself',
+          why: 'Lips and tongue make the consonants, and a loose jaw gives them room. Throat and nose give the voice its sound, and more air does not sharpen a slack t.',
         },
       ],
       situation: {
@@ -2465,12 +2513,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Fill in the missing word.',
-          kind: 'gap',
-          text: 'Your pitch may fall at the end of a sentence, but your ___ stays.',
-          accept: ['volume'],
-          choices: ['volume', 'pause', 'rhythm', 'question'],
-          why: 'You control pitch and volume separately. A falling pitch sounds finished, a steady volume keeps the word understandable.',
+          hint: 'For each part, think about what the back row needs to catch the final word.',
+          q: 'You read a text with strong endings. Match each part to what you do with it.',
+          kind: 'match',
+          pairs: [
+            ['Your tone', 'May fall, so the sentence sounds finished'],
+            ['Your volume', 'Stays up until the sentence is over'],
+            ['The last consonant', 'Gets said in full'],
+            ['The bar in the text', 'Is where you are still for one count'],
+          ],
+          why: 'You control tone and volume separately: the tone may drop, the volume should not. Finish the last consonant and then leave one count of silence.',
         },
       ],
       situation: {
@@ -2849,12 +2901,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Fill in the missing word.',
-          kind: 'gap',
-          text: 'A trend over ___ says more than one recording.',
-          accept: ['weeks'],
-          choices: ['weeks', 'minutes', 'seconds', 'rooms'],
-          why: 'Over weeks the accidents of a single day average out, so the trend is more reliable.',
+          hint: 'What can be different when you record on another day?',
+          q: 'After a week of practice Marcel records once: his endings are stronger. “Done, fixed”, he says. What is the best reply?',
+          kind: 'best',
+          options: [
+            'Hold on: see whether you keep hearing this over the coming weeks',
+            'Great: his endings are stronger now, so the habit is in place',
+            'Great: a week of daily practice is enough to make this stick',
+            'Hold on: ask a colleague for their recording and compare the two',
+          ],
+          answer: 'Hold on: see whether you keep hearing this over the coming weeks',
+          close: 'Hold on: ask a colleague for their recording and compare the two',
+          why: 'One recording depends on the day, the room and the phone. Only when strong endings keep coming back over several weeks do you know that something has changed.',
         },
       ],
       situation: {
