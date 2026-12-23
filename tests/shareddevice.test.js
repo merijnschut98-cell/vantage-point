@@ -1,0 +1,433 @@
+// Two people, one phone (I3): the real cloud layer, syncer, merge and storage over a stand-in server with a row per
+// account. "Reload" builds everything again from what is in the storage, as a closed app does.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createCloud } from '../src/core/cloud.js';
+import { createSyncer, createAccounts, ownerOf, printOf, hasProgress, isStored, listKept, UNKNOWN } from '../src/core/syncer.js';
+import { load, save, defaultState, importBackup, KEY } from '../src/core/storage.js';
+import { createRecordings, memoryAdapter } from '../src/core/recordings.js';
+
+const A = 'a@example.com';
+const B = 'b@example.com';
+const round = (ts, transcript) => ({ ts, drill: 'minute', transcript, metrics: { words: 9, fillerRate: 1 } });
+const SALARY = { id: 'e1', date: '2026-12-24', type: 'other', text: 'Salary talk with my boss', reflection: null };
+const stateA = (settings = {}) => ({ ...defaultState(), onboarded: true, xp: 900, history: [round(1, 'secret of A')], events: [SALARY], settings: { ...defaultState().settings, lang: 'en', apiKey: 'sk-ant-test', context: 'work of A', remind: true, ...settings } });
+
+function memory(seed = {}) {
+  const m = new Map(Object.entries(seed));
+  const s = {
+    full: false,
+    get length() { return m.size; },
+    key: (i) => [...m.keys()][i] ?? null,
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => { if (s.full && (s.full === true || k.includes(s.full))) throw new Error('QuotaExceededError'); m.set(k, String(v)); },
+    removeItem: (k) => { m.delete(k); },
+  };
+  return s;
+}
+
+function world({ state, rows = {}, session = null }) {
+  const store = memory(state ? { [KEY]: JSON.stringify(state) } : {});
+  if (session) store.setItem('sb-x-auth-token', session);
+  const server = { rows: Object.fromEntries(Object.entries(rows).map(([k, v], i) => [k, { state: v, updated_at: `t${i}` }])), n: 100, offline: false, hold: null, writes: [] };
+  const adapter = memoryAdapter();
+  const recordings = createRecordings(adapter);
+  const w = { store, server, recordings, adapter, asked: [], confirmed: [], said: [], restarts: 0, answer: 'fresh', yes: true, crash: null };
+  const down = { data: null, error: { message: 'fetch failed' } };
+  const client = {
+    auth: {
+      getSession: async () => { const e = store.getItem('sb-x-auth-token'); return { data: { session: e ? { user: { id: e, email: e } } : null }, error: null }; },
+      signOut: async () => { store.removeItem('sb-x-auth-token'); return { error: server.offline ? { message: 'fetch failed' } : null }; },
+    },
+    from: () => ({
+      select: () => ({ eq: (_c, id) => ({ maybeSingle: async () => {
+        const row = server.rows[id];
+        if (server.hold) await server.hold;
+        return server.offline ? down : { data: row ? structuredClone(row) : null, error: null };
+      } }) }),
+      insert: (r) => ({ select: async () => {
+        if (server.offline) return down;
+        if (server.rows[r.user_id]) return { data: null, error: { code: '23505' } };
+        server.n += 1; server.writes.push(r.user_id);
+        server.rows[r.user_id] = { state: structuredClone(r.state), updated_at: `t${server.n}` };
+        return { data: [{ updated_at: `t${server.n}` }], error: null };
+      } }),
+      update: (patch) => {
+        const where = {};
+        const q = { eq: (c, v) => { where[c] = v; return q; }, select: async () => {
+          if (server.offline) return down;
+          const row = server.rows[where.user_id];
+          if (!row || row.updated_at !== where.updated_at) return { data: [], error: null };
+          server.n += 1; server.writes.push(where.user_id);
+          server.rows[where.user_id] = { state: structuredClone(patch.state), updated_at: `t${server.n}` };
+          return { data: [{ updated_at: `t${server.n}` }], error: null };
+        } };
+        return q;
+      },
+    }),
+  };
+  // As app.js wires it.
+  w.start = () => {
+    const app = { state: load(store) };
+    w.app = app;
+    const write = (s) => { app.state = s; return save(store, s); };
+    app.setState = (s, fromSync) => { if (w.accounts.closing) return; write(s); if (!fromSync) w.dirty = true; };
+    const cloud = createCloud({ load: async () => ({ createClient: () => client }), expect: () => ownerOf(app.state) });
+    w.syncer = createSyncer({
+      cloud, getState: () => app.state, setState: (s) => app.setState(s, true), account: () => ownerOf(app.state),
+      onStored: (s) => w.accounts.stored(s), onAccount: (e) => { if (app.state.settings.syncOn) w.last = w.accounts.ask(e); },
+      schedule: () => 0, cancel: () => {},
+    });
+    w.accounts = createAccounts({
+      store, getState: () => app.state, write, cloud, syncer: w.syncer, sync: () => w.syncer.syncNow(), recordings,
+      askWhose: async (q) => { w.asked.push(q); return typeof w.answer === 'function' ? w.answer(q) : w.answer; },
+      confirmAccount: async (e) => { w.confirmed.push(e); return w.yes; },
+      say: (k) => w.said.push(k), restart: () => { w.restarts += 1; }, now: () => 5000, wait: () => new Promise(() => {}),
+    });
+    w.booted = w.accounts.boot();
+    return w;
+  };
+  // Close and open the app: a sync that is on starts, as in app.js.
+  w.reload = async () => { w.start(); await w.booted; if (w.app.state.settings.syncOn) { await w.syncer.syncNow(); await w.last; } };
+  // A right code: the client stores the session first, then the app hears of it.
+  w.signIn = async (email) => {
+    store.setItem('sb-x-auth-token', email);
+    const r = await w.accounts.signedIn(email);
+    if (r === 'same') { const s = await w.syncer.syncNow(); if (s.ok) app(w).setState(on(w), true); }
+    if (w.restarts) { w.restarts = 0; await w.reload(); }
+    return r;
+  };
+  const app = (x) => x.app;
+  const on = (x) => ({ ...x.app.state, settings: { ...x.app.state.settings, syncOn: true } });
+  w.play = (ts, text) => w.app.setState({ ...w.app.state, xp: w.app.state.xp + 10, history: [round(ts, text), ...w.app.state.history] });
+  w.row = (e) => (server.rows[e] ? server.rows[e].state : null);
+  w.everything = () => JSON.stringify(Array.from({ length: store.length }, (_, i) => [store.key(i), store.getItem(store.key(i))]));
+  return w.start();
+}
+const rowB = () => ({ ...defaultState(), onboarded: true, xp: 10, history: [round(50, 'words of B')] });
+const texts = (s) => s.history.map((e) => e.transcript).sort();
+
+test('I3: A turns sync off, B signs in: nothing of A reaches B, and all of A is in the row of A', async () => {
+  const w = world({ state: stateA(), rows: { [B]: rowB() } });
+  assert.equal(await w.signIn(A), 'same');
+  w.play(2, 'last words of A');
+  await w.accounts.turnOff();
+  assert.deepEqual(texts(w.row(A)), ['last words of A', 'secret of A']);
+  assert.equal(await w.signIn(B), 'fresh');
+  assert.deepEqual(w.asked, [{ email: B, owner: A, stored: true }]);
+  assert.deepEqual(texts(w.row(B)), ['words of B']);
+  assert.equal(w.row(B).xp, 10);
+  assert.deepEqual(w.row(B).events, []);
+  assert.deepEqual(texts(w.app.state), ['words of B']);
+  assert.deepEqual(listKept(w.store), []);
+  for (const s of ['secret of A', 'Salary', 'sk-ant-test', 'work of A']) assert.equal(w.everything().includes(s), false, s);
+});
+
+test('I3 the other way: A comes back and gets only A, and B keeps B', async () => {
+  const w = world({ state: stateA(), rows: { [B]: rowB() } });
+  await w.signIn(A); await w.accounts.turnOff(); await w.signIn(B);
+  w.play(60, 'more of B');
+  await w.accounts.turnOff();
+  assert.equal(await w.signIn(A), 'fresh');
+  assert.deepEqual(texts(w.app.state), ['secret of A']);
+  assert.equal(w.app.state.xp, 900);
+  assert.deepEqual(texts(w.row(A)), ['secret of A']);
+  assert.deepEqual(texts(w.row(B)), ['more of B', 'words of B']);
+});
+
+test('what A did without a network is set aside, and comes back only with A', async () => {
+  const w = world({ state: stateA(), rows: { [B]: rowB() } });
+  await w.signIn(A);
+  w.server.offline = true;
+  w.play(2, 'offline words of A');
+  await w.accounts.turnOff();
+  assert.equal(w.store.getItem('sb-x-auth-token'), null);
+  w.server.offline = false;
+  await w.signIn(B);
+  assert.equal(w.asked[0].stored, false);
+  assert.deepEqual(w.accounts.kept().map((k) => k.owner), [A]);
+  const copy = w.accounts.kept()[0].state;
+  for (const k of ['settings', 'ui', 'plan']) assert.equal(k in copy, false);
+  assert.equal(JSON.stringify(w.row(B)).includes('of A'), false);
+  await w.reload();
+  assert.equal(JSON.stringify(w.row(B)).includes('of A'), false);
+  await w.accounts.turnOff();
+  await w.signIn(A);
+  assert.deepEqual(texts(w.row(A)), ['offline words of A', 'secret of A']);
+  assert.deepEqual(w.row(A).events, [SALARY]);
+  assert.deepEqual(listKept(w.store), []);
+});
+
+test('closed, reloaded or offline with the question open: nothing moves, and it is asked again', async () => {
+  const w = world({ state: stateA({ syncOwner: A, syncEmail: A }), rows: { [A]: stateA(), [B]: rowB() } });
+  w.answer = () => new Promise(() => {}); // never answered
+  w.store.setItem('sb-x-auth-token', B);
+  w.accounts.signedIn(B);
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(w.asked.length, 1);
+  await w.syncer.syncNow();
+  assert.equal(await w.syncer.leaving(), null);
+  const again = async () => { w.last = null; w.start(); await w.syncer.syncNow(); await new Promise((r) => setTimeout(r, 0)); };
+  await again();
+  w.server.offline = true;
+  await again();
+  assert.equal(w.asked.length, 3);
+  assert.deepEqual(w.server.writes, []);
+  assert.deepEqual(texts(w.app.state), ['secret of A']);
+  assert.equal(ownerOf(w.app.state), A);
+});
+
+test('cancel: B is signed out, the progress stays with A, and B is asked again next time', async () => {
+  const w = world({ state: stateA({ syncOwner: A, syncEmail: A }) });
+  w.answer = 'no';
+  assert.equal(await w.signIn(B), 'no');
+  assert.equal(w.store.getItem('sb-x-auth-token'), null);
+  assert.equal(w.app.state.settings.syncOn, false);
+  assert.equal(ownerOf(w.app.state), A);
+  assert.deepEqual(w.server.writes, []);
+  await w.signIn(B);
+  assert.equal(w.asked.length, 2);
+});
+
+test('add: both are in the account of B, and what A had not stored stays set aside for A', async () => {
+  const w = world({ state: stateA({ syncOwner: A, syncEmail: A }), rows: { [B]: rowB() } });
+  w.answer = 'add';
+  assert.equal(await w.signIn(B), 'add');
+  assert.deepEqual(texts(w.row(B)), ['secret of A', 'words of B']);
+  assert.equal(ownerOf(w.app.state), B);
+  assert.equal(w.app.state.settings.apiKey, 'sk-ant-test');
+  assert.equal(w.row(A), null);
+  assert.deepEqual(w.accounts.kept().map((k) => k.owner), [A]);
+});
+
+test('a first sign-in ever, and the same person again: no question', async () => {
+  const w = world({ state: stateA() });
+  assert.equal(await w.signIn(A), 'same');
+  assert.equal(ownerOf(w.app.state), A);
+  await w.accounts.turnOff();
+  w.play(2, 'without sync');
+  assert.equal(await w.signIn(' A@Example.com '.trim()), 'same');
+  assert.deepEqual(w.asked, []);
+  assert.deepEqual(w.confirmed, []);
+});
+
+test('no progress on the device: no question, and the key of A is gone', async () => {
+  const w = world({ state: { ...defaultState(), settings: { ...defaultState().settings, apiKey: 'sk-ant-test', syncOwner: A, syncEmail: A } } });
+  assert.equal(await w.signIn(B), 'fresh');
+  assert.deepEqual(w.asked, []);
+  assert.equal(w.everything().includes('sk-ant-test'), false);
+});
+
+test('a device from before this fix: sync on knows its owner, sync off does not', () => {
+  const own = (settings) => ownerOf({ settings });
+  assert.equal(own({ syncOn: true, syncEmail: ' A@Example.com ' }), A);
+  assert.equal(own({ syncOn: false, syncEmail: A }), UNKNOWN);
+  assert.equal(own({ syncOn: true, syncEmail: '' }), UNKNOWN);
+  assert.equal(own({ syncOn: false, syncEmail: '' }), '');
+  assert.equal(own({}), '');
+  assert.equal(own({ syncOn: true, syncEmail: B, syncOwner: A }), A);
+});
+
+test('before this fix B only asked for a mail on the phone of A: B is still asked, and A can take it back', async () => {
+  const w = world({ state: stateA({ syncOn: false, syncEmail: B }), rows: { [B]: rowB(), [A]: null } });
+  delete w.server.rows[A];
+  assert.equal(await w.signIn(B), 'fresh');
+  assert.deepEqual(w.asked, [{ email: B, owner: '', stored: false }]);
+  assert.deepEqual(texts(w.row(B)), ['words of B']);
+  await w.reload();
+  assert.deepEqual(texts(w.row(B)), ['words of B']);
+  const [k] = w.accounts.kept();
+  assert.equal(k.owner, '');
+  await w.accounts.turnOff();
+  await w.signIn(A);
+  assert.equal(w.accounts.takeBack(w.accounts.kept()[0].key), true);
+  await w.syncer.syncNow();
+  assert.deepEqual(texts(w.row(A)), ['secret of A']);
+  assert.deepEqual(w.accounts.kept(), []);
+});
+
+test('an unknown owner stays unknown over a reload with the question open', async () => {
+  const w = world({ state: stateA({ syncOn: false, syncEmail: B }), rows: { [B]: rowB() } });
+  w.answer = () => new Promise(() => {});
+  w.store.setItem('sb-x-auth-token', B);
+  w.accounts.signedIn(B);
+  await new Promise((r) => setTimeout(r, 0));
+  w.start();
+  await w.syncer.syncNow();
+  assert.equal(ownerOf(w.app.state), UNKNOWN);
+  assert.equal(w.asked.length, 2);
+  assert.deepEqual(w.server.writes, []);
+});
+
+test('an old session of another account: the same question', async () => {
+  const w = world({ state: stateA({ syncOn: true, syncEmail: A }), rows: { [B]: rowB() }, session: B });
+  await w.reload();
+  assert.deepEqual(w.asked, [{ email: B, owner: A, stored: false }]);
+  assert.equal(w.restarts, 1);
+  await w.reload();
+  assert.deepEqual(texts(w.row(B)), ['words of B']);
+});
+
+test('the app closes at every step of the switch: never a mix, never a loss', async () => {
+  // Every write to the storage is a moment to close the app: replay the switch up to the nth write.
+  let total = Infinity;
+  for (let n = 0; n <= total; n += 1) {
+    const w = world({ state: stateA({ syncOwner: A, syncEmail: A }), rows: { [B]: rowB() } });
+    await w.recordings.save({ id: 3, ts: 3, drill: 'minute' }, 'audio of A');
+    w.store.setItem(`${KEY}:backup`, 'old state of A');
+    w.store.setItem('sb-x-auth-token', B);
+    let writes = 0;
+    const { setItem, removeItem } = w.store;
+    const cut = (fn) => (...a) => { if (writes >= n) throw new Error('closed'); writes += 1; fn(...a); };
+    w.store.setItem = cut(setItem); w.store.removeItem = cut(removeItem);
+    const { clear } = w.adapter;
+    w.adapter.clear = async () => { if (writes >= n) throw new Error('closed'); writes += 1; await clear(); };
+    await w.accounts.signedIn(B).catch(() => {});
+    if (writes < n) total = n;
+    w.store.setItem = setItem; w.store.removeItem = removeItem; w.adapter.clear = clear;
+    // Open again, twice: the question comes back if it was not finished, and is answered the same way.
+    await w.reload(); await w.reload(); await w.reload();
+    // Closed before anything was stored: the phone is as it was, and B signs in again.
+    if (ownerOf(w.app.state) !== B) { assert.equal(w.asked.length, 1); assert.deepEqual(texts(w.app.state), ['secret of A']); await w.signIn(B); }
+    assert.deepEqual(texts(w.row(B)), ['words of B'], `row of B, closed at write ${n}`);
+    assert.deepEqual(texts(w.app.state), ['words of B'], `device, closed at write ${n}`);
+    assert.deepEqual(w.accounts.kept().map((k) => texts(k.state)), [['secret of A']], `copy, closed at write ${n}`);
+    assert.equal(w.store.getItem(`${KEY}:backup`), null);
+    assert.equal((await w.recordings.list()).length, 0);
+    assert.equal(w.adapter.audioCount(), 0);
+  }
+  assert.ok(total > 3 && total < 30, `${total} moments`);
+});
+
+test('a sync of A that is under way when B takes over brings nothing over', async () => {
+  const w = world({ state: stateA({ syncOn: true, syncOwner: A, syncEmail: A }), rows: { [A]: stateA(), [B]: rowB() }, session: A });
+  let go;
+  w.server.hold = new Promise((r) => { go = r; });
+  const old = w.syncer.syncNow();
+  await new Promise((r) => setTimeout(r, 0));
+  w.store.setItem('sb-x-auth-token', B);
+  await w.accounts.signedIn(B);
+  go();
+  assert.deepEqual(await old, { ok: false, error: 'moved' });
+  assert.deepEqual(w.app.state.history, []);
+  w.server.hold = null;
+  await w.reload();
+  assert.deepEqual(texts(w.row(B)), ['words of B']);
+});
+
+test('no room for the copy: the switch does not happen and nothing is lost', async () => {
+  const w = world({ state: stateA({ syncOwner: A, syncEmail: A }), rows: { [B]: rowB() } });
+  w.store.full = ':kept:';
+  assert.equal(await w.signIn(B), 'failed');
+  assert.deepEqual(w.said, ['whoseFailed']);
+  assert.deepEqual(texts(w.app.state), ['secret of A']);
+  assert.deepEqual(texts(load(w.store)), ['secret of A']);
+  assert.deepEqual(w.server.writes, []);
+  w.store.full = false;
+  await w.reload();
+  assert.equal(w.asked.length, 2);
+});
+
+test('erase everything: progress, copies, recordings and the login go; the row stays; a sync under way brings nothing back', async () => {
+  const w = world({ state: stateA({ syncOn: true, syncOwner: A, syncEmail: A }), rows: { [A]: stateA() }, session: A });
+  await w.recordings.save({ id: 3, ts: 3, drill: 'minute' }, 'audio');
+  w.store.setItem(`${KEY}:kept:${B}`, JSON.stringify(rowB()));
+  w.store.setItem('spraakwater:corrupt:1', 'x'); w.store.setItem('vp:testgen:flags:v1', '[]'); w.store.setItem('vp:filmMuted', '1');
+  let go;
+  w.server.hold = new Promise((r) => { go = r; });
+  const old = w.syncer.syncNow();
+  await new Promise((r) => setTimeout(r, 0));
+  await w.accounts.erase();
+  go(); await old;
+  assert.equal(w.restarts, 1);
+  assert.deepEqual(Array.from({ length: w.store.length }, (_, i) => w.store.key(i)).sort(), [KEY, 'vp:filmMuted']);
+  assert.equal(hasProgress(load(w.store)), false);
+  assert.equal(ownerOf(load(w.store)), '');
+  assert.equal(w.app.state.settings.leftovers, undefined);
+  assert.equal((await w.recordings.list()).length, 0);
+  assert.equal(w.row(A).xp, 900);
+});
+
+test('a recording B makes before the cleaning is done survives it', async () => {
+  const w = world({ state: { ...rowB(), settings: { ...defaultState().settings, syncOwner: B, syncEmail: B, leftovers: { at: 5000 } } } });
+  await w.booted;
+  assert.equal(w.app.state.settings.leftovers, undefined);
+  w.app.state = { ...w.app.state, settings: { ...w.app.state.settings, leftovers: { at: 5000 } } };
+  save(w.store, w.app.state);
+  await w.recordings.save({ id: 3, ts: 3 }, 'old'); await w.recordings.save({ id: 6000, ts: 6000 }, 'new');
+  w.start(); await w.booted;
+  assert.deepEqual((await w.recordings.list()).map((r) => r.id), [6000]);
+});
+
+test('the fingerprint: same after a save and a load, another key order and a new day; other after a round', () => {
+  const s = load(memory({ [KEY]: JSON.stringify(stateA()) }));
+  const p = printOf(s);
+  const m = memory(); save(m, s);
+  assert.equal(printOf(load(m)), p);
+  assert.equal(printOf(Object.fromEntries(Object.entries(s).reverse())), p);
+  assert.equal(printOf({ ...s, quests: { day: '2026-12-23', items: [] }, freezes: 1, streak: { count: 0, lastDay: null } }), p);
+  assert.notEqual(printOf({ ...s, history: [round(9, 'x'), ...s.history] }), p);
+  assert.equal(isStored(s), false);
+  assert.equal(hasProgress(load(memory())), false);
+  assert.equal(hasProgress(load(memory({ [KEY]: '{}' }))), false);
+  assert.equal(hasProgress(s), true);
+  assert.equal(hasProgress({ ...defaultState(), events: [SALARY] }), true);
+});
+
+test('a restored backup brings its own owner', async () => {
+  const w = world({ state: { ...rowB(), settings: { ...defaultState().settings, syncOn: true, syncOwner: B, syncEmail: B } }, rows: { [B]: rowB() }, session: B });
+  assert.equal(importBackup(w.store, JSON.stringify(stateA({ syncOn: true, syncEmail: A }))).ok, true);
+  w.answer = 'no';
+  await w.reload();
+  assert.deepEqual(w.asked, [{ email: B, owner: A, stored: false }]);
+  assert.deepEqual(texts(w.row(B)), ['words of B']);
+});
+
+test('a backup restored while a sync is under way: the row of the old owner does not come in', async () => {
+  const w = world({ state: { ...rowB(), settings: { ...defaultState().settings, syncOn: true, syncOwner: B, syncEmail: B } }, rows: { [B]: { ...rowB(), history: [round(51, 'only in the row of B')] } }, session: B });
+  let go;
+  w.server.hold = new Promise((r) => { go = r; });
+  const old = w.syncer.syncNow();
+  await new Promise((r) => setTimeout(r, 0));
+  w.app.setState(stateA({ syncOwner: A, syncEmail: A }), true); // what importJson does
+  go();
+  assert.equal((await old).error, 'moved');
+  assert.deepEqual(texts(w.app.state), ['secret of A']);
+});
+
+test('leaving the app stores too, so a switch right after it sets nothing aside', async () => {
+  const w = world({ state: stateA() });
+  await w.signIn(A);
+  w.play(2, 'just before leaving');
+  assert.equal(isStored(w.app.state), false);
+  await w.syncer.leaving();
+  assert.equal(isStored(w.app.state), true);
+});
+
+test('add without a network: what the row of A holds does not count as stored for B', async () => {
+  const w = world({ state: stateA(), rows: { [B]: rowB() } });
+  await w.signIn(A);
+  await w.accounts.turnOff();
+  assert.equal(isStored(w.app.state), true);
+  w.answer = 'add';
+  w.server.offline = true;
+  await w.signIn(B);
+  assert.equal(ownerOf(w.app.state), B);
+  assert.equal(isStored(w.app.state), false);
+});
+
+test('recordings that could not be cleared: tried again at the next start, and the login made since then stays', async () => {
+  const w = world({ state: stateA() });
+  await w.recordings.save({ id: 3, ts: 3 }, 'audio of A');
+  const { clear } = w.adapter;
+  w.adapter.clear = async () => { throw new Error('blocked'); };
+  await w.accounts.erase();
+  assert.deepEqual(w.app.state.settings.leftovers, { at: 5000 });
+  w.start(); await w.booted;
+  await w.signIn(B);
+  w.adapter.clear = clear;
+  await w.reload();
+  assert.equal(w.store.getItem('sb-x-auth-token'), B);
+  assert.equal(w.app.state.settings.leftovers, undefined);
+  assert.equal((await w.recordings.list()).length, 0);
+});

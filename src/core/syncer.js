@@ -1,6 +1,7 @@
 // Keeps this device and the cloud in step: pull, merge (never overwrite),
 // push. Changes push once, a few seconds after the last one. Never throws.
-import { mergeStates } from './sync.js';
+import { mergeStates, syncable } from './sync.js';
+import { KEY, defaultState } from './storage.js';
 
 const PUSH_DELAY = 3000;
 const WRITE_TRIES = 3;
@@ -145,4 +146,236 @@ export function pendingCode(ui, now) {
   const age = now - p.sentAt;
   if (age < 0 || age > CODE_WINDOW_MS) return null;
   return { email: p.email, sentAt: p.sentAt };
+}
+
+// ---- Whose progress is on this device (shared phones) ----
+// One rule keeps two people apart: a pull or a push happens only when the session's address is the owner of the
+// progress on the device. Only a sign-in, or an answer to the question, changes the owner.
+// It lives in this file, not in a new one: a new module is missing on a phone whose update was cut short.
+
+// Progress is there, but whose is not certain. Never equal to an address.
+export const UNKNOWN = '?';
+const address = (v) => (typeof v === 'string' ? v.trim().toLowerCase() : '');
+
+// An address, UNKNOWN, or '' (nobody signed in here yet). A state from before syncOwner: a device that syncs belongs
+// to that address; with sync off the address proves nothing, older versions stored it when the mail was asked for.
+export function ownerOf(state) {
+  const s = state.settings || {};
+  if (typeof s.syncOwner === 'string') return address(s.syncOwner);
+  const email = address(s.syncEmail);
+  if (s.syncOn) return email || UNKNOWN;
+  return email ? UNKNOWN : '';
+}
+
+// The same value gives the same text, whatever the order of its keys (the database reorders them).
+const canon = (v) => (Array.isArray(v) ? v.map(canon)
+  : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v);
+// These change with the calendar, without anyone practising.
+const BY_DATE = ['quests', 'freezes', 'freezeLog', 'streak'];
+const NOT_WORK = [...BY_DATE, 'version', 'onboarded', 'weekly', 'dailyGoal'];
+const textOf = (state, without) => {
+  const s = syncable(state);
+  for (const k of without) delete s[k];
+  return JSON.stringify(canon(JSON.parse(JSON.stringify(s))));
+};
+
+// A short fingerprint of the progress (cyrb53 and the length).
+export function printOf(state) {
+  const text = textOf(state, BY_DATE);
+  let a = 0xdeadbeef;
+  let b = 0x41c6ce57;
+  for (let i = 0; i < text.length; i += 1) {
+    const c = text.charCodeAt(i);
+    a = Math.imul(a ^ c, 2654435761);
+    b = Math.imul(b ^ c, 1597334677);
+  }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return `${text.length}.${(4294967296 * (2097151 & b) + (a >>> 0)).toString(36)}`;
+}
+
+export const hasProgress = (state) => textOf(state, NOT_WORK) !== textOf(defaultState(), NOT_WORK);
+// True only when the owner's cloud row took exactly this progress.
+export const isStored = (state) => !!state.settings.syncPrint && state.settings.syncPrint === printOf(state);
+
+// A clean start for `email` ('' after "erase everything"). Language and theme belong to the screen, not the person.
+export function freshState(state, email, at) {
+  const base = defaultState();
+  const { lang, theme } = state.settings;
+  return { ...base, settings: { ...base.settings, lang, theme, syncEmail: email, syncOwner: email, syncOn: email !== '', leftovers: { at, all: email === '' } } };
+}
+
+// Progress set aside for someone else, until it is back with its owner.
+const KEPT = `${KEY}:kept:`;
+const keysOf = (store) => {
+  const out = [];
+  try { for (let i = 0; i < store.length; i += 1) out.push(store.key(i)); } catch { /* blocked */ }
+  return out.filter((k) => typeof k === 'string');
+};
+const drop = (store, key) => { try { store.removeItem(key); } catch { /* blocked */ } };
+
+// [{ key, owner, state }], owner '' when it is unknown. An unreadable copy is left alone and not listed.
+export function listKept(store) {
+  return keysOf(store).filter((k) => k.startsWith(KEPT)).flatMap((key) => {
+    try {
+      const state = JSON.parse(store.getItem(key));
+      if (!state || typeof state !== 'object' || Array.isArray(state)) return [];
+      const name = key.slice(KEPT.length);
+      return [{ key, owner: /^\?\d+$/.test(name) ? '' : name, state }];
+    } catch { return []; }
+  });
+}
+
+// True once the copy is certainly on the device.
+export function keepAside(store, state, at) {
+  const owner = ownerOf(state);
+  const old = listKept(store).find((k) => k.owner === owner);
+  const all = syncable(owner !== UNKNOWN && old ? mergeStates(state, old.state) : state);
+  const text = JSON.stringify(all);
+  const key = KEPT + (owner === UNKNOWN ? UNKNOWN + at : owner);
+  if (owner === UNKNOWN && listKept(store).some((k) => !k.owner && JSON.stringify(k.state) === text)) return true;
+  try { store.setItem(key, text); return store.getItem(key) === text; } catch { return false; }
+}
+
+// What else of a person is in localStorage. `all` (erase everything): also copies set aside and the login.
+export function removeLeftovers(store, all) {
+  const mine = (k) => k === `${KEY}:backup` || k === 'vp-flame-grew' || k.startsWith('spraakwater:corrupt:') || k.startsWith('vp:testgen:')
+    || (all && (k.startsWith(KEPT) || k.startsWith('sb-')));
+  for (const k of keysOf(store).filter(mine)) drop(store, k);
+}
+
+// What happens when an account signs in, out, or meets someone else's progress.
+// write(state): keep it in memory and on the device, without queueing a sync; false when it could not be stored.
+// askWhose and confirmAccount: the two sheets. sync(): start a sync. say(key): a toast. restart(): load the page again.
+// Between the write in startOver and the restart `closing` is true: the screens still hold the previous person's data.
+export function createAccounts({ store, getState, write, cloud, syncer, sync, recordings, askWhose, confirmAccount, say = () => {}, restart = () => {}, now = Date.now, wait = (ms) => new Promise((r) => { setTimeout(r, ms); }) }) {
+  let closing = false;
+  let asking = null;
+  const set = (patch) => { const s = getState(); return write({ ...s, settings: { ...s.settings, ...patch } }); };
+
+  // Progress set aside for the present owner comes back. Written first, removed after.
+  function adopt() {
+    const owner = ownerOf(getState());
+    if (owner === '' || owner === UNKNOWN) return;
+    for (const k of listKept(store)) if (k.owner === owner) takeBack(k);
+  }
+  function takeBack(k) {
+    if (!write(mergeStates(getState(), k.state))) return false;
+    drop(store, k.key);
+    return true;
+  }
+
+  function claim(email, on) {
+    const s = getState();
+    const { syncPending, ...ui } = s.ui || {};
+    const print = ownerOf(s) === email ? s.settings.syncPrint : '';
+    if (!write({ ...s, ui, settings: { ...s.settings, syncEmail: email, syncOwner: email, syncPrint: print || '', syncOn: on } })) return false;
+    adopt();
+    return true;
+  }
+
+  // After the write in startOver, and at the next start when the app closed before it was done.
+  async function tidy() {
+    const mark = getState().settings.leftovers;
+    if (!mark || !Number.isFinite(mark.at)) return;
+    removeLeftovers(store, mark.all === true);
+    if (mark.all) set({ leftovers: { at: mark.at } });
+    if (recordings.available) {
+      const list = await recordings.list();
+      const old = list.filter((r) => r.ts < mark.at);
+      let done = true;
+      if (old.length === list.length) done = await recordings.clear();
+      else for (const r of old) done = (await recordings.remove(r.id)) && done;
+      if (!done) return; // tried again at the next start
+    }
+    set({ leftovers: undefined });
+  }
+
+  async function startOver(email) {
+    const s = getState();
+    const login = !!(s.settings.syncOn || s.settings.syncEmail);
+    closing = true;
+    if (!write(freshState(s, email, now()))) { write(s); closing = false; return false; }
+    if (email === '' && login) await Promise.race([cloud.signOut(), wait(3000)]);
+    await Promise.race([tidy(), wait(3000)]);
+    restart();
+    return true;
+  }
+
+  async function off() {
+    set({ syncOn: false }); // first: nothing may ask or sync while the sign-out runs
+    // Without a network and with a token that has run out, the client tries for 25 seconds.
+    await Promise.race([cloud.signOut(), wait(3000)]);
+  }
+
+  async function decide(email, verified) {
+    const from = ownerOf(getState());
+    let answer = verified ? 'yes' : null;
+    if (from !== '' && hasProgress(getState())) {
+      answer = await askWhose({ email, owner: from === UNKNOWN ? '' : from, stored: isStored(getState()) });
+    } else if (!verified) answer = (await confirmAccount(email)) ? 'yes' : 'no';
+    if (answer === 'yes') answer = from === '' || from === UNKNOWN ? 'add' : 'fresh';
+    if (answer !== 'add' && answer !== 'fresh') {
+      await off();
+      say('syncSignedOut');
+      return 'no';
+    }
+    // Read again: the state may have moved while the question was open.
+    const s = getState();
+    const known = from !== '' && from !== UNKNOWN;
+    if (hasProgress(s) && !isStored(s) && (answer === 'fresh' || known) && !keepAside(store, s, now())) { say('whoseFailed'); return 'failed'; }
+    const ok = answer === 'fresh' ? await startOver(email) : claim(email, true);
+    if (!ok) { say('whoseFailed'); return 'failed'; }
+    if (answer === 'add') await sync();
+    return answer;
+  }
+
+  const ask = (email, verified = false) => {
+    if (!asking) asking = decide(address(email), verified).finally(() => { asking = null; });
+    return asking;
+  };
+
+  return {
+    get closing() { return closing; },
+    ask,
+    // A code was right. 'same': go on with the first sync; anything else: the question was asked and answered.
+    signedIn(email) {
+      const to = address(email);
+      const from = ownerOf(getState());
+      if (from === '' || from === to) { claim(to, !!getState().settings.syncOn); return Promise.resolve('same'); }
+      // On before the question, with the old owner still there: every pull and push is refused, and after a restart the
+      // first sync is refused too and asks again.
+      const s = getState();
+      const { syncPending, ...ui } = s.ui || {};
+      write({ ...s, ui, settings: { ...s.settings, syncOn: true } });
+      return ask(to, true);
+    },
+    // One last sync while the login is still there, so that nothing has to be set aside later.
+    async turnOff() {
+      set({ syncOn: false });
+      await Promise.race([syncer.syncNow({ fresh: true }), wait(5000)]);
+      await off();
+    },
+    async erase() { if (!(await startOver(''))) say('whoseFailed'); },
+    // The row of the owner now holds this state.
+    stored(state) {
+      const print = printOf(state);
+      if (getState().settings.syncPrint !== print) set({ syncPrint: print });
+    },
+    // At every start and after a restored backup, before the first sync.
+    boot() {
+      if (typeof getState().settings.syncOwner !== 'string') {
+        const owner = ownerOf(getState());
+        if (owner) set({ syncOwner: owner });
+      }
+      adopt();
+      return tidy();
+    },
+    // Copies of others, or of an unknown person, for the line in Settings.
+    kept: () => listKept(store).filter((k) => k.owner !== ownerOf(getState())),
+    takeBack(key) {
+      const k = listKept(store).find((x) => x.key === key && !x.owner);
+      return !!k && takeBack(k);
+    },
+  };
 }
