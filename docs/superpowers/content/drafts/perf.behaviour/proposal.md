@@ -178,11 +178,11 @@ Grades and the meaning of "read" are as in `perf.rhythm`.
 
 ## 6. Practice test
 
-About 36 items: 5 old items come back (b24 and b25 from `gaming`, b26 to b28 from `campbell`), 31 are new.
+37 items: 5 old items come back (b24 and b25 from `gaming`, b26 to b28 from `campbell`), 32 are new.
 
 | Topic | Basis | Werkkennis | Gevorderd | Expert | Total |
 |---|---|---|---|---|---|
-| H1 When a number becomes a target | 4 | 4 (b24, b25) | 4 (b26 to b28) | 2 | 14 |
+| H1 When a number becomes a target | 4 | 4 (b24, b25) | 5 (b26 to b28) | 2 | 15 |
 | H2 Rewards and recognition | 3 | 3 | 3 | 2 | 11 |
 | H3 Getting red on the table | 3 | 3 | 3 | 2 | 11 |
 

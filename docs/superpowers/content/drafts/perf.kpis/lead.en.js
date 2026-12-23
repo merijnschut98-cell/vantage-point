@@ -241,7 +241,7 @@ export default {
           title: 'Writing down a leading number',
           teach: [
             'Write the chosen number down in four lines: what it leads, what counts, over which period and who owns it. Example: for delivery reliability, the share of orders released with the material present, per week, owner the planner.',
-            'Only then do you ask: what do we do when it drops? The number should come with an action, such as chasing the material. Without an action it is just a number. The full definition card comes later in this module.',
+            'Only then do you ask: what do we do when it drops? The number should come with an action, such as chasing the material. Without an action it is just a number. The KPI card comes later in this module.',
           ],
           why: [
             'Without written rules, two people measure the same number differently. An owner makes sure someone looks at it.',
@@ -574,7 +574,7 @@ export default {
       terms: [
         { term: 'Predictive', def: 'A leading number that really moves the result later, and does not just happen to move along at the same time.' },
         { term: 'Delay between two lines', def: 'The weeks between a movement of the leading number and the result.' },
-        { term: 'Board number', def: 'A number on the board that the team does nothing with or that does not move the result.' },
+        { term: 'Board number', def: 'A number on the board that misses one of the two requirements: the team cannot move it, or it does not move the result.' },
       ],
     },
     {

@@ -252,7 +252,7 @@ export default {
       q: 'Je wilt een achterlopend project versnellen. Welke uitspraken over versnellen kloppen? Vink alle juiste aan.',
       options: ['Crashing kost vooral geld, fast-tracking vooral risico', 'Versnellen op een taak met speling verkort het project niet', 'Na crashing kan een andere keten het kritieke pad worden', 'Fast-tracking is veilig als de input nog in beweging is', 'Mensen toevoegen aan een achterlopend softwareproject versnelt het volgens Brooks'],
       answers: ['Crashing kost vooral geld, fast-tracking vooral risico', 'Versnellen op een taak met speling verkort het project niet', 'Na crashing kan een andere keten het kritieke pad worden'],
-      why: 'Crashing kost geld, fast-tracking risico; alleen het kritieke pad telt, en als je het korter maakt kan een andere keten kritiek worden. Fast-tracking met bewegende input is een gok, en Brooks zegt het omgekeerde van de laatste uitspraak.',
+      why: 'Crashing kost geld, fast-tracking risico; alleen het kritieke pad telt, en als je het korter maakt kan een andere keten kritiek worden. Fast-tracking met bewegende input is een gok, en Brooks zegt het omgekeerde over mensen toevoegen: een achterlopend softwareproject wordt er later van.',
     },
     {
       id: 'b23',

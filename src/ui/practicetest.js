@@ -14,7 +14,7 @@ import {
   EXTRA_SIZE, extraAvailable, generateExtra, readSets, saveSet, setKey, addFlag, applyExtra, extraScore,
 } from '../core/testgen.js';
 import {
-  specOf, testOpen, testRecord, testStatus, levelTests, testPool, composeTest, applyTest, weakestTopic, topicTitleOf, parseTestId, PASS_PCT, GOLD_PCT,
+  specOf, testOpen, testRecord, testStatus, levelTests, testPool, composeTest, shownOrder, applyTest, weakestTopic, topicTitleOf, parseTestId, PASS_PCT, GOLD_PCT,
 } from '../core/practicetest.js';
 
 const MIN_ITEMS = 4;
@@ -226,7 +226,8 @@ export function renderTest(app, params, root) {
   // tests: closing on the review card loses nothing. A question flagged later, in the review, still leaves the score
   // shown at Finish; the lesson it pointed at may already be due today, which costs one extra review at most.
   function beginExtra(set, lessons) {
-    const questions = set.items;
+    // Select-all options are shuffled as in a bank test; a set keeps its order when it is taken again.
+    const questions = set.items.map((q) => shownOrder(q, `${set.ts}|${q.id}`));
     const flagged = new Set();
     const box = h('div', {});
     main.replaceChildren(...(set.toppedUp ? [h('p', { class: 'muted small extra-note' }, t('testExtraToppedUp', set.toppedUp, EXTRA_SIZE))] : []), box);
@@ -237,7 +238,7 @@ export function renderTest(app, params, root) {
       flag: {
         canFlag: (q) => q.src === 'ai',
         isFlagged: (q) => flagged.has(q.id),
-        onFlag: (q) => { flagged.add(q.id); addFlag(storage(), { item: q, moduleId, topicId: spec.topicId, lang: app.lang, ts: Date.now() }); },
+        onFlag: (q) => { flagged.add(q.id); addFlag(storage(), { item: set.items.find((x) => x.id === q.id), moduleId, topicId: spec.topicId, lang: app.lang, ts: Date.now() }); },
       },
       onScore: (firstTry) => {
         results = firstTry;

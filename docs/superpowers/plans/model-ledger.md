@@ -945,3 +945,71 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | draft perf.variation decide | sonnet | 37 | 7.4 min | 344k | in review |
 | 2026-12-23 | review perf.variation decide | opus | 32 | 6.2 min | 280k | 18 Important, exact texts |
 | 2026-12-23 | fix perf.variation decide | sonnet | - | - | - | merged, in re-review |
+| 2026-12-23 | re-review perf.variation decide | sonnet | 23 | 2 min | 180k | approved after 2 small texts |
+| 2026-12-23 | draft perf.rhythm review | sonnet | 37 | 9.8 min | 309k | reviewed |
+| 2026-12-23 | review perf.rhythm review | opus | 31 | 6.6 min | 310k | 11 Important, exact texts |
+| 2026-12-23 | draft perf.dashboards decisions | sonnet | 39 | 7.3 min | 277k | reviewed |
+| 2026-12-23 | review perf.dashboards decisions | opus | 35 | 6.5 min | 242k | 20 Important, exact texts |
+| 2026-12-23 | re-review shared-device design | opus | 20 | 25 min | 218k | ready to build after 5 points |
+| 2026-12-23 | fix perf.rhythm review | sonnet | 23 | 1.8 min | 208k | merged |
+| 2026-12-23 | re-review perf.rhythm review | sonnet | 26 | 1.8 min | 197k | approved after 4 small texts |
+| 2026-12-23 | fix perf.dashboards decisions | sonnet | 21 | 1.6 min | 217k | merged |
+| 2026-12-23 | re-review perf.dashboards decisions | sonnet | 20 | 2 min | 175k | approved after 4 small texts |
+| 2026-12-23 | practice test perf.variation (13 charts) | sonnet | 46 | 10.4 min | 140k | in review |
+| 2026-12-23 | review app-update design | fable | 41 | 34 min | 266k | 8 Important, no redesign |
+| 2026-12-23 | review practice test perf.variation | opus | 29 | 5.1 min | 239k | 9 Important, exact texts |
+| 2026-12-23 | fix practice test perf.variation | sonnet | 24 | 1.9 min | 177k | merged |
+| 2026-12-23 | draft perf.dashboards charts | sonnet | 37 | 8.7 min | 293k | in review |
+| 2026-12-23 | apply app-update design review | sonnet | 26 | 13.9 min | 232k | 39 worker tests pass in a scratch build |
+| 2026-12-23 | draft perf.dashboards notation | sonnet | 45 | 8 min | 297k | in review |
+| 2026-12-23 | review perf.dashboards charts | opus | 45 | 7.9 min | 316k | 19 Important, exact texts |
+| 2026-12-23 | fix perf.dashboards charts | sonnet | 26 | 1.7 min | 229k | in re-review |
+| 2026-12-23 | review perf.dashboards notation | opus | 45 | 7.9 min | 329k | 20 Important, exact texts |
+| 2026-12-23 | draft perf.dashboards board | sonnet | 40 | 8.8 min | 331k | in review |
+| 2026-12-23 | fix perf.dashboards notation | sonnet | 21 | 1.2 min | 191k | in re-review |
+| 2026-12-23 | re-review perf.dashboards charts | sonnet | 40 | 2.7 min | 206k | approved after 10 small texts |
+| 2026-12-23 | re-review perf.dashboards notation | sonnet | 29 | 2.7 min | 213k | approved after 8 small texts |
+| 2026-12-23 | draft practice test perf.data (9 charts) | sonnet | 46 | 8.3 min | 333k | in review |
+| 2026-12-23 | build shared phone (Task 15) | sonnet | 53 | 30 min | 225k | in security review |
+| 2026-12-23 | review perf.dashboards board | opus | 37 | 7.5 min | 301k | 22 Important, old slots hold |
+| 2026-12-23 | draft practice test perf.behaviour (3 charts) | sonnet | 31 | 7.9 min | 331k | in review |
+| 2026-12-23 | fix perf.dashboards board | sonnet | 27 | 2.1 min | 257k | in re-review |
+| 2026-12-23 | draft practice test perf.rhythm (4 charts) | sonnet | 34 | 7.4 min | 323k | in review |
+| 2026-12-23 | re-review perf.dashboards board | sonnet | 20 | 1.8 min | 205k | approved after 5 small texts |
+| 2026-12-23 | review practice test perf.data | opus | 38 | 8.2 min | 357k | 15 Important, exact texts |
+| 2026-12-23 | review practice test perf.behaviour | sonnet | 39 | 7.1 min | 306k | 12 Important, exact texts |
+| 2026-12-23 | fix practice test perf.data | sonnet | 28 | 2 min | 194k | in re-review |
+| 2026-12-23 | review practice test perf.rhythm | sonnet | 50 | 7.7 min | 318k | 7 Important, not blind |
+| 2026-12-23 | fix practice test perf.behaviour | sonnet | 19 | 2.6 min | 171k | in re-review |
+| 2026-12-23 | re-review practice test perf.data | sonnet | 35 | 3.9 min | 236k | approved after 4 small texts |
+| 2026-12-23 | fix practice test perf.rhythm | sonnet | 21 | 2.1 min | 207k | in re-review |
+| 2026-12-23 | re-review practice test perf.behaviour | sonnet | 28 | 2.8 min | 201k | approved after 7 small texts; not blind |
+| 2026-12-23 | security review shared phone build | opus | 38 | 14.8 min | 257k | 2 Important (two tabs), tested diff |
+| 2026-12-23 | blind answers, behaviour and data tests | sonnet | 2 | 0.4 min | 96k | 58 of 59 right, 1 item changed |
+| 2026-12-23 | draft practice test perf.dashboards (16 charts) | sonnet | 47 | 10.6 min | 128k | in review |
+| 2026-12-23 | re-review practice test perf.rhythm, blind | sonnet | 26 | 2.6 min | 212k | 33 of 34 right, 5 small texts, approved |
+| 2026-12-23 | blind answers, dashboards test | sonnet | 17 | 0.5 min | 93k | 38 of 38 right; 11 chart items did not need the chart |
+| 2026-12-23 | review practice test perf.dashboards | opus | 37 | 6.9 min | 309k | 11 Important, 9 Minor, exact texts tried on a copy |
+| 2026-12-23 | draft practice test perf.goals (48 items) | sonnet | 37 | 9 min | 354k | in review |
+| 2026-12-23 | blind answers, goals test | sonnet | 1 | 0.2 min | 88k | see review |
+| 2026-12-23 | rework four old lessons perf.kpis | sonnet | 46 | 9.1 min | 145k | in review |
+| 2026-12-23 | fixes practice test perf.dashboards | sonnet | 35 | 3.3 min | 217k | 20 points plus blind notes, in re-review |
+| 2026-12-23 | second blind round, dashboards test | sonnet | 18 | 0.5 min | 93k | 37 of 38 right; 1 option changed |
+| 2026-12-23 | re-review practice test perf.dashboards | sonnet | 26 | 1.8 min | 203k | approved after 2 small texts |
+| 2026-12-23 | fixes shared phone (I1, I2, M1-M9) | sonnet | 41 | 16.3 min | 214k | 13 commits, 2587 tests, in re-review |
+| 2026-12-23 | review practice test perf.goals | sonnet | 34 | 7.6 min | 333k | 18 Important, 18 Minor, exact texts tried on a copy |
+| 2026-12-23 | review reworked old lessons perf.kpis | opus | 51 | 6.8 min | 319k | 11 Important, 8 Minor, all text, applied by script |
+| 2026-12-23 | fixes practice test perf.goals | sonnet | 28 | 3.2 min | 203k | 36 points plus blind notes, in re-review |
+| 2026-12-23 | re-review reworked old lessons perf.kpis | sonnet | 26 | 4.2 min | 207k | approved after 5 small texts |
+| 2026-12-23 | second blind round, goals test | sonnet | 1 | 0.3 min | 89k | 41 of 42 right |
+| 2026-12-23 | re-review practice test perf.goals | sonnet | 30 | 2.7 min | 239k | approved after 3 small texts |
+| 2026-12-23 | draft practice test perf.kpis (42 items, 2 charts) | sonnet | 46 | 9.1 min | 186k | in review |
+| 2026-12-23 | blind answers, KPI test | sonnet | 3 | 0.3 min | 88k | 37 of 38 right |
+| 2026-12-23 | review practice test perf.kpis | sonnet | 34 | 6.4 min | 288k | 20 Important, 13 Minor, exact texts tried on a copy |
+| 2026-12-23 | re-review shared phone fixes | opus | 33 | 19.6 min | 215k | 1 Critical (tap through the new strip), 2 Important, tested diff |
+| 2026-12-23 | fixes practice test perf.kpis, 3 new items | sonnet | 41 | 5.6 min | 273k | 33 points plus blind notes, in re-review |
+| 2026-12-23 | second blind round, KPI test | sonnet | 4 | 0.3 min | 90k | 41 of 41 right |
+| 2026-12-23 | re-review practice test perf.kpis | sonnet | 31 | 2.9 min | 224k | approved after 5 small texts |
+| 2026-12-23 | shared phone: fixes from re-review 1 | sonnet | 45 | 29.5 min | 198k | all fixed, 960 taps on the strip choose nothing, in re-review |
+| 2026-12-23 | vary option order of select-all items in practice tests | sonnet | 37 | 64 min | 229k | right options evenly spread; opus review: merge, 2 test gaps closed |
+| 2026-12-23 | plan for wiring the eight perf modules | fable | - | - | - | 18 tasks plus a recipe per wave, in review |

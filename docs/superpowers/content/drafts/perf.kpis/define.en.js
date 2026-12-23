@@ -53,11 +53,11 @@ export default {
           title: 'What “late” means',
           teach: [
             'Many companies measure delivery reliability: the share of orders that arrive on time. “On time” has three possible answers. Against the date the customer asked for? Against the date you first confirmed? Or against the latest new promise, after you had already pushed the order back?\n\nAll three are defensible. But they give very different numbers, and they tell a different story about the customer.',
-            'A good choice starts with the decision the number supports. Does the board want to know whether customers get their parts when they asked for them? Then measure against the asked date. Does planning want to know whether the company keeps its own promise? Then against the first confirmed date. The new promise is mostly a planning figure.',
+            'A good choice starts with the decision the number supports. Does senior management want to know whether customers get their parts when they asked for them? Then measure against the asked date. Does planning want to know whether the company keeps its own promise? Then against the first confirmed date. The new promise is mostly a planning figure.',
           ],
           why: [
             'Each of the three answers protects something different: the customer’s wish, the company’s promise or today’s planning. That is why not every company chooses the same one.',
-            'The same order can be a success for the board and a failure for the customer. The decision the number supports therefore decides which date is the right one.',
+            'The same order can be a success for senior management and a failure for the customer. The decision the number supports therefore decides which date is the right one.',
           ],
           simpler: [
             'Think of a parcel you order. “Late” can mean later than you wanted, later than the web shop first said, or later than the courier’s last message. One delivery, three different answers.',
@@ -115,7 +115,7 @@ export default {
           q: 'A manufacturer defines “on time”. Which choices determine the number and therefore belong in the definition? Choose all correct answers.',
           kind: 'all',
           options: [
-            'The target the board wants to reach next year',
+            'The target senior management wants to reach next year',
             'The date you measure against',
             'Whether you count order lines or whole orders',
             'Who explains the number in the meeting',
@@ -393,8 +393,8 @@ export default {
           id: 'book',
           title: 'A dictionary of numbers',
           teach: [
-            'As soon as a company has several plants, reports and dashboards, the same name gets several meanings. “Delivery reliability” in the report of plant 1 is not that of plant 2, and the monthly board report calculates it in yet another way. A KPI dictionary is one place where every number that goes beyond one team is written down, with its definition.',
-            'An entry in the dictionary is the KPI card (name, formula, what counts, source, owner, target and action limit) with three things added: a version number, the date from which it applies, and what changed since the previous version. So the dictionary is the card with a history.\n\nPut in the numbers that are used beyond one team: in the board report, in a comparison between plants or in a target. A dictionary with all four hundred numbers does not get maintained, and an outdated dictionary is worse than none.',
+            'As soon as a company has several plants, reports and dashboards, the same name gets several meanings. “Delivery reliability” in the report of plant 1 is not that of plant 2, and the monthly management report calculates it in yet another way. A KPI dictionary is one place where every number that goes beyond one team is written down, with its definition.',
+            'An entry in the dictionary is the KPI card (name, formula, what counts, source, owner, target and action limit) with three things added: a version number, the date from which it applies, and what changed since the previous version. So the dictionary is the card with a history.\n\nPut in the numbers that are used beyond one team: in the management report, in a comparison between plants or in a target. A dictionary with all four hundred numbers does not get maintained, and an outdated dictionary is worse than none.',
           ],
           why: [
             'One name with several meanings makes every meeting start again with the question which number it is.',
@@ -427,7 +427,7 @@ export default {
           id: 'local',
           title: 'Group or local',
           teach: [
-            'You know the trade-off between one rule for everyone and a rule per plant from “Comparing plants” in the lesson on changing a definition. Here the question is who decides it and how it is written in the dictionary. The group definition applies to what is compared, added up or shown to the board. A local variant may exist if a plant needs something different to steer itself.',
+            'You know the trade-off between one rule for everyone and a rule per plant from “Comparing plants” in the lesson on changing a definition. Here the question is who decides it and how it is written in the dictionary. The group definition applies to what is compared, added up or shown to senior management. A local variant may exist if a plant needs something different to steer itself.',
             'Three agreements make that workable. One: the same name means the same definition. A plant that counts differently gives its number a name of its own, such as “delivery reliability, confirmed date”, with an entry of its own and a reference to the group number. Two: the group manages the group rule and the plant manages its variant. Three: a variant gets a date on which someone decides whether it may stay.',
           ],
           why: [
@@ -456,13 +456,13 @@ export default {
         },
         {
           id: 'check',
-          title: 'The check before the board',
+          title: 'The check for senior management',
           teach: [
-            'Before a number goes to the board, you go through five things. Definition: is it in the dictionary, in the current version? Source: where does it come from and when was the data updated? Version: is the rule the same as in the previous report, or is there a break on the chart? Owner: who answers questions? And one sentence about what the number hides.',
-            'That last sentence is the hardest and the most useful. An average hides the outliers, a percentage hides the volumes and a group number hides the plant that lags. Write it for the board in plain words, such as: “This number says nothing about the large orders that are late.” If you cannot, take another look at the number before it leaves.',
+            'Before a number goes to senior management, you go through five things. Definition: is it in the dictionary, in the current version? Source: where does it come from and when was the data updated? Version: is the rule the same as in the previous report, or is there a break on the chart? Owner: who answers questions? And one sentence about what the number hides.',
+            'That last sentence is the hardest and the most useful. An average hides the outliers, a percentage hides the volumes and a group number hides the plant that lags. Write it for senior management in plain words, such as: “This number says nothing about the large orders that are late.” If you cannot, take another look at the number before it leaves.',
           ],
           why: [
-            'The board decides on a number without the chance to question it. What you do not check is therefore never checked.',
+            'Senior management decides on a number without the chance to question it. What you do not check is therefore never checked.',
             'The sentence about what the number hides forces you to think about where a director could read it wrongly.',
           ],
           simpler: [
@@ -471,14 +471,14 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A group with three plants sends the board a delivery reliability of 94%. It is the average of the three plants. Plant 2 measures against the first confirmed date, the other two against the requested date. Plant 3 moved to a new planning system last month and has not been checked. The paper goes to the board tomorrow. You can let it go or look at it first.',
+            text: 'A group with three plants sends senior management a delivery reliability of 94%. It is the average of the three plants. Plant 2 measures against the first confirmed date, the other two against the requested date. Plant 3 moved to a new planning system last month and has not been checked. The paper goes to senior management tomorrow. You can let it go or look at it first.',
             ask: 'What do you check first, and what do you put in the paper?',
             reveal: 'Go through the five points. Definition: there are two rules under one name, so 94% is not a number that exists. Convert plant 2 to the requested date, or show its number separately under a name of its own. Version and source: ask for plant 3 whether the system changed the rule and over which weeks you can lay them side by side. Owner: name who answers questions.\n\nThen put one sentence under the number, such as: “This is an average of three plants; plant 2 still measures differently, so it is not on the same line.” If there is no time to find out, add that sentence and call the number provisional.',
           },
           ask: ['r4', 'c0'],
         },
       ],
-      said: 'What you hear in projects: “Which number is the right one now? The one in the board report or the one in our own dashboard?”',
+      said: 'What you hear in projects: “Which number is the right one now? The one in the management report or the one in our own dashboard?”',
       recall: [
         {
           q: 'An entry in a KPI dictionary holds something extra compared with the KPI card of a team. What is it?',
@@ -502,12 +502,12 @@ export default {
         },
         {
           q: 'Three reports of one group each have their own calculation of scrap. What is the best step to clean this up in Power BI?',
-          options: ['Add a note with the formula to the reports, so users know which formula is used in that report', 'Put the calculation once as a measure in the shared model and have the reports connect to it', 'Merge the three reports into one big report with three tabs', 'Average the three outcomes in a fourth report for the board'],
+          options: ['Add a note with the formula to the reports, so users know which formula is used in that report', 'Put the calculation once as a measure in the shared model and have the reports connect to it', 'Merge the three reports into one big report with three tabs', 'Average the three outcomes in a fourth report for senior management'],
           answer: 'Put the calculation once as a measure in the shared model and have the reports connect to it',
           why: 'If the calculation sits in one place, the reports cannot drift apart. A note or a merge leaves the three formulas in place, and an average adds a fourth.',
         },
         {
-          q: 'A number for the board has a definition, a source, a version and an owner. What is still missing from the check?',
+          q: 'A number for senior management has a definition, a source, a version and an owner. What is still missing from the check?',
           options: ['A second number that measures the same thing, as confirmation', 'A chart with the scores of the three plants', 'One sentence about what the number hides', 'An approval from the group controller'],
           answer: 'One sentence about what the number hides',
           why: 'The fifth check is what a director could read wrongly. A second number, a plant chart or a signature does not replace it.',
@@ -515,7 +515,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each finding to the check before the board that it concerns.',
+          q: 'Match each finding to the check for senior management that it concerns.',
           kind: 'match',
           pairs: [
             ['The data was last updated three weeks ago', 'Source'],
@@ -553,7 +553,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'You are at a group with three plants. The finance director wants one delivery reliability for the board every quarter. The plant manager of plant 2 has her own rule and her own Power BI report and says: “My number does not change, it steers my work.”',
+        scene: 'You are at a group with three plants. The finance director wants one delivery reliability for senior management every quarter. The plant manager of plant 2 has her own rule and her own Power BI report and says: “My number does not change, it steers my work.”',
         ask: 'What do you propose?',
         model: 'I put the group definition in the dictionary and give plant 2’s number a name of its own, with a reference to the group number, so her board stays as it is. We put the group calculation once in the shared model, so all the reports use the same one. Anyone who wants to change the group definition makes a proposal and gets a new version with a date.',
         rubric: [
@@ -574,12 +574,12 @@ export default {
           ],
         },
       },
-      sayIt: 'Explain to a finance director in 60 seconds why a KPI dictionary needs an owner and what you check before a number goes to the board.',
+      sayIt: 'Explain to a finance director in 60 seconds why a KPI dictionary needs an owner and what you check before a number goes to senior management.',
       terms: [
         { term: 'KPI dictionary', def: 'One place where every shared number is written down with its definition and version; the KPI card with a history.' },
         { term: 'Owner of the definition', def: 'The person who manages what a number means and has no stake in a nicer number.' },
         { term: 'Local variant', def: 'A rule of a plant next to the group definition, with a name of its own and an entry of its own in the dictionary.' },
-        { term: 'What it hides', def: 'One sentence with a number for the board about what that number does not show, such as outliers in an average.' },
+        { term: 'What it hides', def: 'One sentence with a number for senior management about what that number does not show, such as outliers in an average.' },
       ],
     },
   ],
