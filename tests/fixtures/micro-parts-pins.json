@@ -5250,6 +5250,115 @@
       "worst",
       "swap",
       "both"
+    ],
+    "speak.words.core": [
+      "message",
+      "meaning",
+      "example",
+      "say"
+    ],
+    "speak.words.trim": [
+      "shape",
+      "cut",
+      "example",
+      "minute",
+      "half"
+    ],
+    "speak.words.leaveout": [
+      "listener",
+      "keep",
+      "example",
+      "real",
+      "shift"
+    ],
+    "speak.words.nuance": [
+      "mislead",
+      "name",
+      "cold",
+      "example",
+      "say"
+    ],
+    "speak.words.tone": [
+      "three",
+      "build",
+      "warm",
+      "hear",
+      "own"
+    ],
+    "speak.words.ask": [
+      "question",
+      "refuse",
+      "quiet",
+      "both",
+      "player"
+    ],
+    "speak.words.hold": [
+      "repeat",
+      "choose",
+      "shift",
+      "manager",
+      "third"
+    ],
+    "speak.words.rank": [
+      "friend",
+      "above",
+      "indirect",
+      "bas",
+      "repair"
+    ],
+    "speak.words.spot": [
+      "reason",
+      "kinds",
+      "hear",
+      "read"
+    ],
+    "speak.words.swap": [
+      "own",
+      "first",
+      "swaps",
+      "again"
+    ],
+    "speak.words.fair": [
+      "reasons",
+      "once",
+      "decide",
+      "invite",
+      "case"
+    ],
+    "speak.words.range": [
+      "why",
+      "build",
+      "push",
+      "case",
+      "reply"
+    ],
+    "speak.words.differ": [
+      "two",
+      "share",
+      "view",
+      "hear",
+      "own"
+    ],
+    "speak.words.feedback": [
+      "four",
+      "saw",
+      "rest",
+      "clock",
+      "real"
+    ],
+    "speak.words.askortell": [
+      "choose",
+      "hidden",
+      "switch",
+      "drill",
+      "tell"
+    ],
+    "speak.words.badnews": [
+      "first",
+      "warn",
+      "silence",
+      "react",
+      "say"
     ]
   }
 }

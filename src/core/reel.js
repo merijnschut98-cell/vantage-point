@@ -53,6 +53,7 @@ export function reelCards(lesson, { filmMain = false } = {}) {
         g += 1;
       });
       if (part.voice) cards.push({ kind: 'voice', part: i });
+      if (part.drill) cards.push({ kind: 'drill', part: i });
       if (part.example) cards.push({ kind: 'example', part: i, faded: part.example.kind === 'faded' });
     }
     cards.push({ kind: 'quiz', part: i });
@@ -68,4 +69,4 @@ export function firstCardOf(cards, part) {
 }
 
 // A gated card keeps the forward swipe locked until the learner has done what it asks.
-export const gated = (card) => card.kind === 'pre' || card.kind === 'quiz' || card.kind === 'voice' || card.kind === 'again' || (card.kind === 'example' && !!card.faded);
+export const gated = (card) => card.kind === 'pre' || card.kind === 'quiz' || card.kind === 'voice' || card.kind === 'drill' || card.kind === 'again' || (card.kind === 'example' && !!card.faded);

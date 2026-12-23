@@ -2082,3 +2082,31 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .view-quiet .quiet-line, .view-quiet .xp-line { justify-content: flex-start; text-align: left; }
 .account-choice { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 8px; }
 .account-choice .btn { white-space: normal; }
+
+/* A lesson part that starts a drill (ui/drillround.js): its buttons in the middle, as on the reply card. */
+.drill-part { display: flex; flex-direction: column; }
+.drill-part .btn { margin-top: 8px; white-space: normal; }
+.drill-part .btn-quiet, .reply-hear, .reply-end.btn-quiet { width: auto; max-width: 100%; align-self: center; color: var(--muted); }
+.drill-title { overflow-wrap: anywhere; }
+
+/* The buttons of a voice card in the middle too. */
+.voice-part > .btn, .voice-reply > div > .btn { display: block; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+
+/* Reply (speaking): the other person's lines on the left, his own turns on the right (src/ui/voicepart.js). */
+.voice-reply { overflow-wrap: break-word; }
+.take-strip { display: block; width: 100%; height: auto; margin: 8px 0; }
+.take-strip-bg { fill: var(--line); }
+.take-strip-phrase { fill: var(--accent); }
+.reply-line, .reply-turn { border-radius: var(--radius-lg); padding: 8px 12px; margin: 0 0 8px; }
+.reply-line { margin-right: 16px; background: var(--tint); border: 1px solid var(--hairline); border-top-left-radius: 2px; }
+.reply-turn { margin-left: 16px; border: 1px dashed var(--muted); border-top-right-radius: 2px; }
+.reply-turn.reply-on { border: 2px solid var(--accent); }
+.reply-who { margin: 0; font-size: var(--text-sm); font-weight: 600; color: var(--accent-dark); }
+.reply-turn .reply-who { text-align: right; }
+.reply-text { margin: 4px 0; }
+.reply-state { margin: 4px 0 0; color: var(--muted); }
+.reply-on .reply-state { color: var(--ink); }
+.reply-hear { min-height: 44px; }
+.reply-hear[aria-disabled] { opacity: 0.55; cursor: default; }
+.reply-controls { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 8px 0; }
+.reply-controls p { margin: 0; }

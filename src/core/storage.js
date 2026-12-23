@@ -4,6 +4,7 @@ import { cleanOpenGroups, cleanSpeakOpen } from './layout.js';
 import { cleanParts, cleanAgain, settleParts } from './micro.js';
 import { cleanUnclear } from './unclear.js';
 import { cleanVoiceLog } from './voicelog.js';
+import { cleanVisit } from './lessondrill.js';
 import { cleanKnown, cleanLevelChecks } from './known.js';
 import { MODULES, ALL_SUBJECTS } from '../content/courses/index.js';
 import { isObject, isDay, validPlan, cleanPlans, validProgramme } from './joins.js';
@@ -186,6 +187,11 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   if ('speakOpen' in merged.ui) {
     const o = cleanSpeakOpen(merged.ui.speakOpen);
     if (o) merged.ui.speakOpen = o; else delete merged.ui.speakOpen;
+  }
+  // The way back from a drill to the lesson that started it (device only).
+  if ('drillVisit' in merged.ui) {
+    const v = cleanVisit(merged.ui.drillVisit);
+    if (v) merged.ui.drillVisit = v; else delete merged.ui.drillVisit;
   }
   // A plan typed on the lesson-done card, not yet turned into a plan (device only).
   const pd = merged.ui.planDraft;

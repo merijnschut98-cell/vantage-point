@@ -225,7 +225,7 @@ test('renderModule: the field film button sits under the field name, quiet (neve
 
 test('renderModule review: a Speaking module still to come never opens; it goes to the Speaking home', () => {
   const a = fakeApp();
-  renderModule(a.app, { subject: 'speak', moduleId: 'speak.words' }, fakeRoot());
+  renderModule(a.app, { subject: 'speak', moduleId: 'speak.structure' }, fakeRoot());
   assert.deepEqual(a.calls.map((c) => c.slice(0, 2)), [['setSubject', 'speak']]);
 });
 

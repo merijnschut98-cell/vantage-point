@@ -4,6 +4,62 @@
 // Two to four sentences, no colons, no numbers from the lesson, at most 320 characters per language
 // (tests/openers.test.js, validate.js checkOpeners). Only written topics have openers.
 export default {
+  'speak.words/short': {
+    2: {
+      nl: 'Van één zin ga je bij Werkkennis naar een hele update. Je kiest wat eruit kan en hoort in je eigen opname of het korter werd. Praat niet sneller, haal iets weg.',
+      en: 'From one sentence you move to a whole update at Working knowledge. You choose what can go and hear in your own recording whether it got shorter. Do not talk faster, take something out.',
+    },
+    3: {
+      nl: 'Op Gevorderd kies je per luisteraar. Een manager moet met dezelfde waarneming iets anders dan de ploeg. Je leert ook wat je nooit weglaat.',
+      en: 'At Advanced you choose for each listener. A manager needs something else from the same observation than the shift does. You also learn what you never leave out.',
+    },
+    4: {
+      nl: 'Kort zijn wordt lastig als het nieuws maar half goed is. Daarover gaat Expert. Je weegt wat je nu zegt en wat later, zonder een verkeerd beeld te geven.',
+      en: 'Being brief gets hard when the news is only half good. That is what Expert is about. You weigh what to say now and what later, without giving a wrong picture.',
+    },
+  },
+  'speak.words/assert': {
+    2: {
+      nl: 'Op Werkkennis vraag en weiger je hardop. Je oefent een zin die de ander niet kan missen, en de stilte erna. In je opname hoor je of je die stilte volhield.',
+      en: 'At Working knowledge you ask and refuse out loud. You practise a sentence the other person cannot miss, and the silence after it. In your recording you hear whether you held that silence.',
+    },
+    3: {
+      nl: 'Op Gevorderd komt er druk bij. De ander vraagt door, en jij kiest of je blijft staan, ruilt of je antwoord aanpast. Je oefent met wat de ander dan zegt.',
+      en: 'At Advanced the pressure goes up. The other person pushes, and you choose whether to hold, trade or change your answer. You practise with what they say next.',
+    },
+    4: {
+      nl: 'Op Expert sta je als captain tegenover je eigen vrienden. Het besluit ligt vast, hoe je het brengt kies je zelf. Je oefent ook wat je zegt als je te hard was.',
+      en: 'At Expert you are the captain facing your own friends. The decision is fixed, how you bring it is up to you. You also practise what to say when you were too hard.',
+    },
+  },
+  'speak.words/hedges': {
+    2: {
+      nl: 'Op Werkkennis gaat het om je eigen gewoonte. Je neemt jezelf op, zoekt het woord dat steeds terugkomt en probeert het zonder. Eén keer minder is al winst.',
+      en: 'At Working knowledge it is about your own habit. You record yourself, find the word that keeps coming back and try without it. Once less is already a gain.',
+    },
+    3: {
+      nl: 'Niet elk voorbehoud hoeft weg. Op Gevorderd leer je welke kloppen en nodig zijn, en kies je wanneer je stevig praat en wanneer je ruimte laat.',
+      en: 'Not every hedge has to go. At Advanced you learn which ones are true and needed, and you choose when to speak firmly and when to leave room.',
+    },
+    4: {
+      nl: 'Iemand die hoger staat wil zekerheid die jij niet hebt. Op Expert zeg je eerlijk wat je weet en wat niet, en houd je dat vol als de ander aandringt.',
+      en: 'Someone senior wants certainty you do not have. At Expert you say honestly what you know and what you don’t, and you keep to that when they push.',
+    },
+  },
+  'speak.words/disagree': {
+    2: {
+      nl: 'Na oneens zijn volgt op Werkkennis feedback geven. Je zegt wat er gebeurde, wat het effect was en wat je vraagt, in een paar zinnen en hardop.',
+      en: 'After disagreeing comes giving feedback, at Working knowledge. You say what happened, what the effect was and what you ask, in a few sentences and out loud.',
+    },
+    3: {
+      nl: 'Vraag je het, of zeg je het? Op Gevorderd hangt dat af van wie wat weet en hoeveel tijd er is. Past je keuze niet, dan leer je openlijk wisselen.',
+      en: 'Do you ask, or do you tell? At Advanced that depends on who knows what and how much time there is. If your choice does not fit, you learn to switch openly.',
+    },
+    4: {
+      nl: 'Nieuws dat niemand wil horen, breng je op Expert. De zin zelf is kort. Het lastigste komt na de reactie, en dat oefen je hier.',
+      en: 'At Expert you bring news nobody wants to hear. The sentence itself is short. The hard part comes after the reaction, and that is what you practise here.',
+    },
+  },
   'speak.voice/pace': {
     2: {
       nl: 'Op Werkkennis ga je van weten naar doen. Je oefent stilte in plaats van het eh, en je zet haar op de plek waar het ertoe doet. Daarna hoor je het zelf terug.',
