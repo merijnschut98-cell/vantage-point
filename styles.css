@@ -1807,6 +1807,13 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .ch-break { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 3; }
 .ch-ring, .ch-bracket { fill: none; stroke: var(--ink); stroke-width: 2; }
 .ch-band { fill: var(--tint); }
+/* The bands of a bullet graph: three quiet shades of ink, parted by a line. The key outlines its sample. */
+.ch-shade { fill: none; } /* where color-mix is not known: the lines and the key still say it, and nothing turns black */
+.ch-shade-1 { fill: color-mix(in srgb, var(--ink) 30%, var(--card)); }
+.ch-shade-2 { fill: color-mix(in srgb, var(--ink) 17%, var(--card)); }
+.ch-shade-3 { fill: color-mix(in srgb, var(--ink) 7%, var(--card)); }
+.ch-shade-key { stroke: var(--muted); stroke-width: 1; }
+.ch-edge { stroke: var(--muted); stroke-width: 1; }
 /* A reel card is narrower than a plain card; on the smallest phones a card with a chart has less padding at the sides,
    its Back and Next row with it, so chart text stays 12 px or more. */
 @media (max-width: 349px) { .reel-card:has(.chart) { padding-left: 8px; padding-right: 8px; } }
@@ -1816,7 +1823,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 @media (forced-colors: active) {
   .ch-text { fill: CanvasText; }
   .ch-halo { stroke: Canvas; }
-  .ch-line, .ch-bar, .ch-hatch, .ch-axis, .ch-tick, .ch-ref, .ch-ring, .ch-bracket, .ch-break, .ch-zero, .ch-dot-outline { stroke: CanvasText; }
+  .ch-line, .ch-bar, .ch-hatch, .ch-axis, .ch-tick, .ch-ref, .ch-ring, .ch-bracket, .ch-break, .ch-zero, .ch-dot-outline, .ch-edge, .ch-shade-key { stroke: CanvasText; }
   .ch-bar-solid, .ch-dot-solid, .ch-dot-light, .ch-dot-hatched { fill: CanvasText; }
   .ch-bar-outline, .ch-bar-hatched, .ch-dot-outline { fill: Canvas; }
   .ch-case, .ch-case-ring { stroke: Canvas; }
@@ -1824,6 +1831,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
   .ch-bar-light { fill: CanvasText; }
   .ch-grid { stroke: CanvasText; stroke-opacity: 0.35; }
   .ch-band { fill: none; }
+  .ch-shade { fill: none; }
 }
 /* End of charts */
 .film-end { margin: 16px 0 0; }

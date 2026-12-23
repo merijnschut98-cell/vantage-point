@@ -3,7 +3,7 @@
 // is ever parsed as markup. Colours come from the ch-* classes in styles.css.
 import { wrap } from './picture.js';
 import { h } from './dom.js';
-import { panelsOf, ticksOf, isSigned, fmtValue, keyRows, sharedKey, chartText, funnelOf } from '../core/chart.js';
+import { panelsOf, ticksOf, isSigned, fmtValue, keyRows, sharedKey, chartText, funnelOf, bandsOf, shadeOf } from '../core/chart.js';
 
 export const CHART_W = 288;
 const F = 14, LH = 18, G = 0.58 * F, GAP = 12;
@@ -33,23 +33,33 @@ export function chartLayout(pic, lang) {
   const bracket = (a, b, top) => poly('ch-bracket', [[a, top + 6], [a, top], [b, top], [b, top + 6]]);
   const atMarks = (p) => (p.marks || []).filter((m) => m.at).map((m, n) => ({ ...m, n }));
   const casedRef = (r, ...a) => { line('ch-case', ...a); line(`ch-ref ch-ref-${r.role}`, ...a); };
+  const lineSample = (x, cy, look) => { poly(`ch-line ch-line-${look}`, [[x, cy], [x + 28, cy]]); dot(x + 14, cy, look); };
 
   function linePlot(p, ox, w, small, bottomX) {
     const t = ticksOf(p.axis), tl = t.map((v) => num(p, v)); const n = p.series[0].values.length;
-    const x0 = ox + Math.max(...tl.map(wid)) + 8, x1 = ox + w - (small ? 4 : 10), h = small ? 64 : p.h, top = y;
+    const b = p.badAxis, bt = b ? ticksOf(b) : [], bl = bt.map((v) => num(p, v));
+    if (b) { // above each axis the line that reads on it, so the pairing does not rest on colour
+      lineSample(ox + 2, y + LH / 2, p.series[0].look); lineSample(ox + w - 30, y + LH / 2, p.series[1].look);
+      if (p.axis.unit) text(say(p.axis.unit), ox + 36, y, 'ch-muted');
+      if (b.unit) text(say(b.unit), ox + w - 36, y, 'ch-muted', 'end');
+      y += LH + 8;
+    }
+    const x0 = ox + Math.max(...tl.map(wid)) + 8, x1 = ox + w - (b ? Math.max(...bl.map(wid)) + 8 : small ? 4 : 10), h = small ? 64 : p.h, top = y;
     const inner = x1 - x0 - 12; const X = (i) => (n === 1 ? (x0 + x1) / 2 : x0 + 6 + (i * inner) / (n - 1));
-    const Y = (v) => top + h - ((v - p.axis.min) / (p.axis.max - p.axis.min)) * h;
-    t.forEach((v, k) => { if (small && k && k < t.length - 1) return; line('ch-grid', x0, Y(v), x1, Y(v)); text(tl[k], x0 - 5, Y(v) - 10, 'ch-muted', 'end'); });
+    const scale = (a) => (v) => top + h - ((v - a.min) / (a.max - a.min)) * h;
+    const Y = scale(p.axis), Yb = b ? scale(b) : Y;
+    t.forEach((v, k) => { if (small && k && k < t.length - 1) return; line('ch-grid', x0, Y(v), x1, Y(v)); text(tl[k], x0 - 5, Y(v) - 10, 'ch-muted', 'end'); if (b) text(bl[k], x1 + 5, Y(v) - 10, 'ch-muted'); });
     const half = inner / Math.max(1, n - 1) / 2;
     for (const m of (p.marks || []).filter((m) => m.from)) { const a = Math.max(x0, X(m.from - 1) - half), b = Math.min(x1, X(m.to - 1) + half); add('rect', 'ch-band', { x: a, y: top, width: b - a, height: h }); bracket(a, b, top); }
-    line('ch-axis', x0, top + h, x1, top + h); line('ch-axis', x0, top, x0, top + h);
+    line('ch-axis', x0, top + h, x1, top + h); line('ch-axis', x0, top, x0, top + h); if (b) line('ch-axis', x1, top, x1, top + h);
     for (const r of p.refs || []) line(`ch-ref ch-ref-${r.role}`, x0, Y(r.at), x1, Y(r.at));
     const cut = (p.marks || []).find((m) => m.after); if (cut) line('ch-break', X(cut.after - 1) + half, top, X(cut.after - 1) + half, top + h);
-    for (const s of p.series) {
+    for (const [j, s] of p.series.entries()) {
+      const Ys = j === 1 ? Yb : Y;
       let run = []; const flush = () => { if (run.length > 1) poly(`ch-line ch-line-${s.look}`, run); run = []; };
-      s.values.forEach((v, i) => { if (v === null) flush(); else run.push([X(i), Y(v)]); if (cut && cut.after === i + 1) flush(); }); flush();
+      s.values.forEach((v, i) => { if (v === null) flush(); else run.push([X(i), Ys(v)]); if (cut && cut.after === i + 1) flush(); }); flush();
       const alone = (i) => (i === 0 || s.values[i - 1] === null || (cut && cut.after === i)) && (i === n - 1 || s.values[i + 1] === null || (cut && cut.after === i + 1));
-      s.values.forEach((v, i) => { if (v !== null && (!small || n <= 12 || alone(i))) dot(X(i), Y(v), s.look); });
+      s.values.forEach((v, i) => { if (v !== null && (!small || n <= 12 || alone(i))) dot(X(i), Ys(v), s.look); });
     }
     for (const m of atMarks(p)) for (const i of m.at) ring(m.n, X(i - 1), Y(p.series[(m.series || 1) - 1].values[i - 1]));
     y = top + h + 4;
@@ -127,12 +137,31 @@ export function chartLayout(pic, lang) {
     y = top + h + 4 + LH;
     text(say(p.x.title), (x0 + x1) / 2, y, 'ch-muted', 'middle'); y += LH + 4;
   }
-  const PLOT = { line: linePlot, bars: barPlot, columns: columnPlot, dots: dotPlot, funnel: funnelPlot };
+  function bulletPlot(p, ox, w) { // per row: quiet bands, a thin bar from zero and the target across them
+    const t = ticksOf(p.axis), tl = t.map((v) => num(p, v)), bands = bandsOf(p), pad = Math.ceil(Math.max(...tl.map(wid)) / 2) + 1;
+    const x0 = ox + pad, x1 = ox + w - pad, X = (v) => x0 + ((v - p.axis.min) / (p.axis.max - p.axis.min)) * (x1 - x0);
+    const high = 24, rowH = LH + 4 + high + 8, top = y, bottom = top + p.x.labels.length * rowH;
+    p.x.labels.forEach((l, i) => {
+      const t0 = top + i * rowH, b0 = t0 + LH + 4, v = p.series[0].values[i];
+      text(say(l), ox, t0); text(num(p, v), ox + w, t0, 'ch-bold', 'end');
+      bands.forEach((b, k) => add('rect', `ch-shade ch-shade-${shadeOf(p, k)}`, { x: X(b.from), y: b0, width: X(b.to) - X(b.from), height: high }));
+      for (const b of bands.slice(1)) line('ch-edge', X(b.from), b0, X(b.from), b0 + high);
+      add('rect', 'ch-case', { x: x0, y: b0 + 8, width: X(v) - x0, height: 8 }); // the bar is too close in tone to the strongest shade
+      bar(x0, b0 + 8, X(v) - x0, 8, p.series[0].look);
+      line('ch-axis', x0, b0, x0, b0 + high);
+      for (const r of p.refs) casedRef(r, X(r.at), b0 + 2, X(r.at), b0 + high - 2);
+    });
+    t.forEach((v, i) => { line('ch-tick', X(v), bottom - 8, X(v), bottom - 4); text(tl[i], X(v), bottom - 4, 'ch-muted', 'middle'); });
+    y = bottom - 4 + LH + 6;
+  }
+  const PLOT = { bullet: bulletPlot, line: linePlot, bars: barPlot, columns: columnPlot, dots: dotPlot, funnel: funnelPlot };
   const unitFirst = (p) => p.type === 'line' || p.type === 'columns' || p.type === 'funnel';
 
   // the key: a sample and its name per row
   const drawKey = (rows) => { for (const e of rows) { const cy = y + LH / 2 + 2; const ls = wrap(e.label, 30);
-    if (e.look) { if (e.type === 'line') { poly(`ch-line ch-line-${e.look}`, [[2, cy], [30, cy]]); dot(16, cy, e.look); } else if (e.type === 'dots' || e.type === 'funnel') add('circle', `ch-case-dot ch-dot-${e.look}`, { cx: 16, cy, r: 4 }); else bar(2, cy - 6, 28, 12, e.look); }
+    if (e.look) { if (e.type === 'line') lineSample(2, cy, e.look); else if (e.type === 'dots' || e.type === 'funnel') add('circle', `ch-case-dot ch-dot-${e.look}`, { cx: 16, cy, r: 4 }); else bar(2, cy - 6, 28, 12, e.look); }
+    else if (e.shade) add('rect', `ch-shade ch-shade-${e.shade} ch-shade-key`, { x: 2, y: cy - 7, width: 28, height: 14 });
+    else if (e.upright) line(`ch-ref ch-ref-${e.role}`, 16, cy - 8, 16, cy + 8);
     else if (e.role) line(`ch-ref ch-ref-${e.role}`, 2, cy, 30, cy);
     else if (e.ring !== undefined) ring(e.ring, 16, cy); else if (e.band) bracket(4, 28, cy - 3); else line('ch-break', 16, cy - 8, 16, cy + 8);
     ls.forEach((l, i) => text(l, 38, y + i * LH)); y += ls.length * LH + 2; } };
@@ -145,7 +174,7 @@ export function chartLayout(pic, lang) {
       panels.slice(i, i + 2).forEach((p, c) => { y = top; const ox = c * (cw + GAP); text(say(p.title), ox, y); y += LH + 10; PLOT[p.type](p, ox, cw, true, true); end = Math.max(end, y); }); y = end + 8; }
   } else panels.forEach((p, i) => {
     if (many) { for (const l of wrap(say(p.title), 34)) { text(l, 0, y); y += LH; } y += 2; }
-    const unit = p.axis.unit && say(p.axis.unit); if (unit && unitFirst(p)) { text(unit, 0, y, 'ch-muted'); y += LH; } y += unitFirst(p) ? 8 : 2;
+    const unit = !p.badAxis && p.axis.unit && say(p.axis.unit); if (unit && unitFirst(p)) { text(unit, 0, y, 'ch-muted'); y += LH; } y += p.type === 'bullet' ? 4 : unitFirst(p) ? 8 : 2;
     PLOT[p.type]({ ...p, h: many ? 84 : 132 }, 0, CHART_W, false, true);
     if (unit && !unitFirst(p)) { text(unit, CHART_W / 2, y - 6, 'ch-muted', 'middle'); y += LH - 2; }
     if (own) drawKey(keyRows(p, lang)); if (i < panels.length - 1) y += 8; });
