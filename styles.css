@@ -2089,6 +2089,9 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .drill-part .btn-quiet, .reply-hear, .reply-end.btn-quiet { width: auto; max-width: 100%; align-self: center; color: var(--muted); }
 .drill-title { overflow-wrap: anywhere; }
 
+/* The buttons of a voice card in the middle too. */
+.voice-part > .btn, .voice-reply > div > .btn { display: block; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+
 /* Reply (speaking): the other person's lines on the left, his own turns on the right (src/ui/voicepart.js). */
 .voice-reply { overflow-wrap: break-word; }
 .take-strip { display: block; width: 100%; height: auto; margin: 8px 0; }
