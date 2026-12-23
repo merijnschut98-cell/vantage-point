@@ -1153,6 +1153,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = process.argv[2] || 'e2e/out';
   fs.mkdirSync(out, { recursive: true });
   const server = await startServer();
+  server.deckOnly(['eng.gridbasics']); // the step-by-step sections need it, the deck sections use this module
   const browser = await playwright.chromium.launch();
   const errors = [];
   const only = process.env.MICRO_ONLY ? new RegExp(process.env.MICRO_ONLY) : null; // MICRO_ONLY=flashcards: run the matching sections only

@@ -35,6 +35,7 @@ const out = process.argv[2] || 'e2e/out';
 fs.mkdirSync(out, { recursive: true });
 
 const server = await startServer();
+server.deckOnly(['eng.gridbasics']); // the steps below check the step-by-step flow; the micro set checks the deck
 const BASE = server.base;
 
 const FAKE_SPEECH = `
