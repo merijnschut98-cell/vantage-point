@@ -1012,3 +1012,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | re-review practice test perf.kpis | sonnet | 31 | 2.9 min | 224k | approved after 5 small texts |
 | 2026-12-23 | shared phone: fixes from re-review 1 | sonnet | 45 | 29.5 min | 198k | all fixed, 960 taps on the strip choose nothing, in re-review |
 | 2026-12-23 | vary option order of select-all items in practice tests | sonnet | 37 | 64 min | 229k | right options evenly spread; opus review: merge, 2 test gaps closed |
+| 2026-12-23 | plan for wiring the eight perf modules | fable | - | - | - | 18 tasks plus a recipe per wave, in review |
