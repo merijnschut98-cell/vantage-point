@@ -1088,3 +1088,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review of wave 3 | opus | 73 | 25.1 min | 152k | approve; 1400 simulated histories, no loss |
 | 2026-12-23 | review of the app faults (ui-queue) | opus | - | - | - | merge with repair; lesson end opened scrolled down |
 | 2026-12-23 | hints and "steer on" in Projects | sonnet | 28 | 11.1 min | 256k | 164 of 345 hints replaced, in review |
+| 2026-12-23 | review of the hints in Projects | sonnet | 19 | 4.5 min | 208k | 26 of 164 replaced again, 8 sentences; with the hint rules in the brief 16 percent failed, before that about half |
