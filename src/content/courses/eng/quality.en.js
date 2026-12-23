@@ -1459,7 +1459,7 @@ export default {
             "The band gets narrower and the lower end moves up",
           ],
           answer: "The band gets narrower and the lower end moves up",
-          why: "With more parts the estimate becomes more accurate; the band around the Cpk shrinks. Small samples can fool you with a straight face. A brewer knew that: William Gosset of Guinness worked out in 1908 how careful you have to be with few measurements. He was not allowed to mention the brewery, so he published as “Student”.",
+          why: "With more parts the estimate becomes more accurate; the band around the Cpk shrinks. A small sample easily fools you. A brewer knew that: William Gosset of Guinness worked out in 1908 how careful you have to be with few measurements. He was not allowed to mention the brewery, so he published as “Student”.",
         },
         {
           q: "A customer asks for a process study for a new part. Which set-up of the study fits best?",

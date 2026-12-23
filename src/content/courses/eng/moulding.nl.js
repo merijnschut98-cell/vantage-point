@@ -2768,7 +2768,7 @@ export default {
           hint: 'Het is een kaart die bij het instellen hoort. Wie leest hem, en wat wil die zeker weten voor hij start?',
           options: ['De orderplanning van de pers', 'De handleiding van de spuitgietmachine', 'Een lijst met fouten van de matrijs', 'De goedgekeurde lijst voor één matrijs en pers'],
           answer: 'De goedgekeurde lijst voor één matrijs en pers',
-          why: 'Het is het afgesproken startpunt voor elke run van die matrijs. Herkenbaar op veel vloeren: elke dienst draait één knop een beetje, “want zo liep hij beter”. Na drie diensten heeft de pers drie recepten en de kaart geen enkele.',
+          why: 'Het is het afgesproken startpunt voor elke run van die matrijs. Herkenbaar op veel vloeren: elke dienst draait één knop een beetje, “want zo liep hij beter”. Na drie diensten heeft de pers drie recepten, en geen daarvan staat op de kaart.',
         },
         {
           q: 'Wat gebeurt er met de kunststof als de matrijs te koud is?',

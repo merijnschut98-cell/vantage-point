@@ -52,7 +52,7 @@ export default {
           id: 'scale',
           title: 'Schaal en maten',
           teach: [
-            'De schaal zegt hoe groot de tekening is vergeleken met het echte onderdeel: 1:2 betekent op halve grootte getekend, 2:1 op dubbele grootte.\n\nMeet nooit met een liniaal op een print: papier rekt en prints worden verkleind om op het papier te passen. Lees de maten, de getallen op de tekening. Op veel tekeningen staat het er gewoon op: “niet schalen”.\n\nHet papier zelf is wel precies bedacht: A0 is zo goed als 1 m², en elke volgende maat is de helft. Een A4 is dus een zestiende vierkante meter.',
+            'De schaal zegt hoe groot de tekening is vergeleken met het echte onderdeel: 1:2 betekent op halve grootte getekend, 2:1 op dubbele grootte.\n\nMeet nooit met een liniaal op een print: papier rekt en prints worden verkleind om op het papier te passen. Lees de maten, de getallen op de tekening. Op veel tekeningen staat het er gewoon op: “niet schalen”.\n\nHet papier zelf is wel precies bedacht: A0 is zo goed als 1 m², en elk volgend formaat is de helft. Een A4 is dus een zestiende vierkante meter.',
           ],
           why: [
             'Een groot onderdeel past niet op ware grootte op een blad, dus de tekening wordt verkleind of vergroot. De schaal zegt hoeveel. Een print kan daarna zelf krimpen of rekken, dus alleen het getal op de tekening klopt.',

@@ -1454,7 +1454,7 @@ export default {
             "De band wordt smaller en de onderkant komt hoger te liggen",
           ],
           answer: "De band wordt smaller en de onderkant komt hoger te liggen",
-          why: "Met meer delen wordt de schatting nauwkeuriger; de band om de Cpk krimpt. Kleine steekproeven kunnen je met een stalen gezicht voor de gek houden. Een brouwer wist dat al: William Gosset van Guinness werkte in 1908 uit hoe voorzichtig je met weinig metingen moet zijn. Omdat hij de brouwerij niet mocht noemen, publiceerde hij als “Student”.",
+          why: "Met meer delen wordt de schatting nauwkeuriger; de band om de Cpk krimpt. Een kleine steekproef houdt je makkelijk voor de gek. Een brouwer wist dat al: William Gosset van Guinness werkte in 1908 uit hoe voorzichtig je met weinig metingen moet zijn. Omdat hij de brouwerij niet mocht noemen, publiceerde hij als “Student”.",
         },
         {
           q: "Een klant vraagt een processtudie voor een nieuw onderdeel. Welke opzet van de studie past daarbij het best?",

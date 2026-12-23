@@ -2768,7 +2768,7 @@ export default {
           hint: 'It is a sheet that belongs to setting up. Who reads it, and what does that person want to be sure of before starting?',
           options: ['The order schedule for the press this week', 'The user manual of the injection machine', 'A list of defects found in the mould', 'The approved list for one mould and press'],
           answer: 'The approved list for one mould and press',
-          why: 'It is the agreed starting point for every run of that mould. A familiar sight on many floors: each shift turns one knob a little, “because it ran better that way”. Three shifts later the press has three recipes and the sheet has none of them.',
+          why: 'It is the agreed starting point for every run of that mould. A familiar sight on many floors: each shift turns one knob a little, “because it ran better that way”. Three shifts later the press has had three recipes, and none of them is on the sheet.',
         },
         {
           q: 'What happens to the plastic if the mould is too cold?',
