@@ -12,8 +12,8 @@ const { renderTest } = await import('../src/ui/practicetest.js');
 
 const META = MODULES.find((m) => m.id === 'pm.plan');
 const LINES = {
-  nl: 'De bedrijven, mensen en cijfers in de toets zijn verzonnen.',
-  en: 'The companies, people and numbers in the test are made up.',
+  nl: 'De situaties in de toets zijn verzonnen, ook de bedrijven, mensen en cijfers daarin.',
+  en: 'The situations in the test are made up, and so are the companies, people and numbers in them.',
 };
 
 function open(lang, testId) {
