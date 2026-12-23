@@ -1036,7 +1036,8 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | perf.rhythm drafts pass the app validator and lint | sonnet | 27 | 6 min | 200k | 19 texts; approved after 8 replacements |
 | 2026-12-23 | review of the perf.rhythm repairs | sonnet | 29 | 4.5 min | 208k | 4 small findings, applied |
 | 2026-12-23 | review of perf foundation F1 to F3 | opus | 48 | 8.7 min | 316k | 4 Important, 1 small, tested diff applied |
-| 2026-12-23 | version line visible, from the code, with the offline state | sonnet | 22 | 18.4 min | 145k | found that the bottom bar covered the old line; in review |
+| 2026-12-23 | version line visible, from the code, with the offline state | sonnet | 22 | 18.4 min | 145k | found that the bottom bar covered the old line; approved after 3 fixes |
 | 2026-12-23 | perf.behaviour drafts pass the app validator and lint | sonnet | 32 | 7.1 min | 253k | 34 texts; approved after 13 replacements |
 | 2026-12-23 | review of the perf.behaviour repairs | sonnet | 24 | 3.6 min | 214k | 2 Major (terms that open the wrong meaning), 3 Minor, applied |
 | 2026-12-23 | restore and sync fixes ported to the security branch | sonnet | 38 | 24.7 min | 288k | 2628 tests pass; in review (opus) |
+| 2026-12-23 | review of the version line | sonnet | - | - | - | 1 Important, 2 Minor, tested diff applied |
