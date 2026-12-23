@@ -314,4 +314,10 @@ export default {
     en: ['Numbers change something only when people discuss them at a fixed moment and act on them. In this module you learn which meeting decides what, how to lead a daily start and how a monthly review leads to choices. You also learn to set it up so that it carries on after you leave.',
       'The rhythm of reviews comes first, from day to quarter. In The daily start you learn to lead one yourself. The monthly and quarterly review closes the module, since the bigger choices are made there.'],
   },
+  'perf.behaviour': {
+    nl: ['Een target of een bonus doet iets met mensen, en niet altijd wat de bedoeling was. Deze module laat zien hoe cijfers gedrag sturen en waarom slecht nieuws soms blijft liggen. Daarna kun je een klant waarschuwen voor neveneffecten en helpen zorgen dat problemen op tafel komen.',
+      'Je begint met Als een cijfer een target wordt. Dan volgt Belonen en waarderen, over geld, complimenten en ergernissen wegnemen. Tot slot Rood boven tafel: hoe je het slechte nieuws op tijd hoort en wat je er vervolgens mee doet.'],
+    en: ['A target or a bonus does something to people, and not always what was intended. This module shows how numbers steer behaviour and why bad news sometimes stays put. After it you can warn a client about side effects and help make sure problems come out into the open.',
+      'You start with When a number becomes a target. Then comes Rewards and recognition, about money, compliments and removing annoyances. Last is Getting red on the table: how to hear the bad news in time and what you do with it next.'],
+  },
 };
