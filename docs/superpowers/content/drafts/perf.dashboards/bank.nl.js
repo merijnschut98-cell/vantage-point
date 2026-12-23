@@ -227,11 +227,11 @@ export default {
       close: '“Ik zet het cijfer groot in beeld, met de stand van vorige maand erbij.”',
       why: 'Een bulletgrafiek oordeelt met een doel en banden; die zijn er nog niet. Het cijfer met vorige maand is goed voor nu, maar laat de vraag liggen wat goed is. Een gemiddelde als doel legt vast wat nu toevallig gebeurt.',
     }),
-    q('b20', 'charts', 4, 'mislead', 'Maar ook daar oogt het verschil groter, bleek uit proeven van Correll en anderen (2020).', {
+    q('b20', 'charts', 4, 'mislead', 'Noem dus altijd de getallen.', {
       chart: 'perf.dashboards.test.solved',
       q: 'Onder deze lijn schrijft een collega: “De as begint bij 90.” Morgen gaat de dia naar de directie. Is dat genoeg?',
       options: [
-        'Ja, want bij een lijn mag de as hoger beginnen als je het erbij zegt',
+        'Ja, want door dat zinnetje oogt de stijging niet meer te groot',
         'Nee, zet ook de waarden erbij, want de stijging oogt groter dan ze is',
         'Nee, laat de as bij nul beginnen, want dat hoort bij een lijn ook zo',
         'Nee, maak er staven van op dezelfde as, dan zie je de stappen beter',
@@ -304,7 +304,7 @@ export default {
     }),
     q('b27', 'notation', 3, 'standard', 'Instelling van het programma: meteen klaar, maar je krijgt wisselende vormen, omdat een programma vaak kleuren geeft op volgorde van de reeksen.', {
       chart: 'perf.dashboards.test.defaults',
-      q: 'Een programma tekende deze twee pagina’s met zijn standaardinstelling. Welke kolom maakt het steeds gevuld?',
+      q: 'Een programma tekende deze twee pagina’s met zijn standaardinstelling. Welke kolom krijgt steeds de gevulde vorm?',
       options: [
         'De kolom van het plan',
         'De kolom met het hoogste aantal',

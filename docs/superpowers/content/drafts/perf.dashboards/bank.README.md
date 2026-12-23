@@ -104,3 +104,7 @@ Script (outside the repo): `checkBank` with all lesson and test charts and the l
 2. b18, b30, b36: the new options are meant to be believable, not traps of wording.
 3. There is no gap or number item; add one if the tests should show those kinds.
 4. b2, b37: the lint flagged a distractor as off topic (false positive); both carry `lintOk`.
+
+## Second blind round (23 Dec)
+
+A reader without the key answered 37 of the 38 choice items as the key. b20 differed: its first option was true as a sentence, so it now claims that the note takes the effect away, which the lesson rejects.
