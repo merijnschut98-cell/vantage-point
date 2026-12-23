@@ -22,7 +22,7 @@ export default {
       q: "Vul het ontbrekende woord in.",
       text: "Een fermentor is gebouwd voor een debiet van 10 m³ per uur. De fabriek halveert het debiet en verandert verder niets. De verblijftijd in het vat is nu ___ zo lang als eerst.",
       accept: ["twee keer","dubbel","tweemaal"],
-      choices: ["twee keer","half","precies","vier keer"],
+      choices: ["twee keer","half","net","vier keer"],
       why: "Verblijftijd is het volume van het vat gedeeld door het debiet. Halveer je het debiet door hetzelfde vat, dan blijft elke liter twee keer zo lang zitten. Dat is het spiegelbeeld van de gebruikelijke zorg dat meer debiet de tijd verkort.",
     },
     {

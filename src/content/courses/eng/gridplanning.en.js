@@ -1959,7 +1959,7 @@ export default {
         {
           q: 'Which steps belong in the chain from design to a built grid? Select all that apply.',
           kind: 'all',
-          options: ['Signing a new framework agreement per job', 'Work preparation', 'Permits', 'Setting the contractors’ rates', 'Commissioning'],
+          options: ['Framework agreement per job', 'Work preparation', 'Permits', 'Contractors’ rates', 'Commissioning'],
           answers: ['Work preparation', 'Permits', 'Commissioning'],
           why: 'The chain runs from design and work preparation via permits, material, switching and crews to commissioning. A framework agreement per job and the contractors’ rates do not belong in it.',
         },

@@ -296,7 +296,7 @@ export default {
         'A dispatcher points out that the proposed cut-off time clashes with the last ferry to the island depot, and they are right',
         'The director asks for the same figures by weekday, then by customer, then by driver, while the conclusion does not change',
         'The finance controller says the saving is overstated because you counted overtime at the full rate, and she is right',
-        'A planner asks whether the new rule also applies to rush orders of the largest customer',
+        'The director asks whether the new rule also applies to rush orders of the largest customer',
         'Shown the data, the director says: “That is a matter of attitude. If everyone wanted it, deliveries would be on time.”'
       ],
       answers: [

@@ -7,7 +7,9 @@ import { KINDS as PICTURE_KINDS, pictureLabels } from '../../ui/picture.js';
 import { checkChart, chartWords, checkChartQuestion, hasChart } from '../../core/chart.js';
 import { flatLesson } from '../../core/micro.js';
 import { BANKS } from './banklist.js';
+import { ALL_SUBJECTS } from './index.js';
 
+const LESSON_ID = new RegExp(`\\b(?:${ALL_SUBJECTS.join('|')})\\.[a-z0-9]+\\.[a-z0-9]+`);
 const MAX_BLOCK_WORDS = 90;
 const MAX_HINT_WORDS = 25;
 const words = (s) => String(s).trim().split(/\s+/).filter(Boolean).length;
@@ -878,7 +880,7 @@ export function checkOpeners(modules, openers) {
           if (text.length > OPENER_MAX_CHARS) errs.push(`${at}: ${text.length} characters (max ${OPENER_MAX_CHARS})`);
           if (text.includes(':')) errs.push(`${at}: contains a colon`);
           if (!text.includes(OPENER_LEVEL_WORDS[level][lang])) errs.push(`${at}: does not name the level "${OPENER_LEVEL_WORDS[level][lang]}"`);
-          if (/\b(?:les|lesson|level|niveau)\s+\d/i.test(text) || /\b(?:eng|pm)\.[a-z0-9]+\.[a-z0-9]+/.test(text)) errs.push(`${at}: names a lesson number or id`);
+          if (/\b(?:les|lesson|level|niveau)\s+\d/i.test(text) || LESSON_ID.test(text)) errs.push(`${at}: names a lesson number or id`);
         }
         if (counts.nl && counts.en && counts.nl !== counts.en) errs.push(`opener ${key} level ${level}: ${counts.nl} sentences in nl but ${counts.en} in en`);
       }
@@ -994,7 +996,7 @@ export function checkModulePictures(en, nl, pictures, moduleId) {
 // Before Task 19 the file had no command-line part: running it did nothing.
 export async function runAll() {
   const fs = await import('node:fs');
-  const { MODULES, SUBJECTS, FIELDS, loadModule, loadPictures } = await import('./index.js');
+  const { MODULES, ALL_SUBJECTS, FIELDS, loadModule, loadPictures } = await import('./index.js');
   const { mapFor } = await import('./maps/index.js');
   const root = new URL('../../../', import.meta.url);
   const problems = [];
@@ -1007,7 +1009,7 @@ export async function runAll() {
   const whyPending = JSON.parse(fs.readFileSync(new URL(WHY_FILE, root), 'utf8')).lessons;
   const whyFound = new Map(); // split lessons without their full why
   report('fields', checkFields(FIELDS, MODULES));
-  for (const subject of SUBJECTS) {
+  for (const subject of ALL_SUBJECTS) {
     const map = mapFor(subject);
     if (!map) continue;
     report(`map ${subject}`, checkMap(map, MODULES, FIELDS));
@@ -1045,7 +1047,7 @@ export async function runAll() {
   report('dangling references', danglingProblems(dangling, JSON.parse(fs.readFileSync(new URL(DANGLING_FILE, root), 'utf8')).lessons));
   report('why', whyProblems(whyFound, whyPending));
   report('film split', filmOwnProblems(nlLessons, JSON.parse(fs.readFileSync(new URL(SPLIT_FILE, root), 'utf8'))));
-  for (const subject of SUBJECTS) {
+  for (const subject of ALL_SUBJECTS) {
     const openers = (await import(`./openers.${subject}.js`)).default;
     report(`openers ${subject} (${Object.keys(openers).length} topics)`, checkOpeners(MODULES.filter((m) => m.subject === subject), openers));
   }

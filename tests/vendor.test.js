@@ -315,8 +315,9 @@ test('the SDK drops the session on a rate limit, 544 and a proxy page; authFetch
   }
 });
 
-test('the app gives the SDK authFetch', async () => {
+test('the app gives the SDK a fetch that works like authFetch', async (t) => {
   let options;
   await createCloud({ load: async () => ({ createClient: (_u, _k, o) => { options = o; return { auth: { getSession: async () => ({ data: { session: null } }) } }; } }) }).who();
-  assert.equal(options.global.fetch, authFetch);
+  t.mock.method(globalThis, 'fetch', async () => new Response('{}', { status: 429, headers: { 'content-type': 'application/json' } }));
+  assert.equal((await options.global.fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {})).status, 503);
 });

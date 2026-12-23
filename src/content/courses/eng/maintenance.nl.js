@@ -567,9 +567,9 @@ export default {
         {
           q: 'Welke van deze taakregels zijn specifiek genoeg om uit te voeren en te beoordelen? Selecteer alles wat past.',
           kind: 'all',
-          options: ['Pomp inspecteren', 'Trilling meten op beide motorlagers, actie boven 4,5 mm/s', 'Tandwielkast regelmatig controleren', 'Lagertemperatuur meten met een warmtebeeldcamera op beide motorkanten, actie boven 80 °C', 'Naar de transportband kijken'],
+          options: ['Pomp inspecteren en bijzonderheden melden bij de ploegleider', 'Trilling meten op beide motorlagers, actie boven 4,5 mm/s', 'Tandwielkast regelmatig controleren op slijtage en lekkage', 'Lagertemperatuur meten met een warmtebeeldcamera op beide motorkanten, actie boven 80 °C', 'Transportband nalopen en zo nodig bijstellen'],
           answers: ['Trilling meten op beide motorlagers, actie boven 4,5 mm/s', 'Lagertemperatuur meten met een warmtebeeldcamera op beide motorkanten, actie boven 80 °C'],
-          why: 'Een goede taak noemt wat je meet, waar, met welk gereedschap en de waarde die zegt dat je moet handelen. “Pomp inspecteren” en de andere vage regels laten dat alles open.',
+          why: 'Een goede taak noemt wat je meet, waar, met welk gereedschap en de waarde die zegt dat je moet handelen. “Bijzonderheden melden” en de andere vage regels laten dat alles open.',
         },
         {
           q: 'Een doorlichting heeft een stuk PM-taken geschrapt. Wat houdt de verandering veilig?',

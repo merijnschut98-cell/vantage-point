@@ -20,11 +20,11 @@ const M = (k) => (l, r) => mergeStates(l, r, wavesAt(k));
 const memWith = (s) => { const b = mem(); oldSave(b, s); return b; };
 const copy = (o) => JSON.parse(JSON.stringify(o));
 
-test('perf wiring: with the real, empty table the new load is the w0 load plus an empty perf record (Focus 5)', () => {
+test('perf wiring: with the real, empty table the new load is the w0 load plus empty perf and world records (Focus 5)', () => {
   for (const raw of [JSON.stringify(BEFORE.state), read('v18-state-before-micro.json'), JSON.stringify(JSON.parse(read('v19-state-before-speak-modules.json')).state)]) {
     const now = load({ getItem: () => raw, setItem() {} });
     const was = oldLoad({ getItem: () => raw, setItem() {} });
-    assert.deepEqual(now, { ...was, courses: { ...was.courses, perf: defaultState().courses.perf } });
+    assert.deepEqual(now, { ...was, courses: { ...was.courses, perf: defaultState().courses.perf, world: defaultState().courses.world } });
   }
 });
 

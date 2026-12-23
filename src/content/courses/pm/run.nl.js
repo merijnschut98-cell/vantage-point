@@ -1270,7 +1270,7 @@ export default {
             'De afwijking is structureel en de stuurgroep kiest na een uitzonderingsrapport een nieuwe koers',
             'De projectleider wil dat de kleuren in het rapport weer groen worden',
             'Het project is een nieuwe koers ingeslagen die de stuurgroep heeft goedgekeurd',
-            'Een leverancier is een week te laat, maar het team haalt dat in zonder besluit',
+            'Een leverancier is een week te laat, maar het team haalt dat in zonder besluit van de stuurgroep',
           ],
           answers: [
             'De afwijking is structureel en de stuurgroep kiest na een uitzonderingsrapport een nieuwe koers',

@@ -157,8 +157,20 @@ export function syncSection(app, now = Date.now, tick = setInterval) {
     return card;
   }
 
-  const st = app.syncer ? app.syncer.status() : {};
-  note.textContent = st.error ? t('syncFailed') : st.lastSync ? t('syncLast', timeFmt(app.lang, st.lastSync)) : t('syncOnNote');
+  const line = () => {
+    const st = app.syncer ? app.syncer.status() : {};
+    return st.error ? t('syncFailed') : st.lastSync ? t('syncLast', timeFmt(app.lang, st.lastSync)) : t('syncOnNote');
+  };
+  let shown = line();
+  note.textContent = shown;
+  // Sync also runs without a tap here: the line follows it, and is left alone while a button is at work.
+  let busy = false;
+  const timer = tick(() => {
+    if (!card.isConnected) { clearInterval(timer); return; }
+    if (busy || line() === shown) return;
+    shown = line();
+    note.textContent = shown;
+  }, 1000);
   card.append(
     h('p', {}, t('syncOnAs', s.syncEmail || '')),
     note,
@@ -167,9 +179,12 @@ export function syncSection(app, now = Date.now, tick = setInterval) {
         class: 'btn btn-ghost small',
         onclick: async (e) => {
           e.currentTarget.disabled = true;
+          busy = true;
           note.textContent = t('syncSending');
           const res = await app.startSync({ fresh: true });
-          note.textContent = res.ok ? t('syncLast', timeFmt(app.lang, Date.now())) : t('syncFailed');
+          busy = false;
+          shown = res.ok ? t('syncLast', timeFmt(app.lang, Date.now())) : t('syncFailed');
+          note.textContent = shown;
         },
       }, t('syncNow')),
       h('button', {
@@ -177,6 +192,7 @@ export function syncSection(app, now = Date.now, tick = setInterval) {
         'data-role': 'off',
         onclick: async (e) => {
           e.currentTarget.disabled = true;
+          busy = true;
           note.textContent = t('syncSending');
           await app.accounts.turnOff();
           // Off means the email form, not an old code field.

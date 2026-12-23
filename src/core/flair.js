@@ -2,7 +2,7 @@
 // one big moment of a done screen. Pure. Earned by real learning only;
 // nothing earned is ever taken away, and nothing here gates content.
 // Spec: docs/superpowers/specs/2026-11-11-v16-flair-design.md.
-import { MODULES, SUBJECTS as COURSE_SUBJECTS, lessonTotal, unfinished, isRetiring, isComing } from '../content/courses/index.js';
+import { MODULES, ALL_SUBJECTS, TITLE_IN_COURSE, lessonTotal, unfinished, isRetiring, isComing } from '../content/courses/index.js';
 import { masteryOf } from './mastery.js';
 import { DRILL_GROUPS } from './layout.js';
 import { finalTestId, GOLD_PCT } from './testrules.js';
@@ -100,7 +100,7 @@ export const TITLE_RULES = {
     { rank: 4, owned: 10, bosses: 3 },
   ],
 };
-export const SUBJECTS_TITLED = ['eng', 'pm', 'speak', 'perf'];
+export const SUBJECTS_TITLED = ALL_SUBJECTS;
 
 // Levels passed and medals (stored or by the rules, whichever is higher).
 function courseStanding(state, subject, modules) {
@@ -157,11 +157,11 @@ export const storedTitle = (state, subject) => {
   return t && Number.isInteger(t.rank) && t.rank >= 1 && t.rank <= 4 ? t.rank : 0;
 };
 
-// A perf title is also kept inside courses.perf (same { rank, ts }), so it travels with that record.
-function withPerfTitle(state, titles, now) {
-  const t = titles.find((x) => x.subject === 'perf');
-  const courses = state.courses || {};
-  return t ? { ...courses, perf: { ...(courses.perf || {}), title: { rank: t.rank, ts: now } } } : courses;
+// A perf or world title is also kept inside courses.<subject> (same { rank, ts }), so it travels with that record.
+function withCourseTitles(state, titles, now) {
+  return titles.filter((t) => TITLE_IN_COURSE.includes(t.subject)).reduce(
+    (courses, t) => ({ ...courses, [t.subject]: { ...(courses[t.subject] || {}), title: { rank: t.rank, ts: now } } }),
+    state.courses || {});
 }
 
 // Subjects whose rules now give a higher rank than the stored one.
@@ -177,7 +177,7 @@ export function newTitles(state, now, modules = MODULES) {
 export function awardFlair(state, now, modules = MODULES, { finished = false } = {}) {
   let next = state;
   const medals = [];
-  for (const subject of COURSE_SUBJECTS) {
+  for (const subject of ALL_SUBJECTS) {
     const found = newMedals(next, subject, modules);
     if (!found.length) continue;
     const c = courseOf(next, subject);
@@ -191,7 +191,7 @@ export function awardFlair(state, now, modules = MODULES, { finished = false } =
   }
   const titles = newTitles(next, now, modules);
   if (titles.length) {
-    next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) }, courses: withPerfTitle(next, titles, now) };
+    next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) }, courses: withCourseTitles(next, titles, now) };
   }
   // Ken's name medal: a one-off, earned with the first passed level test, told once.
   const ken = !hasKenMedal(next) && kenMedalEarned(next, modules);
@@ -224,7 +224,7 @@ export function backfillFlair(state, now, modules = MODULES) {
   if (ui.flairBackfilled) return { state, summary: null };
   let next = state;
   let count = 0;
-  for (const subject of COURSE_SUBJECTS) {
+  for (const subject of ALL_SUBJECTS) {
     const add = Object.fromEntries(modules.filter((m) => m.subject === subject && medalFor(next, m) && !storedMedal(next, subject, m.id))
       .map((m) => [m.id, { tier: 'bronze', ts: now }]));
     const n = Object.keys(add).length;
@@ -239,7 +239,7 @@ export function backfillFlair(state, now, modules = MODULES) {
     next = { ...next, speakMedals: { ...(next.speakMedals || {}), ...speak } };
   }
   const titles = newTitles(next, now, modules);
-  if (titles.length) next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) }, courses: withPerfTitle(next, titles, now) };
+  if (titles.length) next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) }, courses: withCourseTitles(next, titles, now) };
   const top = titles.reduce((best, t) => (!best || t.rank > best.rank ? t : best), null);
   const summary = count || top ? { medals: count, subject: top ? top.subject : null, rank: top ? top.rank : 0 } : null;
   return { state: { ...next, ui: { ...(next.ui || {}), flairBackfilled: true, ...(summary ? { flairNote: summary } : {}) } }, summary };

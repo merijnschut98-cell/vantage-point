@@ -110,30 +110,15 @@ export default {
       "why": "You walk first, then draw the map with the people who do the work, then add the data under each box. The totals come last, because they are sums of those numbers."
     },
     {
-      "id": "b6",
-      "topic": "current",
-      "level": 2,
-      "source": {
-        "lesson": "pm.measure.map",
-        "quote": "The number of hand-offs, because each hand-off is a chance to wait or to lose something."
-      },
-      "kind": "all",
-      "q": "Which numbers do you add under each box of the map? Tick all that apply.",
-      "options": [
-        "Process time",
-        "Waiting time before the next step",
-        "The number of hand-offs",
-        "% complete and accurate",
-        "The target time from the procedure",
-        "The name of the slowest employee at the step"
-      ],
-      "answers": [
-        "Process time",
-        "Waiting time before the next step",
-        "The number of hand-offs",
-        "% complete and accurate"
-      ],
-      "why": "Under each box go process time, waiting time, the hand-offs and the %C&A. A target time shows how it should run, and a name turns the map into a verdict on a person."
+      id: 'b6',
+      topic: 'current',
+      level: 2,
+      source: { lesson: 'pm.measure.map', quote: 'The number of hand-offs, because each hand-off is a chance to wait or to lose something.' },
+      kind: 'all',
+      q: 'Colleagues have stuck notes on the ‘intake’ box of the process map. Which do you keep under it as data? Tick all that apply.',
+      options: ['“Someone works on one request here for about twenty minutes”', '“Lies for two days on average until the planner picks it up”', '“The file passes to someone else three times here”', '“Seven out of ten reach the next step in usable shape”', '“The work instruction says this should be done within a day”', '“Sanne takes the longest over this of everyone”'],
+      answers: ['“Someone works on one request here for about twenty minutes”', '“Lies for two days on average until the planner picks it up”', '“The file passes to someone else three times here”', '“Seven out of ten reach the next step in usable shape”'],
+      why: 'Under each box go process time, waiting time, the hand-offs and the %C&A. A target time shows how it should run, and a name turns the map into a verdict on a person.',
     },
     {
       "id": "b7",
@@ -533,57 +518,31 @@ export default {
       "why": "With both versions in the signed note nobody can say at the end that the baseline was smoothed, and the decision stays visible. Leaving it out or keeping it lets one party win, and smoothing hides a fact."
     },
     {
-      "id": "b21",
-      "topic": "flow",
-      "level": 1,
-      "source": {
-        "lesson": "pm.measure.flowbasics",
-        "quote": "Throughput is the number of items finished per period, such as 30 requests a week."
-      },
-      "kind": "gap",
-      "q": "Fill in the missing word.",
-      "text": "The number of items finished per period, such as per week, is called the ___.",
-      "accept": [
-        "throughput"
-      ],
-      "choices": [
-        "throughput",
-        "lead time",
-        "work in progress",
-        "takt time",
-        "process time"
-      ],
-      "why": "Throughput is what is finished per period. Work in progress is what is started and not yet finished, and lead time is how long an item takes."
+      id: 'b21',
+      topic: 'flow',
+      level: 1,
+      source: { lesson: 'pm.measure.flowbasics', quote: 'Throughput is the number of items finished per period, such as 30 requests a week.' },
+      kind: 'gap',
+      q: 'Fill in the missing word.',
+      text: 'Two teams spend the same time on each request, but one delivers forty a week and the other twenty-five. They differ in ___.',
+      accept: ['throughput'],
+      choices: ['throughput', 'lead time', 'work in progress', 'takt time', 'process time'],
+      why: 'Throughput is what is finished per period. Work in progress is what is started and not yet finished, and lead time is how long an item takes.',
     },
     {
-      "id": "b22",
-      "topic": "flow",
-      "level": 1,
-      "source": {
-        "lesson": "pm.measure.flowbasics",
-        "quote": "Lead time is the elapsed time from the moment an item enters until it leaves."
-      },
-      "kind": "match",
-      "q": "Match each flow measure to what it tells you.",
-      "pairs": [
-        [
-          "Lead time",
-          "Elapsed time from entering to leaving, waiting included"
-        ],
-        [
-          "Process time",
-          "The time somebody really works on the item"
-        ],
-        [
-          "Work in progress",
-          "Items started and not yet finished"
-        ],
-        [
-          "First pass yield",
-          "The share that passes a step right the first time"
-        ]
+      id: 'b22',
+      topic: 'flow',
+      level: 1,
+      source: { lesson: 'pm.measure.flowbasics', quote: 'Lead time is the elapsed time from the moment an item enters until it leaves.' },
+      kind: 'match',
+      q: 'You listen in at a mortgage department. Match each remark to the flow measure in it.',
+      pairs: [
+        ['“Applied on 2 May, answer sent on 30 May”', 'Lead time'],
+        ['“On a file like that I am really working for three quarters of an hour”', 'Process time'],
+        ['“This morning 64 of them are started but not finished”', 'Work in progress'],
+        ['“Six out of every ten I can pass straight on, without chasing anything”', 'First pass yield'],
       ],
-      "why": "Lead time includes the waiting and process time does not. Work in progress counts the pile, and first pass yield counts how much is done right the first time."
+      why: 'Lead time runs from entering to leaving, waiting included; process time is only the real work. Work in progress counts the pile, and first pass yield counts how much is done right the first time.',
     },
     {
       "id": "b23",
@@ -741,28 +700,16 @@ export default {
       "why": "The controller decides what counts as a saving and at what rate tied-up capital is valued, so you agree that before the baseline is frozen. The other questions come later or belong to others."
     },
     {
-      "id": "b31",
-      "topic": "trust",
-      "level": 1,
-      "source": {
-        "lesson": "pm.measure.trust",
-        "quote": "Data can lie because of how and when people book; before you build on data, follow ten records back to what really happened."
-      },
-      "kind": "gap",
-      "q": "Fill in the missing word.",
-      "text": "The basic check on data is to follow ten ___ back to what really happened.",
-      "accept": [
-        "records",
-        "items"
-      ],
-      "choices": [
-        "records",
-        "suppliers",
-        "planners",
-        "systems",
-        "customers"
-      ],
-      "why": "You take ten records from the data and trace them to the people or documents. That tells you more than a week of cleaning data."
+      id: 'b31',
+      topic: 'trust',
+      level: 1,
+      source: { lesson: 'pm.measure.trust', quote: 'Data can lie because of how and when people book; before you build on data, follow ten records back to what really happened.' },
+      kind: 'gap',
+      q: 'Fill in the missing word.',
+      text: 'A manager wants to have the waiting times in the system cleaned for a week first. You suggest taking ten ___ out of it and asking the case handlers how it really went.',
+      accept: ['records', 'items'],
+      choices: ['records', 'suppliers', 'planners', 'systems', 'averages'],
+      why: 'You take ten records from the data and trace them to the people or documents. That tells you more than a week of cleaning data.',
     },
     {
       "id": "b32",

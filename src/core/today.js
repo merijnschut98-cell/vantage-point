@@ -1,7 +1,7 @@
 // "One next thing": the single round the home screen recommends now, with
 // the reason. Stable for the whole day. Pure.
 import { DRILLS } from './progress.js';
-import { MODULES, shownSubjects } from '../content/courses/index.js';
+import { MODULES, ALL_SUBJECTS, SUBJECT_BAR, shownSubjects } from '../content/courses/index.js';
 import { makePrompt, seededRng, weakestDrill } from './lesson.js';
 import { dueReviews } from './spaced.js';
 import { weekFocus } from './weekly.js';
@@ -55,10 +55,11 @@ export function todayPick(state, today, content, lang, now = Date.now()) {
 }
 
 // The start screen: ui.subject absent or 'start' means the overview.
-export const SUBJECTS = ['speak', 'eng', 'pm', 'perf'];
+// The subjects of its cards, in their order: the bar's (content/courses/index.js).
+export const SUBJECTS = SUBJECT_BAR;
 // Speaking is always shown; a course subject only once it has a module.
 const isShown = (subject, modules) => subject === 'speak' || shownSubjects(modules).includes(subject);
-export const homeSubject = (ui, modules = MODULES) => (ui && SUBJECTS.includes(ui.subject) && isShown(ui.subject, modules) ? ui.subject : 'start');
+export const homeSubject = (ui, modules = MODULES) => (ui && ALL_SUBJECTS.includes(ui.subject) && isShown(ui.subject, modules) ? ui.subject : 'start');
 
 // The speaking home's bands and drill groups live in layout.js.
 export const MORE_GROUPS = [

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
-import { SCENES, SUBJECT_SCENES, sceneFor } from '../src/core/scenes.js';
+import { SCENES, SUBJECT_SCENES, FALLBACK_SCENE, sceneFor } from '../src/core/scenes.js';
 import { MODULES } from '../src/content/courses/index.js';
 
 const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
@@ -44,7 +44,7 @@ for (const [id, path] of Object.entries(SCENES)) {
 test('a module without a painting shows its subject\'s, before the mountain', () => {
   for (const m of MODULES) {
     const got = sceneFor(m.id);
-    if (!SCENES[m.id]) assert.equal(got, SUBJECT_SCENES[m.subject], m.id);
+    if (!SCENES[m.id]) assert.equal(got, SUBJECT_SCENES[m.subject] || FALLBACK_SCENE, m.id);
   }
   assert.equal(sceneFor('speak'), 'brand/scenes/speak.webp');
   assert.equal(sceneFor('pm.plan', 'pm.plan.x'), 'brand/scenes/pm.webp');

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { SUBJECTS, TRACKS, MODULES, loadModule, moduleOf, trackOf, subjectOf } from '../src/content/courses/index.js';
+import { ALL_SUBJECTS as SUBJECTS, TRACKS, MODULES, loadModule, moduleOf, trackOf, subjectOf } from '../src/content/courses/index.js';
 import { validateModule, checkTopics } from '../src/content/courses/validate.js';
 
 const q = (n) => ({ q: `Question ${n}?`, options: ['a', 'b', 'c', 'd'], answer: 'b', why: 'Because b.' });
@@ -23,7 +23,7 @@ const fxEn = { lessons: [lesson('eng.fx.a'), lesson('eng.fx.b')] };
 const fxNl = { lessons: [lesson('eng.fx.a'), lesson('eng.fx.b')] };
 
 test('index: every module has a known subject and track, ≥ 3 lessons, level 1–4, titles in both languages', () => {
-  assert.deepEqual(SUBJECTS, ['eng', 'pm', 'speak', 'perf']);
+  assert.deepEqual(SUBJECTS, ['eng', 'pm', 'speak', 'perf', 'world']);
   for (const m of MODULES) {
     if (m.coming) { assert.ok(m.title.en && m.title.nl && m.blurb.en && m.blurb.nl, m.id); continue; }
     assert.ok(SUBJECTS.includes(m.subject), m.id);

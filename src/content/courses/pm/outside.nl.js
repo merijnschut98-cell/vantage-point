@@ -888,7 +888,7 @@ export default {
           "options": [
             "Leveranciers weten zelden genoeg van de risico’s van de klant",
             "De klant verliest daardoor het recht op garantie",
-            "Risico’s in IT-projecten zijn meestal veel te klein om mee te tellen",
+            "De leverancier brengt dat later als meerwerk in rekening",
             "Dan worden de risico’s beheerst tegen de doelen van de leverancier"
           ],
           "answer": "Dan worden de risico’s beheerst tegen de doelen van de leverancier",
@@ -1136,9 +1136,9 @@ export default {
         {
           "q": "Waarom vraag je experts één voor één naar risico’s in plaats van in een groep?",
           "options": [
-            "Het gaat sneller dan een groepssessie",
+            "Zo weet je wie welk risico op zijn naam krijgt",
             "In een groep zet de meest senior stem de toon",
-            "Experts praten liever niet in groepen over risico’s",
+            "In een groep noemen experts te veel kleine risico’s",
             "Zo blijft het risicoregister vertrouwelijk"
           ],
           "answer": "In een groep zet de meest senior stem de toon",

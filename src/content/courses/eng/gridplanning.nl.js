@@ -1959,7 +1959,7 @@ export default {
         {
           q: 'Welke stappen horen in de keten van ontwerp tot een gebouwd net? Kies alle juiste.',
           kind: 'all',
-          options: ['Het sluiten van een nieuw raamcontract per klus', 'Werkvoorbereiding', 'Vergunningen', 'Het vaststellen van de tarieven van de aannemers', 'Inbedrijfname'],
+          options: ['Raamcontract per klus', 'Werkvoorbereiding', 'Vergunningen', 'Tarieven van aannemers', 'Inbedrijfname'],
           answers: ['Werkvoorbereiding', 'Vergunningen', 'Inbedrijfname'],
           why: 'De keten loopt van ontwerp en werkvoorbereiding via vergunningen, materiaal, schakelen en ploegen naar inbedrijfname. Een raamcontract per klus en de tarieven van aannemers horen er niet in.',
         },

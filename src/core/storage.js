@@ -4,7 +4,7 @@ import { cleanOpenGroups, cleanSpeakOpen } from './layout.js';
 import { cleanParts, cleanAgain, settleParts } from './micro.js';
 import { cleanUnclear } from './unclear.js';
 import { cleanVoiceLog } from './voicelog.js';
-import { MODULES } from '../content/courses/index.js';
+import { MODULES, ALL_SUBJECTS } from '../content/courses/index.js';
 import { isObject, isDay, validPlan, cleanPlans, validProgramme } from './joins.js';
 import { foldAliases, foldPlanDraft } from './idalias.js';
 import { ALIAS_WAVES } from '../content/courses/aliases.js';
@@ -41,7 +41,7 @@ export function defaultState() {
     programme: null,
     friendAsks: {}, // nonce -> { promptId, drill, ts }: links sent to a friend
     friendRatings: {}, // nonce -> { clear, structured, confident, line, ts }
-    courses: { eng: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }, pm: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }, speak: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }, perf: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] } }, // per subject: lessonId -> progress, session log, plans to use a lesson, events refreshed for
+    courses: Object.fromEntries(ALL_SUBJECTS.map((s) => [s, { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }])), // per subject: lessonId -> progress, session log, plans to use a lesson,
     xpDays: {}, // v16: 'YYYY-MM-DD' -> XP earned that day (last 60 days)
     dailyGoal: { xp: 30, ts: 0 }, // v16: daily goal in XP (20, 30 or 50), synced, later ts wins
     titles: {}, // v16: subject -> { rank 1..4, ts }, never lowered
@@ -62,7 +62,7 @@ export const cleanGoal = (v) => (isObject(v) && GOAL_XP.includes(v.xp) && isTs(v
 const validMedal = (m) => isObject(m) && MEDAL_TIERS.includes(m.tier) && isTs(m.ts);
 export const cleanMedals = (v, keys = null) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k, m]) => (!keys || keys.includes(k)) && validMedal(m)).map(([k, m]) => [k, { tier: m.tier, ts: m.ts }]));
 export const cleanSpeakMedals = (v) => cleanMedals(v, SPEAK_GROUPS);
-export const cleanTitles = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k, t]) => ['eng', 'pm', 'speak', 'perf'].includes(k) && isObject(t) && Number.isInteger(t.rank) && t.rank >= 1 && t.rank <= 4 && isTs(t.ts)).map(([k, t]) => [k, { rank: t.rank, ts: t.ts }]));
+export const cleanTitles = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k, t]) => ALL_SUBJECTS.includes(k) && isObject(t) && Number.isInteger(t.rank) && t.rank >= 1 && t.rank <= 4 && isTs(t.ts)).map(([k, t]) => [k, { rank: t.rank, ts: t.ts }]));
 // Perf id move, release 0: the ledger of copied boxes (courses.<subject>.folded) and the course title copy.
 // Both are untrusted input; only the shape is checked, never a table, and nothing is capped.
 export const FOLDED_KEY = /^(nl|en)\|[a-z0-9._-]{1,80}#r\d{1,2}>(nl|en)\|[a-z0-9._-]{1,80}#r\d{1,2}$/;
@@ -156,7 +156,7 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
     const fixed = Number.isFinite(box) ? Math.min(6, Math.max(1, box)) : 1;
     if (fixed !== r.box) merged.courseReviews[k] = { ...r, box: fixed };
   }
-  if ('subject' in merged.ui && !['start', 'speak', 'eng', 'pm', 'perf'].includes(merged.ui.subject)) delete merged.ui.subject;
+  if ('subject' in merged.ui && !['start', ...ALL_SUBJECTS].includes(merged.ui.subject)) delete merged.ui.subject;
   // Andon has introduced himself on this device (device only: it is about this screen, not the learner).
   if ('andonIntro' in merged.ui && merged.ui.andonIntro !== true) delete merged.ui.andonIntro;
   // The look-back sheets already shown on this device: a list of "<moduleId>:<level>" (device only).
@@ -185,7 +185,7 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   }
   // A plan typed on the lesson-done card, not yet turned into a plan (device only).
   const pd = merged.ui.planDraft;
-  if ('planDraft' in merged.ui && !(isObject(pd) && ['eng', 'pm', 'speak', 'perf'].includes(pd.subject) && typeof pd.lessonId === 'string' && typeof pd.text === 'string' && pd.text.trim())) delete merged.ui.planDraft;
+  if ('planDraft' in merged.ui && !(isObject(pd) && ALL_SUBJECTS.includes(pd.subject) && typeof pd.lessonId === 'string' && typeof pd.text === 'string' && pd.text.trim())) delete merged.ui.planDraft;
   if (!validProgramme(merged.programme)) merged.programme = null;
   // Micro lessons: a lesson whose parts are all done on this device (or came together from two) is passed.
   return settleParts(foldPlanDraft(foldAliases(merged, waves), waves), modules);

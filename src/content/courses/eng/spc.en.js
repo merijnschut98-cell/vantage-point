@@ -810,13 +810,13 @@ export default {
           "options": [
             "Re-measure it on a better gauge",
             "Ship it and say nothing about the guard band",
-            "Scrap it",
+            "Scrap the part",
             "Agree a rule for such parts with the customer",
             "Widen the limit on the drawing"
           ],
           "answers": [
             "Re-measure it on a better gauge",
-            "Scrap it",
+            "Scrap the part",
             "Agree a rule for such parts with the customer"
           ],
           "why": "Inside the guard band the part is undecided: scrap it, measure it better, or follow a rule agreed with the customer. Shipping silently or moving the limit settles nothing."
