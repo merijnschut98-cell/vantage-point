@@ -147,6 +147,9 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
   }
 
   function draw(recording = false, secs = 0) {
+    // On the deck a swipe off the card ends the part: while a take runs, a finger on it is not a swipe.
+    if (recording) root.setAttribute('data-no-swipe', '');
+    else root.removeAttribute('data-no-swipe');
     const kids = [];
     if (v.text) kids.push(h('p', { class: 'voice-text', lang: app.lang }, ...voiceTextNodes(v.text)));
     kids.push(h('p', { class: 'muted small voice-privacy' }, t('voicePrivacy')));
