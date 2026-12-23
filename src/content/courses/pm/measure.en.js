@@ -1346,7 +1346,7 @@ export default {
         },
         {
           q: 'The client already reports “average quote time per month” to its regulator. Your primary metric is the share within 10 days. What is the best way to handle that?',
-          hint: 'The client has to keep reporting its number. Can your measure live next to it, and over which period?',
+          hint: 'The client cannot stop reporting its number. How do you avoid two different stories at the tollgate?',
           kind: 'best',
           options: ['Use the regulator’s average as the primary metric, so the result matches what the client reports to the regulator', 'Report just your own metric, because the average hides the late quotes', 'Show both for the baseline period, and agree before the tollgate which one the project is judged on', 'Drop the share within 10 days, because two metrics confuse the board'],
           answer: 'Show both for the baseline period, and agree before the tollgate which one the project is judged on',

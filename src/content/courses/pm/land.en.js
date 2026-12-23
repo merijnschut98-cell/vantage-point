@@ -2944,7 +2944,7 @@ export default {
         },
         {
           q: 'The director proposes asking a central department to collect the improvements. According to the Lean Enterprise Institute, what is the core of yokoten?',
-          hint: 'Who knows the work on the line? Compare prescribing with letting them adapt it.',
+          hint: 'An idea from a central department travels one way. Which other way could it travel?',
           options: [
             'A central department that approves and prescribes improvements',
             'A yearly contest in which lines present their best improvement',

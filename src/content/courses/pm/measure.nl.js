@@ -1346,7 +1346,7 @@ export default {
         },
         {
           q: 'De klant rapporteert al “gemiddelde offertetijd per maand” aan zijn toezichthouder. Jouw hoofdmaat is het aandeel binnen 10 dagen. Wat is de beste manier om daarmee om te gaan?',
-          hint: 'De klant moet zijn getal blijven melden. Kan jouw maat ernaast bestaan, en over welke periode?',
+          hint: 'De klant kan niet stoppen met zijn getal. Hoe voorkom je twee verschillende verhalen bij de fasepoort?',
           kind: 'best',
           options: ['Het gemiddelde van de toezichthouder als hoofdmaat gebruiken, zodat het resultaat past bij wat de klant rapporteert', 'Slechts je eigen maat rapporteren, want het gemiddelde verbergt de late offertes', 'Beide tonen voor de nulmetingsperiode en met de sponsor afspreken op welke het project wordt beoordeeld vóór de fasepoort', 'Het aandeel binnen 10 dagen laten vallen, want twee maten verwarren de directie'],
           answer: 'Beide tonen voor de nulmetingsperiode en met de sponsor afspreken op welke het project wordt beoordeeld vóór de fasepoort',

@@ -2964,7 +2964,7 @@ export default {
         },
         {
           q: 'De directeur stelt voor een centrale afdeling te vragen de verbeteringen te verzamelen. Wat is volgens het Lean Enterprise Institute de kern van yokoten?',
-          hint: 'Wie kent het werk op de lijn? Vergelijk voorschrijven met zelf laten aanpassen.',
+          hint: 'Een idee van een centrale afdeling reist één kant op. Welke andere kant kan het ook op?',
           options: [
             'Een centrale afdeling die verbeteringen goedkeurt en voorschrijft',
             'Een jaarlijkse wedstrijd waarin lijnen hun beste verbetering presenteren',
