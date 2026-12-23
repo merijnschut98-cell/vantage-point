@@ -200,7 +200,7 @@ export default {
           id: 'open',
           title: 'Wat nog openstaat',
           teach: [
-            'Kijk voor je rapporteert of er een openstaand geval ontbreekt. Een order die al 38 dagen openstaat, is te laat, ook al is hij niet geleverd.',
+            'Kijk voor je rapporteert of er geen openstaand geval ontbreekt. Een order die al 38 dagen openstaat, is te laat, ook al is hij niet geleverd.',
             'In het plaatje zie je 16 geleverde orders (dichte stippen) en 4 die nog openstaan (open rondjes). Een open rondje toont hoeveel dagen de order nu al openstaat; het schuift dus nog naar rechts. Beloofd is 20 dagen (de doorgetrokken lijn) en de mediaan van de geleverde orders is 12 (de streepjeslijn).\n\nVan de geleverde waren er 14 binnen 20 dagen. Drie open orders zijn al over de 20. De traagste geleverde order, omcirkeld, duurde 46 dagen.',
           ],
           why: ['Wie alleen geleverde orders telt, mist de orders die nu al te laat zijn. Het beeld wordt vanzelf te mooi.', 'Zonder de open orders lijkt de belofte vaker gehaald dan de klant het beleeft.'],
@@ -550,7 +550,7 @@ export default {
           title: 'De ergste gevallen ernaast',
           teach: [
             'Zoek voor elk rapport zelf de ergste gevallen op en zet ze naast de samenvatting: wat was het, hoe lang, en wat is er gedaan?',
-            'Kijk naar de slechtste drie, niet alleen naar het percentage. Spreek af wie het doet, anders doet niemand het. Dit is een werkwijze uit de praktijk, geen uitkomst van onderzoek.\n\nWat een cijfer verbergt in één zin, hoort bij de module over KPI’s.',
+            'Kijk naar de slechtste drie, niet alleen naar het percentage. Spreek af wie het doet, anders doet niemand het. Dit is een werkwijze uit de praktijk, geen uitkomst van onderzoek.\n\nHoe je in één zin zegt wat een cijfer verbergt, hoort bij de module Indicatoren die sturen.',
           ],
           why: [
             'Een samenvatting is gemaakt om te vereenvoudigen. De ergste gevallen zet je er bewust weer in.',

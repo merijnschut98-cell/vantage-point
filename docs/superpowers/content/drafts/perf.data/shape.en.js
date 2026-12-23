@@ -541,7 +541,7 @@ export default {
           title: 'The worst cases next to it',
           teach: [
             'Before each report, look up the worst cases yourself and put them next to the summary: what was it, how long, and what was done?',
-            'Look at the worst three, not only at the percentage. Agree who does it, or nobody will. This is a way of working from practice, not a research finding.\n\nWhat a number hides, in one sentence, belongs to the module on KPIs.',
+            'Look at the worst three, not only at the percentage. Agree who does it, or nobody will. This is a way of working from practice, not a research finding.\n\nHow to say in one sentence what a number hides belongs to the module Indicators that steer.',
           ],
           why: [
             'A summary is made to simplify. You put the worst cases back in on purpose.',

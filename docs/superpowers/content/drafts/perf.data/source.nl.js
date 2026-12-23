@@ -537,7 +537,7 @@ export default {
           id: 'trace',
           title: 'Een zichtbaar spoor',
           teach: [
-            'Laat bij elke correctie een spoor achter van vijf dingen, elk in een eigen veld: oude waarde, nieuwe waarde, wie, wanneer en waarom. De oude waarde haal je niet weg. Bij het cijfer staat een korte noot: “week 12 van 31 naar 28 storingen: dubbele meldingen”. In dit voorbeeld deed de planner van dienst de correctie op 26 maart.\n\nDeze afspraken over corrigeren zijn goede praktijk. Ze zijn niet met proeven bewezen.',
+            'Laat bij elke correctie een spoor achter. Leg daarvoor vijf dingen vast, elk in een eigen veld: oude waarde, nieuwe waarde, wie, wanneer en waarom. De oude waarde haal je niet weg. Bij het cijfer staat een korte noot: “week 12 van 31 naar 28 storingen: dubbele meldingen”. In dit voorbeeld deed de planner van dienst de correctie op 26 maart.\n\nDeze afspraken over corrigeren zijn goede praktijk. Ze zijn niet met proeven bewezen.',
           ],
           why: [
             'Met oud en nieuw naast elkaar kan iedereen zelf zien hoe groot de wijziging was en welke kant ze op ging.',

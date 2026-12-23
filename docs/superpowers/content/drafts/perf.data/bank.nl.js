@@ -127,7 +127,7 @@ export default {
       close: "De zes managers vragen wanneer ze het voor het laatst gebruikten",
       why: "De proef moet lang genoeg duren om een gebruiksmoment te raken; twee weken kan helemaal tussen twee overleggen vallen. Vragen naar het laatste gebruik helpt ook, maar maakt de proef niet af.",
     }),
-    q('b11', 'collect', 4, 'burden', "Stoppen is een besluit van de eigenaar van het werkproces, niet van wie er genoeg van heeft.", {
+    q('b11', 'collect', 4, 'burden', "Stoppen is een besluit van de proceseigenaar, niet van wie er genoeg van heeft.", {
       q: "Een monteur vindt een tweede aftekenlijst onzin en haalt hem uit alle bussen. De lijst blijkt door niemand verplicht. Wat ging er toch mis?",
       options: [
         "Een lijst die eenmaal is ingevoerd, blijft tot de volgende externe audit",

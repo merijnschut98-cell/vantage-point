@@ -234,7 +234,7 @@ export default {
           id: 'trial',
           title: 'Eén dienst proberen',
           teach: [
-            'Houd eerst een proefdienst: probeer het blad één dienst uit met de mensen die het gaan gebruiken, en sta erbij. Waar aarzelen ze? Welke reden past niet? Wanneer vullen ze in, en wat slaan ze over?\n\nPas het dezelfde week aan. Spreek ook een vast moment af, bijvoorbeeld bij elke herstart, niet “als je tijd hebt”. En spreek af wie het blad bewaakt: één persoon, met naam.',
+            'Draai eerst een proefdienst: probeer het blad één dienst uit met de mensen die het gaan gebruiken, en sta erbij. Waar aarzelen ze? Welke reden past niet? Wanneer vullen ze in, en wat slaan ze over?\n\nPas het dezelfde week aan. Spreek ook een vast moment af, bijvoorbeeld bij elke herstart, niet “als je tijd hebt”. En spreek af wie het blad bewaakt: één persoon, met naam.',
           ],
           why: [
             'Aan een bureau zie je niet dat er geen pen ligt, dat “wachten” twee dingen betekent of dat het blad te ver van de machine hangt.',
@@ -588,8 +588,8 @@ export default {
           id: 'drop',
           title: 'Stoppen en wie beslist',
           teach: [
-            'Stoppen is een besluit van de eigenaar van het werkproces, niet van wie er genoeg van heeft. Vraag eerst per formulier of het een verplichte registratie is: eist een wet, een klant of een norm waarvoor het bedrijf gecertificeerd is dit? Laat dat nakijken door wie over kwaliteit of veiligheid gaat, met de eis erbij. “Dat moet van de audit” is nog geen bewijs.',
-            'Voor de rest besluit de proceseigenaar: stoppen, samenvoegen of korter maken. Schrijf op wat stopt, waarom en wanneer je terugkijkt. Haal ook de lege kopieën uit de la. Al ingevulde formulieren bewaar je zolang dat moet.',
+            'Stoppen is een besluit van de proceseigenaar, niet van wie er genoeg van heeft. Vraag eerst per formulier of het een verplichte registratie is: eist een wet, een klant of een norm waarvoor het bedrijf gecertificeerd is dit? Laat dat nakijken door wie over kwaliteit of veiligheid gaat, met de eis erbij. “Dat moet van de audit” is nog geen bewijs.',
+            'Voor de rest: stop, voeg samen of maak korter. Schrijf op wat stopt, waarom en wanneer je terugkijkt. Haal ook de lege kopieën uit de la. Al ingevulde formulieren bewaar je zolang dat moet.',
           ],
           why: [
             'Een verplichte registratie die wegvalt, merk je vaak pas bij een audit of na een ongeluk, en dan is het gat niet meer te vullen.',

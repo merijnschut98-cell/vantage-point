@@ -1021,4 +1021,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review of the perf.kpis repairs | sonnet | 27 | 5.7 min | 201k | 3 Important, 6 Minor, all applied |
 | 2026-12-23 | restore with sync on merges first (live data-loss fault) | sonnet | 30 | 31 min | 209k | 6 cases failed before, pass now; in review |
 | 2026-12-23 | review 3R of the new worker | opus | 22 | 18.6 min | 211k | go on; 1 Important (dead version not healed by reload), 3 Minor, tested diffs |
-| 2026-12-23 | perf.data drafts pass the app validator (task D1) | sonnet | - | - | - | in review |
+| 2026-12-23 | perf.data drafts pass the app validator (task D1) | sonnet | 38 | 5.9 min | 206k | approved after 6 small texts |
+| 2026-12-23 | review of the perf.data repairs | sonnet | 32 | 3.5 min | 239k | 2 Important, 4 Minor, all applied |

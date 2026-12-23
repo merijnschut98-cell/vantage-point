@@ -537,7 +537,7 @@ export default {
           id: 'trace',
           title: 'A visible trace',
           teach: [
-            'Leave a trace of five things for each correction, each in a field of its own: old value, new value, who, when and why. You do not remove the old value. A short note goes with the number: “week 12 from 31 to 28 faults: double reports”. In this example the planner on duty made the correction on 26 March.\n\nThese rules for correcting are good practice. They have not been proven in trials.',
+            'Leave a trace for each correction. Record five things, each in a field of its own: old value, new value, who, when and why. You do not remove the old value. A short note goes with the number: “week 12 from 31 to 28 faults: double reports”. In this example the planner on duty made the correction on 26 March.\n\nThese rules for correcting are good practice. They have not been proven in trials.',
           ],
           why: [
             'With old and new side by side anyone can see how big the change was and which way it went.',

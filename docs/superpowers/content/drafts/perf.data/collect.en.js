@@ -234,7 +234,7 @@ export default {
           id: 'trial',
           title: 'Try it for one shift',
           teach: [
-            'First hold a trial shift: try the sheet for one shift with the people who will use it, and be there. Where do they hesitate? Which reason does not fit? When do they fill it in, and what do they skip?\n\nAdjust it the same week. Also agree a fixed moment, for example at every restart, not “when you have time”. And agree who watches over the sheet: one person, by name.',
+            'First run a trial shift: try the sheet for one shift with the people who will use it, and be there. Where do they hesitate? Which reason does not fit? When do they fill it in, and what do they skip?\n\nAdjust it the same week. Also agree a fixed moment, for example at every restart, not “when you have time”. And agree who watches over the sheet: one person, by name.',
           ],
           why: [
             'From a desk you do not see that there is no pen, that “waiting” means two things or that the sheet hangs too far from the machine.',
@@ -588,8 +588,8 @@ export default {
           id: 'drop',
           title: 'Stopping, and who decides',
           teach: [
-            'Stopping is a decision for the owner of the work process, not for whoever is fed up with it. First ask per form whether it is a compulsory record: does a law, a customer or a standard the company is certified against require this? Have it checked by whoever covers quality or safety, with the requirement attached. “The audit wants it” is not proof yet.',
-            'For the rest the process owner decides: stop, merge or shorten. Write down what stops, why, and when you will look back. Also take the blank copies out of the drawer. Keep completed forms for as long as required.',
+            'Stopping is a decision for the process owner, not for whoever is fed up with it. First ask per form whether it is a compulsory record: does a law, a customer or a standard the company is certified against require this? Have it checked by whoever covers quality or safety, with the requirement attached. “The audit wants it” is not proof yet.',
+            'For the rest: stop, merge or shorten. Write down what stops, why, and when you will look back. Also take the blank copies out of the drawer. Keep completed forms for as long as required.',
           ],
           why: [
             'A compulsory record that falls away is often only noticed at an audit or after an accident, and by then the gap can no longer be filled.',
