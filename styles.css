@@ -598,8 +598,8 @@ input[type="password"], input[type="text"], input[type="search"], input[type="da
 .badge-sheet-hint { color: var(--ink); }
 .badge-sheet-date { margin-top: 4px !important; }
 @media (prefers-reduced-motion: reduce) { .badge-sheet { animation: none; } }
-/* The account question (security F1): the address wraps, the two answers are full-width taps. */
-.account-sheet p { overflow-wrap: anywhere; }
+/* The account question (security F1): the address wraps (title too), the two answers are full-width taps. */
+.account-sheet h2, .account-sheet p { overflow-wrap: anywhere; }
 .account-sheet-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 8px; }
 .account-sheet-actions .btn { width: 100%; }
 /* The sign-in code card: a long address wraps instead of scrolling sideways. */

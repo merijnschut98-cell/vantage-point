@@ -408,6 +408,20 @@ export const accountSections = [
     }
   }),
 
+  section('a long address: the title of the question stays on the sheet', async ({ go, check }) => {
+    const A = 'anna.verylongname@example.com';
+    const page = await go({ state: stateOf({ syncOwner: A, syncEmail: A }) });
+    await settings(page);
+    await page.locator('.sync-card input[type=email]').fill('b@example.com');
+    await page.locator('.sync-card [data-role="send"]').click();
+    await page.locator('.sync-card [data-role="code"]').fill('123456');
+    await page.locator('.sync-card [data-role="verify"]').click();
+    const title = page.locator('.account-sheet h2');
+    await title.waitFor();
+    const o = await title.evaluate((e) => { const a = e.getBoundingClientRect(); const b = e.closest('.account-sheet').getBoundingClientRect(); return { left: a.left - b.left, right: b.right - a.right }; });
+    check(o.left >= 0 && o.right >= 0, `the title sticks out of the sheet (${Math.round(o.left)}, ${Math.round(o.right)})`);
+  }),
+
   section('erase everything: signs out, and leaves nothing of a person on the device', async ({ go, check }) => {
     const page = await go({ state: stateOf({ syncOn: true, syncEmail: 'me@example.com', apiKey: 'sk-ant-test' }), cfg: { session: 'me@example.com' } });
     await firstTwo(page);
