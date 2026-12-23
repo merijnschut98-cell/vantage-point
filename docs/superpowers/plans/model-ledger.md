@@ -943,3 +943,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | last points security Task 13 | sonnet | 7 | 2.4 min | 112k | on claude/security-hold |
 | 2026-12-23 | re-review chart stage 2 | opus | 18 | 5.9 min | 182k | ready to merge; writing rules 18 and 19 |
 | 2026-12-23 | draft perf.variation decide | sonnet | 37 | 7.4 min | 344k | in review |
+| 2026-12-23 | review perf.variation decide | opus | 32 | 6.2 min | 280k | 18 Important, exact texts |
+| 2026-12-23 | fix perf.variation decide | sonnet | - | - | - | merged, in re-review |
