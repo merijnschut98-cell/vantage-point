@@ -239,7 +239,7 @@ export default {
           id: 'meaning',
           title: 'Good or bad, not plus/minus',
           teach: [
-            'Colour a variance by what it means: green for good, red for bad. A plus is good for sales and bad for costs. Agree per number which side is good, with whoever owns it.\n\nRed only says: worse than plan. One red week or month is no reason yet to look for a cause. First ask: was an agreed action line crossed, or is there a signal? See “A performance board that steers”.\n\nThe chart shows only the differences, without green and red on purpose. Read the word.',
+            'Colour by meaning: green for a favourable variance, red for a bad one. A plus is good for sales and bad for costs. Agree per number which side is good, with whoever owns it.\n\nRed only says: worse than plan. One red week or month is no reason yet to look for a cause. First ask: was an agreed action line crossed, or is there a signal? See “A performance board that steers”.\n\nThe chart shows only the differences, without green and red on purpose. Read the word.',
           ],
           why: ['Someone who sees red thinks “wrong”. If red sits on good news, the colour loses its meaning.'],
           simpler: ['Ten euros more in your pay is nice, ten euros more on your energy bill is not. The same plus sign, a different verdict.'],
@@ -259,7 +259,7 @@ export default {
           id: 'scale',
           title: 'The same scale',
           teach: [
-            'If you put two charts side by side to compare them, give them the same scale: a bar of the same length then means the same difference. In the chart with costs and sales both run from −10 to +10.\n\nIf the numbers do not fit on one scale, show percentages, or say clearly that the scales differ. More about axes is in “Charts that mislead”.',
+            'If you put two charts side by side to compare them, give them an equal scale: a bar of the same length then means the same difference. In the chart with costs and sales both run from −10 to +10.\n\nIf the numbers do not fit on one scale, show percentages, or say clearly that the scales differ. More about axes is in “Charts that mislead”.',
           ],
           why: ['Software often picks its own scale for each chart. Then a small gap looks as big as a large one.'],
           simpler: ['Two photos of two children, one taken close up and the other from far away: from the pictures alone you cannot tell which child is taller.'],
@@ -613,7 +613,7 @@ export default {
           id: 'first',
           title: 'Which report goes first',
           teach: [
-            'Do not start with the biggest report. Pick one that is used every week and has an owner who wants the new style. Then you find out quickly what works and get answers.\n\nKeep to one department. If it works there, you have something to show. Agree the choice with the department head and your project lead; you propose.',
+            'When converting reports, do not start with the biggest one. Pick one that is used every week and has an owner who wants the new style. Then you find out quickly what works and get answers.\n\nKeep to one department. If it works there, you have something to show. Agree the choice with the department head and your project lead; you propose.',
           ],
           why: ['A report nobody reads teaches you nothing. A report without an owner is left lying after the trial.'],
           simpler: ['If you renovate a house, you start with the room you use every day and where someone wants to think along, not with the attic.'],
@@ -623,7 +623,7 @@ export default {
           id: 'sidebyside',
           title: 'Old and new side by side',
           teach: [
-            'Deliver old and new side by side for a few weeks, with the same numbers. The chart shows the old report at the top and the new one below it: the old one drew plan filled and actual faint, the new one actual filled and plan outlined.\n\nSay beforehand how long this lasts and who decides then. Without an end date both stay and everyone reads the old one.',
+            'Deliver old and new side by side for a few weeks, with the same numbers. The chart shows the old report at the top and the new one below it: the old one drew plan filled and actual faint, the new one actual filled and plan outlined.\n\nSay beforehand how long this trial period lasts and who decides then. Without an end date both stay and everyone reads the old one.',
           ],
           why: ['Readers can check that nothing has dropped out. That saves distrust. It does cost double work for a while.'],
           simpler: ['With a new route you keep the old one in your head the first few times, to check. After a few trips you trust the new one and let the old one go.'],

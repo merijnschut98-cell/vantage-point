@@ -237,7 +237,7 @@ export default {
           id: 'test',
           title: 'The test with the reader',
           teach: [
-            'Give the sketch to the person who has to work with it and ask: “What would you do now?” Wait for the answer and explain nothing.\n\nIf he says “I don’t know” or “I would ring someone first”, something is missing or there is too much. Change the sketch and ask again. Only when he can name a decision does anyone build. Do not expect the first sketch to be right.',
+            'Then do the test with the reader: give the sketch to the person who has to work with it and ask: “What would you do now?” Wait for the answer and explain nothing.\n\nIf he says “I don’t know” or “I would ring someone first”, something is missing or there is too much. Change the sketch and ask again. Only when he can name a decision does anyone build. Do not expect the first sketch to be right.',
           ],
           why: ['Explaining first tests your explanation instead of the screen. Later nobody stands next to the reader.'],
           simpler: ['Think of a road sign. You test it with someone who does not know the way, without standing beside him pointing.'],
@@ -399,7 +399,7 @@ export default {
           id: 'down',
           title: 'The way down',
           teach: [
-            'A click deeper holds what you need to find something out: per line, per week, the reasons. For each number, write the next question: if this is off, what do you want to know? Then you design a path, not a pile of screens. A driver tree helps (“A driver tree in one picture”).\n\nA chart with limits also sits a click deeper (“Reading a chart with limits”). Hide nothing that the meeting needs every time.',
+            'You drill down to find something out. A click deeper holds what you need for that: per line, per week, the reasons. For each number, write the next question: if this is off, what do you want to know? Then you design a path, not a pile of screens. A driver tree helps (“A driver tree in one picture”).\n\nA chart with limits also sits a click deeper (“Reading a chart with limits”). Hide nothing that the meeting needs every time.',
           ],
           why: ['What sits behind a click is seen less easily. So you keep it for the moments when someone really asks further.'],
           simpler: ['Think of a map: first the whole country, then the town, then the street. You take each step because you are looking for something.'],
@@ -575,7 +575,7 @@ export default {
           id: 'seen',
           title: 'Who becomes visible?',
           teach: [
-            'Ask who appears on the screen, who sees it and what the viewer can do with it. Do the people know? Numbers per person quickly put someone on display. People can be recognisable without a name too. A number per team is often enough. Involve the people who appear on it, before you build.\n\nWhen a number becomes a target, people start to game it (“When the number becomes the goal”). Team numbers shown to senior management also come up in “Steering with DORA without breaking the measure”.',
+            'Check visibility: who appears on the screen, who sees it and what can the viewer do with it? Do the people know? Numbers per person quickly put someone on display. People can be recognisable without a name too. A number per team is often enough. Involve the people who appear on it, before you build.\n\nWhen a number becomes a target, people start to game it (more in the module Behaviour and incentives). Team numbers shown to senior management also come up in “Steering with DORA without breaking the measure”.',
             'Where a Dutch company has a works council, the council usually has a right of consent over arrangements for systems that can be used to follow employees’ attendance, behaviour or performance (Works Councils Act, article 27). That counts even if following people is not the aim. If a number is about a recognisable person, privacy rules apply as well. Do not judge this yourself: put it to your project lead before anything is built.',
           ],
           why: [
@@ -592,7 +592,7 @@ export default {
           id: 'after',
           title: 'An owner after you',
           teach: [
-            'A dashboard without an owner goes stale. Before building, agree on a person at the client who has time for it. That person checks whether it is used, adjusts definitions, removes what no longer serves and switches it off if need be.\n\nHand it over before you leave: where the data comes from, whom to ring when it breaks. If you find nobody, discuss with your project lead whether not to build, or to build with an end date.',
+            'A dashboard without an owner goes stale. Before building, agree on a dashboard owner: a person at the client who has time for it. That person checks whether it is used, adjusts definitions, removes what no longer serves and switches it off if need be.\n\nHand it over before you leave: where the data comes from, whom to ring when it breaks. If you find nobody, discuss with your project lead whether not to build, or to build with an end date.',
           ],
           why: ['You leave, the work stays. Whatever only you can keep up stops on the day you go.'],
           simpler: ['A vegetable garden you lay out for someone stays green only if afterwards somebody is there to water and weed it.'],

@@ -80,7 +80,7 @@ export default {
           title: 'Normal or not',
           teach: [
             'On a good board you see at a glance what is normal and what is not. Normal: things run as agreed. Abnormal: the plan was missed, something is missing or something is dangerous.\n\nTeams often colour this green and red. Add a word or a sign, because not everyone can tell those two colours apart.',
-            'Red only says it is not according to plan. It does not say why, and not that someone did something wrong.\n\nDanger is separate. If someone could get hurt, you go straight to the supervisor on the floor, even when the whole board is green. What you write at a red is in “A performance board that steers”. The colours of a project are in “Honest status”, the order of a daily start in “Ten minutes at the board”.',
+            'Red only says it is not according to plan. It does not say why, and not that someone did something wrong.\n\nDanger is separate. If someone could get hurt, you go straight to the supervisor on the floor, even when the whole board is green. What you write at a red is in “A performance board that steers”. The colours of a project are in “Honest status”, the order of a daily start in the module Rhythm and reviews.',
           ],
           why: [
             'A team has little time at the board. What is off has to stand out by itself, so that the talk goes there.',
@@ -546,7 +546,7 @@ export default {
           id: 'mix',
           title: 'Counting and writing',
           teach: [
-            'You do not have to choose one form. Let the system count what it counts well, such as numbers and stoppages. Let people add what the system does not know: the reason, who does something and when.\n\nAgree where the reason goes and who fills it in, so that there are never two stories side by side. Why a board and a report can differ is in “What lives where: working tool and system of record”.',
+            'You do not have to choose one form: a mixed form is possible too. Let the system count what it counts well, such as numbers and stoppages. Let people add what the system does not know: the reason, who does something and when.\n\nAgree where the reason goes and who fills it in, so that there are never two stories side by side. Why a board and a report can differ is in “What lives where: working tool and system of record”.',
           ],
           why: [
             'A sensor notices that the line has stopped, but not that the right glue had run out. People have that knowledge.',
@@ -574,7 +574,7 @@ export default {
           id: 'dying',
           title: 'A board that is dying',
           teach: [
-            'A board dies quietly. You see it in dates that are old, red boxes without a note, actions without an owner and a meeting in which nobody points at it.\n\nOne old date says little. Look back a few weeks and ask the team what the board gives them now. Do not look for blame in whoever fills it in: often the decision or the moment has gone.',
+            'This is how a dead board comes about: it dies quietly. You see it in dates that are old, red boxes without a note, actions without an owner and a meeting in which nobody points at it.\n\nOne old date says little. Look back a few weeks and ask the team what the board gives them now. Do not look for blame in whoever fills it in: often the decision or the moment has gone.',
           ],
           why: [
             'Conclude too early and you take away something the team still uses. Look too late and you let people fill it in for nothing.',
@@ -769,7 +769,7 @@ export default {
           id: 'message',
           title: 'The message as the title',
           teach: [
-            'Put above your page what senior management should remember, not what the page is about.\n\n“Connections on time per month” is a topic. “On time up from 82 to 89 percent, target 90” is a message.\n\nYou do not present this alone: you do it together with your project lead. Agree who tells which part.',
+            'Give your page a message title: put above it what senior management should remember, not what the page is about.\n\n“Connections on time per month” is a topic. “On time up from 82 to 89 percent, target 90” is a message.\n\nYou do not present this alone: you do it together with your project lead. Agree who tells which part.',
             'The chart below appears twice, with the same points: first with the topic as its title, then with the message. The level line “target” is the target of 90 percent. The line “on time” starts in January; the axis does not start at zero but at 60.',
           ],
           why: [
@@ -814,7 +814,7 @@ export default {
           id: 'ask',
           title: 'The question to senior management',
           teach: [
-            'End with what you want from senior management: a decision, help, or only that they know. Say which of the three it is.\n\nFor a decision or help, put the question so that they can say yes or no: what, for how long and when you come back. Someone who can free up people or money then has to be in the room. For the paper and the meeting itself: “In front of the board” and “Closing report and presentation”.',
+            'End with what you want from senior management: a decision, help, or only that they know. Say which of the three it is.\n\nFor a decision or help, put a management question: one to which senior management can say yes or no. Say what, for how long and when you come back. Someone who can free up people or money then has to be in the room. For the paper and the meeting itself: “In front of the board” and “Closing report and presentation”.',
           ],
           why: ['Without a question everyone nods, the next slide comes up and the team is left with the same problem.'],
           simpler: [
