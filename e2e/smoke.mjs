@@ -304,8 +304,8 @@ const shot = async (n) => {
 
 group('start', { fresh: true });
 await step('first run: three short screens (subjects, a day, start or look around), then the start screen', async () => {
-  await page.getByRole('heading', { name: 'Drie vakken, één app' }).waitFor({ timeout: 5000 });
-  for (const s of ['Spreken', 'Engineering', 'Projecten']) await page.locator('.welcome-list li', { hasText: s }).waitFor();
+  await page.getByRole('heading', { name: 'Vier vakken, één app' }).waitFor({ timeout: 5000 });
+  for (const s of ['Spreken', 'Engineering', 'Projecten', 'Prestaties']) await page.locator('.welcome-list li', { hasText: s }).waitFor();
   await shot('00-welcome');
   await page.getByRole('button', { name: 'Volgende' }).click();
   await page.getByRole('heading', { name: 'Eén volgende stap per vak' }).waitFor();
@@ -315,7 +315,7 @@ await step('first run: three short screens (subjects, a day, start or look aroun
   await page.getByRole('button', { name: 'Ik kijk rond' }).waitFor();
   await shot('00c-welcome-choice');
   await page.getByRole('button', { name: 'Aan de slag' }).click();
-  await page.locator('.start-cards .start-card').nth(2).waitFor();
+  await page.locator('.start-cards .start-card').nth(3).waitFor();
 });
 await step('home renders', async () => { await openPage(); await page.locator('.btn-hero').waitFor(); await shot('01-home'); });
 
@@ -338,10 +338,10 @@ await step('start screen: one card per subject with its reason, streak and level
   };
   await p5.goto(BASE);
   // ui.subject absent: the app opens on the start screen.
-  await p5.locator('.start-card').nth(2).waitFor({ timeout: 5000 });
+  await p5.locator('.start-card').nth(3).waitFor({ timeout: 5000 });
   const subjects = await p5.locator('.start-subject').allInnerTexts();
-  if (subjects.map((x) => x.trim()).join('|') !== 'SPREKEN|ENGINEERING|PROJECTEN' && subjects.map((x) => x.trim().toUpperCase()).join('|') !== 'SPREKEN|ENGINEERING|PROJECTEN') throw new Error(`cards: ${subjects}`);
-  for (const i of [0, 1, 2]) if (!(await p5.locator('.start-card').nth(i).locator('.start-why').innerText()).trim()) throw new Error(`card ${i} has no reason`);
+  if (subjects.map((x) => x.trim()).join('|') !== 'SPREKEN|ENGINEERING|PROJECTEN|PRESTATIES' && subjects.map((x) => x.trim().toUpperCase()).join('|') !== 'SPREKEN|ENGINEERING|PROJECTEN|PRESTATIES') throw new Error(`cards: ${subjects}`);
+  for (const i of [0, 1, 2, 3]) if (!(await p5.locator('.start-card').nth(i).locator('.start-why').innerText()).trim()) throw new Error(`card ${i} has no reason`);
   await p5.locator('.start-card.start-eng .start-what', { hasText: 'Takt' }).waitFor();
   await p5.locator('.start-meta', { hasText: 'Level 1 · 40/100 XP' }).waitFor();
   await onePrimary(p5, 'start');
@@ -1417,7 +1417,7 @@ await step('lesson: 3 rounds', async () => {
     if (i === 0) await shot('04-feedback');
     await page.getByRole('button', { name: /Volgende|Afronden/ }).click();
   }
-  await page.getByText('Les voltooid').waitFor();
+  await page.getByRole('heading', { name: 'Les voltooid' }).waitFor(); // the live region says it too
   await shot('05-done');
 });
 
@@ -3183,7 +3183,7 @@ group('polish 1');
 await step('polish: the real week from the start screen and course homes; welcome text; settings order; page language', async () => {
   const { c, p, shotP, dark } = await v9Context({ ui: { subject: 'start' } });
   if (await p.evaluate(() => document.documentElement.lang) !== 'nl') throw new Error('html lang is not nl');
-  await p.locator('.start-cards .start-card').nth(2).waitFor();
+  await p.locator('.start-cards .start-card').nth(3).waitFor();
   await p.locator('.start .rw-entry', { hasText: 'Mijn echte week' }).waitFor();
   await onePrimary(p, 'start with the real-week entry');
   await shotP('96-start-realweek-entry');

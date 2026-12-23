@@ -1,11 +1,11 @@
-// Perf id migration, release 0, Task 14: the fourth subject is wired in and stays hidden.
+// Perf id migration, release 0, Task 14: the fourth subject is wired in (shown since wiring F2).
 import { test } from 'node:test';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { installFakeDom } from './fixtures/fakedom.js';
 installFakeDom();
 const { defaultState, load, save } = await import('../src/core/storage.js');
-const { shownSubjects, loadModule, SUBJECTS, TRACKS } = await import('../src/content/courses/index.js');
+const { shownSubjects, loadModule, lessonTotal, isComing, MODULES, FIELDS, SUBJECTS, TRACKS } = await import('../src/content/courses/index.js');
 const { homeSubject, startCards } = await import('../src/core/today.js');
 const { subjectBar, shownTabs } = await import('../src/ui/subjectbar.js');
 const { tourModel } = await import('../src/core/tour.js');
@@ -21,30 +21,54 @@ const TODAY = BEFORE.today, NOW = BEFORE.now;
 test('Task 14: shown subjects come from course modules only', () => {
   assert.deepEqual(SUBJECTS, ['eng', 'pm', 'speak', 'perf']);
   assert.deepEqual(TRACKS.perf, ['direction', 'data', 'people']);
-  assert.deepEqual(shownSubjects(), ['eng', 'pm', 'speak']);
+  assert.deepEqual(shownSubjects(), ['eng', 'pm', 'speak', 'perf']);
   assert.deepEqual(shownSubjects(modulesAt(1)), ['pm', 'perf']);
-  assert.equal(homeSubject({ subject: 'perf' }), 'start');
+  assert.equal(homeSubject({ subject: 'perf' }), 'perf');
   assert.equal(homeSubject({ subject: 'perf' }, modulesAt(1)), 'perf');
   assert.equal(homeSubject({ subject: 'speak' }, modulesAt(1)), 'speak');
 });
 
 test('Task 14: start cards, tabs and tour show only what is shown', () => {
-  assert.deepEqual(startCards(defaultState(), TODAY, nl, 'nl', NOW).map((c) => c.subject), ['speak', 'eng', 'pm']);
+  assert.deepEqual(startCards(defaultState(), TODAY, nl, 'nl', NOW).map((c) => c.subject), ['speak', 'eng', 'pm', 'perf']);
   const four = startCards(load1(BEFORE.state), BEFORE.today, nl, 'nl', BEFORE.now, modulesAt(1));
   assert.deepEqual(four.map((c) => c.subject), ['speak', 'pm', 'perf']);
-  assert.deepEqual(shownTabs().map(([id]) => id), ['speak', 'eng', 'pm']);
+  assert.deepEqual(shownTabs().map(([id]) => id), ['speak', 'eng', 'pm', 'perf']);
   assert.deepEqual(shownTabs(modulesAt(1)).map(([id]) => id), ['speak', 'pm', 'perf']);
   const bar = subjectBar({ t: translator('nl'), subject: 'pm', setSubject() {} });
-  assert.equal(Array.from(bar.querySelectorAll('.subject-tab')).length, 3);
-  assert.deepEqual(tourModel(null).map((s) => s.id), ['speak', 'eng', 'pm']);
+  assert.equal(Array.from(bar.querySelectorAll('.subject-tab')).length, 4);
+  assert.deepEqual(tourModel(null).map((s) => s.id), ['speak', 'eng', 'pm', 'perf']);
   assert.deepEqual(tourModel(null, modulesAt(1)).map((s) => s.id), ['speak', 'eng', 'pm', 'perf']);
 });
 
-test('Task 14: strings, module folder and empty openers', async () => {
+test('Task 14: strings, module folder and openers only for live modules', async () => {
   for (const lang of ['en', 'nl']) for (const key of ['subject_perf', 'welcomeSubject_perf', 'track_direction', 'track_data', 'track_people']) assert.equal(typeof STRINGS[lang][key], 'string');
   assert.equal(STRINGS.en.subject_perf, 'Performance'); assert.equal(STRINGS.nl.subject_perf, 'Prestaties');
   assert.ok((await loadModule('pm', 'eng.flow', 'nl')).lessons.length > 0);
-  assert.deepEqual((await import('../src/content/courses/openers.perf.js')).default, {});
+  // Openers are keyed '<moduleId>/<topicId>'; a coming module has none.
+  const live = MODULES.filter((m) => m.subject === 'perf' && !isComing(m)).map((m) => m.id);
+  for (const key of Object.keys((await import('../src/content/courses/openers.perf.js')).default)) assert.ok(live.includes(key.split('/')[0]), key);
+});
+
+test('wiring F2: eight perf modules in three fields, 116 lessons of them from the first release', () => {
+  const perf = MODULES.filter((m) => m.subject === 'perf');
+  assert.deepEqual(perf.map((m) => [m.id.slice(5), m.track, m.level]), [
+    ['goals', 'direction', 1], ['kpis', 'direction', 1], ['data', 'data', 1], ['variation', 'data', 2], ['dashboards', 'data', 2],
+    ['rhythm', 'people', 2], ['behaviour', 'people', 3], ['conversation', 'people', 3]]);
+  assert.deepEqual(perf.map((m) => (m.comingTopics || []).map((t) => t.id)), [
+    ['goal', 'cascade', 'ogsm', 'okr', 'execution'], ['few', 'lead', 'tree', 'define'], [], // perf.data is wired (D2): it has topics, no coming topics
+    ['signal', 'compare', 'decide'], ['decisions', 'charts', 'notation', 'board'], ['cadence', 'daystart', 'review'],
+    ['target', 'reward', 'red'], ['talk', 'feedback', 'hold']]);
+  const data = perf.find((m) => m.id === 'perf.data');
+  assert.equal(data.coming, undefined);
+  assert.deepEqual(data.topics.map((t) => [t.id, t.levels.length]), [['collect', 4], ['trust', 4], ['source', 4], ['shape', 4]]);
+  assert.equal(data.lessons.length, 16);
+  assert.equal(perf.reduce((n, m) => n + lessonTotal(m), 0), 116);
+  const fields = FIELDS.filter((f) => f.subject === 'perf');
+  assert.deepEqual(fields.map((f) => [f.id, f.title.en, f.title.nl, f.modules, 'film' in f]), [
+    ['perf.field.direction', 'Direction', 'Richting', ['perf.goals', 'perf.kpis'], false],
+    ['perf.field.data', 'Data and decisions', 'Data en besluiten', ['perf.data', 'perf.variation', 'perf.dashboards'], false],
+    ['perf.field.people', 'People and rhythm', 'Mensen en ritme', ['perf.rhythm', 'perf.behaviour', 'perf.conversation'], false]]);
+  for (const x of [...perf, ...fields]) for (const lang of ['en', 'nl']) assert.doesNotMatch(x.blurb[lang], /coming|komt nog|binnenkort| - /i, `${x.id} ${lang}`);
 });
 
 test('Task 14: the version module and the perf openers are in the SHELL list', () => {

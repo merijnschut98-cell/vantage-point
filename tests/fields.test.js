@@ -24,6 +24,15 @@ test('the four pm fields group the modules as agreed with Merijn (13 Nov)', () =
   assert.deepEqual(by['pm.field.it'], ['pm.agile', 'pm.scaled', 'pm.devops', 'pm.itproject']);
 });
 
+test('the three perf fields group the eight modules (wiring F2)', () => {
+  const by = Object.fromEntries(FIELDS.filter((f) => f.subject === 'perf').map((f) => [f.id, f.modules]));
+  assert.deepEqual(by, {
+    'perf.field.direction': ['perf.goals', 'perf.kpis'],
+    'perf.field.data': ['perf.data', 'perf.variation', 'perf.dashboards'],
+    'perf.field.people': ['perf.rhythm', 'perf.behaviour', 'perf.conversation'],
+  });
+});
+
 test('checkFields: a field with an unknown module is rejected', () => {
   assert.equal(checkFields([field({ modules: ['pm.nope'] })], MODULES).length >= 1, true);
 });

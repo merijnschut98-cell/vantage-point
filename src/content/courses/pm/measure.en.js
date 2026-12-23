@@ -468,6 +468,7 @@ export default {
         },
         {
           q: 'You are at the Measure tollgate. The sponsor asks what the signature on the current-state map means for the project. Which answer is correct?',
+          hint: 'What does a signature under a map of today say, and what not yet?',
           options: ['That the map is perfect and the process can no longer be questioned by anyone in the project', 'That the improvements on the map are approved for the project', 'That the map is the property of the sponsor and goes to the board', 'That the lane owners accept it as how the process runs now, with what it leaves out noted'],
           answer: 'That the lane owners accept it as how the process runs now, with what it leaves out noted',
           why: 'The signature is agreement on the starting point, not on a solution and not on perfection. That is why you note what the map leaves out. Approving improvements belongs to Analyse and Improve.',
@@ -568,6 +569,7 @@ export default {
         },
         {
           q: 'A colleague wants to take the baseline after the first quick fixes, “because the numbers are cleaner then”. What is wrong with that?',
+          hint: 'Picture the comparison at the end of the project. What is the baseline for then?',
           options: ['Nothing, as long as the quick fixes are listed with the baseline', 'You would measure a process that has already changed, so the starting line is better than the real one', 'The baseline would be measured by someone else than the people who do the work, so nobody in the team would trust it', 'Quick fixes are not allowed during Measure, so the numbers would be rejected'],
           answer: 'You would measure a process that has already changed, so the starting line is better than the real one',
           why: 'A baseline describes the process before any change. Listing the fixes does not undo them, and they are not forbidden, they only come after the baseline.',
@@ -1211,6 +1213,7 @@ export default {
         },
         {
           q: 'Four steps have a first pass yield of 98%, 95%, 90% and 99%. Which statement about the rolled throughput yield is right?',
+          hint: 'Each item has to pass all four steps. What do you do with the four shares then?',
           options: ['About 95% of the items go through, the average of the four steps', 'About 90% of the items go through, the yield of the weakest step', 'About 83% of the items go through all four steps right the first time', 'About 99% of the items go through, because the last step checks everything'],
           answer: 'About 83% of the items go through all four steps right the first time',
           why: 'You multiply: 0.98 × 0.95 × 0.90 × 0.99 = 0.83. An average or the weakest step hides that each step loses its share, and a last check does not undo earlier rework.',
@@ -1343,6 +1346,7 @@ export default {
         },
         {
           q: 'The client already reports “average quote time per month” to its regulator. Your primary metric is the share within 10 days. What is the best way to handle that?',
+          hint: 'The client cannot stop reporting its number. How do you avoid two different stories at the tollgate?',
           kind: 'best',
           options: ['Use the regulator’s average as the primary metric, so the result matches what the client reports to the regulator', 'Report just your own metric, because the average hides the late quotes', 'Show both for the baseline period, and agree before the tollgate which one the project is judged on', 'Drop the share within 10 days, because two metrics confuse the board'],
           answer: 'Show both for the baseline period, and agree before the tollgate which one the project is judged on',
@@ -1848,6 +1852,7 @@ export default {
         },
         {
           q: 'Two processes have 6,210 and 250,000 DPMO. What does the sigma level say about the two?',
+          hint: 'Look at which of the two misses the requirement more often, and how the scale responds.',
           options: ['The second process has the higher sigma level, because 250,000 is a bigger number', 'They have the same sigma level, because sigma measures the spread and not the defects', 'The first process has the higher sigma level: fewer defects per million gives more sigma', 'You cannot say without a Cpk for both processes'],
           answer: 'The first process has the higher sigma level: fewer defects per million gives more sigma',
           why: 'The sigma level is another scale for the same share of defects. Fewer defects per million go with more sigmas: 6,210 DPMO is about 4 sigma and 250,000 is about 2.2 sigma.',

@@ -122,6 +122,7 @@ export default {
       recall: [
         {
           q: 'A colleague calls an afternoon with the planners “a workshop”. How can you tell it really is one?',
+          hint: 'Compare it with a presentation or a progress meeting: what do the people in a workshop do differently?',
           options: [
             'The sponsor takes the decisions about the planning in the room',
             'The group makes something together that is visible afterwards',
@@ -381,6 +382,7 @@ export default {
         },
         {
           q: 'The end of your 60-minute kick-off is in sight. Which five things must now be settled?',
+          hint: 'Think of Monday morning: what does everyone need to know to get started?',
           options: [
             'A goal sentence, the roles, the meeting rhythm, working agreements and the first three actions',
             'The project plan, the schedule, the budget, the risk list and the first report',
@@ -731,6 +733,7 @@ export default {
         },
         {
           q: 'A project team switches between tasks every day but only coordinates monthly. What is the problem according to the rule of thumb for cadence?',
+          hint: 'Compare how fast the work shifts with how often the team talks about it.',
           options: [
             'Decisions belong daily, so the steering group should meet more often than it does',
             'Learning belongs monthly, so the demo is missing',
@@ -1445,6 +1448,7 @@ export default {
         },
         {
           q: 'Your three-hour brown paper session is ending and the as-is hangs on the wall. What do you do last, still in the session itself?',
+          hint: 'Soon everyone leaves and the paper comes off the wall. What do you want to be sure of by then?',
           options: [
             'Walk through the map from left to right together once more and photograph it',
             'Draw the to-be straight away, while everyone is still there',
@@ -1598,6 +1602,7 @@ export default {
       pre: [
         {
           q: 'A process is carried out by 18 people at three sites, two hours’ travel apart. The sponsor wants one brown paper session in one room. What is the biggest problem?',
+          hint: 'One big session needs everyone in one place. What does that cost here, and what else could work?',
           options: [
             'The three to five metres of paper is too short for three sites',
             'One wall holds six to twelve people and the group must travel for it',
@@ -2439,6 +2444,7 @@ export default {
       recall: [
         {
           q: 'During the five minutes of silent writing the private mode is on. What does that prevent?',
+          hint: 'Suppose everyone watches while the first note goes up. What do the others do then?',
           options: [
             'That a participant accidentally deletes the notes of someone else on the board',
             'That a first visible idea steers the ideas of the others',
@@ -3196,6 +3202,7 @@ export default {
         },
         {
           q: 'You start on a department you do not know and you do not yet know what the people think. When do you schedule the interview round?',
+          hint: 'Think about what you want to use the answers for.',
           options: [
             'After the demo, to collect the users’ reactions',
             'At the end, to test whether the result has landed',
@@ -3271,6 +3278,7 @@ export default {
       practice: [
         {
           q: 'A colleague says: “The figures in the report are clear, a gemba walk adds nothing.” What do you answer?',
+          hint: 'A report sums up what someone measured. What do you only see when you stand there yourself?',
           options: [
             'You are right, a report is more accurate than looking',
             'Figures show what is reported; on the floor you see what really happens',

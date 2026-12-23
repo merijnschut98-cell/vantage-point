@@ -6,10 +6,14 @@ import { defaultState } from '../src/core/storage.js';
 import { installFakeDom } from './fixtures/fakedom.js';
 import { translator } from '../src/i18n.js';
 import { CHARTS } from './fixtures/charts.js';
+import { withCharts } from '../src/core/chart.js';
+import { normaliseModule } from '../src/content/courses/index.js';
+import { LESSON_ID, PART_IDS, sampleModule } from './fixtures/micro-sample.js';
 
-installFakeDom();
+const { FakeElement } = installFakeDom();
 const { renderQuiz } = await import('../src/ui/quiz.js');
 const { renderFlashQuiz } = await import('../src/ui/flashquiz.js');
+const { renderLesson } = await import('../src/ui/lesson.js');
 const t = translator('nl');
 const app = () => ({ t, lang: 'nl', state: defaultState(), navSeq: 1, today: () => '2026-12-22', go() {}, setState(s) { this.state = s; } });
 const base = { q: 'Vraag', why: 'w', chart: 'm.x.choose', chartPic: CHARTS.choose };
@@ -89,3 +93,80 @@ test('the next card opens at its top, also after scrolling down on the back of t
   assert.equal(quiz.next(), true);
   assert.deepEqual([card.scrollTop, reel.scrollTop], [0, 0]);
 });
+
+// ---- a chart that did not load, and the focus after Verder (perf wiring, F6) ----
+const plainMc = { q: 'Zonder grafiek', why: 'w', id: 'm.x#c9', options: ['A', 'B', 'C', 'D'], answer: 'A' };
+
+test('a quiz whose only question lost its chart asks nothing and reports nothing wrong', () => {
+  const done = [];
+  const box = document.createElement('div');
+  renderQuiz(app(), { questions: withCharts([KINDS.mc], {}), onDone: (firstTry, sure) => done.push([firstTry, sure]) }, box);
+  assert.deepEqual(done, [[{}, {}]]);
+  assert.equal(box.querySelector('.quiz-card'), null);
+});
+
+test('a quiz of a lost chart question and a plain one asks one question', () => {
+  const box = document.createElement('div');
+  renderQuiz(app(), { questions: withCharts([KINDS.mc, plainMc], {}), onDone() {} }, box);
+  assert.equal(box.querySelector('.quiz-progress').textContent, '1/1');
+  assert.equal(box.querySelector('.quiz-q').textContent, plainMc.q);
+});
+
+test('a part with only a chart question, pictures not loaded: read, nothing scheduled, no throw', async () => {
+  const mod = normaliseModule(sampleModule('nl', (l) => { delete l.pre; l.practice[0].chart = 'eng.power.not-there'; l.parts[0].ask = ['c0']; }));
+  const a = { ...app(), setSubject() {}, openModule: async () => mod, openModuleTerms: async () => mod, startSayIt() {} };
+  const root = document.createElement('div');
+  const stop = renderLesson(a, { subject: 'eng', moduleId: 'eng.power', lessonId: LESSON_ID }, root);
+  try {
+    await new Promise((r) => setTimeout(r, 50));
+    for (let i = 0; i < 8 && !root.querySelector('.part-finish'); i += 1) [...root.querySelectorAll('.btn-primary')].at(-1).click();
+    assert.ok(root.querySelector('.part-finish'), 'the part is finished, on to the next one');
+    assert.deepEqual(a.state.courseReviews, {});
+    const rec = a.state.courses.eng.lessons[LESSON_ID];
+    assert.deepEqual(Object.keys(rec.parts), [PART_IDS[0]]);
+    assert.equal(rec.parts[PART_IDS[0]].ok, false, 'no flawless mark for a question not asked');
+    assert.equal(rec.passed, undefined);
+  } finally { if (typeof stop === 'function') stop(); }
+});
+
+// A two-card series, the first card answered; `focus` is put where the test wants it just before next().
+async function atBack() {
+  const box = document.createElement('div');
+  const quiz = renderFlashQuiz(app(), { questions: [KINDS.mc, { ...KINDS.mc, id: 'm.x#b8' }], onDone() {} }, box);
+  box.querySelector('.opt').click();
+  await new Promise((r) => setTimeout(r, 900));
+  assert.ok(box.querySelector('.fc-back'));
+  return { box, quiz };
+}
+async function withFocus(fn) {
+  const old = FakeElement.prototype.focus;
+  FakeElement.prototype.focus = function focus() { document.activeElement = this; };
+  document.body = document.createElement('body');
+  try { await fn(); } finally { FakeElement.prototype.focus = old; delete document.body; document.activeElement = null; }
+}
+
+test('after Verder the focus goes from the body, a removed or a hidden element to the new question', () => withFocus(async () => {
+  for (const where of ['body', 'removed', 'hidden']) {
+    const { box, quiz } = await atBack();
+    if (where === 'body') document.activeElement = document.body;
+    else {
+      const el = document.createElement('button');
+      if (where === 'removed') Object.defineProperty(el, 'isConnected', { value: false });
+      else { el.setAttribute('hidden', ''); }
+      document.activeElement = el;
+    }
+    assert.equal(quiz.next(), true);
+    const q = box.querySelector('.quiz-q');
+    assert.equal(document.activeElement, q, where);
+    assert.equal(q.getAttribute('tabindex'), '-1');
+  }
+}));
+
+test('after Verder the focus stays on a button that is still there', () => withFocus(async () => {
+  const { box, quiz } = await atBack();
+  const btn = document.createElement('button');
+  box.append(btn);
+  btn.focus();
+  assert.equal(quiz.next(), true);
+  assert.equal(document.activeElement, btn);
+}));

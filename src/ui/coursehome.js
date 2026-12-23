@@ -2,7 +2,8 @@
 import { h, enableOnFail } from './dom.js';
 import { ico } from './icons.js';
 import { masteryBadge, realWeekEntry, progressBar } from './home.js';
-import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf, hasBank, partsOf, isRetiring } from '../content/courses/index.js';
+import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf, hasBank, partsOf, isRetiring, isComing } from '../content/courses/index.js';
+import { comingTopicsOf } from '../core/speakmodules.js';
 import { mapFor } from '../content/courses/maps/index.js';
 import { subjectMap } from './subjectmap.js';
 import { guideOn, guideSays, statusLine } from './guide.js';
@@ -216,7 +217,16 @@ export function lessonList(app, meta) {
   return list;
 }
 
+// A module still to come: its title, what it will be about and its topics. Nothing to open, so no button.
+function comingModuleRow(app, meta) {
+  return h('div', { class: 'module module-coming' },
+    modSummary(app, meta, 'div', { class: 'module-row' }, h('span', { class: 'pill tier' }, app.t('moduleComing'))),
+    h('p', { class: 'muted small module-blurb' }, meta.blurb[app.lang] || meta.blurb.en),
+    h('ul', { class: 'coming-list' }, comingTopicsOf(meta, app.lang).map((x) => h('li', { class: 'coming-row muted small' }, x.title))));
+}
+
 function moduleRow(app, meta) {
+  if (isComing(meta)) return comingModuleRow(app, meta);
   if (topicsOf(meta)) return topicModuleRow(app, meta);
   const t = app.t;
   const lessons = ((app.state.courses || {})[meta.subject] || { lessons: {} }).lessons;
@@ -270,29 +280,31 @@ export function allModulesRow(app, subject, map) {
   return h('details', { class: 'card track all-modules' },
     h('summary', { class: 'track-head' },
       h('h2', { class: 'card-title' }, t('allModules')),
-      h('span', { class: 'track-meta muted small' }, t('trackModules', all.length), ' · ', t('trackDone', done, total)),
-      progressBar(total ? done / total : 0)),
+      h('span', { class: 'track-meta muted small' }, t('trackModules', all.length), total ? [' · ', t('trackDone', done, total)] : null),
+      total ? progressBar(done / total) : null),
     groups.map((g) => {
       const zp = trackProgress(app.state, g.modules);
       return h('section', { class: 'zone-list' },
         h('div', { class: 'topic-head' },
           h('h3', { class: 'topic-title' }, g.label[app.lang] || g.label.en),
-          h('span', { class: 'mono topic-count' }, t('trackDone', zp.done, zp.total))),
+          zp.total ? h('span', { class: 'mono topic-count' }, t('trackDone', zp.done, zp.total)) : null),
         g.modules.map((m) => moduleRow(app, m)));
     }));
 }
 
 // What the map shows of progress (UI phase 5): per place the levels passed of its module, per zone the
 // sum. From the state and the index alone; `label` is the place's spoken line for the screen reader.
-export function mapProgress(state, subject, map, t) {
+// A module still to come has nothing to count (`soon`), and a zone of only such modules has no count.
+export function mapProgress(state, subject, map, t, modules = MODULES) {
   const places = {};
   const zones = {};
-  for (const g of zoneGroups(subject, map) || []) {
+  for (const g of zoneGroups(subject, map, FIELDS, modules) || []) {
     for (const m of g.modules) {
       const { done, total } = levelsDone(state, m);
-      places[m.id] = { done, total, label: t('mapPlaceProgress', done, total) };
+      places[m.id] = isComing(m) ? { done: 0, total: 0, label: t('mapSoon'), soon: true } : { done, total, label: t('mapPlaceProgress', done, total) };
     }
-    zones[g.field.id] = trackProgress(state, g.modules);
+    const live = g.modules.filter((m) => !isComing(m));
+    if (live.length) zones[g.field.id] = trackProgress(state, live);
   }
   return { places, zones };
 }
@@ -309,9 +321,12 @@ export const homeOrder = (subject, hasMap) => (hasMap
 // "Your next step" is marked, and each place and zone shows what is passed (UI phase 5).
 function mapCard(app, subject, map, pick) {
   const t = app.t;
+  const mods = (zoneGroups(subject, map) || []).flatMap((g) => g.modules);
+  // The hint only asks to tap where there is something to open.
+  const hint = !mods.some(isComing) ? 'mapHint' : mods.every(isComing) ? 'mapHintNone' : 'mapHintSome';
   return h('section', { class: 'card map-card' },
     h('h2', { class: 'card-title' }, t('mapHeading')),
-    h('p', { class: 'muted small map-hint' }, t('mapHint')),
+    h('p', { class: 'muted small map-hint' }, t(hint)),
     subjectMap(app, map, {
       lang: app.lang,
       next: mapNextModule(pick, app.state.courseReviews, app.today(), subject, app.lang, moduleOf),

@@ -6,7 +6,7 @@
 // come for free. Progress (UI phase 5) is drawn only when `progress` is given:
 // a gauge in each place and a count on each zone; without it the drawing is the
 // one the films use.
-import { MODULES } from '../content/courses/index.js';
+import { MODULES, isComing } from '../content/courses/index.js';
 import { pathBox } from '../content/courses/validate.js';
 
 const C = Math.cos(Math.PI / 6);
@@ -153,8 +153,8 @@ export function wrapLabel(title, w, phone) {
   return wrap(title, Math.max(4, Math.floor(w / (phone.font * PHONE_GLYPH))), PHONE_LINES);
 }
 
-const titleOf = (id, lang) => {
-  const m = MODULES.find((x) => x.id === id);
+const titleOf = (id, lang, modules) => {
+  const m = modules.find((x) => x.id === id);
   return m ? (m.title[lang] || m.title.en) : id;
 };
 
@@ -192,7 +192,10 @@ function gauge(p, { done, total }, spotOf, phone) {
 // The whole map as one SVG string. `next` lights one place; `interactive` adds
 // button semantics for the app (the film kit leaves it off). Pure.
 // `progress` = { places: { moduleId: { done, total, label } }, zones: { fieldId: { done, total } } }.
-export function mapSvg(full, { lang = 'en', next = null, theme = null, interactive = false, layout = null, progress = null } = {}) {
+// In the app (`interactive`) a module still to come is a picture with a name, not a button: its `label` is
+// written on the place where the gauge would be. `modules` is where titles and `coming` are looked up. The
+// film drawing is not interactive, so it never changes.
+export function mapSvg(full, { lang = 'en', next = null, theme = null, interactive = false, layout = null, progress = null, modules = MODULES } = {}) {
   // layout 'phone' draws map.phone (when the map has one); the default is untouched.
   const phone = layout === 'phone' && full.phone ? full.phone : null;
   const map = phone ? { subject: full.subject, ...phone } : full;
@@ -248,7 +251,8 @@ export function mapSvg(full, { lang = 'en', next = null, theme = null, interacti
   // Far places first (painter's order): top to bottom, then left to right.
   const order = [...map.places].sort((p, q) => (p.y - q.y) || (p.x - q.x));
   for (const p of order) {
-    const title = titleOf(p.module, lang);
+    const title = titleOf(p.module, lang, modules);
+    const coming = interactive && isComing(modules.find((x) => x.id === p.module));
     const field = (map.zones.find((z) => {
       const bx = pathBox(z.path);
       return bx && p.x >= bx[0] && p.y >= bx[1] && p.x + p.w <= bx[2] && p.y + p.h <= bx[3];
@@ -259,13 +263,16 @@ export function mapSvg(full, { lang = 'en', next = null, theme = null, interacti
     const step = phone ? phone.lineHeight : LINE;
     const prog = progress && progress.places && progress.places[p.module];
     const parts = [box(34, 26, 0, 3, 0, 0, 'p'), ...(OBJECTS[p.draw] || OBJECTS.desk)()];
-    const a11y = interactive ? ` role="button" tabindex="0" aria-label="${esc(prog && prog.label ? `${title}, ${prog.label}` : title)}"` : '';
-    out.push(`<g class="map-place${p.module === next ? ' is-next' : ''}" data-module="${esc(p.module)}"${a11y}>`
+    const name = esc(prog && prog.label ? `${title}, ${prog.label}` : title);
+    const a11y = coming ? ' role="img"' : interactive ? ` role="button" tabindex="0" aria-label="${name}"` : '';
+    out.push(`<g class="map-place${coming ? ' coming' : ''}${p.module === next ? ' is-next' : ''}" data-module="${esc(p.module)}"${a11y}>`
+      + (coming ? `<title>${name}</title>` : '')
       + `<rect class="map-hit" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="10"/>`
-      + `<g class="map-obj${field ? ` z-${slug(field)}` : ''}" transform="translate(${cx} ${p.y + floor}) scale(${scale})">`
+      + `<g class="map-obj${field ? ` z-${slug(field)}` : ''}" transform="translate(${cx} ${p.y + floor}) scale(${coming ? f(scale * 0.85) : scale})">`
       + `<g class="map-plinth">${parts[0]}</g>${parts.slice(1).join('')}</g>`
       + `<text class="map-label" text-anchor="middle">${lines.map((l, i) => `<tspan x="${cx}" y="${p.y + top + i * step}">${esc(l)}</tspan>`).join('')}</text>`
-      + (prog ? gauge(p, prog, (gw, gh) => gaugeSpot(p, gw, gh, { phone: Boolean(phone), parts, cx, cy: p.y + floor, scale, mark: letterOf.has(p.module), labelBottom: p.y + top + (lines.length - 1) * step }), Boolean(phone)) : '')
+      + (prog && !coming ? gauge(p, prog, (gw, gh) => gaugeSpot(p, gw, gh, { phone: Boolean(phone), parts, cx, cy: p.y + floor, scale, mark: letterOf.has(p.module), labelBottom: p.y + top + (lines.length - 1) * step }), Boolean(phone)) : '')
+      + (prog && coming ? `<text class="map-soon" text-anchor="end" x="${p.x + p.w - 6}" y="${p.y + (phone ? 13 : 18)}">${esc(prog.label)}</text>` : '')
       + (letterOf.has(p.module) ? `<g class="map-phase-mark" aria-hidden="true"><circle cx="${p.x + 9}" cy="${p.y + 9}" r="6.5"/><text text-anchor="middle" x="${p.x + 9}" y="${f(p.y + 11.9)}">${esc(letterOf.get(p.module))}</text></g>` : '')
       + '</g>');
   }
@@ -312,7 +319,7 @@ export function subjectMap(app, map, { onPlace, lang, next = null, progress = nu
     });
     watch.observe(ruler);
   }
-  const fire = (g) => { if (onPlace) onPlace(g.getAttribute('data-module')); };
+  const fire = (g) => { if (onPlace && !g.classList.contains('coming')) onPlace(g.getAttribute('data-module')); };
   wrap.addEventListener('click', (e) => {
     const g = e.target && e.target.closest && e.target.closest('.map-place');
     if (g) fire(g);

@@ -1,5 +1,5 @@
 // The look on phone sizes (look plan Task 7): 390x844 and 320x640, light and dark. Opens the start screen, a course home
-// (with the standing panel), a lesson part, the lesson end and a module screen with the look-back card, from seeded
+// (with the standing panel), the Prestaties home with its subject tabs, a lesson part, the lesson end and a module screen with the look-back card, from seeded
 // localStorage state, and asserts: no horizontal scroll; .bubble and img.guide inside the viewport; at most one .bubble
 // visible per screen; the summit dot inside the hero on the lesson end; the guide images loaded. One screenshot per screen
 // in e2e/out-look/. Prints "ok ..." / "FAIL ..." per check; exits non-zero on any FAIL.
@@ -143,6 +143,38 @@ const choiceIdx = (page) => page.evaluate(async ([moduleId, lessonId]) => {
 const SCREENS = [
   { name: 'start', setup: async (page) => { await seed(page, stateOf({ subject: 'start' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.screen.start').waitFor(); } },
   { name: 'course', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(() => window.__app.go('home')); await page.locator('.standing').waitFor(); } },
+  {
+    // Prestaties: one module open (perf.data) among seven still to come; and the four subject tabs, at every phone width and with larger text.
+    name: 'course-perf',
+    desktop: true,
+    setup: async (page) => { await seed(page, stateOf({ subject: 'perf' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.map-place').first().waitFor(); },
+    extra: async (page, check) => {
+      check((await page.locator('.map-place.coming[role="img"]').count()) === 7 && (await page.locator('.map-place[role="button"], .map-place[tabindex]').count()) === 1
+        && (await page.locator('.map-place[role="button"][data-module="perf.data"]').count()) === 1, 'the seven coming places are pictures, not buttons; perf.data is the one button');
+      const size = page.viewportSize();
+      const widths = size.width < 560 ? (size.width === 390 ? [320, 360, 384, 390, 430] : [320]) : [size.width];
+      // Android's font size 1.3 scales the pixel text sizes, so the tokens are scaled here.
+      for (const scale of [1, 1.3]) for (const w of widths) for (const lang of ['nl', 'en']) {
+        await page.setViewportSize({ width: w, height: size.height });
+        const bad = await page.evaluate(async ([k, l]) => {
+          window.__app.setState({ ...window.__app.state, settings: { ...window.__app.state.settings, lang: l } });
+          window.__app.go('home');
+          const root = document.documentElement;
+          for (const [name, px] of [['--text-xs', 12], ['--text-sm', 14], ['--text-base', 16]]) root.style.setProperty(name, `${px * k}px`);
+          await document.fonts.ready;
+          return [...document.querySelectorAll('.subject-tab')].filter((b) => {
+            const r = b.getBoundingClientRect();
+            const s = b.querySelector('span').getBoundingClientRect();
+            return r.height < 44 || r.width < 44 || s.left < r.left + 1 || s.right > r.right - 1 || r.right > window.innerWidth;
+          }).map((b) => b.textContent);
+        }, [scale, lang]);
+        check(!bad.length, `tabs not whole or too small at ${w}px, text ${scale}, ${lang}: ${bad.join(', ')}`);
+      }
+      await page.setViewportSize(size);
+      await page.evaluate(() => { document.documentElement.removeAttribute('style'); window.__app.setState({ ...window.__app.state, settings: { ...window.__app.state.settings, lang: 'nl' } }); window.__app.go('home'); });
+      await page.waitForTimeout(400);
+    },
+  },
   { name: 'lesson-part', setup: async (page) => { await seed(page, stateOf({ parts: ['drop'] })); await page.evaluate(([m, l]) => window.__app.go('lesson', { subject: 'eng', moduleId: m, lessonId: l }), [MODULE, LESSON]); await page.locator('.trail-go').click(); await page.locator('.teach-card').waitFor(); } },
   {
     name: 'lesson-end',
@@ -307,7 +339,8 @@ fs.mkdirSync(out, { recursive: true });
 const server = await startServer();
 const browser = await playwright.chromium.launch();
 const all = [];
-for (const size of SIZES) for (const scheme of SCHEMES) for (const screen of SCREENS) {
+const DESKTOP = { w: 1280, h: 800 };
+for (const size of [...SIZES, DESKTOP]) for (const scheme of SCHEMES) for (const screen of SCREENS.filter((s) => size !== DESKTOP || s.desktop)) {
   const r = await run(browser, server, out, size, scheme, screen);
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
   all.push(...r.errors);
@@ -315,4 +348,4 @@ for (const size of SIZES) for (const scheme of SCHEMES) for (const screen of SCR
 await browser.close();
 server.stop();
 if (all.length) { console.log('\n' + all.join('\n')); process.exit(1); }
-console.log('ok   the look holds at 390x844 and 320x640, light and dark');
+console.log('ok   the look holds at 390x844 and 320x640 (Prestaties also at 1280), light and dark');

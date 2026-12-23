@@ -278,4 +278,10 @@ export default {
     en: ['How you say something helps decide whether people follow and believe you. You can train your voice like an instrument: in this module you record yourself, look and listen back and try again. Your recordings stay on your phone.',
       'You begin with Pace and the pause: speaking more calmly, pausing in the right place and daring to let a silence fall. Then come Pitch and melody, Breath, support and warming up, and Volume, resonance and articulation.'],
   },
+  'perf.data': {
+    nl: ['Op je werk stuur je vaak op cijfers die anderen noteren, zoals stilstanden, leverdata of auditscores. Vraagt een engineer of zo’n cijfer klopt, dan wil je daar een goed antwoord op hebben. Daarom leer je hier hoe zulke cijfers ontstaan, hoe je ze controleert en wat ze wel en niet zeggen.',
+      'In Gegevens verzamelen kies je wat je vastlegt en hoe een team dat volhoudt. Het onderwerp Kun je het cijfer vertrouwen? gaat over fouten en hoe erg die zijn. Bij Waar komt het cijfer vandaan? volg je de weg van werkvloer naar bord. Het slot is Wat één cijfer verbergt, over wat een gemiddelde of totaal niet laat zien.'],
+    en: ['At work you often rely on numbers that other people write down, such as stoppages, delivery dates or audit scores. When an engineer asks whether such a number is right, you want to have a good answer. So here you learn how these numbers come about, how to check them and what they do and do not say.',
+      'In Collecting data you choose what to record and how a team keeps it up. Can you trust the number? is about errors and how much they matter. With Where does the number come from? you follow the path from the floor to the board. The closing topic, What one number hides, shows what an average or a total leaves out.'],
+  },
 };

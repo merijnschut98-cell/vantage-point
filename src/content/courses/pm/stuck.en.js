@@ -2575,6 +2575,7 @@ export default {
       "recall": [
         {
           "q": "A manager says in the meeting “yes, I’ll sort that”. What makes that commitment specific?",
+          "hint": "Imagine you want to check in two weeks whether it happened. What must be fixed by then?",
           "options": [
             "That it is written word for word in the minutes",
             "That the room agreed with it",
@@ -3109,6 +3110,7 @@ export default {
         },
         {
           "q": "What is air cover from the sponsor?",
+          "hint": "Think of the military: what does cover from the air do for the people on the ground?",
           "options": [
             "Increasing the project’s budget",
             "Checking the team’s schedule weekly",
@@ -3855,6 +3857,7 @@ export default {
         },
         {
           "q": "The project has stalled and you are writing a recovery plan. What goes into a good recovery plan?",
+          "hint": "A stalled team needs to feel soon that something works. How far ahead should the plan look?",
           "options": [
             "A new vision for the next two years",
             "A list of what went wrong",

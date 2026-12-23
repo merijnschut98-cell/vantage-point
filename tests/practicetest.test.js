@@ -917,3 +917,9 @@ test('the screen: a select-all item of a kept extra set is shown shuffled, the s
     globalThis.localStorage = had;
   }
 });
+
+test('openTests: a banked module with an empty topic list has no open test', () => {
+  const meta = { id: 'perf.data', subject: 'perf', topics: [], lessons: [] };
+  assert.deepEqual(openTests(defaultState(), 'perf', [meta]), []);
+  assert.ok(testSpecs(meta).every((s) => !testOpen(defaultState(), meta, s)));
+});
