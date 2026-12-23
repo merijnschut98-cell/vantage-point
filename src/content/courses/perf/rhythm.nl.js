@@ -2328,7 +2328,7 @@ export default {
    "pre": [
     {
      "q": "Wat is een bowlingkaart in een maandelijks prestatieoverleg?",
-     "hint": "De naam komt van het scoreformulier bij bowlen. Wat kun je op zo’n formulier tijdens het spel volgen?",
+     "hint": "Bij bowlen vul je het formulier het hele spel lang in, beurt voor beurt. Wat zou een bedrijf op die manier willen bijhouden?",
      "options": [
       "Een ranglijst die de teams rangschikt op hun maandscores",
       "Een pareto van de grootste verliezen van het jaar, de grootste eerst",
@@ -2565,7 +2565,7 @@ export default {
    "situation": {
     "scene": "Je helpt de plantmanager van een zuivelfabriek zijn maandoverleg voor te bereiden. Vorige maand duurde het drie uur: 58 slides, elke KPI voorgelezen door de eigenaar, en de twee besluiten die hij nodig had, werden uitgesteld wegens tijdgebrek.",
     "ask": "Wat stel je voor volgende maand voor?",
-    "model": "Ik zou één bowlingkaart voorstellen met de twaalf of zo doelen en KPI’s en een kolom “jaar tot nu toe”. Bij elke rode regel een actie of een korte notitie, en alleen waar actie nodig is een pagina. Twee dagen vooraf versturen. De agenda: acties van vorige maand, de rode regels en de verdachte groene, de twee besluiten, nieuwe acties; negentig minuten. De volledige slideset blijft beschikbaar als voorleesstuk voor wie details wil.",
+    "model": "Ik zou één bowlingkaart voorstellen met de ongeveer twaalf doelen en KPI’s en een kolom “jaar tot nu toe”. Bij elke rode regel een actie of een korte notitie, en alleen waar actie nodig is een pagina. Twee dagen vooraf versturen. De agenda: acties van vorige maand, de rode regels en de verdachte groene, de twee besluiten, nieuwe acties; negentig minuten. De volledige slideset blijft beschikbaar als voorleesstuk voor wie details wil.",
     "rubric": [
      "Vervangt de slideset door één overzicht met per rode regel een actie of notitie",
      "Gebruikt een voorleesstuk en een vaste agenda waarin de besluiten staan",

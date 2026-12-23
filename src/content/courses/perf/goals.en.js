@@ -2686,7 +2686,7 @@ export default {
      "id": "rhythm",
      "title": "A page without a rhythm",
      "teach": [
-      "A page that is written in January and opened in December is a poster. Agree before you start when the dashboard is reviewed, by whom, and what may change.\n\nThen weigh how a red figure is received. If it brings blame, people can learn to report green. How such meetings connect is in the lesson A rhythm that keeps running in the module Rhythm and reviews."
+      "A page that is written in January and opened in December is a poster. Agree before you start when the dashboard is reviewed, by whom, and what may change.\n\nThen weigh how a red figure is received. If it brings blame, people can learn to report green. How this review connects to the other meetings is in the lesson A rhythm that keeps running in the module Rhythm and reviews."
      ],
      "why": [
       "Goal-setting research names feedback as a condition. Without a review there is little of it, and the page cannot be corrected while it matters."

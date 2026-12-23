@@ -377,12 +377,12 @@
  ],
  "sizes": {
   "src/content/courses/perf/goals.nl.js": {
-   "raw": 261403,
-   "gzip": 73762
+   "raw": 261401,
+   "gzip": 73760
   },
   "src/content/courses/perf/goals.en.js": {
-   "raw": 249546,
-   "gzip": 70533
+   "raw": 249567,
+   "gzip": 70542
   },
   "src/content/courses/banks/perf.goals.nl.js": {
    "raw": 50318,
@@ -398,7 +398,7 @@
   }
  },
  "total": {
-  "raw": 625204,
-  "gzip": 177547
+  "raw": 625223,
+  "gzip": 177554
  }
 }

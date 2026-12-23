@@ -174,7 +174,7 @@ export default {
       title: 'A monthly review that decides',
       pre: [
         {
-          q: 'What is a bowling chart, in a monthly performance review?', hint: 'The name comes from the score sheet in bowling. What can you follow on such a sheet during a game?',
+          q: 'What is a bowling chart, in a monthly performance review?', hint: 'In bowling you fill in the sheet all game long, turn by turn. What would a company want to track that way?',
           options: ['A league table that ranks the teams on their monthly scores', 'A Pareto chart of the year’s biggest losses, largest first', 'A table of plan against actual per objective and month', 'A chart of the daily output per shift over the last month'],
           answer: 'A table of plan against actual per objective and month',
           why: 'One row per objective, twelve monthly columns, like the score sheet in bowling.',
