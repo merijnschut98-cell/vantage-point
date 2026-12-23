@@ -1432,7 +1432,7 @@ export default {
      "title": "Doorbraak of dagelijks werk",
      "teach": [
       "Hoshin kanri, Japans voor ruwweg “richting managen” en in het Engels vaak policy deployment genoemd, groeide in de jaren zestig in Japanse bedrijven als onderdeel van total quality control (integrale kwaliteitszorg). Het boek Hoshin Kanri, onder redactie van Yoji Akao (Engelse uitgave 1991), is een standaardwerk.",
-      "Het scheidt twee soorten werk: een paar doorbraakdoelen die dit jaar een echte verandering vragen, en de dagelijkse sturing (daily management): het gewone werk op standaard houden. Sommige boeken plannen doorbraken over meerdere jaren; de doelen van dit jaar zijn dan een plak daarvan.\n\nDe dagelijkse kant hoort bij de module Ritme en overleg. Jouw keuze: vraagt dit doel een nieuwe werkwijze, of alleen een vaste?"
+      "Het scheidt twee soorten werk: een paar doorbraakdoelen die dit jaar een echte verandering vragen, en de dagelijkse sturing (daily management): het gewone werk op standaard houden. Sommige boeken plannen doorbraken over meerdere jaren; de doelen van dit jaar zijn dan een plak daarvan.\n\nDe dagelijkse kant begint bij de dagstart: zie de les Tien minuten aan het bord van de module Ritme en overleg. Jouw keuze: vraagt dit doel een nieuwe werkwijze, of alleen een vaste?"
      ],
      "why": [
       "Bedrijven wilden dat de weinige belangrijke veranderingen aandacht kregen zonder dat het dagelijkse werk wegzakte. Twee sporen maken dat mogelijk.",
@@ -2686,7 +2686,7 @@ export default {
      "id": "rhythm",
      "title": "Een pagina zonder ritme",
      "teach": [
-      "Een pagina die je in januari schrijft en in december opent, is een poster. Spreek vooraf af wanneer het dashboard wordt besproken, door wie en wat mag veranderen.\n\nWeeg daarna hoe een rood cijfer wordt ontvangen. Levert het verwijten op, dan kunnen mensen leren groen te melden. De overleggen horen bij de module Ritme en overleg."
+      "Een pagina die je in januari schrijft en in december opent, is een poster. Spreek vooraf af wanneer het dashboard wordt besproken, door wie en wat mag veranderen.\n\nWeeg daarna hoe een rood cijfer wordt ontvangen. Levert het verwijten op, dan kunnen mensen leren groen te melden. Hoe je zulke overleggen op elkaar laat aansluiten, staat in de les Een ritme dat blijft draaien van de module Ritme en overleg."
      ],
      "why": [
       "Goal-setting onderzoek noemt terugkoppeling als voorwaarde. Zonder evaluatie is die er nauwelijks, en kun je niet bijsturen zolang het ertoe doet."
@@ -3186,7 +3186,7 @@ export default {
      "id": "checkin",
      "title": "De wekelijkse check-in",
      "teach": [
-      "Een set die je in januari schrijft en in april leest, stuurt niets. Spreek een korte check-in af, bijvoorbeeld wekelijks: waar staat elk cijfer, wat hebben we geprobeerd, wat doen we nu, wie heeft hulp nodig?\n\nGebruik het overleg dat het team al heeft. Hoe je dat doet, hoort bij de module Ritme en overleg. De check-in is geen verslag aan de baas: hier past het team zijn acties aan."
+      "Een set die je in januari schrijft en in april leest, stuurt niets. Spreek een korte check-in af, bijvoorbeeld wekelijks: waar staat elk cijfer, wat hebben we geprobeerd, wat doen we nu, wie heeft hulp nodig?\n\nGebruik het overleg dat het team al heeft. Hoe zo’n overleg een vaste agenda en actielijst krijgt, staat in de les Een ritme dat blijft draaien van de module Ritme en overleg. De check-in is geen verslag aan de baas: hier past het team zijn acties aan."
      ],
      "why": [
       "Feedback is een van de voorwaarden waaronder doelen werken, zoals niveau 2 van het eerste onderwerp laat zien. In de check-in krijgt het team die."
@@ -4370,7 +4370,7 @@ export default {
      "id": "rhythm",
      "title": "Naast het dagritme",
      "teach": [
-      "Tier-overleggen, die bij de module Ritme en overleg horen, pakken de problemen van vandaag. De WIG-sessie werkt aan één verandering. Ons advies: houd de agenda’s apart en hang de sessie aan een moment dat er al is. Volgt het dagoverleg het doel al goed, voeg dan alleen de weektoezegging toe.",
+      "Tier-overleggen, zoals de dagstart uit de les Tien minuten aan het bord van de module Ritme en overleg, pakken de problemen van vandaag. De WIG-sessie werkt aan één verandering. Ons advies: houd de agenda’s apart en hang de sessie aan een moment dat er al is. Volgt het dagoverleg het doel al goed, voeg dan alleen de weektoezegging toe.",
       "Een hoshin-doorbraak (onderwerp Doelen door de organisatie) wordt over niveaus heen gekozen, met catchball. Een WIG kan het deel van het team daarin zijn. De auteurs zeggen ook dat de top team-WIG’s mag afkeuren, maar niet dicteren."
      ],
      "why": [

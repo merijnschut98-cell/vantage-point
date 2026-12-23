@@ -352,7 +352,7 @@ export default {
           title: 'Breakthrough or daily work',
           teach: [
             'Hoshin kanri, Japanese for roughly “direction management” and in English often called policy deployment, grew in Japanese companies in the 1960s as part of total quality control (TQC). The book Hoshin Kanri, edited by Yoji Akao (English edition 1991), is a standard reference.',
-            'It separates two kinds of work: a few breakthrough objectives that need a real change this year, and daily management, keeping the normal work at its standard. Some books plan breakthroughs over several years; this year’s objectives are then a slice of them.\n\nThe daily side belongs to the module Rhythm and reviews. Your decision: does this goal need a new way of working, or only a steady one?',
+            'It separates two kinds of work: a few breakthrough objectives that need a real change this year, and daily management, keeping the normal work at its standard. Some books plan breakthroughs over several years; this year’s objectives are then a slice of them.\n\nThe daily side starts with the daily start: see the lesson Ten minutes at the board in the module Rhythm and reviews. Your decision: does this goal need a new way of working, or only a steady one?',
           ],
           why: [
             'Companies wanted the few changes that mattered to get attention without the daily work slipping. A method with two tracks does that.',

@@ -897,7 +897,7 @@ export default {
           id: 'chair',
           title: 'Handing over the chair',
           teach: [
-            'Chairing keeps the rhythm, but the meeting dies when you leave. After two or three times hand the chair to an owner at the client, with you as coach. The decision list stays with the client: that is the sign that the rhythm outlives your departure.',
+            'Chairing keeps the rhythm, but the meeting dies when you leave. After two or three times hand the chair to an owner at the client, with you as coach. This is for a meeting you lead yourself, as in a project; the line manager chairs a performance review of the line as early as possible, preferably from the first time. The decision list stays with the client: that is the sign that the rhythm outlives your departure.',
             'Keep the chair yourself in a conflict or when the owner is a party. A party cannot be a neutral chair. So take it back temporarily and hand it back afterwards.',
           ],
           why: [

@@ -362,7 +362,7 @@ export default {
           id: 'rhythm',
           title: 'Next to the daily rhythm',
           teach: [
-            'Tier meetings, which belong to the module Rhythm and reviews, handle today’s problems. The WIG session works on one change. Our advice: keep the agendas apart, and attach the session to a moment people already have. If the daily meeting already follows the goal well, add only the weekly promise.',
+            'Tier meetings, like the daily start in the lesson Ten minutes at the board in the module Rhythm and reviews, handle today’s problems. The WIG session works on one change. Our advice: keep the agendas apart, and attach the session to a moment people already have. If the daily meeting already follows the goal well, add only the weekly promise.',
             'A hoshin breakthrough (cascade topic) is chosen across levels, with catchball. A WIG can be the team’s share of it. The authors also say senior leaders may veto team WIGs but not dictate them.',
           ],
           why: [

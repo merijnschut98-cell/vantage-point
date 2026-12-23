@@ -80,7 +80,7 @@ export default {
           title: 'Normal or not',
           teach: [
             'On a good board you see at a glance what is normal and what is not. Normal: things run as agreed. Abnormal: the plan was missed, something is missing or something is dangerous.\n\nTeams often colour this green and red. Add a word or a sign, because not everyone can tell those two colours apart.',
-            'Red only says it is not according to plan. It does not say why, and not that someone did something wrong.\n\nDanger is separate. If someone could get hurt, you go straight to the supervisor on the floor, even when the whole board is green. What you write at a red is in “A performance board that steers”. The colours of a project are in “Honest status”. The order of a daily start belongs to the module Rhythm and reviews.',
+            'Red only says it is not according to plan. It does not say why, and not that someone did something wrong.\n\nDanger is separate. If someone could get hurt, you go straight to the supervisor on the floor, even when the whole board is green. What you write at a red is in “A performance board that steers”. The colours of a project are in “Honest status”. The order of a daily start is in “Ten minutes at the board”.',
           ],
           why: [
             'A team has little time at the board. What is off has to stand out by itself, so that the talk goes there.',

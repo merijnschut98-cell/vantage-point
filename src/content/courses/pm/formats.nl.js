@@ -897,7 +897,7 @@ export default {
           id: 'chair',
           title: 'Het voorzitterschap overdragen',
           teach: [
-            'Het voorzitterschap (chairing) houdt het ritme vast, maar het overleg sterft als jij weggaat. Geef na twee of drie keer het voorzitterschap aan een eigenaar bij de klant, met jou als coach. Het besluitenlijstje blijft bij de klant: dat is het teken dat het ritme jouw vertrek overleeft.',
+            'Het voorzitterschap (chairing) houdt het ritme vast, maar het overleg sterft als jij weggaat. Geef na twee of drie keer het voorzitterschap aan een eigenaar bij de klant, met jou als coach. Dit geldt voor een overleg dat jij zelf leidt, zoals in een project; een prestatieoverleg van de lijn zit de lijnmanager zo vroeg mogelijk voor, liefst vanaf de eerste keer. Het besluitenlijstje blijft bij de klant: dat is het teken dat het ritme jouw vertrek overleeft.',
             'Houd het voorzitterschap zelf bij een conflict of als de eigenaar zelf partij is. Een partij kan geen neutraal voorzitter zijn. Neem het dus tijdelijk terug en geef het daarna weer terug.',
           ],
           why: [

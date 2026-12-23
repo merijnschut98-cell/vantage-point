@@ -215,7 +215,7 @@ export default {
           id: 'checkin',
           title: 'The weekly check-in',
           teach: [
-            'A set that is written in January and read in April steers nothing. Agree a short check-in, for example weekly: where is each figure, what did we try, what do we do next, who needs help?\n\nUse the meeting the team already has. How to do that belongs to the module Rhythm and reviews. The check-in is not a report to the boss: it is where the team changes its actions.',
+            'A set that is written in January and read in April steers nothing. Agree a short check-in, for example weekly: where is each figure, what did we try, what do we do next, who needs help?\n\nUse the meeting the team already has. How such a meeting gets a fixed agenda and an action list is in the lesson A rhythm that keeps running in the module Rhythm and reviews. The check-in is not a report to the boss: it is where the team changes its actions.',
           ],
           why: [
             'Feedback is one of the conditions under which goals work, as level 2 of the first topic shows. The check-in is where the team gets it.',

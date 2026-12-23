@@ -362,7 +362,7 @@ export default {
           id: 'rhythm',
           title: 'Naast het dagritme',
           teach: [
-            'Tier-overleggen, die bij de module Ritme en overleg horen, pakken de problemen van vandaag. De WIG-sessie werkt aan één verandering. Ons advies: houd de agenda’s apart en hang de sessie aan een moment dat er al is. Volgt het dagoverleg het doel al goed, voeg dan alleen de weektoezegging toe.',
+            'Tier-overleggen, zoals de dagstart uit de les Tien minuten aan het bord van de module Ritme en overleg, pakken de problemen van vandaag. De WIG-sessie werkt aan één verandering. Ons advies: houd de agenda’s apart en hang de sessie aan een moment dat er al is. Volgt het dagoverleg het doel al goed, voeg dan alleen de weektoezegging toe.',
             'Een hoshin-doorbraak (onderwerp Doelen door de organisatie) wordt over niveaus heen gekozen, met catchball. Een WIG kan het deel van het team daarin zijn. De auteurs zeggen ook dat de top team-WIG’s mag afkeuren, maar niet dicteren.',
           ],
           why: [

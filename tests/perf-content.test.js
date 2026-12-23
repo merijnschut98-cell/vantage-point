@@ -157,9 +157,9 @@ test('no live perf lesson says an answer is in a module that is not open', async
 });
 
 // Where a lesson of an open module is meant, a sentence names it by its title; a title it quotes must exist.
-test('links between perf.data, perf.kpis, perf.goals, perf.variation and perf.dashboards quote titles that exist', async () => {
-  const open = ['perf.data', 'perf.kpis', 'perf.goals', 'perf.variation', 'perf.dashboards'];
-  for (const [lang, re] of [['nl', /de les (.+?) (?:van|in) de module (?:Data waarop je kunt sturen|Indicatoren die sturen|Doelen en targets|Spreiding en besluiten|Dashboards en besluiten)/g], ['en', /[Tt]he lesson (.+?) in the module (?:Data you can steer by|Indicators that steer|Goals and targets|Variation and decisions|Dashboards and decisions)/g]]) {
+test('links between perf.data, perf.kpis, perf.goals, perf.variation, perf.dashboards and perf.rhythm quote titles that exist', async () => {
+  const open = ['perf.data', 'perf.kpis', 'perf.goals', 'perf.variation', 'perf.dashboards', 'perf.rhythm'];
+  for (const [lang, re] of [['nl', /de les (.+?) (?:van|in) de module (?:Data waarop je kunt sturen|Indicatoren die sturen|Doelen en targets|Spreiding en besluiten|Dashboards en besluiten|Ritme en overleg)/g], ['en', /[Tt]he lesson (.+?) in the module (?:Data you can steer by|Indicators that steer|Goals and targets|Variation and decisions|Dashboards and decisions|Rhythm and reviews)/g]]) {
     const lessons = (await Promise.all(open.map(async (id) => (await loadModule('perf', id, lang)).lessons))).flat();
     const titles = new Set(lessons.map((l) => l.title));
     let found = 0;
@@ -176,9 +176,42 @@ test('no open perf module only says something belongs to Spreiding en besluiten:
   }
 });
 
+// Since W5 the module Ritme en overleg is open: a pointer to it names the lesson.
+test('no open perf module only says something belongs to Ritme en overleg: it names the lesson', async () => {
+  for (const [lang, name] of [['nl', 'Ritme en overleg'], ['en', 'Rhythm and reviews']]) {
+    for (const m of MODULES.filter((x) => x.subject === 'perf' && !x.coming && x.id !== 'perf.rhythm')) {
+      for (const l of (await loadModule('perf', m.id, lang)).lessons) {
+        for (const s of sentences(l)) if (s.includes(name)) assert.match(s, lang === 'nl' ? /de les .+ van de module / : /[Tt]he lesson .+ in the module /, `${lang} ${l.id}: ${s}`);
+      }
+    }
+  }
+});
+
+// perf.rhythm names lessons of other modules between brackets after the module or course name, or in quotes.
+test('the lesson titles perf.rhythm points to are lessons of an open module', async () => {
+  const open = MODULES.filter((m) => !m.coming);
+  for (const [lang, pointed] of [['nl', ['Na een slechte week komt een betere', 'Signaal en ruis in het overleg', 'Beslissen onder druk', 'Hoshin kanri en catchball', 'Een cijfer zonder definitie is een mening', 'Doelen waar mensen in geloven', 'Kiezen en schrappen']],
+    ['en', ['After a bad week comes a better one', 'Signals and noise in the review', 'Deciding under pressure', 'Hoshin kanri and catchball', 'A number without a definition is an opinion', 'Targets people believe', 'Choosing and retiring numbers']]]) {
+    const titles = new Set((await Promise.all(open.map(async (m) => (await loadModule(m.subject, m.id, lang)).lessons))).flat().map((l) => l.title));
+    const text = JSON.stringify((await loadModule('perf', 'perf.rhythm', lang)).lessons);
+    for (const t of pointed) {
+      assert.ok(text.includes(t), `${lang}: no longer named: ${t}`);
+      assert.ok(titles.has(t), `${lang}: no lesson "${t}"`);
+    }
+  }
+});
+
+// The sentence that keeps the handover in Formats from contradicting the rhythm lesson (perf wiring, W5).
+test('handing over the chair in pm.formats.governance is scoped to a meeting you lead yourself', async () => {
+  for (const [lang, sentence] of [['nl', 'een prestatieoverleg van de lijn zit de lijnmanager zo vroeg mogelijk voor, liefst vanaf de eerste keer.'], ['en', 'the line manager chairs a performance review of the line as early as possible, preferably from the first time.']]) {
+    const l = (await loadModule('pm', 'pm.formats', lang)).lessons.find((x) => x.id === 'pm.formats.governance');
+    assert.equal(strings(l.teach).join('\n').split(sentence).length, 2, lang);
+  }
+});
+
 // perf.dashboards names lessons by their title alone, in quotes, also outside its own module.
 test('the lesson titles perf.dashboards quotes are lessons of an open module', async () => {
-  for (const [lang, quoted] of [['nl', ['Kiezen en schrappen', 'Een grafiek met grenzen lezen', 'Een prestatiebord dat stuurt', 'Van wie is dit dashboard?', 'Waar leg je de actiegrens?']], ['en', ['Choosing and retiring numbers', 'Reading a chart with limits', 'A performance board that steers', 'Whose dashboard is it?', 'Where do you set the action line?']]]) {
+  for (const [lang, quoted] of [['nl', ['Kiezen en schrappen', 'Een grafiek met grenzen lezen', 'Een prestatiebord dat stuurt', 'Van wie is dit dashboard?', 'Waar leg je de actiegrens?', 'Tien minuten aan het bord']], ['en', ['Choosing and retiring numbers', 'Reading a chart with limits', 'A performance board that steers', 'Whose dashboard is it?', 'Where do you set the action line?', 'Ten minutes at the board']]]) {
     const open = MODULES.filter((m) => !m.coming);
     const titles = new Set((await Promise.all(open.map(async (m) => (await loadModule(m.subject, m.id, lang)).lessons))).flat().map((l) => l.title));
     const text = JSON.stringify((await loadModule('perf', 'perf.dashboards', lang)).lessons);

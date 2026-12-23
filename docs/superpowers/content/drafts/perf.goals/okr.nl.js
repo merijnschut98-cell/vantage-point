@@ -215,7 +215,7 @@ export default {
           id: 'checkin',
           title: 'De wekelijkse check-in',
           teach: [
-            'Een set die je in januari schrijft en in april leest, stuurt niets. Spreek een korte check-in af, bijvoorbeeld wekelijks: waar staat elk cijfer, wat hebben we geprobeerd, wat doen we nu, wie heeft hulp nodig?\n\nGebruik het overleg dat het team al heeft. Hoe je dat doet, hoort bij de module Ritme en overleg. De check-in is geen verslag aan de baas: hier past het team zijn acties aan.',
+            'Een set die je in januari schrijft en in april leest, stuurt niets. Spreek een korte check-in af, bijvoorbeeld wekelijks: waar staat elk cijfer, wat hebben we geprobeerd, wat doen we nu, wie heeft hulp nodig?\n\nGebruik het overleg dat het team al heeft. Hoe zo’n overleg een vaste agenda en actielijst krijgt, staat in de les Een ritme dat blijft draaien van de module Ritme en overleg. De check-in is geen verslag aan de baas: hier past het team zijn acties aan.',
           ],
           why: [
             'Feedback is een van de voorwaarden waaronder doelen werken, zoals niveau 2 van het eerste onderwerp laat zien. In de check-in krijgt het team die.',

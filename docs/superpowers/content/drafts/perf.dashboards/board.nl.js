@@ -80,7 +80,7 @@ export default {
           title: 'Normaal of niet',
           teach: [
             'Op een goed bord zie je in één oogopslag wat normaal is en wat niet. Normaal: het loopt zoals afgesproken. Afwijkend: het plan is niet gehaald, er ontbreekt iets of iets is gevaarlijk.\n\nTeams kleuren dat vaak groen en rood. Zet er een woord of teken bij, want niet iedereen ziet die twee kleuren goed uit elkaar.',
-            'Rood zegt alleen dat het niet volgens plan is. Het zegt niet waardoor, en ook niet dat iemand iets fout deed.\n\nGevaar staat hier los van. Kan er iemand gewond raken, dan ga je meteen naar de leidinggevende op de vloer, ook als het hele bord groen is. Wat je bij rood opschrijft, leer je in “Een prestatiebord dat stuurt”. De kleuren van een project staan in “Eerlijke status”. De volgorde van een dagstart hoort bij de module Ritme en overleg.',
+            'Rood zegt alleen dat het niet volgens plan is. Het zegt niet waardoor, en ook niet dat iemand iets fout deed.\n\nGevaar staat hier los van. Kan er iemand gewond raken, dan ga je meteen naar de leidinggevende op de vloer, ook als het hele bord groen is. Wat je bij rood opschrijft, leer je in “Een prestatiebord dat stuurt”. De kleuren van een project staan in “Eerlijke status”. De volgorde van een dagstart leer je in “Tien minuten aan het bord”.',
           ],
           why: [
             'Een team heeft weinig tijd aan het bord. Wat afwijkt moet vanzelf opvallen, zodat het gesprek daarheen gaat.',

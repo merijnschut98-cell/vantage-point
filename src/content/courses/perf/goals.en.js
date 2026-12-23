@@ -1432,7 +1432,7 @@ export default {
      "title": "Breakthrough or daily work",
      "teach": [
       "Hoshin kanri, Japanese for roughly “direction management” and in English often called policy deployment, grew in Japanese companies in the 1960s as part of total quality control (TQC). The book Hoshin Kanri, edited by Yoji Akao (English edition 1991), is a standard reference.",
-      "It separates two kinds of work: a few breakthrough objectives that need a real change this year, and daily management, keeping the normal work at its standard. Some books plan breakthroughs over several years; this year’s objectives are then a slice of them.\n\nThe daily side belongs to the module Rhythm and reviews. Your decision: does this goal need a new way of working, or only a steady one?"
+      "It separates two kinds of work: a few breakthrough objectives that need a real change this year, and daily management, keeping the normal work at its standard. Some books plan breakthroughs over several years; this year’s objectives are then a slice of them.\n\nThe daily side starts with the daily start: see the lesson Ten minutes at the board in the module Rhythm and reviews. Your decision: does this goal need a new way of working, or only a steady one?"
      ],
      "why": [
       "Companies wanted the few changes that mattered to get attention without the daily work slipping. A method with two tracks does that.",
@@ -2686,7 +2686,7 @@ export default {
      "id": "rhythm",
      "title": "A page without a rhythm",
      "teach": [
-      "A page that is written in January and opened in December is a poster. Agree before you start when the dashboard is reviewed, by whom, and what may change.\n\nThen weigh how a red figure is received. If it brings blame, people can learn to report green. The meetings belong to the module Rhythm and reviews."
+      "A page that is written in January and opened in December is a poster. Agree before you start when the dashboard is reviewed, by whom, and what may change.\n\nThen weigh how a red figure is received. If it brings blame, people can learn to report green. How such meetings connect is in the lesson A rhythm that keeps running in the module Rhythm and reviews."
      ],
      "why": [
       "Goal-setting research names feedback as a condition. Without a review there is little of it, and the page cannot be corrected while it matters."
@@ -3186,7 +3186,7 @@ export default {
      "id": "checkin",
      "title": "The weekly check-in",
      "teach": [
-      "A set that is written in January and read in April steers nothing. Agree a short check-in, for example weekly: where is each figure, what did we try, what do we do next, who needs help?\n\nUse the meeting the team already has. How to do that belongs to the module Rhythm and reviews. The check-in is not a report to the boss: it is where the team changes its actions."
+      "A set that is written in January and read in April steers nothing. Agree a short check-in, for example weekly: where is each figure, what did we try, what do we do next, who needs help?\n\nUse the meeting the team already has. How such a meeting gets a fixed agenda and an action list is in the lesson A rhythm that keeps running in the module Rhythm and reviews. The check-in is not a report to the boss: it is where the team changes its actions."
      ],
      "why": [
       "Feedback is one of the conditions under which goals work, as level 2 of the first topic shows. The check-in is where the team gets it."
@@ -4370,7 +4370,7 @@ export default {
      "id": "rhythm",
      "title": "Next to the daily rhythm",
      "teach": [
-      "Tier meetings, which belong to the module Rhythm and reviews, handle today’s problems. The WIG session works on one change. Our advice: keep the agendas apart, and attach the session to a moment people already have. If the daily meeting already follows the goal well, add only the weekly promise.",
+      "Tier meetings, like the daily start in the lesson Ten minutes at the board in the module Rhythm and reviews, handle today’s problems. The WIG session works on one change. Our advice: keep the agendas apart, and attach the session to a moment people already have. If the daily meeting already follows the goal well, add only the weekly promise.",
       "A hoshin breakthrough (cascade topic) is chosen across levels, with catchball. A WIG can be the team’s share of it. The authors also say senior leaders may veto team WIGs but not dictate them."
      ],
      "why": [
