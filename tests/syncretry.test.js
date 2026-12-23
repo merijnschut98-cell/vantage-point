@@ -49,12 +49,12 @@ function rig({ answer = ok, written = { ok: true, written: true, rev: 'r1' } } =
   return { env, syncer, pass, pending };
 }
 
-test('after a passing failure: again after 60 s, then 2, 4, 8 and 15 minutes, and no longer', async () => {
-  assert.deepEqual(RETRY_SECONDS, [60, 120, 240, 480, 900]);
+test('after a passing failure: again after 8 s, then 1, 2, 4, 8 and 15 minutes, and no longer', async () => {
+  assert.deepEqual(RETRY_SECONDS, [8, 60, 120, 240, 480, 900]);
   const r = rig({ answer: net });
   await r.syncer.syncNow();
   const seen = [];
-  for (let i = 0; i < 7; i += 1) {
+  for (let i = 0; i < 8; i += 1) {
     const [wait] = r.pending();
     assert.equal(r.pending().length, 1);
     seen.push(wait);
@@ -63,28 +63,28 @@ test('after a passing failure: again after 60 s, then 2, 4, 8 and 15 minutes, an
     await r.pass(1);
     assert.equal(r.env.pulls, i + 2);
   }
-  assert.deepEqual(seen, [60, 120, 240, 480, 900, 900, 900]);
+  assert.deepEqual(seen, [8, 60, 120, 240, 480, 900, 900, 900]);
 });
 
 test('every passing reason is retried: network, a passing pull or push, a row that kept changing', async () => {
   for (const env of [{ answer: net }, { answer: { ok: false, error: 'pull', passing: true } }, { written: { ok: false, error: 'push', passing: true } }, { written: { ok: true, written: false, rev: null } }]) {
     const r = rig(env);
     assert.equal((await r.syncer.syncNow()).ok, false);
-    assert.deepEqual(r.pending(), [60], JSON.stringify(env));
+    assert.deepEqual(r.pending(), [8], JSON.stringify(env));
   }
 });
 
-test('a success ends it and the next failure starts at 60 s again', async () => {
+test('a success ends it and the next failure starts at 8 s again', async () => {
   const r = rig({ answer: net });
   await r.syncer.syncNow();
-  await r.pass(60000);
-  assert.deepEqual(r.pending(), [120]);
+  await r.pass(8000);
+  assert.deepEqual(r.pending(), [60]);
   r.env.answer = ok;
-  await r.pass(120000);
+  await r.pass(60000);
   assert.deepEqual(r.pending(), []);
   r.env.answer = net;
   await r.syncer.syncNow({ by: 'auto' });
-  assert.deepEqual(r.pending(), [60]);
+  assert.deepEqual(r.pending(), [8]);
 });
 
 test('what only the user can solve is never retried', async () => {
@@ -102,12 +102,12 @@ test('what only the user can solve is never retried', async () => {
 });
 
 test('the user, or coming back, starts the count again; a change on the device does not', async () => {
-  for (const [by, wait] of [['user', 60], ['return', 60], ['auto', 240]]) {
+  for (const [by, wait] of [['user', 8], ['return', 8], ['auto', 120]]) {
     const r = rig({ answer: net });
     await r.syncer.syncNow();
+    await r.pass(8000);
     await r.pass(60000);
-    await r.pass(120000);
-    assert.deepEqual(r.pending(), [240]);
+    assert.deepEqual(r.pending(), [120]);
     await r.syncer.syncNow({ by });
     assert.deepEqual(r.pending(), [wait], by);
   }
@@ -118,7 +118,7 @@ test('never two attempts at once: a call during the retry joins it, and no timer
   await r.syncer.syncNow();
   let release;
   r.env.gate = new Promise((res) => { release = res; });
-  await r.pass(60000);
+  await r.pass(8000);
   assert.equal(r.env.pulls, 2);
   const joined = r.syncer.syncNow({ by: 'auto' });
   assert.deepEqual(r.pending(), []);
@@ -127,7 +127,7 @@ test('never two attempts at once: a call during the retry joins it, and no timer
   release();
   await joined;
   await settle();
-  assert.deepEqual(r.pending(), [120]);
+  assert.deepEqual(r.pending(), [60]);
 });
 
 test('signing out, sync off or another account: no timer is left', async () => {
@@ -151,10 +151,10 @@ test('a failure while sync is off plans nothing, and a change of state does not 
   // The first sync after the code failed, and then sync is switched on.
   r.env.on = true;
   r.syncer.check();
-  assert.deepEqual(r.pending(), [60]);
-  await r.pass(40000);
+  assert.deepEqual(r.pending(), [8]);
+  await r.pass(5000);
   r.syncer.check();
-  assert.deepEqual(r.pending(), [20]);
+  assert.deepEqual(r.pending(), [3]);
 });
 
 test('a hidden app makes no retry; visible again it is planned again', async () => {
@@ -170,7 +170,7 @@ test('a hidden app makes no retry; visible again it is planned again', async () 
   assert.deepEqual(r.pending(), []);
   r.env.visible = true;
   r.syncer.check();
-  assert.deepEqual(r.pending(), [60]);
+  assert.deepEqual(r.pending(), [8]);
 });
 
 test('a timer that fires in a hidden or switched-off app sends nothing, even when nobody said so', async () => {
@@ -206,7 +206,7 @@ test('a server that asks to wait is obeyed: by the retry, by coming back and by 
 });
 
 test('a very long or a short wait: at most a day, never sooner than the pause', async () => {
-  for (const [wait, expected] of [[1e9, 86400], [5, 60]]) {
+  for (const [wait, expected] of [[1e9, 86400], [5, 8]]) {
     const r = rig({ answer: { ok: false, error: 'pull', passing: true, wait } });
     await r.syncer.syncNow();
     assert.deepEqual(r.pending(), [expected]);
@@ -227,6 +227,25 @@ test('a follow-up asked for during an attempt keeps who asked: coming back does 
   assert.deepEqual(r.pending(), [300]);
 });
 
+test('a clock that is set back ends a wait instead of making it hours longer', async () => {
+  const r = rig({ answer: { ok: false, error: 'pull', passing: true, wait: 90 } });
+  r.env.clock = 1e12;
+  await r.syncer.syncNow();
+  r.env.clock -= 5 * 3600000;
+  await r.syncer.syncNow({ by: 'return' });
+  assert.equal(r.env.pulls, 2);
+});
+
+test('a clock that is set back does not come back as a wait of hours after the next failure', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: 1.8e12 });
+  let headers = { 'retry-after': '90' };
+  const { cloud } = await realCloud(t, () => json(503, {}, headers), { expiresIn: 1e6 });
+  assert.equal((await cloud.pull()).wait, 90);
+  headers = {};
+  t.mock.timers.setTime(1.8e12 - 5 * 3600000);
+  assert.equal((await cloud.pull()).wait, undefined);
+});
+
 // app.js cannot be loaded here (it starts the app), so its wiring is read as text.
 test('app.js gives the syncer what a retry depends on, and looks again after every write and when hidden', () => {
   const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8').replace(/^\s*\/\/.*$|\s\/\/ .*$/gm, '').replace(/\s+/g, ' ');
@@ -244,7 +263,7 @@ const stub = (answer) => {
 const cloudOn = (client) => createCloud({ load: async () => ({ createClient: () => client }) });
 
 test('pull and push say whether the reason passes: by the status of the answer', async () => {
-  for (const [status, passing] of [[0, true], [408, true], [425, true], [429, true], [500, true], [503, true], [504, true], [522, true], [400, false], [401, false], [403, false], [404, false], [409, false], [413, false]]) {
+  for (const [status, passing] of [[0, true], [408, true], [425, true], [429, true], [500, true], [503, true], [504, true], [522, true], [400, false], [401, true], [403, false], [404, false], [409, false], [413, false]]) {
     const c = cloudOn(stub({ data: null, error: { code: 'x', message: 'x' }, status }));
     for (const res of [await c.pull(), await c.push({}), await c.push({}, 'r')]) assert.equal(res.passing, passing, `status ${status}`);
   }
@@ -297,6 +316,29 @@ test('a rate-limited token refresh: the server is asked once, the session stays,
   assert.ok(res.wait > 200 && res.wait <= 300, String(res.wait));
   assert.equal(seen.length, 1, 'the client tries again by itself; those tries stay on the device');
   assert.ok(m.has(KEY), 'the session is kept');
+});
+
+// "Turn off sync" waits 3 seconds for the sign-out. With a token that has run out and a server that does not renew it,
+// the client goes on for 25 seconds, and then signs out whatever session it finds.
+test('a sign-in while an old sign-out still tries keeps its session', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: Date.now() });
+  const quiet = [console.error, console.warn];
+  console.error = () => {}; console.warn = () => {};
+  t.after(() => { [console.error, console.warn] = quiet; });
+  const { cloud, m } = await realCloud(t, (url) => {
+    if (url.includes('refresh_token')) return json(429, {});
+    if (url.includes('/logout')) return new Response(null, { status: 204 });
+    return json(200, { access_token: 'x.y.new', refresh_token: 'new', token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: 'u1', email: 'me@example.com' } });
+  }, { expiresIn: -10 });
+  const pass = async (s) => { for (let i = 0; i < s; i += 1) { await settle(); t.mock.timers.tick(1000); } };
+  cloud.signOut();
+  await pass(3);
+  m.delete(KEY); // what the app does after the 3 seconds
+  await pass(5);
+  const signedIn = cloud.verify('me@example.com', '123456');
+  await pass(40);
+  assert.equal((await signedIn).ok, true);
+  assert.equal(JSON.parse(m.get(KEY) || '{}').refresh_token, 'new');
 });
 
 // The `online` event during an attempt that is failing. The network is not usable yet, so the client's own tries all

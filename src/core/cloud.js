@@ -43,8 +43,10 @@ export async function authFetch(input, init) {
 }
 
 // What passes without the user doing anything: no answer at all, a timeout, a
-// rate limit, a server that is broken. Any other answer is a refusal.
-const passes = (status) => !status || status === 408 || status === 425 || status === 429 || status >= 500;
+// rate limit, a server that is broken. Also 401: on a device whose clock is
+// behind, the token has run out before the client knows, and is renewed later.
+// It never ends the session. Any other answer is a refusal.
+const passes = (status) => !status || status === 401 || status === 408 || status === 425 || status === 429 || status >= 500;
 
 // Seconds from a Retry-After header (a number or a date), or null. A rate limit
 // without one is a minute.
@@ -65,19 +67,23 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
   // Until when the server asked to be left alone. The client retries a failed
   // token refresh by itself within the attempt: during a wait those tries get
   // their answer here and never leave the device.
-  let quietUntil = 0;
-  let refreshQuietUntil = 0;
+  const NONE = { from: 0, until: 0 };
+  let quiet = NONE;
+  let refreshQuiet = NONE;
+  // Seconds left; none when the clock was set back to before it was asked.
+  const left = (q) => (Date.now() >= q.from && Date.now() < q.until ? Math.ceil((q.until - Date.now()) / 1000) : 0);
   const politeFetch = async (input, init) => {
-    if (isRefresh(input) && Date.now() < refreshQuietUntil) return new Response(null, { status: 503 });
+    if (isRefresh(input) && left(refreshQuiet)) return new Response(null, { status: 503 });
     const res = await authFetch(input, init);
     const wait = res.ok ? null : retryAfter(res);
     if (wait) {
-      quietUntil = Math.max(quietUntil, Date.now() + wait * 1000);
-      if (isRefresh(input)) refreshQuietUntil = Date.now() + wait * 1000;
+      const asked = { from: Date.now(), until: Date.now() + wait * 1000 };
+      if (wait > left(quiet)) quiet = asked;
+      if (isRefresh(input)) refreshQuiet = asked;
     }
     return res;
   };
-  const waited = () => (quietUntil > Date.now() ? { wait: Math.ceil((quietUntil - Date.now()) / 1000) } : {});
+  const waited = () => (left(quiet) ? { wait: left(quiet) } : {});
   // A failed table call, with whether trying again by itself makes sense.
   const refusal = (name, error, status) => ({ ok: false, error: name, detail: error.message, passing: passes(status), ...waited() });
   const get = async () => {
@@ -92,6 +98,9 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
     return client;
   };
   const user = async (c) => ((await c.auth.getSession()).data.session || {}).user || null;
+  // The sign-out that is still running. With a token that has run out and no answer the client goes on for 25 seconds,
+  // longer than the app waits, and at the end it removes whatever session is stored then.
+  let signingOut = null;
   const safely = async (fn) => {
     try { return await fn(); } catch (e) { return { ok: false, error: 'network', detail: String(e && e.message) }; }
   };
@@ -129,6 +138,8 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
       const token = cleanCode(code);
       if (!token) return { ok: false, error: 'code' };
       const c = await get();
+      // Or it would remove the session that this code gives. Never longer than 30 seconds: a request can hang.
+      if (signingOut) await Promise.race([signingOut, new Promise((r) => { setTimeout(r, 30000); })]);
       const { data, error } = await c.auth.verifyOtp({ email: addr, token, type: 'email' });
       if (error) return { ok: false, error: rateLimited(error) ? 'rate' : 'code', detail: error.message };
       const s = data && data.session;
@@ -173,7 +184,10 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
     }),
     signOut: () => safely(async () => {
       const c = await get();
-      await c.auth.signOut({ scope: 'local' }); // other devices stay signed in
+      const leaving = c.auth.signOut({ scope: 'local' }); // other devices stay signed in
+      const over = () => { signingOut = null; };
+      signingOut = Promise.resolve(leaving).then(over, over);
+      await leaving;
       // The client reports a failed request but may have dropped the session all the same: look, do not guess.
       return (await user(c)) ? { ok: false, error: 'signout' } : { ok: true };
     }),

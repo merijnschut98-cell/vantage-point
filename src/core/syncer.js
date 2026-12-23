@@ -7,10 +7,11 @@ const PUSH_DELAY = 3000;
 const WRITE_TRIES = 3;
 export const RESEND_SECONDS = 60;
 export const CODE_WINDOW_MS = 3600000;
-// The pauses before the next try after a failure that passes without the user; the last one repeats. A minute first:
-// most of what fails is over by then, and the client keeps the answer of a failed token refresh for that long. At most
-// a quarter of an hour: an app left open through a long outage asks four times an hour and is still soon back in step.
-export const RETRY_SECONDS = [60, 120, 240, 480, 900];
+// The pauses before the next try after a failure that passes without the user; the last one repeats. Eight seconds
+// first: a phone that wakes up often has no usable network for a moment, and says nothing when it has. Then a minute:
+// the client keeps the answer of a failed token refresh for that long. At most a quarter of an hour: an app left open
+// through a long outage asks four times an hour and is still soon back in step.
+export const RETRY_SECONDS = [8, 60, 120, 240, 480, 900];
 // A server that asks to wait is obeyed, but never for longer than a day (a timer cannot run much past three weeks).
 const WAIT_MAX_MS = 86400000;
 // Who asked for a sync. The later one of the list wins when two share an attempt.
@@ -47,8 +48,8 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
     if (timer) cancel(timer);
     timer = null;
   };
-  // Still to be obeyed. A clock that was set back far does not hold sync for longer than a wait can be.
-  const held = () => !!wanted && wanted.who === account() && now() < wanted.notBefore && wanted.notBefore - now() <= WAIT_MAX_MS;
+  // Still to be obeyed. A clock that was set back to before the failure says nothing about the wait: then it is over.
+  const held = () => !!wanted && wanted.who === account() && now() >= wanted.at && now() < wanted.notBefore;
   // Plans the retry from the moment of the failure, so planning it again does not push it back.
   function arm() {
     stopRetry();
@@ -380,7 +381,13 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
     const s = getState();
     const login = !!(s.settings.syncOn || s.settings.syncEmail);
     closing = true;
-    if (!write(freshState(s, email, now()))) { write(s); closing = false; return false; }
+    if (!write(freshState(s, email, now()))) {
+      write(s);
+      closing = false;
+      // Those two writes cancelled a push that was waiting.
+      if (s.settings.syncOn) syncer.changed?.();
+      return false;
+    }
     if (email === '' && login) await Promise.race([cloud.signOut(), wait(3000)]);
     await Promise.race([tidy(), wait(3000)]);
     restart();

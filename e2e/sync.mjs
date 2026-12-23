@@ -3,10 +3,10 @@
 // browser's requests for the project's address are handed to the fake (Playwright route, after the policy has
 // allowed them), every other foreign request is cut off, and no foreign host name resolves at all.
 // Two phones on one account, in order: sign in with a code and the first sync; a second device joins and changes
-// something; offline and back; a server that asks to wait; a hidden app; an expired token refreshed; the network
-// coming back during a failing attempt; signing out; a login that was ended elsewhere. At the end: no token and no
-// address in the console.
-// Run: node e2e/sync.mjs (about 40 s)
+// something; offline and back; a server that asks to wait; a hidden app; an expired token refreshed, and a rate limit on
+// that; the network coming back during a failing attempt; signing out; a login that was ended elsewhere. At the end: no
+// token and no address in the console.
+// Run: node e2e/sync.mjs (about 45 s)
 import http from 'node:http';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
@@ -100,7 +100,8 @@ const serviceUrl = `http://localhost:${service.address().port}`;
 
 // ---- the phones ----
 const app = await startServer();
-const launch = { args: ['--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost'] };
+// No proxy: with HTTPS_PROXY set the proxy resolves the names, past the rule.
+const launch = { args: ['--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost', '--no-proxy-server'] };
 const browser = fs.existsSync('/opt/pw-browsers/chromium') && !process.env.PLAYWRIGHT_BROWSERS_PATH
   ? await playwright.chromium.launch({ ...launch, executablePath: '/opt/pw-browsers/chromium' })
   : await playwright.chromium.launch(launch);
@@ -231,16 +232,19 @@ try {
   await show(one, false);
   await until('visible again, it syncs', async () => !(await status(one)).error);
 
-  // And while visible: the same error is over after a minute, without a tap.
+  // And while visible: tried again after 8 seconds, then after a minute, without a tap.
   await quiet();
   fake.fail = { status: 500 };
   await syncNow(one);
   await until('the server error shows again', async () => (await status(one)).error === 'pull');
-  fake.fail = null;
   mark = requests(one).length;
-  await pass(one, 50);
-  check(requests(one).length === mark, 'a retry before the minute');
-  await pass(one, 15);
+  await pass(one, 10);
+  await until('the first retry', () => requests(one).length === mark + 1);
+  await quiet();
+  fake.fail = null;
+  await pass(one, 35);
+  check(requests(one).length === mark + 1, 'a second retry before the minute');
+  await pass(one, 30);
   await until('after a minute it syncs by itself', async () => !(await status(one)).error);
 
   // An access token that has run out is refreshed with the stored refresh token, and the new one is used.
@@ -254,6 +258,20 @@ try {
   const after = await session(two);
   check(after.refresh_token !== before.refresh_token && after.access_token !== before.access_token, 'the stored session was not renewed');
   check((await stored(two)).settings.syncOn, 'an expired token switched sync off');
+
+  // A rate limit on that refresh, with a wait: asked once, the login stays, and after the wait it goes on by itself.
+  await two.page.evaluate(([k]) => { const s = JSON.parse(localStorage.getItem(k)); s.expires_at = Math.floor(Date.now() / 1000) - 60; localStorage.setItem(k, JSON.stringify(s)); }, [SESSION_KEY]);
+  fake.fail = { status: 429, retryAfter: 90 };
+  mark = requests(two).length;
+  await two.page.reload();
+  await two.page.waitForFunction(() => window.__app);
+  await pass(two, 45);
+  await until('the rate limit shows', async () => (await status(two)).error === 'network');
+  check(requests(two).length === mark + 1, `a rate-limited refresh: ${requests(two).length - mark} requests`);
+  check(!!(await session(two)) && (await stored(two)).settings.syncOn, 'a rate limit ended the login');
+  fake.fail = null;
+  await pass(two, 130);
+  await until('after the rate limit it syncs by itself', async () => (await status(two)).lastSync && !(await status(two)).error);
 
   // The network comes back during an attempt that is failing: the token has run out, the client's own tries all fail,
   // and it then answers from memory for a minute. A later try still gets through, without a tap.
