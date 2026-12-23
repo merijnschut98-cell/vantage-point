@@ -174,7 +174,7 @@ export default {
           pictures: [{ id: 'world.money.weights', alt: 'Balken met het gewicht van vijf uitgaven in de prijsindex van 2026.' }],
           title: 'Een kar met gewichten',
           teach: [
-            'Elke maand berekent het CBS de consumentenprijsindex, de CPI. Dat is de prijs van een grote denkbeeldige kar met alles wat huishoudens kopen, vaak het mandje genoemd.\n\nElke uitgave krijgt een gewicht. Eten weegt in 2026 ongeveer 11 procent, gas en stroom ruim 3 procent (stand december 2026). Elk jaar worden de gewichten bijgewerkt.',
+            'Elke maand berekent het CBS de consumentenprijsindex, de CPI. Dat is de prijs van een grote denkbeeldige kar met alles wat huishoudens kopen, vaak het mandje genoemd. Een bedrag met dit cijfer laten meestijgen heet indexeren.\n\nElke uitgave krijgt een gewicht: dat is de weging. Eten weegt in 2026 ongeveer 11 procent, gas en stroom ruim 3 procent (stand december 2026). Elk jaar worden de gewichten bijgewerkt.',
             'De prijzen komen vooral uit bestanden die winkels zelf sturen, met per artikel de prijs en het aantal verkochte stuks. Ook verzamelen computers prijzen van websites. Prijsopnemers met een klembord in de winkel zijn er sinds 2020 niet meer.',
           ],
           why: [
@@ -356,7 +356,7 @@ export default {
           id: 'chain',
           title: 'Van rente naar prijs',
           teach: [
-            'Gaat de rente omhoog, dan worden leningen en hypotheken duurder en levert sparen meer op. Huishoudens en bedrijven kopen en investeren minder, en verkopers kunnen hun prijzen moeilijker verhogen.\n\nHet werkt ook via verwachtingen: wie gelooft dat de inflatie terugkomt naar 2 procent, vraagt een kleinere loonsverhoging en verhoogt zijn prijzen minder. En vaak wordt de euro sterker, waardoor spullen uit het buitenland goedkoper worden.',
+            'Gaat de rente omhoog, dan worden leningen en hypotheken duurder en levert sparen meer op. Huishoudens en bedrijven kopen en investeren minder, en verkopers kunnen hun prijzen moeilijker verhogen. Die weg heet transmissie.\n\nHet werkt ook via verwachtingen: wie gelooft dat de inflatie terugkomt naar 2 procent, vraagt een kleinere loonsverhoging en verhoogt zijn prijzen minder. En vaak stijgt de wisselkoers van de euro, waardoor spullen uit het buitenland goedkoper worden.',
           ],
           why: ['Prijzen volgen de vraag. Kopen mensen minder, dan raakt een verkoper met een hoge prijs sneller klanten kwijt.'],
           simpler: ['Denk aan een drukke markt. Komen er minder kopers, dan durft de kraamhouder zijn prijs niet meer te verhogen. Zo werkt een hogere rente: minder geld om uit te geven.'],
@@ -524,7 +524,7 @@ export default {
           title: 'Waar kwam het vandaan',
           teach: [
             'Over 2021 en 2022 zijn economen het niet eens. Eén studie bij de ECB wijst vooral naar schokken in het aanbod, met energie en voedsel voorop. Een andere, gemaakt voor een congres van diezelfde ECB, wijst juist vooral naar onverwacht sterke vraag.\n\nIMF-onderzoekers keken naar iets anders: waar het extra geld terechtkwam. Bijna de helft van de prijsstijging in de eurozone sinds begin 2022 ging naar hogere winsten, de rest vooral naar duurdere invoer en naar lonen.',
-            'Een tweederonde-effect is als de eerste schok doorwerkt: hogere prijzen leiden tot hogere looneisen, en die weer tot hogere prijzen. Blijft dat rondgaan, dan heet het een loon-prijsspiraal. Of en hoe snel dat gebeurt, is per periode anders.',
+            'Een tweederonde-effect is als de eerste schok doorwerkt: hogere prijzen leiden tot hogere looneisen, en die weer tot hogere prijzen. Blijft dat rondgaan, dan heet het een loon-prijsspiraal. Ook de inflatieverwachting, wat mensen denken dat prijzen gaan doen, telt mee. Of en hoe snel dit gebeurt, is per periode anders.',
           ],
           why: [
             'Wie de oorzaak anders ziet, kiest een ander middel: rente, prijsplafond, loonafspraken of wachten.',
@@ -756,7 +756,7 @@ export default {
           q: 'Welke uitspraken over een hypotheek kloppen? Kies alle juiste.',
           kind: 'all',
           hint: 'Vraag per zin wat de bank en de lener elkaar beloven.',
-          options: ['Een vaste rente daalt mee met de markt', 'Het huis dient als onderpand voor de bank', 'Rente trek je af, ongeacht hoe je aflost', 'De rentevaste periode houdt je rente tijdelijk gelijk'],
+          options: ['Het huis dient als onderpand voor de bank', 'Een vaste rente daalt mee met de markt', 'De rentevaste periode houdt je rente tijdelijk gelijk', 'Rente trek je af, ongeacht hoe je aflost'],
           answers: ['Het huis dient als onderpand voor de bank', 'De rentevaste periode houdt je rente tijdelijk gelijk'],
           why: 'Het huis is de zekerheid en de vaste periode houdt de rente gelijk. Voor renteaftrek gelden voorwaarden aan de manier van aflossen.',
         },
@@ -817,7 +817,7 @@ export default {
           id: 'income',
           title: 'Wat erin gaat en eruit',
           teach: [
-            'Je kent je loonstrook en je bankafschrift. De overheid heeft ze ook, alleen groter. In 2025 kwam er €510 miljard binnen, vooral belastingen en premies, en ging er €529 miljard uit. Bijna de helft daarvan waren sociale uitkeringen.\n\nOp Prinsjesdag legt het kabinet in de Miljoenennota voor wat het volgend jaar wil uitgeven en ontvangen.',
+            'Je kent je loonstrook en je bankafschrift. De overheid heeft ze ook, alleen groter. In 2025 kwam er €510 miljard binnen, vooral belastingen en premies, en ging er €529 miljard uit. Bijna de helft daarvan waren sociale uitkeringen.\n\nOp Prinsjesdag legt het kabinet de begroting voor. In de Miljoenennota staat wat het volgend jaar wil uitgeven en ontvangen.',
           ],
           why: ['De Tweede en de Eerste Kamer moeten de begroting goedkeuren. Daarom staat het plan vooraf op papier, zodat duidelijk is waar het geld heen gaat.'],
           simpler: ['Zie het als de kassabon van het hele land voor één jaar: bovenaan wat er binnenkomt, daaronder waar het naartoe gaat.'],
@@ -827,7 +827,7 @@ export default {
           id: 'gap',
           title: 'De badkuip',
           teach: [
-            'Geef je meer uit dan je ontvangt, dan is er een tekort. In 2025 was dat €18,9 miljard. De schuld is iets anders: alles wat er nog openstaat, eind 2025 €524 miljard.\n\nDenk aan een badkuip. Het tekort is het water dat dit jaar uit de kraan komt, de schuld is hoe vol het bad staat. Een overschot laat water weglopen.',
+            'Geef je meer uit dan je ontvangt, dan is er een tekort. In 2025 was dat €18,9 miljard. De overheidsschuld is iets anders: alles wat er nog openstaat, eind 2025 €524 miljard.\n\nDenk aan een badkuip. Het tekort is het water dat dit jaar uit de kraan komt, de schuld is hoe vol het bad staat. Een overschot laat water weglopen.',
           ],
           why: ['Een tekort is gemeten over een periode, een schuld op een moment. Door ze te verwarren klinkt nieuws vaak erger of rooskleuriger dan het is.'],
           simpler: ['Je kunt in januari meer uitgeven dan je verdient: dat is het tekort van die maand. Wat je daarna nog moet betalen op je rekening, is je schuld.'],
@@ -1134,7 +1134,7 @@ export default {
           pictures: [{ id: 'world.money.greece', alt: 'Twee lijnen voor Griekenland: de schuld in euro’s blijft ongeveer gelijk en de schuldquote daalt.' }],
           title: 'Rente tegen groei',
           teach: [
-            'Een schuld is draaglijk als je haar kunt blijven herfinancieren zonder dat ze uit de hand loopt. Een vuistregel: kijk naar de rente naast de groei.\n\nGroeit de economie in geld harder dan de rente, dan kan de schuldquote dalen, ook met een klein tekort. Is de rente hoger, dan rolt de sneeuwbal de andere kant op. In Griekenland bleef de schuld in euro’s van 2020 tot 2025 ongeveer gelijk, terwijl de schuldquote flink daalde.',
+            'Bij de houdbaarheid van een schuld is de vraag: kun je haar blijven herfinancieren zonder dat ze uit de hand loopt? Een vuistregel: kijk naar de rente naast de groei.\n\nGroeit de economie in geld harder dan de rente, dan kan de schuldquote dalen, ook met een klein tekort. Is de rente hoger, dan rolt de sneeuwbal de andere kant op. In Griekenland bleef de schuld in euro’s van 2020 tot 2025 ongeveer gelijk, terwijl de schuldquote flink daalde.',
           ],
           why: ['De rente vergroot de teller, de groei de noemer. Wat harder gaat, bepaalt of de breuk kleiner of groter wordt.'],
           simpler: ['Je studieschuld weegt minder zwaar als je salaris sneller stijgt dan de rente. Zo werkt het ook bij een land.'],
@@ -1164,7 +1164,7 @@ export default {
           id: 'print',
           title: 'Gewoon geld bijmaken?',
           teach: [
-            'Waarom betaalt de staat niet met nieuw geld? In de eurozone mag de centrale bank niet rechtstreeks bij staten kopen. Wel kocht ze staatsobligaties op de markt, zoals in de jaren van lage inflatie.\n\nDe econoom Friedman zei in 1970 dat inflatie altijd en overal een geldverschijnsel is.',
+            'Waarom betaalt de staat niet met nieuw geld, wat monetaire financiering heet? In de eurozone mag de centrale bank niet rechtstreeks bij staten kopen. Wel kocht ze staatsobligaties op de markt, zoals in de jaren van lage inflatie.\n\nDe econoom Friedman zei in 1970 dat inflatie altijd en overal een geldverschijnsel is.',
           ],
           why: ['Meer geld kan de vraag aanjagen, maar alleen als het ook wordt uitgegeven. Blijft het op rekeningen staan, dan stijgen de prijzen niet mee.'],
           simpler: ['Stel dat iedereen ineens meer geld heeft maar niets extra koopt. Dan gebeurt er weinig. Pas als men gaat uitgeven, merk je het aan de prijzen.'],
@@ -1184,7 +1184,7 @@ export default {
           id: 'wtp',
           title: 'Jouw pensioen verandert',
           teach: [
-            'Ook je pensioen is een lange belofte. Sinds 1 juli 2023 geldt de Wet toekomst pensioenen. Uiterlijk 1 januari 2028 moeten de regelingen over zijn (stand december 2026).\n\nIn de nieuwe regels zie je beter wat er voor jou is ingelegd en hoe dat groeit. Je pensioen kan eerder omhoog, maar ook omlaag. Niet elk pensioen verandert.',
+            'Ook je pensioen is een lange belofte. Sinds 1 juli 2023 geldt de Wet toekomst pensioenen. Uiterlijk 1 januari 2028 moeten de regelingen over zijn (stand december 2026).\n\nIn de nieuwe regels zie je in je pensioenvermogen beter wat er voor jou is ingelegd en hoe dat groeit. Je pensioen kan eerder omhoog, maar ook omlaag. Niet elk pensioen verandert.',
           ],
           why: ['Een eigen pot maakt zichtbaar wat er voor je is ingelegd en hoe het gaat. Het risico zit dan ook dichter bij jou.'],
           simpler: ['Vroeger zat er één grote pot waar iedereen samen uit deed. Nu krijgt ieder daarbinnen een eigen potje met zichtbare stand.'],
@@ -1258,8 +1258,8 @@ export default {
           q: 'Welke uitspraken over het debat rond invaren kloppen? Kies alle juiste.',
           kind: 'all',
           hint: 'Vraag per zin welke kant zoiets zou zeggen, en of het bij het voorstel past.',
-          options: ['Het voorstel wilde iedereen in het oude stelsel houden', 'Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Tegenstanders wezen op de kosten van twee stelsels naast elkaar', 'Invaren betekent dat oude aanspraken worden gewist', 'Tegenstanders vonden dat eigen keuze de solidariteit aantast'],
-          answers: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Tegenstanders wezen op de kosten van twee stelsels naast elkaar', 'Tegenstanders vonden dat eigen keuze de solidariteit aantast'],
+          options: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Het voorstel wilde iedereen in het oude stelsel houden', 'Tegenstanders van eigen keuze wezen op de kosten van twee stelsels', 'Tegenstanders van eigen keuze vonden dat die solidariteit aantast', 'Invaren betekent dat oude aanspraken worden gewist'],
+          answers: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Tegenstanders van eigen keuze wezen op de kosten van twee stelsels', 'Tegenstanders van eigen keuze vonden dat die solidariteit aantast'],
           why: 'Het voorstel gaf ieder een eigen keuze, het hield niet iedereen in het oude stelsel. Invaren zet oude aanspraken om naar een persoonlijk vermogen.',
         },
         {
@@ -1333,7 +1333,7 @@ export default {
           id: 'value',
           title: 'Wat er bij komt',
           teach: [
-            'Het bruto binnenlands product, het bbp, telt op wat er in een land in een jaar wordt gemaakt aan goederen en diensten.\n\nHet telt alleen wat ieder bedrijf toevoegt. Een bakker verkoopt voor €100 brood en kocht daarvoor voor €40 meel en energie in. Zijn bijdrage is €60. Wat de molenaar toevoegde, telt bij de molenaar.',
+            'Het bruto binnenlands product, het bbp, telt op wat er in een land in een jaar wordt gemaakt aan goederen en diensten.\n\nHet telt alleen wat ieder bedrijf toevoegt. Dat heet de toegevoegde waarde. Een bakker verkoopt voor €100 brood en kocht daarvoor voor €40 meel en energie in. Zijn bijdrage is €60. Wat de molenaar toevoegde, telt bij de molenaar.',
           ],
           why: ['Tel je alle verkopen bij elkaar op, dan telt het meel twee keer: bij de molenaar en nog eens in de prijs van het brood.'],
           simpler: ['Denk aan een estafette. Je telt niet bij elke loper de afstand vanaf de start, maar alleen het stuk dat hij zelf liep. Samen is dat precies de baan.'],
@@ -1504,7 +1504,7 @@ export default {
           id: 'jobless',
           title: 'Wie is werkloos',
           teach: [
-            'Werkloos is volgens het CBS wie geen betaald werk heeft, er kort geleden naar zocht en meteen kan beginnen. Eén uur betaald werk per week is al werk.\n\nWie niet zoekt, telt niet als werkloos, ook al zit hij thuis. De beroepsbevolking is iedereen die werkt of werkloos is. Daarvan was in 2025 3,9 procent werkloos.',
+            'Een werkloze is volgens het CBS iemand die geen betaald werk heeft, er kort geleden naar zocht en meteen kan beginnen. Eén uur betaald werk per week is al werk.\n\nWie niet zoekt, telt niet als werkloos, ook al zit hij thuis. De beroepsbevolking is iedereen die werkt of werkloos is. Daarvan was in 2025 3,9 procent werkloos.',
           ],
           why: ['Het cijfer meet wie nu beschikbaar is voor werk en nog geen plek vond. Niet wie een uitkering krijgt of meer uren zou willen.'],
           simpler: ['Denk aan de rij bij een loket. Je telt wie in de rij staat en meteen geholpen kan worden, niet iedereen die thuis ook iets had willen vragen.'],
@@ -1660,7 +1660,7 @@ export default {
           id: 'dispute',
           title: 'Blijven lonen achter?',
           teach: [
-            'SEO Economisch Onderzoek schreef in 2023, in opdracht van werkgeversorganisaties VNO-NCW en MKB-Nederland: sinds de jaren negentig gaan de loonkosten, alles wat een werkgever betaalt, gelijk op met de productiviteit.\n\nEen onderzoeker van het ministerie van Sociale Zaken schreef in 2026 in het blad ESB: de cao-lonen blijven achter bij wat productiviteit en prijzen toelieten. Over 2000 tot 2025 met ruim 6 procent, over 2009 tot 2025 ongeveer niet.',
+            'SEO Economisch Onderzoek schreef in 2023, in opdracht van werkgeversorganisaties VNO-NCW en MKB-Nederland: sinds de jaren negentig gaan de loonkosten, alles wat een werkgever betaalt, gelijk op met de productiviteit.\n\nEen onderzoeker van het ministerie van Sociale Zaken schreef in 2026 in het blad ESB: het cao-loon blijft achter bij wat productiviteit en prijzen toelieten. Over 2000 tot 2025 met ruim 6 procent, over 2009 tot 2025 ongeveer niet.',
             'Ze meten dus niet hetzelfde en niet over dezelfde jaren: SEO rekende tot 2022, de ander tot 2025. Ook zijn oude cijfers intussen bijgesteld.\n\nIn Amerika vonden Stansbury en Summers twee dingen tegelijk: het loon beweegt mee met de productiviteit, en toch ontstond er sinds 1973 een grote kloof.',
           ],
           why: [
@@ -1832,7 +1832,7 @@ export default {
           id: 'one',
           title: 'Eén getal of een dashboard',
           teach: [
-            'Een samengestelde maat telt meerdere dingen op tot één getal, zoals de Human Development Index van de VN: levensverwachting, onderwijs en inkomen. Zo’n getal trekt aandacht en vergelijkt snel.\n\nEen dashboard houdt de onderdelen apart: je ziet wat beter en slechter gaat, al leest een groot dashboard lastig. In een open enquête uit 2021 koos ongeveer de helft van de Nederlandse economen een dashboard, 6 procent één getal en 45 procent beide.',
+            'Een samengestelde indicator telt meerdere dingen op tot één getal, zoals de Human Development Index van de VN: levensverwachting, onderwijs en inkomen. Zo’n getal trekt aandacht en vergelijkt snel.\n\nEen dashboard houdt de onderdelen apart: je ziet wat beter en slechter gaat, al leest een groot dashboard lastig. In een open enquête uit 2021 koos ongeveer de helft van de Nederlandse economen een dashboard, 6 procent één getal en 45 procent beide.',
             'Econoom Jeroen van den Bergh noemde het bbp in 2019 een slechte maat voor welzijn, maar een nieuw totaalcijfer vond hij niet nodig: een rijk land kan beter sturen op problemen als ongelijkheid en milieu.\n\nDaartegenover staat dat het bbp veel zegt over productie en werkgelegenheid. De commissie-Stiglitz wilde het niet afdanken, wel meer nadruk leggen op welzijn.',
           ],
           why: [
@@ -1986,7 +1986,7 @@ export default {
           id: 'compare',
           title: 'Ook als je alles beter kunt',
           teach: [
-            'David Ricardo liet in 1817 zien dat ruilen ook loont als één partij in alles beter is. Het draait om het comparatieve voordeel: niet wie het snelst is, maar wie voor een taak het minst andere werk laat liggen.\n\nPaul Samuelson, een bekende econoom, noemde dit een idee dat waar is en toch niet vanzelfsprekend.',
+            'David Ricardo liet in 1817 zien dat ruilen ook loont als één partij in alles beter is. Het draait om het comparatieve voordeel: niet wie het snelst is, maar wie voor een taak het minst andere werk laat liggen. Dit comparatief voordeel heb je dus ook als niet-snelste.\n\nPaul Samuelson, een bekende econoom, noemde dit een idee dat waar is en toch niet vanzelfsprekend.',
           ],
           why: ['Een uur kun je maar één keer besteden. De echte prijs van een taak is daarom wat je in dat uur niet doet.'],
           simpler: ['Ben jij de beste in koken en in afwassen, dan nog kook jij en wast je huisgenoot af, als jij met koken veel verder voorligt dan met de borstel.'],
@@ -2281,7 +2281,7 @@ export default {
           id: 'shock',
           title: 'Eén schip in de weg',
           teach: [
-            'In maart 2021 liep het containerschip Ever Given vast in het Suezkanaal. Zes dagen lang kon er niets door. Door dat kanaal gaat ongeveer 12 procent van de wereldhandel.\n\nEen keten is zo sterk als zijn smalste stuk. Bij weinig voorraad voel je een vertraging snel: de lijn staat stil voor een onderdeel van een paar euro.',
+            'In maart 2021 liep het containerschip Ever Given vast in het Suezkanaal. Zes dagen lang kon er niets door. Door dat kanaal gaat ongeveer 12 procent van de wereldhandel.\n\nEen toeleveringsketen is zo sterk als zijn smalste stuk. Bij weinig voorraad voel je een vertraging snel: de lijn staat stil voor een onderdeel van een paar euro.',
           ],
           why: ['Schakels hangen achter elkaar. Valt er één uit en is er geen omweg of buffer, dan wacht de rest mee.'],
           simpler: ['Denk aan een file op de enige brug van de stad. Iedereen erachter wacht, ook wie maar een klein stukje verder moet zijn.'],
@@ -2301,7 +2301,7 @@ export default {
           id: 'kraljic',
           title: 'Wat verdient een verzekering',
           teach: [
-            'Niet elk onderdeel vraagt om hetzelfde. Peter Kraljic stelde in 1983 voor inkoop in te delen op twee assen: hoeveel het voor je winst betekent en hoe groot het leveringsrisico is.\n\nHoog op allebei: strategisch, samen met de leverancier plannen. Alleen het risico hoog: knelpunt, zorg voor zekerheid. Alleen de winst hoog: hefboom, onderhandelen. Allebei laag: routine, eenvoudig houden.',
+            'Niet elk onderdeel vraagt om hetzelfde: dat toont de Kraljic-matrix. Peter Kraljic stelde in 1983 voor inkoop in te delen op twee assen: hoeveel het voor je winst betekent en hoe groot het leveringsrisico is.\n\nHoog op allebei: strategisch, samen met de leverancier plannen. Alleen het risico hoog: knelpunt, zorg voor zekerheid. Alleen de winst hoog: hefboom, onderhandelen. Allebei laag: routine, eenvoudig houden.',
           ],
           why: ['Een goedkoop onderdeel met één leverancier kan meer schade doen dan een duur onderdeel dat je overal koopt.'],
           simpler: ['Twee vragen per onderdeel: maakt het veel uit voor het geld, en raak ik het makkelijk kwijt? Het antwoord op beide bepaalt hoeveel aandacht het krijgt.'],
@@ -2472,7 +2472,7 @@ export default {
           id: 'depend',
           title: 'Van wie hangt Europa af',
           teach: [
-            'Commissievoorzitter Von der Leyen zei in 2023 dat de EU voor 98 procent van haar zeldzame aardmetalen op China leunt. Een Europese wet mikt erop dat in 2030 van elke strategische grondstof hooguit 65 procent van het EU-verbruik uit één land buiten de EU komt.\n\nDe Commissie noemde haar koers de-risking: het risico verkleinen zonder de banden door te knippen. Wel doorknippen heet ontkoppelen.',
+            'Commissievoorzitter Von der Leyen zei in 2023 dat de EU voor 98 procent van haar zeldzame aardmetalen op China leunt. Een Europese wet mikt erop dat in 2030 van elke strategische grondstof hooguit 65 procent van het EU-verbruik uit één land buiten de EU komt.\n\nDe Commissie noemde haar koers de-risking: het risico verkleinen zonder de banden door te knippen. Wel doorknippen heet ontkoppeling.',
           ],
           why: ['Afhankelijkheid is een risico als de ander het als drukmiddel kan inzetten en je niet snel kunt uitwijken. Beide moeten kloppen.'],
           simpler: ['Je ruilt je enige huisarts niet in voor geen huisarts. Je zorgt wel dat er een tweede is die je dossier kent.'],

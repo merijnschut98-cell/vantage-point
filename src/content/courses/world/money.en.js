@@ -174,7 +174,7 @@ export default {
           pictures: [{ id: 'world.money.weights', alt: 'Bars with the weight of five expenses in the 2026 price index.' }],
           title: 'A basket with weights',
           teach: [
-            'Every month Statistics Netherlands (CBS) works out the consumer price index, the CPI. That is the price of one huge imaginary basket with everything households buy.\n\nEach expense gets a weight. Food weighs about 11 percent in 2026, gas and electricity just over 3 percent (as of December 2026). The weights are updated every year.',
+            'Every month Statistics Netherlands (CBS) works out the consumer price index, the CPI. That is the price of one huge imaginary basket with everything households buy. Raising an amount along with this figure is called indexing.\n\nEach expense gets a weight: that is the weighting. Food weighs about 11 percent in 2026, gas and electricity just over 3 percent (as of December 2026). The weights are updated every year.',
             'The prices come mostly from files that shops send themselves, with the price and number sold for each item. Computers also collect prices from websites. Price collectors with a clipboard in the shop have been gone since 2020.',
           ],
           why: [
@@ -356,7 +356,7 @@ export default {
           id: 'chain',
           title: 'From rate to price',
           teach: [
-            'When the rate goes up, loans and mortgages get more expensive and saving pays more. Households and firms buy and invest less, and sellers find it harder to raise their prices.\n\nIt also works through expectations: people who believe inflation will return to 2 percent ask for smaller rises in wages and prices. And the euro often gets stronger, which makes goods from abroad cheaper.',
+            'When the rate goes up, loans and mortgages get more expensive and saving pays more. Households and firms buy and invest less, and sellers find it harder to raise their prices. That route is called transmission.\n\nIt also works through expectations: people who believe inflation will return to 2 percent ask for smaller rises in wages and prices. And the exchange rate of the euro often rises, which makes goods from abroad cheaper.',
           ],
           why: ['Prices follow demand. When people buy less, a seller with a high price loses customers sooner.'],
           simpler: ['Think of a busy market. With fewer buyers the stallholder no longer dares to raise his price. A higher rate works like that: less money to spend.'],
@@ -513,7 +513,7 @@ export default {
           id: 'target',
           title: '2, 3 or a range',
           teach: [
-            'Some economists, among them a former chief economist of the International Monetary Fund (IMF), argue for 3 percent. Their reason: there is then more room to cut the rate later.\n\nOpponents say that moving the target while you are fighting inflation damages trust. Others want a range, because steering precisely is not possible.',
+            'Some economists, among them a former chief economist of the International Monetary Fund (IMF), argue for 3 percent. Their reason: there is then more room to cut the rate later.\n\nOpponents say that moving the target while you are fighting inflation damages trust. Others want a target range, because steering precisely is not possible.',
           ],
           why: ['A target works because people count on it. If it moves, they bargain over prices and wages differently.'],
           simpler: ['Think of a project deadline. Move it halfway through and everyone senses that the next one can move too. That is the objection to shifting the target.'],
@@ -524,7 +524,7 @@ export default {
           title: 'Where did it come from',
           teach: [
             'Economists disagree about 2021 and 2022. One study at the ECB points mainly to supply shocks, energy and food above all. Another, written for a conference of that same ECB, points mainly to unexpectedly strong demand.\n\nIMF researchers looked at something else: where the extra money ended up. Almost half of the price rise in the euro area since early 2022 went to higher profits, the rest mostly to more expensive imports and to wages.',
-            'A second-round effect means that the first shock carries on: higher prices lead to higher wage demands, and those again to higher prices. If that keeps going round, it is called a wage-price spiral. Whether and how fast this happens differs from period to period.',
+            'A second-round effect means that the first shock carries on: higher prices lead to higher wage demands, and those again to higher prices. If that keeps going round, it is called a wage-price spiral. Inflation expectations, what people think prices will do, count too. Whether and how fast this happens differs from period to period.',
           ],
           why: [
             'If you see a different cause, you pick a different remedy: rates, a price cap, wage deals or waiting.',
@@ -756,7 +756,7 @@ export default {
           q: 'Which statements about a mortgage are right? Pick all that apply.',
           kind: 'all',
           hint: 'For each one, ask what the bank and the borrower promise each other.',
-          options: ['A fixed rate falls along with the market', 'The house serves as collateral for the bank', 'You deduct the interest however you repay', 'The fixed period keeps your rate the same for a while'],
+          options: ['The house serves as collateral for the bank', 'A fixed rate falls along with the market', 'The fixed period keeps your rate the same for a while', 'You deduct the interest however you repay'],
           answers: ['The house serves as collateral for the bank', 'The fixed period keeps your rate the same for a while'],
           why: 'The house is the security and the fixed period keeps the rate the same. Tax relief comes with conditions on how you repay.',
         },
@@ -827,7 +827,7 @@ export default {
           id: 'gap',
           title: 'The bathtub',
           teach: [
-            'Spend more than you receive and there is a deficit. In 2025 it was €18.9 billion. Debt is something else: everything still owed, €524 billion at the end of 2025.\n\nThink of a bathtub. The deficit is the water coming from the tap this year, the debt is how full the bath is. A surplus lets water drain.',
+            'Spend more than you receive and there is a deficit. In 2025 it was €18.9 billion. Government debt is something else: everything still owed, €524 billion at the end of 2025.\n\nThink of a bathtub. The deficit is the water coming from the tap this year, the debt is how full the bath is. A surplus lets water drain.',
           ],
           why: ['A deficit is measured over a period, a debt at one moment. Mixing them up often makes news sound worse or rosier than it is.'],
           simpler: ['You can spend more than you earn in January: that is January’s deficit. What you still have to pay back afterwards is your debt.'],
@@ -975,7 +975,7 @@ export default {
           id: 'price',
           title: 'Price and rate',
           teach: [
-            'You can sell a bond on, like a concert ticket. The price on that market is the bond’s price.\n\nSay a bond pays back €100 and gives €2 interest. If the market now wants more, the price drops, for example to €95. The buyer still gets €2 plus a €5 gain at the end, so his return rises. Price down means return up; the news calls that “rates are rising”.',
+            'You can sell a bond on, like a concert ticket. The price on that market is the bond price.\n\nSay a bond pays back €100 and gives €2 interest. If the market now wants more, the price drops, for example to €95. The buyer still gets €2 plus a €5 gain at the end, so his return rises. Price down means return up; the news calls that “rates are rising”.',
           ],
           why: ['The coupon is fixed. If a new buyer wants a higher return, the only way is to pay less for the same paper.'],
           simpler: ['A ticket with a fixed value is resold cheaper when nobody wants to go. Whoever buys it then gets the better deal.'],
@@ -1133,7 +1133,7 @@ export default {
           pictures: [{ id: 'world.money.greece', alt: 'Two lines for Greece: debt in euros stays about level and the debt ratio falls.' }],
           title: 'Interest against growth',
           teach: [
-            'A debt can be carried if you can keep refinancing it without it running away. A rule of thumb: put the interest rate next to growth.\n\nIf the economy grows in money faster than the rate, the debt ratio can fall even with a small deficit. If the rate is higher, the snowball rolls the other way. In Greece the debt in euros stayed about level from 2020 to 2025, while the debt ratio fell a lot.',
+            'The sustainability of a debt asks: can you keep refinancing it without it running away? A rule of thumb: put the interest rate next to growth.\n\nIf the economy grows in money faster than the rate, the debt ratio can fall even with a small deficit. If the rate is higher, the snowball rolls the other way. In Greece the debt in euros stayed about level from 2020 to 2025, while the debt ratio fell a lot.',
           ],
           why: ['Interest enlarges the top of the fraction, growth the bottom. Which goes faster decides whether the fraction shrinks or grows.'],
           simpler: ['Your student debt weighs less and less if your salary rises faster than the interest on it. A country works in much the same way.'],
@@ -1163,7 +1163,7 @@ export default {
           id: 'print',
           title: 'Just make more money?',
           teach: [
-            'Why not pay with new money? In the euro area the central bank may not buy directly from states. It did buy government bonds on the market, for example in the years of low inflation.\n\nThe economist Friedman said in 1970 that inflation is always and everywhere a monetary phenomenon.',
+            'Why not pay with new money, called monetary financing? In the euro area the central bank may not buy directly from states. It did buy government bonds on the market, for example in the years of low inflation.\n\nThe economist Friedman said in 1970 that inflation is always and everywhere a monetary phenomenon.',
           ],
           why: ['More money can drive up demand, but only if it is spent. If it stays in accounts, prices do not follow.'],
           simpler: ['Say everyone suddenly has more money but buys nothing extra. Little happens. Only when people start spending do you see it in prices.'],
@@ -1183,7 +1183,7 @@ export default {
           id: 'wtp',
           title: 'Your pension is changing',
           teach: [
-            'Your pension is a long promise too. Since 1 July 2023 the Future Pensions Act (Wtp) applies. Schemes must have switched by 1 January 2028 at the latest (as of December 2026).\n\nUnder the new rules you can see better what has been put in for you and how it grows. Your pension can go up sooner, but also down. Not every pension changes.',
+            'Your pension is a long promise too. Since 1 July 2023 the Future Pensions Act (Wtp) applies. Schemes must have switched by 1 January 2028 at the latest (as of December 2026).\n\nUnder the new rules your pension pot shows better what has been put in for you and how it grows. Your pension can go up sooner, but also down. Not every pension changes.',
           ],
           why: ['An own pot shows what was put in for you and how it is doing. The risk then sits closer to you too.'],
           simpler: ['There used to be one big pot that everyone shared in. Now each person gets a little pot of their own inside it, with a visible balance.'],
@@ -1257,8 +1257,8 @@ export default {
           q: 'Which statements about the debate on converting pensions are right? Pick all that apply.',
           kind: 'all',
           hint: 'For each line, ask which side would say it and whether it fits the proposal.',
-          options: ['The proposal wanted to keep everyone in the old system', 'Supporters of own choice pointed to more investment risk', 'Opponents pointed to the cost of two systems side by side', 'Converting means old entitlements are wiped', 'Opponents held that own choice weakens solidarity'],
-          answers: ['Supporters of own choice pointed to more investment risk', 'Opponents pointed to the cost of two systems side by side', 'Opponents held that own choice weakens solidarity'],
+          options: ['Supporters of own choice pointed to more investment risk', 'The proposal wanted to keep everyone in the old system', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that it weakens solidarity', 'Converting means old entitlements are wiped'],
+          answers: ['Supporters of own choice pointed to more investment risk', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that it weakens solidarity'],
           why: 'The proposal gave each person a choice; it did not keep everyone in the old system. Converting turns old entitlements into a personal pot.',
         },
         {
@@ -1332,7 +1332,7 @@ export default {
           id: 'value',
           title: 'What gets added',
           teach: [
-            'Gross domestic product, GDP, adds up the goods and services a country makes in a year.\n\nIt counts only what each business adds. A baker sells €100 of bread and bought €40 of flour and energy for it. His share is €60. What the miller added is counted at the mill.',
+            'Gross domestic product, GDP, adds up the goods and services a country makes in a year.\n\nIt counts only what each business adds. That is its added value. A baker sells €100 of bread and bought €40 of flour and energy for it. His share is €60. What the miller added is counted at the mill.',
           ],
           why: ['If you added up all sales, the flour would count twice: once at the mill and again inside the price of the bread.'],
           simpler: ['Think of a relay race. You do not count each runner’s distance from the start, only the stretch that runner covered. Added up, that is exactly the track.'],
@@ -1503,7 +1503,7 @@ export default {
           id: 'jobless',
           title: 'Who is unemployed',
           teach: [
-            'CBS counts someone as unemployed who has no paid work, looked for it recently and can start right away. One hour of paid work a week already counts as work.\n\nWho is not looking does not count, even when sitting at home. The labour force is everyone who works or is unemployed. In 2025, 3.9 percent of it was unemployed.',
+            'CBS counts someone as an unemployed person who has no paid work, looked for it recently and can start right away. One hour of paid work a week already counts as work.\n\nWho is not looking does not count, even when sitting at home. The labour force is everyone who works or is unemployed. In 2025, 3.9 percent of it was unemployed.',
           ],
           why: ['The figure measures who is available for work now and has not found a place. Not who receives benefits or wants more hours.'],
           simpler: ['Think of the queue at a counter. You count who is in line and can be helped right now, not everyone at home who also wanted to ask something.'],
@@ -1831,7 +1831,7 @@ export default {
           id: 'one',
           title: 'One number or a dashboard',
           teach: [
-            'A composite measure adds several things into one number, like the UN’s Human Development Index: life expectancy, education and income. Such a number draws attention and compares quickly.\n\nA dashboard keeps the parts separate: you see what gets better and worse, although a large one is hard to read. In an open 2021 survey, about half the Dutch economists chose a dashboard, 6 percent one number and 45 percent both.',
+            'A composite indicator adds several things into one number, like the UN’s Human Development Index: life expectancy, education and income. Such a number draws attention and compares quickly.\n\nA dashboard keeps the parts separate: you see what gets better and worse, although a large one is hard to read. In an open 2021 survey, about half the Dutch economists chose a dashboard, 6 percent one number and 45 percent both.',
             'In 2019 the economist Jeroen van den Bergh called GDP a poor measure of wellbeing, but saw no need for a new total figure: a rich country can better steer on problems such as inequality and the environment.\n\nAgainst that, GDP says a lot about production and jobs. The Stiglitz commission did not want to discard it, but to put more weight on wellbeing.',
           ],
           why: [
@@ -2280,7 +2280,7 @@ export default {
           id: 'shock',
           title: 'One ship in the way',
           teach: [
-            'In March 2021 the container ship Ever Given ran aground in the Suez Canal. For six days nothing could pass. About 12 percent of world trade goes through that canal.\n\nA chain is as strong as its narrowest piece. With little stock you feel a delay fast: the line stands still for a part worth a few euros.',
+            'In March 2021 the container ship Ever Given ran aground in the Suez Canal. For six days nothing could pass. About 12 percent of world trade goes through that canal.\n\nA supply chain is as strong as its narrowest piece. With little stock you feel a delay fast: the line stands still for a part worth a few euros.',
           ],
           why: ['The links hang one behind the other. If one drops out and there is no detour or buffer, the rest waits with it.'],
           simpler: ['A jam on the only bridge. Everyone behind it waits, including the driver who only needs to go one kilometre further.'],
@@ -2300,7 +2300,7 @@ export default {
           id: 'kraljic',
           title: 'What deserves insurance',
           teach: [
-            'Not every part asks for the same. In 1983 Peter Kraljic proposed sorting purchases on two axes: how much it means for your profit and how big the supply risk is.\n\nHigh on both: strategic, plan together with the supplier. Only the risk high: bottleneck, make sure of supply. Only the profit high: leverage, negotiate. Both low: routine, keep it simple.',
+            'Not every part asks for the same, as the Kraljic matrix shows. In 1983 Peter Kraljic proposed sorting purchases on two axes: how much it means for your profit and how big the supply risk is.\n\nHigh on both: strategic, plan together with the supplier. Only the risk high: bottleneck, make sure of supply. Only the profit high: leverage, negotiate. Both low: routine, keep it simple.',
           ],
           why: ['A cheap part with a single supplier can do more damage than an expensive part you can buy anywhere.'],
           simpler: ['Two questions per part: does it matter much for the money, and could I easily lose it? The answer to both sets how much attention it gets.'],

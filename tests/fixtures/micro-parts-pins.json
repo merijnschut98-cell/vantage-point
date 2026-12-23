@@ -5250,6 +5250,126 @@
       "worst",
       "swap",
       "both"
+    ],
+    "world.money.money": [
+      "use",
+      "bank",
+      "basket",
+      "slower",
+      "power"
+    ],
+    "world.money.measure": [
+      "weights",
+      "home",
+      "yours",
+      "causes",
+      "index"
+    ],
+    "world.money.ecb": [
+      "goal",
+      "lever",
+      "chain",
+      "pace",
+      "shock"
+    ],
+    "world.money.tradeoffs": [
+      "who",
+      "two",
+      "target",
+      "cause",
+      "limits",
+      "wage"
+    ],
+    "world.money.loan": [
+      "price",
+      "compound",
+      "repay",
+      "mortgage",
+      "compare"
+    ],
+    "world.money.budget": [
+      "income",
+      "gap",
+      "ratio",
+      "loans",
+      "interest"
+    ],
+    "world.money.bonds": [
+      "bond",
+      "price",
+      "spread",
+      "panic",
+      "ecb",
+      "rules"
+    ],
+    "world.money.burden": [
+      "growth",
+      "cheap",
+      "limit",
+      "print",
+      "money",
+      "wtp",
+      "switch",
+      "debate"
+    ],
+    "world.money.gdp": [
+      "value",
+      "total",
+      "real",
+      "outside",
+      "head"
+    ],
+    "world.money.cycle": [
+      "recession",
+      "revise",
+      "jobless",
+      "hour",
+      "growth"
+    ],
+    "world.money.wages": [
+      "room",
+      "share",
+      "dispute",
+      "barber",
+      "tight"
+    ],
+    "world.money.broad": [
+      "blind",
+      "broad",
+      "picture",
+      "one",
+      "client"
+    ],
+    "world.money.swap": [
+      "flows",
+      "why",
+      "compare",
+      "near",
+      "winners"
+    ],
+    "world.money.tariffs": [
+      "duty",
+      "block",
+      "reason",
+      "hub",
+      "reexport",
+      "price"
+    ],
+    "world.money.shocks": [
+      "shock",
+      "buffer",
+      "kraljic",
+      "reshore",
+      "sanctions",
+      "judge"
+    ],
+    "world.money.geo": [
+      "chokepoint",
+      "controls",
+      "china",
+      "depend",
+      "jobs",
+      "weigh"
     ]
   }
 }
