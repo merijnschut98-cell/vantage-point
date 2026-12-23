@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { KINDS, kindOf } from '../src/core/questionkinds.js';
 import { meta, lessons, bankEn, bankNl, blueprint } from './fixtures/bank/tiny.js';
 import {
-  MAX_CALC_ITEMS, calcItems, calcProblems, checkBank, checkBankItem, checkBlueprint, checkModuleBank, bankProblems, normText, quoteOccurs, MIN_PER_TOPIC, MIN_PER_TOPIC_LEVEL,
+  MAX_CALC_ITEMS, calcItems, calcProblems, checkBank, checkBankItem, checkBlueprint, checkModuleBank, bankProblems, normText, quoteOccurs, sameAnswer, MIN_PER_TOPIC, MIN_PER_TOPIC_LEVEL,
 } from '../src/content/courses/validatebank.js';
 import { lintBank } from '../scripts/lintquestions.js';
 import { loadBank, loadBlueprint, BANKS, hasBank, bankQuestionId, isBankQuestion, lessonOf, moduleOf } from '../src/content/courses/index.js';
@@ -342,10 +342,10 @@ test('variants are at most 20 percent of a bank', () => {
   assert.ok(errs.some((e) => /2 of 8 items are variants; at most 1/.test(e)), errs.join('\n'));
 });
 
-test('the copy ratchet file is sorted and only names Projects bank items', () => {
+test('the copy ratchet file is sorted and only names bank items', () => {
   const pending = JSON.parse(fs.readFileSync('tests/fixtures/bank-copies-pending.json', 'utf8')).items;
   assert.deepEqual(pending, [...pending].sort());
-  assert.ok(pending.every((x) => /^pm\.[a-z]+:b\d+$/.test(x)));
+  assert.ok(pending.every((x) => /^[a-z]+\.[a-z0-9]+:b\d+$/.test(x)));
 });
 
 test('the same question with other numbers and no variant field is a copy, also when the numbers make the word overlap low', () => {
@@ -690,4 +690,52 @@ test('no bank item needs typing (no num, no gap without choices), nl and en', as
     }
   }
   assert.deepEqual(typed, []);
+});
+
+// ---- the same answer under another stem (pm.formats.workshop#b11: a new stem, the lesson's right options) ----
+const KEY = 'They have one goal and a visible result you can photograph';
+const answerHit = (item, question) => sameAnswer(item, question);
+const mc = (q, answer, others = ['No', 'Maybe', 'Later']) => ({ q, options: [answer, ...others], answer });
+const all = (q, answers, others = []) => ({ kind: 'all', q, options: [...answers, ...others], answers });
+const match = (q, pairs) => ({ kind: 'match', q, pairs });
+const THREE = ['It has one clear goal', 'It delivers a visible result', 'It brings in the people with the knowledge'];
+
+test('the validator reports a right answer that comes back under a new stem', () => {
+  const rls = { en: withRecall('en', [all('Which three things make a work session?', THREE, ['It shares progress'])]), nl: RLS.nl };
+  const errs = run(withItem2(bankEn, { ...all('How do you tell a work session from a meeting?', [...THREE].reverse(), ['It takes an hour']), number: undefined }), bankNl, blueprint, rls).errors;
+  assert.ok(errs.some((e) => /en bank b2: copy: the right answers of lesson question tiny\.mod\.a2#r0/.test(e)), errs.join('\n'));
+});
+
+test('a copied answer: a long right option, an option of a set, a pair side; a short term is free', () => {
+  assert.equal(answerHit(mc('A new stem about your team?', KEY), mc('Another stem about a room?', `${KEY}.`)), 'the right answer');
+  assert.equal(answerHit(mc('A new stem?', KEY), all('Which hold?', [KEY, 'It takes an hour'])), 'the right answer');
+  assert.equal(answerHit(mc('A new stem?', KEY), match('Match.', [['Work session', KEY], ['Meeting', 'x']])), 'the right answer');
+  assert.equal(answerHit(mc('What is it called?', 'The outcome owner'), mc('Who decides?', 'The outcome owner')), null);
+});
+
+test('a copied set, order, match or gap is found; sharing the terms alone is not', () => {
+  assert.equal(answerHit(all('New?', THREE), all('Old?', [THREE[0], THREE[2]])), 'the right answers');
+  assert.equal(answerHit(all('New?', THREE), all('Old?', [THREE[0], 'Something quite different here'])), null);
+  const steps = ['Say what you saw', 'Name the effect of it', 'Ask for their view', 'Agree the next step'];
+  const order = (items) => ({ kind: 'order', q: 'Order.', items });
+  assert.equal(answerHit(order(steps), order(['Say what you saw, factually', ...steps.slice(1)])), 'the steps');
+  assert.equal(answerHit(order(steps), order([steps[0], 'Write a report', 'Book a room', 'Go home early'])), null);
+  const layers = [['Team leaders', 'Check every single day'], ['Managers', 'Check once each week'], ['Plant manager', 'Check once each month']];
+  assert.equal(answerHit(match('New.', layers), match('Old.', layers.slice(0, 2))), 'two or more pairs');
+  assert.equal(answerHit(match('New.', [['Sponsor', 'Pays for the whole new line'], ['User', 'Works at the press all day']]), match('Old.', [['Sponsor', 'Decides on scope'], ['User', 'Has to live with it']])), null);
+  const gap = { kind: 'gap', q: 'Fill in.', text: 'The deepest cause you can still act on is the ___.', accept: ['root cause'], choices: ['root cause', 'symptom'] };
+  assert.equal(answerHit(gap, mc('Which fits a root cause best?', 'The deepest cause you can still act on')), 'the sentence and its word');
+  assert.equal(answerHit(gap, mc('Which fits a root cause best?', 'The cause most people in the team voted for')), null);
+});
+
+test('the same set of long options is a copy, also with another key', () => {
+  const opts = ['A body of knowledge with areas', 'A method with themes and stages', 'An agile framework for small teams', 'A certificate you get after an exam'];
+  assert.equal(answerHit(mc('What is A?', opts[0], opts.slice(1)), mc('What is B?', opts[1], [opts[0], opts[2], opts[3]])), 'the options');
+});
+
+test('a variant with its numbers changed is not checked on its answer', () => {
+  const q = 'A machine is booked for 70 percent of the shift. What is the best way to say so?';
+  const rls = { en: withRecall('en', [mc(q, 'It has 70 percent booked and 30 percent free')]), nl: RLS.nl };
+  const errs = run(withItem2(bankEn, { ...mc('Booked 85 percent. Say it how?', 'It has 85 percent booked and 15 percent free'), variant: V, number: undefined }), bankNl, blueprint, rls).errors;
+  assert.deepEqual(errs.filter((e) => /copy:/.test(e)), []);
 });

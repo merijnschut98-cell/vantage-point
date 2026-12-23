@@ -13,7 +13,7 @@
 // The validator returns { errors, warnings }. Errors break the build; warnings
 // are size shortfalls, reported until the banks exist. Pure, so the browser
 // can load it too (the AI test generator checks its items with the same rules).
-import { KINDS, kindOf, answerText } from '../../core/questionkinds.js';
+import { KINDS, kindOf, answerText, normalizeWord } from '../../core/questionkinds.js';
 import { nearDuplicate, stemOf } from '../../core/testgen.js';
 import { chartValues, checkChart, checkChartQuestion, hasChart } from '../../core/chart.js';
 import { flatLesson } from '../../core/micro.js';
@@ -102,6 +102,72 @@ export const numbersOf = (q) => new Set((`${stemOf(q)} ${answerOf(q)}`.match(NUM
 // The stem with its numbers taken out: the same question with other numbers has the same words.
 const wordsOnly = (q) => stemOf(q).replace(NUM, ' ');
 
+// The same answer under another stem (Merijn, 6 Dec; found in pm.formats.workshop#b11, whose stem was new and
+// whose right options were the lesson's). Texts are compared as sets of words, so order and punctuation do not matter.
+export const COPY_ANSWER = 0.75; // a right answer, word for word or close to it
+export const COPY_STEP = 0.6; // a step, a pair or an option among several that match
+export const COPY_WORDS = 5; // a shorter answer is a term or a name, which a test may ask again
+export const COPY_GAP = 0.85; // the share of a lesson's answer that comes back in the sentence of a gap
+export const COPY_OPTION_WORDS = 4; // the same for the options of a whole set
+const WORD_SETS = new Map(); // the same texts are compared thousands of times
+const wordSet = (s) => {
+  let set = WORD_SETS.get(s);
+  if (!set) WORD_SETS.set(s, set = new Set(normalizeWord(s).split(' ').filter(Boolean)));
+  return set;
+};
+const shared = (a, b) => { let n = 0; for (const w of a) if (b.has(w)) n++; return n; };
+const alike = (a, b) => { const A = wordSet(a); const B = wordSet(b); const n = shared(A, B); return n ? n / (A.size + B.size - n) : 0; };
+// How many of a have their own partner in b.
+const partners = (a, b, min) => {
+  const used = new Set();
+  for (const x of a) {
+    const i = b.findIndex((y, j) => !used.has(j) && [].concat(y).some((z) => alike(x, z) >= min));
+    if (i >= 0) used.add(i);
+  }
+  return used.size;
+};
+const joined = (q) => (q.pairs || []).map(([l, r]) => `${l} ${r}`);
+const filled = (q) => String(q.text || '').replace('___', (q.accept || [])[0] || '');
+const isChoiceKind = (q) => kindOf(q) === 'mc' || kindOf(q) === 'best';
+// The right answers of a lesson question, one entry each; a pair may be matched whole or on either half.
+const rightEntries = (q) => {
+  switch (kindOf(q)) {
+    case 'all': return q.answers || [];
+    case 'order': return q.items || [];
+    case 'match': return (q.pairs || []).map(([l, r]) => [`${l} ${r}`, l, r]);
+    case 'mc': case 'best': return [q.answer];
+    case 'gap': return [filled(q)];
+    default: return [];
+  }
+};
+
+// Does bank item `it` ask for the answer of lesson question `q`? Returns what is the same, or null.
+export function sameAnswer(it, q) {
+  const kind = kindOf(it);
+  const long = (x, n) => wordSet(x).size >= n;
+  if (isChoiceKind(it) && kindOf(q) !== 'gap' && long(it.answer, COPY_WORDS) && partners([it.answer], rightEntries(q), COPY_ANSWER)) return 'the right answer';
+  if (kind === 'all' && ['all', 'order', 'match'].includes(kindOf(q))) {
+    const n = partners(it.answers || [], rightEntries(q), COPY_ANSWER);
+    if (n >= 2 && n * 2 >= (it.answers || []).length) return 'the right answers';
+  }
+  if (kind === 'order' && kindOf(q) === 'order') {
+    const n = partners(it.items || [], q.items || [], COPY_STEP);
+    if (n >= 3 && n >= (it.items || []).length * COPY_ANSWER) return 'the steps';
+  }
+  if (kind === 'match' && kindOf(q) === 'match' && partners(joined(it), joined(q), COPY_STEP) >= 2) return 'two or more pairs';
+  if (kind === 'gap') {
+    const sentence = wordSet(filled(it));
+    const word = wordSet((it.accept || [])[0]);
+    // Not the steps of an order question: a step says what to do, it does not define the word.
+    const entries = kindOf(q) === 'order' ? [] : rightEntries(q).map((e) => [].concat(e)[0]);
+    const hit = entries.some((e) => { const E = wordSet(e); return E.size >= COPY_WORDS && [...word].every((w) => E.has(w) || wordSet(q.q).has(w)) && shared(E, sentence) >= E.size * COPY_GAP; });
+    if (hit) return 'the sentence and its word';
+  }
+  const options = (x) => (x.options || []).filter((o) => long(o, COPY_OPTION_WORDS));
+  if (partners(options(it), options(q), COPY_STEP) >= 3) return 'the options';
+  return null;
+}
+
 // A bank item is new, or a variant of one lesson question of the module with every number changed.
 // Errors of a copy start with 'copy:' so the ratchet (tests/fixtures/bank-copies-pending.json) finds them.
 export function checkCopy(it, lessons, at) {
@@ -117,7 +183,12 @@ export function checkCopy(it, lessons, at) {
     return same.length ? [`${at}: variant of ${it.variant} keeps the number(s) ${same.join(', ')} in stem or answer; change every number`] : [];
   }
   const hit = qs.find((q) => nearDuplicate(stemOf(it), stemOf(q)) || nearDuplicate(wordsOnly(it), wordsOnly(q)));
-  return hit ? [`${at}: copy: stem is a near duplicate of lesson question ${hit.id}; write a new question or make it a variant`] : [];
+  if (hit) return [`${at}: copy: stem is a near duplicate of lesson question ${hit.id}; write a new question or make it a variant`];
+  for (const q of qs) {
+    const what = sameAnswer(it, q);
+    if (what) return [`${at}: copy: ${what} of lesson question ${q.id} again; ask it on a new case with new options`];
+  }
+  return [];
 }
 
 // Calculation cap (Merijn, 7 Dec): an Engineering bank has at most 2 calculation items,
