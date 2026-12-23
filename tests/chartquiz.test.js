@@ -71,3 +71,21 @@ test('nothing in the chart\'s markup says which option is right', () => {
   assert.ok(seen.length > 20);
   assert.ok(!seen.some((s) => String(s).includes(q.answer)));
 });
+
+test('the next card opens at its top, also after scrolling down on the back of the one before', async () => {
+  const box = document.createElement('div');
+  const card = document.createElement('section');
+  card.className = 'reel-card';
+  const reel = document.createElement('div');
+  reel.className = 'reel';
+  card.append(box);
+  reel.append(card);
+  const quiz = renderFlashQuiz(app(), { questions: [KINDS.mc, { ...KINDS.mc, id: 'm.x#b7' }], onDone() {} }, box);
+  box.querySelector('.opt').click();
+  await new Promise((r) => setTimeout(r, 900));
+  assert.ok(box.querySelector('.fc-back'));
+  card.scrollTop = 240; // the fold with the chart is open and the learner is at the Verder button
+  reel.scrollTop = 30;
+  assert.equal(quiz.next(), true);
+  assert.deepEqual([card.scrollTop, reel.scrollTop], [0, 0]);
+});

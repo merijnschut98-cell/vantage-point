@@ -979,7 +979,10 @@ export function checkModulePictures(en, nl, pictures, moduleId) {
   }
   checkPicturesParity(files.en, files.nl, errs);
   for (const lang of ['en', 'nl']) for (const l of files[lang]) if (l) checkLessonCharts(l, pictures, lang, errs);
-  for (const [id, pic] of Object.entries(pictures || {})) checkPictureData(pic, `picture ${id}`, errs);
+  for (const [id, pic] of Object.entries(pictures || {})) {
+    checkPictureData(pic, `picture ${id}`, errs);
+    if (pic && pic.kind === 'chart' && !id.startsWith(`${moduleId}.`)) errs.push(`picture ${id}: a chart id starts with "${moduleId}."`);
+  }
   return errs;
 }
 

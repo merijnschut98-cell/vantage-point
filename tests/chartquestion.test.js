@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CHARTS } from './fixtures/charts.js';
 import { meta, lessons, bankEn, bankNl, blueprint } from './fixtures/bank/tiny.js';
-import { checkQuestion, checkKindParity, checkLessonCharts } from '../src/content/courses/validate.js';
+import { checkQuestion, checkKindParity, checkLessonCharts, checkModulePictures } from '../src/content/courses/validate.js';
 import { checkBank } from '../src/content/courses/validatebank.js';
 import { checkChartQuestion, lettered, withCharts } from '../src/core/chart.js';
 import { questionHint } from '../src/core/hint.js';
@@ -116,4 +116,30 @@ test('a test that is left and taken up again asks the same chart questions; an o
   assert.ok(first.every((q) => q.chartPic === CHARTS.choose && q.options.join() === 'A,B,C,D'));
   const old = composeTest(spec, pool, { attempt: 1, lastIds: ['m.x#b0', 'm.x#gone'] });
   assert.equal(old.length, 4);
+});
+
+const lettersFor = (options, more = {}) => ({ q: 'x', why: 'w', chart: 'm.x.choose', options, answer: options[0], ...more });
+const titled = (...ts) => { const p = structuredClone(CHARTS.choose); ts.forEach((x, i) => { p.panels[i].title = x; }); return p; };
+
+test('letters go in order, in the options and in the panels of each language', () => {
+  const of = (q, pic = CHARTS.choose, lang = 'en') => { const out = []; checkChartQuestion(q, { 'm.x.choose': pic }, lang, 'q', out); return out; };
+  const msg = ['q: the letters go in order, in the options and in the panels'];
+  assert.deepEqual(of(lettersFor(['C', 'A', 'D', 'B'])), msg);
+  const swapped = titled({ en: 'B', nl: 'A' }, { en: 'A', nl: 'B' });
+  assert.deepEqual(of(lettersFor(['A', 'B', 'C', 'D']), swapped, 'en'), msg);
+  assert.deepEqual(of(lettersFor(['A', 'B', 'C', 'D']), swapped, 'nl'), []);
+});
+
+test('a panel is named by its letter alone, and the left side of match pairs counts as letters', () => {
+  const of = (q) => { const out = []; checkChartQuestion(q, { 'm.x.choose': CHARTS.choose }, 'en', 'q', out); return out; };
+  for (const o of ['Chart E', 'grafiek A', 'Panel B', 'Paneel C']) assert.ok(of(lettersFor([o, 'x', 'y'])).includes(`q: write option "${o}" as the letter alone`), o);
+  const pairs = (...ls) => ({ kind: 'match', q: 'x', why: 'w', chart: 'm.x.choose', pairs: ls.map((l, i) => [l, `r${i}`]) });
+  assert.deepEqual(of(pairs('A', 'B', 'C', 'D')), []);
+  assert.deepEqual(of(pairs('A', 'B', 'C')), ['q: panel D is not an option']);
+  assert.ok(of(pairs('Chart A', 'b', 'c')).includes('q: write option "Chart A" as the letter alone'));
+});
+
+test('a chart id starts with the id of its own module', () => {
+  const out = checkModulePictures({ lessons: [] }, { lessons: [] }, { 'm.x.cut': CHARTS.mislead, 'other.mod.c': CHARTS.fore }, 'm.x');
+  assert.deepEqual(out, ['picture other.mod.c: a chart id starts with "m.x."']);
 });

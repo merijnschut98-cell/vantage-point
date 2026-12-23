@@ -253,10 +253,13 @@ export function checkChartQuestion(q, pictures, lang, at, errs) {
   const bad = [];
   checkChart(pic, q.chart, bad);
   if (bad.length) return; // reported with the picture file
-  const letters = (q.options || []).filter((o) => LETTER.test(o));
+  for (const o of [...(q.options || []), ...(q.pairs || []).flat()]) if (/^(chart|grafiek|panel|paneel) [A-Z]$/i.test(o)) errs.push(`${at}: write option "${o}" as the letter alone`);
+  const letters = [...(q.options || []), ...(q.pairs || []).map((p) => p[0])].filter((o) => LETTER.test(o));
   const names = pic.panels ? pic.panels.map((p) => p.title[lang]) : [];
   for (const o of letters) if (!names.includes(o)) errs.push(`${at}: option ${o} has no panel titled ${o}`);
   if (letters.length) for (const n of names.filter((x) => LETTER.test(x))) if (!letters.includes(n)) errs.push(`${at}: panel ${n} is not an option`);
+  const inOrder = (xs) => xs.join() === [...xs].sort().join();
+  if (letters.length && !(inOrder(letters) && inOrder(names.filter((n) => LETTER.test(n))))) errs.push(`${at}: the letters go in order, in the options and in the panels`);
   // A right option may not stand in a title or a mark. A letter is left out: it names a panel, and "a" is also a word.
   const right = (kind === 'all' ? q.answers || [] : [q.answer]).filter((a) => !(letters.length && LETTER.test(a)));
   const said = [pic.title[lang], ...(pic.panels || []).map((p) => p.title[lang]), ...panelsOf(pic).flatMap((p) => (p.marks || []).map((m) => m.label[lang]))];

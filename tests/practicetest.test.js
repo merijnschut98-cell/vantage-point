@@ -877,6 +877,8 @@ test('the screen: charts load only for a bank that has them, and a failed load c
   const good = await run(withChart, async () => ({ 'pm.plan.x': CHARTS.fore }));
   assert.deepEqual(good.loads, [['pm.plan', 0]]);
   assert.ok(good.root.querySelector('.quiz-card'));
+  const only = await run(withChart.filter((b) => b.chart), async () => ({ 'pm.plan.x': CHARTS.fore }));
+  assert.ok(only.root.querySelector('.quiz-card svg.chart-svg'), 'the chart is on the question');
   const bad = await run(withChart, async () => { throw new Error('offline'); });
   assert.match(bad.root.textContent, /verbinding/);
   bad.root.querySelector('.test-start').click(); await tick(); await tick(); await tick();

@@ -225,6 +225,7 @@ export function renderFlashQuiz(app, {
   function draw() {
     const face = front();
     host.replaceChildren(face);
+    for (const sel of ['.reel-card', '.reel']) { const n = typeof host.closest === 'function' ? host.closest(sel) : null; if (n) n.scrollTop = 0; }
     host.classList.remove('card-rise');
     void host.offsetWidth;
     host.classList.add('card-rise');
