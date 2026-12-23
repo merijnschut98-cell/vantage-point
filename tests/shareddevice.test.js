@@ -536,3 +536,15 @@ test('a copy taken back shows in another tab: it cannot save the state without t
   assert.equal(w.accounts.takeBack(`${KEY}:kept:?1`), true);
   assert.notEqual(handsOf(load(w.store)), handsOf(other));
 });
+
+const failKey = (w) => { const { setItem } = w.store; w.store.setItem = (k, v) => { if (k === KEY) throw new Error('QuotaExceededError'); setItem(k, v); }; return () => { w.store.setItem = setItem; }; };
+
+test('no room to store a first sign-in: nothing is sent, and it is said', async () => {
+  const w = world({ state: stateA() });
+  const undo = failKey(w);
+  assert.equal(await w.signIn(A), 'failed');
+  undo();
+  assert.deepEqual([w.said, w.server.writes, ownerOf(w.app.state)], [['whoseFailed'], [], '']);
+  assert.equal(w.app.state.settings.syncOn, false);
+  assert.equal(w.store.getItem('sb-x-auth-token'), null);
+});

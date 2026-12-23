@@ -350,7 +350,12 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
     signedIn(email) {
       const to = address(email);
       const from = ownerOf(getState());
-      if (from === '' || from === to) { claim(to, !!getState().settings.syncOn); return Promise.resolve('same'); }
+      if (from === '' || from === to) {
+        const before = getState();
+        if (claim(to, !!before.settings.syncOn)) return Promise.resolve('same');
+        write(before);
+        return off().then(() => { say('whoseFailed'); return 'failed'; });
+      }
       // On before the question, with the old owner still there: every pull and push is refused, and after a restart the
       // first sync is refused too and asks again.
       const s = getState();
