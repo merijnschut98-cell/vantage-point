@@ -1104,3 +1104,8 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | level proposals for four Speaking modules | opus | - | - | - | 64 lessons proposed, 5 questions for Merijn; one live claim in pm.lead.self to correct |
 | 2026-12-23 | 3D film 2, eng.lines.robotbasics: scene and stills | sonnet | 51 | 19.3 min | 337k | scene for the whole film, five stills; opus review running; stills with Merijn |
 | 2026-12-23 | bank lint and the claim in pm.lead.self | sonnet | - | - | - | 1 item rewritten, 29 kept with a reason; claim corrected from the 2025 replication; checker counts right answers of "all" items as wrong options |
+| 2026-12-23 | speak.words short, four lessons nl and en | sonnet | - | - | - | drafts on sw-short; opus review running |
+| 2026-12-23 | speak.words hedges, four lessons nl and en | sonnet | 40 | 8.0 min | 275k | drafts on sw-hedges; opus review running |
+| 2026-12-23 | speak.words assert, four lessons nl and en | opus | 59 | 11.9 min | 336k | drafts on sw-assert; review next |
+| 2026-12-23 | review speak.words short | opus | 35 | 8.0 min | 267k | 0 critical, 21 important, 13 minor; fixes applied on sw-short |
+| 2026-12-23 | review speak.words hedges | opus | - | - | - | 0 critical, 22 important, 8 minor; fixes applied on sw-hedges |
