@@ -3431,7 +3431,7 @@ export default {
     },
     {
      "q": "Waar staat SQDC voor op een prestatiebord?",
-     "hint": "Het zijn vier Engelse woorden; het eerste gaat over veiligheid.",
+     "hint": "Elke letter is een rij op het bord. Waar kijkt een team elke dag naar, van boven naar beneden?",
      "options": [
       "Speed, quantity, downtime, cost: snelheid, aantal, stilstand, kosten",
       "Safety, quantity, demand, capacity: veiligheid, aantal, vraag, capaciteit",

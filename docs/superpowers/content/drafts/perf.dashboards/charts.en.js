@@ -239,7 +239,7 @@ export default {
           ask: ['r5'],
         },
       ],
-      said: 'What you hear at the client: “You can see team B is far better, can\'t you?”',
+      said: 'What you hear at the client: “You can see team B is far better, can’t you?”',
       recall: [
         {
           q: 'A reader has to tell 31 and 34 percent apart. Which form helps him most?',
@@ -328,7 +328,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Made-up situation. A team leader shows a pie chart with the delivery score of eight teams. Each team has its own colour and there is a legend at the bottom. He says: “Looks fresh, doesn\'t it? This one goes to the monthly meeting.”',
+        scene: 'Made-up situation. A team leader shows a pie chart with the delivery score of eight teams. Each team has its own colour and there is a legend at the bottom. He says: “Looks fresh, doesn’t it? This one goes to the monthly meeting.”',
         ask: 'What do you say?',
         model: 'It looks well cared for. What should the meeting get from it: who is falling behind? Then I would use bars, from high to low, from zero, with the name beside each bar. Small differences are hard to see in a pie, and eight scores do not add up to one whole. Shall I draw it with the same figures? Then we can put them side by side.',
         rubric: ['Asks which question the chart has to answer', 'Explains why a pie does not fit here', 'Offers a better version with the same figures'],
@@ -406,9 +406,9 @@ export default {
           simpler: ['Packing a small bag for one night: something has to stay at home whatever you do. The only question is what you will miss least on the way.'],
           example: {
             kind: 'faded',
-            text: 'Made-up example. A maintenance manager at a grid operator wants three things on his phone: this week\'s on-time delivery against the target, six areas over twelve weeks, and, in a list of thirty kinds of fault, which way they are heading.',
+            text: 'Made-up example. A maintenance manager at a grid operator wants three things on his phone: this week’s on-time delivery against the target, six areas over twelve weeks, and, in a list of thirty kinds of fault, which way they are heading.',
             ask: 'Which form do you choose for each wish, and what does he lose with it?',
-            reveal: '• This week against target: a bullet graph; he does not see the movement.\n• Six areas: small multiples on the same scale; exact values sit one click deeper.\n• Thirty kinds: a table with a sparkline per row and this week\'s number; he does not see the earlier level.',
+            reveal: '• This week against target: a bullet graph; he does not see the movement.\n• Six areas: small multiples on the same scale; exact values sit one click deeper.\n• Thirty kinds: a table with a sparkline per row and this week’s number; he does not see the earlier level.',
           },
           ask: ['r3', 'c0'],
         },
@@ -468,7 +468,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'A production manager says: “I don\'t get those little bars, give me my gauges back.” What is the best reaction?',
+          q: 'A production manager says: “I don’t get those little bars, give me my gauges back.” What is the best reaction?',
           options: [
             '“Let me explain how to read such a bar, then you will be fine.”',
             '“Fine, I will put the gauges back and we drop the bars.”',
@@ -509,7 +509,7 @@ export default {
     },
     {
       id: 'perf.dashboards.mislead',
-      gist: 'In someone else\'s chart, check the axis, a second axis, the period and missing groups, and hand back a better version.',
+      gist: 'In someone else’s chart, check the axis, a second axis, the period and missing groups, and hand back a better version.',
       title: 'Charts that mislead',
       pre: [
         {
