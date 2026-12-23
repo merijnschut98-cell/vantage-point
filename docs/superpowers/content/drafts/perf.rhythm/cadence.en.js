@@ -453,7 +453,7 @@ export default {
           title: 'Keep, renew, drop or hand over',
           teach: [
             'Go through the list and choose one of four for each action:\n• Keep: still needed, with an owner and a date.\n• Renew: the problem is still there, but this step does not work. New step, new date.\n• Drop: no longer needed. Write why.\n• Hand over: too big for an action list, so to a project with an owner.',
-            'If someone keeps failing to do what was agreed, that is another conversation. Here you judge the list, not the person.',
+            'If someone keeps failing to do what was agreed, that is another conversation (the lesson When an agreement was not kept in the module The conversations). Here you judge the list, not the person.',
           ],
           why: [
             'With four fixed choices nothing has to linger because nobody dares to decide about it.',
