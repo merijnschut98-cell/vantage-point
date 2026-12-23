@@ -9,15 +9,15 @@ export default {
         lesson: 'perf.goals.smart',
         quote: 'Doran schreef zelf al dat niet elk doel op elk managementniveau in getallen hoeft.'
       },
-      q: 'Een teamleider in de zorg wil dat bewoners zich gehoord voelen. Haar chef zegt: “Geen getal, dus geen doel.” Wat zeg je?',
+      q: 'Een teamleider in de zorg wil dat bewoners zich gehoord voelen. Haar chef zegt: “Geen getal, dus geen doel.” Wat raad je haar aan?',
       options: [
-        '“Maak er het aantal gesprekken per week van, dan is het meetbaar.”',
-        '“Niet elk doel hoeft in getallen, ook volgens de bedenker van SMART.”',
-        '“Zet er een datum en een eigenaar bij, dan is het volledig SMART.”',
-        '“Laat het doel vallen, want zonder getal kun je het niet opvolgen.”'
+        '“Tel de gesprekken met bewoners per week en maak van dat aantal het doel.”',
+        '“Houd het doel, en spreek af hoe je bij bewoners navraagt of het lukt.”',
+        '“Zet er een datum en een eigenaar bij, dan is het alsnog meetbaar.”',
+        '“Noem het voorlopig een wens, tot er een cijfer voor bestaat.”'
       ],
-      answer: '“Niet elk doel hoeft in getallen, ook volgens de bedenker van SMART.”',
-      why: 'Doran schreef zelf dat niet elk doel op elk niveau in getallen hoeft. Een telling van gesprekken trekt de aandacht naar wat makkelijk te tellen is, en zegt niet of bewoners zich gehoord voelen. Een datum en eigenaar helpen, maar maken er geen getal van.'
+      answer: '“Houd het doel, en spreek af hoe je bij bewoners navraagt of het lukt.”',
+      why: 'Doran schreef zelf dat niet elk doel op elk niveau in getallen hoeft. Je kunt het doel dus houden en bij de bewoners nagaan of het lukt. Een telling van gesprekken zegt niet of zij zich gehoord voelen, en een datum of eigenaar maakt nog niets meetbaar.'
     },
     {
       id: 'b11',
@@ -48,7 +48,7 @@ export default {
       q: 'Een projectleider schrijft: “Het team verkort de afhandeltijd van orders met 15% vóór 1 oktober.” De opdrachtgever vraagt wie ervoor staat. “Het hele team,” zegt de projectleider. Wat raad je aan?',
       options: [
         'Houd het bij het hele team, want gedeeld eigenaarschap houdt iedereen scherp',
-        'Noem de opdrachtgever, want die kan obstakels voor het team wegnemen',
+        'Zet de opdrachtgever als wie ervoor staat, want die ruimt obstakels op',
         'Geef ieder teamlid een eigen deel van de 15% als persoonlijk doel',
         'Noem één persoon die ervoor staat, en laat het team het werk delen'
       ],
@@ -68,7 +68,7 @@ export default {
         'Vragen waarom, en wat de weken van 78 tot 80% anders maakte',
         'Zelf 85% vaststellen, want de ambitie hoort bij de manager',
         'Vragen wat het team nodig heeft om de 68% zeker te halen',
-        '68% aannemen, want mensen verdedigen hun eigen voorstel'
+        'Vragen of iedereen erachter staat, en dan de 68% aannemen'
       ],
       answer: 'Vragen waarom, en wat de weken van 78 tot 80% anders maakte',
       why: 'Een voorstel onder de eigen beste weken vraag je na. De beste weken laten zien wat kan; vragen wat toen werkte, levert een geloofwaardig doel en een methode op. Mensen verdedigen wat ze zelf stellen, maar de ambitie blijft van jou.'
@@ -82,7 +82,12 @@ export default {
         quote: 'het niveau waarop we stoppen en een oorzaak zoeken'
       },
       q: 'Een apotheek wil 91 tot 95% van de recepten binnen 30 minuten klaar, met een actiegrens bij elke week onder de 88%. De laatste vier weken: 93, 90, 87 en 94%. In welke week stop je om een oorzaak te zoeken?',
-      options: [ 'Week 1, met 93%', 'Week 3, met 87%', 'Week 2, met 90%', 'Week 4, met 94%' ],
+      options: [
+        'Week 1, met 93%',
+        'Week 2, met 90%',
+        'Week 3, met 87%',
+        'Week 4, met 94%'
+      ],
       answer: 'Week 3, met 87%',
       why: 'Week 2 ligt onder de bandbreedte maar boven de actiegrens: gewone schommeling. Alleen week 3 zakt onder de 88%, het niveau waarop je stopt en een oorzaak zoekt. Week 1 en 4 liggen in de bandbreedte.'
     },
@@ -94,7 +99,7 @@ export default {
         lesson: 'perf.goals.targets',
         quote: 'logen mensen die een specifiek doel niet haalden, vooral als ze er dichtbij zaten, vaker over hun resultaat dan mensen die alleen hun best moesten doen'
       },
-      q: 'Vier magazijnteams hebben als doel 98% foutloze orders. Jouw steekproef: A 99,1%, B 91%, C 98,2%, D 97,6%. Volgende week meldt elk team zelf zijn cijfer. Waar is te mooi melden het waarschijnlijkst?',
+      q: 'Vier magazijnteams hadden vorige maand als doel 98% foutloze orders. Jouw steekproef over die maand: A 99,1%, B 91%, C 98,2%, D 97,6%. Nu meldt elk team zelf zijn cijfer over die maand. Bij welk team is een te mooi cijfer het waarschijnlijkst?',
       options: [
         'Team D, dat met 97,6% net onder het doel zit',
         'Team B, dat met 91% het verst van het doel zit',
@@ -132,13 +137,13 @@ export default {
       },
       q: 'Een pickteam moet meer regels per uur halen én minder pickfouten maken. Sinds de start stijgt de snelheid en ook het aantal fouten. Wat stel je de teamleider voor?',
       options: [
-        'Zet beide streefwaarden hoger, zodat het team scherp blijft',
-        'Kies wat voorgaat en maak van het andere een ondergrens',
-        'Geef de ene helft van het team snelheid, de andere fouten',
-        'Haal de fouten van het bord, want snelheid is makkelijker te zien'
+        'Houd beide even zwaar en kijk dagelijks welk van de twee achterloopt',
+        'Tel een week pas als geslaagd wanneer beide streefwaarden gehaald zijn',
+        'Spreek af welk van de twee wijkt, en tot hoe ver het mag zakken',
+        'Geef de pickers ook een eigen foutendoel naast het snelheidsdoel'
       ],
-      answer: 'Kies wat voorgaat en maak van het andere een ondergrens',
-      why: 'De twee doelen trekken aan elkaar, en dan kiezen mensen zelf, vaak het doel dat het makkelijkst te tellen is. Kies wat voorgaat en houd het andere als ondergrens. Het team splitsen of de lat verhogen lost de botsing niet op.'
+      answer: 'Spreek af welk van de twee wijkt, en tot hoe ver het mag zakken',
+      why: 'De twee doelen trekken aan elkaar, en dan kiezen mensen zelf, vaak wat het makkelijkst te tellen is. Kies wat voorgaat en maak van het andere een ondergrens. Vaker kijken, beide tegelijk eisen of er een doel bij zetten laat de keuze bij de picker.'
     },
     {
       id: 'b4',
@@ -150,13 +155,13 @@ export default {
       },
       q: 'Een keukenploeg heeft een teamdoel: maaltijden op tijd de deur uit. De chef wil daarnaast persoonlijke doelen. Welk persoonlijk doel helpt het teamdoel het meest?',
       options: [
-        'Meer borden per uur maken dan je vorige maand deed',
-        'De snelste van de ploeg zijn op je eigen post',
-        'Bijspringen bij een collega wiens post achterloopt',
-        'Eerst je eigen post klaar hebben, dan pas helpen'
+        'Vaker dan wie ook in de ploeg bij een collega bijspringen',
+        'De snelste van de hele ploeg zijn op je eigen post',
+        'Je post zo klaarzetten dat de volgende op tijd verder kan',
+        'Meer borden per uur maken dan je vorige maand deed'
       ],
-      answer: 'Bijspringen bij een collega wiens post achterloopt',
-      why: 'Persoonlijke doelen gericht op de eigen bijdrage aan de groep helpen het groepsresultaat. Doelen gericht op de eigen score schaden het: wie bijspringt, verliest dan punten bij zichzelf.'
+      answer: 'Je post zo klaarzetten dat de volgende op tijd verder kan',
+      why: 'Een persoonlijk doel helpt als het gericht is op je bijdrage aan de groep: de volgende kan op tijd verder. Het vaakst bijspringen klinkt behulpzaam, maar is weer een eigen score, net als het snelst zijn of je eigen aantal borden.'
     },
     {
       id: 'b5',
@@ -168,13 +173,13 @@ export default {
       },
       q: 'Een directeur heeft “Goals gone wild” gelezen en wil alle streefwaarden in de fabriek schrappen: “Doelen doen aantoonbaar kwaad.” Wat zeg je?',
       options: [
-        '“Eens, het artikel laat zien dat doelen vooral schade doen.”',
-        '“Er kwam een weerwoord. Toets per doel de invloed en de methode.”',
-        '“Dat artikel is weerlegd, dus u kunt de waarschuwing negeren.”',
-        '“Maak ze specifiek en moeilijk, dan spelen die effecten niet.”'
+        '“Er kwam een weerwoord. Houd de doelen dus en let goed op valsspelen.”',
+        '“Er kwam een weerwoord. Toets per doel de grip en de methode.”',
+        '“Beide kanten hebben een punt: houd de doelen, maar zet ze lager.”',
+        '“Eens, maar schrap ze een voor een en kijk of het resultaat zakt.”'
       ],
-      answer: '“Er kwam een weerwoord. Toets per doel de invloed en de methode.”',
-      why: 'Het artikel noemt echte bijwerkingen, en Locke en Latham vonden de schade overdreven. Ken beide kanten. Of een doel helpt, hangt ervan af of mensen het resultaat in de hand hebben en of de methode bekend is. Moeilijk en specifiek maken neemt de bijwerkingen niet weg.'
+      answer: '“Er kwam een weerwoord. Toets per doel de grip en de methode.”',
+      why: 'Het artikel noemt echte bijwerkingen, en Locke en Latham vonden de schade overdreven. Ken beide kanten. Of een doel helpt, hangt ervan af of mensen het resultaat in de hand hebben en de methode kennen. Scherper opletten of lager mikken verandert dat niet.'
     },
     {
       id: 'b19',
@@ -182,14 +187,22 @@ export default {
       level: 4,
       source: {
         lesson: 'perf.goals.deming',
-        quote: 'noemde drie manieren waarop mensen een doel halen: het systeem verbeteren, het systeem vervormen, of de data vervormen'
+        quote: 'Dat laatste is een sterke aanwijzing dat iemand de data vervormt.'
       },
-      kind: 'gap',
-      q: 'Vul het ontbrekende woord in.',
-      text: 'Een pakketdepot moet 97% van de spoedpakketten binnen 60 minuten laden en zit al twee jaar rond 93%. Na het doel start de nachtploeg de klok pas bij het sorteren in plaats van bij binnenkomst, en het cijfer springt naar 97%. In de termen van Joiner vervormt het depot de ___.',
-      accept: [ 'data' ],
-      choices: [ 'data', 'systeem', 'doelen', 'methode' ],
-      why: 'Het werk veranderde niet, alleen het moment waarop de tijd wordt geteld. Veranderen hoe een cijfer wordt geteld of vastgelegd is de data vervormen. Het systeem verbeteren had het werk zelf veranderd.'
+      kind: 'all',
+      q: 'Een pakketdepot laadde twee jaar lang rond 93% van de spoedpakketten op tijd. Sinds het doel van 97% meldt het zes maanden achter elkaar precies 97,0%. Wat doe je voor je het depot als voorbeeld stelt? Kies alle juiste antwoorden.',
+      options: [
+        'De werkwijze van het depot alvast aan de andere depots doorgeven',
+        'Gaan kijken hoe en wanneer de laadtijd nu wordt geteld',
+        'Het doel op 98% zetten om te zien of er nog ruimte in zit',
+        'Vragen wat er aan het werk zelf sinds het doel is veranderd',
+        'De ploegleider zeggen dat zulke gelijke cijfers niet kunnen kloppen'
+      ],
+      answers: [
+        'Gaan kijken hoe en wanneer de laadtijd nu wordt geteld',
+        'Vragen wat er aan het werk zelf sinds het doel is veranderd'
+      ],
+      why: 'Maand na maand precies het doel halen is een sterke aanwijzing dat iemand de data vervormt: de telling verandert, het werk niet. Kijk hoe er geteld wordt en of het werk anders is, zonder een schuldige te zoeken. Kopiëren of het doel verhogen kan pas daarna.'
     },
     {
       id: 'b20',
@@ -202,12 +215,12 @@ export default {
       q: 'Een manager wil één moeilijk, specifiek doel uitproberen bij één van vier mensen. Bij wie heeft dat de meeste kans om te helpen?',
       options: [
         'Een planner met een goede methode, maar leveranciers bepalen de uitkomst',
-        'Een inkoper met een prijsdoel dat vooral van de wereldmarkt afhangt',
+        'Een inpakker die zelf het tempo bepaalt, maar niet weet hoe het sneller kan',
         'Een inpakker die zelf het tempo bepaalt, met een bewezen methode',
-        'Een servicemedewerker met een vast script, wier score van productfouten afhangt'
+        'Een servicemedewerker met een vast script, afgerekend op fouten in het product'
       ],
       answer: 'Een inpakker die zelf het tempo bepaalt, met een bewezen methode',
-      why: 'Een moeilijk doel helpt als iemand de middelen in de hand heeft en de methode bekend is. Bij de andere drie bepaalt het systeem eromheen de uitkomst: leveranciers, wereldprijzen, productfouten. Een methode alleen is dan niet genoeg.'
+      why: 'Een moeilijk doel helpt als iemand het resultaat in de hand heeft én de methode bekend is. De planner en de servicemedewerker hebben de uitkomst niet in de hand, en de inpakker die niet weet hoe het sneller kan, mist de methode.'
     },
     {
       id: 'b6',
@@ -217,15 +230,15 @@ export default {
         lesson: 'perf.goals.linesight',
         quote: 'Omlaag beantwoordt hij “hoe komen we er?”. Omhoog beantwoordt hij “waarom doen we dit?”.'
       },
-      q: 'Een nieuwe medewerker in een wasserij vraagt waarom zijn team elke waszak voor negen uur labelt. Welk antwoord leest de cascade omhoog?',
+      q: 'In een wasserij kan iedereen zeggen waarom het sorteren om tien uur moet starten: dan krijgen de afdelingen op tijd linnen. Hoe dat starten om tien uur gaat lukken, weet niemand. Wat ontbreekt?',
       options: [
-        '“Dan start het sorteren op tijd en krijgen meer afdelingen op tijd linnen.”',
-        '“Dat doen twee mensen per dienst, met de nieuwe labelprinter bij de deur.”',
-        '“Het afdelingshoofd heeft dat doel vorige maand aan ons team gestuurd.”',
-        '“De teams in de wasserij hebben dit jaar een eigen doel gekregen.”'
+        'De lijn omlaag: een doel of actie voor hoe het sorteren op tijd start',
+        'De lijn omhoog: wat het op tijd sorteren de afdelingen oplevert',
+        'Een streefwaarde: het tijdstip waarop het sorteren moet beginnen',
+        'Zichtlijn: mensen weten niet wat hun werk aan het geheel bijdraagt'
       ],
-      answer: '“Dan start het sorteren op tijd en krijgen meer afdelingen op tijd linnen.”',
-      why: 'Omhoog lezen beantwoordt waarom je het doet: welk doel erboven je ermee helpt. Wie het doet en met welke printer is het hoe. Dat het doel is gestuurd, legt geen verband.'
+      answer: 'De lijn omlaag: een doel of actie voor hoe het sorteren op tijd start',
+      why: 'Een cascade lees je in twee richtingen. Omhoog beantwoordt waarom je het doet, en dat kunnen ze hier. Omlaag beantwoordt hoe je er komt: welk doel of welke actie zorgt dat het sorteren om tien uur start. Het tijdstip is al bekend.'
     },
     {
       id: 'b7',
@@ -238,17 +251,17 @@ export default {
       kind: 'all',
       q: 'Een fabriek wil minder energie per ton product. Bij welke teamdoelen kan het team direct zeggen wat ze aan het fabrieksdoel doen? Kies alle juiste antwoorden.',
       options: [
-        'De ovendeur binnen twee minuten na het vullen sluiten',
-        'Klantmails van het team op de dag van binnenkomst beantwoorden',
-        'Persluchtlekken bij het eigen team binnen een week dichten',
-        'De maandelijkse toolboxmeeting op de geplande dag houden',
-        'Meer collega’s de enquête over het werk laten invullen'
-      ],
-      answers: [
-        'De ovendeur binnen twee minuten na het vullen sluiten',
+        'Het energiecijfer van de fabriek wekelijks op het teambord bespreken',
+        'Als team de ovendeur binnen twee minuten na het vullen sluiten',
+        'Het team vóór juni de energietraining laten volgen',
+        'Bij de machines van het team posters over energie ophangen',
         'Persluchtlekken bij het eigen team binnen een week dichten'
       ],
-      why: 'Een dichte ovendeur en gedichte persluchtlekken besparen merkbaar energie, dus de lijn omhoog is te zeggen. Mails, de toolboxmeeting en de enquête kunnen nuttig zijn, maar het team kan er niet mee uitleggen hoe het energie per ton omlaag brengt.'
+      answers: [
+        'Als team de ovendeur binnen twee minuten na het vullen sluiten',
+        'Persluchtlekken bij het eigen team binnen een week dichten'
+      ],
+      why: 'Een dichte ovendeur en gedichte lekken besparen energie, dus de lijn omhoog is te zeggen. Een cijfer bespreken, een training volgen of posters ophangen is iets doen rond energie. Het zegt nog niet wat er in het werk minder verbruikt.'
     },
     {
       id: 'b8',
@@ -260,12 +273,12 @@ export default {
       },
       q: 'Onder een fabrieksdoel hangen drie teamdoelen. Elk heeft een niveau, een datum, een eigenaar en een aanpak. Wat controleer je nog als maker van de cascade?',
       options: [
-        'Of het fabrieksdoel gehaald is als de teamdoelen gehaald zijn',
+        'Of de drie doelen samen genoeg zijn voor het fabrieksdoel',
         'Of de drie teams een even groot percentage hebben gekregen',
         'Of de drie teams hetzelfde aantal doelen hebben gekregen',
         'Of de teamdoelen voor maandag op de borden in de fabriek staan'
       ],
-      answer: 'Of het fabrieksdoel gehaald is als de teamdoelen gehaald zijn',
+      answer: 'Of de drie doelen samen genoeg zijn voor het fabrieksdoel',
       why: 'Elk doel kan op zich kloppen terwijl de som tekortschiet. Tel op of de teamdoelen samen het doel erboven halen; een tekort betekent dat iets niet gedekt is. Gelijke percentages of aantallen zeggen daar niets over.'
     },
     {
@@ -273,14 +286,14 @@ export default {
       topic: 'cascade',
       level: 2,
       source: { lesson: 'perf.goals.translate', quote: 'Het teamdoel komt op de eerste groep.' },
-      q: 'Het nachtteam van een bakkerij wil minder deeg weggooien. Veel komt door late bestelwijzigingen van verkoop. Hoe schrijf je dit teamdoel het best?',
+      q: 'Het nachtteam van een bakkerij wil minder deeg weggooien. Veel komt door late bestelwijzigingen van verkoop. Hoe schrijf je dit teamdoel?',
       options: [
-        'Een doel op al het weggegooide deeg, zodat het team het hele probleem voelt',
-        'Een doel op het deeg dat het team zelf verspilt, plus een naam bij verkoop',
+        'Een doel op al het weggegooide deeg van de bakkerij, met een contactpersoon bij verkoop',
+        'Een doel op het deeg dat het team zelf verspilt, met een contactpersoon bij verkoop',
         'Een doel voor het nachtteam om de wijzigingen van verkoop te halveren',
         'Geen doel voor het nachtteam, omdat verkoop de bestellingen wijzigt'
       ],
-      answer: 'Een doel op het deeg dat het team zelf verspilt, plus een naam bij verkoop',
+      answer: 'Een doel op het deeg dat het team zelf verspilt, met een contactpersoon bij verkoop',
       why: 'Het teamdoel komt op wat het team zelf kan veranderen. Wat het alleen kan beïnvloeden, vraagt hulp: spreek af wie bij verkoop dat oppakt. Een doel op al het deeg laat het team wachten en uitleggen.'
     },
     {
@@ -294,9 +307,9 @@ export default {
       kind: 'match',
       q: 'Een afdeling stuurt je conceptdoelen van vier teams. Koppel elk concept aan wat eraan schort.',
       pairs: [
-        [ '“Minder file op onze bezorgroutes”', 'Het team kan er zelf niets aan doen' ],
-        [ '“Alle ploegen 10% minder storingen”', 'Het negeert waar het probleem zit' ],
-        [ '“Negen verbeterdoelen dit kwartaal”', 'Te veel om er een echt te bewegen' ],
+        [ '“Van 9 naar 5 uur file per week, voor juni”', 'Het team kan er zelf niets aan doen' ],
+        [ '“Elke ploeg 10% minder storingen, voor juni”', 'Het negeert waar het probleem zit' ],
+        [ '“Negen doelen, elk met niveau en datum”', 'Te veel om er één echt te bewegen' ],
         [ '“Uitval naar 3%”', 'Onbekend vanaf waar en voor wanneer' ]
       ],
       why: 'Een teamdoel komt op wat het team kan veranderen, volgt de bron van het probleem in plaats van een gelijk deel, blijft bij een of twee doelen en noemt het niveau nu, het doelniveau en een datum.'
@@ -312,19 +325,18 @@ export default {
       kind: 'all',
       q: 'Een logistiek bedrijf werkt volgend jaar met hoshin kanri. Welke van deze horen bij de doorbraakdoelen? Kies alle juiste antwoorden.',
       options: [
-        'Een nieuwe klant in de helft van de tijd aansluiten, met een nieuw intakeproces',
-        'De bezorging bij de eerste poging op 94% houden, met de huidige routes',
-        'Het brandstofverbruik per pakket 12% verlagen met een nieuwe manier van routes plannen',
-        'De heftruckcontrole in het dagelijkse werk doen volgens de checklist',
-        'Terugbetalingen in twee in plaats van tien dagen, met een herbouwd retourproces',
-        'Claims binnen de vijf dagen afhandelen die het team nu al haalt'
+        'Een nieuwe klant aansluiten in de helft van de huidige tijd',
+        'De bezorging bij de eerste poging weer op de vaste 94% krijgen',
+        'De nieuwe busjes voor de zomer volgens het onderhoudsschema laten nakijken',
+        '12% minder brandstof per pakket dan in het beste jaar tot nu toe',
+        'Terugbetalen in twee in plaats van tien dagen'
       ],
       answers: [
-        'Een nieuwe klant in de helft van de tijd aansluiten, met een nieuw intakeproces',
-        'Het brandstofverbruik per pakket 12% verlagen met een nieuwe manier van routes plannen',
-        'Terugbetalingen in twee in plaats van tien dagen, met een herbouwd retourproces'
+        'Een nieuwe klant aansluiten in de helft van de huidige tijd',
+        '12% minder brandstof per pakket dan in het beste jaar tot nu toe',
+        'Terugbetalen in twee in plaats van tien dagen'
       ],
-      why: 'Een doorbraakdoel vraagt dit jaar een echte verandering in hoe het werk gaat: een nieuw intakeproces, een nieuwe planmethode, een herbouwd retourproces. Een huidig niveau vasthouden is dagelijkse sturing.'
+      why: 'Een doorbraakdoel vraagt dit jaar een echte verandering in hoe het werk gaat. Terugkeren naar het gewone niveau of onderhoud volgens schema is dagelijkse sturing, ook als de busjes nieuw zijn.'
     },
     {
       id: 'b17',
@@ -337,7 +349,7 @@ export default {
       q: 'Een fabriek wil dit jaar 10% lagere energiekosten per ton. Een afgesproken middel is warmte terugwinnen uit de rookgassen. Wat doet hoshin kanri hiermee een niveau lager?',
       options: [
         'Het blijft een actie van de plantmanager, die het doel bezit',
-        'Het wordt een tweede doorbraakdoel van de fabriek zelf',
+        'Het wordt een tweede doel van de fabriek, met cijfer en eigenaar',
         'Het wordt een doel van het utiliteitenteam, met cijfer en eigenaar',
         'Het gaat naar engineering van het concern, buiten de fabriek'
       ],
@@ -354,7 +366,7 @@ export default {
       options: [
         'Tot de levering extra handcontroles inzetten en het plan zo laten',
         'In het maandoverleg het middel of de planning openlijk aanpassen',
-        'Het doel uit de X-matrix halen tot de scanners er zijn',
+        'Het doel openlijk uit de X-matrix halen tot de scanners er zijn',
         'Het plan laten staan en de jaarevaluatie afwachten voor meer bewijs'
       ],
       answer: 'In het maandoverleg het middel of de planning openlijk aanpassen',
@@ -371,13 +383,13 @@ export default {
       },
       q: 'Het concern legt een fabriek het doel én de werkwijze vast. De plantmanager wil de teamsessie toch “catchball” noemen. Wat raad je aan?',
       options: [
-        'Noem het catchball, dan voelen de teams zich serieus genomen',
-        'Sla de sessie over, want er valt voor de teams niets meer te zeggen',
-        'Doe catchball over het getal, want daar kunnen teams nog aan schuiven',
-        'Noem het een opdracht, en zeg hoe twijfels toch omhoog kunnen'
+        'Noem het catchball, en vraag de teams hoe ze zich erbij voelen',
+        'Noem het geen catchball, en sla de sessie met de teams dus over',
+        'Noem het catchball, en neem de twijfels van de teams mee naar het concern',
+        'Noem het geen catchball; licht het toe en vraag wat er gaat knellen'
       ],
-      answer: 'Noem het een opdracht, en zeg hoe twijfels toch omhoog kunnen',
-      why: 'Catchball vraagt ruimte: iets moet open zijn. Staan doel en middelen vast, dan is het eerlijk een opdracht. Zo wek je geen verwachting die je niet waarmaakt, en twijfels blijven nuttig om te horen.'
+      answer: 'Noem het geen catchball; licht het toe en vraag wat er gaat knellen',
+      why: 'Catchball vraagt ruimte: iets moet open zijn. Staan doel en middelen vast, zeg dan eerlijk dat het een opdracht is, ook als je twijfels mee omhoog neemt. De sessie overslaan hoeft niet: waar het gaat knellen is nuttig om te horen.'
     },
     {
       id: 'b22',
@@ -388,19 +400,19 @@ export default {
         quote: 'Wie aan de top vraagt er elke maand naar, en wat geeft die ervoor op?'
       },
       kind: 'all',
-      q: 'Een vestigingsdirecteur wil laten zien dat hij achter de cascade staat. Waarmee doet hij dat? Kies alle juiste antwoorden.',
+      q: 'Een vestigingsdirecteur vraagt waaraan de teams zullen merken dat de cascade voor hem echt voorgaat. Wat noem je? Kies alle juiste antwoorden.',
       options: [
-        'De doelen in een videoboodschap aan de hele vestiging toelichten',
-        'De doelen maandelijks zelf bespreken in zijn eigen overleg',
-        'Aan de doelen voor de managers een bonus koppelen',
-        'Een ander project uitstellen om tijd vrij te maken voor dit werk',
-        'Per kwartaal een herinnering over de doelen rondsturen'
+        'Hij stuurt maandelijks zijn assistent langs om de cijfers op te halen',
+        'Hij licht de doelen toe in een videoboodschap aan de vestiging',
+        'Hij bespreekt de doelen maandelijks zelf in zijn eigen overleg',
+        'Hij stelt een ander project uit om tijd vrij te maken voor dit werk',
+        'Hij vraagt de teams dit werk naast de lopende projecten te doen'
       ],
       answers: [
-        'De doelen maandelijks zelf bespreken in zijn eigen overleg',
-        'Een ander project uitstellen om tijd vrij te maken voor dit werk'
+        'Hij bespreekt de doelen maandelijks zelf in zijn eigen overleg',
+        'Hij stelt een ander project uit om tijd vrij te maken voor dit werk'
       ],
-      why: 'De les vraagt: wie aan de top vraagt er elke maand naar, en wat geeft die ervoor op? Een video, een bonus of een mail kost hem geen eigen aandacht of ruimte, dus de teams zien nog niet dat dit voorgaat.'
+      why: 'De vraag is wie aan de top er elke maand zelf naar vraagt, en wat die ervoor opgeeft. Een assistent sturen, een video of het werk erbovenop leggen laat niet zien dat dit voorgaat.'
     },
     {
       id: 'b23',
@@ -431,8 +443,8 @@ export default {
       q: 'De Objective is “een betrouwbare leverancier zijn”. De ene manager denkt aan leverdata, de andere aan productkwaliteit. Wat doe je eerst?',
       options: [
         'De brede term houden, zodat beide managers erachter staan',
-        'Beide lezingen van “betrouwbaar” als Strategy opnemen',
-        'De Objective vervangen door een percentage met een datum',
+        'Samen afspreken dat beide lezingen een Strategy worden',
+        'Samen een percentage met een datum als Objective kiezen',
         'Samen afspreken wat “betrouwbaar” hier betekent'
       ],
       answer: 'Samen afspreken wat “betrouwbaar” hier betekent',
@@ -449,12 +461,12 @@ export default {
       q: 'Onder de Strategy “labels op de lijn controleren” moet een actie komen. Welke regel is klaar voor het actieplan?',
       options: [
         'De afdeling planning plaatst de scanner voor 1 mei',
-        'Femke en haar team bekijken dit jaar de scanner',
-        'Iedereen let voortaan beter op de labels aan de lijn',
+        'Femke en Omar bekijken de scanner bij de lijn voor 1 mei',
+        'Femke zorgt voor 1 mei voor minder foute labels',
         'Femke zet de scanner bij de vullijn voor 1 mei'
       ],
       answer: 'Femke zet de scanner bij de vullijn voor 1 mei',
-      why: 'Een actie zegt wat, wie en voor wanneer, met één naam. Een afdeling is geen naam, “dit jaar bekijken” is geen actie met een einde, en “beter opletten” kun je niet afvinken.'
+      why: 'Een actie zegt wat, wie en voor wanneer, met één naam. Een afdeling is geen naam, twee namen zijn er een te veel en “bekijken” heeft geen duidelijk einde. “Minder foute labels” zegt niet wat er gebeurt.'
     },
     {
       id: 'b26',
@@ -485,12 +497,12 @@ export default {
       q: 'De plantmanager heeft de OGSM van onderhoud al ingevuld, met eigen Goals en Strategies, onder de fabrieksstrategie. Wat ontbreekt?',
       options: [
         'Dat de Goals van de fabriek woord voor woord overgenomen zijn',
-        'Dat onderhoud kan antwoorden voor de pagina vaststaat',
+        'Dat onderhoud mag reageren voordat de pagina vastligt',
         'Dat de plantmanager de regels van de pagina ondertekent',
         'Dat de pagina evenveel Strategies heeft als die van de fabriek'
       ],
-      answer: 'Dat onderhoud kan antwoorden voor de pagina vaststaat',
-      why: 'Een afdeling neemt een Strategy als eigen Objective en schrijft een eigen pagina, en kan antwoorden voor die vaststaat. Zo komt boven tafel wat het niveau erboven niet kon zien. Kopiëren en tekenen geven dat antwoord niet.'
+      answer: 'Dat onderhoud mag reageren voordat de pagina vastligt',
+      why: 'Een afdeling neemt een Strategy als eigen Objective en schrijft een eigen pagina, en mag reageren voordat die vastligt. Zo komt boven tafel wat het niveau erboven niet kon zien. Kopiëren en tekenen geven die reactie niet.'
     },
     {
       id: 'b28',
@@ -500,14 +512,14 @@ export default {
         lesson: 'perf.goals.ogsmfit',
         quote: 'past bij een fabriek die doelen al over meerdere afdelingen doorvertaalt'
       },
-      q: 'Een los team van acht monteurs wil een X-matrix, omdat de plantmanager er ook een heeft. Wat zeg je?',
+      q: 'Een zelfstandig team van acht monteurs wil een X-matrix, omdat de plantmanager er ook een heeft. Wat zeg je?',
       options: [
-        '“Die koppelingen dienen meer afdelingen; een eenvoudiger blad volstaat.”',
+        '“Die koppelt doelen over afdelingen heen; jullie kunnen met minder.”',
         '“Prima, hetzelfde blad als de plantmanager houdt de lijn zichtbaar.”',
         '“Prima, maar vul eerst de meerjarendoelen van het team in.”',
         '“Niet doen, een X-matrix is bedoeld voor teams die een storing zoeken.”'
       ],
-      answer: '“Die koppelingen dienen meer afdelingen; een eenvoudiger blad volstaat.”',
+      answer: '“Die koppelt doelen over afdelingen heen; jullie kunnen met minder.”',
       why: 'De X-matrix koppelt meerjaren- en jaardoelen, prioriteiten, cijfers en eigenaren, en past bij een fabriek die al over meerdere afdelingen doorvertaalt. Voor één team zijn het vooral extra vakjes. Voor een onbekende storing is er de A3.'
     },
     {
@@ -526,7 +538,7 @@ export default {
         [ 'Niemand heeft geleerd de nieuwe meetbank te bedienen', 'Kunnen ze het halen?' ],
         [ 'Het cijfer komt in maart, over het jaar ervoor', 'Zien ze voortgang?' ]
       ],
-      why: 'Goal-setting onderzoek vindt dat moeilijke doelen helpen als ze helder zijn, als mensen erachter staan, het kunnen en terugkoppeling krijgen. Elk van die vier kan los ontbreken, ook op een nette pagina.'
+      why: 'Goal-setting onderzoek vindt dat specifieke, moeilijke doelen helpen als mensen erachter staan, het kunnen en terugkoppeling krijgen. Elk van die vier kan los ontbreken, ook op een nette pagina.'
     },
     {
       id: 'b30',
@@ -539,19 +551,19 @@ export default {
       kind: 'all',
       q: 'Een team rondt in januari zijn OGSM af. Wat spreek je vooraf af, zodat het geen poster wordt? Kies alle juiste antwoorden.',
       options: [
-        'Op welke momenten het team de cijfers van het dashboard bespreekt',
         'Dat de regels op de pagina tot januari ongewijzigd blijven',
+        'Op welke momenten het team de cijfers van het dashboard bespreekt',
         'Wie er bij die bespreking zitten en de cijfers meebrengen',
-        'Dat de eigenaar van een rood cijfer een brief aan de directie schrijft',
-        'Wat er bij zo’n bespreking aan de pagina veranderd mag worden',
-        'Welke kleuren en welk lettertype de pagina krijgt'
+        'Dat de pagina zichtbaar in de teamruimte komt te hangen',
+        'Dat de teamleden de pagina in januari ondertekenen',
+        'Wat er bij zo’n bespreking aan de pagina veranderd mag worden'
       ],
       answers: [
         'Op welke momenten het team de cijfers van het dashboard bespreekt',
         'Wie er bij die bespreking zitten en de cijfers meebrengen',
         'Wat er bij zo’n bespreking aan de pagina veranderd mag worden'
       ],
-      why: 'Spreek af wanneer het dashboard wordt besproken, door wie en wat mag veranderen. Een bevroren pagina kun je niet bijsturen, en een rood cijfer dat verwijten oplevert leert mensen groen te melden.'
+      why: 'Spreek af wanneer het dashboard wordt besproken, door wie en wat mag veranderen. Een bevroren pagina kun je niet bijsturen. Ophangen en ondertekenen laten de pagina zien, maar plannen geen enkel gesprek.'
     },
     {
       id: 'b31',
@@ -561,14 +573,14 @@ export default {
         lesson: 'perf.goals.ogsmtest',
         quote: 'Voor delen is er betere steun: onderzoek naar specifieke doelen met commitment en terugkoppeling.'
       },
-      q: 'Een kritische controller vraagt: “Waar in OGSM zit nou echt onderzoek achter?” Wat is het beste antwoord?',
-      options: [
-        '“Achter de splitsing in een actieplan en een dashboard per Strategy.”',
-        '“Achter de grens van vijf strategieën, die de auteurs aanhouden.”',
-        '“Achter de hele pagina, want veel grote bedrijven werken er al jaren mee.”',
-        '“Achter specifieke doelen die mensen aanvaarden en volgen, niet de pagina.”'
+      q: 'Een controller vraagt wat er onder de OGSM van het team ligt. Koppel elk onderdeel aan wat je er eerlijk over zegt.',
+      pairs: [
+        [ 'Specifieke doelen met terugkoppeling', 'Daar is onderzoek voor' ],
+        [ 'De OGSM-pagina als geheel', 'Geen getoetste studie gevonden' ],
+        [ 'Hooguit vijf strategieën', 'Advies van de auteurs' ],
+        [ 'Grote bedrijven werken ermee', 'Zegt dat het populair is' ]
       ],
-      answer: '“Achter specifieke doelen die mensen aanvaarden en volgen, niet de pagina.”',
+      kind: 'match',
       why: 'Onderzoek steunt specifieke doelen met commitment en terugkoppeling, niet de pagina als geheel. De grens van vijf is advies van de auteurs, en veel gebruikers maken een methode populair, niet bewezen.'
     },
     {
@@ -602,15 +614,15 @@ export default {
       options: [
         'Aan het begin een paar kernresultaten kiezen',
         'De taken van het kwartaal als extra kernresultaten toevoegen',
-        'Aan het eind terugkijken wat is gehaald en wat meegaat',
         'De kernresultaten wekelijks opnieuw formuleren',
-        'De cijfers tot het einde van het jaar voor het team houden'
+        'Aan het eind terugkijken wat is gehaald en wat meegaat',
+        'De kernresultaten in de beoordeling van de teamleden zetten'
       ],
       answers: [
         'Aan het begin een paar kernresultaten kiezen',
         'Aan het eind terugkijken wat is gehaald en wat meegaat'
       ],
-      why: 'Je kiest aan het begin een paar kernresultaten en kijkt aan het eind terug: wat hebben we gehaald en wat nemen we mee. Taken horen in het actieplan, en wekelijks herschrijven haalt het doel weg.'
+      why: 'Je kiest aan het begin een paar kernresultaten en kijkt aan het eind terug: wat hebben we gehaald en wat nemen we mee. Taken horen in het actieplan, wekelijks herschrijven haalt het doel weg en de score is geen beoordeling van mensen.'
     },
     {
       id: 'b34',
@@ -643,9 +655,9 @@ export default {
         'Houden en het kernresultaat als volledig gehaald scoren',
         'Houden en verlengen tot een heel kwartaal aan noteringen',
         'Schrappen, want stoptijden staan al op het dagbord',
-        'Vervangen door een kernresultaat van dit cijfer naar een niveau'
+        'Vervangen door een kernresultaat: van nu naar beter'
       ],
-      answer: 'Vervangen door een kernresultaat van dit cijfer naar een niveau',
+      answer: 'Vervangen door een kernresultaat: van nu naar beter',
       why: 'Zonder cijfer mag “een baseline hebben” even het kernresultaat zijn, maar het is een oplevering. Zodra het cijfer er is, vervang je het door een uitkomst: van dat niveau naar een niveau dat je wilt.'
     },
     {
@@ -659,12 +671,12 @@ export default {
       q: 'Een bezorgdienst schrijft: “schademeldingen door chauffeurs van 12 naar 3 per week”. Wat wijs je aan voordat dit de set in gaat?',
       options: [
         'Een daling van 12 naar 3 is te groot voor één kwartaal: kies 8',
+        'Zo loont minder melden: bij meldingen kan meer juist goed zijn',
         'Een kernresultaat moet omhoog gaan: maak er “meer ritten” van',
-        'Minder meldingen kan ook minder melden zijn: zeg welke richting goed is',
         'Meldingen door chauffeurs zijn een taak: zet ze in het actieplan'
       ],
-      answer: 'Minder meldingen kan ook minder melden zijn: zeg welke richting goed is',
-      why: 'Een cijfer over meldingen kan dalen omdat er minder schade is of omdat er minder wordt gemeld. Zeg welke richting goed is, of tel de schade zelf. De grootte van de stap is een aparte vraag.'
+      answer: 'Zo loont minder melden: bij meldingen kan meer juist goed zijn',
+      why: 'Een cijfer over meldingen kan dalen omdat er minder schade is of omdat er minder wordt gemeld. Meer meldingen kan precies zijn wat je wilt. Zeg erbij of je hoger of lager wilt, of tel de schade zelf.'
     },
     {
       id: 'b37',
@@ -674,14 +686,14 @@ export default {
         lesson: 'perf.goals.okrstretch',
         quote: 'Zakt een KPI weg en is een nieuwe werkwijze nodig, dan kan hij tijdelijk een kernresultaat worden.'
       },
-      q: 'Het schadecijfer van een inpakteam zakte weg en werd tijdelijk een kernresultaat. De nieuwe werkwijze houdt nu een kwartaal stand. Wat doe je met het cijfer?',
+      q: 'Het schadecijfer van een inpakteam liep op en werd tijdelijk een kernresultaat. De nieuwe werkwijze houdt nu een kwartaal stand. Wat doe je met het cijfer?',
       options: [
         'Als kernresultaat houden en het niveau per kwartaal aanscherpen',
         'Van het bord halen, want het doel is nu gehaald',
-        'Terug op het bord als KPI, en de volgende verandering kiezen',
+        'Weer als gewone KPI bewaken, en de volgende verandering kiezen',
         'Als toegezegd kernresultaat houden voor de rest van het jaar'
       ],
-      answer: 'Terug op het bord als KPI, en de volgende verandering kiezen',
+      answer: 'Weer als gewone KPI bewaken, en de volgende verandering kiezen',
       why: 'Een OKR is voor wat je wilt veranderen, een KPI voor wat moet blijven lopen. Houdt de nieuwe werkwijze stand, dan is het cijfer weer KPI: je blijft het bewaken. Van het bord halen kan het ongemerkt laten wegzakken.'
     },
     {
@@ -732,7 +744,7 @@ export default {
       q: 'Een fabriek twijfelt of ze met OKR moet doorgaan. Zet de stappen in een verstandige volgorde, als blijkt dat stoppen de keuze wordt.',
       items: [
         'Eerst OKR kleiner maken: één doel waar verandering nodig is',
-        'Nagaan of KPI’s, dagbord en jaardoorbraken dit werk al doen',
+        'Na een kwartaal klein draaien nagaan of KPI’s en dagbord dit werk al doen',
         'Zeggen welke korte lijst veranderingen OKR vervangt',
         'OKR openlijk afsluiten'
       ],
@@ -750,7 +762,7 @@ export default {
       options: [
         '“Goed plan: de taken van het team krijgen een eigen voorlopend cijfer op het bord.”',
         '“4DX beschermt één verbetering; het gewone werk houdt zijn eigen opvolging.”',
-        '“Goed plan, maar begin met hooguit twee onderdelen van het dagelijkse werk.”',
+        '“Liever niet: 4DX is voor een doel waarvan niemand de oorzaak kent.”',
         '“4DX neemt het dagelijkse werk over, dus de andere overleggen kunnen weg.”'
       ],
       answer: '“4DX beschermt één verbetering; het gewone werk houdt zijn eigen opvolging.”',
@@ -780,24 +792,22 @@ export default {
       level: 2,
       source: {
         lesson: 'perf.goals.wigrun',
-        quote: 'Ga na of het team het grootste deel zelf kan en of het een doel erboven dient.'
+        quote: 'welke een of twee dingen kan ik deze week doen die het bord het meest bewegen?'
       },
       kind: 'all',
-      q: 'Een team stelt een WIG voor. Welke controles doe je voor je het overneemt? Kies alle juiste antwoorden.',
+      q: 'Een inpakteam heeft de WIG: meer zendingen compleet de deur uit. Welke toezeggingen horen in de wekelijkse sessie? Kies alle juiste antwoorden.',
       options: [
-        'Kan het team het grootste deel zelf bereiken?',
-        'Kost het al nu het grootste deel van de werkdag?',
-        'Dient het een doel op het niveau erboven?',
-        'Is het te halen met het werk zoals het nu gaat?',
-        'Doet verandering hier het meest toe als de rest gelijk blijft?',
-        'Hebben de andere teams in de fabriek hetzelfde doel?'
+        '“Ik maak vóór vrijdag het vakantierooster voor de zomer.”',
+        '“Ik tel dinsdag met Kim twintig dozen na voor ze dichtgaan.”',
+        '“Ik zorg deze week dat de zendingen van mijn tafel compleet zijn.”',
+        '“Ik doe deze week wat de teamleider op mijn briefje zet.”',
+        '“Ik vraag donderdag het magazijn waarom scharnieren opraken.”'
       ],
       answers: [
-        'Kan het team het grootste deel zelf bereiken?',
-        'Dient het een doel op het niveau erboven?',
-        'Doet verandering hier het meest toe als de rest gelijk blijft?'
+        '“Ik tel dinsdag met Kim twintig dozen na voor ze dichtgaan.”',
+        '“Ik vraag donderdag het magazijn waarom scharnieren opraken.”'
       ],
-      why: 'Toets de WIG op drie dingen: waar doet verandering het meest toe, kan het team het grootste deel zelf, en dient het een doel erboven. Hoeveel uren het al kost, wijst naar de wervelwind, en een doel dat met het werk van nu lukt heeft geen 4DX nodig.'
+      why: 'Ieder kiest zelf een of twee dingen voor deze week die het bord het meest bewegen. Het vakantierooster beweegt de WIG niet. Complete zendingen zijn het resultaat en zeggen niet wat je doet. Een uitgedeelde taak is geen eigen toezegging.'
     },
     {
       id: 'b44',
@@ -812,10 +822,10 @@ export default {
         'Een groter scherm dat de leider voor het team vanaf zijn bureau vult',
         'Een wekelijks rapport over het bord aan de manager',
         'Afspreken wie het bord wanneer gaat bijwerken',
-        'Een tweede bord met de overige kengetallen van het team'
+        'Uitleg aan de ploeg over wat voorlopende cijfers zijn'
       ],
       answer: 'Afspreken wie het bord wanneer gaat bijwerken',
-      why: 'Het team tekent het bord en noemt wie het wanneer bijwerkt. Een scherm van de leider of een rapport maakt er een bord voor anderen van, en meer cijfers maken het minder snel te lezen.'
+      why: 'Het team tekent het bord en noemt wie het wanneer bijwerkt. Zonder die afspraak vult niemand het in, ook niet na meer uitleg. Een scherm van de leider of een rapport maakt er een bord voor anderen van.'
     },
     {
       id: 'b45',
@@ -828,19 +838,19 @@ export default {
       kind: 'all',
       q: 'Een klant wil 4DX inkorten. Welke gewoontes houd je vast op grond van onderzoek naar doelen en voortgang? Kies alle juiste antwoorden.',
       options: [
+        'Een maandelijkse vergelijking van de scores per persoon in het team',
+        'Een sessie van hooguit twintig minuten',
         'Een score die het team kan zien',
-        'Een ranglijst van de mensen in het team op score',
-        'Toezeggingen die ieder zelf doet',
-        'Een vast moment om terug te kijken',
-        'Een prijs voor het hoogste aantal controles',
-        'De namen van de methode groot op het bord van het team'
+        'Toezeggingen die ieder hardop tegen de anderen doet',
+        'Een grens van twee doelen voor het team tegelijk',
+        'Een vast moment om terug te kijken'
       ],
       answers: [
         'Een score die het team kan zien',
-        'Toezeggingen die ieder zelf doet',
+        'Toezeggingen die ieder hardop tegen de anderen doet',
         'Een vast moment om terug te kijken'
       ],
-      why: 'Voortgang volgen, openlijk toezeggen en regelmatig terugkijken sluiten aan bij getoetste bevindingen. Een ranglijst richt de aandacht op de persoon, een prijs op een telling, en de namen van de disciplines doen niets aan het gedrag.'
+      why: 'Voortgang zichtbaar volgen, openlijk toezeggen en regelmatig terugkijken sluiten aan bij getoetste bevindingen. De duur van de sessie en de grens van twee zijn advies van de auteurs. Scores per persoon vergelijken richt de aandacht op de persoon in plaats van op de taak.'
     },
     {
       id: 'b46',
@@ -853,12 +863,12 @@ export default {
       kind: 'order',
       q: 'Een ploeg start met een nieuwe controle. Retouren, het achterlopende cijfer, komen zo’n vijf weken later binnen. Zet in de juiste volgorde.',
       items: [
-        'De controle uitvoeren en het aantal per week tellen',
-        'De vijf weken vertraging van de retouren afwachten',
-        'De telling van de controle naast de retouren leggen',
-        'Dalen ze niet: op de vloer kijken hoe de controle gebeurt'
+        'De controle starten en per week tellen hoe vaak ze is gedaan',
+        'Vijf weken later de retouren van die eerste week binnenkrijgen',
+        'De telling van toen naast die retouren leggen',
+        'Dalen ze niet: besluiten of de gok op deze controle fout was'
       ],
-      why: 'Voorlopend en achterlopend lees je naast elkaar met de vertraging die je verwacht. Eerder vergelijken zegt niets, en pas als de retouren niet dalen is het tijd om naar het werk zelf te kijken.'
+      why: 'Voorlopend en achterlopend lees je naast elkaar met de vertraging die je verwacht. Eerder vergelijken zegt niets. Naar het werk zelf kijk je ook tussendoor; het oordeel over de gok komt pas als de retouren er zijn.'
     },
     {
       id: 'b47',
@@ -870,13 +880,13 @@ export default {
       },
       q: 'In de WIG-sessie meldt een monteur dat de afscherming van een zaag loszit. De teamleider wil er een derde WIG van maken. Wat zeg je?',
       options: [
-        '“Meld het nu aan de chef op de vloer en laat het meteen maken.”',
+        '“Geen WIG van maken: zaag stil, en nu de chef op de vloer erbij.”',
         '“Zet het als derde WIG op het bord, dan krijgt het wekelijks aandacht.”',
-        '“Noteer het en kies in de volgende sessie welke WIG het vervangt.”',
+        '“Geen WIG van maken: noteer het voor het dagoverleg en ga door.”',
         '“Vervang de zwakste van de twee WIG’s door deze afscherming.”'
       ],
-      answer: '“Meld het nu aan de chef op de vloer en laat het meteen maken.”',
-      why: 'Een losse afscherming kan iemand verwonden. Dat meld je direct aan de chef op de vloer en los je op in het dagelijkse werk. Het wordt geen WIG, en het wacht niet op een volgende sessie.'
+      answer: '“Geen WIG van maken: zaag stil, en nu de chef op de vloer erbij.”',
+      why: 'Een losse afscherming kan iemand verwonden. De zaag gaat stil en je meldt het direct aan de chef op de vloer. Het wordt geen WIG, en het wacht ook niet op het dagoverleg.'
     },
     {
       id: 'b48',
@@ -884,22 +894,17 @@ export default {
       level: 4,
       source: {
         lesson: 'perf.goals.wiglast',
-        quote: 'Dus, als ons advies: laat de leider vanaf week twee voorzitten, laat een teamlid het bord bijwerken, spreek af wie de leider coacht en prik een datum om te beslissen over doorgaan.'
+        quote: 'Kijk eerst naar de achterlopende cijfers achter de groene borden.'
       },
-      kind: 'all',
-      q: 'Over een maand ben je weg bij een 4DX-team. Welke afspraken helpen het ritme van het team te overleven? Kies alle juiste antwoorden.',
+      q: 'Een distributiebedrijf werkt een jaar met 4DX. De teamborden staan op groen, maar er gaan niet minder zendingen te laat weg. De directeur wil uitrollen naar een tweede hal. Wat doe je eerst?',
       options: [
-        'Afspreken wie de teamleider na jouw vertrek coacht',
-        'Zelf voorzitten tot je laatste week, om de norm te laten zien',
-        'Een datum prikken om te besluiten of het doorgaat',
-        'Het bord naar de directeur sturen, die achter rood aan gaat',
-        'De sessie maandelijks maken om de teamleider tijd te besparen'
+        'Uitrollen, want groene borden tonen dat de teams hun acties doen',
+        'De teams een derde WIG geven, gericht op de late zendingen',
+        'De directeur wekelijks de borden laten nalopen op valse groene scores',
+        'Nagaan of rood melden veilig is en of de acties nog iets doen'
       ],
-      answers: [
-        'Afspreken wie de teamleider na jouw vertrek coacht',
-        'Een datum prikken om te besluiten of het doorgaat'
-      ],
-      why: 'Een coach voor de leider en een datum om te beslissen dragen het ritme als jij weg bent. Zelf blijven voorzitten houdt het van jou, najagen op rood lokt mooie cijfers uit en maandelijks is te weinig voor een wekelijkse toezegging.'
+      answer: 'Nagaan of rood melden veilig is en of de acties nog iets doen',
+      why: 'Groene borden naast een achterlopend cijfer dat niet beweegt zeggen dat er iets niet klopt: de telling, de veiligheid om rood te melden of de gok zelf. Zoek dat eerst uit. Uitrollen kopieert het, en meer WIG’s of toezicht van boven maken het erger.'
     },
   ],
 };
