@@ -1251,7 +1251,7 @@ export default {
           id: 'flow',
           title: 'The work order flow',
           teach: [
-            'Work order flow: notification (someone reports a problem), approved, planned (tasks, parts, hours), scheduled (a date), executed, completed with feedback (what was found, what was done, time spent), closed.\n\nBreakdown orders are often created after the fact. Feedback like “fixed” or “repaired” makes root cause analysis impossible. Good plants use failure codes: what failed, why, and what was done, picked from a short list.',
+            'Work order flow: notification (someone reports a problem), approved, planned (tasks, parts, hours), scheduled (a date), executed, completed with feedback (what was found, what was done, time spent), closed.\n\nBreakdown orders are often created after the fact. Feedback like “fixed” or “repaired” makes root cause analysis impossible. Good plants use failure codes: what failed, why, and what was done, picked from a short list. “Fixed” as feedback is like “good” when you ask how the holiday was: polite, and you still know nothing.',
           ],
           why: ['Each stage shows who is waiting on whom and where jobs get stuck. Feedback and failure codes turn a closed job into data, so repeat failures and their causes show up instead of vanishing behind the word fixed.'],
           simpler: ['Think of tracking a parcel. Each stage is logged, from handed in to delivered, and a note at the end about what happened shows where parcels go astray again and again.'],
@@ -1631,7 +1631,7 @@ export default {
         },
         {
           q: 'You find technicians keeping private stashes of spare parts in their lockers. What does that tell you first?',
-          options: ['The technicians are stealing parts', 'They don’t trust the store', 'The store holds too much stock overall', 'The lockers in the workshop are too big'],
+          options: ['The technicians are stealing parts', 'They don’t trust the store', 'The store holds too much stock overall', 'They run their own parts store, and it works nicely'],
           answer: 'They don’t trust the store',
           why: 'Squirrel stores grow when the store is often empty or slow; they also make the inventory less accurate.',
         },

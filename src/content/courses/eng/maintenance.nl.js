@@ -1265,7 +1265,7 @@ export default {
           id: 'flow',
           title: 'De loop van een werkorder',
           teach: [
-            'Zo loopt een werkorder: melding (iemand meldt een probleem), goedgekeurd, gepland (taken, onderdelen, uren), ingepland (een datum), uitgevoerd, afgemeld met terugkoppeling (wat gevonden, wat gedaan, hoeveel tijd), gesloten.\n\nStoringsorders worden vaak achteraf aangemaakt. Terugkoppeling als “gemaakt” of “opgelost” maakt oorzaakanalyse (root cause analysis) onmogelijk. Goede fabrieken gebruiken storingscodes (failure codes): wat faalde, waarom, en wat is er gedaan, gekozen uit een korte lijst.',
+            'Zo loopt een werkorder: melding (iemand meldt een probleem), goedgekeurd, gepland (taken, onderdelen, uren), ingepland (een datum), uitgevoerd, afgemeld met terugkoppeling (wat gevonden, wat gedaan, hoeveel tijd), gesloten.\n\nStoringsorders worden vaak achteraf aangemaakt. Terugkoppeling als “gemaakt” of “opgelost” maakt oorzaakanalyse (root cause analysis) onmogelijk. Goede fabrieken gebruiken storingscodes (failure codes): wat faalde, waarom, en wat is er gedaan, gekozen uit een korte lijst. “Gemaakt” als terugkoppeling is als “goed” op de vraag hoe je vakantie was: beleefd, en je weet nog niks.',
           ],
           why: ['Elke fase laat zien wie op wie wacht en waar klussen blijven hangen. Terugkoppeling en storingscodes maken van een gesloten klus data, zodat terugkerende storingen en hun oorzaken zichtbaar worden in plaats van te verdwijnen achter het woord gemaakt.'],
           simpler: ['Denk aan het volgen van een pakket. Elke fase wordt vastgelegd, van afgegeven tot bezorgd, en een notitie aan het eind over wat er gebeurde laat zien waar pakketten steeds weer misgaan.'],
@@ -1650,7 +1650,7 @@ export default {
         },
         {
           q: 'Je ziet dat monteurs privévoorraadjes reservedelen in hun kluisjes bewaren. Wat zegt dat je in de eerste plaats?',
-          options: ['De monteurs stelen onderdelen', 'Ze vertrouwen het magazijn niet', 'Het magazijn heeft in totaal te veel voorraad', 'De kluisjes in de werkplaats zijn te groot'],
+          options: ['De monteurs stelen onderdelen', 'Ze vertrouwen het magazijn niet', 'Het magazijn heeft in totaal te veel voorraad', 'Ze regelen hun eigen magazijn, en dat loopt prima'],
           answer: 'Ze vertrouwen het magazijn niet',
           why: 'Schaduwvoorraden groeien als het magazijn vaak leeg of traag is; ze maken de voorraad ook minder nauwkeurig.',
         },
