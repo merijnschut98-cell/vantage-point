@@ -1065,3 +1065,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | funnel plot in the chart code | sonnet | 33 | 8.3 min | 202k | 123 charts unchanged |
 | 2026-12-23 | review of the funnel plot | opus | - | - | - | five code fixes, two text fixes, applied |
 | 2026-12-23 | wire perf.kpis, wave 1 with moved lessons | sonnet | - | - | - | 2592 tests pass; in opus review |
+| 2026-12-23 | review of wave 1 (perf.kpis, moved lessons) | opus | 55 | 18 min | 118k | 2000 simulated sync histories, no loss; text fixes applied |
