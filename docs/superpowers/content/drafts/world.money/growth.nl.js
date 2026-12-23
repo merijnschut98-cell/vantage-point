@@ -299,5 +299,172 @@ export default {
         { term: 'arbeidsproductiviteit', def: 'Wat er per gewerkt uur aan waarde wordt gemaakt.' },
       ],
     },
+    {
+      id: 'world.money.wages',
+      gist: 'Meer waarde per uur maakt ruimte voor meer loon, maar hoe die ruimte wordt verdeeld en hoe je dat meet, is betwist.',
+      title: 'Loon, productiviteit en krapte',
+      pre: [
+        {
+          q: 'Raad eens: in 1995 ging van elke €100 die in de Nederlandse marktsector werd verdiend ruim €81 naar werk. Hoeveel was dat in 2025?',
+          hint: 'De rest van dat inkomen is winst van bedrijven.',
+          options: ['Ruim €90, werk kreeg duidelijk meer', 'Weer ruim €81, net als dertig jaar eerder', 'Ongeveer €71, werk kreeg een kleiner deel', 'Ongeveer €50, grofweg de helft'],
+          answer: 'Ongeveer €71, werk kreeg een kleiner deel',
+          why: 'Volgens het CBS was het in 2025 voorlopig 70,6 procent. Onderweg schommelde het, maar de trend sinds 1995 is dalend.',
+        },
+      ],
+      parts: [
+        {
+          id: 'room',
+          title: 'Waar loon vandaan komt',
+          teach: [
+            'Wie per uur meer waarde maakt, kan per uur meer betalen zonder de prijzen te verhogen of winst in te leveren. Daarom gaan loon en productiviteit op lange termijn vaak samen op.\n\nHet Centraal Planbureau vond in 2018 dat trage groei van de productiviteit de belangrijkste reden was dat lonen na inflatie weinig stegen.',
+          ],
+          why: ['Loon wordt betaald uit de waarde die er is. Groeit die per uur niet, dan komt een hoger loon uit winst of uit hogere prijzen.'],
+          simpler: ['Twee bakkers delen de opbrengst van hun brood. Bakken ze in een uur meer broden, dan valt er meer te verdelen. Hoe ze dat doen, spreken ze zelf af.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'share',
+          title: 'Het deel voor werk',
+          teach: [
+            'De arbeidsinkomensquote, de aiq, is het deel van het in de marktsector verdiende inkomen dat naar werk gaat, van werknemers en zelfstandigen. De rest is winst van bedrijven.\n\nOverheid, zorg en onderwijs horen niet bij de marktsector. Volgens het CBS is de aiq sinds 1995 trendmatig gedaald. Over de oorzaken verschillen economen.',
+          ],
+          why: ['Stijgt het loon per uur minder snel dan de waarde per uur, dan krimpt het deel voor werk.'],
+          simpler: ['Zie wat een marktkraam na de inkoop overhoudt als een taart. Een stuk gaat naar wie erin werkt, de rest naar de eigenaar. De aiq is de grootte van dat eerste stuk.'],
+          example: {
+            kind: 'faded',
+            text: 'Een klant zegt: “Onze productie per uur steeg 10 procent, dus iedereen krijgt 10 procent loon.”\n\nStap 1: bij gelijke prijzen is er per uur 10 procent meer waarde.\nStap 2: met 10 procent loon blijft de verdeling tussen werk en winst gelijk.',
+            ask: 'Wat wil je nog weten voordat je ja zegt?',
+            reveal: 'Of de stijging blijft, en of ze uit nieuwe machines komt die eerst terugverdiend moeten worden. Ook de prijzen tellen: stijgen die, dan is er in euro’s meer ruimte. Productiviteit geeft ruimte, de verdeling is een afspraak.',
+          },
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'dispute',
+          title: 'Blijven lonen achter?',
+          teach: [
+            'SEO Economisch Onderzoek schreef in 2023, in opdracht van werkgeversorganisaties VNO-NCW en MKB-Nederland, dat de loonkosten sinds de jaren negentig gelijk opgaan met de productiviteit.\n\nEen onderzoeker van het ministerie van Sociale Zaken schreef in 2026 in het economenblad ESB dat de cao-lonen achterblijven: over 2000 tot 2025 met ruim 6 procent, al zag hij over 2009 tot 2025 ongeveer geen achterstand.',
+            'Ze meten niet hetzelfde: SEO kijkt naar de loonkosten per werknemer, de ander naar cao-lonen. Diezelfde onderzoeker schreef in 2021 met een collega nog dat het achterblijven een mythe was. Nieuwere cijfers veranderden dat.\n\nIn Amerika zagen Stansbury en Summers beide: loon beweegt mee met productiviteit, en toch ontstond er sinds 1973 een grote kloof.',
+          ],
+          why: [
+            'Welk loon, welke sector en welke jaren je kiest, kan de uitkomst veranderen. Lees dat eerst.',
+            'Cijfers over de economie worden bijgesteld. Een conclusie die erop rust, kan mee veranderen.',
+          ],
+          simpler: [
+            'Twee mensen meten dezelfde kamer: de een met plinten erbij, de ander zonder. Hun getallen verschillen zonder dat een van de twee liegt.',
+            'Denk aan twee lijnen die samen omhoog gaan terwijl de afstand ertussen groeit. Ze bewegen mee, en toch raakt de een achter.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'barber',
+          title: 'De kapper krijgt ook meer',
+          teach: [
+            'Een strijkkwartet heeft voor een stuk van Beethoven nog steeds vier mensen en evenveel tijd nodig. Toch verdienen musici nu meer dan toen.\n\nWerkgevers vissen in dezelfde vijver. Stijgen de lonen waar de productiviteit groeit, dan moet de rest mee, anders vertrekt het personeel. Daardoor worden knippen, zorg en concerten relatief duurder. Dit heet het Baumol-effect.',
+          ],
+          why: ['Mensen kunnen kiezen waar ze werken. Een beroep waar je niet sneller wordt, moet toch een loon bieden dat de moeite waard is.'],
+          simpler: ['Stel dat de fabriek naast de kapsalon de lonen verhoogt. De kapper kan niet harder knippen, maar zijn personeel kan wel naar de fabriek. Dus gaat de knipbeurt omhoog.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'tight',
+          title: 'Waarom het zo krap is',
+          teach: [
+            'Krapte betekent veel vacatures tegenover weinig mensen die zoeken. Begin 2016 waren er ongeveer 22 vacatures per 100 werklozen, in het voorjaar van 2022 wel 142. In de zomer van 2025 kwam het voor het eerst in vier jaar weer onder de 100.',
+            'DNB wijst vooral op vergrijzing: meer mensen gaan met pensioen en er komen weinig jongeren bij. Wie kan en wil werken, werkt meestal al. Bijna de helft werkt in deeltijd, maar meer uren krijg je niet zomaar. Daarbovenop schommelt de krapte met de economie.',
+          ],
+          why: [
+            'Een verhouding zegt meer dan het aantal vacatures alleen: ze laat zien hoeveel mensen er tegenover elke plek staan.',
+            'Een groep die jaarlijks nauwelijks groeit, kun je niet snel aanvullen. Dan blijft het tekort ook na een mindere periode voelbaar.',
+          ],
+          simpler: [
+            'Denk aan stoelendans, maar dan andersom: meer stoelen dan spelers. Elke werkgever wil dat er iemand op zijn stoel gaat zitten.',
+            'Stel een voetbalclub waar elk jaar meer spelers stoppen dan er uit de jeugd bijkomen. Ook na een slecht seizoen blijft het moeilijk een elftal te vullen.',
+          ],
+          ask: ['r5', 'c1'],
+        },
+      ],
+      said: 'Wat je hoort: “Harder werken loont niet, de winst gaat toch naar de baas.”',
+      recall: [
+        {
+          q: 'Een klant wil de lonen 4 procent verhogen. De productie per uur is niet gestegen en de prijzen blijven gelijk. Waaruit wordt het betaald?',
+          hint: 'Ga na waar het geld voor loon vandaan kan komen, en wat de klant je vertelt.',
+          options: ['Uit de winst, die daardoor kleiner wordt', 'Uit de extra waarde die een uur nu oplevert', 'Uit de inflatie, die het verschil vanzelf dekt', 'Uit de uren die vorig jaar zijn vrijgespeeld'],
+          answer: 'Uit de winst, die daardoor kleiner wordt',
+          why: 'Geen extra waarde per uur en geen hogere prijzen: dan gaat het geld van het deel voor winst naar het deel voor werk.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het meet.',
+          kind: 'match',
+          hint: 'Let op waardoor er bij elk gedeeld wordt.',
+          pairs: [
+            ['Arbeidsproductiviteit', 'Waarde die een gewerkt uur oplevert'],
+            ['Arbeidsinkomensquote', 'Deel van het verdiende inkomen dat naar werk gaat'],
+            ['Spanning op de arbeidsmarkt', 'Vacatures per honderd werklozen'],
+          ],
+          why: 'De eerste deelt door uren, de tweede door het totale inkomen en de derde door het aantal werklozen.',
+        },
+        {
+          q: 'Een collega zegt: “De ene studie zegt dat lonen meegaan, de andere dat ze achterblijven. Eentje is dus fout.” Wat is de beste reactie?',
+          kind: 'best',
+          hint: 'Wat moet hetzelfde zijn voordat twee uitkomsten elkaar kunnen tegenspreken?',
+          options: ['Neem voor het loon het gemiddelde van de twee', 'Kijk eerst welk loon en welke jaren elk meet', 'Kijk eerst wie voor elk onderzoek betaalde', 'Neem het nieuwste onderzoek, dat vervangt het oude'],
+          answer: 'Kijk eerst welk loon en welke jaren elk meet',
+          close: 'Kijk eerst wie voor elk onderzoek betaalde',
+          why: 'Meet de een loonkosten en de ander cao-lonen, dan kunnen beide kloppen. De opdrachtgever is goed om te weten, maar verklaart het verschil niet.',
+        },
+        {
+          q: 'Een vakbondslid zegt: “In Amerika is elk verband tussen productiviteit en loon weg.” Wat past bij wat Stansbury en Summers vonden?',
+          hint: 'Ze vonden twee dingen die tegelijk waar kunnen zijn.',
+          options: ['Klopt, sinds 1973 beweegt het loon er niet meer mee', 'Klopt niet, loon en productiviteit groeiden even hard', 'Klopt, maar vooral bij de best betaalde werknemers', 'Het verband is er nog, maar toch ontstond een kloof'],
+          answer: 'Het verband is er nog, maar toch ontstond een kloof',
+          why: 'Meer productiviteit ging samen met meer loon. Andere krachten drukten het loon tegelijk, waardoor de afstand groeide.',
+        },
+        {
+          q: 'Bij een klant in de zorg gaan de lonen mee omhoog, al kost een wasbeurt evenveel tijd als vroeger. Welke verklaring past?',
+          hint: 'Kijk naar meer dan deze ene sector: wie zoekt er nog meer personeel?',
+          options: ['Zorgpersoneel is per uur veel productiever geworden', 'De inflatie dwingt de sectoren tot hetzelfde loon', 'Anders stapt het personeel over naar beter betaald werk', 'De winst uit de zorg wordt over de lonen verdeeld'],
+          answer: 'Anders stapt het personeel over naar beter betaald werk',
+          why: 'Dat is het Baumol-effect. Sectoren concurreren om dezelfde mensen, ook als ze niet even hard productiever worden.',
+        },
+        {
+          q: 'Waarom blijft de Nederlandse arbeidsmarkt volgens DNB structureel krap? Kies alle juiste.',
+          kind: 'all',
+          hint: 'Zoek wat niet met een betere conjunctuur of een slechter jaar verdwijnt.',
+          options: ['Meer mensen bereiken de pensioenleeftijd', 'Er komen weinig jongeren bij die kunnen werken', 'Wie kan en wil werken, heeft meestal al werk', 'Nederlanders werken zelden in deeltijd', 'Er waren in 2016 weinig vacatures per werkloze'],
+          answers: ['Meer mensen bereiken de pensioenleeftijd', 'Er komen weinig jongeren bij die kunnen werken', 'Wie kan en wil werken, heeft meestal al werk'],
+          why: 'Vergrijzing en een hoge deelname zorgen dat er weinig mensen bij komen. Deeltijd komt juist veel voor, en 2016 zegt niets over de oorzaak.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Hoe kan de arbeidsinkomensquote dalen terwijl de lonen in euro’s stijgen?',
+          hint: 'Een quote is een deel van een geheel.',
+          options: ['Omdat de aiq de lonen na belasting telt', 'Omdat de rest van het inkomen sneller kan stijgen', 'Omdat de aiq met de prijzen van vorig jaar rekent', 'Omdat zelfstandigen er niet in meetellen'],
+          answer: 'Omdat de rest van het inkomen sneller kan stijgen',
+          why: 'Het loon kan groeien en toch een kleiner stuk van de taart worden, als de winst harder groeit. Zelfstandigen tellen wel mee.',
+        },
+        {
+          q: 'Een fabriek vindt geen operators. Welke aanpak raakt het tekort bij de bron, zonder het naar de buren te schuiven?',
+          hint: 'Wat is er schaars, en kun je er minder van nodig hebben?',
+          options: ['Wachten tot de economie weer een slechter jaar heeft', 'Operators bij de buren weghalen met een hoger loon', 'De vacatures op meer websites tegelijk zetten', 'Het werk zo inrichten dat een order minder uren vraagt'],
+          answer: 'Het werk zo inrichten dat een order minder uren vraagt',
+          why: 'Minder uren per order maakt dezelfde mensen genoeg. Weghalen bij de buren verplaatst het tekort, adverteren en wachten veranderen de vraag naar uren niet.',
+        },
+      ],
+      situation: {
+        scene: 'Aan tafel zegt een vriend: “Productiviteit omhoog, dus loon omhoog. Simpel toch?”',
+        ask: 'Geef hem gelijk waar het kan en vul aan wat hij mist.',
+        model: 'Op lange termijn geeft meer waarde per uur ruimte voor meer loon, en zonder die ruimte kan het moeilijk. Vanzelf gaat het niet: de ruimte kan ook naar winst of lagere prijzen. Economen verschillen over hoe goed Nederlandse lonen meegingen.',
+        rubric: ['Je erkent het verband', 'Je zegt dat de verdeling niet vanzelf gaat', 'Je noemt dat er over de cijfers verschil is'],
+      },
+      sayIt: 'Leg in twintig seconden uit waarom een knipbeurt duurder wordt, ook als de kapper niet sneller knipt.',
+      terms: [
+        { term: 'arbeidsinkomensquote', def: 'Het deel van het verdiende inkomen dat naar werk gaat.' },
+        { term: 'krapte', def: 'Veel vacatures tegenover weinig mensen die werk zoeken.' },
+        { term: 'Baumol-effect', def: 'Lonen stijgen ook waar de productiviteit niet groeit, waardoor die diensten duurder worden.' },
+        { term: 'cao-loon', def: 'Loon volgens een collectieve arbeidsovereenkomst, zonder bonussen en promoties.' },
+      ],
+    },
   ],
 };

@@ -299,5 +299,172 @@ export default {
         { term: 'labour productivity', def: 'The value made per hour worked.' },
       ],
     },
+    {
+      id: 'world.money.wages',
+      gist: 'More value per hour makes room for higher pay, but how that room is shared and how you measure it is disputed.',
+      title: 'Pay, productivity and shortages',
+      pre: [
+        {
+          q: 'Take a guess: in 1995, of every €100 earned in the Dutch market sector, more than €81 went to work. How much was it in 2025?',
+          hint: 'The rest of that income is company profit.',
+          options: ['Over €90, work got clearly more', 'Again over €81, as thirty years before', 'About €71, work got a smaller share', 'About €50, roughly a half'],
+          answer: 'About €71, work got a smaller share',
+          why: 'According to Statistics Netherlands (CBS) it was 70.6 percent in 2025, a provisional figure. It moved up and down on the way, but the trend since 1995 is down.',
+        },
+      ],
+      parts: [
+        {
+          id: 'room',
+          title: 'Where pay comes from',
+          teach: [
+            'If you make more value per hour, you can be paid more per hour without higher prices or lower profit. That is why pay and productivity often rise together over the long run.\n\nThe Dutch planning bureau CPB found in 2018 that slow productivity growth was the main reason why pay rose little after inflation.',
+          ],
+          why: ['Pay comes out of the value there is. If that does not grow per hour, higher pay has to come from profit or from higher prices.'],
+          simpler: ['Two bakers share what their bread brings in. If they bake more loaves in an hour, there is more to share. How they share it is up to them.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'share',
+          title: 'The share for work',
+          teach: [
+            'The labour income share is the part of the income earned in the market sector that goes to work, for employees and the self-employed. The rest is company profit.\n\nGovernment, care and education are not in the market sector. According to CBS the share has trended down since 1995. Economists disagree about why.',
+          ],
+          why: ['If pay per hour rises more slowly than value per hour, the share for work shrinks.'],
+          simpler: ['See what a market stall has left after buying its goods as a pie. One piece goes to whoever works there, the rest to the owner. The labour share is the size of that first piece.'],
+          example: {
+            kind: 'faded',
+            text: 'A client says: “Our output per hour rose 10 percent, so everyone gets 10 percent more pay.”\n\nStep 1: with the same prices there is 10 percent more value per hour.\nStep 2: with 10 percent more pay, the split between work and profit stays the same.',
+            ask: 'What else do you want to know before you say yes?',
+            reveal: 'Whether the rise will last, and whether it comes from new machines that first have to be paid back. Prices matter too: if they rise, there is more room in euros. Productivity gives the room, the split is an agreement.',
+          },
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'dispute',
+          title: 'Is pay falling behind?',
+          teach: [
+            'In 2023 the research firm SEO, commissioned by employers’ organisations VNO-NCW and MKB-Nederland, wrote that labour costs have kept pace with productivity since the 1990s.\n\nIn 2026 a researcher at the Ministry of Social Affairs wrote in the economics journal ESB that collectively agreed pay lags: by over 6 percent across 2000 to 2025, though across 2009 to 2025 he saw roughly no gap.',
+            'They do not measure the same thing: SEO looks at labour costs per employee, the other at agreed pay. In 2021 that same researcher had written with a colleague that the lag was a myth. Newer figures changed that.\n\nIn the United States, Stansbury and Summers found both: pay moves with productivity, and still a large gap has opened since 1973.',
+          ],
+          why: [
+            'Which pay, which sector and which years you choose can change the result. Read that first.',
+            'Figures about the economy get revised. A conclusion that rests on them can change with them.',
+          ],
+          simpler: [
+            'Two people measure the same room, one including the skirting boards and one without. Their numbers differ without either of them lying.',
+            'Picture two lines that both go up while the distance between them grows. They move together, and still one falls behind.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'barber',
+          title: 'The barber gets more too',
+          teach: [
+            'A string quartet still needs four people and as much time for a Beethoven piece as it did back then. Yet musicians earn more now than then.\n\nEmployers fish in the same pond. If pay rises where productivity grows, the rest has to follow or people leave. So haircuts, care and concerts get relatively more expensive. This is called the Baumol effect.',
+          ],
+          why: ['People can choose where to work. A job in which you do not get any faster still has to pay enough to be worth it.'],
+          simpler: ['Say the factory next to the barber’s raises pay. The barber cannot cut faster, but his staff can walk over to the factory. So the price of a haircut goes up.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'tight',
+          title: 'Why workers are scarce',
+          teach: [
+            'A tight labour market means many vacancies and few people looking. In early 2016 there were about 22 vacancies per 100 unemployed, in spring 2022 as many as 142. In summer 2025 it fell below 100 for the first time in four years.',
+            'The Dutch central bank DNB points mainly to ageing: more people retire and few young people are added. Most who can and want to work already do. Almost half work part-time, but extra hours do not come easily. On top of that, the shortage moves with the economy.',
+          ],
+          why: [
+            'A ratio says more than the number of vacancies alone: it shows how many people there are for each open place.',
+            'A group that hardly grows from year to year cannot be topped up quickly. So the shortage stays noticeable after a weaker spell.',
+          ],
+          simpler: [
+            'Think of musical chairs the other way round: more chairs than players. Every employer wants someone to sit on theirs.',
+            'Picture a football club where more players stop each year than come up from the youth teams. Even after a bad season it stays hard to field a team.',
+          ],
+          ask: ['r5', 'c1'],
+        },
+      ],
+      said: 'What you hear: “Working harder does not pay, the profit goes to the boss anyway.”',
+      recall: [
+        {
+          q: 'A client wants to raise pay by 4 percent. Output per hour has not risen and prices stay the same. What pays for it?',
+          hint: 'Think of where money for pay can come from, and what the client tells you.',
+          options: ['The profit, which gets smaller as a result', 'The extra value that an hour now brings in', 'Inflation, which covers the difference by itself', 'The hours that were freed up last year'],
+          answer: 'The profit, which gets smaller as a result',
+          why: 'No extra value per hour and no higher prices: then the money moves from the share for profit to the share for work.',
+        },
+        {
+          q: 'Match each term to what it measures.',
+          kind: 'match',
+          hint: 'Look at what each one is divided by.',
+          pairs: [
+            ['Labour productivity', 'Value that one hour worked brings in'],
+            ['Labour income share', 'Part of the income earned that goes to work'],
+            ['Labour market tightness', 'Vacancies per hundred unemployed'],
+          ],
+          why: 'The first divides by hours, the second by total income and the third by the number of unemployed.',
+        },
+        {
+          q: 'A colleague says: “One study says pay keeps up, another says it falls behind. So one is wrong.” What is the best reply?',
+          kind: 'best',
+          hint: 'What has to be the same before two results can contradict each other?',
+          options: ['Average the pay figures from the two studies', 'First see which pay and which years each measures', 'First see who paid for each piece of research', 'Take the newest one, it replaces the older one'],
+          answer: 'First see which pay and which years each measures',
+          close: 'First see who paid for each piece of research',
+          why: 'If one measures labour costs and the other agreed pay, both can be right. Who paid is good to know but does not explain the difference.',
+        },
+        {
+          q: 'A union member says: “In the United States every link between productivity and pay is gone.” What fits what Stansbury and Summers found?',
+          hint: 'They found two things that can be true at once.',
+          options: ['True, since 1973 pay no longer moves with it', 'Not true, pay and productivity grew equally fast', 'True, but mainly for the best paid employees', 'The link is still there, but a gap opened anyway'],
+          answer: 'The link is still there, but a gap opened anyway',
+          why: 'More productivity went together with more pay. Other forces pushed pay down at the same time, so the distance grew.',
+        },
+        {
+          q: 'At a client in care, pay goes up along with other sectors, although washing a patient takes as long as before. Which explanation fits?',
+          hint: 'Look beyond this one sector: who else is looking for staff?',
+          options: ['Care staff have become far more productive per hour', 'Inflation forces the sectors to pay the same', 'Otherwise staff will move to better paid work', 'The profit made in care is shared out as pay'],
+          answer: 'Otherwise staff will move to better paid work',
+          why: 'This is the Baumol effect. Sectors compete for the same people, even when they do not become more productive at the same pace.',
+        },
+        {
+          q: 'According to DNB, why does the Dutch labour market stay structurally tight? Choose all that apply.',
+          kind: 'all',
+          hint: 'Look for what does not disappear with a better or a worse year.',
+          options: ['More people are reaching retirement age', 'Few young people are added who can work', 'Most who can and want to work already have a job', 'Dutch people rarely work part-time', 'In 2016 there were few vacancies per unemployed person'],
+          answers: ['More people are reaching retirement age', 'Few young people are added who can work', 'Most who can and want to work already have a job'],
+          why: 'Ageing and high participation mean few people are added. Part-time work is in fact very common, and 2016 says nothing about the cause.',
+        },
+      ],
+      practice: [
+        {
+          q: 'How can the labour income share fall while pay in euros rises?',
+          hint: 'A share is a part of a whole.',
+          options: ['Because the share counts pay after tax', 'Because the rest of the income can rise faster', 'Because the share uses last year’s prices', 'Because the self-employed are not counted in it'],
+          answer: 'Because the rest of the income can rise faster',
+          why: 'Pay can grow and still become a smaller slice of the pie if profit grows faster. The self-employed are counted.',
+        },
+        {
+          q: 'A factory cannot find operators. Which approach tackles the shortage at its source, without passing it to the neighbours?',
+          hint: 'What is scarce, and can you need less of it?',
+          options: ['Wait until the economy has a worse year again', 'Lure operators from the neighbours with higher pay', 'Put the vacancies on more websites at once', 'Set up the work so that an order takes fewer hours'],
+          answer: 'Set up the work so that an order takes fewer hours',
+          why: 'Fewer hours per order makes the same people enough. Luring from the neighbours moves the shortage, and advertising or waiting leaves the need for hours as it was.',
+        },
+      ],
+      situation: {
+        scene: 'At dinner a friend says: “Productivity up, so pay up. Simple, right?”',
+        ask: 'Agree where you can and add what he misses.',
+        model: 'Over the long run more value per hour makes room for higher pay, and without that room it is hard. It does not happen by itself: the room can also go to profit or lower prices. Economists disagree about how well Dutch pay kept up.',
+        rubric: ['You acknowledge the link', 'You say the split does not happen by itself', 'You mention that the figures are disputed'],
+      },
+      sayIt: 'Explain in twenty seconds why a haircut gets more expensive even though the barber does not cut any faster.',
+      terms: [
+        { term: 'labour income share', def: 'The part of the income earned that goes to work.' },
+        { term: 'tight labour market', def: 'Many vacancies against few people looking for work.' },
+        { term: 'Baumol effect', def: 'Pay also rises where productivity does not grow, so those services get more expensive.' },
+        { term: 'agreed pay', def: 'Pay set in a collective labour agreement, without bonuses and promotions.' },
+      ],
+    },
   ],
 };
