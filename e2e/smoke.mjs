@@ -1147,7 +1147,7 @@ await step('a lesson with a figure shows it under the last reading block', async
 // The waiting lessons of pm.perform are not split in micro lessons: four steps, one quiz at the end.
 group('lesson in one piece');
 await step('a lesson that is not split: guess, read, example, one quiz with a miss, pass; back to the guess and a jump to a done step', async () => {
-  const id = 'pm.perform.smart';
+  const id = 'pm.perform.dialogue';
   await page.evaluate((x) => window.__app.go('lesson', { subject: 'pm', moduleId: 'pm.perform', lessonId: x }), id);
   await page.locator('.opener-card, .pre-card').first().waitFor();
   if (await page.locator('.opener-card').count()) await page.locator('.opener-begin').click();
@@ -1266,7 +1266,7 @@ await step('films: the film is the watch step of its own micro lesson, plays the
   await p.locator('.teach-card').waitFor();
   if ((await barOf()) !== `Microles 1 van 5: ${lesson.parts[0].title}`) throw new Error(`bar after the jump: ${await barOf()}`);
   // a lesson that is not split keeps its four steps
-  await p.evaluate(() => window.__app.go('lesson', { subject: 'pm', moduleId: 'pm.perform', lessonId: 'pm.perform.smart' }));
+  await p.evaluate(() => window.__app.go('lesson', { subject: 'pm', moduleId: 'pm.perform', lessonId: 'pm.perform.dialogue' }));
   await p.locator('.pre-card').waitFor();
   const steps = (await p.locator('.steps .step').allTextContents()).map((x) => x.trim()).join('|');
   if (steps !== 'Raden|Lezen|Voorbeeld|Check') throw new Error(`a lesson that is not split lost a step: ${steps}`);
@@ -3664,7 +3664,7 @@ await step('module screen: open Verspanen from the Engineering list, the intro b
   if (await pm.locator('.module-intro-start').count()) throw new Error('a start line without topics');
   if (await pm.locator('.topic-row').count()) throw new Error('topics on a retiring module');
   await pm.locator('.lesson-list .lesson-row').first().waitFor();
-  if (await pm.locator('.lesson-list .lesson-row').count() !== 12) throw new Error(`lessons left: ${await pm.locator('.lesson-list .lesson-row').count()}`);
+  if (await pm.locator('.lesson-list .lesson-row').count() !== 8) throw new Error(`lessons left: ${await pm.locator('.lesson-list .lesson-row').count()}`);
   await onePrimary(q, 'module screen without an intro');
   await other.shotP('ms-module-nointro-nl');
   await q.evaluate(() => window.__app.updateSettings({ theme: 'dark' }));
