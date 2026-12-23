@@ -1599,9 +1599,9 @@ export default {
         },
         {
           q: 'In the downtime log, “other” is the biggest item, with 30% of the minutes. What do you do first?',
-          options: ['Review and shorten the code list with the operators', 'Leave other out of the Pareto', 'Rename the code “other” to “miscellaneous”', 'Buy a more expensive logging system that guesses the cause itself'],
+          options: ['Review and shorten the code list with the operators', 'Leave other out of the Pareto', 'Ask the operators to pick “other” less often', 'Buy a more expensive logging system that guesses the cause itself'],
           answer: 'Review and shorten the code list with the operators',
-          why: 'If 30% is booked as other, the codes don’t match what really happens. Leaving it out hides the biggest item. A new name changes nothing about the minutes.',
+          why: 'If 30% is booked as other, the codes don’t match what really happens. Leaving it out hides the biggest item. If you only ask for less “other”, the minutes move to a wrong code.',
         },
         {
           q: 'Which data do you record at minimum for every stop?',

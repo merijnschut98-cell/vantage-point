@@ -1631,9 +1631,9 @@ export default {
         },
         {
           q: 'You find technicians keeping private stashes of spare parts in their lockers. What does that tell you first?',
-          options: ['The technicians are stealing parts', 'They don’t trust the store', 'The store holds too much stock overall', 'They run their own parts store, and it works nicely'],
+          options: ['The technicians are stealing parts', 'They don’t trust the store', 'The store holds too much stock overall', 'They don’t want to walk to the store for every little bolt'],
           answer: 'They don’t trust the store',
-          why: 'Squirrel stores grow when the store is often empty or slow; they also make the inventory less accurate.',
+          why: 'Squirrel stores grow when the store is often empty or slow; they also make the inventory less accurate. Walking distance is solved in the open, with booked stock close to the work; hiding parts in a locker points to distrust.',
         },
         {
           q: 'For a planned job the planner reserves the parts and the store packs them in a labelled bag before the job starts. What does this take out of the job?',

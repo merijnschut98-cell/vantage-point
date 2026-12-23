@@ -1599,9 +1599,9 @@ export default {
         },
         {
           q: 'In de stilstandregistratie is “overig” de grootste post, met 30% van de minuten. Wat doe je eerst?',
-          options: ['De codelijst met de operators herzien en inkorten', 'Overig uit de pareto weglaten', 'De code “overig” omdopen tot “diversen”', 'Een duurder registratiesysteem kopen dat zelf de oorzaak raadt'],
+          options: ['De codelijst met de operators herzien en inkorten', 'Overig uit de pareto weglaten', 'De operators vragen minder vaak “overig” te kiezen', 'Een duurder registratiesysteem kopen dat zelf de oorzaak raadt'],
           answer: 'De codelijst met de operators herzien en inkorten',
-          why: 'Als 30% op overig staat, passen de codes niet bij wat er echt gebeurt. Weglaten verstopt juist de grootste post. Een andere naam verandert niets aan de minuten.',
+          why: 'Als 30% op overig staat, passen de codes niet bij wat er echt gebeurt. Weglaten verstopt juist de grootste post. Vraag je alleen om minder “overig”, dan verhuizen de minuten naar een verkeerde code.',
         },
         {
           q: 'Welke gegevens leg je bij elke stop minimaal vast?',
