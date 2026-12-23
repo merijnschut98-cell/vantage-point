@@ -2816,7 +2816,7 @@ export default {
      "id": "advice",
      "title": "Doorgaan, kleiner of nog niet",
      "teach": [
-      "Sluit af met een advies aan je eigen projectleider: doorgaan, kleiner of nog niet. Zet er twee dingen bij die je zag, als waarneming en niet als oordeel over mensen. Je beslist niet alleen. Hoe een leidinggevende op rood kan reageren, hoort bij de les “De leidinggevende coachen in het overleg”.\n\nHet advies heeft drie stappen:\nWat je zag, twee dingen.\nJe keuze: doorgaan, kleiner of nog niet.\nVoorleggen aan je eigen projectleider."
+      "Sluit af met een advies aan je eigen projectleider: doorgaan, kleiner of nog niet. Zet er twee dingen bij die je zag, als waarneming en niet als oordeel over mensen. Je beslist niet alleen. Hoe je een leidinggevende helpt goed op rood te reageren, staat in de les “De leidinggevende coachen in het overleg”.\n\nHet advies heeft drie stappen:\nWat je zag, twee dingen.\nJe keuze: doorgaan, kleiner of nog niet.\nVoorleggen aan je eigen projectleider."
      ],
      "why": [
       "Met waarnemingen kan je projectleider het gesprek met de klant voeren. Een oordeel over de baas maakt dat moeilijk."

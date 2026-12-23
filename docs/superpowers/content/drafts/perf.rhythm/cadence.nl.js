@@ -460,7 +460,7 @@ export default {
           title: 'Houden, vernieuwen, schrappen of overdragen',
           teach: [
             'Loop de lijst na en kies per actie één van vier:\n• Houden: nog nodig, met eigenaar en datum.\n• Vernieuwen: het probleem staat er nog, maar deze stap werkt niet. Nieuwe stap, nieuwe datum.\n• Schrappen: niet meer nodig. Schrijf waarom.\n• Overdragen: te groot voor een actielijst, dus naar een project met een eigenaar.',
-            'Komt iemand zijn afspraak steeds niet na, dan is dat een ander gesprek (de les Als een afspraak niet is nagekomen van de module Gesprekken over prestaties). Hier beoordeel je de lijst, niet de mens.',
+            'Komt iemand zijn afspraak steeds niet na, dan is dat een ander gesprek. Hoe je dat voert als de afspraak met jou was, staat in de les Als een afspraak niet is nagekomen van de module Gesprekken over prestaties. Hier beoordeel je de lijst, niet de mens.',
           ],
           why: [
             'Met vier vaste keuzes hoeft niets te blijven hangen omdat niemand erover durft te beslissen.',

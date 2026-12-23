@@ -589,7 +589,7 @@ export default {
           id: 'advice',
           title: 'Go, go smaller or not yet',
           teach: [
-            'Finish with advice to your own project lead: go, go smaller or not yet. Add two things you saw, as observations and not as judgements of people. You do not decide alone. How a manager can react to red belongs to the lesson “Coaching the leader in the review”.\n\nThe advice has three steps:\nWhat you saw, two things.\nYour choice: go, go smaller or not yet.\nPut it to your own project lead.',
+            'Finish with advice to your own project lead: go, go smaller or not yet. Add two things you saw, as observations and not as judgements of people. You do not decide alone. How to help a manager react well to red is in the lesson “Coaching the leader in the review”.\n\nThe advice has three steps:\nWhat you saw, two things.\nYour choice: go, go smaller or not yet.\nPut it to your own project lead.',
           ],
           why: [
             'With observations your project lead can hold the talk with the client. A judgement about the boss makes that hard.',

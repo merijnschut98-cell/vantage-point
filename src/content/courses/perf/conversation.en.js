@@ -2748,7 +2748,7 @@ export default {
      ],
      "why": [
       "Nobody learns anything while feeling ashamed. Apart, he can say honestly what went wrong.",
-      "A group talk about a group agreement lets everyone think along. About one person it becomes a public account."
+      "A group talk about a group agreement lets everyone think along. About one person it becomes a public reckoning."
      ],
      "simpler": [
       "Think of a choir member who misses a note. A word after rehearsal works better than saying it before the whole choir.",

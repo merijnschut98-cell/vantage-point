@@ -578,7 +578,7 @@ export default {
      "title": "Houden, vernieuwen, schrappen of overdragen",
      "teach": [
       "Loop de lijst na en kies per actie één van vier:\n• Houden: nog nodig, met eigenaar en datum.\n• Vernieuwen: het probleem staat er nog, maar deze stap werkt niet. Nieuwe stap, nieuwe datum.\n• Schrappen: niet meer nodig. Schrijf waarom.\n• Overdragen: te groot voor een actielijst, dus naar een project met een eigenaar.",
-      "Komt iemand zijn afspraak steeds niet na, dan is dat een ander gesprek (de les Als een afspraak niet is nagekomen van de module Gesprekken over prestaties). Hier beoordeel je de lijst, niet de mens."
+      "Komt iemand zijn afspraak steeds niet na, dan is dat een ander gesprek. Hoe je dat voert als de afspraak met jou was, staat in de les Als een afspraak niet is nagekomen van de module Gesprekken over prestaties. Hier beoordeel je de lijst, niet de mens."
      ],
      "why": [
       "Met vier vaste keuzes hoeft niets te blijven hangen omdat niemand erover durft te beslissen.",
@@ -1352,7 +1352,7 @@ export default {
      "title": "Hardop afsluiten",
      "teach": [
       "Sluit af door de acties hardop te herhalen: wie, wat, wanneer. “Sem helpt Noor om kwart over zeven. Ans belt om half acht over het staal.”\n\n“We kijken ernaar” is geen actie. Vraag dan: “Wie kijkt, en wanneer horen we het?”",
-      "Kom er de volgende ochtend op terug. Is iets niet gedaan, vraag dan kort wat in de weg zat en wanneer het wel kan. Komt iemand vaker zijn afspraak niet na, dan bespreekt zijn teamleider dat apart met hem, niet in de kring (de les Als een afspraak niet is nagekomen van de module Gesprekken over prestaties)."
+      "Kom er de volgende ochtend op terug. Is iets niet gedaan, vraag dan kort wat in de weg zat en wanneer het wel kan. Komt iemand vaker zijn afspraak niet na, dan bespreekt zijn teamleider dat apart met hem, niet in de kring. Was de afspraak met jou, zie dan de les Als een afspraak niet is nagekomen van de module Gesprekken over prestaties."
      ],
      "why": [
       "Wat iedereen net heeft gehoord, hoeft later niemand uit zijn geheugen te halen. Een verkeerde naam wordt meteen verbeterd.",

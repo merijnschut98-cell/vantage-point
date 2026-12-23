@@ -510,7 +510,7 @@ export default {
       situation: {
         scene: 'Je begeleidt als junior consultant een verpakkingsafdeling. Plantmanager Ingrid zegt: “Vijf maanden hetzelfde cijfer op dat bord. Laat jij ze dat voortaan elke dag zien?” Je weet dat de orders te laat uit de productie komen.',
         ask: 'Wat zeg je tegen Ingrid?',
-        model: '“Ik stel voor het niet vaker te tonen. De meeste late orders komen na drie uur bij de ploeg aan, daar kunnen ze niets aan doen. Mijn voorstel is om het met productie erbij te bespreken en van dit bord te halen. Wilt u dat zo doen? Dan houd ik bij wanneer de orders binnenkomen en laat ik u dat over vier weken zien.”',
+        model: '“Ik stel voor het niet vaker te tonen. De meeste late orders komen na drie uur bij de ploeg aan, daar kunnen ze niets aan doen. Mijn voorstel is om het met productie erbij te bespreken en van dit bord te halen. Wil je dat zo doen? Dan houd ik bij wanneer de orders binnenkomen en laat ik je dat over vier weken zien.”',
         rubric: [
           'Noemt waarom vaker tonen niet helpt',
           'Stelt een andere stap voor die bij de reden past',

@@ -244,7 +244,7 @@ export default {
           title: 'Close out loud',
           teach: [
             'Close by repeating the actions out loud: who, what, when. “Sem helps Noor at 7:15. Ans calls about the steel at 7:30.”\n\n“We will look into it” is not an action. Then ask: “Who looks, and when do we hear?”',
-            'Come back to it the next morning. If something was not done, ask briefly what was in the way and when it can be. If someone often does not keep what he agreed, his team leader takes that up with him separately, not in the circle (the lesson When an agreement was not kept in the module The conversations).',
+            'Come back to it the next morning. If something was not done, ask briefly what was in the way and when it can be. If someone often does not keep what he agreed, his team leader takes that up with him separately, not in the circle. If the agreement was with you, see the lesson When an agreement was not kept in the module The conversations.',
           ],
           why: [
             'What everyone has just heard, nobody has to dig out of memory later. A wrong name gets corrected at once.',

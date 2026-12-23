@@ -177,7 +177,7 @@ export default {
       pre: [
         {
           q: 'Je vraagt een monteur iets voor donderdag. Welk antwoord is het minst betrouwbaar?',
-          options: ['“Donderdag lukt niet, maar vrijdag na de lunch wel.”', '“Ja joh, komt wel goed.”', '“Ja, mits het er is.”', '“Ik moet dat eerst met mijn teamleider overleggen.”'],
+          options: ['“Donderdag lukt niet, maar vrijdag na de lunch wel.”', '“Ja joh, komt wel goed.”', '“Ja, als het binnen is.”', '“Ik moet dat eerst met mijn teamleider overleggen.”'],
           answer: '“Ja joh, komt wel goed.”',
           why: 'Een ja zonder dag of voorwaarde zegt weinig over wat er gebeurt. Een nee, een voorwaarde of eerst overleggen zijn eerlijker.',
         },
@@ -286,7 +286,7 @@ export default {
           kind: 'all',
           options: ['“Past dit in je week?”', '“Weet je hoe de telling moet?”', '“Vind je de telling belangrijk genoeg?”', '“Moet je teamleider hier akkoord voor geven?”', '“Je doet dit toch wel echt?”'],
           answers: ['“Past dit in je week?”', '“Weet je hoe de telling moet?”', '“Moet je teamleider hier akkoord voor geven?”'],
-          why: 'Tijd, kunnen en mogen gaan over de taak. “Vind je de telling belangrijk genoeg” en “toch wel echt” vragen om trouw en niet om een feit.',
+          why: 'Tijd, kunnen en mogen gaan over de taak. “Vind je de telling belangrijk genoeg” en “toch wel echt” vragen om een belofte en niet om een feit.',
         },
         {
           q: 'Kees zegt: “Dinsdag gaat niet, ik heb drie storingen liggen.” Wat zeg je?',
@@ -392,7 +392,7 @@ export default {
             'Vlak betekent: zonder zucht, zonder “weer” en zonder uitleg over hoe vervelend het voor jou is. Een late actie is geen mislukte persoon. Zoek eerst wat in de weg zat.',
           ],
           why: [
-            'Wacht je te lang, dan lijkt het of de afspraak er niet toe deed. Wat je nu zegt, hoeft later niet in een opeengestapelde ergernis.',
+            'Wacht je te lang, dan lijkt het of de afspraak er niet toe deed. Zeg je het nu, dan kan de ergernis zich niet opstapelen.',
             'Een vraag laat ruimte voor een gewone oorzaak. Een verwijt maakt dat de ander zich verdedigt voordat je iets weet.',
           ],
           simpler: [
@@ -473,7 +473,7 @@ export default {
           ],
           why: [
             'Niemand leert iets terwijl hij zich te schande voelt. Apart kan hij eerlijk zeggen wat er misging.',
-            'Een groepsgesprek over een groepsafspraak helpt iedereen mee te denken. Over één persoon wordt het een openbare rekening.',
+            'Een groepsgesprek over een groepsafspraak helpt iedereen mee te denken. Gaat het over één persoon, dan wordt het een openbare afrekening.',
           ],
           simpler: [
             'Denk aan een koorlid dat een noot mist. Na de repetitie even praten werkt beter dan het voor het hele koor zeggen.',
@@ -493,7 +493,7 @@ export default {
             'Iemand met veel ervaring ziet vaak een reden die jij niet kent. Ernaar vragen haalt die reden op tafel.',
           ],
           simpler: [
-            'Denk aan een opa die beloofde je fiets te maken. Vriendelijk vragen hoe het staat, is niet brutaal. Zwijgen en lopen kost jou.',
+            'Denk aan een opa die beloofde je fiets te maken. Vriendelijk vragen hoe het staat, is niet brutaal. Zwijg je, dan blijf jij lopen.',
             'Denk aan een oudere buur die een pakketje zou aannemen. Je vraagt het gewoon even, met een glimlach, en luistert.',
           ],
           ask: ['r5'],
@@ -721,7 +721,7 @@ export default {
           kind: 'all',
           options: ['De consultant belt wie achterloopt', 'Het team kiest zelf de afspraken', 'Een boete voor wie een afspraak te laat nakomt', 'Bij de stukken staat een zichtbare naam', 'De consultant schrijft de acties voor'],
           answers: ['Het team kiest zelf de afspraken', 'Bij de stukken staat een zichtbare naam'],
-          why: 'Bellen en voorschrijven houden het bij jou. Een boete maakt van aanspreken straffen, en dan houdt men fouten stil.',
+          why: 'Bellen en voorschrijven houden het bij jou. Een boete maakt van aanspreken straffen, en dan verzwijgen mensen hun fouten.',
         },
         {
           q: 'Planning en magazijn zeggen allebei dat de ander de afroep moet doen. Wat doe je?',
@@ -763,7 +763,7 @@ export default {
             ['Twee ploegen wijzen naar elkaar', 'De teamleiders samen laten kiezen'],
             ['Jij mist zelf een afspraak', 'Hardop zeggen en een nieuwe dag noemen'],
           ],
-          why: 'Elk geval vraagt iets anders, maar telkens komt de eigenaar weer zichtbaar te liggen.',
+          why: 'Elk geval vraagt iets anders, maar elke keer wordt weer duidelijk van wie het is.',
         },
         {
           q: 'Een monteur zegt in het overleg tegen een ander: “Jij had dit toch?” Wat doe je?',

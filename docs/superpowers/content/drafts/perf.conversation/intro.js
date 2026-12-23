@@ -34,7 +34,7 @@ export const openers = {
       en: 'A crew has had its figures for months and nothing changes. At the Advanced level you learn what to do instead of asking for more effort. Sometimes you propose measuring it another way, discussing it less often or stopping.',
     },
     4: {
-      nl: 'Bij Expert gaat je feedback naar een fabrieksmanager. Zijn eerste reactie op rood bepaalt of mensen problemen blijven laten zien. Je kijkt een overleg lang mee, spreekt hem daarna onder vier ogen en kiest samen een gedrag om te oefenen.',
+      nl: 'Bij Expert gaat je feedback naar een plantmanager. Zijn eerste reactie op rood bepaalt of mensen problemen blijven laten zien. Je kijkt een overleg lang mee, spreekt hem daarna onder vier ogen en kiest samen een gedrag om te oefenen.',
       en: 'As an Expert you give feedback to a plant manager. His first reaction to red decides whether people keep showing problems. You observe a whole review, speak to him privately afterwards and pick one behaviour to practise together.',
     },
   },
