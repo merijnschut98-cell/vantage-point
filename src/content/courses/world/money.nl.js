@@ -174,7 +174,7 @@ export default {
           pictures: [{ id: 'world.money.weights', alt: 'Balken met het gewicht van vijf uitgaven in de prijsindex van 2026.' }],
           title: 'Een kar met gewichten',
           teach: [
-            'Elke maand berekent het CBS de consumentenprijsindex, de CPI. Dat is de prijs van een grote denkbeeldige kar met alles wat huishoudens kopen, vaak het mandje genoemd. Een bedrag met dit cijfer laten meestijgen heet indexeren.\n\nElke uitgave krijgt een gewicht: dat is de weging. Eten weegt in 2026 ongeveer 11 procent, gas en stroom ruim 3 procent (stand december 2026). Elk jaar worden de gewichten bijgewerkt.',
+            'Elke maand berekent het CBS de consumentenprijsindex, de CPI. Dat is de prijs van een grote denkbeeldige kar met alles wat huishoudens kopen, vaak het mandje genoemd.\n\nElke uitgave krijgt een gewicht: dat is de weging. Eten weegt in 2026 ongeveer 11 procent, gas en stroom ruim 3 procent (stand december 2026). Elk jaar worden de gewichten bijgewerkt.',
             'De prijzen komen vooral uit bestanden die winkels zelf sturen, met per artikel de prijs en het aantal verkochte stuks. Ook verzamelen computers prijzen van websites. Prijsopnemers met een klembord in de winkel zijn er sinds 2020 niet meer.',
           ],
           why: [
@@ -221,13 +221,18 @@ export default {
           ],
           simpler: [
             'Stel een concert met honderd kaartjes. Willen duizend mensen erheen, dan is dat vraag. Verdubbelt ineens de zaalhuur, dan stijgt de prijs door een schok in de kosten.',
-            'Denk aan de benzine van een bakker die brood rondbrengt. Wordt die duurder, dan wil de bakker dat terugzien in de prijs van het brood, ook als hij zelf niets verandert.',
+            'Denk aan een pizzeria die bezorgt met brommers. Wordt benzine duurder, dan stijgen eerst de bezorgkosten en een maand later misschien de pizza zelf, terwijl er niets aan het recept veranderde.',
           ],
           ask: ['r3', 'r4'],
         },
         {
           id: 'index',
           title: 'De prijslijst van je klant',
+          teach: [
+            'Huur, loon en onderhoudscontracten stijgen vaak elk jaar mee met de inflatie. Een bedrag zo laten meestijgen heet indexeren.\n\nDrie dingen moeten in de afspraak staan: welke maat, van welke maand, en wanneer de nieuwe prijs ingaat. Ontbreekt er één, dan kunnen twee mensen eerlijk rekenen en toch elk op een ander bedrag uitkomen.',
+          ],
+          why: ['Zonder index levert de verkoper elk jaar iets in. Met een index hoef je niet elk jaar opnieuw te onderhandelen, maar alleen het juiste cijfer op te zoeken.'],
+          simpler: ['Je spreekt met je huisgenoot af dat zijn deel van de boodschappen elk jaar meestijgt met de prijzen. Leg dan ook vast welk lijstje je daarvoor gebruikt, anders heb je er in januari gedoe over.'],
           example: {
             kind: 'worked',
             text: 'Een klant huurt een machine voor €50.000 per jaar. In het contract staat: “Elk jaar in januari aanpassen met de CPI-inflatie van november.”\n\nStap 1: zoek het cijfer op. Stel dat het CBS 3 procent meldt.\nStap 2: reken. €50.000 × 1,03 = €51.500.\nStap 3: controleer welke maat er staat. Stond er HICP, en was die 2,5 procent, dan kwam je op €51.250.\n\nHet verschil van €250 zit in één woord in het contract.',
@@ -264,7 +269,7 @@ export default {
           hint: 'Vraag per geval wat er als eerste veranderde.',
           pairs: [
             ['Iedereen wil ineens een nieuwe e-bike en winkels hebben er te weinig', 'Meer vraag'],
-            ['Gas wordt duur, dus de oven van de bakker kost meer', 'Duurdere inkoop'],
+            ['Gas wordt duur, dus een kas met tomaten verwarmen kost meer', 'Duurdere inkoop'],
             ['Een misoogst halveert de hoeveelheid cacao op de markt', 'Minder aanbod'],
           ],
           why: 'Bij de e-bike drijven de kopers de prijs op. Bij het gas worden de kosten hoger en bij de cacao is er gewoon minder. Die laatste twee zijn allebei een schok in het aanbod.',
@@ -335,7 +340,7 @@ export default {
           id: 'goal',
           title: 'Eén bank, één doel',
           teach: [
-            'De Europese Centrale Bank, de ECB, bepaalt de rente voor alle landen met de euro. Ze streeft naar 2 procent inflatie op de middellange termijn, gemeten met de HICP. Te hoog en te laag vindt ze allebei ongewenst.\n\nDaarom kan Nederland geen eigen rente kiezen, ook al wijkt de inflatie hier af van die in andere eurolanden.',
+            'De Europese Centrale Bank, de ECB, bepaalt de rente voor alle landen met de euro. Ze streeft naar 2 procent inflatie, gemeten met de HICP, op de middellange termijn: niet elke maand, wel over een paar jaar gezien. Te hoog en te laag vindt ze allebei ongewenst.\n\nDaarom kan Nederland geen eigen rente kiezen, ook al wijkt de inflatie hier af van die in andere eurolanden.',
           ],
           why: ['Met één munt kan er maar één rente zijn. Geld zou anders meteen naar het land met de hoogste rente stromen.'],
           simpler: ['Denk aan één thermostaat voor een heel flatgebouw. De een heeft het koud en de ander warm, maar er is maar één knop. De ECB draait die voor alle eurolanden tegelijk.'],
@@ -389,9 +394,9 @@ export default {
         {
           q: 'De prijzen in Nederland stijgen harder dan elders in de eurozone. Een collega vraagt waarom Nederland de rente niet zelf verhoogt. Wat klopt?',
           hint: 'Bedenk welke munt je in je portemonnee hebt.',
-          options: ['De rente geldt voor het hele eurogebied tegelijk', 'DNB mag dat zelf, maar wil de huizenmarkt niet raken', 'DNB mag dat pas als de inflatie een jaar boven 2 procent ligt', 'Het kabinet bepaalt de rente via de rijksbegroting'],
+          options: ['De rente geldt voor het hele eurogebied tegelijk', 'De Nederlandsche Bank mag dat zelf, maar wil de huizenmarkt niet raken', 'De Nederlandsche Bank mag dat pas na een jaar te hoge inflatie', 'Het kabinet bepaalt de rente via de rijksbegroting'],
           answer: 'De rente geldt voor het hele eurogebied tegelijk',
-          why: 'De ECB beslist voor alle eurolanden samen. DNB denkt mee in de ECB, maar kiest geen eigen rente. Het kabinet heeft er geen knop voor.',
+          why: 'De ECB beslist voor alle eurolanden samen. De Nederlandsche Bank (DNB) denkt mee in de ECB, maar kiest geen eigen rente. Het kabinet heeft er geen knop voor.',
         },
         {
           q: 'De ECB verhoogt de depositorente. Wat is de eerste schakel op weg naar jouw hypotheekrente?',
@@ -446,11 +451,11 @@ export default {
           kind: 'match',
           hint: 'Vraag per geval: wat verandert voor wie, lenen, sparen of de munt?',
           pairs: [
-            ['Een bakker stelt een nieuwe oven op krediet uit', 'Lenen wordt duurder'],
+            ['Een sportschool stelt nieuwe toestellen op krediet uit', 'Lenen wordt duurder'],
             ['Een student laat zijn geld staan in plaats van een scooter te kopen', 'Sparen loont meer'],
             ['De euro wordt sterker en spullen uit het buitenland goedkoper', 'De wisselkoers'],
           ],
-          why: 'De oven gaat over krediet, de student over sparen en de invoer over de waarde van de euro. Alle drie verlagen de druk op prijzen.',
+          why: 'De toestellen gaan over krediet, de student over sparen en de invoer over de waarde van de euro. Alle drie verlagen de druk op prijzen.',
         },
       ],
       situation: {
@@ -477,7 +482,7 @@ export default {
           hint: 'Er waren slechte jaren en inhaaljaren. Kijk naar de hele periode, niet naar één jaar.',
           options: ['Ze stegen veel minder, ongeveer half zo hard', 'Ze stegen iets minder hard dan de prijzen', 'Ze stegen vrijwel even hard als de prijzen', 'Ze stegen duidelijk harder dan de prijzen'],
           answer: 'Ze stegen vrijwel even hard als de prijzen',
-          why: 'Volgens het CBS stegen de cao-lonen 25,1 procent en de prijzen 25,0. Over vijf jaar dus gelijk, al voelde 2022 heel anders: toen 3,2 procent loon erbij en 10,0 procent inflatie.',
+          why: 'Volgens het CBS stegen de cao-lonen, het loon dat per bedrijfstak is afgesproken, 25,1 procent en de prijzen 25,0. Eerst bleven de lonen ver achter, daarna haalden ze het in.',
         },
       ],
       parts: [
@@ -493,7 +498,7 @@ export default {
             'De rente remt door vraag weg te halen. Minder vraag is minder omzet, en dat raakt ook werk.',
           ],
           simpler: [
-            'Stel je leent een brood en belooft later een brood terug. Krimpt het brood intussen, dan krijgt de uitlener minder terug. Met euro’s gaat het net zo bij hoge inflatie.',
+            'Je leent een vriend precies genoeg voor twee bioscoopkaartjes. Een paar jaar later krijg je netjes hetzelfde bedrag terug, maar de kaartjes zijn duurder geworden. Eén kaartje lukt nog, de tweede stoel blijft leeg.',
             'Denk aan remmen in een auto. Je voorkomt een botsing, maar je komt ook later aan. Remmen in de economie scheelt inflatie en kost tegelijk vaart.',
           ],
           ask: ['r0'],
@@ -513,7 +518,7 @@ export default {
           id: 'target',
           title: '2, 3 of een bandbreedte',
           teach: [
-            'Sommige economen, onder wie een oud-hoofdeconoom van het Internationaal Monetair Fonds (IMF), pleiten voor 3 procent. Hun reden: dan is er meer ruimte om later de rente te verlagen.\n\nTegenstanders zeggen dat het doel verschuiven terwijl je inflatie bestrijdt het vertrouwen aantast. Weer anderen willen een bandbreedte, omdat precies sturen niet lukt.',
+            'Sommige economen pleiten voor 3 procent, onder wie Olivier Blanchard, oud-hoofdeconoom van het Internationaal Monetair Fonds (IMF). Hun reden: dan is er meer ruimte om later de rente te verlagen.\n\nTegenstanders zeggen dat het doel verschuiven terwijl je inflatie bestrijdt het vertrouwen aantast. Weer anderen willen een bandbreedte, omdat precies sturen niet lukt.',
           ],
           why: ['Een doel werkt omdat mensen erop rekenen. Schuift het, dan gaan ze anders over prijzen en lonen onderhandelen.'],
           simpler: ['Denk aan een projectdeadline. Schuif je die halverwege op, dan voelt iedereen dat de volgende ook kan schuiven. Dat is het bezwaar tegen het doel verplaatsen.'],
@@ -809,7 +814,7 @@ export default {
           hint: 'Kijk niet alleen naar de schuld, maar ook naar wat de economie in die jaren deed.',
           options: ['Die steeg sterk mee met het bedrag', 'Die daalde toch, met veel punten', 'Die bleef ongeveer op hetzelfde niveau', 'Die verdubbelde in die vijftien jaar'],
           answer: 'Die daalde toch, met veel punten',
-          why: 'In 2010 was de schuld bijna 59 procent van het bbp, in 2025 bijna 45. De economie groeide, mede door hogere prijzen, veel harder dan de schuld.',
+          why: 'In 2010 was de schuld bijna 59 procent van alles wat het land in een jaar maakte, in 2025 bijna 45. De economie groeide, mede door hogere prijzen, veel harder dan de schuld.',
         },
       ],
       parts: [
@@ -848,7 +853,7 @@ export default {
           id: 'loans',
           title: 'Schuld en tekort lopen uiteen',
           teach: [
-            'In 2025 steeg de schuld met €32 miljard, terwijl het tekort €18,9 miljard was. Een belangrijke reden: de Staat leende €12 miljard aan TenneT, het bedrijf achter het hoogspanningsnet.\n\nZo’n lening telt niet als uitgave voor het tekort, want er komt een vordering voor terug. Het geld moet wel eerst geleend worden, dus de schuld stijgt.',
+            'In 2025 steeg de schuld met €32 miljard, terwijl het tekort €18,9 miljard was. Een belangrijke reden: de Staat leende €12 miljard aan TenneT, het bedrijf achter het hoogspanningsnet.\n\nZo’n lening telt niet als uitgave voor het tekort, want TenneT moet het geld terugbetalen. De Staat moet het wel eerst zelf lenen, dus de schuld stijgt.',
           ],
           why: ['Een uitgave verdwijnt, een lening komt in principe terug. Daarom telt de boekhouding ze anders, ook al vraagt beide geld.'],
           simpler: ['Leen je je broer geld dat je zelf eerst bij de bank haalt, dan is je schuld hoger, maar je hebt niets weggegeven: je broer is het je schuldig.'],
@@ -913,7 +918,7 @@ export default {
           hint: 'Denk aan wanneer een bestaande lening een nieuwe rente krijgt.',
           options: ['De staat mag de rente zelf vaststellen', 'Oude leningen houden hun rente tot ze aflopen', 'De staat betaalt rente pas aan het einde', 'De ECB betaalt de rente van de staat'],
           answer: 'Oude leningen houden hun rente tot ze aflopen',
-          why: 'Een staatslening heeft een vaste looptijd en rente. Pas bij herfinancieren geldt de nieuwe prijs, dus het tikt langzaam door.',
+          why: 'Een staatslening heeft een vaste looptijd en rente. Pas als de staat opnieuw leent, geldt de nieuwe prijs, dus het tikt langzaam door.',
         },
       ],
       practice: [
@@ -965,7 +970,7 @@ export default {
           id: 'bond',
           title: 'Lenen met een papiertje',
           teach: [
-            'Een staat leent bij beleggers met obligaties. Nederland noemt ze staatsleningen. Je koopt er een, krijgt elk jaar rente, de coupon, en aan het einde van de looptijd je inleg terug.\n\nNederland staat op de hoogste score, AAA, wat betekent: men verwacht dat het betaalt.',
+            'Een staat leent bij beleggers met obligaties. Nederland noemt ze staatsleningen. Je koopt er een, krijgt elk jaar rente, de coupon, en aan het einde van de looptijd je inleg terug.\n\nBureaus die zulke leningen beoordelen, geven Nederland de hoogste score, AAA: ze verwachten dat het betaalt.',
           ],
           why: ['De staat leent liever in veel kleine stukken aan veel beleggers dan bij één bank. Zo is er altijd wel iemand die wil instappen.'],
           simpler: ['Stel dat een vereniging van veel mensen een klein bedrag leent, met een briefje: jaarlijks wat rente, en na een paar jaar het geld terug. Zo werkt een obligatie.'],
@@ -975,10 +980,10 @@ export default {
           id: 'price',
           title: 'Koers en rente',
           teach: [
-            'Een obligatie mag je doorverkopen, zoals een concertkaartje. De prijs op die markt heet de koers.\n\nStel dat een obligatie €100 aflost en €2 rente geeft. Wil de markt nu meer, dan zakt de koers, bijvoorbeeld naar €95. De koper krijgt dezelfde €2 plus €5 winst bij aflossen, dus zijn rendement stijgt. Koers omlaag betekent rendement omhoog; het nieuws noemt dat ‘de rente stijgt’.',
+            'Een obligatie mag je doorverkopen, zoals een cadeaubon. De prijs op die markt heet de koers.\n\nStel dat een obligatie €100 aflost en €2 rente geeft. Wil de markt nu meer, dan zakt de koers, bijvoorbeeld naar €95. De koper krijgt dezelfde €2 plus €5 winst bij aflossen, dus zijn rendement, wat hij er per jaar aan verdient, stijgt. Koers omlaag betekent rendement omhoog; het nieuws noemt dat ‘de rente stijgt’.',
           ],
           why: ['De coupon ligt vast. Wil een nieuwe koper meer rendement, dan kan dat alleen door minder te betalen voor hetzelfde papier.'],
-          simpler: ['Een kaartje met een vaste waarde wordt goedkoper doorverkocht als niemand erheen wil. Wie het dan koopt, heeft een beter koopje.'],
+          simpler: ['Een cadeaubon van €100 die je voor €95 overneemt, is in de winkel nog steeds €100 waard. Hoe minder je voor de bon betaalt, hoe meer hij je oplevert. Zo is het ook bij een obligatie.'],
           ask: ['r1'],
         },
         {
@@ -1013,7 +1018,7 @@ export default {
           id: 'ecb',
           title: 'De bank die kan ingrijpen',
           teach: [
-            'In juli 2012 zei de president van de ECB dat de bank binnen haar mandaat alles zou doen om de euro te bewaren. Daarna daalden de rentes weer.\n\nSinds 2022 heeft de ECB ook een instrument, TPI, om obligaties te kopen als de markt ongegrond onrustig wordt. Daar gelden voorwaarden voor, zoals houdbare overheidsfinanciën.',
+            'In juli 2012 zei de president van de ECB dat de bank binnen haar opdracht alles zou doen om de euro te bewaren. Daarna daalden de rentes weer.\n\nSinds 2022 heeft de ECB ook een instrument, TPI, om obligaties te kopen als de markt ongegrond onrustig wordt. Daar gelden voorwaarden voor, zoals houdbare overheidsfinanciën.',
             'Niet iedereen is daar gerust op. De Duitse centrale bank waarschuwde in 2015, toen de ECB grootschalig staatsobligaties ging kopen, dat zo’n koper de druk op regeringen kan verlagen om hun begroting op orde te brengen.',
           ],
           why: [
@@ -1030,7 +1035,7 @@ export default {
           id: 'rules',
           title: 'De Europese afspraken',
           teach: [
-            'De EU-landen spraken af: het tekort hoort niet boven 3 procent van het bbp, de schuld niet boven 60. Sinds 2024 krijgt een land daarvoor een meerjarenplan dat de groei van de uitgaven begrenst, rente niet meegerekend. Boven 90 procent moet de schuld gemiddeld een punt per jaar dalen.\n\nIn juli 2024 begon de Raad een tekortprocedure tegen zeven landen, waaronder Italië en Frankrijk.',
+            'De EU-landen spraken af: het tekort hoort niet boven 3 procent van het bbp, de schuld niet boven 60. Sinds 2024 krijgt een land daarvoor een meerjarenplan dat de groei van de uitgaven begrenst, rente niet meegerekend. Boven 90 procent moet de schuld gemiddeld een punt per jaar dalen.\n\nIn juli 2024 begon de Raad, de ministers van alle EU-landen samen, een tekortprocedure tegen zeven landen, waaronder Italië en Frankrijk.',
           ],
           why: ['Zeker met één munt raakt een probleem in het ene land ook de anderen. De afspraken proberen dat vooraf te beperken.'],
           simpler: ['In een flat met een gedeeld dak mag niemand zijn deel laten verrotten. Daarom zijn er regels over wat iedereen moet doen.'],
@@ -1134,7 +1139,7 @@ export default {
           pictures: [{ id: 'world.money.greece', alt: 'Twee lijnen voor Griekenland: de schuld in euro’s blijft ongeveer gelijk en de schuldquote daalt.' }],
           title: 'Rente tegen groei',
           teach: [
-            'Bij de houdbaarheid van een schuld is de vraag: kun je haar blijven herfinancieren zonder dat ze uit de hand loopt? Een vuistregel: kijk naar de rente naast de groei.\n\nGroeit de economie in geld harder dan de rente, dan kan de schuldquote dalen, ook met een klein tekort. Is de rente hoger, dan rolt de sneeuwbal de andere kant op. In Griekenland bleef de schuld in euro’s van 2020 tot 2025 ongeveer gelijk, terwijl de schuldquote flink daalde.',
+            'Een staat betaalt oude leningen meestal met nieuwe: herfinancieren. De houdbaarheid van een schuld gaat over de vraag of dat kan doorgaan zonder dat ze uit de hand loopt. Een vuistregel: kijk naar de rente naast de groei.\n\nGroeit de economie in geld harder dan de rente, dan kan de schuldquote dalen, ook met een klein tekort. Is de rente hoger, dan rolt de sneeuwbal de andere kant op. In Griekenland bleef de schuld in euro’s van 2020 tot 2025 ongeveer gelijk, terwijl de schuldquote flink daalde.',
           ],
           why: ['De rente vergroot de teller, de groei de noemer. Wat harder gaat, bepaalt of de breuk kleiner of groter wordt.'],
           simpler: ['Je studieschuld weegt minder zwaar als je salaris sneller stijgt dan de rente. Zo werkt het ook bij een land.'],
@@ -1144,20 +1149,20 @@ export default {
           id: 'cheap',
           title: 'Is lenen dan bijna gratis?',
           teach: [
-            'In 2019 betoogde Olivier Blanchard, oud-hoofdeconoom van het IMF, vooral over de VS: als de veilige rente onder de groei blijft, kan schuld weinig kosten. Hij noemde dat geen pleidooi voor meer schuld, en besprak het risico dat beleggers toch een toeslag gaan vragen.\n\nDaarna liep de rente op: de Duitse tienjaarsrente ging van -0,5 in 2020 naar 2,6 in 2025.',
+            'Olivier Blanchard, ook de man van de 3 procent inflatie, betoogde in 2019 vooral over de VS: blijft de veilige rente onder de groei, dan kan schuld weinig kosten. Een pleidooi voor meer schuld noemde hij het niet, want beleggers kunnen toch een toeslag gaan vragen.\n\nDe Duitse tienjaarsrente ging daarna van -0,5 procent in 2020 naar 2,6 in 2025. Toch lag ze ook in 2025 nog onder de groei in geld, ruim 3 procent. Hoe lang zoiets duurt, weet niemand vooraf.',
           ],
           why: ['Lage rente is geen wet. Wie leningen aangaat voor lange tijd, kan later opnieuw moeten lenen tegen een hogere prijs.'],
-          simpler: ['Een aanbod met lage rente is fijn, maar als de rente later stijgt, kost het oversluiten meer. Zo ook voor de staat.'],
+          simpler: ['Een vriend koopt een auto op krediet: de rente is laag en zijn loon stijgt hard. Dat kan jaren goed gaan. Het wordt pas krap als hij opnieuw moet lenen en de nieuwe rente hoger is dan zijn loonsverhoging.'],
           ask: ['r1'],
         },
         {
           id: 'limit',
           title: 'Bestaat er een harde grens?',
           teach: [
-            'In 2010 schreven de economen Reinhart en Rogoff dat landen met een schuld boven 90 procent duidelijk trager groeien. Dat cijfer werd veel aangehaald.\n\nIn 2013 vonden Herndon, Ash en Pollin fouten: volgens hen was de gemiddelde groei boven 90 procent geen krimp van 0,1 maar een groei van 2,2 procent.\n\nDe auteurs gaven de rekenfout toe. In hun herstelde cijfers groeiden die landen nog steeds het traagst, maar de diepe val was weg. Ook de critici zagen wat lagere groei.',
+            'In 2010 schreven de economen Reinhart en Rogoff dat landen met een schuld boven 90 procent duidelijk trager groeien. Dat cijfer werd veel aangehaald.\n\nIn 2013 vonden Herndon, Ash en Pollin fouten. Eén formule in Excel sloeg vijf van de twintig landen over. Na al hun correcties werd een krimp van 0,1 procent een groei van 2,2.\n\nDe auteurs gaven de Excel-fout toe. In hun herstelde cijfers groeiden die landen nog steeds het traagst, maar de diepe val was weg. Ook de critici zagen wat lagere groei.',
           ],
           why: ['Verband is geen oorzaak: trage groei kan ook de schuld opdrijven. Een vaste grens is daarmee moeilijk aan te tonen.'],
-          simpler: ['Stel dat iemand beweert: boven 90 kilo wordt iedereen ineens ziek. Een rekenfout in de data maakt zo’n scherpe grens twijfelachtig.'],
+          simpler: ['Wie weleens een formule naar beneden sleepte, kent het gevaar: het bereik stopt een paar rijen te vroeg en niemand ziet het. Kijk dus juist nog eens als een uitkomst mooi scherp is, zoals precies 90.'],
           ask: ['r2'],
         },
         {
@@ -1184,7 +1189,7 @@ export default {
           id: 'wtp',
           title: 'Jouw pensioen verandert',
           teach: [
-            'Ook je pensioen is een lange belofte. Sinds 1 juli 2023 geldt de Wet toekomst pensioenen. Uiterlijk 1 januari 2028 moeten de regelingen over zijn (stand december 2026).\n\nIn de nieuwe regels zie je in je pensioenvermogen beter wat er voor jou is ingelegd en hoe dat groeit. Je pensioen kan eerder omhoog, maar ook omlaag. Niet elk pensioen verandert.',
+            'Ook je pensioen is een lange belofte. Sinds 1 juli 2023 geldt de Wet toekomst pensioenen. Uiterlijk 1 januari 2028 moeten de regelingen over zijn (stand december 2026).\n\nIn de nieuwe regels krijg je een eigen deel, je pensioenvermogen. Daarin zie je wat er voor jou is ingelegd en hoe dat groeit. Je pensioen kan eerder omhoog, maar ook omlaag. Niet elk pensioen verandert.',
           ],
           why: ['Een eigen pot maakt zichtbaar wat er voor je is ingelegd en hoe het gaat. Het risico zit dan ook dichter bij jou.'],
           simpler: ['Vroeger zat er één grote pot waar iedereen samen uit deed. Nu krijgt ieder daarbinnen een eigen potje met zichtbare stand.'],
@@ -1341,12 +1346,12 @@ export default {
         },
         {
           id: 'total',
-          title: 'Een groot getal',
+          title: 'Ook iemands inkomen',
           teach: [
-            'In 2024 was het Nederlandse bbp volgens het CBS ongeveer 1.115 miljard euro.\n\nMet het bbp zet je andere bedragen op schaal. De schuld van een land noem je daarom meestal als deel van het bbp. Eind 2024 was de Nederlandse overheidsschuld ongeveer 44 procent ervan.',
+            'In 2024 was het Nederlandse bbp volgens het CBS ongeveer 1.115 miljard euro. Naast dat getal leg je bijvoorbeeld de staatsschuld.\n\nHet is ook een optelsom van inkomens. Van de €60 van de bakker gaat een deel naar loon en een klein deel naar belasting. De rest is voor hemzelf: zijn winst, waarvan hij ook een versleten oven moet vervangen. Zo wordt elke toegevoegde euro iemands inkomen.',
           ],
-          why: ['Een bedrag zegt weinig zonder iets om het naast te leggen. Het bbp laat zien hoe groot de economie is die de schuld moet dragen.'],
-          simpler: ['Dezelfde schuld is zwaar voor een student en licht voor een groot bedrijf. Daarom zet je hem naast wat er binnenkomt. Voor een land doet het bbp ongeveer die dienst.'],
+          why: ['Wat een klant betaalt bovenop de inkoop, blijft niet in de lucht hangen. Het komt terecht bij personeel, eigenaar of overheid. Daarom kom je langs beide wegen op hetzelfde bbp.'],
+          simpler: ['Je rekent een biertje af. Een deel gaat naar de brouwer, dat telt daar. De rest wordt het loon van de barman, de winst van het café en wat belasting. Tel zo alle rekeningen in het land op.'],
           ask: ['r1'],
         },
         {
@@ -1392,14 +1397,15 @@ export default {
           hint: 'Bedenk dat de houtzagerij ook in de optelling zit.',
           options: ['Het hele bedrag waarvoor hij de tafel verkoopt', 'Wat hij bovenop het ingekochte hout toevoegde', 'De winst op de verkoop, na al zijn kosten', 'Het bedrag dat hij voor het hout betaalde'],
           answer: 'Wat hij bovenop het ingekochte hout toevoegde',
-          why: 'Het hout telt al bij de zagerij. De toegevoegde waarde is meer dan de winst: ook zijn loon en de afschrijving van zijn zaag zitten erin.',
+          why: 'Het hout telt al bij de zagerij. De toegevoegde waarde is meer dan de winst: ook zijn loon en het slijten van zijn zaag zitten erin.',
         },
         {
-          q: 'Land A en land B hebben allebei €500 miljard staatsschuld. Het bbp van A is twee keer zo groot als dat van B. Wat klopt?',
-          hint: 'Waar zet je een schuld naast om te zien hoe zwaar hij is?',
-          options: ['Bij B weegt de schuld minder, want B is kleiner', 'Die schuld is voor allebei even zwaar, want het bedrag is gelijk', 'A betaalt over die schuld ongeveer half zoveel rente', 'Voor A is die schuld lichter te dragen dan voor B'],
-          answer: 'Voor A is die schuld lichter te dragen dan voor B',
-          why: 'A heeft twee keer zoveel economie om dezelfde schuld te dragen: als deel van het bbp is de schuld daar half zo groot. Over de rente zegt dat niet genoeg.',
+          q: 'Een kapsalon voegt in een jaar €200.000 toe aan het bbp. Bij wie komt dat bedrag terecht?',
+          hint: 'De inkoop is er al af. Wie krijgt er dan nog geld uit de salon?',
+          options: ['Bij de eigenaar, want loon is een kostenpost', 'Bij de leveranciers van shampoo, stroom en stoelen', 'Bij de klanten, want zij zien er beter uit', 'Bij de kappers, de eigenaar en de belastingdienst'],
+          answer: 'Bij de kappers, de eigenaar en de belastingdienst',
+          lintOk: 'offtopic false positive: the suppliers are the double count this question tests',
+          why: 'Loon, winst en belasting vormen samen de toegevoegde waarde. Voor de eigenaar is loon een kostenpost, voor het bbp is het inkomen van de kapper. Shampoo en stroom tellen bij de leveranciers.',
         },
         {
           q: 'Wat maakt de volumegroei van een land hoger? Kies alle juiste.',
@@ -1483,7 +1489,7 @@ export default {
           id: 'recession',
           title: 'Wanneer is het recessie',
           teach: [
-            'Als de economie krimpt, hoor je al snel het woord recessie. Een veelgebruikte regel: het bbp daalt twee kwartalen achter elkaar, telkens vergeleken met het kwartaal ervoor.\n\nHet CBS schrijft zelf dat die regel bij economen omstreden is. Het CBS zelf omschrijft een recessie ruimer: de groei loopt terug of zakt onder wat op lange termijn gewoon is.',
+            'Als de economie krimpt, hoor je al snel het woord recessie. Een veelgebruikte regel: het bbp daalt twee kwartalen achter elkaar, telkens vergeleken met het kwartaal ervoor.\n\nEconomen zijn het over die regel niet eens, schrijft het CBS. Het omschrijft een recessie zelf ruimer: de groei loopt terug of zakt onder wat op lange termijn gewoon is.',
           ],
           why: ['Eén slecht kwartaal kan toeval zijn. Twee op rij wijst eerder op een lijn, al zegt de regel niets over hoe diep de krimp is.'],
           simpler: ['Denk aan je conditie. Eén trage ronde zegt weinig. Twee trage rondes achter elkaar en je vraagt je af wat er aan de hand is.'],
@@ -1621,7 +1627,7 @@ export default {
       title: 'Loon, productiviteit en krapte',
       pre: [
         {
-          q: 'Raad eens: in 1995 ging van elke €100 die in de Nederlandse marktsector werd verdiend ruim €81 naar werk. Hoeveel was dat in 2023?',
+          q: 'Raad eens: in 1995 ging van elke €100 die in de Nederlandse marktsector (dus zonder overheid, zorg en onderwijs) werd verdiend ruim €81 naar werk. Hoeveel was dat in 2023?',
           hint: 'De rest van dat inkomen is winst van bedrijven.',
           options: ['Ruim €90, werk kreeg duidelijk meer', 'Weer ruim €81, net als in 1995', 'Ongeveer €70, een kleiner deel', 'Ongeveer €50, grofweg de helft'],
           answer: 'Ongeveer €70, een kleiner deel',
@@ -1636,7 +1642,7 @@ export default {
             'Wie per uur meer waarde maakt, kan per uur meer betalen zonder de prijzen te verhogen of winst in te leveren. Daarom gaan loon en productiviteit op lange termijn vaak samen op.\n\nHet Centraal Planbureau vond in 2018 dat trage groei van de productiviteit de belangrijkste reden was dat lonen na inflatie weinig stegen.',
           ],
           why: ['Loon wordt betaald uit de waarde die er is. Groeit die per uur niet, dan komt een hoger loon uit winst of uit hogere prijzen.'],
-          simpler: ['Twee bakkers delen de opbrengst van hun brood. Bakken ze in een uur meer broden, dan valt er meer te verdelen. Hoe ze dat doen, spreken ze zelf af.'],
+          simpler: ['Twee schilders delen de opbrengst van hun klussen. Krijgen ze met een betere kwast meer kozijnen per uur af, dan valt er meer te verdelen. Hoe ze dat doen, spreken ze zelf af.'],
           ask: ['r0'],
         },
         {
@@ -1803,10 +1809,17 @@ export default {
           title: 'Wat het bbp niet ziet',
           teach: [
             'De commissie-Stiglitz wees in 2009 op gaten. Files kunnen het bbp verhogen. Vervuilde lucht zit er niet in. En stijgt het gemiddelde terwijl de ongelijkheid flink toeneemt, dan kunnen de meeste mensen erop achteruitgaan.\n\nNutteloos wordt het bbp daar niet van: het is de meest gebruikte maat voor economische activiteit, met internationale afspraken over de berekening.',
+            'Ierland maakte in 2015 iets vreemds mee: de economie groeide er volgens het CBS van dat land met 26 procent. Harder werken was de oorzaak niet. Grote internationale bedrijven hadden vooral patenten en ander bezit op papier naar Ierland verplaatst, en de opbrengst telde daar mee.\n\nEconoom Paul Krugman noemde het ‘leprechaun economics’, naar de kabouter met de pot goud. Ierland maakte daarna een extra maat die zulke posten eruit haalt.',
           ],
-          why: ['Het bbp is gemaakt om productie te meten. Wie er het welzijn uit afleest, vraagt iets waarvoor het niet is gebouwd.'],
-          simpler: ['De kilometerteller van een auto klopt prima. Hij zegt alleen niet of de rit prettig was, wat er uit de uitlaat kwam of wie mocht meerijden.'],
-          ask: ['r0'],
+          why: [
+            'Het bbp is gemaakt om productie te meten. Wie er het welzijn uit afleest, vraagt iets waarvoor het niet is gebouwd.',
+            'Het bbp telt mee waar de productie op papier staat. Een patent verhuist met een handtekening, een fabriek of een baan niet.',
+          ],
+          simpler: [
+            'De kilometerteller van een auto klopt prima. Hij zegt alleen niet of de rit prettig was, wat er uit de uitlaat kwam of wie mocht meerijden.',
+            'Een miljonair laat zijn post voortaan bij jou bezorgen. Het gemiddelde vermogen op jouw adres schiet omhoog, en jij eet die avond gewoon pasta.',
+          ],
+          ask: ['r0', 'r3'],
         },
         {
           id: 'broad',
@@ -1825,8 +1838,8 @@ export default {
             'De monitor van 2026 kijkt vooral naar 2025. Bijna 85 procent van de Nederlanders was tevreden met het leven, er was veel werk en de inkomens hoorden bij de hoogste van de EU.\n\nTegelijk had Nederland met afstand het hoogste stikstofoverschot van Europa, hadden mensen minder sociaal contact en daalde het vertrouwen. Zo’n mengbeeld past niet in één cijfer.',
           ],
           why: ['Sterke en zwakke punten staan naast elkaar. Tel je ze op, dan verdwijnt het verschil uit beeld.'],
-          simpler: ['Het lijkt op een rapport met een hoog cijfer voor rekenen en een laag voor gym. Aan het gemiddelde zie je niet waar je aan moet werken.'],
-          ask: ['r2', 'r3'],
+          simpler: ['Het lijkt op een controle bij de dokter. Je hart is prima, je knie is kapot. Dan wil je niet horen dat je gemiddeld redelijk gezond bent. Je wilt weten dat het de knie is.'],
+          ask: ['r2'],
         },
         {
           id: 'one',
@@ -1886,13 +1899,13 @@ export default {
           why: 'De monitor over 2025 liet beide zien. Tevredenheid telt wel mee, en de inkomens zijn juist hoog.',
         },
         {
-          q: 'Een klant vraagt of het in Nederland goed gaat. Wat is de beste samenvatting van de monitor van 2026?',
+          q: 'Een klein land meldt 20 procent groei in één jaar. Lonen en banen veranderden er nauwelijks. Wat is de beste eerste vraag?',
           kind: 'best',
-          hint: 'Een goede samenvatting laat beide kanten zien.',
-          options: ['Met inkomen, werk en tevredenheid gaat het goed', 'Op de meeste punten staat Nederland achteraan in de EU', 'Velen hebben het goed, maar natuur en later vragen zorg', 'Dat volgt uit hoe hard het bbp dat jaar is gegroeid'],
-          answer: 'Velen hebben het goed, maar natuur en later vragen zorg',
-          close: 'Met inkomen, werk en tevredenheid gaat het goed',
-          why: 'Het goede nieuws klopt, maar alleen dat noemen laat de zorgen over natuur en volgende generaties weg.',
+          hint: 'Wat kan het bbp laten stijgen zonder dat er iemand meer werkt?',
+          options: ['Is de prijsstijging wel van dat cijfer afgetrokken?', 'Zijn er dat jaar veel meer toeristen gekomen?', 'Is er bezit van grote bedrijven heen verplaatst?', 'Zijn de mensen er meer uren gaan maken?'],
+          answer: 'Is er bezit van grote bedrijven heen verplaatst?',
+          close: 'Is de prijsstijging wel van dat cijfer afgetrokken?',
+          why: 'Meer toeristen of meer uren zie je terug in banen en lonen. Naar de prijzen vragen is nooit gek, maar bij een groeicijfer zijn die meestal al afgetrokken. Bezit op papier geeft een sprong die bijna niemand merkt.',
         },
         {
           q: 'Een wethouder wil één welvaartscijfer voor zijn gemeente. Wat is het beste bezwaar van voorstanders van een dashboard?',
@@ -1979,7 +1992,7 @@ export default {
             'Cacaobomen groeien niet in de Noordoostpolder. Nederland koopt cacao onder meer in Ivoorkust en Ghana.\n\nMaar handel gaat verder dan wat hier niet groeit. Door je op een deel te richten kun je het in grotere series en met meer oefening maken. Kopers krijgen meer keus en vaak een lagere prijs.',
           ],
           why: ['Wie veel van hetzelfde maakt, verdeelt vaste kosten over meer stuks en leert sneller. Dat loont alleen als er ook buiten de grens klanten zijn.'],
-          simpler: ['Een bakker die alleen brood bakt, wordt daar heel goed in. Zijn kaas koopt hij bij de kaasboer. Allebei krijgen ze meer dan wanneer ieder alles zelf doet.'],
+          simpler: ['Een keeper die ook wil scoren, staat vaak op de verkeerde plek. Laat hem keepen en de spits schieten, en het hele elftal wordt er beter van.'],
           ask: ['r1'],
         },
         {
@@ -2013,7 +2026,7 @@ export default {
             'Goedkope invoer is fijn voor wie koopt. Voor wie hetzelfde maakt, is het concurrentie. Een fabriek kan dicht gaan, terwijl miljoenen mensen elk een beetje goedkoper uit zijn.\n\nEconomen zeggen daarom vaak: het land als geheel kan winnen, maar niet iedereen wint. Of verliezers geholpen worden, is een politieke keuze.',
           ],
           why: ['De winst is over veel mensen uitgesmeerd en het verlies treft een paar plekken hard. Daarom hoor je het verlies vaker.'],
-          simpler: ['Stel dat een hele straat samen goedkoper brood koopt, maar de bakker op de hoek moet daardoor sluiten. De straat is er samen op vooruit gegaan, de bakker niet.'],
+          simpler: ['Een hele straat koopt online goedkopere sportschoenen, en de sportwinkel op de hoek moet sluiten. De straat is er samen op vooruitgegaan, de winkelier niet.'],
           ask: ['r4', 'r5', 'c1'],
         },
       ],
@@ -2136,8 +2149,8 @@ export default {
             'Zonder gezamenlijk buitentarief zou alles via het land met het laagste tarief binnenkomen. Herkomstregels moeten dat tegenhouden.',
           ],
           simpler: [
-            'Denk aan een festival met één hek om het terrein. Aan het hek betaal je één prijs, binnen loop je van tent naar tent zonder kaartje.',
-            'Bij een vrijhandelszone heeft elk erf een eigen poort met een eigen prijs. Dan moet iemand kijken door welke poort je kwam.',
+            'Denk aan een pretpark met één kassa bij de poort. Daar betaal je één keer, en binnen loop je van de ene attractie naar de andere zonder nieuw kaartje.',
+            'Bij een vrijhandelszone heeft elke attractie ook een eigen poort naar buiten, met een eigen prijs. Dan moet iemand kijken door welke poort je kwam.',
           ],
           ask: ['r1'],
         },
@@ -2146,9 +2159,16 @@ export default {
           title: 'Voor en tegen',
           teach: [
             'Een tarief kan eigen banen beschermen, de staatskas vullen of antwoorden op steun van een ander land aan zijn bedrijven. In 2024 zette de EU extra heffingen tot ruim 35 procent op elektrische auto’s uit China, bovenop het gewone invoerrecht.\n\nDe Commissie zegt na onderzoek dat oneerlijke subsidies Europese makers bedreigen. China vindt het onderzoek in strijd met de regels van de wereldhandelsorganisatie en noemt het protectionisme, vermomd als eerlijke concurrentie.',
+            'Een tarief kan zijn aanleiding ver overleven. In 1964 legden de VS 25 procent op lichte bestelwagens, als antwoord op Europese heffingen op Amerikaanse kip. De bijnaam werd ‘chicken tax’.\n\nBijna vijftig jaar later speelde het nog. Volgens het Amerikaanse ministerie van Justitie voerde Ford bestelbusjes uit Turkije in met een achterbank erin, als personenauto, tegen 2,5 procent. Na de douane ging de bank eruit. Ford schikte in 2024 voor 365 miljoen dollar, zonder schuld te erkennen.',
           ],
-          why: ['Een heffing maakt de buitenlandse aanbieder duurder. Dat helpt eigen makers, maar kopers betalen meer en de ander kan terugslaan.'],
-          simpler: ['Een dorpsbakker krijgt een hek voor de concurrent van buiten. Hij houdt zijn klanten, de klanten betalen meer brood, en de andere stad zet een hek terug.'],
+          why: [
+            'Een heffing maakt de buitenlandse aanbieder duurder. Dat helpt eigen makers, maar kopers betalen meer en de ander kan terugslaan.',
+            'Wie achter een tarief groeit, wil het graag houden. En hoe groter het verschil tussen twee tarieven, hoe meer het loont om net in het andere vakje te vallen.',
+          ],
+          simpler: [
+            'Je sportclub vraagt elke foodtruck op het terrein een toeslag. De eigen kantine houdt haar klanten en de clubkas groeit, maar je broodje wordt duurder. En bij de uitwedstrijd vraagt de andere club straks hetzelfde.',
+            'Moet je voor een koffer betalen en voor handbagage niet, dan wordt elke tas ineens handbagage. Zo zoekt ook een importeur het goedkoopste vakje.',
+          ],
           ask: ['r2'],
         },
         {
@@ -2311,11 +2331,11 @@ export default {
           id: 'reshore',
           title: 'Terughalen of spreiden',
           teach: [
-            'Voorstanders van meer eigen productie zeggen dat je niet wilt afhangen van één ver land voor spullen die je nodig hebt. De EU wil daarom met de Chips Act de eigen chipproductie vergroten en minder afhankelijk zijn.\n\nDe OESO rekende in 2025 een model door waarin alle landen dat doen, voor alle invoer. Daarin zou de handel ruim 18 procent krimpen en het bbp ruim 5 procent, zonder duidelijk meer weerbaarheid. Gericht een paar kritieke producten beschermen is daarmee niet getest.',
+            'Voorstanders van meer eigen productie wijzen op 2020. Toen beperkten 80 landen en gebieden volgens de WTO de uitvoer van spullen als mondkapjes. Wat je zelf maakt, kan een ander niet tegenhouden. Met de Chips Act wil de EU meer eigen chips.\n\nDe OESO rekende in 2025 een model door waarin alle landen dat doen, voor alle invoer. Daarin zou de handel ruim 18 procent krimpen en het bbp ruim 5 procent, zonder duidelijk meer weerbaarheid. Gericht een paar kritieke producten beschermen is daarmee niet getest.',
           ],
-          why: ['Eén leverancier in eigen land is ook één punt dat kan falen: een brand of staking raakt dan alles tegelijk.'],
+          why: ['Er zijn twee gevaren. Een ander land kan zijn grens sluiten, en in eigen land kan een brand of staking alles tegelijk raken. Wie het ene zwaarder weegt, kiest een ander middel.'],
           whyMore: ['Het model rekent met een heffing van 25 procent op alle invoer, plus subsidies en inkoopeisen. De uitkomst hangt aan zulke aannames.'],
-          simpler: ['Alle eieren in één mandje thuis is nog steeds alle eieren in één mandje. Meer adressen is iets anders dan alles dichtbij.'],
+          simpler: ['Met een eigen kip in de tuin heb je eieren als de winkel leeg is. Wordt de kip ziek, dan ben je juist blij met de winkel. Elk adres beschermt je tegen iets anders.'],
           ask: ['r3', 'c1'],
         },
         {
@@ -2400,11 +2420,13 @@ export default {
           why: 'Reshoring is terug naar eigen land; nearshoring is dichtbij, friendshoring bij bondgenoten.',
         },
         {
-          q: 'Waarom kan meer zelf maken een land kwetsbaarder maken voor een schok in eigen land?',
-          hint: 'Denk aan waar de vervangende spullen dan vandaan moeten komen.',
-          options: ['Omdat eigen productie van een lagere kwaliteit is', 'Omdat er dan minder andere bronnen zijn om op terug te vallen', 'Omdat leveranciers in eigen land na een schok hun prijs verhogen', 'Omdat dichtbij kopen de levertijden langer maakt'],
-          answer: 'Omdat er dan minder andere bronnen zijn om op terug te vallen',
-          why: 'Spreiding over landen vangt een ramp op één plek op. Wie alles op één plek heeft, mist die uitwijk.',
+          q: 'Een voorstander wil dat Europa meer medicijnen zelf maakt. Wat is zijn beste argument?',
+          kind: 'best',
+          hint: 'Denk aan wat veel landen in 2020 met hun uitvoer deden.',
+          options: ['Zelf maken is door de kortere weg meestal goedkoper', 'Bij schaarste kan een ander land de uitvoer stoppen', 'Eigen fabrieken vallen door brand of staking niet stil', 'Er komt werk bij in de streken waar die fabrieken staan'],
+          answer: 'Bij schaarste kan een ander land de uitvoer stoppen',
+          close: 'Er komt werk bij in de streken waar die fabrieken staan',
+          why: 'Extra werk kan kloppen, maar is geen reden om juist medicijnen te kiezen. Tegenstanders wijzen op de hogere kosten en op het risico van één plek. Goedkoper of nooit stil is niet te beloven.',
         },
       ],
       situation: {
@@ -2465,7 +2487,7 @@ export default {
           ],
           why: ['Wie de reden van de ander afdoet als smoes, begrijpt niet waarop hij reageert. Het helpt om elke uitleg in de woorden van de spreker te kennen.'],
           simpler: ['Twee buren zetten elk een hek. Ieder zegt: voor mijn veiligheid. En ieder vindt het hek van de ander een aanval.'],
-          whyMore: ['In december 2024 ging China verder en verbood het de uitvoer van deze metalen naar de VS. In november 2025 schortte het dat verbod tijdelijk op.'],
+          whyMore: ['In december 2024 scherpten de VS hun chipregels verder aan. Een dag later verbood China de uitvoer van deze metalen naar de VS. In november 2025 schortte het dat verbod tijdelijk op.'],
           ask: ['r2', 'c0'],
         },
         {

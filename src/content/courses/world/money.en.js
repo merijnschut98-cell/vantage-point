@@ -174,7 +174,7 @@ export default {
           pictures: [{ id: 'world.money.weights', alt: 'Bars with the weight of five expenses in the 2026 price index.' }],
           title: 'A basket with weights',
           teach: [
-            'Every month Statistics Netherlands (CBS) works out the consumer price index, the CPI. That is the price of one huge imaginary basket with everything households buy. Raising an amount along with this figure is called indexing.\n\nEach expense gets a weight: that is the weighting. Food weighs about 11 percent in 2026, gas and electricity just over 3 percent (as of December 2026). The weights are updated every year.',
+            'Every month Statistics Netherlands (CBS) works out the consumer price index, the CPI. That is the price of one huge imaginary basket with everything households buy.\n\nEach expense gets a weight: that is the weighting. Food weighs about 11 percent in 2026, gas and electricity just over 3 percent (as of December 2026). The weights are updated every year.',
             'The prices come mostly from files that shops send themselves, with the price and number sold for each item. Computers also collect prices from websites. Price collectors with a clipboard in the shop have been gone since 2020.',
           ],
           why: [
@@ -221,13 +221,18 @@ export default {
           ],
           simpler: [
             'Picture a concert with a hundred tickets. If a thousand people want to go, that is demand. If the rent of the hall suddenly doubles, the price rises because of a shock in costs.',
-            'Think of the petrol of a baker who delivers bread. If it gets more expensive, the baker wants to earn that back in the price of bread, even though the bread is the same.',
+            'Think of a pizza place that delivers by scooter. If petrol gets more expensive, first the delivery fee goes up and a month later perhaps the pizza itself, while nothing in the recipe has changed.',
           ],
           ask: ['r3', 'r4'],
         },
         {
           id: 'index',
           title: 'Your client’s price list',
+          teach: [
+            'Rent, pay and maintenance contracts often rise with inflation every year. Letting an amount rise like that is called indexing.\n\nThe agreement has to name three things: which measure, of which month, and when the new price starts. If one is missing, two people can both calculate honestly and still end up with different amounts.',
+          ],
+          why: ['Without an index the seller loses a little every year. With an index you do not have to bargain again each year, only look up the right figure.'],
+          simpler: ['You agree with your flatmate that his share of the groceries rises with prices every year. Then also write down which list you use for that, or January starts with an argument.'],
           example: {
             kind: 'worked',
             text: 'A client rents a machine for €50,000 a year. The contract says: “Adjust every January by the CPI inflation of November.”\n\nStep 1: look up the figure. Say CBS reports 3 percent.\nStep 2: calculate. €50,000 × 1.03 = €51,500.\nStep 3: check which measure the contract names. If it said HICP, and that was 2.5 percent, you would get €51,250.\n\nThe gap of €250 sits in one word of the contract.',
@@ -264,7 +269,7 @@ export default {
           hint: 'Ask of each case what changed first.',
           pairs: [
             ['Suddenly everyone wants an e-bike and shops have too few', 'More demand'],
-            ['Gas gets expensive, so running the baker’s oven costs more', 'Higher input costs'],
+            ['Gas gets expensive, so heating a greenhouse of tomatoes costs more', 'Higher input costs'],
             ['A failed harvest halves the amount of cocoa on the market', 'Less supply'],
           ],
           why: 'With the e-bike the buyers push the price up. With gas the costs rise and with cocoa there is simply less of it. Those last two are both supply shocks.',
@@ -335,7 +340,7 @@ export default {
           id: 'goal',
           title: 'One bank, one aim',
           teach: [
-            'The European Central Bank, the ECB, sets the rate for all countries with the euro. It aims at 2 percent inflation over the medium term, measured with the HICP. Too high and too low are equally unwelcome.\n\nSo the Netherlands cannot pick its own rate, even when inflation here differs from the rest of the euro area.',
+            'The European Central Bank, the ECB, sets the rate for all countries with the euro. It aims at 2 percent inflation, measured with the HICP, over the medium term: not every month, but seen over a few years. Too high and too low are equally unwelcome.\n\nSo the Netherlands cannot pick its own rate, even when inflation here differs from the rest of the euro area.',
           ],
           why: ['With one currency there can be only one rate. Otherwise money would flow at once to the country with the highest rate.'],
           simpler: ['Think of one thermostat for a whole block of flats. One person is cold and another warm, but there is only one dial. The ECB turns it for all euro countries at once.'],
@@ -389,9 +394,9 @@ export default {
         {
           q: 'Prices in the Netherlands rise faster than elsewhere in the euro area. A colleague asks why the Netherlands does not raise the rate itself. What is right?',
           hint: 'Think of the currency in your wallet.',
-          options: ['The rate applies to the whole euro area at once', 'DNB may do so itself, but wants to spare the housing market', 'DNB may do so after a year of inflation above 2 percent', 'The cabinet sets the rate through the state budget'],
+          options: ['The rate applies to the whole euro area at once', 'The Dutch central bank may, but wants to spare the housing market', 'The Dutch central bank may after a year of high inflation', 'The cabinet sets the rate through the state budget'],
           answer: 'The rate applies to the whole euro area at once',
-          why: 'The ECB decides for all euro countries together. DNB takes part in the ECB, but picks no rate of its own. The cabinet has no say in it.',
+          why: 'The ECB decides for all euro countries together. The Dutch central bank (DNB) takes part in the ECB, but picks no rate of its own. The cabinet has no say in it.',
         },
         {
           q: 'The ECB raises the deposit facility rate. What is the first link on the way to your mortgage rate?',
@@ -446,11 +451,11 @@ export default {
           kind: 'match',
           hint: 'Ask of each case: what changes for whom, borrowing, saving or the currency?',
           pairs: [
-            ['A baker puts off a new oven on credit', 'Borrowing costs more'],
+            ['A gym puts off buying new machines on credit', 'Borrowing costs more'],
             ['A student keeps money in the bank instead of buying a scooter', 'Saving pays more'],
             ['The euro gets stronger and goods from abroad cheaper', 'The exchange rate'],
           ],
-          why: 'The oven is about credit, the student about saving and the imports about the value of the euro. All three take pressure off prices.',
+          why: 'The machines are about credit, the student about saving and the imports about the value of the euro. All three take pressure off prices.',
         },
       ],
       situation: {
@@ -477,7 +482,7 @@ export default {
           hint: 'There were bad years and catch-up years. Look at the whole period, not one year.',
           options: ['They rose far less, about half as fast', 'They rose slightly less than prices did', 'They rose almost exactly as fast as prices', 'They rose clearly faster than prices did'],
           answer: 'They rose almost exactly as fast as prices',
-          why: 'According to Statistics Netherlands collectively agreed wages rose 25.1 percent and prices 25.0. Level over five years, though 2022 felt very different: 3.2 percent more pay against 10.0 percent inflation.',
+          why: 'According to Statistics Netherlands collectively agreed wages, the pay agreed per sector, rose 25.1 percent and prices 25.0. First wages fell far behind, then they caught up.',
         },
       ],
       parts: [
@@ -493,7 +498,7 @@ export default {
             'The rate slows things down by taking demand away. Less demand means less turnover, and that affects jobs too.',
           ],
           simpler: [
-            'Say you borrow a loaf and promise a loaf back. If the loaf shrinks meanwhile, the lender gets less. High inflation does the same to euros.',
+            'You lend a friend just enough for two cinema tickets. A few years later you get the same amount back, but tickets have become more expensive. One ticket still works, the second seat stays empty.',
             'Think of braking in a car. You avoid a crash, but you also arrive later. Braking the economy lowers inflation and costs speed at the same time.',
           ],
           ask: ['r0'],
@@ -513,7 +518,7 @@ export default {
           id: 'target',
           title: '2, 3 or a range',
           teach: [
-            'Some economists, among them a former chief economist of the International Monetary Fund (IMF), argue for 3 percent. Their reason: there is then more room to cut the rate later.\n\nOpponents say that moving the target while you are fighting inflation damages trust. Others want a target range, because steering precisely is not possible.',
+            'Some economists argue for 3 percent, among them Olivier Blanchard, a former chief economist of the International Monetary Fund (IMF). Their reason: there is then more room to cut the rate later.\n\nOpponents say that moving the target while you are fighting inflation damages trust. Others want a target range, because steering precisely is not possible.',
           ],
           why: ['A target works because people count on it. If it moves, they bargain over prices and wages differently.'],
           simpler: ['Think of a project deadline. Move it halfway through and everyone senses that the next one can move too. That is the objection to shifting the target.'],
@@ -649,7 +654,7 @@ export default {
       title: 'Interest and borrowing',
       pre: [
         {
-          q: 'Have a guess: two people borrow the same amount, at the same rate, for the same number of years. One pays the same total every month, the other repays the same slice every month. Who pays more interest in total?',
+          q: 'Take a guess: two people borrow the same amount, at the same rate, for the same number of years. One pays the same total every month, the other repays the same slice every month. Who pays more interest in total?',
           lintOk: 'offtopic false positive: the distractors are everyday ideas about the same question',
           hint: 'Interest is charged on what is still owed. Whose debt stays high for longer?',
           options: ['The one with the fixed monthly payment', 'The one with the fixed repayment slice', 'They pay exactly the same amount', 'That depends on which bank it is'],
@@ -662,7 +667,7 @@ export default {
           id: 'price',
           title: 'The price of money',
           teach: [
-            'Put your savings in an account and you get something back for it. Borrow money and you pay something for it. That is interest: the price of using someone else’s money, usually in per cent per year.\n\nBorrow €1,000 at 5 per cent and a year of borrowing costs €50. The amount you borrowed is paid back on top of that.',
+            'Put your savings in an account and you get something back for it. Borrow money and you pay something for it. That is interest: the price of using someone else’s money, usually in percent per year.\n\nBorrow €1,000 at 5 percent and a year of borrowing costs €50. The amount you borrowed is paid back on top of that.',
           ],
           why: ['The lender cannot use the money in the meantime and runs the risk of not getting it back. Interest pays for both.'],
           simpler: ['Think of renting a drill. You pay rent while you have it, then you hand it back. With money the rent is called interest.'],
@@ -672,7 +677,7 @@ export default {
           id: 'compound',
           title: 'The snowball',
           teach: [
-            'Leave the interest in your account and next year you earn interest on that interest too. This is compound interest, a snowball that picks up more snow as it rolls.\n\nAt 5 per cent a year an amount doubles in about fourteen years. With a debt you never repay, the same snowball works against you.',
+            'Leave the interest in your account and next year you earn interest on that interest too. This is compound interest, a snowball that picks up more snow as it rolls.\n\nAt 5 percent a year an amount doubles in about fourteen years. With a debt you never repay, the same snowball works against you.',
           ],
           why: ['Each year the percentage is taken of a bigger amount. So the growth itself grows, and you notice it mostly after a long time.'],
           simpler: ['Leave it all in, and next year you earn interest on a bigger amount, including last year’s interest. So every round adds a bit more than the one before.'],
@@ -685,7 +690,7 @@ export default {
             'Paying back is called repaying. With an annuity your monthly sum of interest plus repayment stays the same. At first that is mostly interest, later mostly repayment.\n\nWith a linear loan you repay the same slice every month. The interest then falls with it, so your payment starts higher and keeps getting lower.',
           ],
           why: ['Interest is worked out on what is still owed. The sooner the debt shrinks, the less you pay in total.'],
-          whyMore: ['Less interest in euros is not automatically the better deal. Inflation makes a debt worth relatively less, and according to the Dutch consumers’ association (Consumentenbond) an annuity can come out slightly ahead when inflation is around 3 per cent or higher.'],
+          whyMore: ['Less interest in euros is not automatically the better deal. Inflation makes a debt worth relatively less, and according to the Dutch consumers’ association (Consumentenbond) an annuity can come out slightly ahead when inflation is around 3 percent or higher.'],
           simpler: ['Think of emptying a bucket. Scoop a lot at the start and there is little water in it for most of the time, so it costs less.'],
           ask: ['r2'],
         },
@@ -704,18 +709,18 @@ export default {
           id: 'compare',
           title: 'Comparing loans',
           teach: [
-            'A low rate can turn out expensive because of fees. The annual percentage rate, APR (JKP in Dutch), adds rate and costs together. That is how you compare loans.\n\nOne for a party: DUO’s interest on student debt follows what the Dutch state itself pays to borrow. After your studies it is fixed for five years at a time. For 2025 DUO set it at 2.57 per cent under the 35-year repayment rules.',
+            'A low rate can turn out expensive because of fees. The annual percentage rate, APR (JKP in Dutch), adds rate and costs together. That is how you compare loans.\n\nOne for a party: DUO’s interest on student debt follows what the Dutch state itself pays to borrow. After your studies it is fixed for five years at a time. For 2025 DUO set it at 2.57 percent under the 35-year repayment rules.',
           ],
           why: ['The government borrows the money first and then lends it on. Its own rate is therefore the base of what you pay.'],
           simpler: ['Two phone plans with the same monthly price can end up different if one of the two has a start-up fee. So you compare the whole picture, not just the monthly price.'],
           example: {
             kind: 'worked',
-            text: 'You borrow €2,000 and pay it all back in one go after a year.\n\nStep 1: offer A charges 6 per cent interest, no fees. That is €120.\nStep 2: offer B charges 5 per cent, plus a €50 fee. That is €100 + €50 = €150.\nStep 3: compare. B has the lower rate, but A is €30 cheaper.',
+            text: 'You borrow €2,000 and pay it all back in one go after a year.\n\nStep 1: offer A charges 6 percent interest, no fees. That is €120.\nStep 2: offer B charges 5 percent, plus a €50 fee. That is €100 + €50 = €150.\nStep 3: compare. B has the lower rate, but A is €30 cheaper.',
           },
           ask: ['r4', 'r5', 'c1'],
         },
       ],
-      said: 'What you hear: “It’s only a few per cent, so borrowing costs next to nothing.”',
+      said: 'What you hear: “It’s only a few percent, so borrowing costs next to nothing.”',
       recall: [
         {
           q: 'One colleague puts money in a savings account, another takes out a loan. Which of the two receives interest, and for what?',
@@ -725,11 +730,11 @@ export default {
           why: 'Interest is the price of someone else’s money. The saver lends to the bank and receives it; the borrower uses the bank’s money and pays.',
         },
         {
-          q: 'You leave €1,000 at 5 per cent and the interest stays in the account. How does the second year’s interest compare with the first?',
+          q: 'You leave €1,000 at 5 percent and the interest stays in the account. How does the second year’s interest compare with the first?',
           hint: 'What amount is the percentage taken of in the second year?',
           options: ['The same amount, because the rate is the same', 'Slightly less, because the bank has paid once', 'Slightly more, because the balance has grown', 'Twice as much, because it is the second year'],
           answer: 'Slightly more, because the balance has grown',
-          why: 'After a year there is €1,050. 5 per cent of that is €52.50, a little more than the first €50.',
+          why: 'After a year there is €1,050. 5 percent of that is €52.50, a little more than the first €50.',
         },
         {
           q: 'You take a linear loan instead of an annuity, with the same rate and term. What will you notice?',
@@ -746,7 +751,7 @@ export default {
           why: 'The fixed period gives certainty in both directions. Switching early is possible but often costs a fee.',
         },
         {
-          q: 'You borrow €5,000 and repay everything after a year. Offer A: 6 per cent plus an €80 fee. Offer B: 8 per cent with no fees. What do you choose, and why?',
+          q: 'You borrow €5,000 and repay everything after a year. Offer A: 6 percent plus an €80 fee. Offer B: 8 percent with no fees. What do you choose, and why?',
           hint: 'Turn both offers into euros.',
           options: ['B, because no fee comes on top there', 'A, because it costs less in total', 'B, because the fee of A counts twice', 'Neither, because fee and rate cancel out'],
           answer: 'A, because it costs less in total',
@@ -763,13 +768,13 @@ export default {
       ],
       practice: [
         {
-          q: 'You borrow €1,500 at 4 per cent a year and repay everything only after one year. How much interest do you pay, in euros?',
-          hint: 'First work out what 1 per cent of the amount is.',
+          q: 'You borrow €1,500 at 4 percent a year and repay everything only after one year. How much interest do you pay, in euros?',
+          hint: 'First work out what 1 percent of the amount is.',
           kind: 'num',
           number: 60,
           tolerance: 0.5,
           unit: 'euros',
-          why: '1 per cent of €1,500 is €15, so 4 per cent is €60. The €1,500 itself is paid back on top.',
+          why: '1 percent of €1,500 is €15, so 4 percent is €60. The €1,500 itself is paid back on top.',
         },
         {
           q: 'Match each word to what it means.',
@@ -785,14 +790,14 @@ export default {
         },
       ],
       situation: {
-        scene: 'Over lunch a colleague says: “I’m not repaying my loan, the rate is only a few per cent anyway.”',
+        scene: 'Over lunch a colleague says: “I’m not repaying my loan, the rate is only a few percent anyway.”',
         ask: 'React in two or three sentences without lecturing him.',
-        model: 'A few per cent sounds small, but while you don’t repay you pay it again every year on the whole amount. If the interest gets added on top, the snowball starts rolling. Have you looked at what it costs over ten years?',
+        model: 'A few percent sounds small, but while you don’t repay you pay it again every year on the whole amount. If the interest gets added on top, the snowball starts rolling. Have you looked at what it costs over ten years?',
         rubric: ['You explain that interest comes back every year', 'You mention what not repaying does', 'You ask an open question instead of judging'],
       },
       sayIt: 'Explain in twenty seconds, with an example, why a linear loan costs less interest.',
       terms: [
-        { term: 'interest', def: 'The price of using someone else’s money, usually in per cent per year.' },
+        { term: 'interest', def: 'The price of using someone else’s money, usually in percent per year.' },
         { term: 'repaying', def: 'Paying back part of the amount borrowed.' },
         { term: 'annuity', def: 'A fixed monthly sum of interest plus repayment.' },
         { term: 'collateral', def: 'Something of value the lender may have sold if you do not pay.' },
@@ -805,11 +810,11 @@ export default {
       title: 'The government budget',
       pre: [
         {
-          q: 'Have a guess: between 2010 and 2025 more than €140 billion was added to Dutch government debt. What happened to the debt as a share of the economy?',
+          q: 'Take a guess: between 2010 and 2025 more than €140 billion was added to Dutch government debt. What happened to the debt as a share of the economy?',
           hint: 'Look at the debt, but also at what the economy did in those years.',
           options: ['It rose sharply with the amount', 'It still fell, by many points', 'The debt share stayed at about the same level', 'The debt share doubled in fifteen years'],
           answer: 'It still fell, by many points',
-          why: 'In 2010 the debt was almost 59 per cent of GDP, in 2025 almost 45. The economy grew much faster than the debt, partly because of higher prices.',
+          why: 'In 2010 the debt was almost 59 percent of everything the country made in a year, in 2025 almost 45. The economy grew much faster than the debt, partly because of higher prices.',
         },
       ],
       parts: [
@@ -838,7 +843,7 @@ export default {
           pictures: [{ id: 'world.money.ratio', alt: 'Two lines: debt in euros and debt as a share of GDP, from 2009 to 2025.' }],
           title: 'Not in euros but in proportion',
           teach: [
-            'A debt of €524 billion says little if you do not know the income. So you compare it with GDP, the value of what the country produces in a year.\n\nIn 2025 the debt was 44.7 per cent of GDP and the deficit 1.6 per cent. That 44.7 was the first rise since 2020. This percentage is called the debt ratio.',
+            'A debt of €524 billion says little if you do not know the income. So you compare it with GDP, the value of what the country produces in a year.\n\nIn 2025 the debt was 44.7 percent of GDP and the deficit 1.6 percent. That 44.7 was the first rise since 2020. This percentage is called the debt ratio.',
           ],
           why: ['A bigger economy can carry more. Dividing by GDP lets you compare years and countries fairly.'],
           simpler: ['A loan of the same size is heavy on a low income and light on a high one. So you look at the debt next to what comes in.'],
@@ -848,7 +853,7 @@ export default {
           id: 'loans',
           title: 'When debt and deficit part ways',
           teach: [
-            'In 2025 the debt rose by €32 billion while the deficit was €18.9 billion. One important reason: the state lent €12 billion to TenneT, the company behind the high-voltage grid.\n\nSuch a loan does not count as spending for the deficit, because a claim comes back for it. But the money has to be borrowed first, so debt goes up.',
+            'In 2025 the debt rose by €32 billion while the deficit was €18.9 billion. One important reason: the state lent €12 billion to TenneT, the company behind the high-voltage grid.\n\nSuch a loan does not count as spending for the deficit, because TenneT has to pay it back. But the state has to borrow the money itself first, so debt goes up.',
           ],
           why: ['Spending is gone, a loan should come back. That is why the books treat them differently, even though both need money.'],
           simpler: ['If you lend your brother money that you first get from the bank, your debt is higher but you gave nothing away: he owes it to you.'],
@@ -862,7 +867,7 @@ export default {
           id: 'interest',
           title: 'The state’s interest bill',
           teach: [
-            'The state pays interest too. In 2025 that was €8.5 billion, about 0.7 per cent of GDP. Since 2022 the amount has been rising again.\n\nIt does not happen all at once: old loans with low rates run out and are replaced by new ones. So the whole bill moves slowly along with market rates.',
+            'The state pays interest too. In 2025 that was €8.5 billion, about 0.7 percent of GDP. Since 2022 the amount has been rising again.\n\nIt does not happen all at once: old loans with low rates run out and are replaced by new ones. So the whole bill moves slowly along with market rates.',
           ],
           why: ['Each loan has its own rate for its own term. Only what is borrowed again gets the new price.'],
           simpler: ['It is like a block of rented flats whose contracts end one by one. If market rents rise, the total does not rise in one go.'],
@@ -874,8 +879,8 @@ export default {
         {
           q: 'A colleague asks where the state mainly gets its money and where it goes. Which is right according to the 2025 figures?',
           hint: 'Think of what is taken off your gross pay on your payslip.',
-          options: ['Mostly loans, and almost half goes on interest', 'Mostly profits of state firms, half goes on defence', 'Mostly taxes and premiums, almost half on benefits', 'Mostly taxes and premiums, almost half on interest'],
-          answer: 'Mostly taxes and premiums, almost half on benefits',
+          options: ['Mostly loans, and almost half goes on interest', 'Mostly profits of state firms, half goes on defence', 'Mostly taxes and contributions, almost half on benefits', 'Mostly taxes and contributions, almost half on interest'],
+          answer: 'Mostly taxes and contributions, almost half on benefits',
           why: 'Most of the €510 billion came from taxes and contributions. Almost half of spending was social benefits; interest was a far smaller share.',
         },
         {
@@ -886,7 +891,7 @@ export default {
           why: 'A surplus means more comes in than goes out. The government can use it to borrow less or repay.',
         },
         {
-          q: 'A country’s debt rises by 3 per cent while the economy grows by 6 per cent. What happens to debt as a share of GDP?',
+          q: 'A country’s debt rises by 3 percent while the economy grows by 6 percent. What happens to debt as a share of GDP?',
           hint: 'Compare how fast the top and the bottom of the fraction grow.',
           options: ['It falls, because the bottom grows faster', 'It rises, because the debt has gone up', 'It stays the same, because both grow', 'It drops to zero, because growth is higher'],
           answer: 'It falls, because the bottom grows faster',
@@ -913,7 +918,7 @@ export default {
           hint: 'Think of when an existing loan gets a new rate.',
           options: ['The state may set the rate itself', 'Old loans keep their rate until they end', 'The state pays interest when the loan ends', 'The ECB pays the state’s interest'],
           answer: 'Old loans keep their rate until they end',
-          why: 'A government loan has a fixed term and rate. The new price applies only on refinancing, so it works through slowly.',
+          why: 'A government loan has a fixed term and rate. The new price applies only when the state borrows again, so it works through slowly.',
         },
       ],
       practice: [
@@ -936,7 +941,7 @@ export default {
       situation: {
         scene: 'At the coffee table a client says: “That government debt of more than 500 billion, this really isn’t going well.”',
         ask: 'React: give one reason to put the number in proportion without waving away the worry.',
-        model: 'It is a big amount, and the interest on it is money that does not go elsewhere. Still, it helps to put it next to the economy: in 2025 it was 44.7 per cent of GDP, and the deficit 1.6 per cent.',
+        model: 'It is a big amount, and the interest on it is money that does not go elsewhere. Still, it helps to put it next to the economy: in 2025 it was 44.7 percent of GDP, and the deficit 1.6 percent.',
         rubric: ['You take the worry seriously', 'You put the debt next to the economy', 'You give a year with your figures'],
       },
       sayIt: 'Explain the difference between deficit and debt in twenty seconds with the bathtub.',
@@ -953,11 +958,11 @@ export default {
       title: 'Government bonds and Europe',
       pre: [
         {
-          q: 'Have a guess: in 2020 you lent money to the Dutch state for ten years. What did it bring you?',
+          q: 'Take a guess: in 2020 you lent money to the Dutch state for ten years. What did it bring you?',
           hint: 'Think of how low rates were in those years.',
           options: ['About the same interest as in 2007', 'An interest rate above inflation', 'The same rate as a savings account', 'It even cost you money in the end'],
           answer: 'It even cost you money in the end',
-          why: 'The rate on ten-year Dutch government bonds averaged -0.38 per cent in 2020. Holding to the end, you got back less than you paid.',
+          why: 'The rate on ten-year Dutch government bonds averaged -0.38 percent in 2020. Holding to the end, you got back less than you paid.',
         },
       ],
       parts: [
@@ -965,7 +970,7 @@ export default {
           id: 'bond',
           title: 'Borrowing with a piece of paper',
           teach: [
-            'A state borrows from investors with bonds. The Netherlands calls them state loans. You buy one, receive interest every year, the coupon, and at the end of the term you get your money back.\n\nThe Netherlands has the top score, AAA, which means it is expected to pay.',
+            'A state borrows from investors with bonds. The Netherlands calls them state loans. You buy one, receive interest every year, the coupon, and at the end of the term you get your money back.\n\nAgencies that rate such loans give the Netherlands the top score, AAA: they expect it to pay.',
           ],
           why: ['The state would rather borrow in many small pieces from many investors than from one bank. So there is always someone willing to step in.'],
           simpler: ['Say a club borrows a small sum from many people, with a note: a bit of interest every year, and the money back after a few years. That is a bond.'],
@@ -975,10 +980,10 @@ export default {
           id: 'price',
           title: 'Price and rate',
           teach: [
-            'You can sell a bond on, like a concert ticket. The price on that market is the bond price.\n\nSay a bond pays back €100 and gives €2 interest. If the market now wants more, the price drops, for example to €95. The buyer still gets €2 plus a €5 gain at the end, so his return rises. Price down means return up; the news calls that “rates are rising”.',
+            'You can sell a bond on, like a gift voucher. The price on that market is the bond price.\n\nSay a bond pays back €100 and gives €2 interest. If the market now wants more, the price drops, for example to €95. The buyer still gets €2 plus a €5 gain at the end, so his return, what he earns on it per year, rises. Price down means return up; the news calls that “rates are rising”.',
           ],
           why: ['The coupon is fixed. If a new buyer wants a higher return, the only way is to pay less for the same paper.'],
-          simpler: ['A ticket with a fixed value is resold cheaper when nobody wants to go. Whoever buys it then gets the better deal.'],
+          simpler: ['A €100 gift voucher that you take over for €95 is still worth €100 in the shop. The less you pay for the voucher, the more you gain from it. A bond works the same way.'],
           ask: ['r1'],
         },
         {
@@ -986,7 +991,7 @@ export default {
           pictures: [{ id: 'world.money.spread', alt: 'Bars with debt and rate of Germany, the Netherlands and Italy in 2025.' }],
           title: 'Why Italy pays more',
           teach: [
-            'In 2025 Germany paid 2.6 per cent on average for ten-year money, the Netherlands 2.8 and Italy 3.6. The gap with Germany is called the spread, often read as a risk premium.\n\nAt the end of 2025 Italy had a debt of 137 per cent of GDP, Germany 63.\n\nDebt is not everything: the Netherlands owes less than Germany and still paid a bit more. Research on such gaps finds that how easily a bond can be traded counts too, for example.',
+            'In 2025 Germany paid 2.6 percent on average for ten-year money, the Netherlands 2.8 and Italy 3.6. The gap with Germany is called the spread, often read as a risk premium.\n\nAt the end of 2025 Italy had a debt of 137 percent of GDP, Germany 63.\n\nDebt is not everything: the Netherlands owes less than Germany and still paid a bit more. Research on such gaps finds that how easily a bond can be traded counts too, for example.',
           ],
           why: ['Someone who doubts he will see his money again wants to be paid for that. High debt and slow growth make the doubt bigger.'],
           simpler: ['You would rather not lend to a friend with a lot of debt, or you want something extra. That is how an investor looks at a country.'],
@@ -997,7 +1002,7 @@ export default {
           pictures: [{ id: 'world.money.yields', alt: 'Lines of the ten-year rate of Italy and Germany from 2007 to 2025.' }],
           title: 'Facts or panic',
           teach: [
-            'In 2011 Italy’s rate rose to 5.4 per cent on average, Germany’s was 2.6. In Greece the average for 2012 went above 22.\n\nWhy? Some researchers mainly see a country’s figures, which markets have watched more closely since the crisis. Others, such as De Grauwe and Ji, found that a considerable part of the jump came from panic, and also that investors suddenly started to care about high debts. Where a line in the chart drops below zero, lending to that country cost money.',
+            'In 2011 Italy’s rate rose to 5.4 percent on average, Germany’s was 2.6. In Greece the average for 2012 went above 22.\n\nWhy? Some researchers mainly see a country’s figures, which markets have watched more closely since the crisis. Others, such as De Grauwe and Ji, found that a considerable part of the jump came from panic, and also that investors suddenly started to care about high debts. Where a line in the chart drops below zero, lending to that country cost money.',
           ],
           why: ['If investors ask more out of fear, debt gets dearer and the fear looks justified. A belief can make itself true.'],
           simpler: ['Say people think a bank will fail and all take out their money. Then it can fail, even if it was healthy at first.'],
@@ -1013,7 +1018,7 @@ export default {
           id: 'ecb',
           title: 'The bank that can step in',
           teach: [
-            'In July 2012 the ECB president said the bank would, within its mandate, do whatever it took to save the euro. Rates then fell.\n\nSince 2022 the ECB also has a tool, the TPI, to buy bonds when markets get unsettled without good reason. Conditions apply, such as sustainable public finances.',
+            'In July 2012 the ECB president said the bank would, within its legal task, do whatever it took to save the euro. Rates then fell.\n\nSince 2022 the ECB also has a tool, the TPI, to buy bonds when markets get unsettled without good reason. Conditions apply, such as sustainable public finances.',
             'Not everyone likes this. In 2015, as the ECB began large-scale bond buying, the German central bank warned that such a buyer eases the pressure on governments to fix their budgets.',
           ],
           why: [
@@ -1030,7 +1035,7 @@ export default {
           id: 'rules',
           title: 'The European rules',
           teach: [
-            'EU countries agreed: the deficit should not exceed 3 per cent of GDP and debt not 60. Since 2024 a country gets a multi-year plan for this that limits spending growth, interest excluded. Above 90 per cent, debt must fall by a point a year on average.\n\nIn July 2024 the Council opened a deficit procedure against seven countries, including Italy and France.',
+            'EU countries agreed: the deficit should not exceed 3 percent of GDP and debt not 60. Since 2024 a country gets a multi-year plan for this that limits spending growth, interest excluded. Above 90 percent, debt must fall by a point a year on average.\n\nIn July 2024 the Council, the ministers of all EU countries together, opened a deficit procedure against seven countries, including Italy and France.',
           ],
           why: ['Above all with one currency, trouble in one country touches the others too. The rules try to limit that beforehand.'],
           simpler: ['In a block with a shared roof nobody may let their part rot. That is why there are rules about what everyone must do.'],
@@ -1049,7 +1054,7 @@ export default {
         {
           q: 'An investor buys a bond with €2 interest for €90 instead of €100. What happens to his return, if the state pays?',
           hint: 'Compare what he puts in with what he gets each year and at the end.',
-          options: ['It falls, because he got a discount on the coupon', 'It stays 2 per cent, because the coupon is fixed', 'It goes up, because he bought it more cheaply', 'It becomes zero, because the price has dropped'],
+          options: ['It falls, because he got a discount on the coupon', 'It stays 2 percent, because the coupon is fixed', 'It goes up, because he bought it more cheaply', 'It becomes zero, because the price has dropped'],
           answer: 'It goes up, because he bought it more cheaply',
           why: 'He still receives €2 a year and €100 at the end, but put in €90. That is why the rate moves opposite to the price.',
         },
@@ -1075,11 +1080,11 @@ export default {
           why: 'The TPI is meant against unrest without good reason, for countries with sustainable finances. The ECB buys on the market and does not lend straight to governments.',
         },
         {
-          q: 'A country has debt of 110 per cent of GDP and wants to raise spending fast. What applies under the 2024 European rules?',
-          hint: 'Look at the line at 90 per cent and at what the plan limits.',
+          q: 'A country has debt of 110 percent of GDP and wants to raise spending fast. What applies under the 2024 European rules?',
+          hint: 'Look at the line at 90 percent and at what the plan limits.',
           options: ['Nothing, as it is about this year’s deficit', 'It follows a spending plan and debt must fall', 'It must pay off the debt above 60 at once', 'The ECB decides what the country may spend'],
           answer: 'It follows a spending plan and debt must fall',
-          why: 'The rules look at spending growth and require, above 90 per cent debt, a fall of one point a year on average, not all at once.',
+          why: 'The rules look at spending growth and require, above 90 percent debt, a fall of one point a year on average, not all at once.',
         },
       ],
       practice: [
@@ -1120,7 +1125,7 @@ export default {
       title: 'What a country can carry',
       pre: [
         {
-          q: 'Have a guess: between 2020 and 2025 Greek debt fell by 64 points as a share of the economy. What did the debt in euros do?',
+          q: 'Take a guess: between 2020 and 2025 Greek debt fell by 64 points as a share of the economy. What did the debt in euros do?',
           hint: 'The fraction has two parts. Which one can change faster than the other?',
           options: ['The euro debt shrank by a third', 'The euro debt shrank by half', 'It even rose a little bit', 'The euro debt almost vanished'],
           answer: 'It even rose a little bit',
@@ -1133,7 +1138,7 @@ export default {
           pictures: [{ id: 'world.money.greece', alt: 'Two lines for Greece: debt in euros stays about level and the debt ratio falls.' }],
           title: 'Interest against growth',
           teach: [
-            'The sustainability of a debt asks: can you keep refinancing it without it running away? A rule of thumb: put the interest rate next to growth.\n\nIf the economy grows in money faster than the rate, the debt ratio can fall even with a small deficit. If the rate is higher, the snowball rolls the other way. In Greece the debt in euros stayed about level from 2020 to 2025, while the debt ratio fell a lot.',
+            'A state usually pays old loans with new ones: refinancing. The sustainability of a debt is about whether that can go on without it running away. A rule of thumb: put the interest rate next to growth.\n\nIf the economy grows in money faster than the rate, the debt ratio can fall even with a small deficit. If the rate is higher, the snowball rolls the other way. In Greece the debt in euros stayed about level from 2020 to 2025, while the debt ratio fell a lot.',
           ],
           why: ['Interest enlarges the top of the fraction, growth the bottom. Which goes faster decides whether the fraction shrinks or grows.'],
           simpler: ['Your student debt weighs less and less if your salary rises faster than the interest on it. A country works in much the same way.'],
@@ -1143,20 +1148,20 @@ export default {
           id: 'cheap',
           title: 'Is borrowing almost free, then?',
           teach: [
-            'In 2019 Olivier Blanchard, former chief economist of the IMF, argued, mainly about the US, that if the safe rate stays below growth, debt may cost little. He said it was not a plea for more debt and discussed the risk that investors could still ask for a premium.\n\nRates rose afterwards: Germany’s ten-year rate went from -0.5 in 2020 to 2.6 in 2025.',
+            'Olivier Blanchard, also the man of the 3 percent inflation target, argued in 2019, mainly about the US: if the safe rate stays below growth, debt may cost little. He did not call it a plea for more debt, because investors could still ask for a premium.\n\nGermany’s ten-year rate then went from -0.5 percent in 2020 to 2.6 in 2025. Yet in 2025 it was still below growth in money, at just over 3 percent. Nobody knows beforehand how long that lasts.',
           ],
           why: ['Low rates are not a law. A government borrowing for the long term may have to borrow again later at a higher price.'],
-          simpler: ['A deal with a low rate is nice, but if rates rise later, renewing it costs you more. The same holds for the state.'],
+          simpler: ['A friend buys a car on credit: the rate is low and his pay is rising fast. That can go well for years. It only gets tight when he has to borrow again and the new rate is higher than his pay rise.'],
           ask: ['r1'],
         },
         {
           id: 'limit',
           title: 'Is there a hard limit?',
           teach: [
-            'In 2010 the economists Reinhart and Rogoff wrote that countries with debt above 90 per cent grow clearly more slowly. The figure was quoted a lot.\n\nIn 2013 Herndon, Ash and Pollin found errors: by their count, average growth above 90 per cent was not a shrinking of 0.1 per cent but growth of 2.2 per cent.\n\nThe authors admitted the calculation error. In their corrected figures those countries still grew slowest, but the deep drop was gone. The critics also saw somewhat lower growth.',
+            'In 2010 the economists Reinhart and Rogoff wrote that countries with debt above 90 percent grow clearly more slowly. The figure was quoted a lot.\n\nIn 2013 Herndon, Ash and Pollin found errors. One formula in Excel skipped five of the twenty countries. After all their corrections a shrinking of 0.1 percent became growth of 2.2.\n\nThe authors admitted the Excel error. In their corrected figures those countries still grew slowest, but the deep drop was gone. The critics also saw somewhat lower growth.',
           ],
           why: ['A link is not a cause: slow growth can also push debt up. So a fixed limit is hard to prove.'],
-          simpler: ['Say someone claims that above 90 kilos everyone suddenly gets ill. A calculation error in the data makes such a sharp line doubtful.'],
+          simpler: ['If you have ever dragged a formula down, you know the danger: the range stops a few rows too early and nobody sees it. So look again precisely when a result is nice and sharp, like exactly 90.'],
           ask: ['r2'],
         },
         {
@@ -1183,9 +1188,9 @@ export default {
           id: 'wtp',
           title: 'Your pension is changing',
           teach: [
-            'Your pension is a long promise too. Since 1 July 2023 the Future Pensions Act (Wtp) applies. Schemes must have switched by 1 January 2028 at the latest (as of December 2026).\n\nUnder the new rules your pension pot shows better what has been put in for you and how it grows. Your pension can go up sooner, but also down. Not every pension changes.',
+            'Your pension is a long promise too. Since 1 July 2023 the Future Pensions Act (Wtp) applies. Schemes must have switched by 1 January 2028 at the latest (as of December 2026).\n\nUnder the new rules you get a share of your own, your pension pot. It shows what has been put in for you and how it grows. Your pension can go up sooner, but also down. Not every pension changes.',
           ],
-          why: ['An own pot shows what was put in for you and how it is doing. The risk then sits closer to you too.'],
+          why: ['A pot of your own shows what was put in for you and how it is doing. The risk then sits closer to you too.'],
           simpler: ['There used to be one big pot that everyone shared in. Now each person gets a little pot of their own inside it, with a visible balance.'],
           ask: ['r4'],
         },
@@ -1193,9 +1198,9 @@ export default {
           id: 'switch',
           title: 'Why, and who notices',
           teach: [
-            'Before, young and old got the same accrual for the same contribution, so younger people’s premiums partly paid for older ones. And after 2008 many funds could not raise pensions with prices; some even cut them.\n\nMoving old pensions over is called invaren. Employers and unions decide on it, not you alone. People aged roughly 40 to 55 may lose out and sometimes get compensation.',
+            'Before, young and old got the same accrual for the same contribution, so younger people’s contributions partly paid for older ones. And after 2008 many funds could not raise pensions with prices; some even cut them.\n\nMoving old pensions over is called invaren. Employers and unions decide on it, not you alone. People aged roughly 40 to 55 may lose out and sometimes get compensation.',
           ],
-          why: ['A young person’s premium has longer to earn returns. With the same accrual for everyone, part of that advantage went to older people.'],
+          why: ['A young person’s contribution has longer to earn returns. With the same accrual for everyone, part of that advantage went to older people.'],
           simpler: ['Say two people put in the same amount, one young and one close to retiring. The youngest one’s money grows for many more years, the oldest one’s does not.'],
           ask: ['r7', 'c1'],
         },
@@ -1211,10 +1216,10 @@ export default {
           ask: ['r5'],
         },
       ],
-      said: 'What you hear: “Above 90 per cent a country goes bust, and the new pension is a casino.”',
+      said: 'What you hear: “Above 90 percent a country goes bust, and the new pension is a casino.”',
       recall: [
         {
-          q: 'Two countries have the same debt ratio and otherwise the same budget. In country A the economy grows 5 per cent in money with 3 per cent interest, in country B it is the other way round. What do you expect?',
+          q: 'Two countries have the same debt ratio and otherwise the same budget. In country A the economy grows 5 percent in money with 3 percent interest, in country B it is the other way round. What do you expect?',
           hint: 'Which of the two grows faster, the top or the bottom?',
           options: ['The ratio falls more easily in B than in A', 'Both ratios stay put, the debt is the same', 'It depends on the deficit, not rate or growth', 'The ratio falls more easily in A than in B'],
           answer: 'The ratio falls more easily in A than in B',
@@ -1232,9 +1237,9 @@ export default {
           why: 'Blanchard himself named a condition: rate below growth. That can flip, and investors can ask a premium. So “forever” claims too much.',
         },
         {
-          q: 'A country’s debt goes from 89 to 91 per cent of GDP. A colleague says: “Now growth will collapse.” What holds after the debate of 2013?',
+          q: 'A country’s debt goes from 89 to 91 percent of GDP. A colleague says: “Now growth will collapse.” What holds after the debate of 2013?',
           hint: 'Look at what changed on rechecking and what remained.',
-          options: ['Two points more brings no proven kink in growth', 'Above 90 per cent the economy shrinks on average', 'Debt and growth have nothing to do with each other', 'The line is not at 90 but exactly at 60 per cent'],
+          options: ['Two points more brings no proven kink in growth', 'Above 90 percent the economy shrinks on average', 'Debt and growth have nothing to do with each other', 'The line is not at 90 but exactly at 60 percent'],
           answer: 'Two points more brings no proven kink in growth',
           lintOk: 'absolute: the wrong options are the overclaims this question tests',
           why: 'After the calculation error some lower growth at high debt remained, but no sharp threshold. What is cause and what is effect is not settled.',
@@ -1249,9 +1254,9 @@ export default {
         {
           q: 'A colleague of 26 asks what the new pension system changes for him. What is right for most schemes?',
           hint: 'Think of where the contribution ends up and who notices the ups and downs.',
-          options: ['His pension amount is now fixed and certain', 'His money goes into an own pot that can rise and fall', 'His old accrual is lost and starts again at zero', 'His premium now goes to the government debt'],
-          answer: 'His money goes into an own pot that can rise and fall',
-          why: 'There is an own pot, and the payout depends more strongly on the investments. Old accrual is usually converted, not wiped.',
+          options: ['His pension amount is now fixed and certain', 'His money goes into a personal pot that can rise and fall', 'His old accrual is lost and starts again at zero', 'His contribution now goes to the government debt'],
+          answer: 'His money goes into a personal pot that can rise and fall',
+          why: 'There is a personal pot, and the payout depends more strongly on the investments. Old accrual is usually converted, not wiped.',
         },
         {
           q: 'Which statements about the debate on converting pensions are right? Pick all that apply.',
@@ -1264,14 +1269,14 @@ export default {
         {
           q: 'An acquaintance suggests: “Just let the ECB pay for the state’s new spending directly.” What holds in the euro area?',
           hint: 'Note from whom the central bank may and may not buy.',
-          options: ['The central bank is banned from buying straight from a state', 'It is allowed as long as inflation stays below two per cent', 'It is allowed if the parliament of that country agrees to it', 'It already happened when the ECB bought bonds on the market'],
+          options: ['The central bank is banned from buying straight from a state', 'It is allowed as long as inflation stays below two percent', 'It is allowed if the parliament of that country agrees to it', 'It already happened when the ECB bought bonds on the market'],
           answer: 'The central bank is banned from buying straight from a state',
           why: 'Buying on the market, from investors, is not the same as paying the state itself. The European treaty rules out the second.',
         },
         {
           q: 'A colleague of 50 says: “That switch hits me the same as someone of 25.” What is the best answer?',
           kind: 'best',
-          hint: 'Think of how long a premium still has to earn returns.',
+          hint: 'Think of how long a contribution still has to earn returns.',
           options: ['You can refuse to have your old pension moved over', 'It is mainly people under 30 who are likely to lose out', 'Your old accrual is wiped, so you start again from zero', 'Around your age you may lose out, so ask about compensation'],
           answer: 'Around your age you may lose out, so ask about compensation',
           close: 'You can refuse to have your old pension moved over',
@@ -1285,7 +1290,7 @@ export default {
           hint: 'For each sentence, ask whether it is about interest, a limit or money.',
           pairs: [
             ['Debt may cost little if the rate stays below growth', 'Blanchard in 2019'],
-            ['Above 90 per cent a country grows clearly more slowly', 'Reinhart and Rogoff'],
+            ['Above 90 percent a country grows clearly more slowly', 'Reinhart and Rogoff'],
             ['Inflation is always a monetary phenomenon', 'Friedman'],
           ],
           why: 'All three are well known and disputed. They answer different questions: interest, size and money.',
@@ -1302,7 +1307,7 @@ export default {
       situation: {
         scene: 'In the car an engineer says: “That government debt will soon be impossible to pay, everyone knows that.”',
         ask: 'React: name two things it depends on and one thing people disagree about.',
-        model: 'It depends mostly on the interest rate against growth and on investors’ trust. Whether there is a fixed limit, such as 90 per cent, has not been shown and is still debated.',
+        model: 'It depends mostly on the interest rate against growth and on investors’ trust. Whether there is a fixed limit, such as 90 percent, has not been shown and is still debated.',
         rubric: ['You mention rate against growth', 'You mention trust or the term of the loans', 'You say honestly what is uncertain'],
       },
       sayIt: 'Explain in thirty seconds why the Greek debt ratio could fall without the debt in euros falling.',
@@ -1340,12 +1345,12 @@ export default {
         },
         {
           id: 'total',
-          title: 'A very large number',
+          title: 'Someone’s income too',
           teach: [
-            'In 2024 Dutch GDP was about €1,115 billion, according to CBS.\n\nGDP is used to put other amounts to scale. A country’s debt is usually given as a share of GDP. At the end of 2024 Dutch government debt was about 44 percent of it.',
+            'In 2024 Dutch GDP was about €1,115 billion, according to CBS. You set government debt, for example, against that number.\n\nIt is also a sum of incomes. Part of the baker’s €60 goes to wages and a small part to tax. The rest is his own: his profit, which also has to replace a worn-out oven one day. So every euro added becomes someone’s income.',
           ],
-          why: ['An amount says little without something to set it against. GDP shows how big the economy is that has to carry the debt.'],
-          simpler: ['The same debt is heavy for a student and light for a large firm. So you set it next to what comes in. For a country, GDP does roughly that job.'],
+          why: ['What a customer pays on top of the purchases does not vanish into thin air. It ends up with staff, owner or government. That is why both routes lead to the same GDP.'],
+          simpler: ['You pay for a beer. Part goes to the brewer and is counted there. The rest becomes the bartender’s wage, the bar’s profit and some tax. Now add up every bill in the country that way.'],
           ask: ['r1'],
         },
         {
@@ -1394,11 +1399,12 @@ export default {
           why: 'The wood is already counted at the sawmill. Added value is more than profit: his wages and the wear on his saw are in it too.',
         },
         {
-          q: 'Country A and country B both have €500 billion of government debt. The GDP of A is twice that of B. What is true?',
-          hint: 'What do you set a debt against to see how heavy it is?',
-          options: ['For B the debt weighs less, as B is smaller', 'That debt weighs the same on both, as the amount is equal', 'A pays roughly half as much interest on that debt', 'That debt is easier for A to carry than for B'],
-          answer: 'That debt is easier for A to carry than for B',
-          why: 'A has twice as much economy to carry the same debt: as a share of GDP its debt is half as big. That says too little about the interest.',
+          q: 'A hair salon adds €200,000 to GDP in a year. Who ends up with that amount?',
+          hint: 'Purchases are already taken off. Who else gets money out of the salon?',
+          options: ['The owner, because wages are a cost', 'The suppliers of shampoo, power and chairs', 'The customers, because they look better', 'The barbers, the owner and the tax office'],
+          answer: 'The barbers, the owner and the tax office',
+          lintOk: 'offtopic false positive: the suppliers are the double count this question tests',
+          why: 'Wages, profit and tax together make up added value. To the owner wages are a cost, to GDP they are the barber’s income. Shampoo and power are counted at the suppliers.',
         },
         {
           q: 'What raises a country’s volume growth? Choose all that apply.',
@@ -1503,7 +1509,7 @@ export default {
           id: 'jobless',
           title: 'Who is unemployed',
           teach: [
-            'CBS counts someone as an unemployed person who has no paid work, looked for it recently and can start right away. One hour of paid work a week already counts as work.\n\nWho is not looking does not count, even when sitting at home. The labour force is everyone who works or is unemployed. In 2025, 3.9 percent of it was unemployed.',
+            'CBS counts someone as an unemployed person who has no paid work, looked for it recently and can start right away. One hour of paid work a week already counts as work.\n\nThose who are not looking do not count, even when sitting at home. The labour force is everyone who works or is unemployed. In 2025, 3.9 percent of it was unemployed.',
           ],
           why: ['The figure measures who is available for work now and has not found a place. Not who receives benefits or wants more hours.'],
           simpler: ['Think of the queue at a counter. You count who is in line and can be helped right now, not everyone at home who also wanted to ask something.'],
@@ -1620,7 +1626,7 @@ export default {
       title: 'Pay, productivity and shortages',
       pre: [
         {
-          q: 'Take a guess: in 1995, of every €100 earned in the Dutch market sector, more than €81 went to work. How much was it in 2023?',
+          q: 'Take a guess: in 1995, of every €100 earned in the Dutch market sector (so without government, care and education), more than €81 went to work. How much was it in 2023?',
           hint: 'The rest of that income is company profit.',
           options: ['Over €90, work got clearly more', 'Again over €81, the same as in 1995', 'About €70, a smaller share', 'About €50, roughly a half'],
           answer: 'About €70, a smaller share',
@@ -1635,7 +1641,7 @@ export default {
             'If you make more value per hour, you can be paid more per hour without higher prices or lower profit. That is why pay and productivity often rise together over the long run.\n\nThe Dutch planning bureau CPB found in 2018 that slow productivity growth was the main reason why pay rose little after inflation.',
           ],
           why: ['Pay comes out of the value there is. If that does not grow per hour, higher pay has to come from profit or from higher prices.'],
-          simpler: ['Two bakers share what their bread brings in. If they bake more loaves in an hour, there is more to share. How they share it is up to them.'],
+          simpler: ['Two painters share what their jobs bring in. If a better brush lets them finish more window frames an hour, there is more to share. How they share it is up to them.'],
           ask: ['r0'],
         },
         {
@@ -1802,10 +1808,17 @@ export default {
           title: 'What GDP does not see',
           teach: [
             'The Stiglitz commission pointed to gaps in 2009. Traffic jams can raise GDP. Dirty air is not in it. And if the average rises while inequality grows sharply, most people can end up worse off.\n\nThat does not make GDP useless: it is the most widely used measure of economic activity, with international rules for calculating it.',
+            'Something odd happened to Ireland in 2015: according to its statistics office the economy grew by 26 percent. Harder work was not the cause. Large international companies had moved mostly patents and other assets to Ireland on paper, and the proceeds counted there.\n\nThe economist Paul Krugman called it “leprechaun economics”, after the gnome with the pot of gold. Ireland then made an extra measure that takes such items out.',
           ],
-          why: ['GDP was built to measure production. Reading wellbeing from it asks for something it was not made for.'],
-          simpler: ['A car’s mileage counter works fine. It just does not say whether the trip was pleasant, what came out of the exhaust or who got a lift.'],
-          ask: ['r0'],
+          why: [
+            'GDP was built to measure production. Reading wellbeing from it asks for something it was not made for.',
+            'GDP counts production where it stands on paper. A patent moves with a signature, a factory or a job does not.',
+          ],
+          simpler: [
+            'A car’s mileage counter works fine. It just does not say whether the trip was pleasant, what came out of the exhaust or who got a lift.',
+            'A millionaire starts having his post delivered to your house. The average wealth at your address shoots up, and you still eat pasta that evening.',
+          ],
+          ask: ['r0', 'r3'],
         },
         {
           id: 'broad',
@@ -1824,8 +1837,8 @@ export default {
             'The 2026 monitor looks mainly at 2025. Almost 85 percent of Dutch people were satisfied with life, there was plenty of work and incomes were among the highest in the EU.\n\nAt the same time the Netherlands had by far the largest nitrogen surplus in Europe, people had less social contact and trust fell. A mixed picture like that does not fit in one figure.',
           ],
           why: ['Strong and weak points stand side by side. Add them up and the difference disappears from view.'],
-          simpler: ['It is like a school report with a high mark for maths and a low one for gym. The average does not show you what to work on.'],
-          ask: ['r2', 'r3'],
+          simpler: ['It is like a check-up at the doctor’s. Your heart is fine, your knee is ruined. You do not want to hear that on average you are fairly healthy. You want to know it is the knee.'],
+          ask: ['r2'],
         },
         {
           id: 'one',
@@ -1885,13 +1898,13 @@ export default {
           why: 'The monitor on 2025 showed both sides. Satisfaction does count, and incomes are in fact high.',
         },
         {
-          q: 'A client asks whether the Netherlands is doing well. What is the best summary of the 2026 monitor?',
+          q: 'A small country reports 20 percent growth in one year. Wages and jobs there hardly changed. What is the best first question?',
           kind: 'best',
-          hint: 'A good summary shows both sides.',
-          options: ['Income, work and satisfaction are doing well', 'The Netherlands trails the EU on most points', 'Many do well, but nature and later need attention', 'That follows from how fast GDP grew that year'],
-          answer: 'Many do well, but nature and later need attention',
-          close: 'Income, work and satisfaction are doing well',
-          why: 'The good news is true, but giving only that leaves out the concerns about nature and coming generations.',
+          hint: 'What can push GDP up without anyone working more?',
+          options: ['Have price rises been taken out of that figure?', 'Did many more tourists come that year?', 'Did big companies move assets there?', 'Did people there start working more hours?'],
+          answer: 'Did big companies move assets there?',
+          close: 'Have price rises been taken out of that figure?',
+          why: 'More tourists or more hours would show up in jobs and wages. Asking about prices is never silly, but they are usually already taken out of a growth figure. Assets on paper give a jump that hardly anyone notices.',
         },
         {
           q: 'An alderman wants one prosperity figure for the town. What is the best objection from supporters of a dashboard?',
@@ -1978,7 +1991,7 @@ export default {
             'Cocoa trees do not grow in a Dutch polder. The Netherlands buys cocoa in Côte d’Ivoire and Ghana, among other places.\n\nBut trade goes beyond what cannot grow here. By focusing on a part you can make it in longer runs and with more practice. Buyers get more choice and often a lower price.',
           ],
           why: ['Make a lot of the same thing and fixed costs spread over more units, while you learn faster. That pays off only if there are customers across the border too.'],
-          simpler: ['A baker who only bakes bread gets very good at it. He buys his cheese from the cheese maker. Both end up with more than if each did everything alone.'],
+          simpler: ['A goalkeeper who also wants to score is often in the wrong place. Let him keep goal and let the striker shoot, and the whole team gets better.'],
           ask: ['r1'],
         },
         {
@@ -2012,7 +2025,7 @@ export default {
             'Cheap imports are good for people who buy. For people who make the same thing, they are competition. A factory can close while millions of people each pay a little less.\n\nSo economists often say: the country as a whole can gain, but not everyone does. Whether the losers get help is a political choice.',
           ],
           why: ['The gain is spread thin over many people and the loss hits a few places hard. That is why you hear about the loss more often.'],
-          simpler: ['Say a whole street buys cheaper bread, but the baker on the corner has to close because of it. The street as a whole is better off, the baker is not.'],
+          simpler: ['A whole street buys cheaper trainers online, and the sports shop on the corner has to close. The street as a whole is better off, the shopkeeper is not.'],
           ask: ['r4', 'r5', 'c1'],
         },
       ],
@@ -2135,8 +2148,8 @@ export default {
             'Without a shared outer tariff everything would enter through the country with the lowest one. Rules of origin have to stop that.',
           ],
           simpler: [
-            'Think of a festival with one fence round the site. At the fence you pay one price, inside you walk from tent to tent without a ticket.',
-            'In a free trade area each yard has its own gate with its own price. Then someone has to check which gate you came through.',
+            'Think of an amusement park with one ticket office at the gate. You pay there once, and inside you walk from ride to ride without a new ticket.',
+            'In a free trade area each ride also has its own gate to the outside, with its own price. Then someone has to check which gate you came through.',
           ],
           ask: ['r1'],
         },
@@ -2145,9 +2158,16 @@ export default {
           title: 'For and against',
           teach: [
             'A tariff can protect jobs at home, fill the treasury or answer another country’s support for its firms. In 2024 the EU put extra duties of up to more than 35 percent on electric cars from China, on top of the ordinary import duty.\n\nThe Commission says its investigation showed that unfair subsidies threaten European makers. China holds that the probe breaks the rules of the World Trade Organization and calls it protectionism dressed up as fair competition.',
+            'A tariff can long outlive its cause. In 1964 the US put 25 percent on light trucks, in answer to European duties on American chicken. It was nicknamed the “chicken tax”.\n\nAlmost fifty years later it still mattered. According to the US Department of Justice, Ford brought in delivery vans from Turkey with a rear seat fitted, as passenger cars, at 2.5 percent. After customs the seat came out. In 2024 Ford settled for 365 million dollars, admitting no liability.',
           ],
-          why: ['A charge makes the foreign supplier dearer. That helps home producers, but buyers pay more and the other side may hit back.'],
-          simpler: ['A village baker gets a fence against the rival from outside. He keeps his customers, they pay more for bread, and the other town puts up a fence in return.'],
+          why: [
+            'A charge makes the foreign supplier dearer. That helps home producers, but buyers pay more and the other side may hit back.',
+            'Whoever grows up behind a tariff likes to keep it. And the bigger the gap between two tariffs, the more it pays to fall just inside the other box.',
+          ],
+          simpler: [
+            'Your sports club charges every food truck on the grounds a fee. The club’s own canteen keeps its customers and the club earns more, but your sandwich gets dearer. And at the away match the other club will soon do the same.',
+            'If you pay for a suitcase but not for hand luggage, every bag suddenly becomes hand luggage. An importer looks for the cheapest box in the same way.',
+          ],
           ask: ['r2'],
         },
         {
@@ -2310,11 +2330,11 @@ export default {
           id: 'reshore',
           title: 'Bring back or spread',
           teach: [
-            'Supporters of more home production say you do not want to depend on one faraway country for things you need. That is why the EU wants, with the Chips Act, to grow its own chip production and depend less.\n\nIn 2025 the OECD ran a model in which all countries do that, for all imports. In it trade would shrink by over 18 percent and GDP by over 5 percent, without clearly more resilience. Protecting a few critical products in a targeted way was not tested by this.',
+            'Supporters of more home production point to 2020. According to the WTO, 80 countries and territories then restricted exports of things like face masks. What you make yourself, nobody can hold back. The EU’s Chips Act aims at more home-made chips.\n\nIn 2025 the OECD ran a model in which all countries do that for all imports. Trade would shrink by over 18 percent and GDP by over 5 percent, without clearly more resilience. Protecting a few critical products in a targeted way was not tested by this.',
           ],
-          why: ['A single supplier in your own country is also a single point that can fail: a fire or strike then hits everything at once.'],
+          why: ['There are two dangers. Another country can close its border, and at home a fire or strike can hit everything at once. Whoever weighs one more heavily picks a different remedy.'],
           whyMore: ['The model uses a 25 percent duty on all imports, plus subsidies and sourcing rules. The outcome hangs on assumptions like these.'],
-          simpler: ['All your eggs in one basket at home are still all your eggs in one basket. More addresses is not the same as everything close by.'],
+          simpler: ['With a hen in your own garden you have eggs when the shop is empty. If the hen falls ill, you are glad of the shop. Each address protects you against something else.'],
           ask: ['r3', 'c1'],
         },
         {
@@ -2399,11 +2419,14 @@ export default {
           why: 'Reshoring is back to your own country; nearshoring is close by, friendshoring is with allies.',
         },
         {
-          q: 'Why can making more at home leave a country more exposed to a shock at home?',
-          hint: 'Think about where replacement goods would then have to come from.',
-          options: ['Because home production is of poorer quality', 'Because there are then fewer other sources to fall back on', 'Because home suppliers raise their prices after a shock', 'Because buying nearby makes lead times longer'],
-          answer: 'Because there are then fewer other sources to fall back on',
-          why: 'Spreading over countries absorbs a disaster in one place. With everything in one place you lack that way out.',
+          q: 'A supporter wants Europe to make more medicines itself. What is his best argument?',
+          kind: 'best',
+          hint: 'Think of what many countries did with their exports in 2020.',
+          options: ['Making them here is usually cheaper, as the route is shorter', 'In a shortage another country can stop its exports', 'Home factories do not stop because of a fire or strike', 'It brings jobs to the regions where those factories stand'],
+          answer: 'In a shortage another country can stop its exports',
+          lintOk: 'offtopic false positive: cheaper production is a plausible argument in the same debate',
+          close: 'It brings jobs to the regions where those factories stand',
+          why: 'Extra jobs may be true, but are no reason to pick medicines in particular. Opponents point to the higher cost and the risk of a single place. Cheaper or never stopping cannot be promised.',
         },
       ],
       situation: {
@@ -2464,7 +2487,7 @@ export default {
           ],
           why: ['If you wave the other side’s reason away as an excuse, you miss what it is reacting to. It helps to know each explanation in the speaker’s words.'],
           simpler: ['Two neighbours each put up a fence. Each says: for my safety. And each sees the other’s fence as an attack.'],
-          whyMore: ['In December 2024 China went further and banned exports of these metals to the US. In November 2025 it suspended that ban for a time.'],
+          whyMore: ['In December 2024 the US tightened its chip rules further. A day later China banned exports of these metals to the US. In November 2025 it suspended that ban for a time.'],
           ask: ['r2', 'c0'],
         },
         {
