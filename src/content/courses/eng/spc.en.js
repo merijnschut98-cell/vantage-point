@@ -545,6 +545,7 @@ export default {
         },
         {
           "q": "An attribute agreement study gives a kappa (agreement corrected for chance, from 0 to 1) of 0.35 between inspectors. What does that mean?",
+          "hint": "Zero means no better than guessing and 1 means always agreeing. Where on that scale is 0.35, and what does guidance say there?",
           "options": [
             "Excellent agreement between the inspectors",
             "Poor: barely more agreement than chance",
@@ -1555,6 +1556,7 @@ export default {
       "pre": [
         {
           "q": "A job shop (a plant making many different parts in small batches) runs 30 part numbers on one lathe, in batches of 20 to 50 pieces. Why does a classic X-bar/R chart per part number struggle?",
+          "hint": "Count how many parts one part number gives in one batch. What does a chart need before you can work out limits?",
           "options": [
             "The lathe changes too much between batches to chart",
             "Batches that small are always out of control",
@@ -1668,6 +1670,7 @@ export default {
         },
         {
           "q": "A plant puts several part numbers on one DNOM chart. When is that chart across part numbers not fair?",
+          "hint": "All part numbers share the same limits on this chart. What then has to be about the same for those part numbers?",
           "options": [
             "When the part numbers have clearly different spreads",
             "When the part numbers have quite different nominal sizes",
@@ -1855,6 +1858,7 @@ export default {
         },
         {
           "q": "The histogram has a sharp cliff right at the upper spec limit, with no parts beyond it. What is the most likely reason?",
+          "hint": "A natural process tails off gradually at the edges. Who or what could have taken away the parts beyond that line?",
           "options": [
             "The process is perfectly centred on the target value of the drawing",
             "The gauge has too fine a resolution",
@@ -1866,6 +1870,7 @@ export default {
         },
         {
           "q": "The histogram looks like a comb: readings only at 10.00, 10.01, 10.02 mm and so on, with empty bars between. What does that point to?",
+          "hint": "The parts themselves can have any size in between. So look at what sits between the part and the number.",
           "options": [
             "Two process streams are mixed together",
             "Tool wear is moving the mean slowly",
@@ -2072,6 +2077,7 @@ export default {
       "recall": [
         {
           "q": "Which sigma (standard deviation) does Ppk use?",
+          "hint": "The P indices are about what the customer receives over a longer time. Which spread goes with that?",
           "options": [
             "The within-subgroup sigma estimated from R-bar / d2",
             "The overall standard deviation of all the data",
@@ -2083,6 +2089,7 @@ export default {
         },
         {
           "q": "A diameter has USL 10.30 mm and LSL 9.70 mm. The process mean is 10.10 mm. Which distance does Cpk divide by three within-sigmas?",
+          "hint": "Cpk looks at the side where things go wrong first. Which limit is that with this mean?",
           "options": [
             "0.60 mm, the whole spec width",
             "0.40 mm, the distance to the lower limit",
@@ -2332,6 +2339,7 @@ export default {
         },
         {
           "q": "A histogram of a dimension shows two humps. What is the most likely explanation?",
+          "hint": "Each hump has its own centre. What in a plant could put two different centres into one box of parts?",
           "options": [
             "The data simply follows a lognormal curve shape",
             "Two streams are mixed, such as two cavities",
@@ -2550,6 +2558,7 @@ export default {
       "recall": [
         {
           "q": "A process has Cp 1.50 but Cpm 1.0. Its mean sits well off target, and every part is inside the spec. What does the gap say?",
+          "hint": "Everything is inside spec, yet one index scores lower. What does that index see that the other does not?",
           "options": [
             "The process was sampled too briefly for Cp to be trusted",
             "Cpm counts the parts outside the spec twice",
@@ -3247,6 +3256,7 @@ export default {
         },
         {
           "q": "A chart shows a signal and nobody knows why. Why keep a process log beside the control chart?",
+          "hint": "A chart shows when something changed, not what. What do you need next to that moment?",
           "options": [
             "Because the customer wants to see the log as proof at delivery",
             "To recalculate the control limits from the log",
@@ -3439,6 +3449,7 @@ export default {
       "recall": [
         {
           "q": "A plant’s reaction rate is 95%. What does that suggest?",
+          "hint": "95% is high. Ask yourself whether a chart that only hangs on the wall would score like that.",
           "options": [
             "The software has too many alarms",
             "The signals are rare because the limits are too wide",
@@ -3450,6 +3461,7 @@ export default {
         },
         {
           "q": "Which chart is the best candidate to retire to a periodic audit?",
+          "hint": "A periodic audit looks far less often. For which characteristic is the risk of that smallest?",
           "options": [
             "A characteristic stable for a year with Ppk above 2",
             "A safety characteristic that signalled last month",
@@ -3461,6 +3473,7 @@ export default {
         },
         {
           "q": "Under IATF 16949, what does an auditor want to see beside the control chart?",
+          "hint": "A chart with a signal on it is not control yet. What should there be to see after that signal?",
           "options": [
             "A printed copy of the AIAG SPC manual at each line",
             "The control limits recalculated every single month",

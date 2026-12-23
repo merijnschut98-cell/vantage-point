@@ -545,6 +545,7 @@ export default {
         },
         {
           "q": "Een attributieve overeenstemmingsstudie geeft tussen de inspecteurs een kappa (overeenstemming gecorrigeerd voor toeval, van 0 tot 1) van 0,35. Wat betekent dat?",
+          "hint": "Nul betekent niet beter dan gokken en 1 altijd eens. Waar op die schaal zit 0,35, en wat zegt de richtlijn daar?",
           "options": [
             "Uitstekende overeenstemming tussen de inspecteurs",
             "Slecht: nauwelijks meer eens dan toeval",
@@ -1555,6 +1556,7 @@ export default {
       "pre": [
         {
           "q": "Een loonbedrijf (een fabriek die veel verschillende onderdelen in kleine series maakt) draait 30 artikelnummers op één draaibank, in series van 20 tot 50 stuks. Waarom werkt een klassieke X-gemiddelde/R-kaart per artikel slecht?",
+          "hint": "Tel na hoeveel stuks één artikel in één serie levert. Wat heeft een kaart nodig voordat je grenzen kunt berekenen?",
           "options": [
             "De draaibank verandert te veel tussen de series om te volgen",
             "Zulke kleine series zijn altijd onbeheerst",
@@ -1668,6 +1670,7 @@ export default {
         },
         {
           "q": "Een fabriek zet verschillende artikelen op één DNOM-kaart. Wanneer is die kaart over artikelen heen niet eerlijk?",
+          "hint": "Alle artikelen delen op deze kaart dezelfde grenzen. Wat moet dan bij die artikelen ongeveer gelijk zijn?",
           "options": [
             "Als de artikelen duidelijk verschillende spreidingen hebben",
             "Als de artikelen onderling heel verschillende nominale maten hebben",
@@ -1855,6 +1858,7 @@ export default {
         },
         {
           "q": "Het histogram heeft een scherpe klif precies bij de bovenste specgrens, zonder onderdelen erachter. Wat is de meest waarschijnlijke reden?",
+          "hint": "Een natuurlijk proces loopt aan de randen geleidelijk uit. Wie of wat kan de stukken voorbij die lijn hebben weggenomen?",
           "options": [
             "Het proces is perfect gecentreerd op de doelwaarde van de tekening",
             "Het meetmiddel heeft een te fijne resolutie",
@@ -1866,6 +1870,7 @@ export default {
         },
         {
           "q": "Het histogram lijkt op een kam: metingen alleen op 10,00, 10,01, 10,02 mm enzovoort, met lege staven ertussen. Waar wijst dat op?",
+          "hint": "De onderdelen zelf kunnen elke tussenliggende maat hebben. Kijk dus naar wat er tussen onderdeel en getal zit.",
           "options": [
             "Twee processtromen zijn gemengd",
             "Slijtage verschuift het gemiddelde langzaam",
@@ -2072,6 +2077,7 @@ export default {
       "recall": [
         {
           "q": "Welke sigma (standaardafwijking) gebruikt Ppk?",
+          "hint": "De P-indexen gaan over wat de klant over langere tijd krijgt. Welke spreiding hoort daar dan bij?",
           "options": [
             "De sigma binnen de subgroepen, geschat uit R-gemiddeld / d2",
             "De totale standaardafwijking van alle data",
@@ -2083,6 +2089,7 @@ export default {
         },
         {
           "q": "Een diameter heeft USL 10,30 mm en LSL 9,70 mm. Het procesgemiddelde is 10,10 mm. Welke afstand deelt Cpk door drie keer de kortetermijnsigma?",
+          "hint": "Cpk kijkt naar de kant waar het het eerst misgaat. Welke grens is dat bij dit gemiddelde?",
           "options": [
             "0,60 mm, de afstand van specgrens tot specgrens",
             "0,40 mm, de afstand tot de ondergrens",
@@ -2332,6 +2339,7 @@ export default {
         },
         {
           "q": "Een histogram van een maat laat twee bulten zien. Wat is de meest waarschijnlijke verklaring?",
+          "hint": "Elke bult heeft zijn eigen midden. Wat in de fabriek kan twee verschillende middens in één doos onderdelen geven?",
           "options": [
             "De data volgt gewoon een lognormale kromme",
             "Twee stromen zijn gemengd, zoals twee holtes",
@@ -2550,6 +2558,7 @@ export default {
       "recall": [
         {
           "q": "Een proces heeft Cp 1,50 maar Cpm 1,0. Het gemiddelde zit ver naast het doel, en elk onderdeel is binnen spec. Wat zegt het verschil?",
+          "hint": "Alles is binnen spec, en toch scoort de ene index lager. Wat ziet die index wel en de andere niet?",
           "options": [
             "Het proces is te kort bemonsterd om Cp te vertrouwen",
             "Cpm telt de onderdelen buiten spec dubbel",
@@ -3247,6 +3256,7 @@ export default {
         },
         {
           "q": "Een kaart toont een signaal en niemand weet waarom. Waarom houd je een proceslogboek naast de regelkaart bij?",
+          "hint": "Een kaart laat zien wanneer iets veranderde, niet wat. Wat heb je naast dat tijdstip nodig?",
           "options": [
             "Omdat de klant het logboek als bewijs bij de levering wil zien",
             "Om de regelgrenzen uit het logboek te kunnen herberekenen",
@@ -3439,6 +3449,7 @@ export default {
       "recall": [
         {
           "q": "De reactiegraad van een fabriek is 95%. Wat wijst dat aan?",
+          "hint": "95% is hoog. Vraag je af of een kaart die alleen aan de muur hangt zo’n cijfer zou halen.",
           "options": [
             "De software geeft te veel alarmen",
             "De signalen zijn zeldzaam omdat de grenzen te ruim staan",
@@ -3450,6 +3461,7 @@ export default {
         },
         {
           "q": "Welke kaart is de beste kandidaat om om te zetten naar een periodieke audit?",
+          "hint": "Een periodieke audit kijkt veel minder vaak. Bij welk kenmerk is het risico daarvan het kleinst?",
           "options": [
             "Een kenmerk dat een jaar stabiel is met Ppk boven 2",
             "Een veiligheidskenmerk dat vorige maand een signaal gaf",
@@ -3461,6 +3473,7 @@ export default {
         },
         {
           "q": "Wat wil een auditor onder IATF 16949 naast de regelkaart zien?",
+          "hint": "Een kaart met een signaal erop is nog geen beheersing. Wat moet er na dat signaal te zien zijn?",
           "options": [
             "Een geprint exemplaar van het AIAG-handboek SPC bij elke lijn",
             "De regelgrenzen die elke maand opnieuw zijn berekend",
