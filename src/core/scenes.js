@@ -1,5 +1,5 @@
 // Lesson paintings (gouache, 960x640 WebP). sceneFor falls back lesson -> module -> mountain.
-// Add a scene here and to SHELL in sw.js. eng.spc patterns and programme follow.
+// Add a scene here and to SHELL in sw.js. The last five of eng.reliability follow.
 export const SCENES = Object.freeze({
   'eng.gridbasics.backbone': 'brand/scenes/eng.gridbasics.backbone.webp',
   'eng.gridbasics.balance': 'brand/scenes/eng.gridbasics.balance.webp',
@@ -79,6 +79,19 @@ export const SCENES = Object.freeze({
   'eng.spc.capread': 'brand/scenes/eng.spc.capread.webp',
   'eng.spc.shortrun': 'brand/scenes/eng.spc.shortrun.webp',
   'eng.spc.smallshift': 'brand/scenes/eng.spc.smallshift.webp',
+  'eng.spc.patterns': 'brand/scenes/eng.spc.patterns.webp',
+  'eng.spc.programme': 'brand/scenes/eng.spc.programme.webp',
+  'eng.reliability.mechanisms': 'brand/scenes/eng.reliability.mechanisms.webp',
+  'eng.reliability.weibull': 'brand/scenes/eng.reliability.weibull.webp',
+  'eng.reliability.rca': 'brand/scenes/eng.reliability.rca.webp',
+  'eng.reliability.lifedata': 'brand/scenes/eng.reliability.lifedata.webp',
+  'eng.reliability.criticality': 'brand/scenes/eng.reliability.criticality.webp',
+  'eng.reliability.fmeca': 'brand/scenes/eng.reliability.fmeca.webp',
+  'eng.reliability.redundancy': 'brand/scenes/eng.reliability.redundancy.webp',
+  'eng.reliability.riskbased': 'brand/scenes/eng.reliability.riskbased.webp',
+  'eng.reliability.functions': 'brand/scenes/eng.reliability.functions.webp',
+  'eng.reliability.rcm': 'brand/scenes/eng.reliability.rcm.webp',
+  'eng.reliability.program': 'brand/scenes/eng.reliability.program.webp',
 });
 
 export const FALLBACK_SCENE = 'brand/mountain.webp';
