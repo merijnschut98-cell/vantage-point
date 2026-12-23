@@ -43,6 +43,7 @@ jobs:
       - run: node e2e/micro.mjs
       - run: node e2e/look.mjs
       - run: node e2e/account.mjs
+      - run: node e2e/sync.mjs
       - run: node e2e/framed.mjs
       - run: node e2e/csp.mjs
       - run: node e2e/chart.mjs
