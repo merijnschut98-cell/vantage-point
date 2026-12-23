@@ -1,7 +1,7 @@
 // perf.variation pictures for topic V3 (decide), DRAFT: plain data like src/content/courses/pictures/*.js; every label occurs in the lesson text. All values are made up; the series is described in decide.README.md.
 const L = (en, nl = en) => ({ en, nl });
 const b12 = [86, 83, 87, 84, 86, 82, 85, 88, 84, 86, 83, 84];
-const weeks = [...b12, 79, 85, 87, 72, 84, 86, 79, 85];
+const weeks = [...b12, 79, 86, 72, 85, 79, 87, 76, 85];
 const series = [{ look: 'solid', label: L('on-time delivery', 'levering op tijd'), values: weeks }];
 const refs = (line) => [
   { role: 'average', at: 85, label: L('average', 'gemiddelde') },
@@ -17,7 +17,7 @@ export default {
     cols: [L('you react', 'je reageert'), L('you do not react', 'je reageert niet')],
     rows: [L('something real', 'iets bijzonders'), L('nothing special', 'niets bijzonders')],
     cells: [
-      [L('rightly stepped in', 'terecht ingegrepen'), L('missed something real', 'iets echts gemist')],
+      [L('rightly reacted', 'terecht gereageerd'), L('missed something real', 'iets echts gemist')],
       [L('reacted to noise', 'gereageerd op ruis'), L('rightly left alone', 'terecht gelaten')],
     ],
   },
@@ -28,7 +28,7 @@ export default {
       L('Which decision hangs on it?', 'Welk besluit hangt eraan?'),
       L('Write down the answers you could get', 'Schrijf de uitkomsten op'),
       L('Does any answer change the decision?', 'Verandert een uitkomst het besluit?'),
-      L('No: decide now. Yes: ask for the number.', 'Nee: beslis nu. Ja: vraag het cijfer.'),
+      L('No: decide now. Yes: weigh what waiting costs.', 'Nee: beslis nu. Ja: weeg wat wachten kost.'),
     ],
   },
   // perf.variation.threshold, part "move": the same weeks against an early and a late action line
@@ -36,8 +36,8 @@ export default {
     kind: 'chart', type: 'line', title: L('Where the line sits decides what you catch', 'De plek van de lijn bepaalt wat je vangt'),
     x: { from: 1, title: L('Week') }, axis: { min: 70, max: 95, step: 5, unit: L('%') }, series,
     panels: [
-      { title: L('Earlier: action line at 80', 'Eerder: actiegrens op 80'), refs: refs(80), marks: under([13, 16, 19]) },
-      { title: L('Later: action line at 74', 'Later: actiegrens op 74'), refs: refs(74), marks: under([16]) },
+      { title: L('Earlier: action line at 80', 'Eerder: actiegrens op 80'), refs: refs(80), marks: under([13, 15, 17, 19]) },
+      { title: L('Later: action line at 74', 'Later: actiegrens op 74'), refs: refs(74), marks: under([15]) },
     ],
   },
   // perf.variation.pressure, part "outcome": decision against outcome
