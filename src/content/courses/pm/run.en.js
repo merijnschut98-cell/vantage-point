@@ -1191,7 +1191,7 @@ export default {
           id: 'reserves',
           title: 'Two reserves',
           teach: [
-            'A good budget has two reserves (PMI, PMBOK). The contingency reserve is for known risks that may not happen, such as a late supplier. It sits in the cost baseline, the budget the project manager steers on, and they manage it.',
+            'A good budget has two reserves (PMI, PMBOK). The contingency reserve is for known risks that may not happen, such as a late supplier. It sits in the cost baseline, the budget the project manager steers by, and they manage it.',
             'The management reserve is for what nobody saw coming. It lies outside the cost baseline; using it needs a decision from the sponsor. Sources differ in the details; agree at the start which reserve sits where.\n\nWatch how fast the contingency reserve runs out. If 60% is used when half the work is done, the rest is probably too tight.',
           ],
           why: [
@@ -2023,9 +2023,9 @@ export default {
         },
         {
           id: 'seams',
-          title: 'Steering on the seams',
+          title: 'Managing the seams',
           teach: [
-            'So steer on the dependencies: the places where one workstream waits for another. Put them on one board: who delivers what to whom, by which date. Discuss only those in the weekly leads meeting, not the details of each workstream.\n\nIn agile programmes, where several teams work together in short rounds, such a board is called a programme board.',
+            'So manage the dependencies: the places where one workstream waits for another. Put them on one board: who delivers what to whom, by which date. Discuss only those in the weekly leads meeting, not the details of each workstream.\n\nIn agile programmes, where several teams work together in short rounds, such a board is called a programme board.',
           ],
           why: [
             'A workstream lead does not always see their own seams, because those lie outside their team. A shared board makes visible who is waiting and who has to deliver.',

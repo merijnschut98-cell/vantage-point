@@ -2460,7 +2460,7 @@ export default {
             'Restoring takes hours and new work is lost then. From the point where that can no longer be done in time, repairing forward is cheaper than going back.',
           ],
           simpler: [
-            'Think of canoeing on the river. Above the rapids you can still paddle back against the current, but not after the bend. Then you make the best of the current and steer on.',
+            'Think of canoeing on the river. Above the rapids you can still paddle back against the current, but not after the bend. Then you make the best of the current and keep steering.',
           ],
           example: {
             kind: 'faded',

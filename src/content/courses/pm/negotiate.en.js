@@ -162,7 +162,7 @@ export default {
               "Looking at interests instead of fighting over positions"
             ]
           ],
-          "why": "The position is the demand, the interest the reason behind it. A package deal makes trading possible, and principled negotiation is the approach that steers on interests."
+          "why": "The position is the demand, the interest the reason behind it. A package deal makes trading possible, and principled negotiation is the approach that focuses on interests."
         },
         {
           "q": "The other side states a demand. Put your steps in the order in which you turn it into a good agreement.",

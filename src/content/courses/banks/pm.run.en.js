@@ -163,7 +163,7 @@ export default {
       id: 'b16',
       topic: 'scope',
       level: 3,
-      source: { lesson: 'pm.run.replan', quote: 'the budget the project manager steers on, and they manage it' },
+      source: { lesson: 'pm.run.replan', quote: 'the budget the project manager steers by, and they manage it' },
       q: 'Two late deliveries have cost 18 thousand euros from the contingency reserve. Who may decide on the use of that reserve in this project?',
       options: ['The sponsor, because reserves need a decision and a signature from above the project', 'The steering group, because the spending exceeds a tolerance', 'The project manager, because the reserve sits in their cost baseline', 'The team, because the late deliveries happened in their work packages, so they know the impact'],
       answer: 'The project manager, because the reserve sits in their cost baseline',

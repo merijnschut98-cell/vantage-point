@@ -1892,7 +1892,7 @@ export default {
         ],
         pushback: {
           lines: [
-            '“I steer on the numbers. I get them in my mail every morning. Why would I go to the floor for that?”',
+            '“I steer by the numbers. I get them in my mail every morning. Why would I go to the floor for that?”',
             '“If I stand there, the team leaders will feel checked on.”',
           ],
           model: '“The numbers tell you what went wrong yesterday, not why. On the floor you see the why, and the team leaders see that it matters to you. They feel checked on if you come to find faults. If you come to ask what holds them back and fix some of it, they’ll start waiting for you.”',

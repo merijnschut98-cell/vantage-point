@@ -1659,7 +1659,7 @@ export default {
             'Stories, points and velocity are aids that teams pick up themselves. Whoever calls them a rule confuses an aid with the framework.',
           ],
           simpler: [
-            'Think of the house rules of a sports club that are updated again and again. Old, detailed rules nobody followed disappear. The club steers on goals and lets the members decide how they train.',
+            'Think of the house rules of a sports club that are updated again and again. Old, detailed rules nobody followed disappear. The club steers by goals and lets the members decide how they train.',
             'Think of a restaurant where a tie is not compulsory. Many guests wear a tie anyway because it looks smart. Whoever then says the restaurant demands it is wrong.',
           ],
           ask: [
@@ -1812,7 +1812,7 @@ export default {
       situation: {
         scene: 'The operations director of a kitchen manufacturer asks you: “Our IT team has done Scrum for a year. They’re cheerful, but I see nothing change in the factory. Should we stop?” He has twenty minutes.',
         ask: 'Which questions do you ask to get a picture in twenty minutes?',
-        model: '“What has actually gone into use in the factory in the last quarter? Who is the Product Owner, and can they decide on their own? Do people from the floor come to the Sprint Review? And what has changed because of a retrospective?” Often the team works fine, but the factory is not at the table. Then the answer is not to stop, but to bring the floor in and steer on what is in use.',
+        model: '“What has actually gone into use in the factory in the last quarter? Who is the Product Owner, and can they decide on their own? Do people from the floor come to the Sprint Review? And what has changed because of a retrospective?” Often the team works fine, but the factory is not at the table. Then the answer is not to stop, but to bring the floor in and steer by what is in use.',
         rubric: [
           'Asks about results in use, not activity',
           'Tests the Product Owner’s mandate and the floor’s involvement',
@@ -2472,7 +2472,7 @@ export default {
               'That predicts just as well when the items are small and about the same size',
             ],
           ],
-          why: 'Velocity as a target becomes steering on the number. Velocity is a range, so plan on the spread, and counting items works just as well for small, equal items.',
+          why: 'Velocity as a target becomes managing by the number. Velocity is a range, so plan on the spread, and counting items works just as well for small, equal items.',
         },
       ],
       practice: [
@@ -2610,7 +2610,7 @@ export default {
             'NoEstimates is a movement that took off around 2012: stop spending time estimating each item, cut work small and forecast with the count of items. Critics say that for investment decisions you do need to know a size.\n\nA recurring problem is Goodhart’s law: when a measure becomes a target, it ceases to be a good measure. Make velocity or the number of points a target, and people serve the measure instead of the work.',
           ],
           why: [
-            'Estimating costs time and is often rougher than counting finished items. But a measure that becomes a target changes behaviour: people steer on the number instead of on the work.',
+            'Estimating costs time and is often rougher than counting finished items. But a measure that becomes a target changes behaviour: people aim at the number instead of at the work.',
           ],
           simpler: [
             'Think of pupils who only study for the grade. If the grade is the goal, they memorise the test instead of understanding the subject. The grade rises, the understanding does not.',
@@ -2705,7 +2705,7 @@ export default {
             'With what percentage of certainty is this date given?',
             'When do we update the forecast?',
           ],
-          why: 'Credible means asking for the source, the certainty and the update. Padding a date without data or steering on people gives false certainty.',
+          why: 'Credible means asking for the source, the certainty and the update. Padding a date without data or pushing people gives false certainty.',
         },
       ],
       practice: [
@@ -3504,9 +3504,9 @@ export default {
     },
     {
       id: 'pm.agile.flowsteer',
-      gist: 'Steer on an expectation with a probability (SLE) and on work item age, and do not plan for full utilisation, because waiting time then climbs.',
+      gist: 'Steer by an expectation with a probability (SLE) and by work item age, and do not plan for full utilisation, because waiting time then climbs.',
       film: 'pm.agile.flowsteer',
-      title: 'Steering on flow: expectations, ageing and utilisation',
+      title: 'Managing flow: expectations, ageing and utilisation',
       pre: [
         {
           q: 'A manager wants his PLC programmers 100% busy, so not a minute is lost. According to queueing theory, what happens to the waiting time for new work?',
@@ -3539,9 +3539,9 @@ export default {
         },
         {
           id: 'age',
-          title: 'Steering on work item age',
+          title: 'Steering by work item age',
           teach: [
-            'With the SLE you steer daily on work item age, the age of items still under way. When an item nears the limit, say 7 of the 8 days, you discuss it now, not when it is already late.\n\nThat is an early signal, similar to a control chart: you step in before the product falls outside specification.',
+            'With the SLE you steer daily by work item age, the age of items still under way. When an item nears the limit, say 7 of the 8 days, you discuss it now, not when it is already late.\n\nThat is an early signal, similar to a control chart: you step in before the product falls outside specification.',
           ],
           why: [
             'Only when an item is done do you know its cycle time, and then it is too late to steer. The age of unfinished work already shows what is entering the danger zone.',
@@ -3648,7 +3648,7 @@ export default {
           why: 'A thicker band means more items at once in that step: more goes in than comes out.',
         },
         {
-          q: 'You coach a Kanban team that looks at the board every day. Why do you steer daily on work item age?',
+          q: 'You coach a Kanban team that looks at the board every day. Why do you steer daily by work item age?',
           options: [
             'It reassures the manager that everyone is busy',
             'Cycle time comes only at the end; age warns earlier',
@@ -3660,7 +3660,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Which questions make you credible when steering on flow? Select all that apply.',
+          q: 'Which questions make you credible when managing flow? Select all that apply.',
           options: [
             'How do we schedule everybody fully?',
             'What is our SLE and how many items are above half of it?',
@@ -3671,7 +3671,7 @@ export default {
             'What is our SLE and how many items are above half of it?',
             'Which band on the flow diagram is growing?',
           ],
-          why: 'The SLE and the growing band steer on the flow of work. Scheduling everybody fully and comparing persons steer on utilisation and on people, not on flow.',
+          why: 'The SLE and the growing band focus on the flow of work. Scheduling everybody fully and comparing persons focus on utilisation and on people, not on flow.',
         },
       ],
       practice: [
@@ -3684,7 +3684,7 @@ export default {
             'Agree the SLE: 85% done within that time',
             'Discuss items nearing the limit',
           ],
-          why: 'You start from your own measurements, read off the percentile, state the SLE and then steer on items nearing the limit.',
+          why: 'You start from your own measurements, read off the percentile, state the SLE and then focus on items nearing the limit.',
         },
       ],
       situation: {

@@ -415,7 +415,7 @@ export default {
       text: 'To help against local congestion, a battery must be steered by the grid in the peak hour and not by the ___.',
       accept: ['market'],
       choices: ['market', 'weather', 'calendar', 'cable'],
-      why: 'Who decides in the peak hour separates a battery that helps from one that hurts. Steered on the local problem, it charges at midday and empties in the evening. Trading freely on national prices, it can charge at exactly the local peak. Grid operators steer through contracts and time-bound rights, because they may not operate batteries themselves.',
+      why: 'Who decides in the peak hour separates a battery that helps from one that hurts. Run for the local problem, it charges at midday and empties in the evening. Trading freely on national prices, it can charge at exactly the local peak. Grid operators steer through contracts and time-bound rights, because they may not operate batteries themselves.',
     },
     {
       id: 'b38',

@@ -3381,7 +3381,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "After a planning project at a grid operator you agreed follow-ups at one, three and six months. After one month you check the KPI, the key number the project steered on, with the owner.\n\nIn month two you send the planning manager a short article on material reservations, because she mentioned it in the retro. At three months she says: “Planning runs now, but half of our delay is material.” You ask what she has already tried and whether it would help if you sketched an approach.\n\nShe says yes; a week later you send an outline of one A4. It becomes a project in the next quarter, with her as sponsor."
+            "text": "After a planning project at a grid operator you agreed follow-ups at one, three and six months. After one month you check the KPI, the key number the project steered by, with the owner.\n\nIn month two you send the planning manager a short article on material reservations, because she mentioned it in the retro. At three months she says: “Planning runs now, but half of our delay is material.” You ask what she has already tried and whether it would help if you sketched an approach.\n\nShe says yes; a week later you send an outline of one A4. It becomes a project in the next quarter, with her as sponsor."
           },
           "ask": [
             "r0",

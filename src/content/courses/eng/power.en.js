@@ -1203,7 +1203,7 @@ export default {
         {
           q: 'A plant wants shorter downtime at a motor failure. Which measures help? Choose all that apply.',
           kind: 'all',
-          options: ['Standardise sizes and mountings so that one spare motor covers several', 'Sell the spares for critical motors to save stock costs', 'Hold spares for the critical motors', 'Steer mainly on the lowest price when buying', 'Allow for lead times of weeks or months on large motors'],
+          options: ['Standardise sizes and mountings so that one spare motor covers several', 'Sell the spares for critical motors to save stock costs', 'Hold spares for the critical motors', 'Go mainly by the lowest price when buying', 'Allow for lead times of weeks or months on large motors'],
           answers: ['Standardise sizes and mountings so that one spare motor covers several', 'Hold spares for the critical motors', 'Allow for lead times of weeks or months on large motors'],
           why: 'Standardising, spares for the critical motors and attention to lead times shorten the downtime. Buying on price alone and selling spares do the opposite.',
         },

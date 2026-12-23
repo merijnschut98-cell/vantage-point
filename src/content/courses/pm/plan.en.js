@@ -357,7 +357,7 @@ export default {
           id: 'sign',
           title: 'The page complete and signed',
           teach: [
-            'Experts differ on how fixed scope should be. Classic methods fix it and steer on deviations; others fix time and budget and let the content move. In improvement projects a middle way often works: the goal and what is out of scope are fixed, the solutions are not.',
+            'Experts differ on how fixed scope should be. Classic methods fix it and manage the deviations; others fix time and budget and let the content move. In improvement projects a middle way often works: the goal and what is out of scope are fixed, the solutions are not.',
             'Have the sponsor, the manager who pays for the project and decides on it, sign the page. A sharp question in that conversation: “What would disappoint you, even if we deliver everything on this list?”',
           ],
           why: [
@@ -1318,7 +1318,7 @@ export default {
           title: 'Work that is fixed up front',
           teach: [
             'A grid operator replaces an MV station (medium-voltage station): the small building in the neighbourhood that converts the higher-voltage grid to the voltage for homes. The design is fixed and changing after the build is expensive. You tackle such a job with waterfall: phases in order, analyse, design, build, introduce, with a fixed scope, what the project covers.',
-            'You plan once in detail and steer on deviations. Every phase is signed off before the next begins. That suits work that is predictable and hard to change later, like moving a production line.',
+            'You plan once in detail and manage the deviations. Every phase is signed off before the next begins. That suits work that is predictable and hard to change later, like moving a production line.',
           ],
           why: [
             'If the outcome is fixed beforehand, a plan up front costs little and saves a lot. Changing afterwards is expensive because work already built has to be redone.',
@@ -1433,7 +1433,7 @@ export default {
             'A signed-off phase with fixed requirements',
           ],
           answer: 'Something working that users react to',
-          why: 'A round ends with something working that users react to; that provides the feedback you steer on. Reports and signed-off phases belong to another way of working.',
+          why: 'A round ends with something working that users react to; that provides the feedback you steer by. Reports and signed-off phases belong to another way of working.',
         },
         {
           q: 'The management of a factory wants a full plan with dates for a four-month improvement project. You want to work in rounds because the solution is still open. What is the best response?',

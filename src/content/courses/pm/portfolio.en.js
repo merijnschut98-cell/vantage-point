@@ -25,7 +25,7 @@ export default {
           ],
           why: [
             'Each project can succeed on its own plan and still miss the goal. Only when someone steers the whole does what the projects do together count.',
-            'A project steers only on its own plan. What passes between two projects falls outside every plan, so nobody looks there unless the programme does.',
+            'A project steers only by its own plan. What passes between two projects falls outside every plan, so nobody looks there unless the programme does.',
           ],
           simpler: [
             'Think of an orchestra. Every musician plays their part well, but the audience only hears music when it all sounds together. A programme is the conductor: not playing every part, but making sure the whole comes out right.',

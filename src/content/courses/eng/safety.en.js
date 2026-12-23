@@ -2317,7 +2317,7 @@ export default {
             'A leading indicator moves before the result and points to what to do. In safety: near misses reported, LMRAs after which work was stopped, safety walks done and what they found, investigation actions closed on time, degraded barriers fixed within a week, interlocks tested.\n\nGood ones are tied to the serious risks and measure quality, not just counts: “interlocks tested and working” beats “toolbox talks held”.',
           ],
           why: ['A leading indicator measures what you do before anything goes wrong, such as tested safeguards. That shows whether the protection against serious risks works, while it still costs nobody anything.'],
-          simpler: ['Think of your teeth. The number of cavities only shows when it has gone wrong, but whether you brush daily and clean between your teeth can be seen beforehand. You can steer on that before the dentist has to do anything.'],
+          simpler: ['Think of your teeth. The number of cavities only shows when it has gone wrong, but whether you brush daily and clean between your teeth can be seen beforehand. You can act on that before the dentist has to do anything.'],
           ask: ['r2', 'c0'],
         },
         {

@@ -1661,7 +1661,7 @@ export default {
     },
     {
       id: 'pm.devops.metricsuse',
-      gist: 'DORA figures are outcomes that improve through ways of working; steer on those capabilities, because a measure that becomes a target gets gamed.',
+      gist: 'DORA figures are outcomes that improve through ways of working; focus on those capabilities, because a measure that becomes a target gets gamed.',
       title: 'Steering with DORA without breaking the measure',
       pre: [
         {
@@ -1857,10 +1857,10 @@ export default {
       situation: {
         scene: 'The operations director of a metal foundry wants DORA targets per IT team in the yearly appraisal. He asks you: “You come from Lean, right? KPIs are good, aren’t they?”',
         ask: 'What do you advise?',
-        model: '“KPIs are good when they help people learn. If you tie these numbers to an appraisal, teams will hit the number instead of working better, and then the numbers become useless. My proposal: the teams measure themselves, discuss every month what holds them back, and you steer on those improvement actions. It’s the same as on the floor: you don’t appraise an operator on OEE, you solve the downtime together.”',
+        model: '“KPIs are good when they help people learn. If you tie these numbers to an appraisal, teams will hit the number instead of working better, and then the numbers become useless. My proposal: the teams measure themselves, discuss every month what holds them back, and you focus on those improvement actions. It’s the same as on the floor: you don’t appraise an operator on OEE, you solve the downtime together.”',
         rubric: [
           'Explains the risk of tying it to appraisal',
-          'Proposes steering on improvement actions',
+          'Proposes focusing on improvement actions',
           'Uses a factory comparison he knows',
         ],
         pushback: {
