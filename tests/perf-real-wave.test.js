@@ -122,6 +122,21 @@ test('the shipped waves: lesson records and boxes arrive, the old ones stay, not
   }
 });
 
+// Wave 4: the board lesson gained three recall questions on the way.
+test('wave 4: the board keeps passed, perfect and its four boxes; the three new questions get none', () => {
+  const s = copy(BEFORE.state);
+  const rec = { passed: '2026-12-01', perfect: '2026-12-02' };
+  s.courses.pm.lessons['pm.perform.board'] = { ...s.courses.pm.lessons['pm.perform.board'], ...rec };
+  for (let r = 0; r < 4; r++) s.courseReviews[`nl|pm.perform.board#r${r}`] = { box: r + 2, due: `2027-02-0${r + 1}`, lesson: 'pm.perform.board', subject: 'pm', lastSure: true };
+  const f = F(s), to = 'perf.dashboards.board';
+  assert.equal(f.courses.perf.lessons[to].passed, rec.passed);
+  assert.equal(f.courses.perf.lessons[to].perfect, rec.perfect);
+  assert.deepEqual(f.courses.pm.lessons['pm.perform.board'], s.courses.pm.lessons['pm.perform.board']);
+  for (let r = 0; r < 4; r++) assert.deepEqual([f.courseReviews[`nl|${to}#r${r}`].box, f.courseReviews[`nl|${to}#r${r}`].due], [r + 2, `2027-02-0${r + 1}`]);
+  for (let r = 4; r < 7; r++) assert.equal(f.courseReviews[`nl|${to}#r${r}`], undefined);
+  assert.equal(MODULES.find((m) => m.id === 'perf.dashboards').questions[to], 7);
+});
+
 test('wave 1: a seed never overwrites a box already earned on the new id (test 9)', () => {
   const T = 'nl|perf.kpis.tree#r0';
   const earned = { box: 5, due: '2027-03-01', lesson: 'perf.kpis.tree', subject: 'perf', lastSure: true };
