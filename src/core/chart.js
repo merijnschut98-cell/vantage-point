@@ -4,11 +4,12 @@ import { fmtFixed } from './numfmt.js';
 import { kindOf } from './questionkinds.js';
 import { containsAnswer } from './hint.js';
 
-export const TYPES = ['line', 'bars', 'columns', 'dots'];
+export const TYPES = ['line', 'bars', 'columns', 'dots', 'funnel'];
 export const LOOKS = ['solid', 'outline', 'hatched', 'light']; // actual, plan, forecast, last year
 export const ROLES = ['average', 'limit', 'target', 'action'];
 const PANEL_FIELDS = ['type', 'x', 'axis', 'cut', 'decimals', 'series', 'refs', 'marks'];
-const POINTS = { line: [1, 24], bars: [1, 6], columns: [1, 6], dots: [1, 40] };
+const POINTS = { line: [1, 24], bars: [1, 6], columns: [1, 6], dots: [1, 40], funnel: [2, 40] };
+const LARGEST_SITE = 100000; // the limits are summed term by term
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -61,11 +62,29 @@ function firstInside(n, p) {
 // [lowest, highest] count inside. The highest is the lowest of the misses, counted from the other end.
 export const binomialLimits = (n, p) => [firstInside(n, p), n - firstInside(n, 1 - p)];
 
+// values are the counts on the rate (on time), of the size of each site. The overall rate is that of all sites
+// together. Rates and limits are percentages; a site is inside from lo to hi, both included.
+export function funnelOf(p) {
+  const { values, of } = p.series[0];
+  const on = values.reduce((a, b) => a + b, 0), all = of.reduce((a, b) => a + b, 0);
+  const sites = values.map((k, i) => {
+    const n = of[i], [lo, hi] = binomialLimits(n, on / all);
+    return { k, n, rate: (100 * k) / n, lo: (100 * lo) / n, hi: (100 * hi) / n };
+  });
+  return { on, all, rate: (100 * on) / all, sites };
+}
+const isFunnel = (p) => p.type === 'funnel';
+const pc = (v, lang) => `${fmtFixed(v, lang, 1)}%`;
+
 // The rows of a panel's key: { id, name, label } plus what the sample needs. Same id = same sample.
 export function keyRows(p, lang) {
   return [
     ...p.series.map((s) => ({ id: s.look, name: s.label[lang], label: s.label[lang], type: p.type, look: s.look })),
-    ...(p.refs || []).map((r) => ({ id: `${r.role} ${r.at}`, name: r.label[lang], label: `${r.label[lang]} ${fmtValue(p, r.at, lang, isSigned(p))}`, role: r.role })),
+    ...(p.refs || []).map((r) => {
+      // a funnel computes its lines: the average has one value, the limits have one for every size
+      const at = !isFunnel(p) ? r.at : r.role === 'average' ? funnelOf(p).rate : null;
+      return { id: `${r.role} ${r.at}`, name: r.label[lang], label: at === null ? r.label[lang] : `${r.label[lang]} ${fmtValue(p, at, lang, isSigned(p))}`, role: r.role };
+    }),
     ...(p.marks || []).filter((m) => m.at).map((m, n) => ({ id: `ring ${n}`, name: m.label[lang], label: m.label[lang], ring: n })),
     ...(p.marks || []).filter((m) => !m.at).map((m) => ({ id: m.from ? 'band' : 'break', name: m.label[lang], label: m.label[lang], [m.from ? 'band' : 'break']: true })),
   ];
@@ -127,16 +146,18 @@ export function checkChart(pic, at, errs) {
     if (!TYPES.includes(p.type)) { e(`type must be one of ${TYPES.join(', ')}`); return; }
     const bars = isBars(p);
     const dots = p.type === 'dots';
+    const funnel = isFunnel(p);
+    if (funnel && pic.panels) { e('type funnel stands alone, without panels'); return; }
     if ('decimals' in p && ![0, 1].includes(p.decimals)) { e('decimals must be 0 or 1'); return; }
     const fits = (v) => whole(v * 10 ** (p.decimals || 0));
 
     // series
-    const most = bars ? 4 : 2;
+    const most = bars ? 4 : funnel ? 1 : 2;
     if (!Array.isArray(p.series) || p.series.length < 1 || p.series.length > (small ? 1 : most) || !p.series.every((s) => isObj(s) && Array.isArray(s.values))) { e(`needs 1 to ${small ? 1 : most} series with values`); return; }
     const n = p.series[0].values.length;
     const [lo, hi] = POINTS[p.type];
     p.series.forEach((s, k) => {
-      only(s, ['look', 'label', 'values'], `series ${k + 1}`);
+      only(s, funnel ? ['look', 'label', 'values', 'of'] : ['look', 'label', 'values'], `series ${k + 1}`);
       label(s.label, 40, `series ${k + 1} label`);
       if (!LOOKS.includes(s.look)) e(`series ${k + 1} look must be one of ${LOOKS.join(', ')}`);
       if (s.values.length < lo || s.values.length > hi) e(`series ${k + 1} needs ${lo} to ${hi} values`);
@@ -144,7 +165,7 @@ export function checkChart(pic, at, errs) {
     });
     if (new Set(p.series.map((s) => s.look)).size !== p.series.length) e('series need different looks');
     for (const k of ['nl', 'en']) if (new Set(p.series.map((s) => s.label && s.label[k])).size !== p.series.length) { e('series need different names'); break; }
-    if (dots && p.series.some((s) => s.look === 'light' || s.look === 'hatched')) e('dots have only the looks solid and outline');
+    if ((dots || funnel) && p.series.some((s) => s.look === 'light' || s.look === 'hatched')) e('dots have only the looks solid and outline');
     if (bars && p.series.length > 2 && n > 2) e('three or four series fit only with 1 or 2 groups');
     if (small && p.type === 'bars' && n > 4) e('small bars need 1 to 4 rows');
 
@@ -155,6 +176,7 @@ export function checkChart(pic, at, errs) {
     if ('unit' in a) { if (small) e('axis unit does not show in a small chart; put it in the title'); else label(a.unit, 14, 'axis unit', false); }
     const steps = (a.max - a.min) / a.step;
     const maxSteps = dots ? 6 : 5;
+    if (funnel && !(a.min >= 0 && a.max <= 100)) { e('axis is a percentage: from 0 up to at most 100'); return; }
     if (!whole(steps) || steps < 1.5 || steps > maxSteps + 0.5) { e(`axis needs 2 to ${maxSteps} whole steps from min to max`); return; }
     const longest = Math.max(...ticksOf(a).map((v) => fmtValue(p, v, 'en', isSigned(p)).length));
     if (longest > 6) e('axis numbers are longer than 6 characters; use a larger unit');
@@ -167,7 +189,7 @@ export function checkChart(pic, at, errs) {
       if (zero && p.cut) e('has cut: true but its axis holds zero');
     }
     const onAxis = (v) => isNum(v) && v >= a.min && v <= a.max;
-    p.series.forEach((s, k) => {
+    if (!funnel) p.series.forEach((s, k) => {
       s.values.forEach((v, i) => {
         if (v === null && (p.type === 'line' || p.type === 'columns')) return;
         if (!onAxis(v)) e(`series ${k + 1} value ${i + 1} must be a number on the axis`);
@@ -177,7 +199,8 @@ export function checkChart(pic, at, errs) {
     });
 
     // x
-    if (dots) { if ('x' in p) e('x is not used with dots'); } else if (!isObj(p.x) || ('from' in p.x) === ('labels' in p.x)) e('x needs from or labels, not both');
+    if (funnel) checkFunnel(p, onAxis);
+    else if (dots) { if ('x' in p) e('x is not used with dots'); } else if (!isObj(p.x) || ('from' in p.x) === ('labels' in p.x)) e('x needs from or labels, not both');
     else {
       only(p.x, ['from', 'labels', 'title'], 'x');
       if ('title' in p.x) { if (bars || small) e('x title shows only in a line chart that is not small'); else label(p.x.title, 16, 'x title', false); }
@@ -196,11 +219,12 @@ export function checkChart(pic, at, errs) {
 
     // reference lines
     const refs = listOf(p, 'refs', 3);
+    if (funnel && refs.map((r) => r.role).sort().join() !== 'average,limit') e('refs of a funnel are one average and one limit');
     refs.forEach((r, i) => {
-      only(r, ['role', 'at', 'label'], `ref ${i + 1}`);
+      only(r, funnel ? ['role', 'label'] : ['role', 'at', 'label'], `ref ${i + 1}`);
       label(r.label, 24, `ref ${i + 1} label`);
       if (!ROLES.includes(r.role)) e(`ref ${i + 1} role must be one of ${ROLES.join(', ')}`);
-      if (!onAxis(r.at) || !fits(r.at)) e(`ref ${i + 1} must be a number on the axis`);
+      if (!funnel && (!onAxis(r.at) || !fits(r.at))) e(`ref ${i + 1} must be a number on the axis`);
     });
     for (const role of ROLES) if (refs.filter((r) => r.role === role).length > (role === 'limit' ? 2 : 1)) e(`refs have too many of ${role}`);
 
@@ -229,6 +253,35 @@ export function checkChart(pic, at, errs) {
     if (bars && new Set(ringed).size !== ringed.length) e('marks ring one bar twice');
     for (const [k, max] of [['at', 2], ['from', 1], ['after', 1]]) if (marks.filter((m) => k in m).length > max) e(`marks have more than ${max} with ${k}`);
   }
+
+  // The sizes and counts of a funnel, its x axis of sizes, and every dot and limit on the rate axis.
+  function checkFunnel(p, onAxis) {
+    const before = errs.length;
+    const s = p.series[0];
+    if (!Array.isArray(s.of) || s.of.length !== s.values.length) e('series 1 needs of: the size of every site');
+    else {
+      s.of.forEach((n, i) => {
+        if (!Number.isInteger(n) || n < 1 || n > LARGEST_SITE) e(`series 1 size ${i + 1} must be a whole number from 1 to ${LARGEST_SITE}`);
+        else if (!Number.isInteger(s.values[i]) || s.values[i] < 0 || s.values[i] > n) e(`series 1 value ${i + 1} must be a whole number from 0 to its size`);
+      });
+    }
+    const sized = errs.length === before;
+    if (sized && new Set(s.of).size < 2) e('needs sites of at least 2 different sizes');
+
+    const x = p.x;
+    if (!isObj(x) || ![x.min, x.max, x.step].every(isNum)) { e('x needs min, max, step and title'); return; }
+    only(x, ['min', 'max', 'step', 'title'], 'x');
+    label(x.title, 16, 'x title', false);
+    const steps = (x.max - x.min) / x.step;
+    if (![x.min, x.max, x.step].every(Number.isInteger) || x.min < 0 || x.step < 1 || !whole(steps) || steps < 1.5 || steps > 5.5) { e('x needs 2 to 5 whole steps of whole numbers, from 0 up'); return; }
+    if ((Math.round(steps) + 1) * (String(x.max).length + 1) > 32) e('x numbers do not fit next to each other; use fewer steps');
+    if (!sized) return;
+    s.of.forEach((n, i) => { if (n < x.min || n > x.max) e(`series 1 size ${i + 1} is not on the x axis`); });
+    funnelOf(p).sites.forEach((c, i) => {
+      if (!onAxis(c.rate)) e(`site ${i + 1} (${pc(c.rate, 'en')}) is off the axis`);
+      if (!onAxis(c.lo) || !onAxis(c.hi)) e(`the limits of size ${c.n} run off the axis (${pc(c.lo, 'en')} to ${pc(c.hi, 'en')})`);
+    });
+  }
 }
 
 // The whole chart as plain sentences: every value, the looks and the range of every axis, and no judgement.
@@ -239,6 +292,7 @@ export function chartText(t, pic, lang) {
     const v = (x) => fmtValue(p, x, lang, sg);
     const unit = p.axis.unit ? ` (${p.axis.unit[lang]})` : '';
     const name = many ? pic.panels[i].title[lang] : pic.title[lang];
+    if (isFunnel(p)) return funnelText(t, p, lang, name, unit);
     return [
       `${name}: ${t(`chartType_${p.type}`)}. ${t('chartAxis', fmtValue(p, p.axis.min, lang), fmtValue(p, p.axis.max, lang))}${unit}.`,
       ...p.series.map((s) => `${s.label[lang]} (${t(`chartLook_${s.look}`)}): ${s.values.map((x, k) => (x === null ? `${pointName(p, k, lang)}: ${t('chartNoValue')}` : p.type === 'dots' ? v(x) : `${pointName(p, k, lang)}: ${v(x)}`)).join('; ')}.`),
@@ -251,6 +305,20 @@ export function chartText(t, pic, lang) {
       }),
     ].join(' ');
   })];
+}
+
+// A funnel in words: for every site its counts, its rate and the limits of its size. Which one is outside is read
+// from those numbers, as in the drawing.
+function funnelText(t, p, lang, name, unit) {
+  const f = funnelOf(p), s = p.series[0];
+  const site = (c) => t('chartSite', c.k, c.n, pc(c.rate, lang));
+  return [
+    `${name}: ${t('chartType_funnel')}. ${t('chartAxis', fmtValue(p, p.axis.min, lang), fmtValue(p, p.axis.max, lang))}${unit}.`,
+    t('chartAcross', p.x.title[lang], String(p.x.min), String(p.x.max)),
+    `${s.label[lang]} (${t(`chartLook_${s.look}`)}): ${f.sites.map((c) => `${site(c)} ${t('chartLimits', pc(c.lo, lang), pc(c.hi, lang))}`).join('; ')}.`,
+    ...p.refs.map((r) => `${t('chartLineAt')} ${r.label[lang]}: ${r.role === 'average' ? `${pc(f.rate, lang)} ${t('chartOfAll', f.on, f.all)}` : t('chartPerSite')}.`),
+    ...(p.marks || []).map((m) => `${t('chartMarked')} ${m.label[lang]}: ${m.at.map((k) => site(f.sites[k - 1])).join('; ')}.`),
+  ].join(' ');
 }
 
 // ---- Charts in questions: a question names its chart by id, `chart: '<moduleId>.<name>'` ----
@@ -285,4 +353,4 @@ export function checkChartQuestion(q, pictures, lang, at, errs) {
   for (const s of said) if (right.some((answer) => containsAnswer({ kind: 'mc', answer }, s))) errs.push(`${at}: "${s}" in the chart gives the answer away`);
 }
 // The value rows of a chart, to see whether a test chart reuses those of a lesson.
-export const chartValues = (pic) => panelsOf(pic).flatMap((p) => p.series.map((s) => JSON.stringify(s.values)));
+export const chartValues = (pic) => panelsOf(pic).flatMap((p) => p.series.map((s) => JSON.stringify(isFunnel(p) ? [s.values, s.of] : s.values)));
