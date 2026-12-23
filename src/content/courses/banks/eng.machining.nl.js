@@ -58,7 +58,7 @@ export default {
       q: "De catalogus tekent het spaanbrekervenster van een wisselplaat als voeding 0,2 tot 0,5 mm/omw en snedediepte 1,5 tot 5 mm. Welke van deze sneden geven korte, gebroken spanen? Kies alles wat van toepassing is.",
       options: ["Voeding 0,30, snedediepte 3 mm","Voeding 0,12, snedediepte 0,4 mm","Voeding 0,25, snedediepte 1 mm","Voeding 0,40, snedediepte 4 mm","Voeding 0,60, snedediepte 2 mm"],
       answers: ["Voeding 0,30, snedediepte 3 mm","Voeding 0,40, snedediepte 4 mm"],
-      why: "Een spaanbreker krult de spaan tot hij breekt, maar alleen binnen zijn venster van voeding en snedediepte. De eerste en de vierde snede liggen binnen beide bereiken. De lichte nabewerkingssnede en de snede met te weinig diepte zitten onder het venster, waardoor de spaan lang blijft; de snede met te veel voeding zit erboven, waar de spaan te dik is om te krullen.",
+      why: "Een spaanbreker krult de spaan tot hij breekt, maar alleen binnen zijn venster van voeding en snedediepte. De sneden met voeding 0,30 en 0,40 liggen binnen beide bereiken. De lichte nabewerkingssnede en de snede met te weinig diepte zitten onder het venster, waardoor de spaan lang blijft; de snede met te veel voeding zit erboven, waar de spaan te dik is om te krullen.",
     },
     {
       id: "b6",
