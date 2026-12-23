@@ -34,6 +34,11 @@ const TABLE = {
       ['charts', 'Choosing the chart', 'De juiste grafiek', ['question', 'clean', 'dense', 'mislead']],
       ['notation', 'One visual language', 'Eén beeldtaal', ['samelook', 'variance', 'standard', 'convert']],
       ['board', 'The board in use', 'Het bord in gebruik', ['readboard', 'board', 'alive', 'story']]] },
+  'perf.rhythm': { track: 'people', level: 2, title: ['Rhythm and reviews', 'Ritme en overleg'], files: ['cadence', 'daystart', 'review'], pictures: ['cadence.pictures', 'daystart.pictures', 'review.pictures'],
+    topics: [
+      ['cadence', 'The rhythm of reviews', 'Het ritme van overleggen', ['meetings', 'cadence', 'followup', 'calendar']],
+      ['daystart', 'The daily start', 'De dagstart', ['tenminutes', 'leadstart', 'triage', 'moreteams']],
+      ['review', 'The monthly and quarterly review', 'De maand- en kwartaalreview', ['decidemonth', 'monthly', 'adjust', 'quarter']]] },
 };
 const T = TABLE[id];
 const [subject, slug] = id.split('.');

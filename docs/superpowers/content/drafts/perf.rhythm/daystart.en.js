@@ -36,7 +36,7 @@ export default {
           id: 'order',
           title: 'The order',
           teach: [
-            'Keep the same order every day:\n1. Safety: is anything dangerous, or did something nearly go wrong?\n2. Yesterday: first the actions we agreed, then the numbers.\n3. Today: what is planned, and what is missing?\n4. Who needs help?\n5. Who does what, and by when?\n\nAn action is a job someone took on, such as “Samir calls the supplier”.',
+            'Keep the same order every day:\n1. Safety: is anything dangerous, or was there a near miss?\n2. Yesterday: first the actions we agreed, then the numbers.\n3. Today: what is planned, and what is missing?\n4. Who needs help?\n5. Who does what, and by when?\n\nAn action is a job someone took on, such as “Samir calls the supplier”.',
             'Why safety first? A danger can hurt someone today, and in a few minutes people are back at work.\n\nA weekly or monthly review usually opens with last time’s actions. There it is about following through over a longer time. At the board, the people about to start come first.',
           ],
           why: [
@@ -543,7 +543,6 @@ export default {
       },
       sayIt: 'Explain the four ways to a new team leader in 60 seconds, with one example for each.',
       terms: [
-        { term: 'Escalate', def: 'Taking a problem up a level because the team cannot decide on it itself or needs help.' },
         { term: 'Workaround', def: 'A makeshift fix with which people work around a problem instead of reporting it.' },
         { term: 'Owner', def: 'The person who holds an action and says when it is done.' },
       ],
@@ -616,7 +615,7 @@ export default {
           id: 'ritual',
           title: 'A daily start for show',
           teach: [
-            'A daily start can carry on without doing anything any more. You recognise it like this:\n• nobody asks for help;\n• everyone says “nothing to report”;\n• afterwards nothing changes: no action, no other plan.',
+            'A daily start can carry on without doing anything any more. You recognise such a daily start for show like this:\n• nobody asks for help;\n• everyone says “nothing to report”;\n• afterwards nothing changes: no action, no other plan.',
             'One quiet morning says nothing. Watch for a few weeks and count: how often did someone ask for help, and what happened then?\n\nTell the manager what you see, without blaming anyone. Copy this team and you copy the empty form too.',
           ],
           why: [

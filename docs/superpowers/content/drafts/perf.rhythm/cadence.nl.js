@@ -434,7 +434,7 @@ export default {
           id: 'look',
           title: 'Terugkijken op het cijfer',
           teach: [
-            'Vergelijk het cijfer na de actie met wat gewoon was, dus wat het in de weken daarvoor meestal deed. Vergelijk niet met de slechte week die de actie startte, want daarna komt vaak vanzelf een betere.\n\nWaarom dat zo is, staat in Spreiding en besluiten (Na een slechte week komt een betere).',
+            'Kijk eerst wat een gewoon niveau was: wat het cijfer in de weken voor de actie meestal deed. Vergelijk het cijfer na de actie daarmee. Vergelijk niet met de slechte week die de actie startte, want daarna komt vaak vanzelf een betere.\n\nWaarom dat zo is, staat in Spreiding en besluiten (Na een slechte week komt een betere).',
             'Weet je het nog niet, schrijf dan “nog niet te zeggen”, met een naam en een datum. Dat is een eerlijk antwoord. Een actie op klaar zetten en nooit terugkijken is dat niet.',
           ],
           why: [
@@ -592,7 +592,6 @@ export default {
         { term: 'Klaar', def: 'Het afgesproken werk is gedaan.' },
         { term: 'Gelukt', def: 'Het probleem waarvoor het werk was, is kleiner geworden.' },
         { term: 'Gewoon niveau', def: 'Wat een cijfer in de weken ervoor meestal deed.' },
-        { term: 'Eigenaar', def: 'De persoon die ervoor zorgt dat een actie gebeurt en wordt nagekeken.' },
       ],
     },
     {
@@ -632,7 +631,7 @@ export default {
           title: 'De maand op één pagina',
           teach: [
             'Teken de maand van de klant in weken en zet erin wat vast terugkomt. Een verzonnen voorbeeld:\n• Week 1: maandafsluiting, dan de maandreview. Nu: extra diensten, te laat.\n• Week 2: groepsrapport.\n• Week 3: orderplan voor volgende maand, klaar op woensdag. Voorstel: hier beslissen.\n• Week 4: rooster voor volgende maand vast.',
-            'Nu valt het besluit in week 1, voor de maand die dan al loopt. Bij de maandafsluiting sluit de boekhouding de vorige maand af. Het groepsrapport gaat naar het moederbedrijf.\n\nZet bij het besluit twee dagen: de laatste dag waarop het kan vallen, hier vrijdag in week 3, en de dag waarop de cijfers er zijn, hier woensdag in week 3.',
+            'Nu valt het besluit in week 1, voor de maand die dan al loopt. Bij de maandafsluiting sluit de boekhouding de vorige maand af. Het groepsrapport gaat naar het moederbedrijf.\n\nZet bij het besluit twee dagen: de uiterste dag waarop het kan vallen, hier vrijdag in week 3, en de dag waarop de cijfers er zijn, hier woensdag in week 3.',
           ],
           why: [
             'Op één pagina zie je de volgorde, en waar het besluit nu staat ten opzichte van de cijfers.',
