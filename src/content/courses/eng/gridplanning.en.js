@@ -2499,8 +2499,8 @@ export default {
       },
       sayIt: 'Explain to a colleague in 60 seconds when a battery helps the grid and when it makes congestion worse.',
       terms: [
-        { term: 'MW', def: 'Power: how fast a battery can charge or discharge.' },
-        { term: 'MWh', def: 'Energy: how much a battery holds; MWh / MW gives the hours at full power.' },
+        { term: 'MW', def: 'Power, in megawatts: for a battery, how fast it can charge or discharge.' },
+        { term: 'MWh', def: 'Energy, in megawatt-hours: for a battery, how much it holds; MWh / MW gives the hours at full power.' },
         { term: 'Peak shaving', def: 'Using a battery or flexible load to cut the highest peaks of a connection.' },
         { term: 'Behind the meter', def: 'On the customer’s side of the connection, so it reduces what the grid sees.' },
         { term: 'Day-ahead market', def: 'The market where today the price for each hour or quarter-hour of tomorrow is set.' },

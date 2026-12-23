@@ -2499,8 +2499,8 @@ export default {
       },
       sayIt: 'Leg een collega in 60 seconden uit wanneer een batterij het net helpt en wanneer hij congestie erger maakt.',
       terms: [
-        { term: 'MW', def: 'Vermogen: hoe snel een batterij kan laden of ontladen.' },
-        { term: 'MWh', def: 'Energie: hoeveel er in een batterij past; MWh / MW geeft de uren op vol vermogen.' },
+        { term: 'MW', def: 'Vermogen, in megawatt: bij een batterij hoe snel hij kan laden of ontladen.' },
+        { term: 'MWh', def: 'Energie, in megawattuur: bij een batterij hoeveel erin past; MWh / MW geeft de uren op vol vermogen.' },
         { term: 'Peak shaving', def: 'Met een batterij of flexibele belasting de hoogste pieken van een aansluiting aftoppen.' },
         { term: 'Achter de meter', def: 'Aan de kant van de klant van de aansluiting, zodat het verlaagt wat het net ziet.' },
         { term: 'Day-aheadmarkt', def: 'De markt waar vandaag de prijs voor elk uur of kwartier van morgen wordt bepaald.' },
