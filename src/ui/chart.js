@@ -3,7 +3,7 @@
 // is ever parsed as markup. Colours come from the ch-* classes in styles.css.
 import { wrap } from './picture.js';
 import { h } from './dom.js';
-import { panelsOf, ticksOf, isSigned, fmtValue, keyRows, sharedKey, chartText } from '../core/chart.js';
+import { panelsOf, ticksOf, isSigned, fmtValue, keyRows, sharedKey, chartText, funnelOf } from '../core/chart.js';
 
 export const CHART_W = 288;
 const F = 14, LH = 18, G = 0.58 * F, GAP = 12;
@@ -111,12 +111,28 @@ export function chartLayout(pic, lang) {
     for (const d of placed) { const cy = base - 6 - d.l * 9; add('circle', `ch-case-dot ch-dot-${d.look}`, { cx: X(d.v), cy, r: 4 }); for (const m of atMarks(p)) if ((m.series || 1) - 1 === d.j && m.at.includes(d.i + 1)) ring(m.n, X(d.v), cy); }
     y = base + 4 + LH + 4;
   }
-  const PLOT = { line: linePlot, bars: barPlot, columns: columnPlot, dots: dotPlot };
-  const unitFirst = (p) => p.type === 'line' || p.type === 'columns';
+  function funnelPlot(p, ox, w) { // one dot per site at its size and rate; straight lines between the limits of the sizes
+    const t = ticksOf(p.axis), tl = t.map((v) => num(p, v)), f = funnelOf(p);
+    const x0 = ox + Math.max(...tl.map(wid)) + 8, x1 = ox + w - 10, h = p.h, top = y;
+    const X = (n) => x0 + ((n - p.x.min) / (p.x.max - p.x.min)) * (x1 - x0);
+    const Y = (v) => top + h - ((v - p.axis.min) / (p.axis.max - p.axis.min)) * h;
+    t.forEach((v, k) => { line('ch-grid', x0, Y(v), x1, Y(v)); text(tl[k], x0 - 5, Y(v) - 10, 'ch-muted', 'end'); });
+    line('ch-axis', x0, top + h, x1, top + h); line('ch-axis', x0, top, x0, top + h);
+    line('ch-ref ch-ref-average', x0, Y(f.rate), x1, Y(f.rate));
+    const sizes = [...new Map(f.sites.map((s) => [s.n, s])).values()].sort((a, b) => a.n - b.n);
+    for (const side of ['lo', 'hi']) poly('ch-ref ch-ref-limit ch-curve', sizes.map((s) => [X(s.n), Y(s[side])]));
+    for (const s of f.sites) add('circle', `ch-case-dot ch-dot-${p.series[0].look}`, { cx: X(s.n), cy: Y(s.rate), r: 4 });
+    for (const m of atMarks(p)) for (const i of m.at) ring(m.n, X(f.sites[i - 1].n), Y(f.sites[i - 1].rate));
+    for (const v of ticksOf(p.x)) { const s = String(v); line('ch-tick', X(v), top + h, X(v), top + h + 4); text(s, Math.min(X(v), ox + w - wid(s) / 2), top + h + 4, 'ch-muted', 'middle'); }
+    y = top + h + 4 + LH;
+    text(say(p.x.title), (x0 + x1) / 2, y, 'ch-muted', 'middle'); y += LH + 4;
+  }
+  const PLOT = { line: linePlot, bars: barPlot, columns: columnPlot, dots: dotPlot, funnel: funnelPlot };
+  const unitFirst = (p) => p.type === 'line' || p.type === 'columns' || p.type === 'funnel';
 
   // the key: a sample and its name per row
   const drawKey = (rows) => { for (const e of rows) { const cy = y + LH / 2 + 2; const ls = wrap(e.label, 30);
-    if (e.look) { if (e.type === 'line') { poly(`ch-line ch-line-${e.look}`, [[2, cy], [30, cy]]); dot(16, cy, e.look); } else if (e.type === 'dots') add('circle', `ch-case-dot ch-dot-${e.look}`, { cx: 16, cy, r: 4 }); else bar(2, cy - 6, 28, 12, e.look); }
+    if (e.look) { if (e.type === 'line') { poly(`ch-line ch-line-${e.look}`, [[2, cy], [30, cy]]); dot(16, cy, e.look); } else if (e.type === 'dots' || e.type === 'funnel') add('circle', `ch-case-dot ch-dot-${e.look}`, { cx: 16, cy, r: 4 }); else bar(2, cy - 6, 28, 12, e.look); }
     else if (e.role) line(`ch-ref ch-ref-${e.role}`, 2, cy, 30, cy);
     else if (e.ring !== undefined) ring(e.ring, 16, cy); else if (e.band) bracket(4, 28, cy - 3); else line('ch-break', 16, cy - 8, 16, cy + 8);
     ls.forEach((l, i) => text(l, 38, y + i * LH)); y += ls.length * LH + 2; } };

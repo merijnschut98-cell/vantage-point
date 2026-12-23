@@ -110,7 +110,7 @@ A practice question or bank item gets one new field: `chart: '<moduleId>.<name>'
 
 | Lesson | What is missing | What it uses instead |
 |---|---|---|
-| `perf.variation.smallcounts`, part 4 | funnel plot | **This part teaches reading that plot, so it cannot go live without it.** Build the funnel type before wave 3, or replace the part. Picture 1 (bars) works |
+| `perf.variation.smallcounts`, part 4 | funnel plot | **This part teaches reading that plot, so it cannot go live without it.** Built before wave 3: section 10. Picture 1 (bars) works |
 | `perf.dashboards.dense`, picture 1 | bullet graph | one bar with its target line; the ranges in words |
 | `perf.dashboards.mislead`, picture 2 | a second vertical axis | two panels, each with its own scale, as the proposal allows |
 | `perf.data.goodenough` | a point with a range | a table, as the proposal allows |
@@ -120,7 +120,7 @@ A practice question or bank item gets one new field: `chart: '<moduleId>.<name>'
 
 ## 8. Left out, and why
 
-- **Funnel plot, bullet graph, ranges, second axis:** one lesson each; see section 7.
+- **Bullet graph, ranges, second axis:** one lesson each; see section 7. The funnel plot came later (section 10).
 - **Pie, stacked bars, 3D, gauges:** the lessons only talk about them.
 - **Zoom, tooltips, animation:** the numbers are in the fold, and still pictures were chosen on 22 Dec.
 - **A chart that changes while the learner taps choices:** a new question kind with its own scoring, hints and review. The four tap forms cover choosing, reading, repairing and putting together.
@@ -129,3 +129,9 @@ A practice question or bank item gets one new field: `chart: '<moduleId>.<name>'
 ## 9. How this was checked
 
 The plan was followed step by step in a throw-away copy of the repo at v764; nothing in the repo itself was changed. After stage 1 alone the full suite gave 2368 passed and 0 failed, and after stage 2 it gave 2391 passed and 0 failed (2 skipped both times). Both times the content validator passed, and so did the new browser check at 390 and 320 px, light and dark, in both languages. The high contrast colours have not been looked at in a browser yet; that is in the plan's review list.
+
+## 10. The funnel plot (`type: 'funnel'`)
+
+Sites of different size on one rate. One series: `values` are the counts on the rate (18 on time), `of` the size of each site (of 20 orders); 2 to 40 sites, sizes 1 to 100000, at least two different. `axis` is the rate as a percentage (0 to 100, it may start above 0), `x` is the size axis: `min`, `max`, `step` (whole numbers) and a `title`. `refs` are one `average` and one `limit`, with a label and no `at`. `marks` ring sites, as in other charts; the data says which. No panels, not small.
+
+Computed, never given: the overall rate (all counts over all sizes) and, for each size, the exact binomial limits around it, 0.1 percent on each side (`binomialLimits`). A count is inside when both tails from it are more than 0.1 percent, so a dot on a line is inside. The limit lines run straight between the limits of the sizes that have a site. In words every site has its counts, rate and limits. A dot is a circle, the average dashed, the limits dotted and the mark a ring, so nothing rests on colour.

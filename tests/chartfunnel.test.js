@@ -10,6 +10,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CHARTS } from './fixtures/charts.js';
 import { FUNNEL } from './fixtures/funnel.js';
+import { chartLayout } from '../src/ui/chart.js';
 import { binomialLimits, funnelOf, checkChart, chartText, chartValues, keyRows, panelsOf } from '../src/core/chart.js';
 import { translator } from '../src/i18n.js';
 
@@ -109,4 +110,51 @@ test('sizes belong to a funnel only, and broken data never throws', () => {
   const c = structuredClone(CHARTS.fore); c.series[0].of = [1]; const out = []; checkChart(c, 'x', out);
   assert.ok(out.includes('x: chart series 1 has an unknown field of'));
   for (const change of [(x) => { x.series = null; }, (x) => { x.x = null; }, (x) => { x.axis = null; }, (x) => { x.refs = {}; }, (x) => { x.refs = [null]; }, (x) => { x.series[0].of = 5; }, (x) => { x.marks = [null]; }, (x) => { x.series[0].of = x.series[0].of.map(() => null); }]) assert.ok(errs(change).length > 0);
+});
+
+const items = () => chartLayout(FUNNEL, 'nl').items;
+const of = (cls) => items().filter((i) => i.attrs.class.split(' ').includes(cls)).map((i) => i.attrs);
+const points = (a) => a.points.split(' ').map((p) => p.split(',').map(Number));
+// where a count of orders and a percentage stand, read from the grid lines and the tick labels of x
+function scale() {
+  const rows = of('ch-grid').map((a) => a.y1); // 50, 60 .. 100
+  const [x0, x400] = of('ch-tick').map((a) => a.x1).filter((v, i, all) => i === 0 || i === all.length - 1);
+  return { X: (n) => x0 + (n / 400) * (x400 - x0), Y: (v) => rows[0] + ((v - 50) / 50) * (rows.at(-1) - rows[0]) };
+}
+const near = (a, b) => assert.ok(Math.abs(a - b) < 0.2, `${a} ${b}`);
+
+test('every dot stands at its size and rate, on a true size axis', () => {
+  const { X, Y } = scale();
+  const dots = of('ch-case-dot').slice(0, 12);
+  assert.equal(of('ch-case-dot').length, 12 + 1, 'twelve sites and the sample in the key');
+  SITES.forEach(([n, k], i) => { near(dots[i].cx, X(n)); near(dots[i].cy, Y((100 * k) / n)); });
+});
+
+test('the average is one straight line and the limits narrow through the computed points', () => {
+  const { X, Y } = scale();
+  const flat = of('ch-ref-average')[0];
+  near(flat.y1, Y((100 * 1572) / 1850)); near(flat.y2, flat.y1); near(flat.x1, X(0)); near(flat.x2, X(400));
+  const curves = items().filter((i) => i.tag === 'polyline' && i.attrs.class.includes('ch-ref-limit'));
+  assert.equal(curves.length, 2);
+  for (const c of curves) assert.ok(c.attrs.class.includes('ch-curve'), 'a polyline without fill: none is a black area');
+  const [low, high] = curves.map((c) => points(c.attrs));
+  SITES.forEach(([n, , lo, hi], i) => { near(low[i][0], X(n)); near(low[i][1], Y((100 * lo) / n)); near(high[i][1], Y((100 * hi) / n)); });
+  assert.ok(high.at(-1)[1] - low.at(-1)[1] !== 0 && low.at(-1)[1] - high.at(-1)[1] < low[0][1] - high[0][1], 'narrower for large sites');
+});
+
+test('limits are drawn once per size, in order of size, whatever the order of the sites', () => {
+  const pic = structuredClone(FUNNEL);
+  pic.series[0].of = [400, 20, 20]; pic.series[0].values = [340, 18, 15]; delete pic.marks;
+  const curve = chartLayout(pic, 'nl').items.find((i) => i.tag === 'polyline');
+  const xs = points(curve.attrs).map((p) => p[0]);
+  assert.equal(xs.length, 2);
+  assert.ok(xs[0] < xs[1]);
+});
+
+test('the site outside gets the ring, and the x axis has its numbers and title', () => {
+  const ring = of('ch-ring')[0], dot = of('ch-case-dot')[7];
+  assert.deepEqual([ring.cx, ring.cy], [dot.cx, dot.cy]);
+  assert.equal(of('ch-ring').length, 2, 'one site and the sample');
+  const texts = items().filter((i) => i.tag === 'text').map((i) => i.text);
+  for (const s of ['0', '100', '200', '300', '400', 'orders', '%', 'gemiddelde 85', 'grenzen', 'vestiging', 'buiten de grenzen']) assert.ok(texts.includes(s), s);
 });
