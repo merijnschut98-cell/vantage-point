@@ -300,6 +300,7 @@ export function checkChart(pic, at, errs) {
       if (!last && !(onAxis(to) && to > from)) { e(`${what} needs to: a number on the axis, above the band before`); return; }
       if (!fits(to)) e(`${what} end needs more decimals`);
       if (to - from < NARROW_BAND * (p.axis.max - p.axis.min)) e(`${what} is too narrow to see`);
+      if (!last && p.series[0].values.includes(to)) e(`a value ends exactly where ${what} does, and the drawing does not show which band it is in; change the value`);
       from = to;
     }
     for (const k of ['nl', 'en']) if (new Set(b.map((x) => x.label && x.label[k])).size !== b.length) { e('bands need different names'); break; }

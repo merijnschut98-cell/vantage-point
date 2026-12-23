@@ -1808,6 +1808,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .ch-ring, .ch-bracket { fill: none; stroke: var(--ink); stroke-width: 2; }
 .ch-band { fill: var(--tint); }
 /* The bands of a bullet graph: three quiet shades of ink, parted by a line. The key outlines its sample. */
+.ch-shade { fill: none; } /* where color-mix is not known: the lines and the key still say it, and nothing turns black */
 .ch-shade-1 { fill: color-mix(in srgb, var(--ink) 30%, var(--card)); }
 .ch-shade-2 { fill: color-mix(in srgb, var(--ink) 17%, var(--card)); }
 .ch-shade-3 { fill: color-mix(in srgb, var(--ink) 7%, var(--card)); }
@@ -1830,7 +1831,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
   .ch-bar-light { fill: CanvasText; }
   .ch-grid { stroke: CanvasText; stroke-opacity: 0.35; }
   .ch-band { fill: none; }
-  .ch-shade-1, .ch-shade-2, .ch-shade-3 { fill: none; }
+  .ch-shade { fill: none; }
 }
 /* End of charts */
 .film-end { margin: 16px 0 0; }

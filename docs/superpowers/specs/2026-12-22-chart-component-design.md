@@ -45,7 +45,7 @@ A chart sits in the module's picture file, `src/content/courses/pictures/<module
 |---|---|---|
 | `title` | above the chart; every panel has its own as well | 60 characters; 14 in a small chart |
 | `small: true` | panels two by two, one key below | 2 to 6 panels, one series each; without it 2 to 4 panels, one under the other |
-| `type` | `line`; `columns` (upright, for time); `bars` (lying, for names); `dots` (one dot per case) | a panel may have its own type |
+| `type` | `line`; `columns` (upright, for time); `bars` (lying, for names); `dots` (one dot per case); `funnel` and `bullet`: sections 10 and 11 | a panel may have its own type |
 | `axis` | `min`, `max`, `step`, optional `unit` | 2 to 5 whole steps (dots 6), numbers of at most 6 characters, unit 14 |
 | `decimals` | 0 or 1 | a value, axis number or step that needs more is an error |
 | `x` | `from` (week 1, 2, 3...) or `labels`; `title` on a line chart. Dots have no `x` | label length: line 5, bars 22 (small 7), columns 28 divided by the number of groups, at most 12. Month or number labels on a line or column chart go in even steps, so time is never squeezed |
@@ -136,7 +136,7 @@ Computed, never given: the overall rate (all counts over all sizes) and, for eac
 
 ## 11. The bullet graph (`type: 'bullet'`)
 
-A number, its target and quiet bands. One series with the look `solid`: 1 to 6 rows (`x.labels`), all on one scale from zero, with one target and the same bands for every row. `refs` is exactly one `target`; `bands` is 2 or 3 entries `{ to, label }` from the low end up, the last without `to`, each at least 5 percent of the axis. A value equal to a boundary lies in the higher band. No panels, no marks, no cut axis. The strongest shade is at the low end (for a number where low is bad), with a line at every boundary; the key and the words give each band its range, and do not say in which band a value lies.
+A number, its target and quiet bands. One series with the look `solid`: 1 to 6 rows (`x.labels`), all on one scale from zero, with one target and the same bands for every row. `refs` is exactly one `target`; `bands` is 2 or 3 entries `{ to, label }` from the low end up, the last without `to`, each at least 5 percent of the axis. A value equal to a boundary is refused: the drawing does not show in which band it lies. No panels, no marks, no cut axis. The strongest shade is at the low end, so use it only for a number where low is bad; the check cannot see this. A line stands at every boundary, and the bar has a light edge, because in dark mode it is close in tone to the strongest shade; the key and the words give each band its range, and do not say in which band a value lies.
 
 ## 12. A second axis (`badAxis`)
 

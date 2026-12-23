@@ -36,6 +36,7 @@ const BAD = [
   ['bands out of order', (c) => { c.bands[1].to = 70; }, 'band 2 needs to: a number on the axis, above the band before'],
   ['an end as text', (c) => { c.bands[0].to = '75'; }, 'band 1 needs to: a number on the axis, above the band before'],
   ['an end off the axis', (c) => { c.bands[1].to = 100; }, 'band 3 is too narrow to see'],
+  ['a value on a boundary', (c) => { c.series[0].values = [85]; }, 'a value ends exactly where band 2 does, and the drawing does not show which band it is in; change the value'],
   ['a sliver', (c) => { c.bands[1].to = 76; }, 'band 2 is too narrow to see'],
   ['an end that needs a decimal', (c) => { c.bands[0].to = 70.5; }, 'band 1 end needs more decimals'],
   ['two bands with one name', (c) => { c.bands[1].label = c.bands[0].label; }, 'bands need different names'],
@@ -79,6 +80,12 @@ test('bands, bar and target stand on one scale in every row', () => {
   near(shades[1].x, x0 + 0.75 * w); near(shades[2].x + shades[2].width, x0 + w);
   assert.deepEqual([0, 1, 2].map((k) => shades[k].class), ['ch-shade ch-shade-1', 'ch-shade ch-shade-2', 'ch-shade ch-shade-3']);
   assert.equal(of(items, 'ch-edge').length, 6, 'a line at every boundary, so bands do not rest on shade alone');
+});
+test('the bar has a light edge against the strongest shade, and a shade without color-mix is not black', async () => {
+  const items = layout(BULLET), [edge] = of(items, 'ch-case').filter((a) => 'width' in a), [bar] = of(items, 'ch-bar-solid');
+  assert.deepEqual([edge.x, edge.y, edge.width, edge.height], [bar.x, bar.y, bar.width, bar.height]);
+  const css = (await import('node:fs')).readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.ok(css.indexOf('.ch-shade { fill: none; }') < css.indexOf('.ch-shade-1 {'));
 });
 test('two bands take the strongest and the faintest shade', () => {
   const c = structuredClone(BULLET); c.bands.splice(1, 1);

@@ -146,6 +146,7 @@ export function chartLayout(pic, lang) {
       text(say(l), ox, t0); text(num(p, v), ox + w, t0, 'ch-bold', 'end');
       bands.forEach((b, k) => add('rect', `ch-shade ch-shade-${shadeOf(p, k)}`, { x: X(b.from), y: b0, width: X(b.to) - X(b.from), height: high }));
       for (const b of bands.slice(1)) line('ch-edge', X(b.from), b0, X(b.from), b0 + high);
+      add('rect', 'ch-case', { x: x0, y: b0 + 8, width: X(v) - x0, height: 8 }); // the bar is too close in tone to the strongest shade
       bar(x0, b0 + 8, X(v) - x0, 8, p.series[0].look);
       line('ch-axis', x0, b0, x0, b0 + high);
       for (const r of p.refs) casedRef(r, X(r.at), b0 + 2, X(r.at), b0 + high - 2);
