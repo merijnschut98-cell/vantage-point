@@ -9,6 +9,7 @@ export default {
       pre: [
         {
           q: 'Wat maakt van een setje projecten een programma, en niet gewoon een lijstje projecten?',
+          hint: 'Vraag je af wat je verliest als je één van de projecten schrapt.',
           options: ['Ze delen één budget, in één keer goedgekeurd door de directie', 'Ze hebben één sponsor die ze allemaal aftekent', 'Samen leveren ze een uitkomst die geen van hen alleen haalt', 'Ze lijken inhoudelijk op elkaar en gebruiken dezelfde methode'],
           answer: 'Samen leveren ze een uitkomst die geen van hen alleen haalt',
           why: 'Een gedeeld budget of een gedeelde sponsor is administratie. Een programma bestaat omdat het doel de projecten samen nodig heeft.',
@@ -93,6 +94,7 @@ export default {
         },
         {
           q: 'Wat moet er in elke regel van een afhankelijkhedenlijst staan?',
+          hint: 'Denk aan de laatste keer dat je op een ander team wachtte. Wat had je vooraf willen weten?',
           options: ['Een eigenaar, een datum, en wat er gebeurt als het uitloopt', 'Vooral de punten op het kritieke pad (de keten taken die de einddatum bepaalt)', 'Een risicoscore volgens de standaardmatrix van het programma', 'De namen van beide teams en hun projectleiders'],
           answer: 'Een eigenaar, een datum, en wat er gebeurt als het uitloopt',
           why: 'Zonder eigenaar en gevolg is een afhankelijkheid alleen een observatie.',
@@ -151,6 +153,7 @@ export default {
       pre: [
         {
           q: 'Wie is in MSP, de Britse programmamethode, eindverantwoordelijk voor de baten van een programma?',
+          hint: 'Baten ontstaan in de business, ook na de projecten. Wie kan daar iets afdwingen?',
           options: ['De Senior Responsible Owner, een senior manager uit de business', 'De programmamanager, die het dagelijkse werk en de planning draait', 'De projectmanagers samen, per project voor zijn eigen deel ervan', 'Het programmabureau, dat de rapportages en cijfers verzamelt'],
           answer: 'De Senior Responsible Owner, een senior manager uit de business',
           why: 'MSP legt de eindverantwoordelijkheid bij één senior persoon uit de business, omdat baten pas ontstaan als de business anders gaat werken.',
@@ -246,12 +249,14 @@ export default {
         },
         {
           q: 'Wat is een tranche in MSP?',
+          hint: 'Het woord betekent een plak of deel. Wat moet er aan het eind van zo’n deel mogelijk zijn?',
           options: ['Een deel van het budget dat finance per kwartaal vrijgeeft', 'Een vast team specialisten dat de projecten in het programma delen', 'Een fase van één project met een eigen faseplan en toleranties', 'Een blok projecten dat eindigt in een bruikbare stap en een review'],
           answer: 'Een blok projecten dat eindigt in een bruikbare stap en een review',
           why: 'Elke tranche levert iets wat de business kan gebruiken, en daarna beslist de raad of je doorgaat.',
         },
         {
           q: 'Wat beschrijft het doelbedrijfsmodel (vroeger de blauwdruk)?',
+          hint: 'Het is een beeld van later. Wat moet een medewerker daaruit kunnen aflezen?',
           options: ['Hoe de business straks werkt: processen, mensen, systemen, data', 'De volgorde, data en mijlpalen van de projecten in het programma', 'Het budget per tranche en de managers die de onderdelen goedkeuren', 'De risico’s van het programma, met per risico een eigenaar en aanpak'],
           answer: 'Hoe de business straks werkt: processen, mensen, systemen, data',
           why: 'Het is het gedetailleerde beeld van de toekomst; het gat met vandaag bepaalt het programma.',
@@ -523,6 +528,7 @@ export default {
       recall: [
         {
           q: 'Vier projecten landen in één kwartaal bij dezelfde ploegleiders. Welke omschrijving past bij veranderverzadiging?',
+          hint: 'Denk aan een spons: wat gebeurt er als je blijft gieten?',
           options: ['Meer verandering op één groep dan die naast de productie kan opnemen', 'Meer projecten in het portfolio dan het capexbudget van dit jaar kan betalen', 'Het punt waarop een project zijn baten volledig heeft gerealiseerd', 'Medewerkers die uit principe tegen verandering zijn'],
           answer: 'Meer verandering op één groep dan die naast de productie kan opnemen',
           why: 'Verzadiging gaat over wat één groep kan opnemen, niet over budget of houding.',
@@ -823,6 +829,7 @@ export default {
         },
         {
           q: 'Wat zet je in een capaciteitsmatrix?',
+          hint: 'Een matrix heeft rijen, kolommen en vakjes. Wat wil je in één oogopslag zien voordat je ja zegt tegen nog een project?',
           options: ['De totale headcount van de afdelingen die bij de projecten horen', 'De schaarse mensen, hun dagen per project en hun echte beschikbaarheid', 'Het budget per project en hoeveel daarvan tot nu toe al is uitgegeven', 'De uren die per persoon vorig jaar per maand op projecten geboekt zijn'],
           answer: 'De schaarse mensen, hun dagen per project en hun echte beschikbaarheid',
           why: 'Conflicten zitten bij een paar mensen met een naam, niet in de totalen.',
@@ -1111,6 +1118,7 @@ export default {
         },
         {
           q: 'Je wilt voorkomen dat kleine, veilige projecten het strategische werk verdringen. Hoe werken strategische potjes?',
+          hint: 'Als alles in één lijst concurreert, wint het kleine en veilige. Wat kun je vooraf al afspreken?',
           options: ['Groepen projecten met één gezamenlijke sponsor en één budgetregel', 'Capaciteit vooraf verdeeld over soorten werk, rangschikken per soort', 'De drie grootste projecten die samen de strategie dragen', 'Reserves voor spoedprojecten die in de loop van het jaar nog opkomen'],
           answer: 'Capaciteit vooraf verdeeld over soorten werk, rangschikken per soort',
           why: 'Potjes beschermen strategisch werk tegen verdringing door kleine, veilige projecten.',
@@ -1329,7 +1337,7 @@ export default {
     },
     {
       id: 'pm.portfolio.gates',
-      gist: 'Een stage gate heeft vier uitkomsten, go, kill, hold of recycle, op vooraf vastgelegde criteria, beslist door wie over geld en mensen gaat.',
+      gist: 'Een stage gate heeft vier mogelijke besluiten, go, kill, hold of recycle, op vooraf vastgelegde criteria, beslist door wie over geld en mensen gaat.',
       title: 'Stage gates voor capex en projecten',
       pre: [
         {
@@ -1345,7 +1353,7 @@ export default {
           title: 'Wat is een stage gate',
           teach: [
             'Een stage gate knipt een project op in fasen met een beslismoment ertussen. Bij elk beslismoment, de gate, beslissen de poortwachters (gatekeepers) of er geld en mensen naar de volgende fase gaan. De meeste fabrikanten gebruiken dit voor capex, investeringsuitgaven (capital expenditure): geld voor bezittingen die jaren meegaan, zoals machines en gebouwen.\n\nTypische gates: idee, haalbaarheid, businesscase en goedkeuring, uitvoering, review na de opstart.',
-            'Bij elke gate zijn er vier uitkomsten: go (de volgende fase financieren), kill (stoppen), hold (goed, maar nu geen geld of mensen) en recycle (een deel van de fase overdoen). Veel bedrijven kennen ook een voorwaardelijke go: verder zodra aan één voorwaarde voldaan is, vóór een vaste datum.',
+            'Bij elke gate zijn er vier mogelijke besluiten: go (de volgende fase financieren), kill (stoppen), hold (goed, maar nu geen geld of mensen) en recycle (een deel van de fase overdoen). Veel bedrijven kennen ook een voorwaardelijke go: verder zodra aan één voorwaarde voldaan is, vóór een vaste datum.',
           ],
           why: [
             'Geld uitgeven in fasen houdt de schade klein als blijkt dat het niet klopt. Bij elk beslismoment weet je meer dan bij het vorige, dus de beslissing wordt beter dan één grote gok vooraf.',
@@ -1471,7 +1479,7 @@ export default {
           ],
         },
       },
-      sayIt: 'Leg een plantmanager in 60 seconden uit hoe een stage gate werkt bij een capexinvestering, met de vier uitkomsten.',
+      sayIt: 'Leg een plantmanager in 60 seconden uit hoe een stage gate werkt bij een capexinvestering, met de vier mogelijke besluiten.',
       terms: [
         { term: 'Stage gate', def: 'Een beslismoment tussen fasen van een project waar poortwachters beslissen of er geld en mensen naar de volgende fase gaan.' },
         { term: 'Poortwachter', def: 'Iemand bij een gate die over de middelen gaat en beslist: go, kill, hold of recycle (gatekeeper).' },
@@ -1697,12 +1705,14 @@ export default {
       recall: [
         {
           q: 'Waar zit in het Three Lines Model meestal een PMO dat projectrapportages checkt en kritisch bevraagt?',
+          hint: 'Scheid drie dingen: zelf het werk doen, helpen en meekijken, en onafhankelijk controleren. Waar hoort dit PMO?',
           options: ['Eerste lijn, omdat het de projecten zelf draait', 'Derde lijn, omdat het direct aan de directie rapporteert', 'Buiten het model, omdat het een tijdelijke eenheid is', 'Tweede lijn, ondersteunen en uitdagen van het management'],
           answer: 'Tweede lijn, ondersteunen en uitdagen van het management',
           why: 'Ondersteunen en uitdagen is de tweede lijn; onafhankelijke zekerheid is de rol van interne audit.',
         },
         {
           q: 'Wat is het belangrijkste doel van een Gateway-review of gezondheidscheck?',
+          hint: 'Een review op een sleutelmoment komt vóór een besluit. Wat wil de beslisser dan weten?',
           options: ['De stuurgroep voor één belangrijk overleg vervangen', 'Beslissers een onafhankelijke blik geven vóór een sleutelbesluit', 'De facturen en uren van de leverancier tegen het contract controleren', 'De maandelijkse voortgangsrapportage van het programma opstellen'],
           answer: 'Beslissers een onafhankelijke blik geven vóór een sleutelbesluit',
           why: 'Het toetst gereedheid en vertrouwen van buitenaf, op het moment dat het ertoe doet.',
@@ -2013,6 +2023,7 @@ export default {
         },
         {
           q: 'Wat is een negatieve baat?',
+          hint: 'Niet elk gevolg van een verandering is winst. Denk aan wie er extra werk van krijgt.',
           options: ['Een nadeel van de verandering dat iemand voelt', 'Een baat die kleiner uitviel dan gepland', 'Een kostenpost van het project in de businesscase', 'Een baat die twee projecten tegelijk claimen'],
           answer: 'Een nadeel van de verandering dat iemand voelt',
           why: 'Negatieve baten zijn echte gevolgen voor mensen; er vroeg eigenaar van zijn vermindert weerstand.',
@@ -2301,6 +2312,7 @@ export default {
         },
         {
           q: 'Waarom houd je 12 tot 18 maanden na de opstart een evaluatie na de investering?',
+          hint: 'Een businesscase is een voorspelling. Wat kun je pas na een jaar doen met een voorspelling?',
           options: ['Om te beslissen over de bonus van de projectmanager', 'Om de leverancier te beoordelen voor de volgende aanbesteding', 'Om het project opnieuw op te starten als de baten tegenvallen', 'Om werkelijkheid met belofte te vergelijken voor nieuwe cases'],
           answer: 'Om werkelijkheid met belofte te vergelijken voor nieuwe cases',
           why: 'Zo bouw je de referentieklasse op die de volgende businesscases realistischer maakt.',

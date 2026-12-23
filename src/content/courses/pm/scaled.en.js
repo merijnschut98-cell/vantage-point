@@ -578,9 +578,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'At the end of a PI at Digitaal Net the committed objectives together had 90 points of value from the Business Owners. 70 points were achieved. Sanne works out 70 / 90 = 78%.\n\nThe two missed objectives both depended on the capacity API from the Interfaces team, which already proved too slow in the System Demo of iteration 2. In Inspect and Adapt Kees asks: “This is below 80%. Should the teams promise less next PI?”',
+            text: 'At the end of a PI at Digitaal Net the committed objectives together had 90 points of value from the Business Owners. 70 points were achieved. Sanne works out 70 / 90 = 78%.\n\nThe two missed objectives both depended on the capacity API from the Interfaces team, which already proved too slow in the System Demo of iteration 2. In Inspect and Adapt Kees asks: “This is below 80%. Should the teams take on a smaller plan next PI?”',
             ask: 'What do you say, and what do you have the train do in the workshop?',
-            reveal: 'The number alone says little: 78% is just under the 80 to 100% counted as healthy, but two failed objectives with one cause is a signal. Promising less does not remove the cause. Use the workshop to find the root: why did the capacity API stay behind after the System Demo of iteration 2, and why did nobody escalate? Possible measures: plan the API earlier, give Interfaces more room, or discuss the dependency as a risk at PI Planning. Prevent the train from steering on the number instead of on the work.',
+            reveal: 'The number alone says little: 78% is just under the 80 to 100% counted as healthy, but two failed objectives with one cause is a signal. A smaller promise does not remove the cause. Use the workshop to find the root: why did the capacity API stay behind after the System Demo of iteration 2, and why did nobody escalate? Possible measures: plan the API earlier, give Interfaces more room, or discuss the dependency as a risk at PI Planning. Prevent the train from steering on the number instead of on the work.',
           },
           pictures: [
             {
@@ -633,6 +633,7 @@ export default {
         },
         {
           q: 'Why does the train hold one shared System Demo every iteration instead of each team showing its own part?',
+          hint: 'Each team can have its own part right. What do you still not know then?',
           options: [
             'Only the integrated whole shows whether the parts work together',
             'It saves the stakeholders time, because they come once',
@@ -1032,7 +1033,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Joost wants to cut the epic “Connecting in weeks, not months” into features. He makes three: Capacity check for an address, Follow application status and Link with work management. Each feature fits in one PI.\n\nAhmed cuts the capacity check into stories. Two of them: Applicant sees capacity at their address and Applicant gets a notification on congestion. A story is finished within one iteration.\n\nWaiting time: the idea comes in at month 0. Via the train the work starts at the next PI Planning, in month 2. Via a project that is month 13: 13 − 2 = 11 months less waiting.',
+            text: 'Joost wants to cut the epic “Connecting in weeks, not months” into features. He makes three: Capacity check for an address, Follow application status and Link with work management. Each feature fits in one PI.\n\nAhmed cuts the capacity check into stories. Two of them: Applicant sees capacity at their address and Applicant gets a notification on congestion. A story is finished within one iteration.\n\nWaiting time: the idea comes in at month 0. Via the train the work starts at the next PI Planning, in month 2. Via a project that is month 13: 13 − 2 = 11 months of waiting saved.',
           },
           pictures: [
             {
@@ -3021,6 +3022,7 @@ export default {
         },
         {
           q: 'What belongs to LeSS for three teams that build one product together?',
+          hint: 'The name says it: how many of each thing remain when three teams work on one product?',
           options: [
             'An integration team that guards one working whole per sprint',
             'A train with an RTE who coaches the teams',
@@ -3220,7 +3222,7 @@ export default {
           id: 'feature',
           title: 'Feature teams and handovers',
           teach: [
-            'LeSS asks for feature teams: teams that build a customer wish from start to finish, through all layers. The opposite is a component team, which builds one component, such as only the links. At Maasveld Interfaces is such a team, and the message about congestion runs past Interfaces, Connection Process and Connection Portal.\n\nFeature teams reduce handovers but ask for a shift: specialists spread out and managers lose their role as planner. Nexus asks less of that.',
+            'LeSS asks for feature teams: teams that build a customer wish from start to finish, through all layers. The opposite is a component team, which builds one component, such as only the links. At Maasveld Interfaces is such a team, and the message about congestion runs past Interfaces, Connection Process and Connection Portal.\n\nFeature teams reduce handovers but ask for a shift: specialists spread out and managers lose their role as planner. Nexus does not ask that as strongly.',
           ],
           why: [
             'Every handover is a wait and a place where information gets lost. A team that builds the wish from start to finish does not need those handovers.',
@@ -3399,7 +3401,7 @@ export default {
           id: 'less',
           title: 'Fewer, not better coordinated',
           teach: [
-            'Scaling has two ways to deal with dependencies: coordinate better, with boards, consultation and an RTE, the coordinator of the SAFe train, or have fewer of them. The latter is called descaling, the idea behind LeSS. Less to coordinate is better than better coordination.\n\nThe steps: find the dependencies, reduce them, coordinate what is left and adjust. Reducing works with feature teams and a simpler architecture.',
+            'Scaling has two ways to deal with dependencies: coordinate better, with boards, consultation and an RTE, the coordinator of the SAFe train, or have fewer of them. The latter is called descaling, the idea behind LeSS. Having fewer things to coordinate is better than better coordination.\n\nThe steps: find the dependencies, reduce them, coordinate what is left and adjust. Reducing works with feature teams and a simpler architecture.',
           ],
           why: [
             'Every dependency that is gone no longer needs anyone to guard or discuss it. Coordinating makes the waiting easier to manage, but it stays waiting.',
@@ -3454,7 +3456,7 @@ export default {
           id: 'spotify',
           title: 'What the Spotify story teaches',
           teach: [
-            'The Spotify story is mostly a warning. The article by Henrik Kniberg and Anders Ivarsson (2012) itself described a snapshot, not a model to copy. Chapters are groups of people with the same craft within a tribe, guilds are voluntary communities; someone who works in a squad has a line manager in the chapter, so it is a matrix organisation. Former employee Jeremiah Lee argued in 2020 that the model was more ideal than daily practice at Spotify itself, and that a matrix quickly blurs who decides what.',
+            'The Spotify example is mostly a warning. The article by Henrik Kniberg and Anders Ivarsson (2012) itself described a snapshot, not a model to copy. Chapters are groups of people with the same craft within a tribe, guilds are voluntary communities; someone who works in a squad has a line manager in the chapter, so it is a matrix organisation. Former employee Jeremiah Lee argued in 2020 that the model was more ideal than daily practice at Spotify itself, and that a matrix quickly blurs who decides what.',
           ],
           why: [
             'A description of a moment says little about what happened afterwards. A matrix gives people more than one line, and without clear agreements nobody knows who decides on priorities.',

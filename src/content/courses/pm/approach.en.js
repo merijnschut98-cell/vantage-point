@@ -135,6 +135,7 @@ export default {
         },
         {
           q: 'What is a mandate?',
+          hint: 'Think of what you need from the sponsor before you may ask people for their time on Monday.',
           options: [
             'The plan with the baseline schedule you measure against later',
             'The manager who owns the budget and takes the big decisions',
@@ -986,6 +987,7 @@ export default {
         },
         {
           q: 'A candidate shows a certificate. What does that tell you?',
+          hint: 'A certificate hangs on a test. What did the test measure, and what not?',
           options: [
             'That the candidate’s projects succeed more often than those of others',
             'That the candidate can combine the method well with agile',
@@ -1220,6 +1222,7 @@ export default {
         },
         {
           q: 'A team has brought the quote time from 6 to 3.4 days and wants to close. The team leader says: “It works, control is unnecessary.” What is your answer?',
+          hint: 'Think of an improvement that had vanished six months later. What was missing there?',
           options: [
             'Without an owner and a fixed measurement the figure slides back once attention fades',
             'The three-week test is too short; control is extra time to really prove the solution',
@@ -2121,6 +2124,7 @@ export default {
         },
         {
           q: 'A card on the board has an owner and a date, but the team argues about when it is finished. What is missing?',
+          hint: 'Owner and date say who and when. What does the card not say yet?',
           options: [
             'A label for the workstream the card belongs to',
             'A done criterion: how we see it is finished',
@@ -2209,7 +2213,7 @@ export default {
         },
         {
           term: 'Owner',
-          def: 'The one person responsible for getting a card done.',
+          def: 'The one person or body responsible for something, such as getting a card done.',
         },
         {
           term: 'Done criterion',
@@ -2217,7 +2221,7 @@ export default {
         },
         {
           term: 'Label',
-          def: 'A coloured marker on a card, for example for a workstream or a risk.',
+          def: 'A tag or sticker on something. On a board: a coloured marker on a card, for example for a workstream or a risk.',
         },
         {
           term: 'Filter on overdue',
@@ -2387,6 +2391,7 @@ export default {
         },
         {
           q: 'You put your selection grid before the client’s IT. What is the conversation about?',
+          hint: 'A matrix is not there to defend a brand. What does it make visible?',
           options: [
             'Which requirement decided the choice',
             'Which tool got the highest total score',
@@ -2990,6 +2995,7 @@ export default {
       recall: [
         {
           q: 'On a backlog board the item “Faster job preparation” has 31 items under it. What kind of work item is that?',
+          hint: 'Look at the size: how many items hang under it? Put the kinds in order from small to large.',
           options: [
             'An epic: a large piece of work made up of features and stories',
             'A story: a small need of a user, written in one sentence',
@@ -3320,7 +3326,7 @@ export default {
         },
         {
           term: 'Cut-off',
-          def: 'The date on which the figures for reporting are fixed.',
+          def: 'The moment after which nothing more is taken in, such as the date on which the figures for reporting are fixed.',
         },
         {
           term: 'Refresh time',

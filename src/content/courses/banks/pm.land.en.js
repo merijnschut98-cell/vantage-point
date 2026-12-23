@@ -391,7 +391,7 @@ export default {
       id: 'b35',
       topic: 'benefits',
       level: 2,
-      source: { lesson: 'pm.land.savings', quote: 'Hard savings are money really no longer spent and visible in the profit and loss account' },
+      source: { lesson: 'pm.land.savings', quote: 'Hard savings are money really no longer spent and visible in the P&L account' },
       kind: 'match',
       q: 'Match each example to the kind of saving a controller would call it.',
       pairs: [
