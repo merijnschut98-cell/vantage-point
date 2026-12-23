@@ -428,7 +428,7 @@ export default {
       recall: [
         {
           q: 'Hoe bepaal je het positionele gewicht van een taak bij de RPW-methode?',
-          hint: 'Het gewicht moet laten zien hoeveel werk er op een taak wacht. Welk werk kan niet beginnen zolang zij niet klaar is?',
+          hint: 'Het woord positie telt mee: kijk waar de taak in het voorrangsschema staat, en niet alleen hoe lang ze zelf duurt.',
           options: ['De tijd van de langste losse taak die erna moet komen', 'Het aantal taken dat er op de lijn voor moet komen', 'De eigen tijd gedeeld door de takt van de hele lijn', 'Eigen tijd plus de tijden van alle taken die erna moeten komen'],
           answer: 'Eigen tijd plus de tijden van alle taken die erna moeten komen',
           why: 'Het gewicht telt hoeveel werk er nog achter een taak hangt, inclusief de taak zelf. Een hoog gewicht betekent dat veel werk op haar wacht.',
@@ -633,7 +633,7 @@ export default {
         },
         {
           q: 'De verkoop piekt elke maand en de lijn moet steeds van bezetting wisselen. Wat doet heijunka daaraan?',
-          hint: 'Het probleem is de piek zelf. Wat verandert er voor de lijn als elke dag op de vorige lijkt?',
+          hint: 'Kijk waar de wisselingen vandaan komen. Pakt de maatregel alleen het gevolg aan, of de oorzaak?',
           options: ['Het verlaagt de takt zodat de lijn de piek net aankan', 'Het laat uitzendkrachten klaarstaan voor elke piek in de vraag', 'Het zet de pieken in de planning voor de beste operators', 'Het egaliseert de vraag, met elke dag dezelfde mix en hoeveelheid'],
           answer: 'Het egaliseert de vraag, met elke dag dezelfde mix en hoeveelheid',
           why: 'Heijunka plant de vraag gelijkmatig over de dagen. Dan blijft dezelfde bezetting en balans langer passen en hoeft de lijn niet elke week om.',
@@ -935,7 +935,7 @@ export default {
       recall: [
         {
           q: 'Op welke capaciteit plan je een machine?',
-          hint: 'Denk aan storingen, omstellen en afkeur. Telt de klant wat de machine op papier kan, of wat er goed van afkomt?',
+          hint: 'Stel dat je op grond van dit getal een order voor vrijdag belooft. Wat kan er tot dan allemaal misgaan aan de machine?',
           options: ['Op het getal van het typeplaatje van de fabrikant', 'Op de beste dag die de machine ooit heeft gehad', 'Op wat hij echt aan goede stuks haalt, na verliezen', 'Op het gemiddelde van het typeplaatje en de vraag'],
           answer: 'Op wat hij echt aan goede stuks haalt, na verliezen',
           why: 'Papieren capaciteit negeert stilstand, langzaam draaien en afkeur. Je plant op wat er na die verliezen (OEE) overblijft.',
@@ -1097,7 +1097,7 @@ export default {
       recall: [
         {
           q: 'Welke stap komt volgens de vijf focusstappen vóór investeren in een extra machine?',
-          hint: 'Een machine kopen kost geld en tijd. Wat kun je eerst halen uit de machine die je al hebt, en uit de rest eromheen?',
+          hint: 'Een extra machine kost veel geld en tijd. Welke stappen kosten bijna niets en horen dus eerst?',
           options: ['De bezetting van de hele lijn zo hoog mogelijk maken', 'De voorraad aan het begin van de lijn flink laten groeien', 'Een nieuwe takt voor de bottleneck berekenen', 'De bottleneck benutten en de rest eraan onderschikken'],
           answer: 'De bottleneck benutten en de rest eraan onderschikken',
           why: 'Stap 2 en 3 kosten weinig of niets. Pas daarna, bij stap 4, geef je geld uit.',
@@ -1430,7 +1430,7 @@ export default {
         },
         {
           q: 'Welke verliezen vallen onder performance?',
-          hint: 'De machine draait, dus stilstand door storing of omstellen telt hier niet. Waardoor haalt een draaiende machine haar volle aantal niet?',
+          hint: 'OEE heeft drie factoren. Wat zijn de andere twee naast performance, en welke verliezen horen dáár al bij?',
           options: ['Microstops en verlaagde snelheid', 'Omstellen', 'Opstartafkeur', 'Een storing van 2 uur aan de vulmachine'],
           answer: 'Microstops en verlaagde snelheid',
           why: 'Omstellen en storingen zijn beschikbaarheid; afkeur is kwaliteit.',
@@ -1611,7 +1611,7 @@ export default {
         },
         {
           q: 'Wat hoort op een uurbord naast de lijn?',
-          hint: 'De volgende ploeg wil in tien seconden zien of het goed gaat, en zo niet waardoor.',
+          hint: 'Stel je de ploegwissel voor: je loopt langs het bord en hebt tien seconden. Wat moet er staan om vandaag nog iets te kunnen doen?',
           options: ['De OEE van de hele maand, per machine en per dienst', 'Per uur het plan, het aantal en een korte reden bij achterstand', 'De namen van de operators die dat uur te weinig maakten', 'Het onderhoudsschema voor de lijn voor het komende jaar'],
           answer: 'Per uur het plan, het aantal en een korte reden bij achterstand',
           why: 'Het uurbord laat in dezelfde dienst zien waar het misloopt, zodat je kunt bijsturen.',

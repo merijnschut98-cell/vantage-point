@@ -727,7 +727,7 @@ export default {
         },
         {
           q: 'Een Crow-AMSAA-plot van de storingen van een compressorpark heeft een helling van 1,4. Wat zegt dat?',
-          hint: 'Op de ene as tellen de storingen op, op de andere de tijd. Wat doet een lijn die steeds steiler gaat lopen?',
+          hint: 'Links tellen de storingen op, onderaan de tijd. Welke helling verwacht je als er steeds evenveel tijd tussen twee storingen zit?',
           options: [
             'Storingen worden vaker: het park wordt minder betrouwbaar',
             'Eén onderdeel in de compressoren slijt langzaam',
@@ -1352,7 +1352,7 @@ export default {
         },
         {
           q: 'Een netbeheerder zegt dat zijn hoogspanningsnet aan het N-1-criterium voldoet. Wat vraagt dat criterium van het net?',
-          hint: 'De N staat voor alle onderdelen die er zijn. Stel je voor dat er daarvan één wegvalt.',
+          hint: 'Lees de naam als een som: N is alles wat er is. Welke situatie beschrijft die, en wat moet het net dan kunnen?',
           options: [
             'Dat er maar één storing per jaar mag zijn',
             'Dat de levering doorgaat als één component uitvalt',
@@ -1534,7 +1534,7 @@ export default {
       recall: [
         {
           q: 'Welke twee getallen vermenigvuldig je voor het risico in euro’s per jaar van een asset?',
-          hint: 'Een risico heeft twee kanten: hoe vaak, en hoe erg. In welke eenheid moet elk van de twee staan?',
+          hint: 'De uitkomst staat in euro’s per jaar. Zoek de twee eenheden die samen precies dat opleveren.',
           options: [
             'De kans op falen per jaar en het gevolg in euro’s',
             'De leeftijd van de asset en de prijs van een nieuwe',
@@ -2826,7 +2826,7 @@ export default {
       recall: [
         {
           q: 'Welke twee dingen bepalen de operationele beschikbaarheid van een machine?',
-          hint: 'Operationeel is zoals de fabriek het beleeft. Wat bepaalt hoe vaak je stilstaat, en wat hoe lang?',
+          hint: 'Teken een week als tijdlijn met blokken draaien en blokken stilstand. Waardoor verandert het beeld van die lijn?',
           options: [
             'De aanschafprijs van de machine en hoe oud die is',
             'Het aantal bedieners van de machine en hun ploegen',
@@ -3286,7 +3286,7 @@ export default {
         },
         {
           q: 'Je vergelijkt twee pompen op levensduurkosten (LCC) voor een investeringsvoorstel. Wat heeft die vergelijking vooral nodig om eerlijk te zijn?',
-          hint: 'Stel dat de ene pomp 10 jaar meegaat en je van de andere alleen de aanschaf kent. Wat gaat er mis?',
+          hint: 'Denk aan twee offertes die elk iets anders meetellen. Wanneer zou jij de twee totalen vertrouwen?',
           options: [
             'Dezelfde periode en alle kosten voor elke optie',
             'De laagste aanschafprijs als vertrekpunt voor alle opties',
@@ -3321,7 +3321,7 @@ export default {
         },
         {
           q: 'Waarom reken je bij een besluit over repareren of vervangen equivalente jaarkosten uit?',
-          hint: 'Een dure optie die lang meegaat en een goedkope die kort meegaat: waarom kun je de totalen niet naast elkaar leggen?',
+          hint: 'Een bedrag per jaar maakt iets vergelijkbaar dat als totaal niet vergelijkbaar was. Wat kan er tussen twee opties verschillen, behalve de prijs?',
           options: [
             'Om de aanschafprijs uit de vergelijking te halen',
             'Om de energiekosten uit de vergelijking van de opties te halen',

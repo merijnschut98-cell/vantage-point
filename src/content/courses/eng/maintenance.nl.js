@@ -100,7 +100,7 @@ export default {
         },
         {
           q: 'Wat is het verschil tussen toestandsafhankelijk en predictief onderhoud?',
-          hint: 'Bij allebei meet je iets aan de machine. Het woord predictief komt van voorspellen: wat zegt dat over wanneer je plant?',
+          hint: 'Bij allebei meet je iets aan de machine. Wat kun je met een reeks metingen nog meer dan kijken of de grens al bereikt is?',
           options: ['Predictief voorspelt wanneer de grens bereikt wordt', 'Het zijn twee namen voor hetzelfde', 'Toestandsafhankelijk doen operators, predictief engineers', 'Predictief vervangt de onderdelen met een vast interval, hoe hun staat ook is'],
           answer: 'Predictief voorspelt wanneer de grens bereikt wordt',
           why: 'Toestandsafhankelijk grijpt in als de grens overschreden is; predictief voorspelt dat moment uit de trend, zodat je de reparatie in een stop kunt plannen.',
@@ -857,7 +857,7 @@ export default {
         },
         {
           q: 'Waar dient een merkstreep over moer en bout voor?',
-          hint: 'De streep loopt over twee onderdelen die aan elkaar vastzitten. Wat gebeurt er met de streep als één ervan beweegt?',
+          hint: 'Denk aan de dagelijkse ronde van een operator: wat wil die zonder gereedschap aan een bout kunnen controleren?',
           options: ['Hij laat zien met welk moment de moer is aangedraaid', 'Hij geeft aan welke bouten bij welke machine horen', 'Hij laat zien welke monteur de bout monteerde', 'Je ziet in één oogopslag of de moer gedraaid is'],
           answer: 'Je ziet in één oogopslag of de moer gedraaid is',
           why: 'Lopen de twee helften van de streep niet meer door, dan is de moer bewogen en raakt hij misschien los.',
@@ -1335,7 +1335,7 @@ export default {
         },
         {
           q: 'Een fabriek richt het assetregister in van haar nieuwe CMMS. Hoe moeten de machines worden geordend?',
-          hint: 'Een storing op een onderdeel moet ook meetellen bij de machine en de lijn. Welke indeling maakt dat mogelijk?',
+          hint: 'Later vraag je iets over één klein ding en over de hele fabriek. Wat moet het systeem dan over hun verband weten?',
           options: ['In een platte lijst van machines gesorteerd op aankoopdatum', 'In een boomstructuur van fabriek naar lijn, machine en onderdeel', 'Op de monteur die de machines het laatst repareerde', 'Op naam van de leverancier, met reservedelen en machines door elkaar'],
           answer: 'In een boomstructuur van fabriek naar lijn, machine en onderdeel',
           why: 'Een boomstructuur laat zien waar elk onderdeel in de fabriek zit, zodat werkorders en historie op de juiste plek komen.',

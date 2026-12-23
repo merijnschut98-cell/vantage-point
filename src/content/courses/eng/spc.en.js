@@ -1858,7 +1858,7 @@ export default {
         },
         {
           "q": "The histogram has a sharp cliff right at the upper spec limit, with no parts beyond it. What is the most likely reason?",
-          "hint": "A natural process tails off gradually at the edges. Who or what could have taken away the parts beyond that line?",
+          "hint": "A natural process tails off gradually. Does a straight wall come from the process, the measuring, or something in between?",
           "options": [
             "The process is perfectly centred on the target value of the drawing",
             "The gauge has too fine a resolution",
@@ -2339,7 +2339,7 @@ export default {
         },
         {
           "q": "A histogram of a dimension shows two humps. What is the most likely explanation?",
-          "hint": "Each hump has its own centre. What in a plant could put two different centres into one box of parts?",
+          "hint": "One way of working usually gives one hump. With two, what would you ask about where the parts came from?",
           "options": [
             "The data simply follows a lognormal curve shape",
             "Two streams are mixed, such as two cavities",
@@ -3449,7 +3449,7 @@ export default {
       "recall": [
         {
           "q": "A plant’s reaction rate is 95%. What does that suggest?",
-          "hint": "95% is high. Ask yourself whether a chart that only hangs on the wall would score like that.",
+          "hint": "Look at what is counted: for how many of the signals something is recorded. What does a high share then say about the charts?",
           "options": [
             "The software has too many alarms",
             "The signals are rare because the limits are too wide",
@@ -3473,7 +3473,7 @@ export default {
         },
         {
           "q": "Under IATF 16949, what does an auditor want to see beside the control chart?",
-          "hint": "A chart with a signal on it is not control yet. What should there be to see after that signal?",
+          "hint": "The auditor wants to know whether the chart is more than paper on the wall. What trace shows that people work with it?",
           "options": [
             "A printed copy of the AIAG SPC manual at each line",
             "The control limits recalculated every single month",

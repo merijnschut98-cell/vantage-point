@@ -722,7 +722,7 @@ export default {
         },
         {
           q: 'A Crow-AMSAA plot of the failures of a compressor fleet has a slope of 1.4. What does that tell you?',
-          hint: 'One axis adds up the failures, the other the time. What is happening when the line keeps getting steeper?',
+          hint: 'One axis adds up the failures, the other the time. What slope do you expect if the time between two failures always stays the same?',
           options: [
             'Failures come faster and faster: the fleet is less reliable',
             'One component in the compressors is wearing slowly',
@@ -1347,7 +1347,7 @@ export default {
         },
         {
           q: 'A grid operator says its high-voltage grid meets the N-1 criterion. What does that criterion ask of the grid?',
-          hint: 'The N stands for all the components there are. Picture what happens when one of them drops out.',
+          hint: 'Read the name as a sum: N is everything there is. What situation does that describe, and what must the grid then manage?',
           options: [
             'That one failure a year is the most allowed',
             'That supply continues if one component fails',
@@ -1529,7 +1529,7 @@ export default {
       recall: [
         {
           q: 'Which two numbers do you multiply for the risk in euros per year of an asset?',
-          hint: 'A risk has two sides: how often and how bad. In which unit does each of the two need to be?',
+          hint: 'The result is in euros per year. Look for the two units that together give exactly that.',
           options: [
             'Yearly failure probability and consequence in euros',
             'The age of the asset and the price of a new one',
@@ -2813,7 +2813,7 @@ export default {
       recall: [
         {
           q: 'Which two things set the operational availability of a machine?',
-          hint: 'Operational means as the plant experiences it. What sets how often you stand still, and what how long?',
+          hint: 'Draw a week as a timeline with blocks of running and blocks of standstill. What changes the look of that line?',
           options: [
             'The purchase price of the machine and how old it is',
             'The number of operators of the machine and their shifts',
@@ -3261,7 +3261,7 @@ export default {
         },
         {
           q: 'You compare two pumps on life-cycle cost (LCC) for an investment proposal. What does that comparison need most to be fair?',
-          hint: 'Suppose one pump is counted over 10 years and for the other you only know the price. What goes wrong?',
+          hint: 'Think of two quotes that each count different things. When would you trust the two totals?',
           options: [
             'The same period and all the costs for each option',
             'The lowest purchase price as the starting point for all options',
@@ -3291,7 +3291,7 @@ export default {
         },
         {
           q: 'Why do you work out equivalent annual cost when you decide on repair or replacement?',
-          hint: 'A dear option that lasts long and a cheap one that does not: why can you not set their totals side by side?',
+          hint: 'An amount per year makes comparable what was not comparable as a total. What can differ between two options, apart from the price?',
           options: [
             'To take the purchase price out of the comparison',
             'To take the energy out of the comparison',

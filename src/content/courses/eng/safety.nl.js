@@ -438,7 +438,7 @@ export default {
         },
         {
           q: 'Op de bowtie voor het overvullen van een tank staat als barrière: “operator kijkt naar het peil”. Welke toevoeging maakt er een echte barrière van?',
-          hint: 'Kijkt een mens altijd? Zoek wat zelf ingrijpt en waarvan iemand kan nagaan of het nog werkt.',
+          hint: 'Toets elke toevoeging: houdt ze zelf iets tegen, of steunt ze alleen de persoon die kijkt?',
           options: ['Een training over overvullen voor de operators, ieder jaar herhaald', 'Een tweede operator die het peil ook afleest en roept als het hoog wordt', 'Een bord bij de tank waarop het hoogste toegestane peil groot staat aangegeven', 'Een hoogpeilschakelaar die de pomp stopt, met een eigenaar die hem test'],
           answer: 'Een hoogpeilschakelaar die de pomp stopt, met een eigenaar die hem test',
           why: 'Een schakelaar werkt onafhankelijk van de aandacht van de operator, is te testen en heeft een eigenaar. Training, bord en een tweede kijker blijven leunen op aandacht.',
@@ -576,7 +576,7 @@ export default {
         },
         {
           q: 'Waarom zijn tijdelijke wijzigingen in een fabriek extra riskant, vergeleken met blijvende?',
-          hint: 'Een noodoplossing voelt klein en tijdelijk. Wat doen mensen daardoor niet, en wat gebeurt er later?',
+          hint: 'Een noodoplossing voelt klein en tijdelijk. Wat doet dat gevoel met hoe zorgvuldig mensen ermee omgaan?',
           options: ['Ze slaan vaak de beoordeling over en blijven dan', 'Ze zijn meestal groter dan blijvende wijzigingen', 'De wet verbiedt tijdelijke wijzigingen', 'Ze worden strenger gecontroleerd dan blijvende wijzigingen'],
           answer: 'Ze slaan vaak de beoordeling over en blijven dan',
           why: 'De tijdelijke bypassleiding van Flixborough is het klassieke voorbeeld. Een einddatum en een eigenaar houden “tijdelijk” eerlijk.',
@@ -907,7 +907,7 @@ export default {
         },
         {
           q: 'Wat is het verschil tussen een VP en een VOP?',
-          hint: 'Bij de een staat V voor vakbekwaam, bij de ander voor voldoende onderricht. Wie mag zelf beoordelen?',
+          hint: 'V staat voor vakbekwaam of voor voldoende onderricht. Wat verwacht je van een vakman, en wat van iemand met alleen instructie?',
           options: ['Een VOP heeft meer ervaring dan een VP en mag meer', 'Een VP beoordeelt de risico’s; een VOP doet vaste taken', 'Het zijn twee namen voor dezelfde rol in een andere norm', 'Een VP werkt aan hoogspanning, een VOP aan laagspanning'],
           answer: 'Een VP beoordeelt de risico’s; een VOP doet vaste taken',
           why: 'Een VOP doet een vaste taak goed; een VP kan een situatie beoordelen die niet standaard is.',
@@ -1237,7 +1237,7 @@ export default {
         },
         {
           q: 'Wat mag een ploeg zonder opleiding voor werken onder spanning in de zone voor werken onder spanning?',
-          hint: 'De zone voor werken onder spanning ligt het dichtst bij de delen. Wat vraagt de naam van wie erin komt?',
+          hint: 'Deze zone ligt het dichtst bij de delen. Wat zegt haar naam over het werk daar, en wat vraagt dat van mensen?',
           options: ['Er werken, zolang ze vlamboogwerende kleding dragen', 'Er werken als een vakbekwaam persoon meekijkt', 'Er even in voor een controle, als de IV het goedvindt', 'Niks: alleen opgeleide ploegen gaan erin'],
           answer: 'Niks: alleen opgeleide ploegen gaan erin',
           why: 'Wie in die zone komt, werkt onder spanning, en dat vraagt speciale opleiding, gereedschap en procedures.',
@@ -1256,7 +1256,7 @@ export default {
         },
         {
           q: 'Een ploeg moet in de nabijheidszone van een spanningvoerend deel werken. Welke maatregelen horen daarbij?',
-          hint: 'Je raakt niets aan, maar je bent dichtbij. Wat houdt je van het deel weg, en wie kijkt mee?',
+          hint: 'Je raakt niets aan, maar één misstap is genoeg. Wat moet er dan al geregeld zijn voordat je begint?',
           options: ['Gewoon in de zone werken, zolang je er maar op let niets aan te raken', 'Afschermen, afstand houden en toezicht door een vakbekwaam persoon', 'Vlamboogwerende kleding dragen en dan met het werk beginnen zoals gepland', 'Een bord en lint ophangen die de rand van de zone aangeven'],
           answer: 'Afschermen, afstand houden en toezicht door een vakbekwaam persoon',
           why: 'In de nabijheidszone vraagt werk om afschermen, afstand en toezicht. Alleen kleding of een bord beschermt niet tegen aanraking of een boog.',
@@ -2210,7 +2210,7 @@ export default {
         },
         {
           q: 'Wat is wijsheid achteraf in een onderzoek?',
-          hint: 'Jij kent de afloop al, de mensen toen niet. Wat doet dat met hoe duidelijk de signalen lijken?',
+          hint: 'Let op het woord achteraf. Vergelijk wat jij nu op tafel hebt met wat de mensen toen hadden.',
           options: ['Kijken naar wat er in het laatste uur gebeurde', 'De getuigen in een andere volgorde ondervragen', 'Signalen duidelijk vinden als je de afloop kent', 'Het rapport schrijven voordat de tijdlijn af is'],
           answer: 'Signalen duidelijk vinden als je de afloop kent',
           why: 'De betrokkenen kenden de afloop niet. Wie hen beoordeelt met wat je nu weet, mist de echte oorzaken.',
@@ -2385,7 +2385,7 @@ export default {
         },
         {
           q: 'Waarin verschilt de TRIR van de LTIF in wat er wordt geteld?',
-          hint: 'Niet elk letsel houdt iemand thuis. Kijk welke letsels in elk van de twee cijfers vallen.',
+          hint: 'Kijk naar de letters: de R in TRIR en LT in LTIF. Welke letsels vallen onder elk?',
           options: ['De TRIR telt bijna-ongevallen in plaats van letsel', 'De TRIR telt letsel per jaar, de LTIF per kwartaal', 'De TRIR telt ook registreerbaar letsel zonder verzuim', 'De TRIR telt de uren van de ploeg die gewond raakte'],
           answer: 'De TRIR telt ook registreerbaar letsel zonder verzuim',
           why: 'De TRIR telt registreerbare letsels die meer dan EHBO vragen, met of zonder verzuim. De LTIF telt alleen letsel dat verzuim geeft.',
@@ -2476,7 +2476,7 @@ export default {
       pre: [
         {
           q: 'Wat bestudeert Safety-II, zoals Hollnagel het bedoelt, vooral?',
-          hint: 'Safety-I kijkt naar wat misgaat. Een tweede kijk kan daarnaast iets anders bekijken: wat dan?',
+          hint: 'Safety-I kijkt naar wat misgaat. Wat zie je op een gewone werkdag nog meer gebeuren dat je zou kunnen bestuderen?',
           options: ['De ongevallen met de ernstigste afloop', 'De verschillen tussen de procedures van twee afdelingen', 'Hoe normaal werk goed gaat bij wisselende omstandigheden', 'De karaktertrekken van werknemers die voorzichtig zijn'],
           answer: 'Hoe normaal werk goed gaat bij wisselende omstandigheden',
           why: 'Safety-II kijkt naar alledaags werk en hoe mensen zich aanpassen om het te laten lukken, naast leren van wat misgaat.',
@@ -2546,7 +2546,7 @@ export default {
       recall: [
         {
           q: 'Een auditor leest de procedure en ziet de operator anders werken. Wat is dan work-as-done?',
-          hint: 'Er is werk op papier en werk op de vloer. Welk van de twee bedoelt het woord done?',
+          hint: 'Vertaal het woord done. Aan welk van de twee dingen die de auditor bekijkt denk je dan?',
           options: ['Hoe het werk echt gaat op de vloer', 'Hoe de procedure zegt dat het werk moet gaan', 'Hoe de planner het werk in uren schatte', 'Hoe de auditor het werk vorig jaar scoorde'],
           answer: 'Hoe het werk echt gaat op de vloer',
           why: 'Work-as-imagined is de procedure en de planning; in het verschil tussen de twee begint het leren.',

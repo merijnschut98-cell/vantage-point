@@ -572,7 +572,7 @@ export default {
         },
         {
           q: "A surface has a flatness tolerance of 0.05 mm. What does that say about the points of that surface?",
-          hint: 'Flatness says nothing about the height or tilt of the surface. Picture what all the bumps and hollows have to fit between.',
+          hint: 'Picture the surface strongly magnified, with bumps and hollows. What do you want to limit there, without looking at any other surface?',
           options: [
             "The part may be 0.05 mm thinner at that spot",
             "They may be 0.05 mm out of square relative to datum A",
@@ -1011,7 +1011,7 @@ export default {
         },
         {
           q: "A process follows a normal distribution. About what share of the parts then falls within ±3σ of the mean?",
-          hint: 'At ±1σ it is about two thirds, at ±2σ nearly all. How much is still left outside at ±3σ?',
+          hint: 'Draw the bell curve and mark 1, 2 and 3 sigma. How much of the tails do you still see beyond the outermost mark?',
           options: ["About 68%", "About 95%", "About 99.7%", "About 50%"],
           answer: "About 99.7%",
           why: "68% falls within 1σ, 95% within 2σ and 99.7% within 3σ. The wider the band, the more parts fall inside.",
@@ -1092,7 +1092,7 @@ export default {
       terms: [
         {
           term: "Mean",
-          def: "The average value: where the process is centred. The verb “means” is a different word.",
+          def: "The average value: where the process is centred.",
         },
         {
           term: "Standard deviation",
@@ -1623,7 +1623,7 @@ export default {
             "Every step that makes a product need repair removes that product from the first pass yield. Together all steps show a lower rolled throughput yield than the final figure, because repair counts as good there.",
           ],
           simpler: [
-            "Think of the relay race in which every runner usually hands over the baton well. Still the baton regularly drops along the way, and together the team by no means always crosses the line cleanly. The final result hides the missed handovers.",
+            "Think of the relay race in which every runner usually hands over the baton well. Still the baton regularly drops along the way, and together the team does not always cross the line cleanly. The final result hides the missed handovers.",
           ],
           ask: ["r4", "c0"],
         },
@@ -1643,7 +1643,7 @@ export default {
       recall: [
         {
           q: "A manager asks what the sigma level of a line actually measures. Which answer fits best?",
-          hint: 'It is a distance, expressed in widths of the spread. Between which two points would you measure it?',
+          hint: 'Higher is better, and it is not a count of defects. What in the histogram shows that a line has room to spare?',
           options: [
             "The number of steps into which the process is divided",
             "The number of defects the process makes per million parts",
@@ -1797,7 +1797,7 @@ export default {
             "What you do not count you do not see. A check sheet captures the defects the moment they occur, with fixed names, so the tally marks of different people can be added up.",
           ],
           simpler: [
-            "Think of the shopping list in the pantry where you keep track with tally marks of what has run out. It only works if the words mean the same: if a person writes milk and the next writes dairy, you cannot add anything up.",
+            "Think of the shopping list in the pantry where you keep track with tally marks of what has run out. It only works if everyone uses the same words: if a person writes milk and the next writes dairy, you cannot add anything up.",
           ],
           ask: ["r0"],
         },
@@ -1996,7 +1996,7 @@ export default {
       pre: [
         {
           q: "An X-bar chart plots the average of a few parts measured every hour, with two control limits. Where do those control limits come from?",
-          hint: 'Ask yourself whether the customer, the drawing or the process itself can tell what is normal for this process.',
+          hint: 'A control limit has to say when something has changed. What do you compare a new point with then?',
           options: [
             "The control limits of another chart",
             "The customer’s requirements",
@@ -2590,7 +2590,7 @@ export default {
         },
         {
           q: "With pre-control you measure a part and look at which zone of the tolerance it falls in. Which zone is green?",
-          hint: 'Green means carry on. Where in the tolerance are you furthest from both limits?',
+          hint: 'Think of the zones as a traffic light: how much margin do you want before you simply drive on?',
           options: [
             "The whole area within spec",
             "The zone within ±3σ of the mean",
@@ -2787,7 +2787,7 @@ export default {
         },
         {
           q: "A defect has been found and nobody knows the cause. What is the aim of the containment you start at once?",
-          hint: 'As long as nobody knows the cause, you cannot remove it. Who could still be affected in the meantime?',
+          hint: 'Containing is not solving. What can happen to the parts while the team is still searching?',
           options: [
             "Protect the customer while the cause is unknown",
             "Find the cause of the defect as quickly as possible",
@@ -3014,7 +3014,7 @@ export default {
         },
         {
           q: "What does a detection score of 1 mean?",
-          hint: 'The detection scale runs the opposite way to what you expect: high is bad. So what does the lowest number say?',
+          hint: 'Think about what this score adds to the risk of the line. When would you want that share to be small?',
           options: [
             "The failure is almost certainly not caught",
             "The failure is almost certainly caught",
@@ -3497,7 +3497,7 @@ export default {
         },
         {
           q: "A bore comes out too big and the customer only finds the defect, although a final inspection exists. Which place is the escape point?",
-          hint: 'The defect arises in one place and escapes in another. Which step was meant to stop it?',
+          hint: 'Two questions: where did the defect arise, and why did it still reach the customer? The escape point belongs to one of them.',
           options: [
             "The process step where the bore arose",
             "The final inspection, which should have found the defect",

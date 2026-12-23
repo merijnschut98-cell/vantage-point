@@ -98,7 +98,7 @@ export default {
         },
         {
           q: "What is a root cause?",
-          hint: 'If you remove something and the problem returns a week later, what had you caught? So what do you want instead?',
+          hint: 'Suppose three people each name a different cause. What test would tell you who has got hold of the deepest one?',
           options: [
             "The cause the most experienced engineer in the room names",
             "The cause that, once removed, stops the problem returning",
@@ -277,7 +277,7 @@ export default {
       recall: [
         {
           q: "A team finishes a fishbone with a long list of candidate causes and little time. What is the best next step?",
-          hint: 'Time is short and not everything can be tested. What do you already know about where and when it goes wrong?',
+          hint: 'Time is short and not everything can be tested. How do you shorten the list before testing anything, without guessing?',
           options: [
             "Test the candidates one by one in the order they were written down",
             "Vote on the three most likely candidates and test those first",
@@ -810,7 +810,7 @@ export default {
           title: "Going to see for yourself",
           teach: [
             "Gemba is Japanese for “the actual place”: in a plant, the shop floor where the parts are made. Genchi genbutsu, literally “actual place, actual thing”, means going to see for yourself. Jeffrey Liker names it as one of the fourteen principles in The Toyota Way (2004): you understand a problem by seeing it, not from a report or a screen.\n\nA report shows what someone chose to record, often days later, in categories like “handling damage” that already contain a guess.",
-            "Lean people often speak of the three actuals, san gen in Japanese: the actual place, gemba (go to the machine); the actual part, gembutsu (hold the bad part next to a good one, under good light); and the actual facts, genjitsu (count and time what you see).\n\nA scratched part tells you much: which face, how far from the end, in which direction. Ten scratched parts with the scratch in the same spot point to one place in the process.",
+            "Lean people often speak of the three actuals, san gen in Japanese: the actual place, gemba (go to the machine); the actual part, gembutsu (hold the bad part next to a good one, under good light); and the actual facts, genjitsu (count and time what you see).\n\nA scratched part tells you a great deal: which face, how far from the end, in which direction. Ten scratched parts with the scratch in the same spot point to one place in the process.",
           ],
           why: [
             "A report shows only what someone chose to record, and its categories already contain a guess. The actual place and part show what really happens before anyone has interpreted it.",
@@ -874,7 +874,7 @@ export default {
         },
         {
           q: "What does genchi genbutsu mean?",
-          hint: 'These are Japanese words about the meeting room versus the floor. What do you do when a report does not tell you enough?',
+          hint: 'Genchi is close to gemba and genbutsu to gembutsu. What do those two words stand for in the three actuals?',
           options: [
             "Write the problem down in full before you start work on it",
             "Have the experts review the reports before you decide anything",
@@ -1082,7 +1082,7 @@ export default {
         },
         {
           q: "In Toyota Business Practices, what comes before analysing the root cause?",
-          hint: 'Suppose everyone means something else by “scrap” and the pile is too big. What has to happen first?',
+          hint: 'Suppose you have to start on the root cause of “too much scrap” tomorrow. What are you still missing before you can begin?',
           options: [
             "Choosing the countermeasures and agreeing a budget per measure",
             "Standardising the current way of working on the lines",
@@ -1640,7 +1640,7 @@ export default {
       recall: [
         {
           q: "A team can run one big trial every two weeks, or small trials of a day each, several a week. What is the main benefit of the small trials?",
-          hint: 'After each trial you know something and can adjust. How often can you do that in two weeks, and what does a miss cost?',
+          hint: 'Compare what you have learned after two weeks in both cases, above all if your first idea is wrong.',
           options: [
             "They need no written prediction, since they are so small",
             "More turns of the cycle in the same weeks, each cheap to undo",
@@ -2166,7 +2166,7 @@ export default {
           id: "mentor",
           title: "The mentor and the boxes",
           teach: [
-            "In Managing to Learn, Shook tells the story of a manager, Ken, coaching a young manager, Desi, through his A3. The A3 goes back and forth several times. Ken doesn’t rewrite it; he asks questions until Desi sees the holes himself.\n\nThat is the role of a mentor: someone more experienced who develops the A3 owner’s thinking through questions, without taking the problem over. At Toyota, solving the problem and developing the person count equally.",
+            "In Managing to Learn, Shook tells the story of a manager, Ken, coaching a young manager, Desi, through his A3. The A3 goes back and forth several times. Ken doesn’t rewrite it; he asks questions until Desi sees for himself what is missing.\n\nThat is the role of a mentor: someone more experienced who develops the A3 owner’s thinking through questions, without taking the problem over. At Toyota, solving the problem and developing the person count equally.",
             "Review it box by box. Is the background linked to a business goal? Does the current condition show facts from the floor and a point of cause, or opinions? Is the target a result, with a number and a date?\n\nDoes the analysis reach a cause that explains where the problem does and doesn’t occur (the is/is-not test)? Does each countermeasure address a confirmed cause? Does the follow-up say how the result will be checked against a prediction?",
           ],
           why: [

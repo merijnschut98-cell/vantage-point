@@ -98,7 +98,7 @@ export default {
         },
         {
           q: "Wat is een grondoorzaak?",
-          hint: 'Haal je iets weg en komt het probleem de week erna terug, wat had je dan te pakken? En wat wil je dus wél hebben?',
+          hint: 'Stel dat drie mensen elk een andere oorzaak noemen. Met welke toets kom je erachter wie de diepste te pakken heeft?',
           options: [
             "De oorzaak die de meest ervaren engineer in de zaal noemt",
             "De oorzaak die het probleem stopt als je hem weghaalt",
@@ -277,7 +277,7 @@ export default {
       recall: [
         {
           q: "Een team heeft een visgraat klaar met een lange lijst kandidaat-oorzaken en weinig tijd. Wat is de beste volgende stap?",
-          hint: 'Er is weinig tijd en niet alles kan getest. Wat weet je al over waar en wanneer het misgaat?',
+          hint: 'Er is weinig tijd en niet alles kan getest. Hoe maak je de lijst korter voordat je iets test, zonder te gokken?',
           options: [
             "De kandidaten een voor een testen in de volgorde waarin ze zijn opgeschreven",
             "Stemmen op de drie meest waarschijnlijke kandidaten en die eerst testen",
@@ -874,7 +874,7 @@ export default {
         },
         {
           q: "Wat betekent genchi genbutsu?",
-          hint: 'Het zijn Japanse woorden over een vergaderzaal tegenover de vloer. Wat doe je als een rapport je niet genoeg vertelt?',
+          hint: 'Genchi lijkt op gemba en genbutsu op gembutsu. Waar staan die twee woorden voor bij de drie echten?',
           options: [
             "Het probleem volledig opschrijven voordat je eraan begint",
             "De experts de rapporten laten beoordelen voordat je iets besluit",
@@ -1079,7 +1079,7 @@ export default {
         },
         {
           q: "Wat komt er in Toyota Business Practices vóór het analyseren van de grondoorzaak?",
-          hint: 'Stel dat iedereen “uitval” anders bedoelt en de hoop te groot is. Wat moet er dan eerst gebeuren?',
+          hint: 'Stel dat je morgen aan de grondoorzaak van “te veel uitval” moet beginnen. Wat mis je nog om te kunnen starten?',
           options: [
             "De tegenmaatregelen kiezen en per maatregel het budget afspreken",
             "De huidige werkwijze op de lijnen standaardiseren",
@@ -1637,7 +1637,7 @@ export default {
       recall: [
         {
           q: "Een team kan elke twee weken één grote proef doen, of kleine proeven van een dag, meerdere per week. Wat is het belangrijkste voordeel van de kleine proeven?",
-          hint: 'Na elke proef weet je iets en kun je bijsturen. Hoe vaak kan dat in twee weken, en wat kost een misser?',
+          hint: 'Vergelijk wat je in beide gevallen na twee weken hebt geleerd, vooral als je eerste idee niet klopt.',
           options: [
             "Ze hebben geen geschreven voorspelling nodig, want ze zijn zo klein",
             "Meer rondes van de cyclus in dezelfde weken, elk goedkoop terug te draaien",

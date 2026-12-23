@@ -428,7 +428,7 @@ export default {
       recall: [
         {
           q: 'How do you work out the positional weight of a task in the RPW method?',
-          hint: 'The weight has to show how much work is waiting on a task. Which work cannot start while it is not finished?',
+          hint: 'The word positional matters: look at where the task sits in the precedence diagram, not only at how long it takes itself.',
           options: ['The time of the longest single task that must follow it', 'The number of tasks that must come before it on the line', 'Its own time divided by the takt of the whole line', 'Its own time plus the times of all tasks that must follow'],
           answer: 'Its own time plus the times of all tasks that must follow',
           why: 'The weight counts how much work still hangs behind a task, including the task itself. A high weight means a lot of work is waiting on it.',
@@ -633,7 +633,7 @@ export default {
         },
         {
           q: 'Sales peaks every month and the line has to keep changing its staffing. What does heijunka do about that?',
-          hint: 'The problem is the peak itself. What changes for the line when every day looks like the one before?',
+          hint: 'Look at where the swings come from. Does the measure deal only with the effect, or with the cause?',
           options: ['It shortens takt so the line just copes with the peak', 'It keeps agency workers ready for every peak in demand', 'It schedules the peaks for the best operators', 'It levels demand, with the same mix and volume each day'],
           answer: 'It levels demand, with the same mix and volume each day',
           why: 'Heijunka spreads demand evenly over the days. Then the same staffing and balance keep fitting and the line does not have to change every week.',
@@ -935,7 +935,7 @@ export default {
       recall: [
         {
           q: 'On which capacity do you plan a machine?',
-          hint: 'Think of breakdowns, changeovers and scrap. Does the customer count what the machine can do on paper, or what comes off it in good order?',
+          hint: 'Suppose you promise an order for Friday based on this figure. What can go wrong at the machine before then?',
           options: ['On the nameplate figure from the maker', 'On the best day the machine ever had', 'On its real output in good parts, after losses', 'On the average of the nameplate and the demand'],
           answer: 'On its real output in good parts, after losses',
           why: 'Nameplate capacity ignores stops, slow running and scrap. You plan on what remains after those losses (OEE).',
@@ -1097,7 +1097,7 @@ export default {
       recall: [
         {
           q: 'In the five focusing steps, which step comes before investing in an extra machine?',
-          hint: 'Buying a machine costs money and time. What can you first get out of the machine you already have, and out of everything around it?',
+          hint: 'An extra machine costs a lot of money and time. Which steps cost almost nothing and so come first?',
           options: ['Push utilisation of the whole line as high as possible', 'Build up a lot more stock at the very start of the line', 'Calculate a new takt for the bottleneck', 'Exploit the bottleneck and subordinate the rest to it'],
           answer: 'Exploit the bottleneck and subordinate the rest to it',
           why: 'Steps 2 and 3 cost little or nothing. Only after that, at step 4, do you spend money.',
@@ -1430,7 +1430,7 @@ export default {
         },
         {
           q: 'Which losses fall under performance?',
-          hint: 'The machine is running, so stops for breakdowns or changeovers do not count here. Why does a running machine still not reach its full count?',
+          hint: 'OEE has three factors. What are the other two besides performance, and which losses already belong there?',
           options: ['Small stops and reduced speed', 'Changeovers', 'Start-up rejects', 'A two-hour stoppage on the filling machine'],
           answer: 'Small stops and reduced speed',
           why: 'Changeovers and breakdowns are availability; rejects are quality.',
@@ -1611,7 +1611,7 @@ export default {
         },
         {
           q: 'What belongs on an hourly board next to the line?',
-          hint: 'The next shift wants to see in ten seconds whether things go well, and if not, why.',
+          hint: 'At shift change you have ten seconds at the board. What has to be on it so something can still be done today?',
           options: ['The OEE of the whole month, per machine and per shift', 'Per hour the plan, the actual count and a short reason when behind', 'The names of the operators who made too little that hour', 'The maintenance schedule for the line for the coming year'],
           answer: 'Per hour the plan, the actual count and a short reason when behind',
           why: 'The hourly board shows in the same shift where it goes wrong, so you can still correct.',

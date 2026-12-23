@@ -95,7 +95,7 @@ export default {
         },
         {
           q: 'What is the difference between condition-based and predictive maintenance?',
-          hint: 'Both measure something on the machine. Predictive comes from predict: what does that say about when you plan?',
+          hint: 'Both measure something on the machine. What can you do with a series of readings besides check whether the limit has been reached?',
           options: ['Predictive forecasts when the limit will be reached', 'They are two names for the same thing', 'Condition-based is done by operators, predictive by engineers', 'Predictive replaces the parts at fixed intervals, whatever their state'],
           answer: 'Predictive forecasts when the limit will be reached',
           why: 'Condition-based acts when the threshold is crossed; predictive forecasts that moment, so the repair can be planned into a stop.',
@@ -846,7 +846,7 @@ export default {
         },
         {
           q: 'What is a match mark across a nut and bolt for?',
-          hint: 'The line runs across two parts that are fixed together. What happens to the line if one of them moves?',
+          hint: 'Think of an operator’s daily round: what would they want to check on a bolt without any tools?',
           options: ['It shows the torque the nut was tightened to', 'It marks which bolts belong to which machine', 'It shows which technician fitted the bolt', 'It shows at a glance if the nut has turned'],
           answer: 'It shows at a glance if the nut has turned',
           why: 'If the two halves of the line no longer meet, the nut has moved, so it may be working loose.',
@@ -1321,7 +1321,7 @@ export default {
         },
         {
           q: 'A plant sets up the asset register in its new CMMS. How should the machines be organised?',
-          hint: 'A failure on a component should also count for its machine and line. Which layout makes that possible?',
+          hint: 'Later you ask about one small thing and about the whole plant. What must the system know about how they connect?',
           options: ['In one flat list of machines sorted by purchase date', 'In a hierarchy from plant to line, machine and component', 'By the technician who last repaired the machines', 'By supplier name, with spare parts and machines mixed'],
           answer: 'In a hierarchy from plant to line, machine and component',
           why: 'A hierarchy shows where each part sits in the plant, so work orders and history attach to the right place.',

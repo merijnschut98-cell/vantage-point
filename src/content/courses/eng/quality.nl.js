@@ -572,7 +572,7 @@ export default {
         },
         {
           q: "Een vlak heeft een vlakheidstolerantie van 0,05 mm. Wat zegt dat over de punten van dat vlak?",
-          hint: 'Vlak zegt niets over de hoogte of de schuinte van het oppervlak. Stel je voor waar alle hobbels en kuilen tussen moeten passen.',
+          hint: 'Stel je het oppervlak sterk vergroot voor, met bulten en kuilen. Wat wil je daaraan begrenzen, zonder naar een ander vlak te kijken?',
           options: [
             "Het deel mag op die plek 0,05 mm dunner zijn",
             "Ze mogen 0,05 mm scheef staan ten opzichte van referentie A",
@@ -1006,7 +1006,7 @@ export default {
         },
         {
           q: "Een proces volgt een normale verdeling. Welk deel van de onderdelen valt dan ongeveer binnen ±3σ van het gemiddelde?",
-          hint: 'Bij ±1σ is het ruim twee derde, bij ±2σ bijna alles. Hoeveel blijft er bij ±3σ nog buiten?',
+          hint: 'Teken de klokvorm en zet streepjes op 1, 2 en 3 sigma. Hoeveel van de staarten zie je nog voorbij de buitenste streep?',
           options: ["Zo’n 68%", "Zo’n 95%", "Zo’n 99,7%", "Zo’n 50%"],
           answer: "Zo’n 99,7%",
           why: "68% valt binnen 1σ, 95% binnen 2σ en 99,7% binnen 3σ. Hoe breder de band, hoe meer delen erin vallen.",
@@ -1638,7 +1638,7 @@ export default {
       recall: [
         {
           q: "Een manager vraagt wat het sigma-niveau van een lijn eigenlijk meet. Welk antwoord klopt het best?",
-          hint: 'Het is een afstand, uitgedrukt in de breedte van de spreiding. Tussen welke twee punten zou je die meten?',
+          hint: 'Hoger is beter, en het is geen telling van fouten. Waaraan in het histogram zie je dat een lijn ruimte over heeft?',
           options: [
             "Het aantal stappen waarin het proces is opgedeeld",
             "Het aantal fouten dat het proces maakt per miljoen geproduceerde delen",
@@ -1991,7 +1991,7 @@ export default {
       pre: [
         {
           q: "Een X-bar-kaart zet elk uur het gemiddelde van een paar gemeten delen uit, met twee regelgrenzen. Waar komen die regelgrenzen vandaan?",
-          hint: 'Vraag je af of de klant, de tekening of het proces zelf kan zeggen wat voor dit proces normaal is.',
+          hint: 'Een regelgrens moet zeggen wanneer er iets veranderd is. Waarmee vergelijk je een nieuw punt dan?',
           options: [
             "Uit de regelgrenzen van een andere kaart",
             "Uit de eisen van de klant",
@@ -2585,7 +2585,7 @@ export default {
         },
         {
           q: "Bij pre-control meet je een deel en kijkt in welke zone van de tolerantie het valt. Welke zone is groen?",
-          hint: 'Groen betekent doorgaan. Waar in de tolerantie ben je het verst van beide grenzen?',
+          hint: 'Zie de zones als een verkeerslicht: hoeveel marge wil je hebben voordat je gewoon doorrijdt?',
           options: [
             "Het hele gebied binnen spec",
             "Het gebied binnen ±3σ van het gemiddelde",
@@ -2782,7 +2782,7 @@ export default {
         },
         {
           q: "Een fout is ontdekt en niemand kent de oorzaak. Wat is het doel van de inperking die je meteen start?",
-          hint: 'Zolang niemand de oorzaak kent, kun je die niet wegnemen. Wie kan er intussen nog last van krijgen?',
+          hint: 'Inperken is niet oplossen. Wat kan er met de delen gebeuren terwijl het team nog zoekt?',
           options: [
             "De klant beschermen zolang de oorzaak onbekend is",
             "Zo snel mogelijk de oorzaak van de fout vinden",
@@ -3009,7 +3009,7 @@ export default {
         },
         {
           q: "Wat betekent een detectiescore van 1?",
-          hint: 'De schaal voor detectie loopt omgekeerd aan wat je verwacht: hoog is slecht. Wat zegt dan het laagste cijfer?',
+          hint: 'Denk aan wat deze score bijdraagt aan het risico van de regel. Wanneer wil je dat die bijdrage klein is?',
           options: [
             "De fout wordt vrijwel zeker niet ontdekt",
             "De fout wordt vrijwel zeker ontdekt",
@@ -3492,7 +3492,7 @@ export default {
         },
         {
           q: "Een boring ontstaat te groot en de klant vindt de fout pas, hoewel er een eindcontrole bestaat. Welke plek is het weglekpunt?",
-          hint: 'De fout ontstaat ergens en ontsnapt ergens. Welke stap was juist bedoeld om hem tegen te houden?',
+          hint: 'Er zijn twee vragen: waar ontstond de fout, en waarom kwam hij toch bij de klant? Het weglekpunt hoort bij een van die twee.',
           options: [
             "De processtap waar de boring ontstond",
             "De eindcontrole, die de fout had moeten vinden",

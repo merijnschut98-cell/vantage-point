@@ -438,7 +438,7 @@ export default {
         },
         {
           q: 'On the bowtie for overfilling a tank, one barrier reads: “operator watches the level”. Which addition makes it a real barrier?',
-          hint: 'Does a person always watch? Look for what acts by itself and can be checked to see it still works.',
+          hint: 'Test each addition: does it stop something itself, or does it only support the person watching?',
           options: ['A training on overfilling for the operators, repeated twice a year', 'A second operator who also reads the level and calls out when it gets high', 'A sign at the tank that shows the highest allowed level in large letters', 'A high-level switch that stops the pump, with an owner who tests it'],
           answer: 'A high-level switch that stops the pump, with an owner who tests it',
           why: 'A switch works regardless of the operator’s attention, can be tested and has an owner. Training, a sign and a second pair of eyes still lean on attention.',
@@ -576,7 +576,7 @@ export default {
         },
         {
           q: 'Why are temporary changes in a plant especially risky, compared with permanent ones?',
-          hint: 'A quick fix feels small and short-lived. What do people skip because of that, and what happens later?',
+          hint: 'A quick fix feels small and short-lived. What does that feeling do to how carefully people treat it?',
           options: ['They often skip the review, then stay', 'They are usually larger than permanent ones', 'The law forbids temporary changes', 'They are checked more strictly than permanent changes'],
           answer: 'They often skip the review, then stay',
           why: 'Flixborough’s temporary bypass pipe is the classic example. An end date and an owner keep “temporary” honest.',
@@ -900,7 +900,7 @@ export default {
         },
         {
           q: 'What is the difference between a VP and a VOP?',
-          hint: 'One is a skilled person, the other an instructed person. Which of the two can be left to judge?',
+          hint: 'One is skilled, the other instructed. What do you expect of a tradesperson, and what of someone with only instructions?',
           options: ['A VOP has more experience than a VP and may do more', 'A VP can judge the risks; a VOP does defined tasks', 'They are two names for the same role in another standard', 'A VP works on high voltage, a VOP on low'],
           answer: 'A VP can judge the risks; a VOP does defined tasks',
           why: 'A VOP does a fixed task well; a VP can assess a situation that isn’t standard.',
@@ -1244,7 +1244,7 @@ export default {
         },
         {
           q: 'A crew has to work in the vicinity zone of a live part. Which measures go with that?',
-          hint: 'You touch nothing, but you are close. What keeps you away from the part, and who is watching?',
+          hint: 'You touch nothing, but one wrong step is enough. What has to be arranged before you start?',
           options: ['Just work in the zone, as long as you take care to touch nothing', 'Shielding, keeping distance and supervision by a skilled person', 'Wear arc-rated clothing and then start the work as planned', 'Put up a sign and tape that mark the edge of the zone'],
           answer: 'Shielding, keeping distance and supervision by a skilled person',
           why: 'In the vicinity zone, work needs shielding, distance and supervision. Clothing or a sign alone does not protect against contact or an arc.',
@@ -2195,7 +2195,7 @@ export default {
         },
         {
           q: 'What is hindsight bias in an investigation?',
-          hint: 'You already know the outcome, the people then did not. What does that do to how clear the signs look?',
+          hint: 'Mind the word hindsight. Compare what you have on the table now with what the people had then.',
           options: ['Looking at what happened in the last hour', 'Questioning the witnesses in a different order', 'Seeing signs as obvious once you know the outcome', 'Writing the report before the timeline is finished'],
           answer: 'Seeing signs as obvious once you know the outcome',
           why: 'The people involved did not know the outcome. Judging them by what you know now hides the real causes.',
@@ -2365,7 +2365,7 @@ export default {
         },
         {
           q: 'How does the TRIR differ from the LTIF in what is counted?',
-          hint: 'Not every injury keeps someone at home. Look at which injuries each of the two figures takes in.',
+          hint: 'Look at the letters: the R in TRIR and the LT in LTIF. Which injuries fall under each?',
           options: ['The TRIR counts near misses instead of injuries', 'The TRIR counts injuries per year, the LTIF per quarter', 'The TRIR also counts recordable injuries without lost time', 'The TRIR counts the hours of the crew who got hurt'],
           answer: 'The TRIR also counts recordable injuries without lost time',
           why: 'The TRIR counts recordable injuries that need more than first aid, with or without lost time. The LTIF only counts injuries that cause lost time.',
@@ -2456,7 +2456,7 @@ export default {
       pre: [
         {
           q: 'What does Safety-II, in Hollnagel’s sense, mainly study?',
-          hint: 'Safety-I looks at what goes wrong. What else could a second view look at next to that?',
+          hint: 'Safety-I looks at what goes wrong. What else happens on an ordinary working day that you could study?',
           options: ['The accidents that had the most serious outcome', 'The differences between the procedures of two departments', 'How normal work goes right under varying conditions', 'The personality traits of employees who are careful'],
           answer: 'How normal work goes right under varying conditions',
           why: 'Safety-II looks at everyday work and how people adapt to make it succeed, alongside learning from failures.',
@@ -2526,7 +2526,7 @@ export default {
       recall: [
         {
           q: 'An auditor reads the procedure and sees the operator work differently. What is work-as-done then?',
-          hint: 'There is work on paper and work on the floor. Which of the two does the word done point to?',
+          hint: 'Translate the word done. Which of the two things the auditor looks at do you then think of?',
           options: ['How the work is really done on the floor', 'How the procedure says the work should go', 'How the planner estimated the work in hours', 'How the auditor scored the work last year'],
           answer: 'How the work is really done on the floor',
           why: 'Work-as-imagined is the procedure and the plan; the gap between the two is where learning starts.',

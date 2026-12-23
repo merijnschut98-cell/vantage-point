@@ -1858,7 +1858,7 @@ export default {
         },
         {
           "q": "Het histogram heeft een scherpe klif precies bij de bovenste specgrens, zonder onderdelen erachter. Wat is de meest waarschijnlijke reden?",
-          "hint": "Een natuurlijk proces loopt aan de randen geleidelijk uit. Wie of wat kan de stukken voorbij die lijn hebben weggenomen?",
+          "hint": "Een natuurlijk proces loopt geleidelijk uit. Komt zo’n rechte wand van het proces, het meten, of iets daartussen?",
           "options": [
             "Het proces is perfect gecentreerd op de doelwaarde van de tekening",
             "Het meetmiddel heeft een te fijne resolutie",
@@ -2339,7 +2339,7 @@ export default {
         },
         {
           "q": "Een histogram van een maat laat twee bulten zien. Wat is de meest waarschijnlijke verklaring?",
-          "hint": "Elke bult heeft zijn eigen midden. Wat in de fabriek kan twee verschillende middens in één doos onderdelen geven?",
+          "hint": "Eén manier van werken geeft meestal één bult. Wat wil je over de herkomst van de delen weten bij twee?",
           "options": [
             "De data volgt gewoon een lognormale kromme",
             "Twee stromen zijn gemengd, zoals twee holtes",
@@ -3449,7 +3449,7 @@ export default {
       "recall": [
         {
           "q": "De reactiegraad van een fabriek is 95%. Wat wijst dat aan?",
-          "hint": "95% is hoog. Vraag je af of een kaart die alleen aan de muur hangt zo’n cijfer zou halen.",
+          "hint": "Kijk wat er geteld wordt: bij hoeveel van de signalen er iets vastgelegd wordt. Wat zegt een hoog aandeel dan over de kaarten?",
           "options": [
             "De software geeft te veel alarmen",
             "De signalen zijn zeldzaam omdat de grenzen te ruim staan",
@@ -3473,7 +3473,7 @@ export default {
         },
         {
           "q": "Wat wil een auditor onder IATF 16949 naast de regelkaart zien?",
-          "hint": "Een kaart met een signaal erop is nog geen beheersing. Wat moet er na dat signaal te zien zijn?",
+          "hint": "De auditor wil weten of de kaart meer is dan papier aan de muur. Aan welk spoor zie je dat mensen ermee werken?",
           "options": [
             "Een geprint exemplaar van het AIAG-handboek SPC bij elke lijn",
             "De regelgrenzen die elke maand opnieuw zijn berekend",
