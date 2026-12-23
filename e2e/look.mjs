@@ -264,7 +264,7 @@ const SCREENS = [
       await page.locator('.badges-grid').waitFor();
     },
     extra: async (page, check) => {
-      check((await page.locator('.badge-btn').count()) === 24, 'the shelf has 24 badges');
+      check((await page.locator('.badge-btn').count()) === 26, 'the shelf has 26 badges');
       const cols = await page.evaluate(() => new Set([...document.querySelectorAll('.badge-btn')].slice(0, 6).map((b) => Math.round(b.getBoundingClientRect().left))).size);
       check(cols === 3, `the grid has 3 columns (${cols})`);
     },
