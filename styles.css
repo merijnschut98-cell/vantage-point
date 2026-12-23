@@ -1055,14 +1055,19 @@ html.figure-full-open, html.figure-full-open body { overflow: hidden; }
 .start-module, .start-room-line { margin: 0; line-height: 1.4; }
 .start-go { width: 100%; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .start-done-card p { margin: 0; }
-/* A round picture and one word each; a fifth subject, or large text, slides sideways. */
-.start-subjects { display: flex; gap: 8px; overflow-x: auto; margin: 4px -16px 0; padding: 4px 16px; scrollbar-width: none; }
+/* A round picture and one name each. Five fit in one row from 360 px; a narrower phone, or large text, slides
+   sideways with the next one showing. A name of two words ("World knowledge") may take two lines. */
+.start-subjects { display: flex; gap: 4px; overflow-x: auto; margin: 4px -16px 0; padding: 4px 8px; scrollbar-width: none; }
 .start-subjects::-webkit-scrollbar { display: none; }
 .start-tile {
-  flex: 1 0 auto; min-width: 72px; min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 0;
+  flex: 1 1 0; min-width: min-content; min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 0; text-align: center; line-height: 1.2;
   border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer; border-radius: var(--radius);
 }
-.start-tile img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-subtle); }
+.start-tile img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-subtle); }
+@media (max-width: 399px) {
+  .start-subjects { gap: 2px; }
+  .start-tile { font-size: var(--text-xs); }
+}
 
 /* Lesson step indicator: Guess · Read · Example · Check. */
 .steps { list-style: none; margin: 0 0 12px; padding: 0; display: flex; gap: 4px; }
