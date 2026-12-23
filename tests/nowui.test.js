@@ -171,3 +171,14 @@ test('only World knowledge asks for the card, and the app knows the screen', () 
   assert.match(home, /subject === 'world' \? nowCard\(app\) : null/);
   assert.match(fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8'), /now: renderNow/);
 });
+
+test('cards turn by swiping: two small arrows without a word, as on the lesson cards, and no filled button', async () => {
+  const { root, stop } = await render(makeApp(), { itemId: 'i1' });
+  const cards = all(root, '.now-card');
+  const arrows = (c) => all(c, '.reel-row button');
+  assert.deepEqual(arrows(cards[0]).map((b) => [b.getAttribute('aria-label'), b.textContent]), [['Volgende kaart', '']]);
+  assert.deepEqual(arrows(cards[3]).map((b) => b.getAttribute('aria-label')), ['Vorige kaart', 'Volgende kaart']);
+  assert.deepEqual(arrows(cards[7]).map((b) => b.getAttribute('aria-label')), ['Vorige kaart'], 'the way back to the list is in the header');
+  assert.equal(all(root, '.btn-primary').length, 0);
+  stop();
+});

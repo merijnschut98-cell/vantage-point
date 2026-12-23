@@ -3,6 +3,7 @@
 import { h, rowCard } from './dom.js';
 import { ico } from './icons.js';
 import { reelPager } from './reelpager.js';
+import { swipeSeen, markSwipeSeen } from './guide.js';
 import { helpBlock } from './lesson.js';
 import { MODULES, isComing } from '../content/courses/index.js';
 import { nowSite } from '../content/courses/nowsources.js';
@@ -83,7 +84,11 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
 
   function deck(pack, items, at) {
     main.className = 'screen lesson reel-on now-screen';
-    pager = reelPager(app, { axis: 'x' });
+    // The pager of the lesson cards, with their one-time hint of the swipe.
+    pager = reelPager(app, {
+      axis: 'x', surface: root,
+      tip: { text: t('deckSwipe'), due: () => !swipeSeen(app.state), done: () => app.setState(markSwipeSeen(app.state)) },
+    });
     items.forEach((item, i) => pager.add(card(pack, item, i, items.length)));
     pager.go(at, { instant: true });
     main.append(h('p', { class: 'now-age muted small' }, ageLine(app, pack)), ...[oldLine(app, pack)].filter(Boolean), pager.el);
@@ -136,9 +141,10 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
       ...questions.slice(guessFirst ? 1 : 0),
       done);
     body.hidden = guessFirst;
+    // The row of the lesson cards: two small arrows; swiping is the main way (Merijn, 23 Dec).
     const row = h('div', { class: 'reel-row' },
-      i > 0 ? h('button', { type: 'button', class: 'btn btn-quiet reel-prev', onclick: () => pager.prev() }, ico('chevron-left'), ' ', t('reelBack')) : null,
-      h('button', { type: 'button', class: 'btn btn-quiet reel-next', onclick: () => (i < n - 1 ? pager.next() : app.go('now', { packId: pack.id })) }, i < n - 1 ? t('reelNext') : t('nowToList')));
+      i > 0 ? h('button', { type: 'button', class: 'btn btn-quiet reel-prev', 'aria-label': t('reelPrevCard'), onclick: () => pager.prev() }, ico('chevron-left')) : null,
+      i < n - 1 ? h('button', { type: 'button', class: 'btn btn-quiet reel-next', 'aria-label': t('reelNextCard'), onclick: () => pager.next() }, ico('chevron-right')) : null);
     return h('section', { class: 'card now-card', tabindex: '-1' },
       h('p', { class: 'now-meta muted small' }, [moduleTitle(app, item.module), `${i + 1}/${n}`].filter(Boolean).join(' · ')),
       h('h2', { class: 'now-heading' }, item.title[lang]),
