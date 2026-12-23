@@ -294,7 +294,7 @@ export default {
           options: ['8 person-hours', '15 person-hours', '2 person-hours', '120 person-hours'],
           answer: '2 person-hours',
           hint: 'Turn the minutes into hours and count everyone who is reading.',
-          why: '15 minutes = 0.25 hour; 8 × 0.25 = 2 person-hours. A pack read beforehand keeps that time for the decisions.',
+          why: '15 minutes = 0.25 hour; 8 × 0.25 = 2 person-hours. A pack read beforehand keeps that time for the decisions. When someone in the room says they have “had a quick look” at the pack, assume it was in the lift.',
         },
         {
           q: 'An improvement project has finished the Analyse phase. Who decides whether it moves to Improve, and what is that moment called?',

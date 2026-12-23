@@ -1165,3 +1165,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | Model cards: design, list of 411, prototype | fable | - | - | - | merged as docs; found the card edge fault in v795 |
 | 2026-12-23 | "Wereld nu": format, screen, storage, manual | sonnet | - | - | - | 2997 pass; opus review running |
 | 2026-12-23 | Playful touches, first 24 | sonnet | - | - | - | 2960 pass; review running |
+| 2026-12-23 | "What you say" final review | opus | 74 | 27 min | 208k | live as v796 after two important fixes (privacy text, microphone) |
+| 2026-12-23 | Playful touches review | sonnet | 58 | 10 min | 190k | 11 kept, 12 changed, 1 cut; two facts corrected |
+| 2026-12-23 | Money final review | opus | 113 | 40 min | 161k | ready for Merijn; three weakest lessons improved, bank 44/44; merged hidden |
+| 2026-12-23 | Spoken gold check, microphone off when hidden | sonnet | - | - | - | 3041 pass; opus review running |
