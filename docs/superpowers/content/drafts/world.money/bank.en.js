@@ -137,7 +137,7 @@ export default {
       level: 3,
       source: { lesson: 'world.money.ecb', quote: 'Households and firms buy and invest less, and sellers find it harder to raise their prices.' },
       kind: 'best',
-      q: 'A director of a firm that sells mainly to Dutch customers says: “The ECB is raising rates, but we have not borrowed a cent, so it does not touch us.” What is the best reply?',
+      q: 'A director of a firm that sells mainly in the Netherlands says: “The ECB is raising rates, but we have not borrowed a cent, so it does not touch us.” What is the best reply?',
       options: [
         'Your customers often do borrow, so they may order less',
         'A stronger euro hits your price outside the euro area',
@@ -705,7 +705,7 @@ export default {
       options: [
         'How many euros of turnover the factory makes a year',
         'Whether neighbours sleep worse because of the lorries',
-        'How much extra diesel its lorries buy at the pump',
+        'How much extra diesel the factory buys at the pump',
         'How much pollution its raw materials cause elsewhere',
         'How much clean groundwater is left for later',
       ],

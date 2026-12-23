@@ -137,7 +137,7 @@ export default {
       level: 3,
       source: { lesson: 'world.money.ecb', quote: 'Huishoudens en bedrijven kopen en investeren minder, en verkopers kunnen hun prijzen moeilijker verhogen.' },
       kind: 'best',
-      q: 'Een directeur van een bedrijf dat vooral aan Nederlandse klanten verkoopt, zegt: “De ECB verhoogt de rente, maar wij hebben geen cent geleend, dus ons raakt dat niet.” Wat is de beste tegenwerping?',
+      q: 'Een directeur van een bedrijf dat vooral in Nederland verkoopt, zegt: “De ECB verhoogt de rente, maar wij hebben geen cent geleend, dus ons raakt dat niet.” Wat is de beste tegenwerping?',
       options: [
         'Jullie klanten lenen vaak wel, dus zij kunnen minder bestellen',
         'De euro kan sterker worden, en dat raakt jullie prijs buiten de eurozone',
@@ -705,7 +705,7 @@ export default {
       options: [
         'Hoeveel omzet de fabriek per jaar in euro’s draait',
         'Of omwonenden door het vrachtverkeer slechter slapen',
-        'Hoeveel diesel haar vrachtwagens extra bij de pomp afnemen',
+        'Hoeveel diesel de fabriek extra bij de pomp afneemt',
         'Hoeveel vervuiling haar grondstoffen elders veroorzaken',
         'Hoeveel schoon grondwater er overblijft voor later',
       ],
