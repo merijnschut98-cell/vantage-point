@@ -34,7 +34,7 @@ export default {
           id: 'intended',
           title: 'Vaak is dat de bedoeling',
           teach: [
-            'Dat de aandacht verschuift, is geen fout. Vaak is het juist de reden om een cijfer op te hangen. Een ploeg die elke ochtend het aantal te late orders ziet, pakt die orders eerder op. Dat wilde je.\n\nEen cijfer is dus niet het probleem. Het wordt pas lastig als je vergeet dat die aandacht ergens vandaan komt.',
+            'Dat de aandacht verschuift, is geen fout. Vaak is het juist de reden om een cijfer op te hangen. Een ploeg die elke ochtend het aantal te late werkorders ziet, pakt die orders eerder op. Dat wilde je.\n\nEen cijfer is dus niet het probleem. Het wordt pas lastig als je vergeet dat die aandacht ergens vandaan komt.',
           ],
           why: [
             'Je wilt dat mensen iets anders doen dan gisteren. Als de aandacht niet verschuift, verandert er niets aan het werk.',
@@ -149,7 +149,6 @@ export default {
       },
       sayIt: 'Leg een teamleider in 60 seconden uit wat een cijfer op het bord met aandacht doet en welke vraag je vooraf stelt.',
       terms: [
-        { term: 'Pick', def: 'Eén orderregel die een magazijnmedewerker uit de stelling haalt.' },
         { term: 'Dagoverleg', def: 'Een kort overleg van een team aan het begin van de dag, vaak bij het bord.' },
         { term: 'Werkorder', def: 'Een opdracht voor een klus, met wat er moet gebeuren en waar.' },
       ],
@@ -209,7 +208,7 @@ export default {
           id: 'signs',
           title: 'De waarschuwingstekens',
           teach: [
-            'Gaming herken je doordat het cijfer beter wordt, maar weinig eromheen. Let op sprongen vlak voor een deadline, en op een gekoppeld cijfer dat de verkeerde kant op gaat: levering op tijd omhoog, klachten ook.\n\nLet ook op een ophoping net boven de grens, de lijn tussen rood en groen. In de verzonnen grafiek staat het aantal teamscores per klasse, met de grens op 90%. De staaf 88 telt de scores van 88 tot 90%. Net onder de grens staat bijna niets, net boven de grens veel.',
+            'Gaming herken je doordat het cijfer beter wordt, maar weinig eromheen. Let op sprongen vlak voor een deadline, en op een gekoppeld cijfer dat de verkeerde kant op gaat: levering op tijd omhoog, klachten ook.\n\nLet ook op een ophoping net boven de grenswaarde, de lijn tussen rood en groen. In de verzonnen grafiek staat het aantal teamscores per klasse, met de grens op 90%. De staaf 88 telt de scores van 88 tot 90%. Net onder de grens staat bijna niets, net boven de grens veel.',
             'Vraag het daarna op de vloer, zonder verwijt: “Wat moet je doen om dit groen te krijgen?” En stel jezelf de vraag: “Als ik dit cijfer wilde halen zonder iets te verbeteren, hoe zou ik dat doen?”',
           ],
           why: [
@@ -367,7 +366,7 @@ export default {
           title: 'Veiligheid als voorbeeld',
           teach: [
             'Veiligheid laat het scherp zien. Een bonus voor maanden zonder ongeval kan mensen ertoe brengen letsel te verzwijgen of als EHBO-geval te noteren, dus als klein letsel buiten de ongevallenregistratie. De Amerikaanse toezichthouder OSHA waarschuwde in een memo uit 2012 dat beloningen die mensen van melden weerhouden, onder de Amerikaanse wet onrechtmatig kunnen zijn. In 2018 schreef OSHA erbij dat een beloning voor weinig ongevallen mag, zolang die het melden niet ontmoedigt.',
-            'Ook bijna-ongevallen, voorvallen waarbij iemand gewond had kunnen raken, worden dan minder gemeld. In de verzonnen grafiek dalen de registreerbare ongevallen en de gemelde bijna-ongevallen samen. Dat kan veiliger werk zijn, maar ook stilte. Vraag dus wat er gebeurt als iemand iets meldt. Een werkplek waar mensen problemen en bijna-ongevallen vroeg melden, heet een goede meldcultuur. Meer hierover staat in de veiligheidslessen van Engineering.',
+            'Ook een bijna-ongeval, een voorval waarbij iemand gewond had kunnen raken, wordt dan minder vaak gemeld. In de verzonnen grafiek dalen de registreerbare ongevallen en de gemelde bijna-ongevallen samen. Dat kan veiliger werk zijn, maar ook stilte. Vraag dus wat er gebeurt als iemand iets meldt. Een werkplek waar mensen problemen en bijna-ongevallen vroeg melden, heet een goede meldcultuur. Meer hierover staat in de veiligheidslessen van Engineering.',
           ],
           why: [
             'De bonus beloont een laag aantal, niet veilig werken. Niet melden is de snelste manier om dat aantal laag te houden.',
@@ -579,7 +578,7 @@ export default {
           title: 'Als cijfers niet kloppen',
           teach: [
             'Zie je gevaar, meld het dan direct bij de leidinggevende op de vloer en zeg dat je dat doet.\n\nKloppen cijfers niet, kijk dan eerst of het een vergissing is: een andere definitie, een verkeerde datum, een dubbele telling. Zie je tekenen van fraude, vertel dan alleen je eigen projectleider wat je zag of hoorde. Hij volgt de regels van de klant. Zoek niets uit en spreek niemand erop aan. Meer hierover staat in de les Wat doe je met wat je hoort?',
-            'Zijn die tekenen er niet, vraag dan de persoon die het invulde wat er gebeurde. Zeg vooraf dat je het niet voor jezelf kunt houden. Ga daarna naar de eigenaar van het cijfer. Spreek dan af wat er aan het cijfer verandert. Deze volgorde is vakwijsheid, geen bewezen methode. Hoe je corrigeert, staat in de lessen over data.',
+            'Zijn die tekenen er niet, vraag dan de persoon die het invulde wat er gebeurde. Zeg vooraf dat je het niet voor jezelf kunt houden. Ga daarna naar de eigenaar van het cijfer. Spreek dan af wat er aan het cijfer verandert. Deze volgorde is vakwijsheid, geen bewezen methode. Hoe je corrigeert, staat in de les Wie mag een cijfer aanpassen?',
           ],
           why: [
             'Een verschil is vaak onschuldig. Kom je met een beschuldiging die niet klopt, dan is het vertrouwen weg.',

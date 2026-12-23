@@ -39,6 +39,11 @@ const TABLE = {
       ['cadence', 'The rhythm of reviews', 'Het ritme van overleggen', ['meetings', 'cadence', 'followup', 'calendar']],
       ['daystart', 'The daily start', 'De dagstart', ['tenminutes', 'leadstart', 'triage', 'moreteams']],
       ['review', 'The monthly and quarterly review', 'De maand- en kwartaalreview', ['decidemonth', 'monthly', 'adjust', 'quarter']]] },
+  'perf.behaviour': { track: 'people', level: 3, title: ['Behaviour and incentives', 'Gedrag en prikkels'], files: ['target', 'reward', 'red'], pictures: ['target.pictures', 'reward.pictures', 'red.pictures'],
+    topics: [
+      ['target', 'When a number becomes a target', 'Als een cijfer een target wordt', ['attention', 'gaming', 'campbell', 'redesign']],
+      ['reward', 'Rewards and recognition', 'Belonen en waarderen', ['fine', 'bonusread', 'recognise', 'payround']],
+      ['red', 'Getting red on the table', 'Rood boven tafel', ['hidden', 'askred', 'confidence', 'blame']]] },
 };
 const T = TABLE[id];
 const [subject, slug] = id.split('.');
