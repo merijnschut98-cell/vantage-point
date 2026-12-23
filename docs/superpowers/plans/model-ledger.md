@@ -1126,3 +1126,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | Reply exercise in lessons | sonnet | 38 | 101 min | 230k | sw-reply 7e0172c77; opus review running |
 | 2026-12-23 | practice tests: answers copied from lessons | sonnet | 55 | 28 min | 182k | 40 items rewritten, new validator rule; review waits |
 | 2026-12-23 | review four extra frames | opus | 30 | 50 min | 236k | 2 important; fixes applied on sw-frames |
+| 2026-12-23 | lesson part starts a drill and comes back | sonnet | - | - | - | sw-drill 10873075b, all checks green; opus review running |
+| 2026-12-23 | review Reply exercise | opus | - | 45 min | - | 3 important, 5 medium, 3 small; fixes applied on sw-reply |
