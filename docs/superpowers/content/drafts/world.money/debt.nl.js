@@ -177,7 +177,7 @@ export default {
           teach: [
             'Je kent je loonstrook en je bankafschrift. De overheid heeft ze ook, alleen groter. In 2025 kwam er €510 miljard binnen, vooral belastingen en premies, en ging er €529 miljard uit. Bijna de helft daarvan waren sociale uitkeringen.\n\nOp Prinsjesdag legt het kabinet in de Miljoenennota voor wat het volgend jaar wil uitgeven en ontvangen.',
           ],
-          why: ['De Tweede Kamer moet instemmen met de uitgaven. Daarom staat het plan vooraf op papier, zodat duidelijk is waar het geld heen gaat.'],
+          why: ['De Tweede en de Eerste Kamer moeten de begroting goedkeuren. Daarom staat het plan vooraf op papier, zodat duidelijk is waar het geld heen gaat.'],
           simpler: ['Zie het als de kassabon van het hele land voor één jaar: bovenaan wat er binnenkomt, daaronder waar het naartoe gaat.'],
           ask: ['r0'],
         },
@@ -257,13 +257,13 @@ export default {
           why: 'Een lening aan een ander is geen uitgave, maar de Staat moet het geld wel eerst zelf lenen.',
         },
         {
-          q: 'In 2025 steeg de schuld met €32 miljard en was het tekort €18,9 miljard. Wat is de beste eerste vraag bij zo’n verschil?',
+          q: 'Stel: in een jaar heeft de overheid een tekort van €20 miljard, maar de schuld stijgt maar met €14 miljard. Wat is de beste eerste vraag?',
           kind: 'best',
-          hint: 'Welke uitgaven maken de schuld hoger zonder in het tekort te tellen?',
-          options: ['Zijn de belastingen dit jaar verlaagd?', 'Telt het CBS de premies dubbel?', 'Is de rente dit jaar gedaald?', 'Zijn er leningen die de Staat verstrekte?'],
-          answer: 'Zijn er leningen die de Staat verstrekte?',
-          close: 'Zijn de belastingen dit jaar verlaagd?',
-          why: 'Lagere belastingen vergroten het tekort én de schuld, dus verklaren ze niet het verschil. Een lening aan TenneT telt wel in de schuld en niet in het tekort.',
+          hint: 'Zoek geld dat binnenkwam zonder als inkomst voor het tekort te tellen.',
+          options: ['Zijn de belastingen dit jaar verhoogd?', 'Heeft de Staat dit jaar opnieuw geld uitgeleend?', 'Is de rente op oude leningen dit jaar gedaald?', 'Heeft de Staat eerder uitgeleend geld teruggekregen?'],
+          answer: 'Heeft de Staat eerder uitgeleend geld teruggekregen?',
+          close: 'Zijn de belastingen dit jaar verhoogd?',
+          why: 'Hogere belastingen maken het tekort kleiner en tellen daar al in mee, dus ze verklaren het gat niet. Een terugbetaalde lening verlaagt wel de schuld en telt niet als inkomst.',
         },
         {
           q: 'De marktrente stijgt dit jaar hard. Waarom loopt de rentenota van de staat niet meteen even hard op?',
@@ -275,7 +275,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul in: wat de overheid in een jaar meer uitgeeft dan ze ontvangt, heet het ___.',
+          q: 'Vul het ontbrekende woord in.',
           kind: 'gap',
           text: 'Meer uitgaven dan inkomsten in een jaar: een ___.',
           accept: ['tekort', 'begrotingstekort', 'overheidstekort'],
@@ -283,10 +283,10 @@ export default {
           why: 'Het tekort gaat over een jaar; de schuld is wat er door de jaren heen openstaat.',
         },
         {
-          q: 'Zet de stappen van geld in het land in een logische volgorde.',
+          q: 'Zet de stappen rond de rijksbegroting in de goede volgorde.',
           kind: 'order',
           hint: 'Begin met het plan en eindig bij wat er openstaat.',
-          items: ['Het kabinet legt de Miljoenennota voor', 'De Tweede Kamer stemt over de uitgaven', 'De overheid ontvangt en geeft geld uit', 'Een tekort komt bij de schuld'],
+          items: ['Het kabinet legt de Miljoenennota voor', 'Beide Kamers keuren de begroting goed', 'De overheid ontvangt en geeft geld uit', 'Een tekort komt bij de schuld'],
           why: 'Eerst het plan, dan de instemming, dan de uitvoering. Pas daarna blijkt of er een tekort is dat de schuld vergroot.',
         },
       ],

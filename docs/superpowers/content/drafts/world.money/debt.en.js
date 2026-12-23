@@ -177,7 +177,7 @@ export default {
           teach: [
             'You know your payslip and your bank statement. The government has them too, only bigger. In 2025 €510 billion came in, mostly taxes and contributions, and €529 billion went out. Almost half of it was social benefits.\n\nOn Budget Day (Prinsjesdag) the cabinet sets out in the budget memorandum what it wants to spend and receive next year.',
           ],
-          why: ['The lower house of parliament has to approve the spending. That is why the plan is on paper beforehand, so it is clear where money goes.'],
+          why: ['Both houses of parliament have to approve the budget. That is why the plan is on paper beforehand, so it is clear where money goes.'],
           simpler: ['See it as the till receipt of the whole country for one year: what comes in at the top, where it goes below.'],
           ask: ['r0'],
         },
@@ -257,13 +257,13 @@ export default {
           why: 'A loan to someone else is not spending, but the state does have to borrow the money first.',
         },
         {
-          q: 'In 2025 the debt rose by €32 billion and the deficit was €18.9 billion. What is the best first question about such a gap?',
+          q: 'Say the government has a deficit of €20 billion in a year, yet the debt rises by only €14 billion. What is the best first question?',
           kind: 'best',
-          hint: 'Which outgoings push the debt up without counting in the deficit?',
-          options: ['Were taxes lowered this year?', 'Does CBS count the premiums twice?', 'Did the interest rate fall this year?', 'Did the state make loans to others?'],
-          answer: 'Did the state make loans to others?',
-          close: 'Were taxes lowered this year?',
-          why: 'Lower taxes raise both deficit and debt, so they cannot explain the difference. A loan to TenneT counts in the debt and not in the deficit.',
+          hint: 'Look for money that came in without counting as income for the deficit.',
+          options: ['Were taxes raised this year?', 'Did the state lend out money again this year?', 'Did the interest on old loans fall this year?', 'Did the state get back money it had lent out?'],
+          answer: 'Did the state get back money it had lent out?',
+          close: 'Were taxes raised this year?',
+          why: 'Higher taxes make the deficit smaller and are already counted in it, so they do not explain the gap. A repaid loan lowers the debt and does not count as income.',
         },
         {
           q: 'Market rates rise sharply this year. Why does the state’s interest bill not rise as sharply right away?',
@@ -275,7 +275,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Fill in: what the government spends more than it receives in a year is called the ___.',
+          q: 'Fill in the missing word.',
           kind: 'gap',
           text: 'More spending than income in a year: a ___.',
           accept: ['deficit', 'shortfall'],
@@ -283,10 +283,10 @@ export default {
           why: 'The deficit is about one year; debt is what is still owed from all the years.',
         },
         {
-          q: 'Put the steps of public money in a logical order.',
+          q: 'Put the steps around the national budget in order.',
           kind: 'order',
           hint: 'Start with the plan and end with what is still owed.',
-          items: ['The cabinet presents the budget memorandum', 'The lower house votes on the spending', 'The government receives and spends money', 'A deficit is added to the debt'],
+          items: ['The cabinet presents the budget memorandum', 'Both houses approve the budget', 'The government receives and spends money', 'A deficit is added to the debt'],
           why: 'First the plan, then approval, then carrying it out. Only then do you see whether there is a deficit that adds to the debt.',
         },
       ],
