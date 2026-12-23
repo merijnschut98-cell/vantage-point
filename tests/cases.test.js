@@ -72,6 +72,9 @@ test('scoring: tiers to points, the ask mean, the bands at 65 and 85 percent', (
   assert.equal(bandOf(39, 60, false), 'defensible'); // 65
   assert.equal(bandOf(38.5, 60, false), 'learning');
   assert.equal(bandOf(60, 60, true), 'defensible', 'a harmful choice is never strong');
+  assert.equal(bandOf(60, 60, 1), 'defensible');
+  assert.equal(bandOf(60, 60, 2), 'learning', 'two harmful choices are never defensible');
+  assert.equal(bandOf(60, 60, 5), 'learning');
   const c2 = mini();
   assert.equal(scoreCase(c2, play(c2, ['a', 'a', 'a', 'a', 'ab'])).percent, 93);
   assert.equal(scoreCase(c2, play(c2, ['b', 'a', 'a', 'a', 'ac'])).harmed, true);
@@ -224,7 +227,7 @@ test('the step card says nothing about how good an option is', () => {
 
 // Every path through a case: play it with choose(), and check the end.
 function walk(c) {
-  const out = { paths: 0, bands: {}, endings: new Set() };
+  const out = { paths: 0, bands: {}, endings: new Set(), lowered: 0 };
   const rec = (run, i, setSoFar, harmed) => {
     if (i === c.steps.length) {
       out.paths += 1;
@@ -234,6 +237,12 @@ function walk(c) {
       assert.ok(r.points >= 0 && r.points <= r.max && r.max === 3 * c.steps.length);
       assert.equal(r.harmed, harmed);
       if (harmed) assert.notEqual(r.band, 'strong', run.p);
+      const harms = c.steps.reduce((n, step) => n + picksOf(c, run)[step.id].filter((id) => opt(c, step.id, id).tier === 'harm').length, 0);
+      assert.equal(r.harms, harms, run.p);
+      if (harms >= 2) {
+        assert.equal(r.band, 'learning', run.p);
+        if (r.points * 100 >= 65 * r.max - 1e-9) out.lowered += 1;
+      }
       assert.equal(r.marks.length, c.steps.length);
       const e = endingOf(c, run);
       assert.ok(e.texts.length >= 1 && e.texts.length <= MAX_ENDINGS && e.texts.every((t) => t.trim()), run.p);
@@ -272,6 +281,9 @@ const PATHS = { 'eng.case.pomphuis': 10240, 'pm.case.omstellen': 2560 };
 for (const meta of CASES) test(`every path through ${meta.id} ends well`, async () => {
   const out = walk(await loadCase(meta.id, 'nl'));
   if (PATHS[meta.id]) assert.equal(out.paths, PATHS[meta.id]);
+  // The ruling about two harmful choices moves only a handful of paths (18 of the pump case's 10,240).
+  if (meta.id === 'eng.case.pomphuis') assert.equal(out.lowered, 18);
+  else assert.ok(out.lowered < out.paths / 500, `${meta.id}: ${out.lowered}`);
   assert.ok(out.bands.strong && out.bands.defensible && out.bands.learning, JSON.stringify(out.bands));
   assert.ok(out.endings.has('default'));
   // Picking at random must not usually look good: at most 3 in 100 strong, at most 1 in 3 better than "learning".
@@ -319,6 +331,10 @@ test('a case opens when every lesson of its anchor module is passed', () => {
   assert.equal(caseOpen(state(mod.lessons), meta, mod), true);
   assert.equal(caseOpen(state([]), meta, { ...mod, lessons: [] }), false);
   assert.equal(caseOpen(state(mod.lessons), meta, undefined), false);
+  // "I know this already" counts as finished; an undone mark does not.
+  const known = (rec) => ({ courses: { eng: { lessons: Object.fromEntries(mod.lessons.map((id) => [id, rec])) } } });
+  assert.equal(caseOpen(known({ known: 5 }), meta, mod), true);
+  assert.equal(caseOpen(known({ known: 5, unknown: 6 }), meta, mod), false);
 });
 
 test('XP: 30 for the first play, 10 more when strong, none for a replay', () => {
@@ -334,14 +350,22 @@ test('the case list loads each case in both languages and nothing else', async (
   await assert.rejects(() => loadCase('../courses/index', 'nl'));
 });
 
-// Loaded on demand only: no screen and no start-up module may import the core or the cases yet.
-test('nothing in the app imports the hard cases', async () => {
+// Loaded on demand only: the case files, the core of the cases and the screen are not in the first screen. Storage
+// and sync use the small record module; the list of cases (titles only) may be read by the home block too.
+test('only the case screen imports the core of the hard cases, and only on demand', async () => {
   const { readdirSync, readFileSync } = await import('node:fs');
   const src = new URL('../src/', import.meta.url);
+  const statics = (code) => [...code.matchAll(/^\s*(?:import|export)\b(?!\s*\()[^;]*?['"]([^'"]+)['"]/gm)].map((m) => m[1]);
+  const mayCore = new Set(['ui/casescreen.js', 'core/caseplay.js']);
+  const mayList = new Set(['ui/casescreen.js', 'ui/caseblock.js', 'core/caserecord.js']);
   for (const f of readdirSync(src, { recursive: true }).map((x) => x.replaceAll('\\', '/')).filter((x) => x.endsWith('.js'))) {
     if (f.startsWith('content/cases/') || f === 'core/cases.js' || f === 'content/courses/validatecases.js') continue;
     const code = readFileSync(new URL(f, src), 'utf8');
-    assert.doesNotMatch(code, /^\s*(?:import|export)\b(?!\s*\()[^;]*?['"][^'"]*(?:core\/|\.\/)cases(?:\/index)?\.js['"]/m, f);
-    assert.doesNotMatch(code, /content\/cases\/|\.\.\/cases\//, f);
+    for (const spec of statics(code)) {
+      if (/(?:^|\/)cases\.js$/.test(spec)) assert.ok(mayCore.has(f), `${f} imports ${spec}`);
+      if (/caseplay\.js$/.test(spec)) assert.equal(f, 'ui/casescreen.js');
+      if (/casescreen\.js$/.test(spec)) assert.fail(`${f} imports the screen at start-up`);
+      if (/content\/cases\/|\.\.\/cases\//.test(spec)) assert.ok(mayList.has(f) && spec.endsWith('index.js'), `${f} imports ${spec}`);
+    }
   }
 });

@@ -24,10 +24,10 @@ const mkApp = (state, extra = {}) => {
 const old = () => ({ ...defaultState(), milestones: ['firstWords'], kenMedal: { ts: new Date(2026, 10, 3, 12).getTime() } });
 const screen = (app) => { const root = document.createElement('div'); renderBadges(app, {}, root); return root; };
 
-test('the card says "2 of 24" for one milestone plus the Ken medal, and opens the screen', () => {
+test('the card says "2 of 26" for one milestone plus the Ken medal, and opens the screen', () => {
   const app = mkApp(old());
   const card = badgesCard(app);
-  assert.match(card.textContent, /2 of 24/);
+  assert.match(card.textContent, /2 of 26/);
   assert.match(card.textContent, /Badges/);
   assert.equal(card.querySelectorAll('.badges-mini').length, 2);
   card.click();
@@ -50,11 +50,11 @@ test('the card is on the course Progress view as well as the speaking one', () =
   assert.equal(eng.querySelectorAll('.badges-card').length, 1);
 });
 
-test('the screen renders 24 badge buttons with names; a locked secret one is "Secret badge"', () => {
+test('the screen renders 26 badge buttons with names; a locked secret one is "Secret badge"', () => {
   const root = screen(mkApp(old()));
   const btns = [...root.querySelectorAll('.badge-btn')];
   assert.equal(btns.length, BADGES.length);
-  assert.equal(btns.length, 24);
+  assert.equal(btns.length, 26);
   const label = (id) => btns.find((b) => b.getAttribute('data-id') === id).getAttribute('aria-label');
   assert.equal(label('curious'), 'Secret badge');
   assert.equal(label('bilingual'), 'Secret badge');
@@ -165,7 +165,7 @@ test('five quick taps on Ken unlock Curious, with a toast, and the grid updates'
 test('the screen has a close button back to Progress and the count', () => {
   const app = mkApp(old());
   const root = screen(app);
-  assert.match(root.textContent, /2 of 24/);
+  assert.match(root.textContent, /2 of 26/);
   root.querySelector('.icon-btn').click();
   assert.deepEqual(app.went, ['progress']);
 });

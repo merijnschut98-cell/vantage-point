@@ -9,9 +9,12 @@
 // letters, and then an old pick would stand for something he never chose. n tells a stale half run on another
 // device from a new one (mergeRuns). At most 60 bytes as JSON, so it is cheap to sync (design 9.4: it is
 // the `progress` of state.courses[subject].cases[caseId]). Everything else is worked out from the case file.
-// A stored record is untrusted: cleanRun() checks its shape without loading a case (for load() and sync),
+// A stored record is untrusted: caserecord.js checks its shape without loading a case (for load() and sync),
 // readRun() also checks it against the case. Stored strings are only ever compared with option ids.
-import { unfinished, moduleOf } from '../content/courses/index.js';
+import { moduleOf } from '../content/courses/index.js';
+import { cleanRun } from './caserecord.js';
+
+export { cleanRun, mergeRuns, caseOpen } from './caserecord.js';
 
 export const POINTS = { best: 3, ok: 2, risky: 1, harm: 0 };
 export const STRONG_PCT = 85;
@@ -29,35 +32,8 @@ export const TIER_LABELS = {
   harm: { nl: 'Schadelijk', en: 'Harmful' },
 };
 
-const MAX_SEED = 2 ** 32 - 1;
-const MAX_COUNT = 9999;
-const PICKS_SHAPE = /^(?:[a-z]{1,5}(?:\.[a-z]{1,5}){0,5})?$/;
-
 // A new run of a case that was finished `plays` times before.
 export const startRun = (c, seed, plays = 0) => ({ s: Number.isFinite(seed) ? seed >>> 0 : 0, v: c.v, n: plays + 1, p: '' });
-
-const count = (x) => Number.isInteger(x) && x >= 1 && x <= MAX_COUNT;
-
-export function cleanRun(raw) {
-  if (!raw || typeof raw !== 'object' || Object.getPrototypeOf(raw) !== Object.prototype) return null;
-  if (!['s', 'v', 'n', 'p'].every((k) => Object.hasOwn(raw, k))) return null;
-  const { s, v, n, p } = raw;
-  if (!Number.isInteger(s) || s < 0 || s > MAX_SEED || !count(v) || !count(n)) return null;
-  if (typeof p !== 'string' || p.length > 40 || !PICKS_SHAPE.test(p)) return null;
-  return { s, v, n, p };
-}
-
-// The half-finished run to keep when two devices meet. `plays` is the merged number of finished plays. Only the
-// run of the next play counts: any other belongs to a play that is finished already, or to a damaged record. Of two,
-// the one of the newer case version, then the one further on, then a fixed choice, so either order gives the same.
-export function mergeRuns(a, b, plays) {
-  const rank = (r) => [r.v, r.p ? r.p.split('.').length : 0, r.s, r.p];
-  return [cleanRun(a), cleanRun(b)].filter((r) => r && r.n === plays + 1).sort((x, y) => {
-    const [p, q] = [rank(x), rank(y)];
-    const i = p.findIndex((v, k) => v !== q[k]);
-    return i < 0 ? 0 : p[i] > q[i] ? -1 : 1;
-  })[0] || null;
-}
 
 // The ids a step takes, in stored order, or null when the pick does not fit the step.
 function fit(step, picked) {
@@ -189,21 +165,23 @@ export function scoreStep(step, ids) {
   return { points, tier };
 }
 
-// The band of a score. The 1e-9 keeps a mean of thirds (pick 3) from falling just under a line.
-export function bandOf(points, max, harmed) {
+// The band of a score. `harms` is the number of harmful picks: with one a run is never strong, with two or more
+// never more than a run to learn from. The 1e-9 keeps a mean of thirds (pick 3) from falling just under a line.
+export function bandOf(points, max, harms) {
   const reaches = (pct) => points * 100 >= pct * max - 1e-9;
-  return !harmed && reaches(STRONG_PCT) ? 'strong' : reaches(DEFENSIBLE_PCT) ? 'defensible' : 'learning';
+  const n = Number(harms);
+  return !n && reaches(STRONG_PCT) ? 'strong' : n < 2 && reaches(DEFENSIBLE_PCT) ? 'defensible' : 'learning';
 }
 
-// The result of a finished run, or null. A run with a harmful pick is never strong, whatever the score.
+// The result of a finished run, or null.
 export function scoreCase(c, run) {
   const list = answered(c, run);
   if (list.length !== c.steps.length) return null;
   const marks = list.map((a) => ({ stepId: a.step.id, ...scoreStep(a.step, a.ids) }));
   const points = marks.reduce((n, m) => n + m.points, 0);
   const max = POINTS.best * c.steps.length;
-  const harmed = list.some((a) => a.chosen.some((o) => o.tier === 'harm'));
-  return { points, max, percent: Math.floor((points * 100) / max + 1e-9), band: bandOf(points, max, harmed), harmed, marks };
+  const harms = list.reduce((n, a) => n + a.chosen.filter((o) => o.tier === 'harm').length, 0);
+  return { points, max, percent: Math.floor((points * 100) / max + 1e-9), band: bandOf(points, max, harms), harmed: harms > 0, harms, marks };
 }
 
 // The ending of a finished run, or null. The case file lists the variants harmful first; the first two whose
@@ -262,14 +240,6 @@ export const takeawayLinks = (c, isOpened) => c.debrief.takeaways.map((t) => ({
   text: t.text,
   links: t.lessons.map((lesson) => ({ lesson, module: moduleOf(lesson), open: !!isOpened(lesson) })),
 }));
-
-// Open once the anchor module is finished: all four levels of every topic (D4). `meta` is the entry in CASES,
-// `module` the MODULES entry of meta.anchor.
-export function caseOpen(state, meta, module) {
-  if (!module || module.id !== meta.anchor || !module.lessons.length || unfinished(module)) return false;
-  const lessons = state?.courses?.[meta.subject]?.lessons || {};
-  return module.lessons.every((id) => !!lessons[id]?.passed);
-}
 
 // XP for a finished run: the first play only, with a bonus for a strong one (D6).
 export const caseXp = (result, firstPlay) => (result && firstPlay ? 30 + (result.band === 'strong' ? 10 : 0) : 0);

@@ -10,14 +10,15 @@ const at = (h, m = 0) => new Date(2026, 11, 14, h, m).getTime();
 const NOON = at(12);
 const dayAgo = (n) => dayKey(new Date(2026, 11, 14 - n));
 
-test('BADGES: 24 unique ids in the plan order, kinds and sources', () => {
-  assert.equal(BADGES.length, 24);
-  assert.equal(new Set(BADGES.map((b) => b.id)).size, 24);
+test('BADGES: 26 unique ids in the plan order, kinds and sources', () => {
+  assert.equal(BADGES.length, 26);
+  assert.equal(new Set(BADGES.map((b) => b.id)).size, 26);
   assert.deepEqual(BADGES.slice(0, 12).map((b) => b.id), ['ken', 'earlyWolf', 'nightHowl', 'packRunner', 'lookBack', 'filmBuff', 'flawless', 'comeback', 'summit', 'fullMoon', 'bilingual', 'curious']);
   assert.deepEqual(BADGES.slice(12).map((b) => b.id), MILESTONES.map((m) => m.id));
+  assert.deepEqual(BADGES.slice(12, 14).map((b) => b.id), ['caseFirst', 'caseStrong']);
   assert.deepEqual(BADGES.filter((b) => b.kind === 'secret').map((b) => b.id), ['bilingual', 'curious']);
   assert.equal(BADGES[0].source, 'ken');
-  assert.ok(BADGES.slice(12).every((b) => b.source === 'milestone'));
+  assert.ok(BADGES.slice(14).every((b) => b.source === 'milestone'));
 });
 
 test('badgeTs: 0 for a dateless milestone, the ken ts, null otherwise', () => {

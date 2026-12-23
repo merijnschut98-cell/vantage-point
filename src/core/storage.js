@@ -5,6 +5,7 @@ import { cleanParts, cleanAgain, settleParts } from './micro.js';
 import { cleanUnclear } from './unclear.js';
 import { cleanVoiceLog } from './voicelog.js';
 import { cleanKnown, cleanLevelChecks } from './known.js';
+import { cleanCases } from './caserecord.js';
 import { MODULES, ALL_SUBJECTS } from '../content/courses/index.js';
 import { isObject, isDay, validPlan, cleanPlans, validProgramme } from './joins.js';
 import { foldAliases, foldPlanDraft } from './idalias.js';
@@ -137,9 +138,9 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   const courses = isObject(parsed.courses) ? parsed.courses : {};
   merged.courses = Object.fromEntries(Object.keys(base.courses).map((k) => {
     const c = isObject(courses[k]) ? courses[k] : {};
-    const { dueSkip, folded, title, levelChecks, ...rest } = c;
+    const { dueSkip, folded, title, levelChecks, cases, ...rest } = c;
     const ct = cleanCourseTitle(title);
-    return [k, { ...rest, ...('levelChecks' in c ? { levelChecks: cleanLevelChecks(levelChecks) } : {}), ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...(ct ? { title: ct } : {}), lessons: cleanLessons(c.lessons), sessions: Array.isArray(c.sessions) ? c.sessions : [], plans: cleanPlans(c.plans), prepped: strings(c.prepped), seenIntros: strings(c.seenIntros).slice(-200), seenLevels: strings(c.seenLevels).slice(-1200), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests), ...(isDay(dueSkip) ? { dueSkip } : {}) }];
+    return [k, { ...rest, ...('levelChecks' in c ? { levelChecks: cleanLevelChecks(levelChecks) } : {}), ...('cases' in c ? { cases: cleanCases(cases) } : {}), ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...(ct ? { title: ct } : {}), lessons: cleanLessons(c.lessons), sessions: Array.isArray(c.sessions) ? c.sessions : [], plans: cleanPlans(c.plans), prepped: strings(c.prepped), seenIntros: strings(c.seenIntros).slice(-200), seenLevels: strings(c.seenLevels).slice(-1200), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests), ...(isDay(dueSkip) ? { dueSkip } : {}) }];
   }));
   merged.unclear = cleanUnclear(parsed.unclear);
   merged.xpDays = cleanXpDays(parsed.xpDays);
