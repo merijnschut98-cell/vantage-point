@@ -1,5 +1,7 @@
 // One chart per need in the proposals; every one passes checkChart.
 import { FUNNEL } from './funnel.js';
+import { BULLET, BULLETS } from './bullet.js';
+import { BADAXIS } from './badaxis.js';
 const L = (en, nl = en) => ({en,nl}); const wk={from:1,title:L('Week')}; const mon=['jan','feb','mrt','apr','mei','jun'].map(m=>L(m));
 const b12=[86,83,87,84,86,82,85,88,84,86,83,84]; const ot=L('on-time delivery','levering op tijd');
 const teams=['A','B','C','D','E','F'].map(x=>L('Team '+x)); const s=(look,label,values)=>({look,label,values});
@@ -24,4 +26,7 @@ export const CHARTS={
  choose:{kind:'chart',small:true,title:L('Which chart answers it?','Welke grafiek geeft antwoord?'),axis:{min:0,max:100,step:50},panels:[{title:L('A'),type:'line',x:{from:1},series:[s('solid',ot,[60,65,70,74,80,84])]},{title:L('B'),type:'columns',x:{labels:mon},series:[s('solid',ot,[60,65,70,74,80,84])]},{title:L('C'),type:'bars',x:{labels:teams.slice(0,3)},series:[s('solid',ot,[60,65,70])]},{title:L('D'),type:'dots',series:[s('solid',ot,[60,65,65,70,74])]}]},
  fore:{kind:'chart',type:'line',decimals:1,title:L('Actual, plan and forecast','Werkelijk en verwachting'),x:wk,axis:{min:0,max:10,step:2.5},series:[s('light',ly,Array.from({length:24},(_,i)=>8-i/8|0)),s('hatched',fc,Array.from({length:24},(_,i)=>i<10?null:5))],marks:[{at:[3,24],label:L('two points','twee punten')},{at:[12],series:2,label:L('other mark','ander teken')}]},
  funnel:FUNNEL,
+ bullet:BULLET,
+ bullets:BULLETS,
+ badaxis:BADAXIS,
 };

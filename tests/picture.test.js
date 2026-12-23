@@ -157,7 +157,7 @@ test('a chart in the picture file is checked, and only its series, line and mark
   checkPictureData(CHARTS.blind, 'p', errs);
   assert.deepEqual(errs, []);
   checkPictureData({ ...CHARTS.blind, type: 'pie' }, 'p', errs);
-  assert.deepEqual(errs, ['p: chart type must be one of line, bars, columns, dots, funnel']);
+  assert.deepEqual(errs, ['p: chart type must be one of line, bars, columns, dots, funnel, bullet']);
   const lesson = { id: 'l', teach: ['The lead time falls.'], pictures: [{ id: 'm.x.blind', after: 0, alt: 'x' }] };
   const missing = [];
   checkPictureLabels(lesson, { 'm.x.blind': CHARTS.blind }, 'en', missing);

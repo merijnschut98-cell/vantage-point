@@ -4,13 +4,14 @@ import { fmtFixed } from './numfmt.js';
 import { kindOf } from './questionkinds.js';
 import { containsAnswer } from './hint.js';
 
-export const TYPES = ['line', 'bars', 'columns', 'dots', 'funnel'];
+export const TYPES = ['line', 'bars', 'columns', 'dots', 'funnel', 'bullet'];
 export const LOOKS = ['solid', 'outline', 'hatched', 'light']; // actual, plan, forecast, last year
 export const ROLES = ['average', 'limit', 'target', 'action'];
-const PANEL_FIELDS = ['type', 'x', 'axis', 'cut', 'decimals', 'series', 'refs', 'marks'];
-const POINTS = { line: [1, 24], bars: [1, 6], columns: [1, 6], dots: [1, 40], funnel: [2, 40] };
+const PANEL_FIELDS = ['type', 'x', 'axis', 'cut', 'decimals', 'series', 'refs', 'marks', 'bands', 'badAxis'];
+const POINTS = { line: [1, 24], bars: [1, 6], columns: [1, 6], dots: [1, 40], funnel: [2, 40], bullet: [1, 6] };
 const LARGEST_SITE = 100000; // the limits are summed term by term
 const NEAR_LIMIT = 0.03; // of the rate axis: the radius of a funnel's dot (4 of 132)
+const NARROW_BAND = 0.05; // of the axis of a bullet graph: a narrower band hides behind the target line
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -77,15 +78,31 @@ export function funnelOf(p) {
 const isFunnel = (p) => p.type === 'funnel';
 const pc = (v, lang) => `${fmtFixed(v, lang, 1)}%`;
 
+// ---- The bullet graph: a number against its target, on quiet bands ----
+const isBullet = (p) => p.type === 'bullet';
+// Each band with where it starts and ends; the last one ends where the axis does.
+export const bandsOf = (p) => p.bands.map((b, i) => ({ label: b.label, from: i ? p.bands[i - 1].to : p.axis.min, to: i < p.bands.length - 1 ? b.to : p.axis.max }));
+
+// 1 is the darkest of three shades, at the low end of the axis; two bands take the outer two.
+export const shadeOf = (p, i) => (p.bands.length === 2 ? [1, 3] : [1, 2, 3])[i];
+
+// An axis that does not hold zero is cut off.
+export const isCut = (axis) => !(axis.min <= 0 && axis.max >= 0);
+
 // The rows of a panel's key: { id, name, label } plus what the sample needs. Same id = same sample.
 export function keyRows(p, lang) {
   return [
-    ...p.series.map((s) => ({ id: s.look, name: s.label[lang], label: s.label[lang], type: p.type, look: s.look })),
+    ...p.series.map((s, i) => {
+      // the line that reads on the right says so; as a name of its own it keeps the key with its panel
+      const name = p.badAxis && i === 1 ? `${s.label[lang]}: ${p.badAxis.label[lang]}` : s.label[lang];
+      return { id: s.look, name, label: name, type: p.type, look: s.look };
+    }),
     ...(p.refs || []).map((r) => {
       // a funnel computes its lines: the average has one value, the limits have one for every size
       const at = !isFunnel(p) ? r.at : r.role === 'average' ? funnelOf(p).rate : null;
-      return { id: `${r.role} ${r.at}`, name: r.label[lang], label: at === null ? r.label[lang] : `${r.label[lang]} ${fmtValue(p, at, lang, isSigned(p))}`, role: r.role };
+      return { id: `${r.role} ${r.at}`, name: r.label[lang], label: at === null ? r.label[lang] : `${r.label[lang]} ${fmtValue(p, at, lang, isSigned(p))}`, role: r.role, ...(isBullet(p) ? { upright: true } : {}) };
     }),
+    ...(isBullet(p) ? bandsOf(p).map((b, i) => ({ id: `band ${i}`, name: b.label[lang], label: `${b.label[lang]} ${fmtValue(p, b.from, lang)}–${fmtValue(p, b.to, lang)}`, shade: shadeOf(p, i) })) : []),
     ...(p.marks || []).filter((m) => m.at).map((m, n) => ({ id: `ring ${n}`, name: m.label[lang], label: m.label[lang], ring: n })),
     ...(p.marks || []).filter((m) => !m.at).map((m) => ({ id: m.from ? 'band' : 'break', name: m.label[lang], label: m.label[lang], [m.from ? 'band' : 'break']: true })),
   ];
@@ -102,7 +119,7 @@ export function sharedKey(pic, lang) {
 }
 
 // The labels that must occur in the lesson text. Titles, units, x labels and numbers are exempt.
-export const chartWords = (pic, lang) => [...new Set(panelsOf(pic).flatMap((p) => [...p.series, ...(p.refs || []), ...(p.marks || [])].map((x) => x.label[lang])))];
+export const chartWords = (pic, lang) => [...new Set(panelsOf(pic).flatMap((p) => [...p.series, ...(p.refs || []), ...(p.marks || []), ...(p.bands || []), ...(p.badAxis ? [p.badAxis] : [])].map((x) => x.label[lang])))];
 
 export function checkChart(pic, at, errs) {
   const start = errs.length;
@@ -148,12 +165,17 @@ export function checkChart(pic, at, errs) {
     const bars = isBars(p);
     const dots = p.type === 'dots';
     const funnel = isFunnel(p);
-    if (funnel && pic.panels) { e('type funnel stands alone, without panels'); return; }
+    const bullet = isBullet(p);
+    const lying = p.type === 'bars' || bullet; // names beside or above lying bars
+    if ((funnel || bullet) && pic.panels) { e(`type ${p.type} stands alone, without panels`); return; }
+    if ('bands' in p && !bullet) e('data has an unknown field bands');
+    const second = 'badAxis' in p && p.type === 'line' && !small;
+    if ('badAxis' in p && !second) e('data has an unknown field badAxis');
     if ('decimals' in p && ![0, 1].includes(p.decimals)) { e('decimals must be 0 or 1'); return; }
     const fits = (v) => whole(v * 10 ** (p.decimals || 0));
 
     // series
-    const most = bars ? 4 : funnel ? 1 : 2;
+    const most = bars ? 4 : funnel || bullet ? 1 : 2;
     if (!Array.isArray(p.series) || p.series.length < 1 || p.series.length > (small ? 1 : most) || !p.series.every((s) => isObj(s) && Array.isArray(s.values))) { e(`needs 1 to ${small ? 1 : most} series with values`); return; }
     const n = p.series[0].values.length;
     const [lo, hi] = POINTS[p.type];
@@ -164,6 +186,8 @@ export function checkChart(pic, at, errs) {
       if (s.values.length < lo || s.values.length > hi) e(`series ${k + 1} needs ${lo} to ${hi} values`);
       if (!dots && s.values.length !== n) e('series need the same number of values');
     });
+    if (bullet && p.series[0].look !== 'solid') e('the bar of a bullet graph has the look solid');
+    if (second && p.series.length !== 2) { e('badAxis needs 2 series: the first on axis, the second on badAxis'); return; }
     if (new Set(p.series.map((s) => s.look)).size !== p.series.length) e('series need different looks');
     for (const k of ['nl', 'en']) if (new Set(p.series.map((s) => s.label && s.label[k])).size !== p.series.length) { e('series need different names'); break; }
     if ((dots || funnel) && p.series.some((s) => s.look === 'light' || s.look === 'hatched')) e('dots have only the looks solid and outline');
@@ -182,18 +206,20 @@ export function checkChart(pic, at, errs) {
     const longest = Math.max(...ticksOf(a).map((v) => fmtValue(p, v, 'en', isSigned(p)).length));
     if (longest > 6) e('axis numbers are longer than 6 characters; use a larger unit');
     if (!ticksOf(a).every(fits) || a.step < 10 ** -(p.decimals || 0) - 1e-9) e('axis numbers need more decimals');
-    if (!small && (p.type === 'bars' || dots) && (Math.round(steps) + 1) * (longest + 1) > 32) e('axis numbers do not fit next to each other; use fewer steps');
+    if (!small && (lying || dots) && (Math.round(steps) + 1) * (longest + 1) > 32) e('axis numbers do not fit next to each other; use fewer steps');
     if ('cut' in p && !(p.cut === true && bars)) e('cut may only be true, on bars or columns');
     else if (bars) {
       const zero = a.min <= 0 && a.max >= 0;
       if (!zero && !p.cut) e('bars start at zero; a chart that is wrong on purpose says cut: true');
       if (zero && p.cut) e('has cut: true but its axis holds zero');
     }
-    const onAxis = (v) => isNum(v) && v >= a.min && v <= a.max;
+    if (bullet && a.min !== 0) e('a bullet graph starts at zero');
+    if (second && !checkBadAxis(p, steps, fits)) return;
+    const onAxis = (v, on = a) => isNum(v) && v >= on.min && v <= on.max;
     if (!funnel) p.series.forEach((s, k) => {
       s.values.forEach((v, i) => {
         if (v === null && (p.type === 'line' || p.type === 'columns')) return;
-        if (!onAxis(v)) e(`series ${k + 1} value ${i + 1} must be a number on the axis`);
+        if (!onAxis(v, second && k === 1 ? p.badAxis : a)) e(`series ${k + 1} value ${i + 1} must be a number on the axis`);
         else if (!fits(v)) e(`series ${k + 1} value ${i + 1} needs more decimals`);
       });
       if (s.values.every((v) => v === null)) e(`series ${k + 1} has no value`);
@@ -204,14 +230,14 @@ export function checkChart(pic, at, errs) {
     else if (dots) { if ('x' in p) e('x is not used with dots'); } else if (!isObj(p.x) || ('from' in p.x) === ('labels' in p.x)) e('x needs from or labels, not both');
     else {
       only(p.x, ['from', 'labels', 'title'], 'x');
-      if ('title' in p.x) { if (bars || small) e('x title shows only in a line chart that is not small'); else label(p.x.title, 16, 'x title', false); }
-      if ('from' in p.x) { if (bars) e('x needs labels with bars and columns'); else if (!Number.isInteger(p.x.from) || p.x.from < 0 || p.x.from > 9000) e('x from must be a whole number from 0 to 9000'); }
+      if ('title' in p.x) { if (bars || bullet || small) e('x title shows only in a line chart that is not small'); else label(p.x.title, 16, 'x title', false); }
+      if ('from' in p.x) { if (bars || bullet) e('x needs labels with bars and columns'); else if (!Number.isInteger(p.x.from) || p.x.from < 0 || p.x.from > 9000) e('x from must be a whole number from 0 to 9000'); }
       else if (!Array.isArray(p.x.labels) || p.x.labels.length !== n) e(`x needs ${n} labels`);
       else {
         const max = p.type === 'line' ? 5 : p.type === 'columns' ? Math.min(12, Math.floor(28 / n)) : small ? 7 : 22;
-        if (p.type !== 'bars' && !evenInTime(p.x.labels)) e('x labels skip a year or a month; give the missing one its own place');
+        if (!lying && !evenInTime(p.x.labels)) e('x labels skip a year or a month; give the missing one its own place');
         p.x.labels.forEach((l, i) => {
-          if (!label(l, max, `x label ${i + 1}`, false) || p.type !== 'bars') return;
+          if (!label(l, max, `x label ${i + 1}`, false) || !lying) return;
           const values = p.series.map((s) => (isNum(s.values[i]) ? fmtValue(p, s.values[i], 'en', isSigned(p)) : '')).join(' / ');
           if (Math.max(l.nl.length, l.en.length) + values.length > 31) e(`x label ${i + 1} and its values do not fit on one line`);
         });
@@ -228,6 +254,9 @@ export function checkChart(pic, at, errs) {
       if (!funnel && (!onAxis(r.at) || !fits(r.at))) e(`ref ${i + 1} must be a number on the axis`);
     });
     for (const role of ROLES) if (refs.filter((r) => r.role === role).length > (role === 'limit' ? 2 : 1)) e(`refs have too many of ${role}`);
+
+    if (bullet) checkBullet(p, refs, onAxis, fits);
+    if (second && ('refs' in p || 'marks' in p)) e('a chart with badAxis has no refs or marks');
 
     // marks
     const marks = listOf(p, 'marks', 3);
@@ -253,6 +282,42 @@ export function checkChart(pic, at, errs) {
     const ringed = marks.flatMap((m) => (Array.isArray(m.at) ? m.at.map((k) => `${m.series || 1} ${k}`) : []));
     if (bars && new Set(ringed).size !== ringed.length) e('marks ring one bar twice');
     for (const [k, max] of [['at', 2], ['from', 1], ['after', 1]]) if (marks.filter((m) => k in m).length > max) e(`marks have more than ${max} with ${k}`);
+  }
+
+  // One target, and 2 or 3 bands from the low end of the axis to the high end.
+  function checkBullet(p, refs, onAxis, fits) {
+    if (refs.length !== 1 || refs[0].role !== 'target') e('a bullet graph needs one target in refs, and no other line');
+    if ('marks' in p) e('a bullet graph has no marks');
+    const b = p.bands;
+    if (!Array.isArray(b) || b.length < 2 || b.length > 3 || !b.every(isObj)) { e('bands needs 2 or 3 entries'); return; }
+    let from = p.axis.min;
+    for (const [i, band] of b.entries()) {
+      const what = `band ${i + 1}`, last = i === b.length - 1;
+      only(band, ['to', 'label'], what);
+      label(band.label, 24, `${what} label`);
+      if (last && 'to' in band) e(`${what} is the last and has no to`);
+      const to = last ? p.axis.max : band.to;
+      if (!last && !(onAxis(to) && to > from)) { e(`${what} needs to: a number on the axis, above the band before`); return; }
+      if (!fits(to)) e(`${what} end needs more decimals`);
+      if (to - from < NARROW_BAND * (p.axis.max - p.axis.min)) e(`${what} is too narrow to see`);
+      from = to;
+    }
+    for (const k of ['nl', 'en']) if (new Set(b.map((x) => x.label && x.label[k])).size !== b.length) { e('bands need different names'); break; }
+  }
+
+  // The second axis of a line chart, on the right. It shares the grid lines of the first.
+  function checkBadAxis(p, steps, fits) {
+    const b = p.badAxis;
+    if (!isObj(b) || ![b.min, b.max, b.step].every(isNum) || b.step <= 0 || b.max <= b.min) { e('badAxis needs min, max, step and label'); return false; }
+    only(b, ['min', 'max', 'step', 'unit', 'label'], 'badAxis');
+    label(b.label, 16, 'badAxis label', false);
+    if ('unit' in b) label(b.unit, 14, 'badAxis unit', false);
+    const own = (b.max - b.min) / b.step;
+    if (!whole(own) || Math.round(own) !== Math.round(steps)) { e('badAxis needs as many whole steps as axis, so that both share the grid lines'); return false; }
+    if (Math.max(...ticksOf(b).map((v) => fmtValue(p, v, 'en').length)) > 6) e('badAxis numbers are longer than 6 characters; use a larger unit');
+    if (!ticksOf(b).every(fits) || b.step < 10 ** -(p.decimals || 0) - 1e-9) e('badAxis numbers need more decimals');
+    if (!isCut(p.axis) && !isCut(b)) e('badAxis is for axes that are cut off; both of these hold zero');
+    return true;
   }
 
   // The sizes and counts of a funnel, its x axis of sizes, and every dot and limit on the rate axis.
@@ -304,9 +369,10 @@ export function chartText(t, pic, lang) {
     const name = many ? pic.panels[i].title[lang] : pic.title[lang];
     if (isFunnel(p)) return funnelText(t, p, lang, name, unit);
     return [
-      `${name}: ${t(`chartType_${p.type}`)}. ${t('chartAxis', fmtValue(p, p.axis.min, lang), fmtValue(p, p.axis.max, lang))}${unit}.`,
+      p.badAxis ? twoAxesText(t, p, lang, name) : `${name}: ${t(`chartType_${p.type}`)}. ${t('chartAxis', fmtValue(p, p.axis.min, lang), fmtValue(p, p.axis.max, lang))}${unit}.`,
       ...p.series.map((s) => `${s.label[lang]} (${t(`chartLook_${s.look}`)}): ${s.values.map((x, k) => (x === null ? `${pointName(p, k, lang)}: ${t('chartNoValue')}` : p.type === 'dots' ? v(x) : `${pointName(p, k, lang)}: ${v(x)}`)).join('; ')}.`),
       ...(p.refs || []).map((r) => `${t('chartLineAt')} ${r.label[lang]}: ${v(r.at)}.`),
+      ...(isBullet(p) ? [`${t('chartBands')}: ${bandsOf(p).map((b, k) => `${b.label[lang]}: ${k === 0 ? t('chartBandBelow', v(b.to)) : k < p.bands.length - 1 ? t('chartBandBetween', v(b.from), v(b.to)) : t('chartBandUp', v(b.from))}`).join('; ')}.`] : []),
       ...(p.marks || []).map((m) => {
         const s = m.at && p.series[(m.series || 1) - 1];
         const spot = m.at ? m.at.map((k) => (p.type === 'dots' ? v(s.values[k - 1]) : pointName(p, k - 1, lang))).join('; ')
@@ -315,6 +381,12 @@ export function chartText(t, pic, lang) {
       }),
     ].join(' ');
   })];
+}
+
+// Two axes in words: which line reads where, both ranges, and whether each is cut off.
+function twoAxesText(t, p, lang, name) {
+  const side = (key, a, s) => `${t(key, s.label[lang])} ${t('chartRange', fmtValue(p, a.min, lang), fmtValue(p, a.max, lang))}${a.unit ? ` (${a.unit[lang]})` : ''}${isCut(a) ? `, ${t('chartCutOff')}` : ''}.`;
+  return `${name}: ${t('chartType_twoAxes')}. ${side('chartLeftAxis', p.axis, p.series[0])} ${side('chartRightAxis', p.badAxis, p.series[1])}`;
 }
 
 // A funnel in words: for every site its counts, its rate and the limits of its size. Which one is outside is read
@@ -349,6 +421,7 @@ export function checkChartQuestion(q, pictures, lang, at, errs) {
   const bad = [];
   checkChart(pic, q.chart, bad);
   if (bad.length) return; // reported with the picture file
+  if (panelsOf(pic).some((p) => p.badAxis)) errs.push(`${at}: a chart with badAxis belongs in a lesson only`);
   for (const o of [...(q.options || []), ...(q.pairs || []).flat()]) if (/^(chart|grafiek|panel|paneel) [A-Z]$/i.test(o)) errs.push(`${at}: write option "${o}" as the letter alone`);
   const letters = [...(q.options || []), ...(q.pairs || []).map((p) => p[0])].filter((o) => LETTER.test(o));
   const names = pic.panels ? pic.panels.map((p) => p.title[lang]) : [];

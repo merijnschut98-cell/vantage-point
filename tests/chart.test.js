@@ -15,7 +15,7 @@ const BAD = [
   ['unknown field', 'fore', (c) => { c.colour = 'red'; }, 'data has an unknown field colour'],
   ['unknown field in a series', 'fore', (c) => { c.series[0].color = 1; }, 'series 1 has an unknown field color'],
   ['a second axis', 'fore', (c) => { c.axis2 = c.axis; }, 'data has an unknown field axis2'],
-  ['unknown type', 'fore', (c) => { c.type = 'pie'; }, 'type must be one of line, bars, columns, dots, funnel'],
+  ['unknown type', 'fore', (c) => { c.type = 'pie'; }, 'type must be one of line, bars, columns, dots, funnel, bullet'],
   ['a missing language', 'fore', (c) => { delete c.title.nl; }, 'title needs text in nl and en'],
   ['markup in a label', 'fore', (c) => { c.title = L('<img src=x>'); }, 'title may not contain < or >'],
   ['a title that is too long', 'fore', (c) => { c.title = L('x'.repeat(61)); }, 'title has 61 characters in nl (max 60)'],
