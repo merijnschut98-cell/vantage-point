@@ -23,6 +23,10 @@ Range: 30963d7af..13c6f92a0 on branch perf-late. Read: every entry of the change
 
 No other hidden list, no pointer to a module that opens later, no wrong lesson title and no contradiction between modules found. Two pointers go forward to a later lesson inside their own module (behaviour gaming to "Meten om te leren of om te oordelen", behaviour redesign to "Wat doe je met wat je hoort?"); no change proposed.
 
+## Checks on the replacements
+
+All 16 pairs matched exactly once on a scratch copy. After applying them, for dashboards, rhythm, goals and variation: validator passes, lint has no findings for the module, and the node tests fail on exactly the same names as on the unchanged branch wired the same way (13 or 14 failures that come from the scratch wiring).
+
 ## Replacements
 
 `docs/superpowers/content/drafts/perf.dashboards/charts.nl.js`
