@@ -22,10 +22,21 @@ const loadK = (k) => (s) => { const b = mem(); save(b, s); return load(b, module
 const loadW0 = (s) => { const b = mem(); oldSave(b, s); return oldLoad(b, modulesAt(0)); };
 const DAY = 86400000;
 
+// F9 (perf wiring): the release with perf.data live and no alias block. A stand-in module of two lessons with the
+// real ids; D5 replaces DATA by the real MODULES.
+const DATA_IDS = ['perf.data.record', 'perf.data.routine'];
+const DATA = [...modulesAt(0), {
+  id: 'perf.data', subject: 'perf', track: 'data', level: 1, title: { en: 'Data', nl: 'Data' }, blurb: { en: 'Data.', nl: 'Data.' },
+  lessons: DATA_IDS, questions: { 'perf.data.record': 4, 'perf.data.routine': 5 }, parts: { 'perf.data.record': ['rows', 'one', 'fields'] },
+}];
+const loadData = (s) => { const b = mem(); save(b, s); return load(b, DATA, []); };
+
 // The device model: a client is its own load, merge, row and after-merge step.
-const client = (kind) => (kind === 'w0'
-  ? { load: loadW0, merge: oldMerge, row: oldSyncable, after: (s) => s }
-  : { load: loadK(kind), merge: (l, r) => mergeStates(l, r, wavesAt(kind)), row: syncable, after: (s) => afterSync(s, BEFORE.now, modulesAt(kind)) });
+const client = (kind) => {
+  if (kind === 'w0') return { load: loadW0, merge: oldMerge, row: oldSyncable, after: (s) => s };
+  if (kind === 'data') return { load: loadData, merge: (l, r) => mergeStates(l, r, []), row: syncable, after: (s) => afterSync(s, BEFORE.now, DATA) };
+  return { load: loadK(kind), merge: (l, r) => mergeStates(l, r, wavesAt(kind)), row: syncable, after: (s) => afterSync(s, BEFORE.now, modulesAt(kind)) };
+};
 const newDevice = (kind, state = BEFORE.state) => ({ kind, state: client(kind).load(state) });
 const newWorld = () => ({ cloud: copy(syncable(BEFORE.state)) });
 const ledgerOf = (s) => ((s.courses || {}).perf || {}).folded || {};
@@ -289,4 +300,151 @@ test('perf old client: test 14, rollback from wave 3 to the wave-2 release and f
     const n = canonical(wavesAt(3), o);
     if (n !== o) assert.ok(A2.state.courses[subjectOf(n)].lessons[n].passed, n);
   }
+});
+
+// ---- F9: a phone from before release 0 against perf.data progress ----
+const PARTS = Object.fromEntries(['rows', 'one', 'fields'].map((id, i) => [id, { ts: BEFORE.now + i, ok: true }]));
+const BOXES = DATA_IDS.map((id) => `nl|${id}#r0`);
+const TEST_ID = 'perf.data/level/1';
+
+// Two passed lessons (one with parts), two boxes, two plans, a medal, a test record and a course title.
+function dataPhone() {
+  const dev = newDevice('data');
+  let s = dev.state;
+  for (const id of DATA_IDS) {
+    s = passLesson(s, 'perf', id, BEFORE.now);
+    s = answer(s, 'nl', `${id}#r0`, 'perf', BEFORE.today, true);
+    s = addPlan(s, { subject: 'perf', lessonId: id, text: `Try ${id} at work` }, BEFORE.today, `plan-${id}`);
+  }
+  const perf = s.courses.perf;
+  dev.state = { ...s, courses: { ...s.courses, perf: { ...perf,
+    lessons: { ...perf.lessons, 'perf.data.record': { ...perf.lessons['perf.data.record'], parts: PARTS } },
+    medals: { 'perf.data': { tier: 'bronze', ts: BEFORE.now } },
+    tests: { [TEST_ID]: { best: 80, last: 80, attempts: 1, lastDay: BEFORE.today, byTopic: {}, items: ['b1', 'b2'] } },
+  } } };
+  return withPerfTitle(dev, { rank: 2, ts: BEFORE.now });
+}
+
+// What must survive: the record as it is after the newest work.
+const held = (s) => ({
+  lessons: Object.fromEntries(DATA_IDS.map((id) => [id, s.courses.perf.lessons[id]])),
+  boxes: BOXES.map((k) => s.courseReviews[k]),
+  plans: [...s.courses.perf.plans].sort((a, b) => (a.id < b.id ? -1 : 1)),
+  medal: s.courses.perf.medals['perf.data'],
+  test: s.courses.perf.tests[TEST_ID],
+  title: s.courses.perf.title,
+});
+
+// Assertions 1 and 4: everything is there, and nothing twice.
+function assertHeld(s, at) {
+  const perf = s.courses.perf;
+  assert.ok(perf, `${at}: courses.perf`);
+  assert.deepEqual(Object.keys(perf.lessons).sort(), DATA_IDS, `${at}: lessons`);
+  for (const id of DATA_IDS) assert.ok(perf.lessons[id].passed, `${at}: ${id} passed`);
+  assert.deepEqual(perf.lessons['perf.data.record'].parts, PARTS, `${at}: parts`);
+  assert.deepEqual(Object.keys(s.courseReviews).filter((k) => k.includes('|perf.')).sort(), BOXES, `${at}: one box per slot`);
+  assert.deepEqual(perf.plans.map((p) => p.id).sort(), DATA_IDS.map((id) => `plan-${id}`), `${at}: plans`);
+  assert.equal(perf.medals['perf.data'].tier, 'bronze', `${at}: medal`);
+  assert.ok(perf.tests[TEST_ID].best >= 80 && perf.tests[TEST_ID].attempts >= 1, `${at}: test record`);
+  assert.equal(perf.title.rank, 2, `${at}: courses.perf.title`);
+}
+
+// New work on the phone that holds the progress: a later answer on a box, a better test, or a used plan.
+function dataWork(dev, rng) {
+  const r = rng();
+  const s = dev.state;
+  const day = addDays(BEFORE.today, 2);
+  if (r < 1 / 3) dev.state = answer(s, 'nl', 'perf.data.routine#r0', 'perf', day, true);
+  else if (r < 2 / 3) {
+    dev.state = { ...s, courses: { ...s.courses, perf: { ...s.courses.perf, tests: { [TEST_ID]: { best: 90, last: 90, attempts: 2, lastDay: day, byTopic: {}, items: ['b3'] } } } } };
+  } else dev.state = answerPlan(s, { subject: 'perf', id: 'plan-perf.data.record', used: 'yes', note: 'Used it' }, BEFORE.now + 2 * DAY);
+}
+
+function assertOldLoad(state, at) {
+  assert.equal(loadW0(state).courses.perf, undefined, `${at}: the old client keeps no courses.perf`);
+}
+
+const permutations = (list) => (list.length < 2 ? [list] : list.flatMap((x, i) => permutations([...list.slice(0, i), ...list.slice(i + 1)]).map((rest) => [x, ...rest])));
+// N new syncs, O old reloads and syncs, A new adds work, S old syncs from its running session, F a fresh new phone pulls.
+const STEPS = permutations(['N', 'O', 'A', 'S', 'F']);
+
+test('perf old client: F9, perf.data progress survives a phone from before release 0 in every order', () => {
+  assert.equal(STEPS.length, 120);
+  for (const [oi, order] of STEPS.entries()) for (const seed of SEEDS) {
+    const at = `order=${order.join('')} seed=${seed}`;
+    const rng = mulberry32(seed * 1000 + oi);
+    const world = newWorld();
+    const N = dataPhone();
+    const W = newDevice('w0');
+    const F = newDevice('data', defaultState());
+    sync(N, world); sync(W, world); // the old phone's running session now holds what the row held
+    assertOldLoad(W.state, at);
+    for (const step of order) {
+      if (step === 'N') sync(N, world);
+      if (step === 'A') dataWork(N, rng);
+      if (step === 'O') { W.state = loadW0(W.state); assertOldLoad(W.state, at); sync(W, world); }
+      if (step === 'S') {
+        if (rng() < 0.5) { // the old phone works on the old course in the meantime
+          const o = OLD_UNPASSED[Math.floor(rng() * OLD_UNPASSED.length)];
+          W.state = passLesson(W.state, 'pm', o, BEFORE.now + DAY);
+        }
+        sync(W, world);
+      }
+      if (step === 'F') { sync(F, world); assertHeld(F.state, `${at}: F mid-way`); }
+      assertHeld(world.cloud, `${at}: row after ${step}`);
+    }
+    sync(N, world); sync(F, world);
+    const want = held(N.state);
+    assertHeld(world.cloud, `${at}: row`);
+    assertHeld(F.state, `${at}: fresh phone`);
+    assert.deepEqual(held(world.cloud), want, `${at}: the row holds the newest`);
+    assert.deepEqual(held(F.state), want, `${at}: the fresh phone holds the newest`);
+    assert.equal(F.state.titles.perf.rank, 2, `${at}: titles.perf`);
+  }
+});
+
+test('perf old client: F9, a hostile courses.perf loads without harm', () => {
+  const world = newWorld();
+  const long = `perf.data.${'x'.repeat(5000)}`;
+  const text = '<img src=x onerror=alert(1)>';
+  const perf = `{"lessons":{"__proto__":{"passed":1,"polluted":true},"${long}":{"passed":1},"perf.data.record":{"passed":1,"parts":"rows"}},
+    "sessions":[],"plans":[{"id":"h1","lessonId":"perf.data.record","text":"${text}","day":"${BEFORE.today}","due":"${BEFORE.today}","asked":0,"outcome":null}]}`;
+  world.cloud = { ...world.cloud, courses: { ...world.cloud.courses, perf: JSON.parse(perf) } };
+  assert.ok(Object.hasOwn(world.cloud.courses.perf.lessons, '__proto__'), 'the row really carries the key');
+  const F = newDevice('data', defaultState());
+  assert.doesNotThrow(() => sync(F, world));
+  for (const s of [F.state, loadData(F.state), world.cloud]) {
+    const lessons = s.courses.perf.lessons;
+    assert.equal(Object.getPrototypeOf(lessons), Object.prototype);
+    assert.equal(Object.hasOwn(lessons, '__proto__'), false);
+    assert.equal(lessons.polluted, undefined);
+    assert.ok(lessons['perf.data.record'].passed);
+    assert.equal('parts' in lessons['perf.data.record'], false);
+    assert.equal(s.courses.perf.plans.find((p) => p.id === 'h1').text, text);
+  }
+  assert.equal({}.polluted, undefined);
+});
+
+// app.js on visibilitychange: cloud.push(state) upserts the whole row, with no pull first.
+function hidePush(dev, world) {
+  world.cloud = copy(client(dev.kind).row(dev.state));
+}
+
+test('perf old client: F9, the known gap: an old phone that pushes on hide takes courses.perf from the row', () => {
+  const world = newWorld();
+  const N = dataPhone();
+  const W = newDevice('w0');
+  sync(N, world); sync(W, world);
+  W.state = loadW0(W.state); // the app is restarted on the old code
+  assertOldLoad(W.state, 'restart');
+  hidePush(W, world);
+  assert.equal(world.cloud.courses.perf, undefined, 'the row has no courses.perf');
+  const lost = newDevice('data', defaultState()); sync(lost, world);
+  assert.deepEqual(lost.state.courses.perf.lessons, {}, 'a fresh phone that pulls now has no perf.data lessons');
+  // the phone that holds the progress puts it back
+  sync(N, world);
+  assertHeld(world.cloud, 'row after the holder synced');
+  const F = newDevice('data', defaultState()); sync(F, world);
+  assertHeld(F.state, 'fresh phone');
+  assert.equal(F.state.titles.perf.rank, 2);
 });
