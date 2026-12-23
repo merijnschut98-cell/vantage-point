@@ -6,6 +6,8 @@
 import { h } from './dom.js';
 
 let seq = 0;
+// How long a sheet has to stand still before a finger can choose: after it opens (it slides in) and after a scroll.
+const SETTLE = 400;
 
 // A long address breaks before its @ and not in the middle of a word. Text nodes and one <wbr>, never markup.
 function breakBeforeAt(text) {
@@ -27,17 +29,26 @@ function sheetOf(title, body, choices, cancel) {
       if (before && typeof before.focus === 'function' && before.isConnected) before.focus();
       resolve(v);
     };
+    // A choice by finger counts only when the tap began on a sheet that stood still: not the tap that came with the
+    // sheet (or the second of a double tap), and not the one that stops a scroll. A key press has no detail.
+    let still = performance.now() + SETTLE;
+    let began = false;
     const buttons = [];
     const actions = choices.map(({ value, data, label, kind, notes = [] }) => {
       const noteId = `${titleId}-${data}`;
-      const b = h('button', { type: 'button', class: `btn ${kind}`, 'data-answer': data, ...(notes.length ? { 'aria-describedby': noteId } : {}), onclick: () => answer(value) }, label);
+      const b = h('button', { type: 'button', class: `btn ${kind}`, 'data-answer': data, ...(notes.length ? { 'aria-describedby': noteId } : {}), onclick: (e) => { if (!(e && e.detail > 0) || began) answer(value); } }, label);
       buttons.push(b);
       return notes.length ? h('div', { class: 'account-choice' }, b, h('p', { class: 'muted small', id: noteId }, notes.join(' '))) : b;
     });
     // 'more' while there is something below the edge: the sheet then ends in a strip with an arrow (styles.css).
     const more = () => sheet.classList.toggle('more', sheet.scrollTop + sheet.clientHeight < sheet.scrollHeight - 2);
     const sheet = h('div', {
-      onscroll: more,
+      onscroll: () => { still = performance.now() + SETTLE; began = false; more(); },
+      onpointerdown: () => { began = performance.now() >= still; },
+      // The strip is part of the sheet, so a tap on it lands here: go on, and answer nothing.
+      onclick: (e) => {
+        if (e.target === sheet && sheet.classList.contains('more') && e.clientY >= sheet.getBoundingClientRect().bottom - 34) sheet.scrollTop += sheet.clientHeight / 2;
+      },
       class: 'badge-sheet account-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId,
       onkeydown: (e) => {
         if (e.key === 'Escape') { e.preventDefault(); answer(cancel); } else if (e.key === 'Tab') {

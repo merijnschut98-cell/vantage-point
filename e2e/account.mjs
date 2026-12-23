@@ -95,6 +95,13 @@ const firstTwo = async (page) => {
   return (await win(page, '__calls')).slice(0, 2).map((c) => c[0]);
 };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+// A choice on the question, as a person makes it: only once the sheet stands still.
+const choose = async (page, answer) => {
+  const b = page.locator(`[data-answer="${answer}"]`);
+  await b.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  await b.click();
+};
 
 async function noOverflow(page, where, check) {
   const o = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
@@ -299,7 +306,7 @@ export const accountSections = [
     check(((await win(page, '__calls')) || []).length === 0, 'a table was called after a reload');
     await tall(page, '[role="dialog"] button', 'sheet', check);
     await noOverflow(page, 'sheet', check);
-    await page.locator('[data-answer="no"]').click();
+    await choose(page, 'no');
     await page.waitForFunction((k) => JSON.parse(localStorage.getItem(k)).settings.syncOn === false, KEY);
     check(((await win(page, '__auth')) || []).some((a) => a[0] === 'signOut'), 'signOut was not called');
     await page.waitForTimeout(300);
@@ -311,7 +318,7 @@ export const accountSections = [
     const page2 = await go(start);
     await page2.locator('[role="dialog"]').waitFor();
     check((await page2.locator('[role="dialog"]').innerText()).includes(en.whoseTitleUnknown), 'the sheet does not ask whose progress it is');
-    await page2.locator('[data-answer="add"]').click();
+    await choose(page2, 'add');
     check(same(await firstTwo(page2), ['select', 'insert']), 'yes did not start sync');
     const st2 = await stored(page2);
     check(st2.settings.syncEmail === 'other@example.com', `syncEmail is ${st2.settings.syncEmail}`);
@@ -357,7 +364,7 @@ export const accountSections = [
     const tab = await page.context().newPage();
     await tab.goto(base);
     await tab.waitForFunction(() => window.__app && window.__app.state.xp === 120);
-    await Promise.all([tab.waitForEvent('load'), page.waitForEvent('load'), page.locator('[data-answer="fresh"]').click()]);
+    await Promise.all([tab.waitForEvent('load'), page.waitForEvent('load'), choose(page, 'fresh')]);
     await tab.waitForFunction(() => window.__app && window.__app.state.settings.syncOwner === 'b@example.com');
     await tab.close();
     await page.waitForFunction(() => window.__app && window.__app.state.xp === 10);
@@ -376,7 +383,7 @@ export const accountSections = [
     await signIn(A);
     await sheet.waitFor();
     check((await sheet.innerText()).includes(en.whoseFreshStored(B)), 'the sheet does not say that B is stored');
-    await Promise.all([page.waitForEvent('load'), page.locator('[data-answer="fresh"]').click()]);
+    await Promise.all([page.waitForEvent('load'), choose(page, 'fresh')]);
     await page.waitForFunction((a) => (JSON.parse(localStorage.getItem('__rows'))[a] || {}).state, A);
     const all = await rows();
     check(all[A].state.xp === 120 && JSON.stringify(all[A]).includes('Salary'), 'A did not get the copy back');
@@ -472,8 +479,11 @@ export const accountSections = [
     const cue = () => sheet.evaluate((e) => ({ over: e.scrollHeight > e.clientHeight, shown: getComputedStyle(e, '::after').content !== 'none' }));
     check(same(await cue(), { over: true, shown: true }), `at the top: ${JSON.stringify(await cue())}`);
     await tall(page, '.account-sheet button', 'small screen', check);
-    // The cue lets a tap through to what is under it, and goes away at the end.
-    check(await sheet.evaluate((e) => getComputedStyle(e, '::after').pointerEvents) === 'none', 'the cue takes taps');
+    // A tap on the cue scrolls on. It never answers, also when a button is under it.
+    await page.waitForTimeout(400); // the sheet slides in
+    await page.mouse.click(160, 552);
+    check(await sheet.count() === 1 && await sheet.evaluate((e) => e.scrollTop) > 100, 'a tap on the cue does not scroll on');
+    // The cue goes away at the end.
     await sheet.evaluate((e) => { e.scrollTop = e.scrollHeight; });
     await page.waitForTimeout(200);
     check(!(await cue()).shown, 'the cue stays at the end');
@@ -481,6 +491,120 @@ export const accountSections = [
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForTimeout(200);
     check(same(await cue(), { over: false, shown: false }), `on a tall screen: ${JSON.stringify(await cue())}`);
+  }),
+
+  section('a small screen: one tap on the arrow never adds the progress to the other account', async ({ go, check }) => {
+    const A = 'a@example.com'; const B = 'b@example.com';
+    const page = await go({ state: { ...stateOf({ lang: 'nl', syncOn: false, syncOwner: A, syncEmail: A }), events: [{ id: 'e1', date: '2026-12-24', type: 'other', text: 'Salary talk', reflection: null }] } });
+    await page.setViewportSize({ width: 320, height: 568 });
+    await settings(page);
+    await page.locator('.sync-card input[type=email]').fill(B);
+    await page.locator('.sync-card [data-role="send"]').click();
+    await page.locator('.sync-card [data-role="code"]').fill('123456');
+    await page.locator('.sync-card [data-role="verify"]').click();
+    await page.locator('.account-sheet').waitFor();
+    await page.waitForTimeout(600);
+    await page.mouse.click(160, 552);
+    await page.waitForTimeout(1500);
+    const row = await page.evaluate((b) => JSON.stringify(JSON.parse(localStorage.getItem('__rows') || '{}')[b] || null), B);
+    check(!row.includes('Salary'), 'the row of B holds progress of A');
+    check(await page.locator('.account-sheet').count() === 1, 'the tap answered the question');
+  }),
+
+  section('the strip with the arrow: every tap on it scrolls on and chooses nothing', async ({ go, check }) => {
+    const page = await go({ state: stateOf({ syncOn: false }) });
+    // Every click that reaches a button, also one that the sheet would ignore.
+    await page.evaluate(() => { window.__hits = []; document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) window.__hits.push(b.dataset.answer || b.textContent); }, true); });
+    const sheet = page.locator('.account-sheet');
+    const frames = () => page.evaluate(() => new Promise((r) => { requestAnimationFrame(() => requestAnimationFrame(r)); }));
+    const scrollTo = async (y) => { await sheet.evaluate((e, v) => { e.scrollTop = v; }, y); await frames(); };
+    const ADDRESSES = { short: ['a@example.com', 'b@example.com'], long: ['anna.verylongname@example.com', 'bernard.anotherlongname@example.com'] };
+    const SIZES = [[320, 568], [320, 640], [360, 560], [375, 553], [390, 844], [414, 896]];
+    let strips = 0; let taps = 0; const bad = [];
+    for (const lang of ['nl', 'en']) {
+      await page.evaluate((l) => window.__app.updateSettings({ lang: l }), lang);
+      for (const [width, height] of SIZES) {
+        await page.setViewportSize({ width, height });
+        for (const known of [true, false]) {
+          for (const [len, [owner, email]] of Object.entries(ADDRESSES)) {
+            const where = `${lang} ${width}x${height} ${known ? 'known' : 'unknown'} ${len}`;
+            await page.evaluate(async (q) => { const { askWhose } = await import('./src/ui/accountconfirm.js'); askWhose(window.__app, q); }, { email, owner: known ? owner : '', stored: false });
+            await page.waitForTimeout(350); // the sheet slides in
+            const box = await sheet.evaluate((e) => { const r = e.getBoundingClientRect(); return { left: r.left, width: r.width, bottom: r.bottom, end: e.scrollHeight - e.clientHeight }; });
+            const points = [0.02, 0.25, 0.5, 0.75, 0.98].flatMap((f) => [2, 16, 31].map((up) => [box.left + f * box.width, box.bottom - up]));
+            if (box.end > 2) {
+              strips += 1;
+              // At every scroll position with a strip, nothing but the sheet is under a finger there.
+              for (let y = 0; y < box.end - 2; y += 12) {
+                await scrollTo(y);
+                const under = await page.evaluate((ps) => ps.map(([x, py]) => document.elementFromPoint(x, py)).filter((e) => !e.matches('.account-sheet')).map((e) => e.closest('button')?.dataset.answer || e.className || e.tagName), points);
+                if (under.length) { bad.push(`${where} at ${y}: under the strip is ${under[0]}`); break; }
+              }
+              // The strip lies at the lower edge also near the end, where it could come to rest higher up.
+              await scrollTo(box.end - 3);
+              const above = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('button')?.dataset.answer || '', [box.left + box.width / 2, box.bottom - 40]);
+              if (above !== 'no') bad.push(`${where}: near the end the strip is not at the lower edge`);
+              // Real taps, at the top and just before the end.
+              for (const y of [0, Math.max(0, box.end - 4)]) {
+                for (const [x, py] of points) {
+                  await scrollTo(y);
+                  const from = await sheet.evaluate((e) => e.scrollTop);
+                  await page.mouse.click(x, py);
+                  taps += 1;
+                  if (await sheet.count() !== 1) { bad.push(`${where}: a tap at ${Math.round(x)},${Math.round(py)} answered`); break; }
+                  if (await sheet.evaluate((e) => e.scrollTop) <= from) { bad.push(`${where}: a tap at ${Math.round(x)},${Math.round(py)} does not scroll on`); break; }
+                }
+                if (await sheet.count() !== 1) break;
+              }
+            }
+            if (await sheet.count()) { await sheet.locator('[data-answer="no"]').evaluate((b) => b.focus({ preventScroll: true })); await page.keyboard.press('Escape'); }
+          }
+        }
+      }
+    }
+    const hits = await page.evaluate(() => window.__hits);
+    check(hits.length === 0, `${hits.length} taps reached a button (${[...new Set(hits)].join(', ')})`);
+    check(bad.length === 0, `${bad.length} failures, first: ${bad.slice(0, 3).join(' | ')}`);
+    check(strips > 0, 'no screen showed a strip');
+    console.log(`     strip grid: ${strips} of 48 sheets with a strip, ${taps} taps`);
+  }),
+
+  section('no choice answers the tap that opened the question, nor one that stops a scroll', async ({ go, check }) => {
+    const page = await go({ state: stateOf({ syncOn: false }) });
+    const sheet = page.locator('.account-sheet');
+    const ask = () => page.evaluate(async () => { const { askWhose } = await import('./src/ui/accountconfirm.js'); window.__answer = undefined; askWhose(window.__app, { email: 'b@example.com', owner: 'a@example.com', stored: false }).then((v) => { window.__answer = v; }); });
+    const middle = async (answer) => { const r = await sheet.locator(`[data-answer="${answer}"]`).boundingBox(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+    const open = () => sheet.count();
+    // Tall screen: a finger that is on its way when the sheet appears.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await ask();
+    await page.mouse.click(...await middle('fresh'));
+    check(await open() === 1, 'the tap that came with the sheet chose');
+    if (await open()) {
+      await page.waitForTimeout(600);
+      await page.mouse.click(...await middle('fresh'));
+      await page.waitForTimeout(100);
+      check(await open() === 0 && await page.evaluate(() => window.__answer) === 'fresh', 'a tap on a sheet that stands still does not choose');
+    }
+    // Small screen: the tap that stops a scroll, and a scroll under a finger that is already down.
+    await page.setViewportSize({ width: 320, height: 568 });
+    await ask();
+    await page.waitForTimeout(600);
+    await sheet.evaluate((e) => new Promise((r) => { e.addEventListener('scroll', () => setTimeout(r, 0), { once: true }); e.scrollTop = e.scrollHeight; }));
+    await page.mouse.click(...await middle('no'));
+    check(await open() === 1, 'a tap at the end of a scroll chose');
+    if (!(await open())) return;
+    await page.waitForTimeout(600);
+    await page.mouse.move(...await middle('no'));
+    await page.mouse.down();
+    await sheet.evaluate((e) => new Promise((r) => { e.addEventListener('scroll', () => setTimeout(r, 0), { once: true }); e.scrollTop -= 3; }));
+    await page.mouse.up();
+    check(await open() === 1, 'a tap during a scroll chose');
+    if (!(await open())) return;
+    await page.waitForTimeout(600);
+    await page.mouse.click(...await middle('no'));
+    await page.waitForTimeout(100);
+    check(await open() === 0 && await page.evaluate(() => window.__answer) === 'no', 'Cancel does not answer a sheet that stands still');
   }),
 
   section('erase everything: signs out, and leaves nothing of a person on the device', async ({ go, check }) => {

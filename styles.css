@@ -602,13 +602,15 @@ input[type="password"], input[type="text"], input[type="search"], input[type="da
 .account-sheet h2, .account-sheet p { overflow-wrap: anywhere; }
 .account-sheet-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 8px; }
 .account-sheet-actions .btn { width: 100%; }
-/* On a small screen: a strip with an arrow at the lower edge says that there are more choices. Taps go through, it
-   takes no height of its own, and a focused button scrolls clear of it. */
+/* On a small screen: a strip with an arrow at the lower edge says that there are more choices. A tap on it scrolls
+   on and never reaches the button under it (accountconfirm.js). It takes no height of its own, and a focused button
+   scrolls clear of it. The negative lower margin keeps it at the lower edge also near the end: without it the strip comes
+   to rest above the sheet's padding, higher than where a tap on it is caught. */
 .account-sheet { scroll-padding-bottom: 48px; }
 .account-sheet.more::after {
   content: '\2193'; position: sticky; bottom: calc(-24px - env(safe-area-inset-bottom)); flex: none; align-self: stretch;
-  display: flex; align-items: center; justify-content: center; height: 32px; margin: -40px -24px 0;
-  background: var(--card); border-top: 1px solid var(--hairline); color: var(--heading); font-weight: 600; pointer-events: none;
+  display: flex; align-items: center; justify-content: center; height: 32px; margin: calc(-16px + env(safe-area-inset-bottom)) -24px calc(-24px - env(safe-area-inset-bottom));
+  background: var(--card); border-top: 1px solid var(--hairline); color: var(--heading); font-weight: 600; cursor: pointer;
 }
 /* The sign-in code card: a long address wraps instead of scrolling sideways. */
 .sync-code-sent { overflow-wrap: anywhere; }
