@@ -323,12 +323,12 @@
  ],
  "sizes": {
   "src/content/courses/perf/dashboards.nl.js": {
-   "raw": 218598,
-   "gzip": 61516
+   "raw": 218629,
+   "gzip": 61526
   },
   "src/content/courses/perf/dashboards.en.js": {
-   "raw": 214590,
-   "gzip": 59485
+   "raw": 214638,
+   "gzip": 59507
   },
   "src/content/courses/pictures/perf.dashboards.js": {
    "raw": 52071,
@@ -348,7 +348,7 @@
   }
  },
  "total": {
-  "raw": 568489,
-  "gzip": 154346
+  "raw": 568568,
+  "gzip": 154378
  }
 }

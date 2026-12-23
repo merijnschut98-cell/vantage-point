@@ -350,7 +350,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Made-up situation. The production manager of a parts manufacturer tells you and your project lead: “Put everything about the presses on it. I do not want to miss anything.” Your project lead asks you to take the talk.',
+        scene: 'Made-up situation. The production manager of a parts manufacturer tells you and your project lead: “Put everything about the presses on it. I do not want to miss anything.” Your project lead asks you to answer.',
         ask: 'What do you say?',
         model: 'Not wanting to miss anything is fair. May I go back to last week? What choice did you make about the presses, and what did you wish you knew first? We turn that into a few questions and give each a number. The rest goes on a list for a report, so nothing gets lost.',
         rubric: ['Acknowledges the fear of missing something', 'Asks about a recent decision', 'Says what happens to the rest'],

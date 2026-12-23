@@ -339,7 +339,7 @@ export default {
           why: '60 − 10 = 50 working minutes; 50 / 2 = 25 parts.',
         },
         {
-          q: 'What does SQDC stand for on a performance board?', hint: 'They are four words; the first is about safety.',
+          q: 'What does SQDC stand for on a performance board?', hint: 'Each letter is a row on the board. What does a team look at every day, from top to bottom?',
           options: [
             'Speed, quantity, downtime, cost',
             'Safety, quantity, demand, capacity',
