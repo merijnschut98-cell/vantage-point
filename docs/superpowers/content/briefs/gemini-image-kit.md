@@ -16,8 +16,14 @@ One primer per Gemini chat, then one short request per picture. The primer fixes
 | Scenes eng.process.buffers, eng.process.debottleneck | **next** |
 | Scenes eng.spc (16) | prompts ready, not started |
 | Scenes eng.reliability (16) | prompts ready, not started |
+| Scenes perf.data (16) | prompts ready, not started |
+| Scenes perf.kpis (16) | prompts ready, not started |
+| Scenes perf.goals (20) | prompts ready, not started |
+| Scenes perf.variation (12) | prompts ready, not started |
+| Scenes eng.maintenance (16) | prompts ready, not started |
+| Scenes eng.safety (16) | prompts ready, not started |
 | Read-card pictures (4 one-offs, below) | prompts ready, not started |
-| Scenes for the other 41 modules (688 lessons) | prompts still to write |
+| Scenes for the other 35 modules (592 lessons) | prompts still to write |
 | Badges | later, with their own primer |
 
 ## Primer (paste first, with `look-and-feel/wolf-sit.png` attached)
@@ -192,6 +198,144 @@ Check: as above.
 | availability | A tractor stopped in the middle of a field, engine cover open, a lone toolbox on the ground and a farm lane stretching to a distant barn. |
 | spares | A caged stores area with large electric motors and gearboxes on pallets under plastic covers, a pallet truck parked at the side. |
 | lcc | A much-repaired old lathe with welded patches beside a new machine still strapped to its wooden transport pallet on a loading floor. |
+
+Check: as above.
+
+### perf.data (16 lessons)
+
+| Lesson | Request |
+|---|---|
+| record | A spike on a workshop counter holding a thick pile of small blank job slips, one fresh slip lying beside it with a stub of pencil. |
+| routine | A simple clipboard hanging from a hook beside a machine, a short pencil tied to it on a string, the blank sheet smudged and curled from daily use. |
+| method | A sample bottle clamped to a long pole, filled with cloudy water, resting on the stone edge of a canal. |
+| burden | A wooden wheelbarrow piled so high with ring binders and loose blank papers that some have slid off onto a workshop floor. |
+| error | A stone sundial in a garden standing on a pedestal that has sunk crooked, its plain dial tilted to one side, no markings. |
+| twoway | A farm porch with rubber boots standing in pairs on a low rack, one place empty and a single odd boot lying apart on the floor. |
+| goodenough | A dry-stone field wall built of rough, irregular stones, standing sound and level along the edge of a meadow. |
+| ratings | Three large pumpkins on a trestle table at a village show, a plain ribbon rosette pinned beside one of them. |
+| path | A run of old wooden troughs passing water from one to the next down a slope, a little spilling at every joint into a half-filled tub at the end. |
+| extract | A wooden card catalogue cabinet with one long drawer pulled out and a handful of blank cards lifted from it onto the top. |
+| reconcile | A workbench with bolts and nuts paired off in a neat line, three bolts without nuts left over at one end. |
+| corrections | A broken pottery bowl mended with a bright golden seam, standing on a potter's bench so the repair shows clearly. |
+| average | A greenhouse bench with a row of identical pots, the young plants in them of very different heights. |
+| summary | Freshly caught fish laid out from smallest to largest on a wet quay board, a net with a few more still in it beside them. |
+| mix | A chopping block with a small heap of thin split kindling on one side and several huge knotted stumps waiting on the other. |
+| blindspot | A wide, calm river with one jagged rock lying just below the surface, a small empty boat moored upstream of it. |
+
+Check: as above.
+
+### perf.kpis (16 lessons)
+
+| Lesson | Request |
+|---|---|
+| steer | The tiller of a small sailing boat and a thin ribbon fluttering on the rigging, open water ahead. |
+| choose | A garden sieve on a potting bench holding a few large stones, the fine grit fallen through into a heap below. |
+| basket | A sturdy three-legged milking stool standing level on the uneven brick floor of a barn. |
+| prune | A grapevine on wires in winter, one half neatly pruned and the other still a dense tangle, the cut canes in a pile. |
+| chain | A sheaf of wheat, a small stone hand mill, a bowl of flour and a fresh loaf in a row on a bakery table. |
+| findlead | A tray of sprouting seed potatoes on a shed windowsill, bare ploughed soil waiting outside. |
+| predict | An old brass barometer with a blank dial hanging beside a window, dark clouds building over the fields outside. |
+| activity | A small motor boat with its outboard churning the water hard while its rope is still tied to the mooring post. |
+| drivers | Several hillside brooks joining one after another into a single broad river, seen from high above. |
+| tree | A large bare oak in winter, its trunk dividing into a few heavy limbs and then into ever finer branches. |
+| shape | A kitchen garden bed raked lightly all over, except for one spot where a deep hole has been dug with a spade standing in the earth beside it. |
+| strategymap | A line of stepping stones across a shallow river, one stone in the middle tipped and awash. |
+| meaning | Two round clocks on neighbouring posts of a railway platform, their plain faces without numbers, the hands clearly showing different times. |
+| kpicard | A wooden brick mould on a brickyard bench with a row of identical fresh bricks drying beside it. |
+| change | An old weathered stone road marker and a new white post standing side by side on a country verge, neither with any lettering. |
+| dictionary | A plain brass measuring rod without markings resting in a velvet-lined wooden case, a small key in its lock. |
+
+Check: as above.
+
+### perf.goals (20 lessons)
+
+| Lesson | Request |
+|---|---|
+| smart | A sturdy new ladder leaning neatly against a blank barn wall, while the open hayloft door is in the other wall round the corner. |
+| targets | A high-jump bar set at a modest height on a village sports field, a soft mat behind it and a worn run-up in the grass. |
+| stretch | A folded blank map and a compass resting on a tree stump at the edge of an unfamiliar, misty forest. |
+| deming | A shallow wooden tray full of white beads mixed with some red ones, a paddle drilled with rows of holes lying across it. |
+| linesight | A long straight harbour pier leading the eye to a lighthouse at its far end. |
+| translate | The wooden gearing inside an old windmill, one great toothed wheel driving a much smaller one. |
+| hoshin | A worn leather ball lying midway between two benches that face each other across a brick factory yard. |
+| ownership | A neglected allotment plot, rows neatly marked out with pegs and string but overgrown with weeds inside them. |
+| onepage | An architect's scale model of a whole farmstead, house, barn and fields, on a single wooden board. |
+| ogsmrun | Two chairs drawn up side by side to a table with one large blank sheet of paper, sharpened pencils and a ruler. |
+| ogsmfit | Three quite different old keys lying on a doorstep below a single iron lock in a weathered door. |
+| ogsmtest | A freshly painted garden gate standing closed in an open field, with no fence on either side of it. |
+| okrbasics | A heathland path with three stone cairns along it, leading towards a church tower in the distance. |
+| okrwrite | A young sunflower tied to a tall cane, a strip of cloth knotted on the cane well above its head. |
+| okrstretch | An apple tree with a full basket under the low branches and a few bright apples left right at the very top. |
+| okrpay | A painted stage backdrop of a spotless factory, seen at an angle so the bare wooden struts propping it up show behind. |
+| wig | A glass lantern with a steady flame standing on a windy quay, dry leaves whirling around it. |
+| wigrun | A blank chalk scoreboard with wooden pegs beside a village sports pitch, a box of chalk on the shelf below. |
+| wigfit | An iron hand pump in a farmyard with water pouring from its spout into a half-filled bucket. |
+| wiglast | Empty, weathered wooden stocks standing on a village green. |
+
+Check: as above.
+
+### perf.variation (12 lessons)
+
+| Lesson | Request |
+|---|---|
+| normal | A mill pond covered in small uneven ripples around a clump of reeds, no two alike. |
+| readchart | A country lane between two hedges with a narrow sheep track wandering from side to side within them, and in one place straying through a gap. |
+| signals | One beacon fire burning bright on a far hilltop across a moor dappled with soft cloud shadows. |
+| culture | A workshop break table with chairs drawn round it in a loose circle, mugs of coffee still steaming on it. |
+| fair | Two identical vegetable beds side by side, one in full sun and one lying in the shadow of a tall barn. |
+| regress | An empty rope swing hanging from a high branch, caught far out to one side of its resting place. |
+| smallcounts | A tiny dinghy tossed high on choppy water next to a heavy cargo ship lying perfectly steady. |
+| boardcompare | The sawn end of a large log in a timber yard, its growth rings some very wide and some very narrow. |
+| react | Three tall iron levers in an old railway signal box, one pulled forward and two standing upright. |
+| nextdata | A closed pair of binoculars lying on a windowsill in front of a perfectly clear view of a nearby farm. |
+| threshold | A brick sump pit with a small pump and a float switch, the water just risen to the height of the float. |
+| pressure | A red lifebuoy with a neatly coiled line hanging ready on its post at a quay, a storm gathering over the sea. |
+
+Check: as above.
+
+### eng.maintenance (16 lessons)
+
+| Lesson | Request |
+|---|---|
+| strategies | A worn-out yard broom beside its new replacement, leaning at the open door of a boiler house with a large boiler inside. |
+| failure | A snapped drive belt hanging from the pulleys of a machine that otherwise looks brand new. |
+| condition | A small vibration sensor with its cable fixed to the bearing housing of a large industrial fan. |
+| pmreview | A row of removed air filter elements on a bench, most of them still almost clean, beside a stack of unopened boxes. |
+| tpm | A well-kept filling machine with a brush, cleaning cloth and oil can hanging ready on pegs at its side. |
+| cilt | A close view of the oil level sight glass on a gearbox, a green painted band beside it and the oil standing inside the band. |
+| amsteps | A short steel stair of seven treads with handrails leading up to a clean, freshly painted machine platform. |
+| pillars | A broad open barn roof resting on eight sturdy timber posts, one bale of hay beneath it. |
+| cmms | A few pumps and valves waiting in a line on a workshop rack, each with a blank card tag tied to it. |
+| planning | A closed pump on its base with a lifting sling, new gaskets, bolts and spanners laid ready on a clean cloth in front of it. |
+| stores | An open tote box on a storeroom counter, each compartment holding one part of a repair: seals, a bearing, bolts and a filter. |
+| shutdown | A tall process column wrapped in scaffolding with a mobile crane beside it and no steam from any stack. |
+| metrics | A mechanical stopwatch with a blank face hanging by its cord from the frame of a stopped conveyor. |
+| workmix | A long workbench, one half with a repair neatly laid out in order, the other strewn with hurriedly pulled parts and oily rags. |
+| kpiset | A brass beam balance standing level on a workshop desk, a few small weights in each pan. |
+| cost | A wooden abacus on a planner's desk beside a worn pump shaft, a window looking onto the plant behind. |
+
+Check: as above.
+
+### eng.safety (16 lessons)
+
+| Lesson | Request |
+|---|---|
+| risk | A clear workshop walkway with the power cables carried safely overhead in a tray, a coiled floor cable lying put away at the side. |
+| lmra | A flat roof glistening wet after rain, a guard rail along its edge and the roof hatch still closed. |
+| bowtie | Several slices of holed Swiss cheese standing upright one behind another on a wooden board, their holes not lining up. |
+| change | A machine newly moved on a factory floor, its old outline still visible, fresh yellow walkway lines painted beside the faded old ones. |
+| loto | A rotary isolator handle on a grey cabinet turned to off, a red lockout hasp and padlock through it with a blank tag. |
+| nen3140 | A closed and locked grey switch cabinet in a substation room, a yellow and black line painted on the floor in front of it. |
+| permit | A steel frame set up for welding behind a welding curtain, a fire blanket, a bucket of sand and the torch at rest beside it. |
+| arcflash | A heavy protective hood with a dark visor and thick gloves lying on a bench, closed switchgear cabinets behind. |
+| guarding | A packaging machine with its clear hinged guard doors closed over the moving parts. |
+| machinerisk | A press with two slim light curtain posts standing a clear distance out in front of its tool area. |
+| safetyfunction | A robot arm standing still inside its cell, the cell door open and the interlock switch clearly visible on the door frame. |
+| modify | Two older presses newly linked by a short conveyor between them, inside one shared guard fence. |
+| incidents | A heavy spanner lying in the middle of an empty marked walkway below a high steel platform. |
+| investigate | A cutting blade housing tucked awkwardly behind a tangle of pipes on a machine, a fresh blade in its sleeve on the floor below. |
+| indicators | A large wing mirror on a parked lorry, reflecting the empty road already travelled. |
+| culture | A neat paved path round a lawn, and a well-worn shortcut of bare earth cutting straight across the grass. |
 
 Check: as above.
 
