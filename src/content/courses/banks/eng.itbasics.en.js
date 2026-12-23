@@ -74,7 +74,7 @@ export default {
       id: "b7",
       topic: "network",
       level: 3,
-      source: { lesson: "eng.itbasics.segment", quote: "OT puts availability and safety first: a PLC that stops or switches wrongly costs production or worse." },
+      source: { lesson: "eng.itbasics.segment", quote: "OT puts availability and safety first: a PLC that stops or acts wrongly costs production or worse." },
       kind: "best",
       q: "A consultant offers to run an active vulnerability scan over the packaging line network on a Tuesday afternoon while the line is running, as they do in offices. What is the best answer?",
       options: ["Agree on a planned stop, try it on a spare controller first, and have the OT engineer watch the PLCs","Allow it at the lowest scan speed, which keeps the load on the controllers negligible","Decline the scan: old controllers do not cope with it, so the risks stay unknown","Run it at night instead, when the load on the line is lower and fewer operators are around to be disturbed"],

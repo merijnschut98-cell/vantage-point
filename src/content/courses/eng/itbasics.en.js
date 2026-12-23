@@ -24,7 +24,7 @@ export default {
           "title": "Addresses and subnets",
           "teach": [
             "Every device on a network has an IP address (Internet Protocol address): a number such as 10.20.5.40, four numbers from 0 to 255. It works like a house number: messages, called packets, are sent to that address.\n\nIn factories you almost always see addresses that start with 10, with 172.16 to 172.31, or with 192.168. Those are private addresses from the standard RFC 1918: they work inside the company network, not on the internet.",
-            "A LAN (local area network) is the network inside one building or site: cables, switches and Wi-Fi. A switch is the box with rows of network ports that connects devices in the same LAN to each other.\n\nA subnet is a block of addresses that belong together. 10.20.5.0/24 means: the first three numbers are fixed, the last one varies. That is 256 addresses, of which 254 can be used for devices; the first and the last are reserved."
+            "A LAN (local area network) is the network inside one building or site: cables, switches and Wi-Fi. A switch is the box with many network ports that connects devices in the same LAN to each other.\n\nA subnet is a block of addresses that belong together. 10.20.5.0/24 means: the first three numbers are fixed, the last one varies. That is 256 addresses, of which 254 can be used for devices; the first and the last are reserved."
           ],
           "why": [
             "A message has to know exactly where to go, so every device gets its own number. Private addresses are not passed on across the internet, so any company can reuse the same numbers inside its own network.",
@@ -108,6 +108,7 @@ export default {
           "why": "Addresses that start with 192.168 are private: they work inside the company network, not on the internet. Many companies use the same numbers, so a visitor from outside needs another, secured way in."
         },
         {
+          hint: 'You type a name, but messages go to a number. So what has to happen?',
           "q": "What does DNS do?",
           "options": [
             "It translates a server name into an IP address",
@@ -316,6 +317,7 @@ export default {
       "said": "What IT says: “Give me source, destination, port and an owner, and I’ll open the rule. ‘Everything open for the supplier’ I won’t do.”",
       "recall": [
         {
+          hint: 'The V stands for virtual: you buy no new cables or boxes. So what does change?',
           "q": "What does a VLAN do?",
           "options": [
             "It encrypts the traffic that crosses the network",
@@ -434,7 +436,7 @@ export default {
         },
         {
           "term": "Port",
-          "def": "Number that says which service on a server you reach, such as 443 for HTTPS or 4840 for OPC UA."
+          "def": "Number that says which service on a server you reach, such as 443 for HTTPS or 4840 for OPC UA; on a switch, a socket for a cable."
         }
       ]
     },
@@ -460,7 +462,7 @@ export default {
           "id": "itot",
           "title": "IT and OT differ",
           "teach": [
-            "IT (information technology) is the office: email, ERP, laptops. OT (operational technology) is the technology that controls physical processes: PLCs, robots, operator screens (HMI), SCADA (the system that monitors and runs a whole installation).\n\nThe priorities differ. IT often puts confidentiality first. OT puts availability and safety first: a PLC that stops or switches wrongly costs production or worse. A virus scan that slows the control PC is a nuisance in the office and a danger on the floor."
+            "IT (information technology) is the office: email, ERP, laptops. OT (operational technology) is the technology that controls physical processes: PLCs, robots, operator screens (HMI), SCADA (the system that monitors and runs a whole installation).\n\nThe priorities differ. IT often puts confidentiality first. OT puts availability and safety first: a PLC that stops or acts wrongly costs production or worse. A virus scan that slows the control PC is a nuisance in the office and a danger on the floor."
           ],
           "why": [
             "In the office a leaked file is the worst case, on the floor a machine that stops or moves wrongly. So each environment needs a different balance in its security."
@@ -524,7 +526,7 @@ export default {
           "id": "modem",
           "title": "The 4G modem as back door",
           "teach": [
-            "What experts discuss: whether the Purdue model still fits now that machines want to send data straight to the cloud. Most keep the levels as a way of thinking, but route such traffic through the DMZ.\n\nTypical failure: a supplier’s 4G modem in the machine cabinet, bypassing every firewall. Sharp question on the floor: “How does the machine builder reach this machine remotely, and who switches that access on and off?”"
+            "What experts discuss: whether the Purdue model still fits now that machines want to send data straight to the cloud. Most keep the levels as a way of thinking, but route such traffic through the DMZ.\n\nTypical failure: a supplier’s 4G modem in the machine cabinet, bypassing every firewall. Sharp question on the floor: “How does the machine builder reach this machine remotely, and who turns that access on and off?”"
           ],
           "why": [
             "Any connection that bypasses the firewall undermines the rest of the design. A supplier’s modem is such a connection, because nobody sees or checks it."
@@ -558,6 +560,7 @@ export default {
           "why": "Patching on the floor needs planning with production and the machine builder. That is why OT security leans heavily on segmentation."
         },
         {
+          hint: 'The office wants to read figures, production wants no visitors at the machines. Where can the copy sit, and who gets where?',
           "q": "The office wants production figures in its reporting. Why does IT put a copy of the historian in a DMZ for that?",
           "options": [
             "So the office has a backup of the historian at another location",
@@ -779,6 +782,7 @@ export default {
       "said": "What the network administrator says: “Every line hangs off one core switch in hall 1. If that goes, the whole plant is blind.”",
       "recall": [
         {
+          hint: 'Suppose one laptop brings in a virus. What stops it if nothing is separated?',
           "q": "What is the biggest risk of a flat network in a plant?",
           "options": [
             "The network gets too slow to handle all machine data",
@@ -1007,6 +1011,7 @@ export default {
       "said": "What IT says: “The MES runs as a VM on the cluster in the server room; the reporting is in Azure.”",
       "recall": [
         {
+          hint: 'Premises means your own building or site. What does that say about the place and about who looks after it?',
           "q": "What does on-premises mean?",
           "options": [
             "The software runs in a cloud provider’s data centre",
@@ -1018,6 +1023,7 @@ export default {
           "why": "On-prem: own room, own hardware, own management. Renting in a provider’s data centre is cloud."
         },
         {
+          hint: 'One physical box, several computers in software. Who then has to divide up what is inside the box?',
           "q": "What does a hypervisor do?",
           "options": [
             "It monitors the temperature and cooling in the server room",
@@ -1134,6 +1140,7 @@ export default {
       "title": "IaaS, PaaS and SaaS",
       "pre": [
         {
+          hint: 'With SaaS you rent the software as a service and it does not run at your site. Who can get at it to renew it?',
           "q": "Your company uses an MES (the production system) as a SaaS service. Who installs the updates of the MES software?",
           "options": [
             "Your own IT department, on a planned weekend",
@@ -1457,7 +1464,7 @@ export default {
             "kind": "faded",
             "text": "A historian makes a backup every 6 hours: at 00:00, 06:00, 12:00 and 18:00. Restoring onto a spare server took 3 hours in the last test, and reconnecting it to the lines another hour.\n\nRPO in the worst case: a crash just before the next backup, so almost 6 hours of data gone.",
             "ask": "What RTO do you actually achieve, and does it fit if production says: “After 2 hours without the historian we lose our quality records”?",
-            "reveal": "Actual recovery time: 3 + 1 = 4 hours. That is 2 hours more than production accepts.\n\nOptions: a second historian running live alongside (more expensive, RTO in minutes), or recording the quality measurements temporarily on paper or locally on the machine during an outage. The decision belongs to production and IT together, with the cost of each option on the table."
+            "reveal": "Actual recovery time: 3 + 1 = 4 hours. That is 2 hours more than production accepts.\n\nOptions: a second historian running live alongside (more expensive, RTO in minutes), or recording the quality measurements temporarily on paper or locally on the machine during an outage. The decision belongs to production and IT together, with the cost of each option written down."
           },
           "ask": [
             "r4"
@@ -1696,7 +1703,7 @@ export default {
             "About 99.5%: the average of the two links in the chain"
           ],
           "answer": "A little lower than the worst link, so just under 99.0%",
-          "hint": "Both links must work: the chance of that is lower than either chance alone.",
+          "hint": "Picture a year with outages of both. When can the operator not work?",
           "why": "You multiply the availabilities: 0.9995 × 0.99 is a little over 0.989. That is slightly below the worst link, because every link can stop the chain."
         },
         {
@@ -1997,7 +2004,7 @@ export default {
         },
         {
           "term": "Table",
-          "def": "Data in rows and columns, with a fixed type of data per column."
+          "def": "Data in rows and columns; in a database each column has a fixed type of data."
         },
         {
           "term": "Row",
@@ -2023,6 +2030,7 @@ export default {
       "title": "Reading a SQL query",
       "pre": [
         {
+          hint: 'Read the line in pieces: what is added up, and, after the last words, per what?',
           "q": "An analyst sends you this line: SELECT reason, SUM(minutes) FROM stops GROUP BY reason. What do you get back?",
           "options": [
             "The total minutes of downtime per reason",
@@ -2055,7 +2063,7 @@ export default {
           "id": "basics",
           "title": "SELECT, FROM and WHERE",
           "teach": [
-            "The basics have three parts. SELECT says which columns you want. FROM says from which table. WHERE filters the rows.\n\nExample: SELECT machine_no, minutes FROM stops WHERE reason = 'changeover'. In words: give machine number and minutes of all stops with reason changeover. Whatever isn’t in the WHERE counts: forget a date filter and you get every changeover since the system existed."
+            "The basics have three parts. SELECT says which columns you want. FROM says from which table. The WHERE clause filters the rows.\n\nExample: SELECT machine_no, minutes FROM stops WHERE reason = 'changeover'. In words: give machine number and minutes of all stops with reason changeover. Whatever isn’t in the WHERE counts: forget a date filter and you get every changeover since the system existed."
           ],
           "why": [
             "Every query answers three questions: which columns, from which table, which rows. What the WHERE does not exclude ends up in the result, so a forgotten filter gives far too many rows."
@@ -2146,6 +2154,7 @@ export default {
           "why": "SUM adds up the values, so the minutes. COUNT gives the number of rows and AVG the average length."
         },
         {
+          hint: 'A plain JOIN looks for a partner in the other table for every line. What happens to a line without a partner?',
           "q": "After a JOIN with the machine table, one machine’s stops are missing. What is the most likely cause?",
           "options": [
             "The database is full and drops the oldest rows",
@@ -2232,7 +2241,7 @@ export default {
           "def": "One question to the database, written in SQL."
         },
         {
-          "term": "WHERE",
+          "term": "WHERE clause",
           "def": "The part of a query that decides which rows count."
         },
         {
@@ -2802,6 +2811,7 @@ export default {
       "said": "What IT says: “The screen is fast, the application server too; the delay is in the database, which is waiting on a report someone is running on the same server.”",
       "recall": [
         {
+          hint: 'Think of a restaurant: the guest asks, the kitchen makes. Who is the guest here, and what happens with what comes back?',
           "q": "What does the client do in the client-server model?",
           "options": [
             "It keeps the company’s data in one central place",
@@ -3311,6 +3321,7 @@ export default {
           "why": "A mapping error gives no error message, only wrong numbers. Booking boxes as pieces gives far too many pieces in stock."
         },
         {
+          hint: 'A message only lands there after repeated attempts. If so many are there after a month, what has not happened?',
           "q": "The error queue of the MES-ERP interface holds 300 messages from the past month. What does that tell you?",
           "options": [
             "Nothing special: an error queue is an archive of old reports",
@@ -3512,6 +3523,7 @@ export default {
       "said": "What IT says: “Five-oh is a major. The completion API changes, so first rebuild the interface in acceptance. Not before peak season.”",
       "recall": [
         {
+          hint: 'The version number has three places, each with its own meaning. Which place changes here?',
           "q": "An update goes from 3.2.4 to 3.2.5. What do you expect under semantic versioning?",
           "options": [
             "Changes that can break interfaces",
@@ -3553,7 +3565,7 @@ export default {
             "Wait until Monday 06:00 and then see whether the lines can start"
           ],
           "answer": "Count back from Monday 06:00, minus the time for restoring and checking",
-          "hint": "Count back from the moment everything has to run again.",
+          "hint": "After choosing to go back, what work still has to be done, and by when must the lines run?",
           "why": "A rollback must be done before the lines start. So you count back from Monday 06:00, minus the time that restoring and checking take."
         },
         {
