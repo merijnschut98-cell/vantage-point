@@ -1,0 +1,628 @@
+// perf.kpis (Nederlands, concept): de vier omgebouwde oude lessen (pm.perform.kpis, tree, kpicard, strategymap) als microlessen. Nog nergens geregistreerd; de herhaalslots staan vast op hun oude index.
+export default {
+  lessons: [
+    {
+      id: 'perf.kpis.steer',
+      gist: 'Een KPI is een cijfer waar iemand op handelt; voorlopende indicatoren laten zien wat je moet doen, achterlopende meten het resultaat achteraf.',
+      title: 'Een paar indicatoren die sturen',
+      pre: [
+        {
+          q: 'Een fabrieksdirecteur heeft 46 KPI’s (kritieke prestatie-indicatoren, de cijfers waarop een bedrijf stuurt) op één dashboard en bekijkt dat elke maand. Wat is het meest waarschijnlijke effect?',
+          options: ['Betere controle, want er wordt geen belangrijk cijfer gemist', 'Niemand weet waarop te handelen, dus er gebeurt weinig', 'Snellere besluiten, want de cijfers staan op één dashboard', 'Betere resultaten, want iedere afdeling voelt zich bekeken'],
+          answer: 'Niemand weet waarop te handelen, dus er gebeurt weinig',
+          why: 'Mensen kunnen op een handvol cijfers sturen. Bij 46 wordt de aandacht zo verdeeld dat de meeste cijfers alleen gelezen worden.',
+        },
+      ],
+      parts: [
+        {
+          id: 'steer',
+          title: 'Sturen of rapporteren',
+          teach: [
+            'Een KPI, kort voor kritieke prestatie-indicator (key performance indicator), is een cijfer waar iemand op handelt. Als niemand iets anders gaat doen wanneer het beweegt, is het een rapportagecijfer, geen KPI.\n\nDat een cijfer dagelijks wordt gemeten of uit een groot systeem komt, verandert daar niets aan.',
+            'Een vuistregel uit de praktijk, geen wet: een team kan sturen op zo’n drie tot zeven cijfers. Een muur van veertig cijfers wordt vooral gelezen; er wordt weinig op gehandeld.\n\nHoe je die paar uit een lange lijst kiest, leer je op het volgende niveau.',
+          ],
+          why: ['Sturen betekent dat er na het kijken iets anders gebeurt. Blijft het werk zoals het was, dan is het cijfer alleen een bericht.', 'Aandacht is beperkt. Bij een handvol cijfers weet iedereen wat er speelt; bij tientallen wordt de aandacht te dun verdeeld.'],
+          simpler: [
+            'Denk aan de weerapp. Zie je regen en pak je een jas, dan doe je iets met wat je leest. Kijk je alleen en blijft je dag hetzelfde, dan was het gewoon nieuws.',
+            'Denk aan koken met veel pannen op het vuur. Op een paar kun je letten en bijsturen. Staat het hele fornuis vol, dan brandt er iets aan terwijl je ergens anders kijkt.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'leadlag',
+          title: 'Voor en achter, kort',
+          teach: [
+            'Een achterlopende indicator meet het resultaat achteraf, zoals de leverbetrouwbaarheid van vorige maand. Een voorlopende indicator beweegt vóór dat resultaat en laat zien wat je nu kunt doen, zoals materiaal dat twee dagen voor de start klaarligt.\n\nAchterlopend zegt of je gewonnen hebt. Voorlopend zegt of je gaat winnen.',
+            'Bij een netbeheerder lopen verloren klantminuten (minuten zonder stroom, opgeteld over alle klanten) achter. Preventief onderhoud (onderhoud voordat iets kapotgaat) dat op tijd is gedaan, loopt voor.\n\nEen weekcijfer dat je vaak ziet is de planningsrealisatie: het aandeel van de geplande klussen dat in die week klaar is gekomen.',
+          ],
+          why: ['Alleen achteraf meten vertelt je te laat hoe het ging. Een cijfer dat eerder beweegt, geeft nog tijd om iets te doen.', 'Met voorbeelden uit het werk herken je sneller welke van de twee je voor je hebt. Een weekcijfer alleen zegt dat nog niet.'],
+          simpler: [
+            'Denk aan afvallen. De weegschaal aan het eind van de maand laat zien wat al gebeurd is. Hoe vaak je deze week beweegt, kun je vandaag nog veranderen.',
+            'Denk aan een bakker. Klachten over oud brood hoort hij pas na de verkoop. Of de oven op tijd aanging, weet hij vroeg in de ochtend, als er nog iets te redden valt.',
+          ],
+          ask: ['r0', 'r3', 'c0'],
+        },
+        {
+          id: 'pair',
+          title: 'Eén cijfer bewaakt het andere',
+          teach: ['Eén cijfer in z’n eentje wordt opgedreven ten koste van wat je niet meet. Werk daarom met gekoppelde indicatoren: twee cijfers die elkaar bewaken, zoals output met kwaliteit, snelheid met veiligheid, kosten met service.\n\nZo zie je het als winst op het ene verlies op het andere betekent.'],
+          why: ['Mensen richten zich op wat geteld wordt. Het tweede cijfer maakt de bijwerking zichtbaar, zodat die niet ongemerkt groeit.'],
+          simpler: ['Denk aan een bezorger die alleen op snelheid wordt afgerekend. Hij zet pakjes bij de verkeerde deur. Tel je de verkeerde bezorgingen ook, dan loont haasten niet meer.'],
+          example: {
+            kind: 'worked',
+            text: 'Een onderdelenfabrikant krijgt klachten van klanten over late leveringen. De plantmanager wil één KPI op het bord: leverbetrouwbaarheid, in % van de orderregels (één product op één klantorder), gemeld in het maandoverleg.\n\nStap 1: houd leverbetrouwbaarheid als achterlopend resultaat en schrijf op wanneer een regel te laat is. Eén eigenaar: de planningsleider.\n\nStap 2: voeg een of twee voorlopende cijfers toe die de teams elke week kunnen bewegen: de planningsnaleving (schedule adherence) op de bottleneck, het aandeel van het geplande werk dat de traagste machine die dag echt deed, en het aandeel orders dat wordt vrijgegeven met al het materiaal op voorraad.\n\nStap 3: zet er first-pass yield naast (op de vloer vaak first time right genoemd), het aandeel stuks dat in één keer goed is zonder herstelwerk, zodat de leverbetrouwbaarheid niet gekocht wordt door onderdelen er snel doorheen te jagen.',
+          },
+          ask: ['r2', 'c2'],
+        },
+        {
+          id: 'views',
+          title: 'Vier invalshoeken',
+          teach: [
+            'Een bedrijf kan op één punt goed scoren en op een ander achterop raken. Daarom publiceerden Robert Kaplan en David Norton in 1992 de balanced scorecard: een kleine set cijfers die een bedrijfsonderdeel vanuit vier invalshoeken bekijkt, zoals een piloot meerdere meters nodig heeft.\n\nElke invalshoek is een vraag. Klant: hoe zien klanten ons? Interne processen: waarin moeten we uitblinken? Leren en groeien: kunnen we blijven verbeteren en waarde maken? Financieel: hoe zien aandeelhouders ons? In 1992 heette leren en groeien nog innovatie en leren.',
+            'Een voorbeeld voor een onderdelenfabrikant met het doel betrouwbaar leveren. Financieel: marge per order. Klant: leverbetrouwbaarheid tegen de gevraagde datum. Interne processen: uitval in de perslijn. Leren en groeien: het aandeel operators dat zelfstandig kan omstellen.\n\nDe cijfers zijn niet nieuw. Nieuw is de vraag: staat er onder elke invalshoek iets? Een invalshoek is een manier van kijken, geen afdeling: interne processen is niet “productie”.',
+          ],
+          why: ['Eén soort cijfer laat één kant zien. Vier vragen dwingen je te kijken naar de kant die langzaam beweegt, zoals vaardigheden.', 'Kaplan en Norton schreven dat de scorecard helpt te zien of een verbetering op de ene plek ten koste van een andere is gekocht. Dat zie je pas als de plekken naast elkaar staan.'],
+          simpler: [
+            'Denk aan een bezoek aan de huisarts. Alleen je gewicht meten zegt weinig. Met bloeddruk, bloedwaarden en conditie erbij zie je hoe het met je gaat.',
+            'Denk aan een schoolrapport met alleen een cijfer voor rekenen. Je weet dan niet hoe taal, sport of samenwerken gaan. De vier invalshoeken zijn de vakken op het rapport.',
+          ],
+          pictures: [
+            {
+              id: 'perf.kpis.steer.four',
+              alt: 'Een doel, betrouwbaar leveren, met eronder de vier invalshoeken van de scorecard, elk met een voorbeeldcijfer.',
+            },
+          ],
+          ask: ['r4', 'c3'],
+        },
+      ],
+      said: 'Wat je hoort in projecten: “Dat is een achterlopend cijfer. Wat kan het team deze week bewegen dat laat zien waar het heen gaat?”',
+      recall: [
+        {
+          q: 'Welke van deze is een voorlopende indicator voor leverbetrouwbaarheid?',
+          options: ['Leverbetrouwbaarheid in % van de orderregels, over vorige maand', 'Aantal klantklachten over te late levering, in het vorige kwartaal', 'Aandeel orders dat wordt vrijgegeven met al het materiaal op voorraad', 'Omzet per maand uit de orders die geleverd zijn'],
+          answer: 'Aandeel orders dat wordt vrijgegeven met al het materiaal op voorraad',
+          why: 'Ontbrekend materiaal zorgt later voor late orders, dus dit cijfer beweegt vóór het leverresultaat. De andere worden achteraf gemeten.',
+        },
+        {
+          q: 'Wat maakt van een cijfer een KPI?',
+          options: ['Het staat al jaren op het dashboard van de directie', 'Iemand handelt erop als het beweegt', 'Het wordt dagelijks als cijfer gemeten en vastgelegd', 'Het komt rechtstreeks uit het ERP-systeem (het centrale systeem voor orders en voorraad)'],
+          answer: 'Iemand handelt erop als het beweegt',
+          why: 'Een KPI is er om te sturen. Een cijfer dat nergens tot actie leidt is informatie, hoe vaak je het ook meet.',
+        },
+        {
+          q: 'Waarom zet je een outputindicator in een paar met een kwaliteitsindicator?',
+          options: ['Om meer KPI’s op het bord te hebben voor het overzicht', 'Zodat de output niet omhoog gaat ten koste van de kwaliteit', 'Omdat auditors twee indicatoren per team eisen bij een audit', 'Zodat het dashboard er evenwichtiger en rustiger uitziet'],
+          answer: 'Zodat de output niet omhoog gaat ten koste van de kwaliteit',
+          why: 'Eén cijfer wordt opgedreven ten koste van wat je niet meet. Het paar laat de bijwerking zien.',
+        },
+        {
+          q: 'Een ploeg bij een netbeheerder plande 240 klussen voor één week, allemaal vastgelegd op de maandag van die week. Op vrijdag waren 180 van die 240 klussen klaar. Wat was de planningsrealisatie van die week (het aandeel geplande klussen dat in die week klaar was), in %?',
+          number: 75,
+          tolerance: 0.5,
+          unit: '%',
+          hint: 'Deel de klussen die klaar waren door de klussen die voor die week gepland stonden.',
+          why: '180 / 240 = 0,75, dus 75% van de klussen die voor die week gepland stonden, is in die week klaargekomen.',
+        },
+        {
+          q: 'Bij welke invalshoek van de balanced scorecard hoort de vraag: kunnen we blijven verbeteren en waarde maken?',
+          options: ['De invalshoek klant', 'De invalshoek financieel', 'De invalshoek interne processen', 'De invalshoek leren en groeien'],
+          answer: 'De invalshoek leren en groeien',
+          why: 'Het gaat om het vermogen om te blijven verbeteren, bijvoorbeeld met vaardigheden en systemen. Klant, financieel en interne processen hebben elk een eigen vraag.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een onderhoudsploeg bij een netbeheerder volgt deze cijfers. Welke meten een resultaat achteraf? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Onderhoudsbeurten die voor deze week zijn ingepland', 'Storingen in de afgelopen maand', 'Aandeel klussen met onderdelen klaar vóór vertrek', 'Verloren klantminuten in het vorige kwartaal', 'Veiligheidsacties die deze week moeten worden afgerond'],
+          answers: ['Storingen in de afgelopen maand', 'Verloren klantminuten in het vorige kwartaal'],
+          why: 'Storingen en verloren klantminuten tellen wat al gebeurd is. De andere drie bewegen eerder en laten zien waar de ploeg deze week iets kan doen.',
+        },
+        {
+          q: 'Een teamleider van een servicedesk wil een negentiende cijfer op het teambord, omdat een klant ernaar vroeg. Niemand in het team weet wat ze bij een daling anders zouden doen. Wat raad je aan?',
+          options: ['Op het bord met een doelwaarde, zodat het team ziet wanneer het rood is', 'Niet meer meten, omdat het team er toch niet op handelt', 'Aan de klant rapporteren en niet op het teambord zetten', 'Een maand op het bord zetten en kijken wie ernaar vraagt'],
+          answer: 'Aan de klant rapporteren en niet op het teambord zetten',
+          why: 'De klant wil het weten, dus rapporteren. Maar niemand handelt erop, dus het is geen KPI voor het team. Een doelwaarde maakt een cijfer nog niet tot iets waar iemand mee stuurt.',
+        },
+        {
+          q: 'Koppel elk cijfer dat een team wil verbeteren aan het cijfer dat je ernaast zet.',
+          kind: 'match',
+          pairs: [
+            ['Klantgesprekken afgehandeld per uur', 'Klanten die binnen een week opnieuw bellen'],
+            ['Klussen afgerond per monteur per dag', 'Onveilige situaties die bij die klussen zijn gemeld'],
+            ['Inkoopprijs per onderdeel', 'Leveringen die te laat of fout binnenkomen'],
+          ],
+          why: 'Bij elk paar laat het tweede cijfer de schade zien die het eerste kan aanrichten: half geholpen klanten, onveilig haasten of goedkoop en slecht geleverd.',
+        },
+        {
+          q: 'Koppel elk cijfer van een onderdelenfabrikant aan de invalshoek van de scorecard.',
+          kind: 'match',
+          pairs: [
+            ['Marge per order', 'Financieel'],
+            ['Leverbetrouwbaarheid tegen de gevraagde datum', 'Klant'],
+            ['Uitval in de perslijn', 'Interne processen'],
+            ['Aandeel operators dat zelfstandig kan omstellen', 'Leren en groeien'],
+          ],
+          why: 'Marge is wat de aandeelhouders zien, leverbetrouwbaarheid wat de klant merkt, uitval hoort bij hoe het werk loopt, en zelfstandig omstellen bij het vermogen om te blijven verbeteren.',
+        },
+      ],
+      situation: {
+        scene: 'De regiodirecteur van een netbeheerder vraagt je “één dashboard met al onze KPI’s” te bouwen. Je telt 32 indicatoren in de maandrapportages. Zijn teamleiders zeggen dat het maandoverleg drie uur cijfers voorlezen is.',
+        ask: 'Wat stel je hem voor?',
+        model: 'Ik zou de 32 in de maandrapportage laten staan, want een deel is verplicht, maar een apart wekelijks teambord voorstellen met vijf cijfers: twee resultaten, zoals verloren klantminuten, en drie voorlopende cijfers die de teams kunnen bewegen, zoals klussen gestart op de geplande dag. Elk met een opgeschreven definitie en één eigenaar. Laten we het zes weken in één team testen en kijken of het overleg korter wordt en de acties duidelijker.',
+        rubric: ['Maakt onderscheid tussen cijfers om te rapporteren en cijfers om op te sturen', 'Stelt een kleine set voor met voor- en achterlopende indicatoren, gedefinieerd en met eigenaar', 'Stelt een korte test in één team voor voordat het breder gaat'],
+        pushback: {
+          lines: ['Alle 32 staan in onze afspraken met de directie en de toezichthouder. Ik kan niet zomaar cijfers schrappen.', 'En mijn teamleiders willen graag alles zien. Waarom zou minder informatie beter zijn?'],
+          model: 'Klopt, er verdwijnt niks: de verplichte cijfers blijven in de maandrapportage. Wat ik voorstel is een apart weekbord met vijf cijfers waar het team op kan handelen, zodat het overleg over acties gaat in plaats van over voorlezen. De volledige rapportage blijft gewoon beschikbaar. Zullen we het zes weken in één team proberen en dan de duur van het overleg en de afgeronde acties vergelijken?',
+          rubric: ['Erkent dat de verplichte cijfers moeten blijven', 'Herhaalt het verschil tussen rapporteren en sturen', 'Stelt een test van zes weken in één team voor, met een manier om die te beoordelen'],
+        },
+      },
+      sayIt: 'Leg een teamleider in 60 seconden het verschil uit tussen een voorlopende en een achterlopende indicator, met één voorbeeld uit zijn werk.',
+      terms: [
+        { term: 'KPI', def: 'Kritieke prestatie-indicator: een cijfer waar iemand op handelt als het beweegt.' },
+        {
+          term: 'Achterlopende indicator',
+          def: 'Meet het resultaat achteraf, zoals de leverbetrouwbaarheid van vorige maand.',
+        },
+        {
+          term: 'Voorlopende indicator',
+          def: 'Beweegt vóór het resultaat en laat zien wat je moet doen, zoals materiaal dat voor de start klaarligt.',
+        },
+        {
+          term: 'Gekoppelde indicatoren',
+          def: 'Twee cijfers die elkaar bewaken, zoals output en kwaliteit, zodat het ene niet ten koste van het andere omhoog kan.',
+        },
+        {
+          term: 'Balanced scorecard',
+          def: 'De set cijfers van Kaplan en Norton vanuit vier invalshoeken: financieel, klant, interne processen, en leren en groeien.',
+        },
+      ],
+    },
+    {
+      id: 'perf.kpis.tree',
+      gist: 'Een KPI-boom deelt een doel op in drivers, tot je bij cijfers komt waar een team wekelijks op kan sturen.',
+      title: 'Van strategie naar de cijfers van een team',
+      pre: [
+        {
+          q: 'Het directiedoel van een netbeheerder is “kortere doorlooptijden voor nieuwe aansluitingen” (doorlooptijd: de kalendertijd van de aanvraag van de klant tot een werkende aansluiting). Een ploeg in het veld vraagt wat dat voor hen betekent. Wat is het nuttigste antwoord?',
+          options: ['Iedere klus sneller doen, zodat de hele keten sneller wordt', 'Het directiedoel, duidelijk herhaald in ieder teamoverleg', 'De cijfers in hun eigen werk die de doorlooptijd bepalen', 'Een link naar het jaarverslag, waarin het doel wordt uitgelegd'],
+          answer: 'De cijfers in hun eigen werk die de doorlooptijd bepalen',
+          why: 'Een team kan alleen bewegen wat in zijn eigen werk zit. Een directiedoel dat harder wordt herhaald, zegt niemand wat hij maandag moet doen.',
+        },
+      ],
+      parts: [
+        {
+          id: 'kinds',
+          title: 'Rekenboom of logische boom',
+          teach: [
+            'Een driverboom heet ook wel een KPI-boom. Nu bouw je hem door tot cijfers die een team elke week kan bewegen.\n\nEr zijn twee soorten. Een rekenboom telt op of vermenigvuldigt exact, dus de takken rekenen de top na. Een logische boom noemt alleen de belangrijkste drivers, zonder formule, zoals “klanttevredenheid hangt af van snelheid, kwaliteit en contact”.',
+            'Gebruik een formule waar het resultaat echt zo ontstaat. Lopen de stappen van een aansluiting na elkaar, dan is de doorlooptijd hun som. Wint één stap een week, dan wint het totaal een week.\n\nVoor klanttevredenheid ken je zo’n formule niet. Dan is een logische boom eerlijker.',
+          ],
+          why: ['Het soort boom bepaalt wat je eruit mag lezen. Pas bij een formule weet je hoeveel het bovenste cijfer meebeweegt.', 'Een formule die niet klopt met hoe het werk gaat, ziet er precies uit en stuurt je toch de verkeerde kant op.'],
+          simpler: ['Denk aan een kassabon en aan een geslaagd feest. De bon kun je regel voor regel natellen. Waarom het feest gezellig was, kun je opnoemen maar niet uitrekenen.', 'Denk aan de reis naar je werk: fietsen, trein en lopen na elkaar. Rijdt de trein sneller, dan ben je precies zoveel eerder binnen.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'factors',
+          title: 'Takken die vermenigvuldigen',
+          teach: [
+            'Bij een onderdelenfabrikant is de goede output van een perslijn per week = beschikbare uren × aandeel van die uren dat hij draait × stuks per draaiuur × aandeel goede stuks.\n\nDe hele boom past op één pagina: bovenaan de goede output, daaronder de vier factoren. De laatste drie zijn de OEE-factoren uit Capaciteit en flow (OEE en de zes grote verliezen).',
+            'In een product telt de relatieve verandering van een factor: hoe groot de stap is vergeleken met waar hij nu staat. En winsten vermenigvuldigen: stijgen de vier takken elk 10%, dan stijgt de top zo’n 46% (1,1 × 1,1 × 1,1 × 1,1 ≈ 1,46).\n\nDe vraag die je stelt: “Als deze tak 10% verbetert, wat gebeurt er dan bovenaan?”',
+          ],
+          why: ['Met de vier factoren onder elkaar zie je dat een slechte week uit verschillende hoeken kan komen, met elk een eigen aanpak.', 'Elke factor werkt door op het product van de andere. Daarom weegt dezelfde stap zwaarder bij een factor die laag staat.'],
+          simpler: ['Denk aan een winkel: de opbrengst hangt af van hoeveel mensen binnenkomen, hoeveel er iets kopen en wat ze uitgeven. Zakt er een, dan zakt alles mee.', 'Denk aan spaarpotten. Een euro erbij in een bijna lege pot is een grote sprong. Dezelfde euro in een volle pot merk je nauwelijks.'],
+          pictures: [
+            {
+              id: 'perf.kpis.tree.press',
+              alt: 'Een rekenboom: goede output van een perslijn per week, met daaronder vier factoren en bij elke factor de afdeling die erover gaat.',
+            },
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'owner',
+          title: 'Een eigenaar per tak',
+          teach: [
+            'In de boom van de perslijn heeft elke tak een logische eigenaar: planning voor de uren, onderhoud voor het draaiaandeel, engineering voor de snelheid, kwaliteit voor het aandeel goed.\n\nEen tak zonder eigenaar staat wel op papier, maar niemand werkt eraan.',
+            'Een team krijgt een cijfer uit zijn eigen tak, geen plakje van het cijfer bovenaan. “Doorlooptijd 20% omlaag” voor elk team is een slogan. “Klussen gestart op de geplande dag van 70% naar 85%” is een teamcijfer.\n\nDoelen van niveau naar niveau vertalen heet doorvertalen (cascading); dat hoort bij Doelen en targets.',
+          ],
+          why: ['Een naam bij de tak zegt wie er deze week naar kijkt. Zonder die naam blijft de boom een plaatje voor een slide.', 'Een ploeg beïnvloedt maar een stuk van het grote resultaat. Op haar eigen stuk kan ze zien of haar werk helpt.'],
+          simpler: ['Denk aan een takenlijst op de koelkast. Staat er bij de vuilnisbak geen naam, dan denkt iedereen dat een ander hem buitenzet, en hij blijft staan.', 'Denk aan een voetbalelftal. “Word kampioen” zegt de keeper weinig over zijn training. “Laat minder ballen door” is iets van hem zelf.'],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'stop',
+          title: 'Toetsen en stoppen',
+          teach: [
+            'Toets de boom met data voordat je erop vertrouwt. Een tak die nauwelijks varieert, kan de schommeling bovenaan niet verklaren. Zoek de tak met het grootste gat ten opzichte van een realistisch niveau, en splits die verder.\n\nEen boom die één keer voor een slide is getekend en nooit getoetst, stuurt niets.',
+            'Stop met opdelen waar een team wekelijks op het cijfer kan handelen. Dieper gaan voegt vakjes toe waar niemand iets mee doet.\n\nOver de precieze diepte verschillen adviseurs van mening; de praktische toets is of iemand er deze week iets mee kan.',
+          ],
+          why: ['Een getekende boom is een vermoeden. Met cijfers per tak zie je waar het resultaat werkelijk van afhangt.', 'De boom verbindt het resultaat met werk. Is die verbinding er, dan kost verder tekenen tijd zonder dat er iets bij komt.'],
+          simpler: ['Denk aan een hoge stroomrekening. Je zoekt niet bij het lampje dat altijd hetzelfde gebruikt, maar bij het apparaat waar het meeste te winnen valt.', 'Denk aan een routebeschrijving. Straat en huisnummer zijn nuttig. Erbij zetten op welke stoeptegel je moet stappen, helpt niemand aankomen.'],
+          example: {
+            kind: 'worked',
+            text: 'Een netbeheerder wil de tijd verkorten van de aanvraag van een klant tot een werkende aansluiting voor kleinverbruikers, zoals woningen en kleine winkels. Gemiddeld is dat 26 weken. De stappen lopen na elkaar, en de data laat zien hoe lang elke stap gemiddeld duurt: intake 3 weken, ontwerp en vergunningen 9 weken, wachten op een ploeg 10 weken, uitvoering 1 week, meter plaatsen 3 weken.\n\nStap 1: omdat de stappen na elkaar lopen, is de doorlooptijd hun som: 3 + 9 + 10 + 1 + 3 = 26 weken. Dat is een rekenboom.\n\nStap 2: zoek de grote takken: wachten op een ploeg (10) en ontwerp en vergunningen (9). In de uitvoering (1) valt weinig te halen.\n\nStap 3: deel “wachten op een ploeg” verder op: is het ploegcapaciteit, of klussen die terugkomen omdat ze niet klaar waren? Geef elke stap één eigenaar en één wekelijks teamcijfer, zoals het aandeel klussen dat door de gereedheidscheck (readiness check) komt: een check dat ontwerp, vergunning en materiaal er zijn voordat er een ploeg wordt ingepland.',
+          },
+          ask: ['r2', 'c1', 'c2'],
+        },
+      ],
+      said: 'Wat je hoort in projecten: “Aan welke tak van de boom zitten we hier eigenlijk te draaien?”',
+      recall: [
+        {
+          q: 'Goede output van een lijn per week = beschikbare uren × aandeel van die uren dat hij draait × stuks per draaiuur × aandeel goede stuks. Nu heeft de lijn 80 beschikbare uren, draait hij 75% daarvan, maakt hij 200 stuks per draaiuur en is 95% van de stuks goed. Een collega zegt: “Het aandeel goed van 95% naar 99% en het draaiaandeel van 75% naar 79% zijn allebei 4 punten, dus ze zijn evenveel waard.” Wat zeg je?',
+          options: ['Klopt: in een product telt elk extra punt even zwaar, welke factor het ook is', 'Nee: het aandeel goed wint meer, want een goed stuk is meer waard dan een uur', 'Nee: de factor die in de formule vooraan staat telt altijd het zwaarst mee', 'Nee: het draaiaandeel wint meer, want 4 op 75 is een grotere stap dan op 95'],
+          answer: 'Nee: het draaiaandeel wint meer, want 4 op 75 is een grotere stap dan op 95',
+          lintOk: 'pinned text of old-calc-rewrites.md: the absolute words are the misconceptions themselves',
+          why: 'In een product telt de relatieve verandering van een factor. Vier punten op een basis van 75 is een grotere stap dan vier punten op een basis van 95, dus het draaiaandeel wint meer. De volgorde van de factoren in de formule maakt niet uit.',
+        },
+        {
+          q: 'De doorlooptijd van een aansluiting is de som van vijf stappen die na elkaar lopen: intake 3, ontwerp en vergunningen 9, wachten op een ploeg 10, uitvoering 1 en meter plaatsen 3 weken. Het wachten op een ploeg wordt gehalveerd en de rest blijft gelijk. Wat gebeurt er met de doorlooptijd?',
+          options: ['Hij daalt precies met wat het wachten op een ploeg verliest: de helft van die stap', 'Hij halveert, want wachten op een ploeg is de grootste stap', 'Hij daalt met de helft van de totale doorlooptijd, dus naar 13 weken', 'Hij verandert niet totdat de andere vier stappen ook beter zijn geworden'],
+          answer: 'Hij daalt precies met wat het wachten op een ploeg verliest: de helft van die stap',
+          why: 'In een somboom beweegt het cijfer bovenaan precies met wat een tak wint of verliest. De helft van tien weken gaat van het totaal af, niet meer en niet minder. Hij halveert niet, want de andere vier stappen blijven zoals ze zijn.',
+        },
+        {
+          q: 'Wanneer stop je met het verder opdelen van een KPI-boom?',
+          options: ['Na drie niveaus, wat het doel ook is', 'Als een team wekelijks op het cijfer kan sturen', 'Als de hele boom nog net op één slide past', 'Als iedere afdeling een eigen tak in de boom heeft'],
+          answer: 'Als een team wekelijks op het cijfer kan sturen',
+          why: 'De boom moet het doel verbinden met iets wat een team kan bewegen. Dieper gaan voegt detail toe waar niemand op stuurt.',
+        },
+        {
+          q: 'Waarom is “doorlooptijd 20% omlaag” een zwak doel voor één ploeg in het veld?',
+          options: ['20% is te weinig om een veldploeg echt anders te laten gaan werken', 'Een plakje van het directiecijfer, geen driver van de ploeg zelf', 'Doorlooptijd is voor één ploeg niet betrouwbaar genoeg te meten', 'Ploegen horen geen eigen doelen te hebben, dat doet de regio'],
+          answer: 'Een plakje van het directiecijfer, geen driver van de ploeg zelf',
+          why: 'Een ploeg beïnvloedt maar een deel van de doorlooptijd. Haar doel moet haar eigen driver zijn, zoals klussen gestart op de geplande dag.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke van deze zijn teamcijfers uit een eigen tak, en geen plakje van het resultaat bovenaan? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Kosten van de fabriek 5% omlaag, op het teambord', 'Minuten ongeplande stops per dienst op de eigen lijn', 'Doorlooptijd 20% omlaag, voor de werkvoorbereiding', 'Aandeel klussen met vergunning en materiaal rond vóór de planning', 'Winstgroei van het bedrijf, voor de ploegen'],
+          answers: ['Minuten ongeplande stops per dienst op de eigen lijn', 'Aandeel klussen met vergunning en materiaal rond vóór de planning'],
+          why: 'Stops op de eigen lijn en de eigen klussen rond krijgen zijn dingen die een team kan bewegen. Kosten, doorlooptijd en winst van het geheel zijn plakjes van het resultaat.',
+        },
+        {
+          q: 'In de boom voor de goede output staat het aandeel goede stuks al een jaar elke week op 97 of 98%, terwijl de weekoutput flink schommelt. Wat zeg je over die tak?',
+          options: ['Hij verklaart de schommeling niet; kijk naar de takken die wel bewegen', 'Hij is stabiel en goed gemeten, dus hem splits je als eerste verder op', 'Hij hoort niet in de formule, omdat hij van week tot week amper verandert', 'Hij is de belangrijkste, omdat de output niet zonder goede stuks kan'],
+          answer: 'Hij verklaart de schommeling niet; kijk naar de takken die wel bewegen',
+          why: 'Een cijfer dat bijna stilstaat kan grote schommelingen niet veroorzaken. Hij blijft wel in de formule staan, want de som heeft hem nodig.',
+        },
+        {
+          q: 'Je hebt een eerste boom getekend. Zet de volgende stappen in de goede volgorde.',
+          kind: 'order',
+          items: ['Haal per tak de cijfers van de afgelopen weken op', 'Zoek de tak met het grootste gat tot een realistisch niveau', 'Splits die tak verder op', 'Geef de onderste tak een eigenaar en een weekcijfer'],
+          why: 'Zonder cijfers weet je niet waar het gat zit, en pas na het splitsen weet je wat de onderste tak is die een eigenaar krijgt.',
+        },
+      ],
+      situation: {
+        scene: 'Bij een onderdelenfabrikant staat op de strategieslide “winstgevend groeien”. In je eerste week zegt een teamleider productie tegen je: “Ik heb geen idee wat wij daaraan bijdragen. Wij maken gewoon onderdelen.”',
+        ask: 'Hoe help je hem de cijfers van zijn team te zien?',
+        model: 'Ik zou samen met hem een simpele boom op het whiteboard tekenen. De winst hangt onder meer af van de kosten per goed stuk. Die hangen af van de output per uur en de uitval (scrap), de stuks die weg moeten omdat ze buiten de maat zijn. Op zijn cel zijn uitval en ongeplande stops wat zijn team beweegt. Dus de cijfers van zijn team kunnen zijn: uitval in % per week en minuten ongeplande stilstand (unplanned downtime) per dienst. Dan zou ik met de data van vorige maand kijken welke van de twee het grootste gat heeft.',
+        rubric: ['Legt stap voor stap de verbinding van de strategie naar zijn team', 'Eindigt bij een of twee cijfers die zijn team kan bewegen', 'Kijkt met data welke tak het zwaarst weegt'],
+        pushback: {
+          lines: ['Leuk getekend, maar de kostprijs wordt bepaald door inkoop en overhead. Mijn uitval is peanuts in dat plaatje.', 'En als ik uitval op het bord zet, gebruikt het management het gewoon om mijn team de schuld te geven.'],
+          model: 'Terecht: inkoop en overhead, de gedeelde kosten zoals kantoor en management, zijn grote takken, en die zijn niet van jou. Uitval is misschien klein, maar het is wel jouw tak. Laten we met de data van vorige maand kijken wat de uitval echt kostte. Is dat te weinig, dan kiezen we de ongeplande stops. En het bord is eerst voor jullie eigen overleg; dat spreken we af met je manager.',
+          rubric: ['Erkent dat andere takken groter zijn en niet van hem', 'Herhaalt waarom zijn team moet sturen op wat het in de hand heeft', 'Stelt voor de kosten met data te checken en af te spreken hoe het bord gebruikt wordt'],
+        },
+      },
+      sayIt: 'Leg in 60 seconden uit hoe een KPI-boom een bedrijfsdoel verbindt met de cijfers van één team.',
+      terms: [
+        {
+          term: 'Rekenboom',
+          def: 'Een KPI-boom waarvan de takken exact optellen of vermenigvuldigen tot het cijfer bovenaan.',
+        },
+        { term: 'Logische boom', def: 'Een KPI-boom die de belangrijkste drivers noemt, zonder exacte formule.' },
+        { term: 'Teamcijfer', def: 'Een cijfer uit de eigen tak van een team, waar het wekelijks op kan handelen.' },
+      ],
+    },
+    {
+      id: 'perf.kpis.kpicard',
+      gist: 'Leg elke KPI vast op een KPI-kaart met een operationele definitie, zodat twee mensen die dezelfde week meten hetzelfde cijfer krijgen.',
+      title: 'Een KPI definiëren zodat niemand discussieert',
+      pre: [
+        {
+          q: 'Twee managers rapporteren de uitval (scrap: stuks die weg moeten omdat ze buiten de maat zijn) van dezelfde lijn in dezelfde week: de een zegt 2,1%, de ander 3,4%. Wat is de meest waarschijnlijke oorzaak?',
+          options: ['Een van beiden heeft zich vergist bij het optellen van de week', 'De lijn had een ongewone week, dus beide cijfers zijn onzeker', 'Het datasysteem is een deel van de productieregistratie kwijt', 'Ze tellen onder één naam iets anders, zoals herstelwerk'],
+          answer: 'Ze tellen onder één naam iets anders, zoals herstelwerk',
+          why: 'De meeste KPI-discussies zijn definitiediscussies: de een telt herstelde stuks (rework) mee als uitval, de ander alleen weggegooide stuks.',
+        },
+      ],
+      parts: [
+        {
+          id: 'card',
+          title: 'De kaart, veld voor veld',
+          teach: [
+            'Een operationele definitie legt vast wat telt, hoe, wanneer en uit welke bron, zodat twee mensen op hetzelfde cijfer komen. Die zet je op een KPI-kaart: één pagina per KPI.\n\nDe velden: naam en besluit (wat je met het cijfer beslist), formule, wat telt mee en wat niet, bron, frequentie, eigenaar, doel en actiegrens, en richting: is hoger of lager beter?',
+            'Een vuistregel uit de praktijk: kun je de kaart niet invullen, dan is het cijfer nog niet klaar voor het bord. Het doel is waar je heen wilt. De actiegrens is het niveau waarop je stopt en een oorzaak zoekt.\n\nDe toets: “Als ik deze kaart aan twee mensen geef, komen ze dan uit dezelfde week op hetzelfde cijfer?”',
+          ],
+          why: ['Eén pagina dwingt je elke keuze op te schrijven die anders in iemands hoofd of in een query blijft zitten.', 'Een leeg veld is een vraag die later in het overleg als ruzie terugkomt. Die zoek je beter nu uit.'],
+          simpler: ['Denk aan een recept. Naast de naam staan de ingrediënten, de hoeveelheden en de oventemperatuur. Laat je iets weg, dan bakt ieder een andere taart.', 'Denk aan een oppasbriefje. Weet de oppas niet wanneer ze je moet bellen, dan is het briefje niet af, hoe netjes de rest ook is ingevuld.'],
+          example: {
+            kind: 'worked',
+            text: 'Een onderdelenfabrikant meldt 96% leverbetrouwbaarheid, maar klanten klagen over late orders. Je leest de query achter het cijfer: regels worden gemeten tegen de laatste nieuwe toezegging, en tellen als op tijd zodra het eerste deel verzonden is. Met verkoop en planning vul je de kaart in. Per veld staat hier wat is ingevuld.\n\nNaam en besluit: leverbetrouwbaarheid: moet de planning ingrijpen?\nFormule: regels volledig op tijd, gedeeld door de regels die aan de beurt waren\nTelt mee: klantorderregels, tegen de eerst bevestigde datum\nTelt niet mee: interne orders\nBron: het ERP-systeem\nFrequentie: elke week\nEigenaar: de planningsleider\nDoel en actiegrens: doel 92%; onder 85% zoeken we de oorzaak\nRichting: hoger is beter\n\nReken je het vorige kwartaal zo opnieuw uit, dan komt het cijfer waarschijnlijk flink lager uit. Dat is het eerlijke startpunt.',
+          },
+          pictures: [
+            {
+              id: 'perf.kpis.kpicard.card',
+              alt: 'Een ingevulde KPI-kaart voor leverbetrouwbaarheid, als tabel met elk veld en wat er is ingevuld.',
+            },
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'ratio',
+          title: 'Teller en noemer',
+          teach: [
+            'De meeste KPI’s zijn verhoudingen: een teller, het getal bovenin, gedeeld door een noemer, de basis eronder. Wat in elk van de twee meetelt, staat op de kaart.\n\nNeem leverbetrouwbaarheid tegen de eerst bevestigde datum. In de teller staan alleen de regels die tegen die datum op tijd waren. Een regel die opnieuw is toegezegd, blijft te laat.',
+            'Verander de noemer en het cijfer beweegt terwijl het werk hetzelfde blijft: uitval per gestart stuk is lager dan uitval per goed stuk.\n\nOEE (overall equipment effectiveness: het deel van de geplande tijd dat goede stuks op volle snelheid opleverde) is het klassieke voorbeeld. Of omstellingen binnen de geplande tijd vallen, kan het cijfer vele punten verschuiven. Capaciteit en flow (OEE eerlijk definiëren, en TEEP) loopt die keuzes door.',
+          ],
+          why: ['Een verhouding stopt twee tellingen in één getal. Wie alleen de uitkomst ziet, merkt niet dat een van beide anders is geteld.', 'Een kleinere of grotere basis verandert de uitkomst zonder dat iemand aan de lijn iets anders heeft gedaan.'],
+          simpler: ['Denk aan een proefwerk. Je cijfer hangt af van je goede antwoorden en van de vragen die meetellen. Haal een lastige vraag weg en je cijfer stijgt.', 'Denk aan een taart die je met meer of minder gasten deelt. De taart blijft gelijk, toch krijgt ieder een ander stuk.'],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'tail',
+          title: 'Het gemiddelde en de staart',
+          teach: ['Gemiddelden verbergen spreiding. Een gemiddelde doorlooptijd (lead time) van 10 dagen kan orders verbergen die 40 dagen wachten.\n\nZet er daarom een percentiel naast: een grens waar een vast deel van de gevallen binnen blijft. Ligt het 90e percentiel op 25 dagen, dan is 90% van de orders binnen 25 dagen klaar.'],
+          why: ['De klant die lang wacht, merkt niets van een mooi gemiddelde. Het percentiel laat zien hoe het met de trage orders gaat.'],
+          simpler: ['Denk aan de rij bij een loket. Gemiddeld valt het mee, omdat de meesten snel aan de beurt zijn. Wie een uur stond, herkent zich niet in dat gemiddelde.'],
+          ask: ['r2', 'c2'],
+        },
+        {
+          id: 'break',
+          title: 'Een breuk in de reeks',
+          teach: [
+            'Verandert een definitie, schrijf dan de nieuwe regel en de datum op de kaart en zet een breuk in de reeks op de grafiek: een notitie op de plek waar de regel veranderde. Zo leest niemand de sprong als beter of slechter werk. Laat een tijd beide versies zien.',
+            'Wat ook misgaat: niemand weet meer wie bepaalde wat er meetelt. Zet daarom op de kaart wie een keuze maakte en wanneer.\n\nOf je een definitie wilt veranderen en hoe je de oude reeks leesbaar houdt, leer je op het volgende niveau.',
+          ],
+          why: ['Zonder notitie ziet de lezer alleen een sprong, en zoekt hij de verklaring bij de mensen die het werk doen.', 'Komt er later een vraag over de regel, dan weet je bij wie je die kunt stellen en waarom het zo is gekozen.'],
+          simpler: ['Denk aan je weegschaal. Koop je een nieuwe die anders aanwijst, dan schrijf je dat in je schriftje. Anders denk je dat je ineens bent aangekomen.', 'Denk aan een potje zonder etiket in de keukenkast. Niemand weet wie het vulde of wanneer, dus niemand durft te zeggen of het nog goed is.'],
+          ask: ['r3'],
+        },
+      ],
+      said: 'Wat je hoort in projecten: “Tegen welke datum meten we eigenlijk: die de klant vroeg, of die wij beloofden?”',
+      recall: [
+        {
+          q: 'Een fabriek verzond vorige maand 400 orderregels. Daarvan gingen 340 volledig op of vóór de eerst bevestigde datum de deur uit. Nog eens 44 waren te laat tegen die datum, maar op tijd tegen een nieuwe toezegging. Wat was de leverbetrouwbaarheid tegen de eerst bevestigde datum, in %?',
+          number: 85,
+          tolerance: 0.5,
+          unit: '%',
+          hint: 'Tel alleen de regels die op tijd waren tegen de eerst bevestigde datum; nieuwe toezeggingen tellen niet mee.',
+          why: '340 / 400 = 0,85. De 44 opnieuw toegezegde regels blijven te laat tegen de eerst bevestigde datum.',
+        },
+        {
+          q: 'Een KPI-cijfer wordt in het overleg elke keer betwist. Wat maakt een operationele definitie mogelijk?',
+          options: ['Het doel kan worden gezet voordat de nulmeting bekend is', 'De KPI kan automatisch worden berekend in het ERP-systeem', 'Twee mensen die dezelfde week meten, krijgen hetzelfde cijfer', 'Iedere afdeling kan de versie gebruiken die bij haar werk past'],
+          answer: 'Twee mensen die dezelfde week meten, krijgen hetzelfde cijfer',
+          why: 'Ze legt vast wat telt, hoe en waarvandaan, zodat het cijfer niet meer afhangt van wie het uitrekent.',
+        },
+        {
+          q: 'De gemiddelde doorlooptijd van een order is 10 dagen, maar sommige klanten wachten meer dan 30. Wat zet je erbij op het bord?',
+          options: ['Hetzelfde gemiddelde, maar dagelijks herberekend in plaats van wekelijks', 'Het 90e percentiel van de doorlooptijd, naast het gemiddelde', 'Een tweede gemiddelde, uitgerekend per klant in plaats van per order', 'De doorlooptijd van de snelste order die in de week is verzonden'],
+          answer: 'Het 90e percentiel van de doorlooptijd, naast het gemiddelde',
+          why: 'Het gemiddelde verbergt de lange wachttijden; het 90e percentiel laat zien hoe lang de trage orders duren.',
+        },
+        {
+          q: 'Vanaf maart tellen geplande omstellingen als verloren tijd in de OEE. Wat doe je op de trendgrafiek?',
+          options: ['Een breuk in de reeks markeren en een tijd beide versies tonen', 'Niks; de trend trekt binnen een paar maanden vanzelf bij', 'Een nieuwe grafiek beginnen en de oude historie van het bord halen', 'De oude reeks laten staan en de nieuwe regel aan het eind van het jaar uitleggen'],
+          answer: 'Een breuk in de reeks markeren en een tijd beide versies tonen',
+          why: 'De daling komt door de definitie, niet door het werk. De notitie voorkomt dat mensen het lezen als slechter presteren.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een kaart voor “onderhoud op tijd” noemt de naam, de formule, wat telt, de bron, de frequentie, de eigenaar en het doel. Een collega zegt dat hij klaar is. Welke velden ontbreken nog? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Het besluit dat het cijfer ondersteunt', 'De grafiek van het afgelopen jaar', 'De actiegrens', 'De lijst van mensen die het cijfer lezen', 'Of hoger of lager beter is'],
+          answers: ['Het besluit dat het cijfer ondersteunt', 'De actiegrens', 'Of hoger of lager beter is'],
+          why: 'Zonder besluit, actiegrens en richting weet niemand waar het cijfer voor dient, wanneer hij moet ingrijpen en welke kant goed is. Een grafiek en een lezerslijst zijn geen velden van de kaart.',
+        },
+        {
+          q: 'Een onderhoudsploeg meet het aandeel werkorders dat op tijd klaar is. Welke keuzes veranderen de noemer van dat cijfer? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Of geannuleerde werkorders meetellen', 'Op welke dag de ploeg het cijfer bespreekt', 'Of spoedklussen zonder planning meetellen', 'Of de grafiek lijnen of staven toont', 'Wie het cijfer uit het systeem haalt'],
+          answers: ['Of geannuleerde werkorders meetellen', 'Of spoedklussen zonder planning meetellen'],
+          why: 'De noemer is de groep werkorders waarover je het aandeel uitrekent. Geannuleerde en ongeplande klussen horen daar wel of niet bij. De dag, de grafiek en de opvrager veranderen de telling niet.',
+        },
+        {
+          q: 'Twee lijnen leveren gemiddeld allebei in 8 dagen. Lijn A heeft een 90e percentiel van 9 dagen, lijn B van 20 dagen. Wat zegt dat?',
+          options: ['Lijn B is gemiddeld trager dan lijn A, dus daar valt de meeste tijd te winnen', 'Bij lijn B is 90% van de orders pas na 20 dagen klaar en bij A na 9', 'Lijn A en B presteren voor de klant gelijk, want het gemiddelde is hetzelfde', 'Bij lijn B wachten sommige klanten veel langer dan bij lijn A'],
+          answer: 'Bij lijn B wachten sommige klanten veel langer dan bij lijn A',
+          why: 'Het percentiel is een grens waar 90% binnen blijft, niet de tijd waarna ze klaar zijn. Bij B ligt die grens veel verder weg, terwijl het gemiddelde gelijk is.',
+        },
+      ],
+      situation: {
+        scene: 'Een verpakkingsconcern vergelijkt de uitval van twee fabrieken: fabriek A rapporteert 1,8%, fabriek B 3,1%. De operationeel directeur van het concern wil dat fabriek B de methodes van fabriek A overneemt. Jij ontdekt dat fabriek A alleen weggegooide stuks telt, gedeeld door gestarte stuks; fabriek B telt ook herstelde stuks (rework: gerepareerd en goedgekeurd) mee, gedeeld door goede stuks. Vorige maand startte fabriek A 100.000 stuks: 1.800 gingen weg en 1.400 werden hersteld.',
+        ask: 'Wat zeg je in het maandoverleg van het concern?',
+        model: 'Ik zou zeggen dat het verschil vooral een definitieverschil is, en dat laten zien: met de regels van fabriek B komt fabriek A uit op zo’n 3,3% (3.200 op 98.200 goede stuks). Dan stel ik één KPI-kaart voor het concern voor, afgestemd met beide plantmanagers, en een breuk in de reeks op beide grafieken. Daarna zijn de echte verschillen de moeite van onderzoeken waard, en kan B nog steeds leren van wat A goed doet.',
+        rubric: ['Laat het definitieverschil zien met cijfers, zonder fabriek A de schuld te geven', 'Stelt één opgeschreven definitie voor, afgestemd met beide fabrieken', 'Houdt het leren tussen de fabrieken op tafel'],
+        pushback: {
+          lines: ['Het concern heeft die definities jaren geleden vastgesteld. Die discussie ga ik nu niet opnieuw openen.', 'Fabriek B zoekt gewoon een excuus om niet te hoeven verbeteren.'],
+          model: 'Ik vraag niet om alles opnieuw te openen, alleen om de opgeschreven regel in beide fabrieken op dezelfde manier toe te passen. Anders jaagt fabriek B op een gat dat deels boekhouding is, en raken de echte lessen van fabriek A ondergesneeuwd in de discussie. Kunnen we het vorige kwartaal voor beide fabrieken met één regel doorrekenen en dat volgende maand samen bekijken?',
+          rubric: ['Erkent dat hij oude discussies niet wil heropenen', 'Herhaalt dat vergelijken één definitie vraagt die overal hetzelfde wordt toegepast', 'Stelt een concrete herberekening voor en een moment om die te bekijken'],
+        },
+      },
+      sayIt: 'Leg in 60 seconden uit waarom twee mensen dezelfde KPI kunnen meten en toch verschillende cijfers krijgen, en hoe een KPI-kaart dat voorkomt.',
+      terms: [
+        {
+          term: 'KPI-kaart',
+          def: 'Eén pagina per KPI met besluit, formule, wat wel en niet meetelt, bron, frequentie, eigenaar, doel, actiegrens en richting.',
+        },
+        {
+          term: 'Noemer',
+          def: 'De basis onder een verhouding, zoals gestarte of goede stuks; als je die verandert, beweegt het cijfer zonder dat het werk verandert.',
+        },
+        {
+          term: 'Percentiel',
+          def: 'Een grens waar een vast deel van de gevallen binnen blijft; bij het 90e percentiel van de doorlooptijd is 90% van de orders binnen die tijd klaar.',
+        },
+        {
+          term: 'Breuk in de reeks',
+          def: 'Een notitie op een trendgrafiek waar een definitie veranderde, zodat de sprong niet wordt gelezen als een verandering in prestatie.',
+        },
+      ],
+    },
+    {
+      id: 'perf.kpis.strategymap',
+      gist: 'Een strategiekaart maakt van de vier invalshoeken een keten van oorzaak-gevolghypotheses; toets die pijlen, want een pijl is een gok.',
+      title: 'Strategiekaarten en de verbanden toetsen',
+      pre: [
+        {
+          q: 'Hoe verbindt de strategiekaart van Kaplan en Norton de vier invalshoeken van de balanced scorecard?',
+          options: ['Als vier losse lijsten, ieder van een andere directeur', 'Als een rangorde van welke invalshoek dit jaar het zwaarst telt', 'Als een tabel met per invalshoek de afdeling die erover gaat', 'Als een keten van oorzaak en gevolg, van leren tot financiën'],
+          answer: 'Als een keten van oorzaak en gevolg, van leren tot financiën',
+          why: 'Vaardigheden en systemen maken betere processen mogelijk, die klanten geven wat ze belangrijk vinden, wat de financiële resultaten drijft.',
+        },
+      ],
+      parts: [
+        {
+          id: 'arrow',
+          title: 'Een pijl is een gok',
+          teach: [
+            'In de les Een paar indicatoren die sturen zag je de vier invalshoeken van de balanced scorecard. Kaplan en Norton verbonden ze tot een strategiekaart (artikel in de Harvard Business Review, 2000; boek Strategy Maps, 2004): leren en groeien maakt betere interne processen mogelijk, die klanten geven wat ze waarderen, wat de financiële resultaten drijft.\n\nElke pijl is een oorzaak-gevolghypothese: een gok dat als het vak aan het begin verbetert, het vak aan het eind volgt.',
+            'Hanne Nørreklit (2000) bekritiseerde dat. Veel pijlen zijn logische verbanden en geen bewezen oorzaken: “lagere kosten geven meer marge” klopt door de rekensom, niet door wat er op de vloer gebeurt. En de vertraging wordt genegeerd: training van dit kwartaal zie je misschien pas een jaar later.\n\nKaplan en Norton verdedigen de kaart als manier om strategie bespreekbaar te maken; critici zeggen dat ze schijnprecisie geeft.',
+          ],
+          why: ['Wie een pijl een gok noemt, vraagt vanzelf wanneer en hoe je gaat zien of hij uitkomt.', 'Een plaatje met pijlen overtuigt snel. De kritiek herinnert je eraan dat tekenen iets anders is dan aantonen.'],
+          simpler: [
+            'Denk aan een goed voornemen: als ik vroeger opsta, ga ik sporten, en dan voel ik me fitter. Het klinkt logisch, maar of elke stap echt volgt, moet je nog zien.',
+            'Denk aan de zin: wie minder uitgeeft, houdt meer over. Op papier klopt dat. Of je machines heel blijven als je minder aan onderhoud uitgeeft, is een andere vraag.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'test',
+          title: 'Een pijl toetsen',
+          teach: [
+            'Een voorbeeld uit de fabriek, als keten van oorzaak naar gevolg. Leren en groeien: operators leren snel omstellen. Interne processen: omstellingen worden korter. Klant: kleinere series en kortere doorlooptijd. Financieel: meer speciale orders met minder voorraad. Elk vak krijgt een maatstaf en een eigenaar. Bij de klant staat op de kaart: pijl hierheen: nog niet getest.',
+            'Toets zo’n pijl door de voorlopende maatstaf over de tijd naast de achterlopende te zetten, met de vertraging die je vooraf noemt. Beweegt het gevolg dan niet mee, dan klopt de pijl niet, of iets houdt het effect tegen.\n\nDe vraag die je stelt: “Welke pijl op deze kaart hebben we ooit met data gecontroleerd?”',
+          ],
+          why: ['Met vakken onder elkaar zie je welke stappen je aanneemt. Een merkteken maakt zichtbaar welke daarvan nog niemand heeft nagekeken.', 'Een vertraging die je achteraf kiest, past bijna altijd ergens. Door haar vooraf te noemen kan de toets ook mislukken.'],
+          simpler: ['Denk aan dominostenen op een rij. Je verwacht dat elke steen de volgende meeneemt. Staat er ergens een te ver weg, dan stopt de rij daar, hoe mooi ze ook staat.', 'Denk aan een nieuwe plant in de tuin die je extra water geeft. Je spreekt met jezelf af wanneer je groei verwacht, en kijkt dan of die er is.'],
+          pictures: [
+            {
+              id: 'perf.kpis.strategymap.map',
+              alt: 'Een strategiekaart in vier vakken, van leren en groeien naar financieel, met bij het klantvak de aantekening dat die pijl nog niet getest is.',
+            },
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'clean',
+          title: 'Opruimen met de kaart',
+          teach: [
+            'De kaart is ook opruimgereedschap. Zet de huidige cijfers erop. Een weescijfer heeft geen pijl naar een strategisch doel: verplaats het naar de rapportage, of schrap het. Een dubbeling zie je als twee maatstaven in één vak hetzelfde meten.',
+            'Voor de scorecard van een bedrijfsonderdeel hoor je grofweg vijftien tot vijfentwintig maatstaven, vaak met een verwijzing naar Kaplan en Norton: een ruwe richtlijn. Dat is voor een managementteam. Een teambord heeft er veel minder nodig, de paar die dat team deze week kan bewegen.',
+          ],
+          why: ['Een cijfer zonder pijl vertelt niets over de strategie, hoe netjes het ook elke maand wordt bijgehouden.', 'Een managementteam overziet de hele keten, een team vooral zijn eigen stuk. Daarom verschilt het aantal.'],
+          simpler: ['Denk aan inpakken voor een reis. Je legt alles naast het doel van de reis. Wat nergens bij hoort blijft thuis, en dubbele spullen haal je eruit.', 'Denk aan een kaart van het hele land en een wandelingetje door de wijk. De grote kaart toont veel; de wandelaar heeft maar een klein stukje nodig.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'gaps',
+          title: 'Gaten en eigen vakken',
+          teach: [
+            'Een gat is het omgekeerde van een weescijfer: een doel zonder enige maatstaf. Niemand ziet dan of het beweegt, dus spreek een maatstaf en een eigenaar af.',
+            'Wat misgaat: een kaart voor de jaarlijkse kick-off die nooit wordt getoetst, en elke directeur die een eigen vak eist. Bouw de kaart vanuit de strategie met het managementteam, niet vanuit de afdelingen. Een afdeling kan eigenaar zijn van een vak; haar andere cijfers blijven in de rapportage.',
+          ],
+          why: ['Een doel waar geen cijfer onder staat, kan jaren op de kaart blijven zonder dat iemand merkt dat er niets gebeurt.', 'Vakken per afdeling geven een organogram met pijlen. Vakken per doel laten zien wat de strategie van wie vraagt.'],
+          simpler: ['Denk aan een boodschappenlijst voor een recept. Staat het hoofdingrediënt er niet op, dan merk je dat pas als je aan tafel wilt.', 'Denk aan een trouwfeest waar elke tante een eigen gang op het menu wil. Iedereen is tevreden, en de maaltijd slaat nergens meer op.'],
+          example: {
+            kind: 'faded',
+            text: 'Het managementteam van een kabelfabriek bespreekt elke maand 31 maatstaven. De strategie: speciale orders met een korte levertijd winnen. Je zet de maatstaven op een strategiekaart: 12 financieel, 4 klant, 13 proces en 2 leren. Negen hebben geen pijl naar een strategisch doel, en de doorlooptijd van speciale orders wordt helemaal niet gemeten.',
+            ask: 'Wat stel je het managementteam voor?',
+            reveal: 'Verplaats de negen weescijfers naar de maandrapportage in plaats van ze te schrappen; sommige zijn nodig voor financiën of de wet. Vul het gat: de doorlooptijd van speciale orders, met het 90e percentiel, met de planningsmanager als eigenaar.\n\nVoeg per pijl waar je op leunt één driver toe, zoals de omsteltijd op de extruder en het aantal operators dat snel omstellen beheerst. Spreek af dat je de pijl van omstellen naar doorlooptijd na twee kwartalen toetst, met de vertraging vooraf benoemd.',
+          },
+          ask: ['r0', 'c2'],
+        },
+      ],
+      said: 'Wat je hoort in projecten: “Die pijl ziet er logisch uit. Heeft iemand ooit gecheckt of het hier ook klopt?”',
+      recall: [
+        {
+          q: 'Op de strategiekaart heeft één doel geen maatstaf op de scorecard. Wat zegt dat?',
+          options: ['Een weescijfer: verplaats het doel naar de maandrapportage', 'Nog niets: een doel krijgt pas een maatstaf als het rood wordt', 'Een gat: voeg er een maatstaf voor toe en spreek een eigenaar af', 'Een fout in de kaart: haal het doel eraf tot het een maatstaf heeft'],
+          answer: 'Een gat: voeg er een maatstaf voor toe en spreek een eigenaar af',
+          why: 'Een doel zonder maatstaf is een gat in het verhaal: niemand ziet of het beweegt. Weescijfers zijn het omgekeerde: maatstaven zonder doel.',
+        },
+        {
+          q: 'Nørreklit schreef een bekende kritiek op de balanced scorecard. Op welk punt richtte die kritiek zich?',
+          options: ['Er staan te weinig financiële maatstaven in voor beursgenoteerde bedrijven', 'Er mogen geen maatstaven buiten de vier invalshoeken in', 'Hij is gemaakt voor dienstverleners en werkt niet in fabrieken', 'De pijlen worden als oorzaken gezien, en vertragingen worden genegeerd'],
+          answer: 'De pijlen worden als oorzaken gezien, en vertragingen worden genegeerd',
+          why: 'Veel pijlen zijn logische verbanden, geen bewezen oorzaken, en het effect kan een jaar op zich laten wachten.',
+        },
+        {
+          q: 'De omsteltijd op de bottleneck daalde in zes maanden met een derde, maar de doorlooptijd bewoog niet. Wat is de beste eerste conclusie?',
+          options: ['Doorlooptijd is een zwakke maatstaf en moet van de kaart', 'Toets de pijl: de seriegrootte kan het effect blokkeren', 'De data van de bottleneck klopt niet, dus meet de omsteltijd opnieuw', 'Zes maanden is te kort, dus wacht gewoon nog een jaar'],
+          answer: 'Toets de pijl: de seriegrootte kan het effect blokkeren',
+          why: 'Kortere omstellingen verkorten de doorlooptijd alleen als de series ook kleiner worden. De pijl is een hypothese om te toetsen.',
+        },
+        {
+          q: 'Voor een maatstaf op de scorecard kun je geen pijl naar een strategisch doel tekenen. Wat zeg je over die maatstaf?',
+          options: ['Het is een achterlopend cijfer en hoort in het financiële perspectief', 'Het is een weescijfer: houd het in de rapportage, maar uit de scorecard', 'Het is een cijfer zonder eigenaar: wijs er eerst een eigenaar aan', 'De pijl verschijnt vanzelf na een jaar; laat het cijfer op de scorecard staan'],
+          answer: 'Het is een weescijfer: houd het in de rapportage, maar uit de scorecard',
+          why: 'Het mag nog steeds in een rapportage staan, maar het vertelt het verhaal van de strategie niet, dus het hoort niet op de scorecard.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke van deze verbanden kloppen door de rekensom, en hoef je dus niet op de vloer te toetsen als oorzaak? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Meer getrainde operators geven minder uitval', 'Lagere kosten bij gelijke omzet geven meer winstmarge', 'Een kortere doorlooptijd geeft meer speciale orders', 'Meer verkochte stuks tegen dezelfde prijs geven meer omzet', 'Sneller op storingen reageren geeft tevredener klanten'],
+          answers: ['Lagere kosten bij gelijke omzet geven meer winstmarge', 'Meer verkochte stuks tegen dezelfde prijs geven meer omzet'],
+          why: 'Marge en omzet volgen uit hoe ze worden uitgerekend. Of training, snelheid of reactietijd het gewenste effect hebben, hangt van mensen en omstandigheden af en moet je toetsen.',
+        },
+        {
+          q: 'Je toetst de pijl van kortere omstellingen naar kortere doorlooptijd, met een verwachte vertraging van twee maanden. Koppel elk beeld aan de conclusie.',
+          kind: 'match',
+          pairs: [
+            ['Omsteltijd daalt, doorlooptijd volgt na twee maanden', 'De pijl krijgt steun'],
+            ['Omsteltijd daalt, doorlooptijd blijft lang gelijk', 'Zoek wat het effect tegenhoudt'],
+            ['Omsteltijd blijft zoals hij was', 'De pijl is nog niet op de proef gesteld'],
+            ['Doorlooptijd daalde al vóór de omsteltijd', 'Iets anders verklaart die daling'],
+          ],
+          why: 'Een toets vraagt eerst een verandering aan het begin van de pijl, en daarna een effect in de verwachte volgorde. Komt het effect eerder, dan kan de pijl het niet hebben veroorzaakt.',
+        },
+        {
+          q: 'De HR-directeur van een metaalbedrijf eist een eigen vak op de strategiekaart, met het aantal gehouden functioneringsgesprekken. Geen ander vak leunt daarop. Wat is je beste antwoord?',
+          kind: 'best',
+          options: [
+            'Het vak toevoegen, zodat ook HR zich in de strategie herkent en blijft meedoen',
+            'Uitleggen dat HR geen invalshoek is en het cijfer naar de rapportage verwijzen',
+            'Vragen welk doel van de strategie HR ondersteunt en daar een maatstaf bij kiezen',
+            'Het vak onder leren en groeien zetten, zonder pijlen, tot er een verband blijkt',
+          ],
+          answer: 'Vragen welk doel van de strategie HR ondersteunt en daar een maatstaf bij kiezen',
+          close: 'Uitleggen dat HR geen invalshoek is en het cijfer naar de rapportage verwijzen',
+          why: 'De vraag naar het doel geeft HR een plek als die er is, met een cijfer dat iets zegt. Alleen verwijzen naar de rapportage klopt voor dit cijfer, maar laat liggen wat HR wel bijdraagt, en dat is pas het beste als er geen doel blijkt te zijn.',
+        },
+      ],
+      situation: {
+        scene: 'De nieuwe algemeen directeur van een groep metaalbedrijven wil binnen twee weken een strategiekaart voor de raad van bestuur, “met alle afdelingen erop”. Het managementteam bespreekt nu 38 maatstaven, en niemand kan zeggen van welke de nieuwe strategie afhangt.',
+        ask: 'Hoe pak je die twee weken aan?',
+        model: 'Ik zou twee korte workshops met het managementteam voorstellen. In de eerste spreken we de drie of vier strategische doelen af en tekenen we de pijlen ertussen. In de tweede zetten we de 38 maatstaven op de kaart, markeren we weescijfers en gaten, en mikken we op zo’n twintig. Op de slide voor de raad van bestuur geven we aan welke pijlen getoetst zijn en welke nog een gok, en we plannen de twee belangrijkste pijlen elk kwartaal te toetsen.',
+        rubric: ['Bouwt de kaart vanuit de strategie met het managementteam, niet vanuit de afdelingen', 'Gebruikt de kaart om weescijfers en gaten in de huidige maatstaven te vinden', 'Markeert pijlen als hypotheses en plant om ze te toetsen'],
+        pushback: {
+          lines: ['Elke directeur moet zijn afdeling op de kaart zien, anders heb ik een opstand.', 'Pijlen toetsen klinkt academisch. De raad van bestuur wil gewoon een helder plaatje.'],
+          model: 'Elke directeur wordt eigenaar van vakken op de kaart; de andere cijfers van zijn afdeling blijven in de maandrapportage, dus er verdwijnt niks. En de raad van bestuur krijgt een helder plaatje, met twee pijlen gemarkeerd als de pijlen die we elk kwartaal toetsen. Dat maakt het een strategie en geen poster. Zal ik de eerste workshop voor dinsdag voorbereiden?',
+          rubric: ['Erkent dat de directeuren zichtbaar willen zijn', 'Herhaalt waarom het markeren en toetsen van de pijlen telt', 'Stelt een concrete volgende stap voor met een datum'],
+        },
+      },
+      sayIt: 'Leg in 60 seconden uit wat een strategiekaart is en waarom elke pijl erop een hypothese is.',
+      terms: [
+        {
+          term: 'Strategiekaart',
+          def: 'De keten van doelen van Kaplan en Norton op één pagina, over de vier invalshoeken, van leren en groeien tot financiële resultaten.',
+        },
+        {
+          term: 'Oorzaak-gevolghypothese',
+          def: 'De gok achter een pijl op een strategiekaart: als het eerste doel verbetert, volgt het volgende.',
+        },
+        {
+          term: 'Weescijfer',
+          def: 'Een maatstaf zonder pijl naar een strategisch doel; hoort in een rapportage, niet op de scorecard.',
+        },
+        { term: 'Gat', def: 'Een doel op de strategiekaart zonder enige maatstaf.' },
+      ],
+    },
+  ],
+};
