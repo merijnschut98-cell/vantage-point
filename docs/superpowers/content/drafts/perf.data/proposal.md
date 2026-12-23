@@ -1,4 +1,4 @@
-# perf.data "Data you can steer on" (Data waarop je kunt sturen): module proposal
+# perf.data "Data you can steer by" (Data waarop je kunt sturen): module proposal
 
 Written 22 Dec 2026, revised the same day after the joint review of the three proposals and Merijn's decisions (section 7). This is the proposal CLAUDE.md asks for before any lesson is written: per topic, what each of the four levels teaches. No lesson content, no code.
 

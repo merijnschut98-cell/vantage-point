@@ -179,6 +179,7 @@ export default {
       pre: [
         {
           q: 'On an assembly drawing, small circles with a number sit at the end of thin lines pointing at the parts. What are they for?',
+          hint: 'A fitter has the sheet next to a bin of parts. What does the fitter need to know about each part besides where it goes?',
           options: [
             'They mark the points a CMM must probe on the part',
             'They show where each weld goes on the frame',
@@ -480,6 +481,7 @@ export default {
         },
         {
           q: 'A surface texture symbol has a bar across the tick. What does the bar add?',
+          hint: 'A bar turns a free choice into a demand. Which choice in the workshop could it be about?',
           options: [
             'The surface must be polished to a mirror finish',
             'No material may be removed from the surface',
@@ -914,6 +916,7 @@ export default {
       pre: [
         {
           q: 'A hole has a position tolerance of Ø0.2 mm relative to datums A, B and C (the reference surfaces the part is measured from). What shape is the zone its centre must fall in?',
+          hint: 'Look at the sign in front of the 0.2. Where else do you meet that sign on a drawing?',
           options: ['A square of 0.2 × 0.2', 'A circle of Ø0.2', 'A strip of 0.2', 'A rectangle 0.1 × 0.2'],
           answer: 'A circle of Ø0.2',
           why: 'Position zones are round, which matches how a bolt actually fits a hole: it can shift the same amount in every direction.',
@@ -1288,6 +1291,7 @@ export default {
       pre: [
         {
           q: 'A Ø20 ±0.05 pin is slightly bent, but every two-point measurement across it is within size. Under ISO 8015 defaults, with no Ⓔ on the drawing, is it good?',
+          hint: 'Ask what a two-point measurement does and does not see, and whether the drawing demands anything about shape.',
           options: [
             'No, a bent pin fails, whatever the standard',
             'Not unless a go ring gauge fits over the whole pin',
@@ -1551,7 +1555,7 @@ export default {
           id: 'asbuilt',
           title: 'Does the drawing still match?',
           teach: [
-            'The classic failure: the P&ID no longer matches the plant. A valve added in a weekend, a bypass never drawn. Engineers call an up-to-date drawing as-built, and walking the plant to check it a walkdown.\n\nCompanies also bend ISA 5.1 their own way, so always read the legend sheet, the first page that defines the symbols. A sharp question: when was this P&ID last walked down?',
+            'The classic failure: the P&ID no longer matches the plant. A valve added in a weekend, an extra pipe around a valve never drawn. Engineers call an up-to-date drawing as-built, and walking the plant to check it a walkdown.\n\nCompanies also bend ISA 5.1 their own way, so always read the legend sheet, the first page that defines the symbols. A sharp question: when was this P&ID last walked down?',
           ],
           why: [
             'A plant changes faster than its drawing: an added valve is only on paper once someone updates it. That is why a walkdown compares the drawing with the plant, and the legend sheet says how the symbols are meant.',
@@ -1776,6 +1780,7 @@ export default {
         },
         {
           q: 'Which of these is a safety function rather than a process interlock?',
+          hint: 'Ask of each example: what goes wrong if it fails, a product or a person?',
           options: [
             'A pump that won’t start with the suction valve closed',
             'A conveyor that stops when the next machine downstream is completely full',
@@ -1865,6 +1870,7 @@ export default {
       pre: [
         {
           q: 'On a circuit diagram, in what state are the contacts of a relay drawn?',
+          hint: 'A drawing has to pick one fixed state. Which state can everyone picture without explanation?',
           options: [
             'At rest: coil off, nothing pressed',
             'In the state while the machine is running',
@@ -1990,6 +1996,7 @@ export default {
         },
         {
           q: 'In a reference designation like =PUMP1+CAB1−Q1, what does the “+” part tell you?',
+          hint: 'Each of the three signs answers its own question about a device. Read PUMP1, CAB1 and Q1: which question goes with the plus?',
           options: ['Where the device is located', 'The type of device it is', 'The function the device serves', 'The terminal the wire lands on'],
           answer: 'Where the device is located',
           why: '“=” is function, “+” is location, “−” is the product, in IEC 81346.',
@@ -2184,6 +2191,7 @@ export default {
         },
         {
           q: 'In a cause and effect matrix, there is an X where row PSHH 205 meets column “stop P-101”. What does it mean?',
+          hint: 'Think of the name of the matrix. What stands in the rows and what in the columns?',
           options: [
             'P-101 trips PSHH 205 when it stops',
             'When PSHH 205 trips, P-101 stops',
@@ -2376,6 +2384,7 @@ export default {
         },
         {
           q: 'Which of these is open-loop control?',
+          hint: 'Ask of each example: does it look anywhere at what the result is?',
           options: [
             'A thermostat measuring the temperature and switching the heating',
             'A cruise control in a car',
@@ -2595,6 +2604,7 @@ export default {
         },
         {
           q: 'Many process plants choose lambda tuning. What do you choose yourself with it?',
+          hint: 'Lambda is a time. In plain words, what would an engineer ask for if a loop reacts too wildly?',
           options: [
             'How large the ultimate gain of the loop is',
             'How large the lasting error of the loop may be',
@@ -2925,7 +2935,7 @@ export default {
           id: 'lasting',
           title: 'Making it last',
           teach: [
-            'Fixes decay. A one-off tuning blitz looks good for months, then valves wear, products change and loops go back to manual. What lasts: a loop health KPI, such as the share of key loops in normal mode, reviewed monthly; an owner, usually a control engineer; valve work planned in the CMMS, the maintenance system.\n\nA sharp question: who owns loop performance after the project, and which number do they look at every month?',
+            'Fixes decay. A one-off tuning blitz looks good for months, then valves wear, products change and loops go back to manual. What lasts: a loop health KPI, such as the share of key loops in normal mode, reviewed monthly; an owner, usually a control engineer; valve work planned in the maintenance system.\n\nA sharp question: who owns loop performance after the project, and which number do they look at every month?',
           ],
           why: [
             'A loop is not a one-off repair: valves wear and products change. What keeps working is a number somebody reviews monthly, an owner and planned valve work.',

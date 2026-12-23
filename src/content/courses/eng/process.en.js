@@ -282,6 +282,7 @@ export default {
         },
         {
           q: 'What does the stream table next to a PFD give you?',
+          hint: 'Note the name: a table per stream. Is it about the hardware, about operating it, or about what runs through it?',
           options: [
             'The tag number and type of every valve and instrument on the line',
             'The design flow, temperature, pressure and composition of each stream',
@@ -293,6 +294,7 @@ export default {
         },
         {
           q: 'Why do hygiene engineers in a food plant dislike a dead leg?',
+          hint: 'Picture a side branch that leads nowhere. What happens there during production, and during rinsing?',
           options: [
             'Product flows through it too fast and wears the side branch',
             'It makes the flow meter just after it read too high',
@@ -315,6 +317,7 @@ export default {
         },
         {
           q: 'A Lean colleague shows a value stream map of a line where product waits a lot. What does the process flow diagram (PFD) show that the map does not?',
+          hint: 'The map is about time and waiting. A PFD belongs to a process engineer: what is on it that you cannot find with a stopwatch?',
           options: [
             'How long product sits in stock between two steps',
             'Which information passes between planning and production',
@@ -847,6 +850,7 @@ export default {
         },
         {
           q: 'A flow meter shows 12 m³ per hour of syrup. The recipe works in kilograms per hour. What else do you need to know the mass flow?',
+          hint: 'You have litres and you want kilos. Which property of the liquid links the two?',
           why: 'Mass flow is volume flow times density. Without the density it stays a volume, and a recipe works in kilograms.',
           options: [
             'The pressure in the pipe',
@@ -1008,6 +1012,7 @@ export default {
       recall: [
         {
           q: 'The sensor of a temperature loop sits far downstream of the steam valve in the pipe. What is the dead time of that loop?',
+          hint: 'First the reading does nothing, then it moves. Which piece is the dead time, and what causes it here?',
           why: 'Dead time is the delay before the measurement sees anything, here the travel time of product between valve and sensor. The time constant is something else: the time to make 63% of the change.',
           options: [
             'The time the steam valve needs to open fully',
@@ -1219,6 +1224,7 @@ export default {
         },
         {
           q: 'An operator asks why you add feedforward to a loop that already has feedback. What is the main advantage?',
+          hint: 'Feedback only acts once the measurement is off. What does the extra control measure that the loop does not yet measure?',
           options: [
             'It needs no model of the process, so it is simple to set up',
             'It makes the feedback loop redundant, so that can be switched off',
@@ -1986,6 +1992,7 @@ export default {
         },
         {
           q: 'A loop reuses cleaning water and bleeds a small purge stream from it. Why is that purge needed?',
+          hint: 'A purge means throwing water away. Ask what leaves the loop that way that could not leave otherwise.',
           options: [
             'To make up for the loss of cleaning water in the loop',
             'To cool the water down between two cleaning runs',
@@ -2447,7 +2454,7 @@ export default {
         },
         {
           term: 'Phase',
-          def: 'One step of a batch recipe, such as charge, heat or transfer (ISA-88 term).',
+          def: 'One step of a batch recipe, such as charge, heat or transfer (ISA-88 term). In other uses, a stage, or the state of a substance, such as liquid or vapour.',
         },
       ],
     },
@@ -2757,6 +2764,7 @@ export default {
         },
         {
           q: 'A batch vessel often waits while operators weigh the raw materials. What changes if you introduce pre-weighing?',
+          hint: 'Draw the vessel’s cycle. Which steps really need the vessel, and which can happen next to it?',
           options: [
             'It makes the weighing more accurate, so fewer batches are rejected',
             'It replaces the lab check that a batch needs before its release',
@@ -2924,6 +2932,7 @@ export default {
       recall: [
         {
           q: 'A batch plant has a mixer, two reactors working in parallel and a filler. A single reactor takes longer per batch than any other unit, so a colleague calls the reactors the bottleneck. What do you check first?',
+          hint: 'A bottleneck sets how often a batch leaves the line. Is your colleague’s figure the right one for that, with this layout?',
           options: [
             'Whether the reactors have the most breakdowns in the batch reports',
             'Whether both reactors together still take longer per batch than the rest',
@@ -2946,6 +2955,7 @@ export default {
         },
         {
           q: 'A manager wants to know how much the plant can really deliver for a new order. What is the demonstrated capacity?',
+          hint: 'Look at the word demonstrated. What could you put on the manager’s table as proof?',
           options: [
             'The capacity stated on the nameplates of the equipment',
             'The capacity the plant was originally designed and built for',

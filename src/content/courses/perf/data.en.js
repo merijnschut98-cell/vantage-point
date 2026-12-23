@@ -1307,7 +1307,7 @@ export default {
       "A check holds for the moment you do it. After that all sorts of things change: a new crew, a different form, a busy period, or a number that suddenly matters. So repeat the check now and then, once a quarter for instance and after such a change. Agree who does it.\n\nPick different moments each time, a night shift or a busy day too."
      ],
      "why": [
-      "The way things are recorded changes slowly, without anyone noticing. If you do not look for a year, you steer on an old picture."
+      "The way things are recorded changes slowly, without anyone noticing. If you do not look for a year, you steer by an old picture."
      ],
      "simpler": [
       "Think of the tyres of a car. Pumping them once is not enough. You look now and then, and certainly before a long drive or after hitting a kerb."
@@ -1348,7 +1348,7 @@ export default {
      "q": "After a morning of watching, four short stops turn out not to be entered and one is in twice. What is the best way to report that to the team leader?",
      "options": [
       "The downtime on the board is mainly too low, from missed short stops",
-      "The number on the board is wrong, so we do not steer on it",
+      "The number on the board is wrong, so we do not steer by it",
       "Four stops short and one double, so on balance it is not so bad",
       "The entering is sloppy, so we will have to take it up with the operators"
      ],
@@ -1454,7 +1454,7 @@ export default {
   {
    "id": "perf.data.goodenough",
    "gist": "Put the possible error next to the decision: if the error does not change the decision, the number is good enough.",
-   "title": "Good enough to steer on?",
+   "title": "Good enough to steer by?",
    "pre": [
     {
      "q": "The board says 78 percent. Below 90 there will be an action. The number may be a few points off. What does that mean for the action?",
@@ -1686,7 +1686,7 @@ export default {
      "why": "Twenty clean sheets is good news, not proof. Whether that is enough depends on the decision."
     },
     {
-     "q": "A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer on it? Pick all the right answers.",
+     "q": "A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer by it? Pick all the right answers.",
      "kind": "all",
      "options": [
       "Which decision do you take with this percentage?",
@@ -1700,7 +1700,7 @@ export default {
       "Which complaints are not counted?",
       "Are there complaints that stay out of the system?"
      ],
-     "why": "What counts, what is missing and which decision hangs on it tell you whether to steer on it. A comparison does not."
+     "why": "What counts, what is missing and which decision hangs on it tell you whether to steer by it. A comparison does not."
     }
    ],
    "situation": {
@@ -1794,7 +1794,7 @@ export default {
      "pictures": [
       {
        "id": "perf.data.ratings.scorers",
-       "alt": "Lying bars: four workplaces, scored by two assessors. Assessor B scores higher at each place."
+       "alt": "Horizontal bars: four workplaces, scored by two assessors. Assessor B scores higher at each place."
       }
      ],
      "ask": [
@@ -1884,13 +1884,13 @@ export default {
      "kind": "best",
      "q": "A customer survey has a response of 80 percent and gives an 8.2. What is best to tell senior management?",
      "options": [
-      "With 80 percent the 8.2 is reliable enough to steer on",
+      "With 80 percent the 8.2 is reliable enough to steer by",
       "Without a full response the result may not be put on the board",
       "First see who the other 20 percent are and whether they differ",
       "If the response is up on last year, you can build on the 8.2"
      ],
      "answer": "First see who the other 20 percent are and whether they differ",
-     "close": "With 80 percent the 8.2 is reliable enough to steer on",
+     "close": "With 80 percent the 8.2 is reliable enough to steer by",
      "why": "A high response helps, but rules nothing out. If it is the unhappy customers who are silent, 8.2 is too good."
     },
     {
@@ -1899,7 +1899,7 @@ export default {
      "options": [
       "Bring in the target and let team leaders score each other",
       "Talk about it first, and set a target only once scorers agree",
-      "Drop the scores, since a judgement is not a number you can steer on",
+      "Drop the scores, since a judgement is not a number you can steer by",
       "Bring in the target with a higher norm, so that tidying up pays more"
      ],
      "answer": "Talk about it first, and set a target only once scorers agree",
@@ -2087,7 +2087,7 @@ export default {
       "In the Excel file, since that is the very place where you found it",
       "In the monthly report, since that is what the managers read",
       "In the fault system, since that is where it was first recorded",
-      "On the board, since that is the number the team steers on"
+      "On the board, since that is the number the team steers by"
      ],
      "answer": "In the fault system, since that is where it was first recorded",
      "why": "The fault system is the source and the file is a copy. The next extract comes from the source again."
@@ -3630,7 +3630,7 @@ export default {
      "id": "swap",
      "title": "A different summary halfway",
      "teach": [
-      "Look at the lead time per month. Up to June it shows the average, from July the median. The dashed line has the text “from here: median, not average”. On a real board such a text may be missing.",
+      "Look at the lead time per month. Up to June it shows the average, from July the median. The dashed line is labelled “from here: median, not average”. On a real board such a text may be missing.",
       "From June to July the number jumps from 14 to 9 days. There is a break in the series: lead time is still measured the same way, but from July it is summed up differently. The median, the middle value in order, often lies below the average. The drop can come from that. Ask why, and who decided it."
      ],
      "why": [

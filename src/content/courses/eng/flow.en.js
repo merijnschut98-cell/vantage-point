@@ -428,6 +428,7 @@ export default {
       recall: [
         {
           q: 'How do you work out the positional weight of a task in the RPW method?',
+          hint: 'The word positional matters: look at where the task sits in the precedence diagram, not only at how long it takes itself.',
           options: ['The time of the longest single task that must follow it', 'The number of tasks that must come before it on the line', 'Its own time divided by the takt of the whole line', 'Its own time plus the times of all tasks that must follow'],
           answer: 'Its own time plus the times of all tasks that must follow',
           why: 'The weight counts how much work still hangs behind a task, including the task itself. A high weight means a lot of work is waiting on it.',
@@ -607,6 +608,7 @@ export default {
         },
         {
           q: 'One line builds variants A (200 seconds of work) and B (300 seconds) mixed together. For staffing you balance on the weighted work content. What do you need to weight it?',
+          hint: 'A takes less time than B. Suppose you make almost only B: what do you need to know before you take an average?',
           options: ['The plain average of 200 and 300 seconds, since the line builds both', 'The expected share of each variant in the volume, so you can weight', 'The work content of B alone, since the longest variant sets the pace', 'The order in which the variants run, since the sequence sets the weight'],
           answer: 'The expected share of each variant in the volume, so you can weight',
           why: 'Weighted work content is the average weighted by volumes, so you need each variant’s share. A plain average ignores the volumes and B alone gives too many people if A is most of the volume; the order only matters later, for the backlog.',
@@ -631,6 +633,7 @@ export default {
         },
         {
           q: 'Sales peaks every month and the line has to keep changing its staffing. What does heijunka do about that?',
+          hint: 'Look at where the swings come from. Does the measure deal only with the effect, or with the cause?',
           options: ['It shortens takt so the line just copes with the peak', 'It keeps agency workers ready for every peak in demand', 'It schedules the peaks for the best operators', 'It levels demand, with the same mix and volume each day'],
           answer: 'It levels demand, with the same mix and volume each day',
           why: 'Heijunka spreads demand evenly over the days. Then the same staffing and balance keep fitting and the line does not have to change every week.',
@@ -831,7 +834,7 @@ export default {
       terms: [
         { term: 'Bottleneck', def: 'The slowest step, which sets the output of the whole line. Also called constraint.' },
         { term: 'WIP', def: 'Work in progress: products that are started but not finished.' },
-        { term: 'Throughput', def: 'Good output per unit of time, for example parts per hour leaving the line.' },
+        { term: 'Throughput', def: 'Good output per unit of time, for example parts per hour leaving the line. As money, in Theory of Constraints accounting: sales minus totally variable costs.' },
         { term: 'Little’s law', def: 'Lead time = WIP / throughput, on average.' },
         { term: 'Starved', def: 'A station that stands still because no input arrives.' },
         { term: 'Blocked', def: 'A station that stands still because it cannot get rid of its finished product.' },
@@ -932,6 +935,7 @@ export default {
       recall: [
         {
           q: 'On which capacity do you plan a machine?',
+          hint: 'Suppose you promise an order for Friday based on this figure. What can go wrong at the machine before then?',
           options: ['On the nameplate figure from the maker', 'On the best day the machine ever had', 'On its real output in good parts, after losses', 'On the average of the nameplate and the demand'],
           answer: 'On its real output in good parts, after losses',
           why: 'Nameplate capacity ignores stops, slow running and scrap. You plan on what remains after those losses (OEE).',
@@ -1093,6 +1097,7 @@ export default {
       recall: [
         {
           q: 'In the five focusing steps, which step comes before investing in an extra machine?',
+          hint: 'An extra machine costs a lot of money and time. Which steps cost almost nothing and so come first?',
           options: ['Push utilisation of the whole line as high as possible', 'Build up a lot more stock at the very start of the line', 'Calculate a new takt for the bottleneck', 'Exploit the bottleneck and subordinate the rest to it'],
           answer: 'Exploit the bottleneck and subordinate the rest to it',
           why: 'Steps 2 and 3 cost little or nothing. Only after that, at step 4, do you spend money.',
@@ -1267,6 +1272,7 @@ export default {
         },
         {
           q: 'A product sells for €200 and costs €140 in material and freight. What is the throughput per part?',
+          hint: 'Which costs do you have only because you sell this one part? You pay wages and rent anyway.',
           options: ['€200 throughput, the full selling price', '€60, what remains after the variable costs', '€140, the material and freight', 'Less than €60, after deducting part of the wages'],
           answer: '€60, what remains after the variable costs',
           why: 'Throughput is sales minus totally variable costs: €200 minus €140 is €60. Wages belong to operating expense.',
@@ -1424,6 +1430,7 @@ export default {
         },
         {
           q: 'Which losses fall under performance?',
+          hint: 'OEE has three factors. What are the other two besides performance, and which losses already belong there?',
           options: ['Small stops and reduced speed', 'Changeovers', 'Start-up rejects', 'A two-hour stoppage on the filling machine'],
           answer: 'Small stops and reduced speed',
           why: 'Changeovers and breakdowns are availability; rejects are quality.',
@@ -1475,7 +1482,7 @@ export default {
       terms: [
         { term: 'OEE', def: 'Overall equipment effectiveness: availability × performance × quality.' },
         { term: 'Availability', def: 'Run time divided by planned production time; lost to breakdowns and changeovers.' },
-        { term: 'Performance', def: 'Ideal cycle time × parts made, divided by run time; lost to small stops and slow running.' },
+        { term: 'Performance', def: 'In OEE: ideal cycle time × parts made, divided by run time; lost to small stops and slow running.' },
         { term: 'Ideal cycle time', def: 'The fastest proven time per part; the yardstick for performance.' },
         { term: 'Small stops', def: 'Short jams and stoppages, usually under 5 minutes and rarely logged.' },
         { term: 'Six big losses', def: 'Breakdowns, setups, small stops, reduced speed, start-up rejects, production rejects.' },
@@ -1579,6 +1586,7 @@ export default {
         },
         {
           q: 'What do you sort a Pareto chart of downtime by?',
+          hint: 'A stop of an hour and a stop of two minutes do not weigh the same. So what do you want to see?',
           options: ['The number of stops per cause', 'The date of the first report', 'The machine with the most operators', 'The minutes lost per cause'],
           answer: 'The minutes lost per cause',
           why: 'Lost time is what costs output. Many short stops can cost more time than one long one.',
@@ -1603,6 +1611,7 @@ export default {
         },
         {
           q: 'What belongs on an hourly board next to the line?',
+          hint: 'At shift change you have ten seconds at the board. What has to be on it so something can still be done today?',
           options: ['The OEE of the whole month, per machine and per shift', 'Per hour the plan, the actual count and a short reason when behind', 'The names of the operators who made too little that hour', 'The maintenance schedule for the line for the coming year'],
           answer: 'Per hour the plan, the actual count and a short reason when behind',
           why: 'The hourly board shows in the same shift where it goes wrong, so you can still correct.',
@@ -1740,6 +1749,7 @@ export default {
       recall: [
         {
           q: 'TEEP and OEE both measure a machine. What does TEEP show that OEE leaves out?',
+          hint: 'A week has 168 hours. Which of those appear in one measure and not in the other?',
           options: ['How many parts per hour the machine scraps in its planned time', 'The capacity still in hours outside the plan, such as nights', 'How fast the machine runs compared with its ideal speed', 'How long a changeover takes inside the planned time'],
           answer: 'The capacity still in hours outside the plan, such as nights',
           why: 'OEE looks at the planned hours. TEEP sets all the hours of the calendar next to it, so nights and weekends too.',
@@ -2062,6 +2072,7 @@ export default {
         },
         {
           q: 'What counts in the changeover time?',
+          hint: 'Suppose you only count the time to swap the tool. Which lost time would you miss then?',
           options: ['Swapping the tooling itself', 'From last good A to first good B at full speed', 'The time until the machine runs again, even without good parts', 'The time in which the operator picks up the tools'],
           answer: 'From last good A to first good B at full speed',
           why: 'Trial runs and adjusting at the end are included, because only after them does the machine make good parts at full speed again.',
