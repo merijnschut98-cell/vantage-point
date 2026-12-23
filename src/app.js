@@ -241,6 +241,11 @@ export const app = {
     const res = importBackup(storage, text);
     if (res.ok) {
       const next = load(storage);
+      // this.state is still the old one. No room for its copy: undo the restore.
+      if (ownerOf(next) !== ownerOf(this.state) && !this.accounts.setAside()) {
+        this.write(this.state);
+        return { ok: false, error: 'save' };
+      }
       const { leftovers, ...settings } = next.settings; // a backup never starts a clean-up here
       this.write({ ...next, settings: { ...settings, handed: Math.max(Date.now(), handedOf(this.state) + 1) } });
       this.accounts.boot();

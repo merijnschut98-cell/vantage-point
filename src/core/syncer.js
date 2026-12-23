@@ -399,6 +399,12 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
     },
     // Something here may be in no account: erasing would lose it for good.
     unsaved: () => hasProgress(getState()) && !isStored(getState()),
+    // Before a backup of somebody else replaces what is here: a later switch clears the state from before the backup.
+    setAside() {
+      const s = getState();
+      const mine = ownerOf(s) === '' ? { ...s, settings: { ...s.settings, syncOwner: UNKNOWN } } : s;
+      return !hasProgress(s) || isStored(s) || keepAside(store, mine, now());
+    },
     // Copies of others, or of an unknown person, for the line in Settings.
     kept: () => listKept(store).filter((k) => k.owner !== ownerOf(getState())),
     takeBack(key) {

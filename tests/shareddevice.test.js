@@ -564,3 +564,28 @@ test('signing out that hangs: the login is gone from the device all the same', a
   assert.equal(await acc.ask(B), 'no');
   assert.equal(w.store.getItem('sb-x-auth-token'), null);
 });
+
+test('a backup of A restored on the device of B, then "only my progress": what B had not synced is still there', async () => {
+  const w = world({ state: { ...rowB(), settings: { ...defaultState().settings, syncOn: true, syncOwner: B, syncEmail: B } }, rows: { [B]: rowB() }, session: B });
+  await w.syncer.syncNow();
+  w.server.offline = true; w.play(99, 'offline words of B'); w.server.offline = false;
+  assert.equal(importBackup(w.store, JSON.stringify(stateA({ syncOn: true, syncEmail: A }))).ok, true);
+  w.accounts.setAside(); // as importJson does, with the old state still in memory
+  await w.reload(); await w.reload();
+  assert.equal(ownerOf(w.app.state), B);
+  assert.deepEqual(texts(w.row(B)), ['offline words of B', 'words of B']);
+});
+
+test('setting aside before a backup says when the device could not store it', async () => {
+  const w = world({ state: stateA({ syncOwner: A, syncEmail: A }) });
+  assert.equal(w.accounts.setAside(), true);
+  assert.equal(listKept(w.store).length, 1);
+  w.store.full = ':kept:';
+  w.play(2, 'more of A');
+  assert.equal(w.accounts.setAside(), false);
+});
+
+test('app.js sets the old progress aside before a backup of somebody else, and keeps it when that fails', () => {
+  const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+  assert.match(app, /if \(ownerOf\(next\) !== ownerOf\(this\.state\) && !this\.accounts\.setAside\(\)\) \{\s+this\.write\(this\.state\);\s+return \{ ok: false, error: 'save' \};/);
+});
