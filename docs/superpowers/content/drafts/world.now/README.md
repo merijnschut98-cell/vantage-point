@@ -1,8 +1,8 @@
 # Wereld nu, week 52 of 2026: draft for Merijn to judge
 
-Nothing is published and no app code is touched. Files: `2026-w52.nl.js` and `2026-w52.en.js`, both in the format of design 3.3 with strings keyed by language, so that the integrator can merge them into one pack file. Period: news of about 16 to 23 December 2026. All sources were opened on 23 December 2026. Id and `published` (2026-12-24) are placeholders. Not checked by a second agent yet: the design asks for an `opus` fact check of the first pack and of every item on an election or a war (i7, i8).
+Nothing is published and no app code is touched. The pack is `d20261224.js`: one file with both languages, in the format of `src/content/courses/validatenow.js` on branch `world-now`. It holds the text after the source check of 23 December 2026 (about 23:00 Dutch time); the check is in `docs/superpowers/content/reviews/world-now-2026-w52-review.md`.
 
-Extra fields beside the design format: `care` (why Merijn would care), `background`, `unknown`.
+Everything below is the writer's note on the first draft and is kept as it was. Where it differs from the review, the review holds. The main differences: i3 (cao season) came out and is the reserve item, i11 (fertiliser through Hormuz) came in, and i4, i5, i7, i8 and i9 changed. The first draft files (`2026-w52.nl.js`, `2026-w52.en.js`) are in git history, commit 1eb0d1828.
 
 ## Items and sources
 
