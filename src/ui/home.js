@@ -14,13 +14,13 @@ import { guide, guideOn, statusModel, leaveAndonIntro } from './guide.js';
 import { goalProgress } from '../core/flair.js';
 import { h, DRILL_ICON, rowCard } from './dom.js';
 import { ico } from './icons.js';
-import { levelFromXp, isStreakAlive, daysPractised } from '../core/progress.js';
+import { isStreakAlive, daysPractised } from '../core/progress.js';
 import { currentQuests, questTarget } from '../core/quests.js';
 import { bossAvailable } from '../core/boss.js';
 import { makePrompt } from '../core/lesson.js';
 import { subjectBar, SUBJECT_TABS } from './subjectbar.js';
 import { levelsDone, dueSignal } from '../core/course.js';
-import { courseHome, modSummary, moduleMeta } from './coursehome.js';
+import { courseHome, modSummary, moduleMeta, planRow } from './coursehome.js';
 import { listenEntry } from './listenback.js';
 import { streakFlame, sceneImg } from './deckhome.js';
 import { SUBJECT_PICTURES } from '../core/scenes.js';
@@ -272,6 +272,7 @@ function speakBands(app) {
     reviews: () => [
       dueCount ? rowCard({ cls: 'review-card', icon: 'repeat', label: t('reviewTitle'), meta: t('reviewSub', Math.min(3, dueCount)), onclick: () => app.startReviews() }) : null,
       courseDue ? rowCard({ cls: 'review-card course-due-card', icon: 'repeat', label: t('dueTitle'), meta: t('dueCard', courseDue), onclick: () => app.go('due', { subject: 'speak' }) }) : null,
+      planRow(app, 'speak'),
     ].filter(Boolean),
     quick: () => rowCard({ cls: 'quick-btn', icon: 'timer', label: t('quickRound'), onclick: () => app.startQuick() }),
     modules: () => speakModules(app),
@@ -388,8 +389,12 @@ function startCard(app, next) {
   };
   return h('section', { class: 'card start-next', 'data-subject': next.subject, 'data-kind': next.kind, 'data-lesson': next.lessonId || null },
     h('h2', { class: 'start-subject' }, ico(Object.fromEntries(SUBJECT_TABS)[next.subject]), ' ', t(`subject_${next.subject}`)),
-    title,
-    line ? h('p', { class: 'start-module muted small' }, line) : null,
+    // A lesson's title arrives later and may need two lines: an unseen twin holds that room, so nothing below
+    // moves, and a one-line title still sits close under the subject.
+    h('div', { class: 'start-text' },
+      h('div', { class: 'start-what' }, title, line ? h('p', { class: 'start-module muted small' }, line) : null),
+      drill ? null : h('div', { class: 'start-what start-room', 'aria-hidden': 'true' },
+        h('p', { class: 'start-room-title' }, 'x\nx'), h('p', { class: 'start-room-line small' }, line))),
     h('button', { class: 'btn btn-primary btn-big start-go', onclick: open }, ico('play'), ' ', next.started ? t('startContinue') : t('startBegin')));
 }
 

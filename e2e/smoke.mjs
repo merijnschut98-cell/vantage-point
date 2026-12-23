@@ -411,6 +411,39 @@ await step('start screen: the next lesson on its painting, one button, the subje
   await c5.close();
 });
 
+await step('start screen: a slow lesson title and painting move nothing; a waiting plan follow-up is two taps away', async () => {
+  const c = await browser.newContext({ viewport: { width: 360, height: 800 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
+  const p = await c.newPage();
+  p.on('pageerror', onPageError);
+  const plan = { id: 'p1', lessonId: 'eng.gridbasics.backbone', text: 'Morgen meten', day: '2026-01-01', due: '2026-01-03', asked: 0, outcome: null };
+  await c.addInitScript((pl) => {
+    if (localStorage.getItem('spraakwater:v1')) return;
+    const day = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const due = day(new Date());
+    localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { andonIntro: true }, courses: { eng: {
+      lessons: { 'eng.gridbasics.balance': { opened: Date.now() } }, sessions: [], plans: [{ ...pl, day: due, due }] } } }));
+  }, plan);
+  let release;
+  const held = new Promise((r) => { release = r; });
+  await p.route(/content\/courses\/eng\/.*gridbasics|brand\/scenes\//, async (route) => { await held; await route.continue(); });
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.locator('.start-next[data-subject="eng"] .start-go').waitFor();
+  const where = () => p.evaluate(() => ['.start-hero', '.start-next', '.start-go', '.start-subjects'].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return `${Math.round(r.top)}+${Math.round(r.height)}`; }).join(' '));
+  const before = await where();
+  const early = await p.locator('.start-lesson').innerText();
+  release();
+  await p.waitForFunction((x) => document.querySelector('.start-lesson').textContent !== x && document.querySelector('.start-art').complete, early);
+  const after = await where();
+  if (before !== after) throw new Error(`the start screen jumped: ${before} -> ${after}`);
+  // A one-line title sits close under the subject.
+  const gap = await p.evaluate(() => { document.querySelector('.start-lesson').textContent = 'Kort'; return document.querySelector('.start-lesson').getBoundingClientRect().top - document.querySelector('.start-subject').getBoundingClientRect().bottom; });
+  if (gap > 12) throw new Error(`gap between subject and title: ${gap}px`);
+  await p.locator('.start-tile-eng').click();
+  await p.locator('.course-eng .plan-row').click();
+  await p.locator('main.screen.apply .plan-text', { hasText: 'Morgen meten' }).waitFor();
+  await c.close();
+});
+
 group('speaking home');
 await step('speaking home: one next round on top, quests and practice collapsed, opened state remembered after reload', async () => {
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });

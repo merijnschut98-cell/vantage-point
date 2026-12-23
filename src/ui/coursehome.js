@@ -1,5 +1,5 @@
 // Course home: one next thing, the due questions, and the module map.
-import { h, enableOnFail } from './dom.js';
+import { h, enableOnFail, rowCard } from './dom.js';
 import { ico } from './icons.js';
 import { masteryBadge, progressBar } from './home.js';
 import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf, hasBank, partsOf, isRetiring, isComing } from '../content/courses/index.js';
@@ -8,7 +8,7 @@ import { mapFor } from '../content/courses/maps/index.js';
 import { subjectMap } from './subjectmap.js';
 import { guideOn, guideSays, statusLine } from './guide.js';
 import { standingPanel } from './standing.js';
-import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, reviewsLeftToday, dueSkipped, skipDueToday, partsDone, newQuestions } from '../core/course.js';
+import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, reviewsLeftToday, dueSkipped, skipDueToday, partsDone, newQuestions, openPlans } from '../core/course.js';
 import { pathModel, topicPath } from './pathmap.js';
 import { medalSeal, metaSeal, moduleEndModel, goalLine, goldNote, stepName } from './flairui.js';
 import { testRows, testLabel } from './practicetest.js';
@@ -53,6 +53,14 @@ function pickWhyBase(t, lang, pick, meta, modules = MODULES) {
 }
 
 function modTitle(app, meta) { return meta.title[app.lang] || meta.title.en; }
+
+// A plan follow-up that is due, as its own quiet row, when the today card asks something else: a lesson left
+// halfway comes first there, and the start screen does not show plans at all (design B).
+export function planRow(app, subject, pickReason = null) {
+  if (pickReason === 'apply') return null;
+  const plan = openPlans(app.state, subject, app.today())[0];
+  return plan ? rowCard({ cls: 'plan-row', icon: 'pen-line', label: app.t('applyTitle'), meta: plan.text, onclick: () => app.go('apply', { subject, planId: plan.id }) }) : null;
+}
 
 // Opens what the Today card or a lesson row points at.
 export function openPick(app, subject, pick) {
@@ -390,7 +398,7 @@ export function courseHome(app, subject) {
   const tracks = map ? [allModulesRow(app, subject, map)] : TRACKS[subject].map((track) => trackSection(app, subject, track, track === first));
   const blocks = {
     map: () => mapCard(app, subject, map, pick),
-    next: () => todayCard(app, subject, pick, due),
+    next: () => [todayCard(app, subject, pick, due), planRow(app, subject, pick.reason)],
     // Begrippen: one compact row under the next step.
     quick: () => h('div', { class: 'quick-row' },
       h('button', { class: 'btn btn-ghost small glossary-entry', onclick: () => app.go('glossary', { subject }) }, ico('library'), ' ', t('glossary'))),

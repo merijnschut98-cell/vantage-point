@@ -112,11 +112,13 @@ export const neverWorked = (state) => !(state.history || []).length && SUBJECTS.
 export function homeNotices(state, today, { broke = false, onStart = false } = {}) {
   const ui = state.ui || {};
   const showBreak = !!broke && ui.seenBreak !== today && (state.streak || {}).count > 0;
-  const note = onStart && ui.flairNote ? ui.flairNote : null;
+  const note = onStart && ui.flairNote && ui.flairNote.medals > 0 ? ui.flairNote : null;
+  // A line that would say "0 medals" is dropped for good, not kept for a later open.
+  const empty = onStart && !!ui.flairNote && !note;
   // Ken's medal stored by the backfill for earlier work: told once, on the next open of the start screen.
   const ken = onStart && ui.kenPending === true;
-  if (!showBreak && !note && !ken) return { state, showBreak: false, note: null, ken: false };
+  if (!showBreak && !note && !ken && !empty) return { state, showBreak: false, note: null, ken: false };
   const { flairNote, kenPending, ...rest } = ui;
-  const nextUi = { ...(note || ken ? rest : ui), ...(showBreak ? { seenBreak: today } : {}) };
+  const nextUi = { ...(note || ken || empty ? rest : ui), ...(showBreak ? { seenBreak: today } : {}) };
   return { state: { ...state, ui: nextUi }, showBreak, note, ken };
 }

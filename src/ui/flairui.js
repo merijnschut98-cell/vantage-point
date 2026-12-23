@@ -4,7 +4,7 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { storedMedal, medalFor, goalProgress, goalOf, GOALS, setGoal, storedTitle, titleNextNeeds, TIERS, hasKenMedal } from '../core/flair.js';
-import { isStreakAlive, levelFromXp, dayKey } from '../core/progress.js';
+import { isStreakAlive, dayKey } from '../core/progress.js';
 import { celebrationOf } from '../core/flair.js';
 import { unlockBadge, badgeTs, badgeName } from '../core/badges.js';
 import { cheerOn, cueFor, play as playCue } from '../core/sound.js';
@@ -117,7 +117,7 @@ export function startHead(app) {
   const streak = isStreakAlive(s.streak, today) ? s.streak.count : 0;
   return h('span', { class: 'start-goal' },
     goalRing(t, goalProgress(s, today)),
-    h('span', { class: `start-flame${streak ? ' on' : ''}`, title: `${streak} ${t('streak', streak)}` }, ico('flame'), h('b', {}, streak)));
+    h('span', { class: `start-flame${streak ? ' on' : ''}`, role: 'img', 'aria-label': `${streak} ${t('streak', streak)}`, title: `${streak} ${t('streak', streak)}` }, ico('flame'), h('b', {}, streak)));
 }
 
 // ---- Titles ----
