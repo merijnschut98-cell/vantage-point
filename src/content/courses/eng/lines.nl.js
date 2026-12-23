@@ -243,7 +243,7 @@ export default {
         ],
         example: {
           kind: 'worked',
-          text: 'Een vrije assemblagelijn heeft vier stations van elk zo’n 40 seconden per product. Station 3 is een inpers-unit: een kleine pers die een lager (een metalen ring waarin een aandrijfas soepel draait) strak in een behuizing drukt.\n\nHij loopt een paar keer per dienst vast, telkens zo’n 4 minuten. Tussen de stations is plek voor 1 product. Loopt station 3 vast, dan staan station 1 en 2 binnen een minuut of twee stil en staat station 4 te wachten. Het team wil station 1 en 2 sneller maken.\n\nDat helpt niks: ze zijn blocked, ze kunnen hun product niet kwijt aan station 3.\n\nEerst buffers rond station 3: een stop van 4 minuten bij 40 seconden is 240 / 40 = 6 producten, dus plek voor zo’n 6 ervoor en 6 erna houdt de rest draaiende tijdens een gewone storing. Pak daarna de storingen zelf aan, want buffers vangen stops op, ze halen ze niet weg. En check of station 3 ook het langzaamst is, want dan heeft het de meeste bescherming nodig.',
+          text: 'Een vrije assemblagelijn heeft vier stations van elk zo’n 40 seconden per product. Station 3 is een inpers-unit: een kleine pers die een lager (een metalen ring waarin een as soepel draait) strak in een behuizing drukt.\n\nHij loopt een paar keer per dienst vast, telkens zo’n 4 minuten. Tussen de stations is plek voor 1 product. Loopt station 3 vast, dan staan station 1 en 2 binnen een minuut of twee stil en staat station 4 te wachten. Het team wil station 1 en 2 sneller maken.\n\nDat helpt niks: ze zijn blocked, ze kunnen hun product niet kwijt aan station 3.\n\nEerst buffers rond station 3: een stop van 4 minuten bij 40 seconden is 240 / 40 = 6 producten, dus plek voor zo’n 6 ervoor en 6 erna houdt de rest draaiende tijdens een gewone storing. Pak daarna de storingen zelf aan, want buffers vangen stops op, ze halen ze niet weg. En check of station 3 ook het langzaamst is, want dan heeft het de meeste bescherming nodig.',
         },
         film: true,
         ask: ['r4', 'c0', 'c1'],
@@ -858,7 +858,7 @@ export default {
       terms: [
         {
           term: 'As',
-          def: 'Eén beweging met een eigen motor: bij een robot één draaiend gewricht (de meeste industriële robots hebben er zes), op een machine een aandrijving die iets naar een ingestelde positie beweegt.',
+          def: 'Eén beweging met een eigen motor: bij een robot één draaiend gewricht (de meeste industriële robots hebben er zes), op een machine een aandrijving die iets naar een ingestelde positie beweegt. Een as is ook de ronde staaf die in een lager draait.',
         },
         {
           term: 'Grijper',
@@ -943,7 +943,7 @@ export default {
         id: 'guard',
         title: 'Beveiliging en cobots',
         teach: [
-          'Industriële robots werken achter afscherming: hekken met beveiligde deuren (deur open is robot stil), lichtschermen (lichtstralen die hem stoppen als je ze onderbreekt) of laserscanners (een laser die hem afremt of stopt als iemand een zone in loopt). Elke cel heeft een risicobeoordeling nodig, een schriftelijke check van hoe hij iemand kan verwonden, en een CE-markering: de Europese verklaring dat hij aan de veiligheidsregels voldoet.\n\n“Collaboratief” gaat over de toepassing, niet de robot: een cobot met een stanleymes is niet veilig. Normen: ISO 10218-1 (robot) en -2 (cel).',
+          'Industriële robots werken achter afscherming: hekken met beveiligde deuren (deur open is robot stil), lichtschermen (lichtstralen die hem stoppen als je ze onderbreekt) of laserscanners (een laser die hem afremt of stopt als iemand een zone in loopt). Elke cel heeft een risicobeoordeling nodig, een schriftelijke check van hoe hij iemand kan verwonden, en een CE-markering: de Europese verklaring dat hij aan de veiligheidsregels voldoet.\n\n“Collaboratief” gaat over de toepassing, niet de robot: een cobot met een mes is niet veilig. Normen: ISO 10218-1 (robot) en -2 (cel).',
         ],
         why: [
           'Een robot kan iemand raken voordat die de beweging merkt, dus een beveiliging moet de robot stoppen of mensen op afstand houden. Een risicobeoordeling is de schriftelijke check dat de gekozen beveiliging bij de echte klus past.',
@@ -953,7 +953,7 @@ export default {
         ],
         example: {
           kind: 'worked',
-          text: 'Een team wil een robot gietstukken van 6 kg (metalen onderdelen, gemaakt door vloeibaar metaal in een vorm te gieten) uit een machine laten halen. De integrator, het bedrijf dat de hele cel zou bouwen, stelt een robot van 10 kg voor.\n\nDe grijper met vingers en sensoren weegt 4 kg, en door de vorm van het gietstuk zit het gewicht 150 mm van de flens. De doelcyclus is 12 seconden; volgens de datasheet duurt de beweging 4 seconden.\n\nKijk eerst naar het gewicht. Grijper plus product is 10 kg: 100% van de payload, met de last uit het midden. De robot moet dus langzamer of raakt overbelast. Vraag het payloaddiagram op, en kijk naar een robot uit de 20 kg-klasse of een lichtere grijper.\n\nBouw daarna de echte cyclus op: 4 seconden beweging plus twee grijperacties, de nadering, langzaam plaatsen en wachten op de machinedeur, samen vaak 7 tot 9 seconden. Leg dat naast de 12 seconden, en naast de machinecyclus die de robot echt moet bijhouden.',
+          text: 'Een team wil een robot gietstukken van 6 kg (metalen onderdelen, gemaakt door vloeibaar metaal in een mal te gieten) uit een machine laten halen. De integrator, het bedrijf dat de hele cel zou bouwen, stelt een robot van 10 kg voor.\n\nDe grijper met vingers en sensoren weegt 4 kg, en door de vorm van het gietstuk zit het gewicht 150 mm van de flens. De doelcyclus is 12 seconden; volgens de datasheet duurt de beweging 4 seconden.\n\nKijk eerst naar het gewicht. Grijper plus product is 10 kg: 100% van de payload, met de last uit het midden. De robot moet dus langzamer of raakt overbelast. Vraag het payloaddiagram op, en kijk naar een robot uit de 20 kg-klasse of een lichtere grijper.\n\nBouw daarna de echte cyclus op: 4 seconden beweging plus twee grijperacties, de nadering, langzaam plaatsen en wachten op de machinedeur, samen vaak 7 tot 9 seconden. Leg dat naast de 12 seconden, en naast de machinecyclus die de robot echt moet bijhouden.',
         },
         ask: ['r2'],
       },
@@ -1729,7 +1729,7 @@ export default {
       terms: [
         {
           term: 'Mal',
-          def: 'Een houder die het onderdeel op zijn plek zet en vastklemt, zodat het er maar op één manier in kan.',
+          def: 'Een houder die het onderdeel op zijn plek zet en vastklemt, zodat het er maar op één manier in kan. Een gietmal is iets anders: de vorm waarin je vloeibaar materiaal giet.',
         },
         {
           term: 'Inductieve sensor',
@@ -3565,7 +3565,7 @@ export default {
         },
         {
           term: 'MES',
-          def: 'Manufacturing execution system: software die machinedata verzamelt en koppelt aan orders, diensten en redenen.',
+          def: 'Manufacturing execution system: software die machinedata verzamelt en koppelt aan orders, diensten en redenen. Het gewone woord mes, om mee te snijden, is iets anders.',
         },
       ],
     },
