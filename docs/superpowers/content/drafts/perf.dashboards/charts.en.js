@@ -637,13 +637,13 @@ export default {
           kind: 'best',
           q: 'A manager has made a chart that misleads. What is your best first step?',
           options: [
-            'Explain to him in private why the picture is not right',
+            'Explain to him in private why the chart is not right',
             'Show your own version in the meeting itself instead of his',
             'Leave the chart as it is, because the figures themselves are right',
             'Ask what he wants to show and then show a better version',
           ],
           answer: 'Ask what he wants to show and then show a better version',
-          close: 'Explain to him in private why the picture is not right',
+          close: 'Explain to him in private why the chart is not right',
           why: 'His message is the starting point of a better version. Only naming the mistake leaves him without an alternative.',
         },
         {

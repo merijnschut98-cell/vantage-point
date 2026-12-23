@@ -637,13 +637,13 @@ export default {
           kind: 'best',
           q: 'Een leidinggevende heeft een grafiek gemaakt die misleidt. Wat is je beste eerste stap?',
           options: [
-            'Hem onder vier ogen uitleggen waarom het beeld niet klopt',
+            'Hem onder vier ogen uitleggen waarom de grafiek niet klopt',
             'In het overleg zelf jouw versie tonen in plaats van de zijne',
             'De grafiek laten staan, want de cijfers op zich kloppen',
             'Vragen wat hij wil laten zien en daarna een betere versie tonen',
           ],
           answer: 'Vragen wat hij wil laten zien en daarna een betere versie tonen',
-          close: 'Hem onder vier ogen uitleggen waarom het beeld niet klopt',
+          close: 'Hem onder vier ogen uitleggen waarom de grafiek niet klopt',
           why: 'Zijn boodschap is het uitgangspunt van een betere versie. Alleen de fout benoemen laat hem zonder alternatief.',
         },
         {
