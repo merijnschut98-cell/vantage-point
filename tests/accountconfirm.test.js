@@ -8,7 +8,7 @@ import { STRINGS } from '../src/i18n.js';
 // fakedom has no document.body and no tag[attr] selector: make the body, select by attribute alone.
 const { FakeElement } = installFakeDom();
 document.body = new FakeElement('body');
-const { confirmAccount } = await import('../src/ui/accountconfirm.js');
+const { confirmAccount, askWhose } = await import('../src/ui/accountconfirm.js');
 const en = STRINGS.en;
 const app = { t: (k, ...a) => (typeof en[k] === 'function' ? en[k](...a) : en[k]) };
 const sheetNow = () => document.body.querySelectorAll('[role="dialog"]');
@@ -71,4 +71,36 @@ test('focus starts on "no", and Tab and Shift+Tab stay on the two buttons', asyn
     FakeElement.prototype.focus = orig;
     document.activeElement = null;
   }
+});
+
+const A = 'a@example.com';
+const B = 'b@example.com';
+test('whose progress: what happens to whom, per choice, and the answers', async () => {
+  for (const [q, title, fresh, add] of [
+    [{ email: B, owner: A, stored: true }, en.whoseTitle(A), en.whoseFreshStored(A), en.whoseAddNote(A, B)],
+    [{ email: B, owner: A, stored: false }, en.whoseTitle(A), en.whoseFreshKept(A), en.whoseAddNote(A, B)],
+    [{ email: B, owner: '', stored: false }, en.whoseTitleUnknown, en.whoseFreshUnknown, en.whoseAddUnknown(B)],
+  ]) {
+    for (const answer of ['fresh', 'add', 'no']) {
+      const p = askWhose(app, q);
+      const sheet = sheetNow().item(0);
+      assert.equal(sheet.querySelectorAll('h2').item(0).textContent, title);
+      for (const line of [en.whoseBody(B), fresh, en.whoseGone, add]) assert.ok(sheet.textContent.includes(line), line);
+      assert.equal(sheet.querySelectorAll('button').length, 3);
+      assert.equal(sheet.querySelectorAll('[data-answer="fresh"]').item(0).classList.contains('btn-primary'), q.owner !== '');
+      assert.equal(sheet.querySelectorAll('[data-answer="add"]').item(0).classList.contains('btn-primary'), false);
+      sheet.querySelectorAll(`[data-answer="${answer}"]`).item(0).click();
+      assert.equal(await p, answer);
+      assert.equal(sheetNow().length, 0);
+    }
+  }
+});
+
+test('whose progress: Escape is "no", and both addresses are text, never markup', async () => {
+  const p = askWhose(app, { email: EVIL, owner: EVIL, stored: false });
+  const sheet = sheetNow().item(0);
+  assert.equal(sheet.querySelectorAll('img').length, 0);
+  assert.ok(sheet.textContent.includes(EVIL));
+  sheet.dispatch('keydown', { key: 'Escape', preventDefault() {} });
+  assert.equal(await p, 'no');
 });

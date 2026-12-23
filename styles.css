@@ -1983,3 +1983,5 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .more-body .btn { width: 100%; justify-content: center; }
 .more-body .card { margin: 0; }
 .view-quiet .quiet-line, .view-quiet .xp-line { justify-content: flex-start; text-align: left; }
+.account-choice { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 8px; }
+.account-choice .btn { white-space: normal; }
