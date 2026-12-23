@@ -1117,3 +1117,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review speak.words bank | sonnet | 29 | 6.2 min | 267k | 3 items replaced, 1 key swapped, tells removed; fixes applied; b25 rewritten by the integrator |
 | 2026-12-23 | review 3D film robotbasics | opus | 62 | 50 min | 324k | 11 findings, 3 high; fixes applied on film-robotbasics |
 | 2026-12-23 | narration voice test, samples and plan | sonnet | 47 | 44 min | 212k | samples sent to Merijn; Supertonic 3 candidate, Chatterbox too slow |
+| 2026-12-23 | four extra frames in the frame drill | sonnet | 34 | 29 min | 213k | sw-frames 270b983fe, all checks green; opus review waits for a free place |
+| 2026-12-23 | measure and reduce app size | sonnet | - | - | - | app-size 45c2f581e: preload list, 0.4 s sooner first screen; opus review waits |
