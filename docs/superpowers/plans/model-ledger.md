@@ -1053,3 +1053,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review of perf foundation F4, F5, F11 | opus | - | - | - | 1 Important, 1 Medium, 2 small; tested diff applied |
 | 2026-12-23 | intros and openers for seven perf modules | sonnet | 22 | 2.9 min | 223k | 178 texts; approved after 118 replacements |
 | 2026-12-23 | review of the intros and openers | sonnet | 24 | 5.3 min | 284k | 9 truth or safety findings; many openers gave an answer away; applied |
+| 2026-12-23 | assembler script; perf.data wired with intro, openers and content tests | sonnet | 76 | 30.5 min | 329k | 2560 tests pass; two repairs, then final review |
