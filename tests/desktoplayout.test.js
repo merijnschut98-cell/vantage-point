@@ -27,7 +27,7 @@ test('desktop layout: 1080 px column, readable 720 px reading screens, columns w
   assert.match(desktop, /\.screen\.course-home \{ display: grid; grid-template-columns: minmax\(0, 6fr\) minmax\(0, 5fr\)/);
   assert.match(desktop, /\.screen\.speak-home \.bands \{ display: block; column-count: 2/);
   assert.match(desktop, /\.screen\.tour \{ display: grid; grid-template-columns: repeat\(3/);
-  assert.match(desktop, /\.start-cards \{ display: grid; grid-template-columns: repeat\(3/);
+  assert.match(desktop, /\.screen\.start > \.start-hero \{[^}]*height: clamp/);
 });
 
 test('desktop layout adds no colours and no gradients', () => {

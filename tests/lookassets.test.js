@@ -8,6 +8,7 @@ const FILES = [
   ['brand/ken/cheer.webp', 120], ['brand/ken/think.webp', 120], ['brand/ken/howl.webp', 120],
   ['brand/ken/peek.webp', 120], ['brand/ken/rest.webp', 120],
   ['brand/mountain.webp', 200],
+  ['brand/subjects/speak.webp', 12], ['brand/subjects/eng.webp', 12], ['brand/subjects/pm.webp', 12], ['brand/subjects/perf.webp', 12],
 ];
 const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 

@@ -1144,3 +1144,19 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | World Money, topic trade (4 lessons) | sonnet | - | - | - | draft on branch money-trade, review running |
 | 2026-12-23 | review app-size | opus | - | 58 min | - | safe, gain not shown; not merged |
 | 2026-12-23 | review World groundwork | opus | 43 | 21 min | 324k | ready, 16 of 16 mutations caught; merged for 792 |
+| 2026-12-23 | "I know this already" (eight questions per level) | sonnet | 65 | 75 min | - | built; opus review found no lost progress |
+| 2026-12-23 | review "I know this already" | opus | 83 | 42 min | 251k | 22 questions kept out, browser sections repaired, 37 of 38 mutations caught; merged for 793 |
+| 2026-12-23 | review Money: debt and state | sonnet | 61 | 8 min | 330k | approved with fixes; solved blind later: 38 of 38 |
+| 2026-12-23 | review Money: trade | sonnet | 72 | 8 min | 286k | no key wrong, China's side from its ministry |
+| 2026-12-23 | review Money: growth and work | sonnet | 59 | 11 min | 302k | one English key repaired, closed years |
+| 2026-12-23 | Money bank, 44 items | sonnet | 34 | 11 min | 292k | on money-bank |
+| 2026-12-23 | blind review Money bank | sonnet | 46 | 9 min | 244k | 44 of 44 in both languages, ten items changed |
+| 2026-12-23 | review core of hard cases | opus | 44 | 14 min | 297k | 33 breaks tried, 19 slipped through, now caught; term-question order bug found |
+| 2026-12-23 | review drill part in lessons | opus | 65 | 119 min | 326k | three important findings, diff applied on sw-drill |
+| 2026-12-23 | card stacks for every module | sonnet | 116 | 114 min | 195k | 784 lessons per language; opus review running |
+| 2026-12-23 | home screen design B | sonnet | 77 | 86 min | 363k | review running |
+| 2026-12-23 | model cards design and prototype | opus | 96 | 74 min | 349k | 551 models, 411 cards; six examples |
+| 2026-12-23 | first "Wereld nu" pack | sonnet | 60 | 7 min | 266k | ten items; opus fact check: five need changes |
+| 2026-12-23 | review home screen design B | sonnet | 67 | 48 min | 246k | good; a due "did you use it?" was unreachable, zero-medals note gone; merged for 794 |
+| 2026-12-23 | review card stacks everywhere, small quiet buttons | opus | 112 | 97 min | 256k | shelf stacks opened the wrong reviews, figures under the header, small film text: fixed; merged for 795 |
+| 2026-12-23 | "What you say": merges, wiring, checks | sonnet | 84 | 24 min | 488k | 3014 pass; final opus review running |

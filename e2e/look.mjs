@@ -3,6 +3,7 @@
 // localStorage state, and asserts: no horizontal scroll; .bubble and img.guide inside the viewport; at most one .bubble
 // visible per screen; the summit dot inside the hero on the lesson end; the guide images loaded. One screenshot per screen
 // in e2e/out-look/. Prints "ok ..." / "FAIL ..." per check; exits non-zero on any FAIL.
+// Then one deck card of every kind (film, figure, chart, voice, order question, long example) at 360 and 412 px.
 // Then two checks in nl and en: the smallest text in a lesson picture at 320 px is at least 11 CSS px as shown (one lesson
 // of every kind of picture: the kit kinds, the chart and the figure page), and the end screen opens at the top.
 // Run: node e2e/look.mjs [outDir]
@@ -100,9 +101,9 @@ const toChoice = async (page) => {
   throw new Error('no choice question found');
 };
 // One step: turn, answer right or go on, like playToEnd but a single move.
-const playOne = (page, lang = 'nl') => page.evaluate(async ([moduleId, lessonId, language]) => {
+const playOne = (page, lang = 'nl', { subject = 'eng', moduleId = MODULE, lessonId = LESSON } = {}) => page.evaluate(async ([sub, moduleId, lessonId, language]) => {
   const { loadModule } = await import('/src/content/courses/index.js');
-  const mod = await loadModule('eng', moduleId, language);
+  const mod = await loadModule(sub, moduleId, language);
   const all = mod.lessons.flatMap((x) => [...(x.pre || []), ...(x.practice || []), ...(x.recall || [])]);
   const scope = document.querySelector('.reel-card:not([aria-hidden])');
   const next = () => [...scope.querySelectorAll('.reel-next')].find((b) => !b.hidden && !b.closest('[hidden]'));
@@ -131,7 +132,7 @@ const playOne = (page, lang = 'nl') => page.evaluate(async ([moduleId, lessonId,
     return check();
   }
   return (opts.find((o) => o.textContent === String(q.answer)) || opts[0]).click();
-}, [MODULE, LESSON, lang]);
+}, [subject, moduleId, lessonId, lang]);
 // The right and a wrong option of the choice question on screen, as indexes.
 const choiceIdx = (page) => page.evaluate(async ([moduleId, lessonId]) => {
   const { loadModule } = await import('/src/content/courses/index.js');
@@ -246,8 +247,8 @@ const SCREENS = [
         return { top: r.top, bottom: r.bottom, loaded: e.complete && e.naturalWidth > 0 };
       });
       if (g) check(g.loaded && g.top >= 0 && g.bottom <= vp.height, `img.guide is loaded and inside the viewport (${JSON.stringify(g)})`);
-      const v = await page.locator(`${CARD} button:visible`).filter({ hasText: /^Verder$/ }).count();
-      check(v === 1, `one visible Verder (${v})`);
+      const v = await page.locator(`${CARD} .reel-next:visible`).count();
+      check(v === 1, `one way on, the quiet arrow (${v})`);
     },
   },
   { name: 'module-lookback', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(([m]) => window.__app.go('module', { subject: 'eng', moduleId: m }), [MODULE]); await page.locator('.look-back').waitFor(); } },
@@ -494,6 +495,60 @@ async function reelEndCheck(page, lang, check) {
   check(at && at.card === 0 && at.page === 0 && at.reel === 0 && at.top >= 0, `the end screen does not open at the top ${JSON.stringify(at)}`);
 }
 
+// One card of every kind the deck holds, from a passed lesson: the part's segment, then on until that card is up.
+// Nothing on it may stick out sideways. At the owner's phone widths, 360 light and 412 dark.
+const DECK_CARDS = [
+  { name: 'film', subject: 'eng', moduleId: 'eng.quality', lessonId: 'eng.quality.variation', part: 4, card: '.film-card', has: '.film-stage' },
+  { name: 'figure', subject: 'eng', moduleId: 'eng.quality', lessonId: 'eng.quality.capability', part: 5, card: '.example-card', has: '.figure-wrap' },
+  { name: 'chart', subject: 'perf', moduleId: 'perf.data', lessonId: 'perf.data.summary', part: 1, card: '.teach-card', has: '.chart-svg' },
+  { name: 'voice', subject: 'speak', moduleId: 'speak.voice', lessonId: 'speak.voice.pace', part: 3, card: '.voice-card', has: '.voice-part' },
+  { name: 'order', subject: 'pm', moduleId: 'pm.run', lessonId: 'pm.run.scope', part: 2, card: '.quiz-pane', has: '.kind-order' },
+  { name: 'long-example', subject: 'pm', moduleId: 'pm.consult', lessonId: 'pm.consult.proposal', part: 3, card: '.example-card', has: '.example-card' },
+];
+
+async function deckCheck(page, c, check, shot) {
+  await openLesson(page, { ...c, lang: 'nl', done: partsOf(metaOf(c.moduleId), c.lessonId), passed: true });
+  await page.locator('.part-bar li').nth(c.part).locator('button').click();
+  const found = () => page.evaluate(([card, has]) => { const el = document.querySelector('.reel-card:not([aria-hidden])'); return !!el && el.matches(card) && (el.matches(has) || !!el.querySelector(has)) && !el.querySelector('.fc-back'); }, [c.card, c.has]);
+  for (let i = 0; i < 40 && !await found(); i++) { await playOne(page, 'nl', c); await page.waitForTimeout(80); }
+  if (!await found()) return check(false, `no ${c.name} card found`);
+  await page.waitForTimeout(900); // the card settles, a figure page draws
+  const bad = await page.evaluate(() => {
+    const card = document.querySelector('.reel-card:not([aria-hidden])');
+    const box = card.getBoundingClientRect();
+    const out = [];
+    if (document.documentElement.scrollWidth > document.documentElement.clientWidth) out.push('the page scrolls sideways');
+    if (card.scrollWidth > card.clientWidth) out.push(`the card scrolls sideways (${card.scrollWidth} > ${card.clientWidth})`);
+    for (const e of card.querySelectorAll('img, video, iframe, button, table, .figure-wrap, .picture > svg')) {
+      const r = e.getBoundingClientRect();
+      if (!r.width || e.closest('[hidden], .deck-peek')) continue;
+      if (r.left < box.left - 0.5 || r.right > box.right + 0.5) out.push(`${e.tagName.toLowerCase()}.${String(e.getAttribute('class') || '').split(' ')[0]} sticks out of the card`);
+    }
+    return out;
+  });
+  check(!bad.length, bad.join('; '));
+  await page.screenshot({ path: shot });
+}
+
+async function runDeck(browser, server, out, c, { w, h, scheme }) {
+  const tag = `deck ${c.name} card ${w}x${h} ${scheme}`;
+  const errors = [];
+  const check = (ok, msg) => { if (!ok) errors.push(`${tag}: ${msg}`); };
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block', colorScheme: scheme });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => { if (!/serviceWorker.*sandboxed/.test(e.message)) errors.push(`${tag}: ${e.message}`); });
+  try {
+    await page.route(/\.mp4(\?|$)/, () => {}); // never answered: the video element stays
+    await page.goto(server.base);
+    await page.waitForFunction(() => window.__app);
+    await deckCheck(page, c, check, `${out}/deck-${c.name}-${w}-${scheme}.png`);
+  } catch (e) {
+    errors.push(`${tag}: ${e.message.split('\n')[0]}`);
+  }
+  await ctx.close();
+  return { tag, errors };
+}
+
 // Settings with all text at 150%: every element's own size is scaled, so pixel, rem and token sizes grow alike.
 async function settingsCheck(page, lang, check) {
   await seed(page, { ...stateOf({ subject: 'eng' }), settings: { lang } });
@@ -570,11 +625,12 @@ async function settingsCheck(page, lang, check) {
 const PHONE_CHECKS = [
   { name: 'settings text 150%', run: settingsCheck },
   ...PICTURE_LESSONS.map((l) => ({ name: `picture-text ${l.lessonId} (${l.kinds.join(', ')})`, run: (page, lang, check) => pictureCheck(page, l, lang, check) })),
-  { name: 'end-at-top pm.land.savings', run: endCheck },
+  { name: 'end-at-top pm.land.savings (step by step)', run: endCheck, deckOnly: [MODULE] }, // that flow is what a module switched off gets
   { name: `end-at-top ${LESSON} (reel)`, run: reelEndCheck },
 ];
 
-async function phoneCheck(browser, server, lang, { name, run: body }) {
+async function phoneCheck(browser, server, lang, { name, run: body, deckOnly = null }) {
+  server.deckOnly(deckOnly);
   const tag = `${name} 320x640 ${lang}`;
   const errors = [];
   const check = (ok, msg) => { if (!ok) errors.push(`${tag}: ${msg}`); };
@@ -617,6 +673,12 @@ const unmeasured = [...KINDS, 'chart', 'figure'].filter((k) => !PICTURE_LESSONS.
 if (unmeasured.length) all.push(`no lesson measures the picture kind(s): ${unmeasured.join(', ')}`);
 for (const lang of ['nl', 'en']) for (const one of PHONE_CHECKS) {
   const r = await phoneCheck(browser, server, lang, one);
+  console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
+  all.push(...r.errors);
+}
+server.deckOnly(null);
+// The deck's cards, all at once: each is its own context and takes a few seconds.
+for (const r of await Promise.all(DECK_CARDS.flatMap((c) => [{ w: 360, h: 740, scheme: 'light' }, { w: 412, h: 820, scheme: 'dark' }].map((v) => runDeck(browser, server, out, c, v))))) {
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
   all.push(...r.errors);
 }

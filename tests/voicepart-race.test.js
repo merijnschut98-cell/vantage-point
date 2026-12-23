@@ -150,3 +150,16 @@ test('a take the phone cannot decode: the decoder is closed and the part falls b
   assert.equal(env.tracksStopped, env.tracks);
   vp.cleanup();
 });
+
+test('on the deck a swipe cannot end a running take: the box is marked no-swipe while it records, only then', async () => {
+  reset();
+  const vp = voicePart(mkApp(), { lessonId: 'speak.voice.pause', part: part() });
+  assert.equal(vp.el.getAttribute('data-no-swipe'), null);
+  btn(vp.el, t('voiceRecord')).click();
+  await wait(5);
+  assert.equal(vp.el.getAttribute('data-no-swipe'), '');
+  btn(vp.el, t('voiceStop')).click();
+  await wait(60);
+  assert.equal(vp.el.getAttribute('data-no-swipe'), null);
+  vp.cleanup();
+});

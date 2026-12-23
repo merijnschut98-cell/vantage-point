@@ -1,6 +1,7 @@
 // The join rules for synced state, in a leaf module: it imports only ./micro.js, so storage.js, sync.js
 // and the perf fold can all use it without an import cycle. Pure.
 import { cleanParts, mergeAgain } from './micro.js';
+import { isStamp } from './known.js';
 
 export const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 export const isDay = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -39,6 +40,12 @@ export function mergeLesson(x, y) {
   const b = obj(y);
   const out = { ...b, ...a };
   for (const k of ['read', 'passed', 'perfect']) { const v = minDefined(a[k], b[k]); if (v != null) out[k] = v; }
+  // "Dit ken ik al": the mark and its undo only ever go up (known.js).
+  const stamp = (v) => (isStamp(v) ? v : null);
+  for (const k of ['known', 'unknown']) {
+    const v = maxDefined(stamp(a[k]), stamp(b[k]));
+    if (v != null) out[k] = v; else delete out[k];
+  }
   const say = maxDefined(a.sayIt, b.sayIt);
   if (say != null) out.sayIt = say;
   const opened = maxDefined(a.opened, b.opened);

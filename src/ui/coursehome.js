@@ -1,22 +1,24 @@
 // Course home: one next thing, the due questions, and the module map.
-import { h, enableOnFail } from './dom.js';
+import { h, enableOnFail, rowCard } from './dom.js';
 import { ico } from './icons.js';
-import { masteryBadge, realWeekEntry, progressBar } from './home.js';
+import { masteryBadge, progressBar } from './home.js';
 import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf, hasBank, partsOf, isRetiring, isComing } from '../content/courses/index.js';
 import { comingTopicsOf } from '../core/speakmodules.js';
 import { mapFor } from '../content/courses/maps/index.js';
 import { subjectMap } from './subjectmap.js';
 import { guideOn, guideSays, statusLine } from './guide.js';
 import { standingPanel } from './standing.js';
-import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, reviewsLeftToday, dueSkipped, skipDueToday, partsDone, newQuestions } from '../core/course.js';
+import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, reviewsLeftToday, dueSkipped, skipDueToday, partsDone, newQuestions, openPlans } from '../core/course.js';
 import { pathModel, topicPath } from './pathmap.js';
 import { medalSeal, metaSeal, moduleEndModel, goalLine, goldNote, stepName } from './flairui.js';
 import { testRows, testLabel } from './practicetest.js';
 import { specOf, testStatus, topicTestId } from '../core/practicetest.js';
 import { mapNextModule } from '../core/coursereview.js';
+import { minutesLeft } from '../core/micro.js';
 import { FROM_MODULE } from '../core/moduleexit.js';
 import { moduleTier, trackProgress, openTrack } from '../core/layout.js';
 import { reelOn } from '../core/reel.js';
+import { isDone, showsKnown } from '../core/known.js';
 import { stackCard, shelf, shelfItems } from './deckhome.js';
 import { nowCard } from './nowpack.js';
 import { dueCourseQuestions, dueCount } from '../core/coursereview.js';
@@ -54,6 +56,14 @@ function pickWhyBase(t, lang, pick, meta, modules = MODULES) {
 
 function modTitle(app, meta) { return meta.title[app.lang] || meta.title.en; }
 
+// A plan follow-up that is due, as its own quiet row, when the today card asks something else: a lesson left
+// halfway comes first there, and the start screen does not show plans at all (design B).
+export function planRow(app, subject, pickReason = null) {
+  if (pickReason === 'apply') return null;
+  const plan = openPlans(app.state, subject, app.today())[0];
+  return plan ? rowCard({ cls: 'plan-row', icon: 'pen-line', label: app.t('applyTitle'), meta: plan.text, onclick: () => app.go('apply', { subject, planId: plan.id }) }) : null;
+}
+
 // Opens what the Today card or a lesson row points at.
 export function openPick(app, subject, pick) {
   if (pick.reason === 'apply') return app.go('apply', { subject, planId: pick.planId });
@@ -81,11 +91,10 @@ function todayCard(app, subject, pick, due = 0) {
   const meta = pick.moduleId ? MODULES.find((m) => m.id === pick.moduleId) : null;
   // A split lesson in a reel module is a fanned stack with a ring (deck home); everything else keeps Ken's card.
   if (pick.reason === 'lesson' && pick.part && reelOn(pick.moduleId)) {
-    const left = pick.part.total - pick.part.index;
     return stackCard(app, {
       moduleId: pick.moduleId, lessonId: pick.lessonId, title: stepName(app, pick) || '',
       place: [meta && (meta.title[app.lang] || meta.title.en), pick.level ? t(`level_${pick.level}`) : ''].filter(Boolean).join(' · '),
-      done: pick.part.index, total: pick.part.total, minutes: left * 2,
+      done: pick.part.index, total: pick.part.total, minutes: minutesLeft(pick.part),
       onOpen: () => openPick(app, subject, pick),
     });
   }
@@ -235,9 +244,9 @@ export function lessonList(app, meta) {
       const some = ids && !p.passed ? partsDone(lessons, l.id, ids) : 0;
       const grown = newQuestions(app.state, meta.subject, l);
       return h('button', {
-        class: `lesson-row${p.passed ? ' passed' : ''}`,
+        class: `lesson-row${isDone(p) ? ' passed' : ''}`,
         onclick: () => app.go('lesson', { subject: meta.subject, moduleId: meta.id, lessonId: l.id }),
-      }, ico(p.passed ? 'circle-check' : 'circle'), h('span', { class: 'lesson-text' }, l.title, grown ? h('span', { class: 'lesson-grown muted small' }, t('lessonGrown', grown)) : null), some ? h('span', { class: 'lesson-parts mono small muted', 'aria-label': t('partsDone', some, ids.length) }, `${some}/${ids.length}`) : null);
+      }, ico(isDone(p) ? 'circle-check' : 'circle'), h('span', { class: 'lesson-text' }, l.title, showsKnown(p) ? h('span', { class: 'lesson-grown muted small' }, t('knownLabel')) : null, grown ? h('span', { class: 'lesson-grown muted small' }, t('lessonGrown', grown)) : null), some ? h('span', { class: 'lesson-parts mono small muted', 'aria-label': t('partsDone', some, ids.length) }, `${some}/${ids.length}`) : null);
     }));
   }).catch(() => list.replaceChildren(h('p', { class: 'note' }, t('loadError'))));
   return list;
@@ -391,24 +400,29 @@ export function courseHome(app, subject) {
   const tracks = map ? [allModulesRow(app, subject, map)] : TRACKS[subject].map((track) => trackSection(app, subject, track, track === first));
   const blocks = {
     map: () => mapCard(app, subject, map, pick),
-    next: () => todayCard(app, subject, pick, due),
-    // Begrippen and Mijn echte week: one compact row under the next step.
+    next: () => [todayCard(app, subject, pick, due), planRow(app, subject, pick.reason)],
+    // Begrippen: one compact row under the next step.
     quick: () => h('div', { class: 'quick-row' },
-      h('button', { class: 'btn btn-ghost small glossary-entry', onclick: () => app.go('glossary', { subject }) }, ico('library'), ' ', t('glossary')),
-      realWeekEntry(app, true)),
+      h('button', { class: 'btn btn-ghost small glossary-entry', onclick: () => app.go('glossary', { subject }) }, ico('library'), ' ', t('glossary'))),
     due: () => {
       // Reviews of reel modules sit on the shelf; the old due card stays for any other due question.
       const all = dueCourseQuestions(app.state.courseReviews || {}, app.today(), subject, app.lang);
-      const items = skipped ? [] : shelfItems(app, subject, all);
+      // At the daily limit a stack would open an empty session: the quiet "waiting" card says it instead.
+      const left = reviewsLeftToday(app.state, subject, app.today());
+      const items = skipped || !left ? [] : shelfItems(app, subject, all);
       if (!items.length) return dueCard(app, subject, { due, waiting, skipped, offerSkip: pick.reason !== 'due' });
       // The old card counts what the shelf does not: the same cap and lapsed rule, on the reviews outside the shelf's modules.
       const onShelfIds = new Set(items.map((i) => i.moduleId));
       const rest = Object.fromEntries(Object.entries(app.state.courseReviews || {}).filter(([, r]) => !(r && onShelfIds.has(String(r.lesson || '').split('.').slice(0, 2).join('.')))));
-      const left = reviewsLeftToday(app.state, subject, app.today());
       const restDue = dueCount(rest, app.today(), subject, app.lang, left);
       const restWaiting = dueCount(rest, app.today(), subject, app.lang);
       const any = dueCourseQuestions(rest, app.today(), subject, app.lang).length;
-      return [shelf(app, items), any ? dueCard(app, subject, { due: restDue, waiting: restWaiting, skipped, offerSkip: pick.reason !== 'due' }) : null];
+      const restCard = any ? dueCard(app, subject, { due: restDue, waiting: restWaiting, skipped, offerSkip: pick.reason !== 'due' }) : null;
+      // "Skip today" stays on the home when the shelf holds everything (the rest card has its own).
+      const skip = pick.reason !== 'due' && !(restCard && restDue)
+        ? h('button', { class: 'btn btn-ghost small due-skip', onclick: () => { app.setState(skipDueToday(app.state, subject, app.today())); app.go('home'); } }, t('dueSkipToday'))
+        : null;
+      return [shelf(app, items), restCard, skip];
     },
     tracks: () => [...tracks, tracks.some(Boolean) ? null : h('p', { class: 'note' }, t('courseEmpty'))],
   };

@@ -58,7 +58,7 @@ export function guessSteps(t, q, value) {
 // flag (onePass, v18 T3, the AI extra tests): { canFlag(q), isFlagged(q), onFlag(q) }. A "Klopt niet" button under the
 // questions it applies to; flagged before answering it moves on (unanswered, the caller leaves it out of the score), in the
 // review it marks the row. The caller keeps the list.
-export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = () => [], onePass = false, skippable = false, onScore = null, flag = null }, box) {
+export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = () => [], onePass = false, skippable = false, onScore = null, flag = null, onAnswer = null }, box) {
   const t = app.t;
   // Every question was dropped (its chart did not load): nothing to ask, so nothing is answered or missed.
   if (!questions.length) { onDone({}, {}); return; }
@@ -70,6 +70,7 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
     const q = questions[st.order[st.i]];
     lastPass.push({ q, value, ok: judge(q, value), hinted: !!(st.hints || {})[q.id] });
     st = answerQuiz(st, questions, value);
+    if (onAnswer) onAnswer(q, value);
     if (onePass && onScore && !scored && st.phase !== 'ask') { scored = true; onScore(st.firstTry, st.sure || {}); }
     draw();
   };

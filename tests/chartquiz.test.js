@@ -14,6 +14,7 @@ const { FakeElement } = installFakeDom();
 const { renderQuiz } = await import('../src/ui/quiz.js');
 const { renderFlashQuiz } = await import('../src/ui/flashquiz.js');
 const { renderLesson } = await import('../src/ui/lesson.js');
+const { DECK_OFF } = await import('../src/core/reel.js');
 const t = translator('nl');
 const app = () => ({ t, lang: 'nl', state: defaultState(), navSeq: 1, today: () => '2026-12-22', go() {}, setState(s) { this.state = s; } });
 const base = { q: 'Vraag', why: 'w', chart: 'm.x.choose', chartPic: CHARTS.choose };
@@ -116,6 +117,7 @@ test('a part with only a chart question, pictures not loaded: read, nothing sche
   const mod = normaliseModule(sampleModule('nl', (l) => { delete l.pre; l.practice[0].chart = 'eng.power.not-there'; l.parts[0].ask = ['c0']; }));
   const a = { ...app(), setSubject() {}, openModule: async () => mod, openModuleTerms: async () => mod, startSayIt() {} };
   const root = document.createElement('div');
+  DECK_OFF.push('eng.power'); // the step-by-step flow, which still serves a module without a deck
   const stop = renderLesson(a, { subject: 'eng', moduleId: 'eng.power', lessonId: LESSON_ID }, root);
   try {
     await new Promise((r) => setTimeout(r, 50));
@@ -126,6 +128,29 @@ test('a part with only a chart question, pictures not loaded: read, nothing sche
     assert.deepEqual(Object.keys(rec.parts), [PART_IDS[0]]);
     assert.equal(rec.parts[PART_IDS[0]].ok, false, 'no flawless mark for a question not asked');
     assert.equal(rec.passed, undefined);
+  } finally { if (typeof stop === 'function') stop();  DECK_OFF.length = 0; }
+});
+
+test('the same on the deck: the question card is open, nothing scheduled, on to the next micro lesson', async () => {
+  const mod = normaliseModule(sampleModule('nl', (l) => { delete l.pre; l.practice[0].chart = 'eng.power.not-there'; l.parts[0].ask = ['c0']; }));
+  const a = { ...app(), setSubject() {}, openModule: async () => mod, openModuleTerms: async () => mod, startSayIt() {} };
+  const root = document.createElement('div');
+  const stop = renderLesson(a, { subject: 'eng', moduleId: 'eng.power', lessonId: LESSON_ID }, root);
+  try {
+    await new Promise((r) => setTimeout(r, 50));
+    root.querySelector('.trail-go').click();
+    const cards = [...root.querySelectorAll('.reel-card')];
+    const cur = () => cards.find((c) => c.getAttribute('aria-hidden') == null);
+    for (let i = 0; i < 8 && !cur().classList.contains('quiz-pane'); i += 1) cur().querySelector('.reel-next').click();
+    const quiz = cur();
+    assert.ok(quiz.classList.contains('quiz-pane'));
+    assert.equal(quiz.querySelector('.reel-next').hidden, false, 'not locked on a question that is not there');
+    assert.deepEqual(a.state.courseReviews, {});
+    const rec = a.state.courses.eng.lessons[LESSON_ID];
+    assert.deepEqual(Object.keys(rec.parts), [PART_IDS[0]]);
+    assert.equal(rec.parts[PART_IDS[0]].ok, false);
+    quiz.querySelector('.reel-next').click();
+    assert.notEqual(cur(), quiz);
   } finally { if (typeof stop === 'function') stop(); }
 });
 

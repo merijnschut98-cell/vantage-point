@@ -6,7 +6,7 @@ import { installFakeDom } from './fixtures/fakedom.js';
 installFakeDom();
 const { defaultState, load, save } = await import('../src/core/storage.js');
 const { shownSubjects, loadModule, lessonTotal, isComing, MODULES, FIELDS, ALL_SUBJECTS: SUBJECTS, TRACKS } = await import('../src/content/courses/index.js');
-const { homeSubject, startCards } = await import('../src/core/today.js');
+const { homeSubject, startNext } = await import('../src/core/today.js');
 const { subjectBar, shownTabs } = await import('../src/ui/subjectbar.js');
 const { tourModel } = await import('../src/core/tour.js');
 const { translator, STRINGS } = await import('../src/i18n.js');
@@ -28,10 +28,9 @@ test('Task 14: shown subjects come from course modules only', () => {
   assert.equal(homeSubject({ subject: 'speak' }, modulesAt(1)), 'speak');
 });
 
-test('Task 14: start cards, tabs and tour show only what is shown', () => {
-  assert.deepEqual(startCards(defaultState(), TODAY, nl, 'nl', NOW).map((c) => c.subject), ['speak', 'eng', 'pm', 'perf']);
-  const four = startCards(load1(BEFORE.state), BEFORE.today, nl, 'nl', BEFORE.now, modulesAt(1));
-  assert.deepEqual(four.map((c) => c.subject), ['speak', 'pm', 'perf']);
+test('Task 14: the next lesson, tabs and tour show only what is shown', () => {
+  const four = startNext(load1(BEFORE.state), BEFORE.today, nl, 'nl', BEFORE.now, modulesAt(1));
+  assert.notEqual(four.subject, 'eng', 'a subject that is not shown is never the next step');
   assert.deepEqual(shownTabs().map(([id]) => id), ['speak', 'eng', 'pm', 'perf']);
   assert.deepEqual(shownTabs(modulesAt(1)).map(([id]) => id), ['speak', 'pm', 'perf']);
   const bar = subjectBar({ t: translator('nl'), subject: 'pm', setSubject() {} });
