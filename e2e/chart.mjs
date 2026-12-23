@@ -31,10 +31,60 @@ async function measure(lang) {
     card.append(chartFigure(translator(lang), pic, lang, name));
     main.append(card);
   }
+  // The four forms of a chart question on the real question screens: asked in a test and on a reel card, and
+  // after the answer with the chart's fold open (the review of a test, the back of a card).
+  const { renderQuiz } = await import('/src/ui/quiz.js');
+  const { renderFlashQuiz } = await import('/src/ui/flashquiz.js');
+  const { withCharts } = await import('/src/core/chart.js');
+  const { defaultState } = await import('/src/core/storage.js');
+  const app = { t: translator(lang), lang, state: defaultState(), navSeq: 1, today: () => '2026-12-22', go() {}, setState() {} };
+  const q = (id, chart, more) => ({ id: `m.x#${id}`, q: 'Welke vraag hoort bij deze grafiek?', why: 'w', chart, ...more });
+  const teams = ['Start de balken bij nul', 'Zet er een waarschuwing bij', 'Gebruik overal een kleur', 'Toon maar een team'];
+  const forms = withCharts([
+    q('choose', 'choose', { options: ['A', 'B', 'C', 'D'], answer: 'A' }),
+    q('read', 'readchart', { kind: 'best', options: teams, answer: teams[0], close: teams[1] }),
+    q('repair', 'mislead', { options: teams, answer: teams[0] }),
+    q('together', 'fore', { kind: 'order', items: ['eerst kijken', 'dan vragen', 'dan kiezen'] }),
+  ], CHARTS);
+  if (forms.length !== 4) return ['a sample chart of a question form is missing'];
+  const width = window.innerWidth;
+  for (const form of forms) {
+    const name = form.id.split('#')[1];
+    const test = document.createElement('div');
+    test.id = `ask-${name}`;
+    renderQuiz(app, { questions: [form], onePass: true, onDone() {} }, test);
+    const reel = document.createElement('section');
+    reel.className = 'card reel-card quiz-pane';
+    reel.id = `card-${name}`;
+    if (width < 350) reel.style.width = '268px';
+    const box = document.createElement('div');
+    reel.append(box);
+    renderFlashQuiz(app, { questions: [form], onDone() {} }, box);
+    main.append(test, reel);
+  }
+  const review = document.createElement('div');
+  review.id = 'review';
+  renderQuiz(app, { questions: [forms[0]], onePass: true, onDone() {} }, review);
+  main.append(review);
+  review.querySelector('.opt').click();
+  const back = document.createElement('section');
+  back.className = 'card reel-card quiz-pane';
+  back.id = 'back';
+  if (width < 350) back.style.width = '268px';
+  const backBox = document.createElement('div');
+  back.append(backBox);
+  renderFlashQuiz(app, { questions: [forms[0]], onDone() {} }, backBox);
+  main.append(back);
+  backBox.querySelector('.opt').click();
+  for (let i = 0; i < 50 && !back.querySelector('.fc-back'); i += 1) await new Promise((r) => setTimeout(r, 100));
+  for (const d of main.querySelectorAll('#review details, #back details')) d.open = true;
+  for (const id of ['review', 'back']) if (!main.querySelector(`#${id} details[open] svg`)) return [`${id}: no chart in the fold`];
+
   await document.fonts.ready;
   const bad = [];
-  for (const card of main.children) {
-    const svg = card.querySelector('svg');
+  for (const b of main.querySelectorAll('.opt')) if (b.getBoundingClientRect().height < 44) bad.push(`option ${b.textContent} is under 44 px`);
+  for (const card of main.children) for (const svg of card.querySelectorAll('svg.chart-svg')) {
+    if (!svg.getBoundingClientRect().width) { bad.push(`${card.id}: the chart has no size`); continue; }
     const box = svg.getBoundingClientRect();
     const scale = box.width / svg.viewBox.baseVal.width;
     const texts = [...svg.querySelectorAll('text')].map((e) => ({ s: e.textContent, r: e.getBoundingClientRect(), px: parseFloat(getComputedStyle(e).fontSize) * scale }));
@@ -62,6 +112,7 @@ for (const width of [390, 320]) for (const scheme of ['light', 'dark']) for (con
   problems.push(...await page.evaluate(measure, lang));
   const tag = `${width} ${scheme} ${lang}`;
   await page.screenshot({ path: `${out}/${width}-${scheme}-${lang}.png`, fullPage: true });
+  for (const id of ['ask-choose', 'ask-read', 'ask-repair', 'ask-together', 'card-choose', 'review', 'back']) await page.locator(`#${id}`).screenshot({ path: `${out}/${width}-${scheme}-${lang}-${id}.png` });
   console.log(problems.length ? 'FAIL' : 'ok  ', tag);
   all.push(...problems.map((p) => `${tag}: ${p}`));
   await ctx.close();
