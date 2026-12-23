@@ -635,6 +635,12 @@ await step('offline (video and page not cached): Projects home field film falls 
 
 // The lesson as the app runs it: the normalised module, so a lesson split in micro lessons has its
 // `parts` and also the flat `teach` and `example`. filmMain: the film replaces the reading of its part.
+// Takes the micro lessons off a lesson of a loaded module, in this page only, so that it plays in one piece.
+async function inOnePiece(pg, subject, slug, lessonId) {
+  await pg.evaluate(async ([sub, sl, id]) => {
+    for (const lang of ['nl', 'en']) delete (await window.__app.openModule(sub, `${sub}.${sl}`, lang)).lessons.find((l) => l.id === id).parts;
+  }, [subject, slug, lessonId]);
+}
 async function lessonOf(pg, subject, slug, lessonId) {
   return pg.evaluate(async ([sub, sl, id]) => {
     const { filmIsMain } = await import('/src/core/course.js');
@@ -1144,14 +1150,16 @@ await step('a lesson with a figure shows it under the last reading block', async
   await page.evaluate(() => window.__app.go('home'));
 });
 
-// The waiting lessons of pm.perform are not split in micro lessons: four steps, one quiz at the end.
+// Every lesson is split in micro lessons since pm.perform left (perf wiring W7). The app still plays a lesson in
+// one piece (four steps, one quiz at the end), so one is made: the parts are taken off a loaded lesson.
 group('lesson in one piece');
 await step('a lesson that is not split: guess, read, example, one quiz with a miss, pass; back to the guess and a jump to a done step', async () => {
-  const id = 'pm.perform.dialogue';
-  await page.evaluate((x) => window.__app.go('lesson', { subject: 'pm', moduleId: 'pm.perform', lessonId: x }), id);
+  const id = 'perf.conversation.dialogue';
+  await inOnePiece(page, 'perf', 'conversation', id);
+  await page.evaluate((x) => window.__app.go('lesson', { subject: 'perf', moduleId: 'perf.conversation', lessonId: x }), id);
   await page.locator('.opener-card, .pre-card').first().waitFor();
   if (await page.locator('.opener-card').count()) await page.locator('.opener-begin').click();
-  const lesson = await lessonOf(page, 'pm', 'perform', id);
+  const lesson = await lessonOf(page, 'perf', 'conversation', id);
   if (lesson.parts) throw new Error(`${id} is split now: take another lesson, or drop this step when none is left`);
   const now = async (name) => page.locator('.steps [aria-current="step"]', { hasText: name }).waitFor();
   const verder = () => page.locator('.lesson > .btn-primary', { hasText: 'Verder' }).click();
@@ -1177,7 +1185,7 @@ await step('a lesson that is not split: guess, read, example, one quiz with a mi
   await page.locator('.teach-card').waitFor();
   for (let i = 0; i < lesson.teach.length; i++) await verder();
   if (lesson.example.kind === 'faded') { await page.locator('.reveal-btn').click(); await page.locator('.example-card .btn-primary').click(); } else await verder();
-  const quiz = await quizOf(page, 'pm', 'perform', id, guesses);
+  const quiz = await quizOf(page, 'perf', 'conversation', id, guesses);
   for (let k = 0; k < quiz.length; k++) {
     await page.locator('.quiz-card .quiz-progress', { hasText: `${k + 1}/${quiz.length}` }).waitFor();
     if (k === 1) {
@@ -1196,7 +1204,7 @@ await step('a lesson that is not split: guess, read, example, one quiz with a mi
   await page.locator('.lesson-done').waitFor();
   await onePrimary(page, 'lesson done');
   if (!(await page.locator('.guess-review .review-row').count())) throw new Error('no feedback on the guesses');
-  if (!(await page.evaluate((x) => window.__app.state.courses.pm.lessons[x].passed, id))) throw new Error('lesson not passed');
+  if (!(await page.evaluate((x) => window.__app.state.courses.perf.lessons[x].passed, id))) throw new Error('lesson not passed');
 });
 
 // v14b: in a lesson with a film the Film step replaces the reading. The video
@@ -1266,7 +1274,10 @@ await step('films: the film is the watch step of its own micro lesson, plays the
   await p.locator('.teach-card').waitFor();
   if ((await barOf()) !== `Microles 1 van 5: ${lesson.parts[0].title}`) throw new Error(`bar after the jump: ${await barOf()}`);
   // a lesson that is not split keeps its four steps
-  await p.evaluate(() => window.__app.go('lesson', { subject: 'pm', moduleId: 'pm.perform', lessonId: 'pm.perform.dialogue' }));
+  await inOnePiece(p, 'perf', 'conversation', 'perf.conversation.dialogue');
+  await p.evaluate(() => window.__app.go('lesson', { subject: 'perf', moduleId: 'perf.conversation', lessonId: 'perf.conversation.dialogue' }));
+  await p.locator('.opener-card, .pre-card').first().waitFor();
+  if (await p.locator('.opener-card').count()) await p.locator('.opener-begin').click();
   await p.locator('.pre-card').waitFor();
   const steps = (await p.locator('.steps .step').allTextContents()).map((x) => x.trim()).join('|');
   if (steps !== 'Raden|Lezen|Voorbeeld|Check') throw new Error(`a lesson that is not split lost a step: ${steps}`);
@@ -3645,26 +3656,22 @@ await step('module screen: open Verspanen from the Engineering list, the intro b
   await p.locator('.lesson-place', { hasText: 'Draaien · Gevorderd' }).waitFor();
   await c.close();
 
-  // A module without an intro: its field, and the blurb where the film would be.
+  // A module without an intro: its field, and the text introduction where the film would be.
   const other = await topicContext({});
   const q = other.p;
-  await q.evaluate(() => window.__app.go('module', { subject: 'pm', moduleId: 'pm.perform' }));
+  await q.evaluate(() => window.__app.go('module', { subject: 'pm', moduleId: 'pm.outside' }));
   const pm = q.locator('.module-screen');
   await pm.waitFor();
   if (!(await pm.locator('.module-field', { hasText: 'Mensen en invloed' }).count())) throw new Error('no field label');
   // Film cleanup (10 Dec): no film, but the text introduction. UI phase 5 (F8): the first paragraph shows, the rest
-  // sits behind "Lees meer". pm.perform is retiring (perf id move): no topics and so no start line, a plain list of
-  // the lessons it still holds.
+  // sits behind "Lees meer".
   if (await pm.locator('.film-step, .module-intro video').count()) throw new Error('a module without an intro shows a film');
   const second = pm.locator('.module-intro-text .intro-more .module-intro-p').first();
   await second.waitFor({ state: 'attached', timeout: 5000 });
   if (await second.isVisible()) throw new Error('the second paragraph shows before "Lees meer"');
   await pm.locator('.module-intro-text .intro-more > summary', { hasText: 'Lees meer' }).click();
   await second.waitFor();
-  if (await pm.locator('.module-intro-start').count()) throw new Error('a start line without topics');
-  if (await pm.locator('.topic-row').count()) throw new Error('topics on a retiring module');
-  await pm.locator('.lesson-list .lesson-row').first().waitFor();
-  if (await pm.locator('.lesson-list .lesson-row').count() !== 2) throw new Error(`lessons left: ${await pm.locator('.lesson-list .lesson-row').count()}`);
+  await pm.locator('.topic-row').first().waitFor();
   await onePrimary(q, 'module screen without an intro');
   await other.shotP('ms-module-nointro-nl');
   await q.evaluate(() => window.__app.updateSettings({ theme: 'dark' }));
@@ -3944,7 +3951,7 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   if (await p.locator('.module-screen .guide-intro .guide-say').count()) throw new Error('a seen intro shows a line');
 
   // A module without an intro: no Andon.
-  await p.evaluate(() => window.__app.go('module', { subject: 'pm', moduleId: 'pm.perform' }));
+  await p.evaluate(() => window.__app.go('module', { subject: 'pm', moduleId: 'pm.outside' }));
   await p.locator('.module-screen .module-intro-text').waitFor();
   if (await p.locator('.module-screen .guide, .module-screen .guide-intro').count()) throw new Error('Andon on a module without an intro');
 
