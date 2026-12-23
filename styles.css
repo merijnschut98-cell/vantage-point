@@ -1586,7 +1586,7 @@ button.trail-stop { cursor: pointer; }
 .subject-map-wrap .map-place.coming { cursor: default; }
 .subject-map-wrap .map-place.coming .map-hit { fill: transparent; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
 .subject-map-wrap .map-place.coming .map-obj { opacity: 0.55; }
-.subject-map-wrap .map-place.coming .map-label { fill: var(--ink-2); }
+.subject-map-wrap .map-place.coming .map-label { fill: color-mix(in srgb, var(--heading) 40%, var(--ink-2)); } /* at least 4.5:1 on every zone, light and dark */
 .subject-map-wrap .map-soon { fill: var(--heading); font: 500 13px/1 var(--font-body, system-ui, sans-serif); pointer-events: none; }
 .subject-map-wrap .subject-map-phone .map-soon { font-size: 11px; }
 .all-modules .module-coming { padding-left: 20px; }

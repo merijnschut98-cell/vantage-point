@@ -268,7 +268,7 @@ export function mapSvg(full, { lang = 'en', next = null, theme = null, interacti
     out.push(`<g class="map-place${coming ? ' coming' : ''}${p.module === next ? ' is-next' : ''}" data-module="${esc(p.module)}"${a11y}>`
       + (coming ? `<title>${name}</title>` : '')
       + `<rect class="map-hit" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="10"/>`
-      + `<g class="map-obj${field ? ` z-${slug(field)}` : ''}" transform="translate(${cx} ${p.y + floor}) scale(${scale})">`
+      + `<g class="map-obj${field ? ` z-${slug(field)}` : ''}" transform="translate(${cx} ${p.y + floor}) scale(${coming ? f(scale * 0.85) : scale})">`
       + `<g class="map-plinth">${parts[0]}</g>${parts.slice(1).join('')}</g>`
       + `<text class="map-label" text-anchor="middle">${lines.map((l, i) => `<tspan x="${cx}" y="${p.y + top + i * step}">${esc(l)}</tspan>`).join('')}</text>`
       + (prog && !coming ? gauge(p, prog, (gw, gh) => gaugeSpot(p, gw, gh, { phone: Boolean(phone), parts, cx, cy: p.y + floor, scale, mark: letterOf.has(p.module), labelBottom: p.y + top + (lines.length - 1) * step }), Boolean(phone)) : '')

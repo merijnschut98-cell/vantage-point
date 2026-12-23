@@ -11,6 +11,7 @@ import { translator } from '../src/i18n.js';
 installFakeDom();
 const { standing } = await import('../src/ui/standing.js');
 const { renderProgress } = await import('../src/ui/progress.js');
+const { titleNextLine } = await import('../src/ui/flairui.js');
 
 const TODAY = '2026-12-23';
 // perf.data live, with 16 lessons in four topics of four levels.
@@ -66,4 +67,21 @@ test('Progress says so where a subject has no module open (the state after a rol
     assert.doesNotMatch(text, /[1-9]\/\d|0\/0/);
     assert.match(text, /Er is nog geen module open\./);
   } finally { MODULES[at] = real; }
+});
+
+test('the title card never asks for levels or medals the open modules cannot give', () => {
+  const line = (state, modules, subject = 'perf', lang = 'nl') => titleNextLine(translator(lang), state, subject, Date.now(), modules);
+  const allComing = MODULES.map((m) => (m.subject === 'perf' ? { ...m, coming: true, comingTopics: m.comingTopics || [{ id: 'x', title: { en: 'x', nl: 'x' } }], topics: [], lessons: [] } : m));
+  // Nothing open: no count.
+  assert.equal(line(defaultState(), allComing), 'Volgende titel: Leerling. Die kun je halen als er meer modules open zijn.');
+  assert.equal(line(defaultState(), allComing, 'perf', 'en'), 'Next title: Apprentice. You can earn it once more modules are open.');
+  // One module of 16 lessons open: the first two titles are within reach, the third is not.
+  assert.equal(line(defaultState(), dataLive), 'Nog 1 niveau tot Leerling');
+  assert.equal(line(passed('perf', LESSONS.slice(0, 5)), dataLive), 'Nog 7 niveaus en 1 bronzen medaille tot Gezel');
+  assert.match(line(passed('perf', LESSONS), dataLive), /^Volgende titel: Vakman\. /);
+  // Enough lessons open but too few modules for the medals: also later.
+  const wide = MODULES.map((m) => (m.id === 'perf.data' ? { ...m, coming: false, comingTopics: undefined, topics: undefined, lessons: Array.from({ length: 200 }, (_, i) => `perf.data.x${i}`), questions: {} } : m));
+  assert.match(line({ ...defaultState(), titles: { perf: { rank: 2, ts: 1 } } }, wide), /^Volgende titel: Vakman\. /);
+  // Subjects with every module open keep their count at every rank.
+  for (const subject of ['eng', 'pm']) for (const rank of [0, 1, 2, 3]) assert.match(line({ ...defaultState(), titles: rank ? { [subject]: { rank, ts: 1 } } : {} }, MODULES, subject), /^Nog \d+ niveaus? /, `${subject} ${rank}`);
 });

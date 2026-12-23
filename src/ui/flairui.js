@@ -134,11 +134,12 @@ export function startHead(app) {
 export const subjectTitle = (t, state, subject) => titleTag(t, storedTitle(state, subject));
 
 // One line on Progress: what is still missing for the next rank.
-export function titleNextLine(t, state, subject, now) {
-  const need = titleNextNeeds(state, subject, now);
+export function titleNextLine(t, state, subject, now, modules = MODULES) {
+  const need = titleNextNeeds(state, subject, now, modules);
   if (!need) return t('titleTop');
   const title = t(`title_${need.rank}`);
   if (subject === 'speak') return t('titleNextSpeak', title);
+  if (need.later) return t('titleNextLater', title);
   const medals = need.medals ? t('titleNextMedals', need.medals, t(`medalAdj_${need.tier}`)) : '';
   if (need.levels && medals) return t('titleNext', need.levels, medals, title);
   if (need.levels) return t('titleNextLevels', need.levels, title);
