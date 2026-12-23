@@ -100,6 +100,7 @@ export default {
         },
         {
           q: 'Wat is het verschil tussen toestandsafhankelijk en predictief onderhoud?',
+          hint: 'Bij allebei meet je iets aan de machine. Het woord predictief komt van voorspellen: wat zegt dat over wanneer je plant?',
           options: ['Predictief voorspelt wanneer de grens bereikt wordt', 'Het zijn twee namen voor hetzelfde', 'Toestandsafhankelijk doen operators, predictief engineers', 'Predictief vervangt de onderdelen met een vast interval, hoe hun staat ook is'],
           answer: 'Predictief voorspelt wanneer de grens bereikt wordt',
           why: 'Toestandsafhankelijk grijpt in als de grens overschreden is; predictief voorspelt dat moment uit de trend, zodat je de reparatie in een stop kunt plannen.',
@@ -135,7 +136,7 @@ export default {
       terms: [
         {
           term: 'Correctief onderhoud',
-          def: 'Run-to-failure: bewust pas repareren na een storing.',
+          def: 'Run-to-failure: bewust pas repareren na een storing. Breder (EN 13306): elke reparatie nadat een fout is ontdekt.',
         },
         {
           term: 'Preventief onderhoud',
@@ -252,6 +253,7 @@ export default {
         },
         {
           q: 'Wat veroorzaakt meestal kindersterfte (storingen kort nadat er gewerkt is) na onderhoud?',
+          hint: 'Vóór het onderhoud draaide het nog goed. Wat is er veranderd doordat iemand eraan gesleuteld heeft?',
           options: ['Montagefouten: uitlijning, vuil', 'Het onderdeel dat gewoon oud wordt', 'Te veel conditiemonitoring op de asset', 'Operators die de machine na het onderhoud te langzaam laten draaien'],
           answer: 'Montagefouten: uitlijning, vuil',
           why: 'Een machine openmaken geeft kansen om iets verkeerd te monteren of vuil binnen te laten.',
@@ -300,7 +302,7 @@ export default {
         },
         {
           term: 'Slijtage',
-          def: 'Storingen die rond een leeftijd clusteren, met een stijgende faalkans (bèta boven 1); alleen hier kan vast vervangen helpen.',
+          def: 'Storingen die rond een leeftijd clusteren, met een stijgende faalkans (bèta boven 1); alleen hier kan vast vervangen helpen. Als faalmechanisme: materiaal dat door gebruik wegslijt.',
         },
         {
           term: 'Storing door onderhoud',
@@ -855,6 +857,7 @@ export default {
         },
         {
           q: 'Waar dient een merkstreep over moer en bout voor?',
+          hint: 'De streep loopt over twee onderdelen die aan elkaar vastzitten. Wat gebeurt er met de streep als één ervan beweegt?',
           options: ['Hij laat zien met welk moment de moer is aangedraaid', 'Hij geeft aan welke bouten bij welke machine horen', 'Hij laat zien welke monteur de bout monteerde', 'Je ziet in één oogopslag of de moer gedraaid is'],
           answer: 'Je ziet in één oogopslag of de moer gedraaid is',
           why: 'Lopen de twee helften van de streep niet meer door, dan is de moer bewogen en raakt hij misschien los.',
@@ -1075,6 +1078,7 @@ export default {
       pre: [
         {
           q: 'Welk verlies pakt de pijler kwaliteitsonderhoud (quality maintenance) van TPM aan?',
+          hint: 'De pijler heet kwaliteit én onderhoud. Zoek het verlies waar die twee elkaar raken.',
           options: ['Defecten door de machineconditie', 'Verliezen door een slecht ontwerp van de verpakking', 'Fouten in de papieren van de kwaliteitsafdeling', 'Storingen door een gebrek aan smering'],
           answer: 'Defecten door de machineconditie',
           why: 'Kwaliteitsonderhoud legt de machinecondities vast en bewaakt ze, zodat defecten niet kunnen ontstaan.',
@@ -1142,6 +1146,7 @@ export default {
       recall: [
         {
           q: 'Een pijlerteam vraagt om een verliesboom van de lijn. Wat geeft de boom het team?',
+          hint: 'Een boom begint bij het totaal en vertakt steeds verder. Wat heb je in handen aan het eind van een tak?',
           options: ['Een lijst met vergaderingen die de pijler moet houden', 'Een trainingscursus voor het pijlerteam', 'Een specifiek verlies met uren of euro’s erop', 'Een budget voor de nieuwe apparatuur van de pijler'],
           answer: 'Een specifiek verlies met uren of euro’s erop',
           why: 'Een verliesboom splitst het totale verlies uit naar lijn, machine en soort verlies. Zo krijgt een pijler een verlies met uren of euro’s erop om op te richten.',
@@ -1330,6 +1335,7 @@ export default {
         },
         {
           q: 'Een fabriek richt het assetregister in van haar nieuwe CMMS. Hoe moeten de machines worden geordend?',
+          hint: 'Een storing op een onderdeel moet ook meetellen bij de machine en de lijn. Welke indeling maakt dat mogelijk?',
           options: ['In een platte lijst van machines gesorteerd op aankoopdatum', 'In een boomstructuur van fabriek naar lijn, machine en onderdeel', 'Op de monteur die de machines het laatst repareerde', 'Op naam van de leverancier, met reservedelen en machines door elkaar'],
           answer: 'In een boomstructuur van fabriek naar lijn, machine en onderdeel',
           why: 'Een boomstructuur laat zien waar elk onderdeel in de fabriek zit, zodat werkorders en historie op de juiste plek komen.',
@@ -1558,6 +1564,7 @@ export default {
       pre: [
         {
           q: 'Wat is kitting in onderhoud?',
+          hint: 'Denk aan een bouwpakket: wat is er al gedaan voordat je begint te schroeven?',
           options: ['Reservedelen in complete sets kopen bij de OEM', 'Een monteur een eigen gereedschapskist geven', 'De reservedelen van een machine in één krat stoppen', 'De delen van een werkorder vooraf verzamelen'],
           answer: 'De delen van een werkorder vooraf verzamelen',
           why: 'Het magazijn pakt de gereserveerde onderdelen in een kit met een label, zodat de monteur begint met alles bij de hand.',
@@ -1777,6 +1784,7 @@ export default {
       recall: [
         {
           q: 'Bij een fabriek blijven “als we toch bezig zijn”-klussen binnenkomen na de scope freeze. Wat moet er met die klussen gebeuren?',
+          hint: 'De lijst is dicht, maar een klus kan toch echt nodig zijn. Hoe laat je die toe zonder dat alles erin glipt?',
           options: ['De aannemer op de locatie voegt ze toe aan de lijst', 'Ze gaan door een wijzigingsprocedure met handtekening', 'De klussen worden eerst gedaan, omdat productie erom vroeg', 'De klussen worden geschrapt zonder dat de aanvrager het hoort'],
           answer: 'Ze gaan door een wijzigingsprocedure met handtekening',
           why: 'Na de bevriezing is de lijst dicht, dus late klussen hebben een wijzigingsprocedure met handtekening nodig. Anders passen onderdelen, vergunningen en aannemers niet meer bij het werk.',
@@ -1941,6 +1949,7 @@ export default {
         },
         {
           q: 'Waarom is de beschikbaarheid in de OEE meestal lager dan de beschikbaarheid uit MTBF / (MTBF + MTTR)?',
+          hint: 'De formule kijkt alleen naar storingen en reparaties. Waarom kan een machine nog meer stilstaan?',
           options: ['De OEE gebruikt een kortere MTTR dan de storingslijst laat zien', 'De OEE telt ook omstellingen en wachten op materiaal mee', 'De OEE laat storingen van minder dan een uur weg', 'De OEE telt kalenderuren in plaats van draaiuren'],
           answer: 'De OEE telt ook omstellingen en wachten op materiaal mee',
           why: 'MTBF en MTTR gaan alleen over storingen. De beschikbaarheid in de OEE telt ook omstellingen en wachten op materiaal mee, dus die is meestal lager.',
@@ -2333,7 +2342,7 @@ export default {
         },
         {
           term: 'Vertraging',
-          def: 'De tijd tussen een verandering in een voorlopende maatstaf en het effect op een achterlopende.',
+          def: 'De tijd tussen een verandering in een voorlopende maatstaf en het effect op een achterlopende. Elders gewoon: later dan bedoeld.',
         },
       ],
     },
@@ -2344,6 +2353,7 @@ export default {
       pre: [
         {
           q: 'Wat is de vervangingswaarde (replacement asset value, RAV) van een fabriek?',
+          hint: 'Het woord vervangen zegt al veel. Gaat het om wat ooit betaald is, of om een bedrag van nu?',
           options: ['De prijs die de fabriek bij verkoop zou opbrengen', 'De boekwaarde van de assets zoals die op de balans staat', 'De kosten om de assets nu door nieuwe te vervangen', 'Het jaarbudget voor reservedelen, materialen en aannemers'],
           answer: 'De kosten om de assets nu door nieuwe te vervangen',
           why: 'De RAV is de basis om onderhoudskosten tussen fabrieken te vergelijken; boekwaarde en verkoopprijs zeggen weinig over hoeveel er te onderhouden is.',
