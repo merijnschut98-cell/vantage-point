@@ -282,7 +282,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
       out.push(h('div', { class: 'reply-line' },
         h('p', { class: 'reply-who' }, t('replyThey')),
         h('p', { class: 'reply-text', lang: app.lang }, v.lines[i]),
-        i === turn && voiceSupported ? h('button', { type: 'button', class: 'btn btn-ghost small reply-hear', 'data-f': 'hear', 'aria-disabled': speaking ? 'true' : null, onclick: hear }, ico('volume-2'), ' ', t('replyHear')) : null));
+        i === turn && voiceSupported ? h('button', { type: 'button', class: 'btn btn-quiet small reply-hear', 'data-f': 'hear', 'aria-disabled': speaking ? 'true' : null, onclick: hear }, ico('volume-2'), ' ', t('replyHear')) : null));
       const now = i === turn && !analysis && !said;
       out.push(h('div', { class: `reply-turn${now && recording ? ' reply-on' : ''}` },
         h('p', { class: 'reply-who' }, t('replyYou')),
@@ -299,7 +299,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
       timerText = h('span', {}, `${Math.floor(Math.max(0, elapsed() - mutedSeconds()))} / ${v.seconds} s`);
       out.push(h('p', { class: 'voice-timer', role: 'timer' }, ico('mic'), ' ', timerText),
         last ? null : next('btn-primary btn-big'),
-        h('button', { type: 'button', class: `btn ${last ? 'btn-primary btn-big' : 'btn-ghost small'} reply-end`, 'data-f': 'main', onclick: stopRecorder }, ico('square'), ' ', t(last ? 'replyEnd' : 'voiceStop')));
+        h('button', { type: 'button', class: `btn ${last ? 'btn-primary btn-big' : 'btn-quiet small'} reply-end`, 'data-f': 'main', onclick: stopRecorder }, ico('square'), ' ', t(last ? 'replyEnd' : 'voiceStop')));
     } else if (tier === 'full' && !analysis && !busy) {
       out.push(h('button', { type: 'button', class: 'btn btn-primary btn-big', 'data-f': 'main', onclick: record }, ico('mic'), ' ', t('replyStart')));
     } else if (tier === 'self' && !said) {
@@ -311,6 +311,9 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
 
   function draw() {
     if (disposed) return;
+    // On the deck a swipe off the card ends the part: while a take runs, a finger on it is not a swipe.
+    if (recording) root.setAttribute('data-no-swipe', '');
+    else root.removeAttribute('data-no-swipe');
     const kids = [];
     if (reply) kids.push(...talk());
     if (v.text) kids.push(h('p', { class: 'voice-text', lang: app.lang }, ...voiceTextNodes(v.text)));

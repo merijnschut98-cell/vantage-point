@@ -689,3 +689,69 @@ test('skip: the stack shows the next card that is not skipped under the top one'
   assert.ok(cards[1].classList.contains('deck-under'), 'reachable again: it waits under the top one');
   pager.destroy();
 });
+
+// Deck everywhere: a sideways drag that starts on a film or a figure is not a swipe to the next card; the rest of
+// the card still is. A picture, a chart and an order question are only tapped: without word buttons (23 Dec) a swipe
+// there turns the card, or a card full of picture would be a dead end.
+test('axis x: a swipe on a picture, a chart or an order question turns the card', () => {
+  for (const cls of ['picture chart', 'picture', 'kind-order']) {
+    const { pager, cards } = makeX();
+    const box = h('div', { class: cls }, h('span', { class: 'inner' }, 'x'));
+    cards[0].append(box);
+    const target = box.querySelector('.inner');
+    pager.el.dispatch('touchstart', { target, touches: [{ clientX: 300, clientY: 300 }] });
+    pager.el.dispatch('touchend', { target, changedTouches: [{ clientX: 100, clientY: 300 }] });
+    assert.equal(pager.index(), 1, cls);
+    pager.destroy();
+  }
+});
+test('axis x: a drag on a film or a figure does not turn the card', () => {
+  for (const cls of ['film-stage', 'figure-wrap']) {
+    const { pager, cards } = makeX();
+    const box = h('div', { class: cls }, h('span', { class: 'inner' }, 'x'));
+    cards[0].append(box);
+    const target = box.querySelector('.inner');
+    pager.el.dispatch('touchstart', { target, touches: [{ clientX: 300, clientY: 300 }] });
+    pager.el.dispatch('touchmove', { target, touches: [{ clientX: 200, clientY: 300 }] });
+    pager.el.dispatch('touchend', { target, changedTouches: [{ clientX: 100, clientY: 300 }] });
+    assert.equal(pager.index(), 0, cls);
+    assert.equal(cards[0].classList.contains('deck-drag'), false, cls);
+    pager.destroy();
+  }
+});
+
+// Review 23 Dec: two fingers are a pinch, and a long press that selects text and then slides is a selection.
+test('axis x: a second finger ends the drag: a pinch turns no card, whichever finger lifts first', () => {
+  const { pager, cards } = makeX();
+  const at = (x, id) => ({ identifier: id, clientX: x, clientY: 300 });
+  pager.el.dispatch('touchstart', { touches: [at(300, 0)] });
+  pager.el.dispatch('touchmove', { touches: [at(280, 0)] });
+  assert.ok(cards[0].classList.contains('deck-drag'));
+  pager.el.dispatch('touchstart', { touches: [at(280, 0), at(60, 1)] });
+  assert.equal(cards[0].style.transform || '', '', 'the card is back');
+  pager.el.dispatch('touchmove', { touches: [at(200, 0), at(140, 1)] });
+  pager.el.dispatch('touchend', { touches: [at(140, 1)], changedTouches: [at(200, 0)] });
+  pager.el.dispatch('touchend', { touches: [], changedTouches: [at(140, 1)] });
+  assert.equal(pager.index(), 0);
+  drag(pager, 300, 240);
+  assert.equal(pager.index(), 1, 'the next one-finger swipe works again');
+  pager.destroy();
+});
+
+test('axis x: a finger that made a text selection in this touch extends it, turns no card and keeps the selection', () => {
+  const { pager } = makeX();
+  const had = window.getSelection;
+  const sel = { isCollapsed: true, removed: 0, removeAllRanges() { this.removed += 1; this.isCollapsed = true; }, toString: () => 'woord' };
+  window.getSelection = () => sel;
+  try {
+    pager.el.dispatch('touchstart', { touches: [{ clientX: 300, clientY: 300 }] });
+    sel.isCollapsed = false; // the long press
+    pager.el.dispatch('touchmove', { touches: [{ clientX: 220, clientY: 300 }] });
+    pager.el.dispatch('touchend', { changedTouches: [{ clientX: 200, clientY: 300 }] });
+    assert.equal(pager.index(), 0);
+    assert.equal(sel.removed, 0, 'his selection stays');
+    drag(pager, 300, 240, { steps: [260] }); // the selection was there before this touch: a swipe is a swipe
+    assert.equal(pager.index(), 1);
+  } finally { window.getSelection = had; }
+  pager.destroy();
+});

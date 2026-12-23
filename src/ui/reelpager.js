@@ -10,6 +10,9 @@
 // a finger drags sideways the top card follows it (transform only); on release it leaves or springs back.
 // Every class rests at its end state, so reduced motion needs no timer and nothing waits on an event.
 // beforeNext(i) may take a forward gesture or key (the answer sheet: it acts as the sheet's button).
+// The deck's arrows are small: the gesture is the main way on. surface: the element around the reel where a finger may
+// start a swipe too (the lesson's header). tip: { text, due(), done() }, the one-time hint of the gesture: the card
+// moves a little and one line shows, on the first card that can turn, until his first swipe.
 import { h } from './dom.js';
 
 export const SWIPE_PX = 48; // the distance of a swipe
@@ -18,8 +21,10 @@ export const FLICK_SPEED = 0.5; // px per ms
 export const WHEEL_MS = 400; // one page per wheel gesture
 export const BLOCK_MS = 600; // how long the blocked mark and the hint stay
 export const EAT_MS = 400; // how long after a sideways mouse drag its own click may still come
-// Starts inside these belong to the element: a native film's seek bar, a field, or a box marked data-no-swipe.
-export const NO_SWIPE = ['video', 'audio', 'input', 'select', 'textarea', '[data-no-swipe]'];
+// Starts inside these belong to the element: a native film's seek bar, a field, a film, a figure he drags in, or a box
+// marked data-no-swipe (a running take). A picture, a chart and an order question are only tapped, so a swipe there
+// turns the card like anywhere else. A swipe on the header and the edges (surface) turns the card too.
+export const NO_SWIPE = ['video', 'audio', 'input', 'select', 'textarea', '[data-no-swipe]', '.film-stage', '.figure-wrap'];
 export const FOLLOW_PX = 8; // a drag decides between sideways (the card follows) and up-down (the card scrolls)
 
 const reducedMotion = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && !!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -45,7 +50,7 @@ function typing(doc, e) {
 // Restart a CSS animation class: off, a reflow, on again.
 const restart = (c, cls) => { c.classList.remove(cls); void c.offsetWidth; c.classList.add(cls); };
 
-export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip } = {}) {
+export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip, surface = null, tip = null } = {}) {
   const t = app.t;
   const reduced = reducedMotion();
   const sideways = axis === 'x';
@@ -62,6 +67,19 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip 
     sideways ? h('div', { class: 'deck-sheet', 'aria-hidden': 'true' }) : null);
   const hint = h('p', { class: 'reel-hint small', 'aria-live': 'polite' });
   const el = h('div', { class: `reel${sideways ? ' reel-x' : ''}${reduced ? ' reel-still' : ''}` }, track, hint);
+  const tipEl = tip ? h('p', { class: 'swipe-tip small', hidden: true }, tip.text) : null;
+  if (tipEl) el.append(tipEl);
+  const coarse = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && !!window.matchMedia('(pointer: coarse)').matches;
+  // The hint shows while a swipe forward would work on the card on top; asked again at every change of card or lock.
+  const showTip = () => {
+    if (!tipEl) return;
+    const on = coarse() && tip.due() && !locked.has(cur) && target(1) >= 0;
+    if (tipEl.hidden === !on) return;
+    tipEl.hidden = !on;
+    for (const c of cards) c.classList.remove('deck-nudge');
+    if (on) cards[cur].classList.add('deck-nudge');
+  };
+  const swiped = () => { if (tipEl && tip.due()) { tip.done(); showTip(); } };
 
   // The stack: the top card, the one under it, the cards gone off to the left and the ones still to come.
   // move: { from, dir, flung } for an animated change, null for a jump or the first draw.
@@ -116,6 +134,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip 
     cur = to;
     apply(instant, { from, dir: to > from ? 1 : -1, flung });
     if (onEnter) onEnter(to);
+    showTip();
   }
 
   function block() {
@@ -177,10 +196,12 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip 
     const t = e && e.target;
     return !!(t && typeof t.closest === 'function' && NO_SWIPE.some((sel) => t.closest(sel)));
   };
+  const selection = () => { const sel = typeof window !== 'undefined' && typeof window.getSelection === 'function' ? window.getSelection() : null; return sel && !sel.isCollapsed ? sel : null; };
   const begin = (x, y, mouse = false) => {
     eatUntil = 0;
     const card = topCard();
-    start = card ? { x, y, time: now(), edgeUp: atEdge(card, -1), edgeDown: atEdge(card, 1), lock: null, mouse } : null;
+    if (card) card.classList.remove('deck-nudge'); // a running animation would hide the card following the finger
+    start = card ? { x, y, time: now(), edgeUp: atEdge(card, -1), edgeDown: atEdge(card, 1), lock: null, mouse, selected: !!selection() } : null;
   };
   // A drag that ends without its up (released outside, cancelled, capture lost): the card goes back, nothing pages.
   const cancel = () => { start = null; settle(); };
@@ -192,8 +213,11 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip 
     const dy = y - s.y;
     if (!s.lock && Math.max(Math.abs(dx), Math.abs(dy)) >= FOLLOW_PX) s.lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
     if (s.lock !== 'x') return;
+    const sel = selection();
+    // a long press selected a word in this same touch: the finger extends the selection, it turns no card
+    if (sel && !s.mouse && !s.selected) { cancel(); return; }
     // a sideways mouse drag selects no text (a selection would turn the next drag into a native text drag)
-    if (typeof window !== 'undefined' && typeof window.getSelection === 'function') { const sel = window.getSelection(); if (sel && !sel.isCollapsed && sel.removeAllRanges) sel.removeAllRanges(); }
+    if (sel && sel.removeAllRanges) sel.removeAllRanges();
     if (reduced) return;
     const c = topCard();
     if (!c) return;
@@ -216,7 +240,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip 
       const eat = s.mouse && lock === 'x' && Math.abs(dx) >= FOLLOW_PX;
       settle();
       // a left swipe goes forward; the drag's own click is eaten after, so a click the page makes (the sheet) passes
-      if (lock === 'x' && swipe(dx)) page(dx < 0 ? 1 : -1, moved);
+      if (lock === 'x' && swipe(dx)) { const free = dx > 0 ? target(-1) >= 0 : !locked.has(cur) && target(1) >= 0; page(dx < 0 ? 1 : -1, moved); if (free) swiped(); }
       if (eat) eatUntil = now() + EAT_MS;
       return;
     }
@@ -225,7 +249,8 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip 
     if (dy > 0 ? s.edgeDown : s.edgeUp) page(dy > 0 ? 1 : -1);
   };
   const pt = (p) => [p.clientX || 0, p.clientY || 0];
-  const onTouchStart = (e) => { if (ownGesture(e)) { start = null; return; } const p = e.touches && e.touches[0]; if (p) begin(...pt(p)); };
+  // One finger swipes. A second finger (a pinch) ends the drag, and what is left of it starts none.
+  const onTouchStart = (e) => { if (e.touches && e.touches.length > 1) { cancel(); return; } if (ownGesture(e)) { start = null; return; } const p = e.touches && e.touches[0]; if (p) begin(...pt(p)); };
   const onTouchMove = (e) => { const p = e.touches && e.touches[0]; if (p) follow(...pt(p)); };
   const onTouchEnd = (e) => { const p = e.changedTouches && e.changedTouches[0]; if (p) finish(...pt(p)); };
   const onTouchCancel = () => cancel();
@@ -299,6 +324,9 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip 
   el.addEventListener('touchmove', onTouchMove, { passive: true });
   el.addEventListener('touchend', onTouchEnd, { passive: true });
   el.addEventListener('touchcancel', onTouchCancel, { passive: true });
+  // The same touches when they start around the reel; those inside it were heard there already.
+  const around = [['touchstart', onTouchStart], ['touchmove', onTouchMove], ['touchend', onTouchEnd], ['touchcancel', onTouchCancel]].map(([type, fn]) => [type, (e) => { for (let n = e.target; n; n = n.parentNode) if (n === el) return; fn(e); }]);
+  if (sideways && surface) for (const [type, fn] of around) surface.addEventListener(type, fn, { passive: true });
   el.addEventListener('pointerdown', onPointerDown);
   el.addEventListener('pointermove', onPointerMove);
   el.addEventListener('pointerup', onPointerUp);
@@ -320,7 +348,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip 
     go,
     index: () => cur,
     count: () => cards.length,
-    lock(i, on = true) { if (on) locked.add(i); else locked.delete(i); },
+    lock(i, on = true) { if (on) locked.add(i); else locked.delete(i); if (i === cur && cards.length) showTip(); },
     next,
     prev,
     destroy() {
@@ -328,6 +356,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip 
       if (blockTimer) { clearTimeout(blockTimer); blockTimer = null; }
       document.removeEventListener('keydown', onKey);
       for (const [type, fn] of [['touchstart', onTouchStart], ['touchmove', onTouchMove], ['touchend', onTouchEnd], ['touchcancel', onTouchCancel], ['pointerdown', onPointerDown], ['pointermove', onPointerMove], ['pointerup', onPointerUp], ['pointercancel', onPointerCancel], ['lostpointercapture', onLostCapture], ['wheel', onWheel]]) el.removeEventListener(type, fn);
+      if (sideways && surface) for (const [type, fn] of around) surface.removeEventListener(type, fn);
       if (sideways) { el.removeEventListener('click', onClick, true); el.removeEventListener('dragstart', onDragStart); }
     },
   };

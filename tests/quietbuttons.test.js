@@ -78,18 +78,19 @@ test('progress bars scale, they do not animate width', () => {
 });
 
 test('icons: one fixed size, heading or muted colour; petrol only on the next step', () => {
-  for (const sel of ['.start-subject .ico', '.row-icon', '.row-chev', '.due-card .hero-title .ico', '.rw-entry-title .ico', '.today-what .ico', '.start-meta .ico']) {
+  for (const sel of ['.start-subject .ico', '.row-icon', '.row-chev', '.due-card .hero-title .ico', '.today-what .ico']) {
     const r = rule(sel);
     assert.doesNotMatch(r, /accent-dark/, sel);
   }
-  assert.match(rule('.card-icons .ico, .start-subject .ico, .hero-title .ico, .rw-entry-title .ico'), /width: 18px; height: 18px/);
+  assert.match(rule('.card-icons .ico, .hero-title .ico'), /width: 18px; height: 18px/);
 });
 
-test('a start card has one icon, the subject', () => {
+test('the next-lesson card has one icon beside the subject, none on the title', () => {
   const src = fs.readFileSync(new URL('../src/ui/home.js', import.meta.url), 'utf8');
-  const start = src.slice(src.indexOf('function startCard'), src.indexOf('function breakCard'));
-  assert.doesNotMatch(start, /start-what'[^)]*ico\(/);
-  assert.doesNotMatch(start, /replaceChildren\(ico/);
+  const card = src.slice(src.indexOf('function startCard'), src.indexOf('function subjectTiles'));
+  assert.match(card, /'start-subject' \}, ico\(/);
+  assert.doesNotMatch(card, /const title = [^\n]*ico\(/);
+  assert.doesNotMatch(card, /replaceChildren\(ico|textContent = ico/);
 });
 
 test('the sparkline has an empty line that says what will appear, and ignores non-numbers', async () => {
