@@ -1356,7 +1356,7 @@ export default {
         },
         {
           q: 'Waarom worden MS-ringen open bedreven, met een normaal openpunt?',
-          hint: 'Denk aan twee dingen: hoe eenvoudig een fout te vinden en af te schakelen is met één weg, en wat je hebt als die weg breekt.',
+          hint: 'Denk aan twee dingen: hoe eenvoudig een fout te vinden is met één weg, en wat je hebt als die weg breekt.',
           options: ['Eenvoudige kortsluitstromen en beveiliging, met een reserveroute', 'Omdat gesloten MS-ringen wettelijk en in de code niet zijn toegestaan', 'Om kabel te besparen ten opzichte van een gesloten ring', 'Zodat het bedrijfsvoeringscentrum per helft van de ring de belasting ziet'],
           answer: 'Eenvoudige kortsluitstromen en beveiliging, met een reserveroute',
           why: 'Open bedreven is elke helft een eenvoudige uitloper die makkelijk te beveiligen is; het openpunt is de reserve die je na een storing sluit.',

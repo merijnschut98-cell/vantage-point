@@ -1911,7 +1911,7 @@ export default {
         },
         {
           q: 'Why can loss-of-mains protection and fault ride-through pull against each other?',
-          hint: 'One rule is for a short dip from far away, the other for a part of the grid cut off on its own. What should the park do in each?',
+          hint: 'One rule is for a short voltage dip, the other for a cut-off piece of grid. What should the park do in each?',
           options: ['Both are set by the same relay in the substation', 'Fault ride-through does not apply to solar parks', 'Loss-of-mains protection is not allowed in the Netherlands', 'The park must stay on for a dip but go off for an island'],
           answer: 'The park must stay on for a dip but go off for an island',
           why: 'A dip from a distant fault and the start of an island can look alike; settings must separate them.',

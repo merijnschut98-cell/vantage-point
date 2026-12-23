@@ -1911,7 +1911,7 @@ export default {
         },
         {
           q: 'Waarom kunnen netontkoppelbeveiliging en fault ride-through tegen elkaar in werken?',
-          hint: 'De ene regel gaat over een korte dip van ver weg, de andere over een stuk net dat los is geraakt. Wat moet het park in elk geval doen?',
+          hint: 'De ene regel gaat over een korte spanningsdip, de andere over een losgeraakt stuk net. Wat moet het park bij elk doen?',
           options: ['Ze worden allebei door één relais in het onderstation ingesteld', 'Fault ride-through geldt niet voor zonneparken', 'Netontkoppelbeveiliging is in Nederland niet toegestaan', 'Het park moet aanblijven bij een dip maar afgaan bij een eiland'],
           answer: 'Het park moet aanblijven bij een dip maar afgaan bij een eiland',
           why: 'Een dip door een fout ver weg en het begin van een eiland kunnen op elkaar lijken; de instellingen moeten ze uit elkaar houden.',
