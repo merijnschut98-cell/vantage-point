@@ -117,3 +117,9 @@ test('lists: the paragraphs and terms of a text without a list are the same as b
   assert.equal(paragraphs('a\n• b').length, 1);
   assert.equal(linkTerms('a\n• b', []).length, 1);
 });
+
+test('terms: a definition without an English word does not print "null"', () => {
+  const el = prose('teach-text', 'The median.', [{ term: 'median', def: 'The middle value.' }]);
+  el.querySelector('.term').onclick();
+  assert.equal(el.querySelector('.term-def').textContent, 'median: The middle value.');
+});

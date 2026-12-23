@@ -60,7 +60,8 @@ export function prose(cls, text, terms = []) {
         def.hidden = same;
         if (!same) {
           btn.setAttribute('aria-expanded', 'true');
-          def.replaceChildren(h('b', {}, seg.term), seg.en ? h('span', { class: 'term-en', lang: 'en' }, ` · EN: ${seg.en}`) : null, ': ', seg.def);
+          // Spread, not null: replaceChildren would write the word "null".
+          def.replaceChildren(h('b', {}, seg.term), ...(seg.en ? [h('span', { class: 'term-en', lang: 'en' }, ` · EN: ${seg.en}`)] : []), ': ', seg.def);
         }
       };
       return en ? [btn, en] : btn;
