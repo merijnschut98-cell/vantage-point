@@ -93,7 +93,7 @@ export default {
         {
           q: 'Een Nederlands bedrijf besluit alleen nog onderdelen voor melkrobots te maken en verkoopt die in heel Europa. Wat is daar het voordeel van?',
           hint: 'Denk aan wat er verandert als de klantenkring veel groter wordt.',
-          options: ['Het heeft geen last meer van concurrentie uit goedkope invoer', 'Grotere series maken de kosten per stuk lager', 'Het loopt minder risico, omdat het op één product leunt', 'Het hoeft niets meer uit het buitenland te kopen'],
+          options: ['Het heeft geen last meer van concurrentie uit goedkope invoer', 'Grotere series maken de kosten per stuk lager', 'Het loopt minder risico, want het verkoopt nog één product', 'Het hoeft niets meer uit het buitenland te kopen'],
           answer: 'Grotere series maken de kosten per stuk lager',
           why: 'Met meer klanten over de grens worden vaste kosten over meer stuks verdeeld. Eén product maakt juist kwetsbaarder, en inkopen blijft nodig.',
         },

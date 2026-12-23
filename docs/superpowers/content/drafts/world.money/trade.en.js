@@ -93,7 +93,7 @@ export default {
         {
           q: 'A Dutch company decides to make only parts for milking robots and sells them all over Europe. What is the advantage?',
           hint: 'Think about what changes when the circle of customers becomes much larger.',
-          options: ['It no longer faces competition from cheaper imports', 'Longer runs make the cost per unit lower', 'It runs less risk, as it hangs on a single product', 'It no longer needs to buy anything from abroad'],
+          options: ['It no longer faces competition from cheaper imports', 'Longer runs make the cost per unit lower', 'It runs less risk, as it now sells a single product', 'It no longer needs to buy anything from abroad'],
           answer: 'Longer runs make the cost per unit lower',
           why: 'With more customers across the border, fixed costs are shared over more units. A single product makes you more fragile, and buying in stays necessary.',
         },
