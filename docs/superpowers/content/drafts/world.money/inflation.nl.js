@@ -161,7 +161,6 @@ export default {
       pre: [
         {
           q: 'Raad eens: wat weegt in 2026 het zwaarst in het Nederlandse inflatiecijfer?',
-          lintOk: 'offtopic false positive: the distractors are everyday ideas about the same question',
           hint: 'Het gewicht hangt af van hoeveel geld er in totaal aan opgaat, niet van hoe vaak je het koopt.',
           options: ['De boodschappen aan eten voor thuis', 'Wonen in een eigen huis, uitgedrukt als huur', 'Benzine en diesel voor de auto samen', 'Gas, elektriciteit en brandstof voor in huis'],
           answer: 'Wonen in een eigen huis, uitgedrukt als huur',
@@ -354,7 +353,7 @@ export default {
           id: 'chain',
           title: 'Van rente naar prijs',
           teach: [
-            'Gaat de rente omhoog, dan worden leningen en hypotheken duurder en levert sparen meer op. Huishoudens en bedrijven kopen en investeren minder, en verkopers kunnen hun prijzen moeilijker verhogen.\n\nHet werkt ook via verwachtingen: wie gelooft dat de inflatie terugkomt naar 2 procent, eist minder hoge lonen en prijzen. En vaak wordt de euro sterker, waardoor spullen uit het buitenland goedkoper worden.',
+            'Gaat de rente omhoog, dan worden leningen en hypotheken duurder en levert sparen meer op. Huishoudens en bedrijven kopen en investeren minder, en verkopers kunnen hun prijzen moeilijker verhogen.\n\nHet werkt ook via verwachtingen: wie gelooft dat de inflatie terugkomt naar 2 procent, vraagt een kleinere loonsverhoging en verhoogt zijn prijzen minder. En vaak wordt de euro sterker, waardoor spullen uit het buitenland goedkoper worden.',
           ],
           why: ['Prijzen volgen de vraag. Kopen mensen minder, dan raakt een verkoper met een hoge prijs sneller klanten kwijt.'],
           simpler: ['Denk aan een drukke markt. Komen er minder kopers, dan durft de kraamhouder zijn prijs niet meer te verhogen. Zo werkt een hogere rente: minder geld om uit te geven.'],
@@ -422,7 +421,6 @@ export default {
         },
         {
           q: 'Dure energie drijft de inflatie op. Wat is het beste argument van iemand die de rente toch wil verhogen?',
-          lintOk: 'offtopic false positive: the distractors are everyday ideas about the same question',
           kind: 'best',
           hint: 'Vraag je bij elke optie af wat de verhoging oplevert.',
           options: ['Olie en gas worden er op de wereldmarkt snel goedkoper van', 'Het verkleint de kans dat dure energie in lonen en prijzen blijft hangen', 'Mensen krijgen meer spaarrente en betalen daar hun energierekening van', 'De economie groeit nog, dus die kan een verhoging wel dragen'],

@@ -161,7 +161,6 @@ export default {
       pre: [
         {
           q: 'Take a guess: what carries the most weight in the Dutch inflation figure in 2026?',
-          lintOk: 'offtopic false positive: plausible everyday ideas about the same question',
           hint: 'The weight depends on how much money goes into it in total, not on how often you buy it.',
           options: ['Food you buy to eat at home', 'Living in your own home, counted as rent', 'Petrol and diesel for the car together', 'Gas, electricity and fuel for the home'],
           answer: 'Living in your own home, counted as rent',
@@ -422,7 +421,6 @@ export default {
         },
         {
           q: 'Expensive energy is driving inflation up. What is the best argument of someone who wants to raise the rate anyway?',
-          lintOk: 'offtopic false positive: plausible everyday ideas about the same question',
           kind: 'best',
           hint: 'Ask of each option what the rise achieves.',
           options: ['It quickly makes oil and gas cheaper on the world market', 'It lowers the chance that costly energy gets stuck in wages and prices', 'People earn more on their savings and can pay their energy bill with it', 'The economy is still growing, so it can cope with a rise'],
