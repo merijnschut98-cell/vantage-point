@@ -3407,7 +3407,7 @@ export default {
           title: 'The four letters of RACI',
           teach: [
             'At a cable manufacturer you improve the weekly production planning. Who does what, and who decides? RACI is a table of roles per deliverable, with four letters.\n\nResponsible: who does the work. Accountable: who owns the result and says “this is done”, exactly one person. Consulted: who gives input before, in a two-way talk. Informed: who hears after, one way.',
-            'Two names under A means nobody is accountable. A table with ten names that are all C means decisions will be slow.\n\nAnd if “the team” is under A? Try phoning “the team” on a Friday afternoon and see who picks up.',
+            'Two names under A means nobody is accountable. A table with ten names that are all C means decisions will be slow.\n\nAnd “the team” under A? Ask “the team” to bring the balls in after training, and count how many stay on the pitch.',
           ],
           why: [
             'With work that touches several people, each assumes someone else decides whether it is done. Fixed letters per deliverable show who does it, who decides, who thinks along and who is told.',

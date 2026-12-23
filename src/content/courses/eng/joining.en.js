@@ -3948,7 +3948,7 @@ export default {
             'Recording the force-displacement curve of the rivets',
             'Laying the curves over a window from the validation',
           ],
-          why: 'The tool records the curve of the rivets and the controller checks it against a window from the validation. Sawing is possible only a few times per shift and the colour of the head says nothing. Riveting is no small trade: the Eiffel Tower holds about 2.5 million rivets, joining 18,038 parts. Imagine having to check all of those with a saw.',
+          why: 'The tool records the curve of the rivets and the controller checks it against a window from the validation. Sawing is possible only a few times per shift and the colour of the head says nothing. Sawing them all open is like cutting every cake to see whether it is done: now you know, and there is nothing left to serve.',
         },
         {
           q: 'A cross-section of a self-piercing rivet shows a good interlock, but the head sits far above the sheet and little thickness is left under the rivet. What is the best description of your worry?',

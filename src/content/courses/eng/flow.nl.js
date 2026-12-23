@@ -2230,7 +2230,7 @@ export default {
           q: 'Een omstelanalyse toont dat een flink deel van de omstelling extern werk is. Wat doe je ermee?',
           options: ['Dat deel schrappen, want extern werk is overbodig', 'Dat deel door twee mensen tegelijk laten doen tijdens de stop', 'Het naar vóór de stop halen, zodat de machine korter stilstaat', 'Dat deel na de stop doen, als de machine weer draait'],
           answer: 'Het naar vóór de stop halen, zodat de machine korter stilstaat',
-          why: 'Extern werk heeft de stilstaande machine niet nodig. Vooraf doen haalt het uit de stilstand. Bij hockey zie je hetzelfde: de wissel staat al klaar, stick in de hand en bitje in, voordat de ander het veld af komt. Niemand gaat zich omkleden terwijl zijn ploeg een man minder heeft.',
+          why: 'Extern werk heeft de stilstaande machine niet nodig. Vooraf doen haalt het uit de stilstand. Zo ook een hockeywissel: je staat al bij de middenlijn, bitje in en stick in de hand. Wie dan nog zijn scheenbeschermers zoekt, maakt van extern werk intern werk.',
         },
         {
           q: 'Wat maakt een SMED-verbetering blijvend?',

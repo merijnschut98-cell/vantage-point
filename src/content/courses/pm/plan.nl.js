@@ -3407,7 +3407,7 @@ export default {
           title: 'De vier letters van RACI',
           teach: [
             'Bij een kabelfabriek verbeter je de wekelijkse productieplanning. Wie doet wat, en wie beslist? RACI is een tabel met rollen per resultaat (deliverable), met vier letters. In Nederland gebruik je gewoon de Engelse woorden.\n\nResponsible: wie het werk doet. Accountable: wie eigenaar is van het resultaat en zegt “dit is af”, precies één persoon. Consulted: wie vooraf input geeft, in gesprek. Informed: wie het achteraf hoort, eenrichtingsverkeer.',
-            'Twee namen onder A betekent dat niemand eigenaar is. Tien namen die allemaal C zijn, betekent trage besluiten.\n\nEn staat er “het team” onder A? Bel op vrijdagmiddag “het team” maar eens en kijk wie er opneemt.',
+            'Twee namen onder A betekent dat niemand eigenaar is. Tien namen die allemaal C zijn, betekent trage besluiten.\n\nEn “het team” onder A? Vraag na de training of “het team” de ballen meeneemt, en tel hoeveel er op het veld blijven liggen.',
           ],
           why: [
             'Bij werk dat meerdere mensen raakt, denkt ieder dat een ander beslist of het af is. Vaste letters per resultaat maken zichtbaar wie doet, wie beslist, wie meedenkt en wie het hoort.',

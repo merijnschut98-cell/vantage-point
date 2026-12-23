@@ -2230,7 +2230,7 @@ export default {
           q: 'A changeover analysis shows that a large part of the changeover is external work. What do you do with it?',
           options: ['Delete that part, because external work is superfluous', 'Have two people do that part together during the stop', 'Move it to before the stop, so the machine stands still less', 'Do that part after the stop, once the machine runs again'],
           answer: 'Move it to before the stop, so the machine stands still less',
-          why: 'External work does not need the stopped machine. Doing it beforehand takes it out of the standstill. Hockey does the same: the substitute is ready, stick in hand and mouthguard in, before the other player leaves the pitch. Nobody goes to get changed while the team is a player short.',
+          why: 'External work does not need the stopped machine. Doing it beforehand takes it out of the standstill. Same with a hockey substitution: you wait at the halfway line, mouthguard in and stick in hand. Anyone still looking for their shin pads has turned external work into internal work.',
         },
         {
           q: 'What makes a SMED improvement last?',

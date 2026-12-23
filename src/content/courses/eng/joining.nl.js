@@ -3953,7 +3953,7 @@ export default {
             'De kracht-wegcurve van de nagels vastleggen',
             'De curves over een venster uit de validatie leggen',
           ],
-          why: 'Het gereedschap legt de curve van de nagels vast en de besturing toetst die aan een venster uit de validatie. Doorzagen kan maar een paar keer per ploeg en de kleur van de kop zegt niets. Klinken is geen klein vak: in de Eiffeltoren zitten ongeveer 2,5 miljoen klinknagels, die 18.038 delen bij elkaar houden. Stel je voor dat je die allemaal met een zaag moet controleren.',
+          why: 'Het gereedschap legt de curve van de nagels vast en de besturing toetst die aan een venster uit de validatie. Doorzagen kan maar een paar keer per ploeg en de kleur van de kop zegt niets. Alles doorzagen is als elke taart aansnijden om te zien of hij gaar is: je weet het zeker en je hebt niets meer te serveren.',
         },
         {
           q: 'Op een doorsnede van een zelfponsende nagel zit de insluiting goed, maar de kop staat ver boven de plaat en onder de nagel blijft weinig dikte over. Waar maak je je het beste zorgen over?',
