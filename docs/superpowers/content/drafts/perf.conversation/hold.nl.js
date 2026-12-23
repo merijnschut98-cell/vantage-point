@@ -20,7 +20,7 @@ export default {
           id: 'we',
           title: '“We pakken het op”',
           teach: [
-            'In deze les ben je junior Lean-consultant bij een klant. Je zit bij het dagoverleg; de mensen werken niet voor jou. De teamleider verdeelt het werk.\n\n“We pakken het op” klinkt goed, maar er staat geen naam bij. Ieder kan denken dat een ander het doet.',
+            'In deze les ben je junior Lean-consultant bij een klant. Je zit bij het dagoverleg; de mensen werken niet voor jou. De teamleider verdeelt het werk.\n\n“We pakken het op” klinkt goed, maar het blijft een vage actie: er staat geen naam bij. Ieder kan denken dat een ander het doet.',
             'Je mag er wel naar vragen, ook als gast. De zin die je in het overleg zegt: “Wie zorgt dat dit gebeurt?” Vraag het rustig, als vraag en niet als verwijt.',
           ],
           why: [
@@ -256,7 +256,7 @@ export default {
           title: 'Laat het herhalen',
           teach: [
             'Vraag hem de afspraak terug te zeggen: “Zeg nog eens wat we afspraken, dan weet ik dat ik het goed heb gezegd.” Zo ligt de fout bij jouw uitleg en niet bij hem.',
-            'Hoor je iets anders dan je bedoelde, dan herstel je dat meteen. Schrijf het daarna op waar hij het ziet. Dit is gewoonte uit de praktijk; dat het meer afspraken laat nakomen, is niet bewezen.',
+            'Hoor je iets anders dan je bedoelde, dan herstel je dat meteen. Schrijf het daarna op waar hij het ziet. Terugzeggen is een gewoonte uit de praktijk; dat het meer afspraken laat nakomen, is niet bewezen.',
           ],
           why: [
             'Twee mensen kunnen in hetzelfde gesprek iets anders horen. Terugzeggen maakt dat zichtbaar voordat er een week verloren is.',
@@ -451,7 +451,7 @@ export default {
           id: 'third',
           title: 'Derde keer: eerst naar hem',
           teach: [
-            'De derde keer gaat het naar iemand die kan beslissen, meestal zijn teamleider. Hij hoort dat eerst van jou: “Ik ga dit met Kees bespreken, omdat ik zonder die cijfers niet verder kan. Wil je erbij zijn?”',
+            'De derde keer ga je escaleren, naar iemand die kan beslissen, meestal zijn teamleider. Hij hoort dat eerst van jou: “Ik ga dit met Kees bespreken, omdat ik zonder die cijfers niet verder kan. Wil je erbij zijn?”',
             'Vertel Kees de feiten: wat er is afgesproken, wat er niet kwam en wat je al probeerde. Geen oordeel over de persoon. Over zijn inzet beslist de teamleider.',
           ],
           why: [
@@ -599,7 +599,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat je anders doet bij de eerste, tweede en derde keer.',
       terms: [
-        { term: 'Herhaald te laat', def: 'Dezelfde afspraak die meer dan eens niet lukt.' },
+        { term: 'Niet nagekomen afspraak', def: 'Wat beloofd was en er op de afgesproken dag niet is.' },
         { term: 'Escaleren', def: 'Het naar iemand brengen die kan beslissen, nadat de ander dat van jou hoorde.' },
       ],
     },
@@ -688,7 +688,7 @@ export default {
           id: 'back',
           title: 'Een stap terug',
           teach: [
-            'Zeg vooraf tegen de teamleider dat je ophoudt met herinneren, en vraag of hij het overneemt. Stop dan echt. Er zal een keer iets blijven liggen. Laat het team dat zelf zien en oplossen. Slaat de teamleider zijn vraag een keer over, stel die dan niet zelf, maar praat onder vier ogen met hem.',
+            'Zet een stap terug: zeg vooraf tegen de teamleider dat je ophoudt met herinneren, en vraag of hij het overneemt. Stop dan echt. Er zal een keer iets blijven liggen. Laat het team dat zelf zien en oplossen. Slaat de teamleider zijn vraag een keer over, stel die dan niet zelf, maar praat onder vier ogen met hem.',
             'Bij gevaar wacht je niet: ga meteen naar de leidinggevende op de vloer. Gevaar betekent dat iemand gewond kan raken. Dreigt er grote schade voor de klant, meld dat dan aan de teamleider. Hoe je de actielijst zelf kort houdt, staat in de les “Acties die echt dicht gaan”.',
           ],
           why: [

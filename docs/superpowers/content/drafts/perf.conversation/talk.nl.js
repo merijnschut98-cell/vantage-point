@@ -397,7 +397,7 @@ export default {
           id: 'ways',
           title: 'Vier manieren om vast te lopen',
           teach: [
-            'In deze les ben je junior Lean-consultant bij een klant. Het gesprek is van een teamleider; jij helpt hem erdoorheen.\n\nVier dingen leggen zo’n gesprek vaak stil: niemand weet de oorzaak, het ligt aan een andere afdeling, hij verdedigt elk punt, of zijn baas valt aan.',
+            'In deze les ben je junior Lean-consultant bij een klant. Het gesprek is van een teamleider; jij helpt hem erdoorheen.\n\nBij een vastgelopen gesprek speelt vaak een van vier dingen: niemand weet de oorzaak, het ligt aan een andere afdeling, hij verdedigt elk punt, of zijn baas valt aan.',
             'Je hebt dan vier keuzes: doorgaan, samen gaan kijken, stoppen en een tijd prikken, of verder met z’n tweeën. Zeg hardop wat je kiest en waarom: “We komen er zo niet uit. Ik stel voor dat we samen gaan kijken.”\n\nDit is vakmanschap, geen bewezen methode.',
           ],
           why: [
@@ -466,7 +466,7 @@ export default {
           title: 'Als de baas aanvalt',
           teach: [
             'Valt zijn baas aan, bijvoorbeeld met “Dit kan echt niet, wat ga je doen?”, dan klapt de teamleider dicht. Bescherm het gesprek: “Mogen we eerst kijken wat er gebeurde?” Blijft de baas aanvallen, stel dan voor te stoppen en een tijd te prikken, of later met z’n tweeën verder te gaan.',
-            'Jij bent er niet om de baas in het bijzijn van het team te corrigeren. Wil je iets zeggen over zijn reactie, doe dat later onder vier ogen. Hoe, leer je in de les “De leidinggevende coachen in de review”.',
+            'Jij bent er niet om de baas in het bijzijn van het team te corrigeren. Wil je iets zeggen over zijn reactie, doe dat later onder vier ogen. Hoe, leer je in de les “De leidinggevende coachen in het overleg”.',
           ],
           why: [
             'Zolang zijn baas aanvalt, zoekt de teamleider vooral dekking. Dan komt er geen informatie meer over het werk.',
@@ -664,7 +664,7 @@ export default {
           title: 'Netjes overdragen',
           teach: [
             'Wordt het een personeelszaak, draag dan over aan zijn leidinggevende of HR. Een tabel die je voor het proces maakte, stuur je niet zomaar mee: vraag HR eerst of dat mag. Zeg wat jouw gegevens laten zien en wat niet: “In deze zes weken haalde de nachtdienst minder stuks. Waarom, zie ik er niet aan.”',
-            'Zeg ook dat jij niet verder gaat: “Vanaf hier is het voor jou en HR. Ik werk door aan het proces.” Zodra het om iemands baan kan gaan, gelden er regels. Die kent HR. Dit is geen juridisch advies.',
+            'Bij het overdragen zeg je ook dat jij niet verder gaat: “Vanaf hier is het voor jou en HR. Ik werk door aan het proces.” Zodra het om iemands baan kan gaan, gelden er regels. Die kent HR. Dit is geen juridisch advies.',
           ],
           why: [
             'Cijfers die zonder uitleg verder gaan, worden snel als bewijs gebruikt. Zeg je erbij wat ze niet tonen, dan is dat lastiger.',

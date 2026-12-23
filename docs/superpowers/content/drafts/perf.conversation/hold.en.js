@@ -20,7 +20,7 @@ export default {
           id: 'we',
           title: '“We’ll look into it”',
           teach: [
-            'In this lesson you are a junior Lean consultant at a client. You sit in on the daily meeting; the people do not work for you. The team lead hands out the work.\n\n“We’ll look into it” sounds fine, but no name goes with it. Everyone can think someone else will do it.',
+            'In this lesson you are a junior Lean consultant at a client. You sit in on the daily meeting; the people do not work for you. The team lead hands out the work.\n\n“We’ll look into it” sounds fine, but it is still a vague action: no name goes with it. Everyone can think someone else will do it.',
             'You may ask about it, even as a guest. The sentence you say in the meeting: “Who makes sure this happens?” Ask it calmly, as a question and not as a reproach.',
           ],
           why: [
@@ -255,8 +255,8 @@ export default {
           id: 'repeat',
           title: 'Have it said back',
           teach: [
-            'Ask him to say the agreement back: “Can you tell me what we agreed, so I know I put it well?” That puts any mistake on your explanation and not on him.',
-            'If you hear something else than you meant, correct it at once. Then write it where he can see it. This is habit from practice; that it gets more agreements kept is not proven.',
+            'Ask him to say the agreement back: “Can you tell me what we agreed, so I know I put it well?” That way any mistake lies in how you explained it, not in him.',
+            'If you hear something else than you meant, correct it at once. Then write it where he can see it. Saying it back is a habit from practice; that it gets more agreements kept is not proven.',
           ],
           why: [
             'Two people can hear different things in one conversation. Saying it back shows that before a week is lost.',
@@ -368,7 +368,7 @@ export default {
       sayIt: 'Explain in 60 seconds why an honest no is better than a vague yes.',
       terms: [
         { term: 'If-then', def: 'Agreed beforehand: if this goes wrong, then I do that.' },
-        { term: 'Say-back', def: 'The other person repeats the agreement, so misunderstandings show up.' },
+        { term: 'Saying it back', def: 'The other person repeats the agreement, so misunderstandings show up.' },
       ],
     },
     {
@@ -451,7 +451,7 @@ export default {
           id: 'third',
           title: 'Third time: him first',
           teach: [
-            'The third time it goes to someone who can decide, usually his team lead. He hears that from you first: “I’m going to talk to Kees about this, because without those figures I can’t go on. Do you want to be there?”',
+            'The third time calls for escalating, to someone who can decide, usually his team lead. He hears that from you first: “I’m going to talk to Kees about this, because without those figures I can’t go on. Do you want to be there?”',
             'Tell Kees the facts: what was agreed, what did not come and what you already tried. No verdict on the person. His effort is for the team lead to judge.',
           ],
           why: [
@@ -599,7 +599,7 @@ export default {
       },
       sayIt: 'Explain in 60 seconds what you do differently the first, second and third time.',
       terms: [
-        { term: 'Repeat lateness', def: 'The same agreement failing more than once.' },
+        { term: 'Missed agreement', def: 'What was promised and is not there on the agreed day.' },
         { term: 'Escalating', def: 'Taking it to someone who can decide, after the other has heard it from you.' },
       ],
     },
@@ -638,7 +638,7 @@ export default {
           title: 'The team’s own agreements',
           teach: [
             'Agree with the team lead that the team chooses its own goal and agreements. Each piece gets an owner everyone can see, on the board. The team lead asks the question, not you: “Who has something open, and what do you need?” If one team member asks another about an action, let it happen.',
-            'Whether teams that hold each other to it also perform better we do not know for sure; the research is thin. The aim is that the work also runs without you.',
+            'Whether holding each other to it also makes teams perform better we do not know for sure; the research is thin. The aim is that the work also runs without you.',
           ],
           why: [
             'What people chose themselves they are more willing to defend and guard. A visible name makes quietly dropping out harder.',
@@ -688,7 +688,7 @@ export default {
           id: 'back',
           title: 'A step back',
           teach: [
-            'Tell the team lead beforehand that you will stop reminding, and ask whether he takes over. Then really stop. Something will be left lying once. Let the team see and solve it. If the team lead skips his question once, do not ask it yourself, but talk with him one-to-one.',
+            'Take a step back: tell the team lead beforehand that you will stop reminding, and ask whether he takes over. Then really stop. Something will be left lying once. Let the team see and solve it. If the team lead skips his question once, do not ask it yourself, but talk with him one-to-one.',
             'In danger you do not wait: go straight to the supervisor on the floor. Danger means that someone can get hurt. If the client risks serious harm, tell the team lead. How to keep the action list itself short is in the lesson “Actions that really close”.',
           ],
           why: [
