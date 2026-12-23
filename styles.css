@@ -1173,25 +1173,19 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
   display: flex; flex-direction: column; gap: 12px;
   background: var(--card); border: 1px solid var(--hairline); border-radius: 14px; padding: 16px; box-shadow: var(--shadow-card);
 }
-/* No bar of buttons: a swipe turns the card, the text gets the room. The two arrows stay in the page for a screen
-   reader and the keyboard (one with focus shows, floating over the card's bottom edge) and show quietly with a mouse.
-   pointer: fine is asked too, as some phones say they can hover. A long word breaks rather than push the card wide. */
-.reel-card { padding-bottom: 16px; scroll-padding-bottom: 16px; overflow-wrap: break-word; }
-.reel-card > .reel-row { position: sticky; bottom: 16px; flex: none; height: 0; margin-top: auto; z-index: 1; }
-.reel-card > .reel-row .btn { position: absolute; bottom: 0; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 1px solid var(--hairline); border-radius: 50%; background: var(--card); }
-.reel-card > .reel-row .reel-prev { left: 0; }
-.reel-card > .reel-row .reel-next { right: 0; }
-.reel-card > .reel-row .btn:not(:focus-visible) { width: 1px; height: 1px; min-height: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
-/* a film or figure takes the swipe itself: one small arrow, so its card is never a dead end */
-.reel-card:has(.film-stage, .figure-wrap:not([hidden])):has(> .reel-row .reel-next:not([hidden])) { padding-bottom: 64px; }
-.reel-card:has(.film-stage, .figure-wrap:not([hidden])):has(> .reel-row .reel-next:not([hidden])) > .reel-row { bottom: 64px; }
-.reel-card:has(.film-stage, .figure-wrap:not([hidden])) > .reel-row .reel-next { width: 44px; height: 44px; min-height: 44px; border: 1px solid var(--hairline); overflow: visible; clip-path: none; bottom: -52px; }
-@media (hover: hover) and (pointer: fine) {
-  .reel-card, .reel-card:has(.film-stage, .figure-wrap:not([hidden])):has(> .reel-row .reel-next:not([hidden])) { padding-bottom: 0; scroll-padding-bottom: 56px; }
-  .reel-card > .reel-row, .reel-card:has(.film-stage, .figure-wrap:not([hidden])):has(> .reel-row .reel-next:not([hidden])) > .reel-row { bottom: 0; display: flex; align-items: center; height: 52px; background: var(--card); }
-  .reel-card > .reel-row .btn, .reel-card > .reel-row .btn:not(:focus-visible), .reel-card:has(.film-stage, .figure-wrap:not([hidden])) > .reel-row .reel-next { position: static; width: 44px; height: 44px; min-height: 44px; border: 0; overflow: visible; clip-path: none; }
-  .reel-card > .reel-row .reel-next { margin-left: auto; }
-}
+/* Swiping and tapping come first (Merijn, 23 Dec). Back and next stay on every card, small and quiet: two muted
+   arrows in one low row, no block, no border, no line. The row is 40 px high, the tap area 44. The row stays on
+   screen while a long card scrolls; the text fades out above it. A long word breaks rather than push the card wide. */
+.reel-card { padding-bottom: 0; scroll-padding-bottom: 56px; overflow-wrap: break-word; }
+.reel-card > .reel-row { position: sticky; bottom: 0; flex: none; display: flex; align-items: flex-end; height: 40px; margin: auto -12px 0; background: var(--card); z-index: 1; }
+.reel-card > .reel-row::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 16px; background: linear-gradient(to top, var(--card), transparent); pointer-events: none; }
+.reel-card > .reel-row .btn { display: flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; min-height: 44px; margin: -4px 0 0; padding: 0; color: var(--muted); }
+.reel-card > .reel-row .btn[hidden] { display: none; }
+.reel-card > .reel-row .btn .ico { width: 18px; height: 18px; }
+.reel-card > .reel-row .reel-next { margin-left: auto; }
+/* what does need a button (check, record, start) is no wider than its words */
+.reel-x .reel-card .btn-primary, .btn-chunky.trail-go { width: auto; min-width: 144px; max-width: 100%; align-self: center; min-height: 48px; padding: 8px 20px; }
+.btn-chunky.trail-go { display: block; margin-left: auto; margin-right: auto; box-shadow: none; }
 .reel-card.reel-blocked { border-color: var(--accent); }
 .lesson .reel-card { margin: 0; }
 /* a card focused by script after a tap shows no ring; focused from the keyboard it does (inside, the reel clips) */
@@ -1206,7 +1200,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 /* what the micro lesson before earned, quiet, at the top of the next card */
 .reel-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding-bottom: 8px; border-bottom: 1px solid var(--hairline); }
 .reel-strip p { margin: 0; }
-.reel-hint { position: absolute; left: 16px; right: 16px; bottom: 24px; margin: 0; padding: 8px 12px; text-align: center; background: var(--primary); color: var(--on-primary); border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity var(--motion-fast) var(--ease-standard); }
+.reel-hint { position: absolute; left: 16px; right: 16px; bottom: 56px; margin: 0; padding: 8px 12px; text-align: center; background: var(--primary); color: var(--on-primary); border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity var(--motion-fast) var(--ease-standard); }
 .reel-hint:not(:empty) { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .reel-track { transition: none; }
@@ -1413,6 +1407,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 /* the gesture, shown once per phone: the card moves a little to the left and back, one line says it */
 @keyframes deck-pg-nudge { 0%, 100% { transform: none; } 35% { transform: translateX(-28px) rotate(-2deg); } 65% { transform: none; } 80% { transform: translateX(-12px); } }
 .reel-x .reel-card.deck-nudge { animation: deck-pg-nudge 1200ms cubic-bezier(.2,.8,.2,1) 700ms; }
+.reel-x .swipe-tip { bottom: 21px; left: 72px; right: 72px; padding: 4px 0; background: none; color: var(--muted); text-align: center; pointer-events: none; }
 .reel-x .swipe-tip[hidden] { display: none; }
 /* the header and the space around the card take the same sideways swipe */
 .screen.lesson.reel-on, .round-top:has(+ .reel-on) { touch-action: pan-y; }

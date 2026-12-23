@@ -10,7 +10,7 @@
 // a finger drags sideways the top card follows it (transform only); on release it leaves or springs back.
 // Every class rests at its end state, so reduced motion needs no timer and nothing waits on an event.
 // beforeNext(i) may take a forward gesture or key (the answer sheet: it acts as the sheet's button).
-// The deck has no word buttons: the gesture is the way on. surface: the element around the reel where a finger may
+// The deck's arrows are small: the gesture is the main way on. surface: the element around the reel where a finger may
 // start a swipe too (the lesson's header). tip: { text, due(), done() }, the one-time hint of the gesture: the card
 // moves a little and one line shows, on the first card that can turn, until his first swipe.
 import { h } from './dom.js';

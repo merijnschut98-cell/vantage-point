@@ -247,8 +247,8 @@ const SCREENS = [
         return { top: r.top, bottom: r.bottom, loaded: e.complete && e.naturalWidth > 0 };
       });
       if (g) check(g.loaded && g.top >= 0 && g.bottom <= vp.height, `img.guide is loaded and inside the viewport (${JSON.stringify(g)})`);
-      const v = await page.locator(`${CARD} button:visible`).filter({ hasText: /^Verder$/ }).count();
-      check(v === 1, `one visible Verder (${v})`);
+      const v = await page.locator(`${CARD} .reel-next:visible`).count();
+      check(v === 1, `one way on, the quiet arrow (${v})`);
     },
   },
   { name: 'module-lookback', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(([m]) => window.__app.go('module', { subject: 'eng', moduleId: m }), [MODULE]); await page.locator('.look-back').waitFor(); } },

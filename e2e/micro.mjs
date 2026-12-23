@@ -475,7 +475,18 @@ const deckSection = (width) => async ({ browser, server, out }) => {
   const loaded = await page.evaluate(() => { const i = document.querySelector('.reel-card:not([aria-hidden]) img.deck-scene'); return !i ? false : new Promise((r) => (i.complete ? r(i.naturalWidth > 0) : i.addEventListener('load', () => r(true), { once: true }))); });
   check(loaded, 'the painting loads');
   check(await page.locator(`${CUR} .deck-peek img.guide`).count() === 1, 'Ken peeks on the first read card');
-  check(await page.locator(`${CUR} .reel-next`).isVisible() && await page.locator(`${CUR} .reel-next.btn-chunky`).count() === 0, 'a quiet Verder on a read card');
+  // minimal buttons (Merijn, 23 Dec): two small arrows, always there, without a word, a fill, a border or a line
+  const quiet = await page.evaluate(() => {
+    const card = document.querySelector('.reel-card:not([aria-hidden])');
+    const row = card.querySelector('.reel-row'); const b = card.querySelector('.reel-next');
+    const cs = getComputedStyle(b); const rs = getComputedStyle(row); const r = b.getBoundingClientRect();
+    return { w: r.width, h: r.height, row: row.getBoundingClientRect().height, bg: cs.backgroundColor, border: cs.borderTopColor, line: rs.borderTopWidth, text: row.textContent.trim(), label: b.getAttribute('aria-label') };
+  });
+  check(quiet.w >= 44 && quiet.h >= 44 && quiet.row <= 40, `a 44 px tap area in a low row (${JSON.stringify(quiet)})`);
+  check(quiet.bg === 'rgba(0, 0, 0, 0)' && quiet.border === 'rgba(0, 0, 0, 0)' && quiet.line === '0px' && quiet.text === '', `no block, border, line or word (${JSON.stringify(quiet)})`);
+  check(quiet.label === 'Volgende kaart', 'a screen reader finds "Volgende kaart"');
+  await page.locator(`${CUR} .teach-text`).first().click();
+  check(await reelIndex(page) === 1, 'a tap on a read card does nothing');
   await noOverflow(page, `${tag} first read card`, check);
   await page.screenshot({ path: `${out}/deck-${width}-read.png` });
   await touchSwipe(page, cdp);
@@ -509,7 +520,7 @@ const deckSection = (width) => async ({ browser, server, out }) => {
     if (!left) break;
     await page.locator(`${CUR} .fc-back`).waitFor();
     check(await page.locator(`${CUR} .fc-back[data-result]`).count() === 1, 'the card is flipped to its back after an answer');
-    check(await page.locator(`${CUR} .reel-next:visible`).count() === 1 && await page.locator(`${CUR} .reel-next.btn-chunky`).count() === 0, 'one quiet Verder on the flipped card');
+    check(await page.locator(`${CUR} .reel-next:visible`).count() === 1 && await page.locator(`${CUR} .reel-next.btn-chunky`).count() === 0, 'one quiet way on from the flipped card');
     if (left.last) await page.screenshot({ path: `${out}/deck-${width}-answered.png` });
     await swipeLeft(page);
     if (left.last) {
@@ -570,10 +581,10 @@ const reelSection = (width) => async ({ browser, server, out }) => {
   check(await reelIndex(page) === 2, 'a forward swipe on an unanswered question card stays on it');
   await page.keyboard.press('ArrowRight');
   check(await reelIndex(page) === 2, 'ArrowRight stays too');
-  check(await page.locator(`${CUR} .reel-next`).isHidden(), 'no Verder button on a locked card');
+  check(await page.locator(`${CUR} .reel-next`).isHidden(), 'no arrow on a locked card');
   await answerOnCard(page);
   check(await page.locator(`${CUR} .fc-back`).count() === 1, 'the card flips to its back after an answer');
-  check(await page.locator(`${CUR} .reel-next:visible`).count() === 1 && (await page.locator(`${CUR} .reel-next`).textContent()).trim() === 'Verder', 'exactly one visible Verder in the card');
+  check(await page.locator(`${CUR} .reel-next:visible`).count() === 1 && (await page.locator(`${CUR} .reel-next`).textContent()).trim() === '', 'one arrow without a word in the card');
   await page.waitForTimeout(300);
   check(await page.evaluate(() => {
     const b = document.querySelector('.reel-card:not([aria-hidden]) .reel-next');
@@ -582,11 +593,11 @@ const reelSection = (width) => async ({ browser, server, out }) => {
     const r = b.getBoundingClientRect();
     const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
     return !!e && (e === b || b.contains(e));
-  }), 'the Verder button is not covered');
+  }), 'the arrow is not covered');
   await fits('question card, flipped');
   await pressNext(page);
   await page.locator(`${CUR} .fc-front .quiz-q`).waitFor();
-  check((await page.locator(`${CUR} .fc-count`).textContent()).trim() === 'Vraag 2 van 2' && await page.locator(`${CUR} .quiz-done-row`).count() === 0, 'Verder brings question 2 of 2, with no answered row above it');
+  check((await page.locator(`${CUR} .fc-count`).textContent()).trim() === 'Vraag 2 van 2' && await page.locator(`${CUR} .quiz-done-row`).count() === 0, 'the arrow brings question 2 of 2, with no answered row above it');
   await fits('question card, second question');
   await page.screenshot({ path: `${out}/reel-${width}-question.png` });
   await answerOnCard(page);
@@ -853,7 +864,7 @@ const flashSection = (width) => async ({ browser, server, out }) => {
     await page.locator(`${CUR} .fc-back[data-result="retry"]`).waitFor({ timeout: 1000 });
     check((await page.locator(`${CUR} .fc-xp`).textContent()).trim() === '+1 XP', 'a right answer on try 2 shows +1 XP');
     check((await page.locator(`${CUR} .fc-note`).textContent()).includes('komt aan het eind'), 'the comes-back line is on the back');
-    check(await page.locator(`${CUR} button:visible`).filter({ hasText: /^Verder$/ }).count() === 1, 'exactly one visible Verder in the card');
+    check(await page.locator(`${CUR} .reel-next:visible`).count() === 1, 'one way on in the card');
     await page.waitForTimeout(500);
     const top = await page.evaluate(() => { const c = document.querySelector('.reel-card:not([aria-hidden])'); const r = document.querySelector('.reel'); return { card: c.scrollTop, reel: r.scrollTop, top: c.getBoundingClientRect().top }; });
     check(top.card === 0 && top.reel === 0 && top.top >= 0, `the back opens at its top (card scroll ${top.card}, reel scroll ${top.reel}, card top ${Math.round(top.top)})`);

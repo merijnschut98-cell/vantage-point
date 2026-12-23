@@ -33,7 +33,7 @@ async function noOverflow(page, where) {
   check(o.sw <= o.cw, `${where}: horizontal scroll (${o.sw} > ${o.cw})`);
 }
 
-// The speaking lesson is a deck: Verder on the trail, then card by card until the voice card is the one on screen
+// The speaking lesson is a deck: the button on the trail, then card by card until the voice card is the one on screen
 // (answers the part's questions with the first option and goes on).
 const CUR = '.reel-card:not([aria-hidden])';
 async function toVoiceStep(page) {
@@ -113,7 +113,7 @@ const fakeMic = await chromium.launch({ args: ['--use-fake-ui-for-media-stream',
   }
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
-  const next = page.locator(`${CUR} .reel-next`, { hasText: 'Verder' });
+  const next = page.locator(`${CUR} .reel-next`);
   check(await yes.count() >= 1 && await next.isVisible(), 'the card can turn after the take and the self-check');
   // leaving the step: the blob URL is revoked
   if (await next.isVisible()) await next.click(); else await page.evaluate(() => window.__app.go('home'));
@@ -142,7 +142,7 @@ const fakeMic = await chromium.launch({ args: ['--use-fake-ui-for-media-stream',
   await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
-  check(await page.locator(`${CUR} .reel-next`, { hasText: 'Verder' }).isVisible(), 'denied: the card can turn');
+  check(await page.locator(`${CUR} .reel-next`).isVisible(), 'denied: the card can turn');
   await noOverflow(page, 'voice fallback at 320');
   await page.screenshot({ path: `${out}/voice-320-fallback.png`, fullPage: true });
   await ctx.close();
@@ -230,7 +230,7 @@ for (const width of [320, 360, 390]) {
   if (!(await page.locator('.voice-checks').count())) await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
-  check(await page.locator(`${CUR} .reel-next`, { hasText: 'Verder' }).isVisible(), 'pitch: the hold card can turn');
+  check(await page.locator(`${CUR} .reel-next`).isVisible(), 'pitch: the hold card can turn');
   await page.unroute('**/*');
   const outside = requests.filter((u) => !u.startsWith('blob:'));
   check(outside.length === 0, `pitch: network requests during the voice part: ${outside.join(', ')}`);

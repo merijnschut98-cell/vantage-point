@@ -687,8 +687,7 @@ export function renderLesson(app, params, root) {
         const body = [];
         let row = null;
         if (c.kind !== 'done') {
-          // No word buttons: a swipe turns the card. These two are for a screen reader, the keyboard and a mouse
-          // (styles.css hides them on a touch screen, but for one arrow where a film or figure takes the swipe).
+          // Two small quiet arrows without a word on every card; swiping is the main way (Merijn, 23 Dec).
           const prevBtn = i > 0 ? h('button', { type: 'button', class: 'btn btn-quiet reel-prev', 'aria-label': t('reelPrevCard'), onclick: () => pager.prev() }, ico('chevron-left')) : null;
           const nextBtn = h('button', { type: 'button', class: 'btn btn-quiet reel-next', 'aria-label': t('reelNextCard'), hidden: locked, onclick: () => { if (ctl[i] && ctl[i].next()) return; pager.next(); } }, ico('chevron-right'));
           nextBtns[i] = nextBtn;
