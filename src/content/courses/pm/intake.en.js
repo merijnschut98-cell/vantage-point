@@ -1032,7 +1032,7 @@ export default {
       recall: [
         {
           q: 'At a grid operator the project has to shorten connection lead times. Which of these people is the sponsor?',
-          hint: 'Think about whom you need when the project needs extra money or gets stuck.',
+          hint: 'Ask what sets a sponsor apart from others who have a stake in the project.',
           options: [
             'The head of work preparation, who runs the process daily and has to live with the change',
             'The planner who first raised the project with management',

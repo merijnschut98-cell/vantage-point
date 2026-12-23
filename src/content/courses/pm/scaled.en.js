@@ -633,7 +633,7 @@ export default {
         },
         {
           q: 'Why does the train hold one shared System Demo every iteration instead of each team showing its own part?',
-          hint: 'Each team can have its own part right. What do you still not know then?',
+          hint: 'Compare what stakeholders can decide after separate demos and after a shared one.',
           options: [
             'Only the integrated whole shows whether the parts work together',
             'It saves the stakeholders time, because they come once',
@@ -3022,7 +3022,7 @@ export default {
         },
         {
           q: 'What belongs to LeSS for three teams that build one product together?',
-          hint: 'The name says it: how many of each thing remain when three teams work on one product?',
+          hint: 'LeSS starts from ordinary Scrum for one team. Ask what should change when three teams join.',
           options: [
             'An integration team that guards one working whole per sprint',
             'A train with an RTE who coaches the teams',

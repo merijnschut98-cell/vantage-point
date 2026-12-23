@@ -633,7 +633,7 @@ export default {
         },
         {
           q: 'Waarom houdt de trein elke iteratie één gezamenlijke System Demo in plaats van dat elk team zijn eigen deel laat zien?',
-          hint: 'Elk team kan zijn eigen deel goed hebben. Wat weet je dan nog niet?',
+          hint: 'Vergelijk wat stakeholders kunnen beslissen na losse demo’s en na een gezamenlijke.',
           options: [
             'Alleen het geïntegreerde geheel toont of de delen samenwerken',
             'Dat scheelt de belanghebbenden tijd, want ze komen één keer',
@@ -3022,7 +3022,7 @@ export default {
         },
         {
           q: 'Wat hoort bij LeSS voor drie teams die samen één product bouwen?',
-          hint: 'De naam zegt less: hoeveel van alles houd je over als drie teams aan één product werken?',
+          hint: 'LeSS vertrekt vanuit gewone Scrum voor één team. Vraag wat er moet veranderen met drie teams.',
           options: [
             'Een integratieteam dat per sprint één werkend geheel bewaakt',
             'Een trein met een RTE die de teams coacht',

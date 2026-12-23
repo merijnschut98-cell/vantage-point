@@ -495,7 +495,7 @@ export default {
         },
         {
           q: 'In the value conversation, what do you agree with the client before you name a fee?',
-          hint: 'The fee does not hang on days here. What must you agree on first, then?',
+          hint: 'Think about what must be clear before the client can call an amount high or low.',
           options: ['Your day rate, the number of days and travel costs', 'The objectives, how they are measured, and their worth', 'What the client paid consultants in the past', 'How the fee is invoiced and when it is paid'],
           answer: 'The objectives, how they are measured, and their worth',
           why: 'The fee is anchored in an agreed value; without that, it is just a high price.',
@@ -1202,7 +1202,7 @@ export default {
         },
         {
           q: 'A manager keeps raising objections, even after you answer them one by one. How do you tell a genuine objection from resistance?',
-          hint: 'Watch what happens after you have answered properly: is the concern gone, or does a new one appear?',
+          hint: 'Test each sign on a quiet sceptic and on a loud senior manager: does it still work?',
           options: ['A genuine objection usually comes from a senior', 'A genuine objection goes away when you answer it', 'Resistance is usually loud and openly hostile', 'Resistance mostly shows at the start of a project'],
           answer: 'A genuine objection goes away when you answer it',
           why: 'Resistance returns in another form, however good your answer was.',
@@ -1291,7 +1291,7 @@ export default {
       pre: [
         {
           q: 'In Schein’s terms, what is a Level 1 relationship?',
-          hint: 'Think of how you talk to someone at a counter: you know their job, and what else?',
+          hint: 'Schein also has a level below 1 and levels above it. What fits in between?',
           options: ['A personal bond where you share private worries', 'A relationship where one side exploits the other', 'A role-based, transactional relation at a distance', 'A long-term retainer contract with a client'],
           answer: 'A role-based, transactional relation at a distance',
           why: 'Level 1 is the classic professional relationship: roles, a transaction and professional distance.',
@@ -1379,7 +1379,7 @@ export default {
         },
         {
           q: 'A change is too messy to plan fully in advance. What is an adaptive move in that situation?',
-          hint: 'If you cannot see the end, how do you find out what works?',
+          hint: 'For each option, ask what happens if your first guess turns out wrong.',
           options: ['A full change plan adapted to the client’s budget', 'A sudden change of consultant halfway through the work', 'Adapting your slides to the client’s own house style', 'A small joint step whose effect you watch together'],
           answer: 'A small joint step whose effect you watch together',
           why: 'In a mess you can’t plan everything, so each step also teaches you what the next should be.',
@@ -1742,7 +1742,7 @@ export default {
         },
         {
           q: 'What does data minimisation mean in practice?',
-          hint: 'The word says minimal. Minimal measured against what?',
+          hint: 'Think about what you would do before asking the client for a file.',
           options: ['Ask only for the data your question needs', 'Replace names with codes so nobody recognises the people', 'Ask for all available data, so nothing is missing later', 'Keep the data as long as possible, for later projects'],
           answer: 'Ask only for the data your question needs',
           why: 'Less personal data means less risk and fewer rules to meet.',
@@ -1827,7 +1827,7 @@ export default {
       pre: [
         {
           q: 'What makes an ethical dilemma different from a plain wrong?',
-          hint: 'With something plainly wrong you know the answer. What makes choosing hard here?',
+          hint: 'Compare what you would say to a colleague who asks for advice in each case.',
           options: [
             'A dilemma is usually about money',
             'Two legitimate values clash, so no option is clean',
@@ -1986,7 +1986,7 @@ export default {
           options: ['When you are asked to stand behind something untrue', 'When the sponsor disagrees with a finding', 'When a more interesting assignment comes along', 'When the project falls one week behind plan'],
           answer: 'When you are asked to stand behind something untrue',
           why: 'Disagreement is normal; being asked to put your name to something false is the line.',
-          hint: 'Think of the moment your name goes under the result.',
+          hint: 'Sort the situations into what you can talk about and solve, and what you cannot.',
         },
       ],
       parts: [
@@ -2268,7 +2268,7 @@ export default {
         },
         {
           q: 'What is an adjacent problem?',
-          hint: 'You saw it while working on something else. How does it relate to your assignment?',
+          hint: 'For each option, ask how you would have found out about it.',
           options: ['A problem near the one you solved, seen in the work', 'A problem you saw at the client’s closest competitor', 'Any new sales opportunity you spot at the client', 'A problem the client has already solved on its own'],
           answer: 'A problem near the one you solved, seen in the work',
           why: 'You have evidence for it and context the client trusts, so raising it is advice, not a pitch.',
@@ -2552,7 +2552,7 @@ export default {
       pre: [
         {
           q: 'What turns a post into thought leadership?',
-          hint: 'Many posts repeat what everyone already thinks. What should a reader gain that is new?',
+          hint: 'Think of a consultant you would quote. What made you remember them?',
           options: ['It gets many likes and shares in the first hour', 'It neatly sums up a popular book or a new trend', 'It is published on a well-known business site', 'It takes a position clients could dispute'],
           answer: 'It takes a position clients could dispute',
           why: 'A point of view is a claim; a summary of trends is not.',
@@ -2833,7 +2833,7 @@ export default {
         },
         {
           q: 'Which pattern raises the risk of false self-employment for an independent in the Netherlands?',
-          hint: 'Look for the pattern in which the client treats you like one of its own staff.',
+          hint: 'Think of what separates running a business from having a job.',
           options: ['Working long for one client, under its direction', 'Three clients at once in different sectors', 'Pricing a project at a fixed fee', 'Using your own laptop and your own methods'],
           answer: 'Working long for one client, under its direction',
           why: 'Long, directed work embedded in one client looks like employment.',

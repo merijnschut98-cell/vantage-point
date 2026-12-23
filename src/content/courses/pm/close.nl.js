@@ -261,7 +261,7 @@ export default {
       "pre": [
         {
           "q": "Je zet de weekcijfers van de afkeur, het deel van de productie dat wordt weggegooid, uit in de tijd en trekt er een middenlijn door. Waarom kiezen veel verbeteraars daarvoor de mediaan en niet het gemiddelde?",
-          "hint": "Eén rare week trekt een gemiddelde scheef. Welke maat heeft daar weinig last van?",
+          "hint": "Schrijf vijf weekcijfers op, verander er één en kijk wat beide middenlijnen doen.",
           "options": [
             "De mediaan is de waarde die het vaakst voorkomt, dus hij laat zien wat een gewone week is",
             "Eén extreme week trekt de mediaan nauwelijks mee en de helft van de punten ligt erboven",
@@ -1475,7 +1475,7 @@ export default {
         },
         {
           "q": "Je rondt een project af en de lijn moet over een jaar kunnen nagaan hoe er gemeten is. Waar bewaar je het projectarchief?",
-          "hint": "Denk aan iemand die over een jaar zoekt, als jij weg bent. Waar kan die bij?",
+          "hint": "Vraag bij elke optie wie er over een jaar nog in kan, en wat die daar vindt.",
           "options": [
             "In de mailboxen van het projectteam, want daarin staat wat er tijdens het project is besproken en besloten",
             "Op één plek bij de klant: opdracht, criteria, ondertekening, definities, data, eindrapport",
@@ -1725,7 +1725,7 @@ export default {
         },
         {
           "q": "Je stopt een project midden in een ombouw van vier lijnen, nadat de stuurgroep dat heeft besloten. Welke eindtoestand van die ombouw is een veilig stoppunt?",
-          "hint": "De lijn moet morgen verder zonder het project. Wat moet er dan per lijn kloppen?",
+          "hint": "Stel je de eerste dienst voor nadat jij weg bent. Wat kan hen bij elke toestand in de war brengen?",
           "options": [
             "Twee lijnen op de nieuwe standaard en twee op de oude, met een planning voor later",
             "De toestand bij de laatste gefactureerde mijlpaal, ook als de lijnen daardoor onderling verschillen",
@@ -2442,7 +2442,7 @@ export default {
         },
         {
           "q": "Je begint aan je casus-A4 van het project. Wat zet je erop?",
-          "hint": "Stel dat je dit over twee jaar aan een nieuwe klant vertelt. Welke vier dingen wil die horen?",
+          "hint": "Bedenk wat een nieuwe klant je over een eerdere klus zou vragen.",
           "options": [
             "Je uren, je facturen en de afrekening met de klant, per project",
             "De slides en analyses van het project als bijlage, voor het geval iemand ze wil zien",
@@ -2710,7 +2710,7 @@ export default {
         },
         {
           "q": "Verkoop en planning zijn het oneens over wat de belangrijkste les is, en de luidste stem wint vaak. Waarvoor gebruik je stippenstemmen?",
-          "hint": "De luidste stem telt nu het zwaarst. Hoe krijgt iedereen evenveel gewicht?",
+          "hint": "Stel je dot voting in de zaal voor: wat doet ieder, en wat komt eruit?",
           "options": [
             "Om te meten hoe belangrijk de groep het project en het team vindt",
             "Om de groep de thema’s te laten kiezen, zodat niet de luidste stem bepaalt wat je aanpakt",
@@ -2722,7 +2722,7 @@ export default {
         },
         {
           "q": "Je kiest voor een kort project de 4L als format om gegevens te verzamelen. Welke vier vragen stel je de groep?",
-          "hint": "Denk aan de Engelse woorden. Twee van de L’en zijn “liked” en “learned”; wat zouden de andere twee kunnen zijn?",
+          "hint": "Een rijtje kan goed beginnen en toch afdwalen. Controleer alle vier de vragen.",
           "options": [
             "Wat ging goed, wat ging fout, wat veranderen we en wie doet dat",
             "Wat wil je houden, wat wil je stoppen, wat wil je beginnen en wat versnellen",
@@ -2935,7 +2935,7 @@ export default {
       "recall": [
         {
           "q": "Een bureau begint bij elke klant met een volledige waardestroomkaart. Welke reactie van een consultant is dubbele-lusleren?",
-          "hint": "Vraag bij elke reactie: gaat hetzelfde werk hierna beter, of kan er ook ander werk uit komen?",
+          "hint": "Vraag bij elke reactie wat de consultant als vanzelfsprekend aanneemt.",
           "options": [
             "Bevragen of een volledige waardestroomkaart bij een kleine klant met één lijn echt nodig is",
             "De waardestroomkaart sneller maken door vooraf de data van de klant op te vragen",
@@ -3802,7 +3802,7 @@ export default {
       "pre": [
         {
           "q": "Een klant wil dat jij het probleem oplost en een rapport levert; jij wilt dat zijn eigen planners het na je vertrek kunnen. Welke aanpak noemt Schein procesadvies?",
-          "hint": "Wat gebeurt er de volgende keer dat het probleem terugkomt en jij weg bent?",
+          "hint": "Schein zet dit tegenover de expert en de dokter. Vergelijk de opties met die twee rollen.",
           "options": [
             "Jij lost het probleem op en levert een rapport met aanbevelingen",
             "Jij blijft aanwezig en leidt het werk tot het resultaat is bevestigd",

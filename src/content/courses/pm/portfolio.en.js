@@ -9,7 +9,7 @@ export default {
       pre: [
         {
           q: 'What turns a set of projects into a programme, rather than just a list of projects?',
-          hint: 'Ask yourself what you lose if you drop one of the projects.',
+          hint: 'Ask why an organisation would bother to manage them as one.',
           options: ['They share one budget, approved once by the board for all of them', 'They share one sponsor who signs off all of them', 'Together they deliver an outcome none of them achieves alone', 'They are similar in content and use the same method'],
           answer: 'Together they deliver an outcome none of them achieves alone',
           why: 'A shared budget or sponsor is administration. A programme exists because the goal needs the projects together.',
@@ -153,7 +153,7 @@ export default {
       pre: [
         {
           q: 'In MSP, the British programme method, who is accountable for the programme delivering its benefits?',
-          hint: 'Benefits arise in the business, also after the projects end. Who can make things happen there?',
+          hint: 'Ask which of these people still cares about the results once the last project has closed.',
           options: ['The Senior Responsible Owner, a senior manager from the business', 'The programme manager, who runs the day-to-day work and the plan', 'The project managers jointly, per project for their own share of it', 'The programme office, which collects the reports and figures'],
           answer: 'The Senior Responsible Owner, a senior manager from the business',
           why: 'MSP puts accountability with one senior person from the business, because benefits only appear when the business changes how it works.',
@@ -249,14 +249,14 @@ export default {
         },
         {
           q: 'What is a tranche in MSP?',
-          hint: 'The word means a slice or portion. What should be possible at the end of such a slice?',
+          hint: 'Tranche is French for a slice. Check what each option cuts into slices.',
           options: ['A part of the budget that finance releases per quarter', 'A team of specialists shared by the projects in the programme', 'A phase of one project with its own stage plan and tolerances', 'A block of projects ending in a usable step change and a review'],
           answer: 'A block of projects ending in a usable step change and a review',
           why: 'Each tranche delivers something the business can use, and the board then decides whether to continue.',
         },
         {
           q: 'What does the target operating model (earlier called the blueprint) describe?',
-          hint: 'It is a picture of later. What should an employee be able to read from it?',
+          hint: 'The name says operating model. Think about what operating means for an organisation.',
           options: ['How the business will work afterwards: processes, people, systems, data', 'The order, dates and milestones of the projects, tranche by tranche', 'The budget per tranche and the managers who approve the parts', 'The risks of the programme, with an owner and a response per risk'],
           answer: 'How the business will work afterwards: processes, people, systems, data',
           why: 'It is the detailed picture of the future state; the gap with today defines the programme.',
@@ -528,7 +528,7 @@ export default {
       recall: [
         {
           q: 'Four projects land on the same shift leads in one quarter. Which description fits change saturation?',
-          hint: 'Think of a sponge: what happens if you keep pouring?',
+          hint: 'Look at what is limited in the question, and who feels that.',
           options: ['More change hitting one group than it can absorb while running production', 'More projects in the portfolio than this year’s capex budget can pay for', 'The point at which a project has fully realised its benefits', 'A workforce that resists change on principle'],
           answer: 'More change hitting one group than it can absorb while running production',
           why: 'Saturation is about one group’s absorption limit, not about budget or attitude.',
@@ -1118,7 +1118,7 @@ export default {
         },
         {
           q: 'You want to stop small, safe projects from crowding out strategic work. How do strategic buckets work?',
-          hint: 'When everything competes in one list, the small and safe wins. What can you agree on beforehand?',
+          hint: 'Look at the word bucket. What goes into one, and what keeps it from spilling over?',
           options: ['Groups of projects that share one sponsor and one budget line', 'Capacity split in advance across types of work, ranked within each', 'The three largest projects that together carry the strategy', 'Reserves kept back for urgent projects that come up during the year'],
           answer: 'Capacity split in advance across types of work, ranked within each',
           why: 'Buckets protect strategic work from being crowded out by small, safe projects.',
@@ -1705,14 +1705,14 @@ export default {
       recall: [
         {
           q: 'In the Three Lines Model, where does a PMO that checks and challenges project reports usually sit?',
-          hint: 'Separate three things: doing the work, helping and looking over it, and checking it independently. Where does this PMO belong?',
+          hint: 'Ask how close this PMO stands to the work it comments on.',
           options: ['First line, because it runs the projects itself', 'Third line, because it reports to the board directly', 'Outside the model, because it is a temporary unit', 'Second line, supporting and challenging management'],
           answer: 'Second line, supporting and challenging management',
           why: 'Support and challenge is the second line; independent assurance is internal audit’s role.',
         },
         {
           q: 'What is the main purpose of a gateway review or health check?',
-          hint: 'A review at a key moment comes before a decision. What does the decision maker want to know then?',
+          hint: 'Ask what the project team’s own report cannot offer.',
           options: ['To replace the steering group for one important meeting', 'To give decision makers an independent view before a key decision', 'To audit the supplier’s invoices and hours against the signed contract', 'To prepare the programme’s monthly progress report'],
           answer: 'To give decision makers an independent view before a key decision',
           why: 'It tests readiness and confidence from outside, at the moment it matters.',
@@ -2023,7 +2023,7 @@ export default {
         },
         {
           q: 'What is a dis-benefit?',
-          hint: 'Not every effect of a change is a gain. Think of who gets extra work from it.',
+          hint: 'Think of everyone a project touches, not only those who asked for it.',
           options: ['A negative effect of the change that someone feels', 'A benefit that turned out smaller than planned', 'A cost line of the project in the business case', 'A benefit claimed by two projects at the same time'],
           answer: 'A negative effect of the change that someone feels',
           why: 'Dis-benefits are real consequences for people; owning them early reduces resistance.',
@@ -2312,7 +2312,7 @@ export default {
         },
         {
           q: 'Why hold a post-investment review 12–18 months after start-up?',
-          hint: 'A business case is a forecast. What can you only do with a forecast after a year?',
+          hint: 'Ask what is known after a year that was not known at approval.',
           options: ['To decide on the bonus of the project manager', 'To assess the supplier for the next tender', 'To restart the project if the benefits come in too low', 'To compare actual with promised and feed future cases'],
           answer: 'To compare actual with promised and feed future cases',
           why: 'It builds the reference class that makes the next business cases more realistic.',

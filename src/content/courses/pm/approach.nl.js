@@ -131,11 +131,11 @@ export default {
           ],
           answer: 'Waar de verhuizing van afhangt, en wat er gebeurt als daar iets uitloopt',
           why: 'Een opleverproject verbetert geen lopend proces, dus zoekt Analyse risico’s en afhankelijkheden in plaats van oorzaken. Waarom storingen lang duren hoort bij een verbetering; wat moet blijven werken hoort bij Measure, en wensen zijn niet het risico.',
-          hint: 'Bedenk waar dit project voor is: het moet iets opleveren.',
+          hint: 'Vergelijk met een verbeterproject: waar kijkt Analyse daar naar, en wat is hier anders?',
         },
         {
           q: 'Wat is een mandaat?',
-          hint: 'Denk aan wat je van de sponsor nodig hebt voordat je op maandag mensen om hun tijd mag vragen.',
+          hint: 'Vraag je af wat er ontbreekt als je zonder aan een project begint.',
           options: [
             'Het plan met de basisplanning waartegen je later meet',
             'De manager die het budget heeft en de grote besluiten neemt',
@@ -991,7 +991,7 @@ export default {
         },
         {
           q: 'Een kandidaat laat een certificaat zien. Wat weet je daarmee?',
-          hint: 'Een certificaat hangt aan een toets. Wat heeft die toets gemeten, en wat niet?',
+          hint: 'Vergelijk het met een rijbewijs. Wat heeft iemand gezien voordat hij het afgeeft?',
           options: [
             'Dat de projecten van de kandidaat vaker tot een goed einde komen dan andere',
             'Dat de kandidaat de methode goed met agile kan combineren',
@@ -1022,7 +1022,7 @@ export default {
           ],
           answer: 'De gevolgen voor tijd en geld worden bepaald en de sponsor beslist',
           why: 'Voorspellend is eerst plannen en daarna sturen op afwijkingen. Een nieuw idee weeg je op het effect op het goedgekeurde plan, en wie dat plan goedkeurde beslist. Je wijst het niet bij voorbaat af en schuift het er niet ongemerkt in.',
-          hint: 'Bedenk wie heeft goedgekeurd wat er gebouwd wordt.',
+          hint: 'Denk vooruit naar de oplevering: wat kan iemand je dan bij elk antwoord verwijten?',
         },
         {
           kind: 'match',
@@ -1226,7 +1226,7 @@ export default {
         },
         {
           q: 'Een team heeft de offertetijd van 6 naar 3,4 dagen gebracht en wil sluiten. De teamleider zegt: “Het werkt, borgen is overbodig.” Wat is je antwoord?',
-          hint: 'Denk aan een verbetering die je een half jaar later nergens meer terugzag. Wat ontbrak daar?',
+          hint: 'Houd elk antwoord naast de woorden “het werkt”: wat laten die woorden open?',
           options: [
             'Zonder eigenaar, vaste meting en afspraken zakt het getal terug zodra de aandacht weg is',
             'De test van drie weken is te kort; borgen is extra tijd om de oplossing echt te bewijzen',
@@ -2378,7 +2378,7 @@ export default {
         },
         {
           q: 'Je legt je keuzematrix voor aan de IT van de klant. Waar gaat het gesprek over?',
-          hint: 'Een matrix is er niet om het merk te verdedigen. Wat maakt hij zichtbaar?',
+          hint: 'Bedenk wat IT volgens jou moet kunnen aanvechten.',
           options: [
             'Welke eis de keuze heeft beslist',
             'Welke tool de hoogste totaalscore heeft gekregen',
@@ -3000,7 +3000,7 @@ export default {
       recall: [
         {
           q: 'Op een backlogbord staat het item “Snellere werkvoorbereiding” met 31 onderliggende items. Wat voor soort werkitem is dat?',
-          hint: 'Kijk naar de grootte: hoeveel items hangen eronder? Zet de soorten van klein naar groot.',
+          hint: 'Lees de naam van het item en het aantal eronder: op welk niveau van de backlog zit dat?',
           options: [
             'Een epic: een groot stuk werk met features en stories eronder',
             'Een story: een kleine behoefte van een gebruiker',
@@ -3241,7 +3241,7 @@ export default {
           ],
           answer: 'Geen van beide; ze tellen anders, dus we spreken af welk getal we melden',
           why: 'Een verschil in definitie is niemands fout: bord en ERP tellen elk op hun eigen manier. Leg het vast en spreek af welk getal officieel telt, anders komt dezelfde discussie volgende maand terug.',
-          hint: 'Bedenk wat een verschil in definitie is en wat het daarna nodig heeft.',
+          hint: 'Stel dat de sponsor volgende maand weer beide cijfers ziet. Wat moet die dan weten?',
         },
         {
           q: 'Je opent een Power BI-rapport van het PMO waarin jouw project op rood staat. Welke vraag stel je als eerste over het getal?',
@@ -3492,7 +3492,7 @@ export default {
           ],
           answer: 'Je rapport een keer op de nieuwe versie laten draaien en de cijfers vergelijken',
           why: 'Een werkende koppeling laat niet zien dat je rapport nog de juiste cijfers geeft; alleen een proefdraai van je eigen rapport doet dat. Releasenotes en een eerdere overstap testen het ook niet.',
-          hint: 'Bedenk wat de sponsor elke week te lezen krijgt.',
+          hint: 'Vraag bij elke optie wat er op de dag van de overstap nog anders kan uitpakken.',
         },
         {
           kind: 'match',

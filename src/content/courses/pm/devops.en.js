@@ -128,7 +128,7 @@ export default {
         },
         {
           q: 'What is an artefact in a pipeline?',
-          hint: 'Think about what the build produces, and whether the test environment gets something different from the real one.',
+          hint: 'Follow a new version from the developer to the factory floor and name what travels along.',
           options: [
             'The fixed package of built software that no longer changes',
             'The report with the test results and the findings for that version',
@@ -333,12 +333,12 @@ export default {
             'A lot: it shows that label printer and database still work together',
           ],
           answer: 'A lot: a wrong date shows up at this edit, before it reaches a label',
-          hint: 'What can happen between the day of the check and today?',
+          hint: 'Compare what a check by hand and a test in the pipeline each tell you, and when.',
           why: 'A check by hand says something about that day only. The unit test repeats it at each change, so a side effect of an edit is caught straight away.',
         },
         {
           q: 'What does an integration test check?',
-          hint: 'Look at the word integration: is it about one piece or more than one?',
+          hint: 'Look at what each option puts to the test, and how large that is.',
           options: [
             'Whether one function on its own gives the right outcome',
             'Whether a user can complete the whole task',
@@ -350,7 +350,7 @@ export default {
         },
         {
           q: 'What does the test pyramid say?',
-          hint: 'Picture a pyramid: the bottom has the most room. Which kind of test is cheap enough to sit there?',
+          hint: 'Turn the shape into a rule about how many, and ask why that would pay off.',
           options: [
             'Many fast unit tests, fewer integration tests, few end-to-end',
             'Mostly end-to-end tests, because they are the closest to practice',
@@ -362,7 +362,7 @@ export default {
         },
         {
           q: 'Why is a flaky test (a test that sometimes fails without the code changing) dangerous?',
-          hint: 'Think of a fire alarm that often goes off for no reason. What do people do after a while?',
+          hint: 'Think about what a failed test is for, and who has to act on it.',
           options: [
             'It makes the pipeline run too long',
             'The team starts ignoring red alerts, even for real faults',
@@ -572,7 +572,7 @@ export default {
         },
         {
           q: 'A team says it does continuous integration. Which description really fits that way of working?',
-          hint: 'Look at how often the work comes together and what then happens by itself.',
+          hint: 'Ask how long a mistake could stay unnoticed under each description.',
           options: [
             'A server that builds the code whenever someone asks it to',
             'At the end of the sprint, merge the branches and test',
@@ -702,7 +702,7 @@ export default {
       pre: [
         {
           q: 'What is the difference between continuous delivery and continuous deployment?',
-          hint: 'In both the version is ready. Ask yourself who takes the last step.',
+          hint: 'Both build and test in the same way. Look for the one step where they can differ.',
           options: [
             'They are two names for the same way of working',
             'Delivery is about hardware, deployment about software',
@@ -1066,7 +1066,7 @@ export default {
         },
         {
           q: 'What does change lead time measure according to DORA?',
-          hint: 'Look for the start point and the end point. It is about the stretch the IT team travels with code.',
+          hint: 'Compare where the clock starts and stops, and which of those moments a system can record.',
           options: [
             'The time from the first idea until the change runs in production',
             'The time from commit until the change runs in production',
@@ -1316,7 +1316,7 @@ export default {
         },
         {
           q: 'What does the rework rate, the metric DORA added in 2024, measure?',
-          hint: 'Rework means having to do something again. What gets done again with deployments, and what forces it?',
+          hint: 'Take the word rework to a factory: what is being redone, and why? Then look at delivery.',
           options: [
             'The share of code rewritten within a month',
             'The share of unplanned deployments to fix an incident',
@@ -1562,7 +1562,7 @@ export default {
         },
         {
           q: 'A team counts reliability as a delivery metric. What does DORA itself now say about reliability?',
-          hint: 'Is reliability about delivering changes, or about what happens afterwards while the service runs?',
+          hint: 'Compare reliability with the other metrics: what must happen before you can measure each one?',
           options: [
             'That it is the most important of the delivery metrics',
             'That it measures the same as the failed deployment recovery time',
@@ -1792,7 +1792,7 @@ export default {
         },
         {
           q: 'A team automates its tests and is shocked by the numbers after three months. What does the J-curve say about what to expect?',
-          hint: 'Look at the shape of the letter J: where does the line start and where does it go first?',
+          hint: 'Picture the team’s figures month by month while they are still learning the new tools.',
           options: [
             'The numbers improve at once and then level off',
             'The numbers drop for good if you want too much at once',
@@ -2015,7 +2015,7 @@ export default {
         },
         {
           q: 'What is the purpose of the acceptance environment?',
-          hint: 'To accept is to say yes. Who has to say yes, and what should that environment then resemble?',
+          hint: 'Place it in the row of environments: what has happened before it, and what comes after?',
           options: [
             'Users check on a copy of production whether it is right',
             'Developers try out new ideas there',
@@ -2027,7 +2027,7 @@ export default {
         },
         {
           q: 'What is configuration?',
-          hint: 'Think of what differs per environment while the software itself stays the same.',
+          hint: 'You configure a new phone. Compare what you do then with the four options.',
           options: [
             'The code of the software itself',
             'Settings outside the code, such as database or printer',
@@ -2242,7 +2242,7 @@ export default {
         },
         {
           q: 'What is the difference between a deploy and a release?',
-          hint: 'Two moments: one is technical work, the other is something the user notices. Which is which?',
+          hint: 'Check for each pair of meanings whether you can do the one without the other.',
           options: [
             'A release is installing, a deploy is switching on for users',
             'They mean the same, the department picks the word',
@@ -2254,7 +2254,7 @@ export default {
         },
         {
           q: 'What does a dark launch do?',
-          hint: 'Something happens in the dark: it runs, but who can see it?',
+          hint: 'A dark launch is a way of testing. Ask what each option would teach the team.',
           options: [
             'New code runs on real data, without the result being visible',
             'New code is installed at night, when nobody in the factory is working',
@@ -2483,7 +2483,7 @@ export default {
         },
         {
           q: 'A team chooses blue-green deployment over a rolling update. What is the biggest advantage of that?',
-          hint: 'Two environments stand side by side. What can you do with the old one if the new one disappoints?',
+          hint: 'Picture the two set-ups, blue and green, and compare that with replacing servers one by one.',
           options: [
             'You need one production environment',
             'The database doesn’t have to change along',
@@ -2702,7 +2702,7 @@ export default {
       recall: [
         {
           q: 'After a failed update a team chooses between two ways. What is the difference between rollback and roll forward?',
-          hint: 'Look at the two words: back and forward. Which way do you go?',
+          hint: 'Both start from a failed update. Ask which version users run afterwards in each case.',
           options: [
             'Rollback restores the previous version; roll forward quickly makes a new one',
             'Rollback is for servers, roll forward for the database',
@@ -2956,7 +2956,7 @@ export default {
         },
         {
           q: 'What is a problem in ITIL?',
-          hint: 'An incident is the interruption itself. In ITIL, what sits behind it?',
+          hint: 'ITIL keeps incidents and problems in separate records. Ask why one record would not do.',
           options: [
             'An incident that lasts longer than a day',
             'The cause, or potential cause, of incidents',
@@ -2968,7 +2968,7 @@ export default {
         },
         {
           q: 'What is the goal with an incident?',
-          hint: 'Think of someone on the line who cannot work right now. What do they need first?',
+          hint: 'Compare incident management with problem management: which question belongs to which?',
           options: [
             'Find the cause before you touch anything',
             'Record who caused the outage',
@@ -3178,7 +3178,7 @@ export default {
         },
         {
           q: 'What is the difference between response time and resolution time?',
-          hint: 'When you call a mechanic there are two times you want to know. Which?',
+          hint: 'Take the two words literally and ask what each of the two clocks is waiting for.',
           options: [
             'Response: how soon someone starts; resolution: how soon it is fixed',
             'Response: how soon it is fixed; resolution: how soon someone starts',
@@ -3201,7 +3201,7 @@ export default {
         },
         {
           q: 'What is a watermelon SLA?',
-          hint: 'Think of the fruit: which colour do you see outside, and which inside?',
+          hint: 'The name comes from how the fruit looks before and after you cut it. Carry that over to a contract.',
           options: [
             'An SLA whose priority changes per season',
             'An SLA without a penalty if the supplier fails',
@@ -3417,12 +3417,12 @@ export default {
             'Close it, since the unread warning did not fill the disk and is a side issue',
           ],
           answer: 'Keep going, since the unread warning let it happen too and needs an action',
-          hint: 'What would it take to stop the same outage from happening again?',
+          hint: 'Look at what each of the two findings would change if you acted on it.',
           why: 'Big outages often have more than one contributing cause. Fixing the disk alone leaves the next warning unread.',
         },
         {
           q: 'A team holds a blameless post-mortem after a major outage. What does that mean?',
-          hint: 'The word says what you are not looking for. So what are you looking for?',
+          hint: 'Think about what people would tell you if they feared for their job.',
           options: [
             'Nobody is held to account for anything',
             'You look for what made the mistake possible, not who',
@@ -3445,7 +3445,7 @@ export default {
         },
         {
           q: 'After a series of post-mortems a manager wants to know where it goes wrong. What is usually the weakest point?',
-          hint: 'The discussion itself often works. Look at what happens in the weeks after it.',
+          hint: 'Walk through a post-mortem from start to end and beyond. Where could its value leak away?',
           options: [
             'The timeline, which is rarely right',
             'The follow-up: actions without an owner and date',
@@ -3674,7 +3674,7 @@ export default {
         },
         {
           q: 'A Lean team has an A3 on its board. What kind of document is that?',
-          hint: 'The name comes from the paper size. What does Toyota put on that one sheet?',
+          hint: 'Think of what a Lean team hangs on its board in order to work from it.',
           options: [
             'A form for requesting changes',
             'An ITIL certificate at the third level',

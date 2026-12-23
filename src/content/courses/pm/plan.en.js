@@ -190,7 +190,7 @@ export default {
         },
         {
           q: 'Your WBS is done. A team member says: “We also have to arrange the works council’s consent, but it is nowhere.” What does the 100% rule say?',
-          hint: 'Check what the tree has to cover: only the technical part, or all the work that is needed?',
+          hint: 'Ask yourself what the 100 in the rule refers to: 100% of what?',
           options: [
             'That consent belongs in the schedule rather than in the tree, because the tree shows deliverables',
             'That consent belongs in the tree as a work package under a deliverable, otherwise nobody does it',
@@ -1948,7 +1948,7 @@ export default {
         },
         {
           q: 'A software project is two months behind. The manager wants to add four developers to hit the date. What does Brooks’s law predict?',
-          hint: 'New people have to learn and to talk with others. Who does that extra work?',
+          hint: 'Think about what happens in the first weeks after the four arrive.',
           options: [
             'A smaller effect than expected, because the new people work in parallel',
             'The same pace, because the training time cancels their extra hours',
@@ -1960,7 +1960,7 @@ export default {
         },
         {
           q: 'In the milestone trend analysis the expected date of “pilot live” rises by a week four reports in a row, while the team reports “green” every week. What does that mean?',
-          hint: 'One point says little. What does a line that keeps going up tell you about the coming weeks?',
+          hint: 'Ask what four reports in a row say that one report cannot.',
           options: [
             'Normal: the date moves along with small, expected deviations in the work done',
             'The baseline adjusts itself, so the trend on the chart stays flat',
@@ -3132,7 +3132,7 @@ export default {
       pre: [
         {
           q: 'You are starting a project and want to find risks early. A colleague proposes a pre-mortem. What do you do in such a session?',
-          hint: 'Pre means before, mortem refers to death. Where do you put yourself in your mind, then?',
+          hint: 'Compare it with a post-mortem and ask what has to change when you hold it at the start.',
           options: [
             'You look back with the team at what went wrong in the previous project',
             'You calculate the budget needed for risks',

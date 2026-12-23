@@ -395,7 +395,7 @@ export default {
         },
         {
           q: 'Welke toets scheidt overtuigen van manipulatie?',
-          hint: 'Snelheid en eerder succes zeggen niets over eerlijkheid. Wat wel?',
+          hint: 'Probeer elke toets op een boodschap die werkt maar mensen beetneemt. Welke vangt dat?',
           options: [
             'Is het waar, en zou hij instemmen als hij wist wat je deed?',
             'Levert het sneller een ja op dan een argument met data?',
@@ -622,7 +622,7 @@ export default {
       recall: [
         {
           q: 'Je wilt twee uur van een planner die niet voor je werkt. Wat is bij invloed zonder macht je “valuta”?',
-          hint: 'Ruilen kan alleen met iets wat de ander wil hebben. Wiens wensen tel je dan?',
+          hint: 'Bedenk bij elke optie wat de planner voor die twee uur terugkrijgt.',
           options: [
             'Het formele recht om hem iets te vragen, via je rol in het project',
             'Iets wat hij waardeert en wat jij kunt bieden',
@@ -656,7 +656,7 @@ export default {
         },
         {
           q: 'Je bent de jongste in de kamer. Wat bouwt het snelst geloofwaardigheid op?',
-          hint: 'Als jongste heb je geen jaren om op te wijzen. Wat kan iemand zelf controleren?',
+          hint: 'Denk aan iemand die je snel ging vertrouwen. Wat viel je aan die persoon op?',
           options: [
             'Kloppende cijfers en doen wat je zei, wanneer je het zei',
             'De bekende klanten noemen waar je bureau voor heeft gewerkt',
@@ -875,7 +875,7 @@ export default {
       recall: [
         {
           q: 'Je wilt weten wie bij een verandering echt gewicht in de schaal legt. Wat laat het adviesnetwerk je zien?',
-          hint: 'Een organogram laat zien wie de baas is. Wat laat advies vragen zien?',
+          hint: 'Bedenk wat je mensen zou moeten vragen om dit netwerk te kunnen tekenen.',
           options: [
             'Wie volgens het organogram formeel aan wie rapporteert',
             'Bij wie mensen echt aankloppen voor hulp bij hun werk',
@@ -898,7 +898,7 @@ export default {
         },
         {
           q: 'Waarom bouw je een coalitie in plaats van te leunen op één sterke sponsor?',
-          hint: 'Denk aan een tafel op één poot.',
+          hint: 'Stel je het project over een jaar voor. Wat kan er eromheen anders zijn?',
           options: [
             'Zodat de verandering niet hangt aan één persoon die kan vertrekken of afhaken',
             'Omdat sponsors een project meestal niet in hun eentje mogen steunen',
@@ -1374,7 +1374,7 @@ export default {
       recall: [
         {
           q: 'Wat zijn de twee assen van Radical Candor?',
-          hint: 'Denk aan iemand van wie je harde feedback kon hebben. Wat deed die, waardoor je het aannam?',
+          hint: 'Een as is iets waar je meer of minder van kunt hebben. Welke twee maken of breken feedback?',
           options: [
             'Hoe snel en hoe vaak je feedback geeft',
             'Persoonlijk betrokken zijn en direct uitdagen',
@@ -2129,7 +2129,7 @@ export default {
       recall: [
         {
           q: 'Wat is het verschil tussen reflecteren en parafraseren?',
-          hint: 'In parafraseren zit het woord frase, een zin. Begin daar.',
+          hint: 'Een collega zegt boos dat het plan mislukt is. Op welke verschillende dingen kun je reageren?',
           options: [
             'Reflecteren is voor de inhoud, parafraseren voor het gevoel',
             'Reflecteren is een vraag, parafraseren een stelling',
@@ -2377,7 +2377,7 @@ export default {
       recall: [
         {
           q: 'Wat is een doeltoestand?',
-          hint: 'Een doel zegt wat je wilt halen. Wat zegt een toestand?',
+          hint: 'Vergelijk met een doel: wat kun je met eigen ogen zien als je er bent?',
           options: [
             'De uitdaging voor de lange termijn die de directie voor de fabriek voor drie jaar stelt',
             'Hoe het proces moet werken op een datum die niet ver weg ligt, concreet beschreven',
@@ -2671,7 +2671,7 @@ export default {
         },
         {
           q: 'In een fabriek wil je dat de coaches zelf ook beter worden. Wat doet een tweede coach daarvoor?',
-          hint: 'Ook een coach leert. Waar moet iemand naar kijken om hem te kunnen helpen?',
+          hint: 'Bedenk hoe een rijinstructeur beter wordt in lesgeven.',
           options: [
             'Kijkt mee met de coachingscyclus en coacht daarna de coach, onder vier ogen',
             'Neemt de coachingscycli over als de eerste coach op vakantie is',
@@ -2724,7 +2724,7 @@ export default {
         {
           kind: 'mc',
           q: 'Een beginner krijgt een starterkata met een vast format voor het experimentenlogboek. Waarom volgt die het eerst strikt?',
-          hint: 'Denk aan het leren van een sport: waarom eerst de basisbeweging precies nadoen?',
+          hint: 'Bedenk wat een beginner nog niet kan beoordelen.',
           options: [
             'De kern wordt geoefend voordat er wordt aangepast',
             'Strikt volgen voorkomt dat de leerling afwijkt',

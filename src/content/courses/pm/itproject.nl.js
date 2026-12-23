@@ -332,7 +332,7 @@ export default {
           ],
           answer: '270 mensdagen',
           why: 'Musts kosten doorgaans niet meer dan 60% van de inspanning: 0,6 × 450 = 270 mensdagen.',
-          hint: 'Denk aan het deel van de inspanning dat DSDM de Musts toestaat.',
+          hint: 'Haal terug hoe DSDM de einddatum beschermt als schattingen te laag blijken.',
         },
         {
           q: 'Wat is de toetsvraag voor een Must have?',
@@ -348,7 +348,7 @@ export default {
         },
         {
           q: 'Waarom gaat een Won’t have this time toch op de lijst?',
-          hint: 'Denk aan wat er gebeurt met een wens die nergens staat: wie vraagt er later weer naar?',
+          hint: 'Bedenk waar de lijst voor dient, behalve de bouwers vertellen wat ze moeten maken.',
           options: [
             'Omdat de leverancier per regel op de requirementslijst rekent',
             'Zodat het vanzelf in de eerste sprint na de go-live wordt gebouwd',
@@ -360,7 +360,7 @@ export default {
         },
         {
           q: 'Hoe ziet een MVP voor een MES-go-live eruit?',
-          hint: 'Minimum zegt klein, viable zegt dat je ermee kunt werken. Kun je werken met een half proces?',
+          hint: 'Toets elke optie aan beide woorden achter de letters: minimum en viable.',
           options: [
             'De schermen van het nieuwe systeem, maar zonder de rapporten',
             'Het hele proces dun maar compleet, van order tot verzending',
@@ -604,7 +604,7 @@ export default {
         },
         {
           q: 'Wat verandert er in een fit-to-standard-workshop vergeleken met een klassieke requirementsworkshop?',
-          hint: 'Draai de volgorde om: wat laat je eerst zien, voordat je naar wensen vraagt?',
+          hint: 'Lees de naam van de workshop: wat moet waarop passen?',
           options: [
             'Gebruikers zien de standaard werken en zeggen waarom die niet zou passen',
             'Gebruikers schrijven hun wensen gedetailleerder op, per scherm en per veld',
@@ -1336,7 +1336,7 @@ export default {
         },
         {
           q: 'Wat maakt een scripted demo anders dan een gewone demo van een leverancier?',
-          hint: 'Scripted betekent volgens een draaiboek. Wie schrijft dat, en voor wie is het gelijk?',
+          hint: 'Bedenk wat het lastig maakt om twee gewone demo’s te vergelijken.',
           options: [
             'Elke leverancier toont jouw scenario’s met jouw data, op één script',
             'De demo is korter dan gewoonlijk en laat de hoogtepunten zien',
@@ -2041,7 +2041,7 @@ export default {
         },
         {
           q: 'Wat betekent go-live?',
-          hint: 'Het gaat niet om leveren, testen of tekenen. Wat verandert er voor de mensen die het werk doen?',
+          hint: 'Denk aan het woord live, zoals bij een live-uitzending. Wat telt vanaf dat moment?',
           options: [
             'De dag dat de leverancier de software en de eerste licenties levert',
             'De dag dat de eerste test begint in de nieuwe testomgeving',
@@ -2302,7 +2302,7 @@ export default {
         },
         {
           q: 'Wat doe je bij de afstemming?',
-          hint: 'Denk aan een kassa die je aan het eind van de dag telt: wat doe je als het niet klopt?',
+          hint: 'Denk aan wat erbij komt kijken als je je eigen administratie naast een bankafschrift legt.',
           options: [
             'De data een tweede keer laden om zeker te weten dat alles is aangekomen',
             'De getallen in oud en nieuw vergelijken en elk verschil verklaren',
@@ -2506,7 +2506,7 @@ export default {
         },
         {
           q: 'Vrijdag 18:00 begint de freeze uit het cutoverdraaiboek. Wat betekent dat voor de planners en het magazijn?',
-          hint: 'Freeze is bevriezen: wat kan er niet meer bewegen, en waar?',
+          hint: 'Bedenk wat stil moet liggen om de gegevens veilig te kunnen overzetten.',
           options: [
             'Het nieuwe systeem gaat nog één keer uit voor een laatste testronde',
             'De partner stopt het configuratie- en testwerk tot de go/no-go',
@@ -2977,7 +2977,7 @@ export default {
         },
         {
           q: 'Wat controleert de ketentest?',
-          hint: 'Een keten heeft schakels. Test je er een, of de verbindingen ertussen?',
+          hint: 'Zet het woord keten naast elke optie en vraag waarvan het dan een keten is.',
           options: [
             'Of een heel proces over alle systemen heen loopt',
             'Of één scherm op zichzelf goed werkt',
@@ -3218,7 +3218,7 @@ export default {
         },
         {
           q: 'Waarom draai je na een oplossing een regressietest?',
-          hint: 'Een reparatie kan iets anders raken. Waar kijk je dan naar, behalve naar de fout zelf?',
+          hint: 'Vergelijk met het hertesten van het defect zelf: waarom heeft een team beide nodig?',
           options: [
             'Om te controleren of de oplossing echt werkt voor de vastgelegde bevinding',
             'Om de gebruikers te trainen op de veranderde schermen na de oplossing',
@@ -3468,7 +3468,7 @@ export default {
         },
         {
           q: 'Waarom train je in een trainingsomgeving en niet in het echte systeem?',
-          hint: 'Mensen maken fouten terwijl ze leren. Waar mogen die fouten niet terechtkomen?',
+          hint: 'Vraag je af wat een cursist na een les in het systeem achterlaat.',
           options: [
             'Omdat het echte systeem te traag is als veel mensen tegelijk inloggen',
             'Zodat oefenorders nooit met echte mengen, op data die per sessie wordt teruggezet',

@@ -551,7 +551,7 @@ export default {
         },
         {
           q: 'A manager wants to log the team’s hours every week as a work package in an improvement project so earned value can be calculated. What do you say?',
-          hint: 'Earned value only needs what is finished. What can you count without logging hours?',
+          hint: 'Think about what the calculation needs as input, and what each answer costs the team.',
           options: [
             'Keep it light: count delivered work packages, because hours say little about what is done',
             'Make it heavy: the more hours you book, the more precise the SPI becomes',
@@ -1083,7 +1083,7 @@ export default {
         },
         {
           q: 'A department asks for an extra line in the pilot. What do you include in the impact analysis?',
-          hint: 'An impact touches more than the schedule. Go through everything a project promises.',
+          hint: 'Think about what the steering group must weigh before it can say yes.',
           options: ['The extra cost and hours of the team, backed by a quotation', 'The effects on schedule, budget, quality, risks and benefits', 'The name of the requester, their motive and the date of the request', 'The list of earlier changes and the decision taken on them'],
           answer: 'The effects on schedule, budget, quality, risks and benefits',
           why: 'A change affects more than money; the decider needs the whole picture. Requester, date and earlier changes belong in the log, not in the impact analysis.',
@@ -1590,7 +1590,7 @@ export default {
       recall: [
         {
           q: 'After the weekly meeting you write the minutes. What goes into them?',
-          hint: 'Think of someone who was not there. What do they need to know and do after the meeting?',
+          hint: 'Imagine reading the minutes a month later. Which part would you go looking for?',
           options: ['Who said what, so it can be traced later how the decision came about', 'The slides and the figures that were shown in the meeting', 'The decisions and the actions, with an owner and a date', 'The agenda of the next meeting with the preparation per person'],
           answer: 'The decisions and the actions, with an owner and a date',
           why: 'Short minutes with decisions and actions with owner and date get read and carried out. A full record of who said what is too long to read.',
@@ -1609,7 +1609,7 @@ export default {
         },
         {
           q: 'You are starting a project and want a stand-up at the board. What is such a meeting for?',
-          hint: 'You stand, so it is short. Which questions fit in that time?',
+          hint: 'Picture the team standing at the board. What can they settle there in passing?',
           options: ['Checking in fifteen minutes what is done, what is next and what is blocked', 'Discussing the plan for the coming months in detail with the whole project team', 'Informing the sponsor about the status and the decisions needed', 'Revising the team’s priorities and redistributing the tasks'],
           answer: 'Checking in fifteen minutes what is done, what is next and what is blocked',
           why: 'Short and often, so blockers surface within days instead of weeks. Planning and decisions belong in the weekly meeting and the steering group.',
@@ -2808,7 +2808,7 @@ export default {
         },
         {
           q: 'The production manager wants to call the supplier’s director at every delay. You explain what the escalation matrix is for. Which explanation is best?',
-          hint: 'Matrix: a table with levels on two sides. Who talks to whom, and when do you move up a row?',
+          hint: 'Picture the moment a delay is reported. Who on your side should hear it first?',
           options: ['The top managers of both companies talk to one another directly, so decisions come faster', 'It records which party is blamed in case of a penalty, per level', 'Both sides escalate together to their equals, after an agreed time per level', 'It determines how the penalty is calculated and when it starts'],
           answer: 'Both sides escalate together to their equals, after an agreed time per level',
           why: 'The matrix records who talks to whom at which level and when it goes up, so both sides escalate together and to their equals. A director calling a project manager throws the relationship off balance.',

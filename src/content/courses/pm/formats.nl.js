@@ -382,7 +382,7 @@ export default {
         },
         {
           q: 'Het eind van je kick-off van 60 minuten komt in zicht. Welke vijf dingen moeten nu vastliggen?',
-          hint: 'Denk aan maandagochtend: wat moet ieder dan weten om te kunnen beginnen?',
+          hint: 'Stel je voor dat het team de zaal uitloopt. Met welk lijstje kunnen ze beginnen, en welk vraagt nog weken?',
           options: [
             'Een doelzin, de rollen, het overlegritme, de werkafspraken en de eerste drie acties',
             'Het projectplan, de planning, de begroting, de risicolijst en de eerste rapportage',
@@ -1448,7 +1448,7 @@ export default {
         },
         {
           q: 'Je brown-papersessie van drie uur loopt af en de huidige situatie hangt op de muur. Wat doe je als laatste, nog in de sessie zelf?',
-          hint: 'Straks gaat iedereen weg en het papier gaat van de muur. Waar wil je dan zeker van zijn?',
+          hint: 'Vraag je af wat er nog fout kan zijn of kwijt kan raken, en wie dat nu nog kan rechtzetten.',
           options: [
             'De kaart van links naar rechts samen nog eens doorlopen en daarna fotograferen',
             'Meteen de gewenste situatie tekenen, terwijl iedereen er nog is',
@@ -1602,7 +1602,7 @@ export default {
       pre: [
         {
           q: 'Een proces wordt door 18 mensen op drie vestigingen uitgevoerd, twee uur reizen van elkaar. De sponsor wil één brown-papersessie in één zaal. Wat is het grootste probleem?',
-          hint: 'Eén grote sessie vraagt iedereen op dezelfde plek. Wat kost dat hier, en hoe kan het anders?',
+          hint: 'Leg de getallen uit de vraag naast wat je weet over een brown paper-sessie.',
           options: [
             'Het papier van drie tot vijf meter is te kort voor drie vestigingen',
             'Eén muur trekt zes tot twaalf mensen en de groep moet ervoor reizen',
@@ -2444,7 +2444,7 @@ export default {
       recall: [
         {
           q: 'Tijdens het stille schrijven van vijf minuten staat de verborgen modus aan. Wat voorkom je daarmee?',
-          hint: 'Stel dat iedereen meekijkt terwijl de eerste zijn geeltje plakt. Wat doen de anderen dan?',
+          hint: 'Private mode verandert alleen wie wat ziet, en wanneer. Toets elke optie daaraan.',
           options: [
             'Dat een deelnemer per ongeluk het geeltje van een ander verwijdert',
             'Dat een eerste zichtbaar idee de ideeën van de anderen stuurt',
@@ -3278,7 +3278,7 @@ export default {
       practice: [
         {
           q: 'Een collega zegt: “De cijfers in het rapport zijn duidelijk, een gembawalk voegt niets toe.” Wat antwoord je?',
-          hint: 'Een rapport vat samen wat iemand gemeten heeft. Wat zie je alleen als je er zelf staat?',
+          hint: 'Volg een cijfer terug: wie noteert wat, en wanneer, voordat het in een rapport staat?',
           options: [
             'Je hebt gelijk, een rapport is nauwkeuriger dan kijken',
             'Cijfers laten zien wat er gemeld wordt; op de vloer zie je wat er echt gebeurt',
