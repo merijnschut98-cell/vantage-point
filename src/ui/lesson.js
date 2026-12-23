@@ -30,6 +30,8 @@ import { goalProgress } from '../core/flair.js';
 import { CARD_XP, pendingAgain } from '../core/micro.js';
 import { cheerOn, play as playCue } from '../core/sound.js';
 import { voicePart } from './voicepart.js';
+import { drillCard, startDrillPart } from './drillround.js';
+import { visitOf, setVisit, clearVisit, cleanVisit } from '../core/lessondrill.js';
 import { unclearKey, hasUnclear, markUnclear } from '../core/unclear.js';
 
 // Where he is in the lesson: Guess · Read (or Film) · Example · Check, the current one
@@ -248,6 +250,10 @@ export function renderLesson(app, params, root) {
     let pre = 0;
     let finished = false;
     const guesses = []; // his first guesses; going back shows them, never changes them
+    // A part that starts a drill: the visit record says which part's drill is done (also after the round or a reload).
+    const visit = visitOf(app.state, lesson.id, Date.now());
+    const drillDone = new Set(visit && visit.done ? [visit.partId] : []);
+    const visitNow = (partId, extra) => ({ subject, moduleId, lessonId: lesson.id, partId, from: (params || {}).from, guesses, done: drillDone.has(partId), ...extra });
     let planDraft = '';
     let planTimer = null;
     // While he types the draft is kept on this device; leaving turns it into the plan.
@@ -304,7 +310,7 @@ export function renderLesson(app, params, root) {
     function partItems(i) {
       const part = parts[i];
       if (part.film && filmIsMain(lesson)) return [{ kind: 'film' }];
-      return [...(part.teach || []).map((text, k) => ({ kind: 'teach', g: starts[i] + k, k, text })), ...(part.voice ? [{ kind: 'voice' }] : []), ...(part.example ? [{ kind: 'example' }] : [])];
+      return [...(part.teach || []).map((text, k) => ({ kind: 'teach', g: starts[i] + k, k, text })), ...(part.voice ? [{ kind: 'voice' }] : []), ...(part.drill ? [{ kind: 'drill' }] : []), ...(part.example ? [{ kind: 'example' }] : [])];
     }
 
     // As on the reel: after a step the new card takes focus, so a screen reader reads it and the keys go on from
@@ -486,6 +492,19 @@ export function renderLesson(app, params, root) {
         // the exercise redraws its own card, so the extras sit in a card of their own
         const extras = closes ? endExtras().filter(Boolean) : [];
         show(voiceLive.el, extras.length ? h('section', { class: 'card' }, ...extras) : null, next, back());
+        return;
+      }
+      if (it.kind === 'drill') {
+        // Start the drill (the round comes back here) or say it aloud; the button is there once one of the two is done.
+        const ready = drillDone.has(part.id) || partDone(lessonsNow(), lesson.id, part.id);
+        const card = drillCard(app, {
+          drill: part.drill, ready,
+          onStart: () => startDrillPart(app, visitNow(part.id), part.drill),
+          onSaid: () => { drillDone.add(part.id); app.setState(setVisit(app.state, cleanVisit(visitNow(part.id, { pending: false, ts: Date.now() })))); draw(); },
+        });
+        const extras = closes ? endExtras().filter(Boolean) : [];
+        show(card, extras.length ? h('section', { class: 'card' }, ...extras) : null,
+          h('button', { class: 'btn btn-primary btn-big', disabled: !ready, onclick: goOn }, t('quizNext')), back());
         return;
       }
       if (it.kind === 'film') {
@@ -899,6 +918,7 @@ export function renderLesson(app, params, root) {
       const prev = app.state;
       const res = applyPart(prev, { subject, lessonId: lesson.id, partId: parts[pi].id, partIds, firstTry, sure, lang: app.lang }, app.today(), Date.now());
       saveResult(prev, res.state);
+      if (visitOf(app.state, lesson.id, Date.now())?.partId === parts[pi].id) app.setState(clearVisit(app.state));
       const passed = !!(lessonsNow()[lesson.id] || {}).passed;
       const to = passed ? pi + 1 : nextPart(lessonsNow(), lesson.id, partIds);
       if (res.lessonDone || to >= parts.length || to === pi) { done(res); return; }
@@ -1070,6 +1090,18 @@ export function renderLesson(app, params, root) {
     // than OPENER_WAIT, the lesson just starts and the opener waits for next time.
     // A split lesson opens at the first part not done (a passed one at the top); only the first part starts with the guess.
     if (parts) { pi = nextPart(lessonsNow(), lesson.id, partIds); stage = pi === 0 && (lesson.pre || []).length ? 'pre' : 'read'; }
+    // Back from a drill (the round's end, the back button or a reload): the same part, on its drill screen.
+    const at = parts && visit && visit.pending ? partIds.indexOf(visit.partId) : -1;
+    if (at >= 0 && parts[at].drill) {
+      pi = at;
+      stage = 'read';
+      item = partItems(pi).findIndex((x) => x.kind === 'drill');
+      visit.guesses.forEach((g, i) => { if (g != null) guesses[i] = g; });
+      app.setState(setVisit(app.state, { ...visit, pending: false }));
+      stepped = true;
+      draw();
+      return;
+    }
     const topicKey = place ? `${place.moduleId}/${place.topicId}` : null;
     if (!place || !openerDue(app.state, subject, topicKey, place.level, lesson.id)) { draw(); return; }
     openerWithin(() => loadOpeners(subject), OPENER_WAIT).then((openers) => {

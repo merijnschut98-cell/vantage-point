@@ -4,6 +4,7 @@ import { cleanOpenGroups, cleanSpeakOpen } from './layout.js';
 import { cleanParts, cleanAgain, settleParts } from './micro.js';
 import { cleanUnclear } from './unclear.js';
 import { cleanVoiceLog } from './voicelog.js';
+import { cleanVisit } from './lessondrill.js';
 import { MODULES } from '../content/courses/index.js';
 import { isObject, isDay, validPlan, cleanPlans, validProgramme } from './joins.js';
 import { foldAliases, foldPlanDraft } from './idalias.js';
@@ -184,6 +185,10 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
     if (o) merged.ui.speakOpen = o; else delete merged.ui.speakOpen;
   }
   // A plan typed on the lesson-done card, not yet turned into a plan (device only).
+  if ('drillVisit' in merged.ui) {
+    const v = cleanVisit(merged.ui.drillVisit);
+    if (v) merged.ui.drillVisit = v; else delete merged.ui.drillVisit;
+  }
   const pd = merged.ui.planDraft;
   if ('planDraft' in merged.ui && !(isObject(pd) && ['eng', 'pm', 'speak', 'perf'].includes(pd.subject) && typeof pd.lessonId === 'string' && typeof pd.text === 'string' && pd.text.trim())) delete merged.ui.planDraft;
   if (!validProgramme(merged.programme)) merged.programme = null;

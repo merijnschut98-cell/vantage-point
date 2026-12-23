@@ -2017,3 +2017,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .more-body .btn { width: 100%; justify-content: center; }
 .more-body .card { margin: 0; }
 .view-quiet .quiet-line, .view-quiet .xp-line { justify-content: flex-start; text-align: left; }
+
+/* A lesson part that starts a drill (ui/drillround.js). */
+.drill-part .btn { margin-top: 8px; white-space: normal; }
+.drill-title { overflow-wrap: anywhere; }
