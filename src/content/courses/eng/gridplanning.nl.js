@@ -335,7 +335,7 @@ export default {
       terms: [
         { term: 'Loadflow', def: 'Berekening van stromen en spanningen in elk deel van het net op een bepaald moment.' },
         { term: 'Belastbaarheid', def: 'De stroom die een kabel of trafo continu kan dragen zonder te warm te worden.' },
-        { term: 'Belasting', def: 'Stroom door een kabel of trafo in % van zijn belastbaarheid.' },
+        { term: 'Belasting', def: 'De stroom die een kabel of trafo moet dragen; in een loadflow uitgedrukt in % van zijn belastbaarheid.' },
         { term: 'Spanningsband', def: 'Het toegestane bereik bij de klant: 230 V ±10% op LS, dus 207 tot 253 V.' },
         { term: 'Streng', def: 'Eén uitgaande MS-kabelroute vanuit een onderstation, met de MS-stations erop.' },
         { term: 'Invoeding', def: 'Stroom op het net zetten, uit zonnepanelen, windmolens of batterijen; het omgekeerde van afname.' },
@@ -598,6 +598,7 @@ export default {
       recall: [
         {
           q: 'Een probabilistische berekening doet 1.000 trekkingen en de planner kiest het 95e percentiel van de jaarpiek. Wat betekent die gekozen piek?',
+          hint: 'Zet de 1.000 jaarpieken in gedachten op een rij van laag naar hoog. Waar staat de gekozen piek daarin?',
           options: ['De jaarpiek blijft in 95% van de trekkingen onder deze waarde', 'Het gemiddelde van de hoogste 95% van de trekkingen', 'De piek van de slechtste trekking, met 5% eraf gehaald', 'In 95% van de trekkingen wordt de grens van de asset overschreden'],
           answer: 'De jaarpiek blijft in 95% van de trekkingen onder deze waarde',
           why: 'Het 95e percentiel is de waarde waar de jaarpiek in 95% van de trekkingen onder blijft; in één op de twintig gevallen zit de echte piek erboven.',
@@ -1085,7 +1086,7 @@ export default {
             kind: 'faded',
             text: 'Een HS/MS-station heeft twee trafo’s van 40 MVA, dus een vaste capaciteit van zo’n 40 MVA. De piekbelasting is 46 MVA en groeit met zo’n 2 MVA per jaar. Valt in de piek een trafo uit, dan draagt de andere 46 MVA, 115%. In normaal bedrijf staat 34 MVA aan trafocapaciteit stil. Er is een nieuw station in de buurt gepland, maar dat duurt nog 6 jaar; over 3 jaar is de piek al 52 MVA.\n\nEr liggen twee nieuwe aanvragen: een koelhuis van 3 MVA en een batterij van 4 MVA.',
             ask: 'Wat zou jij nu doen?',
-            reveal: 'Het station zit al 6 MVA boven N-1, dus nieuwe vaste aanvragen kunnen niet. De 115% is een paar koude uren te overleven, maar alleen als je belasting kunt verplaatsen: vraag dus hoeveel MVA je via het MS-net naar buurstations kunt omschakelen.\n\nOmdat een groot deel in normaal bedrijf stilstaat, kun je beide aanvragen wel non-firm aanbieden: normaal volle capaciteit, teruggeregeld als een trafo eruit ligt. Let op de groei: de reserve wordt elk jaar dunner.',
+            reveal: 'Het station zit al 6 MVA boven N-1, dus nieuwe vaste aanvragen kunnen niet. De 115% is een paar koude uren te overleven, maar alleen als je belasting kunt verplaatsen: vraag dus hoeveel MVA je via het MS-net naar buurstations kunt omschakelen.\n\nOmdat een groot deel in normaal bedrijf stilstaat, kun je beide aanvragen wel non-firm aanbieden: normaal volledige capaciteit, teruggeregeld als een trafo eruit ligt. Let op de groei: de reserve wordt elk jaar dunner.',
           },
           ask: ['r5'],
         },
@@ -1113,6 +1114,7 @@ export default {
         },
         {
           q: 'Een klant krijgt capaciteit “uit de vluchtstrook”. Wat betekent dat voor de klant?',
+          hint: 'Denk aan de vluchtstrook langs de snelweg: soms mag je erop rijden. Wanneer moet je eraf?',
           options: ['De klant betaalt een hoger tarief dan een vaste klant', 'De klant krijgt bij een storing voorrang boven vaste klanten', 'De klant wordt teruggeregeld bij uitval of onderhoud', 'De klant wordt direct op het net van TenneT aangesloten'],
           answer: 'De klant wordt teruggeregeld bij uitval of onderhoud',
           why: 'Hij gebruikt de N-1-reserve, dus hij geeft die terug als de reserve nodig is.',
@@ -1270,6 +1272,7 @@ export default {
         },
         {
           q: 'Op welke waarde stelde de ACM in 2022 de VOLL vast, de waarde van niet-geleverde stroom?',
+          hint: 'Het is veel meer dan de prijs van de stroom zelf: denk aan wat een fabriek in een uur zonder stroom misloopt.',
           options: ['Zo’n €69 per MWh', 'Zo’n €690 per MWh', 'Zo’n €69.000 per MWh', 'Zo’n €6,9 miljoen per MWh'],
           answer: 'Zo’n €69.000 per MWh',
           why: '€68.887 per MWh, zo’n €69 per kWh, na onderzoek van Ecorys en SEO.',
@@ -1427,6 +1430,7 @@ export default {
         },
         {
           q: 'Hoe vaak toetst de ACM onder de Energiewet de investeringsplannen?',
+          hint: 'De toetsing volgt de plannen zelf. Hoe vaak moet een netbeheerder een nieuw plan publiceren?',
           options: ['Elk jaar, bij de tarieven', 'Elke twee jaar, per planronde', 'Elke vijf jaar, per reguleringsperiode', 'Bij een klacht van een klant of gemeente'],
           answer: 'Elke twee jaar, per planronde',
           why: 'De plannen komen elke twee jaar; de ACM toetst ze elke ronde.',
@@ -1597,6 +1601,7 @@ export default {
         },
         {
           q: 'Wat is een no-regretmaatregel in netplanning?',
+          hint: 'De toekomst kan verschillende kanten op. Van welke stap heb je geen spijt, welke kant het ook op gaat?',
           options: ['Een maatregel waar geen bewoner bezwaar tegen maakt', 'De goedkoopste optie op de korte lijst', 'Een stap die in elk scenario nuttig is', 'Een maatregel waarvoor geen vergunning of inspraak nodig is'],
           answer: 'Een stap die in elk scenario nuttig is',
           why: 'Zoals vroeg een locatie kopen: dat betaalt zich terug welk scenario er ook uitkomt.',
@@ -2059,7 +2064,7 @@ export default {
           id: 'groups',
           title: 'Samen één contract',
           teach: [
-            'Klanten kunnen ook samen. Met een groepstransportovereenkomst (GTO) sluiten bedrijven één contract en verdelen ze het vermogen; check de actuele code voor wie hem moet aanbieden. Energiehubs bundelen vraag, opwek en opslag op één terrein.\n\nVoor de planner telt het verschil tussen de som van de losse pieken en de gezamenlijke piek: dat is de ruimte die het oplevert.',
+            'Klanten kunnen ook samen. Met een groepstransportovereenkomst (GTO) sluiten bedrijven één contract en verdelen ze het vermogen; check de actuele code voor wie hem moet aanbieden. Energiehubs combineren vraag, opwek en opslag op één terrein.\n\nVoor de planner telt het verschil tussen de som van de losse pieken en de gezamenlijke piek: dat is de ruimte die het oplevert.',
           ],
           why: [
             'Bedrijven piekken niet op hetzelfde moment, dus de gezamenlijke piek ligt onder de som van hun losse pieken. Delen ze een contract, dan hoeft de beheerder alleen die lagere gezamenlijke piek te dekken en komt er ruimte vrij.',
@@ -2109,6 +2114,7 @@ export default {
         },
         {
           q: 'Wat is een tijdsduurgebonden transportrecht?',
+          hint: 'In de naam zit tijdsduur. Wat denk je dat er beperkt is, en wat krijg je dan nog wel?',
           options: ['Transport in de nachtelijke uren, tussen tien uur ’s avonds en zes uur', 'Transport gegarandeerd in minstens 85% van de uren', 'Een aansluiting die na tien jaar vervalt als hij niet wordt gebruikt', 'Transport dat in het zomerhalfjaar wordt geleverd'],
           answer: 'Transport gegarandeerd in minstens 85% van de uren',
           why: 'In de overige uren mag de netbeheerder beperken, een dag van tevoren aangekondigd.',
@@ -2268,6 +2274,7 @@ export default {
         },
         {
           q: 'Waar wordt GOPACS vooral voor gebruikt?',
+          hint: 'GOPACS is een gezamenlijk handelsplatform. Bedenk wat netbeheerders moeten kopen als één gebied te vol is.',
           options: ['Capaciteitskaarten van het net publiceren', 'Aansluitkosten factureren aan nieuwe klanten', 'Redispatch inkopen als er congestie is', 'Kabelwerk van de netbeheerders plannen'],
           answer: 'Redispatch inkopen als er congestie is',
           why: 'Het koppelt een bod binnen het congestiegebied aan een tegenbod erbuiten, zodat het knelpunt verdwijnt zonder de balans te verstoren.',
@@ -2368,7 +2375,7 @@ export default {
           id: 'helps',
           title: 'Waar een batterij helpt',
           teach: [
-            'Waar het helpt: achter het knelpunt geplaatst en gestuurd op het lokale probleem. In een gebied vol zon laadt hij ’s middags en loopt hij ’s avonds leeg.\n\nPeak shaving is de hoogste pieken van een aansluiting aftoppen. Een batterij achter de meter, aan de kant van de klant, kan de afnamepiek van een fabriek aftoppen, zodat het bedrijf met een kleinere aansluiting toe kan. Bij een druk LS-station kan een kleine batterij een trafowissel een paar jaar uitstellen.',
+            'Waar het helpt: achter het knelpunt geplaatst en gestuurd op het lokale probleem. In een gebied vol zon laadt hij ’s middags en loopt hij ’s avonds leeg.\n\nPeak shaving is de hoogste pieken van een aansluiting afvlakken. Een batterij achter de meter, aan de kant van de klant, kan de afnamepiek van een fabriek afvlakken, zodat het bedrijf met een kleinere aansluiting toe kan. Bij een druk LS-station kan een kleine batterij een trafowissel een paar jaar uitstellen.',
           ],
           why: [
             'Een batterij verlicht het knelpunt alleen als hij erachter staat en geladen is voor de piek. Laadt hij als het lokaal druk is, of ontlaadt hij waar de kabel al leeg is, dan maakt hij het erger.',

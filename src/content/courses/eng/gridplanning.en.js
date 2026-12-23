@@ -335,7 +335,7 @@ export default {
       terms: [
         { term: 'Load flow', def: 'A calculation of the currents and voltages in every part of the grid at a given moment.' },
         { term: 'Rating', def: 'The current a cable or transformer can carry continuously without overheating.' },
-        { term: 'Loading', def: 'The current through a cable or transformer as a % of its rating.' },
+        { term: 'Loading', def: 'The current a cable or transformer has to carry; in a load flow given as a % of its rating.' },
         { term: 'Voltage band', def: 'The allowed range at the customer: 230 V ±10% on LV, so 207 to 253 V.' },
         { term: 'Feeder', def: 'One outgoing MV cable route from a substation, with the MV stations on it.' },
         { term: 'Feed-in', def: 'Putting power onto the grid, from solar panels, wind turbines or batteries; the opposite of offtake.' },
@@ -598,6 +598,7 @@ export default {
       recall: [
         {
           q: 'A probabilistic calculation makes 1,000 draws and the planner chooses the 95th percentile of the yearly peak. What does that chosen peak mean?',
+          hint: 'Picture the 1,000 yearly peaks lined up from low to high. Where does the chosen one stand among them?',
           options: ['The yearly peak stays below this value in 95% of the draws', 'The average of the highest 95% of the draws', 'The peak of the worst draw, with 5% taken off', 'In 95% of the draws the limit of the asset is exceeded'],
           answer: 'The yearly peak stays below this value in 95% of the draws',
           why: 'The 95th percentile is the value that the yearly peak stays below in 95% of the draws; in one in twenty cases the real peak lies above it.',
@@ -1113,6 +1114,7 @@ export default {
         },
         {
           q: 'A customer gets capacity “from the emergency lane”. What does that mean for them?',
+          hint: 'Think of the lane beside a motorway: you may sometimes drive there. When do you have to get off it?',
           options: ['The customer pays a higher tariff than a firm customer', 'The customer gets priority over firm customers in a fault', 'The customer is curtailed during outages or maintenance', 'The customer is connected straight to TenneT’s grid'],
           answer: 'The customer is curtailed during outages or maintenance',
           why: 'They use the N-1 reserve, so they give it back when the reserve is needed.',
@@ -1270,6 +1272,7 @@ export default {
         },
         {
           q: 'At what value did the ACM set the VOLL, the value of undelivered electricity, in 2022?',
+          hint: 'It is far more than the price of the electricity itself: think of what a factory loses in an hour without power.',
           options: ['About €69 per MWh', 'About €690 per MWh', 'About €69,000 per MWh', 'About €6.9 million per MWh'],
           answer: 'About €69,000 per MWh',
           why: '€68,887 per MWh, about €69 per kWh, after research by Ecorys and SEO.',
@@ -1427,6 +1430,7 @@ export default {
         },
         {
           q: 'How often does the ACM review the investment plans under the Energy Act?',
+          hint: 'The reviews follow the plans themselves. How often does a grid operator have to publish a new one?',
           options: ['Every year, with the tariffs', 'Every two years, per plan round', 'Every five years, per regulatory period', 'When a customer or municipality files a complaint'],
           answer: 'Every two years, per plan round',
           why: 'The plans come every two years; the ACM reviews every round.',
@@ -1597,6 +1601,7 @@ export default {
         },
         {
           q: 'What is a no-regret measure in grid planning?',
+          hint: 'The future can go several ways. What would you still be glad to have done, whichever way it goes?',
           options: ['A measure no resident objects to', 'The cheapest option on the shortlist', 'A step that is useful in every scenario', 'A measure that needs no permit or consultation at all'],
           answer: 'A step that is useful in every scenario',
           why: 'Like buying a site early: it pays off whichever scenario comes true.',
@@ -1914,7 +1919,7 @@ export default {
             kind: 'faded',
             text: 'A region plans 1,200 MV/LV station jobs next year. Contractors say they can build 1,300.\n\nThe region has 10 work planners. Without rework they prepare 880 jobs a year together. But 30% of prepared jobs come back for rework (design changes, wrong grid data), costing half the original preparation time each time. Net, preparation therefore comes to about 765 jobs.',
             ask: 'What would you do now?',
-            reveal: 'Preparation is the bottleneck, not the contractors. The 1,200 won’t happen; say so now and agree which jobs go first.\n\nThen attack the bottleneck: find the biggest causes of rework (halving it to 15% brings it to about 820 jobs), use standard designs so a job needs less preparation, and consider letting the contractor prepare standard jobs.',
+            reveal: 'Preparation is the constraint, not the contractors. The 1,200 won’t happen; say so now and agree which jobs go first.\n\nThen attack the constraint: find the biggest causes of rework (halving it to 15% brings it to about 820 jobs), use standard designs so a job needs less preparation, and consider letting the contractor prepare standard jobs.',
           },
           ask: ['r3', 'c0', 'c1'],
         },
@@ -2109,6 +2114,7 @@ export default {
         },
         {
           q: 'What is a time-duration transport right?',
+          hint: 'The name has two parts, time and duration. What do you think is limited, and what do you still get?',
           options: ['Transport in the night hours, between ten in the evening and six', 'Transport guaranteed in at least 85% of the hours', 'A connection that lapses after ten years if it is not used', 'Transport that is delivered in the summer half-year'],
           answer: 'Transport guaranteed in at least 85% of the hours',
           why: 'In the remaining hours the grid operator may limit it, announced a day ahead.',
@@ -2268,6 +2274,7 @@ export default {
         },
         {
           q: 'What is GOPACS mainly used for?',
+          hint: 'GOPACS is a shared market platform. Think of what grid operators need to buy when one area is too full.',
           options: ['Publishing capacity maps of the grid', 'Billing connection costs to new customers', 'Buying redispatch against congestion', 'Planning the grid operators’ cable work'],
           answer: 'Buying redispatch against congestion',
           why: 'It links a bid inside the congestion area to a counter-bid outside it, so the bottleneck disappears without upsetting the balance.',
