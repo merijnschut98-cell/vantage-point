@@ -398,16 +398,22 @@ export function courseHome(app, subject) {
     due: () => {
       // Reviews of reel modules sit on the shelf; the old due card stays for any other due question.
       const all = dueCourseQuestions(app.state.courseReviews || {}, app.today(), subject, app.lang);
-      const items = skipped ? [] : shelfItems(app, subject, all);
+      // At the daily limit a stack would open an empty session: the quiet "waiting" card says it instead.
+      const left = reviewsLeftToday(app.state, subject, app.today());
+      const items = skipped || !left ? [] : shelfItems(app, subject, all);
       if (!items.length) return dueCard(app, subject, { due, waiting, skipped, offerSkip: pick.reason !== 'due' });
       // The old card counts what the shelf does not: the same cap and lapsed rule, on the reviews outside the shelf's modules.
       const onShelfIds = new Set(items.map((i) => i.moduleId));
       const rest = Object.fromEntries(Object.entries(app.state.courseReviews || {}).filter(([, r]) => !(r && onShelfIds.has(String(r.lesson || '').split('.').slice(0, 2).join('.')))));
-      const left = reviewsLeftToday(app.state, subject, app.today());
       const restDue = dueCount(rest, app.today(), subject, app.lang, left);
       const restWaiting = dueCount(rest, app.today(), subject, app.lang);
       const any = dueCourseQuestions(rest, app.today(), subject, app.lang).length;
-      return [shelf(app, items), any ? dueCard(app, subject, { due: restDue, waiting: restWaiting, skipped, offerSkip: pick.reason !== 'due' }) : null];
+      const restCard = any ? dueCard(app, subject, { due: restDue, waiting: restWaiting, skipped, offerSkip: pick.reason !== 'due' }) : null;
+      // "Skip today" stays on the home when the shelf holds everything (the rest card has its own).
+      const skip = pick.reason !== 'due' && !(restCard && restDue)
+        ? h('button', { class: 'btn btn-ghost small due-skip', onclick: () => { app.setState(skipDueToday(app.state, subject, app.today())); app.go('home'); } }, t('dueSkipToday'))
+        : null;
+      return [shelf(app, items), restCard, skip];
     },
     tracks: () => [...tracks, tracks.some(Boolean) ? null : h('p', { class: 'note' }, t('courseEmpty'))],
   };

@@ -3,7 +3,7 @@
 import { h, enableOnFail } from './dom.js';
 import { ring, flame } from './motion.js';
 import { sceneFor, FALLBACK_SCENE } from '../core/scenes.js';
-import { REEL_MODULES } from '../core/reel.js';
+import { reelOn } from '../core/reel.js';
 import { MODULES } from '../content/courses/index.js';
 import { dueCourseQuestions } from '../core/coursereview.js';
 import { levelsDone } from '../core/course.js';
@@ -68,7 +68,7 @@ export function shelfItems(app, subject, due = dueCourseQuestions(app.state.cour
   const counts = new Map();
   for (const q of due) {
     const id = String(q.lessonId || q.questionId).split('.').slice(0, 2).join('.');
-    if (REEL_MODULES.includes(id)) counts.set(id, (counts.get(id) || 0) + 1);
+    if (reelOn(id)) counts.set(id, (counts.get(id) || 0) + 1);
   }
   return [...counts].map(([moduleId, n]) => {
     const meta = MODULES.find((m) => m.id === moduleId);

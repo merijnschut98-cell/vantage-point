@@ -220,11 +220,14 @@ test('guide sizes 48, 72 and 124 have styles', async () => {
 
 // ---- Review (Task 8): the start screen greets too, and no home shows two guide lines ----
 const { renderHome } = await import('../src/ui/home.js');
+const { DECK_OFF } = await import('../src/core/reel.js');
 const promptsNl = (await import('../src/content/prompts.nl.js')).default;
 const homeApp = (subject, state) => ({
   t: tNl, lang: 'nl', today: () => '2026-11-02', state, subject, content: promptsNl, session: null,
   setState(s) { this.state = s; }, go() {}, setSubject() {}, openModule: () => new Promise(() => {}), dueReviews: () => [],
 });
+// These tests are about the Ken card, which serves whatever has no deck: every deck is switched off here.
+DECK_OFF.push(...MODULES.filter((m) => m.parts).map((m) => m.id));
 const renderHomeOf = (subject, state) => { const root = document.createElement('div'); renderHome(homeApp(subject, state), {}, root); return root; };
 const guideCount = (root) => ({
   andons: root.querySelectorAll('.guide').length,
