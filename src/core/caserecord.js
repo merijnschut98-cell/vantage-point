@@ -13,6 +13,7 @@ import { isDone } from './known.js';
 
 const MAX_SEED = 2 ** 32 - 1;
 const MAX_COUNT = 9999;
+const MAX_PLAYS = MAX_COUNT - 1; // the count stops here: one more would be no valid count, and read as never played
 const PICKS_SHAPE = /^(?:[a-z]{1,5}(?:\.[a-z]{1,5}){0,5})?$/;
 // A case of a newer app (the nine after the pilots) has an id of this shape. Its record is carried along, cleaned
 // like the others, so that an older app never drops it in a sync. This app reads and shows only the ids in CASES.
@@ -54,7 +55,7 @@ function pack({ plays, first, firstDay, done, progress }) {
 
 export function cleanRecord(raw) {
   if (!isPlain(raw)) return null;
-  const plays = Object.hasOwn(raw, 'plays') && count(raw.plays) ? raw.plays : 0;
+  const plays = Object.hasOwn(raw, 'plays') && count(raw.plays) ? Math.min(raw.plays, MAX_PLAYS) : 0;
   const done = cleanRun(raw.done);
   const progress = cleanRun(raw.progress);
   return pack({
@@ -65,15 +66,17 @@ export function cleanRecord(raw) {
   });
 }
 
+// The cap is only for ids this app does not know: a case in CASES is never pushed out. Among the unknown ones only a
+// well-formed record takes a place, finished plays go first and then the id decides, so that a damaged row full of
+// strange ids does not cost a real play and any order of merging gives the same.
+const known = (id) => CASES.some((c) => c.id === id);
+const finished = (rec) => (rec.done && rec.first !== undefined ? 1 : 0);
 export function cleanCases(v) {
-  const out = {};
-  let later = 0;
-  for (const [id, raw] of Object.entries(isPlain(v) ? v : {})) {
-    if (!CASES.some((c) => c.id === id) && !(LATER_ID.test(id) && (later += 1) <= LATER_MAX)) continue;
-    const rec = cleanRecord(raw);
-    if (rec) out[id] = rec;
-  }
-  return out;
+  const all = Object.entries(isPlain(v) ? v : {}).filter(([id]) => known(id) || LATER_ID.test(id))
+    .map(([id, raw]) => [id, cleanRecord(raw)]).filter(([, rec]) => rec);
+  const later = all.filter(([id]) => !known(id))
+    .sort(([a, x], [b, y]) => finished(y) - finished(x) || (a < b ? -1 : 1)).slice(0, LATER_MAX);
+  return Object.fromEntries([...all.filter(([id]) => known(id)), ...later]);
 }
 
 // Both are clean records. Nothing done on either device is lost, and either order gives the same record.
@@ -94,7 +97,7 @@ export function mergeCases(a, b) {
   const x = cleanCases(a);
   const out = { ...x };
   for (const [id, rec] of Object.entries(cleanCases(b))) out[id] = Object.hasOwn(x, id) ? mergeRecord(x[id], rec) : rec;
-  return out;
+  return cleanCases(out);
 }
 
 // The record of one case, always with `plays`.

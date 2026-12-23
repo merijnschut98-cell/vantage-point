@@ -76,3 +76,39 @@ test('size: one record is under 250 bytes, so eleven cases are a few kB against 
   const big = { plays: 9999, first: 100, firstDay: '2026-12-23', done: run(9999, 'abcde.abcde.abcde.abcde.abcde.abcde', { s: 4294967295, v: 9999 }), progress: run(10000, 'abcde.abcde.abcde.abcde.abcde.abcde') };
   assert.ok(JSON.stringify({ 'eng.case.pomphuis': big }).length < 250, String(JSON.stringify(big).length));
 });
+
+test('strange ids never push out a real play, on any way in', () => {
+  const junk = (n, r) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`eng.case.a${i}`, r]));
+  const real = { 'pm.case.zeker': rec(), [PUMP]: rec() };
+  // half runs, broken records and bare counts; the real ones come last in the row and in the alphabet
+  for (const r of [{ progress: run(1, 'a') }, { plays: 'x' }, { plays: 3 }]) {
+    const out = cleanCases({ ...junk(500, r), ...real });
+    assert.deepEqual([out['pm.case.zeker'], out[PUMP]], [rec(), rec()]);
+    assert.ok(Object.keys(out).length <= 41);
+    assert.deepEqual(mergeCases(real, junk(500, r)), mergeCases(junk(500, r), real));
+    assert.deepEqual(mergeCases(real, junk(500, r))['pm.case.zeker'], rec());
+    const phone = withCases(defaultState(), real);
+    assert.deepEqual(mergeStates(phone, withCases(defaultState(), junk(500, r))).courses.eng.cases['pm.case.zeker'], rec());
+    assert.deepEqual(reload(withCases(defaultState(), { ...junk(500, r), ...real })).courses.eng.cases['pm.case.zeker'], rec());
+  }
+  // even 500 perfect fakes leave a case this app knows alone, and the cap holds after a merge too
+  const full = mergeCases({ ...junk(500, rec()), [PUMP]: rec() }, Object.fromEntries(Array.from({ length: 500 }, (_, i) => [`pm.case.b${i}`, rec()])));
+  assert.deepEqual(full[PUMP], rec());
+  assert.equal(Object.keys(full).length, 41);
+});
+
+test('at the highest count the case still plays, and never counts as a first play again', () => {
+  const s = withCases(defaultState(), { [PUMP]: rec({ plays: 9999 }) });
+  const now = recordOf(s, { id: PUMP, subject: 'eng' });
+  assert.ok(now.plays > 0);
+  assert.ok(cleanRecord({ plays: now.plays, progress: run(now.plays + 1, 'a') }).progress);
+  assert.ok(cleanRecord({ plays: now.plays + 1 }).plays > 0);
+});
+
+test('three devices, an old app writing over the cloud, and a wrong clock: every order ends the same', () => {
+  const phone = { [PUMP]: rec({ plays: 2, done: run(2, FULL, { s: 3 }), progress: run(3, 'a.ab') }) };
+  const tablet = { [PUMP]: rec({ first: 90, firstDay: '2031-01-01', done: run(1, FULL, { s: 9 }) }) }; // a clock five years ahead
+  const laptop = { [PUMP]: { plays: 0, progress: run(1, 'a.ab.a.a.a', { v: 2 }) } }; // half a first play of a newer version
+  const orders = [[phone, tablet, laptop], [laptop, tablet, phone], [tablet, laptop, phone], [phone, laptop, tablet, laptop]];
+  for (const o of orders) assert.deepEqual(o.reduce((m, x) => mergeCases(m, x), {}), phone);
+});
