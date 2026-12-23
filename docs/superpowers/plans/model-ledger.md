@@ -1076,3 +1076,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | bullet graph and second axis | sonnet | 31 | 29.8 min | 202k | 125 existing charts unchanged; in opus review |
 | 2026-12-23 | term check Engineering group 3 (7 modules) | sonnet | 49 | 32.6 min | 362k | about 113 hints, 15 terms; in review |
 | 2026-12-23 | term check Engineering group 2 (6 modules) | sonnet | - | - | - | 99 hints, about 15 terms; in review |
+| 2026-12-23 | review of term group 1 | sonnet | 32 | 10.1 min | 229k | 39 of 120 hints still gave the answer; 86 replacements |
+| 2026-12-23 | review of bullet graph and second axis | opus | 30 | 10.3 min | 207k | 2 medium, 5 low; diff applied |
+| 2026-12-23 | queue of small app faults | sonnet | 72 | 40.0 min | 288k | 5 of 6 repaired, 1 not reproduced; in opus review |
