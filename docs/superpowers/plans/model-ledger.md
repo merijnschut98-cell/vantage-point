@@ -976,3 +976,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | fix perf.dashboards board | sonnet | 27 | 2.1 min | 257k | in re-review |
 | 2026-12-23 | draft practice test perf.rhythm (4 charts) | sonnet | 34 | 7.4 min | 323k | in review |
 | 2026-12-23 | re-review perf.dashboards board | sonnet | 20 | 1.8 min | 205k | approved after 5 small texts |
+| 2026-12-23 | review practice test perf.data | opus | - | - | - | 15 Important, exact texts |
