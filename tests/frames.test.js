@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import en from '../src/content/prompts.en.js';
 import nl from '../src/content/prompts.nl.js';
 import { STRINGS } from '../src/i18n.js';
-import { FRAME_IDS, BASIC_FRAMES, NEW_FRAMES_AFTER, makePrompt, seededRng } from '../src/core/lesson.js';
+import { FRAME_IDS, BASIC_FRAMES, NEW_FRAMES_AFTER, rivals, makePrompt, seededRng } from '../src/core/lesson.js';
 import { challengePrompt } from '../src/core/share.js';
 import { dueReviews } from '../src/core/spaced.js';
 import { buildCoachRequest } from '../src/core/coach.js';
@@ -21,6 +21,7 @@ const seenFirst = (n) => Object.fromEntries(nl.frames.slice(0, n).map((f, i) => 
 const frameOf = (p) => p.extra.frame;
 
 test('eleven frames: the seven basics and the four added', () => {
+  assert.equal(NEW_FRAMES_AFTER, 5);
   assert.deepEqual(BASIC_FRAMES, BASIC);
   assert.deepEqual(FRAME_IDS, [...BASIC, ...ADDED]);
 });
@@ -44,6 +45,22 @@ test('a beginner gets only the basic seven, also as wrong options, until he has 
     const p = makePrompt('frame', nl, seededRng(seed), seenFirst(NEW_FRAMES_AFTER - 1));
     assert.ok(BASIC.includes(frameOf(p)));
     for (const o of p.extra.options) assert.ok(BASIC.includes(o), o);
+  }
+});
+
+test('the pick step never offers a second structure that also fits', () => {
+  const RIVAL = { scqa: ['wsn', 'psb', 'ppf', 'answer', 'compare', 'badnews', 'loaded'], compare: ['prep', 'answer'], badnews: ['wsn', 'answer'], loaded: ['prep', 'wsn', 'ppf', 'answer'] };
+  for (const [a, bs] of Object.entries(RIVAL)) for (const b of bs) assert.ok(rivals(a, b) && rivals(b, a), `${a} ${b}`);
+  for (const f of nl.frames) {
+    // Only this prompt is unseen, so it is the one picked.
+    const seen = Object.fromEntries(nl.frames.filter((x) => x !== f).map((x) => [`frame:${x.id}`, 1]));
+    for (let seed = 1; seed <= 40; seed++) {
+      const { options, frame } = makePrompt('frame', nl, seededRng(seed), seen).extra;
+      assert.equal(frame, f.frame);
+      assert.equal(new Set(options).size, 3, f.id);
+      assert.ok(options.includes(frame), f.id);
+      for (const o of options) assert.ok(!rivals(o, frame), `${f.id}: ${o} also fits`);
+    }
   }
 });
 
@@ -107,6 +124,8 @@ test('the coach is told what each added frame asks', () => {
   assert.match(coachText('scqa'), /Situation, Complication, Question, Answer/);
   assert.match(coachText('compare'), /pick one/);
   assert.match(coachText('badnews'), /first sentence/);
+  // The lesson on bad news allows one warning sentence; the coach must not mark it down.
+  assert.match(coachText('badnews'), /or straight after one short warning sentence/);
   assert.match(coachText('badnews'), /pause cannot be seen/);
   assert.match(coachText('loaded'), /must hear an answer/);
 });

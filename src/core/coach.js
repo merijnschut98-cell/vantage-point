@@ -62,7 +62,7 @@ const FRAME_EN = {
   story3: 'Hook, Detail, Question back (a short anecdote that ends by inviting the other person in)',
   scqa: 'Situation, Complication, Question, Answer: an update to the management team (a short situation they already accept; what changed; the question or decision that follows; then his advice, stated outright)',
   compare: 'Compare, Contrast, Choose between two options (what both have in common; the difference that decides it; then pick one and give the reason)',
-  badnews: 'Bad news: the news itself in the first sentence with no run-up; a pause; what it means for the listener; what happens next and by when. The news must not be buried or softened away. A pause cannot be seen in a transcript: do not count it as a missing step',
+  badnews: 'Bad news: the news itself in the first sentence, or straight after one short warning sentence such as "I have bad news about the planning", with no other run-up; a pause; what it means for the listener; what happens next and by when. The news must not be buried or softened away. A pause cannot be seen in a transcript: do not count it as a missing step',
   loaded: 'Loaded question: acknowledge what is fair in it; set the false premise straight without repeating the attack; then answer the real question. The listener must hear an answer: dodging, changing the subject or only correcting the premise counts against structure and clarity',
 };
 
