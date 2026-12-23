@@ -174,7 +174,7 @@ export default {
       title: 'A monthly review that decides',
       pre: [
         {
-          q: 'What is a bowling chart, in a monthly performance review?', hint: 'Think of what you want to see side by side for each objective over a whole year.',
+          q: 'What is a bowling chart, in a monthly performance review?', hint: 'The name comes from the score sheet in bowling. What can you follow on such a sheet during a game?',
           options: ['A league table that ranks the teams on their monthly scores', 'A Pareto chart of the year’s biggest losses, largest first', 'A table of plan against actual per objective and month', 'A chart of the daily output per shift over the last month'],
           answer: 'A table of plan against actual per objective and month',
           why: 'One row per objective, twelve monthly columns, like the score sheet in bowling.',
@@ -259,7 +259,7 @@ export default {
           why: '3.4 + 3.1 + 3.6 + 2.9 = 13.0; 13.0 / 4 = 3.25%, still above the 3.0% plan.',
         },
         {
-          q: 'A monthly review has twenty rows on the board and you have forty-five minutes. What does management by exception mean then?', hint: 'Think of which rows deserve the scarce time.',
+          q: 'A monthly review has twenty rows on the board and you have forty-five minutes. What does management by exception mean then?', hint: 'Work out what each row gets if all twenty are given the same time. Is that enough to decide anything?',
           options: ['Briefly discussing the rows one by one so nothing is missed', 'Discussing the red rows, and greens that look too good', 'Discussing the rows the plant manager picks', 'Handling exceptions once a quarter instead of monthly'],
           answer: 'Discussing the red rows, and greens that look too good',
           why: 'Time goes where action is needed; suspicious greens are checked too.',

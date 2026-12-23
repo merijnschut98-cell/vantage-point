@@ -174,7 +174,7 @@ export default {
       title: 'Een maandreview die beslist',
       pre: [
         {
-          q: 'Wat is een bowlingkaart in een maandelijks prestatieoverleg?', hint: 'Denk aan wat je over een heel jaar per doel naast elkaar wilt zien.',
+          q: 'Wat is een bowlingkaart in een maandelijks prestatieoverleg?', hint: 'De naam komt van het scoreformulier bij bowlen. Wat kun je op zo’n formulier tijdens het spel volgen?',
           options: ['Een ranglijst die de teams rangschikt op hun maandscores', 'Een pareto van de grootste verliezen van het jaar, de grootste eerst', 'Een tabel met plan tegen werkelijk per doel en maand', 'Een grafiek van de dagproductie per dienst over de laatste maand'],
           answer: 'Een tabel met plan tegen werkelijk per doel en maand',
           why: 'Eén regel per doel, twaalf maandkolommen, zoals het scoreformulier bij bowlen.',
@@ -259,7 +259,7 @@ export default {
           why: '3,4 + 3,1 + 3,6 + 2,9 = 13,0; 13,0 / 4 = 3,25%, nog boven het plan van 3,0%.',
         },
         {
-          q: 'In een maandoverleg staan twintig regels op het bord en je hebt drie kwartier. Wat betekent sturen op uitzonderingen dan?', hint: 'Denk aan welke regels de schaarse tijd verdienen.',
+          q: 'In een maandoverleg staan twintig regels op het bord en je hebt drie kwartier. Wat betekent sturen op uitzonderingen dan?', hint: 'Reken uit wat elke regel krijgt als je ze alle twintig even lang bespreekt. Is dat genoeg om iets te besluiten?',
           options: ['Iedere regel kort bespreken zodat er niks gemist wordt', 'De rode regels bespreken, en groene die te mooi lijken', 'De regels bespreken die de plantmanager kiest', 'Uitzonderingen één keer per kwartaal behandelen in plaats van maandelijks'],
           answer: 'De rode regels bespreken, en groene die te mooi lijken',
           why: 'De tijd gaat naar waar actie nodig is; verdachte groene regels worden ook gecheckt.',
