@@ -384,7 +384,7 @@ export default {
         quote: 'Het achterlopende telt waar de maatregel faalde, ook bij bijna-ongevallen.',
       },
       kind: 'best',
-      q: 'Een brouwerij laat vóór elke batch de glasdetector testen. Voorlopend cijfer: tests op tijd gedaan. Je wilt dubbele zekerheid. Welk achterlopend cijfer zet je er het liefst naast?',
+      q: 'Een brouwerij laat vóór elke batch de glasdetector testen. Voorlopend cijfer: tests op tijd gedaan. Je wilt dubbele zekerheid. Welk achterlopend cijfer past er het beste naast?',
       options: [
         'Keren dat glas voorbij de detector kwam, ook als het nog is onderschept',
         'Operators die de instructie voor de test hebben afgetekend',

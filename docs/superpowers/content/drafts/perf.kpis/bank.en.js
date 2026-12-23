@@ -384,7 +384,7 @@ export default {
         quote: 'The lagging one counts where the control failed, near misses included.',
       },
       kind: 'best',
-      q: 'A brewery tests its glass detector before every batch. Leading number: tests done on time. You want double assurance. Which lagging number would you rather put next to it?',
+      q: 'A brewery tests its glass detector before every batch. Leading number: tests done on time. You want double assurance. Which lagging number fits best next to it?',
       options: [
         'Times glass got past the detector, also when it was still caught',
         'Operators who have signed off the instruction for the test',
