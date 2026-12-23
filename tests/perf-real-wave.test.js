@@ -167,7 +167,7 @@ test('wave 1: a moved lesson is due, planned, counted and titled once, in Presta
   for (const lang of ['nl', 'en']) {
     const pm = dueCourseQuestions(s.courseReviews, day, 'pm', lang), perf = dueCourseQuestions(s.courseReviews, day, 'perf', lang);
     assert.equal(pm.some((q) => Object.hasOwn(moved, q.lessonId)), false, `${lang}: a moved question still in pm`);
-    const had = Object.keys(BEFORE.state.courseReviews).filter((k) => k.startsWith(`${lang}|`) && isMoved(k)).length;
+    const had = Object.keys(BEFORE.state.courseReviews).filter((k) => k.startsWith(`${lang}|`) && isMoved(k) && Object.hasOwn(block.lessons, OLD_KEY.exec(k)[2].split('#')[0])).length;
     assert.equal(perf.filter((q) => moduleOf(q.lessonId) === 'perf.kpis').length, had, `${lang}: every box of a moved lesson, once`);
     assert.equal(dueCount(s.courseReviews, day, 'perf', lang), perf.filter((q) => !q.lapsed).length + Math.min(3, perf.filter((q) => q.lapsed).length));
   }

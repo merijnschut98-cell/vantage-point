@@ -1,0 +1,404 @@
+{
+ "entry": {
+  "id": "perf.goals",
+  "subject": "perf",
+  "track": "direction",
+  "level": 1,
+  "topics": [
+   {
+    "id": "goal",
+    "title": {
+     "en": "A goal people reach",
+     "nl": "Een doel dat mensen halen"
+    },
+    "levels": [
+     "perf.goals.smart",
+     "perf.goals.targets",
+     "perf.goals.stretch",
+     "perf.goals.deming"
+    ]
+   },
+   {
+    "id": "cascade",
+    "title": {
+     "en": "Cascading goals",
+     "nl": "Doelen door de organisatie"
+    },
+    "levels": [
+     "perf.goals.linesight",
+     "perf.goals.translate",
+     "perf.goals.hoshin",
+     "perf.goals.ownership"
+    ]
+   },
+   {
+    "id": "ogsm",
+    "title": {
+     "en": "OGSM: strategy on one page",
+     "nl": "OGSM: strategie op één pagina"
+    },
+    "levels": [
+     "perf.goals.onepage",
+     "perf.goals.ogsmrun",
+     "perf.goals.ogsmfit",
+     "perf.goals.ogsmtest"
+    ]
+   },
+   {
+    "id": "okr",
+    "title": {
+     "en": "OKR: objectives and key results",
+     "nl": "OKR: objectives and key results"
+    },
+    "levels": [
+     "perf.goals.okrbasics",
+     "perf.goals.okrwrite",
+     "perf.goals.okrstretch",
+     "perf.goals.okrpay"
+    ]
+   },
+   {
+    "id": "execution",
+    "title": {
+     "en": "4DX: the four disciplines",
+     "nl": "4DX: de vier disciplines"
+    },
+    "levels": [
+     "perf.goals.wig",
+     "perf.goals.wigrun",
+     "perf.goals.wigfit",
+     "perf.goals.wiglast"
+    ]
+   }
+  ],
+  "lessons": [
+   "perf.goals.smart",
+   "perf.goals.targets",
+   "perf.goals.stretch",
+   "perf.goals.deming",
+   "perf.goals.linesight",
+   "perf.goals.translate",
+   "perf.goals.hoshin",
+   "perf.goals.ownership",
+   "perf.goals.onepage",
+   "perf.goals.ogsmrun",
+   "perf.goals.ogsmfit",
+   "perf.goals.ogsmtest",
+   "perf.goals.okrbasics",
+   "perf.goals.okrwrite",
+   "perf.goals.okrstretch",
+   "perf.goals.okrpay",
+   "perf.goals.wig",
+   "perf.goals.wigrun",
+   "perf.goals.wigfit",
+   "perf.goals.wiglast"
+  ],
+  "questions": {
+   "perf.goals.smart": 4,
+   "perf.goals.targets": 4,
+   "perf.goals.stretch": 4,
+   "perf.goals.deming": 4,
+   "perf.goals.linesight": 4,
+   "perf.goals.translate": 4,
+   "perf.goals.hoshin": 4,
+   "perf.goals.ownership": 4,
+   "perf.goals.onepage": 4,
+   "perf.goals.ogsmrun": 5,
+   "perf.goals.ogsmfit": 4,
+   "perf.goals.ogsmtest": 5,
+   "perf.goals.okrbasics": 4,
+   "perf.goals.okrwrite": 4,
+   "perf.goals.okrstretch": 4,
+   "perf.goals.okrpay": 5,
+   "perf.goals.wig": 4,
+   "perf.goals.wigrun": 4,
+   "perf.goals.wigfit": 4,
+   "perf.goals.wiglast": 5
+  },
+  "parts": {
+   "perf.goals.smart": [
+    "what",
+    "words",
+    "limit",
+    "stronger"
+   ],
+   "perf.goals.targets": [
+    "works",
+    "baseline",
+    "range",
+    "team"
+   ],
+   "perf.goals.stretch": [
+    "learning",
+    "fit",
+    "many",
+    "team"
+   ],
+   "perf.goals.deming": [
+    "system",
+    "ways",
+    "debate",
+    "method"
+   ],
+   "perf.goals.linesight": [
+    "down",
+    "sight",
+    "family",
+    "example"
+   ],
+   "perf.goals.translate": [
+    "control",
+    "split",
+    "few",
+    "means"
+   ],
+   "perf.goals.hoshin": [
+    "breakthrough",
+    "means",
+    "catchball",
+    "matrix"
+   ],
+   "perf.goals.ownership": [
+    "choice",
+    "clash",
+    "evidence",
+    "questions"
+   ],
+   "perf.goals.onepage": [
+    "letters",
+    "words",
+    "choose",
+    "page"
+   ],
+   "perf.goals.ogsmrun": [
+    "goals",
+    "strategies",
+    "number",
+    "actions",
+    "lower"
+   ],
+   "perf.goals.ogsmfit": [
+    "three",
+    "which",
+    "test",
+    "kpis"
+   ],
+   "perf.goals.ogsmtest": [
+    "activities",
+    "owners",
+    "rhythm",
+    "proof",
+    "questions"
+   ],
+   "perf.goals.okrbasics": [
+    "pair",
+    "outcome",
+    "cycle",
+    "origin"
+   ],
+   "perf.goals.okrwrite": [
+    "rewrite",
+    "level",
+    "checkin",
+    "score"
+   ],
+   "perf.goals.okrstretch": [
+    "kinds",
+    "kpi",
+    "whennot",
+    "toomany"
+   ],
+   "perf.goals.okrpay": [
+    "sandbag",
+    "doerr",
+    "theatre",
+    "slim",
+    "evidence"
+   ],
+   "perf.goals.wig": [
+    "whirlwind",
+    "goal",
+    "leads",
+    "board"
+   ],
+   "perf.goals.wigrun": [
+    "write",
+    "leads",
+    "scoreboard",
+    "session"
+   ],
+   "perf.goals.wigfit": [
+    "fit",
+    "rhythm",
+    "theory",
+    "count"
+   ],
+   "perf.goals.wiglast": [
+    "blame",
+    "more",
+    "after",
+    "proof",
+    "buy"
+   ]
+  }
+ },
+ "parts": {
+  "perf.goals.smart": [
+   "what",
+   "words",
+   "limit",
+   "stronger"
+  ],
+  "perf.goals.targets": [
+   "works",
+   "baseline",
+   "range",
+   "team"
+  ],
+  "perf.goals.stretch": [
+   "learning",
+   "fit",
+   "many",
+   "team"
+  ],
+  "perf.goals.deming": [
+   "system",
+   "ways",
+   "debate",
+   "method"
+  ],
+  "perf.goals.linesight": [
+   "down",
+   "sight",
+   "family",
+   "example"
+  ],
+  "perf.goals.translate": [
+   "control",
+   "split",
+   "few",
+   "means"
+  ],
+  "perf.goals.hoshin": [
+   "breakthrough",
+   "means",
+   "catchball",
+   "matrix"
+  ],
+  "perf.goals.ownership": [
+   "choice",
+   "clash",
+   "evidence",
+   "questions"
+  ],
+  "perf.goals.onepage": [
+   "letters",
+   "words",
+   "choose",
+   "page"
+  ],
+  "perf.goals.ogsmrun": [
+   "goals",
+   "strategies",
+   "number",
+   "actions",
+   "lower"
+  ],
+  "perf.goals.ogsmfit": [
+   "three",
+   "which",
+   "test",
+   "kpis"
+  ],
+  "perf.goals.ogsmtest": [
+   "activities",
+   "owners",
+   "rhythm",
+   "proof",
+   "questions"
+  ],
+  "perf.goals.okrbasics": [
+   "pair",
+   "outcome",
+   "cycle",
+   "origin"
+  ],
+  "perf.goals.okrwrite": [
+   "rewrite",
+   "level",
+   "checkin",
+   "score"
+  ],
+  "perf.goals.okrstretch": [
+   "kinds",
+   "kpi",
+   "whennot",
+   "toomany"
+  ],
+  "perf.goals.okrpay": [
+   "sandbag",
+   "doerr",
+   "theatre",
+   "slim",
+   "evidence"
+  ],
+  "perf.goals.wig": [
+   "whirlwind",
+   "goal",
+   "leads",
+   "board"
+  ],
+  "perf.goals.wigrun": [
+   "write",
+   "leads",
+   "scoreboard",
+   "session"
+  ],
+  "perf.goals.wigfit": [
+   "fit",
+   "rhythm",
+   "theory",
+   "count"
+  ],
+  "perf.goals.wiglast": [
+   "blame",
+   "more",
+   "after",
+   "proof",
+   "buy"
+  ]
+ },
+ "shell": [
+  "src/content/courses/perf/goals.nl.js",
+  "src/content/courses/perf/goals.en.js",
+  "src/content/courses/banks/perf.goals.nl.js",
+  "src/content/courses/banks/perf.goals.en.js",
+  "src/content/courses/banks/perf.goals.blueprint.js"
+ ],
+ "sizes": {
+  "src/content/courses/perf/goals.nl.js": {
+   "raw": 260758,
+   "gzip": 73570
+  },
+  "src/content/courses/perf/goals.en.js": {
+   "raw": 248912,
+   "gzip": 70348
+  },
+  "src/content/courses/banks/perf.goals.nl.js": {
+   "raw": 50318,
+   "gzip": 13974
+  },
+  "src/content/courses/banks/perf.goals.en.js": {
+   "raw": 48890,
+   "gzip": 13533
+  },
+  "src/content/courses/banks/perf.goals.blueprint.js": {
+   "raw": 15047,
+   "gzip": 5745
+  }
+ },
+ "total": {
+  "raw": 623925,
+  "gzip": 177170
+ }
+}

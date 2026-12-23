@@ -105,6 +105,37 @@ test('test 20: a lesson that still has to move has no micro parts, and no unclea
   assert.deepEqual(Object.keys(BEFORE.state.unclear || {}).filter((key) => key.includes('pm.perform.')), []);
 });
 
+// Text in a waiting pm.perform lesson that names a lesson which has moved says where it went (review W1, M1), and no
+// live perf lesson says the answer "is in" a module that is not open yet (review W1, L2).
+const strings = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
+const sentences = (lesson) => strings(lesson).flatMap((s) => s.split(/(?<=[.!?”])\s+|\n+/));
+
+test('a waiting lesson that names a moved lesson by its title says it is in Performance', async () => {
+  const waiting = MODULES.find((m) => m.id === 'pm.perform');
+  for (const [lang, subject] of [['nl', 'Prestaties'], ['en', 'Performance']]) {
+    const moved = (await Promise.all(Object.values(lessonAlias()).map(async (id) => (await loadModule('perf', id.split('.').slice(0, 2).join('.'), lang)).lessons.find((l) => l.id === id).title)));
+    let named = 0;
+    for (const l of (await loadModule('pm', waiting.id, lang)).lessons) {
+      for (const s of sentences(l)) {
+        const t = moved.find((x) => s.includes(x));
+        if (!t) continue;
+        named++;
+        assert.ok(s.replace(t, '').includes(subject), `${lang} ${l.id}: ${s}`);
+      }
+    }
+    assert.ok(named > 0, lang);
+  }
+});
+
+test('no live perf lesson says an answer is in a module that is not open', async () => {
+  const live = MODULES.filter((m) => m.subject === 'perf' && !m.coming), coming = MODULES.filter((m) => m.subject === 'perf' && m.coming);
+  for (const [lang, verbs] of [['nl', ['staat in', 'staat bij']], ['en', ['is in', 'is covered in']]]) {
+    for (const m of live) for (const l of (await loadModule('perf', m.id, lang)).lessons) {
+      for (const s of sentences(l)) for (const c of coming) for (const v of verbs) assert.ok(!s.includes(`${v} ${c.title[lang]}`), `${lang} ${l.id}: ${s}`);
+    }
+  }
+});
+
 test('test 22: every lesson id in every film\'s data is in the index', () => {
   const all = new Set(MODULES.flatMap((m) => m.lessons));
   const files = fs.readdirSync(FILMS).filter((x) => x.endsWith('.html'));

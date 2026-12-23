@@ -5346,6 +5346,130 @@
       "local",
       "model",
       "check"
+    ],
+    "perf.goals.smart": [
+      "what",
+      "words",
+      "limit",
+      "stronger"
+    ],
+    "perf.goals.targets": [
+      "works",
+      "baseline",
+      "range",
+      "team"
+    ],
+    "perf.goals.stretch": [
+      "learning",
+      "fit",
+      "many",
+      "team"
+    ],
+    "perf.goals.deming": [
+      "system",
+      "ways",
+      "debate",
+      "method"
+    ],
+    "perf.goals.linesight": [
+      "down",
+      "sight",
+      "family",
+      "example"
+    ],
+    "perf.goals.translate": [
+      "control",
+      "split",
+      "few",
+      "means"
+    ],
+    "perf.goals.hoshin": [
+      "breakthrough",
+      "means",
+      "catchball",
+      "matrix"
+    ],
+    "perf.goals.ownership": [
+      "choice",
+      "clash",
+      "evidence",
+      "questions"
+    ],
+    "perf.goals.onepage": [
+      "letters",
+      "words",
+      "choose",
+      "page"
+    ],
+    "perf.goals.ogsmrun": [
+      "goals",
+      "strategies",
+      "number",
+      "actions",
+      "lower"
+    ],
+    "perf.goals.ogsmfit": [
+      "three",
+      "which",
+      "test",
+      "kpis"
+    ],
+    "perf.goals.ogsmtest": [
+      "activities",
+      "owners",
+      "rhythm",
+      "proof",
+      "questions"
+    ],
+    "perf.goals.okrbasics": [
+      "pair",
+      "outcome",
+      "cycle",
+      "origin"
+    ],
+    "perf.goals.okrwrite": [
+      "rewrite",
+      "level",
+      "checkin",
+      "score"
+    ],
+    "perf.goals.okrstretch": [
+      "kinds",
+      "kpi",
+      "whennot",
+      "toomany"
+    ],
+    "perf.goals.okrpay": [
+      "sandbag",
+      "doerr",
+      "theatre",
+      "slim",
+      "evidence"
+    ],
+    "perf.goals.wig": [
+      "whirlwind",
+      "goal",
+      "leads",
+      "board"
+    ],
+    "perf.goals.wigrun": [
+      "write",
+      "leads",
+      "scoreboard",
+      "session"
+    ],
+    "perf.goals.wigfit": [
+      "fit",
+      "rhythm",
+      "theory",
+      "count"
+    ],
+    "perf.goals.wiglast": [
+      "blame",
+      "more",
+      "after",
+      "proof",
+      "buy"
     ]
   }
 }

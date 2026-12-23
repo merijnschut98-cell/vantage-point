@@ -219,9 +219,9 @@ export default {
       'First Influence without authority: bringing people along. Then Feedback and difficult conversations: staying clear. Next Listening and coaching: with Toyota Kata. Last Leading teams and yourself: giving a team direction and staying balanced.'],
   },
   'pm.perform': {
-    nl: ['Wat je meet stuurt gedrag, ten goede en ten kwade. Deze module gaat over doelen, het gesprek over cijfers en een routine die erop reageert.',
+    nl: ['Wat je meet stuurt gedrag, ten goede en ten kwade. Deze module gaat over het gesprek over cijfers, over gedrag en over een routine die erop reageert.',
       'De lessen van deze module verhuizen stap voor stap naar Prestaties. Wat hier nog staat, kun je gewoon blijven volgen. Een medaille die je hier haalde, blijft bewaard, maar je ziet hem niet meer.'],
-    en: ['What you measure steers behaviour, for better and for worse. This module is about targets, the conversation about numbers and a routine that responds to them.',
+    en: ['What you measure steers behaviour, for better and for worse. This module is about the conversation about numbers, about behaviour and about a routine that responds to them.',
       'The lessons of this module are moving to Performance step by step. What is still here you can keep following. A medal you earned here is kept, but no longer shown.'],
   },
   'pm.negotiate': {
