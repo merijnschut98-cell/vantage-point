@@ -167,3 +167,19 @@ test('the trail sub line wraps instead of clipping', async () => {
     assert.doesNotMatch(body, /text-overflow:\s*ellipsis/, 'no ellipsis');
   }
 });
+
+test('a lesson finished with “I know this already” shows every stop as known, not as still to do', () => {
+  const known = stateWith({}, { known: 1000 });
+  const m = trailModel(known, noTest, lesson);
+  assert.deepEqual(m.stops.map((s) => s.state), ['done', 'done', 'done', 'done']);
+  assert.ok(m.stops.every((s) => s.known));
+  assert.equal(m.nowIndex, -1);
+  assert.equal(m.start, 0);
+  const el = lessonTrail(app(known), { lesson, model: m, onStart: () => {} });
+  const subs = [...el.querySelectorAll('.trail-sub')].map((n) => n.textContent);
+  assert.deepEqual(subs, Array(4).fill(t('knownLabel')));
+  assert.ok(el.querySelector('.trail-stop.done').getAttribute('aria-label').includes(t('knownLabel')));
+  // undone again: to do; done by himself after the check: plain done
+  assert.equal(trailModel(stateWith({}, { known: 1000, unknown: 2000 }), noTest, lesson).nowIndex, 0);
+  assert.ok(trailModel(stateWith({}, { known: 1000, passed: 2000 }), noTest, lesson).stops.every((s) => !s.known));
+});
