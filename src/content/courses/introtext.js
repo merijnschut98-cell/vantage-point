@@ -302,4 +302,10 @@ export default {
     en: ['Every number goes up and down, even when nobody changes anything. Reacting to every swing creates a lot of fuss and can still miss the real change. After this module you can tell whether something is going on, compare teams fairly and say what a number asks you to do.',
       'First Signal and noise, about the difference between ordinary ups and downs and a real change. Then Fair comparisons, with teams, sites and years side by side. Last From number to decision: step in, look further or leave it.'],
   },
+  'perf.dashboards': {
+    nl: ['Een klant vraagt om een dashboard met alles erop, en een half jaar later kijkt niemand meer. Deze module begint bij het besluit dat het scherm moet helpen nemen. Daarna kun je een schets maken, een passende grafiek kiezen en een team helpen zijn bord te gebruiken.',
+      'Het eerste onderwerp is Eerst het besluit, over wie wat beslist en wat daarvoor nodig is. Na De juiste grafiek komt Eén beeldtaal, over plan en werkelijk die er overal hetzelfde uitzien. Je sluit af met Het bord in gebruik.'],
+    en: ['A client asks for a dashboard with everything on it, and six months later nobody looks at it. This module starts from the decision the screen has to support. After it you can draw a sketch, choose a fitting chart and help a team use its board.',
+      'The first topic is Decisions first, about who decides what and what they need for it. After Choosing the chart comes One visual language, about making plan and actual look the same everywhere. You finish with The board in use.'],
+  },
 };
