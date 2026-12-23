@@ -44,7 +44,7 @@ export const MODELS = [
     id: 'pm.intake.stakeholders.map',
     shape: 'quad',
     name: L('Stakeholderkaart', 'Stakeholder map'),
-    by: L('Meestal toegeschreven aan Aubrey Mendelow', 'Usually credited to Aubrey Mendelow'),
+    by: L('Meestal toegeschreven aan Aubrey Mendelow, 1991', 'Usually credited to Aubrey Mendelow, 1991'),
     alt: L('Vier vakken: invloed omhoog, belang naar rechts. Rechtsboven, veel invloed en veel belang: wekelijks betrekken.', 'Four boxes: influence upwards, interest to the right. Top right, high influence and high interest: involve weekly.'),
     draw: {
       y: L('Invloed', 'Influence'), x: L('Belang', 'Interest'), on: 1,
@@ -81,7 +81,7 @@ export const MODELS = [
     id: 'perf.kpis.drivers.tree',
     shape: 'tree',
     name: L('KPI-boom', 'KPI tree'),
-    by: L('Het idee is al oud: DuPont tekende zo’n boom rond 1920', 'An old idea: DuPont drew a tree like this around 1920'),
+    by: L('Een oud idee: DuPont ontleedde rond 1920 al zo zijn rendement', 'An old idea: around 1920 DuPont already took its return apart like this'),
     alt: L('Boom met bovenaan de doorlooptijd van een aansluiting, daaronder drie takken met elk twee kleinere takken. Het pad via niet startklaar werk is gekleurd.', 'Tree with the lead time of a connection on top, three branches below it and two smaller ones under each. The path through jobs not ready is coloured.'),
     draw: {
       root: L('Doorlooptijd aansluiting', 'Lead time of a connection'),
