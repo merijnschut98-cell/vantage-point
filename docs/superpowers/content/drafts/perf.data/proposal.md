@@ -195,15 +195,15 @@ So every red still has an action or a note.
 
 ## 5. Practice-test blueprint
 
-42 items for 16 lessons, all new, because no old bank items move here.
+43 items for 16 lessons, all new, because no old bank items move here.
 
 | Topic | Basis | Werkkennis | Gevorderd | Expert | Total |
 |---|---|---|---|---|---|
 | D0 Collecting data | 3 | 3 | 3 | 2 | 11 |
-| D1 Can you trust the number? | 2 | 3 | 3 | 2 | 10 |
+| D1 Can you trust the number? | 2 | 3 | 3 | 3 | 11 |
 | D2 Where does the number come from? | 2 | 3 | 3 | 2 | 10 |
 | D3 What one number hides | 3 | 3 | 3 | 2 | 11 |
-| **Total** | 10 | 12 | 12 | 8 | 42 |
+| **Total** | 10 | 12 | 12 | 9 | 43 |
 
 Ten Basis items, because the first level test needs them.
 
@@ -211,7 +211,7 @@ Ten Basis items, because the first level test needs them.
 - **Typical traps:** "the system says so", "more data fixes it", "every field is filled in, so it is right", "average the team percentages", "clean it in the report".
 - **Rules:** no lesson question appears in the bank. At most 8 items are a `variant:` with every number changed. At least 80 percent are tap answers. At most two are basic one-step calculations, for example the share of checked records that were right.
 - **Extra check:** the review compares the items with the banks of `pm.measure`, `eng.industry40` and `eng.itbasics`, because their subjects are close.
-- **Charts:** about 8 of the 42 items, mostly in D3.
+- **Charts:** about 8 of the 43 items, mostly in D3.
   - Choose: which picture of the cases answers "do we keep our promise?" (D3 Werkkennis).
   - Read: which of three dot patterns has the long tail (D3 Basis); did the parts or the mix change (D3 Gevorderd).
   - Repair: which figure must stand next to this total; where the break belongs on this line (D3).
