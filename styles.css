@@ -888,6 +888,10 @@ details.finder summary::-webkit-details-marker { display: none; }
 .teach-text { font-size: var(--text-md); line-height: 28px; margin: 8px 0; }
 .teach-text p { margin: 0 0 0.8em; }
 .teach-text p:last-child { margin-bottom: 0; }
+/* "• " lines in learning text: a real list, in the teach text, the why, the simpler text and a situation */
+.text-list { margin: 0 0 0.8em; padding-left: var(--space-5, 20px); overflow-wrap: anywhere; }
+.text-list li { margin: 0 0 var(--space-1, 4px); }
+.text-list li:last-child { margin-bottom: 0; }
 button.term { all: unset; cursor: pointer; color: inherit; text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 button.term[aria-expanded="true"] { color: var(--accent-dark); }
 button.term:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }

@@ -7,7 +7,7 @@ import { renderQuiz } from './quiz.js';
 import { renderFlashQuiz } from './flashquiz.js';
 import { flipTo, autoGrow } from './flashcard.js';
 import { celebration, ledByResult, goalRing } from './flairui.js';
-import { applyLesson, applyPart, applyTopUp, lessonCards, seriesOf, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, glossary } from '../core/course.js';
+import { applyLesson, applyPart, applyTopUp, lessonCards, seriesOf, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, listRuns, glossary } from '../core/course.js';
 import { metaOf, placeOf, loadOpeners, loadPictures } from '../content/courses/index.js';
 import { pictureSvg } from './picture.js';
 import { chartFigure } from './chart.js';
@@ -34,15 +34,21 @@ import { unclearKey, hasUnclear, markUnclear } from '../core/unclear.js';
 
 // Where he is in the lesson: Guess · Read (or Film) · Example · Check, the current one
 // marked. With onJump, a step already done is a button back to it.
-// Learning text: one <p> per paragraph (a blank line in the content).
-// Learning text: one <p> per paragraph (a blank line in the content). With
-// terms, the first use of each glossary term is a button; a tap shows what it
-// means right under that paragraph.
+// One run of a paragraph (listRuns): a <p>, or a <ul> for its "• " lines. draw: what a segment becomes.
+const runNode = (run, draw = (seg) => seg.text) => (run.list
+  ? h('ul', { class: 'text-list' }, run.items.map((segs) => h('li', {}, segs.map(draw))))
+  : h('p', {}, run.segs.map(draw)));
+// A paragraph of plain learning text (no terms) as elements.
+export const paraNodes = (text) => listRuns([{ text }]).map((run) => runNode(run));
+
+// Learning text: one <p> per paragraph (a blank line in the content), a <ul> for "• " lines. With
+// terms, the first use of each glossary term in a paragraph is a button; a tap shows what it
+// means right under that paragraph (or list).
 export function prose(cls, text, terms = []) {
-  return h('div', { class: cls }, paragraphs(text).map((para) => {
+  return h('div', { class: cls }, paragraphs(text).map((para) => listRuns(linkTerms(para, terms)).map((run) => {
     const def = h('p', { class: 'term-def muted small', hidden: true, 'aria-live': 'polite' });
     let open = null;
-    const parts = linkTerms(para, terms).map((seg) => {
+    const node = runNode(run, (seg) => {
       if (!seg.term) return seg.text;
       const btn = h('button', { type: 'button', class: 'term', 'aria-expanded': 'false' }, seg.text);
       // The English word right after the Dutch term, highlighted.
@@ -59,8 +65,8 @@ export function prose(cls, text, terms = []) {
       };
       return en ? [btn, en] : btn;
     });
-    return [h('p', {}, parts), def];
-  }));
+    return [node, def];
+  })));
 }
 
 // The why of one teach block (design 2026-12-12-why-design.md, revised 12 Dec): the cause behind what was just
@@ -72,7 +78,7 @@ export function whyBlock(t, part, k) {
   if (!text) return null;
   const more = Array.isArray(part.whyMore) ? part.whyMore[k] : null;
   const id = `why-more-${part.id}-${k}`;
-  const panel = h('div', { class: 'why-more', id, hidden: true }, h('p', {}, text), more ? h('p', {}, more) : null);
+  const panel = h('div', { class: 'why-more', id, hidden: true }, paraNodes(text), more ? paraNodes(more) : null);
   const btn = h('button', { type: 'button', class: 'why-btn', 'aria-expanded': 'false', 'aria-controls': id }, t('whyLabel'), ' ', ico('chevron-down'));
   btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') !== 'true';
@@ -97,7 +103,7 @@ export function helpBlock(app, lesson, part, k, { terms = [], extra = null } = {
   const hasTerms = paragraphs(blockText).some((para) => linkTerms(para, terms).some((seg) => seg.term));
   const card = h('div', { class: 'help-panel' },
     simpler
-      ? [h('span', { class: 'help-label' }, t('helpSimplerLabel')), paragraphs(simpler).map((para) => h('p', {}, para))]
+      ? [h('span', { class: 'help-label' }, t('helpSimplerLabel')), paragraphs(simpler).map(paraNodes)]
       : [h('p', {}, t('helpNoSimpler')), hasTerms ? h('p', { class: 'help-note' }, t('helpMeanwhile')) : null]);
   const panel = h('div', { class: 'help-open', id, hidden: true }, card);
   const btn = h('button', { type: 'button', class: 'help-btn', 'aria-expanded': 'false', 'aria-controls': id }, t('helpUnclear'), ' ', ico('chevron-down'));

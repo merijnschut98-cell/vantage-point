@@ -924,6 +924,32 @@ export function paragraphs(text) {
   return String(text ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 }
 
+// Lines that start with "• " are a list. The segments of one paragraph (linkTerms, or [{ text }]) as runs, in order:
+// { list: false, segs } for a paragraph and { list: true, items: [segs, ...] } for its list lines, without the mark.
+// Without such a line the segments come back as they were. Terms are linked before this, once per paragraph.
+export function listRuns(segs) {
+  if (!/^• /m.test(segs.map((s) => s.text).join(''))) return [{ list: false, segs }];
+  const lines = [[]];
+  for (const seg of segs) {
+    if (seg.term) { lines.at(-1).push(seg); continue; } // a term never crosses a line break
+    seg.text.split('\n').forEach((text, i) => {
+      if (i) lines.push([]);
+      if (text) lines.at(-1).push({ text });
+    });
+  }
+  const runs = [];
+  for (const line of lines) {
+    const [first, ...rest] = line;
+    const list = !!first && !first.term && first.text.startsWith('• ');
+    let run = runs.at(-1);
+    if (!run || run.list !== list) { run = list ? { list, items: [] } : { list, segs: [] }; runs.push(run); }
+    else if (!list) run.segs.push({ text: '\n' });
+    if (list) run.items.push([{ text: first.text.slice(2) }, ...rest]);
+    else run.segs.push(...line);
+  }
+  return runs;
+}
+
 // Terms in a paragraph of learning text, so a tap can show what they mean:
 // segments [{ text } | { text, term, def }]. First whole-word use of each term
 // only, longest term first, ignoring case. Joining the texts gives the input.
