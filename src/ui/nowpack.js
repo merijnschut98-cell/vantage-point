@@ -33,8 +33,10 @@ const sentence = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // The card on the subject home. Empty until the index is there; `ready` resolves when it is filled.
 export function nowCard(app) {
   const t = app.t;
-  const box = h('div', { class: 'now-home' });
+  // Its place is kept while the pack is on its way: the next step below it does not jump under his thumb.
+  const box = h('div', { class: 'now-home loading' });
   box.ready = open(app).then(({ pack, failed }) => {
+    box.classList.remove('loading');
     if (failed) return;
     const items = visibleItems(pack, app.today());
     if (!items.length) { box.append(h('p', { class: 'muted small now-soon' }, `${t('nowTitle')}: ${t('nowSoon')}`)); return; }
