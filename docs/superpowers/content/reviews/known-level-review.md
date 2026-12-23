@@ -42,7 +42,7 @@ Looked at every screen in light and dark. No sideways scroll, tap targets of 44 
 ## Merging
 
 - Development branch: two conflicts, both simple. `src/core/storage.js`: keep the import from `known.js` and the import with `ALL_SUBJECTS`. `sw.js`: keep both sides of SHELL.
-- `home-b`: merges without conflict. The new start screen picks its lesson through functions that already count a known lesson as done; tried after a passed Basis in three modules.
+- `home-b`: the same two conflicts (it now contains the development branch). The new start screen picks its lesson through functions that already count a known lesson as done; tried after a passed Basis in three modules.
 - `deck-all`: only the development-branch conflicts above. `home-b` and `deck-all` conflict with each other in `scenes.js`, `sw.js` and `tests/perf-subject.test.js`, apart from this branch.
 - After the merge: a lesson marked known still opens as a fresh stack, because its micro lessons are not done. That is intended.
 
