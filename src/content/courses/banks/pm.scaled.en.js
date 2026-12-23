@@ -86,7 +86,7 @@ export default {
       q: 'In the System Demo of iteration 2 the capacity API from the Interfaces team proves too slow for the portal team. What is Sanne’s job as RTE?',
       options: ['Find the owner of the blockage and resolve it or put it with the right manager', 'Make a task list for the Interfaces team with what has to happen this iteration', 'Make the portal team’s objectives uncommitted, so nobody suffers from it', 'Choose with Product Management which features drop out of the ART Backlog'],
       answer: 'Find the owner of the blockage and resolve it or put it with the right manager',
-      why: 'Sanne keeps a list of obstacles, finds the owner and resolves it or puts it with the right manager: she steers on flow, not on tasks or content. Making an objective uncommitted is a decision for the team and does not remove the blockage, and which features drop out is decided by Product Management.',
+      why: 'Sanne keeps a list of obstacles, finds the owner and resolves it or puts it with the right manager: she focuses on flow, not on tasks or content. Making an objective uncommitted is a decision for the team and does not remove the blockage, and which features drop out is decided by Product Management.',
     },
     {
       id: 'b9',

@@ -332,7 +332,7 @@ export default {
           ],
           answer: '270 person-days',
           why: 'Musts typically take no more than 60% of the effort: 0.6 × 450 = 270 person-days.',
-          hint: 'Think of the share of the effort that DSDM allows the Musts.',
+          hint: 'Recall how DSDM protects the end date when estimates turn out too low.',
         },
         {
           q: 'What is the test question for a Must have?',
@@ -348,7 +348,7 @@ export default {
         },
         {
           q: 'Why does a Won’t have this time still go on the list?',
-          hint: 'Think of a wish that is written nowhere: who asks for it again later?',
+          hint: 'Think about what the list is for, besides telling the builders what to make.',
           options: [
             'Because the vendor bills per line on the requirements list',
             'So it is built on its own in the first sprint after go-live',
@@ -360,7 +360,7 @@ export default {
         },
         {
           q: 'What does an MVP for an MES go-live look like?',
-          hint: 'Minimum says small, viable says you can work with it. Can you work with half a process?',
+          hint: 'Test each option on both words behind the letters: minimum and viable.',
           options: [
             'The screens of the new system, but without the reports',
             'The whole process thin but complete, from order to shipment',
@@ -604,7 +604,7 @@ export default {
         },
         {
           q: 'What changes in a fit-to-standard workshop compared with a classic requirements workshop?',
-          hint: 'Turn the order around: what do you show first, before asking for wishes?',
+          hint: 'Read the name of the workshop: what is meant to fit what?',
           options: [
             'Users see the standard working and say why it would not fit',
             'Users write down their wishes in more detail, per screen and per field',
@@ -1336,7 +1336,7 @@ export default {
         },
         {
           q: 'What makes a scripted demo different from an ordinary vendor demo?',
-          hint: 'Scripted means following a script. Who writes it, and for whom is it the same?',
+          hint: 'Think about what makes it hard to compare two ordinary demos.',
           options: [
             'Each vendor shows your scenarios with your data, on one script',
             'The demo is shorter than usual and shows the highlights',
@@ -2041,7 +2041,7 @@ export default {
         },
         {
           q: 'What does go-live mean?',
-          hint: 'It is not about delivering, testing or signing. What changes for the people who do the work?',
+          hint: 'Think of the word live, as in a live broadcast. What counts from that moment?',
           options: [
             'The day the vendor delivers the software and the first licences',
             'The day the first test starts in the new test environment',
@@ -2302,7 +2302,7 @@ export default {
         },
         {
           q: 'What do you do in reconciliation?',
-          hint: 'Think of counting a till at the end of the day: what do you do when it does not match?',
+          hint: 'Think about what the business needs to see before it trusts the new data.',
           options: [
             'Load the data a second time to be sure that it all arrived',
             'Compare the numbers in old and new and explain every difference',
@@ -2460,7 +2460,7 @@ export default {
             'Restoring takes hours and new work is lost then. From the point where that can no longer be done in time, repairing forward is cheaper than going back.',
           ],
           simpler: [
-            'Think of canoeing on the river. Above the rapids you can still paddle back against the current, but not after the bend. Then you make the best of the current and steer on.',
+            'Think of canoeing on the river. Above the rapids you can still paddle back against the current, but not after the bend. Then you make the best of the current and keep steering.',
           ],
           example: {
             kind: 'faded',
@@ -2506,7 +2506,7 @@ export default {
         },
         {
           q: 'On Friday at 18:00 the freeze from the cutover plan starts. What does that mean for the planners and the warehouse?',
-          hint: 'Freeze: what can no longer move, and where?',
+          hint: 'Think about what has to hold still so that the data can be moved safely.',
           options: [
             'The new system goes down once more for a final test round',
             'The partner stops the configuration and test work until the go/no-go',
@@ -2977,7 +2977,7 @@ export default {
         },
         {
           q: 'What does the chain test check?',
-          hint: 'A chain has links. Do you test one of them, or the joins between them?',
+          hint: 'Put the word chain next to each option and ask what it would be a chain of.',
           options: [
             'Whether a whole process runs across all systems',
             'Whether one screen works correctly on its own',
@@ -3218,7 +3218,7 @@ export default {
         },
         {
           q: 'Why run a regression test after a fix?',
-          hint: 'A repair can hit something else. What do you look at besides the fault itself?',
+          hint: 'Compare it with the retest of the defect itself: why would a team need both?',
           options: [
             'To check that the fix itself really works for the defect that was logged',
             'To train the users on the changed screens after the fix',
@@ -3468,7 +3468,7 @@ export default {
         },
         {
           q: 'Why train in a training environment and not on the real system?',
-          hint: 'People make mistakes while learning. Where must those mistakes not end up?',
+          hint: 'Picture a training after go-live, when the real system is running. Which reasons would still hold?',
           options: [
             'Because the real system is too slow when many people log in at once',
             'So practice orders never mix with real ones, on data reset each session',

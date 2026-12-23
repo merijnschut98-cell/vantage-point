@@ -950,7 +950,7 @@ export default {
           why: 'The difference lies in movement on the key words. Speaking louder is not the point and leaves the melody untouched.',
         },
         {
-          hint: 'Think of a page that you go over with a marker. When does the marker stop helping?',
+          hint: 'Say one sentence aloud, first with one strong word, then with five.',
           q: 'Why do you choose only one or two words per sentence for stress?',
           options: [
             'Stress belongs at the very start of a sentence',
@@ -1676,7 +1676,7 @@ export default {
           why: 'An extra breathing place solves the real problem: the stretch is too long for one breath. Breathing in more deeply hardly lengthens it.',
         },
         {
-          hint: 'Think of a habit you do keep, such as brushing your teeth. What makes it so easy?',
+          hint: 'Think of a good intention you gave up on. What did it ask of you each day?',
           q: 'What makes a daily warm-up easy to keep up?',
           options: [
             'Keeping it short and tying it to a fixed place and time',
@@ -1843,7 +1843,7 @@ export default {
           why: 'The exercise is about a calm, long exhale, not about breathing deep or fast. If you feel dizzy or tingly, you go back to ordinary breathing.',
         },
         {
-          hint: 'Think of what the listener needs from you and what your body needs. Which choice gives both without drawing attention to the slip?',
+          hint: 'For each choice, ask what the listener would notice.',
           q: 'In the middle of your update you notice you sound rushed. What is the best restart?',
           kind: 'best',
           options: [
@@ -2105,7 +2105,7 @@ export default {
       title: 'Volume and projection',
       pre: [
         {
-          hint: 'Picture the people right at the back having to follow you. What changes, apart from how loud?',
+          hint: 'Test each option on the person furthest from you: what would they catch?',
           q: 'You have to reach a small hall with your voice. What helps most?',
           options: [
             'Shouting until the back row hears you',

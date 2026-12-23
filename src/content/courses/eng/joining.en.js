@@ -3078,7 +3078,7 @@ export default {
             'Yield-controlled tightening',
           ],
           answers: ['Torque-angle tightening', 'Yield-controlled tightening'],
-          why: 'Torque-angle and yield-controlled tightening steer on stretch and depend less on friction. An impact wrench and feel are coarser than torque with estimated friction.',
+          why: 'Torque-angle and yield-controlled tightening go by stretch and depend less on friction. An impact wrench and feel are coarser than torque with estimated friction.',
         },
         {
           q: 'A quality engineer finds that the preload of a joint scatters twice as much as the design assumed. What is the risk?',

@@ -64,8 +64,8 @@ new version during a lesson waits and the page reloads on home; on home it reloa
 `if (swContainer() && location.protocol !== 'file:') {`. Built in a scratch merge: 105 tests of swboot, sw, swupdate, swrescue, shell,
 lazycsp and shareddevice pass, all three cases start, and both update paths work. One thing for that branch:
 `src/core/swrescue.js` reads `navigator.serviceWorker` unguarded in its timer, so a browser that throws logs one uncaught
-"blocked" error two seconds after the start. Harmless (the app has started); a try around it would silence it. The repair
-applies on the merge too.
+"blocked" error two seconds after the start. Harmless (the app has started); a try around it would silence it. The first
+version of the repair (before findings 4 and 6 were added) applied cleanly on the merge.
 
 **Segmented.** Settings and the welcome in the real app at 320, 360, 390, 768 and 1280 px, text 100 and 150 percent (the app's sizes are px, so the size
 tokens were scaled), both languages. At 100 percent nothing changes. At 150 percent Settings went 44 px over at 320 and 4 px at 360;
@@ -78,6 +78,9 @@ tried as loose copies.
 them. Worth adding to `e2e/look.mjs`, which already opens 320x640: (a) Settings with the `--text-*` tokens at 150 percent, no sideways
 scroll; (b) a picture lesson, for example `pm.approach.toolfamilies` part 2: smallest text 11 px or more and the drawing inside its card; (c) scrollY 0
 at the end of a non-reel lesson.
+
+**With the repair applied on the tip.** 15 touched and related test files: 378 tests, 376 pass, 2 skipped, 0 fail. `e2e/look.mjs`: 51 ok, exit 0.
+`e2e/micro.mjs`: 34 ok, exit 0.
 
 ## Not checked
 
