@@ -1079,3 +1079,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review of term group 1 | sonnet | 32 | 10.1 min | 229k | 39 of 120 hints still gave the answer; 86 replacements |
 | 2026-12-23 | review of bullet graph and second axis | opus | 30 | 10.3 min | 207k | 2 medium, 5 low; diff applied |
 | 2026-12-23 | queue of small app faults | sonnet | 72 | 40.0 min | 288k | 5 of 6 repaired, 1 not reproduced; in opus review |
+| 2026-12-23 | review of term group 4 | sonnet | - | - | - | 49 of 98 hints gave the answer; 102 replacements |

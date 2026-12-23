@@ -8,7 +8,13 @@ Merge after the replacements below. Structure, keys and safety sentences are sou
 
 ## Checks
 
-CHECKS
+| Check | Tip | Tip + replacements |
+|---|---|---|
+| `node src/content/courses/validate.js` | passed | passed |
+| `scripts/lintquestions.js` total | 460 | 460 |
+| 21 content, lesson, micro, hint, film, picture and SHELL test files | pass | pass |
+| `containsAnswer` on all own hints in the seven modules | not run | 0 of 250 |
+| Every Old found exactly once, new hints at most 25 words | | yes |
 
 ## 1. Structure
 
