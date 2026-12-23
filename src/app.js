@@ -47,6 +47,7 @@ import { renderGlossary } from './ui/glossary.js';
 import { renderApply } from './ui/apply.js';
 import { renderListenback } from './ui/listenback.js';
 import { renderModule } from './ui/modulescreen.js';
+import { renderLevelCheck } from './ui/levelcheck.js';
 import { renderBadges } from './ui/badges.js';
 
 const SCREENS = {
@@ -65,6 +66,7 @@ const SCREENS = {
   lesson: renderLesson,
   due: renderDue,
   test: renderTest,
+  known: renderLevelCheck,
   situation: renderSituation,
   glossary: renderGlossary,
   apply: renderApply,

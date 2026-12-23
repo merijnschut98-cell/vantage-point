@@ -11,7 +11,7 @@ import { medalFor, newMedals, awardFlair, titleFor } from '../src/core/flair.js'
 import { nextCourseLesson, lessonEndNext, courseTodayPick } from '../src/core/course.js';
 import { newLookBacks } from '../src/core/lookback.js';
 import { pickableModules } from '../src/core/realweek.js';
-import { REEL_MODULES, reelOn } from '../src/core/reel.js';
+import { reelOn } from '../src/core/reel.js';
 import { defaultState } from '../src/core/storage.js';
 import pmOpeners from '../src/content/courses/openers.pm.js';
 import { ENTRY, pmPerformAt, shippedIn } from './fixtures/pm-perform-at.js';
@@ -99,12 +99,13 @@ test('while it retires, pm.perform has no level-up moment', () => {
   // It is not in the reel; noteLevelUp itself does not ask whether a module is retiring.
   assert.equal(reelOn('pm.perform'), false);
   assert.equal(noteLevelUp(pmState(modulesWith(ret), [lessonId]), after, { meta, moduleId: 'pm.perform', lessonId }), after);
-  REEL_MODULES.push('pm.perform');
+  const entry = MODULES.find((m) => m.id === 'pm.perform');
+  entry.parts = { [lessonId]: ['a'] }; // as if it were split: the deck would have it
   try {
     const app = { state: markLevelUpPending(after, 'pm.perform') };
     assert.equal(levelUpStep(app, { meta, subject: 'pm', moduleId: 'pm.perform', reached: true }), null);
     assert.ok(levelUpStep(app, { meta: { ...meta, retiring: false }, subject: 'pm', moduleId: 'pm.perform', reached: true }), 'the same without the flag');
-  } finally { REEL_MODULES.pop(); }
+  } finally { delete entry.parts; }
 });
 
 test('after wave 1 the four openers of pm.perform go: left in, the validator reports them', () => {
