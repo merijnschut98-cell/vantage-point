@@ -37,8 +37,8 @@
 // artefact the lesson teaches and a term of its glossary: pm.stuck.facts
 // (triangulation, decision log), pm.lead.feedback and .listen (SBI, active listening),
 // pm.negotiate.batna and .interests (BATNA, fair standard),
-// pm.outside.phasequestions and .disagree, perf.kpis.tree and pm.perform.board. Terms
-// come from the field's lessons (the kit's field mode, films/_kit/build-film.mjs); the
+// pm.outside.phasequestions and .disagree, perf.kpis.tree and perf.dashboards.board (the two last
+// moved to Prestaties; their terms are no longer served, see restoreToolLinks). Terms come from the field's lessons (the kit's field mode, films/_kit/build-film.mjs); the
 // kit holds the film to its road (every module named in a caption of its own scene,
 // in the order of the road, explained in two beats and lit, ending on the map with
 // the field's places lit), to the narration guard and to the label fit.
@@ -113,13 +113,13 @@ has('pm.outside.phasequestions', ['question set is a short, fixed list'], 'en');
 has('pm.outside.disagree', ['kun je de inhoud niet beoordelen, maar wel het besluit structureren', 'beslissen op senioriteit, op wie het hardst praat', 'Second opinion Een onafhankelijke kijk']);
 has('pm.outside.disagree', ['can’t judge the content, but you can structure the decision', 'deciding by seniority, by who talks loudest', 'Second opinion An independent'], 'en');
 // s6 perform: a few numbers, a KPI tree down to a team's numbers, a performance board; a wall of numbers nobody reads
-// The first two lessons moved to Prestaties (perf id move); their words are checked where they stand now.
+// These lessons moved to Prestaties (perf id move); their words are checked where they stand now.
 has('perf.kpis.steer', ['Een muur van veertig cijfers wordt vooral gelezen']);
 has('perf.kpis.steer', ['A wall of forty is mostly read'], 'en');
 has('perf.kpis.tree', ['Een driverboom heet ook wel een KPI-boom']);
 has('perf.kpis.tree', ['A driver tree is also called a KPI tree'], 'en');
-has('pm.perform.board', ['het prestatiebord bij de eigen werkplek van het team']);
-has('pm.perform.board', ['performance board at the team’s own area'], 'en');
+has('perf.dashboards.board', ['het prestatiebord bij de eigen werkplek van het team']);
+has('perf.dashboards.board', ['performance board at the team’s own area'], 'en');
 
 // ---------------------------------------------------------------- the world (hall B, as the pilot)
 const W = 640;
@@ -299,7 +299,7 @@ const spec = {
       id: 's6', level: 1, dur: DURS[5], still: 0.9, title: { nl: 'Sturen op prestaties', en: 'Performance management' },
       beats: [
         { nl: 'Het laatste station is Sturen op prestaties: lijn 3 draait, en je stuurt op een paar cijfers.', en: 'The last station is Performance management: line 3 runs, and you steer on a few numbers.', focus: ['st-perform', 'for', 'line3', 'crew', 'teamlead'] },
-        { nl: 'Je gebruikt een KPI-boom en een {t:Prestatiebord|prestatiebord}.', en: 'You use a KPI tree and a {t:Performance board|performance board}.', ...TOOLCUE('KPI-boom', 'Prestatiebord') },
+        { nl: 'Je gebruikt een KPI-boom en een prestatiebord.', en: 'You use a KPI tree and a performance board.', ...TOOLCUE('KPI-boom', 'Prestatiebord') },
         { nl: 'Zonder dit krijg je een muur vol cijfers die niemand leest.', en: 'Without this you get a wall of numbers nobody reads.', focus: 'without' },
       ],
     },
@@ -371,8 +371,8 @@ const SAY = [
   [ // s6 perform
     { nl: 'Het laatste station is Sturen op prestaties. Lijn 3 draait, en je stuurt op een paar cijfers.',
       en: 'The last station is Performance management. Line 3 is running, and you steer on a few numbers.' },
-    { nl: 'Je gebruikt een KPI-boom en een {t:Prestatiebord|prestatiebord}.',
-      en: 'You use a KPI tree and a {t:Performance board|performance board}.' },
+    { nl: 'Je gebruikt een KPI-boom en een prestatiebord.',
+      en: 'You use a KPI tree and a performance board.' },
     { nl: 'Zonder dit krijg je een muur vol cijfers die niemand leest.',
       en: 'Without this you get a wall of numbers nobody reads.' },
   ],
@@ -406,33 +406,44 @@ const SAY = [
   const total = spec.scenes.reduce((a, s) => a + s.dur, 0);
   if (total > 300) throw new Error(`film is ${total} s, over 300`);
 }
-// "KPI-boom" was a term of the KPI tree lesson, which moved to perf.kpis and so is no longer one the field serves.
-// The published caption of s6 still carries the link (it lights the KPI-boom chip; the spoken line has none), and the
-// film has not been rendered again. So the resolved beat gets it back: for the stills below and for the page.
-function restoreKpiLink(resolved) {
+// "KPI-boom" and "prestatiebord" were terms of lessons that moved to Prestaties and so are no longer terms the field
+// serves. The published caption of s6 still carries both links (they light the two chips; the spoken lines have none),
+// and the film has not been rendered again. So the resolved beat gets them back: for the stills below and for the page.
+const TOOL_LINKS = [
+  { c: 't1', k: 'pm.perform.tree#0', nl: 'KPI-boom', en: 'KPI tree' },
+  { c: 't2', k: 'pm.perform.board#1', nl: 'prestatiebord', en: 'performance board' },
+];
+function restoreToolLinks(resolved) {
   const beat = resolved.scenes[5].beats[1];
-  const link = (lang, word) => {
-    const [first, ...rest] = beat.seg[lang];
-    const [head, tail, more] = first.split(word);
-    assert(tail !== undefined, `the caption of s6 no longer says ${word}`);
-    assert(more === undefined, `the caption of s6 says ${word} more than once`);
-    beat.seg[lang] = [head, { t: word, c: 't1', k: 'pm.perform.tree#0', ...(lang === 'nl' ? { en: 'KPI tree' } : {}) }, tail, ...rest];
-    // the narration keeps the word as a piece of its own, as the published page has it
-    if (!beat.say) return; // the stills are set before the narration is added
-    const [said, ...after] = beat.say[lang];
-    const [a, b, again] = said.split(word);
-    assert(b !== undefined && again === undefined, `the narration of s6 no longer says ${word} exactly once`);
-    beat.say[lang] = [a, word, b, ...after];
-  };
-  link('nl', 'KPI-boom');
-  link('en', 'KPI tree');
-  assert(beat.text.nl.includes('KPI-boom') && beat.cues.includes('t1'), 'the text or the first cue of s6 is no longer the KPI-boom');
-  beat.text.nl = beat.text.nl.replace('KPI-boom', 'KPI-boom (KPI tree)');
+  for (const lang of ['nl', 'en']) {
+    const [first, ...others] = beat.seg[lang];
+    assert(typeof first === 'string' && !others.length, `the caption of s6 is no longer one piece of plain text (${lang})`);
+    const [said, ...after] = beat.say ? beat.say[lang] : []; // the stills are set before the narration is added
+    let rest = first, spoken = said;
+    const seg = [], say = [];
+    for (const link of TOOL_LINKS) {
+      const word = link[lang];
+      const [head, tail, more] = rest.split(word);
+      assert(tail !== undefined && more === undefined, `the caption of s6 no longer says ${word} exactly once`);
+      seg.push(head, { t: word, c: link.c, k: link.k, ...(lang === 'nl' ? { en: link.en } : {}) });
+      rest = tail;
+      if (spoken === undefined) continue;
+      // the narration keeps each word as a piece of its own, as the published page has it
+      const [a, b, again] = spoken.split(word);
+      assert(b !== undefined && again === undefined, `the narration of s6 no longer says ${word} exactly once`);
+      say.push(a, word);
+      spoken = b;
+    }
+    beat.seg[lang] = [...seg, rest];
+    if (beat.say) beat.say[lang] = [...say, spoken, ...after];
+  }
+  assert(TOOL_LINKS.every((l) => beat.text.nl.includes(l.nl) && beat.cues.includes(l.c)), 'the text or a cue of s6 no longer names its two tools');
+  for (const l of TOOL_LINKS) beat.text.nl = beat.text.nl.replace(l.nl, `${l.nl} (${l.en})`);
 }
 // Each beat's still (reduced motion) sits late in its own share of the scene.
 {
   const resolved = resolveFilm(spec, lessons);
-  restoreKpiLink(resolved);
+  restoreToolLinks(resolved);
   resolved.scenes.forEach((rs, si) => {
     const st = beatStarts(rs, 'nl');
     spec.scenes[si].beats.forEach((b, bi) => {
@@ -496,11 +507,11 @@ const label = {
 
 const { data, out } = await defineFilm(spec, { svg, script: stageScript, css, kitCss: k.ISO_CSS, label });
 
-// The page is written without the KPI-boom link (see restoreKpiLink): put the same beat in it.
+// The page is written without the two tool links (see restoreToolLinks): put the same beat in it.
 {
   const beat = data.scenes[5].beats[1];
   const before = JSON.stringify(beat);
-  restoreKpiLink(data);
+  restoreToolLinks(data);
   const page = readFileSync(out, 'utf8');
   assert(page.includes(before), 'the built page does not hold the caption of s6 as it was resolved');
   writeFileSync(out, page.replace(before, () => JSON.stringify(beat)));
