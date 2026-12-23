@@ -259,7 +259,7 @@ export const VOICE_KINDS = ['read', 'hold', 'glide', 'free', 'shadow', 'reply'];
 export const VOICE_LINES = [1, 3];
 export const VOICE_LINE_CHARS = 160;
 export const VOICE_MEASURES = ['pauses', 'pace', 'phrases', 'pitch', 'volume', 'endings', 'phonation'];
-export const VOICE_CHECKS = ['calmPace', 'pauseAtMarks', 'pauseAtKey', 'fewFillers', 'wholePhrases', 'slowKey', 'twoCounts', 'clearEnd', 'heardBack', 'steadyTone', 'keyWord', 'fallEnd', 'lowerSlower', 'moreMelody', 'easyBreath', 'breathAtPauses', 'calmStart', 'frontHum', 'clearWords', 'strongEnd', 'carries', 'fitsRoom', 'together', 'coreFirst', 'thenQuiet', 'noShrink', 'heldLine'];
+export const VOICE_CHECKS = ['calmPace', 'pauseAtMarks', 'pauseAtKey', 'fewFillers', 'wholePhrases', 'slowKey', 'twoCounts', 'clearEnd', 'heardBack', 'steadyTone', 'keyWord', 'fallEnd', 'lowerSlower', 'moreMelody', 'easyBreath', 'breathAtPauses', 'calmStart', 'frontHum', 'clearWords', 'strongEnd', 'carries', 'fitsRoom', 'together', 'coreFirst', 'thenQuiet', 'noShrink', 'heldLine', 'oneRequest'];
 export const VOICE_COMPARE = ['previous', 'baseline', 'none'];
 export const VOICE_SECONDS = [5, 120];
 

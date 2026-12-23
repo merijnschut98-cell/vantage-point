@@ -43,6 +43,12 @@ test('the line on the module screen: from silver on, with the step that is still
   assert.ok(button(rated, t('spokenRecordAgain')));
 });
 
+test('the result of a test good enough for gold has the way to the recording; other results do not', async () => {
+  const css = (await import('node:fs')).readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  for (const sel of [/\.voice-check \.btn\[aria-pressed='true'\]::before \{ content: '\\2713/, /\.spoken-scale \.btn\[aria-pressed='true'\]::after \{ content: '\\2713/]) assert.match(css, sel, 'chosen is visible without colour');
+  for (const lang of ['nl', 'en']) for (const k of ['spokenRecord', 'spokenTitle', 'testGoldRecording', 'testGoldRecordingLater', 'spokenNeedRecord']) assert.doesNotMatch(translator(lang)(k), /modulestuk|module piece/);
+});
+
 test('without a microphone: say it aloud, check yourself, rate; the rating is stored and gold follows', async () => {
   const app = appWith(stateWith({ best: 95 }));
   const root = document.createElement('div');

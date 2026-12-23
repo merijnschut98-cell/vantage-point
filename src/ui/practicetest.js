@@ -317,7 +317,10 @@ export function renderTest(app, params, root) {
     const weak = weakSpec ? testStatus(app.state, meta, weakSpec) : null;
     main.replaceChildren(card,
     ...(weak && weak.open ? [h('button', { class: 'btn btn-primary btn-big', onclick: () => app.go('test', { subject, moduleId, testId: weak.id, from: params.from === FROM_MODULE ? FROM_MODULE : undefined }) }, t('testWeakestBtn'))] : []),
-    h('button', { class: `btn ${weak && weak.open ? 'btn-ghost' : 'btn-primary btn-big'}`, onclick: exit }, t('backToCourse')));
+    h('button', { class: `btn ${weak && weak.open ? 'btn-ghost' : 'btn-primary btn-big'}`, onclick: exit }, t('backToCourse')),
+    // Good enough for gold, and only the recording is open: the way there, small.
+    ...(spec.final && res.gold && goldSteps(app.state, meta).spoken && storedMedal(app.state, subject, moduleId) === 'silver'
+      ? [h('button', { class: 'btn btn-quiet small', onclick: () => app.go('piece', { subject, moduleId }) }, ico('mic'), ' ', t('spokenRecord'))] : []));
     // The result starts at the top (the review card above it was long), and a keyboard or
     // screen reader user lands on its heading instead of the page body.
     const head = main.querySelector('.test-done .card-title');

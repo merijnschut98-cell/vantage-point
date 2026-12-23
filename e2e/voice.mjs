@@ -339,7 +339,49 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
   await ctx.close();
 }
 
+// 6. An ordinary round (from home) with a recording: hidden while it listens closes the microphone and the round starts
+// again with the reason. The recogniser is a stand-in, the recorder's microphone is Chromium's fake one.
+{
+  const ctx = await fakeMic.newContext({ viewport: { width: 360, height: 760 }, serviceWorkers: 'block', permissions: ['microphone'] });
+  await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'speak' }, settings: { lang: 'nl', mode: 'speak', record: true } })); } catch {}`);
+  await ctx.addInitScript(counting);
+  await ctx.addInitScript(() => {
+    window.__listening = 0;
+    window.SpeechRecognition = window.webkitSpeechRecognition = class {
+      start(track) { if (track && track.readyState === 'ended') throw new DOMException('ended', 'InvalidStateError'); if (!this.on) { this.on = true; window.__listening++; } }
+      stop() { if (!this.on) return; this.on = false; window.__listening--; setTimeout(() => this.onend && this.onend(), 0); }
+      abort() { this.stop(); }
+    };
+  });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`[round] ${e.message}`));
+  await page.goto(server.base);
+  await page.waitForFunction(() => window.__app);
+  await page.locator('.quick-btn').click();
+  const go = async () => {
+    await page.locator('.screen.round .sticky-cta .btn-primary').click();
+    await page.waitForFunction(() => window.__liveTracks > 0);
+    const now = page.getByRole('button', { name: 'Ik ben er klaar voor' });
+    for (let i = 0; i < 40 && !(await page.evaluate(() => window.__listening)); i++) { if (await now.count()) await now.click(); await page.waitForTimeout(100); }
+  };
+  await go();
+  check(await page.evaluate(() => window.__listening) === 1, 'round: it listens');
+  await hide(page, 'hidden');
+  await page.waitForTimeout(300);
+  check(await page.evaluate(() => window.__listening) === 0 && await page.evaluate(() => window.__liveTracks) === 0, 'round: recogniser and microphone closed when hidden');
+  await hide(page, 'visible');
+  check(await page.locator('.screen.round .note', { hasText: 'naar de achtergrond' }).count() === 1, 'round: back at its start with the reason');
+  check((await page.evaluate(() => window.__app.state.history.length)) === 0, 'round: nothing was scored');
+  await noOverflow(page, 'round after hiding');
+  await go();
+  check(await page.evaluate(() => window.__listening) === 1, 'round: it can start again');
+  await page.evaluate(() => window.__app.go('home'));
+  await page.waitForTimeout(300);
+  check(await page.evaluate(() => window.__liveTracks) === 0, 'round: closed on leaving');
+  await ctx.close();
+}
+
 await fakeMic.close();
 server.stop();
 if (errors.length) { console.log('FAIL\n' + errors.join('\n')); process.exit(1); }
-console.log('ok   voice part: zero requests with a fake mic, numbers-only log, mic released, take revoked; mic refused falls back; Speaking home and module at 320, 360, 390 px; module piece');
+console.log('ok   voice part: zero requests with a fake mic, numbers-only log, mic released, take revoked; mic refused falls back; Speaking home and module at 320, 360, 390 px; module piece; an ordinary round hidden while it listens');
