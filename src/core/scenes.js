@@ -1,5 +1,5 @@
 // Lesson paintings (gouache, 960x640 WebP). sceneFor falls back lesson -> module -> mountain.
-// Add a scene here and to SHELL in sw.js. eng.process buffers and debottleneck follow.
+// Add a scene here and to SHELL in sw.js. eng.spc patterns and programme follow.
 export const SCENES = Object.freeze({
   'eng.gridbasics.backbone': 'brand/scenes/eng.gridbasics.backbone.webp',
   'eng.gridbasics.balance': 'brand/scenes/eng.gridbasics.balance.webp',
@@ -63,6 +63,22 @@ export const SCENES = Object.freeze({
   'eng.quality.controlplan': 'brand/scenes/eng.quality.controlplan.webp',
   'eng.process.scheduling': 'brand/scenes/eng.process.scheduling.webp',
   'eng.process.scaleup': 'brand/scenes/eng.process.scaleup.webp',
+  'eng.spc.charts': 'brand/scenes/eng.spc.charts.webp',
+  'eng.spc.limits': 'brand/scenes/eng.spc.limits.webp',
+  'eng.spc.uncertainty': 'brand/scenes/eng.spc.uncertainty.webp',
+  'eng.spc.attribute': 'brand/scenes/eng.spc.attribute.webp',
+  'eng.spc.msa': 'brand/scenes/eng.spc.msa.webp',
+  'eng.spc.measerror': 'brand/scenes/eng.spc.measerror.webp',
+  'eng.process.debottleneck': 'brand/scenes/eng.process.debottleneck.webp',
+  'eng.process.buffers': 'brand/scenes/eng.process.buffers.webp',
+  'eng.spc.tampering': 'brand/scenes/eng.spc.tampering.webp',
+  'eng.spc.floor': 'brand/scenes/eng.spc.floor.webp',
+  'eng.spc.capspec': 'brand/scenes/eng.spc.capspec.webp',
+  'eng.spc.nonnormal': 'brand/scenes/eng.spc.nonnormal.webp',
+  'eng.spc.ppk': 'brand/scenes/eng.spc.ppk.webp',
+  'eng.spc.capread': 'brand/scenes/eng.spc.capread.webp',
+  'eng.spc.shortrun': 'brand/scenes/eng.spc.shortrun.webp',
+  'eng.spc.smallshift': 'brand/scenes/eng.spc.smallshift.webp',
 });
 
 export const FALLBACK_SCENE = 'brand/mountain.webp';

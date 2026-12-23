@@ -4,7 +4,7 @@ One primer per Gemini chat, then one short request per picture. The primer fixes
 
 ## Where you are (update after every batch)
 
-**Next time, start here:** open a new Gemini chat, paste the Primer below (with `wolf-sit.png` attached), wait for "Ready", paste the scene line from "Lesson paintings", then send **Scene – eng.process.buffers**, then **Scene – eng.process.debottleneck**. After that, continue with eng.spc.
+**Next time, start here:** open a new Gemini chat, paste the Primer below (with `wolf-sit.png` attached), wait for "Ready", paste the scene line from "Lesson paintings", then send **Scene – eng.spc.patterns**, then **Scene – eng.spc.programme**. After that, continue with perf.data, because Prestaties goes live from January, and then eng.reliability.
 
 | Batch | Status |
 |---|---|
@@ -12,9 +12,9 @@ One primer per Gemini chat, then one short request per picture. The primer fixes
 | Scenes eng.gridbasics: 16 of 16 | done 21 Dec, in `brand/scenes/` (sources in `docs/superpowers/specs/look-and-feel/scenes/`) |
 | Scenes eng.flow: 16 of 16 | done 21 Dec |
 | Scenes eng.quality: 16 of 16 | done 23 Dec |
-| Scenes eng.process: 14 of 16 | done 23 Dec |
-| Scenes eng.process.buffers, eng.process.debottleneck | **next** |
-| Scenes eng.spc (16) | prompts ready, not started |
+| Scenes eng.process: 16 of 16 | done 23 Dec |
+| Scenes eng.spc: 14 of 16 | done 23 Dec |
+| Scenes eng.spc.patterns, eng.spc.programme | **next** |
 | Scenes eng.reliability (16) | prompts ready, not started |
 | Scenes perf.data (16) | prompts ready, not started |
 | Scenes perf.kpis (16) | prompts ready, not started |
@@ -138,7 +138,7 @@ Check: as above.
 |---|---|
 | types (done) | A row of large stainless steel batch vessels with manways and a catwalk in a bright process hall. |
 | diagrams (done) | A chemical plant seen from a low hill: pipe racks, tanks and a stack in morning haze. |
-| **buffers (next)** | Two large cylindrical storage tanks standing between a process building and a pipe rack. |
+| buffers (done) | Two large cylindrical storage tanks standing between a process building and a pipe rack. |
 | continuous (done) | A stainless steel pipe with a glass sight section where creamy white liquid meets a pink liquid. |
 | variables (done) | A close view of a pump skid with a pressure gauge dial, a thermometer well and a small flow meter on the pipe, no readable markings. |
 | loops (done) | A pneumatic control valve on a pipe in the foreground, the pipe running far away to a sensor in the distance. |
@@ -151,7 +151,7 @@ Check: as above.
 | batch (done) | A tall stainless steel tank on legs with a bottom discharge valve above a row of waiting barrels. |
 | scaleup (done) | A small glass laboratory flask on a bench in the foreground, a huge stainless steel tank looming in the soft background. |
 | scheduling (done) | A cleaned, empty mixing tank with its hatch open and a hose lying on a wet floor beside it. |
-| **debottleneck (next)** | A pipe rack where one pipe narrows to a much smaller diameter between two wide sections, utility lines alongside. |
+| debottleneck (done) | A pipe rack where one pipe narrows to a much smaller diameter between two wide sections, utility lines alongside. |
 
 Check: as above.
 
@@ -159,22 +159,22 @@ Check: as above.
 
 | Lesson | Request |
 |---|---|
-| measerror | A cloth tape measure lying across a rough-sawn oak plank in a carpenter's workshop, a pencil and some sawdust beside it, no readable markings. |
-| msa | A coordinate measuring machine in a quiet glass-walled metrology room, its probe hovering over one small machined part on the granite table. |
-| attribute | A bright inspection booth with a ring lamp above a table, a row of painted door handles laid out and a few set aside in a bin. |
-| uncertainty | A tensile testing machine with a snapped test bar still in its grips, a tray of other broken bars on the table beside it. |
-| limits | A straight polder drainage ditch with a low grass dike path on each bank, calm water running between them to the horizon. |
-| charts | A conveyor of plastic bottle caps with five consecutive caps resting in a small sample tray at the side of the belt. |
-| smallshift | A rain barrel at the corner of a brick barn, filled to the brim, a thin trickle from the downpipe just starting to run over. |
-| shortrun | A lathe with a bar feeder, a trolley beside it holding several small bins, each with a different kind of turned part. |
-| capread | A small car parked in a narrow brick garage, both wing mirrors almost touching the walls, soft light from the open door. |
-| ppk | A stone harbour wall at low tide, dark waterline marks at many different heights on the stones, a few boats resting on the mud below. |
-| nonnormal | A conical gravel heap leaning against a concrete quarry wall, steep on one side with a long thin spill trailing away across the yard. |
-| capspec | A goods-in bay with sealed crates stacked on pallets, one sample crate opened on a bench and a pallet jack parked beside it. |
-| floor | A chute dropping finished parts into a nearly full steel crate beside a machine, a second empty crate waiting next to it. |
-| tampering | A heavy brass handwheel on a lathe slide with a blank dial, its rim worn bright and streaked with oil, as if turned too often. |
-| patterns | A ploughed Dutch field with furrows running to the horizon in regular waves, one stretch shifted sideways from the rest. |
-| programme | A factory notice board by a hall door, old sheets curling at the corners under a layer of dust, nothing legible on them. |
+| measerror (done) | A cloth tape measure lying across a rough-sawn oak plank in a carpenter's workshop, a pencil and some sawdust beside it, no readable markings. |
+| msa (done) | A coordinate measuring machine in a quiet glass-walled metrology room, its probe hovering over one small machined part on the granite table. |
+| attribute (done) | A bright inspection booth with a ring lamp above a table, a row of painted door handles laid out and a few set aside in a bin. |
+| uncertainty (done) | A tensile testing machine with a snapped test bar still in its grips, a tray of other broken bars on the table beside it. |
+| limits (done) | A straight polder drainage ditch with a low grass dike path on each bank, calm water running between them to the horizon. |
+| charts (done) | A conveyor of plastic bottle caps with five consecutive caps resting in a small sample tray at the side of the belt. |
+| smallshift (done) | A rain barrel at the corner of a brick barn, filled to the brim, a thin trickle from the downpipe just starting to run over. |
+| shortrun (done) | A lathe with a bar feeder, a trolley beside it holding several small bins, each with a different kind of turned part. |
+| capread (done) | A small car parked in a narrow brick garage, both wing mirrors almost touching the walls, soft light from the open door. |
+| ppk (done) | A stone harbour wall at low tide, dark waterline marks at many different heights on the stones, a few boats resting on the mud below. |
+| nonnormal (done) | A conical gravel heap leaning against a concrete quarry wall, steep on one side with a long thin spill trailing away across the yard. |
+| capspec (done) | A goods-in bay with sealed crates stacked on pallets, one sample crate opened on a bench and a pallet jack parked beside it. |
+| floor (done) | A chute dropping finished parts into a nearly full steel crate beside a machine, a second empty crate waiting next to it. |
+| tampering (done) | A heavy brass handwheel on a lathe slide with a blank dial, its rim worn bright and streaked with oil, as if turned too often. |
+| **patterns (next)** | A ploughed Dutch field with furrows running to the horizon in regular waves, one stretch shifted sideways from the rest. |
+| **programme (next)** | A factory notice board by a hall door, old sheets curling at the corners under a layer of dust, nothing legible on them. |
 
 Check: as above.
 
