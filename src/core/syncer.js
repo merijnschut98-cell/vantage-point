@@ -32,8 +32,9 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
     const merged = mergeStates(getState(), pulled.state);
     const changed = JSON.stringify(merged) !== JSON.stringify(getState());
     if (changed) setState(merged);
+    // Not `merged`: setState may have added what the merge earned (badges, medals), and that belongs in the row too.
     const mine = toSend();
-    const pushed = await cloud.push(merged);
+    const pushed = await cloud.push(getState());
     if (!pushed.ok) {
       st.error = pushed.error;
       if (pushed.error === 'account') onAccount(pushed.email);
@@ -58,7 +59,8 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
       if (timer) cancel(timer);
       timer = schedule(async () => {
         timer = null;
-        await this.syncNow();
+        // A sync that is still running may have sent the state from before this change: then one more follows.
+        await this.restored();
       }, PUSH_DELAY);
     },
     // The state was replaced by an older one (a restored backup): merge it with the cloud now, after the

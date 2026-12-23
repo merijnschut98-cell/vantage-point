@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createCloud, sameAccount, cleanCode } from '../src/core/cloud.js';
+import { authFetch, createCloud, sameAccount, cleanCode } from '../src/core/cloud.js';
 
 // A tiny stand-in for the Supabase client: one user, one row.
 function fakeSupabase({ user = { id: 'u1', email: 'm@example.com' }, row = null, fail = false, verifyResult = { data: { session: null }, error: null } } = {}) {
@@ -163,4 +163,16 @@ test('too many login emails is its own error, so the app can say when to try aga
   const res = await cloudWith(fake).signIn('a@b.nl');
   assert.equal(res.ok, false);
   assert.equal(res.error, 'rate');
+});
+
+// The real SDK drops the stored session on any other answer to a refresh, and then sync is off until a new code.
+test('a refresh that meets a broken server is a 503 for the SDK; a refused refresh token passes', async (t) => {
+  const url = 'https://x.supabase.co/auth/v1/token?grant_type=refresh_token';
+  const answer = (status, type) => { t.mock.method(globalThis, 'fetch', async () => new Response('{}', { status, headers: { 'content-type': type } })); };
+  for (const [status, type, expected] of [[500, 'application/json', 503], [522, 'text/html', 503], [429, 'application/json', 503], [403, 'text/html', 503], [400, 'application/json', 400], [403, 'application/json', 403], [200, 'application/json', 200]]) {
+    answer(status, type);
+    assert.equal((await authFetch(url, {})).status, expected, `${status} ${type}`);
+  }
+  answer(500, 'application/json');
+  assert.equal((await authFetch('https://x.supabase.co/rest/v1/progress', {})).status, 500, 'only a refresh');
 });

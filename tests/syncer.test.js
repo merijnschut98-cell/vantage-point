@@ -243,3 +243,34 @@ test('a restore during a sync that brought something in still reports a change',
   assert.equal((await running).changed, true);
   assert.equal((await after).changed, true);
 });
+
+test('what the merge earned on this device goes to the row in the same sync', async () => {
+  const s = { state: { ...defaultState(), xp: 10 }, row: { ...defaultState(), xp: 50 } };
+  const syncer = createSyncer({
+    cloud: { pull: async () => ({ ok: true, state: s.row }), push: async (x) => { s.row = x; return { ok: true }; } },
+    getState: () => s.state,
+    setState: (x) => { s.state = { ...x, badges: { packRunner: 5 } }; }, // as app.js does through afterSync
+  });
+  await syncer.syncNow();
+  assert.deepEqual(s.row.badges, { packRunner: 5 });
+});
+
+test('a change during a slow sync is synced by its own timer', async () => {
+  const s = { state: { ...defaultState(), xp: 10 }, row: null };
+  let release;
+  let fire;
+  const cloud = {
+    pull: async () => ({ ok: true, state: s.row }),
+    push: async (x) => { if (!release) await new Promise((r) => { release = r; }); s.row = x; return { ok: true }; },
+  };
+  const syncer = createSyncer({ cloud, getState: () => s.state, setState: (x) => { s.state = x; }, schedule: (fn) => { fire = fn; return 1; }, cancel: () => {} });
+  const running = syncer.syncNow();
+  while (!release) await new Promise((r) => setImmediate(r));
+  s.state = { ...s.state, xp: 99 };
+  syncer.changed();
+  const timer = fire();
+  release();
+  await running;
+  await timer;
+  assert.equal(s.row.xp, 99);
+});

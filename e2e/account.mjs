@@ -4,7 +4,7 @@
 // Sections: a login link in the address bar does nothing (signed out and signed in); the code field survives a page
 // that was thrown away; a wrong code; resend after the wait; another address; a device that already syncs; a device
 // whose session is for another address than its syncEmail (nothing read or written before a yes).
-// Restore: with cfg.keepRow the fake keeps one row (localStorage '__fakeRow'); cfg.offline, cfg.selectFailOnce and
+// Restore: with cfg.keepRow the fake keeps one row (localStorage '__fakeRow'); cfg.offline, cfg.selectFailOnce, cfg.upsertDelayMs and
 // cfg.selectDelayMs break or slow the service, cfg.noRefresh is an expired token without a network. A restored backup is merged with that row, never pushed over it.
 // Run: node e2e/account.mjs [outDir]
 import { startServer } from './serve.mjs';
@@ -54,6 +54,7 @@ export function createClient(url, key, options) {
       },
       upsert: async (row) => {
         rec('__calls', ['upsert', table, row]);
+        if (cfg().upsertDelayMs) await new Promise((r) => setTimeout(r, cfg().upsertDelayMs));
         if (cfg().offline) return { error: { message: 'offline' } };
         if (cfg().keepRow) localStorage.setItem('__fakeRow', JSON.stringify({ state: row.state, updated_at: new Date().toISOString() }));
         return { error: null };
@@ -187,6 +188,21 @@ const rowKept = async (page, check, where) => {
 };
 
 export const accountSections = [
+  section('sync switched off while a sync started by online is still pushing: it stays off', async ({ go, check }) => {
+    const page = await go({ state: stateOf({ syncOn: true, syncEmail: ME }), cfg: { session: ME, keepRow: true } });
+    await page.waitForFunction(() => localStorage.getItem('__fakeRow'));
+    await page.waitForTimeout(300);
+    await setCfg(page, { upsertDelayMs: 800 });
+    await settings(page);
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await page.waitForTimeout(200);
+    await page.locator('.sync-card [data-role="off"]').click();
+    await page.waitForTimeout(1200);
+    const st = await stored(page);
+    check(st.settings.syncOn === false, 'sync is on again after he switched it off');
+    const toasts = await page.locator('.toast').allTextContents();
+    check(!toasts.includes(en.syncStarted), `toast: ${JSON.stringify(toasts)}`);
+  }),
   section('restore review: unsynced progress on this phone, then a restore', async ({ go, check, base }) => {
     const page = await go({ state: stateOf({ syncOn: true, syncEmail: ME }), cfg: { session: ME, keepRow: true } });
     await page.waitForFunction(() => localStorage.getItem('__fakeRow'));

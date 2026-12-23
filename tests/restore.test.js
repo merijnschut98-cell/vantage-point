@@ -124,3 +124,11 @@ test('a phone whose stored state is already damaged can still be restored, and s
   mergeStates(state, JSON.parse(JSON.stringify(rich())));
   assert.equal(state.days['2026-12-01'], 2);
 });
+
+test('a restore keeps every event, also more than the 200 a row from another device may bring', () => {
+  const events = Array.from({ length: 230 }, (_, i) => ({ id: `e${i}`, type: 'client', date: new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10), text: 'x', reflection: null }));
+  assert.equal(restore(defaultState(), JSON.stringify({ ...rich(), events })).state.events.length, 230, 'sync off');
+  const device = { ...rich(), events, settings: { ...rich().settings, syncOn: true } };
+  assert.ok(events.every((e) => restoredIds(restore(device, JSON.stringify(rich())).state).has(e.id)), 'sync on');
+});
+const restoredIds = (state) => new Set(state.events.map((e) => e.id));

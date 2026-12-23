@@ -209,8 +209,9 @@ export const app = {
   // Pull, merge and push; on the first success after a verified code, sync is on.
   async startSync() {
     this.ensureCloud();
+    const wasOn = this.state.settings.syncOn; // switched off while this sync ran: it stays off
     const res = await this.syncer.syncNow();
-    if (res.ok && !this.state.settings.syncOn) {
+    if (res.ok && !wasOn && !this.state.settings.syncOn) {
       // fromSync: the sync just pushed, so turning it on must not queue another push.
       this.setState({ ...this.state, settings: { ...this.state.settings, syncOn: true } }, true);
       this.toast(this.t('syncStarted'));
