@@ -4,7 +4,8 @@ import { syncSection } from './sync.js';
 import { ico } from './icons.js';
 import { THEMES } from '../core/storage.js';
 import { checkKey } from '../core/claude.js';
-import { parseBackup } from '../core/storage.js';
+import { parseBackup, sameOwner, mergesOnRestore } from '../core/storage.js';
+import { hasProgress } from '../core/syncer.js';
 import { navBar } from './home.js';
 import { versionName } from '../core/version.js';
 import { planPicker } from './plan.js';
@@ -117,20 +118,26 @@ export function renderSettings(app, _params, root) {
   const versionLine = h('p', { class: 'muted small version-line version-empty' }, '\u00a0');
   const importArea = h('div', { class: 'import-area', 'aria-live': 'polite' });
   const importErr = (code) => app.toast(t(code === 'json' ? 'importErrJson' : code === 'shape' ? 'importErrShape' : code === 'save' ? 'importErrSave' : 'importErrRead'));
-  function showImportConfirm(text, summary) {
+  // What the restore will do: merge (same owner, sync on), replace with somebody else's, or replace.
+  const restoreKind = (backup) => (mergesOnRestore(app.state, backup) ? 'importConfirmSync'
+    : !sameOwner(app.state, backup) && (app.state.settings.syncOn || hasProgress(app.state)) ? 'importConfirmOther' : 'importConfirm');
+  function showImportConfirm(text, summary, backup) {
+    const kind = restoreKind(backup);
     importArea.replaceChildren(h('div', { class: 'card import-confirm' },
-      h('p', {}, t('importConfirm')),
+      h('p', {}, t(kind)),
       h('p', { class: 'import-summary' }, h('strong', {}, t('importSummary', summary.rounds, summary.days, summary.xp))),
       h('div', { class: 'row' },
         h('button', {
           class: 'btn btn-danger small',
           onclick: () => {
+            // Sync went on or off, or the progress changed hands, while the card was open: show the card that is true now.
+            if (restoreKind(backup) !== kind) return showImportConfirm(text, summary, backup);
             const res = app.importJson(text);
             if (!res.ok) { importArea.replaceChildren(); return importErr(res.error); }
-            app.toast(t('importDone'));
+            app.restoreToast = app.toast(t('importDone'));
             app.go('home');
           },
-        }, t('importReplace')),
+        }, t(kind === 'importConfirmSync' ? 'importMerge' : 'importReplace')),
         h('button', { class: 'btn btn-ghost small', onclick: () => importArea.replaceChildren() }, t('importCancel')))));
   }
   async function pickBackup(input) {
@@ -141,7 +148,7 @@ export function renderSettings(app, _params, root) {
     try { text = await file.text(); } catch { return importErr('read'); }
     const res = parseBackup(text);
     if (!res.ok) { importArea.replaceChildren(); return importErr(res.error); }
-    showImportConfirm(text, res.summary);
+    showImportConfirm(text, res.summary, res.state);
   }
   const importInput = h('input', { type: 'file', accept: '.json,application/json', class: 'file-input', onchange: (e) => pickBackup(e.target) });
 

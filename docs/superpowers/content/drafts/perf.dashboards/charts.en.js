@@ -24,7 +24,7 @@ export default {
           id: 'line',
           title: 'A line for time',
           teach: [
-            'A chart answers a question. Choose the question first, then the form.\n\nDo you want to know how something moves, up, down or flat? Use a line. Earlier is on the left, later on the right, and higher means more. The points belong together in time, which is why a line may join them.\n\nNothing runs between separate teams or countries. So do not join team A to team B. A line of its own for each team is fine.',
+            'A chart answers a question. Choose the question first, then the form.\n\nDo you want to know how something moves, up, down or flat? Use a line chart. Earlier is on the left, later on the right, and higher means more. The points belong together in time, which is why a line may join them.\n\nNothing runs between separate teams or countries. So do not join team A to team B. A line of its own for each team is fine.',
           ],
           why: ['A line makes the eye follow a direction. With separate things in a row you see a direction that does not exist.'],
           simpler: ['Think of the trail on a walking map: the dots join because you walked from one to the next. Between two different walks you draw no path.'],
@@ -34,7 +34,7 @@ export default {
           id: 'bars',
           title: 'Bars for comparing',
           teach: [
-            'Do you want to know which is bigger? Use bars: the longest one is the biggest. With names, such as teams, the bars are horizontal, so the name fits beside them. With months they stand upright (columns).',
+            'Do you want to know which is bigger? Use a bar chart: the longest bar is the biggest. With names, such as teams, the bars are horizontal, so the name fits beside them. With months they stand upright (columns).',
             'Below are the same figures twice: fault reports in two districts, January to June. North has solid dots and filled columns, South has open circles and outlined columns. In the line you see that North climbs, from 14 to 26, while South stays around 22. In the columns you see per month which had more. In April that is North, with 21 against 20.',
           ],
           why: ['The eye compares the length of bars that start on the same line very well, even when the difference is small.', 'With the two forms under each other you see that the same figures answer a different question.'],
@@ -197,7 +197,7 @@ export default {
           id: 'zero',
           title: 'Sorting and starting at zero',
           teach: [
-            'Put bars from large to small, unless the names have a fixed order, such as months.\n\nBars start at zero, because the length is the message. Cut the axis and the length is no longer true.\n\nA line may start higher when the movement is the message. Then the axis values are visible and you say that the axis does not start at zero.',
+            'Put bars from large to small, unless the names have a fixed order, such as months.\n\nBars start at zero, because the length is the message. With a cut-off axis the length is no longer true.\n\nA line may start higher when the movement is the message. Then the axis values are visible and you say that the axis does not start at zero.',
           ],
           why: ['With bars the reader reads length, with a line direction. So the zero rule holds for bars and less strictly for a line.'],
           simpler: ['Saw the same piece off the bottom of two planks and the shorter one suddenly looks much shorter. A cut axis does that too.'],
@@ -217,7 +217,7 @@ export default {
           id: 'pie',
           title: 'When a pie is fine',
           teach: [
-            'A pie can work when it is about a few parts of one whole, for example three kinds of complaint that together make up all complaints.\n\nExperiments disagree here: in one, pies and bars differed little; in another, people read stacked bars better. So a pie with a few slices is a choice, not a mistake.\n\nWith many parts, movement over time or comparing teams, choose bars or a line.',
+            'A pie chart can work when it is about a few parts of one whole, for example three kinds of complaint that together make up all complaints.\n\nExperiments disagree here: in one, pies and bars differed little; in another, people read stacked bars better. So a pie with a few slices is a choice, not a mistake.\n\nWith many parts, movement over time or comparing teams, choose bars or a line.',
           ],
           why: ['A pie shows at once that the parts together are the whole. Small differences between slices are hard to see.'],
           simpler: ['A pizza in three pieces is clear at once. In twelve pieces of about the same size, nobody knows which is largest.'],
@@ -552,7 +552,7 @@ export default {
           id: 'period',
           title: 'What the chart leaves out',
           teach: [
-            'A chart that starts at a peak shows a fall. Start it in a dip and you see growth. So ask why the chart starts there and what came before.\n\nAlso check who is missing. When a branch, a shift or a product group has been left out, the total can look very different. Say what is missing and why.',
+            'Every chart shows a selection. Start it at a peak and you see a fall; start it in a dip and you see growth. So ask why the chart starts there and what came before.\n\nAlso check who is missing. When a branch, a shift or a product group has been left out, the total can look very different. Say what is missing and why.',
           ],
           why: ['The selection decides what the reader sees, and the reader does not know what is not shown.'],
           simpler: ['A holiday photo without the building pit next to the hotel: nothing is faked, and yet the picture is wrong.'],

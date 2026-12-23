@@ -502,7 +502,6 @@ export default {
       terms: [
         { term: 'Mix', def: 'How much of each kind of work there was in a period.' },
         { term: 'Total', def: 'All kinds of work together in one number.' },
-        { term: 'Percentile', def: 'A limit that a set share of the cases stays within, such as nine out of ten.' },
       ],
     },
     {
@@ -542,7 +541,7 @@ export default {
           title: 'The worst cases next to it',
           teach: [
             'Before each report, look up the worst cases yourself and put them next to the summary: what was it, how long, and what was done?',
-            'Look at the worst three, not only at the percentage. Agree who does it, or nobody will. This is a way of working from practice, not a research finding.\n\nWhat a number hides, in one sentence, belongs to the module on KPIs.',
+            'Look at the worst three, not only at the percentage. Agree who does it, or nobody will. This is a way of working from practice, not a research finding.\n\nHow to say in one sentence what a number hides belongs to the module Indicators that steer.',
           ],
           why: [
             'A summary is made to simplify. You put the worst cases back in on purpose.',
@@ -562,7 +561,7 @@ export default {
           title: 'A different summary halfway',
           teach: [
             'Look at the lead time per month. Up to June it shows the average, from July the median. The dashed line has the text “from here: median, not average”. On a real board such a text may be missing.',
-            'From June to July the number jumps from 14 to 9 days. Lead time is still measured the same way, but from July it is summed up differently. The median, the middle value in order, often lies below the average. The drop can come from that. Ask why, and who decided it.',
+            'From June to July the number jumps from 14 to 9 days. There is a break in the series: lead time is still measured the same way, but from July it is summed up differently. The median, the middle value in order, often lies below the average. The drop can come from that. Ask why, and who decided it.',
           ],
           why: ['A better number from a different calculation is no improvement of the work.', 'Not every switch is dishonest. You ask for the reason before you have a verdict.'],
           simpler: ['Say you suddenly weigh yourself without shoes instead of with them. You weigh less, but you have not lost weight.', null],

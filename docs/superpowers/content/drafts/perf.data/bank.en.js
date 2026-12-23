@@ -127,7 +127,7 @@ export default {
       close: "Ask the six managers when they last used it, and what for",
       why: "The trial has to last long enough to include a moment of use; two weeks may fall entirely between two meetings. Asking about the last use helps too, but does not finish the trial.",
     }),
-    q('b11', 'collect', 4, 'burden', "Stopping is a decision for the owner of the work process, not for whoever is fed up with it.", {
+    q('b11', 'collect', 4, 'burden', "Stopping is a decision for the process owner, not for whoever is fed up with it.", {
       q: "A technician thinks a second sign-off sheet is nonsense and takes it out of all the vans. It turns out nobody requires it. What still went wrong?",
       options: [
         "A sheet that has been brought in has to stay until the next external audit",

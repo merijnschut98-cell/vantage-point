@@ -24,7 +24,7 @@ export default {
           id: 'line',
           title: 'Een lijn voor de tijd',
           teach: [
-            'Een grafiek beantwoordt een vraag. Kies eerst de vraag, daarna pas de vorm.\n\nWil je weten hoe iets loopt, omhoog, omlaag of gelijk? Neem een lijn. Links staat vroeger, rechts later, hoger is meer. De punten horen bij elkaar in de tijd, daarom mag de lijn ze verbinden.\n\nTussen losse teams of landen loopt niets. Verbind team A dus niet met team B. Een eigen lijn per team mag wel.',
+            'Een grafiek beantwoordt een vraag. Kies eerst de vraag, daarna pas de vorm.\n\nWil je weten hoe iets loopt, omhoog, omlaag of gelijk? Neem een lijngrafiek. Links staat vroeger, rechts later, hoger is meer. De punten horen bij elkaar in de tijd, daarom mag de lijn ze verbinden.\n\nTussen losse teams of landen loopt niets. Verbind team A dus niet met team B. Een eigen lijn per team mag wel.',
           ],
           why: ['Een lijn laat het oog een richting volgen. Met losse dingen op een rij zie je een richting die niet bestaat.'],
           simpler: ['Denk aan de kaart van een wandeling: de stippen horen bij elkaar omdat je van de een naar de ander liep. Tussen twee verschillende wandelingen teken je geen pad.'],
@@ -34,7 +34,7 @@ export default {
           id: 'bars',
           title: 'Staven om te vergelijken',
           teach: [
-            'Wil je weten wat groter is, neem dan staven: de langste staaf is de grootste. Staan er namen bij, zoals teams, dan liggen de staven, zodat de naam ernaast past. Staan er maanden bij, dan staan ze rechtop (kolommen).',
+            'Wil je weten wat groter is, neem dan een staafgrafiek: de langste staaf is de grootste. Staan er namen bij, zoals teams, dan liggen de staven, zodat de naam ernaast past. Staan er maanden bij, dan staan ze rechtop (kolommen).',
             'Hieronder dezelfde cijfers twee keer: storingsmeldingen in twee districten, januari tot en met juni. Noord heeft dichte punten en gevulde kolommen, Zuid open rondjes en omlijnde kolommen. In de lijn zie je dat Noord oploopt, van 14 naar 26, en dat Zuid rond de 22 blijft. In de kolommen zie je per maand wie meer had. In april is dat Noord, met 21 tegen 20.',
           ],
           why: ['Het oog vergelijkt de lengte van staven die op dezelfde lijn beginnen heel goed, ook als het verschil klein is.', 'Met de twee vormen onder elkaar zie je dat dezelfde cijfers een andere vraag beantwoorden.'],
@@ -197,7 +197,7 @@ export default {
           id: 'zero',
           title: 'Sorteren en bij nul beginnen',
           teach: [
-            'Zet staven van groot naar klein, tenzij de namen een vaste volgorde hebben, zoals maanden.\n\nStaven beginnen bij nul, want de lengte is de boodschap. Kap je de as af, dan klopt de lengte niet meer.\n\nEen lijn mag hoger beginnen als de beweging de boodschap is. Dan staan de aswaarden erbij en zeg je dat de as niet bij nul begint.',
+            'Zet staven van groot naar klein, tenzij de namen een vaste volgorde hebben, zoals maanden.\n\nStaven beginnen bij nul, want de lengte is de boodschap. Bij een afgekapte as klopt de lengte niet meer.\n\nEen lijn mag hoger beginnen als de beweging de boodschap is. Dan staan de aswaarden erbij en zeg je dat de as niet bij nul begint.',
           ],
           why: ['Bij staven leest de lezer de lengte, bij een lijn de richting. Daarom geldt de nulregel voor staven en niet zo streng voor een lijn.'],
           simpler: ['Zaag van twee planken hetzelfde stuk van de onderkant en de kleine lijkt opeens veel kleiner. Zo doet een afgekapte as het ook.'],
@@ -217,7 +217,7 @@ export default {
           id: 'pie',
           title: 'Wanneer een taart mag',
           teach: [
-            'Een taart kan, als het om een paar delen van één geheel gaat, bijvoorbeeld drie soorten klachten die samen alle klachten zijn.\n\nProeven zijn het hier niet eens: in de ene deden taarten en staven weinig voor elkaar onder, in een andere lazen mensen gestapelde staven beter. Een taart met een paar delen is dus een keuze, geen fout.\n\nBij veel delen, bij verloop over tijd of bij het vergelijken van teams kies je staven of een lijn.',
+            'Een taartgrafiek kan, als het om een paar delen van één geheel gaat, bijvoorbeeld drie soorten klachten die samen alle klachten zijn.\n\nProeven zijn het hier niet eens: in de ene deden taarten en staven weinig voor elkaar onder, in een andere lazen mensen gestapelde staven beter. Een taart met een paar delen is dus een keuze, geen fout.\n\nBij veel delen, bij verloop over tijd of bij het vergelijken van teams kies je staven of een lijn.',
           ],
           why: ['Een taart laat meteen zien dat de delen samen het geheel zijn. Kleine verschillen tussen taartpunten zijn slecht te zien.'],
           simpler: ['Een pizza in drie stukken snap je meteen. In twaalf stukken van ongeveer gelijke grootte weet niemand welke de grootste is.'],
@@ -552,7 +552,7 @@ export default {
           id: 'period',
           title: 'Wat er buiten beeld blijft',
           teach: [
-            'Een grafiek die op een piek begint, laat een daling zien. Begint hij in een dal, dan zie je groei. Vraag daarom waarom de grafiek daar begint en wat er ervoor was.\n\nLet ook op wie ontbreekt. Als een vestiging, een ploeg of een productgroep is weggelaten, kan het totaal er heel anders uitzien. Zet erbij wat ontbreekt en waarom.',
+            'Elke grafiek toont een uitsnede. Begint hij op een piek, dan zie je een daling; begint hij in een dal, dan zie je groei. Vraag daarom waarom de grafiek daar begint en wat er ervoor was.\n\nLet ook op wie ontbreekt. Als een vestiging, een ploeg of een productgroep is weggelaten, kan het totaal er heel anders uitzien. Zet erbij wat ontbreekt en waarom.',
           ],
           why: ['De uitsnede bepaalt wat de lezer ziet, en hij weet niet wat hij niet ziet.'],
           simpler: ['Een vakantiefoto waarop de bouwput naast het hotel net buiten beeld valt: niets is nagemaakt, en toch krijg je een verkeerd idee van de plek.'],

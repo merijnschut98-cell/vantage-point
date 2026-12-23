@@ -1,7 +1,7 @@
 // Keeps this device and the cloud in step: pull, merge (never overwrite),
 // push. Changes push once, a few seconds after the last one. Never throws.
 import { mergeStates, syncable } from './sync.js';
-import { KEY, defaultState } from './storage.js';
+import { KEY, UNKNOWN, ownerOf, address, defaultState } from './storage.js';
 
 const PUSH_DELAY = 3000;
 const WRITE_TRIES = 3;
@@ -46,19 +46,24 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
         if (pulled.error === 'auth') onAuthLost();
         return { ...failed(pulled), changed };
       }
-      const merged = mergeStates(getState(), pulled.state);
-      if (JSON.stringify(merged) !== JSON.stringify(getState())) {
+      const before = getState();
+      const merged = mergeStates(before, pulled.state);
+      // Not always `merged`: setState may add what the merge earned (badges, medals), and that belongs in the row
+      // too. A setState that was not taken (another tab took over) leaves `merged`, which still holds the row.
+      let mine = merged;
+      if (JSON.stringify(merged) !== JSON.stringify(before)) {
         setState(merged);
+        if (getState() !== before) mine = getState();
         changed = true;
       }
-      const pushed = await cloud.push(merged, pulled.rev);
+      const pushed = await cloud.push(mine, pulled.rev);
       if (account() !== who) return moved();
       if (!pushed.ok) return { ...failed(pushed), changed };
       if (pushed.written === false) continue;
       inStep = true;
       rev = pushed.rev || null;
       revOf = who;
-      onStored(merged);
+      onStored(mine);
       st.lastSync = now();
       st.error = null;
       return { ok: true, changed };
@@ -151,22 +156,11 @@ export function pendingCode(ui, now) {
 // ---- Whose progress is on this device (shared phones) ----
 // One rule keeps two people apart: a pull or a push happens only when the session's address is the owner of the
 // progress on the device. Only a sign-in, or an answer to the question, changes the owner.
-// It lives in this file, not in a new one: a new module is missing on a phone whose update was cut short.
+// The rules live here and in storage.js, not in a new file: a new module is missing on a phone whose update was cut
+// short.
 
-// Progress is there, but whose is not certain. Never equal to an address.
-export const UNKNOWN = '?';
-const address = (v) => (typeof v === 'string' ? v.trim().toLowerCase() : '');
-
-// An address, UNKNOWN, or '' (nobody signed in here yet). A state from before syncOwner: a device that syncs belongs
-// to that address; with sync off the address proves nothing, older versions stored it when the mail was asked for.
-const isAddress = (v) => /^[^\s@]+@[^\s@]+$/.test(v);
-export function ownerOf(state) {
-  const s = state.settings || {};
-  if (typeof s.syncOwner === 'string') { const v = address(s.syncOwner); return v === '' || isAddress(v) ? v : UNKNOWN; }
-  const email = address(s.syncEmail);
-  if (s.syncOn) return isAddress(email) ? email : UNKNOWN;
-  return email ? UNKNOWN : '';
-}
+// UNKNOWN and ownerOf() are in storage.js: a restored backup needs them there too.
+export { UNKNOWN, ownerOf };
 
 // The same value gives the same text, whatever the order of its keys (the database reorders them).
 const canon = (v) => (Array.isArray(v) ? v.map(canon)

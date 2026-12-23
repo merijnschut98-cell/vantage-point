@@ -237,7 +237,7 @@ export default {
           id: 'test',
           title: 'De proef met de lezer',
           teach: [
-            'Geef de schets aan degene die ermee moet werken en vraag: “Wat zou je nu doen?” Wacht op het antwoord en leg niets uit.\n\nZegt hij “dat weet ik niet” of “eerst even bellen”, dan mist er iets of staat er te veel. Pas de schets aan en vraag opnieuw. Pas als hij een besluit kan noemen, gaat iemand bouwen. Verwacht niet dat de eerste schets klopt.',
+            'Doe dan de proef met de lezer: geef de schets aan degene die ermee moet werken en vraag: “Wat zou je nu doen?” Wacht op het antwoord en leg niets uit.\n\nZegt hij “dat weet ik niet” of “eerst even bellen”, dan mist er iets of staat er te veel. Pas de schets aan en vraag opnieuw. Pas als hij een besluit kan noemen, gaat iemand bouwen. Verwacht niet dat de eerste schets klopt.',
           ],
           why: ['Wie eerst uitlegt, test zijn uitleg in plaats van het scherm. Straks staat er niemand naast de lezer.'],
           simpler: ['Denk aan een routebord. Je test het met iemand die de weg niet kent, en je gaat er niet naast staan wijzen.'],
@@ -399,7 +399,7 @@ export default {
           id: 'down',
           title: 'De weg naar beneden',
           teach: [
-            'Een klik dieper staat wat je nodig hebt om uit te zoeken: per lijn, per week, de redenen. Schrijf bij elk cijfer de volgende vraag: als dit afwijkt, wat wil je dan weten? Zo ontwerp je een weg, geen stapel schermen. Een driverboom helpt daarbij (“Een driverboom in één plaatje”).\n\nEen grafiek met grenzen hoort ook een klik dieper (“Een grafiek met grenzen lezen”). Verstop niets wat het overleg elke keer nodig heeft.',
+            'Doorklikken doe je om iets uit te zoeken. Een klik dieper staat wat je daarvoor nodig hebt: per lijn, per week, de redenen. Schrijf bij elk cijfer de volgende vraag: als dit afwijkt, wat wil je dan weten? Zo ontwerp je een weg, geen stapel schermen. Een driverboom helpt daarbij (“Een driverboom in één plaatje”).\n\nEen grafiek met grenzen hoort ook een klik dieper (“Een grafiek met grenzen lezen”). Verstop niets wat het overleg elke keer nodig heeft.',
           ],
           why: ['Wat onder een klik zit, wordt minder snel gezien. Daarom bewaar je het voor de momenten waarop iemand echt doorvraagt.'],
           simpler: ['Denk aan een kaart: eerst het hele land, dan de stad, dan de straat. Elke stap kies je omdat je iets zoekt.'],
@@ -575,7 +575,7 @@ export default {
           id: 'seen',
           title: 'Wie wordt zichtbaar?',
           teach: [
-            'Vraag wie er op het scherm komt, wie dat ziet en wat de kijker ermee kan doen. Weten de mensen dit? Cijfers per persoon zetten iemand snel te kijk. Ook zonder naam kan iemand herkenbaar zijn. Vaak is een cijfer per team genoeg. Betrek de mensen die erop komen, voor je bouwt.\n\nWordt een cijfer een doel, dan gaan mensen het bespelen (“Als het cijfer het doel wordt”). Over teamcijfers voor de directie gaat ook “Sturen met DORA zonder de meting kapot te maken”.',
+            'Let op de zichtbaarheid: wie komt er op het scherm, wie ziet dat en wat kan de kijker ermee doen? Weten de mensen dit? Cijfers per persoon zetten iemand snel te kijk. Ook zonder naam kan iemand herkenbaar zijn. Vaak is een cijfer per team genoeg. Betrek de mensen die erop komen, voor je bouwt.\n\nWordt een cijfer een doel, dan gaan mensen het bespelen (meer in de module Gedrag en prikkels). Over teamcijfers voor de directie gaat ook “Sturen met DORA zonder de meting kapot te maken”.',
             'Heeft een Nederlands bedrijf een ondernemingsraad, dan heeft die meestal instemmingsrecht bij een regeling voor systemen waarmee je aanwezigheid, gedrag of prestaties van medewerkers kunt volgen (Wet op de ondernemingsraden, artikel 27). Het telt ook als volgen niet de bedoeling is. Gaat een cijfer over een herkenbare persoon, dan gelden ook de privacyregels. Beoordeel dit niet zelf: leg het voor aan je projectleider, vóór er iets wordt gebouwd.',
           ],
           why: [
@@ -592,7 +592,7 @@ export default {
           id: 'after',
           title: 'Een eigenaar na jou',
           teach: [
-            'Een dashboard zonder eigenaar veroudert. Spreek vóór het bouwen een persoon bij de klant af, met tijd ervoor. Die kijkt of het wordt gebruikt, past definities aan, haalt weg wat niet meer dient en zet het zo nodig uit.\n\nDraag het over voordat je vertrekt: waar de gegevens vandaan komen, wie je belt als het breekt. Vind je niemand? Bespreek dan met je projectleider of je niet bouwt, of bouwt met een einddatum.',
+            'Een dashboard zonder eigenaar veroudert. Spreek vóór het bouwen een eigenaar van het dashboard af: een persoon bij de klant, met tijd ervoor. Die kijkt of het wordt gebruikt, past definities aan, haalt weg wat niet meer dient en zet het zo nodig uit.\n\nDraag het over voordat je vertrekt: waar de gegevens vandaan komen, wie je belt als het breekt. Vind je niemand? Bespreek dan met je projectleider of je niet bouwt, of bouwt met een einddatum.',
           ],
           why: ['Jij gaat weg, het werk niet. Alles wat alleen jij kunt bijhouden, stopt op de dag dat je vertrekt.'],
           simpler: ['Een moestuin die je voor iemand aanlegt, blijft alleen groen als er daarna iemand is die water geeft en het onkruid wiedt.'],

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { createCloud, SUPABASE_URL, SUPABASE_KEY } from '../src/core/cloud.js';
+import { authFetch, createCloud, SUPABASE_URL, SUPABASE_KEY } from '../src/core/cloud.js';
 
 // Both SDKs are built once (scripts/vendor/build.sh) and served from the app's
 // own origin: no code runs from a third party.
@@ -268,4 +268,55 @@ test('signing out without a network removes the login from the device', async ()
     assert.equal((await cloud.signOut()).ok, true);
   });
   assert.equal(storage.getItem(STORAGE_KEY), null);
+});
+
+// Which answers to a token refresh make this version throw the stored session away, and what authFetch does about
+// it. The session's access token has run out, so the client has to refresh it.
+async function refreshAnswer(t, status, type, fetchOption) {
+  const storage = memoryStorage({ [STORAGE_KEY]: JSON.stringify(storedSession(-3600)) });
+  const { createClient } = await import('../src/vendor/supabase.js');
+  const body = type.includes('json') ? JSON.stringify({ code: 'x', message: 'x' }) : '<html>x</html>';
+  return withFetch(async () => new Response(body, { status, headers: { 'content-type': type } }), async () => {
+    const c = createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: { persistSession: true, detectSessionInUrl: false, autoRefreshToken: false, storage },
+      ...(fetchOption ? { global: { fetch: fetchOption } } : {}),
+    });
+    let done = false;
+    const answer = c.auth.getSession().finally(() => { done = true; });
+    for (let i = 0; !done && i < 200; i += 1) {
+      await new Promise((r) => { setImmediate(r); });
+      t.mock.timers.tick(1000);
+    }
+    const { data, error } = await answer;
+    assert.equal(data.session, null, `${status} ${type}`);
+    return { kept: storage.getItem(STORAGE_KEY) !== null, error: error && error.name };
+  });
+}
+const JSON_TYPE = 'application/json';
+const HTML = 'text/html';
+
+test('the SDK drops the session on a rate limit, 544 and a proxy page; authFetch keeps it', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: Date.now() });
+  const quiet = [console.error, console.warn];
+  console.error = () => {}; console.warn = () => {};
+  t.after(() => { [console.error, console.warn] = quiet; });
+  // Safe without help.
+  for (const [status, type] of [[500, JSON_TYPE], [500, HTML], [501, HTML], [502, HTML], [503, JSON_TYPE], [504, HTML], [520, HTML], [522, HTML], [530, HTML], [200, HTML]]) {
+    assert.deepEqual(await refreshAnswer(t, status, type), { kept: true, error: 'AuthRetryableFetchError' }, `bare ${status} ${type}`);
+  }
+  // Thrown away without help, kept with authFetch.
+  for (const [status, type] of [[429, JSON_TYPE], [429, HTML], [544, JSON_TYPE], [505, HTML], [511, HTML], [531, HTML], [403, HTML], [404, HTML], [408, HTML], [400, HTML]]) {
+    assert.equal((await refreshAnswer(t, status, type)).kept, false, `bare ${status} ${type}`);
+    assert.deepEqual(await refreshAnswer(t, status, type, authFetch), { kept: true, error: 'AuthRetryableFetchError' }, `authFetch ${status} ${type}`);
+  }
+  // A real refusal of the refresh token is still a sign-out.
+  for (const status of [400, 401, 403]) {
+    assert.equal((await refreshAnswer(t, status, JSON_TYPE, authFetch)).kept, false, `refused ${status}`);
+  }
+});
+
+test('the app gives the SDK authFetch', async () => {
+  let options;
+  await createCloud({ load: async () => ({ createClient: (_u, _k, o) => { options = o; return { auth: { getSession: async () => ({ data: { session: null } }) } }; } }) }).who();
+  assert.equal(options.global.fetch, authFetch);
 });

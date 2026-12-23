@@ -181,7 +181,7 @@ export default {
         {
           q: 'You want to show in a chart how far a weekly number normally goes up and down. Where do you get those limits from?',
           options: [
-            'From the target that was set for this year',
+            'From the target set for this number this year',
             'From the least the customer expects of us',
             'From the weeks this number has already had',
             'From the best weeks of the last twelve months',
@@ -196,7 +196,7 @@ export default {
           title: 'The line and the two limits',
           teach: [
             'Read the chart like this. The long dashed line is the average of the first twelve weeks, about 85. The two dotted lines are the upper limit, about 93, and the lower limit, about 77. Between the limits lies ordinary noise. Each point is a week of on-time delivery; the axis starts at 70, not at zero.',
-            'The limits come from the first twelve weeks. That shows how the number normally moves, and later weeks are held against it. Twelve weeks is few, so the limits are provisional. About twenty, if they exist, is better.',
+            'The limits come from the first twelve weeks. That shows how the number normally moves, and later weeks are held against it. Twelve weeks is few, so these are provisional limits. About twenty, if they exist, is better.',
           ],
           why: [
             'Once you know where the lines come from, you know they are neither a target nor a wish.',
@@ -608,10 +608,6 @@ export default {
           term: 'Natural process limits',
           def: 'The average plus and minus 2.66 times the average moving range: the range a stable process produces by itself.',
         },
-        {
-          term: 'Signal',
-          def: 'A pattern unlikely to come from routine variation, such as a point outside the limits or a long run on one side of the average.',
-        },
       ],
     },
     {
@@ -702,7 +698,7 @@ export default {
           q: 'A leader keeps asking for an explanation of every red number, though it brings little. Why is this so stubborn?',
           options: [
             'The team likes to talk about its own numbers each week',
-            'It is the quickest way to find the real cause',
+            'Asking at once when it is red is the quickest way to the cause',
             'Asking feels like grip, and an explanation always turns up',
             'He does not know the formula, so he goes on asking',
           ],
@@ -789,7 +785,7 @@ export default {
       },
       sayIt: 'Say in 60 seconds how you get a team to look at red differently without anyone losing face.',
       terms: [
-        { term: 'Process behaviour chart', def: 'Wheeler’s name for a chart with limits on a management number.' },
+        { term: 'Red-green report', def: 'A report that colours each number red or green by comparing it with a target.' },
         { term: 'False alarm', def: 'A signal when nothing has changed.' },
       ],
     },

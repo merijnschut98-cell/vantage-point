@@ -29,6 +29,18 @@ const revOf = (data) => (Array.isArray(data) && data[0] && typeof data[0].update
 
 const rateLimited = (error) => error.status === 429 || /rate limit/i.test(error.message || '') || /rate_limit/.test(error.code || '');
 
+// The vendored SDK (2.119.2) keeps the stored session on a refresh that failed for no network, on 500 to 504 and
+// 520 to 530, and on an ok page that is not JSON. On every other answer it throws the session away. A rate limit
+// (429), 544, another 5xx or a proxy's own 4xx page says nothing about the session, so those become a 503: the
+// session stays and a later sync tries again. A refused refresh token is a 4xx in JSON and passes.
+// tests/vendor.test.js shows this on the real SDK.
+export async function authFetch(input, init) {
+  const res = await fetch(input, init);
+  const refresh = String((input && input.url) || input).includes('/auth/v1/token?grant_type=refresh_token');
+  const json = /json/i.test(res.headers.get('content-type') || '');
+  return refresh && !res.ok && (res.status >= 500 || res.status === 429 || !json) ? new Response(null, { status: 503 }) : res;
+}
+
 // expect: optional () => the address this device confirmed for sync. When it
 // is given, pull and push refuse a session for any other account.
 export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? `?retry=${attempt}` : ''}`), url = SUPABASE_URL, key = SUPABASE_KEY, expect } = {}) {
@@ -39,7 +51,7 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
     if (!client) {
       let mod;
       try { mod = await load(attempt); } catch (e) { attempt += 1; throw e; }
-      client = mod.createClient(url, key, { auth: { persistSession: true, detectSessionInUrl: false, flowType: 'implicit' } });
+      client = mod.createClient(url, key, { auth: { persistSession: true, detectSessionInUrl: false, flowType: 'implicit' }, global: { fetch: authFetch } });
     }
     return client;
   };

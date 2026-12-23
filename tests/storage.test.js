@@ -302,3 +302,32 @@ test('settings.guide defaults to true and stays a boolean; celebration sound def
   assert.equal(at({ cheer: true }).cheer, true);
   assert.equal(at({ cheer: 1 }).cheer, false);
 });
+
+test('importBackup keeps this device’s sync switch, account and pending code', () => {
+  const store = (state) => {
+    const m = new Map(state ? [[KEY, JSON.stringify(state)]] : []);
+    return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => { m.set(k, v); } };
+  };
+  const phone = (settings, ui = {}) => ({ ...defaultState(), ui, settings: { ...defaultState().settings, ...settings } });
+  const file = (settings, ui = {}) => JSON.stringify({ history: [], xp: 3, settings, ui });
+  const pending = (email) => ({ email, sentAt: 1 });
+
+  const synced = store(phone({ syncOn: true, syncEmail: 'me@example.com' }));
+  importBackup(synced, file({ syncOn: false, syncEmail: 'other@example.com', lang: 'en' }, { syncPending: pending('other@example.com'), subject: 'pm' }));
+  const a = load(synced);
+  assert.deepEqual([a.settings.syncOn, a.settings.syncEmail, a.settings.lang], [true, 'me@example.com', 'en']);
+  assert.deepEqual(a.ui, { subject: 'pm' });
+
+  for (const device of [phone({}), null]) {
+    const b = store(device);
+    importBackup(b, file({ syncOn: true, syncEmail: 'other@example.com' }, { syncPending: pending('other@example.com') }));
+    const s = load(b);
+    assert.equal('syncOn' in s.settings, false, 'a backup never turns sync on');
+    assert.equal('syncEmail' in s.settings, false);
+    assert.equal('syncPending' in s.ui, false);
+  }
+
+  const waiting = store(phone({}, { syncPending: pending('me@example.com') }));
+  importBackup(waiting, file({}));
+  assert.deepEqual(load(waiting).ui.syncPending, pending('me@example.com'));
+});

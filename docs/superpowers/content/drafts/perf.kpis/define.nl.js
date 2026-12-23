@@ -204,7 +204,7 @@ export default {
           id: 'parallel',
           title: 'Twee definities naast elkaar',
           teach: [
-            'De veiligste weg is een tijd beide definities naast elkaar te meten. Reken elke week het oude en het nieuwe cijfer uit en zet ze in één grafiek. Zo zie je hoe groot het verschil is en of het stabiel is.\n\nIs het verschil elke week ongeveer even groot, dan is het een verschuiving en kun je oud en nieuw naar elkaar vertalen. Wisselt het verschil sterk, dan meten de twee regels iets anders en is vertalen riskant.',
+            'De veiligste weg is naast elkaar meten: een tijd lang met beide definities. Reken elke week het oude en het nieuwe cijfer uit en zet ze in één grafiek. Zo zie je hoe groot het verschil is en of het stabiel is.\n\nIs het verschil elke week ongeveer even groot, dan is het een verschuiving en kun je oud en nieuw naar elkaar vertalen. Wisselt het verschil sterk, dan meten de twee regels iets anders en is vertalen riskant.',
             'Houd de parallelle periode lang genoeg om de gewone schommelingen te zien, bijvoorbeeld een paar maanden in plaats van een paar weken. Zet het nieuwe doel op basis van die gegevens: neem het oude doel niet over, want dat hoort bij de oude regel.\n\nSluit de oude reeks af met een datum en een notitie, zodat niemand haar later nog bijwerkt.',
           ],
           why: [
@@ -458,7 +458,7 @@ export default {
           id: 'check',
           title: 'De check voor de directie',
           teach: [
-            'Voor een cijfer naar de directie gaat, loop je vijf dingen langs. Definitie: staat het in het woordenboek, in de huidige versie? Bron: waar komt het vandaan en wanneer zijn de gegevens bijgewerkt? Versie: is de regel gelijk aan die van het vorige rapport, of staat er een breuk op de grafiek? Eigenaar: wie beantwoordt vragen? En één zin over wat het cijfer verbergt.',
+            'Voor een cijfer naar de directie gaat, loop je vijf dingen langs. Definitie: staat het in het woordenboek, in de huidige versie? Bron: waar komt het vandaan en wanneer zijn de gegevens bijgewerkt? Versie: is de regel gelijk aan die van het vorige rapport, of staat er een breuk op de grafiek? Eigenaar: wie beantwoordt vragen? En wat het verbergt, in één zin.',
             'Die laatste zin is de lastigste en de nuttigste. Een gemiddelde verbergt de uitschieters, een percentage de aantallen en een groepscijfer de fabriek die achterblijft. Schrijf hem voor de directie op in gewone woorden, zoals: “Dit cijfer zegt niets over de grote orders die te laat zijn.” Lukt dat niet, kijk dan nog even naar het cijfer voor het de deur uitgaat.',
           ],
           why: [
@@ -530,8 +530,8 @@ export default {
           kind: 'all',
           options: [
             'Dezelfde naam betekent dezelfde definitie',
-            'Een lokale variant krijgt een eigen naam en een eigen regel in het woordenboek',
             'Een fabriek past de groepsdefinitie in haar eigen rapport aan als de uitkomst beter past',
+            'Een lokale variant krijgt een eigen naam en een eigen regel in het woordenboek',
             'Een lokale variant blijft staan zonder dat iemand er nog naar kijkt',
           ],
           answers: [

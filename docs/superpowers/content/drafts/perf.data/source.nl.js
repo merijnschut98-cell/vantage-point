@@ -265,7 +265,7 @@ export default {
         {
           q: 'Je hebt een uitdraai van storingen in juni gesorteerd. Wat vraag je na voordat je rekent? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Dertig regels hebben geen eindtijd', 'Eén meldnummer staat er twee keer met dezelfde tijden in', 'De eerste regel is van drie weken vóór juni', 'De kolommen staan in een andere volgorde dan je vroeg', 'De machinenamen in de uitdraai staan in hoofdletters'],
+          options: ['De kolommen staan in een andere volgorde dan je vroeg', 'Dertig regels hebben geen eindtijd', 'De machinenamen in de uitdraai staan in hoofdletters', 'Eén meldnummer staat er twee keer met dezelfde tijden in', 'De eerste regel is van drie weken vóór juni'],
           answers: ['Dertig regels hebben geen eindtijd', 'Eén meldnummer staat er twee keer met dezelfde tijden in', 'De eerste regel is van drie weken vóór juni'],
           why: 'Leeg, dubbel en buiten de periode veranderen je uitkomst. Kolomvolgorde en hoofdletters doen dat niet.',
         },
@@ -355,7 +355,7 @@ export default {
           id: 'leads',
           title: 'Welke bron leidt',
           teach: [
-            'Kies per besluit welke bron leidt, en niet één winnaar voor alles. Voor de betaling aan een aannemer telt de afgetekende werkbon. Voor de planning van morgen telt het planbord, omdat dat vandaag is bijgewerkt. Vraag per bron: wie voert in, op welk moment, en wat staat er voor die persoon op het spel?\n\nSchrijf de keuze op, met de reden.',
+            'Kies per besluit de leidende bron, niet één winnaar voor alles. Voor de betaling aan een aannemer telt de afgetekende werkbon. Voor de planning van morgen telt het planbord, omdat dat vandaag is bijgewerkt. Vraag per bron: wie voert in, op welk moment, en wat staat er voor die persoon op het spel?\n\nSchrijf de keuze op, met de reden.',
           ],
           why: [
             'Een bron kan goed genoeg zijn voor het ene gebruik en te laat of te grof voor het andere.',
@@ -444,7 +444,7 @@ export default {
         {
           q: 'Welke vragen helpen je kiezen welke bron leidt bij een besluit? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Wie voert het in, en op welk moment?', 'Past de bron bij wat het besluit vraagt?', 'Wat staat er voor de invoerder op het spel?', 'Welk systeem geldt als het officiële?', 'Welke bron geeft het gunstigste cijfer?'],
+          options: ['Wie voert het in, en op welk moment?', 'Welk systeem geldt als het officiële?', 'Past de bron bij wat het besluit vraagt?', 'Wat staat er voor de invoerder op het spel?', 'Welke bron geeft het gunstigste cijfer?'],
           answers: ['Wie voert het in, en op welk moment?', 'Past de bron bij wat het besluit vraagt?', 'Wat staat er voor de invoerder op het spel?'],
           why: 'Een bron kies je op hoe hij ontstaat en waarvoor je hem gebruikt, niet op status of uitkomst.',
         },
@@ -514,7 +514,7 @@ export default {
           id: 'rules',
           title: 'Tot wanneer en door wie',
           teach: [
-            'Spreek drie dingen af: tot wanneer een week nog gewoon verbeterd kan worden, bijvoorbeeld tot dinsdag daarna, wie dat doet en aan wie je het meldt. Na dat moment kan het nog, maar met een reden en een melding.\n\nLaat het niet alleen over aan degene die op het cijfer wordt beoordeeld. Een tweede persoon controleert de wijziging voordat die erin gaat.',
+            'Spreek drie dingen af: tot wanneer een week nog gewoon verbeterd kan worden, bijvoorbeeld tot dinsdag daarna, wie dat doet en aan wie je het meldt. Na dat sluitmoment kan het nog, maar met een reden en een melding.\n\nLaat het niet alleen over aan degene die op het cijfer wordt beoordeeld. Een tweede persoon controleert de wijziging voordat die erin gaat.',
             'In grotere organisaties heeft elk soort gegeven een data-eigenaar: de manager die beslist wat het betekent en wie erop let dat het klopt. De module Data en digitale productie gaat daarop in bij data-eigenaarschap. Jouw afspraken over corrigeren leg je bij die persoon neer, als die er is.',
           ],
           why: [
@@ -537,7 +537,7 @@ export default {
           id: 'trace',
           title: 'Een zichtbaar spoor',
           teach: [
-            'Leg bij elke correctie vijf dingen vast, elk in een eigen veld: oude waarde, nieuwe waarde, wie, wanneer en waarom. De oude waarde haal je niet weg. Bij het cijfer staat een korte noot: “week 12 van 31 naar 28 storingen: dubbele meldingen”. In dit voorbeeld deed de planner van dienst de correctie op 26 maart.\n\nDeze afspraken over corrigeren zijn goede praktijk. Ze zijn niet met proeven bewezen.',
+            'Laat bij elke correctie een spoor achter. Leg daarvoor vijf dingen vast, elk in een eigen veld: oude waarde, nieuwe waarde, wie, wanneer en waarom. De oude waarde haal je niet weg. Bij het cijfer staat een korte noot: “week 12 van 31 naar 28 storingen: dubbele meldingen”. In dit voorbeeld deed de planner van dienst de correctie op 26 maart.\n\nDeze afspraken over corrigeren zijn goede praktijk. Ze zijn niet met proeven bewezen.',
           ],
           why: [
             'Met oud en nieuw naast elkaar kan iedereen zelf zien hoe groot de wijziging was en welke kant ze op ging.',
@@ -584,7 +584,7 @@ export default {
         {
           q: 'Een planner corrigeert de eindtijd van een storing. Wat hoort er in het spoor? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De eindtijd van vóór de wijziging', 'Wie het wijzigde en op welke dag', 'De reden van de wijziging', 'De eindtijd van na de wijziging', 'De kleur die het cijfer daarna krijgt', 'Het oordeel over de monteur van de storing'],
+          options: ['De eindtijd van vóór de wijziging', 'De kleur die het cijfer daarna krijgt', 'Wie het wijzigde en op welke dag', 'De reden van de wijziging', 'Het oordeel over de monteur van de storing', 'De eindtijd van na de wijziging'],
           answers: ['De eindtijd van vóór de wijziging', 'Wie het wijzigde en op welke dag', 'De reden van de wijziging', 'De eindtijd van na de wijziging'],
           why: 'In het spoor staan oud en nieuw, wie, wanneer en waarom. De kleur van het cijfer en een beoordeling horen er niet bij.',
         },
