@@ -4,6 +4,7 @@ import { cleanOpenGroups, cleanSpeakOpen } from './layout.js';
 import { cleanParts, cleanAgain, settleParts } from './micro.js';
 import { cleanUnclear } from './unclear.js';
 import { cleanVoiceLog } from './voicelog.js';
+import { cleanKnown, cleanLevelChecks } from './known.js';
 import { MODULES, ALL_SUBJECTS } from '../content/courses/index.js';
 import { isObject, isDay, validPlan, cleanPlans, validProgramme } from './joins.js';
 import { foldAliases, foldPlanDraft } from './idalias.js';
@@ -83,7 +84,8 @@ export const cleanTests = (v) => Object.fromEntries(Object.entries(isObject(v) ?
 
 // A lesson record with its micro-lesson parts and its `again` field cleaned: malformed entries are dropped, a
 // non-object `parts` or an empty/invalid `again` is removed. A record with neither comes back as the same object.
-export function cleanLessonParts(rec) {
+export function cleanLessonParts(input) {
+  const rec = cleanKnown(input);
   if (!isObject(rec) || !('parts' in rec || 'again' in rec)) return rec;
   const { parts, again, ...rest } = rec;
   const out = { ...rest };
@@ -135,9 +137,9 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   const courses = isObject(parsed.courses) ? parsed.courses : {};
   merged.courses = Object.fromEntries(Object.keys(base.courses).map((k) => {
     const c = isObject(courses[k]) ? courses[k] : {};
-    const { dueSkip, folded, title, ...rest } = c;
+    const { dueSkip, folded, title, levelChecks, ...rest } = c;
     const ct = cleanCourseTitle(title);
-    return [k, { ...rest, ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...(ct ? { title: ct } : {}), lessons: cleanLessons(c.lessons), sessions: Array.isArray(c.sessions) ? c.sessions : [], plans: cleanPlans(c.plans), prepped: strings(c.prepped), seenIntros: strings(c.seenIntros).slice(-200), seenLevels: strings(c.seenLevels).slice(-1200), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests), ...(isDay(dueSkip) ? { dueSkip } : {}) }];
+    return [k, { ...rest, ...('levelChecks' in c ? { levelChecks: cleanLevelChecks(levelChecks) } : {}), ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...(ct ? { title: ct } : {}), lessons: cleanLessons(c.lessons), sessions: Array.isArray(c.sessions) ? c.sessions : [], plans: cleanPlans(c.plans), prepped: strings(c.prepped), seenIntros: strings(c.seenIntros).slice(-200), seenLevels: strings(c.seenLevels).slice(-1200), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests), ...(isDay(dueSkip) ? { dueSkip } : {}) }];
   }));
   merged.unclear = cleanUnclear(parsed.unclear);
   merged.xpDays = cleanXpDays(parsed.xpDays);

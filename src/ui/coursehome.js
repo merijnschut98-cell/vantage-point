@@ -17,6 +17,7 @@ import { mapNextModule } from '../core/coursereview.js';
 import { FROM_MODULE } from '../core/moduleexit.js';
 import { moduleTier, trackProgress, openTrack } from '../core/layout.js';
 import { reelOn } from '../core/reel.js';
+import { isDone, showsKnown } from '../core/known.js';
 import { stackCard, shelf, shelfItems } from './deckhome.js';
 import { dueCourseQuestions, dueCount } from '../core/coursereview.js';
 
@@ -234,9 +235,9 @@ export function lessonList(app, meta) {
       const some = ids && !p.passed ? partsDone(lessons, l.id, ids) : 0;
       const grown = newQuestions(app.state, meta.subject, l);
       return h('button', {
-        class: `lesson-row${p.passed ? ' passed' : ''}`,
+        class: `lesson-row${isDone(p) ? ' passed' : ''}`,
         onclick: () => app.go('lesson', { subject: meta.subject, moduleId: meta.id, lessonId: l.id }),
-      }, ico(p.passed ? 'circle-check' : 'circle'), h('span', { class: 'lesson-text' }, l.title, grown ? h('span', { class: 'lesson-grown muted small' }, t('lessonGrown', grown)) : null), some ? h('span', { class: 'lesson-parts mono small muted', 'aria-label': t('partsDone', some, ids.length) }, `${some}/${ids.length}`) : null);
+      }, ico(isDone(p) ? 'circle-check' : 'circle'), h('span', { class: 'lesson-text' }, l.title, showsKnown(p) ? h('span', { class: 'lesson-grown muted small' }, t('knownLabel')) : null, grown ? h('span', { class: 'lesson-grown muted small' }, t('lessonGrown', grown)) : null), some ? h('span', { class: 'lesson-parts mono small muted', 'aria-label': t('partsDone', some, ids.length) }, `${some}/${ids.length}`) : null);
     }));
   }).catch(() => list.replaceChildren(h('p', { class: 'note' }, t('loadError'))));
   return list;
