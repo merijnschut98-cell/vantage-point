@@ -301,9 +301,9 @@ export default {
       source: { lesson: 'pm.formats.decide', quote: 'Moeilijk terug te draaien en raakt veel mensen: consent van wie het raakt, of een adviesbesluit met echte inbreng.' },
       kind: 'best',
       q: 'Een nieuw ploegenrooster voor veertig mensen ligt drie jaar vast en raakt hun leven thuis. Jij hebt als manager het mandaat. Wat is de beste manier om te besluiten?',
-      options: ['De betrokkenen hun bezwaren laten geven en pas vaststellen als er geen zwaar bezwaar meer ligt', 'Zelf kiezen na een korte vraag in de ploegapp, omdat jij het mandaat ervoor hebt', 'In de ploegstart met stippen stemmen en het rooster met de meeste stippen invoeren', 'Wachten met vaststellen tot alle veertig mensen hetzelfde rooster het beste vinden'],
+      options: ['De betrokkenen hun bezwaren laten geven en pas vaststellen als er geen zwaar bezwaar meer ligt', 'Zelf kiezen na een korte vraag in de ploegapp, omdat jij het mandaat ervoor hebt', 'In de ploegstart met stippen stemmen en het rooster met de meeste stippen invoeren', 'Wachten met vaststellen tot de veertig mensen het eens zijn over het beste rooster'],
       answer: 'De betrokkenen hun bezwaren laten geven en pas vaststellen als er geen zwaar bezwaar meer ligt',
-      close: 'Wachten met vaststellen tot alle veertig mensen hetzelfde rooster het beste vinden',
+      close: 'Wachten met vaststellen tot de veertig mensen het eens zijn over het beste rooster',
       why: 'Het is moeilijk terug te draaien en raakt veel mensen, dus vraagt het consent van wie het raakt of een adviesbesluit met echte inbreng. Wachten tot iedereen hetzelfde het beste vindt is het traagst en hier niet nodig.',
     },
     {
@@ -399,9 +399,9 @@ export default {
       source: { lesson: 'pm.formats.demo', quote: '“Wat zou je tegenhouden dit te gebruiken?” levert meer op dan “Is dit goed?”.' },
       kind: 'best',
       q: 'Bij de demo van een nieuw bord zegt een operator: “Mooi ding, hoor.” Wat is nu de beste vraag om bruikbare feedback te krijgen?',
-      options: ['“Wat spreekt je er het meest in aan, nu je het zo ziet hangen?”', '“Dus je kunt ermee leven als we het volgende week invoeren?”', '“Mag ik tegen de sponsor zeggen dat jouw ploeg het goed vindt?”', '“Stel dat je hier morgenvroeg mee start: waar loop je op vast?”'],
+      options: ['“Wat spreekt je het meest aan op dit nieuwe bord?”', '“Dus je kunt ermee leven als we het volgende week invoeren?”', '“Mag ik tegen de sponsor zeggen dat jouw ploeg het goed vindt?”', '“Stel dat je hier morgenvroeg mee start: waar loop je op vast?”'],
       answer: '“Stel dat je hier morgenvroeg mee start: waar loop je op vast?”',
-      close: '“Wat spreekt je er het meest in aan, nu je het zo ziet hangen?”',
+      close: '“Wat spreekt je het meest aan op dit nieuwe bord?”',
       why: 'Vraag om feedback, niet om goedkeuring: de vraag naar wat er morgen misloopt brengt de hindernissen boven. Goedkeuring valt ergens anders. Vragen wat aanspreekt is ook feedback, maar alleen over wat goed gaat; die past als je wilt weten wat je moet behouden.',
     },
     {

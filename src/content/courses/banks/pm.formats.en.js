@@ -301,9 +301,9 @@ export default {
       source: { lesson: 'pm.formats.decide', quote: 'Hard to reverse and affecting many people: consent from those affected, or an advice process with real input.' },
       kind: 'best',
       q: 'A new shift roster for forty people is fixed for three years and affects their life at home. As the manager you have the mandate. What is the best way to decide?',
-      options: ['Let those affected raise objections and only fix it when no serious objection remains', 'Choose yourself after a quick question in the team app, since you hold the mandate', 'Vote with dots at the start of the shift and bring in the roster with the most dots', 'Hold off until all forty people think the same roster is the best one'],
+      options: ['Let those affected raise objections and only fix it when no serious objection remains', 'Choose yourself after a quick question in the team app, since you hold the mandate', 'Vote with dots at the start of the shift and bring in the roster with the most dots', 'Hold off until the forty people agree on which roster is best'],
       answer: 'Let those affected raise objections and only fix it when no serious objection remains',
-      close: 'Hold off until all forty people think the same roster is the best one',
+      close: 'Hold off until the forty people agree on which roster is best',
       why: 'It is hard to reverse and affects many people, so it calls for consent from those affected or an advice process with real input. Waiting until everyone prefers the same one is the slowest route and not needed here.',
     },
     {
@@ -399,9 +399,9 @@ export default {
       source: { lesson: 'pm.formats.demo', quote: '“What would stop you from using this?” yields more than “Is this good?”.' },
       kind: 'best',
       q: 'At the demo of a new board an operator says: “Nice thing, that.” What is now the best question to get usable feedback?',
-      options: ['“What appeals to you most, now that you see it hanging there?”', '“So you can live with it if we bring it in next week?”', '“May I tell the sponsor that your shift thinks it is good?”', '“Say you start with this tomorrow morning: where do you get stuck?”'],
+      options: ['“What appeals to you most about this new board?”', '“So you can live with it if we bring it in next week?”', '“May I tell the sponsor that your shift thinks it is good?”', '“Say you start with this tomorrow morning: where do you get stuck?”'],
       answer: '“Say you start with this tomorrow morning: where do you get stuck?”',
-      close: '“What appeals to you most, now that you see it hanging there?”',
+      close: '“What appeals to you most about this new board?”',
       why: 'Ask for feedback, not for approval: asking what goes wrong tomorrow brings up the obstacles. Approval falls elsewhere. Asking what appeals is feedback too, but only about what works; it fits when you want to know what to keep.',
     },
     {
