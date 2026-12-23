@@ -248,15 +248,14 @@ export const mergesOnRestore = (device, backup) => !!device.settings.syncOn && s
 // A backup file does not decide whether this device syncs or for which account: these stay as they are here. It does
 // bring whose progress it holds. That is read from the file and written down first: an older backup has no owner, and
 // with this device's sync switch on it ownerOf() would call the file this device's, and A's backup would land in B's
-// row. A backup also never starts a clean-up here (leftovers).
+// row. A backup also never starts a clean-up here (leftovers), and never stops one that is not done yet.
 function keepSyncChoice(state, device) {
   const keep = (from, to, keys) => {
     const out = { ...to };
     for (const k of keys) { if (k in from) out[k] = from[k]; else delete out[k]; }
     return out;
   };
-  const { leftovers, ...settings } = state.settings;
-  return { ...state, settings: keep(device.settings, { ...settings, syncOwner: ownerOf(state) }, ['syncOn', 'syncEmail']), ui: keep(device.ui || {}, state.ui, ['syncPending']) };
+  return { ...state, settings: keep(device.settings, { ...state.settings, syncOwner: ownerOf(state) }, ['syncOn', 'syncEmail', 'leftovers']), ui: keep(device.ui || {}, state.ui, ['syncPending']) };
 }
 
 // Replaces the stored state with a backup, keeping the previous value aside. finish(backup) gives the state to

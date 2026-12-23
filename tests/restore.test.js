@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { defaultState, load, parseBackup, importBackup, mergesOnRestore, KEY } from '../src/core/storage.js';
-import { mergeStates, restoreState } from '../src/core/sync.js';
+import { mergeStates, restoreState, joinTabs } from '../src/core/sync.js';
 import { STRINGS } from '../src/i18n.js';
 
 const metrics = { words: 9, wpm: 90, fillerRate: 1, fillerCount: 0, fillers: {} };
@@ -164,6 +164,14 @@ test('a backup of somebody else, or of nobody we can name: nothing of this phone
   }
 });
 
+test('joinTabs: the work of both tabs, the settings of this one, also when a stored state is damaged', () => {
+  const mineHere = synced({ freezeLog: [TRAP, TRAP], freezes: TRAP });
+  const other = { ...phoneOfA(), settings: { ...phoneOfA().settings, syncOn: false } };
+  const both = joinTabs(mineHere, other);
+  assert.deepEqual([both.xp, both.history.map((e) => e.ts), both.events.map((e) => e.id)], [500, [1700000200000, 1700000000000], ['e1', 'a1']]);
+  assert.equal(both.settings.syncOn, true);
+});
+
 // Trap T1: with this phone's sync switch on the file, its owner can no longer be read from it.
 test('the file’s owner is written down before this phone’s sync choice goes on it', () => {
   const want = { 'owner B': B, 'the live format with sync on': B, 'the live format with sync off': '?', 'from someone who never signed in': '', 'without settings': '', 'an owner that is no address': '?' };
@@ -179,6 +187,12 @@ test('a restore with its moment writes it in that one write, and never keeps a c
   importBackup(b, JSON.stringify(mine({ settings: { leftovers: { at: 1, all: true }, handed: 3 } })), undefined, 1234);
   assert.equal(load(b).settings.handed, 1234);
   assert.equal('leftovers' in load(b).settings, false);
+});
+
+test('a restore keeps this phone’s own unfinished clean-up: the recordings of the person before still have to go', () => {
+  const b = backend(mine({ settings: { leftovers: { at: 50 } } }));
+  importBackup(b, JSON.stringify(mine({ settings: { leftovers: { at: 1, all: true } } })));
+  assert.deepEqual(load(b).settings.leftovers, { at: 50 });
 });
 
 test('a backup of the same owner keeps what was not yet in the row', () => {

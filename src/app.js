@@ -36,7 +36,7 @@ import { createCloud } from './core/cloud.js';
 import { createSyncer, createAccounts, ownerOf, handsOf, handedOf, authReturn } from './core/syncer.js';
 import { recordings } from './core/recordings.js';
 import { sameOwner } from './core/storage.js';
-import { restoreState } from './core/sync.js';
+import { restoreState, joinTabs } from './core/sync.js';
 import { confirmAccount, askWhose } from './ui/accountconfirm.js';
 import { homeSubject } from './core/today.js';
 import { renderLesson } from './ui/lesson.js';
@@ -246,6 +246,11 @@ export const app = {
   importJson(text) {
     const read = parseBackup(text);
     if (!read.ok) return read;
+    // A tab that slept, or that is about to load again, may hold somebody else's state: what is stored by now would be
+    // replaced without a copy.
+    if (takenOver(storage.getItem(KEY))) return { ok: false, error: 'save' };
+    // Another tab of the same person may have saved work that this one never saw, and it loads again after this.
+    if (storage.getItem(KEY) !== JSON.stringify(this.state)) this.state = joinTabs(this.state, load(storage));
     const before = this.state;
     // A backup of the same owner is merged with what is here (restoreState). Any other one replaces it, so what is
     // here is set aside first. No room for that copy: nothing is replaced.

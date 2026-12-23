@@ -265,6 +265,9 @@ export function mergeStates(local, remote, waves = ALIAS_WAVES) {
   return foldAliases(m, waves);
 }
 
+// What this tab holds, with what another tab of the same person stored since. Settings, ui and plan stay this tab's.
+export const joinTabs = (mine, stored) => mergeStates(clean(mine, Infinity), stored);
+
 // The state after a restore, from the phone's state and the parsed backup (both untrusted). The backup is cleaned
 // like a cloud row, so its damaged parts never stop a later sync. With sync on, a backup of the same owner is merged
 // with what is on the phone, which is cleaned too: nothing done here is dropped. A backup of somebody else, or of

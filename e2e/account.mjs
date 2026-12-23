@@ -477,6 +477,45 @@ export const accountSections = [
     check(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes(':kept:')).length) === 0, 'a copy of one’s own progress was set aside');
   }),
 
+  // The other tab loads again after a restore, so what it saved and did not sync yet must not hang on its memory.
+  section('restore with two tabs open: unsynced work from the other tab is merged or set aside', async ({ go, check, base }) => {
+    for (const owner of [ME, 'b@example.com']) {
+      const page = await go({ state: stateOf({ syncOn: true, syncEmail: ME }), cfg: { session: ME } });
+      await synced(page);
+      const tab = await page.context().newPage();
+      await tab.goto(base);
+      await tab.waitForFunction(() => window.__app);
+      await synced(tab);
+      await setCfg(page, { offline: true });
+      await page.evaluate((e) => { const a = window.__app; a.setState({ ...a.state, history: [e, ...a.state.history] }); }, SECOND);
+      await restore(tab, JSON.stringify(stateOf({ syncOwner: owner })));
+      await tab.waitForTimeout(500);
+      const left = owner === ME ? await stored(tab) : await tab.evaluate((k) => JSON.parse(localStorage.getItem(`${k}:kept:me@example.com`)), KEY);
+      check(!!left && rounds(left).includes(SECOND.ts), `backup of ${owner}: the round of the other tab is gone`);
+    }
+  }),
+
+  // The tab wakes up with the restore card open, and the tap comes before the new page is there.
+  section('restore: a tab that holds somebody else’s state restores nothing over what is stored', async ({ go, check }) => {
+    const page = await go({ state: stateOf({ syncOn: true, syncEmail: ME }), cfg: { session: ME } });
+    await synced(page);
+    await settings(page);
+    await page.locator('input.file-input').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(stateOf({ syncOwner: ME }))) });
+    await page.locator('.import-confirm .btn-danger').waitFor();
+    await page.evaluate((k) => {
+      window.__old = true;
+      const s = JSON.parse(localStorage.getItem(k));
+      localStorage.setItem(k, JSON.stringify({ ...s, xp: 5, history: [], settings: { ...s.settings, syncOwner: 'b@example.com', syncEmail: 'b@example.com', handed: Date.now() } }));
+      localStorage.setItem('__fakeCfg', JSON.stringify({ session: 'b@example.com' }));
+      document.querySelector('.import-confirm .btn-danger').click();
+    }, KEY);
+    await page.waitForFunction(() => window.__app && !window.__old, null, { timeout: 4000 });
+    await page.waitForTimeout(500);
+    const st = await stored(page);
+    check(st.xp === 5 && st.settings.syncOwner === 'b@example.com', `the unsynced work of the other person was replaced (${st.xp} XP, ${st.settings.syncOwner})`);
+    check(await page.locator('[role="dialog"]').count() === 0, 'it asked');
+  }),
+
   // A tab that was frozen hears nothing. Back online it must look first, not sync or ask with the old state.
   section('online: a tab that holds somebody else’s state loads again before it syncs', async ({ go, check }) => {
     const page = await go({ state: stateOf({ syncOn: true, syncEmail: ME }), cfg: { session: ME } });
