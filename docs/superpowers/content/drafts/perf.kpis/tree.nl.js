@@ -184,7 +184,7 @@ export default {
           id: 'fit',
           title: 'Wanneer een formule past',
           teach: [
-            'Een rekenboom telt of vermenigvuldigt exact tot het cijfer bovenaan; een logische boom noemt de belangrijkste drivers zonder formule. Een rekenboom is alleen eerlijk als drie dingen kloppen: de eenheden passen (gelijk bij gelijk optellen, factoren vermenigvuldigen tot de eenheid bovenaan), de takken overlappen niet, en het resultaat ontstaat echt zo. De doorlooptijd van een aansluiting is de som van stappen na elkaar. De goede output van een lijn is uren maal draaiaandeel maal snelheid maal aandeel goed.',
+            'Een rekenboom telt of vermenigvuldigt exact tot het cijfer bovenaan; een logische boom noemt de belangrijkste drivers zonder formule. Een rekenboom is alleen eerlijk als drie dingen kloppen: de eenheden passen (gelijk bij gelijk optellen, factoren vermenigvuldigen tot de eenheid bovenaan), de takken overlappen niet, en de formule is echt hoe het resultaat ontstaat. De doorlooptijd van een aansluiting is de som van stappen na elkaar. De goede output van een lijn is uren maal draaiaandeel maal snelheid maal aandeel goed.',
             'Als een van de drie niet klopt, geeft een formule schijnnauwkeurigheid. “Klanttevredenheid = aandeel op tijd × aandeel kwaliteit × prijscijfer” ziet er exact uit, maar niemand weet dat tevredenheid als een product werkt. Stappen die naast elkaar lopen tellen ook niet op tot de doorlooptijd: alleen de langste telt. Een logische boom zegt “tevredenheid hangt af van snelheid, kwaliteit en contact” en blijft eerlijk. Mengen mag: een formule voor het deel dat een proces maakt, labels voor het deel dat van mensen afhangt.',
           ],
           why: [
@@ -241,7 +241,7 @@ export default {
           id: 'audience',
           title: 'Eén boom, meerdere diepten',
           teach: [
-            'Eén boom wordt op verschillende diepten gelezen. De directeur ziet de bovenste twee niveaus en de rode takken, de plantmanager drie niveaus. Een ploeg ziet alleen zijn eigen takken, met drie tot zeven cijfers, want een team stuurt op maar een paar tegelijk. Laat elke lezer het deel zien dat bij zijn besluit past. Een gedeelde tak, zoals wachten op een ploeg, hangt van planning én het veld af. Geef een van hen de rol van eigenaar en het andere team een ondersteunend cijfer, anders is de tak van niemand.',
+            'Eén boom wordt op verschillende diepten gelezen. De directeur ziet de bovenste twee niveaus en de rode takken, de plantmanager drie niveaus. Een ploeg ziet alleen zijn eigen takken, met drie tot zeven cijfers, want een team stuurt op maar een paar tegelijk. Laat elke lezer het deel zien dat bij zijn besluit past. Een gedeelde tak, zoals wachten op een ploeg, hangt van twee teams af: planning en veld. Geef één team de rol van eigenaar en het andere een ondersteunend cijfer, anders is de tak van niemand.',
             'De balanced scorecard bekijkt een bedrijfsonderdeel vanuit vier invalshoeken (financieel, klant, interne processen, leren en groeien) en doet een ander werk: die kijkt of het bord als geheel in balans is. De scorecard zegt dát er iets niet klopt, de boom zegt waar je moet kijken. Gebruik de scorecard dus voor het overzicht en teken een boom onder een cijfer dat rood wordt. De valkuil is een scorecard met de cijfers van alle bomen erin: dat is dan geen overzicht meer.',
           ],
           why: [

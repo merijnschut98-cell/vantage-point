@@ -58,7 +58,7 @@ export default {
           id: 'story',
           title: 'Een voorbeeld van begin tot eind',
           teach: [
-            'Leg de keten naast elkaar en loop hem van links naar rechts. Waar een cijfer op orde is en het volgende niet, zit het probleem tussen die twee. Zo wijst de keten je de plek aan, in plaats van dat je bij het eindresultaat gaat gissen.',
+            'Zet de keten op een rij en loop hem van input naar outcome. Waar een cijfer op orde is en het volgende niet, zit het probleem tussen die twee. Zo wijst de keten je de plek aan, in plaats van dat je bij het eindresultaat gaat gissen.',
           ],
           why: [
             'Een zwakke schakel laat het cijfer ervoor goed zien en het cijfer erna slecht. De overgang daartussen is de plek waar je het werk gaat bekijken.',
@@ -428,7 +428,7 @@ export default {
           id: 'delay',
           title: 'De vertraging',
           teach: [
-            'Een voorlopend cijfer werkt niet meteen door. Materiaal dat deze week op tijd klaarligt, geeft pas na twee tot drie weken betere leveringen, omdat de orders nog door de fabriek moeten. Schuif de lijn in gedachten die weken op: valt hij dan samen met het resultaat? Zo toets je de vertraging tussen twee lijnen die je verwacht.',
+            'Een voorlopend cijfer werkt niet meteen door. Materiaal dat deze week op tijd klaarligt, geeft pas na twee tot drie weken betere leveringen, omdat de orders nog door de fabriek moeten. Schuif de lijn in gedachten die weken op: valt hij dan samen met het resultaat? Zo toets je de verwachte vertraging tussen twee lijnen.',
             'Schat de vertraging eerst uit het proces, niet uit de grafiek. Zoek je alleen in de grafiek, dan vind je altijd wel een verschuiving die past, ook door toeval. Zeg vooraf: ik verwacht drie weken, en toets dat.',
           ],
           why: [

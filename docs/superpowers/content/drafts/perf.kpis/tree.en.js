@@ -169,7 +169,7 @@ export default {
     },
     {
       id: 'perf.kpis.shape',
-      gist: 'Decide per branch whether a formula fits and how deep to go: deep where the gap is big and unclear, shallow where nobody can act.',
+      gist: 'Decide per branch on formula and depth: deep where the gap is big and unclear, shallow where nobody can measure or act.',
       title: 'Choosing the type and depth of a tree',
       pre: [
         {

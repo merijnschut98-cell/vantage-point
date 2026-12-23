@@ -172,7 +172,7 @@ export default {
             '“The regional manager asks about customer satisfaction. If you take it off, I will get questions about it.”',
             '“The material number belongs to purchasing, not to us. But if it is not on our board, nobody watches it.”',
           ],
-          model: '“Customer satisfaction does not disappear. It goes to the report, because the team can do nothing about it this week, and there you can show it to the regional manager. For the material number I ask purchasing who acts on it. If a shortage hits your week, we agree that this person raises it in the weekly meeting.”',
+          model: '“Customer satisfaction does not disappear. It goes to the report, because the team can do nothing about it this week, and there you can show it to the regional manager. For the material number I ask purchasing who acts on it, and we still see it in the report. If a shortage hits your week, we agree that this person raises it in the weekly meeting.”',
           rubric: [
             'Says where the number goes instead of letting it vanish',
             'Ties the choice to what the team can move this week',
@@ -371,7 +371,7 @@ export default {
             '“With separate numbers per team I cannot put the presses and the paint line side by side.”',
             '“Having someone else measure costs extra work. Just let the crew count its own scrap.”',
           ],
-          model: '“You can compare on the core: those two numbers are the same for both teams. The local numbers are for steering, not for ranking. The count by someone else can stay small, for example what the next step rejects. A crew that is judged on a number had better not count its own guard.”',
+          model: '“You can compare on the core: those two numbers are the same for both teams. The local numbers are for steering, not for ranking. A crew that is judged on a number and counts its own guard can make it look better than the work is. The count by someone else can stay small, for example what the next step rejects.”',
           rubric: [
             'Points to the core as the place to compare',
             'Explains why someone else measures the guard',
@@ -404,7 +404,7 @@ export default {
           title: 'Why boards grow',
           teach: [
             'Boards grow because adding is cheap and removing feels risky. After an incident a number is added, after a new manager another, a new system supplies dozens for free and a regulator demands a few. Each number had a good reason at the moment it arrived. Nobody is given the job of making the whole smaller.',
-            'So a senior’s first question about an inherited board is not “what can go?” but “who is in charge of the board as a whole?” Usually the answer is: nobody. Agree on a board manager first: a name, and a limit on the number of numbers. Without that agreement the board grows back after your cleanup.',
+            'So a senior’s first question about an inherited board is not “what can go?” but “who is in charge of the board as a whole?” Usually the answer is: nobody. First agree who is board manager: one name, who also guards the limit on the number of numbers. Without that agreement the board grows back after your cleanup.',
           ],
           why: [
             'Adding costs nothing and gives a feeling of control, removing can turn into a missed warning. That difference in risk keeps pushing a board in one direction.',
@@ -582,9 +582,9 @@ export default {
         pushback: {
           lines: [
             '“Why a quarter in the report first? I want those numbers gone now.”',
-            '“Do not go past all the owners first. It takes weeks and everyone defends their own number.”',
+            '“Do not go and see every owner first. It takes weeks and everyone defends their own number.”',
           ],
-          model: '“Taking them off the board can happen at once. Only the measuring I stop later: in the report you will notice whether anyone misses the number. The talks can be short. An owner who first hears it in the meeting will fight there, and that takes longer. Talking beforehand also shows you what is required.”',
+          model: '“We can take them off the board right away. I would only stop measuring later: in the report you will notice whether anyone misses the number. The talks can be short. An owner who first hears it in the meeting will fight there, and that takes longer. The talks also show what is required.”',
           rubric: [
             'Separates taking a number off the board from stopping the measuring',
             'Explains what a separate talk beforehand prevents',

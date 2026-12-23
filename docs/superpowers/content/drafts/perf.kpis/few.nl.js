@@ -172,7 +172,7 @@ export default {
             '“De regiomanager vraagt naar klanttevredenheid. Haal je die weg, dan krijg ik daar vragen over.”',
             '“Het materiaalcijfer is van de inkoop, niet van ons. Maar staat het niet op ons bord, dan let niemand er meer op.”',
           ],
-          model: '“Klanttevredenheid verdwijnt niet. Hij gaat naar het rapport, omdat het team er deze week niets aan kan doen, en daar kun je de regiomanager hem laten zien. Voor het materiaalcijfer vraag ik bij de inkoop wie erop handelt. Raakt een tekort jullie week, dan spreken we af dat die persoon het in het weekoverleg meldt.”',
+          model: '“Klanttevredenheid verdwijnt niet. Hij gaat naar het rapport, omdat het team er deze week niets aan kan doen, en daar kun je hem aan de regiomanager laten zien. Voor het materiaalcijfer vraag ik bij de inkoop wie erop handelt; wij zien het in het rapport. Raakt een tekort jullie week, dan spreken we af dat die persoon het in het weekoverleg meldt.”',
           rubric: [
             'Zegt waar het cijfer heen gaat in plaats van dat het verdwijnt',
             'Koppelt de keuze aan wat het team deze week kan bewegen',
@@ -369,9 +369,9 @@ export default {
         pushback: {
           lines: [
             '“Met eigen cijfers per team kan ik de persen en de lakstraat niet naast elkaar leggen.”',
-            '“Iemand anders laten meten kost extra werk. Laat de ploeg haar eigen uitval gewoon zelf tellen.”',
+            '“Iemand anders laten meten kost extra werk. Laat de ploeg gewoon zelf de uitval tellen.”',
           ],
-          model: '“Vergelijken kan op de kern: die twee cijfers zijn voor beide teams gelijk. De eigen cijfers zijn om te sturen, niet om te ranken. Het tellen door een ander kan klein blijven, bijvoorbeeld wat de volgende stap afkeurt. Een ploeg die op een cijfer wordt beoordeeld, kan beter niet zelf haar bewaker tellen.”',
+          model: '“Vergelijken kan op de kern: die twee cijfers zijn voor beide teams gelijk. De eigen cijfers zijn om te sturen, niet voor een ranglijst. Wie op een cijfer wordt beoordeeld en zelf de bewaker telt, kan die mooier maken dan het werk is. Het tellen door een ander kan klein blijven, bijvoorbeeld wat de volgende stap afkeurt.”',
           rubric: [
             'Wijst de kern aan als plek om te vergelijken',
             'Legt uit waarom iemand anders de bewaker meet',
@@ -404,7 +404,7 @@ export default {
           title: 'Waarom borden groeien',
           teach: [
             'Borden groeien omdat toevoegen goedkoop is en weghalen riskant voelt. Na een incident komt er een cijfer bij, na een nieuwe manager nog een, een nieuw systeem levert er tientallen gratis op en een toezichthouder eist er een paar. Elk cijfer kreeg een goede reden op het moment dat het kwam. Niemand krijgt de taak het geheel kleiner te maken.',
-            'Daarom is de eerste vraag van een senior bij een geërfd bord niet “wat kan weg?” maar “wie gaat over het bord als geheel?” Meestal is het antwoord: niemand. Spreek eerst een bordbeheerder af: een naam, en een grens op het aantal cijfers. Zonder die afspraak groeit het bord na jouw schoonmaak weer aan.',
+            'Daarom is de eerste vraag van een senior bij een geërfd bord niet “wat kan weg?” maar “wie gaat over het bord als geheel?” Meestal is het antwoord: niemand. Spreek eerst af wie bordbeheerder is: één naam, die ook de grens op het aantal cijfers bewaakt. Zonder die afspraak groeit het bord na jouw schoonmaak weer aan.',
           ],
           why: [
             'Toevoegen kost niets en geeft het gevoel van controle, weghalen kan een gemiste waarschuwing worden. Dat verschil in risico duwt een bord steeds één kant op.',
@@ -584,7 +584,7 @@ export default {
             '“Waarom eerst een kwartaal in het rapport? Ik wil die cijfers nu weg hebben.”',
             '“Niet eerst langs alle eigenaars. Dat kost weken en iedereen verdedigt zijn eigen cijfer.”',
           ],
-          model: '“Van het bord halen kan meteen. Alleen het meten stoppen doe ik later: in het rapport merkt u of iemand het cijfer mist. De gesprekken kunnen kort zijn. Een eigenaar die het pas in het overleg hoort, gaat daar vechten en dan duurt het langer. Spreekt hij vooraf, dan weet u ook wat verplicht is.”',
+          model: '“Van het bord halen kan meteen. Alleen met meten stoppen we later: in het rapport merkt u of iemand het cijfer mist. De gesprekken kunnen kort zijn. Een eigenaar die het pas in het overleg hoort, gaat daar vechten en dan duurt het langer. In die gesprekken hoor ik ook wat verplicht is.”',
           rubric: [
             'Scheidt van het bord halen en stoppen met meten',
             'Legt uit wat een apart gesprek vooraf voorkomt',

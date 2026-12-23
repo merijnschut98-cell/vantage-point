@@ -58,7 +58,7 @@ export default {
           id: 'story',
           title: 'An example from start to end',
           teach: [
-            'Lay the chain side by side and walk it from left to right. Where one number is in order and the next is not, the problem sits between those two. That way the chain points you to the place, instead of you guessing at the end result.',
+            'Lay out the chain and walk it from input to outcome. Where one number is in order and the next is not, the problem sits between those two. That way the chain points you to the place, instead of you guessing at the end result.',
           ],
           why: [
             'A weak link shows the number before it as good and the number after it as poor. The step between them is where you go and look at the work.',
@@ -428,7 +428,7 @@ export default {
           id: 'delay',
           title: 'The delay',
           teach: [
-            'A leading number does not work through at once. Material that is ready on time this week gives better deliveries only after two to three weeks, because the orders still have to go through the factory. In your mind, shift the line by those weeks: does it then match the result? That is how you test the delay between two lines that you expect.',
+            'A leading number does not work through at once. Material that is ready on time this week gives better deliveries only after two to three weeks, because the orders still have to go through the factory. In your mind, shift the line by those weeks: does it then match the result? That is how you test the expected delay between two lines.',
             'Estimate the delay first from the process, not from the chart. If you look only in the chart, you will always find a shift that fits, also by chance. Say beforehand: I expect three weeks, and test that.',
           ],
           why: [
