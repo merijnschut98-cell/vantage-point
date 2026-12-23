@@ -54,7 +54,7 @@ test('the self-check items of the speaking modules have the contract texts in bo
   const { VOICE_CHECKS } = await import('../src/content/courses/validate.js');
   const want = {
     coreFirst: ['Zat je punt in je eerste zin?', 'Was your point in your first sentence?'],
-    thenQuiet: ['Was je daarna stil, zonder uitleg of excuses?', 'Did you then stop, without explaining or apologising?'],
+    thenQuiet: ['Stopte je na je punt, zonder uitleg of excuses?', 'Did you stop after your point, without explaining or apologising?'],
     noShrink: ['Lukte het zonder woorden die je boodschap kleiner maken?', 'Did you manage without words that shrink your message?'],
     heldLine: ['Bleef je bij je punt toen de ander aandrong?', 'Did you keep to your point when the other person pushed?'],
   };
@@ -82,4 +82,6 @@ test('validator: reply takes 1 to 3 plain lines of at most 160 characters and no
   const meta = { id: 'speak.words', lessons: ['speak.words.ask'] };
   assert.deepEqual(checkVoiceModule(file(2), file(2), meta), []);
   assert.ok(checkVoiceModule(file(2), file(1), meta).some((m) => m.includes('differ in number')));
+  const free = { lessons: [{ id: 'speak.words.ask', parts: [{ id: 'r', voice: { kind: 'free', seconds: 60, measure: ['pauses'], check: ['heldLine'] } }] }] };
+  assert.ok(checkVoiceModule(file(2), free, meta).some((m) => m.includes('kind differs')));
 });

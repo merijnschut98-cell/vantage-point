@@ -10,7 +10,7 @@ import { defaultState } from '../src/core/storage.js';
 import { analyseTake } from '../src/core/voicestats.js';
 import { cutWindows, replyTake } from '../src/core/voicelog.js';
 
-installFakeDom();
+const { FakeElement } = installFakeDom();
 
 const SR = 16000;
 const tone = (x, from, to, amp = 0.3) => { for (let i = Math.round(from * SR); i < to * SR && i < x.length; i++) x[i] = amp * Math.sin(2 * Math.PI * 200 * (i / SR)); };
@@ -47,10 +47,11 @@ const env = {};
 function reset() { Object.assign(env, { tracks: [], recorders: [], samples: null, gumDelay: 0, deny: false, synth: [], cancelled: 0, speaking: false, autoEnd: false, clock: 0 }); }
 reset();
 class FakeTrack {
-  constructor() { this.enabled = true; this.readyState = 'live'; this.listeners = []; }
+  constructor() { this.enabled = true; this.readyState = 'live'; this.listeners = { ended: [], mute: [] }; }
   stop() { this.readyState = 'ended'; }
-  addEventListener(type, fn) { if (type === 'ended') this.listeners.push(fn); }
-  lose() { this.readyState = 'ended'; for (const fn of this.listeners) fn(); }
+  addEventListener(type, fn) { this.listeners[type].push(fn); }
+  lose() { this.readyState = 'ended'; for (const fn of this.listeners.ended) fn(); }
+  silence() { this.muted = true; for (const fn of this.listeners.mute) fn(); }
 }
 class FakeRecorder {
   constructor() { this.state = 'inactive'; this.mimeType = 'audio/webm'; env.recorders.push(this); }
@@ -58,7 +59,7 @@ class FakeRecorder {
   stop() { this.state = 'inactive'; setTimeout(() => { this.ondataavailable({ data: new Blob([new Uint8Array(8)]) }); this.onstop(); }, 1); }
 }
 class FakeCtx {
-  async decodeAudioData() { const d = env.samples; return { sampleRate: SR, getChannelData: () => d }; }
+  async decodeAudioData() { const d = env.samples; return { sampleRate: SR, duration: d.length / SR, getChannelData: () => d }; }
   close() { return Promise.resolve(); }
 }
 Object.assign(globalThis.window, {
@@ -176,7 +177,7 @@ test('a whole exchange: one recording, the read line muted and cut out, delays s
 test('"Done" while the phone is still reading stops the voice', async () => {
   reset();
   env.samples = quiet(3);
-  const vp = mk();
+  const vp = mk(mkApp(), LINES.slice(0, 1));
   btn(vp, t('replyStart')).click();
   await wait(10);
   btn(vp, t('replyHear')).click();
@@ -187,7 +188,7 @@ test('"Done" while the phone is still reading stops the voice', async () => {
   vp.cleanup();
 });
 
-for (const [name, lose] of [['the app goes to the background', () => hidden()], ['the microphone track ends (a call)', () => env.tracks[0].lose()]]) {
+for (const [name, lose] of [['the app goes to the background', () => hidden()], ['the microphone track ends (a call)', () => env.tracks[0].lose()], ['the phone silences the microphone (a call)', () => env.tracks[0].silence()]]) {
   test(`${name}: microphone and voice stop, nothing is kept, he can start again`, async () => {
     reset();
     env.samples = quiet(3);
@@ -271,4 +272,217 @@ test('a browser without a voice: no button to hear, the rest is the same', async
     vp.cleanup();`;
   const out = execFileSync(process.execPath, ['--input-type=module', '-e', code], { cwd: new URL('..', import.meta.url), encoding: 'utf8' }).trim().split('\n');
   assert.deepEqual(out, ['replyNext', 'voiceSaidIt']);
+});
+
+test('stopped before the last line: half an exchange is thrown away, also when he spoke enough', async () => {
+  reset();
+  env.samples = quiet(6); tone(env.samples, 0.5, 5);
+  const app = mkApp();
+  const vp = mk(app);
+  btn(vp, t('replyStart')).click();
+  await wait(10);
+  assert.equal(btn(vp, t('replyEnd')), undefined, 'no "Done" before the last line');
+  btn(vp, t('voiceStop')).click();
+  await wait(30);
+  assert.equal(app.state.voiceLog.length, 0);
+  assert.equal(env.tracks[0].readyState, 'ended');
+  assert.ok(vp.el.textContent.includes(STRINGS.nl.replyNotAll));
+  assert.equal(vp.el.querySelector('.voice-checks'), null);
+  assert.ok(btn(vp, t('replyStart')));
+  vp.cleanup();
+});
+
+test('the screen is kept on during a take and let go after it, after leaving and when the lock comes late', async () => {
+  reset();
+  const locks = [];
+  let delay = 0;
+  navigator.wakeLock = { request: async () => { if (delay) await wait(delay); const l = { held: true, async release() { this.held = false; } }; locks.push(l); return l; } };
+  try {
+    env.samples = quiet(3);
+    const vp = mk(mkApp(), LINES.slice(0, 1));
+    btn(vp, t('replyStart')).click();
+    await wait(10);
+    assert.deepEqual(locks.map((l) => l.held), [true]);
+    btn(vp, t('replyEnd')).click();
+    await wait(30);
+    assert.deepEqual(locks.map((l) => l.held), [false]);
+    vp.cleanup();
+    delay = 20;
+    const vp2 = mk();
+    btn(vp2, t('replyStart')).click();
+    await wait(10);
+    vp2.cleanup();
+    await wait(40);
+    assert.deepEqual(locks.map((l) => l.held), [false, false]);
+    delay = 0;
+    // every voice part, not only reply
+    const plain = voicePart(mkApp(), { lessonId: 'l', part: { id: 'p', voice: { kind: 'free', seconds: 60, measure: ['pauses'], check: ['calmPace'] } } });
+    btn(plain, t('voiceRecord')).click();
+    await wait(10);
+    assert.equal(locks[2].held, true);
+    plain.cleanup();
+    await wait(5);
+    assert.equal(locks[2].held, false);
+  } finally { delete navigator.wakeLock; }
+});
+
+test('a recorder that starts late: the read stretch is cut where it is in the sound', async () => {
+  reset();
+  const app = mkApp();
+  const vp = mk(app, LINES.slice(0, 1));
+  btn(vp, t('replyStart')).click();
+  await wait(1000);
+  const from = 1.0;
+  btn(vp, t('replyHear')).click();
+  await wait(400);
+  env.speaking = false; env.synth.at(-1).onend();
+  await wait(ECHO_TAIL_MS + 60);
+  const to = 1.0 + 0.4 + ECHO_TAIL_MS / 1000;
+  await wait(1000);
+  // The sound lacks its first 0.5 s: everything sits 0.5 s earlier than the clock says.
+  const late = 0.5;
+  const x = quiet(to + 1.06 - late);
+  tone(x, from - late + 0.05, to - late - 0.05, 0.9); // in the muted stretch: must be cut
+  tone(x, to - late + 0.2, to - late + 0.9); // his answer, 0.2 s after the microphone came back
+  env.samples = x;
+  btn(vp, t('replyEnd')).click();
+  await wait(40);
+  const take = app.state.voiceLog[0];
+  assert.ok(Math.abs(take.stats.voiced - 0.7) <= 0.1, `only his answer: ${take.stats.voiced}`);
+  assert.match(vp.el.textContent, /Antwoord 1: je begon na 0,[1-3] seconden/);
+  vp.cleanup();
+});
+
+test('a phone that cannot read the line says so; the lines are there to read', async () => {
+  reset();
+  const vp = mk();
+  btn(vp, t('replyHear')).click();
+  env.speaking = false;
+  env.synth.at(-1).onerror();
+  await wait(5);
+  await wait(ECHO_TAIL_MS + 50);
+  assert.ok(vp.el.textContent.includes(STRINGS.nl.replyNoVoice));
+  btn(vp, t('replyHear')).click();
+  assert.ok(!vp.el.textContent.includes(STRINGS.nl.replyNoVoice));
+  vp.cleanup();
+});
+
+test('a voice this part did not start is stopped as well before the microphone listens', async () => {
+  reset();
+  const vp = mk();
+  env.speaking = true;
+  btn(vp, t('replyStart')).click();
+  await wait(20);
+  assert.equal(env.speaking, false);
+  assert.equal(env.recorders[0].enabledAtStart, false);
+  vp.cleanup();
+});
+
+test('while the take is being worked out there is no second Start', async () => {
+  reset();
+  env.samples = quiet(3);
+  const decode = FakeCtx.prototype.decodeAudioData;
+  FakeCtx.prototype.decodeAudioData = async function slow() { await wait(60); return decode.call(this); };
+  try {
+    const vp = mk(mkApp(), LINES.slice(0, 1));
+    btn(vp, t('replyStart')).click();
+    await wait(10);
+    btn(vp, t('replyEnd')).click();
+    await wait(10);
+    btn(vp, t('replyHear')).click(); // draws the card again
+    assert.equal(btn(vp, t('replyStart')), undefined);
+    await wait(90);
+    assert.ok(vp.el.querySelector('.take-strip'));
+    vp.cleanup();
+  } finally { FakeCtx.prototype.decodeAudioData = decode; }
+});
+
+test('the keyboard keeps its place when the card is drawn again', async () => {
+  reset();
+  FakeElement.prototype.contains = function contains(n) { for (let x = n; x; x = x.parentNode) if (x === this) return true; return false; };
+  FakeElement.prototype.focus = function focus() { document.activeElement = this; };
+  try {
+    const vp = mk();
+    const press = (label) => { const b = btn(vp, label); b.focus(); b.click(); };
+    const on = () => document.activeElement.textContent.trim();
+    press(t('replyStart'));
+    await wait(10);
+    assert.equal(on(), t('voiceStop'), 'Start is gone: the main button');
+    press(t('replyNext'));
+    assert.equal(on(), t('replyNext'));
+    press(t('replyHear'));
+    assert.equal(on(), t('replyHear'));
+    assert.ok(vp.el.contains(document.activeElement), 'the button on the page, not the old one');
+    vp.cleanup();
+  } finally { delete FakeElement.prototype.contains; FakeElement.prototype.focus = function focus() {}; document.activeElement = null; }
+});
+
+test('left while the microphone is still being asked for: the late stream is closed, nothing listens on', async () => {
+  reset();
+  env.gumDelay = 20;
+  const before = (document.listeners.visibilitychange || []).length;
+  const vp = mk();
+  assert.equal(document.listeners.visibilitychange.length, before + 1);
+  btn(vp, t('replyStart')).click();
+  vp.cleanup();
+  assert.equal(document.listeners.visibilitychange.length, before);
+  await wait(50);
+  assert.equal(env.tracks[0].readyState, 'ended');
+  assert.equal(env.recorders.length, 0);
+});
+
+test('hidden, or the recorder stopping by itself on a lost track: a full exchange is still thrown away', async () => {
+  for (const lose of [() => hidden(), () => { env.tracks[0].readyState = 'ended'; env.recorders[0].stop(); }]) {
+    reset();
+    env.samples = quiet(6); tone(env.samples, 0.5, 5);
+    const app = mkApp();
+    const vp = mk(app, LINES.slice(0, 1));
+    btn(vp, t('replyStart')).click();
+    await wait(10);
+    lose();
+    await wait(40);
+    assert.equal(app.state.voiceLog.length, 0);
+    assert.equal(vp.el.querySelector('.take-strip'), null);
+    assert.ok(vp.el.textContent.includes(STRINGS.nl.voiceStopped));
+    vp.cleanup();
+  }
+});
+
+test('"Next line" while the phone reads: the voice stops, and the microphone waits for the new silence only', async () => {
+  reset();
+  const vp = mk();
+  btn(vp, t('replyStart')).click();
+  await wait(10);
+  btn(vp, t('replyHear')).click();
+  env.speaking = false; env.synth.at(-1).onend(); // the silence after it runs
+  await wait(ECHO_TAIL_MS - 200);
+  btn(vp, t('replyNext')).click();
+  await wait(300); // the first silence would be over by now
+  assert.equal(env.tracks[0].enabled, false);
+  await wait(ECHO_TAIL_MS - 200);
+  assert.equal(env.tracks[0].enabled, true);
+  btn(vp, t('replyHear')).click();
+  assert.equal(env.speaking, true);
+  btn(vp, t('replyNext')).click();
+  assert.equal(env.speaking, false);
+  assert.equal(env.tracks[0].enabled, false);
+  vp.cleanup();
+});
+
+test('the time limit stops the take, and the time the phone reads does not count', async () => {
+  reset();
+  env.samples = quiet(3);
+  const one = part(LINES.slice(0, 1));
+  one.voice.seconds = 1;
+  const vp = voicePart(mkApp(), { lessonId: 'speak.words.ask', part: one });
+  btn(vp, t('replyStart')).click();
+  await wait(10);
+  btn(vp, t('replyHear')).click();
+  await wait(1400);
+  assert.equal(env.recorders[0].state, 'recording');
+  env.speaking = false; env.synth.at(-1).onend();
+  await wait(ECHO_TAIL_MS + 1400);
+  assert.equal(env.recorders[0].state, 'inactive');
+  assert.equal(env.tracks[0].readyState, 'ended');
+  vp.cleanup();
 });

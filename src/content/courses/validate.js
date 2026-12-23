@@ -277,7 +277,10 @@ export function checkVoice(v, w, errs) {
 // Every lesson of the voice module has at least one voice part, and en and nl agree on them.
 export function checkVoiceModule(en, nl, meta) {
   const errs = [];
-  // In every module: a reply part has as many lines in en as in nl.
+  // In every module: a voice part is the same kind in en and nl, and a reply part has as many lines in both.
+  const kinds = (file) => ((file && file.lessons) || []).flatMap((l) => (Array.isArray(l.parts) ? l.parts : []).filter((p) => p && p.voice).map((p) => [`${l.id}.${p.id}`, p.voice.kind]));
+  const nlKinds = new Map(kinds(nl));
+  for (const [id, k] of kinds(en)) if (nlKinds.has(id) && nlKinds.get(id) !== k) errs.push(`${id}: voice kind differs between en and nl`);
   const counts = (file) => ((file && file.lessons) || []).flatMap((l) => (Array.isArray(l.parts) ? l.parts : []).filter((p) => p && p.voice && Array.isArray(p.voice.lines)).map((p) => [`${l.id}.${p.id}`, p.voice.lines.length]));
   const nlCounts = new Map(counts(nl));
   for (const [id, n] of counts(en)) if (nlCounts.has(id) && nlCounts.get(id) !== n) errs.push(`${id}: voice lines differ in number between en and nl`);
