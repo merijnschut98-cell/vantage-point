@@ -3,7 +3,7 @@
 import { updateStreak, reconcileStreak, dayKey } from './progress.js';
 import { isoWeekKey } from './boss.js';
 import { scheduleCourseReview, dueCount, maintenanceQuestion, reviewCapOf, reviewsLeft, OWNED_BOX } from './coursereview.js';
-import { lessonOf, moduleOf, MODULES, TRACKS, topicsOf, placeOf, isRetiring } from '../content/courses/index.js';
+import { lessonOf, moduleOf, MODULES, TRACKS, topicsOf, placeOf, isRetiring, isComing } from '../content/courses/index.js';
 import { liveLessons, isLive, topicsView } from './idalias.js';
 import { canonical, ALIAS_WAVES } from '../content/courses/aliases.js';
 import { mapFor } from '../content/courses/maps/index.js';
@@ -601,7 +601,7 @@ function prepPick(state, subject, lang, today, modules, waves = ALIAS_WAVES) {
   const prepped = (((state.courses || {})[subject]) || {}).prepped || [];
   for (const ev of upcoming(state.events || [], today)) {
     if (shiftDay(today, PREP_DAYS) < ev.date) break;
-    const topics = topicsView(ev, waves, modules).filter((id) => modules.some((m) => m.id === id && m.subject === subject));
+    const topics = topicsView(ev, waves, modules).filter((id) => modules.some((m) => m.id === id && m.subject === subject && !isComing(m)));
     if (!topics.length || prepped.includes(ev.id)) continue;
     const questionIds = prepQuestions(state, { ...ev, topics }, lang, today, 5, modules);
     if (questionIds.length) return { reason: 'prep', eventId: ev.id, moduleId: topics[0], questionIds, eventText: ev.text };
@@ -768,7 +768,7 @@ export function questionById(modules, questionId) {
 export function courseSummary(state, subject, lang, today, modules = MODULES, waves = ALIAS_WAVES) {
   const mods = modules.filter((m) => m.subject === subject);
   const tracks = (TRACKS[subject] || []).map((track) => {
-    const inTrack = mods.filter((m) => m.track === track);
+    const inTrack = mods.filter((m) => m.track === track && !isComing(m)); // nothing to own in a module still to come
     return { track, owned: inTrack.filter((m) => moduleMastery(state, m, lang) === 'own').length, total: inTrack.length };
   });
   const sessions = (((state.courses || {})[subject]) || {}).sessions || [];
@@ -922,6 +922,32 @@ export function applyRecall(state, { subject, results, sure = {}, lang }, today)
 // Learning text in paragraphs: a blank line in the content starts a new one.
 export function paragraphs(text) {
   return String(text ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+}
+
+// Lines that start with "• " are a list. The segments of one paragraph (linkTerms, or [{ text }]) as runs, in order:
+// { list: false, segs } for a paragraph and { list: true, items: [segs, ...] } for its list lines, without the mark.
+// Without such a line the segments come back as they were. Terms are linked before this, once per paragraph.
+export function listRuns(segs) {
+  if (!/^• /m.test(segs.map((s) => s.text).join(''))) return [{ list: false, segs }];
+  const lines = [[]];
+  for (const seg of segs) {
+    if (seg.term) { lines.at(-1).push(seg); continue; } // a term never crosses a line break
+    seg.text.split('\n').forEach((text, i) => {
+      if (i) lines.push([]);
+      if (text) lines.at(-1).push({ text });
+    });
+  }
+  const runs = [];
+  for (const line of lines) {
+    const [first, ...rest] = line;
+    const list = !!first && !first.term && first.text.startsWith('• ');
+    let run = runs.at(-1);
+    if (!run || run.list !== list) { run = list ? { list, items: [] } : { list, segs: [] }; runs.push(run); }
+    else if (!list) run.segs.push({ text: '\n' });
+    if (list) run.items.push([{ text: first.text.slice(2) }, ...rest]);
+    else run.segs.push(...line);
+  }
+  return runs;
 }
 
 // Terms in a paragraph of learning text, so a tap can show what they mean:

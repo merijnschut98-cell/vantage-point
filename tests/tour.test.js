@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { installFakeDom } from './fixtures/fakedom.js';
-import { MODULES } from '../src/content/courses/index.js';
+import { MODULES, FIELDS, isComing } from '../src/content/courses/index.js';
 import { DRILLS } from '../src/core/progress.js';
 import { STRINGS } from '../src/i18n.js';
 import { defaultState } from '../src/core/storage.js';
@@ -11,9 +11,9 @@ installFakeDom();
 const { tourModel, FEATURED_FILM } = await import('../src/core/tour.js');
 const manifest = JSON.parse(readFileSync(new URL('../src/content/courses/films/manifest.json', import.meta.url), 'utf8'));
 
-test('tourModel: the three subjects in order, counts computed from the data', () => {
+test('tourModel: the four subjects in order, counts computed from the data', () => {
   const m = tourModel(manifest);
-  assert.deepEqual(m.map((s) => s.id), ['speak', 'eng', 'pm']);
+  assert.deepEqual(m.map((s) => s.id), ['speak', 'eng', 'pm', 'perf']);
   for (const id of ['eng', 'pm']) {
     const s = m.find((x) => x.id === id);
     const mods = MODULES.filter((x) => x.subject === id);
@@ -23,6 +23,18 @@ test('tourModel: the three subjects in order, counts computed from the data', ()
     assert.equal(s.hasMap, true);
     assert.ok(MODULES.find((x) => x.id === s.firstModule && x.subject === id));
   }
+  // Prestaties: eight places on its own map.
+  const perf = m.find((x) => x.id === 'perf');
+  assert.equal(perf.modules, 8);
+  assert.equal(perf.lessons, MODULES.filter((x) => x.subject === 'perf').reduce((n, x) => n + x.lessons.length, 0));
+  assert.equal(perf.lessons, 16);
+  assert.equal(perf.films, 0);
+  assert.equal(perf.hasMap, true);
+  // The module to try is one that opens: the first live one in the order of the fields, none while all are coming.
+  const order = FIELDS.filter((f) => f.subject === 'perf').flatMap((f) => f.modules);
+  assert.equal(perf.firstModule, order.find((id) => !isComing(MODULES.find((x) => x.id === id))) || null);
+  assert.equal(m.find((x) => x.id === 'eng').firstModule, 'eng.flow');
+  assert.equal(m.find((x) => x.id === 'pm').firstModule, 'pm.approach');
   const speak = m[0];
   assert.equal(speak.drills, DRILLS.length);
   assert.equal(speak.hasMap, false);
@@ -72,13 +84,13 @@ test('welcome: the last slide offers two choices, Aan de slag and Ik kijk rond',
   assert.equal(app.state.onboarded, true);
 });
 
-test('tour: Engineering and Projecten list the map zones in the map order', async () => {
+test('tour: Engineering, Projecten and Prestaties list the map zones in the map order', async () => {
   const { renderTour } = await import('../src/ui/tour.js');
   const { mapFor } = await import('../src/content/courses/maps/index.js');
   const app = { lang: 'nl', state: defaultState(), today: () => '2026-11-16', t: (k, ...a) => (typeof STRINGS.nl[k] === 'function' ? STRINGS.nl[k](...a) : STRINGS.nl[k]), setSubject() {}, go() {} };
   const root = document.createElement('div');
   renderTour(app, {}, root);
-  for (const id of ['eng', 'pm']) {
+  for (const id of ['eng', 'pm', 'perf']) {
     const rows = root.querySelectorAll('.tour-' + id + ' .tour-zone');
     const zones = mapFor(id).zones;
     assert.equal(rows.length, zones.length);

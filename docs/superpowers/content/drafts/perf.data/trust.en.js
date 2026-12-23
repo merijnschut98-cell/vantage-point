@@ -389,7 +389,7 @@ export default {
           id: 'five',
           title: 'Five questions for any number',
           teach: [
-            'When someone shows you a number, ask five questions.\n\n1. Where does it come from?\n2. What counts, and what does not?\n3. What is missing?\n4. Which way would a mistake pull the number?\n5. Which decision hangs on it, and would the mistake change that decision?\n\nThis is a handy list from practice, not tested in research. If you send a number to the board yourself, use the check from the module Indicators that steer.',
+            'When someone shows you a number, ask five questions.\n\n1. Where does it come from?\n2. What counts, and what does not?\n3. What is missing?\n4. Which way would a mistake pull the number?\n5. Which decision hangs on it, and would the mistake change that decision?\n\nThis is a handy list from practice, not tested in research. How to check a number you send to the board yourself belongs to the module Indicators that steer.',
           ],
           why: [
             'The last question makes the other four useful: an error matters if it changes what you do.',

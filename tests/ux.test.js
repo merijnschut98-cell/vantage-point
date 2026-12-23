@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { MODULES } from '../src/content/courses/index.js';
 import { lessonSteps } from '../src/core/course.js';
 
 test('lesson steps: four labelled steps, the current one marked; a lesson without a guess starts at Read', () => {
@@ -58,7 +59,7 @@ const NOW = new Date(2026, 10, 2, 9).getTime();
 
 test('start screen: one card per subject in a fixed order, each with its next step and a reason', () => {
   const cards = startCards(defaultState(), TODAY, nl, 'nl', NOW);
-  assert.deepEqual(cards.map((c) => c.subject), ['speak', 'eng', 'pm']);
+  assert.deepEqual(cards.map((c) => c.subject), ['speak', 'eng', 'pm', 'perf']);
   assert.equal(cards[0].reason, 'fresh');
   assert.ok(cards[0].drill, 'speaking card names a drill');
   assert.equal(cards[1].reason, 'lesson');
@@ -66,18 +67,28 @@ test('start screen: one card per subject in a fixed order, each with its next st
   assert.ok(cards[1].lessonId);
   assert.equal(cards[2].reason, 'lesson');
   assert.match(cards[2].moduleId, /^pm\./);
+  assert.equal(cards[3].reason, 'lesson');
+  assert.match(cards[3].moduleId, /^perf\./);
+  assert.ok(cards[3].lessonId);
   assert.ok(cards.every((c) => c.done === false));
 });
 
 test('start screen: exactly one card is suggested, the first subject not yet practised today', () => {
   const fresh = startCards(defaultState(), TODAY, nl, 'nl', NOW);
-  assert.deepEqual(fresh.map((c) => c.suggested), [true, false, false]);
+  assert.deepEqual(fresh.map((c) => c.suggested), [true, false, false, false]);
   const spoke = { ...defaultState(), history: [{ ts: NOW - 3600000, drill: 'minute', rating: 3, lang: 'nl', promptId: 'x:y', metrics: { words: 50, fillerRate: 2 } }] };
   const a = startCards(spoke, TODAY, nl, 'nl', NOW);
-  assert.deepEqual(a.map((c) => [c.done, c.suggested]), [[true, false], [false, true], [false, false]]);
-  const all = { ...spoke, courses: { eng: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] }, pm: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] } } };
+  assert.deepEqual(a.map((c) => [c.done, c.suggested]), [[true, false], [false, true], [false, false], [false, false]]);
+  const all = { ...spoke, courses: { eng: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] }, pm: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] }, perf: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] } } };
   const b = startCards(all, TODAY, nl, 'nl', NOW);
   assert.ok(b.every((c) => c.done));
+  // A subject whose modules are all still to come has nothing to begin: never suggested. perf.data is live,
+  // so it is left out: what remains of perf is the seven modules still to come.
+  const { perf, ...three } = all.courses;
+  const coming = MODULES.filter((m) => m.id !== 'perf.data');
+  const c = startCards({ ...all, courses: three }, TODAY, nl, 'nl', NOW, coming);
+  assert.deepEqual(c.map((x) => [x.subject, x.reason === 'done', x.suggested]).at(-1), ['perf', true, false]);
+  assert.equal(c.filter((x) => x.suggested).length, 1);
   assert.equal(b.filter((c) => c.suggested).length, 1, 'still one suggestion when everything is done');
   assert.equal(b[0].suggested, true);
 });

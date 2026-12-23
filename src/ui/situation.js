@@ -6,11 +6,12 @@ import { exitTarget, nextParams } from '../core/moduleexit.js';
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { applySituation, paragraphs } from '../core/course.js';
+import { paraNodes } from './lesson.js';
 import { runGrade, runScene } from '../core/coursecoach.js';
 import { pushbackTurns, runPushback, runPushbackGrade, applyPushback } from '../core/pushback.js';
 import { createRecognizer, speechSupported, refreshOnDevice } from '../core/speech.js';
 
-const prose = (cls, text) => h('div', { class: cls }, paragraphs(text).map((x) => h('p', {}, x)));
+const prose = (cls, text) => h('div', { class: cls }, paragraphs(text).map(paraNodes));
 
 export function renderSituation(app, params, root) {
   const { subject, moduleId, lessonId } = params;

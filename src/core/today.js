@@ -83,7 +83,8 @@ export function startCards(state, today, content, lang, now = Date.now(), module
     }
     return { subject, ...courseTodayPick(state, subject, lang, today, modules), done };
   });
-  const pick = Math.max(0, cards.findIndex((c) => !c.done));
+  // A subject with nothing to do (reason 'done') is never the suggestion: the one button on the start screen must start something.
+  const pick = Math.max(0, cards.findIndex((c) => !c.done && c.reason !== 'done'));
   return cards.map((c, i) => ({ ...c, suggested: i === pick }));
 }
 

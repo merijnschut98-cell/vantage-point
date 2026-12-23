@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { MODULES } from '../src/content/courses/index.js';
+import { MODULES, loadModule, loadBank, bankQuestionId } from '../src/content/courses/index.js';
+import { bankProblems } from '../src/content/courses/validatebank.js';
 import { lessonAlias } from '../src/content/courses/aliases.js';
 import { filmDataOf } from '../src/ui/film.js';
 import { aliasPinProblems } from './fixtures/perf-pins.js';
@@ -20,6 +21,38 @@ const pick = (o, keys) => Object.fromEntries(keys.map((k) => [k, o[k]]));
 // the six lessons pinned before release 0, and the hash of their pins as the file held them before Task 13
 const SIX = ['pm.perform.kpis', 'pm.perform.tree', 'pm.perform.targets', 'pm.perform.dialogue', 'pm.perform.gaming', 'pm.perform.rhythm'];
 const SIX_SHA = '170fc53abc6538abec591c68f01f87745be7959b119a1282476fd1a955ef2977';
+
+// ---- perf.data, the first module of Prestaties (perf wiring D5) ----
+const DATA = MODULES.find((m) => m.id === 'perf.data');
+
+test('perf.data: its sixteen lessons carry the module id and load in nl and en', async () => {
+  assert.equal(DATA.lessons.length, 16);
+  for (const id of DATA.lessons) assert.ok(id.startsWith('perf.data.'), id);
+  for (const lang of ['nl', 'en']) {
+    const { lessons } = await loadModule('perf', 'perf.data', lang);
+    assert.deepEqual(lessons.map((l) => l.id), DATA.lessons, lang);
+  }
+});
+
+// A later wave folds old records onto new ids. An id of perf.data that is one of those ids, or the start of one,
+// could have a fold write over or merge into a perf.data record.
+const clashes = (mine, planned) => mine.flatMap((a) => planned.filter((b) => a.startsWith(b) || b.startsWith(a)).map((b) => `${a} ~ ${b}`));
+
+test('perf.data: no lesson id, recall slot or bank id runs into an id of the alias plan', async () => {
+  const planned = plan.rows.flatMap((r) => [r.old, r.new]);
+  const slots = DATA.lessons.flatMap((id) => Array.from({ length: DATA.questions[id] }, (_, i) => `${id}#r${i}`));
+  const bank = (await loadBank('perf.data', 'nl')).items.map(bankQuestionId);
+  assert.equal(bank.length, 43);
+  assert.deepEqual(clashes([...DATA.lessons, ...slots, ...bank], planned), []);
+  // Failing cases: an equal id, a slot of a planned lesson and a start of a planned id are all reported.
+  assert.equal(clashes(['perf.kpis.tree'], planned).length, 1);
+  assert.equal(clashes(['perf.kpis.tree#r0'], planned).length, 1);
+  assert.equal(clashes(['perf.kpis.tre'], planned).length, 1);
+});
+
+test('perf.data: the bank holds no lesson question and is otherwise in order', async () => {
+  assert.deepEqual(await bankProblems(DATA), []);
+});
 
 test('pins: all sixteen old lessons are pinned, and the six existing pins are unchanged', () => {
   assert.equal(plan.rows.length, 16);

@@ -274,11 +274,12 @@ test('the real banks, when there are any, come as nl, en and blueprint together 
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.js')) : [];
   const ids = new Set(files.map((f) => f.split('.').slice(0, 2).join('.')));
   assert.deepEqual([...ids].sort(), [...BANKS].sort(), 'banklist.js lists exactly the modules with bank files');
-  const { MODULES, loadModule } = await import('../src/content/courses/index.js');
+  const { MODULES, loadModule, loadPictures } = await import('../src/content/courses/index.js');
   for (const id of ids) {
     const m = MODULES.find((x) => x.id === id);
     assert.ok(m, `${id}: bank for an unknown module`);
-    const r = await checkModuleBank(m, async (w) => (w === 'blueprint' ? loadBlueprint(id) : loadBank(id, w)), async (lang) => (await loadModule(m.subject, id, lang)).lessons);
+    const r = await checkModuleBank(m, async (w) => (w === 'blueprint' ? loadBlueprint(id) : loadBank(id, w)), async (lang) => (await loadModule(m.subject, id, lang)).lessons,
+      fs.existsSync(new URL(`../pictures/${id}.js`, dir)) ? await loadPictures(id) : null);
     // Copies listed in the ratchet (bank-copies-pending.json) are allowed until rewritten; bankProblems applies it.
     const pending = JSON.parse(fs.readFileSync('tests/fixtures/bank-copies-pending.json', 'utf8')).items.filter((x) => x.startsWith(`${id}:`)).map((x) => x.slice(id.length + 1));
     const rest = r.errors.filter((e) => !pending.some((b) => e.includes(`bank ${b}: copy:`)));
