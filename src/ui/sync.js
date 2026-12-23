@@ -3,7 +3,7 @@
 // the address (settings.syncEmail).
 import { h } from './dom.js';
 import { cleanCode } from '../core/cloud.js';
-import { pendingCode, resendWait } from '../core/syncer.js';
+import { pendingCode, resendWait, ownerOf, UNKNOWN } from '../core/syncer.js';
 
 const timeFmt = (lang, ts) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(ts);
 
@@ -90,8 +90,18 @@ function codeState(app, card, note, pending, now, tick) {
     refresh();
   }, 1000);
 
+  // Progress from before any sign-in goes along with this one. Someone else's: then the question follows after the code.
+  const along = h('div', { class: 'kept-line' });
+  if (app.accounts.unclaimed()) {
+    along.append(h('p', { class: 'muted small' }, t('syncAlong')), h('button', {
+      type: 'button', class: 'btn btn-quiet small', 'data-role': 'not-mine',
+      onclick: () => { app.accounts.notMine(); along.replaceChildren(h('p', { class: 'muted small' }, t('syncAlongAsk'))); },
+    }, t('syncNotMine')));
+  }
+
   card.append(
     h('p', { class: 'small sync-code-sent' }, t('syncCodeSent', email)),
+    along,
     code,
     go,
     note,
@@ -105,7 +115,8 @@ const keptLines = (app) => app.accounts.kept().map(({ key, owner }) => h('div', 
   owner ? null : h('button', {
     type: 'button', class: 'btn btn-quiet small', 'data-role': 'take',
     onclick: async () => {
-      if (!window.confirm(app.t('keptTakeConfirm'))) return;
+      const to = ownerOf(app.state); // it goes into this account, whoever holds the device
+      if (!window.confirm(app.t('keptTakeConfirm', to === UNKNOWN ? '' : to))) return;
       if (!app.accounts.takeBack(key)) app.toast(app.t('whoseFailed'));
       else if (app.state.settings.syncOn) await app.startSync();
       app.go('settings');
@@ -139,7 +150,10 @@ export function syncSection(app, now = Date.now, tick = setInterval) {
         } else note.textContent = sendError(t, res);
       },
     }, t('syncSend'));
-    card.append(h('p', { class: 'muted small' }, t('syncHelp')), email, send, note, ...keptLines(app));
+    const staying = app.accounts.staying();
+    // Only progress that is nobody's yet goes along with a sign-in; with an owner the question comes first.
+    card.append(h('p', { class: 'muted small' }, t('syncHelp', app.accounts.unclaimed())), email, send, note,
+      ...(staying ? [h('p', { class: 'muted small', 'data-role': 'staying' }, t('syncStays', staying))] : []), ...keptLines(app));
     return card;
   }
 

@@ -337,6 +337,10 @@ export const accountSections = [
       await page.locator('.sync-card [data-role="verify"]').click();
     };
     const sheet = page.locator('[role="dialog"]');
+    await settings(page);
+    const card = await page.locator('.sync-card').innerText();
+    check(card.includes(en.syncStays(A)) && card.includes(en.syncHelp(false)), 'the card does not say what of A stays, or says that it goes along');
+    await noOverflow(page, 'the line for A', check);
     await signIn(B);
     await sheet.waitFor();
     const text = await sheet.innerText();
@@ -378,6 +382,30 @@ export const accountSections = [
     check(all[A].state.xp === 120 && JSON.stringify(all[A]).includes('Salary'), 'A did not get the copy back');
     check(all[B].state.xp === 10 && !JSON.stringify(all[B]).includes('Salary'), 'the row of B changed');
     check(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes(':kept:')).length) === 0, 'a copy stayed behind');
+  }),
+
+  section('two tabs: a tab that still shows the old state never takes the owner away', async ({ go, check, base }) => {
+    const A = 'a@example.com';
+    for (const deaf of [false, true]) {
+      const page = await go({ state: stateOf({ syncOn: false }), cfg: { verify: { email: A } } });
+      const tab = await page.context().newPage();
+      // deaf: a tab the phone had frozen hears nothing of what the other tab stores
+      if (deaf) await tab.addInitScript(() => addEventListener('storage', (e) => e.stopImmediatePropagation(), true));
+      await tab.goto(base);
+      await tab.waitForFunction(() => window.__app);
+      await settings(page);
+      await page.locator('.sync-card input[type=email]').fill(A);
+      await page.locator('.sync-card [data-role="send"]').click();
+      await page.locator('.sync-card [data-role="code"]').fill('123456');
+      await page.locator('.sync-card [data-role="verify"]').click();
+      await page.waitForFunction(() => window.__app.state.settings.syncPrint);
+      await tab.waitForTimeout(700);
+      await tab.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))).catch(() => {});
+      await tab.waitForTimeout(700);
+      await tab.waitForFunction(() => window.__app);
+      await tab.evaluate(() => window.__app.updateSettings({ reviewCap: 40 }));
+      check((await stored(tab)).settings.syncOwner === A, `the owner is gone after a save in the other tab (deaf: ${deaf})`);
+    }
   }),
 
   section('erase everything: signs out, and leaves nothing of a person on the device', async ({ go, check }) => {

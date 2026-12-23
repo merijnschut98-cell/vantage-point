@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createCloud } from '../src/core/cloud.js';
-import { createSyncer, createAccounts, ownerOf, printOf, hasProgress, isStored, listKept, UNKNOWN } from '../src/core/syncer.js';
+import { createSyncer, createAccounts, ownerOf, printOf, handsOf, hasProgress, isStored, listKept, UNKNOWN } from '../src/core/syncer.js';
 import { load, save, defaultState, importBackup, KEY } from '../src/core/storage.js';
 import { createRecordings, memoryAdapter } from '../src/core/recordings.js';
 
@@ -191,9 +191,12 @@ test('cancel: B is signed out, the progress stays with A, and B is asked again n
 
 test('add: both are in the account of B, and what A had not stored stays set aside for A', async () => {
   const w = world({ state: stateA({ syncOwner: A, syncEmail: A }), rows: { [B]: rowB() } });
+  await w.recordings.save({ id: 3, ts: 3, drill: 'minute' }, 'audio');
   w.answer = 'add';
   assert.equal(await w.signIn(B), 'add');
   assert.deepEqual(texts(w.row(B)), ['secret of A', 'words of B']);
+  assert.equal((await w.recordings.list()).length, 1);
+  assert.equal(w.app.state.settings.context, 'work of A');
   assert.equal(ownerOf(w.app.state), B);
   assert.equal(w.app.state.settings.apiKey, 'sk-ant-test');
   assert.equal(w.row(A), null);
@@ -328,6 +331,72 @@ test('no room for the copy: the switch does not happen and nothing is lost', asy
   assert.equal(w.asked.length, 2);
 });
 
+test('no room to store an "add": the device stays with A, in memory too', async () => {
+  const w = world({ state: stateA({ syncOwner: A, syncEmail: A }), rows: { [B]: rowB() } });
+  w.answer = 'add';
+  const { setItem } = w.store;
+  w.store.setItem = (k, v) => { if (k === KEY) throw new Error('QuotaExceededError'); setItem(k, v); };
+  assert.equal(await w.signIn(B), 'failed');
+  assert.equal(ownerOf(w.app.state), A);
+  await w.syncer.syncNow();
+  assert.deepEqual(w.server.writes, []);
+});
+
+test('no room to give the copy back: the copy stays until it could be stored', async () => {
+  const w = world({ state: stateA({ syncOwner: A, syncEmail: A }) });
+  w.store.setItem(`${KEY}:kept:${A}`, JSON.stringify({ history: [round(7, 'set aside')] }));
+  const { setItem } = w.store;
+  w.store.setItem = (k, v) => { if (k === KEY) throw new Error('QuotaExceededError'); setItem(k, v); };
+  w.start();
+  assert.equal(listKept(w.store).length, 1);
+  w.store.setItem = setItem;
+  w.start();
+  assert.deepEqual(texts(load(w.store)), ['secret of A', 'set aside']);
+  assert.deepEqual(listKept(w.store), []);
+});
+
+test('no room to add a copy without a name: nothing has changed, in memory too', async () => {
+  const w = world({ state: { ...rowB(), settings: { ...defaultState().settings, syncOn: true, syncOwner: B, syncEmail: B } }, rows: { [B]: rowB() }, session: B });
+  w.store.setItem(`${KEY}:kept:?1`, JSON.stringify({ history: [round(7, 'set aside')] }));
+  const { setItem } = w.store;
+  w.store.setItem = (k, v) => { if (k === KEY) throw new Error('QuotaExceededError'); setItem(k, v); };
+  assert.equal(w.accounts.takeBack(`${KEY}:kept:?1`), false);
+  assert.deepEqual(texts(w.app.state), ['words of B']);
+  await w.syncer.syncNow();
+  assert.deepEqual(texts(w.row(B)), ['words of B']);
+  assert.equal(listKept(w.store).length, 1);
+});
+
+test('A never signed in, and B says the progress is not theirs: B gets nothing of it, and A can take it back', async () => {
+  const w = world({ state: stateA(), rows: { [B]: rowB() } });
+  assert.equal(w.accounts.unclaimed(), true);
+  w.accounts.notMine();
+  assert.equal(await w.signIn(B), 'fresh');
+  assert.deepEqual(w.asked, [{ email: B, owner: '', stored: false }]);
+  assert.deepEqual(texts(w.row(B)), ['words of B']);
+  assert.deepEqual(w.accounts.kept().map((k) => [k.owner, texts(k.state)]), [['', ['secret of A']]]);
+});
+
+test('every change of hands shows in handsOf, and practising does not', () => {
+  const s = defaultState();
+  const of = (settings) => handsOf({ ...s, settings: { ...s.settings, ...settings } });
+  assert.equal(new Set([of({}), of({ syncOwner: A }), of({ syncOwner: B }), of({ syncOwner: B, handed: 5 }), of({ syncOwner: '', handed: 9 })]).size, 5);
+  assert.equal(of({ syncOwner: A, syncPrint: 'x', syncOn: true }), of({ syncOwner: A }));
+});
+
+test('sync off names the owner whose progress stays; erase knows when something is in no account', async () => {
+  const w = world({ state: stateA() });
+  assert.equal(w.accounts.staying(), '');
+  assert.equal(w.accounts.unsaved(), true);
+  await w.signIn(A);
+  assert.equal(w.accounts.staying(), '');
+  await w.accounts.turnOff();
+  assert.equal(w.accounts.staying(), A);
+  assert.equal(w.accounts.unsaved(), false);
+  assert.equal(world({ state: stateA({ syncOwner: UNKNOWN }) }).accounts.staying(), '', 'an unknown owner has no name to show');
+  assert.equal(world({ state: { ...defaultState(), settings: { ...defaultState().settings, syncOwner: A } } }).accounts.staying(), '', 'nothing of A is here');
+});
+
 test('erase everything: progress, copies, recordings and the login go; the row stays; a sync under way brings nothing back', async () => {
   const w = world({ state: stateA({ syncOn: true, syncOwner: A, syncEmail: A }), rows: { [A]: stateA() }, session: A });
   await w.recordings.save({ id: 3, ts: 3, drill: 'minute' }, 'audio');
@@ -343,6 +412,7 @@ test('erase everything: progress, copies, recordings and the login go; the row s
   assert.deepEqual(Array.from({ length: w.store.length }, (_, i) => w.store.key(i)).sort(), [KEY, 'vp:filmMuted']);
   assert.equal(hasProgress(load(w.store)), false);
   assert.equal(ownerOf(load(w.store)), '');
+  assert.equal(load(w.store).settings.handed, 5000, 'other tabs can see that it changed hands');
   assert.equal(w.app.state.settings.leftovers, undefined);
   assert.equal((await w.recordings.list()).length, 0);
   assert.equal(w.row(A).xp, 900);

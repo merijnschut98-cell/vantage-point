@@ -14,9 +14,9 @@ const tick = () => 0;
 const one = (card, role) => card.querySelectorAll(`[data-role="${role}"]`).item(0);
 const flush = () => new Promise((r) => setTimeout(r, 0));
 
-function mkApp({ ui = {}, settings = {}, signedIn = 'same', kept = [], verify = { ok: true, email: 'me@example.com' }, signIn = { ok: true }, sync = { ok: true } } = {}) {
+function mkApp({ ui = {}, settings = {}, signedIn = 'same', kept = [], unclaimed = false, staying = '', verify = { ok: true, email: 'me@example.com' }, signIn = { ok: true }, sync = { ok: true } } = {}) {
   const base = defaultState();
-  const rec = { verifyCalls: [], signInCalls: [], goCalls: [], startSyncCalls: 0, signedInCalls: [], turnOffCalls: 0, takeBackCalls: [], answers: { verify, signIn, sync } };
+  const rec = { verifyCalls: [], signInCalls: [], goCalls: [], startSyncCalls: 0, signedInCalls: [], turnOffCalls: 0, takeBackCalls: [], notMineCalls: 0, answers: { verify, signIn, sync } };
   const cloud = {
     signIn: async (email) => { rec.signInCalls.push(email); return rec.answers.signIn; },
     verify: async (email, code) => { rec.verifyCalls.push([email, code]); return rec.answers.verify; },
@@ -42,6 +42,7 @@ function mkApp({ ui = {}, settings = {}, signedIn = 'same', kept = [], verify = 
       },
       turnOff: async () => { rec.turnOffCalls += 1; app.updateSettings({ syncOn: false }); },
       kept: () => kept,
+      unclaimed: () => unclaimed, staying: () => staying, notMine: () => { rec.notMineCalls += 1; return true; },
       takeBack: (key) => { rec.takeBackCalls.push(key); return true; },
     },
   };
@@ -306,12 +307,55 @@ test('progress that is set aside shows in the card; only a copy without a name c
     assert.ok(card.textContent.includes(en.keptFor('<b>a@example.com')));
     assert.ok(card.textContent.includes(en.keptUnknown));
     assert.equal(card.querySelectorAll('[data-role="take"]').length, 1);
-    globalThis.window.confirm = () => false;
+    let asked = '';
+    globalThis.window.confirm = (text) => { asked = text; return false; };
     one(card, 'take').click(); await flush();
+    assert.equal(asked, en.keptTakeConfirm(settings.syncEmail || ''));
+    assert.equal(asked.includes('me@example.com'), !!settings.syncOn, 'it names the account the progress goes into');
     assert.deepEqual(rec.takeBackCalls, []);
     globalThis.window.confirm = () => true;
     one(card, 'take').click(); await flush();
     assert.deepEqual(rec.takeBackCalls, ['k2']);
     assert.equal(rec.startSyncCalls, settings.syncOn ? 1 : 0);
   }
+});
+
+test('progress from before any sign-in: the code card says where it goes, and offers a way out', () => {
+  const ui = { syncPending: { email: 'me@example.com', sentAt: NOW } };
+  assert.equal(one(syncSection(mkApp({ ui }).app, () => NOW, tick), 'not-mine'), null);
+  const { app, rec } = mkApp({ ui, unclaimed: true });
+  const card = syncSection(app, () => NOW, tick);
+  assert.ok(card.textContent.includes(en.syncAlong));
+  one(card, 'not-mine').click();
+  assert.equal(rec.notMineCalls, 1);
+  assert.ok(card.textContent.includes(en.syncAlongAsk));
+  assert.equal(one(card, 'not-mine'), null);
+});
+
+test('the help says that progress goes along only when it is unclaimed; a copy says that it is not protected', () => {
+  for (const [lang, along] of [['en', 'The progress on this device then goes into your account.'], ['nl', 'De voortgang op dit apparaat gaat dan naar jouw account.']]) {
+    const s = STRINGS[lang];
+    for (const [opts, says] of [[{ unclaimed: true }, true], [{ staying: 'a@example.com' }, false], [{}, false]]) {
+      const { app } = mkApp(opts);
+      app.t = (k, ...a) => (typeof s[k] === 'function' ? s[k](...a) : s[k]);
+      assert.equal(syncSection(app, () => NOW, tick).textContent.includes(along), says);
+    }
+  }
+  assert.match(en.keptFor('x'), /not protected/);
+  assert.match(en.keptUnknown, /not protected/);
+  assert.match(STRINGS.nl.keptFor('x'), /niet beveiligd/);
+  assert.match(STRINGS.nl.keptUnknown, /niet beveiligd/);
+});
+
+test('what cannot come back is said to be gone for good, in the line and in the question', () => {
+  for (const text of [en.syncStays('x'), en.whoseGone]) assert.match(text, /deleted for good/);
+  for (const text of [STRINGS.nl.syncStays('x'), STRINGS.nl.whoseGone]) assert.match(text, /voorgoed gewist/);
+  // The way to leave nothing behind, by the name of its group in Settings.
+  for (const s of [en, STRINGS.nl]) assert.ok(s.syncStays('x').endsWith(` ${s.set_data}.`));
+});
+
+test('sync off: the card says whose progress stays on the device, and what goes when someone starts fresh', () => {
+  assert.equal(one(syncSection(mkApp().app, () => NOW, tick), 'staying'), null);
+  const card = syncSection(mkApp({ staying: '<b>a@example.com' }).app, () => NOW, tick);
+  assert.equal(one(card, 'staying').textContent, en.syncStays('<b>a@example.com'));
 });

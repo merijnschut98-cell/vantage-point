@@ -33,7 +33,7 @@ import { loadModule } from './content/courses/index.js';
 import { commitPlanDraft, newPlanId, withEnglish } from './core/course.js';
 import { backfillFlair, afterSync } from './core/flair.js';
 import { createCloud } from './core/cloud.js';
-import { createSyncer, createAccounts, ownerOf, authReturn } from './core/syncer.js';
+import { createSyncer, createAccounts, ownerOf, handsOf, authReturn } from './core/syncer.js';
 import { recordings } from './core/recordings.js';
 import { confirmAccount, askWhose } from './ui/accountconfirm.js';
 import { homeSubject } from './core/today.js';
@@ -390,11 +390,15 @@ app.connect();
 // Before anything is drawn or synced: finish a switch that was cut short, and give the owner back what was set aside.
 app.accounts.boot();
 writeMeta(app.state);
-// Another tab changed hands or erased everything: this one still holds the old progress and would write it back.
-window.addEventListener('storage', (e) => {
-  if (e.key !== KEY || !e.newValue || app.accounts.closing) return;
-  try { if (JSON.parse(e.newValue).settings.leftovers) location.reload(); } catch { /* not ours */ }
-});
+// Another tab signed in, changed hands or erased everything: this one still holds the old state, and its next save
+// would bring that back, without the owner. Then it loads again. True when it does.
+function takenOver(text) {
+  if (!text || app.accounts.closing) return false;
+  try { if (handsOf(JSON.parse(text)) === handsOf(app.state)) return false; } catch { return false; }
+  location.reload();
+  return true;
+}
+window.addEventListener('storage', (e) => { if (e.key === KEY) takenOver(e.newValue); });
 
 // The page language follows the UI (screen readers, hyphenation, and date
 // inputs in browsers that use it).
@@ -451,6 +455,8 @@ if (app.state.settings.syncOn) {
   });
 }
 document.addEventListener('visibilitychange', () => {
+  // A tab that was frozen heard nothing: look before anything is saved or synced.
+  if (document.visibilityState === 'visible' && takenOver(storage.getItem(KEY))) return;
   if (app.state.settings.syncOn && app.cloud) {
     if (document.visibilityState === 'hidden') app.syncer.leaving();
     else {

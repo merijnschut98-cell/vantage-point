@@ -202,8 +202,11 @@ export const isStored = (state) => !!state.settings.syncPrint && state.settings.
 export function freshState(state, email, at) {
   const base = defaultState();
   const { lang, theme } = state.settings;
-  return { ...base, settings: { ...base.settings, lang, theme, syncEmail: email, syncOwner: email, syncOn: email !== '', leftovers: { at, all: email === '' } } };
+  return { ...base, settings: { ...base.settings, lang, theme, syncEmail: email, syncOwner: email, syncOn: email !== '', handed: at, leftovers: { at, all: email === '' } } };
 }
+
+// Changes whenever the progress on the device changes hands: by a first sign-in, a switch, an "add" or an erase.
+export const handsOf = (state) => `${ownerOf(state)}|${(state.settings || {}).handed || 0}`;
 
 // Progress set aside for someone else, until it is back with its owner.
 const KEPT = `${KEY}:kept:`;
@@ -260,7 +263,8 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
     for (const k of listKept(store)) if (k.owner === owner) takeBack(k);
   }
   function takeBack(k) {
-    if (!write(mergeStates(getState(), k.state))) return false;
+    const s = getState();
+    if (!write(mergeStates(s, k.state))) { write(s); return false; }
     drop(store, k.key);
     return true;
   }
@@ -324,7 +328,7 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
     const s = getState();
     const known = from !== '' && from !== UNKNOWN;
     if (hasProgress(s) && !isStored(s) && (answer === 'fresh' || known) && !keepAside(store, s, now())) { say('whoseFailed'); return 'failed'; }
-    const ok = answer === 'fresh' ? await startOver(email) : claim(email, true);
+    const ok = answer === 'fresh' ? await startOver(email) : claim(email, true) || (write(s), false);
     if (!ok) { say('whoseFailed'); return 'failed'; }
     if (answer === 'add') await sync();
     return answer;
@@ -371,6 +375,17 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
       adopt();
       return tidy();
     },
+    // Progress from before any sign-in: the next account that signs in gets it, unless someone says it is not theirs.
+    unclaimed: () => ownerOf(getState()) === '' && hasProgress(getState()),
+    notMine: () => set({ syncOwner: UNKNOWN }),
+    // Sync is off, and the progress of this address is still on the screen of whoever holds the device.
+    staying() {
+      const s = getState();
+      const owner = ownerOf(s);
+      return !s.settings.syncOn && owner !== UNKNOWN && hasProgress(s) ? owner : '';
+    },
+    // Something here may be in no account: erasing would lose it for good.
+    unsaved: () => hasProgress(getState()) && !isStored(getState()),
     // Copies of others, or of an unknown person, for the line in Settings.
     kept: () => listKept(store).filter((k) => k.owner !== ownerOf(getState())),
     takeBack(key) {

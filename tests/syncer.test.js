@@ -575,7 +575,7 @@ test('a change while a sync is failing still gets its own sync', async () => {
 // app.js cannot be loaded here (it starts the app), so its wiring is read as text.
 test('app.js asks for a fresh sync on return, and startSync passes that on', () => {
   const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8').replace(/^\s*\/\/.*$|\s\/\/ .*$/gm, '').replace(/\s+/g, ' ');
-  assert.ok(app.includes("document.addEventListener('visibilitychange', () => { if (app.state.settings.syncOn && app.cloud) { if (document.visibilityState === 'hidden') app.syncer.leaving(); else { app.startSync({ fresh: true }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); }); } }"), 'return to the app');
+  assert.ok(app.includes("document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && takenOver(storage.getItem(KEY))) return; if (app.state.settings.syncOn && app.cloud) { if (document.visibilityState === 'hidden') app.syncer.leaving(); else { app.startSync({ fresh: true }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); }); } }"), 'return to the app');
   assert.ok(app.includes('async startSync(opts) { const first = !this.state.settings.syncOn; const res = await this.syncer.syncNow(opts);'), 'startSync');
 });
 

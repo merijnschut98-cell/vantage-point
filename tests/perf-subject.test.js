@@ -77,7 +77,7 @@ test('Task 14: realweek and the guide treat perf as a course subject', () => {
 test('Task 14: the version line holds its place before and after the async fill', async () => {
   const { renderSettings } = await import('../src/ui/settings.js');
   const t = translator('nl');
-  const app = { t, lang: 'nl', state: defaultState(), today: () => TODAY, accounts: { kept: () => [] }, go() {}, toast() {}, setState(s) { this.state = s; }, updateSettings() {} };
+  const app = { t, lang: 'nl', state: defaultState(), today: () => TODAY, accounts: { kept: () => [], unclaimed: () => false, staying: () => '' }, go() {}, toast() {}, setState(s) { this.state = s; }, updateSettings() {} };
   const had = Object.getOwnPropertyDescriptor(globalThis, 'caches');
   const draw = async (keys) => {
     globalThis.caches = { keys: async () => keys };
