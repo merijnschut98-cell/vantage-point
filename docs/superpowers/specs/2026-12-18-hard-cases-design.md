@@ -635,3 +635,7 @@ Answer by letter. The recommended option is first and marked.
 8. **Casussen en de reel**
    a. Nu bouwen in de gewone stappenweergave, opgebouwd uit losse kaarten, zodat de reel ze later kan overnemen (aanbevolen)
    b. Wachten tot de reel is goedgekeurd en de casussen alleen in de reel bouwen
+
+## Merijn's answers (23 Dec 2026)
+
+D1 a: per subject, a block of practice cases under the modules, with a link from the module a case leans on. D2 a: one storyline that his choices colour. D3 a: quality of the choices only in the review at the end. D4 a: opens when the module it leans on is finished, all four levels. D5 a: two pilots, he plays them on his phone, then one per field, nine in all. D6 a: XP the first time, extra for a strong first try, a few badges, no effect on medals. D7 c: nothing comes back in the reviews (differs from the recommendation: drop the two review questions per case, the ids `#c1`, their tests and the due-list work; replaying stays possible, without XP). D8: on the card stack (asked anew now that the deck goes to every module); building starts when the deck is live everywhere.
