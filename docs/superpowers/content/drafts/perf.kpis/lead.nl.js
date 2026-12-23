@@ -32,7 +32,7 @@ export default {
           pictures: [
             {
               id: 'perf.kpis.chain',
-              alt: 'Vier stappen met pijlen ertussen: input, activiteit, output, outcome, met onder elke stap een voorbeeld van een netbeheerder en een onderdelenfabrikant.',
+              alt: 'Tabel met de vier stappen van boven naar beneden: input, activiteit, output, outcome, met per stap een voorbeeld van een netbeheerder en een onderdelenfabrikant.',
             },
           ],
           ask: ['r0', 'c0'],
@@ -206,7 +206,7 @@ export default {
           id: 'back',
           title: 'Terugwerken vanaf het resultaat',
           teach: [
-            'Begin bij het resultaat dat achterloopt, zoals te late leveringen. Vraag: wat moet er eerder in het werk goed gaan voordat dit gebeurt? Noem er een paar. Voor leveringen: materiaal klaar, persen die niet stilstaan, een planning die klopt. Elk antwoord is een kandidaat voor een voorlopend cijfer.',
+            'Terugwerken begint bij het resultaat dat achterloopt, zoals te late leveringen. Vraag: wat moet er eerder in het werk goed gaan voordat dit gebeurt? Noem er een paar. Voor leveringen: materiaal klaar, persen die niet stilstaan, een planning die klopt. Elk antwoord is een kandidaat voor een voorlopend cijfer.',
             'Drie kandidaten die je vaak tegenkomt. Materiaal klaar twee dagen voor de start. Preventief onderhoud op tijd gedaan: gepland onderhoud voordat iets kapotgaat. De leeftijd van de open werkvoorraad: hoe lang aanvragen al wachten. Of ze bij jou werken, toets je later; eerst verzamel je kandidaten.',
           ],
           why: [
@@ -223,7 +223,7 @@ export default {
           id: 'week',
           title: 'Wat het team deze week kan',
           teach: [
-            'Een goed voorlopend cijfer kan het team deze week bewegen. Toets elke kandidaat: kunnen wij hier deze week iets aan doen? Het aandeel klussen met materiaal klaar kan de planner deze week verhogen. De klanttevredenheid per kwartaal niet.',
+            'Een goed voorlopend cijfer is beïnvloedbaar: het team kan het deze week bewegen. Toets elke kandidaat: kunnen wij hier deze week iets aan doen? Het aandeel klussen met materiaal klaar kan de planner deze week verhogen. De klanttevredenheid per kwartaal niet.',
             'Het lezen van het cijfer blijft eenvoudig. Een ploeg plant 20 klussen. Bij 15 ligt het materiaal twee dagen vooraf klaar: dat is 75%. Vergelijk dit met de week ervoor. Is het gestegen, gelijk of gedaald? Meer reken je niet; het gaat om de richting en de reden.',
           ],
           why: [
@@ -388,7 +388,7 @@ export default {
           id: 'two',
           title: 'Twee eisen aan een voorlopend cijfer',
           teach: [
-            'Een voorlopend cijfer moet aan twee eisen voldoen. Het ligt in de handen van het team: zij kunnen het deze week bewegen. En het beweegt het resultaat echt: stijgt het, dan volgt het resultaat later. Mist één eis, dan houd je een bordcijfer over.',
+            'Een voorlopend cijfer moet aan twee eisen voldoen. Het ligt in de handen van het team: zij kunnen het deze week bewegen. En het is voorspellend: stijgt het, dan volgt het resultaat later. Mist één eis, dan houd je een bordcijfer over.',
             'De twee eisen trekken aan elkaar. Wat een team makkelijk kan bewegen, zoals het aantal gehouden overleggen, voorspelt vaak weinig. Wat veel voorspelt, zoals de leverbetrouwbaarheid van een leverancier, ligt niet in de handen van het team. Kies daarom het cijfer dat zo dicht mogelijk bij het resultaat ligt en dat het team nog zelf kan bewegen.',
           ],
           why: [
@@ -428,7 +428,7 @@ export default {
           id: 'delay',
           title: 'De vertraging',
           teach: [
-            'Een voorlopend cijfer werkt niet meteen door. Materiaal dat deze week op tijd klaarligt, geeft pas na twee tot drie weken betere leveringen, omdat de orders nog door de fabriek moeten. Schuif de lijn in gedachten die weken op: valt hij dan samen met het resultaat? Zo toets je de vertraging die je verwacht.',
+            'Een voorlopend cijfer werkt niet meteen door. Materiaal dat deze week op tijd klaarligt, geeft pas na twee tot drie weken betere leveringen, omdat de orders nog door de fabriek moeten. Schuif de lijn in gedachten die weken op: valt hij dan samen met het resultaat? Zo toets je de vertraging tussen twee lijnen die je verwacht.',
             'Schat de vertraging eerst uit het proces, niet uit de grafiek. Zoek je alleen in de grafiek, dan vind je altijd wel een verschuiving die past, ook door toeval. Zeg vooraf: ik verwacht drie weken, en toets dat.',
           ],
           why: [
