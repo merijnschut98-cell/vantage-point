@@ -216,7 +216,7 @@ export default {
         },
         {
           term: 'Moment',
-          def: 'Draaiende kracht: kracht × arm, in Nm. Bij motoren heet het koppel. In traagheidsmoment (second moment of area) is moment iets anders: een maat voor de vorm.',
+          def: 'Draaiende kracht: kracht × arm, in Nm. Bij motoren heet het koppel. Iets anders is het traagheidsmoment (second moment of area): dat is geen kracht maar een maat voor de vorm van een doorsnede.',
         },
         {
           term: 'Evenwicht',
@@ -403,7 +403,7 @@ export default {
         },
         {
           q: 'Een aluminium trekstang haalt de sterktecheck ruim. Wat is de beste volgende vraag voordat hij een stalen stang vervangt die een machine uitgelijnd houdt?',
-          hint: 'Sterk genoeg is niet hetzelfde als op zijn plek blijven. Wat heeft een uitgelijnde machine van die stang nodig?',
+          hint: 'De sterktecheck is al gehaald. Wat verandert er nog meer als staal aluminium wordt, en wat daarvan raakt deze machine?',
           kind: 'best',
           options: [
             'Is de vloeigrens van de legering hoog genoeg voor deze last?',
@@ -2029,7 +2029,7 @@ export default {
             'Het breukvlak, het vlak van de breuk, vertelt hoe een onderdeel bezweek. Fractografie is de studie ervan, van het blote oog en de loep tot een elektronenmicroscoop in een lab.\n\nDrie basistypen: een overbelastingsbreuk, één last die te hoog was voor het deel; een vermoeiingsbreuk, een scheur die groeide onder herhaalde lasten; en breuk geholpen door de omgeving, zoals corrosie of waterstof. Elk laat zijn eigen sporen achter.',
           ],
           why: [
-            'Een breuk is het laatste moment van een proces, en dat proces laat sporen na op het vlak. Een eenmalige overbelasting, een scheur die groeit en een aantasting door de omgeving breken het metaal elk op een eigen manier.',
+            'Een breuk is het einde van een proces, en dat proces laat sporen na op het vlak. Een eenmalige overbelasting, een scheur die groeit en een aantasting door de omgeving breken het metaal elk op een eigen manier.',
           ],
           simpler: [
             'Denk aan een röntgenfoto bij de dokter. De arts ziet aan de breuklijn of het bot door een klap brak of door een stressbreuk van lang lopen. Een breukvlak in metaal vertelt zo hoe het onderdeel bezweek.',
@@ -2112,7 +2112,7 @@ export default {
         },
         {
           q: 'Een vermoeiingsbreuk bij een asovergang toont ratchetlijnen rondom de rand. Waar wijzen die op?',
-          hint: 'Elk trapje ligt tussen twee dingen die apart begonnen. Wat betekent het als je ze rondom ziet?',
+          hint: 'Zoek eerst op waar een ratchetlijn vandaan komt. Vraag dan wat er aan de rand aan de hand moet zijn om ze rondom te krijgen.',
           options: [
             'Veel scheurstarts: een hoge spanning of een scherpe kerf rondom',
             'Eén scheurstart, met een heel lage spanning over lange tijd',
@@ -2535,7 +2535,7 @@ export default {
             'Een uitgeslepen en dichtgelaste scheur heeft dezelfde kerf, dezelfde restspanning en dezelfde last, dus hij komt terug. Zonder inspectieplan weet je niet waar je moet kijken en hoe vaak.',
           ],
           simpler: [
-            'Denk aan een controle bij de tandarts. Hij kijkt op vaste momenten naar dezelfde plekken, zodat hij kleine problemen vindt voordat ze pijn doen. Een trillend frame heeft zo’n plan nodig.',
+            'Denk aan een controle bij de tandarts. Hij kijkt op vaste tijden naar dezelfde plekken, zodat hij kleine problemen vindt voordat ze pijn doen. Een trillend frame heeft zo’n plan nodig.',
           ],
           ask: ['r3', 'c0'],
         },
@@ -2755,7 +2755,7 @@ export default {
       recall: [
         {
           q: 'Waarom weegt een aluminium onderdeel met dezelfde vorm als een stalen onderdeel een stuk minder?',
-          hint: 'Vorm en volume zijn gelijk. Welke materiaaleigenschap maakt van een volume een gewicht?',
+          hint: 'Denk aan twee even grote blokjes in je hand, van elk metaal één. Waar komt het verschil dat je voelt vandaan?',
           options: [
             'Aluminium is zachter, dus er zit minder materiaal in',
             'De dichtheid van aluminium is ongeveer een derde van die van staal',

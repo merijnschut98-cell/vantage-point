@@ -123,7 +123,7 @@ export default {
         },
         {
           q: 'Wat is de belangrijkste taak van het beschermgas?',
-          hint: 'Bedenk wat er in gewone lucht zit, en wat heet vloeibaar metaal daarmee doet.',
+          hint: 'Het smeltbad is vloeibaar en gloeiend heet. Waartegen zou het bescherming nodig kunnen hebben?',
           options: [
             'De toorts koelen',
             'Lasmetaal aan het smeltbad toevoegen',
@@ -227,7 +227,7 @@ export default {
       pre: [
         {
           q: 'Een MAG-lasser draait de draadsnelheid omhoog. Wat verandert daar vooral door?',
-          hint: 'De draad smelt in de boog. Komt er meer draad per minuut, wat moet de bron dan meer leveren om hem te smelten?',
+          hint: 'Meer draad per minuut moet ook allemaal smelten. Waar komt de warmte daarvoor vandaan?',
           options: ['De stroom (ampère)', 'Het gasdebiet', 'De lassnelheid', 'De diameter van de draad'],
           answer: 'De stroom (ampère)',
           why: 'Een MAG-stroombron houdt de spanning vast; meer draad per minuut trekt meer stroom.',
@@ -310,7 +310,7 @@ export default {
         },
         {
           q: 'Wat is de warmte-inbreng bij MAG ten opzichte van de booglasenergie?',
-          hint: 'Komt alle warmte van de boog in het werkstuk terecht? Denk aan wat je naast de las voelt.',
+          hint: 'Stel je de open boog boven de plaat voor. Waar kan de warmte allemaal heen?',
           options: [
             'Gelijk: de boogwarmte gaat helemaal het werkstuk in',
             'Hoger, omdat de draad extra warmte meebrengt',
@@ -699,7 +699,7 @@ export default {
       recall: [
         {
           q: 'Een staal heeft een hoog koolstofequivalent (CEV). Wat zegt dat over het staal?',
-          hint: 'Het getal telt koolstof en legeringen op. Wat doen die met staal dat snel afkoelt?',
+          hint: 'Let op het woord equivalent: andere elementen tellen mee alsof ze koolstof zijn. Waarvoor zou een lasser dat willen weten?',
           options: [
             'Hoeveel koolstof het staal in totaal bevat',
             'Hoe sterk het staal is bij kamertemperatuur',
@@ -711,7 +711,7 @@ export default {
         },
         {
           q: 'Een lasingenieur zoekt waarom een las dagen na het lassen scheurde. Welke drie dingen heeft een waterstofscheur tegelijk nodig?',
-          hint: 'Vraag je af wat er uit vochtige elektroden komt, hoe het staal na snel koelen is en wat er aan de las trekt.',
+          hint: 'Streep eerst de rijtjes weg met iets dat je juist tegen scheuren doet. Bedenk dan wat dagen nodig heeft om te werken.',
           options: [
             'Een harde structuur, voorwarmen en droge draad',
             'Zuurstof, een harde structuur en spanning',
@@ -1578,7 +1578,7 @@ export default {
         },
         {
           q: 'Inkoop kiest een andere staalleverancier met een andere coating voor dezelfde plaatcombinatie. Wat is het beste voorstel?',
-          hint: 'Een instelling is bewezen op een bepaalde plaat. Wat is er nu anders, en weet je dan nog waar de grenzen liggen?',
+          hint: 'Let op wat er verandert en wat gelijk blijft. Waar zit de coating tijdens een punt, en wat kan dat uitmaken?',
           kind: 'best',
           options: [
             'De stroom laten staan: het is toch dezelfde dikte',
@@ -1867,7 +1867,7 @@ export default {
       pre: [
         {
           q: 'Wat is een LMB (lasmethodebeschrijving, in het Engels WPS)?',
-          hint: 'Denk aan een recept. Voor wie is het geschreven, en op welk moment leest hij het?',
+          hint: 'Lees de naam voluit. Welke van de vier papieren gebruikt een lasser, welke een keurder en welke een tekenaar?',
           options: [
             'Het certificaat waarmee een lasser mag lassen',
             'Het keuringsrapport van een afgeronde las',
@@ -2594,7 +2594,7 @@ export default {
         },
         {
           q: 'Waarom rekent een engineer met de spanningsdoorsnede en niet met de volle doorsnede van de bout?',
-          hint: 'Kijk naar een bout: waar is het staal het dunst?',
+          hint: 'Trek in gedachten aan een bout tot hij knapt. Waar verwacht je de breuk, en wat betekent dat voor het rekenen?',
           options: [
             'Omdat de moer de kracht van de bout draagt',
             'Omdat de kop van de bout zwakker is dan de draad',
@@ -2846,7 +2846,7 @@ export default {
         },
         {
           q: 'Waarom wordt een M10-bout van klasse 8.8 voorgespannen tot ruim onder zijn vloeigrens?',
-          hint: 'Denk aan een veer die je te ver uittrekt. Wat doet hij daarna niet meer?',
+          hint: 'Denk aan wat een bout moet blijven doen als de monteur al weg is, en wat de vloeigrens daarmee te maken heeft.',
           options: [
             'Anders past de moer niet meer op de draad',
             'Anders rekt hij blijvend en verliest klemkracht',
@@ -3426,7 +3426,7 @@ export default {
             'De stempel perst beide platen in een matrijs, zodat het metaal zijdelings uitvloeit en een knoop vormt die in elkaar haakt. Er is geen extra onderdeel of warmte nodig, dus het is snel en goedkoop.',
           ],
           simpler: [
-            'Een drukknoop klikt dicht doordat de stift in het gat haakt. Bij clinchen drukt een stempel de platen zo in elkaar dat ze in elkaar haken, zonder knoop of nagel. Je ziet het aan de kleine ronde knoop aan de onderkant.',
+            'Een drukknoop klikt dicht doordat de stift in het gat haakt. Bij clinchen drukt een stempel de platen zo in elkaar dat ze in elkaar haken, zonder stift of klinknagel. Je ziet het aan de kleine ronde knoop aan de onderkant.',
           ],
           ask: ['r5'],
         },
@@ -3481,7 +3481,7 @@ export default {
         },
         {
           q: 'Wat is het grootste voordeel van zelfponsende klinknagels in aluminium carrosserieën?',
-          hint: 'Vergelijk met puntlassen en met een gewone klinknagel. Welke stappen en welke invloeden vallen weg?',
+          hint: 'Vergelijk met puntlassen en met een gewone klinknagel. Wat doet elk van die twee met het aluminium?',
           options: [
             'Geen voorgeboord gat en geen warmte',
             'Klinknagels zijn aan de buitenkant onzichtbaar',
@@ -4340,7 +4340,7 @@ export default {
         },
         {
           q: 'Wat doet een toortsreiniging?',
-          hint: 'Na veel lassen zitten er spatten aan het uiteinde van de toorts en is de draad rommelig. Wat is dan nodig?',
+          hint: 'Het station staat in de cel binnen bereik van de robot. Bedenk wat er na veel lassen aan de toorts zelf verandert.',
           options: [
             'De robot opnieuw kalibreren na een storing',
             'Het mondstuk reinigen en de draad knippen',
@@ -4352,7 +4352,7 @@ export default {
         },
         {
           q: 'Waarvoor dient een positioner?',
-          hint: 'Lassen gaat het makkelijkst als het smeltbad vlak ligt. Wat moet er bewegen als de naad rondom loopt?',
+          hint: 'Denk aan de naam: iets wordt in een positie gebracht. Wat, en waarom zou een lasser dat willen?',
           options: [
             'Het werkstuk draaien zodat de robot vlak last',
             'De robot naar de volgende cel verplaatsen',
@@ -4548,7 +4548,7 @@ export default {
         },
         {
           q: 'Wat doen de aanslagen en klemmen van een lasmal?',
-          hint: 'Twee onderdelen van de mal, twee taken: waar komt het deel, en hoe blijft het daar?',
+          hint: 'Denk aan de 3-2-1-regel uit de les: waar raakt het deel de mal, en wat gebeurt er daarna?',
           options: [
             'Aanslagen positioneren het deel, klemmen houden het',
             'Aanslagen verwarmen de delen, klemmen koelen ze weer af',
@@ -4778,7 +4778,7 @@ export default {
         },
         {
           q: 'Een stroombron heeft 60% inschakelduur bij 300 A. Wat betekent dat?',
-          hint: 'Zet de 60% uit in een blok van tien minuten. Wat doet de bron in de rest van het blok?',
+          hint: 'Inschakelduur gaat over de stroombron, niet over de lasser. Wat begrenst een apparaat dat lang veel stroom levert?',
           options: [
             'De lasser haalt zestig procent boogbrandtijd',
             'Hij kan op 300 A zes van tien minuten lassen',
@@ -4978,7 +4978,7 @@ export default {
         },
         {
           q: 'Een constructiebedrijf kiest een deel van ISO 3834 voor zijn kwaliteitssysteem. Welk deel heeft de strengste kwaliteitseisen?',
-          hint: 'De delen heten uitgebreid, standaard en elementair. Welk woord vraagt het meest van een bedrijf?',
+          hint: 'Lees wat er achter elk deel staat, en ga niet af op het nummer.',
           options: [
             'Deel 4: elementair',
             'Deel 3: standaard',

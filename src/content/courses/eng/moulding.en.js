@@ -181,7 +181,7 @@ export default {
       pre: [
         {
           q: 'While the part cools in the mould, the screw turns and slides slowly backwards. What is it doing?',
-          hint: 'What has to be ready before the next shot can start?',
+          hint: 'The screw has just given up its plastic. Why would it turn now instead of just sliding back?',
           options: ['Cleaning the barrel and flushing it', 'Releasing the pressure from the mould', 'Melting and dosing the next shot', 'Cooling the plastic down quickly'],
           answer: 'Melting and dosing the next shot',
           why: 'This is dosing: the turning screw melts plastic and collects it in front of its tip, and that melt pushes the screw back.',
@@ -759,7 +759,7 @@ export default {
         },
         {
           q: 'A designer puts a solid boss for a screw in a lid with a thin wall. Which part decides the cooling time of the whole part?',
-          hint: 'The part can only leave the mould when every area is stiff enough. Which area gets there last?',
+          hint: 'Heat has to travel from the middle to the steel. Compare that path at each spot in the lid.',
           options: ['The average of the walls', 'The solid boss: the thickest part must be stiff', 'The thin wall: that is where most of the plastic is', 'The tie bars of the press'],
           answer: 'The solid boss: the thickest part must be stiff',
           why: 'The part may only leave when its thickest section is stiff enough. A solid boss cools much more slowly than the thin wall around it.',
@@ -784,7 +784,7 @@ export default {
         },
         {
           q: 'A designer wants a thinner wall on a part, from 3 to 2 mm. A colleague says the cooling time becomes two thirds. What do you say?',
-          hint: 'Heat has to travel from the middle to the steel. Ask whether the time simply follows the thickness, or changes faster than that.',
+          hint: 'Heat travels from the middle to the steel. A thinner wall changes both the path and the amount of heat. What follows?',
           options: ['That is right: the wall is two thirds, so the cooling time too', 'No: cooling time falls with the square, to about 45%', 'No: cooling time does not change with wall thickness', 'No: cooling time falls with the square root, to about 80%'],
           answer: 'No: cooling time falls with the square, to about 45%',
           why: 'Cooling time follows the square of the thickness: (2 / 3)² is about 0.44. A third thinner gives more than a third saved.',
@@ -1566,7 +1566,7 @@ export default {
         },
         {
           q: 'What is post-shrinkage?',
-          hint: 'Look at the word part ‘post’. What can still go on inside a semi-crystalline plastic after the part has left the mould?',
+          hint: 'Look at the word part ‘post’: after which moment of the moulding cycle would that be?',
           options: ['Shrinkage in the mould during the holding pressure phase', 'Shrinkage that goes on for days as crystals keep forming', 'Shrinkage of the mould steel after the mould has cooled', 'Shrinkage of the granules while they dry in the dryer'],
           answer: 'Shrinkage that goes on for days as crystals keep forming',
           why: 'Crystals that did not form in a cold mould form later, and the part keeps shrinking.',
@@ -1732,7 +1732,7 @@ export default {
         },
         {
           q: 'Why can settings not save a PC part damaged by hydrolysis?',
-          hint: 'The water has done something to the long molecules themselves. Can a press setting undo that?',
+          hint: 'Read the word: hydro is water, lysis is breaking apart. What would have been broken apart?',
           options: ['The colour of the part has changed because of the water', 'The part stays brittle: the chains are cut short', 'The mould is damaged by the hot water vapour', 'Hydrolysis touches the surface, not the core'],
           answer: 'The part stays brittle: the chains are cut short',
           why: 'Hydrolysis breaks the molecules in the melt; that loss of strength cannot be undone.',
@@ -1895,14 +1895,14 @@ export default {
         },
         {
           q: 'A glass-filled part warps after ejection. What is the main cause of warpage in glass-filled parts?',
-          hint: 'The fibres mostly lie one way and are far stiffer than the plastic. What does that mean for shrinking?',
+          hint: 'Ask what happens to the fibres while the plastic flows into the cavity.',
           options: ['Wet material that brings moisture into the melt', 'Too much clamp force on the mould halves', 'Different shrinkage along and across the fibres', 'Too short a cycle with too little cooling'],
           answer: 'Different shrinkage along and across the fibres',
           why: 'Anisotropic shrinkage pulls the part harder in one direction than the other.',
         },
         {
           q: 'Besides the average melt flow index, what should a specification for recyclate ask for?',
-          hint: 'An average can look fine while one delivery flows very differently from the next. What do you want to know then?',
+          hint: 'Your press runs on one setting, bag after bag. What could upset that?',
           options: ['The colour of the bags of granules', 'The spread of the MFI per batch', 'The supplier’s logo next to the average MFI', 'The granule size of the recyclate'],
           answer: 'The spread of the MFI per batch',
           why: 'Batch-to-batch variation, not the average, pushes a process out of its window.',
@@ -2255,7 +2255,7 @@ export default {
         },
         {
           q: 'What is a boundary sample?',
-          hint: 'Operators disagree about what is still good. What could you put in their hands?',
+          hint: 'Look at the word boundary. A boundary between what, and who needs it on every shift?',
           options: ['The first part of a new order', 'A limit-of-good part kept at the machine', 'A part from the last shot before maintenance', 'A part from a fill study of the mould'],
           answer: 'A limit-of-good part kept at the machine',
           why: 'It makes the limit visible, so every shift judges parts the same way.',
@@ -2602,7 +2602,7 @@ export default {
         },
         {
           q: 'A DOE reports a main effect for the holding time. What does that number say?',
-          hint: 'Two values of the setting were tried. What can you get from the two averages?',
+          hint: 'An effect is something you notice in the result. What does a process engineer want to know before touching the holding time?',
           options: ['Which setting was changed first', 'Whether it works together with another setting', 'How much the result moves between its low and high value', 'How many runs the setting needs'],
           answer: 'How much the result moves between its low and high value',
           why: 'The main effect is the average result at high minus the average at low. Whether one setting depends on another is something else: an interaction.',
@@ -2639,7 +2639,7 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds why a DOE and a cavity pressure sensor beat another round of adjusting settings.',
       terms: [
-        { term: 'DOE, design of experiments', def: 'Design of experiments: changing several settings at once in a planned pattern to learn their effects.' },
+        { term: 'DOE, design of experiments', def: 'Changing several settings at once in a planned pattern to learn their effects.' },
         { term: 'Main effect', def: 'The average result at a setting’s high value minus the average at its low value.' },
         { term: 'Interaction', def: 'When the effect of one setting depends on the value of another.' },
         { term: 'Cavity pressure sensor', def: 'A sensor in the mould that measures the plastic pressure inside the cavity every shot.' },
@@ -2758,14 +2758,14 @@ export default {
         },
         {
           q: 'Holding pressure is applied until the gate freezes. Why does the setter not hold longer?',
-          hint: 'The entry is closed. What can the screw still change after that, and what keeps running?',
+          hint: 'Ask what holding pressure actually does, and what has to be open for that.',
           options: ['The part would shrink too much', 'The mould would open by itself', 'The plastic would burn in the barrel', 'Nothing more gets in: it adds time'],
           answer: 'Nothing more gets in: it adds time',
           why: 'Once the gate is solid, no plastic can enter. Holding longer only keeps the mould closed for nothing and lengthens the cycle.',
         },
         {
           q: 'What is a setting sheet?',
-          hint: 'Another setter starts the same mould on the same press tomorrow. What does that person need?',
+          hint: 'It is a sheet that belongs to setting up. Who reads it, and what does that person want to be sure of before starting?',
           options: ['The order schedule for the press this week', 'The user manual of the injection machine', 'A list of defects found in the mould', 'The approved list for one mould and press'],
           answer: 'The approved list for one mould and press',
           why: 'It is the agreed starting point for every run of that mould.',
@@ -3173,7 +3173,7 @@ export default {
       pre: [
         {
           q: 'In medical device moulding, what is IQ/OQ/PQ?',
-          hint: 'Three steps: first what is installed, then how it operates, then how it performs in production. Which option follows that line?',
+          hint: 'Each Q stands for qualification. What could the I, the O and the P stand for?',
           options: ['Three inspection levels for incoming material at the press', 'Three classes of mould for medical devices', 'Three steps: installation, process and production proven', 'Three shifts of quality checks in the week'],
           answer: 'Three steps: installation, process and production proven',
           why: 'Installation, operational and performance qualification build the evidence step by step.',
@@ -3598,7 +3598,7 @@ export default {
         },
         {
           q: 'What is the advantage of a tunnel gate?',
-          hint: 'With an ordinary gate someone or something still has to cut the runner off. What does the angled hole do when the mould opens?',
+          hint: 'Think where this gate sits: below the parting line, angled into the steel. Which job after moulding could that save?',
           options: ['It needs no cooling channels', 'It makes the mould cheaper than a hot runner', 'It leaves no mark on the part', 'The runner shears off by itself on ejection'],
           answer: 'The runner shears off by itself on ejection',
           why: 'The angled gate below the parting line is cut by the ejection movement, so no trimming is needed.',
@@ -3937,14 +3937,14 @@ export default {
         },
         {
           q: 'The customer sends the part design and no steel has been machined yet. What is the aim of a DFM review with the customer?',
-          hint: 'No steel has been cut yet. What is still cheap to change at this point?',
+          hint: 'Read the letters: design for manufacturing. Why do it before the steel and not after?',
           options: ['Choose the press that suits the part', 'Adjust the design so it moulds well', 'Set the holding pressure for the first trial', 'Approve the first parts for the customer'],
           answer: 'Adjust the design so it moulds well',
           why: 'Changes are cheap on paper and expensive in steel.',
         },
         {
           q: 'A mould maker runs a fill simulation before any steel is cut. What does that simulation predict about the part and the mould?',
-          hint: 'A computer lets the mould fill virtually. What can you watch there before there is any steel?',
+          hint: 'Think what can go wrong while plastic fills the cavity and then cools.',
           options: ['The mould price and the lead time', 'Flow, weld lines and warpage in advance', 'The outcome of the PPAP run at the customer', 'The cycle time of the operator at the press'],
           answer: 'Flow, weld lines and warpage in advance',
           why: 'It models the filling so problems are fixed in the design.',

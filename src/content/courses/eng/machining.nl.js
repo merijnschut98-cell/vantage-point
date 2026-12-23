@@ -113,7 +113,7 @@ export default {
         },
         {
           q: 'Wat draait er bij draaien?',
-          hint: 'Stel je een draaibank voor. Wat zit in de klem, en wat houdt de machine stil op zijn plek?',
+          hint: 'Denk aan een pottenbakker. Zoek op de draaibank wat de rol van de klei heeft en wat die van de hand.',
           options: ['Het gereedschap', 'Het werkstuk', 'Allebei', 'De tafel'],
           answer: 'Het werkstuk',
           why: 'Op een draaibank draait het werkstuk en beweegt de beitel erlangs. Bij frezen is het andersom.',
@@ -559,7 +559,7 @@ export default {
       recall: [
         {
           q: 'Waarin verschilt een draaifreescentrum van een gewone CNC-draaibank bij het bewerken van een werkstuk?',
-          hint: 'Denk aan boren dwars in de zijkant. Wat moet er dan bewegen als het werkstuk stilstaat?',
+          hint: 'Denk aan een gat dwars in de zijkant. Een draaibeitel kan dat niet maken: wat ontbreekt een gewone draaibank dan?',
           options: ['Het werkstuk staat stil en het gereedschap draait eromheen', 'De hoofdspil draait veel sneller dan bij een gewone draaibank', 'De revolver heeft aangedreven gereedschap: frezen en boren met een motor', 'Hij heeft een tweede revolver die sneller werkt dan een gewone draaibank'],
           answer: 'De revolver heeft aangedreven gereedschap: frezen en boren met een motor',
           why: 'De revolver draagt gereedschap met een eigen motor. Daardoor kan de machine frezen en boren terwijl het werkstuk in de spil blijft zitten.',
@@ -637,7 +637,7 @@ export default {
       pre: [
         {
           q: 'Wat maakt een bewerkingscentrum anders dan een gewone freesmachine?',
-          hint: 'Denk aan een klus met tien verschillende gereedschappen. Wat moet een mens bij een gewone machine steeds zelf doen?',
+          hint: 'Een centrum doet in één opspanning wat anders meer handwerk vraagt. Wat maakt dat mogelijk?',
           options: ['Hij is kleiner en goedkoper, gemaakt voor licht werk', 'Hij is CNC-gestuurd en wisselt zelf van gereedschap', 'Het werkstuk draait terwijl het gereedschap blijft staan', 'Hij heeft geen spil, want de tafel doet het snijden'],
           answer: 'Hij is CNC-gestuurd en wisselt zelf van gereedschap',
           why: 'Een bewerkingscentrum is een CNC-freesmachine met een automatische gereedschapswisselaar. Daardoor kan één programma vlakken, kamers frezen, boren en tappen zonder dat iemand ingrijpt.',
@@ -716,7 +716,7 @@ export default {
         },
         {
           q: 'Welk gereedschap gebruik je om de grote bovenkant van een blok in een paar banen vlak te maken?',
-          hint: 'Welke frees is breed gemaakt om in weinig banen veel oppervlak te nemen?',
+          hint: 'Bedenk bij elk gereedschap welke vorm het achterlaat op een werkstuk.',
           options: ['Een ruimer', 'Een vlakfrees', 'Een tap', 'Een draaibeitel'],
           answer: 'Een vlakfrees',
           why: 'Een vlakfrees is een brede schijf met wisselplaten rondom, gemaakt om vlakken te frezen.',
@@ -853,7 +853,7 @@ export default {
       recall: [
         {
           q: 'Welke dingen bepalen bij frezen de tafelvoeding?',
-          hint: 'Volg één tand: hoeveel hapt hij per keer, en hoe vaak gebeurt dat in een minuut bij alle tanden samen?',
+          hint: 'De tafelvoeding is een afstand per minuut. Welke getallen moet je met elkaar vermenigvuldigen om daar te komen?',
           options: ['De diameter van de frees en de snedediepte', 'De snedediepte, de snedebreedte en de koelvloeistofstroom', 'Het materiaal, de coating en de lengte van de frees', 'De voeding per tand, het aantal tanden en het toerental'],
           answer: 'De voeding per tand, het aantal tanden en het toerental',
           why: 'Elke tand neemt een hapje per omwenteling. De tafelvoeding volgt uit de dikte van dat hapje, het aantal tanden en hoe vaak de frees ronddraait.',
@@ -872,7 +872,7 @@ export default {
         },
         {
           q: 'Waarom rekenen engineers met voeding per tand, en niet alleen met de F in het programma?',
-          hint: 'Dezelfde F kan bij twee verschillende frezen heel anders uitpakken. Wat merkt de snijkant zelf?',
+          hint: 'Neem twee frezen met een verschillend aantal tanden en dezelfde F. Wat is er dan anders in de snede?',
           options: ['Omdat fz de spaandikte per snijkant is, en die bepaalt de snede', 'Omdat de F in het programma op welke machine ook hetzelfde is', 'Omdat fz een vast getal is voor welke frees en welk materiaal ook', 'Omdat een tafelvoeding in mm/min de cyclustijd niet beïnvloedt'],
           answer: 'Omdat fz de spaandikte per snijkant is, en die bepaalt de snede',
           why: 'De F hangt af van toerental en aantal tanden; de fz is wat de snijkant echt voelt, en wat de leverancier opgeeft.',
@@ -1378,7 +1378,7 @@ export default {
       pre: [
         {
           q: 'Op een tekening staat bij een gat “Ø10 H7”. Wat betekent H7?',
-          hint: 'Geen gat is precies 10. Wat moet de tekening de werkplaats dan nog vertellen?',
+          hint: 'Het is een hoofdletter met een cijfer, direct achter de maat. Waar zou zoiets achter een maat over gaan?',
           options: ['Het gat moet 7 mm diep zijn, met een kleine marge', 'De hardheidsklasse van het materiaal rond het gat', 'Een tolerantieklasse: tussen 10,000 en 10,015 mm', 'Een patroon van zeven gaten van Ø10'],
           answer: 'Een tolerantieklasse: tussen 10,000 en 10,015 mm',
           why: 'H7 is een tolerantieklasse uit de norm ISO 286. Bij Ø10 betekent het: niet kleiner dan 10,000 en niet groter dan 10,015 mm.',
@@ -1481,7 +1481,7 @@ export default {
         },
         {
           q: 'Wat is een passing?',
-          hint: 'Denk aan een pen in een gat. Van hoeveel maten hangt af hoe dat aanvoelt?',
+          hint: 'Denk aan het gewone woord: kleding die past. Wat wordt daarbij met wat vergeleken?',
           options: ['De tolerantie van het gat zelf, zoals H7', 'Het bereik van maten dat één boor kan maken', 'Gat- en astoleranties samen: ze bepalen schuiven of persen', 'De manier waarop een werkstuk voor het boren wordt gespannen'],
           answer: 'Gat- en astoleranties samen: ze bepalen schuiven of persen',
           why: 'H7/g6 schuift, H7/p6 moet erin geperst worden. De twee codes samen vormen de passing.',
@@ -1621,7 +1621,7 @@ export default {
         },
         {
           q: 'Wat is het belangrijkste werk van koeling door de spil bij diep boren?',
-          hint: 'Onder in een diep gat ontstaan twee dingen die nergens heen kunnen. Welke?',
+          hint: 'Denk aan de onderkant van het gat. Wat maakt boren daar lastiger dan vlak onder het oppervlak?',
           options: ['De machinetafel schoonhouden na de snede', 'De boor op een hogere snijsnelheid laten draaien', 'De punt koelen en de spanen het gat uit spoelen', 'De belasting op de spillagers verlagen'],
           answer: 'De punt koelen en de spanen het gat uit spoelen',
           why: 'De druk duwt de vloeistof tot aan de punt en de spanen langs de groeven naar buiten.',
@@ -2415,7 +2415,7 @@ export default {
         },
         {
           q: 'Een programmeur wisselt van machine en moet in CAM een andere postprocessor kiezen. Wat doet een postprocessor?',
-          hint: 'CAM kent de vorm en de route. Waarom kan niet elke besturing dat rechtstreeks lezen?',
+          hint: 'Let op het woord post: wat komt er na het werk in CAM, en wat heeft de machine dan nodig?',
           options: ['Hij meet het eerste stuk op de machine', 'Hij vertaalt de CAM-baan naar G-code voor één machine', 'Hij controleert het programma op botsingen met de mal', 'Hij bewaart de gereedschapslengtes van de machine'],
           answer: 'Hij vertaalt de CAM-baan naar G-code voor één machine',
           why: 'Elke besturing spreekt zijn eigen dialect; de post maakt van één baan de code voor die machine.',
@@ -2594,7 +2594,7 @@ export default {
         },
         {
           q: 'Waarom wordt HSS nog gebruikt voor kleine boren en tappen?',
-          hint: 'Een heel dun gereedschap krijgt snel een tik of buiging. Welke eigenschap wil je dan, en wat mag het kosten?',
+          hint: 'Denk aan wat er met een heel dunne boor gebeurt als je hem scheef houdt. Waarom is de hardste keus dan niet vanzelf de beste?',
           options: ['Ze behouden hun hardheid beter bij hitte', 'Ze zijn taai en goedkoop, en breken minder snel', 'Ze slijten veel langzamer dan hardmetaal', 'Ze zijn het enige materiaal dat in een boorhouder past'],
           answer: 'Ze zijn taai en goedkoop, en breken minder snel',
           why: 'Hardmetaal is bros; een dunne hardmetalen tap of boor knapt sneller als er iets misgaat.',
@@ -3061,7 +3061,7 @@ export default {
         },
         {
           q: 'Een werkplaats voert gereedschapsstandaardisatie in voor al haar machines. Wat levert dat vooral op?',
-          hint: 'Stel je twintig soorten boren voor waar vier genoeg zijn. Wat kost dat in de kast en bij het omstellen?',
+          hint: 'Stel je de gereedschapskast voor nadat iedereen dezelfde keuze gebruikt. Wat is er anders voor wie de volgende klus klaarzet?',
           options: ['Hogere snijsnelheden voor de hele werkplaats', 'Minder soorten, minder wissels tussen klussen en bewezen snijdata', 'Een langere standtijd per snijkant in de snede', 'Het presetten van gereedschap is niet meer nodig'],
           answer: 'Minder soorten, minder wissels tussen klussen en bewezen snijdata',
           why: 'De winst zit in voorraad, inkoop, omstellen en kennis, niet in de snede zelf.',
@@ -3394,7 +3394,7 @@ export default {
         },
         {
           q: 'Een gedraaid deel heeft een regelmatig golvend patroon van chattersporen. Wat is de waarschijnlijkste oorzaak?',
-          hint: 'Een golfpatroon wijst op iets dat heen en weer veert. Wat maakt een opstelling slap?',
+          hint: 'Let op het woord regelmatig. Welke van de oorzaken kan zo’n ritme maken terwijl het gereedschap snijdt?',
           options: ['Trilling door te veel uitsteek of een dunne wand', 'Het verkeerde materiaal is vóór de start in de machine geladen', 'Te veel koelvloeistof over het gereedschap', 'Een oude tekeningrevisie in het programma'],
           answer: 'Trilling door te veel uitsteek of een dunne wand',
           why: 'Chatter is een trillingsprobleem: de stijfheid van gereedschap en werkstuk, en het toerental.',
@@ -3730,7 +3730,7 @@ export default {
         },
         {
           q: 'Een machine start maandagochtend koud. Wat doet een opwarmcyclus vóór het eerste stuk?',
-          hint: 'Metaal dat warm wordt verandert van maat. Wanneer wil je dat dat achter de rug is?',
+          hint: 'Denk aan wat opwarmen met de maten van een machine doet, en aan wat je van het eerste stuk verwacht.',
           options: ['Het reinigt de koelvloeistof vóór het eerste stuk van de dag', 'Het warmt spil en assen in stappen op tot het stabiel is', 'Het test het programma op botsingen', 'Het laadt de taster op voor de eerste meting'],
           answer: 'Het warmt spil en assen in stappen op tot het stabiel is',
           why: 'Als spil en assen in stappen opdraaien, warmt de machine gelijkmatig op en is de groei grotendeels voorbij vóór het eerste goede stuk.',

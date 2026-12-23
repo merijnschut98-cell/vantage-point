@@ -179,7 +179,7 @@ export default {
       pre: [
         {
           q: 'On an assembly drawing, small circles with a number sit at the end of thin lines pointing at the parts. What are they for?',
-          hint: 'Look at what else is on such a sheet. How does a fitter know which thing goes with which data?',
+          hint: 'A fitter has the sheet next to a bin of parts. What does the fitter need to know about each part besides where it goes?',
           options: [
             'They mark the points a CMM must probe on the part',
             'They show where each weld goes on the frame',
@@ -1555,7 +1555,7 @@ export default {
           id: 'asbuilt',
           title: 'Does the drawing still match?',
           teach: [
-            'The classic failure: the P&ID no longer matches the plant. A valve added in a weekend, a side line never drawn. Engineers call an up-to-date drawing as-built, and walking the plant to check it a walkdown.\n\nCompanies also bend ISA 5.1 their own way, so always read the legend sheet, the first page that defines the symbols. A sharp question: when was this P&ID last walked down?',
+            'The classic failure: the P&ID no longer matches the plant. A valve added in a weekend, an extra pipe around a valve never drawn. Engineers call an up-to-date drawing as-built, and walking the plant to check it a walkdown.\n\nCompanies also bend ISA 5.1 their own way, so always read the legend sheet, the first page that defines the symbols. A sharp question: when was this P&ID last walked down?',
           ],
           why: [
             'A plant changes faster than its drawing: an added valve is only on paper once someone updates it. That is why a walkdown compares the drawing with the plant, and the legend sheet says how the symbols are meant.',
@@ -1996,7 +1996,7 @@ export default {
         },
         {
           q: 'In a reference designation like =PUMP1+CAB1−Q1, what does the “+” part tell you?',
-          hint: 'Look at the piece after the plus, CAB1. What could cab, short for cabinet, stand for?',
+          hint: 'Each of the three signs answers its own question about a device. Read PUMP1, CAB1 and Q1: which question goes with the plus?',
           options: ['Where the device is located', 'The type of device it is', 'The function the device serves', 'The terminal the wire lands on'],
           answer: 'Where the device is located',
           why: '“=” is function, “+” is location, “−” is the product, in IEC 81346.',

@@ -165,7 +165,7 @@ export default {
       },
       sayIt: 'Leg een nieuwe operator in 60 seconden uit hoe je controleert of een tekening de juiste is en waar je de belangrijkste informatie vindt.',
       terms: [
-        { term: 'Doorsnede', def: 'Aanzicht van een denkbeeldige snede door het onderdeel, met arcering op het doorgesneden materiaal. Het woord betekent ook: het snijvlak op één plek zelf.' },
+        { term: 'Doorsnede', def: 'Aanzicht van een denkbeeldige snede door het onderdeel, met arcering op het doorgesneden materiaal. Het woord betekent ook: de dwarsdoorsnede van een onderdeel op één plek.' },
         { term: 'Stempel', def: 'Vak rechtsonder met tekeningnummer, materiaal, schaal, toleranties en revisie.' },
         { term: 'Revisie', def: 'De versie van een tekening; elke wijziging krijgt een nieuwe letter en een regel in de tabel.' },
         { term: 'Europese projectie', def: 'First-angle-indeling; het bovenaanzicht staat onder het vooraanzicht.' },
@@ -180,7 +180,7 @@ export default {
       pre: [
         {
           q: 'Op een samenstellingstekening staan kleine rondjes met een nummer aan het eind van dunne lijntjes naar de onderdelen. Waar zijn ze voor?',
-          hint: 'Kijk wat er nog meer op zo’n blad staat. Hoe weet een monteur welk ding bij welke gegevens hoort?',
+          hint: 'Een monteur heeft het blad naast een bak onderdelen liggen. Wat moet hij van elk onderdeel weten, behalve waar het zit?',
           options: [
             'Ze markeren de punten die een CMM op het deel moet aftasten bij de keuring',
             'Ze laten zien waar elke las op het frame komt',
@@ -1997,7 +1997,7 @@ export default {
         },
         {
           q: 'Wat zegt het “+”-deel in een referentieaanduiding als =PUMP1+CAB1−Q1?',
-          hint: 'Kijk naar het stukje achter de plus, CAB1. Waar staat cab, van cabinet, voor?',
+          hint: 'Elk van de drie tekens beantwoordt een eigen vraag over een apparaat. Lees PUMP1, CAB1 en Q1: welke vraag hoort bij de plus?',
           options: ['Waar het apparaat zit', 'Welk type apparaat het is', 'Welke functie het apparaat heeft', 'Op welke klem de draad landt'],
           answer: 'Waar het apparaat zit',
           why: '“=” is functie, “+” is locatie, “−” is het product, volgens IEC 81346.',

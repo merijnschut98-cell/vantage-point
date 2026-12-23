@@ -123,7 +123,7 @@ export default {
         },
         {
           q: 'What is the main job of the shielding gas?',
-          hint: 'Think of what is in ordinary air, and what hot liquid metal does with it.',
+          hint: 'The pool is liquid and glowing hot. What might it need protecting from?',
           options: [
             'Cooling the torch',
             'Adding filler metal to the weld pool',
@@ -227,7 +227,7 @@ export default {
       pre: [
         {
           q: 'A MAG welder turns up the wire feed speed. What does that mainly change?',
-          hint: 'The wire melts in the arc. If more wire arrives each minute, what must the source deliver more of to melt it?',
+          hint: 'More wire per minute all has to melt too. Where does the heat for that come from?',
           options: ['The current: more amps', 'The gas flow', 'The travel speed', 'The wire diameter'],
           answer: 'The current: more amps',
           why: 'A MAG power source holds the voltage constant; more wire per minute draws more current.',
@@ -310,7 +310,7 @@ export default {
         },
         {
           q: 'How does the heat input in MAG welding compare with the arc energy?',
-          hint: 'Does all the heat of the arc end up in the workpiece? Think of what you feel next to the weld.',
+          hint: 'Picture the open arc above the plate. Where can the heat go?',
           options: [
             'The same: the arc heat goes fully into the workpiece',
             'Higher, because the wire brings extra heat',
@@ -689,7 +689,7 @@ export default {
       recall: [
         {
           q: 'A steel has a high carbon equivalent (CEV). What does that tell you?',
-          hint: 'The number adds up carbon and alloying elements. What do they do to steel that cools fast?',
+          hint: 'Note the word equivalent: other elements count as if they were carbon. Why would a welder want to know that?',
           options: [
             'How much carbon the steel contains in total',
             'How strong the steel is at room temperature',
@@ -701,7 +701,7 @@ export default {
         },
         {
           q: 'A welding engineer investigates why a weld cracked days after welding. Which three things does a hydrogen crack need at the same time?',
-          hint: 'Ask what comes out of damp consumables, what the steel is like after fast cooling and what pulls on the weld.',
+          hint: 'First rule out the lists with something you do to prevent cracks. Then think what needs days to act.',
           options: [
             'A hard structure, preheating and dry wire',
             'Oxygen, a hard structure and stress',
@@ -1568,7 +1568,7 @@ export default {
         },
         {
           q: 'Purchasing picks another steel supplier with a different coating for the same sheet combination. What is the best proposal?',
-          hint: 'A setting was proven on a certain sheet. What is different now, and do you still know where the limits are?',
+          hint: 'Note what changes and what stays the same. Where is the coating during a spot, and what could that affect?',
           kind: 'best',
           options: [
             'Leave the current: it is the same thickness anyway',
@@ -1857,7 +1857,7 @@ export default {
       pre: [
         {
           q: 'What is a WPS (welding procedure specification)?',
-          hint: 'Think of a recipe. Who is it written for, and at what moment do they read it?',
+          hint: 'Read the name in full. Which of the four would a welder use, which an inspector and which a draughtsman?',
           options: [
             'The certificate that allows a welder to weld',
             'The inspection report of a finished weld',
@@ -2589,7 +2589,7 @@ export default {
         },
         {
           q: 'Why does an engineer use the stress area rather than the full cross-section of the bolt?',
-          hint: 'Look at a bolt: where is the steel thinnest?',
+          hint: 'Picture pulling a bolt until it snaps. Where would you expect the break, and what does that mean for the sum?',
           options: [
             'Because the nut carries the force of the bolt',
             'Because the head of the bolt is weaker than the thread',
@@ -2841,7 +2841,7 @@ export default {
         },
         {
           q: 'Why is an M10 bolt of class 8.8 preloaded to well below its yield point?',
-          hint: 'Think of a spring that you pull too far. What does it no longer do afterwards?',
+          hint: 'Think of what a bolt has to keep doing after the fitter has left, and what the yield point has to do with that.',
           options: [
             'Otherwise the nut no longer fits on the thread',
             'Otherwise it stretches for good and loses clamp force',
@@ -3476,7 +3476,7 @@ export default {
         },
         {
           q: 'What is the main advantage of self-piercing rivets in aluminium car bodies?',
-          hint: 'Compare with spot welding and with an ordinary rivet. Which steps and which effects fall away?',
+          hint: 'Compare with spot welding and with an ordinary rivet. What does each of those do to the aluminium?',
           options: [
             'No pre-drilled hole and no heat',
             'Rivets are invisible from the outside',
@@ -4338,7 +4338,7 @@ export default {
         },
         {
           q: 'What does a torch cleaning station do?',
-          hint: 'After many welds there is spatter on the end of the torch and the wire tip is ragged. What is needed then?',
+          hint: 'The station sits in the cell within reach of the robot. Think what changes about the torch itself after many welds.',
           options: [
             'Recalibrate the robot after a breakdown',
             'Clean the gas nozzle and cut the wire to length',
@@ -4350,7 +4350,7 @@ export default {
         },
         {
           q: 'What is a positioner for?',
-          hint: 'Welding is easiest when the pool lies flat. What has to move when the seam runs all the way round?',
+          hint: 'Think of the name: something is put into a position. What, and why would a welder want that?',
           options: [
             'Rotating the workpiece so the robot welds flat',
             'Moving the robot to the next cell',
@@ -4546,7 +4546,7 @@ export default {
         },
         {
           q: 'What do the stops and clamps of a welding fixture do?',
-          hint: 'Two parts of the fixture, two jobs: where does the part go, and how does it stay there?',
+          hint: 'Think of the 3-2-1 rule from the lesson: where does the part touch the fixture, and what happens next?',
           options: [
             'Stops put each part in one place, clamps hold it',
             'Stops heat the parts, clamps cool them down',
@@ -4776,7 +4776,7 @@ export default {
         },
         {
           q: 'A power source has a 60% duty cycle at 300 A. What does that mean?',
-          hint: 'Lay the 60% out over a block of ten minutes. What does the source do in the rest of the block?',
+          hint: 'Duty cycle is about the power source, not the welder. What limits a device that delivers a lot of current for a long time?',
           options: [
             'The welder reaches sixty percent arc-on time',
             'It can weld at 300 A for six of ten minutes',
@@ -4973,7 +4973,7 @@ export default {
         },
         {
           q: 'A fabricator picks a part of ISO 3834 for its quality system. Which part has the strictest quality requirements?',
-          hint: 'The parts are called comprehensive, standard and elementary. Which word asks the most of a company?',
+          hint: 'Read what follows each part, and do not go by the number.',
           options: [
             'Part 4: elementary',
             'Part 3: standard',

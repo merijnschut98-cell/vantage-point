@@ -398,7 +398,7 @@ export default {
         },
         {
           q: 'An aluminium tie rod passes the strength check with room to spare. What is the best next question before it replaces a steel rod that keeps a machine aligned?',
-          hint: 'Strong enough is not the same as staying in place. What does an aligned machine need from that rod?',
+          hint: 'The strength check is passed. What else changes when steel becomes aluminium, and which of that matters to this machine?',
           kind: 'best',
           options: [
             'Is the yield strength of the alloy high enough for this load?',
@@ -2107,7 +2107,7 @@ export default {
         },
         {
           q: 'A fatigue fracture on a shaft shoulder shows ratchet marks all around the edge. What do they point to?',
-          hint: 'Each small step lies between two things that began separately. What does it mean to see them all around?',
+          hint: 'First recall where a ratchet mark comes from. Then ask what must be going on at the edge to get them all the way round.',
           options: [
             'Many crack starts: a high stress or a sharp notch all round',
             'One crack start, with a very low stress over a long time',
@@ -2750,7 +2750,7 @@ export default {
       recall: [
         {
           q: 'Why does an aluminium part with the same shape as a steel part weigh a lot less?',
-          hint: 'Shape and volume are equal. Which property of a material turns a volume into a weight?',
+          hint: 'Picture two blocks of the same size in your hand, one of each metal. Where does the difference you feel come from?',
           options: [
             'Aluminium is softer, so there is less material in it',
             'The density of aluminium is about a third of that of steel',
