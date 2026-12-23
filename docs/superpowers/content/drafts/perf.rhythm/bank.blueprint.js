@@ -67,8 +67,8 @@ export default {
       2: L(
         ['De tijd aan de uitzonderingen geven en bij rood de regel voor rood volgen.'],
         ['Give the time to the exceptions and follow the rule for red.'],
-        ['De laatste maand geeft het jaar zijn kleur', 'Binnen de grenzen is nooit een signaal', 'Een ernstig voorval wacht tot het overleg', 'Elk rood vraagt meteen een actie'],
-        ['The latest month gives the year its colour', 'Within the limits there is never a signal', 'A serious event waits for the meeting', 'Every red needs an action at once'],
+        ['De laatste maand geeft het jaar zijn kleur', 'Binnen de grenzen is nooit een signaal', 'Een ernstig voorval wacht tot het overleg', 'Elk rood vraagt meteen een actie', 'Met een handvol punten weet je al of er iets veranderd is'],
+        ['The latest month gives the year its colour', 'Within the limits there is never a signal', 'A serious event waits for the meeting', 'Every red needs an action at once', 'A handful of points already tells you whether something changed'],
       ),
       3: L(
         ['Doel, verwachting en inzet uit elkaar houden, ook in een grafiek, en een doel alleen openlijk wijzigen.'],
