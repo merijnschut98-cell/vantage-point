@@ -122,7 +122,8 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
       onclick: () => (lesson ? app.go('lesson', { subject: 'world', moduleId: meta.id, lessonId: lesson }) : app.go('module', { subject: 'world', moduleId: meta.id })),
     }, ico('book-open'), ' ', lesson ? t('nowLesson') : t('nowModule', meta.title[lang])) : null;
     const fold = (cls, label, ...kids) => h('details', { class: cls }, h('summary', {}, label), ...kids);
-    body.append(
+    // inside h() a missing part is left out (append() itself would write "null")
+    body.append(h('div', { class: 'now-story' },
       h('p', { class: 'now-text' }, item.text[lang]),
       h('p', { class: 'now-care' }, h('b', {}, `${t('nowCare')}: `), item.care[lang]),
       fold('now-background', t('nowBackground'), h('p', {}, item.background[lang])),
@@ -139,7 +140,7 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
       fold('now-why', t('nowWhy'), h('p', {}, item.why[lang]), link),
       helpBlock(app, { id: pack.id }, { id: item.id, teach: [item.text[lang]] }, 0),
       ...questions.slice(guessFirst ? 1 : 0),
-      done);
+      done));
     body.hidden = guessFirst;
     // The row of the lesson cards: two small arrows; swiping is the main way (Merijn, 23 Dec).
     const row = h('div', { class: 'reel-row' },

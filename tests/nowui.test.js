@@ -182,3 +182,9 @@ test('cards turn by swiping: two small arrows without a word, as on the lesson c
   assert.equal(all(root, '.btn-primary').length, 0);
   stop();
 });
+
+test('a part that is not there leaves nothing behind on the card', async () => {
+  const { root, stop } = await render(makeApp(), { itemId: 'i2' });
+  for (const c of all(root, '.now-card')) assert.ok(!/null|undefined/.test(c.textContent), c.textContent);
+  stop();
+});

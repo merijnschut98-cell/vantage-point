@@ -1448,12 +1448,12 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .now-card { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
 .now-card > * { flex-shrink: 0; }
 .now-heading { margin: 0; font-size: var(--text-md); }
-.now-body { display: flex; flex-direction: column; gap: 12px; }
-.now-body[hidden] { display: none; }
+.now-story { display: flex; flex-direction: column; gap: 12px; }
 .now-text, .now-care, .now-unknown p, .now-background p, .now-view, .now-answer p, .now-why p { margin: 0; overflow-wrap: anywhere; }
 .now-views, .now-unknown, .now-q { display: flex; flex-direction: column; gap: 8px; }
 .now-label { margin: 0; font-family: inherit; font-size: var(--text-xs); font-weight: 600; color: var(--muted); letter-spacing: normal; text-transform: none; }
-.now-sources a { color: var(--accent-dark); display: inline-block; padding: 4px 0; }
+.now-sources { line-height: 2; }
+.now-sources a { color: var(--accent-dark); padding: 6px 0; }
 .now-background summary, .now-why summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--accent-dark); cursor: pointer; }
 .now-q .quiz-q { margin: 0; }
 
