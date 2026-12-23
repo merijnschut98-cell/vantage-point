@@ -50,7 +50,7 @@ test('locked: one line that names the module; open and started: a row that goes 
   const app = mkApp(defaultState());
   const locked = caseBlock(app, 'eng');
   assert.equal(locked.querySelectorAll('button').length, 0);
-  assert.match(locked.textContent, new RegExp(`Opent als je ${anchor.title.nl} hebt afgerond`));
+  assert.match(locked.textContent, new RegExp(`Opent als je de module “${anchor.title.nl}” hebt afgerond`));
   app.state = opened({ known: 5 });
   const row = caseBlock(app, 'eng').querySelector('button.case-row');
   row.click();
@@ -145,4 +145,44 @@ test('a case that changed since he started says so on the first card and starts 
     next(root);
     assert.deepEqual([recordOf(app.state, meta).progress.v, recordOf(app.state, meta).progress.p.length], [2, 1]);
   } finally { c.v = 1; }
+});
+
+test('before the first step he reads how it works; the line that confirms stays in the bottom row; a made choice says so', async () => {
+  const app = mkApp(opened());
+  const { root } = await open(app);
+  next(root);
+  assert.match(top(root).querySelector('.case-how').textContent, /6 stappen.*aan het eind/);
+  next(root);
+  assert.equal(top(root).querySelector('.reel-row .case-hint').textContent, '');
+  answer(root, 0);
+  assert.match(top(root).querySelector('.reel-row .case-hint').textContent, /Veeg verder om dit te kiezen/);
+  answer(root, 0, 'ok'); // he changes his mind before turning
+  next(root);
+  const picked = recordOf(app.state, meta).progress.p;
+  assert.equal(c.steps[0].options.find((o) => o.id === picked).tier, 'ok');
+  top(root).querySelector('.reel-prev').click();
+  assert.match(top(root).querySelector('.reel-row .case-hint').textContent, /staat vast/);
+  answer(root, 0, 'harm');
+  next(root);
+  assert.equal(recordOf(app.state, meta).progress.p, picked, 'a made choice cannot be changed');
+});
+
+test('two harmful choices end as a run to learn from, one never as strong, on the screen too', async () => {
+  for (const [harms, band] of [[1, /Verdedigbaar/], [2, /Leerzame run/]]) {
+    const app = mkApp(opened());
+    const { root } = await open(app);
+    next(root);
+    next(root);
+    let left = harms;
+    for (const [i, s] of c.steps.entries()) {
+      const bad = left > 0 && s.options.some((o) => o.tier === 'harm');
+      if (bad) left -= 1;
+      answer(root, i, bad ? 'harm' : 'best');
+      next(root);
+    }
+    next(root);
+    assert.match(top(root).querySelector('.case-band').textContent, band);
+    assert.match(top(root).querySelector('.case-harm').textContent, harms === 1 ? /Eén van je keuzes was/ : /2 van je keuzes waren/);
+    assert.equal(app.state.badges?.caseStrong, undefined);
+  }
 });

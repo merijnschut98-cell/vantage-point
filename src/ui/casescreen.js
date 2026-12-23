@@ -117,7 +117,8 @@ export function renderCase(app, params, root) {
       return [h('h2', { class: 'case-head' }, t('casePeople')),
         ...c.cast.map((p) => h('div', { class: 'case-person' },
           h('p', {}, h('b', {}, p.name), ' · ', p.role),
-          h('p', { class: 'muted small' }, p.wants)))];
+          h('p', { class: 'muted small' }, p.wants))),
+        h('p', { class: 'case-how' }, t('caseHow', n))];
     }
 
     function dossier(index) {
@@ -147,7 +148,7 @@ export function renderCase(app, params, root) {
           btn.disabled = answered;
           btn.querySelector('.case-mine').replaceChildren(...(on ? [ico('check'), ' ', t(answered ? 'caseYours' : 'caseSelected')] : []));
         }
-        hint.textContent = answered ? '' : ready() ? t('caseConfirm') : sel.length ? t('casePickMore', step.pick - sel.length) : '';
+        hint.textContent = answered ? t('caseFixed') : ready() ? t('caseConfirm') : sel.length ? t('casePickMore', step.pick - sel.length) : '';
         if (nextBtn) nextBtn.setAttribute('aria-label', ready() ? t('caseConfirmNext') : t('reelNextCard'));
       };
       const lock = () => {
@@ -165,6 +166,7 @@ export function renderCase(app, params, root) {
         lock();
       }));
       pending[i] = {
+        hint, // in the row at the bottom of the card, which stays in sight while the options scroll
         commit() {
           if (!ready()) return;
           const next = choose(c, run, id, step.kind === 'ask' ? sel : sel[0]);
@@ -187,7 +189,6 @@ export function renderCase(app, params, root) {
         dossier(view.index),
         h('h2', { class: 'quiz-q', id: qid }, step.q),
         h('div', { class: 'quiz-opts', role: 'group', 'aria-labelledby': qid }, buttons),
-        hint,
       ];
     }
 
@@ -225,9 +226,9 @@ export function renderCase(app, params, root) {
       return [h('p', { class: 'muted small' }, t('caseStepOf', k + 1, n)),
         h('h2', { class: 'quiz-q' }, s.q),
         ...main_.map(option),
-        rest.length ? h('details', { class: 'case-rest' }, h('summary', {}, t('caseOthers', rest.length)), rest.map(option)) : null,
         ...lines('case-debrief', s.debrief),
-        s.hiddenEndings.length ? h('div', { class: 'case-also' }, h('h3', { class: 'case-sub' }, t('caseAlso')), lines('small', s.hiddenEndings)) : null];
+        s.hiddenEndings.length ? h('div', { class: 'case-also' }, h('h3', { class: 'case-sub' }, t('caseAlso')), lines('small', s.hiddenEndings)) : null,
+        rest.length ? h('details', { class: 'case-rest' }, h('summary', {}, t('caseOthers', rest.length)), rest.map(option)) : null];
     }
 
     function afterCard() {
@@ -274,13 +275,14 @@ export function renderCase(app, params, root) {
       const prevBtn = i > 0 ? h('button', { type: 'button', class: 'btn btn-quiet reel-prev', 'aria-label': t('reelPrevCard'), onclick: () => pager.prev() }, ico('chevron-left')) : null;
       const nextBtn = i < kinds.length - 1 ? h('button', { type: 'button', class: 'btn btn-quiet reel-next', 'aria-label': t('reelNextCard'), onclick: () => { pending[i]?.commit(); pager.next(); } }, ico('chevron-right')) : null;
       const body = bodyOf(i, nextBtn);
-      els[i].replaceChildren(...body.flat(Infinity).filter(Boolean), h('div', { class: 'reel-row' }, prevBtn, nextBtn));
+      els[i].replaceChildren(...body.flat(Infinity).filter(Boolean), h('div', { class: 'reel-row' }, prevBtn, kinds[i] === 'step' ? pending[i]?.hint : null, nextBtn));
     }
 
     pager = reelPager(app, {
       axis: 'x',
       surface: root,
-      tip: { text: t('deckSwipe'), due: () => !swipeSeen(app.state), done: () => app.setState(markSwipeSeen(app.state)) },
+      tip: { text: t('deckSwipe'), due: () => !swipeSeen(app.state) && kinds[pager.index()] !== 'step', // a step has its own line there
+        done: () => app.setState(markSwipeSeen(app.state)) },
       beforeNext: (i) => { pending[i]?.commit(); return false; },
       onEnter(i) {
         build(i);

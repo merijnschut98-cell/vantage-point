@@ -1214,6 +1214,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .reel-strip p { margin: 0; }
 .reel-hint { position: absolute; left: 16px; right: 16px; bottom: 56px; margin: 0; padding: 8px 12px; text-align: center; background: var(--primary); color: var(--on-primary); border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity var(--motion-fast) var(--ease-standard); }
 .reel-hint:not(:empty) { opacity: 1; }
+.reel-hint:empty { visibility: hidden; transition: none; } /* gone at once: an empty bar must not fade out over the text */
 @media (prefers-reduced-motion: reduce) {
   .reel-track { transition: none; }
   .reel-hint { transition: none; }
@@ -2129,7 +2130,9 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .case-mine { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--accent-dark); }
 .case-mine:empty { display: none; }
 .case-mine .ico, .case-mark .ico, .case-harm .ico { width: 16px; height: 16px; flex: none; }
-.case-hint { min-height: 1.45em; color: var(--muted); }
+.case-card > .reel-row > .case-hint { flex: 1; align-self: center; margin: 0 4px; padding: 4px 0; text-align: center; color: var(--muted); }
+.reel-card.case-step-card > .reel-row { height: auto; min-height: 40px; }
+.case-how { border-top: 1px solid var(--hairline); padding-top: 12px; }
 .case-band { font-family: var(--font-display); font-size: var(--text-xl); color: var(--heading); }
 .case-harm { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 2px solid var(--bad); border-radius: var(--radius-sm); color: var(--bad); font-weight: 600; }
 .case-marks { list-style: none; padding: 0; }
