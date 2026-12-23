@@ -80,7 +80,7 @@ test('bands, bar and target stand on one scale in every row', () => {
   assert.deepEqual([0, 1, 2].map((k) => shades[k].class), ['ch-shade ch-shade-1', 'ch-shade ch-shade-2', 'ch-shade ch-shade-3']);
   assert.equal(of(items, 'ch-edge').length, 6, 'a line at every boundary, so bands do not rest on shade alone');
 });
-test('two bands take the darkest and the lightest shade', () => {
+test('two bands take the strongest and the faintest shade', () => {
   const c = structuredClone(BULLET); c.bands.splice(1, 1);
   assert.deepEqual(of(layout(c), 'ch-shade').slice(0, 2).map((a) => a.class), ['ch-shade ch-shade-1', 'ch-shade ch-shade-3']);
 });

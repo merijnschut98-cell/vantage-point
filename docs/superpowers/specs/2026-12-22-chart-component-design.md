@@ -111,16 +111,14 @@ A practice question or bank item gets one new field: `chart: '<moduleId>.<name>'
 | Lesson | What is missing | What it uses instead |
 |---|---|---|
 | `perf.variation.smallcounts`, part 4 | funnel plot | **This part teaches reading that plot, so it cannot go live without it.** Built before wave 3: section 10. Picture 1 (bars) works |
-| `perf.dashboards.dense`, picture 1 | bullet graph | one bar with its target line; the ranges in words |
-| `perf.dashboards.mislead`, picture 2 | a second vertical axis | two panels, each with its own scale, as the proposal allows |
 | `perf.data.goodenough` | a point with a range | a table, as the proposal allows |
 | `perf.dashboards.clean` and `convert` | a separate legend, clutter, another tool's style | order, axis start and look can differ between the panels; the rest in words |
 
-**How the format leaves room.** `type` belongs to a panel, and each type is one drawing function plus one row in the limits. `funnel` and `bullet` can become new types without changing an existing chart. A range can become an optional field on a series. A second axis would be a panel field `badAxis`, so that the name says what it is for. Today all of these are unknown fields, and so errors.
+**How the format leaves room.** `type` belongs to a panel, and each type is one drawing function plus one row in the limits. `funnel` and `bullet` were added that way (sections 10 and 11), and the second axis as the panel field `badAxis`, so that the name says what it is for (section 12). A range can become an optional field on a series.
 
 ## 8. Left out, and why
 
-- **Bullet graph, ranges, second axis:** one lesson each; see section 7. The funnel plot came later (section 10).
+- **Ranges:** one lesson; see section 7. The funnel plot, the bullet graph and the second axis came later (sections 10 to 12).
 - **Pie, stacked bars, 3D, gauges:** the lessons only talk about them.
 - **Zoom, tooltips, animation:** the numbers are in the fold, and still pictures were chosen on 22 Dec.
 - **A chart that changes while the learner taps choices:** a new question kind with its own scoring, hints and review. The four tap forms cover choosing, reading, repairing and putting together.
@@ -135,3 +133,11 @@ The plan was followed step by step in a throw-away copy of the repo at v764; not
 Sites of different size on one rate. One series: `values` are the counts on the rate (18 on time), `of` the size of each site (of 20 orders); 2 to 40 sites, sizes 1 to 100000, at least two different. `axis` is the rate as a percentage (0 to 100, it may start above 0), `x` is the size axis: `min`, `max`, `step` (whole numbers) and a `title`. `refs` are one `average` and one `limit`, with a label and no `at`. `marks` ring sites: when there is a ring, the rings together are exactly the sites outside their limits, and the check compares them; without rings a question can ask which site is outside. Two sites with the same count and size are refused (they draw as one dot), and so is a site outside whose dot touches the limit line. No panels, not small.
 
 Computed, never given: the overall rate (all counts over all sizes) and, for each size, the exact binomial limits around it, 0.1 percent on each side (`binomialLimits`). A count is inside when both tails from it are more than 0.1 percent, so a dot on a line is inside. The limit lines run straight between the limits of the sizes that have a site; the exact limits move in steps, so between two sites the line is only a guide, and at every site it is exact. In words, in three paragraphs (axes, sites, lines and rings), every site has its counts, rate and limits. A dot is a circle, the average dashed, the limits dotted and the mark a ring, so nothing rests on colour.
+
+## 11. The bullet graph (`type: 'bullet'`)
+
+A number, its target and quiet bands. One series with the look `solid`: 1 to 6 rows (`x.labels`), all on one scale from zero, with one target and the same bands for every row. `refs` is exactly one `target`; `bands` is 2 or 3 entries `{ to, label }` from the low end up, the last without `to`, each at least 5 percent of the axis. A value equal to a boundary lies in the higher band. No panels, no marks, no cut axis. The strongest shade is at the low end (for a number where low is bad), with a line at every boundary; the key and the words give each band its range, and do not say in which band a value lies.
+
+## 12. A second axis (`badAxis`)
+
+A bad example on purpose: a field of a line chart or of one panel with exactly two series. The first reads on `axis`, the second on `badAxis: { min, max, step, unit, label }` on the right, with the same number of steps so that the grid lines are shared. At least one of the two axes does not hold zero. `label` (for instance "second axis") is drawn in the key behind the second series and must occur in the lesson text, so a lesson cannot show it without saying so; a question may not use it. Above each axis stands a sample of the line that reads on it. No lines, no marks, not small. The words name both axes, the line that reads on each, and say of a cut axis that it does not start at zero.

@@ -83,7 +83,7 @@ const isBullet = (p) => p.type === 'bullet';
 // Each band with where it starts and ends; the last one ends where the axis does.
 export const bandsOf = (p) => p.bands.map((b, i) => ({ label: b.label, from: i ? p.bands[i - 1].to : p.axis.min, to: i < p.bands.length - 1 ? b.to : p.axis.max }));
 
-// 1 is the darkest of three shades, at the low end of the axis; two bands take the outer two.
+// 1 is the strongest of three shades (darkest on light, lightest on dark), at the low end; two bands take the outer two.
 export const shadeOf = (p, i) => (p.bands.length === 2 ? [1, 3] : [1, 2, 3])[i];
 
 // An axis that does not hold zero is cut off.
