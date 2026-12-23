@@ -654,6 +654,14 @@ function seedHash(s) {
   return x;
 }
 const byHash = (seed) => (a, b) => seedHash(`${seed}|${a}`) - seedHash(`${seed}|${b}`);
+// The order the options are shown in. Not byHash: the wrong terms are picked by the lowest hash, so ordered by the
+// same hash the answer came last far too often.
+const scatter = (x) => {
+  let y = Math.imul(x ^ (x >>> 16), 0x85ebca6b);
+  y = Math.imul(y ^ (y >>> 13), 0xc2b2ae35);
+  return (y ^ (y >>> 16)) >>> 0;
+};
+const byScatter = (seed) => (a, b) => scatter(seedHash(`${seed}|${a}`)) - scatter(seedHash(`${seed}|${b}`));
 const namesTerm = (def, name) => new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(name)}(?![\\p{L}\\p{N}])`, 'iu').test(String(def));
 
 // One term question, or null when the definition gives the term away or there
@@ -669,7 +677,7 @@ function termQuestion(lesson, i, pool, ask) {
     .sort(byHash(id));
   const wrong = [...others(lesson.terms), ...others(pool || [])].slice(0, 3);
   if (wrong.length < 3) return null;
-  return { id, q: ask(String(x.def).trim()), options: [name, ...wrong].sort(byHash(id)), answer: name, why: `${name}: ${String(x.def).trim()}` };
+  return { id, q: ask(String(x.def).trim()), options: [name, ...wrong].sort(byScatter(id)), answer: name, why: `${name}: ${String(x.def).trim()}` };
 }
 
 export function lessonQuiz(lesson, { level = null, ask = (d) => d, pool = [], earlier = [], guesses = [] } = {}) {
