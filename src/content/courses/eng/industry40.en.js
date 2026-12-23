@@ -1467,7 +1467,7 @@ export default {
           "id": "hour",
           "title": "The hour-by-hour chart",
           "teach": [
-            "The classic tier-1 display is the hour-by-hour chart: per hour the plan, the actual, the gap and a short reason (see Performance management, A performance board that steers). Its power is that the team sees it fill and acts within the hour.\n\nAn andon is the signal a worker or machine gives when something is wrong, often a light or a sound, so help comes fast. A screen can show andon calls, but should not replace the call itself."
+            "The classic tier-1 display is the hour-by-hour chart: per hour the plan, the actual, the gap and a short reason (see Performance, A performance board that steers). Its power is that the team sees it fill and acts within the hour.\n\nAn andon is the signal a worker or machine gives when something is wrong, often a light or a sound, so help comes fast. A screen can show andon calls, but should not replace the call itself."
           ],
           "why": [
             "A number that fills in hour by hour gives the team a chance to react while the shift is still running. A figure that arrives next day only reports what can no longer be changed."

@@ -1467,7 +1467,7 @@ export default {
           "id": "hour",
           "title": "Het uur-per-uurbord",
           "teach": [
-            "De klassieke weergave voor tier 1 is het uur-per-uurbord (hour-by-hour chart): per uur het plan, het werkelijke aantal, het verschil en een korte reden (zie Sturen op prestaties, Een prestatiebord dat stuurt). De kracht is dat het team het ziet vollopen en binnen het uur ingrijpt.\n\nEen andon is het signaal dat een medewerker of machine geeft als er iets mis is, vaak een lamp of geluid, zodat er snel hulp komt. Een scherm kan andon-oproepen tonen, maar vervangt de oproep zelf niet."
+            "De klassieke weergave voor tier 1 is het uur-per-uurbord (hour-by-hour chart): per uur het plan, het werkelijke aantal, het verschil en een korte reden (zie Prestaties, Een prestatiebord dat stuurt). De kracht is dat het team het ziet vollopen en binnen het uur ingrijpt.\n\nEen andon is het signaal dat een medewerker of machine geeft als er iets mis is, vaak een lamp of geluid, zodat er snel hulp komt. Een scherm kan andon-oproepen tonen, maar vervangt de oproep zelf niet."
           ],
           "why": [
             "Een getal dat uur voor uur wordt ingevuld geeft het team de kans te reageren terwijl de dienst nog loopt. Een cijfer dat de volgende dag komt meldt alleen wat niet meer te veranderen is."

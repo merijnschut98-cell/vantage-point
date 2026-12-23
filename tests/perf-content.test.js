@@ -143,9 +143,9 @@ test('no live perf lesson says an answer is in a module that is not open', async
 });
 
 // Where a lesson of an open module is meant, a sentence names it by its title; a title it quotes must exist.
-test('links between perf.data, perf.kpis, perf.goals and perf.variation quote titles that exist', async () => {
-  const open = ['perf.data', 'perf.kpis', 'perf.goals', 'perf.variation'];
-  for (const [lang, re] of [['nl', /de les (.+?) (?:van|in) de module (?:Data waarop je kunt sturen|Indicatoren die sturen|Doelen en targets|Spreiding en besluiten)/g], ['en', /[Tt]he lesson (.+?) in the module (?:Data you can steer by|Indicators that steer|Goals and targets|Variation and decisions)/g]]) {
+test('links between perf.data, perf.kpis, perf.goals, perf.variation and perf.dashboards quote titles that exist', async () => {
+  const open = ['perf.data', 'perf.kpis', 'perf.goals', 'perf.variation', 'perf.dashboards'];
+  for (const [lang, re] of [['nl', /de les (.+?) (?:van|in) de module (?:Data waarop je kunt sturen|Indicatoren die sturen|Doelen en targets|Spreiding en besluiten|Dashboards en besluiten)/g], ['en', /[Tt]he lesson (.+?) in the module (?:Data you can steer by|Indicators that steer|Goals and targets|Variation and decisions|Dashboards and decisions)/g]]) {
     const lessons = (await Promise.all(open.map(async (id) => (await loadModule('perf', id, lang)).lessons))).flat();
     const titles = new Set(lessons.map((l) => l.title));
     let found = 0;
@@ -158,6 +158,19 @@ test('no open perf module only says something belongs to Spreiding en besluiten:
   for (const [lang, name] of [['nl', 'Spreiding en besluiten'], ['en', 'Variation and decisions']]) {
     for (const id of ['perf.data', 'perf.kpis', 'perf.goals']) for (const l of (await loadModule('perf', id, lang)).lessons) {
       for (const s of sentences(l)) if (s.includes(name)) assert.match(s, lang === 'nl' ? /de les .+ van de module / : /[Tt]he lesson .+ in the module /, `${lang} ${l.id}: ${s}`);
+    }
+  }
+});
+
+// perf.dashboards names lessons by their title alone, in quotes, also outside its own module.
+test('the lesson titles perf.dashboards quotes are lessons of an open module', async () => {
+  for (const [lang, quoted] of [['nl', ['Kiezen en schrappen', 'Een grafiek met grenzen lezen', 'Een prestatiebord dat stuurt', 'Van wie is dit dashboard?', 'Waar leg je de actiegrens?']], ['en', ['Choosing and retiring numbers', 'Reading a chart with limits', 'A performance board that steers', 'Whose dashboard is it?', 'Where do you set the action line?']]]) {
+    const open = MODULES.filter((m) => !m.coming);
+    const titles = new Set((await Promise.all(open.map(async (m) => (await loadModule(m.subject, m.id, lang)).lessons))).flat().map((l) => l.title));
+    const text = JSON.stringify((await loadModule('perf', 'perf.dashboards', lang)).lessons);
+    for (const t of quoted) {
+      assert.ok(text.includes(`“${t}”`), `${lang}: no longer quoted: ${t}`);
+      assert.ok(titles.has(t), `${lang}: no lesson "${t}"`);
     }
   }
 });
