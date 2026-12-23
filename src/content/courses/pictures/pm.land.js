@@ -88,7 +88,7 @@ export default {
     root: {
       label: L('Savings', 'Besparingen'),
       children: [
-        { label: L('Hard savings', 'Harde besparing'), children: [{ label: L('in the profit and loss account', 'in de winst-en-verliesrekening') }] },
+        { label: L('Hard savings', 'Harde besparing'), children: [{ label: L('in the P&L account', 'in de winst-en-verliesrekening') }] },
         { label: L('Soft savings', 'Zachte besparing'), children: [{ label: L('Cost avoidance', 'Vermeden kosten') }, { label: L('Freed capacity', 'Vrijgespeelde capaciteit') }] },
       ],
     },

@@ -221,7 +221,7 @@ export default {
         },
         {
           term: 'Probleem',
-          def: 'De oorzaak onder het symptoom, waar een project iets aan kan veranderen.',
+          def: 'Bij een intake: de oorzaak onder het symptoom, waar een project iets aan kan veranderen. In gewone taal ook: iets wat misgaat.',
         },
         {
           term: 'Doel',
@@ -1027,6 +1027,7 @@ export default {
       recall: [
         {
           q: 'Bij een netbeheerder moet het project de doorlooptijd van aansluitingen verkorten. Welke van deze personen is de sponsor?',
+          hint: 'Denk aan wie je nodig hebt als het project extra geld vraagt of vastloopt.',
           options: [
             'Het hoofd werkvoorbereiding, dat het proces dagelijks runt en met de verandering moet leven',
             'De werkvoorbereider die het project als eerste aankaartte bij de directie',
@@ -1715,6 +1716,7 @@ export default {
       recall: [
         {
           q: 'Een plantmanager wil een roosterwijziging doorvoeren en zegt: “Ik heb de macht, een coalitie hoeft niet.” Wat zet je daar tegenover met Kotters idee?',
+          hint: 'Macht kan iets opleggen. Wat heb je nog meer nodig om mensen mee te krijgen?',
           options: [
             'Een grote groep medewerkers die het project openlijk steunt, van de vloer tot de directie',
             'De stuurgroep van het project, aangevuld met de grootste leverancier en de klant',
@@ -1945,6 +1947,7 @@ export default {
         },
         {
           q: 'Midden in het project vraagt de plantmanager: “Als je toch bezig bent, kijk je ook even naar lijn 2?” Waarom was het goed dat je had opgeschreven wat buiten scope valt?',
+          hint: 'Denk aan het moment dat iemand iets extra vraagt. Wat maakt nee zeggen dan makkelijker?',
           options: [
             'Het contract verbiedt je om extra werk te doen, ook als het klein is',
             'Het maakt de projectopdracht korter, zodat de scope vanzelf klein blijft',
@@ -2644,6 +2647,7 @@ export default {
         },
         {
           q: 'Midden in de diagnose vraagt de productiemanager of je ook de assemblage meeneemt: 5 dagen extra, €5.000, waarmee je boven de tolerantie van de fase komt. Wat doe je?',
+          hint: 'Er is een grens afgesproken en die wordt overschreden. Wie mag daar dan over beslissen?',
           options: [
             'Een wijzigingsverzoek van een halve pagina schrijven en voorleggen met tijd, geld en opbrengst',
             'Het verzoek stilletjes meenemen en het bij de volgende check melden',
@@ -3515,7 +3519,7 @@ export default {
             kind: 'faded',
             text: 'Een investering in snelwisselsystemen op een spuitgietafdeling kost €60.000. De productiemanager verwacht €20.000 baten per jaar, dus een terugverdientijd van 3 jaar; de grens van het bedrijf is 3 jaar. Uit twee eerdere projecten in de fabriek blijkt dat de baten zo’n 25% lager uitvielen dan geschat. De financieel directeur vraagt: “Hoe zeker is die 3 jaar?”',
             ask: 'Reken de tegenvaller door en zeg wat je de financieel directeur antwoordt.',
-            reveal: 'Met 25% lagere baten: €20.000 × 0,75 = €15.000 per jaar. Terugverdientijd: €60.000 / €15.000 = 4 jaar, boven de grens.\n\nAntwoord: “In de verwachting 3 jaar, precies op de grens. Vallen de baten tegen zoals bij de vorige twee projecten, dan 4 jaar. Het hangt dus vooral af van die baten. Voorstel: eerst één machine ombouwen voor €15.000 en drie maanden meten. Dan weet je het voordat je de rest investeert.” Zo wordt een onzekere ja een kleine, slimme stap.',
+            reveal: 'Met 25% lagere baten: €20.000 × 0,75 = €15.000 per jaar. Terugverdientijd: €60.000 / €15.000 = 4 jaar, boven de grens.\n\nAntwoord: “In de verwachting 3 jaar, precies op de grens. Vallen de baten tegen zoals bij de vorige twee projecten, dan 4 jaar. Het hangt dus vooral af van die baten. Mijn advies: eerst één machine ombouwen voor €15.000 en drie maanden meten. Dan weet je het voordat je de rest investeert.” Zo wordt een onzekere ja een kleine, slimme stap.',
           },
           ask: ['r6'],
         },

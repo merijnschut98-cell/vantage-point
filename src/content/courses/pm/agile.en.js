@@ -72,7 +72,7 @@ export default {
           id: 'lean',
           title: 'The link with Lean',
           teach: [
-            'As a Lean consultant, this will feel familiar. An iteration resembles Deming’s PDCA cycle (Plan-Do-Check-Act): try something small, see what it does, adjust. And showing working software resembles going to the gemba, the place where the work happens, instead of talking about the work.\n\nOne difference: in a factory you make the same product a thousand times. A software team makes something new each time. That is why agile leans less on standard work and more on learning fast.',
+            'As a Lean consultant, this will feel familiar. An iteration resembles Deming’s PDCA cycle (Plan-Do-Check-Act): try something small, see what it does, adjust. And showing working software resembles going to the gemba, the place where the work happens, instead of talking about the work.\n\nOne difference: in a factory you make the same product a thousand times. A software team makes something new each time. That is why agile relies less on standard work and more on learning fast.',
           ],
           why: [
             'An iteration and the PDCA cycle run the same way: try small, see what it does, adjust. The difference is in the work. A factory keeps making the same product, a software team makes something new each time.',
@@ -347,6 +347,7 @@ export default {
         },
         {
           q: 'What is technical debt?',
+          hint: 'A debt is paid off later, with interest. In software, what was the loan?',
           options: [
             'Money IT still owes a supplier for software',
             'Hours of overtime the team still has to take off',
@@ -527,7 +528,7 @@ export default {
           id: 'kaizen',
           title: 'Kaizen and the retrospective',
           teach: [
-            'Kaizen and the retrospective, a team’s regular look back at how it works, are alike: both are small, continuous improvements by the people doing the work.\n\nThe difference is worth naming honestly. Kaizen in the factory leans on standard work: first a fixed best way, then improve it. A software team does different work each time and has less standard to build on. So the retrospective mostly improves collaboration and agreements, less a fixed work method.',
+            'Kaizen and the retrospective, a team’s regular look back at how it works, are alike: both are small, continuous improvements by the people doing the work.\n\nThe difference is worth naming honestly. Kaizen in the factory relies on standard work: first a fixed best way, then improve it. A software team does different work each time and has less standard to build on. So the retrospective mostly improves collaboration and agreements, less a fixed work method.',
           ],
           why: [
             'Improving works best when the people doing the work turn the dials themselves. A factory has a fixed way of working to improve; in software the work changes each time, so it is more about collaboration.',
@@ -795,7 +796,7 @@ export default {
             kind: 'faded',
             text: 'A maker of packaging machines has three projects and the managing director wants “everything agile”.\n\nProject A: moving the ERP interface (ERP: the business system for orders, purchasing and finance) to a new version, with a fixed supplier and fixed interfaces. What and how are known: a sequential plan, with a clear cut-over date.\n\nProject B: an app for service engineers at customer sites that nobody has seen yet. The what is uncertain: agile, with two-week iterations and real service engineers in every review.',
             ask: 'Project C is a new machine for a customer: frame and mechanics with a 16-week lead time, plus new control software. Which approach do you propose, and why?',
-            reveal: 'Hybrid. The physical part follows a stage-gate plan: design frozen before ordering, gates at design, assembly and FAT (Factory Acceptance Test: the customer accepts the machine at your plant). The software works in iterations and tests as early as possible on a simulation of the machine, then on the real frame. The gates give the customer certainty; the iterations absorb the uncertainty in the software.',
+            reveal: 'Hybrid. The physical part follows a stage-gate plan: design frozen before purchasing, gates at design, assembly and FAT (Factory Acceptance Test: the customer accepts the machine at your plant). The software works in iterations and tests as early as possible on a simulation of the machine, then on the real frame. The gates give the customer certainty; the iterations absorb the uncertainty in the software.',
           },
           ask: [
             'r4',
@@ -829,6 +830,7 @@ export default {
         },
         {
           q: 'A manufacturer develops products with a stage-gate process and wants to fit software iterations into it. Which description fits that process?',
+          hint: 'Look at the two words stage and gate: what happens at a gate?',
           options: [
             'A four-week sprint with a fixed scope',
             'A test approach that checks software in stages',
@@ -927,6 +929,7 @@ export default {
       pre: [
         {
           q: 'How long is a sprint, the fixed work period in Scrum, according to the Scrum Guide?',
+          hint: 'Scrum wants fast feedback. Think of the longest period that still fits that.',
           options: [
             'One week, no longer',
             'One month or less',
@@ -1038,6 +1041,7 @@ export default {
         },
         {
           q: 'What does the Product Owner do?',
+          hint: 'The word owner is about ownership. What does this person own: the people, the schedule or something else?',
           options: [
             'Looks after value: what comes first and why',
             'Writes code with the Developers',
@@ -1147,7 +1151,7 @@ export default {
         },
         {
           term: 'Developers',
-          def: 'The people in the Scrum Team who do the work, such as programmers, testers and analysts.',
+          def: 'People who build a product, such as programmers, testers and analysts. In Scrum: those in the Scrum Team who do the work.',
         },
       ],
     },
@@ -1281,6 +1285,7 @@ export default {
         },
         {
           q: 'What is the Sprint Review?',
+          hint: 'Review means looking back, but who is at the table and what do you do next with what you hear?',
           options: [
             'An appraisal in which the manager reviews the Developers’ output for the sprint',
             'A working session with stakeholders on what is done and what comes next',
@@ -1733,6 +1738,7 @@ export default {
         },
         {
           q: 'A team talks about its “proxy Product Owner”. Which description fits that best?',
+          hint: 'A proxy is a go-between. What can a go-between usually not do alone?',
           options: [
             'A second Product Owner who stands in during holidays',
             'Someone without a mandate who must check every decision',
@@ -1986,6 +1992,7 @@ export default {
         },
         {
           q: 'What is an epic?',
+          hint: 'The word comes from a long heroic tale. Think about the size of the work, not its status or priority.',
           options: [
             'A story that is done and has been shown in the review',
             'A story too big for one sprint, cut up later',
@@ -2300,6 +2307,7 @@ export default {
       pre: [
         {
           q: 'A team estimates stories in story points. What do the points measure?',
+          hint: 'Points are not hours. What does a team compare a story with, and what counts?',
           options: [
             'Hours of work per person, rounded up to whole days',
             'The value of the story to the customer, in euros or points',
@@ -2425,6 +2433,7 @@ export default {
         },
         {
           q: 'In planning poker one person picks 3 and another 13. What happens?',
+          hint: 'A large gap means the two picture something different. What helps then?',
           options: [
             'You take the average, 8, and move on',
             'The Product Owner decides',
@@ -2436,6 +2445,7 @@ export default {
         },
         {
           q: 'Why can’t you compare the story points of two teams?',
+          hint: 'Ask yourself who decides how big a 5 is.',
           options: [
             'Points are calibrated per team: one team’s 5 is not another’s',
             'Story points are confidential and meant for the team itself',
@@ -2648,6 +2658,7 @@ export default {
         },
         {
           q: 'A steering committee asks for a probabilistic forecast of the delivery date. Which answer is that?',
+          hint: 'Think of a weather forecast: what does it tell you about tomorrow besides whether it will rain?',
           options: [
             'A date with a chance attached, such as 85% by 1 March',
             'A date the team will certainly hit, because it is based on data',
@@ -2889,6 +2900,7 @@ export default {
         },
         {
           q: 'How does the Kanban Guide define Kanban?',
+          hint: 'Kanban prescribes no fixed roles or sprints. What does it try to make go better?',
           options: [
             'As a method with fixed roles, two-week sprints and a planning meeting',
             'As a software package for managing tasks and tickets on screen',
@@ -2900,6 +2912,7 @@ export default {
         },
         {
           q: 'What do you set down in the Definition of Workflow?',
+          hint: 'Think of everything two team members could see differently when they look at the same board.',
           options: [
             'The columns of the board and who is assigned to a card',
             'What a work item is, start and finish, steps, limits and rules',
@@ -3128,6 +3141,7 @@ export default {
         },
         {
           q: 'What is a WIP limit?',
+          hint: 'WIP is work in progress. A limit is a ceiling: on what?',
           options: [
             'An agreed maximum of items at once in a step',
             'A cap on working hours per week',
@@ -3378,6 +3392,7 @@ export default {
         },
         {
           q: 'An item on the board has been in progress for twelve days and is not done yet. Which description fits the work item age of that item?',
+          hint: 'Age: from when do you count, and can you stop counting yet?',
           options: [
             'How long a finished item took',
             'How long an item stays in use after delivery',
@@ -3467,7 +3482,7 @@ export default {
       terms: [
         {
           term: 'Throughput',
-          def: 'The number of work items finished per unit of time, for example per week.',
+          def: 'The number of work items finished per unit of time, for example per week. Not the same as throughput time, which is how long an item takes to get through.',
         },
         {
           term: 'Cycle time',
@@ -3611,6 +3626,7 @@ export default {
         },
         {
           q: 'Your team draws up a service level expectation for the steering committee from its own data. Which description fits it?',
+          hint: 'An expectation is not a promise. What belongs to an honest expectation?',
           options: [
             'A contract with penalty clauses for a late item',
             'The average cycle time over the last quarter',
