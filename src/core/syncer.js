@@ -159,11 +159,12 @@ const address = (v) => (typeof v === 'string' ? v.trim().toLowerCase() : '');
 
 // An address, UNKNOWN, or '' (nobody signed in here yet). A state from before syncOwner: a device that syncs belongs
 // to that address; with sync off the address proves nothing, older versions stored it when the mail was asked for.
+const isAddress = (v) => /^[^\s@]+@[^\s@]+$/.test(v);
 export function ownerOf(state) {
   const s = state.settings || {};
-  if (typeof s.syncOwner === 'string') return address(s.syncOwner);
+  if (typeof s.syncOwner === 'string') { const v = address(s.syncOwner); return v === '' || isAddress(v) ? v : UNKNOWN; }
   const email = address(s.syncEmail);
-  if (s.syncOn) return email || UNKNOWN;
+  if (s.syncOn) return isAddress(email) ? email : UNKNOWN;
   return email ? UNKNOWN : '';
 }
 

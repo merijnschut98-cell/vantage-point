@@ -663,3 +663,13 @@ test('signing out waits at most 3 seconds', async () => {
   const done = await Promise.race([acc.ask(B), new Promise((r) => { setTimeout(r, 500, 'still waiting'); })]);
   assert.deepEqual([done, waits], ['no', [3000]]);
 });
+
+test('an owner that is not an address is nobody we know', () => {
+  const own = (settings) => ownerOf({ settings });
+  assert.equal(own({ syncOwner: 'abc' }), UNKNOWN);
+  assert.equal(own({ syncOwner: 'a b@example.com' }), UNKNOWN);
+  assert.equal(own({ syncOwner: '' }), '');
+  assert.equal(own({ syncOwner: UNKNOWN }), UNKNOWN);
+  assert.equal(own({ syncOwner: ' A@Example.com ' }), A);
+  assert.equal(own({ syncOn: true, syncEmail: 'abc' }), UNKNOWN);
+});
