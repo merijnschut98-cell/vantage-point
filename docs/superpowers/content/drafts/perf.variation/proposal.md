@@ -2,7 +2,7 @@
 
 Written 22 Dec 2026, revised the same day after the joint review of the three proposals and Merijn's decisions (section 8). Wave 3 of the Performance subject. This is the proposal CLAUDE.md asks for before any lesson is written: per topic, what each of the four levels teaches. No lesson content, no code.
 
-**Fixed already:** D2 a (eight modules), D4 a (nothing moves out of other modules; cross-links only), D5 c (new ids plus the alias fold), D7 b (module by module), D9 a (calculations as Engineering: at most one basic one-step item per lesson and two per bank; XmR limits are read and judged, not computed). The old question `signals` r0 takes two steps and is the one exception (section 3). Examples are made up and marked as such, as Merijn chose for `perf.goals`.
+**Fixed already:** D2 a (eight modules), D4 a (nothing moves out of other modules; cross-links only), D5 c (new ids plus the alias fold), D7 b (module by module), D9 a (calculations as Engineering: at most one basic one-step item per lesson and two per bank; XmR limits are read and judged, not computed). There is no exception: the old sum in `signals` r0 is replaced by a tap question (section 3). Examples are made up and marked as such, as Merijn chose for `perf.goals`.
 
 **Read for this proposal:** CLAUDE.md; subject design (2.2, 3, 5); research `perf-subject-research.md`; the `perf.goals` proposal; migration design 3.2 to 3.4 and the wave notes; `pm.perform.signals`, `targets`, `deming`, `monthly` and bank items b38 to b40; `eng.quality` (variation, datatools, spc, spcpractice) and `eng.spc` (limits, floor, charts, tampering, patterns, programme). A search of the other lessons turned up five more neighbours: `pm.close.runchart`, `pm.close.results`, `pm.analyse` (evidence, traps, tollgate), `pm.stuck.experiment` and `eng.improve`.
 
@@ -57,7 +57,7 @@ Every lesson has 3 to 8 micro parts, each with one or two teach blocks, a why an
 
 ## 3. The old lesson `signals`: Gevorderd, was Expert
 
-`pm.perform.signals` → `perf.variation.signals`, level 4 → 3, topic V1. One alias pair, all four recall slots and the pre-question carried at the same index. No slot is seeded or retyped.
+`pm.perform.signals` → `perf.variation.signals`, level 4 → 3, topic V1. One alias pair, all four recall slots and the pre-question carried at the same index. No slot is seeded; one is retyped (r0).
 
 **What the new level asks of it**
 1. **It has levels below it now.** What a chart with limits is moves to Werkkennis. The lesson keeps a short recap, because its pinned questions must be answerable from its own text, and because a learner who already passed it may see it before the new Werkkennis lesson. The upper range limit stays in one line and as a term, because b38 uses it. `readchart` does not teach it.
@@ -69,7 +69,7 @@ Every lesson has 3 to 8 micro parts, each with one or two teach blocks, a why an
 | Slot | Asks | Plan |
 |---|---|---|
 | pre | what to know before calling 86 → 83% a change | kept |
-| r0 | num: upper limit from average 85 and average moving range 4.0 (95.64) | kept as it is. It needs two steps and the factor 2.66, and its hint does not name the factor, so part 2 must keep teaching it. It is the one exception in this module to "limits are read, not computed". No other calculation in this lesson. Assumption, not asked: Merijn kept four such items in `perf.goals` on 22 Dec, so the same holds here. |
+| r0 | num: upper limit from average 85 and average moving range 4.0 (95.64) | retyped to mc: two plants with the same average of 85 and different jumps from week to week, both at 78; where is that a signal first? Same concept (the limits follow from the average moving range), so the box carries. Limits are read, not computed, without exception; part 2 keeps the factor 2.66 so the learner recognises what the analyst did. Fixture `tests/fixtures/micro-retyped-slots.json`, at wiring: `pm.perform.signals#r0`, "85 + 2.66 x 4.0 sum, now: at which of two plants with the same average 78 is sooner a signal (small jumps give narrow limits)". |
 | r1 | stable but below target: change the system | kept, part 3 |
 | r2 | which pattern is a signal (nine in a row above the average) | kept, part 2. The answer holds for a rule of seven, eight or nine. The text says eight, as the module does, and names seven and nine in one line. |
 | r3 | what the limits tell you | kept, part 2. The new Werkkennis lesson must not ask the same question. |
@@ -135,7 +135,7 @@ Each question has one lesson that teaches it. The neighbours use one line and a 
 - *For any other weekly or monthly KPI, and when the line is not crossed:* first ask whether there is a signal.
   - Signal: check the count first, then look for the cause in the work.
   - No signal: the note reads "within normal variation, no action this week".
-  - No chart with limits yet, or fewer than about ten weeks: the note reads "too early to tell", with the name of the person who arranges the chart and the date you look again.
+  - No chart with limits yet, or fewer than about ten points (weeks, or months for a monthly KPI): the note reads "too early to tell", with the name of the person who arranges the chart and the date you look again.
 - *If the level is not good enough,* with or without a signal, it goes to an improvement project.
 
 So every red still has an action or a note.
@@ -257,7 +257,7 @@ The limits come from the first twelve weeks, so the lesson calls them provisiona
 **Settled in the review of 22 Dec, without a question to Merijn**
 - The topic on deciding stays: 12 lessons, as in the approved plan.
 - Eight points in a row on the same side of the average count as a signal, with one line that some plants use seven or nine. No existing lesson changes. Six belongs to another chart, the run chart with the median as its line.
-- The old sum in `signals` (r0) stays, as in `perf.goals`.
+- The old sum in `signals` (r0) goes: it takes two steps and a constant from memory, while the module says that limits are read. A tap question on the same concept replaces it (section 3).
 
 ## 9. For the integrator
 

@@ -657,7 +657,7 @@ export default {
             ['Een weekcijfer dat al maanden te laag ligt', 'Een verbeterproject voorstellen'],
             ['Een reden komt steeds terug', 'Actie met een eigenaar'],
             ['Een ernstig veiligheidsincident', 'Altijd onderzoeken'],
-            ['Een rood weekcijfer, geen actiegrens geraakt, geen signaal', 'Noteren: binnen normale schommeling'],
+            ['Een rood weekcijfer, geen actiegrens geraakt, geen signaal', 'Noteren: binnen de gewone schommeling'],
           ],
           why: 'Elk rood cijfer krijgt een antwoord dat erbij past, en nooit een verwijt.',
         },
