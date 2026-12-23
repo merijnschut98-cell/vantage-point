@@ -219,7 +219,7 @@ export default {
     unknowable: 'On Monday it could have been the tester, the O-rings, the assembly or the supplier. The bubbles pointed to the seal, not to the face or the ring. Only the roughness measurement settled it. Whether a passed pump with a rough face would leak later, nobody knew on Thursday.',
     people: {
       ruud: 'Ruud was right that the line could keep running. He will remember whether you helped him think about Friday or only said no.',
-      sandra: 'Sandra wanted it formal and based on facts. She knows that a complaint nobody records never happened, a few months later.',
+      sandra: 'Sandra wanted it formal and based on facts. She knows that a complaint nobody records does not exist later on.',
       joost: 'Joost protected the contract with the only supplier. That is his job, and without housings everything stops.',
       lisa: 'Lisa retested because it saved her numbers and nobody had told her she could not.',
       piotr: 'Piotr said nothing that was untrue. He answered the question he was asked.',

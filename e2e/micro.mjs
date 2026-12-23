@@ -1481,6 +1481,14 @@ const caseSection = ({ width, scheme = 'light', lang = 'nl', big = false, offlin
       const need = /(Kies er twee|Pick two)/.test(await card.innerText()) ? 2 : 1;
       for (let k = 0; k < need; k++) await card.locator('.case-opt').nth((i + k) % 3).click();
       check(await card.locator('.case-hint').innerText() !== '', `step ${i + 1}: no line that says how to confirm`);
+      const inSight = await page.evaluate(() => {
+        const r = document.querySelector('.deck-top .case-hint').getBoundingClientRect();
+        const c = document.querySelector('.deck-top').getBoundingClientRect();
+        const bar = document.querySelector('.reel-hint');
+        return { line: r.top >= c.top && r.bottom <= Math.min(c.bottom, innerHeight) + 1, bar: !bar.textContent && getComputedStyle(bar).visibility === 'visible' };
+      });
+      check(inSight.line, `step ${i + 1}: the line that says how to confirm is out of sight`);
+      check(!inSight.bar, `step ${i + 1}: an empty bar lies over the card`);
       check(((await recordNow())?.progress?.p.split('.').length || 0) === i, `step ${i + 1}: saved before the card was turned`);
       if (i === 0 || need === 2) { await card.locator('.case-hint').scrollIntoViewIfNeeded(); await shot(`${short}-step${i + 1}-chosen`); }
       await ways[i % ways.length](); await settle();

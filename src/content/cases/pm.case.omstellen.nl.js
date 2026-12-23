@@ -28,7 +28,7 @@ export default {
       id: 's1',
       kind: 'choose',
       scene: 'Week 8, op de gang.',
-      said: [{ who: 'hans', line: 'Over zes weken hebben we een grote klantaudit, daar moet alle aandacht naartoe. Zullen we het omstellen parkeren tot na de zomer? Anouk en Wim heb ik sowieso nodig.' }],
+      said: [{ who: 'hans', line: 'Over zes weken hebben we een grote klantaudit, daar moet alle aandacht naartoe. Zullen we het omstellen parkeren tot na de zomer? Anouk en Wim uit jouw team heb ik daar sowieso voor nodig.' }],
       q: 'Wat zeg je?',
       options: [
         { id: 'a', tier: 'risky', sets: ['geparkeerd'],
@@ -120,7 +120,7 @@ export default {
           then: 'Bas knikt. Zijn ploeg doet wat er gevraagd wordt, en geen stap meer.' },
         { id: 'c', tier: 'ok', sets: [],
           text: 'Dennis laten vertellen wat hij anders deed, en de ploeg vragen wat er volgens hen nog niet aan klopt.',
-          why: 'Een collega overtuigt meer dan een adviseur en de ploeg mag kritiek geven, dat is sterk. Sommige ervaren adviseurs beginnen precies zo. Maar in de groep houdt Bas zijn houding, en waarom hij tegen is, komt zo niet op tafel.',
+          why: 'Een collega overtuigt meer dan een adviseur en de ploeg mag kritiek geven, dat is sterk. Sommige ervaren adviseurs beginnen precies zo. Maar waar zijn ploeg bij is, geeft Bas niet toe, en waarom hij tegen is, komt zo niet op tafel.',
           then: 'Twee operators beginnen over de gereedschapskar. Bas kijkt op zijn telefoon.' },
         { id: 'd', tier: 'risky', sets: ['bas'],
           text: 'Verder met de middagploeg, waar de ploegleider wel wil, en Bas later laten aansluiten op het bewijs.',
@@ -178,7 +178,7 @@ export default {
   },
   debrief: {
     steps: {
-      s1: 'Als een sponsor van prioriteit wisselt, is er iets veranderd dat jij nog niet weet. Niet meteen tegenspreken en niet meteen slikken, maar een gesprek vragen. Bespreek het ook even met je eigen projectleider. Over de sponsor heen gaan kan het project redden en de samenwerking kosten.',
+      s1: 'Als een sponsor van prioriteit wisselt, is er iets veranderd dat jij nog niet weet. Niet meteen tegenspreken en niet meteen slikken, maar een gesprek vragen. Bespreek het ook even met een ervaren collega van je eigen bureau. Over de sponsor heen gaan kan het project redden en de samenwerking kosten.',
       s2: 'De vraag wat er veranderd is, haalt de echte reden boven: geld. De vraag wie de audit nodig heeft, laat zien hoeveel mensen er over zijn. De genoemde reden en de echte reden zijn vaak niet dezelfde.',
       s3: 'Het sterkste voorstel sluit aan op wat de sponsor nu nodig heeft, maakt het werk kleiner en zet er een besluitmoment in. Netjes stoppen is een echte optie. Een bedrag beloven dat je niet kent, is hier de verleidelijkste fout.',
       s4: 'Bas is geen tegenstander maar iemand met een geschiedenis en een vol rooster. Eerst onder vier ogen, en dan een rol die van hem is. Dennis kan daarna in de groep zijn verhaal doen; het een sluit het ander niet uit. Escaleren kan altijd nog, en dan zeg je het Bas eerst.',

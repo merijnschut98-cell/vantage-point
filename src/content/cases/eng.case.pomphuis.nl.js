@@ -29,7 +29,7 @@ export default {
       kind: 'choose',
       scene: 'Maandag 7:45. Sandra is tot 10:00 bij een klant.',
       said: [
-        { who: 'lisa', line: 'Ze slaan af, maar als ik ze nog een keer test, is de helft gewoon goed.' },
+        { who: 'lisa', line: 'Ze worden afgekeurd, maar als ik ze nog een keer test, is de helft gewoon goed.' },
         { who: 'ruud', line: 'Vrijdag 900 pompen. Ik zit niet te wachten op gedoe.' },
       ],
       q: 'Wat stel je voor?',

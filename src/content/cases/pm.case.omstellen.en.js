@@ -28,7 +28,7 @@ export default {
       id: 's1',
       kind: 'choose',
       scene: 'Week 8, in the corridor.',
-      said: [{ who: 'hans', line: 'We\'ve got a big customer audit in six weeks, and that needs all our attention. Shall we park the changeover work until after the summer? I need Anouk and Wim anyway.' }],
+      said: [{ who: 'hans', line: 'We\'ve got a big customer audit in six weeks, and that needs all our attention. Shall we park the changeover work until after the summer? I need Anouk and Wim from your team for it anyway.' }],
       q: 'What do you say?',
       options: [
         { id: 'a', tier: 'risky', sets: ['geparkeerd'],
@@ -66,7 +66,7 @@ export default {
           answer: '"Bas says his people can\'t take it on top. He\'s seen three projects like this come and go here."' },
         { id: 'a', tier: 'best', text: '"What has changed since we started this?"',
           why: 'An open question about the change brings up the reason he has not named yet. Without that reason you adapt the project to the wrong pressure.',
-          answer: 'Hans: "Marloes has to save 300,000 euros this year. The new moulds have been scrapped. Whatever doesn\'t pay quickly is under fire."' },
+          answer: 'Hans: "Marloes has to save 300,000 euros this year. The new moulds have been cancelled. Whatever doesn\'t pay quickly is under fire."' },
         { id: 'd', tier: 'risky', text: '"You still want the project, don\'t you?"',
           why: 'A closed question that asks for a yes gets a yes you can do nothing with. Afterwards you know no more than before.',
           answer: '"Yes, of course. As long as it pays off."' },
@@ -120,7 +120,7 @@ export default {
           then: 'Bas nods. His shift does what is asked, and not one step more.' },
         { id: 'c', tier: 'ok', sets: [],
           text: 'Let Dennis explain what he did differently, and ask the shift what they think is still wrong with it.',
-          why: 'A colleague convinces more than a consultant and the shift may criticise, that is strong. Some experienced consultants start exactly here. But in the group Bas keeps up his stance, and why he is against it does not come out this way.',
+          why: 'A colleague convinces more than a consultant and the shift may criticise, that is strong. Some experienced consultants start exactly here. But in front of his shift Bas will not give in, and why he is against it does not come out this way.',
           then: 'Two operators start on about the tool cart. Bas looks at his phone.' },
         { id: 'd', tier: 'risky', sets: ['bas'],
           text: 'Carry on with the afternoon shift, whose leader is keen, and let Bas join later once there is proof.',
@@ -178,7 +178,7 @@ export default {
   },
   debrief: {
     steps: {
-      s1: 'When a sponsor changes priority, something has changed that you do not know yet. Do not argue on the spot and do not give in on the spot: ask for a talk. Tell your own project lead too. Going over the sponsor\'s head may save the project and cost you the working relationship.',
+      s1: 'When a sponsor changes priority, something has changed that you do not know yet. Do not argue on the spot and do not give in on the spot: ask for a talk. Talk it over with an experienced colleague at your own firm too. Going over the sponsor\'s head may save the project and cost you the working relationship.',
       s2: 'Asking what has changed brings up the real reason: money. Asking who the audit needs shows how many people are left. The reason given and the real reason are often not the same.',
       s3: 'The strongest proposal fits what the sponsor needs now, makes the work smaller and builds in a decision moment. Stopping properly is a real option. Promising an amount you do not know is the most tempting mistake here.',
       s4: 'Bas is not an opponent but someone with a history and a full schedule. First one to one, then a role that is his. Dennis can tell his story in the group after that; one does not rule out the other. You can still escalate, and then you tell Bas first.',
