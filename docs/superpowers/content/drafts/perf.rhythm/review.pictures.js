@@ -8,7 +8,7 @@ const apr = L('April', 'april');
 const red = L('red', 'rood');
 const green = L('green', 'groen');
 const head3 = [L('Month', 'Maand'), L('plan'), L('actual', 'werkelijk')];
-const ytd = L('year to date', 'tot nu toe');
+const ytd = L('year to date', 'jaar tot nu toe');
 const month = (m, p, a, c) => [m, L(p), [L(a), c]];
 // Percentages are written with a comma in Dutch.
 const pct = (c) => (c.en.endsWith('%') ? L(c.en, c.en.replace('.', ',')) : c);
@@ -42,7 +42,7 @@ export default {
   },
   // perf.rhythm.adjust, part "numbers": actual to June, forecast and year goal to December
   'perf.rhythm.adjust.year': {
-    kind: 'chart', type: 'line', title: L('At this pace 940, the goal is 1200', 'Zo door 940, het doel is 1200'),
+    kind: 'chart', type: 'line', title: L('At this pace 940, the goal is 1200', 'In dit tempo 940, het doel is 1200'),
     x: { labels: [L('Jan', 'jan'), L('Feb', 'feb'), L('Mar', 'mrt'), L('Apr', 'apr'), L('May', 'mei'), L('Jun', 'jun'), L('Jul', 'jul'), L('Aug', 'aug'), L('Sep', 'sep'), L('Oct', 'okt'), L('Nov', 'nov'), L('Dec', 'dec')] },
     axis: { min: 0, max: 1500, step: 300, unit: L('connections', 'aansluitingen') },
     series: [
@@ -50,5 +50,17 @@ export default {
       { look: 'hatched', label: L('forecast', 'verwachting'), values: [null, null, null, null, null, 460, 540, 620, 700, 780, 860, 940] },
     ],
     refs: [{ role: 'target', at: 1200, label: L('year goal', 'jaardoel') }],
+  },
+  // perf.rhythm.quarter, part "list": one decision, its five boxes below each other
+  'perf.rhythm.quarter.row': {
+    kind: 'table',
+    head: [L('Box', 'Vakje'), L('Example', 'Voorbeeld')],
+    rows: [
+      [L('Decision', 'Besluit'), L('Extra check on line 3', 'Extra controle op lijn 3')],
+      [L('When and who', 'Wanneer en wie'), L('14 April, quality manager', '14 april, kwaliteitschef')],
+      [L('Known then', 'Toen bekend'), L('six complaints in March', 'zes klachten in maart')],
+      [L('Expected', 'Verwacht'), L('three at most in June', 'hoogstens drie in juni')],
+      [L('So far', 'Tot nu toe'), L('six in June', 'zes in juni')],
+    ],
   },
 };

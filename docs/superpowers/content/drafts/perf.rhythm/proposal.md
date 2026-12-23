@@ -189,6 +189,9 @@ About 36 items: 4 old items come back (b34 and b35 from `rhythm`, b36 and b37 fr
 - **Chart questions** follow the shared rules (choose, read, repair, put together; always tap; readable at 390 px). About 4, all in R3: read a bowling chart row; which line is the forecast.
 - **b36** needs a sum in several steps (415 against 400). Print the totals and ask what the row means. **b37** drops from Gevorderd to Werkkennis; check that it is not too hard. The explanation of b37 says a single red April needs a countermeasure, and that of b36 reads a downward trend in four months. Both are rewritten. The marked answers can stay, because those rows do deserve time or a correct reading.
 - An old item comes back from the waiting folder with a **new id**, its new topic and its new source lesson. Its quote must still be in the rewritten lesson, because the validator looks it up. Watch b36 and b37: `monthly` changes a lot.
+- **After the review of the R3 drafts (23 Dec), for the bank writer:**
+  - b36, Dutch: the old quote is gone. Use "het werkelijke cijfer tot nu toe dit jaar tegenover het plan tot nu toe", which is literally in `monthly`. Its Dutch explanation says "year-to-date" twice: write "jaar tot nu toe" in the rewrite named above. The English quote and b37 still match.
+  - Do not reuse the new lesson questions: what to bring with a red April (the weeks behind the months); no signal but red all year; the four answers to "would we do it again?".
 - At most two one-step sums; the plan is one. At most 7 variants, every number changed. No lesson question comes back. Compare with the banks of `pm.land`, `pm.run` and `pm.formats`.
 
 ## 7. Pictures and films
