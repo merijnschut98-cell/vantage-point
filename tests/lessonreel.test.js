@@ -468,7 +468,7 @@ test('deck: the reel is a sideways stack; a left swipe goes on, a right swipe go
   assert.equal(at(root), 1, 'up and down scroll the card, they do not page');
 });
 
-test('deck: a read card always shows Verder; a question card only on a back', async () => {
+test('deck: a read card always has its way on; a question card only on a back', async () => {
   const { app } = fakeApp();
   const root = await open(app);
   cur(root).querySelector('.opt').click();
@@ -483,7 +483,7 @@ test('deck: a read card always shows Verder; a question card only on a back', as
   assert.equal(q.hidden, false);
 });
 
-test('deck: the painting and Ken with one line on the first read card of the lesson only', async () => {
+test('deck: the painting and Ken on the first read card of the lesson only', async () => {
   const { app } = fakeApp();
   const root = await open(app);
   assert.equal(cur(root).querySelector('.deck-scene'), null, 'not on the guess card');
@@ -499,7 +499,7 @@ test('deck: the painting and Ken with one line on the first read card of the les
   assert.ok(peek.querySelector('img.guide'));
   assert.match(peek.querySelector('img.guide').getAttribute('src'), /peek\.webp$/);
   assert.ok(!peek.querySelector('img.guide').classList.contains('flip'), 'never flip with motion');
-  assert.equal(peek.querySelector('.guide-say').textContent, t('deckPeek'));
+  assert.equal(peek.textContent, '', 'no line: the gesture is shown once per phone, not on every lesson');
   key('ArrowRight');
   answerAll(cur(root));
   key('ArrowRight');
@@ -654,13 +654,15 @@ test('a module outside the pilot never gets cards', async () => {
   assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
 });
 
-test('deck: Terug and Verder are quiet text buttons on every card; the done card keeps its primary button', async () => {
+test('deck: no word buttons on a card: two arrows named for a screen reader; the done card keeps its primary button', async () => {
   const { app } = fakeApp(); const root = await open(app);
   cur(root).querySelector('.opt').click(); key('PageDown');
   const row = cur(root).querySelector('.reel-row');
   for (const b of [...row.querySelectorAll('button')]) { assert.ok(b.classList.contains('btn-quiet')); assert.ok(!b.classList.contains('btn-chunky')); }
   assert.equal(root.querySelectorAll('.reel-card .reel-row .btn-chunky').length, 0);
-  assert.match(row.querySelector('.reel-next').textContent, /Verder/);
+  assert.equal(row.textContent, '', 'no word');
+  assert.equal(row.querySelector('.reel-next').getAttribute('aria-label'), 'Volgende kaart');
+  assert.equal(row.querySelector('.reel-prev').getAttribute('aria-label'), 'Vorige kaart');
   const last = await finishLast(fakeApp(withParts(done('push', 'kwh', 'phases'))).app);
   assert.ok(cur(last).classList.contains('reel-done'), 'reached the done card');
   assert.equal(cur(last).querySelectorAll('.reel-row').length, 0);
@@ -1088,4 +1090,56 @@ test('a picture on a reel card is a figure, not the text of a list', async () =>
     for (const card of cardsOf(root)) assert.ok(!card.textContent.includes('[object'), 'no list printed as text');
     assert.equal(figures().length, 1);
   }
+});
+
+// ---- Minimal buttons (Merijn, 23 Dec): a swipe turns the card, nothing else to press on a read card ----
+const phone = (fn) => { const mm = window.matchMedia; window.matchMedia = (q) => ({ matches: /coarse/.test(q) }); return Promise.resolve().then(fn).finally(() => { window.matchMedia = mm; }); };
+const touch = (el, x0, x1, target = el) => {
+  el.dispatch('touchstart', { target, touches: [{ clientX: x0, clientY: 300 }] });
+  el.dispatch('touchmove', { target, touches: [{ clientX: x1, clientY: 300 }] });
+  el.dispatch('touchend', { target, touches: [], changedTouches: [{ clientX: x1, clientY: 300 }] });
+};
+test('deck: the gesture is shown once per phone, on the first card that can turn, and goes with the first swipe', () => phone(async () => {
+  const { app } = fakeApp(); const root = await open(app);
+  const tip = root.querySelector('.swipe-tip');
+  assert.equal(tip.hidden, true, 'the guess comes first: nothing to swipe yet');
+  cur(root).querySelector('.opt').click();
+  assert.equal(tip.hidden, false);
+  assert.equal(tip.textContent, 'Veeg voor de volgende kaart');
+  assert.ok(cur(root).classList.contains('deck-nudge'), 'the card moves a little');
+  touch(root.querySelector('.reel'), 300, 200);
+  assert.equal(at(root), 1);
+  assert.equal(tip.hidden, true);
+  assert.equal(app.state.ui.swipeSeen, true);
+  const again = await open(fakeApp(app.state).app);
+  cur(again).querySelector('.opt').click();
+  assert.equal(again.querySelector('.swipe-tip').hidden, true, 'never again on this phone');
+}));
+test('deck: with a mouse there is no hint of a swipe', async () => {
+  const { app } = fakeApp(); const root = await open(app);
+  cur(root).querySelector('.opt').click();
+  assert.equal(root.querySelector('.swipe-tip').hidden, true);
+});
+test('deck: a tap on a read card does nothing (kept free for turning)', async () => {
+  const { app } = fakeApp(); const root = await open(app);
+  cur(root).querySelector('.opt').click(); key('ArrowRight');
+  const before = app.state;
+  const text = cur(root).querySelector('.teach-text');
+  for (const el of [text, cur(root)]) { touch(root.querySelector('.reel'), 300, 301, el); el.click(); }
+  assert.equal(at(root), 1);
+  assert.equal(app.state, before);
+});
+test('deck: a swipe that starts on the header turns the card, once; leaving the lesson takes that away', async () => {
+  const { app } = fakeApp(); const root = await open(app);
+  cur(root).querySelector('.opt').click();
+  const title = root.querySelector('.round-title');
+  touch(root, 300, 200, title);
+  assert.equal(at(root), 1);
+  touch(root, 200, 300, title);
+  assert.equal(at(root), 0);
+  touch(root, 300, 200, cur(root)); // it bubbled up from the reel, where it was heard already
+  assert.equal(at(root), 0);
+  root.querySelector('header .icon-btn').click(); // back to the trail
+  touch(root, 300, 200, title);
+  assert.equal(root.querySelector('.reel'), null);
 });

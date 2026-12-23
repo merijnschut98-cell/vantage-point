@@ -690,10 +690,23 @@ test('skip: the stack shows the next card that is not skipped under the top one'
   pager.destroy();
 });
 
-// Deck everywhere: a sideways drag that starts on a film, a figure, a chart or other picture, or an order
-// question is not a swipe to the next card; the buttons and the rest of the card still are.
-test('axis x: a drag on a film, a figure, a chart, a picture or an order question does not turn the card', () => {
-  for (const cls of ['film-stage', 'figure-wrap', 'picture chart', 'picture', 'kind-order']) {
+// Deck everywhere: a sideways drag that starts on a film or a figure is not a swipe to the next card; the rest of
+// the card still is. A picture, a chart and an order question are only tapped: without word buttons (23 Dec) a swipe
+// there turns the card, or a card full of picture would be a dead end.
+test('axis x: a swipe on a picture, a chart or an order question turns the card', () => {
+  for (const cls of ['picture chart', 'picture', 'kind-order']) {
+    const { pager, cards } = makeX();
+    const box = h('div', { class: cls }, h('span', { class: 'inner' }, 'x'));
+    cards[0].append(box);
+    const target = box.querySelector('.inner');
+    pager.el.dispatch('touchstart', { target, touches: [{ clientX: 300, clientY: 300 }] });
+    pager.el.dispatch('touchend', { target, changedTouches: [{ clientX: 100, clientY: 300 }] });
+    assert.equal(pager.index(), 1, cls);
+    pager.destroy();
+  }
+});
+test('axis x: a drag on a film or a figure does not turn the card', () => {
+  for (const cls of ['film-stage', 'figure-wrap']) {
     const { pager, cards } = makeX();
     const box = h('div', { class: cls }, h('span', { class: 'inner' }, 'x'));
     cards[0].append(box);

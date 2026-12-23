@@ -24,7 +24,7 @@ import { reelPager } from './reelpager.js';
 import { levelUpStep, noteLevelUp } from './levelup.js';
 import { trailModel, lessonTrail } from './lessontrail.js';
 import { sceneFor, FALLBACK_SCENE } from '../core/scenes.js';
-import { guideSays } from './guide.js';
+import { guide, swipeSeen, markSwipeSeen } from './guide.js';
 import { badgeName } from '../core/badges.js';
 import { goalProgress } from '../core/flair.js';
 import { CARD_XP, pendingAgain } from '../core/micro.js';
@@ -641,7 +641,7 @@ export function renderLesson(app, params, root) {
         barEl = n;
         if (placeEl) { placeEl.textContent = placeLine(); measure(); }
       };
-      // The deck's first read card: the lesson's painting on top, Ken peeking up at the bottom with one line.
+      // The deck's first read card: the lesson's painting on top, Ken peeking up over its bottom edge.
       const firstRead = cards.findIndex((c) => c.kind === 'teach' || c.kind === 'film');
 
       const stripNode = (s) => {
@@ -687,8 +687,10 @@ export function renderLesson(app, params, root) {
         const body = [];
         let row = null;
         if (c.kind !== 'done') {
-          const prevBtn = i > 0 ? h('button', { type: 'button', class: 'btn btn-quiet reel-prev', onclick: () => pager.prev() }, ico('chevron-left'), ' ', t('reelBack')) : null;
-          const nextBtn = h('button', { type: 'button', class: 'btn btn-quiet reel-next', hidden: locked, onclick: () => { if (ctl[i] && ctl[i].next()) return; pager.next(); } }, t('reelNext'));
+          // No word buttons: a swipe turns the card. These two are for a screen reader, the keyboard and a mouse
+          // (styles.css hides them on a touch screen, but for one arrow where a film or figure takes the swipe).
+          const prevBtn = i > 0 ? h('button', { type: 'button', class: 'btn btn-quiet reel-prev', 'aria-label': t('reelPrevCard'), onclick: () => pager.prev() }, ico('chevron-left')) : null;
+          const nextBtn = h('button', { type: 'button', class: 'btn btn-quiet reel-next', 'aria-label': t('reelNextCard'), hidden: locked, onclick: () => { if (ctl[i] && ctl[i].next()) return; pager.next(); } }, ico('chevron-right'));
           nextBtns[i] = nextBtn;
           row = h('div', { class: 'reel-row' }, prevBtn, nextBtn);
         }
@@ -836,12 +838,8 @@ export function renderLesson(app, params, root) {
         let peek = null;
         if (i === firstRead) {
           body.unshift(sceneImg());
-          peek = guideSays(app.state, { mood: 'peek', size: 72, line: t('deckPeek') });
-          if (peek) {
-            peek.classList.add('deck-peek');
-            const wolf = peek.querySelector('.guide');
-            if (wolf) wolf.classList.add('ken-peek-up'); // never with flip (guide.js)
-          }
+          const wolf = guide(app.state, { mood: 'peek', size: 72, motion: 'peek-up' }); // never with flip (guide.js)
+          if (wolf) peek = h('div', { class: 'deck-peek' }, wolf);
         }
         el.replaceChildren(...body.flat(Infinity).filter(Boolean), ...(peek ? [peek] : []), ...(row ? [row] : [])); // picturesOf gives lists
         if (strips[i]) attachStrip(i);
@@ -851,6 +849,8 @@ export function renderLesson(app, params, root) {
       // the card stays. After the last one it pages.
       pager = reelPager(app, {
         axis: 'x',
+        surface: root, // a swipe that starts on the header or beside the card turns the card too
+        tip: { text: t('deckSwipe'), due: () => !swipeSeen(app.state), done: () => app.setState(markSwipeSeen(app.state)) },
         skip: (i) => i === ai && !built.has(ai) && seriesNow().length === 0,
         beforeNext: (i) => !!(ctl[i] && ctl[i].next()),
         onLeave(i) {
