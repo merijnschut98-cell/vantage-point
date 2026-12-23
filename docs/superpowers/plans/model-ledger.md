@@ -970,3 +970,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | re-review perf.dashboards charts | sonnet | 40 | 2.7 min | 206k | approved after 10 small texts |
 | 2026-12-23 | re-review perf.dashboards notation | sonnet | 29 | 2.7 min | 213k | approved after 8 small texts |
 | 2026-12-23 | draft practice test perf.data (9 charts) | sonnet | 46 | 8.3 min | 333k | in review |
+| 2026-12-23 | build shared phone (Task 15) | sonnet | 53 | 30 min | 225k | in security review |
+| 2026-12-23 | review perf.dashboards board | opus | - | - | - | 22 Important, old slots hold |
