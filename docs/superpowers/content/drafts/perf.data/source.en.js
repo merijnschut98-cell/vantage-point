@@ -75,7 +75,7 @@ export default {
       recall: [
         {
           q: 'A planner mails you May’s faults in an Excel file taken from the fault system. You find a wrong end time. Where does it need correcting to stay right?',
-          options: ['In the Excel file, since that is the very place where you found it', 'In the monthly report, since that is what the managers read', 'In the fault system, since that is where it was first recorded', 'On the board, since that is the number the team steers on'],
+          options: ['In the Excel file, since that is the very place where you found it', 'In the monthly report, since that is what the managers read', 'In the fault system, since that is where it was first recorded', 'On the board, since that is the number the team steers by'],
           answer: 'In the fault system, since that is where it was first recorded',
           why: 'The fault system is the source and the file is a copy. The next extract comes from the source again.',
         },

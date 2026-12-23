@@ -580,8 +580,8 @@ export default {
       recall: [
         {
           q: 'Under pressure to meet a target, people can respond in three ways, according to Brian Joiner. Which one actually helps?',
-          options: ['Distorting the system, for example by shifting work out of the period', 'Distorting the data, for example by redefining what counts', 'Working harder within the same system and the same method', 'Improving the system itself'],
-          answer: 'Improving the system itself',
+          options: ['Distorting the system, for example by shifting work out of the period', 'Distorting the data, for example by redefining what counts', 'Working harder within the same system and the same method', 'Improving the system, so that the result itself changes'],
+          answer: 'Improving the system, so that the result itself changes',
           why: 'Distorting the system or the data moves the number, not the result. Working harder inside the same system rarely lasts.',
         },
         {

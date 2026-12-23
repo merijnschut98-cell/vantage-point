@@ -7,10 +7,10 @@ export default {
       title: 'A few indicators that steer',
       pre: [
         {
-          q: 'A plant director has 46 KPIs (key performance indicators, the numbers a company steers on) on one dashboard and reviews it every month. What is the most likely effect?',
+          q: 'A plant director has 46 KPIs (key performance indicators, the numbers a company steers by) on one dashboard and reviews it every month. What is the most likely effect?',
           options: ['Better control, because no important number gets missed', 'Nobody knows which numbers to act on, so little gets done', 'Faster decisions, because the numbers sit on one dashboard', 'Higher results, because departments feel watched'],
           answer: 'Nobody knows which numbers to act on, so little gets done',
-          why: 'People can steer on a handful of numbers. With 46, attention spreads so thin that most figures are only read, never acted on.',
+          why: 'People can steer by a handful of numbers. With 46, attention spreads so thin that most figures are only read, never acted on.',
         },
       ],
       parts: [
@@ -19,7 +19,7 @@ export default {
           title: 'Steering or reporting',
           teach: [
             'A KPI, short for key performance indicator, is a number someone acts on. If nobody would do anything different when it moves, it is a reporting number for that team, not a KPI.\n\nBeing measured daily, or coming out of a big system, does not change that.',
-            'A rule of thumb from practice, not a law: a team can steer on about three to seven numbers. A wall of forty is mostly read, and little is done with it.\n\nHow to pick those few from a long list comes at the next level.',
+            'A rule of thumb from practice, not a law: a team can steer by about three to seven numbers. A wall of forty is mostly read, and little is done with it.\n\nHow to pick those few from a long list comes at the next level.',
           ],
           why: ['Steering means something happens differently after you look. If the work stays as it was, the number is only news.', 'Attention is limited. With a handful of numbers everyone knows what is going on; with dozens, attention gets spread too thin.'],
           simpler: ['Think of a weather app. You see rain and grab a coat: you act on what you read. You only look and your day stays the same: it was just news.', 'Think of cooking with many pans on the stove. You can watch a few and adjust them. Fill the whole cooker and something burns while you are looking elsewhere.'],
@@ -120,7 +120,7 @@ export default {
           q: 'A service desk team lead wants a nineteenth number on the team board because a customer asked about it. Nobody in the team knows what they would do differently if it fell. What do you advise?',
           options: ['Put it on the board with a target, so the team sees when it is red', 'Stop measuring it, since the team will not act on it anyway', 'Report it to the customer and leave it off the team board', 'Put it on the board for a month and see who asks about it'],
           answer: 'Report it to the customer and leave it off the team board',
-          why: 'The customer wants to know, so report it. But nobody acts on it, so it is not a KPI for the team. A target does not turn a number into something people steer on.',
+          why: 'The customer wants to know, so report it. But nobody acts on it, so it is not a KPI for the team. A target does not turn a number into something people steer by.',
         },
         {
           q: 'Match each number a team wants to improve with the number you put beside it.',
@@ -148,7 +148,7 @@ export default {
         scene: 'The regional director of a grid operator asks you to build “one dashboard with all our KPIs”. You count 32 indicators across the monthly reports. His team leads say the monthly meeting is three hours of reading out numbers.',
         ask: 'What do you propose to him?',
         model: 'I’d keep the 32 in the monthly report, since some are required, but propose a separate weekly team board with five numbers: two results, like customer minutes lost, and three leading numbers the teams can move, like jobs started on the planned day. Each with a written definition and one owner. Let’s test it in one team for six weeks and see if meetings get shorter and actions clearer.',
-        rubric: ['Separates numbers to report from numbers to steer on', 'Proposes a small set with leading and lagging indicators, defined and owned', 'Suggests a short test in one team before rolling out'],
+        rubric: ['Separates numbers to report from numbers to steer by', 'Proposes a small set with leading and lagging indicators, defined and owned', 'Suggests a short test in one team before rolling out'],
         pushback: {
           lines: ['All 32 are in our agreements with senior management and the regulator. I can’t just drop numbers.', 'And my team leads like to see everything. Why would less information be better?'],
           model: 'You’re right, nothing gets dropped: the reported numbers stay in the monthly report. What I’m proposing is a separate weekly board with five numbers the team can act on, so the meeting is about actions, not reading. The full report stays one click away. Can we try it in one team for six weeks and compare meeting length and actions closed?',
@@ -175,7 +175,7 @@ export default {
     },
     {
       id: 'perf.kpis.tree',
-      gist: 'A KPI tree splits a goal into drivers, until you reach numbers a team can steer on every week.',
+      gist: 'A KPI tree splits a goal into drivers, until you reach numbers a team can steer by every week.',
       title: 'From strategy to a team’s numbers',
       pre: [
         {
@@ -229,7 +229,7 @@ export default {
           id: 'stop',
           title: 'Test it, then stop',
           teach: [
-            'Check the tree with data before you trust it. Ask two questions.\n\nWhat makes the top swing? Look for the branch that moves along; a branch that hardly varies does not explain the swings.\n\nWhere is most to gain? Look for the branch that is furthest from a realistic level. That can also be a branch that has been equally low for months. Split that one further.\n\nA tree drawn once for a slide and never checked steers nothing.',
+            'Check the tree with data before you trust it. Ask two questions.\n\nWhat makes the top swing? Look for the branch that moves with the top; a branch that hardly varies does not explain the swings.\n\nWhere is most to gain? Look for the branch that is furthest from a realistic level. That can also be a branch that has been equally low for months. Split that one further.\n\nA tree drawn once for a slide and never checked steers nothing.',
             'Stop splitting where a team can act on the number every week. Going deeper adds boxes that nobody uses.\n\nPractitioners disagree about the exact depth; the practical test is whether someone can do something with it this week.',
           ],
           why: ['A drawn tree is a guess. With numbers for each branch you see what the result really depends on.', 'The tree connects the result to the work. Once that link is there, drawing further costs time and adds nothing.'],
@@ -260,7 +260,7 @@ export default {
           q: 'When do you stop breaking a KPI tree further down?',
           options: ['After exactly three levels, whatever the goal is', 'When you reach a number a team can act on every week', 'When the whole tree still fits on one slide', 'When every department has a branch of its own'],
           answer: 'When you reach a number a team can act on every week',
-          why: 'The point of the tree is to connect the goal to something a team can move. Going deeper adds detail nobody steers on.',
+          why: 'The point of the tree is to connect the goal to something a team can move. Going deeper adds detail nobody steers by.',
         },
         {
           q: 'Why is “cut lead time by 20%” a weak target for a single field crew?',
@@ -304,7 +304,7 @@ export default {
         pushback: {
           lines: ['Nice drawing, but cost per part is set by purchasing and overhead. My scrap is peanuts in that picture.', 'And if I put scrap on the board, management will just use it to blame my team.'],
           model: 'Fair: purchasing and overhead, the shared costs like offices and management, are big branches, and they’re not yours. Scrap may be small in the total, but it’s the branch you control. Let’s check with last month’s data what scrap actually cost. If it’s too small to matter, we pick unplanned stops instead. And the board is for your team’s own review first; we agree that with your manager.',
-          rubric: ['Acknowledges that other branches are bigger and not his', 'Restates why his team should steer on what it controls', 'Proposes checking the cost with data and agreeing how the board is used'],
+          rubric: ['Acknowledges that other branches are bigger and not his', 'Restates why his team should steer by what it controls', 'Proposes checking the cost with data and agreeing how the board is used'],
         },
       },
       sayIt: 'Explain in 60 seconds how a KPI tree links a company goal to the numbers of one team.',
@@ -493,7 +493,7 @@ export default {
           title: 'Testing an arrow',
           teach: [
             'A plant example, as a chain from cause to effect. Learning and growth: operators learn quick changeovers. Internal processes: changeovers get shorter. Customer: smaller batches and shorter lead time. Financial: more special orders with less stock. Quick changeovers let you switch more often and run smaller batches. A small batch keeps the machine busy for less time, so the next order waits less.\n\nEach box gets a measure and an owner. The Customer box says “arrow into this box: not yet tested”. The other arrows have been checked.',
-            'How to put two lines side by side, with a lag you state up front, is in the lesson Does it really predict? A map has more arrows than you can test, so you choose. Start with an arrow that carries a lot of money and has little evidence.\n\nIf the effect does not move along, the arrow is wrong, or something blocks it. Agree beforehand who then decides.\n\nThe question to ask: “Which arrow on this map have we ever checked with data?”',
+            'How to put two lines side by side, with a lag you state up front, is in the lesson Does it really predict? A map has more arrows than you can test, so you choose. Start with an arrow that carries a lot of money and has little evidence.\n\nIf the effect does not move with it, the arrow is wrong, or something blocks it. Agree beforehand who then decides.\n\nThe question to ask: “Which arrow on this map have we ever checked with data?”',
           ],
           why: ['With the boxes in a row you see which steps you are assuming. A mark shows which of them nobody has checked yet.', 'A lag you pick afterwards will almost always fit somewhere. By stating it up front, you let the test be able to fail.'],
           simpler: ['Think of a row of dominoes. You expect each one to knock over the next. If one stands too far off, the run stops there, however neat the row looks.', 'Think of a new garden plant you give extra water. You agree with yourself when you expect growth, and then you look whether it is there.'],

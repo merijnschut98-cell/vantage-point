@@ -6,7 +6,7 @@ export default {
    "title": "A few indicators that steer",
    "pre": [
     {
-     "q": "A plant director has 46 KPIs (key performance indicators, the numbers a company steers on) on one dashboard and reviews it every month. What is the most likely effect?",
+     "q": "A plant director has 46 KPIs (key performance indicators, the numbers a company steers by) on one dashboard and reviews it every month. What is the most likely effect?",
      "options": [
       "Better control, because no important number gets missed",
       "Nobody knows which numbers to act on, so little gets done",
@@ -14,7 +14,7 @@ export default {
       "Higher results, because departments feel watched"
      ],
      "answer": "Nobody knows which numbers to act on, so little gets done",
-     "why": "People can steer on a handful of numbers. With 46, attention spreads so thin that most figures are only read, never acted on."
+     "why": "People can steer by a handful of numbers. With 46, attention spreads so thin that most figures are only read, never acted on."
     }
    ],
    "parts": [
@@ -23,7 +23,7 @@ export default {
      "title": "Steering or reporting",
      "teach": [
       "A KPI, short for key performance indicator, is a number someone acts on. If nobody would do anything different when it moves, it is a reporting number for that team, not a KPI.\n\nBeing measured daily, or coming out of a big system, does not change that.",
-      "A rule of thumb from practice, not a law: a team can steer on about three to seven numbers. A wall of forty is mostly read, and little is done with it.\n\nHow to pick those few from a long list comes at the next level."
+      "A rule of thumb from practice, not a law: a team can steer by about three to seven numbers. A wall of forty is mostly read, and little is done with it.\n\nHow to pick those few from a long list comes at the next level."
      ],
      "why": [
       "Steering means something happens differently after you look. If the work stays as it was, the number is only news.",
@@ -191,7 +191,7 @@ export default {
       "Put it on the board for a month and see who asks about it"
      ],
      "answer": "Report it to the customer and leave it off the team board",
-     "why": "The customer wants to know, so report it. But nobody acts on it, so it is not a KPI for the team. A target does not turn a number into something people steer on."
+     "why": "The customer wants to know, so report it. But nobody acts on it, so it is not a KPI for the team. A target does not turn a number into something people steer by."
     },
     {
      "q": "Match each number a team wants to improve with the number you put beside it.",
@@ -241,7 +241,7 @@ export default {
     "ask": "What do you propose to him?",
     "model": "I’d keep the 32 in the monthly report, since some are required, but propose a separate weekly team board with five numbers: two results, like customer minutes lost, and three leading numbers the teams can move, like jobs started on the planned day. Each with a written definition and one owner. Let’s test it in one team for six weeks and see if meetings get shorter and actions clearer.",
     "rubric": [
-     "Separates numbers to report from numbers to steer on",
+     "Separates numbers to report from numbers to steer by",
      "Proposes a small set with leading and lagging indicators, defined and owned",
      "Suggests a short test in one team before rolling out"
     ],
@@ -305,7 +305,7 @@ export default {
      "title": "Three tests for each number",
      "teach": [
       "At Basis level you learned that a number nobody acts on is a reporting number. Now you choose. A press team at a parts manufacturer has a long list and you pick the few that steer. Use three tests per number. One: can this team move it this week? Two: does a decision change when it rises or falls? Three: does someone with a name answer for it?",
-      "If a number passes all three, it is a steering number for this team. If it fails the first test, someone else steers on it and it goes to the report. If it fails the second, nobody would miss it and it can go. If it has no owner, find one first. The second test fits Hubbard’s (2014) idea: a measurement matters because it can change a decision."
+      "If a number passes all three, it is a steering number for this team. If it fails the first test, someone else steers by it and it goes to the report. If it fails the second, nobody would miss it and it can go. If it has no owner, find one first. The second test fits Hubbard’s (2014) idea: a measurement matters because it can change a decision."
      ],
      "why": [
       "Each test covers a different gap. What the team cannot move leaves it helpless, what changes no decision is noise, and what has no owner gets left lying.",
@@ -324,7 +324,7 @@ export default {
      "id": "twelve",
      "title": "From twelve to five",
      "teach": [
-      "Sort a long list into three bins: steer, report and drop. Run each number through the three tests and put it in the bin that fits. Then look at the steer bin. If it holds ten numbers, you were too lenient: a rule of thumb from practice says a team steers on about three to seven numbers. Test those ten again with the question of which really gives a different decision."
+      "Sort a long list into three bins: steer, report and drop. Run each number through the three tests and put it in the bin that fits. Then look at the steer bin. If it holds ten numbers, you were too lenient: a rule of thumb from practice says a team steers by about three to seven numbers. Test those ten again with the question of which really gives a different decision."
      ],
      "why": [
       "A rough sort into three bins is faster than discussing every number separately and forces a choice. A large steer bin shows that the tests were applied too leniently."
@@ -334,7 +334,7 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "The press team of a parts manufacturer has twelve numbers on its board. Each week a quarter of an hour of the meeting goes on reading them out.\n\nSteer, five numbers: unplanned downtime in minutes per day, first-time-right in percent, the share of jobs that start with material and tooling ready, adherence to the press schedule and changeover time per tool change. The team can move them this week, they change a decision and a shift lead owns each one.\n\nReport, four numbers: delivery reliability to the customer, energy use, complaints per quarter and revenue. Planning, facilities and sales steer on these. The team sees them in the report.\n\nDrop, three numbers: total run hours, number of meetings and average hall temperature. Nobody does anything differently when they move.\n\nFive steering numbers sit within the rule of thumb, and the weekly meeting now covers what there is to do."
+      "text": "The press team of a parts manufacturer has twelve numbers on its board. Each week a quarter of an hour of the meeting goes on reading them out.\n\nSteer, five numbers: unplanned downtime in minutes per day, first-time-right in percent, the share of jobs that start with material and tooling ready, adherence to the press schedule and changeover time per tool change. The team can move them this week, they change a decision and a shift lead owns each one.\n\nReport, four numbers: delivery reliability to the customer, energy use, complaints per quarter and revenue. Planning, facilities and sales steer by these. The team sees them in the report.\n\nDrop, three numbers: total run hours, number of meetings and average hall temperature. Nobody does anything differently when they move.\n\nFive steering numbers sit within the rule of thumb, and the weekly meeting now covers what there is to do."
      },
      "ask": [
       "r1",
@@ -393,7 +393,7 @@ export default {
       "Keep it on the board and name planning as owner"
      ],
      "answer": "Move it to the report, because the team cannot move it",
-     "why": "The number fails the first test: planning and transport steer on it. In the report the team still sees it. Leaving it on the board makes the team responsible for something it does not move."
+     "why": "The number fails the first test: planning and transport steer by it. In the report the team still sees it. Leaving it on the board makes the team responsible for something it does not move."
     },
     {
      "q": "You sort twelve numbers with the three tests and ten remain as steering numbers. What is the wisest next step?",
@@ -518,7 +518,7 @@ export default {
      ]
     }
    },
-   "sayIt": "Explain to a shift lead in 60 seconds how you pick, from twelve numbers, the few the team steers on.",
+   "sayIt": "Explain to a shift lead in 60 seconds how you pick, from twelve numbers, the few the team steers by.",
    "terms": [
     {
      "term": "Steering number",
@@ -526,7 +526,7 @@ export default {
     },
     {
      "term": "Reporting number",
-     "def": "A number someone else needs or drives; the team sees it in the report but does not steer on it."
+     "def": "A number someone else needs or drives; the team sees it in the report but does not steer by it."
     },
     {
      "term": "Three tests",
@@ -545,9 +545,9 @@ export default {
       "The teams become harder to compare side by side",
       "The sets soon grow back into a long board",
       "Teams start to count a number with the same name differently",
-      "Teams steer on numbers they cannot move"
+      "Teams steer by numbers they cannot move"
      ],
-     "answer": "Teams steer on numbers they cannot move",
+     "answer": "Teams steer by numbers they cannot move",
      "why": "A standard set does not fit every team, so some of the numbers lie outside what the team can move. Comparing actually gets easier, and growing back and own counting rules are the risks of local sets."
     }
    ],
@@ -556,7 +556,7 @@ export default {
      "id": "guard",
      "title": "Every push number a guard",
      "teach": [
-      "A number a team is steered on is a push number: it pulls the work one way. For each push number ask: how can I improve this number without improving the work? With parts per hour that is working faster with more scrap. The number that shows it is the guard. Standard pairs are output with quality, speed with safety and cost with service. So you choose the guard for the push number, not the other way round.",
+      "A number a team is steered by is a push number: it pulls the work one way. For each push number ask: how can I improve this number without improving the work? With parts per hour that is working faster with more scrap. The number that shows it is the guard. Standard pairs are output with quality, speed with safety and cost with service. So you choose the guard for the push number, not the other way round.",
       "A guard is more reliable if someone other than the person judged on the push number measures it: let the next step or the quality department count the scrap. Also agree beforehand what red means for the guard: a green push number with a red guard does not count as green. In a project this is called a balancing measure (Projects, Measure). On a team board it stays and has an owner."
      ],
      "why": [
@@ -603,7 +603,7 @@ export default {
      "id": "standard",
      "title": "Standard or local",
      "teach": [
-      "A standard set for all teams makes comparing and adding up easy, and you build it only once. The drawback: a team may steer on numbers it cannot move and does not feel them as its own. A local set is owned and movable, but you cannot lay the teams side by side and the sets grow back into a long board. So you choose between comparable and the team’s own.",
+      "A standard set for all teams makes comparing and adding up easy, and you build it only once. The drawback: a team may steer by numbers it cannot move and does not feel them as its own. A local set is owned and movable, but you cannot lay the teams side by side and the sets grow back into a long board. So you choose between comparable and the team’s own.",
       "A common middle way: a small common core of two or three numbers for comparison, plus a few local numbers with their guards. First ask what the board above needs in order to add up and what the team can move itself. What must add up becomes the core. The rest may be local."
      ],
      "why": [
@@ -648,7 +648,7 @@ export default {
    "said": "What you hear in the meeting: “One set for all teams, then I can lay them side by side.”",
    "recall": [
     {
-     "q": "The planning team of a grid operator steers on “jobs done per week” and the team lead wants to push that number even harder. Which number do you choose as the guard?",
+     "q": "The planning team of a grid operator steers by “jobs done per week” and the team lead wants to push that number even harder. Which number do you choose as the guard?",
      "options": [
       "The number of jobs scheduled for next week",
       "The average travel time of the technicians per job",
@@ -672,11 +672,11 @@ export default {
     },
     {
      "kind": "best",
-     "q": "The regional director steers on customer minutes lost. The outage team wants customer minutes lost as its only number too, so that everyone speaks the same language. Which answer is best?",
+     "q": "The regional director steers by customer minutes lost. The outage team wants customer minutes lost as its only number too, so that everyone speaks the same language. Which answer is best?",
      "options": [
       "Take the same number, so team and director speak the same language",
       "Choose a team number that explains customer minutes, with a guard",
-      "Let the team choose a free number that it finds convenient",
+      "Let the team freely pick whatever number happens to suit it",
       "Split customer minutes per crew and judge the crew leads on it"
      ],
      "answer": "Choose a team number that explains customer minutes, with a guard",
@@ -688,11 +688,11 @@ export default {
      "options": [
       "One standard set for the regions, because comparing comes first",
       "A set per region; the director compares them afterwards by hand",
-      "The same set for the regions for a year and then their own numbers",
-      "A small core for comparison and a few own numbers per region"
+      "The same set for the regions for a year and then local numbers",
+      "A small core for comparison and a few local numbers per region"
      ],
-     "answer": "A small core for comparison and a few own numbers per region",
-     "why": "The core gives the director the comparison and the own numbers keep the regions owners of what they can move. A standard set ignores the differences, a fully separate set makes comparing impossible."
+     "answer": "A small core for comparison and a few local numbers per region",
+     "why": "The core gives the director the comparison and the local numbers keep the regions owners of what they can move. A standard set ignores the differences, a fully separate set makes comparing impossible."
     },
     {
      "q": "A team gets green on all its numbers for four weeks in a row, but the number of the region above does not improve. What is the first conclusion about the set?",
@@ -711,7 +711,7 @@ export default {
      "kind": "order",
      "q": "Put the steps for choosing a guard in the right order.",
      "items": [
-      "Choose the push number the team steers on",
+      "Choose the push number the team steers by",
       "Ask how that number can improve without better work",
       "Choose the number that makes that difference visible",
       "Let someone outside the team measure it",
@@ -736,7 +736,7 @@ export default {
        "Time to the first technician on site"
       ]
      ],
-     "why": "Each level steers on the number that fits its decisions, and each number explains part of the number above it."
+     "why": "Each level steers by the number that fits its decisions, and each number explains part of the number above it."
     },
     {
      "kind": "all",
@@ -759,7 +759,7 @@ export default {
    "situation": {
     "scene": "You are an adviser at a parts manufacturer. The presses and the paint line each have their own board. The plant director wants both boards to show the same six numbers so they can compare them. The shift leads say that three of the six are not moved by them.",
     "ask": "What do you propose?",
-    "model": "I propose a core of two numbers that both teams can move and the director can add up, such as first-time-right and adherence to the production schedule. On top of that each team gets two or three of its own numbers, each with a guard that someone outside the team measures. The three numbers the teams do not move go to the report. After a quarter we test whether the set still holds.",
+    "model": "I propose a core of two numbers that both teams can move and the director can add up, such as first-time-right and adherence to the production schedule. On top of that each team gets two or three numbers of its own, each with a guard that someone outside the team measures. The three numbers the teams do not move go to the report. After a quarter we test whether the set still holds.",
     "rubric": [
      "Chooses a small common core for comparison",
      "Gives each push number an independently measured guard",
@@ -782,7 +782,7 @@ export default {
    "terms": [
     {
      "term": "Push number",
-     "def": "A number a team is steered on and that pulls the work one way."
+     "def": "A number a team is steered by and that pulls the work one way."
     },
     {
      "term": "Guard",
@@ -817,7 +817,7 @@ export default {
      "title": "Why boards grow",
      "teach": [
       "Boards grow because adding is cheap and removing feels risky. After an incident a number is added, after a new manager another, a new system supplies dozens for free and a regulator demands a few. Each number had a good reason at the moment it arrived. Nobody is given the job of making the whole smaller.",
-      "So a senior’s first question about an inherited board is not “what can go?” but “who is in charge of the board as a whole?” Usually the answer is: nobody. First agree who is board manager: one name, who also watches the limit on the number of numbers. Without that agreement the board grows back after your cleanup."
+      "So a senior’s first question about an inherited board is not “what can go?” but “who is in charge of the board as a whole?” Usually the answer is: nobody. First agree who is board manager: one name, who also watches the limit on how many numbers there are. Without that agreement the board grows back after your cleanup."
      ],
      "why": [
       "Adding costs nothing and gives a feeling of control, removing can turn into a missed warning. That difference in risk keeps pushing a board in one direction.",
@@ -900,7 +900,7 @@ export default {
      "id": "back",
      "title": "When management wants them back",
      "teach": [
-      "After the cleanup the director says: “I want to be able to see everything again.” Do not defend the decision and do not argue the numbers. Ask which decision they want to take with which number. Often they want to see it, not steer on it, and then it is already in the report, one click away. Show that.",
+      "After the cleanup the director says: “I want to be able to see everything again.” Do not defend the decision and do not argue the numbers. Ask which decision they want to take with which number. Often they want to see it, not steer by it, and then it is already in the report, one click away. Show that.",
       "Sometimes they are right and a number comes back. Propose a rule for that: a number comes onto the board with an owner and an action, and only if another number leaves for it, so the count stays within the limit. That keeps the board small and the director taken seriously. The questions that make you credible stay the same: which decision, who is the owner, what does someone do when it is red?"
      ],
      "why": [
@@ -1001,7 +1001,7 @@ export default {
        "Candidate to drop"
       ]
      ],
-     "why": "An action with a name means the number steers. Only discussing points to a reporting number that you test for a quarter. A demand from outside stays in the report and nobody knowing means drop."
+     "why": "An action with a name means the number steers. Only discussing points to a reporting number that you test for a quarter. A number demanded from outside stays in the report, and if nobody knows, it goes."
     },
     {
      "kind": "order",
@@ -1067,7 +1067,7 @@ export default {
     },
     {
      "term": "Board manager",
-     "def": "One person in charge of the board as a whole, who guards the limit on the number of numbers."
+     "def": "One person in charge of the board as a whole, who guards the limit on how many numbers there are."
     }
    ]
   },
@@ -1149,7 +1149,7 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "You are a junior Lean consultant at a grid operator. The regional manager wants “satisfied customers”. With the planner you lay the chain side by side.\n\nInput: the crews are scheduled, 100% of the week. Activity: the jobs are carried out, 38 of the 40 planned. Output: connections live, but only 22 of the 38. Outcome: customer satisfaction drops.\n\nThe first kink is between job done and connection live: the meter is fitted only weeks after the job. Scheduling more crews would have solved nothing."
+      "text": "You are a junior Lean consultant at a grid operator. The regional manager wants “satisfied customers”. With the planner you lay the chain side by side.\n\nInput: the crews are scheduled, 100% of the week. Activity: the jobs are carried out, 38 of the 40 planned. Output: connections live, but only 22 of the 38. Outcome: customer satisfaction drops.\n\nThe first break is between job done and connection live: the meter is fitted only weeks after the job. Scheduling more crews would have solved nothing."
      },
      "ask": [
       "r2",
@@ -1182,7 +1182,7 @@ export default {
      ],
      "answer": "Ask which result they mean: measured against connections live, it leads",
      "close": "The manager is right: a job that is done has happened and so lags",
-     "why": "Both are right for a different result. Asking which result is meant takes the quarrel away. The manager is right only against crews scheduled, and nobody steers on that. That something has already happened does not make it lagging."
+     "why": "Both are right for a different result. Asking which result is meant takes the quarrel away. The manager is right only against crews scheduled, and nobody steers by that. That something has already happened does not make it lagging."
     },
     {
      "q": "All crews are scheduled and the jobs are being carried out, but few connections go live. Where do you look first?",
@@ -1193,7 +1193,7 @@ export default {
       "At the number of crews, because capacity depends on that"
      ],
      "answer": "At the step between jobs done and connections that go live",
-     "why": "The number before the kink is in order and the number after it is not, so the problem sits between them. More crews do not help if the job itself does not lead to a connection."
+     "why": "The number before the break is in order and the number after it is not, so the problem sits between them. More crews do not help if the job itself does not lead to a connection."
     },
     {
      "q": "A factory has a full warehouse of good parts, but the customer complains. Which explanation fits best?",
@@ -1271,12 +1271,12 @@ export default {
     "pushback": {
      "lines": [
       "“Customer satisfaction is dropping, so we have to produce more. You do not need a diagram for that.”",
-      "“Press hours is the one number I get every day. That is what I steer on.”"
+      "“Press hours is the one number I get every day. That is what I steer by.”"
      ],
-     "model": "“That is right, and those numbers stay. I only want to see whether more press hours reaches the customer. If I lay the chain next to the numbers, we see in an hour where it kinks. Without that place you may order extra hours that solve nothing.”",
+     "model": "“That is right, and those numbers stay. I only want to see whether more press hours reaches the customer. If I lay the chain next to the numbers, we see in an hour where the chain breaks. Without that place you may order extra hours that solve nothing.”",
      "rubric": [
       "Acknowledges that the press hours stay",
-      "Explains why the place of the kink is needed first",
+      "Explains why finding the break comes first",
       "Proposes a short step, such as an hour with the chain"
      ]
     }
@@ -1324,7 +1324,7 @@ export default {
      "title": "Sorting a list",
      "teach": [
       "A factory has a list of ten numbers. First put them in the chain: input, activity, output, outcome. That is sorting, not judging. You often see that most numbers sit around the activity and the output, and that little stands before the place where the problem arises.",
-      "Example for a press line: raw material ordered in time is input, presses run is activity, good parts ready is output, order delivered on time is outcome. A leading number for delivery you look for to the left of delivery."
+      "Example for a press line: raw material ordered in time is input, presses run is activity, good parts ready is output, order delivered on time is outcome. For a leading number for delivery, look to the left of delivery."
      ],
      "why": [
       "Only when the numbers are in a row do you see which ones are missing. A list without an order hides that.",
@@ -1408,7 +1408,7 @@ export default {
    "said": "What you hear in projects: “We already measure the outcome every month. What can we see earlier?”",
    "recall": [
     {
-     "q": "A maintenance manager calls “breakdown hours per month” leading for delivery reliability and wants the crew to steer on it. What do you say?",
+     "q": "A maintenance manager calls “breakdown hours per month” leading for delivery reliability and wants the crew to steer by it. What do you say?",
      "options": [
       "No, breakdown hours are a result of the press and so not leading",
       "Yes, and because it leads, it is straight away a good steering number",
@@ -1544,7 +1544,7 @@ export default {
      "rubric": [
       "Acknowledges that it is still a candidate",
       "Proposes a test over a number of weeks",
-      "Keeps the number of numbers limited"
+      "Keeps the list of numbers short"
      ]
     }
    },
@@ -1633,7 +1633,7 @@ export default {
      "title": "The delay",
      "teach": [
       "A leading number does not work through at once. Material that is ready on time this week gives better deliveries only after two to three weeks, because the orders still have to go through the factory. In your mind, shift the line by those weeks: does it then match the result? That is how you test the expected delay between two lines.",
-      "Estimate the delay first from the process, not from the chart. If you look only in the chart, you will always find a shift that fits, also by chance. Say beforehand: I expect three weeks, and test that."
+      "Estimate the delay first from the process, not from the chart. If you look only at the chart, you will always find a shift that fits, also by chance. Say beforehand: I expect three weeks, and test that."
      ],
      "why": [
       "An order needs time to run through the work. Whoever compares the same week looks at the wrong moment.",
@@ -1656,7 +1656,7 @@ export default {
       "Then choose deliberately: keep the number and extend the test, adjust the description, or drop it and say why. A number that predicts nothing does not stay just because it once looked good."
      ],
      "why": [
-      "A line that does not move along does not always say the number does nothing. First rule out what disturbs the test.",
+      "A line that does not move with the other does not always say the number does nothing. First rule out what disturbs the test.",
       "A number that stays without a reason costs the team attention and gives false certainty. A decision with a reason you can revisit later."
      ],
      "simpler": [
@@ -1683,10 +1683,10 @@ export default {
      "options": [
       "The number of meetings held, because the crew has it fully in its own hands",
       "Both in one combined number, so the crew does not have to miss an angle",
-      "The share of orders with material present, even though planner and purchasing steer it together",
+      "The material share, though planner and purchasing steer it together",
       "Neither, because leading numbers are too uncertain to steer a crew on"
      ],
-     "answer": "The share of orders with material present, even though planner and purchasing steer it together",
+     "answer": "The material share, though planner and purchasing steer it together",
      "close": "The number of meetings held, because the crew has it fully in its own hands",
      "why": "The material number really moves delivery, and steering together can be arranged. The meetings number is easy, but can rise without effect; it wins only if it is proven that meetings improve delivery."
     },
@@ -1706,7 +1706,7 @@ export default {
      "options": [
       "The number does not predict and can come off the board, because the result has not changed",
       "The result is measured wrongly, because after six weeks something should already show",
-      "The number is too slow; choose one that moves along in the same week",
+      "The number is too slow; choose one that moves in the same week",
       "It is too early: the delay is longer than the six weeks you have followed"
      ],
      "answer": "It is too early: the delay is longer than the six weeks you have followed",
@@ -1816,7 +1816,7 @@ export default {
    "terms": [
     {
      "term": "Predictive",
-     "def": "A leading number that really moves the result later, and does not just happen to move along at the same time."
+     "def": "A leading number that really moves the result later, and does not just happen to move at the same time."
     },
     {
      "term": "Delay between two lines",
@@ -1851,7 +1851,7 @@ export default {
      "title": "Counting what was done",
      "teach": [
       "Many “leading” numbers are really activity counters: toolbox meetings held, audits done, training courses completed. They are easy to reach, so people learn to fill them. The number turns green while the work stays the same. An activity predicts only when it changes behaviour or the situation.",
-      "Test it with the question: if this number is on target, what is different in the work? If nobody can say, it is an activity counter. This is known as Goodhart’s law. The familiar line “when a measure becomes a target, it ceases to be a good measure” is the anthropologist Marilyn Strathern’s (1997). The economist Charles Goodhart wrote in 1975 that a statistical regularity tends to collapse once you put pressure on it for control. You return to this under behaviour."
+      "Test it with the question: if this number is on target, what is different in the work? If nobody can say, it is an activity counter. This is known as Goodhart’s law. The familiar line “when a measure becomes a target, it ceases to be a good measure” is the anthropologist Marilyn Strathern’s (1997). The economist Charles Goodhart wrote in 1975 that a statistical regularity tends to collapse once you put pressure on it for control. You will come back to this when behaviour is the subject."
      ],
      "why": [
       "What is easy to reach gets reached. So the number mostly measures the effort of filling it and not whether the work is better.",
@@ -1870,7 +1870,7 @@ export default {
      "id": "slow",
      "title": "Outcomes that are too slow",
      "teach": [
-      "Some outcomes come too late to steer on. Safety: a serious accident is rare and comes afterwards. Customer loyalty: you see that only years later. A grid that still holds in ten years: you cannot wait for that. Waiting for the result is then not an option.",
+      "Some outcomes come too late to steer by. Safety: a serious accident is rare and comes afterwards. Customer loyalty: you see that only years later. A grid that still holds in ten years: you cannot wait for that. Waiting for the result is then not an option.",
       "Then use two kinds of numbers side by side. The British regulator HSE advises in its guide to process safety (HSG254, 2006) a leading and a lagging number for each key risk control system: dual assurance. The leading one shows whether the control is carried out as intended, such as inspections on time. The lagging one counts where the control failed, near misses included. So you do not wait for the serious accident."
      ],
      "why": [
@@ -1950,11 +1950,11 @@ export default {
      "q": "A director wants to hold off on a safety decision until there has been a serious accident, to see whether the measures work. What do you say?",
      "options": [
       "That is right: an accident is what shows whether a measure works",
-      "An accident comes too rarely and too late; put a leading number next to it",
+      "Accidents are too rare and too late; add a leading number",
       "Look at inspections, because safety itself cannot be measured",
       "Wait for three accidents, then the picture is reliable"
      ],
-     "answer": "An accident comes too rarely and too late; put a leading number next to it",
+     "answer": "Accidents are too rare and too late; add a leading number",
      "why": "Dual assurance: a leading number, such as inspections on time, next to a lagging number that also counts near misses. Waiting for accidents comes too late, and counting inspections alone does not check whether they do anything."
     },
     {
@@ -2309,7 +2309,7 @@ export default {
   },
   {
    "id": "perf.kpis.tree",
-   "gist": "A KPI tree splits a goal into drivers, until you reach numbers a team can steer on every week.",
+   "gist": "A KPI tree splits a goal into drivers, until you reach numbers a team can steer by every week.",
    "title": "From strategy to a team’s numbers",
    "pre": [
     {
@@ -2394,7 +2394,7 @@ export default {
      "id": "stop",
      "title": "Test it, then stop",
      "teach": [
-      "Check the tree with data before you trust it. Ask two questions.\n\nWhat makes the top swing? Look for the branch that moves along; a branch that hardly varies does not explain the swings.\n\nWhere is most to gain? Look for the branch that is furthest from a realistic level. That can also be a branch that has been equally low for months. Split that one further.\n\nA tree drawn once for a slide and never checked steers nothing.",
+      "Check the tree with data before you trust it. Ask two questions.\n\nWhat makes the top swing? Look for the branch that moves with the top; a branch that hardly varies does not explain the swings.\n\nWhere is most to gain? Look for the branch that is furthest from a realistic level. That can also be a branch that has been equally low for months. Split that one further.\n\nA tree drawn once for a slide and never checked steers nothing.",
       "Stop splitting where a team can act on the number every week. Going deeper adds boxes that nobody uses.\n\nPractitioners disagree about the exact depth; the practical test is whether someone can do something with it this week."
      ],
      "why": [
@@ -2450,7 +2450,7 @@ export default {
       "When every department has a branch of its own"
      ],
      "answer": "When you reach a number a team can act on every week",
-     "why": "The point of the tree is to connect the goal to something a team can move. Going deeper adds detail nobody steers on."
+     "why": "The point of the tree is to connect the goal to something a team can move. Going deeper adds detail nobody steers by."
     },
     {
      "q": "Why is “cut lead time by 20%” a weak target for a single field crew?",
@@ -2532,7 +2532,7 @@ export default {
      "model": "Fair: purchasing and overhead, the shared costs like offices and management, are big branches, and they’re not yours. Scrap may be small in the total, but it’s the branch you control. Let’s check with last month’s data what scrap actually cost. If it’s too small to matter, we pick unplanned stops instead. And the board is for your team’s own review first; we agree that with your manager.",
      "rubric": [
       "Acknowledges that other branches are bigger and not his",
-      "Restates why his team should steer on what it controls",
+      "Restates why his team should steer by what it controls",
       "Proposes checking the cost with data and agreeing how the board is used"
      ]
     }
@@ -2599,7 +2599,7 @@ export default {
       "When you see this interaction between branches, do three things. Mark the pair on the tree. Put a guard next to the push number, as with paired indicators, two numbers that guard each other, such as output with quality. And test with data: compare the weeks with a higher rate with their good share. Do not promise senior management the multiplied gain. Say “at most this, and probably less”."
      ],
      "why": [
-      "The multiplication only holds when the other factors stay where they are. When they move along, the gain at the top is smaller, or it is gone.",
+      "The multiplication only holds when the other factors stay where they are. When they shift as well, the gain at the top is smaller, or it is gone.",
       "A guard next to the push number shows the side effect in the same meeting, not a quarter later."
      ],
      "simpler": [
@@ -2641,7 +2641,7 @@ export default {
      "id": "audience",
      "title": "One tree, several depths",
      "teach": [
-      "One tree is read at different depths. The director sees the top two levels and the red branches, the plant manager three levels. A crew sees only its own branches, with three to seven numbers, because a team steers on only a few at a time. Show each reader the part that fits his decision. A shared branch, such as waiting for a crew, depends on both planning and the field crews. Give one of them the owner role and the other a supporting number, or nobody owns the branch.",
+      "One tree is read at different depths. The director sees the top two levels and the red branches, the plant manager three levels. A crew sees only its own branches, with three to seven numbers, because a team steers by only a few at a time. Show each reader the part that fits his decision. A shared branch, such as waiting for a crew, depends on both planning and the field crews. Give one of them the owner role and the other a supporting number, or nobody owns the branch.",
       "The balanced scorecard looks at a business unit from four views (financial, customer, internal processes, learning and growth) and does a different job: it checks whether the board as a whole is in balance. The scorecard says something is off, the tree says where to look. So use the scorecard for the overview and draw a tree under a number that turns red. The trap is a scorecard that holds the numbers of every tree: it is then no longer an overview."
      ],
      "why": [
@@ -2863,7 +2863,7 @@ export default {
      "title": "Testing an arrow",
      "teach": [
       "A plant example, as a chain from cause to effect. Learning and growth: operators learn quick changeovers. Internal processes: changeovers get shorter. Customer: smaller batches and shorter lead time. Financial: more special orders with less stock. Quick changeovers let you switch more often and run smaller batches. A small batch keeps the machine busy for less time, so the next order waits less.\n\nEach box gets a measure and an owner. The Customer box says “arrow into this box: not yet tested”. The other arrows have been checked.",
-      "How to put two lines side by side, with a lag you state up front, is in the lesson Does it really predict? A map has more arrows than you can test, so you choose. Start with an arrow that carries a lot of money and has little evidence.\n\nIf the effect does not move along, the arrow is wrong, or something blocks it. Agree beforehand who then decides.\n\nThe question to ask: “Which arrow on this map have we ever checked with data?”"
+      "How to put two lines side by side, with a lag you state up front, is in the lesson Does it really predict? A map has more arrows than you can test, so you choose. Start with an arrow that carries a lot of money and has little evidence.\n\nIf the effect does not move with it, the arrow is wrong, or something blocks it. Agree beforehand who then decides.\n\nThe question to ask: “Which arrow on this map have we ever checked with data?”"
      ],
      "why": [
       "With the boxes in a row you see which steps you are assuming. A mark shows which of them nobody has checked yet.",
@@ -3958,12 +3958,12 @@ export default {
     {
      "q": "Why is it risky if the owner of a number can also change the definition alone, without a second look?",
      "options": [
-      "A disappointing number can then be fixed with a softer rule instead of with better work",
+      "A bad figure can be fixed with a softer rule, not better work",
       "The owner does not know the rule well enough to write it down",
       "The dictionary fills up because owners add new numbers too often",
       "The owner is not allowed to see the data in the system"
      ],
-     "answer": "A disappointing number can then be fixed with a softer rule instead of with better work",
+     "answer": "A bad figure can be fixed with a softer rule, not better work",
      "why": "Someone who gains from the outcome should not be able to change the rule alone. That the owner does not know the rule or lacks access is not the problem here."
     },
     {
@@ -4087,7 +4087,7 @@ export default {
     },
     {
      "term": "Local variant",
-     "def": "A rule of a plant next to the group definition, with a name of its own and an entry of its own in the dictionary."
+     "def": "A plant’s own rule alongside the group definition, with a name of its own and an entry of its own in the dictionary."
     },
     {
      "term": "What it hides",

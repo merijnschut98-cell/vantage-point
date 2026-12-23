@@ -145,7 +145,7 @@ test('no live perf lesson says an answer is in a module that is not open', async
 // Where a lesson of an open module is meant, a sentence names it by its title; a title it quotes must exist.
 test('links between perf.data, perf.kpis and perf.goals quote titles that exist', async () => {
   const open = ['perf.data', 'perf.kpis', 'perf.goals'];
-  for (const [lang, re] of [['nl', /de les (.+?) (?:van|in) de module (?:Data waarop je kunt sturen|Indicatoren die sturen|Doelen en targets)/g], ['en', /[Tt]he lesson (.+?) in the module (?:Data you can steer on|Indicators that steer|Goals and targets)/g]]) {
+  for (const [lang, re] of [['nl', /de les (.+?) (?:van|in) de module (?:Data waarop je kunt sturen|Indicatoren die sturen|Doelen en targets)/g], ['en', /[Tt]he lesson (.+?) in the module (?:Data you can steer by|Indicators that steer|Goals and targets)/g]]) {
     const lessons = (await Promise.all(open.map(async (id) => (await loadModule('perf', id, lang)).lessons))).flat();
     const titles = new Set(lessons.map((l) => l.title));
     let found = 0;
