@@ -977,7 +977,7 @@ export default {
           "id": "kpi",
           "title": "KPI, target and trend",
           "teach": [
-            "A KPI, a key performance indicator, is a number that shows whether you are on track for a goal: OEE, first-pass yield, on-time delivery. A KPI without a target and a trend says little: “OEE 71%” is good or bad only next to “target 75%, rising for six weeks”.\n\nPractitioners often advise a handful of KPIs per dashboard, roughly five to nine; that is a rule of thumb from experience, not a law. How to define each KPI so nobody argues is in Performance management."
+            "A KPI, a key performance indicator, is a number that shows whether you are on track for a goal: OEE, first-pass yield, on-time delivery. A KPI without a target and a trend says little: “OEE 71%” is good or bad only next to “target 75%, rising for six weeks”.\n\nPractitioners often advise a handful of KPIs per dashboard, roughly five to nine; that is a rule of thumb from experience, not a law. How to define each KPI so nobody argues is in Performance, Indicators that steer."
           ],
           "why": [
             "A bare number has nothing to be compared with. The target says where you want to be and the trend says where you are heading, so together they turn a number into a message."

@@ -977,7 +977,7 @@ export default {
           "id": "kpi",
           "title": "KPI, doel en trend",
           "teach": [
-            "Een KPI, een key performance indicator, is een getal dat laat zien of je op koers ligt voor een doel: OEE, first pass yield (goed in één keer), leverbetrouwbaarheid. Een KPI zonder doelwaarde en trend zegt weinig: “OEE 71%” is pas goed of slecht naast “doel 75%, zes weken stijgend”.\n\nMensen uit het vak adviseren vaak een handvol KPI’s per dashboard, grofweg vijf tot negen; dat is een vuistregel uit de praktijk, geen wet. Hoe je elke KPI zo definieert dat niemand discussieert, staat in Sturen op prestaties."
+            "Een KPI, een key performance indicator, is een getal dat laat zien of je op koers ligt voor een doel: OEE, first pass yield (goed in één keer), leverbetrouwbaarheid. Een KPI zonder doelwaarde en trend zegt weinig: “OEE 71%” is pas goed of slecht naast “doel 75%, zes weken stijgend”.\n\nMensen uit het vak adviseren vaak een handvol KPI’s per dashboard, grofweg vijf tot negen; dat is een vuistregel uit de praktijk, geen wet. Hoe je elke KPI zo definieert dat niemand discussieert, staat in Prestaties, Indicatoren die sturen."
           ],
           "why": [
             "Een los getal heeft niets om mee te vergelijken. Het doel zegt waar je wilt staan en de trend waar je naartoe gaat, dus samen maken ze van een getal een boodschap."
