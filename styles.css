@@ -1419,7 +1419,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 /* the gesture, shown once per phone: the card moves a little to the left and back, one line says it */
 @keyframes deck-pg-nudge { 0%, 100% { transform: none; } 35% { transform: translateX(-28px) rotate(-2deg); } 65% { transform: none; } 80% { transform: translateX(-12px); } }
 .reel-x .reel-card.deck-nudge { animation: deck-pg-nudge 1200ms cubic-bezier(.2,.8,.2,1) 700ms; }
-.reel-x .swipe-tip { position: absolute; z-index: 4; bottom: 4px; left: 72px; right: 72px; margin: 0; padding: 4px 0; color: var(--muted); text-align: center; pointer-events: none; }
+.reel-x .swipe-tip { position: absolute; z-index: 4; bottom: 4px; left: 72px; right: 72px; margin: 0; padding: 4px 0; color: var(--muted); background: var(--card); text-align: center; pointer-events: none; }
 .reel-x .swipe-tip[hidden] { display: none; }
 /* the header and the space around the card take the same sideways swipe */
 .screen.lesson.reel-on, .round-top:has(+ .reel-on) { touch-action: pan-y; }
