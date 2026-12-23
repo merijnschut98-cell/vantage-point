@@ -1823,7 +1823,7 @@ export default {
      "id": "talk",
      "title": "Talk or target",
      "teach": [
-      "A score like this opens a talk well: what did the auditor see, what does the team think, what is changing? As a target to judge people on, it is weak. It then pays to choose the scorer, to tidy up just before the audit or to ask happy customers.\n\nBy rule of thumb, set a target only once scorers agree, the description is fixed and something countable stands beside it. On targets, see the lesson When the number becomes the goal in the module Behaviour and incentives."
+      "A score like this opens a talk well: what did the auditor see, what does the team think, what is changing? As a target for judging people, it is weak. It then pays to choose the scorer, to tidy up just before the audit or to ask happy customers.\n\nBy rule of thumb, set a target only once scorers agree, the description is fixed and something countable stands beside it. How targets get gamed is in the lesson When the number becomes the goal in the module Behaviour and incentives."
      ],
      "why": [
       "A judgement is easier to influence than a count. The more hangs on it, the more that starts to play a part."

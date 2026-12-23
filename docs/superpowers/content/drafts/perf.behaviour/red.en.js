@@ -383,7 +383,7 @@ export default {
           ],
           why: [
             'With danger, waiting is itself the risk. Do tell the person who told you that you are reporting it. With fraud, your own digging can spoil evidence and put people under suspicion wrongly.',
-            'Someone who is harassed may keep control. Take it away and often nothing more comes. If you are in doubt yourself, ask the adviser for advice, without the name.',
+            'Someone who is harassed should keep control. Take it away and often nothing more comes. If you are in doubt yourself, ask the adviser for advice, without the name.',
           ],
           simpler: [
             'Think of smoke, an empty till and a nasty remark. With smoke you raise the alarm at once. The empty till you leave to whoever handles it. With the remark you ask what the other person wants.',

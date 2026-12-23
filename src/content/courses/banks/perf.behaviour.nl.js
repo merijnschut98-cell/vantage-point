@@ -230,7 +230,7 @@ export default {
         'Niets over het doel zeggen en de fouten gewoon laten tellen'
       ],
       answer: 'Dat niet zeggen, en vragen of het echt buiten de beoordeling kan',
-      why: '“Alleen om te leren” zeg je alleen als het klopt. Komt het cijfer later toch in de beoordeling, dan gelooft niemand je de volgende keer. Zwijgen over het doel verzwijgt hetzelfde.'
+      why: '“Alleen om te leren” zeg je alleen als het klopt. Komt het cijfer later toch in de beoordeling, dan gelooft niemand je de volgende keer. Niets zeggen over het doel houdt hetzelfde achter.'
     },
     {
       id: 'b13',

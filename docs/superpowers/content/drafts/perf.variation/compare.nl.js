@@ -350,7 +350,7 @@ export default {
           id: 'group',
           title: 'Rangschikken of groeperen',
           teach: [
-            'Een ranglijst geeft plek 1 tot 6, ook als het verschil toeval is. Groeperen is eerlijker: duidelijk beter, gewoon, duidelijk slechter, met de meeste in “gewoon”. Wat “duidelijk” is, bepaal je met grenzen; die staan in de volgende stap. Heeft een vestiging te weinig orders, zeg dat dan.\n\nWat een ranglijst met mensen kan doen, zie je aan het voorbeeld over veiligheid in de les Meten om te leren of om te oordelen van de module Gedrag en prikkels. Grenzen voor aantallen staan in De juiste regelkaart kiezen.',
+            'Een ranglijst geeft plek 1 tot 6, ook als het verschil toeval is. Groeperen is eerlijker: duidelijk beter, gewoon, duidelijk slechter, met de meeste in “gewoon”. Wat “duidelijk” is, bepaal je met grenzen; die staan in de volgende stap. Heeft een vestiging te weinig orders, zeg dat dan.\n\nWat een ranglijst met mensen kan doen, staat in de les Meten om te leren of om te oordelen van de module Gedrag en prikkels. Grenzen voor aantallen staan in De juiste regelkaart kiezen.',
           ],
           why: ['Een volgorde suggereert dat plek 3 beter is dan plek 4. Een groep zegt wat je wel kunt zien.'],
           simpler: ['Denk aan cijfers voor een opstel. Een verschil van een tiende zegt weinig. Zeggen “goed, voldoende, onvoldoende” is eerlijker dan iedereen een eigen plek geven.'],

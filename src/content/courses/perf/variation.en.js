@@ -1539,7 +1539,7 @@ export default {
      "id": "group",
      "title": "Rank or group",
      "teach": [
-      "A ranking gives places 1 to 6, even when the gap is chance. Grouping is fairer: clearly better, ordinary, clearly worse, with most sites in “ordinary”. Limits decide what “clearly” means; they are in the next step. If a site has too few orders, say so.\n\nFor what a ranking can do to people, see the safety example in the lesson Measuring to learn or to judge in the module Behaviour and incentives. Limits for counts are in Choosing the right control chart."
+      "A ranking gives places 1 to 6, even when the gap is chance. Grouping is fairer: clearly better, ordinary, clearly worse, with most sites in “ordinary”. Limits decide what “clearly” means; they are in the next step. If a site has too few orders, say so.\n\nWhat a ranking can do to people is in the lesson Measuring to learn or to judge in the module Behaviour and incentives. Limits for counts are in Choosing the right control chart."
      ],
      "why": [
       "An order suggests that place 3 is better than place 4. A group says what you can actually see."
