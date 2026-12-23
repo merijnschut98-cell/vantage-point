@@ -9,15 +9,15 @@ export default {
         lesson: 'perf.goals.smart',
         quote: 'Doran himself wrote that not every objective has to be quantified at every level of management.'
       },
-      q: 'A team leader in a care home wants residents to feel heard. Her boss says: “No number, so no goal.” What do you say?',
+      q: 'A team leader in a care home wants residents to feel heard. Her boss says: “No number, so no goal.” What do you advise her?',
       options: [
-        '“Turn it into the number of talks per week, then it is measurable.”',
-        '“Not each goal needs a number, as the maker of SMART wrote too.”',
-        '“Add a date and an owner to it, and then it is fully SMART.”',
-        '“Drop the goal, as without a number you cannot follow it up.”'
+        '“Count the talks with residents per week and make that number the goal.”',
+        '“Keep the goal, and agree how you ask residents whether it works.”',
+        '“Add a date and an owner to it, and then it becomes measurable as well.”',
+        '“Call it a wish for now, until there is a number that goes with it.”'
       ],
-      answer: '“Not each goal needs a number, as the maker of SMART wrote too.”',
-      why: 'Doran himself wrote that not every objective has to be quantified at every level. A count of talks pulls attention to what is easy to count and does not say whether residents feel heard. A date and owner help, but they add no number.'
+      answer: '“Keep the goal, and agree how you ask residents whether it works.”',
+      why: 'Doran himself wrote that not every objective has to be quantified at every level. So you can keep the goal and ask the residents whether it works. A count of talks does not say whether they feel heard, and a date or an owner does not make anything measurable.'
     },
     {
       id: 'b11',
@@ -45,7 +45,7 @@ export default {
       q: 'A project lead writes: “The team cuts order handling time by 15% before 1 October.” The sponsor asks who answers for it. “The whole team,” says the lead. What do you advise?',
       options: [
         'Leave it with the whole team, as shared ownership keeps everyone sharp',
-        'Name the sponsor, who can clear obstacles out of the way for the team',
+        'Name the sponsor as who answers for it, as they can clear the way',
         'Give the members a slice of the 15% apiece as personal targets',
         'Name one person who answers for it, and let the team share the work'
       ],
@@ -65,7 +65,7 @@ export default {
         'Ask why, and what made the weeks of 78 to 80% different',
         'Set 85% yourself, because the ambition belongs to the manager',
         'Ask what the team needs in order to be sure of reaching 68%',
-        'Accept 68%, because people defend what they have proposed'
+        'Ask whether the whole team backs it, then accept the 68%'
       ],
       answer: 'Ask why, and what made the weeks of 78 to 80% different',
       why: 'A proposal below the team’s own best weeks calls for a question. The best weeks show what is possible; asking what worked then gives a believable target and a method. People defend what they set, but the ambition stays yours.'
@@ -79,7 +79,12 @@ export default {
         quote: 'the level at which we stop and look for a cause'
       },
       q: 'A pharmacy wants 91 to 95% of prescriptions ready within 30 minutes, with a trigger at any week below 88%. The last four weeks: 93, 90, 87 and 94%. In which week do you stop to look for a cause?',
-      options: [ 'Week 1, at 93%', 'Week 3, at 87%', 'Week 2, at 90%', 'Week 4, at 94%' ],
+      options: [
+        'Week 1, at 93%',
+        'Week 2, at 90%',
+        'Week 3, at 87%',
+        'Week 4, at 94%'
+      ],
       answer: 'Week 3, at 87%',
       why: 'Week 2 is below the range but above the trigger: ordinary variation. Only week 3 falls below 88%, the level at which you stop and look for a cause. Weeks 1 and 4 are inside the range.'
     },
@@ -91,7 +96,7 @@ export default {
         lesson: 'perf.goals.targets',
         quote: 'people who fell short of a specific goal, especially those who came close, overstated their results more often than people told to do their best'
       },
-      q: 'Four warehouse teams aim for 98% of orders without error. Your own sample shows: A 99.1%, B 91%, C 98.2%, D 97.6%. Next week the teams report their own figure. Where is overstating most likely?',
+      q: 'Last month four warehouse teams aimed for 98% of orders without error. Your own sample of that month shows: A 99.1%, B 91%, C 98.2%, D 97.6%. Now each team reports its own figure for that month. At which team is an overstated figure most likely?',
       options: [
         'Team D, which at 97.6% is just below the target',
         'Team B, which at 91% is furthest from the target',
@@ -129,13 +134,13 @@ export default {
       },
       q: 'A picking team must reach more lines per hour and make fewer picking errors. Since the start, speed is up and so are the errors. What do you propose to the team leader?',
       options: [
-        'Raise both targets, so that the team stays alert to them',
-        'Choose what comes first and make the other one a floor',
-        'Give one half of the team speed and the other half errors',
-        'Take errors off the board, since speed is easier to see'
+        'Keep both equally heavy and check daily which one is behind',
+        'Count a week as good just when both targets have been met',
+        'Agree which of the two gives way, and how far it may slip',
+        'Give the pickers a personal error goal next to the speed goal'
       ],
-      answer: 'Choose what comes first and make the other one a floor',
-      why: 'The two goals pull against each other, and then people choose for themselves, often the one easiest to count. Choose what comes first and keep the other as a floor. Splitting the team or raising the bar does not end the clash.'
+      answer: 'Agree which of the two gives way, and how far it may slip',
+      why: 'The two goals pull against each other, and then people choose for themselves, often what is easiest to count. Choose what comes first and turn the other into a floor. Looking more often, demanding both or adding a goal leaves the choice with the picker.'
     },
     {
       id: 'b4',
@@ -147,13 +152,13 @@ export default {
       },
       q: 'A kitchen crew has a team goal: meals leaving on time. The chef also wants personal goals. Which personal goal helps the team goal most?',
       options: [
-        'Making more plates per hour than you did last month',
-        'Being the fastest of the crew at your own station',
-        'Stepping in when a colleague’s station falls behind',
-        'Getting your own station ready first, and then helping'
+        'Stepping in for a colleague more often than anyone else does',
+        'Being the fastest of the whole crew at your own station',
+        'Setting up your station so the next person can go on in time',
+        'Making more plates per hour than you did last month'
       ],
-      answer: 'Stepping in when a colleague’s station falls behind',
-      why: 'Personal goals aimed at one’s contribution to the group help the group result. Goals aimed at one’s own score hurt it: stepping in would then cost you points of your own.'
+      answer: 'Setting up your station so the next person can go on in time',
+      why: 'A personal goal helps when it is aimed at your contribution to the group: the next person can go on in time. Stepping in most often sounds helpful but is again a score of your own, like being fastest or your own plate count.'
     },
     {
       id: 'b5',
@@ -165,13 +170,13 @@ export default {
       },
       q: 'A director has read “Goals gone wild” and wants to scrap the targets in the whole plant: “Goals do harm, it is shown.” What do you say?',
       options: [
-        '“Agreed, the paper shows that goals mostly do damage in firms.”',
-        '“A reply exists. Test each goal for control and a known method.”',
-        '“That paper was refuted, so you can ignore what it warns about.”',
-        '“Make them specific and hard, then those effects do not occur.”'
+        '“A reply came. So keep the targets and watch closely for cheating.”',
+        '“A reply came. Test per goal the control and the method.”',
+        '“Both sides have a point: keep the targets, but set them lower.”',
+        '“Agreed, but drop them one by one and see whether results slip.”'
       ],
-      answer: '“A reply exists. Test each goal for control and a known method.”',
-      why: 'The paper names real side effects, and Locke and Latham held that the harm was overstated. Know both sides. Whether a goal helps depends on whether people control the result and the method is known. Making it hard and specific does not remove side effects.'
+      answer: '“A reply came. Test per goal the control and the method.”',
+      why: 'The paper names real side effects, and Locke and Latham held that the harm was overstated. Know both sides. Whether a goal helps depends on whether people control the result and know the method. Watching harder or aiming lower does not change that.'
     },
     {
       id: 'b19',
@@ -179,14 +184,22 @@ export default {
       level: 4,
       source: {
         lesson: 'perf.goals.deming',
-        quote: 'named three ways people meet a target: improving the system, distorting the system, or distorting the data'
+        quote: 'That last one is a strong hint that someone is distorting the data.'
       },
-      kind: 'gap',
-      q: 'Fill in the missing word.',
-      text: 'A parcel depot must load 97% of express parcels within 60 minutes and has been around 93% for two years. After the target arrives, the night crew starts the clock when a parcel is sorted instead of when it comes in, and the figure jumps to 97%. In Joiner’s terms, the depot is distorting the ___.',
-      accept: [ 'data' ],
-      choices: [ 'data', 'system', 'goal', 'method' ],
-      why: 'The work did not change; only the moment at which time is counted did. Changing how a number is counted or recorded is distorting the data. Improving the system would have changed the work itself.'
+      kind: 'all',
+      q: 'For two years a parcel depot loaded about 93% of express parcels on time. Since the target of 97% it has reported exactly 97.0% six months running. What do you do before you hold the depot up as an example? Select all that apply.',
+      options: [
+        'Pass the depot’s way of working on to the other depots right away',
+        'Go and see how and when the loading time is now counted',
+        'Set the target at 98% to see whether there is any room left',
+        'Ask what has changed in the work itself since the target came',
+        'Tell the shift leader that such level figures cannot be true'
+      ],
+      answers: [
+        'Go and see how and when the loading time is now counted',
+        'Ask what has changed in the work itself since the target came'
+      ],
+      why: 'Meeting the target exactly month after month is a strong hint that someone is distorting the data: the counting changes, the work does not. See how it is counted and whether the work is different, without looking for a culprit. Copying or raising the target comes after that.'
     },
     {
       id: 'b20',
@@ -199,12 +212,12 @@ export default {
       q: 'A manager wants to try one hard, specific goal with one of four people. With whom does it have the best chance of helping?',
       options: [
         'A planner with a good method, where suppliers decide the outcome',
-        'A buyer with a price target that hangs mostly on the world market',
+        'A packer who sets their own pace but does not know how to go faster',
         'A packer who sets their own pace and has a proven method',
-        'A service agent with a set script, whose score hangs on product faults'
+        'A service agent with a set script, scored on the number of faulty products'
       ],
       answer: 'A packer who sets their own pace and has a proven method',
-      why: 'A hard goal helps when someone controls the means and the method is known. In the other three the system around the person decides the outcome: suppliers, world prices, product faults. A method alone is then not enough.'
+      why: 'A hard goal helps when someone controls the result and the method is known. The planner and the service agent do not control the outcome, and the packer who does not know how to go faster lacks the method.'
     },
     {
       id: 'b6',
@@ -214,15 +227,15 @@ export default {
         lesson: 'perf.goals.linesight',
         quote: 'Downwards it answers “how do we get there?”. Upwards it answers “why are we doing this?”.'
       },
-      q: 'A new worker in a laundry asks why his team labels every laundry bag before nine. Which answer reads the cascade upwards?',
+      q: 'In a laundry everyone can say why sorting must start at ten: then the wards get their linen on time. How that ten o’clock start will be reached, nobody knows. What is missing?',
       options: [
-        '“Then sorting starts on time, and more wards get their linen on time.”',
-        '“Two people per shift do it, using the new label printer by the door.”',
-        '“The department head sent that goal to our team some time last month.”',
-        '“The teams in the laundry were given goals of their own this year.”'
+        'The line downwards: a goal or action for how sorting starts on time',
+        'The line upwards: what sorting on time brings to the wards',
+        'A target: the time at which sorting is supposed to start',
+        'Line of sight: people do not know what their work adds to the whole'
       ],
-      answer: '“Then sorting starts on time, and more wards get their linen on time.”',
-      why: 'Reading upwards answers why you do it: which goal above it helps. Who does it and with which printer is the how. That the goal was sent down makes no link.'
+      answer: 'The line downwards: a goal or action for how sorting starts on time',
+      why: 'A cascade is read in two directions. Upwards answers why you do it, and they can do that here. Downwards answers how you get there: which goal or action makes sorting start at ten. The time is already known.'
     },
     {
       id: 'b7',
@@ -235,17 +248,17 @@ export default {
       kind: 'all',
       q: 'A plant wants less energy per tonne of product. For which team goals can the team say directly what they do for the plant goal? Select all that apply.',
       options: [
+        'Discuss the plant’s energy figure at the team board weekly',
         'As a team, close the oven door within two minutes of loading',
-        'Answer customer emails on the day that they come in',
-        'Fix the air leaks in our own team’s area within a week',
-        'Hold the monthly toolbox talk on the planned day',
-        'Get more colleagues to fill in the work survey'
+        'Have the team take the energy training before June',
+        'Hang posters about energy at the team’s machines',
+        'Fix the air leaks in our own team’s area within a week'
       ],
       answers: [
         'As a team, close the oven door within two minutes of loading',
         'Fix the air leaks in our own team’s area within a week'
       ],
-      why: 'A closed oven door and repaired air leaks save energy you can point to, so the line upwards can be told. Emails, the toolbox talk and the survey may be useful, but the team cannot use them to explain how energy per tonne goes down.'
+      why: 'A closed oven door and repaired leaks save energy, so the line upwards can be told. Discussing a figure, taking a training or hanging posters is doing something about energy. It does not yet say what uses less in the work.'
     },
     {
       id: 'b8',
@@ -257,12 +270,12 @@ export default {
       },
       q: 'Three team goals hang under a plant goal. Each has a level, a date, an owner and means. What do you still check as the maker of the cascade?',
       options: [
-        'Whether the plant goal is met if these team goals are met',
+        'Whether the three goals together are enough for the plant goal',
         'Whether the three teams were given an equally large percentage',
         'Whether the three teams were given the same number of goals',
         'Whether the team goals are on the plant’s boards before Monday'
       ],
-      answer: 'Whether the plant goal is met if these team goals are met',
+      answer: 'Whether the three goals together are enough for the plant goal',
       why: 'Each goal can be sound on its own while the sum falls short. Add up whether the team goals together reach the goal above; a shortfall means something is not covered. Equal percentages or counts tell you nothing about that.'
     },
     {
@@ -270,14 +283,14 @@ export default {
       topic: 'cascade',
       level: 2,
       source: { lesson: 'perf.goals.translate', quote: 'The team goal goes on the first group.' },
-      q: 'A bakery’s night team wants to throw away less dough. Much of it comes from late order changes by sales. How do you best write this team goal?',
+      q: 'A bakery’s night team wants to throw away less dough. Much of it comes from late order changes by sales. How do you write this team goal?',
       options: [
-        'A goal on the total dough thrown away, so the team feels the problem',
-        'A goal on the dough the team itself wastes, plus a named person in sales',
+        'A goal on the total dough thrown away, with a contact person in sales',
+        'A goal on the dough the team itself wastes, with a contact person in sales',
         'A goal for the night team to halve the order changes that sales makes',
         'No goal for the night team, because sales is the one changing the orders'
       ],
-      answer: 'A goal on the dough the team itself wastes, plus a named person in sales',
+      answer: 'A goal on the dough the team itself wastes, with a contact person in sales',
       why: 'The team goal goes on what the team can change itself. What it can only influence needs help: agree who in sales takes that up. A goal on all the dough leaves the team waiting and explaining.'
     },
     {
@@ -291,9 +304,9 @@ export default {
       kind: 'match',
       q: 'A department sends you draft goals from four teams. Match each draft to what is wrong with it.',
       pairs: [
-        [ '“Less traffic on our delivery routes”', 'The team can do nothing about it' ],
-        [ '“Every crew 10% fewer faults”', 'It ignores where the problem sits' ],
-        [ '“Nine improvement goals this quarter”', 'Too many for any one to move' ],
+        [ '“From 9 to 5 hours in traffic a week, by June”', 'The team can do nothing about it' ],
+        [ '“Every crew 10% fewer faults, by June”', 'It ignores where the problem sits' ],
+        [ '“Nine goals, each with a level and a date”', 'Too many to really move any one' ],
         [ '“Scrap down to 3%”', 'No start level and no date given' ]
       ],
       why: 'A team goal goes on what the team can change, follows the source of the problem instead of an equal share, stays at one or two goals and names the level now, the level to reach and a date.'
@@ -309,19 +322,18 @@ export default {
       kind: 'all',
       q: 'A logistics company works with hoshin kanri next year. Which of these belong among the breakthrough objectives? Select all that apply.',
       options: [
-        'Set up a customer in half the time, with a real change to intake',
-        'Keep first-attempt delivery at 94%, using the routes of today',
-        'Cut fuel per parcel by 12% with a new way of planning routes',
-        'Do the forklift check at shift start, following the checklist',
-        'Pay refunds in two days, not ten: a real change to returns',
-        'Settle claims within the five days that the team already manages'
+        'Halve the work time needed to set up a new customer',
+        'Get first-attempt delivery back to the usual 94%',
+        'Have the new vans checked by the maintenance schedule before summer',
+        'Use 12% less fuel per parcel than in the best year so far',
+        'Bring refunds from ten working days down to two'
       ],
       answers: [
-        'Set up a customer in half the time, with a real change to intake',
-        'Cut fuel per parcel by 12% with a new way of planning routes',
-        'Pay refunds in two days, not ten: a real change to returns'
+        'Halve the work time needed to set up a new customer',
+        'Use 12% less fuel per parcel than in the best year so far',
+        'Bring refunds from ten working days down to two'
       ],
-      why: 'A breakthrough objective needs a real change in how the work is done this year: a new intake process, a new planning method, a rebuilt returns process. Holding a current level is daily management.'
+      why: 'A breakthrough objective needs a real change in how the work is done this year. Returning to the usual level or servicing by schedule is daily management, even when the vans are new.'
     },
     {
       id: 'b17',
@@ -334,7 +346,7 @@ export default {
       q: 'A plant wants energy cost per tonne 10% lower this year. One agreed means is recovering heat from the exhaust gas. What does hoshin kanri do with it one level down?',
       options: [
         'It stays an action of the plant manager, who owns the objective',
-        'It becomes a second breakthrough objective of the plant itself',
+        'It becomes a second objective of the plant, with measure and owner',
         'It becomes an objective of the utilities team, with measure and owner',
         'It goes to group engineering, which works outside this plant'
       ],
@@ -351,7 +363,7 @@ export default {
       options: [
         'Add manual checks until they arrive and leave the plan as it is',
         'Change the means or the timing openly in the monthly review',
-        'Take the objective off the X-matrix until the scanners arrive',
+        'Openly take the objective off the X-matrix until the scanners arrive',
         'Leave the plan as it is and wait for the year-end review for proof'
       ],
       answer: 'Change the means or the timing openly in the monthly review',
@@ -368,13 +380,13 @@ export default {
       },
       q: 'Head office fixes both the goal and the way of working for a plant. The plant manager still wants to call the team session “catchball”. What do you advise?',
       options: [
-        'Call it catchball, so that the teams feel they are taken seriously',
-        'Skip the session, as there is nothing left for the teams to say',
-        'Run catchball on the number, as the teams may still shift that',
-        'Call it an instruction, and say how doubts can still go upwards'
+        'Call it catchball, and ask the teams how they feel about it',
+        'Do not call it catchball, and so skip the session with the teams',
+        'Call it catchball, and take the teams’ doubts up to head office',
+        'Do not call it catchball; explain it and ask where it will pinch'
       ],
-      answer: 'Call it an instruction, and say how doubts can still go upwards',
-      why: 'Catchball needs room: something has to be open. If goal and means are fixed, it is honestly an instruction. That way you raise no expectation you cannot meet, and the doubts are still worth hearing.'
+      answer: 'Do not call it catchball; explain it and ask where it will pinch',
+      why: 'Catchball needs room: something has to be open. If goal and means are fixed, say honestly that it is an instruction, even if you take doubts upwards. There is no need to skip the session: where it will pinch is worth hearing.'
     },
     {
       id: 'b22',
@@ -385,19 +397,19 @@ export default {
         quote: 'Who at the top will ask about it every month, and what will they give up for it?'
       },
       kind: 'all',
-      q: 'A site director wants to show that he stands behind the cascade. What does show it? Select all that apply.',
+      q: 'A site director asks how the teams will notice that the cascade really comes first for him. What do you name? Select all that apply.',
       options: [
-        'Explaining the goals to the whole site in a video message',
-        'Discussing the goals himself monthly in his own meeting',
-        'Tying a bonus for the managers to the goals that were set',
-        'Postponing another project to free up time for this work',
-        'Sending round a quarterly reminder about the goals'
+        'He has his assistant collect the team figures monthly',
+        'He explains the goals in a video message to the site',
+        'He discusses the goals himself monthly in his own meeting',
+        'He postpones another project to free up time for this work',
+        'He asks the teams to do this work next to the running projects'
       ],
       answers: [
-        'Discussing the goals himself monthly in his own meeting',
-        'Postponing another project to free up time for this work'
+        'He discusses the goals himself monthly in his own meeting',
+        'He postpones another project to free up time for this work'
       ],
-      why: 'The lesson asks: who at the top will ask about it every month, and what will they give up for it? A video, a bonus or a mail costs him no attention or room of his own, so the teams do not yet see that this comes first.'
+      why: 'The question is who at the top asks about it himself every month, and what he gives up for it. Sending an assistant, a video or piling the work on top does not show that this comes first.'
     },
     {
       id: 'b23',
@@ -428,8 +440,8 @@ export default {
       q: 'The Objective is “to be a reliable supplier”. One manager thinks of delivery dates, the other of product quality. What do you do first?',
       options: [
         'Keep the word broad, so both managers can back it',
-        'Put both readings of “reliable” down as Strategies',
-        'Replace the Objective with a percentage and a date',
+        'Agree together that both readings become Strategies',
+        'Choose together a percentage and a date as Objective',
         'Agree together what “reliable” will mean here'
       ],
       answer: 'Agree together what “reliable” will mean here',
@@ -446,12 +458,12 @@ export default {
       q: 'An action has to go under the Strategy “check labels on the line”. Which line is ready for the action plan?',
       options: [
         'The planning department places the scanner by 1 May',
-        'Femke and her team look into the scanner this year',
-        'Everyone pays closer attention to the labels from now',
+        'Femke and Omar look into the scanner before 1 May',
+        'Femke makes sure of fewer wrong labels by 1 May',
         'Femke puts the scanner at the filling line by 1 May'
       ],
       answer: 'Femke puts the scanner at the filling line by 1 May',
-      why: 'An action says what, who and by when, with one name. A department is not a name, “look into it this year” has no clear end, and “pay attention” cannot be ticked off.'
+      why: 'An action says what, who and by when, with one name. A department is not a name, two names are one too many and “look into” has no clear end. “Fewer wrong labels” does not say what happens.'
     },
     {
       id: 'b26',
@@ -482,12 +494,12 @@ export default {
       q: 'The plant manager has already filled in maintenance’s OGSM, with Goals and Strategies, under a plant strategy. What is missing?',
       options: [
         'The Goals of the plant page copied over word for word',
-        'A chance for maintenance to answer before it is fixed',
+        'A chance for maintenance to react before the page is final',
         'The plant manager’s signature under the lines of the page',
         'As many Strategies as there are on the plant’s page'
       ],
-      answer: 'A chance for maintenance to answer before it is fixed',
-      why: 'A department takes a Strategy as its own Objective and writes its own page, and can answer back before it is fixed. That brings out what the level above could not see. Copying and signing give no such reply.'
+      answer: 'A chance for maintenance to react before the page is final',
+      why: 'A department takes a Strategy as its own Objective and writes its own page, and can answer back before it is final. That brings out what the level above could not see. Copying and signing give no such reaction.'
     },
     {
       id: 'b28',
@@ -499,12 +511,12 @@ export default {
       },
       q: 'A separate team of eight mechanics wants an X-matrix, because the plant manager has one. What do you say?',
       options: [
-        '“Its links serve several departments; a simpler page will do here.”',
+        '“It links goals across departments; your team can do with less.”',
         '“Fine, the same sheet as the plant manager keeps the line visible.”',
         '“Fine, but first fill in the long-term goals of the team on it.”',
         '“Don’t, an X-matrix is meant for teams that are hunting a fault.”'
       ],
-      answer: '“Its links serve several departments; a simpler page will do here.”',
+      answer: '“It links goals across departments; your team can do with less.”',
       why: 'The X-matrix links long-term and yearly objectives, priorities, figures and owners, and suits a plant that already cascades across several departments. For one team it is mostly boxes to fill. An unknown fault calls for an A3.'
     },
     {
@@ -523,7 +535,7 @@ export default {
         [ 'Nobody has been taught to run the new test bench', 'Can they reach it?' ],
         [ 'The figure arrives in March, about the year before', 'Do they see progress?' ]
       ],
-      why: 'Goal-setting research finds that hard goals help when they are clear, when people accept them, are able and get feedback. Any one of the four can be missing on its own, even on a neat page.'
+      why: 'Goal-setting research finds that specific, hard goals help when people accept them, can reach them and get feedback. Any one of the four can be missing on its own, even on a neat page.'
     },
     {
       id: 'b30',
@@ -536,19 +548,19 @@ export default {
       kind: 'all',
       q: 'A team finishes its OGSM in January. What do you agree beforehand, so that it does not become a poster? Select all that apply.',
       options: [
-        'At which moments the team goes through the dashboard figures',
         'That the lines on the page stay unchanged until next January',
+        'At which moments the team goes through the dashboard figures',
         'Who sits in on that review and brings the figures along',
-        'That the owner of a red figure writes a letter to the directors',
-        'What may be changed on the page at such a review',
-        'Which colours and which typeface the page will be given'
+        'That the page will hang where people see it in the team room',
+        'That the team members sign the page in January',
+        'What may be changed on the page at such a review'
       ],
       answers: [
         'At which moments the team goes through the dashboard figures',
         'Who sits in on that review and brings the figures along',
         'What may be changed on the page at such a review'
       ],
-      why: 'Agree when the dashboard is reviewed, by whom and what may change. A frozen page cannot be steered, and a red figure that brings blame teaches people to report green.'
+      why: 'Agree when the dashboard is reviewed, by whom and what may change. A frozen page cannot be steered. Hanging it up and signing it show the page, but plan no conversation at all.'
     },
     {
       id: 'b31',
@@ -558,14 +570,14 @@ export default {
         lesson: 'perf.goals.ogsmtest',
         quote: 'Parts of it have better support: research on specific goals with commitment and feedback.'
       },
-      q: 'A critical controller asks: “Which part of OGSM really has research behind it?” What is the best answer?',
-      options: [
-        '“The split into an action plan and a dashboard per Strategy.”',
-        '“The limit of at most five strategies that the authors stick to.”',
-        '“The whole page, since many large firms have worked with it for years.”',
-        '“Specific goals that people accept and can follow, not the page.”'
+      q: 'A controller asks what lies under the team’s OGSM. Match each part to what you can honestly say about it.',
+      pairs: [
+        [ 'Specific goals with feedback', 'There is research for this' ],
+        [ 'The OGSM page as a whole', 'No reviewed study was found' ],
+        [ 'At most five strategies', 'Advice from the authors' ],
+        [ 'Large firms work with it', 'Says that it is popular' ]
       ],
-      answer: '“Specific goals that people accept and can follow, not the page.”',
+      kind: 'match',
       why: 'Research supports specific goals with commitment and feedback, not the page as a whole. The limit of five is the authors’ advice, and many users make a method popular, not proven.'
     },
     {
@@ -599,15 +611,15 @@ export default {
       options: [
         'Choosing a few key results at the start of the quarter',
         'Adding the tasks of the quarter as extra key results',
+        'Writing the key results anew at the start of a week',
         'Looking back at the end on what was reached and what moves on',
-        'Writing the key results anew at the start of the week',
-        'Keeping the figures from the team until the end of the year'
+        'Putting the key results into the appraisal of the team members'
       ],
       answers: [
         'Choosing a few key results at the start of the quarter',
         'Looking back at the end on what was reached and what moves on'
       ],
-      why: 'You choose a few key results at the start and look back at the end: what did we reach and what do we take along. Tasks go in the action plan, and rewriting weekly takes the target away.'
+      why: 'You choose a few key results at the start and look back at the end: what did we reach and what do we take along. Tasks go in the action plan, rewriting weekly takes the target away, and the score is no appraisal of people.'
     },
     {
       id: 'b34',
@@ -640,9 +652,9 @@ export default {
         'Keep it and score the key result as fully reached',
         'Keep it and stretch it to a full quarter of records',
         'Drop it, since stop times are on the daily board already',
-        'Replace it with a key result from this number to a level'
+        'Replace it with a key result: from this number to a better one'
       ],
-      answer: 'Replace it with a key result from this number to a level',
+      answer: 'Replace it with a key result: from this number to a better one',
       why: 'Without a number, “have a baseline” may stand in as the key result for a while, but it is a delivery. Once you have the number, replace it with an outcome: from that level to the level you want.'
     },
     {
@@ -656,12 +668,12 @@ export default {
       q: 'A delivery service writes: “damage reports by drivers from 12 to 3 a week”. What do you point out before this goes into the set?',
       options: [
         'A drop from 12 to 3 is too big for one quarter: aim for 8 instead',
+        'This rewards reporting less: with reports, more may be what you want',
         'A key result has to go up: turn it into “more trips per driver”',
-        'Fewer reports may mean less reporting: say which direction is good',
         'Reports by drivers are a task: move them into the action plan'
       ],
-      answer: 'Fewer reports may mean less reporting: say which direction is good',
-      why: 'A count of reports can fall because there is less damage or because less gets reported. Say which direction is good, or count the damage itself. The size of the step is a separate question.'
+      answer: 'This rewards reporting less: with reports, more may be what you want',
+      why: 'A count of reports can fall because there is less damage or because less gets reported. More reports may be exactly what you want. Say whether you want higher or lower, or count the damage itself.'
     },
     {
       id: 'b37',
@@ -671,14 +683,14 @@ export default {
         lesson: 'perf.goals.okrstretch',
         quote: 'When a KPI drifts and needs a new way of working, it can become a key result for a while.'
       },
-      q: 'A packing team’s damage rate drifted and became a key result for a while. The new way of working has now held for a quarter. What do you do with the figure?',
+      q: 'A packing team’s damage rate got worse and became a key result for a while. The new way of working has now held for a quarter. What do you do with the figure?',
       options: [
         'Keep it as a key result and tighten the level quarterly',
         'Take it off the board, since the goal has now been met',
-        'Put it back on the board as a KPI, and pick the next change',
+        'Watch it as an ordinary KPI again, and pick the next change',
         'Keep it as a committed key result for the rest of the year'
       ],
-      answer: 'Put it back on the board as a KPI, and pick the next change',
+      answer: 'Watch it as an ordinary KPI again, and pick the next change',
       why: 'An OKR is for what you want to change, a KPI for what must keep running. Once the new way holds, the figure is a KPI again: you keep watching it. Taking it off the board lets it slide unseen.'
     },
     {
@@ -729,7 +741,7 @@ export default {
       q: 'A plant doubts whether to carry on with OKR. Put the steps in a sensible order, for the case where stopping turns out to be the choice.',
       items: [
         'First shrink OKR: one objective where change is needed',
-        'Check whether KPIs, daily board and breakthroughs do this already',
+        'After a quarter of the small set, check if KPIs and daily board do this',
         'Say which short list of changes takes the place of OKR',
         'End OKR openly'
       ],
@@ -747,7 +759,7 @@ export default {
       options: [
         '“Good plan: the tasks of the team get lead measures of their own.”',
         '“4DX protects one improvement; daily work keeps its own follow-up.”',
-        '“Good plan, but start with at most two parts of the daily work.”',
+        '“Better not: 4DX is meant for a goal whose cause nobody knows yet.”',
         '“4DX takes over the daily work, so the other meetings can be dropped.”'
       ],
       answer: '“4DX protects one improvement; daily work keeps its own follow-up.”',
@@ -777,24 +789,22 @@ export default {
       level: 2,
       source: {
         lesson: 'perf.goals.wigrun',
-        quote: 'Check that the team can do most of it itself and that it serves a goal one level up.'
+        quote: 'what one or two things can I do this week that will move the board most?'
       },
       kind: 'all',
-      q: 'A team proposes a WIG. Which checks do you run before adopting it? Select all that apply.',
+      q: 'A packing team has the WIG: more shipments leave complete. Which promises belong in the weekly session? Select all that apply.',
       options: [
-        'Can the team achieve most of it by itself?',
-        'Does it already take up most of the working day?',
-        'Does it serve a goal one level up from the team?',
-        'Can it be reached with the work as it is done now?',
-        'Would a change here matter most if the rest stayed put?',
-        'Do the other teams in the plant have the same goal?'
+        '“Before Friday I will draw up the holiday rota for the summer.”',
+        '“On Tuesday Kim and I recount twenty boxes before they close.”',
+        '“This week I make sure the shipments from my table are complete.”',
+        '“This week I do what the team leader writes on my task note.”',
+        '“On Thursday I ask the warehouse why hinges run out.”'
       ],
       answers: [
-        'Can the team achieve most of it by itself?',
-        'Does it serve a goal one level up from the team?',
-        'Would a change here matter most if the rest stayed put?'
+        '“On Tuesday Kim and I recount twenty boxes before they close.”',
+        '“On Thursday I ask the warehouse why hinges run out.”'
       ],
-      why: 'Test the WIG on three things: where a change matters most, whether the team can do most of it, and whether it serves a goal above. Hours it takes now point to the whirlwind, and a goal that today’s work reaches needs no 4DX.'
+      why: 'Each person chooses one or two things for this week that will move the board most. The holiday rota does not move the WIG. Complete shipments are the result and do not say what you do. A task handed out is no promise of your own.'
     },
     {
       id: 'b44',
@@ -809,10 +819,10 @@ export default {
         'A larger screen that the leader fills for the team from his desk',
         'A weekly report about the board to the manager',
         'Agreeing who updates the board, and when',
-        'A second board with the team’s other indicators'
+        'An explanation to the crew of what lead measures are'
       ],
       answer: 'Agreeing who updates the board, and when',
-      why: 'The team draws the board and names who updates it and when. A screen run by the leader or a report makes it a board for others, and more figures make it slower to read.'
+      why: 'The team draws the board and names who updates it and when. Without that agreement nobody fills it in, not even after more explanation. A screen run by the leader or a report makes it a board for others.'
     },
     {
       id: 'b45',
@@ -825,19 +835,19 @@ export default {
       kind: 'all',
       q: 'A client wants to trim 4DX. Which habits do you keep, based on research on goals and progress? Select all that apply.',
       options: [
+        'A monthly comparison of the scores per person in the team',
+        'A session of at most twenty minutes',
         'A score that the team can see',
-        'A ranking of the people by their score',
-        'Promises that people make for themselves',
-        'A fixed moment to look back',
-        'A prize for the highest number of checks',
-        'The names of the method in large letters on the board'
+        'Promises that people make aloud to one another',
+        'A limit of two goals for the team at the same time',
+        'A fixed moment to look back'
       ],
       answers: [
         'A score that the team can see',
-        'Promises that people make for themselves',
+        'Promises that people make aloud to one another',
         'A fixed moment to look back'
       ],
-      why: 'Following progress, saying your promise openly and regular review match tested findings. A ranking turns attention to the person, a prize to a count, and the names of the disciplines do nothing to behaviour.'
+      why: 'Following progress where all can see it, promising openly and regular review match tested findings. The length of the session and the limit of two are the authors’ advice. Comparing scores per person turns attention to the person instead of the task.'
     },
     {
       id: 'b46',
@@ -850,12 +860,12 @@ export default {
       kind: 'order',
       q: 'A crew starts a new check. Returns, the lag measure, arrive about five weeks later. Put these in the right order.',
       items: [
-        'Do the check and count how many are done per week',
-        'Wait out the five weeks of delay in the returns',
-        'Set the count of checks next to the returns',
-        'If returns do not fall, watch on the floor how checks are done'
+        'Start the check and count each week how often it was done',
+        'Five weeks later, receive the returns from that first week',
+        'Set the count from back then next to those returns',
+        'If they did not fall: decide whether the bet on this check was wrong'
       ],
-      why: 'Lead and lag are read side by side with the delay you expect. Comparing earlier says nothing, and only when the returns do not fall is it time to look at the work itself.'
+      why: 'Lead and lag are read side by side with the delay you expect. Comparing earlier says nothing. You look at the work itself along the way too; judging the bet comes only once the returns are in.'
     },
     {
       id: 'b47',
@@ -867,13 +877,13 @@ export default {
       },
       q: 'In the WIG session a mechanic reports that the guard on a saw is loose. The team leader wants to make it a third WIG. What do you say?',
       options: [
-        '“Tell the floor supervisor now and get it fixed straight away.”',
+        '“No WIG for this: stop the saw and get the floor supervisor now.”',
         '“Put it on the board as a third WIG, so it gets weekly attention.”',
-        '“Note it and choose next session which of the WIGs it replaces.”',
+        '“No WIG for this: note it for the daily meeting and carry on.”',
         '“Replace the weaker of the two WIGs with this guard problem.”'
       ],
-      answer: '“Tell the floor supervisor now and get it fixed straight away.”',
-      why: 'A loose guard can hurt someone. You tell the floor supervisor at once and solve it in daily work. It does not become a WIG, and it does not wait for a next session.'
+      answer: '“No WIG for this: stop the saw and get the floor supervisor now.”',
+      why: 'A loose guard can hurt someone. The saw stops and you tell the floor supervisor at once. It does not become a WIG, and it does not wait for the daily meeting either.'
     },
     {
       id: 'b48',
@@ -881,22 +891,17 @@ export default {
       level: 4,
       source: {
         lesson: 'perf.goals.wiglast',
-        quote: 'So, as our advice: let the leader chair from the second week, have a team member update the board, agree who coaches the leader, and set a date to decide whether to go on.'
+        quote: 'Look first at the lag measures behind the green boards.'
       },
-      kind: 'all',
-      q: 'In a month you leave a 4DX team. Which arrangements help the team’s rhythm survive? Select all that apply.',
+      q: 'A distribution firm has worked with 4DX for a year. The team boards are green, but no fewer shipments leave late. The director wants to roll out to a second hall. What do you do first?',
       options: [
-        'Agreeing who coaches the team leader after you have left',
-        'Chairing yourself until your last week, to show the standard',
-        'Setting a date to decide whether the team will go on',
-        'Sending the board to the director, who chases red figures',
-        'Making the session monthly to save the leader some time'
+        'Roll out, as green boards show that the teams do their actions',
+        'Give the teams a third WIG, aimed at the late shipments',
+        'Have the director go through the boards weekly for false greens',
+        'Check that reporting red is safe and that the actions still work'
       ],
-      answers: [
-        'Agreeing who coaches the team leader after you have left',
-        'Setting a date to decide whether the team will go on'
-      ],
-      why: 'A coach for the leader and a date to decide carry the rhythm once you are gone. Chairing on keeps it yours, chasing red invites pretty figures, and monthly is too thin for a weekly promise.'
+      answer: 'Check that reporting red is safe and that the actions still work',
+      why: 'Green boards next to a lag measure that does not move say that something is off: the count, the safety of reporting red, or the bet itself. Find that out first. Rolling out copies it, and more WIGs or checks from above make it worse.'
     },
   ],
 };
