@@ -836,6 +836,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | pm.portfolio deck-ready + fix | sonnet | 34 | 23 min | 252k | approved after 1 round |
 | 2026-12-22 | pm.plan deck-ready + self-fix + fix | sonnet | 69 | 59 min | 250k | approved after 1 round |
 | 2026-12-22 | pm.run deck-ready + fix | sonnet | 32 | 23 min | 250k | approved after 1 round + integrator text |
+| 2026-12-22 | Review of the smoke test rewrite (parallel workers, updated steps) | opus | 20 | 2 min | 184k | sent back once: a marker that could miss its fix, a stderr false alarm, 3 lost checks; all fixed by the integrator |
 | 2026-12-22 | bank pass 1 (8 items) + fix | sonnet | 33 | 11 min | 246k | approved after 1 round |
 | 2026-12-22 | proposal perf.data | opus | 52 | 4 min | 263k | done, review pending |
 | 2026-12-22 | proposal perf.variation | opus | 61 | 5 min | 268k | done, review pending |
