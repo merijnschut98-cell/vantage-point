@@ -39,7 +39,7 @@ export default {
           title: 'Feit, verklaring, oordeel',
           teach: [
             'Houd drie dingen uit elkaar. Het feit is wat het cijfer zegt, bijvoorbeeld “7 van de 10 orders gingen op de geplande dag weg”. De verklaring is wat jij denkt dat erachter zit. Het oordeel is wat jij ervan vindt.',
-            'Een feit kun je samen nakijken. Een verklaring is een vermoeden: dat moet je nog controleren, dus vraag ernaar. Een oordeel is jouw mening over goed of slecht.\n\nZeg in het gesprek eerst het feit.',
+            '• Een feit kun je samen nakijken.\n• Een verklaring is een vermoeden: dat moet je nog controleren, dus vraag ernaar.\n• Een oordeel is jouw mening over goed of slecht.\n\nZeg in het gesprek eerst het feit.',
           ],
           why: [
             'De ander kan het met een getal eens zijn en met jouw uitleg niet. Haal je ze door elkaar, dan verwerpt hij het hele verhaal tegelijk.',
@@ -613,7 +613,7 @@ export default {
           title: 'Drie vragen voor zijn manager',
           teach: [
             'Blijft er iets over dat bij Hans lijkt te liggen, dan is dat een gesprek tussen Hans en zijn leidinggevende. Geef haar drie vragen om Hans zelf te stellen: Weet je hoe het moet? Heb je wat je nodig hebt? Wat zit er in de weg?',
-            'Beantwoord die vragen niet voor Hans, ook niet als Sandra aandringt. Jij weet niet wat hij zou zeggen. Hoe je iemand met vragen verder helpt, staat in de module Mensen leiden.',
+            'Beantwoord die vragen niet voor Hans, ook niet als Sandra aandringt. Jij weet niet wat hij zou zeggen. Hoe je iemand met vragen verder helpt, staat in Mensen leiden (Coachen met Toyota Kata).',
           ],
           why: [
             'Een oordeel over iemand zonder zijn kant is een gok. Die drie vragen gaan over dingen waar een manager iets aan kan doen: uitleg, middelen en hindernissen.',
@@ -647,7 +647,7 @@ export default {
           title: 'Ziekte: nooit vragen, niet opschrijven',
           teach: [
             'Vraag nooit naar iemands gezondheid. “Hoe gaat het?” mag natuurlijk. Wat iemand heeft, vraag je niet, ook niet als je denkt dat het helpt. Vertelt Hans er zelf over, luister dan. Schrijf het niet op en geef het niet door.',
-            'Moet zijn leidinggevende het weten, dan vertelt hij het zelf. Voor hulp kan hij naar de bedrijfsarts.\n\nGevaar gaat voor. Wordt iemand onwel, roep dan de bhv’er. Zit iemand duizelig op de heftruck, laat hem stoppen en haal de leidinggevende op de vloer. Zeg dat het nu niet veilig is, niet wat hij heeft. Alleen hulpverleners vertel je meer.\n\nBij pesten of intimidatie wijs je op de vertrouwenspersoon (de les “Wat doe je met wat je hoort?”). Bij twijfel vraag je je projectleider, zonder naam. Dit is geen juridisch advies.',
+            'Moet zijn leidinggevende het weten, dan vertelt hij het zelf. Voor hulp kan hij naar de bedrijfsarts.\n\nGevaar gaat voor. Wordt iemand onwel, roep dan de bhv’er. Zit iemand duizelig op de heftruck, laat hem stoppen en haal de leidinggevende op de vloer. Zeg dat het nu niet veilig is, niet wat hij heeft. Alleen hulpverleners vertel je meer.\n\nBij pesten of intimidatie wijs je op de vertrouwenspersoon, of HR als die er niet is. Bij twijfel vraag je je projectleider, zonder naam. Dit is geen juridisch advies.',
           ],
           why: [
             'Gezondheid is van hemzelf. In Nederland mag ook zijn werkgever bij een ziekmelding niet vragen wat hij heeft, en jij staat nog verder van hem af.',

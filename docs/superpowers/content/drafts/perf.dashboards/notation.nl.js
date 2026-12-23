@@ -24,7 +24,7 @@ export default {
           id: 'kinds',
           title: 'Vier soorten cijfers',
           teach: [
-            'In rapporten komen vooral vier soorten cijfers voor. Werkelijk: wat er echt is gebeurd. Plan: wat je van tevoren wilde halen (soms heet het budget). Vorig jaar: wat er in dezelfde periode een jaar eerder echt gebeurde. Verwachting (vaak “forecast”): wat je nu denkt dat er gaat gebeuren.\n\nWerkelijk en vorig jaar zijn gemeten. Plan en verwachting niet: het plan is vooraf bedacht, de verwachting is een schatting van nu.',
+            'In rapporten komen vooral vier soorten cijfers voor.\n• Werkelijk: wat er echt is gebeurd.\n• Plan: wat je van tevoren wilde halen (soms heet het budget).\n• Vorig jaar: wat er in dezelfde periode een jaar eerder echt gebeurde.\n• Verwachting (vaak “forecast”): wat je nu denkt dat er gaat gebeuren.\n\nWerkelijk en vorig jaar zijn gemeten. Plan en verwachting niet: het plan is vooraf bedacht, de verwachting is een schatting van nu.',
           ],
           why: ['Een lezer weegt een gemeten cijfer anders dan een wens of een schatting. Daarom moet hij in één blik weten welke hij ziet.'],
           simpler: ['Denk aan een wandeling. Wat je gelopen hebt, wat je wilde lopen, wat je vorige keer liep en waar je denkt uit te komen: vier verschillende afstanden.'],
@@ -72,7 +72,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Verzonnen voorbeeld. Een onderdelenfabrikant heeft een maandrapport. Op pagina 1 (leveringen) is werkelijk gevuld en plan omlijnd. Op pagina 2 (reparaties) is het andersom.\n\nStap 1: je zoekt per pagina welke vorm bij werkelijk en plan hoort. Stap 2: je ziet dat ze wisselen. Stap 3: je laat de maker beide pagina’s zien en vraagt op alle pagina’s dezelfde vorm: werkelijk gevuld, plan omlijnd. De cijfers blijven zoals ze zijn.',
+            text: 'Verzonnen voorbeeld. Een onderdelenfabrikant heeft een maandrapport. Op pagina 1 (leveringen) is werkelijk gevuld en plan omlijnd. Op pagina 2 (reparaties) is het andersom.\n• Stap 1: je zoekt per pagina welke vorm bij werkelijk en plan hoort.\n• Stap 2: je ziet dat ze wisselen.\n• Stap 3: je laat de maker beide pagina’s zien en vraagt op alle pagina’s dezelfde vorm: werkelijk gevuld, plan omlijnd.\nDe cijfers blijven zoals ze zijn.',
           },
           ask: ['r5', 'c0', 'c1'],
         },
@@ -251,7 +251,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Verzonnen voorbeeld. De onderhoudsdienst van een netbeheerder had in maart een plan van 50 duizend euro en gaf 56 duizend uit.\n\nStap 1: verschil = werkelijk min plan = 56 min 50 = plus 6 duizend. Stap 2: meer kosten is slecht, dus rood, met het woord “slecht”. Stap 3: het programma toont erbij 12 procent boven plan. Die deling hoef je niet zelf te doen.\n\nIn februari was het verschil min 2: minder uitgegeven dan gepland, dus “goed”. Beide woorden zeggen alleen hoe de maand tegenover het plan staat. Een oorzaak zoek je nog niet.',
+            text: 'Verzonnen voorbeeld. De onderhoudsdienst van een netbeheerder had in maart een plan van 50 duizend euro en gaf 56 duizend uit.\n• Stap 1: verschil = werkelijk min plan = 56 min 50 = plus 6 duizend.\n• Stap 2: meer kosten is slecht, dus rood, met het woord “slecht”.\n• Stap 3: het programma toont erbij 12 procent boven plan. Die deling hoef je niet zelf te doen.\n\nIn februari was het verschil min 2: minder uitgegeven dan gepland, dus “goed”. Beide woorden zeggen alleen hoe de maand tegenover het plan staat. Een oorzaak zoek je nog niet.',
           },
           ask: ['r2', 'r3', 'c0'],
         },
@@ -405,7 +405,7 @@ export default {
           title: 'Drie keuzes',
           teach: [
             'Er zijn grofweg drie keuzes. Een gepubliceerde standaard, zoals IBCS (International Business Communication Standards), een openbare afspraak over hoe zakelijke rapporten eruitzien. Sinds juni 2026 is er ook een ISO-norm, ISO 24896, voor notatie in bedrijfsrapportages, gebaseerd op IBCS. Een huisregel op één pagina: je eigen korte afspraak. Of de instelling van het programma zoals die is: de standaardinstelling.',
-            'In de tabel zie je per keuze wat ze levert en kost. Gepubliceerde standaard: al uitgewerkt, kost leertijd. Huisregel op één pagina: kort en eigen, maar het kost onderhoud: iemand moet het bijhouden, en buiten het bedrijf kent niemand het. Instelling van het programma: meteen klaar, maar je krijgt wisselende vormen, omdat een programma vaak kleuren geeft op volgorde van de reeksen.',
+            'In de tabel zie je per keuze wat ze levert en kost.\n• Gepubliceerde standaard: al uitgewerkt, kost leertijd.\n• Huisregel op één pagina: kort en eigen, maar het kost onderhoud: iemand moet het bijhouden, en buiten het bedrijf kent niemand het.\n• Instelling van het programma: meteen klaar, maar je krijgt wisselende vormen, omdat een programma vaak kleuren geeft op volgorde van de reeksen.',
           ],
           why: [
             'Drie keuzes met elk een prijs maken het gesprek concreet; “we moeten iets standaardiseren” doet dat niet.',
@@ -665,7 +665,7 @@ export default {
           simpler: ['Een monteur belooft dat hij de lekkende kraan vervangt en dat ze daarna dicht blijft. Hij belooft niet dat je waterrekening halveert.'],
           example: {
             kind: 'faded',
-            text: 'Verzonnen voorbeeld. De afdeling klantaanvragen van een netbeheerder. Rapport A: een dik maandpakket, bijgehouden door iemand die vertrekt. Rapport B: het weekoverzicht met open aanvragen, elke maandag gebruikt, de teamleider wil het. Rapport C: een lijst waarin medewerkers één aanvraag opzoeken.',
+            text: 'Verzonnen voorbeeld. De afdeling klantaanvragen van een netbeheerder.\n• Rapport A: een dik maandpakket, bijgehouden door iemand die vertrekt.\n• Rapport B: het weekoverzicht met open aanvragen, elke maandag gebruikt, de teamleider wil het.\n• Rapport C: een lijst waarin medewerkers één aanvraag opzoeken.',
             ask: 'Met welk rapport begin je en wat doe je met de andere twee?',
             reveal: 'Begin met B: wekelijks gebruik en een eigenaar die wil. A wacht tot er een nieuwe eigenaar is. C blijft een tabel: daar zoekt men losse aanvragen op; neem alleen de vaste namen en tekens over. Leg dit voor aan het afdelingshoofd, met je projectleider, en zeg wat je niet belooft.',
           },

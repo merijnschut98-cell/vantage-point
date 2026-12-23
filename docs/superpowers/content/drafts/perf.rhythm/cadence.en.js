@@ -206,7 +206,7 @@ export default {
           id: 'often',
           title: 'How often?',
           teach: [
-            'Build a review cascade: a chain of short meetings that feed each other. Daily or weekly at team level, about 15 minutes standing at the board; weekly or every two weeks at department level; monthly for management. The same definitions all the way up.\n\nEscalation is how the levels connect: a problem a team can’t solve goes up one level, with a date by which a decision comes back down. The daily ladder in a plant is in Land (Tiered meetings and escalation).',
+            'Build a review cascade: a chain of short meetings that feed each other.\n• Daily or weekly at team level, about 15 minutes standing at the board\n• Weekly or every two weeks at department level\n• Monthly for management.\nThe same definitions all the way up.\n\nEscalation is how the levels connect: a problem a team can’t solve goes up one level, with a date by which a decision comes back down. The daily ladder in a plant is in Land (Tiered meetings and escalation).',
             'Fit the frequency to the number.\n\nDaily for what changes daily, such as jobs started or breakdowns. Monthly for slow numbers, such as cost per connection or customer satisfaction. Looking at a slow number every day only produces noise and frustration.\n\nA rule of thumb: review a number about as often as it can really change and someone can act on it.',
           ],
           why: [
@@ -237,7 +237,7 @@ export default {
           id: 'chair',
           title: 'Who chairs?',
           teach: [
-            'Design for your exit from day one. A line manager chairs from the start; you coach from the side, then step back. That gradual handover to the people who run the work is the real deliverable.\n\nA line manager runs the daily work, such as a production chief. Coaching means watching along and talking afterwards about what can go better.',
+            'Design for your exit from day one. A line manager chairs as early as possible, preferably from the first meeting; you open the first few at most. You coach from the side, then step back. That gradual handover to the people who run the work is the real deliverable.\n\nA line manager runs the daily work, such as a production chief. Coaching means watching along and talking afterwards about what can go better.',
             'The data refreshes without you: no spreadsheet only you can update. Leave a one-page description of who, when, which numbers and how problems go up. Check after you leave whether the meetings still happen.',
           ],
           why: [
@@ -250,7 +250,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Made-up example of putting things right. At a parts manufacturer you set up a weekly KPI review. You have chaired it yourself for eight weeks and you update the spreadsheet every Monday morning. That is not how it should be: the production manager should have chaired from the start. He attends and is happy as it is. Your contract ends in four weeks.\n\nYou hand over in steps. Week 1: the production manager chairs and you sit next to him. Week 2: you only attend. Weeks 3 and 4: you stay away and ask afterwards how it went.\n\nYou move the data refresh to an automatic export, or to the planner who owns the source, and test it while you’re still there. You write the one-pager. And you agree with the sponsor on a check four and twelve weeks after you leave. How results are kept up after a project is in Land (Sustaining results).',
+            text: 'Made-up example of putting things right. At a parts manufacturer you set up a weekly KPI review. You have chaired it yourself for eight weeks and you update the spreadsheet every Monday morning. That is not how it should be: the production manager should have chaired from the start. He attends and is happy as it is. Your contract ends in four weeks.\n\nYou hand over in steps.\n• Week 1: the production manager chairs and you sit next to him.\n• Week 2: you only attend.\n• Weeks 3 and 4: you stay away and ask afterwards how it went.\n\nYou move the data refresh to an automatic export, or to the planner who owns the source, and test it while you’re still there. You write the one-pager. And you agree with the sponsor on a check four and twelve weeks after you leave. How results are kept up after a project is in Land (Sustaining results).',
           },
           ask: ['r0', 'c2', 'c4'],
         },
@@ -258,7 +258,7 @@ export default {
           id: 'stops',
           title: 'How you see it stopping',
           teach: [
-            'What you see when it fails: meetings cancelled “just this once” in busy weeks, then for good; the same action carried over for six weeks; a board kept up by one enthusiast who then goes on holiday.\n\nCount the cost honestly: minutes, people and times a week. The meeting must bring more than that time is worth.\n\nA sharp question for the owner: “If I don’t show up next week, will this meeting happen?”',
+            'What you see when it fails:\n• Meetings cancelled “just this once” in busy weeks, then for good\n• The same action carried over for six weeks\n• A board kept up by one enthusiast who then goes on holiday.\n\nCount the cost honestly: minutes, people and times a week. The meeting must bring more than that time is worth.\n\nA sharp question for the owner: “If I don’t show up next week, will this meeting happen?”',
           ],
           why: ['These signs come before the real stop. If you see them in time, you can still adjust with the owner.'],
           simpler: ['Think of a small sports group. First one person skips once, then half of them, and one day nobody comes. Whoever sees the first skip can still do something.'],

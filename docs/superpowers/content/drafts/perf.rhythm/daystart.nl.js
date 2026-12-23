@@ -321,7 +321,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Verzonnen situatie. Bij een onderdelenfabriek leid jij deze weken de dagstart, tot teamleider Sara, die erbij staat, het overneemt. Halverwege begint Henk, al twintig jaar operator, uitgebreid over de planning die “nooit deugt”. Anderen knikken mee.',
+        scene: 'Verzonnen situatie. Bij een onderdelenfabriek leid jij de eerste keren de dagstart, tot teamleider Sara, die erbij staat, het overneemt. Halverwege begint Henk, al twintig jaar operator, uitgebreid over de planning die “nooit deugt”. Anderen knikken mee.',
         ask: 'Wat zeg je?',
         model: 'Henk, ik hoor dat de planning jullie dwarszit, en dat wil ik niet wegwuiven. Wat gaat daardoor vandaag mis? … Oké. De rest is groter dan deze tien minuten. Kunnen jij, Sara en de planner daar om tien uur voor gaan zitten? Dan nu: wie heeft er vandaag hulp nodig?',
         rubric: [
@@ -395,7 +395,7 @@ export default {
             kind: 'faded',
             text: 'Verzonnen voorbeeld. Dagstart van een onderhoudsploeg in een groot kantoor. Dit komt langs:\nA. Een trapleuning zit los.\nB. De lamp boven de balie knippert.\nC. De liftfirma reageert al een week niet.\nD. De klacht over tocht is er voor de derde keer en niemand weet waardoor.\nE. Gisteren bleef één klus liggen door een wolkbreuk.\nF. Een huurder wil dat de ploeg ook dozen gaat verhuizen.\nG. De zekeringen zijn op.\nH. Iemand vindt de nieuwe koffie niet lekker.',
             ask: 'Welke weg krijgt elk probleem?',
-            reveal: 'A: eerst veilig maken: afzetten, en dan meteen repareren. B en G: nu fixen, met een naam en een tijd. C en F: een laag hoger, want over het contract en de taken van de ploeg beslist het team niet. D: erna, met twee. E: nu fixen: de klus opnieuw inplannen en de reden noteren. H: laten, en zeggen dat het hier niet thuishoort.',
+            reveal: '• A: eerst veilig maken: afzetten, en dan meteen repareren.\n• B en G: nu fixen, met een naam en een tijd.\n• C en F: een laag hoger, want over het contract en de taken van de ploeg beslist het team niet.\n• D: erna, met twee.\n• E: nu fixen: de klus opnieuw inplannen en de reden noteren.\n• H: laten, en zeggen dat het hier niet thuishoort.',
           },
           ask: ['r2', 'c0', 'c1'],
         },

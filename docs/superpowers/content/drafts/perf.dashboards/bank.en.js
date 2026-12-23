@@ -97,7 +97,7 @@ export default {
       answer: '“Put it back, even if that makes the screen fuller.”',
       why: 'What the meeting needs every time sits on the first screen. A calmer screen does not help if people must click through every morning. An alert is for one person who has to act now.',
     }),
-    q('b9', 'decisions', 4, 'owner', 'Where a Dutch company has a works council, the council usually has a right of consent over arrangements for systems that can be used to follow employees\' attendance, behaviour or performance (Works Councils Act, article 27).', {
+    q('b9', 'decisions', 4, 'owner', 'Where a Dutch company has a works council, the council usually has a right of consent over arrangements for systems that can be used to follow employees’ attendance, behaviour or performance (Works Councils Act, article 27).', {
       q: 'A client wants a screen with log-in times per employee. “It is not meant to check on them,” he says. What is right?',
       options: [
         'Tell your project lead that no consent is needed, as it is not a check',

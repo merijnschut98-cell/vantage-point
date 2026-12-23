@@ -219,7 +219,7 @@ export default {
           id: 'hour',
           title: 'Het uur erna',
           teach: [
-            'Na het slechte nieuws komt één zin als eerste reactie; die staat in de les Psychologische veiligheid opbouwen. Daarna zeg je drie dingen: wat er nu gebeurt, wie het van jou hoort en wanneer hij iets terughoort. En dan doe je dat. Tot slot moet je terugkoppelen wat eruit kwam.\n\nAls consultant besluit je niet. Zeg wie dat wel doet, bijvoorbeeld de teamleider, en overleg bij twijfel met je eigen projectleider. Reageert een leidinggevende slecht op rood? Zie de les De leidinggevende coachen in het overleg.',
+            'Na het slechte nieuws komt één zin als eerste reactie; die staat in de les Psychologische veiligheid opbouwen. Daarna zeg je drie dingen: wat er nu gebeurt, wie het van jou hoort en wanneer hij iets terughoort. En dan doe je dat. Tot slot moet je terugkoppelen wat eruit kwam.\n\nAls consultant besluit je niet. Zeg wie dat wel doet, bijvoorbeeld de teamleider, en overleg bij twijfel met je eigen projectleider. Reageert een leidinggevende slecht op rood? Dat hoort bij de module Gesprekken over prestaties.',
           ],
           why: [
             'Wie iets meldt en niets terughoort, meldt de volgende keer niet. Het uur erna is dus het bewijs.',
@@ -409,9 +409,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Dit voorbeeld is verzonnen. Op één dag hoor je dit: een monteur zegt dat een beschermkap van een machine is gehaald en dat de machine draait. Een operator vermoedt dat uren worden geschreven die niet zijn gewerkt. Een planner vertelt dat een collega opmerkingen maakt over haar lichaam. Een lasser vindt het nieuwe bord onhandig. Een teamleider zegt dat een order later wordt en dat hij de klant zelf vrijdag belt.',
+            text: 'Dit voorbeeld is verzonnen. Op één dag hoor je dit:\n• Een monteur zegt dat een beschermkap van een machine is gehaald en dat de machine draait.\n• Een operator vermoedt dat uren worden geschreven die niet zijn gewerkt.\n• Een planner vertelt dat een collega opmerkingen maakt over haar lichaam.\n• Een lasser vindt het nieuwe bord onhandig.\n• Een teamleider zegt dat een order later wordt en dat hij de klant zelf vrijdag belt.',
             ask: 'Bepaal voor elk van de vijf wie het hoort, of de naam meegaat en wanneer je iets doet.',
-            reveal: 'De kap: meteen naar de leidinggevende op de vloer, zodat de machine stopt. Je zegt de monteur dat je dat doet en licht daarna je projectleider in. De uren: alleen je eigen projectleider, niet zelf uitzoeken. De opmerkingen: luisteren, de vertrouwenspersoon noemen, of HR als die er niet is. De planner kiest zelf de volgende stap. Het bord: als hij het goed vindt, neem je het onderwerp mee naar wie over het bord gaat, zonder naam. De order: de teamleider heeft het in handen; jij doet niets, behalve het onthouden.',
+            reveal: '• De kap: meteen naar de leidinggevende op de vloer, zodat de machine stopt. Je zegt de monteur dat je dat doet en licht daarna je projectleider in.\n• De uren: alleen je eigen projectleider, niet zelf uitzoeken.\n• De opmerkingen: luisteren, de vertrouwenspersoon noemen, of HR als die er niet is. De planner kiest zelf de volgende stap.\n• Het bord: als hij het goed vindt, neem je het onderwerp mee naar wie over het bord gaat, zonder naam.\n• De order: de teamleider heeft het in handen; jij doet niets, behalve het onthouden.',
           },
           ask: ['r4', 'c2', 'c3'],
         },
@@ -589,7 +589,7 @@ export default {
           id: 'advice',
           title: 'Doorgaan, kleiner of nog niet',
           teach: [
-            'Sluit af met een advies aan je eigen projectleider: doorgaan, kleiner of nog niet. Zet er twee dingen bij die je zag, als waarneming en niet als oordeel over mensen. Je beslist niet alleen. Hoe een leidinggevende op rood kan reageren, staat in de les De leidinggevende coachen in het overleg.\n\nHet advies heeft drie stappen:\nWat je zag, twee dingen.\nJe keuze: doorgaan, kleiner of nog niet.\nVoorleggen aan je eigen projectleider.',
+            'Sluit af met een advies aan je eigen projectleider: doorgaan, kleiner of nog niet. Zet er twee dingen bij die je zag, als waarneming en niet als oordeel over mensen. Je beslist niet alleen. Hoe een leidinggevende op rood kan reageren, hoort bij de module Gesprekken over prestaties.\n\nHet advies heeft drie stappen:\nWat je zag, twee dingen.\nJe keuze: doorgaan, kleiner of nog niet.\nVoorleggen aan je eigen projectleider.',
           ],
           why: [
             'Met waarnemingen kan je projectleider het gesprek met de klant voeren. Een oordeel over de baas maakt dat moeilijk.',

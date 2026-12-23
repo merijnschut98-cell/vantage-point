@@ -222,7 +222,7 @@ export default {
           title: 'An honest no is a gain',
           teach: [
             'Make it easy to say no now: “If it doesn’t fit, I’d rather hear it now than on Thursday.” A no now leaves time for another day or another way. Keeping quiet and not delivering leaves none.',
-            'If he says no, ask what would work. Do not push until he says yes after all: that yes will not hold. More on saying no is in Negotiating and holding your ground.',
+            'If he says no, ask what would work. Do not push until he says yes after all: that yes will not hold. More on saying no is in Negotiating and holding your ground (Saying no and offering a trade).',
           ],
           why: [
             'Someone who has to say yes to get rid of you will not do it. The agreement then exists only on paper.',

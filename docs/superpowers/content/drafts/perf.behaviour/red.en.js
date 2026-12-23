@@ -219,7 +219,7 @@ export default {
           id: 'hour',
           title: 'The hour after',
           teach: [
-            'After the bad news comes one sentence as a first reaction; that is in the lesson Building psychological safety. Then you say three things: what happens now, who will hear it from you and when he hears back. And then you do it. Then you report back what happened.\n\nAs a consultant you do not decide. Say who does, for instance the team leader, and talk to your own project lead if in doubt. Does a manager react badly to red? See the lesson Coaching the leader in the review.',
+            'After the bad news comes one sentence as a first reaction; that is in the lesson Building psychological safety. Then you say three things: what happens now, who will hear it from you and when he hears back. And then you do it. Then you report back what happened.\n\nAs a consultant you do not decide. Say who does, for instance the team leader, and talk to your own project lead if in doubt. Does a manager react badly to red? That belongs to the module The conversations.',
           ],
           why: [
             'Someone who reports something and hears nothing back will not report next time. So the hour after is the proof.',
@@ -409,9 +409,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'This example is made up. In one day you hear this: a technician says a guard has been taken off a machine and the machine is running. An operator suspects that hours are being booked that were not worked. A planner says a colleague makes remarks about her body. A welder finds the new board awkward. A team leader says an order will be late and that he will phone the customer himself on Friday.',
+            text: 'This example is made up. In one day you hear this:\n• A technician says a guard has been taken off a machine and the machine is running.\n• An operator suspects that hours are being booked that were not worked.\n• A planner says a colleague makes remarks about her body.\n• A welder finds the new board awkward.\n• A team leader says an order will be late and that he will phone the customer himself on Friday.',
             ask: 'For each of the five, decide who hears it, whether the name goes along and when you act.',
-            reveal: 'The guard: straight to the supervisor on the floor, so that the machine stops. You tell the technician you are doing so, and then tell your project lead. The hours: only your own project lead, no digging of your own. The remarks: listen, name the confidential adviser, or HR if there is none. The planner herself chooses the next step. The board: if he agrees, take the topic to whoever runs the board, without his name. The order: the team leader has it in hand; you do nothing but remember it.',
+            reveal: '• The guard: straight to the supervisor on the floor, so that the machine stops. You tell the technician you are doing so, and then tell your project lead.\n• The hours: only your own project lead, no digging of your own.\n• The remarks: listen, name the confidential adviser, or HR if there is none. The planner herself chooses the next step.\n• The board: if he agrees, take the topic to whoever runs the board, without his name.\n• The order: the team leader has it in hand; you do nothing but remember it.',
           },
           ask: ['r4', 'c2', 'c3'],
         },
@@ -589,7 +589,7 @@ export default {
           id: 'advice',
           title: 'Go, go smaller or not yet',
           teach: [
-            'Finish with advice to your own project lead: go, go smaller or not yet. Add two things you saw, as observations and not as judgements of people. You do not decide alone. How a manager can react to red is in the lesson Coaching the leader in the review.\n\nThe advice has three steps:\nWhat you saw, two things.\nYour choice: go, go smaller or not yet.\nPut it to your own project lead.',
+            'Finish with advice to your own project lead: go, go smaller or not yet. Add two things you saw, as observations and not as judgements of people. You do not decide alone. How a manager can react to red belongs to the module The conversations.\n\nThe advice has three steps:\nWhat you saw, two things.\nYour choice: go, go smaller or not yet.\nPut it to your own project lead.',
           ],
           why: [
             'With observations your project lead can hold the talk with the client. A judgement about the boss makes that hard.',

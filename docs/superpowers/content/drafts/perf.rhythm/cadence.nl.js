@@ -205,7 +205,7 @@ export default {
           id: 'often',
           title: 'Hoe vaak?',
           teach: [
-            'Bouw een overlegstructuur (review cascade): een keten van korte overleggen die elkaar voeden. Dagelijks of wekelijks op teamniveau, zo’n 15 minuten staand aan het bord; wekelijks of tweewekelijks op afdelingsniveau; maandelijks voor het management. Dezelfde definities van onder tot boven.\n\nEscaleren verbindt de niveaus: een probleem dat een team niet kan oplossen gaat een niveau omhoog, met een datum waarop er een besluit terugkomt. De dagelijkse ladder in een fabriek staat in Landen (Getrapt overleg en escaleren).',
+            'Bouw een overlegstructuur (review cascade): een keten van korte overleggen die elkaar voeden.\n• Dagelijks of wekelijks op teamniveau, zo’n 15 minuten staand aan het bord\n• Wekelijks of tweewekelijks op afdelingsniveau\n• Maandelijks voor het management.\nDezelfde definities van onder tot boven.\n\nEscaleren verbindt de niveaus: een probleem dat een team niet kan oplossen gaat een niveau omhoog, met een datum waarop er een besluit terugkomt. De dagelijkse ladder in een fabriek staat in Landen (Getrapt overleg en escaleren).',
             'Laat de frequentie passen bij het cijfer.\n\nDagelijks voor wat dagelijks verandert, zoals gestarte klussen of storingen. Maandelijks voor trage cijfers, zoals kosten per aansluiting of klanttevredenheid. Een traag cijfer elke dag bekijken levert alleen ruis en frustratie op.\n\nEen vuistregel: bekijk een cijfer ongeveer zo vaak als het echt kan veranderen en iemand erop kan handelen.',
           ],
           why: [
@@ -236,7 +236,7 @@ export default {
           id: 'chair',
           title: 'Wie zit voor?',
           teach: [
-            'Ontwerp vanaf dag één voor je vertrek. Een lijnmanager zit vanaf het begin voor; jij coacht vanaf de zijlijn en stapt dan terug. Die geleidelijke overdracht aan de mensen die het werk draaien, is het echte resultaat.\n\nEen lijnmanager stuurt het dagelijkse werk aan, zoals een productiechef. Coachen is meekijken en na afloop bespreken wat beter kan.',
+            'Ontwerp vanaf dag één voor je vertrek. Een lijnmanager zit zo vroeg mogelijk voor, liefst vanaf het eerste overleg; jij opent hooguit de eerste keren. Je coacht vanaf de zijlijn en stapt dan terug. Die geleidelijke overdracht aan de mensen die het werk draaien, is het echte resultaat.\n\nEen lijnmanager stuurt het dagelijkse werk aan, zoals een productiechef. Coachen is meekijken en na afloop bespreken wat beter kan.',
             'De data ververst zonder jou: geen spreadsheet die alleen jij kunt bijwerken. Laat een beschrijving van één pagina achter: wie, wanneer, welke cijfers en hoe problemen omhoog gaan. Check na je vertrek of de overleggen nog plaatsvinden.',
           ],
           why: [
@@ -249,7 +249,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Verzonnen voorbeeld van herstellen. Bij een onderdelenfabrikant heb je een wekelijks KPI-overleg opgezet. Je zit het zelf al acht weken voor en werkt elke maandagochtend de spreadsheet bij. Zo hoort het niet: de productiemanager had vanaf het begin moeten voorzitten. Hij is erbij en vindt het wel goed zo. Over vier weken loopt je opdracht af.\n\nJe draagt in stappen over. Week 1: de productiemanager zit voor en jij zit naast hem. Week 2: je bent er alleen bij. Week 3 en 4: je blijft weg en vraagt achteraf hoe het ging.\n\nJe legt het verversen van de data bij een automatische export, of bij de planner die eigenaar is van de bron, en test dat terwijl je er nog bent. Je schrijft de beschrijving van één pagina. En je spreekt met de sponsor een check af vier en twaalf weken na je vertrek. Hoe je resultaten na een project vasthoudt, staat in Landen (Resultaten vasthouden).',
+            text: 'Verzonnen voorbeeld van herstellen. Bij een onderdelenfabrikant heb je een wekelijks KPI-overleg opgezet. Je zit het zelf al acht weken voor en werkt elke maandagochtend de spreadsheet bij. Zo hoort het niet: de productiemanager had vanaf het begin moeten voorzitten. Hij is erbij en vindt het wel goed zo. Over vier weken loopt je opdracht af.\n\nJe draagt in stappen over.\n• Week 1: de productiemanager zit voor en jij zit naast hem.\n• Week 2: je bent er alleen bij.\n• Week 3 en 4: je blijft weg en vraagt achteraf hoe het ging.\n\nJe legt het verversen van de data bij een automatische export, of bij de planner die eigenaar is van de bron, en test dat terwijl je er nog bent. Je schrijft de beschrijving van één pagina. En je spreekt met de sponsor een check af vier en twaalf weken na je vertrek. Hoe je resultaten na een project vasthoudt, staat in Landen (Resultaten vasthouden).',
           },
           ask: ['r0', 'c2', 'c4'],
         },
@@ -257,7 +257,7 @@ export default {
           id: 'stops',
           title: 'Waaraan je ziet dat het stopt',
           teach: [
-            'Wat je ziet als het misgaat: overleggen die in drukke weken “één keertje” vervallen, en dan voorgoed; dezelfde actie die zes weken wordt doorgeschoven; een bord dat één enthousiasteling bijhoudt, die dan op vakantie gaat.\n\nReken de kosten eerlijk uit: minuten, mensen en keren per week. Het overleg moet meer opleveren dan die tijd waard is.\n\nEen scherpe vraag aan de eigenaar: “Als ik volgende week niet kom, gaat dit overleg dan door?”',
+            'Wat je ziet als het misgaat:\n• Overleggen die in drukke weken “één keertje” vervallen, en dan voorgoed\n• Dezelfde actie die zes weken wordt doorgeschoven\n• Een bord dat één enthousiasteling bijhoudt, die dan op vakantie gaat.\n\nReken de kosten eerlijk uit: minuten, mensen en keren per week. Het overleg moet meer opleveren dan die tijd waard is.\n\nEen scherpe vraag aan de eigenaar: “Als ik volgende week niet kom, gaat dit overleg dan door?”',
           ],
           why: ['Deze tekenen komen eerder dan het echte stoppen. Zie je ze op tijd, dan kun je met de eigenaar nog bijsturen.'],
           simpler: ['Denk aan een sportgroepje. Eerst slaat iemand een keer over, dan de helft, en op een dag komt niemand meer. Wie het eerste overslaan ziet, kan nog iets doen.'],

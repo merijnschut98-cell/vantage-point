@@ -24,7 +24,7 @@ export default {
           id: 'kinds',
           title: 'Four kinds of number',
           teach: [
-            'Reports mostly hold four kinds of number. Actual: what really happened. Plan: what you set out to reach beforehand (sometimes called budget). Last year: what really happened in the same period a year earlier. Forecast: what you now think is going to happen.\n\nActual and last year have been measured. Plan and forecast have not: the plan was thought up beforehand, the forecast is an estimate made now.',
+            'Reports mostly hold four kinds of number.\n• Actual: what really happened.\n• Plan: what you set out to reach beforehand (sometimes called budget).\n• Last year: what really happened in the same period a year earlier.\n• Forecast: what you now think is going to happen.\n\nActual and last year have been measured. Plan and forecast have not: the plan was thought up beforehand, the forecast is an estimate made now.',
           ],
           why: ['A reader weighs a measured number differently from a wish or an estimate. So they need to see at a glance which one is in front of them.'],
           simpler: ['Think of a walk. What you have walked, what you meant to walk, what you walked last time and where you think you will end up: four different distances.'],
@@ -72,7 +72,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Made-up example. A parts manufacturer has a monthly report. On page 1 (deliveries) actual is filled and plan outlined. On page 2 (repairs) it is the other way round.\n\nStep 1: for each page you find which look goes with actual and which with plan. Step 2: you see that they swap. Step 3: you show the maker both pages and ask for the same look on every page: actual filled, plan outlined. The numbers stay as they are.',
+            text: 'Made-up example. A parts manufacturer has a monthly report. On page 1 (deliveries) actual is filled and plan outlined. On page 2 (repairs) it is the other way round.\n• Step 1: for each page you find which look goes with actual and which with plan.\n• Step 2: you see that they swap.\n• Step 3: you show the maker both pages and ask for the same look on every page: actual filled, plan outlined.\nThe numbers stay as they are.',
           },
           ask: ['r5', 'c0', 'c1'],
         },
@@ -251,7 +251,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Made-up example. The maintenance department of a grid operator had a plan of 50 thousand euros for March and spent 56 thousand.\n\nStep 1: gap = actual minus plan = 56 minus 50 = plus 6 thousand. Step 2: more cost is bad, so red, with the word “bad”. Step 3: the software adds 12 percent above plan. You do not do that division yourself.\n\nIn February the gap was minus 2: less spent than planned, so “good”. Both words only say how the month stands against the plan. You do not look for a cause yet.',
+            text: 'Made-up example. The maintenance department of a grid operator had a plan of 50 thousand euros for March and spent 56 thousand.\n• Step 1: gap = actual minus plan = 56 minus 50 = plus 6 thousand.\n• Step 2: more cost is bad, so red, with the word “bad”.\n• Step 3: the software adds 12 percent above plan. You do not do that division yourself.\n\nIn February the gap was minus 2: less spent than planned, so “good”. Both words only say how the month stands against the plan. You do not look for a cause yet.',
           },
           ask: ['r2', 'r3', 'c0'],
         },
@@ -405,7 +405,7 @@ export default {
           title: 'Three choices',
           teach: [
             'Broadly there are three choices. A published standard, such as IBCS (International Business Communication Standards), a public agreement on what business reports look like. Since June 2026 there is also an ISO standard, ISO 24896, for notation in business reporting, based on IBCS. A one-page house rule: your own short agreement. Or the tool defaults.',
-            'The table shows what each choice gives and costs. Published standard: worked out already, costs learning time. One-page house rule: short and your own, but it takes upkeep: someone must maintain it, and nobody outside the company knows it. Tool defaults: ready at once, but looks differ from chart to chart, because a tool often hands out colours in the order of the series.',
+            'The table shows what each choice gives and costs.\n• Published standard: worked out already, costs learning time.\n• One-page house rule: short and your own, but it takes upkeep: someone must maintain it, and nobody outside the company knows it.\n• Tool defaults: ready at once, but looks differ from chart to chart, because a tool often hands out colours in the order of the series.',
           ],
           why: [
             'Three choices, each with a price, make the talk concrete; “we should standardise something” does not.',
@@ -665,7 +665,7 @@ export default {
           simpler: ['A plumber promises to replace the leaking tap and that it will stay shut afterwards. He does not promise your water bill will halve.'],
           example: {
             kind: 'faded',
-            text: 'Made-up example. The customer requests department of a grid operator. Report A: a thick monthly pack, kept by someone who is leaving. Report B: the weekly overview with open requests, used every Monday, the team lead wants it. Report C: a list in which staff look up a single request.',
+            text: 'Made-up example. The customer requests department of a grid operator.\n• Report A: a thick monthly pack, kept by someone who is leaving.\n• Report B: the weekly overview with open requests, used every Monday, the team lead wants it.\n• Report C: a list in which staff look up a single request.',
             ask: 'Which report do you start with and what do you do with the other two?',
             reveal: 'Start with B: used weekly and an owner who wants it. A waits until there is a new owner. C stays a table: people look up single requests there; take over only the fixed names and signs. Put this to the department head, with your project lead, and say what you do not promise.',
           },

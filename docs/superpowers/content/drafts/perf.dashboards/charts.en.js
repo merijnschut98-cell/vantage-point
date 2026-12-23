@@ -233,7 +233,7 @@ export default {
           simpler: ['It is like a room before and after tidying up: exactly the same things are in it, yet now you find what you need within seconds.'],
           example: {
             kind: 'worked',
-            text: 'Made-up example. A parts manufacturer wants to know which product groups are behind. The question: how do the groups do next to each other? The form: horizontal bars. The axis: from zero. The order: from high to low, so motors with 66 at the bottom. Title and labels: “On time per product group”, with the name and the value by each bar. A legend below it is then not needed.',
+            text: 'Made-up example. A parts manufacturer wants to know which product groups are behind.\n• The question: how do the groups do next to each other?\n• The form: horizontal bars.\n• The axis: from zero.\n• The order: from high to low, so motors with 66 at the bottom.\n• Title and labels: “On time per product group”, with the name and the value by each bar. A legend below it is then not needed.',
           },
           pictures: [{ id: 'perf.dashboards.clean.beforeafter', alt: 'Two bar charts of the same six product groups: first in no order with an axis from 60, then sorted from zero.' }],
           ask: ['r5'],
@@ -408,7 +408,7 @@ export default {
             kind: 'faded',
             text: 'Made-up example. A maintenance manager at a grid operator wants three things on his phone: this week\'s on-time delivery against the target, six areas over twelve weeks, and, in a list of thirty kinds of fault, which way they are heading.',
             ask: 'Which form do you choose for each wish, and what does he lose with it?',
-            reveal: 'This week against target: a bullet graph; he does not see the movement. Six areas: small multiples on the same scale; exact values sit one click deeper. Thirty kinds: a table with a sparkline per row and this week\'s number; he does not see the earlier level.',
+            reveal: '• This week against target: a bullet graph; he does not see the movement.\n• Six areas: small multiples on the same scale; exact values sit one click deeper.\n• Thirty kinds: a table with a sparkline per row and this week\'s number; he does not see the earlier level.',
           },
           ask: ['r3', 'c0'],
         },

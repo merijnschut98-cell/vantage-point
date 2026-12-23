@@ -352,7 +352,7 @@ export default {
       sayIt: 'Leg in 60 seconden uit hoe een bowlingkaart en sturen op uitzonderingen een maandoverleg kort en nuttig houden.',
       terms: [
         { term: 'Maandelijks prestatieoverleg', def: 'Het maandelijkse overleg van de plantmanager over trage cijfers en doorbraakdoelen: trends, besluiten, middelen.' },
-        { term: 'Actiegrens', def: 'De afgesproken waarde waarbij iemand iets doet.' }, { term: 'Bowlingkaart', def: 'Een tabel met één regel per doel en twaalf maandkolommen met plan en werkelijk, rood of groen gekleurd.' },
+        { term: 'Actiegrens', def: 'De afgesproken waarde waarbij iemand iets doet, los van het doel.' }, { term: 'Bowlingkaart', def: 'Een tabel met één regel per doel en twaalf maandkolommen met plan en werkelijk, rood of groen gekleurd.' },
         { term: 'Jaar tot nu toe', def: 'Het totaal of gemiddelde vanaf het begin van het jaar tot nu, vergeleken met het plan over dezelfde periode.' },
         { term: 'Sturen op uitzonderingen', def: 'Overlegtijd alleen besteden aan wat uit koers ligt, plus resultaten die te mooi lijken.' },
         { term: 'Tegenmaatregel', def: 'Een antwoord op één pagina op een rode regel die actie vraagt: gat, oorzaak, actie, eigenaar, datum en verwacht resultaat.' },
@@ -391,7 +391,7 @@ export default {
           id: 'numbers',
           title: 'Willen, verwachten, geven',
           teach: [
-            'Houd drie getallen uit elkaar. Wat we willen is het jaardoel: 1200. Wat we verwachten is waar we eerlijk geschat uitkomen: in dit tempo 940. Wat we erin geven, de inzet, is mensen en geld: nu vier ploegen.\n\nGeef je er meer in, dan schat je opnieuw. Het doel verandert daar niet van.\n\nSommige managementboeken raden aan ze nooit door elkaar te halen. Dat is een idee uit de praktijk, geen uitkomst van onderzoek. Een doel stel je op in de les “Doelen waar mensen in geloven”.',
+            'Houd drie getallen uit elkaar.\nWat we willen is het jaardoel: 1200.\nWat we verwachten is waar we eerlijk geschat uitkomen: in dit tempo 940.\nWat we erin geven, de inzet, is mensen en geld: nu vier ploegen.\n\nGeef je er meer in, dan schat je opnieuw. Het doel verandert daar niet van.\n\nSommige managementboeken raden aan ze nooit door elkaar te halen. Dat is een idee uit de praktijk, geen uitkomst van onderzoek. Een doel stel je op in de les “Doelen waar mensen in geloven”.',
             'De grafiek telt op vanaf januari. De doorgetrokken lijn is werkelijk, tot en met juni. De streepjeslijn is de verwachting: in dit tempo kom je op 940. De liggende lijn is het jaardoel, 1200. Tot nu toe kwamen er ongeveer 80 per maand bij. Voor het doel zijn er vanaf juli ruim 120 per maand nodig.',
           ],
           why: ['Zet je het doel als verwachting neer, dan ziet niemand meer dat er een gat is. Zet je de verwachting als doel neer, dan is de ambitie weg.', 'Met de verwachting als streepjeslijn naast het doel zie je het gat in één blik.'],
@@ -568,7 +568,7 @@ export default {
           title: 'Vijf vakjes per besluit',
           teach: [
             'Maak een lijst van de besluiten van vorig kwartaal. Elk besluit is een regel op de lijst, met vijf vakjes: Besluit, Wanneer en wie, Toen bekend, Verwacht en Tot nu toe. Zet bij Verwacht de verwachte uitkomst en wanneer die te zien zou zijn.\n\nHaal het uit de besluitenlijst van het team, waarin elk besluit meteen is genoteerd, en uit de notulen. Niet uit je geheugen. Zie Uitvoeren (Besluiten voor elkaar krijgen).',
-            'De tabel geeft een voorbeeld, met de vakjes onder elkaar. Extra controle op lijn 3. 14 april, kwaliteitschef. Toen bekend: zes klachten in maart. Verwacht: hoogstens drie in juni. Tot nu toe: zes in juni.\n\nStond er geen verwachting opgeschreven? Zeg dat eerlijk en verzin er achteraf geen. Schrijf voor het volgende besluit wel op wat je verwacht.',
+            'De tabel geeft een voorbeeld, met de vakjes onder elkaar.\nExtra controle op lijn 3.\n14 april, kwaliteitschef.\nToen bekend: zes klachten in maart.\nVerwacht: hoogstens drie in juni.\nTot nu toe: zes in juni.\n\nStond er geen verwachting opgeschreven? Zeg dat eerlijk en verzin er achteraf geen. Schrijf voor het volgende besluit wel op wat je verwacht.',
           ],
           why: [
             'Met dezelfde vakjes per besluit kun je ze later eerlijk naast elkaar leggen.',
@@ -583,7 +583,7 @@ export default {
             kind: 'faded',
             text: 'Verzonnen voorbeeld. In de notulen van 8 april staat: “De onderhoudschef zet vanaf mei een extra monteur in de nachtdienst. ’s Nachts wachten machines nu gemiddeld 50 minuten op hulp. Eind juni moet dat onder de 30 zijn.” Op 30 juni is het 35 minuten.',
             ask: 'Maak hier één besluit voor de lijst van, vakje voor vakje. Schrijf het op of zeg het hardop.',
-            reveal: 'Besluit: extra monteur in de nachtdienst. Wanneer en wie: 8 april, onderhoudschef. Toen bekend: ’s nachts 50 minuten wachten op hulp. Verwacht: onder de 30 minuten, eind juni. Tot nu toe: 35 minuten op 30 juni.\n\nHeb je “bijna gelukt” of “mislukt” opgeschreven? Haal dat weg. Het oordeel is aan het management.',
+            reveal: 'Besluit: extra monteur in de nachtdienst.\nWanneer en wie: 8 april, onderhoudschef.\nToen bekend: ’s nachts 50 minuten wachten op hulp.\nVerwacht: onder de 30 minuten, eind juni.\nTot nu toe: 35 minuten op 30 juni.\n\nHeb je “bijna gelukt” of “mislukt” opgeschreven? Haal dat weg. Het oordeel is aan het management.',
           },
           ask: ['r1', 'c0'],
         },

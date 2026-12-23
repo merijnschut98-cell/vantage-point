@@ -352,7 +352,7 @@ export default {
       sayIt: 'Explain in 60 seconds how a bowling chart and management by exception keep a monthly review short and useful.',
       terms: [
         { term: 'Monthly performance review', def: 'The plant manager’s monthly meeting on slow numbers and breakthrough objectives: trends, decisions, resources.' },
-        { term: 'Action line', def: 'The agreed value at which someone acts.' }, { term: 'Bowling chart', def: 'A table with one row per objective and twelve monthly columns of plan and actual, coloured red or green.' },
+        { term: 'Action line', def: 'The agreed value at which someone does something, separate from the target.' }, { term: 'Bowling chart', def: 'A table with one row per objective and twelve monthly columns of plan and actual, coloured red or green.' },
         { term: 'Year to date', def: 'The total or average from the start of the year up to now, compared with the plan for the same period.' },
         { term: 'Management by exception', def: 'Spending meeting time only on what is off track, plus results that look too good.' },
         { term: 'Countermeasure', def: 'A one-page response to a red row that needs action: gap, cause, action, owner, date and expected result.' },
@@ -391,7 +391,7 @@ export default {
           id: 'numbers',
           title: 'Want, expect, give',
           teach: [
-            'Keep three numbers apart. What we want is the year goal: 1200. What we expect, the forecast, is an honest estimate of where we end up: at this pace 940. What we give it, the resources, is people and money: four crews now.\n\nIf you give it more, you estimate again. That does not change the goal.\n\nSome management books advise never to mix them up. That is an idea from practice, not a research result. How you set a goal is in the lesson “Targets people believe”.',
+            'Keep three numbers apart.\nWhat we want is the year goal: 1200.\nWhat we expect, the forecast, is an honest estimate of where we end up: at this pace 940.\nWhat we give it, the resources, is people and money: four crews now.\n\nIf you give it more, you estimate again. That does not change the goal.\n\nSome management books advise never to mix them up. That is an idea from practice, not a research result. How you set a goal is in the lesson “Targets people believe”.',
             'The chart adds up from January. The solid line is actual, up to June. The dashed line is the forecast: at this pace you reach 940. The level line is the year goal, 1200. So far about 80 came in a month. The goal needs more than 120 a month from July.',
           ],
           why: ['Put the goal down as the forecast and nobody sees the gap any more. Put the forecast down as the goal and the ambition is gone.', 'With the forecast as a dashed line next to the goal, you see the gap at a glance.'],
@@ -568,7 +568,7 @@ export default {
           title: 'Five boxes per decision',
           teach: [
             'Make a list of last quarter’s decisions. Each decision is one row of the list, with five boxes: Decision, When and who, Known then, Expected and So far. Under Expected, put the expected result and when it should show.\n\nTake it from the team’s decision log, where each decision is noted at once, and from the minutes. Not from memory. See Run (Getting decisions made).',
-            'The table gives an example, with the boxes below each other. Extra check on line 3. 14 April, quality manager. Known then: six complaints in March. Expected: three at most in June. So far: six in June.\n\nNo expectation written down? Say so honestly and don’t make one up afterwards. Do write down what you expect for the next decision.',
+            'The table gives an example, with the boxes below each other.\nExtra check on line 3.\n14 April, quality manager.\nKnown then: six complaints in March.\nExpected: three at most in June.\nSo far: six in June.\n\nNo expectation written down? Say so honestly and don’t make one up afterwards. Do write down what you expect for the next decision.',
           ],
           why: [
             'With the same boxes for each decision you can fairly lay them side by side later.',
@@ -583,7 +583,7 @@ export default {
             kind: 'faded',
             text: 'Made-up example. The minutes of 8 April say: “From May the head of maintenance puts an extra fitter on the night shift. At night machines now wait 50 minutes for help on average. By the end of June that must be under 30.” On 30 June it is 35 minutes.',
             ask: 'Turn this into one decision for the list, box by box. Write it down or say it aloud.',
-            reveal: 'Decision: extra fitter on the night shift. When and who: 8 April, head of maintenance. Known then: 50 minutes’ wait for help at night. Expected: under 30 minutes, end of June. So far: 35 minutes on 30 June.\n\nDid you write “nearly there” or “failed”? Take it out. The verdict is up to the managers.',
+            reveal: 'Decision: extra fitter on the night shift.\nWhen and who: 8 April, head of maintenance.\nKnown then: 50 minutes’ wait for help at night.\nExpected: under 30 minutes, end of June.\nSo far: 35 minutes on 30 June.\n\nDid you write “nearly there” or “failed”? Take it out. The verdict is up to the managers.',
           },
           ask: ['r1', 'c0'],
         },
