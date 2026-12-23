@@ -34,10 +34,10 @@ export default {
   'perf.dashboards.question.pick': {
     kind: 'chart', small: true, title: L('Which chart answers it?', 'Welke grafiek geeft antwoord?'), axis: { min: 0, max: 40, step: 20 },
     panels: [
-      { title: L('A'), type: 'line', x: { labels: months }, series: [s('solid', reports, nv)] },
+      { title: L('A'), type: 'bars', x: { labels: groups([['cable', 'kabel'], ['box', 'kast'], ['meter', 'meter']]) }, series: [s('solid', reports, [38, 29, 20])] },
       { title: L('B'), type: 'bars', x: { labels: groups([['North', 'Noord'], ['West', 'West'], ['South', 'Zuid'], ['East', 'Oost']]) }, series: [s('solid', reports, [26, 23, 21, 17])] },
       { title: L('C'), type: 'columns', x: { labels: months }, series: [s('solid', reports, sv)] },
-      { title: L('D'), type: 'bars', x: { labels: groups([['cable', 'kabel'], ['box', 'kast'], ['meter', 'meter']]) }, series: [s('solid', reports, [38, 29, 20])] },
+      { title: L('D'), type: 'line', x: { labels: months }, series: [s('solid', reports, nv)] },
     ],
   },
   // perf.dashboards.clean, part "zero", question only: two bars on a cut axis
@@ -51,22 +51,26 @@ export default {
     kind: 'chart', type: 'bars', title: L('On time per product group', 'Op tijd per productgroep'),
     panels: [
       {
-        title: L('Before: no order, axis from 60', 'Voor: door elkaar, as vanaf 60'), cut: true, axis: { min: 60, max: 100, step: 10, unit: pct },
+        title: L('First: no order, axis from 60', 'Eerst: door elkaar, as vanaf 60'), cut: true, axis: { min: 60, max: 100, step: 10, unit: pct },
         x: { labels: groups([['pumps', 'pompen'], ['valves', 'kleppen'], ['motors', 'motoren'], ['shafts', 'assen'], ['frames', 'frames'], ['bearings', 'lagers']]) },
         series: [s('solid', onTime, [72, 88, 66, 91, 79, 84])],
       },
       {
-        title: L('After: sorted, from zero', 'Na: gesorteerd, vanaf nul'), axis: { min: 0, max: 100, step: 25, unit: pct },
+        title: L('Then: sorted, from zero', 'Daarna: gesorteerd, vanaf nul'), axis: { min: 0, max: 100, step: 25, unit: pct },
         x: { labels: groups([['shafts', 'assen'], ['valves', 'kleppen'], ['bearings', 'lagers'], ['frames', 'frames'], ['pumps', 'pompen'], ['motors', 'motoren']]) },
         series: [s('solid', onTime, [91, 88, 84, 79, 72, 66])],
       },
     ],
   },
-  // perf.dashboards.dense, part "bullet": stand-in for a bullet graph (the ranges are in the text)
+  // perf.dashboards.dense, part "bullet": stand-in for a bullet graph (limit lines where fair and good start)
   'perf.dashboards.dense.target': {
     kind: 'chart', type: 'bars', title: L('One number against its target', 'Eén cijfer tegen het doel'),
     x: { labels: [L('this week', 'deze week')] }, axis: { min: 0, max: 100, step: 25, unit: pct },
-    refs: [{ role: 'target', at: 90, label: L('target', 'doel') }],
+    refs: [
+      { role: 'limit', at: 75, label: L('start of fair', 'begin matig') },
+      { role: 'limit', at: 85, label: L('start of good', 'begin goed') },
+      { role: 'target', at: 90, label: L('target', 'doel') },
+    ],
     series: [s('solid', L('actual', 'werkelijk'), [82])],
   },
   // perf.dashboards.dense, part "multiples": six teams on one scale
@@ -98,17 +102,18 @@ export default {
     kind: 'chart', type: 'bars', title: L('72 and 75, drawn twice', '72 en 75, twee keer getekend'),
     x: { labels: [L('supplier A', 'leverancier A'), L('supplier B', 'leverancier B')] }, series: [s('solid', onTime, [72, 75])],
     panels: [
-      { title: L('Before: axis from 70', 'Voor: as vanaf 70'), axis: { min: 70, max: 76, step: 2, unit: pct }, cut: true },
-      { title: L('Better: axis from zero', 'Beter: as vanaf nul'), axis: { min: 0, max: 100, step: 25, unit: pct } },
+      { title: L('Wrong: axis from 70', 'Fout: as vanaf 70'), axis: { min: 70, max: 76, step: 2, unit: pct }, cut: true },
+      { title: L('Right: axis from zero', 'Goed: as vanaf nul'), axis: { min: 0, max: 100, step: 25, unit: pct } },
     ],
   },
-  // perf.dashboards.mislead, part "twoaxes": two measures, each on its own scale, instead of a second axis
+  // perf.dashboards.mislead, part "twoaxes": two tight scales that make the lines look alike, then the faults from zero
   'perf.dashboards.mislead.measures': {
-    kind: 'chart', type: 'line', title: L('Two measures, two panels', 'Twee cijfers, twee panelen'),
+    kind: 'chart', type: 'line', title: L('The scale makes the line steep', 'De schaal maakt de lijn steil'),
     x: { labels: months },
     panels: [
-      { title: L('Overtime per month', 'Overuren per maand'), axis: { min: 0, max: 200, step: 50, unit: L('hours', 'uren') }, series: [s('solid', L('overtime', 'overuren'), [120, 130, 145, 150, 170, 180])] },
-      { title: L('Faults per month', 'Storingen per maand'), axis: { min: 0, max: 40, step: 10 }, series: [s('solid', L('faults', 'storingen'), [30, 31, 31, 32, 33, 33])] },
+      { title: L('Overtime hours, scale 100 to 200', 'Overuren, schaal 100 tot 200'), axis: { min: 100, max: 200, step: 50 }, series: [s('solid', L('overtime', 'overuren'), [120, 130, 145, 150, 170, 180])] },
+      { title: L('Faults, scale 29 to 34', 'Storingen, schaal 29 tot 34'), axis: { min: 29, max: 34, step: 1 }, series: [s('outline', L('faults', 'storingen'), [30, 31, 31, 32, 33, 33])] },
+      { title: L('Faults, now scale 0 to 40', 'Storingen, nu schaal 0 tot 40'), axis: { min: 0, max: 40, step: 10 }, series: [s('outline', L('faults', 'storingen'), [30, 31, 31, 32, 33, 33])] },
     ],
   },
   // perf.dashboards.mislead, part "period", question only: a whole year
