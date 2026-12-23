@@ -451,9 +451,13 @@ export const accountSections = [
         await setCfg(page, { offline });
         await restore(page, JSON.stringify(file));
         if (offline) { await page.waitForTimeout(400); await setCfg(page, { offline: false }); await reload(page, base); }
-        await page.locator('[role="dialog"]').waitFor();
-        await leave(page);
+        // Give a sync that should not happen the time to happen, then look before and after the question.
+        await page.waitForTimeout(600);
         check(!JSON.stringify(await row(page)).includes('Salary'), `${where}: the row of B holds progress of A`);
+        check(!rounds(await stored(page)).includes(SECOND.ts), `${where}: the round of B went into the backup of A`);
+        await page.locator('[role="dialog"]').waitFor({ timeout: 4000 });
+        await leave(page);
+        check(!JSON.stringify(await row(page)).includes('Salary'), `${where}: the row of B holds progress of A after leaving`);
         const kept = await page.evaluate((k) => localStorage.getItem(`${k}:kept:me@example.com`), KEY);
         check(!!kept && rounds(JSON.parse(kept)).includes(SECOND.ts), `${where}: the unsynced round of B was not set aside`);
         await page.context().close();
