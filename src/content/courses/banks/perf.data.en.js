@@ -190,7 +190,7 @@ export default {
       answer: "Repeat the check when it is busy and the crews change over",
       why: "A check holds for the moment you looked. Bookings get forgotten when it is busy and at changeovers; more lines from a quiet morning will not show that.",
     }),
-    q('b17', 'trust', 3, 'goodenough', "A good note says three things: what may be wrong, which way the number leans and what that means for the decision.", {
+    q('b17', 'trust', 3, 'goodenough', "A good caveat says three things: what may be wrong, which way the number leans and what that means for the decision.", {
       q: "It is known that not every complaint gets booked. The board shows 46 complaints a week; above 40 there will be action. What do you write next to it?",
       options: [
         "“The count is incomplete: hold the action until the counting is right.”",
@@ -218,7 +218,7 @@ export default {
       items: [
         "Find out what is missing and which way that pulls the figure",
         "Set the possible error next to the limit of the decision",
-        "Propose: use it, add a note, repair it first or stop showing it",
+        "Propose: use it, add a caveat, repair it first or stop showing it",
         "Let whoever looks after the number decide what goes on the board",
       ],
       why: "First you need to know which way the error goes, and only then whether it can turn the decision. Your proposal follows from that; whoever looks after the number decides.",

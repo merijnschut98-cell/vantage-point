@@ -297,12 +297,12 @@
  ],
  "sizes": {
   "src/content/courses/perf/data.nl.js": {
-   "raw": 204505,
-   "gzip": 57494
+   "raw": 204517,
+   "gzip": 57495
   },
   "src/content/courses/perf/data.en.js": {
-   "raw": 198234,
-   "gzip": 55031
+   "raw": 198283,
+   "gzip": 55036
   },
   "src/content/courses/pictures/perf.data.js": {
    "raw": 24106,
@@ -313,8 +313,8 @@
    "gzip": 12414
   },
   "src/content/courses/banks/perf.data.en.js": {
-   "raw": 38018,
-   "gzip": 11969
+   "raw": 38022,
+   "gzip": 11972
   },
   "src/content/courses/banks/perf.data.blueprint.js": {
    "raw": 9466,
@@ -322,7 +322,7 @@
   }
  },
  "total": {
-  "raw": 513357,
-  "gzip": 144624
+  "raw": 513422,
+  "gzip": 144633
  }
 }

@@ -3559,7 +3559,7 @@ export default {
     },
     {
      "term": "Totaal",
-     "def": "Alle soorten werk samen in één getal."
+     "def": "Alle gevallen of soorten werk samen in één getal."
     }
    ]
   },
