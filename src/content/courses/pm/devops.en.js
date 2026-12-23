@@ -1951,7 +1951,7 @@ export default {
           id: 'config',
           title: 'Configuration and drifting apart',
           teach: [
-            'The difference between environments is often in the configuration: settings that are not in the code, such as the address of the database, which printer is used or which passwords apply. Same code, different configuration.\n\nA well-known fault is that environments grow apart over time: someone once changed something by hand in production that never reached acceptance. Then a test on acceptance proves little.',
+            'The difference between environments is often in the configuration: settings that are not in the code, such as the address of the database, which printer is used or which passwords apply. Same code, different configuration.\n\nA well-known fault is that environments grow apart over time: someone once changed something by hand in production that never reached acceptance. Then a test on acceptance proves little. Hence the familiar line “it works on my machine”. That is even true; the factory just does not run on that machine.',
           ],
           why: [
             'The same code behaves differently with different settings, such as another database address or another printer. If environments drift apart, you test something on acceptance other than what runs in production.',
