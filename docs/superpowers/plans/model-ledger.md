@@ -1110,3 +1110,8 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review speak.words short | opus | 35 | 8.0 min | 267k | 0 critical, 21 important, 13 minor; fixes applied on sw-short |
 | 2026-12-23 | review speak.words hedges | opus | - | - | - | 0 critical, 22 important, 8 minor; fixes applied on sw-hedges |
 | 2026-12-23 | speak.voice: ten typed questions to taps, and the review | sonnet, sonnet | 21 | 16.8 min | 215k | review replaced one and repaired seven (one factual error: t and k) |
+| 2026-12-23 | speak.words disagree, four lessons nl and en | sonnet | 43 | 11.2 min | 360k | drafts on sw-disagree; opus review running |
+| 2026-12-23 | review speak.words assert | opus | - | - | - | 0 critical, 23 important, 12 minor; fixes applied |
+| 2026-12-23 | speak.words bank, 40 items nl and en | sonnet | - | - | - | draft on sw-words, 0 errors, 0 lint; review follows |
+| 2026-12-23 | review speak.words disagree | opus | 46 | 9.1 min | 333k | 0 critical, 19 important, 16 minor; fixes applied on sw-words |
+| 2026-12-23 | review speak.words bank | sonnet | 29 | 6.2 min | 267k | 3 items replaced, 1 key swapped, tells removed; fixes applied; b25 rewritten by the integrator |
