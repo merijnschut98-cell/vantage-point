@@ -10,3 +10,11 @@
 8. **A word from the stem that decides the answer** (signal, limit, agreement) also stands in a wrong option.
 9. **Changing the numbers does not make a new question.** If the rule, the traps and the answer are the same as in a recall question, test another rule from the lesson.
 10. **End the chart at the moment of the question.** Later points show how it turned out.
+
+## Added after the reviews of perf.data and perf.behaviour (23 Dec)
+
+- The most frequent fault: an item that is a lesson question in other clothes (same trap, same key, same two wrong options, other names). Put the module's recall, pre, practice, situation and term cards in one list, and compare every item with it on trap and key, not on words.
+- A stem with a danger in it (gas, acid, a door that does not close) needs an answer that warns the supervisor at once; otherwise choose another case.
+- The key is not the only careful or friendly option, and not the lesson card's sentence.
+- Every wrong option is something a sensible person could think. No straw men, in select-all items either.
+- "Lower", "better", "more" says than what.
