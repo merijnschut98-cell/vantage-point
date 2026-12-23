@@ -219,10 +219,21 @@ export function parseBackup(text, modules = MODULES, waves = ALIAS_WAVES) {
   return { ok: true, state, summary: { rounds: state.history.length, days, xp: state.xp } };
 }
 
+// A backup file does not decide whether this device syncs or for which account: these stay as they are here.
+function keepSyncChoice(state, device) {
+  const keep = (from, to, keys) => {
+    const out = { ...to };
+    for (const k of keys) { if (k in from) out[k] = from[k]; else delete out[k]; }
+    return out;
+  };
+  return { ...state, settings: keep(device.settings, state.settings, ['syncOn', 'syncEmail']), ui: keep(device.ui, state.ui, ['syncPending']) };
+}
+
 // Replaces the stored state with a backup, keeping the previous value aside.
 export function importBackup(backend, text) {
-  const res = parseBackup(text);
-  if (!res.ok) return res;
+  const read = parseBackup(text);
+  if (!read.ok) return read;
+  const res = { ...read, state: keepSyncChoice(read.state, load(backend)) };
   let prev = null;
   try { prev = backend.getItem(KEY); } catch { /* treat as nothing stored */ }
   if (prev != null) {

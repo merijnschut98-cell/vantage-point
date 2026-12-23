@@ -243,6 +243,11 @@ export const app = {
       writeMeta(this.state);
       document.documentElement.lang = this.lang;
       this.applyTheme();
+      // With sync on a restore is a merge with the cloud row, at once: the older backup never replaces it.
+      if (this.state.settings.syncOn) {
+        this.ensureCloud();
+        this.syncer.restored().then((r) => { if (r.ok && r.changed && root.dataset.screen === 'home') this.go('home'); });
+      }
     }
     return res;
   },
@@ -438,7 +443,7 @@ if (app.state.settings.syncOn) {
 }
 document.addEventListener('visibilitychange', () => {
   if (app.state.settings.syncOn && app.cloud) {
-    if (document.visibilityState === 'hidden') app.cloud.push(app.state);
+    if (document.visibilityState === 'hidden') app.syncer.leaving();
     else {
       // Show what the other device did, as on boot.
       app.startSync().then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); });

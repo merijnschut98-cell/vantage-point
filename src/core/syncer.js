@@ -12,8 +12,12 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
   let running = null;
   let timer = null;
   const st = { lastSync: null, error: null };
+  // True only while the last sync succeeded and no new one has started: only then may leaving() push without
+  // a pull. It is not stored, so after a reload it is false until a sync has worked again.
+  let inStep = false;
 
   async function run() {
+    inStep = false;
     const pulled = await cloud.pull();
     if (!pulled.ok) {
       st.error = pulled.error;
@@ -30,6 +34,7 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
       if (pushed.error === 'account') onAccount(pushed.email);
       return pushed;
     }
+    inStep = true;
     st.lastSync = now();
     st.error = null;
     return { ok: true, changed };
@@ -50,6 +55,15 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
         await this.syncNow();
       }, PUSH_DELAY);
     },
+    // The state was replaced by an older one (a restored backup): merge it with the cloud now, after the
+    // running sync if there is one. Its run() clears inStep, so nothing is pushed on leaving until it works.
+    restored() {
+      if (!running) return this.syncNow();
+      return running.then((first) => this.syncNow().then((res) => ({ ...res, changed: !!(res.changed || first.changed) })));
+    },
+    // The app goes to the background: one last push, with no pull. Skipping it loses nothing: the state is
+    // saved on the device and the next sync merges it.
+    leaving: () => (inStep ? cloud.push(getState()) : Promise.resolve(null)),
     status: () => ({ ...st }),
   };
 }

@@ -137,3 +137,85 @@ test('a push refused for the wrong account tells the app once too', async () => 
   assert.equal(r.syncer.status().error, 'account');
   assert.equal(r.syncer.status().lastSync, null);
 });
+
+// Restoring a backup: an older state may only reach the cloud through a merge.
+const round = (ts) => ({ ts, drill: 'minute', metrics: { words: 9, fillerRate: 1 } });
+function service() {
+  const s = { row: null, fail: false, gate: null, state: { ...defaultState(), xp: 130, history: [round(2), round(1)] } };
+  const older = () => { s.state = { ...defaultState(), xp: 120, history: [round(1)] }; };
+  const cloud = {
+    pull: async () => { if (s.gate) await s.gate; return s.fail ? { ok: false, error: 'network' } : { ok: true, state: s.row }; },
+    push: async (state) => { s.row = state; return { ok: true }; },
+  };
+  const syncer = createSyncer({ cloud, getState: () => s.state, setState: (x) => { s.state = x; }, schedule: () => 1, cancel: () => {} });
+  return { s, syncer, older, rounds: () => s.row.history.map((e) => e.ts) };
+}
+
+test('leaving the app pushes only after a pull, merge and push have worked', async () => {
+  const { s, syncer } = service();
+  await syncer.leaving();
+  assert.equal(s.row, null, 'not before the first sync');
+  await syncer.syncNow();
+  s.state = { ...s.state, xp: 140 };
+  await syncer.leaving();
+  assert.equal(s.row.xp, 140);
+  s.fail = true;
+  await syncer.syncNow();
+  s.state = { ...s.state, xp: 150 };
+  await syncer.leaving();
+  assert.equal(s.row.xp, 140, 'not after a failed sync');
+});
+
+test('after a restore nothing is pushed on leaving until the merge has worked, and then both rounds are there', async () => {
+  const { s, syncer, older, rounds } = service();
+  await syncer.syncNow();
+  older();
+  s.fail = true;
+  const res = await syncer.restored();
+  assert.equal(res.ok, false);
+  await syncer.leaving();
+  assert.deepEqual(rounds(), [2, 1]);
+  s.fail = false;
+  await syncer.syncNow();
+  assert.deepEqual(rounds(), [2, 1]);
+  assert.deepEqual(s.state.history.map((e) => e.ts), [2, 1]);
+  assert.equal(s.state.xp, 130);
+});
+
+test('a restore while a sync is running: that sync does not count, and another one follows', async () => {
+  const { s, syncer, older, rounds } = service();
+  await syncer.syncNow();
+  // A push that hangs: the running sync merged before the restore and ends after it.
+  let release;
+  s.gate = new Promise((r) => { release = r; });
+  const running = syncer.syncNow();
+  older();
+  const after = syncer.restored();
+  await syncer.leaving();
+  assert.deepEqual(rounds(), [2, 1]);
+  release();
+  await running;
+  const res = await after;
+  assert.equal(res.ok, true);
+  assert.deepEqual(rounds(), [2, 1]);
+  assert.deepEqual(s.state.history.map((e) => e.ts), [2, 1]);
+});
+
+test('a sync that started before a restore does not allow a push on leaving', async () => {
+  const state = { now: { ...defaultState(), xp: 130 }, row: null, pulls: 0 };
+  let release;
+  const cloud = {
+    pull: async () => { state.pulls += 1; return state.pulls > 1 ? { ok: false, error: 'network' } : { ok: true, state: null }; },
+    push: (x) => new Promise((r) => { release = () => { state.row = x; r({ ok: true }); }; }),
+  };
+  const syncer = createSyncer({ cloud, getState: () => state.now, setState: (x) => { state.now = x; }, schedule: () => 1, cancel: () => {} });
+  const running = syncer.syncNow();
+  while (!release) await new Promise((r) => setImmediate(r));
+  state.now = { ...defaultState(), xp: 120 };
+  const after = syncer.restored();
+  release();
+  await running;
+  await after; // its pull fails
+  await syncer.leaving();
+  assert.equal(state.row.xp, 130);
+});
