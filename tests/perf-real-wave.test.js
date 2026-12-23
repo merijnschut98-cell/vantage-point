@@ -137,6 +137,27 @@ test('wave 4: the board keeps passed, perfect and its four boxes; the three new 
   assert.equal(MODULES.find((m) => m.id === 'perf.dashboards').questions[to], 7);
 });
 
+// Wave 5: two lessons to one module; the monthly review gained one recall question on the way.
+test('wave 5: both rhythm lessons keep passed, perfect and their four boxes; the new monthly question gets none', () => {
+  const s = copy(BEFORE.state);
+  const rec = { passed: '2026-12-01', perfect: '2026-12-02' };
+  const moves = [['pm.perform.rhythm', 'perf.rhythm.cadence'], ['pm.perform.monthly', 'perf.rhythm.monthly']];
+  for (const [o] of moves) {
+    s.courses.pm.lessons[o] = { ...s.courses.pm.lessons[o], ...rec };
+    for (const lang of ['nl', 'en']) for (let r = 0; r < 4; r++) s.courseReviews[`${lang}|${o}#r${r}`] = { box: r + 2, due: `2027-02-0${r + 1}`, lesson: o, subject: 'pm', lastSure: true };
+  }
+  const f = F(s);
+  for (const [o, to] of moves) {
+    assert.equal(f.courses.perf.lessons[to].passed, rec.passed, to);
+    assert.equal(f.courses.perf.lessons[to].perfect, rec.perfect, to);
+    assert.deepEqual(f.courses.pm.lessons[o], s.courses.pm.lessons[o], o);
+    for (const lang of ['nl', 'en']) for (let r = 0; r < 4; r++) assert.deepEqual([f.courseReviews[`${lang}|${to}#r${r}`].box, f.courseReviews[`${lang}|${to}#r${r}`].due], [r + 2, `2027-02-0${r + 1}`], `${lang} ${to} r${r}`);
+  }
+  assert.equal(f.courseReviews['nl|perf.rhythm.monthly#r4'], undefined);
+  const meta = MODULES.find((m) => m.id === 'perf.rhythm');
+  assert.deepEqual([meta.questions['perf.rhythm.cadence'], meta.questions['perf.rhythm.monthly']], [4, 5]);
+});
+
 test('wave 1: a seed never overwrites a box already earned on the new id (test 9)', () => {
   const T = 'nl|perf.kpis.tree#r0';
   const earned = { box: 5, due: '2027-03-01', lesson: 'perf.kpis.tree', subject: 'perf', lastSure: true };
