@@ -215,7 +215,7 @@ export default {
           id: 'checkin',
           title: 'De wekelijkse check-in',
           teach: [
-            'Een set die je in januari schrijft en in april leest, stuurt niets. Spreek een korte check-in af, bijvoorbeeld wekelijks: waar staat elk cijfer, wat hebben we geprobeerd, wat doen we nu, wie heeft hulp nodig?\n\nGebruik het overleg dat het team al heeft. De module Ritme en overleg laat zien hoe. De check-in is geen verslag aan de baas: hier past het team zijn acties aan.',
+            'Een set die je in januari schrijft en in april leest, stuurt niets. Spreek een korte check-in af, bijvoorbeeld wekelijks: waar staat elk cijfer, wat hebben we geprobeerd, wat doen we nu, wie heeft hulp nodig?\n\nGebruik het overleg dat het team al heeft. Hoe je dat doet, hoort bij de module Ritme en overleg. De check-in is geen verslag aan de baas: hier past het team zijn acties aan.',
           ],
           why: [
             'Feedback is een van de voorwaarden waaronder doelen werken, zoals niveau 2 van het eerste onderwerp laat zien. In de check-in krijgt het team die.',
@@ -519,7 +519,7 @@ export default {
           id: 'sandbag',
           title: 'Expres laag inzetten',
           teach: [
-            'Sandbagging is minder beloven dan je kunt, zodat je het zeker haalt. Volgt de beloning de score, dan loont laag inzetten, en aan het getal duwen als het vaststaat.\n\nDe module Gedrag en prikkels geeft het patroon. Goodhart: een cijfer waarop je stuurt, gaat zich anders gedragen. Campbell: hoe meer een cijfer meetelt in besluiten, hoe meer het uitnodigt tot vervorming. Kerr (1975): organisaties belonen vaak het ene en hopen op het andere.',
+            'Sandbagging is minder beloven dan je kunt, zodat je het zeker haalt. Volgt de beloning de score, dan loont laag inzetten, en aan het getal duwen als het vaststaat.\n\nDat patroon hoort bij de module Gedrag en prikkels. Goodhart: een cijfer waarop je stuurt, gaat zich anders gedragen. Campbell: hoe meer een cijfer meetelt in besluiten, hoe meer het uitnodigt tot vervorming. Kerr (1975): organisaties belonen vaak het ene en hopen op het andere.',
             'Maak het niet groter dan het is. In labonderzoek zagen Schweitzer en collega’s (2004) vaker opgeschroefde resultaten bij mensen met een niet gehaald specifiek doel dan bij mensen die hun best moesten doen, met én zonder geldbeloning, het meest bij nét missen. Geld weghalen stopt het spelen met cijfers dus niet. Het haalt één reden weg.',
           ],
           why: [
@@ -593,7 +593,7 @@ export default {
             kind: 'faded',
             text: 'Een verzonnen onderdelenfabrikant. HR stelt voor: vanaf januari volgt 30% van de bonus van elke teamleider de gemiddelde OKR-score. Teams scoren nu ongeveer 0,6 op een mix van vaste en gewaagde regels, en de fabrieksmanager is blij met de gewaagde.',
             ask: 'Wat verwacht je, en wat stel je in plaats daarvan voor?',
-            reveal: 'Verwacht dat de gewaagde regels verdwijnen, de scores stijgen en er discussie komt over wat meetelt. Een hoger gemiddelde zegt dan weinig.\n\nStel voor: houd de score buiten de formule. Neem loonbesluiten op een breder oordeel over de rol, waarin OKR-werk besproken kan worden. Moet er toch een bonus aan cijfers hangen, dan is dat een vraag van beloningsontwerp met eigen risico’s; haal HR erbij, kijk in de module Gedrag en prikkels en zeg wat het bewijs niet vertelt.',
+            reveal: 'Verwacht dat de gewaagde regels verdwijnen, de scores stijgen en er discussie komt over wat meetelt. Een hoger gemiddelde zegt dan weinig.\n\nStel voor: houd de score buiten de formule. Neem loonbesluiten op een breder oordeel over de rol, waarin OKR-werk besproken kan worden. Moet er toch een bonus aan cijfers hangen, dan is dat een vraag van beloningsontwerp met eigen risico’s; haal HR erbij en zeg wat het bewijs niet vertelt. Dat ontwerp hoort bij de module Gedrag en prikkels.',
           },
           ask: ['r4', 'c2'],
         },

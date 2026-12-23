@@ -1823,7 +1823,7 @@ export default {
      "id": "talk",
      "title": "Talk or target",
      "teach": [
-      "A score like this opens a talk well: what did the auditor see, what does the team think, what is changing? As a target to judge people on, it is weak. It then pays to choose the scorer, to tidy up just before the audit or to ask happy customers.\n\nBy rule of thumb, set a target only once scorers agree, the description is fixed and something countable stands beside it. See the module Behaviour and incentives."
+      "A score like this opens a talk well: what did the auditor see, what does the team think, what is changing? As a target to judge people on, it is weak. It then pays to choose the scorer, to tidy up just before the audit or to ask happy customers.\n\nBy rule of thumb, set a target only once scorers agree, the description is fixed and something countable stands beside it. This subject also belongs to the module Behaviour and incentives."
      ],
      "why": [
       "A judgement is easier to influence than a count. The more hangs on it, the more that starts to play a part."
@@ -3656,7 +3656,7 @@ export default {
      "title": "Old and new side by side",
      "teach": [
       "Show both summaries for a while, on the same cases. In the picture the whole year is worked out in two ways: the average stays around 14 days, the median around 9. The jump is gone. So the work did not get faster in July.\n\nNote when and why it was switched.",
-      "Calmly ask the maker why it was switched. There can be a good reason. How to contradict someone’s number is in the module Variation and decisions.\n\nDo you think it was made to look better on purpose? Then tell only your own project lead what you saw. He follows the client’s rules. Do not dig and do not confront anyone."
+      "Calmly ask the maker why it was switched. There can be a good reason. How to contradict someone’s number belongs to the module Variation and decisions.\n\nDo you think it was made to look better on purpose? Then tell only your own project lead what you saw. He follows the client’s rules. Do not dig and do not confront anyone."
      ],
      "why": [
       "With both side by side the reader sees for himself how much of the gap comes from the calculation.",

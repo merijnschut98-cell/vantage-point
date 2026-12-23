@@ -362,7 +362,7 @@ export default {
           id: 'rhythm',
           title: 'Next to the daily rhythm',
           teach: [
-            'Tier meetings, covered in the module Rhythm and reviews, handle today’s problems. The WIG session works on one change. Our advice: keep the agendas apart, and attach the session to a moment people already have. If the daily meeting already follows the goal well, add only the weekly promise.',
+            'Tier meetings, which belong to the module Rhythm and reviews, handle today’s problems. The WIG session works on one change. Our advice: keep the agendas apart, and attach the session to a moment people already have. If the daily meeting already follows the goal well, add only the weekly promise.',
             'A hoshin breakthrough (cascade topic) is chosen across levels, with catchball. A WIG can be the team’s share of it. The authors also say senior leaders may veto team WIGs but not dictate them.',
           ],
           why: [
@@ -396,7 +396,7 @@ export default {
           id: 'count',
           title: 'When only the count matters',
           teach: [
-            'A lead measure is a bet that this action drives that result. Once it becomes the target, people can raise the count without the effect: rounds ticked off from the desk, checks done in seconds. That is the activity-count trap.\n\nSo read lead and lag side by side, with the delay you expect, and look at the work itself. The module Indicators that steer teaches this check.',
+            'A lead measure is a bet that this action drives that result. Once it becomes the target, people can raise the count without the effect: rounds ticked off from the desk, checks done in seconds. That is the activity-count trap.\n\nSo read lead and lag side by side, with the delay you expect, and look at the work itself. The lesson Does it really predict? in the module Indicators that steer teaches this check.',
           ],
           why: [
             'A green lead with a flat lag means something is wrong: the action is done poorly, the delay is longer, or the bet was wrong.',

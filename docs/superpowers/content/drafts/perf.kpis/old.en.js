@@ -213,7 +213,7 @@ export default {
           title: 'An owner for each branch',
           teach: [
             'In the press-line tree each branch has a natural owner. Available hours, owner: planning. Running share, owner: maintenance. Rate, owner: engineering. Good share, owner: quality.\n\nA branch without an owner is on paper, but nobody works on it.',
-            'A team gets a number from its own branch, not a slice of the number at the top. “Cut lead time by 20%” given to every team is a slogan. “Raise jobs started on the planned day from 70% to 85%” is a team number.\n\nTranslating goals from level to level is called cascading; that belongs to Goals and targets.',
+            'A team gets a number from its own branch, not a slice of the number at the top. “Cut lead time by 20%” given to every team is a slogan. “Raise jobs started on the planned day from 70% to 85%” is a team number.\n\nTranslating goals from level to level is called cascading; you learn it in the lesson From plant goal to team goal in the module Goals and targets.',
           ],
           why: ['A name on the branch says who looks at it this week. Without that name the tree stays a picture for a slide.', 'A crew influences only a piece of the big result. On its own piece it can see whether its work helps.'],
           simpler: ['Think of a chore list on the fridge. With no name next to the bin, everyone assumes someone else will put it out, and it stays where it is.', 'Think of a football team. “Win the league” tells the goalkeeper little about his training. “Let in fewer balls” is something of his own.'],

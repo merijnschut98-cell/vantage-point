@@ -296,7 +296,7 @@ export default {
      "id": "range",
      "title": "Bandbreedte en actiegrens",
      "teach": [
-      "Werk met een bandbreedte, niet met één punt, want resultaten schommelen van week tot week. “Tussen 83 en 87%, mikpunt 85” laat een team een normale week onderscheiden van een echte verandering. Eén punt maakt van elke normale dip een mislukking.\n\nHoud het doel (waar we heen willen) los van de actiegrens (trigger): het niveau waarop we stoppen en een oorzaak zoeken, zoals elke week onder de 80%. Hoe je een actiegrens uit de data haalt, staat in de module Spreiding en besluiten."
+      "Werk met een bandbreedte, niet met één punt, want resultaten schommelen van week tot week. “Tussen 83 en 87%, mikpunt 85” laat een team een normale week onderscheiden van een echte verandering. Eén punt maakt van elke normale dip een mislukking.\n\nHoud het doel (waar we heen willen) los van de actiegrens (trigger): het niveau waarop we stoppen en een oorzaak zoeken, zoals elke week onder de 80%. Waar zo’n actiegrens volgens de data staat, hoort bij de module Spreiding en besluiten."
      ],
      "why": [
       "Geen twee weken zijn gelijk. Een band met een aparte ondergrens vertelt wanneer je niets hoeft te doen en wanneer wel."
@@ -726,7 +726,7 @@ export default {
      "title": "Punt 11 en het systeem",
      "teach": [
       "W. Edwards Deming, de statisticus die na de oorlog kwaliteit doceerde in Japan, zette in Out of the Crisis (1986) 14 punten voor management op een rij. Punt 11: schaf quota op de vloer af, en schaf sturen op doelstellingen (management by objective) af, managen met getalsdoelen; zet er leiderschap voor in de plaats.\n\nZijn redenering: in een stabiel proces, waarvan de resultaten alleen rond een vast gemiddelde schommelen, bepaalt het systeem het resultaat. Een doel zonder methode verandert de druk, niet het resultaat. Zijn vraag was: met welke methode?",
-      "De rekensom erachter: in een stabiel proces valt ongeveer de helft van de weken onder het gemiddelde, vanzelf. Zet het doel op het gemiddelde en ongeveer de helft van de weken wordt rood, en elke rode week leidt tot uitleg van ruis. De achtergrond staat in de module Spreiding en besluiten."
+      "De rekensom erachter: in een stabiel proces valt ongeveer de helft van de weken onder het gemiddelde, vanzelf. Zet het doel op het gemiddelde en ongeveer de helft van de weken wordt rood, en elke rode week leidt tot uitleg van ruis. De achtergrond hoort bij de module Spreiding en besluiten."
      ],
      "why": [
       "Als het werk niet verandert, levert hetzelfde werk hetzelfde patroon op. Harder roepen voegt niets toe aan hoe het proces loopt.",
@@ -1432,7 +1432,7 @@ export default {
      "title": "Doorbraak of dagelijks werk",
      "teach": [
       "Hoshin kanri, Japans voor ruwweg “richting managen” en in het Engels vaak policy deployment genoemd, groeide in de jaren zestig in Japanse bedrijven als onderdeel van total quality control (integrale kwaliteitszorg). Het boek Hoshin Kanri, onder redactie van Yoji Akao (Engelse uitgave 1991), is een standaardwerk.",
-      "Het scheidt twee soorten werk: een paar doorbraakdoelen die dit jaar een echte verandering vragen, en de dagelijkse sturing (daily management): het gewone werk op standaard houden. Sommige boeken plannen doorbraken over meerdere jaren; de doelen van dit jaar zijn dan een plak daarvan.\n\nDe module Ritme en overleg gaat over de dagelijkse kant. Jouw keuze: vraagt dit doel een nieuwe werkwijze, of alleen een vaste?"
+      "Het scheidt twee soorten werk: een paar doorbraakdoelen die dit jaar een echte verandering vragen, en de dagelijkse sturing (daily management): het gewone werk op standaard houden. Sommige boeken plannen doorbraken over meerdere jaren; de doelen van dit jaar zijn dan een plak daarvan.\n\nDe dagelijkse kant hoort bij de module Ritme en overleg. Jouw keuze: vraagt dit doel een nieuwe werkwijze, of alleen een vaste?"
      ],
      "why": [
       "Bedrijven wilden dat de weinige belangrijke veranderingen aandacht kregen zonder dat het dagelijkse werk wegzakte. Twee sporen maken dat mogelijk.",
@@ -2181,7 +2181,7 @@ export default {
      "id": "number",
      "title": "Een cijfer per strategie",
      "teach": [
-      "Geef elke Strategy minstens één eigen dashboardcijfer. Kies er een dat eerder beweegt dan het Goal, zodat je vroeg weet of de route werkt. Zo’n voorlopend cijfer kiezen leer je in de module Indicatoren die sturen.\n\nVind je geen cijfer, dan is de Strategy waarschijnlijk nog te vaag."
+      "Geef elke Strategy minstens één eigen dashboardcijfer. Kies er een dat eerder beweegt dan het Goal, zodat je vroeg weet of de route werkt. Zo’n voorlopend cijfer kiezen leer je in de les Een voorlopend cijfer vinden van de module Indicatoren die sturen.\n\nVind je geen cijfer, dan is de Strategy waarschijnlijk nog te vaag."
      ],
      "why": [
       "Een Goal zoals klachten per jaar reageert laat. Een cijfer dicht bij de Strategy vertelt het binnen weken, als bijsturen nog goedkoop is."
@@ -2413,7 +2413,7 @@ export default {
      "id": "three",
      "title": "Drie one-pagers",
      "teach": [
-      "Een OGSM beantwoordt: wat kiezen we en wie doet wat? Een strategy map (Kaplan en Norton, 2004) beantwoordt: welke doelen leiden tot welke, van mens en proces, via de klant, tot geld? De strategy map leer je in de module Indicatoren die sturen. Een A3 voor probleemoplossing neemt één probleem: huidige situatie, doel, oorzaken, tegenmaatregelen, plan en opvolging.",
+      "Een OGSM beantwoordt: wat kiezen we en wie doet wat? Een strategy map (Kaplan en Norton, 2004) beantwoordt: welke doelen leiden tot welke, van mens en proces, via de klant, tot geld? De strategy map leer je in de les Strategiekaarten en de verbanden toetsen van de module Indicatoren die sturen. Een A3 voor probleemoplossing neemt één probleem: huidige situatie, doel, oorzaken, tegenmaatregelen, plan en opvolging.",
       "De X-matrix uit het onderwerp cascade is een vierde vorm. Hij koppelt meerjaren- en jaardoelen, prioriteiten, cijfers en eigenaren op één blad, en past bij een fabriek die doelen al over meerdere afdelingen doorvertaalt."
      ],
      "why": [
@@ -2686,7 +2686,7 @@ export default {
      "id": "rhythm",
      "title": "Een pagina zonder ritme",
      "teach": [
-      "Een pagina die je in januari schrijft en in december opent, is een poster. Spreek vooraf af wanneer het dashboard wordt besproken, door wie en wat mag veranderen.\n\nWeeg daarna hoe een rood cijfer wordt ontvangen. Levert het verwijten op, dan kunnen mensen leren groen te melden. De module Ritme en overleg behandelt de overleggen."
+      "Een pagina die je in januari schrijft en in december opent, is een poster. Spreek vooraf af wanneer het dashboard wordt besproken, door wie en wat mag veranderen.\n\nWeeg daarna hoe een rood cijfer wordt ontvangen. Levert het verwijten op, dan kunnen mensen leren groen te melden. De overleggen horen bij de module Ritme en overleg."
      ],
      "why": [
       "Goal-setting onderzoek noemt terugkoppeling als voorwaarde. Zonder evaluatie is die er nauwelijks, en kun je niet bijsturen zolang het ertoe doet."
@@ -3186,7 +3186,7 @@ export default {
      "id": "checkin",
      "title": "De wekelijkse check-in",
      "teach": [
-      "Een set die je in januari schrijft en in april leest, stuurt niets. Spreek een korte check-in af, bijvoorbeeld wekelijks: waar staat elk cijfer, wat hebben we geprobeerd, wat doen we nu, wie heeft hulp nodig?\n\nGebruik het overleg dat het team al heeft. De module Ritme en overleg laat zien hoe. De check-in is geen verslag aan de baas: hier past het team zijn acties aan."
+      "Een set die je in januari schrijft en in april leest, stuurt niets. Spreek een korte check-in af, bijvoorbeeld wekelijks: waar staat elk cijfer, wat hebben we geprobeerd, wat doen we nu, wie heeft hulp nodig?\n\nGebruik het overleg dat het team al heeft. Hoe je dat doet, hoort bij de module Ritme en overleg. De check-in is geen verslag aan de baas: hier past het team zijn acties aan."
      ],
      "why": [
       "Feedback is een van de voorwaarden waaronder doelen werken, zoals niveau 2 van het eerste onderwerp laat zien. In de check-in krijgt het team die."
@@ -3623,7 +3623,7 @@ export default {
      "id": "sandbag",
      "title": "Expres laag inzetten",
      "teach": [
-      "Sandbagging is minder beloven dan je kunt, zodat je het zeker haalt. Volgt de beloning de score, dan loont laag inzetten, en aan het getal duwen als het vaststaat.\n\nDe module Gedrag en prikkels geeft het patroon. Goodhart: een cijfer waarop je stuurt, gaat zich anders gedragen. Campbell: hoe meer een cijfer meetelt in besluiten, hoe meer het uitnodigt tot vervorming. Kerr (1975): organisaties belonen vaak het ene en hopen op het andere.",
+      "Sandbagging is minder beloven dan je kunt, zodat je het zeker haalt. Volgt de beloning de score, dan loont laag inzetten, en aan het getal duwen als het vaststaat.\n\nDat patroon hoort bij de module Gedrag en prikkels. Goodhart: een cijfer waarop je stuurt, gaat zich anders gedragen. Campbell: hoe meer een cijfer meetelt in besluiten, hoe meer het uitnodigt tot vervorming. Kerr (1975): organisaties belonen vaak het ene en hopen op het andere.",
       "Maak het niet groter dan het is. In labonderzoek zagen Schweitzer en collega’s (2004) vaker opgeschroefde resultaten bij mensen met een niet gehaald specifiek doel dan bij mensen die hun best moesten doen, met én zonder geldbeloning, het meest bij nét missen. Geld weghalen stopt het spelen met cijfers dus niet. Het haalt één reden weg."
      ],
      "why": [
@@ -3707,7 +3707,7 @@ export default {
       "kind": "faded",
       "text": "Een verzonnen onderdelenfabrikant. HR stelt voor: vanaf januari volgt 30% van de bonus van elke teamleider de gemiddelde OKR-score. Teams scoren nu ongeveer 0,6 op een mix van vaste en gewaagde regels, en de fabrieksmanager is blij met de gewaagde.",
       "ask": "Wat verwacht je, en wat stel je in plaats daarvan voor?",
-      "reveal": "Verwacht dat de gewaagde regels verdwijnen, de scores stijgen en er discussie komt over wat meetelt. Een hoger gemiddelde zegt dan weinig.\n\nStel voor: houd de score buiten de formule. Neem loonbesluiten op een breder oordeel over de rol, waarin OKR-werk besproken kan worden. Moet er toch een bonus aan cijfers hangen, dan is dat een vraag van beloningsontwerp met eigen risico’s; haal HR erbij, kijk in de module Gedrag en prikkels en zeg wat het bewijs niet vertelt."
+      "reveal": "Verwacht dat de gewaagde regels verdwijnen, de scores stijgen en er discussie komt over wat meetelt. Een hoger gemiddelde zegt dan weinig.\n\nStel voor: houd de score buiten de formule. Neem loonbesluiten op een breder oordeel over de rol, waarin OKR-werk besproken kan worden. Moet er toch een bonus aan cijfers hangen, dan is dat een vraag van beloningsontwerp met eigen risico’s; haal HR erbij en zeg wat het bewijs niet vertelt. Dat ontwerp hoort bij de module Gedrag en prikkels."
      },
      "ask": [
       "r4",
@@ -4370,7 +4370,7 @@ export default {
      "id": "rhythm",
      "title": "Naast het dagritme",
      "teach": [
-      "Tier-overleggen, behandeld in de module Ritme en overleg, pakken de problemen van vandaag. De WIG-sessie werkt aan één verandering. Ons advies: houd de agenda’s apart en hang de sessie aan een moment dat er al is. Volgt het dagoverleg het doel al goed, voeg dan alleen de weektoezegging toe.",
+      "Tier-overleggen, die bij de module Ritme en overleg horen, pakken de problemen van vandaag. De WIG-sessie werkt aan één verandering. Ons advies: houd de agenda’s apart en hang de sessie aan een moment dat er al is. Volgt het dagoverleg het doel al goed, voeg dan alleen de weektoezegging toe.",
       "Een hoshin-doorbraak (onderwerp cascade) wordt over niveaus heen gekozen, met catchball. Een WIG kan het deel van het team daarin zijn. De auteurs zeggen ook dat de top team-WIG’s mag afkeuren, maar niet dicteren."
      ],
      "why": [
@@ -4409,7 +4409,7 @@ export default {
      "id": "count",
      "title": "Als alleen de telling telt",
      "teach": [
-      "Een voorlopend cijfer is een gok dat deze actie dat resultaat aandrijft. Wordt het zelf de norm, dan kunnen mensen de telling verhogen zonder het effect: rondes afvinken vanachter het bureau, controles van een paar tellen. Dat is de tellerval.\n\nLees voorlopend en achterlopend daarom naast elkaar, met de vertraging die je verwacht, en kijk naar het werk zelf. De module Indicatoren die sturen leert deze controle."
+      "Een voorlopend cijfer is een gok dat deze actie dat resultaat aandrijft. Wordt het zelf de norm, dan kunnen mensen de telling verhogen zonder het effect: rondes afvinken vanachter het bureau, controles van een paar tellen. Dat is de tellerval.\n\nLees voorlopend en achterlopend daarom naast elkaar, met de vertraging die je verwacht, en kijk naar het werk zelf. Deze controle leer je in de les Voorspelt het echt? van de module Indicatoren die sturen."
      ],
      "why": [
       "Groen voorlopend en vlak achterlopend betekent dat er iets niet klopt: de actie wordt slecht gedaan, de vertraging is langer, of de gok was fout."

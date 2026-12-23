@@ -578,7 +578,7 @@ export default {
      "title": "Een set per niveau",
      "teach": [
       "Een directeur, een regiomanager en een team hebben elk een eigen set. De directeur van een netbeheerder let op verloren klantminuten. De regiomanager let op het aandeel storingen dat binnen de afgesproken hersteltijd is opgelost. Het team let op wat het deze week kan bewegen. Elke set bevat dus andere cijfers, geen dezelfde cijfers in kleiner formaat.",
-      "De sets sluiten toch op elkaar aan. Elk teamcijfer verklaart een deel van het cijfer erboven. De storingsploeg let op de tijd tot de eerste monteur ter plaatse, met herhaalstoringen binnen dertig dagen als bewaker. De planning let op afspraken uitgevoerd op de geplande dag en de onderhoudsploeg op preventief onderhoud op tijd. Zo loopt er een lijn van team naar directeur. Hoe doelen langs die lijn doorlopen, hoort bij Doelen en targets."
+      "De sets sluiten toch op elkaar aan. Elk teamcijfer verklaart een deel van het cijfer erboven. De storingsploeg let op de tijd tot de eerste monteur ter plaatse, met herhaalstoringen binnen dertig dagen als bewaker. De planning let op afspraken uitgevoerd op de geplande dag en de onderhoudsploeg op preventief onderhoud op tijd. Zo loopt er een lijn van team naar directeur. Hoe doelen langs die lijn doorlopen, leer je in de les Van fabrieksdoel naar teamdoel van de module Doelen en targets."
      ],
      "why": [
       "Een directeur beslist over de hele regio en een team over de komende week. Elk niveau heeft dus cijfers nodig die bij zijn eigen beslissingen passen.",
@@ -2369,7 +2369,7 @@ export default {
      "title": "Een eigenaar per tak",
      "teach": [
       "In de boom van de perslijn heeft elke tak een logische eigenaar. Beschikbare uren, eigenaar: planning. Draaiaandeel, eigenaar: onderhoud. Snelheid, eigenaar: engineering. Aandeel goed, eigenaar: kwaliteit.\n\nEen tak zonder eigenaar staat wel op papier, maar niemand werkt eraan.",
-      "Een team krijgt een cijfer uit zijn eigen tak, geen plakje van het cijfer bovenaan. “Doorlooptijd 20% omlaag” voor elk team is een slogan. “Klussen gestart op de geplande dag van 70% naar 85%” is een teamcijfer.\n\nDoelen van niveau naar niveau vertalen heet doorvertalen (cascading); dat hoort bij Doelen en targets."
+      "Een team krijgt een cijfer uit zijn eigen tak, geen plakje van het cijfer bovenaan. “Doorlooptijd 20% omlaag” voor elk team is een slogan. “Klussen gestart op de geplande dag van 70% naar 85%” is een teamcijfer.\n\nDoelen van niveau naar niveau vertalen heet doorvertalen (cascading); dat leer je in de les Van fabrieksdoel naar teamdoel van de module Doelen en targets."
      ],
      "why": [
       "Een naam bij de tak zegt wie er deze week naar kijkt. Zonder die naam blijft de boom een plaatje voor een slide.",

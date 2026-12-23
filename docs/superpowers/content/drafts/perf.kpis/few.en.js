@@ -222,7 +222,7 @@ export default {
           title: 'A set per level',
           teach: [
             'A director, a regional manager and a team each have their own set. The director of a grid operator watches customer minutes lost. The regional manager watches the share of outages restored within the agreed repair time. The team watches what it can move this week. Each set holds different numbers, not the same numbers in a smaller size.',
-            'The sets still connect. Each team number explains part of the number above it. The outage crew watches the time to the first technician on site, with repeat outages within thirty days as the guard. Planning watches jobs done on the planned day and the maintenance crew watches preventive maintenance on time. That draws a line from team to director. How goals run along that line belongs to Goals and targets.',
+            'The sets still connect. Each team number explains part of the number above it. The outage crew watches the time to the first technician on site, with repeat outages within thirty days as the guard. Planning watches jobs done on the planned day and the maintenance crew watches preventive maintenance on time. That draws a line from team to director. How goals run along that line is taught in the lesson From plant goal to team goal in the module Goals and targets.',
           ],
           why: [
             'A director decides about the whole region and a team about the coming week. Each level therefore needs numbers that fit its own decisions.',

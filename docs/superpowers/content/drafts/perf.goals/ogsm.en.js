@@ -217,7 +217,7 @@ export default {
           id: 'number',
           title: 'A number per strategy',
           teach: [
-            'Give each Strategy at least one dashboard number of its own. Pick one that moves before the Goal does, so you learn early whether the route works. The module Indicators that steer teaches how to choose such leading numbers.\n\nIf no number can be found, the Strategy is probably still too vague.',
+            'Give each Strategy at least one dashboard number of its own. Pick one that moves before the Goal does, so you learn early whether the route works. The lesson Finding a leading number in the module Indicators that steer teaches how to choose such leading numbers.\n\nIf no number can be found, the Strategy is probably still too vague.',
           ],
           why: [
             'A Goal such as yearly complaints reacts late. A number close to the Strategy tells you within weeks, when changing course is still cheap.',
@@ -377,7 +377,7 @@ export default {
           id: 'three',
           title: 'Three one-pagers',
           teach: [
-            'An OGSM answers: what do we choose, and who does what? A strategy map (Kaplan and Norton, 2004) answers: how do our aims lead to one another, from people and process, via customers, up to money? The module Indicators that steer teaches the strategy map. A problem-solving A3 takes one problem: current state, target, causes, countermeasures, plan and follow-up.',
+            'An OGSM answers: what do we choose, and who does what? A strategy map (Kaplan and Norton, 2004) answers: how do our aims lead to one another, from people and process, via customers, up to money? The lesson Strategy maps and testing the links in the module Indicators that steer teaches the strategy map. A problem-solving A3 takes one problem: current state, target, causes, countermeasures, plan and follow-up.',
             'The X-matrix from the cascade topic is a fourth form. It links long-term and yearly objectives, priorities, figures and owners on one sheet, which suits a plant that already cascades across several departments.',
           ],
           why: [
@@ -574,7 +574,7 @@ export default {
           id: 'rhythm',
           title: 'A page without a rhythm',
           teach: [
-            'A page that is written in January and opened in December is a poster. Agree before you start when the dashboard is reviewed, by whom, and what may change.\n\nThen weigh how a red figure is received. If it brings blame, people can learn to report green. The module Rhythm and reviews covers the meetings.',
+            'A page that is written in January and opened in December is a poster. Agree before you start when the dashboard is reviewed, by whom, and what may change.\n\nThen weigh how a red figure is received. If it brings blame, people can learn to report green. The meetings belong to the module Rhythm and reviews.',
           ],
           why: [
             'Goal-setting research names feedback as a condition. Without a review there is little of it, and the page cannot be corrected while it matters.',

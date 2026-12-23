@@ -296,7 +296,7 @@ export default {
      "id": "range",
      "title": "Range and trigger",
      "teach": [
-      "Use a target range, not a single point, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the trigger: the level at which we stop and look for a cause, such as any week below 80%. Setting a trigger from the data is in the module Variation and decisions."
+      "Use a target range, not a single point, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the trigger: the level at which we stop and look for a cause, such as any week below 80%. Where the data would put such a trigger belongs to the module Variation and decisions."
      ],
      "why": [
       "No two weeks are alike. A band with a separate lower limit tells you when to leave things alone and when to act."
@@ -726,7 +726,7 @@ export default {
      "title": "Point 11 and the system",
      "teach": [
       "W. Edwards Deming, the statistician who taught quality in Japan after the war, listed 14 points for management in Out of the Crisis (1986). Point 11: eliminate quotas on the floor, and eliminate management by objective, managing by numerical goals; substitute leadership.\n\nHis reasoning: in a stable process, one whose results vary only around a steady average, the system sets the result. A target without a method changes the pressure, not the result. His question was: by what method?",
-      "The arithmetic behind it: in a stable process about half the weeks fall below the average, by nature. Set the target at the average and about half the weeks turn red, each one triggering explanations of noise. The background is in the module Variation and decisions."
+      "The arithmetic behind it: in a stable process about half the weeks fall below the average, by nature. Set the target at the average and about half the weeks turn red, each one triggering explanations of noise. The background belongs to the module Variation and decisions."
      ],
      "why": [
       "If the work does not change, the same work gives the same pattern. Shouting louder adds nothing to how the process runs.",
@@ -1432,7 +1432,7 @@ export default {
      "title": "Breakthrough or daily work",
      "teach": [
       "Hoshin kanri, Japanese for roughly “direction management” and in English often called policy deployment, grew in Japanese companies in the 1960s as part of total quality control (TQC). The book Hoshin Kanri, edited by Yoji Akao (English edition 1991), is a standard reference.",
-      "It separates two kinds of work: a few breakthrough objectives that need a real change this year, and daily management, keeping the normal work at its standard. Some books plan breakthroughs over several years; this year’s objectives are then a slice of them.\n\nThe module Rhythm and reviews covers the daily side. Your decision: does this goal need a new way of working, or only a steady one?"
+      "It separates two kinds of work: a few breakthrough objectives that need a real change this year, and daily management, keeping the normal work at its standard. Some books plan breakthroughs over several years; this year’s objectives are then a slice of them.\n\nThe daily side belongs to the module Rhythm and reviews. Your decision: does this goal need a new way of working, or only a steady one?"
      ],
      "why": [
       "Companies wanted the few changes that mattered to get attention without the daily work slipping. A method with two tracks does that.",
@@ -2181,7 +2181,7 @@ export default {
      "id": "number",
      "title": "A number per strategy",
      "teach": [
-      "Give each Strategy at least one dashboard number of its own. Pick one that moves before the Goal does, so you learn early whether the route works. The module Indicators that steer teaches how to choose such leading numbers.\n\nIf no number can be found, the Strategy is probably still too vague."
+      "Give each Strategy at least one dashboard number of its own. Pick one that moves before the Goal does, so you learn early whether the route works. The lesson Finding a leading number in the module Indicators that steer teaches how to choose such leading numbers.\n\nIf no number can be found, the Strategy is probably still too vague."
      ],
      "why": [
       "A Goal such as yearly complaints reacts late. A number close to the Strategy tells you within weeks, when changing course is still cheap."
@@ -2413,7 +2413,7 @@ export default {
      "id": "three",
      "title": "Three one-pagers",
      "teach": [
-      "An OGSM answers: what do we choose, and who does what? A strategy map (Kaplan and Norton, 2004) answers: how do our aims lead to one another, from people and process, via customers, up to money? The module Indicators that steer teaches the strategy map. A problem-solving A3 takes one problem: current state, target, causes, countermeasures, plan and follow-up.",
+      "An OGSM answers: what do we choose, and who does what? A strategy map (Kaplan and Norton, 2004) answers: how do our aims lead to one another, from people and process, via customers, up to money? The lesson Strategy maps and testing the links in the module Indicators that steer teaches the strategy map. A problem-solving A3 takes one problem: current state, target, causes, countermeasures, plan and follow-up.",
       "The X-matrix from the cascade topic is a fourth form. It links long-term and yearly objectives, priorities, figures and owners on one sheet, which suits a plant that already cascades across several departments."
      ],
      "why": [
@@ -2686,7 +2686,7 @@ export default {
      "id": "rhythm",
      "title": "A page without a rhythm",
      "teach": [
-      "A page that is written in January and opened in December is a poster. Agree before you start when the dashboard is reviewed, by whom, and what may change.\n\nThen weigh how a red figure is received. If it brings blame, people can learn to report green. The module Rhythm and reviews covers the meetings."
+      "A page that is written in January and opened in December is a poster. Agree before you start when the dashboard is reviewed, by whom, and what may change.\n\nThen weigh how a red figure is received. If it brings blame, people can learn to report green. The meetings belong to the module Rhythm and reviews."
      ],
      "why": [
       "Goal-setting research names feedback as a condition. Without a review there is little of it, and the page cannot be corrected while it matters."
@@ -3186,7 +3186,7 @@ export default {
      "id": "checkin",
      "title": "The weekly check-in",
      "teach": [
-      "A set that is written in January and read in April steers nothing. Agree a short check-in, for example weekly: where is each figure, what did we try, what do we do next, who needs help?\n\nUse the meeting the team already has. The module Rhythm and reviews shows how. The check-in is not a report to the boss: it is where the team changes its actions."
+      "A set that is written in January and read in April steers nothing. Agree a short check-in, for example weekly: where is each figure, what did we try, what do we do next, who needs help?\n\nUse the meeting the team already has. How to do that belongs to the module Rhythm and reviews. The check-in is not a report to the boss: it is where the team changes its actions."
      ],
      "why": [
       "Feedback is one of the conditions under which goals work, as level 2 of the first topic shows. The check-in is where the team gets it."
@@ -3623,7 +3623,7 @@ export default {
      "id": "sandbag",
      "title": "Aiming low on purpose",
      "teach": [
-      "Sandbagging means promising less than you can do, so that you are sure to beat it. When pay follows the score, it pays to sandbag, and to push the number once it is set.\n\nThe module Behaviour and incentives gives the pattern. Goodhart: a figure used for control starts to behave differently. Campbell: the more a figure counts for decisions, the more it invites distortion. Kerr (1975): organisations often reward one thing while hoping for another.",
+      "Sandbagging means promising less than you can do, so that you are sure to beat it. When pay follows the score, it pays to sandbag, and to push the number once it is set.\n\nThat pattern belongs to the module Behaviour and incentives. Goodhart: a figure used for control starts to behave differently. Campbell: the more a figure counts for decisions, the more it invites distortion. Kerr (1975): organisations often reward one thing while hoping for another.",
       "Do not overstate it. In lab work, Schweitzer and colleagues (2004) found more overstating of results by people with an unmet specific goal than by people told to do their best, with and without a money reward, most when they just missed. So taking pay away does not remove gaming. It removes one reason for it."
      ],
      "why": [
@@ -3707,7 +3707,7 @@ export default {
       "kind": "faded",
       "text": "A made-up parts manufacturer. HR proposes: from January, 30% of each team leader’s bonus follows the average OKR score. Teams now score about 0.6 on a mix of firm and bold lines, and the plant manager likes the bold ones.",
       "ask": "What do you expect, and what do you propose instead?",
-      "reveal": "Expect bold lines to vanish, scores to rise and discussions about how to count. A higher average would then say little.\n\nPropose: keep the score out of the formula. Base pay decisions on a broader judgement of the role, in which OKR work can be discussed. Where a bonus must hang on figures, that is a pay design question with its own gaming risks; bring in HR, check the module Behaviour and incentives, and say what the evidence does not tell."
+      "reveal": "Expect bold lines to vanish, scores to rise and discussions about how to count. A higher average would then say little.\n\nPropose: keep the score out of the formula. Base pay decisions on a broader judgement of the role, in which OKR work can be discussed. Where a bonus must hang on figures, that is a pay design question with its own gaming risks; bring in HR and say what the evidence does not tell. That design belongs to the module Behaviour and incentives."
      },
      "ask": [
       "r4",
@@ -4370,7 +4370,7 @@ export default {
      "id": "rhythm",
      "title": "Next to the daily rhythm",
      "teach": [
-      "Tier meetings, covered in the module Rhythm and reviews, handle today’s problems. The WIG session works on one change. Our advice: keep the agendas apart, and attach the session to a moment people already have. If the daily meeting already follows the goal well, add only the weekly promise.",
+      "Tier meetings, which belong to the module Rhythm and reviews, handle today’s problems. The WIG session works on one change. Our advice: keep the agendas apart, and attach the session to a moment people already have. If the daily meeting already follows the goal well, add only the weekly promise.",
       "A hoshin breakthrough (cascade topic) is chosen across levels, with catchball. A WIG can be the team’s share of it. The authors also say senior leaders may veto team WIGs but not dictate them."
      ],
      "why": [
@@ -4409,7 +4409,7 @@ export default {
      "id": "count",
      "title": "When only the count matters",
      "teach": [
-      "A lead measure is a bet that this action drives that result. Once it becomes the target, people can raise the count without the effect: rounds ticked off from the desk, checks done in seconds. That is the activity-count trap.\n\nSo read lead and lag side by side, with the delay you expect, and look at the work itself. The module Indicators that steer teaches this check."
+      "A lead measure is a bet that this action drives that result. Once it becomes the target, people can raise the count without the effect: rounds ticked off from the desk, checks done in seconds. That is the activity-count trap.\n\nSo read lead and lag side by side, with the delay you expect, and look at the work itself. The lesson Does it really predict? in the module Indicators that steer teaches this check."
      ],
      "why": [
       "A green lead with a flat lag means something is wrong: the action is done poorly, the delay is longer, or the bet was wrong."

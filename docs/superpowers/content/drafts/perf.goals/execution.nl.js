@@ -362,7 +362,7 @@ export default {
           id: 'rhythm',
           title: 'Naast het dagritme',
           teach: [
-            'Tier-overleggen, behandeld in de module Ritme en overleg, pakken de problemen van vandaag. De WIG-sessie werkt aan één verandering. Ons advies: houd de agenda’s apart en hang de sessie aan een moment dat er al is. Volgt het dagoverleg het doel al goed, voeg dan alleen de weektoezegging toe.',
+            'Tier-overleggen, die bij de module Ritme en overleg horen, pakken de problemen van vandaag. De WIG-sessie werkt aan één verandering. Ons advies: houd de agenda’s apart en hang de sessie aan een moment dat er al is. Volgt het dagoverleg het doel al goed, voeg dan alleen de weektoezegging toe.',
             'Een hoshin-doorbraak (onderwerp cascade) wordt over niveaus heen gekozen, met catchball. Een WIG kan het deel van het team daarin zijn. De auteurs zeggen ook dat de top team-WIG’s mag afkeuren, maar niet dicteren.',
           ],
           why: [
@@ -396,7 +396,7 @@ export default {
           id: 'count',
           title: 'Als alleen de telling telt',
           teach: [
-            'Een voorlopend cijfer is een gok dat deze actie dat resultaat aandrijft. Wordt het zelf de norm, dan kunnen mensen de telling verhogen zonder het effect: rondes afvinken vanachter het bureau, controles van een paar tellen. Dat is de tellerval.\n\nLees voorlopend en achterlopend daarom naast elkaar, met de vertraging die je verwacht, en kijk naar het werk zelf. De module Indicatoren die sturen leert deze controle.',
+            'Een voorlopend cijfer is een gok dat deze actie dat resultaat aandrijft. Wordt het zelf de norm, dan kunnen mensen de telling verhogen zonder het effect: rondes afvinken vanachter het bureau, controles van een paar tellen. Dat is de tellerval.\n\nLees voorlopend en achterlopend daarom naast elkaar, met de vertraging die je verwacht, en kijk naar het werk zelf. Deze controle leer je in de les Voorspelt het echt? van de module Indicatoren die sturen.',
           ],
           why: [
             'Groen voorlopend en vlak achterlopend betekent dat er iets niet klopt: de actie wordt slecht gedaan, de vertraging is langer, of de gok was fout.',

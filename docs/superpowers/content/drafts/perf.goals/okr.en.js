@@ -215,7 +215,7 @@ export default {
           id: 'checkin',
           title: 'The weekly check-in',
           teach: [
-            'A set that is written in January and read in April steers nothing. Agree a short check-in, for example weekly: where is each figure, what did we try, what do we do next, who needs help?\n\nUse the meeting the team already has. The module Rhythm and reviews shows how. The check-in is not a report to the boss: it is where the team changes its actions.',
+            'A set that is written in January and read in April steers nothing. Agree a short check-in, for example weekly: where is each figure, what did we try, what do we do next, who needs help?\n\nUse the meeting the team already has. How to do that belongs to the module Rhythm and reviews. The check-in is not a report to the boss: it is where the team changes its actions.',
           ],
           why: [
             'Feedback is one of the conditions under which goals work, as level 2 of the first topic shows. The check-in is where the team gets it.',
@@ -519,7 +519,7 @@ export default {
           id: 'sandbag',
           title: 'Aiming low on purpose',
           teach: [
-            'Sandbagging means promising less than you can do, so that you are sure to beat it. When pay follows the score, it pays to sandbag, and to push the number once it is set.\n\nThe module Behaviour and incentives gives the pattern. Goodhart: a figure used for control starts to behave differently. Campbell: the more a figure counts for decisions, the more it invites distortion. Kerr (1975): organisations often reward one thing while hoping for another.',
+            'Sandbagging means promising less than you can do, so that you are sure to beat it. When pay follows the score, it pays to sandbag, and to push the number once it is set.\n\nThat pattern belongs to the module Behaviour and incentives. Goodhart: a figure used for control starts to behave differently. Campbell: the more a figure counts for decisions, the more it invites distortion. Kerr (1975): organisations often reward one thing while hoping for another.',
             'Do not overstate it. In lab work, Schweitzer and colleagues (2004) found more overstating of results by people with an unmet specific goal than by people told to do their best, with and without a money reward, most when they just missed. So taking pay away does not remove gaming. It removes one reason for it.',
           ],
           why: [
@@ -593,7 +593,7 @@ export default {
             kind: 'faded',
             text: 'A made-up parts manufacturer. HR proposes: from January, 30% of each team leader’s bonus follows the average OKR score. Teams now score about 0.6 on a mix of firm and bold lines, and the plant manager likes the bold ones.',
             ask: 'What do you expect, and what do you propose instead?',
-            reveal: 'Expect bold lines to vanish, scores to rise and discussions about how to count. A higher average would then say little.\n\nPropose: keep the score out of the formula. Base pay decisions on a broader judgement of the role, in which OKR work can be discussed. Where a bonus must hang on figures, that is a pay design question with its own gaming risks; bring in HR, check the module Behaviour and incentives, and say what the evidence does not tell.',
+            reveal: 'Expect bold lines to vanish, scores to rise and discussions about how to count. A higher average would then say little.\n\nPropose: keep the score out of the formula. Base pay decisions on a broader judgement of the role, in which OKR work can be discussed. Where a bonus must hang on figures, that is a pay design question with its own gaming risks; bring in HR and say what the evidence does not tell. That design belongs to the module Behaviour and incentives.',
           },
           ask: ['r4', 'c2'],
         },

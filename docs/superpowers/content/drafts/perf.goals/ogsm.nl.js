@@ -217,7 +217,7 @@ export default {
           id: 'number',
           title: 'Een cijfer per strategie',
           teach: [
-            'Geef elke Strategy minstens één eigen dashboardcijfer. Kies er een dat eerder beweegt dan het Goal, zodat je vroeg weet of de route werkt. Zo’n voorlopend cijfer kiezen leer je in de module Indicatoren die sturen.\n\nVind je geen cijfer, dan is de Strategy waarschijnlijk nog te vaag.',
+            'Geef elke Strategy minstens één eigen dashboardcijfer. Kies er een dat eerder beweegt dan het Goal, zodat je vroeg weet of de route werkt. Zo’n voorlopend cijfer kiezen leer je in de les Een voorlopend cijfer vinden van de module Indicatoren die sturen.\n\nVind je geen cijfer, dan is de Strategy waarschijnlijk nog te vaag.',
           ],
           why: [
             'Een Goal zoals klachten per jaar reageert laat. Een cijfer dicht bij de Strategy vertelt het binnen weken, als bijsturen nog goedkoop is.',
@@ -377,7 +377,7 @@ export default {
           id: 'three',
           title: 'Drie one-pagers',
           teach: [
-            'Een OGSM beantwoordt: wat kiezen we en wie doet wat? Een strategy map (Kaplan en Norton, 2004) beantwoordt: welke doelen leiden tot welke, van mens en proces, via de klant, tot geld? De strategy map leer je in de module Indicatoren die sturen. Een A3 voor probleemoplossing neemt één probleem: huidige situatie, doel, oorzaken, tegenmaatregelen, plan en opvolging.',
+            'Een OGSM beantwoordt: wat kiezen we en wie doet wat? Een strategy map (Kaplan en Norton, 2004) beantwoordt: welke doelen leiden tot welke, van mens en proces, via de klant, tot geld? De strategy map leer je in de les Strategiekaarten en de verbanden toetsen van de module Indicatoren die sturen. Een A3 voor probleemoplossing neemt één probleem: huidige situatie, doel, oorzaken, tegenmaatregelen, plan en opvolging.',
             'De X-matrix uit het onderwerp cascade is een vierde vorm. Hij koppelt meerjaren- en jaardoelen, prioriteiten, cijfers en eigenaren op één blad, en past bij een fabriek die doelen al over meerdere afdelingen doorvertaalt.',
           ],
           why: [
@@ -574,7 +574,7 @@ export default {
           id: 'rhythm',
           title: 'Een pagina zonder ritme',
           teach: [
-            'Een pagina die je in januari schrijft en in december opent, is een poster. Spreek vooraf af wanneer het dashboard wordt besproken, door wie en wat mag veranderen.\n\nWeeg daarna hoe een rood cijfer wordt ontvangen. Levert het verwijten op, dan kunnen mensen leren groen te melden. De module Ritme en overleg behandelt de overleggen.',
+            'Een pagina die je in januari schrijft en in december opent, is een poster. Spreek vooraf af wanneer het dashboard wordt besproken, door wie en wat mag veranderen.\n\nWeeg daarna hoe een rood cijfer wordt ontvangen. Levert het verwijten op, dan kunnen mensen leren groen te melden. De overleggen horen bij de module Ritme en overleg.',
           ],
           why: [
             'Goal-setting onderzoek noemt terugkoppeling als voorwaarde. Zonder evaluatie is die er nauwelijks, en kun je niet bijsturen zolang het ertoe doet.',

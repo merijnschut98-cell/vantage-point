@@ -352,7 +352,7 @@ export default {
           title: 'Doorbraak of dagelijks werk',
           teach: [
             'Hoshin kanri, Japans voor ruwweg “richting managen” en in het Engels vaak policy deployment genoemd, groeide in de jaren zestig in Japanse bedrijven als onderdeel van total quality control (integrale kwaliteitszorg). Het boek Hoshin Kanri, onder redactie van Yoji Akao (Engelse uitgave 1991), is een standaardwerk.',
-            'Het scheidt twee soorten werk: een paar doorbraakdoelen die dit jaar een echte verandering vragen, en de dagelijkse sturing (daily management): het gewone werk op standaard houden. Sommige boeken plannen doorbraken over meerdere jaren; de doelen van dit jaar zijn dan een plak daarvan.\n\nDe module Ritme en overleg gaat over de dagelijkse kant. Jouw keuze: vraagt dit doel een nieuwe werkwijze, of alleen een vaste?',
+            'Het scheidt twee soorten werk: een paar doorbraakdoelen die dit jaar een echte verandering vragen, en de dagelijkse sturing (daily management): het gewone werk op standaard houden. Sommige boeken plannen doorbraken over meerdere jaren; de doelen van dit jaar zijn dan een plak daarvan.\n\nDe dagelijkse kant hoort bij de module Ritme en overleg. Jouw keuze: vraagt dit doel een nieuwe werkwijze, of alleen een vaste?',
           ],
           why: [
             'Bedrijven wilden dat de weinige belangrijke veranderingen aandacht kregen zonder dat het dagelijkse werk wegzakte. Twee sporen maken dat mogelijk.',

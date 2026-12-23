@@ -1823,7 +1823,7 @@ export default {
      "id": "talk",
      "title": "Gesprek of doel",
      "teach": [
-      "Zo’n score opent goed een gesprek: wat zag de auditor, wat vindt het team, wat verandert er? Als afrekendoel is hij zwakker. Dan gaat het lonen om de beoordelaar te kiezen, vlak voor de audit op te ruimen of tevreden klanten te vragen.\n\nPraktijkregel: maak er pas een doel van als beoordelaars het eens zijn, de omschrijving vastligt en er iets telbaars naast staat. Meer in de module Gedrag en prikkels."
+      "Zo’n score opent goed een gesprek: wat zag de auditor, wat vindt het team, wat verandert er? Als afrekendoel is hij zwakker. Dan gaat het lonen om de beoordelaar te kiezen, vlak voor de audit op te ruimen of tevreden klanten te vragen.\n\nPraktijkregel: maak er pas een doel van als beoordelaars het eens zijn, de omschrijving vastligt en er iets telbaars naast staat. Dit onderwerp hoort ook bij de module Gedrag en prikkels."
      ],
      "why": [
       "Een oordeel is makkelijker te beïnvloeden dan een telling. Hoe meer er van afhangt, hoe meer dat gaat spelen."
@@ -3656,7 +3656,7 @@ export default {
      "title": "Oud en nieuw naast elkaar",
      "teach": [
       "Laat een tijd lang beide samenvattingen zien, van dezelfde gevallen. In het plaatje is het hele jaar op twee manieren uitgerekend: het gemiddelde blijft rond 14 dagen, de mediaan rond 9. De sprong is weg. Het werk werd in juli dus niet sneller.\n\nZet erbij wanneer en waarom er is gewisseld.",
-      "Vraag de maker rustig waarom er is gewisseld. Er kan een goede reden zijn. Hoe je iemands cijfer tegenspreekt, staat in de module Spreiding en besluiten.\n\nDenk je dat het cijfer met opzet mooier is gemaakt? Vertel dan alleen je eigen projectleider wat je zag. Hij volgt de regels van de klant. Zoek niets uit en spreek niemand erop aan."
+      "Vraag de maker rustig waarom er is gewisseld. Er kan een goede reden zijn. Hoe je iemands cijfer tegenspreekt, hoort bij de module Spreiding en besluiten.\n\nDenk je dat het cijfer met opzet mooier is gemaakt? Vertel dan alleen je eigen projectleider wat je zag. Hij volgt de regels van de klant. Zoek niets uit en spreek niemand erop aan."
      ],
      "why": [
       "Met beide naast elkaar ziet de lezer zelf hoeveel het verschil door de rekenwijze komt.",

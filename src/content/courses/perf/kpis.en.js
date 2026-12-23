@@ -578,7 +578,7 @@ export default {
      "title": "A set per level",
      "teach": [
       "A director, a regional manager and a team each have their own set. The director of a grid operator watches customer minutes lost. The regional manager watches the share of outages restored within the agreed repair time. The team watches what it can move this week. Each set holds different numbers, not the same numbers in a smaller size.",
-      "The sets still connect. Each team number explains part of the number above it. The outage crew watches the time to the first technician on site, with repeat outages within thirty days as the guard. Planning watches jobs done on the planned day and the maintenance crew watches preventive maintenance on time. That draws a line from team to director. How goals run along that line belongs to Goals and targets."
+      "The sets still connect. Each team number explains part of the number above it. The outage crew watches the time to the first technician on site, with repeat outages within thirty days as the guard. Planning watches jobs done on the planned day and the maintenance crew watches preventive maintenance on time. That draws a line from team to director. How goals run along that line is taught in the lesson From plant goal to team goal in the module Goals and targets."
      ],
      "why": [
       "A director decides about the whole region and a team about the coming week. Each level therefore needs numbers that fit its own decisions.",
@@ -2369,7 +2369,7 @@ export default {
      "title": "An owner for each branch",
      "teach": [
       "In the press-line tree each branch has a natural owner. Available hours, owner: planning. Running share, owner: maintenance. Rate, owner: engineering. Good share, owner: quality.\n\nA branch without an owner is on paper, but nobody works on it.",
-      "A team gets a number from its own branch, not a slice of the number at the top. “Cut lead time by 20%” given to every team is a slogan. “Raise jobs started on the planned day from 70% to 85%” is a team number.\n\nTranslating goals from level to level is called cascading; that belongs to Goals and targets."
+      "A team gets a number from its own branch, not a slice of the number at the top. “Cut lead time by 20%” given to every team is a slogan. “Raise jobs started on the planned day from 70% to 85%” is a team number.\n\nTranslating goals from level to level is called cascading; you learn it in the lesson From plant goal to team goal in the module Goals and targets."
      ],
      "why": [
       "A name on the branch says who looks at it this week. Without that name the tree stays a picture for a slide.",

@@ -216,7 +216,7 @@ export default {
           id: 'range',
           title: 'Range and trigger',
           teach: [
-            'Use a target range, not a single point, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the trigger: the level at which we stop and look for a cause, such as any week below 80%. Setting a trigger from the data is in the module Variation and decisions.',
+            'Use a target range, not a single point, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the trigger: the level at which we stop and look for a cause, such as any week below 80%. Where the data would put such a trigger belongs to the module Variation and decisions.',
           ],
           why: [
             'No two weeks are alike. A band with a separate lower limit tells you when to leave things alone and when to act.',
@@ -509,7 +509,7 @@ export default {
           title: 'Point 11 and the system',
           teach: [
             'W. Edwards Deming, the statistician who taught quality in Japan after the war, listed 14 points for management in Out of the Crisis (1986). Point 11: eliminate quotas on the floor, and eliminate management by objective, managing by numerical goals; substitute leadership.\n\nHis reasoning: in a stable process, one whose results vary only around a steady average, the system sets the result. A target without a method changes the pressure, not the result. His question was: by what method?',
-            'The arithmetic behind it: in a stable process about half the weeks fall below the average, by nature. Set the target at the average and about half the weeks turn red, each one triggering explanations of noise. The background is in the module Variation and decisions.',
+            'The arithmetic behind it: in a stable process about half the weeks fall below the average, by nature. Set the target at the average and about half the weeks turn red, each one triggering explanations of noise. The background belongs to the module Variation and decisions.',
           ],
           why: [
             'If the work does not change, the same work gives the same pattern. Shouting louder adds nothing to how the process runs.',

@@ -108,7 +108,8 @@ test('test 20: a lesson that still has to move has no micro parts, and no unclea
 // Text in a waiting pm.perform lesson that names a lesson which has moved says where it went (review W1, M1), and no
 // live perf lesson says the answer "is in" a module that is not open yet (review W1, L2).
 const strings = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
-const sentences = (lesson) => strings(lesson).flatMap((s) => s.split(/(?<=[.!?”])\s+|\n+/));
+// a title may end in a question mark: split only where a new sentence starts
+const sentences = (lesson) => strings(lesson).flatMap((s) => s.split(/(?<=[.!?”])\s+(?=[\p{Lu}“(])|\n+/u));
 
 test('a waiting lesson that names a moved lesson by its title says it is in Performance', async () => {
   const waiting = MODULES.find((m) => m.id === 'pm.perform');
@@ -129,10 +130,27 @@ test('a waiting lesson that names a moved lesson by its title says it is in Perf
 
 test('no live perf lesson says an answer is in a module that is not open', async () => {
   const live = MODULES.filter((m) => m.subject === 'perf' && !m.coming), coming = MODULES.filter((m) => m.subject === 'perf' && m.coming);
-  for (const [lang, verbs] of [['nl', ['staat in', 'staat bij']], ['en', ['is in', 'is covered in']]]) {
+  // "belongs to" a module is fine; saying it is there, or that the module shows or covers it, sends the learner looking
+  const looks = {
+    nl: (t) => [`(staat|staan|kijk|meer|behandeld) in (de module )?${t}`, `[Mm]odule ${t} (laat|behandelt|gaat|geeft|leert|toont)`],
+    en: (t) => [`(is in|are in|check|[Ss]ee|covered in|[Mm]ore in) (the module )?${t}`, `[Mm]odule ${t} (shows|covers|gives|teaches)`],
+  };
+  for (const lang of ['nl', 'en']) {
     for (const m of live) for (const l of (await loadModule('perf', m.id, lang)).lessons) {
-      for (const s of sentences(l)) for (const c of coming) for (const v of verbs) assert.ok(!s.includes(`${v} ${c.title[lang]}`), `${lang} ${l.id}: ${s}`);
+      for (const s of sentences(l)) for (const c of coming) for (const re of looks[lang](c.title[lang])) assert.ok(!new RegExp(re).test(s), `${lang} ${l.id}: ${s}`);
     }
+  }
+});
+
+// Where a lesson of an open module is meant, a sentence names it by its title; a title it quotes must exist.
+test('links between perf.data, perf.kpis and perf.goals quote titles that exist', async () => {
+  const open = ['perf.data', 'perf.kpis', 'perf.goals'];
+  for (const [lang, re] of [['nl', /de les (.+?) (?:van|in) de module (?:Data waarop je kunt sturen|Indicatoren die sturen|Doelen en targets)/g], ['en', /[Tt]he lesson (.+?) in the module (?:Data you can steer on|Indicators that steer|Goals and targets)/g]]) {
+    const lessons = (await Promise.all(open.map(async (id) => (await loadModule('perf', id, lang)).lessons))).flat();
+    const titles = new Set(lessons.map((l) => l.title));
+    let found = 0;
+    for (const l of lessons) for (const s of sentences(l)) for (const x of s.matchAll(re)) { found++; assert.ok(titles.has(x[1]), `${lang} ${l.id}: no lesson "${x[1]}"`); }
+    assert.ok(found >= 5, `${lang}: ${found}`);
   }
 });
 
