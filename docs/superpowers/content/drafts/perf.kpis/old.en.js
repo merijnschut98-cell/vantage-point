@@ -18,7 +18,7 @@ export default {
           id: 'steer',
           title: 'Steering or reporting',
           teach: [
-            'A KPI, short for key performance indicator, is a number someone acts on. If nobody would do anything different when it moves, it is a reporting number, not a KPI.\n\nBeing measured daily, or coming out of a big system, does not change that.',
+            'A KPI, short for key performance indicator, is a number someone acts on. If nobody would do anything different when it moves, it is a reporting number for that team, not a KPI.\n\nBeing measured daily, or coming out of a big system, does not change that.',
             'A rule of thumb from practice, not a law: a team can steer on about three to seven numbers. A wall of forty is mostly read, and little is done with it.\n\nHow to pick those few from a long list comes at the next level.',
           ],
           why: ['Steering means something happens differently after you look. If the work stays as it was, the number is only news.', 'Attention is limited. With a handful of numbers everyone knows what is going on; with dozens, attention gets spread too thin.'],
@@ -29,7 +29,7 @@ export default {
           id: 'leadlag',
           title: 'Leading and lagging, briefly',
           teach: [
-            'A lagging indicator measures the result after the fact, such as last month’s on-time delivery. A leading indicator moves before that result and shows what you can do now, such as materials ready two days before the start.\n\nLagging tells you whether you won. Leading tells you whether you will.',
+            'A lagging indicator measures the result after the fact, such as last month’s on-time delivery. A leading indicator moves before that result and shows what you can do now, such as materials ready two days before the start.\n\nLagging tells you whether you won. Leading shows whether you are on course.',
             'At a grid operator, customer minutes lost (minutes without power, added up over all customers) lag behind. Preventive maintenance (servicing before something breaks) done on time leads.\n\nA weekly number you often see is schedule completion: the share of the planned jobs that was finished in that week.',
           ],
           why: ['Measuring only afterwards tells you too late how it went. A number that moves earlier still leaves time to do something.', 'Examples from the work help you see which of the two you are looking at. Being a weekly number does not settle it.'],
@@ -56,7 +56,7 @@ export default {
           title: 'Four views',
           teach: [
             'A company can score well on one point and fall behind on another. So in 1992 Robert Kaplan and David Norton published the balanced scorecard: a small set of numbers that views a business unit from four views, as a pilot needs several dials.\n\nEach view is a question. Customer: how do customers see us? Internal processes: what must we excel at? Learning and growth: can we keep improving and create value? Financial: how do shareholders see us? In 1992 learning and growth was still called innovation and learning.',
-            'An example for a parts manufacturer with the goal of delivering reliably. Financial: margin per order. Customer: delivery reliability against the requested date. Internal processes: scrap on the press line. Learning and growth: the share of operators who can change over on their own.\n\nThe numbers are not new. The new thing is the question: is there something under every view? A view is a way of looking, not a department: internal processes is not “production”.',
+            'An example for a parts manufacturer with the goal of delivering reliably. Financial: margin per order. Customer: delivery reliability against the requested date. Internal processes: scrap on the press line, so parts that are thrown away. Learning and growth: the share of operators who can change over on their own, so make the press ready for another product.\n\nThe numbers are not new. The new thing is the question: is there something under every view? A view is a way of looking, not a department: internal processes is not “production”.',
           ],
           why: ['One kind of number shows one side. Four questions force you to look at the side that moves slowly, such as skills.', 'Kaplan and Norton wrote that the scorecard helps you see whether an improvement in one place was bought at the cost of another. You only see that when the places sit side by side.'],
           simpler: [
@@ -101,10 +101,10 @@ export default {
           why: '180 / 240 = 0.75, so 75% of the jobs planned for that week were completed in that week.',
         },
         {
-          q: 'Which view of the balanced scorecard goes with the question: can we continue to improve and create value?',
+          q: 'A parts manufacturer tracks profit per quarter, complaints about deliveries and changeover time on the press. Which view of the scorecard still has nothing under it?',
           options: ['The customer view', 'The financial view', 'The view of internal processes', 'The learning and growth view'],
           answer: 'The learning and growth view',
-          why: 'It is about the ability to keep improving, for example through skills and systems. Customer, financial and internal processes each have a question of their own.',
+          why: 'Profit is financial, complaints belong to the customer and changeover time to the internal processes. For learning and growth, such as what people can do, there is no number yet.',
         },
       ],
       practice: [
@@ -149,7 +149,7 @@ export default {
         model: 'I’d keep the 32 in the monthly report, since some are required, but propose a separate weekly team board with five numbers: two results, like customer minutes lost, and three leading numbers the teams can move, like jobs started on the planned day. Each with a written definition and one owner. Let’s test it in one team for six weeks and see if meetings get shorter and actions clearer.',
         rubric: ['Separates numbers to report from numbers to steer on', 'Proposes a small set with leading and lagging indicators, defined and owned', 'Suggests a short test in one team before rolling out'],
         pushback: {
-          lines: ['All 32 are in our agreements with the board and the regulator. I can’t just drop numbers.', 'And my team leads like to see everything. Why would less information be better?'],
+          lines: ['All 32 are in our agreements with senior management and the regulator. I can’t just drop numbers.', 'And my team leads like to see everything. Why would less information be better?'],
           model: 'You’re right, nothing gets dropped: the reported numbers stay in the monthly report. What I’m proposing is a separate weekly board with five numbers the team can act on, so the meeting is about actions, not reading. The full report stays one click away. Can we try it in one team for six weeks and compare meeting length and actions closed?',
           rubric: ['Acknowledges that the reported numbers must stay', 'Restates the difference between reporting and steering', 'Proposes a six-week test in one team with a way to judge it'],
         },
@@ -190,45 +190,45 @@ export default {
           title: 'Math tree or logic tree',
           teach: [
             'A driver tree is also called a KPI tree. Now you build it down to numbers a team can move every week.\n\nThere are two kinds. A math tree adds or multiplies exactly, so the branches recompute the top. A logic tree only lists the main drivers, without a formula, like “customer satisfaction depends on speed, quality and contact”.',
-            'Use a formula where it is how the result is made. If the steps of a new connection run one after another, lead time is their sum. When one step gains a week, the total gains a week.\n\nFor customer satisfaction you know no such formula. A logic tree is then the more honest one.',
+            'Use a formula where it is how the result is made. If the steps of a new connection run one after another, lead time is their sum.\n\nFor customer satisfaction you know no such formula. A logic tree is then the more honest one.',
           ],
           why: ['The kind of tree decides what you may read from it. With a formula you know how far the top number moves along.', 'A formula that does not match how the work runs looks precise and still sends you the wrong way.'],
-          simpler: ['Think of a till receipt and a good party. You can add up the receipt line by line. Why the party was fun you can list, but you cannot calculate it.', 'Think of your trip to work: cycling, train and walking, one after another. If the train is quicker, you arrive exactly that much earlier.'],
-          ask: ['r1'],
+          simpler: ['Think of a till receipt and a good party. You can add up the receipt line by line. Why the party was fun you can list, but you cannot calculate it.', 'Think of your trip to work: cycling, train and walking, one after another. Add up the three times and you know how long you are on the road.'],
+          ask: ['r1', 'c3'],
         },
         {
           id: 'factors',
           title: 'Branches that multiply',
           teach: [
-            'At a parts manufacturer, the weekly good output of a press line = available hours × share of those hours running × parts per running hour × share of good parts.\n\nThe whole tree fits on one page: good output at the top, the four factors below. The last three are the OEE factors from Capacity and flow (OEE and the six big losses).',
-            'In a product, what counts is the relative change of a factor: how big the step is compared with where it stands now. And gains multiply: if the four branches each rise 10%, the top rises about 46% (1.1 × 1.1 × 1.1 × 1.1 ≈ 1.46).\n\nThe question to ask: “If this branch improves 10%, what happens at the top?”',
+            'At a parts manufacturer, the weekly good output of a press line = available hours × share of those hours running × parts per running hour × share of good parts.\n\nThe whole tree fits on one page: good output at the top, the four factors below. The last three resemble the three parts of OEE, a measure of how well a machine uses its planned time. More on that in Capacity and flow (OEE and the six big losses).',
+            'The outcome of a multiplication is called a product. In it, what counts is the relative change of a factor: how big the step is compared with where it stands now.\n\nGains build on each other. Set the top at 100 and let the four branches rise 10% one by one: 100 becomes 110, then 121, then just over 133, then just over 146. Together about 46%, not 40%.\n\nThe question to ask: “If this branch improves 10%, what happens at the top?”',
           ],
           why: ['With the four factors listed you see that a bad week can come from different corners, each needing its own fix.', 'Each factor works on the product of the others. So the same step weighs more on a factor that stands low.'],
           simpler: ['Think of a shop: takings depend on how many people walk in, how many buy something and what they spend. If one of these drops, the takings drop with it.', 'Think of piggy banks. A coin added to a nearly empty one is a big jump. The same coin in a full one you hardly notice.'],
-          pictures: [
-            {
-              id: 'perf.kpis.tree.press',
-              alt: 'A math tree: weekly good output of a press line, with four factors below and under each factor the department that owns it.',
-            },
-          ],
           ask: ['r0'],
         },
         {
           id: 'owner',
           title: 'An owner for each branch',
           teach: [
-            'In the press-line tree each branch has a natural owner: planning for the hours, maintenance for the running share, engineering for the rate, quality for the good share.\n\nA branch without an owner is on paper, but nobody works on it.',
+            'In the press-line tree each branch has a natural owner. Available hours, owner: planning. Running share, owner: maintenance. Rate, owner: engineering. Good share, owner: quality.\n\nA branch without an owner is on paper, but nobody works on it.',
             'A team gets a number from its own branch, not a slice of the number at the top. “Cut lead time by 20%” given to every team is a slogan. “Raise jobs started on the planned day from 70% to 85%” is a team number.\n\nTranslating goals from level to level is called cascading; that belongs to Goals and targets.',
           ],
           why: ['A name on the branch says who looks at it this week. Without that name the tree stays a picture for a slide.', 'A crew influences only a piece of the big result. On its own piece it can see whether its work helps.'],
           simpler: ['Think of a chore list on the fridge. With no name next to the bin, everyone assumes someone else will put it out, and it stays where it is.', 'Think of a football team. “Win the league” tells the goalkeeper little about his training. “Let in fewer balls” is something of his own.'],
+          pictures: [
+            {
+              id: 'perf.kpis.tree.press',
+              alt: 'A math tree: weekly good output of a press line, with four factors below and under each factor its owner.',
+            },
+          ],
           ask: ['r3', 'c0'],
         },
         {
           id: 'stop',
           title: 'Test it, then stop',
           teach: [
-            'Check the tree with data before you trust it. A branch that hardly varies cannot explain the swings at the top. Look for the branch with the biggest gap to a realistic level, and split that one further.\n\nA tree drawn once for a slide and never checked steers nothing.',
+            'Check the tree with data before you trust it. Ask two questions.\n\nWhat makes the top swing? Look for the branch that moves along; a branch that hardly varies does not explain the swings.\n\nWhere is most to gain? Look for the branch with the biggest gap to a realistic level. That can also be a branch that has been equally low for months. Split that one further.\n\nA tree drawn once for a slide and never checked steers nothing.',
             'Stop splitting where a team can act on the number every week. Going deeper adds boxes that nobody uses.\n\nPractitioners disagree about the exact depth; the practical test is whether someone can do something with it this week.',
           ],
           why: ['A drawn tree is a guess. With numbers for each branch you see what the result really depends on.', 'The tree connects the result to the work. Once that link is there, drawing further costs time and adds nothing.'],
@@ -277,16 +277,22 @@ export default {
           why: 'Stops on its own line and getting its own jobs ready are things a team can move. The plant’s costs, lead time and profit are slices of the result.',
         },
         {
-          q: 'In the tree for good output, the share of good parts has been 97 or 98% every week for a year, while weekly output swings a lot. What do you say about that branch?',
-          options: ['It does not explain the swings; look at the branches that do move', 'It is stable and well measured, so it is the first branch to break down', 'It does not belong in the formula, as it barely changes week to week', 'It matters most, because there is no output without good parts'],
-          answer: 'It does not explain the swings; look at the branches that do move',
-          why: 'A number that barely moves cannot cause large swings. It stays in the formula all the same, because the product needs it.',
+          q: 'Good output of a press line drops sharply in some weeks. Over eight weeks the hours stood at 80, the running share between 58 and 76%, the rate at 200 parts per running hour and the good share at 97 or 98%. Which branch do you split to explain the bad weeks?',
+          options: ['The hours, since nothing comes off the line without them', 'The running share, since the weeks differ on that one', 'The rate, since running faster gives more parts at once', 'The good share, since bad parts are wasted time'],
+          answer: 'The running share, since the weeks differ on that one',
+          why: 'The other three hardly move, so they do not make a week good or bad. They still matter: a steady branch that stands low can be a good place to look for gains. That is a different question.',
         },
         {
           q: 'You have drawn a first tree. Put the next steps in the right order.',
           kind: 'order',
           items: ['Collect the figures of the past weeks for each branch', 'Find the branch with the biggest gap to a realistic level', 'Split that branch further', 'Give the lowest branch an owner and a weekly number'],
           why: 'Without figures you do not know where the gap is, and only after splitting do you know which lowest branch gets an owner.',
+        },
+        {
+          q: 'A warehouse draws two trees. The first is about costs per month: wages, rent and transport. The second is about why experienced staff leave. Which kind of tree fits which question?',
+          options: ['A math tree for both, so you know how much the branches weigh', 'A logic tree for both, since a formula can turn out to be wrong', 'Costs: a math tree, as the items add up. Leaving: a logic tree', 'Costs: a logic tree, as the items differ. Leaving: a math tree'],
+          answer: 'Costs: a math tree, as the items add up. Leaving: a logic tree',
+          why: 'Wages, rent and transport together really are the costs. For leaving you can name reasons, but no sum turns those reasons into a number. A math tree would look more precise there than it is.',
         },
       ],
       situation: {
@@ -331,7 +337,7 @@ export default {
           simpler: ['Think of a recipe. Besides the name it gives the ingredients, the amounts and the oven temperature. Leave something out and everyone bakes a different cake.', 'Think of a note for a babysitter. If it does not say when to phone you, it is not finished, however neat the rest of it is.'],
           example: {
             kind: 'worked',
-            text: 'A parts manufacturer reports 96% on-time delivery, but customers complain about late orders. You read the query behind the number: lines are measured against the last re-promised date, and count as on time as soon as the first part has shipped. With sales and planning you fill in the card. Each field shows what was filled in.\n\nName and decision: on-time delivery: must planning step in?\nFormula: lines complete and on time, divided by the lines that were due\nIncluded: customer order lines, against the first confirmed date\nExcluded: internal orders\nSource: the ERP system\nFrequency: every week\nOwner: the planning lead\nTarget and trigger: target 92%; below 85% we look for the cause\nDirection: higher is better\n\nRecompute last quarter this way and the number will probably come out much lower. That is the honest starting point.',
+            text: 'A parts manufacturer reports 96% on-time delivery, but customers complain about late orders. You read the query behind the number, the instruction the system uses to work it out. Order lines are measured against the last re-promised date, so the date after the delay. And they count as on time as soon as the first part has shipped. With sales and planning you fill in the card. Each field shows what was filled in.\n\nName and decision: on-time delivery: must planning step in?\nFormula: order lines complete and on time, divided by all order lines that were due\nIncluded: customer order lines, against the first confirmed date\nExcluded: internal orders\nSource: the ERP system\nFrequency: every week\nOwner: the planning lead\nTarget and trigger: target 92%; below 85% we look for the cause\nDirection: higher is better\n\nRecompute last quarter this way and the number will probably come out much lower. That is the honest starting point.',
           },
           pictures: [
             {
@@ -345,8 +351,8 @@ export default {
           id: 'ratio',
           title: 'Numerator and denominator',
           teach: [
-            'Most KPIs are ratios: a numerator, the count on top, divided by a denominator, the base underneath. What goes into each of the two is written on the card.\n\nTake on-time delivery against the first confirmed date. The numerator holds only the lines that were on time against that date. A re-promised line stays late.',
-            'Change the denominator and the number moves while the work stays the same: scrap per part started is lower than scrap per good part.\n\nOEE (overall equipment effectiveness, the share of planned time that became good parts at full speed) is the classic case. Whether changeovers sit inside planned time can move the number by many points. Capacity and flow (Defining OEE honestly, and TEEP) works through those choices.',
+            'Most KPIs are ratios: a numerator, the count on top, divided by a denominator, the base underneath. What goes into each of the two is written on the card.\n\nTake on-time delivery against the first confirmed date. The numerator holds only the order lines that were on time against that date. A re-promised order line stays late.\n\nThe denominator is a choice too: only what was shipped, or everything that was due? An order line still on the shelf counts only in the second case.',
+            'Change the denominator and the number moves while the work stays the same. Say 100 parts are started, 10 thrown away, 90 good. Scrap per part started is 10 out of 100, so 10%. Scrap per good part is 10 against 90, just over 11%.\n\nOEE (overall equipment effectiveness, the share of planned time that became good parts at full speed) is the classic case. Whether changeovers sit inside planned time can move the number by many points. Capacity and flow (Defining OEE honestly, and TEEP) works through those choices.',
           ],
           why: ['A ratio packs two counts into one number. Someone who sees only the result does not notice that one of them was counted differently.', 'A smaller or larger base changes the result without anyone on the line having done anything differently.'],
           simpler: ['Think of a school test. Your mark depends on your right answers and on which questions count. Take out a hard question and your mark goes up.', 'Think of a cake shared among more or fewer guests. The cake stays the same, yet everyone gets a different slice.'],
@@ -418,23 +424,23 @@ export default {
         },
         {
           q: 'Two lines both deliver in 8 days on average. Line A has a 90th percentile of 9 days, line B of 20 days. What does that tell you?',
-          options: ['Line B is slower than line A on average, so there is most time to gain there', 'On line B 90% of orders are not ready until day 20, and on A day 9', 'Lines A and B do equally well for customers, as the average is the same', 'On line B one group of customers waits far longer than on line A'],
-          answer: 'On line B one group of customers waits far longer than on line A',
+          options: ['Line B is slower than line A on average, so there is most time to gain there', 'On line B 90% of orders are not ready until day 20, and on A day 9', 'Lines A and B do equally well for customers, as the average is the same', 'On line B some customers have to wait far longer than on line A'],
+          answer: 'On line B some customers have to wait far longer than on line A',
           why: 'The percentile is a line that 90% stay within, not the time after which they are ready. On B that line lies much further out, while the average is the same.',
         },
       ],
       situation: {
-        scene: 'A packaging group compares scrap across two plants: plant A reports 1.8%, plant B 3.1%. The group’s operations director wants plant B to copy plant A’s methods. You find that plant A counts only parts thrown away, divided by parts started; plant B also counts parts reworked (repaired and passed), divided by good parts. Last month plant A started 100,000 parts: 1,800 were thrown away and 1,400 reworked.',
-        ask: 'What do you say in the group’s monthly review?',
-        model: 'I’d say the gap is mostly a definition gap, and show it: with plant B’s rules, plant A comes out at about 3.3% (3,200 out of 98,200 good parts). Then propose one KPI definition card for the group, agreed by both plant managers, and a break in the series on both charts. After that the real differences are worth studying, and B can still learn from what A does well.',
-        rubric: ['Shows the definition difference with numbers, without blaming plant A', 'Proposes one written definition, agreed by both plants', 'Keeps the learning between plants on the table'],
+        scene: 'The team lead of a service desk wants a new number on the board tomorrow: “tickets solved on time, target 90%”. You look at the system with him. “On time” is not described anywhere. A ticket that comes back gets a new number and then counts as a new ticket. And although a ticket is solved in two days on average, some customers wait three weeks.',
+        ask: 'What do you propose to him before the number goes on the board?',
+        model: 'I’d say it is a useful number and that we first fill in the KPI card together. What do you use it for? What is on time, for example within two working days? Does a ticket that comes back count as not yet solved? Who owns it, and below which level do we look for a cause? Next to the average I’d put the 90th percentile, so you see the long waits. As a test, two colleagues work out last week separately. If they get the same number, it can go on the board.',
+        rubric: ['Fills in the open fields of the card, such as decision, on time, owner and trigger', 'Asks for a choice about tickets that come back', 'Tests the definition with two people and the same week'],
         pushback: {
-          lines: ['The group set these definitions years ago. I’m not reopening that discussion now.', 'Plant B is just looking for an excuse not to improve.'],
-          model: 'I’m not asking to reopen everything, only to apply the written rule the same way in both plants. Otherwise plant B chases a gap that is partly bookkeeping, and plant A’s real lessons get lost in the argument. Can we recompute last quarter for both plants with one rule and look at it together next month?',
-          rubric: ['Acknowledges the wish not to reopen old discussions', 'Restates that comparison needs one definition applied the same way', 'Proposes a concrete recalculation and a moment to review it'],
+          lines: ['Here we go, another form. Everyone here knows what on time means, right?', 'And if I count the tickets that come back, I’m in the red straight away.'],
+          model: 'It takes us half an hour, and it saves arguments in every meeting after that. Ask two people on your team to write down what on time means; if they say the same, you’re nearly done. The number may well come out lower. Then you start from an honest figure, and you pick the target once you know it. Shall we work out last week this afternoon?',
+          rubric: ['Acknowledges that it takes time and that red is unpleasant', 'Holds on to a written definition before the number goes on the board', 'Proposes a small step with a moment to do it'],
         },
       },
-      sayIt: 'Explain in 60 seconds why two people can measure the same KPI and get different numbers, and how a definition card prevents it.',
+      sayIt: 'Explain in 60 seconds why two people can measure the same KPI and get different numbers, and how a KPI card prevents it.',
       terms: [
         {
           term: 'KPI card',
@@ -472,7 +478,7 @@ export default {
           title: 'An arrow is a bet',
           teach: [
             'In the lesson A few indicators that steer you saw the four views of the balanced scorecard. Kaplan and Norton linked them into a strategy map (a 2000 Harvard Business Review article; their book Strategy Maps, 2004): learning and growth enables better internal processes, which give customers what they value, which drives the financial results.\n\nEach arrow is a cause-and-effect hypothesis: a bet that if the box at the start improves, the box at the end follows.',
-            'Hanne Nørreklit (2000) criticised this. Many arrows are logical links rather than proven causes: “lower costs give more margin” is true because of the sum, not because of what happens on the floor. And the time lag is ignored: this quarter’s training may show only a year later.\n\nKaplan and Norton defend the map as a way to make strategy discussable; critics say it gives false precision.',
+            'In 2000 Hanne Nørreklit criticised the balanced scorecard, which the map builds on. In her view many links are logical rather than proven causes, and the time lag is ignored. Our own example: “lower costs give more margin” is true because of the sum, not because of what happens on the floor. And this quarter’s training may show only a year later.\n\nKaplan and Norton themselves wrote in 1996 that a strategy consists of hypotheses about cause and effect, and that you should be able to test them.',
           ],
           why: ['Once you call an arrow a bet, you naturally ask when and how you will see whether it pays off.', 'A picture with arrows persuades quickly. The critique reminds you that drawing something is not the same as showing it.'],
           simpler: [
@@ -485,8 +491,8 @@ export default {
           id: 'test',
           title: 'Testing an arrow',
           teach: [
-            'A plant example, as a chain from cause to effect. Learning and growth: operators learn quick changeovers. Internal processes: changeovers get shorter. Customer: smaller batches and shorter lead time. Financial: more special orders with less stock. Each box gets a measure and an owner. On the customer box the map says: arrow into this box: not yet tested.',
-            'Test such an arrow by plotting the leading measure next to the lagging one over time, with the lag you state up front. If the effect does not move along, the arrow is wrong, or something blocks it.\n\nThe question to ask: “Which arrow on this map have we ever checked with data?”',
+            'A plant example, as a chain from cause to effect. Learning and growth: operators learn quick changeovers. Internal processes: changeovers get shorter. Customer: smaller batches and shorter lead time. Financial: more special orders with less stock. Quick changeovers let you switch more often and run smaller batches. A small batch keeps the machine busy for less time, so the next order waits less.\n\nEach box gets a measure and an owner. The Customer box says “arrow into this box: not yet tested”. The other arrows have been checked.',
+            'How to put two lines side by side, with a lag you state up front, is in the lesson Does it really predict? A map has more arrows than you can test, so you choose. Start with an arrow that carries a lot of money and has little evidence.\n\nIf the effect does not move along, the arrow is wrong, or something blocks it. Agree beforehand who then decides.\n\nThe question to ask: “Which arrow on this map have we ever checked with data?”',
           ],
           why: ['With the boxes in a row you see which steps you are assuming. A mark shows which of them nobody has checked yet.', 'A lag you pick afterwards will almost always fit somewhere. By stating it up front, you let the test be able to fail.'],
           simpler: ['Think of a row of dominoes. You expect each one to knock over the next. If one stands too far off, the run stops there, however neat the row looks.', 'Think of a new garden plant you give extra water. You agree with yourself when you expect growth, and then you look whether it is there.'],
@@ -496,14 +502,14 @@ export default {
               alt: 'A strategy map in four boxes, from learning and growth to financial, with a note on the customer box that this arrow is not yet tested.',
             },
           ],
-          ask: ['r2', 'c1'],
+          ask: ['r2', 'c1', 'c3'],
         },
         {
           id: 'clean',
           title: 'Cleaning up with the map',
           teach: [
             'The map is also a cleaning tool. Put the current numbers on it. An orphan measure has no arrow to any strategic objective: move it to the report, or drop it. A duplicate shows up as two measures in one box measuring the same thing.',
-            'For a business unit’s scorecard, roughly fifteen to twenty-five measures is the figure linked to Kaplan and Norton: a rough guide. That is for a management team. A team board needs far fewer, the few that team can move this week.',
+            'For a business unit’s scorecard you often hear roughly fifteen to twenty-five measures, usually with a reference to Kaplan and Norton: a rough guide. That is for a management team. A team board needs far fewer, the few that team can move this week.',
           ],
           why: ['A number without an arrow says nothing about the strategy, however neatly it is tracked every month.', 'A management team oversees the whole chain, a team mostly its own piece. That is why the numbers differ.'],
           simpler: ['Think of packing for a trip. You hold each thing against what the trip is for. What serves nothing stays at home, and doubles come out.', 'Think of a map of the whole country and a stroll round the block. The big map shows a lot; the walker needs only a small corner of it.'],
@@ -513,7 +519,7 @@ export default {
           id: 'gaps',
           title: 'Gaps and boxes of their own',
           teach: [
-            'A gap is the reverse of an orphan: an objective with no measure at all. Nobody can see whether it moves, so agree a measure and an owner.',
+            'Go through the map the other way round too: start from the objectives instead of the measures. An objective with no measure at all is called a gap.\n\nA gap is harder to notice than an orphan. A needless number comes up in the meeting every month. What is not measured is on no list at all.',
             'What goes wrong: a map made for the annual kick-off and never tested, and every director demanding a box of their own. Build the map from the strategy with the management team, not from the departments. A department can own a box; its other numbers stay in the report.',
           ],
           why: ['An objective with no number under it can sit on the map for years without anyone noticing that nothing happens.', 'Boxes per department give you an organisation chart with arrows. Boxes per objective show what the strategy asks of whom.'],
@@ -522,7 +528,7 @@ export default {
             kind: 'faded',
             text: 'A cable plant’s management team reviews 31 measures every month. Its strategy: win short-lead-time special orders. You put the measures on a strategy map: 12 financial, 4 customer, 13 process and 2 learning. Nine have no arrow to any strategic objective, and lead time for special orders isn’t measured at all.',
             ask: 'What do you propose to the management team?',
-            reveal: 'Move the nine orphans to the monthly report rather than deleting them; some are needed by finance or the law. Fill the gap: lead time for special orders, with its 90th percentile, owned by the planning manager.\n\nAdd one driver per arrow you rely on, such as changeover time on the extruder and the number of operators trained for quick changeovers. Agree to test the arrow from changeover to lead time after two quarters, with the lag stated up front.',
+            reveal: 'Move the nine orphans to the monthly report rather than deleting them; some are needed by finance or the law. Fill the gap: lead time for special orders, with its 90th percentile, owned by the planning manager.\n\nAdd one driver per arrow you rely on, such as changeover time on the extruder (the machine that puts the jacket on the cable) and the number of operators trained for quick changeovers. Agree to test the arrow from changeover to lead time after two quarters, with the lag stated up front.',
           },
           ask: ['r0', 'c2'],
         },
@@ -558,9 +564,9 @@ export default {
         {
           q: 'Which of these links are true because of the sum itself, so that you need not test them on the floor as causes? Choose all that apply.',
           kind: 'all',
-          options: ['More trained operators give less scrap', 'Lower costs on the same revenue give more profit margin', 'A shorter lead time brings more special orders', 'More units sold at the same price give more revenue', 'Faster response to outages gives happier customers'],
-          answers: ['Lower costs on the same revenue give more profit margin', 'More units sold at the same price give more revenue'],
-          why: 'Margin and revenue follow from how they are calculated. Whether training, speed or response time have the hoped-for effect depends on people and circumstances, and has to be tested.',
+          options: ['More trained operators give less scrap', 'More hours at the same hourly wage give higher wage costs', 'A shorter lead time brings more special orders', 'More units sold at the same price give more revenue', 'Faster response to outages gives happier customers'],
+          answers: ['More hours at the same hourly wage give higher wage costs', 'More units sold at the same price give more revenue'],
+          why: 'Wage costs and revenue follow from how they are calculated. Whether training, speed or response time have the hoped-for effect depends on people and circumstances, and has to be tested.',
         },
         {
           q: 'You test the arrow from shorter changeovers to shorter lead time, expecting a lag of two months. Match each picture to the conclusion.',
@@ -580,6 +586,12 @@ export default {
           answer: 'Ask which strategic objective HR supports and choose a measure for that',
           close: 'Explain that HR is not a view and send the number to the report',
           why: 'Asking about the objective gives HR a place if there is one, with a number that says something. Only pointing to the report is right for this number, but leaves aside what HR does contribute, and is best only if no objective turns up.',
+        },
+        {
+          q: 'The management team of a metal company can test one arrow of its strategy map in the next six months. Which one do you propose?',
+          options: ['Lower purchase price to more margin: the figures are ready to use', 'Shorter delivery time to more orders: confirmed twice last year', 'Training to less scrap: a large budget, and nobody has checked it', 'New canteen to lower staff turnover: a small sum, not checked yet'],
+          answer: 'Training to less scrap: a large budget, and nobody has checked it',
+          why: 'A lot of money hangs on this arrow and there is no evidence for it. The margin follows from the sum, the delivery time is already confirmed, and little is at stake with the canteen.',
         },
       ],
       situation: {

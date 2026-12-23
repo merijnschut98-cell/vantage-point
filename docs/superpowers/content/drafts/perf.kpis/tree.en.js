@@ -174,7 +174,7 @@ export default {
       pre: [
         {
           q: 'A parts manufacturer wants a tree for “customer satisfaction with deliveries”. A colleague proposes a formula: satisfaction = on-time share × quality share × price rating. What is the best reaction?',
-          options: ['Fine: a formula makes the tree exact, and the board can check every box', 'Add more factors to the formula until it matches the survey scores each month', 'Check whether satisfaction multiplies like that; if not, use a logic tree', 'Drop the tree: satisfaction is a feeling and cannot be split into drivers'],
+          options: ['Fine: a formula makes the tree exact, and senior management can check the boxes', 'Add more factors to the formula until it matches the monthly survey scores', 'Check whether satisfaction multiplies like that; if not, use a logic tree', 'Drop the tree: satisfaction is a feeling and cannot be split into drivers'],
           answer: 'Check whether satisfaction multiplies like that; if not, use a logic tree',
           why: 'A formula is only honest when the result really is made that way. Nobody knows that satisfaction multiplies, so a logic tree with the main drivers says what you know and no more.',
         },
@@ -201,7 +201,7 @@ export default {
           title: 'Branches that push each other',
           teach: [
             'In a math tree the branches look independent: raise each of four factors by 10 percent and the top rises by about 46 percent, (1.1 × 1.1 × 1.1 × 1.1 is about 1.46). In practice branches often push each other. Running a press faster raises the rate per running hour, but may lower the share of good parts. Planning more jobs for each crew raises its use, but also the share of jobs that are not ready to start.',
-            'When you see this, do three things. Mark the pair on the tree. Put a guard next to the push number, as with paired indicators, two numbers that guard each other, such as output with quality. And test with data: compare the weeks with a higher rate with their good share. Do not promise the board the multiplied gain. Say “at most this, and probably less”.',
+            'When you see this, do three things. Mark the pair on the tree. Put a guard next to the push number, as with paired indicators, two numbers that guard each other, such as output with quality. And test with data: compare the weeks with a higher rate with their good share. Do not promise senior management the multiplied gain. Say “at most this, and probably less”.',
           ],
           why: [
             'The multiplication only holds when the other factors stay where they are. When they move along, the gain at the top is smaller, or it is gone.',
@@ -267,13 +267,13 @@ export default {
         },
         {
           q: 'A press line raises its rate per running hour by 10 percent, and the share of good parts drops. A colleague says: “So good output goes up 10 percent.” What do you say?',
-          options: ['Yes: in a math tree every gain in a branch carries through to the top in full', 'It is exact, as long as the rate is measured every week on the line', 'The rate does not belong in the tree, because it hurts the good share', 'No: the branches push each other, so check the good share with data'],
+          options: ['Yes: in a math tree a gain in a branch carries through to the top in full', 'It is exact, as long as the rate is measured every week on the line', 'The rate does not belong in the tree, because it hurts the good share', 'No: the branches push each other, so check the good share with data'],
           answer: 'No: the branches push each other, so check the good share with data',
           why: 'The multiplication only holds when the other factors stay where they are. When one drops along with the rate, the gain is smaller. Data show how much.',
         },
         {
           q: 'A branch in the tree is small and has no data and no owner. What do you do with it?',
-          options: ['Split it further, so the tree is complete and no branch is left unexplained', 'Leave it at this level: a split would be a box nobody can measure or own', 'Give it to the director, because he sees the whole and can decide on it', 'Remove the branch, because a small branch does not matter for the result'],
+          options: ['Split it up, so the tree is complete and no branch is left unexplained', 'Leave it at this level: a split would be a box nobody can measure or own', 'Give it to the director, because he sees the whole and can decide on it', 'Remove the branch, because a small branch does not matter for the result'],
           answer: 'Leave it at this level: a split would be a box nobody can measure or own',
           why: 'Every level costs a number and an owner. A level without them is a guess. Removing the branch makes the tree incomplete, because it still belongs to the result.',
         },

@@ -174,7 +174,7 @@ export default {
       pre: [
         {
           q: 'Een onderdelenfabrikant wil een boom voor “klanttevredenheid over leveringen”. Een collega stelt een formule voor: tevredenheid = aandeel op tijd × aandeel kwaliteit × prijscijfer. Wat is de beste reactie?',
-          options: ['Prima: met een formule is de boom exact en kan het bord elk vakje controleren', 'Meer factoren toevoegen tot de formule elke maand bij de enquêtescores past', 'Nagaan of tevredenheid zo vermenigvuldigt; zo niet, een logische boom tekenen', 'De boom laten vallen: tevredenheid is een gevoel en laat zich niet opdelen'],
+          options: ['Prima: met een formule is de boom exact en kan de directie de vakjes controleren', 'Meer factoren toevoegen tot de formule maandelijks bij de enquêtescores past', 'Nagaan of tevredenheid zo vermenigvuldigt; zo niet, een logische boom tekenen', 'De boom laten vallen: tevredenheid is een gevoel en laat zich niet opdelen'],
           answer: 'Nagaan of tevredenheid zo vermenigvuldigt; zo niet, een logische boom tekenen',
           why: 'Een formule is alleen eerlijk als het resultaat echt zo ontstaat. Niemand weet dat tevredenheid vermenigvuldigt, dus een logische boom met de belangrijkste drivers zegt wat je weet en niet meer.',
         },
@@ -201,7 +201,7 @@ export default {
           title: 'Takken die elkaar duwen',
           teach: [
             'In een rekenboom lijken de takken los van elkaar te staan: verhoog elk van vier factoren met 10 procent en het cijfer bovenaan stijgt met zo’n 46 procent, (1,1 × 1,1 × 1,1 × 1,1 is ongeveer 1,46). In de praktijk duwen takken elkaar vaak. Een pers sneller laten draaien verhoogt de snelheid per draaiuur, maar kan het aandeel goede stuks verlagen. Meer klussen per ploeg plannen verhoogt de bezetting, maar ook het aandeel klussen dat niet klaar is voor de start.',
-            'Zie je dat, doe dan drie dingen. Markeer het paar in de boom. Zet een bewaker naast het duwcijfer, zoals bij gekoppelde indicatoren, twee cijfers die elkaar bewaken, zoals output met kwaliteit. En toets met data: vergelijk de weken met een hogere snelheid met hun aandeel goed. Beloof het bord niet de vermenigvuldigde winst. Zeg “hooguit dit, en waarschijnlijk minder”.',
+            'Zie je dat, doe dan drie dingen. Markeer het paar in de boom. Zet een bewaker naast het duwcijfer, zoals bij gekoppelde indicatoren, twee cijfers die elkaar bewaken, zoals output met kwaliteit. En toets met data: vergelijk de weken met een hogere snelheid met hun aandeel goed. Beloof de directie niet de vermenigvuldigde winst. Zeg “hooguit dit, en waarschijnlijk minder”.',
           ],
           why: [
             'De vermenigvuldiging klopt alleen als de andere factoren blijven waar ze zijn. Bewegen ze mee, dan is de winst bovenaan kleiner of weg.',
@@ -267,13 +267,13 @@ export default {
         },
         {
           q: 'Een perslijn verhoogt zijn snelheid per draaiuur met 10 procent, en het aandeel goede stuks daalt. Een collega zegt: “Dus de goede output gaat 10 procent omhoog.” Wat zeg je?',
-          options: ['Ja: in een rekenboom werkt elke winst in een tak volledig door tot bovenaan', 'Het is exact, zolang de snelheid elke week op de lijn wordt gemeten', 'De snelheid hoort niet in de boom, want hij schaadt het aandeel goed', 'Nee: de takken duwen elkaar, dus kijk met data naar het aandeel goed'],
+          options: ['Ja: in een rekenboom werkt een winst in een tak volledig door tot bovenaan', 'Het is exact, zolang de snelheid wekelijks op de lijn wordt gemeten', 'De snelheid hoort niet in de boom, want hij schaadt het aandeel goed', 'Nee: de takken duwen elkaar, dus kijk met data naar het aandeel goed'],
           answer: 'Nee: de takken duwen elkaar, dus kijk met data naar het aandeel goed',
           why: 'De vermenigvuldiging klopt alleen als de andere factoren blijven waar ze zijn. Daalt er een mee met de snelheid, dan is de winst kleiner. Data laten zien hoeveel.',
         },
         {
           q: 'Een tak in de boom is klein en heeft geen data en geen eigenaar. Wat doe je ermee?',
-          options: ['Verder opdelen, zodat de boom compleet is en er geen enkele tak onverklaard overblijft', 'Laten op dit niveau: een opdeling is een vakje dat niemand kan meten of beheren', 'Aan de directeur geven, want die overziet het geheel en kan erover beslissen', 'De tak weghalen, want een kleine tak doet er voor het resultaat niet toe'],
+          options: ['Verder opdelen, zodat de boom compleet is en er geen tak onverklaard overblijft', 'Laten op dit niveau: een opdeling is een vakje dat niemand kan meten of beheren', 'Aan de directeur geven, want die overziet het geheel en kan erover beslissen', 'De tak weghalen, want een kleine tak doet er voor het resultaat niet toe'],
           answer: 'Laten op dit niveau: een opdeling is een vakje dat niemand kan meten of beheren',
           why: 'Elk niveau kost een cijfer en een eigenaar. Een niveau zonder die twee is een gok. De tak weghalen maakt de boom onvolledig, want hij hoort nog steeds bij het resultaat.',
         },

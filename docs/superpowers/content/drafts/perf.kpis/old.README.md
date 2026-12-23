@@ -132,3 +132,16 @@ Each old string occurs exactly once (checked). Also to know, without a text chan
 ## Checks
 
 Own scripts (scratchpad `write-kpis-old/`): `checkLesson`, `checkParts` (why and simpler included), dangling phrases, question lint, select-all order and spread, at most one calculation item per lesson, pictures and labels, nl/en shape, kinds and key positions; unique terms, lesson ids, question texts and option sets over all sixteen lessons; slots, pre and situation against `pm/perform.{nl,en}.js`. Zero errors. Key positions of the four lessons (nl): 3 / 8 / 6 / 6; the carried slots lean to position 2. `validate.js` and browser suites do not read drafts and were not run.
+
+## After the review (23 Dec)
+
+Review: `docs/superpowers/content/reviews/perf-kpis-old-review.md`. All its texts are applied, with the 45 changes listed above (8 with a different new text: 5, 6, 11, 12, 17, 20, 33, 42) and five more in `tree.*.js`. The conflict list above is therefore done.
+
+For the wave 1 wiring, this replaces what this file and `old-calc-rewrites.md` say about the slots:
+
+- `tests/fixtures/micro-retyped-slots.json` gets only `pm.perform.tree#r1`.
+- `tree#r0` and `strategymap#r0` are marked `{ seed: 'r0' }` in the wave block: they ask about another concept than the live question.
+- `steer#r4` is appended, with the new text.
+- `steer#r1` gets `lintOk` (`offtopic` in English, pinned text).
+- `tree` and `strategymap` have a fourth practice item (c3).
+- The situations of `steer` (en) and `kpicard` and the English `sayIt` of `kpicard` differ from live; these are not pinned.

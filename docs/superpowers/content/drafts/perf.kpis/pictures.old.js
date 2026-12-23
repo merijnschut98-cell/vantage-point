@@ -12,10 +12,10 @@ export default {
     root: {
       label: L('weekly good output of a press line', 'goede output van een perslijn per week'),
       children: [
-        { label: L('available hours', 'beschikbare uren'), children: [{ label: L('planning', 'planning') }] },
-        { label: L('share of those hours running', 'aandeel van die uren dat hij draait'), children: [{ label: L('maintenance', 'onderhoud') }] },
-        { label: L('parts per running hour', 'stuks per draaiuur'), children: [{ label: L('engineering', 'engineering') }] },
-        { label: L('share of good parts', 'aandeel goede stuks'), children: [{ label: L('quality', 'kwaliteit') }] },
+        { label: L('available hours', 'beschikbare uren'), children: [{ label: L('owner: planning', 'eigenaar: planning') }] },
+        { label: L('share of those hours running', 'aandeel van die uren dat hij draait'), children: [{ label: L('owner: maintenance', 'eigenaar: onderhoud') }] },
+        { label: L('parts per running hour', 'stuks per draaiuur'), children: [{ label: L('owner: engineering', 'eigenaar: engineering') }] },
+        { label: L('share of good parts', 'aandeel goede stuks'), children: [{ label: L('owner: quality', 'eigenaar: kwaliteit') }] },
       ],
     },
   },
@@ -25,7 +25,7 @@ export default {
     head: [L('field', 'veld'), L('filled in', 'ingevuld')],
     rows: [
       [L('name and decision', 'naam en besluit'), L('on-time delivery: must planning step in?', 'leverbetrouwbaarheid: moet de planning ingrijpen?')],
-      [L('formula', 'formule'), L('lines complete and on time, divided by the lines that were due', 'regels volledig op tijd, gedeeld door de regels die aan de beurt waren')],
+      [L('formula', 'formule'), L('order lines complete and on time, divided by all order lines that were due', 'orderregels volledig op tijd, gedeeld door alle orderregels die geleverd moesten worden')],
       [L('included', 'telt mee'), L('customer order lines, against the first confirmed date', 'klantorderregels, tegen de eerst bevestigde datum')],
       [L('excluded', 'telt niet mee'), L('internal orders', 'interne orders')],
       [L('source', 'bron'), L('the ERP system', 'het ERP-systeem')],

@@ -998,3 +998,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | re-review practice test perf.dashboards | sonnet | 26 | 1.8 min | 203k | approved after 2 small texts |
 | 2026-12-23 | fixes shared phone (I1, I2, M1-M9) | sonnet | 41 | 16.3 min | 214k | 13 commits, 2587 tests, in re-review |
 | 2026-12-23 | review practice test perf.goals | sonnet | 34 | 7.6 min | 333k | 18 Important, 18 Minor, exact texts tried on a copy |
+| 2026-12-23 | review reworked old lessons perf.kpis | opus | 51 | 6.8 min | 319k | 11 Important, 8 Minor, all text, applied by script |

@@ -241,7 +241,7 @@ export default {
           title: 'Een voorlopend cijfer opschrijven',
           teach: [
             'Schrijf het gekozen cijfer op in vier regels: waarvoor het voorloopt, wat er telt, per welke periode en wie eigenaar is. Voorbeeld: voor leverbetrouwbaarheid, het aandeel orders dat met al het materiaal wordt vrijgegeven, per week, eigenaar de planner.',
-            'Dan pas vraag je: wat doen we als het daalt? Het hoort bij het cijfer een actie te geven, zoals materiaal navragen. Zonder actie is het alleen nog een cijfer. De uitgebreide definitiekaart komt later in deze module.',
+            'Dan pas vraag je: wat doen we als het daalt? Het hoort bij het cijfer een actie te geven, zoals materiaal navragen. Zonder actie is het alleen nog een cijfer. De KPI-kaart komt later in deze module.',
           ],
           why: [
             'Zonder opgeschreven regels meten twee mensen hetzelfde cijfer verschillend. Een eigenaar zorgt dat iemand ernaar kijkt.',
@@ -574,7 +574,7 @@ export default {
       terms: [
         { term: 'Voorspellend', def: 'Een voorlopend cijfer dat het resultaat later echt beweegt, en niet alleen tegelijk toevallig meebeweegt.' },
         { term: 'Vertraging tussen twee lijnen', def: 'De weken die tussen een beweging van het voorlopende cijfer en het resultaat zitten.' },
-        { term: 'Bordcijfer', def: 'Een cijfer op het bord waar het team niets mee doet of dat het resultaat niet beweegt.' },
+        { term: 'Bordcijfer', def: 'Een cijfer op het bord dat een van de twee eisen mist: het team kan het niet bewegen, of het beweegt het resultaat niet.' },
       ],
     },
     {
