@@ -2145,7 +2145,7 @@ export default {
       situation: {
         scene: 'At a plastics plant the monthly report says 70% of maintenance hours are planned. You notice most breakdown orders are created at the end of the shift and many are booked as PM.',
         ask: 'How do you test the 70%?',
-        model: 'I’d take a sample of 20 orders marked planned from last month and check with the planner: was there a job plan and were parts kitted before the start? And for a week, could we note every breakdown at the line and compare it with what gets booked? If many emergencies are booked as PM, we fix the work order types first; otherwise we’re steering on a number that isn’t real.',
+        model: 'I’d take a sample of 20 orders marked planned from last month and check with the planner: was there a job plan and were parts kitted before the start? And for a week, could we note every breakdown at the line and compare it with what gets booked? If many emergencies are booked as PM, we fix the work order types first; otherwise we’re steering by a number that isn’t real.',
         rubric: ['Tests “planned” against real preparation in a sample of orders', 'Compares breakdowns seen on the floor with what is booked', 'Fixes the work order types before using the number'],
       },
       sayIt: 'Explain to a plant manager in 60 seconds the difference between corrective, reactive and planned work, and which number tells you the team is firefighting.',

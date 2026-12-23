@@ -962,7 +962,7 @@ export default {
           why: 'Het verschil zit in beweging op de kernwoorden. Harder praten is niet de bedoeling en laat de melodie onaangetast.',
         },
         {
-          hint: 'Denk aan een bladzijde die je met een markeerstift bewerkt. Wanneer helpt die stift niet meer?',
+          hint: 'Zeg een zin hardop, eerst met één zwaar woord en dan met vijf.',
           q: 'Waarom kies je per zin maar één of twee woorden voor klemtoon?',
           options: [
             'Klemtoon hoort alleen aan het begin van een zin',
@@ -1688,7 +1688,7 @@ export default {
           why: 'Een extra ademplek lost het echte probleem op: het stuk is te lang voor één adem. Dieper inademen verlengt het stuk nauwelijks.',
         },
         {
-          hint: 'Denk aan een gewoonte die je wel volhoudt, zoals tandenpoetsen. Wat maakt die zo makkelijk?',
+          hint: 'Denk aan een goed voornemen dat je liet vallen. Wat vroeg het elke dag van je?',
           q: 'Wat maakt een dagelijkse warming-up vol te houden?',
           options: [
             'Kort houden en koppelen aan een vaste plek en tijd',
@@ -1855,7 +1855,7 @@ export default {
           why: 'De oefening draait om een rustige, lange uitademing, niet om diep of snel ademen. Bij duizeligheid of tintelen ga je terug naar gewoon ademen.',
         },
         {
-          hint: 'Denk aan wat de luisteraar nodig heeft en wat je lijf nodig heeft. Welke keuze geeft allebei, zonder nadruk op de misser?',
+          hint: 'Vraag bij elke keuze wat de luisteraar ervan zou merken.',
           q: 'Midden in je update merk je dat je gejaagd klinkt. Wat is de beste herstart?',
           kind: 'best',
           options: [
@@ -2121,7 +2121,7 @@ export default {
       title: 'Volume en projectie',
       pre: [
         {
-          hint: 'Stel je voor dat de mensen helemaal achterin je moeten verstaan. Wat verandert er dan, behalve hoe hard?',
+          hint: 'Toets elke optie op de persoon die het verst weg zit: wat vangt die op?',
           q: 'Je moet een kleine zaal met je stem bereiken. Wat helpt het meest?',
           options: [
             'Schreeuwen tot de achterste rij je hoort',

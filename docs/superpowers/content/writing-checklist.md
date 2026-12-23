@@ -72,3 +72,8 @@ Added after the review of `perf.variation.compare` (23 Dec):
 - Wrong (three-part answer: plant, integrator, supplier): "Who chooses, who builds and who makes the parts?" Right: "Follow the machine from the order to daily use. Who touches the settings along the way?"
 - Wrong (answer: secure it against switching on again): "First take the voltage away, then make sure it cannot come back." Right: "What could a colleague who knows nothing of your work still do?"
 - A hint never repeats a wrong option, and never only repeats the question.
+
+## Adding to a lesson that is live (23 December)
+
+- New recall questions go in a new micro lesson at the end, never in one that exists: a learner who already did that part would never hear of them ("Deze les is uitgebreid" counts by part).
+- Existing questions keep their place in the list; new ones are appended.

@@ -303,7 +303,7 @@ export default {
         },
         {
           q: 'Een blad bij het station geeft de stappen in volgorde, maar nog geen tempo of voorraadregel. Welke drie elementen horen volgens het Lean Enterprise Institute samen bij standaardwerk?',
-          hint: 'Kijk welke van de drie elementen op het blad ontbreken, en wat je dan nog wel hebt.',
+          hint: 'De vraag zegt wat er op het blad staat en wat ontbreekt. Ga van die drie dingen uit.',
           options: [
             'Takttijd, werkvolgorde en standaard onderhanden werk',
             'Cyclustijd, werkinstructie en standaard onderhanden werk',
@@ -693,7 +693,7 @@ export default {
       recall: [
         {
           q: 'Een project bracht met PDCA de omsteltijd van 40 naar 30 minuten. Drie maanden later is die weer 38 minuten, omdat ploegen terugvallen op hun eigen manier. Welke stap is na de verbetering overgeslagen?',
-          hint: 'De verbetering is gehaald. Welke van de twee cycli zorgt dat ze blijft?',
+          hint: 'Kijk naar die drie maanden: waarop konden de ploegen terugvallen?',
           options: [
             'PDCA nog een keer doorlopen, nu met een scherper doel voor de omsteltijd',
             'Een nieuwe nulmeting en een nieuw projectplan voor de lijn',
@@ -2034,7 +2034,7 @@ export default {
         },
         {
           q: 'Het team meldt een materiaalprobleem, maar er is geen afspraak over wanneer iets omhoog moet. Wat maakt een escalatieregel compleet?',
-          hint: 'Het team kan het zelf niet oplossen. Wat moet vooraf zijn afgesproken?',
+          hint: 'Stel je een teamlid voor met een tekort aan de lijn. Wat heeft die persoon aan de regel nodig?',
           options: [
             'Een lijst met de managers per tier en hun plaatsvervangers bij afwezigheid',
             'Wanneer het omhoog gaat, en dat het antwoord terugkomt op het teambord',
@@ -2673,7 +2673,7 @@ export default {
       pre: [
         {
           q: 'Het project haalde bijna zijn doel en de klant is tevreden. De sponsor wil de afsluiting zonder terugblik doen. Wat hoort er volgens hansei toch bij?',
-          hint: 'Bijna geslaagd is ook informatie. Wat zou je er zelf een volgende keer mee doen?',
+          hint: 'Vraag bij elke optie wat het team eraan overhoudt voor een volgend project.',
           options: [
             'Niets meer, want reflecteren is voor projecten die mislukt zijn',
             'Eerlijk kijken wat beter had gekund, ook al ging het goed',
@@ -2927,7 +2927,7 @@ export default {
       recall: [
         {
           q: 'Regio Zuid wil de gereedheidscheck van Noord overnemen. De planner zegt: “Dan sturen we gewoon hun sheet.” Wat bedoelen Lean-mensen met “kopiëren en verbeteren”?',
-          hint: 'De andere regio werkt net anders. Wat neem je dan mee: de oplossing of het denken?',
+          hint: 'Vraag je af hoe Noord ooit aan dat blad is gekomen.',
           options: [
             'De checklist van Noord exact overnemen, zodat de regio’s dezelfde werkwijze hebben',
             'Het denken erachter overnemen en de checklist aanpassen aan de eigen klussen',
@@ -2939,7 +2939,7 @@ export default {
         },
         {
           q: 'De directeur wil volgend kwartaal vanaf lijn 1 uitrollen, die sinds twee weken groene cijfers heeft. Wanneer is lijn 1 klaar als modellijn?',
-          hint: 'Twee weken groen kan ook door de extra aandacht komen. Wat wil je zien voordat anderen deze lijn kopiëren?',
+          hint: 'Anderen gaan kopiëren wat lijn 1 doet. Wat zou je liever niet gekopieerd zien?',
           options: [
             'Zodra de eerste goede weken voorbij zijn en de cijfers groen blijven',
             'Als de directie de resultaten in een presentatie heeft gezien',
@@ -2964,7 +2964,7 @@ export default {
         },
         {
           q: 'De directeur stelt voor een centrale afdeling te vragen de verbeteringen te verzamelen. Wat is volgens het Lean Enterprise Institute de kern van yokoten?',
-          hint: 'Een idee van een centrale afdeling reist één kant op. Welke andere kant kan het ook op?',
+          hint: 'Vraag bij elke optie wie er daarna anders gaat werken.',
           options: [
             'Een centrale afdeling die verbeteringen goedkeurt en voorschrijft',
             'Een jaarlijkse wedstrijd waarin lijnen hun beste verbetering presenteren',

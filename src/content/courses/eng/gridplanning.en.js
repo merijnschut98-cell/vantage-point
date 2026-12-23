@@ -2375,7 +2375,7 @@ export default {
           id: 'helps',
           title: 'Where a battery helps',
           teach: [
-            'Where it helps: placed behind the bottleneck and steered on the local problem. In an area full of solar it charges at midday and empties in the evening.\n\nPeak shaving is cutting the highest peaks of a connection. A battery behind the meter, on the customer’s side, can cut a factory’s offtake peak so the company manages with a smaller connection. At a busy LV station a small battery can delay a transformer swap by a few years.',
+            'Where it helps: placed behind the bottleneck and run to solve the local problem. In an area full of solar it charges at midday and empties in the evening.\n\nPeak shaving is cutting the highest peaks of a connection. A battery behind the meter, on the customer’s side, can cut a factory’s offtake peak so the company manages with a smaller connection. At a busy LV station a small battery can delay a transformer swap by a few years.',
           ],
           why: [
             'A battery relieves the bottleneck only if it sits behind it and is charged for the peak. If it charges when it is locally busy, or discharges where the cable is already empty, it makes things worse.',
@@ -2464,9 +2464,9 @@ export default {
         {
           q: 'A grid operator uses a battery at a bottleneck. Where does it help the grid? Select all that apply.',
           kind: 'all',
-          options: ['When it charges fully in the evening, at the moment of the local peak', 'Behind the meter, when it shaves a factory’s offtake peak', 'In an area full of sun, where it charges in the afternoon and discharges in the evening', 'When it is steered on the national price instead of on the bottleneck', 'On a busy LV station, when a small battery postpones a transformer replacement by a few years'],
+          options: ['When it charges fully in the evening, at the moment of the local peak', 'Behind the meter, when it shaves a factory’s offtake peak', 'In an area full of sun, where it charges in the afternoon and discharges in the evening', 'When it follows the national price instead of the bottleneck', 'On a busy LV station, when a small battery postpones a transformer replacement by a few years'],
           answers: ['Behind the meter, when it shaves a factory’s offtake peak', 'In an area full of sun, where it charges in the afternoon and discharges in the evening', 'On a busy LV station, when a small battery postpones a transformer replacement by a few years'],
-          why: 'A battery helps when it is steered on the local bottleneck: shaving a factory’s offtake peak, moving afternoon sun to the evening, or postponing a transformer replacement. Charging in the local peak or steering only on the national price works the wrong way.',
+          why: 'A battery helps when it is run to relieve the local bottleneck: shaving a factory’s offtake peak, moving afternoon sun to the evening, or postponing a transformer replacement. Charging in the local peak or following only the national price works the wrong way.',
         },
         {
           q: 'Why can a grid operator not own and operate batteries itself to resolve congestion?',

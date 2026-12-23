@@ -1086,3 +1086,14 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review of the drafts of waves 4 to 7 | sonnet | 52 | 31.4 min | 284k | 16 pairs applied: chairing, action line, one list |
 | 2026-12-23 | wire wave 3, perf.variation | sonnet | 114 | 70.3 min | 366k | approved after one sentence and 5 pairs |
 | 2026-12-23 | review of wave 3 | opus | 73 | 25.1 min | 152k | approve; 1400 simulated histories, no loss |
+| 2026-12-23 | review of the app faults (ui-queue) | opus | - | - | - | merge with repair; lesson end opened scrolled down |
+| 2026-12-23 | hints and "steer on" in Projects | sonnet | 28 | 11.1 min | 256k | 164 of 345 hints replaced, in review |
+| 2026-12-23 | review of the hints in Projects | sonnet | 19 | 4.5 min | 208k | 26 of 164 replaced again, 8 sentences; with the hint rules in the brief 16 percent failed, before that about half |
+| 2026-12-23 | wire wave 4, perf.dashboards | sonnet | 89 | 50.7 min | 155k | 2717 pass, smoke 112 of 112; in review |
+| 2026-12-23 | "this lesson has grown" line | sonnet | - | - | - | 2627 pass; in opus review |
+| 2026-12-23 | review of wave 4 | opus | - | - | - | approve; three low findings, 1400 histories, no loss |
+| 2026-12-23 | wire wave 5, perf.rhythm | sonnet | 90 | 22.3 min | 352k | 2724 pass, smoke 112, rollback dry run green; in review |
+| 2026-12-23 | review of the grown-lesson line | opus | - | - | - | approve with one line per topic; 24,810 readings, no false alarm |
+| 2026-12-23 | review of wave 5 | opus | - | - | - | approve; five low findings, 1400 histories, no loss; land as a merge commit |
+| 2026-12-23 | wire wave 6, perf.behaviour | sonnet | 82 | 31.3 min | 335k | 2729 pass, smoke 112, rollback dry run green; in review |
+| 2026-12-23 | review of wave 6 | opus | 63 | 11.9 min | 188k | approve; six low findings, 1600 histories, no loss |
