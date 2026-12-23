@@ -448,6 +448,32 @@ export const accountSections = [
     check(JSON.stringify(await stored(tab)).includes('set aside'), 'the copy is nowhere any more');
   }),
 
+  section('two tabs: one that slept does not undo a restored backup, nor a first sign-in', async ({ go, check, base }) => {
+    const A = 'a@example.com';
+    const asleep = async (state) => {
+      const page = await go({ state });
+      const tab = await page.context().newPage();
+      await tab.goto(base); await tab.waitForFunction(() => window.__app);
+      await page.bringToFront();
+      // It hears nothing for 4 seconds; then a save that was due comes before the news.
+      await tab.evaluate(() => { setTimeout(() => { const t = Date.now(); while (Date.now() - t < 4000); }, 0); setTimeout(() => window.__app.updateSettings({ reviewCap: 40 }), 20); });
+      return { page, tab };
+    };
+    const one = await asleep(stateOf({ syncOn: false, syncOwner: A, syncEmail: A, handed: 1700000000000 }));
+    await one.page.evaluate((b) => window.__app.importJson(b), JSON.stringify(stateOf({ syncOn: false, syncOwner: A, syncEmail: A })));
+    await one.page.evaluate(() => { const a = window.__app; a.setState({ ...a.state, history: [{ ...a.state.history[0], ts: Date.now(), transcript: 'after the restore' }, ...a.state.history] }); });
+    await one.page.waitForTimeout(200); await one.page.close(); await one.tab.waitForTimeout(5000);
+    check(JSON.stringify(await stored(one.tab)).includes('after the restore'), 'what was practised after the restore is gone');
+    const two = await asleep(stateOf({ syncOn: false }));
+    await settings(two.page);
+    await two.page.locator('.sync-card input[type=email]').fill(A);
+    await two.page.locator('.sync-card [data-role="send"]').click();
+    await two.page.locator('.sync-card [data-role="code"]').fill('123456');
+    await two.page.locator('.sync-card [data-role="verify"]').click();
+    await two.page.waitForTimeout(800); await two.page.close(); await two.tab.waitForTimeout(5000);
+    check((await stored(two.tab)).settings.syncOwner === A, 'the owner is gone: the next person gets this progress without a question');
+  }),
+
   section('a long address: the title of the question stays on the sheet', async ({ go, check }) => {
     const A = 'anna.verylongname@example.com';
     const page = await go({ state: stateOf({ syncOwner: A, syncEmail: A }) });

@@ -1,7 +1,7 @@
 // App shell: state, persistence, navigation.
 import './core/frameguard.js';
 import { legacyRoute } from './core/moduleexit.js';
-import { load, save, KEY, needsWelcome, importBackup } from './core/storage.js';
+import { load, save, KEY, needsWelcome, importBackup, parseBackup } from './core/storage.js';
 import { dayKey, reconcileStreak } from './core/progress.js';
 import { buildLesson, makePrompt } from './core/lesson.js';
 import { translator } from './i18n.js';
@@ -238,16 +238,16 @@ export const app = {
   },
   // Replaces progress with a backup file's contents; the old value is kept under KEY:backup.
   importJson(text) {
-    const res = importBackup(storage, text);
+    const read = parseBackup(text);
+    if (!read.ok) return read;
+    // No room for a copy of what another person has here: nothing is replaced.
+    if (ownerOf(read.state) !== ownerOf(this.state) && !this.accounts.setAside()) return { ok: false, error: 'save' };
+    // The new moment is in the first write: another tab must never see the backup as older than its own state.
+    const res = importBackup(storage, text, Math.max(Date.now(), handedOf(this.state) + 1));
     if (res.ok) {
       const next = load(storage);
-      // this.state is still the old one. No room for its copy: undo the restore.
-      if (ownerOf(next) !== ownerOf(this.state) && !this.accounts.setAside()) {
-        this.write(this.state);
-        return { ok: false, error: 'save' };
-      }
       const { leftovers, ...settings } = next.settings; // a backup never starts a clean-up here
-      this.write({ ...next, settings: { ...settings, handed: Math.max(Date.now(), handedOf(this.state) + 1) } });
+      this.write({ ...next, settings });
       this.accounts.boot();
       document.documentElement.lang = this.lang;
       this.applyTheme();
@@ -399,17 +399,32 @@ writeMeta(app.state);
 // Another tab signed in, changed hands or erased everything: this one still holds the old state, and its next save
 // would bring that back, without the owner. Then it loads again. True when it does.
 function takenOver(text) {
-  if (app.stale) return true;
-  if (!text || app.accounts.closing) return false;
+  if (!text || app.accounts.closing) return !!app.stale;
+  const mine = handedOf(app.state);
+  let at;
   try {
     const other = JSON.parse(text);
-    if (handsOf(other) === handsOf(app.state)) return false;
-    // An older tab wrote over a newer change of hands: put that back, the older tab then loads again.
-    if (handedOf(other) < handedOf(app.state)) { app.write(app.state); return false; }
-  } catch { return false; }
-  app.stale = true; // this page runs on until the new one is there, and may not save any more
-  location.reload();
+    at = handedOf(other);
+    if (!app.stale) {
+      if (handsOf(other) === handsOf(app.state)) return false;
+      // An older tab wrote over a newer change of hands: put that back, the older tab then loads again. An event can be
+      // old news, so look at what is stored now.
+      if (at < mine) { if (storedHanded() < mine) app.write(app.state); return false; }
+    }
+  } catch { return !!app.stale; }
+  // This tab slept, and saved its old state before it heard: the event still holds the newer one. Put that back, and
+  // whatever that tab saved after it.
+  const now = storedHanded();
+  if (now < at || (app.mended && now === at)) { app.mended = true; try { storage.setItem(KEY, text); } catch { /* full */ } }
+  if (!app.stale) {
+    app.stale = true; // this page runs on until the new one is there, and may not save any more
+    location.reload();
+  }
   return true;
+}
+// Infinity when it cannot be read: then it is left alone.
+function storedHanded() {
+  try { return handedOf(JSON.parse(storage.getItem(KEY))); } catch { return Infinity; }
 }
 window.addEventListener('storage', (e) => { if (e.key === KEY) takenOver(e.newValue); });
 

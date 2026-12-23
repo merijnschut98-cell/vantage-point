@@ -220,7 +220,8 @@ export function parseBackup(text, modules = MODULES, waves = ALIAS_WAVES) {
 }
 
 // Replaces the stored state with a backup, keeping the previous value aside.
-export function importBackup(backend, text) {
+// handed: the moment of this change of hands (core/syncer.js).
+export function importBackup(backend, text, handed) {
   const res = parseBackup(text);
   if (!res.ok) return res;
   let prev = null;
@@ -228,7 +229,8 @@ export function importBackup(backend, text) {
   if (prev != null) {
     try { backend.setItem(`${KEY}:backup`, prev); } catch { /* best effort */ }
   }
-  if (!save(backend, res.state)) return { ok: false, error: 'save' };
+  const state = handed ? { ...res.state, settings: { ...res.state.settings, handed } } : res.state;
+  if (!save(backend, state)) return { ok: false, error: 'save' };
   return res;
 }
 
