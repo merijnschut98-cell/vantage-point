@@ -14,7 +14,7 @@ test('BADGES: 26 unique ids in the plan order, kinds and sources', () => {
   assert.equal(BADGES.length, 26);
   assert.equal(new Set(BADGES.map((b) => b.id)).size, 26);
   assert.deepEqual(BADGES.slice(0, 12).map((b) => b.id), ['ken', 'earlyWolf', 'nightHowl', 'packRunner', 'lookBack', 'filmBuff', 'flawless', 'comeback', 'summit', 'fullMoon', 'bilingual', 'curious']);
-  assert.deepEqual(BADGES.slice(12).map((b) => b.id), MILESTONES.map((m) => m.id));
+  assert.deepEqual(BADGES.slice(14).map((b) => b.id), MILESTONES.map((m) => m.id));
   assert.deepEqual(BADGES.slice(12, 14).map((b) => b.id), ['caseFirst', 'caseStrong']);
   assert.deepEqual(BADGES.filter((b) => b.kind === 'secret').map((b) => b.id), ['bilingual', 'curious']);
   assert.equal(BADGES[0].source, 'ken');
