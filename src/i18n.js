@@ -576,8 +576,8 @@ const STRINGS = {
     testing: 'Testing…',
     keyOk: 'Key works. The coach and live conversation are ready.',
     model: 'Coach model',
-    modelBest: 'Claude Opus 5.5 (best)',
-    modelCheap: 'Claude Haiku 5.5 (cheapest)',
+    modelBest: 'Opus 5.5 (best)',
+    modelCheap: 'Haiku 5.5 (cheapest)',
     record: 'Record audio for playback',
     recordHelp: 'On some Android phones this can interfere with speech recognition.',
     // Listening back to kept recordings (Terugluisteren).
@@ -1290,8 +1290,8 @@ const STRINGS = {
     testing: 'Testen…',
     keyOk: 'Sleutel werkt. De coach en het live gesprek zijn klaar.',
     model: 'Coachmodel',
-    modelBest: 'Claude Opus 5.5 (beste)',
-    modelCheap: 'Claude Haiku 5.5 (goedkoopst)',
+    modelBest: 'Opus 5.5 (beste)',
+    modelCheap: 'Haiku 5.5 (goedkoopst)',
     record: 'Audio opnemen om terug te luisteren',
     recordHelp: 'Op sommige Android-telefoons kan dit de spraakherkenning verstoren.',
     // Terugluisteren naar bewaarde opnames.
