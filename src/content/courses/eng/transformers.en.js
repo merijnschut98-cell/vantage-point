@@ -102,7 +102,7 @@ export default {
           q: 'A transformer steps 10 kV down to 400 V and runs at full load. How do the currents on its two sides compare?',
           options: ['The 400 V side carries about 25 times the current of the 10 kV side', 'Both sides carry the same current, the voltage differs', 'The 10 kV side carries about 25 times the current of the 400 V side', 'The 400 V side carries about 625 times the current, because the ratio is squared'],
           answer: 'The 400 V side carries about 25 times the current of the 10 kV side',
-          hint: 'Power stays almost the same, so a lower voltage means a proportionally higher current.',
+          hint: 'Power is voltage times current, and hardly any of it disappears between the two sides. Start from that.',
           why: 'Power stays almost the same, so a voltage 25 times lower means a current about 25 times higher: roughly 577 A at 400 V for a 400 kVA unit, against about 23 A at 10 kV.',
         },
         {
@@ -114,6 +114,7 @@ export default {
         },
         {
           q: 'What does ONAN mean?',
+          hint: 'Read it as two pairs of letters: the first pair is about what is inside the tank, the second about what is outside.',
           options: ['Oil pumped round, air blown over the fins by fans', 'Oil natural, air natural: no pumps or fans', 'No oil: a dry-type unit cooled by air', 'The code for a tap changer that works under load'],
           answer: 'Oil natural, air natural: no pumps or fans',
           why: 'Warm oil rises and cools in the fins by itself; no pumps, no fans.',
@@ -273,7 +274,7 @@ export default {
           q: 'A station gets a 1,000 kVA transformer instead of a 400 kVA one, both at 400 V. What changes for the LV rack?',
           options: ['Its LV current is about two and a half times higher, so cables and fuses must carry more', 'Nothing, because the rack is chosen on the MV side of the station', 'The LV voltage is two and a half times higher, as the power is larger', 'The rack carries less current, since the power is shared by more street cables'],
           answer: 'Its LV current is about two and a half times higher, so cables and fuses must carry more',
-          hint: 'Same voltage, more power: the current rises in step with the power.',
+          hint: 'The voltage stays 400 V. Ask what else has to change for more power to get through.',
           why: 'At the same voltage the current follows the power: 1,000 kVA gives about 1,440 A on the LV side, more than twice that of a 400 kVA unit (about 577 A).',
         },
         {
@@ -443,7 +444,7 @@ export default {
           q: 'A Tier 2 400 kVA transformer has no-load losses of 0.387 kW. Which statement about its yearly core loss is right?',
           options: ['It is zero in a station that carries no load for weeks', 'It is a few hundred kWh, because the core loses mostly at the evening peak', 'Several thousand kWh, because the core loses energy all year', 'It roughly halves in summer, when the load is lower'],
           answer: 'Several thousand kWh, because the core loses energy all year',
-          hint: 'The core loses energy as long as the transformer is energised.',
+          hint: 'Count the hours in a year, and ask during how many of them this loss runs.',
           why: 'No-load losses run 8,760 hours a year, whatever the load: 0.387 kW gives about 3,390 kWh a year.',
         },
         {
@@ -454,6 +455,7 @@ export default {
         },
         {
           q: 'A buyer compares two tenders using loss capitalisation and sees an A value in the formula. What does that A value stand for?',
+          hint: 'A loss goes on for decades while the price is paid once. What must happen to a kW before the two can be added?',
           options: ['The price of one kW of transformer capacity', 'The lifetime value, today, of one kW of no-load loss', 'The yearly maintenance cost of one kW of transformer capacity', 'The penalty a supplier pays per kW above the Ecodesign limit'],
           answer: 'The lifetime value, today, of one kW of no-load loss',
           why: 'A prices a kilowatt lost all year for the whole life, brought back to today; B does the same for load losses, at the average load.',
@@ -607,7 +609,7 @@ export default {
           q: 'Which two things set how much the voltage changes over a stretch of LV cable?',
           options: ['The number of homes and the type of inverter', 'The transformer rating and the number of taps', 'The age of the cable and the type of insulation', 'The current and the resistance of the stretch'],
           answer: 'The current and the resistance of the stretch',
-          hint: 'Think of current times resistance.',
+          hint: 'Picture water in a long, narrow hose: what makes the pressure at the end drop?',
           why: 'The voltage change along a conductor is current times resistance: more current, or a longer and thinner cable, gives a bigger drop or rise.',
         },
         {
@@ -943,7 +945,7 @@ export default {
           q: 'A transformer runs a few hours a day at a hot spot well above 98 °C and the rest of the day well below it. How do you judge that day?',
           options: ['Read the top-oil temperature at noon and use that for the whole day', 'Take the highest hot spot of the day and use its ageing rate for the whole day', 'Average the two temperatures and ignore how long the hot period lasted', 'Add up the ageing rate times hours per period and compare with 24 normal hours'],
           answer: 'Add up the ageing rate times hours per period and compare with 24 normal hours',
-          hint: 'Each period counts for its own hours.',
+          hint: 'A hot hour and a cool hour do not wear the paper equally. How could you still get one figure for the whole day?',
           why: 'The guide sums rate × hours per period. A short hot period can be paid for by a long cool one, so the day total can end below or above 24 normal hours.',
         },
         {
@@ -1104,7 +1106,7 @@ export default {
             kind: 'faded',
             text: 'A 150/20 kV transformer of 63 MVA, 35 years old. Last two samples, six months apart: methane 80 → 120 ppm, ethylene 150 → 260 ppm, acetylene 15 → 20 ppm, carbon monoxide 400 → 450 ppm. The load was normal. Furans are moderate, consistent with a DP of about 500. In the Duval triangle the latest sample is 30% methane, 65% ethylene and 5% acetylene.',
             ask: 'What kind of fault does the triangle point to, how urgent is it, and what would you do next?',
-            reveal: 'Mostly ethylene and little acetylene: the hot thermal zone T3, likely a bad contact, a hot joint or circulating current in the core, not arcing. Ethylene grew from 150 to 260 ppm in six months: a real trend.\n\nCarbon monoxide barely moved, so the paper is not clearly involved yet. Next: sample monthly or fit an online monitor, check connections and bushings with thermography, plan an inspection in the next outage window, and limit emergency loading meanwhile.',
+            reveal: 'Mostly ethylene and little acetylene: the hot thermal zone T3, likely a bad contact, a hot connection or circulating current in the core, not arcing. Ethylene grew from 150 to 260 ppm in six months: a real trend.\n\nCarbon monoxide barely moved, so the paper is not clearly involved yet. Next: sample monthly or fit an online monitor, check connections and bushings with thermography, plan an inspection in the next outage window, and limit emergency loading meanwhile.',
           },
           ask: ['r1'],
         },
@@ -1121,7 +1123,7 @@ export default {
           q: 'Acetylene in a transformer’s oil rises from 2 to 8 ppm over two months. How do you judge that?',
           options: ['As a fast rise in acetylene, so act although the level is low', 'As normal, because 8 ppm is under the alarm level', 'As a sampling error, because levels cannot rise that fast', 'As ageing paper, because acetylene comes from cellulose'],
           answer: 'As a fast rise in acetylene, so act although the level is low',
-          hint: 'Think about how fast it rises, not only how high it is.',
+          hint: 'A single value is a photo, two values make a film. What does this pair tell you about the fault?',
           why: 'The rate of change matters as much as the level: a fourfold rise in two months shows an active fault, and acetylene points to arcing.',
         },
         {
@@ -1290,7 +1292,7 @@ export default {
           q: 'A health index says two units are equally likely to fail soon. One feeds a hospital, the other a few garages. What do you add to decide which goes first?',
           options: ['Nothing: equal scores mean equal priority for both', 'A heavier weight on age, so the older unit goes first', 'The type and the manufacturer of the two units involved', 'The consequence of a failure: who loses power and what it costs'],
           answer: 'The consequence of a failure: who loses power and what it costs',
-          hint: 'The index says how likely a failure is, not what it costs.',
+          hint: 'Both scores are equal. Look at what differs between the two places.',
           why: 'The index ranks how likely units are to fail. The consequence, how many customers or which hospital, is a separate input; together they give risk, and that decides the order.',
         },
         {
@@ -1301,6 +1303,7 @@ export default {
         },
         {
           q: 'An old transformer is lightly loaded; a younger one in another station runs hot every evening. What is a swap?',
+          hint: 'Neither transformer is scrapped or bought. Think about what else you can change: where each one stands.',
           options: ['Replacing both units with one larger unit', 'Selling the old unit back to its manufacturer', 'Switching both stations onto one shared ring', 'Exchanging them so the old one runs cooler'],
           answer: 'Exchanging them so the old one runs cooler',
           why: 'The old unit moves to the light load and ages slowly; the younger one takes the heavy load.',
@@ -1460,7 +1463,7 @@ export default {
           q: 'A 50-year-old MV cable is dug up and has oil-soaked paper insulation under a lead sheath. What is the lead sheath for?',
           options: ['It keeps moisture out of the oil-soaked paper', 'It protects the cable against excavators and rocks', 'It carries the load current next to the copper', 'It keeps the oil from freezing in cold ground'],
           answer: 'It keeps moisture out of the oil-soaked paper',
-          hint: 'Paper insulates well only while it stays dry.',
+          hint: 'Think about where the cable lies for decades, and what the paper inside cannot stand.',
           why: 'Paper in oil insulates well only while it stays dry and sealed, so the lead sheath keeps moisture out. The steel armour is what protects against damage.',
         },
         {
@@ -1471,6 +1474,7 @@ export default {
         },
         {
           q: 'Why are transition joints sensitive?',
+          hint: 'Think about which cables such a joint is needed for, for example when new cable meets a route from before the 1990s.',
           options: ['They carry more current than other joints', 'They join two different cable types', 'They are used mostly in old LV networks', 'They are made in a factory, not on site'],
           answer: 'They join two different cable types',
           why: 'Joining paper-insulated and XLPE cable needs different materials, extra skill and care.',
@@ -1629,6 +1633,7 @@ export default {
         },
         {
           q: 'What does a surge generator do in fault location?',
+          hint: 'The reflectometer has given a distance. What is still needed to find the exact spot from above the ground?',
           options: ['It switches customers over to the other half of the ring', 'It measures the length of the cable from end to end', 'It makes the fault flash over, so you can hear it', 'It lowers the voltage on the cable until the fault disappears'],
           answer: 'It makes the fault flash over, so you can hear it',
           why: 'High-voltage pulses create a bang at the fault that can be pinpointed with a ground microphone.',
@@ -1670,6 +1675,7 @@ export default {
         },
         {
           q: 'What is the normally open point in an MV ring for?',
+          hint: 'Picture a cable fault somewhere in the ring. How could the homes beyond it get power again before the repair?',
           options: ['The fault indicators can be tested monthly', 'The ring carries twice the current in normal operation', 'After a fault the healthy part is fed from the other side', 'Customers on the ring get a higher voltage'],
           answer: 'After a fault the healthy part is fed from the other side',
           why: 'The ring is built as a loop but run open, so each half is fed from one side. After a fault, closing the open point feeds the healthy part from the other side.',
@@ -1807,11 +1813,12 @@ export default {
           q: 'Why do operators count cable faults per 100 km per year, split by cable type, joint type and age?',
           options: ['Because the regulator ACM fixes the unit for cable faults at 100 km', 'Because the cable drums are 100 km long', 'So that cable types and fleets of different length compare fairly', 'So that a fault is counted against the nearest station'],
           answer: 'So that cable types and fleets of different length compare fairly',
-          hint: 'Think of comparing a short and a long network.',
+          hint: 'Ten faults: is that a lot? Ask what you would need to know about two networks before comparing them.',
           why: 'A rate per length and per year compares fleets of different size. Split by type, joint type and age it shows which joint types fail again and again, so you can run a campaign.',
         },
         {
           q: 'A cable section shows a high tan delta in a test. What does that mainly point to?',
+          hint: 'This test looks at the whole length at once, not at one spot. What could affect insulation along its length?',
           options: ['There is one bad joint at a known spot', 'The insulation as a whole is wet or degraded', 'A termination was fitted badly', 'The cable section is overloaded and runs too hot'],
           answer: 'The insulation as a whole is wet or degraded',
           why: 'Tan delta measures losses over the whole insulation; single weak spots are found with PD.',
@@ -1981,17 +1988,19 @@ export default {
           q: 'A cable runs at 70% of its rated current. How does its temperature rise above the soil compare with the rise at full rated current?',
           options: ['About 30% of it, because the soil takes up the rest', 'About 70% of it, because the rise follows the current', 'About half, because the rise follows the square of the current', 'The same, because the soil sets the temperature'],
           answer: 'About half, because the rise follows the square of the current',
-          hint: 'The rise follows the square of the current.',
+          hint: 'Recall how the heat made in a conductor depends on the current, then apply that to 70%.',
           why: 'The temperature rise grows with the square of the current, and 0.7 squared is about 0.5, so 70% of the current gives about half the rise.',
         },
         {
           q: 'A heavily loaded cable lies in sand. In a long dry summer drying out occurs around the cable. What is that?',
+          hint: 'The word is the clue: what gets dry, and what in this spot could make it so?',
           options: ['Moisture leaving the cable’s own insulation', 'Heat pushing moisture away from the cable', 'Water draining off after the trench is filled', 'Oil leaking out of an old PILC cable'],
           answer: 'Heat pushing moisture away from the cable',
           why: 'The dried soil conducts heat worse, so the cable gets hotter still.',
         },
         {
           q: 'A grid operator runs a fibre for DTS alongside a heavily loaded MV route. What does DTS add to the route?',
+          hint: 'The letters stand for distributed temperature sensing. Think about what a fibre along the whole route gives that one sensor cannot.',
           options: ['A temperature reading every metre', 'A partial-discharge measurement along the route', 'Automatic switching when it overheats', 'A second, parallel cable for backup'],
           answer: 'A temperature reading every metre',
           why: 'An optical fibre along the cable measures temperature along its whole length, so the real hot spot is known.',
@@ -2444,7 +2453,7 @@ export default {
           id: 'delivery',
           title: 'Delivery times',
           teach: [
-            'The delivery time, from order to unit on site, rose sharply after 2021: at the 2023–2024 peak often a year or more for distribution transformers, and two to four years for large power transformers. Electrical steel, copper and test-bay capacity were the bottlenecks. Figures move every year, so ask suppliers, not old reports.\n\nIt works like the lead time of a spare part: the longer it is, the more units sit in the pipeline and the earlier you must order.',
+            'The delivery time, from order to unit on site, rose sharply after 2021: at the 2023–2024 peak often a year or more for distribution transformers, and two to four years for large power transformers. Electrical steel, copper and test-bay capacity were the bottlenecks. Figures move every year, so ask suppliers, not old reports.\n\nIt works like the delivery time of a spare part: the longer it is, the more units sit in the pipeline and the earlier you must order.',
           ],
           why: [
             'A factory builds at a steady pace and has a full order book, so a new order slides in behind the rest. If demand rises or raw materials are scarce, the queue gets longer.',
@@ -2481,7 +2490,7 @@ export default {
           q: 'Delivery times rise from 30 to 52 weeks while the weekly use stays the same. What happens to the number of units that must be on order?',
           options: ['It falls, because suppliers plan better with a long delivery time', 'It stays the same, because the use per week is unchanged', 'It rises in step with the delivery time: more weeks of use are on order', 'It rises with the square of the delivery time'],
           answer: 'It rises in step with the delivery time: more weeks of use are on order',
-          hint: 'The pipeline holds as many weeks of use as the delivery time.',
+          hint: 'Picture the orders as a queue of trucks on the way. You use the same number each week, but each truck drives longer.',
           why: 'Units in the pipeline equal the weekly use times the delivery time, so a longer delivery time means proportionally more units on order, and ordering earlier.',
         },
         {
@@ -2573,7 +2582,7 @@ export default {
           id: 'waves',
           title: 'Two waves at once',
           teach: [
-            'Dutch grid operators face two waves at once. The replacement wave: much of the grid was built in the 1960s and 1970s, so the age profile, how many assets were installed in each year, has a big hump that is now 50 to 60 years old. And the build-out: the grid operators’ joint infrastructure outlook of 2023 (II3050) estimated that about 50,000 new transformer stations and 100,000 km of cable are needed by 2050, depending on the scenario.\n\nBoth draw on the same people, transformers and street space.',
+            'Dutch grid operators face two waves at once. The replacement wave: much of the grid was built in the 1960s and 1970s, so the age profile, how many assets were installed in each year, has a big hump that is now 50 to 60 years old. And the build-out: the grid operators’ shared infrastructure outlook of 2023 (II3050) estimated that about 50,000 new transformer stations and 100,000 km of cable are needed by 2050, depending on the scenario.\n\nBoth draw on the same people, transformers and street space.',
           ],
           why: [
             'What was built in the same years ages in the same years, so the age profile has a hump and many substations reach their end together. On top comes the expansion, and both need the same crews and transformers.',
@@ -2663,12 +2672,14 @@ export default {
         },
         {
           q: 'A grid operator wants to make its replacement programme for old stations cheaper by bundling. What is bundling in such a programme?',
+          hint: 'Think of a street that is dug up once. What else could be done while it is open?',
           options: ['Ordering transformers in bundles of ten', 'Replacing and reinforcing in one single job', 'Replacing the stations of one age group in a single year', 'Spreading an old station’s customers over neighbouring stations'],
           answer: 'Replacing and reinforcing in one single job',
           why: 'Where a street needs reinforcement, the old station is replaced by a bigger one in the same job: one dig, one outage.',
         },
         {
           q: 'For a transformer in or next to a building, a grid operator chooses natural ester instead of mineral oil. Why?',
+          hint: 'What could go wrong with a liquid-filled transformer next to people, and to the soil if it leaks?',
           options: ['It burns less easily and is biodegradable', 'It is cheaper than mineral oil', 'It needs no steel tank around the windings', 'It conducts heat less than mineral oil'],
           answer: 'It burns less easily and is biodegradable',
           why: 'Its fire point is above 300 °C and it breaks down in soil, which lowers fire and pollution risk.',
