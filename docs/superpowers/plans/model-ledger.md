@@ -1115,3 +1115,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | speak.words bank, 40 items nl and en | sonnet | - | - | - | draft on sw-words, 0 errors, 0 lint; review follows |
 | 2026-12-23 | review speak.words disagree | opus | 46 | 9.1 min | 333k | 0 critical, 19 important, 16 minor; fixes applied on sw-words |
 | 2026-12-23 | review speak.words bank | sonnet | 29 | 6.2 min | 267k | 3 items replaced, 1 key swapped, tells removed; fixes applied; b25 rewritten by the integrator |
+| 2026-12-23 | review 3D film robotbasics | opus | 62 | 50 min | 324k | 11 findings, 3 high; fixes applied on film-robotbasics |
+| 2026-12-23 | narration voice test, samples and plan | sonnet | 47 | 44 min | 212k | samples sent to Merijn; Supertonic 3 candidate, Chatterbox too slow |
