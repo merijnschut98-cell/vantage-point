@@ -87,11 +87,11 @@ export default {
           q: 'Team Oost ligt in elf van de twaalf weken onder team West. Ze tellen hetzelfde en doen hetzelfde soort werk. Wat zeg je?',
           options: [
             '“Oost werkt slechter, dus Oost moet een plan maken.”',
-            '“Dit lijkt geen toeval meer. Hier wil ik verder kijken.”',
+            '“Dit lijkt geen toeval meer. Ik zoek uit hoe het komt.”',
             '“Bij twee teams staat er één onder, dus dit is ruis.”',
             '“West lag één week onder, dus het wisselt gewoon.”',
           ],
-          answer: '“Dit lijkt geen toeval meer. Hier wil ik verder kijken.”',
+          answer: '“Dit lijkt geen toeval meer. Ik zoek uit hoe het komt.”',
           why: 'Bij twee even goede teams wisselt de plaats. Elf van de twaalf weken onder is dan heel onwaarschijnlijk. Waardoor het komt, weet je nog niet, dus een oordeel over Oost is te vroeg.',
         },
         {
@@ -350,7 +350,7 @@ export default {
           id: 'group',
           title: 'Rangschikken of groeperen',
           teach: [
-            'Een ranglijst geeft plek 1 tot 6, ook als het verschil toeval is. Groeperen is eerlijker: duidelijk beter, gewoon, duidelijk slechter, met de meeste in “gewoon”. Wat “duidelijk” is, bepaal je met grenzen; die staan op de volgende kaart. Heeft een vestiging te weinig orders, zeg dat dan.\n\nWat een ranglijst met mensen doet, staat in Als het cijfer het doel wordt. Grenzen voor aantallen staan in De juiste regelkaart kiezen.',
+            'Een ranglijst geeft plek 1 tot 6, ook als het verschil toeval is. Groeperen is eerlijker: duidelijk beter, gewoon, duidelijk slechter, met de meeste in “gewoon”. Wat “duidelijk” is, bepaal je met grenzen; die staan in de volgende stap. Heeft een vestiging te weinig orders, zeg dat dan.\n\nWat een ranglijst met mensen doet, staat in Als het cijfer het doel wordt. Grenzen voor aantallen staan in De juiste regelkaart kiezen.',
           ],
           why: ['Een volgorde suggereert dat plek 3 beter is dan plek 4. Een groep zegt wat je wel kunt zien.'],
           simpler: ['Denk aan cijfers voor een opstel. Een verschil van een tiende zegt weinig. Zeggen “goed, voldoende, onvoldoende” is eerlijker dan iedereen een eigen plek geven.'],

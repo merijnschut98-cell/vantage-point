@@ -193,7 +193,7 @@ export default {
           title: 'Hun eigen verleden ernaast',
           teach: [
             'Vergelijk de ploeg eerst met zichzelf: deze weken naast de weken ervoor. Dat is onze keuze, geen bewezen regel. Hun eigen verleden kennen ze, en niemand hoeft te winnen van een andere ploeg.',
-            'Kijk voor het gesprek of er iets veranderd is of dat het een gewone week is (de les “Signaal en ruis in het overleg”). Eén slechte week vraagt geen oorzaak. Gaat het echt beter, zeg dat dan net zo duidelijk als wanneer het slechter gaat. Heb je geen grafiek met grenzen, of minder dan ongeveer tien weken, dan is het te vroeg om iets te zeggen: spreek af wie de grafiek regelt en wanneer je kijkt.',
+            'Kijk voor het gesprek of er iets veranderd is of dat het een gewone week is (de les “Signaal en ruis in het overleg”). Eén slechte week vraagt geen oorzaak. Gaat het echt beter, zeg dat dan net zo duidelijk als wanneer het slechter gaat. Heb je geen grafiek met grenzen, of minder dan ongeveer tien punten, dan is het te vroeg om iets te zeggen: spreek af wie de grafiek regelt en wanneer je kijkt.',
           ],
           why: [
             'Een andere ploeg heeft ander werk, dus daar valt altijd iets tegen in te brengen. Over hun eigen weken kunnen ze zelf vertellen wat er anders was.',

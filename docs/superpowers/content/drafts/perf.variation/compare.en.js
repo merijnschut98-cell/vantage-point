@@ -87,11 +87,11 @@ export default {
           q: 'Team East is below team West in eleven of the twelve weeks. They count the same way and do the same kind of work. What do you say?',
           options: [
             '“East does worse work, so East has to write a plan.”',
-            '“This no longer looks like chance. I want a closer look.”',
+            '“This no longer looks like chance. I want to find out why.”',
             '“With two teams one has to be below, so this is noise.”',
             '“West was below for one week, so they just swap.”',
           ],
-          answer: '“This no longer looks like chance. I want a closer look.”',
+          answer: '“This no longer looks like chance. I want to find out why.”',
           why: 'With two equally good teams the place keeps changing. Below in eleven of twelve weeks is then very unlikely. You do not know the reason yet, so it is too early to judge East.',
         },
         {
@@ -350,7 +350,7 @@ export default {
           id: 'group',
           title: 'Rank or group',
           teach: [
-            'A ranking gives places 1 to 6, even when the gap is chance. Grouping is fairer: clearly better, ordinary, clearly worse, with most sites in “ordinary”. Limits decide what “clearly” means; they are on the next card. If a site has too few orders, say so.\n\nWhat a ranking does to people is in When the number becomes the goal. Limits for counts are in Choosing the right control chart.',
+            'A ranking gives places 1 to 6, even when the gap is chance. Grouping is fairer: clearly better, ordinary, clearly worse, with most sites in “ordinary”. Limits decide what “clearly” means; they are in the next step. If a site has too few orders, say so.\n\nWhat a ranking does to people is in When the number becomes the goal. Limits for counts are in Choosing the right control chart.',
           ],
           why: ['An order suggests that place 3 is better than place 4. A group says what you can actually see.'],
           simpler: ['Picture marks for an essay. A difference of one tenth says little. Saying “good, pass, fail” is fairer than giving everyone a place of their own.'],

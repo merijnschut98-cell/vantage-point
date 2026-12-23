@@ -561,7 +561,7 @@ export default {
           title: 'One team, one leader',
           teach: [
             'Craft: start with one team and a leader who says beforehand what happens at red. On the daily board you write the reason next to the missed day and say who helps. One missed day starts no search. If a reason comes back, it becomes an action with an owner.',
-            'If a weekly or monthly figure crosses an agreed action line, do what was agreed. Otherwise check for a signal; with fewer than about ten weeks it is too early to tell. If the level is not good enough, it belongs in an improvement project. See the lesson A performance board that steers. One serious case you always look into.\n\nAgree an end date too. And the leader calls nobody out in the group on a red day.',
+            'If a weekly or monthly figure crosses an agreed action line, do what was agreed. Otherwise check for a signal; with fewer than about ten points in the chart it is too early to tell. If the level is not good enough, it belongs in an improvement project. See the lesson A performance board that steers. One serious case you always look into.\n\nAgree an end date too. And the leader calls nobody out in the group on a red day.',
           ],
           why: [
             'Someone who knows beforehand what happens at red dares to report sooner than someone who has to wait and see.',

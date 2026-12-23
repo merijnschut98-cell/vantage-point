@@ -561,7 +561,7 @@ export default {
           title: 'Eén team, één leidinggevende',
           teach: [
             'Vakwijsheid: begin met één team en een leidinggevende die vooraf zegt wat er bij rood gebeurt. Op het dagbord schrijf je de reden naast de gemiste dag en zeg je wie helpt. Eén gemiste dag start geen zoektocht. Komt een reden terug, dan wordt het een actie met een eigenaar.',
-            'Is een afgesproken actiegrens van een week- of maandcijfer overschreden, doe dan wat is afgesproken. Kijk anders of er een signaal is; met minder dan ongeveer tien weken is het te vroeg om dat te zeggen. Is het niveau niet goed genoeg, dan hoort dat in een verbeterproject. Zie de les Een prestatiebord dat stuurt. Eén ernstig geval onderzoek je altijd.\n\nSpreek ook een einddatum af. En de leidinggevende spreekt niemand in de groep aan op een rode dag.',
+            'Is een afgesproken actiegrens van een week- of maandcijfer overschreden, doe dan wat is afgesproken. Kijk anders of er een signaal is; met minder dan ongeveer tien punten in de grafiek is het te vroeg om dat te zeggen. Is het niveau niet goed genoeg, dan hoort dat in een verbeterproject. Zie de les Een prestatiebord dat stuurt. Eén ernstig geval onderzoek je altijd.\n\nSpreek ook een einddatum af. En de leidinggevende spreekt niemand in de groep aan op een rode dag.',
           ],
           why: [
             'Wie vooraf weet wat er bij rood gebeurt, durft eerder te melden dan wie het moet afwachten.',
