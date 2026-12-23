@@ -2072,7 +2072,7 @@ export default {
         },
         {
           q: 'What counts in the changeover time?',
-          hint: 'The line loses output as long as it is not making good parts at pace. Where does that start and end?',
+          hint: 'Suppose you only count the time to swap the tool. Which lost time would you miss then?',
           options: ['Swapping the tooling itself', 'From last good A to first good B at full speed', 'The time until the machine runs again, even without good parts', 'The time in which the operator picks up the tools'],
           answer: 'From last good A to first good B at full speed',
           why: 'Trial runs and adjusting at the end are included, because only after them does the machine make good parts at full speed again.',

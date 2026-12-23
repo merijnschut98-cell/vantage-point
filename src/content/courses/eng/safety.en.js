@@ -101,7 +101,7 @@ export default {
         },
         {
           q: 'What is the RI&E?',
-          hint: 'The abbreviation is about listing and judging risks. Who has to do it, and what follows the judging?',
+          hint: 'Think of the employer: what must they know about the work, and what do they do with what they find?',
           options: ['The VCA certificate that contractors need at customer sites', 'The required risk assessment, with a plan of action', 'The yearly inspection of machines by an accredited body', 'The report the inspectorate writes after an accident'],
           answer: 'The required risk assessment, with a plan of action',
           why: 'Under article 5 of the Arbowet, every employer with staff must have one, with a plan of who does what by when.',
@@ -583,7 +583,7 @@ export default {
         },
         {
           q: 'How does a pre-startup review fit into change management, just before people work in the new situation?',
-          hint: 'Look at the name: just before start-up. What was agreed in the risk review that has to be ready then?',
+          hint: 'Look at the name: just before start-up. What can you still see for yourself then, at the spot?',
           options: ['The approval of the budget before a project starts', 'The kick-off meeting where the kaizen team meets', 'A test run of the new layout with no one present', 'A walk-through checking the actions before go-live'],
           answer: 'A walk-through checking the actions before go-live',
           why: 'It proves the actions from the risk review are done before people work in the changed situation.',
@@ -1541,7 +1541,7 @@ export default {
         },
         {
           q: 'What is residual risk?',
-          hint: 'After all measures a machine is never completely without danger. What does the name residual point to?',
+          hint: 'Residual means what is left. Left after what, if you follow the steps of a risk assessment?',
           options: ['The risk before any measure is taken', 'The risk the operator accepts by signing', 'The risk of a machine that is switched off', 'The risk left after the measures'],
           answer: 'The risk left after the measures',
           why: 'No machine is free of risk. What is left must be described in the instructions for use.',

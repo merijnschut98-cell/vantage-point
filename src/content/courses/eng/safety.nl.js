@@ -101,7 +101,7 @@ export default {
         },
         {
           q: 'Wat is de RI&E?',
-          hint: 'De twee letters na RI staan voor iets met beoordelen. Voor wie geldt het, en wat hoort er na de beoordeling?',
+          hint: 'Denk aan de werkgever: wat moet die van het werk weten, en wat doet hij met wat hij vindt?',
           options: ['Het VCA-certificaat dat aannemers nodig hebben bij klanten', 'De verplichte risicobeoordeling, met een plan van aanpak', 'De jaarlijkse keuring van machines door een erkende instantie', 'Het rapport dat de inspectie na een ongeval schrijft'],
           answer: 'De verplichte risicobeoordeling, met een plan van aanpak',
           why: 'Volgens artikel 5 van de Arbowet moet elke werkgever met personeel er een hebben, met een plan van wie wat wanneer doet.',
@@ -583,7 +583,7 @@ export default {
         },
         {
           q: 'Hoe past een opstartcontrole in het wijzigingsbeheer, vlak voordat mensen in de nieuwe situatie werken?',
-          hint: 'Kijk naar de naam: vlak voor de start. Wat is er in de risicobespreking afgesproken dat dan klaar moet zijn?',
+          hint: 'Kijk naar de naam: vlak voor de start. Wat kun je juist dan nog zelf zien, op de plek?',
           options: ['De goedkeuring van het budget voordat een project start', 'De kick-off waarin het kaizenteam elkaar ontmoet', 'Een proefrun van de nieuwe layout zonder mensen erbij', 'Een rondgang die de acties checkt vóór de livegang'],
           answer: 'Een rondgang die de acties checkt vóór de livegang',
           why: 'Die bewijst dat de acties uit de risicobespreking klaar zijn voordat mensen in de nieuwe situatie werken.',
@@ -1553,7 +1553,7 @@ export default {
         },
         {
           q: 'Wat is restrisico?',
-          hint: 'Na alle maatregelen is een machine nooit helemaal zonder gevaar. Hoe heet wat je dan nog moet melden?',
+          hint: 'Rest betekent wat overblijft. Waarna blijft er iets over, als je de stappen van een risicobeoordeling volgt?',
           options: ['Het risico voordat er een maatregel is genomen', 'Het risico dat de operator met een handtekening accepteert', 'Het risico van een uitgeschakelde machine', 'Het risico na de maatregelen'],
           answer: 'Het risico na de maatregelen',
           why: 'Geen machine is zonder risico. Wat overblijft, moet in de gebruiksaanwijzing staan.',

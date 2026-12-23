@@ -2072,7 +2072,7 @@ export default {
         },
         {
           q: 'Wat telt mee in de omsteltijd?',
-          hint: 'De lijn verliest output zolang zij geen goed product op tempo maakt. Waar begint en eindigt dat?',
+          hint: 'Stel dat je alleen de tijd van het gereedschap wisselen telt. Welke verloren tijd zou je dan missen?',
           options: ['Het wisselen van het gereedschap zelf', 'Van laatste goede A tot eerste goede B op volle snelheid', 'De tijd tot de machine weer draait, ook zonder goede stuks', 'De tijd waarin de operator het gereedschap vastpakt'],
           answer: 'Van laatste goede A tot eerste goede B op volle snelheid',
           why: 'Proefruns en afstellen aan het eind horen erbij, want pas daarna maakt de machine weer goede stuks op volle snelheid.',
