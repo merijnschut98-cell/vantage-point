@@ -14,6 +14,7 @@ import { creditXp, isPerfect, goalJustReached } from './xp.js';
 import { awardFlair } from './flair.js';
 import { judge, answerText, valueText } from './questionkinds.js';
 import { testPick, freshTestPick } from './testrules.js';
+import { isDone, isKnown, showsKnown } from './known.js';
 import { LESSON_TOTAL_XP, LESSON_BONUS_XP, PARTS_XP, partXp, partDone, partsDone, nextPart, partIdsOf, lastPartTs, anyPart, settleParts, validPart, CARD_XP, CARD_HALF, AGAIN_ID, cleanAgain, pendingAgain } from './micro.js';
 
 const LESSON_XP = LESSON_TOTAL_XP;
@@ -140,7 +141,7 @@ function finishLesson(state, { subject, lessonId, before, perfect, results, now 
 
 // Spaced recall of a lesson's own #r answers. Only these are spaced; term questions,
 // the guess, practice (#c) and earlier-level questions are practice in this quiz (v16).
-function scheduleRecall(reviews, { firstTry, sure, lessonId, subject, lang }, today) {
+export function scheduleRecall(reviews, { firstTry, sure, lessonId, subject, lang }, today) {
   let out = reviews;
   for (const [questionId, ok] of Object.entries(firstTry || {})) {
     if (!questionId.startsWith(`${lessonId}#r`)) continue;
@@ -357,6 +358,9 @@ const lastTouched = (p) => Math.max((p && p.opened) || 0, (p && p.read) || 0, (p
 // Opened, or a micro lesson done: he has started this lesson.
 const started = (p) => !!(p && (p.opened || anyPart(p)));
 
+// Marked known and not opened since: nothing to resume.
+const settled = (p) => isKnown(p) && lastTouched(p) <= p.known;
+
 // The lesson touched last among ids (first in order on ties), or null.
 function mostRecent(lessons, ids) {
   let recent = null;
@@ -371,7 +375,7 @@ export function resumeLesson(state, subject, modules = MODULES) {
   const lessons = passedIn(state, subject);
   const ids = modules.filter((m) => m.subject === subject).flatMap((m) => m.lessons);
   const id = mostRecent(lessons, ids);
-  if (!id || lessons[id].passed || !started(lessons[id])) return null;
+  if (!id || lessons[id].passed || !started(lessons[id]) || settled(lessons[id])) return null;
   return { moduleId: moduleOf(id), lessonId: id };
 }
 
@@ -424,9 +428,9 @@ export function breadthOrder(subject, modules = MODULES) {
 // index order; a module without topics: the first lesson not passed.
 export function nextLesson(state, meta) {
   const lessons = passedIn(state, meta.subject);
-  const done = (id) => !!(lessons[id] && lessons[id].passed);
+  const done = (id) => isDone(lessons[id]);
   const recent = mostRecent(lessons, meta.lessons);
-  if (recent && !done(recent) && started(lessons[recent])) return recent;
+  if (recent && !lessons[recent].passed && started(lessons[recent]) && !settled(lessons[recent])) return recent;
   return moduleBreadth(meta).find((id) => !done(id)) || null;
 }
 
@@ -434,7 +438,7 @@ export function nextLesson(state, meta) {
 // recall question at the owned box in this language).
 export function levelState(state, subject, lessonId, count, lang) {
   const p = passedIn(state, subject)[lessonId];
-  if (!(p && p.passed)) return 'todo';
+  if (!isDone(p)) return 'todo';
   const reviews = state.courseReviews || {};
   const owned = count > 0 && Array.from({ length: count }, (_, i) => ((reviews[`${lang}|${lessonId}#r${i}`] || {}).box || 0) >= OWNED_BOX).every(Boolean);
   return owned ? 'owned' : 'passed';
@@ -452,9 +456,9 @@ export function topicRows(state, meta, lang) {
   const metaTopics = topicsOf(meta);
   if (!metaTopics) return null;
   const lessons = passedIn(state, meta.subject);
-  const passed = (id) => !!(lessons[id] && lessons[id].passed);
+  const passed = (id) => isDone(lessons[id]);
   return metaTopics.map((t) => {
-    const levels = t.levels.map((lessonId, i) => ({ lessonId, level: i + 1, state: levelState(state, meta.subject, lessonId, (meta.questions || {})[lessonId] || 0, lang) }));
+    const levels = t.levels.map((lessonId, i) => ({ lessonId, level: i + 1, state: levelState(state, meta.subject, lessonId, (meta.questions || {})[lessonId] || 0, lang), ...(showsKnown(lessons[lessonId]) ? { known: true } : {}) }));
     return { id: t.id, title: t.title, passed: levels.filter((l) => l.state !== 'todo').length, levels: levels.filter((_, i) => levelVisible(t.levels, i, passed)) };
   });
 }
@@ -462,7 +466,7 @@ export function topicRows(state, meta, lang) {
 // Lessons passed in a module, for "5/24 levels".
 export function levelsDone(state, meta) {
   const lessons = passedIn(state, meta.subject);
-  return { done: meta.lessons.filter((id) => lessons[id] && lessons[id].passed).length, total: meta.lessons.length };
+  return { done: meta.lessons.filter((id) => isDone(lessons[id])).length, total: meta.lessons.length };
 }
 
 // A lesson pick in a topic module says where it sits, for labels.
@@ -488,7 +492,7 @@ function withPart(state, pick, modules) {
 // Werkkennis. Null when every lesson of the subject is passed.
 export function recommendedModule(state, subject, modules = MODULES) {
   const lessons = passedIn(state, subject);
-  const id = breadthOrder(subject, modules).find((l) => !(lessons[l] && lessons[l].passed));
+  const id = breadthOrder(subject, modules).find((l) => !isDone(lessons[l]));
   return id ? moduleOf(id) : null;
 }
 

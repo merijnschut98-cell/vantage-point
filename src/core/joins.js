@@ -39,6 +39,12 @@ export function mergeLesson(x, y) {
   const b = obj(y);
   const out = { ...b, ...a };
   for (const k of ['read', 'passed', 'perfect']) { const v = minDefined(a[k], b[k]); if (v != null) out[k] = v; }
+  // "Dit ken ik al": the mark and its undo only ever go up (known.js).
+  const stamp = (v) => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : null);
+  for (const k of ['known', 'unknown']) {
+    const v = maxDefined(stamp(a[k]), stamp(b[k]));
+    if (v != null) out[k] = v; else delete out[k];
+  }
   const say = maxDefined(a.sayIt, b.sayIt);
   if (say != null) out.sayIt = say;
   const opened = maxDefined(a.opened, b.opened);

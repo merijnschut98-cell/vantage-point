@@ -16,6 +16,7 @@ import { guideIntro, guideIntroSeen, unlockBadgeToast } from './flairui.js';
 import { drillTile } from './home.js';
 import { speakModuleModel, comingTopicsOf } from '../core/speakmodules.js';
 import { lookBackSheet } from './lookback.js';
+import { knownSection } from './levelcheck.js';
 import { newLookBacks, markLookBack } from '../core/lookback.js';
 import { FROM_MODULE } from '../core/moduleexit.js';
 import { levelTestId } from '../core/testrules.js';
@@ -187,6 +188,7 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
     intro,
     // The next step sits right under the intro (UI phase 5, F8), not after the path and the tests.
     cont,
+    parts.path ? knownSection(app, meta) : null,
     parts.path ? topicsEl : null,
     parts.list ? lessonList(app, meta) : null,
     comingTopicsList(app, meta),

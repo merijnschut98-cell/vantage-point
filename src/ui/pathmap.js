@@ -58,15 +58,17 @@ export function topicPath(t, topicTitle, topic, go, onInfo = null, test = null) 
   topic.stops.forEach((s, i) => {
     if (i > 0) cells.push(h('span', { class: `path-line${topic.stops[i - 1].state !== 'todo' && s.state !== 'todo' ? ' on' : ''}`, 'aria-hidden': 'true' }));
     const label = t(`level_${s.level}`);
-    const aria0 = t('chipLabel', topicTitle, label, t(`chipState_${s.state}`));
+    const aria0 = t('chipLabel', topicTitle, label, t(s.known ? 'chipState_known' : `chipState_${s.state}`));
     const aria = s.partial ? `${aria0}, ${t('partsDone', s.partial.done, s.partial.total)}` : aria0;
     cells.push(h('span', { class: 'path-cell' },
       h('button', {
-        class: `path-stop s-${s.state}${s.next ? ' s-next' : ''}${s.partial ? ' s-partial' : ''}`,
+        class: `path-stop s-${s.state}${s.known ? ' s-known' : ''}${s.next ? ' s-next' : ''}${s.partial ? ' s-partial' : ''}`,
         'aria-label': s.next ? `${aria} (${t('chipNext')})` : aria,
         onclick: () => go(s.lessonId),
       }, s.partial ? partArc(s.partial) : null, STOP_ICON[s.state] ? ico(STOP_ICON[s.state]) : null),
       h('span', { class: 'path-label' }, label),
+      // "Dit ken ik al": finished by the level check, not by doing it.
+      s.known ? h('span', { class: 'path-known', 'aria-hidden': 'true' }, t('knownLabel')) : null,
       s.partial ? h('span', { class: 'path-partial mono', 'aria-hidden': 'true' }, `${s.partial.done}/${s.partial.total}`) : null,
       s.next ? h('span', { class: 'path-next' }, t('chipNext')) : null,
       // v17 Task 19: read what changes at this level again (levels 2 to 4 only).

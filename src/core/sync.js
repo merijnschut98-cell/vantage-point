@@ -7,6 +7,7 @@ import { BADGES, FILMS_SEEN_CAP } from './badges.js';
 import { cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, cleanFolded, cleanCourseTitle, MEDAL_TIERS, mergesOnRestore } from './storage.js';
 import { isObject as isObj, obj, UNSAFE_KEYS, perKey, minDefined, maxDefined, mergeLesson, mergePlans, higher, pickReview, mergeFolded, higherTitle, isDay, validProgramme } from './joins.js';
 import { DRILLS } from './progress.js';
+import { cleanLevelChecks, mergeLevelChecks } from './known.js';
 import { foldAliases } from './idalias.js';
 import { cleanEvents } from './realweek.js';
 import { cleanFriendAsks, cleanFriendRatings } from './friend.js';
@@ -103,6 +104,9 @@ function mergeCourses(a, b) {
       // v17 Task 19: topic levels whose opener he has seen; the same union.
       seenLevels: [...new Set([...strings(cx.seenLevels), ...strings(cy.seenLevels)])].sort().slice(0, SEEN_LEVELS_CAP),
     };
+    // "Dit ken ik al": the attempts of the level checks (known.js).
+    delete out.levelChecks;
+    if ('levelChecks' in cx || 'levelChecks' in cy) out.levelChecks = mergeLevelChecks(cx.levelChecks, cy.levelChecks);
     // v18 F3: the day he skipped the reviews; the later day wins, a malformed one is dropped.
     delete out.dueSkip;
     const ds = [cx.dueSkip, cy.dueSkip].filter((v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)).sort().pop();
@@ -204,9 +208,10 @@ function clean(row, eventsCap) {
   if (isObj(r.courses)) {
     out.courses = Object.fromEntries(Object.entries(r.courses).map(([k, c]) => {
       if (!isObj(c)) return [k, c];
-      const { folded, title, ...rest } = c;
+      const { folded, title, levelChecks, ...rest } = c;
       const ct = 'title' in c ? cleanCourseTitle(title) : null;
       return [k, { ...rest, ...(isObj(c.lessons) ? { lessons: cleanLessons(c.lessons) } : {}), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests),
+        ...('levelChecks' in c ? { levelChecks: cleanLevelChecks(levelChecks) } : {}),
         ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...(ct ? { title: ct } : {}) }];
     }));
   }

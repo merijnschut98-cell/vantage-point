@@ -1126,6 +1126,69 @@ const endExtrasSection = (width) => async ({ browser, server, out }) => {
   return runs.flat();
 };
 
+// "Dit ken ik al": from the module screen through the check, once failed and once passed. The check is played
+// with the module's choice questions only, so every answer is a tap. No horizontal scroll, tap targets of 44 px.
+const knownCheckSection = (width, { pass, scheme = 'light' }) => async ({ browser, server, out }) => {
+  const errors = [];
+  const where = `known ${pass ? 'pass' : 'fail'} ${width} ${scheme}`;
+  const check = (ok, m) => { if (!ok) errors.push(`${where}: ${m}`); };
+  const ctx = await browser.newContext({ viewport: { width, height: 760 }, colorScheme: scheme });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`${where}: ${e.message}`));
+  const shot = (name) => (out ? page.screenshot({ path: `${out}/known-${name}-${width}-${scheme}.png`, fullPage: true }) : null);
+  const tall = async (sel) => { const b = await page.locator(sel).first().boundingBox(); check(!!b && b.height >= 44, `${sel} is lower than 44 px`); };
+  try {
+    await page.addInitScript(SKIP_WELCOME);
+    await page.goto(server.url);
+    await page.waitForFunction(() => window.__app);
+    await page.evaluate(async () => {
+      const { loadModule } = await import('/src/content/courses/index.js');
+      const full = await loadModule('eng', 'eng.flow', 'nl');
+      const mod = { ...full, lessons: full.lessons.map((l) => ({ ...l, recall: l.recall.filter((q) => q.options && q.answer && (q.kind || 'mc') !== 'all') })) };
+      window.__answers = Object.fromEntries(mod.lessons.flatMap((l) => l.recall).map((q) => [q.q, q.answer]));
+      window.__app.openModule = () => Promise.resolve(mod);
+      window.__app.go('module', { subject: 'eng', moduleId: 'eng.flow' });
+    });
+    await page.locator('.known-btn').waitFor();
+    await tall('.known-btn');
+    await noOverflow(page, where, check);
+    await shot(`button`);
+    await page.locator('.known-btn').click();
+    await page.locator('.known-start').click();
+    await page.locator('.quiz-card').waitFor();
+    check(await page.locator('.quiz-hint-btn, .quiz-back').count() === 0, 'a hint or back button during the check');
+    await noOverflow(page, where, check);
+    await shot('check');
+    for (let i = 0; i < 8; i++) {
+      await page.evaluate((miss) => {
+        const right = window.__answers[document.querySelector('.quiz-card .quiz-q').textContent];
+        [...document.querySelectorAll('.quiz-card .opt')].find((b) => (b.textContent === right) !== miss).click();
+      }, !pass && i < 3);
+    }
+    await page.locator('.known-done').waitFor();
+    check(await page.locator('.known-review .review-row').count() === 8, 'not all eight questions reviewed');
+    check(await page.locator(`.known-done.${pass ? 'passed' : 'missed'}`).count() === 1, 'wrong outcome');
+    check(await page.evaluate(() => document.activeElement && document.activeElement.matches('.known-done .card-title')), 'the result heading has no focus');
+    await noOverflow(page, where, check);
+    await shot(pass ? 'pass' : 'fail');
+    if (!pass) await tall('.known-lesson');
+    await page.locator('.level-check > .btn-primary').click();
+    await page.locator('.module-screen').waitFor();
+    if (pass) {
+      await page.locator('.known-btn').waitFor();
+      check((await page.locator('.known-btn').textContent()).includes('Werkkennis'), 'Werkkennis is not offered next');
+      check(await page.locator('.path-known').count() >= 4, 'the known levels carry no label');
+      await tall('.known-undo');
+    } else {
+      check(await page.locator('.known-tomorrow').count() === 1, 'no line about tomorrow');
+      check(await page.locator('.known-btn').count() === 0, 'a second attempt the same day');
+    }
+    await noOverflow(page, where, check);
+    await shot(pass ? 'module-after-pass' : 'module-after-fail');
+  } catch (e) { check(false, e.message.split('\n')[0]); } finally { await ctx.close(); }
+  return errors;
+};
+
 export const microSections = [
   ...[320, 360, 390].map((w) => ({ name: `micro lessons at ${w} px: split lesson, finish moment, reload resumes`, run: widthSection(w) })),
   ...[320, 390].map((w) => ({ name: `the last read screen of a split lesson at ${w} px: said line and figure after an example or a film`, run: endExtrasSection(w) })),
@@ -1143,6 +1206,8 @@ export const microSections = [
   { name: 'flashcards in dark mode: wrong option, first-try back and repeat card', run: flashDarkSection },
   ...[320, 390].map((w) => ({ name: `Snap ik niet at ${w} px: a tap shows the simpler text or a plain "not yet" and records the flag, offline too`, run: helpSection(w, { shot: true }) })),
   { name: 'Snap ik niet in dark mode with reduced motion', run: helpSection(390, { scheme: 'dark', reduced: true, shot: true }) },
+  { name: 'Dit ken ik al at 360 px: passed, the lessons are marked and Werkkennis is offered', run: knownCheckSection(360, { pass: true }) },
+  { name: 'Dit ken ik al at 360 px in dark mode: not passed, the lessons to open and tomorrow again', run: knownCheckSection(360, { pass: false, scheme: 'dark' }) },
 ];
 
 // Run on its own: node e2e/micro.mjs [outDir]
