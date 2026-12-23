@@ -33,6 +33,7 @@ import { loadModule } from './content/courses/index.js';
 import { commitPlanDraft, newPlanId, withEnglish } from './core/course.js';
 import { backfillFlair, afterSync } from './core/flair.js';
 import { createCloud } from './core/cloud.js';
+import { updater } from './core/swupdate.js';
 import { createSyncer, createAccounts, UNKNOWN, ownerOf, handsOf, handedOf, authReturn } from './core/syncer.js';
 import { recordings } from './core/recordings.js';
 import { confirmAccount, askWhose } from './ui/accountconfirm.js';
@@ -346,7 +347,7 @@ export const app = {
   go(screen, params = {}) {
     if (this.accounts.closing || this.stale) return;
     [screen, params] = legacyRoute(screen, params); // an old 'check' link lands on the module screen
-    if (this.updateReady && screen === 'home') {
+    if (this.update && this.update.state.ready && screen === 'home') {
       // Let the screen being left save first (a lesson's plan), then load the new version.
       if (cleanup) { try { cleanup(); } catch { /* ignore */ } }
       cleanup = null;
@@ -371,6 +372,7 @@ export const app = {
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     root.replaceChildren();
     root.dataset.screen = screen;
+    if (screen === 'home' && this.update) this.update.offer();
     let result;
     try {
       result = SCREENS[screen](app, params, root);
@@ -450,16 +452,16 @@ window.addEventListener('beforeinstallprompt', (e) => {
 });
 
 // Updates: the installed app can stay open for days, so look for a new
-// version whenever it comes to the foreground. A new version takes over at
-// once, but the page reloads only on the home screen, never mid-lesson.
+// version whenever it comes to the foreground. A new version installs in the
+// background and waits. It takes over while the home screen shows, and the
+// page then reloads: never mid-lesson (src/core/swupdate.js).
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const hadController = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('./sw.js').then((reg) => { app.swReg = reg; }).catch(() => {});
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController || app.updateReady) return; // first install: nothing old to replace
-    app.updateReady = true;
-    if (root.dataset.screen === 'home') location.reload();
+  app.update = updater({
+    container: navigator.serviceWorker,
+    atHome: () => root.dataset.screen === 'home',
+    reload: () => location.reload(),
   });
+  navigator.serviceWorker.register('./sw.js').then((reg) => { app.swReg = reg; app.update.start(reg); }).catch(() => {});
 }
 
 // Cover missed days with streak freezes: at boot and whenever the installed
@@ -535,3 +537,5 @@ document.addEventListener('visibilitychange', () => {
   }
 }
 window.__app = app; // handy for debugging on device
+// Last line: the app started. Without this mark src/core/swrescue.js takes a repaired version (tests hold it last).
+root.dataset.started = '1';
