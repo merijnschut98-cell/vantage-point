@@ -314,6 +314,7 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
     set({ syncOn: false }); // first: nothing may ask or sync while the sign-out runs
     // Without a network and with a token that has run out, the client tries for 25 seconds.
     await Promise.race([cloud.signOut(), wait(3000)]);
+    for (const k of keysOf(store).filter((x) => x.startsWith('sb-'))) drop(store, k);
   }
 
   async function decide(email, verified) {

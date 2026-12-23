@@ -556,3 +556,11 @@ test('a session without an address never erases anything', async () => {
   assert.equal(await w.accounts.signedIn(''), 'no');
   assert.deepEqual([w.asked, w.restarts, texts(load(w.store)), listKept(w.store).length], [[], 0, ['secret of A'], 1]);
 });
+
+test('signing out that hangs: the login is gone from the device all the same', async () => {
+  const w = world({ state: stateA({ syncOwner: A, syncEmail: A }) });
+  w.store.setItem('sb-x-auth-token', B);
+  const acc = createAccounts({ store: w.store, getState: () => w.app.state, write: (s) => { w.app.state = s; return save(w.store, s); }, cloud: { signOut: () => new Promise(() => {}) }, askWhose: async () => 'no', wait: async () => {} });
+  assert.equal(await acc.ask(B), 'no');
+  assert.equal(w.store.getItem('sb-x-auth-token'), null);
+});
