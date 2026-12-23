@@ -139,6 +139,9 @@ test('no bank brings the pattern back on its own', () => {
 
 test('no select-all explanation points at a place in the list, since the list is shuffled', () => {
   const pointer = /\b(first|second|third|fourth|fifth|sixth|last)\s+(option|answer|statement|choice)s?\b|\b(option|answer)\s+[1-6]\b|\b(eerste|tweede|derde|vierde|vijfde|zesde|laatste)\s+(optie|antwoord|uitspraak|stelling|keuze)(s|en)?\b|\b(optie|antwoord)\s+[1-6]\b/i;
-  const bad = banks.flatMap(({ m, nl, en }) => [...nl, ...en].filter((q) => q.kind === 'all' && pointer.test(q.why)).map((q) => `${m.id} ${q.id}: ${q.why}`));
+  // "The first and the fourth pass": two places named together, whatever the noun.
+  const pair = /\b(first|second|third|fourth|fifth|sixth) and (the )?(second|third|fourth|fifth|sixth|last)\b|\b(eerste|tweede|derde|vierde|vijfde|zesde) en (de |het )?(tweede|derde|vierde|vijfde|zesde|laatste)\b/i;
+  assert.match('The first and the fourth pass lie inside both ranges.', pair);
+  const bad = banks.flatMap(({ m, nl, en }) => [...nl, ...en].filter((q) => q.kind === 'all' && (pointer.test(q.why) || pair.test(q.why))).map((q) => `${m.id} ${q.id}: ${q.why}`));
   assert.deepEqual(bad, []);
 });

@@ -902,12 +902,17 @@ test('the screen: a select-all item of a kept extra set is shown shuffled, the s
       const root = document.createElement('div');
       renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: `pm.plan/topic/${topicId}`, from: 'module' }, root);
       root.querySelector('.test-extra-sets button').click(); await tick(); await tick();
-      return [...root.querySelectorAll('.opt-tick')].map((b) => b.textContent);
+      const shown = [...root.querySelectorAll('.opt-tick')].map((b) => b.textContent);
+      root.querySelector('.quiz-flag').click();
+      return shown;
     };
     const want = shownOrder(item, `${ts}|${item.id}`).options;
     assert.notDeepEqual(want, item.options);
     assert.deepEqual(await shownNow(), want);
     assert.deepEqual(await shownNow(), want);
+    // "Klopt niet" keeps the question as the set has it, so the same question is one entry.
+    const { readFlags } = await import('../src/core/testgen.js');
+    assert.deepEqual(readFlags(globalThis.localStorage).map((f) => f.item.options), [item.options]);
   } finally {
     globalThis.localStorage = had;
   }
