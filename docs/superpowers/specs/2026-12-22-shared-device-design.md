@@ -161,15 +161,20 @@ A working version was made in a scratch copy of `security-leave`, with all five 
 
 ## 12. Check on the phone
 
-After the re-review of 23 Dec. Use one tab. First: Settings, "Exporteer mijn data". "The other person" is a second address of your own.
+Steps 1 to 5, by Merijn on his iPhone (text of the second re-review, 23 Dec):
 
-Steps 1 to 5, by Merijn on his iPhone:
+Use one tab, or the app on your home screen, whichever you normally use: they do not share progress. First: Settings, "Exporteer mijn data". Only keep that file; do not restore it while sync is on. You need a second address of your own that can receive a code.
 
 1. Open the app after the update. No question; Settings says that sync is on for your address.
 2. Turn sync off. The card says that your progress is still on this device.
-3. Sign in with the second address. The question names your first address. If there is a strip with an arrow at the lower edge, tap it once: the sheet scrolls on and nothing is chosen. Then scroll to "Annuleren en uitloggen". There are three choices. On a tall screen there may be no strip. A tap within half a second of a scroll does nothing, on purpose.
+3. Sign in with the second address. The question names your first address and has three choices. **Do not tap the first two:** "Begin met alleen mijn voortgang" deletes recordings, settings and the API key, and "Voeg deze voortgang toe" cannot be undone.
+   - Is there a strip with an arrow at the lower edge? Tap it once. The sheet scrolls on and nothing is chosen. No strip? Turn the phone on its side; if the app does not turn, skip this.
+   - Look at the strip: it stays at the lower edge while you scroll, no button shows through it, and it is gone at the end. The home bar may cover part of the arrow, and the sheet may jump a little at the end. Both are known.
+   - "Annuleren en uitloggen" is fully visible at the end.
 4. Swipe the app away and open it again. The same question is there.
-5. Choose "Annuleren en uitloggen". Your progress is still there. Then sign in with your own address again: no question comes, and sync is on.
+5. Flick the sheet and tap "Annuleren en uitloggen" at once: nothing should happen. Wait a second and tap it again: now it answers. If it never answers, stop and tell us; nothing has been changed. Your progress is still there. Then sign in with your own address: no question comes, and sync is on.
+
+Optional, with VoiceOver on: repeat step 3, go to "Annuleren en uitloggen" and double-tap. It must answer.
 
 Steps 6 and 7 delete the recordings, settings and API key, so they are done in a browser:
 
@@ -182,4 +187,4 @@ Steps 6 and 7 delete the recordings, settings and API key, so they are done in a
 - Step 7: a question came again, naming the second address, although that account holds nothing. After the choice the 120 XP, the round and the event were back, from the account. The API key, the work context and the recording did not come back: they never leave the device.
 - No page error and no request outside the local server.
 
-**Seen in step 7, not changed:** after one sync an account without progress differs from a clean state in empty fields (`bests.byDrill`, `badges`, `filmsSeen`), so `hasProgress` says yes and the question comes where the design (part 4) says it does not. It errs on the side of asking.
+**Seen in step 7, solved after the second re-review:** after one sync an account without progress differed from a clean state in empty fields (`bests.byDrill`, `badges`, `filmsSeen`), so a question came where part 4 says none should. `hasProgress` now leaves empty lists and objects out; the stored fingerprints (`printOf`) are unchanged.

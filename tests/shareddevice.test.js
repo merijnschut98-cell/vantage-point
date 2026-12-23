@@ -567,6 +567,30 @@ test('a session without an address never erases anything', async () => {
   assert.deepEqual([w.asked, w.restarts, texts(load(w.store)), listKept(w.store).length], [[], 0, ['secret of A'], 1]);
 });
 
+test('a right code whose session has no address: signed out, and the progress still belongs to nobody', async () => {
+  const w = world({ state: stateA() });
+  w.store.setItem('sb-x-auth-token', B);
+  assert.equal(await w.accounts.signedIn(''), 'no');
+  assert.deepEqual([w.said, w.asked, w.server.writes, w.restarts], [['syncSignedOut'], [], [], 0]);
+  assert.equal(w.store.getItem('sb-x-auth-token'), null);
+  assert.deepEqual([ownerOf(w.app.state), w.app.state.settings.syncOn, texts(load(w.store))], ['', false, ['secret of A']]);
+});
+
+test('an account that never practised is not progress, also after a sync: the next person gets no question', async () => {
+  const w = world({ state: { ...defaultState(), onboarded: true }, rows: { [A]: stateA() } });
+  assert.equal(await w.signIn(B), 'same');
+  await w.syncer.syncNow(); await w.reload();
+  assert.ok(w.app.state.badges && w.app.state.bests.byDrill, 'the sync added its empty parts');
+  assert.equal(hasProgress(w.app.state), false);
+  await w.accounts.turnOff();
+  await w.signIn(A);
+  assert.deepEqual(w.asked, []);
+  assert.deepEqual(texts(w.app.state), ['secret of A']);
+  assert.equal(JSON.stringify(w.row(B)).includes('secret of A'), false);
+  // One small thing is progress.
+  for (const patch of [{ xp: 1 }, { filmsSeen: ['x'] }, { badges: { ken: 1 } }, { events: [SALARY] }, { seen: { a: 1 } }]) assert.equal(hasProgress({ ...w.app.state, ...patch }), true);
+});
+
 test('signing out that hangs: the login is gone from the device all the same', async () => {
   const w = world({ state: stateA({ syncOwner: A, syncEmail: A }) });
   w.store.setItem('sb-x-auth-token', B);

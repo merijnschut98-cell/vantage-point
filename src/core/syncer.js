@@ -195,7 +195,14 @@ export function printOf(state) {
   return `${text.length}.${(4294967296 * (2097151 & b) + (a >>> 0)).toString(36)}`;
 }
 
-export const hasProgress = (state) => textOf(state, NOT_WORK) !== textOf(defaultState(), NOT_WORK);
+// A merge adds empty lists and objects (bests.byDrill, badges, filmsSeen): they are not progress. Only here, not in
+// printOf: the fingerprints that are already stored stay valid.
+const filled = (v) => {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return v;
+  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, filled(x)]).filter(([, x]) => !(x && typeof x === 'object' && Object.keys(x).length === 0)));
+};
+const workOf = (state) => JSON.stringify(filled(JSON.parse(textOf(state, NOT_WORK))));
+export const hasProgress = (state) => workOf(state) !== workOf(defaultState());
 // True only when the owner's cloud row took exactly this progress.
 export const isStored = (state) => !!state.settings.syncPrint && state.settings.syncPrint === printOf(state);
 
