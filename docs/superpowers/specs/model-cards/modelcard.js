@@ -1,6 +1,6 @@
 // One model card: the drawing on the front, the meaning on the back. A tap turns it, and turns it back.
 // The turn is the one of the quiz cards (src/ui/flashcard.js): the front goes edge on, the back comes in, 225 ms each.
-// Nothing waits for animationend, and nothing is stored.
+// Nothing waits for animationend. The turn listens to click only: the pager eats the click that ends a drag, so a swipe never turns.
 import { modelSvg } from './shapes.js';
 
 export const HALF_MS = 225;
@@ -19,7 +19,12 @@ function el(tag, cls, text) {
   return node;
 }
 
-export function modelCard(model, lang) {
+// A click on one of these is theirs, never a turn (a term, a fold, a button in the text).
+const OWN = 'button, a, summary, details, input, select, textarea, [data-no-turn]';
+
+// surface: the whole card of the deck, so that a tap anywhere on it turns, its edge and its hint line too.
+// onTurn: called at every turn; the deck uses it to put its once-only hint away.
+export function modelCard(model, lang, { surface, onTurn } = {}) {
   const L = (l) => l[lang] || l.en;
   const host = el('div', 'fc mc');
   let side = 'front';
@@ -27,9 +32,12 @@ export function modelCard(model, lang) {
   seq += 1;
   const id = `mc-${seq}`;
 
-  const button = (label) => {
-    const b = el('button', 'fc-turn mc-turn');
+  // The small turn sign beside the name: muted, no box, no line. It is a real button for the keyboard and the reader.
+  const sign = (label) => {
+    const b = el('button', 'mc-turn');
     b.type = 'button';
+    b.setAttribute('aria-label', label);
+    b.addEventListener('click', () => turn(true));
     const ns = 'http://www.w3.org/2000/svg';
     const ico = document.createElementNS(ns, 'svg');
     ico.setAttribute('viewBox', '0 0 24 24');
@@ -38,8 +46,7 @@ export function modelCard(model, lang) {
     const p = document.createElementNS(ns, 'path');
     p.setAttribute('d', 'M4 12c0-3 3.6-5 8-5s8 2 8 5-3.6 5-8 5M15 14l-3 3 3 3');
     ico.append(p);
-    b.append(ico, document.createTextNode(label));
-    b.addEventListener('click', (e) => { e.stopPropagation(); turn(true); });
+    b.append(ico);
     return b;
   };
 
@@ -50,16 +57,18 @@ export function modelCard(model, lang) {
     title.tabIndex = -1;
     f.setAttribute('role', 'group');
     f.setAttribute('aria-labelledby', title.id);
+    const top = el('div', 'mc-top');
+    top.append(title, sign(L(which === 'front' ? TXT.turn : TXT.back)));
     if (which === 'front') {
       const pic = el('div', 'mc-pic');
       pic.innerHTML = modelSvg(model, lang); // our own drawing from our own data; every label is escaped in shapes.js
-      f.append(title, pic, button(L(TXT.turn)));
+      f.append(top, pic);
     } else {
       const dl = el('dl', 'mc-parts');
       for (const [term, means] of model.parts) dl.append(el('dt', '', L(term)), el('dd', '', L(means)));
       const work = el('div', 'mc-work');
       work.append(el('h3', 'mc-work-title', L(TXT.work)), el('p', '', L(model.work)));
-      f.append(title, dl, work, el('p', 'mc-by', L(model.by)), button(L(TXT.back)));
+      f.append(top, dl, work, el('p', 'mc-by', L(model.by)));
     }
     return f;
   }
@@ -76,6 +85,7 @@ export function modelCard(model, lang) {
   function turn(focus) {
     if (busy) return;
     busy = true;
+    if (onTurn) onTurn();
     side = side === 'front' ? 'back' : 'front';
     if (reduced()) { show('fc-fade', focus); return; }
     host.firstChild.classList.add('fc-out');
@@ -83,7 +93,7 @@ export function modelCard(model, lang) {
   }
 
   host.append(face('front'));
-  // A tap anywhere on the card turns it too. The pager swallows the click that ends a swipe, and a text selection is no tap.
-  host.addEventListener('click', () => { if (!String(getSelection())) turn(false); });
+  // A tap anywhere on the card turns it. A tap on a button, term or fold, or one that ends a text selection, does not.
+  (surface || host).addEventListener('click', (e) => { if (!e.target.closest(OWN) && !String(getSelection())) turn(false); });
   return host;
 }
