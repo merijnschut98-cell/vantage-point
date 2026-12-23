@@ -4,10 +4,10 @@ const L = (nl, en) => ({ nl, en });
 
 export const MODELS = [
   {
-    id: 'strategy.value.disciplines', // no lesson yet: the strategy subject is being designed
+    id: 'pm.strategy.disciplines.triangle', // the lesson is in the strategy proposal, not written yet
     shape: 'triangle',
     name: L('Waardedisciplines', 'Value disciplines'),
-    by: L('Naar Michael Treacy en Fred Wiersema, 1993', 'After Michael Treacy and Fred Wiersema, 1993'),
+    by: L('Naar Michael Treacy en Fred Wiersema, 1993. Veel gebruikt, weinig getest.', 'After Michael Treacy and Fred Wiersema, 1993. Widely used, little tested.'),
     alt: L('Driehoek met drie hoeken. Het gekleurde vlak reikt ver naar operational excellence en blijft bij de andere twee op de lijn goed genoeg.', 'Triangle with three corners. The coloured area reaches far towards operational excellence and stays at the good-enough line for the other two.'),
     draw: {
       corners: [L('Operational excellence', 'Operational excellence'), L('Customer intimacy', 'Customer intimacy'), L('Product leadership', 'Product leadership')],
