@@ -1074,3 +1074,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | term check Engineering group 1 (7 modules) | sonnet | 65 | 27.6 min | 114k | 120 hints, 12 definitions, 17 sentences; in review |
 | 2026-12-23 | term check Engineering group 4 (7 modules) | sonnet | - | - | - | 98 hints, 7 definitions, about 12 sentences; in review |
 | 2026-12-23 | bullet graph and second axis | sonnet | 31 | 29.8 min | 202k | 125 existing charts unchanged; in opus review |
+| 2026-12-23 | term check Engineering group 3 (7 modules) | sonnet | 49 | 32.6 min | 362k | about 113 hints, 15 terms; in review |
