@@ -227,7 +227,7 @@ export default {
       close: '“I will show the number large, with last month’s position beside it.”',
       why: 'A bullet graph judges with a target and bands, and there are none yet. The number with last month is fine for now, but leaves open what is good. An average as target fixes whatever happens to be going on.',
     }),
-    q('b20', 'charts', 4, 'mislead', 'So always give the numbers.', {
+    q('b20', 'charts', 4, 'mislead', 'But there too the difference looks bigger, as experiments by Correll and others (2020) showed.', {
       chart: 'perf.dashboards.test.solved',
       q: 'Below this line a colleague writes: “The axis starts at 90.” Tomorrow the slide goes to senior management. Is that enough?',
       options: [

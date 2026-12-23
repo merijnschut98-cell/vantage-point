@@ -227,7 +227,7 @@ export default {
       close: '“Ik zet het cijfer groot in beeld, met de stand van vorige maand erbij.”',
       why: 'Een bulletgrafiek oordeelt met een doel en banden; die zijn er nog niet. Het cijfer met vorige maand is goed voor nu, maar laat de vraag liggen wat goed is. Een gemiddelde als doel legt vast wat nu toevallig gebeurt.',
     }),
-    q('b20', 'charts', 4, 'mislead', 'Noem dus altijd de getallen.', {
+    q('b20', 'charts', 4, 'mislead', 'Maar ook daar oogt het verschil groter, bleek uit proeven van Correll en anderen (2020).', {
       chart: 'perf.dashboards.test.solved',
       q: 'Onder deze lijn schrijft een collega: “De as begint bij 90.” Morgen gaat de dia naar de directie. Is dat genoeg?',
       options: [
