@@ -1,12 +1,34 @@
-# Every film page and figure, only when one of them or what shows them changes: it is slow.
+# Every film page and figure, only when something they load changes: it is slow.
 name: Film and figure sweeps
 on:
   push:
     paths:
+      # what is swept
       - src/content/courses/films/**
       - src/content/courses/figures/**
-      - src/ui/film.js
-      - src/ui/figure.js
+      # the app: each sweep group first boots it, and the figure steps use its frame code and styles
+      - index.html
+      - styles.css
+      - brand/tokens.css
+      - src/app.js
+      - src/i18n.js
+      - src/core/**
+      # only the number, and it changes with every push
+      - '!src/core/version.js'
+      - src/ui/**
+      - src/content/*.js
+      - src/content/courses/aliases.js
+      - src/content/courses/banklist.js
+      - src/content/courses/index.js
+      - src/content/courses/validate.js
+      - src/content/courses/validatebank.js
+      - src/content/courses/maps/**
+      # the script and what it imports or reads
+      - e2e/smoke.mjs
+      - e2e/micro.mjs
+      - e2e/serve.mjs
+      - e2e/workers.mjs
+      - e2e/fixtures/**
       - .github/workflows/sweeps.yml
   workflow_dispatch:
 permissions:
