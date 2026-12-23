@@ -545,7 +545,7 @@ export default {
           q: 'Het bbp stijgt, ook na aftrek van de prijsstijging. Wat kan daarachter schuilgaan? Kies alle juiste.',
           kind: 'all',
           hint: 'Zoek wat mis kan gaan zonder dat het totaal daalt.',
-          options: ['Dat de lucht viezer is geworden', 'Dat de meeste mensen erop achteruitgingen', 'Dat de extra uitgaven door files kwamen', 'Dat er minder voor de markt is gemaakt', 'Dat bedrijven samen minder toevoegden'],
+          options: ['Dat de lucht viezer is geworden', 'Dat de meeste mensen erop achteruitgingen', 'Dat de extra uitgaven door files kwamen', 'Dat er minder voor de markt is gemaakt', 'Dat de productie van bedrijven kromp'],
           answers: ['Dat de lucht viezer is geworden', 'Dat de meeste mensen erop achteruitgingen', 'Dat de extra uitgaven door files kwamen'],
           why: 'Lucht, verdeling en files kunnen ongemerkt slechter worden. Minder productie of verkoop zou het bbp juist omlaag duwen.',
         },
