@@ -14,6 +14,13 @@ function isCumulative(prev, next) {
   return b === a || b.startsWith(`${a} `);
 }
 
+// A screen that listens closes the microphone when the app goes to the background. Returns the way to stop watching.
+export function onAppHidden(fn) {
+  const on = () => { if (document.visibilityState === 'hidden') fn(); };
+  document.addEventListener('visibilitychange', on);
+  return () => document.removeEventListener('visibilitychange', on);
+}
+
 const FATAL = new Set(['not-allowed', 'service-not-allowed', 'network', 'audio-capture', 'language-not-supported']);
 export const isFatalSpeechError = (code) => FATAL.has(code);
 
