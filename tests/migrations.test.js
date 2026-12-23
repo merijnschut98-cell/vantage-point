@@ -193,3 +193,13 @@ test('the size limit is added once, by name, and only if it is missing', () => {
   assert.equal(sql.match(/alter table/g).length, 1);
   assert.deepEqual(problems(read('migrations/20261221000100_progress_state_size.sql')), []);
 });
+
+// A write is guarded by updated_at, which only a live trigger renews and no migration creates.
+test('the progress check stops when the trigger that renews updated_at is not there', () => {
+  const sql = flat(read('checks/progress.sql'));
+  assert.match(sql, /'hard_stops_pass',[^']*?and k\.updated_at_renewed, 'checks'/);
+  assert.ok(sql.includes("'updated_at_renewed', k.updated_at_renewed"), 'not among the checks');
+  assert.ok(sql.includes("exists ( select 1 from pg_trigger t where t.tgrelid = 'public.progress'::regclass and t.tgname = 'progress_touch' "
+    + "and t.tgenabled in ('o', 'a') and t.tgtype = 23 and t.tgqual is null and t.tgattr::text = '') as updated_at_renewed"), 'another condition');
+  assert.ok(sql.includes("'function', pg_get_functiondef(tgfoid)"), 'the function is not shown');
+});
