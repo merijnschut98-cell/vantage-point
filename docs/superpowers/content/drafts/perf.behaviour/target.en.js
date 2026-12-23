@@ -265,7 +265,7 @@ export default {
           number: 8,
           tolerance: 0.1,
           unit: 'percentage points',
-          hint: 'Subtract the old repeat rate from the new one; both are counted per hundred restored outages.',
+          hint: 'Look at what is asked: percentage points, not percent. Which two percentages do you set side by side?',
           why: 'From 6% to 14% is a rise of 14 − 6 = 8 percentage points. (In relative terms that is a rise of about 133%, which is why you say “points” to be clear.)',
         },
       ],
@@ -433,7 +433,7 @@ export default {
           number: 66.7,
           tolerance: 0.5,
           unit: '%',
-          hint: 'Divide the drop by last year’s count, not by this year’s.',
+          hint: 'A percentage is always a share of something. Which number do you compare with here when you say something has fallen?',
           why: '120 − 40 = 80 fewer reports; 80 / 120 = 0.667, a fall of about 66.7%.',
         },
         {

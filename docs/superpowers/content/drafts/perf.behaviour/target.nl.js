@@ -265,7 +265,7 @@ export default {
           number: 8,
           tolerance: 0.1,
           unit: 'procentpunt',
-          hint: 'Trek het oude terugkeerpercentage af van het nieuwe; beide zijn geteld per honderd verholpen storingen.',
+          hint: 'Let op wat er gevraagd wordt: procentpunten, niet procenten. Welke twee percentages zet je naast elkaar?',
           why: 'Van 6% naar 14% is een stijging van 14 − 6 = 8 procentpunt. (Relatief is dat een stijging van zo’n 133%, daarom zeg je “procentpunt” om duidelijk te zijn.)',
         },
       ],
@@ -433,7 +433,7 @@ export default {
           number: 66.7,
           tolerance: 0.5,
           unit: '%',
-          hint: 'Deel de daling door het aantal van vorig jaar, niet door dat van dit jaar.',
+          hint: 'Een percentage is altijd een deel van iets. Met welk getal vergelijk je hier, als je zegt dat iets gedaald is?',
           why: '120 − 40 = 80 meldingen minder; 80 / 120 = 0,667, een daling van zo’n 66,7%.',
         },
         {
