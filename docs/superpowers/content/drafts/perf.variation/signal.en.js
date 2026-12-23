@@ -1,5 +1,5 @@
 // perf.variation (English, draft): topic V1 Signal and noise, four levels: every number moves, reading a chart with limits, signals and noise in the review (with the rule for red), a team that looks at red differently.
-// All companies and numbers are made up. Limits are read, not calculated; the one exception is the old question signals r0.
+// All companies and numbers are made up. Limits are read, not calculated.
 export default {
   lessons: [
     {
@@ -42,18 +42,12 @@ export default {
         },
         {
           id: 'row',
-          title: 'The row first, then this week',
+          title: 'The line first, then this week',
           teach: [
             'Put the weeks in a line, in time order, before you say anything about the last one. The line shows which values are ordinary for this number. One figure, or two side by side, does not show that.',
           ],
           why: ['Without the line, every difference from last week looks as big as any other. With it you see whether such a gap happens often.'],
           simpler: ['Think of a child’s height. One measurement says little. With a few years of marks on the doorframe you can see whether the child is really shooting up now.'],
-          pictures: [
-            {
-              id: 'perf.variation.normal.row',
-              alt: 'Above, week 20 alone at 83 percent; below, the same week as the last of twenty weeks that lie between 82 and 88.',
-            },
-          ],
           ask: ['r2', 'r3'],
         },
         {
@@ -68,6 +62,12 @@ export default {
             kind: 'worked',
             text: 'Made-up example. The plant manager says: “86 last week, 83 this week. What went wrong?” You put twenty weeks in a line. On-time delivery lies between 82 and 88 percent. In four earlier weeks it was 83 or lower. So 83 is nothing new for this plant. You can honestly say: I see nothing unusual yet.',
           },
+          pictures: [
+            {
+              id: 'perf.variation.normal.row',
+              alt: 'Above, week 20 alone at 83 percent; below, the same week as the last of twenty weeks that lie between 82 and 88.',
+            },
+          ],
           ask: ['r4', 'c1'],
         },
       ],
@@ -145,13 +145,13 @@ export default {
           kind: 'best',
           q: 'A team leader asks: “83 this week, 86 last week. Do I need to act?” What is the best first answer?',
           options: [
-            '“Let me first put a few months side by side.”',
+            '“Let me first put a few months in a line.”',
             '“Yes, three points down is too much to leave.”',
             '“No, a few percent is just chance.”',
             '“That depends on who was working that week.”',
           ],
-          answer: '“Let me first put a few months side by side.”',
-          close: '“Yes, three points down is too much to leave.”',
+          answer: '“Let me first put a few months in a line.”',
+          close: '“No, a few percent is just chance.”',
           why: 'Without the line you do not know whether this is ordinary. A yes or no from two figures is a guess, and looking for a name skips the question.',
         },
       ],
@@ -219,7 +219,7 @@ export default {
           title: 'Two rules for a signal',
           teach: [
             'Rule one: a point outside the limits is a signal. Below, in the top chart, week 17 lies under the lower limit, with a ring and the words “outside the limits”. Something probably happened that week that is not part of normal work.',
-            'Rule two: eight weeks in a row on the same side of the average is a signal too, even within the limits. In the bottom chart weeks 13 to 20 sit above it: the bracket “eight above the average”. Some plants use seven or nine; follow the plant’s rule. On a run chart, with the median as its middle line, people count six. See “Seeing the data: check sheet, Pareto and run chart”.',
+            'Rule two: eight weeks in a row on the same side of the average is a signal too, even within the limits. In the bottom chart weeks 13 to 20 sit above it: the bracket “eight above the average”. Some plants use seven or nine; follow the plant’s rule.\n\nA run chart is a different chart: it has no limits, and its middle line is the median, the middle value. There a run often counts from six. See “Seeing the data: check sheet, Pareto and run chart”.',
           ],
           why: [
             'A stable process rarely goes outside the limits. When it does, something special is probably behind it.',
@@ -241,13 +241,13 @@ export default {
           id: 'request',
           title: 'How to ask for the chart',
           teach: [
-            'Most clients have no such chart. A quality engineer or data analyst can make it. Ask for the weekly values in order, at least about twenty if they exist, limits from the moving range (the difference from one week to the next; he knows how), and the period they come from.',
+            'Most clients have no such chart. A quality engineer or data analyst can make it. Ask for an XmR chart, also called an I-MR chart: the weekly values in order, at least about twenty if they exist, with limits from the moving range (the difference from one week to the next). Also ask which weeks the limits come from.',
           ],
           why: ['Ask precisely and you get a chart you can work with. You do not have to calculate the limits yourself.'],
           simpler: ['Think of a photo for an insurance claim. You do not just say “take a picture”; you also say from which side, when and how many. Then you get something useful.'],
           example: {
             kind: 'worked',
-            text: 'Made-up example. You email the analyst: “Can you put the last twenty weeks of on-time delivery in order, with limits from the moving range? Please say which weeks the limits come from. If there are fewer weeks, note that they are provisional.”',
+            text: 'Made-up example. You email the analyst: “Can you make an XmR chart of on-time delivery: the last twenty weeks in order, with limits from the moving range? Please say which weeks the limits come from. If there are fewer weeks, note that they are provisional.”',
           },
           ask: ['r3', 'c1'],
         },
@@ -267,7 +267,7 @@ export default {
         {
           q: 'A chart of on-time delivery has limits at 77 and 93. This week is at 79. The weeks lie around the average. What do you read?',
           options: [
-            'Nothing, because limits can be trusted after a year of weeks',
+            'Nothing, because limits need a full year before you can trust them',
             'A signal, because 79 is below this plant’s average',
             'A signal, because 79 is the lowest week in a long time',
             'No signal: 79 is within the limits and there is no long run',
@@ -327,25 +327,24 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Match each line or mark on the chart with its meaning.',
+          q: 'Match what you see in the chart with what it means.',
           pairs: [
             ['Long dashed line', 'The average'],
             ['Dotted lines', 'The upper and lower limits'],
-            ['Ring around a point', 'A point outside the limits'],
-            ['Bracket over weeks', 'A run on one side'],
+            ['One point below the lower dotted line', 'A signal, even if it is just one week'],
+            ['Eight points in a row on one side', 'A signal, even between the limits'],
           ],
-          why: 'The middle line is the average, the dotted lines are the limits, and the ring and bracket mark the two kinds of signal.',
+          why: 'The middle line is the average and the dotted lines are the limits. A point outside and a run of eight are the two signals. What a ring points at is in the legend of each chart.',
         },
         {
           kind: 'order',
           q: 'A client wants to know whether a number has changed, but has no chart. Put the steps in order.',
           items: [
-            'Ask the analyst for the weekly values and limits',
-            'Check whether a point is outside the limits',
-            'Then check whether there is a run of eight',
+            'Ask the analyst for a chart with limits',
+            'Read the chart with the two rules',
             'Say what you see in one sentence',
           ],
-          why: 'The chart has to exist first. Then you check the two rules, and only then do you say something.',
+          why: 'The chart has to exist first. Only then can you use the two rules, and only then do you say something.',
         },
       ],
       situation: {
@@ -390,7 +389,7 @@ export default {
           title: 'Two questions, four decisions',
           teach: [
             'A red-green board compares one point with a target. That mixes two questions: is it good enough (the target), and has anything changed (a signal)? Donald Wheeler’s Understanding Variation (1993) brings the control chart from the shop floor to management numbers, as a process behaviour chart. Reading one is in the lesson “Reading a chart with limits”.',
-            'Together the two questions give four outcomes. No signal and good enough: do nothing, within normal variation. No signal, not good enough: improvement project. A signal, good enough: find the cause, and keep what went well. A signal, not good enough: find the cause and improvement project. With every signal, check the count first.',
+            'Together the two questions give four outcomes. No signal and good enough: note it, no action. No signal, not good enough: improvement project. A signal, good enough: find the cause, keep or fix it. If things got better, keep what helped; if they got worse, fix what went wrong. A signal, not good enough: find the cause and improvement project. With every signal, check the count first.',
           ],
           why: ['The answers to the two questions can differ: a week can be red and still nothing special.', 'A set decision for each outcome stops the review from starting over at every red.'],
           simpler: [
@@ -423,19 +422,19 @@ export default {
           id: 'redday',
           title: 'The rule for red: right away',
           teach: [
-            'This is how you handle a red number. One serious case, such as a safety incident, is always looked into, red or not. During the shift and at the daily board: write the reason next to the missed hour or day, while people still know it and someone can still help.',
+            'This is how you handle a red number. One serious case, such as a safety incident, is always looked into, red or not. If someone could get hurt now, go straight to the supervisor on the floor.\n\nDuring the shift and at the daily board: write the reason next to the missed hour or day, while people still know it and someone can still help.',
             'One missed day does not start a search for causes. A reason that keeps coming back becomes an action with an owner. If a weekly or monthly KPI has an agreed action line and the line is crossed, do what was agreed.',
           ],
-          why: ['Some things cannot wait: someone hurt, or an hour that can still be saved.', 'The daily board stays short, and only a returning reason gets real attention.'],
-          simpler: ['For a fire you ring straight away. A stuck drawer you note. If it happens every day, someone arranges a new one. An agreed line is a promise you keep.', null],
+          why: ['Today people still know why the hour was missed. Next week it is guesswork.', 'The daily board stays short, and only a returning reason gets real attention.'],
+          simpler: ['Think of a drawer that sticks. Once is worth a note. If it sticks every day, someone arranges a new drawer. A missed hour works the same way.', null],
           ask: ['r5'],
         },
         {
           id: 'redweek',
           title: 'The rule for red: weekly numbers',
           teach: [
-            'For any other weekly or monthly KPI, and when the line is not crossed: first ask whether there is a signal. Signal: check the count first, then look for the cause in the work. No signal: the note reads “within normal variation, no action this week”. No chart with limits yet, or fewer than about ten weeks: the note reads “too early to tell”, with the name of who arranges the chart and the date you look again.',
-            'If the level is not good enough, with or without a signal, it goes to an improvement project. So every red still has an action or a note. For checking the count, see the lesson “Two systems, two numbers”.',
+            'For any other weekly or monthly KPI, and when the line is not crossed: first ask whether there is a signal. Signal: check the count first, then look for the cause in the work. No signal: the note reads “within normal variation, no action this week”. No chart with limits yet, or fewer than about ten points (weeks, or months for a monthly KPI): the note reads “too early to tell”, with the name of who arranges the chart and the date you look again.',
+            'If the level is not good enough, with or without a signal, it goes to an improvement project. The level is the average over the weeks, not this one week. So every red still has an action or a note. For checking the count, see the lesson “Two systems, two numbers”.',
           ],
           why: [
             'Each outcome has its own next step, so nobody has to make something up on the spot to look busy.',
@@ -477,12 +476,15 @@ export default {
       said: 'What you hear in projects: “Before anyone explains this week, is it a signal or just a normal week for this process?”',
       recall: [
         {
-          q: 'A weekly KPI has an average of 85 and an average moving range of 4.0. What is its upper natural process limit?',
-          number: 95.64,
-          tolerance: 0.1,
-          unit: '',
-          hint: 'Multiply the average moving range by the XmR scaling factor, then add the result to the average.',
-          why: '2.66 × 4.0 = 10.64; 85 + 10.64 = 95.64.',
+          q: 'Two plants deliver 85 percent on time on average. Plant A jumps about 2 points from week to week, plant B about 6. This week both are at 78. Where is that a signal first?',
+          options: [
+            'At B, because its number goes up and down the most',
+            'At A, because its limits lie closer to the 85',
+            'At both, because 78 is just as far below the average',
+            'At neither, because one week does not make a run',
+          ],
+          answer: 'At A, because its limits lie closer to the 85',
+          why: 'The limits follow from the average moving range. Small jumps give narrow limits, so at A 78 falls outside them. At B such a week is ordinary noise.',
         },
         {
           q: 'Weekly values stay inside the natural process limits, but the average is below target. What does that call for?',
@@ -538,12 +540,12 @@ export default {
           q: 'A monthly number is red. There is no chart with limits yet and there are six months of values. What do you note?',
           options: [
             '“Too early to tell”, with who makes the chart and when you look',
-            '“Within normal variation”, since six months is a row',
+            '“Within normal variation”, since six months is enough',
             '“Signal”, since the number is red and nobody can explain it',
             '“Action: the team pays more attention until next month”',
           ],
           answer: '“Too early to tell”, with who makes the chart and when you look',
-          why: 'Without limits you cannot say whether it is noise. The rule asks for a name and a date, so the question does not just sit.',
+          why: 'Six months is only six points, and without limits you cannot say whether it is noise. The rule asks for a name and a date, so the question does not just sit.',
         },
         {
           q: 'Halfway through the year a team changes its way of working for good and the weeks move up. What do you do with the limits?',
@@ -560,8 +562,8 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'A weekly number with no action line is red and there is a signal. Put the steps of the rule for red in order.',
-          items: ['Ask whether there is a signal', 'With a signal, check the count first', 'Then look for the cause in the work'],
+          q: 'A weekly number with no action line is red. It turns out to be a signal. Put the steps of the rule for red in order.',
+          items: ['Look in the chart for a signal', 'Check that the count is right', 'Look for the cause in the work'],
           why: 'First find out whether there is something to look for, then whether the number is right, and only then the cause.',
         },
         {
@@ -570,7 +572,7 @@ export default {
           pairs: [
             ['A safety incident, number not red', 'Always look into it'],
             ['Action line crossed', 'Do what was agreed'],
-            ['No signal, level fine', 'Note it and do nothing'],
+            ['No signal, level fine', 'Note it, no action'],
             ['Level not good enough', 'Send it to an improvement project'],
           ],
           why: 'Serious cases come first, an agreement is kept, noise is noted and left, and a level that is too low is a project.',
@@ -645,7 +647,7 @@ export default {
           title: 'Start with one number',
           teach: [
             'Do not start with the whole board. Pick one number that is often red and whose weeks are in the system. Have the analyst put limits on it. Keep the group’s red-green report beside it, so nobody has to give anything up.',
-            'Give the boss a better question instead of “why red?”: “Is this a signal, and if not, is the level good enough?” He can keep the same curiosity.',
+            'Give the boss a better question instead of “why red?”: “Is this a signal, and if not, is the level good enough?” He still discusses a serious case or a crossed action line at once.',
           ],
           why: ['One number you can do well. Ten at once brings arguments about the charts instead of the work.', 'A question the boss can ask himself survives after you have left.'],
           simpler: ['Someone who wants to eat differently does not redo the whole kitchen. One meal changed, for a few weeks, then the next. That way he notices what it brings.', null],
@@ -657,9 +659,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Made-up example. The chart shows twelve weeks of on-time delivery: average 83, upper limit about 90 and lower limit about 76, provisional because there are few weeks. The nine rings point at the weeks below the target of 85, so red. Yet no point is outside the limits and there is no long run. The director has asked for an explanation of every red week.',
+            text: 'Made-up example. The chart shows twelve weeks of on-time delivery: average 83, upper limit about 90 and lower limit about 76, provisional because there are few weeks. The axis starts at 70, not at zero. The nine rings point at the weeks below the target of 85, so red. Yet no point is outside the limits and there is no long run. The director has asked for an explanation of every red week.',
             ask: 'What do you tell him, without making him look a fool?',
-            reveal: 'Nine red weeks, and still no signal: every explanation was about noise. That is no fault of the people who explained. But 83 is not good enough against a target of 85, so that is an improvement project, not a weekly explanation. Put it as a question: what would have to change to get higher?',
+            reveal: 'Nine red weeks, and still no signal. So there is no reason to look for a separate cause for each week. But 83 is not good enough against a target of 85, so that is an improvement project, not a weekly explanation. Put it as a question: what would have to change to get higher?',
           },
           ask: ['r1', 'c0'],
         },
@@ -667,7 +669,7 @@ export default {
           id: 'face',
           title: 'Nobody loses face',
           teach: [
-            'Do not say: “you have been explaining noise all along.” People did their best with the board they had. Offer the chart as a new tool, and give the boss the credit for the new question. Talk it over with him alone first.',
+            'Talk your plan over with your project lead first, and agree who has the conversation. Then speak to the boss alone, not in the review.\n\nDo not say: “you have been explaining noise all along.” People did their best with the board they had. Offer the chart as a new tool, and let the boss ask the new question himself.',
           ],
           why: ['Someone who feels made a fool of defends his old way of working instead of trying the new one.'],
           simpler: ['Say you show someone a shorter route. Tell him he has driven the long way like a fool for years and he stops listening. Say there is a new road now and he tries it.'],
@@ -677,7 +679,7 @@ export default {
           id: 'dispute',
           title: 'What experts dispute',
           teach: [
-            'Experts do not agree on everything. Wheeler holds that the limits work even when the figures are not bell-shaped. Khakifirooz and colleagues (2021) say the degree of skew does matter for false alarms. There is no agreement on how many weeks you need, from five or six up to twenty or more. And on the run: seven, eight or nine.',
+            'Experts do not agree on everything. Wheeler holds that the limits work even when the figures are not bell-shaped. Khakifirooz and colleagues (2021) advise other limits or another chart for figures that clearly differ from that shape. Wrong limits can give false alarms. There is no agreement on how many weeks you need, from five or six up to twenty or more. And on the run: seven, eight or nine.',
           ],
           why: ['A critical statistician knows this debate. Saying yourself what is still open is more credible than acting as if it is all settled.'],
           simpler: ['Specialists disagree about exactly how to do it. About the core they agree: first see what a number usually does before you react.'],
@@ -687,7 +689,7 @@ export default {
           id: 'evidence',
           title: 'Honest about the evidence',
           teach: [
-            'In a sample of 30 English hospital trusts, 6 percent of the charts in board papers showed the role of chance (Schmidtke and colleagues, 2017). In a trial with 16 hospitals, use of control charts rose about as much with training as without (2024). That boards then decide better has not been shown.',
+            'In a sample of 30 English hospital trusts, 6 percent of the charts in board papers showed the role of chance (Schmidtke and colleagues, 2017). In a trial with 16 hospitals, use of control charts rose about as much with training as without (Schmidtke and colleagues, 2024). That trial was too small to rule out a difference. Neither study looked at whether boards then decide better.',
           ],
           why: ['You promise no more than you can deliver. You say what the chart does: separate noise from signal.'],
           simpler: ['You know raincoats keep water out. Whether someone in a coat walks the right way more often is another matter. It is the same with this chart.'],
@@ -700,9 +702,9 @@ export default {
           q: 'A leader keeps asking for an explanation of every red number, though it brings little. Why is this so stubborn?',
           options: [
             'The team likes to talk about its own numbers each week',
-            'The question is compulsory in every quality system',
+            'It is the quickest way to find the real cause',
             'Asking feels like grip, and an explanation always turns up',
-            'A chart with limits cannot solve that by itself',
+            'He does not know the formula, so he goes on asking',
           ],
           answer: 'Asking feels like grip, and an explanation always turns up',
           why: 'Both asking and answering feel useful. So explaining the statistics does not change it on its own.',
@@ -736,12 +738,12 @@ export default {
           q: 'A statistician asks what is still open about these charts. What do you name? Choose all the correct answers from the list.',
           options: [
             'How many weeks you need',
-            'How much skew the limits can take',
+            'Whether the limits suit figures that are not bell-shaped',
             'Whether a row must be in time order',
             'How many weeks in a row make a signal',
             'Whether limits come from the process itself',
           ],
-          answers: ['How many weeks you need', 'How much skew the limits can take', 'How many weeks in a row make a signal'],
+          answers: ['How many weeks you need', 'Whether the limits suit figures that are not bell-shaped', 'How many weeks in a row make a signal'],
           why: 'Specialists differ on the number of weeks, the shape of the spread and the length of a run. Time order and limits from the process itself are the core of the method.',
         },
         {
@@ -750,7 +752,7 @@ export default {
             'That training in the charts surely improves decisions',
             'That hospital research shows decisions become better',
             'They split noise from signal; better decisions are unproven',
-            'That the charts prove it, though you lack the studies',
+            'That they work well in hospitals, so here as well',
           ],
           answer: 'They split noise from signal; better decisions are unproven',
           why: 'The hospital studies looked at use of the charts, not at decisions. Say what you know and no more.',
@@ -775,13 +777,13 @@ export default {
         },
       ],
       situation: {
-        scene: 'Made-up situation. A director of three plants has every red week explained each month. For plant A you have twelve weeks of on-time delivery: average 83, limits about 76 and 90, target 85, nine red weeks, no signal. The limits are provisional.',
+        scene: 'Made-up situation. A director of three plants has every red week explained each month. For plant A you have twelve weeks of on-time delivery: average 83, limits about 76 and 90, target 85, nine red weeks, no signal. The limits are provisional. You agreed with your project lead that you will have the conversation.',
         ask: 'What do you say to the director, alone?',
-        model: 'You watch closely, and I want to build on that. Look at these twelve weeks: nine reds, but nothing outside the limits and no long run. Those weeks differ by chance. What does count: an average of 83 is too low for your target of 85. Shall we change the question to: is this a signal, and if not, is it good enough? We try it on this one number.',
+        model: 'You watch closely, and I want to build on that. Look at these twelve weeks: nine reds, but nothing outside the limits and no long run. So I see no sign of anything special in any one of those weeks. What does count: an average of 83 is too low for your target of 85. Shall we change the question to: is this a signal, and if not, is it good enough? We try it on this one number.',
         rubric: ['Gives the director credit for his attention', 'Explains noise and level with the figures', 'Proposes a small trial with the new question'],
         pushback: {
           lines: ['If I stop probing, they will think I don’t care.', 'Go on, prove that this works better.'],
-          model: 'Then keep probing, but differently: at once on a signal, and on the level with an improvement project. It has not been shown that boards decide better this way, and I will say that honestly. What I can show is which weeks you need not look for an explanation for. After a few months we judge together whether it helps you.',
+          model: 'Then keep probing, but differently: at once on something serious or a signal, and on the level with an improvement project. It has not been shown that boards decide better this way, and I will say that honestly. What I can show is which weeks you need not look for an explanation for. After a few months we judge together whether it helps you.',
           rubric: ['Takes the worry about commitment seriously', 'Is honest about what has not been proven', 'Agrees a time to judge it together'],
         },
       },

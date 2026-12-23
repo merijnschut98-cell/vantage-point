@@ -13,7 +13,7 @@ const refs = (avg, hi, lo, name = L('average', 'gemiddelde')) => [{ role: 'avera
 export default {
   // perf.variation.normal: the same week, alone and at the end of twenty
   'perf.variation.normal.row': {
-    kind: 'chart', type: 'line', title: L('83 percent, alone and in the line', '83 procent, alleen en in de rij'),
+    kind: 'chart', type: 'line', title: L('83 is nothing new in this line', '83 is niet nieuw in deze rij'),
     panels: [
       { title: L('One week', 'Eén week'), x: { from: 20, title: L('Week') }, axis, series: [s([83])], marks: [{ at: [1], label: L('this week', 'deze week') }] },
       { title: L('The same week, last of twenty', 'Dezelfde week, als laatste van twintig'), x: week, axis, series: [s(noise)], marks: [{ at: [20], label: L('this week', 'deze week') }] },
@@ -22,7 +22,7 @@ export default {
 
   // perf.variation.readchart: only noise
   'perf.variation.readchart.noise': {
-    kind: 'chart', type: 'line', title: L('20 weeks, first 12 set the limits', '20 weken, eerste 12 voor de grenzen'), x: week, axis, refs: refs(85, 93, 77), series: [s(noise)],
+    kind: 'chart', type: 'line', title: L('Only noise, all between the limits', 'Alleen ruis, alles tussen de grenzen'), x: week, axis, refs: refs(85, 93, 77), series: [s(noise)],
   },
   // perf.variation.readchart: the two signals, same lines
   'perf.variation.readchart.signals': {
@@ -39,8 +39,8 @@ export default {
     cols: [L('good enough', 'goed genoeg'), L('not good enough', 'niet goed genoeg')],
     rows: [L('no signal', 'geen signaal'), L('a signal', 'wel signaal')],
     cells: [
-      [L('do nothing', 'niets doen'), L('improvement project', 'verbeterproject')],
-      [L('find the cause, and keep what went well', 'oorzaak zoeken, en houden wat goed ging'), L('find the cause and improvement project', 'oorzaak zoeken en verbeterproject')],
+      [L('note it, no action', 'noteren, geen actie'), L('improvement project', 'verbeterproject')],
+      [L('find the cause, keep or fix it', 'oorzaak zoeken, houden of herstellen'), L('find the cause and improvement project', 'oorzaak zoeken en verbeterproject')],
     ],
   },
   // perf.variation.signals: ten weeks, target on the average line
@@ -51,7 +51,7 @@ export default {
 
   // perf.variation.culture: many red weeks, no signal
   'perf.variation.culture.red': {
-    kind: 'chart', type: 'line', title: L('Twelve weeks of on-time delivery', 'Twaalf weken levering op tijd'), x: week, axis, refs: refs(83, 90, 76),
+    kind: 'chart', type: 'line', title: L('Nine red weeks, no signal', 'Negen rode weken, geen signaal'), x: week, axis, refs: refs(83, 90, 76),
     series: [s([84, 82, 80, 85, 86, 82, 83, 81, 85, 84, 80, 84])],
     marks: [{ at: [1, 2, 3, 6, 7, 8, 10, 11, 12], label: L('below the target of 85', 'onder het doel van 85') }],
   },

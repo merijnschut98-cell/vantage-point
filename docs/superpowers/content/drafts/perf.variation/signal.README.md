@@ -20,7 +20,7 @@ Average and limits: average, plus and minus 2.66 times the average moving range 
 ## Choices for the reviewer
 
 - **The rule for red** is taught in full in `signals` (two parts), not in `perf.dashboards.board`, which is not written yet. Four other modules refer to it; `perf.dashboards.board` part 2 should use the same words. No link to that lesson for now.
-- **`signals`** keeps the pre-question and recall 0 to 3 word for word, and its terms. Recall 0 is the one calculation in the module (proposal, section 3). Recall 3 in Dutch has a key that is clearly the shortest; it is the live text, left as it is.
+- **`signals`** keeps the pre-question and recall 0 to 3 word for word, and its terms. Recall 0 is no longer the old sum but a tap question on the same concept (two plants, small and large jumps), so the module has no calculation; at wiring, add `pm.perform.signals#r0` to `tests/fixtures/micro-retyped-slots.json` (reason in proposal, section 3). Recall 3 in Dutch has a key that is clearly the shortest; it is the live text, left as it is.
 - **`readchart`** has four parts, not five: "a point outside" and "eight in a row" are one part, so that the picture of both signals is on the screen where each rule is taught.
 - **Pictures:** `readchart` has two (noise; the two signals) instead of one with three panels.
 - **Evidence:** Schmidtke 2017 and the 2024 trial were checked through search summaries, not the papers. Khakifirooz et al. (2021) through a secondary source. The reviewer should look them up or ask for a weaker claim.
