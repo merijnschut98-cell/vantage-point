@@ -327,8 +327,12 @@ test('no room for the copy: the switch does not happen and nothing is lost', asy
   assert.deepEqual(texts(w.app.state), ['secret of A']);
   assert.deepEqual(texts(load(w.store)), ['secret of A']);
   assert.deepEqual(w.server.writes, []);
+  assert.equal(w.app.state.settings.syncOn, false, 'B is signed out');
+  assert.equal(w.store.getItem('sb-x-auth-token'), null);
   w.store.full = false;
   await w.reload();
+  assert.equal(w.asked.length, 1, 'no question again without a new sign-in');
+  await w.signIn(B);
   assert.equal(w.asked.length, 2);
 });
 
@@ -339,6 +343,8 @@ test('no room to store an "add": the device stays with A, in memory too', async 
   w.store.setItem = (k, v) => { if (k === KEY) throw new Error('QuotaExceededError'); setItem(k, v); };
   assert.equal(await w.signIn(B), 'failed');
   assert.equal(ownerOf(w.app.state), A);
+  assert.equal(w.app.state.settings.syncOn, false, 'B is signed out');
+  assert.equal(w.store.getItem('sb-x-auth-token'), null);
   await w.syncer.syncNow();
   assert.deepEqual(w.server.writes, []);
 });

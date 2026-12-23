@@ -333,9 +333,11 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
     // Read again: the state may have moved while the question was open.
     const s = getState();
     const known = from !== '' && from !== UNKNOWN;
-    if (hasProgress(s) && !isStored(s) && (answer === 'fresh' || known) && !keepAside(store, s, now())) { say('whoseFailed'); return 'failed'; }
+    // Nothing has changed then, and the other account does not stay signed in on top of it.
+    const giveUp = async () => { await off(); say('whoseFailed'); return 'failed'; };
+    if (hasProgress(s) && !isStored(s) && (answer === 'fresh' || known) && !keepAside(store, s, now())) return giveUp();
     const ok = answer === 'fresh' ? await startOver(email) : claim(email, true) || (write(s), false);
-    if (!ok) { say('whoseFailed'); return 'failed'; }
+    if (!ok) return giveUp();
     if (answer === 'add') await sync();
     return answer;
   }
