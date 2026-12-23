@@ -1908,7 +1908,7 @@ export default {
      "id": "letters",
      "title": "Vier letters, één pagina",
      "teach": [
-      "OGSM, in het onderwerp cascade in één regel genoemd, is een plan op één pagina. O is de Objective, G de Goals, S de Strategies en M de Measures. Samen beantwoorden ze vier vragen: wat willen we, hoe weten we het, welke weg nemen we en wie doet wat?",
+      "OGSM, in het onderwerp Doelen door de organisatie in één regel genoemd, is een plan op één pagina. O is de Objective, G de Goals, S de Strategies en M de Measures. Samen beantwoorden ze vier vragen: wat willen we, hoe weten we het, welke weg nemen we en wie doet wat?",
       "OGSM is een praktijkmethode, en waar het vandaan komt is onduidelijk: bronnen noemen sturen op doelstellingen (MBO), Japanse autofabrikanten en Procter & Gamble. De Nederlandse auteurs van Businessplan op 1 A4 (2012) herleiden het tot MBO. Wij vonden geen collegiaal getoetst onderzoek naar OGSM zelf. Gebruik het als werkwijze, niet als bewezen recept."
      ],
      "why": [
@@ -2214,7 +2214,7 @@ export default {
      "id": "lower",
      "title": "Een niveau lager",
      "teach": [
-      "Een afdeling kan een Strategy van de pagina erboven als eigen Objective nemen en een eigen pagina schrijven. Dat is het idee achter hoshin kanri, dat niveau 3 van het onderwerp cascade volledig behandelt: de middelen van het ene niveau worden de doelen van het volgende.\n\nLaat de afdeling antwoorden, zoals in catchball, voor de pagina vaststaat."
+      "Een afdeling kan een Strategy van de pagina erboven als eigen Objective nemen en een eigen pagina schrijven. Dat is het idee achter hoshin kanri, dat niveau 3 van het onderwerp Doelen door de organisatie volledig behandelt: de middelen van het ene niveau worden de doelen van het volgende.\n\nLaat de afdeling antwoorden, zoals in catchball, voor de pagina vaststaat."
      ],
      "why": [
       "Zo blijft de zichtlijn: elke lagere pagina kan de regel erboven aanwijzen die ze dient. Het antwoord laat zien wat het niveau erboven niet zag."
@@ -2414,7 +2414,7 @@ export default {
      "title": "Drie one-pagers",
      "teach": [
       "Een OGSM beantwoordt: wat kiezen we en wie doet wat? Een strategy map (Kaplan en Norton, 2004) beantwoordt: welke doelen leiden tot welke, van mens en proces, via de klant, tot geld? De strategy map leer je in de les Strategiekaarten en de verbanden toetsen van de module Indicatoren die sturen. Een A3 voor probleemoplossing neemt één probleem: huidige situatie, doel, oorzaken, tegenmaatregelen, plan en opvolging.",
-      "De X-matrix uit het onderwerp cascade is een vierde vorm. Hij koppelt meerjaren- en jaardoelen, prioriteiten, cijfers en eigenaren op één blad, en past bij een fabriek die doelen al over meerdere afdelingen doorvertaalt."
+      "De X-matrix uit het onderwerp Doelen door de organisatie is een vierde vorm. Hij koppelt meerjaren- en jaardoelen, prioriteiten, cijfers en eigenaren op één blad, en past bij een fabriek die doelen al over meerdere afdelingen doorvertaalt."
      ],
      "why": [
       "Elke pagina is om een andere vraag gebouwd. Gebruik je de ene voor de andere, dan blijft die vraag open, hoe netjes het blad ook oogt.",
@@ -2951,7 +2951,7 @@ export default {
      "id": "cycle",
      "title": "Vaak een kwartaal",
      "teach": [
-      "Veel organisaties stellen OKR’s voor een kwartaal, drie maanden, en kijken dan terug: wat hebben we gehaald, en wat nemen we mee? De gids van Google beschrijft OKR’s per jaar én per kwartaal.\n\nHet onderwerp over de cascade geldt ook hier: de OKR van een team moet laten zien wat het doet voor het doel erboven."
+      "Veel organisaties stellen OKR’s voor een kwartaal, drie maanden, en kijken dan terug: wat hebben we gehaald, en wat nemen we mee? De gids van Google beschrijft OKR’s per jaar én per kwartaal.\n\nWat je leerde bij het onderwerp Doelen door de organisatie geldt ook hier: de OKR van een team moet laten zien wat het doet voor het doel erboven."
      ],
      "why": [
       "Een jaar is lang om te ontdekken dat een keuze verkeerd was. Drie maanden is kort genoeg om bij te sturen en lang genoeg om iets te bewegen."
@@ -4371,7 +4371,7 @@ export default {
      "title": "Naast het dagritme",
      "teach": [
       "Tier-overleggen, die bij de module Ritme en overleg horen, pakken de problemen van vandaag. De WIG-sessie werkt aan één verandering. Ons advies: houd de agenda’s apart en hang de sessie aan een moment dat er al is. Volgt het dagoverleg het doel al goed, voeg dan alleen de weektoezegging toe.",
-      "Een hoshin-doorbraak (onderwerp cascade) wordt over niveaus heen gekozen, met catchball. Een WIG kan het deel van het team daarin zijn. De auteurs zeggen ook dat de top team-WIG’s mag afkeuren, maar niet dicteren."
+      "Een hoshin-doorbraak (onderwerp Doelen door de organisatie) wordt over niveaus heen gekozen, met catchball. Een WIG kan het deel van het team daarin zijn. De auteurs zeggen ook dat de top team-WIG’s mag afkeuren, maar niet dicteren."
      ],
      "why": [
       "In één agenda wint de ellende van vandaag meestal elke keer. Een tweede kopie van hetzelfde bord geeft alleen extra werk.",
@@ -4596,7 +4596,7 @@ export default {
      "id": "blame",
      "title": "Het bord als schandpaal",
      "teach": [
-      "Een scorebord moet een team laten zien of zijn gok werkt. Gebruik je het om te beschamen, dan kan het veilige doelen en mooie cijfers uitlokken. Dat is de waarschuwing van Campbell (1979, module Gedrag en prikkels): hoe meer een cijfer bepaalt wat mensen overkomt, hoe meer het wordt verbogen. Kluger en DeNisi vonden dat feedback minder goed werkt naarmate de aandacht meer naar de persoon gaat.",
+      "Een scorebord moet een team laten zien of zijn gok werkt. Gebruik je het om te beschamen, dan kan het veilige doelen en mooie cijfers uitlokken. Dat is de waarschuwing van Campbell (1979; meer daarover hoort bij de module Gedrag en prikkels): hoe meer een cijfer bepaalt wat mensen overkomt, hoe meer het wordt verbogen. Kluger en DeNisi vonden dat feedback minder goed werkt naarmate de aandacht meer naar de persoon gaat.",
       "Bij een gemiste toezegging begint het voorbeeld van de auteurs zelf met respect tonen, zegt dan hoe belangrijk iemands bijdrage voor het team is, en vraagt of die volgende week kan inhalen. Ons advies aan leiders: vraag wat in de weg zat voor je vraagt wie."
      ],
      "why": [

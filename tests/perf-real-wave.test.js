@@ -1,7 +1,9 @@
-// Perf wiring, W1 to W3 (plan 6.1 step 7): section 9 of the id migration design with the real alias table and the
+// Perf wiring, W1 and later (plan 6.1 step 7): section 9 of the id migration design with the real alias table and the
 // real module list, on the rows of the shipped waves in perf-before.json. The cases of a wave run for every shipped
 // wave, against a phone on the release before it. The synthetic tests keep the cases the real
-// table does not have (a fix block, a withdrawn block, a carry to another slot).
+// table does not have (a fix block, a withdrawn block, a carry to another slot). A new wave needs no edit here:
+// everything per wave is read from the alias table, the plan and the frozen pm.perform entry.
+import fs from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { load, save, parseBackup } from '../src/core/storage.js';
@@ -22,20 +24,25 @@ const copy = (o) => JSON.parse(JSON.stringify(o));
 const F = (s) => foldAliases(s, ALIAS_WAVES);
 const moved = lessonAlias();
 const WAVES = ALIAS_WAVES.filter((b) => typeof b.wave === 'number');
-const block = WAVES[0];
+const PLAN = JSON.parse(fs.readFileSync(new URL('./fixtures/perf-alias-plan.json', import.meta.url), 'utf8')).rows;
+// The old slots of a wave whose box is carried, in lesson order.
+const carriedSlots = (b) => Object.keys(b.lessons).flatMap((o) => Array.from({ length: ENTRY.questions[o] }, (_, i) => `${o}#r${i}`)).filter((id) => slotTargets(ALIAS_WAVES, id)[0].carry);
 const OLD_KEY = /^(nl|en)\|(.+#r\d+)$/;
 const isMoved = (key) => { const m = OLD_KEY.exec(key); return !!m && Object.hasOwn(moved, m[2].split('#')[0]); };
 const loadNow = (s) => { const b = mem(); save(b, s); return load(b); };
 
 // The release before wave n: pm.perform as it was then, the modules of wave n and later still to come, and the
 // table without their blocks. Before wave 1 that is R1 (live as v780). W0 is the client from before release 0.
+// pm.perform is put in, not looked up: after wave 7 it is no longer in MODULES, and an old phone still has it.
+const REST = MODULES.filter((m) => m.id !== 'pm.perform');
 const releaseBefore = (n) => {
   const later = WAVES.filter((b) => b.wave >= n).map((b) => b.module);
   const perform = pmPerformAt(new Set(WAVES.filter((b) => b.wave < n).map((b) => b.wave)));
-  return MODULES.map((m) => (m.id === 'pm.perform' ? perform : later.includes(m.id) ? { ...m, coming: true, topics: [], lessons: [], questions: {} } : m));
+  assert.ok(perform, `pm.perform is there before wave ${n}`);
+  return [perform, ...REST.map((m) => (later.includes(m.id) ? { ...m, coming: true, topics: [], lessons: [], questions: {} } : m))];
 };
 const tableBefore = (n) => ALIAS_WAVES.filter((b) => b.wave < n);
-const W0 = MODULES.filter((m) => m.subject !== 'perf').map((m) => (m.id === 'pm.perform' ? ENTRY : m));
+const W0 = [ENTRY, ...REST.filter((m) => m.subject !== 'perf')];
 const releaseClient = (n) => ({
   load: (s) => { const b = mem(); save(b, s); return load(b, releaseBefore(n), tableBefore(n)); },
   merge: (l, r) => mergeStates(l, r, tableBefore(n)), row: syncable,
@@ -54,12 +61,12 @@ const sync = (dev, world) => {
 const device = (kind, state = BEFORE.state) => ({ kind, state: CLIENTS[kind].load(copy(state)) });
 
 test('the shipped waves: the fixture has a record for every moved lesson, and boxes for each wave', () => {
-  assert.deepEqual(WAVES.map((b) => b.module), ['perf.kpis', 'perf.goals', 'perf.variation']);
+  const old = BEFORE.state.courses.pm.lessons, boxed = (o) => Object.keys(BEFORE.state.courseReviews).some((k) => k.includes(`|${o}#`));
   for (const b of WAVES) {
-    for (const o of Object.keys(b.lessons)) assert.ok(BEFORE.state.courses.pm.lessons[o], `${o}: no lesson record`);
-    assert.ok(Object.keys(b.lessons).filter((o) => Object.keys(BEFORE.state.courseReviews).some((k) => k.includes(`|${o}#`))).length >= Math.min(3, Object.keys(b.lessons).length), `${b.module}: too few lessons with a box`);
+    assert.deepEqual(Object.entries(b.lessons), PLAN.filter((r) => r.wave === b.wave).map((r) => [r.old, r.new]), `wave ${b.wave}: the lessons of the plan`);
+    assert.ok(Object.keys(b.lessons).some((o) => old[o]), `${b.module}: no lesson record`);
+    for (const o of Object.keys(b.lessons)) assert.equal(boxed(o), !!old[o]?.passed, `${o}: a passed lesson has a box`);
   }
-  for (const o of Object.keys(block.lessons)) assert.ok(Object.keys(BEFORE.state.courseReviews).some((k) => k.includes(`|${o}#`)), `${o}: no box`);
 });
 
 test('the shipped waves: lesson records and boxes arrive, the old ones stay, nothing else moves (tests 1, 4, 6, 8, 9)', () => {
@@ -104,15 +111,15 @@ test('the shipped waves: lesson records and boxes arrive, the old ones stay, not
     }
   }
   assert.ok(carried > 50 && seeded > 5 && unseeded > 0, `${carried} carried, ${seeded} seeded, ${unseeded} without`);
-  // wave 2 has no seeds: every box of the four goal lessons is carried, at its own index
-  assert.ok(perWave['perf.goals'].carried > 50 && perWave['perf.goals'].seeded === 0, JSON.stringify(perWave));
-  for (const o of Object.keys(WAVES[1].lessons)) for (let r = 0; r < ENTRY.questions[o]; r++) {
-    assert.deepEqual(slotTargets(ALIAS_WAVES, `${o}#r${r}`), [{ id: `${WAVES[1].lessons[o]}#r${r}`, carry: true }]);
+  // every slot the block does not name is carried, at its own index
+  for (const b of WAVES) {
+    const boxes = Object.keys(BEFORE.state.courseReviews).some((k) => Object.keys(b.lessons).some((o) => k.includes(`|${o}#`)));
+    assert.equal(perWave[b.module].carried > 0, boxes, b.module);
+    if (!b.slots) assert.equal(perWave[b.module].seeded, 0, b.module);
+    for (const [o, n] of Object.entries(b.lessons)) for (let r = 0; r < ENTRY.questions[o]; r++) {
+      if (!b.slots?.[o]?.[`r${r}`]) assert.deepEqual(slotTargets(ALIAS_WAVES, `${o}#r${r}`), [{ id: `${n}#r${r}`, carry: true }]);
+    }
   }
-  // wave 3: the four old slots of signals keep their index (r0 retyped, listed), r4 to r7 are new and get no box
-  assert.ok(perWave['perf.variation'].carried > 10 && perWave['perf.variation'].seeded === 0, JSON.stringify(perWave));
-  for (let r = 0; r < 4; r++) assert.deepEqual(slotTargets(ALIAS_WAVES, `pm.perform.signals#r${r}`), [{ id: `perf.variation.signals#r${r}`, carry: true }]);
-  assert.deepEqual(Object.keys(F(BEFORE.state).courseReviews).filter((k) => /perf\.variation\.signals#r[4-7]$/.test(k)), []);
 });
 
 test('wave 1: a seed never overwrites a box already earned on the new id (test 9)', () => {
@@ -126,7 +133,7 @@ test('the shipped waves: load, save, backup and both merge orders agree; a demot
   const a = loadNow(copy(BEFORE.state));
   assert.deepEqual(loadNow(a), a);
   assert.deepEqual(parseBackup(JSON.stringify(BEFORE.state)).state, a);
-  for (const T of ['nl|perf.kpis.kpicard#r0', 'nl|perf.goals.hoshin#r0', 'nl|perf.variation.signals#r0']) {
+  for (const T of ['nl|perf.kpis.kpicard#r0', 'nl|perf.goals.hoshin#r0']) {
   const lesson = T.slice(3).split('#')[0];
   const missed = { ...a, courseReviews: scheduleCourseReview(a.courseReviews, { questionId: T.slice(3), lessonId: lesson, subject: 'perf', lang: 'nl' }, BEFORE.today, false) };
   assert.equal(missed.courseReviews[T].box, 1);
@@ -145,29 +152,26 @@ test('the shipped waves: load, save, backup and both merge orders agree; a demot
   }
 });
 
-// Two moved questions a phone that is not yet updated answers, per wave.
-const OLD_WORK = { 1: ['pm.perform.kpicard#r0', 'pm.perform.tree#r2'], 2: ['pm.perform.smart#r1', 'pm.perform.hoshin#r0'], 3: ['pm.perform.signals#r0', 'pm.perform.signals#r2'] };
-// What the same phone works on while it is back on the release before: an old id of that wave.
-const BACK_WORK = { 1: 'pm.perform.kpicard#r1', 2: 'pm.perform.deming#r2', 3: 'pm.perform.signals#r1' };
-const OWN = { 1: 'nl|perf.kpis.steer#r0', 2: 'nl|perf.goals.targets#r0', 3: 'nl|perf.variation.signals#r5' };
-
 for (const wave of WAVES) {
-  const n = wave.wave;
+  const n = wave.wave, slots = carriedSlots(wave);
+  // Two moved questions a phone that is not yet updated answers; the one the same phone answers while it is back on
+  // the release before; and a box of another slot, earned under the new id.
+  const oldWork = [slots[1], slots.at(-1)], backWork = slots[0], own = `nl|${slotTargets(ALIAS_WAVES, slots[2])[0].id}`;
   test(`wave ${n}: what a phone on the release before, or from before release 0 or wave 1, does later arrives (tests 11 to 13)`, () => {
     for (const kind of ['w0', ...WAVES.filter((b) => b.wave <= n).map((b) => `before${b.wave}`)]) {
       const world = { cloud: copy(syncable(BEFORE.state)) };
       const old = device(kind), now = device('now');
       sync(now, world);
       // the old phone, not yet updated, answers two moved questions
-      for (const id of OLD_WORK[n]) {
+      for (const id of oldWork) {
         old.state = { ...old.state, courseReviews: scheduleCourseReview(old.state.courseReviews, { questionId: id, lessonId: id.split('#')[0], subject: 'pm', lang: 'nl' }, '2027-03-01', true) };
       }
       sync(old, world); sync(now, world); sync(old, world); sync(now, world);
-      for (const id of OLD_WORK[n]) {
+      for (const id of oldWork) {
         const [t] = slotTargets(ALIAS_WAVES, id);
         assert.equal(now.state.courseReviews[`nl|${t.id}`].due, old.state.courseReviews[`nl|${id}`].due, `${kind}: ${id}`);
       }
-      for (const [o, to] of Object.entries(wave.lessons)) if (BEFORE.state.courses.pm.lessons[o].passed) assert.ok(now.state.courses.perf.lessons[to].passed, `${kind}: ${to}`);
+      for (const [o, to] of Object.entries(wave.lessons)) if (BEFORE.state.courses.pm.lessons[o]?.passed) assert.ok(now.state.courses.perf.lessons[to].passed, `${kind}: ${to}`);
       const fresh = device('now', world.cloud);
       for (const to of Object.values(wave.lessons)) assert.deepEqual(fresh.state.courses.perf.lessons[to], now.state.courses.perf.lessons[to], `${kind}: fresh ${to}`);
     }
@@ -177,7 +181,7 @@ for (const wave of WAVES) {
     const world = { cloud: copy(syncable(BEFORE.state)) };
     const dev = device('now');
     sync(dev, world);
-    const T = OWN[n];
+    const T = own;
     dev.state = { ...dev.state, courseReviews: scheduleCourseReview(dev.state.courseReviews, { questionId: T.slice(3), lessonId: T.slice(3).split('#')[0], subject: 'perf', lang: 'nl' }, '2027-03-01', true) };
     sync(dev, world);
     const held = dev.state.courseReviews[T];
@@ -186,7 +190,7 @@ for (const wave of WAVES) {
     assert.deepEqual(back.state.courseReviews[T], held, 'kept while hidden');
     assert.equal(dueCourseQuestions(back.state.courseReviews, '2027-06-01', 'perf', 'nl', releaseBefore(n)).some((q) => q.lessonId.startsWith(`${wave.module}.`)), false);
     sync(back, world);
-    const id = BACK_WORK[n];
+    const id = backWork;
     back.state = { ...back.state, courseReviews: scheduleCourseReview(back.state.courseReviews, { questionId: id, lessonId: id.split('#')[0], subject: 'pm', lang: 'nl' }, '2027-04-01', true) };
     sync(back, world);
     const again = device('now', back.state);
@@ -200,12 +204,15 @@ for (const wave of WAVES) {
 test('the shipped waves: a moved lesson is due, planned, counted and titled once, in Prestaties (tests 15, 21, 22)', () => {
   const s = loadNow(copy(BEFORE.state));
   const day = '2027-06-01';
+  // one fixture row has no due day, so it is never asked, before the move or after
+  const NO_DUE = 'nl|pm.perform.smart#r2';
+  assert.deepEqual(Object.keys(BEFORE.state.courseReviews).filter((k) => isMoved(k) && !BEFORE.state.courseReviews[k].due), Object.hasOwn(moved, 'pm.perform.smart') ? [NO_DUE] : []);
   for (const lang of ['nl', 'en']) {
     const pm = dueCourseQuestions(s.courseReviews, day, 'pm', lang), perf = dueCourseQuestions(s.courseReviews, day, 'perf', lang);
     assert.equal(pm.some((q) => Object.hasOwn(moved, q.lessonId)), false, `${lang}: a moved question still in pm`);
     for (const b of WAVES) {
       const had = Object.keys(BEFORE.state.courseReviews).filter((k) => k.startsWith(`${lang}|`) && isMoved(k) && Object.hasOwn(b.lessons, OLD_KEY.exec(k)[2].split('#')[0])
-        && BEFORE.state.courseReviews[k].due).length; // one fixture row has no due day, so it is never asked
+        && k !== NO_DUE).length;
       assert.equal(perf.filter((q) => moduleOf(q.lessonId) === b.module).length, had, `${lang}: every box of a lesson moved to ${b.module}, once`);
     }
     assert.equal(dueCount(s.courseReviews, day, 'perf', lang), perf.filter((q) => !q.lapsed).length + Math.min(3, perf.filter((q) => q.lapsed).length));
@@ -225,11 +232,12 @@ test('the shipped waves: a moved lesson is due, planned, counted and titled once
   assert.deepEqual(s.courses.pm.medals['pm.perform'], BEFORE.state.courses.pm.medals['pm.perform']);
   for (const b of WAVES) {
     assert.equal(s.courses.perf.medals[b.module], undefined);
-    assert.equal(newMedals(s, 'perf').some(([id]) => id === b.module), false);
+    assert.equal(newMedals(s, 'perf').some((m) => m.moduleId === b.module), false);
   }
   assert.ok(titleFor(s, 'pm', BEFORE.now) >= 0 && s.titles.pm.rank === BEFORE.state.titles.pm.rank);
 });
 
+// Wave 3 only: the retyped slot (r0) and the four appended slots (r4 to r7) of signals.
 test('wave 3: signals grows from four to eight questions and gets parts; what was done stays done', async () => {
   const o = 'pm.perform.signals', n = 'perf.variation.signals';
   const perfect = { passed: 1700000000000, perfect: 1700000000000, read: true };

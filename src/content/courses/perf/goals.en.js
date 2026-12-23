@@ -4596,7 +4596,7 @@ export default {
      "id": "blame",
      "title": "The board as a pillory",
      "teach": [
-      "A scoreboard is meant to help a team see whether its bet works. Used to shame, it can invite safe goals and pretty numbers. That is Campbell’s warning (1979, module Behaviour and incentives): the more a number decides what happens to people, the more it gets bent. Kluger and DeNisi found that feedback works less well the more it turns attention to the person.",
+      "A scoreboard is meant to help a team see whether its bet works. Used to shame, it can invite safe goals and pretty numbers. That is Campbell’s warning (1979; more on that belongs to the module Behaviour and incentives): the more a number decides what happens to people, the more it gets bent. Kluger and DeNisi found that feedback works less well the more it turns attention to the person.",
       "For a missed promise, the authors’ own example starts by showing respect, then says how much the person’s part matters to the team, and asks them to catch up next week. Our advice for leaders: ask what got in the way before asking who."
      ],
      "why": [

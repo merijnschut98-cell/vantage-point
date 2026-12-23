@@ -22,8 +22,8 @@ const COMING = PERF.filter(isComing); // four; perf.data is open since D2, perf.
 const TODAY = '2026-12-23';
 // perf.data as it will be once wired: live, with two lessons.
 const LIVE = ['perf.data.collect.basis', 'perf.data.trust.basis'];
-// Performance as it was at R1, with perf.kpis, perf.goals and perf.variation still to come: the cases that need exactly one open module.
-const R1 = MODULES.map((m) => (['perf.kpis', 'perf.goals', 'perf.variation'].includes(m.id) ? { ...m, coming: true, topics: [], lessons: [], questions: {}, comingTopics: m.topics.map(({ id, title }) => ({ id, title })) } : m));
+// Performance as it was at R1, with every module but perf.data still to come: the cases that need exactly one open module.
+const R1 = MODULES.map((m) => (m.subject === 'perf' && m.id !== 'perf.data' && !m.coming ? { ...m, coming: true, topics: [], lessons: [], questions: {}, comingTopics: m.topics.map(({ id, title }) => ({ id, title })) } : m));
 const oneLive = R1.map((m) => (m.id === 'perf.data' ? { ...m, coming: false, comingTopics: undefined, topics: undefined, lessons: LIVE, questions: {} } : m));
 const progressFor = (modules = MODULES, lang = 'nl') => mapProgress(defaultState(), 'perf', perf, translator(lang), modules);
 const groups = (svg) => [...svg.matchAll(/<g class="map-place[^"]*"[^>]*>/g)].map((m) => m[0]);

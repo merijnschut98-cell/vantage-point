@@ -49,7 +49,7 @@ export default {
           id: 'cycle',
           title: 'Vaak een kwartaal',
           teach: [
-            'Veel organisaties stellen OKR’s voor een kwartaal, drie maanden, en kijken dan terug: wat hebben we gehaald, en wat nemen we mee? De gids van Google beschrijft OKR’s per jaar én per kwartaal.\n\nHet onderwerp over de cascade geldt ook hier: de OKR van een team moet laten zien wat het doet voor het doel erboven.',
+            'Veel organisaties stellen OKR’s voor een kwartaal, drie maanden, en kijken dan terug: wat hebben we gehaald, en wat nemen we mee? De gids van Google beschrijft OKR’s per jaar én per kwartaal.\n\nWat je leerde bij het onderwerp Doelen door de organisatie geldt ook hier: de OKR van een team moet laten zien wat het doet voor het doel erboven.',
           ],
           why: [
             'Een jaar is lang om te ontdekken dat een keuze verkeerd was. Drie maanden is kort genoeg om bij te sturen en lang genoeg om iets te bewegen.',
