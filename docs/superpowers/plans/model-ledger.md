@@ -988,3 +988,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | blind answers, behaviour and data tests | sonnet | 2 | 0.4 min | 96k | 58 of 59 right, 1 item changed |
 | 2026-12-23 | draft practice test perf.dashboards (16 charts) | sonnet | 47 | 10.6 min | 128k | in review |
 | 2026-12-23 | re-review practice test perf.rhythm, blind | sonnet | 26 | 2.6 min | 212k | 33 of 34 right, 5 small texts, approved |
+| 2026-12-23 | blind answers, dashboards test | sonnet | 17 | 0.5 min | 93k | 38 of 38 right; 11 chart items did not need the chart |
