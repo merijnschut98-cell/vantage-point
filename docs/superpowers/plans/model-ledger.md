@@ -1017,3 +1017,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review of the perf wiring plan | fable | 105 | 22.5 min | 230k | build after fixes: 11 Important, 8 Minor, tried with the real old client |
 | 2026-12-23 | app update, tasks 1 to 3 (list, test server, worker) | sonnet | 17 | 9.6 min | 153k | 2629 pass, no deviations, in review |
 | 2026-12-23 | wiring plan corrected after its review | sonnet | 20 | 3.4 min | 206k | all 19 points in, 18 tasks |
+| 2026-12-23 | perf.kpis drafts pass the app validator (33 to 0) | sonnet | - | - | - | in review |
