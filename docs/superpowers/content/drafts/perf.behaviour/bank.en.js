@@ -107,7 +107,7 @@ export default {
         'More patients are back on the ward again within a week'
       ],
       answer: 'More patients are back on the ward again within a week',
-      why: 'A perverse incentive encourages the opposite of what you wanted. Patients who come back soon point to worse care. More early discharges shows that the reward works, and a shorter stay could be good or bad.'
+      why: 'A perverse incentive encourages the opposite of what you wanted. Patients who come back soon point to worse care. More early discharges show that the reward works, and a shorter stay could be good or bad.'
     },
     {
       id: 'b7',
@@ -332,7 +332,7 @@ export default {
       options: [
         'A lot: the crew wants to end the month as high as it can',
         'Little: one more meter brings no extra money this month',
-        'Nothing gets done, as the crew will stop for the rest of the month',
+        'Nothing more, as the crew will stop for the rest of the month',
         'It now makes the crew pick the quickest jobs first'
       ],
       answer: 'Little: one more meter brings no extra money this month',
@@ -384,14 +384,14 @@ export default {
         lesson: 'perf.behaviour.recognise',
         quote: 'If you solve something, say it happened because they reported it.'
       },
-      q: 'A packing crew often reported that the sealing machine kept jamming. The manager has had it replaced and asks you what he had best say with it. What do you advise?',
+      q: 'A packing crew often reported that the sealing machine kept jamming. The manager has had it replaced and asks you what he can best say about it. What do you advise?',
       options: [
         '“With this new machine the backlog can now go quickly.”',
         '“Management invests in you, and that may well be said.”',
         '“The maintenance team saw that the old one was worn out.”',
-        '“You kept on reporting it, so now there is another one.”'
+        '“You kept on reporting it, so now it has been replaced.”'
       ],
-      answer: '“You kept on reporting it, so now there is another one.”',
+      answer: '“You kept on reporting it, so now it has been replaced.”',
       why: 'This way people see that reporting gets results. The other lines turn it into a demand or self-praise, or give the credit to someone else.'
     },
     {
@@ -428,7 +428,7 @@ export default {
         '“It can’t be the bonus, as that ended a while ago now.”'
       ],
       answer: '“It may also be the stopping. In one factory it was.”',
-      why: 'In one factory output fell below the old level after a one-day cash reward. That fits here, though it proves nothing about this crew. “Lazy” is a verdict reached without asking anything.'
+      why: 'In one factory output fell below the old level after a one-day cash reward. Here the bonus ran for a month, so it may apply, but it is no proof. “Lazy” is a verdict reached without asking anything.'
     },
     {
       id: 'b24',
@@ -595,7 +595,7 @@ export default {
       q: 'A department head at the client keeps making remarks about your appearance. You want to act on it. Where do you go?',
       options: [
         'To the supervisor on the floor, who needs to hear about this',
-        'To the client’s director, because he is that man’s boss',
+        'To the client’s director, as the department head reports there',
         'To a colleague at the client, asking to keep it quiet',
         'To your project lead or your own firm’s confidential adviser'
       ],
@@ -613,12 +613,12 @@ export default {
       q: 'Acid is leaking from a drum across the floor. Operator Milan says: “I’ll throw a cloth on it, no need to tell anyone.” What do you do?',
       options: [
         'Help him to stop the leak first and then report it together',
-        'Keep him and others away and alert first aid and supervisor',
+        'Keep everyone back and alert the first-aiders and supervisor',
         'First phone your own project lead and wait for what he says',
         'First ask him whether his name may go with the report'
       ],
-      answer: 'Keep him and others away and alert first aid and supervisor',
-      why: 'This is an emergency: someone can get hurt. Milan too keeps away, cloth and all, and so do you. Tell him you are raising the alarm. Repairing, waiting or talking about his name first costs time.'
+      answer: 'Keep everyone back and alert the first-aiders and supervisor',
+      why: 'This is an emergency: someone can get hurt. You and Milan both keep clear, cloth or no cloth. Tell him you are raising the alarm. Stopping the leak yourself is dangerous, and waiting or talking about his name first costs time.'
     },
     {
       id: 'b34',

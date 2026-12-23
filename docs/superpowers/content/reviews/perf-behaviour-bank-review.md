@@ -642,3 +642,89 @@ en:
 - `bank.README.md`: 37 items, new split and kinds, closest pairs (b7, b17, b31, b35 rows are wrong now).
 - New and changed sources are listed per item; all quotes occur in the lessons, nl and en.
 - At wiring, the old b24 to b28 leave `pm.perform` (retired there), as the README says.
+
+## Re-review 1
+
+23 Dec, fix commit 8b70f804. Drafts not changed.
+
+### Verdict
+
+Approved for wiring. All 12 Important and 21 Minor findings are solved in nl and en. Nothing Important or blocking is left; 7 Minor text fixes below, several of them in wording this review or the first one let through.
+
+### Blind test
+
+6 of the 35 choice items were answered before any key was seen: 5 matched. b19 differed: I chose asking the manager whether the crew can steer the delivery time, which is the `close`; the key is asking the bakers. The other 29 are **not blind**: the new key had already replaced the old one when I first opened it. Answered on their merits afterwards, they all matched, except b19 again. So this round adds little blind evidence; the first review's blind test predates the replacements.
+
+### Author's deviations
+
+- b16 "zowat de helft": accepted. "ongeveer de helft" would make the key more than 15 percent longer than the other options; "zo'n helft" was not good Dutch.
+- b13 why: better than the proposed text.
+- b30 why ("iemand" for "hij"): accepted.
+- b34 why: accepted; it fits the four keys and both wrong options.
+- b33 why: rightly adds that the learner keeps away too, but the wording needs the fix below.
+
+### Checks
+
+- Replacements against the lesson questions: none returns a question with the same trap and key. b31 keys the last step of the `askred` order question (come back, also without news), in a new scene with new traps; acceptable. b27, b28 and b35 test lesson rules that lesson questions touch, with other keys or traps.
+- b11: the mirror is gone. b33: key and order (keep away, then alert; project lead later) are right and safe.
+- Charts b7, b8, b12, rendered at 320 px, nl and en, light: nothing overlaps or leaves the frame, and none gives the answer away without the options being judged.
+- b23: a month-long bonus may carry the finding, since the key and why say "may" and "one day", and the lesson itself applies it to a temporary bonus.
+
+### Remaining (all Minor)
+
+b33 (the en option occurs twice: option and answer; the why lists repairing as only a loss of time, and "met doek en al" reads as if Milan leaves with it):
+
+- **en** b33 option and answer
+  - Old: `Keep him and others away and alert first aid and supervisor`
+  - New: `Keep everyone back and alert the first-aiders and supervisor`
+- **nl** b33 why
+  - Old: `Ook Milan blijft weg, met doek en al, en jij ook. Zeg hem dat je waarschuwt. Zelf repareren, wachten of eerst over zijn naam praten kost tijd.`
+  - New: `Jij en Milan blijven allebei uit de buurt, met of zonder doek. Zeg hem dat je waarschuwt. Zelf dichtmaken is gevaarlijk, en wachten of eerst over zijn naam praten kost tijd.`
+- **en** b33 why
+  - Old: `Milan too keeps away, cloth and all, and so do you. Tell him you are raising the alarm. Repairing, waiting or talking about his name first costs time.`
+  - New: `You and Milan both keep clear, cloth or no cloth. Tell him you are raising the alarm. Stopping the leak yourself is dangerous, and waiting or talking about his name first costs time.`
+
+b12 ("Vraag hoe melden nu voelt" is clipped Dutch; option and answer):
+
+- **nl** b12 option and answer
+  - Old: `Vraag hoe melden nu voelt.`
+  - New: `Vraag hoe het melden nu voelt.`
+
+b23 ("Dat past hier" says a little more than a one-day finding carries):
+
+- **nl** b23 why
+  - Old: `Dat past hier, al bewijst het niets over deze ploeg.`
+  - New: `Hier liep de bonus een maand, dus het kan, maar een bewijs is het niet.`
+- **en** b23 why
+  - Old: `That fits here, though it proves nothing about this crew.`
+  - New: `Here the bonus ran for a month, so it may apply, but it is no proof.`
+
+b6 (verb number):
+
+- **nl** b6 why
+  - Old: `Meer vroege ontslagen laat zien`
+  - New: `Meer vroege ontslagen laten zien`
+- **en** b6 why
+  - Old: `More early discharges shows`
+  - New: `More early discharges show`
+
+b18 ("Nothing gets done" does not answer what the scheme still does):
+
+- **en** b18 option
+  - Old: `Nothing gets done, as the crew will stop for the rest of the month`
+  - New: `Nothing more, as the crew will stop for the rest of the month`
+
+b21 (unnatural English; "another one" sounds like an extra machine; the key occurs twice):
+
+- **en** b21 q
+  - Old: `what he had best say with it`
+  - New: `what he can best say about it`
+- **en** b21 option and answer
+  - Old: `so now there is another one.`
+  - New: `so now it has been replaced.`
+
+b32 (the stem gives the department head no gender):
+
+- **en** b32 option
+  - Old: `To the client’s director, because he is that man’s boss`
+  - New: `To the client’s director, as the department head reports there`

@@ -107,7 +107,7 @@ export default {
         'Meer patiënten komen binnen een week weer terug op de afdeling'
       ],
       answer: 'Meer patiënten komen binnen een week weer terug op de afdeling',
-      why: 'Een verkeerde prikkel lokt het tegenovergestelde uit van wat je wilde. Patiënten die snel terugkomen, wijzen op slechtere zorg. Meer vroege ontslagen laat zien dat de beloning werkt, en korter liggen kan goed of slecht zijn.'
+      why: 'Een verkeerde prikkel lokt het tegenovergestelde uit van wat je wilde. Patiënten die snel terugkomen, wijzen op slechtere zorg. Meer vroege ontslagen laten zien dat de beloning werkt, en korter liggen kan goed of slecht zijn.'
     },
     {
       id: 'b7',
@@ -209,12 +209,12 @@ export default {
       chart: 'perf.behaviour.test.buses',
       q: 'Een busbedrijf zet sinds kort de gemelde gebreken per chauffeur op een ranglijst, de minste bovenaan. De garagechef laat je deze cijfers zien. Wat zeg je?',
       options: [
-        '“Misschien wordt er minder gemeld. Vraag hoe melden nu voelt.”',
+        '“Misschien wordt er minder gemeld. Vraag hoe het melden nu voelt.”',
         '“Waarschijnlijk zijn de bussen beter: er zijn minder gebreken.”',
         '“Misschien repareert de garage slechter. Begin bij de monteurs.”',
         '“Misschien helpt een bonus voor chauffeurs die blijven melden.”'
       ],
-      answer: '“Misschien wordt er minder gemeld. Vraag hoe melden nu voelt.”',
+      answer: '“Misschien wordt er minder gemeld. Vraag hoe het melden nu voelt.”',
       why: 'Minder meldingen en meer pech samen wijzen eerder op stilte dan op betere bussen. De ranglijst maakt melden duur, dus daar vraag je naar. Een bonus op meldingen maakt er een nieuwe wedstrijd van.'
     },
     {
@@ -428,7 +428,7 @@ export default {
         '“Dat kan de bonus niet zijn, want die is al een tijdje voorbij.”'
       ],
       answer: '“Het kan ook door het stoppen komen. In één fabriek was dat zo.”',
-      why: 'In één fabriek zakte de productie na een geldbeloning van een dag onder het oude niveau. Dat past hier, al bewijst het niets over deze ploeg. “Gemakzuchtig” is een oordeel zonder dat je iets hebt nagevraagd.'
+      why: 'In één fabriek zakte de productie na een geldbeloning van een dag onder het oude niveau. Hier liep de bonus een maand, dus het kan, maar een bewijs is het niet. “Gemakzuchtig” is een oordeel zonder dat je iets hebt nagevraagd.'
     },
     {
       id: 'b24',
@@ -618,7 +618,7 @@ export default {
         'Hem eerst vragen of zijn naam bij de melding erbij mag'
       ],
       answer: 'Hem en anderen weghouden en bhv en chef waarschuwen',
-      why: 'Dit is een noodgeval: iemand kan gewond raken. Ook Milan blijft weg, met doek en al, en jij ook. Zeg hem dat je waarschuwt. Zelf repareren, wachten of eerst over zijn naam praten kost tijd.'
+      why: 'Dit is een noodgeval: iemand kan gewond raken. Jij en Milan blijven allebei uit de buurt, met of zonder doek. Zeg hem dat je waarschuwt. Zelf dichtmaken is gevaarlijk, en wachten of eerst over zijn naam praten kost tijd.'
     },
     {
       id: 'b34',

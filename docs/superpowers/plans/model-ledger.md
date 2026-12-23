@@ -983,3 +983,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | fix practice test perf.behaviour | sonnet | 19 | 2.6 min | 171k | in re-review |
 | 2026-12-23 | re-review practice test perf.data | sonnet | 35 | 3.9 min | 236k | approved after 4 small texts |
 | 2026-12-23 | fix practice test perf.rhythm | sonnet | 21 | 2.1 min | 207k | in re-review |
+| 2026-12-23 | re-review practice test perf.behaviour | sonnet | 28 | 2.8 min | 201k | approved after 7 small texts; not blind |
