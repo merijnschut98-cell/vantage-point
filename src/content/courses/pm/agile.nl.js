@@ -127,7 +127,7 @@ export default {
             'Processen en tools boven mensen en samenwerking',
           ],
           answer: 'Werkende software boven uitgebreide documentatie',
-          why: 'Het is een van de vier waarden. De andere drie draaien waarden om: het manifest zet steeds het linkerdeel voorop. Documentatie heeft volgens de slotzin ook waarde, maar werkende software weegt zwaarder.',
+          why: 'Het is een van de vier waarden. De andere drie draaien waarden om: het manifest zet steeds het linkerdeel voorop. Documentatie heeft volgens de slotzin ook waarde, maar werkende software weegt zwaarder. Het manifest ontstond in Snowbird, een skioord in Utah. Drie dagen in de bergen en dan vier waarden: dat haalt niet elke heidag.',
         },
         {
           q: 'Wat is het grootste risico van de watervalaanpak bij software?',
