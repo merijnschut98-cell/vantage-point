@@ -25,7 +25,7 @@ export function stackCard(app, { moduleId, lessonId, title, place = '', done = 0
         type: 'button', class: 'stack-top today-go',
         onclick: (e) => { const btn = e.currentTarget; btn.disabled = true; enableOnFail(btn, onOpen ? onOpen() : null); },
       },
-      stackScene(moduleId, lessonId),
+      sceneImg('stack-scene', moduleId, lessonId),
       h('span', { class: 'stack-body' },
         h('span', { class: 'stack-text' },
           place ? h('span', { class: 'stack-place' }, place) : null,
@@ -34,11 +34,12 @@ export function stackCard(app, { moduleId, lessonId, title, place = '', done = 0
         ring(fraction, { size: 48, label: `${done}/${total}` })))));
 }
 
-// The stack's painting: the lesson's, else the module's, else the mountain; when all fail the image goes (alt is empty).
-function stackScene(moduleId, lessonId) {
+// A lesson's painting (the stack, the start screen): the lesson's, else the module's, else the mountain;
+// when all fail the image goes (alt is empty).
+export function sceneImg(cls, moduleId, lessonId, attrs = {}) {
   const chain = [...new Set([sceneFor(moduleId, lessonId), sceneFor(moduleId), FALLBACK_SCENE])];
   let n = 0;
-  const img = h('img', { class: 'stack-scene', src: chain[0], alt: '', width: 960, height: 640 });
+  const img = h('img', { class: cls, src: chain[0], alt: '', width: 960, height: 640, ...attrs });
   img.addEventListener('error', () => { n += 1; if (n < chain.length) img.setAttribute('src', chain[n]); else img.hidden = true; });
   return img;
 }

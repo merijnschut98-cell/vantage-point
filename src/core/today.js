@@ -10,7 +10,7 @@ import { upcoming, rehearsalPrompts } from './realweek.js';
 import { baselineDue } from './programme.js';
 import { challengePrompt } from './share.js';
 import { dayKey } from './progress.js';
-import { courseTodayPick } from './course.js';
+import { nextLessonPick, nextCourseLesson, resumeLesson, lastWorkedIn, lessonStarted } from './course.js';
 
 function seedOf(s) {
   let h = 2166136261;
@@ -73,21 +73,37 @@ const practisedToday = (state, subject, today) => (subject === 'speak'
   ? (state.history || []).some((e) => dayKey(new Date(e.ts)) === today)
   : ((((state.courses || {})[subject]) || {}).sessions || []).some((x) => x.day === today));
 
-// One compact card per subject: its next step, the reason, whether it was
-// practised today, and one suggestion (the first subject not done today).
-export function startCards(state, today, content, lang, now = Date.now(), modules = MODULES) {
-  const cards = SUBJECTS.filter((s) => isShown(s, modules)).map((subject) => {
-    const done = practisedToday(state, subject, today);
-    if (subject === 'speak') {
-      const p = todayPick(state, today, content, lang, now);
-      return { subject, reason: p.reason, drill: p.prompt.drill, eventText: p.event ? p.event.text : '', done };
-    }
-    return { subject, ...courseTodayPick(state, subject, lang, today, modules), done };
-  });
-  // A subject with nothing to do (reason 'done') is never the suggestion: the one button on the start screen must start something.
-  const pick = Math.max(0, cards.findIndex((c) => !c.done && c.reason !== 'done'));
-  return cards.map((c, i) => ({ ...c, suggested: i === pick }));
+// The one next step of the start screen (design B, 23 Dec): { kind: 'lesson', subject, moduleId, lessonId,
+// part?, started }, { kind: 'drill', subject: 'speak', drill, reason, prompt, event? } or { kind: 'done' }.
+// Which subject: the one he worked in last, as long as it has a next lesson; else today's suggestion (the
+// first subject not practised today that has one, else the first that has one). A course subject's next step
+// is its next lesson, never a recall round or a test. Speaking's is the lesson he left, else today's drill;
+// with every lesson passed and speaking done today there is nothing left to push.
+export function startNext(state, today, content, lang, now = Date.now(), modules = MODULES) {
+  const subjects = SUBJECTS.filter((s) => isShown(s, modules));
+  const lessons = Object.fromEntries(subjects.filter((s) => s !== 'speak').map((s) => [s, nextLessonPick(state, s, lang, today, modules)]));
+  const spoken = resumeLesson(state, 'speak', modules);
+  const speakLesson = spoken ? nextLessonPick(state, 'speak', lang, today, modules) : null;
+  const allPassed = Object.values(lessons).every((x) => !x) && !nextCourseLesson(state, 'speak', modules);
+  const drill = !speakLesson && !(allPassed && practisedToday(state, 'speak', today));
+  const has = (s) => (s === 'speak' ? !!speakLesson || drill : !!lessons[s]);
+  const open = subjects.filter(has);
+  const spokeAt = Math.max(0, ...(state.history || []).map((e) => Number(e.ts) || 0));
+  const worked = (s) => Math.max(lastWorkedIn(state, s, modules), s === 'speak' ? spokeAt : 0);
+  const last = subjects.filter((s) => worked(s) > 0).sort((a, b) => worked(b) - worked(a))[0];
+  const subject = has(last) ? last : open.find((s) => !practisedToday(state, s, today)) || open[0];
+  if (!subject) return { kind: 'done' };
+  const pick = subject === 'speak' ? speakLesson : lessons[subject];
+  if (pick) {
+    const { moduleId, lessonId, part } = pick;
+    return { kind: 'lesson', subject, moduleId, lessonId, part, started: lessonStarted(state, subject, lessonId) };
+  }
+  const p = todayPick(state, today, content, lang, now);
+  return { kind: 'drill', subject, drill: p.prompt.drill, reason: p.reason, prompt: p.prompt, event: p.event };
 }
+
+// Has he done anything yet, anywhere? The tour is offered until then.
+export const neverWorked = (state) => !(state.history || []).length && SUBJECTS.every((s) => !lastWorkedIn(state, s));
 
 // One-shot notices on home, decided once before the screen is drawn, with a
 // single state update (nothing calls setState while rendering): the gentle
@@ -96,11 +112,13 @@ export function startCards(state, today, content, lang, now = Date.now(), module
 export function homeNotices(state, today, { broke = false, onStart = false } = {}) {
   const ui = state.ui || {};
   const showBreak = !!broke && ui.seenBreak !== today && (state.streak || {}).count > 0;
-  const note = onStart && ui.flairNote ? ui.flairNote : null;
+  const note = onStart && ui.flairNote && ui.flairNote.medals > 0 ? ui.flairNote : null;
+  // A line that would say "0 medals" is dropped for good, not kept for a later open.
+  const empty = onStart && !!ui.flairNote && !note;
   // Ken's medal stored by the backfill for earlier work: told once, on the next open of the start screen.
   const ken = onStart && ui.kenPending === true;
-  if (!showBreak && !note && !ken) return { state, showBreak: false, note: null, ken: false };
+  if (!showBreak && !note && !ken && !empty) return { state, showBreak: false, note: null, ken: false };
   const { flairNote, kenPending, ...rest } = ui;
-  const nextUi = { ...(note || ken ? rest : ui), ...(showBreak ? { seenBreak: today } : {}) };
+  const nextUi = { ...(note || ken || empty ? rest : ui), ...(showBreak ? { seenBreak: today } : {}) };
   return { state: { ...state, ui: nextUi }, showBreak, note, ken };
 }

@@ -313,14 +313,15 @@ await step('first run: three short screens (subjects, a day, start or look aroun
   for (const s of ['Spreken', 'Engineering', 'Projecten', 'Prestaties']) await page.locator('.welcome-list li', { hasText: s }).waitFor();
   await shot('00-welcome');
   await page.getByRole('button', { name: 'Volgende' }).click();
-  await page.getByRole('heading', { name: 'Eén volgende stap per vak' }).waitFor();
+  await page.getByRole('heading', { name: 'Je volgende les staat klaar' }).waitFor();
   await shot('00b-welcome-day');
   await page.getByRole('button', { name: 'Volgende' }).click();
   await page.getByRole('heading', { name: 'Aan de slag, of eerst rondkijken?' }).waitFor();
   await page.getByRole('button', { name: 'Ik kijk rond' }).waitFor();
   await shot('00c-welcome-choice');
   await page.getByRole('button', { name: 'Aan de slag' }).click();
-  await page.locator('.start-cards .start-card').nth(3).waitFor();
+  await page.locator('.start-tile').nth(3).waitFor();
+  await page.locator('.start-next .start-go').waitFor();
 });
 await step('home renders', async () => { await openPage(); await page.locator('.btn-hero').waitFor(); await shot('01-home'); });
 
@@ -331,7 +332,7 @@ const onePrimary = async (pg, where) => {
 };
 
 group('start screen');
-await step('start screen: one card per subject with its reason, streak and level in one line; cards open each home', async () => {
+await step('start screen: the next lesson on its painting, one button, the subjects as pictures that open each home', async () => {
   const c5 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
   const p5 = await c5.newPage();
   p5.on('pageerror', onPageError);
@@ -343,22 +344,42 @@ await step('start screen: one card per subject with its reason, streak and level
   };
   await p5.goto(BASE);
   // ui.subject absent: the app opens on the start screen.
-  await p5.locator('.start-card').nth(3).waitFor({ timeout: 5000 });
-  const subjects = await p5.locator('.start-subject').allInnerTexts();
-  if (subjects.map((x) => x.trim()).join('|') !== 'SPREKEN|ENGINEERING|PROJECTEN|PRESTATIES' && subjects.map((x) => x.trim().toUpperCase()).join('|') !== 'SPREKEN|ENGINEERING|PROJECTEN|PRESTATIES') throw new Error(`cards: ${subjects}`);
-  for (const i of [0, 1, 2, 3]) if (!(await p5.locator('.start-card').nth(i).locator('.start-why').innerText()).trim()) throw new Error(`card ${i} has no reason`);
-  await p5.locator('.start-card.start-eng .start-what', { hasText: 'Takt' }).waitFor();
-  await p5.locator('.start-meta', { hasText: 'Level 1 · 40/100 XP' }).waitFor();
+  await p5.locator('.start-tile').nth(3).waitFor({ timeout: 5000 });
+  const subjects = await p5.locator('.start-tile').allInnerTexts();
+  if (subjects.map((x) => x.trim()).join('|') !== 'Spreken|Engineering|Projecten|Prestaties') throw new Error(`subjects: ${subjects}`);
+  // A new visitor: today's speaking drill, in the hall; the tour is offered and Ken says hello.
+  await p5.locator('.start-next[data-kind="drill"] .start-subject', { hasText: 'Spreken' }).waitFor();
+  await p5.locator('.start-art-speak[src="brand/scenes/speak.webp"]').waitFor();
+  await p5.locator('.tour-entry').waitFor();
   await onePrimary(p5, 'start');
-  // Every card readable at 390 px: nothing wider than the viewport.
-  const wide = await p5.evaluate(() => [...document.querySelectorAll('.start-card')].some((c) => c.scrollWidth > c.clientWidth || c.getBoundingClientRect().right > 390));
-  if (wide) throw new Error('a start card overflows at 390 px');
   await shot5('80-start');
-  await p5.locator('.start-card.start-eng').click();
+  // With a lesson behind him the subject he worked in last is next: its lesson, module and minutes.
+  await p5.evaluate(() => { const a = window.__app; a.setState({ ...a.state, ui: { ...(a.state.ui || {}), andonIntro: true }, courses: { ...a.state.courses, eng: { lessons: {}, sessions: [{ day: a.today(), kind: 'due', correct: 1, total: 1, ts: Date.now() }] } } }); a.go('welcome'); a.go('home'); });
+  const card = p5.locator('.start-next[data-subject="eng"]');
+  await card.waitFor();
+  await card.locator('.start-module', { hasText: /^Module .+, nog \d+ minuten$/ }).waitFor();
+  await p5.waitForFunction(() => /\S/.test(document.querySelector('.start-lesson').textContent));
+  if ((await card.locator('.start-go').innerText()).trim() !== 'Begin') throw new Error('a lesson not started says Begin');
+  await onePrimary(p5, 'start with a next lesson');
+  // Nothing scrolls, on the owner's size and the narrow ones; the pictures are at least 64 px.
+  for (const [w, h] of [[360, 800], [412, 890], [430, 932]]) {
+    await p5.setViewportSize({ width: w, height: h });
+    const fit = await p5.evaluate(() => ({ wide: document.documentElement.scrollWidth > window.innerWidth, tall: document.documentElement.scrollHeight > window.innerHeight + 1,
+      small: [...document.querySelectorAll('.start-tile img')].some((i) => i.getBoundingClientRect().width < 64), low: [...document.querySelectorAll('.start-tile, .start-go')].some((b) => b.getBoundingClientRect().height < 44) }));
+    if (fit.wide || fit.tall || fit.small || fit.low) throw new Error(`start at ${w}x${h}: ${JSON.stringify(fit)}`);
+  }
+  await p5.setViewportSize({ width: 390, height: 844 });
+  // The button opens the lesson itself; back from it comes home.
+  const lessonId = await card.getAttribute('data-lesson');
+  await card.locator('.start-go').click();
+  await p5.locator('main.screen.lesson').waitFor();
+  await p5.locator('.icon-btn[aria-label="Sluiten"]').first().click();
+  await p5.locator(`.start-next[data-lesson="${lessonId}"] .start-go`, { hasText: 'Verder' }).waitFor();
+  await p5.locator('.start-tile-eng').click();
   await p5.locator('.course-home.course-eng').waitFor();
   if ((await p5.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).ui.subject)) !== 'eng') throw new Error('subject not stored');
   await p5.getByRole('button', { name: 'Overzicht' }).click();
-  await p5.locator('.start-card.start-speak').click();
+  await p5.locator('.start-tile-speak').click();
   await p5.locator('.today-card .today-go').waitFor();
   // Four bands in order; the drill groups start closed.
   const bands = await p5.locator('.band-title').allInnerTexts();
@@ -376,17 +397,51 @@ await step('start screen: one card per subject with its reason, streak and level
   if (await p5.locator('details.group-pressure[open]').count()) throw new Error('only the opened group stays open');
   // Home in the bottom bar always returns to the overview, which stays the default after a reload.
   await p5.getByRole('button', { name: /Home/ }).click();
-  await p5.locator('.start-card').first().waitFor();
+  await p5.locator('.start-tile').first().waitFor();
   await p5.reload();
-  await p5.locator('.start-card').first().waitFor();
+  await p5.locator('.start-tile').first().waitFor();
   await p5.evaluate(() => window.__app.updateSettings({ theme: 'dark' }));
   await p5.evaluate(() => window.__app.go('home'));
-  await p5.locator('.start-card').first().waitFor();
+  await p5.locator('.start-next').waitFor();
   await shot5('81-start-dark');
-  // One tap: "Begin vandaag" starts the recommended round directly.
-  await p5.locator('.begin-btn').click();
+  // One tap on a speaking drill starts the round directly.
+  await p5.evaluate(() => { const a = window.__app; a.setState({ ...a.state, courses: {}, history: [{ ts: Date.now(), drill: 'minute', rating: 3, lang: 'nl', promptId: 'topic:t1', metrics: { words: 50, fillerRate: 2 } }] }); a.go('home'); });
+  await p5.locator('.start-next[data-kind="drill"] .start-go').click();
   await p5.locator('.intro-card').waitFor({ timeout: 5000 });
   await c5.close();
+});
+
+await step('start screen: a slow lesson title and painting move nothing; a waiting plan follow-up is two taps away', async () => {
+  const c = await browser.newContext({ viewport: { width: 360, height: 800 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
+  const p = await c.newPage();
+  p.on('pageerror', onPageError);
+  const plan = { id: 'p1', lessonId: 'eng.gridbasics.backbone', text: 'Morgen meten', day: '2026-01-01', due: '2026-01-03', asked: 0, outcome: null };
+  await c.addInitScript((pl) => {
+    if (localStorage.getItem('spraakwater:v1')) return;
+    const day = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const due = day(new Date());
+    localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { andonIntro: true }, courses: { eng: {
+      lessons: { 'eng.gridbasics.balance': { opened: Date.now() } }, sessions: [], plans: [{ ...pl, day: due, due }] } } }));
+  }, plan);
+  let release;
+  const held = new Promise((r) => { release = r; });
+  await p.route(/content\/courses\/eng\/.*gridbasics|brand\/scenes\//, async (route) => { await held; await route.continue(); });
+  await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await p.locator('.start-next[data-subject="eng"] .start-go').waitFor();
+  const where = () => p.evaluate(() => ['.start-hero', '.start-next', '.start-go', '.start-subjects'].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return `${Math.round(r.top)}+${Math.round(r.height)}`; }).join(' '));
+  const before = await where();
+  const early = await p.locator('.start-lesson').innerText();
+  release();
+  await p.waitForFunction((x) => document.querySelector('.start-lesson').textContent !== x && document.querySelector('.start-art').complete, early);
+  const after = await where();
+  if (before !== after) throw new Error(`the start screen jumped: ${before} -> ${after}`);
+  // A one-line title sits close under the subject.
+  const gap = await p.evaluate(() => { document.querySelector('.start-lesson').textContent = 'Kort'; return document.querySelector('.start-lesson').getBoundingClientRect().top - document.querySelector('.start-subject').getBoundingClientRect().bottom; });
+  if (gap > 12) throw new Error(`gap between subject and title: ${gap}px`);
+  await p.locator('.start-tile-eng').click();
+  await p.locator('.course-eng .plan-row').click();
+  await p.locator('main.screen.apply .plan-text', { hasText: 'Morgen meten' }).waitFor();
+  await c.close();
 });
 
 group('speaking home');
@@ -1892,9 +1947,9 @@ await step('dark theme: home, course home and a lesson', async () => {
   await page.getByRole('button', { name: 'Donker', exact: true }).click();
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
   await page.getByRole('button', { name: /Home/ }).click();
-  await page.locator('.start-card').first().waitFor();
+  await page.locator('.start-next').waitFor();
   if (!(await page.locator('.brand .mark-dark').isVisible()) || (await page.locator('.brand .mark-light').isVisible())) throw new Error('wrong mark for dark');
-  await page.locator('.start-card.start-speak').click();
+  await page.locator('.start-tile-speak').click();
   await page.locator('.btn-hero').waitFor();
   await shot('70-dark-home');
   await page.locator('.subject-tab', { hasText: 'Engineering' }).click();
@@ -2958,8 +3013,12 @@ await step('use it this week: plan at lesson end, check back two days later', as
     localStorage.setItem('spraakwater:v1', JSON.stringify(s));
   }, [r0, yesterdayKey()]);
   await p.reload();
-  await p.locator('.start-card.start-eng.suggested', { hasText: 'Je wilde dit gebruiken' }).waitFor();
-  await p.locator('.begin-btn').click();
+  // The start screen never opens the follow-up itself (it shows lessons); the subject's home does.
+  await p.locator('.start-next').waitFor();
+  if (await p.locator('.start-next', { hasText: 'Je wilde dit gebruiken' }).count()) throw new Error('the start screen shows the follow-up');
+  await p.locator('.start-tile-eng').click();
+  await p.locator('.course-eng .course-today[data-reason="apply"]', { hasText: 'Je wilde dit gebruiken' }).waitFor();
+  await p.locator('.course-eng .today-go').click();
   await p.locator('.screen.apply .plan-text', { hasText: 'Als de planner' }).waitFor();
   if (await p.locator('.btn-primary:visible').count()) throw new Error('apply: filled button next to the choices');
   await shotP('91-apply');
@@ -3121,7 +3180,7 @@ await step('layout: each home at 390 px in light and dark, one primary, bands, t
   // The weekend boss card (Fri-Sun, one per week) adds about 100 px, so the Spreken height is measured with this week's
   // boss round done (the same on every weekday) and, separately, with the card showing when the day allows it.
   const { c, p, shotP, dark } = await v9Context({ ui: { subject: 'start' }, history: [{ drill: 'boss', ts: Date.now() }] });
-  const ready = { start: '.start-card', speak: '.band-today .today-go', eng: '.course-eng .track', pm: '.course-pm .track' };
+  const ready = { start: '.start-next', speak: '.band-today .today-go', eng: '.course-eng .track', pm: '.course-pm .track' };
   for (const sub of ['start', 'speak', 'eng', 'pm']) {
     const redraw = async () => { await p.evaluate((x) => window.__app.setSubject(x), sub); await p.locator(ready[sub]).first().waitFor(); };
     await redraw();
@@ -3170,7 +3229,7 @@ await step('layout: each home at 390 px in light and dark, one primary, bands, t
   await p.locator('.course-eng details.all-modules > summary').click();
   await p.locator('.course-eng details.all-modules[open] .module-row', { hasText: 'Capaciteit en flow' }).waitFor();
   await p.locator('.quick-row .glossary-entry').waitFor();
-  await p.locator('.quick-row .rw-entry').waitFor();
+  if (await p.locator('.quick-row .rw-entry').count()) throw new Error('My real week is still in the quick row');
   const tiers = await p.locator('.course-eng details.track[open] .module-meta .tier').allInnerTexts();
   if (!tiers.length || tiers.some((x) => !/^(INSTAP|VERDIEPING|SPECIALIST)$/i.test(x.trim()))) throw new Error(`module tiers: ${[...new Set(tiers)]}`);
   if (await p.locator('.course-eng .module-meta', { hasText: /Werkkennis|Gevorderd/i }).count()) throw new Error('a module label uses a topic level name');
@@ -3185,26 +3244,27 @@ await step('layout: each home at 390 px in light and dark, one primary, bands, t
 });
 
 group('polish 1');
-await step('polish: the real week from the start screen and course homes; welcome text; settings order; page language', async () => {
+await step('polish: the real week from Settings only; welcome text; settings order; page language', async () => {
   const { c, p, shotP, dark } = await v9Context({ ui: { subject: 'start' } });
   if (await p.evaluate(() => document.documentElement.lang) !== 'nl') throw new Error('html lang is not nl');
-  await p.locator('.start-cards .start-card').nth(3).waitFor();
-  await p.locator('.start .rw-entry', { hasText: 'Mijn echte week' }).waitFor();
-  await onePrimary(p, 'start with the real-week entry');
-  await shotP('96-start-realweek-entry');
-  await dark('96-start-realweek-entry-dark', async () => { await p.evaluate(() => window.__app.go('home')); await p.locator('.start .rw-entry').waitFor(); });
-  await p.locator('.start .rw-entry').click();
+  await p.locator('.start-tile').nth(3).waitFor();
+  if (await p.locator('.start .rw-entry').count()) throw new Error('My real week is still on the start screen');
+  await onePrimary(p, 'start screen');
+  // Its quiet way in is under Settings, Practice.
+  await p.evaluate(() => window.__app.go('settings'));
+  await p.locator('.settings .rw-entry', { hasText: 'Mijn echte week' }).waitFor();
+  await p.locator('.settings .rw-entry').scrollIntoViewIfNeeded();
+  await shotP('96-settings-realweek-entry');
+  await dark('96-settings-realweek-entry-dark', async () => { await p.evaluate(() => window.__app.go('settings')); await p.locator('.settings .rw-entry').waitFor(); });
+  await p.locator('.settings .rw-entry').click();
   await p.locator('main.screen.realweek').waitFor();
   for (const sub of ['eng', 'pm']) {
     await p.evaluate((x) => window.__app.setSubject(x), sub);
-    await p.locator(`.course-${sub} .rw-entry`).waitFor();
-    await onePrimary(p, `course home ${sub} with the real-week entry`);
+    await p.locator(`.course-${sub} .glossary-entry`).waitFor();
+    if (await p.locator(`.course-${sub} .rw-entry`).count()) throw new Error(`My real week is still on the ${sub} home`);
+    await onePrimary(p, `course home ${sub}`);
   }
-  await p.locator('.course-pm .rw-entry').scrollIntoViewIfNeeded();
-  await shotP('97-course-realweek-entry');
-  await dark('97-course-realweek-entry-dark', async () => { await p.evaluate(() => window.__app.go('home')); await p.locator('.course-pm .rw-entry').waitFor(); });
-  await p.locator('.course-pm .rw-entry').click();
-  await p.locator('main.screen.realweek').waitFor();
+  await shotP('97-course-quick-row');
   // Settings: sync above the coach and the key.
   await p.evaluate(() => window.__app.go('settings'));
   await p.locator('.settings-group').first().waitFor();
@@ -3223,7 +3283,7 @@ await step('polish: the real week from the start screen and course homes; welcom
   await dark('98-welcome-subjects-dark', async () => { await p.evaluate(() => window.__app.go('welcome')); await p.locator('.welcome-list li').first().waitFor(); });
   await p.evaluate(() => window.__app.go('welcome'));
   await p.getByRole('button', { name: 'Volgende' }).click();
-  await p.locator('.welcome-slide', { hasText: 'Extra oefeningen staan per vak' }).waitFor();
+  await p.locator('.welcome-slide', { hasText: 'elk met de andere lessen en extra oefeningen' }).waitFor();
   await p.getByRole('button', { name: 'Volgende' }).click();
   await p.locator('.welcome-slide', { hasText: 'eerst rondkijken' }).waitFor();
   await p.getByRole('button', { name: 'Ik kijk rond' }).click();
@@ -3516,7 +3576,7 @@ await step('topics: where you are (fixture)', async () => {
   await onePrimary(p, 'course home after a topic lesson');
   await shotP('114-today-topic');
   await p.getByRole('button', { name: 'Overzicht' }).click();
-  await p.locator('.start-eng .start-why', { hasText: 'Takt en lijnbalans · Basis' }).waitFor();
+  await p.locator('.start-next[data-subject="eng"][data-lesson^="eng.flow."] .start-module', { hasText: 'Module Capaciteit en flow' }).waitFor();
   // (The level in a lesson's figure: the step "a lesson with a figure" checks it.)
   await c.close();
 });
@@ -3821,11 +3881,11 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   const { c, p, shotP } = await topicContext(topicSeed(), { entry: MACHINING_INTRO_FIXTURE, setup: introSetup });
   await p.locator('.course-home').waitFor();
   const sideways = () => p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
-  const greeting = async (where, main) => {
+  const greeting = async (where, main, size = 72) => {
     const g = p.locator(`${main} .guide-greeting`);
     if (await g.count() !== 1) throw new Error(`${where}: ${await g.count()} greetings`);
     const r = await g.locator('.guide').evaluate((e) => { const b = e.getBoundingClientRect(); return { h: b.height, w: b.width }; });
-    if (Math.abs(r.h - 72) > 1) throw new Error(`${where}: Ken ${r.h}px, expected 72`);
+    if (Math.abs(r.h - size) > 1) throw new Error(`${where}: Ken ${r.h}px, expected ${size}`);
     if (await g.locator('.guide-name').count()) throw new Error(`${where}: a name label under the picture`);
     if (await g.locator('.guide-say').count() !== 1) throw new Error(`${where}: not exactly one line`);
     if (!(await g.locator('.guide-say').innerText()).trim()) throw new Error(`${where}: empty line`);
@@ -3891,20 +3951,21 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   // The button names the step; the map marks one place.
   if (!/^Verder met \S/.test((await p.locator('.course-pm .today-go').innerText()).trim())) throw new Error('the button does not name the step');
   if (await p.locator('.course-pm .map-place.is-next').count() !== 1) throw new Error('the map does not mark the next step');
-  // Start screen: Andon under the head, right above the one begin button (so
-  // not above the first block: the head stays on top).
-  await p.evaluate(() => window.__app.setSubject('start'));
-  await p.locator('.home.start .begin-btn').waitFor();
-  await greeting('start screen', '.home.start');
-  // A fresh device: he introduces himself once, here.
+  // Start screen: a new visitor gets his introduction, small, under the subjects; not the next day.
+  await p.evaluate(() => { const a = window.__app; const { andonIntro, ...ui } = a.state.ui || {}; a.setState({ ...a.state, ui }); a.setSubject('start'); });
+  await p.locator('.home.start .start-go').waitFor();
+  await greeting('start screen', '.home.start', 48);
   if ((await p.locator('.home.start .guide-greeting .guide-say').innerText()).trim() !== (await p.evaluate(() => window.__app.t('kenIntro')))) throw new Error('no introduction on a fresh device');
   const startOrder = await p.evaluate(() => [...document.querySelector('.home.start').children].map((e) => e.className));
   const gi0 = startOrder.findIndex((c) => /guide-greeting/.test(c));
-  if (!(gi0 > startOrder.findIndex((c) => /start-head-wrap/.test(c)) && gi0 === startOrder.findIndex((c) => /begin-btn/.test(c)) - 1)) throw new Error(`start screen order: ${startOrder}`);
+  if (!(gi0 > startOrder.findIndex((c) => /start-subjects/.test(c)))) throw new Error(`start screen order: ${startOrder}`);
   await onePrimary(p, 'start screen with Andon');
   const sc = await guidesOn('.home.start');
   if (sc.andons !== 1 || sc.lines !== 1) throw new Error(`start screen: ${JSON.stringify(sc)}`);
   await both('andon-start');
+  await p.evaluate(() => { window.__app.setSubject('pm'); window.__app.setSubject('start'); });
+  await p.locator('.home.start .start-go').waitFor();
+  if (await p.locator('.home.start .guide').count()) throw new Error('Ken introduces himself twice');
   await p.evaluate(() => window.__app.setSubject('pm'));
   await p.locator('.course-pm .map-card').waitFor();
 
@@ -4388,23 +4449,23 @@ await step('flair: start ring and title, path map with the bronze seal, an old c
   const flowIds = await page.evaluate(async () => (await import('/src/content/courses/index.js')).MODULES.find((m) => m.id === 'eng.flow').lessons);
   const lessons = Object.fromEntries(flowIds.map((id, i) => [id, { read: 1000 + i, passed: 1000 + i }]));
   const { c, p, shotP, dark } = await flairContext({ ui: { subject: 'start' }, courses: { eng: { lessons, sessions: [] } } });
-  // Start screen: the ring beside the title (18/30 of the default goal), the flame beside it, level in the meta line.
-  await p.locator('.start-head-row .goal-ring').waitFor();
-  if (await p.locator('.start-head-row .goal-ring').getAttribute('aria-label') !== 'Dagdoel: 18 van 30 XP') throw new Error('start ring label');
-  if ((await p.locator('.start-head-row .goal-num').innerText()).trim() !== '18/30') throw new Error('start ring number');
+  // Start screen: the ring (18/30 of the default goal) and the flame over the painting; no level line.
+  await p.locator('.start-bar .goal-ring').waitFor();
+  if (await p.locator('.start-bar .goal-ring').getAttribute('aria-label') !== 'Dagdoel: 18 van 30 XP') throw new Error('start ring label');
+  if ((await p.locator('.start-bar .goal-num').innerText()).trim() !== '18/30') throw new Error('start ring number');
   if ((await p.locator('.start-flame b').innerText()).trim() !== '4') throw new Error('flame next to the ring');
-  if (!(await p.locator('.start-meta', { hasText: 'Level 2' }).count())) throw new Error('level left the meta line');
+  if (await p.locator('.start', { hasText: 'Level 2' }).count()) throw new Error('the level line is back on the start screen');
   // The quiet backfill line, once: his earlier work earned bronze and a title.
   await p.locator('.flair-note', { hasText: 'medaille' }).waitFor();
-  if (!(await p.locator('.start-eng .title-tag', { hasText: 'Leerling' }).count())) throw new Error('no title on the Engineering card');
-  await onePrimary(p, 'start screen with the ring');
+    await onePrimary(p, 'start screen with the ring');
   await shotP('flair-01-start-390');
   await dark(true);
   await shotP('flair-01-start-390-dark');
   await dark(false);
   // Course home: the path map, the bronze seal on the module and at its end, the check flag.
-  await p.locator('.start-eng').click();
+  await p.locator('.start-tile-eng').click();
   await p.locator('.course-home').waitFor();
+  if (!(await p.locator('.top .title-tag', { hasText: 'Leerling' }).count())) throw new Error('no title on the Engineering home');
   await p.locator('details.all-modules > summary').click(); // the list row stays closed under the map
   const row = p.locator('.module-row', { hasText: 'Capaciteit en flow' });
   await row.locator('.medal-bronze', { hasText: 'Brons' }).waitFor();
@@ -4457,7 +4518,7 @@ await step('flair: start ring and title, path map with the bronze seal, an old c
   await p.locator('.goal-picker button', { hasText: 'Licht (20 XP)' }).click();
   await p.locator('.goal-picker button.on', { hasText: 'Licht (20 XP)' }).waitFor();
   await p.evaluate(() => { window.__app.setSubject('start'); window.__app.go('home'); });
-  await p.locator('.start-head-row .goal-num', { hasText: '/20' }).waitFor();
+  await p.locator('.start-bar .goal-num', { hasText: '/20' }).waitFor();
   await c.close();
 });
 

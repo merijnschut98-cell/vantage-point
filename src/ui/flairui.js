@@ -4,7 +4,7 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { storedMedal, medalFor, goalProgress, goalOf, GOALS, setGoal, storedTitle, titleNextNeeds, TIERS, hasKenMedal } from '../core/flair.js';
-import { isStreakAlive, levelFromXp, dayKey } from '../core/progress.js';
+import { isStreakAlive, dayKey } from '../core/progress.js';
 import { celebrationOf } from '../core/flair.js';
 import { unlockBadge, badgeTs, badgeName } from '../core/badges.js';
 import { cheerOn, cueFor, play as playCue } from '../core/sound.js';
@@ -109,23 +109,15 @@ export function goalPicker(app, now = Date.now) {
   }, app.t(`goal_${v}`))));
 }
 
-// The start screen's head: the title with the daily ring and the streak
-// flame beside it (Q1: the flame stays, small), then level and XP quietly.
+// On the start screen's head, over the painting: the daily goal ring and the streak flame (Q1: it stays, small).
 export function startHead(app) {
   const t = app.t;
   const s = app.state;
   const today = app.today();
   const streak = isStreakAlive(s.streak, today) ? s.streak.count : 0;
-  const lv = levelFromXp(s.xp);
-  return h('div', { class: 'start-head-wrap' },
-    h('div', { class: 'start-head-row' },
-      h('h1', { class: 'start-title' }, t('startTitle')),
-      h('span', { class: 'start-goal' },
-        goalRing(t, goalProgress(s, today)),
-        h('span', { class: `start-flame${streak ? ' on' : ''}`, title: typeof t('streak', streak) === 'string' ? `${streak} ${t('streak', streak)}` : '' }, ico('flame'), h('b', {}, streak)))),
-    h('p', { class: 'start-meta muted small' },
-      `${t('level')} ${lv.level} · ${lv.into}/${lv.needed} XP`,
-      s.freezes ? ` · ${t('freezesShort', s.freezes)}` : ''));
+  return h('span', { class: 'start-goal' },
+    goalRing(t, goalProgress(s, today)),
+    h('span', { class: `start-flame${streak ? ' on' : ''}`, role: 'img', 'aria-label': `${streak} ${t('streak', streak)}`, title: `${streak} ${t('streak', streak)}` }, ico('flame'), h('b', {}, streak)));
 }
 
 // ---- Titles ----
@@ -310,60 +302,31 @@ export function goalLine(app) {
 }
 
 // ---- Ken visible (v17 Task 8) ----
-// He was there all along but small; now he greets on the home screens and
-// presents the intro on a module screen. Decoration plus at most one line,
-// never a button, hidden everywhere (no gap) when the guide is off.
+// He presents himself on the start screen and the intro on a module screen. Decoration plus at most one
+// line, never a button, hidden everywhere (no gap) when the guide is off.
 
-// The name of a course step, for Ken to say instead of "the one below":
-// from the index alone, so it is final on first paint (no swap that moves the
-// cards under the bubble): the lesson's topic, else the module title; a review
-// by what it asks (its own mid-sentence wording). Null when there is no step.
+// The name of a lesson step, from the index alone, so it is final on first paint (no swap that moves what
+// stands around it): the lesson's topic, else the module title. Null when the pick names no module.
 export function stepName(app, pick) {
-  if (!pick || pick.reason === 'done') return null;
-  if (pick.reason === 'due') return app.t('courseWhat_due', pick.count || 0);
-  if (pick.reason === 'maintain') return app.t('guideStepMaintain');
-  const meta = pick.moduleId ? MODULES.find((m) => m.id === pick.moduleId) : null;
+  const meta = pick && pick.moduleId ? MODULES.find((m) => m.id === pick.moduleId) : null;
   if (!meta) return null;
   const place = pick.lessonId ? placeOf(pick.lessonId, MODULES) : null;
   return place ? (place.topic.title[app.lang] || place.topic.title.en) : (meta.title[app.lang] || meta.title.en);
 }
 
-// On a home screen, above the first card: 80 px, one line. Null when the
-// guide is off, so nothing is left where he stood. `pick` is the course step
-// the screen shows (the subject's pick, or the one behind the begin button):
-// Ken names it, or says all is done; else a line from the day pool.
-// With `goal` the daily-goal line (XP left) sits under the bubble as a
-// separate small line, not a second Ken sentence: one Ken and one guide
-// line per screen. It shows after the first XP of the day, while the goal is open.
-export function guideGreeting(app, { subject = null, goal = false, pick = null } = {}) {
+// The start screen's introduction: Ken, small, with his one line, the first time on this device only.
+// Marked at once (device only), so it is said once; a redraw of the same home keeps it (an automatic
+// redraw, sync after boot, never swallows it), leaving home (app.go) or a subject ends it.
+export function guideGreeting(app) {
   if (!guideOn(app.state)) return null;
-  const today = app.today();
-  const model = statusModel({ due: dueFor(app, subject), goalDone: goalProgress(app.state, today).done });
-  // First time on this device: he introduces himself instead of the day line,
-  // one light blinking briefly. Marked at once (device only), so it is said
-  // once; redraws of the same home keep the line (no second blink), so an
-  // automatic redraw (sync after boot) never swallows it. A subject switch or
-  // leaving the homes (app.go) ends it.
   const first = !andonIntroSeen(app.state);
   if (first) {
-    app.andonIntroLive = subject || 'home';
+    app.andonIntroLive = 'start';
     if (typeof app.setState === 'function') app.setState(markAndonIntroSeen(app.state));
   }
-  const intro = first || (!!app.andonIntroLive && app.andonIntroLive === (subject || 'home'));
-  if (!intro) app.andonIntroLive = false;
-  const name = !intro ? stepName(app, pick) : null;
-  const allDone = !intro && pick && pick.reason === 'done';
-  const kind = intro ? 'intro' : allDone ? 'done' : name ? 'step' : 'day';
-  // The status goes into the bubble when nothing names a step: what waits.
-  const say = intro ? app.t('kenIntro')
-    : allDone ? app.t('courseWhy_done')
-      : name ? app.t('guideStep', name)
-        : model.due > 0 ? statusLine(app.t, model) : guideLine(app.t, 'guideHome', today);
-  // He walks in the first time and sits beside you after that.
-  return h('div', { class: 'guide-greeting', 'data-subject': subject || '', 'data-line': kind, 'data-status': model.status },
-    guideSays(app.state, { mood: intro ? 'go' : 'idle', size: 72, line: say }),
-    h('span', { class: 'sr' }, statusLine(app.t, model)),
-    goal ? goalLine(app) : null);
+  if (!first && app.andonIntroLive !== 'start') return null;
+  return h('div', { class: 'guide-greeting', 'data-line': 'intro' },
+    guideSays(app.state, { mood: 'go', size: 48, line: app.t('kenIntro') }));
 }
 
 // How many reviews wait for this screen: a course home counts its own queue, the speaking home its

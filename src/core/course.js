@@ -582,6 +582,27 @@ export function courseTodayPick(state, subject, lang, today, modules = MODULES, 
   return { reason: 'done' };
 }
 
+// The subject's next LESSON, whatever courseTodayPick would put first (the start screen never opens a
+// recall round or a test): the one he left, else a lesson for a coming event, else the next by level.
+// Null when every lesson is passed.
+export function nextLessonPick(state, subject, lang, today, modules = MODULES, waves = ALIAS_WAVES) {
+  const back = resumeLesson(state, subject, modules);
+  const prep = back ? null : prepPick(state, subject, lang, today, modules, waves);
+  const rec = back || (prep && prep.reason === 'lesson' ? { moduleId: prep.moduleId, lessonId: prep.lessonId } : null) || nextCourseLesson(state, subject, modules);
+  return rec ? withPart(state, placed({ reason: 'lesson', ...rec }, modules), modules) : null;
+}
+
+// When he last worked in a subject: a lesson opened, read, passed or practised, or a finished session. 0 for never.
+export function lastWorkedIn(state, subject, modules = MODULES) {
+  const lessons = passedIn(state, subject);
+  const sessions = ((((state.courses || {})[subject]) || {}).sessions) || [];
+  return Math.max(0, ...modules.filter((m) => m.subject === subject).flatMap((m) => m.lessons).map((id) => lastTouched(lessons[id])),
+    ...sessions.map((x) => Number(x && x.ts) || 0));
+}
+
+// Has he done anything in this lesson yet (opened it, or a micro lesson of it)?
+export const lessonStarted = (state, subject, lessonId) => started(passedIn(state, subject)[lessonId]);
+
 // Recall questions from passed lessons of the event's modules: lowest box
 // first (owned last), then soonest due, then id. None when fewer than three.
 export function prepQuestions(state, event, lang, today, max = 5, modules = MODULES) {

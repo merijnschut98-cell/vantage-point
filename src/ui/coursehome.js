@@ -1,19 +1,20 @@
 // Course home: one next thing, the due questions, and the module map.
-import { h, enableOnFail } from './dom.js';
+import { h, enableOnFail, rowCard } from './dom.js';
 import { ico } from './icons.js';
-import { masteryBadge, realWeekEntry, progressBar } from './home.js';
+import { masteryBadge, progressBar } from './home.js';
 import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf, hasBank, partsOf, isRetiring, isComing } from '../content/courses/index.js';
 import { comingTopicsOf } from '../core/speakmodules.js';
 import { mapFor } from '../content/courses/maps/index.js';
 import { subjectMap } from './subjectmap.js';
 import { guideOn, guideSays, statusLine } from './guide.js';
 import { standingPanel } from './standing.js';
-import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, reviewsLeftToday, dueSkipped, skipDueToday, partsDone, newQuestions } from '../core/course.js';
+import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, reviewsLeftToday, dueSkipped, skipDueToday, partsDone, newQuestions, openPlans } from '../core/course.js';
 import { pathModel, topicPath } from './pathmap.js';
 import { medalSeal, metaSeal, moduleEndModel, goalLine, goldNote, stepName } from './flairui.js';
 import { testRows, testLabel } from './practicetest.js';
 import { specOf, testStatus, topicTestId } from '../core/practicetest.js';
 import { mapNextModule } from '../core/coursereview.js';
+import { minutesLeft } from '../core/micro.js';
 import { FROM_MODULE } from '../core/moduleexit.js';
 import { moduleTier, trackProgress, openTrack } from '../core/layout.js';
 import { reelOn } from '../core/reel.js';
@@ -54,6 +55,14 @@ function pickWhyBase(t, lang, pick, meta, modules = MODULES) {
 
 function modTitle(app, meta) { return meta.title[app.lang] || meta.title.en; }
 
+// A plan follow-up that is due, as its own quiet row, when the today card asks something else: a lesson left
+// halfway comes first there, and the start screen does not show plans at all (design B).
+export function planRow(app, subject, pickReason = null) {
+  if (pickReason === 'apply') return null;
+  const plan = openPlans(app.state, subject, app.today())[0];
+  return plan ? rowCard({ cls: 'plan-row', icon: 'pen-line', label: app.t('applyTitle'), meta: plan.text, onclick: () => app.go('apply', { subject, planId: plan.id }) }) : null;
+}
+
 // Opens what the Today card or a lesson row points at.
 export function openPick(app, subject, pick) {
   if (pick.reason === 'apply') return app.go('apply', { subject, planId: pick.planId });
@@ -81,11 +90,10 @@ function todayCard(app, subject, pick, due = 0) {
   const meta = pick.moduleId ? MODULES.find((m) => m.id === pick.moduleId) : null;
   // A split lesson in a reel module is a fanned stack with a ring (deck home); everything else keeps Ken's card.
   if (pick.reason === 'lesson' && pick.part && reelOn(pick.moduleId)) {
-    const left = pick.part.total - pick.part.index;
     return stackCard(app, {
       moduleId: pick.moduleId, lessonId: pick.lessonId, title: stepName(app, pick) || '',
       place: [meta && (meta.title[app.lang] || meta.title.en), pick.level ? t(`level_${pick.level}`) : ''].filter(Boolean).join(' · '),
-      done: pick.part.index, total: pick.part.total, minutes: left * 2,
+      done: pick.part.index, total: pick.part.total, minutes: minutesLeft(pick.part),
       onOpen: () => openPick(app, subject, pick),
     });
   }
@@ -391,11 +399,10 @@ export function courseHome(app, subject) {
   const tracks = map ? [allModulesRow(app, subject, map)] : TRACKS[subject].map((track) => trackSection(app, subject, track, track === first));
   const blocks = {
     map: () => mapCard(app, subject, map, pick),
-    next: () => todayCard(app, subject, pick, due),
-    // Begrippen and Mijn echte week: one compact row under the next step.
+    next: () => [todayCard(app, subject, pick, due), planRow(app, subject, pick.reason)],
+    // Begrippen: one compact row under the next step.
     quick: () => h('div', { class: 'quick-row' },
-      h('button', { class: 'btn btn-ghost small glossary-entry', onclick: () => app.go('glossary', { subject }) }, ico('library'), ' ', t('glossary')),
-      realWeekEntry(app, true)),
+      h('button', { class: 'btn btn-ghost small glossary-entry', onclick: () => app.go('glossary', { subject }) }, ico('library'), ' ', t('glossary'))),
     due: () => {
       // Reviews of reel modules sit on the shelf; the old due card stays for any other due question.
       const all = dueCourseQuestions(app.state.courseReviews || {}, app.today(), subject, app.lang);

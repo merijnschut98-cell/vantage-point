@@ -218,7 +218,7 @@ h1.round-title { margin: 0; }
 .file-btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .import-confirm { margin: 12px 0 0; }
 /* One icon per row: 18 px, in the text colour of its row. Petrol is for the next step and the selection. */
-.card-icons .ico, .start-subject .ico, .hero-title .ico, .rw-entry-title .ico { width: 18px; height: 18px; }
+.card-icons .ico, .hero-title .ico { width: 18px; height: 18px; }
 .hero-title { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; letter-spacing: var(--tracking-tight); display: flex; align-items: center; gap: 4px; }
 .hero-sub { font-weight: 400; opacity: 0.85; font-size: var(--text-base); }
 
@@ -1026,31 +1026,43 @@ html.figure-full-open, html.figure-full-open body { overflow: hidden; }
 .read-scene p { margin: 0 0 8px; line-height: 1.5; }
 .read-scene .term-in { font-weight: 600; color: var(--accent-dark); }
 
-/* Start screen: one compact today card per subject. */
-.start-title { margin: 8px 0 0; font-size: var(--text-xl); }
-.start-meta { margin: -4px 0 0; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-family: var(--font-mono); font-size: var(--text-xs); }
-.start-meta .ico { color: var(--muted); }
-.start-cards { display: flex; flex-direction: column; gap: 12px; }
-.start-card {
-  display: grid; gap: 4px; width: 100%; text-align: left; padding: 16px 16px; border-radius: var(--radius);
-  background: var(--card); color: var(--ink); border-color: var(--border-subtle); box-shadow: var(--shadow-card); font: inherit; font-weight: 400;
+/* Start screen (design B): the painting of the next lesson over the top half, one card over its lower edge,
+   the subjects as round pictures. The name, ring and flame sit on a band of the canvas, readable on every painting. */
+.screen.start { padding-top: 0; padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+/* The painting takes what the card and the pictures leave of the screen, so nothing scrolls on a phone. */
+.start-hero { position: relative; flex: none; margin: 0 -16px; height: clamp(200px, calc(100dvh - 440px), 450px); background: var(--surface-sunken); overflow: hidden; }
+.screen.start.has-extra .start-hero { height: clamp(200px, calc(100dvh - 560px), 450px); }
+.start-art { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+/* Per subject painting: what it shows stays clear of the card (the microphone, the bridge, the gauge). */
+.start-art-speak { object-position: 50% 52%; }
+.start-art-pm { object-position: 40% 55%; }
+.start-art-perf { object-position: 50% 30%; }
+.start-bar {
+  position: absolute; inset: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 8px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--border-subtle);
 }
-@media (hover: hover) { .start-card:not(.btn-primary):hover:not(:disabled) { border-color: var(--accent); } }
-.start-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.start-done {
-  font-family: var(--font-read); font-size: var(--text-sm); font-weight: 500;
-  display: inline-flex; align-items: center; gap: 4px; color: var(--muted);
+.start-next { position: relative; margin-top: -76px; display: flex; flex-direction: column; gap: 4px; }
+/* The subject is the largest word on the card. */
+.start-subject { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; letter-spacing: var(--tracking-tight); line-height: 1.15; color: var(--heading); overflow-wrap: anywhere; }
+.start-subject .ico { width: 24px; height: 24px; color: var(--heading); }
+/* The title and the module line, with room for a two-line title: the twin in the same cell is unseen. */
+.start-text { display: grid; }
+.start-what { grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.start-room { visibility: hidden; }
+.start-lesson, .start-room-title { margin: 4px 0 0; font-size: var(--text-md); font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.start-room-title { white-space: pre; }
+.start-module, .start-room-line { margin: 0; line-height: 1.4; }
+.start-go { width: 100%; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.start-done-card p { margin: 0; }
+/* A round picture and one word each; a fifth subject, or large text, slides sideways. */
+.start-subjects { display: flex; gap: 8px; overflow-x: auto; margin: 4px -16px 0; padding: 4px 16px; scrollbar-width: none; }
+.start-subjects::-webkit-scrollbar { display: none; }
+.start-tile {
+  flex: 1 0 auto; min-width: 72px; min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 0;
+  border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer; border-radius: var(--radius);
 }
-/* The subject is the title of the card; the next lesson is the line under it. */
-.start-subject { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; letter-spacing: var(--tracking-tight); line-height: 1.2; color: var(--heading); }
-.start-subject .ico { color: var(--heading); }
-.start-done { color: var(--good); }
-.start-what { font-size: var(--text-base); font-weight: 500; color: var(--ink); line-height: 1.3; overflow-wrap: anywhere; }
-.start-why { color: var(--muted); font-size: var(--text-sm); line-height: 1.4; }
-.start-card.btn-primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
-.start-card.btn-primary .start-subject, .start-card.btn-primary .start-why, .start-card.btn-primary .start-done,
-.start-card.btn-primary .start-what, .start-card.btn-primary .start-subject .ico { color: var(--on-primary); }
-.start-card.btn-primary .start-why { opacity: 0.85; }
+.start-tile img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-subtle); }
 
 /* Lesson step indicator: Guess · Read · Example · Check. */
 .steps { list-style: none; margin: 0 0 12px; padding: 0; display: flex; gap: 4px; }
@@ -1108,17 +1120,9 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .welcome-list .muted { font-size: var(--text-base); }
 .welcome-list-icon { color: var(--accent-dark); font-size: var(--text-lg); line-height: 1; padding-top: 4px; }
 .welcome-slide .welcome-list .muted { color: var(--muted); }
-.begin-btn { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; margin: var(--space-2, 8px) 0 var(--space-1, 4px); }
-.begin-main { font-size: var(--text-md); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
-.begin-sub { font-size: var(--text-sm); opacity: 0.85; }
-.start-or { margin: var(--space-3, 12px) 0 var(--space-2, 8px); }
-.start-card.suggested { border-color: var(--accent); }
 .mastery + .mastery::before, .pill + .mastery::before, .mastery + .muted::before, .pill + .muted::before { content: '· '; color: var(--muted); }
 
 /* Polish round: first-time-user fixes. Hover styles above sit in @media (hover: hover), so a tap leaves no sticky hover. */
-.rw-entry { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; margin-top: var(--space-2, 8px); }
-.rw-entry-title { display: inline-flex; align-items: center; gap: 4px; }
-.rw-entry-title .ico { color: var(--muted); }
 .rw-topic-line { margin: 4px 0 0; display: flex; align-items: center; gap: 4px; }
 .quiz-actions { display: flex; flex-direction: column; gap: var(--space-2, 8px); margin-top: var(--space-3, 12px); }
 .quiz-actions .btn-primary { width: 100%; }
@@ -1515,18 +1519,14 @@ button.trail-stop { cursor: pointer; }
 .ring-check { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .ring-check.grow { animation: vp-fade var(--motion-base) var(--ease-entrance) var(--motion-slow) both; }
 .goal-num { font-size: var(--text-sm); color: var(--ink); }
-.start-head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.start-head-row .start-title { margin: 0; }
 .start-goal { display: inline-flex; align-items: center; gap: 8px; }
 .start-flame { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-sm); color: var(--muted); }
 .start-flame.on { color: var(--ok-text); }
-.start-head-wrap .start-meta { margin-top: 4px; }
 .flair-note { display: flex; align-items: center; gap: 8px; }
 .week-rings { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .week-ring { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .week-day { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); }
 .top .title-tag { margin-right: auto; margin-left: 4px; }
-.start-subject .title-tag { font-size: var(--text-xs); }
 .title-card .card-title .title-tag { font-size: var(--text-sm); }
 
 /* The celebration: one composed moment inside the done card. */
@@ -1680,7 +1680,7 @@ button.trail-stop { cursor: pointer; }
   .top { padding-left: 24px; padding-right: 24px; }
   .subject-bar { max-width: 1080px; padding-left: 24px; padding-right: 24px; }
   .screen { width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; }
-  .screen.start, .screen.speak-home, .screen.course-home, .screen.tour { max-width: none; }
+  .screen.speak-home, .screen.course-home, .screen.tour { max-width: none; }
   /* The tab bar is a compact bar in the middle, not a phone bar stretched over the screen. */
   .navbar {
     left: 50%; right: auto; transform: translateX(-50%); width: min(520px, 100%);
@@ -1690,9 +1690,12 @@ button.trail-stop { cursor: pointer; }
   .screen.speak-home .bands { display: block; column-count: 2; column-gap: 24px; }
   .screen.speak-home .band { break-inside: avoid; margin-bottom: 16px; }
   .screen.speak-home .band + .band { margin-top: 0; }
-  /* Start screen: the three subject cards side by side; the actions above and below keep a readable width. */
-  .start-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-  .screen.start > :not(.start-cards) { width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; }
+  /* Start screen: one readable column; the painting keeps its rounded lower corners in it. */
+  .screen.start > * { width: 100%; max-width: 672px; margin-left: auto; margin-right: auto; }
+  .screen.start > .start-hero { border-radius: 0 0 var(--radius) var(--radius); height: clamp(260px, calc(100dvh - 420px), 420px); }
+  .screen.start > .start-next { max-width: 560px; }
+  .start-tile { flex-grow: 0; min-width: 112px; }
+  .start-subjects { justify-content: center; }
   /* Subject home: the map on the left at a comfortable size, the next step, films and zones on the right. */
   .screen.course-home { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 24px; row-gap: 0; align-items: start; }
   .screen.course-home > * { grid-column: 2; margin-bottom: 16px; }
