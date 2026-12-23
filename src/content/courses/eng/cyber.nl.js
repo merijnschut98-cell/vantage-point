@@ -324,6 +324,7 @@ export default {
       "said": "Wat de IT-helpdesk zegt: “Fijn dat je het meldt. Ook als je al geklikt hebt: liever nu dan over een week.”",
       "recall": [
         {
+          hint: 'Denk aan het woord speer: waar richt je die op, en wat moet je van tevoren weten om raak te gooien?',
           "q": "Wat maakt spear-phishing anders dan gewone phishing?",
           "options": [
             "Het wordt in grote aantallen verstuurd, met een algemene aanhef",
@@ -572,6 +573,7 @@ export default {
           "why": "Lengte vermenigvuldigt het werk. Vier willekeurige woorden houden dagen stand, acht willekeurige letters vallen snel en een veranderd cijfer voegt bijna niets toe."
         },
         {
+          hint: 'De nepsite geeft alles wat je intikt meteen door. Welk bewijs werkt niet meer zodra het adres niet klopt?',
           "q": "Een medewerker vult de inloggegevens in op een perfect nagemaakte inlogpagina. Welke MFA voorkomt dan nog dat de aanvaller binnenkomt?",
           "options": [
             "Een sleutel of passkey, gekoppeld aan het echte webadres",
@@ -791,6 +793,7 @@ export default {
           "why": "Wie van functie wisselt, krijgt nieuwe rechten maar houdt vaak de oude. Na jaren kan zo iemand overal bij."
         },
         {
+          hint: 'Tel de mensen die beheerwerk doen en vraag je af wie de andere rechten eigenlijk nodig heeft.',
           "q": "Een fabriek vindt 40 beheerdersaccounts, terwijl maar 6 mensen echt beheerwerk doen. Wat is de nette oplossing?",
           "options": [
             "Elk van de zes één apart beheerdersaccount geven voor beheerwerk, en alle andere beheerrechten weghalen",
@@ -907,6 +910,7 @@ export default {
       "title": "OT-beveiliging en IEC 62443",
       "pre": [
         {
+          hint: 'Aan een nieuwe lijn hebben meerdere partijen gewerkt. Wie kiest, wie bouwt en wie maakt de onderdelen?',
           "q": "Een fabriek koopt een nieuwe lijn. Wie is volgens IEC 62443 verantwoordelijk voor de beveiliging ervan?",
           "options": [
             "Fabriek, integrator en leverancier, ieder voor een eigen deel",
@@ -1008,6 +1012,7 @@ export default {
       "said": "Wat de OT-engineer zegt: “Als het niet in de URS staat, krijgen we standaardwachtwoorden en een open usb-poort. Achteraf betalen we meerwerk.”",
       "recall": [
         {
+          hint: 'Kijk naar wie het uitgeeft: een parlement maakt wetten, een normcommissie maakt iets anders.',
           "q": "Een inkoper vraagt of IEC 62443 een wet is die jullie fabriek moet naleven. Wat is het juiste antwoord?",
           "options": [
             "Een Europese wet die fabrieken verplicht om beveiligingsincidenten te melden",
@@ -1019,6 +1024,7 @@ export default {
           "why": "IEC 62443 beschrijft eisen voor fabriek, integrator en leverancier. Het is een norm, geen wet; wetten als NIS2 kunnen er wel naar verwijzen."
         },
         {
+          hint: 'Denk aan de fabrikant van een PLC. Wat levert hij, en wanneer wordt de beveiliging daarin bepaald?',
           "q": "Welke rol heeft volgens IEC 62443 de productleverancier?",
           "options": [
             "Hij is eigenaar van de installatie en draagt het risico",
@@ -1041,6 +1047,7 @@ export default {
           "why": "Na het einde van de ondersteuning blijven gevonden lekken open. In OT kun je de HMI vaak niet snel vervangen, dus afschermen wordt de belangrijkste verdediging."
         },
         {
+          hint: 'Stel je een kasteel voor met alleen een buitenmuur. Wat gebeurt er als iemand daar overheen is?',
           "q": "De directie wil de beveiliging van de fabriek vooral met één sterke firewall regelen. Wat is het bezwaar vanuit gelaagde verdediging?",
           "options": [
             "Een strenge firewall vertraagt het fabrieksnetwerk te veel",
@@ -1241,6 +1248,7 @@ export default {
           "why": "Eerst weten wat je bekijkt en waar het ophoudt; daarna de risico’s, en pas dan de zones en conduits."
         },
         {
+          hint: 'Teken het: wat komt er nieuw bij op de tekening, en waarmee hangt dat aan de rest?',
           "q": "Een voedingsfabriek voegt een zesde productielijn toe die alleen op de zone met fabrieksbrede systemen aansluit. Wat komt er in de zone-indeling bij?",
           "options": [
             "Eén zone en één conduit, met poorten, richting en eigenaar vastgelegd",
@@ -1263,6 +1271,7 @@ export default {
           "why": "Een usb-stick brengt data en soms malware de zone in, langs alle firewalls. Het is een conduit, dus hij hoort beheerd te worden."
         },
         {
+          hint: 'Een diode in de elektronica is een soort ventiel. Wat doet dat met de richting van verkeer?',
           "q": "Wat doet een data-diode?",
           "options": [
             "Hij laat verkeer fysiek maar één kant op",
@@ -1449,6 +1458,7 @@ export default {
       "said": "Wat de leverancier zegt: “Onze PLC is gecertificeerd voor SL 2.” Wat de OT-engineer terugzegt: “Mooi. En hoe stel ik hem in zodat mijn zone dat ook haalt?”",
       "recall": [
         {
+          hint: 'Capability gaat over wat iets kán. Is dat hetzelfde als wat het bij jou op de vloer doet?',
           "q": "Een leverancier noemt het capaciteitsniveau (SL-C) van zijn component. Wat zegt dat getal precies over jouw installatie?",
           "options": [
             "Het niveau dat jouw zone in de praktijk echt heeft gehaald",
@@ -1709,6 +1719,7 @@ export default {
           "why": "Zo weet je wie er binnen is, wanneer en wat de monteur deed, en staat de deur alleen open als het nodig is."
         },
         {
+          hint: 'Een score zegt hoe erg het zou kunnen zijn. Wat wil je daarnaast weten over wat aanvallers nu doen?',
           "q": "Waarom is de KEV-catalogus van CISA in OT vaak een beter signaal dan alleen de CVSS-score?",
           "options": [
             "Hij geeft een hogere score dan CVSS voor OT-lekken",
@@ -1900,6 +1911,7 @@ export default {
       "said": "Wat de compliance officer zegt: “Dit is geen IT-project. Het bestuur tekent voor de maatregelen en moet zelf een training volgen.”",
       "recall": [
         {
+          hint: 'NIS2 is een Europese afkorting. Welke soorten Europese regels moeten de landen zelf nog omzetten?',
           "q": "Een collega zegt: “NIS2 is een Nederlandse wet.” Wat is het eigenlijk?",
           "options": [
             "Een Nederlandse wet, maar dan voor veel meer sectoren dan energie en ziekenhuizen",
@@ -1922,6 +1934,7 @@ export default {
           "why": "Een richtlijn heeft een nationale wet nodig, en de Nederlandse kwam zo’n twee jaar na de deadline. De data komen uit het Staatsblad; details kunnen nog worden aangepast."
         },
         {
+          hint: 'Registreren is jezelf bekendmaken. Aan wie, en welke gegevens heeft die nodig om je te kunnen helpen?',
           "q": "Wat houdt de registratieplicht in?",
           "options": [
             "Incidenten binnen 24 uur vastleggen in een eigen logboek",
@@ -2596,6 +2609,7 @@ export default {
       "said": "Wat de crisismanager zegt: “Het onderzoek loopt nog, maar de 24-uursmelding gaat er nu uit. Aanvullen kan later.”",
       "recall": [
         {
+          hint: 'Na 24 uur weet je nog bijna niets. Wat kun je dan al wel zeggen dat anderen helpt om op te letten?',
           "q": "Je schrijft de vroegtijdige waarschuwing die binnen 24 uur naar het NCSC moet. Wat hoort er in, en wat nog niet?",
           "options": [
             "Vermoeden van kwade opzet en grensoverschrijdende gevolgen",
@@ -2824,6 +2838,7 @@ export default {
       "said": "Wat de IT-manager zegt: “Niet herstarten, kabel eruit, mij bellen. Die drie dingen hangen nu bij elke pc.”",
       "recall": [
         {
+          hint: 'Loop een brand in gedachten door: wat doe je ervoor, tijdens en erna?',
           "q": "Wat is de juiste volgorde van de fases in de klassieke incidentresponscyclus van NIST?",
           "options": [
             "Herstel, detectie, indamming en voorbereiding, evaluatie",
@@ -2835,6 +2850,7 @@ export default {
           "why": "Eerst voorbereid zijn, dan merken, dan stoppen en herstellen, en tot slot leren. Wat je leert, gaat terug naar de voorbereiding."
         },
         {
+          hint: 'Indammen is zorgen dat het niet verder komt. Welke actie houdt de verspreiding tegen en repareert nog niets?',
           "q": "Welke actie hoort bij indamming?",
           "options": [
             "Een evaluatie houden met de betrokkenen",
@@ -3059,6 +3075,7 @@ export default {
           "why": "Bij een grote aanval zijn je eigen systemen niet te vertrouwen. Een papieren lijst en een kanaal buiten je netwerk werken dan nog."
         },
         {
+          hint: 'Stel je dezelfde storing voor bij twee bedrijven, van wie één heeft geoefend met papier. Wat gebeurt er op de vloer?',
           "q": "Waarom verliest een bedrijf met een geoefende handmatige noodprocedure minder marge tijdens een uitval van MES en ERP van twee weken?",
           "options": [
             "De productie draait op lager tempo door in plaats van stil te vallen",
