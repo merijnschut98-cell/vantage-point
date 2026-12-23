@@ -7,6 +7,12 @@ import { h } from './dom.js';
 
 let seq = 0;
 
+// A long address breaks before its @ and not in the middle of a word. Text nodes and one <wbr>, never markup.
+function breakBeforeAt(text) {
+  const at = text.indexOf('@');
+  return at < 0 ? text : [text.slice(0, at), h('wbr'), text.slice(at)];
+}
+
 // One sheet over the page. Focus starts on the last button; Escape is `cancel`. Tab stays on the buttons.
 function sheetOf(title, body, choices, cancel) {
   const before = document.activeElement;
@@ -37,7 +43,7 @@ function sheetOf(title, body, choices, cancel) {
         }
       },
     },
-    h('h2', { class: 'badge-sheet-name', id: titleId }, title),
+    h('h2', { class: 'badge-sheet-name', id: titleId }, breakBeforeAt(title)),
     h('p', { class: 'account-sheet-body' }, body),
     h('div', { class: 'account-sheet-actions' }, actions));
     overlay = h('div', { class: 'badge-sheet-overlay account-sheet-overlay' }, sheet);

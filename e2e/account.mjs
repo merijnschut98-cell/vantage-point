@@ -453,6 +453,9 @@ export const accountSections = [
     await title.waitFor();
     const o = await title.evaluate((e) => { const a = e.getBoundingClientRect(); const b = e.closest('.account-sheet').getBoundingClientRect(); return { left: a.left - b.left, right: b.right - a.right }; });
     check(o.left >= 0 && o.right >= 0, `the title sticks out of the sheet (${Math.round(o.left)}, ${Math.round(o.right)})`);
+    // The address breaks before the @ when it has to break, and the text stays as it was.
+    check(await title.evaluate((e) => e.querySelectorAll('wbr').length === 1 && e.querySelector('wbr').nextSibling.textContent.startsWith('@')), 'no break before the @');
+    check(await title.textContent() === en.whoseTitle(A), `the title reads ${await title.textContent()}`);
   }),
 
   section('erase everything: signs out, and leaves nothing of a person on the device', async ({ go, check }) => {
