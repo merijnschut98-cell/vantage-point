@@ -165,8 +165,7 @@ export default {
       sayIt: 'Leg in 60 seconden uit waarom een fabriek naast de week ook een maandreview nodig heeft, en hoe je een rij leest.',
       terms: [
         { term: 'Maandreview', def: 'Het maandelijkse overleg van de plantmanager over de trend van de cijfers en over mensen en geld.' },
-        { term: 'Bowlingkaart', def: 'Een tabel met een rij per doel en per maand het plan en wat er werkelijk uitkwam.' },
-        { term: 'Jaar tot nu toe', def: 'Alles vanaf januari bij elkaar, vergeleken met het plan voor dezelfde maanden.' },
+        { term: 'Rood jaar', def: 'Een jaar waarin het totaal sinds januari het plan niet haalt.' },
       ],
     },
     {
@@ -568,7 +567,7 @@ export default {
           id: 'list',
           title: 'Vijf vakjes per besluit',
           teach: [
-            'Maak een lijst van de besluiten van vorig kwartaal. Elk besluit is een regel op de lijst, met vijf vakjes: Besluit, Wanneer en wie, Toen bekend, Verwacht en Tot nu toe. Zet bij Verwacht ook wanneer het te zien zou zijn.\n\nHaal het uit de besluitenlijst van het team, waarin elk besluit meteen is genoteerd, en uit de notulen. Niet uit je geheugen. Zie Uitvoeren (Besluiten voor elkaar krijgen).',
+            'Maak een lijst van de besluiten van vorig kwartaal. Elk besluit is een regel op de lijst, met vijf vakjes: Besluit, Wanneer en wie, Toen bekend, Verwacht en Tot nu toe. Zet bij Verwacht de verwachte uitkomst en wanneer die te zien zou zijn.\n\nHaal het uit de besluitenlijst van het team, waarin elk besluit meteen is genoteerd, en uit de notulen. Niet uit je geheugen. Zie Uitvoeren (Besluiten voor elkaar krijgen).',
             'De tabel geeft een voorbeeld, met de vakjes onder elkaar. Extra controle op lijn 3. 14 april, kwaliteitschef. Toen bekend: zes klachten in maart. Verwacht: hoogstens drie in juni. Tot nu toe: zes in juni.\n\nStond er geen verwachting opgeschreven? Zeg dat eerlijk en verzin er achteraf geen. Schrijf voor het volgende besluit wel op wat je verwacht.',
           ],
           why: [
