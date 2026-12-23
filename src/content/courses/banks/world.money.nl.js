@@ -251,7 +251,7 @@ export default {
       id: 'b16',
       topic: 'debt',
       level: 2,
-      source: { lesson: 'world.money.budget', quote: 'Geef je meer uit dan je ontvangt, dan is er een tekort. In 2025 was dat €18,9 miljard. De schuld is iets anders: alles wat er nog openstaat, eind 2025 €524 miljard. Denk aan een badkuip. Het tekort is het water dat dit jaar uit de kraan komt, de schuld is hoe vol het bad staat. Een overschot laat water weglopen.' },
+      source: { lesson: 'world.money.budget', quote: 'Geef je meer uit dan je ontvangt, dan is er een tekort. In 2025 was dat €18,9 miljard. De overheidsschuld is iets anders: alles wat er nog openstaat, eind 2025 €524 miljard. Denk aan een badkuip. Het tekort is het water dat dit jaar uit de kraan komt, de schuld is hoe vol het bad staat. Een overschot laat water weglopen.' },
       kind: 'mc',
       chart: 'world.money.test.balance',
       q: 'Bij de koffie zegt een collega: “In 2024 was het tekort veel kleiner dan in 2020, dus in 2024 is er op de staatsschuld afgelost.” Wat klopt?',

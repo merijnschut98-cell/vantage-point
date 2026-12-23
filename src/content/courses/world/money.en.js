@@ -1811,7 +1811,7 @@ export default {
           id: 'broad',
           title: 'Broad prosperity',
           teach: [
-            'That is why Statistics Netherlands (CBS) publishes the Monitor of Well-being, in Dutch “brede welvaart”. It covers what matters for quality of life: health, work, income, social ties, housing, clean air, safety.\n\nIt looks three ways: here and now, later (what we leave for the next generation) and elsewhere (what our way of life means for the rest of the world).',
+            'That is why Statistics Netherlands (CBS) publishes the Monitor of Well-being, in Dutch “brede welvaart”. Broad prosperity covers what matters for quality of life: health, work, income, social ties, housing, clean air, safety.\n\nIt looks three ways: here and now, later (what we leave for the next generation) and elsewhere (what our way of life means for the rest of the world).',
           ],
           why: ['You can do well now by using up something that is needed later or elsewhere. A single view does not show that.'],
           simpler: ['Think of a household. It is not only what comes in this month that counts, also the repairs you put off and the nuisance for the neighbours.'],

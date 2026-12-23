@@ -159,12 +159,24 @@ test('a written module of a subject that is not on screen stays out of every lis
   const { newLookBacks } = await import('../src/core/lookback.js');
   const fresh = defaultState();
   assert.ok(!shownSubjects().flatMap((s) => pickableModules(s)).some((m) => m.subject === 'world'));
-  const cards = today.startCards(fresh, '2026-12-23', nl, 'nl', Date.parse('2026-12-23T12:00:00Z'));
-  assert.doesNotMatch(JSON.stringify(cards), /world\./);
   assert.doesNotMatch(JSON.stringify(awardFlair(fresh, 1)), /"world\.money|"tier"/);
   assert.deepEqual(newBadges(fresh, 1), []);
   assert.doesNotMatch(JSON.stringify(newLookBacks(fresh)), /world\./);
   assert.ok(!tourModel(null).some((s) => JSON.stringify(s).includes('world.money')));
+});
+
+// The start screen's next step, also with stored data that says he last worked in World knowledge: never the hidden
+// subject. "I know this already" sits on the module screen only, which the bar does not lead to.
+test('the start screen never offers the hidden subject, also when stored data says he worked there', async () => {
+  const { startNext } = await import('../src/core/today.js');
+  const ids = MODULES.find((m) => m.id === 'world.money').lessons;
+  const now = Date.parse('2026-12-23T12:00:00Z');
+  const worked = { ...defaultState(), courses: { world: { lessons: { [ids[0]]: { read: now - 1000 } }, sessions: [{ day: '2026-12-23', kind: 'lesson', ts: now - 500 }] } } };
+  for (const state of [defaultState(), worked]) {
+    const n = startNext(state, '2026-12-23', nl, 'nl', now);
+    assert.notEqual(n.subject, 'world');
+    assert.doesNotMatch(JSON.stringify(n), /world\./);
+  }
 });
 
 test('a coming subject earns no title or medal, and a world id names its subject', () => {
