@@ -169,7 +169,7 @@ export default {
     },
     {
       id: 'perf.kpis.shape',
-      gist: 'Beslis per tak of een formule past en hoe diep je gaat: dieper waar het gat groot en onduidelijk is, ondieper waar niemand kan meten of handelen.',
+      gist: 'Beslis per tak of een formule past en hoe diep: diep bij een groot, onduidelijk gat, ondiep waar niemand kan meten of handelen.',
       title: 'Het type en de diepte van een boom kiezen',
       pre: [
         {
@@ -184,7 +184,7 @@ export default {
           id: 'fit',
           title: 'Wanneer een formule past',
           teach: [
-            'Er zijn twee soorten boom: een rekenboom, waarvan de takken exact optellen of vermenigvuldigen tot het cijfer bovenaan, en een logische boom, die de belangrijkste drivers noemt zonder formule. Hier beslis je welke je tekent. Een rekenboom is alleen eerlijk als drie dingen kloppen: de eenheden passen bij de formule (gelijke wordt bij gelijke opgeteld en de factoren vermenigvuldigen tot de eenheid bovenaan), de takken overlappen niet, en de formule is echt hoe het resultaat ontstaat. De doorlooptijd van een aansluiting is de som van stappen die na elkaar lopen. De goede output van een lijn is uren maal draaiaandeel maal snelheid maal aandeel goed.',
+            'Een rekenboom telt of vermenigvuldigt exact tot het cijfer bovenaan; een logische boom noemt de belangrijkste drivers zonder formule. Een rekenboom is alleen eerlijk als drie dingen kloppen: de eenheden passen (gelijk bij gelijk optellen, factoren vermenigvuldigen tot de eenheid bovenaan), de takken overlappen niet, en het resultaat ontstaat echt zo. De doorlooptijd van een aansluiting is de som van stappen na elkaar. De goede output van een lijn is uren maal draaiaandeel maal snelheid maal aandeel goed.',
             'Als een van de drie niet klopt, geeft een formule schijnnauwkeurigheid. “Klanttevredenheid = aandeel op tijd × aandeel kwaliteit × prijscijfer” ziet er exact uit, maar niemand weet dat tevredenheid als een product werkt. Stappen die naast elkaar lopen tellen ook niet op tot de doorlooptijd: alleen de langste telt. Een logische boom zegt “tevredenheid hangt af van snelheid, kwaliteit en contact” en blijft eerlijk. Mengen mag: een formule voor het deel dat een proces maakt, labels voor het deel dat van mensen afhangt.',
           ],
           why: [
@@ -193,6 +193,7 @@ export default {
           ],
           simpler: [
             'Denk aan een recept en een etentje. In een recept tellen de hoeveelheden exact op en kun je de kosten uitrekenen. Of de avond slaagt hangt af van het eten, de sfeer en het gezelschap, maar niet volgens een formule.',
+            'Denk aan koken: de aardappels en de saus staan tegelijk op het vuur. Je eet pas als de langzaamste pan klaar is. Tel je de twee kooktijden op, dan krijg je een getal dat precies lijkt en toch niet klopt.',
           ],
           ask: ['r0', 'c0'],
         },
@@ -201,7 +202,7 @@ export default {
           title: 'Takken die elkaar duwen',
           teach: [
             'In een rekenboom lijken de takken los van elkaar te staan: verhoog elk van vier factoren met 10 procent en het cijfer bovenaan stijgt met zo’n 46 procent, (1,1 × 1,1 × 1,1 × 1,1 is ongeveer 1,46). In de praktijk duwen takken elkaar vaak. Een pers sneller laten draaien verhoogt de snelheid per draaiuur, maar kan het aandeel goede stuks verlagen. Meer klussen per ploeg plannen verhoogt de bezetting, maar ook het aandeel klussen dat niet klaar is voor de start.',
-            'Zie je dat, doe dan drie dingen. Markeer het paar in de boom. Zet een bewaker naast het duwcijfer, zoals bij gekoppelde indicatoren, twee cijfers die elkaar bewaken, zoals output met kwaliteit. En toets met data: vergelijk de weken met een hogere snelheid met hun aandeel goed. Beloof de directie niet de vermenigvuldigde winst. Zeg “hooguit dit, en waarschijnlijk minder”.',
+            'Zie je zo’n wisselwerking tussen takken, doe dan drie dingen. Markeer het paar in de boom. Zet een bewaker naast het duwcijfer, zoals bij gekoppelde indicatoren, twee cijfers die elkaar bewaken, zoals output met kwaliteit. En toets met data: vergelijk de weken met een hogere snelheid met hun aandeel goed. Beloof de directie niet de vermenigvuldigde winst. Zeg “hooguit dit, en waarschijnlijk minder”.',
           ],
           why: [
             'De vermenigvuldiging klopt alleen als de andere factoren blijven waar ze zijn. Bewegen ze mee, dan is de winst bovenaan kleiner of weg.',
@@ -209,6 +210,7 @@ export default {
           ],
           simpler: [
             'Denk aan een vloer dweilen. Sneller gaan maakt de vloer eerder nat, maar er blijven strepen achter. Een boom die alleen de snelheid telt, vergeet de strepen.',
+            'Denk aan de oven hoger zetten om eerder te kunnen eten. Je kijkt dan ook door het ruitje of de korst niet verbrandt. Zo zie je meteen wat de haast kost, en niet pas aan tafel.',
           ],
           ask: ['r1', 'c1'],
         },
@@ -216,7 +218,7 @@ export default {
           id: 'depth',
           title: 'Hoe diep, per tak',
           teach: [
-            'Een gangbare regel is: stop waar een team wekelijks kan handelen. Wat je nu beslist is dat dit zelden overal dezelfde diepte is. Ga dieper waar een tak groot is en de oorzaak onduidelijk. Blijf ondiep waar hij klein is, of waar je al weet wat te doen. Neem de duur van een stroomstoring: de storing ontdekken, reistijd, de oorzaak vinden, herstel en terugschakelen. Laten de data zien dat de oorzaak vinden de grootste stap is, dan krijgt die tak twee niveaus erbij: informatie uit de verkeersleiding, diagnose op afstand en de ploeg ter plaatse. De andere takken blijven zoals ze zijn.',
+            'Een gangbare regel: stop waar een team wekelijks kan handelen. De diepte van een boom is dan zelden overal gelijk. Ga dieper waar een tak groot is en de oorzaak onduidelijk. Blijf ondiep waar hij klein is, of waar je al weet wat te doen. Neem de duur van een stroomstoring: de storing ontdekken, reistijd, de oorzaak vinden, herstel en terugschakelen. Is de oorzaak vinden volgens de data de grootste stap, splits dan alleen die tak: informatie uit de verkeersleiding, diagnose op afstand en de ploeg ter plaatse.',
             'Elk niveau kost iets: een cijfer dat iemand wekelijks moet meten, en een eigenaar. Een niveau zonder data en zonder eigenaar is een gok die als vakje is getekend. Te ondiep geeft een slogan waar niemand iets mee kan, te diep geeft veertig cijfers die niemand leest. Een toets per tak: als ik dit opdeel, doet dan iemand iets anders? Zo niet, stop.',
           ],
           why: [
@@ -225,11 +227,12 @@ export default {
           ],
           simpler: [
             'Denk aan een kaart. Voor het stuk dat je niet kent, zoom je in op de plattegrond, voor de snelweg kijk je naar het hele land. Een kaart die overal is ingezoomd, zou te groot zijn om te lezen.',
+            'Denk aan planten in huis. Elke plant erbij vraagt water en iemand die eraan denkt. Zet je er te veel neer, dan vergeet je de helft. Neem er dus alleen een bij als iemand hem echt gaat verzorgen.',
           ],
           pictures: [
             {
               id: 'perf.kpis.shape.depth',
-              alt: 'Driverboom voor de duur van een stroomstoring: vijf takken, waarvan alleen de oorzaak vinden een tweede niveau heeft, met informatie uit de verkeersleiding, diagnose op afstand en de ploeg ter plaatse.',
+              alt: 'Driverboom voor de duur van een stroomstoring: vijf takken, waarvan alleen de oorzaak vinden verder is opgedeeld, in informatie uit de verkeersleiding, diagnose op afstand en ploeg ter plaatse.',
             },
           ],
           ask: ['r2', 'c2'],
@@ -238,7 +241,7 @@ export default {
           id: 'audience',
           title: 'Eén boom, meerdere diepten',
           teach: [
-            'Dezelfde boom wordt op verschillende diepte gelezen. De directeur ziet de bovenste twee niveaus en de een of twee rode takken. De plantmanager ziet drie niveaus. Een ploeg ziet alleen zijn eigen takken, met drie tot zeven cijfers, omdat een team op maar een paar tegelijk stuurt. Je tekent dus niet drie bomen maar één, en laat elke lezer het deel zien dat past bij zijn besluit. Delen twee teams een tak, zoals wachten op een ploeg, dat van zowel planning als de ploegen in het veld afhangt, dan krijgt een van hen de rol van eigenaar en het andere een ondersteunend cijfer. Anders is de tak van niemand.',
+            'Eén boom wordt op verschillende diepten gelezen. De directeur ziet de bovenste twee niveaus en de rode takken, de plantmanager drie niveaus. Een ploeg ziet alleen zijn eigen takken, met drie tot zeven cijfers, want een team stuurt op maar een paar tegelijk. Laat elke lezer het deel zien dat bij zijn besluit past. Een gedeelde tak, zoals wachten op een ploeg, hangt van planning én het veld af. Geef een van hen de rol van eigenaar en het andere team een ondersteunend cijfer, anders is de tak van niemand.',
             'De balanced scorecard bekijkt een bedrijfsonderdeel vanuit vier invalshoeken (financieel, klant, interne processen, leren en groeien) en doet een ander werk: die kijkt of het bord als geheel in balans is. De scorecard zegt dát er iets niet klopt, de boom zegt waar je moet kijken. Gebruik de scorecard dus voor het overzicht en teken een boom onder een cijfer dat rood wordt. De valkuil is een scorecard met de cijfers van alle bomen erin: dat is dan geen overzicht meer.',
           ],
           why: [
@@ -247,6 +250,7 @@ export default {
           ],
           simpler: [
             'Denk aan de vertrekborden op een luchthaven. Het grote bord toont alle vluchten, bij de gate staat alleen die van jou. Het is dezelfde informatie op een andere diepte voor elke lezer.',
+            'Denk aan een auto en de garage. Een lampje op het dashboard zegt dat er iets mis is. Wat er mis is, zoekt de monteur onder de motorkap. Zet je elk onderdeel op het dashboard, dan leest niemand het meer.',
           ],
           example: {
             kind: 'faded',

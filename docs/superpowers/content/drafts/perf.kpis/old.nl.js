@@ -87,6 +87,7 @@ export default {
           q: 'Wat maakt van een cijfer een KPI?',
           options: ['Het staat al jaren op het dashboard van de directie', 'Iemand handelt erop als het beweegt', 'Het wordt dagelijks als cijfer gemeten en vastgelegd', 'Het komt rechtstreeks uit het ERP-systeem (het centrale systeem voor orders en voorraad)'],
           answer: 'Iemand handelt erop als het beweegt',
+          lintOk: 'pinned text of pm.perform.kpis: the recall slot keeps its wording',
           why: 'Een KPI is er om te sturen. Een cijfer dat nergens tot actie leidt is informatie, hoe vaak je het ook meet.',
         },
         {
