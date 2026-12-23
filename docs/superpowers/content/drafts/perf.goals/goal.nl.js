@@ -216,7 +216,7 @@ export default {
           id: 'range',
           title: 'Bandbreedte en actiegrens',
           teach: [
-            'Werk met een bandbreedte, niet met één punt, want resultaten schommelen van week tot week. “Tussen 83 en 87%, mikpunt 85” laat een team een normale week onderscheiden van een echte verandering. Eén punt maakt van elke normale dip een mislukking.\n\nHoud het doel (waar we heen willen) los van de actiegrens (trigger): het niveau waarop we stoppen en een oorzaak zoeken, zoals elke week onder de 80%. Waar zo’n actiegrens volgens de data staat, hoort bij de module Spreiding en besluiten.',
+            'Werk met een bandbreedte, niet met één punt, want resultaten schommelen van week tot week. “Tussen 83 en 87%, mikpunt 85” laat een team een normale week onderscheiden van een echte verandering. Eén punt maakt van elke normale dip een mislukking.\n\nHoud het doel (waar we heen willen) los van de actiegrens (trigger): het niveau waarop we stoppen en een oorzaak zoeken, zoals elke week onder de 80%. Hoe je die grens kiest, lees je in de les Waar leg je de actiegrens? van de module Spreiding en besluiten.',
           ],
           why: [
             'Geen twee weken zijn gelijk. Een band met een aparte ondergrens vertelt wanneer je niets hoeft te doen en wanneer wel.',
@@ -509,7 +509,7 @@ export default {
           title: 'Punt 11 en het systeem',
           teach: [
             'W. Edwards Deming, de statisticus die na de oorlog kwaliteit doceerde in Japan, zette in Out of the Crisis (1986) 14 punten voor management op een rij. Punt 11: schaf quota op de vloer af, en schaf sturen op doelstellingen (management by objective) af, managen met getalsdoelen; zet er leiderschap voor in de plaats.\n\nZijn redenering: in een stabiel proces, waarvan de resultaten alleen rond een vast gemiddelde schommelen, bepaalt het systeem het resultaat. Een doel zonder methode verandert de druk, niet het resultaat. Zijn vraag was: met welke methode?',
-            'De rekensom erachter: in een stabiel proces valt ongeveer de helft van de weken onder het gemiddelde, vanzelf. Zet het doel op het gemiddelde en ongeveer de helft van de weken wordt rood, en elke rode week leidt tot uitleg van ruis. De achtergrond hoort bij de module Spreiding en besluiten.',
+            'De rekensom erachter: in een stabiel proces valt ongeveer de helft van de weken onder het gemiddelde, vanzelf. Zet het doel op het gemiddelde en ongeveer de helft van de weken wordt rood, en elke rode week leidt tot uitleg van ruis. De achtergrond staat in de les Elk cijfer beweegt van de module Spreiding en besluiten.',
           ],
           why: [
             'Als het werk niet verandert, levert hetzelfde werk hetzelfde patroon op. Harder roepen voegt niets toe aan hoe het proces loopt.',
@@ -571,7 +571,7 @@ export default {
             kind: 'faded',
             text: 'De maandelijkse leverbetrouwbaarheid van een verspaningsbedrijf lag de afgelopen 12 maanden tussen 84% en 92%, gemiddeld 88%, zonder trend en zonder verandering in de werkwijze. Voor volgend jaar zet het concern een doel van 90%, met een bonus voor de fabrieksleiding als het jaargemiddelde dat haalt. Verder verandert er niks.',
             ask: 'Wat voorspel je, en wat stel je voor?',
-            reveal: 'Voorspel dat de meeste maanden rood worden: met hetzelfde systeem blijven de resultaten rond 88% schommelen. Verwacht elke maand uitleg, en misschien creatief tellen, zoals meten tegen nieuwe leverbeloftes.\n\nStel voor eerst de methode te benoemen, bijvoorbeeld een materiaalgereedheidscheck en een vaste volgorde op de bottleneck, en het doel pas te zetten als het effect daarvan bekend is. Laat de natuurlijke bandbreedte van het cijfer zien (de module Spreiding en besluiten), en maak de bonus los van deze ene KPI.',
+            reveal: 'Voorspel dat de meeste maanden rood worden: met hetzelfde systeem blijven de resultaten rond 88% schommelen. Verwacht elke maand uitleg, en misschien creatief tellen, zoals meten tegen nieuwe leverbeloftes.\n\nStel voor eerst de methode te benoemen, bijvoorbeeld een materiaalgereedheidscheck en een vaste volgorde op de bottleneck, en het doel pas te zetten als het effect daarvan bekend is. Laat de natuurlijke bandbreedte van het cijfer zien (de les Een grafiek met grenzen lezen van de module Spreiding en besluiten), en maak de bonus los van deze ene KPI.',
           },
           ask: ['r3', 'c2'],
         },

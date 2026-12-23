@@ -3174,7 +3174,7 @@ export default {
      "title": "Twee cijfers naast elkaar",
      "teach": [
       "Eén cijfer beantwoordt één vraag. Zet er daarom twee naast elkaar, bijvoorbeeld het aandeel op tijd en de traagste gevallen.",
-      "Zet bij een percentage altijd het aantal gevallen: “88 procent, 14 van 16”. Waarom kleine aantallen zo springen, hoort bij de module Spreiding en besluiten.\n\nHoe lang open werk al openstaat, kun je ook volgen. Dat staat in Agile, in de les “Cycle time, throughput en de wet van Little”."
+      "Zet bij een percentage altijd het aantal gevallen: “88 procent, 14 van 16”. Waarom kleine aantallen zo springen, lees je in de les Kleine aantallen en ranglijsten van de module Spreiding en besluiten.\n\nHoe lang open werk al openstaat, kun je ook volgen. Dat staat in Agile, in de les “Cycle time, throughput en de wet van Little”."
      ],
      "why": [
       "Elk van beide kan er goed uitzien terwijl de ander iets mist. Samen vullen ze elkaar aan.",
@@ -3656,7 +3656,7 @@ export default {
      "title": "Oud en nieuw naast elkaar",
      "teach": [
       "Laat een tijd lang beide samenvattingen zien, van dezelfde gevallen. In het plaatje is het hele jaar op twee manieren uitgerekend: het gemiddelde blijft rond 14 dagen, de mediaan rond 9. De sprong is weg. Het werk werd in juli dus niet sneller.\n\nZet erbij wanneer en waarom er is gewisseld.",
-      "Vraag de maker rustig waarom er is gewisseld. Er kan een goede reden zijn. Hoe je iemands cijfer tegenspreekt, hoort bij de module Spreiding en besluiten.\n\nDenk je dat het cijfer met opzet mooier is gemaakt? Vertel dan alleen je eigen projectleider wat je zag. Hij volgt de regels van de klant. Zoek niets uit en spreek niemand erop aan."
+      "Vraag de maker rustig waarom er is gewisseld. Er kan een goede reden zijn. Hoe je iemands cijfer tegenspreekt, lees je in de les De vergelijking die de directie maakt van de module Spreiding en besluiten.\n\nDenk je dat het cijfer met opzet mooier is gemaakt? Vertel dan alleen je eigen projectleider wat je zag. Hij volgt de regels van de klant. Zoek niets uit en spreek niemand erop aan."
      ],
      "why": [
       "Met beide naast elkaar ziet de lezer zelf hoeveel het verschil door de rekenwijze komt.",
