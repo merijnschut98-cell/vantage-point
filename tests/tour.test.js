@@ -27,7 +27,7 @@ test('tourModel: the four subjects in order, counts computed from the data', () 
   const perf = m.find((x) => x.id === 'perf');
   assert.equal(perf.modules, 8);
   assert.equal(perf.lessons, MODULES.filter((x) => x.subject === 'perf').reduce((n, x) => n + x.lessons.length, 0));
-  assert.equal(perf.lessons, 52);
+  assert.equal(perf.lessons, 64);
   assert.equal(perf.films, 0);
   assert.equal(perf.hasMap, true);
   // The module to try is one that opens: the first live one in the order of the fields, none while all are coming.

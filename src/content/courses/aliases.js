@@ -13,6 +13,8 @@ export const ALIAS_WAVES = Object.freeze([
     slots: { 'pm.perform.tree': { r0: { seed: 'r0' } }, 'pm.perform.strategymap': { r0: { seed: 'r0' } } } },
   { wave: 2, module: 'perf.goals', seedDue: '2027-01-05',
     lessons: { 'pm.perform.smart': 'perf.goals.smart', 'pm.perform.targets': 'perf.goals.targets', 'pm.perform.hoshin': 'perf.goals.hoshin', 'pm.perform.deming': 'perf.goals.deming' } },
+  { wave: 3, module: 'perf.variation', seedDue: '2027-01-06',
+    lessons: { 'pm.perform.signals': 'perf.variation.signals' } },
 ]);
 
 const has = (o, k) => o !== null && typeof o === 'object' && Object.hasOwn(o, k);

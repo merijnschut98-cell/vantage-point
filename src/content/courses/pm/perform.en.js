@@ -1,4 +1,4 @@
-// pm.perform (EN): Performance management: the performance conversation and behaviour, and rhythm and system. The indicator lessons are in perf.kpis, the goal lessons in perf.goals.
+// pm.perform (EN): Performance management: the performance conversation and behaviour, and rhythm and system. The indicator lessons are in perf.kpis, the goal lessons in perf.goals, the lesson on variation in perf.variation.
 export default {
   lessons: [
     {
@@ -585,92 +585,6 @@ export default {
         { term: 'Year-to-date', def: 'The total or average from the start of the year up to now, compared with the plan for the same period.' },
         { term: 'Management by exception', def: 'Spending meeting time only on what is off track, plus results that look too good.' },
         { term: 'Countermeasure', def: 'A one-page response to a red row: gap, cause, action, owner, date and expected result.' },
-      ],
-    },
-    {
-      id: 'pm.perform.signals',
-      gist: 'In the meeting ask not “why was this week red?” but “is there a signal?”; natural process limits show what is ordinary noise.',
-      title: 'Signals and noise in the review',
-      pre: [
-        {
-          q: 'A weekly KPI went from 86% to 83%. What do you need to know before calling it a real change?',
-          options: ['Who was in charge of the team in the week of the drop', 'What the annual target is for this KPI', 'What the number was in the same week last year', 'How much the number normally moves each week'],
-          answer: 'How much the number normally moves each week',
-          why: 'A drop of three points means nothing if the number routinely moves by five.',
-        },
-      ],
-      teach: [
-        'Most red-green boards compare one point with a target. That mixes two questions: is it good enough (the target), and has anything changed (a signal)?\n\nDonald Wheeler’s Understanding Variation (1993) brings the control chart from the shop floor to management numbers, under the name process behaviour chart. The background on common and special causes is in Quality basics (Variation: common and special cause).',
-        'The usual version is the XmR chart, called the I-MR chart in Quality basics: X for the individual values, mR for the moving range, the difference between each value and the one before it, ignoring the sign.\n\nThe natural process limits are the average plus and minus 2.66 times the average moving range; values between them are this process’s routine noise. The moving ranges get their own upper range limit: 3.268 times the average moving range. Both factors are fixed constants, not choices.',
-        'Two common rules give a signal: a point outside the limits, or a long run on one side of the average. Wheeler counts eight in a row; Quality basics teaches seven, and some plants use nine. Agree one count per plant and keep to it.\n\nWithout a signal, don’t ask anyone to explain a single week. If the process is stable but its average or spread isn’t good enough, the system needs changing: an improvement project, not a meeting action.',
-        'In the review, replace “why was this week red?” with “is there a signal?” If yes, look for the special cause, with facts, cause and commitment from the performance conversation. If no, and the level isn’t good enough, change the system, as in the lesson Targets and variation: Deming’s challenge in Performance.\n\nRecompute the limits only after a real, explainable change. Compare the target with the limits: a target inside them will be met and missed by chance.',
-        'What goes wrong: limits worked out from too few points; limits confused with targets or with the customer’s spec limits; charts drawn but red-green still deciding the discussion.\n\nExperts argue about the statistics. Wheeler holds that the limits work well enough for most data, even when it isn’t bell-shaped; others want more data or other charts.\n\nA sharp question: “Is this a signal, or just this process’s normal week?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Weekly on-time delivery at a machining plant over 10 weeks: 86, 82, 88, 84, 85, 90, 83, 87, 84, 81%. The average is 85.0%. The nine moving ranges are 4, 6, 4, 1, 5, 7, 4, 3 and 3, which add up to 37, so the average moving range is about 4.1. The limits come out at about 74 and 96%.\n\nThe target is 85%. This week, 81%, is red. The plant manager asks the planning head to explain it at Thursday’s review.',
-        ask: 'What do you say before Thursday?',
-        reveal: 'The 81 lies well within the limits of about 74 to 96, no moving range comes near the upper range limit of about 13.4 (3.268 × 4.1), and there is no long run, so there is no signal: explaining this week means explaining noise.\n\nPoint out that a target equal to the average makes about half the weeks red by chance. If 85% on average isn’t good enough, or the spread of about 11 points either side is too wide, the plant needs a change in the system, such as a material readiness check, not a weekly explanation.',
-      },
-      said: 'What you hear in projects: “Before anyone explains this week, is it a signal or just a normal week for this process?”',
-      recall: [
-        {
-          q: 'A weekly KPI has an average of 85 and an average moving range of 4.0. What is its upper natural process limit?',
-          number: 95.64,
-          tolerance: 0.1,
-          unit: '',
-          hint: 'Multiply the average moving range by the XmR scaling factor, then add the result to the average.',
-          why: '2.66 × 4.0 = 10.64; 85 + 10.64 = 95.64.',
-        },
-        {
-          q: 'Weekly values stay inside the natural process limits, but the average is below target. What does that call for?',
-          options: ['Explaining the weeks below target in the review', 'Recomputing the limits weekly to keep them current', 'Changing the system: it is stable but not good enough', 'Narrowing the target range until more weeks turn green'],
-          answer: 'Changing the system: it is stable but not good enough',
-          why: 'There is no special cause to find. Only a change in the system moves a stable process.',
-        },
-        {
-          q: 'By the usual rules, which pattern is a signal on an XmR chart?',
-          options: ['One week below the target line', 'Two weeks in a row lower than the week before', 'Nine weeks in a row above the average', 'The lowest week of the last month'],
-          answer: 'Nine weeks in a row above the average',
-          why: 'A long run on one side is unlikely by chance. The others happen routinely in a stable process.',
-        },
-        {
-          q: 'You calculate natural process limits from a team’s weekly data. What do those limits tell you about the process?',
-          options: ['The range this process produces by itself', 'The range of values the customer accepts from the plant', 'The target range the management team has agreed', 'The range the best plant in the group achieves'],
-          answer: 'The range this process produces by itself',
-          why: 'They are computed from the process’s own data: its voice, not the customer’s wish or the target.',
-        },
-      ],
-      situation: {
-        scene: 'In the monthly review of a packaging plant, the plant manager asks each department head to explain every red week of the past month. Most of the 90 minutes goes on explanations. You have made XmR charts of the five main KPIs; only one shows a signal.',
-        ask: 'What do you propose to the plant manager?',
-        model: 'I’d show him the five charts and say: four of these show routine variation, so the explanations were about noise; one, scrap on line 2, has a real signal since week 14. I’d propose that the review spends its time on that signal and on the KPIs whose average isn’t good enough, with improvement projects for those, and stops asking for explanations of single weeks inside the limits.',
-        rubric: [
-          'Separates the signal from routine variation with the charts',
-          'Moves review time to signals and to system improvement',
-          'Stops explanations of single weeks without a signal',
-        ],
-        pushback: {
-          lines: [
-            'My bosses at group look at red and green. I can’t send them squiggly charts.',
-            'So you’re telling me to ignore a bad week?',
-          ],
-          model: 'The group can keep its red and green; we use the charts to decide where your team spends its time. And no bad week is ignored: if it’s outside the limits, we dig in right away. If it’s inside, digging finds nothing and costs the hour you need for scrap on line 2. Shall we try it in the next review?',
-          rubric: [
-            'Acknowledges the group’s reporting and his fear of missing problems',
-            'Restates the difference between a signal and noise',
-            'Proposes trying it in the next review',
-          ],
-        },
-      },
-      sayIt: 'Explain in 60 seconds how an XmR chart tells a real change from a normal week.',
-      terms: [
-        { term: 'Process behaviour chart', def: 'Wheeler’s name for a control chart used on management numbers, to tell signals from routine variation.' },
-        { term: 'XmR chart', def: 'A chart of individual values (X) with their moving ranges (mR), the usual process behaviour chart for weekly or monthly KPIs.' },
-        { term: 'Moving range', def: 'The difference between a value and the one before it, ignoring the sign.' },
-        { term: 'Upper range limit', def: 'The limit on the moving ranges: 3.268 times the average moving range; a jump above it is a signal too.' },
-        { term: 'Natural process limits', def: 'The average plus and minus 2.66 times the average moving range: the range a stable process produces by itself.' },
-        { term: 'Signal', def: 'A pattern unlikely to come from routine variation, such as a point outside the limits or a long run on one side of the average.' },
       ],
     },
   ],

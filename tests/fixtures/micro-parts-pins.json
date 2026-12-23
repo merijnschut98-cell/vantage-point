@@ -5470,6 +5470,81 @@
       "after",
       "proof",
       "buy"
+    ],
+    "perf.variation.normal": [
+      "move",
+      "words",
+      "row",
+      "example"
+    ],
+    "perf.variation.readchart": [
+      "lines",
+      "rules",
+      "request",
+      "sentence"
+    ],
+    "perf.variation.signals": [
+      "two",
+      "limits",
+      "redday",
+      "redweek",
+      "target",
+      "redraw"
+    ],
+    "perf.variation.culture": [
+      "why",
+      "one",
+      "face",
+      "dispute",
+      "evidence"
+    ],
+    "perf.variation.fair": [
+      "last",
+      "same",
+      "weeks"
+    ],
+    "perf.variation.regress": [
+      "extreme",
+      "blame",
+      "action",
+      "checks"
+    ],
+    "perf.variation.smallcounts": [
+      "small",
+      "count",
+      "group",
+      "funnel"
+    ],
+    "perf.variation.boardcompare": [
+      "lastyear",
+      "budget",
+      "ytd",
+      "better",
+      "polite"
+    ],
+    "perf.variation.react": [
+      "three",
+      "wrong",
+      "leave",
+      "example"
+    ],
+    "perf.variation.nextdata": [
+      "decision",
+      "change",
+      "wait",
+      "rule"
+    ],
+    "perf.variation.threshold": [
+      "start",
+      "move",
+      "who",
+      "one"
+    ],
+    "perf.variation.pressure": [
+      "before",
+      "mind",
+      "outcome",
+      "lookback"
     ]
   }
 }

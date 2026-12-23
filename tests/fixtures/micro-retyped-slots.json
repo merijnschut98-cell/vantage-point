@@ -254,6 +254,7 @@
     "pm.run.issues#r2": "num→mc (all to tap answers, 22 Dec): 5 of 20 = 25% past date typed, now: 18 of 30 open = 60% as a choice",
     "pm.run.tiers#r0": "num→mc (all to tap answers, 22 Dec): 1 + 2 = 3 working days typed (the card states it), now: what to propose when problems a team cannot solve sit on its board for weeks (an escalation rule with a time limit)",
     "pm.run.multiparty#r0": "num→mc (all to tap answers, 22 Dec): penalty 6 x 0.5% of 400 = 12 thousand typed, now: the same clause as a choice where the cap applies, 24 thousand",
+    "pm.perform.signals#r0": "85 + 2.66 x 4.0 = 95.64 upper limit sum, now: the same limits as a choice, two plants with small and large weekly jumps that both stand at 78 (the narrower limits give the first signal)",
     "pm.perform.tree#r1": "26 - 5 = 21 weeks sum after halving one of five steps, now: what happens to the lead time of a sum tree when one step is halved (it drops by exactly what that step loses, not by half of the total)"
   }
 }

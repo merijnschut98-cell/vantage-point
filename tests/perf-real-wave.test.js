@@ -1,4 +1,4 @@
-// Perf wiring, W1 and W2 (plan 6.1 step 7): section 9 of the id migration design with the real alias table and the
+// Perf wiring, W1 to W3 (plan 6.1 step 7): section 9 of the id migration design with the real alias table and the
 // real module list, on the rows of the shipped waves in perf-before.json. The cases of a wave run for every shipped
 // wave, against a phone on the release before it. The synthetic tests keep the cases the real
 // table does not have (a fix block, a withdrawn block, a carry to another slot).
@@ -54,10 +54,10 @@ const sync = (dev, world) => {
 const device = (kind, state = BEFORE.state) => ({ kind, state: CLIENTS[kind].load(copy(state)) });
 
 test('the shipped waves: the fixture has a record for every moved lesson, and boxes for each wave', () => {
-  assert.deepEqual(WAVES.map((b) => b.module), ['perf.kpis', 'perf.goals']);
+  assert.deepEqual(WAVES.map((b) => b.module), ['perf.kpis', 'perf.goals', 'perf.variation']);
   for (const b of WAVES) {
     for (const o of Object.keys(b.lessons)) assert.ok(BEFORE.state.courses.pm.lessons[o], `${o}: no lesson record`);
-    assert.ok(Object.keys(b.lessons).filter((o) => Object.keys(BEFORE.state.courseReviews).some((k) => k.includes(`|${o}#`))).length >= 3, `${b.module}: too few lessons with a box`);
+    assert.ok(Object.keys(b.lessons).filter((o) => Object.keys(BEFORE.state.courseReviews).some((k) => k.includes(`|${o}#`))).length >= Math.min(3, Object.keys(b.lessons).length), `${b.module}: too few lessons with a box`);
   }
   for (const o of Object.keys(block.lessons)) assert.ok(Object.keys(BEFORE.state.courseReviews).some((k) => k.includes(`|${o}#`)), `${o}: no box`);
 });
@@ -109,6 +109,10 @@ test('the shipped waves: lesson records and boxes arrive, the old ones stay, not
   for (const o of Object.keys(WAVES[1].lessons)) for (let r = 0; r < ENTRY.questions[o]; r++) {
     assert.deepEqual(slotTargets(ALIAS_WAVES, `${o}#r${r}`), [{ id: `${WAVES[1].lessons[o]}#r${r}`, carry: true }]);
   }
+  // wave 3: the four old slots of signals keep their index (r0 retyped, listed), r4 to r7 are new and get no box
+  assert.ok(perWave['perf.variation'].carried > 10 && perWave['perf.variation'].seeded === 0, JSON.stringify(perWave));
+  for (let r = 0; r < 4; r++) assert.deepEqual(slotTargets(ALIAS_WAVES, `pm.perform.signals#r${r}`), [{ id: `perf.variation.signals#r${r}`, carry: true }]);
+  assert.deepEqual(Object.keys(F(BEFORE.state).courseReviews).filter((k) => /perf\.variation\.signals#r[4-7]$/.test(k)), []);
 });
 
 test('wave 1: a seed never overwrites a box already earned on the new id (test 9)', () => {
@@ -122,7 +126,7 @@ test('the shipped waves: load, save, backup and both merge orders agree; a demot
   const a = loadNow(copy(BEFORE.state));
   assert.deepEqual(loadNow(a), a);
   assert.deepEqual(parseBackup(JSON.stringify(BEFORE.state)).state, a);
-  for (const T of ['nl|perf.kpis.kpicard#r0', 'nl|perf.goals.hoshin#r0']) {
+  for (const T of ['nl|perf.kpis.kpicard#r0', 'nl|perf.goals.hoshin#r0', 'nl|perf.variation.signals#r0']) {
   const lesson = T.slice(3).split('#')[0];
   const missed = { ...a, courseReviews: scheduleCourseReview(a.courseReviews, { questionId: T.slice(3), lessonId: lesson, subject: 'perf', lang: 'nl' }, BEFORE.today, false) };
   assert.equal(missed.courseReviews[T].box, 1);
@@ -142,10 +146,10 @@ test('the shipped waves: load, save, backup and both merge orders agree; a demot
 });
 
 // Two moved questions a phone that is not yet updated answers, per wave.
-const OLD_WORK = { 1: ['pm.perform.kpicard#r0', 'pm.perform.tree#r2'], 2: ['pm.perform.smart#r1', 'pm.perform.hoshin#r0'] };
+const OLD_WORK = { 1: ['pm.perform.kpicard#r0', 'pm.perform.tree#r2'], 2: ['pm.perform.smart#r1', 'pm.perform.hoshin#r0'], 3: ['pm.perform.signals#r0', 'pm.perform.signals#r2'] };
 // What the same phone works on while it is back on the release before: an old id of that wave.
-const BACK_WORK = { 1: 'pm.perform.kpicard#r1', 2: 'pm.perform.deming#r2' };
-const OWN = { 1: 'nl|perf.kpis.steer#r0', 2: 'nl|perf.goals.targets#r0' };
+const BACK_WORK = { 1: 'pm.perform.kpicard#r1', 2: 'pm.perform.deming#r2', 3: 'pm.perform.signals#r1' };
+const OWN = { 1: 'nl|perf.kpis.steer#r0', 2: 'nl|perf.goals.targets#r0', 3: 'nl|perf.variation.signals#r5' };
 
 for (const wave of WAVES) {
   const n = wave.wave;

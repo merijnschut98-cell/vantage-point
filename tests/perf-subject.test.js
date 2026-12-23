@@ -55,8 +55,8 @@ test('wiring F2: eight perf modules in three fields, 116 lessons of them from th
     ['goals', 'direction', 1], ['kpis', 'direction', 1], ['data', 'data', 1], ['variation', 'data', 2], ['dashboards', 'data', 2],
     ['rhythm', 'people', 2], ['behaviour', 'people', 3], ['conversation', 'people', 3]]);
   assert.deepEqual(perf.map((m) => (m.comingTopics || []).map((t) => t.id)), [
-    [], [], [], // perf.data (D2), perf.kpis (W1) and perf.goals (W2) are wired: topics, no coming topics
-    ['signal', 'compare', 'decide'], ['decisions', 'charts', 'notation', 'board'], ['cadence', 'daystart', 'review'],
+    [], [], [], [], // perf.data (D2), perf.kpis (W1), perf.goals (W2) and perf.variation (W3) are wired: topics, no coming topics
+    ['decisions', 'charts', 'notation', 'board'], ['cadence', 'daystart', 'review'],
     ['target', 'reward', 'red'], ['talk', 'feedback', 'hold']]);
   const data = perf.find((m) => m.id === 'perf.data');
   assert.equal(data.coming, undefined);
@@ -70,6 +70,10 @@ test('wiring F2: eight perf modules in three fields, 116 lessons of them from th
   assert.equal(goals.coming, undefined);
   assert.deepEqual(goals.topics.map((t) => [t.id, t.levels.length]), [['goal', 4], ['cascade', 4], ['ogsm', 4], ['okr', 4], ['execution', 4]]);
   assert.equal(goals.lessons.length, 20);
+  const variation = perf.find((m) => m.id === 'perf.variation');
+  assert.equal(variation.coming, undefined);
+  assert.deepEqual(variation.topics.map((t) => [t.id, t.levels.length]), [['signal', 4], ['compare', 4], ['decide', 4]]);
+  assert.equal(variation.lessons.length, 12);
   assert.equal(perf.reduce((n, m) => n + lessonTotal(m), 0), 116);
   const fields = FIELDS.filter((f) => f.subject === 'perf');
   assert.deepEqual(fields.map((f) => [f.id, f.title.en, f.title.nl, f.modules, 'film' in f]), [

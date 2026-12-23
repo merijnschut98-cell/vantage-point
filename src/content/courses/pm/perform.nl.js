@@ -1,4 +1,4 @@
-// pm.perform (Nederlands): sturen op prestaties: het prestatiegesprek en gedrag, en ritme en systeem. De lessen over indicatoren staan in perf.kpis, die over doelen in perf.goals; de rest verhuist module voor module.
+// pm.perform (Nederlands): sturen op prestaties: het prestatiegesprek en gedrag, en ritme en systeem. De lessen over indicatoren staan in perf.kpis, die over doelen in perf.goals, die over spreiding in perf.variation; de rest verhuist module voor module.
 export default {
   lessons: [
     {
@@ -585,92 +585,6 @@ export default {
         { term: 'Year-to-date', def: 'Het totaal of gemiddelde vanaf het begin van het jaar tot nu, vergeleken met het plan over dezelfde periode.' },
         { term: 'Sturen op uitzonderingen', def: 'Overlegtijd alleen besteden aan wat uit koers ligt, plus resultaten die te mooi lijken.' },
         { term: 'Tegenmaatregel', def: 'Een antwoord op één pagina op een rode regel: gat, oorzaak, actie, eigenaar, datum en verwacht resultaat.' },
-      ],
-    },
-    {
-      id: 'pm.perform.signals',
-      gist: 'Vraag in het overleg niet “waarom was deze week rood?” maar “is er een signaal?”; natuurlijke procesgrenzen tonen wat gewone ruis is.',
-      title: 'Signaal en ruis in het overleg',
-      pre: [
-        {
-          q: 'Een wekelijkse KPI ging van 86% naar 83%. Wat moet je weten voordat je het een echte verandering noemt?',
-          options: ['Wie er in de week van de daling de leiding over het team had', 'Wat het jaardoel voor deze KPI is', 'Wat het cijfer in dezelfde week vorig jaar was', 'Hoeveel dit cijfer normaal per week schommelt'],
-          answer: 'Hoeveel dit cijfer normaal per week schommelt',
-          why: 'Een daling van drie punten zegt niks als het cijfer gewoonlijk vijf punten beweegt.',
-        },
-      ],
-      teach: [
-        'De meeste rood-groenborden vergelijken één punt met een doel. Dat haalt twee vragen door elkaar: is het goed genoeg (het doel), en is er iets veranderd (een signaal)?\n\nDonald Wheeler brengt in Understanding Variation (1993) de regelkaart (control chart) van de werkvloer naar managementcijfers, onder de naam procesgedragkaart. De achtergrond over gewone en speciale oorzaken staat in Kwaliteit: de basis (Spreiding: gewone en speciale oorzaken).',
-        'De gangbare versie is de XmR-kaart, in Kwaliteit: de basis de I-MR-kaart genoemd: X voor de afzonderlijke waarden, mR voor het bewegend bereik (moving range), het verschil tussen elke waarde en de waarde ervoor, zonder op het teken te letten.\n\nDe natuurlijke procesgrenzen zijn het gemiddelde plus en min 2,66 keer het gemiddelde bewegend bereik; waarden daartussen zijn de gewone ruis van dit proces. Het bewegend bereik krijgt een eigen bovengrens (upper range limit): 3,268 keer het gemiddelde bewegend bereik. Beide factoren zijn vaste constanten, geen keuze.',
-        'Twee gangbare regels geven een signaal: een punt buiten de grenzen, of een lange reeks aan één kant van het gemiddelde. Wheeler telt acht op rij; Kwaliteit: de basis leert zeven, en sommige fabrieken gebruiken negen. Spreek per fabriek één aantal af en houd je eraan.\n\nZonder signaal vraag je niemand om één week uit te leggen. Is het proces stabiel maar het gemiddelde of de spreiding niet goed genoeg, dan moet het systeem veranderen: een verbeterproject, geen actie uit het overleg.',
-        'Vervang in het overleg “waarom was deze week rood?” door “is er een signaal?” Zo ja, zoek de speciale oorzaak, met feiten, oorzaak en afspraak uit het prestatiegesprek. Zo nee, en het niveau is niet goed genoeg, verander dan het systeem, zoals in de les Doelen en spreiding: de uitdaging van Deming in Prestaties.\n\nHerbereken de grenzen alleen na een echte, verklaarbare verandering. Leg het doel naast de grenzen: een doel dat erbinnen ligt, haal en mis je bij toeval.',
-        'Wat misgaat: grenzen berekend uit te weinig punten; grenzen verward met doelen of met de specificatiegrenzen van de klant; kaarten die er wel zijn, terwijl rood-groen nog steeds de discussie bepaalt.\n\nDeskundigen discussiëren over de statistiek. Wheeler vindt dat de grenzen voor de meeste data goed genoeg werken, ook als die niet klokvormig verdeeld zijn; anderen willen meer data of andere kaarten.\n\nEen scherpe vraag: “Is dit een signaal, of gewoon een normale week voor dit proces?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'De wekelijkse leverbetrouwbaarheid van een verspaningsbedrijf over 10 weken: 86, 82, 88, 84, 85, 90, 83, 87, 84, 81%. Het gemiddelde is 85,0%. De negen bewegende bereiken zijn 4, 6, 4, 1, 5, 7, 4, 3 en 3, samen 37, dus het gemiddelde bewegend bereik is ongeveer 4,1. De grenzen komen uit op ongeveer 74 en 96%.\n\nHet doel is 85%. Deze week, 81%, is rood. De plantmanager vraagt het hoofd planning het in het overleg van donderdag uit te leggen.',
-        ask: 'Wat zeg je vóór donderdag?',
-        reveal: 'De 81 ligt ruim binnen de grenzen van ongeveer 74 tot 96, geen bewegend bereik komt in de buurt van de bovengrens van ongeveer 13,4 (3,268 × 4,1), en er is geen lange reeks, dus er is geen signaal: deze week uitleggen is ruis uitleggen.\n\nWijs erop dat een doel gelijk aan het gemiddelde bij toeval ongeveer de helft van de weken rood maakt. Is 85% gemiddeld niet goed genoeg, of is de spreiding van zo’n 11 punten naar beide kanten te groot, dan heeft de fabriek een verandering in het systeem nodig, zoals een materiaalgereedheidscheck, geen wekelijkse uitleg.',
-      },
-      said: 'Wat je hoort in projecten: “Voordat iemand deze week uitlegt: is het een signaal, of gewoon een normale week voor dit proces?”',
-      recall: [
-        {
-          q: 'Een wekelijkse KPI heeft een gemiddelde van 85 en een gemiddeld bewegend bereik van 4,0. Wat is de bovenste natuurlijke procesgrens?',
-          number: 95.64,
-          tolerance: 0.1,
-          unit: '',
-          hint: 'Vermenigvuldig het gemiddelde bewegend bereik met de vaste factor van de XmR-kaart en tel dat op bij het gemiddelde.',
-          why: '2,66 × 4,0 = 10,64; 85 + 10,64 = 95,64.',
-        },
-        {
-          q: 'De weekwaarden blijven binnen de natuurlijke procesgrenzen, maar het gemiddelde ligt onder het doel. Waar vraagt dat om?',
-          options: ['Iedere week onder het doel in het overleg laten uitleggen', 'De grenzen iedere week herberekenen zodat ze actueel blijven', 'Het systeem veranderen: het is stabiel maar niet goed genoeg', 'De bandbreedte van het doel versmallen tot meer weken groen zijn'],
-          answer: 'Het systeem veranderen: het is stabiel maar niet goed genoeg',
-          why: 'Er is geen speciale oorzaak te vinden. Alleen een verandering in het systeem beweegt een stabiel proces.',
-        },
-        {
-          q: 'Welk patroon is volgens de gangbare regels een signaal op een XmR-kaart?',
-          options: ['Eén week onder de doellijn', 'Twee weken op rij lager dan de week ervoor', 'Negen weken op rij boven het gemiddelde', 'De laagste week van de afgelopen maand'],
-          answer: 'Negen weken op rij boven het gemiddelde',
-          why: 'Een lange reeks aan één kant is bij toeval onwaarschijnlijk. De andere gebeuren gewoon in een stabiel proces.',
-        },
-        {
-          q: 'Je berekent natuurlijke procesgrenzen uit de weekdata van een team. Wat vertellen die grenzen je over het proces?',
-          options: ['De bandbreedte die dit proces uit zichzelf levert', 'De bandbreedte aan waarden die de klant van de fabriek accepteert', 'De bandbreedte van het doel die het managementteam heeft afgesproken', 'De bandbreedte die de beste fabriek van het concern haalt'],
-          answer: 'De bandbreedte die dit proces uit zichzelf levert',
-          why: 'Ze worden berekend uit de eigen data van het proces: de stem van het proces, niet de wens van de klant of het doel.',
-        },
-      ],
-      situation: {
-        scene: 'In het maandoverleg van een verpakkingsfabriek vraagt de plantmanager elk afdelingshoofd om elke rode week van de afgelopen maand uit te leggen. Het grootste deel van de 90 minuten gaat op aan uitleg. Jij hebt XmR-kaarten gemaakt van de vijf belangrijkste KPI’s; maar één ervan laat een signaal zien.',
-        ask: 'Wat stel je de plantmanager voor?',
-        model: 'Ik zou hem de vijf kaarten laten zien en zeggen: vier hiervan laten gewone schommelingen zien, dus de uitleg ging over ruis; één, de uitval op lijn 2, heeft sinds week 14 een echt signaal. Ik zou voorstellen dat het overleg zijn tijd besteedt aan dat signaal en aan de KPI’s waarvan het gemiddelde niet goed genoeg is, met verbeterprojecten daarvoor, en stopt met uitleg vragen over losse weken binnen de grenzen.',
-        rubric: [
-          'Scheidt het signaal van gewone schommelingen met de kaarten',
-          'Verschuift de overlegtijd naar signalen en naar systeemverbetering',
-          'Stopt met uitleg over losse weken zonder signaal',
-        ],
-        pushback: {
-          lines: [
-            'Mijn bazen bij het concern kijken naar rood en groen. Ik kan ze geen kronkelgrafieken sturen.',
-            'Dus jij zegt dat ik een slechte week moet negeren?',
-          ],
-          model: 'Het concern mag zijn rood en groen houden; wij gebruiken de kaarten om te bepalen waar jouw team zijn tijd aan besteedt. En geen slechte week wordt genegeerd: ligt hij buiten de grenzen, dan duiken we er meteen in. Ligt hij erbinnen, dan vindt graven niks en kost het het uur dat je nodig hebt voor de uitval op lijn 2. Zullen we het in het volgende overleg proberen?',
-          rubric: [
-            'Erkent de rapportage aan het concern en zijn angst om problemen te missen',
-            'Herhaalt het verschil tussen een signaal en ruis',
-            'Stelt voor het in het volgende overleg te proberen',
-          ],
-        },
-      },
-      sayIt: 'Leg in 60 seconden uit hoe een XmR-kaart een echte verandering onderscheidt van een normale week.',
-      terms: [
-        { term: 'Procesgedragkaart', def: 'Wheelers naam voor een regelkaart op managementcijfers (process behaviour chart), om signalen te onderscheiden van gewone schommelingen.' },
-        { term: 'XmR-kaart', def: 'Een kaart van afzonderlijke waarden (X) met hun bewegend bereik (mR), de gangbare procesgedragkaart voor week- of maandcijfers.' },
-        { term: 'Bewegend bereik', def: 'Het verschil tussen een waarde en de waarde ervoor, zonder op het teken te letten.' },
-        { term: 'Bovengrens', def: 'De grens voor het bewegend bereik (upper range limit): 3,268 keer het gemiddelde bewegend bereik; een sprong daarboven is ook een signaal.' },
-        { term: 'Natuurlijke procesgrenzen', def: 'Het gemiddelde plus en min 2,66 keer het gemiddelde bewegend bereik: de bandbreedte die een stabiel proces uit zichzelf levert.' },
-        { term: 'Signaal', def: 'Een patroon dat onwaarschijnlijk uit gewone schommelingen komt, zoals een punt buiten de grenzen of een lange reeks aan één kant van het gemiddelde.' },
       ],
     },
   ],
