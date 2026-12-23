@@ -31,7 +31,7 @@ export default {
     x: { labels: [L('May', 'mei'), L('Jun', 'jun')] }, axis: { min: 0, max: 40, step: 10 },
     series: [s('outline', actual, [28, 33]), s('solid', plan, [30, 30])],
   },
-  // variance, part "gap": plan and actual side by side
+  // variance, part "show": plan and actual side by side
   'perf.dashboards.variance.months': {
     kind: 'chart', type: 'columns', title: L('Maintenance costs per month', 'Onderhoudskosten per maand'),
     x: { labels: months }, axis: { min: 0, max: 60, step: 20, unit: money },
@@ -46,7 +46,7 @@ export default {
       { title: L('Sales', 'Omzet'), x: { labels: [L('jan, good', 'jan, goed'), L('feb, bad', 'feb, slecht'), L('mar, good', 'mrt, goed'), L('apr, bad', 'apr, slecht')] }, series: [s('solid', difference, [4, -2, 3, -5])] },
     ],
   },
-  // question chart, variance c1: three differences without a judgement
+  // question chart, variance c0: three differences without a judgement
   'perf.dashboards.variance.quiz': {
     kind: 'chart', type: 'bars', title: L('June against plan', 'Juni tegenover het plan'),
     x: { labels: [L('scrap', 'uitval'), L('output', 'productie'), L('overtime', 'overuren'), L('complaints', 'klachten')] }, axis: { min: -10, max: 10, step: 5, unit: L('%') },
@@ -58,13 +58,13 @@ export default {
     head: [L('choice', 'keuze'), L('gives', 'levert'), L('costs', 'kost')],
     rows: [
       [L('published standard', 'gepubliceerde standaard'), L('worked out already', 'al uitgewerkt'), L('learning time', 'leertijd')],
-      [L('one-page house rule', 'huisregel op één pagina'), L('short and your own', 'kort en eigen'), L('someone must maintain it', 'iemand moet het bijhouden')],
-      [L('tool defaults', 'instelling van het programma'), L('ready at once', 'meteen klaar'), L('looks can differ', 'uiterlijk kan verschillen')],
+      [L('one-page house rule', 'huisregel op één pagina'), L('short and your own', 'kort en eigen'), L('upkeep', 'onderhoud')],
+      [L('tool defaults', 'instelling van het programma'), L('ready at once', 'meteen klaar'), L('looks differ', 'wisselende vormen')],
     ],
   },
   // convert, part "sidebyside": the same values in the old and the new looks
   'perf.dashboards.convert.oldnew': {
-    kind: 'chart', type: 'bars', title: L('The same report, old and new', 'Hetzelfde rapport, oud en nieuw'),
+    kind: 'chart', type: 'bars', title: L('Requests handled, old and new report', 'Afgehandelde aanvragen, oud en nieuw'),
     x: { labels: [L('Team North', 'Team Noord'), L('Team South', 'Team Zuid')] }, axis: { min: 0, max: 60, step: 20 },
     panels: [
       { title: L('Old', 'Oud'), series: [s('light', actual, [54, 47]), s('solid', plan, [50, 50])] },
