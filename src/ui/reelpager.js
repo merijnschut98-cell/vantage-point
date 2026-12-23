@@ -19,7 +19,9 @@ export const WHEEL_MS = 400; // one page per wheel gesture
 export const BLOCK_MS = 600; // how long the blocked mark and the hint stay
 export const EAT_MS = 400; // how long after a sideways mouse drag its own click may still come
 // Starts inside these belong to the element: a native film's seek bar, a field, or a box marked data-no-swipe.
-export const NO_SWIPE = ['video', 'audio', 'input', 'select', 'textarea', '[data-no-swipe]'];
+// On a sideways deck also a film, a figure, a chart or other picture and an order question: a finger that moves
+// there is reading or sorting, not turning the card (the buttons and the rest of the card still turn it).
+export const NO_SWIPE = ['video', 'audio', 'input', 'select', 'textarea', '[data-no-swipe]', '.film-stage', '.figure-wrap', '.picture', '.kind-order'];
 export const FOLLOW_PX = 8; // a drag decides between sideways (the card follows) and up-down (the card scrolls)
 
 const reducedMotion = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && !!window.matchMedia('(prefers-reduced-motion: reduce)').matches;

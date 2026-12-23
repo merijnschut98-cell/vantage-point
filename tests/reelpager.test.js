@@ -689,3 +689,20 @@ test('skip: the stack shows the next card that is not skipped under the top one'
   assert.ok(cards[1].classList.contains('deck-under'), 'reachable again: it waits under the top one');
   pager.destroy();
 });
+
+// Deck everywhere: a sideways drag that starts on a film, a figure, a chart or other picture, or an order
+// question is not a swipe to the next card; the buttons and the rest of the card still are.
+test('axis x: a drag on a film, a figure, a chart, a picture or an order question does not turn the card', () => {
+  for (const cls of ['film-stage', 'figure-wrap', 'picture chart', 'picture', 'kind-order']) {
+    const { pager, cards } = makeX();
+    const box = h('div', { class: cls }, h('span', { class: 'inner' }, 'x'));
+    cards[0].append(box);
+    const target = box.querySelector('.inner');
+    pager.el.dispatch('touchstart', { target, touches: [{ clientX: 300, clientY: 300 }] });
+    pager.el.dispatch('touchmove', { target, touches: [{ clientX: 200, clientY: 300 }] });
+    pager.el.dispatch('touchend', { target, changedTouches: [{ clientX: 100, clientY: 300 }] });
+    assert.equal(pager.index(), 0, cls);
+    assert.equal(cards[0].classList.contains('deck-drag'), false, cls);
+    pager.destroy();
+  }
+});
