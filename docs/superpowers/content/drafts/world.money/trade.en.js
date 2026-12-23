@@ -169,7 +169,7 @@ export default {
           hint: 'People often buy the two together.',
           options: ['It fell, as shops cut dryer prices to make up for it', 'It stayed the same, as no duty was put on them', 'It rose about as much as that of washing machines', 'It rose much more than that of washing machines'],
           answer: 'It rose about as much as that of washing machines',
-          why: 'Researchers found that washing machines became almost 12 percent more expensive, and dryers about as much. Sellers passed part of the bill on through the product next to it.',
+          why: 'Researchers found that washing machines became almost 12 percent more expensive, and dryers about as much. The two are often bought together, and sellers raised the price of the dryer too.',
         },
       ],
       parts: [
@@ -205,7 +205,7 @@ export default {
           id: 'reason',
           title: 'For and against',
           teach: [
-            'A tariff can be meant to protect jobs at home, to raise money for the treasury or to answer another country’s support for its firms. In 2024 the EU put extra duties of up to more than 35 percent on electric cars from China, on top of the usual 10.\n\nThe Commission calls them an answer to unfair subsidies. China does not accept the ruling and calls it protectionism.',
+            'A tariff can be meant to protect jobs at home, to raise money for the treasury or to answer another country’s support for its firms. In 2024 the EU put extra duties of up to more than 35 percent on electric cars from China, on top of the ordinary import duty.\n\nThe Commission says its investigation showed that unfair subsidies threaten European makers. China holds that the probe breaks the rules of the World Trade Organization and calls it protectionism dressed up as fair competition.',
           ],
           why: ['A charge makes the foreign supplier dearer. That helps home producers, but buyers pay more and the other side may hit back.'],
           simpler: ['A village baker gets a fence against the rival from outside. He keeps his customers, they pay more for bread, and the other town puts up a fence in return.'],
@@ -215,7 +215,7 @@ export default {
           id: 'hub',
           title: 'The transit hub',
           teach: [
-            'In 2024, 13.8 million standard containers passed through the port of Rotterdam. Much of that is not meant for the Netherlands.\n\nThanks to its place by sea and river, goods for the rest of Europe arrive here. In transit they stay in foreign hands. In re-export a Dutch company buys them and sells them on almost unchanged.',
+            'In 2025, 14.2 million standard containers passed through the port of Rotterdam. Much of that is not meant for the Netherlands.\n\nThanks to its place by sea and river, goods for the rest of Europe arrive here. In transit they stay in foreign hands. In re-export a Dutch company buys them and sells them on almost unchanged.',
           ],
           why: ['A port country earns from handling, storing and trading, even when the product was not made here.'],
           simpler: ['Think of a wholesaler beside the motorway. The boxes come in, get a new label and go out again, to another address.'],
@@ -236,7 +236,7 @@ export default {
           title: 'Your client’s price list',
           example: {
             kind: 'worked',
-            text: 'Your client compares two suppliers of a bracket.\nOutside the EU: €200 each. Suppose the import duty is 10 percent, charged on that €200.\nInside the EU: €212 each.\n\nStep 1: a bracket from outside the EU comes to €220, as 10 percent of €200 is €20.\nStep 2: compare with €212. On the duty alone the supplier inside the EU is €8 cheaper.\nStep 3: look at what is still missing: freight, lead time, extra stock, inspection and the chance that the duty changes. So ask for the total cost.',
+            text: 'Your client compares two suppliers of a bracket.\nOutside the EU: €200 each. Suppose the import duty is 10 percent, charged on that €200.\nInside the EU: €212 each.\n\nStep 1: a bracket from outside the EU comes to €220, as 10 percent of €200 is €20.\nStep 2: compare with €212. Without the duty the first looked €12 cheaper, with it the supplier inside the EU is €8 cheaper.\nStep 3: look at what is still missing: freight, lead time, extra stock, inspection and the chance that the duty changes. So ask for the total cost.',
           },
           ask: ['r5', 'c0', 'c1'],
         },
@@ -245,7 +245,7 @@ export default {
       recall: [
         {
           q: 'An American importer buys steel from Europe after an import duty has come in. The European steel mill keeps its price the same. Who carries the charge?',
-          hint: 'Look at which price did not change and who then pays more.',
+          hint: 'Follow the bill from customs onwards.',
           options: ['The European mill, as the steel comes from its country', 'The importer or its customers in the US', 'The EU, which refunds the charge to the US', 'Nobody, as the government receives the money'],
           answer: 'The importer or its customers in the US',
           why: 'The seller asks the same, so the charge comes on top inside the US. That the treasury gets the money does not make it free for the buyer.',
@@ -266,7 +266,7 @@ export default {
           hint: 'The Commission had first held an investigation. Into what?',
           options: ['As a penalty for the export controls China had set up', 'As a way to top up the European budget quickly', 'As a ban on selling those cars in the EU', 'As an answer to subsidies that disadvantage European makers'],
           answer: 'As an answer to subsidies that disadvantage European makers',
-          why: 'It was an anti-subsidy investigation. The cars may still be sold, they are only dearer. China does not accept the ruling and calls it protectionism.',
+          why: 'It was an anti-subsidy investigation. The cars may still be sold, they are only dearer. China did not accept the outcome and called it protectionism.',
         },
         {
           q: 'A Dutch trader buys coffee beans in Brazil and sells them unprocessed to a roaster in Poland. The trader owns the beans. What is this called?',
@@ -277,19 +277,17 @@ export default {
         },
         {
           q: 'An alderman cheers: “Our region exports a billion, so we earn a billion.” It turns out to be mostly re-export. What is wrong?',
-          hint: 'Ask what is left after the goods themselves have been paid for.',
+          hint: 'Think of what a shop keeps out of what goes into the till.',
           options: ['Nothing, as what the region exports it has earned there', 'Re-export is not counted anywhere in the CBS figures', 'Re-export earns more per euro than home-made goods', 'Most of that sum first went on buying the goods'],
           answer: 'Most of that sum first went on buying the goods',
           why: 'According to CBS the Netherlands keeps 13 cents per euro of re-export, against 53 cents on its own goods. Turnover is not earnings.',
         },
         {
-          q: 'Say a client buys a part for €300 outside the EU and 4 percent import duty applies to that amount. What does he pay per piece, freight aside?',
-          hint: 'First work out the duty on the purchase price and add it.',
-          kind: 'num',
-          number: 312,
-          tolerance: 0.5,
-          unit: 'euro',
-          why: '4 percent of €300 is €12, so €312 in all. In practice the base of the duty can include freight too.',
+          q: 'A part costs €300 outside the EU and €320 inside it. Say the import duty is 4 percent on the €300. Your client picks the EU supplier at once, “because a tariff is added outside the EU”. What do you say?',
+          hint: 'First put both prices on the same footing, then see what is still missing.',
+          options: ['With the duty, outside the EU is still €8 cheaper; check freight and time too', 'With the duty, inside the EU is cheaper; you can settle that choice right away', 'Outside the EU stays €20 cheaper, as the foreign seller is the one who pays', 'Both now cost the same, so pick whichever supplier happens to be closest by'],
+          answer: 'With the duty, outside the EU is still €8 cheaper; check freight and time too',
+          why: '4 percent of €300 is €12, so €312 in all. A tariff raises the foreign price, but not always above the other one. Freight, lead time and stock still count after that.',
         },
       ],
       practice: [
@@ -301,7 +299,7 @@ export default {
           why: 'After the outer border it moves freely through the customs union. Italy charges nothing extra.',
         },
         {
-          q: 'Which reasons for an import duty does the lesson give? Choose all that apply.',
+          q: 'A government wants to bring in a tariff. Which aims can it serve with that? Choose all that apply.',
           kind: 'all',
           hint: 'A tariff makes imports dearer. What could you want to achieve with that?',
           options: ['Protecting jobs at home', 'Making goods cheaper for buyers', 'Raising money for the government', 'Answering state support elsewhere'],

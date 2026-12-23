@@ -169,7 +169,7 @@ export default {
           hint: 'Mensen kopen die twee vaak samen.',
           options: ['Ze daalden, omdat winkels ergens iets goed wilden maken', 'Ze bleven gelijk, want er kwam geen invoerrecht op', 'Ze stegen ongeveer zoveel als die van wasmachines', 'Ze stegen veel harder dan die van wasmachines'],
           answer: 'Ze stegen ongeveer zoveel als die van wasmachines',
-          why: 'Onderzoekers vonden dat wasmachines bijna 12 procent duurder werden, en drogers ongeveer evenveel. Verkopers rekenden een deel van de rekening door in het product ernaast.',
+          why: 'Onderzoekers vonden dat wasmachines bijna 12 procent duurder werden, en drogers ongeveer evenveel. De twee worden vaak samen gekocht, en verkopers verhoogden ook de prijs van de droger.',
         },
       ],
       parts: [
@@ -205,7 +205,7 @@ export default {
           id: 'reason',
           title: 'Voor en tegen',
           teach: [
-            'Een tarief kan bedoeld zijn om eigen banen te beschermen, om de staatskas te vullen of om te reageren op steun van een ander land aan zijn bedrijven. In 2024 zette de EU extra heffingen tot ruim 35 procent op elektrische auto’s uit China, bovenop de gewone 10.\n\nDe Commissie noemt ze een antwoord op oneerlijke subsidies. China erkent het besluit niet en spreekt van protectionisme.',
+            'Een tarief kan bedoeld zijn om eigen banen te beschermen, om de staatskas te vullen of om te reageren op steun van een ander land aan zijn bedrijven. In 2024 zette de EU extra heffingen tot ruim 35 procent op elektrische auto’s uit China, bovenop het gewone invoerrecht.\n\nDe Commissie zegt na onderzoek dat oneerlijke subsidies Europese makers bedreigen. China vindt het onderzoek in strijd met de regels van de WTO, de wereldhandelsorganisatie, en noemt het protectionisme onder het mom van eerlijke concurrentie.',
           ],
           why: ['Een heffing maakt de buitenlandse aanbieder duurder. Dat helpt eigen makers, maar kopers betalen meer en de ander kan terugslaan.'],
           simpler: ['Een dorpsbakker krijgt een hek voor de concurrent van buiten. Hij houdt zijn klanten, de klanten betalen meer brood, en de andere stad zet een hek terug.'],
@@ -215,7 +215,7 @@ export default {
           id: 'hub',
           title: 'De draaischijf',
           teach: [
-            'In 2024 ging er 13,8 miljoen standaardcontainers door de haven van Rotterdam. Veel daarvan is niet voor Nederland bedoeld.\n\nDoor de ligging aan zee en rivier komt hier binnen wat verder Europa in gaat. Bij doorvoer blijft het goed in buitenlandse handen. Bij wederuitvoer koopt een Nederlands bedrijf het en verkoopt het vrijwel onbewerkt door.',
+            'In 2025 gingen er 14,2 miljoen standaardcontainers door de haven van Rotterdam. Veel daarvan is niet voor Nederland bedoeld.\n\nDoor de ligging aan zee en rivier komt hier binnen wat verder Europa in gaat. Bij doorvoer blijft het goed in buitenlandse handen. Bij wederuitvoer koopt een Nederlands bedrijf het en verkoopt het vrijwel onbewerkt door.',
           ],
           why: ['Een havenland verdient aan overslag, opslag en handel, ook als het product hier niet gemaakt is.'],
           simpler: ['Denk aan een groothandel langs de snelweg. De dozen komen binnen, krijgen een nieuw etiket en gaan er weer uit, naar een ander adres.'],
@@ -236,7 +236,7 @@ export default {
           title: 'De prijslijst van je klant',
           example: {
             kind: 'worked',
-            text: 'Je klant vergelijkt twee leveranciers van een beugel.\nBuiten de EU: €200 per stuk. Stel dat het invoerrecht 10 procent is, berekend over die €200.\nBinnen de EU: €212 per stuk.\n\nStap 1: een beugel van buiten de EU komt op €220, want 10 procent van €200 is €20.\nStap 2: vergelijk met €212. Op het tarief na is de leverancier binnen de EU €8 goedkoper.\nStap 3: kijk wat nog ontbreekt: vracht, levertijd, extra voorraad, controle en de kans dat het tarief verandert. Vraag dus naar de totale kosten.',
+            text: 'Je klant vergelijkt twee leveranciers van een beugel.\nBuiten de EU: €200 per stuk. Stel dat het invoerrecht 10 procent is, berekend over die €200.\nBinnen de EU: €212 per stuk.\n\nStap 1: een beugel van buiten de EU komt op €220, want 10 procent van €200 is €20.\nStap 2: vergelijk met €212. Zonder tarief leek de eerste €12 goedkoper, met tarief is de leverancier binnen de EU €8 goedkoper.\nStap 3: kijk wat nog ontbreekt: vracht, levertijd, extra voorraad, controle en de kans dat het tarief verandert. Vraag dus naar de totale kosten.',
           },
           ask: ['r5', 'c0', 'c1'],
         },
@@ -245,7 +245,7 @@ export default {
       recall: [
         {
           q: 'Een Amerikaanse importeur koopt staal uit Europa nadat er een invoerrecht is gekomen. De Europese staalfabriek houdt haar prijs gelijk. Wie draagt de heffing?',
-          hint: 'Kijk naar welke prijs niet veranderde en wie dan meer betaalt.',
+          hint: 'Volg de rekening vanaf de douane.',
           options: ['De Europese fabriek, want het staal komt uit haar land', 'De importeur of zijn klanten in de VS', 'De EU, die de heffing aan de VS vergoedt', 'Niemand, want de overheid krijgt het geld'],
           answer: 'De importeur of zijn klanten in de VS',
           why: 'De verkoper vraagt hetzelfde, dus de heffing komt erbovenop binnen de VS. Dat de staatskas het geld krijgt, maakt het voor de koper niet gratis.',
@@ -266,7 +266,7 @@ export default {
           hint: 'De Commissie had eerst een onderzoek gedaan. Naar wat?',
           options: ['Als straf voor de uitvoercontroles die China had ingesteld', 'Als manier om de Europese begroting snel aan te vullen', 'Als verbod op de verkoop van die auto’s in de EU', 'Als antwoord op subsidies die Europese makers benadelen'],
           answer: 'Als antwoord op subsidies die Europese makers benadelen',
-          why: 'Het was een antisubsidieonderzoek. De auto’s mogen nog verkocht worden, ze zijn alleen duurder. China erkent het besluit niet en spreekt van protectionisme.',
+          why: 'Het was een antisubsidieonderzoek. De auto’s mogen nog verkocht worden, ze zijn alleen duurder. China erkende de uitkomst niet en sprak van protectionisme.',
         },
         {
           q: 'Een Nederlandse handelaar koopt koffiebonen in Brazilië en verkoopt ze zonder bewerking aan een brander in Polen. De handelaar is eigenaar van de bonen. Hoe heet dat?',
@@ -277,19 +277,17 @@ export default {
         },
         {
           q: 'Een wethouder juicht: “Onze regio exporteert voor een miljard, dus we verdienen een miljard.” Het blijkt vooral wederuitvoer. Wat is er mis?',
-          hint: 'Vraag wat er overblijft nadat de inkoop van de goederen is betaald.',
+          hint: 'Denk aan wat een winkel overhoudt van wat er in de kassa komt.',
           options: ['Niets, want wat de regio uitvoert, heeft ze daar verdiend', 'Wederuitvoer telt nergens mee in de cijfers van het CBS', 'Wederuitvoer levert per euro meer op dan eigen maaksel', 'Het meeste van dat bedrag is eerst aan inkoop betaald'],
           answer: 'Het meeste van dat bedrag is eerst aan inkoop betaald',
           why: 'Volgens het CBS houdt Nederland aan wederuitvoer 13 cent per euro over, tegen 53 cent aan eigen goederen. De omzet is geen verdienste.',
         },
         {
-          q: 'Stel: een klant koopt een onderdeel van €300 buiten de EU en er geldt 4 procent invoerrecht over dat bedrag. Wat betaalt hij per stuk, zonder vracht?',
-          hint: 'Bereken eerst het invoerrecht over de inkoopprijs en tel het erbij.',
-          kind: 'num',
-          number: 312,
-          tolerance: 0.5,
-          unit: 'euro',
-          why: '4 procent van €300 is €12, samen €312. In werkelijkheid kan de berekeningsgrondslag ook vracht meenemen.',
+          q: 'Een onderdeel kost €300 buiten de EU en €320 binnen de EU. Stel dat het invoerrecht 4 procent over de €300 is. Je klant kiest meteen de EU-leverancier, “want buiten de EU komt er tarief bij”. Wat zeg je?',
+          hint: 'Zet beide prijzen eerst op dezelfde voet en kijk dan wat er nog ontbreekt.',
+          options: ['Met tarief is buiten de EU nog €8 goedkoper; kijk ook naar vracht en tijd', 'Met tarief is binnen de EU goedkoper; die keuze kun je zo vastleggen', 'Buiten de EU blijft €20 goedkoper, want de verkoper betaalt het tarief', 'Beide zijn nu even duur, dus kies de leverancier die het dichtst bij zit'],
+          answer: 'Met tarief is buiten de EU nog €8 goedkoper; kijk ook naar vracht en tijd',
+          why: '4 procent van €300 is €12, samen €312. Een tarief maakt de buitenlandse prijs hoger, maar niet altijd hoger dan de andere. Daarna tellen vracht, levertijd en voorraad nog mee.',
         },
       ],
       practice: [
@@ -301,7 +299,7 @@ export default {
           why: 'Na de buitengrens beweegt het vrij door de douane-unie. Italië heft niets extra.',
         },
         {
-          q: 'Welke redenen voor een invoerrecht noemt de les? Kies alle juiste.',
+          q: 'Een regering wil een tarief invoeren. Welke doelen kan ze daarmee dienen? Kies alle juiste.',
           kind: 'all',
           hint: 'Een tarief maakt invoer duurder. Wat kun je daarmee willen bereiken?',
           options: ['Eigen banen beschermen', 'Goederen voor kopers goedkoper maken', 'Geld voor de overheid ophalen', 'Reageren op staatssteun elders'],
