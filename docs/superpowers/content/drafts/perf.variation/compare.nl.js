@@ -340,7 +340,7 @@ export default {
           id: 'count',
           title: 'Aantal naast percentage',
           teach: [
-            'Toon het aantal naast het percentage, zoals 3 van 5. Dan ziet de lezer hoeveel het cijfer kan dragen. Bij kleine aantallen helpt perioden samennemen. Tel alle orders van die maanden op, tel ook alle orders op tijd op, en deel dan pas.\n\nBij ongevallencijfers speelt hetzelfde: zie Veiligheidsindicatoren: LTIF, voorlopende indicatoren en de wet van Campbell.',
+            'Toon het aantal naast het percentage, zoals 3 van 5. Dan ziet de lezer hoeveel het cijfer kan dragen. Perioden samennemen helpt bij kleine aantallen. Tel alle orders van die maanden op, tel ook alle orders op tijd op, en deel dan pas.\n\nBij ongevallencijfers speelt hetzelfde: zie Veiligheidsindicatoren: LTIF, voorlopende indicatoren en de wet van Campbell.',
           ],
           why: ['Een percentage zonder aantal nodigt uit tot vergelijken. Met het aantal erbij stelt de lezer zelf de goede vraag.'],
           simpler: ['Denk aan een restaurant met twee beoordelingen van vijf sterren. Je kijkt ook hoeveel mensen stemden. Over een heel jaar stemmen er meer, en dan zegt het cijfer meer.'],

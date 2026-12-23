@@ -340,7 +340,7 @@ export default {
           id: 'count',
           title: 'Count next to percentage',
           teach: [
-            'Show the number next to the percentage, such as 3 of 5. Then the reader sees how much the figure can carry. With small numbers, pooling periods helps. Add up all orders of those months, add up all orders on time, and only then divide.\n\nAccident figures work the same way: see Safety indicators: LTIF, leading indicators and Campbell’s law.',
+            'Show the number next to the percentage, such as 3 of 5. Then the reader sees how much the figure can carry. Pooling periods helps with small numbers. Add up all orders of those months, add up all orders on time, and only then divide.\n\nAccident figures work the same way: see Safety indicators: LTIF, leading indicators and Campbell’s law.',
           ],
           why: ['A percentage without a number invites comparison. With the number beside it, the reader asks the right question by themselves.'],
           simpler: ['Picture a restaurant with two reviews of five stars. You also look at how many people voted. Over a whole year more people vote, and then the figure says more.'],

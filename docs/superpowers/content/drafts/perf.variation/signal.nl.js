@@ -703,7 +703,7 @@ export default {
           q: 'Een leidinggevende blijft bij elk rood cijfer om uitleg vragen, al levert dat weinig op. Waarom is dat hardnekkig?',
           options: [
             'De ploeg wil graag elke week over de eigen cijfers vertellen',
-            'Rood meteen navragen is de snelste weg naar de oorzaak',
+            'Bij rood meteen doorvragen is de snelste weg naar de oorzaak',
             'De vraag voelt als grip, en een verklaring komt er altijd wel',
             'Hij kent de formule van de grenzen niet, en dus blijft hij vragen',
           ],

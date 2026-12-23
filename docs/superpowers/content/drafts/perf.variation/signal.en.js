@@ -698,7 +698,7 @@ export default {
           q: 'A leader keeps asking for an explanation of every red number, though it brings little. Why is this so stubborn?',
           options: [
             'The team likes to talk about its own numbers each week',
-            'Asking about red at once is the quickest way to the cause',
+            'Asking at once when it is red is the quickest way to the cause',
             'Asking feels like grip, and an explanation always turns up',
             'He does not know the formula, so he goes on asking',
           ],
