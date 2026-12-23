@@ -3059,7 +3059,7 @@ export default {
       title: 'Leading yourself',
       pre: [
         {
-          q: 'Your heart is pounding just before a big presentation. Which approach worked better in experiments?',
+          q: 'Your heart is pounding just before a big presentation. Which approach worked better in the first experiments on this?',
           options: [
             'Telling yourself to calm down',
             'Skipping preparation so you don’t overthink',
@@ -3067,7 +3067,7 @@ export default {
             'Telling yourself “I’m excited”',
           ],
           answer: 'Telling yourself “I’m excited”',
-          why: 'Nerves and excitement feel the same in the body; reframing as excitement improved performance (Brooks, 2014).',
+          why: 'Nerves and excitement feel the same in the body. In Brooks’s experiments (2014), people who called it excitement did better; a 2025 repeat of the speech study found the feeling, but not the better speeches.',
         },
       ],
       parts: [
@@ -3108,7 +3108,7 @@ export default {
           id: 'nerves',
           title: 'Nerves as energy',
           teach: [
-            'Nerves. Your body’s arousal before a big moment feels the same as excitement. In experiments by Alison Wood Brooks (2014), people who said “I’m excited” before a speech or a maths test did better than people who tried to calm down. This reframing works because it uses the energy instead of fighting it.\n\nBreathe out longer than in for a minute or two; it can slow your heart rate. Prepare your first thirty seconds word for word, so you’re on rails when the adrenaline peaks.',
+            'Nerves. Your body’s arousal before a big moment feels like excitement; calling it that is reframing. In experiments by Brooks (2014), people who said “I’m excited” did better than people who tried to calm down. When the speech study was repeated (Poynter and Pasqualini, 2025), speakers felt more excited, but raters found them no better.\n\nBreathe out longer than in for a minute or two; it can slow your heart rate. Prepare your first thirty seconds word for word, for when the adrenaline peaks.',
           ],
           why: [
             'Tension and excitement feel much alike in the body, so you can give the energy another name. Calming down fights it, reframing uses it. A long out-breath and a written-out opening give you something to hold on to.',
@@ -3303,7 +3303,7 @@ export default {
         },
         {
           term: 'Reframing',
-          def: 'Calling nerves excitement, so the same energy helps you instead of blocking you.',
+          def: 'Calling nerves excitement, so you experience the same arousal differently.',
         },
         {
           term: 'Assertive statement',
