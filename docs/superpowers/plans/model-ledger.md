@@ -1102,3 +1102,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | queued browser checks, sweeps filter | sonnet | 47 | 29.1 min | 287k | checks good, one fault found (coach model cut at 150% text); the patch still held a line that skipped every older check, caught by the integrator |
 | 2026-12-23 | roadmap proposal | fable | 32 | 5.9 min | 185k | nine ranked proposals, work list, six questions for Merijn; task 4 of the list was already done |
 | 2026-12-23 | level proposals for four Speaking modules | opus | - | - | - | 64 lessons proposed, 5 questions for Merijn; one live claim in pm.lead.self to correct |
+| 2026-12-23 | 3D film 2, eng.lines.robotbasics: scene and stills | sonnet | 51 | 19.3 min | 337k | scene for the whole film, five stills; opus review running; stills with Merijn |
