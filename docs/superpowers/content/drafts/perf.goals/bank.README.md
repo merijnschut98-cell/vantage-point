@@ -73,3 +73,7 @@ Then a blind reader's notes (all answers right on the old texts, several guessab
 Wording that departs from the review's texts: b9, b16, b20, b25, b27, b35, b36, b43, b45, and the first sentences of b15.
 
 Not changed: b22 (the video option; the stem asks what shows that it comes first), m18 (coverage) for a later round.
+
+## Second blind round (23 Dec)
+
+A reader without the key answered 41 of the 42 choice items as the key. b43 had a third option that could count as a promise; the re-review replaced it. Four Dutch phrases that had to be read twice were rewritten (b6, b12, b13, b36).

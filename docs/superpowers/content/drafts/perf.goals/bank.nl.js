@@ -48,7 +48,7 @@ export default {
       q: 'Een projectleider schrijft: “Het team verkort de afhandeltijd van orders met 15% vóór 1 oktober.” De opdrachtgever vraagt wie ervoor staat. “Het hele team,” zegt de projectleider. Wat raad je aan?',
       options: [
         'Houd het bij het hele team, want gedeeld eigenaarschap houdt iedereen scherp',
-        'Zet de opdrachtgever als wie ervoor staat, want die ruimt obstakels op',
+        'Laat de opdrachtgever ervoor staan, want die ruimt obstakels op',
         'Geef ieder teamlid een eigen deel van de 15% als persoonlijk doel',
         'Noem één persoon die ervoor staat, en laat het team het werk delen'
       ],
@@ -65,12 +65,12 @@ export default {
       },
       q: 'Een schadeteam handelt gemiddeld 71% van de claims binnen vijf dagen af; de beste weken waren 78 tot 80%. Het team stelt als doel 68% voor. Wat doe je als manager?',
       options: [
-        'Vragen waarom, en wat de weken van 78 tot 80% anders maakte',
+        'Vragen hoe ze op 68% komen, en wat de weken van 78 tot 80% anders maakte',
         'Zelf 85% vaststellen, want de ambitie hoort bij de manager',
         'Vragen wat het team nodig heeft om de 68% zeker te halen',
         'Vragen of iedereen erachter staat, en dan de 68% aannemen'
       ],
-      answer: 'Vragen waarom, en wat de weken van 78 tot 80% anders maakte',
+      answer: 'Vragen hoe ze op 68% komen, en wat de weken van 78 tot 80% anders maakte',
       why: 'Een voorstel onder de eigen beste weken vraag je na. De beste weken laten zien wat kan; vragen wat toen werkte, levert een geloofwaardig doel en een methode op. Mensen verdedigen wat ze zelf stellen, maar de ambitie blijft van jou.'
     },
     {
@@ -233,7 +233,7 @@ export default {
       q: 'In een wasserij kan iedereen zeggen waarom het sorteren om tien uur moet starten: dan krijgen de afdelingen op tijd linnen. Hoe dat starten om tien uur gaat lukken, weet niemand. Wat ontbreekt?',
       options: [
         'De lijn omlaag: een doel of actie voor hoe het sorteren op tijd start',
-        'De lijn omhoog: wat het op tijd sorteren de afdelingen oplevert',
+        'De lijn omhoog: wat de afdelingen eraan hebben als het sorteren op tijd is',
         'Een streefwaarde: het tijdstip waarop het sorteren moet beginnen',
         'Zichtlijn: mensen weten niet wat hun werk aan het geheel bijdraagt'
       ],
@@ -329,14 +329,14 @@ export default {
         'De bezorging bij de eerste poging weer op de vaste 94% krijgen',
         'De nieuwe busjes voor de zomer volgens het onderhoudsschema laten nakijken',
         '12% minder brandstof per pakket dan in het beste jaar tot nu toe',
-        'Terugbetalen in twee in plaats van tien dagen'
+        'Terugbetalen in twee in plaats van tien werkdagen'
       ],
       answers: [
         'Een nieuwe klant aansluiten in de helft van de huidige tijd',
         '12% minder brandstof per pakket dan in het beste jaar tot nu toe',
-        'Terugbetalen in twee in plaats van tien dagen'
+        'Terugbetalen in twee in plaats van tien werkdagen'
       ],
-      why: 'Een doorbraakdoel vraagt dit jaar een echte verandering in hoe het werk gaat. Terugkeren naar het gewone niveau of onderhoud volgens schema is dagelijkse sturing, ook als de busjes nieuw zijn.'
+      why: 'Een doorbraakdoel vraagt dit jaar een echte verandering in hoe het werk gaat: de helft van de tijd, beter dan het beste jaar of twee in plaats van tien dagen haal je niet door gewoon zo door te werken. Terugkeren naar het gewone niveau of onderhoud volgens schema is dagelijkse sturing, ook als de busjes nieuw zijn.'
     },
     {
       id: 'b17',
@@ -668,7 +668,7 @@ export default {
         lesson: 'perf.goals.okrwrite',
         quote: 'Kijk dan goed: meer meldingen kan precies zijn wat je wilt, dus zeg welke richting goed is.'
       },
-      q: 'Een bezorgdienst schrijft: “schademeldingen door chauffeurs van 12 naar 3 per week”. Wat wijs je aan voordat dit de set in gaat?',
+      q: 'Een bezorgdienst schrijft: “schademeldingen door chauffeurs van 12 naar 3 per week”. Wat zeg je voordat dit in de set komt?',
       options: [
         'Een daling van 12 naar 3 is te groot voor één kwartaal: kies 8',
         'Zo loont minder melden: bij meldingen kan meer juist goed zijn',
@@ -797,17 +797,17 @@ export default {
       kind: 'all',
       q: 'Een inpakteam heeft de WIG: meer zendingen compleet de deur uit. Welke toezeggingen horen in de wekelijkse sessie? Kies alle juiste antwoorden.',
       options: [
-        '“Ik maak vóór vrijdag het vakantierooster voor de zomer.”',
+        '“Ik maak vóór vrijdag het nieuwe schoonmaakrooster voor de hal.”',
         '“Ik tel dinsdag met Kim twintig dozen na voor ze dichtgaan.”',
-        '“Ik zorg deze week dat de zendingen van mijn tafel compleet zijn.”',
+        '“Deze week gaan er van ons meer zendingen compleet de deur uit.”',
         '“Ik doe deze week wat de teamleider op mijn briefje zet.”',
-        '“Ik vraag donderdag het magazijn waarom scharnieren opraken.”'
+        '“Ik vraag donderdag de inkoop waarom de handleidingen opraken.”'
       ],
       answers: [
         '“Ik tel dinsdag met Kim twintig dozen na voor ze dichtgaan.”',
-        '“Ik vraag donderdag het magazijn waarom scharnieren opraken.”'
+        '“Ik vraag donderdag de inkoop waarom de handleidingen opraken.”'
       ],
-      why: 'Ieder kiest zelf een of twee dingen voor deze week die het bord het meest bewegen. Het vakantierooster beweegt de WIG niet. Complete zendingen zijn het resultaat en zeggen niet wat je doet. Een uitgedeelde taak is geen eigen toezegging.'
+      why: 'Ieder kiest zelf een of twee dingen voor deze week die het bord het meest bewegen. Het schoonmaakrooster beweegt de WIG niet. Meer complete zendingen is de WIG zelf en zegt niet wat jij doet. Een uitgedeelde taak is geen eigen toezegging.'
     },
     {
       id: 'b44',
@@ -842,7 +842,7 @@ export default {
         'Een sessie van hooguit twintig minuten',
         'Een score die het team kan zien',
         'Toezeggingen die ieder hardop tegen de anderen doet',
-        'Een grens van twee doelen voor het team tegelijk',
+        'De vier disciplines voor het team in de volgorde van het boek',
         'Een vast moment om terug te kijken'
       ],
       answers: [
@@ -850,7 +850,7 @@ export default {
         'Toezeggingen die ieder hardop tegen de anderen doet',
         'Een vast moment om terug te kijken'
       ],
-      why: 'Voortgang zichtbaar volgen, openlijk toezeggen en regelmatig terugkijken sluiten aan bij getoetste bevindingen. De duur van de sessie en de grens van twee zijn advies van de auteurs. Scores per persoon vergelijken richt de aandacht op de persoon in plaats van op de taak.'
+      why: 'Voortgang zichtbaar volgen, openlijk toezeggen en regelmatig terugkijken sluiten aan bij getoetste bevindingen. De duur van de sessie en de volgorde van de disciplines zijn advies van de auteurs. Scores per persoon vergelijken richt de aandacht op de persoon in plaats van op de taak.'
     },
     {
       id: 'b46',

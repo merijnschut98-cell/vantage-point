@@ -322,18 +322,18 @@ export default {
       kind: 'all',
       q: 'A logistics company works with hoshin kanri next year. Which of these belong among the breakthrough objectives? Select all that apply.',
       options: [
-        'Halve the work time needed to set up a new customer',
+        'Set up a new customer in half the time it takes now',
         'Get first-attempt delivery back to the usual 94%',
-        'Have the new vans checked by the maintenance schedule before summer',
+        'Service the new vans before summer, as the maintenance schedule says',
         'Use 12% less fuel per parcel than in the best year so far',
         'Bring refunds from ten working days down to two'
       ],
       answers: [
-        'Halve the work time needed to set up a new customer',
+        'Set up a new customer in half the time it takes now',
         'Use 12% less fuel per parcel than in the best year so far',
         'Bring refunds from ten working days down to two'
       ],
-      why: 'A breakthrough objective needs a real change in how the work is done this year. Returning to the usual level or servicing by schedule is daily management, even when the vans are new.'
+      why: 'A breakthrough objective needs a real change in how the work is done this year: half the time, better than the best year or two days instead of ten will not come from working as today. Returning to the usual level or servicing by schedule is daily management, even when the vans are new.'
     },
     {
       id: 'b17',
@@ -794,17 +794,17 @@ export default {
       kind: 'all',
       q: 'A packing team has the WIG: more shipments leave complete. Which promises belong in the weekly session? Select all that apply.',
       options: [
-        '“Before Friday I will draw up the holiday rota for the summer.”',
+        '“Before Friday I will draw up the new cleaning rota for the hall.”',
         '“On Tuesday Kim and I recount twenty boxes before they close.”',
-        '“This week I make sure the shipments from my table are complete.”',
+        '“This week more of our shipments will leave the hall complete.”',
         '“This week I do what the team leader writes on my task note.”',
-        '“On Thursday I ask the warehouse why hinges run out.”'
+        '“On Thursday I ask purchasing why the manuals run out.”'
       ],
       answers: [
         '“On Tuesday Kim and I recount twenty boxes before they close.”',
-        '“On Thursday I ask the warehouse why hinges run out.”'
+        '“On Thursday I ask purchasing why the manuals run out.”'
       ],
-      why: 'Each person chooses one or two things for this week that will move the board most. The holiday rota does not move the WIG. Complete shipments are the result and do not say what you do. A task handed out is no promise of your own.'
+      why: 'Each person chooses one or two things for this week that will move the board most. The cleaning rota does not move the WIG. More complete shipments is the WIG itself and does not say what you do. A task handed out is no promise of your own.'
     },
     {
       id: 'b44',
@@ -839,7 +839,7 @@ export default {
         'A session of at most twenty minutes',
         'A score that the team can see',
         'Promises that people make aloud to one another',
-        'A limit of two goals for the team at the same time',
+        'The four disciplines for the team in the order of the book',
         'A fixed moment to look back'
       ],
       answers: [
@@ -847,7 +847,7 @@ export default {
         'Promises that people make aloud to one another',
         'A fixed moment to look back'
       ],
-      why: 'Following progress where all can see it, promising openly and regular review match tested findings. The length of the session and the limit of two are the authors’ advice. Comparing scores per person turns attention to the person instead of the task.'
+      why: 'Following progress where all can see it, promising openly and regular review match tested findings. The length of the session and the order of the disciplines are the authors’ advice. Comparing scores per person turns attention to the person instead of the task.'
     },
     {
       id: 'b46',

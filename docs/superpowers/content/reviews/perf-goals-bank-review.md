@@ -827,3 +827,90 @@ No item asks whether a Strategy is a choice (the authors' test, or an activity p
 - The proposal calls b19 a gap. It becomes a select-all; decide whether that is allowed under the same number (the full id changes anyway with the new lesson).
 - The pattern in I1 can also exist in banks already live or waiting: the test never reorders options. A one-line check of select-all key positions per bank, or shuffling in the test, is worth a separate task.
 - `npm test` and the browser suites were not run.
+
+## Re-review 1
+
+Reviewed 23 Dec 2026, fix commit fc4f0776. Drafts were not edited. All replacements below were tried in `/tmp/claude-0/s/442179695426/scratchpad/review-goals-bank/` (`rr1.py`, `check3.mjs`): `checkBank` gives 0 errors, `lintBank` and `lintQuestion` 0 findings in nl and en, same shape, mc and best key positions stay 9,8,9,8, select-all keys stay where they are. Each Old line is a whole string in the draft; where it is a right answer it stands twice (in `options` and in `answers`), replace both.
+
+### Verdict
+
+Approved with small texts: two Important items (b45, b43) and one Minor (b16). Apply R1 to R3 as written.
+
+### The first review's findings
+
+All Important and Minor points are in, in nl and en (compared by script with the proposed texts; every difference is one of the listed deviations). m17 and m18 asked for no change.
+
+| Deviation | View |
+|---|---|
+| b9 | Accept: “contact person” reads better, both first options now carry it. |
+| b13 | Accept: asking the team first is a real trap (acceptance), and still skips the question why. |
+| b15 | Accept: the month is over, so C has met the target and only D is near it. |
+| b16 | Accept the set: a level 12% below the best year ever cannot be reached with today’s way of working, and the maintenance line is daily management. Small texts in R3. |
+| b20 | Accept: clearer than “whose score hangs on”, key length within the margin. |
+| b24 | Accept: “both readings become Strategies” still leaves the word unagreed, and the stem asks what comes first. |
+| b25 | Accept: names and a date on the wrong lines, each still fails on one point of the card. |
+| b27 | Accept. |
+| b35 | Accept. |
+| b36 | Accept: one defensible answer, quote and key agree. |
+| b43 | Accept the direction; option C is not safe (R2). |
+| b45 | Accept the comparison per person (the lesson teaches that attention to the person can lower performance, and one’s own progress is a different thing). Reject the limit of two goals (R1). |
+| b22 not changed | Accept: a video is one message, the stem and the lesson ask who asks every month and what they give up. |
+
+b19 as a select-all does test the old idea at Expert: a target that arrives without a method, a figure that lands exactly on it, look at the counting (data) and at the work (method). The first key stays close to the card “go and see how the figure is counted”; the second key and the three wrong actions make it more than recall. No change.
+
+No changed item has both the trap and the key of a recall, pre, practice, situation or term card, or of another item. b43 reuses two lines of the worked example (R2).
+
+### R1. b45: the limit of two goals can be defended as research (Important)
+
+The `stretch` lesson teaches, with research, that people with many goals drop some and that two hard goals can pull against each other. A learner can tick “a limit of two goals” on that ground and is marked wrong. Use advice of the authors that no lesson ties to research. The `why` follows.
+
+- **nl** b45
+  - Old: `Een grens van twee doelen voor het team tegelijk`
+  - New: `De vier disciplines voor het team in de volgorde van het boek`
+  - Old: `Voortgang zichtbaar volgen, openlijk toezeggen en regelmatig terugkijken sluiten aan bij getoetste bevindingen. De duur van de sessie en de grens van twee zijn advies van de auteurs. Scores per persoon vergelijken richt de aandacht op de persoon in plaats van op de taak.`
+  - New: `Voortgang zichtbaar volgen, openlijk toezeggen en regelmatig terugkijken sluiten aan bij getoetste bevindingen. De duur van de sessie en de volgorde van de disciplines zijn advies van de auteurs. Scores per persoon vergelijken richt de aandacht op de persoon in plaats van op de taak.`
+- **en** b45
+  - Old: `A limit of two goals for the team at the same time`
+  - New: `The four disciplines for the team in the order of the book`
+  - Old: `Following progress where all can see it, promising openly and regular review match tested findings. The length of the session and the limit of two are the authors’ advice. Comparing scores per person turns attention to the person instead of the task.`
+  - New: `Following progress where all can see it, promising openly and regular review match tested findings. The length of the session and the order of the disciplines are the authors’ advice. Comparing scores per person turns attention to the person instead of the task.`
+
+### R2. b43: option C is a promise by the lesson’s own words (Important)
+
+`wigrun` recall 3 explains that “a promise is a specific result”. “This week I make sure the shipments from my table are complete” is a specific result, one’s own, for this week and checkable. Make C the goal itself, said about everyone. Also, the holiday rota and the question about hinges are the worked example word for word, so memory answers two of the five: other rota, other part, other department.
+
+- **nl** b43
+  - Old: `“Ik maak vóór vrijdag het vakantierooster voor de zomer.”`
+  - New: `“Ik maak vóór vrijdag het nieuwe schoonmaakrooster voor de hal.”`
+  - Old: `“Ik zorg deze week dat de zendingen van mijn tafel compleet zijn.”`
+  - New: `“Deze week gaan er van ons meer zendingen compleet de deur uit.”`
+  - Old: `“Ik vraag donderdag het magazijn waarom scharnieren opraken.”`
+  - New: `“Ik vraag donderdag de inkoop waarom de handleidingen opraken.”`
+  - Old: `Ieder kiest zelf een of twee dingen voor deze week die het bord het meest bewegen. Het vakantierooster beweegt de WIG niet. Complete zendingen zijn het resultaat en zeggen niet wat je doet. Een uitgedeelde taak is geen eigen toezegging.`
+  - New: `Ieder kiest zelf een of twee dingen voor deze week die het bord het meest bewegen. Het schoonmaakrooster beweegt de WIG niet. Meer complete zendingen is de WIG zelf en zegt niet wat jij doet. Een uitgedeelde taak is geen eigen toezegging.`
+- **en** b43
+  - Old: `“Before Friday I will draw up the holiday rota for the summer.”`
+  - New: `“Before Friday I will draw up the new cleaning rota for the hall.”`
+  - Old: `“This week I make sure the shipments from my table are complete.”`
+  - New: `“This week more of our shipments will leave the hall complete.”`
+  - Old: `“On Thursday I ask the warehouse why hinges run out.”`
+  - New: `“On Thursday I ask purchasing why the manuals run out.”`
+  - Old: `Each person chooses one or two things for this week that will move the board most. The holiday rota does not move the WIG. Complete shipments are the result and do not say what you do. A task handed out is no promise of your own.`
+  - New: `Each person chooses one or two things for this week that will move the board most. The cleaning rota does not move the WIG. More complete shipments is the WIG itself and does not say what you do. A task handed out is no promise of your own.`
+
+### R3. b16: nl and en differ, one stiff line, and the `why` does not say why the three are breakthroughs (Minor)
+
+English option 1 speaks of work time, Dutch of lead time; “checked by the maintenance schedule” reads as if the schedule does the checking.
+
+- **nl** b16
+  - Old: `Terugbetalen in twee in plaats van tien dagen`
+  - New: `Terugbetalen in twee in plaats van tien werkdagen`
+  - Old: `Een doorbraakdoel vraagt dit jaar een echte verandering in hoe het werk gaat. Terugkeren naar het gewone niveau of onderhoud volgens schema is dagelijkse sturing, ook als de busjes nieuw zijn.`
+  - New: `Een doorbraakdoel vraagt dit jaar een echte verandering in hoe het werk gaat: de helft van de tijd, beter dan het beste jaar of twee in plaats van tien dagen haal je niet door gewoon zo door te werken. Terugkeren naar het gewone niveau of onderhoud volgens schema is dagelijkse sturing, ook als de busjes nieuw zijn.`
+- **en** b16
+  - Old: `Halve the work time needed to set up a new customer`
+  - New: `Set up a new customer in half the time it takes now`
+  - Old: `Have the new vans checked by the maintenance schedule before summer`
+  - New: `Service the new vans before summer, as the maintenance schedule says`
+  - Old: `A breakthrough objective needs a real change in how the work is done this year. Returning to the usual level or servicing by schedule is daily management, even when the vans are new.`
+  - New: `A breakthrough objective needs a real change in how the work is done this year: half the time, better than the best year or two days instead of ten will not come from working as today. Returning to the usual level or servicing by schedule is daily management, even when the vans are new.`
