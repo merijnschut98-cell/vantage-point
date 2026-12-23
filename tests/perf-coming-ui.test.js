@@ -122,6 +122,11 @@ test('no step ever leads into a coming module', () => {
   const both = { ...s, events: [{ ...event, topics: ['perf.goals', 'perf.data'] }] };
   const pick = courseTodayPick(both, 'perf', 'nl', TODAY, oneLive);
   assert.deepEqual([pick.moduleId, pick.lessonId], ['perf.data', LIVE[0]]);
+  // With questions to refresh, the pick names the live module too: the map and the start card use that name.
+  const asked = oneLive.map((m) => (m.id === 'perf.data' ? { ...m, questions: { [LIVE[0]]: 3 } } : m));
+  const known = { ...both, courses: { ...s.courses, perf: { lessons: { [LIVE[0]]: { passed: 1 } }, sessions: [] } } };
+  const prep = courseTodayPick(known, 'perf', 'nl', TODAY, asked);
+  assert.deepEqual([prep.reason, prep.moduleId], ['prep', 'perf.data']);
 });
 
 // F5. A node test cannot see pixels: e2e/look.mjs measures the tabs. Pinned here: the parts they are made of.

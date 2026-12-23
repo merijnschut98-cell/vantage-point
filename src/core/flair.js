@@ -2,7 +2,7 @@
 // one big moment of a done screen. Pure. Earned by real learning only;
 // nothing earned is ever taken away, and nothing here gates content.
 // Spec: docs/superpowers/specs/2026-11-11-v16-flair-design.md.
-import { MODULES, SUBJECTS as COURSE_SUBJECTS, lessonTotal, unfinished, isRetiring } from '../content/courses/index.js';
+import { MODULES, SUBJECTS as COURSE_SUBJECTS, lessonTotal, unfinished, isRetiring, isComing } from '../content/courses/index.js';
 import { masteryOf } from './mastery.js';
 import { DRILL_GROUPS } from './layout.js';
 import { finalTestId, GOLD_PCT } from './testrules.js';
@@ -110,7 +110,10 @@ function courseStanding(state, subject, modules) {
   const passed = mods.reduce((a, m) => a + m.lessons.filter((id) => lessons[id] && lessons[id].passed).length, 0);
   const tiers = mods.map((m) => Math.max(rankOf(storedMedal(state, subject, m.id)), rankOf(medalFor(state, m))));
   const atLeast = (tier) => tiers.filter((r) => r >= rankOf(tier)).length;
-  return { total, passed, atLeast };
+  // What the open modules can still give: lessons to pass, and modules whose medal can reach a tier.
+  const open = mods.reduce((a, m) => a + (isComing(m) ? 0 : m.lessons.length), 0) - passed;
+  const canReach = (tier) => mods.filter((m, i) => tiers[i] < rankOf(tier) && m.lessons.length && !unfinished(m)).length;
+  return { total, passed, atLeast, open, canReach };
 }
 
 const needLevels = (rule, total) => Math.max(1, Math.ceil(total * rule.share));
@@ -261,7 +264,8 @@ export function celebrationOf(result) {
 }
 
 // What is still missing for the next rank of a course subject; null at
-// Meester. Speaking returns the counts its next rule still needs.
+// Meester. Speaking returns the counts its next rule still needs. `later: true` when the modules that
+// are open now cannot give it: the rest is still to come, so a count would ask for something he cannot do.
 export function titleNextNeeds(state, subject, now, modules = MODULES) {
   const cur = Math.max(storedTitle(state, subject), titleFor(state, subject, now, modules));
   if (cur >= 4) return null;
@@ -273,10 +277,8 @@ export function titleNextNeeds(state, subject, now, modules = MODULES) {
   }
   const r = TITLE_RULES.course[cur];
   const s = courseStanding(state, subject, modules);
-  return {
-    rank: r.rank,
-    levels: Math.max(0, needLevels(r, s.total) - s.passed),
-    medals: r.tier ? Math.max(0, r.medals - s.atLeast(r.tier)) : 0,
-    tier: r.tier,
-  };
+  const levels = Math.max(0, needLevels(r, s.total) - s.passed);
+  const medals = r.tier ? Math.max(0, r.medals - s.atLeast(r.tier)) : 0;
+  const later = levels > s.open || (medals > 0 && medals > s.canReach(r.tier));
+  return { rank: r.rank, levels, medals, tier: r.tier, ...(later ? { later } : {}) };
 }

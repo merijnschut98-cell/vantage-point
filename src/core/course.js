@@ -601,13 +601,13 @@ function prepPick(state, subject, lang, today, modules, waves = ALIAS_WAVES) {
   const prepped = (((state.courses || {})[subject]) || {}).prepped || [];
   for (const ev of upcoming(state.events || [], today)) {
     if (shiftDay(today, PREP_DAYS) < ev.date) break;
-    const topics = topicsView(ev, waves, modules).filter((id) => modules.some((m) => m.id === id && m.subject === subject));
+    const topics = topicsView(ev, waves, modules).filter((id) => modules.some((m) => m.id === id && m.subject === subject && !isComing(m)));
     if (!topics.length || prepped.includes(ev.id)) continue;
     const questionIds = prepQuestions(state, { ...ev, topics }, lang, today, 5, modules);
     if (questionIds.length) return { reason: 'prep', eventId: ev.id, moduleId: topics[0], questionIds, eventText: ev.text };
     // Nothing learned yet for this topic: its first lesson, for this event.
     const lessons = passedIn(state, subject);
-    const fresh = topics.map((id) => modules.find((m) => m.id === id)).find((m) => m.lessons.length && !m.lessons.some((id) => lessons[id] && lessons[id].passed));
+    const fresh = topics.map((id) => modules.find((m) => m.id === id)).find((m) => !m.lessons.some((id) => lessons[id] && lessons[id].passed));
     if (fresh) return placed({ reason: 'lesson', moduleId: fresh.id, lessonId: nextLesson(state, fresh), why: 'prepLesson', eventId: ev.id }, modules);
   }
   return null;
