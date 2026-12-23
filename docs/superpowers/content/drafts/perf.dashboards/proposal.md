@@ -151,7 +151,7 @@ So every red still has an action or a note.
 
 | Claim | Source | Strength | Read |
 |---|---|---|---|
-| The eye compares positions on a common scale most accurately, better than lengths, and angles and areas less well | Cleveland and McGill (1984), *JASA* 79, 531–554; repeated by Heer and Bostock (2010), CHI | A | results section of the 2010 paper; it keeps the ranking |
+| The eye judges position on a common scale and length more accurately than angle and area | Cleveland and McGill (1986), *Int. J. of Man-Machine Studies* 25, 491–500; Heer and Bostock (2010), CHI. The 1984 article (*JASA* 79, 531–554) did not test area | A | 1986: abstract. Heer and Bostock: angle was not worse than length |
 | A pie is not always worse: for parts of one whole, pies and bars differ little and both beat a table | Spence and Lewandowsky (1991), *Applied Cognitive Psychology* 5 | A | abstract. This softens the research line "position beats angle" |
 | Lines suggest a trend, bars a comparison | Zacks and Tversky (1999), *Memory & Cognition* 27(6) | A | abstract |
 | 3D bars are read less accurately, but the effect is small and shrinks after a short delay | Zacks et al. (1998), *J. Exp. Psychology: Applied* 4(2) | A | abstract. The lesson says "adds nothing and costs accuracy", not "misleads badly" |

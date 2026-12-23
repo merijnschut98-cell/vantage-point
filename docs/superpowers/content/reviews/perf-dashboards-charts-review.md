@@ -948,3 +948,116 @@ Two terms that differ by one word and mean something else. “Selection” is cl
 - **Component:** `badAxis` as described above, as its own small task with tests and an opus review. It does not hold up these lessons.
 - **`perf.variation`:** nothing to change. Its line charts from 70 say so and give the numbers, which is what M2 asks.
 - **Bank for B2:** the made-up *repair* example in the proposal (91 and 94 from 90) has the options that C4 replaces. Do not use it as it stands.
+
+## Re-review 1
+
+23 Dec 2026. Fix commit 9f59395e (worktree `charts`). Scope: the fixes. Charts rendered again at 320 px, nl and en, light and dark: nothing overlaps or falls outside. The author's checks give zero findings; key positions 6, 6, 6 and 4.
+
+### Verdicts
+
+| Lesson | Verdict |
+|---|---|
+| `question` | **Approved** (one Minor, older than the fix) |
+| `clean` | **Approved**, two Minor |
+| `dense` | **One Important** to change, two Minor |
+| `mislead` | **Approved**, four Minor |
+| proposal | one Minor |
+
+All 28 findings are solved in both languages. The deviations are right:
+- **`dense` r2 explanation:** each clause now answers one of the three wrong options, and the Dutch is better than what I proposed.
+- **Sparkline card:** “met sparklines” is clearer than “er”; the meaning is unchanged.
+- **“A selection” in `mislead`:** “a chosen selection” said the same thing twice. “Selection” is used the same way in the pre-question, the why and the term.
+
+**Charts at 320 px.** The three panels make their point without the text: the same faults are steep, then almost flat. Laying the first two over each other needs the card, which asks for it. The bullet graph shows 82 between the two dotted lines and short of the target. The new order in `question.pick` gives a filled bar as the sample, and only B shows districts. The pie situation has no drawing and needs none; scene, model answer, rubric and pushback fit each other.
+
+**“Voor en na” with “Eerst” and “Daarna”:** fine. “Voor en na” is the ordinary expression and cannot be misread; the fault was “Voor:” as a panel label. No change.
+
+**Cleveland and McGill.** The 1986 article (*Int. J. of Man-Machine Studies* 25, 491–500, opened again: its abstract ranks position, then length, then angle and slope, then area) supports the claim in the lesson, which includes area. The 1984 article compared position with length and with angle and did not test area. Lesson and README are right; the proposal row is wrong (P1).
+
+### Remaining findings
+
+#### R1. Important. `dense`, bullet card: “Daaronder is het slecht” reads as below 85
+
+The sentence follows “begin goed op 85”. A learner then reads 82 as poor, against “Dus: matig” right after it.
+
+- **nl**
+  - Old: Daaronder is het slecht.
+  - New: Onder de 75 is het slecht.
+- **en**
+  - Old: Below that it is poor.
+  - New: Below 75 it is poor.
+
+#### R2. Minor. `dense`, bullet card and alt text: “dichte streep” and “staaf”
+
+A line that is not dotted is “doorgetrokken”. The lesson calls the bullet graph a “balk” (card 1, term, gauge part), then “staaf”.
+
+- **nl**
+  - Old: De staaf is werkelijk, 82 procent. De dichte streep is doel, 90.
+  - New: De balk is werkelijk, 82 procent. De doorgetrokken streep is doel, 90.
+- **nl**
+  - Old: Eén liggende staaf op 82 procent
+  - New: Eén liggende balk op 82 procent
+
+#### R3. Minor. `mislead`, first card of `twoaxes`: “Hieronder” points at nothing on that screen
+
+The drawing stands under the second card.
+
+- **nl**
+  - Old:  Hieronder zie je hoe dat werkt.
+  - New:  Op de volgende kaart zie je hoe dat werkt.
+- **en**
+  - Old:  Below you see how that works.
+  - New:  The next card shows how that works.
+
+#### R4. Minor. `mislead` r3: “Voor” where “vóór” is meant
+
+- **nl**
+  - Old: Voor het overleg legt hij uit
+  - New: Vóór het overleg legt hij uit
+
+#### R5. Minor. `mislead` r0: “sheet” here, “dia” in the situation
+
+- **nl**
+  - Old: Op een sheet staan staven
+  - New: Op een dia staan staven
+
+#### R6. Minor. `mislead`, warning card: unnatural “staven als een groter verschil”
+
+- **nl**
+  - Old: zagen mensen afgekapte staven als een groter verschil
+  - New: zagen mensen bij afgekapte staven een groter verschil
+- **en**
+  - Old: people saw cut-off bars as a bigger difference
+  - New: people saw a bigger difference in cut-off bars
+
+#### R7. Minor. `clean`, pie card: “punten” means dots two cards earlier
+
+The first part speaks of “staven of punten op een gedeelde as”.
+
+- **nl**
+  - Old: Een taart met een paar punten is dus
+  - New: Een taart met een paar delen is dus
+- **nl**
+  - Old: Kleine verschillen tussen punten zijn slecht te zien.
+  - New: Kleine verschillen tussen taartpunten zijn slecht te zien.
+
+#### R8. Minor. `clean`, example: “het lijstje” for the legend
+
+- **nl**
+  - Old: Het lijstje onder de tekening is dan niet nodig.
+  - New: Een legenda eronder is dan niet nodig.
+- **en**
+  - Old: The list below the drawing is then not needed.
+  - New: A legend below it is then not needed.
+
+#### R9. Minor. `question`, simpler of `line`: “horen aan elkaar”
+
+- **nl**
+  - Old: de stippen horen aan elkaar
+  - New: de stippen horen bij elkaar
+
+#### P1. Minor. Proposal, section 5: the wrong Cleveland and McGill
+
+- **proposal**
+  - Old: | The eye compares positions on a common scale most accurately, better than lengths, and angles and areas less well | Cleveland and McGill (1984), *JASA* 79, 531–554; repeated by Heer and Bostock (2010), CHI | A | results section of the 2010 paper; it keeps the ranking |
+  - New: | The eye judges position on a common scale and length more accurately than angle and area | Cleveland and McGill (1986), *Int. J. of Man-Machine Studies* 25, 491–500; Heer and Bostock (2010), CHI. The 1984 article (*JASA* 79, 531–554) did not test area | A | 1986: abstract. Heer and Bostock: angle was not worse than length |

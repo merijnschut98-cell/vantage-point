@@ -233,7 +233,7 @@ export default {
           simpler: ['It is like a room before and after tidying up: exactly the same things are in it, yet now you find what you need within seconds.'],
           example: {
             kind: 'worked',
-            text: 'Made-up example. A parts manufacturer wants to know which product groups are behind. The question: how do the groups do next to each other? The form: horizontal bars. The axis: from zero. The order: from high to low, so motors with 66 at the bottom. Title and labels: “On time per product group”, with the name and the value by each bar. The list below the drawing is then not needed.',
+            text: 'Made-up example. A parts manufacturer wants to know which product groups are behind. The question: how do the groups do next to each other? The form: horizontal bars. The axis: from zero. The order: from high to low, so motors with 66 at the bottom. Title and labels: “On time per product group”, with the name and the value by each bar. A legend below it is then not needed.',
           },
           pictures: [{ id: 'perf.dashboards.clean.beforeafter', alt: 'Two bar charts of the same six product groups: first in no order with an axis from 60, then sorted from zero.' }],
           ask: ['r5'],
@@ -368,7 +368,7 @@ export default {
           title: 'The bullet graph',
           teach: [
             'A bullet graph is a slim bar that shows one number: the value, a mark at the target and bands behind it such as poor, fair and good. Stephen Few designed it to replace the gauge.',
-            'Below is a simple version. The bar is actual, 82 percent. The solid line is target, 90. A real bullet graph colours the bands; here two dotted lines show where they begin: start of fair at 75, start of good at 85. Below that it is poor. So: fair, and not yet on target.',
+            'Below is a simple version. The bar is actual, 82 percent. The solid line is target, 90. A real bullet graph colours the bands; here two dotted lines show where they begin: start of fair at 75, start of good at 85. Below 75 it is poor. So: fair, and not yet on target.',
           ],
           why: ['Value, target and verdict sit on one line. Several numbers under each other then take little room.', 'With only the target you see that you are not there yet. The bands say how bad that is.'],
           simpler: ['Think of a thermometer with a mark at the wanted temperature and coloured zones beside it. You see the reading and at once whether it is fine.', null],
@@ -540,7 +540,7 @@ export default {
           id: 'twoaxes',
           title: 'Two axes',
           teach: [
-            'A chart with a second axis on the right lays two numbers on top of each other. The maker picks both scales, and with that whether the lines seem to move together. Below you see how that works.',
+            'A chart with a second axis on the right lays two numbers on top of each other. The maker picks both scales, and with that whether the lines seem to move together. The next card shows how that works.',
             'At the top is overtime, on a scale from 100 to 200. In the middle are the faults, on a scale from 29 to 34. The lines look alike. Imagine them on top of each other, with an axis on each side: they climb together.\n\nAt the bottom are the same faults from zero. Now the line is almost flat: from 30 to 33, a tenth more. Overtime went from 120 to 180, half as much again. So give each number its own panel, from zero.',
           ],
           why: ['In practice people quickly read lines that climb together as cause and effect. The drawing says nothing about that.', 'The faults are the same figures twice. Only the scale makes the line steep or flat.'],
@@ -562,7 +562,7 @@ export default {
           id: 'warning',
           title: 'Why a warning is not enough',
           teach: [
-            'A note saying “the axis does not start at zero” is not enough with bars. In five experiments by Yang and others (2021), people saw cut-off bars as a bigger difference. An explanation beforehand made that effect smaller, but it did not go away.\n\nSo with bars you change the chart itself. For a line the custom is looser: it may start higher, as long as you say so. But there too the difference looks bigger, as experiments by Correll and others (2020) showed. So always give the numbers.',
+            'A note saying “the axis does not start at zero” is not enough with bars. In five experiments by Yang and others (2021), people saw a bigger difference in cut-off bars. An explanation beforehand made that effect smaller, but it did not go away.\n\nSo with bars you change the chart itself. For a line the custom is looser: it may start higher, as long as you say so. But there too the difference looks bigger, as experiments by Correll and others (2020) showed. So always give the numbers.',
           ],
           why: ['The eye takes in the length before the reader reaches the footnote, and the picture sticks.'],
           simpler: ['Put a sign next to an optical illusion saying that it is not true, and you still see it. Only a different drawing helps.'],

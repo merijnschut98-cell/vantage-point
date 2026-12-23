@@ -27,7 +27,7 @@ export default {
             'Een grafiek beantwoordt een vraag. Kies eerst de vraag, daarna pas de vorm.\n\nWil je weten hoe iets loopt, omhoog, omlaag of gelijk? Neem een lijn. Links staat vroeger, rechts later, hoger is meer. De punten horen bij elkaar in de tijd, daarom mag de lijn ze verbinden.\n\nTussen losse teams of landen loopt niets. Verbind team A dus niet met team B. Een eigen lijn per team mag wel.',
           ],
           why: ['Een lijn laat het oog een richting volgen. Met losse dingen op een rij zie je een richting die niet bestaat.'],
-          simpler: ['Denk aan de kaart van een wandeling: de stippen horen aan elkaar omdat je van de een naar de ander liep. Tussen twee verschillende wandelingen teken je geen pad.'],
+          simpler: ['Denk aan de kaart van een wandeling: de stippen horen bij elkaar omdat je van de een naar de ander liep. Tussen twee verschillende wandelingen teken je geen pad.'],
           ask: ['r0'],
         },
         {
@@ -217,9 +217,9 @@ export default {
           id: 'pie',
           title: 'Wanneer een taart mag',
           teach: [
-            'Een taart kan, als het om een paar delen van één geheel gaat, bijvoorbeeld drie soorten klachten die samen alle klachten zijn.\n\nProeven zijn het hier niet eens: in de ene deden taarten en staven weinig voor elkaar onder, in een andere lazen mensen gestapelde staven beter. Een taart met een paar punten is dus een keuze, geen fout.\n\nBij veel delen, bij verloop over tijd of bij het vergelijken van teams kies je staven of een lijn.',
+            'Een taart kan, als het om een paar delen van één geheel gaat, bijvoorbeeld drie soorten klachten die samen alle klachten zijn.\n\nProeven zijn het hier niet eens: in de ene deden taarten en staven weinig voor elkaar onder, in een andere lazen mensen gestapelde staven beter. Een taart met een paar delen is dus een keuze, geen fout.\n\nBij veel delen, bij verloop over tijd of bij het vergelijken van teams kies je staven of een lijn.',
           ],
-          why: ['Een taart laat meteen zien dat de delen samen het geheel zijn. Kleine verschillen tussen punten zijn slecht te zien.'],
+          why: ['Een taart laat meteen zien dat de delen samen het geheel zijn. Kleine verschillen tussen taartpunten zijn slecht te zien.'],
           simpler: ['Een pizza in drie stukken snap je meteen. In twaalf stukken van ongeveer gelijke grootte weet niemand welke de grootste is.'],
           ask: ['r4'],
         },
@@ -233,7 +233,7 @@ export default {
           simpler: ['Het is als een kamer voor en na het opruimen: er ligt precies hetzelfde in, en toch vind je nu in een paar tellen wat je zoekt.'],
           example: {
             kind: 'worked',
-            text: 'Verzonnen voorbeeld. Een onderdelenfabrikant wil weten welke productgroepen achterblijven. De vraag: hoe doen de groepen het naast elkaar? De vorm: liggende staven. De as: vanaf nul. De volgorde: van hoog naar laag, dus motoren met 66 onderaan. Titel en labels: “Op tijd per productgroep”, met de naam en de waarde bij elke staaf. Het lijstje onder de tekening is dan niet nodig.',
+            text: 'Verzonnen voorbeeld. Een onderdelenfabrikant wil weten welke productgroepen achterblijven. De vraag: hoe doen de groepen het naast elkaar? De vorm: liggende staven. De as: vanaf nul. De volgorde: van hoog naar laag, dus motoren met 66 onderaan. Titel en labels: “Op tijd per productgroep”, met de naam en de waarde bij elke staaf. Een legenda eronder is dan niet nodig.',
           },
           pictures: [{ id: 'perf.dashboards.clean.beforeafter', alt: 'Twee staafgrafieken van dezelfde zes productgroepen: eerst door elkaar met een as vanaf 60, daarna gesorteerd vanaf nul.' }],
           ask: ['r5'],
@@ -368,11 +368,11 @@ export default {
           title: 'De bulletgrafiek',
           teach: [
             'Een bulletgrafiek is een smalle balk die één cijfer toont: de waarde, een streep bij het doel en op de achtergrond banden zoals slecht, matig en goed. Stephen Few ontwierp hem als vervanger van de meter.',
-            'Hieronder een eenvoudige versie. De staaf is werkelijk, 82 procent. De dichte streep is doel, 90. Een echte bulletgrafiek kleurt de banden; hier wijzen twee stippellijnen aan waar ze beginnen: begin matig op 75, begin goed op 85. Daaronder is het slecht. Dus: matig, en nog niet op doel.',
+            'Hieronder een eenvoudige versie. De balk is werkelijk, 82 procent. De doorgetrokken streep is doel, 90. Een echte bulletgrafiek kleurt de banden; hier wijzen twee stippellijnen aan waar ze beginnen: begin matig op 75, begin goed op 85. Onder de 75 is het slecht. Dus: matig, en nog niet op doel.',
           ],
           why: ['Waarde, doel en oordeel staan op één regel. Meerdere cijfers onder elkaar kosten dan weinig ruimte.', 'Met alleen het doel zie je dat je er nog niet bent. De banden zeggen hoe erg dat is.'],
           simpler: ['Denk aan een thermometer met een streepje bij de gewenste temperatuur en gekleurde zones ernaast. Je ziet de stand en meteen of dat goed is.', null],
-          pictures: [{ id: 'perf.dashboards.dense.target', alt: 'Eén liggende staaf op 82 procent, tussen de lijnen voor begin matig (75) en begin goed (85), met het doel op 90.' }],
+          pictures: [{ id: 'perf.dashboards.dense.target', alt: 'Eén liggende balk op 82 procent, tussen de lijnen voor begin matig (75) en begin goed (85), met het doel op 90.' }],
           ask: ['r0'],
         },
         {
@@ -540,7 +540,7 @@ export default {
           id: 'twoaxes',
           title: 'Twee assen',
           teach: [
-            'Een grafiek met een tweede as rechts legt twee cijfers over elkaar. De maker kiest beide schalen, en daarmee of de lijnen samen lijken te lopen. Hieronder zie je hoe dat werkt.',
+            'Een grafiek met een tweede as rechts legt twee cijfers over elkaar. De maker kiest beide schalen, en daarmee of de lijnen samen lijken te lopen. Op de volgende kaart zie je hoe dat werkt.',
             'Boven staan de overuren, op een schaal van 100 tot 200. In het midden de storingen, op een schaal van 29 tot 34. De lijnen lijken op elkaar. Leg ze in gedachten over elkaar, met een as links en een as rechts: ze lopen samen op.\n\nOnder staan dezelfde storingen vanaf nul. Nu is de lijn bijna vlak: van 30 naar 33, een tiende erbij. De overuren gingen van 120 naar 180, de helft erbij. Geef dus elk cijfer een eigen paneel, vanaf nul.',
           ],
           why: ['In de praktijk lezen mensen lijnen die samen oplopen al snel als oorzaak en gevolg. Daar zegt de tekening niets over.', 'De storingen zijn twee keer dezelfde getallen. Alleen de schaal maakt de lijn steil of vlak.'],
@@ -562,7 +562,7 @@ export default {
           id: 'warning',
           title: 'Waarom waarschuwen niet genoeg is',
           teach: [
-            'Een zinnetje “let op, de as begint niet bij nul” is bij staven te weinig. In vijf proeven van Yang en anderen (2021) zagen mensen afgekapte staven als een groter verschil. Uitleg vooraf maakte dat effect kleiner, maar het verdween niet.\n\nDaarom verander je bij staven de grafiek zelf. Bij een lijn is de afspraak losser: die mag hoger beginnen, als je het erbij zegt. Maar ook daar oogt het verschil groter, bleek uit proeven van Correll en anderen (2020). Noem dus altijd de getallen.',
+            'Een zinnetje “let op, de as begint niet bij nul” is bij staven te weinig. In vijf proeven van Yang en anderen (2021) zagen mensen bij afgekapte staven een groter verschil. Uitleg vooraf maakte dat effect kleiner, maar het verdween niet.\n\nDaarom verander je bij staven de grafiek zelf. Bij een lijn is de afspraak losser: die mag hoger beginnen, als je het erbij zegt. Maar ook daar oogt het verschil groter, bleek uit proeven van Correll en anderen (2020). Noem dus altijd de getallen.',
           ],
           why: ['Het oog ziet de lengte eerder dan de lezer de voetnoot leest, en het beeld blijft hangen.'],
           simpler: ['Zet een bordje bij een gezichtsbedrog met de tekst dat het niet klopt, en je ziet het nog steeds. Alleen een andere tekening helpt.'],
@@ -588,7 +588,7 @@ export default {
       said: 'Wat je hoort bij de klant: “De cijfers kloppen toch, dus wat is het probleem?”',
       recall: [
         {
-          q: 'Op een sheet staan staven van 48 en 52, met de getallen erbij. De as begint bij 45. De maker zegt: “Iedereen kan de getallen toch lezen?” Wat zeg je?',
+          q: 'Op een dia staan staven van 48 en 52, met de getallen erbij. De as begint bij 45. De maker zegt: “Iedereen kan de getallen toch lezen?” Wat zeg je?',
           options: [
             '“De getallen kloppen, maar de tweede staaf is ruim twee keer zo lang.”',
             '“Dan is het goed, want met de getallen erbij vergist niemand zich.”',
@@ -623,7 +623,7 @@ export default {
           why: 'Startmaand, voorgeschiedenis en wie ontbreekt bepalen wat de lezer ziet. De andere twee vragen nemen al aan dat de daling echt is.',
         },
         {
-          q: 'Een collega laat zijn staven met een as vanaf 60 staan. Voor het overleg legt hij uit wat zo’n as met het beeld doet. Is dat genoeg?',
+          q: 'Een collega laat zijn staven met een as vanaf 60 staan. Vóór het overleg legt hij uit wat zo’n as met het beeld doet. Is dat genoeg?',
           options: [
             'Ja, want na de uitleg schat iedereen het verschil goed in',
             'Ja, zolang hij het ook nog onder de grafiek zet',
