@@ -83,7 +83,8 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
       if (timer) cancel(timer);
       timer = schedule(async () => {
         timer = null;
-        await this.syncNow();
+        // A sync that is running may have merged before this change.
+        await this.syncNow({ fresh: true });
       }, PUSH_DELAY);
     },
     // The app goes to the background: one last push, with no pull, so only

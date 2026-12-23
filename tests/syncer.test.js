@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createSyncer, resendWait, pendingCode } from '../src/core/syncer.js';
 import { createCloud } from '../src/core/cloud.js';
 import { defaultState } from '../src/core/storage.js';
@@ -311,15 +312,15 @@ test('a first sync into an empty cloud learns the updated_at, so leaving writes'
   assert.deepEqual(rounds(d.server.row.state), [1, 3]);
 });
 
-test('without an updated_at from the sync, leaving writes nothing', async () => {
+test('a write that gives no row back is not called a sync, and leaving then writes nothing', async () => {
   const d = device({ row: null });
   d.server.stamps = false;
-  assert.equal((await d.syncer.syncNow()).ok, true);
-  d.play(3);
+  assert.deepEqual(await d.syncer.syncNow(), { ok: false, error: 'push' });
+  assert.equal(d.syncer.status().lastSync, null);
+  const tried = d.server.updates;
   await d.syncer.leaving();
-  assert.equal(d.server.writes, 1);
-  assert.equal(d.server.updates, 0);
-  assert.equal(d.server.inserts, 1);
+  assert.equal(d.server.updates, tried);
+  assert.deepEqual([d.server.inserts, tried], [1, 2], 'one try and two retries');
 });
 
 test('two quick leaves in a row: the second compares with what the first stored', async () => {
@@ -489,3 +490,91 @@ test('a leave answered after a later sync does not set the updated_at back', asy
   assert.deepEqual(rounds(d.server.row.state), [1, 3]);
 });
 
+
+test('a change while a sync is writing gets a sync of its own', async () => {
+  let state = { ...defaultState() };
+  let due; let release; const sent = [];
+  const cloud = {
+    pull: async () => ({ ok: true, state: null, rev: 'r' }),
+    push: async (s) => { sent.push(s.xp); if (sent.length === 1) await new Promise((r) => { release = r; }); return { ok: true, written: true, rev: 'r' }; },
+  };
+  const syncer = createSyncer({ cloud, getState: () => state, setState: (s) => { state = s; }, schedule: (f) => { due = f; return 1; }, cancel: () => {} });
+  const first = syncer.syncNow();
+  await new Promise((r) => { setImmediate(r); });
+  state = { ...state, xp: 7 };
+  syncer.changed();
+  const second = due();
+  release();
+  await first;
+  await second;
+  assert.deepEqual(sent, [0, 7]);
+});
+
+test('back in the app: what the running sync brought in still counts as changed', async () => {
+  let state = { ...defaultState() };
+  let release; let pulls = 0;
+  const cloud = {
+    pull: async () => { pulls += 1; return { ok: true, state: pulls === 1 ? { ...defaultState(), xp: 500 } : null, rev: 'r' }; },
+    push: async () => { if (pulls === 1) await new Promise((r) => { release = r; }); return { ok: true, written: true, rev: 'r' }; },
+  };
+  const syncer = createSyncer({ cloud, getState: () => state, setState: (s) => { state = s; } });
+  syncer.syncNow();
+  const back = syncer.syncNow({ fresh: true });
+  await new Promise((r) => { setImmediate(r); });
+  release();
+  assert.equal((await back).changed, true);
+  assert.equal(pulls, 2);
+});
+
+// Timers and answers by hand: `due` holds the planned syncs, `answer` lets a write finish.
+function slow({ fail = 0 } = {}) {
+  let state = { ...defaultState() };
+  const due = []; const sent = []; const waiting = [];
+  const cloud = {
+    pull: async () => ({ ok: true, state: null, rev: 'r' }),
+    push: async (s) => {
+      sent.push(s.xp);
+      const n = sent.length;
+      await new Promise((r) => { waiting.push(r); });
+      return n <= fail ? { ok: false, error: 'network' } : { ok: true, written: true, rev: 'r' };
+    },
+  };
+  const syncer = createSyncer({ cloud, getState: () => state, setState: (s) => { state = s; }, schedule: (f) => due.push(f), cancel: () => {} });
+  const settle = () => new Promise((r) => { setImmediate(r); });
+  return {
+    syncer, due, sent,
+    earn: (xp) => { state = { ...state, xp }; syncer.changed(); due.shift()(); },
+    answer: async () => { await settle(); waiting.shift()(); await settle(); },
+  };
+}
+
+test('changes that keep coming while syncs are writing: each reaches the cloud, and then it stops', async () => {
+  const d = slow();
+  d.syncer.syncNow();
+  await new Promise((r) => { setImmediate(r); });
+  d.earn(1);
+  await d.answer();
+  d.earn(2);
+  d.earn(3);
+  await d.answer();
+  await d.answer();
+  assert.deepEqual(d.sent, [0, 1, 3]);
+  assert.equal(d.due.length, 0, 'a finished sync plans another one');
+});
+
+test('a change while a sync is failing still gets its own sync', async () => {
+  const d = slow({ fail: 1 });
+  d.syncer.syncNow();
+  await new Promise((r) => { setImmediate(r); });
+  d.earn(7);
+  await d.answer();
+  await d.answer();
+  assert.deepEqual(d.sent, [0, 7]);
+});
+
+// app.js cannot be loaded here (it starts the app), so its wiring is read as text.
+test('app.js asks for a fresh sync on return, and startSync passes that on', () => {
+  const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8').replace(/^\s*\/\/.*$|\s\/\/ .*$/gm, '').replace(/\s+/g, ' ');
+  assert.ok(app.includes("document.addEventListener('visibilitychange', () => { if (app.state.settings.syncOn && app.cloud) { if (document.visibilityState === 'hidden') app.syncer.leaving(); else { app.startSync({ fresh: true }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); }); } }"), 'return to the app');
+  assert.ok(app.includes('async startSync(opts) { this.ensureCloud(); const res = await this.syncer.syncNow(opts);'), 'startSync');
+});

@@ -103,24 +103,23 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
     // `rev` (the row's updated_at) it changes the row only while that still
     // holds; the database compares inside the update, so no other write can
     // slip in between. Without it, a plain insert: it cannot replace a row.
-    // written: false means the row is not the one expected and nothing was
-    // changed; ok: false means the write was refused or failed.
+    // written: false means no row came back (another row than the one expected,
+    // or an answer without one); ok: false means the write was refused or failed.
     push: (state, rev) => safely(async () => {
       const c = await get();
       const { u, refused } = await account(c);
       if (refused) return refused;
       const table = c.from('progress');
       const row = syncable(state);
-      const update = typeof rev === 'string' && rev !== '';
-      const write = update
+      const write = typeof rev === 'string' && rev !== ''
         ? table.update({ state: row }).eq('user_id', u.id).eq('updated_at', rev)
         : table.insert({ user_id: u.id, state: row });
       const { data, error } = await write.select('updated_at');
       // 23505: the row exists already, another device made it first.
       if (error && error.code !== '23505') return { ok: false, error: 'push', detail: error.message };
-      // An update that matched no row is no error; an insert without one wrote.
-      const written = !error && (!update || (Array.isArray(data) && data.length > 0));
-      return { ok: true, written, rev: written ? revOf(data) : null };
+      // The row that was written comes back; no row back means nothing was written.
+      const next = error ? null : revOf(data);
+      return { ok: true, written: next !== null, rev: next };
     }),
     signOut: () => safely(async () => {
       const c = await get();

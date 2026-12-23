@@ -221,3 +221,15 @@ test('pull gives the row its updated_at as the string it is, or null without a r
   assert.equal((await cloudWith(fakeSupabase({ row: { user_id: 'u1', state: {}, updated_at: rev } })).pull()).rev, rev);
   assert.equal((await cloudWith(fakeSupabase()).pull()).rev, null);
 });
+
+test('an answer without a row never counts as written, for an insert as for an update', async () => {
+  for (const data of [null, '', [], [{}]]) {
+    for (const rev of [null, 't1']) {
+      const answer = { select: async () => ({ data, error: null }) };
+      const filtered = { eq: () => filtered, ...answer };
+      const fake = fakeSupabase();
+      fake.from = () => ({ insert: () => answer, update: () => filtered });
+      assert.deepEqual(await cloudWith(fake).push({ xp: 1 }, rev), { ok: true, written: false, rev: null }, `${JSON.stringify(data)} ${rev}`);
+    }
+  }
+});
