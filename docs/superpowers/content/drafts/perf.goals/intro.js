@@ -16,26 +16,26 @@ export const openers = {
       en: 'A goal can be neatly worded and still be believed by nobody. At Working knowledge you build a target from what the team achieved in recent weeks. You give it a range, agree when to step in and set it together with the people who have to reach it.',
     },
     3: {
-      nl: 'Niet elk werk vraagt hetzelfde soort doel. Met Gevorderd kies je tussen een doel om te presteren en een doel om te leren. Je weegt ook of een heel ambitieus doel past, hoeveel doelen een team aankan en of ze voor een persoon of voor het team zijn.',
+      nl: 'Niet elk werk vraagt hetzelfde soort doel. Op Gevorderd kies je tussen een doel om te presteren en een doel om te leren. Je weegt of een heel ambitieus doel past, hoeveel doelen een team aankan en of ze voor één persoon of voor het team zijn.',
       en: 'Different work calls for a different kind of goal. The Advanced level has you choose between a goal to perform and a goal to learn. You also weigh whether a very ambitious goal fits, how many goals a team can handle and whether they belong to a person or a team.',
     },
     4: {
-      nl: 'Bij Expert vraag je eerst of het team de uitkomst wel in de hand heeft. Je leert waarom Deming kritisch was op doelen in cijfers en waar anderen hem tegenspreken. Bij een nieuw target vraag je op welke manier het gehaald moet worden.',
-      en: 'As an Expert you first ask whether the team controls the result at all. You learn why Deming was critical of numerical goals and where others disagree with him. For any new target you ask by what method it will be reached.',
+      nl: 'Soms heeft een team de uitkomst helemaal niet in de hand. Op Expert leer je wat Deming over doelen in cijfers zei en waarom niet iedereen het met hem eens is. Bij een nieuw target vraag je op welke manier het gehaald moet worden.',
+      en: 'Sometimes a team does not control the result at all. At Expert level you learn what Deming said about numerical goals and why not everyone agrees with him. For any new target you ask by what method it will be reached.',
     },
   },
   'perf.goals/cascade': {
     2: {
-      nl: 'Je weet al hoe een fabrieksdoel doorloopt tot bij een team. Op Werkkennis maak je die vertaling zelf. Je zoekt uit wat dit team kan veranderen, verdeelt de opgave niet zomaar gelijk en vraagt hoe zij er denken te komen.',
-      en: 'You have seen how a plant goal runs down to a team. At Working knowledge you make that translation yourself. You find out what this team can change, avoid simply splitting the task evenly and ask how they expect to get there.',
+      nl: 'Je weet al hoe een fabrieksdoel doorloopt tot bij een team. Op Werkkennis maak je die vertaling zelf. Je zoekt uit wat dit team kan veranderen, bepaalt hoe zwaar zijn deel mag zijn en vraagt hoe zij er denken te komen.',
+      en: 'You have seen how a plant goal runs down to a team. At Working knowledge you make that translation yourself. You find out what this team can change, decide how heavy its share should be and ask how they expect to get there.',
     },
     3: {
-      nl: 'Met Gevorderd leer je hoshin kanri, een manier om een paar grote doorbraken te kiezen voor het jaar. De doelen gaan heen en weer tussen de lagen, zodat mensen kunnen zeggen wat zij kunnen en wat zij nodig hebben. Daarna volg je ze elke maand.',
-      en: 'Advanced introduces hoshin kanri, a way to choose a few big breakthroughs for the year. The goals travel back and forth between levels, so that people can say what they can do and what they need. After that you follow them up every month.',
+      nl: 'Op Gevorderd leer je hoshin kanri, een manier om voor het jaar een paar grote doorbraken te kiezen. Je ziet hoe zo’n keuze een plan wordt waar de lagen samen achter staan. Daarna volg je dat plan elke maand.',
+      en: 'Advanced introduces hoshin kanri, a way to choose a few big breakthroughs for the year. You see how such a choice becomes a plan that people at every level stand behind. After that you follow up the plan every month.',
     },
     4: {
-      nl: 'Doelen kunnen zo netjes worden uitgedeeld dat niemand zich er nog eigenaar van voelt. Bij Expert bepaal je wat vastligt en wat een team zelf mag kiezen. Je zoekt ook waar afdelingen elkaar in de weg zitten en wat het onderzoek hierover wel en niet laat zien.',
-      en: 'Goals can be handed out so neatly that nobody feels they own them any more. As an Expert you decide what is fixed and what a team may choose. You also look for departments that get in each other’s way and at what the research does and does not show.',
+      nl: 'Doelen kunnen zo netjes worden uitgedeeld dat niemand zich er nog eigenaar van voelt. Bij Expert bepaal je wat vastligt en wat een team zelf mag kiezen. Je spoort afdelingen op die elkaar in de weg zitten en weet wat het onderzoek hierover wel en niet laat zien.',
+      en: 'Goals can be handed out so neatly that nobody feels they own them any more. As an Expert you decide what is fixed and what a team may choose. You track down departments that get in each other’s way, and you know what the research does and does not show.',
     },
   },
   'perf.goals/ogsm': {
@@ -45,7 +45,7 @@ export const openers = {
     },
     3: {
       nl: 'Een pagina is niet voor elke vraag het juiste hulpmiddel. Op Gevorderd kies je tussen een OGSM, een strategiekaart en een A3, afhankelijk van wat de klant wil weten. Daarna toets je of mensen de doelen begrijpen, willen en kunnen halen.',
-      en: 'One page is not the right tool for every question. With Advanced you choose between an OGSM, a strategy map and an A3, depending on what the client wants to know. You then test whether people understand the goals, accept them and can reach them.',
+      en: 'One page is not the right tool for every question. At the Advanced level you choose between an OGSM, a strategy map and an A3, depending on what the client wants to know. You then test whether people understand the goals, accept them and can reach them.',
     },
     4: {
       nl: 'Ook een verzorgde OGSM kan hol zijn. Bij Expert zie je activiteiten die voor keuzes doorgaan, doelen zonder eigenaar en een pagina die niemand meer opent. Vraagt een klant of de methode bewezen is, dan zeg je eerlijk wat je weet.',
@@ -58,12 +58,12 @@ export const openers = {
       en: 'You now know the shape of an OKR. At Working knowledge you write a small set yourself and turn a task list into results you can measure. You discuss them regularly in a meeting that already exists and score them in order to learn.',
     },
     3: {
-      nl: 'Sommige resultaten moet een team halen, andere zijn een gok op iets groots. Met Gevorderd zeg je vooraf welke het zijn. Ook bepaal je wat een gewone KPI blijft en wanneer OKR voor deze klant nog niet past.',
+      nl: 'Sommige resultaten moet een team halen, andere zijn een gok op iets groots. Op Gevorderd zeg je vooraf welk resultaat wat is. Ook bepaal je wat een gewone KPI blijft en wanneer OKR voor deze klant nog niet past.',
       en: 'Some results a team has to reach, others are a bet on something big. At the Advanced level you say beforehand which is which. You also decide what stays an ordinary KPI and when OKR does not yet suit this client.',
     },
     4: {
-      nl: 'Zodra er geld aan de score hangt, gaan mensen voorzichtiger mikken. Bij Expert adviseer je over die koppeling en herken je OKR die alleen voor de vorm bestaat. Je durft voor te stellen om kleiner te beginnen of te stoppen, en je zegt hoe dun het bewijs is.',
-      en: 'Once money hangs on the score, people start aiming lower. As an Expert you advise on that link and recognise OKR that exists only for show. You are prepared to suggest scaling down or stopping, and you say how thin the evidence is.',
+      nl: 'Een directeur wil de bonus aan de OKR-score hangen. Op Expert leer je daarover adviseren en herkennen wanneer OKR alleen nog voor de vorm bestaat. Je durft voor te stellen om kleiner te beginnen of te stoppen, en je zegt hoe dun het bewijs is.',
+      en: 'A director wants to tie the bonus to the OKR score. At Expert level you learn to advise on that and to recognise when OKR exists only for show. You are prepared to suggest scaling down or stopping, and you say how thin the evidence is.',
     },
   },
   'perf.goals/execution': {
@@ -72,12 +72,12 @@ export const openers = {
       en: 'The idea behind 4DX is familiar by now. At Working knowledge you run it with a team. You write down which level the goal starts from, where it should get to and by when, choose together the actions to count each week, let the team draw its own board and hold a short weekly session.',
     },
     3: {
-      nl: 'Niet elk team is met deze aanpak geholpen. Op Gevorderd beoordeel je of de oorzaak bekend is en of het team er zelf over gaat. Je weegt ook welke gewoontes door onderzoek worden gesteund, en je controleert of de wekelijkse actie nog effect heeft.',
-      en: 'This approach does not help every team. With Advanced you judge whether the cause is known and whether the team itself controls it. You also weigh which habits research supports, and check that the weekly action still has an effect.',
+      nl: 'Niet elk team is met deze aanpak geholpen. Op Gevorderd beoordeel je of 4DX bij dit team en dit doel past. Je weegt welke gewoontes door onderzoek worden gesteund en controleert of de wekelijkse actie nog effect heeft.',
+      en: 'This approach does not help every team. At the Advanced level you judge whether 4DX suits this team and this goal. You weigh which habits research supports and check that the weekly action still has an effect.',
     },
     4: {
-      nl: 'Een scorebord dat mensen te kijk zet, levert mooie cijfers op. Bij Expert bescherm je de werkwijze tegen verwijten en tegen steeds een doel erbij. Je regelt dat het doorloopt als jij weg bent, en je legt de klant uit wat onafhankelijk onderzoek nog niet heeft laten zien.',
-      en: 'A scoreboard that shows people up produces pretty numbers. As an Expert you protect the method against blame and against one more goal every time. You make sure it carries on after you leave, and you tell the client what independent research has not yet shown.',
+      nl: 'Een werkwijze die goed begint, kan later alsnog ontsporen. Bij Expert bescherm je haar tegen verwijten en tegen steeds weer een extra doel. Je regelt dat ze doorloopt als jij weg bent en legt de klant uit wat onafhankelijk onderzoek nog niet heeft laten zien.',
+      en: 'A method that starts well can still go off the rails later. As an Expert you protect it against blame and against yet another goal every time. You make sure it carries on after you leave and tell the client what independent research has not yet shown.',
     },
   },
 };

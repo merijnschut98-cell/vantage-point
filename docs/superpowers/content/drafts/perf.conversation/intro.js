@@ -12,26 +12,26 @@ export const intro = {
 export const openers = {
   'perf.conversation/talk': {
     2: {
-      nl: 'Feit, verklaring en oordeel kun je nu uit elkaar houden. Op Werkkennis voer je het hele gesprek. Je begint bij de feiten, laat de eigenaar van het cijfer als eerste de oorzaak geven en eindigt met een actie met een naam en een dag.',
-      en: 'You can now keep fact, explanation and judgement apart. At Working knowledge you hold the whole conversation. You start with the facts, let the owner of the number speak first about the cause and end with an action that has a name and a day.',
+      nl: 'Feit, verklaring en oordeel kun je nu uit elkaar houden. Op Werkkennis voer je een heel gesprek over een cijfer, van de eerste zin tot een afspraak waar iemand iets mee kan. Je leert ook wat je zegt als er niets bijzonders aan de hand is.',
+      en: 'You can now keep fact, explanation and judgement apart. At Working knowledge you hold a whole conversation about a number, from the opening line to an agreement somebody can act on. You also learn what to say when nothing unusual is going on.',
     },
     3: {
-      nl: 'Soms weet niemand het, ligt het aan een andere afdeling of verdedigt iemand elk punt. Op Gevorderd help je een teamleider uit zo’n vastloper. Jullie gaan door, gaan samen kijken, stoppen en prikken een moment, of praten onder vier ogen verder.',
-      en: 'Sometimes nobody knows, another department gets the blame or somebody defends every point. At the Advanced level you help a team leader out of such a deadlock. You go on, go and look together, stop and set a time, or continue in private.',
+      nl: 'Soms weet niemand het, ligt het aan een andere afdeling of verdedigt iemand elk punt. Op Gevorderd help je een teamleider uit zo’n vastloper. Jullie zeggen hardop hoe het verder gaat, en doorpraten aan tafel is niet altijd het beste.',
+      en: 'Sometimes nobody knows, another department gets the blame or somebody defends every point. At the Advanced level you help a team leader out of such a deadlock. You say out loud how you will carry on, and more talk at the table is not always best.',
     },
     4: {
-      nl: 'Een manager zegt dat het probleem bij een bepaalde medewerker zit. Bij Expert kijk je eerst of het aan het werk ligt. Blijkt het een personeelszaak, dan draag je die over aan zijn manager of HR en houd je je eraan buiten.',
-      en: 'A manager says the problem is one particular employee. As an Expert you first check whether the cause lies in the work. If it turns out to be a personnel matter, you hand it to his manager or HR and stay out of it.',
+      nl: 'Een manager zegt dat het probleem bij een bepaalde medewerker zit. Op Expert leer je wat dan wel en niet jouw werk is. Wordt het een personeelszaak, dan gaat die naar de leidinggevende van die medewerker of naar HR, en jij houdt je erbuiten.',
+      en: 'A manager says the problem is one particular employee. At Expert level you learn what is and is not your job then. If it becomes a personnel matter, it goes to that employee’s manager or to HR, and you stay out of it.',
     },
   },
   'perf.conversation/feedback': {
     2: {
-      nl: 'Praten over het werk en over wat je zag, was de eerste stap. Op Werkkennis geef je een ploeg haar eigen cijfers terug in een kort gesprek. Zij zeggen eerst wat ze zien en kiezen zelf iets om te proberen.',
-      en: 'Talking about the work and what you saw was the first step. At Working knowledge you give a crew its own numbers back in a short talk. They say what they see first and choose something to try themselves.',
+      nl: 'Praten over het werk en over wat je zag, was de eerste stap. Op Werkkennis geef je een ploeg haar eigen cijfers terug in een kort gesprek. Je oefent hoe je het opent, wat je doet als ze de cijfers niet geloven en hoe je afsluit zonder het plan over te nemen.',
+      en: 'Talking about the work and what you saw was the first step. At Working knowledge you give a crew its own numbers back in a short talk. You practise how to open it, what to do when they do not believe the figures and how to close without taking over the plan.',
     },
     3: {
-      nl: 'Een ploeg krijgt al maanden haar cijfers en er verandert niets. Met Gevorderd zoek je eerst de reden, voor je om meer inzet vraagt. Je kunt voorstellen het anders te meten, minder vaak te bespreken of ermee te stoppen.',
-      en: 'A crew has had its figures for months and nothing changes. The Advanced level has you look for the reason before asking for more effort. You may propose measuring it another way, discussing it less often or stopping.',
+      nl: 'Een ploeg krijgt al maanden haar cijfers en er verandert niets. Op Gevorderd leer je wat je dan doet in plaats van om meer inzet te vragen. Soms stel je voor het anders te meten, minder vaak te bespreken of ermee te stoppen.',
+      en: 'A crew has had its figures for months and nothing changes. At the Advanced level you learn what to do instead of asking for more effort. Sometimes you propose measuring it another way, discussing it less often or stopping.',
     },
     4: {
       nl: 'Bij Expert gaat je feedback naar een fabrieksmanager. Zijn eerste reactie op rood bepaalt of mensen problemen blijven laten zien. Je kijkt een overleg lang mee, spreekt hem daarna onder vier ogen en kiest samen een gedrag om te oefenen.',
@@ -40,16 +40,16 @@ export const openers = {
   },
   'perf.conversation/hold': {
     2: {
-      nl: 'Elke actie heeft nu een naam, een dag en iets waaraan je ziet dat ze klaar is. Op Werkkennis zorg je dat iemand er ook echt achter staat. Je vraagt of het past, maakt een eerlijk nee makkelijk en laat de afspraak terugzeggen.',
-      en: 'Every action now has a name, a day and a visible sign that it is done. At Working knowledge you make sure the person really stands behind it. You ask whether it fits, make an honest no easy and have the agreement said back to you.',
+      nl: 'Elke actie heeft nu een naam, een dag en iets waaraan je ziet dat ze klaar is. Op Werkkennis zorg je dat iemand er ook echt achter staat. Je leert zo vragen dat je ook een nee te horen krijgt, en nagaan of jullie hetzelfde hebben afgesproken.',
+      en: 'Every action now has a name, a day and a visible sign that it is done. At Working knowledge you make sure the person really stands behind it. You learn to ask in a way that lets you hear a no, and to check that you both agreed the same thing.',
     },
     3: {
-      nl: 'De dag is voorbij en je hebt niets gekregen. Op Gevorderd spreek je iemand daar snel en zonder verwijt op aan. Bij herhaling zet je een zwaardere stap, ook als de ander veel ouder is of meer ervaring heeft.',
-      en: 'The day has passed and you have received nothing. With Advanced you raise it soon and without reproach. When it happens again you take a firmer step, even if the other person is much older or more experienced.',
+      nl: 'De dag is voorbij en je hebt niet gekregen wat iemand je had toegezegd. Op Gevorderd leer je wat je dan zegt, en wat je anders doet als het vaker gebeurt. Ook komt aan bod hoe je dat aanpakt bij iemand die veel ouder is of meer ervaring heeft.',
+      en: 'The day has passed and you have not received what someone promised you. At the Advanced level you learn what to say, and what to do differently when it happens again. It also covers how to handle this with someone much older or more experienced.',
     },
     4: {
-      nl: 'Zolang jij iedereen achterna zit, hoeft het team dat zelf niet te doen. Bij Expert geef je dat terug aan de teamleider en de groep. Je erkent ook je eigen gemiste afspraken hardop en stopt met herinneren, behalve als er gevaar is.',
-      en: 'As long as you chase everyone, the team has no need to. As an Expert you hand that job back to the team leader and the group. You also own up to your own missed promises and stop sending reminders, unless there is danger.',
+      nl: 'Op een dag is je werk bij dit team klaar. Op Expert leer je hoe de teamleider en de groep het opvolgen overnemen en hoe je een eigen gemiste afspraak hardop noemt. Bij gevaar wacht je niet en ga je meteen naar de leidinggevende op de vloer.',
+      en: 'One day your work with this team is done. At Expert level you learn how the team leader and the group take over the follow-up and how to own up to a missed promise of yours. If there is danger, you do not wait but go straight to the supervisor on the floor.',
     },
   },
 };
