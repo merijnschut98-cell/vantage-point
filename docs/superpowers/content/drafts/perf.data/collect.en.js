@@ -234,7 +234,7 @@ export default {
           id: 'trial',
           title: 'Try it for one shift',
           teach: [
-            'First try the sheet for one shift with the people who will use it, and be there. Where do they hesitate? Which reason does not fit? When do they fill it in, and what do they skip?\n\nAdjust it the same week. Also agree a fixed moment, for example at every restart, not “when you have time”. And agree who watches over the sheet: one person, by name.',
+            'First hold a trial shift: try the sheet for one shift with the people who will use it, and be there. Where do they hesitate? Which reason does not fit? When do they fill it in, and what do they skip?\n\nAdjust it the same week. Also agree a fixed moment, for example at every restart, not “when you have time”. And agree who watches over the sheet: one person, by name.',
           ],
           why: [
             'From a desk you do not see that there is no pen, that “waiting” means two things or that the sheet hangs too far from the machine.',
@@ -368,7 +368,7 @@ export default {
           title: 'Three ways',
           teach: [
             'You can get data in three ways. From a system: you pull out what has already been booked. Automatically: a machine or sensor measures by itself. By hand: someone notes or tallies.\n\nThe lesson on machine data in Engineering sums it up: machines are good at when and how long, people are needed for the why. The sample in the title is a different choice: how many cases you look at. That comes next.',
-            'Choose on three things: what is the number for, what does it cost people, and what can go wrong? A system is cheap, but follows its own definition and only knows what was booked. Automatic is precise on time, but needs setting up and does not see the cause. By hand follows your definition, but costs time every time and gets forgotten or made to look better.',
+            'Choose on three things: what is the number for, what does it cost people, and what can go wrong? A system is cheap, but follows its own definition and only knows what was booked. Automatic measuring is precise on time, but needs setting up and does not see the cause. By hand follows your definition, but costs time every time and gets forgotten or made to look better.',
           ],
           why: [
             'The three differ in what they cost and where they go wrong. So you choose per number, and not once for everything.',
@@ -415,7 +415,7 @@ export default {
           id: 'stop',
           title: 'When do you stop?',
           teach: [
-            'Before you start, agree when you will stop or look again. An end date suits a question you answer once: “tally for four weeks where the downtime is”. A review date suits a number that stays: “on 1 April we check whether the fields are still right”.\n\nPut that date on the sheet, with a name. Whether you need the number at all is an earlier question; it belongs to choosing KPIs.',
+            'Before you start, agree when you will stop or look again. An end date suits a question you answer once: “tally for four weeks where the downtime is”. A review date suits a number that stays: “on 1 April we check whether the fields are still right”.\n\nPut that date on the sheet, with a name. Whether you need the number at all is an earlier question; it belongs to the module Indicators that steer.',
           ],
           why: [
             'Starting takes a decision, carrying on does not. Without a date on paper a temporary list stays around until someone wonders what it was for.',
@@ -537,7 +537,7 @@ export default {
           id: 'stays',
           title: 'Why forms stay',
           teach: [
-            'A form is born after an incident, an audit or a complaint. Someone adds a field, nobody ever takes one away. After a few years a technician fills in the same thing three times per job.\n\nSo add up the burden once: how many minutes each time, how often, by how many people. It remains an estimate, but it makes the conversation concrete.',
+            'A form is born after an incident, an audit or a complaint. Someone adds a field, nobody ever takes one away. After a few years a technician fills in the same thing three times per job.\n\nSo add up the recording burden once: how many minutes each time, how often, by how many people. It remains an estimate, but it makes the conversation concrete.',
             'There is a second price. Someone who fills in boxes on every job without seeing the use often fills in the useful ones on autopilot too. Like the rest of this lesson, this is practical experience and not tested research.',
           ],
           why: [
@@ -588,8 +588,8 @@ export default {
           id: 'drop',
           title: 'Stopping, and who decides',
           teach: [
-            'Stopping is a decision for the owner of the work process, not for whoever is fed up with it. First ask per form: does a law, a customer or a standard the company is certified against require this? Have it checked by whoever covers quality or safety, with the requirement attached. “The audit wants it” is not proof yet.',
-            'For the rest: stop, merge or shorten. Write down what stops, why, and when you will look back. Also take the blank copies out of the drawer. Keep completed forms for as long as required.',
+            'Stopping is a decision for the owner of the work process, not for whoever is fed up with it. First ask per form whether it is a compulsory record: does a law, a customer or a standard the company is certified against require this? Have it checked by whoever covers quality or safety, with the requirement attached. “The audit wants it” is not proof yet.',
+            'For the rest the process owner decides: stop, merge or shorten. Write down what stops, why, and when you will look back. Also take the blank copies out of the drawer. Keep completed forms for as long as required.',
           ],
           why: [
             'A compulsory record that falls away is often only noticed at an audit or after an accident, and by then the gap can no longer be filled.',
