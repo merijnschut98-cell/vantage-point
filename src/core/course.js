@@ -3,7 +3,7 @@
 import { updateStreak, reconcileStreak, dayKey } from './progress.js';
 import { isoWeekKey } from './boss.js';
 import { scheduleCourseReview, dueCount, maintenanceQuestion, reviewCapOf, reviewsLeft, OWNED_BOX } from './coursereview.js';
-import { lessonOf, moduleOf, MODULES, TRACKS, topicsOf, placeOf, isRetiring } from '../content/courses/index.js';
+import { lessonOf, moduleOf, MODULES, TRACKS, topicsOf, placeOf, isRetiring, isComing } from '../content/courses/index.js';
 import { liveLessons, isLive, topicsView } from './idalias.js';
 import { canonical, ALIAS_WAVES } from '../content/courses/aliases.js';
 import { mapFor } from '../content/courses/maps/index.js';
@@ -768,7 +768,7 @@ export function questionById(modules, questionId) {
 export function courseSummary(state, subject, lang, today, modules = MODULES, waves = ALIAS_WAVES) {
   const mods = modules.filter((m) => m.subject === subject);
   const tracks = (TRACKS[subject] || []).map((track) => {
-    const inTrack = mods.filter((m) => m.track === track);
+    const inTrack = mods.filter((m) => m.track === track && !isComing(m)); // nothing to own in a module still to come
     return { track, owned: inTrack.filter((m) => moduleMastery(state, m, lang) === 'own').length, total: inTrack.length };
   });
   const sessions = (((state.courses || {})[subject]) || {}).sessions || [];

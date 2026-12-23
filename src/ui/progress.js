@@ -29,6 +29,7 @@ function courseProgress(app, subject) {
       h('h2', { class: 'card-title' }, t('courseOwned')),
       sum.tracks.filter((x) => x.total).map((x) => h('div', { class: 'week-row' },
         h('span', {}, t(`track_${x.track}`)), h('b', {}, `${x.owned}/${x.total}`))),
+      sum.tracks.some((x) => x.total) ? null : h('p', { class: 'muted small' }, t('courseOwnedNone')),
       h('div', { class: 'week-row' }, h('span', {}, t('dueTitle')), h('b', {}, sum.due)),
       plans.made ? h('p', { class: 'mono-line plan-stats' }, t('planStats', plans.used, plans.made)) : null),
     h('section', { class: 'card' },
