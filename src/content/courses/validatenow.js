@@ -4,9 +4,10 @@ import { MODULES } from './index.js';
 import { nowSite } from './nowsources.js';
 
 export const NOW_LIMITS = {
-  items: [8, 12], modules: 4, perPlace: 3, packs: 6, staleDays: 21, maxDays: 84, titleChars: 48,
+  items: [8, 12], modules: 4, unlinked: 3, perPlace: 3, perPlaceNl: 5, packs: 6, staleDays: 21, maxDays: 84, titleChars: 48,
   // words per language
-  title: [1, 6], text: [40, 90], why: [15, 40], view: [3, 30], who: [1, 8], q: [3, 25], option: [1, 10], because: [3, 30],
+  title: [1, 6], text: [40, 90], why: [15, 40], care: [5, 25], background: [15, 60], unknown: [3, 30],
+  view: [3, 35], who: [1, 8], q: [3, 25], option: [1, 14], because: [3, 40],
 };
 const HEDGES = ['confirmed', 'reported', 'estimate', 'forecast'];
 // Words that judge. Not in the app's own voice; in the running text only inside a quote. Exactly these forms.
@@ -16,6 +17,8 @@ const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const str = (v) => typeof v === 'string' && v.trim().length > 0;
 const words = (s) => s.trim().split(/\s+/).length;
 const isDate = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v;
+// asOf: a date, or for a running event a date and Dutch time (YYYY-MM-DDTHH:MM).
+const isMoment = (v) => typeof v === 'string' && isDate(v.slice(0, 10)) && /^(T([01]\d|2[0-3]):[0-5]\d)?$/.test(v.slice(10));
 const plus = (day, n) => new Date(Date.parse(day) + n * 864e5).toISOString().slice(0, 10);
 
 function strings(v, out = []) {
@@ -40,6 +43,7 @@ export function checkNowPack(pack, { today, modules = MODULES } = {}) {
   const ids = new Set();
   const covered = new Set();
   const counts = new Map(); // country or conflict -> items
+  let unlinked = 0;
   items.forEach((item, n) => {
     if (!isObj(item)) { errs.push(`item ${n}: not an item`); return; }
     const at = typeof item.id === 'string' ? item.id : `item ${n}`;
@@ -56,8 +60,10 @@ export function checkNowPack(pack, { today, modules = MODULES } = {}) {
     else if (ids.has(item.id)) bad('id used twice');
     ids.add(item.id);
 
+    // the link to a lasting topic: module and topic (and perhaps a lesson), or nothing at all
     const mod = modules.find((m) => m.id === item.module && m.subject === 'world');
-    if (!mod) bad(`module ${item.module} is not a World knowledge module`);
+    if (item.module === undefined && item.topic === undefined && item.lesson === undefined) unlinked += 1;
+    else if (!mod) bad(`module ${item.module} is not a World knowledge module`);
     else {
       covered.add(mod.id);
       if (![...(mod.topics || []), ...(mod.comingTopics || [])].some((t) => t.id === item.topic)) bad(`topic ${item.topic} is not in ${mod.id}`);
@@ -74,12 +80,23 @@ export function checkNowPack(pack, { today, modules = MODULES } = {}) {
     }
     pair(item.text, 'text', L.text);
     pair(item.why, 'why', L.why);
+    pair(item.care, 'care', L.care);
+    pair(item.background, 'background', L.background);
+    // what is not known yet may be empty, then in both languages
+    if (!(isObj(item.unknown) && item.unknown.nl === '' && item.unknown.en === '')) pair(item.unknown, 'unknown', L.unknown);
 
     // ages
-    for (const k of ['asOf', 'expires']) if (!isDate(item[k])) bad(`${k} needs a date (YYYY-MM-DD)`);
-    if (isDate(item.asOf)) {
-      if (item.asOf > published) bad('asOf is after published');
-      else if (item.asOf < plus(published, -L.staleDays)) bad(`asOf is more than ${L.staleDays} days before published`);
+    if (!isMoment(item.asOf)) bad('asOf needs a date (YYYY-MM-DD), for a running event with the time (THH:MM)');
+    if (!isDate(item.expires)) bad('expires needs a date (YYYY-MM-DD)');
+    const asOf = isMoment(item.asOf) ? item.asOf.slice(0, 10) : null;
+    if (asOf) {
+      if (asOf > published) bad('asOf is after published');
+      else if (asOf < plus(published, -L.staleDays)) bad(`asOf is more than ${L.staleDays} days before published`);
+    }
+    if (item.running !== undefined && typeof item.running !== 'boolean') bad('running must be true or false');
+    if (item.running === true && asOf) {
+      if (item.asOf.length === 10) bad('a running event needs the time in asOf (THH:MM, Dutch time)');
+      if (asOf < plus(published, -1)) bad('a running event is checked again just before publishing: asOf at most a day before published');
     }
     if (isDate(item.expires)) {
       if (item.expires < published) bad('expires before published');
@@ -95,30 +112,33 @@ export function checkNowPack(pack, { today, modules = MODULES } = {}) {
       views.forEach((v, i) => { pair(v && v.who, `view ${i} who`, L.who); pair(v && v.view, `view ${i}`, L.view); });
     } else if (views.length) bad('views only when contested');
     if (!HEDGES.includes(item.hedge)) bad(`hedge must be ${HEDGES.slice(0, -1).join(', ')} or ${HEDGES.at(-1)}`);
-    const own = strings([item.title, item.why, item.ask, Array.isArray(views) ? views.map((v) => v && v.who) : null])
+    const own = strings([item.title, item.why, item.care, item.background, item.unknown, item.ask, Array.isArray(views) ? views.map((v) => v && v.who) : null])
       .concat(strings(item.text).map((s) => s.replace(/"[^"]*"|“[^”]*”/g, ' ')));
     const loaded = own.map((s) => s.match(LOADED)).find(Boolean);
     if (loaded) bad(`loaded word "${loaded[1].toLowerCase()}": attribute it in a quote or describe instead`);
 
     // sources
     const sources = Array.isArray(item.sources) ? item.sources : [];
-    const orgs = new Set();
-    const tiers = { A: new Set(), B: new Set(), C: new Set() };
+    // Two organisations on different sites. Tier C is a view, not a fact. A party's own statement never counts
+    // for a contested fact, and two parties alone are never enough. Whether two outlets repeat one press agency
+    // or one office cannot be seen here: the writer and the checker do that (the weekly manual).
+    const counted = new Set();
+    let independent = false;
     sources.forEach((s, i) => {
       if (!isObj(s) || !str(s.name)) { bad(`source ${i} needs a name`); return; }
       if (!isDate(s.date)) bad(`source ${i} needs a date (YYYY-MM-DD)`);
-      else if (isDate(item.asOf) && s.date > item.asOf) bad(`source ${i} is dated after asOf`);
+      else if (asOf && s.date > asOf) bad(`source ${i} is dated after asOf`);
       const site = nowSite(s.url);
       if (!site) {
         bad(typeof s.url === 'string' && /^https:\/\/[^/@]+(\/|$)/.test(s.url) ? `source ${i}: ${s.url} is not on the list of allowed sites (nowsources.js)` : `source ${i}: url must be https, without a user name or port`);
         return;
       }
       if (s.tier !== site.tier) bad(`source ${i}: tier ${s.tier} does not match the site (${site.tier})`);
-      orgs.add(site.org);
-      tiers[site.tier].add(site.org);
+      if (site.tier === 'C' || (site.tier === 'party' && item.contested === true)) return;
+      counted.add(site.org);
+      if (site.tier !== 'party') independent = true;
     });
-    if (orgs.size < 2) bad('needs two independent sources (two organisations)');
-    else if (!tiers.A.size && tiers.B.size < 2) bad('needs one tier-A or two tier-B sources');
+    if (counted.size < 2 || !independent) bad(`needs two independent sources on different sites (tier C does not count${item.contested === true ? ", a party's own statement neither for a contested item" : ''})`);
 
     // questions: one tap, one right answer
     const ask = Array.isArray(item.ask) ? item.ask : [];
@@ -136,8 +156,12 @@ export function checkNowPack(pack, { today, modules = MODULES } = {}) {
       pair(q.why, `question ${i} why`, L.because);
     });
   });
+  if (unlinked > L.unlinked) errs.push(`${unlinked} items without a link to a lasting topic (at most ${L.unlinked})`);
   if (covered.size < L.modules) errs.push(`${covered.size} modules covered (at least ${L.modules})`);
-  for (const [k, n] of counts) if (n > L.perPlace) errs.push(`${n} items on ${k} (at most ${L.perPlace})`);
+  for (const [k, n] of counts) {
+    const max = k === 'nl' ? L.perPlaceNl : L.perPlace;
+    if (n > max) errs.push(`${n} items on ${k} (at most ${max})`);
+  }
   return errs;
 }
 

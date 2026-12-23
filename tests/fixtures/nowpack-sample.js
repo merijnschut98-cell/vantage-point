@@ -2,7 +2,7 @@
 // do not exist. It is never published: tests/ is not part of the site, and the validator refuses a pack with
 // `fixture: true` in the live index.
 const both = (nl, en) => ({ nl, en });
-const source = (url, date) => ({ name: url.includes('cbs') ? 'CBS' : url.includes('nos') ? 'NOS' : 'Reuters', url, date, tier: url.includes('cbs') ? 'A' : 'B' });
+const source = (url, date) => ({ name: url.includes('cbs') ? 'CBS' : 'NOS', url, date, tier: url.includes('cbs') ? 'A' : 'B' });
 
 const TEXT = both(
   'VERZONNEN VOORBEELD. In Voorbeeldland heeft de centrale bank op 24 december de rente met een kwart procentpunt verlaagd, van 3 naar 2,75 procent. De bank zegt dat de prijzen minder snel stijgen dan vorig jaar. Lenen wordt daardoor voor bedrijven en huishoudens iets goedkoper, en sparen levert iets minder op.',
@@ -12,6 +12,12 @@ const WHY = both(
   'De rente is de knop waarmee een centrale bank de prijzen afremt of juist ruimte geeft. Dat merk je aan leningen, hypotheken en spaargeld.',
   'The interest rate is the lever a central bank uses to slow prices down or give room. You notice it in loans, mortgages and savings.',
 );
+const CARE = both('Verzonnen: dit raakt wat je voor een lening betaalt en aan tafel over sparen hoort.', 'Made up: this touches what you pay for a loan and hear about saving.');
+const BACKGROUND = both(
+  'Een centrale bank bewaakt de prijzen van een land. Haar belangrijkste middel is de rente die banken betalen en krijgen, en die werkt door in wat jij betaalt.',
+  'A central bank watches over prices in a country. Its main tool is the rate that banks pay and receive, and that reaches what you pay yourself.',
+);
+const UNKNOWN = both('Of er later nog een verlaging volgt.', 'Whether another cut follows later.');
 const ask = (first = false) => ({
   ...(first ? { first: true } : {}),
   q: both('Wat verwacht je bij de spaarrente?', 'What do you expect for savings rates?'),
@@ -40,6 +46,9 @@ export const sampleItems = () => TITLES.map(([nl, en, module, topic], i) => ({
   title: both(nl, en),
   text: { ...TEXT },
   why: { ...WHY },
+  care: { ...CARE },
+  background: { ...BACKGROUND },
+  unknown: i === 1 ? both('', '') : { ...UNKNOWN },
   contested: i === 2,
   ...(i === 2 ? { views: [
     { who: both('De regering van Voorbeeldland', 'The government of Exampleland'), view: both('Een vroege datum geeft snel duidelijkheid.', 'An early date gives clarity soon.') },

@@ -29,7 +29,7 @@ test('lengths fit a phone', () => {
   assert.match(errs((p, i) => { i.text = words(39); }), /text nl has 39 words \(40 to 90\)/);
   assert.match(errs((p, i) => { i.text = words(91); }), /text en has 91 words/);
   assert.match(errs((p, i) => { i.why = words(14); }), /why nl has 14 words \(15 to 40\)/);
-  assert.match(errs((p, i) => { i.ask[0].options[0] = words(11); }), /option 0 nl has 11 words/);
+  assert.match(errs((p, i) => { i.ask[0].options[0] = words(15); }), /option 0 nl has 15 words/);
   assert.match(errs((p, i) => { i.title = { nl: 'x'.repeat(49), en: 'ok' }; }), /title nl has 49 characters/);
 });
 
@@ -40,6 +40,8 @@ test('8 to 12 items, unique ids, four modules, proportion per country and confli
   assert.match(errs((p, i) => { i.id = 'first'; }), /id must be i1, i2/);
   assert.match(errs((p) => { p.items.forEach((i) => { i.module = 'world.money'; i.topic = 'inflation'; }); }), /1 modules covered \(at least 4\)/);
   assert.match(errs((p) => { p.items.slice(0, 4).forEach((i) => { i.place = 'us'; }); }), /4 items on us \(at most 3\)/);
+  assert.equal(errs((p) => { p.items.slice(0, 5).forEach((i) => { i.place = 'nl'; }); }), '');
+  assert.match(errs((p) => { p.items.slice(0, 6).forEach((i) => { i.place = 'nl'; }); }), /6 items on nl \(at most 5\)/);
   assert.match(errs((p) => { p.items.slice(0, 4).forEach((i) => { i.conflict = 'somewhere'; }); }), /4 items on somewhere/);
   assert.match(errs((p, i) => { delete i.place; }), /place/);
 });
@@ -63,11 +65,13 @@ test('age of the pack and of each fact', () => {
 
 test('two independent sources per item, each with a date, https and an allowed site', () => {
   const src = (url, tier = 'B', date = '2026-12-24') => ({ name: 'x', url, tier, date });
+  const two = (a, b) => errs((p, i) => { i.sources = [a, b]; });
   assert.match(errs((p, i) => { i.sources = [i.sources[0]]; }), /two independent sources/);
-  assert.match(errs((p, i) => { i.sources = [src('https://nos.nl/a'), src('https://www.nos.nl/b')]; }), /two independent sources/);
-  assert.match(errs((p, i) => { i.sources = [src('https://www.bbc.com/a'), src('https://www.bbc.co.uk/b')]; }), /two independent sources/);
-  assert.equal(errs((p, i) => { i.sources = [src('https://nos.nl/a'), src('https://www.reuters.com/b')]; }), '');
-  assert.match(errs((p, i) => { i.sources = [src('https://nos.nl/a'), src('https://clingendael.org/b', 'C')]; }), /one tier-A or two tier-B/);
+  assert.match(two(src('https://nos.nl/a'), src('https://www.nos.nl/b')), /two independent sources/);
+  assert.match(two(src('https://www.bbc.com/a'), src('https://www.bbc.co.uk/b')), /two independent sources/);
+  assert.equal(two(src('https://nos.nl/a'), src('https://www.reuters.com/b')), '');
+  assert.equal(two(src('https://www.cbs.nl/a', 'A'), src('https://nos.nl/b')), '');
+  assert.match(two(src('https://nos.nl/a'), src('https://clingendael.org/b', 'C')), /two independent sources/);
   assert.match(errs((p, i) => { i.sources[0].url = 'http://www.cbs.nl/a'; }), /url must be https/);
   assert.match(errs((p, i) => { i.sources[0].url = 'https://cbs.nl.example.com/a'; }), /not on the list of allowed sites/);
   assert.match(errs((p, i) => { i.sources[0].url = 'https://user@www.cbs.nl/a'; }), /url must be https/);
@@ -75,6 +79,42 @@ test('two independent sources per item, each with a date, https and an allowed s
   assert.match(errs((p, i) => { i.sources[1].tier = 'A'; }), /tier A does not match the site \(B\)/);
   assert.match(errs((p, i) => { delete i.sources[0].date; }), /source 0 needs a date/);
   assert.match(errs((p, i) => { i.sources[0].date = '2026-12-25'; }), /dated after asOf/);
+});
+
+test('a party\'s own statement has its own tier and never counts for a contested fact', () => {
+  const nos = { name: 'NOS', url: 'https://nos.nl/a', tier: 'B', date: '2026-12-24' };
+  const own = { name: 'ASML', url: 'https://www.asml.com/a', tier: 'party', date: '2026-12-24' };
+  const other = { name: 'FNV', url: 'https://www.fnv.nl/a', tier: 'party', date: '2026-12-24' };
+  assert.equal(errs((p, i) => { i.sources = [own, nos]; }), '');
+  assert.match(errs((p, i) => { i.sources = [own, other]; }), /two independent sources/);
+  assert.match(errs((p) => { p.items[2].sources = [own, nos]; }), /i3: needs two independent sources .*contested/);
+  assert.match(errs((p, i) => { i.sources = [{ ...own, tier: 'A' }, nos]; }), /tier A does not match the site \(party\)/);
+});
+
+test('background, what is not known yet and why he would care', () => {
+  assert.match(errs((p, i) => { delete i.care; }), /care needs nl and en/);
+  assert.match(errs((p, i) => { i.care = words(26); }), /care nl has 26 words \(5 to 25\)/);
+  assert.match(errs((p, i) => { i.background = words(61); }), /background en has 61 words/);
+  assert.equal(errs((p, i) => { i.unknown = { nl: '', en: '' }; }), '');
+  assert.match(errs((p, i) => { i.unknown = { nl: '', en: 'Something is open.' }; }), /unknown needs nl and en/);
+  assert.match(errs((p, i) => { delete i.unknown; }), /unknown needs nl and en/);
+  assert.match(errs((p, i) => { i.unknown = words(31); }), /unknown nl has 31 words/);
+});
+
+test('the link to a lasting topic is optional, for at most three items', () => {
+  const free = (n) => errs((p) => { p.items.slice(0, n).forEach((i) => { delete i.module; delete i.topic; }); });
+  assert.equal(free(3), '');
+  assert.match(free(4), /4 items without a link to a lasting topic \(at most 3\)/);
+  assert.match(errs((p, i) => { delete i.module; }), /module undefined is not a World knowledge module/);
+});
+
+test('a running event carries the time, and is fresh at publication', () => {
+  assert.equal(errs((p, i) => { i.running = true; i.asOf = '2026-12-27T22:00'; }), '');
+  assert.equal(errs((p, i) => { i.asOf = '2026-12-24T09:30'; }), '');
+  assert.match(errs((p, i) => { i.running = true; i.asOf = '2026-12-27'; }), /needs the time/);
+  assert.match(errs((p, i) => { i.running = true; i.asOf = '2026-12-26T10:00'; }), /just before publishing/);
+  assert.match(errs((p, i) => { i.asOf = '2026-12-24T25:00'; }), /asOf needs a date/);
+  assert.match(errs((p, i) => { i.running = 'yes'; }), /running must be true or false/);
 });
 
 test('neutrality: views when contested, a hedge, no loaded words in the own voice', () => {
