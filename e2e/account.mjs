@@ -5,7 +5,7 @@
 // that was thrown away; a wrong code; resend after the wait; another address; a device that already syncs; a device
 // whose session is for another address than its syncEmail (nothing read or written before a yes).
 // Restore: with cfg.keepRow the fake keeps one row (localStorage '__fakeRow'); cfg.offline, cfg.selectFailOnce and
-// cfg.selectDelayMs break or slow the service. A restored backup is merged with that row, never pushed over it.
+// cfg.selectDelayMs break or slow the service, cfg.noRefresh is an expired token without a network. A restored backup is merged with that row, never pushed over it.
 // Run: node e2e/account.mjs [outDir]
 import { startServer } from './serve.mjs';
 import { createRequire } from 'node:module';
@@ -29,7 +29,8 @@ export function createClient(url, key, options) {
   let session = cfg().session ? { user: { id: 'u1', email: cfg().session } } : null;
   return {
     auth: {
-      getSession: async () => ({ data: { session }, error: null }),
+      // cfg.noRefresh: the token has run out and there is no network to refresh it; the stored session stays.
+      getSession: async () => (cfg().noRefresh ? { data: { session: null }, error: { name: 'AuthRetryableFetchError', message: 'Failed to fetch' } } : { data: { session }, error: null }),
       signInWithOtp: async (args) => { rec('__auth', ['otp', args]); return cfg().otp || { data: {}, error: null }; },
       verifyOtp: async (args) => {
         rec('__auth', ['verify', args]);
@@ -140,10 +141,10 @@ async function practised(go) {
   const page = await go({ state: stateOf({ syncOn: true, syncEmail: ME }), cfg: { session: ME, keepRow: true } });
   await page.waitForFunction(() => localStorage.getItem('__fakeRow'));
   const backup = await page.evaluate(() => window.__app.exportJson());
-  await page.evaluate(async (entry) => {
-    const a = window.__app;
-    a.setState({ ...a.state, xp: 130, history: [entry, ...a.state.history] });
-    await a.startSync();
+  // The newer round is only in the row (another device), so a push without a merge always shows.
+  await page.evaluate((entry) => {
+    const r = JSON.parse(localStorage.getItem('__fakeRow'));
+    localStorage.setItem('__fakeRow', JSON.stringify({ ...r, state: { ...r.state, xp: 130, history: [entry, ...r.state.history] } }));
   }, SECOND);
   return { page, backup };
 }
@@ -186,6 +187,104 @@ const rowKept = async (page, check, where) => {
 };
 
 export const accountSections = [
+  section('restore review: unsynced progress on this phone, then a restore', async ({ go, check, base }) => {
+    const page = await go({ state: stateOf({ syncOn: true, syncEmail: ME }), cfg: { session: ME, keepRow: true } });
+    await page.waitForFunction(() => localStorage.getItem('__fakeRow'));
+    const backup = await page.evaluate(() => window.__app.exportJson());
+    await setCfg(page, { offline: true });
+    await page.evaluate((entry) => { const a = window.__app; a.setState({ ...a.state, xp: 130, history: [entry, ...a.state.history] }); }, SECOND);
+    await page.waitForTimeout(3500);
+    const card = await restore(page, backup);
+    await setCfg(page, { offline: false });
+    await reload(page, base);
+    await bothKept(page, check, 'offline work, restore, online, reload');
+  }),
+  section('restore review: practised under 3 s ago, online, then a restore', async ({ go, check }) => {
+    const page = await go({ state: stateOf({ syncOn: true, syncEmail: ME }), cfg: { session: ME, keepRow: true } });
+    await page.waitForFunction(() => localStorage.getItem('__fakeRow'));
+    const backup = await page.evaluate(() => window.__app.exportJson());
+    await page.evaluate((entry) => { const a = window.__app; a.setState({ ...a.state, xp: 130, history: [entry, ...a.state.history] }); }, SECOND);
+    await restore(page, backup);
+    await page.waitForTimeout(4000);
+    await bothKept(page, check, 'fresh work, restore');
+  }),
+  section('restore review: session gone (syncOn still true), then a restore', async ({ go, check }) => {
+    const page = await go({ state: stateOf({ syncOn: true, syncEmail: ME }), cfg: { session: ME, keepRow: true } });
+    await page.waitForFunction(() => localStorage.getItem('__fakeRow'));
+    const backup = await page.evaluate(() => window.__app.exportJson());
+    await page.evaluate(async (entry) => {
+      const a = window.__app;
+      a.setState({ ...a.state, xp: 130, history: [entry, ...a.state.history] });
+      await a.cloud.signOut();
+    }, SECOND);
+    await restore(page, backup);
+    await page.waitForTimeout(400);
+    const p = await stored(page);
+    check(p.xp === 130, 'the phone lost the unsynced round');
+    check(p.settings.syncOn === false, 'a refused session leaves sync on');
+    const toasts = await page.locator('.toast').allTextContents();
+    check(same(toasts, [`${en.importDone}. ${en.syncSignedOut}`]), `the toasts are ${JSON.stringify(toasts)}`);
+    await noOverflow(page, 'the long toast', check);
+  }),
+  section('offline start with an expired token: sync stays on and goes on when the network is back', async ({ go, check }) => {
+    const page = await go({ state: stateOf({ syncOn: true, syncEmail: ME }), cfg: { session: ME, keepRow: true, noRefresh: true } });
+    await page.waitForTimeout(600);
+    check((await stored(page)).settings.syncOn === true, 'sync was switched off');
+    check(await page.locator('.toast', { hasText: en.syncSignedOut }).count() === 0, 'it says he was signed out');
+    check(((await win(page, '__calls')) || []).length === 0, 'a table was called');
+    await setCfg(page, { noRefresh: false });
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await page.waitForFunction(() => localStorage.getItem('__fakeRow'), null, { timeout: 3000 });
+  }),
+  section('restore: the merge redraws home when it brings something in', async ({ go, check }) => {
+    const { page, backup } = await practised(go);
+    await setCfg(page, { selectDelayMs: 1500 });
+    await restore(page, backup);
+    // The first visit of a week opens the focus question; close it so home is what shows.
+    if (await page.locator('#app[data-screen="weekly"]').count()) await page.locator('header.top button.icon-btn').click();
+    await page.locator('#app[data-screen="home"]').waitFor();
+    await page.evaluate(() => { document.querySelector('main').dataset.before = '1'; });
+    await page.waitForTimeout(2500);
+    check(await page.locator('main[data-before]').count() === 0, 'home was not drawn again');
+  }),
+  section('restore: sync switched off while the card is open, so the card changes before anything happens', async ({ go, check }) => {
+    const page = await go({ state: stateOf({ syncOn: true, syncEmail: ME }), cfg: { session: ME, keepRow: true } });
+    await page.waitForFunction(() => localStorage.getItem('__fakeRow'));
+    await settings(page);
+    await page.locator('input.file-input').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ ...stateOf(), xp: 7 })) });
+    await page.locator('.import-confirm .btn-danger').waitFor();
+    await page.evaluate(() => window.__app.updateSettings({ syncOn: false }));
+    await page.locator('.import-confirm .btn-danger').click();
+    check((await stored(page)).xp === 120, 'it was restored under the merge card');
+    check((await page.locator('.import-confirm').innerText()).includes(en.importReplace), 'the card did not change');
+    await page.locator('.import-confirm .btn-danger').click();
+    check((await stored(page)).xp === 7, 'the second tap did not restore');
+  }),
+  section('restore: a damaged backup without sync, and sync turned on afterwards still works', async ({ go, check }) => {
+    const page = await go({ state: stateOf({ syncEmail: ME }), cfg: { session: ME, keepRow: true } });
+    await page.evaluate((s) => localStorage.setItem('__fakeRow', JSON.stringify({ state: s })), stateOf());
+    await restore(page, JSON.stringify({ ...stateOf(), freezes: { valueOf: 1, toString: 1 }, freezeLog: [{ toString: 1 }, { toString: 1 }] }));
+    const res = await page.evaluate(async () => { try { return await window.__app.startSync(); } catch (e) { return { ok: false, error: e.message }; } });
+    check(res.ok, `the sync failed: ${res.error}`);
+  }),
+  section('restore review: damaged backup with sync on', async ({ go, check, base }) => {
+    const { page, backup } = await practised(go);
+    const bad = JSON.stringify({ ...JSON.parse(backup), bests: { wpm: { value: 1 }, byDrill: {} }, reviews: { a: { box: 1, due: { toString: 1 } } } });
+    await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('__fakeRow')); r.state.reviews = { a: { box: 2, due: '2026-12-20' } }; localStorage.setItem('__fakeRow', JSON.stringify(r)); });
+    await restore(page, bad);
+    await page.waitForTimeout(500);
+    await reload(page, base);
+    await settings(page);
+    await bothKept(page, check, 'damaged backup');
+  }),
+  section('restore review: the plain case: a foreground phone without new work leaves after another device synced', async ({ go, check }) => {
+    const page = await go({ state: stateOf({ syncOn: true, syncEmail: ME }), cfg: { session: ME, keepRow: true } });
+    await page.waitForFunction(() => localStorage.getItem('__fakeRow'));
+    await page.waitForTimeout(3500);
+    await page.evaluate((e) => { const r = JSON.parse(localStorage.getItem('__fakeRow')); r.state.xp = 130; r.state.history.unshift(e); localStorage.setItem('__fakeRow', JSON.stringify(r)); }, SECOND);
+    await leave(page);
+    await rowKept(page, check, 'other device synced, this phone locks');
+  }),
   section('restore with sync on: merged at once, and leaving and reloading keep both rounds', async ({ go, check, base }) => {
     const { page, backup } = await practised(go);
     await restore(page, backup);

@@ -211,12 +211,17 @@ export function parseBackup(text, modules = MODULES, waves = ALIAS_WAVES) {
   if (!isObject(parsed) || !Array.isArray(parsed.history) || typeof parsed.xp !== 'number' || !Number.isFinite(parsed.xp)) {
     return { ok: false, error: 'shape' };
   }
-  const loaded = load({ getItem: () => text, setItem() {} }, modules, waves);
-  // Keep only rounds that look like rounds: an object with a timestamp and metrics. A new object: the loaded
-  // state may be the fold's result, which is never changed in place.
-  const state = { ...loaded, history: loaded.history.filter((e) => isObject(e) && typeof e.ts === 'number' && isObject(e.metrics)) };
-  const days = Object.values(state.days).filter((n) => n > 0).length;
-  return { ok: true, state, summary: { rounds: state.history.length, days, xp: state.xp } };
+  // Damage that load() cannot even read (an object with its own toString where a number belongs) is refused.
+  try {
+    const loaded = load({ getItem: () => text, setItem() {} }, modules, waves);
+    // Keep only rounds that look like rounds: an object with a timestamp and metrics. A new object: the loaded
+    // state may be the fold's result, which is never changed in place.
+    const state = { ...loaded, history: loaded.history.filter((e) => isObject(e) && typeof e.ts === 'number' && isObject(e.metrics)) };
+    const days = Object.values(state.days).filter((n) => n > 0).length;
+    return { ok: true, state, summary: { rounds: state.history.length, days, xp: state.xp } };
+  } catch {
+    return { ok: false, error: 'shape' };
+  }
 }
 
 // A backup file does not decide whether this device syncs or for which account: these stay as they are here.
@@ -229,11 +234,12 @@ function keepSyncChoice(state, device) {
   return { ...state, settings: keep(device.settings, state.settings, ['syncOn', 'syncEmail']), ui: keep(device.ui, state.ui, ['syncPending']) };
 }
 
-// Replaces the stored state with a backup, keeping the previous value aside.
-export function importBackup(backend, text) {
+// Replaces the stored state with a backup, keeping the previous value aside. finish(backup) gives the state to
+// store (restoreState in sync.js), so one write holds the end result.
+export function importBackup(backend, text, finish = (backup) => backup) {
   const read = parseBackup(text);
   if (!read.ok) return read;
-  const res = { ...read, state: keepSyncChoice(read.state, load(backend)) };
+  const res = { ...read, state: finish(keepSyncChoice(read.state, load(backend))) };
   let prev = null;
   try { prev = backend.getItem(KEY); } catch { /* treat as nothing stored */ }
   if (prev != null) {

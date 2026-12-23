@@ -219,3 +219,27 @@ test('a sync that started before a restore does not allow a push on leaving', as
   await syncer.leaving();
   assert.equal(state.row.xp, 130);
 });
+
+// Another device may have written a newer row: without new work here, leaving must not push.
+test('leaving the app pushes nothing when nothing that syncs has changed', async () => {
+  const { s, syncer } = service();
+  await syncer.syncNow();
+  s.row = { marker: 'another device' };
+  await syncer.leaving();
+  assert.deepEqual(s.row, { marker: 'another device' }, 'nothing changed');
+  s.state = { ...s.state, ui: { syncPending: null }, settings: { ...s.state.settings, syncOn: true }, plan: { cue: 'x', hour: 1 } };
+  await syncer.leaving();
+  assert.deepEqual(s.row, { marker: 'another device' }, 'only what stays on this device changed');
+  s.state = { ...s.state, xp: 140 };
+  await syncer.leaving();
+  assert.equal(s.row.xp, 140);
+});
+
+test('a restore during a sync that brought something in still reports a change', async () => {
+  const { s, syncer } = service();
+  s.row = { ...defaultState(), xp: 500 };
+  const running = syncer.syncNow();
+  const after = syncer.restored();
+  assert.equal((await running).changed, true);
+  assert.equal((await after).changed, true);
+});

@@ -264,3 +264,11 @@ export function mergeStates(local, remote, waves = ALIAS_WAVES) {
   for (const k of LOCAL_ONLY) { if (k in l) m[k] = l[k]; else delete m[k]; }
   return foldAliases(m, waves);
 }
+
+// The state after a restore, from the phone's state and the parsed backup (both untrusted). The backup is cleaned
+// like a cloud row, so its damaged parts never stop a later sync. With sync on it is merged with what is on the
+// phone, which is cleaned too: nothing done here is dropped. Settings, ui and plan come from the backup.
+export function restoreState(device, backup) {
+  const { settings, ui, plan } = backup;
+  return { ...(settings.syncOn ? mergeStates(clean(device), backup) : clean(backup)), settings, ui, plan };
+}

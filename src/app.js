@@ -34,6 +34,7 @@ import { commitPlanDraft, newPlanId, withEnglish } from './core/course.js';
 import { backfillFlair, afterSync } from './core/flair.js';
 import { createCloud } from './core/cloud.js';
 import { createSyncer, authReturn } from './core/syncer.js';
+import { restoreState } from './core/sync.js';
 import { confirmAccount } from './ui/accountconfirm.js';
 import { homeSubject } from './core/today.js';
 import { renderLesson } from './ui/lesson.js';
@@ -170,7 +171,11 @@ export const app = {
         onAuthLost: () => {
           if (!this.state.settings.syncOn) return;
           this.updateSettings({ syncOn: false });
-          this.toast(this.t('syncSignedOut'));
+          // Found out by a restore: one message instead of two on top of each other.
+          if (this.restoreToast && this.restoreToast.isConnected) {
+            this.restoreToast.remove();
+            this.toast(`${this.t('importDone')}. ${this.t('syncSignedOut')}`, 6000);
+          } else this.toast(this.t('syncSignedOut'));
         },
         // A session for another address than the confirmed one: ask once.
         onAccount: (email) => { this.askAccount(email); },
@@ -237,7 +242,8 @@ export const app = {
   },
   // Replaces progress with a backup file's contents; the old value is kept under KEY:backup.
   importJson(text) {
-    const res = importBackup(storage, text);
+    const before = this.state;
+    const res = importBackup(storage, text, (backup) => restoreState(before, backup));
     if (res.ok) {
       this.state = load(storage);
       writeMeta(this.state);
@@ -304,15 +310,17 @@ export const app = {
     this.session = null;
     this.go('round', { prompt: prompt || fallback(), notice });
   },
+  restoreToast: null, // the "Backup restored" message, so a sign-out found by that restore replaces it
   // Small floating message that survives navigation.
-  toast(text) {
+  toast(text, ms = 2200) {
     const el = document.createElement('div');
     el.className = 'toast';
     el.setAttribute('role', 'status');
     el.textContent = text;
     document.body.append(el);
-    setTimeout(() => el.classList.add('out'), 2200);
-    setTimeout(() => el.remove(), 2700);
+    setTimeout(() => el.classList.add('out'), ms);
+    setTimeout(() => el.remove(), ms + 500);
+    return el;
   },
   // Adds an applied round's result to the running lesson, if any.
   addToSession({ xp = 0, levelUp = false, newBests = [], newMilestones = [], medals = [], speakMedals = [], titles = [], goalReached = false } = {}) {
@@ -441,6 +449,10 @@ if (app.state.settings.syncOn) {
     if (res.ok && root.dataset.screen === 'home') app.go('home');
   });
 }
+// Without a network sync stays on; it goes on as soon as the network is back.
+window.addEventListener('online', () => {
+  if (app.state.settings.syncOn && app.cloud) app.startSync().then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); });
+});
 document.addEventListener('visibilitychange', () => {
   if (app.state.settings.syncOn && app.cloud) {
     if (document.visibilityState === 'hidden') app.syncer.leaving();

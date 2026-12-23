@@ -1,6 +1,6 @@
 // Keeps this device and the cloud in step: pull, merge (never overwrite),
 // push. Changes push once, a few seconds after the last one. Never throws.
-import { mergeStates } from './sync.js';
+import { mergeStates, syncable } from './sync.js';
 
 const PUSH_DELAY = 3000;
 export const RESEND_SECONDS = 60;
@@ -15,6 +15,10 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
   // True only while the last sync succeeded and no new one has started: only then may leaving() push without
   // a pull. It is not stored, so after a reload it is false until a sync has worked again.
   let inStep = false;
+  // What syncs of the state the row took last. Without a change in it leaving() has nothing to push, and must
+  // not: another device may have written a newer row.
+  let sent = null;
+  const toSend = () => JSON.stringify(syncable(getState()));
 
   async function run() {
     inStep = false;
@@ -28,6 +32,7 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
     const merged = mergeStates(getState(), pulled.state);
     const changed = JSON.stringify(merged) !== JSON.stringify(getState());
     if (changed) setState(merged);
+    const mine = toSend();
     const pushed = await cloud.push(merged);
     if (!pushed.ok) {
       st.error = pushed.error;
@@ -35,6 +40,7 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
       return pushed;
     }
     inStep = true;
+    sent = mine;
     st.lastSync = now();
     st.error = null;
     return { ok: true, changed };
@@ -62,8 +68,10 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
       return running.then((first) => this.syncNow().then((res) => ({ ...res, changed: !!(res.changed || first.changed) })));
     },
     // The app goes to the background: one last push, with no pull. Skipping it loses nothing: the state is
-    // saved on the device and the next sync merges it.
-    leaving: () => (inStep ? cloud.push(getState()) : Promise.resolve(null)),
+    // saved on the device and the next sync merges it. Left open on purpose: a change of the last PUSH_DELAY is
+    // pushed over a row that another device may have updated. That device still has its own work, and its next
+    // sync merges it back into the row.
+    leaving: () => (inStep && toSend() !== sent ? cloud.push(getState()) : Promise.resolve(null)),
     status: () => ({ ...st }),
   };
 }

@@ -126,9 +126,11 @@ export function renderSettings(app, _params, root) {
         h('button', {
           class: 'btn btn-danger small',
           onclick: () => {
+            // Sync went on or off while the card was open: show the card that is true now.
+            if (!!app.state.settings.syncOn !== synced) return showImportConfirm(text, summary);
             const res = app.importJson(text);
             if (!res.ok) { importArea.replaceChildren(); return importErr(res.error); }
-            app.toast(t('importDone'));
+            app.restoreToast = app.toast(t('importDone'));
             app.go('home');
           },
         }, t(synced ? 'importMerge' : 'importReplace')),
