@@ -1860,8 +1860,8 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .ch-band { fill: var(--tint); }
 /* A reel card is narrower than a plain card; on the smallest phones a card with a chart has less padding at the sides,
    its Back and Next row with it, so chart text stays 12 px or more. */
+@media (max-width: 349px) { .reel-card:has(.chart) { padding-left: 8px; padding-right: 8px; } }
 @media (max-width: 349px) {
-  .reel-card:has(.chart) { padding-left: 8px; padding-right: 8px; }
   .reel-x .deck-sheet, .reel-x .reel-card:not(.film-card) { left: 16px; right: 16px; } /* the text in a drawing stays 11 px or more */
 }
 .chart-numbers { margin: 8px auto 0; max-width: 340px; }
