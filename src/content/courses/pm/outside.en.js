@@ -609,7 +609,7 @@ export default {
       "recall": [
         {
           "q": "In the trust equation of Maister, Green and Galford, what sits below the line, dividing everything else?",
-          "hint": "Three things build trust and one divides it away. What could that last one be?",
+          "hint": "Think of an adviser you did not trust, although they knew their field.",
           "options": [
             "Credibility, what you say and know",
             "Self-orientation, your own focus",
@@ -1364,7 +1364,7 @@ export default {
       "recall": [
         {
           "q": "What happens in a premortem?",
-          "hint": "Pre means before. What does a team imagine then, and at which moment?",
+          "hint": "Compare it with a post-mortem: what changes when you move such a session in time?",
           "options": [
             "The team reviews what went wrong after the project ended",
             "The supplier walks the team through its test results",
@@ -1387,7 +1387,7 @@ export default {
         },
         {
           "q": "Which is the strongest evidence that a scanner works on the line?",
-          "hint": "Compare what someone thinks with what you can see happen yourself.",
+          "hint": "Ask what exactly was tried in each case, and where.",
           "options": [
             "“I’m fairly sure it works; it’s a standard scanner”",
             "“It worked fine at another client last year”",
@@ -1399,7 +1399,7 @@ export default {
         },
         {
           "q": "What is a single point of failure?",
-          "hint": "Ask yourself what happens if exactly that one thing is gone tomorrow.",
+          "hint": "Think of why a passenger plane has more than one engine.",
           "options": [
             "The risk with the highest score on the project’s risk register",
             "A risk that has no owner or mitigation",
@@ -1894,7 +1894,7 @@ export default {
         },
         {
           "q": "You want to be sure you understood an expert before you tell the sponsor. What do you do in teach-back?",
-          "hint": "How would you notice you misunderstood, if only the expert does the talking?",
+          "hint": "Look at the two words: what goes back, and to whom?",
           "options": [
             "Sending the meeting minutes to the expert for his review and approval",
             "Teaching the expert the basics of project management",
@@ -2129,7 +2129,7 @@ export default {
         },
         {
           "q": "What is the four-eyes principle?",
-          "hint": "Count the eyes: how many people is that, and what does the second one do?",
+          "hint": "The name counts body parts. Turn that into people and their jobs.",
           "options": [
             "Important work is checked by a second qualified person",
             "Critical parts are bought from two different suppliers",
@@ -2388,7 +2388,7 @@ export default {
         },
         {
           "q": "Who should set the weights in a weighted score?",
-          "hint": "A weight says what matters more to the business. Who is allowed to make that choice?",
+          "hint": "Think about who has to live with it if price ends up counting for more than quality.",
           "options": [
             "The most senior expert, who knows what matters technically",
             "The sponsor, because the weights are a business choice",
@@ -2615,7 +2615,7 @@ export default {
       "recall": [
         {
           "q": "An expert jumps between three projects all day. What is meant by context switching?",
-          "hint": "Think of what the expert has to do each time before they can carry on.",
+          "hint": "Context is what you need in your head before you can work. Which options would make you build it up again?",
           "options": [
             "Changing suppliers halfway through a project",
             "Changing the project scope after the plan has been agreed with the sponsor",
@@ -2880,7 +2880,7 @@ export default {
         },
         {
           "q": "You read “watermelon status” in a report from a supplier. What does the writer mean by that?",
-          "hint": "Think of the fruit itself: which colour do you see outside, and which inside?",
+          "hint": "Carry the fruit over to a report: what do you see first, and what after cutting?",
           "options": [
             "A project that is red but slowly turning green",
             "A status that is updated once, at the end of the month",
@@ -3117,7 +3117,7 @@ export default {
       "recall": [
         {
           "q": "Why is percent complete a weak measure outside your field?",
-          "hint": "Who decides that percentage, and how could you check it?",
+          "hint": "Picture a supplier telling you a part is 70% done. What would you want to ask?",
           "options": [
             "It is too coarse to base a decision on",
             "A percentage says nothing about cost",
@@ -3618,7 +3618,7 @@ export default {
       "recall": [
         {
           "q": "You are writing an update for a senior manager. What does the pyramid principle say about it?",
-          "hint": "A busy manager may read only the first line. What has to be there?",
+          "hint": "Think about how a busy manager reads, and what they may have to do with your update.",
           "options": [
             "Start with the background, then build up to the conclusion",
             "Tell senior people last, once the detail is settled",
@@ -3879,7 +3879,7 @@ export default {
         },
         {
           "q": "You build a glossary in a new field. What should a glossary entry contain?",
-          "hint": "In two weeks you read the entry back. What do you need to understand and use the word again?",
+          "hint": "Think of a word you looked up and still forgot. What was missing?",
           "options": [
             "The term, so the list stays short",
             "The term, a one-line meaning and an example",

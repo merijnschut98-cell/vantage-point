@@ -64,3 +64,16 @@ Added after the review of `perf.variation.compare` (23 Dec):
 17. **Whoever has to judge "ordinary" gets the range as well as the average.**
 18. **A chart in a question is small:** one panel, or two panels with at most two bars each, or the four small panels A to D (`small: true`). Three panels, or two panels with lines or columns, belong in the lesson text; for a question, take the one panel that it is about.
 19. **Every part of a lesson has at least one question without a chart,** so the part still works when the chart does not load.
+
+## Hints (23 December: about half of 431 new hints still gave the answer)
+
+- Cover the options and read only the question and the hint. If you can now name the answer, the hint is wrong. The same when only one option shares a word or an idea with the hint.
+- A hint points to where to look or what to compare; it does not describe the answer in other words, list its parts in order, or name the category only the answer belongs to.
+- Wrong (three-part answer: plant, integrator, supplier): "Who chooses, who builds and who makes the parts?" Right: "Follow the machine from the order to daily use. Who touches the settings along the way?"
+- Wrong (answer: secure it against switching on again): "First take the voltage away, then make sure it cannot come back." Right: "What could a colleague who knows nothing of your work still do?"
+- A hint never repeats a wrong option, and never only repeats the question.
+
+## Adding to a lesson that is live (23 December)
+
+- New recall questions go in a new micro lesson at the end, never in one that exists: a learner who already did that part would never hear of them ("Deze les is uitgebreid" counts by part).
+- Existing questions keep their place in the list; new ones are appended.

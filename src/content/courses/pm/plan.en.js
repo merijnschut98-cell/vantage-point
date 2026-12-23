@@ -190,7 +190,7 @@ export default {
         },
         {
           q: 'Your WBS is done. A team member says: “We also have to arrange the works council’s consent, but it is nowhere.” What does the 100% rule say?',
-          hint: 'Check what the tree has to cover: only the technical part, or all the work that is needed?',
+          hint: 'Ask yourself what the 100 in the rule refers to: 100% of what?',
           options: [
             'That consent belongs in the schedule rather than in the tree, because the tree shows deliverables',
             'That consent belongs in the tree as a work package under a deliverable, otherwise nobody does it',
@@ -357,7 +357,7 @@ export default {
           id: 'sign',
           title: 'The page complete and signed',
           teach: [
-            'Experts differ on how fixed scope should be. Classic methods fix it and steer on deviations; others fix time and budget and let the content move. In improvement projects a middle way often works: the goal and what is out of scope are fixed, the solutions are not.',
+            'Experts differ on how fixed scope should be. Classic methods fix it and manage the deviations; others fix time and budget and let the content move. In improvement projects a middle way often works: the goal and what is out of scope are fixed, the solutions are not.',
             'Have the sponsor, the manager who pays for the project and decides on it, sign the page. A sharp question in that conversation: “What would disappoint you, even if we deliver everything on this list?”',
           ],
           why: [
@@ -1318,7 +1318,7 @@ export default {
           title: 'Work that is fixed up front',
           teach: [
             'A grid operator replaces an MV station (medium-voltage station): the small building in the neighbourhood that converts the higher-voltage grid to the voltage for homes. The design is fixed and changing after the build is expensive. You tackle such a job with waterfall: phases in order, analyse, design, build, introduce, with a fixed scope, what the project covers.',
-            'You plan once in detail and steer on deviations. Every phase is signed off before the next begins. That suits work that is predictable and hard to change later, like moving a production line.',
+            'You plan once in detail and manage the deviations. Every phase is signed off before the next begins. That suits work that is predictable and hard to change later, like moving a production line.',
           ],
           why: [
             'If the outcome is fixed beforehand, a plan up front costs little and saves a lot. Changing afterwards is expensive because work already built has to be redone.',
@@ -1433,7 +1433,7 @@ export default {
             'A signed-off phase with fixed requirements',
           ],
           answer: 'Something working that users react to',
-          why: 'A round ends with something working that users react to; that provides the feedback you steer on. Reports and signed-off phases belong to another way of working.',
+          why: 'A round ends with something working that users react to; that provides the feedback you steer by. Reports and signed-off phases belong to another way of working.',
         },
         {
           q: 'The management of a factory wants a full plan with dates for a four-month improvement project. You want to work in rounds because the solution is still open. What is the best response?',
@@ -1948,7 +1948,7 @@ export default {
         },
         {
           q: 'A software project is two months behind. The manager wants to add four developers to hit the date. What does Brooks’s law predict?',
-          hint: 'New people have to learn and to talk with others. Who does that extra work?',
+          hint: 'Think about what happens in the first weeks after the four arrive.',
           options: [
             'A smaller effect than expected, because the new people work in parallel',
             'The same pace, because the training time cancels their extra hours',
@@ -1960,7 +1960,7 @@ export default {
         },
         {
           q: 'In the milestone trend analysis the expected date of “pilot live” rises by a week four reports in a row, while the team reports “green” every week. What does that mean?',
-          hint: 'One point says little. What does a line that keeps going up tell you about the coming weeks?',
+          hint: 'Ask what four reports in a row say that one report cannot.',
           options: [
             'Normal: the date moves along with small, expected deviations in the work done',
             'The baseline adjusts itself, so the trend on the chart stays flat',
@@ -3132,7 +3132,7 @@ export default {
       pre: [
         {
           q: 'You are starting a project and want to find risks early. A colleague proposes a pre-mortem. What do you do in such a session?',
-          hint: 'Pre means before, mortem refers to death. Where do you put yourself in your mind, then?',
+          hint: 'Compare it with a post-mortem and ask what has to change when you hold it at the start.',
           options: [
             'You look back with the team at what went wrong in the previous project',
             'You calculate the budget needed for risks',

@@ -229,7 +229,7 @@ export default {
       "pre": [
         {
           "q": "Je collega vraagt: “Wat is je BATNA voor dit gesprek?” Wat bedoelt hij?",
-          "hint": "Het geeft je de ruimte om nee te zeggen. Wat moet je daarvoor weten?",
+          "hint": "Bedenk waar je kracht in een onderhandeling vandaan komt.",
           "options": [
             "Je openingsbod, het eerste getal dat je op tafel legt",
             "Wat je echt gaat doen als jullie er niet uitkomen",
@@ -320,7 +320,7 @@ export default {
       "recall": [
         {
           "q": "Wat is de ZOPA?",
-          "hint": "De A in ZOPA staat voor agreement. Waar is een akkoord dan nog mogelijk?",
+          "hint": "Bedenk wat waar moet zijn voordat jullie allebei willen tekenen.",
           "options": [
             "Je openingsbod min je eigen ondergrens, uitgedrukt in euro’s",
             "Het bereik tussen jouw ondergrens en die van de andere partij",
@@ -782,7 +782,7 @@ export default {
       "recall": [
         {
           "q": "Een klant zegt: “Jullie zijn 15% duurder dan de concurrent.” Wat is jouw waardepropositie in dit gesprek?",
-          "hint": "Korting beantwoordt de vraag niet. Waarom zou hij voor jou meer betalen?",
+          "hint": "Hoor de opmerking vanaf zijn kant. Wat vraagt hij je eigenlijk?",
           "options": [
             "Wat jij biedt dat hij niet makkelijk elders krijgt, in zijn eigen termen",
             "De laagste prijs waarvoor je bureau het werk nog goed kan leveren",
@@ -1494,7 +1494,7 @@ export default {
         },
         {
           "q": "Je wilt weten wat de klant het belangrijkst vindt zonder het hem rechtstreeks te vragen. Wat doe je volgens het MESO-idee?",
-          "hint": "Als de ander uit meerdere pakketten kiest, wat vertelt die keuze je dan?",
+          "hint": "Vraag je bij elke optie af wat je uit zijn reactie kunt aflezen.",
           "options": [
             "Eén sterk pakket aanbieden en het bij bezwaren stap voor stap afbouwen",
             "De open punten in één ronde bespreken en daarna één voorstel indienen",
@@ -1719,7 +1719,7 @@ export default {
         },
         {
           "q": "De klant verhoogt midden in het gesprek ineens zijn eis en je voelt je boos worden. Wat doe je als je “naar het balkon gaat”?",
-          "hint": "Vanaf een balkon zie je het hele toneel. Wat wil je zien voordat je antwoordt?",
+          "hint": "Bedenk wat boosheid met je volgende zin doet.",
           "options": [
             "Je neemt in gedachten afstand, zodat je niet impulsief reageert",
             "Je tilt het gesprek meteen naar een hoger niveau in de organisatie",
@@ -2165,7 +2165,7 @@ export default {
         },
         {
           "q": "Wat betekent tariefvastheid?",
-          "hint": "Integriteit is hier: vasthouden. Vasthouden tegenover wie of wat?",
+          "hint": "Stel dat een klant vraagt waarom je dit tarief rekent. Wat kun je bij elke optie antwoorden?",
           "options": [
             "Je tarief wordt ieder jaar gecontroleerd door een onafhankelijke accountant naar keuze",
             "Je tarief stijgt in januari automatisch mee met de inflatie, voor al je klanten",
@@ -2283,7 +2283,7 @@ export default {
       "pre": [
         {
           "q": "In je voorstel staat de aanname dat de klant in week 1 schone data aanlevert. In week 3 is er nog steeds geen data. Wat helpt je nu het meest?",
-          "hint": "Je prijs rekende op iets. Wat heb je in handen als dat niet waar blijkt?",
+          "hint": "Denk vooruit naar het gesprek over extra tijd of geld. Waarop kun je dan steunen?",
           "options": [
             "Een vriendelijke herinneringsmail aan de data-eigenaar bij de klant, met de sponsor in cc",
             "In de weekenden werken om de twee verloren weken in te halen",
@@ -2374,7 +2374,7 @@ export default {
         },
         {
           "q": "Een opdrachtgever blijft commentaar sturen op je rapport en keurt het niet goed. Wat had je vooraf met acceptatiecriteria kunnen regelen?",
-          "hint": "Zonder afgesproken einde kan het altijd nog beter. Wat had vooraf vast moeten liggen?",
+          "hint": "Denk aan het woord acceptatie: wie accepteert wat, en op welke grond?",
           "options": [
             "Wanneer een oplevering als af telt",
             "Hoeveel iedere fase van het werk kost",
@@ -3045,7 +3045,7 @@ export default {
       "recall": [
         {
           "q": "Wat is assertiviteit?",
-          "hint": "Denk aan iemand die duidelijk nee zegt zonder dat het ruzie wordt. Wat doet die?",
+          "hint": "Kijk bij elke optie wie er iets aan overhoudt, en wie iets inlevert.",
           "options": [
             "Je eigen zin krijgen en tegelijk de ander rustig en vriendelijk houden",
             "Beleefd toegeven om wrijving met mensen die hoger staan te vermijden",
@@ -3522,7 +3522,7 @@ export default {
       "recall": [
         {
           "q": "De klant dringt voor de derde keer aan op korting en je hebt al uitgelegd waarom dat niet kan. Wat doet de kapotte-plaattechniek hier?",
-          "hint": "Denk aan een oude plaat die blijft hangen. Wat blijft er steeds gelijk?",
+          "hint": "De naam is een beeld van een geluid. Kijk wat elke optie met je boodschap doet.",
           "options": [
             "Je herhaalt je sterkste argument iedere keer iets harder",
             "Je schrijft ieder bezwaar op zodat je het later kunt beantwoorden",
@@ -3534,7 +3534,7 @@ export default {
         },
         {
           "q": "Jij en de klantmanager komen er niet uit en het punt moet naar de sponsor. Hoe pak je een gezamenlijke escalatie aan?",
-          "hint": "Als je samen naar boven gaat, wat moet de beslisser dan in één keer kunnen zien?",
+          "hint": "Vraag bij elke optie wat die daarna met je relatie met die manager doet.",
           "options": [
             "Jullie leggen het samen voor, met één gedeelde beschrijving van beide opties",
             "Je legt het eerst voor aan je eigen sponsor, de ander volgt dezelfde dag",
