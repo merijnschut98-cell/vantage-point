@@ -55,9 +55,13 @@ test('wiring F2: eight perf modules in three fields, 116 lessons of them from th
     ['goals', 'direction', 1], ['kpis', 'direction', 1], ['data', 'data', 1], ['variation', 'data', 2], ['dashboards', 'data', 2],
     ['rhythm', 'people', 2], ['behaviour', 'people', 3], ['conversation', 'people', 3]]);
   assert.deepEqual(perf.map((m) => (m.comingTopics || []).map((t) => t.id)), [
-    ['goal', 'cascade', 'ogsm', 'okr', 'execution'], ['few', 'lead', 'tree', 'define'], ['collect', 'trust', 'source', 'shape'],
+    ['goal', 'cascade', 'ogsm', 'okr', 'execution'], ['few', 'lead', 'tree', 'define'], [], // perf.data is wired (D2): it has topics, no coming topics
     ['signal', 'compare', 'decide'], ['decisions', 'charts', 'notation', 'board'], ['cadence', 'daystart', 'review'],
     ['target', 'reward', 'red'], ['talk', 'feedback', 'hold']]);
+  const data = perf.find((m) => m.id === 'perf.data');
+  assert.equal(data.coming, undefined);
+  assert.deepEqual(data.topics.map((t) => [t.id, t.levels.length]), [['collect', 4], ['trust', 4], ['source', 4], ['shape', 4]]);
+  assert.equal(data.lessons.length, 16);
   assert.equal(perf.reduce((n, m) => n + lessonTotal(m), 0), 116);
   const fields = FIELDS.filter((f) => f.subject === 'perf');
   assert.deepEqual(fields.map((f) => [f.id, f.title.en, f.title.nl, f.modules, 'film' in f]), [

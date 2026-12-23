@@ -29,7 +29,7 @@ test('with one module live and passed, the level does not pass the modules still
 });
 
 test('a coming module is in neither the owned count nor the total of its track', () => {
-  assert.deepEqual(owned(defaultState(), 'perf'), ['direction 0/0', 'data 0/0', 'people 0/0']);
+  assert.deepEqual(owned(defaultState(), 'perf'), ['direction 0/0', 'data 0/1', 'people 0/0']);
   assert.deepEqual(owned(passed('perf', LESSONS), 'perf', dataLive), ['direction 0/0', 'data 1/1', 'people 0/0']);
 });
 
@@ -44,9 +44,26 @@ test('eng and pm count as before', () => {
   }
 });
 
-test('Progress shows no module of Performance as owned, and says so where there is nothing to count', () => {
+const progressText = () => {
   const root = document.createElement('main');
   renderProgress({ state: defaultState(), subject: 'perf', lang: 'nl', t: translator('nl'), today: () => TODAY, go() {}, setSubject() {}, toast() {} }, {}, root);
-  assert.doesNotMatch(root.textContent, /[1-9]\/\d|0\/0/);
-  assert.match(root.textContent, /Er is nog geen module open\./);
+  return root.textContent;
+};
+
+test('Progress counts only the open module of Performance, none of it owned', () => {
+  const text = progressText();
+  assert.match(text, /0\/1/);
+  assert.doesNotMatch(text, /[1-9]\/\d|0\/0/);
+  assert.doesNotMatch(text, /Er is nog geen module open\./);
+});
+
+test('Progress says so where a subject has no module open (the state after a rollback)', () => {
+  const at = MODULES.findIndex((m) => m.id === 'perf.data');
+  const real = MODULES[at];
+  MODULES[at] = { ...real, coming: true, topics: [], lessons: [], questions: {} };
+  try {
+    const text = progressText();
+    assert.doesNotMatch(text, /[1-9]\/\d|0\/0/);
+    assert.match(text, /Er is nog geen module open\./);
+  } finally { MODULES[at] = real; }
 });

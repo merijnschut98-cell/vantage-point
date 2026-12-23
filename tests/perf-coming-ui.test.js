@@ -18,6 +18,7 @@ const { pickableModules } = await import('../src/core/realweek.js');
 const sha = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
 const perf = mapFor('perf');
 const PERF = MODULES.filter((m) => m.subject === 'perf');
+const COMING = PERF.filter(isComing); // seven; perf.data is open since D2
 const TODAY = '2026-12-23';
 // perf.data as it will be once wired: live, with two lessons.
 const LIVE = ['perf.data.collect.basis', 'perf.data.trust.basis'];
@@ -48,17 +49,19 @@ test('a coming place is a picture with a name, not a button, and says "komt nog"
     const svg = mapSvg(perf, { lang: 'nl', layout, interactive: true, progress: progressFor() });
     const g = groups(svg);
     assert.equal(g.length, 8);
-    for (const x of g) {
+    const coming = g.filter((x) => !x.includes('data-module="perf.data"'));
+    assert.equal(coming.length, 7);
+    for (const x of coming) {
       assert.match(x, /class="map-place coming"/);
       assert.match(x, /role="img"/);
       assert.doesNotMatch(x, /tabindex|role="button"|aria-label/);
     }
-    assert.equal((svg.match(/<title>[^<]+, komt nog<\/title>/g) || []).length, 8);
-    assert.equal((svg.match(/<text class="map-soon"[^>]*>komt nog<\/text>/g) || []).length, 8);
-    assert.doesNotMatch(svg, /map-prog/, 'no empty bar');
-    assert.doesNotMatch(svg, /map-zone-count/, 'no 0/0');
+    assert.equal((svg.match(/<title>[^<]+, komt nog<\/title>/g) || []).length, 7);
+    assert.equal((svg.match(/<text class="map-soon"[^>]*>komt nog<\/text>/g) || []).length, 7);
+    assert.equal((svg.match(/class="map-prog"/g) || []).length, 1, 'no empty bar on a coming place');
+    assert.equal((svg.match(/class="map-zone-count/g) || []).length, 1, 'no 0/0');
   }
-  assert.match(mapSvg(perf, { lang: 'en', interactive: true, progress: progressFor(MODULES, 'en') }), /<title>Data you can steer on, to come<\/title>/);
+  assert.match(mapSvg(perf, { lang: 'en', interactive: true, progress: progressFor(MODULES, 'en') }), /<title>Goals and targets, to come<\/title>/);
 });
 
 test('a module that goes live becomes the one button of the map', () => {
@@ -85,39 +88,42 @@ test('a click, Enter or Space on a coming place opens nothing', () => {
 });
 
 test('the zones count live modules only; a zone with none has no count', () => {
-  assert.deepEqual(progressFor().zones, {});
+  assert.deepEqual(progressFor().zones, { 'perf.field.data': { done: 0, total: 16 } });
   assert.deepEqual(progressFor(oneLive).zones, { 'perf.field.data': { done: 0, total: 2 } });
-  for (const id of PERF.map((m) => m.id)) assert.deepEqual(progressFor().places[id], { done: 0, total: 0, label: 'komt nog', soon: true });
+  for (const id of COMING.map((m) => m.id)) assert.deepEqual(progressFor().places[id], { done: 0, total: 0, label: 'komt nog', soon: true });
 });
 
 test('the course home lists a coming module as a plain block with its topics, never a button or a fold', () => {
   const el = courseHome(appOf(defaultState()), 'perf');
   const rows = Array.from(el.querySelectorAll('.module-coming'));
-  assert.equal(rows.length, 8);
+  assert.equal(rows.length, 7);
   for (const [i, row] of rows.entries()) {
     assert.equal(row.tagName, 'DIV');
     assert.equal(row.querySelectorAll('button').length + row.querySelectorAll('details').length + row.querySelectorAll('[tabindex]').length, 0);
     assert.match(row.textContent, /Komt eraan/);
-    const meta = zoneGroups('perf', perf).flatMap((g) => g.modules)[i];
+    const meta = zoneGroups('perf', perf).flatMap((g) => g.modules).filter(isComing)[i];
     assert.equal(row.querySelectorAll('.coming-row').length, meta.comingTopics.length);
     assert.ok(row.textContent.includes(meta.blurb.nl));
   }
   const list = el.querySelector('.all-modules').textContent;
   assert.doesNotMatch(list, /0\/0/);
-  assert.equal(el.querySelector('.all-modules').querySelectorAll('.pbar').length, 0, 'no empty bar');
-  assert.match(el.querySelector('.map-hint').textContent, /^Hier zie je welke modules eraan komen\./);
+  for (const row of rows) assert.equal(row.querySelectorAll('.pbar').length, 0, 'no empty bar');
+  assert.match(el.querySelector('.map-hint').textContent, /^Tik op een open plek om te beginnen\./);
   // A subject without coming modules says what it said.
   assert.match(courseHome(appOf(defaultState()), 'eng').querySelector('.map-hint').textContent, /^Tik op een plek om de module te openen\./);
 });
 
 test('no step ever leads into a coming module', () => {
   const s = defaultState();
-  assert.ok(PERF.every((m) => isComing(m) && nextLesson(s, m) === null));
-  assert.deepEqual(pickableModules('perf'), []);
-  assert.equal(courseTodayPick(s, 'perf', 'nl', TODAY).reason, 'done');
+  assert.equal(COMING.length, 7);
+  assert.ok(COMING.every((m) => nextLesson(s, m) === null));
+  assert.deepEqual(pickableModules('perf').map((m) => m.id), ['perf.data']);
+  const first = courseTodayPick(s, 'perf', 'nl', TODAY);
+  assert.deepEqual([first.reason, first.moduleId, first.lessonId], ['lesson', 'perf.data', 'perf.data.record']);
+  // An event with only a coming topic never leads into it.
   const event = { id: 'e1', type: 'meeting', date: TODAY, text: 'review', reflection: null };
-  const only = { ...s, events: [{ ...event, topics: ['perf.data'] }] };
-  assert.equal(courseTodayPick(only, 'perf', 'nl', TODAY).reason, 'done');
+  const only = { ...s, events: [{ ...event, topics: ['perf.goals'] }] };
+  assert.equal(courseTodayPick(only, 'perf', 'nl', TODAY).moduleId, 'perf.data');
   // A coming topic before a live one: the live module's first lesson, not an empty button.
   const both = { ...s, events: [{ ...event, topics: ['perf.goals', 'perf.data'] }] };
   const pick = courseTodayPick(both, 'perf', 'nl', TODAY, oneLive);

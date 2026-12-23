@@ -1,0 +1,328 @@
+{
+ "entry": {
+  "id": "perf.data",
+  "subject": "perf",
+  "track": "data",
+  "level": 1,
+  "topics": [
+   {
+    "id": "collect",
+    "title": {
+     "en": "Collecting data",
+     "nl": "Gegevens verzamelen"
+    },
+    "levels": [
+     "perf.data.record",
+     "perf.data.routine",
+     "perf.data.method",
+     "perf.data.burden"
+    ]
+   },
+   {
+    "id": "trust",
+    "title": {
+     "en": "Can you trust the number?",
+     "nl": "Kun je het cijfer vertrouwen?"
+    },
+    "levels": [
+     "perf.data.error",
+     "perf.data.twoway",
+     "perf.data.goodenough",
+     "perf.data.ratings"
+    ]
+   },
+   {
+    "id": "source",
+    "title": {
+     "en": "Where does the number come from?",
+     "nl": "Waar komt het cijfer vandaan?"
+    },
+    "levels": [
+     "perf.data.path",
+     "perf.data.extract",
+     "perf.data.reconcile",
+     "perf.data.corrections"
+    ]
+   },
+   {
+    "id": "shape",
+    "title": {
+     "en": "What one number hides",
+     "nl": "Wat één cijfer verbergt"
+    },
+    "levels": [
+     "perf.data.average",
+     "perf.data.summary",
+     "perf.data.mix",
+     "perf.data.blindspot"
+    ]
+   }
+  ],
+  "lessons": [
+   "perf.data.record",
+   "perf.data.routine",
+   "perf.data.method",
+   "perf.data.burden",
+   "perf.data.error",
+   "perf.data.twoway",
+   "perf.data.goodenough",
+   "perf.data.ratings",
+   "perf.data.path",
+   "perf.data.extract",
+   "perf.data.reconcile",
+   "perf.data.corrections",
+   "perf.data.average",
+   "perf.data.summary",
+   "perf.data.mix",
+   "perf.data.blindspot"
+  ],
+  "questions": {
+   "perf.data.record": 4,
+   "perf.data.routine": 5,
+   "perf.data.method": 4,
+   "perf.data.burden": 4,
+   "perf.data.error": 4,
+   "perf.data.twoway": 4,
+   "perf.data.goodenough": 5,
+   "perf.data.ratings": 5,
+   "perf.data.path": 4,
+   "perf.data.extract": 4,
+   "perf.data.reconcile": 5,
+   "perf.data.corrections": 4,
+   "perf.data.average": 4,
+   "perf.data.summary": 4,
+   "perf.data.mix": 5,
+   "perf.data.blindspot": 5
+  },
+  "parts": {
+   "perf.data.record": [
+    "rows",
+    "one",
+    "fields"
+   ],
+   "perf.data.routine": [
+    "existing",
+    "few",
+    "reasons",
+    "trial",
+    "back"
+   ],
+   "perf.data.method": [
+    "ways",
+    "sample",
+    "precision",
+    "stop"
+   ],
+   "perf.data.burden": [
+    "stays",
+    "who",
+    "fear",
+    "drop"
+   ],
+   "perf.data.error": [
+    "ways",
+    "more",
+    "spots"
+   ],
+   "perf.data.twoway": [
+    "back",
+    "missing",
+    "lean",
+    "again"
+   ],
+   "perf.data.goodenough": [
+    "beside",
+    "choices",
+    "note",
+    "engineer",
+    "five"
+   ],
+   "perf.data.ratings": [
+    "judged",
+    "scorer",
+    "silent",
+    "talk"
+   ],
+   "perf.data.path": [
+    "steps",
+    "loss",
+    "walk"
+   ],
+   "perf.data.extract": [
+    "ask",
+    "total",
+    "edges",
+    "original"
+   ],
+   "perf.data.reconcile": [
+    "side",
+    "piles",
+    "leads",
+    "excel",
+    "gap"
+   ],
+   "perf.data.corrections": [
+    "normal",
+    "rules",
+    "trace",
+    "justfix"
+   ],
+   "perf.data.average": [
+    "onenumber",
+    "shapes",
+    "median"
+   ],
+   "perf.data.summary": [
+    "three",
+    "open",
+    "pair"
+   ],
+   "perf.data.mix": [
+    "paradox",
+    "mix",
+    "average",
+    "show"
+   ],
+   "perf.data.blindspot": [
+    "rare",
+    "worst",
+    "swap",
+    "both"
+   ]
+  }
+ },
+ "parts": {
+  "perf.data.record": [
+   "rows",
+   "one",
+   "fields"
+  ],
+  "perf.data.routine": [
+   "existing",
+   "few",
+   "reasons",
+   "trial",
+   "back"
+  ],
+  "perf.data.method": [
+   "ways",
+   "sample",
+   "precision",
+   "stop"
+  ],
+  "perf.data.burden": [
+   "stays",
+   "who",
+   "fear",
+   "drop"
+  ],
+  "perf.data.error": [
+   "ways",
+   "more",
+   "spots"
+  ],
+  "perf.data.twoway": [
+   "back",
+   "missing",
+   "lean",
+   "again"
+  ],
+  "perf.data.goodenough": [
+   "beside",
+   "choices",
+   "note",
+   "engineer",
+   "five"
+  ],
+  "perf.data.ratings": [
+   "judged",
+   "scorer",
+   "silent",
+   "talk"
+  ],
+  "perf.data.path": [
+   "steps",
+   "loss",
+   "walk"
+  ],
+  "perf.data.extract": [
+   "ask",
+   "total",
+   "edges",
+   "original"
+  ],
+  "perf.data.reconcile": [
+   "side",
+   "piles",
+   "leads",
+   "excel",
+   "gap"
+  ],
+  "perf.data.corrections": [
+   "normal",
+   "rules",
+   "trace",
+   "justfix"
+  ],
+  "perf.data.average": [
+   "onenumber",
+   "shapes",
+   "median"
+  ],
+  "perf.data.summary": [
+   "three",
+   "open",
+   "pair"
+  ],
+  "perf.data.mix": [
+   "paradox",
+   "mix",
+   "average",
+   "show"
+  ],
+  "perf.data.blindspot": [
+   "rare",
+   "worst",
+   "swap",
+   "both"
+  ]
+ },
+ "shell": [
+  "src/content/courses/perf/data.nl.js",
+  "src/content/courses/perf/data.en.js",
+  "src/content/courses/pictures/perf.data.js",
+  "src/content/courses/banks/perf.data.nl.js",
+  "src/content/courses/banks/perf.data.en.js",
+  "src/content/courses/banks/perf.data.blueprint.js"
+ ],
+ "sizes": {
+  "src/content/courses/perf/data.nl.js": {
+   "raw": 204505,
+   "gzip": 57494
+  },
+  "src/content/courses/perf/data.en.js": {
+   "raw": 198234,
+   "gzip": 55031
+  },
+  "src/content/courses/pictures/perf.data.js": {
+   "raw": 24106,
+   "gzip": 3847
+  },
+  "src/content/courses/banks/perf.data.nl.js": {
+   "raw": 39028,
+   "gzip": 12414
+  },
+  "src/content/courses/banks/perf.data.en.js": {
+   "raw": 38018,
+   "gzip": 11969
+  },
+  "src/content/courses/banks/perf.data.blueprint.js": {
+   "raw": 9466,
+   "gzip": 3869
+  }
+ },
+ "total": {
+  "raw": 513357,
+  "gzip": 144624
+ }
+}

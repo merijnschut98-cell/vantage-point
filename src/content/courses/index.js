@@ -541,14 +541,16 @@ export const MODULES = [
       { id: 'define', title: { en: 'Defining an indicator', nl: 'Een indicator definiëren' } },
     ],
     topics: [], lessons: [], questions: {} },
-  { id: 'perf.data', subject: 'perf', track: 'data', level: 1, coming: true, title: { en: 'Data you can steer on', nl: 'Data waarop je kunt sturen' }, blurb: { en: 'How figures are collected and checked, where they come from and what one number hides.', nl: 'Hoe cijfers worden verzameld en gecontroleerd, waar ze vandaan komen en wat één cijfer verbergt.' },
-    comingTopics: [
-      { id: 'collect', title: { en: 'Collecting data', nl: 'Gegevens verzamelen' } },
-      { id: 'trust', title: { en: 'Can you trust the number?', nl: 'Kun je het cijfer vertrouwen?' } },
-      { id: 'source', title: { en: 'Where does the number come from?', nl: 'Waar komt het cijfer vandaan?' } },
-      { id: 'shape', title: { en: 'What one number hides', nl: 'Wat één cijfer verbergt' } },
+  { id: 'perf.data', subject: 'perf', track: 'data', level: 1, title: { en: 'Data you can steer on', nl: 'Data waarop je kunt sturen' }, blurb: { en: 'How figures are collected and checked, where they come from and what one number hides.', nl: 'Hoe cijfers worden verzameld en gecontroleerd, waar ze vandaan komen en wat één cijfer verbergt.' },
+    topics: [
+      { id: 'collect', title: { en: 'Collecting data', nl: 'Gegevens verzamelen' }, levels: ['perf.data.record', 'perf.data.routine', 'perf.data.method', 'perf.data.burden'] },
+      { id: 'trust', title: { en: 'Can you trust the number?', nl: 'Kun je het cijfer vertrouwen?' }, levels: ['perf.data.error', 'perf.data.twoway', 'perf.data.goodenough', 'perf.data.ratings'] },
+      { id: 'source', title: { en: 'Where does the number come from?', nl: 'Waar komt het cijfer vandaan?' }, levels: ['perf.data.path', 'perf.data.extract', 'perf.data.reconcile', 'perf.data.corrections'] },
+      { id: 'shape', title: { en: 'What one number hides', nl: 'Wat één cijfer verbergt' }, levels: ['perf.data.average', 'perf.data.summary', 'perf.data.mix', 'perf.data.blindspot'] },
     ],
-    topics: [], lessons: [], questions: {} },
+    lessons: ['perf.data.record', 'perf.data.routine', 'perf.data.method', 'perf.data.burden', 'perf.data.error', 'perf.data.twoway', 'perf.data.goodenough', 'perf.data.ratings', 'perf.data.path', 'perf.data.extract', 'perf.data.reconcile', 'perf.data.corrections', 'perf.data.average', 'perf.data.summary', 'perf.data.mix', 'perf.data.blindspot'],
+    questions: { 'perf.data.record': 4, 'perf.data.routine': 5, 'perf.data.method': 4, 'perf.data.burden': 4, 'perf.data.error': 4, 'perf.data.twoway': 4, 'perf.data.goodenough': 5, 'perf.data.ratings': 5, 'perf.data.path': 4, 'perf.data.extract': 4, 'perf.data.reconcile': 5, 'perf.data.corrections': 4, 'perf.data.average': 4, 'perf.data.summary': 4, 'perf.data.mix': 5, 'perf.data.blindspot': 5 },
+    parts: { 'perf.data.record': ['rows', 'one', 'fields'], 'perf.data.routine': ['existing', 'few', 'reasons', 'trial', 'back'], 'perf.data.method': ['ways', 'sample', 'precision', 'stop'], 'perf.data.burden': ['stays', 'who', 'fear', 'drop'], 'perf.data.error': ['ways', 'more', 'spots'], 'perf.data.twoway': ['back', 'missing', 'lean', 'again'], 'perf.data.goodenough': ['beside', 'choices', 'note', 'engineer', 'five'], 'perf.data.ratings': ['judged', 'scorer', 'silent', 'talk'], 'perf.data.path': ['steps', 'loss', 'walk'], 'perf.data.extract': ['ask', 'total', 'edges', 'original'], 'perf.data.reconcile': ['side', 'piles', 'leads', 'excel', 'gap'], 'perf.data.corrections': ['normal', 'rules', 'trace', 'justfix'], 'perf.data.average': ['onenumber', 'shapes', 'median'], 'perf.data.summary': ['three', 'open', 'pair'], 'perf.data.mix': ['paradox', 'mix', 'average', 'show'], 'perf.data.blindspot': ['rare', 'worst', 'swap', 'both'] } },
   { id: 'perf.variation', subject: 'perf', track: 'data', level: 2, coming: true, title: { en: 'Variation and decisions', nl: 'Spreiding en besluiten' }, blurb: { en: 'Tell a real change from ordinary ups and downs, compare teams fairly and decide what a figure asks you to do.', nl: 'Een echte verandering onderscheiden van gewone schommeling, teams eerlijk vergelijken en besluiten wat een cijfer van je vraagt.' },
     comingTopics: [
       { id: 'signal', title: { en: 'Signal and noise', nl: 'Signaal en ruis' } },
