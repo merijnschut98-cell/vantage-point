@@ -21,8 +21,8 @@ export default {
       3: L(
         ['Kiezen of een cijfer om te leren of om te oordelen is, en zien wanneer het werk zelf lijdt.'],
         ['Choose whether a number is for learning or for judging, and see when the work itself suffers.'],
-        ['Minder meldingen betekent minder problemen', 'Eerlijker vergelijken maakt een bonus op meldingen goed', 'Eén cijfer kan vanzelf beide toepassingen dienen'],
-        ['Fewer reports means fewer problems', 'A fairer comparison makes a bonus on reports fine', 'One number can serve both uses by itself'],
+        ['Minder meldingen betekent minder problemen', 'Eerlijker vergelijken maakt een bonus op meldingen goed', 'Eén cijfer kan vanzelf beide toepassingen dienen', '“Alleen om te leren” mag je zeggen, ook als het cijfer later meetelt'],
+        ['Fewer reports means fewer problems', 'A fairer comparison makes a bonus on reports fine', 'One number can serve both uses by itself', 'You may say “only to learn from”, even if the number counts later'],
       ),
       4: L(
         ['Een cijfer invoeren met de uitvoerders, een proef, een einddatum en een stopregel.'],

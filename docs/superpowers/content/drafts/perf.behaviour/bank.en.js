@@ -9,7 +9,7 @@ export default {
         lesson: 'perf.behaviour.attention',
         quote: 'People do their jobs and follow what management seems to care about.'
       },
-      q: 'A hotel has started counting rooms cleaned per shift. Room attendant Fatou no longer reports broken lamps. Her boss thinks she is playing the count. What do you say?',
+      q: 'A hotel has started counting rooms cleaned per shift. Since then Fatou, who cleans there, no longer reports broken lamps. Her boss thinks she is playing the count. What do you say?',
       options: [
         '“She is playing with the number. Take it up with her privately, soon.”',
         '“She has had too little explanation of how the count works.”',
@@ -27,15 +27,15 @@ export default {
         lesson: 'perf.behaviour.attention',
         quote: 'That a number without money pulls attention too is plausible, but less well proven.'
       },
-      q: 'The boss of a laundry asks: “Is it proven that a number with no money on it changes behaviour too?” What is the honest answer?',
+      q: 'A laundry wants folded sheets per hour on the board, with no money on it. The boss says: “So nothing will change, right?” What do you answer?',
       options: [
-        '“It is plausible. The strongest research is on work with money on it.”',
-        '“Yes, much research shows it just as firmly as it does for money.”',
-        '“No, without money little changes in what people actually do.”',
-        '“No, a number has no effect until a penalty hangs on it.”'
+        '“Something may well shift, though that is less well proven.”',
+        '“Right, without money nothing happens, so put it up if you like.”',
+        '“Something is sure to shift, as that is proven without money too.”',
+        '“Probably not, though this is less well studied without money.”'
       ],
-      answer: '“It is plausible. The strongest research is on work with money on it.”',
-      why: 'It can happen, but it need not. The strongest research is about work where money hangs on a result; without money the evidence is weaker.'
+      answer: '“Something may well shift, though that is less well proven.”',
+      why: 'Attention can shift without money too, but it need not: the strongest research is on work with money on it. “Nothing” and “sure” both claim more than you know.'
     },
     {
       id: 'b3',
@@ -45,15 +45,15 @@ export default {
         lesson: 'perf.behaviour.attention',
         quote: 'If you can do without it, fine. If you cannot, agree how you will keep an eye on it.'
       },
-      q: 'A print shop is going to count print orders per day. What may be left undone is sorting the old proofs. The boss says: “That can easily wait a month.” What do you advise?',
+      q: 'A print shop is going to count orders per day. The printers expect less time for two things: sorting old proofs and reporting that ink is running low. The boss can do without the first, not the second. What do you advise?',
       options: [
-        'First bring in a second number for the old proofs',
-        'Put off the counting until the old proofs have been sorted',
-        'Ask the printers to keep the proofs in order in between',
-        'Just start: if you can do without this, that is fine'
+        'Start, and agree how you will keep an eye on the ink reports',
+        'Hold off counting orders until someone else has taken over those two tasks',
+        'Start, and put a separate number on the board for those two tasks',
+        'Start, as the printers know that reporting ink is part of the job'
       ],
-      answer: 'Just start: if you can do without this, that is fine',
-      why: 'You ask beforehand what will get less time, and here it can be missed. Then you need not set anything against it.'
+      answer: 'Start, and agree how you will keep an eye on the ink reports',
+      why: 'What you can do without, you let go. For what you cannot, you agree how to keep an eye on it. Sometimes looking yourself is enough.'
     },
     {
       id: 'b4',
@@ -67,7 +67,7 @@ export default {
       options: [
         'Put the number of pots per worker side by side and compare',
         'Walk along for a morning and see what is now left undone',
-        'Ask the boss whether the rise is big enough for him',
+        'Check in the system whether the number of pots keeps rising',
         'Wait until a customer comes to complain about sick plants'
       ],
       answer: 'Walk along for a morning and see what is now left undone',
@@ -81,7 +81,7 @@ export default {
         lesson: 'perf.behaviour.gaming',
         quote: 'cherry-picking, doing the easy jobs to hit a count and leaving the hard ones'
       },
-      q: 'A housing association wants 90% of repairs done within ten days. After a month it is 93%, yet tenants complain more. Fitters do the quick jobs first to meet the deadline. Which extra number shows what is left waiting?',
+      q: 'A housing association wants 90% of repairs done within ten days. It manages that, yet tenants complain more: fitters do the quick jobs first. Which extra number shows what is left waiting?',
       options: [
         'The number of repair requests coming in per month',
         'The age of the oldest repair that is still open',
@@ -103,7 +103,7 @@ export default {
       options: [
         'The number of discharges before 10:00 rose by a third',
         'Wards ask for the reward to be given at weekends too',
-        'The number for average length of stay fell by half a day',
+        'Patients now stay on the ward half a day less on average',
         'More patients are back on the ward again within a week'
       ],
       answer: 'More patients are back on the ward again within a week',
@@ -115,18 +115,18 @@ export default {
       level: 2,
       source: {
         lesson: 'perf.behaviour.gaming',
-        quote: 'Watch too for a pile-up just above the threshold, the line between red and green.'
+        quote: 'Shifting work or faults just outside the measured period'
       },
       chart: 'perf.behaviour.test.chats',
-      q: 'A help desk has to answer 80% of chats in time each day. The chart counts the days per score over half a year. What do you say to the team leader?',
+      q: 'A help desk has to answer 80% of chats in time each day. The chart counts the days per score. Which explanation fits this picture best?',
       options: [
-        '“This is a warning sign. Ask how the crew gets to the 80.”',
-        '“This proves the number is being faked. Report it to the owner.”',
-        '“Most days reach the 80, so the crew is simply doing well.”',
-        '“Move the threshold to 82 and that tall column will vanish.”'
+        'On busy days the chats are taken in order of arrival',
+        'A new search tool has lately made every answer a bit quicker',
+        'On quiet days there is usually a bit more time for a chat',
+        'If a day falls just short, hard chats only count the next day'
       ],
-      answer: '“This is a warning sign. Ask how the crew gets to the 80.”',
-      why: 'There is hardly anything just below the threshold and a great deal on it: that points to steering on the line. It is not proof yet, so you ask without blame how the score comes about.'
+      answer: 'If a day falls just short, hard chats only count the next day',
+      why: 'There are few days just under 80 and many on it. That fits something that only happens when 80 is just out of reach. The other three do not explain a gap right under the line. It is still a hunch: go and ask.'
     },
     {
       id: 'b8',
@@ -153,7 +153,7 @@ export default {
       q: 'A builder wants foremen to report faults they find themselves at once. The director proposes a quarterly bonus for the site with the fewest reports. Which reaction fits best?',
       options: [
         '“Compare per 1,000 hours worked, and then the bonus is fair.”',
-        '“Good idea, then foremen will watch their own work more closely.”',
+        '“Good idea, and thank the winning site in the meeting too.”',
         '“No bonus on few reports. Thank people and learn from the faults.”',
         '“No bonus, but a league table, so that sites can compare.”'
       ],
@@ -172,7 +172,7 @@ export default {
       options: [
         'Faults get fixed faster and the customer reports lag behind',
         'The number falls under pressure: bugs get closed without a fix',
-        'The bug count runs ahead, so complaints will fall next quarter',
+        'Customers report faults more often now, so there seem to be more',
         'The developers lack training in how to repair faults properly'
       ],
       answer: 'The number falls under pressure: bugs get closed without a fix',
@@ -190,13 +190,13 @@ export default {
       q: 'A school board gives teachers extra pay by the pass rate. It rises from 78% to 91%. What is the best evidence that the work itself got worse too?',
       options: [
         'Teachers say they give less time to topics outside the exam',
-        'On an independent test of the whole subject they score higher',
+        'The pass rate here rose much faster than in the rest of the country',
         'The exam turned out a bit easier across the country this year',
-        'On an independent test of the whole subject pupils score lower'
+        'On an independent test pupils now score lower than they used to'
       ],
-      answer: 'On an independent test of the whole subject pupils score lower',
+      answer: 'On an independent test pupils now score lower than they used to',
       close: 'Teachers say they give less time to topics outside the exam',
-      why: 'Campbell predicts that the work itself gets distorted too. Lower scores on the whole subject show that pupils learned less while the number rose. What teachers say points the same way, but does not yet show what it does to pupils.'
+      why: 'Campbell predicts that the work itself gets distorted too. Lower scores on an independent test show that pupils learned less while the number rose. What teachers say points the same way, but does not yet show what it does to pupils.'
     },
     {
       id: 'b12',
@@ -209,13 +209,28 @@ export default {
       chart: 'perf.behaviour.test.buses',
       q: 'A bus company now ranks drivers by the number of defects they report, the fewest on top. The garage boss shows you these figures. What do you say?',
       options: [
-        '“There may be less reporting. Ask what a report now costs.”',
+        '“There may be less reporting. Ask what reporting is like now.”',
         '“The buses are probably better: there are fewer defects.”',
         '“The garage may be repairing worse. Start with the mechanics.”',
         '“A bonus for drivers who keep reporting may help here.”'
       ],
-      answer: '“There may be less reporting. Ask what a report now costs.”',
+      answer: '“There may be less reporting. Ask what reporting is like now.”',
       why: 'Fewer reports and more breakdowns together point to silence more than to better buses. The ranking makes reporting costly, so that is what you ask about. A bonus on reports turns it into a new contest.'
+    },
+    {
+      id: 'b37',
+      topic: 'target',
+      level: 3,
+      source: { lesson: 'perf.behaviour.campbell', quote: 'Say it only if it is true' },
+      q: 'A workshop boss asks you to tell the welders that the weld faults they find themselves are counted only to learn from. In January he wants them in the appraisal. What do you do?',
+      options: [
+        'Say it, and explain in January that the plans have changed',
+        'Do not say it, and ask whether it can truly stay out of appraisals',
+        'Say it, as the welders will then start on it more honestly',
+        'Say nothing about the purpose and simply have faults counted'
+      ],
+      answer: 'Do not say it, and ask whether it can truly stay out of appraisals',
+      why: 'You say “only to learn from” only if it is true. If the number ends up in the appraisal after all, nobody believes you next time. Saying nothing about the purpose hides the same thing.'
     },
     {
       id: 'b13',
@@ -227,13 +242,13 @@ export default {
       },
       q: 'A linen rental firm is going to trial counting folded sets per hour, per crew. The fear is that stains get missed. Which stop rule can you best use?',
       options: [
-        'If the team leader feels that stains are being missed, he stops it',
-        'If more than 1 set in 20 comes back stained, the team leader stops it',
-        'If the number of sets per hour is still too low after six weeks, he stops it',
-        'After six weeks crew and leader look together at whether to go on'
+        'If the team leader thinks too many stains are missed, he stops the trial',
+        'If sets per hour have not risen after two weeks, the team leader stops the trial',
+        'If more than 1 set in 20 comes back stained, the team leader stops the trial',
+        'If complaints about stains come in, crew and leader discuss them after six weeks'
       ],
-      answer: 'If more than 1 set in 20 comes back stained, the team leader stops it',
-      why: 'A stop rule names something you can observe, known beforehand, and who decides. A feeling can be argued over afterwards, a low count does not guard against stains, and the fixed date is the end date.'
+      answer: 'If more than 1 set in 20 comes back stained, the team leader stops the trial',
+      why: 'A stop rule names something you can observe, known beforehand, and who decides. “Too many” can be argued over afterwards, the count per hour does not guard against stains, and talking only after six weeks is not stopping early.'
     },
     {
       id: 'b14',
@@ -282,12 +297,12 @@ export default {
       },
       q: 'A client read about the windscreen company: “Piece rate gave 44% more. So my present crew will soon do 44% more.” What do you say?',
       options: [
-        '“Don’t count on it: about half came from different people.”',
+        '“Don’t count on it: about half came from a change in who worked.”',
         '“That holds, as long as you pick work that is easy to count.”',
         '“Count on more, as money works harder with a settled crew.”',
         '“That figure says nothing, as piece rate lowers quality.”'
       ],
-      answer: '“Don’t count on it: about half came from different people.”',
+      answer: '“Don’t count on it: about half came from a change in who worked.”',
       why: 'In that study about half of the rise came from more able people joining and staying. With the same crew you cannot expect that part.'
     },
     {
@@ -296,24 +311,24 @@ export default {
       level: 1,
       source: {
         lesson: 'perf.behaviour.fine',
-        quote: 'Whether the employer may collect money is a question for HR, the personnel department.'
+        quote: 'whoever fitted a windscreen badly had to redo it in his own time'
       },
-      q: 'A team leader wants latecomers at the morning stand-up to put a euro in a jar. He asks you whether that is allowed. What do you answer?',
+      q: 'A builder wants to pay carpenters per door fitted. He points to the success at the windscreen company. Which question helps most to see whether that applies here?',
       options: [
-        '“Yes, for such a small sum you can decide that yourself.”',
-        '“No, a fine backfires, so do not even start on it.”',
-        '“If the crew agrees to the fine, you need not check anything.”',
-        '“HR knows that. Ask them before you announce it.”'
+        'Who redoes a crooked door, and in whose time is that done?',
+        'Do the carpenters think the sum per door is high enough?',
+        'How many doors does the fastest carpenter now fit in a day?',
+        'Do other builders in the area already pay per door as well?'
       ],
-      answer: '“HR knows that. Ask them before you announce it.”',
-      why: 'Whether an employer may collect money is not for you or the team leader to say, not for a small sum and not when the crew joins in. HR knows what is allowed.'
+      answer: 'Who redoes a crooked door, and in whose time is that done?',
+      why: 'With the windscreens the work was easy to count, and whoever fitted one badly redid it in their own time. Where quality is not guarded like that, you cannot expect the same result.'
     },
     {
       id: 'b18',
       topic: 'reward',
       level: 2,
       source: { lesson: 'perf.behaviour.bonusread', quote: 'For a crew well above it, it does not.' },
-      q: 'An installation crew gets a fixed sum for 40 meters fitted in a month, all or nothing. On the 24th they stand at 46. What does the scheme still do now?',
+      q: 'An installation crew gets a fixed sum for 40 smart meters fitted in a month, else nothing. On the 24th they stand at 46. What does the scheme still do now?',
       options: [
         'A lot: the crew wants to end the month as high as it can',
         'Little: one more meter brings no extra money this month',
@@ -337,9 +352,9 @@ export default {
         'Ask the manager whether the crew can steer the delivery time',
         'Suggest that the manager raises the sum as a stronger push',
         'Ask the carrier whether it wants to share in the bonus too',
-        'Ask the bakers what decides delivery time in an ordinary week'
+        'Ask the bakers what makes the bread arrive late at times'
       ],
-      answer: 'Ask the bakers what decides delivery time in an ordinary week',
+      answer: 'Ask the bakers what makes the bread arrive late at times',
       close: 'Ask the manager whether the crew can steer the delivery time',
       why: 'First you hear what the bakers themselves can steer, such as having the load ready on time. If it turns out to come mostly from outside, you tell the manager. Asking the manager makes sense, but the bakers know better what decides the time.'
     },
@@ -355,7 +370,7 @@ export default {
       options: [
         '“It is a hunch from the rule. Let’s go and look first.”',
         '“Do it quickly, then it stops before the month is over.”',
-        '“Take it up with one person first, that hurts people less.”',
+        '“It is a hunch from the rule. Change the limit right away.”',
         '“Wait until the quarter ends and you’ll see it in the figures.”'
       ],
       answer: '“It is a hunch from the rule. Let’s go and look first.”',
@@ -369,15 +384,15 @@ export default {
         lesson: 'perf.behaviour.recognise',
         quote: 'If you solve something, say it happened because they reported it.'
       },
-      q: 'A packing crew complained about a label printer that kept jamming. The manager has replaced it. What do you advise him to say with it?',
+      q: 'A packing crew often reported that the sealing machine kept jamming. The manager has had it replaced and asks you what he had best say with it. What do you advise?',
       options: [
-        '“See how well I look after this department of mine?”',
-        '“You reported it, and that is why there is a new one.”',
-        '“Now we expect a higher number of boxes per hour as well.”',
-        '“Nothing, a new printer speaks for itself well enough.”'
+        '“With this new machine the backlog can now go quickly.”',
+        '“Management invests in you, and that may well be said.”',
+        '“The maintenance team saw that the old one was worn out.”',
+        '“You kept on reporting it, so now there is another one.”'
       ],
-      answer: '“You reported it, and that is why there is a new one.”',
-      why: 'This way people see that reporting gets results. The other lines turn it into self-praise or a demand, or leave the crew guessing why the printer came.'
+      answer: '“You kept on reporting it, so now there is another one.”',
+      why: 'This way people see that reporting gets results. The other lines turn it into a demand or self-praise, or give the credit to someone else.'
     },
     {
       id: 'b22',
@@ -390,7 +405,7 @@ export default {
       q: 'A clinic wants to pay cleaners per room cleaned, to get fewer infections. What does the pattern from the research predict?',
       options: [
         'It drives cleaner rooms, as money makes people more careful',
-        'It does nothing, as cleaning is work without much enjoyment',
+        'It does little, as enjoyment of work weighs most in cleaning',
         'It mostly drives more rooms, not by itself cleaner rooms',
         'It lowers quality, as money and enjoyment must clash'
       ],
@@ -407,12 +422,12 @@ export default {
       },
       q: 'A sweet factory paid a cash bonus for a month. Since it stopped, output has been lower than before the bonus. The manager says: “They’ve got lazy.” What do you say?',
       options: [
-        '“It may also be the stopping; that has been seen elsewhere.”',
+        '“It may also be the stopping. In one factory it was.”',
         '“True, after a bonus people usually put in rather less effort.”',
         '“Perhaps the bonus was too low; a higher one brings it back.”',
         '“It can’t be the bonus, as that ended a while ago now.”'
       ],
-      answer: '“It may also be the stopping; that has been seen elsewhere.”',
+      answer: '“It may also be the stopping. In one factory it was.”',
       why: 'In one factory output fell below the old level after a one-day cash reward. That fits here, though it proves nothing about this crew. “Lazy” is a verdict reached without asking anything.'
     },
     {
@@ -429,7 +444,7 @@ export default {
         [ 'The employer and HR', 'Decide on pay' ],
         [ 'Collective agreement and works council', 'Can set limits to what is allowed' ],
         [ 'You as the consultant', 'Say how sound the number is' ],
-        [ 'Your own project lead', 'Is asked whether this is in your assignment' ]
+        [ 'Your own project lead', 'Helps when you doubt your assignment' ]
       ],
       why: 'Pay belongs to the employer and HR, within limits. You bring knowledge of the number, and doubts about your assignment go to your project lead.'
     },
@@ -464,12 +479,12 @@ export default {
       q: 'A welder does not report a measurement that is off. Your colleague says: “Research shows people mostly stay silent out of fear, so he is afraid.” What do you say?',
       options: [
         '“Then we reassure him, as fear is usually the reason.”',
-        '“A skilled worker is not afraid, so something else is behind it.”',
+        '“A skilled worker is not easily afraid, so he has given up.”',
         '“Then his boss should promise that nobody will get angry.”',
         '“That says what is common, not what holds him back. Ask him.”'
       ],
       answer: '“That says what is common, not what holds him back. Ask him.”',
-      why: 'A small study says what is common, not what holds this welder back. He may also have given up, want to spare someone, or want to put it right himself first.'
+      why: 'It was a small interview study: it says what was named often there, not what holds this welder back. He may also have given up, want to spare someone, or want to put it right himself first.'
     },
     {
       id: 'b27',
@@ -480,16 +495,16 @@ export default {
         quote: 'Giving up is only helped by something happening, and by you reporting that back.'
       },
       kind: 'best',
-      q: 'A cheese maker says: “I’ve reported that cold store door so often, I won’t raise it again.” What is the best next step?',
+      q: 'A cheese maker says: “I’ve been reporting for months that the plan arrives late. I never hear anything back. I won’t raise it again.” What is the best next step?',
       options: [
-        'Find out what happened to his report and let him hear it',
-        'Ask him what happened the last time that he raised it',
+        'Find out what happened to his reports and let him hear it',
         'Assure him that nobody holds it against him to report it',
-        'Ask him to put the door on the form one more time'
+        'Ask him to report it one more time, now on the form',
+        'Ask him who he reported it to the last time that he did'
       ],
-      answer: 'Find out what happened to his report and let him hear it',
-      close: 'Ask him what happened the last time that he raised it',
-      why: 'He has given up: only seeing that something happens helps. Asking about last time is a good start, but changes nothing by itself. Reassurance fits fear.'
+      answer: 'Find out what happened to his reports and let him hear it',
+      close: 'Ask him who he reported it to the last time that he did',
+      why: 'He has given up: only seeing that something happens, and hearing about it, helps. Reassurance fits fear, and reporting again without an answer changes nothing. Asking who he told helps you look, but changes nothing by itself.'
     },
     {
       id: 'b28',
@@ -503,9 +518,9 @@ export default {
       q: 'Draughtsman Ruud is keeping a late drawing to himself for now, to finish it first. What can you, as a consultant, do yourself? Choose every correct answer.',
       options: [
         'Ask him in private what makes it hard to say',
-        'Decide yourself that the customer must be phoned now',
+        'Tell the team leader yourself that the drawing will be late',
         'Look together at what the team leader needs to know',
-        'Change the planning without going through the team leader',
+        'Work on with him and report it when it is finished',
         'Go along when he tells the team leader'
       ],
       answers: [
@@ -513,7 +528,7 @@ export default {
         'Look together at what the team leader needs to know',
         'Go along when he tells the team leader'
       ],
-      why: 'You can ask, think along and go with him. The customer and the planning are not yours to decide; that takes over his work and the team leader’s.'
+      why: 'You can ask, think along and go with him. Reporting it yourself takes over his decision, and waiting until the drawing is done costs time in which the team leader could still have acted.'
     },
     {
       id: 'b29',
@@ -526,11 +541,11 @@ export default {
       q: 'You ask a lift mechanic: “What could stop Friday’s inspection?” He looks ahead and says nothing. What do you do?',
       options: [
         'Say: “Good, then it is ready for Friday.”',
-        'Wait a little longer and let him think in peace',
+        'Say nothing and wait for him to answer',
         'Ask: “But apart from that it is going well, isn’t it?”',
         'Guess for him: “Is it the planning of the work?”'
       ],
-      answer: 'Wait a little longer and let him think in peace',
+      answer: 'Say nothing and wait for him to answer',
       why: 'Silence is part of an open question. If you fill it with a conclusion, a yes-question or your own guess, you do not hear his answer.'
     },
     {
@@ -549,7 +564,7 @@ export default {
         'Put that question to the whole crew at once, so it is less personal'
       ],
       answer: 'Ask about ordinary worries, such as what is awkward about that list',
-      why: 'Assuming a problem helps, but a question that sounds like an accusation, or asks about something rare, makes you less welcome. So ask about ordinary worries.'
+      why: 'Assuming a problem helps, but this question is about what someone does wrong themselves and sounds like an accusation. So ask about ordinary worries.'
     },
     {
       id: 'b31',
@@ -557,22 +572,17 @@ export default {
       level: 2,
       source: {
         lesson: 'perf.behaviour.askred',
-        quote: 'Then you say three things: what happens now, who will hear it from you and when he hears back.'
+        quote: 'what happens now, who will hear it from you and when he hears back. And then you do it.'
       },
-      kind: 'all',
-      q: 'A forklift driver tells you that a load for this afternoon is damaged. You have thanked him. Which lines belong now? Choose every correct answer.',
+      q: 'You promised a forklift driver to tell him at eleven how things stand with his damaged load. It is nearly eleven and nothing has been decided. What do you do?',
       options: [
-        '“Why was this problem not reported sooner?”',
-        '“I’m going to the dispatch supervisor now.”',
-        '“It’ll be fine, don’t worry about it.”',
-        '“At two you’ll hear from me how things stand.”',
-        '“I’ll decide myself whether the load still goes.”'
+        'Wait until there is a decision, so he hears the full story',
+        'Cut the knot yourself, so you have something at eleven',
+        'Ask him to go and check with the team leader himself',
+        'Go to him at eleven and say that there is no decision yet'
       ],
-      answers: [
-        '“I’m going to the dispatch supervisor now.”',
-        '“At two you’ll hear from me how things stand.”'
-      ],
-      why: 'He hears what happens, who is told and when you will be back. A reproach or a soothing word does not say that, and the load is not yours to decide on.'
+      answer: 'Go to him at eleven and say that there is no decision yet',
+      why: 'You said when he would hear something, so you come back then, news or not. Deciding is not yours, and handing the question back breaks your promise.'
     },
     {
       id: 'b32',
@@ -586,7 +596,7 @@ export default {
       options: [
         'To the supervisor on the floor, who needs to hear about this',
         'To the client’s director, because he is that man’s boss',
-        'To nobody: as a guest at a client you sort it out yourself',
+        'To a colleague at the client, asking to keep it quiet',
         'To your project lead or your own firm’s confidential adviser'
       ],
       answer: 'To your project lead or your own firm’s confidential adviser',
@@ -603,12 +613,12 @@ export default {
       q: 'Acid is leaking from a drum across the floor. Operator Milan says: “I’ll throw a cloth on it, no need to tell anyone.” What do you do?',
       options: [
         'Help him to stop the leak first and then report it together',
-        'Alert first aid and supervisor, clear the area and tell him',
+        'Keep him and others away and alert first aid and supervisor',
         'First phone your own project lead and wait for what he says',
         'First ask him whether his name may go with the report'
       ],
-      answer: 'Alert first aid and supervisor, clear the area and tell him',
-      why: 'This is an emergency: someone can get hurt. Alerting and keeping people away come first, and you tell Milan you are doing it. Repairing, waiting or talking about his name first costs time.'
+      answer: 'Keep him and others away and alert first aid and supervisor',
+      why: 'This is an emergency: someone can get hurt. Milan too keeps away, cloth and all, and so do you. Tell him you are raising the alarm. Repairing, waiting or talking about his name first costs time.'
     },
     {
       id: 'b34',
@@ -622,10 +632,10 @@ export default {
       q: 'On Monday you start at a new client. Which questions do you ask beforehand, so you know where to take news you hear? Choose every correct answer.',
       options: [
         'Whom do I tell if I see danger?',
-        'Who calls in sick most often here?',
+        'Which figure is red most often here?',
         'Where does a suspicion of fraud go?',
         'Who is the confidential adviser at this client?',
-        'Who in the team complains most about the boss?',
+        'Who at the client is in charge of my planning?',
         'Who is the confidential adviser at my own firm?'
       ],
       answers: [
@@ -634,7 +644,7 @@ export default {
         'Who is the confidential adviser at this client?',
         'Who is the confidential adviser at my own firm?'
       ],
-      why: 'It is about the routes for danger, fraud and harassment, at the client and at your own firm. Who is off sick or complains is news about people that you do not collect.'
+      why: 'It is about the routes for danger, fraud and unwanted behaviour, at the client and at your own firm. Questions about red figures or your planning are fine, but they show no route for news you hear.'
     },
     {
       id: 'b35',
@@ -642,17 +652,17 @@ export default {
       level: 4,
       source: {
         lesson: 'perf.behaviour.blame',
-        quote: 'If you may, ask your project lead to raise it with the client, without the name.'
+        quote: 'start with one team and a leader who says beforehand what happens at red'
       },
-      q: 'Team leader Sara gets told off at each red figure. She lets you pass on how her boss reacts, without her name. She is the only team leader there. What do you tell her first?',
+      q: 'At a firm that punishes red, a team leader wants to start with one crew: the reason next to each missed day, who helps, and a look back after six weeks. What is mainly missing?',
       options: [
-        '“Even without your name, he may guess it came from you.”',
-        '“Without your name, he will not find out that it was you.”',
-        '“I’ll take it up with him myself, so that you stay out of it.”',
-        '“Go ahead and promise your crew that red has no more consequences.”'
+        'That a missed day is traced right down to its cause',
+        'That he says first that nobody is taken to task in the group',
+        'That the other crews see the board and can learn from it',
+        'That a limit is set on the number of red days per week'
       ],
-      answer: '“Even without your name, he may guess it came from you.”',
-      why: 'She has to be able to choose knowing what to expect. You do not confront the boss yourself, that goes through your project lead, and a promise her boss can break is one she had better not make.'
+      answer: 'That he says first that nobody is taken to task in the group',
+      why: 'Without that statement the crew does not know whether reporting is safe. One missed day starts no search, letting other crews watch makes it a pillory, and a limit on red mainly teaches people to write green.'
     },
     {
       id: 'b36',
@@ -662,14 +672,14 @@ export default {
         lesson: 'perf.behaviour.blame',
         quote: 'with no chart with limits, or fewer than about ten points in it, it is too early to tell'
       },
-      q: 'A packing crew’s weekly figure is red. It is usually good enough, there is no action line and you have seven weeks of points. The boss wants a cause from each shift leader. What do you advise?',
+      q: 'A packing crew’s weekly figure is red. It is usually good enough, there is no action line and there are seven weeks of points. The boss wants a cause from each shift leader. What do you advise?',
       options: [
         'Let the shift leaders find the cause, so they learn from the red',
         'Start an improvement project, as red calls for a lasting fix',
-        'Note that it is too early for a signal and arrange the chart',
+        'Note the week and seek no cause yet; there are too few points',
         'Turn the week green with a note, so that calm is kept'
       ],
-      answer: 'Note that it is too early for a signal and arrange the chart',
+      answer: 'Note the week and seek no cause yet; there are too few points',
       why: 'With seven points you cannot say whether this is more than ordinary variation, and the level is good enough. Demanding a cause turns it into an interrogation; colouring red green hides it.'
     },
   ],
