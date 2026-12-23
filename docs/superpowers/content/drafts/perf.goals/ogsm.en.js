@@ -10,7 +10,7 @@ export default {
       pre: [
         {
           q: 'A page has four headings: Objective, Goals, Strategies and Measures. What belongs under Goals?',
-          options: ['A sentence on where the plant wants to stand', 'Numbers that show whether that was reached', 'The choices on how the plant will get there', 'The actions, with a name and a date for each'],
+          options: ['A sentence on where the plant wants to stand', 'Numbers that show whether that was reached', 'The choices on how the plant will get there', 'The actions, with names and dates added'],
           answer: 'Numbers that show whether that was reached',
           why: 'The Objective says it in words. The Goals translate those words into numbers you can check.',
         },
@@ -92,16 +92,18 @@ export default {
           why: 'O says what we want, G how we know, S which way we go and M who does what.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Which line works best as the Objective of a plant’s page?',
           kind: 'best',
-          options: ['Deliver 92% of all orders on the promised day in December', 'Be the supplier customers trust to deliver as was agreed', 'Buy a new machine and train every operator in using it', 'Carry on with our daily work as well as we can manage'],
+          options: ['Deliver 92% of orders on the promised day in December', 'Be the supplier customers trust to deliver as was agreed', 'Buy a new machine and train the operators in using it', 'Carry on with our daily work as well as we can manage'],
           answer: 'Be the supplier customers trust to deliver as was agreed',
-          close: 'Deliver 92% of all orders on the promised day in December',
+          close: 'Deliver 92% of orders on the promised day in December',
           why: 'The Objective states the direction in words. The percentage is useful, but it belongs under Goals.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Which line is a Strategy in the OGSM sense?',
-          options: ['Make sure that we deliver good quality to every customer', 'Raise orders on time from 82% to 92% by next December', 'Win on reliable delivery rather than on the lowest price', 'Hold the planning meeting every Monday at eight o’clock'],
+          options: ['Make sure that we deliver good quality to our customers', 'Raise orders on time from 82% to 92% by next December', 'Win on reliable delivery rather than on the lowest price', 'Hold the planning meeting on Monday mornings at eight'],
           answer: 'Win on reliable delivery rather than on the lowest price',
           why: 'It picks one route over another that a sensible firm could also take.',
         },
@@ -119,15 +121,17 @@ export default {
       ],
       practice: [
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Which lines could stand under Goals? Choose all correct answers.',
           kind: 'all',
-          options: ['Scrap from 5% to 3% of parts by December', 'Complaints from 30 to 15 a month by June', 'Be the most reliable plant in the region', 'Start a training course for all operators', 'Improve delivery as much as we possibly can'],
+          options: ['Scrap from 5% to 3% of parts by December', 'Start a training course for the operators', 'Complaints from 30 to 15 a month by June', 'Be the most reliable plant in the region', 'Improve delivery as much as we possibly can'],
           answers: ['Scrap from 5% to 3% of parts by December', 'Complaints from 30 to 15 a month by June'],
           why: 'A Goal has a number and a date. The others are a direction, an action and a wish.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'A page lists “work safely” as a Strategy. Why does the authors’ test reject it?',
-          options: ['It has no number, so it cannot be put on the page', 'Nobody would pick the opposite, so it chooses nothing', 'Safety is a daily KPI, so it may never be on the page', 'It is too short to tell the operators what they must do'],
+          options: ['It has no number, so it cannot be put on the page', 'Nobody would pick the opposite, so it chooses nothing', 'Safety is a daily KPI, so it does not belong on the page', 'It is too short to tell the operators what they must do'],
           answer: 'Nobody would pick the opposite, so it chooses nothing',
           why: 'Strategies need no number. They need a real alternative.',
         },
@@ -213,7 +217,7 @@ export default {
           id: 'number',
           title: 'A number per strategy',
           teach: [
-            'Give each Strategy at least one dashboard number of its own. Pick one that moves before the Goal does, so you learn early whether the route works. The KPI module teaches how to choose such leading numbers.\n\nIf no number can be found, the Strategy is probably still too vague.',
+            'Give each Strategy at least one dashboard number of its own. Pick one that moves before the Goal does, so you learn early whether the route works. The module Indicators that steer teaches how to choose such leading numbers.\n\nIf no number can be found, the Strategy is probably still too vague.',
           ],
           why: [
             'A Goal such as yearly complaints reacts late. A number close to the Strategy tells you within weeks, when changing course is still cheap.',
@@ -227,7 +231,7 @@ export default {
           id: 'actions',
           title: 'The action plan underneath',
           teach: [
-            'Under each Strategy, write the actions: what, who and by when. We advise one name per action, not a department.\n\nAt each review ask two questions. Is the action done? Did the dashboard number move? Done but no movement means the action or the Strategy needs another look.',
+            'Under each Strategy, write the action plan: what, who and by when. We advise one name per action, not a department.\n\nAt each review ask two questions. Is the action done? Did the dashboard number move? Done but no movement means the action or the Strategy needs another look.',
           ],
           why: [
             'A shared action is easy to assume someone else does. Keeping the two questions apart stops a finished to-do list from passing as success.',
@@ -259,6 +263,7 @@ export default {
       said: 'What you hear in projects: “If this action is done and the number stays put, what do we change?”',
       recall: [
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'The Objective reads “a plant where people want to work”. What is the best way to find its Goals?',
           kind: 'best',
           options: ['Copy the Goals that another plant in the group has written', 'List the running projects and count how many are finished', 'Ask how you would see it, then choose a few dated figures', 'Leave it in words, since a wish like this cannot be counted'],
@@ -269,14 +274,15 @@ export default {
         {
           q: 'A team has nine good Strategies and wants them all. What is the best next step?',
           kind: 'best',
-          options: ['Keep all nine and give each one a smaller budget', 'Choose a few and write down which ones are dropped', 'Merge them into three headings with all nine below', 'Let the manager pick in private and send the page'],
+          options: ['Keep the nine, with a smaller budget per Strategy', 'Choose a few and write down which ones are dropped', 'Merge them into three headings with the nine below', 'Let the manager pick in private and send the page'],
           answer: 'Choose a few and write down which ones are dropped',
-          close: 'Merge them into three headings with all nine below',
+          close: 'Merge them into three headings with the nine below',
           why: 'Headings make the page look shorter while the same work competes for the same hours.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Strategy: “prevent repeat faults”. Which dashboard number tells you soonest whether it works?',
-          options: ['Yearly complaints from all customers', 'Faults that return within a week', 'Maintenance budget spent this year', 'Number of meetings about the faults'],
+          options: ['Yearly complaints from customers', 'Faults that return within a week', 'Maintenance budget spent this year', 'Number of meetings about the faults'],
           answer: 'Faults that return within a week',
           why: 'It sits close to the Strategy and moves early. Meetings and spend show activity, not effect.',
         },
@@ -289,6 +295,7 @@ export default {
           why: 'Done actions without an effect are information about the route. More of the same assumes the route is right.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'How does a plant page connect to a maintenance page?',
           options: ['Maintenance copies the plant Objective and Goals word for word', 'Maintenance turns a route chosen by the plant into its own aim', 'Maintenance writes its page first and the plant adds it up', 'The two pages stay separate and meet in the yearly budget'],
           answer: 'Maintenance turns a route chosen by the plant into its own aim',
@@ -297,13 +304,15 @@ export default {
       ],
       practice: [
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Which belong to a Goal that is ready to use? Choose all correct answers.',
           kind: 'all',
-          options: ['The level as it is today', 'The level you want to reach', 'The date it should be met', 'All running projects', 'The last meeting’s minutes'],
+          options: ['The last meeting’s minutes', 'The level as it is today', 'The running projects', 'The level you want to reach', 'The date it should be met'],
           answers: ['The level as it is today', 'The level you want to reach', 'The date it should be met'],
           why: 'Start, end and date let anyone check it later.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Which is the clearest entry for a “no” list?',
           options: ['We will not waste money this year', 'We will not add a night shift this year', 'We will not forget about our customers', 'We will not accept poor work from anyone'],
           answer: 'We will not add a night shift this year',
@@ -358,7 +367,7 @@ export default {
       pre: [
         {
           q: 'A team has one stubborn fault and nobody knows the cause. Which page helps most to start?',
-          options: ['An OGSM, to set the direction for the team’s year', 'A strategy map, to link the aims of the firm', 'An A3, to work through that one problem in steps', 'A KPI board, to show the fault count every morning'],
+          options: ['An OGSM, to set the direction for the team’s year', 'A strategy map, to link the aims of the firm', 'An A3, to work through that one problem in steps', 'A KPI board, to show the daily fault count'],
           answer: 'An A3, to work through that one problem in steps',
           why: 'With an unknown cause, the first job is to find it. A plan of strategies would be guessing.',
         },
@@ -368,7 +377,7 @@ export default {
           id: 'three',
           title: 'Three one-pagers',
           teach: [
-            'An OGSM answers: what do we choose, and who does what? A strategy map (Kaplan and Norton, 2004) answers: how do our aims lead to one another, from people and process, via customers, up to money? The KPI module teaches it. A problem-solving A3 takes one problem: current state, target, causes, countermeasures, plan and follow-up.',
+            'An OGSM answers: what do we choose, and who does what? A strategy map (Kaplan and Norton, 2004) answers: how do our aims lead to one another, from people and process, via customers, up to money? The module Indicators that steer teaches the strategy map. A problem-solving A3 takes one problem: current state, target, causes, countermeasures, plan and follow-up.',
             'The X-matrix from the cascade topic is a fourth form. It links long-term and yearly objectives, priorities, figures and owners on one sheet, which suits a plant that already cascades across several departments.',
           ],
           why: [
@@ -399,7 +408,7 @@ export default {
           id: 'test',
           title: 'Test the page',
           teach: [
-            'Goal-setting research (Locke and Latham, 2002) finds that specific, difficult goals help when people are committed, able, and get feedback. So ask of each Goal: is it clear, do its people accept it, can they reach it, do they see progress?\n\nFor each Strategy: does a number move before the Goal does? Note that this research tested goals, not OGSM pages.',
+            'Goal-setting research (Locke and Latham, 2002) finds that specific, difficult goals help when there is commitment and people are able and get feedback. So ask of each Goal: is it clear, do its people accept it, can they reach it, do they see progress?\n\nFor each Strategy: does a number move before the Goal does? Note that this research tested goals, not OGSM pages.',
           ],
           why: [
             'A page can be complete in form and still fail on these points. They are where the evidence is stronger than for the page itself.',
@@ -435,7 +444,7 @@ export default {
         {
           q: 'Managers argue whether staff training really leads to fewer complaints. Which page fits the argument best?',
           kind: 'best',
-          options: ['An action plan, so the training gets a date and a name', 'A strategy map, to draw and test the assumed links', 'An OGSM, with both views listed as separate Strategies', 'A KPI board, to show the training hours every week'],
+          options: ['An action plan, so the training gets a date and a name', 'A strategy map, to draw and test the assumed links', 'An OGSM, with both views listed as separate Strategies', 'A KPI board, to show the training hours weekly'],
           answer: 'A strategy map, to draw and test the assumed links',
           close: 'An OGSM, with both views listed as separate Strategies',
           why: 'The open question is cause and effect. Listing both views on a plan leaves the argument where it was.',
@@ -443,20 +452,20 @@ export default {
         {
           q: 'A department of 50 asks for an OGSM. Its real trouble is one defect that keeps returning. What is the best advice?',
           kind: 'best',
-          options: ['“With 50 people an OGSM is the right size, so let’s fill it in.”', '“Work that defect through on an A3, whatever your headcount.”', '“Split into small teams and let each write its own OGSM.”', '“Draw a strategy map first, since the department is large.”'],
+          options: ['“With 50 people an OGSM is the right size, so let’s fill it in.”', '“Work that defect through on an A3, whatever your headcount.”', '“Split into small teams and let them write their own OGSMs.”', '“Draw a strategy map first, since the department is large.”'],
           answer: '“Work that defect through on an A3, whatever your headcount.”',
           close: '“With 50 people an OGSM is the right size, so let’s fill it in.”',
           why: 'The kind of question picks the page. Headcount alone does not.',
         },
         {
           q: 'A page has clear Goals and actions, but the team had no say and thinks the Goals are absurd. Which condition from goal-setting research is missing?',
-          options: ['Specific wording of each Goal', 'Acceptance of the Goal by the team', 'A deadline for each of the actions', 'A second number on the dashboard'],
+          options: ['Specific wording of the Goals', 'Acceptance of the Goal by the team', 'A deadline for the actions', 'A second number on the dashboard'],
           answer: 'Acceptance of the Goal by the team',
           why: 'Difficult goals help when people are committed to them. A clear number that nobody accepts does not give that.',
         },
         {
           q: 'A packing department chose “pack right the first time” as Strategy 2. Which figure belongs on its page?',
-          options: ['Every safety and quality figure the team already tracks', 'The count of damaged boxes Strategy 2 aims to bring down', 'Each figure that head office has ever asked this team for', 'Whichever figure has looked the best over the last quarter'],
+          options: ['The safety and quality figures the team already tracks', 'The count of damaged boxes Strategy 2 aims to bring down', 'The figures that head office has ever asked this team for', 'Whichever figure has looked the best over the last quarter'],
           answer: 'The count of damaged boxes Strategy 2 aims to bring down',
           why: 'The page shows the change you chose. Routine figures stay on their boards.',
         },
@@ -474,18 +483,19 @@ export default {
           why: 'Direction, cause between aims, one problem, and alignment across departments.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Which observations support a Goal, going by goal-setting research? Choose all correct answers.',
           kind: 'all',
-          options: ['The team was heard before the Goal was set', 'The crew has the tools and training for it', 'A weekly figure shows them how far they are', 'The page is printed in the official house colours', 'There are as many Goals as Strategies'],
+          options: ['The team was heard before the Goal was set', 'There are as many Goals as Strategies', 'The crew has the tools and training for it', 'The page is printed in the official house colours', 'A weekly figure shows them how far they are'],
           answers: ['The team was heard before the Goal was set', 'The crew has the tools and training for it', 'A weekly figure shows them how far they are'],
           why: 'Commitment, ability and feedback come from the research. Layout and equal counts do not.',
         },
         {
           q: 'A Strategy asks a team to use a method that is new to everyone. What is the best first Goal?',
           kind: 'best',
-          options: ['A hard output figure from the first week on', 'Find out by June which way of working works', 'No goal at all until the method is fully known', 'The same figure as an experienced team has'],
+          options: ['A hard output figure from the first week on', 'Find out by June which way of working works', 'No goal until the method is fully known', 'The same figure as an experienced team has'],
           answer: 'Find out by June which way of working works',
-          close: 'No goal at all until the method is fully known',
+          close: 'No goal until the method is fully known',
           why: 'As in level 3 of the first topic, a learning goal suits a new task. It still has a date and a result you can check.',
         },
       ],
@@ -564,7 +574,7 @@ export default {
           id: 'rhythm',
           title: 'A page without a rhythm',
           teach: [
-            'A page that is written in January and opened in December is a poster. Agree before you start when the dashboard is reviewed, by whom, and what may change.\n\nThen weigh how a red figure is received. If it brings blame, people can learn to report green. The module on meeting rhythm covers the meetings.',
+            'A page that is written in January and opened in December is a poster. Agree before you start when the dashboard is reviewed, by whom, and what may change.\n\nThen weigh how a red figure is received. If it brings blame, people can learn to report green. The module Rhythm and reviews covers the meetings.',
           ],
           why: [
             'Goal-setting research names feedback as a condition. Without a review there is little of it, and the page cannot be corrected while it matters.',
@@ -620,6 +630,7 @@ export default {
           why: 'It looks for the choice behind the activity. Attendance counts the activity itself.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Every Goal on a page is owned by “the management team”. What is the best advice?',
           kind: 'best',
           options: ['Agree with them who takes each Goal and has room to act', 'Leave it, since managers are jointly responsible anyway', 'Give all Goals to the quality manager, who keeps the page', 'Add a column showing which meeting will discuss each Goal'],
@@ -628,6 +639,7 @@ export default {
           why: 'A meeting discusses but does not act. A keeper of the page usually cannot move the Goals.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'All figures on a dashboard have been green for months while customers complain more. What should you check first?',
           options: ['Whether a red figure can be reported without being blamed', 'Whether the targets were set too low at the start', 'Whether customers now expect more than they did before', 'Whether the Objective can be worded in a more inspiring way'],
           answer: 'Whether a red figure can be reported without being blamed',
@@ -642,9 +654,10 @@ export default {
           why: 'It is accurate and leaves the page usable. Lack of a study is not proof that it fails.',
         },
         {
-          q: 'Which question tests best whether a page can still steer?',
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
+          q: 'A plant page has been on the wall for a year. Which question tests best whether it can still steer?',
           kind: 'best',
-          options: ['“Does every box on the page have some text in it?”', '“Has everyone in the company received a copy by now?”', '“What kind of result would make you change a line?”', '“Would you say the Objective sounds ambitious enough?”'],
+          options: ['“Do the boxes on the page have some text in them?”', '“Has everyone in the company received a copy by now?”', '“What kind of result would make you change a line?”', '“Would you say the Objective sounds ambitious enough?”'],
           answer: '“What kind of result would make you change a line?”',
           close: '“Would you say the Objective sounds ambitious enough?”',
           why: 'A page that no result could change is not steering anything.',
@@ -652,6 +665,7 @@ export default {
       ],
       practice: [
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Which lines are activities posing as Strategies? Choose all correct answers.',
           kind: 'all',
           options: ['Introduce the new planning software', 'Organise monthly customer visits', 'Serve fewer clients, but faster', 'Prevent faults, not speed repairs', 'Set up a culture programme'],
@@ -659,9 +673,10 @@ export default {
           why: 'The other two name a route and, in the same line, the route left aside.',
         },
         {
+          lintOk: 'select-all, no single key: the absolute word is in a right answer; the other options are plausible ideas',
           q: 'Which signs show a page has become a poster? Choose all correct answers.',
           kind: 'all',
-          options: ['No review date is agreed', 'The lines have never been changed', 'Owners cannot say their figure', 'A figure turned red last week', 'A team asked to drop an action'],
+          options: ['A figure turned red last week', 'No review date is agreed', 'A team asked to drop an action', 'The lines have never been changed', 'Owners cannot say their figure'],
           answers: ['No review date is agreed', 'The lines have never been changed', 'Owners cannot say their figure'],
           why: 'A red figure and a request to drop an action show the page is in use.',
         },

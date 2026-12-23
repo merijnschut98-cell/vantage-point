@@ -16,6 +16,13 @@ const TABLE = {
       ['trust', 'Can you trust it', 'Kun je het vertrouwen', ['error', 'twoway', 'goodenough', 'ratings']],
       ['source', 'One source', 'Eén bron', ['path', 'extract', 'reconcile', 'corrections']],
       ['shape', 'The shape of data', 'De vorm van data', ['average', 'summary', 'mix', 'blindspot']]] },
+  'perf.goals': { track: 'direction', level: 1, title: ['Goals and targets', 'Doelen en targets'], files: ['goal', 'cascade', 'ogsm', 'okr', 'execution'], pictures: [],
+    topics: [
+      ['goal', 'A goal people reach', 'Een doel dat mensen halen', ['smart', 'targets', 'stretch', 'deming']],
+      ['cascade', 'Cascading goals', 'Doelen door de organisatie', ['linesight', 'translate', 'hoshin', 'ownership']],
+      ['ogsm', 'OGSM: strategy on one page', 'OGSM: strategie op één pagina', ['onepage', 'ogsmrun', 'ogsmfit', 'ogsmtest']],
+      ['okr', 'OKR: objectives and key results', 'OKR: objectives and key results', ['okrbasics', 'okrwrite', 'okrstretch', 'okrpay']],
+      ['execution', '4DX: the four disciplines', '4DX: de vier disciplines', ['wig', 'wigrun', 'wigfit', 'wiglast']]] },
 };
 const T = TABLE[id];
 const [subject, slug] = id.split('.');
@@ -43,9 +50,9 @@ for (const lang of ['nl', 'en']) {
 fs.copyFileSync(path.join(D, 'bank.blueprint.js'), path.join(C, 'banks', `${id}.blueprint.js`));
 shell.push(`src/content/courses/banks/${id}.blueprint.js`);
 const pics = {};
-for (const f of [...T.pictures.map((p) => (p.includes('.') ? `${p}.js` : `pictures.${p}.js`)), 'bank.pictures.js']) for (const [k, v] of Object.entries(await load(f))) { if (pics[k]) throw new Error(`picture twice ${k}`); pics[k] = v; }
-fs.writeFileSync(path.join(C, 'pictures', `${id}.js`), `export default ${j(pics, null, 1)};\n`);
-shell.push(`src/content/courses/pictures/${id}.js`, `src/content/courses/maps/${subject}.js`);
+for (const f of [...T.pictures.map((p) => (p.includes('.') ? `${p}.js` : `pictures.${p}.js`)), 'bank.pictures.js'].filter((x) => T.pictures.length || fs.existsSync(path.join(D, x)))) for (const [k, v] of Object.entries(await load(f))) { if (pics[k]) throw new Error(`picture twice ${k}`); pics[k] = v; }
+if (Object.keys(pics).length) { fs.writeFileSync(path.join(C, 'pictures', `${id}.js`), `export default ${j(pics, null, 1)};\n`); shell.push(`src/content/courses/pictures/${id}.js`); }
+shell.push(`src/content/courses/maps/${subject}.js`);
 const sub = (file, a, b) => { const p = path.join(out, file); const s = fs.readFileSync(p, 'utf8'); const t = s.replace(a, b); if (t === s) throw new Error(`no match in ${file}: ${a}`); fs.writeFileSync(p, t); };
 const questions = Object.fromEntries(ids.map((i) => [i, nlById.get(i).recall.length]));
 const parts = Object.fromEntries(ids.filter((i) => nlById.get(i).parts).map((i) => [i, nlById.get(i).parts.map((p) => p.id)]));
@@ -66,7 +73,7 @@ const op = {};
 const W = { 2: ['Werkkennis', 'Working knowledge'], 3: ['Gevorderd', 'Advanced'], 4: ['Expert', 'Expert'] };
 const START = [['Nu', 'Now'], ['Straks', 'Soon'], ['Hier', 'Here'], ['Vanaf nu', 'From now'], ['Deze keer', 'This time'], ['In dit deel', 'In this part'], ['Verderop', 'Further on'], ['Dan', 'Then'], ['Vandaag', 'Today'], ['Stap voor stap', 'Step by step'], ['Als vervolg', 'Next'], ['Tot slot', 'Finally']];
 let k = 0;
-for (const [t, en, nl] of T.topics) op[`${id}/${t}`] = Object.fromEntries([2, 3, 4].map((n) => { const [a, b] = START[k++ % 12]; return [n, { nl: `${a} werk je op ${W[n][0]} aan ${nl}. ${b} is tijdelijk, nummer ${START[k % 12][0]}.`, en: `${b} you work at ${W[n][1]} on ${en}. ${a} is stand-in text, ${START[k % 12][1]}.` }]; }));
+for (const [t, en, nl] of T.topics) op[`${id}/${t}`] = Object.fromEntries([2, 3, 4].map((n) => { const [a, b] = START[k++ % 12]; return [n, { nl: `${a} werk je op ${W[n][0]} aan ${nl.split(':')[0]}. ${b} is tijdelijk, nummer ${START[k % 12][0]}.`, en: `${b} you work at ${W[n][1]} on ${en.split(':')[0]}. ${a} is stand-in text, ${START[k % 12][1]}.` }]; }));
 fs.writeFileSync(path.join(C, `openers.${subject}.js`), `export default ${j(op)};\n`);
 sub('sw.js', 'const SHELL = [', `const SHELL = [\n  ${shell.map((s) => `'${s}'`).join(', ')},`);
 // the two ratchet files a new split module needs

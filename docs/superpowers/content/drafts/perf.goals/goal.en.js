@@ -216,7 +216,7 @@ export default {
           id: 'range',
           title: 'Range and trigger',
           teach: [
-            'Use a target range, not a single point, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the trigger: the level at which we stop and look for a cause, such as any week below 80%. Setting a trigger from the data is in the module on variation.',
+            'Use a target range, not a single point, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the trigger: the level at which we stop and look for a cause, such as any week below 80%. Setting a trigger from the data is in the module Variation and decisions.',
           ],
           why: [
             'No two weeks are alike. A band with a separate lower limit tells you when to leave things alone and when to act.',
@@ -272,9 +272,10 @@ export default {
       ],
       practice: [
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'A team gets a hard goal. Which things need to be in place for it to work? Choose all correct answers.',
           kind: 'all',
-          options: ['The team finds the goal possible and worth it', 'The team has the skills the work needs', 'The team sees along the way where it stands', 'A bonus is attached to it', 'The board announces it in person'],
+          options: ['A bonus is attached to it', 'The team finds the goal possible and worth it', 'The team has the skills the work needs', 'The board announces it in person', 'The team sees along the way where it stands'],
           answers: ['The team finds the goal possible and worth it', 'The team has the skills the work needs', 'The team sees along the way where it stands'],
           why: 'Acceptance, skills and feedback are the conditions. A bonus or an announcement does not replace them.',
         },
@@ -334,7 +335,7 @@ export default {
       pre: [
         {
           q: 'A team gets a new machine nobody knows yet. Which goal usually fits best in the first weeks?',
-          options: ['Reach the old machine’s output as fast as possible', 'Find three ways to make the changeovers reliable', 'Hit the hourly target of the experienced line every day', 'No goal at all until everyone knows the machine'],
+          options: ['Reach the old machine’s output as fast as possible', 'Find three ways to make the changeovers reliable', 'Hit the experienced line’s hourly target from day one', 'No goal yet, until the crew knows the machine'],
           answer: 'Find three ways to make the changeovers reliable',
           why: 'When nobody yet knows how to do it, a goal to learn helps more than a goal on the outcome.',
         },
@@ -421,17 +422,18 @@ export default {
         },
         {
           q: 'According to Sitkin and colleagues, which organisation can best carry a stretch goal?',
-          options: ['One that did well lately and has slack to spare', 'One that is losing money and needs a quick turnaround', 'One where every department is already fully booked', 'One that has just seen a series of projects fail'],
+          options: ['One that did well lately and has slack to spare', 'One that is losing money and needs a quick turnaround', 'One where the departments are already fully booked', 'One that has just seen a series of projects fail'],
           answer: 'One that did well lately and has slack to spare',
           why: 'It can try and miss without falling over. Organisations in trouble reach for stretch goals more often, and that is the paradox.',
         },
         {
           q: 'A team leader has nine goals for his crew. What is the most likely result?',
-          options: ['Every goal gets equal attention, because all are on the board', 'People pick a few goals and let the rest slide', 'The crew works harder, because there is more to reach', 'Quality rises, because more gets checked'],
+          options: ['The goals get equal attention, because they are on the same board', 'People pick a few goals and let the rest slide', 'The crew works harder, because there is more to reach', 'Quality rises, because more gets checked'],
           answer: 'People pick a few goals and let the rest slide',
           why: 'Attention is limited. Without a chosen priority, everyone decides alone, often for what is easiest to count.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Four order pickers help each other with heavy orders. Each gets a personal target for lines per hour. What is the biggest risk?',
           options: ['The numbers can no longer be measured per day', 'Nobody helps with heavy orders any more', 'The fastest picker loses heart because others lag', 'Lines per hour stop showing who works hardest'],
           answer: 'Nobody helps with heavy orders any more',
@@ -451,9 +453,10 @@ export default {
           why: 'The kind of goal follows from the task and the circumstances, not from how ambitious the manager wants to sound.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Which facts speak for supporting a stretch goal? Choose all correct answers.',
           kind: 'all',
-          options: ['Two people can be freed one day a week', 'The team may try things and miss without blame', 'Results were solid over the past year', 'The goal is already on a poster in the hall', 'There is a bonus for the fastest person'],
+          options: ['Two people can be freed one day a week', 'The goal is already on a poster in the hall', 'The team may try things and miss without blame', 'Results were solid over the past year', 'There is a bonus for the fastest person'],
           answers: ['Two people can be freed one day a week', 'The team may try things and miss without blame', 'Results were solid over the past year'],
           why: 'Reserves, room to learn and a solid base decide whether a leap is possible. Posters and bonuses do not change that.',
         },
@@ -506,7 +509,7 @@ export default {
           title: 'Point 11 and the system',
           teach: [
             'W. Edwards Deming, the statistician who taught quality in Japan after the war, listed 14 points for management in Out of the Crisis (1986). Point 11: eliminate quotas on the floor, and eliminate management by objective, managing by numerical goals; substitute leadership.\n\nHis reasoning: in a stable process, one whose results vary only around a steady average, the system sets the result. A target without a method changes the pressure, not the result. His question was: by what method?',
-            'The arithmetic behind it: in a stable process about half the weeks fall below the average, by nature. Set the target at the average and about half the weeks turn red, each one triggering explanations of noise. The background is in the module on variation.',
+            'The arithmetic behind it: in a stable process about half the weeks fall below the average, by nature. Set the target at the average and about half the weeks turn red, each one triggering explanations of noise. The background is in the module Variation and decisions.',
           ],
           why: [
             'If the work does not change, the same work gives the same pattern. Shouting louder adds nothing to how the process runs.',
@@ -568,7 +571,7 @@ export default {
             kind: 'faded',
             text: 'A machining plant’s monthly on-time delivery over the past 12 months ran between 84% and 92%, averaging 88%, with no trend and no change in the way of working. For next year the group sets a target of 90%, with a bonus for the plant management if the year average reaches it. Nothing else changes.',
             ask: 'What do you predict, and what do you propose?',
-            reveal: 'Predict that most months come out red: with the same system, results keep varying around 88%. Expect explanations each month, and maybe creative counting, such as measuring against re-promised dates.\n\nPropose to name the method first, for example a material readiness check and a fixed sequence at the bottleneck, and set the target once its effect is known. Show the natural range of the number (the module on variation), and take the bonus off this single KPI.',
+            reveal: 'Predict that most months come out red: with the same system, results keep varying around 88%. Expect explanations each month, and maybe creative counting, such as measuring against re-promised dates.\n\nPropose to name the method first, for example a material readiness check and a fixed sequence at the bottleneck, and set the target once its effect is known. Show the natural range of the number (the module Variation and decisions), and take the bonus off this single KPI.',
           },
           ask: ['r3', 'c2'],
         },
@@ -614,9 +617,10 @@ export default {
           why: 'Only the first changes the work in a way that really improves the result.',
         },
         {
+          lintOk: 'select-all: the absolute word is in a right answer, there is no single key',
           q: 'Which signals point to possible distortion around a target? Choose all correct answers.',
           kind: 'all',
-          options: ['The number equals the target exactly every month', 'The definition of “late” changed shortly after the new target', 'Jobs are pushed on at the end of the month', 'The number varies from week to week around an average', 'The team tested and wrote down a new way of working'],
+          options: ['The team tested and wrote down a new way of working', 'The number equals the target exactly every month', 'The number varies from week to week around an average', 'The definition of “late” changed shortly after the new target', 'Jobs are pushed on at the end of the month'],
           answers: ['The number equals the target exactly every month', 'The definition of “late” changed shortly after the new target', 'Jobs are pushed on at the end of the month'],
           why: 'Ordinary variation belongs to real work, and a tested new way of working is improvement. The other three change the number without improving the work.',
         },
