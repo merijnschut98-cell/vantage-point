@@ -73,6 +73,11 @@ const SCREENS = {
   badges: renderBadges,
 };
 
+// The service worker object, or nothing: some private windows have none, and a browser that blocks site storage throws on reading it.
+function swContainer() {
+  try { return navigator.serviceWorker; } catch { return null; }
+}
+
 const storage = (() => {
   try {
     const k = '__probe__';
@@ -466,7 +471,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
 // Updates: the installed app can stay open for days, so look for a new
 // version whenever it comes to the foreground. A new version takes over at
 // once, but the page reloads only on the home screen, never mid-lesson.
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+if (swContainer() && location.protocol !== 'file:') {
   const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('./sw.js').then((reg) => { app.swReg = reg; }).catch((err) => { app.swError = err && err.name; });
   navigator.serviceWorker.addEventListener('controllerchange', () => {

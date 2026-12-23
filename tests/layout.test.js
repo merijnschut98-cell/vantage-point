@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {
   SPEAK_BANDS, DRILL_GROUPS, groupProgress, openGroups, toggleGroup,
   moduleTier, trackProgress, openTrack, cleanOpenGroups,
@@ -180,4 +181,10 @@ test('speakLayout and toggleSpeak read an unclean ui.speakOpen safely (state tha
   assert.deepEqual(flat({ speakOpen: ['practice', 'evil'] }).map((i) => i.open), [false, true]);
   assert.deepEqual(toggleSpeak({ speakOpen: 'quests' }, 'practice', true).speakOpen, ['practice']);
   assert.deepEqual(toggleSpeak(null, 'quests', true), { speakOpen: ['quests'] });
+});
+
+// Text at 150% on a 320 px phone: the three theme buttons are wider than the screen on one line.
+test('a row of choice buttons wraps before it makes the screen scroll sideways', () => {
+  const sheet = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(sheet, /\n\.segmented \{[^}]*flex-wrap: wrap;[^}]*\}/);
 });
