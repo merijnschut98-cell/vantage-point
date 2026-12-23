@@ -41,9 +41,11 @@ export async function rescue({ started, container, storage, reload }) {
 if (typeof window !== 'undefined' && window.top === window) {
   window.addEventListener('load', () => setTimeout(() => {
     const root = document.getElementById('app');
+    let container; // reading it throws in a browser that blocks site storage
+    try { container = navigator.serviceWorker; } catch { /* denied */ }
     rescue({
       started: () => !!(root && root.dataset.started),
-      container: navigator.serviceWorker,
+      container,
       storage: () => window.sessionStorage,
       reload: () => location.reload(),
     }).catch(() => {});

@@ -73,6 +73,11 @@ const SCREENS = {
   badges: renderBadges,
 };
 
+// The service worker object, or nothing: some private windows have none, and a browser that blocks site storage throws on reading it.
+function swContainer() {
+  try { return navigator.serviceWorker; } catch { return null; }
+}
+
 const storage = (() => {
   try {
     const k = '__probe__';
@@ -468,7 +473,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
 // version whenever it comes to the foreground. A new version installs in the
 // background and waits. It takes over while the home screen shows, and the
 // page then reloads: never mid-lesson (src/core/swupdate.js).
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+if (swContainer() && location.protocol !== 'file:') {
   // Not a static import: the worker before this design puts this file in its old cache, where swupdate.js is missing
   // until the new worker is whole. The app would then not start offline. Without it a new version comes at a next start.
   import('./core/swupdate.js').then(({ updater }) => {
