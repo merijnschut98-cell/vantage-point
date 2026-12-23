@@ -8,6 +8,7 @@
 import { h } from './dom.js';
 import { MODULES, topicsOf, isComing, lessonTotal } from '../content/courses/index.js';
 import { ROUTE } from './lessonview.js';
+import { isDone } from '../core/known.js';
 
 const passedOf = (state, subject) => (((state && state.courses) || {})[subject] || { lessons: {} }).lessons || {};
 
@@ -16,7 +17,7 @@ const passedOf = (state, subject) => (((state && state.courses) || {})[subject] 
 // Lessons still to be written count in the total, and a module still to come is open at every level.
 export function standing(state, subject, modules = MODULES) {
   const lessons = passedOf(state, subject);
-  const done = (id) => !!(lessons[id] && lessons[id].passed);
+  const done = (id) => isDone(lessons[id]);
   const mine = modules.filter((m) => m.subject === subject);
   const all = mine.flatMap((m) => m.lessons);
   let level = 3;

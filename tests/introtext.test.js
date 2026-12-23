@@ -24,9 +24,11 @@ test('introTextOf: the paragraphs of a module in a language, or an empty list', 
 
 // A module still to come (Speaking pilot) never opens its screen, so it has no introduction.
 const OPEN = MODULES.filter((m) => !isComing(m));
+// World knowledge is the exception: its texts are written ahead of its lessons (design step 2).
+const AHEAD = MODULES.filter((m) => m.subject === 'world' && isComing(m));
 
 test('every module without an intro film has a text introduction in both languages', () => {
-  for (const m of OPEN) {
+  for (const m of [...OPEN, ...AHEAD]) {
     if (m.intro) continue;
     for (const lang of ['nl', 'en']) {
       const ps = introTextOf(TEXTS, m.id, lang);
@@ -37,12 +39,12 @@ test('every module without an intro film has a text introduction in both languag
 });
 
 test('the route paragraph names every topic, in the order of the path', () => {
-  for (const m of OPEN) {
+  for (const m of [...OPEN, ...AHEAD]) {
     if (m.intro) continue;
     for (const lang of ['nl', 'en']) {
       const route = norm(introTextOf(TEXTS, m.id, lang)[1]);
       let at = -1;
-      for (const t of m.topics) {
+      for (const t of [...m.topics, ...(AHEAD.includes(m) ? m.comingTopics : [])]) {
         const i = route.indexOf(norm(t.title[lang]), at + 1);
         assert.ok(i > at, `${m.id} ${lang}: topic "${t.title[lang]}" missing or out of order in the route paragraph`);
         at = i;
@@ -52,7 +54,7 @@ test('the route paragraph names every topic, in the order of the path', () => {
 });
 
 test('no text for a module that keeps its film or does not exist; no leftovers', () => {
-  const ids = new Set(OPEN.map((m) => m.id));
+  const ids = new Set([...OPEN, ...AHEAD].map((m) => m.id));
   for (const id of Object.keys(TEXTS)) {
     assert.ok(ids.has(id), `${id}: not a module`);
     assert.ok(!MODULES.find((m) => m.id === id).intro, `${id}: keeps its film, so no text introduction`);

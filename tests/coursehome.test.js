@@ -68,10 +68,14 @@ import { defaultState } from '../src/core/storage.js';
 import { translator } from '../src/i18n.js';
 installFakeDom();
 const { courseHome, continueLine } = await import('../src/ui/coursehome.js');
+const { DECK_OFF } = await import('../src/core/reel.js');
+// The old next-step card and due card still serve whatever has no deck: these switch modules off to see them.
+const withoutDeck = (ids, fn) => () => { DECK_OFF.push(...ids); try { fn(); } finally { DECK_OFF.length = 0; } };
+const ENG = MODULES.filter((m) => m.subject === 'eng').map((m) => m.id);
 const fakeApp = (state) => ({
   t: translator('en'), lang: 'en', state, today: () => '2026-12-14', go() {}, setState() {}, openModule: () => new Promise(() => {}),
 });
-test('course home: one .standing panel above the start card, which holds exactly one .bubble', () => {
+test('course home: one .standing panel above the start card, which holds exactly one .bubble', withoutDeck(ENG, () => {
   const el = courseHome(fakeApp(defaultState()), 'eng');
   assert.equal(el.querySelectorAll('.standing').length, 1);
   const kids = [...el.children];
@@ -81,15 +85,15 @@ test('course home: one .standing panel above the start card, which holds exactly
   assert.equal(el.querySelectorAll('.course-today .bubble').length, 1);
   assert.equal(el.querySelectorAll('.bubble').length, 1, 'one Ken bubble on the screen');
   assert.equal(el.querySelectorAll('.course-today .today-go').length, 1);
-});
-test('course home with the guide off: no wolf, no bubble, the same sentence as text, the panel stays', () => {
+}));
+test('course home with the guide off: no wolf, no bubble, the same sentence as text, the panel stays', withoutDeck(ENG, () => {
   const s = { ...defaultState(), settings: { ...defaultState().settings, guide: false } };
   const el = courseHome(fakeApp(s), 'eng');
   assert.equal(el.querySelectorAll('.bubble').length, 0);
   assert.equal(el.querySelectorAll('img.guide').length, 0);
   assert.equal(el.querySelectorAll('.standing').length, 1);
   assert.ok(el.querySelector('.course-today .today-why').textContent.length > 3);
-});
+}));
 test('continueLine: reviews due say the status; a split lesson says what is left', () => {
   const t = translator('en');
   assert.match(continueLine(t, 'en', { reason: 'lesson' }, null, 3), /3 questions are waiting/);
@@ -102,7 +106,7 @@ const rv = (lesson, due = '2026-12-13') => ({ box: 1, due, lesson, subject: 'eng
 const GRID = MODULES.find((m) => m.id === 'eng.gridbasics').lessons;
 const shelfRv = (n, due) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`en|${GRID[i]}#r0`, rv(GRID[i], due)]));
 const otherRv = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`en|eng.flow.takt#r${i}`, rv('eng.flow.takt')]));
-test('course home: the due card count and its waiting line leave out the questions on the shelf', () => {
+test('course home: the due card count and its waiting line leave out the questions on the shelf', withoutDeck(['eng.flow'], () => {
   const s = { ...defaultState(), courseReviews: { ...shelfRv(2), ...otherRv(3) } };
   const el = courseHome(fakeApp(s), 'eng');
   assert.equal(el.querySelectorAll('.shelf-stack').length, 1);
@@ -112,13 +116,13 @@ test('course home: the due card count and its waiting line leave out the questio
   assert.doesNotMatch(wrap.textContent, /5 questions/);
   assert.equal(el.querySelectorAll('.due-more').length, 0, 'no "wait for tomorrow" line made of shelf questions');
   assert.doesNotMatch(wrap.textContent, /wait for tomorrow/);
-});
+}));
 test('course home: only shelf questions due means no old card and no "enough for today" note', () => {
   const el = courseHome(fakeApp({ ...defaultState(), courseReviews: shelfRv(2) }), 'eng');
   assert.equal(el.querySelectorAll('.shelf-stack').length, 1);
   assert.equal(el.querySelectorAll('.due-wrap, .due-quiet, .due-card').length, 0);
 });
-test('course home: lapsed and over-the-limit shelf questions do not leak into the old card', () => {
+test('course home: lapsed and over-the-limit shelf questions do not leak into the old card', withoutDeck(['eng.flow'], () => {
   const lapsed = shelfRv(6, '2026-09-01');
   const el = courseHome(fakeApp({ ...defaultState(), courseReviews: { ...lapsed, ...otherRv(2) } }), 'eng');
   const wrap = el.querySelector('.due-wrap');
@@ -128,4 +132,27 @@ test('course home: lapsed and over-the-limit shelf questions do not leak into th
   const el2 = courseHome(fakeApp(capped), 'eng');
   assert.match(el2.querySelector('.due-wrap').textContent, /3 questions/);
   assert.equal(el2.querySelectorAll('.due-more').length, 0);
+}));
+
+// Deck everywhere: the shelf stands in for the due card, so the daily limit and "skip today" stay on the home.
+const used = (s, n) => ({ ...s, courses: { ...s.courses, eng: { ...s.courses.eng, sessions: [{ kind: 'due', day: '2026-12-14', total: n }] } } });
+test('course home: at the daily limit no stacks are offered, only the quiet "waiting" line', () => {
+  const s = used({ ...defaultState(), settings: { ...defaultState().settings, reviewCap: 10 }, courseReviews: shelfRv(3) }, 10);
+  const el = courseHome(fakeApp(s), 'eng');
+  assert.equal(el.querySelectorAll('.shelf-stack').length, 0, 'a stack would open an empty session');
+  assert.ok(el.querySelector('.due-quiet'));
+});
+test('course home: under the shelf "skip today" stays, once', () => {
+  for (const reviews of [shelfRv(2), { ...shelfRv(2), ...otherRv(2) }]) {
+    const el = courseHome(fakeApp({ ...defaultState(), courseReviews: reviews }), 'eng');
+    assert.equal(el.querySelectorAll('.due-skip').length + el.querySelectorAll('.today-skip').length, 1);
+  }
+});
+test('course home with the deck: the next lesson is a stack without a Ken bubble, under the standing panel', () => {
+  const el = courseHome(fakeApp(defaultState()), 'eng');
+  const kids = [...el.children];
+  const iStack = kids.findIndex((k) => k.classList.contains('deck-stack'));
+  assert.ok(iStack > kids.findIndex((k) => k.classList.contains('standing')));
+  assert.equal(el.querySelectorAll('.bubble').length, 0);
+  assert.equal(el.querySelectorAll('.today-go').length, 1);
 });

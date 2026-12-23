@@ -76,16 +76,13 @@ test('goalRing: role img with goalRing label; arc share = xp/goal capped at 1; c
   assert.match(grow.querySelector('.gring-wrap').innerHTML, /--draw-from:66.67/, 'animates from the old value; the end state is the default');
 });
 
-test('start screen shows the ring next to the title and keeps streak and level in start-meta', () => {
+test('start screen head: the ring and the streak flame, no level line', () => {
   const state = { ...defaultState(), xp: 40, xpDays: { [TODAY]: 18 }, streak: { count: 3, lastDay: TODAY } };
   const app = { t, lang: 'nl', state, today: () => TODAY };
   const head = startHead(app);
-  assert.equal(head.querySelector('h1.start-title').textContent, t('startTitle'));
   assert.equal(head.querySelector('.goal-ring').getAttribute('aria-label'), 'Dagdoel: 18 van 30 XP');
   assert.match(head.querySelector('.start-flame').textContent, /3/, 'the streak flame stays, small, beside the ring (Q1)');
-  const meta = head.querySelector('.start-meta');
-  assert.equal(meta.querySelector('.ico-flame'), null, 'the flame moved beside the ring, once');
-  assert.match(meta.textContent, /Level 1 · 40\/100 XP/);
+  assert.doesNotMatch(head.textContent, /Level/);
 });
 
 test('progress shows seven day rings with one label each', () => {
