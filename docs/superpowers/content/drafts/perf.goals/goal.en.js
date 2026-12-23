@@ -214,9 +214,9 @@ export default {
         },
         {
           id: 'range',
-          title: 'Range and trigger',
+          title: 'Range and action line',
           teach: [
-            'Use a target range, not a single point, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the trigger: the level at which we stop and look for a cause, such as any week below 80%. Where the data would put such a trigger is a question for the module Variation and decisions.',
+            'Use a target range, not a single point, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the action line (trigger): the level at which we stop and look for a cause, such as any week below 80%. Where the data would put such a trigger is a question for the module Variation and decisions.',
           ],
           why: [
             'No two weeks are alike. A band with a separate lower limit tells you when to leave things alone and when to act.',
@@ -291,7 +291,7 @@ export default {
           pairs: [
             ['Baseline', 'Shows where you stand now'],
             ['Target range', 'Stops a normal week counting as a failure'],
-            ['Trigger', 'Says when you stop and look for a cause'],
+            ['Action line', 'Says when you stop and look for a cause'],
             ['Aim', 'Gives the direction inside the range'],
           ],
           why: 'Each of the four has its own job. Keep the target and the trigger apart in particular.',
@@ -325,7 +325,7 @@ export default {
         { term: 'Goal acceptance', def: 'People agreeing that a target is worth pursuing and possible; needed for a hard goal to work.' },
         { term: 'Baseline', def: 'The current level of a number, measured over recent weeks, before anything changes.' },
         { term: 'Target range', def: 'A band with an aim in the middle, so normal variation isn’t read as success or failure.' },
-        { term: 'Trigger', def: 'The level at which the team stops and looks for a cause, separate from the target.' },
+        { term: 'Action line', def: 'The agreed value at which someone does something, separate from the target.' },
       ],
     },
     {

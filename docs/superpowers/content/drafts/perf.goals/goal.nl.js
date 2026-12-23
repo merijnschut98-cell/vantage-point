@@ -325,7 +325,7 @@ export default {
         { term: 'Doelacceptatie', def: 'Mensen vinden een doel de moeite waard en haalbaar; nodig om een moeilijk doel te laten werken.' },
         { term: 'Nulmeting', def: 'Het huidige niveau van een cijfer, gemeten over de laatste weken, voordat er iets verandert.' },
         { term: 'Bandbreedte', def: 'Een band met een mikpunt in het midden, zodat normale schommeling niet als succes of mislukking telt.' },
-        { term: 'Actiegrens', def: 'Het niveau waarop het team stopt en een oorzaak zoekt, los van het doel.' },
+        { term: 'Actiegrens', def: 'De afgesproken waarde waarbij iemand iets doet, los van het doel.' },
       ],
     },
     {
