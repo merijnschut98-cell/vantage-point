@@ -1,7 +1,7 @@
 // App shell: state, persistence, navigation.
 import './core/frameguard.js';
 import { legacyRoute } from './core/moduleexit.js';
-import { load, save, defaultState, KEY, needsWelcome, importBackup } from './core/storage.js';
+import { load, save, KEY, needsWelcome, importBackup } from './core/storage.js';
 import { dayKey, reconcileStreak } from './core/progress.js';
 import { buildLesson, makePrompt } from './core/lesson.js';
 import { translator } from './i18n.js';
@@ -33,8 +33,9 @@ import { loadModule } from './content/courses/index.js';
 import { commitPlanDraft, newPlanId, withEnglish } from './core/course.js';
 import { backfillFlair, afterSync } from './core/flair.js';
 import { createCloud } from './core/cloud.js';
-import { createSyncer, authReturn } from './core/syncer.js';
-import { confirmAccount } from './ui/accountconfirm.js';
+import { createSyncer, createAccounts, ownerOf, authReturn } from './core/syncer.js';
+import { recordings } from './core/recordings.js';
+import { confirmAccount, askWhose } from './ui/accountconfirm.js';
 import { homeSubject } from './core/today.js';
 import { renderLesson } from './ui/lesson.js';
 import { renderDue } from './ui/due.js';
@@ -78,7 +79,7 @@ const storage = (() => {
     return localStorage;
   } catch {
     const mem = {};
-    return { getItem: (k) => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); } };
+    return { getItem: (k) => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; }, key: (i) => Object.keys(mem)[i] ?? null, get length() { return Object.keys(mem).length; } };
   }
 })();
 
@@ -147,65 +148,67 @@ export const app = {
   },
   today() { return dayKey(new Date()); },
 
-  setState(next, fromSync = false) {
+  // Keeps the state here and on the device; false when the device could not store it.
+  write(next) {
     this.state = next;
-    save(storage, next);
     writeMeta(next);
+    return save(storage, next);
+  },
+  setState(next, fromSync = false) {
+    // Another person has taken over and the page is about to load again: this screen still holds the previous one.
+    if (this.accounts.closing) return;
+    this.write(next);
     // Signed-in devices push their changes a few seconds later.
     if (!fromSync && this.syncer && next.settings.syncOn) this.syncer.changed();
   },
   cloud: null,
   syncer: null,
-  ensureCloud() {
-    if (!this.cloud) {
-      // expect is read on every call: pull and push refuse a session for any
-      // other address than the one this device confirmed.
-      this.cloud = createCloud({ expect: () => this.state.settings.syncEmail });
-      this.syncer = createSyncer({
-        cloud: this.cloud,
-        getState: () => this.state,
-        // What another device earned is stored here too, quietly (v16 flair).
-        setState: (s) => this.setState(afterSync(s, Date.now()), true),
-        // Signed out elsewhere or the session expired: say so, and show the sign-in form again.
-        onAuthLost: () => {
-          if (!this.state.settings.syncOn) return;
-          this.updateSettings({ syncOn: false });
-          this.toast(this.t('syncSignedOut'));
-        },
-        // A session for another address than the confirmed one: ask once.
-        onAccount: (email) => { this.askAccount(email); },
-      });
-    }
-    return this.cloud;
-  },
-  // A device whose session is for another address than its syncEmail (an old
-  // login link, or the attack before sign-in by code): show the address once.
-  // Yes confirms it and syncs; no ends that session. One sheet at a time.
-  accountAsk: null,
-  askAccount(email) {
-    if (this.accountAsk) return this.accountAsk;
-    this.accountAsk = (async () => {
-      const yes = await confirmAccount(this, String(email == null ? '' : email));
-      if (yes) {
-        this.updateSettings({ syncEmail: String(email || '').trim().toLowerCase() });
-        this.accountAsk = null;
-        this.startSync().then((res) => { if (res.ok && root.dataset.screen === 'home') this.go('home'); });
-      } else {
-        await this.ensureCloud().signOut();
+  accounts: null, // whose progress is on this device (core/syncer.js); set right below this object
+  connect() {
+    // Read on every call: pull and push refuse a session for any other address than the owner of the progress here.
+    const owner = () => ownerOf(this.state);
+    this.cloud = createCloud({ expect: owner });
+    this.syncer = createSyncer({
+      cloud: this.cloud,
+      getState: () => this.state,
+      // What another device earned is stored here too, quietly (v16 flair).
+      setState: (s) => this.setState(afterSync(s, Date.now()), true),
+      account: owner,
+      onStored: (s) => this.accounts.stored(s),
+      // Signed out elsewhere or the session expired: say so, and show the sign-in form again.
+      onAuthLost: () => {
+        if (!this.state.settings.syncOn) return;
         this.updateSettings({ syncOn: false });
         this.toast(this.t('syncSignedOut'));
-        this.accountAsk = null;
-        if (root.dataset.screen === 'settings') this.go('settings');
-      }
-      return yes;
-    })();
-    return this.accountAsk;
+      },
+      // A session for another address than the owner (an old login link, a switch that was not finished): ask, one
+      // sheet at a time. With sync off there is nothing to ask.
+      onAccount: (email) => {
+        if (!this.state.settings.syncOn) return;
+        this.accounts.ask(email).then(() => { if (!this.accounts.closing && ['home', 'settings'].includes(root.dataset.screen)) this.go(root.dataset.screen); });
+      },
+    });
+    this.accounts = createAccounts({
+      store: storage,
+      getState: () => this.state,
+      write: (s) => this.write(s),
+      cloud: this.cloud,
+      syncer: this.syncer,
+      sync: () => this.startSync(),
+      recordings: recordings(),
+      askWhose: (q) => askWhose(this, q),
+      confirmAccount: (email) => confirmAccount(this, email),
+      say: (key) => this.toast(this.t(key)),
+      restart: () => location.reload(),
+    });
   },
+  ensureCloud() { return this.cloud; },
   // Pull, merge and push; on the first success after a verified code, sync is on.
   async startSync(opts) {
-    this.ensureCloud();
+    // Only a sync that was started with sync off turns it on, not one that was still running when it was turned off.
+    const first = !this.state.settings.syncOn;
     const res = await this.syncer.syncNow(opts);
-    if (res.ok && !this.state.settings.syncOn) {
+    if (res.ok && first && !this.state.settings.syncOn) {
       // fromSync: the sync just pushed, so turning it on must not queue another push.
       this.setState({ ...this.state, settings: { ...this.state.settings, syncOn: true } }, true);
       this.toast(this.t('syncStarted'));
@@ -229,9 +232,6 @@ export const app = {
       m.content = dark ? '#0B291B' : '#E8DFCA';
     }
   },
-  reset() {
-    this.setState(defaultState());
-  },
   exportJson() {
     return storage.getItem(KEY) || JSON.stringify(this.state);
   },
@@ -239,8 +239,10 @@ export const app = {
   importJson(text) {
     const res = importBackup(storage, text);
     if (res.ok) {
-      this.state = load(storage);
-      writeMeta(this.state);
+      const next = load(storage);
+      const { leftovers, ...settings } = next.settings; // a backup never starts a clean-up here
+      this.write({ ...next, settings });
+      this.accounts.boot();
       document.documentElement.lang = this.lang;
       this.applyTheme();
     }
@@ -334,6 +336,7 @@ export const app = {
   },
 
   go(screen, params = {}) {
+    if (this.accounts.closing) return;
     [screen, params] = legacyRoute(screen, params); // an old 'check' link lands on the module screen
     if (this.updateReady && screen === 'home') {
       // Let the screen being left save first (a lesson's plan), then load the new version.
@@ -382,6 +385,16 @@ export const app = {
     window.scrollTo(0, keepScroll ? scrollY : 0);
   },
 };
+
+app.connect();
+// Before anything is drawn or synced: finish a switch that was cut short, and give the owner back what was set aside.
+app.accounts.boot();
+writeMeta(app.state);
+// Another tab changed hands or erased everything: this one still holds the old progress and would write it back.
+window.addEventListener('storage', (e) => {
+  if (e.key !== KEY || !e.newValue || app.accounts.closing) return;
+  try { if (JSON.parse(e.newValue).settings.leftovers) location.reload(); } catch { /* not ours */ }
+});
 
 // The page language follows the UI (screen readers, hyphenation, and date
 // inputs in browsers that use it).
@@ -433,7 +446,8 @@ if (authReturn(location.hash)) {
 }
 if (app.state.settings.syncOn) {
   app.startSync().then((res) => {
-    if (res.ok && root.dataset.screen === 'home') app.go('home');
+    // The welcome too: after a switch the new account may turn out to have been welcomed long ago.
+    if (res.ok && (root.dataset.screen === 'home' || (root.dataset.screen === 'welcome' && !needsWelcome(app.state)))) app.go('home');
   });
 }
 document.addEventListener('visibilitychange', () => {

@@ -44,8 +44,8 @@ function codeState(app, card, note, pending, now, tick) {
     const res = await app.ensureCloud().verify(email, code.value);
     busy = false;
     if (res.ok) {
-      app.updateSettings({ syncEmail: String(res.email || '').trim().toLowerCase() });
-      setPending(app, null);
+      // Someone else's progress on this device: the app has asked, and done what was chosen.
+      if (await app.accounts.signedIn(res.email) !== 'same') { app.go('settings'); return; }
       const r = await app.startSync();
       // A blip right after the code was used up: stay signed in, and let the
       // signed-in card say sync failed (with Sync now), not the email form.
@@ -99,6 +99,19 @@ function codeState(app, card, note, pending, now, tick) {
   return card;
 }
 
+// Progress set aside for someone else. Only a copy nobody's name is on can be claimed here.
+const keptLines = (app) => app.accounts.kept().map(({ key, owner }) => h('div', { class: 'kept-line' },
+  h('p', { class: 'muted small' }, owner ? app.t('keptFor', owner) : app.t('keptUnknown')),
+  owner ? null : h('button', {
+    type: 'button', class: 'btn btn-quiet small', 'data-role': 'take',
+    onclick: async () => {
+      if (!window.confirm(app.t('keptTakeConfirm'))) return;
+      if (!app.accounts.takeBack(key)) app.toast(app.t('whoseFailed'));
+      else if (app.state.settings.syncOn) await app.startSync();
+      app.go('settings');
+    },
+  }, app.t('keptTake'))));
+
 export function syncSection(app, now = Date.now, tick = setInterval) {
   const t = app.t;
   const s = app.state.settings;
@@ -126,7 +139,7 @@ export function syncSection(app, now = Date.now, tick = setInterval) {
         } else note.textContent = sendError(t, res);
       },
     }, t('syncSend'));
-    card.append(h('p', { class: 'muted small' }, t('syncHelp')), email, send, note);
+    card.append(h('p', { class: 'muted small' }, t('syncHelp')), email, send, note, ...keptLines(app));
     return card;
   }
 
@@ -148,13 +161,15 @@ export function syncSection(app, now = Date.now, tick = setInterval) {
       h('button', {
         class: 'btn btn-ghost small',
         'data-role': 'off',
-        onclick: async () => {
-          await app.ensureCloud().signOut();
+        onclick: async (e) => {
+          e.currentTarget.disabled = true;
+          note.textContent = t('syncSending');
+          await app.accounts.turnOff();
           // Off means the email form, not an old code field.
           setPending(app, null);
-          app.updateSettings({ syncOn: false });
           app.go('settings');
         },
-      }, t('syncOff'))));
+      }, t('syncOff'))),
+    ...keptLines(app));
   return card;
 }

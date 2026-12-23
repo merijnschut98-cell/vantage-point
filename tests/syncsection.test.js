@@ -14,9 +14,9 @@ const tick = () => 0;
 const one = (card, role) => card.querySelectorAll(`[data-role="${role}"]`).item(0);
 const flush = () => new Promise((r) => setTimeout(r, 0));
 
-function mkApp({ ui = {}, settings = {}, verify = { ok: true, email: 'me@example.com' }, signIn = { ok: true }, sync = { ok: true } } = {}) {
+function mkApp({ ui = {}, settings = {}, signedIn = 'same', kept = [], verify = { ok: true, email: 'me@example.com' }, signIn = { ok: true }, sync = { ok: true } } = {}) {
   const base = defaultState();
-  const rec = { verifyCalls: [], signInCalls: [], goCalls: [], startSyncCalls: 0, answers: { verify, signIn, sync } };
+  const rec = { verifyCalls: [], signInCalls: [], goCalls: [], startSyncCalls: 0, signedInCalls: [], turnOffCalls: 0, takeBackCalls: [], answers: { verify, signIn, sync } };
   const cloud = {
     signIn: async (email) => { rec.signInCalls.push(email); return rec.answers.signIn; },
     verify: async (email, code) => { rec.verifyCalls.push([email, code]); return rec.answers.verify; },
@@ -31,6 +31,19 @@ function mkApp({ ui = {}, settings = {}, verify = { ok: true, email: 'me@example
     go(screen) { rec.goCalls.push(screen); },
     startSync: async () => { rec.startSyncCalls += 1; return rec.answers.sync; },
     ensureCloud: () => cloud,
+    toast() {},
+    // What core/syncer.js does: 'same' makes the address the owner and forgets the code that was asked for.
+    accounts: {
+      signedIn: async (email) => {
+        rec.signedInCalls.push(email);
+        const { syncPending, ...rest } = app.state.ui;
+        if (signedIn === 'same') app.state = { ...app.state, ui: rest, settings: { ...app.state.settings, syncEmail: email.trim().toLowerCase(), syncOwner: email.trim().toLowerCase() } };
+        return signedIn;
+      },
+      turnOff: async () => { rec.turnOffCalls += 1; app.updateSettings({ syncOn: false }); },
+      kept: () => kept,
+      takeBack: (key) => { rec.takeBackCalls.push(key); return true; },
+    },
   };
   return { app, rec };
 }
@@ -269,4 +282,36 @@ test('Sync now asks for a sync of its own, not one that started before the tap',
   card.querySelectorAll('button').item(0).click();
   await flush();
   assert.deepEqual(asked, [{ fresh: true }]);
+});
+
+test("someone else's progress on the device: the card starts no sync of its own", async () => {
+  const { app, rec } = mkApp({ ui: { syncPending: { email: 'me@example.com', sentAt: NOW } }, signedIn: 'no' });
+  const card = syncSection(app, () => NOW, tick);
+  const code = one(card, 'code');
+  code.value = '123456';
+  code.dispatch('input');
+  one(card, 'verify').click();
+  await flush(); await flush();
+  assert.deepEqual(rec.signedInCalls, ['me@example.com']);
+  assert.equal(rec.startSyncCalls, 0);
+  assert.equal(app.state.settings.syncOn, false);
+  assert.deepEqual(rec.goCalls, ['settings']);
+});
+
+test('progress that is set aside shows in the card; only a copy without a name can be claimed, after a yes', async () => {
+  const kept = [{ key: 'k1', owner: '<b>a@example.com' }, { key: 'k2', owner: '' }];
+  for (const settings of [{}, { syncOn: true, syncEmail: 'me@example.com' }]) {
+    const { app, rec } = mkApp({ settings, kept });
+    const card = syncSection(app, () => NOW, tick);
+    assert.ok(card.textContent.includes(en.keptFor('<b>a@example.com')));
+    assert.ok(card.textContent.includes(en.keptUnknown));
+    assert.equal(card.querySelectorAll('[data-role="take"]').length, 1);
+    globalThis.window.confirm = () => false;
+    one(card, 'take').click(); await flush();
+    assert.deepEqual(rec.takeBackCalls, []);
+    globalThis.window.confirm = () => true;
+    one(card, 'take').click(); await flush();
+    assert.deepEqual(rec.takeBackCalls, ['k2']);
+    assert.equal(rec.startSyncCalls, settings.syncOn ? 1 : 0);
+  }
 });

@@ -255,7 +255,7 @@ export function renderSettings(app, _params, root) {
           h('label', { class: 'btn btn-ghost small file-btn' }, importInput, t('importData')),
           h('button', {
             class: 'btn btn-danger small',
-            onclick: () => { if (window.confirm(t('resetConfirm'))) { app.reset(); app.go('home'); } },
+            onclick: () => { if (window.confirm(t('resetConfirm', app.accounts.kept().length))) app.accounts.erase(); },
           }, t('resetData'))),
         importArea)),
     versionLine,

@@ -265,7 +265,7 @@ test('the done screen heads the unlocked milestones with the badges title', asyn
 test('settings: picking the other language unlocks bilingual and toasts; picking the same one does not', async () => {
   const { renderSettings } = await import('../src/ui/settings.js');
   const toasts = [];
-  const app = { t, lang: 'nl', state: defaultState(), today: () => TODAY, go() {}, toast: (x) => toasts.push(x), setState(s) { this.state = s; }, updateSettings(p) { this.state = { ...this.state, settings: { ...this.state.settings, ...p } }; this.lang = this.state.settings.lang; } };
+  const app = { t, lang: 'nl', state: defaultState(), today: () => TODAY, accounts: { kept: () => [] }, go() {}, toast: (x) => toasts.push(x), setState(s) { this.state = s; }, updateSettings(p) { this.state = { ...this.state, settings: { ...this.state.settings, ...p } }; this.lang = this.state.settings.lang; } };
   const root = document.createElement('div');
   renderSettings(app, {}, root);
   const pick = (label) => [...root.querySelectorAll('.segmented button')].find((x) => x.textContent === label).click();

@@ -24,7 +24,12 @@ const rec = (name, x) => { (window[name] = window[name] || []).push(x); try { se
 export function createClient(url, key, options) {
   window.__opts = options;
   window.__loads = (window.__loads || 0) + 1;
-  let session = cfg().session ? { user: { id: 'u1', email: cfg().session } } : null;
+  const as = (email) => ({ user: { id: email.toLowerCase(), email } });
+  let session = cfg().session ? as(cfg().session) : null;
+  // Kept across a reload, as the real client does; a row per account in '__rows'.
+  const keep = (email) => { session = email ? as(email) : null; localStorage.setItem('__fakeCfg', JSON.stringify({ ...cfg(), session: email })); };
+  const rows = () => JSON.parse(localStorage.getItem('__rows') || '{}');
+  const put = (id, state) => { const r = rows(); r[id] = { state, updated_at: 't' + Date.now() + Math.random() }; localStorage.setItem('__rows', JSON.stringify(r)); return r[id].updated_at; };
   return {
     auth: {
       getSession: async () => (cfg().offline ? { data: { session: null }, error: { name: 'AuthRetryableFetchError' } } : { data: { session }, error: null }),
@@ -33,19 +38,24 @@ export function createClient(url, key, options) {
         rec('__auth', ['verify', args]);
         const a = cfg().verify || {};
         if (a.error) return { data: { session: null, user: null }, error: a.error };
-        session = { user: { id: 'u1', email: a.email || args.email } };
+        keep(a.email || args.email);
         return { data: { session, user: session.user }, error: null };
       },
-      signOut: async () => { rec('__auth', ['signOut']); session = null; return { error: null }; },
+      signOut: async () => { rec('__auth', ['signOut']); keep(null); return { error: null }; },
     },
     from: (table) => ({
       select: () => {
         rec('__calls', ['select', table]);
-        return { eq: () => ({ maybeSingle: async () => (cfg().selectFail ? { data: null, error: { message: 'boom' } } : { data: null, error: null }) }) };
+        return { eq: (_c, id) => ({ maybeSingle: async () => (cfg().selectFail ? { data: null, error: { message: 'boom' } } : { data: rows()[id] || null, error: null }) }) };
       },
-      insert: (row) => ({ select: async () => { rec('__calls', ['insert', table, row]); return { data: [{ updated_at: 't1' }], error: null }; } }),
+      insert: (row) => ({ select: async () => { rec('__calls', ['insert', table, row]); return { data: [{ updated_at: put(row.user_id, row.state) }], error: null }; } }),
       update: (row) => {
-        const q = { eq: () => q, select: async () => { rec('__calls', ['update', table, row]); return { data: [{ updated_at: 't2' }], error: null }; } };
+        const at = {};
+        const q = { eq: (c, v) => { at[c] = v; return q; }, select: async () => {
+          rec('__calls', ['update', table, row]);
+          const now = rows()[at.user_id];
+          return { data: now && now.updated_at === at.updated_at ? [{ updated_at: put(at.user_id, row.state) }] : [], error: null };
+        } };
         return q;
       },
     }),
@@ -56,13 +66,13 @@ const fulfillFake = (route) => route.fulfill({ status: 200, contentType: 'text/j
 async function open(browser, server, errors, { state, cfg = {}, hash = '', clock = false }) {
   const ctx = await browser.newContext({ viewport: { width: 320, height: 640 }, serviceWorkers: 'block' });
   await ctx.route('**/src/vendor/supabase.js*', fulfillFake);
-  // Seed once per tab: a later page.goto('/') keeps what the app stored.
+  // Seed once: a later page.goto('/') and a second tab keep what the app stored.
   await ctx.addInitScript(([k, s, c]) => {
     try {
-      if (!sessionStorage.getItem('__seeded')) {
+      if (!localStorage.getItem('__seeded')) {
         localStorage.setItem(k, JSON.stringify(s));
         localStorage.setItem('__fakeCfg', JSON.stringify(c));
-        sessionStorage.setItem('__seeded', '1');
+        localStorage.setItem('__seeded', '1');
       }
       // What the fake recorded before a reload stays visible after it.
       for (const n of ['__auth', '__calls']) { const v = sessionStorage.getItem(n); if (v) window[n] = JSON.parse(v); }
@@ -300,11 +310,88 @@ export const accountSections = [
 
     const page2 = await go(start);
     await page2.locator('[role="dialog"]').waitFor();
-    await page2.locator('[data-answer="yes"]').click();
+    check((await page2.locator('[role="dialog"]').innerText()).includes(en.whoseTitleUnknown), 'the sheet does not ask whose progress it is');
+    await page2.locator('[data-answer="add"]').click();
     check(same(await firstTwo(page2), ['select', 'insert']), 'yes did not start sync');
     const st2 = await stored(page2);
     check(st2.settings.syncEmail === 'other@example.com', `syncEmail is ${st2.settings.syncEmail}`);
     check(st2.settings.syncOn === true, 'syncOn is not true');
+  }),
+
+  section('shared phone: B signs in where A practised; nothing of A reaches B, and A gets it back', async ({ go, check, base }) => {
+    const A = 'a@example.com';
+    const B = 'b@example.com';
+    const settingsA = { syncOn: false, syncEmail: A, syncOwner: A, apiKey: 'sk-ant-test', context: 'work of A' };
+    const page = await go({ state: { ...stateOf(settingsA), events: [{ id: 'e1', date: '2026-12-24', type: 'other', text: 'Salary talk', reflection: null }] } });
+    await page.evaluate(async (b) => {
+      localStorage.setItem('__rows', JSON.stringify({ [b]: { state: { onboarded: true, xp: 10, history: [], events: [] }, updated_at: 't0' } }));
+      const { recordings } = await import('./src/core/recordings.js');
+      await recordings().save({ id: 5, ts: 5, drill: 'minute', body: '', transcript: 'x' }, new Blob(['a']));
+    }, B);
+    const rows = () => page.evaluate(() => JSON.parse(localStorage.getItem('__rows')));
+    const signIn = async (email) => {
+      await settings(page);
+      await page.locator('.sync-card input[type=email]').fill(email);
+      await page.locator('.sync-card [data-role="send"]').click();
+      await page.locator('.sync-card [data-role="code"]').fill('123456');
+      await page.locator('.sync-card [data-role="verify"]').click();
+    };
+    const sheet = page.locator('[role="dialog"]');
+    await signIn(B);
+    await sheet.waitFor();
+    const text = await sheet.innerText();
+    for (const line of [en.whoseTitle(A), en.whoseBody(B), en.whoseFreshKept(A), en.whoseAddNote(A, B)]) check(text.includes(line), `the sheet lacks: ${line}`);
+    await tall(page, '[role="dialog"] button', 'sheet', check);
+    await noOverflow(page, 'sheet', check);
+    check(((await win(page, '__calls')) || []).length === 0, 'a table was called before an answer');
+    // The page is thrown away with the question open.
+    await page.goto(base);
+    await page.waitForFunction(() => window.__app);
+    await sheet.waitFor();
+    check(((await win(page, '__calls')) || []).length === 0, 'a table was called after a reload');
+    // A second tab still shows A. It must load again by itself, or its next save would bring A back.
+    const tab = await page.context().newPage();
+    await tab.goto(base);
+    await tab.waitForFunction(() => window.__app && window.__app.state.xp === 120);
+    await Promise.all([tab.waitForEvent('load'), page.waitForEvent('load'), page.locator('[data-answer="fresh"]').click()]);
+    await tab.waitForFunction(() => window.__app && window.__app.state.settings.syncOwner === 'b@example.com');
+    await tab.close();
+    await page.waitForFunction(() => window.__app && window.__app.state.xp === 10);
+    await page.waitForFunction(() => window.__app.state.settings.syncPrint);
+    const mixed = JSON.stringify((await rows())[B]);
+    check(!mixed.includes('Salary') && (await rows())[B].state.history.length === 0, 'the row of B holds progress of A');
+    const st = await stored(page);
+    check(st.settings.apiKey === '' && st.settings.context === '' && !st.settings.leftovers, 'the key, the work context or the clean-up mark is still there');
+    check(await page.evaluate(async () => (await (await import('./src/core/recordings.js')).recordings().list()).length) === 0, 'a recording of A is still there');
+    check((await page.evaluate(() => document.getElementById('app').dataset.screen)) !== 'welcome', 'B sees the welcome again');
+    await settings(page);
+    check((await page.locator('.sync-card').innerText()).includes(en.keptFor(A)), 'the card does not name the copy of A');
+    await page.locator('.sync-card [data-role="off"]').click();
+    await page.locator('.sync-card input[type=email]').waitFor();
+    // The other way round.
+    await signIn(A);
+    await sheet.waitFor();
+    check((await sheet.innerText()).includes(en.whoseFreshStored(B)), 'the sheet does not say that B is stored');
+    await Promise.all([page.waitForEvent('load'), page.locator('[data-answer="fresh"]').click()]);
+    await page.waitForFunction((a) => (JSON.parse(localStorage.getItem('__rows'))[a] || {}).state, A);
+    const all = await rows();
+    check(all[A].state.xp === 120 && JSON.stringify(all[A]).includes('Salary'), 'A did not get the copy back');
+    check(all[B].state.xp === 10 && !JSON.stringify(all[B]).includes('Salary'), 'the row of B changed');
+    check(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes(':kept:')).length) === 0, 'a copy stayed behind');
+  }),
+
+  section('erase everything: signs out, and leaves nothing of a person on the device', async ({ go, check }) => {
+    const page = await go({ state: stateOf({ syncOn: true, syncEmail: 'me@example.com', apiKey: 'sk-ant-test' }), cfg: { session: 'me@example.com' } });
+    await firstTwo(page);
+    await settings(page);
+    page.once('dialog', (d) => d.accept());
+    await Promise.all([page.waitForEvent('load'), page.locator('[data-section="data"] .btn-danger').click()]);
+    await page.waitForFunction(() => window.__app && document.getElementById('app').dataset.screen === 'welcome');
+    const st = await stored(page);
+    check(!st.settings.syncOn && !st.settings.syncOwner && st.settings.apiKey === '' && st.history.length === 0, 'something is left in the state');
+    check(((await win(page, '__auth')) || []).some((a) => a[0] === 'signOut'), 'signOut was not called');
+    const row = await page.evaluate(() => JSON.parse(localStorage.getItem('__rows'))['me@example.com']);
+    check(row && row.state.xp === 120, 'the row in the cloud changed');
   }),
 ];
 
