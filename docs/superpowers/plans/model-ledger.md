@@ -1011,3 +1011,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | second blind round, KPI test | sonnet | 4 | 0.3 min | 90k | 41 of 41 right |
 | 2026-12-23 | re-review practice test perf.kpis | sonnet | 31 | 2.9 min | 224k | approved after 5 small texts |
 | 2026-12-23 | shared phone: fixes from re-review 1 | sonnet | 45 | 29.5 min | 198k | all fixed, 960 taps on the strip choose nothing, in re-review |
+| 2026-12-23 | vary option order of select-all items in practice tests | sonnet | - | - | - | right options evenly spread, in review |
