@@ -259,3 +259,13 @@ test('LICENSES.md names both SDKs and how to rebuild them', () => {
   const text = read('LICENSES.md');
   for (const s of ['@supabase/supabase-js', '2.119.2', '@anthropic-ai/sdk', '0.133.0', 'bash scripts/vendor/build.sh']) assert.ok(text.includes(s), s);
 });
+
+test('signing out without a network removes the login from the device', async () => {
+  const storage = memoryStorage({ [STORAGE_KEY]: JSON.stringify(storedSession(3600)) });
+  const { createClient } = await import('../src/vendor/supabase.js');
+  await withFetch(async () => { throw new TypeError('fetch failed'); }, async () => {
+    const cloud = createCloud({ load: async () => ({ createClient: (u, k, o) => createClient(u, k, { ...o, auth: { ...o.auth, storage, autoRefreshToken: false } }) }) });
+    assert.equal((await cloud.signOut()).ok, true);
+  });
+  assert.equal(storage.getItem(STORAGE_KEY), null);
+});

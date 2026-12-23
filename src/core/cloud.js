@@ -49,14 +49,16 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
   };
   // The session's user, or a refusal before any table call: no session, or a
   // session for another account than the confirmed one.
-  const account = async (c) => {
+  // want: the address `expect` named when the call was made, not when the session is read: a device that changes
+  // hands in between must not send the old state under the new address.
+  const account = async (c, want) => {
     const { data, error } = await c.auth.getSession();
     const u = (data.session || {}).user || null;
     // A refresh that failed for lack of network keeps the stored session, so
     // it is not a sign-out. The client repeats that answer for a minute.
     if (!u && error && error.name === 'AuthRetryableFetchError') return { refused: { ok: false, error: 'network' } };
     if (!u) return { refused: { ok: false, error: 'auth' } };
-    if (expect && !sameAccount(u.email, expect())) return { refused: { ok: false, error: 'account', email: u.email } };
+    if (expect && !sameAccount(u.email, want)) return { refused: { ok: false, error: 'account', email: u.email } };
     return { u };
   };
 
@@ -90,9 +92,9 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
       const u = await user(await get());
       return { ok: true, email: u ? u.email : null };
     }),
-    pull: () => safely(async () => {
+    pull: (want = expect && expect()) => safely(async () => {
       const c = await get();
-      const { u, refused } = await account(c);
+      const { u, refused } = await account(c, want);
       if (refused) return refused;
       const { data, error } = await c.from('progress').select('state, updated_at').eq('user_id', u.id).maybeSingle();
       if (error) return { ok: false, error: 'pull', detail: error.message };
@@ -105,9 +107,9 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
     // slip in between. Without it, a plain insert: it cannot replace a row.
     // written: false means no row came back (another row than the one expected,
     // or an answer without one); ok: false means the write was refused or failed.
-    push: (state, rev) => safely(async () => {
+    push: (state, rev, want = expect && expect()) => safely(async () => {
       const c = await get();
-      const { u, refused } = await account(c);
+      const { u, refused } = await account(c, want);
       if (refused) return refused;
       const table = c.from('progress');
       const row = syncable(state);
@@ -124,7 +126,8 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
     signOut: () => safely(async () => {
       const c = await get();
       await c.auth.signOut({ scope: 'local' }); // other devices stay signed in
-      return { ok: true };
+      // The client reports a failed request but may have dropped the session all the same: look, do not guess.
+      return (await user(c)) ? { ok: false, error: 'signout' } : { ok: true };
     }),
   };
 }

@@ -578,3 +578,34 @@ test('app.js asks for a fresh sync on return, and startSync passes that on', () 
   assert.ok(app.includes("document.addEventListener('visibilitychange', () => { if (app.state.settings.syncOn && app.cloud) { if (document.visibilityState === 'hidden') app.syncer.leaving(); else { app.startSync({ fresh: true }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); }); } }"), 'return to the app');
   assert.ok(app.includes('async startSync(opts) { this.ensureCloud(); const res = await this.syncer.syncNow(opts);'), 'startSync');
 });
+
+// Shared devices: the owner of the progress changes while a write is on its way. What that write stored belongs to
+// the old owner, so it must not count as stored for the new one.
+test('the owner changes during a write: it does not count as stored, in a sync and on leaving', async () => {
+  let owner = 'a';
+  let hold = null;
+  let writes = 0;
+  const stored = [];
+  const s = createSyncer({
+    cloud: { pull: async () => ({ ok: true, state: null, rev: 't0' }), push: async () => { writes += 1; if (hold) await hold; return { ok: true, written: true, rev: `t${writes}` }; } },
+    getState: () => defaultState(), setState: () => {}, account: () => owner, onStored: () => stored.push(owner),
+  });
+  await s.syncNow();
+  assert.deepEqual(stored, ['a']);
+  let go;
+  hold = new Promise((r) => { go = r; });
+  const leave = s.leaving();
+  owner = 'b';
+  go();
+  await leave;
+  assert.deepEqual(stored, ['a']);
+  assert.equal(await s.leaving(), null, 'the updated_at of the old owner is not used for the new one');
+  owner = 'a';
+  hold = new Promise((r) => { go = r; });
+  const sync = s.syncNow();
+  await new Promise((r) => setTimeout(r, 0));
+  owner = 'b';
+  go();
+  assert.deepEqual(await sync, { ok: false, error: 'moved' });
+  assert.deepEqual(stored, ['a']);
+});

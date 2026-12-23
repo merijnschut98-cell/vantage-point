@@ -233,3 +233,21 @@ test('an answer without a row never counts as written, for an insert as for an u
     }
   }
 });
+
+test('the account is the one of the moment of the call: a device that changes hands in between sends nothing', async () => {
+  for (const call of [(c) => c.push({ xp: 900 }), (c) => c.push({ xp: 900 }, 't1'), (c) => c.pull()]) {
+    let owner = 'a@example.com';
+    const fake = fakeSupabase({ user: { id: 'u2', email: 'b@example.com' } });
+    const cloud = createCloud({ load: async () => ({ createClient: () => fake }), url: 'https://x.supabase.co', key: 'pk', expect: () => owner });
+    const res = call(cloud);
+    owner = 'b@example.com';
+    assert.equal((await res).error, 'account');
+    assert.equal(fake.calls.length, 0);
+  }
+});
+
+test('signing out says so when the session is still there', async () => {
+  const kept = fakeSupabase();
+  assert.deepEqual(await cloudWith(kept).signOut(), { ok: false, error: 'signout' });
+  assert.equal((await cloudWith(fakeSupabase({ user: null })).signOut()).ok, true);
+});

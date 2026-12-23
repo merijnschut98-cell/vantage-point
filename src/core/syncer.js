@@ -9,7 +9,9 @@ export const CODE_WINDOW_MS = 3600000;
 
 // onAccount(email): the cloud refused a session for another account than the
 // confirmed one; nothing was read or written.
-export function createSyncer({ cloud, getState, setState, now = Date.now, schedule = setTimeout, cancel = clearTimeout, onAuthLost = () => {}, onAccount = () => {} }) {
+// account(): whose progress is on the device. A sync that was under way when it changed stops there.
+// onStored(state): the row of that account now holds this state.
+export function createSyncer({ cloud, getState, setState, now = Date.now, schedule = setTimeout, cancel = clearTimeout, onAuthLost = () => {}, onAccount = () => {}, account = () => '', onStored = () => {} }) {
   let running = null;
   let timer = null;
   // True only while the last sync succeeded and no new one has started: only
@@ -26,13 +28,19 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
     return res;
   };
 
+  // The account `rev` belongs to.
+  let revOf = '';
+  const moved = () => ({ ok: false, error: 'moved' });
+
   async function run() {
+    const who = account();
     inStep = false;
     let changed = false;
     // The write holds only if the row is still the one that was pulled. If it
     // is not, another device wrote: pull and merge again, at most twice more.
     for (let tries = 0; tries < WRITE_TRIES; tries += 1) {
       const pulled = await cloud.pull();
+      if (account() !== who) return moved();
       if (!pulled.ok) {
         if (pulled.error === 'auth') onAuthLost();
         return failed(pulled);
@@ -43,10 +51,13 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
         changed = true;
       }
       const pushed = await cloud.push(merged, pulled.rev);
+      if (account() !== who) return moved();
       if (!pushed.ok) return failed(pushed);
       if (pushed.written === false) continue;
       inStep = true;
       rev = pushed.rev || null;
+      revOf = who;
+      onStored(merged);
       st.lastSync = now();
       st.error = null;
       return { ok: true, changed };
@@ -92,9 +103,13 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
     // device wrote since, nothing changes. A skipped push loses nothing: the
     // state is saved on the device and the next sync merges it.
     leaving() {
-      if (!inStep || !rev) return Promise.resolve(null);
+      if (!inStep || !rev || account() !== revOf) return Promise.resolve(null);
       const seen = rev;
-      return cloud.push(getState(), seen).then((res) => {
+      const who = revOf;
+      const sent = getState();
+      return cloud.push(sent, seen).then((res) => {
+        if (account() !== who) return res;
+        if (res.ok && res.written) onStored(sent);
         // A sync that ran meanwhile knows a newer one.
         if (res.ok && res.written && rev === seen) rev = res.rev;
         return res;
