@@ -1065,7 +1065,7 @@ html.figure-full-open, html.figure-full-open body { overflow: hidden; }
 }
 .start-tile img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-subtle); }
 @media (max-width: 399px) {
-  .start-subjects { gap: 2px; }
+  .start-subjects { gap: 0; }
   .start-tile { font-size: var(--text-xs); }
 }
 
