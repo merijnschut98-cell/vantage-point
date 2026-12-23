@@ -179,10 +179,11 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip 
     const t = e && e.target;
     return !!(t && typeof t.closest === 'function' && NO_SWIPE.some((sel) => t.closest(sel)));
   };
+  const selection = () => { const sel = typeof window !== 'undefined' && typeof window.getSelection === 'function' ? window.getSelection() : null; return sel && !sel.isCollapsed ? sel : null; };
   const begin = (x, y, mouse = false) => {
     eatUntil = 0;
     const card = topCard();
-    start = card ? { x, y, time: now(), edgeUp: atEdge(card, -1), edgeDown: atEdge(card, 1), lock: null, mouse } : null;
+    start = card ? { x, y, time: now(), edgeUp: atEdge(card, -1), edgeDown: atEdge(card, 1), lock: null, mouse, selected: !!selection() } : null;
   };
   // A drag that ends without its up (released outside, cancelled, capture lost): the card goes back, nothing pages.
   const cancel = () => { start = null; settle(); };
@@ -194,8 +195,11 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip 
     const dy = y - s.y;
     if (!s.lock && Math.max(Math.abs(dx), Math.abs(dy)) >= FOLLOW_PX) s.lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
     if (s.lock !== 'x') return;
+    const sel = selection();
+    // a long press selected a word in this same touch: the finger extends the selection, it turns no card
+    if (sel && !s.mouse && !s.selected) { cancel(); return; }
     // a sideways mouse drag selects no text (a selection would turn the next drag into a native text drag)
-    if (typeof window !== 'undefined' && typeof window.getSelection === 'function') { const sel = window.getSelection(); if (sel && !sel.isCollapsed && sel.removeAllRanges) sel.removeAllRanges(); }
+    if (sel && sel.removeAllRanges) sel.removeAllRanges();
     if (reduced) return;
     const c = topCard();
     if (!c) return;
@@ -227,7 +231,8 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip 
     if (dy > 0 ? s.edgeDown : s.edgeUp) page(dy > 0 ? 1 : -1);
   };
   const pt = (p) => [p.clientX || 0, p.clientY || 0];
-  const onTouchStart = (e) => { if (ownGesture(e)) { start = null; return; } const p = e.touches && e.touches[0]; if (p) begin(...pt(p)); };
+  // One finger swipes. A second finger (a pinch) ends the drag, and what is left of it starts none.
+  const onTouchStart = (e) => { if (e.touches && e.touches.length > 1) { cancel(); return; } if (ownGesture(e)) { start = null; return; } const p = e.touches && e.touches[0]; if (p) begin(...pt(p)); };
   const onTouchMove = (e) => { const p = e.touches && e.touches[0]; if (p) follow(...pt(p)); };
   const onTouchEnd = (e) => { const p = e.changedTouches && e.changedTouches[0]; if (p) finish(...pt(p)); };
   const onTouchCancel = () => cancel();

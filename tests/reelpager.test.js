@@ -706,3 +706,39 @@ test('axis x: a drag on a film, a figure, a chart, a picture or an order questio
     pager.destroy();
   }
 });
+
+// Review 23 Dec: two fingers are a pinch, and a long press that selects text and then slides is a selection.
+test('axis x: a second finger ends the drag: a pinch turns no card, whichever finger lifts first', () => {
+  const { pager, cards } = makeX();
+  const at = (x, id) => ({ identifier: id, clientX: x, clientY: 300 });
+  pager.el.dispatch('touchstart', { touches: [at(300, 0)] });
+  pager.el.dispatch('touchmove', { touches: [at(280, 0)] });
+  assert.ok(cards[0].classList.contains('deck-drag'));
+  pager.el.dispatch('touchstart', { touches: [at(280, 0), at(60, 1)] });
+  assert.equal(cards[0].style.transform || '', '', 'the card is back');
+  pager.el.dispatch('touchmove', { touches: [at(200, 0), at(140, 1)] });
+  pager.el.dispatch('touchend', { touches: [at(140, 1)], changedTouches: [at(200, 0)] });
+  pager.el.dispatch('touchend', { touches: [], changedTouches: [at(140, 1)] });
+  assert.equal(pager.index(), 0);
+  drag(pager, 300, 240);
+  assert.equal(pager.index(), 1, 'the next one-finger swipe works again');
+  pager.destroy();
+});
+
+test('axis x: a finger that made a text selection in this touch extends it, turns no card and keeps the selection', () => {
+  const { pager } = makeX();
+  const had = window.getSelection;
+  const sel = { isCollapsed: true, removed: 0, removeAllRanges() { this.removed += 1; this.isCollapsed = true; }, toString: () => 'woord' };
+  window.getSelection = () => sel;
+  try {
+    pager.el.dispatch('touchstart', { touches: [{ clientX: 300, clientY: 300 }] });
+    sel.isCollapsed = false; // the long press
+    pager.el.dispatch('touchmove', { touches: [{ clientX: 220, clientY: 300 }] });
+    pager.el.dispatch('touchend', { changedTouches: [{ clientX: 200, clientY: 300 }] });
+    assert.equal(pager.index(), 0);
+    assert.equal(sel.removed, 0, 'his selection stays');
+    drag(pager, 300, 240, { steps: [260] }); // the selection was there before this touch: a swipe is a swipe
+    assert.equal(pager.index(), 1);
+  } finally { window.getSelection = had; }
+  pager.destroy();
+});

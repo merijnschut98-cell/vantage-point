@@ -5,8 +5,9 @@ import { ring, flame } from './motion.js';
 import { sceneFor, FALLBACK_SCENE } from '../core/scenes.js';
 import { reelOn } from '../core/reel.js';
 import { MODULES } from '../content/courses/index.js';
-import { dueCourseQuestions } from '../core/coursereview.js';
-import { levelsDone } from '../core/course.js';
+import { dueCourseQuestions, dueSession } from '../core/coursereview.js';
+import { levelsDone, reviewsLeftToday } from '../core/course.js';
+import { seededRng } from '../core/lesson.js';
 import { isStreakAlive } from '../core/progress.js';
 
 export const SHELF_MAX = 3;
@@ -63,19 +64,27 @@ export function shelf(app, items) {
 }
 
 // The shelf's items for a subject: each reel module with reviews due, from the review table and the index alone.
-// Opening one starts the subject's review session. `due` is the subject's due list, computed once per render.
+// Opening one starts a review session of that module alone, within the daily limit. `due` is the subject's due list, computed once per render.
 export function shelfItems(app, subject, due = dueCourseQuestions(app.state.courseReviews || {}, app.today(), subject, app.lang)) {
   const counts = new Map();
   for (const q of due) {
-    const id = String(q.lessonId || q.questionId).split('.').slice(0, 2).join('.');
+    const id = moduleIdOf(q.lessonId || q.questionId);
     if (reelOn(id)) counts.set(id, (counts.get(id) || 0) + 1);
   }
   return [...counts].map(([moduleId, n]) => {
     const meta = MODULES.find((m) => m.id === moduleId);
     if (!meta) return null;
     const { done, total } = levelsDone(app.state, meta);
-    return { moduleId, title: meta.title[app.lang] || meta.title.en, due: n, fraction: total ? done / total : 0, onOpen: () => app.go('due', { subject }) };
+    return { moduleId, title: meta.title[app.lang] || meta.title.en, due: n, fraction: total ? done / total : 0, onOpen: () => app.go('due', { subject, questionIds: moduleSession(app, subject, moduleId) }) };
   }).filter(Boolean);
+}
+
+const moduleIdOf = (lessonId) => String(lessonId || '').split('.').slice(0, 2).join('.');
+const seedOf = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+// The review session of one module: the subject's rules (ten at most, three lapsed, the daily limit) on its reviews.
+function moduleSession(app, subject, moduleId) {
+  const own = Object.fromEntries(Object.entries(app.state.courseReviews || {}).filter(([, r]) => r && moduleIdOf(r.lesson) === moduleId));
+  return dueSession(own, app.today(), subject, app.lang, seededRng(seedOf(`${app.today()}|${moduleId}`)), { left: reviewsLeftToday(app.state, subject, app.today()) });
 }
 
 // The streak with its flame; it grows once a day, the first time home draws on a day the streak went up
