@@ -123,6 +123,7 @@ export default {
         },
         {
           q: 'Wat is de belangrijkste taak van het beschermgas?',
+          hint: 'Het smeltbad is vloeibaar en gloeiend heet. Waartegen zou het bescherming nodig kunnen hebben?',
           options: [
             'De toorts koelen',
             'Lasmetaal aan het smeltbad toevoegen',
@@ -226,6 +227,7 @@ export default {
       pre: [
         {
           q: 'Een MAG-lasser draait de draadsnelheid omhoog. Wat verandert daar vooral door?',
+          hint: 'Meer draad per minuut moet ook allemaal smelten. Waar komt de warmte daarvoor vandaan?',
           options: ['De stroom (ampère)', 'Het gasdebiet', 'De lassnelheid', 'De diameter van de draad'],
           answer: 'De stroom (ampère)',
           why: 'Een MAG-stroombron houdt de spanning vast; meer draad per minuut trekt meer stroom.',
@@ -308,6 +310,7 @@ export default {
         },
         {
           q: 'Wat is de warmte-inbreng bij MAG ten opzichte van de booglasenergie?',
+          hint: 'Stel je de open boog boven de plaat voor. Waar kan de warmte allemaal heen?',
           options: [
             'Gelijk: de boogwarmte gaat helemaal het werkstuk in',
             'Hoger, omdat de draad extra warmte meebrengt',
@@ -696,6 +699,7 @@ export default {
       recall: [
         {
           q: 'Een staal heeft een hoog koolstofequivalent (CEV). Wat zegt dat over het staal?',
+          hint: 'Let op het woord equivalent: andere elementen tellen mee alsof ze koolstof zijn. Waarvoor zou een lasser dat willen weten?',
           options: [
             'Hoeveel koolstof het staal in totaal bevat',
             'Hoe sterk het staal is bij kamertemperatuur',
@@ -707,6 +711,7 @@ export default {
         },
         {
           q: 'Een lasingenieur zoekt waarom een las dagen na het lassen scheurde. Welke drie dingen heeft een waterstofscheur tegelijk nodig?',
+          hint: 'Streep eerst de rijtjes weg met iets dat je juist tegen scheuren doet. Bedenk dan wat dagen nodig heeft om te werken.',
           options: [
             'Een harde structuur, voorwarmen en droge draad',
             'Zuurstof, een harde structuur en spanning',
@@ -724,6 +729,7 @@ export default {
         },
         {
           q: 'Een frame van aluminium 6082-T6 wordt gelast. Hoe sterk is de WBZ?',
+          hint: '6082-T6 is sterk door een eerdere warmtebehandeling. Wat doet de laswarmte met dat effect?',
           options: [
             'Even sterk als het basismateriaal',
             'Sterker, door de warmte',
@@ -1131,6 +1137,7 @@ export default {
         },
         {
           q: 'Het koelwaterdebiet naar een tang halveert door een vuil filter. Wat gebeurt er?',
+          hint: 'Elk punt maakt de kappen heet. Wat gebeurt er met zacht koper als die warmte blijft zitten?',
           options: [
             'De kappen worden zacht en slijten sneller',
             'De lenzen van de punten worden groter',
@@ -1418,7 +1425,7 @@ export default {
         },
         {
           term: 'Knoop',
-          def: 'Het ronde propje lasmetaal dat een goed punt bij de peeltest uit de plaat trekt.',
+          def: 'Het ronde propje lasmetaal dat een goed punt bij de peeltest uit de plaat trekt. Bij clinchen: de vervormde plek waarmee de platen in elkaar haken.',
         },
         {
           term: 'Grensvlakbreuk',
@@ -1571,6 +1578,7 @@ export default {
         },
         {
           q: 'Inkoop kiest een andere staalleverancier met een andere coating voor dezelfde plaatcombinatie. Wat is het beste voorstel?',
+          hint: 'Let op wat er verandert en wat gelijk blijft. Waar zit de coating tijdens een punt, en wat kan dat uitmaken?',
           kind: 'best',
           options: [
             'De stroom laten staan: het is toch dezelfde dikte',
@@ -1843,7 +1851,7 @@ export default {
         },
         {
           term: 'Vervorming',
-          def: 'Krom trekken of krimpen van het onderdeel door de laswarmte.',
+          def: 'Krom trekken of krimpen van het onderdeel door de laswarmte. Algemeen: een verandering van vorm, ook onder belasting.',
         },
         {
           term: 'ISO 5817',
@@ -1859,6 +1867,7 @@ export default {
       pre: [
         {
           q: 'Wat is een LMB (lasmethodebeschrijving, in het Engels WPS)?',
+          hint: 'Lees de naam voluit. Welke van de vier papieren gebruikt een lasser, welke een keurder en welke een tekenaar?',
           options: [
             'Het certificaat waarmee een lasser mag lassen',
             'Het keuringsrapport van een afgeronde las',
@@ -1977,6 +1986,7 @@ export default {
         },
         {
           q: 'Wat is het verschil tussen een LMK (WPQR) en een LMB (WPS)?',
+          hint: 'Eén van de twee ontstaat in het lab, de andere ligt op de werkplek. Welke vraag beantwoordt elk?',
           options: [
             'De LMB is het testrapport, de LMK de lasinstructie',
             'De LMK bewijst de methode, de LMB is de lasinstructie',
@@ -2584,6 +2594,7 @@ export default {
         },
         {
           q: 'Waarom rekent een engineer met de spanningsdoorsnede en niet met de volle doorsnede van de bout?',
+          hint: 'Trek in gedachten aan een bout tot hij knapt. Waar verwacht je de breuk, en wat betekent dat voor het rekenen?',
           options: [
             'Omdat de moer de kracht van de bout draagt',
             'Omdat de kop van de bout zwakker is dan de draad',
@@ -2668,7 +2679,7 @@ export default {
         },
         {
           term: 'Vloeigrens',
-          def: 'De spanning waarbij een bout blijvend gaat rekken; bij 8.8 is dat 640 MPa.',
+          def: 'De spanning waarbij metaal, bijvoorbeeld in een bout, blijvend gaat rekken; bij een bout 8.8 is dat 640 MPa.',
         },
         {
           term: 'Spanningsdoorsnede',
@@ -2835,6 +2846,7 @@ export default {
         },
         {
           q: 'Waarom wordt een M10-bout van klasse 8.8 voorgespannen tot ruim onder zijn vloeigrens?',
+          hint: 'Denk aan wat een bout moet blijven doen als de monteur al weg is, en wat de vloeigrens daarmee te maken heeft.',
           options: [
             'Anders past de moer niet meer op de draad',
             'Anders rekt hij blijvend en verliest klemkracht',
@@ -3017,6 +3029,7 @@ export default {
       recall: [
         {
           q: 'Een aandraaimethode heeft een aanhaalfactor van 1,6. Hoe verhoudt zich de hoogste voorspanning tot de laagste die de methode kan geven?',
+          hint: 'Lees 1,6 als een verhouding tussen twee voorspanningen. Stel de laagste op 100.',
           options: [
             'De laagste is zestig procent hoger dan de hoogste',
             'De hoogste is zestien procent hoger dan de laagste',
@@ -3039,6 +3052,7 @@ export default {
         },
         {
           q: 'Waarom mag een bout die tot voorbij de vloeigrens is aangedraaid meestal niet opnieuw gebruikt worden?',
+          hint: 'Denk aan een paperclip die je al eens hebt verbogen. Is die nog zoals nieuw?',
           options: [
             'De draad van de moer is beschadigd door het aandraaien',
             'De kop van de bout is te ver ingedrukt',
@@ -3412,7 +3426,7 @@ export default {
             'De stempel perst beide platen in een matrijs, zodat het metaal zijdelings uitvloeit en een knoop vormt die in elkaar haakt. Er is geen extra onderdeel of warmte nodig, dus het is snel en goedkoop.',
           ],
           simpler: [
-            'Een drukknoop klikt dicht doordat de stift in het gat haakt. Bij clinchen drukt een stempel de platen zo in elkaar dat ze in elkaar haken, zonder knoop of nagel. Je ziet het aan de kleine ronde knoop aan de onderkant.',
+            'Een drukknoop klikt dicht doordat de stift in het gat haakt. Bij clinchen drukt een stempel de platen zo in elkaar dat ze in elkaar haken, zonder stift of klinknagel. Je ziet het aan de kleine ronde knoop aan de onderkant.',
           ],
           ask: ['r5'],
         },
@@ -3467,6 +3481,7 @@ export default {
         },
         {
           q: 'Wat is het grootste voordeel van zelfponsende klinknagels in aluminium carrosserieën?',
+          hint: 'Vergelijk met puntlassen en met een gewone klinknagel. Wat doet elk van die twee met het aluminium?',
           options: [
             'Geen voorgeboord gat en geen warmte',
             'Klinknagels zijn aan de buitenkant onzichtbaar',
@@ -3782,7 +3797,7 @@ export default {
         },
         {
           term: 'Rups',
-          def: 'Doorlopende streng lijm met een vaste diameter, door een robot of doseerkop gelegd.',
+          def: 'Doorlopende streng lijm met een vaste diameter, door een robot of doseerkop gelegd. Bij lassen: de lijn lasmetaal.',
         },
         {
           term: 'Cohesieve breuk',
@@ -4325,6 +4340,7 @@ export default {
         },
         {
           q: 'Wat doet een toortsreiniging?',
+          hint: 'Het station staat in de cel binnen bereik van de robot. Bedenk wat er na veel lassen aan de toorts zelf verandert.',
           options: [
             'De robot opnieuw kalibreren na een storing',
             'Het mondstuk reinigen en de draad knippen',
@@ -4336,6 +4352,7 @@ export default {
         },
         {
           q: 'Waarvoor dient een positioner?',
+          hint: 'Denk aan de naam: iets wordt in een positie gebracht. Wat, en waarom zou een lasser dat willen?',
           options: [
             'Het werkstuk draaien zodat de robot vlak last',
             'De robot naar de volgende cel verplaatsen',
@@ -4531,6 +4548,7 @@ export default {
         },
         {
           q: 'Wat doen de aanslagen en klemmen van een lasmal?',
+          hint: 'Denk aan de 3-2-1-regel uit de les: waar raakt het deel de mal, en wat gebeurt er daarna?',
           options: [
             'Aanslagen positioneren het deel, klemmen houden het',
             'Aanslagen verwarmen de delen, klemmen koelen ze weer af',
@@ -4623,7 +4641,7 @@ export default {
         },
         {
           term: 'Hechten',
-          def: 'Delen vooraf vastzetten met korte lasjes, die de spleet houden en een deel van de krimp weerstaan.',
+          def: 'Delen vooraf vastzetten met korte lasjes, die de spleet houden en een deel van de krimp weerstaan. Bij lijm betekent hechten: blijven plakken.',
         },
         {
           term: 'Lasvolgorde',
@@ -4760,6 +4778,7 @@ export default {
         },
         {
           q: 'Een stroombron heeft 60% inschakelduur bij 300 A. Wat betekent dat?',
+          hint: 'Inschakelduur gaat over de stroombron, niet over de lasser. Wat begrenst een apparaat dat lang veel stroom levert?',
           options: [
             'De lasser haalt zestig procent boogbrandtijd',
             'Hij kan op 300 A zes van tien minuten lassen',
@@ -4959,6 +4978,7 @@ export default {
         },
         {
           q: 'Een constructiebedrijf kiest een deel van ISO 3834 voor zijn kwaliteitssysteem. Welk deel heeft de strengste kwaliteitseisen?',
+          hint: 'Lees wat er achter elk deel staat, en ga niet af op het nummer.',
           options: [
             'Deel 4: elementair',
             'Deel 3: standaard',
