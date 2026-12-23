@@ -117,7 +117,7 @@ export default {
           q: 'De kunststofkorrels worden niet goed gesmolten en komen als stukjes in het product terecht. Bij welk deel van de machine zoek je de oorzaak?',
           options: ['De sluitunit met de geleidekolommen', 'De spuitunit met de cilinder en de schroef', 'De uitwerppennen in de matrijs', 'De vaste plaat met de matrijshelft'],
           answer: 'De spuitunit met de cilinder en de schroef',
-          why: 'De spuitunit smelt de kunststof, met de schroef en de verwarmingsbanden. De sluitunit houdt alleen de matrijs dicht.',
+          why: 'De spuitunit smelt de kunststof, met de schroef en de verwarmingsbanden. De sluitunit houdt alleen de matrijs dicht. Die schroef is jonger dan de machine zelf: John Wesley Hyatt en zijn broer Isaiah kregen al in 1872 patent op een vroege spuitgietmachine. De schroef kwam pas in 1946.',
         },
         {
           q: 'Een matrijs is alleen vrijgegeven op pers 4, en steeds meer orders willen daar draaien. Wat verwacht je?',
@@ -2768,7 +2768,7 @@ export default {
           hint: 'Het is een kaart die bij het instellen hoort. Wie leest hem, en wat wil die zeker weten voor hij start?',
           options: ['De orderplanning van de pers', 'De handleiding van de spuitgietmachine', 'Een lijst met fouten van de matrijs', 'De goedgekeurde lijst voor één matrijs en pers'],
           answer: 'De goedgekeurde lijst voor één matrijs en pers',
-          why: 'Het is het afgesproken startpunt voor elke run van die matrijs.',
+          why: 'Het is het afgesproken startpunt voor elke run van die matrijs. Herkenbaar op veel vloeren: elke dienst draait één knop een beetje, “want zo liep hij beter”. Na drie diensten heeft de pers drie recepten en de kaart geen enkele.',
         },
         {
           q: 'Wat gebeurt er met de kunststof als de matrijs te koud is?',

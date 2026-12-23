@@ -117,7 +117,7 @@ export default {
           q: 'The plastic granules are not melting properly and end up as lumps in the part. Which part of the machine do you check?',
           options: ['The clamp unit with the tie bars', 'The injection unit: barrel and screw', 'The ejector pins in the mould', 'The fixed platen with the mould half'],
           answer: 'The injection unit: barrel and screw',
-          why: 'The injection unit melts the plastic, with the screw and the heater bands. The clamp unit only holds the mould shut.',
+          why: 'The injection unit melts the plastic, with the screw and the heater bands. The clamp unit only holds the mould shut. That screw is younger than the machine itself: John Wesley Hyatt and his brother Isaiah patented an early injection moulding machine as far back as 1872. The screw only arrived in 1946.',
         },
         {
           q: 'A mould is released for press 4 only, and more and more orders want to run there. What do you expect?',
@@ -2768,7 +2768,7 @@ export default {
           hint: 'It is a sheet that belongs to setting up. Who reads it, and what does that person want to be sure of before starting?',
           options: ['The order schedule for the press this week', 'The user manual of the injection machine', 'A list of defects found in the mould', 'The approved list for one mould and press'],
           answer: 'The approved list for one mould and press',
-          why: 'It is the agreed starting point for every run of that mould.',
+          why: 'It is the agreed starting point for every run of that mould. A familiar sight on many floors: each shift turns one knob a little, “because it ran better that way”. Three shifts later the press has three recipes and the sheet has none of them.',
         },
         {
           q: 'What happens to the plastic if the mould is too cold?',
