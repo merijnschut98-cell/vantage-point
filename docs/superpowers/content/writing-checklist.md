@@ -47,10 +47,20 @@ Lessons from the last passes. Every rewritten slot must avoid each of these; che
 5. **Show the numbers that explain the point.** If a total moves, show the counts and the total in one table ("72 van 80", total "82 van 100"). The learner reads them; he never has to work them out.
 6. **One picture per step.** A chart that shows a problem does not also show the solution. If the text says "put both next to each other", the learner must see both. At most two pictures per lesson.
 7. **Recalculate every number, also in examples without a chart.** Check that averages, shares and worst cases can exist together.
-8. **A question may use a chart only if the learner can see it at that moment.** Until charts work inside questions, the stem gives the numbers itself.
+8. **A question may use a chart only if the learner can see it at that moment.** The question names its chart with `chart: '<moduleId>.<name>'`.
 9. **The scene gives every number the model answer uses,** and nobody claims a cause before the counts are seen.
 10. **Key length:** not *clearly* the longest or the shortest (about 15 percent). Within that margin let it fall anywhere, also longest or shortest.
 11. **English:** "senior management" for the directors, "board" or "wall board" for the thing on the wall.
 12. **Percentile, in the same words everywhere:** "een grens waar een vast deel van de gevallen binnen blijft", with a number of days as the example.
 
 Rule on key length, replaces the older one: the right answer is not CLEARLY the longest or the shortest option (about 15 percent). Within that margin it may fall anywhere, also longest or shortest, so that no pattern arises.
+
+Added after the review of `perf.variation.compare` (23 Dec):
+
+13. **An example of chance passes the module's own signal test:** no point outside the limits, no run of eight.
+14. **A question before a chart stands on the card before it,** never on the same card as the answer.
+15. **No break mark where the learner has to follow the line;** name the event in the panel title.
+16. **If a line chart does not start at zero, the text says so,** in the words of `signal`.
+17. **Whoever has to judge "ordinary" gets the range as well as the average.**
+18. **A chart in a question is small:** one panel, or two panels with at most two bars each, or the four small panels A to D (`small: true`). Three panels, or two panels with lines or columns, belong in the lesson text; for a question, take the one panel that it is about.
+19. **Every part of a lesson has at least one question without a chart,** so the part still works when the chart does not load.

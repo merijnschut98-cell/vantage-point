@@ -8,6 +8,7 @@ import { startQuiz, answerQuiz, backQuiz, continueQuiz, hintQuiz, skipQuiz, judg
 import { questionHint } from '../core/hint.js';
 import { kindOf, grade, answerText, valueText } from '../core/questionkinds.js';
 import { hasBody, kindBody } from './quizkinds.js';
+import { questionChart, chartAgain } from './chart.js';
 import { guide, guideSays, guideLine } from './guide.js';
 
 const shown = (q, v) => valueText(q, v);
@@ -155,6 +156,7 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
       const hp = onePass ? { panel: null, btn: null } : hintParts(q, null, body.applyHint);
       return h('section', { class: 'card quiz-card' }, progress,
         h('p', { class: 'quiz-q' }, q.q),
+        questionChart(t, q, app.lang),
         h('p', { class: 'quiz-kind muted small' }, t(KIND_LABEL[kind])),
         hp.panel,
         body.el,
@@ -168,6 +170,7 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
     return h('section', { class: 'card quiz-card' }, progress,
       guessLine,
       h('p', { class: 'quiz-q' }, q.q),
+      questionChart(t, q, app.lang),
       kind === 'best' ? h('p', { class: 'quiz-kind muted small' }, t('kindBest')) : null,
       hp.panel,
       opts,
@@ -205,6 +208,7 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
         h('p', { class: 'quiz-q' }, q.q),
         h('p', { class: 'muted small' }, t('testFlagged'))) : h('div', { class: `review-row${ok ? ' ok' : ' miss'}${hinted ? ' hinted' : ''}${'guess' in q ? ' guess-row-back' : ''}` },
         h('p', { class: 'quiz-q' }, h('span', { class: 'mark' }, ico(ok ? 'check' : 'x')), ' ', q.q),
+        chartAgain(t, q, app.lang),
         hinted ? h('p', { class: 'hint-mark small' }, t('hintUsed')) : null,
         'guess' in q ? guessSteps(t, q, value) : [
           ok ? null : h('p', { class: 'small' }, t('quizYours', shown(q, value))),

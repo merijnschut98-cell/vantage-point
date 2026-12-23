@@ -141,7 +141,7 @@ Each question has one lesson that teaches it. The neighbours use one line and a 
 - *For any other weekly or monthly KPI, and when the line is not crossed:* first ask whether there is a signal.
   - Signal: check the count first, then look for the cause in the work.
   - No signal: the note reads "within normal variation, no action this week".
-  - No chart with limits yet, or fewer than about ten weeks: the note reads "too early to tell", with the name of the person who arranges the chart and the date you look again.
+  - No chart with limits yet, or fewer than about ten points (weeks, or months for a monthly KPI): the note reads "too early to tell", with the name of the person who arranges the chart and the date you look again.
 - *If the level is not good enough,* with or without a signal, it goes to an improvement project.
 
 So every red still has an action or a note.

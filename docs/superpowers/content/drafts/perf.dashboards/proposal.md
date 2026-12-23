@@ -20,10 +20,10 @@ Four topics, 16 lessons: 1 old, 15 new. The order follows the work: decision, ch
 
 | Level | Lesson (nl / en), id | What it teaches that the level below does not | Micro parts |
 |---|---|---|---|
-| Basis | *Wie besluit wat?* / *Who decides what?*, `perf.dashboards.decide` | A dashboard serves a decision. One sentence describes it: who decides what, in which meeting, on which number. Three uses kept apart: watching, finding out why, looking something up. Which numbers a team keeps is in `perf.kpis.choose` (link). Worked example: a planner and the week's late jobs. | 1 Waarvoor een dashboard er is · 2 Eén zin per besluit · 3 Kijken, uitzoeken, opzoeken · 4 Een voorbeeld |
+| Basis | *Wie besluit wat?* / *Who decides what?*, `perf.dashboards.decide` | A dashboard serves a decision. One sentence describes it: who decides what, in which meeting, on which number. Three uses kept apart: watching, finding out why, looking something up. Which numbers a team keeps is in `perf.kpis.choose` (link). Worked example: a planner and the week's late jobs. | 1 Waarvoor een dashboard er is · 2 Eén zin per besluit · 3 Kijken, uitzoeken, opzoeken |
 | Werkkennis | *Van wens naar schets* / *From wish to sketch*, `perf.dashboards.sketch` | Do it with a client who says "put everything on it". Ask for the decisions, turn them into about three questions, and only then pick numbers. Draw it on paper with invented values and ask the reader: "What would you do now?" Change the sketch before anyone builds. | 1 De wens uitvragen · 2 Van besluit naar vraag · 3 Van vraag naar cijfer · 4 Een schets op papier · 5 De proef met de lezer |
 | Gevorderd | *Eén scherm of doorklikken?* / *One screen or drill down?*, `perf.dashboards.layers` | Decide what goes where: the first screen, a click deeper, an alert, or a separate report. One dashboard for two readers, or two dashboards. How fresh the data must be for this decision. One line: a chart with limits (`perf.variation.readchart`) sits a click below the first screen, where someone looks into a number. Faded example. | 1 Wat op het eerste scherm hoort · 2 De weg naar beneden · 3 Dashboard, melding of rapport · 4 Twee lezers · 5 Hoe vers moet het zijn? |
-| Expert | *Van wie is dit dashboard?* / *Whose dashboard is it?*, `perf.dashboards.owner` | What a senior weighs: who becomes visible to whom and what that does to people, who owns the dashboard after the consultant leaves, when a dashboard is the wrong answer to the problem, when to switch one off. Honest about evidence: a dashboard alone changes little. | 1 Wie wordt zichtbaar? · 2 Een eigenaar na jou · 3 Als een dashboard niet het antwoord is · 4 Uitzetten · 5 Eerlijk over bewijs |
+| Expert | *Van wie is dit dashboard?* / *Whose dashboard is it?*, `perf.dashboards.owner` | What a senior weighs: who becomes visible to whom and what that does to people, who owns the dashboard after the consultant leaves, when a dashboard is the wrong answer to the problem, when to switch one off. Honest about evidence: a dashboard alone changes little. | 1 Wie wordt zichtbaar? · 2 Een eigenaar na jou · 3 Als een dashboard niet helpt · 4 Uitzetten · 5 Eerlijk over bewijs |
 
 ### B2. De juiste grafiek / Choosing the chart (`charts`)
 
@@ -133,7 +133,7 @@ Each question has one lesson that teaches it. The neighbours use one line and a 
 - *For any other weekly or monthly KPI, and when the line is not crossed:* first ask whether there is a signal.
   - Signal: check the count first, then look for the cause in the work.
   - No signal: the note reads "within normal variation, no action this week".
-  - No chart with limits yet, or fewer than about ten weeks: the note reads "too early to tell", with the name of the person who arranges the chart and the date you look again.
+  - No chart with limits yet, or fewer than about ten points (weeks, or months for a monthly KPI): the note reads "too early to tell", with the name of the person who arranges the chart and the date you look again.
 - *If the level is not good enough,* with or without a signal, it goes to an improvement project.
 
 So every red still has an action or a note.

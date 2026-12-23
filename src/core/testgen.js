@@ -13,6 +13,7 @@
 // The last five sets per topic are cached on the device (localStorage, never synced) for use offline.
 import { callClaude, withFallbacks, lastJson } from './claude.js';
 import { grade, kindOf, shuffled } from './questionkinds.js';
+import { hasChart } from './chart.js';
 import { checkBankItem, normText } from '../content/courses/validatebank.js';
 import { checkQuestion } from '../content/courses/validate.js';
 import { lintQuestion } from './questionlint.js';
@@ -73,7 +74,7 @@ const GEN_SCHEMA = { type: 'object', additionalProperties: false, required: ['it
 
 // Three bank items of the topic as exemplars: different kinds, the higher levels first.
 function exemplarsOf(bank, topicId) {
-  const mine = ((bank && bank.items) || []).filter((b) => b && b.topic === topicId);
+  const mine = ((bank && bank.items) || []).filter((b) => b && b.topic === topicId && !hasChart(b)); // the model sees no chart
   const byLevel = [...mine].sort((a, b) => b.level - a.level);
   const out = [];
   const kinds = new Set();
@@ -337,7 +338,7 @@ export function assembleSet({ kept, meta, topicId, bank, size = EXTRA_SIZE, min 
   const quotas = levelQuotas({ type: 'topic', size });
   for (const q of ai) if (quotas[q.level] > 0) quotas[q.level] -= 1;
   const stems = ai.map(stemOf);
-  const pool = shuffled(((bank && bank.items) || []).filter((b) => b && b.topic === topicId && !stems.some((s) => nearDuplicate(s, stemOf(b)))), seed);
+  const pool = shuffled(((bank && bank.items) || []).filter((b) => b && b.topic === topicId && !hasChart(b) && !stems.some((s) => nearDuplicate(s, stemOf(b)))), seed);
   const out = [...ai];
   // Variants of a lesson question (Merijn, 6 Dec): new items first, and at most 20 percent of the set as it turns out.
   const cap = Math.min(Math.floor(size * 0.2), Math.floor((ai.length + pool.filter((b) => !b.variant).length) / 4));
@@ -401,7 +402,7 @@ function writeJson(storage, key, value) {
 
 // A cached item must still pass the question rules: a cache from an older version, or edited by hand, never breaks the quiz.
 function validCachedItem(q) {
-  if (!isObj(q) || typeof q.id !== 'string') return false;
+  if (!isObj(q) || typeof q.id !== 'string' || hasChart(q) || 'chartPic' in q) return false; // an extra test has no charts
   const errs = [];
   try { checkQuestion(q, 'cached', errs); } catch { return false; }
   return !errs.length;

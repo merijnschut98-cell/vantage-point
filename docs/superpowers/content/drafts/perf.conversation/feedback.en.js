@@ -193,7 +193,7 @@ export default {
           title: 'Their own past beside it',
           teach: [
             'Compare the crew with itself first: these weeks next to the weeks before. That is our choice, not a proven rule. They know their own past, and nobody has to beat another crew.',
-            'Before the talk, check whether something has changed or it is a normal week (the lesson “Signals and noise in the review”). One bad week needs no cause. If things really are better, say so just as clearly as when they are worse. With no chart with limits, or fewer than about ten weeks, it is too early to tell: agree who arranges the chart and when you look.',
+            'Before the talk, check whether something has changed or it is a normal week (the lesson “Signals and noise in the review”). One bad week needs no cause. If things really are better, say so just as clearly as when they are worse. With no chart with limits, or one with fewer than about ten weeks or months, it is too early to tell: agree who arranges the chart and when you look.',
           ],
           why: [
             'Another crew has different work, so there is nearly always something to object to. About their own weeks they can tell you what was different.',

@@ -1,4 +1,4 @@
-// perf.variation (English, draft): topic V2 Fair comparisons, four levels: someone is always last, after a bad week comes a better one, small numbers and league tables, the comparison the board makes.
+// perf.variation (English, draft): topic V2 Fair comparisons, four levels: someone is always last, after a bad week comes a better one, small numbers and league tables, the comparison senior management makes.
 // The words noise and signal and the rule for red come from V1 and are not explained again here. All examples and figures are made up; studies are named in the lessons with their limits.
 export default {
   lessons: [
@@ -24,7 +24,7 @@ export default {
           id: 'last',
           title: 'Someone is always last',
           teach: [
-            'The chart shows six teams that are equally good, with one week’s figure each: the share of orders finished on time. The line at 85 is the average. The made-up gap between top and bottom is noise.\n\nStill, there is a last place. A ranking turns chance into a loser, and next week it may be someone else.',
+            'Suppose six teams are exactly equally good. Each team had 50 orders this week, and every order had the same chance of being on time. The chart shows the share on time per team. The dashed line at 85 is the average.\n\nStill, there are 10 points between top and bottom. That is noise: the ordinary ups and downs of a number. A ranking turns chance into a loser, and next week it may be someone else.',
           ],
           why: ['Telling off the last team for noise teaches it nothing and costs trust. So you first ask whether the gap means anything.'],
           simpler: ['Picture six people who each toss a coin ten times. Someone gets the fewest heads. That person does not toss worse; in a new round it will probably be someone else.'],
@@ -45,14 +45,14 @@ export default {
           id: 'weeks',
           title: 'More than one week',
           teach: [
-            'Put the two teams side by side week after week. The chart shows team A and team B over twelve weeks. The lines keep crossing: one is on top, then the other. So you see no lasting difference.\n\nIf one line stays below the other nearly all the time, it is worth a closer look. What a signal is, you read in Reading a chart with limits.',
+            'Put the two teams side by side week after week. The chart shows team A and team B over twelve weeks. The axis starts at 70, not at zero. The lines keep crossing: one is on top, then the other. Both have an average of 85. So you see no lasting difference.\n\nIf one line stays below the other nearly all the time, it is worth a closer look. What a signal is, you read in Reading a chart with limits.',
           ],
           why: ['One week is too little to tell one team from another. Over several weeks you see whether it is chance that swaps or a gap that stays.'],
           simpler: ['Picture two friends playing darts. After one throw you do not know who is better. After a whole evening you see whether one is ahead all the time or they take turns.'],
           pictures: [{ id: 'perf.variation.fair.two', alt: 'Two lines over twelve weeks, team A and team B, crossing again and again.' }],
           example: {
             kind: 'worked',
-            text: 'Made-up example. Last week team North was on time for 88 percent and team South for 79. The manager wants to speak to South.\n\nSame counting? Yes, both use the promised date. Same period? Yes. Same work? No: South got most of the urgent faults that week. More weeks? In ten weeks North was on top six times and South four times.\n\nConclusion: there is no ground to call South worse. Do look at how the urgent work is shared out.',
+            text: 'Made-up example. Last week team North finished 88 percent on time and team South 79. The manager wants to speak to South.\n\nSame counting? Yes, both use the promised date. Same period? Yes. Same work? No: South got most of the urgent faults that week. More weeks? In ten weeks North was on top six times and South four times.\n\nConclusion: there is no ground to call South worse. Do look at how the urgent work is shared out.',
           },
           ask: ['r2', 'c0'],
         },
@@ -64,11 +64,11 @@ export default {
           options: [
             '“Do that today, then the team knows the ranking counts.”',
             '“Better speak to the six teams, then nobody is singled out.”',
-            '“Take the ranking off the board, then the problem is gone.”',
-            '“Someone is always last. Shall we look at the weeks before first?”',
+            '“First ask them what went wrong this week, then you know the cause.”',
+            '“Were they at the bottom in earlier weeks too? I will check that first.”',
           ],
-          answer: '“Someone is always last. Shall we look at the weeks before first?”',
-          why: 'One last place can be noise. The weeks before show whether there is a lasting gap. Speaking to all six solves nothing, and without a ranking you still do not know whether something is going on.',
+          answer: '“Were they at the bottom in earlier weeks too? I will check that first.”',
+          why: 'One last place can be noise. The weeks before show whether there is a lasting gap. Speaking to all six solves nothing, and if you ask for a cause you will get one, even when it was noise.',
         },
         {
           kind: 'all',
@@ -84,15 +84,15 @@ export default {
           why: 'Counting, period and kind of work decide whether the figures can be compared. The number of people and the target do not tell you whether the figures measure the same thing.',
         },
         {
-          q: 'You put team East and team West over twelve weeks in one chart and the lines keep crossing. What do you say?',
+          q: 'Team East is below team West in eleven of the twelve weeks. They count the same way and do the same kind of work. What do you say?',
           options: [
-            '“East was below last week, so that is where I start.”',
-            '“I see no lasting difference between these two teams.”',
-            '“The two teams do equally badly, so both need action.”',
-            '“Crossing lines mean the counting is not right.”',
+            '“East does worse work, so East has to write a plan.”',
+            '“This no longer looks like chance. I want to find out why.”',
+            '“With two teams one has to be below, so this is noise.”',
+            '“West was below for one week, so they just swap.”',
           ],
-          answer: '“I see no lasting difference between these two teams.”',
-          why: 'With lines that take turns on top, the place changes by chance. The crossings say nothing about how good both of them are.',
+          answer: '“This no longer looks like chance. I want to find out why.”',
+          why: 'With two equally good teams the place keeps changing. Below in eleven of twelve weeks is then very unlikely. You do not know the reason yet, so it is too early to judge East.',
         },
         {
           q: 'Plant 1 counts an order as on time if it meets the promised date, plant 2 uses the changed date. What do you do?',
@@ -135,7 +135,7 @@ export default {
       situation: {
         scene: 'Made-up situation. At a grid operator a ranking of six teams hangs on the board. The operations manager says: “Team Delta is at the bottom. I want an improvement plan from them on Friday.” You have only seen this week’s figure.',
         ask: 'What do you say?',
-        model: 'I understand that last place stands out. Six teams always put someone at the bottom, even if they are equally good. May I first put the figures of the weeks before side by side and check whether Delta does the same kind of work? I will have that on Wednesday, well before Friday.',
+        model: 'I understand that last place stands out. But with six teams one is always at the bottom, even if they are equally good. May I first put the figures of the weeks before side by side and check whether Delta does the same kind of work? I will have that on Wednesday, well before Friday.',
         rubric: ['Explains that someone is always last', 'Asks for more weeks and the kind of work', 'Says when they will come back'],
         pushback: {
           lines: ['The figure is the figure, last is last.', 'If I do nothing, they will think it does not matter.'],
@@ -171,7 +171,7 @@ export default {
           id: 'extreme',
           title: 'Extremes rarely stay extreme',
           teach: [
-            'The chart shows three weeks of six equally good teams. Nobody changed anything. Each week a different one is the lowest team, and the team that was lowest last week comes back up. A circle is the lowest team, a square last week’s lowest.\n\nThis is called regression to the mean. After an extreme value, up or down, usually comes a more ordinary one.',
+            'The chart shows three weeks of six equally good teams. Nobody changed anything. Each week a different one is the lowest team, and the team that was lowest last week comes back up. A ring is the lowest team, a square last week’s lowest.\n\nThis is called regression to the mean. After an extreme value, up or down, usually comes a more ordinary one.\n\nIf a point lies outside the limits, do not wait: check the count first, then look for the cause in the work.',
           ],
           why: ['If you do not know this, you see each recovery as a result of what you did, and each drop as a sign that things are going wrong.'],
           simpler: ['Picture a bad day on the bike: headwind, a flat tyre, red lights. The next day you usually go faster without doing anything different. That is how ordinary it is.'],
@@ -182,12 +182,12 @@ export default {
           id: 'blame',
           title: 'Telling off seems to work',
           teach: [
-            'After a good week you praise, after a bad one you grumble. After the good week the figure often drops back and after the bad one it often improves, with or without words. So praise seems to harm and a telling-off seems to help.\n\nTversky and Kahneman described flight instructors who said exactly this about landings. They called the conclusion unfounded. It was a remark from a discussion, not an experiment.',
-            'Two teams had equally bad weeks; only team C got a telling-off. First say what you expect for the week after, then look at the chart. The circle is the bad week, the vertical dashed line the telling-off.',
+            'Team C and team D are equally good. In week 6 they both have a bad week. Team C gets a telling-off, nobody says anything to team D.\n\nWhat do you expect of week 7, for team C and for team D? Think of your answer first and then go on.',
+            'The ring is the bad week. After it both teams are back around the usual level of 85, with and without a telling-off. The axis starts at 70, not at zero.\n\nIf you grumble after a bad week, things often improve. If you praise after a good week, they often drop. Tversky and Kahneman described flight instructors who concluded from this that punishment helps and praise harms. That conclusion is wrong. It was a discussion, not an experiment. Whether a telling-off ever helps, you cannot see here.',
           ],
-          why: ['That is how a manager grows stricter than they want to be, because strictness seems to work and a compliment does not.', 'Predicting first shows the gap between what you think helped and what would have happened anyway.'],
-          simpler: ['Picture a child who sleeps badly and well again the next night, with or without a lecture. Whoever gave the lecture thinks it helped, though it might have come by itself.', null],
-          pictures: [{ id: 'perf.variation.regress.blame', alt: 'Two lines over ten weeks. Both teams have a bad week in week 6; only team C gets a telling-off.' }],
+          why: ['Predicting first shows the gap between what you think helped and what would have happened anyway.', 'That is how a manager grows stricter than they want to be, because strictness seems to work and a compliment does not.'],
+          simpler: [null, 'Picture a child who sleeps badly and well again the next night, with or without a lecture. Whoever gave the lecture thinks it helped, though it might have come by itself.'],
+          pictures: [{ id: 'perf.variation.regress.blame', alt: 'Two lines over ten weeks. Both teams have a bad week of 74 in week 6 and are back around 85 after it; only team C got a telling-off.' }],
           ask: ['r1'],
         },
         {
@@ -210,7 +210,7 @@ export default {
           simpler: ['Picture a new fertiliser. You look at the plant that got it, at a plant without it, and whether the difference is still there after a month. One nice week says little.'],
           example: {
             kind: 'worked',
-            text: 'Made-up example. A crew is on time for 85 percent on average. In March it was 72, and the manager started a daily meeting. April is 84.\n\nAgainst March that looks like a gain of 12 points. Against the usual level April is ordinary. The crew next door, with no meeting, also went from 73 to 85.\n\nConclusion: no proof yet that the meeting did anything. Watch for three more months, against 85.',
+            text: 'Made-up example. A crew delivers 85 percent on time on average; the months of the past year lay between 74 and 94. In March it was 74, and the manager started a daily meeting. April is 84.\n\nAgainst March that looks like a gain of 10 points. Against the usual level April is ordinary. The crew next door, with no meeting, also went from 75 to 85.\n\nConclusion: no proof yet that the meeting did anything. Watch for three more months, against 85.',
           },
           ask: ['r3', 'c0'],
         },
@@ -223,9 +223,9 @@ export default {
             'The compliment made the crew lazy',
             'The good week was counted wrongly and is now put right',
             'The crew pushed back because it felt watched',
-            'A more ordinary week, which came without words too',
+            'A more ordinary week came, whatever the leader said',
           ],
-          answer: 'A more ordinary week, which came without words too',
+          answer: 'A more ordinary week came, whatever the leader said',
           why: 'After an extreme result upwards usually comes something more ordinary. Whether the compliment did anything cannot be seen from these two weeks.',
         },
         {
@@ -290,7 +290,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Made-up situation. At a maintenance company the team leader says: “March was 71 percent on time, I gave them a good talking-to, and April was 86. It works.” The usual level in January and February was about 85.',
+        scene: 'Made-up situation. At a maintenance company the team leader says: “March was 74 percent on time, I gave them a good talking-to, and April was 86. It works.” You have seen the months of the past year: they lay between 74 and 94, with an average of 85.',
         ask: 'What do you say?',
         model: 'Good that April went well. Against March it looks like a big step, but April is around the usual level of 85. That could be expected after such a month even without the talk. Shall we hold the next three months against 85 and also look at a crew that heard nothing?',
         rubric: ['Compares April with the usual level', 'Says the recovery could have come without the talk', 'Proposes a concrete check'],
@@ -329,7 +329,7 @@ export default {
           id: 'small',
           title: 'Small means jumpy',
           teach: [
-            'The chart shows six made-up sites, with the share of orders on time. At the top and at the bottom you see a small site, with the large ones in between. With 5 orders one late order is 20 points, with 200 it is half a point.\n\nA circle marks a small site. The statistician Wainer described this for kidney cancer by American county: both the lowest and the highest rates came from thinly populated counties. Sometimes size itself also matters; both can be true.',
+            'The chart shows six made-up sites, with the share of orders on time. A ring is a small site: those are at the top and at the bottom. The large ones lie close together. With 5 orders one late order is 20 points, with 200 it is half a point.\n\nThe statistician Wainer described this for kidney cancer by American county: both the lowest and the highest rates came from thinly populated counties. Sometimes size itself also matters; both can be true.',
           ],
           why: ['If you do not know this, you give the smallest site the prize or the blame, while the number explains most of it.'],
           simpler: ['Picture a quiz with two questions next to a quiz with a hundred. With two, it is easy to get all right or all wrong. With a hundred, everyone ends up closer to their own level.'],
@@ -340,7 +340,7 @@ export default {
           id: 'count',
           title: 'Count next to percentage',
           teach: [
-            'Show the number next to the percentage, such as 3 of 5. Then the reader sees how much the figure can carry. With small numbers you pool periods: add up the cases and the late ones, then divide.\n\nAccident figures work the same way: see Safety indicators: LTIF, leading indicators and Campbell’s law.',
+            'Show the number next to the percentage, such as 3 of 5. Then the reader sees how much the figure can carry. With small numbers you pool periods. Add up all orders of those months, add up all orders on time, and only then divide.\n\nAccident figures work the same way: see Safety indicators: LTIF, leading indicators and Campbell’s law.',
           ],
           why: ['A percentage without a number invites comparison. With the number beside it, the reader asks the right question by themselves.'],
           simpler: ['Picture a restaurant with two reviews of five stars. You also look at how many people voted. Over a whole year more people vote, and then the figure says more.'],
@@ -350,7 +350,7 @@ export default {
           id: 'group',
           title: 'Rank or group',
           teach: [
-            'A ranking gives places 1 to 6, even when the gap is chance. Grouping is fairer: clearly better, ordinary, clearly worse, with most sites in “ordinary”. A team does not have to be last to have something to improve.\n\nWhat a ranking does to people is in When the number becomes the goal. Limits for counts are in Choosing the right control chart.',
+            'A ranking gives places 1 to 6, even when the gap is chance. Grouping is fairer: clearly better, ordinary, clearly worse, with most sites in “ordinary”. Limits decide what “clearly” means; they are in the next step. If a site has too few orders, say so.\n\nWhat a ranking does to people is in When the number becomes the goal. Limits for counts are in Choosing the right control chart.',
           ],
           why: ['An order suggests that place 3 is better than place 4. A group says what you can actually see.'],
           simpler: ['Picture marks for an essay. A difference of one tenth says little. Saying “good, pass, fail” is fairer than giving everyone a place of their own.'],
@@ -358,17 +358,19 @@ export default {
         },
         {
           id: 'funnel',
-          title: 'Reading a funnel plot',
+          title: 'How far does chance go?',
           teach: [
-            'A funnel plot puts each site as a dot. To the right is the number of orders, upwards the percentage. In the middle runs a line for the average, with a limit above and below. On the left the limits are far apart, on the right close together, like a funnel on its side.\n\nInside the limits there is no ground for ranking. A dot outside is worth a visit; first check that it was counted properly.',
+            'How small a site is decides how far chance can push its figure. Suppose all sites are equally good, with an average of 85 percent. See what then fits chance:\n\n• 5 orders: 20 to 100 percent\n• 20 orders: 55 to 100 percent\n• 100 orders: 73 to 95 percent\n• 400 orders: 79 to 90 percent\n\nThose are the limits for that size. You do not have to work them out; ask an analyst for them.',
+            'If a site is inside its limits, its place in a ranking tells you nothing. If it is outside, that is a signal: check the count first, then look for the cause in the work.\n\nAn analyst can put this in one chart: a funnel plot. Each site is a dot. The more orders, the further to the right, and the closer together the limits are.',
           ],
-          why: ['The funnel shows size and difference in one go. A small site may stray further than a large one.'],
-          simpler: ['Picture an amount of slack by the road that is wide at a small junction and narrow on a motorway. Whoever stays inside is nothing special. Whoever falls outside needs attention.'],
+          why: ['A small site may stray further than a large one. With one limit for everybody the smallest keeps getting the blame or the prize.', 'That way you only visit where something is probably going on, and not whoever had bad luck this month.'],
+          simpler: ['Picture a coin. Toss it five times and it may be heads five times. Toss it a hundred times and you always end up somewhere around half. The more tosses, the smaller the part chance plays.', null],
+          pictures: [{ id: 'perf.variation.smallcounts.limits', alt: 'Table, what fits chance: 5 orders 20 to 100 percent, 20 orders 55 to 100, 100 orders 73 to 95, 400 orders 79 to 90.' }],
           example: {
             kind: 'faded',
             text: 'Made-up example. Four depots, late deliveries this month: depot North 1 of 4, depot East 45 of 300, depot South 80 of 320, depot West 2 of 6. Senior management wants a ranking on Friday.',
             ask: 'What do you show, and what do you say about depot South?',
-            reveal: 'No ranking. Show the number for each depot: 1 of 4, 45 of 300, 80 of 320, 2 of 6. North and West are too small to rank; pool more months. South at 25 percent is well above East at 15 percent, on many orders: ask for a funnel plot or limits and check the counting first.',
+            reveal: 'No ranking. Show the number for each depot: 1 of 4, 45 of 300, 80 of 320, 2 of 6. North and West are too small to rank; pool more months. South has 25 percent late and East 15, both on three hundred orders or more. That gap is too large to ignore. First ask whether they count the same way and do the same kind of work.',
           },
           ask: ['r3', 'c0'],
         },
@@ -403,7 +405,7 @@ export default {
           options: [
             'The depots with their percentage and number beside them',
             'Three groups: clearly better, ordinary, clearly worse',
-            'A ranking with places 1 to 8 and a prize',
+            'A ranking that shows one decimal place more',
             'The average of the eight percentages as one figure',
             'A list of the depots with the lowest percentage',
           ],
@@ -411,15 +413,15 @@ export default {
           why: 'The number and the groups show what you can know. A ranking or a list of the lowest pretends the order means something, and an average hides which depot stands out.',
         },
         {
-          q: 'In a funnel plot a small site lies below the average but inside the limits. What do you say about it?',
+          q: 'All sites together reach 85 percent. A small one reaches 70; for its number of orders the limits are 55 and 100. What do you say?',
           options: [
-            'It is the worst one and has to write an improvement plan',
-            'It is below the average, so it is weak',
-            'Nothing special can be seen about this dot',
-            'The limits are too wide, so you make them narrower',
+            'It is 15 points lower, so something is wrong',
+            'It is doing fine, because it is inside the limits',
+            'With so few orders, 70 can simply be chance',
+            'The limits are too wide to be of any use here',
           ],
-          answer: 'Nothing special can be seen about this dot',
-          why: 'Inside the limits the difference fits chance for that size. Narrower limits turn chance back into a judgement.',
+          answer: 'With so few orders, 70 can simply be chance',
+          why: 'Inside the limits the difference fits chance. That does not prove the site is doing well: more months together tell you more. The limits are this wide because there are so few orders.',
         },
       ],
       practice: [
@@ -427,13 +429,13 @@ export default {
           kind: 'best',
           q: 'The director says: “I want to know who the worst site is, full stop.” What is the best answer?',
           options: [
-            '“That cannot be done, figures tell you nothing.”',
+            '“I cannot say, because chance plays a part in this.”',
             '“Here is the ranking, the bottom one is the worst.”',
             '“I will show who clearly stands out and who does not yet.”',
             '“Give me a month, then the ranking is settled.”',
           ],
           answer: '“I will show who clearly stands out and who does not yet.”',
-          close: '“That cannot be done, figures tell you nothing.”',
+          close: '“I cannot say, because chance plays a part in this.”',
           why: 'That gives the director an answer that is right. Refusing gives nothing, and the bottom of a list is not automatically the worst, not even after a month.',
         },
         {
@@ -450,7 +452,7 @@ export default {
       situation: {
         scene: 'Made-up situation. At a regional company depot West is at the top with 100 percent on time, on 4 orders. Depot South is at the bottom with 82 percent of 250 orders. The director wants to reward West and take South to task.',
         ask: 'What do you say?',
-        model: 'May I say one thing first? West had four orders, so 100 percent is soon reached. South has 250, so that figure says more. I would put the numbers beside them and look over a year. For South I would ask for a funnel plot before we take anyone to task.',
+        model: 'May I say one thing first? West had four orders, so 100 percent is soon reached. South has 250, so that figure says more. I would put the numbers beside them and look over a year. For South I would ask the analyst for limits before we take anyone to task.',
         rubric: ['Says West has too few orders to be ranked', 'Puts the numbers beside the percentages', 'Proposes looking over more time or with limits'],
         pushback: {
           lines: ['Then I reward nobody, and that motivates nobody.', 'South is simply at the bottom, I can see that myself.'],
@@ -460,17 +462,17 @@ export default {
       },
       sayIt: 'Explain in 60 seconds why small sites so often sit at the top and the bottom.',
       terms: [
-        { term: 'Funnel plot', def: 'A drawing with each unit as a dot, the number to the right and limits that narrow to the right.' },
+        { term: 'Funnel plot', def: 'A chart with each site as a dot and limits that come closer together as the number grows.' },
         { term: 'Pooling periods', def: 'Adding up more weeks or months so that there are enough cases.' },
       ],
     },
     {
       id: 'perf.variation.boardcompare',
       gist: 'See what a comparison with last year, budget or year to date hides, and bring a better one yourself, in private.',
-      title: 'The comparison the board makes',
+      title: 'The comparison senior management makes',
       pre: [
         {
-          q: 'This month delivery on time is 85 percent, the same month last year was 96. The director is shocked. What do you want to know first?',
+          q: 'This month on-time delivery is 85 percent, the same month last year was 96. The director is shocked. What do you want to know first?',
           options: [
             'Whether that month last year was an ordinary month',
             'Who was responsible for delivery this month',
@@ -478,7 +480,7 @@ export default {
             'Whether the director was this shocked last year too',
           ],
           answer: 'Whether that month last year was an ordinary month',
-          why: 'An odd month last year can cause the fall, even when this month is ordinary. Who was responsible only matters once you know there is something.',
+          why: 'An odd month last year can cause the fall, even when this month is ordinary. Looking for a name does not help as long as you do not know whether anything is wrong.',
         },
       ],
       parts: [
@@ -486,7 +488,7 @@ export default {
           id: 'lastyear',
           title: 'Against last year',
           teach: [
-            'A comparison with last year takes one month as the yardstick. That month may be an outlier, and season and growth slip in too.\n\nThe chart shows 24 months. About 85 is the usual level, but month 12, the same month last year, was 96. This month, 24, is ordinary. Still, senior management sees a fall of 11 points. The circle is month 12, the square this month.',
+            'Putting December next to December is smart when there is a season. But then you measure against one month, and that month may be an outlier.\n\nThe chart shows 24 months; the axis starts at 70, not at zero. The usual level is about 85. The ring is the same month last year: 96. The square is this month: 85, quite ordinary. Still, senior management sees a fall of 11 points. Also ask what was different last year: a counting error, or something good you can repeat?',
           ],
           why: ['A fall against an outlier leads to action against nothing, and a rise against a bad month to praise without reason.'],
           simpler: ['Picture someone saying they sleep much less than on holiday. That is true, but the holiday was the exception. You want to know how they sleep in an ordinary week.'],
@@ -499,7 +501,7 @@ export default {
           teach: [
             'A budget is an estimate made months earlier, sometimes as a negotiation. A gap may say that the work went differently, or that the estimate was wrong.\n\nSo ask: how was this budget made, and has anything changed since, such as the number of orders or the price of materials?',
           ],
-          why: ['Explaining a gap against a guess as performance rewards or punishes the person who estimated instead of the team.'],
+          why: ['If the estimate was wrong, the team gets praise or blame for a guess that someone else made months earlier.'],
           simpler: ['Picture a holiday budget. You spent more because prices rose and you stayed an extra day. That says nothing about how careful you were, but something about the estimate.'],
           ask: ['r1'],
         },
@@ -507,7 +509,7 @@ export default {
           id: 'ytd',
           title: 'What the year figure hides',
           teach: [
-            'Year to date adds all the months together. A good start can cover a bad quarter.\n\nIn the chart, with the same number of orders each month, you see per month the value and beside it the year to date. January to March were 95, then 83, 82 and 84. In June the year to date is 89: above the target of 88, while all of the last three months were below it.',
+            'Year to date adds all the months together. A good start can cover a bad quarter.\n\nThe chart shows the figure per month and the year to date, with the same number of orders each month. The axis starts at 75, not at zero. January to March were 95, then 83, 82 and 84. In June the year to date is 89: above the target of 88, while all of the last three months were below it.',
           ],
           why: ['A green year figure draws attention away from a problem that has been running for three months.'],
           simpler: ['Picture a savings jar that still looks full after a good start. If you only spent during the last months, you only see it when you look month by month.'],
@@ -528,15 +530,15 @@ export default {
           id: 'polite',
           title: 'Disagreeing politely',
           teach: [
-            'Speak to someone with power when they are alone, first. Start with what is right: “The fall is there, indeed.” Then set the better comparison beside it, as a question. Let them show it to the others afterwards. That way nobody loses face.\n\nThis is practice from the field, not tested in research. Ask your project lead if you are unsure whether this is part of your assignment.',
+            'Ask for a word in private, before the meeting. Start with what is right: “That is right, we are eleven points down.” Then put your comparison beside it, as a question: “May I show you the other months?” Let them show it to the rest.\n\nIf you only hear it in the meeting, wait until afterwards. If a decision is about to be made, ask: “May I add one chart?”\n\nThis comes from practice, it has not been studied. If in doubt, ask your project lead first.',
           ],
           why: ['Whoever is proved right in a room often loses the conversation afterwards. In private the other person can change their view without loss.'],
           simpler: ['Picture spinach in your boss’s teeth. You do not say it in the meeting, but you do say it quietly aside. They can fix it themselves.'],
           example: {
             kind: 'faded',
-            text: 'Made-up example. The director has the slide ready: “Delivery on time 11 points down on last year.” The meeting is tomorrow. You know that month 12 last year was 96 and the other months around 85.',
+            text: 'Made-up example. The director has the slide ready: “On-time delivery 11 points down on last year.” The meeting is tomorrow. You know that month 12 last year was 96 and the other months around 85.',
             ask: 'What do you do today?',
-            reveal: 'Ask for a short word in private. Start with the fall that is there. Then ask: “May I show you the 24 months? That month last year was an outlier.” Give them the chart and let them choose how to tell it.',
+            reveal: 'Ask whether they have five minutes. Start with what is right: “The eleven points are correct.” Then ask: “May I show you the 24 months? That one month last year was an outlier.” Give them the chart and let them choose what to do with it.',
           },
           ask: ['r4', 'c0'],
         },
@@ -547,12 +549,12 @@ export default {
           q: 'Senior management says: “Eleven points down on last year.” You know that month last year was an outlier. What do you say?',
           options: [
             '“The fall is there, but that month last year was unusually high.”',
-            '“That is not true, I see no fall in these figures.”',
-            '“Just leave last year out, then the problem is solved.”',
+            '“That is just noise, a fall like this is part of the figure.”',
+            '“Better compare with last month, that gives a fairer picture.”',
             '“You are right, we must do something about delivery straight away.”',
           ],
           answer: '“The fall is there, but that month last year was unusually high.”',
-          why: 'You start with what is right and add what is missing. Denying the fall is untrue, and acting at once does something against an outlier.',
+          why: 'You start with what is right and add what is missing. Whether it is noise you cannot know without the other months. Last month is again only one month. And acting at once solves nothing if this month is ordinary.',
         },
         {
           q: 'Costs are 8 percent above budget. Which question do you ask first?',
@@ -579,26 +581,26 @@ export default {
         {
           q: 'You find a director’s comparison misleading. What do you bring when you speak to them?',
           options: [
-            'A list of the mistakes in their slides this year',
+            'An explanation of noise and signal, to judge the comparison',
             'A better comparison on one page, with source and period',
             'Colleagues’ opinion that the comparison is wrong',
             'A proposal to make the slides yourself from now on',
           ],
           answer: 'A better comparison on one page, with source and period',
-          why: 'With a picture they can check, they can choose for themselves. A list of mistakes or other people’s opinion corners them.',
+          why: 'With a picture they can check, they can choose for themselves. After a lesson in statistics they still have no better comparison, and other people’s opinion corners them.',
         },
         {
           kind: 'best',
-          q: 'The director will present the fall to the management team tomorrow. What is the best moment and the best way?',
+          q: 'In the meeting the director shows a comparison that misleads. Nothing is being decided today. What is the best thing to do?',
           options: [
-            '“Correct it in the meeting itself, so everyone hears.”',
-            '“Send a mail to everyone present after the meeting.”',
-            '“Today in private, and let the director bring the chart.”',
-            '“Say nothing, it will show soon enough if things go wrong.”',
+            'I say so in the meeting, calmly and politely, with the others there',
+            'I mail the better chart to everyone who was at the meeting',
+            'I ask for a word afterwards and show them the other months',
+            'I ask the finance manager if she would tell the director',
           ],
-          answer: '“Today in private, and let the director bring the chart.”',
-          close: '“Send a mail to everyone present after the meeting.”',
-          why: 'In private and beforehand they can adjust without loss. In the room or by mail to everyone you force them to defend it, and silence leaves the mistake standing.',
+          answer: 'I ask for a word afterwards and show them the other months',
+          close: 'I mail the better chart to everyone who was at the meeting',
+          why: 'Then the director can put it right. In the room or by mail to everyone they have to defend it, however polite you are. Through someone else they hear that you talk about them. There is no rush, because nothing is being decided.',
         },
       ],
       practice: [
@@ -617,7 +619,7 @@ export default {
           kind: 'match',
           q: 'Match each comparison with what it can hide.',
           pairs: [
-            ['Against the same month last year', 'An outlier or the season'],
+            ['Against the same month last year', 'That this one month was an outlier'],
             ['Against the budget', 'An estimate that was wrong'],
             ['Year to date', 'A bad quarter after a good start'],
           ],
@@ -625,14 +627,14 @@ export default {
         },
       ],
       situation: {
-        scene: 'Made-up situation. A director says to you in the corridor: “Tomorrow I will tell the team that we dropped eleven points against last year.” You have seen that the same month last year was an outlier of 96.',
+        scene: 'Made-up situation. In the corridor the director says: “On-time delivery is at 89 this year, above the target of 88. Tomorrow I will tell the management team that things are going well.” You have seen the months. January to March were 95, April, May and June were 83, 82 and 84.',
         ask: 'What do you say?',
-        model: 'The fall is there, indeed. May I show you something for two minutes? That month last year was 96, the other months were around 85. This month is 85. Would you put the 24 months beside it? Then you can tell them yourself what is really going on.',
-        rubric: ['Starts with what is right', 'Shows the better comparison with the 24 months', 'Lets the director choose and tell it'],
+        model: 'That is right, over the whole year we are above target. Do you have two minutes? I have put the months on one page. The first quarter was 95. The last three months were 83, 82 and 84, all three below target. Would you like to show those as well? Then the team hears it from you tomorrow.',
+        rubric: ['Starts with what is right', 'Puts the last three months beside the year figure', 'Lets the director choose and tell it'],
         pushback: {
-          lines: ['That figure is already in the slides, I am not backing down at the last minute.', 'Last year is the only yardstick the council knows.'],
-          model: 'I understand it is late. You need not back down: keep the comparison and put the 24 months beside it as a second slide. Then the council is not surprised when the question comes.',
-          rubric: ['Asks for no loss of face', 'Offers a small step that is still possible', 'Says what the director gains'],
+          lines: ['The slides are done, I am not going to change them now.', 'We steer by the year figure, and that is green.'],
+          model: 'Your slide can stay as it is, because the year figure is right. This page can go straight behind it. If someone asks how the last few months went, you have the answer ready. If it goes on like this, the year figure will drop below target too. You decide what you show.',
+          rubric: ['Leaves the year figure standing', 'Offers a small step that is still possible', 'Says what the director gains'],
         },
       },
       sayIt: 'Explain in 60 seconds how you politely disagree with someone’s comparison.',

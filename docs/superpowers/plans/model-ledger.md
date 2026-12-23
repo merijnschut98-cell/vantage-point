@@ -930,3 +930,30 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | draft perf.variation compare (7 charts) | sonnet | - | - | - | in review |
 | 2026-12-22 | reward last texts + draft perf.variation signal (charts) | sonnet | - | - | - | reward done, signal in review |
 | 2026-12-22 | recovery of the evening's work from the event log | main + haiku harvesters | - | about 2 h | - | nearly all commits proven identical by hash; film frames lost |
+| 2026-12-23 | review perf.conversation practice test | sonnet | 20 | 4.6 min | 250k | changes needed, exact texts |
+| 2026-12-23 | review security Task 13 | opus | 22 | 5.3 min | 160k | approved with a release condition (trigger check) |
+| 2026-12-23 | review signal, compare, chart stage 2 | opus | - | - | - | changes needed on all three |
+| 2026-12-23 | fix perf.conversation practice test | sonnet | 16 | 1.8 min | 197k | merged |
+| 2026-12-23 | fix perf.variation signal | sonnet | 27 | 2.2 min | 199k | merged, in re-review |
+| 2026-12-23 | fix perf.variation compare | sonnet | 28 | 2.2 min | 201k | merged, in re-review |
+| 2026-12-23 | re-review perf.variation signal + compare | opus | 37 | 3.5 min | 288k | approved after 13 small texts |
+| 2026-12-23 | last texts perf.variation | sonnet | 19 | 1 min | 130k | merged |
+| 2026-12-23 | fix chart stage 2 | sonnet | 27 | 9.3 min | 168k | in re-review |
+| 2026-12-23 | fix security Task 13 | sonnet | 19 | 3.1 min | 145k | approved |
+| 2026-12-23 | re-review security Task 13 | opus | 17 | 4.9 min | 150k | approved; database check sharpened |
+| 2026-12-23 | last points security Task 13 | sonnet | 7 | 2.4 min | 112k | on claude/security-hold |
+| 2026-12-23 | re-review chart stage 2 | opus | 18 | 5.9 min | 182k | ready to merge; writing rules 18 and 19 |
+| 2026-12-23 | draft perf.variation decide | sonnet | 37 | 7.4 min | 344k | in review |
+| 2026-12-23 | review perf.variation decide | opus | 32 | 6.2 min | 280k | 18 Important, exact texts |
+| 2026-12-23 | fix perf.variation decide | sonnet | - | - | - | merged, in re-review |
+| 2026-12-23 | re-review perf.variation decide | sonnet | 23 | 2 min | 180k | approved after 2 small texts |
+| 2026-12-23 | draft perf.rhythm review | sonnet | 37 | 9.8 min | 309k | reviewed |
+| 2026-12-23 | review perf.rhythm review | opus | 31 | 6.6 min | 310k | 11 Important, exact texts |
+| 2026-12-23 | draft perf.dashboards decisions | sonnet | 39 | 7.3 min | 277k | reviewed |
+| 2026-12-23 | review perf.dashboards decisions | opus | 35 | 6.5 min | 242k | 20 Important, exact texts |
+| 2026-12-23 | re-review shared-device design | opus | 20 | 25 min | 218k | ready to build after 5 points |
+| 2026-12-23 | fix perf.rhythm review | sonnet | 23 | 1.8 min | 208k | merged |
+| 2026-12-23 | re-review perf.rhythm review | sonnet | 26 | 1.8 min | 197k | approved after 4 small texts |
+| 2026-12-23 | fix perf.dashboards decisions | sonnet | 21 | 1.6 min | 217k | merged |
+| 2026-12-23 | re-review perf.dashboards decisions | sonnet | 20 | 2 min | 175k | approved after 4 small texts |
+| 2026-12-23 | practice test perf.variation (13 charts) | sonnet | 46 | 10.4 min | 140k | in review |
