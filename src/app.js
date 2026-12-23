@@ -462,7 +462,7 @@ document.addEventListener('visibilitychange', () => {
     else {
       // Show what the other device did, as on boot. fresh: a sync that was
       // under way when the app was left has an old pull.
-      app.startSync({ fresh: true }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); });
+      app.startSync({ fresh: true }).then((res) => { if (res.changed && root.dataset.screen === 'home') app.go('home'); });
     }
   }
   if (document.visibilityState !== 'visible') return;

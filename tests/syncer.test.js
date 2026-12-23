@@ -315,7 +315,7 @@ test('a first sync into an empty cloud learns the updated_at, so leaving writes'
 test('a write that gives no row back is not called a sync, and leaving then writes nothing', async () => {
   const d = device({ row: null });
   d.server.stamps = false;
-  assert.deepEqual(await d.syncer.syncNow(), { ok: false, error: 'push' });
+  assert.deepEqual(await d.syncer.syncNow(), { ok: false, error: 'push', changed: true });
   assert.equal(d.syncer.status().lastSync, null);
   const tried = d.server.updates;
   await d.syncer.leaving();
@@ -415,7 +415,7 @@ test('a row that changes under two writes is merged on the third', async () => {
 test('a row that keeps changing: three tries, then an error, and nothing overwritten', async () => {
   const d = device({ row: newer() });
   d.server.afterPull = () => d.other(newer());
-  assert.deepEqual(await d.syncer.syncNow(), { ok: false, error: 'push' });
+  assert.deepEqual(await d.syncer.syncNow(), { ok: false, error: 'push', changed: true });
   assert.equal(d.syncer.status().error, 'push');
   assert.equal(d.syncer.status().lastSync, null);
   assert.deepEqual([d.server.pulls, d.server.updates, d.server.writes], [3, 3, 0]);
@@ -572,10 +572,22 @@ test('a change while a sync is failing still gets its own sync', async () => {
   assert.deepEqual(d.sent, [0, 7]);
 });
 
+test('a follow-up that fails still reports what the first sync brought in', async () => {
+  let state = { ...defaultState() };
+  let pulls = 0;
+  const cloud = {
+    pull: async () => { pulls += 1; return pulls === 1 ? { ok: true, state: { ...defaultState(), xp: 500 }, rev: 'r' } : { ok: false, error: 'network' }; },
+    push: async () => ({ ok: true, written: true, rev: 'r' }),
+  };
+  const syncer = createSyncer({ cloud, getState: () => state, setState: (s) => { state = s; } });
+  syncer.syncNow();
+  assert.deepEqual(await syncer.syncNow({ fresh: true }), { ok: false, error: 'network', changed: true });
+});
+
 // app.js cannot be loaded here (it starts the app), so its wiring is read as text.
 test('app.js asks for a fresh sync on return, and startSync passes that on', () => {
   const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8').replace(/^\s*\/\/.*$|\s\/\/ .*$/gm, '').replace(/\s+/g, ' ');
-  assert.ok(app.includes("document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && takenOver(storage.getItem(KEY))) return; if (app.state.settings.syncOn && app.cloud) { if (document.visibilityState === 'hidden') app.syncer.leaving(); else { app.startSync({ fresh: true }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); }); } }"), 'return to the app');
+  assert.ok(app.includes("document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && takenOver(storage.getItem(KEY))) return; if (app.state.settings.syncOn && app.cloud) { if (document.visibilityState === 'hidden') app.syncer.leaving(); else { app.startSync({ fresh: true }).then((res) => { if (res.changed && root.dataset.screen === 'home') app.go('home'); }); } }"), 'return to the app');
   assert.ok(app.includes('async startSync(opts) { const first = !this.state.settings.syncOn; const res = await this.syncer.syncNow(opts);'), 'startSync');
 });
 

@@ -44,7 +44,7 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
       if (account() !== who) return moved();
       if (!pulled.ok) {
         if (pulled.error === 'auth') onAuthLost();
-        return failed(pulled);
+        return { ...failed(pulled), changed };
       }
       const merged = mergeStates(getState(), pulled.state);
       if (JSON.stringify(merged) !== JSON.stringify(getState())) {
@@ -53,7 +53,7 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
       }
       const pushed = await cloud.push(merged, pulled.rev);
       if (account() !== who) return moved();
-      if (!pushed.ok) return failed(pushed);
+      if (!pushed.ok) return { ...failed(pushed), changed };
       if (pushed.written === false) continue;
       inStep = true;
       rev = pushed.rev || null;
@@ -63,7 +63,7 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
       st.error = null;
       return { ok: true, changed };
     }
-    return failed({ ok: false, error: 'push' });
+    return { ...failed({ ok: false, error: 'push' }), changed };
   }
 
   // The sync asked for while another one was running, to start after it.
@@ -85,7 +85,7 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
           .then((res) => { changed = !!res.changed; }, () => {})
           .then(() => { next = null; return this.syncNow(); })
           // what the first one brought in still needs drawing
-          .then((res) => (res.ok ? { ...res, changed: res.changed || changed } : res));
+          .then((res) => ({ ...res, changed: res.changed || changed }));
       }
       return next;
     },
