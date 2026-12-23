@@ -9,6 +9,7 @@ export default {
       title: 'Een lijn lezen: stations, cyclustijd en transport',
       pre: [
         {
+          hint: 'Loop in gedachten met één product mee over de lijn. Wat gebeurt er op de plek waar het even stilhoudt?',
           q: 'Wat is een station op een assemblagelijn?',
           options: ['De transportband die producten naar het volgende station brengt', 'De lampenkolom op een machine', 'Een werkplek waar één vast deel van het werk gebeurt', 'De tijd die één product nodig heeft'],
           answer: 'Een werkplek waar één vast deel van het werk gebeurt',
@@ -242,7 +243,7 @@ export default {
         ],
         example: {
           kind: 'worked',
-          text: 'Een vrije assemblagelijn heeft vier stations van elk zo’n 40 seconden per product. Station 3 is een inpers-unit: een kleine pers die een lager (een metalen ring waarin een as soepel draait) strak in een behuizing drukt.\n\nHij loopt een paar keer per dienst vast, telkens zo’n 4 minuten. Tussen de stations is plek voor 1 product. Loopt station 3 vast, dan staan station 1 en 2 binnen een minuut of twee stil en staat station 4 te wachten. Het team wil station 1 en 2 sneller maken.\n\nDat helpt niks: ze zijn blocked, ze kunnen hun product niet kwijt aan station 3.\n\nEerst buffers rond station 3: een stop van 4 minuten bij 40 seconden is 240 / 40 = 6 producten, dus plek voor zo’n 6 ervoor en 6 erna houdt de rest draaiende tijdens een gewone storing. Pak daarna de storingen zelf aan, want buffers vangen stops op, ze halen ze niet weg. En check of station 3 ook het langzaamst is, want dan heeft het de meeste bescherming nodig.',
+          text: 'Een vrije assemblagelijn heeft vier stations van elk zo’n 40 seconden per product. Station 3 is een inpers-unit: een kleine pers die een lager (een metalen ring waarin een aandrijfas soepel draait) strak in een behuizing drukt.\n\nHij loopt een paar keer per dienst vast, telkens zo’n 4 minuten. Tussen de stations is plek voor 1 product. Loopt station 3 vast, dan staan station 1 en 2 binnen een minuut of twee stil en staat station 4 te wachten. Het team wil station 1 en 2 sneller maken.\n\nDat helpt niks: ze zijn blocked, ze kunnen hun product niet kwijt aan station 3.\n\nEerst buffers rond station 3: een stop van 4 minuten bij 40 seconden is 240 / 40 = 6 producten, dus plek voor zo’n 6 ervoor en 6 erna houdt de rest draaiende tijdens een gewone storing. Pak daarna de storingen zelf aan, want buffers vangen stops op, ze halen ze niet weg. En check of station 3 ook het langzaamst is, want dan heeft het de meeste bescherming nodig.',
         },
         film: true,
         ask: ['r4', 'c0', 'c1'],
@@ -274,6 +275,7 @@ export default {
           why: 'Je houdt foute producten tegen voordat je er meer waarde in stopt of ze voorgoed dichtmaakt.',
         },
         {
+          hint: 'Stel je voor dat je aan zo’n lijn werkt. Wat dwingt jou op tijd klaar te zijn, ook al wil je nog even doorwerken?',
           q: 'Wat bepaalt het ritme in een getakte lijn (een lijn die op één vast ritme loopt)?',
           options: ['De transportband, die op takt loopt', 'Het tempo van de operators bij de stations', 'De langzaamste leverancier', 'De eindtest'],
           answer: 'De transportband, die op takt loopt',
@@ -324,7 +326,7 @@ export default {
         },
         {
           term: 'Cel',
-          def: 'Een compacte groep machines, vaak in een U, met een paar operators die met het werk meelopen.',
+          def: 'Een compacte groep machines die bij elkaar horen: vaak in een U met een paar operators die met het werk meelopen, of een afgeschermde plek met een of meer robots.',
         },
         {
           term: 'Buffer',
@@ -516,6 +518,7 @@ export default {
       title: 'Lijnsimulatie, de wet van Little en opstarten',
       pre: [
         {
+          hint: 'De naam zegt het al: werk waar al aan begonnen is maar dat nog niet klaar is. Waar op de lijn kan dat zitten?',
           q: 'Wat betekent WIP (work in progress) op een lijn?',
           options: ['De producten die vorige week zijn verzonden', 'De producten in het magazijn die op de klant wachten', 'De producten die aan het eind van de lijn zijn afgekeurd', 'De producten in de lijn, in stations en buffers'],
           answer: 'De producten in de lijn, in stations en buffers',
@@ -606,12 +609,14 @@ export default {
       said: 'Wat engineers zeggen: “Garbage in, garbage out: met gemiddelde stoptijden ziet elke simulatie er geweldig uit.” Ze bedoelen: de stopdata bepalen de uitkomst.',
       recall: [
         {
+          hint: 'Denk aan een rij bij de kassa: hoeveel mensen erin staan hangt samen met twee andere dingen. Welke?',
           q: 'Welke drie grootheden verbindt de wet van Little op een stabiele lijn?',
           options: ['De producten in de lijn, de output en de tijd in de lijn', 'De takt, de cyclustijd en het aantal stations', 'De buffergrootte, de duur van een stop en de output', 'De output, de beschikbaarheid en de kwaliteit van de hele lijn'],
           answer: 'De producten in de lijn, de output en de tijd in de lijn',
           why: 'De wet van Little zegt dat de producten in de lijn gelijk zijn aan de output maal de tijd in de lijn, dus twee grootheden leggen de derde vast.',
         },
         {
+          hint: 'OEE kijkt niet alleen naar hoeveel er uitkomt, maar vergelijkt dat met iets. Met wat zou een plan dat willen vergelijken?',
           q: 'Een nieuwe lijn krijgt tijdens de opstart weekdoelen voor output en voor OEE. Wat laat OEE in dat plan zien?',
           options: ['Het aantal stops per uur', 'Het deel van de ideale output dat de lijn echt haalt', 'De tijd die een station per product nodig heeft op de lijn', 'De kosten van het gemaakte product'],
           answer: 'Het deel van de ideale output dat de lijn echt haalt',
@@ -787,12 +792,14 @@ export default {
           why: 'In handbediening staat een persoon naast de robot; een lage snelheid geeft tijd om te reageren.',
         },
         {
+          hint: 'Stel je een robot voor die langs een rand last of iets oppakt. Welk plekje moet precies op de juiste plaats komen?',
           q: 'Wat is het tool centre point (TCP)?',
           options: ['De werkende punt van het gereedschap, die het programma positioneert', 'Het midden van de robotvoet, het punt waar de arm op de vloer staat', 'De besturingskast naast de cel', 'De noodstop op de kabel van de pendant'],
           answer: 'De werkende punt van het gereedschap, die het programma positioneert',
           why: 'Elke ingeleerde positie is een positie van de TCP.',
         },
         {
+          hint: 'Een insteller staat dicht bij de robot en schrikt, en laat de knop los. Wat wil je als maker dat er dan gebeurt?',
           q: 'Een insteller laat de vrijgaveknop op de teach pendant los. Wat doet de robot?',
           options: ['De robot beweegt door op de snelheid van de pendant', 'De robot stopt direct', 'De robot gaat terug naar de startpositie', 'De robot schakelt over naar automatische bediening'],
           answer: 'De robot stopt direct',
@@ -851,7 +858,7 @@ export default {
       terms: [
         {
           term: 'As',
-          def: 'Eén draaiend gewricht van een robot; de meeste industriële robots hebben er zes.',
+          def: 'Eén beweging met een eigen motor: bij een robot één draaiend gewricht (de meeste industriële robots hebben er zes), op een machine een aandrijving die iets naar een ingestelde positie beweegt.',
         },
         {
           term: 'Grijper',
@@ -936,7 +943,7 @@ export default {
         id: 'guard',
         title: 'Beveiliging en cobots',
         teach: [
-          'Industriële robots werken achter afscherming: hekken met beveiligde deuren (deur open is robot stil), lichtschermen (lichtstralen die hem stoppen als je ze onderbreekt) of laserscanners (een laser die hem afremt of stopt als iemand een zone in loopt). Elke cel heeft een risicobeoordeling nodig, een schriftelijke check van hoe hij iemand kan verwonden, en een CE-markering: de Europese verklaring dat hij aan de veiligheidsregels voldoet.\n\n“Collaboratief” gaat over de toepassing, niet de robot: een cobot met een mes is niet veilig. Normen: ISO 10218-1 (robot) en -2 (cel).',
+          'Industriële robots werken achter afscherming: hekken met beveiligde deuren (deur open is robot stil), lichtschermen (lichtstralen die hem stoppen als je ze onderbreekt) of laserscanners (een laser die hem afremt of stopt als iemand een zone in loopt). Elke cel heeft een risicobeoordeling nodig, een schriftelijke check van hoe hij iemand kan verwonden, en een CE-markering: de Europese verklaring dat hij aan de veiligheidsregels voldoet.\n\n“Collaboratief” gaat over de toepassing, niet de robot: een cobot met een stanleymes is niet veilig. Normen: ISO 10218-1 (robot) en -2 (cel).',
         ],
         why: [
           'Een robot kan iemand raken voordat die de beweging merkt, dus een beveiliging moet de robot stoppen of mensen op afstand houden. Een risicobeoordeling is de schriftelijke check dat de gekozen beveiliging bij de echte klus past.',
@@ -946,7 +953,7 @@ export default {
         ],
         example: {
           kind: 'worked',
-          text: 'Een team wil een robot gietstukken van 6 kg (metalen onderdelen, gemaakt door vloeibaar metaal in een mal te gieten) uit een machine laten halen. De integrator, het bedrijf dat de hele cel zou bouwen, stelt een robot van 10 kg voor.\n\nDe grijper met vingers en sensoren weegt 4 kg, en door de vorm van het gietstuk zit het gewicht 150 mm van de flens. De doelcyclus is 12 seconden; volgens de datasheet duurt de beweging 4 seconden.\n\nKijk eerst naar het gewicht. Grijper plus product is 10 kg: 100% van de payload, met de last uit het midden. De robot moet dus langzamer of raakt overbelast. Vraag het payloaddiagram op, en kijk naar een robot uit de 20 kg-klasse of een lichtere grijper.\n\nBouw daarna de echte cyclus op: 4 seconden beweging plus twee grijperacties, de nadering, langzaam plaatsen en wachten op de machinedeur, samen vaak 7 tot 9 seconden. Leg dat naast de 12 seconden, en naast de machinecyclus die de robot echt moet bijhouden.',
+          text: 'Een team wil een robot gietstukken van 6 kg (metalen onderdelen, gemaakt door vloeibaar metaal in een vorm te gieten) uit een machine laten halen. De integrator, het bedrijf dat de hele cel zou bouwen, stelt een robot van 10 kg voor.\n\nDe grijper met vingers en sensoren weegt 4 kg, en door de vorm van het gietstuk zit het gewicht 150 mm van de flens. De doelcyclus is 12 seconden; volgens de datasheet duurt de beweging 4 seconden.\n\nKijk eerst naar het gewicht. Grijper plus product is 10 kg: 100% van de payload, met de last uit het midden. De robot moet dus langzamer of raakt overbelast. Vraag het payloaddiagram op, en kijk naar een robot uit de 20 kg-klasse of een lichtere grijper.\n\nBouw daarna de echte cyclus op: 4 seconden beweging plus twee grijperacties, de nadering, langzaam plaatsen en wachten op de machinedeur, samen vaak 7 tot 9 seconden. Leg dat naast de 12 seconden, en naast de machinecyclus die de robot echt moet bijhouden.',
         },
         ask: ['r2'],
       },
@@ -1213,6 +1220,7 @@ export default {
       title: 'Vision, offline programmeren en wanneer een cobot past',
       pre: [
         {
+          hint: 'Stel dat de cobot toch tegen iemand aan komt. Wat bepaalt dan of die persoon zich bezeert?',
           q: 'Een cobot werkt zonder hek naast mensen. Wat begrenst meestal zijn snelheid?',
           options: ['De kracht en druk die een cobot bij een botsing mag uitoefenen', 'De lengte van de kabel tussen de robot en de besturingskast van de cel', 'De snelheid van de band die de onderdelen aanvoert', 'De grootte van de lens van de camera die boven de band hangt'],
           answer: 'De kracht en druk die een cobot bij een botsing mag uitoefenen',
@@ -1473,6 +1481,7 @@ export default {
           why: 'Een kleine kans per product wordt bij honderden herhalingen per dag een stroom foute producten, geteld in ppm.',
         },
         {
+          hint: 'Denk aan iemand die de verkeerde schroef pakt, en aan de pomp die daarna van de lijn komt. Welk woord past bij wat?',
           q: 'Wat is het verschil tussen een vergissing en een defect?',
           options: ['Een vergissing is de menselijke handeling, een defect het foute product', 'Ze betekenen hetzelfde in een fabriek', 'Een defect komt van een machine, een vergissing van een persoon op de lijn', 'Een vergissing vindt de klant, een defect de operator'],
           answer: 'Een vergissing is de menselijke handeling, een defect het foute product',
@@ -1679,6 +1688,7 @@ export default {
           why: 'Vals alarm sloopt het vertrouwen, en mensen zoeken een weg om de check heen.',
         },
         {
+          hint: 'Een sensor kan zelf niets tegenhouden. Aan wie geeft hij door wat hij ziet, en wie beslist?',
           q: 'Wat doen de sensoren in het station met wat ze zien?',
           options: ['Ze stoppen de machine zelf zonder besturing', 'Ze sturen een signaal naar de PLC, die beslist', 'Ze bewaren de gegevens tot het eind van de dienst', 'Ze passen de schroefvolgorde op het scherm aan'],
           answer: 'Ze sturen een signaal naar de PLC, die beslist',
@@ -1735,7 +1745,7 @@ export default {
         },
         {
           term: 'Interlock',
-          def: 'Een regel in de PLC die de volgende stap blokkeert tot alle checks OK zijn.',
+          def: 'Een blokkade die de volgende stap tegenhoudt tot alles in orde is: een regel in de PLC, of een schakelaar op een hekdeur die de gevaarlijke beweging stopt als de deur opengaat.',
         },
         {
           term: 'Valse afkeur',
@@ -1852,6 +1862,7 @@ export default {
           why: 'Een capacitieve sensor reageert ook op niet-metalen, ook door een kunststof wand heen.',
         },
         {
+          hint: 'Een aanwezigheidssensor zegt alleen of iets er zit. Wat kun je méér aflezen als je tijdens het hele persen meet?',
           q: 'Welk extra geeft kracht-wegbewaking op een pers ten opzichte van een aanwezigheidssensor?',
           options: ['Het is goedkoper dan een aanwezigheidssensor op de pers', 'Hij beoordeelt de verbinding zelf aan de krachtcurve', 'Het werkt zonder PLC in de besturing', 'Het vervangt de mal die het onderdeel positioneert'],
           answer: 'Hij beoordeelt de verbinding zelf aan de krachtcurve',
@@ -1937,6 +1948,7 @@ export default {
       title: 'Foutvrij maken als strategie: PFMEA, escapes en dagelijkse checks',
       pre: [
         {
+          hint: 'Twee dingen om te scheiden: wat er gemaakt wordt en wat er de deur uit gaat. Waar hoort dit woord bij?',
           q: 'Een fabriek meldt escapes van 5 ppm. Wat telt dat getal?',
           options: ['Foute delen per miljoen die in de fabriek worden gemaakt', 'Foute delen per miljoen die de klant bereiken', 'Delen per miljoen die de inspectie afkeurt', 'Delen per miljoen die opnieuw worden bewerkt'],
           answer: 'Foute delen per miljoen die de klant bereiken',
@@ -2027,6 +2039,7 @@ export default {
       said: 'Wat kwaliteitsengineers zeggen: “Is de red rabbit vanochtend gelopen?” Weet niemand het, dan controleert de poka-yoke misschien helemaal niks.',
       recall: [
         {
+          hint: 'Een klant krijgt alleen een fout product als er twee dingen na elkaar misgaan. Welke twee?',
           q: 'Escapes zijn de fouten die de klant bereiken. Waarvan hangen ze af?',
           options: ['Het aantal controleurs dat naar het product kijkt', 'De ernstscore van de faalwijze', 'De gemaakte fouten en het deel dat een check mist', 'Het aantal poka-yokes op de lijn'],
           answer: 'De gemaakte fouten en het deel dat een check mist',
@@ -2217,6 +2230,7 @@ export default {
           why: 'Elke minuut omstellen is een minuut zonder output, dus de dienst maakt minder producten.',
         },
         {
+          hint: 'Kijk vanuit de lijn als geheel: wanneer maakt hij voor het laatst iets bruikbaars van het oude, en wanneer weer van het nieuwe?',
           q: 'Waar begint en eindigt omstellen?',
           options: ['Van de lijn stilzetten tot weer op start drukken op het paneel', 'De tijd die het kost om het gereedschap te wisselen op de stilstaande lijn, zonder het bijstellen', 'Van het laatste goede product van de ene variant tot het eerste goede van de volgende', 'Van het vrijgeven van de order tot de verzending van het product'],
           answer: 'Van het laatste goede product van de ene variant tot het eerste goede van de volgende',
@@ -2305,6 +2319,7 @@ export default {
       title: 'Omstellen op een geautomatiseerde lijn: recepten, formaatdelen en SMED',
       pre: [
         {
+          hint: 'Het wisselen van onderdelen is vaak snel gepland. Wat moet er daarna nog gebeuren voordat de productie echt loopt?',
           q: 'Welk deel van het omstellen duurt op een geautomatiseerde lijn vaak het langst?',
           options: ['De nieuwe variant kiezen op het scherm en de order bevestigen', 'Met de orderlijst naar de lijn lopen', 'Nieuwe etiketten printen', 'Bijstellen en proefproducten maken tot een goed product'],
           answer: 'Bijstellen en proefproducten maken tot een goed product',
@@ -2383,6 +2398,7 @@ export default {
           why: 'SMED verkort de stop door werk dat bij een draaiende lijn kan, vooraf te doen.',
         },
         {
+          hint: 'Denk aan koken: wat leg je vast zodat hetzelfde gerecht de volgende keer weer hetzelfde wordt? Vertaal dat naar een machine.',
           q: 'Wat is een recept op een geautomatiseerde lijn?',
           options: ['Een werkinstructie op papier bij de machine', 'Een opgeslagen set machine-instellingen per variant', 'De stuklijst met de onderdelen en hoeveelheden van de variant', 'De orderlijst van de dag voor de lijn'],
           answer: 'Een opgeslagen set machine-instellingen per variant',
@@ -2589,6 +2605,7 @@ export default {
           why: 'De operator moet elke cyclus afhandelen zoals hij komt, niet het gemiddelde.',
         },
         {
+          hint: 'Kijk wat er op een station gebeurt als een paar auto’s of producten met veel extra werk vlak na elkaar komen.',
           q: 'Welk probleem helpt een volgorderegel als “hooguit 1 op 3 met optie X” voorkomen bij de stations?',
           options: [
             'Hij spreidt zwaar werk, zodat stations kunnen bijkomen',
@@ -2783,12 +2800,14 @@ export default {
           why: 'Een zware cyclus geeft tijd weg die lichte cycli terugverdienen, dus er moeten genoeg lichte op volgen.',
         },
         {
+          hint: 'Als een machine elke variant zonder verlies aankan, welke beperking op de bouwvolgorde valt dan weg?',
           q: 'Welke volgorde maakt flexibele automatisering mogelijk op een lijn met veel varianten?',
           options: ['Grotere series per variant', 'Een langere bevroren volgorde van de varianten in de dienst', 'Een volledig gemengde volgorde zonder omstellen', 'Minder varianten in de mix'],
           answer: 'Een volledig gemengde volgorde zonder omstellen',
           why: 'Als elk station elke variant zonder omstellen aankan, kan de volgorde volledig gemengd zijn.',
         },
         {
+          hint: 'Vergelijk een dag met grote blokken van hetzelfde type met een dag waarin de types elkaar afwisselen. Wat merkt een station?',
           q: 'Welke winst levert heijunka bij de stations en bij de leveranciers van de lijn?',
           options: ['Meer voorraad eindproduct per variant in het magazijn van de fabriek', 'Een langere takt voor de stations', 'Grotere series van de varianten', 'Een gelijkmatige mix van zwaar en licht werk bij de stations'],
           answer: 'Een gelijkmatige mix van zwaar en licht werk bij de stations',
@@ -2853,6 +2872,7 @@ export default {
       title: 'PLC, sensoren en actuatoren: hoe een machine denkt',
       pre: [
         {
+          hint: 'Scheid de onderdelen die iets waarnemen of melden van het onderdeel dat zelf iets doet bewegen.',
           q: 'Welke van deze is op een machine een actuator?',
           options: ['Een pneumatische cilinder', 'Een foto-elektrische sensor', 'Een drukknop', 'Een camera'],
           answer: 'Een pneumatische cilinder',
@@ -2937,6 +2957,7 @@ export default {
           why: 'Sensoren brengen informatie binnen; ventielen, motoren en lampen zijn uitgangen.',
         },
         {
+          hint: 'Denk aan het scherm bij de machine: wat wil een operator daar kunnen zien, en wat kunnen kiezen?',
           q: 'Wat kan een operator met de HMI?',
           options: ['De sensoren van de machine opnieuw bedraden in de kast', 'De PLC vervangen als hij stuk is', 'De onderdelen meten die langskomen', 'De machinestatus en alarmen zien en recepten kiezen'],
           answer: 'De machinestatus en alarmen zien en recepten kiezen',
@@ -3019,6 +3040,7 @@ export default {
       title: 'Machineveiligheid: noodstop, afscherming en de regels',
       pre: [
         {
+          hint: 'Stel dat er nog iemand in de machine staat terwijl een ander de knop uittrekt. Wat is dan veilig?',
           q: 'Een operator drukt een noodstop in en trekt de knop daarna weer uit. Wat moet de machine doen?',
           options: ['Vanzelf verdergaan waar hij stopte', 'Na 10 seconden vanzelf weer starten zonder reset', 'Stil blijven tot iemand reset en start', 'Langzaam doordraaien'],
           answer: 'Stil blijven tot iemand reset en start',
@@ -3102,6 +3124,7 @@ export default {
       said: 'Wat veiligheidskundigen zeggen: “Welk PL vroeg de risicobeoordeling, en wat hebben jullie gebouwd?” Vereist en gebouwd moeten kloppen.',
       recall: [
         {
+          hint: 'De schaal loopt met letters. Bedenk waar hij begint en eindigt, en welke kant voor de grootste betrouwbaarheid staat.',
           q: 'Welke reeks beschrijft de performance levels van ISO 13849-1?',
           options: ['PL 1 tot PL 5, met 1 als hoogste', 'Klasse A tot klasse C', 'Niveau 0 tot niveau 10, met 10 als hoogste', 'PL a tot PL e, met e als hoogste'],
           answer: 'PL a tot PL e, met e als hoogste',
@@ -3293,12 +3316,14 @@ export default {
           why: 'Blocked betekent dat het volgende station of de buffer vol is, dus het moet zijn onderdeel vasthouden.',
         },
         {
+          hint: 'Het station dat de lijn tegenhoudt, hoeft zelden op anderen te wachten. Hoe zie je dat terug in zijn statussen?',
           q: 'Een lijn haalt zijn output niet en niemand weet waarom. Welk patroon in de machinestatussen wijst naar de verborgen bottleneck?',
           options: ['De hoogste draaitijd, zelden starved of blocked', 'Veel starved-tijd bij de machine', 'De laagste snelheid volgens de datasheet van de leverancier', 'Veel gepland onderhoud aan de machine'],
           answer: 'De hoogste draaitijd, zelden starved of blocked',
           why: 'De bottleneck is altijd aan het werk; de rest wacht op hem.',
         },
         {
+          hint: 'Bedenk wat een operator doet bij een stop van een halve minuut. Komt die dan ergens terecht?',
           q: 'Een geautomatiseerde lijn laat weinig stops zien, maar de output blijft laag. Waarom worden microstops vaak gemist?',
           options: [
             'Operators noteren ze als lange storingen in het storingsboek',
@@ -3464,6 +3489,7 @@ export default {
           why: 'Vaak herhaalde microstops tellen op tot meer verloren tijd dan een zeldzame, lange storing.',
         },
         {
+          hint: 'Eén oorzaak kan een kettingreactie van meldingen geven. Welke melding wil je dan als eerste bekijken, en waarom?',
           q: 'Na één storing meldt de besturing tientallen alarmen vlak na elkaar. Wat is een first-out alarm?',
           options: ['Het eerste alarm in een keten, meestal de oorzaak', 'Het alarm dat het vaakst voorkomt', 'Het oudste alarm in de log', 'Het alarm dat een operator als eerste bevestigt in de HMI'],
           answer: 'Het eerste alarm in een keten, meestal de oorzaak',
@@ -3639,12 +3665,14 @@ export default {
           why: 'Variatie en slappe onderdelen maken pakken en positioneren lastig voor een machine.',
         },
         {
+          hint: 'Een robotfabrikant levert alleen de arm. Wat moet er allemaal nog gebeuren voordat er een werkende cel staat, en wie doet dat?',
           q: 'Wat doet een integrator?',
           options: ['Hij maakt de robotarm en levert die aan de cel', 'Hij ontwerpt, bouwt en programmeert de hele cel', 'Hij draait de cel in de nachtdienst', 'Hij financiert de investering van de cel'],
           answer: 'Hij ontwerpt, bouwt en programmeert de hele cel',
           why: 'De robotfabrikant levert de arm; de integrator maakt er een werkende cel van.',
         },
         {
+          hint: 'Toets het aan de vraag: wie deed dit werk eerst, en wie doet het nu? De grootte van de machine doet er niet toe.',
           q: 'Een fabriek vervangt het handmatig beladen van een pers door een automatische aanvoer. Is dat automatisering?',
           options: ['Nee, automatisering vraagt echt een robotarm in de cel', 'Nee, een pers is al een machine', 'Ja, een machine doet nu werk dat een persoon deed', 'Dat hangt af van het merk van de pers'],
           answer: 'Ja, een machine doet nu werk dat een persoon deed',
@@ -3703,6 +3731,7 @@ export default {
       title: 'Terugverdientijd: investering, jaarlijkse besparing en diensten',
       pre: [
         {
+          hint: 'De naam zegt dat er iets terugverdiend wordt. Wat gaat er eerst uit, en wat komt er daarna elk jaar terug?',
           q: 'Wat zegt de terugverdientijd van een cel?',
           options: ['Hoeveel de investering voor de cel bedraagt, inclusief het hek', 'Hoeveel de cel per jaar kost om te draaien', 'Hoeveel operators de cel vervangt', 'Na hoeveel jaar de cel zijn kosten heeft terugverdiend'],
           answer: 'Na hoeveel jaar de cel zijn kosten heeft terugverdiend',
@@ -4105,6 +4134,7 @@ export default {
           why: 'Herbruikbare robots houden waarde; productspecifieke tooling meestal niet.',
         },
         {
+          hint: 'Gevoelig betekent: hoe hard reageert de uitkomst als je aan iets draait. Waar zou je dan aan draaien, en hoeveel tegelijk?',
           q: 'Een analist voert een gevoeligheidsanalyse uit op een automatiseringscase. Wat laat die analyse zien?',
           options: ['De exacte NPV van de cel', 'Hoe zeker de leverancier is van zijn offerte', 'Hoe de NPV verandert als één aanname verandert', 'Welke integrator de laagste prijs biedt voor de cel'],
           answer: 'Hoe de NPV verandert als één aanname verandert',
