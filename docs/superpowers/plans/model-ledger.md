@@ -1109,3 +1109,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | speak.words assert, four lessons nl and en | opus | 59 | 11.9 min | 336k | drafts on sw-assert; review next |
 | 2026-12-23 | review speak.words short | opus | 35 | 8.0 min | 267k | 0 critical, 21 important, 13 minor; fixes applied on sw-short |
 | 2026-12-23 | review speak.words hedges | opus | - | - | - | 0 critical, 22 important, 8 minor; fixes applied on sw-hedges |
+| 2026-12-23 | speak.voice: ten typed questions to taps, and the review | sonnet, sonnet | 21 | 16.8 min | 215k | review replaced one and repaired seven (one factual error: t and k) |
