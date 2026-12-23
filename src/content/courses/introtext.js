@@ -284,4 +284,10 @@ export default {
     en: ['At work you often rely on numbers that other people write down, such as stoppages, delivery dates or audit scores. When an engineer asks whether such a number is right, you want to have a good answer. So here you learn how these numbers come about, how to check them and what they do and do not say.',
       'In Collecting data you choose what to record and how a team keeps it up. Can you trust the number? is about errors and how much they matter. With Where does the number come from? you follow the path from the floor to the board. The closing topic, What one number hides, shows what an average or a total leaves out.'],
   },
+  'perf.kpis': {
+    nl: ['Een bord vol cijfers zegt nog niet waar een team iets aan moet doen. In deze module leer je de paar cijfers kiezen die ertoe doen, ze van een doel afleiden en ze zo vastleggen dat iedereen hetzelfde telt. Daarna kun je met een klant bespreken wat blijft en wat weg kan.',
+      'Je begint met De paar die tellen, over welke cijfers op het bord horen. Dan volgt Voorlopend en achterlopend: wat je op tijd ziet en wat pas achteraf. Daarna komt Van doel naar indicatoren. Het laatste onderwerp is Een indicator definiëren.'],
+    en: ['A board full of numbers does not yet tell a team what it needs to work on. In this module you learn to choose the few numbers that matter, derive them from a goal and record them so that everyone counts the same thing. After it you can discuss with a client what stays and what can go.',
+      'You start with The few that matter, about which numbers belong on the board. Then comes Leading and lagging: what you see in time and what only afterwards. Next is From goal to indicators. The last topic is Defining an indicator.'],
+  },
 };
