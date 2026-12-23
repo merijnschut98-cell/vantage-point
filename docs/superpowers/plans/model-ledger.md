@@ -1023,3 +1023,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review 3R of the new worker | opus | 22 | 18.6 min | 211k | go on; 1 Important (dead version not healed by reload), 3 Minor, tested diffs |
 | 2026-12-23 | perf.data drafts pass the app validator (task D1) | sonnet | 38 | 5.9 min | 206k | approved after 6 small texts |
 | 2026-12-23 | review of the perf.data repairs | sonnet | 32 | 3.5 min | 239k | 2 Important, 4 Minor, all applied |
+| 2026-12-23 | review of the restore fix | opus | - | - | - | 4 findings (3 older and live), tested diff; security branch needs its own port |
