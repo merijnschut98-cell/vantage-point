@@ -28,7 +28,7 @@ export default {
           ],
           why: ['Telling off the last team for noise teaches it nothing and costs trust. So you first ask whether the gap means anything.'],
           simpler: ['Picture six people who each toss a coin ten times. Someone gets the fewest heads. That person does not toss worse; in a new round it will probably be someone else.'],
-          pictures: [{ id: 'perf.variation.fair.six', alt: 'Lying bars: six equally good teams ranked by one week’s figure, with a line at the average.' }],
+          pictures: [{ id: 'perf.variation.fair.six', alt: 'Horizontal bars: six equally good teams ranked by one week’s figure, with a line at the average.' }],
           ask: ['r0', 'c1'],
         },
         {
@@ -333,7 +333,7 @@ export default {
           ],
           why: ['If you do not know this, you give the smallest site the prize or the blame, while the number explains most of it.'],
           simpler: ['Picture a quiz with two questions next to a quiz with a hundred. With two, it is easy to get all right or all wrong. With a hundred, everyone ends up closer to their own level.'],
-          pictures: [{ id: 'perf.variation.smallcounts.sites', alt: 'Lying bars: six ranked sites, with the number of orders in each name. The small sites are at the top and the bottom.' }],
+          pictures: [{ id: 'perf.variation.smallcounts.sites', alt: 'Horizontal bars: six ranked sites, with the number of orders in each name. The small sites are at the top and the bottom.' }],
           ask: ['r0'],
         },
         {

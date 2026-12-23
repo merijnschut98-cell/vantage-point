@@ -575,7 +575,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A planner hired nothing and by chance everything arrived on time. What belongs in a fair judgement of that choice? Choose all correct answers.',
+          q: 'A planner hired no extra transport and by chance everything arrived on time. What belongs in a fair judgement of that choice? Choose all correct answers.',
           options: [
             'What the planner knew about the orders at that moment',
             'That it arrived on time, so the choice was good',

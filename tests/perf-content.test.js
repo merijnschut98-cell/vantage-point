@@ -128,6 +128,14 @@ test('a waiting lesson that names a moved lesson by its title says it is in Perf
   }
 });
 
+// A lesson that says "the next lesson" needs a next lesson: when a wave takes the last ones out, the pointer has to go too (review W3).
+test('the last waiting lesson of pm.perform does not point to a next lesson', async () => {
+  for (const [lang, re] of [['nl', /\bvolgende les\b/i], ['en', /\bnext lesson\b/i]]) {
+    const last = (await loadModule('pm', 'pm.perform', lang)).lessons.at(-1);
+    for (const s of sentences(last)) assert.ok(!re.test(s), `${lang} ${last.id}: ${s}`);
+  }
+});
+
 test('no live perf lesson says an answer is in a module that is not open', async () => {
   const live = MODULES.filter((m) => m.subject === 'perf' && !m.coming), coming = MODULES.filter((m) => m.subject === 'perf' && m.coming);
   // "belongs to" a module is fine; saying it is there, that the module shows or covers it, or only its name between brackets, sends the learner looking
