@@ -7,7 +7,7 @@ Branch `world-now`, from f192e8cd5. Verdict: **good to merge while the subject i
 1. **A pack is a program file.** An agent writes it from web pages and the app runs it; the validator imported it (ran it) before looking. `packSourceProblems` now reads the text first: notes and one `export default` of strings, numbers, true and false. No code, import, template or computed key. Files that fail are never imported by the validator.
 2. **A wrong item could not be withdrawn at once.** A pack of eight would fail on "7 items". Now `withdrawn: [{ id, on, what }]`.
 3. **A withdrawn or corrected item stayed on the phone.** Cache first, and the module stays in memory as long as the app is open. Now: network first for `world/now/` (3 s, then the kept copy; a 404 leaves the cache), and a new address every hour. Tried in a real browser with a real worker: gone within the hour in an open app, at once after a reload, and still gone offline afterwards. A phone that is offline keeps it until it is online or the item expires; that cannot be avoided.
-4. **Views read as quotes** ("Wij stoppen ..."). Now third person with the holder in the sentence, heading "Zo zien zij het, in onze woorden", and the validator refuses wij/ik/ons and we/I/our outside quotation marks. The fourteen views of the draft are adapted, wording only.
+4. **Views read as quotes** ("Wij stoppen ..."). Now third person with the holder in the sentence, heading "Zo zien zij het, in onze woorden", and the validator refuses wij/ik/ons and we/I/our outside quotation marks. The twelve views of the draft are adapted, wording only.
 
 ## Medium, fixed
 
