@@ -4,7 +4,7 @@ One primer per Gemini chat, then one short request per picture. The primer fixes
 
 ## Where you are (update after every batch)
 
-**Next time, start here:** open a new Gemini chat, paste the Primer below (with `wolf-sit.png` attached), wait for "Ready", paste the scene line from "Lesson paintings", then send **Scene – eng.spc.patterns**, then **Scene – eng.spc.programme**. After that, continue with perf.data, because Prestaties goes live from January, and then eng.reliability.
+**Next time, start here:** open a new Gemini chat, paste the Primer below (with `wolf-sit.png` attached), wait for "Ready", paste the scene line from "Lesson paintings", then send the five eng.reliability scenes marked (next): **assetmgmt, mtbf, availability, spares, lcc**. After that, continue with perf.data, because Prestaties goes live from January.
 
 | Batch | Status |
 |---|---|
@@ -14,8 +14,9 @@ One primer per Gemini chat, then one short request per picture. The primer fixes
 | Scenes eng.quality: 16 of 16 | done 23 Dec |
 | Scenes eng.process: 16 of 16 | done 23 Dec |
 | Scenes eng.spc: 14 of 16 | done 23 Dec |
-| Scenes eng.spc.patterns, eng.spc.programme | **next** |
-| Scenes eng.reliability (16) | prompts ready, not started |
+| Scenes eng.spc.patterns, eng.spc.programme | done 23 Dec |
+| Scenes eng.reliability: 11 of 16 | done 23 Dec |
+| Scenes eng.reliability assetmgmt, mtbf, availability, spares, lcc | **next** |
 | Scenes perf.data (16) | prompts ready, not started |
 | Scenes perf.kpis (16) | prompts ready, not started |
 | Scenes perf.goals (20) | prompts ready, not started |
@@ -173,8 +174,8 @@ Check: as above.
 | capspec (done) | A goods-in bay with sealed crates stacked on pallets, one sample crate opened on a bench and a pallet jack parked beside it. |
 | floor (done) | A chute dropping finished parts into a nearly full steel crate beside a machine, a second empty crate waiting next to it. |
 | tampering (done) | A heavy brass handwheel on a lathe slide with a blank dial, its rim worn bright and streaked with oil, as if turned too often. |
-| **patterns (next)** | A ploughed Dutch field with furrows running to the horizon in regular waves, one stretch shifted sideways from the rest. |
-| **programme (next)** | A factory notice board by a hall door, old sheets curling at the corners under a layer of dust, nothing legible on them. |
+| patterns (done) | A ploughed Dutch field with furrows running to the horizon in regular waves, one stretch shifted sideways from the rest. |
+| programme (done) | A factory notice board by a hall door, old sheets curling at the corners under a layer of dust, nothing legible on them. |
 
 Check: as above.
 
@@ -182,22 +183,22 @@ Check: as above.
 
 | Lesson | Request |
 |---|---|
-| mechanisms | A corroded pump impeller with flaking pits and a chipped vane lying on a workshop floor beside a drain grate. |
-| weibull | A row of old wooden fence posts along a field edge, some fresh, some leaning, some rotted through at the base. |
-| rca | A split gearbox casing on a workshop floor, its parts laid out in order on a clean tarpaulin, dark oil stains on the concrete. |
-| lifedata | A bench tray of used rubber O-ring seals, some cracked and flattened, others still supple, laid out in loose rows. |
-| criticality | A utility room with one huge compressor in the foreground and a line of small pumps and motors receding behind it. |
-| fmeca | A rotary vane vacuum pump with its cover removed on a workbench, an oil drip tray beneath it and tools laid out beside. |
-| redundancy | A brick Dutch pumping station beside a polder canal, two identical outlet pipes running side by side into the water. |
-| riskbased | A low brick house behind a grass dike with a small sluice gate, the canal beyond it high and calm under a pale sky. |
-| functions | A bucket elevator and tall grain silos at a farm cooperative, grain pouring from a spout into a waiting trailer. |
-| rcm | A red fire extinguisher and a hose reel on a plant wall, dusty and untouched, in a quiet corridor with a closed door. |
-| program | A wooden waterwheel turning beside a millstream, the water falling from the race and returning along the channel. |
-| assetmgmt | An old brick factory hall with a newer steel extension built onto it, a rail-mounted crane standing in the yard. |
-| mtbf | A string of old light bulbs hung along a barn beam, most glowing warmly, a few dark, in dim evening light. |
-| availability | A tractor stopped in the middle of a field, engine cover open, a lone toolbox on the ground and a farm lane stretching to a distant barn. |
-| spares | A caged stores area with large electric motors and gearboxes on pallets under plastic covers, a pallet truck parked at the side. |
-| lcc | A much-repaired old lathe with welded patches beside a new machine still strapped to its wooden transport pallet on a loading floor. |
+| mechanisms (done) | A corroded pump impeller with flaking pits and a chipped vane lying on a workshop floor beside a drain grate. |
+| weibull (done) | A row of old wooden fence posts along a field edge, some fresh, some leaning, some rotted through at the base. |
+| rca (done) | A split gearbox casing on a workshop floor, its parts laid out in order on a clean tarpaulin, dark oil stains on the concrete. |
+| lifedata (done) | A bench tray of used rubber O-ring seals, some cracked and flattened, others still supple, laid out in loose rows. |
+| criticality (done) | A utility room with one huge compressor in the foreground and a line of small pumps and motors receding behind it. |
+| fmeca (done) | A rotary vane vacuum pump with its cover removed on a workbench, an oil drip tray beneath it and tools laid out beside. |
+| redundancy (done) | A brick Dutch pumping station beside a polder canal, two identical outlet pipes running side by side into the water. |
+| riskbased (done) | A low brick house behind a grass dike with a small sluice gate, the canal beyond it high and calm under a pale sky. |
+| functions (done) | A bucket elevator and tall grain silos at a farm cooperative, grain pouring from a spout into a waiting trailer. |
+| rcm (done) | A red fire extinguisher and a hose reel on a plant wall, dusty and untouched, in a quiet corridor with a closed door. |
+| program (done) | A wooden waterwheel turning beside a millstream, the water falling from the race and returning along the channel. |
+| **assetmgmt (next)** | An old brick factory hall with a newer steel extension built onto it, a rail-mounted crane standing in the yard. |
+| **mtbf (next)** | A string of old light bulbs hung along a barn beam, most glowing warmly, a few dark, in dim evening light. |
+| **availability (next)** | A tractor stopped in the middle of a field, engine cover open, a lone toolbox on the ground and a farm lane stretching to a distant barn. |
+| **spares (next)** | A caged stores area with large electric motors and gearboxes on pallets under plastic covers, a pallet truck parked at the side. |
+| **lcc (next)** | A much-repaired old lathe with welded patches beside a new machine still strapped to its wooden transport pallet on a loading floor. |
 
 Check: as above.
 
