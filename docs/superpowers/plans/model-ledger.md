@@ -993,5 +993,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | draft practice test perf.goals (48 items) | sonnet | 37 | 9 min | 354k | in review |
 | 2026-12-23 | blind answers, goals test | sonnet | 1 | 0.2 min | 88k | see review |
 | 2026-12-23 | rework four old lessons perf.kpis | sonnet | 46 | 9.1 min | 145k | in review |
-| 2026-12-23 | fixes practice test perf.dashboards | sonnet | - | - | - | 20 points plus blind notes, in re-review |
+| 2026-12-23 | fixes practice test perf.dashboards | sonnet | 35 | 3.3 min | 217k | 20 points plus blind notes, in re-review |
 | 2026-12-23 | second blind round, dashboards test | sonnet | 18 | 0.5 min | 93k | 37 of 38 right; 1 option changed |
+| 2026-12-23 | re-review practice test perf.dashboards | sonnet | 26 | 1.8 min | 203k | approved after 2 small texts |

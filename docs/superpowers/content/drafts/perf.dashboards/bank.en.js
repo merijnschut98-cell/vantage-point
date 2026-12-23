@@ -109,7 +109,7 @@ export default {
       why: 'Consent can be needed as soon as a system can follow behaviour or attendance, even if that is not the aim. You do not judge this yourself, and you raise it before anything is built.',
     }),
     q('b10', 'decisions', 4, 'owner', 'If you find nobody, discuss with your project lead whether not to build, or to build with an end date.', {
-      q: 'In a month you leave the client. Nobody there has time to look after the dashboard you still have to build. What do you do?',
+      q: 'In a month you and your team leave the client. Nobody there has time to look after the dashboard you still have to build. What do you do?',
       options: [
         'Discuss with your project lead: do not build, or build with an end date',
         'Write down the sources, so that someone can pick it up later',
@@ -353,10 +353,10 @@ export default {
       options: [
         'Say yes and tell your project lead when it is done',
         'Convert his most used report in between, as a start',
-        'Tell him purchasing comes first and invite him to watch there',
+        'Say purchasing comes first and pass his question to your project lead',
         'Ask your project lead to put sales into the planning right away',
       ],
-      answer: 'Tell him purchasing comes first and invite him to watch there',
+      answer: 'Say purchasing comes first and pass his question to your project lead',
       why: 'Keep to one department: if it works there, you have something to show. Even one extra report needs an owner, time and a trial period. You do not decide alone on widening the job: you pass his question on to your project lead.',
     }),
 

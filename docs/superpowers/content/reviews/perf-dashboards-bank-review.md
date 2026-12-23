@@ -449,3 +449,47 @@ The lesson allows both percentages and two scales. Only when the reader wants to
 1. At wiring, retire b31, b32 and b33 in both `pm.perform` banks, so that no item stands in two tests.
 2. The new versions have not been answered blind. The other agent's result is about the old text of the changed items; a quick blind pass over the changed items is worth it.
 3. The bank has no number or gap item, so the validator keeps giving two warnings. I would leave that: only the old `board` lesson has a sum, and tap answers are preferred.
+
+## Re-review 1
+
+Reviewed 23 Dec 2026, fix commit 908d6c00. Drafts were not edited. Both replacements below were tried on a copy in `/tmp/claude-0/s/442179695426/scratchpad/review-dash-bank/` (`patch.py`, `check.mjs`): 0 errors, 0 lint findings, the same shape in nl and en, key positions stay 9,8,9,9, right answers stay within 15 percent in length (b23, the depot names, as before).
+
+### Verdict
+
+Approved with small texts: one Important (b31) and one Minor (b10). Nothing else.
+
+### The first review's findings
+
+- **Solved, nl and en:** I1 to I11, M1 to M5, M7 to M9, and the blueprint points. M6 is solved with the fixer's own option (see b18). I2, I5 and I6 are solved with one changed option (b2, b36, b30).
+- **Deviation b2, accept:** “South today” is wrong only by reading the chart, and two options of the same form stay open until then.
+- **Deviation b18, accept:** the legend names all three marks and none is last month. `dense` recall 0 reads band and target and uses “no earlier week” to reject one option; b18 asks about movement and has another key.
+- **Deviation b30, accept:** the chart is now needed to reject option 1.
+- **Deviation b36, accept:** 6–7 stands at 24 and 24 with both values labelled, so it differs from the key only in what the chart shows.
+- **b31, reject:** see R1.
+- **b38, accept:** a trial with figures per driver puts them on the phones before the project lead has been asked; the lesson says to go there first.
+- **b9, b10, b21, accept:** the project lead no longer marks the key (b10: see R2).
+- **b8, b29, b17 and b41 (“wk” labels), accept.**
+- **b20 against `mislead` recall 3:** near (is a sentence about the axis enough), but a line with another remedy, which the card teaches (“Noem dus altijd de getallen”). Accept.
+- **Charts at 320 px** (b2, b11, b12, b17, b18, b30, b36, b41, in nl and en, light and dark): the numbers match, the answer can be read from each and none draws it.
+
+### R1. b31: the key decides on scope without the project lead (Important)
+
+The lesson says to keep to one department, to agree the choice with the head of department and your project lead, and “jij stelt voor”. The key has the junior tell the head of sales what comes first and invite him, alone. The only option that takes the question to the project lead without a delay is option 4, which is marked wrong, and the explanation says “you pass his question on”, which the key does not do. Three options then name the project lead, so it gives nothing away. Change option 3 and `answer`; `why` stays.
+
+- **nl** b31
+  - Old: `Hem zeggen dat inkoop voorgaat en hem daar laten meekijken`
+  - New: `Zeggen dat inkoop voorgaat en zijn vraag aan je projectleider geven`
+- **en** b31
+  - Old: `Tell him purchasing comes first and invite him to watch there`
+  - New: `Say purchasing comes first and pass his question to your project lead`
+
+### R2. b10: option 4 leans on a fact the stem does not give (Minor)
+
+“Je projectleider vragen jullie eigen team als eigenaar te noteren” can be defended if the team stays when you leave. Only the explanation says “Jij en je team vertrekken”. Say it in the stem.
+
+- **nl** b10
+  - Old: `Over een maand vertrek je bij de klant.`
+  - New: `Over een maand vertrekken jij en je team bij de klant.`
+- **en** b10
+  - Old: `In a month you leave the client.`
+  - New: `In a month you and your team leave the client.`

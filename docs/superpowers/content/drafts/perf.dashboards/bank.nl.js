@@ -109,7 +109,7 @@ export default {
       why: 'Instemming kan nodig zijn zodra een systeem gedrag of aanwezigheid kan volgen, ook als dat niet het doel is. Dat beoordeel je niet zelf, en je legt het voor voordat er gebouwd wordt.',
     }),
     q('b10', 'decisions', 4, 'owner', 'Vind je niemand? Bespreek dan met je projectleider of je niet bouwt, of bouwt met een einddatum.', {
-      q: 'Over een maand vertrek je bij de klant. Niemand daar heeft tijd om het dashboard te verzorgen dat je nog moet bouwen. Wat doe je?',
+      q: 'Over een maand vertrekken jij en je team bij de klant. Niemand daar heeft tijd om het dashboard te verzorgen dat je nog moet bouwen. Wat doe je?',
       options: [
         'Met je projectleider bespreken: niet bouwen, of bouwen met een einddatum',
         'Een uitleg van de bronnen schrijven, zodat iemand het later kan oppakken',
@@ -353,10 +353,10 @@ export default {
       options: [
         'Ja zeggen en het na afloop aan je projectleider melden',
         'Zijn meest gebruikte rapport er vast tussendoor bij omzetten',
-        'Hem zeggen dat inkoop voorgaat en hem daar laten meekijken',
+        'Zeggen dat inkoop voorgaat en zijn vraag aan je projectleider geven',
         'Je projectleider vragen verkoop meteen in de planning te zetten',
       ],
-      answer: 'Hem zeggen dat inkoop voorgaat en hem daar laten meekijken',
+      answer: 'Zeggen dat inkoop voorgaat en zijn vraag aan je projectleider geven',
       why: 'Houd het bij één afdeling: werkt het daar, dan heb je iets om te laten zien. Ook één rapport erbij vraagt een eigenaar, tijd en een proefperiode. Over uitbreiden beslis je niet alleen: zijn vraag geef je door aan je projectleider.',
     }),
 
