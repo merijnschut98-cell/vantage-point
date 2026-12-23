@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { shellOf } from '../scripts/shell.mjs';
 
 // Every shipped module must be in the service worker shell, or the app breaks offline.
 test('service worker precaches every source file', () => {
@@ -16,16 +17,12 @@ test('service worker precaches every source file', () => {
 
 // The Pages deploy copies an explicit list; anything the app loads must be on it.
 test('the deploy copies every top-level path the service worker precaches', () => {
-  const sw = fs.readFileSync('sw.js', 'utf8');
   const wf = fs.readFileSync('.github/workflows/pages.yml', 'utf8');
   const cp = (wf.match(/cp -r ([^\n]+) _site\//) || [])[1] || '';
   const copied = new Set(cp.trim().split(/\s+/));
-  const shell = [...sw.matchAll(/'([^']+)'/g)].map((m) => m[1]).filter((p) => /^[\w.-]+(\/|$)/.test(p) && !p.startsWith('http'));
-  for (const p of shell) {
+  for (const p of shellOf(fs.readFileSync('sw.js', 'utf8'))) {
     if (p === './') continue;
-    const top = p.split('/')[0];
-    if (!/\./.test(top) && !p.includes('/')) continue;
-    assert.ok(copied.has(top), `${p}: '${top}' is not copied by the deploy`);
+    assert.ok(copied.has(p.split('/')[0]), `${p}: '${p.split('/')[0]}' is not copied by the deploy`);
   }
 });
 

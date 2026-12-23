@@ -9,6 +9,9 @@ const CACHE = 'vantage-point-v776';
 // a first full view (src/ui/film.js, cacheFilm). Never precached; kept across
 // shell versions.
 const FILMS = 'vantage-films';
+// sha256 of shell.json, the list of every SHELL file with its hash. Empty in the repo: scripts/shell.mjs fills it
+// in for the deploy and e2e/serve.mjs for the browser tests. A worker without it does not install.
+const LIST_SHA = '';
 importScripts('src/core/filmrange.js');
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
