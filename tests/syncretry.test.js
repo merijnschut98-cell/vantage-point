@@ -298,3 +298,44 @@ test('a rate-limited token refresh: the server is asked once, the session stays,
   assert.equal(seen.length, 1, 'the client tries again by itself; those tries stay on the device');
   assert.ok(m.has(KEY), 'the session is kept');
 });
+
+// The `online` event during an attempt that is failing. The network is not usable yet, so the client's own tries all
+// fail, and it then answers the follow-up from memory for a minute, without a request. Something must still follow.
+test('online during an attempt that fails: the follow-up gets the remembered failure, and a later try gets through', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: Date.now() });
+  const quiet = [console.error, console.warn];
+  console.error = () => {}; console.warn = () => {};
+  t.after(() => { [console.error, console.warn] = quiet; });
+  let usable = false;
+  const token = () => json(200, { access_token: 'x.y.z2', refresh_token: 'r2', token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: 'u1', email: 'me@example.com' } });
+  const { cloud, seen } = await realCloud(t, (url) => {
+    if (!usable) throw new TypeError('fetch failed');
+    if (url.includes('/auth/')) return token();
+    return url.includes('select=state') ? json(200, []) : json(201, [{ updated_at: 't1' }]);
+  }, { expiresIn: -10 });
+  let state = defaultState();
+  const syncer = createSyncer({ cloud, getState: () => state, setState: (x) => { state = x; } });
+  const pass = async (ms) => {
+    for (let i = 0; i < ms / 1000; i += 1) {
+      await new Promise((r) => { setImmediate(r); });
+      t.mock.timers.tick(1000);
+    }
+  };
+  let failedAt = 0;
+  const attempt = syncer.syncNow().then((res) => { failedAt = seen.length; usable = true; return res; });
+  await pass(2000);
+  // The event, while the attempt is still trying.
+  const followUp = syncer.syncNow({ fresh: true, by: 'return' });
+  await pass(60000);
+  assert.equal((await attempt).ok, false);
+  assert.equal((await followUp).ok, false);
+  await pass(70000);
+  assert.ok(seen.length > failedAt, 'a request follows once the network is usable');
+  assert.equal(syncer.status().error, null);
+  assert.ok(syncer.status().lastSync);
+});
+
+test('app.js: online starts the pauses again and obeys a wait, and a hidden app asks nothing', () => {
+  const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8').replace(/^\s*\/\/.*$|\s\/\/ .*$/gm, '').replace(/\s+/g, ' ');
+  assert.ok(app.includes("window.addEventListener('online', () => { if (takenOver(storage.getItem(KEY))) return; if (document.visibilityState === 'hidden') return; if (app.state.settings.syncOn && app.cloud) app.startSync({ fresh: true, by: 'return' })"));
+});

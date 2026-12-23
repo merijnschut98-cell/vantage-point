@@ -522,8 +522,11 @@ if (app.state.settings.syncOn) {
 window.addEventListener('online', () => {
   // As on return to the app: a tab that heard nothing may hold somebody else's state.
   if (takenOver(storage.getItem(KEY))) return;
-  // fresh: a sync that was still trying without a network does not stand in for this one.
-  if (app.state.settings.syncOn && app.cloud) app.startSync({ fresh: true }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); });
+  // A hidden app asks nothing; it syncs when it is looked at again.
+  if (document.visibilityState === 'hidden') return;
+  // fresh: a sync that was still trying without a network does not stand in for this one. If that one and this one
+  // both fail (the network is not usable yet), the syncer tries again after a minute.
+  if (app.state.settings.syncOn && app.cloud) app.startSync({ fresh: true, by: 'return' }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); });
 });
 document.addEventListener('visibilitychange', () => {
   // A tab that was frozen heard nothing: look before anything is saved or synced.
