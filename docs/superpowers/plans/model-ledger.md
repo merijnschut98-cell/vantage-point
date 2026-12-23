@@ -1092,3 +1092,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | wire wave 4, perf.dashboards | sonnet | 89 | 50.7 min | 155k | 2717 pass, smoke 112 of 112; in review |
 | 2026-12-23 | "this lesson has grown" line | sonnet | - | - | - | 2627 pass; in opus review |
 | 2026-12-23 | review of wave 4 | opus | - | - | - | approve; three low findings, 1400 histories, no loss |
+| 2026-12-23 | wire wave 5, perf.rhythm | sonnet | 90 | 22.3 min | 352k | 2724 pass, smoke 112, rollback dry run green; in review |
