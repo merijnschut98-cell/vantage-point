@@ -67,7 +67,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip,
     sideways ? h('div', { class: 'deck-sheet', 'aria-hidden': 'true' }) : null);
   const hint = h('p', { class: 'reel-hint small', 'aria-live': 'polite' });
   const el = h('div', { class: `reel${sideways ? ' reel-x' : ''}${reduced ? ' reel-still' : ''}` }, track, hint);
-  const tipEl = tip ? h('p', { class: 'reel-hint swipe-tip small', hidden: true }, tip.text) : null;
+  const tipEl = tip ? h('p', { class: 'swipe-tip small', hidden: true }, tip.text) : null;
   if (tipEl) el.append(tipEl);
   const coarse = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && !!window.matchMedia('(pointer: coarse)').matches;
   // The hint shows while a swipe forward would work on the card on top; asked again at every change of card or lock.
