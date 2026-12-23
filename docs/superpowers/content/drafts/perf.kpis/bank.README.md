@@ -89,3 +89,7 @@ Script `write-kpis-bank/check.mjs` in the session scratchpad; the bank files the
 - b1 and b3 have the same form as lesson cards (order, match). They are old items with tested ideas.
 - b11 and b22: the right option is easy for someone who read the card sentence.
 - b28 rests on one sentence in the activity lesson; check it after the lesson re-reviews.
+
+## Second blind round (23 Dec)
+
+A reader without the key answered all 41 choice items as the key. The re-review then changed b10, b14, b16, b18 and b44; b17 and b27 got a clearer stem. The bank is approved.

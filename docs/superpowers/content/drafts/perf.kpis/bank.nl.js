@@ -163,7 +163,7 @@ export default {
         'Niet toevoegen: je gaat er geen besluit beter van nemen',
       ],
       answer: 'Niet toevoegen: je gaat er geen besluit beter van nemen',
-      why: 'Een bewaker is er om te laten zien wat het duwcijfer wegduwt. Schade aan pakketten zie je al. Een cijfer zonder welk geen besluit slechter wordt, kan weg, dus dat voeg je niet toe. Een vaste grens van één bewaker bestaat niet: hier zijn er al twee.',
+      why: 'Een bewaker is er om te laten zien wat het duwcijfer wegduwt. Schade aan pakketten zie je al. Een cijfer zonder welk geen besluit slechter wordt, kan weg, dus dat voeg je niet toe. Een vaste grens van twee bewakers bestaat niet: het gaat erom of een cijfer iets nieuws laat zien.',
     },
     {
       id: 'b17',
@@ -174,7 +174,7 @@ export default {
         quote: 'Elk teamcijfer verklaart een deel van het cijfer erboven.',
       },
       kind: 'all',
-      q: 'Een busbedrijf stuurt op ritten die op tijd aankomen. Welke teamcijfers verklaren een deel van dat cijfer erboven? Kies alle juiste antwoorden.',
+      q: 'Een busbedrijf stuurt op ritten die op tijd aankomen. Welke teamcijfers verklaren een deel daarvan? Kies alle juiste antwoorden.',
       options: [
         'Bij de werkplaats: kosten van reparaties per bus',
         'Bij de stalling: bussen die op de geplande tijd vertrekken',
@@ -205,7 +205,7 @@ export default {
         '“Kunt u in het overleg laten zien hoe u het in de gaten houdt?”',
       ],
       answer: '“Stel dat het volgende week niet meer verschijnt: wie komt dan klagen?”',
-      why: 'Na een vaag antwoord vraag je wie het mist. Een naam betekent dat iemand het gebruikt en dat je die vooraf spreekt. Waarom het er ooit kwam zegt niet of het nu stuurt, en vaak kijken of sneller leveren maakt er nog geen gebruikt cijfer van.',
+      why: 'Na een vaag antwoord vraag je wie het mist. Een naam betekent dat iemand het gebruikt en dat je die vooraf spreekt. Waarom het er ooit kwam zegt niet of het nu stuurt, en vaak kijken of laten zien hoe je kijkt betekent nog niet dat iemand erop handelt of het mist.',
     },
     {
       id: 'b19',
@@ -384,7 +384,7 @@ export default {
         quote: 'Het achterlopende telt waar de maatregel faalde, ook bij bijna-ongevallen.',
       },
       kind: 'best',
-      q: 'Een brouwerij laat vóór elke batch de glasdetector testen. Voorlopend cijfer: tests op tijd gedaan. Welk achterlopend cijfer past daar het beste naast voor dubbele zekerheid?',
+      q: 'Een brouwerij laat vóór elke batch de glasdetector testen. Voorlopend cijfer: tests op tijd gedaan. Je wilt dubbele zekerheid. Welk achterlopend cijfer zet je er het liefst naast?',
       options: [
         'Keren dat glas voorbij de detector kwam, ook als het nog is onderschept',
         'Operators die de instructie voor de test hebben afgetekend',
@@ -592,11 +592,11 @@ export default {
       options: [
         'De omzet aan de balie naast die van dezelfde weken vorig jaar leggen',
         'De weken met een hoog en laag bedrag vergelijken op aandeel kopers',
-        'De baliemedewerkers vragen of ze nu vaker horen dat het te duur is',
-        'Beide takken een eigen doel geven en zien of ze allebei worden gehaald',
+        'Kopers aan de balie vragen of ze de nieuwe menu’s te duur vinden',
+        'Nagaan of bezoekers × aandeel kopers × bedrag nog de omzet geeft',
       ],
       answer: 'De weken met een hoog en laag bedrag vergelijken op aandeel kopers',
-      why: 'Het bedrag per koper en het aandeel kopers zijn takken die elkaar kunnen duwen. Of dat hier gebeurt, zie je door ze per week naast elkaar te leggen. De totale omzet mengt alle takken, indrukken aan de balie zijn geen meting en twee doelen laten het verband niet zien.',
+      why: 'Het bedrag per koper en het aandeel kopers zijn takken die elkaar kunnen duwen. Of dat hier gebeurt, zie je door ze per week naast elkaar te leggen. De totale omzet mengt alle takken, wie nog koopt is niet degene die afhaakt, en dat de som klopt zegt niets over het verband.',
     },
     {
       id: 'b9',
@@ -628,7 +628,7 @@ export default {
       q: 'De strategie van een zonnepaneleninstallateur: het snelst van getekend contract tot werkende installatie. Welke maatstaven op de scorecard zijn weescijfers? Kies alle juiste antwoorden.',
       options: [
         'Dagen van getekend contract tot het eerste installatiebezoek',
-        'Aandeel werkende installaties met een tweede bezoek',
+        'Aandeel installaties dat na het eerste bezoek nog niet werkt',
         'Stroomopbrengst per geplaatst paneel in het eerste jaar',
         'Aandeel verpakkingsafval per installatie dat wordt gerecycled',
         'Aandeel monteurs dat zelfstandig een installatie kan afronden',
@@ -639,7 +639,7 @@ export default {
         'Aandeel verpakkingsafval per installatie dat wordt gerecycled',
         'Aantal klanten dat het bedrijf op sociale media volgt',
       ],
-      why: 'Eerste bezoek, tweede bezoek en wat monteurs kunnen bepalen hoe snel een installatie werkt, dus er loopt een pijl naar de strategie. Stroomopbrengst, afvalscheiding en volgers kunnen nuttig zijn, maar van daar loopt geen pijl naar sneller installeren.',
+      why: 'Het eerste bezoek, of het daarna meteen werkt en wat monteurs kunnen bepalen hoe snel een installatie werkt, dus er loopt een pijl naar de strategie. Stroomopbrengst, afvalscheiding en volgers kunnen nuttig zijn, maar van daar loopt geen pijl naar sneller installeren.',
     },
     {
       id: 'b35',

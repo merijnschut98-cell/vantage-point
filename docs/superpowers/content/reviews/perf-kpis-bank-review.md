@@ -609,3 +609,103 @@ pairs: [["“Occupancy” in the chain’s management report","Group definition 
 ### m13. Coverage gaps (no replacement; decide)
 
 Every topic and level has items, but some things a level newly teaches are not tested: the three tests with a number that has no owner (choose); the percentile next to the average (kpicard, a large part of that lesson); branches that push each other (shape); the activity counter "what is different in the work" (activity, only as a distractor in b27); the change steps and "what it hides" (dictionary). steer has three items and kpicard three (b6, b7, b37). If the bank may grow, the percentile and the pushing branches come first; lesson cards cover both closely, so a new item needs a new angle.
+
+
+## Re-review 1
+
+Reviewed 23 Dec 2026, fix commit d8e1d296. Drafts were not edited. All replacements below were tried on a copy in `/tmp/claude-0/s/442179695426/scratchpad/review-kpis-bank/rr2/` (`sec.py`, `check.mjs`): `checkBank` 0 errors (warnings: no `num`, no `gap`), `lintBank` and `lintQuestion` 0 findings in nl and en, same shape in nl and en. Where an answer text changes, change it in `options` and in `answer` / `answers` (none of the changed options here is a key). Each Old text occurs once in its file.
+
+### Verdict
+
+Fix first, small round: three Important items (b16, b10, b44) and two Minor ones (b18, b14). No new items needed.
+
+### The first review's findings
+
+- **Solved, nl and en:** I1 to I20 and m1 to m12, with the deviations below. m13 (coverage) is answered by b43, b44 and b45; b44 needs R3.
+- **b9** accepted: a second careful answer that waiting cannot make right; the key is no longer the only cautious one.
+- **b10** accepted: the three orphans are plausible measures and none has a defensible arrow to installing faster. The non-orphan “second visit” needs R2.
+- **b12** accepted: the minutes option records something but not what left or why.
+- **b14** accepted: another laundry reporting it is no need of anyone; the technical department is now clearly right.
+- **b16** accepted: “do not add” follows Neely's third test, and the stem rules out that dents show anything new about parcels. The explanation needs R1.
+- **b18** accepted: showing the meeting how you watch it does not answer who uses the number. See R4.
+- **b20, b22** accepted: the Dutch is natural and each has one answer.
+- **b23** accepted: without “last month” and “this quarter” no wrong option becomes leading and movable.
+- **b32** accepted: the stem gives the facts, the learner still has to draw the conclusion.
+- **b4, b35** accepted: one answer each; b35's “together at one screen” is a real habit and wrong for the lesson's reason.
+- **b43** accepted: all six statements are decidable. “After 5 days, already in the slowest tenth” is wrong (the line is at 12), “half wait longer than 4 days” cannot be taken from an average, and the explanation says so.
+- **b45** accepted, though close to the order card: same four steps, but the learner has to spot breaks in plans, which the card does not ask.
+- **Lesson questions in other clothes:** no changed or new item needs replacing for this. Closest: b36 with meaning#recall0 (the answer is again about time, but the wrong options differ) and b19 with prune#recall0 (the keeper, asked as prevention). No duplicate inside the bank.
+
+### R1. b16: the explanation refutes a limit of one guard, the option claims a limit of two (Important)
+
+Left over from the new case. The learner who picked “no more than two guards” is told that there is no limit of one.
+
+- **nl** b16
+  - Old: `Een vaste grens van één bewaker bestaat niet: hier zijn er al twee.`
+  - New: `Een vaste grens van twee bewakers bestaat niet: het gaat erom of een cijfer iets nieuws laat zien.`
+
+- **en** b16
+  - Old: `There is no fixed limit of one guard: here there are two already.`
+  - New: `There is no fixed limit of two guards: what counts is whether a number shows something new.`
+
+### R2. b10: “share of working installations with a second visit” can be defended as an orphan (Important)
+
+An installation that already works and then gets a visit has nothing to do with the time from contract to working installation, so a learner can rightly tick it as a fourth orphan. The option must say that the second visit comes before it works. Change the option and the explanation.
+
+- **nl** b10
+  - Old: `Aandeel werkende installaties met een tweede bezoek`
+  - New: `Aandeel installaties dat na het eerste bezoek nog niet werkt`
+- **nl** b10
+  - Old: `Eerste bezoek, tweede bezoek en wat monteurs kunnen bepalen`
+  - New: `Het eerste bezoek, of het daarna meteen werkt en wat monteurs kunnen bepalen`
+
+- **en** b10
+  - Old: `Share of working installations with a second visit`
+  - New: `Share of installations not yet working after the first visit`
+- **en** b10
+  - Old: `The first visit, a second visit and what fitters can do decide`
+  - New: `The first visit, whether it works right after and what fitters can do decide`
+
+### R3. b44: the key is the only option that looks at the share of buyers (Important)
+
+The colleague fears that fewer people buy, and only the key mentions buyers, so the item is solved without the lesson. Give two wrong options the same word with a wrong test.
+
+- **nl** b44
+  - Old: `De baliemedewerkers vragen of ze nu vaker horen dat het te duur is`
+  - New: `Kopers aan de balie vragen of ze de nieuwe menu’s te duur vinden`
+- **nl** b44
+  - Old: `Beide takken een eigen doel geven en zien of ze allebei worden gehaald`
+  - New: `Nagaan of bezoekers × aandeel kopers × bedrag nog de omzet geeft`
+- **nl** b44
+  - Old: `indrukken aan de balie zijn geen meting en twee doelen laten het verband niet zien.`
+  - New: `wie nog koopt is niet degene die afhaakt, en dat de som klopt zegt niets over het verband.`
+
+- **en** b44
+  - Old: `Ask the counter staff whether they now hear “too dear” more often`
+  - New: `Ask buyers at the counter whether they find the new menus too dear`
+- **en** b44
+  - Old: `Give both branches a target of their own and see if both are met`
+  - New: `Check that visitors × share of buyers × amount still gives revenue`
+- **en** b44
+  - Old: `impressions at the counter are not a measurement and two targets do not show the link.`
+  - New: `those who still buy are not the ones who drop out, and a sum that adds up says nothing about the link.`
+
+### R4. b18: the explanation still answers an option that is gone (Minor)
+
+“Sneller leveren” / “faster delivery” belonged to the replaced option; the new option (show it in the meeting) is not explained.
+
+- **nl** b18
+  - Old: `en vaak kijken of sneller leveren maakt er nog geen gebruikt cijfer van.`
+  - New: `en vaak kijken of laten zien hoe je kijkt betekent nog niet dat iemand erop handelt of het mist.`
+
+- **en** b18
+  - Old: `and looking often or faster delivery does not make it used.`
+  - New: `and looking often or showing how you look does not mean that anyone acts on it or misses it.`
+
+### R5. b14: broken English sentence in the explanation (Minor, en only)
+
+A “do” is missing (“what another laundry does not show”), so the sentence reads as the opposite of what is meant.
+
+- **en** b14
+  - Old: `Years on the board, ease of measuring and what another laundry does not show that anyone needs this number.`
+  - New: `Years on the board, ease of measuring or another laundry’s choice do not show that anyone needs this number.`

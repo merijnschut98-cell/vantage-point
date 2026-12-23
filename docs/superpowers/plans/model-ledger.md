@@ -1007,4 +1007,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | blind answers, KPI test | sonnet | 3 | 0.3 min | 88k | 37 of 38 right |
 | 2026-12-23 | review practice test perf.kpis | sonnet | 34 | 6.4 min | 288k | 20 Important, 13 Minor, exact texts tried on a copy |
 | 2026-12-23 | re-review shared phone fixes | opus | 33 | 19.6 min | 215k | 1 Critical (tap through the new strip), 2 Important, tested diff |
-| 2026-12-23 | fixes practice test perf.kpis, 3 new items | sonnet | - | - | - | 33 points plus blind notes, in re-review |
+| 2026-12-23 | fixes practice test perf.kpis, 3 new items | sonnet | 41 | 5.6 min | 273k | 33 points plus blind notes, in re-review |
+| 2026-12-23 | second blind round, KPI test | sonnet | 4 | 0.3 min | 90k | 41 of 41 right |
+| 2026-12-23 | re-review practice test perf.kpis | sonnet | 31 | 2.9 min | 224k | approved after 5 small texts |

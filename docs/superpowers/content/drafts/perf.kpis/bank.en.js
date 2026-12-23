@@ -127,7 +127,7 @@ export default {
         'The council asks for the number for the discharge permit',
         'A client hospital demands it in its contract',
       ],
-      why: 'What goes to the report is what someone else needs: the department that can move it, a regulator or a customer. Years on the board, ease of measuring and what another laundry does not show that anyone needs this number.',
+      why: 'What goes to the report is what someone else needs: the department that can move it, a regulator or a customer. Years on the board, ease of measuring or another laundry’s choice do not show that anyone needs this number.',
     },
     {
       id: 'b15',
@@ -163,7 +163,7 @@ export default {
         'Do not add it: it will not make any decision a better one',
       ],
       answer: 'Do not add it: it will not make any decision a better one',
-      why: 'A guard is there to show what the push number pushes aside. Damage to parcels is already visible. A number without which no decision gets worse can go, so you do not add it. There is no fixed limit of one guard: here there are two already.',
+      why: 'A guard is there to show what the push number pushes aside. Damage to parcels is already visible. A number without which no decision gets worse can go, so you do not add it. There is no fixed limit of two guards: what counts is whether a number shows something new.',
     },
     {
       id: 'b17',
@@ -205,7 +205,7 @@ export default {
         '“Could you show the meeting how you keep an eye on it?”',
       ],
       answer: '“Say it does not appear next week: who would come and complain?”',
-      why: 'After a vague answer you ask who would miss it. A name means someone uses it and you talk to them first. Why it once arrived does not say whether it steers now, and looking often or faster delivery does not make it used.',
+      why: 'After a vague answer you ask who would miss it. A name means someone uses it and you talk to them first. Why it once arrived does not say whether it steers now, and looking often or showing how you look does not mean that anyone acts on it or misses it.',
     },
     {
       id: 'b19',
@@ -384,7 +384,7 @@ export default {
         quote: 'The lagging one counts where the control failed, near misses included.',
       },
       kind: 'best',
-      q: 'A brewery tests its glass detector before every batch. Leading number: tests done on time. Which lagging number fits best next to it for double assurance?',
+      q: 'A brewery tests its glass detector before every batch. Leading number: tests done on time. You want double assurance. Which lagging number would you rather put next to it?',
       options: [
         'Times glass got past the detector, also when it was still caught',
         'Operators who have signed off the instruction for the test',
@@ -592,11 +592,11 @@ export default {
       options: [
         'Put the counter revenue next to that of the same weeks last year',
         'Compare the share of buyers in weeks with a high and a low amount',
-        'Ask the counter staff whether they now hear “too dear” more often',
-        'Give both branches a target of their own and see if both are met',
+        'Ask buyers at the counter whether they find the new menus too dear',
+        'Check that visitors × share of buyers × amount still gives revenue',
       ],
       answer: 'Compare the share of buyers in weeks with a high and a low amount',
-      why: 'The amount per buyer and the share of buyers are branches that can push each other. Whether that happens here shows when you put them side by side per week. Total revenue mixes all branches, impressions at the counter are not a measurement and two targets do not show the link.',
+      why: 'The amount per buyer and the share of buyers are branches that can push each other. Whether that happens here shows when you put them side by side per week. Total revenue mixes all branches, those who still buy are not the ones who drop out, and a sum that adds up says nothing about the link.',
     },
     {
       id: 'b9',
@@ -628,7 +628,7 @@ export default {
       q: 'A solar installer’s strategy: fastest from signed contract to working installation. Which measures on its scorecard are orphan measures? Select all that apply.',
       options: [
         'Days from signed contract to the first installation visit',
-        'Share of working installations with a second visit',
+        'Share of installations not yet working after the first visit',
         'Power yield per installed panel in the first year',
         'Share of packaging waste per installation that is recycled',
         'Share of fitters who can finish an installation by themselves',
@@ -639,7 +639,7 @@ export default {
         'Share of packaging waste per installation that is recycled',
         'Number of customers who follow the company on social media',
       ],
-      why: 'The first visit, a second visit and what fitters can do decide how fast an installation works, so an arrow runs to the strategy. Power yield, waste separation and followers may be useful, but no arrow runs from them to installing faster.',
+      why: 'The first visit, whether it works right after and what fitters can do decide how fast an installation works, so an arrow runs to the strategy. Power yield, waste separation and followers may be useful, but no arrow runs from them to installing faster.',
     },
     {
       id: 'b35',
