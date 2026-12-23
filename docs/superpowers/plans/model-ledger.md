@@ -1140,4 +1140,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review history proposal | fable | - | - | - | framing fault out, facts on UN/NATO/Nobel sources, 4 decisions for Merijn |
 | 2026-12-23 | World Money, topic growth and work (4 lessons) | sonnet | - | - | - | draft on branch money-growth, review running |
 | 2026-12-23 | World Money, topic debt and the state (4 lessons) | sonnet | - | - | - | draft on branch money-debt, review running |
-| 2026-12-23 | hard cases core and validator | sonnet | - | - | - | branch cases-core 7e50b6acd, 2921 pass; opus review STILL TO START when a place frees |
+| 2026-12-23 | hard cases core and validator | sonnet | - | - | - | branch cases-core 7e50b6acd, 2921 pass; opus review running |
+| 2026-12-23 | World Money, topic trade (4 lessons) | sonnet | - | - | - | draft on branch money-trade, review running |
+| 2026-12-23 | review app-size | opus | - | 58 min | - | safe, gain not shown; not merged |
