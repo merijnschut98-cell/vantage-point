@@ -909,3 +909,148 @@ In `r0` two options are never chosen in good faith. `r3` offers a list of his mi
 - **en**
   - Old: Who was responsible only matters once you know there is something.
   - New: Looking for a name does not help as long as you do not know whether anything is wrong.
+
+---
+
+# Re-review 1 (23 Dec 2026)
+
+Scope: the fixes between `8a5e23e3` and `89098ef6`, what they may have broken, and whether `signal` and `compare` fit together.
+
+| Lesson | Verdict |
+|---|---|
+| `fair` | **Approved** |
+| `regress` | **Approved after RC1** (two words); RC7 is only the README |
+| `smallcounts` | **Approved after RC1 and RC5** (small) |
+| `boardcompare` | **Approved after RC1 to RC4 and RC6** (small) |
+
+All edits of the first review are in the files. Compared by script with the reviewed copy, only the reported deviations differ.
+
+**The deviations**
+- `fair` r2 "Ik zoek uit hoe het komt" / "I want to find out why": good. It no longer repeats the card ("verder kijken"), and the stem already says that the counting is the same.
+- `group` "in de volgende stap" / "in the next step": good.
+- `boardcompare` r4, the option "in de vergadering, rustig en beleefd": good. It is a real choice, and the explanation answers it.
+- `boardcompare` r3, "met voorbeelden per maand": not good, see RC3.
+
+**Checked.** All eight pictures at 320 px, light, nl and en: no overlap, no sideways scroll. `checkLesson`, `checkParts`, the picture, label and parity checks and `lintQuestion` give zero findings on the drafts and on a copy with all edits below. No key is clearly the longest or shortest. The full `validate.js` was not run (it does not read drafts). All lesson titles that are linked to match, in both languages. The limits of `regress.blame` were recalculated (RC7).
+
+## Open
+
+#### RC1. Minor. "Rondje" here, "ring" in `signal`, for the same mark
+
+`signal` calls the mark a ring, and checklist rule 2 keeps "open circle" for something else. In this topic team B and the year to date are drawn with open circles, so "rondje" can point at the wrong thing.
+
+- **perf.variation/compare.nl.js**
+  - Old: Een rondje is het laagste team, een vierkantje het laagste van vorige week.
+  - New: Een ring is het laagste team, een vierkantje het laagste van vorige week.
+- **perf.variation/compare.nl.js**
+  - Old: Het rondje is de slechte week.
+  - New: De ring is de slechte week.
+- **perf.variation/compare.nl.js**
+  - Old: Het rondje is een kleine vestiging: die staan
+  - New: Een ring is een kleine vestiging: die staan
+- **perf.variation/compare.nl.js**
+  - Old: Het rondje is dezelfde maand vorig jaar: 96.
+  - New: De ring is dezelfde maand vorig jaar: 96.
+- **perf.variation/compare.en.js**
+  - Old: A circle is the lowest team, a square
+  - New: A ring is the lowest team, a square
+- **perf.variation/compare.en.js**
+  - Old: The circle is the bad week.
+  - New: The ring is the bad week.
+- **perf.variation/compare.en.js**
+  - Old: The circle is a small site: those are
+  - New: A ring is a small site: those are
+- **perf.variation/compare.en.js**
+  - Old: The circle is the same month last year: 96.
+  - New: The ring is the same month last year: 96.
+- **perf.variation/compare.README.md**
+  - Old: Eén vestiging ligt buiten de grenzen: het rondje.
+  - New: Eén vestiging ligt buiten de grenzen: de ring.
+- **perf.variation/compare.README.md**
+  - Old: One site lies outside the limits: the circle.
+  - New: One site lies outside the limits: the ring.
+
+#### RC2. Minor. `boardcompare`, English: "delivery on time" is "on-time delivery" in `signal`
+
+One KPI, one name. The legend of `boardcompare.years` goes along, in both languages, otherwise the label check fails.
+
+- **perf.variation/compare.en.js**
+  - Old: This month delivery on time is 85 percent
+  - New: This month on-time delivery is 85 percent
+- **perf.variation/compare.en.js**
+  - Old: “Delivery on time 11 points down on last year.”
+  - New: “On-time delivery 11 points down on last year.”
+- **perf.variation/compare.en.js**
+  - Old: “Delivery on time is at 89 this year
+  - New: “On-time delivery is at 89 this year
+- **perf.variation/compare.pictures.js**
+  - Old: series: [s('solid', L('on time', 'op tijd'), [84, 86, 85, 83,
+  - New: series: [s('solid', L('on-time delivery', 'levering op tijd'), [84, 86, 85, 83,
+
+#### RC3. Minor. `boardcompare` r3: the option and its explanation
+
+The explanation says "morgen", but the question has no meeting tomorrow. And "met voorbeelden per maand" sounds like the monthly figures he should bring, so the option can be defended.
+
+- **perf.variation/compare.nl.js**
+  - Old: Een uitleg over ruis en signaal, met voorbeelden per maand
+  - New: Een uitleg over ruis en signaal, zodat hij het verschil ziet
+- **perf.variation/compare.nl.js**
+  - Old: Een uitleg over statistiek helpt hem morgen niet, en
+  - New: Na een uitleg over statistiek heeft hij nog steeds geen betere vergelijking, en
+- **perf.variation/compare.en.js**
+  - Old: An explanation of noise and signal, with examples month by month
+  - New: An explanation of noise and signal, so they see the difference
+- **perf.variation/compare.en.js**
+  - Old: A lesson in statistics does not help them tomorrow, and
+  - New: After a lesson in statistics they still have no better comparison, and
+
+#### RC4. Minor. `boardcompare`: "je" to a director, "u" in the rest of the subject
+
+B4 chose "je" because the rest of the module would say "je". It does not: `culture`, and lessons in `perf.goals`, `perf.kpis` and `perf.data`, say "u" to a director. The card itself speaks about "de ander", so "je" may stay there. English does not change.
+
+- **perf.variation/compare.nl.js**
+  - Old: Vraag dan: “Mag ik je de 24 maanden laten zien?
+  - New: Vraag dan: “Mag ik u de 24 maanden laten zien?
+- **perf.variation/compare.nl.js**
+  - Old: Heb je twee minuten?
+  - New: Hebt u twee minuten?
+- **perf.variation/compare.nl.js**
+  - Old: Wil je die erbij laten zien? Dan hoort het team het morgen van jou.
+  - New: Wilt u die erbij laten zien? Dan hoort het team het morgen van u.
+- **perf.variation/compare.nl.js**
+  - Old: Je dia kan blijven zoals hij is, want het jaarcijfer klopt. Deze pagina kun je er zo achter zetten.
+  - New: Uw dia kan blijven zoals hij is, want het jaarcijfer klopt. Deze pagina kunt u er zo achter zetten.
+- **perf.variation/compare.nl.js**
+  - Old: dan heb je het antwoord bij de hand.
+  - New: dan hebt u het antwoord bij de hand.
+- **perf.variation/compare.nl.js**
+  - Old: Jij beslist wat je laat zien.
+  - New: U beslist wat u laat zien.
+
+#### RC5. Minor. `smallcounts`, part `funnel`: East has exactly 300 orders
+
+"Ruim driehonderd" is wrong for 45 of 300. The English is right.
+
+- **perf.variation/compare.nl.js**
+  - Old: allebei op ruim driehonderd orders.
+  - New: allebei op driehonderd orders of meer.
+
+#### RC6. Minor. `boardcompare`, part `ytd`: the axis sentence is half
+
+Rule 16 asks for the words of `signal`.
+
+- **perf.variation/compare.nl.js**
+  - Old: De as begint bij 75. Januari
+  - New: De as begint bij 75, niet bij nul. Januari
+- **perf.variation/compare.en.js**
+  - Old: The axis starts at 75. January
+  - New: The axis starts at 75, not at zero. January
+
+#### RC7. Minor. README: the limits of `regress.blame` come from all ten weeks
+
+64 to 105 and 63 to 106 are the limits over weeks 1 to 10. From weeks 1 to 5 they are 68 to 104 for C and 67 to 102 for D. The bad week (74) is inside in both cases, so the chart is right.
+
+- **perf.variation/compare.README.md**
+  - Old: inside the limits from weeks 1 to 5 (about 64 to 105 for C, 63 to 106 for D)
+  - New: inside the limits from all ten weeks (about 64 to 105 for C, 63 to 106 for D), and also inside those from weeks 1 to 5 (68 to 104 and 67 to 102)
+

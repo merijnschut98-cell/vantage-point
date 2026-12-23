@@ -1282,3 +1282,175 @@ That they work well in hospitals, so here as well
 - The same block with the rule for red in six proposals (`perf.variation`, `perf.dashboards`, `perf.behaviour`, `perf.conversation`, `perf.data`, `perf.rhythm`): "fewer than about ten weeks" becomes "fewer than about ten points (weeks, or months for a monthly KPI)" (S1).
 - `tests/fixtures/micro-retyped-slots.json`: `pm.perform.signals#r0`, at wiring (S6).
 - Addition to the chart rules, if wanted: a ring or bracket has no fixed meaning; the legend gives it, and no question asks for it as if it were fixed.
+
+---
+
+# Re-review 1 (23 Dec 2026)
+
+Scope: the fixes between `8a5e23e3` and `89098ef6`, what they may have broken, and whether `signal` and `compare` fit together.
+
+| Lesson | Verdict |
+|---|---|
+| `normal` | **Approved** |
+| `readchart` | **Approved after RR3** (small) |
+| `signals` | **Approved after RR2, RR4, RR5** (small). The rule for red is right. |
+| `culture` | **Approved after RR5** (one word) |
+
+All edits of the first review are in the files. Compared by script with the reviewed copy, only the reported deviations differ.
+
+**The deviations**
+- `readchart` c1 with three steps: good, better than my four. "Find out who has the values" was not taught, and the three steps cannot be swapped.
+- `culture` r3 "not bell-shaped": good. The card uses the same word, and "skewed" was never explained.
+- The added axis sentence in `culture`: good, in the words of the other lessons.
+- "Ten points" instead of "ten weeks": right in `signals`. In `feedback` and `red` the sentence needs a few more words (RR1).
+
+**Checked.** All six pictures at 320 px, light, nl and en: no overlap, no sideways scroll. `checkLesson`, `checkParts`, the picture, label and parity checks and `lintQuestion` give zero findings on the drafts and on a copy with all edits below. No key is clearly the longest or shortest. The full `validate.js` was not run (it does not read drafts). All lesson titles that are linked to match, in both languages.
+
+**The two topics together.** Same words for noise, signal, limits, average and "check the count first, then look for the cause in the work". Still different: ring, on-time delivery, and "u" or "je"; those edits are in `perf-variation-compare-review.md`. Asked twice: RR3.
+
+## Open
+
+#### RR1. Important. `feedback` and `red`: "ten points" needs the chart beside it
+
+Everywhere else in the subject "punten" are percentage points ("10 punten lager"). `feedback` has no chart on the card, so "minder dan ongeveer tien punten" can be read as a gap of ten points. `red` says "in de grafiek", but leaves out the case without a chart, which is part of the rule. In `signals` the wording is right.
+
+- **perf.conversation/feedback.nl.js**
+  - Old: Heb je geen grafiek met grenzen, of minder dan ongeveer tien punten, dan is het te vroeg
+  - New: Heb je geen grafiek met grenzen, of staan er minder dan ongeveer tien weken of maanden in, dan is het te vroeg
+- **perf.conversation/feedback.en.js**
+  - Old: With no chart with limits, or fewer than about ten points, it is too early
+  - New: With no chart with limits, or one with fewer than about ten weeks or months, it is too early
+- **perf.behaviour/red.nl.js**
+  - Old: met minder dan ongeveer tien punten in de grafiek is het te vroeg om dat te zeggen
+  - New: zonder grafiek met grenzen, of met minder dan ongeveer tien punten erin, is het te vroeg om dat te zeggen
+- **perf.behaviour/red.en.js**
+  - Old: with fewer than about ten points in the chart it is too early to tell
+  - New: with no chart with limits, or fewer than about ten points in it, it is too early to tell
+
+#### RR2. Minor. `signals`, part `redweek`: the note and the level for a monthly KPI
+
+The threshold now covers months, but the note says only "deze week" and the level only "over de weken". The first review asked for "deze maand geen actie" and gave no edit for it.
+
+- **perf.variation/signal.nl.js**
+  - Old: noteer “binnen de gewone schommeling, deze week geen actie”.
+  - New: noteer “binnen de gewone schommeling, deze week geen actie” (of: deze maand).
+- **perf.variation/signal.nl.js**
+  - Old: Het niveau is het gemiddelde over de weken, niet deze ene week.
+  - New: Het niveau is het gemiddelde over de weken of maanden, niet dit ene cijfer.
+- **perf.variation/signal.en.js**
+  - Old: “within normal variation, no action this week”.
+  - New: “within normal variation, no action this week” (or: this month).
+- **perf.variation/signal.en.js**
+  - Old: The level is the average over the weeks, not this one week.
+  - New: The level is the average over the weeks or months, not this one figure.
+
+#### RR3. Minor. `readchart`: two questions come back in `signals`
+
+The pre-question (what are the outer lines for) is `signals` r3 with the same three wrong answers; section 3 of the proposal forbids exactly this. And r2 has the same case as `signals` r2: nine weeks in a row above the average. The slots in `signals` are pinned, so change `readchart`. The first review missed this.
+
+- **perf.variation/signal.nl.js**
+
+  Old:
+
+```js
+          q: 'Op een grafiek van een weekcijfer staan een middellijn en twee buitenste lijnen. Waarvoor dienen die buitenste lijnen?',
+          options: [
+            'Ze laten zien welk doel voor dit cijfer is afgesproken',
+            'Ze laten zien wat de klant minstens van de levering verwacht',
+            'Ze laten zien waar de gewone ruis van dit cijfer ophoudt',
+            'Ze laten zien wat de beste week van het jaar is geweest',
+          ],
+          answer: 'Ze laten zien waar de gewone ruis van dit cijfer ophoudt',
+          why: 'De buitenste lijnen komen uit de eigen weken van het cijfer. Ze zeggen wat het gewoonlijk doet, niet wat iemand wil.',
+```
+
+  New:
+
+```js
+          q: 'Je wilt in een grafiek laten zien hoe ver een weekcijfer normaal op en neer gaat. Waar haal je die grenzen vandaan?',
+          options: [
+            'Uit het doel dat voor dit jaar is afgesproken',
+            'Uit wat de klant minstens van ons verwacht',
+            'Uit de weken die dit cijfer al achter de rug heeft',
+            'Uit de beste weken van de laatste twaalf maanden',
+          ],
+          answer: 'Uit de weken die dit cijfer al achter de rug heeft',
+          why: 'De grenzen komen uit de eigen weken van het cijfer, goede en slechte. Ze zeggen wat het gewoonlijk doet, niet wat iemand wil.',
+```
+
+- **perf.variation/signal.en.js**
+
+  Old:
+
+```js
+          q: 'A chart of a weekly number has a middle line and two outer lines. What are the outer lines for?',
+          options: [
+            'They show the target that was set for this number',
+            'They show the least the customer expects from delivery',
+            'They show where this number’s ordinary noise stops',
+            'They show what the best week of the year was',
+          ],
+          answer: 'They show where this number’s ordinary noise stops',
+          why: 'The outer lines come from the number’s own weeks. They say what it usually does, not what anyone wants.',
+```
+
+  New:
+
+```js
+          q: 'You want to show in a chart how far a weekly number normally goes up and down. Where do you get those limits from?',
+          options: [
+            'From the target that was set for this year',
+            'From the least the customer expects of us',
+            'From the weeks this number has already had',
+            'From the best weeks of the last twelve months',
+          ],
+          answer: 'From the weeks this number has already had',
+          why: 'The limits come from the number’s own weeks, good and bad. They say what it usually does, not what anyone wants.',
+```
+
+- **perf.variation/signal.nl.js**
+  - Old: Negen weken op rij liggen boven het gemiddelde, alle binnen de grenzen. De fabriek
+  - New: De doorlooptijd ligt acht weken op rij onder het gemiddelde, steeds binnen de grenzen. De fabriek
+- **perf.variation/signal.nl.js**
+  - Old: Geen signaal: boven het gemiddelde is goed nieuws
+  - New: Geen signaal: een kortere doorlooptijd is goed nieuws
+- **perf.variation/signal.en.js**
+  - Old: Nine weeks in a row are above the average, all within the limits. The plant
+  - New: Lead time has been below the average for eight weeks in a row, always within the limits. The plant
+- **perf.variation/signal.en.js**
+  - Old: No signal: above the average is good news
+  - New: No signal: a shorter lead time is good news
+
+#### RR4. Minor. `signals`, situation: still says the explanations "were about chance"
+
+C3 took this claim out of `culture`: no signal means no reason to look for a cause, not proof that every explanation was wrong. The model answer in `signals` still makes it, and it is close to the sentence that `culture` part `face` forbids.
+
+- **perf.variation/signal.nl.js**
+  - Old: vier laten gewone ruis zien, dus daar ging de uitleg over toeval.
+  - New: vier laten geen signaal zien, dus daar hoeven we niet voor elke week een oorzaak te zoeken.
+- **perf.variation/signal.en.js**
+  - Old: four show ordinary noise, so those explanations were about chance.
+  - New: four show no signal, so there we need not look for a cause for every week.
+
+#### RR5. Minor. English leftovers in `signals` r0 and `culture` r3
+
+"Where is that a signal first?" follows the Dutch and reads as "earliest in time". N4 replaced "row" by "line" or "weeks"; one "row" is left.
+
+- **perf.variation/signal.en.js**
+  - Old: This week both are at 78. Where is that a signal first?
+  - New: This week both are at 78. At which plant is that a signal?
+- **perf.variation/signal.en.js**
+  - Old: Whether a row must be in time order
+  - New: Whether the weeks must be in time order
+
+#### RR6. Minor. Two stale lines in the documents
+
+Not learner text, but other writers copy from it.
+
+- **perf.variation/proposal.md**
+  - Old: "too early to tell" below about ten weeks.
+  - New: "too early to tell" below about ten points (weeks, or months for a monthly KPI).
+- **perf.variation/signal.README.md**
+  - Old: Schmidtke 2017 and the 2024 trial were checked through search summaries, not the papers. Khakifirooz et al. (2021) through a secondary source. The reviewer should look them up or ask for a weaker claim.
+  - New: The reviewer read the abstract of Schmidtke 2017 and the full article of the 2024 trial; both claims hold. Of Khakifirooz et al. (2021) only an extract of the abstract could be read, so the lesson claims no more than that.
+
