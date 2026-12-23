@@ -1091,3 +1091,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review of the hints in Projects | sonnet | 19 | 4.5 min | 208k | 26 of 164 replaced again, 8 sentences; with the hint rules in the brief 16 percent failed, before that about half |
 | 2026-12-23 | wire wave 4, perf.dashboards | sonnet | 89 | 50.7 min | 155k | 2717 pass, smoke 112 of 112; in review |
 | 2026-12-23 | "this lesson has grown" line | sonnet | - | - | - | 2627 pass; in opus review |
+| 2026-12-23 | review of wave 4 | opus | - | - | - | approve; three low findings, 1400 histories, no loss |
