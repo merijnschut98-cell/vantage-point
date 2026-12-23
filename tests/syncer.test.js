@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createSyncer, resendWait, pendingCode } from '../src/core/syncer.js';
 import { createCloud } from '../src/core/cloud.js';
 import { defaultState } from '../src/core/storage.js';
@@ -507,4 +508,31 @@ test('a change while a sync is writing gets a sync of its own', async () => {
   await first;
   await second;
   assert.deepEqual(sent, [0, 7]);
+});
+
+test('back in the app: what the running sync brought in still counts as changed', async () => {
+  let state = { ...defaultState() };
+  let release; let pulls = 0;
+  const cloud = {
+    pull: async () => { pulls += 1; return { ok: true, state: pulls === 1 ? { ...defaultState(), xp: 500 } : null, rev: 'r' }; },
+    push: async () => { if (pulls === 1) await new Promise((r) => { release = r; }); return { ok: true, written: true, rev: 'r' }; },
+  };
+  const syncer = createSyncer({ cloud, getState: () => state, setState: (s) => { state = s; } });
+  syncer.syncNow();
+  const back = syncer.syncNow({ fresh: true });
+  await new Promise((r) => { setImmediate(r); });
+  release();
+  assert.equal((await back).changed, true);
+  assert.equal(pulls, 2);
+});
+
+// app.js cannot be loaded here (it starts the app), so its wiring is read as text.
+test('app.js asks for a fresh sync on return, and startSync passes that on', () => {
+  const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+  const onReturn = app.match(/^document\.addEventListener\('visibilitychange',[\s\S]*?^\}\);/m);
+  assert.ok(onReturn, 'no visibilitychange handler');
+  assert.match(onReturn[0], /app\.startSync\(\{ fresh: true \}\)/);
+  const startSync = app.match(/^ {2}async startSync\(opts\) \{[\s\S]*?^ {2}\},/m);
+  assert.ok(startSync, 'startSync takes no options');
+  assert.match(startSync[0], /this\.syncer\.syncNow\(opts\)/);
 });
