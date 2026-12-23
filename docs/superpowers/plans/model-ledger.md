@@ -991,3 +991,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | blind answers, dashboards test | sonnet | 17 | 0.5 min | 93k | 38 of 38 right; 11 chart items did not need the chart |
 | 2026-12-23 | review practice test perf.dashboards | opus | 37 | 6.9 min | 309k | 11 Important, 9 Minor, exact texts tried on a copy |
 | 2026-12-23 | draft practice test perf.goals (48 items) | sonnet | 37 | 9 min | 354k | in review |
+| 2026-12-23 | blind answers, goals test | sonnet | 1 | 0.2 min | 88k | see review |
+| 2026-12-23 | rework four old lessons perf.kpis | sonnet | 46 | 9.1 min | 145k | in review |
