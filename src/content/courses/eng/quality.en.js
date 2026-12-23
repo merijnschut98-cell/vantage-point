@@ -23,7 +23,7 @@ export default {
           id: "nominal",
           title: "Nominal and tolerance",
           teach: [
-            "Nominal is the target value of a dimension on the drawing. Ø means diameter, so Ø20 is something round, 20 mm across.\n\nTolerance is how far a part may deviate and still work. Ø20 ±0.05 means a lower spec limit (LSL) of 19.95 and an upper spec limit (USL) of 20.05: a tolerance band of 0.10 mm. Spec is short for specification. The two spec limits are the edges of what the customer accepts.",
+            "Nominal is the target value of a dimension on the drawing. Ø stands for diameter, so Ø20 is something round, 20 mm across.\n\nTolerance is how far a part may deviate and still work. Ø20 ±0.05 gives a lower spec limit (LSL) of 19.95 and an upper spec limit (USL) of 20.05: a tolerance band of 0.10 mm. Spec is short for specification. The two spec limits are the edges of what the customer accepts.",
           ],
           why: [
             "No part is ever exactly the target size, so the drawing has to say how far it may stray. Those limits turn roughly fine into a clear yes or no.",
@@ -71,7 +71,7 @@ export default {
           id: "cost",
           title: "Tighter costs money",
           teach: [
-            "Tighter costs money. Halving a tolerance can mean a better machine, slower cutting, an extra grinding step and more measuring.\n\nA bearing seat (the diameter a ball bearing sits on) may need ±0.01 mm; a hole in a cover plate is fine at ±0.2. Designers and production argue about this all the time: designers add decimals “to be safe”, production pays for them. Good engineers ask what the function needs.",
+            "Tighter costs money. Halving a tolerance can call for a better machine, slower cutting, an extra grinding step and more measuring.\n\nA bearing seat (the diameter a ball bearing sits on) may need ±0.01 mm; a hole in a cover plate is fine at ±0.2. Designers and production argue about this all the time: designers add decimals “to be safe”, production pays for them. Good engineers ask what the function needs.",
           ],
           why: [
             "A smaller tolerance needs a steadier machine, slower work and more checking. Each of those costs time or equipment, so the price climbs with the accuracy.",
@@ -452,6 +452,7 @@ export default {
       pre: [
         {
           q: "Next to a hole on a drawing there is a small box with the position symbol, “Ø0.1” and the letters A, B and C. Roughly, what does it mean?",
+          hint: 'The small box belongs to the hole. What kind of requirement does the word position point to, and what does the Ø add?',
           options: [
             "The hole may be up to 0.1 mm larger than nominal",
             "The hole may be 0.1 mm shallower than drawn",
@@ -538,7 +539,7 @@ export default {
           title: "Example: the cover plate",
           example: {
             kind: "faded",
-            text: "A cover plate has four holes of Ø8.0 to 8.2 mm, with position Ø0.2 at MMC relative to A, B and C. At hole 3 the CMM measures a diameter of 8.15 mm and a position deviation of Ø0.30: the centre is 0.09 mm too far in X and 0.12 mm too far in Y, and the CMM converts those two into one number itself.\n\nWithout a bonus that is a reject, because 0.30 is more than 0.2.",
+            text: "A cover plate has four holes of Ø8.0 to 8.2 mm, with position Ø0.2 at MMC relative to A, B and C. At hole 3 the CMM measures a diameter of 8.15 mm and a position error of Ø0.30: the centre is 0.09 mm too far in X and 0.12 mm too far in Y, and the CMM converts those two into one number itself.\n\nWithout a bonus that is a reject, because 0.30 is more than 0.2.",
             ask: "How much position tolerance does hole 3 have with the MMC bonus, and is the part good?",
             reveal: "MMC of the hole is the smallest hole: 8.0 mm. The hole measures 8.15 mm, so 0.15 mm bonus. Allowed: Ø0.2 + 0.15 = Ø0.35. Measured 0.30: good, with 0.05 mm margin.\n\nThe bonus is not free money: the hole is well off, especially in Y. Agreement with production: accept it, and correct the zero offset of the drilling program in Y before the next hole comes out smaller and the bonus disappears.",
           },
@@ -571,6 +572,7 @@ export default {
         },
         {
           q: "A surface has a flatness tolerance of 0.05 mm. What does that say about the points of that surface?",
+          hint: 'Flatness says nothing about the height or tilt of the surface. Picture what all the bumps and hollows have to fit between.',
           options: [
             "The part may be 0.05 mm thinner at that spot",
             "They may be 0.05 mm out of square relative to datum A",
@@ -1009,6 +1011,7 @@ export default {
         },
         {
           q: "A process follows a normal distribution. About what share of the parts then falls within ±3σ of the mean?",
+          hint: 'At ±1σ it is about two thirds, at ±2σ nearly all. How much is still left outside at ±3σ?',
           options: ["About 68%", "About 95%", "About 99.7%", "About 50%"],
           answer: "About 99.7%",
           why: "68% falls within 1σ, 95% within 2σ and 99.7% within 3σ. The wider the band, the more parts fall inside.",
@@ -1089,7 +1092,7 @@ export default {
       terms: [
         {
           term: "Mean",
-          def: "The average value: where the process is centred.",
+          def: "The average value: where the process is centred. The verb “means” is a different word.",
         },
         {
           term: "Standard deviation",
@@ -1161,7 +1164,7 @@ export default {
           id: "targets",
           title: "Targets: 1.33 and 1.67",
           teach: [
-            "Targets: 1.33 is a common minimum for running production (your customer may set a different requirement). Centred, that puts the limits at ±4σ: about 63 ppm (parts per million) outside. 1.67 (±5σ, under 1 ppm) is often asked for new processes and safety characteristics.\n\nCpk 1.0 means about 2,700 ppm. Below 1.0 you make scrap every day and usually need 100% inspection.",
+            "Targets: 1.33 is a common minimum for running production (your customer may set a different requirement). Centred, that puts the limits at ±4σ: about 63 ppm (parts per million) outside. 1.67 (±5σ, under 1 ppm) is often asked for new processes and safety characteristics.\n\nCpk 1.0 is about 2,700 ppm. Below 1.0 you make scrap every day and usually need 100% inspection.",
           ],
           why: [
             "The more sigmas fit between the centre and the limit, the smaller the piece of the bell that falls outside. That is why every Cpk comes with a fixed number of rejects per million.",
@@ -1175,7 +1178,7 @@ export default {
           id: "ppk",
           title: "Ppk: over days",
           teach: [
-            "Cp and Cpk use the short-term spread: within small groups of parts made one after another. Ppk uses the overall spread of all parts measured, including drift between hours and days. Customers ask for it in launch studies, often Ppk of at least 1.67.\n\nIf Ppk is much lower than Cpk, the process wanders over time. And none of these numbers means anything unless the process was stable while you measured.",
+            "Cp and Cpk use the short-term spread: within small groups of parts made one after another. Ppk uses the overall spread of all parts measured, including drift between hours and days. Customers ask for it in launch studies, often Ppk of at least 1.67.\n\nIf Ppk is much lower than Cpk, the process wanders over time. And none of these numbers says anything unless the process was stable while you measured.",
           ],
           why: [
             "Within a small group of parts the spread is small, because everything was made under the same conditions. Over days drift, changeovers and wear come in, so the total spread is larger.",
@@ -1236,6 +1239,7 @@ export default {
         },
         {
           q: "A process has a Cp of 1.8 and a Cpk of 0.9. What do you do first?",
+          hint: 'Compare the two numbers: the spread would fit easily, yet the actual result is low. What is causing that?',
           options: [
             "Buy a more accurate machine",
             "Centre the process",
@@ -1358,7 +1362,7 @@ export default {
           id: "order",
           title: "The order of the study",
           teach: [
-            "The order: first check the gauge (a gauge R&R: a study of how much spread the gauge itself adds), then measure the parts and record them in sequence, then a control chart: was the process stable? Only then calculate a Cpk. Also look at the histogram, a bar chart of how often each size occurs: one neat hump, or two?\n\nTwo humps often means two machines, two mould cavities or two shifts mixed together. One Cpk over that mixture says little; split the data.",
+            "The order: first check the gauge (a gauge R&R: a study of how much spread the gauge itself adds), then measure the parts and record them in sequence, then a control chart: was the process stable? Only then calculate a Cpk. Also look at the histogram, a bar chart of how often each size occurs: one neat hump, or two?\n\nTwo humps often point to two machines, two mould cavities or two shifts mixed together. One Cpk over that mixture says little; split the data.",
           ],
           why: [
             "A Cpk only makes sense if the measurement is sound and the process is stable. That is why you check the gauge and the stability before you work out a number that steers every other conversation.",
@@ -1459,6 +1463,7 @@ export default {
         },
         {
           q: "A customer asks for a process study for a new part. Which set-up of the study fits best?",
+          hint: 'The word process asks for more than the machine. Which changes should the study get to see?',
           options: [
             "The parts from one morning, measured straight after one another",
             "At least 100 readings in 25 subgroups, spread over days",
@@ -1556,7 +1561,7 @@ export default {
           id: "level",
           title: "The sigma level",
           teach: [
-            "Six Sigma started around 1986 at Motorola, with engineer Bill Smith, and later grew big at GE. The sigma level says how many standard deviations fit between the process mean and the nearest spec limit. In the short term it is roughly 3 × Cpk.\n\nIn practice someone says “we’re at 4 sigma” and means a defect rate. Then you need to know how he calculates, because there are two conventions.",
+            "Six Sigma started around 1986 at Motorola, with engineer Bill Smith, and later grew big at GE. The sigma level says how many standard deviations fit between the process mean and the nearest spec limit. In the short term it is roughly 3 × Cpk.\n\nIn practice someone says “we’re at 4 sigma” and is talking about a defect rate. Then you need to know how he calculates, because there are two conventions.",
           ],
           why: [
             "The more standard deviations fit between the mean and the limit, the fewer parts fall outside. The sigma level expresses that room in one number, so you can only compare it if you know how it was calculated.",
@@ -1638,6 +1643,7 @@ export default {
       recall: [
         {
           q: "A manager asks what the sigma level of a line actually measures. Which answer fits best?",
+          hint: 'It is a distance, expressed in widths of the spread. Between which two points would you measure it?',
           options: [
             "The number of steps into which the process is divided",
             "The number of defects the process makes per million parts",
@@ -1649,6 +1655,7 @@ export default {
         },
         {
           q: "A department compares a simple product with few chances for defects and a complex product with many. Why is DPMO handy for that?",
+          hint: 'The complex product has many more places per piece where something can go wrong. What makes the comparison fair?',
           options: [
             "DPMO shows which machine makes the defects",
             "DPMO counts the defects the customer sees",
@@ -1864,6 +1871,7 @@ export default {
       recall: [
         {
           q: "An operator tallies the rejects at the machine with tally marks. What belongs on the check sheet besides the defect type?",
+          hint: 'Suppose you later want to find out what caused the rejects. What would you want to know besides the defect type?',
           options: [
             "When the defect occurred",
             "What the defect has cost",
@@ -1875,6 +1883,7 @@ export default {
         },
         {
           q: "What does a histogram show that an average does not?",
+          hint: 'Two data sets can have the same average and still look very different. What differs between them?',
           options: [
             "The order in which the readings were taken",
             "The shape of the spread, like humps",
@@ -1987,6 +1996,7 @@ export default {
       pre: [
         {
           q: "An X-bar chart plots the average of a few parts measured every hour, with two control limits. Where do those control limits come from?",
+          hint: 'Ask yourself whether the customer, the drawing or the process itself can tell what is normal for this process.',
           options: [
             "The control limits of another chart",
             "The customer’s requirements",
@@ -2002,7 +2012,7 @@ export default {
           id: "chart",
           title: "The control chart",
           teach: [
-            "SPC (statistical process control) means watching a process with simple statistics while it runs, so you see a change before it makes bad parts. Its main tool is the control chart: a measurement plotted over time, with a centre line and two control limits.\n\nWalter Shewhart invented it at Bell Labs in the 1920s. It still hangs on boards next to machines today.",
+            "SPC (statistical process control) is watching a process with simple statistics while it runs, so you see a change before it makes bad parts. Its main tool is the control chart: a measurement plotted over time, with a centre line and two control limits.\n\nWalter Shewhart invented it at Bell Labs in the 1920s. It still hangs on boards next to machines today.",
           ],
           why: [
             "Whoever follows a process while it runs sees a change coming before there is scrap. A centre line and limits turn a series of readings into a picture where you see at once what is normal and what is not.",
@@ -2044,7 +2054,7 @@ export default {
           id: "rules",
           title: "Rules for a signal",
           teach: [
-            "The rules that signal a special cause: one point outside a control limit; a run of 7 points in a row on one side of the centre line (some plants use 8 or 9); 6 or more points in a row steadily rising or falling; 2 out of 3 points beyond 2σ on the same side. Any of these means stop and look.\n\nThe trade-off: more rules catch more changes, but also give more false alarms.",
+            "The rules that signal a special cause: one point outside a control limit; a run of 7 points in a row on one side of the centre line (some plants use 8 or 9); 6 or more points in a row steadily rising or falling; 2 out of 3 points beyond 2σ on the same side. At any of these, stop and look.\n\nThe trade-off: more rules catch more changes, but also give more false alarms.",
           ],
           why: [
             "By chance points do not make long runs on one side or in the same direction. Such a run therefore points to a cause, even if no point falls outside the limits.",
@@ -2580,6 +2590,7 @@ export default {
         },
         {
           q: "With pre-control you measure a part and look at which zone of the tolerance it falls in. Which zone is green?",
+          hint: 'Green means carry on. Where in the tolerance are you furthest from both limits?',
           options: [
             "The whole area within spec",
             "The zone within ±3σ of the mean",
@@ -2647,7 +2658,7 @@ export default {
         },
         {
           term: "False alarm",
-          def: "A signal on the chart while nothing has changed.",
+          def: "A signal on the chart while nothing has changed. Also any other warning without a real fault.",
         },
         {
           term: "ARL",
@@ -2776,6 +2787,7 @@ export default {
         },
         {
           q: "A defect has been found and nobody knows the cause. What is the aim of the containment you start at once?",
+          hint: 'As long as nobody knows the cause, you cannot remove it. Who could still be affected in the meantime?',
           options: [
             "Protect the customer while the cause is unknown",
             "Find the cause of the defect as quickly as possible",
@@ -2806,6 +2818,7 @@ export default {
         },
         {
           q: "A deviation affects a safety characteristic and the MRB wants to use the parts as they are. Who has to agree to that?",
+          hint: 'The parts do not meet the requirement. Whose requirement is it, and how do you record their answer?',
           options: [
             "The shift leader who assesses the deviation",
             "The buyer of the deviating parts",
@@ -2923,7 +2936,7 @@ export default {
           id: "scores",
           title: "Severity, occurrence and detection",
           teach: [
-            "Each line gets three scores from 1 to 10. Severity: how bad the effect is; 9 or 10 means a safety or legal problem. Occurrence: how likely the cause is. Detection: how likely we catch it before it leaves us.\n\nCareful: detection is inverted. 1 means almost certain to catch it, 10 means no chance. The classic risk priority number is RPN = S × O × D, from 1 to 1,000.",
+            "Each line gets three scores from 1 to 10. Severity: how bad the effect is; 9 or 10 is a safety or legal problem. Occurrence: how likely the cause is. Detection: how likely we catch it before it leaves us.\n\nCareful: detection is inverted. 1 is almost certain to catch it, 10 is no chance. The classic risk priority number is RPN = S × O × D, from 1 to 1,000.",
           ],
           why: [
             "A risk has three sides: how bad, how often and how late you notice it. Scoring them separately shows where the weakness lies, and the inverted detection scale keeps a high number meaning bad.",
@@ -3001,6 +3014,7 @@ export default {
         },
         {
           q: "What does a detection score of 1 mean?",
+          hint: 'The detection scale runs the opposite way to what you expect: high is bad. So what does the lowest number say?',
           options: [
             "The failure is almost certainly not caught",
             "The failure is almost certainly caught",
@@ -3012,6 +3026,7 @@ export default {
         },
         {
           q: "Which action can lower the severity score?",
+          hint: 'Severity is about the effect once the failure is there. Which action touches that effect, not the chance or the check?',
           options: [
             "Add a camera check to see the effect",
             "Train the operators on the effect of the failure",
@@ -3112,7 +3127,7 @@ export default {
         },
         {
           term: "Detection",
-          def: "Score 1–10 for the chance the failure escapes; 1 = almost surely caught.",
+          def: "Score 1–10 for the chance the failure escapes; 1 = almost surely caught. Also simply: noticing a fault.",
         },
         {
           term: "RPN",
@@ -3131,6 +3146,7 @@ export default {
       pre: [
         {
           q: "A gauge R&R study (a test of how much a measuring instrument varies) shows the measurement system uses 45% of the tolerance. What does that mean?",
+          hint: 'Two readings of the same part should be equal. So where does a difference come from, and how big is it here?',
           options: [
             "The gauge is perfectly suited for this characteristic",
             "45% of the measured parts are rejected",
@@ -3253,6 +3269,7 @@ export default {
         },
         {
           q: "You write a line for a bore in a control plan. Which details belong in it?",
+          hint: 'Think of the operator at the machine: what does he need to know to measure, and what if it is wrong?',
           options: [
             "The cost price and selling price of the bore",
             "The gauge, the sample and the reaction plan",
@@ -3480,6 +3497,7 @@ export default {
         },
         {
           q: "A bore comes out too big and the customer only finds the defect, although a final inspection exists. Which place is the escape point?",
+          hint: 'The defect arises in one place and escapes in another. Which step was meant to stop it?',
           options: [
             "The process step where the bore arose",
             "The final inspection, which should have found the defect",

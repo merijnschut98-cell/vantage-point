@@ -452,6 +452,7 @@ export default {
       pre: [
         {
           q: "Bij een gat staat op tekening een kadertje met het positiesymbool, “Ø0,1” en de letters A, B en C. Wat betekent dat ruwweg?",
+          hint: 'Het kleine vakje hoort bij het gat. Welke soort eis kan het woord positie zijn, en wat doet de letter Ø ervoor?',
           options: [
             "Het gat mag 0,1 mm groter zijn dan de tekening zegt",
             "Het gat mag in de diepte 0,1 mm afwijken van de tekening",
@@ -571,6 +572,7 @@ export default {
         },
         {
           q: "Een vlak heeft een vlakheidstolerantie van 0,05 mm. Wat zegt dat over de punten van dat vlak?",
+          hint: 'Vlak zegt niets over de hoogte of de schuinte van het oppervlak. Stel je voor waar alle hobbels en kuilen tussen moeten passen.',
           options: [
             "Het deel mag op die plek 0,05 mm dunner zijn",
             "Ze mogen 0,05 mm scheef staan ten opzichte van referentie A",
@@ -1004,6 +1006,7 @@ export default {
         },
         {
           q: "Een proces volgt een normale verdeling. Welk deel van de onderdelen valt dan ongeveer binnen ±3σ van het gemiddelde?",
+          hint: 'Bij ±1σ is het ruim twee derde, bij ±2σ bijna alles. Hoeveel blijft er bij ±3σ nog buiten?',
           options: ["Zo’n 68%", "Zo’n 95%", "Zo’n 99,7%", "Zo’n 50%"],
           answer: "Zo’n 99,7%",
           why: "68% valt binnen 1σ, 95% binnen 2σ en 99,7% binnen 3σ. Hoe breder de band, hoe meer delen erin vallen.",
@@ -1231,6 +1234,7 @@ export default {
         },
         {
           q: "Een proces heeft een Cp van 1,8 en een Cpk van 0,9. Wat doe je eerst?",
+          hint: 'Vergelijk de twee getallen: de spreiding zou ruim passen, maar de werkelijke uitkomst is laag. Waar ligt dat dan aan?',
           options: [
             "Een nauwkeuriger machine kopen",
             "Het proces centreren",
@@ -1454,6 +1458,7 @@ export default {
         },
         {
           q: "Een klant vraagt een processtudie voor een nieuw onderdeel. Welke opzet van de studie past daarbij het best?",
+          hint: 'Het woord proces vraagt om meer dan de machine. Welke wisselingen moet de studie allemaal meemaken?',
           options: [
             "De delen van één ochtend, direct na elkaar gemeten",
             "Minstens 100 metingen in 25 steekproeven, verspreid over dagen",
@@ -1633,6 +1638,7 @@ export default {
       recall: [
         {
           q: "Een manager vraagt wat het sigma-niveau van een lijn eigenlijk meet. Welk antwoord klopt het best?",
+          hint: 'Het is een afstand, uitgedrukt in de breedte van de spreiding. Tussen welke twee punten zou je die meten?',
           options: [
             "Het aantal stappen waarin het proces is opgedeeld",
             "Het aantal fouten dat het proces maakt per miljoen geproduceerde delen",
@@ -1644,6 +1650,7 @@ export default {
         },
         {
           q: "Een afdeling vergelijkt een eenvoudig product met weinig kansen op fouten en een ingewikkeld product met veel kansen. Waarom is DPMO daarvoor handig?",
+          hint: 'Het ingewikkelde product heeft per stuk veel meer plekken waar iets mis kan gaan. Wat maakt de vergelijking eerlijk?',
           options: [
             "DPMO laat zien welke machine de fouten maakt",
             "DPMO telt de fouten die de klant ziet",
@@ -1859,6 +1866,7 @@ export default {
       recall: [
         {
           q: "Een operator turft bij de machine met streepjes de afkeur. Wat hoort er behalve de foutsoort ook op de turflijst?",
+          hint: 'Stel dat je later wilt uitzoeken waardoor de afkeur kwam. Wat wil je dan naast de foutsoort weten?',
           options: [
             "Wanneer de fout optrad",
             "Wat de fout heeft gekost",
@@ -1870,6 +1878,7 @@ export default {
         },
         {
           q: "Wat laat een histogram wél zien en een gemiddelde niet?",
+          hint: 'Twee series kunnen hetzelfde gemiddelde hebben en er toch heel anders uitzien. Wat verschilt er dan?',
           options: [
             "De volgorde van de metingen in de tijd",
             "De vorm van de spreiding, zoals bulten",
@@ -1982,6 +1991,7 @@ export default {
       pre: [
         {
           q: "Een X-bar-kaart zet elk uur het gemiddelde van een paar gemeten delen uit, met twee regelgrenzen. Waar komen die regelgrenzen vandaan?",
+          hint: 'Vraag je af of de klant, de tekening of het proces zelf kan zeggen wat voor dit proces normaal is.',
           options: [
             "Uit de regelgrenzen van een andere kaart",
             "Uit de eisen van de klant",
@@ -2214,7 +2224,7 @@ export default {
         },
         {
           term: "Steekproef",
-          def: "Een klein groepje, bijvoorbeeld 5 delen direct na elkaar gemaakt, dat je samen meet.",
+          def: "Een klein groepje, bijvoorbeeld 5 delen direct na elkaar gemaakt, dat je samen meet. Ook breder: een deel van het geheel dat je controleert.",
         },
         {
           term: "Reactieplan",
@@ -2575,6 +2585,7 @@ export default {
         },
         {
           q: "Bij pre-control meet je een deel en kijkt in welke zone van de tolerantie het valt. Welke zone is groen?",
+          hint: 'Groen betekent doorgaan. Waar in de tolerantie ben je het verst van beide grenzen?',
           options: [
             "Het hele gebied binnen spec",
             "Het gebied binnen ±3σ van het gemiddelde",
@@ -2642,7 +2653,7 @@ export default {
         },
         {
           term: "Loos alarm",
-          def: "False alarm: een signaal op de kaart terwijl er niets veranderd is.",
+          def: "False alarm: een signaal op de kaart terwijl er niets veranderd is. Ook elk ander alarm zonder echte fout.",
         },
         {
           term: "ARL",
@@ -2771,6 +2782,7 @@ export default {
         },
         {
           q: "Een fout is ontdekt en niemand kent de oorzaak. Wat is het doel van de inperking die je meteen start?",
+          hint: 'Zolang niemand de oorzaak kent, kun je die niet wegnemen. Wie kan er intussen nog last van krijgen?',
           options: [
             "De klant beschermen zolang de oorzaak onbekend is",
             "Zo snel mogelijk de oorzaak van de fout vinden",
@@ -2801,6 +2813,7 @@ export default {
         },
         {
           q: "Een afwijking raakt een veiligheidskenmerk en de MRB wil de delen gebruiken zoals ze zijn. Wie moet daarvoor akkoord geven?",
+          hint: 'De delen voldoen niet aan de eis. Van wie is die eis, en hoe leg je zijn antwoord vast?',
           options: [
             "De ploegleider die de afwijking beoordeelt",
             "De inkoper van de afwijkende delen",
@@ -2996,6 +3009,7 @@ export default {
         },
         {
           q: "Wat betekent een detectiescore van 1?",
+          hint: 'De schaal voor detectie loopt omgekeerd aan wat je verwacht: hoog is slecht. Wat zegt dan het laagste cijfer?',
           options: [
             "De fout wordt vrijwel zeker niet ontdekt",
             "De fout wordt vrijwel zeker ontdekt",
@@ -3007,6 +3021,7 @@ export default {
         },
         {
           q: "Welke actie kan de ernstscore verlagen?",
+          hint: 'Ernst gaat over het effect als de fout er eenmaal is. Welke maatregel raakt dat effect, en niet de kans of de controle?',
           options: [
             "Een cameracontrole toevoegen om het effect te zien",
             "De operators trainen op het effect van de fout",
@@ -3107,7 +3122,7 @@ export default {
         },
         {
           term: "Detectie",
-          def: "Detection: score 1–10 voor de kans dat de fout ontsnapt; 1 = vrijwel zeker gevonden.",
+          def: "Detection: score 1–10 voor de kans dat de fout ontsnapt; 1 = vrijwel zeker gevonden. Ook gewoon: het opmerken van een fout.",
         },
         {
           term: "RPN",
@@ -3126,6 +3141,7 @@ export default {
       pre: [
         {
           q: "Een gauge R&R-studie (een test van hoeveel een meetmiddel zelf spreidt) laat zien dat het meetsysteem 45% van de tolerantie gebruikt. Wat betekent dat?",
+          hint: 'Twee metingen van hetzelfde deel zouden gelijk moeten zijn. Waar komt een verschil dan vandaan, en hoe groot is dat hier?',
           options: [
             "Het meetmiddel is prima geschikt voor dit kenmerk",
             "45% van de gemeten delen wordt afgekeurd",
@@ -3248,6 +3264,7 @@ export default {
         },
         {
           q: "Je schrijft een regel voor een boring in een control plan. Welke gegevens horen daar in thuis?",
+          hint: 'Denk aan de operator aan de machine: wat moet die weten om te meten, en wat als het fout is?',
           options: [
             "De kostprijs en verkoopprijs van de boring",
             "Het meetmiddel, de steekproef en het reactieplan",
@@ -3475,6 +3492,7 @@ export default {
         },
         {
           q: "Een boring ontstaat te groot en de klant vindt de fout pas, hoewel er een eindcontrole bestaat. Welke plek is het weglekpunt?",
+          hint: 'De fout ontstaat ergens en ontsnapt ergens. Welke stap was juist bedoeld om hem tegen te houden?',
           options: [
             "De processtap waar de boring ontstond",
             "De eindcontrole, die de fout had moeten vinden",
