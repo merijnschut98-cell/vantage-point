@@ -1160,3 +1160,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review home screen design B | sonnet | 67 | 48 min | 246k | good; a due "did you use it?" was unreachable, zero-medals note gone; merged for 794 |
 | 2026-12-23 | review card stacks everywhere, small quiet buttons | opus | 112 | 97 min | 256k | shelf stacks opened the wrong reviews, figures under the header, small film text: fixed; merged for 795 |
 | 2026-12-23 | "What you say": merges, wiring, checks | sonnet | 84 | 24 min | 488k | 3014 pass; final opus review running |
+| 2026-12-23 | fact check first "Wereld nu" | opus | - | - | - | six items changed, one replaced; advice: not without a second checker |
