@@ -8,9 +8,7 @@ const days = L('days', 'dagen');
 const dots = (title, label, values) => ({ title: L(title), series: [s('solid', label, values)] });
 const job = L('one job', 'één klus');
 const noted = L('written down', 'genoteerd');
-const col = (title, look, label, values, axis, refs) => ({ title: L(title), x: { labels: [L('Apr'), L('May', 'mei'), L('Jun', 'jun')] }, axis, series: [s(look, label, values)], ...(refs ? { refs } : {}) });
-const d20 = { min: 0, max: 20, step: 10 };
-const n100 = { min: 0, max: 100, step: 50 };
+const delivery = L('one delivery', 'één levering');
 const promise = [{ role: 'target', at: 10, label: L('promised', 'beloofd') }];
 const months = ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'].map((m, i) => L(m, ['mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt'][i]));
 
@@ -21,17 +19,17 @@ export default {
     axis: { min: 10, max: 35, step: 5 }, refs: [{ role: 'target', at: 20, label: L('true value', 'echte waarde') }],
     panels: [
       dots('A', noted, [15, 16, 16, 17, 17, 18, 18]),
-      dots('B', noted, [16, 18, 19, 20, 21, 22, 24]),
+      dots('B', noted, [15, 17, 18, 22, 23, 24, 28]),
       dots('C', noted, [23, 24, 24, 25, 25, 26, 28]),
       dots('D', noted, [22, 23, 25, 26, 27, 29, 30]),
     ],
   },
-  // b20: two assessors who agree except at one area
+  // b20: two assessors who put a different area last
   'perf.data.test.assessors': {
     kind: 'chart', type: 'bars', title: L('Score per area, 0 to 5', 'Score per afdeling, 0 tot 5'),
     x: { labels: [L('Sawing', 'Zagerij'), L('Painting', 'Spuiterij'), L('Packing', 'Inpak'), L('Office', 'Kantoor')] },
     axis: { min: 0, max: 5, step: 1 },
-    series: [s('solid', L('assessor A', 'beoordelaar A'), [4, 3, 4, 2]), s('outline', L('assessor B', 'beoordelaar B'), [4, 3, 2, 2])],
+    series: [s('solid', L('assessor A', 'beoordelaar A'), [4, 2, 4, 3]), s('outline', L('assessor B', 'beoordelaar B'), [4, 4, 2, 3])],
   },
   // b32: the same average of 15 days, four shapes
   'perf.data.test.crews': {
@@ -50,14 +48,15 @@ export default {
     axis: { min: 0, max: 40, step: 10, unit: days }, refs: [{ role: 'average', at: 10, label: L('average', 'gemiddelde') }],
     series: [s('solid', L('one quote', 'één offerte'), [5, 6, 6, 7, 7, 8, 9, 9, 10, 33])],
   },
-  // b35: which of four answers "did we keep the promise of 10 days"
+  // b35: the promise is kept best where the average is highest
   'perf.data.test.promise': {
-    kind: 'chart', small: true, type: 'columns', title: L('Deliveries, April to June', 'Leveringen, april tot en met juni'),
+    kind: 'chart', small: true, type: 'dots', title: L('Days per delivery, four branches', 'Dagen per levering, vier filialen'),
+    axis: { min: 0, max: 30, step: 10 }, refs: promise,
     panels: [
-      col('A', 'outline', L('average in days', 'gemiddelde in dagen'), [8, 7, 8], d20, promise),
-      col('B', 'solid', L('% on time', '% op tijd'), [84, 76, 66], n100),
-      col('C', 'light', L('number of orders', 'aantal orders'), [62, 70, 81], n100),
-      col('D', 'hatched', L('median in days', 'mediaan in dagen'), [6, 6, 5], d20, promise),
+      dots('A', delivery, [3, 3, 4, 4, 5, 12, 12, 13]),
+      dots('B', delivery, [3, 4, 5, 5, 6, 12, 13, 13]),
+      dots('C', delivery, [2, 3, 3, 3, 4, 4, 5, 24]),
+      dots('D', delivery, [7, 7, 8, 8, 8, 8, 8, 8]),
     ],
   },
   // b36: delivered orders only; the open ones are missing
@@ -72,19 +71,19 @@ export default {
     x: { labels: [L('homes', 'woningen'), L('business', 'bedrijven')] }, axis: { min: 0, max: 100, step: 25, unit: L('% on time', '% op tijd') },
     series: [s('light', L('May', 'mei'), [90, 70]), s('solid', L('June', 'juni'), [90, 55])],
   },
-  // b40: a total that rose while both kinds fell; the counts are missing
-  'perf.data.test.helpdesk': {
-    kind: 'chart', type: 'columns', title: L('Tickets solved the same day, all kinds', 'Dezelfde dag opgelost, alle soorten'),
-    x: { labels: [L('May', 'mei'), L('June', 'jun')] }, axis: { min: 0, max: 100, step: 25, unit: L('%') },
-    series: [s('solid', L('total', 'totaal'), [70, 80])],
+  // b40: South is better for both kinds, North has the higher total (162 of 200 against 132 of 200)
+  'perf.data.test.branches': {
+    kind: 'chart', type: 'bars', title: L('On time per kind of work', 'Op tijd per soort werk'),
+    x: { labels: [L('planned', 'gepland'), L('urgent', 'spoed')] }, axis: { min: 0, max: 100, step: 25, unit: L('% on time', '% op tijd') },
+    series: [s('light', L('North', 'Noord'), [92, 48]), s('solid', L('South', 'Zuid'), [96, 56])],
   },
-  // b41: the board switches to the median in July, and the average falls as well
-  'perf.data.test.bothdrop': {
-    kind: 'chart', type: 'line', title: L('Lead time per month, board switches in July', 'Doorlooptijd per maand, bord wisselt in juli'),
+  // b41: board and recalculated average coincide up to July; the fall in June is in both
+  'perf.data.test.switch': {
+    kind: 'chart', type: 'line', title: L('Lead time per month', 'Doorlooptijd per maand'),
     x: { labels: months }, axis: { min: 0, max: 25, step: 5, unit: days },
     series: [
-      s('solid', L('average', 'gemiddelde'), [18, 19, 18, 18, 13, 12, 13, 12]),
-      s('outline', L('median', 'mediaan'), [12, 13, 12, 12, 9, 8, 9, 8]),
+      s('outline', L('average, recalculated', 'gemiddelde, nagerekend'), [20, 19, 20, 14, 14, 15, 14, 15]),
+      s('solid', L('on the board', 'op het bord'), [20, 19, 20, 14, 14, 9, 8, 9]),
     ],
   },
 };

@@ -51,10 +51,10 @@ export default {
         ['A number with an error in it is useless', 'A check without errors proves that all is right', 'The top of the pile is as good as drawing lots'],
       ),
       4: L(
-        ['Een score lezen als oordeel: zien waar beoordelaars uiteenlopen en wanneer een score een doel mag worden.'],
-        ['Read a score as a judgement: see where assessors differ and when a score may become a target.'],
-        ['Een lager cijfer betekent slechter werk', 'Het gemiddelde van twee beoordelaars lost het verschil op', 'Een hogere score dan vorig jaar is genoeg om er een doel van te maken'],
-        ['A lower number means worse work', 'Averaging two assessors settles the difference', 'A higher score than last year is enough to make it a target'],
+        ['Een score lezen als oordeel: zien waar beoordelaars uiteenlopen, wie niet antwoordde en wanneer een score een doel mag worden.'],
+        ['Read a score as a judgement: see where assessors differ, who did not answer and when a score may become a target.'],
+        ['Een lager cijfer betekent slechter werk', 'Het gemiddelde van twee beoordelaars lost het verschil op', 'Een hogere score dan vorig jaar is genoeg om er een doel van te maken', 'Een hogere respons geeft vanzelf een beter beeld'],
+        ['A lower number means worse work', 'Averaging two assessors settles the difference', 'A higher score than last year is enough to make it a target', 'A higher response gives a better picture by itself'],
       ),
     },
     source: {
@@ -103,8 +103,8 @@ export default {
         ['If the total falls it is the mix', 'If the total rises each kind got better', 'Percentages of groups can simply be averaged'],
       ),
       4: L(
-        ['Een gewisselde samenvatting van een echte verandering onderscheiden en de ergste gevallen aanwijzen.'],
-        ['Tell a switched summary from a real change and point out the worst cases.'],
+        ['Aanwijzen waar een samenvatting is gewisseld, dat van een echte verandering onderscheiden en de ergste gevallen aanwijzen.'],
+        ['Point out where a summary was switched, tell that from a real change and point out the worst cases.'],
         ['Na een wissel is elke daling schijn', 'Een daling op het bord is verbetering van het werk', 'Wat meetelt in het percentage hoeft er niet los bij'],
         ['After a switch any fall is only appearance', 'A fall on the board means the work improved', 'What counts in the percentage needs no separate mention'],
       ),
