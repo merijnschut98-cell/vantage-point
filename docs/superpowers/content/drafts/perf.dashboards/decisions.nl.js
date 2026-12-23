@@ -54,7 +54,7 @@ export default {
           id: 'uses',
           title: 'Kijken, uitzoeken, opzoeken',
           teach: [
-            'Mensen gebruiken cijfers op drie manieren. Kijken: loopt het zoals bedoeld? Kort, op een vast moment. Uitzoeken: waarom loopt het zo? Je klikt door of vraagt meer gegevens, over één vraag. Opzoeken: hoe staat het met dit ene ding? Een lijst of tabel.\n\nEen dashboard is vooral om te kijken. Uitzoeken en opzoeken hebben vaak een eigen scherm of rapport nodig.\n\nDe planner kijkt op maandag naar zijn late klussen. Waarom een klus te laat is, zoekt hij uit. De afspraak met één klant zoekt hij op.',
+            'Mensen gebruiken cijfers op drie manieren. Kijken: loopt het zoals bedoeld? Kort, op een vast moment. Uitzoeken: waarom loopt het zo? Je klikt door of vraagt meer gegevens, over één vraag. Opzoeken: hoe staat het met dit ene ding? Een lijst of tabel.\n\nEen dashboard is vooral om te kijken. Uitzoeken en opzoeken hebben vaak een eigen scherm of rapport nodig.\n\nDe planner kijkt op maandag naar zijn late klussen. Wil hij weten waarom een klus te laat is, dan is dat uitzoeken. Eén klantafspraak nakijken is opzoeken.',
           ],
           why: ['Elk gebruik vraagt een ander detail. Alles op één scherm maakt kijken traag en zoeken lastig.'],
           simpler: ['Denk aan je bankzaken. Een blik op het saldo, uitpluizen waar het geld bleef, en één betaling terugvinden zijn drie verschillende dingen.'],
@@ -99,7 +99,7 @@ export default {
           q: 'Een monteur wil weten welk onderdeel bij storingsmelding 214 hoort. Wat helpt haar het beste?',
           options: [
             'Een lijst met alle meldingen en hun onderdelen',
-            'Een scherm met het aantal meldingen van deze maand',
+            'Een lijst met het aantal meldingen per lijn van deze maand',
             'Een groot cijfer met het aantal open meldingen van nu',
             'Een scherm dat rood kleurt als er veel storingen zijn',
           ],
@@ -409,7 +409,7 @@ export default {
           id: 'kinds',
           title: 'Dashboard, melding of rapport',
           teach: [
-            'Stel per cijfer drie vragen, van boven naar beneden. Bij een ja stop je; bij een nee ga je naar de volgende vraag.\n\nMoet iemand nu iets doen? Ja: melding, aan één persoon (“Alerts zonder alertmoeheid”). Hangt het besluit van dit overleg eraan? Ja: eerste scherm. Gebruikt iemand het om iets uit te zoeken? Ja: een klik dieper, zoals een grafiek met grenzen. Drie keer nee: rapport, om later op te zoeken of vast te leggen.',
+            'Stel per cijfer drie vragen, van boven naar beneden. Bij een ja stop je; bij een nee ga je naar de volgende vraag.\n\nMoet iemand nu iets doen met dit cijfer? Ja: melding, aan één persoon (“Alerts zonder alertmoeheid”). Hangt het besluit van dit overleg eraan? Ja: eerste scherm. Gebruikt iemand het om iets uit te zoeken? Ja: een klik dieper, zoals een grafiek met grenzen. Drie keer nee: rapport, om later op te zoeken of vast te leggen.',
           ],
           why: ['Een melding onderbreekt iemand, dus die verdient alleen wat niet kan wachten. De rest heeft een rustiger plek.'],
           simpler: ['Een brandalarm, het prikbord in de gang en een map in de kast: alle drie geven informatie, maar niet met dezelfde haast.'],
@@ -675,11 +675,11 @@ export default {
           q: 'Je wilt weten of een dashboard nog wordt gebruikt. De IT-afdeling kan een lijst maken van wie het opent, met namen. Wat doe je?',
           options: [
             'De lijst opvragen, want het gaat om gebruik en niet om prestaties',
-            'De lezers zelf vragen of ze het nog gebruiken, zonder die lijst',
+            'Zonder die lijst bij de lezers nagaan of ze er nog iets aan hebben',
             'De lijst opvragen en hem weggooien zodra je het weet',
             'Het dashboard zonder bericht uitzetten en kijken wie er belt'
           ],
-          answer: 'De lezers zelf vragen of ze het nog gebruiken, zonder die lijst',
+          answer: 'Zonder die lijst bij de lezers nagaan of ze er nog iets aan hebben',
           why: 'Een lijst met namen laat zien wat ieder persoonlijk doet, ook als je dat niet zoekt. Uitzetten zonder bericht treft juist wie het nog nodig heeft.'
         },
         {

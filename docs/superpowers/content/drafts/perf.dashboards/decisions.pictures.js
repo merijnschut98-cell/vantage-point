@@ -22,7 +22,7 @@ export default {
   'perf.dashboards.layers.ladder': {
     kind: 'flow',
     steps: [
-      { label: L('Must someone do something now?', 'Moet iemand nu iets doen?'), note: L('Yes: alert', 'Ja: melding') },
+      { label: L('Must someone act on this number now?', 'Moet iemand nu iets doen met dit cijfer?'), note: L('Yes: alert', 'Ja: melding') },
       { label: L('Does the decision of this meeting hang on it?', 'Hangt het besluit van dit overleg eraan?'), note: L('Yes: first screen', 'Ja: eerste scherm') },
       { label: L('Does anyone use it to find something out?', 'Gebruikt iemand het om iets uit te zoeken?'), note: L('Yes: a click deeper', 'Ja: een klik dieper') },
       { label: L('Three times no: report', 'Drie keer nee: rapport') },

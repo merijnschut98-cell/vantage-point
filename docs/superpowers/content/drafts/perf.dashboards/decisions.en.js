@@ -54,7 +54,7 @@ export default {
           id: 'uses',
           title: 'Watching, finding out, looking up',
           teach: [
-            'People use numbers in three ways. Watching: is it going as intended? Short, at a set moment. Finding out: why is it going this way? You click through or ask for more data, about one question. Looking up: where does this one thing stand? A list or a table.\n\nA dashboard is mainly for watching. Finding out and looking up often need their own screen or report.\n\nOn Monday the planner watches his late jobs. Why one is late, he finds out. One customer’s appointment, he looks up.',
+            'People use numbers in three ways. Watching: is it going as intended? Short, at a set moment. Finding out: why is it going this way? You click through or ask for more data, about one question. Looking up: where does this one thing stand? A list or a table.\n\nA dashboard is mainly for watching. Finding out and looking up often need their own screen or report.\n\nOn Monday the planner watches his late jobs. Asking why one is late is finding out. Checking one customer’s appointment is looking up.',
           ],
           why: ['Each use needs a different level of detail. Everything on one screen makes watching slow and searching hard.'],
           simpler: ['Think of your bank account. A glance at the balance, working out where the money went and finding one payment are three different things.'],
@@ -99,7 +99,7 @@ export default {
           q: 'A mechanic wants to know which part belongs to fault report 214. What helps her most?',
           options: [
             'A list of all fault reports and their parts',
-            'A screen with the number of reports this month',
+            'A list with the number of reports per line this month',
             'One big number with the count of open reports right now',
             'A screen that turns red when there are many faults',
           ],
@@ -409,7 +409,7 @@ export default {
           id: 'kinds',
           title: 'Dashboard, alert or report',
           teach: [
-            'Ask three questions about each number, from top to bottom. At a yes you stop; at a no you go to the next question.\n\nMust someone do something now? Yes: alert, to one person (“Alerts without alert fatigue”). Does the decision of this meeting hang on it? Yes: first screen. Does anyone use it to find something out? Yes: a click deeper, such as a chart with limits. Three times no: report, to look up later or to record.',
+            'Ask three questions about each number, from top to bottom. At a yes you stop; at a no you go to the next question.\n\nMust someone act on this number now? Yes: alert, to one person (“Alerts without alert fatigue”). Does the decision of this meeting hang on it? Yes: first screen. Does anyone use it to find something out? Yes: a click deeper, such as a chart with limits. Three times no: report, to look up later or to record.',
           ],
           why: ['An alert interrupts a person, so it is only for what cannot wait. The rest has a calmer place.'],
           simpler: ['A fire alarm, the notice board in the hall and a folder in the cupboard: all three inform, but not with the same hurry.'],
@@ -675,11 +675,11 @@ export default {
           q: 'You want to know whether a dashboard is still used. IT can make a list of who opens it, with names. What do you do?',
           options: [
             'Ask for the list, as it is about use and not about performance',
-            'Ask the readers whether they still use it, without that list',
+            'Leave the list and check with the readers whether it still helps them',
             'Ask for the list and throw it away as soon as you know',
             'Switch the dashboard off unannounced and see who rings'
           ],
-          answer: 'Ask the readers whether they still use it, without that list',
+          answer: 'Leave the list and check with the readers whether it still helps them',
           why: 'A list with names shows what each person does, even if you are not looking for that. Switching off unannounced hits exactly those who still need it.'
         },
         {

@@ -812,3 +812,56 @@ It is a risk, not a fact.
 11. **Not building, showing or hiding something for a manager** is never the junior’s decision alone; the project lead is named, and in the room.
 12. **“Niet onderzocht” is a claim too.** Write “wij hebben geen proef gevonden”, and say what a study measured before you use its result.
 13. **The terms in the README are defined here;** use them in the same words: kijken, uitzoeken, opzoeken, eerste scherm, een klik dieper, melding, weergave.
+
+## Re-review 1
+
+23 Dec 2026. Scoped to the fixes, `git diff 1dd2fe98 5c8f7cb5`. The edits are applied as written. `decide` without its fourth part reads well and uses nothing before it is taught. Practice `c1` of `owner` belongs in `off`, and `evidence` keeps enough with `r4` and its faded example. The works council text is as worded above. The new ladder fits at 320 px in light and dark, nl and en, and reads as three questions without its card.
+
+| Lesson | Verdict |
+|---|---|
+| `decide` | **Changes needed, small** (RR1, RR2) |
+| `sketch` | **Approved** |
+| `layers` | **Approved** (RR3 is optional) |
+| `owner` | **Changes needed, small** (RR4) |
+
+### RR1. Minor. `decide` `r3`: still only the key says "list"
+
+The card of `uses` says "A list or a table", and only the key is a list. Replace the second option.
+
+- **nl**
+  - Old: Een scherm met het aantal meldingen van deze maand
+  - New: Een lijst met het aantal meldingen per lijn van deze maand
+- **en**
+  - Old: A screen with the number of reports this month
+  - New: A list with the number of reports per line this month
+
+### RR2. Minor. `decide` part `uses`, last paragraph: without "afterwards" the English reads as "he discovers why"
+
+- **nl**
+  - Old: Waarom een klus te laat is, zoekt hij uit. De afspraak met één klant zoekt hij op.
+  - New: Wil hij weten waarom een klus te laat is, dan is dat uitzoeken. De afspraak met één klant nakijken is opzoeken.
+- **en**
+  - Old: Why one is late, he finds out. One customer’s appointment, he looks up.
+  - New: Asking why one is late is finding out. Checking one customer’s appointment is looking up.
+
+### RR3. Minor, optional. `layers` ladder: without the card, "it" has nothing to point at
+
+Name the number in the first box and in the same sentence on the card `kinds`, so that picture and text keep the same words.
+
+- **nl** (picture label and card)
+  - Old: Moet iemand nu iets doen?
+  - New: Moet iemand nu iets doen met dit cijfer?
+- **en** (picture label and card)
+  - Old: Must someone do something now?
+  - New: Must someone act on this number now?
+
+### RR4. Important. `owner` `r3`: the key is a sentence from its own card
+
+"Ask the readers whether they still use it" stands on the card of `off` and is also the first item of `c1`. This came from the wording in O4. Replace the key (twice: option and answer).
+
+- **nl, twice**
+  - Old: De lezers zelf vragen of ze het nog gebruiken, zonder die lijst
+  - New: Zonder die lijst bij de lezers nagaan of ze er nog iets aan hebben
+- **en, twice**
+  - Old: Ask the readers whether they still use it, without that list
+  - New: Leave the list and check with the readers whether it still helps them
