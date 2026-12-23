@@ -111,7 +111,7 @@ export default {
       "said": "Wat je hoort in projecten: “We weten wat de oorzaak is, laten we meteen oplossen.”",
       "recall": [
         {
-          "q": "Een team zet op het visgraatdiagram “ontwerp is onderbezet”. De data uit Measure laten zien dat de langste wachttijd voor ontwerp zit, maar niemand heeft getoetst of bezetting dat verklaart. Waar staat deze oorzaak nu in de trechter?",
+          "q": "Een team zet op het visgraatdiagram “ontwerp is onderbezet”. De data uit Measure laten zien dat de langste wachttijd voor ontwerp zit, maar niemand heeft getoetst of personeelsbezetting dat verklaart. Waar staat deze oorzaak nu in de trechter?",
           "options": [
             "Aangetoond: de langste wachttijd zit voor ontwerp, dus de oorzaak staat vast en kan worden aangepakt",
             "Waarschijnlijk: de data wijzen erheen, maar dat het de wachttijd veroorzaakt is nog niet getoond",
@@ -287,7 +287,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Het team heeft drie kandidaten over voor aanvragen die te laat zijn. Uitkomst 1: doorlooptijd binnen 10 werkdagen, gewicht 10. Uitkomst 2: klachten, gewicht 5.\n\nOnvolledige papieren formulieren: 9 op doorlooptijd, 3 op klachten: 90 + 15 = 105. Onderbezet ontwerpteam: 9 en 1: 90 + 5 = 95. Woordkeus in de offertesjabloon: 1 en 3: 10 + 15 = 25.\n\nDe sjabloon valt af. Het team toetst de formulieren en de bezetting."
+            "text": "Het team heeft drie kandidaten over voor aanvragen die te laat zijn. Uitkomst 1: doorlooptijd binnen 10 werkdagen, gewicht 10. Uitkomst 2: klachten, gewicht 5.\n\nOnvolledige papieren formulieren: 9 op doorlooptijd, 3 op klachten: 90 + 15 = 105. Onderbezet ontwerpteam: 9 en 1: 90 + 5 = 95. Woordkeus in de offertesjabloon: 1 en 3: 10 + 15 = 25.\n\nDe sjabloon valt af. Het team toetst de formulieren en de personeelsbezetting."
           },
           "ask": [
             "r0",
@@ -361,6 +361,7 @@ export default {
         },
         {
           "q": "Een partij van 40 offertes ging met een verkeerd tarief de deur uit en klanten bellen boos. De grondoorzaak is nog onduidelijk. Wat doe je eerst?",
+          "hint": "Klanten bellen nu al. Wat moet er eerst, en wat kan daarna pas?",
           "options": [
             "Een visgraatsessie houden, zodat de oplossing in één keer goed is",
             "De 40 offertes terughalen, de klanten bellen en daarna de oorzaak zoeken",
@@ -457,6 +458,7 @@ export default {
       "pre": [
         {
           "q": "De fabrieksdirecteur verhuist een productielijn naar een nieuwe hal en zegt: “Er valt niets te analyseren, het is geen probleem.” Wat is Analyse in zo’n opleverproject?",
+          "hint": "Zet de twee woorden naast elkaar: wordt er iets neergezet, of iets dat al draait beter gemaakt?",
           "options": [
             "Beoordelen wat de verhuizing kan tegenhouden en waar de nieuwe opstelling niet past bij het huidige proces",
             "Met een visgraat zoeken naar de oorzaak van het verlies aan opbrengst op de productielijn",
@@ -726,7 +728,7 @@ export default {
           "id": "several",
           "title": "Meer dan één oorzaak",
           "teach": [
-            "Bij de te late aanvragen zijn onvolledige formulieren en te weinig ontwerpcapaciteit allebei bijdragende oorzaken: ze werken samen. Los je de ene op, dan blijft de andere staan. Een keten van 5 keer waarom eindigt bij “te weinig planners”, maar komen aanvragen ook te laat in weken met volledige bezetting? Dan miste de keten minstens één oorzaak.",
+            "Bij de te late aanvragen zijn onvolledige formulieren en te weinig ontwerpcapaciteit allebei bijdragende oorzaken: ze werken samen. Los je de ene op, dan blijft de andere staan. Een keten van 5 keer waarom eindigt bij “te weinig planners”, maar komen aanvragen ook te laat in weken met volledige personeelsbezetting? Dan miste de keten minstens één oorzaak.",
             "Card (2017) bekritiseerde 5 keer waarom precies daarom: het antwoord hangt af van wie vraagt, de keten stopt waar de vrager iets kan doen, en oorzaken die samenwerken blijven buiten beeld. Gebruik 5 keer waarom voor een eenvoudige keten, en het visgraatdiagram met data voor de rest."
           ],
           "why": [
@@ -814,15 +816,15 @@ export default {
           "why": "Menselijke fout is een beschrijving, geen oorzaak. De vraag naar de omstandigheden vindt iets wat je kunt veranderen. Coachen, training en een norm per persoon laten het systeem ongemoeid."
         },
         {
-          "q": "Een keten van 5 keer waarom van het team eindigt bij “te weinig planners”. De data laten zien dat aanvragen ook te laat zijn in weken met volledige bezetting. Wat betekent dat?",
+          "q": "Een keten van 5 keer waarom van het team eindigt bij “te weinig planners”. De data laten zien dat aanvragen ook te laat zijn in weken met volledige personeelsbezetting. Wat betekent dat?",
           "options": [
             "Dat de ketens en de data elkaar tegenspreken, dus de data zijn onbetrouwbaar",
             "Dat het team het vijfde waarom nog niet heeft gesteld",
-            "Dat bezetting geen rol speelt en uit de lijst kan",
+            "Dat personeelsbezetting geen rol speelt en uit de lijst kan",
             "Dat er meer bijdragende oorzaken zijn en de keten er minstens één miste"
           ],
           "answer": "Dat er meer bijdragende oorzaken zijn en de keten er minstens één miste",
-          "why": "Te late aanvragen bij volledige bezetting laten zien dat bezetting niet alles verklaart: meer oorzaken werken samen. Bezetting kan nog steeds meedoen, dus van de lijst halen gaat te ver."
+          "why": "Te late aanvragen bij volledige personeelsbezetting laten zien dat personeelsbezetting niet alles verklaart: meer oorzaken werken samen. Personeelsbezetting kan nog steeds meedoen, dus van de lijst halen gaat te ver."
         },
         {
           "q": "Een aangetoonde oorzaak is de wettelijke termijn van 12 werkdagen voor de vergunning van de gemeente, 30 aanvragen per half jaar. Je project kan haar niet veranderen. Wat doe je?",
@@ -904,7 +906,7 @@ export default {
       "terms": [
         {
           "term": "Systeem",
-          "def": "Het geheel van beleid, indeling en middelen waarin mensen werken; het management beheert het, niet de individuele medewerker."
+          "def": "Onderdelen die samenwerken, zoals software; in kwaliteitswerk ook het geheel van beleid, indeling en middelen waarin mensen werken, dat het management beheert."
         },
         {
           "term": "Bijdragende oorzaken",
@@ -1033,6 +1035,7 @@ export default {
         },
         {
           "q": "Wat toont de lijn in een paretodiagram?",
+          "hint": "De staven tonen elk hun eigen aandeel. Wat kan een lijn daar nog aan toevoegen?",
           "options": [
             "De trend van het aantal per categorie over de tijd, om te zien of het verbetert",
             "Het opgetelde aandeel van het totaal na elke staaf, van links naar rechts",
@@ -1044,6 +1047,7 @@ export default {
         },
         {
           "q": "Wat bedoelde Juran met “de vitale weinigen” in een paretodiagram?",
+          "hint": "Juran zette dit tegenover de “nuttige velen”. Welke groep is dan klein maar zwaar?",
           "options": [
             "De weinige eerste categorieën die samen het grootste deel van het verlies veroorzaken",
             "De categorieën die het goedkoopst op te lossen zijn, ongeacht hun aandeel in het verlies",
@@ -2528,7 +2532,7 @@ export default {
           "title": "Een proef met tijdelijke mensen",
           "teach": [
             "Voor een duur besluit is een proef de goedkope tussenstap. Stel dat een ontwerper € 95.000 per jaar kost, en een tijdelijke evenveel voor de weken dat die werkt. Een proef van vier weken met één tijdelijke kost dan 95.000 × 4/52, ongeveer € 7.300. Zet dat naast de € 95.000 per jaar van één vaste ontwerper: minder dan 8% van een jaar.",
-            "Je leert er twee dingen van: of het effect de bezetting volgt, en hoe groot het effect is. Pas als dat blijkt, vraag je de sponsor om de vaste mensen. Komt het effect niet, dan heb je een klein bedrag uitgegeven en een groot besluit voorkomen."
+            "Je leert er twee dingen van: of het effect de personeelsbezetting volgt, en hoe groot het effect is. Pas als dat blijkt, vraag je de sponsor om de vaste mensen. Komt het effect niet, dan heb je een klein bedrag uitgegeven en een groot besluit voorkomen."
           ],
           "why": [
             "Een proef kost een klein deel van een jaarsalaris. Zo koop je informatie voor een fractie van wat een verkeerd besluit zou kosten.",
@@ -2578,7 +2582,7 @@ export default {
           ],
           "example": {
             "kind": "faded",
-            "text": "Je analyse geeft twee mogelijke besluiten. A: een verplichte tekening in het formulier, twee dagen werk, in een dag terug te draaien; bewijs: 22% tegen 50% te laat per kanaal en een kleine proef. B: drie vaste ontwerpers, 3 × € 95.000 = € 285.000 per jaar; bewijs: in acht van tien weken volgt de wachttijd de rij. Het hoofd van de eenheid zegt: “Het ligt aan de bezetting, dat weet ik al jaren. Neem drie mensen aan.”",
+            "text": "Je analyse geeft twee mogelijke besluiten. A: een verplichte tekening in het formulier, twee dagen werk, in een dag terug te draaien; bewijs: 22% tegen 50% te laat per kanaal en een kleine proef. B: drie vaste ontwerpers, 3 × € 95.000 = € 285.000 per jaar; bewijs: in acht van tien weken volgt de wachttijd de rij. Het hoofd van de eenheid zegt: “Het ligt aan de personeelsbezetting, dat weet ik al jaren. Neem drie mensen aan.”",
             "ask": "Welke bewijslast vraag je voor elk besluit, en wat leg je de sponsor voor?",
             "reveal": "A is licht, omkeerbaar en goedkoop: het bewijs is genoeg; je doet het als proef met een voorspelling en meet vier weken. B is duur en onomkeerbaar: acht van tien weken is sterk, maar niet zeker, en twee weken vielen erbuiten. Je stelt een proef voor van zes weken met twee tijdelijke ontwerpers: 2 × € 95.000 × 6/52 = € 21.923, ongeveer 8% van een jaar van de drie.\n\nTegenover het hoofd van de eenheid vooraf, onder vier ogen: “Uw ervaring is mijn beste hypothese; ik toets haar tegen data voor we vastleggen.” Op de pagina voor de fasepoort: aanbeveling A direct, B na de proef, en de vijf besluiten met de onzekerheid in woorden (“acht van tien weken, twee afwijkend”)."
           },
@@ -2617,7 +2621,7 @@ export default {
           "hint": "Reken de jaarkosten om naar de kosten van de weken die echt gewerkt worden."
         },
         {
-          "q": "De ontwerpdirecteur, de best betaalde in de zaal, zegt vooraf dat de oorzaak de bezetting is. Hoe ga je ermee om?",
+          "q": "De ontwerpdirecteur, de best betaalde in de zaal, zegt vooraf dat de oorzaak de personeelsbezetting is. Hoe ga je ermee om?",
           "options": [
             "Je neemt zijn oordeel over en toetst het pas als iemand erom vraagt",
             "Je laat zijn uitspraak buiten het rapport, zodat de data zelf spreken",
