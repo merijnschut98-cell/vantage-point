@@ -110,7 +110,7 @@ test('the gauge and count rules start with .subject-map-wrap, so the film kit do
 
 // ---- one list row under the map ----
 test('allModulesRow: one fold titled "Alle modules als lijst", with every module of the subject listed in the map\'s zones', () => {
-  for (const [subject, map, n] of [['eng', engMap, 26], ['pm', pmMap, 20]]) {
+  for (const [subject, map, n] of [['eng', engMap, 26], ['pm', pmMap, 19]]) {
     const a = app();
     const row = allModulesRow(a, subject, map);
     assert.equal(row.tagName, 'DETAILS');

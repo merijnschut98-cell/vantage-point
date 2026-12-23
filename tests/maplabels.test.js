@@ -106,8 +106,8 @@ test('mapScene labels: a label that already fits stays the app label, and only l
   const svg = await mapScene({ subject: 'pm', highlight: ['pm.plan'] });
   assert.equal(labelOf(svg, 'pm.plan', 'nl').size, BASE, 'Plannen fits and is not restyled');
   assert.ok(!svg.includes('font-size'), 'nothing else in the drawing is restyled');
-  // the long English label of pm.outside, not lit here, is the app's own four lines of 17 units
-  assert.deepEqual(labelOf(svg, 'pm.outside', 'en').lines.map((l) => l.y), [499, 516, 533, 550]);
+  // the long English label of pm.outside, not lit here, is the app's own lines of 17 units (two since W7 widened the places)
+  assert.deepEqual(labelOf(svg, 'pm.outside', 'en').lines.map((l) => l.y), [499, 516]);
   // the label of pm.portfolio, not lit here, stays on the app's baseline although it descends
   assert.deepEqual(labelOf(svg, 'pm.portfolio', 'en').lines.map((l) => l.y), [98]);
 });

@@ -55,8 +55,7 @@ test('wiring F2: eight perf modules in three fields, 116 lessons of them from th
     ['goals', 'direction', 1], ['kpis', 'direction', 1], ['data', 'data', 1], ['variation', 'data', 2], ['dashboards', 'data', 2],
     ['rhythm', 'people', 2], ['behaviour', 'people', 3], ['conversation', 'people', 3]]);
   assert.deepEqual(perf.map((m) => (m.comingTopics || []).map((t) => t.id)), [
-    [], [], [], [], [], [], [], // perf.data (D2), perf.kpis (W1), perf.goals (W2), perf.variation (W3), perf.dashboards (W4) perf.rhythm (W5) and perf.behaviour (W6) are wired: topics, no coming topics
-    ['talk', 'feedback', 'hold']]);
+    [], [], [], [], [], [], [], []]); // all eight wired (D2, W1 to W7): topics, no coming topics
   const data = perf.find((m) => m.id === 'perf.data');
   assert.equal(data.coming, undefined);
   assert.deepEqual(data.topics.map((t) => [t.id, t.levels.length]), [['collect', 4], ['trust', 4], ['source', 4], ['shape', 4]]);

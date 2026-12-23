@@ -28,10 +28,10 @@ const placesOf = (m, field) => {
   return m.places.filter((p) => inside(p, b)).sort((p, q) => (p.y - q.y) || (p.x - q.x)).map((p) => p.module);
 };
 
-test('Projects is pinned: its map data and its default drawing (re-pinned for the DMAIC road, D2, and for the 12 px phone labels, UI phase 5)', () => {
-  assert.equal(sha(JSON.stringify(pmMap)), '57f6e36a7b10a677');
-  assert.equal(sha(mapSvg(pmMap, { lang: 'nl' })), '6051842d9f928dd6');
-  assert.equal(sha(mapSvg(pmMap, { lang: 'en', theme: 'dark' })), 'e85c7428f854ac14');
+test('Projects is pinned: its map data and its default drawing (re-pinned for the DMAIC road, D2, for the 12 px phone labels, UI phase 5, and for pm.perform leaving, perf wiring W7)', () => {
+  assert.equal(sha(JSON.stringify(pmMap)), 'f72e659e8ac6dce4');
+  assert.equal(sha(mapSvg(pmMap, { lang: 'nl' })), '7f0b4f4e4cdb26b6');
+  assert.equal(sha(mapSvg(pmMap, { lang: 'en', theme: 'dark' })), '08c24b9e07a9d47e');
 });
 
 test('five Engineering fields cover all 26 modules, each in exactly one, and the validator is happy', () => {

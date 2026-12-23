@@ -12,7 +12,7 @@ import { pickableModules, cleanTopics } from '../src/core/realweek.js';
 import { dueCourseQuestions } from '../src/core/coursereview.js';
 import { checkRetiring } from '../src/content/courses/validate.js';
 import { BEFORE, mem, variant } from './fixtures/perf-gen.js';
-import { ENTRY } from './fixtures/pm-perform-at.js';
+import { withPerform } from './fixtures/pm-perform-at.js';
 import { wavesAt, modulesAt } from './fixtures/perf-waves-synthetic.js';
 
 const loadK = (k) => (s) => { const b = mem(); save(b, s); return load(b, modulesAt(k), wavesAt(k)); };
@@ -47,10 +47,10 @@ test('test 23: a retiring module earns nothing, is not recommended and keeps its
   assert.deepEqual(checkRetiring(ret, []), []); assert.match(checkRetiring(ret, ['pm.perform']).join(), /bank/);
   assert.match(checkRetiring({ ...ret, id: 'pm.plan' }, []).join(), /only pm\.perform/); assert.match(checkRetiring({ ...ret, topics: [] }, []).join(), /topics/);
   assert.deepEqual(checkRetiring(mods.find((m) => m.id === 'pm.plan'), ['pm.plan']), []);
-  assert.deepEqual(MODULES.filter(isRetiring).map((m) => m.id), ['pm.perform']);
+  assert.deepEqual(MODULES.filter(isRetiring), []); // the last wave took pm.perform out
   // With the list from before wave 1 the titles are those of release 0. Now pm.perform counts for nothing, so the
   // same state earns no pm rank by itself (design 5.4); a title already stored is never lowered.
-  const frozen = MODULES.map((m) => (m.id === 'pm.perform' ? ENTRY : m));
+  const frozen = withPerform(MODULES);
   for (const [n, st] of [['before', BEFORE.state], ['v1', variant(1)], ['v2', variant(2)]]) {
     assert.deepEqual(['eng', 'pm', 'speak'].map((x) => titleFor(st, x, BEFORE.now, frozen)), [0, 1, 1], n);
     assert.deepEqual(['eng', 'pm', 'speak'].map((x) => titleFor(st, x, BEFORE.now)), [0, 0, 1], n);

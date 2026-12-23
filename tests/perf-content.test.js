@@ -7,7 +7,7 @@ import { MODULES, loadModule, loadBank, bankQuestionId } from '../src/content/co
 import { bankProblems } from '../src/content/courses/validatebank.js';
 import { lessonAlias, ALIAS_WAVES } from '../src/content/courses/aliases.js';
 import { checkLesson, retiringTier } from '../src/content/courses/validate.js';
-import { ENTRY } from './fixtures/pm-perform-at.js';
+import { ENTRY, pmPerformAt } from './fixtures/pm-perform-at.js';
 import { filmDataOf } from '../src/ui/film.js';
 import { aliasPinProblems } from './fixtures/perf-pins.js';
 import { BEFORE } from './fixtures/perf-gen.js';
@@ -66,15 +66,15 @@ test('pins: all sixteen old lessons are pinned, and the six existing pins are un
 });
 
 test('pins: the new pins match the live content of the old lessons', () => {
-  const meta = MODULES.find((m) => m.id === 'pm.perform');
-  assert.ok(meta);
+  // the last wave took pm.perform out: there is no old lesson left to check on its old id
+  assert.equal(MODULES.some((m) => m.id === 'pm.perform'), false);
   // A moved lesson is pinned on its new id (test 21); its count there is the pin plus the slots its wave appended.
   const moved = lessonAlias();
-  const APPENDED = { 'perf.kpis.steer': 1, 'perf.variation.signals': 4, 'perf.dashboards.board': 3, 'perf.rhythm.monthly': 1 };
+  const APPENDED = { 'perf.kpis.steer': 1, 'perf.variation.signals': 4, 'perf.dashboards.board': 3, 'perf.rhythm.monthly': 1, 'perf.conversation.dialogue': 2 };
   for (const id of Object.keys(pins)) {
     const to = moved[id];
-    if (!to) assert.equal(meta.questions[id], pins[id].questions, id);
-    else assert.equal(MODULES.find((m) => m.lessons.includes(to)).questions[to], pins[id].questions + (APPENDED[to] || 0), `${id} -> ${to}`);
+    assert.ok(to, `${id}: every old lesson has moved`);
+    assert.equal(MODULES.find((m) => m.lessons.includes(to)).questions[to], pins[id].questions + (APPENDED[to] || 0), `${id} -> ${to}`);
   }
 });
 
@@ -123,23 +123,12 @@ const namesMoved = (lessons, titles, subject) => {
   return { named, unplaced };
 };
 
-test('a waiting lesson that names a moved lesson by its title says it is in Performance', async () => {
-  // failing case first: since W5 no waiting lesson names a moved one, so the check proves itself on a made-up one
+test('a waiting lesson that names a moved lesson by its title says it is in Performance', () => {
+  // no lesson waits since the last wave; the check itself stays, for a wave that is taken back
   assert.equal(namesMoved([{ id: 'x', teach: ['Zie de les Titel.'] }], ['Titel'], 'Prestaties').unplaced.length, 1);
   assert.deepEqual(namesMoved([{ id: 'x', teach: ['Zie de les Titel in Prestaties.'] }], ['Titel'], 'Prestaties').unplaced, []);
-  const waiting = MODULES.find((m) => m.id === 'pm.perform');
-  for (const [lang, subject] of [['nl', 'Prestaties'], ['en', 'Performance']]) {
-    const moved = (await Promise.all(Object.values(lessonAlias()).map(async (id) => (await loadModule('perf', id.split('.').slice(0, 2).join('.'), lang)).lessons.find((l) => l.id === id).title)));
-    assert.deepEqual(namesMoved((await loadModule('pm', waiting.id, lang)).lessons, moved, subject).unplaced, [], lang);
-  }
-});
-
-// A lesson that says "the next lesson" needs a next lesson: when a wave takes the last ones out, the pointer has to go too (review W3).
-test('the last waiting lesson of pm.perform does not point to a next lesson', async () => {
-  for (const [lang, re] of [['nl', /\bvolgende les\b/i], ['en', /\bnext lesson\b/i]]) {
-    const last = (await loadModule('pm', 'pm.perform', lang)).lessons.at(-1);
-    for (const s of sentences(last)) assert.ok(!re.test(s), `${lang} ${last.id}: ${s}`);
-  }
+  assert.equal(pmPerformAt(new Set(ALIAS_WAVES.map((b) => b.wave))), null);
+  for (const lang of ['nl', 'en']) assert.equal(fs.existsSync(new URL(`../src/content/courses/pm/perform.${lang}.js`, import.meta.url)), false, lang);
 });
 
 test('no live perf lesson says an answer is in a module that is not open', async () => {
@@ -285,7 +274,7 @@ test('lint hint: no new hand-rolled lesson id prefix in src/core and src/ui', ()
 // W1: pm.perform retires and loses its topics. The lessons that wait in it keep the level of their old place.
 test('a retiring module: each waiting lesson keeps the level it was written for', () => {
   const { topics, lessons } = ENTRY;
-  const meta = MODULES.find((m) => m.id === 'pm.perform');
+  const meta = pmPerformAt(new Set([1])); // the retiring entry, as an app of wave 1 has it
   const worked = (tier) => ({ worked: tier < 3, faded: tier >= 3 });
   for (const id of lessons) {
     const tier = topics.map((t) => t.levels.indexOf(id)).find((i) => i >= 0) + 1;

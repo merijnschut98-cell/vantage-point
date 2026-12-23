@@ -7,6 +7,10 @@ import fs from 'node:fs';
 import { installFakeDom } from './fixtures/fakedom.js';
 installFakeDom();
 const { MODULES, isComing } = await import('../src/content/courses/index.js');
+// All eight modules are open since W7. The last one is put back to come, for this file only, so that the
+// screens' handling of a module still to come stays tested.
+const LAST = MODULES.find((m) => m.id === 'perf.conversation');
+Object.assign(LAST, { coming: true, comingTopics: LAST.topics.map(({ id, title }) => ({ id, title })), topics: [], lessons: [], questions: {}, parts: {} });
 const { mapFor } = await import('../src/content/courses/maps/index.js');
 const { mapSvg, subjectMap } = await import('../src/ui/subjectmap.js');
 const { courseHome, mapProgress, zoneGroups } = await import('../src/ui/coursehome.js');
@@ -18,7 +22,7 @@ const { pickableModules } = await import('../src/core/realweek.js');
 const sha = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
 const perf = mapFor('perf');
 const PERF = MODULES.filter((m) => m.subject === 'perf');
-const COMING = PERF.filter(isComing); // one; perf.data is open since D2, perf.kpis since W1, perf.goals since W2, perf.variation since W3, perf.dashboards since W4, perf.rhythm since W5, perf.behaviour since W6
+const COMING = PERF.filter(isComing); // the stand-in above; perf.data is open since D2, perf.kpis since W1, perf.goals since W2, perf.variation since W3, perf.dashboards since W4, perf.rhythm since W5, perf.behaviour since W6
 const TODAY = '2026-12-23';
 // perf.data as it will be once wired: live, with two lessons.
 const LIVE = ['perf.data.collect.basis', 'perf.data.trust.basis'];
@@ -33,8 +37,8 @@ test('the other maps are drawn byte for byte as before, in the film and in the a
   const pinned = {
     'eng nl null': ['00b5bdd3382b8664', '0cd36eaf993bb8e8'], 'eng nl phone': ['042be790ce593a8f', 'bd6ff65a588f77c2'],
     'eng en null': ['baf8feef028c28a0', '338ec294e2e0a8a8'], 'eng en phone': ['78654bbab08938a0', '4813865da2edd90f'],
-    // W1 to W6 changed only the counts in the app drawing of pm: pm.perform holds 2 lessons, its zone 66.
-    'pm nl phone': ['5ae4e8c76d074e34', 'f9bc8871a05bbc2a'], 'pm en phone': ['86819d7594b974f7', '4743b10c2aa75960'],
+    // W7 took the pm.perform place off the pm map and widened the four beside it.
+    'pm nl phone': ['5a50b6d1f0e26671', '2d98739bf0482db2'], 'pm en phone': ['993529fa38a76f2c', '659512dd9e196a43'],
   };
   for (const [key, [plain, app]] of Object.entries(pinned)) {
     const [s, lang, l] = key.split(' ');

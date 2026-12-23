@@ -41,3 +41,7 @@ export function pmPerformAt(shipped) {
   const lessons = rest.lessons.filter((l) => !gone.has(l));
   return { ...rest, retiring: true, lessons, questions: Object.fromEntries(lessons.map((l) => [l, rest.questions[l]])) };
 }
+
+// A module list of today with pm.perform back in it, as an app from before wave 7 has it.
+export const withPerform = (modules, entry = ENTRY) => (modules.some((m) => m.id === entry.id)
+  ? modules.map((m) => (m.id === entry.id ? entry : m)) : [...modules, entry]);
