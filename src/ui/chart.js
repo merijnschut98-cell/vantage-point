@@ -148,3 +148,8 @@ export function chartSvg(pic, lang, label) {
 // In a lesson: the drawing with the writer's alt text, and the numbers in a fold for everyone.
 export const chartFigure = (t, pic, lang, alt) => h('figure', { class: 'picture chart' }, chartSvg(pic, lang, alt),
   h('details', { class: 'chart-numbers' }, h('summary', {}, t('chartNumbers')), ...chartText(t, pic, lang).map((s) => h('p', { class: 'small' }, s))));
+// With a question: the drawing says only that the numbers follow, and they follow as text for a screen reader.
+export const questionChart = (t, q, lang) => (q.chartPic ? h('figure', { class: 'picture chart' }, chartSvg(q.chartPic, lang, t('chartInQuestion')),
+  h('div', { class: 'sr' }, ...chartText(t, q.chartPic, lang).map((s) => h('p', {}, s)))) : null);
+// After the answer: the same chart in a fold.
+export const chartAgain = (t, q, lang) => (q.chartPic ? h('details', { class: 'chart-numbers chart-again' }, h('summary', {}, t('chartAgain')), questionChart(t, q, lang)) : null);

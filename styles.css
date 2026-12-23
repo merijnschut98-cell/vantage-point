@@ -1782,6 +1782,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
    its Back and Next row with it, so chart text stays 12 px or more. */
 @media (max-width: 349px) { .reel-card:has(.chart) { padding-left: 8px; padding-right: 8px; } }
 .chart-numbers { margin: 8px auto 0; max-width: 340px; }
+.chart-again { font-weight: 400; } /* the back of a card writes its answer in bold */
 .chart-numbers > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--ink-2); font-size: var(--text-sm); }
 @media (forced-colors: active) {
   .ch-text { fill: CanvasText; }

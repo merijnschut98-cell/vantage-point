@@ -8,7 +8,8 @@ import { renderQuiz } from './quiz.js';
 import { guideSays } from './guide.js';
 import { celebration } from './flairui.js';
 import { progressBar } from './home.js';
-import { MODULES, topicsOf, loadBank, loadBlueprint, hasBank } from '../content/courses/index.js';
+import { hasChart, withCharts } from '../core/chart.js';
+import { MODULES, topicsOf, loadBank, loadPictures, loadBlueprint, hasBank } from '../content/courses/index.js';
 import {
   EXTRA_SIZE, extraAvailable, generateExtra, readSets, saveSet, setKey, addFlag, applyExtra, extraScore,
 } from '../core/testgen.js';
@@ -152,8 +153,10 @@ export function renderTest(app, params, root) {
   const draw = () => Promise.all([
     app.openModule(subject, moduleId),
     (app.loadBank || loadBank)(moduleId, app.lang, bankFails),
-  ]).then(([mod, bank]) => {
-    drawn = composeTest(spec, testPool(meta, mod.lessons, bank), { attempt: rec ? rec.attempts : 0, lastIds: rec ? rec.items : [] });
+  ]).then(async ([mod, bank]) => {
+    const pool = testPool(meta, mod.lessons, bank);
+    const pictures = pool.some(hasChart) ? await (app.loadPictures || loadPictures)(moduleId, bankFails) : {};
+    drawn = composeTest(spec, withCharts(pool, pictures), { attempt: rec ? rec.attempts : 0, lastIds: rec ? rec.items : [] });
     intro.textContent = introText(drawn.length);
     return drawn;
   });

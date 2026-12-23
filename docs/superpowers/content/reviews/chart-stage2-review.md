@@ -131,3 +131,83 @@ test('a lesson with a chart only in a question loads the picture file', () => {
   assert.match(readFileSync(new URL('../src/ui/lesson.js', import.meta.url), 'utf8'), /\(lesson\.practice \|\| \[\]\)\.some\(hasChart\) \? loadPictures\(/);
 });
 ```
+
+
+## Re-review 1 (fdf4b186, 23 Dec)
+
+**Ready to merge.** 0 Critical, 0 Important, 3 Minor open. None of them blocks the merge.
+
+### What was checked
+
+- **I1 is fixed.** Played in Chromium at 320x640, in a copy, with and without the new line: a reel lesson with two long questions without a chart, a typed gap, two chart questions and a short one, then the repeat series. Each time the back was scrolled to its end first.
+  - Without the line, the next question's text started 28 to 637 px above the top of the card, also for questions without a chart. With it, every next choice question opens at its top, after a tap, a swipe, the arrow key and Enter on Verder, and with reduced motion.
+  - The back still opens at its top with focus on its title.
+  - The reset does not move focus. After Verder by tap or Enter, focus falls to the page body. That is the same without the line, so it is older than this commit (see R2).
+  - A typed gap takes focus itself and scrolls to its field when the stem is longer than the card. No gap question in the content is typed (182 of 182 have choices), so nothing to do.
+- **I2 is fixed**, with one weak spot (R1). The scroll test checks behaviour: it fails when the line is taken out.
+- **Validator.** No false alarm: the validator passes on the merged tree. No live chart exists yet, so the id rule was also run on the 17 picture drafts in `docs/superpowers/content/drafts`: 0 errors. The texts are clear and name the option or the id.
+- **Merge.** `git merge-tree` with `claude/improvisation-practice-game-voon91` is clean (tree b5f44b63).
+
+### Open
+
+**R1 (Minor). Two new tests read the source text and break under a harmless refactor.** `tests/chartguards.test.js:46` and `:66-68` match the exact wording of `validatebank.js` and `lesson.js`. (The appendix of this review proposed them, so this is not the author's fault.) Replacement, run in a copy: all 9 pass, and each of the two new ones fails when its `loadPictures` call is taken out. Delete line 46 and the last test, delete the `readFileSync` import, add `bankProblems` to the import from `validatebank.js`, and add:
+
+```js
+import { MODULES, loadPictures, normaliseModule } from '../src/content/courses/index.js';
+import { LESSON_ID, sampleModule } from './fixtures/micro-sample.js';
+// after the import of renderFlashQuiz:
+const { renderLesson } = await import('../src/ui/lesson.js');
+
+test('the bank command reads the picture file of the module', async () => {
+  const id = 'eng.power';
+  const pics = await loadPictures(id);
+  const files = await Promise.all(['en', 'nl'].map(async (l) => (await import(`../src/content/courses/banks/${id}.${l}.js`)).default));
+  const items = files.map((f) => f.items.find((x) => !x.kind || x.kind === 'mc'));
+  pics[`${id}.guard`] = CHARTS.mislead;
+  for (const x of items) x.chart = `${id}.guard`;
+  try {
+    assert.deepEqual((await bankProblems(MODULES.find((m) => m.id === id))).filter((e) => e.includes('is not a chart in the module')), []);
+  } finally { delete pics[`${id}.guard`]; for (const x of items) delete x.chart; }
+});
+test('a lesson with a chart only in a question loads the picture file', async () => {
+  const id = 'eng.power';
+  const pics = await loadPictures(id);
+  pics[`${id}.guard`] = CHARTS.fore;
+  const mod = normaliseModule(sampleModule('nl', (l) => { delete l.pre; l.practice[0].chart = `${id}.guard`; l.parts[0].ask = ['c0']; }));
+  const app = { t: translator('nl'), lang: 'nl', state: defaultState(), navSeq: 1, today: () => '2026-12-22', go() {}, setSubject() {}, setState(s) { this.state = s; }, openModule: async () => mod, openModuleTerms: async () => mod, startSayIt() {} };
+  const root = document.createElement('div');
+  const stop = renderLesson(app, { subject: 'eng', moduleId: id, lessonId: LESSON_ID }, root);
+  try {
+    await new Promise((r) => setTimeout(r, 50));
+    for (let i = 0; i < 6 && !root.querySelector('.quiz-card'); i += 1) [...root.querySelectorAll('.btn-primary')].at(-1).click();
+    assert.ok(root.querySelector('.quiz-card svg.chart-svg'), 'the question is asked, with its chart');
+  } finally { delete pics[`${id}.guard`]; if (typeof stop === 'function') stop(); }
+});
+```
+
+**R2 (Minor, older than this commit). After Verder, a keyboard or screen reader user is on the page body, and the new question is not announced.** The Verder button is hidden while it has focus; the next Tab usually leaves the page. For a separate task, not for this merge. Proposal, not tried: in `next()` in `src/ui/flashquiz.js`, after `fire(onFace, { face: 'front' });`:
+
+```js
+const a = typeof document !== 'undefined' ? document.activeElement : null;
+const head = host.querySelector('.quiz-q');
+if (head && typeof head.focus === 'function' && (!a || a === document.body || a.closest?.('[hidden]'))) { head.setAttribute('tabindex', '-1'); head.focus({ preventScroll: true }); }
+```
+
+**R3 (Minor, older than this commit). A part with only chart questions breaks when the picture file does not load.** In the lesson flow outside the reel, `renderQuiz` then gets an empty list and throws ("Cannot use 'in' operator to search for 'guess' in undefined"; seen in a test with the load taken out). No content does this yet. The second writing rule below prevents it.
+
+### Decision on the large chart: a writing rule, no code
+
+The height comes from the number of panels, so code cannot solve it. Measured at 320 px: one panel 201 to 259 px, two panels with two bars each 205 px, four small panels A to D 260 px. Those leave the first option on the screen. Two line panels are 382 px, three panels 378 to 595 px, six small ones 370 px; the options then start below the screen. Moving the instruction above the chart would save one line and leave the scrolling.
+
+Add to `docs/superpowers/content/writing-checklist.md`, at the end of the list "Lessons with charts":
+
+```
+18. **A chart in a question is small:** one panel, or two panels with at most two bars each, or the four small panels A to D (`small: true`). Three panels, or two panels with lines or columns, belong in the lesson text; for a question, take the one panel that it is about.
+19. **Every part of a lesson has at least one question without a chart,** so the part still works when the chart does not load.
+```
+
+In rule 8 of that list, after the merge, replace "Until charts work inside questions, the stem gives the numbers itself." with "The question names its chart with `chart: '<moduleId>.<name>'`."
+
+### Not checked
+
+A real phone, Safari, a real screen reader. The author's green runs (`npm test`, e2e) were not repeated.

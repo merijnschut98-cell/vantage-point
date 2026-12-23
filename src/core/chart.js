@@ -1,6 +1,8 @@
 // The chart format (kind: 'chart' in a module's picture file): its limits, what is wrong with a chart, and the chart
 // in words. Pure: no DOM. src/ui/chart.js draws it. Design: docs/superpowers/specs/2026-12-22-chart-component-design.md
 import { fmtFixed } from './numfmt.js';
+import { kindOf } from './questionkinds.js';
+import { containsAnswer } from './hint.js';
 
 export const TYPES = ['line', 'bars', 'columns', 'dots'];
 export const LOOKS = ['solid', 'outline', 'hatched', 'light']; // actual, plan, forecast, last year
@@ -231,3 +233,37 @@ export function chartText(t, pic, lang) {
     ].join(' ');
   })];
 }
+
+// ---- Charts in questions: a question names its chart by id, `chart: '<moduleId>.<name>'` ----
+export const hasChart = (q) => !!q && 'chart' in q;
+const LETTER = /^[A-D]$/;
+// Options that are the letters of panels keep their order in the repeat series.
+export const lettered = (q) => hasChart(q) && Array.isArray(q.options) && q.options.some((o) => LETTER.test(o));
+// Puts the chart itself on the question as chartPic. A question whose chart is not there is left out: it cannot be answered.
+export const withCharts = (questions, pictures) => questions
+  .filter((q) => !hasChart(q) || ((pictures || {})[q.chart] || {}).kind === 'chart')
+  .map((q) => (hasChart(q) ? { ...q, chartPic: pictures[q.chart] } : q));
+
+export function checkChartQuestion(q, pictures, lang, at, errs) {
+  if (!hasChart(q)) return;
+  const pic = pictures && typeof q.chart === 'string' ? pictures[q.chart] : null;
+  if (!pic || pic.kind !== 'chart') { errs.push(`${at}: chart ${JSON.stringify(q.chart)} is not a chart in the module's picture file`); return; }
+  const kind = kindOf(q);
+  if (kind === 'num' || kind === 'gap') errs.push(`${at}: a ${kind} question may not have a chart`);
+  const bad = [];
+  checkChart(pic, q.chart, bad);
+  if (bad.length) return; // reported with the picture file
+  for (const o of [...(q.options || []), ...(q.pairs || []).flat()]) if (/^(chart|grafiek|panel|paneel) [A-Z]$/i.test(o)) errs.push(`${at}: write option "${o}" as the letter alone`);
+  const letters = [...(q.options || []), ...(q.pairs || []).map((p) => p[0])].filter((o) => LETTER.test(o));
+  const names = pic.panels ? pic.panels.map((p) => p.title[lang]) : [];
+  for (const o of letters) if (!names.includes(o)) errs.push(`${at}: option ${o} has no panel titled ${o}`);
+  if (letters.length) for (const n of names.filter((x) => LETTER.test(x))) if (!letters.includes(n)) errs.push(`${at}: panel ${n} is not an option`);
+  const inOrder = (xs) => xs.join() === [...xs].sort().join();
+  if (letters.length && !(inOrder(letters) && inOrder(names.filter((n) => LETTER.test(n))))) errs.push(`${at}: the letters go in order, in the options and in the panels`);
+  // A right option may not stand in a title or a mark. A letter is left out: it names a panel, and "a" is also a word.
+  const right = (kind === 'all' ? q.answers || [] : [q.answer]).filter((a) => !(letters.length && LETTER.test(a)));
+  const said = [pic.title[lang], ...(pic.panels || []).map((p) => p.title[lang]), ...panelsOf(pic).flatMap((p) => (p.marks || []).map((m) => m.label[lang]))];
+  for (const s of said) if (right.some((answer) => containsAnswer({ kind: 'mc', answer }, s))) errs.push(`${at}: "${s}" in the chart gives the answer away`);
+}
+// The value rows of a chart, to see whether a test chart reuses those of a lesson.
+export const chartValues = (pic) => panelsOf(pic).flatMap((p) => p.series.map((s) => JSON.stringify(s.values)));
