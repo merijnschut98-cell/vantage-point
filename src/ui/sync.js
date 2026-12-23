@@ -141,7 +141,7 @@ export function syncSection(app, now = Date.now, tick = setInterval) {
         onclick: async (e) => {
           e.currentTarget.disabled = true;
           note.textContent = t('syncSending');
-          const res = await app.startSync();
+          const res = await app.startSync({ fresh: true });
           note.textContent = res.ok ? t('syncLast', timeFmt(app.lang, Date.now())) : t('syncFailed');
         },
       }, t('syncNow')),

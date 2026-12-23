@@ -260,3 +260,13 @@ test('turning sync off forgets a code asked for earlier, so the email form shows
   assert.deepEqual(rec.goCalls, ['settings']);
   assert.equal(syncSection(app, () => NOW, tick).querySelectorAll('[type="email"]').length, 1);
 });
+
+test('Sync now asks for a sync of its own, not one that started before the tap', async () => {
+  const { app } = mkApp({ settings: { syncOn: true, syncEmail: 'me@example.com' } });
+  const asked = [];
+  app.startSync = async (opts) => { asked.push(opts); return { ok: true }; };
+  const card = syncSection(app, () => NOW, tick);
+  card.querySelectorAll('button').item(0).click();
+  await flush();
+  assert.deepEqual(asked, [{ fresh: true }]);
+});

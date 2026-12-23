@@ -489,3 +489,22 @@ test('a leave answered after a later sync does not set the updated_at back', asy
   assert.deepEqual(rounds(d.server.row.state), [1, 3]);
 });
 
+
+test('a change while a sync is writing gets a sync of its own', async () => {
+  let state = { ...defaultState() };
+  let due; let release; const sent = [];
+  const cloud = {
+    pull: async () => ({ ok: true, state: null, rev: 'r' }),
+    push: async (s) => { sent.push(s.xp); if (sent.length === 1) await new Promise((r) => { release = r; }); return { ok: true, written: true, rev: 'r' }; },
+  };
+  const syncer = createSyncer({ cloud, getState: () => state, setState: (s) => { state = s; }, schedule: (f) => { due = f; return 1; }, cancel: () => {} });
+  const first = syncer.syncNow();
+  await new Promise((r) => { setImmediate(r); });
+  state = { ...state, xp: 7 };
+  syncer.changed();
+  const second = due();
+  release();
+  await first;
+  await second;
+  assert.deepEqual(sent, [0, 7]);
+});
