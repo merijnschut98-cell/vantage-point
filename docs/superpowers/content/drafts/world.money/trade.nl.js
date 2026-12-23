@@ -205,7 +205,7 @@ export default {
           id: 'reason',
           title: 'Voor en tegen',
           teach: [
-            'Een tarief kan bedoeld zijn om eigen banen te beschermen, om de staatskas te vullen of om te reageren op steun van een ander land aan zijn bedrijven. In 2024 zette de EU extra heffingen tot ruim 35 procent op elektrische auto’s uit China, bovenop het gewone invoerrecht.\n\nDe Commissie zegt na onderzoek dat oneerlijke subsidies Europese makers bedreigen. China vindt het onderzoek in strijd met de regels van de WTO, de wereldhandelsorganisatie, en noemt het protectionisme onder het mom van eerlijke concurrentie.',
+            'Een tarief kan eigen banen beschermen, de staatskas vullen of antwoorden op steun van een ander land aan zijn bedrijven. In 2024 zette de EU extra heffingen tot ruim 35 procent op elektrische auto’s uit China, bovenop het gewone invoerrecht.\n\nDe Commissie zegt na onderzoek dat oneerlijke subsidies Europese makers bedreigen. China vindt het onderzoek in strijd met de regels van de wereldhandelsorganisatie en noemt het protectionisme, vermomd als eerlijke concurrentie.',
           ],
           why: ['Een heffing maakt de buitenlandse aanbieder duurder. Dat helpt eigen makers, maar kopers betalen meer en de ander kan terugslaan.'],
           simpler: ['Een dorpsbakker krijgt een hek voor de concurrent van buiten. Hij houdt zijn klanten, de klanten betalen meer brood, en de andere stad zet een hek terug.'],

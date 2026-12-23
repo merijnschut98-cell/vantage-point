@@ -205,7 +205,7 @@ export default {
           id: 'reason',
           title: 'For and against',
           teach: [
-            'A tariff can be meant to protect jobs at home, to raise money for the treasury or to answer another country’s support for its firms. In 2024 the EU put extra duties of up to more than 35 percent on electric cars from China, on top of the ordinary import duty.\n\nThe Commission says its investigation showed that unfair subsidies threaten European makers. China holds that the probe breaks the rules of the World Trade Organization and calls it protectionism dressed up as fair competition.',
+            'A tariff can protect jobs at home, fill the treasury or answer another country’s support for its firms. In 2024 the EU put extra duties of up to more than 35 percent on electric cars from China, on top of the ordinary import duty.\n\nThe Commission says its investigation showed that unfair subsidies threaten European makers. China holds that the probe breaks the rules of the World Trade Organization and calls it protectionism dressed up as fair competition.',
           ],
           why: ['A charge makes the foreign supplier dearer. That helps home producers, but buyers pay more and the other side may hit back.'],
           simpler: ['A village baker gets a fence against the rival from outside. He keeps his customers, they pay more for bread, and the other town puts up a fence in return.'],
