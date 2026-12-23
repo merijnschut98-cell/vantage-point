@@ -395,7 +395,7 @@ export default {
           id: 'keep',
           title: 'Drie dingen blijven staan',
           teach: [
-            'Hoe kort ook, drie dingen schrap je niet. Gevaar: kan iemand gewond raken, dan zeg je dat als losse zin, meteen, ook tegen de leidinggevende op de vloer.\n\nOok je besluitvraag blijft: wat je van de ander nodig hebt. En je voorbehoud bij cijfers, die van jezelf: “Dit is op zes metingen.” Dat rijtje van drie komt uit de praktijk, niet uit onderzoek.',
+            'Hoe kort ook, drie dingen schrap je niet. Gevaar: kan iemand gewond raken, dan zeg je dat als losse zin, meteen, ook tegen de leidinggevende op de vloer.\n\nOok je besluitvraag blijft: wat je van de ander nodig hebt. Net als je voorbehoud bij cijfers: “Dit is op zes metingen.” Dat rijtje van drie komt uit de praktijk, niet uit onderzoek.',
           ],
           why: [
             'Wat je hier weglaat, merkt de ander pas als hij al iets gedaan heeft. Bij gevaar kan er dan iemand gewond zijn.',
@@ -584,7 +584,7 @@ export default {
           id: 'name',
           title: 'Zeg wat je weglaat',
           teach: [
-            'Je hoeft niet alles te vertellen om eerlijk te zijn. Zeg in drie korte stukken wat je nu niet vertelt, waarom niet, en wanneer de ander het hoort. Dat heet hier open weglaten.\n\n“Bij de avonddienst speelt nog iets. Ik wil het eerst met hen nalopen. Donderdag hoort u het.” Wat iemand je in vertrouwen zei, geef je niet door zonder te vragen.',
+            'Je hoeft niet alles te vertellen om eerlijk te zijn. Zeg in drie korte stukken wat je nu niet vertelt, waarom niet, en wanneer de ander het hoort. Dat noemen we hier open weglaten.\n\n“Bij de avonddienst speelt nog iets. Ik wil het eerst met hen nalopen. Donderdag hoort u het.” Wat iemand je in vertrouwen zei, geef je niet door zonder te vragen.',
           ],
           why: [
             'Wie weet dat er nog iets komt en wanneer, beslist niet op een half beeld en hoeft later niet te vermoeden dat je iets verborg.',
@@ -1634,7 +1634,7 @@ export default {
           id: 'own',
           title: 'Zoek je eigen woord',
           teach: [
-            'Veel mensen hebben een paar vaste woorden. Bij de een is het ‘eigenlijk’, bij de ander ‘toch?’. Zelf hoor je ze nauwelijks, omdat ze automatisch komen.\n\nZo’n vast woord is je gewoontewoord. Neem daarom één woord tegelijk: zoek in een opname wat het vaakst terugkomt en werk deze week daaraan. Dit is praktijkervaring, geen onderzocht recept.',
+            'Veel mensen hebben een paar vaste woorden. Bij de een is het ‘eigenlijk’, bij de ander ‘toch?’. Je eigen gewoontewoord hoor je nauwelijks, omdat het vanzelf komt.\n\nNeem daarom één woord tegelijk: zoek in een opname wat het vaakst terugkomt en werk deze week daaraan. Dit is praktijkervaring, geen onderzocht recept.',
           ],
           why: ['Op één gewoonte letten lukt terwijl je praat. Alles tegelijk bewaken kost zoveel aandacht dat je je punt kwijtraakt.'],
           ask: ['r0'],
@@ -2064,7 +2064,7 @@ export default {
           id: 'share',
           title: 'Eerst iets wat echt klopt',
           teach: [
-            'De eerste zin is geen beleefd opstapje. Zeg iets wat je echt begrijpt of deelt, zoals een gedeeld doel: “Je wilt dat de wachttijd omlaag gaat.” Vind je niets om het mee eens te zijn, vat dan samen wat hij wil.\n\nIn een online experiment kregen sommige schrijvers tips, zoals: toon begrip en zoek iets waar je het mee eens bent. Lezers met een andere mening vonden hun reacties overtuigender (Yeomans en collega’s, 2020). Het ging over maatschappelijke kwesties. De stap naar je werk is onze stap.',
+            'De eerste zin is geen beleefd opstapje. Zeg iets wat je echt begrijpt of deelt, zoals een gedeeld doel: “Je wilt dat de wachttijd omlaag gaat. Ik ook.” Vind je niets om het mee eens te zijn, vat dan samen wat hij wil.\n\nIn een online experiment kregen sommige schrijvers tips, zoals: toon begrip en zoek iets waar je het mee eens bent. Lezers met een andere mening vonden hun reacties overtuigender (Yeomans en collega’s, 2020). Het ging over maatschappelijke kwesties. De stap naar je werk is onze stap.',
           ],
           why: [
             'Een doel deel je vaak wel, ook als je de aanpak anders ziet. Dan gaat het verschil over de weg ernaartoe, en niet over wie van jullie gelijk heeft.',
@@ -2082,7 +2082,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Dit voorbeeld is verzonnen. Samira wil vanaf morgen elke operator een checklist laten invullen.\n\nEerste idee: “Ja, maar ze hebben al zoveel formulieren.”\n\nZin één, wat klopt: “Je wilt dat we fouten zien voordat de klant ze ziet, en dat wil ik ook.”\nZin twee, jouw kijk: “Ik zou eerst een ochtend meekijken, want ik weet nog niet bij welke stap het misgaat.”\n\nDan stil. Samira vraagt: “Hoe lang heb je nodig?” Nu praten jullie over de aanpak.',
+            text: 'Dit voorbeeld is verzonnen. Samira wil vanaf morgen elke operator een checklist laten invullen.\n\nEerste idee: “Ja, maar ze hebben al zoveel formulieren.”\n\nZin één, wat klopt: “Je wilt dat we fouten zien voordat de klant ze ziet. Ik ook.”\nZin twee, jouw kijk: “Ik zou eerst een ochtend meekijken, want ik weet nog niet bij welke stap het misgaat.”\n\nDan stil. Samira vraagt: “Hoe lang heb je nodig?” Nu praten jullie over de aanpak.',
           },
           ask: ['r2'],
         },
@@ -2241,7 +2241,7 @@ export default {
           id: 'four',
           title: 'Vier zinnen',
           teach: [
-            'Situatie, gedrag, effect, verzoek: één zin per stuk, in gewone woorden.\n\nSituatie, gedrag en impact samen heten SBI, uitgelegd in Projecten, in de les “Feedback die aankomt”. Hier zeg je het hardop, met een verzoek als vierde zin. Snap je niet waarom hij het deed, vraag dat dan eerst.\n\nHet lijkt op ‘wat ik zie, denk en wil’ uit de les “Zacht, hard of helder”. Het verschil: je noemt eerst het moment, zodat de ander weet waarover het gaat.',
+            'Feedback past in vier gewone zinnen: situatie, gedrag, effect en verzoek.\n\nDe eerste drie ken je misschien als SBI, met ‘impact’ voor het effect. Dat staat in Projecten, in de les “Feedback die aankomt”. Hier zeg je het hardop, met een verzoek als vierde zin. Snap je niet waarom hij het deed, vraag dat dan eerst.\n\nHet lijkt op ‘wat ik zie, denk en wil’ uit de les “Zacht, hard of helder”. Het verschil: je noemt eerst het moment, zodat de ander weet waarover het gaat.',
           ],
           why: [
             'Met vier vaste plekken hoef je onder spanning niet te zoeken, en je merkt zelf wanneer er een vijfde zin bij sluipt.',
@@ -2252,7 +2252,7 @@ export default {
           id: 'saw',
           title: 'Blijf bij wat je zag',
           teach: [
-            'De zin over waarneembaar gedrag bevat wat een camera had gezien of gehoord: “Je kwam om tien over zeven.” Niet “je bent slordig” of “het boeit je niet”.\n\nKluger en DeNisi (1996) legden veel studies naar feedback naast elkaar, uit het lab en van het werk. Gemiddeld hielp feedback, maar in ruim een derde van de gevallen werd de prestatie slechter. Het werkte minder goed als de aandacht van de taak naar de persoon verschoof. Dat dit ook voor jouw gesprek geldt, is onze stap.',
+            'Waarneembaar gedrag is wat een camera had gezien of gehoord: “Je kwam om tien over zeven.” Niet “je bent slordig” of “het boeit je niet”.\n\nKluger en DeNisi (1996) legden veel studies naar feedback naast elkaar, uit het lab en van het werk. Gemiddeld hielp feedback, maar in ruim een derde van de gevallen werd de prestatie slechter. Het werkte minder goed als de aandacht van de taak naar de persoon verschoof. Dat dit ook voor jouw gesprek geldt, is onze stap.',
           ],
           why: [
             'Aan gedrag kan hij iets doen. Bij een oordeel over wie hij is, gaat zijn aandacht naar zichzelf verdedigen en blijft alles zoals het was.',
@@ -2297,7 +2297,7 @@ export default {
           id: 'real',
           title: 'Nu over een A3',
           teach: [
-            'Nu een ronde Echte situaties: de A3 van je collega springt meteen naar een oplossing, en hij moet hem nog presenteren.\n\nZeg je vier zinnen. Situatie: toen je zijn A3 las. Gedrag: wat hij er wel en niet op zette. Effect: wat jij daardoor niet kon volgen. Verzoek: één ding, met een tijd.',
+            'Nu een oefenronde: de A3 van je collega springt meteen naar een oplossing, en hij moet hem nog presenteren.\n\nZeg je vier zinnen. Situatie: toen je zijn A3 las. Gedrag: wat hij er wel en niet op zette. Effect: wat jij daardoor niet kon volgen. Verzoek: één ding, met een tijd.',
           ],
           why: [
             'Werk op papier lijkt veiliger om te bespreken dan gedrag. Toch is “je analyse deugt niet” net zo goed een oordeel als “je bent slordig”.',
@@ -2457,7 +2457,7 @@ export default {
           id: 'switch',
           title: 'Wisselen als het niet werkt',
           teach: [
-            'Werkt je keuze niet, wissel dan en zeg dat erbij: openlijk wisselen.\n\nJe vroeg, en het blijft stil of draait rond: “Ik zeg nu gewoon wat ik zie.”\nJe zei het, en hij gaat zich verdedigen: “Misschien mis ik iets. Wat heb jij gezien?”',
+            'Werkt je keuze niet? Dan helpt openlijk wisselen: je doet het anders en zegt dat erbij.\n\nJe vroeg, en het blijft stil of draait rond: “Ik zeg nu gewoon wat ik zie.”\nJe zei het, en hij gaat zich verdedigen: “Misschien mis ik iets. Wat heb jij gezien?”',
           ],
           why: [
             'Zeg je hardop dat je wisselt, dan voelt het niet als een strikvraag die alsnog op jouw mening uitloopt.',
@@ -2631,7 +2631,7 @@ export default {
           id: 'first',
           title: 'Het nieuws voorop',
           teach: [
-            'Bij slecht nieuws wil je eerst uitleggen. Draai het om, nieuws voorop: eerst wat er verandert, dan pas waarom. “De meting van vorige week kunnen we niet gebruiken.”\n\nTwee Amerikaanse onderzoekers legden 145 mensen bedachte slechte berichten voor, telkens in twee versies. De meesten hechtten het meest aan duidelijk en direct (Manning en Amare, 2017). Ze stelden zich het nieuws alleen voor. De stap naar jouw gesprek is onze stap.\n\nVroeg melden staat in Projecten, in de les “Eerlijke status”.',
+            'Bij slecht nieuws wil je eerst uitleggen. Draai het om en zet het nieuws voorop: eerst wat er verandert, dan pas waarom. “De meting van vorige week kunnen we niet gebruiken.”\n\nTwee Amerikaanse onderzoekers legden 145 mensen bedachte slechte berichten voor, telkens in twee versies. De meesten hechtten het meest aan duidelijk en direct (Manning en Amare, 2017). Ze stelden zich het nieuws alleen voor. De stap naar jouw gesprek is onze stap.\n\nVroeg melden staat in Projecten, in de les “Eerlijke status”.',
           ],
           why: [
             'Tijdens een aanloop voelt de ander dat er iets komt en gaat hij raden. Hij luistert dan waar het heen gaat, niet naar wat je uitlegt.',
