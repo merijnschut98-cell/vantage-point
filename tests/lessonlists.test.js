@@ -94,7 +94,8 @@ test('lists: no live text has "• " lines where the screen would run them toget
       }
     }
   }
-  assert.ok(lists >= 6, `perf.data has its lists (${lists})`);
+  // after a rollback of R1 (plan 3.3) perf.data is coming again and no live module has a list
+  if (!MODULES.find((m) => m.id === 'perf.data').coming) assert.ok(lists >= 6, `perf.data has its lists (${lists})`);
 });
 
 test('lists: the reel never cuts a long block inside a list item', () => {
@@ -108,6 +109,11 @@ test('lists: the reel never cuts a long block inside a list item', () => {
 test('lists: the list is styled from the tokens', () => {
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   assert.match(css, /\.text-list\s*\{[^}]*padding-left:\s*var\(--space-/);
+});
+
+test('lists: a single line break without "• " (steps, checks, rows of a file) is a line break on the screen', () => {
+  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(css, /\.teach-text p\s*\{[^}]*white-space:\s*pre-line/);
 });
 
 test('lists: the paragraphs and terms of a text without a list are the same as before', () => {
