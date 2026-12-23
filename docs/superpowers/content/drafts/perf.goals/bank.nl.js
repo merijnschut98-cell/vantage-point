@@ -65,12 +65,12 @@ export default {
       },
       q: 'Een schadeteam handelt gemiddeld 71% van de claims binnen vijf dagen af; de beste weken waren 78 tot 80%. Het team stelt als doel 68% voor. Wat doe je als manager?',
       options: [
-        'Vragen hoe ze op 68% komen, en wat de weken van 78 tot 80% anders maakte',
+        'Vragen waarom 68%, en wat de beste weken anders maakte',
         'Zelf 85% vaststellen, want de ambitie hoort bij de manager',
         'Vragen wat het team nodig heeft om de 68% zeker te halen',
         'Vragen of iedereen erachter staat, en dan de 68% aannemen'
       ],
-      answer: 'Vragen hoe ze op 68% komen, en wat de weken van 78 tot 80% anders maakte',
+      answer: 'Vragen waarom 68%, en wat de beste weken anders maakte',
       why: 'Een voorstel onder de eigen beste weken vraag je na. De beste weken laten zien wat kan; vragen wat toen werkte, levert een geloofwaardig doel en een methode op. Mensen verdedigen wat ze zelf stellen, maar de ambitie blijft van jou.'
     },
     {
