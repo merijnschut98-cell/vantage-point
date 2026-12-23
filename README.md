@@ -32,10 +32,12 @@ No build step. Plain ES modules, a service worker for offline use.
 npm test                                   # unit tests (node --test)
 node src/content/courses/validate.js       # content checks
 npm run serve                              # http://localhost:8080; an edit shows after a reload of the home screen (the new version installs, then the page reloads once).
-node e2e/smoke.mjs                         # Playwright end-to-end smoke test
+node e2e/smoke.mjs                         # Playwright end-to-end smoke test, all of it, in parallel (about 10 minutes)
+E2E_SET=app node e2e/smoke.mjs             # only the steps through the app (about 3 minutes)
+E2E_ONLY=offline node e2e/smoke.mjs        # only the steps whose name or group contains "offline"
 node e2e/micro.mjs                         # micro lessons at phone widths
 ```
 
-When you ship changes to cached files, bump `CACHE` in `sw.js`. Every file the app loads must be listed in the `SHELL` array in `sw.js` (a test enforces this). Content is in `src/content/courses/`; films are in `src/content/courses/films/` with the videos on Supabase Storage.
+When you ship changes to cached files, bump `CACHE` in `sw.js`. Every file the app loads must be listed in the `SHELL` array in `sw.js` (a test enforces this). Content is in `src/content/courses/`; films are in `src/content/courses/films/` with the videos in a Cloudflare R2 bucket.
 
 Design, plans and decisions: `docs/superpowers/`.

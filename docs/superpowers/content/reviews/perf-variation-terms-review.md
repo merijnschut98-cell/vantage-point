@@ -45,3 +45,35 @@ Scope: every place where a term of the module opens (nl and en), and the term hi
 - **en** signal.en.js, signals, recall 4, own hint
   - Old: `q: 'You calculate natural process limits from a team’s weekly data. What do those limits tell you about the process?',`
   - New: `q: 'You calculate natural process limits from a team’s weekly data. What do those limits tell you about the process?', hint: 'Think of the difference between what a process does and what you want from it.',`
+
+## Re-review 2
+
+Second review, 23 Dec 2026. This section is the complete final list. 6 replacements accepted unchanged, 1 changed (the nl definition of Reeks), 4 dropped (the "laten tonen" rewordings) and replaced by 2 new ones: the term Laten becomes "Bewust laten". That also stops it opening in the question stems boardcompare practice and culture practice, which the four rewordings did not reach. The definition no longer starts with "Bewust", so the term question does not give itself away.
+
+- **nl** signal.nl.js, signals, terms
+  - Old: `term: 'Bovengrens',`
+  - New: `term: 'Bovengrens van het bewegend bereik',`
+- **nl** decide.nl.js, react, terms
+  - Old: `{ term: 'Laten', def: 'Bewust niets veranderen en zeggen wanneer je weer kijkt.'`
+  - New: `{ term: 'Bewust laten', def: 'Niets veranderen, als keuze, en zeggen wanneer je weer kijkt.'`
+- **nl** decide.nl.js, react, three, teach
+  - Old: `Laten: je verandert niets.`
+  - New: `Bewust laten: je verandert niets.`
+- **nl** signal.nl.js, readchart, terms
+  - Old: `def: 'Een aantal weken op rij aan dezelfde kant van het gemiddelde.'`
+  - New: `def: 'Zoveel weken op rij aan dezelfde kant van de middellijn dat het een signaal is.'`
+- **en** signal.en.js, readchart, teach
+  - Old: `eight weeks in a row on the same side of the average is a signal too`
+  - New: `a long run, eight weeks on one side of the average, is a signal too`
+- **en** bank.en.js, b5, source quote
+  - Old: `'eight weeks in a row on the same side of the average is a signal too'`
+  - New: `'a long run, eight weeks on one side of the average, is a signal too'`
+- **en** signal.en.js, readchart, terms
+  - Old: `term: 'Run', def: 'A number of weeks in a row on the same side of the average.'`
+  - New: `term: 'Long run', def: 'Enough weeks in a row on the same side of the middle line to be a signal.'`
+- **nl** signal.nl.js, signals, recall 4, own hint
+  - Old: `q: 'Je berekent natuurlijke procesgrenzen uit de weekdata van een team. Wat vertellen die grenzen je over het proces?',`
+  - New: `q: 'Je berekent natuurlijke procesgrenzen uit de weekdata van een team. Wat vertellen die grenzen je over het proces?', hint: 'Denk aan het verschil tussen wat een proces doet en wat je ervan wilt.',`
+- **en** signal.en.js, signals, recall 4, own hint
+  - Old: `q: 'You calculate natural process limits from a team’s weekly data. What do those limits tell you about the process?',`
+  - New: `q: 'You calculate natural process limits from a team’s weekly data. What do those limits tell you about the process?', hint: 'Think of the difference between what a process does and what you want from it.',`

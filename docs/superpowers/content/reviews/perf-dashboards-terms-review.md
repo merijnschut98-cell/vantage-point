@@ -29,3 +29,26 @@ Scope: every place where a term of the module opens (nl and en), and the term hi
 - **en** board.en.js, board, recall 2, own hint
   - Old: `q: 'What does SQDC stand for on a performance board?',`
   - New: `q: 'What does SQDC stand for on a performance board?', hint: 'They are four words; the first is about safety.',`
+
+## Re-review 2
+
+Second review, 23 Dec 2026. This section is the complete final list. All 6 replacements accepted unchanged, 0 changed, 0 dropped.
+
+- **nl** charts.nl.js, clean, teach
+  - Old: `Een losse legenda laat de lezer heen en weer kijken.`
+  - New: `Door een losse legenda moeten de ogen van de lezer heen en weer.`
+- **nl** charts.nl.js, question, teach
+  - Old: `Hoeveel meldingen had Zuid in mei?`
+  - New: `Hoeveel storingsmeldingen had Zuid in mei?`
+- **nl** charts.nl.js, question, worked example
+  - Old: `Een netbeheerder telt per maand de meldingen.`
+  - New: `Een netbeheerder telt per maand de storingsmeldingen.`
+- **en** board.en.js, three, teach
+  - Old: `the phone comes into view.`
+  - New: `the phone becomes an option.`
+- **nl** board.nl.js, board, recall 2, own hint
+  - Old: `q: 'Waar staat SQDC voor op een prestatiebord?',`
+  - New: `q: 'Waar staat SQDC voor op een prestatiebord?', hint: 'Het zijn vier Engelse woorden; het eerste gaat over veiligheid.',`
+- **en** board.en.js, board, recall 2, own hint
+  - Old: `q: 'What does SQDC stand for on a performance board?',`
+  - New: `q: 'What does SQDC stand for on a performance board?', hint: 'They are four words; the first is about safety.',`

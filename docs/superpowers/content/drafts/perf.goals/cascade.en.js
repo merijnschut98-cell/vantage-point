@@ -9,7 +9,7 @@ export default {
       title: 'From plant goal to team goal',
       pre: [
         {
-          q: 'A plant wants to deliver more orders on time. When does an assembly team have line of sight?',
+          q: 'A plant wants to deliver more orders on time. When does an assembly team have line of sight?', hint: 'Imagine asking a team member why their work matters to the plant.',
           options: ['It can recite the plant’s goal for this year by heart', 'It can say how its own number moves the plant’s number', 'It sees the plant’s results once a month on a screen', 'It has been given the same percentage as the plant has'],
           answer: 'It can say how its own number moves the plant’s number',
           why: 'Line of sight is about knowing how your own work adds to the goal above you, not about knowing the goal.',
@@ -83,7 +83,7 @@ export default {
       said: 'What you hear in projects: “If this number goes up, what happens to the plant’s number?”',
       recall: [
         {
-          q: 'What is a cascade of goals?',
+          q: 'What is a cascade of goals?', hint: 'Think of a waterfall and which way the water goes.',
           options: ['A yearly speech in which the director presents the plant goal', 'Translating a goal step by step into goals closer to the work', 'Giving the departments the same percentage to improve by', 'Reporting the team figures upwards into one plant dashboard'],
           answer: 'Translating a goal step by step into goals closer to the work',
           why: 'Each level works out which part of the goal above it can move, and with what.',
@@ -330,7 +330,7 @@ export default {
       terms: [
         { term: 'Control and influence', def: 'What a team can change itself, against what it can only affect with help from others.' },
         { term: 'Pareto chart', def: 'A chart that ranks causes from large to small, so you see where most of the problem comes from.' },
-        { term: 'Means', def: 'The actions or changes by which a team will reach its goal.' },
+        { term: 'The means', def: 'What a team will reach its goal with: actions or changes, and sometimes people and money.' },
       ],
     },
     // Gevorderd. Adds: decide what is a breakthrough and what is daily management, how few, turn means into the next level's objectives, and run catchball and the X-matrix with their limits.
@@ -340,7 +340,7 @@ export default {
       title: 'Hoshin kanri and catchball',
       pre: [
         {
-          q: 'In hoshin kanri, what is catchball?',
+          q: 'In hoshin kanri, what is catchball?', hint: 'Think of the name: what do you do with a ball after you catch it?',
           options: ['An annual meeting where management presents the objectives', 'Scoring departments against their targets on a monthly basis', 'Splitting the plant’s target equally over the departments', 'Passing draft targets up and down until both levels agree'],
           answer: 'Passing draft targets up and down until both levels agree',
           why: 'The draft goes down, the level below answers with what it can do and what it needs, and the draft goes up again.',
@@ -430,7 +430,7 @@ export default {
           why: '20% × €2,500,000 = €500,000 requested; 220 + 150 + 80 = €450,000 committed; €50,000 still uncovered.',
         },
         {
-          q: 'What sets a breakthrough objective in the annual plan apart from daily management at the board?',
+          q: 'What sets a breakthrough objective in the annual plan apart from daily management at the board?', hint: 'Think of what daily management does, and what does not fit in it.',
           options: ['It is owned by the plant manager rather than by the team leaders', 'It is measured in money, while daily management uses quantities', 'It needs a new way of working, not only keeping to standard', 'It is reviewed daily at the tier 1 board rather than monthly'],
           answer: 'It needs a new way of working, not only keeping to standard',
           why: 'Daily management keeps the normal work at its standard; a breakthrough needs the method itself to change.',
@@ -537,7 +537,7 @@ export default {
           id: 'clash',
           title: 'Departments against each other',
           teach: [
-            'Each function can get a sensible goal that works against another: a goal conflict. Sales is pushed on volume and promises short delivery times; the plant is pushed on low stock and cannot keep them. Purchasing saves on price and production gets the scrap.\n\nA cascade that only runs downwards never shows this. Lay the goals of neighbouring departments side by side, find the clashes, and have the manager above both decide the order or the floor.',
+            'Each function can get a sensible goal that works against another: a goal conflict. Sales is pushed on volume and offers short delivery times; the plant is pushed on low stock and cannot keep them. Purchasing saves on price and production gets the scrap.\n\nA cascade that only runs downwards never shows this. Lay the goals of neighbouring departments side by side, find the clashes, and have the manager above both decide the order or the floor.',
           ],
           why: [
             'Each manager is judged on their own number, so each does the sensible thing for it. Only the level above can see both and choose.',

@@ -174,7 +174,7 @@ export default {
       title: 'A monthly review that decides',
       pre: [
         {
-          q: 'What is a bowling chart, in a monthly performance review?',
+          q: 'What is a bowling chart, in a monthly performance review?', hint: 'Think of what you want to see side by side for each objective over a whole year.',
           options: ['A league table that ranks the teams on their monthly scores', 'A Pareto chart of the year’s biggest losses, largest first', 'A table of plan against actual per objective and month', 'A chart of the daily output per shift over the last month'],
           answer: 'A table of plan against actual per objective and month',
           why: 'One row per objective, twelve monthly columns, like the score sheet in bowling.',
@@ -259,7 +259,7 @@ export default {
           why: '3.4 + 3.1 + 3.6 + 2.9 = 13.0; 13.0 / 4 = 3.25%, still above the 3.0% plan.',
         },
         {
-          q: 'A monthly review has twenty rows on the board and you have forty-five minutes. What does management by exception mean then?',
+          q: 'A monthly review has twenty rows on the board and you have forty-five minutes. What does management by exception mean then?', hint: 'Think of which rows deserve the scarce time.',
           options: ['Briefly discussing the rows one by one so nothing is missed', 'Discussing the red rows, and greens that look too good', 'Discussing the rows the plant manager picks', 'Handling exceptions once a quarter instead of monthly'],
           answer: 'Discussing the red rows, and greens that look too good',
           why: 'Time goes where action is needed; suspicious greens are checked too.',
@@ -271,7 +271,7 @@ export default {
           why: 'Problems should travel up within days. Reaching the monthly review first means they got stuck.',
         },
         {
-          q: 'The monthly review looks at a red scrap row on line 2. Which countermeasure is usable?',
+          q: 'The monthly review looks at a red scrap row on line 2. Which countermeasure is usable?', hint: 'Think of what you can check a few weeks later.',
           options: ['“Change the die-cleaning standard on line 2; Ana; by 15 May”', '“Monitor scrap closely on line 2 in the coming weeks and report back”', '“Raise awareness of scrap among the operators in the shifts”', '“Discuss scrap again in next month’s review with the whole team”'],
           answer: '“Change the die-cleaning standard on line 2; Ana; by 15 May”',
           why: 'It names an action, an owner and a date. The others promise attention, not change.',
@@ -352,7 +352,7 @@ export default {
       sayIt: 'Explain in 60 seconds how a bowling chart and management by exception keep a monthly review short and useful.',
       terms: [
         { term: 'Monthly performance review', def: 'The plant manager’s monthly meeting on slow numbers and breakthrough objectives: trends, decisions, resources.' },
-        { term: 'Bowling chart', def: 'A table with one row per objective and twelve monthly columns of plan and actual, coloured red or green.' },
+        { term: 'Action line', def: 'The agreed value at which someone acts.' }, { term: 'Bowling chart', def: 'A table with one row per objective and twelve monthly columns of plan and actual, coloured red or green.' },
         { term: 'Year to date', def: 'The total or average from the start of the year up to now, compared with the plan for the same period.' },
         { term: 'Management by exception', def: 'Spending meeting time only on what is off track, plus results that look too good.' },
         { term: 'Countermeasure', def: 'A one-page response to a red row that needs action: gap, cause, action, owner, date and expected result.' },

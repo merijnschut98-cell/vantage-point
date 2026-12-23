@@ -510,7 +510,7 @@ export default {
       sayIt: 'Leg in 60 seconden uit hoe elke groep beter kan worden terwijl het totaal daalt.',
       terms: [
         { term: 'Mix', def: 'Hoeveel van elke soort werk er in een periode was.' },
-        { term: 'Totaal', def: 'Alle soorten werk samen in één getal.' },
+        { term: 'Totaal', def: 'Alle gevallen of soorten werk samen in één getal.' },
       ],
     },
     {

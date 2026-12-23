@@ -84,7 +84,7 @@ export default {
       said: 'What you hear in projects: “Is that a result, or just something on your to-do list?”',
       recall: [
         {
-          q: 'What is the role of the key results in an OKR?',
+          q: 'What is the role of the key results in an OKR?', hint: 'Ask how you would know, after three months, whether it worked.',
           options: ['They list the projects that the team will run this quarter', 'They tell you, by measuring, if the objective is getting closer', 'They say in inspiring words where the team will end up', 'They set out which person is paid for which part of the objective'],
           answer: 'They tell you, by measuring, if the objective is getting closer',
           why: 'The objective gives direction in words; the key results make it checkable.',
@@ -163,7 +163,7 @@ export default {
       },
       sayIt: 'Explain in 60 seconds what an objective and a key result are, with one example from a workshop.',
       terms: [
-        { term: 'Objective', def: 'A short statement in words of where you want to go.' },
+        { term: 'Objective', def: 'Where you want to go; in OGSM and OKR a short statement in words.' },
         { term: 'Key result', def: 'A measurable outcome that shows whether the objective is being reached.' },
         { term: 'OKR', def: 'Objectives and key results: a few objectives, each with a few measurable results, reviewed in a fixed cycle.' },
       ],
@@ -264,7 +264,7 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'What is the weekly check-in on OKRs mainly for?',
+          q: 'What is the weekly check-in on OKRs mainly for?', hint: 'Think of how it differs from a report to the boss.',
           options: ['Reporting to the managers which tasks have been ticked off', 'Giving the key results a score while they are still fresh', 'Steering: checking the figures and changing course in time', 'Adding new objectives when the team finds spare hours'],
           answer: 'Steering: checking the figures and changing course in time',
           why: 'It is the moment to steer. A list of ticked tasks says nothing about the figures.',

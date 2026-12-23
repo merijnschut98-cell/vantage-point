@@ -42,7 +42,7 @@ export default {
       answer: 'C',
       why: 'At C it keeps varying around the same level. A has one week far below the rest, B jumps up after four weeks and stays there, and D sinks week after week.',
     }),
-    q('b5', 'signal', 2, 'readchart', 'eight weeks in a row on the same side of the average is a signal too', {
+    q('b5', 'signal', 2, 'readchart', 'a long run, eight weeks on one side of the average, is a signal too', {
       chart: 'perf.variation.test.better',
       q: 'A call centre has used a new roster since week 9. The manager says: “It is going better.” The line is the average from before; the axes start at 50. Which chart supports that?',
       options: ['A', 'B', 'C', 'D'],

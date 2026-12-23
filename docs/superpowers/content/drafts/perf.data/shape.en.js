@@ -501,7 +501,7 @@ export default {
       sayIt: 'Explain in 60 seconds how every group can get better while the total falls.',
       terms: [
         { term: 'Mix', def: 'How much of each kind of work there was in a period.' },
-        { term: 'Total', def: 'All kinds of work together in one number.' },
+        { term: 'Total', def: 'All cases or kinds of work together in one number.' },
       ],
     },
     {

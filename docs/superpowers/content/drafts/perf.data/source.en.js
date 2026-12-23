@@ -20,7 +20,7 @@ export default {
           title: 'Five steps',
           teach: [
             'A number on a board starts as something that happens. Four more steps follow.\n\n1. Something happens: the press on line 3 stops.\n2. Record: an operator types in the stop, or a sensor reports it.\n3. Store: a system keeps the record.\n4. Select and calculate: someone takes the stops of the early shift and adds them up.\n5. Board: the team sees the result.',
-            'You will meet three words here. The source is the place where a piece of data was first recorded, for example the fault system. An extract is a copy of a selection from that source, often in Excel. A report is the calculated view that people read, such as a monthly overview or a dashboard.',
+            'You will meet three terms here. The source is the place where a piece of data was first recorded, for example the fault system. An extract is a copy of a selection from that source, often in Excel. A management report is the calculated view that people read, such as a monthly overview or a dashboard.',
           ],
           why: [
             'The board shows only the end point. If you know the steps before it, you know whom to ask what.',
@@ -143,7 +143,7 @@ export default {
       terms: [
         { term: 'Source', def: 'The place where a piece of data was first recorded, such as the fault system.' },
         { term: 'Extract', def: 'A copy of a selection taken from a source, often in Excel.' },
-        { term: 'Report', def: 'A calculated view of data that people read, such as a monthly overview.' },
+        { term: 'Management report', def: 'A calculated view of data that people read, such as a monthly overview.' },
       ],
     },
     {

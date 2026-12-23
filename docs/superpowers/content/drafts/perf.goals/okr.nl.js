@@ -84,7 +84,7 @@ export default {
       said: 'Wat je in projecten hoort: “Is dat een resultaat, of gewoon iets van je takenlijst?”',
       recall: [
         {
-          q: 'Welke rol hebben de kernresultaten in een OKR?',
+          q: 'Welke rol hebben de kernresultaten in een OKR?', hint: 'Vraag je af hoe je na drie maanden weet of het gelukt is.',
           options: ['Ze sommen de projecten op die het team dit kwartaal gaat doen', 'Ze maken met metingen duidelijk of je doel echt dichterbij komt', 'Ze beschrijven in inspirerende woorden waar het team wil uitkomen', 'Ze leggen vast wie voor welk deel van de objective wordt betaald'],
           answer: 'Ze maken met metingen duidelijk of je doel echt dichterbij komt',
           why: 'De objective geeft in woorden de richting; de kernresultaten maken die controleerbaar.',
@@ -163,7 +163,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat een objective en een kernresultaat zijn, met een voorbeeld uit een werkplaats.',
       terms: [
-        { term: 'Objective', def: 'Een korte zin in woorden over waar je heen wilt.' },
+        { term: 'Objective', def: 'Waar je heen wilt; in OGSM en OKR een korte zin in woorden.' },
         { term: 'Kernresultaat', def: 'Een meetbare uitkomst die laat zien of de objective dichterbij komt.' },
         { term: 'OKR', def: 'Objectives and key results: een paar doelen, elk met een paar meetbare resultaten, in een vaste cyclus bekeken.' },
       ],
@@ -264,7 +264,7 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Waarvoor is de wekelijkse check-in op OKR’s vooral bedoeld?',
+          q: 'Waarvoor is de wekelijkse check-in op OKR’s vooral bedoeld?', hint: 'Denk aan het verschil met een verslag aan de baas.',
           options: ['De manager melden welke taken zijn afgevinkt', 'De kernresultaten een eindscore geven nu het nog vers is', 'Sturen: cijfers bekijken en bijdraaien nu het nog kan', 'Nieuwe doelen toevoegen als het team uren over heeft'],
           answer: 'Sturen: cijfers bekijken en bijdraaien nu het nog kan',
           why: 'Het is het moment om te sturen. Een lijst met vinkjes zegt niets over de cijfers.',
