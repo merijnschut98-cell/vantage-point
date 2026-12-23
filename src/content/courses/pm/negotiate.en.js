@@ -1880,7 +1880,7 @@ export default {
           "id": "log",
           "title": "The change log",
           "teach": [
-            "Small yeses add up. Five “quick” extras of a day each are a full week on a 20-day project.\n\nKeep a simple change log: what was asked, when, how much effort, what was decided. It makes the conversation about facts instead of about who is being difficult. The most expensive word in a project is often “just”: “Could you just add this?” No plan has a bar on it that lasts “just”."
+            "Small yeses add up. Five “quick” extras of a day each are a full week on a 20-day project.\n\nKeep a simple change log: what was asked, when, how much effort, what was decided. It makes the conversation about facts instead of about who is being difficult.\n\nThe most expensive word in a project is often “just”: “Could you just add this?” No plan has a bar on it that lasts “just”."
           ],
           "why": [
             "Each extra is small by itself and is often done without discussion. Only when you add them up do you see the effect, and what is written down you can discuss without a quarrel about blame."

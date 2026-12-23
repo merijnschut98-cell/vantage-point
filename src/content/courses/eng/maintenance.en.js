@@ -1251,7 +1251,7 @@ export default {
           id: 'flow',
           title: 'The work order flow',
           teach: [
-            'Work order flow: notification (someone reports a problem), approved, planned (tasks, parts, hours), scheduled (a date), executed, completed with feedback (what was found, what was done, time spent), closed.\n\nBreakdown orders are often created after the fact. Feedback like “fixed” or “repaired” makes root cause analysis impossible. Good plants use failure codes: what failed, why, and what was done, picked from a short list. “Fixed” as feedback is like “good” when you ask how the holiday was: polite, and you still know nothing.',
+            'Work order flow: notification (someone reports a problem), approved, planned (tasks, parts, hours), scheduled (a date), executed, completed with feedback (what was found, what was done, time spent), closed.\n\nBreakdown orders are often created after the fact. Feedback like “fixed” or “repaired” makes root cause analysis impossible. Good plants use failure codes: what failed, why, and what was done, picked from a short list.\n\n“Fixed” as feedback is like “good” when you ask how the holiday was: polite, and you still know nothing.',
           ],
           why: ['Each stage shows who is waiting on whom and where jobs get stuck. Feedback and failure codes turn a closed job into data, so repeat failures and their causes show up instead of vanishing behind the word fixed.'],
           simpler: ['Think of tracking a parcel. Each stage is logged, from handed in to delivered, and a note at the end about what happened shows where parcels go astray again and again.'],

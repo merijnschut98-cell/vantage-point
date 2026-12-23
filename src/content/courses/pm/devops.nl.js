@@ -1951,7 +1951,7 @@ export default {
           id: 'config',
           title: 'Configuratie en uit elkaar groeien',
           teach: [
-            'Het verschil tussen omgevingen zit vaak in de configuratie: instellingen die niet in de code staan, zoals het adres van de database, welke printer wordt gebruikt of welke wachtwoorden gelden. Zelfde code, andere configuratie.\n\nEen bekende fout is dat omgevingen in de loop der tijd uit elkaar groeien: in productie is ooit met de hand iets aangepast dat nooit in acceptatie kwam. Dan bewijst een test op acceptatie weinig. Vandaar de bekende zin “bij mij werkt het”. Dat klopt dan ook, alleen draait de fabriek niet op die laptop.',
+            'Het verschil tussen omgevingen zit vaak in de configuratie: instellingen die niet in de code staan, zoals het adres van de database, welke printer wordt gebruikt of welke wachtwoorden gelden. Zelfde code, andere configuratie.\n\nEen bekende fout is dat omgevingen in de loop der tijd uit elkaar groeien: in productie is ooit met de hand iets aangepast dat nooit in acceptatie kwam. Dan bewijst een test op acceptatie weinig.\n\nVandaar de bekende zin “bij mij werkt het”. Dat klopt dan ook, alleen draait de fabriek niet op die laptop.',
           ],
           why: [
             'Dezelfde code gedraagt zich anders met andere instellingen, zoals een ander databaseadres of een andere printer. Groeien omgevingen uit elkaar, dan test je op acceptatie iets anders dan wat in productie draait.',
