@@ -31,7 +31,7 @@ No build step. Plain ES modules, a service worker for offline use.
 ```bash
 npm test                                   # unit tests (node --test)
 node src/content/courses/validate.js       # content checks
-npm run serve                              # http://localhost:8080
+npm run serve                              # http://localhost:8080; an edit shows after a reload of the home screen (the new version installs, then the page reloads once).
 node e2e/smoke.mjs                         # Playwright end-to-end smoke test
 node e2e/micro.mjs                         # micro lessons at phone widths
 ```
