@@ -428,3 +428,127 @@ No change required; take these along if an item is rewritten later. The lesson q
 - By wave 5 `pm.perform` has left `BANKS` (at wave 1) and these four sit in `docs/superpowers/content/drafts/pm.perform-bank-waiting/`. Delete them there when this bank is wired; do not copy the old texts over the reviewed ones. No `retired` entry is needed for them.
 - `bank.README.md`: update the b27 recalculation line, the b22 source note and the closest pairs for b22, b23 and b27.
 - `npm test` and the browser suites were not run.
+
+## Re-review 1
+
+Reviewed 23 Dec 2026, fix commit b81347e2. Drafts were not edited. All replacements below were tried in `/tmp/claude-0/s/442179695426/scratchpad/rereview-rhythm-bank/` (`patch.py`, `check.mjs`): `checkBank` and `checkChart` give 0 errors, `lintBank` and `lintQuestion` 0 findings, key positions stay 7,7,7,7.
+
+### Verdict
+
+Fix first, small round: three Important items (b6, b12, b36) and two Minor ones (b27, b22). Nothing else.
+
+### Blind test
+
+All 34 choice items answered before the key: **33 of 34**. The one difference is b6 (my answer: the line with a due date and a report; key: the line with a count date). A second answer also seemed possible in b9 (the extra meeting, which `close` already covers) and b27 (I hesitated over “Kim makes the chart” while a chart is on screen).
+
+### The first review's findings
+
+- **Solved, nl and en:** I1 (b22), I3 (b30), I4 (b29), I5 (b16, b17), I6 (b2), I7 (b23), m1, m2, m3, m5, m6, m7, m8, m9, m10. I2 (b27) is solved in substance; see R4. m4 (b12) was applied, but see R2. m9 (b36) was applied, but see R3.
+- **Author's deviations, all accepted:** b22 option 2 (clearer than the proposal); b23 options 1 and 4 (no stronger second answer: option 4 is answered by the effect named in the stem); the explanations of b16, b17 and b29 (each now matches its options, and b29 agrees with `adjust` on extra people); removing `answer` from b32 (a select-all has `answers` only, the validator passes).
+- **Charts at 320 px** (nl and en, light; drawing 254 px): b25, b27, b29 and b30 are readable with their options, nothing is cut off or overlaps, and none draws the answer.
+- **b27 and the rule for red:** options 1 and 4 use the module's words (“binnen de gewone schommeling”, “eerst de telling, dan de oorzaak”). The key drops “nog” from “nog te vroeg om te zeggen” and the explanation leaves out the threshold “about ten points” (R4).
+- **Lesson questions in other clothes:** b12 replace (R2); b36 replace (R3); b27 against `followup` accept: the key has the same shape (“too early”, a name, a date), but the traps are the rule for red (ordinary variation, lowest week, signal), which the practice question does not have.
+
+
+### R1. b6: two defensible answers (Important)
+
+Not changed in the fix round; found by the blind test. “Ana hangt de instructie voor lakens vóór 1 juni op en meldt dat in het overleg” has an owner and a due date; the key has a count date but no date for the work itself, and the module teaches both. Give the key both. Change the option and `answer`.
+
+- **nl** b6
+  - Old: `Ana hangt de vouwinstructie op; op 1 juni telt zij de teruggestuurde lakens`
+  - New: `Ana hangt de instructie voor lakens vóór 1 juni op; op 1 juli telt zij retouren`
+- **en** b6
+  - Old: `Ana puts up the folding instruction; on 1 June she counts the returned sheets`
+  - New: `Ana puts up the sheet folding steps before 1 June; on 1 July she counts returns`
+
+### R2. b12: the pre-question of `tenminutes` in other clothes (Important)
+
+Same key (see what is in the way today, and who helps) and same trap (telling the boss what you did yesterday). New item, same source quote; the key stays on position 3. Replace stem, four options, `answer` and `why`.
+
+- **nl** b12
+  - Old: `Bij de dagstart van een drukkerij praat ieder om de beurt tegen de manager, die erbij staat. Wat zeg je tegen de ploeg?`
+  - New: `Bij de dagstart van een drukkerij staat de manager erbij. Aan welke zin hoor je dat het team met elkaar over het werk praat?`
+  - Old: `“Kijk gerust naar de manager, dan weet hij goed wat er speelt.”`
+  - New: `“Baas, Sanne en ik hebben de folders van gisteren samen afgekregen.”`
+  - Old: `“Geef ieder één minuut, dan blijven de verslagen lekker kort.”`
+  - New: `“Sanne en ik melden u even dat de snijmachine weer vastliep.”`
+  - Old: `“Vertel het aan elkaar: wat zit vandaag in de weg, en wie helpt?”`
+  - New: `“Sanne, jij wacht op papier. Ik heb een pallet over, wil je die?”`
+  - Old: `“Zeg ieder wat je gisteren afkreeg, dan is de manager weer bij.”`
+  - New: `“Sanne doet vandaag de posters, zoals u vorige week vroeg.”`
+  - Old: `De dagstart is van het team: samen zien wat vandaag in de weg zit. Kortere verslagen of opsommen wat af is, blijft een rondje voor de chef.`
+  - New: `Wie een collega aanspreekt op wat die nodig heeft, praat met het team over het werk. Aan de baas melden wat af is of misging, blijft een rondje voor de chef, hoe kort ook.`
+- **en** b12
+  - Old: `At a print shop’s daily start each person in turn talks to the manager, who is standing by. What do you say to the team?`
+  - New: `At a print shop’s daily start the manager is standing by. Which sentence shows the team talking with each other about the work?`
+  - Old: `“Do look at the manager, then he knows well what is going on.”`
+  - New: `“Boss, Sanne and I got the leaflets finished together yesterday.”`
+  - Old: `“Give people a minute apiece, then the reports stay nice and short.”`
+  - New: `“Sanne and I just want to tell you that the cutter jammed again.”`
+  - Old: `“Tell each other: what is in the way today, and who will help?”`
+  - New: `“Sanne, you are waiting for paper. I have a spare pallet, want it?”`
+  - Old: `“Each say what you got done yesterday, so the manager is up to date.”`
+  - New: `“Sanne is doing the posters today, as you asked us to last week.”`
+  - Old: `The daily start belongs to the team: seeing together what is in the way today. Shorter reports or listing what got done is still a round for the boss.`
+  - New: `Speaking to a colleague about what they need is talking with the team about the work. Telling the boss what got finished or went wrong is still a round for the boss, however short.`
+
+### R3. b36: the select-all of `decidemonth` in other clothes (Important)
+
+Same trap (the year is ahead, so the red months are fine) and same key (ahead over the year, red months stay). New trap from the same source quote, which no lesson question has: comparing the total so far with the whole-year plan. Key stays on position 1. Replace the end of the stem, four options, `answer` and `why`.
+
+- **nl** b36
+  - Old: `Tot en met april 415, plan 400. Wat zegt deze rij?`
+  - New: `Tot en met april 415, in april zelf 96, en 1200 voor het hele jaar. Een collega zegt: “Pas 415 van 1200, dus rood.” Wat zeg je?`
+  - Old: `Over het jaar voor op plan; maart en april blijven rood`
+  - New: `“Tot nu toe was het plan 400, dus met 415 ligt het jaar voor.”`
+  - Old: `Over het jaar voor op plan, dus maart en april zijn niet rood meer`
+  - New: `“Klopt, want het plan voor dit jaar is 1200 en dit pas 415.”`
+  - Old: `Achter op plan, want maart en april, de laatste maanden, zijn rood`
+  - New: `“Dat kun je pas in december zeggen, als het jaar vol is.”`
+  - Old: `Rood voor het jaar, want dat krijgt de kleur van april`
+  - New: `“Kijk naar april: met 96 staat ook het jaar er slecht voor.”`
+  - Old: `415 tegen 400: over het jaar tot nu toe ligt de fabriek voor. De kleuren van losse maanden tel je niet op of af. Maart en april blijven wel rood; of er iets veranderd is, zie je aan vier maanden niet.`
+  - New: `Het jaar tot nu toe vergelijk je met het plan tot nu toe: vier maanden van 100 is 400, en met 415 ligt het voor. Het jaarplan van 1200 hoort bij eind december, en één maand zegt niet hoe het jaar staat.`
+- **en** b36
+  - Old: `Through April 415, plan 400. What does this row say?`
+  - New: `Through April 415, in April itself 96, and 1200 for the whole year. A colleague says: “Only 415 of 1200, so it is red.” What do you say?`
+  - Old: `Ahead of plan over the year; March and April stay red`
+  - New: `“The plan so far was 400, so with 415 the year to date is ahead.”`
+  - Old: `Ahead of plan over the year, so March and April are no longer red`
+  - New: `“Right, as the plan for this year is 1200 and this is 415.”`
+  - Old: `Behind plan, because March and April, the latest months, are red`
+  - New: `“That will show in December, once the year is complete.”`
+  - Old: `Red for the year, as the year takes the colour of April`
+  - New: `“Look at April: at 96 the year is in a bad way as well.”`
+  - Old: `415 against 400: over the year to date the plant is ahead. You do not add up the colours of single months. March and April stay red; four months do not show whether anything has changed.`
+  - New: `You compare the year to date with the plan to date: four months of 100 is 400, and with 415 it is ahead. The year plan of 1200 is for the end of December, and one month does not say how the year stands.`
+
+### R4. b27: only the key names who and when (Minor)
+
+A learner can pick the only option with a name and a date. Give one wrong option the same. Also: the lesson says “nog te vroeg”, the explanation should name the threshold, and “Kim makes the chart” reads oddly under a chart. Change options 1 and 2, `answer` and `why`.
+
+- **nl** b27
+  - Old: `“Binnen de gewone schommeling, dus deze week geen actie nodig.”`
+  - New: `“Binnen de gewone schommeling. Kim kijkt op 1 juni opnieuw.”`
+  - Old: `“Te vroeg om te zeggen. Kim maakt de grafiek, 1 juni kijken we.”`
+  - New: `“Nog te vroeg om te zeggen. Kim telt door, 1 juni kijken we.”`
+  - Old: `Met zeven punten en zonder grenzen kun je niet zeggen of er iets veranderd is. Noteer dat, met wie de grafiek regelt en wanneer je weer kijkt.`
+  - New: `Zonder grafiek met grenzen en zo’n tien punten kun je niet zeggen of er iets veranderd is. Noteer dat, met wie de grafiek regelt en wanneer je weer kijkt.`
+- **en** b27
+  - Old: `“Within normal variation, so no action is needed this week.”`
+  - New: `“Within normal variation. Kim will look again on 1 June.”`
+  - Old: `“Too early to tell. Kim makes the chart, we look on 1 June.”`
+  - New: `“Too early to tell. Kim keeps counting, we look on 1 June.”`
+  - Old: `With seven points and no limits you cannot say whether anything has changed. Note that, with who arranges the chart and when you look again.`
+  - New: `Without a chart with limits and about ten points you cannot say whether anything has changed. Note that, with who arranges the chart and when you look again.`
+
+### R5. b22: “call it a daily start” when it already is one (Minor)
+
+The stem already says “dagstart”. Option 3 only.
+
+- **nl** b22
+  - Old: `“Prima, noem het dagstart, dan is het geen werkoverleg voor de raad.”`
+  - New: `“Prima, het heet dagstart, dus dat is geen werkoverleg voor de raad.”`
+- **en** b22
+  - Old: `“Fine, call it a daily start, then it is no work meeting for the council.”`
+  - New: `“Fine, it is called a daily start, so it is no work meeting for the council.”`

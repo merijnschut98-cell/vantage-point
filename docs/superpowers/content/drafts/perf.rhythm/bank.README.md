@@ -62,3 +62,7 @@ Scripts in `/tmp/claude-0/s/442179695426/scratchpad/write-rhythm-bank/`. The rev
 
 - 37 items and the kept numbers b34 to b37 are accepted; no new numbers.
 - One `best` item.
+
+## Blind round (23 Dec)
+
+A reader without the key answered all 34 choice items: 33 agreed with the key. b6 had a second defensible answer and was changed.

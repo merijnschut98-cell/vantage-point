@@ -987,3 +987,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | security review shared phone build | opus | 38 | 14.8 min | 257k | 2 Important (two tabs), tested diff |
 | 2026-12-23 | blind answers, behaviour and data tests | sonnet | 2 | 0.4 min | 96k | 58 of 59 right, 1 item changed |
 | 2026-12-23 | draft practice test perf.dashboards (16 charts) | sonnet | 47 | 10.6 min | 128k | in review |
+| 2026-12-23 | re-review practice test perf.rhythm, blind | sonnet | 26 | 2.6 min | 212k | 33 of 34 right, 5 small texts, approved |
