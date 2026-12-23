@@ -261,6 +261,7 @@ export default {
       "pre": [
         {
           "q": "Je zet de weekcijfers van de afkeur, het deel van de productie dat wordt weggegooid, uit in de tijd en trekt er een middenlijn door. Waarom kiezen veel verbeteraars daarvoor de mediaan en niet het gemiddelde?",
+          "hint": "Eén rare week trekt een gemiddelde scheef. Welke maat heeft daar weinig last van?",
           "options": [
             "De mediaan is de waarde die het vaakst voorkomt, dus hij laat zien wat een gewone week is",
             "Eén extreme week trekt de mediaan nauwelijks mee en de helft van de punten ligt erboven",
@@ -1474,6 +1475,7 @@ export default {
         },
         {
           "q": "Je rondt een project af en de lijn moet over een jaar kunnen nagaan hoe er gemeten is. Waar bewaar je het projectarchief?",
+          "hint": "Denk aan iemand die over een jaar zoekt, als jij weg bent. Waar kan die bij?",
           "options": [
             "In de mailboxen van het projectteam, want daarin staat wat er tijdens het project is besproken en besloten",
             "Op één plek bij de klant: opdracht, criteria, ondertekening, definities, data, eindrapport",
@@ -1723,6 +1725,7 @@ export default {
         },
         {
           "q": "Je stopt een project midden in een ombouw van vier lijnen, nadat de stuurgroep dat heeft besloten. Welke eindtoestand van die ombouw is een veilig stoppunt?",
+          "hint": "De lijn moet morgen verder zonder het project. Wat moet er dan per lijn kloppen?",
           "options": [
             "Twee lijnen op de nieuwe standaard en twee op de oude, met een planning voor later",
             "De toestand bij de laatste gefactureerde mijlpaal, ook als de lijnen daardoor onderling verschillen",
@@ -2439,6 +2442,7 @@ export default {
         },
         {
           "q": "Je begint aan je casus-A4 van het project. Wat zet je erop?",
+          "hint": "Stel dat je dit over twee jaar aan een nieuwe klant vertelt. Welke vier dingen wil die horen?",
           "options": [
             "Je uren, je facturen en de afrekening met de klant, per project",
             "De slides en analyses van het project als bijlage, voor het geval iemand ze wil zien",
@@ -2706,6 +2710,7 @@ export default {
         },
         {
           "q": "Verkoop en planning zijn het oneens over wat de belangrijkste les is, en de luidste stem wint vaak. Waarvoor gebruik je stippenstemmen?",
+          "hint": "De luidste stem telt nu het zwaarst. Hoe krijgt iedereen evenveel gewicht?",
           "options": [
             "Om te meten hoe belangrijk de groep het project en het team vindt",
             "Om de groep de thema’s te laten kiezen, zodat niet de luidste stem bepaalt wat je aanpakt",
@@ -2717,6 +2722,7 @@ export default {
         },
         {
           "q": "Je kiest voor een kort project de 4L als format om gegevens te verzamelen. Welke vier vragen stel je de groep?",
+          "hint": "De vier L’en staan voor vier Engelse werkwoorden over goed, leren, missen en verlangen.",
           "options": [
             "Wat ging goed, wat ging fout, wat veranderen we en wie doet dat",
             "Wat wil je houden, wat wil je stoppen, wat wil je beginnen en wat versnellen",
@@ -2929,6 +2935,7 @@ export default {
       "recall": [
         {
           "q": "Een bureau begint bij elke klant met een volledige waardestroomkaart. Welke reactie van een consultant is dubbele-lusleren?",
+          "hint": "Kijk welke reactie niet alleen de uitvoering verbetert, maar ook de vaste gewoonte zelf bevraagt.",
           "options": [
             "Bevragen of een volledige waardestroomkaart bij een kleine klant met één lijn echt nodig is",
             "De waardestroomkaart sneller maken door vooraf de data van de klant op te vragen",
@@ -3174,6 +3181,7 @@ export default {
       "recall": [
         {
           "q": "Je schrijft het eindrapport van een project. Wat moet er op het A4 staan?",
+          "hint": "Een lezer heeft één minuut. Wat wilde je, wat kwam eruit, en wat moet hij nog doen?",
           "options": [
             "De projectgeschiedenis week voor week, zodat de lezer de hele route kan volgen en nalopen",
             "Doel, resultaat in cijfers, wat veranderd is, open punten met eigenaren en de volgende stap",
@@ -3794,6 +3802,7 @@ export default {
       "pre": [
         {
           "q": "Een klant wil dat jij het probleem oplost en een rapport levert; jij wilt dat zijn eigen planners het na je vertrek kunnen. Welke aanpak noemt Schein procesadvies?",
+          "hint": "Wat gebeurt er de volgende keer dat het probleem terugkomt en jij weg bent?",
           "options": [
             "Jij lost het probleem op en levert een rapport met aanbevelingen",
             "Jij blijft aanwezig en leidt het werk tot het resultaat is bevestigd",
