@@ -541,7 +541,7 @@ export const MODULES = [
       { id: 'define', title: { en: 'Defining an indicator', nl: 'Een indicator definiëren' } },
     ],
     topics: [], lessons: [], questions: {} },
-  { id: 'perf.data', subject: 'perf', track: 'data', level: 1, title: { en: 'Data you can steer on', nl: 'Data waarop je kunt sturen' }, blurb: { en: 'How figures are collected and checked, where they come from and what one number hides.', nl: 'Hoe cijfers worden verzameld en gecontroleerd, waar ze vandaan komen en wat één cijfer verbergt.' },
+  { id: 'perf.data', subject: 'perf', track: 'data', level: 1, title: { en: 'Data you can steer by', nl: 'Data waarop je kunt sturen' }, blurb: { en: 'How figures are collected and checked, where they come from and what one number hides.', nl: 'Hoe cijfers worden verzameld en gecontroleerd, waar ze vandaan komen en wat één cijfer verbergt.' },
     topics: [
       { id: 'collect', title: { en: 'Collecting data', nl: 'Gegevens verzamelen' }, levels: ['perf.data.record', 'perf.data.routine', 'perf.data.method', 'perf.data.burden'] },
       { id: 'trust', title: { en: 'Can you trust the number?', nl: 'Kun je het cijfer vertrouwen?' }, levels: ['perf.data.error', 'perf.data.twoway', 'perf.data.goodenough', 'perf.data.ratings'] },
