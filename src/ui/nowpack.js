@@ -53,7 +53,7 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
   const t = app.t;
   let pager = null;
   let dead = false;
-  const back = h('button', { type: 'button', class: 'btn btn-quiet small now-back', onclick: () => (itemId ? app.go('now', { packId }) : app.go('home')) },
+  const back = h('button', { type: 'button', class: 'btn btn-quiet small now-back', 'data-back': '', onclick: () => (itemId ? app.go('now', { packId }) : app.go('home')) },
     ico('chevron-left'), ' ', itemId ? t('nowToList') : t('lessonBack'));
   const title = h('h1', { class: itemId ? 'sr' : 'now-title' }, t('nowTitle'));
   const head = h('header', { class: 'now-head' }, back, title);
@@ -103,6 +103,7 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
 
   function deck(packs, pack, items, at) {
     main.className = 'screen lesson reel-on now-screen';
+    main.setAttribute('data-step', '1'); // back goes to the list first
     // The pager of the lesson cards, with their one-time hint of the swipe.
     pager = reelPager(app, {
       axis: 'x', surface: root,

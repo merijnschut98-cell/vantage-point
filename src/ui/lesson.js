@@ -194,12 +194,9 @@ export function renderLesson(app, params, root) {
   let voiceLive = null; // the voice part on screen: its microphone and recording go when the screen changes
   let reelStop = null; // the lesson reel's pager and listeners
   let closeAct = null; // what the header cross does: on a reel card it returns to the trail, else it leaves
-  const cross = h('button', { class: 'icon-btn', 'aria-label': t('close'), onclick: () => (closeAct ? closeAct() : exit()) }, ico('x'));
-  // The phone's back: as the cross on a card (to the trail), else up to the lesson's module, wherever it was opened from.
-  cross.vpBack = () => (closeAct ? closeAct() : app.go(...exitTarget({ from: FROM_MODULE, moduleId })));
   root.append(
     h('header', { class: 'top round-top' },
-      cross,
+      h('button', { class: 'icon-btn', 'aria-label': t('close'), onclick: () => (closeAct ? closeAct() : exit()) }, ico('x')),
       title, h('div', {})),
     main);
 

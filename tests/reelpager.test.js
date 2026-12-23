@@ -755,3 +755,15 @@ test('axis x: a finger that made a text selection in this touch extends it, turn
   } finally { window.getSelection = had; }
   pager.destroy();
 });
+
+test('axis x: a swipe may start at the very side of the screen; one the phone takes over for its back gesture turns nothing', () => {
+  const { pager } = makeX();
+  pager.el.dispatch('touchstart', { touches: [{ clientX: 356, clientY: 300 }] });
+  pager.el.dispatch('touchmove', { touches: [{ clientX: 330, clientY: 300 }] });
+  pager.el.dispatch('touchcancel', {});
+  assert.equal(pager.index(), 0);
+  drag(pager, 358, 200);
+  assert.equal(pager.index(), 1);
+  drag(pager, 2, 200);
+  assert.equal(pager.index(), 0);
+});

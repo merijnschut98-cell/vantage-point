@@ -51,7 +51,7 @@ export function renderListenback(app, params, root) {
   const seq = app.navSeq;
   const urls = [];
   const store = recordings();
-  const main = h('main', { class: 'screen listenback' }, h('p', { class: 'muted loading' }, '…'));
+  const main = h('main', { class: 'screen listenback', 'data-step': params.id ? '1' : null }, h('p', { class: 'muted loading' }, '…'));
   const back = () => (params.id ? app.go('listenback') : app.go('home'));
   root.append(
     h('header', { class: 'top round-top' },

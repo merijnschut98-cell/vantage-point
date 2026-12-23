@@ -1,6 +1,6 @@
 // The phone's back button in a real browser (design 2026-12-23-back-gesture.md): Playwright's goBack and real touch at a
 // phone size. Back goes one step back in the app, from the start screen it leaves (to the blank page opened first),
-// every history entry is added during a tap, and a swipe from the screen's edge turns no card.
+// every history entry is added during a tap, and one touch never turns a card and goes back at once.
 // Run: node e2e/back.mjs
 import { startServer } from './serve.mjs';
 import { createRequire } from 'node:module';
@@ -36,12 +36,13 @@ try {
   const open = async () => { await page.goto('about:blank'); await page.goto(server.base); await page.waitForFunction(() => window.__app); await settle(); };
   const tap = async (sel) => { await page.locator(sel).first().tap(); await settle(); };
   const app = (fn, arg) => page.evaluate(fn, arg);
-  const swipe = async (from, to) => {
+  // taken: the phone takes the touch over for its own back gesture, and the page gets a touchcancel
+  const swipe = async (from, to, taken = false) => {
     const box = await page.locator('.reel').boundingBox();
     const y = Math.round(box.y + 60);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: from, y }] });
-    for (let k = 1; k <= 6; k++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: Math.round(from + ((to - from) * k) / 6), y }] });
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    for (let k = 1; k <= (taken ? 2 : 6); k++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: Math.round(from + ((to - from) * k) / 6), y }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: taken ? 'touchCancel' : 'touchEnd', touchPoints: [] });
     await settle();
   };
   const card = () => page.evaluate(() => [...document.querySelectorAll('.reel-card')].findIndex((c) => !c.hasAttribute('inert')));
@@ -52,7 +53,7 @@ try {
   await open();
   await tap('.start-tile-eng');
   await app(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.gridbasics' }));
-  await app((p) => window.__app.go('lesson', p), LESSON);
+  await app((p) => window.__app.go('lesson', p), { ...LESSON, from: 'module' });
   await page.locator('.trail-go').waitFor();
   await tap('.trail-go');
   let w = await where();
@@ -60,17 +61,30 @@ try {
   // answer the guesses, so the first card turns
   for (let i = 0; i < 6 && await page.locator('.reel-card:not([inert]) .opt').count(); i++) { await tap('.reel-card:not([inert]) .opt'); await page.waitForTimeout(900); if (await page.locator('.reel-card:not([inert]) .opt').count()) await tap('.reel-card:not([inert]) .reel-next'); }
   const first = await card();
-  await swipe(358, 120);
-  check(await card() === first, 'a swipe from the right edge turns no card');
+  await swipe(358, 120, true);
+  check(await card() === first, 'a swipe the phone takes for back turns no card');
+  await swipe(357, 120);
+  check(await card() === first + 1, `a thumb that starts at the very side turns the card (${first} to ${await card()})`);
   await swipe(3, 250);
-  check(await card() === first, 'a swipe from the left edge turns no card');
-  await swipe(300, 60);
-  check(await card() === first + 1, `a swipe on the card turns it (${first} to ${await card()})`);
+  check(await card() === first, `and back again (${await card()})`);
   await back(); w = await where(); check(w.trail && !w.stack, `back from a later card: the trail ${JSON.stringify(w)}`);
   await back(); w = await where(); check(w.screen === 'module', `then the module ${JSON.stringify(w)}`);
   await back(); w = await where(); check(w.screen === 'home' && w.subject === 'eng', `then the subject ${JSON.stringify(w)}`);
   await back(); w = await where(); check(w.screen === 'home' && w.subject === 'start' && w.vp === 0, `then the start screen ${JSON.stringify(w)}`);
   await left('after the chain');
+
+  // back and the cross go to the same place: a lesson opened from the start screen returns there
+  for (const how of ['back', 'cross']) {
+    await open();
+    await tap('.start-tile-eng');
+    await app(() => window.__app.setSubject('start'));
+    await app((p) => window.__app.go('lesson', p), LESSON);
+    await page.locator('.trail-go').waitFor();
+    await tap('.screen');
+    if (how === 'back') await back(); else await tap('.round-top .icon-btn');
+    w = await where(); check(w.screen === 'home' && w.subject === 'start' && w.vp === 0, `${how} on a lesson opened from the start screen ${JSON.stringify(w)}`);
+    await left(`after ${how} on that lesson`);
+  }
 
   // the app's own buttons keep history in step; back twice quickly
   await open();
@@ -84,7 +98,7 @@ try {
   await page.locator('.trail-go').waitFor();
   await tap('.trail-go');
   await page.evaluate(() => { history.back(); }); await page.waitForTimeout(60); await back();
-  w = await where(); check(w.screen === 'module', `two quick backs end on the module ${JSON.stringify(w)}`);
+  w = await where(); check(w.screen === 'home' && w.subject === 'eng', `two quick backs end on the subject it was opened from ${JSON.stringify(w)}`);
 
   // a practice test: as its cross
   await open();
@@ -133,6 +147,38 @@ try {
   await app(() => window.__app.startDrill('minute'));
   await tap('.screen');
   await back(); w = await where(); check(w.screen === 'home' && w.subject === 'speak', `back from a round: home ${JSON.stringify(w)}`);
+
+  // a session of three rounds: back on the feedback goes on to the next round, as its button; that round's back is its cross
+  await open();
+  await tap('.start-tile-speak');
+  const rounds = () => page.evaluate(() => window.__app.state.history.length);
+  await app(() => {
+    const a = window.__app;
+    const prompts = [1, 2, 3].map((n) => ({ drill: 'minute', id: `x${n}`, body: `b${n}`, seenIds: [] }));
+    a.session = { prompts, index: 0, xp: 0, levelUp: false };
+    a.go('feedback', { prompt: prompts[0], transcript: 'een twee drie vier vijf zes zeven acht', durationS: 20, targetS: 60, mode: 'type', audio: null });
+  });
+  await tap('.screen');
+  const before = await rounds();
+  await back(); w = await where();
+  check(w.screen === 'round' && await page.evaluate(() => window.__app.session && window.__app.session.index) === 1, `back on the feedback: the next round ${JSON.stringify(w)}`);
+  check(await rounds() === before + 1, `the round is saved once (${before} to ${await rounds()})`);
+  await tap('.screen');
+  await back(); w = await where(); check(w.screen === 'home' && await rounds() === before + 1, `then home, nothing counted again ${JSON.stringify(w)}`);
+
+  // the welcome: the slide before, and out from the first
+  await open();
+  await app(() => { localStorage.setItem('spraakwater:v1', JSON.stringify({ settings: { lang: 'nl' } })); });
+  await page.goto('about:blank'); await page.goto(server.base); await page.waitForFunction(() => window.__app); await settle();
+  const slide = () => page.locator('.welcome-count').textContent();
+  const slide1 = await slide();
+  await tap('.welcome .btn-primary');
+  const slide2 = await slide();
+  await tap('.welcome .btn-primary');
+  await back(); check(await slide() === slide2, `back on the third slide: ${await slide()}`);
+  await back(); check(await slide() === slide1, `back on the second slide: ${await slide()}`);
+  await left('from the first slide');
+  await page.goto(server.base); await page.waitForFunction(() => window.__app);
 
   check(await page.evaluate(() => sessionStorage.getItem('unasked')) === null, 'an entry was added without a tap');
   await ctx.close();

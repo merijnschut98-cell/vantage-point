@@ -2,6 +2,7 @@
 // entry added without a user action is skipped by back, so none may ever be added that way.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { installFakeDom } from './fixtures/fakedom.js';
 
 installFakeDom();
@@ -22,6 +23,7 @@ function world(screen = 'home', subject = 'start') {
     get state() { return this.entries[this.i]; },
     pushState(s) { if (!act.isActive) this.unasked += 1; this.entries.splice(this.i + 1, Infinity, s); this.i += 1; },
     go(d) { queue.push(() => this.move(d)); },
+    replaceState(s) { this.entries[this.i] = s; },
     move(d) { const to = this.i + d; if (to < 0 || to >= this.entries.length) return; this.i = to; listeners.popstate({ state: this.state }); },
   };
   const win = {
@@ -30,17 +32,18 @@ function world(screen = 'home', subject = 'start') {
   };
   const app = {
     subject, lessonRound: null, calls: [],
-    go(s) { this.calls.push(['go', s]); root.dataset.screen = s; },
-    setSubject(id) { this.calls.push(['subject', id]); this.subject = id; root.dataset.screen = 'home'; },
+    go(s) { this.calls.push(['go', s]); root.replaceChildren(); root.dataset.screen = s; },
+    setSubject(id) { this.calls.push(['subject', id]); this.subject = id; root.replaceChildren(); root.dataset.screen = 'home'; },
   };
   const timers = [];
+  const slow = []; // the give-up timers
   const run = () => { while (queue.length || timers.length) { if (queue.length) queue.shift()(); else timers.shift()(); } };
-  const start = () => watchBack(app, root, { win, doc, later: (fn, ms) => { if (!ms) timers.push(fn); } });
+  const start = () => watchBack(app, root, { win, doc, later: (fn, ms) => { if (ms) slow.push(fn); else timers.push(fn); } });
   // a tap that draws something
   const tap = (draw = () => {}) => { act.isActive = true; listeners.click({ isTrusted: true }); draw(); run(); act.isActive = false; };
   const back = () => { history.move(-1); run(); };
   const show = (s, ...nodes) => () => { root.dataset.screen = s; root.replaceChildren(...nodes); };
-  return { root, doc, app, history, start, tap, back, run, show, listeners, act };
+  return { root, doc, app, history, start, tap, back, run, show, listeners, act, giveUp: () => { while (slow.length) slow.shift()(); } };
 }
 const cross = (fn) => h('header', { class: 'top round-top' }, h('button', { class: 'icon-btn', onclick: fn }, 'x'));
 
@@ -137,4 +140,126 @@ test('a back that changes nothing still uses up its entry: no trap', () => {
   for (let i = 0; i < 3; i++) w.back();
   assert.equal(w.history.i, 0);
   assert.equal(w.history.unasked, 0);
+});
+
+// ---- the list: one place for a new screen
+const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+const appJs = read('src/app.js');
+const SCREENS = [.../const SCREENS = \{([\s\S]*?)\n\};/.exec(appJs)[1].matchAll(/^\s*(\w+): (\w+),/gm)].map((m) => [m[1], m[2]]);
+
+test('every screen of the app has a depth: a new one is added to DEPTH in src/ui/backnav.js', () => {
+  assert.ok(SCREENS.length >= 24);
+  assert.deepEqual(SCREENS.map(([s]) => s).filter((s) => !Object.hasOwn(DEPTH, s)), []);
+});
+
+test('every screen has a control for back, or is one that goes to the start screen or home without', () => {
+  const WITHOUT = ['progress', 'settings', 'friendrate', 'done'];
+  for (const [screen, fn] of SCREENS) {
+    if (WITHOUT.includes(screen)) continue;
+    const file = new RegExp(`import \\{[^}]*\\b${fn}\\b[^}]*\\} from '\\./(ui/[^']+)'`).exec(appJs);
+    assert.ok(file, `${screen}: where is ${fn}?`);
+    assert.match(read(`src/${file[1]}`), /round-top|data-back|back-btn/, `${screen} has no cross, back button or data-back`);
+  }
+});
+
+test('every sheet says aria-modal, so back closes it first', () => {
+  for (const f of fs.readdirSync(new URL('../src/ui/', import.meta.url)).filter((x) => x.endsWith('.js'))) {
+    const src = read(`src/ui/${f}`);
+    assert.equal((src.match(/role: '(alert)?dialog'/g) || []).length, (src.match(/'aria-modal': 'true'/g) || []).length, f);
+  }
+});
+
+test('data-step: a step inside a screen is one deeper; a strange value counts for nothing', () => {
+  const w = world('now');
+  const main = h('main', { 'data-step': '1' });
+  w.root.append(main);
+  assert.equal(depthOf(w.app, w.root, w.doc), 3);
+  for (const [v, n] of [['-4', 2], ['x', 2], ['', 2], ['1e9', 7]]) { main.setAttribute('data-step', v); assert.equal(depthOf(w.app, w.root, w.doc), n, v); }
+});
+
+test('the number in an entry is not trusted: junk counts as none, a number with nothing below it is put right', () => {
+  for (const state of [{ vp: 1e9 }, { vp: -2 }, { vp: '3' }, { vp: 2.5 }, 'x', { other: 1 }]) {
+    const w = world();
+    w.history.entries[0] = state;
+    w.start(); w.run();
+    w.tap(w.show('settings'));
+    assert.equal(w.history.i, 1, JSON.stringify(state));
+  }
+  const w = world();
+  w.history.entries[0] = { vp: 4 }; // says four of ours are below: there are none
+  w.start(); w.run();
+  assert.equal(w.history.i, 0);
+  w.giveUp(); w.run();
+  assert.equal(w.history.state.vp, 0);
+  w.tap(w.show('settings'));
+  assert.equal(w.history.i, 1, 'and it goes on as normal');
+});
+
+test('two quick backs count as two, whichever lands first', () => {
+  const w = world();
+  w.start();
+  w.tap(w.show('lesson', cross(() => w.app.go('home'))));
+  w.app.subject = 'eng';
+  w.history.move(-1); // the first: home of the subject; our own go(-1) is on its way
+  w.history.move(-1); // the second lands before it
+  w.run();
+  assert.equal(w.root.dataset.screen, 'home');
+  assert.equal(w.app.subject, 'start');
+  assert.equal(w.history.i, 0);
+  assert.equal(w.history.unasked, 0);
+});
+
+test('back while a round is being saved (its cross is off) does nothing, and nothing gets stuck', () => {
+  const w = world();
+  w.start();
+  let left = 0;
+  w.tap(w.show('round', h('header', { class: 'round-top' }, h('button', { class: 'icon-btn', disabled: true, onclick: () => { left += 1; } }))));
+  const btn = w.root.querySelector('.icon-btn');
+  const click = btn.click.bind(btn);
+  btn.click = () => { if (!btn.disabled && btn.getAttribute('disabled') === null) click(); }; // as a browser does
+  w.back();
+  assert.equal(left, 0);
+  assert.equal(w.root.dataset.screen, 'round');
+  assert.equal(w.history.i, 1);
+});
+
+// ---- the screens themselves
+const { renderWelcome } = await import('../src/ui/welcome.js');
+const { renderFeedback } = await import('../src/ui/feedback.js');
+const { translator } = await import('../src/i18n.js');
+const { defaultState } = await import('../src/core/storage.js');
+
+test('welcome: back is the slide before, and from the first slide it leaves the app', () => {
+  const w = world('welcome');
+  Object.assign(w.app, { t: translator('nl'), lang: 'nl', state: defaultState() });
+  renderWelcome(w.app, {}, w.root);
+  w.start();
+  const count = () => w.root.querySelector('.welcome-count').textContent;
+  const first = count();
+  const next = () => w.tap(() => w.root.querySelector('.btn-primary').click());
+  next(); const second = count(); next();
+  assert.equal(w.history.i, 2);
+  w.back(); assert.equal(count(), second);
+  w.back(); assert.equal(count(), first);
+  assert.equal(w.history.i, 0, 'the next back leaves');
+  assert.deepEqual(w.app.calls, []);
+});
+
+test('feedback in a session: back saves the round once and goes on as the button does; the session stays', () => {
+  for (const transcript of ['een twee drie vier vijf zes zeven acht', 'een']) {
+    const w = world('feedback');
+    const ended = [];
+    const session = { index: 0, prompts: [{}, {}, {}], xp: 0 };
+    Object.assign(w.app, {
+      t: translator('nl'), lang: 'nl', state: defaultState(), session, content: {}, toast() {}, today: () => '2026-12-23',
+      setState(s) { this.state = s; }, addToSession() {}, nextAfterRound(r) { ended.push(r); },
+    });
+    globalThis.window.speechSynthesis = undefined;
+    renderFeedback(w.app, { prompt: { drill: 'minute', id: 'x', body: 'b', seenIds: ['x'] }, transcript, durationS: 20, targetS: 60, mode: 'type', audio: null }, w.root);
+    stepBack(w.app, w.root, w.doc);
+    assert.equal(ended.length, 1);
+    assert.equal(w.app.state.history.length, transcript === 'een' ? 0 : 1);
+    assert.equal(w.app.session, session);
+    assert.deepEqual(w.app.calls, [], 'not home');
+  }
 });
