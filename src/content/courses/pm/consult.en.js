@@ -181,7 +181,7 @@ export default {
         },
         {
           term: 'Options',
-          def: 'Two or three ways to buy the work, so the client chooses how rather than whether.',
+          def: 'Choices put side by side. In a proposal: two or three ways to buy the work, so the client chooses how rather than whether.',
         },
       ],
     },
@@ -495,6 +495,7 @@ export default {
         },
         {
           q: 'In the value conversation, what do you agree with the client before you name a fee?',
+          hint: 'You can only name a fee once you know what the client measures it against. What must be fixed?',
           options: ['Your day rate, the number of days and travel costs', 'The objectives, how they are measured, and their worth', 'What the client paid consultants in the past', 'How the fee is invoiced and when it is paid'],
           answer: 'The objectives, how they are measured, and their worth',
           why: 'The fee is anchored in an agreed value; without that, it is just a high price.',
@@ -1201,6 +1202,7 @@ export default {
         },
         {
           q: 'A manager keeps raising objections, even after you answer them one by one. How do you tell a genuine objection from resistance?',
+          hint: 'Watch what happens after you have answered properly: is the concern gone, or does a new one appear?',
           options: ['A genuine objection usually comes from a senior', 'A genuine objection goes away when you answer it', 'Resistance is usually loud and openly hostile', 'Resistance mostly shows at the start of a project'],
           answer: 'A genuine objection goes away when you answer it',
           why: 'Resistance returns in another form, however good your answer was.',
@@ -1289,6 +1291,7 @@ export default {
       pre: [
         {
           q: 'In Schein’s terms, what is a Level 1 relationship?',
+          hint: 'Think of how you talk to someone at a counter: you know their job, and what else?',
           options: ['A personal bond where you share private worries', 'A relationship where one side exploits the other', 'A role-based, transactional relation at a distance', 'A long-term retainer contract with a client'],
           answer: 'A role-based, transactional relation at a distance',
           why: 'Level 1 is the classic professional relationship: roles, a transaction and professional distance.',
@@ -1376,12 +1379,14 @@ export default {
         },
         {
           q: 'A change is too messy to plan fully in advance. What is an adaptive move in that situation?',
+          hint: 'If you cannot see the end, how big do you make the first move?',
           options: ['A full change plan adapted to the client’s budget', 'A sudden change of consultant halfway through the work', 'Adapting your slides to the client’s own house style', 'A small joint step whose effect you watch together'],
           answer: 'A small joint step whose effect you watch together',
           why: 'In a mess you can’t plan everything, so each step also teaches you what the next should be.',
         },
         {
           q: 'Your client calls his problem “complicated”. What makes it a mess rather than a puzzle?',
+          hint: 'A puzzle has one solution you can find. What differs when the problem keeps moving?',
           options: ['It has one clear root cause that an expert can find and fix', 'It keeps changing, with many causes and no single fix', 'It involves more than three departments at the same time', 'It costs more than the client’s yearly budget'],
           answer: 'It keeps changing, with many causes and no single fix',
           why: 'A puzzle has an answer; a mess has only better and worse next steps.',
@@ -1515,7 +1520,7 @@ export default {
           id: 'conflict',
           title: 'Recognising conflicts of interest',
           teach: [
-            'A conflict of interest is a situation in which your own gain can bend your advice. It also comes in quieter forms. Working for two competing manufacturers on the same subject. Being hired to “confirm” a decision already made. Advising on a follow-up project you would carry out yourself.\n\nThe test: would you be fine with the client putting your reasoning and your invoice side by side? If not, disclose it or step back.',
+            'A conflict of interest is a situation in which your own gain can bend your advice. It also comes in quieter forms. Working for two competing manufacturers on the same subject. Being hired to “confirm” a decision already made. Advising on a next project that you would carry out yourself.\n\nThe test: would you be fine with the client putting your reasoning and your invoice side by side? If not, disclose it or step back.',
             'Professional bodies put this on paper. The Ooa, the Dutch professional association of organisation consultants, has a code of conduct on independence and confidentiality, and large clients put their own rules in the contract.\n\nWhere consultants differ: one will not work for a client’s competitor for a year; another does, with separate teams and clear walls. A sharp question: “Would I advise the same if it earned me nothing?”',
           ],
           why: [
@@ -1591,12 +1596,12 @@ export default {
             'Charging a fixed fee for your advice',
             'Being hired to confirm a decision already made',
             'Advising a client in a sector you know a lot about',
-            'Advising on a follow-up project you would carry out yourself',
+            'Advising on a next project that you would carry out yourself',
           ],
           answers: [
             'Working for two competing manufacturers on the same subject',
             'Being hired to confirm a decision already made',
-            'Advising on a follow-up project you would carry out yourself',
+            'Advising on a next project that you would carry out yourself',
           ],
           why: 'Working for two competitors on the same subject, being hired to confirm a decision and advising on a project you carry out yourself all bend your advice. A fixed fee or a client in their own sector do not.',
         },
@@ -1737,6 +1742,7 @@ export default {
         },
         {
           q: 'What does data minimisation mean in practice?',
+          hint: 'Start from your question, not from everything that is in the system.',
           options: ['Ask only for the data your question needs', 'Replace names with codes so nobody recognises the people', 'Ask for all available data, so nothing is missing later', 'Keep the data as long as possible, for later projects'],
           answer: 'Ask only for the data your question needs',
           why: 'Less personal data means less risk and fewer rules to meet.',
@@ -1821,6 +1827,7 @@ export default {
       pre: [
         {
           q: 'What makes an ethical dilemma different from a plain wrong?',
+          hint: 'With something plainly wrong you know the answer. What makes choosing hard here?',
           options: [
             'A dilemma is usually about money',
             'Two legitimate values clash, so no option is clean',
@@ -2260,6 +2267,7 @@ export default {
         },
         {
           q: 'What is an adjacent problem?',
+          hint: 'You saw it while working on something else. How does it relate to your assignment?',
           options: ['A problem near the one you solved, seen in the work', 'A problem you saw at the client’s closest competitor', 'Any new sales opportunity you spot at the client', 'A problem the client has already solved on its own'],
           answer: 'A problem near the one you solved, seen in the work',
           why: 'You have evidence for it and context the client trusts, so raising it is advice, not a pitch.',
@@ -2543,6 +2551,7 @@ export default {
       pre: [
         {
           q: 'What turns a post into thought leadership?',
+          hint: 'Many posts repeat what everyone already thinks. What should a reader gain that is new?',
           options: ['It gets many likes and shares in the first hour', 'It neatly sums up a popular book or a new trend', 'It is published on a well-known business site', 'It takes a position clients could dispute'],
           answer: 'It takes a position clients could dispute',
           why: 'A point of view is a claim; a summary of trends is not.',
@@ -2823,6 +2832,7 @@ export default {
         },
         {
           q: 'Which pattern raises the risk of false self-employment for an independent in the Netherlands?',
+          hint: 'Look for the pattern in which the client treats you like one of its own staff.',
           options: ['Working long for one client, under its direction', 'Three clients at once in different sectors', 'Pricing a project at a fixed fee', 'Using your own laptop and your own methods'],
           answer: 'Working long for one client, under its direction',
           why: 'Long, directed work embedded in one client looks like employment.',
