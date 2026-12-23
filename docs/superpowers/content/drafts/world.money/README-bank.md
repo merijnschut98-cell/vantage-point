@@ -1,8 +1,8 @@
 # Practice-test bank world.money (draft)
 
-Files: `bank.nl.js`, `bank.en.js`, `bank.charts.js` (goes to `src/content/courses/pictures/world.money.js`). No variants. Ids are stable.
+Files: `bank.nl.js`, `bank.en.js`, `bank.blueprint.js`, `bank.charts.js` (goes to `src/content/courses/pictures/world.money.js`). No variants. Ids are stable.
 
-Still to do when wiring: `banks/world.money.blueprint.js` (the validator asks for it; not part of this draft), `banklist.js`, the SHELL list.
+Still to do when wiring: copy the files to `banks/`, add `world.money` to `banklist.js`, add the files to the SHELL list.
 
 Facts in an item rest on the lesson sentence named in the table (sources of the lessons: README.md, README-debt.md, README-trade.md, README-growth.md). Situations, names and amounts are invented for practice.
 
