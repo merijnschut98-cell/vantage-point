@@ -1,0 +1,354 @@
+{
+ "entry": {
+  "id": "perf.dashboards",
+  "subject": "perf",
+  "track": "data",
+  "level": 2,
+  "topics": [
+   {
+    "id": "decisions",
+    "title": {
+     "en": "Decisions first",
+     "nl": "Eerst het besluit"
+    },
+    "levels": [
+     "perf.dashboards.decide",
+     "perf.dashboards.sketch",
+     "perf.dashboards.layers",
+     "perf.dashboards.owner"
+    ]
+   },
+   {
+    "id": "charts",
+    "title": {
+     "en": "Choosing the chart",
+     "nl": "De juiste grafiek"
+    },
+    "levels": [
+     "perf.dashboards.question",
+     "perf.dashboards.clean",
+     "perf.dashboards.dense",
+     "perf.dashboards.mislead"
+    ]
+   },
+   {
+    "id": "notation",
+    "title": {
+     "en": "One visual language",
+     "nl": "Eén beeldtaal"
+    },
+    "levels": [
+     "perf.dashboards.samelook",
+     "perf.dashboards.variance",
+     "perf.dashboards.standard",
+     "perf.dashboards.convert"
+    ]
+   },
+   {
+    "id": "board",
+    "title": {
+     "en": "The board in use",
+     "nl": "Het bord in gebruik"
+    },
+    "levels": [
+     "perf.dashboards.readboard",
+     "perf.dashboards.board",
+     "perf.dashboards.alive",
+     "perf.dashboards.story"
+    ]
+   }
+  ],
+  "lessons": [
+   "perf.dashboards.decide",
+   "perf.dashboards.sketch",
+   "perf.dashboards.layers",
+   "perf.dashboards.owner",
+   "perf.dashboards.question",
+   "perf.dashboards.clean",
+   "perf.dashboards.dense",
+   "perf.dashboards.mislead",
+   "perf.dashboards.samelook",
+   "perf.dashboards.variance",
+   "perf.dashboards.standard",
+   "perf.dashboards.convert",
+   "perf.dashboards.readboard",
+   "perf.dashboards.board",
+   "perf.dashboards.alive",
+   "perf.dashboards.story"
+  ],
+  "questions": {
+   "perf.dashboards.decide": 6,
+   "perf.dashboards.sketch": 6,
+   "perf.dashboards.layers": 5,
+   "perf.dashboards.owner": 5,
+   "perf.dashboards.question": 5,
+   "perf.dashboards.clean": 6,
+   "perf.dashboards.dense": 5,
+   "perf.dashboards.mislead": 6,
+   "perf.dashboards.samelook": 6,
+   "perf.dashboards.variance": 6,
+   "perf.dashboards.standard": 6,
+   "perf.dashboards.convert": 6,
+   "perf.dashboards.readboard": 4,
+   "perf.dashboards.board": 7,
+   "perf.dashboards.alive": 5,
+   "perf.dashboards.story": 5
+  },
+  "parts": {
+   "perf.dashboards.decide": [
+    "purpose",
+    "sentence",
+    "uses"
+   ],
+   "perf.dashboards.sketch": [
+    "drawout",
+    "question",
+    "number",
+    "paper",
+    "test"
+   ],
+   "perf.dashboards.layers": [
+    "first",
+    "down",
+    "kinds",
+    "readers",
+    "fresh"
+   ],
+   "perf.dashboards.owner": [
+    "seen",
+    "after",
+    "not",
+    "off",
+    "evidence"
+   ],
+   "perf.dashboards.question": [
+    "line",
+    "bars",
+    "table",
+    "number"
+   ],
+   "perf.dashboards.clean": [
+    "eye",
+    "five",
+    "zero",
+    "labels",
+    "pie",
+    "beforeafter"
+   ],
+   "perf.dashboards.dense": [
+    "bullet",
+    "multiples",
+    "spark",
+    "choose",
+    "gauge"
+   ],
+   "perf.dashboards.mislead": [
+    "axis",
+    "twoaxes",
+    "period",
+    "warning",
+    "better"
+   ],
+   "perf.dashboards.samelook": [
+    "kinds",
+    "forms",
+    "gap",
+    "pages"
+   ],
+   "perf.dashboards.variance": [
+    "show",
+    "meaning",
+    "scale",
+    "notonly"
+   ],
+   "perf.dashboards.standard": [
+    "choices",
+    "gain",
+    "brand",
+    "phone",
+    "choose"
+   ],
+   "perf.dashboards.convert": [
+    "first",
+    "sidebyside",
+    "slower",
+    "exception",
+    "promise"
+   ],
+   "perf.dashboards.readboard": [
+    "hangs",
+    "rows",
+    "order",
+    "normal"
+   ],
+   "perf.dashboards.board": [
+    "minute",
+    "red",
+    "hourly",
+    "leaders",
+    "wrong"
+   ],
+   "perf.dashboards.alive": [
+    "three",
+    "mix",
+    "phone",
+    "dying",
+    "repair"
+   ],
+   "perf.dashboards.story": [
+    "message",
+    "one",
+    "omit",
+    "ask",
+    "cannot"
+   ]
+  }
+ },
+ "parts": {
+  "perf.dashboards.decide": [
+   "purpose",
+   "sentence",
+   "uses"
+  ],
+  "perf.dashboards.sketch": [
+   "drawout",
+   "question",
+   "number",
+   "paper",
+   "test"
+  ],
+  "perf.dashboards.layers": [
+   "first",
+   "down",
+   "kinds",
+   "readers",
+   "fresh"
+  ],
+  "perf.dashboards.owner": [
+   "seen",
+   "after",
+   "not",
+   "off",
+   "evidence"
+  ],
+  "perf.dashboards.question": [
+   "line",
+   "bars",
+   "table",
+   "number"
+  ],
+  "perf.dashboards.clean": [
+   "eye",
+   "five",
+   "zero",
+   "labels",
+   "pie",
+   "beforeafter"
+  ],
+  "perf.dashboards.dense": [
+   "bullet",
+   "multiples",
+   "spark",
+   "choose",
+   "gauge"
+  ],
+  "perf.dashboards.mislead": [
+   "axis",
+   "twoaxes",
+   "period",
+   "warning",
+   "better"
+  ],
+  "perf.dashboards.samelook": [
+   "kinds",
+   "forms",
+   "gap",
+   "pages"
+  ],
+  "perf.dashboards.variance": [
+   "show",
+   "meaning",
+   "scale",
+   "notonly"
+  ],
+  "perf.dashboards.standard": [
+   "choices",
+   "gain",
+   "brand",
+   "phone",
+   "choose"
+  ],
+  "perf.dashboards.convert": [
+   "first",
+   "sidebyside",
+   "slower",
+   "exception",
+   "promise"
+  ],
+  "perf.dashboards.readboard": [
+   "hangs",
+   "rows",
+   "order",
+   "normal"
+  ],
+  "perf.dashboards.board": [
+   "minute",
+   "red",
+   "hourly",
+   "leaders",
+   "wrong"
+  ],
+  "perf.dashboards.alive": [
+   "three",
+   "mix",
+   "phone",
+   "dying",
+   "repair"
+  ],
+  "perf.dashboards.story": [
+   "message",
+   "one",
+   "omit",
+   "ask",
+   "cannot"
+  ]
+ },
+ "shell": [
+  "src/content/courses/perf/dashboards.nl.js",
+  "src/content/courses/perf/dashboards.en.js",
+  "src/content/courses/pictures/perf.dashboards.js",
+  "src/content/courses/banks/perf.dashboards.nl.js",
+  "src/content/courses/banks/perf.dashboards.en.js",
+  "src/content/courses/banks/perf.dashboards.blueprint.js"
+ ],
+ "sizes": {
+  "src/content/courses/perf/dashboards.nl.js": {
+   "raw": 218598,
+   "gzip": 61516
+  },
+  "src/content/courses/perf/dashboards.en.js": {
+   "raw": 214590,
+   "gzip": 59485
+  },
+  "src/content/courses/pictures/perf.dashboards.js": {
+   "raw": 52071,
+   "gzip": 6881
+  },
+  "src/content/courses/banks/perf.dashboards.nl.js": {
+   "raw": 37706,
+   "gzip": 11702
+  },
+  "src/content/courses/banks/perf.dashboards.en.js": {
+   "raw": 36494,
+   "gzip": 11097
+  },
+  "src/content/courses/banks/perf.dashboards.blueprint.js": {
+   "raw": 9030,
+   "gzip": 3665
+  }
+ },
+ "total": {
+  "raw": 568489,
+  "gzip": 154346
+ }
+}

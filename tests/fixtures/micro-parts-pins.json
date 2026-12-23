@@ -5545,6 +5545,113 @@
       "mind",
       "outcome",
       "lookback"
+    ],
+    "perf.dashboards.decide": [
+      "purpose",
+      "sentence",
+      "uses"
+    ],
+    "perf.dashboards.sketch": [
+      "drawout",
+      "question",
+      "number",
+      "paper",
+      "test"
+    ],
+    "perf.dashboards.layers": [
+      "first",
+      "down",
+      "kinds",
+      "readers",
+      "fresh"
+    ],
+    "perf.dashboards.owner": [
+      "seen",
+      "after",
+      "not",
+      "off",
+      "evidence"
+    ],
+    "perf.dashboards.question": [
+      "line",
+      "bars",
+      "table",
+      "number"
+    ],
+    "perf.dashboards.clean": [
+      "eye",
+      "five",
+      "zero",
+      "labels",
+      "pie",
+      "beforeafter"
+    ],
+    "perf.dashboards.dense": [
+      "bullet",
+      "multiples",
+      "spark",
+      "choose",
+      "gauge"
+    ],
+    "perf.dashboards.mislead": [
+      "axis",
+      "twoaxes",
+      "period",
+      "warning",
+      "better"
+    ],
+    "perf.dashboards.samelook": [
+      "kinds",
+      "forms",
+      "gap",
+      "pages"
+    ],
+    "perf.dashboards.variance": [
+      "show",
+      "meaning",
+      "scale",
+      "notonly"
+    ],
+    "perf.dashboards.standard": [
+      "choices",
+      "gain",
+      "brand",
+      "phone",
+      "choose"
+    ],
+    "perf.dashboards.convert": [
+      "first",
+      "sidebyside",
+      "slower",
+      "exception",
+      "promise"
+    ],
+    "perf.dashboards.readboard": [
+      "hangs",
+      "rows",
+      "order",
+      "normal"
+    ],
+    "perf.dashboards.board": [
+      "minute",
+      "red",
+      "hourly",
+      "leaders",
+      "wrong"
+    ],
+    "perf.dashboards.alive": [
+      "three",
+      "mix",
+      "phone",
+      "dying",
+      "repair"
+    ],
+    "perf.dashboards.story": [
+      "message",
+      "one",
+      "omit",
+      "ask",
+      "cannot"
     ]
   }
 }

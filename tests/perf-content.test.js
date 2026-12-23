@@ -70,7 +70,7 @@ test('pins: the new pins match the live content of the old lessons', () => {
   assert.ok(meta);
   // A moved lesson is pinned on its new id (test 21); its count there is the pin plus the slots its wave appended.
   const moved = lessonAlias();
-  const APPENDED = { 'perf.kpis.steer': 1, 'perf.variation.signals': 4 };
+  const APPENDED = { 'perf.kpis.steer': 1, 'perf.variation.signals': 4, 'perf.dashboards.board': 3 };
   for (const id of Object.keys(pins)) {
     const to = moved[id];
     if (!to) assert.equal(meta.questions[id], pins[id].questions, id);
