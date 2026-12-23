@@ -3059,7 +3059,7 @@ export default {
       title: 'Jezelf leiden',
       pre: [
         {
-          q: 'Vlak voor een grote presentatie bonkt je hart. Welke aanpak werkte in experimenten beter?',
+          q: 'Vlak voor een grote presentatie bonkt je hart. Welke aanpak werkte beter in de eerste experimenten hierover?',
           options: [
             'Tegen jezelf zeggen dat je rustig moet worden',
             'Minder voorbereiden zodat je niet gaat malen',
@@ -3067,7 +3067,7 @@ export default {
             'Tegen jezelf zeggen “ik heb er zin in”',
           ],
           answer: 'Tegen jezelf zeggen “ik heb er zin in”',
-          why: 'Zenuwen en opwinding voelen in je lijf hetzelfde; het als opwinding benoemen gaf betere prestaties (Brooks, 2014).',
+          why: 'Zenuwen en opwinding voelen in je lijf hetzelfde. In de experimenten van Brooks (2014) deden mensen die het opwinding noemden het beter; een herhaling in 2025 vond bij toespraken wel het gevoel, maar niet de betere toespraak.',
         },
       ],
       parts: [
@@ -3108,7 +3108,7 @@ export default {
           id: 'nerves',
           title: 'Zenuwen als energie',
           teach: [
-            'Zenuwen. De spanning in je lijf vóór een groot moment voelt als opwinding. In experimenten van Alison Wood Brooks (2014) deden mensen die vóór een toespraak of rekentoets “ik heb er zin in” (I’m excited) zeiden het beter dan mensen die probeerden te kalmeren. Dat herkaderen werkt omdat je de energie gebruikt in plaats van bevecht.\n\nAdem een minuut of twee langer uit dan in; dat kan je hartslag omlaag brengen. Bereid je eerste dertig seconden woord voor woord voor, zodat je op de rails staat als de adrenaline piekt.',
+            'Zenuwen. De spanning in je lijf vóór een groot moment voelt als opwinding; dat zo noemen heet herkaderen. In experimenten van Brooks (2014) deden mensen die “ik heb er zin in” zeiden het beter dan wie probeerde te kalmeren. Bij een herhaling met toespraken (Poynter en Pasqualini, 2025) voelden sprekers zich enthousiaster, maar beoordelaars vonden ze niet beter.\n\nAdem een minuut of twee langer uit dan in; dat kan je hartslag omlaag brengen. Bereid je eerste dertig seconden woord voor woord voor, voor als de adrenaline piekt.',
           ],
           why: [
             'Spanning en opwinding lijken lichamelijk sterk op elkaar, dus je kunt de energie een andere naam geven. Kalmeren vecht ertegen, herkaderen gebruikt die. Een uitgeademde ademhaling en een uitgeschreven opening geven je houvast.',
@@ -3303,7 +3303,7 @@ export default {
         },
         {
           term: 'Herkaderen',
-          def: 'Zenuwen opwinding noemen, zodat dezelfde energie je helpt in plaats van blokkeert.',
+          def: 'Zenuwen opwinding noemen, zodat je dezelfde spanning anders beleeft.',
         },
         {
           term: 'Assertieve uitspraak',

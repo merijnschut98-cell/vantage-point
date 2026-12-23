@@ -1100,3 +1100,22 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | wire wave 7, perf.conversation; pm.perform out of the app | sonnet | 131 | 36.1 min | 315k | 2736 pass, smoke 112, rollback dry run green; in review |
 | 2026-12-23 | review of wave 7, end of pm.perform | opus | 85 | 14.6 min | 295k | approve; four low findings, 1600 histories, no loss; Q3 (field films) to ask before wave 7 |
 | 2026-12-23 | queued browser checks, sweeps filter | sonnet | 47 | 29.1 min | 287k | checks good, one fault found (coach model cut at 150% text); the patch still held a line that skipped every older check, caught by the integrator |
+| 2026-12-23 | roadmap proposal | fable | 32 | 5.9 min | 185k | nine ranked proposals, work list, six questions for Merijn; task 4 of the list was already done |
+| 2026-12-23 | level proposals for four Speaking modules | opus | - | - | - | 64 lessons proposed, 5 questions for Merijn; one live claim in pm.lead.self to correct |
+| 2026-12-23 | 3D film 2, eng.lines.robotbasics: scene and stills | sonnet | 51 | 19.3 min | 337k | scene for the whole film, five stills; opus review running; stills with Merijn |
+| 2026-12-23 | bank lint and the claim in pm.lead.self | sonnet | - | - | - | 1 item rewritten, 29 kept with a reason; claim corrected from the 2025 replication; checker counts right answers of "all" items as wrong options |
+| 2026-12-23 | speak.words short, four lessons nl and en | sonnet | - | - | - | drafts on sw-short; opus review running |
+| 2026-12-23 | speak.words hedges, four lessons nl and en | sonnet | 40 | 8.0 min | 275k | drafts on sw-hedges; opus review running |
+| 2026-12-23 | speak.words assert, four lessons nl and en | opus | 59 | 11.9 min | 336k | drafts on sw-assert; review next |
+| 2026-12-23 | review speak.words short | opus | 35 | 8.0 min | 267k | 0 critical, 21 important, 13 minor; fixes applied on sw-short |
+| 2026-12-23 | review speak.words hedges | opus | - | - | - | 0 critical, 22 important, 8 minor; fixes applied on sw-hedges |
+| 2026-12-23 | speak.voice: ten typed questions to taps, and the review | sonnet, sonnet | 21 | 16.8 min | 215k | review replaced one and repaired seven (one factual error: t and k) |
+| 2026-12-23 | speak.words disagree, four lessons nl and en | sonnet | 43 | 11.2 min | 360k | drafts on sw-disagree; opus review running |
+| 2026-12-23 | review speak.words assert | opus | - | - | - | 0 critical, 23 important, 12 minor; fixes applied |
+| 2026-12-23 | speak.words bank, 40 items nl and en | sonnet | - | - | - | draft on sw-words, 0 errors, 0 lint; review follows |
+| 2026-12-23 | review speak.words disagree | opus | 46 | 9.1 min | 333k | 0 critical, 19 important, 16 minor; fixes applied on sw-words |
+| 2026-12-23 | review speak.words bank | sonnet | 29 | 6.2 min | 267k | 3 items replaced, 1 key swapped, tells removed; fixes applied; b25 rewritten by the integrator |
+| 2026-12-23 | review 3D film robotbasics | opus | 62 | 50 min | 324k | 11 findings, 3 high; fixes applied on film-robotbasics |
+| 2026-12-23 | narration voice test, samples and plan | sonnet | 47 | 44 min | 212k | samples sent to Merijn; Supertonic 3 candidate, Chatterbox too slow |
+| 2026-12-23 | four extra frames in the frame drill | sonnet | 34 | 29 min | 213k | sw-frames 270b983fe, all checks green; opus review waits for a free place |
+| 2026-12-23 | measure and reduce app size | sonnet | - | - | - | app-size 45c2f581e: preload list, 0.4 s sooner first screen; opus review waits |
