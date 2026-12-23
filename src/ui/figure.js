@@ -8,10 +8,8 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 
-// The page check, loaded only when a film or figure opens: the worker refreshes this file in the cache of the old
-// version, where a new module is missing until the new worker has its whole list, and a static import would then
-// stop the app from starting offline. When it cannot be loaded this rejects, so the caller takes its fallback and
-// nothing goes into a frame unchecked.
+// The page check, loaded only when a film or figure opens. When it cannot be loaded this rejects, so the caller
+// takes its fallback and nothing goes into a frame unchecked.
 const allowedPage = (...a) => import('../core/framecsp.js').then((m) => m.allowedPage(...a));
 
 // The app's theme setting, resolved to what the figure page understands.
