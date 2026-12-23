@@ -806,8 +806,8 @@ export default {
   "kind": "chart",
   "type": "line",
   "title": {
-   "en": "Market sector 2000 to 2023, % (CBS)",
-   "nl": "Marktsector 2000 tot 2023, % (CBS)"
+   "en": "Labour income share, market sector 2000 to 2023, % (CBS)",
+   "nl": "Aiq in de marktsector 2000 tot 2023, % (CBS)"
   },
   "x": {
    "from": 2000
@@ -858,8 +858,8 @@ export default {
   "kind": "chart",
   "type": "line",
   "title": {
-   "en": "Second quarter 2016 to 2025 (CBS)",
-   "nl": "2e kwartaal 2016 tot 2025 (CBS)"
+   "en": "Vacancies and unemployed, each 2nd quarter (CBS)",
+   "nl": "Vacatures en werklozen, steeds 2e kwartaal (CBS)"
   },
   "x": {
    "from": 2016

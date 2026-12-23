@@ -51,7 +51,7 @@ export default {
           pictures: [{ id: 'world.money.prices', alt: 'Columns with inflation per year and below them a price level line that keeps rising.' }],
           title: 'Lower figure, still pricier',
           teach: [
-            'If inflation falls from 5 to 2 percent, prices are still rising, only more slowly. This is called disinflation.\n\nIf prices really fall, it is called deflation: inflation is then below zero. So a lower inflation figure does not make your shopping cheaper. See the chart: after 2022 inflation falls, but the price level keeps rising.',
+            'If inflation falls from 5 to 2 percent, prices are still rising, only more slowly. This is called disinflation.\n\nIf prices really fall, it is called deflation: inflation is then below zero. So a lower inflation figure does not make your shopping cheaper. See the chart: after 2022 inflation falls, but the price level keeps rising. The axis of the price level starts at 100, the level of 2020.',
           ],
           why: ['The figure measures how fast prices change, not how high they are. Rising less quickly is still rising.'],
           simpler: ['Think of a car slowing down. The speedometer drops, but the car still moves forward and so gets further from home. Only in reverse does it go back.'],

@@ -51,7 +51,7 @@ export default {
           pictures: [{ id: 'world.money.prices', alt: 'Kolommen met de inflatie per jaar en daaronder een lijn met het prijspeil, die blijft stijgen.' }],
           title: 'Lager cijfer, toch duurder',
           teach: [
-            'Daalt de inflatie van 5 naar 2 procent, dan stijgen de prijzen nog steeds, alleen langzamer. Dat heet desinflatie.\n\nDalen de prijzen echt, dan heet dat deflatie: de inflatie is dan onder nul. Een lager inflatiecijfer maakt je boodschappen dus niet goedkoper. Kijk in de grafiek: na 2022 zakt de inflatie, maar het prijspeil blijft stijgen.',
+            'Daalt de inflatie van 5 naar 2 procent, dan stijgen de prijzen nog steeds, alleen langzamer. Dat heet desinflatie.\n\nDalen de prijzen echt, dan heet dat deflatie: de inflatie is dan onder nul. Een lager inflatiecijfer maakt je boodschappen dus niet goedkoper. Kijk in de grafiek: na 2022 zakt de inflatie, maar het prijspeil blijft stijgen. De as van het prijspeil begint bij 100, het niveau van 2020.',
           ],
           why: ['Het cijfer meet de snelheid waarmee prijzen veranderen, niet hoe hoog ze staan. Minder snel omhoog is nog steeds omhoog.'],
           simpler: ['Denk aan een auto die vaart mindert. De teller gaat omlaag, maar de auto rijdt nog vooruit en komt dus steeds verder van huis. Pas in zijn achteruit gaat hij terug.'],
