@@ -28,6 +28,12 @@ const TABLE = {
       ['signal', 'Signal and noise', 'Signaal en ruis', ['normal', 'readchart', 'signals', 'culture']],
       ['compare', 'Fair comparisons', 'Eerlijk vergelijken', ['fair', 'regress', 'smallcounts', 'boardcompare']],
       ['decide', 'From number to decision', 'Van cijfer naar besluit', ['react', 'nextdata', 'threshold', 'pressure']]] },
+  'perf.dashboards': { track: 'data', level: 2, title: ['Dashboards and decisions', 'Dashboards en besluiten'], files: ['decisions', 'charts', 'notation', 'board'], pictures: ['decisions.pictures', 'charts.pictures', 'notation.pictures', 'board.pictures'],
+    topics: [
+      ['decisions', 'Decisions first', 'Eerst het besluit', ['decide', 'sketch', 'layers', 'owner']],
+      ['charts', 'Choosing the chart', 'De juiste grafiek', ['question', 'clean', 'dense', 'mislead']],
+      ['notation', 'One visual language', 'Eén beeldtaal', ['samelook', 'variance', 'standard', 'convert']],
+      ['board', 'The board in use', 'Het bord in gebruik', ['readboard', 'board', 'alive', 'story']]] },
 };
 const T = TABLE[id];
 const [subject, slug] = id.split('.');
