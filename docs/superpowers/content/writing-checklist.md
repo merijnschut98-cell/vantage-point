@@ -54,3 +54,11 @@ Lessons from the last passes. Every rewritten slot must avoid each of these; che
 12. **Percentile, in the same words everywhere:** "een grens waar een vast deel van de gevallen binnen blijft", with a number of days as the example.
 
 Rule on key length, replaces the older one: the right answer is not CLEARLY the longest or the shortest option (about 15 percent). Within that margin it may fall anywhere, also longest or shortest, so that no pattern arises.
+
+Added after the review of `perf.variation.compare` (23 Dec):
+
+13. **An example of chance passes the module's own signal test:** no point outside the limits, no run of eight.
+14. **A question before a chart stands on the card before it,** never on the same card as the answer.
+15. **No break mark where the learner has to follow the line;** name the event in the panel title.
+16. **If a line chart does not start at zero, the text says so,** in the words of `signal`.
+17. **Whoever has to judge "ordinary" gets the range as well as the average.**
