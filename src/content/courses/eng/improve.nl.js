@@ -98,6 +98,7 @@ export default {
         },
         {
           q: "Wat is een grondoorzaak?",
+          hint: 'Stel dat drie mensen elk een andere oorzaak noemen. Met welke toets kom je erachter wie de diepste te pakken heeft?',
           options: [
             "De oorzaak die de meest ervaren engineer in de zaal noemt",
             "De oorzaak die het probleem stopt als je hem weghaalt",
@@ -120,6 +121,7 @@ export default {
         },
         {
           q: "Waarom noemt Toyota de actie een tegenmaatregel en geen oplossing?",
+          hint: 'Een oplossing klinkt als klaar. Wat weet je op de dag van invoeren nog niet?',
           options: [
             "Het is een stap die je test en kunt aanpassen",
             "Een tegenmaatregel is een tijdelijke noodgreep, een oplossing blijft",
@@ -275,6 +277,7 @@ export default {
       recall: [
         {
           q: "Een team heeft een visgraat klaar met een lange lijst kandidaat-oorzaken en weinig tijd. Wat is de beste volgende stap?",
+          hint: 'Er is weinig tijd en niet alles kan getest. Hoe maak je de lijst korter voordat je iets test, zonder te gokken?',
           options: [
             "De kandidaten een voor een testen in de volgorde waarin ze zijn opgeschreven",
             "Stemmen op de drie meest waarschijnlijke kandidaten en die eerst testen",
@@ -688,6 +691,7 @@ export default {
         },
         {
           q: "Het team claimt de grondoorzaak te hebben gevonden. Welk bewijs overtuigt je het meest?",
+          hint: 'Mooie verhalen en meerderheid van stemmen kunnen allebei fout zijn. Wat kun je zelf doen en dan zien gebeuren?',
           options: [
             "Je kunt het defect met de oorzaak aan- en uitzetten",
             "Het defect is gestopt sinds de dag dat de fix erin ging",
@@ -699,6 +703,7 @@ export default {
         },
         {
           q: "De oorzaak van een defect op machine 4 is weggehaald. Wat doe je volgens read-across daarna met machine 5 en 6?",
+          hint: 'Machine 5 en 6 lijken op machine 4, maar zijn niet dezelfde. Wat weet je nog niet over die twee?',
           options: [
             "Het 8D-rapport van machine 4 aan het bord voorlezen aan de operators",
             "De klachtendata van de klant controleren voor machine 5 en 6",
@@ -869,6 +874,7 @@ export default {
         },
         {
           q: "Wat betekent genchi genbutsu?",
+          hint: 'Genchi lijkt op gemba en genbutsu op gembutsu. Waar staan die twee woorden voor bij de drie echten?',
           options: [
             "Het probleem volledig opschrijven voordat je eraan begint",
             "De experts de rapporten laten beoordelen voordat je iets besluit",
@@ -1061,6 +1067,7 @@ export default {
         },
         {
           q: "Wat is het punt van ontstaan?",
+          hint: 'Een defect kan laat ontdekt en vroeg gemaakt worden. Langs de stroom terug: welke plek zoek je?',
           options: [
             "De afdeling met de hoogste uitvalkosten van de fabriek",
             "De plek waar het probleem voor het eerst optreedt",
@@ -1072,6 +1079,7 @@ export default {
         },
         {
           q: "Wat komt er in Toyota Business Practices vóór het analyseren van de grondoorzaak?",
+          hint: 'Stel dat je morgen aan de grondoorzaak van “te veel uitval” moet beginnen. Wat mis je nog om te kunnen starten?',
           options: [
             "De tegenmaatregelen kiezen en per maatregel het budget afspreken",
             "De huidige werkwijze op de lijnen standaardiseren",
@@ -1444,6 +1452,7 @@ export default {
         },
         {
           q: "In een 2×2-proef is de treksterkte gemeten voor elke combinatie van A en B. Hoe vind je het hoofdeffect van A?",
+          hint: 'Je wilt weten wat A doet, los van B. Welke runs zet je dan tegenover elkaar, en hoeveel gebruik je er?',
           options: [
             "Het gemiddelde van de runs bij hoge A min het gemiddelde van de runs bij lage A",
             "De beste run nemen min de slechtste run van de proef",
@@ -1522,7 +1531,7 @@ export default {
         },
         {
           term: "Niveau",
-          def: "Een waarde waarop je een factor test, zoals laag en hoog.",
+          def: "Een waarde waarop je een factor test, zoals laag en hoog. Elders ook: een laag in de organisatie.",
         },
         {
           term: "Respons",
@@ -1628,6 +1637,7 @@ export default {
       recall: [
         {
           q: "Een team kan elke twee weken één grote proef doen, of kleine proeven van een dag, meerdere per week. Wat is het belangrijkste voordeel van de kleine proeven?",
+          hint: 'Vergelijk wat je in beide gevallen na twee weken hebt geleerd, vooral als je eerste idee niet klopt.',
           options: [
             "Ze hebben geen geschreven voorspelling nodig, want ze zijn zo klein",
             "Meer rondes van de cyclus in dezelfde weken, elk goedkoop terug te draaien",
@@ -1661,6 +1671,7 @@ export default {
         },
         {
           q: "Waarom gaf Deming de voorkeur aan PDSA boven PDCA?",
+          hint: 'Vergelijk de twee woorden: Check en Study. Wat doe je bij studeren meer dan bij afvinken?',
           options: [
             "PDSA is de officiële naam voor de cyclus in Toyota-fabrieken",
             "Study voegt een extra stap toe om het hele team erin te trainen",
@@ -1856,6 +1867,7 @@ export default {
         },
         {
           q: "Wat is nemawashi?",
+          hint: 'Denk aan een vergadering waar niemand verrast wordt. Wat is daarvóór gebeurd?',
           options: [
             "De definitieve aftekening van de A3 door de verantwoordelijke manager",
             "Het opvolgingsvak rechtsonder op het A3-blad",
@@ -2223,6 +2235,7 @@ export default {
       recall: [
         {
           q: "Een beoordelaar loopt een A3 vak voor vak door. Welke vraag hoort bij het vak huidige situatie?",
+          hint: 'Dit vak beschrijft wat er nu is, nog niet waarom en nog niet wat je doet. Wat wil je daar kunnen controleren?',
           options: [
             "Is het doel een resultaat, met een getal en een datum, geen actie?",
             "Pakt de tegenmaatregel een bevestigde oorzaak uit de analyse aan?",
@@ -2435,6 +2448,7 @@ export default {
         },
         {
           q: "Wat is het verschil tussen dagelijkse kaizen en een kaizen-event?",
+          hint: 'Let op wie het doet, hoe lang, en hoe groot de stap is. Vergelijk die drie voor beide.',
           options: [
             "Dagelijks: kleine stappen door het team; event: een paar dagen op één gebied",
             "Dagelijks doen managers; een event doen de operators zelf op de vloer",
@@ -2864,6 +2878,7 @@ export default {
         },
         {
           q: "Een senior engineer zegt dat die de oorzaak al weet. Wat is de beste reactie?",
+          hint: 'Misschien heeft de engineer gelijk. Hoe houd je dat idee serieus zonder dat het zoeken stopt?',
           options: [
             "Vragen of de engineer de zaal wil verlaten zodat de anderen vrij kunnen praten",
             "Het als theorie noteren en vragen wat het zou uitsluiten",
@@ -3082,6 +3097,7 @@ export default {
         },
         {
           q: "Spear en Bowen noemen vier regels. Welke daarvan zegt hoe verbeteren hoort te gaan?",
+          hint: 'Drie van de regels gaan over hoe het werk loopt. Zoek de regel over veranderen: wie doet het, en hoe?',
           options: [
             "Het werk ligt vast in inhoud, volgorde, tijd en uitkomst",
             "Verbeteren door experiment, met een leraar, zo laag mogelijk",
@@ -3093,6 +3109,7 @@ export default {
         },
         {
           q: "Een fabriek richt een kaizen promotion office op dat de verbeteringen voor de lijnen doet. Wat is het grootste risico?",
+          hint: 'Stel je de lijn voor een jaar later, als het bureau een week weg is. Wat kunnen de mensen daar dan zelf?',
           options: [
             "Het verbetert voor de lijn, zodat de lijn het nooit leert",
             "Het kost elk jaar meer dan alle besparingen die het meldt",

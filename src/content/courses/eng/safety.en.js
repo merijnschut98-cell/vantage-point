@@ -8,6 +8,7 @@ export default {
       pre: [
         {
           q: 'What is the difference between a hazard and a risk?',
+          hint: 'Think of a hot oven that nobody can reach. What is still there, and what is almost absent?',
           options: ['Nothing: both words mean whatever can hurt you', 'A risk is a hazard that has already caused an accident', 'A hazard is a broken rule; a risk is the fine that follows', 'A hazard can cause harm; risk adds how likely and how bad'],
           answer: 'A hazard can cause harm; risk adds how likely and how bad',
           why: 'The same hazard, such as 400 volts, carries little risk behind a closed cover and a lot during maintenance, with the cover off.',
@@ -81,6 +82,7 @@ export default {
       recall: [
         {
           q: 'What is the order of the hierarchy of controls, from strongest to weakest?',
+          hint: 'Strong means it works even when someone is not paying attention. Put the measures in that order.',
           options: [
             'PPE, administrative controls, engineering controls, substitution, elimination',
             'Elimination, substitution, engineering controls, administrative controls, PPE',
@@ -92,12 +94,14 @@ export default {
         },
         {
           q: 'Which of these is an engineering control?',
+          hint: 'Look for the measure that keeps working when nobody reads a rule or puts anything on.',
           options: ['A training on safe working at the machine', 'A warning sign on the guard of the machine', 'A guard with an interlock that stops the machine', 'Safety glasses worn by everyone near the machine'],
           answer: 'A guard with an interlock that stops the machine',
           why: 'It acts on the machine itself, whatever the operator does. Training and signs are administrative; glasses are PPE.',
         },
         {
           q: 'What is the RI&E?',
+          hint: 'Think of the employer: what must they know about the work, and what do they do with what they find?',
           options: ['The VCA certificate that contractors need at customer sites', 'The required risk assessment, with a plan of action', 'The yearly inspection of machines by an accredited body', 'The report the inspectorate writes after an accident'],
           answer: 'The required risk assessment, with a plan of action',
           why: 'Under article 5 of the Arbowet, every employer with staff must have one, with a plan of who does what by when.',
@@ -182,6 +186,7 @@ export default {
       pre: [
         {
           q: 'What is an LMRA?',
+          hint: 'The L and the M stand for last minute. Where are you at that moment, and who is there?',
           options: ['A short check by the crew at the job, just before starting', 'A safety round by the team leader at the end of the shift', 'A form the safety manager fills in on Mondays', 'The risk assessment made for a new building'],
           answer: 'A short check by the crew at the job, just before starting',
           why: 'LMRA stands for last-minute risk analysis: the last check that catches what changed since the job was planned.',
@@ -249,6 +254,7 @@ export default {
       recall: [
         {
           q: 'Who does the LMRA?',
+          hint: 'Ask yourself who sees what it really looks like at that moment, and who could get hurt.',
           options: ['The safety manager, at the weekly planning of the jobs', 'The crew doing the job, at the spot, just before', 'The planner, while writing the work order', 'The client, at the handover after the job is finished'],
           answer: 'The crew doing the job, at the spot, just before',
           why: 'Only they see the actual situation at that moment.',
@@ -267,6 +273,7 @@ export default {
         },
         {
           q: 'Which sign shows that the LMRA has become a ritual?',
+          hint: 'A check is there to make people think. Which sign shows that nobody did?',
           options: ['The crew talks through the risks together, out loud', 'Cards signed in seconds with no talk about risks', 'A supervisor asks the crew what they found', 'Work is sometimes stopped after the LMRA'],
           answer: 'Cards signed in seconds with no talk about risks',
           why: 'A signature without thinking checks nothing. The other three are signs that it works.',
@@ -335,6 +342,7 @@ export default {
       pre: [
         {
           q: 'A plant lists “operator training” as one of three barriers against a press closing on a hand. What is the main problem?',
+          hint: 'Suppose the operator knows everything and still slips. What stops the press then?',
           options: ['It supports a barrier but stops nothing itself', 'Training is too expensive to count as a real barrier', 'Three barriers are far too many for a single risk', 'Barriers have to be physical hardware on the machine'],
           answer: 'It supports a barrier but stops nothing itself',
           why: 'Training helps people run a barrier, such as responding to an alarm. On its own it stops no press. Procedures with a tested response can be barriers, so “hardware only” is wrong too.',
@@ -404,6 +412,7 @@ export default {
       recall: [
         {
           q: 'In a bow-tie, what sits in the middle, between the causes on the left and the consequences on the right?',
+          hint: 'Left is how it can start, right is what can happen next. Which turning point lies between them?',
           options: ['The full list of people exposed to the risk', 'The worst consequence the risk could have', 'The barrier that the auditor rated strongest', 'The top event: the moment control is lost'],
           answer: 'The top event: the moment control is lost',
           why: 'Threats and preventive barriers sit on the left of it, consequences and recovery barriers on the right.',
@@ -422,12 +431,14 @@ export default {
         },
         {
           q: 'Which of these situations on the floor is an escalation factor in a bow-tie?',
+          hint: 'An escalation factor weakens a barrier itself. In which situation does something that protects you no longer work?',
           options: ['An interlock bypassed with a wire for months', 'A pressure relief valve that is tested annually', 'A guard with a tested interlock', 'An alarm with a trained and drilled operator response'],
           answer: 'An interlock bypassed with a wire for months',
           why: 'An escalation factor is a condition that makes a barrier fail. The other three are barriers that work.',
         },
         {
           q: 'On the bowtie for overfilling a tank, one barrier reads: “operator watches the level”. Which addition makes it a real barrier?',
+          hint: 'Test each addition: does it stop something itself, or does it only support the person watching?',
           options: ['A training on overfilling for the operators, repeated twice a year', 'A second operator who also reads the level and calls out when it gets high', 'A sign at the tank that shows the highest allowed level in large letters', 'A high-level switch that stops the pump, with an owner who tests it'],
           answer: 'A high-level switch that stops the pump, with an owner who tests it',
           why: 'A switch works regardless of the operator’s attention, can be tested and has an owner. Training, a sign and a second pair of eyes still lean on attention.',
@@ -565,12 +576,14 @@ export default {
         },
         {
           q: 'Why are temporary changes in a plant especially risky, compared with permanent ones?',
+          hint: 'A quick fix feels small and short-lived. What does that feeling do to how carefully people treat it?',
           options: ['They often skip the review, then stay', 'They are usually larger than permanent ones', 'The law forbids temporary changes', 'They are checked more strictly than permanent changes'],
           answer: 'They often skip the review, then stay',
           why: 'Flixborough’s temporary bypass pipe is the classic example. An end date and an owner keep “temporary” honest.',
         },
         {
           q: 'How does a pre-startup review fit into change management, just before people work in the new situation?',
+          hint: 'Look at the name: just before start-up. What can you still see for yourself then, at the spot?',
           options: ['The approval of the budget before a project starts', 'The kick-off meeting where the kaizen team meets', 'A test run of the new layout with no one present', 'A walk-through checking the actions before go-live'],
           answer: 'A walk-through checking the actions before go-live',
           why: 'It proves the actions from the risk review are done before people work in the changed situation.',
@@ -703,12 +716,14 @@ export default {
       recall: [
         {
           q: 'Why is pressing the emergency stop not enough before reaching into a machine?',
+          hint: 'A button tells the machine to stop. What happens to the energy, and who else can reach the button?',
           options: ['It is too slow to stop a machine running at full speed', 'It can be reset or fail, and stored energy stays', 'It does not apply to machines with a second control panel', 'It is enough, as long as the machine is a small one'],
           answer: 'It can be reset or fail, and stored energy stays',
           why: 'Isolation, a personal lock and releasing stored energy are what make the machine safe to work on.',
         },
         {
           q: 'Which of these is stored energy that must be released or blocked during LOTO?',
+          hint: 'The power is off and locked. What could still move by itself?',
           options: ['The speed the operator has set on the panel', 'A press ram held up by hydraulic pressure', 'The production schedule loaded in the machine', 'The lighting above the machine in the hall'],
           answer: 'A press ram held up by hydraulic pressure',
           why: 'If the pressure drops or a valve moves, the ram falls. It needs a mechanical block and the pressure bled off.',
@@ -721,6 +736,7 @@ export default {
         },
         {
           q: 'Four people work on a line that is isolated with a group lockbox. Who puts a personal lock on the lockbox?',
+          hint: 'Suppose one of the four is still inside when the others have finished. What has to protect that person?',
           options: ['The team leader, who is responsible for the crew', 'Only the person who isolated the line', 'Each of the four, with their own lock', 'Nobody: the locked lockbox is enough'],
           answer: 'Each of the four, with their own lock',
           why: 'Then the line can’t be restarted until the last person has taken their own lock off.',
@@ -877,12 +893,14 @@ export default {
         },
         {
           q: 'A technician is skilled, but has no written appointment from the employer for this installation. May he work on it as a VP, a skilled person?',
+          hint: 'Being skilled and holding a role are two things. Who gives the role, and how is it recorded?',
           options: ['Yes: skill and experience are what really count', 'No: he needs the written appointment for it', 'Yes, if a colleague confirms in writing that he is skilled', 'Yes, if he holds a valid VCA safety certificate'],
           answer: 'No: he needs the written appointment for it',
           why: 'The written appointment is what makes him a VP for that work, not his skill alone.',
         },
         {
           q: 'What is the difference between a VP and a VOP?',
+          hint: 'One is skilled, the other instructed. What do you expect of a tradesperson, and what of someone with only instructions?',
           options: ['A VOP has more experience than a VP and may do more', 'A VP can judge the risks; a VOP does defined tasks', 'They are two names for the same role in another standard', 'A VP works on high voltage, a VOP on low'],
           answer: 'A VP can judge the risks; a VOP does defined tasks',
           why: 'A VOP does a fixed task well; a VP can assess a situation that isn’t standard.',
@@ -1194,6 +1212,7 @@ export default {
       recall: [
         {
           q: 'A crew works at a switchgear and wants to know how far an arc flash can still cause a burn. What is the arc flash boundary?',
+          hint: 'It is a distance, not clothing or a label. What can still just happen to skin at that distance?',
           options: ['Where incident energy falls to about 1.2 cal/cm²', 'The distance at which the protection trips the arc', 'The distance a crew must keep from a dead cable', 'The line on the floor the IV has marked for visitors'],
           answer: 'Where incident energy falls to about 1.2 cal/cm²',
           why: 'Inside that distance an unprotected person could get a second-degree burn from an arc flash.',
@@ -1206,6 +1225,7 @@ export default {
         },
         {
           q: 'What may a crew without live-working training do in the live working zone?',
+          hint: 'The live working zone lies closest to the parts. What does the name ask of anyone who enters it?',
           options: ['Work there, once they wear arc-rated clothing', 'Work in the live working zone as long as a skilled person is watching', 'Enter it briefly for a check, if the IV agrees', 'Nothing: only trained live-working crews enter'],
           answer: 'Nothing: only trained live-working crews enter',
           why: 'Entering the live working zone is live working itself, which needs special training, tools and procedures.',
@@ -1224,6 +1244,7 @@ export default {
         },
         {
           q: 'A crew has to work in the vicinity zone of a live part. Which measures go with that?',
+          hint: 'You touch nothing, but one wrong step is enough. What has to be arranged before you start?',
           options: ['Just work in the zone, as long as you take care to touch nothing', 'Shielding, keeping distance and supervision by a skilled person', 'Wear arc-rated clothing and then start the work as planned', 'Put up a sign and tape that mark the edge of the zone'],
           answer: 'Shielding, keeping distance and supervision by a skilled person',
           why: 'In the vicinity zone, work needs shielding, distance and supervision. Clothing or a sign alone does not protect against contact or an arc.',
@@ -1353,12 +1374,14 @@ export default {
       recall: [
         {
           q: 'What does an interlocked guard do?',
+          hint: 'It is more than a door: there is a switch on it. What should happen on opening, and after that?',
           options: ['It keeps people away, but the machine keeps running when it opens', 'It warns with a buzzer when someone comes close', 'It stops the motion when opened and blocks restart', 'It asks for a code before the machine can start'],
           answer: 'It stops the motion when opened and blocks restart',
           why: 'The safety switch acts on the machine itself, whatever the operator does.',
         },
         {
           q: 'Who does two-hand control protect?',
+          hint: 'Think of where the hands of the person pressing are, and where a colleague’s hands could be.',
           options: ['Everyone standing around the machine', 'The colleague on the far side of the press', 'Only people with the right training', 'Only the operator who presses'],
           answer: 'Only the operator who presses',
           why: 'Both of that person’s hands are on the buttons. Anyone else near the press needs other guarding.',
@@ -1518,6 +1541,7 @@ export default {
         },
         {
           q: 'What is residual risk?',
+          hint: 'Residual means what is left. Left after what, if you follow the steps of a risk assessment?',
           options: ['The risk before any measure is taken', 'The risk the operator accepts by signing', 'The risk of a machine that is switched off', 'The risk left after the measures'],
           answer: 'The risk left after the measures',
           why: 'No machine is free of risk. What is left must be described in the instructions for use.',
@@ -1684,6 +1708,7 @@ export default {
         },
         {
           q: 'A designer calls the diagnostic coverage of a safety function high. What does that mean?',
+          hint: 'The word diagnostic is about finding things out. What does the system need to find, and where?',
           options: ['The share of dangerous faults it detects itself', 'The number of safety functions running on one machine', 'The time until a dangerous failure occurs, in years', 'The share of the machine that is covered by guards'],
           answer: 'The share of dangerous faults it detects itself',
           why: 'The time until a dangerous failure is MTTFd; diagnostic coverage is about detecting faults.',
@@ -1855,6 +1880,7 @@ export default {
         },
         {
           q: 'A plant adapts a machine. Which change most likely counts as a substantial modification?',
+          hint: 'Compare each option: does something dangerous arise that the maker did not foresee?',
           options: ['Raising a robot’s speed so new guards are needed', 'Swapping a worn motor for an identical one from the maker', 'Swapping a wear part for an equivalent part from another brand', 'Adding an extra sensor that logs measurements for reporting'],
           answer: 'Raising a robot’s speed so new guards are needed',
           why: 'It creates a higher risk that needs new protective measures. Like-for-like replacement does not.',
@@ -2004,6 +2030,7 @@ export default {
       recall: [
         {
           q: 'What is a near miss?',
+          hint: 'Look at the word near. What did happen, and what only just did not?',
           options: ['An accident that caused a minor injury, like a cut', 'An event that could have caused harm but didn’t', 'An inspection that found nothing wrong', 'A breakdown that stopped production for an hour'],
           answer: 'An event that could have caused harm but didn’t',
           why: 'It carries the same lessons as an accident, without anyone getting hurt.',
@@ -2022,6 +2049,7 @@ export default {
         },
         {
           q: 'What does a just culture do?',
+          hint: 'Just means fair. Is every mistake the same, or does it matter how someone acted?',
           options: ['It forgives errors so nobody has to feel responsible', 'It learns from errors, but acts on recklessness', 'It punishes mistakes to set an example for the crew', 'It hands incidents over to HR, who decide the consequences'],
           answer: 'It learns from errors, but acts on recklessness',
           why: 'People keep reporting when honest mistakes aren’t punished, while reckless behaviour is still addressed.',
@@ -2151,7 +2179,7 @@ export default {
           title: 'Changing the blade',
           example: {
             kind: 'worked',
-            text: 'At a parts manufacturer a technician cuts his hand on a blade while changing it on a slitting machine, which cuts wide coils into strips. First draft of the report: “Did not wear cut-resistant gloves. Action: retrain.”\n\nThe investigator builds a timeline with him. It was the third changeover that shift; the gloves in the cabinet were the wrong size; changing the blade needs two hands and a hook, and the hook had been missing for weeks; the night shift does it the same way.\n\nContributing factors: a missing tool, wrong gloves, time pressure from three changeovers. Actions: a holder that keeps the blade covered while changing, the hook on a shadow board, gloves in all sizes, a look at why there are three changeovers. Retraining drops off the list.',
+            text: 'At a parts manufacturer a technician cuts his hand on a blade while changing it on a slitting machine, which cuts wide coils into strips. First draft of the report: “Did not wear cut-resistant gloves. Action: retrain.”\n\nThe investigator builds a timeline with him. It was the third changeover that shift; the gloves in the cabinet were the wrong size; changing the blade needs two hands and a hook, and the hook had been missing for weeks; the night shift does it the same way.\n\nContributing factors: a missing tool, wrong gloves, time pressure from three changeovers. Actions: a sheath that keeps the blade covered while changing, the hook on a shadow board, gloves in all sizes, a look at why there are three changeovers. Retraining drops off the list.',
           },
           ask: ['r5'],
         },
@@ -2160,12 +2188,14 @@ export default {
       recall: [
         {
           q: 'What is local rationality?',
+          hint: 'Afterwards the choice looks strange. What did the person know and want at that moment?',
           options: ['People act on what makes sense to them at the time', 'A department sets its own safety rules and targets', 'Rules are adapted to local and national law', 'Investigations are done by local staff on site'],
           answer: 'People act on what makes sense to them at the time',
           why: 'Understanding why an action made sense shows what in the system pushed people that way.',
         },
         {
           q: 'What is hindsight bias in an investigation?',
+          hint: 'Mind the word hindsight. Compare what you have on the table now with what the people had then.',
           options: ['Looking at what happened in the last hour', 'Questioning the witnesses in a different order', 'Seeing signs as obvious once you know the outcome', 'Writing the report before the timeline is finished'],
           answer: 'Seeing signs as obvious once you know the outcome',
           why: 'The people involved did not know the outcome. Judging them by what you know now hides the real causes.',
@@ -2178,6 +2208,7 @@ export default {
         },
         {
           q: 'Why build a timeline before looking for causes?',
+          hint: 'A cause has to fit what happened when. What do you need in order to see that?',
           options: ['The inspectorate requires a fixed template', 'It makes the report longer and more complete', 'It shows who was to blame, minute by minute', 'It shows what people saw and knew, in order'],
           answer: 'It shows what people saw and knew, in order',
           why: 'Causes only make sense against what people knew at each moment, not against what you know now.',
@@ -2334,6 +2365,7 @@ export default {
         },
         {
           q: 'How does the TRIR differ from the LTIF in what is counted?',
+          hint: 'Look at the letters: the R in TRIR and the LT in LTIF. Which injuries fall under each?',
           options: ['The TRIR counts near misses instead of injuries', 'The TRIR counts injuries per year, the LTIF per quarter', 'The TRIR also counts recordable injuries without lost time', 'The TRIR counts the hours of the crew who got hurt'],
           answer: 'The TRIR also counts recordable injuries without lost time',
           why: 'The TRIR counts recordable injuries that need more than first aid, with or without lost time. The LTIF only counts injuries that cause lost time.',
@@ -2424,6 +2456,7 @@ export default {
       pre: [
         {
           q: 'What does Safety-II, in Hollnagel’s sense, mainly study?',
+          hint: 'Safety-I looks at what goes wrong. What else happens on an ordinary working day that you could study?',
           options: ['The accidents that had the most serious outcome', 'The differences between the procedures of two departments', 'How normal work goes right under varying conditions', 'The personality traits of employees who are careful'],
           answer: 'How normal work goes right under varying conditions',
           why: 'Safety-II looks at everyday work and how people adapt to make it succeed, alongside learning from failures.',
@@ -2493,6 +2526,7 @@ export default {
       recall: [
         {
           q: 'An auditor reads the procedure and sees the operator work differently. What is work-as-done then?',
+          hint: 'Translate the word done. Which of the two things the auditor looks at do you then think of?',
           options: ['How the work is really done on the floor', 'How the procedure says the work should go', 'How the planner estimated the work in hours', 'How the auditor scored the work last year'],
           answer: 'How the work is really done on the floor',
           why: 'Work-as-imagined is the procedure and the plan; the gap between the two is where learning starts.',
@@ -2505,12 +2539,14 @@ export default {
         },
         {
           q: 'After an incident with damage, a plant investigates the error. Which question belongs to a restorative just culture?',
+          hint: 'Restorative comes from restoring. What would such a question be aimed at?',
           options: ['Which rule was broken, and by whom?', 'What penalty fits the seriousness of the damage?', 'Which department pays for the damage?', 'Who was hurt, and what do they need?'],
           answer: 'Who was hurt, and what do they need?',
           why: 'Rules broken and sanctions are retributive questions. Restorative looks at harm, needs and obligations.',
         },
         {
           q: 'A manager says Safety-II means the plant can drop some barriers, because “people adapt anyway”. What is wrong with that?',
+          hint: 'People who adapt catch a lot. Ask yourself what happens on the day they cannot.',
           options: ['Safety-II adds to Safety-I; barriers stay', 'Nothing: adapting people make barriers unnecessary', 'Safety-II is meant for aviation and hospitals', 'Barriers can be dropped after an ISO audit'],
           answer: 'Safety-II adds to Safety-I; barriers stay',
           why: 'Hollnagel presents the two as complementary. Learning from what goes right is no reason to remove protection.',
