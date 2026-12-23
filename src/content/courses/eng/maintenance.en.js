@@ -95,6 +95,7 @@ export default {
         },
         {
           q: 'What is the difference between condition-based and predictive maintenance?',
+          hint: 'Both measure something on the machine. What can you do with a series of readings besides check whether the limit has been reached?',
           options: ['Predictive forecasts when the limit will be reached', 'They are two names for the same thing', 'Condition-based is done by operators, predictive by engineers', 'Predictive replaces the parts at fixed intervals, whatever their state'],
           answer: 'Predictive forecasts when the limit will be reached',
           why: 'Condition-based acts when the threshold is crossed; predictive forecasts that moment, so the repair can be planned into a stop.',
@@ -247,6 +248,7 @@ export default {
         },
         {
           q: 'What typically causes infant mortality (failures soon after work was done) after maintenance?',
+          hint: 'Before the maintenance it still ran well. What changed because someone worked on it?',
           options: ['Fitting errors: misalignment, dirt', 'The part simply getting old in service', 'Too much condition monitoring on the asset', 'Operators running the machine too slowly after maintenance'],
           answer: 'Fitting errors: misalignment, dirt',
           why: 'Opening a machine creates chances to fit things wrongly or let dirt in.',
@@ -844,6 +846,7 @@ export default {
         },
         {
           q: 'What is a match mark across a nut and bolt for?',
+          hint: 'Think of an operator’s daily round: what would they want to check on a bolt without any tools?',
           options: ['It shows the torque the nut was tightened to', 'It marks which bolts belong to which machine', 'It shows which technician fitted the bolt', 'It shows at a glance if the nut has turned'],
           answer: 'It shows at a glance if the nut has turned',
           why: 'If the two halves of the line no longer meet, the nut has moved, so it may be working loose.',
@@ -1061,6 +1064,7 @@ export default {
       pre: [
         {
           q: 'Which loss does the quality maintenance pillar of TPM attack?',
+          hint: 'The pillar is named quality and maintenance. Look for the loss where those two meet.',
           options: ['Defects caused by machine condition', 'Quality losses caused by poor packaging design', 'Errors in the quality department’s paperwork', 'Breakdowns caused by a lack of lubrication'],
           answer: 'Defects caused by machine condition',
           why: 'Quality maintenance sets and keeps the machine conditions under which defects cannot occur.',
@@ -1128,6 +1132,7 @@ export default {
       recall: [
         {
           q: 'A pillar team asks for a loss tree of its line. What does the tree give the team?',
+          hint: 'A tree starts at the total and keeps branching. What do you hold at the end of a branch?',
           options: ['A list of meetings the pillar must hold', 'A training course for the pillar team', 'A specific loss with hours or euros on it', 'A budget for the pillar’s new equipment'],
           answer: 'A specific loss with hours or euros on it',
           why: 'A loss tree breaks the total loss down by line, machine and loss type. That gives a pillar a loss with hours or euros on it, so it has something to aim at.',
@@ -1316,6 +1321,7 @@ export default {
         },
         {
           q: 'A plant sets up the asset register in its new CMMS. How should the machines be organised?',
+          hint: 'Later you ask about one small thing and about the whole plant. What must the system know about how they connect?',
           options: ['In one flat list of machines sorted by purchase date', 'In a hierarchy from plant to line, machine and component', 'By the technician who last repaired the machines', 'By supplier name, with spare parts and machines mixed'],
           answer: 'In a hierarchy from plant to line, machine and component',
           why: 'A hierarchy shows where each part sits in the plant, so work orders and history attach to the right place.',
@@ -1539,6 +1545,7 @@ export default {
       pre: [
         {
           q: 'What is kitting in maintenance?',
+          hint: 'Think of a flat-pack kit: what has already been done before you start screwing it together?',
           options: ['Buying spare parts in complete sets from the OEM', 'Giving a technician a personal box of tools', 'Packing the spares for a machine into one crate', 'Collecting a work order’s parts before the job'],
           answer: 'Collecting a work order’s parts before the job',
           why: 'The store picks the reserved parts into a labelled kit, so the technician starts with everything at hand.',
@@ -1758,6 +1765,7 @@ export default {
       recall: [
         {
           q: 'At a plant, “while we’re at it” jobs keep arriving after the scope freeze. What should happen to them?',
+          hint: 'The list is closed, yet a job may really be needed. How do you let it in without everything slipping through?',
           options: ['They are added to the list by the contractor on site', 'They go through a change procedure with sign-off', 'The jobs are done first, because production asked for them', 'The jobs are dropped without telling the requester'],
           answer: 'They go through a change procedure with sign-off',
           why: 'After the freeze the list is closed, so late jobs need a change procedure with sign-off. Otherwise parts, permits and contractors no longer match the work.',
@@ -1922,6 +1930,7 @@ export default {
         },
         {
           q: 'Why is the availability inside OEE usually lower than the availability from MTBF / (MTBF + MTTR)?',
+          hint: 'The formula only looks at failures and repairs. Why else can a machine stand still?',
           options: ['OEE uses a shorter MTTR than the stop list shows', 'OEE also counts changeovers and waiting for material', 'OEE leaves out the breakdowns that last under an hour', 'OEE counts calendar hours instead of running hours'],
           answer: 'OEE also counts changeovers and waiting for material',
           why: 'MTBF and MTTR only cover breakdowns. The availability in OEE also counts changeovers and waiting for material, so it is usually lower.',
@@ -2136,7 +2145,7 @@ export default {
       situation: {
         scene: 'At a plastics plant the monthly report says 70% of maintenance hours are planned. You notice most breakdown orders are created at the end of the shift and many are booked as PM.',
         ask: 'How do you test the 70%?',
-        model: 'I’d take a sample of 20 orders marked planned from last month and check with the planner: was there a job plan and were parts kitted before the start? And for a week, could we note every breakdown at the line and compare it with what gets booked? If many emergencies are booked as PM, we fix the work order types first; otherwise we’re steering on a number that isn’t real.',
+        model: 'I’d take a sample of 20 orders marked planned from last month and check with the planner: was there a job plan and were parts kitted before the start? And for a week, could we note every breakdown at the line and compare it with what gets booked? If many emergencies are booked as PM, we fix the work order types first; otherwise we’re steering by a number that isn’t real.',
         rubric: ['Tests “planned” against real preparation in a sample of orders', 'Compares breakdowns seen on the floor with what is booked', 'Fixes the work order types before using the number'],
       },
       sayIt: 'Explain to a plant manager in 60 seconds the difference between corrective, reactive and planned work, and which number tells you the team is firefighting.',
@@ -2325,6 +2334,7 @@ export default {
       pre: [
         {
           q: 'What is the replacement asset value (RAV) of a plant?',
+          hint: 'The word replacement says a lot. Is it about what was once paid, or about an amount of today?',
           options: ['The price the plant would fetch if it were sold today', 'The book value of the assets as shown on the balance sheet', 'Today’s cost of replacing its assets with new ones', 'The yearly budget for spare parts and contractors'],
           answer: 'Today’s cost of replacing its assets with new ones',
           why: 'RAV is the base for comparing maintenance cost between plants; book value and sale price say little about how much there is to maintain.',

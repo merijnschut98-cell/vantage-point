@@ -66,7 +66,9 @@ export function pictureLabels(pic, lang) {
 
 function table(pic, lang) {
   const cols = pic.head.length;
-  const first = cols === 1 ? PIC_W : Math.round(PIC_W * 0.38);
+  // The row heads are bold and not broken up to a quarter over the estimate: a very long word widens their column.
+  const longest = Math.max(0, ...pic.rows.flatMap((r) => [r[0]].flat()).flatMap((c) => say(c, lang).split(/\s+/).map((w) => w.length)));
+  const first = cols === 1 ? PIC_W : Math.min(150, Math.max(Math.round(PIC_W * 0.38), Math.ceil(longest * GLYPH * 0.95 + 16)));
   const rest = cols > 1 ? (PIC_W - first) / (cols - 1) : 0;
   const xs = Array.from({ length: cols }, (_, i) => (i === 0 ? 0 : first + (i - 1) * rest));
   const ws = Array.from({ length: cols }, (_, i) => (i === 0 ? first : rest));

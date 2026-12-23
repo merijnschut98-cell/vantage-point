@@ -52,7 +52,7 @@ export default {
       ),
       4: L(
         ['Sturen op capabilities in plaats van op het getal: de oorzaak van trage levering aanpakken, de cijfers als leermiddel van het team gebruiken en één verbeterde meting niet los lezen.'],
-        ['Steer on capabilities instead of the number: tackle the cause of slow delivery, use the figures as the team’s learning tool, and not read one improved metric on its own.'],
+        ['Focus on capabilities instead of the number: tackle the cause of slow delivery, use the figures as the team’s learning tool, and not read one improved metric on its own.'],
         ['Een doel op het getal stellen en rapporteren', 'Teams of personen rangschikken, met bonus of ranglijst', 'Een stap in de keten versnellen terwijl de keten traag blijft', 'Een veiligheidsstap schrappen om de doorlooptijd te halveren'],
         ['Setting and reporting a target on the number', 'Ranking teams or people, with a bonus or a league table', 'Speeding up one step while the chain stays slow', 'Dropping a safety step to halve the lead time'],
       ),

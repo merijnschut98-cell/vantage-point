@@ -106,7 +106,7 @@ export default {
       "Good, so the work is better now and there is nothing left to check"
      ],
      "answer": "That is why you put it up; now see what has to give way for it",
-     "why": "Attention for late orders was the goal. All you still need to know is what gets less time because of it."
+     "why": "Attention to late orders was the goal. All you still need to know is what gets less time because of it."
     },
     {
      "q": "From Monday a service desk will count the number of tickets closed per day. Which question do you ask beforehand to see what it will cost?",
@@ -173,7 +173,7 @@ export default {
      "q": "A team leader wants to put up a new number. Put the steps in a logical order.",
      "kind": "order",
      "items": [
-      "Say what you want more attention for",
+      "Say what should get more attention",
       "Ask which work will then get less time",
       "Agree what must not drop away",
       "Look on the floor after a few weeks"
@@ -1301,7 +1301,7 @@ export default {
       "Say your prediction as a question: “What will they do when they are just under the limit?”\n\nIf a number gets played, read Behaviour and incentives (When the number becomes the goal)."
      ],
      "why": [
-      "In the last week the gap between money and no money is sharpest. That is where you see what the scheme calls up.",
+      "In the last week the gap between money and no money is sharpest. That is where you see what the scheme brings out.",
       "A question invites the manager to think along. A statement draws a defence sooner."
      ],
      "simpler": [
@@ -1364,11 +1364,11 @@ export default {
      "q": "A crew gets the whole sum at 95 percent and nothing below it. Halfway it stands at 78. What is likely?",
      "options": [
       "The lower the score, the harder the scheme works",
-      "The crew works extra hard, just because the limit is far away",
-      "The bonus does little more, because 95 seems out of reach",
+      "The crew works extra hard, precisely because the limit is far away",
+      "The bonus hardly does anything now, as 95 seems out of reach",
       "The crew will of its own accord ask the planner for help"
      ],
-     "answer": "The bonus does little more, because 95 seems out of reach",
+     "answer": "The bonus hardly does anything now, as 95 seems out of reach",
      "why": "If the limit no longer seems reachable, extra effort earns no money. Then the crew may give up."
     },
     {
@@ -1391,7 +1391,7 @@ export default {
       "“Which orders are they pulling forward, and what gets left?”"
      ],
      "answer": "“Which orders are they pulling forward, and what gets left?”",
-     "why": "Asking what goes first and what gets left shows what behaviour the scheme calls up. The other questions are about the score and about reaching the limit."
+     "why": "Asking what goes first and what gets left shows what behaviour the scheme brings out. The other questions are about the score and about reaching the limit."
     },
     {
      "kind": "match",
@@ -1703,7 +1703,7 @@ export default {
     }
    ],
    "situation": {
-    "scene": "Made-up situation. At a grid operator the team leader says: “The fitters are flat. I want a bonus per finished job, then the energy comes back.”",
+    "scene": "Made-up situation. At a grid operator the team leader says: “The fitters are listless. I want a bonus per finished job, that will bring the energy back.”",
     "ask": "What do you say?",
     "model": "Before we talk about a bonus: what has been hard for them lately? A job only counts here when it is good. Money per job can raise the numbers, and the repeat visits too. Shall we ask two fitters what bothers them most? Whether there will be a bonus is for you and HR.",
     "rubric": [
@@ -1893,7 +1893,7 @@ export default {
      "why": "He hears the risk and a way forward. Scrapping in one go stays one go, even after a month of measuring. Going along or blocking closes the talk."
     },
     {
-     "q": "He reacts to your proposal for steps with: “Steps? Then I am a year further on.” What do you answer?",
+     "q": "He reacts to your proposal for steps with: “Steps? That will cost me a year.” What do you answer?",
      "options": [
       "“The first step can happen now: we check whether the number is really right.”",
       "“A year is quite normal with pay, you can count on that.”",
@@ -2517,7 +2517,7 @@ export default {
      ],
      "why": [
       "With danger, waiting is itself the risk. Do tell the person who told you that you are reporting it. With fraud, your own digging can spoil evidence and put people under suspicion wrongly.",
-      "Someone who is harassed may keep control. Take it away and often nothing more comes. If you are in doubt yourself, ask the adviser for advice, without the name."
+      "Someone who is harassed should keep control. Take it away and often nothing more comes. If you are in doubt yourself, ask the adviser for advice, without the name."
      ],
      "simpler": [
       "Think of smoke, an empty till and a nasty remark. With smoke you raise the alarm at once. The empty till you leave to whoever handles it. With the remark you ask what the other person wants.",

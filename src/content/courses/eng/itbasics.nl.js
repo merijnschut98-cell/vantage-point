@@ -24,7 +24,7 @@ export default {
           "title": "Adressen en subnetten",
           "teach": [
             "Elk apparaat op een netwerk heeft een IP-adres (Internet Protocol address): een nummer als 10.20.5.40, vier getallen van 0 tot 255. Het werkt als een huisnummer: berichten (packets) worden naar dat adres gestuurd.\n\nIn fabrieken zie je bijna altijd adressen die beginnen met 10, met 172.16 tot 172.31, of met 192.168. Dat zijn privé-adressen (private addresses) uit de standaard RFC 1918: ze werken binnen het eigen netwerk, niet op internet.",
-            "Een LAN (local area network) is het netwerk binnen één gebouw of terrein: kabels, switches en wifi. Een switch is het kastje met rijen netwerkpoorten dat apparaten in hetzelfde LAN met elkaar verbindt.\n\nEen subnet is een blok adressen dat bij elkaar hoort. 10.20.5.0/24 betekent: de eerste drie getallen liggen vast, het laatste varieert. Dat zijn 256 adressen, waarvan 254 bruikbaar voor apparaten; het eerste en het laatste zijn gereserveerd."
+            "Een LAN (local area network) is het netwerk binnen één gebouw of terrein: kabels, switches en wifi. Een switch is het kastje met veel netwerkpoorten dat apparaten in hetzelfde LAN met elkaar verbindt.\n\nEen subnet is een blok adressen dat bij elkaar hoort. 10.20.5.0/24 betekent: de eerste drie getallen liggen vast, het laatste varieert. Dat zijn 256 adressen, waarvan 254 bruikbaar voor apparaten; het eerste en het laatste zijn gereserveerd."
           ],
           "why": [
             "Een bericht moet precies weten waar het heen moet, dus elk apparaat krijgt een eigen nummer. Privéadressen worden niet op internet doorgegeven, daarom mag elk bedrijf dezelfde nummers in het eigen netwerk gebruiken.",
@@ -108,6 +108,7 @@ export default {
           "why": "Adressen die met 192.168 beginnen zijn privé: ze werken binnen het bedrijfsnetwerk, niet op internet. Veel bedrijven gebruiken dezelfde nummers, dus een bezoeker van buiten heeft een andere, beveiligde ingang nodig."
         },
         {
+          hint: 'Denk aan de contacten in je telefoon: je tikt op een persoon, niet op cijfers. Welke taak in een netwerk lijkt daarop?',
           "q": "Wat doet DNS?",
           "options": [
             "Het vertaalt een servernaam naar een IP-adres",
@@ -316,6 +317,7 @@ export default {
       "said": "Wat IT zegt: “Geef me bron, bestemming, poort en een eigenaar, dan zet ik de regel open. ‘Alles open voor de leverancier’ doe ik niet.”",
       "recall": [
         {
+          hint: 'De V staat voor virtueel: de scheiding maak je niet door nieuwe kabels te trekken. Wat kan er dan veranderen?',
           "q": "Wat doet een VLAN?",
           "options": [
             "Het versleutelt het verkeer dat over het netwerk gaat",
@@ -434,7 +436,7 @@ export default {
         },
         {
           "term": "Poort",
-          "def": "Nummer dat aangeeft welke dienst op een server je bereikt, zoals 443 voor HTTPS of 4840 voor OPC UA."
+          "def": "Nummer dat aangeeft welke dienst op een server je bereikt, zoals 443 voor HTTPS of 4840 voor OPC UA; op een switch een aansluiting voor een kabel."
         }
       ]
     },
@@ -558,6 +560,7 @@ export default {
           "why": "Patchen op de vloer vraagt planning met productie en de machinebouwer. Daarom leunt OT-beveiliging zwaar op segmentatie."
         },
         {
+          hint: 'Denk aan een doorgeefluik tussen keuken en restaurant. Waar dient het voor, en wie blijft aan welke kant?',
           "q": "Het kantoor wil productiecijfers in de rapportage. Waarom zet IT daarvoor een kopie van de historian in een DMZ?",
           "options": [
             "Zo heeft kantoor een back-up van de historian op een andere locatie",
@@ -779,6 +782,7 @@ export default {
       "said": "Wat de netwerkbeheerder zegt: “Alle lijnen hangen aan één coreswitch in hal 1. Gaat die eruit, dan staat de hele fabriek blind.”",
       "recall": [
         {
+          hint: 'Denk aan een gebouw zonder één binnendeur. Waar zou je je daar het meest zorgen over maken?',
           "q": "Wat is het grootste risico van een plat netwerk in een fabriek?",
           "options": [
             "Het netwerk wordt te traag om alle machinedata te verwerken",
@@ -1007,6 +1011,7 @@ export default {
       "said": "Wat IT zegt: “Het MES draait als VM op het cluster in de serverruimte; de rapportage staat in Azure.”",
       "recall": [
         {
+          hint: 'Neem de cloud als tegenpool. Waar staat de server dan, en wie zorgt ervoor? Draai dat nu om.',
           "q": "Wat betekent on-premises?",
           "options": [
             "De software draait in een datacenter van een cloudaanbieder",
@@ -1018,6 +1023,7 @@ export default {
           "why": "On-prem: eigen ruimte, eigen hardware, eigen beheer. Huren in een datacenter van een aanbieder is cloud."
         },
         {
+          hint: 'In één doos draaien meerdere computers in software die niets van elkaar weten. Wat vraagt dat van de laag eronder?',
           "q": "Wat doet een hypervisor?",
           "options": [
             "Bewaakt de temperatuur en de koeling in de serverruimte",
@@ -1134,6 +1140,7 @@ export default {
       "title": "IaaS, PaaS en SaaS",
       "pre": [
         {
+          hint: 'Denk aan je webmail. Wanneer heb je daar voor het laatst zelf een update voor geïnstalleerd, en wat zegt dat?',
           "q": "Je bedrijf gebruikt een MES (het productiesysteem) als SaaS-dienst. Wie installeert de updates van de MES-software?",
           "options": [
             "Je eigen IT-afdeling, in een gepland weekend",
@@ -1696,7 +1703,7 @@ export default {
             "Zo’n 99,5%: het gemiddelde van de twee schakels in de keten"
           ],
           "answer": "Iets lager dan de slechtste schakel, dus net onder 99,0%",
-          "hint": "Beide schakels moeten werken: de kans dat dat gebeurt is lager dan elke kans apart.",
+          "hint": "Stel je een jaar voor waarin allebei weleens uitvallen. Wanneer kan de operator niet werken?",
           "why": "Je vermenigvuldigt de beschikbaarheden: 0,9995 × 0,99 is ruim 0,989. Dat ligt iets onder de slechtste schakel, want elke schakel kan de keten stilleggen."
         },
         {
@@ -1997,7 +2004,7 @@ export default {
         },
         {
           "term": "Tabel",
-          "def": "Gegevens in rijen en kolommen, met per kolom een vast soort gegeven."
+          "def": "Gegevens in rijen en kolommen; in een database met per kolom een vast soort gegeven."
         },
         {
           "term": "Rij",
@@ -2023,6 +2030,7 @@ export default {
       "title": "Een SQL-query lezen",
       "pre": [
         {
+          hint: 'SELECT zegt wat je ziet, GROUP BY hoe rijen gebundeld worden. Waar staat één regel van het resultaat voor?',
           "q": "Een analist stuurt je deze regel: SELECT reden, SUM(minuten) FROM stilstanden GROUP BY reden. Wat krijg je terug?",
           "options": [
             "Het totaal aantal minuten stilstand per reden",
@@ -2055,7 +2063,7 @@ export default {
           "id": "basics",
           "title": "SELECT, FROM en WHERE",
           "teach": [
-            "De basis heeft drie delen. SELECT zegt welke kolommen je wilt. FROM zegt uit welke tabel. WHERE filtert de rijen.\n\nVoorbeeld: SELECT machinenummer, minuten FROM stilstanden WHERE reden = 'omstellen'. In woorden: geef machinenummer en minuten van alle stilstanden met reden omstellen. Wat niet in de WHERE staat, telt mee: vergeet je een filter op datum, dan krijg je alle omstellingen sinds het systeem bestaat."
+            "De basis heeft drie delen. SELECT zegt welke kolommen je wilt. FROM zegt uit welke tabel. De WHERE-clausule filtert de rijen.\n\nVoorbeeld: SELECT machinenummer, minuten FROM stilstanden WHERE reden = 'omstellen'. In woorden: geef machinenummer en minuten van alle stilstanden met reden omstellen. Wat niet in de WHERE staat, telt mee: vergeet je een filter op datum, dan krijg je alle omstellingen sinds het systeem bestaat."
           ],
           "why": [
             "Elke query beantwoordt drie vragen: welke kolommen, uit welke tabel, welke rijen. Wat de WHERE niet uitsluit, komt in het resultaat, dus een vergeten filter geeft veel te veel rijen."
@@ -2146,6 +2154,7 @@ export default {
           "why": "SUM telt de waarden op, dus de minuten. COUNT geeft het aantal rijen en AVG de gemiddelde duur."
         },
         {
+          hint: 'Juist alle stilstanden van die ene machine zijn weg, niet zomaar een paar. Wat hebben die gemeen waar een JOIN naar kijkt?',
           "q": "Na een JOIN met de tabel met machines ontbreken stilstanden van één machine. Wat is de waarschijnlijkste oorzaak?",
           "options": [
             "De database is vol en gooit de oudste rijen weg",
@@ -2232,7 +2241,7 @@ export default {
           "def": "Eén vraag aan de database, geschreven in SQL."
         },
         {
-          "term": "WHERE",
+          "term": "WHERE-clausule",
           "def": "Het deel van een query dat bepaalt welke rijen meetellen."
         },
         {
@@ -2484,7 +2493,7 @@ export default {
           "id": "fanout",
           "title": "Fan-out: dubbel tellen",
           "teach": [
-            "Fan-out is de dubbeltelling die ontstaat als je twee “veel”-tabellen via dezelfde sleutel koppelt. Een order met 3 operators en 4 stilstanden geeft na het koppelen 12 rijen: elke stilstand staat er 3 keer in. Tel je de minuten op, dan zijn ze verdrievoudigd.\n\nHet resultaat ziet er geloofwaardig uit en geeft geen foutmelding. Je ziet het alleen als je het aantal rijen vóór en na de koppeling vergelijkt."
+            "Fan-out is de dubbeltelling die ontstaat als je twee “veel”-tabellen via dezelfde sleutel koppelt. Een order met 3 operators en 4 stilstanden geeft na het koppelen 12 rijen: elke stilstand staat er 3 keer in. Tel je de minuten op, dan zijn ze verdrievoudigd.\n\nHet resultaat ziet er geloofwaardig uit en geeft geen foutmelding. Je ziet het alleen als je het aantal rijen vóór en na het koppelen vergelijkt."
           ],
           "why": [
             "Een koppeling combineert elke rij links met elke passende rij rechts. Zijn er rechts meerdere, dan wordt de linker rij herhaald en telt een som die rij meerdere keren mee."
@@ -2549,7 +2558,7 @@ export default {
           "id": "practice",
           "title": "Bron of rapport opschonen",
           "teach": [
-            "Wat experts bespreken: data opschonen in het rapport, of aan de bron. Opschonen in het rapport is snel, maar elke nieuwe rapportage moet het opnieuw doen. Aan de bron is trager, maar daarna klopt het overal.\n\nTypische fout: een dashboard met een mooi gemiddelde terwijl de helft van de velden leeg is. Scherpe vraag: “Hoeveel procent van de stops heeft een reden en een duur, en hoeveel rijen hadden we vóór en na de koppeling?”"
+            "Wat experts bespreken: data opschonen in het rapport, of aan de bron. Opschonen in het rapport is snel, maar elke nieuwe rapportage moet het opnieuw doen. Aan de bron is trager, maar daarna klopt het overal.\n\nTypische fout: een dashboard met een mooi gemiddelde terwijl de helft van de velden leeg is. Scherpe vraag: “Hoeveel procent van de stops heeft een reden en een duur, en hoeveel rijen hadden we vóór en na het koppelen?”"
           ],
           "why": [
             "Opschonen in het rapport herstelt alleen dat rapport. Aan de bron verbeter je de gegevens eenmaal, en elke rapportage erna gebruikt de betere versie."
@@ -2659,7 +2668,7 @@ export default {
       "situation": {
         "scene": "Bij een fabrikant van kozijnen presenteert een analist een nieuw Power BI-dashboard: stilstand per lijn, per week, met een mooi dalende trend. Jij weet uit de vloer dat operators bij drukte vaak geen reden en geen duur invullen.",
         "ask": "Welke vragen stel je voordat het dashboard het managementoverleg in gaat?",
-        "model": "Hoeveel procent van de stops heeft een reden en een duur, per week? Als dat aandeel daalt, daalt de stilstand misschien alleen op papier. Hoeveel rijen hebben we vóór en na de koppelingen, om dubbeltellingen uit te sluiten? En wie in productie is eigenaar van de stopregistratie, zodat we de oorzaak aan de bron aanpakken in plaats van in het dashboard?",
+        "model": "Hoeveel procent van de stops heeft een reden en een duur, per week? Als dat aandeel daalt, daalt de stilstand misschien alleen op papier. Hoeveel rijen hebben we vóór en na het koppelen, om dubbeltellingen uit te sluiten? En wie in productie is eigenaar van de stopregistratie, zodat we de oorzaak aan de bron aanpakken in plaats van in het dashboard?",
         "rubric": [
           "Vraagt naar het aandeel ingevulde velden per week",
           "Controleert op fan-out met rijen vóór en na koppelen",
@@ -2802,6 +2811,7 @@ export default {
       "said": "Wat IT zegt: “Het scherm is snel, de applicatieserver ook; de vertraging zit in de database, die wacht op een rapport dat iemand op dezelfde server draait.”",
       "recall": [
         {
+          hint: 'Denk aan een restaurant: de gast vraagt, de keuken maakt. Wie is hier de gast, en wat doet die met wat hij krijgt?',
           "q": "Wat doet de client in het client-servermodel?",
           "options": [
             "Bewaart de gegevens van het bedrijf op één centrale plek",
@@ -3311,6 +3321,7 @@ export default {
           "why": "Een mappingfout geeft geen foutmelding, alleen verkeerde getallen. Dozen als stuks boeken geeft veel te veel stuks op voorraad."
         },
         {
+          hint: 'Denk aan een bak met post die niet bezorgd kon worden. Wat zegt een volle bak over dat kantoor?',
           "q": "In de foutwachtrij van de koppeling MES-ERP staan 300 berichten van de afgelopen maand. Wat zegt dat?",
           "options": [
             "Niets bijzonders: een foutwachtrij is een archief van oude meldingen",
@@ -3512,6 +3523,7 @@ export default {
       "said": "Wat IT zegt: “Vijf-nul is een major. De API voor gereedmeldingen verandert, dus eerst de koppeling ombouwen in acceptatie. Niet vóór het hoogseizoen.”",
       "recall": [
         {
+          hint: 'Het versienummer heeft drie plekken met elk een eigen betekenis. Welke plek verandert hier?',
           "q": "Een update gaat van 3.2.4 naar 3.2.5. Wat verwacht je volgens semantische versienummering?",
           "options": [
             "Wijzigingen die koppelingen kunnen breken",
@@ -3553,7 +3565,7 @@ export default {
             "Wachten tot maandag 06:00 en dan pas kijken of de lijnen kunnen starten"
           ],
           "answer": "Terugrekenen vanaf maandag 06:00, min de tijd voor terugzetten en controleren",
-          "hint": "Reken terug vanaf het moment waarop alles weer moet draaien.",
+          "hint": "Welk werk komt er nog nadat je besluit terug te gaan, en wanneer moeten de lijnen draaien?",
           "why": "Een rollback moet klaar zijn voordat de lijnen starten. Je rekent dus terug vanaf maandag 06:00, min de tijd die terugzetten en controleren kosten."
         },
         {

@@ -1415,7 +1415,7 @@ await step('lesson: 3 rounds', async () => {
     if (i === 0) await shot('04-feedback');
     await page.getByRole('button', { name: /Volgende|Afronden/ }).click();
   }
-  await page.getByText('Les voltooid').waitFor();
+  await page.getByRole('heading', { name: 'Les voltooid' }).waitFor(); // the live region says it too
   await shot('05-done');
 });
 

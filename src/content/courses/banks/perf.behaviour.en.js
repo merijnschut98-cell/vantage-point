@@ -575,7 +575,7 @@ export default {
       q: 'You promised a forklift driver to tell him at eleven how things stand with his damaged load. It is nearly eleven and nothing has been decided. What do you do?',
       options: [
         'Wait until there is a decision, so he hears the full story',
-        'Cut the knot yourself, so you have something at eleven',
+        'Take the decision yourself, so you have something at eleven',
         'Ask him to go and check with the team leader himself',
         'Go to him at eleven and say that there is no decision yet'
       ],
@@ -642,7 +642,7 @@ export default {
         'Who is the confidential adviser at this client?',
         'Who is the confidential adviser at my own firm?'
       ],
-      why: 'It is about the routes for danger, fraud and unwanted behaviour, at the client and at your own firm. Questions about red figures or your planning are fine, but they show no route for news you hear.'
+      why: 'It is about the routes for danger, fraud and harassment, at the client and at your own firm. Questions about red figures or your planning are fine, but they show no route for news you hear.'
     },
     {
       id: 'b35',

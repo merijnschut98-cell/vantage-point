@@ -347,7 +347,7 @@ export default {
         },
         {
           q: 'What is technical debt?',
-          hint: 'A debt is paid off later, with interest. In software, what was the loan?',
+          hint: 'In this comparison, what would be the loan and what the interest?',
           options: [
             'Money IT still owes a supplier for software',
             'Hours of overtime the team still has to take off',
@@ -830,7 +830,7 @@ export default {
         },
         {
           q: 'A manufacturer develops products with a stage-gate process and wants to fit software iterations into it. Which description fits that process?',
-          hint: 'Look at the two words stage and gate: what happens at a gate?',
+          hint: 'The company ran this process before any software came into it. Which options would still make sense then?',
           options: [
             'A four-week sprint with a fixed scope',
             'A test approach that checks software in stages',
@@ -929,7 +929,7 @@ export default {
       pre: [
         {
           q: 'How long is a sprint, the fixed work period in Scrum, according to the Scrum Guide?',
-          hint: 'Scrum wants fast feedback. Think of the longest period that still fits that.',
+          hint: 'Think about how long you could build before a user’s reaction comes too late to adjust.',
           options: [
             'One week, no longer',
             'One month or less',
@@ -1041,7 +1041,7 @@ export default {
         },
         {
           q: 'What does the Product Owner do?',
-          hint: 'The word owner is about ownership. What does this person own: the people, the schedule or something else?',
+          hint: 'Think of the one question this role keeps answering while the team builds.',
           options: [
             'Looks after value: what comes first and why',
             'Writes code with the Developers',
@@ -1285,7 +1285,7 @@ export default {
         },
         {
           q: 'What is the Sprint Review?',
-          hint: 'Review means looking back, but who is at the table and what do you do next with what you hear?',
+          hint: 'Ask what is being looked at, and who can learn something from it.',
           options: [
             'An appraisal in which the manager reviews the Developers’ output for the sprint',
             'A working session with stakeholders on what is done and what comes next',
@@ -1659,7 +1659,7 @@ export default {
             'Stories, points and velocity are aids that teams pick up themselves. Whoever calls them a rule confuses an aid with the framework.',
           ],
           simpler: [
-            'Think of the house rules of a sports club that are updated again and again. Old, detailed rules nobody followed disappear. The club steers on goals and lets the members decide how they train.',
+            'Think of the house rules of a sports club that are updated again and again. Old, detailed rules nobody followed disappear. The club steers by goals and lets the members decide how they train.',
             'Think of a restaurant where a tie is not compulsory. Many guests wear a tie anyway because it looks smart. Whoever then says the restaurant demands it is wrong.',
           ],
           ask: [
@@ -1738,7 +1738,7 @@ export default {
         },
         {
           q: 'A team talks about its “proxy Product Owner”. Which description fits that best?',
-          hint: 'A proxy is a go-between. What can a go-between usually not do alone?',
+          hint: 'Look at the word proxy: on whose behalf does such a person act, and how far does that go?',
           options: [
             'A second Product Owner who stands in during holidays',
             'Someone without a mandate who must check every decision',
@@ -1812,7 +1812,7 @@ export default {
       situation: {
         scene: 'The operations director of a kitchen manufacturer asks you: “Our IT team has done Scrum for a year. They’re cheerful, but I see nothing change in the factory. Should we stop?” He has twenty minutes.',
         ask: 'Which questions do you ask to get a picture in twenty minutes?',
-        model: '“What has actually gone into use in the factory in the last quarter? Who is the Product Owner, and can they decide on their own? Do people from the floor come to the Sprint Review? And what has changed because of a retrospective?” Often the team works fine, but the factory is not at the table. Then the answer is not to stop, but to bring the floor in and steer on what is in use.',
+        model: '“What has actually gone into use in the factory in the last quarter? Who is the Product Owner, and can they decide on their own? Do people from the floor come to the Sprint Review? And what has changed because of a retrospective?” Often the team works fine, but the factory is not at the table. Then the answer is not to stop, but to bring the floor in and steer by what is in use.',
         rubric: [
           'Asks about results in use, not activity',
           'Tests the Product Owner’s mandate and the floor’s involvement',
@@ -1992,7 +1992,7 @@ export default {
         },
         {
           q: 'What is an epic?',
-          hint: 'The word comes from a long heroic tale. Think about the size of the work, not its status or priority.',
+          hint: 'Compare it with a story: why would a team give something a different name?',
           options: [
             'A story that is done and has been shown in the review',
             'A story too big for one sprint, cut up later',
@@ -2307,7 +2307,7 @@ export default {
       pre: [
         {
           q: 'A team estimates stories in story points. What do the points measure?',
-          hint: 'Points are not hours. What does a team compare a story with, and what counts?',
+          hint: 'A team gives points before it knows the hours. What can it already judge then?',
           options: [
             'Hours of work per person, rounded up to whole days',
             'The value of the story to the customer, in euros or points',
@@ -2433,7 +2433,7 @@ export default {
         },
         {
           q: 'In planning poker one person picks 3 and another 13. What happens?',
-          hint: 'A large gap means the two picture something different. What helps then?',
+          hint: 'Ask yourself what a gap that large says about how each of the two sees the work.',
           options: [
             'You take the average, 8, and move on',
             'The Product Owner decides',
@@ -2445,7 +2445,7 @@ export default {
         },
         {
           q: 'Why can’t you compare the story points of two teams?',
-          hint: 'Ask yourself who decides how big a 5 is.',
+          hint: 'Compare it with hours or metres: what fixes how big one point is?',
           options: [
             'Points are calibrated per team: one team’s 5 is not another’s',
             'Story points are confidential and meant for the team itself',
@@ -2472,7 +2472,7 @@ export default {
               'That predicts just as well when the items are small and about the same size',
             ],
           ],
-          why: 'Velocity as a target becomes steering on the number. Velocity is a range, so plan on the spread, and counting items works just as well for small, equal items.',
+          why: 'Velocity as a target becomes managing by the number. Velocity is a range, so plan on the spread, and counting items works just as well for small, equal items.',
         },
       ],
       practice: [
@@ -2610,7 +2610,7 @@ export default {
             'NoEstimates is a movement that took off around 2012: stop spending time estimating each item, cut work small and forecast with the count of items. Critics say that for investment decisions you do need to know a size.\n\nA recurring problem is Goodhart’s law: when a measure becomes a target, it ceases to be a good measure. Make velocity or the number of points a target, and people serve the measure instead of the work.',
           ],
           why: [
-            'Estimating costs time and is often rougher than counting finished items. But a measure that becomes a target changes behaviour: people steer on the number instead of on the work.',
+            'Estimating costs time and is often rougher than counting finished items. But a measure that becomes a target changes behaviour: people aim at the number instead of at the work.',
           ],
           simpler: [
             'Think of pupils who only study for the grade. If the grade is the goal, they memorise the test instead of understanding the subject. The grade rises, the understanding does not.',
@@ -2658,7 +2658,7 @@ export default {
         },
         {
           q: 'A steering committee asks for a probabilistic forecast of the delivery date. Which answer is that?',
-          hint: 'Think of a weather forecast: what does it tell you about tomorrow besides whether it will rain?',
+          hint: 'A forecast is about something nobody knows yet. Check how each answer deals with that.',
           options: [
             'A date with a chance attached, such as 85% by 1 March',
             'A date the team will certainly hit, because it is based on data',
@@ -2705,7 +2705,7 @@ export default {
             'With what percentage of certainty is this date given?',
             'When do we update the forecast?',
           ],
-          why: 'Credible means asking for the source, the certainty and the update. Padding a date without data or steering on people gives false certainty.',
+          why: 'Credible means asking for the source, the certainty and the update. Padding a date without data or singling out people gives false certainty.',
         },
       ],
       practice: [
@@ -2900,7 +2900,7 @@ export default {
         },
         {
           q: 'How does the Kanban Guide define Kanban?',
-          hint: 'Kanban prescribes no fixed roles or sprints. What does it try to make go better?',
+          hint: 'Picture a team that starts using Kanban next Monday. What changes, and what may stay as it is?',
           options: [
             'As a method with fixed roles, two-week sprints and a planning meeting',
             'As a software package for managing tasks and tickets on screen',
@@ -2912,7 +2912,7 @@ export default {
         },
         {
           q: 'What do you set down in the Definition of Workflow?',
-          hint: 'Think of everything two team members could see differently when they look at the same board.',
+          hint: 'A new colleague starts today. What must they know to work the same way as the others?',
           options: [
             'The columns of the board and who is assigned to a card',
             'What a work item is, start and finish, steps, limits and rules',
@@ -3141,7 +3141,7 @@ export default {
         },
         {
           q: 'What is a WIP limit?',
-          hint: 'WIP is work in progress. A limit is a ceiling: on what?',
+          hint: 'Look at what each option counts, and which of those the abbreviation is about.',
           options: [
             'An agreed maximum of items at once in a step',
             'A cap on working hours per week',
@@ -3392,7 +3392,7 @@ export default {
         },
         {
           q: 'An item on the board has been in progress for twelve days and is not done yet. Which description fits the work item age of that item?',
-          hint: 'Age: from when do you count, and can you stop counting yet?',
+          hint: 'Check for each option which moment starts the clock and at which moment you read it.',
           options: [
             'How long a finished item took',
             'How long an item stays in use after delivery',
@@ -3504,9 +3504,9 @@ export default {
     },
     {
       id: 'pm.agile.flowsteer',
-      gist: 'Steer on an expectation with a probability (SLE) and on work item age, and do not plan for full utilisation, because waiting time then climbs.',
+      gist: 'Steer by an expectation with a probability (SLE) and by work item age, and do not plan for full utilisation, because waiting time then climbs.',
       film: 'pm.agile.flowsteer',
-      title: 'Steering on flow: expectations, ageing and utilisation',
+      title: 'Managing flow: expectations, ageing and utilisation',
       pre: [
         {
           q: 'A manager wants his PLC programmers 100% busy, so not a minute is lost. According to queueing theory, what happens to the waiting time for new work?',
@@ -3539,9 +3539,9 @@ export default {
         },
         {
           id: 'age',
-          title: 'Steering on work item age',
+          title: 'Steering by work item age',
           teach: [
-            'With the SLE you steer daily on work item age, the age of items still under way. When an item nears the limit, say 7 of the 8 days, you discuss it now, not when it is already late.\n\nThat is an early signal, similar to a control chart: you step in before the product falls outside specification.',
+            'With the SLE you steer daily by work item age, the age of items still under way. When an item nears the limit, say 7 of the 8 days, you discuss it now, not when it is already late.\n\nThat is an early signal, similar to a control chart: you step in before the product falls outside specification.',
           ],
           why: [
             'Only when an item is done do you know its cycle time, and then it is too late to steer. The age of unfinished work already shows what is entering the danger zone.',
@@ -3626,7 +3626,7 @@ export default {
         },
         {
           q: 'Your team draws up a service level expectation for the steering committee from its own data. Which description fits it?',
-          hint: 'An expectation is not a promise. What belongs to an honest expectation?',
+          hint: 'Read the name word by word: what is the committee told it may expect, and about what?',
           options: [
             'A contract with penalty clauses for a late item',
             'The average cycle time over the last quarter',
@@ -3648,7 +3648,7 @@ export default {
           why: 'A thicker band means more items at once in that step: more goes in than comes out.',
         },
         {
-          q: 'You coach a Kanban team that looks at the board every day. Why do you steer daily on work item age?',
+          q: 'You coach a Kanban team that looks at the board every day. Why do you steer daily by work item age?',
           options: [
             'It reassures the manager that everyone is busy',
             'Cycle time comes only at the end; age warns earlier',
@@ -3660,7 +3660,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Which questions make you credible when steering on flow? Select all that apply.',
+          q: 'Which questions make you credible when managing flow? Select all that apply.',
           options: [
             'How do we schedule everybody fully?',
             'What is our SLE and how many items are above half of it?',
@@ -3671,7 +3671,7 @@ export default {
             'What is our SLE and how many items are above half of it?',
             'Which band on the flow diagram is growing?',
           ],
-          why: 'The SLE and the growing band steer on the flow of work. Scheduling everybody fully and comparing persons steer on utilisation and on people, not on flow.',
+          why: 'The SLE and the growing band focus on the flow of work. Scheduling everybody fully and comparing persons focus on utilisation and on people, not on flow.',
         },
       ],
       practice: [
@@ -3684,7 +3684,7 @@ export default {
             'Agree the SLE: 85% done within that time',
             'Discuss items nearing the limit',
           ],
-          why: 'You start from your own measurements, read off the percentile, state the SLE and then steer on items nearing the limit.',
+          why: 'You start from your own measurements, read off the percentile, state the SLE and then focus on items nearing the limit.',
         },
       ],
       situation: {

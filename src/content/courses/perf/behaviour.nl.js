@@ -1119,7 +1119,7 @@ export default {
       "De leidsters letten daarna minder goed op de klok"
      ],
      "answer": "Te laat komen leek nu iets wat je gewoon kon kopen",
-     "why": "De boete maakte van een vervelend gedrag een dienst met een prijs. Dit is een van hun twee verklaringen; geen van beide is apart bewezen."
+     "why": "De boete maakte van vervelend gedrag een dienst met een prijs. Dit is een van hun twee verklaringen; geen van beide is apart bewezen."
     },
     {
      "q": "Een klant wil monteurs per geplaatste ruit gaan betalen. Wat mag je uit het onderzoek meenemen?",

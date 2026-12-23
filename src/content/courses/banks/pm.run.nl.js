@@ -306,7 +306,7 @@ export default {
       q: 'Een programmateam van 15 mensen werkt in één groep. Je splitst het in drie werkstromen van 5 mensen. Hoeveel communicatielijnen minder zijn er binnen de groepen dan in het ene team van 15?',
       options: ['30 lijnen', '75 lijnen', '95 lijnen', '105 lijnen'],
       answer: '75 lijnen',
-      hint: 'Reken met n × (n − 1) / 2, eerst voor 15 mensen en dan voor 5.',
+      hint: 'Tel de paren voor en na het opsplitsen, en let op hoeveel groepen er daarna zijn.',
       why: '15 × 14 / 2 = 105; drie werkstromen van 5 hebben er samen 3 × 10 = 30. Dat scheelt 105 − 30 = 75 lijnen; de contacten tussen de werkstromen lopen dan via de leiders en de afhankelijkheden.',
     },
     {

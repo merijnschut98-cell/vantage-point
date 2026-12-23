@@ -83,7 +83,7 @@ export default {
           q: 'A team leader put up the number of late orders. Now he is alarmed: in the daily stand-up the crew talks of little else. What do you say?',
           options: ['Take the number down before the crew starts steering on nothing else', 'That is why you put it up; now see what has to give way for it', 'Just wait, it will fade once the novelty of the number wears off', 'Good, so the work is better now and there is nothing left to check'],
           answer: 'That is why you put it up; now see what has to give way for it',
-          why: 'Attention for late orders was the goal. All you still need to know is what gets less time because of it.',
+          why: 'Attention to late orders was the goal. All you still need to know is what gets less time because of it.',
         },
         {
           q: 'From Monday a service desk will count the number of tickets closed per day. Which question do you ask beforehand to see what it will cost?',
@@ -121,7 +121,7 @@ export default {
         {
           q: 'A team leader wants to put up a new number. Put the steps in a logical order.',
           kind: 'order',
-          items: ['Say what you want more attention for', 'Ask which work will then get less time', 'Agree what must not drop away', 'Look on the floor after a few weeks'],
+          items: ['Say what should get more attention', 'Ask which work will then get less time', 'Agree what must not drop away', 'Look on the floor after a few weeks'],
           why: 'First the aim of the attention, then its price, then the agreement, and only then do you check whether it holds.',
         },
       ],
