@@ -147,7 +147,7 @@ export function renderCase(app, params, root) {
           btn.disabled = answered;
           btn.querySelector('.case-mine').replaceChildren(...(on ? [ico('check'), ' ', t(answered ? 'caseYours' : 'caseSelected')] : []));
         }
-        hint.textContent = answered ? '' : ready() ? t('caseConfirm') : step.kind === 'ask' ? t('casePickMore', step.pick - sel.length) : '';
+        hint.textContent = answered ? '' : ready() ? t('caseConfirm') : sel.length ? t('casePickMore', step.pick - sel.length) : '';
         if (nextBtn) nextBtn.setAttribute('aria-label', ready() ? t('caseConfirmNext') : t('reelNextCard'));
       };
       const lock = () => {
@@ -186,7 +186,6 @@ export function renderCase(app, params, root) {
         ...step.said.map((q) => h('p', { class: 'case-said' }, h('b', {}, names.get(q.who) || ''), ': “', q.line, '”')),
         dossier(view.index),
         h('h2', { class: 'quiz-q', id: qid }, step.q),
-        step.kind === 'ask' ? h('p', { class: 'muted small' }, t('casePick', step.pick)) : null,
         h('div', { class: 'quiz-opts', role: 'group', 'aria-labelledby': qid }, buttons),
         hint,
       ];
@@ -255,7 +254,9 @@ export function renderCase(app, params, root) {
     }
     function takeCard() {
       return [h('h2', { class: 'case-head' }, t('caseTake')),
-        ...takeawayLinks(c, (id) => lessonOpened(app, id)).map((x) => h('div', { class: 'case-takeaway' }, h('p', {}, x.text), x.links.map(lessonLink))),
+        // two lessons still to come in the same module are one line
+        ...takeawayLinks(c, (id) => lessonOpened(app, id)).map((x) => h('div', { class: 'case-takeaway' }, h('p', {}, x.text),
+          x.links.filter((l, k) => l.open || x.links.findIndex((m) => !m.open && m.module === l.module) === k).map(lessonLink))),
         h('div', { class: 'case-end' },
           h('button', { type: 'button', class: 'btn btn-quiet case-again', onclick: () => play(c, true) }, ico('repeat'), ' ', t('caseAgain')),
           h('button', { type: 'button', class: 'btn btn-quiet', onclick: leave }, t('backToCourse')),

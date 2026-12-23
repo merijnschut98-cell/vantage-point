@@ -2120,6 +2120,8 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .case-choice.case-picked { border-color: var(--accent); }
 .case-choice.case-choice-harm { border: 2px solid var(--bad); }
 .case-choice-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.case-takeaway { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.case-takeaway + .case-takeaway { border-top: 1px solid var(--hairline); padding-top: 12px; }
 .case-takeaway .case-lesson { min-height: 44px; padding: 8px 0; text-align: left; }
 .case-end { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
 .case-block { display: flex; flex-direction: column; gap: 8px; }

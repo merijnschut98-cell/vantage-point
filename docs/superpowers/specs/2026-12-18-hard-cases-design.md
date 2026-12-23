@@ -649,3 +649,5 @@ Where this differs from sections 2, 5 and 9, this holds; the reasons are in `doc
 - A half-finished run is `{ s, v, n, p }`: seed, version of the case, which play it is, and the picks.
 - Step kinds are `choose` and `ask`. The kind `flag` (2.2) is not built: it has one right set of ticks, so it is a lesson question.
 - `node src/content/courses/validate.js` replaces the script that checked the drafts.
+- The screens (23 Dec 2026): `src/ui/casescreen.js` is the lesson's card stack, loaded on demand (`caseloader.js`); the block on the subject home and the row on the anchor module are `caseblock.js`. A choice is confirmed by turning the card. A run with two or more harmful picks is never "Verdedigbaar".
+- The record is `state.courses.<subject>.cases.<caseId> = { plays, first, firstDay, done, progress }` (`src/core/caserecord.js`); `best`, `last` and `lastDay` of 9.4 are not kept. A record of a later case (an id of the shape `eng.case.x`) is carried along, so an older app does not drop it.

@@ -1211,6 +1211,159 @@ const knownCheckSection = (width, { pass, scheme = 'light' }) => async ({ browse
   return errors;
 };
 
+// The hard cases: both pilots played to the end once at 360 or 412 px. The block on the subject home (locked, then
+// open), a choice confirmed by a drag, a key and the small arrow, nothing about quality before the end, a reload
+// half way, the review, and no sideways scroll. `big`: all text at 130 percent. `offline`: the last part without a network.
+const CASE_PLAYS = { 'eng.case.pomphuis': { subject: 'eng', anchor: 'eng.quality', steps: 6 }, 'pm.case.omstellen': { subject: 'pm', anchor: 'pm.stuck', steps: 5 } };
+const QUALITY = /(Sterk|Verdedigbaar|Riskant|Schadelijk|Leerzame run|ervaren adviseur|Strong|Defensible|Risky|Harmful)/;
+const caseSection = ({ width, scheme = 'light', lang = 'nl', big = false, offline = false, ids = Object.keys(CASE_PLAYS) }) => async ({ browser, server, out }) => {
+  const errors = [];
+  const tag = `cases-${width}-${scheme}${lang === 'en' ? '-en' : ''}${big ? '-130' : ''}`;
+  const check = (ok, msg) => { if (!ok) errors.push(`${tag}: ${msg}`); };
+  const ctx = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 2, colorScheme: scheme, reducedMotion: scheme === 'dark' ? 'reduce' : 'no-preference', serviceWorkers: offline ? 'allow' : 'block' });
+  await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'eng', swipeSeen: true }, settings: { lang: '${lang}' } })); } catch {}`);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`${tag}: ${e.message}`));
+  await page.goto(server.base);
+  await page.waitForFunction(() => window.__app);
+  // 130 percent: every text size token a third larger (all sizes in the app are these tokens or follow from them).
+  const scale = () => (big ? page.evaluate(() => {
+    const root = document.documentElement;
+    if (root.dataset.big) return;
+    root.dataset.big = '1';
+    for (const k of ['2xs', 'xs', 'sm', 'base', 'md', 'lg', 'xl', '2xl', '3xl']) {
+      const v = parseFloat(getComputedStyle(root).getPropertyValue(`--text-${k}`));
+      if (v) root.style.setProperty(`--text-${k}`, `${v * 1.3}px`);
+    }
+  }) : null);
+  const card = page.locator('.reel-card.deck-top');
+  const settle = () => page.waitForTimeout(600);
+  const shot = async (name) => { await scale(); await page.screenshot({ path: `${out}/${tag}-${name}.png` }); };
+  const tidy = async (where) => {
+    await scale();
+    await noOverflow(page, `${tag} ${where}`, check);
+    const inner = await card.evaluate((e) => e.scrollWidth - e.clientWidth);
+    check(inner <= 1, `${where}: the card scrolls sideways by ${inner}px`);
+  };
+  const arrow = () => card.locator('.reel-next').click();
+  const drag = async () => {
+    const b = await page.locator('.reel').boundingBox();
+    const y = b.y + b.height - 70;
+    await page.mouse.move(b.x + b.width - 40, y);
+    await page.mouse.down();
+    await page.mouse.move(b.x + 40, y, { steps: 8 });
+    await page.mouse.up();
+  };
+  const ways = [drag, () => page.keyboard.press('ArrowRight'), arrow];
+
+  // Locked: one line, no button.
+  await page.evaluate(() => window.__app.setSubject('eng'));
+  await page.locator('.case-block').waitFor();
+  check(await page.locator('.case-block button').count() === 0, 'a locked case has no button');
+  await page.locator('.case-block').scrollIntoViewIfNeeded();
+  await shot('home-locked');
+  await page.evaluate(async (plays) => {
+    const { MODULES } = await import('/src/content/courses/index.js');
+    const a = window.__app;
+    const courses = { ...a.state.courses };
+    for (const p of plays) {
+      const lessons = Object.fromEntries(MODULES.find((m) => m.id === p.anchor).lessons.map((id) => [id, { passed: 1 }]));
+      courses[p.subject] = { ...courses[p.subject], lessons };
+    }
+    a.setState({ ...a.state, courses });
+  }, Object.values(CASE_PLAYS));
+
+  for (const id of ids) {
+    const { subject, steps } = CASE_PLAYS[id];
+    const short = id.split('.').pop();
+    const recordNow = () => page.evaluate(([s, c]) => window.__app.state.courses[s].cases?.[c], [subject, id]);
+    await page.evaluate((s) => window.__app.setSubject(s), subject);
+    const row = page.locator(`button.case-row[data-case="${id}"]`);
+    await row.waitFor();
+    await row.scrollIntoViewIfNeeded();
+    await shot(`${short}-home-open`);
+    await row.click();
+    await card.locator('.case-head').waitFor();
+    await settle();
+    await tidy('situation');
+    await shot(`${short}-1-situation`);
+    await arrow(); await settle();
+    await tidy('people');
+    await shot(`${short}-2-people`);
+    await arrow(); await settle();
+    for (let i = 0; i < steps; i++) {
+      await card.locator('.case-opt').first().waitFor();
+      const text = await card.innerText();
+      check(!QUALITY.test(text), `step ${i + 1} says something about quality: ${text.match(QUALITY)?.[0]}`);
+      check(await card.locator('.reel-next').isHidden(), `step ${i + 1}: the way on shows before a choice`);
+      await tidy(`step ${i + 1}`);
+      // a swipe without a choice stays
+      await drag(); await settle();
+      check(await card.locator('.case-opt').count() > 0 && await card.locator('.case-opt:disabled').count() === 0, `step ${i + 1}: turned without a choice`);
+      const need = /(Kies er twee|Pick two)/.test(await card.innerText()) ? 2 : 1;
+      for (let k = 0; k < need; k++) await card.locator('.case-opt').nth((i + k) % 3).click();
+      check(await card.locator('.case-hint').innerText() !== '', `step ${i + 1}: no line that says how to confirm`);
+      check(((await recordNow())?.progress?.p.split('.').length || 0) === i, `step ${i + 1}: saved before the card was turned`);
+      if (i === 0 || need === 2) { await card.locator('.case-hint').scrollIntoViewIfNeeded(); await shot(`${short}-step${i + 1}-chosen`); }
+      await ways[i % ways.length](); await settle();
+      if (i < steps - 1) check((await recordNow())?.progress?.p.split('.').length === i + 1, `step ${i + 1}: not saved after turning (${JSON.stringify(await recordNow())})`);
+      if (i === 2) {
+        if (offline) {
+          await page.evaluate(() => navigator.serviceWorker.ready);
+          await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 30000 }).catch(() => {});
+          await ctx.setOffline(true);
+        }
+        await page.reload();
+        await page.waitForFunction(() => window.__app);
+        await page.evaluate((s) => window.__app.setSubject(s), subject);
+        await page.locator(`button.case-row[data-case="${id}"]`).click();
+        await card.locator('.case-opt').first().waitFor();
+        await settle();
+        check((await page.locator('.reel-place').innerText()).includes(`${i + 2}`), 'after a reload he is at the next step');
+        // back: the step before is there, with his choice and nothing to change
+        await card.locator('.reel-prev').click(); await settle();
+        check(await card.locator('.case-opt:disabled.case-on').count() > 0, 'the step before shows his choice, closed');
+        await arrow(); await settle();
+      }
+    }
+    const rec = await recordNow();
+    check(rec && rec.plays === 1 && !rec.progress && rec.done, `the play is counted once: ${JSON.stringify(rec)}`);
+    await tidy('later');
+    await shot(`${short}-3-later`);
+    await arrow(); await settle();
+    await card.locator('.case-band').waitFor();
+    check(await card.locator('.case-marks li').count() === steps, 'a mark per step');
+    await tidy('outcome');
+    await shot(`${short}-4-outcome`);
+    for (let k = 0; k < steps; k++) {
+      await arrow(); await settle();
+      await tidy(`review ${k + 1}`);
+      if (k === 0 || await card.locator('.case-choice-harm').count()) await shot(`${short}-5-review${k + 1}`);
+    }
+    await arrow(); await settle(); await tidy('after'); await shot(`${short}-6-after`);
+    await arrow(); await settle(); await tidy('people');
+    await arrow(); await settle(); await tidy('takeaways');
+    await card.locator('.case-again').scrollIntoViewIfNeeded();
+    await shot(`${short}-7-take`);
+    check(await card.locator('.reel-next').count() === 0, 'nothing after the last card');
+    check(await page.locator('.reel-card.deck-top .btn-primary').count() === 0, 'no filled button in a case');
+    // closed with the cross: back on the home, and the case opens on its review
+    await page.locator('.round-top .icon-btn').click();
+    await page.locator(`button.case-row[data-case="${id}"]`).click();
+    await card.locator('.case-band').waitFor();
+    if (id === ids[0]) {
+      const xp = await page.evaluate(() => window.__app.state.xp);
+      for (let k = 0; k < steps + 3; k++) { await arrow(); await page.waitForTimeout(150); }
+      await settle();
+      await card.locator('.case-again').click();
+      await card.locator('.case-head').waitFor();
+      check(await page.evaluate(() => window.__app.state.xp) === xp, 'playing again gives nothing');
+    }
+  }
+  await ctx.close();
+  return errors;
+};
+
 export const microSections = [
   ...[320, 360, 390].map((w) => ({ name: `micro lessons at ${w} px: split lesson, finish moment, reload resumes`, run: widthSection(w) })),
   ...[320, 390].map((w) => ({ name: `the last read screen of a split lesson at ${w} px: said line and figure after an example or a film`, run: endExtrasSection(w) })),
@@ -1232,6 +1385,9 @@ export const microSections = [
     { name: `Dit ken ik al at 360 px (${scheme}): passed, the lessons are marked, Werkkennis is offered, undone with two taps`, run: knownCheckSection(360, { pass: true, scheme }) },
     { name: `Dit ken ik al at 360 px (${scheme}): not passed, the lessons to open and tomorrow again`, run: knownCheckSection(360, { pass: false, scheme }) },
   ]),
+  ...[360, 412].map((w) => ({ name: `hard cases at ${w} px: both pilots played to the end, reload half way, the review`, run: caseSection({ width: w }) })),
+  { name: 'hard cases at 360 px, dark, English, reduced motion, offline after a reload', run: caseSection({ width: 360, scheme: 'dark', lang: 'en', offline: true, ids: ['pm.case.omstellen'] }) },
+  { name: 'hard cases at 360 px with all text at 130 percent', run: caseSection({ width: 360, big: true, ids: ['eng.case.pomphuis'] }) },
 ];
 
 // Run on its own: node e2e/micro.mjs [outDir]
