@@ -1027,7 +1027,7 @@ export default {
       recall: [
         {
           q: 'Bij een netbeheerder moet het project de doorlooptijd van aansluitingen verkorten. Welke van deze personen is de sponsor?',
-          hint: 'Denk aan wie je nodig hebt als het project extra geld vraagt of vastloopt.',
+          hint: 'Vraag je af wat een sponsor onderscheidt van anderen met een belang bij het project.',
           options: [
             'Het hoofd werkvoorbereiding, dat het proces dagelijks runt en met de verandering moet leven',
             'De werkvoorbereider die het project als eerste aankaartte bij de directie',

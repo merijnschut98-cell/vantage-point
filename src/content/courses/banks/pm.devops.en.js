@@ -307,7 +307,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.devops.metricsuse', quote: 'Many advisers recommend letting the numbers first belong to the team itself, as a learning tool.' },
       kind: 'all',
-      q: 'A director asks how DORA numbers may be used in the company. Which uses fit steering on capabilities rather than on the number? Select all that apply.',
+      q: 'A director asks how DORA numbers may be used in the company. Which uses fit focusing on capabilities rather than on the number? Select all that apply.',
       options: [
         'A team sees that a change waits 9 of its 14 days for a security review, and automates the security checks',
         'Management demands 30 percent shorter lead times within a quarter and reports that percentage monthly',
@@ -319,7 +319,7 @@ export default {
         'A team sees that a change waits 9 of its 14 days for a security review, and automates the security checks',
         'A team picks one capability to improve in its retrospective and checks after two months whether its own trend moves',
       ],
-      why: 'Steering on capabilities means tackling the cause of slow or unstable delivery and using the figures as the team’s learning tool. Automating a review wait and following your own trend do that. Setting a target on a number, deploying small changes separately to reach it or holding teams to account for the lowest score invites gaming.',
+      why: 'Focusing on capabilities means tackling the cause of slow or unstable delivery and using the figures as the team’s learning tool. Automating a review wait and following your own trend do that. Setting a target on a number, deploying small changes separately to reach it or holding teams to account for the lowest score invites gaming.',
     },
     {
       id: 'b20',

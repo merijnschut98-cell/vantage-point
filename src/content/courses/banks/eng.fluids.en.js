@@ -508,7 +508,7 @@ export default {
       options: ['A shell and tube exchanger, because its bundle slides out, so each surface is seen sooner than with plates', 'A shell and tube exchanger, because it is built stronger, which matters more for food than quick opening', 'A plate exchanger, because it is compact and efficient, and a smaller unit is also quicker to see inside', 'A plate exchanger, because its gasketed plates come apart, so that each surface can be reached and checked'],
       answer: 'A plate exchanger, because its gasketed plates come apart, so that each surface can be reached and checked',
       why: 'A plate exchanger is a stack of thin plates with gaskets: compact, efficient and easy to open and clean, which suits food. It is limited in pressure and sensitive to particles; for high pressure, high temperature or a dirty stream, a shell and tube exchanger is the usual choice.',
-      hint: 'Think about what you can reach in each type once it is open.'
+      hint: 'The question names two wishes for this exchanger. Test each option on both.'
     },
     {
       id: 'b27',

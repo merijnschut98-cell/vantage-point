@@ -131,11 +131,11 @@ export default {
           ],
           answer: 'What the move depends on, and what happens if one of those runs late',
           why: 'A delivery project improves no running process, so Analyse looks for risks and dependencies rather than causes. Why incidents take long belongs to an improvement; what must keep working is Measure, and wishes are not the risk.',
-          hint: 'Think about what this project is for: it has to deliver something.',
+          hint: 'Compare this with an improvement project: what would Analyse look at there, and what changes here?',
         },
         {
           q: 'What is a mandate?',
-          hint: 'Think of what you need from the sponsor before you may ask people for their time on Monday.',
+          hint: 'Ask what would be missing if you started on a project without one.',
           options: [
             'The plan with the baseline schedule you measure against later',
             'The manager who owns the budget and takes the big decisions',
@@ -987,7 +987,7 @@ export default {
         },
         {
           q: 'A candidate shows a certificate. What does that tell you?',
-          hint: 'A certificate hangs on a test. What did the test measure, and what not?',
+          hint: 'For each claim, ask what someone would have had to watch before they could make it.',
           options: [
             'That the candidate’s projects succeed more often than those of others',
             'That the candidate can combine the method well with agile',
@@ -1018,7 +1018,7 @@ export default {
           ],
           answer: 'Its effect on time and cost is worked out, and the sponsor decides',
           why: 'Predictive means plan first and then manage deviations. A new idea is weighed for its effect on the approved plan, and whoever approved the plan decides. It is neither refused out of hand nor slipped in.',
-          hint: 'Think about who approved what is being built.',
+          hint: 'Think ahead to handover: for each answer, what could someone hold against you there?',
         },
         {
           kind: 'match',
@@ -1222,7 +1222,7 @@ export default {
         },
         {
           q: 'A team has brought the quote time from 6 to 3.4 days and wants to close. The team leader says: “It works, control is unnecessary.” What is your answer?',
-          hint: 'Think of an improvement that had vanished six months later. What was missing there?',
+          hint: 'Test each answer against the words “it works”: what do those words leave open?',
           options: [
             'Without an owner and a fixed measurement the figure slides back once attention fades',
             'The three-week test is too short; control is extra time to really prove the solution',
@@ -2391,7 +2391,7 @@ export default {
         },
         {
           q: 'You put your selection grid before the client’s IT. What is the conversation about?',
-          hint: 'A matrix is not there to defend a brand. What does it make visible?',
+          hint: 'Think about what you want IT to be able to challenge.',
           options: [
             'Which requirement decided the choice',
             'Which tool got the highest total score',
@@ -2995,7 +2995,7 @@ export default {
       recall: [
         {
           q: 'On a backlog board the item “Faster job preparation” has 31 items under it. What kind of work item is that?',
-          hint: 'Look at the size: how many items hang under it? Put the kinds in order from small to large.',
+          hint: 'Read the item’s name and the number under it: at which level of the backlog does that sit?',
           options: [
             'An epic: a large piece of work made up of features and stories',
             'A story: a small need of a user, written in one sentence',
@@ -3232,7 +3232,7 @@ export default {
           ],
           answer: 'Neither; they count differently, so we agree which figure we report',
           why: 'A difference in definition is nobody’s mistake: board and ERP each count in their own way. Record it and agree which figure counts officially, otherwise the same argument returns next month.',
-          hint: 'Think about what a difference in definition is, and what it needs next.',
+          hint: 'Picture the sponsor seeing both figures again next month. What should they know by then?',
         },
         {
           q: 'You open a PMO Power BI report in which your project is red. Which question do you ask first about the figure?',
@@ -3483,7 +3483,7 @@ export default {
           ],
           answer: 'Have your report run once on the new version and compare the figures',
           why: 'A working link does not show that your report still gives the right figures; only a run of your own report does. Release notes and an earlier switch do not test it either.',
-          hint: 'Think about what the sponsor gets to read each week.',
+          hint: 'For each option, ask what could still turn out different on the day of the switch.',
         },
         {
           kind: 'match',

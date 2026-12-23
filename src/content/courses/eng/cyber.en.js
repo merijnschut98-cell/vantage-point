@@ -324,6 +324,7 @@ export default {
       "said": "What the IT helpdesk says: “Thanks for reporting it. Even if you already clicked: better now than in a week.”",
       "recall": [
         {
+          hint: 'Compare fishing with a wide net and fishing with a spear. What does the fisher do differently?',
           "q": "What makes spear phishing different from ordinary phishing?",
           "options": [
             "It is sent in large numbers, with a generic greeting",
@@ -572,6 +573,7 @@ export default {
           "why": "Length multiplies the work. Four random words hold out for days, while eight random letters fall quickly and a changed digit adds almost nothing."
         },
         {
+          hint: 'The fake site passes on at once whatever you give it. With which kind of proof does that get the attacker nowhere?',
           "q": "An employee enters the login details on a perfectly copied login page. Which MFA still stops the attacker getting in?",
           "options": [
             "A key or passkey, tied to the real web address",
@@ -791,6 +793,7 @@ export default {
           "why": "Someone who changes jobs gets new rights but often keeps the old ones. After years such a person can reach everything."
         },
         {
+          hint: 'Ask two things of every account: who needs it, and can you see afterwards who used it?',
           "q": "A plant finds 40 admin accounts, while only 6 people really do admin work. What is the cleanest fix?",
           "options": [
             "Give each of the six one admin account for admin work only, and remove admin rights from all others",
@@ -907,6 +910,7 @@ export default {
       "title": "OT security and IEC 62443",
       "pre": [
         {
+          hint: 'Follow the line from the first drawing to daily use. At which moments can its security go wrong, and who is involved then?',
           "q": "A plant buys a new line. Who is responsible for its security under IEC 62443?",
           "options": [
             "Plant, integrator and supplier, each for its own part",
@@ -1008,6 +1012,7 @@ export default {
       "said": "What the OT engineer says: “If it is not in the URS, we get default passwords and an open USB port. Afterwards we pay for extras.”",
       "recall": [
         {
+          hint: 'Look at the three letters in front of the number. What kind of organisation is that, and what can it oblige you to do?',
           "q": "A buyer asks whether IEC 62443 is a law your plant must comply with. What is the right answer?",
           "options": [
             "A European law that requires plants to report security incidents",
@@ -1019,6 +1024,7 @@ export default {
           "why": "IEC 62443 describes requirements for plant, integrator and supplier. It is a standard, not a law; laws such as NIS2 can refer to it."
         },
         {
+          hint: 'Of all the parties around a new line, whose work is largely done before your plant is even in the picture?',
           "q": "What role does the product supplier have under IEC 62443?",
           "options": [
             "He owns the installation and carries the risk",
@@ -1041,6 +1047,7 @@ export default {
           "why": "After the end of support the flaws that are found stay open. In OT you often cannot replace the HMI quickly, so shielding the line becomes the main defence."
         },
         {
+          hint: 'Why would the builders of a castle add a moat and a keep, instead of only making the wall higher?',
           "q": "Management wants to secure the plant mainly with one strong firewall. What is the objection from defence in depth?",
           "options": [
             "A strict firewall slows the plant network down too much",
@@ -1241,6 +1248,7 @@ export default {
           "why": "First know what you are looking at and where it ends; then the risks, and only then the zones and conduits."
         },
         {
+          hint: 'Draw it: what is new on the drawing, and what ties it to the rest?',
           "q": "A food plant adds a sixth production line that connects only to the plant-wide systems zone. What does that add to the zone layout?",
           "options": [
             "One zone and one conduit, with ports, direction and owner recorded",
@@ -1263,6 +1271,7 @@ export default {
           "why": "A USB stick brings data and sometimes malware into the zone, past every firewall. It is a conduit, so it should be managed."
         },
         {
+          hint: 'Think of the diode from electronics. Which of its properties would be useful between two networks?',
           "q": "What does a data diode do?",
           "options": [
             "It physically lets traffic go one way only",
@@ -1449,6 +1458,7 @@ export default {
       "said": "What the supplier says: “Our PLC is certified for SL 2.” What the OT engineer says back: “Good. And how do I set it up so my zone reaches that too?”",
       "recall": [
         {
+          hint: 'The supplier states this number before the component is in your plant. What can the supplier know at that moment, and what not?',
           "q": "A supplier quotes the capability level (SL-C) of its component. What does that number tell you about your installation?",
           "options": [
             "The level your zone has really reached in practice",
@@ -1709,6 +1719,7 @@ export default {
           "why": "That way you know who is in, when and what the technician did, and the door is only open when needed."
         },
         {
+          hint: 'You can only patch a few flaws this quarter and many score high. What would help you choose?',
           "q": "Why is CISA’s KEV catalogue often a better signal in OT than the CVSS score alone?",
           "options": [
             "It gives a higher score than CVSS for OT flaws",
@@ -1900,6 +1911,7 @@ export default {
       "said": "What the compliance officer says: “This is not an IT project. The board signs off the measures and must take a training itself.”",
       "recall": [
         {
+          hint: 'The rule comes from Brussels. Does every kind of EU rule apply in a country straight away, or are there differences?',
           "q": "A colleague says: “NIS2 is a Dutch law.” What is it really?",
           "options": [
             "A Dutch law, but covering many more sectors than energy and hospitals",
@@ -1922,6 +1934,7 @@ export default {
           "why": "A directive needs a national law, and the Dutch one came about two years after the deadline. The dates come from the Bulletin of Acts and Decrees; details can still be adjusted."
         },
         {
+          hint: 'Think of the NCSC on the day something goes wrong at your plant. What should it already have on file?',
           "q": "What does the registration obligation involve?",
           "options": [
             "Logging incidents within 24 hours in your own logbook",
@@ -2596,6 +2609,7 @@ export default {
       "said": "What the crisis manager says: “The investigation is still running, but the 24-hour report goes out now. We can add to it later.”",
       "recall": [
         {
+          hint: 'After 24 hours you know very little. What can you already say that helps others watch out?',
           "q": "You are writing the early warning that must reach the NCSC within 24 hours. What belongs in it, and what does not yet?",
           "options": [
             "Suspected malice and possible cross-border impact",
@@ -2824,6 +2838,7 @@ export default {
       "said": "What the IT manager says: “Don’t restart, pull the cable, call me. Those three things now hang next to every PC.”",
       "recall": [
         {
+          hint: 'Walk through a fire in your head: what do you do before, during and after?',
           "q": "What is the right order of the phases in the classic NIST incident response cycle?",
           "options": [
             "Recovery, detection, containment and preparation, lessons learned",
@@ -2835,6 +2850,7 @@ export default {
           "why": "First be prepared, then notice, then stop and recover, and finally learn. What you learn goes back into preparation."
         },
         {
+          hint: 'Think of a leak at home: what do you do before the plumber has repaired anything?',
           "q": "Which action belongs to containment?",
           "options": [
             "Holding a review with those involved",
@@ -3059,6 +3075,7 @@ export default {
           "why": "In a big attack your own systems cannot be trusted. A paper list and a channel outside your network still work then."
         },
         {
+          hint: 'Picture the same outage at two companies, one of which has practised with paper. What happens on the floor?',
           "q": "Why does a company with a practised manual fallback procedure lose less margin during a two-week MES and ERP outage?",
           "options": [
             "Production carries on at a reduced rate instead of stopping",
