@@ -48,7 +48,9 @@ export function drillRoundSaved(app) {
 // Where a lesson round goes when it ends or is left: the lesson it came from, else home.
 export function backToLesson(app, modules = MODULES) {
   dropEntry();
-  return lessonTarget(cleanVisit(app.state.ui && app.state.ui.drillVisit), modules) || ['home', {}];
+  const visit = cleanVisit(app.state.ui && app.state.ui.drillVisit);
+  if (visit) app.setState(setVisit(app.state, { ...visit, ts: Date.now() })); // however long the round took
+  return lessonTarget(visit, modules) || ['home', {}];
 }
 
 // app.go from the screen `from`: a lesson round that leaves the round screens goes back to its lesson.
