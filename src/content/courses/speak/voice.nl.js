@@ -145,12 +145,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul het ontbrekende woord in.',
-          kind: 'gap',
-          text: 'Een pauze geeft de luisteraar tijd om te ___.',
-          accept: ['verwerken'],
-          choices: ['verwerken', 'vertrekken', 'vergeten', 'versnellen'],
-          why: 'De luisteraar moet je zin nog verwerken terwijl jij al verder bent.',
+          hint: 'Stel je voor dat jij luistert en de nieuwe tijd in je agenda wilt zetten.',
+          q: 'Je noemt in een update een nieuwe begintijd en praat meteen door over het volgende punt. Wat gebeurt er waarschijnlijk bij je luisteraar?',
+          options: [
+            'Hij onthoudt de tijd beter, omdat je hem meteen aan het volgende koppelt',
+            'Hij is nog met die tijd bezig op het moment dat jij al verder bent',
+            'Hij mist de tijd vooral als je die niet luider zegt dan de rest',
+            'Hij hoort de tijd wel, en verwerkt die later vanzelf als je klaar bent',
+          ],
+          answer: 'Hij is nog met die tijd bezig op het moment dat jij al verder bent',
+          why: 'Horen is nog niet verwerken. Zonder pauze moet de luisteraar de tijd verwerken terwijl jij al het volgende zegt. Luider praten of later nadenken lost dat niet op.',
         },
       ],
       situation: {
@@ -639,12 +643,22 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul het ontbrekende woord in.',
-          kind: 'gap',
-          text: 'Na een voorstel van jou laat je de ___ het werk doen.',
-          accept: ['stilte'],
-          choices: ['stilte', 'planning', 'bijlage', 'deadline'],
-          why: 'Zwijg je na je voorstel, dan geef je de ander ruimte en het voorstel gewicht.',
+          hint: 'Stel je voor dat jij degene bent die moet beslissen. Wat denk je na elke reactie over wat er gevraagd werd?',
+          q: 'Je hebt net een voorstel gedaan en niemand zegt iets. Met welke reacties maak je je eigen voorstel kleiner? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Meteen hetzelfde nog eens zeggen, in andere woorden',
+            'Met je mond dicht de groep blijven aankijken',
+            'Erbij zeggen dat het maar een eerste idee is',
+            'Na een paar tellen vragen wat ze nodig hebben om te beslissen',
+            'Snel aanbieden dat een korte proef ook goed is',
+          ],
+          answers: [
+            'Meteen hetzelfde nog eens zeggen, in andere woorden',
+            'Erbij zeggen dat het maar een eerste idee is',
+            'Snel aanbieden dat een korte proef ook goed is',
+          ],
+          why: 'Herhalen en verzachten vullen de stilte en halen gewicht van je voorstel. Zwijgen geeft de ander ruimte, en een vraag na een paar tellen opent het gesprek zonder iets terug te nemen.',
         },
       ],
       situation: {
@@ -816,12 +830,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul het ontbrekende woord in.',
-          kind: 'gap',
-          text: 'Een stem die bijna niet beweegt, noem je ___.',
-          accept: ['vlak'],
-          choices: ['vlak', 'levendig', 'hoog', 'zacht'],
-          why: 'Een vlakke stem blijft op één toon. Levendig is het tegenovergestelde.',
+          hint: 'Haal bij elke collega uit elkaar wat over hard of zacht, over snel of traag en over de toon gaat.',
+          q: 'Vier collega’s geven dezelfde update. Wie van hen praat met een vlakke stem?',
+          options: [
+            'Rob praat zacht: zijn toon blijft eerst gelijk en springt bij nieuws omhoog',
+            'Ilse praat traag, met lange pauzes, en haar toon gaat op en neer',
+            'Daan praat laag en blijft laag klinken, maar zakt nog verder waar iets af is',
+            'Noor praat hard en wisselt van tempo, maar blijft bijna op dezelfde toon',
+          ],
+          answer: 'Noor praat hard en wisselt van tempo, maar blijft bijna op dezelfde toon',
+          why: 'Vlak gaat over hoe weinig de toonhoogte beweegt. Een zachte, trage of lage stem kan heel levendig zijn, en een harde stem kan vlak zijn.',
         },
       ],
       situation: {
@@ -989,12 +1007,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul het ontbrekende woord in.',
-          kind: 'gap',
-          text: 'Op het woord dat telt, laat je je stem iets ___.',
-          accept: ['stijgen'],
-          choices: ['stijgen', 'zakken', 'wegvallen', 'verstoppen'],
-          why: 'Een lichte stijging, met iets meer tijd, laat het kernwoord opvallen.',
+          hint: 'Kijk eerst wat je team al weet voordat jij begint te praten.',
+          q: 'Je team weet dat er een proef liep en dat er een levering gepland stond. Jij leest voor: “De proef is gelukt, maar de levering komt later.” Je mag hoogstens twee woorden vet maken. Welke? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['“proef”', '“gelukt”', '“levering”', '“later”', '“maar”'],
+          answers: ['“gelukt”', '“later”'],
+          why: 'Klemtoon hoort op wat nieuw is: dat het gelukt is en dat het later wordt. Van de proef en de levering wisten ze al. Maak je die ook vet, dan valt het nieuws minder op.',
         },
       ],
       situation: {
@@ -1523,12 +1541,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul het ontbrekende woord in.',
-          kind: 'gap',
-          text: 'Bij laag ademen zakt je ___ naar beneden.',
-          accept: ['middenrif'],
-          choices: ['middenrif', 'strottenhoofd', 'schouder', 'tong'],
-          why: 'Het middenrif is de spier onder je longen die bij het inademen naar beneden gaat.',
+          hint: 'Volg de lucht vanaf je neus. Waar kan ze heen, en wat beweegt er ondertussen?',
+          q: 'Bij laag ademen komt je buik naar buiten. Een collega zegt: “Dus de lucht gaat je buik in.” Wat gebeurt er echt?',
+          options: [
+            'Je middenrif zakt en je buik geeft mee; de lucht komt in je longen',
+            'Je middenrif zakt en een deel van de lucht zakt mee tot in je buik',
+            'Je buikspieren duwen naar voren en zuigen zo lucht in je longen',
+            'Je longen zakken onder je ribben uit en vullen zo je buik',
+          ],
+          answer: 'Je middenrif zakt en je buik geeft mee; de lucht komt in je longen',
+          why: 'Het middenrif is de grote spier onder je longen. Gaat het omlaag, dan krijgen je longen ruimte en wordt wat eronder zit naar beneden en naar voren geduwd: daarom komt je buik naar buiten.',
         },
       ],
       situation: {
@@ -1712,12 +1734,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul het ontbrekende woord in.',
-          kind: 'gap',
-          text: 'Kies je ademplekken van tevoren, dan valt je adem samen met een ___.',
-          accept: ['pauze'],
-          choices: ['pauze', 'zin', 'toon', 'vraag'],
-          why: 'De adem valt op een pauze, zodat de luisteraar het niet als hijgen hoort.',
+          hint: 'Bedenk waar in de tekst de stilte valt, en wat de luisteraar op dat punt verwacht.',
+          q: 'Je hebt vooraf je ademplekken gemarkeerd, steeds aan het eind van een idee, en ademt daar rustig in. Wat hoort je luisteraar dan het meest waarschijnlijk?',
+          options: [
+            'Niets bijzonders: je tekst loopt door alsof je geen adem neemt',
+            'Een lange stilte die klinkt alsof je je tekst even kwijt bent',
+            'Een korte pauze die klinkt alsof je die zo bedoeld hebt',
+            'Een korte pauze die vooral laat horen dat je lucht op was',
+          ],
+          answer: 'Een korte pauze die klinkt alsof je die zo bedoeld hebt',
+          why: 'Een adem op de grens van een idee klinkt als een bewuste pauze. Als zoeken of buiten adem zijn klinkt vooral een adem midden in een groep.',
         },
       ],
       situation: {
@@ -1892,12 +1918,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul het ontbrekende woord in.',
-          kind: 'gap',
-          text: 'Bij de lange uitademing adem je ___ uit dan in.',
-          accept: ['langer'],
-          choices: ['langer', 'korter', 'harder', 'dieper'],
-          why: 'Het gaat om de rustige, lange uitademing, niet om een diepere of snellere adem.',
+          hint: 'Kijk per collega welke getallen over welk deel van de adem gaan.',
+          q: 'Collega’s tellen hun adem voor een overleg. Wie doet de lange uitademing? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Sam: drie tellen in en vijf tellen uit',
+            'Kim: vijf tellen in en drie tellen uit',
+            'Bo: vier tellen in en vier tellen uit',
+            'Lou: drie tellen in, vijf vasthouden, drie uit',
+            'Mo: vier tellen in en zeven tellen uit',
+          ],
+          answers: ['Sam: drie tellen in en vijf tellen uit', 'Mo: vier tellen in en zeven tellen uit'],
+          why: 'Het gaat erom dat het uitademen langer duurt dan het inademen. Even lang of korter is dat niet, en vasthouden maakt de uitademing niet langer.',
         },
       ],
       situation: {
@@ -2277,12 +2309,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul het ontbrekende woord in.',
-          kind: 'gap',
-          text: 'Medeklinkers maak je met je lippen en je ___.',
-          accept: ['tong'],
-          choices: ['tong', 'keel', 'neus', 'oren'],
-          why: 'Lippen en tong vormen de medeklinkers. Je keel en neus geven klank, maar maken ze niet.',
+          hint: 'Scheid wat je stem klank geeft van wat een letter herkenbaar maakt.',
+          q: 'Bij een collega vallen de t en de k vaak weg. Hij wil daarom gaan oefenen “vanuit zijn keel”. Wat is het beste advies?',
+          kind: 'best',
+          options: [
+            'Oefen met je keel, want daar krijgen die letters hun vorm',
+            'Oefen met je adem, want meer lucht maakt een t en k vanzelf scherp',
+            'Oefen met je neus, want daar gaat je klank naar voren',
+            'Oefen met je tong en een losse kaak, want je tong maakt deze klanken',
+          ],
+          answer: 'Oefen met je tong en een losse kaak, want je tong maakt deze klanken',
+          close: 'Oefen met je adem, want meer lucht maakt een t en k vanzelf scherp',
+          why: 'De t maak je met je tongpunt net achter je boventanden, de k met je achtertong tegen je gehemelte, en een losse kaak geeft de tong ruimte. Keel en neus geven klank, en meer lucht maakt een slappe t niet scherp.',
         },
       ],
       situation: {
@@ -2473,12 +2511,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul het ontbrekende woord in.',
-          kind: 'gap',
-          text: 'Je toon mag aan het eind van een zin dalen, maar je ___ blijft.',
-          accept: ['volume'],
-          choices: ['volume', 'pauze', 'ritme', 'vraag'],
-          why: 'Toon en volume regel je los van elkaar. Een dalende toon klinkt af, een vast volume houdt het woord verstaanbaar.',
+          hint: 'Denk bij elk onderdeel aan wat de achterste rij nodig heeft om het slotwoord te verstaan.',
+          q: 'Je leest een tekst met sterke einden. Koppel elk onderdeel aan wat je ermee doet.',
+          kind: 'match',
+          pairs: [
+            ['Je toon', 'Mag dalen, zodat het afgerond klinkt'],
+            ['Je volume', 'Blijft op peil tot de zin uit is'],
+            ['De laatste medeklinker', 'Spreek je helemaal uit'],
+            ['De streep in de tekst', 'Daar ben je een tel stil'],
+          ],
+          why: 'Toon en volume regel je los van elkaar: de toon mag zakken, het volume niet. Maak de laatste medeklinker af en laat daarna een tel stilte vallen.',
         },
       ],
       situation: {
@@ -2861,12 +2903,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul het ontbrekende woord in.',
-          kind: 'gap',
-          text: 'Een trend over ___ zegt meer dan één opname.',
-          accept: ['weken'],
-          choices: ['weken', 'minuten', 'seconden', 'kamers'],
-          why: 'Over weken middelen de toevalligheden van één dag weg, dus het verloop is betrouwbaarder.',
+          hint: 'Wat kan er bij een opname op een andere dag anders zijn?',
+          q: 'Na een week oefenen neemt Marcel één keer op: zijn einden zijn sterker. “Klaar, opgelost”, zegt hij. Wat is het beste antwoord?',
+          kind: 'best',
+          options: [
+            'Wacht even: kijk of je dit de komende weken terug blijft horen',
+            'Mooi: je einden zijn nu sterker, dus die gewoonte heb je te pakken',
+            'Mooi: een week oefenen is genoeg om dit zo vast te houden',
+            'Wacht even: leg je opname naast die van een collega en vergelijk ze',
+          ],
+          answer: 'Wacht even: kijk of je dit de komende weken terug blijft horen',
+          close: 'Wacht even: leg je opname naast die van een collega en vergelijk ze',
+          why: 'Eén opname hangt af van de dag, de kamer en de telefoon. Pas als sterke einden over weken terugkomen, weet je dat er iets veranderd is. Vergelijken met een collega zegt daar niets over.',
         },
       ],
       situation: {
