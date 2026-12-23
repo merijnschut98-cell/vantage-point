@@ -4,7 +4,7 @@
 import { cleanVoiceLog } from './voicelog.js';
 import { mergeUnclear, cleanUnclear } from './unclear.js';
 import { BADGES, FILMS_SEEN_CAP } from './badges.js';
-import { cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, cleanFolded, cleanCourseTitle, MEDAL_TIERS } from './storage.js';
+import { cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, cleanFolded, cleanCourseTitle, MEDAL_TIERS, mergesOnRestore } from './storage.js';
 import { isObject as isObj, obj, UNSAFE_KEYS, perKey, minDefined, maxDefined, mergeLesson, mergePlans, higher, pickReview, mergeFolded, higherTitle, isDay, validProgramme } from './joins.js';
 import { DRILLS } from './progress.js';
 import { foldAliases } from './idalias.js';
@@ -265,10 +265,14 @@ export function mergeStates(local, remote, waves = ALIAS_WAVES) {
   return foldAliases(m, waves);
 }
 
+// What this tab holds, with what another tab of the same person stored since. Settings, ui and plan stay this tab's.
+export const joinTabs = (mine, stored) => mergeStates(clean(mine, Infinity), stored);
+
 // The state after a restore, from the phone's state and the parsed backup (both untrusted). The backup is cleaned
-// like a cloud row, so its damaged parts never stop a later sync. With sync on it is merged with what is on the
-// phone, which is cleaned too: nothing done here is dropped. Settings, ui and plan come from the backup.
+// like a cloud row, so its damaged parts never stop a later sync. With sync on, a backup of the same owner is merged
+// with what is on the phone, which is cleaned too: nothing done here is dropped. A backup of somebody else, or of
+// nobody we can name, replaces: nothing of this phone goes into it. Settings, ui and plan come from the backup.
 export function restoreState(device, backup) {
   const { settings, ui, plan } = backup;
-  return { ...(settings.syncOn ? mergeStates(clean(device, Infinity), backup) : clean(backup, Infinity)), settings, ui, plan };
+  return { ...(mergesOnRestore(device, backup) ? mergeStates(clean(device, Infinity), backup) : clean(backup, Infinity)), settings, ui, plan };
 }

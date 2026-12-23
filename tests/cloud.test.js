@@ -18,7 +18,21 @@ function fakeSupabase({ user = { id: 'u1', email: 'm@example.com' }, row = null,
     },
     from: (table) => ({
       select: (cols) => { calls.push(['select', table, cols]); return { eq: (_c, id) => ({ maybeSingle: async () => (fail ? { data: null, error: { message: 'down' } } : { data: db.row && db.row.user_id === id ? db.row : null, error: null }) }) }; },
-      upsert: async (rowIn) => { calls.push(['upsert', table, rowIn]); if (fail) return { error: { message: 'down' } }; db.row = rowIn; return { error: null }; },
+      insert: (rowIn) => ({ select: async () => { calls.push(['insert', table, rowIn]); if (fail) return { data: null, error: { message: 'down' } }; if (db.row) return { data: null, error: { code: '23505', message: 'duplicate key' } }; db.row = { ...rowIn, updated_at: 't1' }; return { data: [{ updated_at: 't1' }], error: null }; } }),
+      update: (patch) => {
+        const where = [];
+        const q = {
+          eq: (col, v) => { where.push([col, v]); return q; },
+          select: async (cols) => {
+            calls.push(['update', table, patch, where, cols]);
+            if (fail) return { data: null, error: { message: 'down' } };
+            if (!db.row || !where.every(([col, v]) => db.row[col] === v)) return { data: [], error: null };
+            db.row = { ...db.row, ...patch, updated_at: 't2' };
+            return { data: [{ updated_at: 't2' }], error: null };
+          },
+        };
+        return q;
+      },
     }),
   };
 }
@@ -74,7 +88,7 @@ test('push with a session for another account writes nothing', async () => {
   const fake = fakeSupabase({ user: { id: 'u2', email: 'other@example.com' } });
   const cloud = createCloud({ load: async () => ({ createClient: () => fake }), expect: () => 'me@example.com' });
   assert.deepEqual(await cloud.push({ xp: 1 }), { ok: false, error: 'account', email: 'other@example.com' });
-  assert.equal(fake.calls.filter((c) => c[0] === 'upsert').length, 0);
+  assert.equal(fake.calls.filter((c) => c[0] === 'insert' || c[0] === 'update').length, 0);
 });
 
 test('pull with a session for another account reads nothing', async () => {
@@ -97,7 +111,7 @@ test('push stores only the syncable part of the state, under the signed-in user'
   const fake = fakeSupabase();
   const res = await cloudWith(fake).push({ xp: 5, settings: { apiKey: 'sk-secret' }, ui: { a: 1 } });
   assert.equal(res.ok, true);
-  const [, table, row] = fake.calls.find((c) => c[0] === 'upsert');
+  const [, table, row] = fake.calls.find((c) => c[0] === 'insert');
   assert.equal(table, 'progress');
   assert.equal(row.user_id, 'u1');
   assert.deepEqual(row.state, { xp: 5 });
@@ -163,6 +177,79 @@ test('too many login emails is its own error, so the app can say when to try aga
   const res = await cloudWith(fake).signIn('a@b.nl');
   assert.equal(res.ok, false);
   assert.equal(res.error, 'rate');
+});
+
+test('without a row, push is a plain insert and gives back its updated_at', async () => {
+  const fake = fakeSupabase();
+  assert.deepEqual(await cloudWith(fake).push({ xp: 1 }), { ok: true, written: true, rev: 't1' });
+  assert.deepEqual(fake.calls, [['insert', 'progress', { user_id: 'u1', state: { xp: 1 } }]]);
+});
+
+test('an insert onto a row that exists writes nothing and is not an error', async () => {
+  const fake = fakeSupabase({ row: { user_id: 'u1', state: { xp: 9 }, updated_at: 't0' } });
+  for (const rev of [undefined, null, '']) assert.deepEqual(await cloudWith(fake).push({ xp: 1 }, rev), { ok: true, written: false, rev: null });
+  assert.deepEqual(fake.db.row.state, { xp: 9 });
+  assert.equal(fake.calls.filter((c) => c[0] === 'update').length, 0);
+});
+
+test('with an updated_at, push compares in the write itself: one request, filtered on the user and the updated_at', async () => {
+  const fake = fakeSupabase({ row: { user_id: 'u1', state: { xp: 1 }, updated_at: 't1' } });
+  const res = await cloudWith(fake).push({ xp: 5, settings: { apiKey: 'sk-ant-test' }, ui: { a: 1 } }, 't1');
+  assert.deepEqual(res, { ok: true, written: true, rev: 't2' });
+  assert.deepEqual(fake.calls, [['update', 'progress', { state: { xp: 5 } }, [['user_id', 'u1'], ['updated_at', 't1']], 'updated_at']]);
+});
+
+test('push onto a row another device has written since changes nothing', async () => {
+  const fake = fakeSupabase({ row: { user_id: 'u1', state: { xp: 9 }, updated_at: 'later' } });
+  assert.deepEqual(await cloudWith(fake).push({ xp: 5 }, 't1'), { ok: true, written: false, rev: null });
+  assert.deepEqual(fake.db.row.state, { xp: 9 });
+});
+
+test('a refused or failed write is told apart from a changed row', async () => {
+  const fake = fakeSupabase({ row: { user_id: 'u1', state: {}, updated_at: 't1' } });
+  const other = createCloud({ load: async () => ({ createClient: () => fake }), expect: () => 'x@example.com' });
+  assert.equal((await other.push({ xp: 1 }, 't1')).error, 'account');
+  assert.equal(fake.calls.length, 0);
+  for (const rev of [null, 't1']) {
+    const res = await cloudWith(fakeSupabase({ fail: true })).push({ xp: 1 }, rev);
+    assert.deepEqual([res.ok, res.error, 'written' in res], [false, 'push', false]);
+  }
+});
+
+test('pull gives the row its updated_at as the string it is, or null without a row', async () => {
+  const rev = '2026-12-22T10:00:00.123456+00:00';
+  assert.equal((await cloudWith(fakeSupabase({ row: { user_id: 'u1', state: {}, updated_at: rev } })).pull()).rev, rev);
+  assert.equal((await cloudWith(fakeSupabase()).pull()).rev, null);
+});
+
+test('an answer without a row never counts as written, for an insert as for an update', async () => {
+  for (const data of [null, '', [], [{}]]) {
+    for (const rev of [null, 't1']) {
+      const answer = { select: async () => ({ data, error: null }) };
+      const filtered = { eq: () => filtered, ...answer };
+      const fake = fakeSupabase();
+      fake.from = () => ({ insert: () => answer, update: () => filtered });
+      assert.deepEqual(await cloudWith(fake).push({ xp: 1 }, rev), { ok: true, written: false, rev: null }, `${JSON.stringify(data)} ${rev}`);
+    }
+  }
+});
+
+test('the account is the one of the moment of the call: a device that changes hands in between sends nothing', async () => {
+  for (const call of [(c) => c.push({ xp: 900 }), (c) => c.push({ xp: 900 }, 't1'), (c) => c.pull()]) {
+    let owner = 'a@example.com';
+    const fake = fakeSupabase({ user: { id: 'u2', email: 'b@example.com' } });
+    const cloud = createCloud({ load: async () => ({ createClient: () => fake }), url: 'https://x.supabase.co', key: 'pk', expect: () => owner });
+    const res = call(cloud);
+    owner = 'b@example.com';
+    assert.equal((await res).error, 'account');
+    assert.equal(fake.calls.length, 0);
+  }
+});
+
+test('signing out says so when the session is still there', async () => {
+  const kept = fakeSupabase();
+  assert.deepEqual(await cloudWith(kept).signOut(), { ok: false, error: 'signout' });
+  assert.equal((await cloudWith(fakeSupabase({ user: null })).signOut()).ok, true);
 });
 
 // The real SDK drops the stored session on any other answer to a refresh, and then sync is off until a new code.

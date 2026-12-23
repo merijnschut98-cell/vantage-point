@@ -3,7 +3,7 @@
 // the address (settings.syncEmail).
 import { h } from './dom.js';
 import { cleanCode } from '../core/cloud.js';
-import { pendingCode, resendWait } from '../core/syncer.js';
+import { pendingCode, resendWait, ownerOf, UNKNOWN } from '../core/syncer.js';
 
 const timeFmt = (lang, ts) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(ts);
 
@@ -44,8 +44,8 @@ function codeState(app, card, note, pending, now, tick) {
     const res = await app.ensureCloud().verify(email, code.value);
     busy = false;
     if (res.ok) {
-      app.updateSettings({ syncEmail: String(res.email || '').trim().toLowerCase() });
-      setPending(app, null);
+      // Someone else's progress on this device: the app has asked, and done what was chosen.
+      if (await app.accounts.signedIn(res.email) !== 'same') { app.go('settings'); return; }
       const r = await app.startSync();
       // A blip right after the code was used up: stay signed in, and let the
       // signed-in card say sync failed (with Sync now), not the email form.
@@ -90,14 +90,38 @@ function codeState(app, card, note, pending, now, tick) {
     refresh();
   }, 1000);
 
+  // Progress from before any sign-in goes along with this one. Someone else's: then the question follows after the code.
+  const along = h('div', { class: 'kept-line' });
+  if (app.accounts.unclaimed()) {
+    along.append(h('p', { class: 'muted small' }, t('syncAlong')), h('button', {
+      type: 'button', class: 'btn btn-quiet small', 'data-role': 'not-mine',
+      onclick: () => { app.accounts.notMine(); along.replaceChildren(h('p', { class: 'muted small' }, t('syncAlongAsk'))); },
+    }, t('syncNotMine')));
+  }
+
   card.append(
     h('p', { class: 'small sync-code-sent' }, t('syncCodeSent', email)),
+    along,
     code,
     go,
     note,
     h('div', { class: 'row sync-code-more' }, resend, other));
   return card;
 }
+
+// Progress set aside for someone else. Only a copy nobody's name is on can be claimed here.
+const keptLines = (app) => app.accounts.kept().map(({ key, owner }) => h('div', { class: 'kept-line' },
+  h('p', { class: 'muted small' }, owner ? app.t('keptFor', owner) : app.t('keptUnknown')),
+  owner ? null : h('button', {
+    type: 'button', class: 'btn btn-quiet small', 'data-role': 'take',
+    onclick: async () => {
+      const to = ownerOf(app.state); // it goes into this account, whoever holds the device
+      if (!window.confirm(app.t('keptTakeConfirm', to === UNKNOWN ? '' : to))) return;
+      if (!app.accounts.takeBack(key)) app.toast(app.t('whoseFailed'));
+      else if (app.state.settings.syncOn) await app.startSync();
+      app.go('settings');
+    },
+  }, app.t('keptTake'))));
 
 export function syncSection(app, now = Date.now, tick = setInterval) {
   const t = app.t;
@@ -126,7 +150,10 @@ export function syncSection(app, now = Date.now, tick = setInterval) {
         } else note.textContent = sendError(t, res);
       },
     }, t('syncSend'));
-    card.append(h('p', { class: 'muted small' }, t('syncHelp')), email, send, note);
+    const staying = app.accounts.staying();
+    // Only progress that is nobody's yet goes along with a sign-in; with an owner the question comes first.
+    card.append(h('p', { class: 'muted small' }, t('syncHelp', app.accounts.unclaimed())), email, send, note,
+      ...(staying ? [h('p', { class: 'muted small', 'data-role': 'staying' }, t('syncStays', staying))] : []), ...keptLines(app));
     return card;
   }
 
@@ -141,20 +168,22 @@ export function syncSection(app, now = Date.now, tick = setInterval) {
         onclick: async (e) => {
           e.currentTarget.disabled = true;
           note.textContent = t('syncSending');
-          const res = await app.startSync();
+          const res = await app.startSync({ fresh: true });
           note.textContent = res.ok ? t('syncLast', timeFmt(app.lang, Date.now())) : t('syncFailed');
         },
       }, t('syncNow')),
       h('button', {
         class: 'btn btn-ghost small',
         'data-role': 'off',
-        onclick: async () => {
-          await app.ensureCloud().signOut();
+        onclick: async (e) => {
+          e.currentTarget.disabled = true;
+          note.textContent = t('syncSending');
+          await app.accounts.turnOff();
           // Off means the email form, not an old code field.
           setPending(app, null);
-          app.updateSettings({ syncOn: false });
           app.go('settings');
         },
-      }, t('syncOff'))));
+      }, t('syncOff'))),
+    ...keptLines(app));
   return card;
 }

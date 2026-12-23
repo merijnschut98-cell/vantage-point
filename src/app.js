@@ -1,7 +1,7 @@
 // App shell: state, persistence, navigation.
 import './core/frameguard.js';
 import { legacyRoute } from './core/moduleexit.js';
-import { load, save, defaultState, KEY, needsWelcome, importBackup } from './core/storage.js';
+import { load, save, KEY, needsWelcome, importBackup, parseBackup } from './core/storage.js';
 import { dayKey, reconcileStreak } from './core/progress.js';
 import { buildLesson, makePrompt } from './core/lesson.js';
 import { translator } from './i18n.js';
@@ -33,9 +33,11 @@ import { loadModule } from './content/courses/index.js';
 import { commitPlanDraft, newPlanId, withEnglish } from './core/course.js';
 import { backfillFlair, afterSync } from './core/flair.js';
 import { createCloud } from './core/cloud.js';
-import { createSyncer, authReturn } from './core/syncer.js';
-import { restoreState } from './core/sync.js';
-import { confirmAccount } from './ui/accountconfirm.js';
+import { createSyncer, createAccounts, ownerOf, handsOf, handedOf, authReturn } from './core/syncer.js';
+import { recordings } from './core/recordings.js';
+import { sameOwner } from './core/storage.js';
+import { restoreState, joinTabs } from './core/sync.js';
+import { confirmAccount, askWhose } from './ui/accountconfirm.js';
 import { homeSubject } from './core/today.js';
 import { renderLesson } from './ui/lesson.js';
 import { renderDue } from './ui/due.js';
@@ -84,7 +86,7 @@ const storage = (() => {
     return localStorage;
   } catch {
     const mem = {};
-    return { getItem: (k) => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); } };
+    return { getItem: (k) => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; }, key: (i) => Object.keys(mem)[i] ?? null, get length() { return Object.keys(mem).length; } };
   }
 })();
 
@@ -153,70 +155,72 @@ export const app = {
   },
   today() { return dayKey(new Date()); },
 
-  setState(next, fromSync = false) {
+  // Keeps the state here and on the device; false when the device could not store it.
+  write(next) {
+    if (this.stale) return false;
     this.state = next;
-    save(storage, next);
     writeMeta(next);
+    return save(storage, next);
+  },
+  setState(next, fromSync = false) {
+    // Another person has taken over and the page is about to load again: this screen still holds the previous one.
+    if (this.accounts.closing || this.stale) return;
+    this.write(next);
     // Signed-in devices push their changes a few seconds later.
     if (!fromSync && this.syncer && next.settings.syncOn) this.syncer.changed();
   },
   cloud: null,
   syncer: null,
-  ensureCloud() {
-    if (!this.cloud) {
-      // expect is read on every call: pull and push refuse a session for any
-      // other address than the one this device confirmed.
-      this.cloud = createCloud({ expect: () => this.state.settings.syncEmail });
-      this.syncer = createSyncer({
-        cloud: this.cloud,
-        getState: () => this.state,
-        // What another device earned is stored here too, quietly (v16 flair).
-        setState: (s) => this.setState(afterSync(s, Date.now()), true),
-        // Signed out elsewhere or the session expired: say so, and show the sign-in form again.
-        onAuthLost: () => {
-          if (!this.state.settings.syncOn) return;
-          this.updateSettings({ syncOn: false });
-          // Found out by a restore: one message instead of two on top of each other.
-          if (this.restoreToast && this.restoreToast.isConnected) {
-            this.restoreToast.remove();
-            this.toast(`${this.t('importDone')}. ${this.t('syncSignedOut')}`, 6000);
-          } else this.toast(this.t('syncSignedOut'));
-        },
-        // A session for another address than the confirmed one: ask once.
-        onAccount: (email) => { this.askAccount(email); },
-      });
-    }
-    return this.cloud;
-  },
-  // A device whose session is for another address than its syncEmail (an old
-  // login link, or the attack before sign-in by code): show the address once.
-  // Yes confirms it and syncs; no ends that session. One sheet at a time.
-  accountAsk: null,
-  askAccount(email) {
-    if (this.accountAsk) return this.accountAsk;
-    this.accountAsk = (async () => {
-      const yes = await confirmAccount(this, String(email == null ? '' : email));
-      if (yes) {
-        this.updateSettings({ syncEmail: String(email || '').trim().toLowerCase() });
-        this.accountAsk = null;
-        this.startSync().then((res) => { if (res.ok && root.dataset.screen === 'home') this.go('home'); });
-      } else {
-        await this.ensureCloud().signOut();
+  accounts: null, // whose progress is on this device (core/syncer.js); set right below this object
+  connect() {
+    // Read on every call: pull and push refuse a session for any other address than the owner of the progress here.
+    const owner = () => ownerOf(this.state);
+    this.cloud = createCloud({ expect: owner });
+    this.syncer = createSyncer({
+      cloud: this.cloud,
+      getState: () => this.state,
+      // What another device earned is stored here too, quietly (v16 flair).
+      setState: (s) => this.setState(afterSync(s, Date.now()), true),
+      account: owner,
+      onStored: (s) => this.accounts.stored(s),
+      // Signed out elsewhere or the session expired: say so, and show the sign-in form again.
+      onAuthLost: () => {
+        if (!this.state.settings.syncOn) return;
         this.updateSettings({ syncOn: false });
-        this.toast(this.t('syncSignedOut'));
-        this.accountAsk = null;
-        if (root.dataset.screen === 'settings') this.go('settings');
-      }
-      return yes;
-    })();
-    return this.accountAsk;
+        // Found out by a restore: one message instead of two on top of each other.
+        if (this.restoreToast && this.restoreToast.isConnected) {
+          this.restoreToast.remove();
+          this.toast(`${this.t('importDone')}. ${this.t('syncSignedOut')}`, 6000);
+        } else this.toast(this.t('syncSignedOut'));
+      },
+      // A session for another address than the owner (an old login link, a switch that was not finished): ask, one
+      // sheet at a time. With sync off there is nothing to ask.
+      onAccount: (email) => {
+        if (!this.state.settings.syncOn) return;
+        this.accounts.ask(email).then(() => { if (!this.accounts.closing && ['home', 'settings'].includes(root.dataset.screen)) this.go(root.dataset.screen); });
+      },
+    });
+    this.accounts = createAccounts({
+      store: storage,
+      getState: () => this.state,
+      write: (s) => this.write(s),
+      cloud: this.cloud,
+      syncer: this.syncer,
+      sync: () => this.startSync(),
+      recordings: recordings(),
+      askWhose: (q) => askWhose(this, q),
+      confirmAccount: (email) => confirmAccount(this, email),
+      say: (key) => this.toast(this.t(key)),
+      restart: () => location.reload(),
+    });
   },
+  ensureCloud() { return this.cloud; },
   // Pull, merge and push; on the first success after a verified code, sync is on.
-  async startSync() {
-    this.ensureCloud();
-    const wasOn = this.state.settings.syncOn; // switched off while this sync ran: it stays off
-    const res = await this.syncer.syncNow();
-    if (res.ok && !wasOn && !this.state.settings.syncOn) {
+  async startSync(opts) {
+    // Only a sync that was started with sync off turns it on, not one that was still running when it was turned off.
+    const first = !this.state.settings.syncOn;
+    const res = await this.syncer.syncNow(opts);
+    if (res.ok && first && !this.state.settings.syncOn) {
       // fromSync: the sync just pushed, so turning it on must not queue another push.
       this.setState({ ...this.state, settings: { ...this.state.settings, syncOn: true } }, true);
       this.toast(this.t('syncStarted'));
@@ -240,26 +244,32 @@ export const app = {
       m.content = dark ? '#0B291B' : '#E8DFCA';
     }
   },
-  reset() {
-    this.setState(defaultState());
-  },
   exportJson() {
     return storage.getItem(KEY) || JSON.stringify(this.state);
   },
   // Replaces progress with a backup file's contents; the old value is kept under KEY:backup.
   importJson(text) {
+    const read = parseBackup(text);
+    if (!read.ok) return read;
+    // A tab that slept, or that is about to load again, may hold somebody else's state: what is stored by now would be
+    // replaced without a copy.
+    if (takenOver(storage.getItem(KEY))) return { ok: false, error: 'save' };
+    // Another tab of the same person may have saved work that this one never saw, and it loads again after this.
+    if (storage.getItem(KEY) !== JSON.stringify(this.state)) this.state = joinTabs(this.state, load(storage));
     const before = this.state;
-    const res = importBackup(storage, text, (backup) => restoreState(before, backup));
+    // A backup of the same owner is merged with what is here (restoreState). Any other one replaces it, so what is
+    // here is set aside first. No room for that copy: nothing is replaced.
+    if (!sameOwner(before, read.state) && !this.accounts.setAside()) return { ok: false, error: 'save' };
+    // The new moment is in the first write: another tab must never see the backup as older than its own state.
+    const res = importBackup(storage, text, (backup) => restoreState(before, backup), Math.max(Date.now(), handedOf(before) + 1));
     if (res.ok) {
-      this.state = load(storage);
-      writeMeta(this.state);
+      this.write(load(storage));
+      this.accounts.boot();
       document.documentElement.lang = this.lang;
       this.applyTheme();
-      // With sync on a restore is a merge with the cloud row, at once: the older backup never replaces it.
-      if (this.state.settings.syncOn) {
-        this.ensureCloud();
-        this.syncer.restored().then((r) => { if (r.ok && r.changed && root.dataset.screen === 'home') this.go('home'); });
-      }
+      // With sync on a restore is a merge with the cloud row, at once: the older backup never replaces it. A backup
+      // of somebody else is refused there, and that refusal asks.
+      if (this.state.settings.syncOn) this.startSync({ fresh: true }).then((r) => { if (r.ok && r.changed && root.dataset.screen === 'home') this.go('home'); });
     }
     return res;
   },
@@ -353,6 +363,7 @@ export const app = {
   },
 
   go(screen, params = {}) {
+    if (this.accounts.closing || this.stale) return;
     [screen, params] = legacyRoute(screen, params); // an old 'check' link lands on the module screen
     if (this.updateReady && screen === 'home') {
       // Let the screen being left save first (a lesson's plan), then load the new version.
@@ -401,6 +412,45 @@ export const app = {
     window.scrollTo(0, keepScroll ? scrollY : 0);
   },
 };
+
+app.connect();
+// Before anything is drawn or synced: finish a switch that was cut short, and give the owner back what was set aside.
+app.accounts.boot();
+writeMeta(app.state);
+// Another tab signed in, changed hands or erased everything: this one still holds the old state, and its next save
+// would bring that back, without the owner. Then it loads again. True when it does.
+function takenOver(text) {
+  if (!text) return !!app.stale;
+  const mine = handedOf(app.state);
+  let at;
+  try {
+    const other = JSON.parse(text);
+    at = handedOf(other);
+    if (!app.stale) {
+      if (handsOf(other) === handsOf(app.state)) return false;
+      // An older tab wrote over a newer change of hands: put that back, the older tab then loads again. An event can be
+      // old news, so look at what is stored now.
+      if (at < mine) { if (storedHanded() < mine) app.write(app.state); return false; }
+      if (app.accounts.closing) return false;
+    }
+  } catch { return !!app.stale; }
+  // This tab slept, and saved its old state before it heard: the event still holds the newer one. Put that back, and
+  // whatever that tab saved after it.
+  const now = storedHanded();
+  if (now < at || (app.mended && now === at)) { app.mended = true; try { storage.setItem(KEY, text); } catch { /* full */ } }
+  if (!app.stale) {
+    app.stale = true; // this page runs on until the new one is there, and may not save any more
+    location.reload();
+  }
+  return true;
+}
+// Infinity when it cannot be read: then it is left alone.
+function storedHanded() {
+  try { return handedOf(JSON.parse(storage.getItem(KEY))); } catch { return Infinity; }
+}
+window.addEventListener('storage', (e) => { if (e.key === KEY) takenOver(e.newValue); });
+// The page still waits for a load that did not come through: ask again, or it stays dead.
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && app.stale) location.reload(); });
 
 // The page language follows the UI (screen readers, hyphenation, and date
 // inputs in browsers that use it).
@@ -452,19 +502,26 @@ if (authReturn(location.hash)) {
 }
 if (app.state.settings.syncOn) {
   app.startSync().then((res) => {
-    if (res.ok && root.dataset.screen === 'home') app.go('home');
+    // The welcome too: after a switch the new account may turn out to have been welcomed long ago.
+    if (res.ok && (root.dataset.screen === 'home' || (root.dataset.screen === 'welcome' && !needsWelcome(app.state)))) app.go('home');
   });
 }
 // Without a network sync stays on; it goes on as soon as the network is back.
 window.addEventListener('online', () => {
-  if (app.state.settings.syncOn && app.cloud) app.startSync().then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); });
+  // As on return to the app: a tab that heard nothing may hold somebody else's state.
+  if (takenOver(storage.getItem(KEY))) return;
+  // fresh: a sync that was still trying without a network does not stand in for this one.
+  if (app.state.settings.syncOn && app.cloud) app.startSync({ fresh: true }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); });
 });
 document.addEventListener('visibilitychange', () => {
+  // A tab that was frozen heard nothing: look before anything is saved or synced.
+  if (document.visibilityState === 'visible' && takenOver(storage.getItem(KEY))) return;
   if (app.state.settings.syncOn && app.cloud) {
     if (document.visibilityState === 'hidden') app.syncer.leaving();
     else {
-      // Show what the other device did, as on boot.
-      app.startSync().then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); });
+      // Show what the other device did, as on boot. fresh: a sync that was
+      // under way when the app was left has an old pull.
+      app.startSync({ fresh: true }).then((res) => { if (res.changed && root.dataset.screen === 'home') app.go('home'); });
     }
   }
   if (document.visibilityState !== 'visible') return;

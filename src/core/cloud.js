@@ -24,11 +24,16 @@ export function cleanCode(v) {
   return /^\d{6}$/.test(d) ? d : null;
 }
 
+// The updated_at of the row a write returned, or null.
+const revOf = (data) => (Array.isArray(data) && data[0] && typeof data[0].updated_at === 'string' ? data[0].updated_at : null);
+
 const rateLimited = (error) => error.status === 429 || /rate limit/i.test(error.message || '') || /rate_limit/.test(error.code || '');
 
-// The SDK throws the stored session away when a token refresh gets any answer but 502, 503 or 504. A server that
-// is down (500, 520, 522), a rate limit or a proxy's own page says nothing about the session, so those become a
-// 503: the session stays and a later sync tries again. A refused refresh token is a 4xx in JSON and passes.
+// The vendored SDK (2.119.2) keeps the stored session on a refresh that failed for no network, on 500 to 504 and
+// 520 to 530, and on an ok page that is not JSON. On every other answer it throws the session away. A rate limit
+// (429), 544, another 5xx or a proxy's own 4xx page says nothing about the session, so those become a 503: the
+// session stays and a later sync tries again. A refused refresh token is a 4xx in JSON and passes.
+// tests/vendor.test.js shows this on the real SDK.
 export async function authFetch(input, init) {
   const res = await fetch(input, init);
   const refresh = String((input && input.url) || input).includes('/auth/v1/token?grant_type=refresh_token');
@@ -56,13 +61,16 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
   };
   // The session's user, or a refusal before any table call: no session, or a
   // session for another account than the confirmed one.
-  const account = async (c) => {
+  // want: the address `expect` named when the call was made, not when the session is read: a device that changes
+  // hands in between must not send the old state under the new address.
+  const account = async (c, want) => {
     const { data, error } = await c.auth.getSession();
     const u = (data.session || {}).user || null;
-    // A refresh that failed for lack of network keeps the stored session: it is not a sign-out.
+    // A refresh that failed for lack of network keeps the stored session, so
+    // it is not a sign-out. The client repeats that answer for a minute.
     if (!u && error && error.name === 'AuthRetryableFetchError') return { refused: { ok: false, error: 'network' } };
     if (!u) return { refused: { ok: false, error: 'auth' } };
-    if (expect && !sameAccount(u.email, expect())) return { refused: { ok: false, error: 'account', email: u.email } };
+    if (expect && !sameAccount(u.email, want)) return { refused: { ok: false, error: 'account', email: u.email } };
     return { u };
   };
 
@@ -96,25 +104,42 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
       const u = await user(await get());
       return { ok: true, email: u ? u.email : null };
     }),
-    pull: () => safely(async () => {
+    pull: (want = expect && expect()) => safely(async () => {
       const c = await get();
-      const { u, refused } = await account(c);
+      const { u, refused } = await account(c, want);
       if (refused) return refused;
       const { data, error } = await c.from('progress').select('state, updated_at').eq('user_id', u.id).maybeSingle();
       if (error) return { ok: false, error: 'pull', detail: error.message };
-      return { ok: true, state: data ? data.state : null };
+      // rev: the row's updated_at, the exact string, for the write that follows.
+      return { ok: true, state: data ? data.state : null, rev: revOf([data]) };
     }),
-    push: (state) => safely(async () => {
+    // The only write, and never over a row this device has not seen. With
+    // `rev` (the row's updated_at) it changes the row only while that still
+    // holds; the database compares inside the update, so no other write can
+    // slip in between. Without it, a plain insert: it cannot replace a row.
+    // written: false means no row came back (another row than the one expected,
+    // or an answer without one); ok: false means the write was refused or failed.
+    push: (state, rev, want = expect && expect()) => safely(async () => {
       const c = await get();
-      const { u, refused } = await account(c);
+      const { u, refused } = await account(c, want);
       if (refused) return refused;
-      const { error } = await c.from('progress').upsert({ user_id: u.id, state: syncable(state) });
-      return error ? { ok: false, error: 'push', detail: error.message } : { ok: true };
+      const table = c.from('progress');
+      const row = syncable(state);
+      const write = typeof rev === 'string' && rev !== ''
+        ? table.update({ state: row }).eq('user_id', u.id).eq('updated_at', rev)
+        : table.insert({ user_id: u.id, state: row });
+      const { data, error } = await write.select('updated_at');
+      // 23505: the row exists already, another device made it first.
+      if (error && error.code !== '23505') return { ok: false, error: 'push', detail: error.message };
+      // The row that was written comes back; no row back means nothing was written.
+      const next = error ? null : revOf(data);
+      return { ok: true, written: next !== null, rev: next };
     }),
     signOut: () => safely(async () => {
       const c = await get();
       await c.auth.signOut({ scope: 'local' }); // other devices stay signed in
-      return { ok: true };
+      // The client reports a failed request but may have dropped the session all the same: look, do not guess.
+      return (await user(c)) ? { ok: false, error: 'signout' } : { ok: true };
     }),
   };
 }

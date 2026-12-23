@@ -262,10 +262,28 @@ test('the done screen heads the unlocked milestones with the badges title', asyn
   assert.ok(root.textContent.includes(t('ms_firstWords')));
 });
 
+test('settings: erase names whose copies go, warns about what is in no account, and only goes on after a yes', async () => {
+  const { renderSettings } = await import('../src/ui/settings.js');
+  const had = Object.getOwnPropertyDescriptor(window, 'confirm');
+  let erased = 0;
+  let asked = '';
+  for (const [unsaved, yes] of [[true, false], [false, true]]) {
+    const app = { t, lang: 'nl', state: defaultState(), today: () => TODAY, accounts: { kept: () => [{ key: 'k1', owner: 'a@example.com' }, { key: 'k2', owner: '' }], unclaimed: () => false, staying: () => '', unsaved: () => unsaved, erase: () => { erased += 1; } }, go() {}, toast() {}, setState() {}, updateSettings() {} };
+    const root = document.createElement('div');
+    renderSettings(app, {}, root);
+    window.confirm = (text) => { asked = text; return yes; };
+    [...root.querySelectorAll('button')].find((b) => b.textContent === t('resetData')).click();
+    assert.equal(asked, t('resetConfirm', ['a@example.com', ''], unsaved));
+    assert.equal(asked.includes('misschien nog niet in een account'), unsaved);
+    assert.equal(erased, yes ? 1 : 0);
+  }
+  if (had) Object.defineProperty(window, 'confirm', had); else delete window.confirm;
+});
+
 test('settings: picking the other language unlocks bilingual and toasts; picking the same one does not', async () => {
   const { renderSettings } = await import('../src/ui/settings.js');
   const toasts = [];
-  const app = { t, lang: 'nl', state: defaultState(), today: () => TODAY, go() {}, toast: (x) => toasts.push(x), setState(s) { this.state = s; }, updateSettings(p) { this.state = { ...this.state, settings: { ...this.state.settings, ...p } }; this.lang = this.state.settings.lang; } };
+  const app = { t, lang: 'nl', state: defaultState(), today: () => TODAY, accounts: { kept: () => [], unclaimed: () => false, staying: () => '' }, go() {}, toast: (x) => toasts.push(x), setState(s) { this.state = s; }, updateSettings(p) { this.state = { ...this.state, settings: { ...this.state.settings, ...p } }; this.lang = this.state.settings.lang; } };
   const root = document.createElement('div');
   renderSettings(app, {}, root);
   const pick = (label) => [...root.querySelectorAll('.segmented button')].find((x) => x.textContent === label).click();
