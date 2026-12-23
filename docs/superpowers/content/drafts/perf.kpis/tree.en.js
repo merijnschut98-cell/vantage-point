@@ -205,7 +205,7 @@ export default {
             'When you see this interaction between branches, do three things. Mark the pair on the tree. Put a guard next to the push number, as with paired indicators, two numbers that guard each other, such as output with quality. And test with data: compare the weeks with a higher rate with their good share. Do not promise senior management the multiplied gain. Say “at most this, and probably less”.',
           ],
           why: [
-            'The multiplication only holds when the other factors stay where they are. When they move along, the gain at the top is smaller, or it is gone.',
+            'The multiplication only holds when the other factors stay where they are. When they shift as well, the gain at the top is smaller, or it is gone.',
             'A guard next to the push number shows the side effect in the same meeting, not a quarter later.',
           ],
           simpler: [
@@ -241,7 +241,7 @@ export default {
           id: 'audience',
           title: 'One tree, several depths',
           teach: [
-            'One tree is read at different depths. The director sees the top two levels and the red branches, the plant manager three levels. A crew sees only its own branches, with three to seven numbers, because a team steers on only a few at a time. Show each reader the part that fits his decision. A shared branch, such as waiting for a crew, depends on both planning and the field crews. Give one of them the owner role and the other a supporting number, or nobody owns the branch.',
+            'One tree is read at different depths. The director sees the top two levels and the red branches, the plant manager three levels. A crew sees only its own branches, with three to seven numbers, because a team steers by only a few at a time. Show each reader the part that fits his decision. A shared branch, such as waiting for a crew, depends on both planning and the field crews. Give one of them the owner role and the other a supporting number, or nobody owns the branch.',
             'The balanced scorecard looks at a business unit from four views (financial, customer, internal processes, learning and growth) and does a different job: it checks whether the board as a whole is in balance. The scorecard says something is off, the tree says where to look. So use the scorecard for the overview and draw a tree under a number that turns red. The trap is a scorecard that holds the numbers of every tree: it is then no longer an overview.',
           ],
           why: [

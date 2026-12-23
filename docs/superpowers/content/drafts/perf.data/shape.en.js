@@ -560,7 +560,7 @@ export default {
           id: 'swap',
           title: 'A different summary halfway',
           teach: [
-            'Look at the lead time per month. Up to June it shows the average, from July the median. The dashed line has the text “from here: median, not average”. On a real board such a text may be missing.',
+            'Look at the lead time per month. Up to June it shows the average, from July the median. The dashed line is labelled “from here: median, not average”. On a real board such a text may be missing.',
             'From June to July the number jumps from 14 to 9 days. There is a break in the series: lead time is still measured the same way, but from July it is summed up differently. The median, the middle value in order, often lies below the average. The drop can come from that. Ask why, and who decided it.',
           ],
           why: ['A better number from a different calculation is no improvement of the work.', 'Not every switch is dishonest. You ask for the reason before you have a verdict.'],

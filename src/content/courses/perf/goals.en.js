@@ -812,9 +812,9 @@ export default {
       "Distorting the system, for example by shifting work out of the period",
       "Distorting the data, for example by redefining what counts",
       "Working harder within the same system and the same method",
-      "Improving the system itself"
+      "Improving the system, so that the result itself changes"
      ],
-     "answer": "Improving the system itself",
+     "answer": "Improving the system, so that the result itself changes",
      "why": "Distorting the system or the data moves the number, not the result. Working harder inside the same system rarely lasts."
     },
     {
@@ -4583,11 +4583,11 @@ export default {
      "q": "A director starts reading team scoreboards aloud and asking who is to blame for red. What is likely to happen over time?",
      "options": [
       "Teams will set bolder goals to impress the director",
-      "Teams learn to make the board look safe",
+      "Teams learn how to make their board look safe",
       "Teams will meet more often than the method asks",
       "Teams will work harder, and red will slowly turn green"
      ],
-     "answer": "Teams learn to make the board look safe",
+     "answer": "Teams learn how to make their board look safe",
      "why": "Easier goals, kinder counting or late updates are all ways to avoid red. The board then stops informing anyone."
     }
    ],

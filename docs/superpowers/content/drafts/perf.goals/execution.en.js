@@ -510,8 +510,8 @@ export default {
       pre: [
         {
           q: 'A director starts reading team scoreboards aloud and asking who is to blame for red. What is likely to happen over time?',
-          options: ['Teams will set bolder goals to impress the director', 'Teams learn to make the board look safe', 'Teams will meet more often than the method asks', 'Teams will work harder, and red will slowly turn green'],
-          answer: 'Teams learn to make the board look safe',
+          options: ['Teams will set bolder goals to impress the director', 'Teams learn how to make their board look safe', 'Teams will meet more often than the method asks', 'Teams will work harder, and red will slowly turn green'],
+          answer: 'Teams learn how to make their board look safe',
           why: 'Easier goals, kinder counting or late updates are all ways to avoid red. The board then stops informing anyone.',
         },
       ],

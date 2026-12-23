@@ -488,8 +488,8 @@ export default {
         },
         {
           q: 'Why is it risky if the owner of a number can also change the definition alone, without a second look?',
-          options: ['A disappointing number can then be fixed with a softer rule instead of with better work', 'The owner does not know the rule well enough to write it down', 'The dictionary fills up because owners add new numbers too often', 'The owner is not allowed to see the data in the system'],
-          answer: 'A disappointing number can then be fixed with a softer rule instead of with better work',
+          options: ['A bad figure can be fixed with a softer rule, not better work', 'The owner does not know the rule well enough to write it down', 'The dictionary fills up because owners add new numbers too often', 'The owner is not allowed to see the data in the system'],
+          answer: 'A bad figure can be fixed with a softer rule, not better work',
           why: 'Someone who gains from the outcome should not be able to change the rule alone. That the owner does not know the rule or lacks access is not the problem here.',
         },
         {
@@ -578,7 +578,7 @@ export default {
       terms: [
         { term: 'KPI dictionary', def: 'One place where every shared number is written down with its definition and version; the KPI card with a history.' },
         { term: 'Owner of the definition', def: 'The person who manages what a number means and has no stake in a nicer number.' },
-        { term: 'Local variant', def: 'A rule of a plant next to the group definition, with a name of its own and an entry of its own in the dictionary.' },
+        { term: 'Local variant', def: 'A plant’s own rule alongside the group definition, with a name of its own and an entry of its own in the dictionary.' },
         { term: 'What it hides', def: 'One sentence with a number for senior management about what that number does not show, such as outliers in an average.' },
       ],
     },

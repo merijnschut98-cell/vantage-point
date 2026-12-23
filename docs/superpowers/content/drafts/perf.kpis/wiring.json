@@ -305,8 +305,8 @@
    "gzip": 72646
   },
   "src/content/courses/perf/kpis.en.js": {
-   "raw": 255390,
-   "gzip": 69072
+   "raw": 255301,
+   "gzip": 69094
   },
   "src/content/courses/pictures/perf.kpis.js": {
    "raw": 13762,
@@ -318,7 +318,7 @@
   },
   "src/content/courses/banks/perf.kpis.en.js": {
    "raw": 47898,
-   "gzip": 13289
+   "gzip": 13295
   },
   "src/content/courses/banks/perf.kpis.blueprint.js": {
    "raw": 9858,
@@ -326,7 +326,7 @@
   }
  },
  "total": {
-  "raw": 642618,
-  "gzip": 175873
+  "raw": 642529,
+  "gzip": 175901
  }
 }

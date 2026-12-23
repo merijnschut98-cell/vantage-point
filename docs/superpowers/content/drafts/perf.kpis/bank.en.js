@@ -10,7 +10,7 @@ export default {
         lesson: 'perf.kpis.steer',
         quote: 'So use paired indicators: two numbers that guard each other, such as output with quality, speed with safety, cost with service.',
       },
-      q: 'A warehouse starts steering on “order lines picked per hour” and the figure rises fast. Which second number do you put next to it?',
+      q: 'A warehouse starts steering by “order lines picked per hour” and the figure rises fast. Which second number do you put next to it?',
       options: [
         'Number of orders that leave the warehouse per day',
         'Share of orders that are shipped the same day',
@@ -58,7 +58,7 @@ export default {
         lesson: 'perf.kpis.steer',
         quote: 'If nobody would do anything different when it moves, it is a reporting number for that team, not a KPI.',
       },
-      q: 'At a haulier the planner changes routes when the trucks’ load factor drops. The drivers see the number too, but do nothing with it. What is the load factor, and for whom?',
+      q: 'At a haulier the planner changes routes when the trucks’ load factor drops. The drivers see the number too, but do nothing with it. What kind of number is the load factor, and for whom?',
       options: [
         'A KPI for the planner, a reporting number for the drivers',
         'A reporting number for the planner, a KPI for the drivers',
@@ -174,7 +174,7 @@ export default {
         quote: 'Each team number explains part of the number above it.',
       },
       kind: 'all',
-      q: 'A bus company steers on trips that arrive on time. Which team numbers explain part of that number above? Select all that apply.',
+      q: 'A bus company steers by trips that arrive on time. Which team numbers explain part of that number above? Select all that apply.',
       options: [
         'Workshop: cost of repairs per bus',
         'Depot: buses that leave at the planned time',
@@ -217,12 +217,12 @@ export default {
       },
       q: 'Six months after the cleanup a hotel board has grown from 9 back to 16 numbers. After every complaint one was added. What would best have prevented this?',
       options: [
-        'A keeper of the board, with a limit on the number',
+        'A board manager, with a limit on the number',
         'A big cleanup of the board twice a year',
         'Approval by management for the next number',
         'New numbers first on the board for a trial quarter',
       ],
-      answer: 'A keeper of the board, with a limit on the number',
+      answer: 'A board manager, with a limit on the number',
       why: 'Adding costs nothing and removing feels risky, so without someone who goes over the whole and guards a limit, a board grows. A new cleanup comes afterwards, one approval does not stop the next numbers and a trial on the board makes it fuller first.',
     },
     {
@@ -267,7 +267,7 @@ export default {
       level: 2,
       source: {
         lesson: 'perf.kpis.findlead',
-        quote: 'A leading number for delivery you look for to the left of delivery.',
+        quote: 'For a leading number for delivery, look to the left of delivery.',
       },
       kind: 'order',
       q: 'A bakery chain wants to see early whether the shelves will still be full at the end of the day. Put these four figures in order, from the earliest warning to the latest result.',
@@ -369,7 +369,7 @@ export default {
       options: [
         'Keep it and follow it thirty more weeks for a wider test',
         'Raise the number’s target until the result comes along',
-        'Keep it until the result moves along at some point',
+        'Keep it until the result moves with it at some point',
         'Drop it or redefine it, and record the reason',
       ],
       answer: 'Drop it or redefine it, and record the reason',
@@ -384,7 +384,7 @@ export default {
         quote: 'The lagging one counts where the control failed, near misses included.',
       },
       kind: 'best',
-      q: 'A brewery tests its glass detector before every batch. Leading number: tests done on time. You want double assurance. Which lagging number fits best next to it?',
+      q: 'A brewery tests its glass detector before every batch. Leading number: tests done on time. You want dual assurance. Which lagging number fits best next to it?',
       options: [
         'Times glass got past the detector, also when it was still caught',
         'Operators who have signed off the instruction for the test',
@@ -406,7 +406,7 @@ export default {
       q: 'A director says: “4DX is scientifically proven, so our lead measures will work.” What is the right answer?',
       options: [
         'True: the examples in the book show that it works',
-        'It is practitioner advice, so steer on the result instead',
+        'It is practitioner advice, so steer by the result instead',
         'The evidence is thin: test here whether your number predicts',
         'True, provided the number is chosen to be predictive and influenceable',
       ],
