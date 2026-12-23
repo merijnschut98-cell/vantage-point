@@ -1122,3 +1122,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | sync tries again by itself, real client browser test | sonnet | - | - | - | sync-retry 3dd9325c0, all checks green; opus review running |
 | 2026-12-23 | question checker repaired, four pm modules gone through | sonnet | - | - | - | lint-all 7dd52d546; findings 475 to 464; opus review running |
 | 2026-12-23 | review question checker and rewritten questions | opus | - | - | - | 3 important; 17 questions repaired; findings 464 to 440; fixes applied on lint-all |
+| 2026-12-23 | review sync retry | opus | - | - | - | 2 important, 8 minor; fixes applied on sync-retry, goes in after the security release |
+| 2026-12-23 | Reply exercise in lessons | sonnet | 38 | 101 min | 230k | sw-reply 7e0172c77; opus review running |
+| 2026-12-23 | practice tests: answers copied from lessons | sonnet | 55 | 28 min | 182k | 40 items rewritten, new validator rule; review waits |
+| 2026-12-23 | review four extra frames | opus | 30 | 50 min | 236k | 2 important; fixes applied on sw-frames |

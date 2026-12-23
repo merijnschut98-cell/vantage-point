@@ -342,6 +342,12 @@ Antwoord per letter. De aanbevolen optie staat steeds eerst.
    a. Zoals Engineering: hooguit twee eenvoudige rekenvragen per oefentoets, getallen vooral vergelijken en lezen (aanbevolen)
    b. Zoals Projecten: eenvoudige sommen overal toegestaan
 
+### Merijn's answers (23 Dec 2026)
+
+D1 b: Wereldkennis / World knowledge. D2 b: six modules, history from the start (96 lessons). D3 a: pilot Money and the economy. D4 b: a "Wereld nu" pack every week, 8 to 12 items; how it is made is ours to choose ("We can also do that with an AI call if that's better. But I leave that up to you"). D5 a: not in the review pile. D6 a: tap questions first, a map question later. D7 a: a review agent checks every source, then we publish. D8: he was asked anew when to build; his answer: as soon as the card stacks are live, before Speaking continues. D9 b: simple sums allowed everywhere, as in Projecten.
+
+Ruling on D4: a scheduled session every week writes and checks the pack, not an AI call from the app. Every number is checked against its source before he sees it, it works offline, it needs no key, and it costs the app nothing. An AI call in the app would show unchecked news. The scheduled task is made when the pack mechanism and the first pack are approved.
+
 ## 8. Build order once Merijn decides
 
 | Step | What | Who | Opus review |
