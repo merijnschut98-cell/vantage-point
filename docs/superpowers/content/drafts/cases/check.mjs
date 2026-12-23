@@ -48,6 +48,29 @@ const shape = (c) => ({
   debrief: { steps: Object.keys(c.debrief.steps), people: Object.keys(c.debrief.people), split: c.debrief.split.length, takeaways: c.debrief.takeaways.map((t) => t.lessons) },
 });
 
+// Every text by path, to compare the two languages.
+const texts = (v, path = '') => (typeof v === 'string' ? [[path, v]]
+  : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => texts(x, `${path}.${v[k]?.id || v[k]?.flag || k}`)) : []);
+const SAME = /\.(id|kind|tier|who|flag|name|role|sources|sets|lessons)(\.|$)/;
+// Numbers per text; 7:45 and 2,8 and 18.000 read the same in both languages.
+const numbers = (t) => (t.match(/\d+(?:[.,:]\d+)*/g) || []).map((n) => n.replace(/[.,:]/g, '')).sort().join(' ');
+function compareTexts(nl, en, err) {
+  const other = new Map(texts(en));
+  for (const [path, t] of texts(nl)) {
+    if (SAME.test(path)) continue;
+    const u = other.get(path);
+    if (u === undefined) { err(`${nl.id}: ${path} is missing in en`); continue; }
+    if (!t.trim() || !u.trim()) err(`${nl.id}: ${path} is empty`);
+    if (words(t) > 3 && norm(t) === norm(u)) err(`${nl.id}: ${path} is the same in nl and en`);
+    if (numbers(t) !== numbers(u)) err(`${nl.id}: ${path} has other numbers in nl (${numbers(t)}) and en (${numbers(u)})`);
+  }
+  // An option pasted from the other language, or twice, shows as a double text.
+  for (const c of [nl, en]) {
+    const seen = new Set();
+    for (const s of c.steps) for (const o of s.options) { if (seen.has(norm(o.text))) err(`${c.id}: ${s.id}.${o.id} repeats an option`); seen.add(norm(o.text)); }
+  }
+}
+
 const combos = (list, n) => (n === 0 ? [[]] : list.flatMap((x, i) => combos(list.slice(i + 1), n - 1).map((r) => [x, ...r])));
 
 function checkCase(c, lang, app, err, warn) {
@@ -59,6 +82,7 @@ function checkCase(c, lang, app, err, warn) {
   const set = new Set();
   const used = new Set(c.ending.variants.map((v) => v.flag));
   let harmFree = 0;
+  let bestFirst = 0;
   let bestLongest = 0;
   let chooseSteps = 0;
   const card = (label, n) => { if (n > CARD) warn(at(`${label}: ${n} words, more than one card`)); };
@@ -102,6 +126,16 @@ function checkCase(c, lang, app, err, warn) {
     } else if (s.kind === 'ask') {
       if (s.options.length !== 5 || ![2, 3].includes(s.pick)) err(at(`${s.id}: ask needs 5 options and pick 2 or 3`));
     } else err(at(`${s.id}: unknown kind ${s.kind}`));
+    // A flag that ends the story badly needs a choice that deserves it.
+    const endings = new Set(c.ending.variants.map((v) => v.flag));
+    for (const o of s.options) {
+      if (!['best', 'ok'].includes(o.tier)) continue;
+      for (const f of o.sets || []) if (endings.has(f)) err(at(`${s.id}.${o.id}: tier ${o.tier} leads to ending ${f}`));
+    }
+    for (const f of new Set(s.options.flatMap((o) => o.sets || []))) {
+      if (s.options.filter((o) => (o.sets || []).includes(f)).length > s.options.length / 2) warn(at(`${s.id}: most options set ${f}, so the choice hardly matters`));
+    }
+    if (s.options[0].tier === 'best') bestFirst += 1;
     const len = s.options.map((o) => o.text.length);
     const longest = Math.max(...len);
     if (s.options.some((o) => o.tier === 'best' && o.text.length === longest)) bestLongest += 1;
@@ -110,6 +144,12 @@ function checkCase(c, lang, app, err, warn) {
   }
   if (!harmFree) err(at('no choose step without a harmful option'));
   if (bestLongest > c.steps.length / 2) warn(at(`best option is the longest in ${bestLongest} of ${c.steps.length} steps`));
+  if (bestFirst > c.steps.length / 2) warn(at(`best option stands first in ${bestFirst} of ${c.steps.length} steps`));
+  if (!c.debrief.split.length) err(at('debrief names no real split'));
+  // Harmful endings first: the app shows at most two.
+  const worst = (f) => Math.max(...c.steps.flatMap((s) => s.options).filter((o) => (o.sets || []).includes(f)).map((o) => TIERS.indexOf(o.tier)), 0);
+  const order = c.ending.variants.map((v) => worst(v.flag));
+  if (order.some((w, i) => i && w > order[i - 1])) err(at('a milder ending variant stands before a harmful one'));
   for (const f of set) if (!used.has(f)) err(at(`flag ${f} is set and never used`));
   for (const f of used) if (!set.has(f)) err(at(`flag ${f} is used and never set`));
   for (const v of c.ending.variants) card(`ending ${v.flag}`, words(v.text));
@@ -134,11 +174,13 @@ function paths(c) {
     runs = runs.flatMap((r) => picks.map((p) => ({ flags: new Set([...r.flags, ...p.flatMap((o) => o.sets || [])]) })));
   }
   const shown = {};
+  const hidden = {};
   for (const r of runs) {
     const key = c.ending.variants.filter((v) => r.flags.has(v.flag)).slice(0, 2).map((v) => v.flag).join('+') || 'default';
     shown[key] = (shown[key] || 0) + 1;
+    c.ending.variants.filter((v) => r.flags.has(v.flag)).slice(2).forEach((v) => { hidden[v.flag] = (hidden[v.flag] || 0) + 1; });
   }
-  return { total: runs.length, shown };
+  return { total: runs.length, shown, hidden };
 }
 
 const app = await appTexts();
@@ -153,9 +195,11 @@ for (const id of ids) {
     checkCase(both[lang], lang, app, (m) => errors.push(m), (m) => warnings.push(m));
   }
   if (JSON.stringify(shape(both.nl)) !== JSON.stringify(shape(both.en))) errors.push(`${id}: nl and en differ in ids, tiers, flags or structure`);
+  compareTexts(both.nl, both.en, (m) => errors.push(m));
   const p = paths(both.nl);
   console.log(`${id}: ${both.nl.steps.length} steps, ${p.total} paths`);
   console.log('  endings:', Object.entries(p.shown).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', '));
+  console.log('  hidden by the two-ending cap (percent of paths):', Object.entries(p.hidden).map(([k, v]) => `${k} ${Math.round((100 * v) / p.total)}`).join(', ') || 'none');
 }
 console.log(`compared with ${app.texts.size} lesson and bank texts, ${app.lessons.size} lesson ids`);
 warnings.forEach((w) => console.log('warning:', w));
