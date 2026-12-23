@@ -216,7 +216,7 @@ export default {
           id: 'range',
           title: 'Bandbreedte en actiegrens',
           teach: [
-            'Werk met een bandbreedte, niet met één punt, want resultaten schommelen van week tot week. “Tussen 83 en 87%, mikpunt 85” laat een team een normale week onderscheiden van een echte verandering. Eén punt maakt van elke normale dip een mislukking.\n\nHoud het doel (waar we heen willen) los van de actiegrens (trigger): het niveau waarop we stoppen en een oorzaak zoeken, zoals elke week onder de 80%. Waar zo’n actiegrens volgens de data staat, hoort bij de module Spreiding en besluiten.',
+            'Werk met een bandbreedte, niet met één punt, want resultaten schommelen van week tot week. “Tussen 83 en 87%, mikpunt 85” laat een team een normale week onderscheiden van een echte verandering. Eén punt maakt van elke normale dip een mislukking.\n\nHoud het doel (waar we heen willen) los van de actiegrens (trigger): het niveau waarop we stoppen en een oorzaak zoeken, zoals elke week onder de 80%. Waar zo’n actiegrens volgens de data staat, is een vraag voor de module Spreiding en besluiten.',
           ],
           why: [
             'Geen twee weken zijn gelijk. Een band met een aparte ondergrens vertelt wanneer je niets hoeft te doen en wanneer wel.',
@@ -571,7 +571,7 @@ export default {
             kind: 'faded',
             text: 'De maandelijkse leverbetrouwbaarheid van een verspaningsbedrijf lag de afgelopen 12 maanden tussen 84% en 92%, gemiddeld 88%, zonder trend en zonder verandering in de werkwijze. Voor volgend jaar zet het concern een doel van 90%, met een bonus voor de fabrieksleiding als het jaargemiddelde dat haalt. Verder verandert er niks.',
             ask: 'Wat voorspel je, en wat stel je voor?',
-            reveal: 'Voorspel dat de meeste maanden rood worden: met hetzelfde systeem blijven de resultaten rond 88% schommelen. Verwacht elke maand uitleg, en misschien creatief tellen, zoals meten tegen nieuwe leverbeloftes.\n\nStel voor eerst de methode te benoemen, bijvoorbeeld een materiaalgereedheidscheck en een vaste volgorde op de bottleneck, en het doel pas te zetten als het effect daarvan bekend is. Laat de natuurlijke bandbreedte van het cijfer zien (de module Spreiding en besluiten), en maak de bonus los van deze ene KPI.',
+            reveal: 'Voorspel dat de meeste maanden rood worden: met hetzelfde systeem blijven de resultaten rond 88% schommelen. Verwacht elke maand uitleg, en misschien creatief tellen, zoals meten tegen nieuwe leverbeloftes.\n\nStel voor eerst de methode te benoemen, bijvoorbeeld een materiaalgereedheidscheck en een vaste volgorde op de bottleneck, en het doel pas te zetten als het effect daarvan bekend is. Laat de natuurlijke bandbreedte van het cijfer zien (hoe je die berekent, hoort bij de module Spreiding en besluiten), en maak de bonus los van deze ene KPI.',
           },
           ask: ['r3', 'c2'],
         },

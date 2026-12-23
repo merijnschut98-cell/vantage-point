@@ -363,7 +363,7 @@ export default {
           title: 'Naast het dagritme',
           teach: [
             'Tier-overleggen, die bij de module Ritme en overleg horen, pakken de problemen van vandaag. De WIG-sessie werkt aan één verandering. Ons advies: houd de agenda’s apart en hang de sessie aan een moment dat er al is. Volgt het dagoverleg het doel al goed, voeg dan alleen de weektoezegging toe.',
-            'Een hoshin-doorbraak (onderwerp cascade) wordt over niveaus heen gekozen, met catchball. Een WIG kan het deel van het team daarin zijn. De auteurs zeggen ook dat de top team-WIG’s mag afkeuren, maar niet dicteren.',
+            'Een hoshin-doorbraak (onderwerp Doelen door de organisatie) wordt over niveaus heen gekozen, met catchball. Een WIG kan het deel van het team daarin zijn. De auteurs zeggen ook dat de top team-WIG’s mag afkeuren, maar niet dicteren.',
           ],
           why: [
             'In één agenda wint de ellende van vandaag meestal elke keer. Een tweede kopie van hetzelfde bord geeft alleen extra werk.',
@@ -520,7 +520,7 @@ export default {
           id: 'blame',
           title: 'Het bord als schandpaal',
           teach: [
-            'Een scorebord moet een team laten zien of zijn gok werkt. Gebruik je het om te beschamen, dan kan het veilige doelen en mooie cijfers uitlokken. Dat is de waarschuwing van Campbell (1979, module Gedrag en prikkels): hoe meer een cijfer bepaalt wat mensen overkomt, hoe meer het wordt verbogen. Kluger en DeNisi vonden dat feedback minder goed werkt naarmate de aandacht meer naar de persoon gaat.',
+            'Een scorebord moet een team laten zien of zijn gok werkt. Gebruik je het om te beschamen, dan kan het veilige doelen en mooie cijfers uitlokken. Dat is de waarschuwing van Campbell (1979; meer daarover hoort bij de module Gedrag en prikkels): hoe meer een cijfer bepaalt wat mensen overkomt, hoe meer het wordt verbogen. Kluger en DeNisi vonden dat feedback minder goed werkt naarmate de aandacht meer naar de persoon gaat.',
             'Bij een gemiste toezegging begint het voorbeeld van de auteurs zelf met respect tonen, zegt dan hoe belangrijk iemands bijdrage voor het team is, en vraagt of die volgende week kan inhalen. Ons advies aan leiders: vraag wat in de weg zat voor je vraagt wie.',
           ],
           why: [

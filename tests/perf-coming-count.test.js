@@ -17,8 +17,8 @@ const TODAY = '2026-12-23';
 // perf.data live, with 16 lessons in four topics of four levels.
 const TOPICS = ['collect', 'trust', 'source', 'shape'].map((id) => ({ id, title: { en: id, nl: id }, levels: [1, 2, 3, 4].map((n) => `perf.data.${id}.${n}`) }));
 const LESSONS = TOPICS.flatMap((t) => t.levels);
-// Performance as it was at R1, with perf.kpis and perf.goals still to come: the cases that need exactly one open module.
-const R1 = MODULES.map((m) => (m.id === 'perf.kpis' || m.id === 'perf.goals' ? { ...m, coming: true, topics: [], lessons: [], questions: {}, comingTopics: m.topics.map(({ id, title }) => ({ id, title })) } : m));
+// Performance as it was at R1, with every module but perf.data still to come: the cases that need exactly one open module.
+const R1 = MODULES.map((m) => (m.subject === 'perf' && m.id !== 'perf.data' && !m.coming ? { ...m, coming: true, topics: [], lessons: [], questions: {}, comingTopics: m.topics.map(({ id, title }) => ({ id, title })) } : m));
 const dataLive = R1.map((m) => (m.id === 'perf.data' ? { ...m, coming: false, comingTopics: undefined, topics: TOPICS, lessons: LESSONS, questions: {} } : m));
 const passed = (subject, ids) => ({ ...defaultState(), courses: { ...defaultState().courses, [subject]: { lessons: Object.fromEntries(ids.map((id) => [id, { passed: 1 }])), sessions: [] } } });
 const owned = (state, subject, modules) => courseSummary(state, subject, 'nl', TODAY, modules).tracks.map((x) => `${x.track} ${x.owned}/${x.total}`);

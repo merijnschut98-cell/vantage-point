@@ -296,7 +296,7 @@ export default {
      "id": "range",
      "title": "Range and trigger",
      "teach": [
-      "Use a target range, not a single point, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the trigger: the level at which we stop and look for a cause, such as any week below 80%. Where the data would put such a trigger belongs to the module Variation and decisions."
+      "Use a target range, not a single point, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the trigger: the level at which we stop and look for a cause, such as any week below 80%. Where the data would put such a trigger is a question for the module Variation and decisions."
      ],
      "why": [
       "No two weeks are alike. A band with a separate lower limit tells you when to leave things alone and when to act."
@@ -796,7 +796,7 @@ export default {
       "kind": "faded",
       "text": "A machining plant’s monthly on-time delivery over the past 12 months ran between 84% and 92%, averaging 88%, with no trend and no change in the way of working. For next year the group sets a target of 90%, with a bonus for the plant management if the year average reaches it. Nothing else changes.",
       "ask": "What do you predict, and what do you propose?",
-      "reveal": "Predict that most months come out red: with the same system, results keep varying around 88%. Expect explanations each month, and maybe creative counting, such as measuring against re-promised dates.\n\nPropose to name the method first, for example a material readiness check and a fixed sequence at the bottleneck, and set the target once its effect is known. Show the natural range of the number (the module Variation and decisions), and take the bonus off this single KPI."
+      "reveal": "Predict that most months come out red: with the same system, results keep varying around 88%. Expect explanations each month, and maybe creative counting, such as measuring against re-promised dates.\n\nPropose to name the method first, for example a material readiness check and a fixed sequence at the bottleneck, and set the target once its effect is known. Show the natural range of the number (how to work it out belongs to the module Variation and decisions), and take the bonus off this single KPI."
      },
      "ask": [
       "r3",
@@ -4596,7 +4596,7 @@ export default {
      "id": "blame",
      "title": "The board as a pillory",
      "teach": [
-      "A scoreboard is meant to help a team see whether its bet works. Used to shame, it can invite safe goals and pretty numbers. That is Campbell’s warning (1979, module Behaviour and incentives): the more a number decides what happens to people, the more it gets bent. Kluger and DeNisi found that feedback works less well the more it turns attention to the person.",
+      "A scoreboard is meant to help a team see whether its bet works. Used to shame, it can invite safe goals and pretty numbers. That is Campbell’s warning (1979; more on that belongs to the module Behaviour and incentives): the more a number decides what happens to people, the more it gets bent. Kluger and DeNisi found that feedback works less well the more it turns attention to the person.",
       "For a missed promise, the authors’ own example starts by showing respect, then says how much the person’s part matters to the team, and asks them to catch up next week. Our advice for leaders: ask what got in the way before asking who."
      ],
      "why": [

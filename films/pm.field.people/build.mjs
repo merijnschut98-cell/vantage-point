@@ -413,17 +413,20 @@ function restoreKpiLink(resolved) {
   const beat = resolved.scenes[5].beats[1];
   const link = (lang, word) => {
     const [first, ...rest] = beat.seg[lang];
-    const [head, tail] = first.split(word);
+    const [head, tail, more] = first.split(word);
     assert(tail !== undefined, `the caption of s6 no longer says ${word}`);
+    assert(more === undefined, `the caption of s6 says ${word} more than once`);
     beat.seg[lang] = [head, { t: word, c: 't1', k: 'pm.perform.tree#0', ...(lang === 'nl' ? { en: 'KPI tree' } : {}) }, tail, ...rest];
     // the narration keeps the word as a piece of its own, as the published page has it
     if (!beat.say) return; // the stills are set before the narration is added
     const [said, ...after] = beat.say[lang];
-    const [a, b] = said.split(word);
+    const [a, b, again] = said.split(word);
+    assert(b !== undefined && again === undefined, `the narration of s6 no longer says ${word} exactly once`);
     beat.say[lang] = [a, word, b, ...after];
   };
   link('nl', 'KPI-boom');
   link('en', 'KPI tree');
+  assert(beat.text.nl.includes('KPI-boom') && beat.cues.includes('t1'), 'the text or the first cue of s6 is no longer the KPI-boom');
   beat.text.nl = beat.text.nl.replace('KPI-boom', 'KPI-boom (KPI tree)');
 }
 // Each beat's still (reduced motion) sits late in its own share of the scene.

@@ -130,10 +130,10 @@ test('a waiting lesson that names a moved lesson by its title says it is in Perf
 
 test('no live perf lesson says an answer is in a module that is not open', async () => {
   const live = MODULES.filter((m) => m.subject === 'perf' && !m.coming), coming = MODULES.filter((m) => m.subject === 'perf' && m.coming);
-  // "belongs to" a module is fine; saying it is there, or that the module shows or covers it, sends the learner looking
+  // "belongs to" a module is fine; saying it is there, that the module shows or covers it, or only its name between brackets, sends the learner looking
   const looks = {
-    nl: (t) => [`(staat|staan|kijk|meer|behandeld) in (de module )?${t}`, `[Mm]odule ${t} (laat|behandelt|gaat|geeft|leert|toont)`],
-    en: (t) => [`(is in|are in|check|[Ss]ee|covered in|[Mm]ore in) (the module )?${t}`, `[Mm]odule ${t} (shows|covers|gives|teaches)`],
+    nl: (t) => [`(staat|staan|kijk|meer|behandeld) in (de module )?${t}`, `[Mm]odule ${t} (laat|behandelt|gaat|geeft|leert|toont)`, `[(,] ?(de )?module ${t}\\)`],
+    en: (t) => [`(is in|are in|check|[Ss]ee|covered in|[Mm]ore in) (the module )?${t}`, `[Mm]odule ${t} (shows|covers|gives|teaches)`, `[(,] ?(the )?module ${t}\\)`],
   };
   for (const lang of ['nl', 'en']) {
     for (const m of live) for (const l of (await loadModule('perf', m.id, lang)).lessons) {

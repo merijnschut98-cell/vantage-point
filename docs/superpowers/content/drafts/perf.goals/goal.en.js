@@ -216,7 +216,7 @@ export default {
           id: 'range',
           title: 'Range and trigger',
           teach: [
-            'Use a target range, not a single point, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the trigger: the level at which we stop and look for a cause, such as any week below 80%. Where the data would put such a trigger belongs to the module Variation and decisions.',
+            'Use a target range, not a single point, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the trigger: the level at which we stop and look for a cause, such as any week below 80%. Where the data would put such a trigger is a question for the module Variation and decisions.',
           ],
           why: [
             'No two weeks are alike. A band with a separate lower limit tells you when to leave things alone and when to act.',
@@ -571,7 +571,7 @@ export default {
             kind: 'faded',
             text: 'A machining plant’s monthly on-time delivery over the past 12 months ran between 84% and 92%, averaging 88%, with no trend and no change in the way of working. For next year the group sets a target of 90%, with a bonus for the plant management if the year average reaches it. Nothing else changes.',
             ask: 'What do you predict, and what do you propose?',
-            reveal: 'Predict that most months come out red: with the same system, results keep varying around 88%. Expect explanations each month, and maybe creative counting, such as measuring against re-promised dates.\n\nPropose to name the method first, for example a material readiness check and a fixed sequence at the bottleneck, and set the target once its effect is known. Show the natural range of the number (the module Variation and decisions), and take the bonus off this single KPI.',
+            reveal: 'Predict that most months come out red: with the same system, results keep varying around 88%. Expect explanations each month, and maybe creative counting, such as measuring against re-promised dates.\n\nPropose to name the method first, for example a material readiness check and a fixed sequence at the bottleneck, and set the target once its effect is known. Show the natural range of the number (how to work it out belongs to the module Variation and decisions), and take the bonus off this single KPI.',
           },
           ask: ['r3', 'c2'],
         },
