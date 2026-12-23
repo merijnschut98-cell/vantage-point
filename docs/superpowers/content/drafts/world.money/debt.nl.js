@@ -613,8 +613,8 @@ export default {
           q: 'Welke uitspraken over het debat rond invaren kloppen? Kies alle juiste.',
           kind: 'all',
           hint: 'Vraag per zin welke kant zoiets zou zeggen, en of het bij het voorstel past.',
-          options: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Tegenstanders wezen op de kosten van twee stelsels naast elkaar', 'Tegenstanders vonden dat eigen keuze de solidariteit aantast', 'Het voorstel wilde iedereen in het oude stelsel houden', 'Invaren betekent dat oude aanspraken worden gewist'],
-          answers: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Tegenstanders wezen op de kosten van twee stelsels naast elkaar', 'Tegenstanders vonden dat eigen keuze de solidariteit aantast'],
+          options: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Tegenstanders van eigen keuze wezen op de kosten van twee stelsels', 'Tegenstanders van eigen keuze vonden dat die solidariteit aantast', 'Het voorstel wilde iedereen in het oude stelsel houden', 'Invaren betekent dat oude aanspraken worden gewist'],
+          answers: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Tegenstanders van eigen keuze wezen op de kosten van twee stelsels', 'Tegenstanders van eigen keuze vonden dat die solidariteit aantast'],
           why: 'Het voorstel gaf ieder een eigen keuze, het hield niet iedereen in het oude stelsel. Invaren zet oude aanspraken om naar een persoonlijk vermogen.',
         },
         {

@@ -13,6 +13,8 @@ Facts in an item rest on the lesson sentence named in the table (sources of the 
 3. Long-term government bond yields (Maastricht criterion), IT and DE, 2019-2025, rounded to one decimal (updated 25 Feb 2026): https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/irt_lt_mcby_a?geo=IT&geo=DE&sinceTimePeriod=2019&untilTimePeriod=2025
 4. Real GDP and real GDP per head, NL, percentage change, 2022-2025 (updated 23 Dec 2026): https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?geo=NL&unit=CLV_PCH_PRE&na_item=B1GQ and .../nama_10_pc?geo=NL&unit=CLV_PCH_PRE_HAB&na_item=B1GQ
 
+Reviewed 23 December 2026 (`reviews/world.money-bank-review.md`): chart values compared again with the four Eurostat series, all equal.
+
 ## Items
 
 | Id | Topic | Level | Kind | Idea tested | Source |
@@ -26,7 +28,7 @@ Facts in an item rest on the lesson sentence named in the table (sources of the 
 | b7 | inflation | 3 | mc, chart | grafiek: inflatie verschilt per euroland terwijl de rente gelijk is | Chart: Eurostat prc_hicp_aind (1) |
 | b8 | inflation | 3 | mc | aflopende rentevaste periode na renteverhogingen | lesson ecb: “Nieuwe hypotheken worden wel snel duurder, soms al vóór het besluit, omdat banken het zien aankomen.” |
 | b9 | inflation | 3 | best | renteverhoging raakt ook een bedrijf zonder leningen, via klanten | lesson ecb: “Huishoudens en bedrijven kopen en investeren minder, en verkopers kunnen hun prijzen moeilijker verhogen.” |
-| b10 | inflation | 4 | all | wie betaalt voor een hogere rente | lesson tradeoffs: “Lenen wordt duurder voor bedrijven, voor huiskopers en voor de staat.” |
+| b10 | inflation | 4 | all | wie betaalt voor een hogere rente, ook via verloren tijdelijk werk | lesson tradeoffs: “Lenen wordt duurder voor bedrijven, voor huiskopers en voor de staat.” |
 | b11 | inflation | 4 | mc | betwiste oorzaak van 2021-2022 eerlijk weergeven | lesson tradeoffs: “Over 2021 en 2022 zijn economen het niet eens.” |
 | b12 | debt | 1 | mc, sum | rente-op-rente: verdubbeltijd (simpele som) | lesson loan: “Bij 5 procent per jaar is een bedrag na ongeveer veertien jaar verdubbeld.” |
 | b13 | debt | 1 | gap | JKP om leningen te vergelijken | lesson loan: “Het jaarlijks kostenpercentage, JKP, telt rente en kosten samen.” |
@@ -59,5 +61,5 @@ Facts in an item rest on the lesson sentence named in the table (sources of the 
 | b40 | growth | 3 | mc | arbeidsinkomensquote gaat over de marktsector | lesson wages: “Overheid, zorg en onderwijs horen niet bij de marktsector.” |
 | b41 | growth | 3 | mc | krapte aflezen uit vacatures per honderd werklozen | lesson wages: “Krapte betekent veel vacatures tegenover weinig mensen die zoeken.” |
 | b42 | growth | 3 | order | de stappen van het Baumol-effect | lesson wages: “Stijgen de lonen waar de productiviteit groeit, dan moet de rest mee, anders vertrekt het personeel.” |
-| b43 | growth | 4 | all | wat bbp per inwoner niet laat zien bij een nieuwe fabriek | lesson broad: “Vervuilde lucht zit er niet in.” |
+| b43 | growth | 4 | all | brede welvaart (hier, elders, later) naast bbp per inwoner bij een nieuwe fabriek | lesson broad: “Vervuilde lucht zit er niet in.” |
 | b44 | growth | 4 | best | dashboard dat niemand leest: minder delen, niet optellen | lesson broad: “Een dashboard houdt de onderdelen apart: je ziet wat beter en slechter gaat, al leest een groot dashboard lastig.” |

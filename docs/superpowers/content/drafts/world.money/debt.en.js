@@ -612,8 +612,8 @@ export default {
           q: 'Which statements about the debate on converting pensions are right? Pick all that apply.',
           kind: 'all',
           hint: 'For each line, ask which side would say it and whether it fits the proposal.',
-          options: ['Supporters of own choice pointed to more investment risk', 'Opponents pointed to the cost of two systems side by side', 'Opponents held that own choice weakens solidarity', 'The proposal wanted to keep everyone in the old system', 'Converting means old entitlements are wiped'],
-          answers: ['Supporters of own choice pointed to more investment risk', 'Opponents pointed to the cost of two systems side by side', 'Opponents held that own choice weakens solidarity'],
+          options: ['Supporters of own choice pointed to more investment risk', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that it weakens solidarity', 'The proposal wanted to keep everyone in the old system', 'Converting means old entitlements are wiped'],
+          answers: ['Supporters of own choice pointed to more investment risk', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that it weakens solidarity'],
           why: 'The proposal gave each person a choice; it did not keep everyone in the old system. Converting turns old entitlements into a personal pot.',
         },
         {
