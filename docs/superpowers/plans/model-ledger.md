@@ -1100,3 +1100,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | wire wave 7, perf.conversation; pm.perform out of the app | sonnet | 131 | 36.1 min | 315k | 2736 pass, smoke 112, rollback dry run green; in review |
 | 2026-12-23 | review of wave 7, end of pm.perform | opus | 85 | 14.6 min | 295k | approve; four low findings, 1600 histories, no loss; Q3 (field films) to ask before wave 7 |
 | 2026-12-23 | queued browser checks, sweeps filter | sonnet | 47 | 29.1 min | 287k | checks good, one fault found (coach model cut at 150% text); the patch still held a line that skipped every older check, caught by the integrator |
+| 2026-12-23 | roadmap proposal | fable | 32 | 5.9 min | 185k | nine ranked proposals, work list, six questions for Merijn; task 4 of the list was already done |
