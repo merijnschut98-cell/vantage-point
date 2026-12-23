@@ -49,3 +49,19 @@ test('without recording: say it out loud, then the self-check, and only then is 
   assert.equal(app.state.voiceLog.length, 0, 'nothing is logged without a take');
   vp.cleanup();
 });
+
+test('the self-check items of the speaking modules have the contract texts in both languages', async () => {
+  const { VOICE_CHECKS } = await import('../src/content/courses/validate.js');
+  const want = {
+    coreFirst: ['Zat je punt in je eerste zin?', 'Was your point in your first sentence?'],
+    thenQuiet: ['Was je daarna stil, zonder uitleg of excuses?', 'Did you then stop, without explaining or apologising?'],
+    noShrink: ['Lukte het zonder woorden die je boodschap kleiner maken?', 'Did you manage without words that shrink your message?'],
+    heldLine: ['Bleef je bij je punt toen de ander aandrong?', 'Did you keep to your point when the other person pushed?'],
+  };
+  for (const [id, [nl, en]] of Object.entries(want)) {
+    assert.ok(VOICE_CHECKS.includes(id), id);
+    assert.equal(STRINGS.nl[`voice_check_${id}`], nl);
+    assert.equal(STRINGS.en[`voice_check_${id}`], en);
+  }
+  for (const id of VOICE_CHECKS) for (const lang of ['nl', 'en']) assert.ok(STRINGS[lang][`voice_check_${id}`], `${lang} ${id}`);
+});
