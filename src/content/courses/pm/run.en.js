@@ -551,6 +551,7 @@ export default {
         },
         {
           q: 'A manager wants to log the team’s hours every week as a work package in an improvement project so earned value can be calculated. What do you say?',
+          hint: 'Earned value only needs what is finished. What can you count without logging hours?',
           options: [
             'Keep it light: count delivered work packages, because hours say little about what is done',
             'Make it heavy: the more hours you book, the more precise the SPI becomes',
@@ -1082,6 +1083,7 @@ export default {
         },
         {
           q: 'A department asks for an extra line in the pilot. What do you include in the impact analysis?',
+          hint: 'An impact touches more than the schedule. Go through everything a project promises.',
           options: ['The extra cost and hours of the team, backed by a quotation', 'The effects on schedule, budget, quality, risks and benefits', 'The name of the requester, their motive and the date of the request', 'The list of earlier changes and the decision taken on them'],
           answer: 'The effects on schedule, budget, quality, risks and benefits',
           why: 'A change affects more than money; the decider needs the whole picture. Requester, date and earlier changes belong in the log, not in the impact analysis.',
@@ -1588,6 +1590,7 @@ export default {
       recall: [
         {
           q: 'After the weekly meeting you write the minutes. What goes into them?',
+          hint: 'Think of someone who was not there. What do they need to know and do after the meeting?',
           options: ['Who said what, so it can be traced later how the decision came about', 'The slides and the figures that were shown in the meeting', 'The decisions and the actions, with an owner and a date', 'The agenda of the next meeting with the preparation per person'],
           answer: 'The decisions and the actions, with an owner and a date',
           why: 'Short minutes with decisions and actions with owner and date get read and carried out. A full record of who said what is too long to read.',
@@ -1606,6 +1609,7 @@ export default {
         },
         {
           q: 'You are starting a project and want a stand-up at the board. What is such a meeting for?',
+          hint: 'You stand, so it is short. Which questions fit in that time?',
           options: ['Checking in fifteen minutes what is done, what is next and what is blocked', 'Discussing the plan for the coming months in detail with the whole project team', 'Informing the sponsor about the status and the decisions needed', 'Revising the team’s priorities and redistributing the tasks'],
           answer: 'Checking in fifteen minutes what is done, what is next and what is blocked',
           why: 'Short and often, so blockers surface within days instead of weeks. Planning and decisions belong in the weekly meeting and the steering group.',
@@ -1663,7 +1667,7 @@ export default {
         { term: 'Steering group', def: 'The sponsor and senior managers who meet every few weeks to take the decisions the team can’t.' },
         { term: 'Sponsor', def: 'The senior manager who owns the project’s goal and budget and takes its big decisions.' },
         { term: 'Decision note', def: 'One page with the question, options, a recommendation and the deadline.' },
-        { term: 'Minutes', def: 'The written record of a meeting: decisions and actions with owner and date.' },
+        { term: 'The minutes', def: 'The written record of a meeting: decisions and actions with owner and date.' },
       ],
     },
     {
@@ -1745,6 +1749,7 @@ export default {
         },
         {
           q: 'You want a team member to keep a commitment. Which approach works best?',
+          hint: 'Think about when you yourself find a promise hardest to drop.',
           options: ['A small, specific task that they name themselves, out loud in the meeting', 'An email with the agreement, with their line manager in cc', 'A large task with a generous deadline, so they have plenty of time to deliver it', 'A phone agreement that you later include in the minutes'],
           answer: 'A small, specific task that they name themselves, out loud in the meeting',
           why: 'People keep specific promises they made themselves in public. An email from you or a big task with a distant deadline does not make the promise theirs.',
@@ -2365,8 +2370,8 @@ export default {
         { term: 'Issue', def: 'A problem that is happening now and needs action.' },
         { term: 'Risk', def: 'Something that may happen and would affect the project.' },
         { term: 'Issue log', def: 'The list of open problems with consequence, priority, owner, next action and date.' },
-        { term: 'Owner', def: 'The one named person who makes sure an issue gets solved.' },
-        { term: 'Priority', def: 'How pressing an issue is, based on consequence and urgency.' },
+        { term: 'Owner', def: 'The one named person who is answerable for something, such as getting an issue solved.' },
+        { term: 'Priority', def: 'How pressing something is, such as an issue, based on consequence and urgency.' },
       ],
     },
     {
@@ -2547,7 +2552,7 @@ export default {
         { term: 'Decision criteria', def: 'What the options are judged on: cost, time, risk, impact on people.' },
         { term: 'Decision log', def: 'A list of decisions with date, who, why and rejected options.' },
         { term: 'Escalation path', def: 'Agreed levels and time limits for decisions the team can’t take.' },
-        { term: 'Default', def: 'What happens if no decision is taken by the deadline.' },
+        { term: 'Default', def: 'What happens if no decision is taken by the deadline. In a contract, being in default means being legally late.' },
       ],
     },
     {
@@ -2803,6 +2808,7 @@ export default {
         },
         {
           q: 'The production manager wants to call the supplier’s director at every delay. You explain what the escalation matrix is for. Which explanation is best?',
+          hint: 'Matrix: a table with levels on two sides. Who talks to whom, and when do you move up a row?',
           options: ['The top managers of both companies talk to one another directly, so decisions come faster', 'It records which party is blamed in case of a penalty, per level', 'Both sides escalate together to their equals, after an agreed time per level', 'It determines how the penalty is calculated and when it starts'],
           answer: 'Both sides escalate together to their equals, after an agreed time per level',
           why: 'The matrix records who talks to whom at which level and when it goes up, so both sides escalate together and to their equals. A director calling a project manager throws the relationship off balance.',
