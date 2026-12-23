@@ -308,4 +308,10 @@ export default {
     en: ['A client asks for a dashboard with everything on it, and six months later nobody looks at it. This module starts from the decision the screen has to support. After it you can draw a sketch, choose a fitting chart and help a team use its board.',
       'The first topic is Decisions first, about who decides what and what they need for it. After Choosing the chart comes One visual language, about making plan and actual look the same everywhere. You finish with The board in use.'],
   },
+  'perf.rhythm': {
+    nl: ['Cijfers veranderen pas iets als mensen ze op een vast moment bespreken en er iets mee doen. In deze module leer je welk overleg waarover beslist, hoe je een dagstart leidt en hoe een maandreview tot keuzes leidt. Ook leer je het zo in te richten dat het doorgaat als jij weg bent.',
+      'Het ritme van overleggen komt eerst, van dag tot kwartaal. In De dagstart leer je er zelf een leiden. De maand- en kwartaalreview sluit de module af, want daar vallen de grotere keuzes.'],
+    en: ['Numbers change something only when people discuss them at a fixed moment and act on them. In this module you learn which meeting decides what, how to lead a daily start and how a monthly review leads to choices. You also learn to set it up so that it carries on after you leave.',
+      'The rhythm of reviews comes first, from day to quarter. In The daily start you learn to lead one yourself. The monthly and quarterly review closes the module, since the bigger choices are made there.'],
+  },
 };
