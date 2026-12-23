@@ -34,7 +34,7 @@ And on how many: "When relevant, but I'd prefer to have more of them than too li
 | Performance | 56 | 35 | 18 | 3 | **32** | 26 / 6 | 1 | 20 |
 | **Total** | 551 | 283 | 233 | 35 | **411** | 217 / 194 | 33 | 72 |
 
-"Shares a card" means that the model is introduced in another lesson. This lesson then gets a small button "Model: PDCA" that opens the same card. Nobody learns the same drawing twice, and nobody has to search for it.
+"Shares a card" means that the model is introduced in another lesson. This lesson then gets a small line of text "Model: PDCA", no box, that opens the same card. Nobody learns the same drawing twice, and nobody has to search for it.
 
 **No picture is shown twice.** Per model one of these holds:
 
@@ -81,9 +81,11 @@ The value disciplines triangle comes on top as soon as `pm.strategy.disciplines`
 
 ## 3. The card
 
-Try it: serve the repository root (`npm run serve`) and open `/docs/superpowers/specs/model-cards/`. It needs a web server; opened as a loose file the browser blocks its scripts. Screenshots are in `docs/superpowers/specs/model-cards/screenshots/`.
+Try it: open `docs/superpowers/specs/model-cards/model-cards.html`. That is one file with everything in it, fonts too; it works from a download folder, without a web server or internet. After a change to the prototype, make it again with `node docs/superpowers/specs/model-cards/build-standalone.mjs`. Screenshots are in `docs/superpowers/specs/model-cards/screenshots/`.
 
-**Front.** The name of the model, the drawing, and a button "Draai om: wat betekent het?" ("Turn over: what does it mean?"). The drawing holds only the names of the parts, normally four to six labels and never more than ten.
+**What Merijn said when he saw the first version** (23 December, translated): "Make sure the buttons stay minimal. The card idea (tap to turn, swipe to go to the next card) is what we want." And: "The buttons don't have to go completely, but should be minimally visible [...] smaller, and without a big block. So that people focus on swiping and tapping." This version does that.
+
+**Front.** The name of the model with a small grey turn sign beside it, and the drawing. Nothing else: no box, no line, no button with words. The drawing takes the room that the buttons had. It runs to 4 px from the card's edges and may be 370 units high. It holds only the names of the parts, normally four to six labels and never more than ten.
 
 **Back.** The same name, then per part one short sentence, then one example "Op je werk" ("At work"), then one line with the maker and the year. If a model is disputed or often misread, the back says so in one line. All text on the back is real text, 16 px, not part of a drawing.
 
@@ -91,19 +93,28 @@ Try it: serve the repository root (`npm run serve`) and open `/docs/superpowers/
 
 | Question | Answer |
 |---|---|
-| What turns it | A tap anywhere on the card, or the button. The same again turns it back. |
-| What a swipe does | Goes to the next or previous card, from the front and from the back. A drag is never taken for a tap: the pager already swallows the click after a drag (`src/ui/reelpager.js`). The drawing must therefore **not** use the class `.picture`, because a swipe that starts on `.picture` is ignored by the pager. |
-| How it moves | The same turn as the quiz cards (`src/ui/flashcard.js`): the front turns edge on, the back comes in, 225 ms each. The movement slows down at the end, there is no bounce, and the card shrinks slightly halfway so that its corners stay inside the frame. Only the contents turn; the frame and the buttons Vorige and Verder stay where they are. |
+| What turns it | A tap anywhere on the card, or the small turn sign. The same again turns it back. |
+| What a swipe does | Goes to the next or previous card, from the front and from the back. |
+| How it moves | The same turn as the quiz cards (`src/ui/flashcard.js`): the front turns edge on, the back comes in, 225 ms each. The movement slows down at the end, there is no bounce, and the card shrinks slightly halfway so that its corners stay inside the frame. Only the contents turn; the frame and the two small arrows stay where they are. |
 | Less motion | When the phone asks for less motion nothing turns: the back fades in within 150 ms. |
-| Must he turn it | No. The card is never locked. Verder works on both sides. |
-| How he sees that it turns | The button is always there, with a turning arrow, in words that say what he gets. A first-time tip is not needed, so nothing has to be stored. |
+| Must he turn it | No. The card is never locked. Swiping works on both sides. |
+| How he sees that it turns | A one-time hint in small grey text between the two arrows, where the deck shows its own swipe hint: "Tik om te draaien" ("Tap to turn"). It goes away for good at his first turn. If he has never swiped a card either, the deck's own "Veeg voor de volgende kaart" comes in its place. So there is one hint at a time. After that only the turn sign is left. |
+| The other buttons | The two grey arrows of the deck, unchanged (`.reel-row` in `lesson.js`): 18 px to see, 44 px to tap, no words. The turn sign has the same size and colour. |
 | Going back to it | When he swipes back the card stands as he left it, like the other cards of the deck. |
 
-**Keyboard and screen reader.** The turn is a real button, so Tab, Enter and Space work. The arrow keys stay with the pager. The tap on the rest of the card is an extra for the finger only and is not announced. The drawing is one image with a written description, so a reader does not hear loose labels. After a turn with the button, the focus goes to the title of the side that is now showing, and the reader reads on from there. The side that is not showing is not in the page, so it cannot be read by accident.
+**Keyboard and screen reader.** The turn sign is a real button with a spoken name ("Draai om: wat betekent het?", on the back "Terug naar de tekening"), so Tab, Enter and Space work. The arrow keys stay with the pager. The tap on the rest of the card is an extra for the finger only and is not announced. The drawing is one image with a written description, so a reader does not hear loose labels. After a turn with the sign, the focus goes to the title of the side that is now showing, and the reader reads on from there. The side that is not showing is not in the page, so it cannot be read by accident.
+
+**For the builder: how tap and swipe stay apart.**
+
+- Turn on `click` only, never on `pointerup` or `touchend`. The pager already swallows the click that a mouse makes after a swipe, and a touch swipe makes none.
+- Listen on the whole card (the `.reel-card`), so its edge and the hint line turn it too.
+- Leave a click alone when it lands on a button, link, term, fold or field, or when it ends a text selection.
+- Put nothing in the card that the pager reserves for itself (`NO_SWIPE` in `reelpager.js`, such as `.figure-wrap` or `data-no-swipe`): a swipe that starts there turns no page.
+- The hint needs one more mark on this device, `ui.turnSeen`, made exactly like `ui.swipeSeen` (`guide.js`, `storage.js`: only the value `true` survives, and it is not synced). While the tap hint shows, the pager's own `tip.due()` answers no. After the first turn, `pager.lock(i, false)` makes the pager look at its hint again.
 
 **The decision of 21 December.** He then chose "no flip cards" for teaching text. That stays. A model card is the one exception, because he asked for it.
 
-**Progress.** A model card is a read card. It counts in the bar on the way through the micro lesson, gives no XP, asks nothing, and nothing new is stored or synced.
+**Progress.** A model card is a read card. It counts in the bar on the way through the micro lesson, gives no XP, and asks nothing. Nothing is synced; the only thing stored is the mark that the hint has been seen, on this device.
 
 **Where it sits.** Directly after the read card that explains the model, before the question card. In a micro lesson that is a film, it comes after the film. If a long text is split over several cards, it comes after the last piece.
 
@@ -113,12 +124,20 @@ Try it: serve the repository root (`npm run serve`) and open `/docs/superpowers/
 |---|---|
 | Step-by-step lesson (no micro lessons) | The same card as its own step, with the same turn. |
 | Reading back a lesson | Drawing with the back text under it, no turning, so everything can be read at once. |
-| A later lesson that uses the model | The button "Model: ..." under the text. It opens the same card in a sheet from below, on the front. |
+| A later lesson that uses the model | A small line of text "Model: ..." under the text, no box. It opens the same card in a sheet from below, on the front. |
 | Practice tests and reviews | No model cards. |
 
 **Drawing.** Every picture is drawn by code from data as SVG inside the page. That gives the app's own fonts and colours, light and dark without extra work, sharp lines on every screen, and Dutch and English from one drawing. A drawing is 300 units wide, about its real width on a 360 px phone, so 14 units is 14 px there. Never a bitmap with text in it.
 
-**What the prototype showed.** Six models: value disciplines (triangle), PDCA (loop), stakeholder map (two by two), bathtub curve (line), KPI tree (tree) and "Zien, denken, willen" (stones across the water, our own). At 360 and 412 px, light and dark, Dutch and English: 107 checks in headless Chromium, all passed. No label under 12 px, none over another or outside the drawing, nothing wider than the screen, no errors under the strict content policy. A swipe over the drawing turns no card, a short drag does nothing, Enter turns and moves the focus. On a screen of 740 px high two backs were 14 to 17 px too long and scroll inside the card; the limits in section 4 come from that. It is a Chromium test, not yet a Samsung phone.
+**What the prototype showed.** Six models: value disciplines (triangle), PDCA (loop), stakeholder map (two by two), bathtub curve (line), KPI tree (tree) and "Zien, denken, willen" (stones across the water, our own). They sit in the app's real card stack: the prototype uses `src/ui/reelpager.js` and `styles.css` as they are in v795. 124 checks in headless Chromium, all passed:
+
+- 360 by 740 and 412 by 860 px, light and dark, Dutch and English: no label under 12 px, none over another or outside the drawing, nothing wider than the screen, no back that has to scroll, every button at least 44 px to tap and without box or line, no errors under the strict content policy;
+- a swipe never turns a card, a short drag does nothing, an arrow pages without turning, Enter turns and moves the focus, less motion works;
+- the single file, opened from disk with the network off and real touch events at 412 px: tap, swipe, both hints, language and dark, no request to anything but itself.
+
+It is a Chromium test, not yet a Samsung phone.
+
+**Found on the way, in the live deck.** `.deck-stack { margin: 16px 0 }` in `styles.css` is meant for the home screens, but the lesson's stack has the same class. In the prototype it pushed the card 16 px down, so the bottom edge fell just outside the visible part. The prototype sets that margin to 0 and raises the swipe hint (`.swipe-tip`) to 18 px, level with the arrows. The live lesson uses the same two rules, so it most likely has the same fault; step 1 can fix both together.
 
 ## 4. Data, checks and safety
 
@@ -142,7 +161,7 @@ Both languages stand next to each other in one file, because one card can serve 
 **In the lesson**, on the micro lesson, the same in `nl` and `en`:
 
 - `model: { id: 'eng.improve.pdca.cycle', after: 0 }`: the card, after teach block 0 (`'example'` is allowed too);
-- `seeModel: ['eng.improve.pdca.cycle']`: only the button, for a later lesson;
+- `seeModel: ['eng.improve.pdca.cycle']`: only the line "Model: ...", for a later lesson;
 - `noModel: [{ name: 'LMRA', why: 'a short list of questions' }]`: a model that gets no card on purpose. This is never shown to the learner.
 
 **The checker stops the push** (like pictures today) when a card is broken:
@@ -161,7 +180,7 @@ Both languages stand next to each other in one file, because one card can serve 
 
 The warnings stand in one block at the end, counted per module, and written out in full only for modules changed since the last push. Otherwise nobody reads them in the months that the list still shrinks. The exit code stays 0.
 
-**Safety.** All data comes from the repository. Nothing is read from storage, nothing is sent. Every label is escaped inside the drawing functions; the text on the back is set as text, never as HTML. The drawings contain no script, no style attribute, no link and no outside address, so the strict content policy stays as it is. Every new file goes into the `SHELL` list. The service worker needs no other change.
+**Safety.** All data comes from the repository. The only thing read from storage is the hint mark, and only the value `true` counts. Nothing is sent. Every label is escaped inside the drawing functions; the text on the back is set as text, never as HTML. The drawings contain no script, no style attribute, no link and no outside address, so the strict content policy stays as it is. Every new file goes into the `SHELL` list. The service worker needs no other change.
 
 **Size.** The six prototype models are about 1.6 kB of data each in two languages. All 411 would be about 658 kB, spread over 55 module files and loaded per module. The drawing code stays under 25 kB.
 
@@ -226,14 +245,14 @@ A single drawing costs about four times as much as a filled-in shape. Rule for w
 
 | Step | What | Who | Size |
 |---|---|---|---|
-| 1 | Card kind `model` in `src/core/reel.js` and `src/ui/lesson.js`, the turn in `src/ui/modelcard.js`, styles, loading, `SHELL`. Tests first. The last-read-card logic in `lesson.js` (film link, closing extras) must know the new card. | sonnet, review opus | one builder, one review |
+| 1 | Card kind `model` in `src/core/reel.js` and `src/ui/lesson.js`, the turn in `src/ui/modelcard.js`, the hint with `ui.turnSeen`, styles, loading, `SHELL`. Tests first. The last-read-card logic in `lesson.js` (film link, closing extras) must know the new card. | sonnet, review opus | one builder, one review |
 | 2 | Shapes: triangle, loop, two by two, line, tree from the prototype, plus steps, bars, sheet, net, pyramid, fishbone. A test page with every shape at its fullest, at 360 px in both languages. | sonnet, review opus | one builder, one review |
 | 3 | Checker: errors, warnings, `names.js` from appendix A, `noModel` for every score 3. | sonnet, review sonnet | one builder, half a review |
 | 4 | Batch 1: the first fifteen. Then Merijn looks at them on his phone. | sonnet, review opus | one writer, one review |
-| 5 | Step-by-step lessons, reading back, the button "Model: ..." with its sheet. | sonnet, review sonnet | one builder, one review |
+| 5 | Step-by-step lessons, reading back, the line "Model: ..." with its sheet. | sonnet, review sonnet | one builder, one review |
 | 6 | The other batches, below. The shapes scale, rings, overlapping circles and house are built in the first batch that needs them. | sonnet, review sonnet | 33 batches |
 
-Steps 1 and 2 can run at the same time. Step 1 waits until `deck-all` is merged, because both touch `lesson.js`.
+Steps 1 and 2 can run at the same time. The deck is live since v795, so step 1 can start.
 
 **What a batch costs.** Estimate, taken from comparable work in the model ledger (writers 180k to 280k tokens, reviewers 140k to 330k): about **200k tokens and 40 minutes for a writer and 150k tokens and 35 minutes for a reviewer**, for 12 to 16 cards. Together the 33 batches after the first come to about 11.5 million tokens. Batch 1 will tell what it really is; adjust the plan then. Three or four batches can run side by side, because each touches its own module files.
 
@@ -308,19 +327,19 @@ Until he answers, the plan follows A in all three.
 ## 9. Doubts and open points
 
 1. **The triangle of Treacy and Wiersema.** The three disciplines and "good enough on the other two" are confirmed. That the authors themselves drew a triangle is not: the pages I could open explain it in words or in blocks. So the card says "Naar" ("After") the authors and does not call the drawing theirs.
-2. **Not every source is opened.** 215 of the 316 cards with a known picture have a reference page that I opened (143 of the 189 with score 1). The other 101 say "first" in the table: the writer opens a source before drawing, and a maker who cannot be confirmed is not named. For some known pictures "yes" confirms the model and its maker, not every detail of the form.
+2. **Not every source is opened.** 215 of the 316 cards with a known picture have a reference page that was opened, most of them by a script that searched for the maker or the parts (143 of the 189 with score 1). The other 101 say "first" in the table: the writer opens a source before drawing, and a maker who cannot be confirmed is not named. For some known pictures "yes" confirms the model or its maker, not every detail of the form.
 3. **I did not read every sentence of all 900 lessons.** A model that is only named inside a text, not in a title or summary, can be missing. The checker's list of names will show those.
 4. **The scores are my judgement.** The line between 2 and 3 is thin; in doubt I chose 2, as asked. The reviewer of a batch may still move a card to "left out", with a reason.
 5. **Engineering has many 2s (113 cards).** Those modules are the longest road and the least urgent. If the budget gets tight, stop after the 1s there.
 6. **The turn is not yet tried on a real Samsung phone.** Batch 1 is the moment.
-7. **Two backs were just too long** for a screen of 740 px and scroll a little. The limits in the checker should prevent most of that; very large phone text will always scroll, which is fine.
+7. **The backs fit at 740 px high, but only just** for the longest one. Smaller screens and large phone text will scroll inside the card, which works, but then the turn sign scrolls away with the title. A tap still turns it.
 8. **The strategy proposal** counts 21 cards of its own and waits for this design. Its ids and this data format must be the same; the first strategy card is a good test.
-9. **`deck-all` is not merged yet.** Step 1 of the build plan is written against that branch as it was tonight.
+9. **Without a button in words, the hint has to do the work.** A learner who swipes past the first model card without a tap sees "Tik om te draaien" again on the next one, until he has turned one. The turn sign is small on purpose; on the phone Merijn can judge if it is still noticed.
 
 
 ## Appendix A. The review table
 
-How to read it: "Micro lesson 2/4 cycle" is the second of four, with its id. "Picture there now" says whether this micro lesson has a drawing, and whether the lesson has a moving figure or a film; "What we do" says what that means for the card. "Source opened" is **yes** when I opened a reference page on 23 December that describes the model (appendix B), **first** when the writer must do that before drawing, and **own** when the drawing is ours.
+How to read it: "Micro lesson 2/4 cycle" is the second of four, with its id. "Picture there now" says whether this micro lesson has a drawing, and whether the lesson has a moving figure or a film; "What we do" says what that means for the card. "Source opened" is **yes** when a reference page that describes the model was opened on 23 December (how: appendix B), **first** when the writer must do that before drawing, and **own** when the drawing is ours.
 
 ### Score 1: the picture makes it click
 
@@ -942,7 +961,7 @@ How to read it: "Micro lesson 2/4 cycle" is the second of four, with its id. "Pi
 
 ## Appendix B. Sources
 
-Opened on 23 December 2026. A script fetched the reference pages and searched them for the maker, the year or the parts; I read the passages for the first fifteen and wherever the script and the table disagreed. The writer of a batch still opens the source of each card for the exact form.
+Opened on 23 December 2026. A script fetched the reference pages and searched them for the maker, the year or the parts; I read the passages myself for only part of them, also within the first fifteen. The writer of a batch still opens the source of each card for the exact form.
 
 **Reference pages**
 
@@ -1165,3 +1184,8 @@ Opened on 23 December 2026. A script fetched the reference pages and searched th
 - https://hbr.org/1993/01/customer-intimacy-and-other-value-disciplines (authors and date)
 - https://kpu.ca/sites/default/files/President/Treacy_and_Wiersema_1995_How_market_leaders_keep_their_edge.pdf (the authors' own text, 1995)
 - https://www.toolshero.com/strategy/value-disciplines/ (threshold on the other two; draws three blocks, not a triangle)
+
+**Seen in search results only, the pages themselves not opened**
+
+- https://www.hagley.org/node/452 and https://www.hagley.org/librarynews/dupont-companys-chart-room (DuPont: the formula from 1914, the chart room from 1919; that it was drawn as a tree is not confirmed, so the KPI tree card does not say so)
+- https://bestoutcome.com/knowledge-centre/is-your-project-a-watermelon-project-or-a-kiwi-fruit (watermelon project: project slang, no known maker)
