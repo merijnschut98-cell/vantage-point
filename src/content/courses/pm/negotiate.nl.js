@@ -1024,7 +1024,7 @@ export default {
             "Het maakt het gesprek korter, omdat beide kanten het snel eens zijn"
           ],
           "answer": "Het trekt latere schattingen naar zich toe, ook als het willekeurig was",
-          "why": "Zelfs een willekeurig eerste getal verschuift wat mensen redelijk vinden."
+          "why": "Zelfs een willekeurig eerste getal verschuift wat mensen redelijk vinden. Zelfs een rad van fortuin werkt. Tversky en Kahneman lieten mensen kijken naar een rad dat op 10 of 65 stopte en daarna schatten welk deel van de VN-landen Afrikaans is. Na 10 was dat gemiddeld rond 25%, na 65 rond 45%."
         },
         {
           "q": "Wat maakt een goed eerste bod?",
@@ -1880,7 +1880,7 @@ export default {
           "id": "log",
           "title": "Het wijzigingslog",
           "teach": [
-            "Kleine ja’s tellen op. Vijf “snelle” extraatjes van een dag zijn samen een hele week op een project van 20 dagen.\n\nHoud een simpel wijzigingslog bij: wat werd gevraagd, wanneer, hoeveel werk, wat werd besloten. Dan gaat het gesprek over feiten in plaats van over wie er moeilijk doet."
+            "Kleine ja’s tellen op. Vijf “snelle” extraatjes van een dag zijn samen een hele week op een project van 20 dagen.\n\nHoud een simpel wijzigingslog bij: wat werd gevraagd, wanneer, hoeveel werk, wat werd besloten. Dan gaat het gesprek over feiten in plaats van over wie er moeilijk doet. Het duurste woord in een project is vaak “even”: “Kun je dat er even bij doen?” In geen enkele planning staat een balk die “even” duurt."
           ],
           "why": [
             "Elk extraatje is op zichzelf klein en wordt vaak zonder overleg gedaan. Pas als je ze optelt zie je het effect, en wat genoteerd staat, kun je bespreken zonder ruzie over schuld."
