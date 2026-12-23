@@ -268,7 +268,7 @@ export default {
           title: 'How to test a set',
           teach: [
             'Neely, Gregory and Platts (1995) look at a measurement system on three levels: the single measure, the set as a whole and how that set fits the environment it works in. A list of good single numbers is therefore not yet a good set. Test the set itself. One: can the team turn everything green while the goal above does not move? Then a number is missing. Two: can a push number improve without a guard noticing? Then a guard is missing.',
-            'Three: does a decision get worse if you remove a number? If not, it can go. Repeat these tests after a quarter, because teams learn to play a set. How that works belongs to Behaviour and incentives. A test you do only once does not last long.',
+            'Three: does a decision get worse if you remove a number? If not, it can go. Repeat these tests after a quarter, because teams learn to play a set. How that works is in the lesson When the number becomes the goal in the module Behaviour and incentives. A test you do only once does not last long.',
           ],
           why: [
             'A set can consist of good numbers and still show the wrong thing. Only the set as a whole answers the question of whether the team is doing the right thing.',

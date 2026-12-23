@@ -3623,7 +3623,7 @@ export default {
      "id": "sandbag",
      "title": "Aiming low on purpose",
      "teach": [
-      "Sandbagging means promising less than you can do, so that you are sure to beat it. When pay follows the score, it pays to sandbag, and to push the number once it is set.\n\nThat pattern belongs to the module Behaviour and incentives. Goodhart: a figure used for control starts to behave differently. Campbell: the more a figure counts for decisions, the more it invites distortion. Kerr (1975): organisations often reward one thing while hoping for another.",
+      "Sandbagging means promising less than you can do, so that you are sure to beat it. When pay follows the score, it pays to sandbag, and to push the number once it is set.\n\nHow people play a number is in the lesson When the number becomes the goal in the module Behaviour and incentives. Goodhart: a figure used for control starts to behave differently. Campbell: the more a figure counts for decisions, the more it invites distortion. Kerr (1975): organisations often reward one thing while hoping for another.",
       "Do not overstate it. In lab work, Schweitzer and colleagues (2004) found more overstating of results by people with an unmet specific goal than by people told to do their best, with and without a money reward, most when they just missed. So taking pay away does not remove gaming. It removes one reason for it."
      ],
      "why": [
@@ -3707,7 +3707,7 @@ export default {
       "kind": "faded",
       "text": "A made-up parts manufacturer. HR proposes: from January, 30% of each team leader’s bonus follows the average OKR score. Teams now score about 0.6 on a mix of firm and bold lines, and the plant manager likes the bold ones.",
       "ask": "What do you expect, and what do you propose instead?",
-      "reveal": "Expect bold lines to vanish, scores to rise and discussions about how to count. A higher average would then say little.\n\nPropose: keep the score out of the formula. Base pay decisions on a broader judgement of the role, in which OKR work can be discussed. Where a bonus must hang on figures, that is a pay design question with its own gaming risks; bring in HR and say what the evidence does not tell. That design belongs to the module Behaviour and incentives."
+      "reveal": "Expect bold lines to vanish, scores to rise and discussions about how to count. A higher average would then say little.\n\nPropose: keep the score out of the formula. Base pay decisions on a broader judgement of the role, in which OKR work can be discussed. Where a bonus must hang on figures, that is a pay design question with its own gaming risks; bring in HR and say what the evidence does not tell. What is and is not yours to say about that is in the lesson Having a say when pay is discussed in the module Behaviour and incentives."
      },
      "ask": [
       "r4",
@@ -4596,7 +4596,7 @@ export default {
      "id": "blame",
      "title": "The board as a pillory",
      "teach": [
-      "A scoreboard is meant to help a team see whether its bet works. Used to shame, it can invite safe goals and pretty numbers. That is Campbell’s warning (1979; more on that belongs to the module Behaviour and incentives): the more a number decides what happens to people, the more it gets bent. Kluger and DeNisi found that feedback works less well the more it turns attention to the person.",
+      "A scoreboard is meant to help a team see whether its bet works. Used to shame, it can invite safe goals and pretty numbers. That is Campbell’s warning (1979; more on that is in the lesson Measuring to learn or to judge in the module Behaviour and incentives): the more a number decides what happens to people, the more it gets bent. Kluger and DeNisi found that feedback works less well the more it turns attention to the person.",
       "For a missed promise, the authors’ own example starts by showing respect, then says how much the person’s part matters to the team, and asks them to catch up next week. Our advice for leaders: ask what got in the way before asking who."
      ],
      "why": [

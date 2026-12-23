@@ -2289,7 +2289,7 @@ export default {
      "id": "hour",
      "title": "The hour after",
      "teach": [
-      "After the bad news comes one sentence as a first reaction; that is in the lesson Building psychological safety. Then you say three things: what happens now, who will hear it from you and when he hears back. And then you do it. Then you report back what happened.\n\nAs a consultant you do not decide. Say who does, for instance the team leader, and talk to your own project lead if in doubt. Does a manager react badly to red? That belongs to the module The conversations."
+      "After the bad news comes one sentence as a first reaction; that is in the lesson Building psychological safety. Then you say three things: what happens now, who will hear it from you and when he hears back. And then you do it. Then you report back what happened.\n\nAs a consultant you do not decide. Say who does, for instance the team leader, and talk to your own project lead if in doubt."
      ],
      "why": [
       "Someone who reports something and hears nothing back will not report next time. So the hour after is the proof."
@@ -2816,7 +2816,7 @@ export default {
      "id": "advice",
      "title": "Go, go smaller or not yet",
      "teach": [
-      "Finish with advice to your own project lead: go, go smaller or not yet. Add two things you saw, as observations and not as judgements of people. You do not decide alone. How a manager can react to red belongs to the module The conversations.\n\nThe advice has three steps:\nWhat you saw, two things.\nYour choice: go, go smaller or not yet.\nPut it to your own project lead."
+      "Finish with advice to your own project lead: go, go smaller or not yet. Add two things you saw, as observations and not as judgements of people. You do not decide alone.\n\nThe advice has three steps:\nWhat you saw, two things.\nYour choice: go, go smaller or not yet.\nPut it to your own project lead."
      ],
      "why": [
       "With observations your project lead can hold the talk with the client. A judgement about the boss makes that hard."

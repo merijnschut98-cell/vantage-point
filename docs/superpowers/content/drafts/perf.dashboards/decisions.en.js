@@ -575,7 +575,7 @@ export default {
           id: 'seen',
           title: 'Who becomes visible?',
           teach: [
-            'Check visibility: who appears on the screen, who sees it and what can the viewer do with it? Do the people know? Numbers per person quickly put someone on display. People can be recognisable without a name too. A number per team is often enough. Involve the people who appear on it, before you build.\n\nWhen a number becomes a target, people start to game it (part of the module Behaviour and incentives). Team numbers shown to senior management also come up in “Steering with DORA without breaking the measure”.',
+            'Check visibility: who appears on the screen, who sees it and what can the viewer do with it? Do the people know? Numbers per person quickly put someone on display. People can be recognisable without a name too. A number per team is often enough. Involve the people who appear on it, before you build.\n\nOn gaming, see the lesson When the number becomes the goal in the module Behaviour and incentives. Team numbers shown to senior management also come up in “Steering with DORA without breaking the measure”.',
             'Where a Dutch company has a works council, the council usually has a right of consent over arrangements for systems that can be used to follow employees’ attendance, behaviour or performance (Works Councils Act, article 27). That counts even if following people is not the aim. If a number is about a recognisable person, privacy rules apply as well. Do not judge this yourself: put it to your project lead before anything is built.',
           ],
           why: [

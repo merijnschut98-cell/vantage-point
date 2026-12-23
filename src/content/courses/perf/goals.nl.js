@@ -3623,7 +3623,7 @@ export default {
      "id": "sandbag",
      "title": "Expres laag inzetten",
      "teach": [
-      "Sandbagging is minder beloven dan je kunt, zodat je het zeker haalt. Volgt de beloning de score, dan loont laag inzetten, en aan het getal duwen als het vaststaat.\n\nDat patroon hoort bij de module Gedrag en prikkels. Goodhart: een cijfer waarop je stuurt, gaat zich anders gedragen. Campbell: hoe meer een cijfer meetelt in besluiten, hoe meer het uitnodigt tot vervorming. Kerr (1975): organisaties belonen vaak het ene en hopen op het andere.",
+      "Sandbagging is minder beloven dan je kunt, zodat je het zeker haalt. Volgt de beloning de score, dan loont laag inzetten, en aan het getal duwen als het vaststaat.\n\nHoe mensen een cijfer gaan bespelen, staat in de les Als het cijfer het doel wordt van de module Gedrag en prikkels. Goodhart: een cijfer waarop je stuurt, gaat zich anders gedragen. Campbell: hoe meer een cijfer meetelt in besluiten, hoe meer het uitnodigt tot vervorming. Kerr (1975): organisaties belonen vaak het ene en hopen op het andere.",
       "Maak het niet groter dan het is. In labonderzoek zagen Schweitzer en collega’s (2004) vaker opgeschroefde resultaten bij mensen met een niet gehaald specifiek doel dan bij mensen die hun best moesten doen, met én zonder geldbeloning, het meest bij nét missen. Geld weghalen stopt het spelen met cijfers dus niet. Het haalt één reden weg."
      ],
      "why": [
@@ -3707,7 +3707,7 @@ export default {
       "kind": "faded",
       "text": "Een verzonnen onderdelenfabrikant. HR stelt voor: vanaf januari volgt 30% van de bonus van elke teamleider de gemiddelde OKR-score. Teams scoren nu ongeveer 0,6 op een mix van vaste en gewaagde regels, en de fabrieksmanager is blij met de gewaagde.",
       "ask": "Wat verwacht je, en wat stel je in plaats daarvan voor?",
-      "reveal": "Verwacht dat de gewaagde regels verdwijnen, de scores stijgen en er discussie komt over wat meetelt. Een hoger gemiddelde zegt dan weinig.\n\nStel voor: houd de score buiten de formule. Neem loonbesluiten op een breder oordeel over de rol, waarin OKR-werk besproken kan worden. Moet er toch een bonus aan cijfers hangen, dan is dat een vraag van beloningsontwerp met eigen risico’s; haal HR erbij en zeg wat het bewijs niet vertelt. Dat ontwerp hoort bij de module Gedrag en prikkels."
+      "reveal": "Verwacht dat de gewaagde regels verdwijnen, de scores stijgen en er discussie komt over wat meetelt. Een hoger gemiddelde zegt dan weinig.\n\nStel voor: houd de score buiten de formule. Neem loonbesluiten op een breder oordeel over de rol, waarin OKR-werk besproken kan worden. Moet er toch een bonus aan cijfers hangen, dan is dat een vraag van beloningsontwerp met eigen risico’s; haal HR erbij en zeg wat het bewijs niet vertelt. Wat jij daarover wel en niet zegt, staat in de les Meepraten over beloning van de module Gedrag en prikkels."
      },
      "ask": [
       "r4",
@@ -4596,7 +4596,7 @@ export default {
      "id": "blame",
      "title": "Het bord als schandpaal",
      "teach": [
-      "Een scorebord moet een team laten zien of zijn gok werkt. Gebruik je het om te beschamen, dan kan het veilige doelen en mooie cijfers uitlokken. Dat is de waarschuwing van Campbell (1979; meer daarover hoort bij de module Gedrag en prikkels): hoe meer een cijfer bepaalt wat mensen overkomt, hoe meer het wordt verbogen. Kluger en DeNisi vonden dat feedback minder goed werkt naarmate de aandacht meer naar de persoon gaat.",
+      "Een scorebord moet een team laten zien of zijn gok werkt. Gebruik je het om te beschamen, dan kan het veilige doelen en mooie cijfers uitlokken. Dat is de waarschuwing van Campbell (1979; meer daarover staat in de les Meten om te leren of om te oordelen van de module Gedrag en prikkels): hoe meer een cijfer bepaalt wat mensen overkomt, hoe meer het wordt verbogen. Kluger en DeNisi vonden dat feedback minder goed werkt naarmate de aandacht meer naar de persoon gaat.",
       "Bij een gemiste toezegging begint het voorbeeld van de auteurs zelf met respect tonen, zegt dan hoe belangrijk iemands bijdrage voor het team is, en vraagt of die volgende week kan inhalen. Ons advies aan leiders: vraag wat in de weg zat voor je vraagt wie."
      ],
      "why": [

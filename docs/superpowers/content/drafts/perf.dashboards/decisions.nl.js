@@ -575,7 +575,7 @@ export default {
           id: 'seen',
           title: 'Wie wordt zichtbaar?',
           teach: [
-            'Let op de zichtbaarheid: wie komt er op het scherm, wie ziet dat en wat kan de kijker ermee doen? Weten de mensen dit? Cijfers per persoon zetten iemand snel te kijk. Ook zonder naam kan iemand herkenbaar zijn. Vaak is een cijfer per team genoeg. Betrek de mensen die erop komen, voor je bouwt.\n\nWordt een cijfer een doel, dan gaan mensen het bespelen (dat hoort bij de module Gedrag en prikkels). Over teamcijfers voor de directie gaat ook “Sturen met DORA zonder de meting kapot te maken”.',
+            'Let op de zichtbaarheid: wie komt er op het scherm, wie ziet dat en wat kan de kijker ermee doen? Weten de mensen dit? Cijfers per persoon zetten iemand snel te kijk. Ook zonder naam kan iemand herkenbaar zijn. Vaak is een cijfer per team genoeg. Betrek de mensen die erop komen, voor je bouwt.\n\nZie over bespelen de les Als het cijfer het doel wordt in de module Gedrag en prikkels. Over teamcijfers voor de directie gaat ook “Sturen met DORA zonder de meting kapot te maken”.',
             'Heeft een Nederlands bedrijf een ondernemingsraad, dan heeft die meestal instemmingsrecht bij een regeling voor systemen waarmee je aanwezigheid, gedrag of prestaties van medewerkers kunt volgen (Wet op de ondernemingsraden, artikel 27). Het telt ook als volgen niet de bedoeling is. Gaat een cijfer over een herkenbare persoon, dan gelden ook de privacyregels. Beoordeel dit niet zelf: leg het voor aan je projectleider, vóór er iets wordt gebouwd.',
           ],
           why: [

@@ -1823,7 +1823,7 @@ export default {
      "id": "talk",
      "title": "Gesprek of doel",
      "teach": [
-      "Zo’n score opent goed een gesprek: wat zag de auditor, wat vindt het team, wat verandert er? Als afrekendoel is hij zwakker. Dan gaat het lonen om de beoordelaar te kiezen, vlak voor de audit op te ruimen of tevreden klanten te vragen.\n\nPraktijkregel: maak er pas een doel van als beoordelaars het eens zijn, de omschrijving vastligt en er iets telbaars naast staat. Dit onderwerp hoort ook bij de module Gedrag en prikkels."
+      "Zo’n score opent goed een gesprek: wat zag de auditor, wat vindt het team, wat verandert er? Als afrekendoel is hij zwakker. Dan gaat het lonen om de beoordelaar te kiezen, vlak voor de audit op te ruimen of tevreden klanten te vragen.\n\nPraktijkregel: maak er pas een doel van als beoordelaars het eens zijn, de omschrijving vastligt en er iets telbaars naast staat. Wat er gebeurt als een cijfer een doel wordt, staat in de les Als het cijfer het doel wordt van de module Gedrag en prikkels."
      ],
      "why": [
       "Een oordeel is makkelijker te beïnvloeden dan een telling. Hoe meer er van afhangt, hoe meer dat gaat spelen."

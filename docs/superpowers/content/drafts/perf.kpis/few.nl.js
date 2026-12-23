@@ -268,7 +268,7 @@ export default {
           title: 'Hoe je een set toetst',
           teach: [
             'Neely, Gregory en Platts (1995) bekijken een meetsysteem op drie niveaus: de losse maat, de set als geheel en hoe die set past bij de omgeving waarin hij werkt. Een lijst goede losse cijfers is dus nog geen goede set. Toets de set zelf. Eén: kan het team alles groen krijgen terwijl het doel erboven niet beweegt? Dan mist er een cijfer. Twee: kan een duwcijfer verbeteren zonder dat een bewaker het merkt? Dan mist er een bewaker.',
-            'Drie: wordt een beslissing slechter als je een cijfer weghaalt? Zo niet, dan kan het weg. Doe deze toetsen na een kwartaal opnieuw, want teams leren een set te bespelen. Hoe dat bespelen werkt, hoort bij Gedrag en prikkels. Een toets die je één keer doet, houdt niet lang stand.',
+            'Drie: wordt een beslissing slechter als je een cijfer weghaalt? Zo niet, dan kan het weg. Doe deze toetsen na een kwartaal opnieuw, want teams leren een set te bespelen. Hoe dat bespelen werkt, staat in de les Als het cijfer het doel wordt van de module Gedrag en prikkels. Een toets die je één keer doet, houdt niet lang stand.',
           ],
           why: [
             'Een set kan uit goede cijfers bestaan en toch het verkeerde laten zien. Alleen de set als geheel beantwoordt de vraag of het team het goede doet.',

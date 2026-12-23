@@ -157,9 +157,9 @@ test('no live perf lesson says an answer is in a module that is not open', async
 });
 
 // Where a lesson of an open module is meant, a sentence names it by its title; a title it quotes must exist.
-test('links between perf.data, perf.kpis, perf.goals, perf.variation, perf.dashboards and perf.rhythm quote titles that exist', async () => {
-  const open = ['perf.data', 'perf.kpis', 'perf.goals', 'perf.variation', 'perf.dashboards', 'perf.rhythm'];
-  for (const [lang, re] of [['nl', /de les (.+?) (?:van|in) de module (?:Data waarop je kunt sturen|Indicatoren die sturen|Doelen en targets|Spreiding en besluiten|Dashboards en besluiten|Ritme en overleg)/g], ['en', /[Tt]he lesson (.+?) in the module (?:Data you can steer by|Indicators that steer|Goals and targets|Variation and decisions|Dashboards and decisions|Rhythm and reviews)/g]]) {
+test('links between perf.data, perf.kpis, perf.goals, perf.variation, perf.dashboards, perf.rhythm and perf.behaviour quote titles that exist', async () => {
+  const open = ['perf.data', 'perf.kpis', 'perf.goals', 'perf.variation', 'perf.dashboards', 'perf.rhythm', 'perf.behaviour'];
+  for (const [lang, re] of [['nl', /de les (.+?) (?:van|in) de module (?:Data waarop je kunt sturen|Indicatoren die sturen|Doelen en targets|Spreiding en besluiten|Dashboards en besluiten|Ritme en overleg|Gedrag en prikkels)/g], ['en', /[Tt]he lesson (.+?) in the module (?:Data you can steer by|Indicators that steer|Goals and targets|Variation and decisions|Dashboards and decisions|Rhythm and reviews|Behaviour and incentives)/g]]) {
     const lessons = (await Promise.all(open.map(async (id) => (await loadModule('perf', id, lang)).lessons))).flat();
     const titles = new Set(lessons.map((l) => l.title));
     let found = 0;
@@ -184,6 +184,34 @@ test('no open perf module only says something belongs to Ritme en overleg: it na
         for (const s of sentences(l)) if (s.includes(name)) assert.match(s, lang === 'nl' ? /de les .+ van de module / : /[Tt]he lesson .+ in the module /, `${lang} ${l.id}: ${s}`);
       }
     }
+  }
+});
+
+// Since W6 the module Gedrag en prikkels is open: a pointer to it names the lesson.
+test('no open perf module only says something belongs to Gedrag en prikkels: it names the lesson', async () => {
+  for (const [lang, name] of [['nl', 'Gedrag en prikkels'], ['en', 'Behaviour and incentives']]) {
+    let found = 0;
+    for (const m of MODULES.filter((x) => x.subject === 'perf' && !x.coming && x.id !== 'perf.behaviour')) {
+      for (const l of (await loadModule('perf', m.id, lang)).lessons) {
+        for (const s of sentences(l)) if (s.includes(name)) { found++; assert.match(s, lang === 'nl' ? /de les .+ (van|in) de module / : /[Tt]he lesson .+ in the module /, `${lang} ${l.id}: ${s}`); }
+      }
+    }
+    assert.ok(found >= 6, `${lang}: ${found} pointers`);
+  }
+});
+
+// perf.behaviour names lessons between brackets after a module or course name, or by the title alone.
+test('the lesson titles perf.behaviour points to are lessons of an open module, and it points to none that is closed', async () => {
+  const open = MODULES.filter((m) => !m.coming);
+  for (const [lang, pointed] of [['nl', ['Meten om te leren of om te oordelen', 'Veiligheidsindicatoren: LTIF, voorlopende indicatoren en de wet van Campbell', 'Wat doe je met wat je hoort?', 'Wie mag een cijfer aanpassen?', 'Wat je meet, krijgt aandacht', 'OKR’s aan beloning koppelen', 'Als het cijfer het doel wordt', 'Feedback die aankomt', 'Weer in beweging: kleine successen', 'Een cijfer invoeren dat niet ontspoort', 'Eerlijke status', 'Psychologische veiligheid opbouwen', 'Van wie is dit dashboard?', 'Een prestatiebord dat stuurt']],
+    ['en', ['Measuring to learn or to judge', 'Safety indicators: LTIF, leading indicators and Campbell’s law', 'What do you do with what you hear?', 'Who may change a number?', 'What you measure gets attention', 'Linking OKRs to pay', 'When the number becomes the goal', 'Feedback that lands', 'Moving again: small wins', 'Introducing a number that stays honest', 'Honest status', 'Building psychological safety', 'Whose dashboard is it?', 'A performance board that steers']]]) {
+    const titles = new Set((await Promise.all(open.map(async (m) => (await loadModule(m.subject, m.id, lang)).lessons))).flat().map((l) => l.title));
+    const text = JSON.stringify((await loadModule('perf', 'perf.behaviour', lang)).lessons);
+    for (const t of pointed) {
+      assert.ok(text.includes(t), `${lang}: no longer named: ${t}`);
+      assert.ok(titles.has(t), `${lang}: no lesson "${t}"`);
+    }
+    for (const m of MODULES.filter((x) => x.coming && x.subject === 'perf')) assert.ok(!text.includes(m.title[lang]), `${lang}: points to ${m.id}`);
   }
 });
 
