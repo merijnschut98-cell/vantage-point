@@ -197,9 +197,9 @@ export default {
       source: { lesson: 'pm.run.rescope', quote: 'There are usually more options than going on or stopping.' },
       kind: 'all',
       q: 'A warehouse project has lost much of its expected value. Which of these are real options for the sponsor? Tick all that apply.',
-      options: ['Carry on unchanged, because the plan was approved', 'Shrink the scope to the part with the most value', 'Raise the budget until the original return is back', 'Pause until a condition is met', 'Steer towards another goal that does have value'],
+      options: ['Carry on unchanged, because the plan was approved', 'Shrink the scope to the part with the most value', 'Free up extra budget so the money already spent is not lost', 'Pause until a condition is met', 'Steer towards another goal that does have value'],
       answers: ['Shrink the scope to the part with the most value', 'Pause until a condition is met', 'Steer towards another goal that does have value'],
-      why: 'There are usually more options than going on or stopping: shrink the scope to the part with the most value, pause until a condition is met, or steer towards another goal that has value. Carrying on unchanged only because the plan was approved is continued commitment, and a bigger budget does not bring the lost return back.',
+      why: 'There are usually more options than going on or stopping: shrink the scope to the part with the most value, pause until a condition is met, or steer towards another goal that has value. Carrying on unchanged only because the plan was approved is continued commitment, and extra budget to rescue the money already spent counts sunk costs, which do not come back whatever you decide.',
     },
     {
       id: 'b20',

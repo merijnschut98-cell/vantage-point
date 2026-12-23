@@ -27,9 +27,6 @@
   "pm.portfolio": {
     "offtopic": 2
   },
-  "pm.run": {
-    "offtopic": 1
-  },
   "pm.stuck": {
     "offtopic": 4
   }
