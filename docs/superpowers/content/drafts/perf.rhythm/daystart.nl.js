@@ -395,7 +395,7 @@ export default {
             kind: 'faded',
             text: 'Verzonnen voorbeeld. Dagstart van een onderhoudsploeg in een groot kantoor. Dit komt langs:\nA. Een trapleuning zit los.\nB. De lamp boven de balie knippert.\nC. De liftfirma reageert al een week niet.\nD. De klacht over tocht is er voor de derde keer en niemand weet waardoor.\nE. Gisteren bleef één klus liggen door een wolkbreuk.\nF. Een huurder wil dat de ploeg ook dozen gaat verhuizen.\nG. De zekeringen zijn op.\nH. Iemand vindt de nieuwe koffie niet lekker.',
             ask: 'Welke weg krijgt elk probleem?',
-            reveal: 'A: eerst veilig maken: afzetten, en dan meteen repareren. B en G: nu fixen, met een naam en een tijd. C en F: een laag hoger, want over het contract en de taken van de ploeg beslist het team niet. D: erna, met twee. E: nu fixen: de klus opnieuw inplannen en de reden noteren. H: laten, en zeggen dat het hier niet thuishoort.',
+            reveal: '• A: eerst veilig maken: afzetten, en dan meteen repareren.\n• B en G: nu fixen, met een naam en een tijd.\n• C en F: een laag hoger, want over het contract en de taken van de ploeg beslist het team niet.\n• D: erna, met twee.\n• E: nu fixen: de klus opnieuw inplannen en de reden noteren.\n• H: laten, en zeggen dat het hier niet thuishoort.',
           },
           ask: ['r2', 'c0', 'c1'],
         },

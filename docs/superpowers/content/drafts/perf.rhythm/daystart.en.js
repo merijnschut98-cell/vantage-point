@@ -395,7 +395,7 @@ export default {
             kind: 'faded',
             text: 'Made-up example. Daily start of a maintenance crew in a large office. This comes up:\nA. A stair handrail has come loose.\nB. The lamp above the front desk flickers.\nC. The lift company has not reacted for a week.\nD. The complaint about a draught is back for the third time and nobody knows why.\nE. Yesterday one job was left because of a cloudburst.\nF. A tenant wants the crew to move boxes as well.\nG. The fuses have run out.\nH. Someone does not like the new coffee.',
             ask: 'Which way does each problem get?',
-            reveal: 'A: make it safe first: cordon it off, then repair at once. B and G: fix it now, with a name and a time. C and F: one level up, because the team does not decide on the contract and the crew’s tasks. D: afterwards, with two. E: fix it now: plan the job again and note the reason. H: leave it, and say that it does not belong here.',
+            reveal: '• A: make it safe first: cordon it off, then repair at once.\n• B and G: fix it now, with a name and a time.\n• C and F: one level up, because the team does not decide on the contract and the crew’s tasks.\n• D: afterwards, with two.\n• E: fix it now: plan the job again and note the reason.\n• H: leave it, and say that it does not belong here.',
           },
           ask: ['r2', 'c0', 'c1'],
         },
