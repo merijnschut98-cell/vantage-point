@@ -246,7 +246,7 @@ export default {
         {
           q: 'An American importer buys steel from Europe after an import duty has come in. The European steel mill keeps its price the same. Who carries the charge?',
           hint: 'Follow the bill from customs onwards.',
-          options: ['The European mill, as the steel comes from its country', 'The importer or its customers in the US', 'The EU, which refunds the charge to the US', 'Nobody, as the government receives the money'],
+          options: ['The European mill, as the steel comes from its country', 'The importer or its customers in the US', 'The EU, which refunds the charge to the US', 'Nobody, as the money goes to the treasury'],
           answer: 'The importer or its customers in the US',
           why: 'The seller asks the same, so the charge comes on top inside the US. That the treasury gets the money does not make it free for the buyer.',
         },
@@ -582,7 +582,7 @@ export default {
         {
           q: 'In 2023 China introduced a licence for gallium and germanium. A colleague says: “China admits itself that it is an act of revenge.” What is right?',
           hint: 'Keep apart what a government says and what others read into it.',
-          options: ['Beijing said it was an answer to the US', 'Beijing said it was about the price of the metals', 'Beijing said security, and not aimed at one country', 'Beijing itself gave no reason for the licence'],
+          options: ['Beijing said it was a counter-move against the US', 'Beijing said it was about the price of the metals', 'Beijing said security, and not aimed at one country', 'Beijing itself gave no reason for the licence'],
           answer: 'Beijing said security, and not aimed at one country',
           why: 'Many saw it as an answer to the chip limits, and there is reason to. Beijing did not admit that: it named security.',
         },

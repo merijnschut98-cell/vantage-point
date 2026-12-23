@@ -582,7 +582,7 @@ export default {
         {
           q: 'China stelde in 2023 een vergunning in voor gallium en germanium. Een collega zegt: “China geeft zelf toe dat het een wraakactie is.” Wat klopt?',
           hint: 'Houd uit elkaar wat een regering zegt en wat anderen erin lezen.',
-          options: ['Beijing zei dat het een antwoord op de VS was', 'Beijing zei dat het om de prijs van de metalen ging', 'Beijing zei veiligheid, niet tegen één land gericht', 'Beijing gaf zelf geen reden voor de vergunning'],
+          options: ['Beijing zei dat het een tegenzet tegen de VS was', 'Beijing zei dat het om de prijs van de metalen ging', 'Beijing zei veiligheid, niet tegen één land gericht', 'Beijing gaf zelf geen reden voor de vergunning'],
           answer: 'Beijing zei veiligheid, niet tegen één land gericht',
           why: 'Velen zagen het als antwoord op de chipbeperkingen, en daar is reden voor. Toegegeven heeft Beijing dat niet: het noemde veiligheid.',
         },
