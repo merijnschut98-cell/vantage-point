@@ -1650,7 +1650,7 @@ export default {
         },
         {
           q: 'Je ziet dat monteurs privévoorraadjes reservedelen in hun kluisjes bewaren. Wat zegt dat je in de eerste plaats?',
-          options: ['De monteurs stelen onderdelen', 'Ze vertrouwen het magazijn niet', 'Het magazijn heeft in totaal te veel voorraad', 'Ze willen niet voor elk boutje naar het magazijn lopen'],
+          options: ['De monteurs stelen onderdelen', 'Ze vertrouwen het magazijn niet', 'Het magazijn heeft in totaal te veel voorraad', 'Ze lopen liever niet voor een boutje naar het magazijn'],
           answer: 'Ze vertrouwen het magazijn niet',
           why: 'Schaduwvoorraden groeien als het magazijn vaak leeg of traag is; ze maken de voorraad ook minder nauwkeurig. Loopafstand los je openlijk op, met geboekte voorraad bij het werk; verstoppen in een kluisje wijst op wantrouwen.',
         },
