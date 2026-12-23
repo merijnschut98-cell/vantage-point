@@ -1,6 +1,6 @@
-// A drill started from a lesson: the microphone never stays open behind the app. Switching away during the round
-// closes it, saves nothing and brings back the start of the round with a line that says why. A round of its own
-// (home, the daily session) goes on as it did.
+// A speaking round never keeps the microphone open behind the app, started from a lesson, from home or in the daily
+// session: switching away during the round closes it, saves nothing and brings back the start of the round with a
+// line that says why. A typed round, the start screen and a finished round stay as they are.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { installFakeDom } from './fixtures/fakedom.js';
@@ -29,11 +29,11 @@ const t = translator('nl');
 const tick = (ms = 0) => new Promise((r) => setTimeout(r, ms));
 const flip = (to) => { document.visibilityState = to; document.dispatchEvent('visibilitychange'); };
 
-async function start({ lessonRound, mode = 'speak' }) {
+async function start({ lessonRound, mode = 'speak', session = null }) {
   const calls = [];
   const base = defaultState();
   const app = {
-    t, lang: 'nl', content: nl, session: null, lessonRound, state: { ...base, settings: { ...base.settings, mode, record: false, voiceStats: false } },
+    t, lang: 'nl', content: nl, session, lessonRound, state: { ...base, settings: { ...base.settings, mode, record: false, voiceStats: false } },
     setState(s) { this.state = s; }, updateSettings() {}, go: (s, p) => calls.push([s, p]),
   };
   const root = document.createElement('div');
@@ -66,15 +66,45 @@ test('switching away during a drill of a lesson closes the microphone and starts
   document.visibilityState = 'visible';
 });
 
-test('a typed drill, the start of one, and a round of its own go on when the app is hidden', async () => {
-  for (const x of [{ lessonRound: LESSON, mode: 'type' }, { lessonRound: null }]) {
+test('a round of its own and one of the daily session stop the same way, on the same round of the session', async () => {
+  const session = { index: 1, prompts: [{}, {}, {}], xp: 12 };
+  for (const x of [{ lessonRound: null }, { lessonRound: null, session }]) {
+    recs.length = 0; locks.length = 0;
+    const { app, calls, leave } = await start(x);
+    assert.equal(recs.at(-1).on, true, 'listening');
+    assert.equal(locks.at(-1).held, true);
+    flip('hidden');
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0][0], 'round');
+    assert.equal(calls[0][1].notice, t('drillStopped'));
+    leave();
+    await tick(5);
+    assert.ok(recs.every((r) => !r.on) && locks.every((l) => !l.held));
+    assert.equal(app.session, x.session || null);
+    if (x.session) assert.equal(app.session.index, 1);
+    document.visibilityState = 'visible';
+  }
+});
+
+test('a round that is already finished keeps its result', async () => {
+  const { calls, leave, root } = await start({ lessonRound: null });
+  [...root.querySelectorAll('button')].find((b) => b.textContent.trim() === t('done')).click();
+  flip('hidden');
+  await tick(10);
+  assert.deepEqual(calls.map((c) => c[0]), ['feedback']);
+  leave();
+  document.visibilityState = 'visible';
+});
+
+test('a typed round and the start of a round go on when the app is hidden', async () => {
+  for (const x of [{ lessonRound: LESSON, mode: 'type' }, { lessonRound: null, mode: 'type' }]) {
     const { calls, leave } = await start(x);
     flip('hidden');
     assert.equal(calls.length, 0, JSON.stringify(x));
     leave();
     document.visibilityState = 'visible';
   }
-  const app = { t, lang: 'nl', content: nl, session: null, lessonRound: LESSON, state: defaultState(), setState(s) { this.state = s; }, go() { assert.fail('left the start screen'); } };
+  const app = { t, lang: 'nl', content: nl, session: null, lessonRound: null, state: defaultState(), setState(s) { this.state = s; }, go() { assert.fail('left the start screen'); } };
   const leave = renderRound(app, { prompt: drillPrompt({ id: 'real', promptId: 'work:w01' }, nl), modifier: null }, document.createElement('div'));
   flip('hidden');
   leave();

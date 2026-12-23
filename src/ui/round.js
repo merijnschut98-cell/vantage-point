@@ -256,9 +256,9 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
   let micTrack = null; // its audio track, for the recogniser ('track' route)
   let meterOk = false; // the meter may run this round
 
-  // A drill started from a lesson (app.lessonRound): switching to another app closes the microphone. Nothing of the
-  // round is kept and its start screen comes back with the reason. The screen is kept on, so that a dark screen alone
-  // does not end it. Rounds of their own are left as they are.
+  // A spoken round (from home, the daily session or a lesson): switching to another app closes the microphone. Nothing
+  // of the round is kept and its start screen comes back with the reason. The screen is kept on, so that a dark screen
+  // alone does not end it. A round that is finished keeps its result.
   let wakeLock = null;
   let begun = false;
   const onHidden = () => {
@@ -271,7 +271,7 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
       if (disposed) await w.release(); else wakeLock = w;
     } catch { /* not available: the round still works */ }
   }
-  if (app.lessonRound) document.addEventListener('visibilitychange', onHidden);
+  document.addEventListener('visibilitychange', onHidden);
 
   const stopMic = () => {
     if (mic) { try { mic.getTracks().forEach((tr) => tr.stop()); } catch { /* ignore */ } }
@@ -402,7 +402,7 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
 
   async function begin() {
     begun = true;
-    if (app.lessonRound && st.mode === 'speak') stayAwake();
+    if (st.mode === 'speak') stayAwake();
     if ((app.state.ui || {}).nextModifier && modifier === undefined) app.setState(takeQueuedModifier(app.state).state);
     // Spoken-cue drills would record the app's own voice: no recording there,
     // and no meter (it starts with the answer, which cued drills run per item).
