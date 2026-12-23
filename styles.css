@@ -1445,7 +1445,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .now-old, .now-withdrawn, .now-corrected { margin: 4px 0; overflow-wrap: anywhere; }
 .now-sub { font-size: var(--text-md); margin: 16px 0 0; }
 .now-home:empty { display: none; }
-.now-home.loading { display: block; min-height: 68px; }
+.now-home.loading { display: block; min-height: 74px; }
 .now-card { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
 .now-card > * { flex-shrink: 0; }
 .now-heading { overflow-wrap: anywhere; margin: 0; font-size: var(--text-md); }

@@ -2,6 +2,8 @@
 
 A complete instruction for the weekly work session. It needs a session with web access and this repository. Four roles: a **writer** (`sonnet`), a **source checker** who is a fresh agent and never the writer (`sonnet`; `opus` for the first published pack and for every item on an election or an armed conflict), a **second checker**, fresh again, who sees only the final text (same model rule), and the **integrator** (the session itself). Every agent call names its model. Do not create or change a scheduled task from this instruction.
 
+**Is the subject open?** Only when `SUBJECT_BAR` in `src/content/courses/index.js` holds `world`. Until then nothing goes into `src/content/courses/world/now/`: the pack is written to `docs/superpowers/content/drafts/world.now/dYYYYMMDD.js` (same format) and stops there.
+
 Background, if needed: `docs/superpowers/specs/2026-12-18-the-world-design.md` sections 3, 4 and 6.
 
 ## Who it is for
@@ -40,6 +42,7 @@ One doubtful item is not a reason to skip the week: drop the item. Never soften 
 - Outlets that repeat one press agency or one statistics office count as **one**. "AP via PBS" is AP. A news site repeating CBS figures is CBS. A broadcaster repeating a weather institute is the institute.
 - An official source for its own decision or figure (ECB on its rate, CBS on unemployment) counts as one, plus one independent outlet.
 - A **combined item** (two facts in one) needs this for each half. Better: make two items, or drop a half.
+- On a contested item a government is a party too, although its site has tier A: for its own policy, look for an outlet as well. A war item never rests only on outlets from the countries at war, or on outlets that a state pays for (Kyiv Independent, Al Jazeera, France 24, LCP): at least one source stands outside.
 - A party's own statement (a company about itself, a union, an employers' organisation) has tier `party`. It counts for a plain fact about itself; it never counts as one of the two for a contested fact.
 - Tier `C` (think tank, institute with a position) is for a view, never one of the two.
 - The allowed sites and their tiers are in `src/content/courses/nowsources.js`. A company's own status page is `party`. A new site is not added in the weekly session: list it in the report.
@@ -60,7 +63,9 @@ One doubtful item is not a reason to skip the week: drop the item. Never soften 
 
 ### Each item
 
-All text in `nl` and `en`, plain text, no `<` or `>`. Word limits are per language.
+All text in `nl` and `en`, plain text: no `<` or `>`, no web address, no line ends, only our own letters (write names from other alphabets in ours). The file holds notes and one `export default { ... }` with strings in single or double quotes, numbers, `true` and `false`, no code. Copy a web page's words by typing them, not by pasting: pasted text can carry hidden characters. Word limits are per language. Look at `docs/superpowers/content/drafts/world.now/d20261224.js` for the shape.
+
+Check the form yourself: `node scripts/checknow.mjs <file>`. It says nothing about the truth.
 
 | Field | What | Words |
 |---|---|---|
@@ -74,10 +79,10 @@ All text in `nl` and `en`, plain text, no `<` or `>`. Word limits are per langua
 | `background` | what a newcomer needs to follow it | 15 to 60 |
 | `unknown` | what is not known yet; `{ nl: '', en: '' }` when nothing | 3 to 30 |
 | `why` | the mechanism: why it matters, tied to the lasting topic | 15 to 40 |
-| `contested`, `views` | `true` needs 2 to 4 `{ who, view }`; otherwise no views | who 1 to 8, view 3 to 35 |
+| `contested`, `views` | `true` needs 2 to 4 `{ who, view }`; otherwise no views. A view is **our summary in the third person** and says whose view it is: "Rusland zegt ...", "Volgens Zelensky ...". Never "wij", "ik", "we", "our": that reads as a quote. A real quote stands in quotation marks and is word for word in a listed source | who 1 to 8, view 3 to 35 |
 | `hedge` | `confirmed`, `reported`, `estimate` or `forecast` | |
 | `asOf` | the date the facts are true for. For a running event (ceasefire, signature pending) add `running: true` and the Dutch time: `'2026-12-23T22:00'` | |
-| `expires` | the next release date of a replaced number, else six weeks after `asOf`; never more than 12 weeks after `published` | |
+| `expires` | the next release date of a replaced number, else six weeks after `asOf`; with `running: true` at most three weeks, or the day it is decided if that is sooner; never more than 12 weeks after `published` | |
 | `sources` | `{ name, url, date, tier }` | |
 | `ask` | 1 or 2 questions | |
 
@@ -109,20 +114,29 @@ Every statement must be visible to the reader in the item's `sources`. A fact th
 
 ## Second checker
 
-A fresh agent who gets **only the final pack**: not the writer's note, not the first checker's notes. It opens every listed source again and checks each sentence in both languages against them, including the views, the questions and their explanations. What it cannot find in a listed source comes out. If that leaves a gap the item needs, drop the item. After its changes the validator runs again.
+A fresh agent who gets **only the final pack**: not the writer's note, not the first checker's notes. It opens every listed source again and checks each sentence in both languages against them, including the views, the questions and their explanations. What it cannot find in a listed source comes out. If that leaves a gap the item needs, drop the item. It also reads every view as a reader would: is it clear whose view it is, and that it is a summary? After its changes `node scripts/checknow.mjs <file>` runs again.
 
 ## Last look
 
-**Within one hour before publishing**, the second checker (or a fresh agent) opens the newest pages for every item with `running: true` and everything that was pending: update the text, the tense and `asOf`, or drop the item. More than an hour passes before the push: look again. An event due at a given hour may have happened by the time he reads: write so that stays true.
+**Within one hour before publishing**, the second checker (or a fresh agent) opens the newest pages for every item with `running: true` and everything that was pending: update the text, the tense and `asOf`, or drop the item. More than an hour passes before the push: look again. A fact changed in the last look is read against its source by one more agent (or the integrator, when an agent did the last look); no time for that: drop the item. A running event whose newest state cannot be found is dropped. An event due at a given hour may have happened by the time he reads: write so that stays true.
 
 ## Integrator
 
-1. Check "When NOT to publish".
+1. Check "When NOT to publish", and that the subject is open.
 2. Write `src/content/courses/world/now/dYYYYMMDD.js` (`export default { id: 'world.now.dYYYYMMDD', published: 'YYYY-MM-DD', expires: <latest item expiry>, items: [...] }`), one file with both languages.
-3. In `world/now/index.js` add `{ id, published, expires }`. Take out packs whose `expires` has passed, and the oldest when there would be more than 6: remove their line, their file and their `SHELL` entry.
+3. In `world/now/index.js` add `{ id, published, expires }`. Take out packs whose `expires` has passed, and the oldest when there would be more than 6: remove their line, their file and their `SHELL` entry. The validator warns about an expired pack; it does not stop a push, and the app hides it by its date.
 4. Add the new file to `SHELL` in `sw.js`; bump `CACHE` there and `VERSION` in `src/core/version.js` together.
 5. `npm test`, `node src/content/courses/validate.js`, commit, then `bash scripts/shellcheck.sh` (it checks HEAD).
 6. Push to the development branch (see `CLAUDE.md`). No model names in the commit message body.
 7. Report in a few lines: published or not and why, items with their source count, what was dropped, and new sites the writer wanted.
 
-A correction: an item found wrong (Merijn says so, or the "Snap ik niet" report) is corrected or taken out at once, with a new `CACHE`. Keep the other ids as they are: what he read hangs on them.
+## When an item turns out to be wrong
+
+Merijn says so, or `node scripts/unclear-queue.mjs` shows "Check news item". Do this at once, not next week, with a new `CACHE` and `VERSION`:
+
+- **It can be put right:** correct the text, sources and `asOf` in the pack, in both languages, and add `corrected: { on: 'YYYY-MM-DD', what: { nl, en } }` to the item: one line on what was wrong (3 to 30 words). He sees it in the list and on the card. A fresh agent checks the correction against its sources.
+- **It cannot:** take the item out and add `withdrawn: [{ id, on, what: { nl, en } }]` to the pack. Whoever read it is told once more in the list. A pack may then hold fewer than eight items.
+- **The whole pack is wrong:** take its line out of the index, its file and its `SHELL` entry.
+- Set the pack's `expires` (and the index) to the latest item left. Other ids stay as they are and are never used again: what he read hangs on them.
+
+A phone with a connection shows it the next time he opens "Wereld nu", at most an hour later when the app was already open, plus about ten minutes for the site itself. A phone without a connection keeps the old text until it is online again, or until the item expires.
