@@ -7,7 +7,7 @@ import { renderQuiz } from './quiz.js';
 import { renderFlashQuiz } from './flashquiz.js';
 import { flipTo, autoGrow } from './flashcard.js';
 import { celebration, ledByResult, goalRing } from './flairui.js';
-import { applyLesson, applyPart, applyTopUp, lessonCards, seriesOf, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, listRuns, glossary } from '../core/course.js';
+import { applyLesson, applyPart, applyTopUp, lessonCards, seriesOf, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, newQuestions, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, listRuns, glossary } from '../core/course.js';
 import { metaOf, placeOf, loadOpeners, loadPictures } from '../content/courses/index.js';
 import { pictureSvg } from './picture.js';
 import { chartFigure } from './chart.js';
@@ -269,8 +269,16 @@ export function renderLesson(app, params, root) {
     const place = placeOf(lesson.id);
     const placeText = place ? placeLabel(t, app.lang, lesson.id) : '';
     const doneSet = () => new Set(partIds.filter((id) => partDone(lessonsNow(), lesson.id, id)));
+    // A passed lesson with questions he never did says so on its first card (and on the reel's trail). Read only.
+    const grownLine = () => {
+      const n = newQuestions(app.state, subject, lesson);
+      return n ? h('p', { class: 'lesson-grown muted small' }, t('lessonGrown', n)) : null;
+    };
+    const spot = () => [finished, p, block, pre, pi, stage, item].join();
+    let firstSpot = null;
     const show = (...nodes) => main.replaceChildren(...[
       placeText ? h('p', { class: 'lesson-place muted small' }, placeText) : null,
+      (firstSpot ??= spot()) === spot() ? grownLine() : null,
       parts ? partBar(t, parts, doneSet(), finished ? null : pi, goPart) : stepIndicator(t, phases, finished ? 'done' : phases[p], jump), ...nodes].filter(Boolean));
 
     // Micro lessons: where each button leads.
@@ -299,8 +307,26 @@ export function renderLesson(app, params, root) {
       return [...(part.teach || []).map((text, k) => ({ kind: 'teach', g: starts[i] + k, k, text })), ...(part.voice ? [{ kind: 'voice' }] : []), ...(part.example ? [{ kind: 'example' }] : [])];
     }
 
+    // As on the reel: after a step the new card takes focus, so a screen reader reads it and the keys go on from
+    // there (the button that had it is gone). Not on the first draw: the screen's title has focus then.
+    let stepped = false;
+    function land() {
+      const card = main.querySelector('.lesson-done') || main.querySelector('.card'); // the end screen holds cards of its own
+      if (!card || typeof card.focus !== 'function') return;
+      // Its name, or a screen reader has nothing to say on arriving: the end's title, the question, else the micro lesson.
+      const own = card.querySelector('.view-title') || card.querySelector('.quiz-q');
+      card.setAttribute('aria-label', own ? own.textContent : parts ? t('partOfTitle', pi + 1, parts.length, parts[pi].title) : lesson.title);
+      card.setAttribute('tabindex', '-1');
+      card.focus({ preventScroll: true });
+    }
+
     function draw() {
       if (reelMode) { drawReel(); return; }
+      drawStep();
+      if (stepped) land();
+      stepped = true;
+    }
+    function drawStep() {
       closeFilms(); // a film never plays on under another step
       if (voiceLive) { voiceLive.cleanup(); voiceLive = null; }
       const phase = parts ? (stage === 'pre' ? 'pre' : 'part') : phases[p];
@@ -536,6 +562,7 @@ export function renderLesson(app, params, root) {
       const pending = rec.passed ? seriesOf(rec, charted(lessonCards(lesson, { earlier: earlierOf(lesson, mod) }))).length : 0;
       const model = trailModel(app.state, meta, lesson, { filmMain: filmIsMain(lesson), pending });
       main.replaceChildren(...[placeText ? h('p', { class: 'lesson-place muted small' }, placeText) : null,
+        grownLine(),
         lessonTrail(app, { lesson, model, onStart: (card) => openReel(card) })].filter(Boolean));
     }
 
@@ -996,7 +1023,7 @@ export function renderLesson(app, params, root) {
     // The end of a lesson is the view (look Task 5): the mountain, the gist, one button on.
     // The celebration's own Ken figure gives way to the wolf in the picture (one Ken, one bubble
     // at most); a medal's bubble stays. Plan, guess, explain back, situation and say-it sit behind More.
-    function done(res) { main.replaceChildren(doneView(res)); }
+    function done(res) { main.replaceChildren(doneView(res)); window.scrollTo(0, 0); land(); } // the answers were scrolled down
     function doneView(res, run = null) {
       finished = true;
       const minimal = reelMode && run !== null; // the deck's lighter end screen: the run's XP, one medal line at most
@@ -1052,7 +1079,7 @@ export function renderLesson(app, params, root) {
       window.scrollTo(0, 0);
       const nodes = openerCard(app, {
         subject, level: place.level, text,
-        onBegin: () => { app.setState(markLevelSeen(app.state, subject, topicKey, place.level)); draw(); },
+        onBegin: () => { app.setState(markLevelSeen(app.state, subject, topicKey, place.level)); stepped = true; draw(); },
       });
       main.replaceChildren(...(placeText ? [h('p', { class: 'lesson-place muted small' }, placeText)] : []), ...nodes);
       const heading = main.querySelector('.opener-title');

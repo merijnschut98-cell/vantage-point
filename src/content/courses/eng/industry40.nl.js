@@ -109,6 +109,7 @@ export default {
       "said": "Wat de data-analist zegt: “Elk veld is ingevuld, dus de data zijn volledig. Of ze kloppen is een tweede vraag.”",
       "recall": [
         {
+          hint: 'Lees de naam van de dimensie: volledigheid. Wat zou een helemaal volledig veld scoren, en hoe ver zit dit veld daarvan af?',
           "q": "In een maand zijn 2.400 stops geregistreerd en bij 312 daarvan staat geen stopreden. Welke bewering over de volledigheid van het redenveld klopt?",
           "why": "Volledigheid is het aandeel records dat slaagt: 2.088 van de 2.400 hebben een reden, zo’n 87%. De 13% is het gat, niet de volledigheid.",
           "options": [
@@ -131,6 +132,7 @@ export default {
           "why": "Een negatieve cyclustijd valt buiten het toegestane bereik, dus hij is ongeldig; een regel vangt hem af zonder dat iemand hoeft te kijken."
         },
         {
+          hint: 'Neem een ingetypte stilstand van 45 minuten. Wat kan een regel op het scherm daaraan controleren, en wat niet?',
           "q": "Waarom is juistheid de lastigste dimensie om te controleren?",
           "options": [
             "Een foute waarde lijkt vaak geldig; alleen de praktijk toont het",
@@ -363,6 +365,7 @@ export default {
           "why": "De machine legt elke stop en de duur vast, dus in het totaal zitten ze allemaal. De reden is mensenwerk en wordt hier pas boven de ingestelde duur gevraagd. Kortere stops zitten wel in het totaal maar hebben geen reden, dus de grafiek per reden laat minder zien."
         },
         {
+          hint: 'Er komen kale getallen binnen van een machine die je niet kent. Wat wil je geregeld hebben voordat een ander systeem ermee werkt?',
           "q": "Wat voegt OPC UA toe ten opzichte van een kale lijst waarden?",
           "options": [
             "Een hogere samplesnelheid dan andere industriële protocollen",
@@ -374,6 +377,7 @@ export default {
           "why": "OPC UA beschrijft wat elke waarde betekent en beveiligt de verbinding; kaal registers uitlezen doet dat niet."
         },
         {
+          hint: 'Denk aan een draaiend wiel op film: te weinig beelden en het lijkt stil te staan. Hoeveel metingen per golf heb je minimaal nodig?',
           "q": "Je wilt trillingen tot 1 kHz zien op een reductor. Welke samplefrequentie heb je nodig?",
           "options": [
             "Zo’n 1 sample per seconde",
@@ -610,6 +614,7 @@ export default {
           "why": "Als mensen hun reden niet snel vinden, kiezen ze “overig”; pas de lijst samen met de operators aan."
         },
         {
+          hint: 'De norm moet laten zien wat de machine echt kan. Waar haal je dat vandaan: uit wensen, gemiddelden of iets anders?',
           "q": "Waar hoort de ideale cyclustijd in het MES vandaan te komen?",
           "options": [
             "Het typeplaatje of de best aangetoonde machinesnelheid",
@@ -829,6 +834,7 @@ export default {
           "answer": "Minder dan de zwakste losse controle doorlaat"
         },
         {
+          hint: 'Hij kijkt naar een cijfer in het rapport en twijfelt. Wat zou hij over de data erachter willen weten?',
           "q": "Een manager twijfelt of hij een Power BI-rapport kan vertrouwen. Wat laat de scorekaart datakwaliteit hem zien?",
           "options": [
             "De slagingspercentages van de regels, bij het rapport",
@@ -1068,6 +1074,7 @@ export default {
           "why": "Slechte omstellingen veroorzaken later afkeur, dus dit getal beweegt vóór de afkeur. De andere melden resultaten achteraf."
         },
         {
+          hint: 'Tel in gedachten alle inkt op de grafiek en kijk welk aandeel iets vertelt. Hoe krijg je dat aandeel omhoog?',
           "q": "Wat betekent de data-inktratio van een grafiek verhogen?",
           "options": [
             "Meer reeksen toevoegen zodat er meer data in passen",
@@ -1079,6 +1086,7 @@ export default {
           "why": "Het idee van Tufte: hoe meer van de inkt data toont, hoe makkelijker de grafiek te lezen is."
         },
         {
+          hint: 'Denk aan het dashboard in een auto. Hoe lang kijk je ernaar terwijl je rijdt, en waarom?',
           "q": "Waar is een dashboard volgens Few vooral voor?",
           "options": [
             "Data diepgaand verkennen om nieuwe oorzaken van verlies te vinden",
@@ -1289,6 +1297,7 @@ export default {
           "answer": "De totale productieve tijd delen door de totale geplande tijd"
         },
         {
+          hint: 'Denk aan het moment waarop elk van de twee zijn waarde krijgt. Komt jouw klik in het rapport daarvoor of daarna?',
           "q": "Wat is het verschil tussen een meting en een berekende kolom in Power BI?",
           "options": [
             "Een meting volgt het filter; een kolom ligt per rij vast",
@@ -1858,7 +1867,7 @@ export default {
         },
         {
           "term": "Escalatie",
-          "def": "Een alert doorzetten naar het volgende niveau als de eerste eigenaar niet op tijd reageert."
+          "def": "Een alert of probleem doorzetten naar het volgende niveau als het eerste niet op tijd reageert of het niet kan oplossen."
         },
         {
           "term": "Alertprecisie",
@@ -2220,6 +2229,7 @@ export default {
           "answer": "De nieuwste data komen van de export van 23:00, 11 uur oud"
         },
         {
+          hint: 'Let op de volgorde van de letters. Wat is er bij elk van de twee al met de data gebeurd op het moment van opslaan?',
           "q": "Wat is het grootste voordeel van ELT boven ETL?",
           "options": [
             "Het heeft geen opslag nodig, want data blijven in de bron",
@@ -2456,6 +2466,7 @@ export default {
           "why": "De eigenaar is verantwoordelijk, de technisch databeheerder draait de systemen, de steward doet de dagelijkse zorg."
         },
         {
+          hint: 'Bedenk wat er allemaal mis kan gaan tussen maker en gebruiker. Waar wil je vooraf een afspraak over?',
           "q": "Maker en gebruikers van een dataset spreken een datacontract af. Wat leggen ze daarin vast?",
           "options": [
             "De prijs die gebruikers per rapport aan de IT-afdeling betalen",
@@ -2909,6 +2920,7 @@ export default {
       "said": "Wat de data scientist zegt: “Zevenennegentig procent op de trainingsdata zegt niks. Laat me vorige maand zien.”",
       "recall": [
         {
+          hint: 'Een leerling die de examenvragen al kent, scoort hoog. Hoe voorkom je dat bij een model?',
           "q": "Een analist houdt een vijfde van 2.400 batchrecords apart als testset en traint het model op de rest. Waar is de testset voor?",
           "why": "Records die het model nooit zag laten zien wat je op nieuwe data mag verwachten. Had het erop getraind, dan zou de score alleen laten zien hoe goed het ze onthield.",
           "options": [
@@ -2920,6 +2932,7 @@ export default {
           "answer": "Om een eerlijke score te geven op data die het model nooit zag"
         },
         {
+          hint: 'Vergelijk oefenen met een antwoordenboek met zelf een berg spullen op stapels leggen. Wat krijgt het model in elk van die twee mee?',
           "q": "Wat is het verschil tussen gesuperviseerd en ongesuperviseerd leren?",
           "options": [
             "Gesuperviseerd gebruikt labels; ongesuperviseerd niet",
@@ -3153,6 +3166,7 @@ export default {
           "why": "Precisie gaat over de meldingen: die klopten, dus die is goed. De detectiegraad gaat over de echte storingen: meerdere zijn niet gemeld, dus die schiet tekort. Een model kan elke keer gelijk hebben als het iets zegt en toch te vaak zwijgen."
         },
         {
+          hint: 'Denk aan een nachtwaker die nog nooit een inbraak heeft gezien. Hoe merkt hij toch dat er iets niet klopt?',
           "q": "Waarom past anomaliedetectie bij fabrieken waar storingen zeldzaam zijn?",
           "options": [
             "Het heeft een grote set oude storingen nodig om van te kunnen leren",
@@ -3399,6 +3413,7 @@ export default {
           "answer": "De meeste zijn goede stuks, want goede stuks zijn veel talrijker dan slechte"
         },
         {
+          hint: 'Vaste regels werken als je goed en fout precies kunt opschrijven. Bij welke taak lukt dat?',
           "q": "Een fabriek wil een inspectietaak automatiseren. Welke taak past beter bij regelgebaseerde vision dan bij AI?",
           "options": [
             "Checken of een boringdiameter binnen de tolerantie valt",
@@ -3421,6 +3436,7 @@ export default {
           "why": "Bij lage foutpercentages verstopt nauwkeurigheid hoeveel fouten erdoor glippen; je hebt escape en onterechte afkeur apart nodig."
         },
         {
+          hint: 'Je wilt het op de echte lijn proberen, maar vertrouwt het nog niet. Wat vraagt elk van die twee van de opstelling?',
           "q": "Een leverancier stelt voor het visionsysteem eerst in shadow mode op de lijn te laten draaien. Wat gebeurt er dan met zijn oordelen?",
           "options": [
             "Hij wordt ’s nachts getest, als de lijn langzaam loopt",
@@ -3651,6 +3667,7 @@ export default {
           "why": "Een volle band na de kartonneermachine betekent dat hij zijn pakjes niet kwijt kan: hij is geblokkeerd, en de oorzaak ligt verderop, hier bij de dozeninpakker. Een machine die niets aangevoerd krijgt is het omgekeerde geval: die wacht omdat er niets aankomt."
         },
         {
+          hint: 'Een spreadsheet rekent met gemiddelden. Wanneer doet de werkelijkheid iets heel anders dan het gemiddelde?',
           "q": "Wanneer voegt een discrete-event-simulatie het meest toe ten opzichte van een spreadsheet?",
           "options": [
             "Als de lijn één machine heeft die op vaste snelheid draait",
@@ -3673,6 +3690,7 @@ export default {
           "why": "Validatie tegen de huidige werkelijkheid, binnen een paar procent, is de basis om wat-als-scenario’s te vertrouwen."
         },
         {
+          hint: 'Virtueel betekent: nog zonder het echte ding. Wat moet er bij inbedrijfstelling getest worden?',
           "q": "Een lijnbouwer past virtuele inbedrijfstelling toe voor de nieuwe lijn. Wat doet het team dan voordat de machines er staan?",
           "options": [
             "De oplevering aan de klant op afstand laten aftekenen, via video",

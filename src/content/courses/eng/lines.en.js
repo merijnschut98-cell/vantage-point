@@ -9,6 +9,7 @@ export default {
       title: 'Reading a line: stations, cycle time and transport',
       pre: [
         {
+          hint: 'Follow one product along the line in your head. What happens at the spot where it pauses?',
           q: 'On an assembly line, what is a station?',
           options: ['The conveyor that carries products to the next station', 'The lamp column on a machine', 'A workplace where one fixed part of the work is done', 'The time one product needs'],
           answer: 'A workplace where one fixed part of the work is done',
@@ -274,6 +275,7 @@ export default {
           why: 'You stop bad products before you add more value or close them up for good.',
         },
         {
+          hint: 'Picture yourself working on such a line. What makes you finish in time, even if you would like a bit longer?',
           q: 'In a paced line (a line that moves at one fixed rhythm), what sets the rhythm?',
           options: ['The conveyor, moving at takt', 'The pace of the operators at the stations', 'The slowest supplier', 'The end-of-line test'],
           answer: 'The conveyor, moving at takt',
@@ -324,7 +326,7 @@ export default {
         },
         {
           term: 'Cell',
-          def: 'A compact group of machines, often U-shaped, run by a few operators who walk with the work.',
+          def: 'A compact group of machines that belong together, often U-shaped and run by a few operators who walk with the work. With robots: the workplace of one or more robots and what goes with them, often behind a fence.',
         },
         {
           term: 'Buffer',
@@ -516,6 +518,7 @@ export default {
       title: 'Line simulation, Little’s law and ramp-up',
       pre: [
         {
+          hint: 'Imagine the line stops right now and you have to count the WIP. Where would you walk, and where not?',
           q: 'What does WIP (work in progress) mean on a line?',
           options: ['The products shipped last week', 'The products in the warehouse waiting for the customer', 'The products rejected at the end of the line', 'The products inside the line, in stations and buffers'],
           answer: 'The products inside the line, in stations and buffers',
@@ -606,12 +609,14 @@ export default {
       said: 'What engineers say: “Garbage in, garbage out: with average stop times every simulation looks great.” They mean the stop data decide the answer.',
       recall: [
         {
+          hint: 'Think of a queue at a till: how many people are in it is tied to two other things. Which ones?',
           q: 'Which three measures does Little’s law connect on a stable line?',
           options: ['The products in the line, the output and the time in the line', 'The takt, the cycle time and the number of stations', 'The buffer size, the stop length and the output', 'The output, the availability and the quality of the whole line'],
           answer: 'The products in the line, the output and the time in the line',
           why: 'Little’s law says the products inside the line equal the output times the time a product spends in the line, so any two of them fix the third.',
         },
         {
+          hint: 'The plan already has a target for output. What can a second figure tell that the count alone cannot?',
           q: 'A new line is planned with weekly targets for output and for OEE during its ramp-up. What does OEE show in that plan?',
           options: ['The number of stops per hour at the stations of the line', 'The share of the ideal output that the line really makes', 'The time a station needs to finish one product on the line', 'The cost of a product made on the line'],
           answer: 'The share of the ideal output that the line really makes',
@@ -787,12 +792,14 @@ export default {
           why: 'In manual mode a person stands next to the robot; a low speed gives time to react.',
         },
         {
+          hint: 'Picture a robot welding along an edge or picking something up. Which small spot has to arrive in exactly the right place?',
           q: 'What is the tool centre point (TCP)?',
           options: ['The working tip of the tool, which the program positions', 'The middle of the robot base, the point where the arm is bolted down', 'The controller cabinet next to the cell', 'The emergency stop on the pendant cable'],
           answer: 'The working tip of the tool, which the program positions',
           why: 'Every taught position is a position of the TCP.',
         },
         {
+          hint: 'A setter is close to the robot, gets a fright and lets go of the switch. As its maker, what would you want then?',
           q: 'A setter lets go of the enabling switch on the teach pendant. What does the robot do?',
           options: ['It keeps moving at the speed set on the pendant', 'It stops moving right away', 'It returns to its start position', 'It switches to automatic mode'],
           answer: 'It stops moving right away',
@@ -851,7 +858,7 @@ export default {
       terms: [
         {
           term: 'Axis',
-          def: 'One turning joint of a robot; most industrial robots have six.',
+          def: 'One movement with its own motor: on a robot one turning joint (most industrial robots have six), on a machine a drive that moves something to a set position.',
         },
         {
           term: 'Gripper',
@@ -1213,6 +1220,7 @@ export default {
       title: 'Vision, offline programming and when a cobot fits',
       pre: [
         {
+          hint: 'Suppose the cobot does run into someone. What decides whether that person gets hurt?',
           q: 'A cobot works next to people without a fence. What usually limits its speed?',
           options: ['The force and pressure it may exert on a person in a crash', 'The length of the cable between the robot and the cell', 'The speed of the conveyor that brings the parts', 'The size of the camera lens that hangs above the belt'],
           answer: 'The force and pressure it may exert on a person in a crash',
@@ -1473,6 +1481,7 @@ export default {
           why: 'A tiny chance per product becomes a stream of faulty products when the task repeats hundreds of times a day, counted in ppm.',
         },
         {
+          hint: 'Think of someone picking the wrong screw, and of the pump that then comes off the line. Which word fits which?',
           q: 'What is the difference between a mistake and a defect?',
           options: ['A mistake is the human action, a defect the faulty product', 'They mean the same thing in a factory', 'A defect is caused by a machine, a mistake by a person on the line', 'A mistake is found by the customer, a defect by the operator'],
           answer: 'A mistake is the human action, a defect the faulty product',
@@ -1679,6 +1688,7 @@ export default {
           why: 'False alarms destroy trust, and people find a way around the check.',
         },
         {
+          hint: 'Think of your own body: your eyes see something, but what makes your hand stop? Look for the same split in the station.',
           q: 'What do the sensors in the station do with what they see?',
           options: ['They stop the machine by themselves without a controller', 'They send a signal to the PLC, which decides', 'They store the data until the end of the shift', 'They adjust the screw order on the screen'],
           answer: 'They send a signal to the PLC, which decides',
@@ -1735,7 +1745,7 @@ export default {
         },
         {
           term: 'Interlock',
-          def: 'A rule in the PLC that blocks the next step until all checks are OK.',
+          def: 'A block that holds the next step until all is OK: a rule in the PLC, or a switch on a guard door that stops the dangerous motion when the door opens.',
         },
         {
           term: 'False reject',
@@ -1852,6 +1862,7 @@ export default {
           why: 'A capacitive sensor reacts to non-metals too, also through a plastic wall.',
         },
         {
+          hint: 'A presence sensor only says whether something is there. What more can you read if you measure during the whole pressing stroke?',
           q: 'Which extra does force-displacement monitoring on a press give compared with a presence sensor?',
           options: ['It is cheaper than a presence sensor on the press', 'It judges the joint itself from the force curve', 'It works without a PLC in the control', 'It replaces the fixture that positions the part'],
           answer: 'It judges the joint itself from the force curve',
@@ -1937,6 +1948,7 @@ export default {
       title: 'Error-proofing as a strategy: PFMEA, escapes and daily checks',
       pre: [
         {
+          hint: 'Ppm only says how often. What matters is where you count: follow a faulty part and note where it can be caught.',
           q: 'A plant reports escapes of 5 ppm. What does that figure count?',
           options: ['Defective parts per million made in the plant overall', 'Defective parts per million that reach the customer', 'Parts per million that inspection rejects', 'Parts per million that are reworked'],
           answer: 'Defective parts per million that reach the customer',
@@ -2027,6 +2039,7 @@ export default {
       said: 'What quality engineers say: “Did the red rabbit run this morning?” If nobody knows, the poka-yoke may not be checking anything.',
       recall: [
         {
+          hint: 'A customer only gets a faulty product when two things go wrong one after the other. Which two?',
           q: 'Escapes are the defects that reach the customer. What do they depend on?',
           options: ['The number of inspectors looking at the product', 'The severity score of the failure mode', 'The defects made and the share a check misses', 'The number of poka-yokes on the line'],
           answer: 'The defects made and the share a check misses',
@@ -2217,6 +2230,7 @@ export default {
           why: 'Every minute of changeover is a minute without output, so the shift makes fewer products.',
         },
         {
+          hint: 'Look from the side of the output, not from the side of the mechanic. Which moments count there?',
           q: 'Where does a changeover start and end?',
           options: ['From stopping the line until you press start again at the panel', 'The time it takes to swap the tools on the stopped line, without adjusting', 'From the last good product of one variant to the first good one of the next', 'From the release of the order to the shipment of the product'],
           answer: 'From the last good product of one variant to the first good one of the next',
@@ -2305,6 +2319,7 @@ export default {
       title: 'Changeover on an automated line: recipes, change parts and SMED',
       pre: [
         {
+          hint: 'Swapping parts is often planned to go quickly. What still has to happen afterwards before production really runs?',
           q: 'On an automated line, which part of a changeover often takes the longest?',
           options: ['Selecting the new variant on the screen and confirming the order', 'Walking to the line with the order list', 'Printing new labels', 'Adjusting and running trial products until a good one'],
           answer: 'Adjusting and running trial products until a good one',
@@ -2383,6 +2398,7 @@ export default {
           why: 'SMED shortens the stop by doing in advance whatever can be done while the line runs.',
         },
         {
+          hint: 'Think of cooking: what has to be the same every time for a dish to come out the same? Translate that to a machine.',
           q: 'What is a recipe on an automated line?',
           options: ['A work instruction on paper', 'A stored set of machine settings per variant of the line', 'The bill of materials with the parts of the variant', 'The order list for the day'],
           answer: 'A stored set of machine settings per variant of the line',
@@ -2589,6 +2605,7 @@ export default {
           why: 'The operator has to handle each cycle as it comes, not the average.',
         },
         {
+          hint: 'Look at what happens at a station when several products with a lot of extra work arrive close together.',
           q: 'Which problem does a sequencing rule like “at most 1 in 3 with option X” help to prevent at the stations?',
           options: [
             'It spreads heavy work so stations can recover',
@@ -2783,12 +2800,14 @@ export default {
           why: 'A heavy cycle gives away time that light cycles win back, so enough light ones have to follow.',
         },
         {
+          hint: 'If a machine can handle any variant without losing time, which limit on the build order disappears?',
           q: 'Which sequence does flexible automation make possible on a line with many variants?',
           options: ['Bigger batches per variant', 'A longer frozen sequence of the variants in the shift', 'A fully mixed sequence without changeovers', 'Fewer variants in the mix'],
           answer: 'A fully mixed sequence without changeovers',
           why: 'When every station builds any variant without a changeover, the sequence can be fully mixed.',
         },
         {
+          hint: 'Compare a day with big blocks of one type with a day where the types alternate. What does a station notice?',
           q: 'Which gain does heijunka bring at the stations and at the suppliers of the line?',
           options: ['More finished stock per variant in the warehouse of the plant', 'A longer takt for the stations', 'Bigger batches of the variants', 'A steady mix of heavy and light work at the stations'],
           answer: 'A steady mix of heavy and light work at the stations',
@@ -2853,6 +2872,7 @@ export default {
       title: 'PLC, sensors and actuators: how a machine thinks',
       pre: [
         {
+          hint: 'The word has to do with action. Which of the four is at the receiving end of a command, not the sending end?',
           q: 'On a machine, which of these is an actuator?',
           options: ['A pneumatic cylinder', 'A photoelectric sensor', 'A push button', 'A camera'],
           answer: 'A pneumatic cylinder',
@@ -2937,6 +2957,7 @@ export default {
           why: 'Sensors bring information in; valves, motors and lamps are outputs.',
         },
         {
+          hint: 'HMI stands for human-machine interface. What can you do while you stand in front of the machine with the cabinet closed?',
           q: 'What does the HMI let an operator do?',
           options: ['Rewire the sensors of the machine in the cabinet', 'Replace the PLC when it fails', 'Measure the parts that pass', 'See the machine state and alarms and pick recipes'],
           answer: 'See the machine state and alarms and pick recipes',
@@ -3019,6 +3040,7 @@ export default {
       title: 'Machine safety: emergency stop, guarding and the rules',
       pre: [
         {
+          hint: 'Suppose someone is still inside the machine while another person pulls the button out. What is safe then?',
           q: 'An operator presses an emergency stop and then pulls the button out again. What should the machine do?',
           options: ['Restart by itself where it stopped', 'Restart by itself after 10 seconds without a reset', 'Stay stopped until someone resets and starts it', 'Run on at low speed until released'],
           answer: 'Stay stopped until someone resets and starts it',
@@ -3102,6 +3124,7 @@ export default {
       said: 'What safety engineers say: “Which PL did the risk assessment ask for, and what did you build?” Required and built must match.',
       recall: [
         {
+          hint: 'PL stands for performance level. Which notation would carry that abbreviation, and is more reliability further along it or nearer the start?',
           q: 'Which range describes the performance levels of ISO 13849-1?',
           options: ['PL 1 to PL 5, with 1 the highest', 'Class A to class C', 'Level 0 to level 10, with 10 the highest', 'PL a to PL e, with e the highest'],
           answer: 'PL a to PL e, with e the highest',
@@ -3293,12 +3316,14 @@ export default {
           why: 'Blocked means the next station or buffer is full, so it has to hold its part.',
         },
         {
+          hint: 'Picture the stations just before and just after the real bottleneck. What are they often doing, and how does the bottleneck differ from them?',
           q: 'A line misses its output and nobody knows why. Which pattern in the machine state data points to the hidden bottleneck?',
           options: ['Highest running time, rarely starved or blocked', 'A lot of starved time', 'The lowest speed on the datasheet of the supplier', 'The most planned maintenance'],
           answer: 'Highest running time, rarely starved or blocked',
           why: 'The bottleneck is always working; the others wait on it.',
         },
         {
+          hint: 'Watch one such stop from start to end in your head. Who notices it, and what happens next?',
           q: 'An automated line shows few stops, but its output stays low. Why are micro-stops often missed?',
           options: [
             'Operators log them as long breakdowns in the stop book',
@@ -3464,6 +3489,7 @@ export default {
           why: 'Micro-stops repeated often add up to more lost time than a rare, long breakdown.',
         },
         {
+          hint: 'Picture a row of falling dominoes. If you want it not to happen again, which stone do you want to know more about?',
           q: 'After one fault the control reports dozens of alarms in a row. What is a first-out alarm?',
           options: ['The first alarm in a chain, usually the cause', 'The alarm with the most counts', 'The oldest alarm in the log', 'The alarm an operator confirms first on the HMI'],
           answer: 'The first alarm in a chain, usually the cause',
@@ -3639,12 +3665,14 @@ export default {
           why: 'Variation and soft parts make gripping and positioning hard for a machine.',
         },
         {
+          hint: 'A robot maker only delivers the arm. What still has to happen before a working cell stands there, and who does it?',
           q: 'What does an integrator do?',
           options: ['Makes the robot arm', 'Designs, builds and programs the complete cell', 'Runs the cell on the night shift once it is finished', 'Finances the investment'],
           answer: 'Designs, builds and programs the complete cell',
           why: 'The robot maker supplies the arm; the integrator turns it into a working cell.',
         },
         {
+          hint: 'Think of home: which chore have you handed over, and to what? Then look at the feed of the press.',
           q: 'A plant replaces the hand loading of a press with an automatic feed. Is that automation?',
           options: ['No, automation needs a robot arm in the cell', 'No, a press is a machine already', 'Yes, a machine now does work a person did', 'It depends on the brand of the press'],
           answer: 'Yes, a machine now does work a person did',
@@ -3708,6 +3736,7 @@ export default {
       title: 'Payback time: investment, yearly saving and shifts',
       pre: [
         {
+          hint: 'Picture the day the cell is bought: the bank balance drops at once. What does the signer want to know from then on?',
           q: 'What does the payback time of a cell tell you?',
           options: ['How long the cell lasts before it is worn out, in years', 'How much the cell costs per year to run', 'How many operators the cell replaces', 'After how many years the cell has earned back its cost'],
           answer: 'After how many years the cell has earned back its cost',
@@ -4098,6 +4127,7 @@ export default {
           why: 'Reusable robots keep value; product-specific tooling usually does not.',
         },
         {
+          hint: 'A case rests on guesses about price, volume and uptime. What would you want to know about those guesses before you sign?',
           q: 'An analyst runs a sensitivity analysis on an automation case. What does that analysis show?',
           options: ['The exact NPV of the cell', 'How sure the supplier is of its quote', 'How the NPV changes when one assumption changes', 'Which integrator quotes the lowest price for the cell'],
           answer: 'How the NPV changes when one assumption changes',

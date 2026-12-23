@@ -102,7 +102,7 @@ export default {
           q: 'Een transformator zet 10 kV om naar 400 V en draait op vollast. Hoe verhouden de stromen aan beide kanten zich?',
           options: ['De 400 V-kant voert zo’n 25 keer de stroom van de 10 kV-kant', 'Beide kanten voeren dezelfde stroom, de spanning verschilt', 'De 10 kV-kant voert zo’n 25 keer de stroom van de 400 V-kant', 'De 400 V-kant voert zo’n 625 keer de stroom, omdat de verhouding gekwadrateerd wordt'],
           answer: 'De 400 V-kant voert zo’n 25 keer de stroom van de 10 kV-kant',
-          hint: 'Het vermogen blijft bijna gelijk, dus een lagere spanning betekent evenredig meer stroom.',
+          hint: 'Vermogen is spanning maal stroom, en tussen de twee kanten gaat er bijna niets van verloren. Begin daar.',
           why: 'Het vermogen blijft bijna gelijk, dus een spanning die 25 keer lager is geeft een stroom die zo’n 25 keer hoger is: ruwweg 577 A op 400 V voor een transformator van 400 kVA, tegen ongeveer 23 A op 10 kV.',
         },
         {
@@ -114,6 +114,7 @@ export default {
         },
         {
           q: 'Wat betekent ONAN?',
+          hint: 'Lees het als twee paren letters: het eerste paar gaat over wat in de tank zit, het tweede over wat erbuiten is.',
           options: ['Olie rondgepompt, lucht met ventilatoren over de ribben', 'Oil natural, air natural: geen pompen of ventilatoren', 'Helemaal geen olie: een droge transformator met luchtkoeling', 'De code van een aftakschakelaar die onder belasting werkt'],
           answer: 'Oil natural, air natural: geen pompen of ventilatoren',
           why: 'Warme olie stijgt vanzelf op en koelt af in de koelribben; geen pompen, geen ventilatoren.',
@@ -273,7 +274,7 @@ export default {
           q: 'Een station krijgt een transformator van 1.000 kVA in plaats van 400 kVA, allebei op 400 V. Wat verandert er voor het LS-rek?',
           options: ['De LS-stroom is zo’n tweeënhalf keer zo hoog, dus kabels en zekeringen moeten meer aankunnen', 'Niets, want het rek wordt gekozen aan de MS-kant van het station', 'De LS-spanning is tweeënhalf keer zo hoog, want het vermogen is groter', 'Het rek voert minder stroom, omdat het vermogen over meer straatkabels wordt verdeeld'],
           answer: 'De LS-stroom is zo’n tweeënhalf keer zo hoog, dus kabels en zekeringen moeten meer aankunnen',
-          hint: 'Zelfde spanning, meer vermogen: de stroom stijgt evenredig met het vermogen.',
+          hint: 'De spanning blijft 400 V. Vraag je af wat er dan anders moet zijn om meer vermogen door te laten.',
           why: 'Bij dezelfde spanning volgt de stroom het vermogen: 1.000 kVA geeft zo’n 1.440 A aan de LS-kant, ruim twee keer zoveel als een transformator van 400 kVA (zo’n 577 A).',
         },
         {
@@ -443,7 +444,7 @@ export default {
           q: 'Een Tier 2-transformator van 400 kVA heeft 0,387 kW nullastverlies. Welke uitspraak over zijn kernverlies in een jaar klopt?',
           options: ['Het is nul in een station zonder belasting', 'Het is een paar honderd kWh, omdat de kern vooral bij de avondpiek verliest', 'Het is enkele duizenden kWh, omdat de kern 8.760 uur per jaar verliest', 'Het halveert in de zomer, als de belasting lager is'],
           answer: 'Het is enkele duizenden kWh, omdat de kern 8.760 uur per jaar verliest',
-          hint: 'De kern verliest energie zolang de transformator onder spanning staat.',
+          hint: 'Tel de uren in een jaar, en vraag je af in hoeveel daarvan dit verlies loopt.',
           why: 'Nullastverlies loopt 8.760 uur per jaar, wat de belasting ook is: 0,387 kW geeft zo’n 3.390 kWh per jaar.',
         },
         {
@@ -454,6 +455,7 @@ export default {
         },
         {
           q: 'Een inkoper vergelijkt twee offertes met verlieskapitalisatie en ziet in de formule een A-waarde staan. Waar staat die A-waarde voor?',
+          hint: 'De inkoper wil één bedrag om twee offertes te vergelijken. Wat kost elke transformator hem nog naast de aankoopprijs?',
           options: ['De prijs van één kW transformatorvermogen', 'De waarde vandaag van één kW nullastverlies over de levensduur', 'De jaarlijkse onderhoudskosten van één kW transformatorvermogen', 'De boete per kW die een leverancier boven de Ecodesigngrens betaalt'],
           answer: 'De waarde vandaag van één kW nullastverlies over de levensduur',
           why: 'A prijst een kilowatt die het hele jaar en de hele levensduur verloren gaat, teruggerekend naar vandaag; B doet hetzelfde voor belastingverliezen, bij de gemiddelde belasting.',
@@ -607,7 +609,7 @@ export default {
           q: 'Welke twee dingen bepalen hoeveel de spanning verandert over een stuk LS-kabel?',
           options: ['Het aantal woningen en het type omvormer', 'Het vermogen van de transformator en het aantal aftakkingen', 'De leeftijd van de kabel en het type isolatie', 'De stroom en de weerstand van dat stuk'],
           answer: 'De stroom en de weerstand van dat stuk',
-          hint: 'Denk aan stroom maal weerstand.',
+          hint: 'Stel je water in een lange, dunne slang voor: waardoor zakt de druk aan het eind?',
           why: 'De spanningsverandering langs een geleider is stroom maal weerstand: meer stroom, of een langere en dunnere kabel, geeft een grotere daling of stijging.',
         },
         {
@@ -943,7 +945,7 @@ export default {
           q: 'Een transformator draait een paar uur per dag op een hotspot ruim boven 98 °C en de rest van de dag ruim eronder. Hoe beoordeel je die dag?',
           options: ['Lees de topolietemperatuur om twaalf uur af en gebruik die voor de dag', 'Neem de hoogste hotspot van de dag en gebruik de verouderingssnelheid daarvan voor de hele dag', 'Neem het gemiddelde van de twee temperaturen en negeer hoe lang de hete periode duurde', 'Tel verouderingssnelheid maal uren per periode op en vergelijk met 24 normale uren'],
           answer: 'Tel verouderingssnelheid maal uren per periode op en vergelijk met 24 normale uren',
-          hint: 'Elke periode telt voor zijn eigen uren.',
+          hint: 'Een heet uur en een koel uur slijten het papier niet even hard. Hoe kom je toch tot één getal voor de hele dag?',
           why: 'De gids telt snelheid × uren per periode op. Een korte hete periode kan betaald worden door een lange koele, dus het dagtotaal kan onder of boven 24 normale uren uitkomen.',
         },
         {
@@ -1121,7 +1123,7 @@ export default {
           q: 'Acetyleen in de olie van een transformator stijgt in twee maanden van 2 naar 8 ppm. Hoe beoordeel je dat?',
           options: ['Als een snelle stijging voor acetyleen, dus actie ook al is het niveau laag', 'Als normaal, want 8 ppm ligt onder het alarmniveau', 'Als een bemonsteringsfout, want niveaus kunnen niet zo snel stijgen', 'Als verouderend papier, want acetyleen komt van cellulose'],
           answer: 'Als een snelle stijging voor acetyleen, dus actie ook al is het niveau laag',
-          hint: 'Denk aan hoe snel het stijgt, niet alleen hoe hoog het is.',
+          hint: 'Eén waarde is een foto, twee waarden zijn een film. Wat vertelt dit paar over de fout?',
           why: 'De toenamesnelheid telt net zo zwaar als het niveau: een verviervoudiging in twee maanden laat een actieve fout zien, en acetyleen wijst op vlambogen.',
         },
         {
@@ -1290,7 +1292,7 @@ export default {
           q: 'Een health index zegt dat twee units even waarschijnlijk binnenkort falen. De ene voedt een ziekenhuis, de andere een paar garages. Wat voeg je toe om te bepalen welke eerst gaat?',
           options: ['Niets: gelijke scores betekenen gelijke prioriteit', 'Een zwaarder gewicht voor leeftijd, zodat de oudste eerst gaat', 'Het type en de fabrikant van beide units in het bestand', 'Het gevolg van een storing: wie zonder stroom komt en wat dat kost'],
           answer: 'Het gevolg van een storing: wie zonder stroom komt en wat dat kost',
-          hint: 'De index zegt hoe waarschijnlijk een storing is, niet wat die kost.',
+          hint: 'De scores zijn gelijk. Kijk naar wat er verschilt tussen de twee plekken.',
           why: 'De index rangschikt hoe waarschijnlijk units falen. Het gevolg, hoeveel klanten of welk ziekenhuis, is een aparte invoer; samen geven ze risico, en dat bepaalt de volgorde.',
         },
         {
@@ -1301,6 +1303,7 @@ export default {
         },
         {
           q: 'Een oude transformator is licht belast; een jongere in een ander station draait elke avond heet. Wat is omwisselen?',
+          hint: 'De twee verschillen in leeftijd en in hoe zwaar ze belast zijn. Hoe zou je dat verschil kunnen benutten?',
           options: ['Beide vervangen door één grotere transformator', 'De oude terugverkopen aan zijn fabrikant', 'Beide stations samen op één gedeelde ring zetten', 'Ze verwisselen zodat de oude koeler draait'],
           answer: 'Ze verwisselen zodat de oude koeler draait',
           why: 'De oude gaat naar de lichte belasting en veroudert langzaam; de jongere neemt de zware belasting over.',
@@ -1460,7 +1463,7 @@ export default {
           q: 'Een MS-kabel van 50 jaar oud wordt opgegraven en heeft met olie gedrenkte papierisolatie onder een loodmantel. Waar dient de loodmantel voor?',
           options: ['Hij houdt vocht uit het met olie gedrenkte papier', 'Hij beschermt de kabel tegen graafmachines en stenen', 'Hij voert stroom mee, net als de geleiders', 'Hij voorkomt dat de olie in koude grond bevriest'],
           answer: 'Hij houdt vocht uit het met olie gedrenkte papier',
-          hint: 'Papier isoleert alleen goed zolang het droog blijft.',
+          hint: 'Bedenk waar de kabel tientallen jaren ligt, en waar het papier binnenin niet tegen kan.',
           why: 'Papier in olie isoleert alleen goed zolang het droog en afgesloten blijft, dus houdt de loodmantel het vocht buiten. Het stalen pantser beschermt tegen beschadiging.',
         },
         {
@@ -1471,6 +1474,7 @@ export default {
         },
         {
           q: 'Waarom zijn overgangsmoffen gevoelig?',
+          hint: 'Vraag je af wat deze mof lastiger te monteren maakt dan een gewone. Het woord overgang helpt je.',
           options: ['Ze voeren meer stroom dan andere moffen', 'Ze verbinden twee verschillende kabeltypes', 'Ze komen vooral voor in oude LS-netten', 'Ze worden in een fabriek gemaakt, niet ter plaatse'],
           answer: 'Ze verbinden twee verschillende kabeltypes',
           why: 'Papierkabel en XLPE aan elkaar maken vraagt andere materialen, extra vakmanschap en zorg.',
@@ -1629,6 +1633,7 @@ export default {
         },
         {
           q: 'Wat doet een stootgenerator bij het zoeken naar een kabelfout?',
+          hint: 'De reflectiemeter heeft een afstand gegeven. Wat is er nog nodig om boven de grond de precieze plek te vinden?',
           options: ['Hij schakelt de klanten om naar de andere helft van de ring', 'Hij meet de lengte van de kabel van begin tot eind', 'Hij laat de fout doorslaan, zodat je hem hoort', 'Hij verlaagt de spanning op de kabel tot de fout verdwijnt'],
           answer: 'Hij laat de fout doorslaan, zodat je hem hoort',
           why: 'Hoogspanningspulsen geven een klap op de foutplek die je met een bodemmicrofoon precies kunt vinden.',
@@ -1670,6 +1675,7 @@ export default {
         },
         {
           q: 'Waarvoor dient het normaal openpunt in een MS-ring?',
+          hint: 'Zie de ring als een lus die op één plek open staat. Wanneer zou het helpen die opening te verplaatsen?',
           options: ['De kortsluitverklikkers kunnen maandelijks getest worden', 'De ring voert in normaal bedrijf twee keer zoveel stroom', 'Na een storing kan het gezonde deel van de andere kant gevoed worden', 'Klanten aan de ring krijgen een hogere spanning'],
           answer: 'Na een storing kan het gezonde deel van de andere kant gevoed worden',
           why: 'De ring is als lus gebouwd maar wordt open bedreven, dus elke helft wordt van één kant gevoed. Na een storing voedt het sluiten van het openpunt het gezonde deel van de andere kant.',
@@ -1807,11 +1813,12 @@ export default {
           q: 'Waarom tellen netbeheerders kabelstoringen per 100 km per jaar, uitgesplitst naar kabeltype, moftype en leeftijd?',
           options: ['Omdat de ACM de eenheid voor kabelstoringen op 100 km vastlegt', 'Omdat een kabelhaspel in de praktijk 100 km kabel bevat', 'Zodat kabeltypes en netten van verschillende lengte te vergelijken zijn', 'Zodat een storing bij het dichtstbijzijnde station wordt geteld'],
           answer: 'Zodat kabeltypes en netten van verschillende lengte te vergelijken zijn',
-          hint: 'Denk aan het vergelijken van een kort en een lang net.',
+          hint: 'Tien storingen: is dat veel? Vraag je af wat je van twee netten moet weten voordat je ze vergelijkt.',
           why: 'Een frequentie per lengte en per jaar maakt bestanden van verschillende grootte vergelijkbaar. Uitgesplitst naar type, moftype en leeftijd laat ze zien welke moftypes steeds weer falen, zodat je een campagne kunt starten.',
         },
         {
           q: 'Een kabelstuk laat bij een test een hoge tan delta zien. Waar wijst dat vooral op?',
+          hint: 'Tan delta meet hoeveel energie verloren gaat in het materiaal tussen geleider en scherm. Wat zou dat verlies verhogen?',
           options: ['Er zit één slechte mof op een bekende plek', 'De isolatie als geheel is nat of aangetast', 'Een eindsluiting is slecht gemonteerd', 'Het kabelstuk is overbelast en wordt te warm'],
           answer: 'De isolatie als geheel is nat of aangetast',
           why: 'Tan delta meet verliezen over de hele isolatie; losse zwakke plekken vind je met PD.',
@@ -1981,17 +1988,19 @@ export default {
           q: 'Een kabel draait op 70% van zijn nominale stroom. Hoe verhoudt zijn temperatuurstijging boven de grond zich tot de stijging bij volle nominale stroom?',
           options: ['Ongeveer 30%, omdat de grond de rest van de warmte opneemt', 'Ongeveer 70%, omdat de stijging met de stroom meegaat', 'Ongeveer de helft, want de stijging volgt het kwadraat van de stroom', 'Gelijk, omdat de grond de temperatuur bepaalt, niet de stroom'],
           answer: 'Ongeveer de helft, want de stijging volgt het kwadraat van de stroom',
-          hint: 'De stijging gaat mee met het kwadraat van de stroom.',
+          hint: 'Haal op hoe de warmte in een geleider van de stroom afhangt, en pas dat toe op 70%.',
           why: 'De temperatuurstijging groeit met het kwadraat van de stroom, en 0,7 in het kwadraat is ongeveer 0,5, dus 70% van de stroom geeft ongeveer de helft van de stijging.',
         },
         {
           q: 'Een zwaar belaste kabel ligt in zand. In een lange droge zomer ontstaat uitdroging rond de kabel. Wat is dat?',
+          hint: 'Het woord is de aanwijzing: wat droogt er uit, en wat op deze plek kan dat doen?',
           options: ['Vocht dat uit de eigen isolatie van de kabel trekt', 'Warmte die vocht van de kabel weg duwt', 'Water dat wegloopt nadat de sleuf is gedicht', 'Olie die uit een oude GPLK-kabel lekt'],
           answer: 'Warmte die vocht van de kabel weg duwt',
           why: 'De uitgedroogde grond geleidt warmte slechter, dus de kabel wordt nog heter.',
         },
         {
           q: 'Een netbeheerder laat naast een zwaar belast MS-tracé een glasvezel voor DTS meelopen. Wat voegt DTS toe aan het tracé?',
+          hint: 'Wat begrenst dit zwaar belaste tracé, en waar erlangs kan dat het ergst zijn?',
           options: ['Elke meter een temperatuurmeting', 'Een meting van partiële ontlading langs het tracé', 'Automatisch afschakelen bij oververhitting', 'Een tweede, parallelle kabel als reserve'],
           answer: 'Elke meter een temperatuurmeting',
           why: 'Een glasvezel langs de kabel meet de temperatuur over de hele lengte, zodat je het echte hete punt kent.',
@@ -2481,7 +2490,7 @@ export default {
           q: 'De levertijd loopt op van 30 naar 52 weken terwijl het weekverbruik gelijk blijft. Wat gebeurt er met het aantal transformatoren dat in bestelling moet staan?',
           options: ['Het daalt, omdat leveranciers bij een lange levertijd beter plannen', 'Het blijft gelijk, omdat het verbruik per week niet verandert', 'Het stijgt in de pas met de levertijd: meer weken verbruik in bestelling', 'Het stijgt met het kwadraat van de levertijd, dus veel sneller'],
           answer: 'Het stijgt in de pas met de levertijd: meer weken verbruik in bestelling',
-          hint: 'De pijplijn bevat evenveel weken verbruik als de levertijd.',
+          hint: 'Zie de bestellingen als een rij vrachtwagens onderweg. Je verbruikt per week evenveel, maar elke wagen rijdt langer.',
           why: 'Het aantal transformatoren in de pijplijn is het weekverbruik maal de levertijd, dus een langere levertijd betekent evenredig meer in bestelling, en eerder bestellen.',
         },
         {
@@ -2663,12 +2672,14 @@ export default {
         },
         {
           q: 'Een netbeheerder wil zijn vervangingsprogramma voor oude stations goedkoper maken door te bundelen. Wat is bundelen in zo’n programma?',
+          hint: 'Zet op een rij wat een klus aan een station kost naast de transformator zelf. Hoe kan een programma daarop besparen?',
           options: ['Transformatoren per tien tegelijk bestellen', 'Vervangen en verzwaren in één en dezelfde klus', 'Stations van één leeftijdsgroep in één jaar vervangen', 'De klanten van een oud station over naburige stations verdelen'],
           answer: 'Vervangen en verzwaren in één en dezelfde klus',
           why: 'Waar een straat verzwaard moet worden, gaat het oude station er in dezelfde klus uit voor een groter: één keer graven, één onderbreking.',
         },
         {
           q: 'Bij een transformator in of naast een gebouw kiest een netbeheerder voor natuurlijke ester in plaats van minerale olie. Waarom?',
+          hint: 'Kijk waar deze transformator staat. Welke risico’s wegen daar zwaarder dan in een weiland ver van gebouwen?',
           options: ['Brandt minder snel en breekt af in de bodem', 'Het is goedkoper dan minerale olie', 'Er is geen stalen tank om de wikkelingen heen nodig', 'Het geleidt warmte slechter dan minerale olie'],
           answer: 'Brandt minder snel en breekt af in de bodem',
           why: 'Het brandpunt ligt boven 300 °C en het breekt af in de bodem, wat brand- en vervuilingsrisico verlaagt.',

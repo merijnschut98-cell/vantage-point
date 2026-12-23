@@ -109,6 +109,7 @@ export default {
       "said": "What the data analyst says: “Every field is filled in, so the data are complete. Whether they are right is another question.”",
       "recall": [
         {
+          hint: 'Read the name of the dimension: completeness. What would a fully complete field score, and how far is this one from that?',
           "q": "A month has 2,400 recorded stops and 312 of them have no stop reason. Which statement about the completeness of the reason field is right?",
           "why": "Completeness is the share of records that pass: 2,088 of 2,400 have a reason, about 87%. The 13% is the gap, not the completeness.",
           "options": [
@@ -131,6 +132,7 @@ export default {
           "why": "A negative cycle time falls outside the allowed range, so it is invalid; a rule catches it without anyone looking."
         },
         {
+          hint: 'Take a typed-in stop of 45 minutes. What can a rule on the screen check about it, and what not?',
           "q": "Why is accuracy the hardest dimension to check?",
           "options": [
             "A wrong value can look valid; only reality shows it",
@@ -363,6 +365,7 @@ export default {
           "why": "The machine records every stop and its length, so the total holds them all. The reason is a human field, asked here only above the set length. Shorter stops are in the total but have no reason, so the chart by reason shows less."
         },
         {
+          hint: 'Bare numbers arrive from a machine you do not know. What would you want arranged before another system works with them?',
           "q": "What does OPC UA add compared with a plain list of values?",
           "options": [
             "A higher sampling rate than other industrial protocols",
@@ -374,6 +377,7 @@ export default {
           "why": "OPC UA describes what each value means and secures the connection, which plain register reads do not."
         },
         {
+          hint: 'Picture a wheel on film: with too few frames it seems to stand still. How many samples per wave do you need?',
           "q": "You want to see vibration up to 1 kHz on a gearbox. What sampling rate do you need?",
           "options": [
             "About 1 sample per second",
@@ -610,6 +614,7 @@ export default {
           "why": "When people cannot find their reason quickly, they pick “other”; fix the list together with operators."
         },
         {
+          hint: 'The standard must show what the machine can really do. Where do you get that: from wishes, averages or something else?',
           "q": "Where should the ideal cycle time in the MES come from?",
           "options": [
             "The nameplate or best demonstrated machine rate",
@@ -829,6 +834,7 @@ export default {
           "answer": "Fewer than the weakest single check lets through"
         },
         {
+          hint: 'He looks at a figure in the report and hesitates. What would he want to know about the data behind it?',
           "q": "A manager doubts whether he can trust a Power BI report. What does the data quality scorecard show him?",
           "options": [
             "Pass rates of the quality rules, next to the report",
@@ -1068,6 +1074,7 @@ export default {
           "why": "Poor changeovers cause scrap later, so this number moves before the scrap does. The others report results after the fact."
         },
         {
+          hint: 'Add up all the ink on the chart in your head and see which share tells you something. How do you raise that share?',
           "q": "What does raising the data-ink ratio of a chart mean?",
           "options": [
             "Adding more series so more data fit on one chart",
@@ -1079,6 +1086,7 @@ export default {
           "why": "Tufte’s idea: the more of the ink shows data, the easier the chart is to read."
         },
         {
+          hint: 'Think of the dashboard in a car. How long do you look at it while driving, and why?',
           "q": "According to Few, what is a dashboard mainly for?",
           "options": [
             "Exploring data in depth to find new causes of losses",
@@ -1289,6 +1297,7 @@ export default {
           "answer": "Divide the total productive time by the total planned time"
         },
         {
+          hint: 'Think about the moment each of the two gets its value. Does your click in the report come before that or after it?',
           "q": "What is the difference between a measure and a calculated column in Power BI?",
           "options": [
             "A measure follows the filter; a column is fixed per row",
@@ -1858,7 +1867,7 @@ export default {
         },
         {
           "term": "Escalation",
-          "def": "Passing an alert to the next level when the first owner does not respond in time."
+          "def": "Passing an alert or problem to the next level when the first one does not respond or cannot solve it in time."
         },
         {
           "term": "Alert precision",
@@ -2220,6 +2229,7 @@ export default {
           "answer": "The newest data come from the 23:00 export, 11 hours old"
         },
         {
+          hint: 'Watch the order of the letters. In each of the two, what has already happened to the data at the moment they are stored?',
           "q": "What is the main advantage of ELT over ETL?",
           "options": [
             "It needs no storage, because data stay in the source",
@@ -2456,6 +2466,7 @@ export default {
           "why": "The owner is accountable, the custodian runs the systems, the steward does the daily care."
         },
         {
+          hint: 'Think of everything that can go wrong between producer and user. What do you want agreed beforehand?',
           "q": "The producer and the users of a dataset agree a data contract. What do they write down in it?",
           "options": [
             "The price users pay the IT department per report",
@@ -2909,6 +2920,7 @@ export default {
       "said": "What the data scientist says: “Ninety-seven percent on the training data means nothing. Show me last month.”",
       "recall": [
         {
+          hint: 'A pupil who already knows the exam questions scores high. How do you prevent that with a model?',
           "q": "An analyst keeps a fifth of 2,400 batch records apart as a test set and trains the model on the rest. What is the test set for?",
           "why": "Records the model never saw show what to expect on new data. If it were trained on them, the score would only show how well it remembered.",
           "options": [
@@ -2920,6 +2932,7 @@ export default {
           "answer": "To give an honest score on data the model never saw"
         },
         {
+          hint: 'Compare practising with an answer book with sorting a heap into piles yourself. What is the model given in each case?',
           "q": "What is the difference between supervised and unsupervised learning?",
           "options": [
             "Supervised uses labels; unsupervised has none",
@@ -3153,6 +3166,7 @@ export default {
           "why": "Precision looks at the alerts: they were real, so it is good. The detection rate looks at the real faults: several were not flagged, so it falls short. A model can be right each time it speaks and still stay silent too often."
         },
         {
+          hint: 'Think of a night guard who has never seen a burglary. How can he still notice that something is off?',
           "q": "Why does anomaly detection suit plants where failures are rare?",
           "options": [
             "It needs a large set of past failures to learn from",
@@ -3399,6 +3413,7 @@ export default {
           "answer": "Most are good parts, because good parts far outnumber bad ones"
         },
         {
+          hint: 'Fixed rules work when you can write down exactly what is good and bad. For which task can you?',
           "q": "A plant wants to automate an inspection task. Which task suits rule-based vision better than AI?",
           "options": [
             "Checking that a bore diameter is within tolerance",
@@ -3421,6 +3436,7 @@ export default {
           "why": "With low defect rates, accuracy hides how many defects escape; you need escape and false-reject rates separately."
         },
         {
+          hint: 'You want it on the real line but do not trust it yet. What do those two wishes ask of the setup?',
           "q": "A supplier proposes running the vision system in shadow mode on the line first. What happens to its verdicts?",
           "options": [
             "It is tested at night, when the line runs slowly",
@@ -3651,6 +3667,7 @@ export default {
           "why": "A full belt after the cartoner means it cannot pass its cartons on: it is blocked, and the cause lies further down, here at the case packer. A starved machine is the opposite case: it waits because nothing arrives."
         },
         {
+          hint: 'A spreadsheet works with averages. When does reality behave very differently from the average?',
           "q": "When does a discrete-event simulation add most over a spreadsheet?",
           "options": [
             "When the line has one machine running at a fixed rate",
@@ -3673,6 +3690,7 @@ export default {
           "why": "Validation against current reality, within a few percent, is the basis for trusting what-if scenarios."
         },
         {
+          hint: 'Virtual means without the real thing yet. What has to be tested at commissioning?',
           "q": "A line builder uses virtual commissioning for the new line. What does the team do before the machines are there?",
           "options": [
             "Have the customer sign off the handover of the new line remotely, by video",

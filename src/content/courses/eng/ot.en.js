@@ -112,6 +112,7 @@ export default {
           "why": "Seconds and faster is levels 1 and 2, days down to seconds is level 3, months down to days is level 4."
         },
         {
+          hint: 'Think of the border between the plant and the office. Which two have to pass something to each other there?',
           "q": "What is the ISA-95 standard mainly about?",
           "options": [
             "How PLCs of different brands run the same program",
@@ -310,6 +311,7 @@ export default {
           "why": "ISA-95 is a functional model; Purdue is mostly used as a network architecture, with the DMZ at 3.5."
         },
         {
+          hint: 'The question is about the task, not the place. What does an MES do, wherever the server stands?',
           "q": "An MES runs as a service in the cloud. At which ISA-95 level does it belong functionally?",
           "options": [
             "Level 5, because it runs in the cloud",
@@ -321,6 +323,7 @@ export default {
           "why": "Where the server stands does not change the task. In the network it does sit outside the plant, and that needs a safe route."
         },
         {
+          hint: 'Half a level has no work of its own. Which of these is a place to pass through, not a working system?',
           "q": "What sits at level 3.5 in the Purdue model?",
           "options": [
             "The sensors and actuators on the machines themselves",
@@ -731,6 +734,7 @@ export default {
           "why": "Only the control at the machine reliably reaches such response times. A round trip to the cloud already takes tens of milliseconds, and the line can drop."
         },
         {
+          hint: 'The plant now leans on one cloud. What new risk does that bring, and how would you put a figure on it?',
           "q": "A group connects its plants to one cloud. What does site autonomy mean for a plant in that group?",
           "options": [
             "How long a site runs without central systems",
@@ -942,6 +946,7 @@ export default {
           "why": "The MES keeps what really happened on the floor: times, scrap and batches. The bill of materials and the stock are kept in the ERP."
         },
         {
+          hint: 'Think of route directions for the product through the plant. What has to be in them?',
           "q": "What does a product’s routing say?",
           "options": [
             "Which materials go into the product and how much",
@@ -1146,6 +1151,7 @@ export default {
           "why": "The production order is the ERP’s total. The MES breaks it into work orders that fit lines, machines and shifts."
         },
         {
+          hint: 'The ERP asked for something to be made. What does it want to hear back to update its books?',
           "q": "What goes up from MES to ERP according to ISA-95?",
           "options": [
             "The production schedule with this week’s orders",
@@ -1168,6 +1174,7 @@ export default {
           "why": "The recipe goes to the PLC: temperatures, speeds and times. The materials are in the bill of materials."
         },
         {
+          hint: 'Nobody at the line counts how much material each part used. Yet stock has to be right. How might the system solve that?',
           "q": "What is backflush?",
           "options": [
             "Sending an order back to the ERP when it does not fit",
@@ -1585,6 +1592,7 @@ export default {
           "why": "Master data is usually managed in the ERP. The MES gets a copy; changing the copy gives two truths."
         },
         {
+          hint: 'Ask what the ERP plans and books with. Does it need every single part for that?',
           "q": "At what granularity does the ERP usually want to hear what was made?",
           "options": [
             "Per part, straight after the cycle",
@@ -1775,6 +1783,7 @@ export default {
           "why": "A deadband, compression and report by exception all keep only the values that matter. A shorter interval stores more, and a quality adds information instead of removing it."
         },
         {
+          hint: 'A steady temperature still wobbles a little. What would you rather not do with those small wobbles?',
           "q": "What does a deadband of 0.5 °C on a temperature tag do?",
           "options": [
             "The temperature may never deviate by more than 0.5 °C",
@@ -1968,6 +1977,7 @@ export default {
       "said": "What the integrator says: “If the builder supplies EUROMAP 77, I’m done in a day. With loose registers I spend a week puzzling.”",
       "recall": [
         {
+          hint: 'Picture a list with nothing but numbers. What else do you need to know before you can use it?',
           "q": "What does the OPC UA information model add to a list of values?",
           "options": [
             "A faster connection than plain Ethernet can deliver",
@@ -1979,6 +1989,7 @@ export default {
           "why": "The client sees not just 213, but “temperature zone 1 in °C” and where it belongs."
         },
         {
+          hint: 'The base standard cannot know what is special about a moulding machine or a robot. What is then still missing?',
           "q": "What is a companion specification?",
           "options": [
             "An agreed information model for one kind of machine",
@@ -2001,6 +2012,7 @@ export default {
           "why": "Client and server recognise each other with certificates that have an expiry date. Put that date in the maintenance plan."
         },
         {
+          hint: 'Compare asking every minute whether there is mail with having a doorbell. What difference does it make?',
           "q": "What is the advantage of a subscription over polling?",
           "options": [
             "The client then needs no certificate or password",
@@ -2207,6 +2219,7 @@ export default {
           "why": "A last will is stored at the broker when the device connects and is sent if the device disappears without saying goodbye."
         },
         {
+          hint: 'MQTT has two wildcards that behave differently. Look at where this one sits: what comes before it and what comes after it?',
           "q": "A dashboard subscribes to plant/line1/+/status. What does the wildcard + mean in that subscription?",
           "options": [
             "Exactly one layer of the topic",
@@ -2434,6 +2447,7 @@ export default {
           "why": "When everything goes through one place, a failure or a break-in hits everything, so the broker needs redundancy and tight access rules."
         },
         {
+          hint: 'Ask yourself: which body would have laid this down, with a number and a text? Do you know one?',
           "q": "A supplier calls the unified namespace a standard. What is the unified namespace formally?",
           "options": [
             "An official ISO standard since 2016, just like MQTT itself",
@@ -2445,6 +2459,7 @@ export default {
           "why": "The term became popular through consultants and suppliers; no standard defines it."
         },
         {
+          hint: 'Think of what a scoreboard is for, and what you would rather look up in an archive or a mailbox.',
           "q": "A plant sets up a unified namespace. Which data fits it best?",
           "options": [
             "The current state, such as a machine status",
@@ -2647,6 +2662,7 @@ export default {
       "said": "What the head of automation says: “IT may patch that PC, but only once the builder has approved the update. That’s now on paper.”",
       "recall": [
         {
+          hint: 'R does the work, C is consulted, I is informed. Which role is still missing then?',
           "q": "What does the A in a RACI table stand for?",
           "options": [
             "Assistant: helps with the work",
@@ -2880,6 +2896,7 @@ export default {
           "why": "A Windows version gets patches for about ten years, while the machine and its PLC can last twenty. Plan the step for the PC early, with the builder."
         },
         {
+          hint: 'Not every update from the software maker may go straight onto a machine. Who has to look first, and what do they do?',
           "q": "What is a qualified patch?",
           "options": [
             "An update anyone can download for free",
@@ -2902,6 +2919,7 @@ export default {
           "why": "Shielding makes the hole hard to reach. An unknown virus scanner can itself disrupt the operating software."
         },
         {
+          hint: 'Think of a car model that the maker is stopping with. What changes for you at once, and what only much later?',
           "q": "What does phase-out mean for a PLC series?",
           "options": [
             "No more sales, but spare parts for a while",
@@ -3334,6 +3352,7 @@ export default {
           "why": "The asset owner stays ultimately responsible, even when suppliers and integrators do the work."
         },
         {
+          hint: 'A steering group steers. Which of these four is steering, not doing the work itself?',
           "q": "A group with several plants sets up an OT steering group. What is the main task of that group?",
           "options": [
             "It sets standards together and makes the calls",

@@ -113,6 +113,7 @@ export default {
         },
         {
           q: 'In turning, what spins?',
+          hint: 'Think of a potter at the wheel. On a lathe, find what plays the part of the clay and what that of the hand.',
           options: ['The cutting tool', 'The workpiece', 'Both', 'The table'],
           answer: 'The workpiece',
           why: 'On a lathe the part spins and the cutting tool moves along it. In milling it is the other way round.',
@@ -155,7 +156,7 @@ export default {
       },
       sayIt: 'Explain to a buyer in 60 seconds which machining process makes which shape, and why grinding costs extra.',
       terms: [
-        { term: 'Turning', def: 'The part spins against a fixed cutting tool; makes round parts. Done on a lathe.' },
+        { term: 'Turning', def: 'The part spins against a fixed cutting tool; makes round parts. Done on a lathe. In everyday use, also rotating or going round.' },
         { term: 'Milling', def: 'A spinning tool cuts a part that moves under it; makes flat faces, pockets and slots.' },
         { term: 'Keyway', def: 'A slot in a shaft for a key, a small steel block, so a gear or pulley turns with the shaft.' },
         { term: 'Reamer', def: 'A tool that finishes a slightly undersized drilled hole to an accurate size.' },
@@ -558,6 +559,7 @@ export default {
       recall: [
         {
           q: 'What makes a turn-mill centre different from a plain CNC lathe?',
+          hint: 'Think of a hole drilled across the side. A turning tool cannot make it: what does a plain lathe lack?',
           options: ['The part stands still and the tool spins around it', 'The main spindle turns much faster than on a plain lathe', 'The turret holds driven tools: motorised cutters and drills', 'It has a second turret that works faster than a plain lathe'],
           answer: 'The turret holds driven tools: motorised cutters and drills',
           why: 'The turret carries tools with their own motor. That lets the machine mill and drill while the part stays in the spindle.',
@@ -635,6 +637,7 @@ export default {
       pre: [
         {
           q: 'What makes a machining centre different from a plain milling machine?',
+          hint: 'A centre does in one clamping what otherwise takes more work by hand. What makes that possible?',
           options: ['It is smaller and cheaper, made for light work', 'It is CNC-controlled and swaps its own tools from a magazine', 'The part spins while the tool stays in place', 'It has no spindle, because the table does the cutting'],
           answer: 'It is CNC-controlled and swaps its own tools from a magazine',
           why: 'A machining centre is a CNC milling machine with an automatic tool changer. So one program can face, mill pockets, drill and tap without anyone stepping in.',
@@ -713,6 +716,7 @@ export default {
         },
         {
           q: 'Which tool do you use to make the large top face of a block flat in a few passes?',
+          hint: 'For each tool, think what shape it leaves on a part.',
           options: ['A reamer', 'A face mill', 'A tap', 'A lathe tool'],
           answer: 'A face mill',
           why: 'A face mill is a wide disc with inserts all around, made for milling flat faces.',
@@ -849,6 +853,7 @@ export default {
       recall: [
         {
           q: 'What determines the table feed in milling?',
+          hint: 'Table feed is a distance per minute. Which numbers would you have to multiply to get there?',
           options: ['The diameter of the cutter and the depth of the cut', 'The depth of cut, the width of cut and the coolant flow', 'The material, the coating and the length of the cutter', 'The feed per tooth, number of teeth and spindle speed'],
           answer: 'The feed per tooth, number of teeth and spindle speed',
           why: 'Each tooth takes a bite per revolution. The table feed follows from the thickness of that bite, the number of teeth and how often the cutter turns.',
@@ -867,6 +872,7 @@ export default {
         },
         {
           q: 'Why do engineers work with feed per tooth, and not just with the F in the program?',
+          hint: 'Take two cutters with a different number of teeth and the same F. What differs in the cut?',
           options: ['Because fz is the chip thickness per edge, which decides whether it cuts well', 'Because the F in the program is the same on any machine', 'Because fz is a fixed number for any cutter and material', 'Because a table feed in mm/min does not affect the cycle time'],
           answer: 'Because fz is the chip thickness per edge, which decides whether it cuts well',
           why: 'F depends on speed and number of teeth; fz is what the edge actually feels, and what the supplier specifies.',
@@ -925,6 +931,7 @@ export default {
       pre: [
         {
           q: 'A cutter engages only 10% of its diameter in the side of the part. You keep the feed per tooth the same. What happens to the real chip thickness?',
+          hint: 'Draw the circular path of a tooth that only just touches the edge. How thick is the slice it takes there?',
           options: ['It gets thicker', 'It gets thinner than the feed per tooth', 'It stays equal to the feed per tooth you set', 'It goes to zero'],
           answer: 'It gets thinner than the feed per tooth',
           why: 'When the cutter sits only a little way into the material, each tooth meets the metal at a shallow angle. The chip comes out thinner than the feed per tooth you set.',
@@ -999,6 +1006,7 @@ export default {
         },
         {
           q: 'You mill a slot and choose between climb and conventional milling. What marks climb milling?',
+          hint: 'Look at where a tooth enters the material when it turns along with the feed. How much is waiting for it there?',
           options: ['The tooth starts at zero chip thickness and ends thick', 'The tooth starts thick and ends thin', 'It causes more rubbing and heat at the start of the cut', 'The cutter turns against the feed direction'],
           answer: 'The tooth starts thick and ends thin',
           why: 'Climb: thick in, thin out. That means less rubbing on entry, less heat and a better surface.',
@@ -1011,6 +1019,7 @@ export default {
         },
         {
           q: 'Modern machines mostly climb mill. When do you still choose conventional milling on purpose?',
+          hint: 'In climb milling the tool pulls the part along. In what state of a machine is that a problem?',
           options: ['On an older machine with play in the table drive', 'In aluminium, because the chips are soft', 'On a finishing pass, because it gives a finer surface', 'On a modern CNC machine, because it is stiffer'],
           answer: 'On an older machine with play in the table drive',
           why: 'Climb milling pulls the table forward; with play in the drive it can jerk. Modern CNC machines have almost no such play.',
@@ -1069,6 +1078,7 @@ export default {
       pre: [
         {
           q: 'A block must be machined on five sides. On a three-axis machine the cutter only reaches the top. How many times must the block be re-clamped at least?',
+          hint: 'Count the faces that need work, and think how many are already done in the first clamping.',
           options: ['Not even once', 'Once', 'Four times', 'Twice'],
           answer: 'Four times',
           why: 'Five sides, and each setup reaches one of them: the first setup plus four re-clamps.',
@@ -1143,6 +1153,7 @@ export default {
         },
         {
           q: 'A supplier offers 3+2 machining on a five-axis machine. What does that mean for the way the part is cut?',
+          hint: 'Read the name as two groups of axes. Which group moves during the cut, and what does the other one do?',
           options: ['Three tools that cut in two passes', 'The five axes move at the same time while cutting a surface', 'The part tilts to a fixed angle, then mills as 3-axis', 'Three setups on a machine with two spindles'],
           answer: 'The part tilts to a fixed angle, then mills as 3-axis',
           why: 'Two rotary axes set the angle, three linear axes mill. The rotary axes stay locked while milling.',
@@ -1295,6 +1306,7 @@ export default {
         },
         {
           q: 'Why do you use a centre drill or spot drill before drilling?',
+          hint: 'Picture the tip of a long drill on a smooth face. What does it do in the first moment?',
           options: ['To protect the twist drill when it breaks through', 'So the twist drill does not wander at the start', 'To use less coolant on the first pass', 'Because the drill would otherwise get too hot'],
           answer: 'So the twist drill does not wander at the start',
           why: 'The dimple gives the drill’s tip a place straight away, so it does not slide sideways.',
@@ -1366,6 +1378,7 @@ export default {
       pre: [
         {
           q: 'A drawing says “Ø10 H7” next to a hole. What does H7 mean?',
+          hint: 'It is a capital letter with a number, right behind a size. What would such a thing behind a size be about?',
           options: ['The hole must be 7 mm deep, with a small margin', 'The hardness class of the material around the hole', 'A tolerance class: the hole may measure 10.000 to 10.015 mm', 'A pattern of seven holes of Ø10'],
           answer: 'A tolerance class: the hole may measure 10.000 to 10.015 mm',
           why: 'H7 is a tolerance class from the ISO 286 standard. At Ø10 it means: no smaller than 10.000 and no larger than 10.015 mm.',
@@ -1455,6 +1468,7 @@ export default {
         },
         {
           q: 'A hole Ø10 H7 measures 9.995 mm. Is that allowed?',
+          hint: 'The capital letter says where the tolerance band lies relative to 10. Where does it start for H?',
           options: ['Yes, because that is within a hundredth of the size', 'Yes, because H7 gives a band around the nominal size', 'No, because with H the hole is never below nominal size', 'No, because H7 only allows a smaller hole'],
           answer: 'No, because with H the hole is never below nominal size',
           why: 'The H in H7 says the hole may never be smaller than the nominal size. So the band only goes upward, from 10.000 to 10.015 mm.',
@@ -1467,6 +1481,7 @@ export default {
         },
         {
           q: 'What is a fit?',
+          hint: 'Think of the everyday word: clothes that fit. What is being compared with what?',
           options: ['The tolerance of the hole alone, such as H7', 'The range of sizes one drill can make', 'Hole and shaft tolerances together: they decide slide or press', 'The clamping of a part for drilling'],
           answer: 'Hole and shaft tolerances together: they decide slide or press',
           why: 'H7/g6 slides, H7/p6 has to be pressed in. The two codes together make the fit.',
@@ -1510,7 +1525,7 @@ export default {
       },
       sayIt: 'Explain to a buyer in 60 seconds what H7 means and why a fitted hole costs more than a bolt hole.',
       terms: [
-        { term: 'Fit', def: 'The combination of hole and shaft tolerances, which decides whether a part slides or stays put.' },
+        { term: 'Fit', def: 'The combination of hole and shaft tolerances, which decides whether a part slides or stays put. As an everyday verb: to go into or to match something.' },
         { term: 'H7', def: 'The most used tolerance class for holes (ISO 286): never smaller than nominal, at Ø10 up to 0.015 mm larger.' },
         { term: 'Tap drill hole', def: 'The hole you drill before tapping: screw size minus pitch, for example 6.8 mm for M8.' },
         { term: 'Tapping', def: 'Cutting a thread in a hole with a tap.' },
@@ -1606,6 +1621,7 @@ export default {
         },
         {
           q: 'What is the main job of through-spindle coolant in deep drilling?',
+          hint: 'Think of the bottom of the hole. What makes drilling harder there than just below the surface?',
           options: ['Keeping the machine table clean after the cut', 'Letting the drill run at a higher cutting speed', 'Cooling the tip and flushing the chips out', 'Lowering the load on the spindle bearings'],
           answer: 'Cooling the tip and flushing the chips out',
           why: 'The pressure pushes the fluid all the way to the tip and the chips out along the flutes.',
@@ -1759,6 +1775,7 @@ export default {
         },
         {
           q: 'A drawing gives a hole a position tolerance of Ø0.1. What does that mean for where the hole sits?',
+          hint: 'Notice the Ø sign before 0.1. Which shape goes with it, and what has to stay inside?',
           options: ['The hole may be 0.1 mm larger than its nominal size on the drawing', 'The hole may be 0.1 mm deeper than the drawing says it should be', 'The axis must lie in a Ø0.1 cylinder at the exact place', 'The hole may shift 0.1 mm in any direction'],
           answer: 'The axis must lie in a Ø0.1 cylinder at the exact place',
           why: 'The tolerance is a diameter: the centre may lie at most 0.05 mm from the exact place, in any direction.',
@@ -1981,7 +1998,7 @@ export default {
         { term: 'Work offset', def: 'G54 and similar: tells the machine where the part’s zero point is.' },
         { term: 'Tool offset', def: 'Each tool’s stored length and radius.' },
         { term: 'First-off', def: 'Full check of the first part after a setup, before the batch runs.' },
-        { term: 'Proven', def: 'A program that has run before without problems.' },
+        { term: 'Proven', def: 'Used before without problems, such as a program that has already run.' },
       ],
     },
     {
@@ -2136,7 +2153,7 @@ export default {
       },
       sayIt: 'Explain to a new planner in 60 seconds how to read a line of G-code, and why one line can mean more than it says.',
       terms: [
-        { term: 'Block', def: 'One line of a CNC program, read and carried out as one step.' },
+        { term: 'Block', def: 'One line of a CNC program, read and carried out as one step. Elsewhere also a solid piece of material.' },
         { term: 'Modal', def: 'A code that stays active on the following lines until another code of its group replaces it.' },
         { term: 'Absolute programming', def: 'G90: coordinates are measured from the zero point.' },
         { term: 'Incremental programming', def: 'G91: coordinates are distances from the current position.' },
@@ -2190,7 +2207,7 @@ export default {
           id: 'crash',
           title: 'Where crashes come from',
           teach: [
-            'A crash is the tool or spindle hitting the part, the fixture or the machine. Typical causes: a wrong number typed in (121.43 becomes 112.43), the wrong H number (tool 5 with the length of tool 3), the wrong work offset active (G55 while the part sits on G54), a tool in the wrong pocket of the magazine, or an incremental move where absolute was meant.\n\nThe common thread: a table that does not match reality. The program itself is usually fine.',
+            'A crash is the tool or spindle hitting the part, the fixture or the machine. Typical causes: a wrong number typed in (121.43 becomes 112.43), the wrong H number (tool 5 with the length of tool 3), the wrong work offset active (G55 while the part sits on G54), a tool in the wrong place in the magazine, or an incremental move where absolute was meant.\n\nThe common thread: a table that does not match reality. The program itself is usually fine.',
           ],
           why: [
             'The machine carries out the table without thinking for itself. If a wrong length, a wrong H number or a wrong zero point is in it, the spindle moves exactly to the wrong place, even though the program is right.',
@@ -2289,7 +2306,7 @@ export default {
       situation: {
         scene: 'At a supplier of machined housings, the plant manager shows you the crash list: seven this year, all on the night shift. He wants to hire a second setter for nights.',
         ask: 'What do you ask before he hires?',
-        model: 'What caused each crash: typed lengths, a wrong H number, a wrong work offset, a tool in the wrong pocket? Who set up those jobs, and when were the numbers typed in: during the night, or in the afternoon before? If most are typing errors, a presetter link or a probing cycle removes the cause; a second person only adds a check. Can we sort the seven reports together?',
+        model: 'What caused each crash: typed lengths, a wrong H number, a wrong work offset, a tool in the wrong place in the magazine? Who set up those jobs, and when were the numbers typed in: during the night, or in the afternoon before? If most are typing errors, a presetter link or a probing cycle removes the cause; a second person only adds a check. Can we sort the seven reports together?',
         rubric: [
           'Asks for the cause of each crash',
           'Separates typing errors from other causes',
@@ -2398,6 +2415,7 @@ export default {
         },
         {
           q: 'A programmer switches to another machine and has to pick a different post-processor in CAM. What does a post-processor do?',
+          hint: 'Look at the word post: what comes after the work in CAM, and what does the machine then need?',
           options: ['It measures the first part on the machine', 'It turns the CAM toolpath into G-code for one machine', 'It checks the program for collisions with the fixture', 'It stores the tool lengths of the machine'],
           answer: 'It turns the CAM toolpath into G-code for one machine',
           why: 'Each control speaks its own dialect; the post turns one toolpath into that machine’s code.',
@@ -2576,6 +2594,7 @@ export default {
         },
         {
           q: 'Why are HSS tools still used for small drills and taps?',
+          hint: 'Think of what happens to a very thin drill held slightly askew. Why is the hardest choice then not automatically the best?',
           options: ['They hold their hardness better when hot', 'They are tough and cheap, so they snap less', 'They wear much more slowly than carbide', 'They fit a drill chuck, which carbide cannot'],
           answer: 'They are tough and cheap, so they snap less',
           why: 'Carbide is brittle; a thin carbide tap or drill snaps more easily when something goes wrong.',
@@ -3042,6 +3061,7 @@ export default {
         },
         {
           q: 'A shop introduces tool standardisation across all its machines. What does that mainly bring?',
+          hint: 'Picture the tool cabinet once everyone uses the same choice. What is different for whoever prepares the next job?',
           options: ['Higher cutting speeds for the whole shop', 'Fewer items, fewer changes between jobs and proven cutting data', 'Longer tool life for an edge in the cut', 'No more need for presetting the tools'],
           answer: 'Fewer items, fewer changes between jobs and proven cutting data',
           why: 'The gain is in stock, purchasing, setups and knowledge, not in the cut itself.',
@@ -3219,6 +3239,7 @@ export default {
         },
         {
           q: 'A bar of round material has to be held on a lathe. What fits best?',
+          hint: 'Think of the shape of the bar and of the spinning. What does the clamp need to do then?',
           options: ['A vice with two jaws on a milling table', 'A chuck with jaws around the bar', 'A fixture made for a square block', 'A torque wrench on the spindle'],
           answer: 'A chuck with jaws around the bar',
           why: 'A chuck closes all around a round part, and the lathe turns it along. A vice is for blocks on a milling machine.',
@@ -3373,6 +3394,7 @@ export default {
         },
         {
           q: 'A turned part shows a regular wavy pattern of chatter marks. What is the most likely cause?',
+          hint: 'Note the word regular. Which of these causes could make such a rhythm while the tool cuts?',
           options: ['Vibration from too much tool overhang or a thin wall', 'The wrong material grade was loaded into the machine', 'Too much coolant flowing over the tool', 'An old drawing revision in the program'],
           answer: 'Vibration from too much tool overhang or a thin wall',
           why: 'Chatter is a vibration problem: stiffness of tool and part, and speed.',
@@ -3385,6 +3407,7 @@ export default {
         },
         {
           q: 'What does a lower Ra value mean?',
+          hint: 'Ra measures how far the bumps and dips of a face stray. What does your finger feel with a small number?',
           options: ['A rougher surface', 'A smoother surface', 'A harder surface', 'A tighter tolerance'],
           answer: 'A smoother surface',
           why: 'Ra is average roughness: lower is smoother.',
@@ -3397,6 +3420,7 @@ export default {
         },
         {
           q: 'The shop warms up by 10 °C. Which grows more, an aluminium block or a steel block of the same size?',
+          hint: 'Same size and same warming, so only the material counts. What do you know about how much each metal expands?',
           options: ['The aluminium block, since aluminium expands about twice as much', 'The steel block, since steel is the heavier metal', 'Both grow the same, since they have the same size', 'Neither grows, since heat changes just the surface'],
           answer: 'The aluminium block, since aluminium expands about twice as much',
           why: 'For each degree, aluminium expands about twice as much as steel. The same temperature change therefore moves an aluminium part’s size about twice as far.',
@@ -3634,7 +3658,7 @@ export default {
           id: 'counter',
           title: 'Countermeasures',
           teach: [
-            'Countermeasures: a warm-up cycle, a program that runs the spindle and axes at stepped speeds before production (machine builders supply one; Haas, for example, ships one of about 20 minutes), a stable hall temperature, and the control’s own thermal compensation.\n\nClamping distortion, the part bending under the clamp and springing back, came up in the fixtures lesson. At this level the question is whether it is stable: the same distortion every time can be corrected in the program, a varying one cannot.',
+            'Countermeasures: a warm-up cycle, a program that runs the spindle and axes at stepped speeds before production (machine builders supply one; Haas, for example, ships one of about 20 minutes), a stable hall temperature, and the control’s own thermal compensation.\n\nClamping distortion, the part bending under the clamp and springing back, was covered in the fixtures lesson. At this level the question is whether it is stable: the same distortion every time can be corrected in the program, a varying one cannot.',
           ],
           why: [
             'Most of the expansion happens in the warm-up phase and afterwards the temperature becomes stable. Warming up before production lets the machine reach temperature first, so the parts are then made on a stable machine.',
@@ -3706,6 +3730,7 @@ export default {
         },
         {
           q: 'A machine starts cold on Monday morning. What does a warm-up cycle do before the first part?',
+          hint: 'Think what warming does to the sizes of a machine, and what you expect of the first part.',
           options: ['It cleans the coolant before the first part', 'It warms spindle and axes in steps until it is stable', 'It tests the program for collisions', 'It charges the probe for the first measurement of the day'],
           answer: 'It warms spindle and axes in steps until it is stable',
           why: 'Running spindle and axes up in steps heats the machine evenly, so most of the growth is over before the first good part.',
