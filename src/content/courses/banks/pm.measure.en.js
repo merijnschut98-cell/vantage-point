@@ -540,7 +540,7 @@ export default {
         ['“Applied on 2 May, answer sent on 30 May”', 'Lead time'],
         ['“On a file like that I am really working for three quarters of an hour”', 'Process time'],
         ['“This morning 64 of them are started but not finished”', 'Work in progress'],
-        ['“Six out of every ten never come back or get redone”', 'First pass yield'],
+        ['“Six out of every ten I can pass straight on, without chasing anything”', 'First pass yield'],
       ],
       why: 'Lead time runs from entering to leaving, waiting included; process time is only the real work. Work in progress counts the pile, and first pass yield counts how much is done right the first time.',
     },
@@ -708,7 +708,7 @@ export default {
       q: 'Fill in the missing word.',
       text: 'A manager wants to have the waiting times in the system cleaned for a week first. You suggest taking ten ___ out of it and asking the case handlers how it really went.',
       accept: ['records', 'items'],
-      choices: ['records', 'suppliers', 'planners', 'systems', 'customers'],
+      choices: ['records', 'suppliers', 'planners', 'systems', 'averages'],
       why: 'You take ten records from the data and trace them to the people or documents. That tells you more than a week of cleaning data.',
     },
     {

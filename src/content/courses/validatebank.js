@@ -126,15 +126,18 @@ const partners = (a, b, min) => {
   }
   return used.size;
 };
-const joined = (q) => (q.pairs || []).map(([l, r]) => `${l} ${r}`);
+// Bank items reach this before anyone has checked their shape, so a list that is not a list counts as empty.
+const list = (x) => (Array.isArray(x) ? x : []);
+const pairsOf = (q) => list(q.pairs).filter(Array.isArray);
+const joined = (q) => pairsOf(q).map(([l, r]) => `${l} ${r}`);
 const filled = (q) => String(q.text || '').replace('___', (q.accept || [])[0] || '');
 const isChoiceKind = (q) => kindOf(q) === 'mc' || kindOf(q) === 'best';
 // The right answers of a lesson question, one entry each; a pair may be matched whole or on either half.
 const rightEntries = (q) => {
   switch (kindOf(q)) {
-    case 'all': return q.answers || [];
-    case 'order': return q.items || [];
-    case 'match': return (q.pairs || []).map(([l, r]) => [`${l} ${r}`, l, r]);
+    case 'all': return list(q.answers);
+    case 'order': return list(q.items);
+    case 'match': return pairsOf(q).map(([l, r]) => [`${l} ${r}`, l, r]);
     case 'mc': case 'best': return [q.answer];
     case 'gap': return [filled(q)];
     default: return [];
@@ -147,12 +150,14 @@ export function sameAnswer(it, q) {
   const long = (x, n) => wordSet(x).size >= n;
   if (isChoiceKind(it) && kindOf(q) !== 'gap' && long(it.answer, COPY_WORDS) && partners([it.answer], rightEntries(q), COPY_ANSWER)) return 'the right answer';
   if (kind === 'all' && ['all', 'order', 'match'].includes(kindOf(q))) {
-    const n = partners(it.answers || [], rightEntries(q), COPY_ANSWER);
-    if (n >= 2 && n * 2 >= (it.answers || []).length) return 'the right answers';
+    // A short answer that is also a side of a pair or a step is a shared term; in another set question it is the set again.
+    const own = list(it.answers).filter((a) => kindOf(q) === 'all' || long(a, COPY_OPTION_WORDS));
+    const n = partners(own, rightEntries(q), COPY_ANSWER);
+    if (n >= 2 && n * 2 >= list(it.answers).length) return 'the right answers';
   }
   if (kind === 'order' && kindOf(q) === 'order') {
-    const n = partners(it.items || [], q.items || [], COPY_STEP);
-    if (n >= 3 && n >= (it.items || []).length * COPY_ANSWER) return 'the steps';
+    const n = partners(list(it.items), list(q.items), COPY_STEP);
+    if (n >= 3 && n >= list(it.items).length * COPY_ANSWER) return 'the steps';
   }
   if (kind === 'match' && kindOf(q) === 'match' && partners(joined(it), joined(q), COPY_STEP) >= 2) return 'two or more pairs';
   if (kind === 'gap') {
@@ -163,7 +168,7 @@ export function sameAnswer(it, q) {
     const hit = entries.some((e) => { const E = wordSet(e); return E.size >= COPY_WORDS && [...word].every((w) => E.has(w) || wordSet(q.q).has(w)) && shared(E, sentence) >= E.size * COPY_GAP; });
     if (hit) return 'the sentence and its word';
   }
-  const options = (x) => (x.options || []).filter((o) => long(o, COPY_OPTION_WORDS));
+  const options = (x) => list(x.options).filter((o) => long(o, COPY_OPTION_WORDS));
   if (partners(options(it), options(q), COPY_STEP) >= 3) return 'the options';
   return null;
 }

@@ -403,7 +403,7 @@ export default {
       source: { lesson: 'pm.plan.risk', quote: 'Risks that came true become issues: problems that are happening now and need handling' },
       kind: 'gap',
       q: 'Fill in the missing word.',
-      text: '“Late delivery” was already on your risk list. Now the supplier calls: the packing machine will arrive six weeks late. From this moment it is an ___.',
+      text: '“Late delivery” was already on your risk list. Now the supplier calls: the packing machine will arrive six weeks late. From this moment you handle it as a(n) ___.',
       accept: ['issue', 'problem'],
       choices: ['issue', 'milestone', 'assumption', 'tolerance'],
       why: 'Risks that come true become issues: problems that are happening now and need handling, not just watching.',

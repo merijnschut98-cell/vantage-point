@@ -262,10 +262,10 @@ export default {
       q: 'A biscuit factory wants to hold on to a new cleaning changeover with a layered process audit. Match each proposal to the verdict on it.',
       pairs: [
         ['The team leader checks at a changeover every working day that the steps are followed', 'Fits the first layer'],
-        ['The manager receives an audit report from an outside firm once a year', 'Too rare to hold anything in place'],
+        ['The team leader watches a changeover only on the first Monday of the month', 'Too rare for the first layer'],
         ['The plant manager comes every month to see that the checks still happen', 'Fits the highest layer'],
       ],
-      why: 'In a layered process audit every layer checks briefly and regularly at its own pace: most often at the bottom, least often at the top. A yearly report is not a regular check.',
+      why: 'In a layered process audit every layer checks briefly and regularly at its own pace: team leaders daily, managers weekly, the plant manager monthly. Once a month is therefore right for the plant manager and too rare for the team leader.',
     },
     {
       id: 'b24',
@@ -395,9 +395,9 @@ export default {
       kind: 'match',
       q: 'Match each example to the kind of saving a controller would call it.',
       pairs: [
-        ['No more temporary workers have to be hired for repacking', 'Hard saving'],
+        ['Temporary workers were paid every week for repacking; they no longer come', 'Hard saving'],
         ['The planned extension of the cooling plant can be dropped', 'Cost avoidance'],
-        ['With less searching the order team has a day a week left, with no other work for it', 'Freed capacity'],
+        ['With less searching the order team has a day a week left, with no other work for it yet', 'Freed capacity'],
         ['A saving that starts in October, expressed as twelve full months', 'Run rate'],
       ],
       why: 'Hard savings are money no longer spent and visible in the profit and loss account. Cost avoidance is money you do not have to spend. Freed capacity only becomes money when you use it. The run rate is the full-year amount from the day a saving starts.',

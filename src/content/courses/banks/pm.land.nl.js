@@ -10,8 +10,8 @@ export default {
       q: 'Vul het ontbrekende woord in.',
       text: 'Een magazijnmedewerker heeft de uitleg over de nieuwe scanner gehoord, maar er nog nooit een vastgehouden. Wat nog ontbreekt, is oefenen op de ___ terwijl iemand meekijkt.',
       accept: ['werkplek', 'werkvloer'],
-      choices: ['werkplek', 'klaslokaal', 'e-learning', 'schriftelijke toets', 'groepssessie'],
-      why: 'Een vaardigheid vraagt oefening op het echte werk, met feedback. Een klaslokaal is goed voor het waarom en het grote plaatje, in 30 tot 60 minuten.',
+      choices: ['werkplek', 'cursusruimte', 'e-learning', 'schriftelijke toets', 'groepssessie'],
+      why: 'Een vaardigheid vraagt oefening op het echte werk, met feedback. Een cursusruimte is goed voor het waarom en het grote plaatje, in 30 tot 60 minuten.',
     },
     {
       id: 'b2',
@@ -262,10 +262,10 @@ export default {
       q: 'Een koekjesfabriek wil met een gelaagde procesaudit een nieuwe schoonmaakwissel vasthouden. Koppel elk voorstel aan het oordeel erover.',
       pairs: [
         ['De teamleider kijkt op elke werkdag bij een wissel of de stappen worden gevolgd', 'Past bij de eerste laag'],
-        ['De manager krijgt eens per jaar een auditrapport van een extern bureau', 'Te zeldzaam om iets vast te houden'],
+        ['De teamleider kijkt alleen op de eerste maandag van de maand bij een wissel mee', 'Te zelden voor de eerste laag'],
         ['De plantmanager komt elke maand zelf zien of de checks nog gebeuren', 'Past bij de hoogste laag'],
       ],
-      why: 'In een gelaagde procesaudit checkt elke laag kort en regelmatig in een eigen tempo: onderaan het vaakst, bovenaan het minst vaak. Een jaarlijks rapport is geen regelmatige check.',
+      why: 'In een gelaagde procesaudit checkt elke laag kort en regelmatig in een eigen tempo: teamleiders dagelijks, managers wekelijks, de plantmanager maandelijks. Eens per maand is dus goed voor de plantmanager en te zelden voor de teamleider.',
     },
     {
       id: 'b24',
@@ -395,9 +395,9 @@ export default {
       kind: 'match',
       q: 'Koppel elk voorbeeld aan de soort besparing waar een controller het onder zou rekenen.',
       pairs: [
-        ['Voor het overpakken hoeven geen uitzendkrachten meer te worden ingehuurd', 'Harde besparing'],
+        ['Voor het overpakken werden elke week uitzendkrachten betaald; die komen nu niet meer', 'Harde besparing'],
         ['De geplande uitbreiding van de koelinstallatie kan van tafel', 'Vermeden kosten'],
-        ['Het orderteam houdt door minder zoekwerk elke week een dag over, zonder ander werk ervoor', 'Vrijgespeelde capaciteit'],
+        ['Het orderteam houdt door minder zoekwerk elke week een dag over, en daar is nog geen ander werk voor', 'Vrijgespeelde capaciteit'],
         ['Een besparing die in oktober start, omgerekend naar twaalf volle maanden', 'Run rate'],
       ],
       why: 'Een harde besparing is geld dat niet meer wordt uitgegeven en zichtbaar is in de winst-en-verliesrekening. Vermeden kosten zijn geld dat je niet hoeft uit te geven. Vrijgespeelde capaciteit wordt pas geld als je haar gebruikt. De run rate is het volle jaarbedrag vanaf de dag dat een besparing ingaat.',

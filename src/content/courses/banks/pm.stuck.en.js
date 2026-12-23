@@ -291,7 +291,7 @@ export default {
       options: ['Report the unscheduled test days as a fact at the next steering group, with the consequence', 'Work out together who decides on that trade-off and what that person needs to say yes', 'Mail the head of department yourself with the minutes and ask them to correct the team leader', 'Agree one and a half test days with the team leader and this time record them with a date'],
       answer: 'Work out together who decides on that trade-off and what that person needs to say yes',
       close: 'Report the unscheduled test days as a fact at the next steering group, with the consequence',
-      why: 'Their boss thinks differently, so the real decision sits above the table: find out who else must be behind it and what the plant manager needs before you push. Going back to the steering group comes when that conversation has not worked. Going over their head or settling for less leaves the actual decision uncarried.',
+      why: 'Their head of department thinks differently, so the real decision sits higher up: find out who else must be behind it and what that head of department needs before you push. Going back to the steering group comes when that conversation has not worked. Going over their head or settling for less leaves the actual decision uncarried.',
     },
     {
       id: 'b28',

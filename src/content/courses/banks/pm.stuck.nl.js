@@ -291,7 +291,7 @@ export default {
       options: ['De niet ingeplande testdagen als feit in de eerstvolgende stuurgroep melden, met het gevolg', 'Samen nagaan wie over die afweging gaat en wat die persoon nodig heeft om ja te zeggen', 'Het afdelingshoofd zelf mailen met de notulen erbij en vragen de teamleider te corrigeren', 'Met de teamleider anderhalve testdag afspreken en die nu wel met datum vastleggen'],
       answer: 'Samen nagaan wie over die afweging gaat en wat die persoon nodig heeft om ja te zeggen',
       close: 'De niet ingeplande testdagen als feit in de eerstvolgende stuurgroep melden, met het gevolg',
-      why: 'Zijn baas denkt er anders over, dus de echte beslissing ligt boven tafel: zoek uit wie er nog meer achter moet staan en wat de plantmanager nodig heeft voor je doorduwt. Terug naar de stuurgroep komt pas als dat gesprek niet werkt. Over zijn hoofd heen gaan of genoegen nemen met minder laat het eigenlijke besluit ongedragen.',
+      why: 'Zijn afdelingshoofd denkt er anders over, dus de echte beslissing ligt hoger: zoek uit wie er nog meer achter moet staan en wat dat afdelingshoofd nodig heeft voor je doorduwt. Terug naar de stuurgroep komt pas als dat gesprek niet werkt. Over zijn hoofd heen gaan of genoegen nemen met minder laat het eigenlijke besluit ongedragen.',
     },
     {
       id: 'b28',

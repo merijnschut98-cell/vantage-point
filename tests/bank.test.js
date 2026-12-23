@@ -739,3 +739,25 @@ test('a variant with its numbers changed is not checked on its answer', () => {
   const errs = run(withItem2(bankEn, { ...mc('Booked 85 percent. Say it how?', 'It has 85 percent booked and 15 percent free'), variant: V, number: undefined }), bankNl, blueprint, rls).errors;
   assert.deepEqual(errs.filter((e) => /copy:/.test(e)), []);
 });
+
+test('a term that is also a pair side or a step is not a copied set', () => {
+  const terms = all('Who counts here?', ['Sponsor', 'Users'], ['Supplier']);
+  assert.equal(answerHit(terms, match('Match.', [['Pays', 'Sponsor'], ['Works with it', 'Users']])), null);
+  assert.equal(answerHit(terms, all('Who counts there?', ['Sponsor', 'Users'])), 'the right answers');
+});
+
+test('the copy check does not crash on an item with a broken shape', () => {
+  assert.equal(answerHit({ kind: 'match', q: 'New.', pairs: [null] }, match('Old.', [['a', 'b']])), null);
+  assert.equal(answerHit(mc('New?', KEY), { kind: 'match', q: 'Old.', pairs: 'no' }), null);
+  assert.equal(answerHit({ kind: 'order', q: 'New.', items: 5 }, { kind: 'order', q: 'Old.', items: ['a'] }), null);
+  assert.equal(answerHit({ q: 'New?', options: 'no', answer: 'no' }, mc('Old?', KEY)), null);
+});
+test('a copy with a word or two changed is still a copy: answer, step and gap sentence', () => {
+  assert.equal(answerHit(mc('New?', KEY.replace('can photograph', 'can really photograph')), mc('Old?', KEY)), 'the right answer');
+  const order = (items) => ({ kind: 'order', q: 'Order.', items });
+  const old = ['Say what you saw today', 'Name the effect it had', 'Ask them for their view', 'Agree on the next step'];
+  const reworded = ['Say what you saw there', 'Name the effect it caused', 'Ask them for their side', 'Agree on the next move'];
+  assert.equal(answerHit(order(reworded), order(old)), 'the steps');
+  const gap = { kind: 'gap', q: 'Fill in.', text: 'The deepest cause that you can still act on is the ___.', accept: ['root cause'] };
+  assert.equal(answerHit(gap, mc('Which fits a root cause best?', 'The deepest cause that you can still act upon')), 'the sentence and its word');
+});

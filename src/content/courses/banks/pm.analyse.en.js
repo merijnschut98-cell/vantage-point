@@ -8,10 +8,10 @@ export default {
       source: { lesson: 'pm.analyse.funnel', quote: 'A root cause is the deepest cause you can still act on.' },
       kind: 'gap',
       q: 'Fill in the missing word.',
-      text: 'Orders leave late because the scanner cuts out: its battery is flat, because there is no charger at the packing table. The team can get no deeper and can arrange that charger. The missing charger is the ___ cause.',
+      text: 'Orders leave late because the scanner cuts out: its battery is flat, because there is no charger at the packing table. The team can get no deeper and can arrange a charger themselves. The missing charger is the ___ cause.',
       accept: ['root'],
-      choices: ['root', 'possible', 'likely', 'verified', 'hidden'],
-      why: 'The deepest cause you can still act on is the root cause. A countermeasure is the action against it and belongs to Improve, a symptom is what you see.',
+      choices: ['root', 'immediate', 'surface', 'visible', 'passing'],
+      why: 'The deepest cause you can still act on is the root cause. An immediate or visible cause sits higher up, like the empty battery or the scanner cutting out; the team can still ask why there.',
     },
     {
       "id": "b2",
@@ -144,20 +144,20 @@ export default {
         "quote": "In a fit-gap you lay the new solution next to the requirements and the current process from Measure."
       },
       "kind": "all",
-      "q": "Which things do you analyse in a delivery project? Tick all that apply.",
+      "q": "A hospital pharmacy moves to a new ordering system in three months. Which jobs belong to your Analyse? Tick all that apply.",
       "options": [
-        "Risks with probability times impact and an owner",
-        "The chain of dependencies that sets the date",
-        "A fit-gap of the solution against the requirements",
-        "The move-day schedule to the hour",
-        "The test report after go-live"
+        "Work out what it costs if the link with the wholesaler is late, and who watches it",
+        "Draw what has to be finished before the first order can go through the new system",
+        "Check for each of the pharmacists’ requirements whether the system meets it as delivered",
+        "Write out hour by hour who does what in the system on the switch day",
+        "Test after go-live whether the link with the wholesaler works, and report that"
       ],
       "answers": [
-        "Risks with probability times impact and an owner",
-        "The chain of dependencies that sets the date",
-        "A fit-gap of the solution against the requirements"
+        "Work out what it costs if the link with the wholesaler is late, and who watches it",
+        "Draw what has to be finished before the first order can go through the new system",
+        "Check for each of the pharmacists’ requirements whether the system meets it as delivered"
       ],
-      "why": "Risks, dependencies and fit-gap belong to Analyse. The schedule belongs to Improve and the report after go-live to Control."
+      "why": "A risk with an owner, the chain of dependencies and the fit-gap against the requirements belong to Analyse. The schedule for the switch day belongs to Improve and testing after go-live to Control."
     },
     {
       "id": "b9",

@@ -540,7 +540,7 @@ export default {
         ['“Aangevraagd op 2 mei, antwoord verstuurd op 30 mei”', 'Doorlooptijd'],
         ['“Met zo’n dossier zit ik drie kwartier echt te werken”', 'Bewerkingstijd'],
         ['“Er liggen er vanochtend 64 begonnen maar niet af”', 'Onderhanden werk'],
-        ['“Van elke tien hoeven er zes nooit terug of over”', 'First pass yield'],
+        ['“Van elke tien kan ik er zes zo doorsturen, zonder iets na te vragen”', 'First pass yield'],
       ],
       why: 'Doorlooptijd is van binnenkomst tot vertrek, wachten inbegrepen; bewerkingstijd alleen het echte werk. Onderhanden werk telt de stapel en first pass yield telt hoeveel de eerste keer goed gaat.',
     },
@@ -708,7 +708,7 @@ export default {
       q: 'Vul het ontbrekende woord in.',
       text: 'Een leidinggevende wil de wachttijden uit het systeem eerst een week laten opschonen. Jij stelt voor er tien ___ uit te pakken en bij de behandelaars na te vragen hoe het ging.',
       accept: ['records', 'items'],
-      choices: ['records', 'leveranciers', 'planners', 'systemen', 'klanten'],
+      choices: ['records', 'leveranciers', 'planners', 'systemen', 'gemiddelden'],
       why: 'Je neemt tien records uit de data en volgt ze terug naar de mensen of de documenten. Dat vertelt je meer dan een week data opschonen.',
     },
     {
