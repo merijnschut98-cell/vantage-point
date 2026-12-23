@@ -42,43 +42,41 @@ export function hasAbsolute(text, lang = 'nl') {
 
 const finding = (rule, detail) => ({ rule, detail });
 
-// qn: a multiple-choice question. ctx: { lang, tier, kind: 'pre'|'recall', topicText }
-export function lintQuestion(qn, ctx = {}) {
-  const lang = ctx.lang === 'en' ? 'en' : 'nl';
-  const out = [];
-  if (!qn || !Array.isArray(qn.options) || 'lintOk' in qn) return out;
-  const opts = qn.options;
-  const wrong = opts.filter((o) => o !== qn.answer);
-  const key = qn.answer;
+const textLen = (o) => String(o).length;
 
-  // 1. absolute words in the distractors only
-  if (!hasAbsolute(key, lang) && wrong.some((o) => hasAbsolute(o, lang))) {
-    const n = wrong.filter((o) => hasAbsolute(o, lang)).length;
-    out.push(finding('absolute', `${n} wrong option(s) carry an absolute word, the key does not`));
-  }
+// What a kind offers to pick from, and which of it is right. mc and best have one `answer` (the runner-up
+// `close` of best is a wrong option: picking it is not right); all has `answers`; a gap with a word bank
+// takes the accepted words. A typed gap, order, match and num have nothing to pick a right one from.
+function choiceSet(qn) {
+  const isGap = qn.kind === 'gap';
+  const options = isGap ? qn.choices : qn.options;
+  if (!Array.isArray(options)) return null;
+  const right = isGap ? qn.accept : Array.isArray(qn.answers) ? qn.answers : [qn.answer];
+  const set = new Set(right || []);
+  return { options, keys: options.filter((o) => set.has(o)), wrong: options.filter((o) => !set.has(o)) };
+}
 
-  // 2. one option far longer or shorter than the rest
-  const len = opts.map((o) => String(o).length);
-  const sorted = [...len].sort((a, b) => b - a);
-  if (sorted[0] >= 30 && sorted[0] > 1.8 * sorted[1]) out.push(finding('length', `longest option is ${(sorted[0] / sorted[1]).toFixed(1)}x the next`));
-  else if (sorted[3] * 2.5 < sorted[2] && sorted[2] >= 20) out.push(finding('length', `shortest option is ${(sorted[2] / Math.max(1, sorted[3])).toFixed(1)}x shorter than the next`));
+// order and match are all right answers: the only thing a list of them can do wrong is say one thing twice,
+// which leaves two places for it. Only the same text counts: steps and pairs are often opposites one short word
+// apart ("before" and "after", "goes up" and "goes down"), which the word comparison of the options drops.
+const sameText = (list) => {
+  const key = (o) => String(o).trim().toLowerCase(); // not tokens: "+20 °C" and "−20 °C" differ
+  const twice = list.find((o, i) => list.findIndex((p) => key(p) === key(o)) < i);
+  return twice === undefined ? null : finding('duplicate', `"${twice}" twice`);
+};
+function listsOf(qn) {
+  if (Array.isArray(qn.items)) return [qn.items];
+  if (Array.isArray(qn.pairs)) return [qn.pairs.map((p) => p[0]), qn.pairs.map((p) => p[1])];
+  return [];
+}
 
-  // 3. an option with no content word that occurs in the lesson topic (likely off-topic)
-  if (ctx.topicText) {
-    const topic = stems(`${ctx.topicText} ${qn.q}`, 3);
-    const off = wrong.filter((o) => {
-      const cw = content(o, 4);
-      return cw.length >= 2 && !cw.some((w) => topic.has(stem(w)));
-    });
-    if (off.length) out.push(finding('offtopic', `shares no content word with the topic: "${off[0]}"`));
-  }
-
-  // 4. duplicate or near-duplicate options
-  dup: for (let i = 0; i < opts.length; i++) {
-    for (let j = i + 1; j < opts.length; j++) {
+// 4. duplicate or near-duplicate options
+function duplicateIn(list) {
+  for (let i = 0; i < list.length; i++) {
+    for (let j = i + 1; j < list.length; j++) {
       // same words in the same order and the same numbers; reorderings and number variants are legitimate distractors
-      const oa = content(opts[i], 3).map(stem);
-      const ob = content(opts[j], 3).map(stem);
+      const oa = content(list[i], 3).map(stem);
+      const ob = content(list[j], 3).map(stem);
       const a = new Set(oa);
       const b = new Set(ob);
       const shared = [...a].filter((w) => b.has(w)).length;
@@ -86,22 +84,79 @@ export function lintQuestion(qn, ctx = {}) {
       const digits = (o) => [...(String(o).match(/\d+(?:[.,]\d+)?/g) || []), ...(String(o).toLowerCase().match(/\b(één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|twintig|honderd|duizend|half|one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand)\b/g) || [])].join(',');
       const negs = (o) => (norm(o).match(NEGATION) || []).length;
       const sameOrder = oa.filter((w) => b.has(w)).join() === ob.filter((w) => a.has(w)).join();
-      if (union >= 3 && shared / union >= 0.8 && sameOrder && digits(opts[i]) === digits(opts[j]) && negs(opts[i]) === negs(opts[j])) { out.push(finding('duplicate', `"${opts[i]}" ~ "${opts[j]}"`)); break dup; }
+      if (union >= 3 && shared / union >= 0.8 && sameOrder && digits(list[i]) === digits(list[j]) && negs(list[i]) === negs(list[j])) return finding('duplicate', `"${list[i]}" ~ "${list[j]}"`);
     }
   }
+  return null;
+}
 
-  // 5. the key repeats distinctive words of the question, the distractors do not
-  const sq = stems(qn.q, 5);
+// 2. one option far longer or shorter than the rest, or (several right answers) the right set as a whole
+function lengthFinding({ options, keys, wrong }) {
+  const sorted = options.map(textLen).sort((a, b) => b - a);
+  const [first, second] = sorted;
+  const [next, last] = sorted.slice(-2);
+  if (first >= 30 && first > 1.8 * second) return finding('length', `longest option is ${(first / second).toFixed(1)}x the next`);
+  if (sorted.length > 2 && last * 2.5 < next && next >= 20) return finding('length', `shortest option is ${(next / Math.max(1, last)).toFixed(1)}x shorter than the next`);
+  if (keys.length < 2 || !wrong.length) return null;
+  const k = keys.map(textLen);
+  const w = wrong.map(textLen);
+  if (Math.min(...k) >= 30 && Math.min(...k) > 1.8 * Math.max(...w)) return finding('length', `every right option is over 1.8x longer than every wrong one`);
+  if (Math.min(...w) >= 20 && Math.max(...k) * 2.5 < Math.min(...w)) return finding('length', `every right option is over 2.5x shorter than every wrong one`);
+  return null;
+}
+
+// qn: a question of any kind. ctx: { lang, tier, kind: 'pre'|'recall', topicText }
+export function lintQuestion(qn, ctx = {}) {
+  const lang = ctx.lang === 'en' ? 'en' : 'nl';
+  const out = [];
+  if (!qn || 'lintOk' in qn) return out;
+  const set = choiceSet(qn);
+  if (!set) {
+    for (const list of listsOf(qn)) {
+      const dup = sameText(list);
+      if (dup) { out.push(dup); break; }
+    }
+    return out;
+  }
+  const { options: opts, keys, wrong } = set;
+  const stemText = qn.text ? `${qn.q} ${qn.text}` : qn.q;
+
+  // 1. absolute words in the distractors only
+  if (!keys.some((k) => hasAbsolute(k, lang)) && wrong.some((o) => hasAbsolute(o, lang))) {
+    const n = wrong.filter((o) => hasAbsolute(o, lang)).length;
+    out.push(finding('absolute', `${n} wrong option(s) carry an absolute word, no right one does`));
+  }
+
+  const long = lengthFinding(set);
+  if (long) out.push(long);
+
+  // 3. an option with no content word that occurs in the lesson topic (likely off-topic)
+  // not for a word bank: its other words are picked to be wrong words, not ideas from the lesson
+  if (ctx.topicText && qn.kind !== 'gap') {
+    const topic = stems(`${ctx.topicText} ${stemText}`, 3);
+    const off = wrong.filter((o) => {
+      const cw = content(o, 4);
+      return cw.length >= 2 && !cw.some((w) => topic.has(stem(w)));
+    });
+    if (off.length) out.push(finding('offtopic', `shares no content word with the topic: "${off[0]}"`));
+  }
+
+  const dup = duplicateIn(opts);
+  if (dup) out.push(dup);
+
+  // 5. the right options repeat distinctive words of the question, no wrong one does. With several right
+  // answers it takes all of them: then, and only then, "tick what repeats the question" gives the answer.
+  const sq = stems(stemText, 5);
   const overlap = (o) => [...stems(o, 5)].filter((w) => sq.has(w)).length;
-  const longHit = [...stems(key, 5)].some((w) => sq.has(w) && w.length >= 7);
-  if (sq.size && (overlap(key) >= 2 || longHit) && wrong.every((o) => overlap(o) === 0)) out.push(finding('echo', 'only the key repeats words of the question'));
+  const echoes = (o) => overlap(o) >= 2 || [...stems(o, 5)].some((w) => sq.has(w) && w.length >= 7);
+  if (sq.size && keys.length && keys.every(echoes) && wrong.every((o) => overlap(o) === 0)) out.push(finding('echo', keys.length > 1 ? 'only the right options repeat words of the question' : 'only the key repeats words of the question'));
 
   // 6. an option nobody would say
   const nb = wrong.find((o) => NOBODY[lang].test(String(o).trim()));
   if (nb !== undefined) out.push(finding('nobody', `"${nb}"`));
 
   // 7 and 8: level 3-4 recall questions
-  if (ctx.kind === 'recall' && ctx.tier >= 3) {
+  if (ctx.kind === 'recall' && ctx.tier >= 3 && qn.kind !== 'gap') {
     if (DEFINITION[lang].test(String(qn.q).trim()) && !DECISION_STEM.test(String(qn.q).trim())) out.push(finding('definition', 'definition-style question at level 3-4'));
     if (wordCount(qn.q) <= 10) out.push(finding('shortstem', `question text of ${wordCount(qn.q)} words at level 3-4`));
   }

@@ -1,11 +1,16 @@
 {
   "eng.flow": {},
-  "eng.quality": {},
+  "eng.quality": {
+    "length": 2,
+    "echo": 1
+  },
   "eng.mechanics": {
-    "offtopic": 25
+    "offtopic": 25,
+    "length": 1
   },
   "eng.maintenance": {
-    "offtopic": 17
+    "offtopic": 17,
+    "length": 1
   },
   "eng.drawings": {},
   "eng.safety": {
@@ -14,7 +19,9 @@
   "eng.power": {
     "offtopic": 13
   },
-  "eng.spc": {},
+  "eng.spc": {
+    "length": 2
+  },
   "eng.reliability": {},
   "eng.machining": {
     "offtopic": 38
@@ -46,7 +53,8 @@
     "offtopic": 23
   },
   "eng.gridplanning": {
-    "offtopic": 17
+    "offtopic": 17,
+    "length": 1
   },
   "pm.stuck": {
     "offtopic": 35
@@ -60,7 +68,8 @@
     "offtopic": 31
   },
   "pm.portfolio": {
-    "offtopic": 23
+    "offtopic": 23,
+    "echo": 1
   },
   "pm.consult": {
     "offtopic": 1
@@ -78,5 +87,14 @@
     "shortstem": 0,
     "echo": 0,
     "nobody": 0
+  },
+  "pm.formats": {
+    "length": 1
+  },
+  "pm.run": {
+    "echo": 1
+  },
+  "pm.close": {
+    "length": 1
   }
 }

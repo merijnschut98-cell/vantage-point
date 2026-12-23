@@ -141,3 +141,74 @@ test('ratchet: bank lint counts per module and rule equal the bank baseline', as
   assert.deepEqual(worse, [], 'new bank lint findings: fix the bank items');
   assert.deepEqual(better, [], 'fewer bank findings: lower tests/fixtures/v18-bank-lint-baseline.json');
 });
+
+// Per kind (23 Dec): the right answers are in `answers` (all), in `accept` (gap), or are the whole
+// list (order, match). A rule must never read a right answer as a wrong option.
+const all = (q, options, answers) => ({ kind: 'all', q, options, answers, why: 'x' });
+
+test('all, absolute: an absolute word in a right option is no tell; in a wrong one alone it is', () => {
+  const right = all('Welke horen bij een overdracht?', ['Alle open punten op een lijst', 'Een vaste eigenaar', 'Een nieuw logo', 'Een feestje'], ['Alle open punten op een lijst', 'Een vaste eigenaar']);
+  assert.ok(!rules(right).includes('absolute'));
+  const wrong = all('Welke horen bij een overdracht?', ['Een lijst met open punten', 'Een vaste eigenaar', 'Nooit meer overleg', 'Een feestje'], ['Een lijst met open punten', 'Een vaste eigenaar']);
+  const found = lintQuestion(wrong, { lang: 'nl', tier: 1, kind: 'recall' }).find((f) => f.rule === 'absolute');
+  assert.match(found.detail, /^1 wrong/);
+});
+
+test('all, offtopic and nobody: only the wrong options are judged', () => {
+  const topicText = 'Een regelkaart toont het procesgemiddelde en de regelgrenzen.';
+  const opts = ['Het procesgemiddelde', 'Negeren van losse uitschieters', 'De regelgrenzen', 'Kleurrijke feestelijke slingers'];
+  const clean = lintQuestion(all('Wat zie je op de kaart?', opts, ['Negeren van losse uitschieters', 'Kleurrijke feestelijke slingers']), { lang: 'nl', tier: 1, kind: 'recall', topicText });
+  assert.ok(!clean.some((f) => f.rule === 'offtopic' || f.rule === 'nobody'), 'right answers are not wrong options');
+  const bad = lintQuestion(all('Wat zie je op de kaart?', opts, ['Het procesgemiddelde', 'De regelgrenzen']), { lang: 'nl', tier: 1, kind: 'recall', topicText }).map((f) => f.rule);
+  assert.ok(bad.includes('offtopic') && bad.includes('nobody'));
+});
+
+test('all, echo: flagged when exactly the right options repeat words of the question', () => {
+  const q = 'Wat hoort bij de overdracht van het onderhoudsrooster?';
+  const keys = ['Het onderhoudsrooster met de eigenaar', 'De datum van de overdracht'];
+  assert.ok(rules(all(q, [...keys, 'Een nieuw logo', 'Een feestje'], keys)).includes('echo'));
+  assert.ok(!rules(all(q, [...keys, 'Een oud onderhoudsrooster', 'Een feestje'], keys)).includes('echo'), 'a wrong option repeats them too');
+  const one = ['Het onderhoudsrooster met de eigenaar', 'De lijst met open punten'];
+  assert.ok(!rules(all(q, [...one, 'Een nieuw logo', 'Een feestje'], one)).includes('echo'), 'picking by echo does not give the set');
+});
+
+test('length: the shortest option of five or six, not of the first four', () => {
+  const opts = ['De lijst met open punten', 'De naam van de eigenaar', 'Het rooster van volgende week', 'De afspraak over de opvolging', 'Een logo'];
+  assert.ok(rules(all('Wat hoort erbij?', opts, opts.slice(0, 2))).includes('length'));
+});
+
+test('all, length: the right set as a whole far longer or shorter than the wrong ones', () => {
+  const long = ['De lijst met open punten en eigenaren', 'De afspraak over wie het werk overneemt', 'Een nieuw logo', 'Een feestje'];
+  const f = lintQuestion(all('Wat hoort erbij?', long, long.slice(0, 2)), { lang: 'nl', tier: 1, kind: 'recall' }).find((x) => x.rule === 'length');
+  assert.match(f.detail, /right option/);
+  assert.match(rules(all('Wat hoort erbij?', long, long.slice(2))).join(), /length/, 'and the other way round');
+  const mixed = ['De lijst met open punten en eigenaren', 'Een nieuwe eigenaar', 'De afspraak over wie het werk overneemt', 'Een groot feestje'];
+  assert.ok(!rules(all('Wat hoort erbij?', mixed, mixed.slice(0, 2))).includes('length'));
+});
+
+test('best: the runner-up is a wrong option for the rules', () => {
+  const qn = { kind: 'best', q: 'Wat is de beste stap?', options: ['Vraag wat er speelt', 'Nooit iets toezeggen', 'Stuur een mail', 'Wacht een week'], answer: 'Vraag wat er speelt', close: 'Nooit iets toezeggen', why: 'x' };
+  assert.ok(rules(qn).includes('absolute'));
+});
+
+test('order and match: duplicates are found; no other rule reads the right items', () => {
+  const twice = 'Meet het verschil op de lijn';
+  const order = { kind: 'order', q: 'Zet in volgorde.', items: [twice, 'Kies de oorzaak', twice], why: 'x' };
+  assert.deepEqual(rules(order, { tier: 4 }), ['duplicate']);
+  const match = (l, r) => ({ kind: 'match', q: 'Koppel.', pairs: [['Nooit a', l], ['Negeren b', r], ['c', 'Alleen d']], why: 'x' });
+  assert.deepEqual(rules(match(twice, twice), { tier: 4 }), ['duplicate']);
+  assert.deepEqual(rules(match('e', 'f'), { tier: 4 }), []);
+  const opposite = { kind: 'order', q: 'Zet in volgorde.', items: ['Het risico vóór de ingreep schatten', 'Het risico na de ingreep schatten', 'Vergelijken'], why: 'x' };
+  assert.deepEqual(rules(opposite), [], 'one short word apart is another step');
+  const signs = { kind: 'match', q: 'Koppel.', pairs: [['JR', 'Minstens 27 J bij +20 °C'], ['J2', 'Minstens 27 J bij −20 °C']], why: 'x' };
+  assert.deepEqual(rules(signs), [], 'a sign is a difference');
+});
+
+test('gap with choices: the accepted words are right, the other choices are wrong options', () => {
+  const gap = (choices, accept) => ({ kind: 'gap', q: 'Vul in.', text: 'Een kaart wijst ___ uit.', accept, choices, why: 'x' });
+  assert.ok(rules(gap(['variatie', 'altijd', 'kosten'], ['variatie'])).includes('absolute'));
+  assert.ok(!rules(gap(['altijd', 'soms', 'kosten'], ['altijd'])).includes('absolute'));
+  const bank = lintQuestion(gap(['variatie', 'feestelijke slingers'], ['variatie']), { lang: 'nl', tier: 1, kind: 'recall', topicText: 'Een kaart.' });
+  assert.ok(!bank.some((f) => f.rule === 'offtopic'), 'words in a word bank need not come from the lesson');
+  assert.deepEqual(rules({ kind: 'gap', q: 'Vul in.', text: '___', accept: ['nooit'], why: 'x' }, { tier: 4 }), [], 'a typed gap has no options');
+});

@@ -3,31 +3,51 @@
     "offtopic": 4
   },
   "pm.consult": {
-    "offtopic": 6
+    "offtopic": 6,
+    "echo": 2
   },
   "pm.devops": {
     "offtopic": 1
   },
   "pm.itproject": {
-    "offtopic": 3
+    "offtopic": 2
   },
   "pm.lead": {
-    "offtopic": 6
+    "offtopic": 4
   },
   "pm.negotiate": {
     "offtopic": 2
   },
   "pm.outside": {
-    "offtopic": 8,
-    "absolute": 1
+    "offtopic": 5
   },
   "pm.perform": {
-    "offtopic": 8
+    "offtopic": 6
   },
   "pm.portfolio": {
-    "offtopic": 2
+    "offtopic": 2,
+    "length": 2
   },
   "pm.stuck": {
-    "offtopic": 4
+    "offtopic": 3
+  },
+  "eng.flow": {
+    "absolute": 2
+  },
+  "eng.process": {
+    "absolute": 2
+  },
+  "eng.machining": {
+    "length": 1
+  },
+  "eng.lines": {
+    "length": 2
+  },
+  "pm.formats": {
+    "length": 1,
+    "echo": 1
+  },
+  "pm.run": {
+    "echo": 1
   }
 }
