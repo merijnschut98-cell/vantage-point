@@ -179,15 +179,15 @@ export default {
       title: 'Een grafiek met grenzen lezen',
       pre: [
         {
-          q: 'Op een grafiek van een weekcijfer staan een middellijn en twee buitenste lijnen. Waarvoor dienen die buitenste lijnen?',
+          q: 'Je wilt in een grafiek laten zien hoe ver een weekcijfer normaal op en neer gaat. Waar haal je die grenzen vandaan?',
           options: [
-            'Ze laten zien welk doel voor dit cijfer is afgesproken',
-            'Ze laten zien wat de klant minstens van de levering verwacht',
-            'Ze laten zien waar de gewone ruis van dit cijfer ophoudt',
-            'Ze laten zien wat de beste week van het jaar is geweest',
+            'Uit het doel dat voor dit jaar is afgesproken',
+            'Uit wat de klant minstens van ons verwacht',
+            'Uit de weken die dit cijfer al achter de rug heeft',
+            'Uit de beste weken van de laatste twaalf maanden',
           ],
-          answer: 'Ze laten zien waar de gewone ruis van dit cijfer ophoudt',
-          why: 'De buitenste lijnen komen uit de eigen weken van het cijfer. Ze zeggen wat het gewoonlijk doet, niet wat iemand wil.',
+          answer: 'Uit de weken die dit cijfer al achter de rug heeft',
+          why: 'De grenzen komen uit de eigen weken van het cijfer, goede en slechte. Ze zeggen wat het gewoonlijk doet, niet wat iemand wil.',
         },
       ],
       parts: [
@@ -287,11 +287,11 @@ export default {
           why: 'Een punt buiten de grenzen is op zich al een signaal, ook als de weken eromheen gewoon zijn. Acht op een rij is een andere regel.',
         },
         {
-          q: 'Negen weken op rij liggen boven het gemiddelde, alle binnen de grenzen. De fabriek volgt de regel van acht. Wat lees je?',
+          q: 'De doorlooptijd ligt acht weken op rij onder het gemiddelde, steeds binnen de grenzen. De fabriek volgt de regel van acht. Wat lees je?',
           options: [
             'Een fout: de grenzen moeten dan breder worden gemaakt',
             'Geen signaal: er ligt geen punt buiten de grenzen',
-            'Geen signaal: boven het gemiddelde is goed nieuws',
+            'Geen signaal: een kortere doorlooptijd is goed nieuws',
             'Een signaal: er is waarschijnlijk iets verschoven',
           ],
           answer: 'Een signaal: er is waarschijnlijk iets verschoven',
@@ -435,8 +435,8 @@ export default {
           id: 'redweek',
           title: 'De regel voor rood: weekcijfers',
           teach: [
-            'Bij elk ander week- of maandcijfer, en als de actiegrens niet is overschreden, vraag je eerst of er een signaal is. Signaal: eerst de telling controleren, dan de oorzaak in het werk zoeken. Geen signaal: noteer “binnen de gewone schommeling, deze week geen actie”. Nog geen grafiek met grenzen, of minder dan ongeveer tien punten (weken, of maanden bij een maandcijfer): noteer “nog te vroeg om te zeggen”, met wie de grafiek regelt en wanneer je weer kijkt.',
-            'Is het niveau niet goed genoeg, met of zonder signaal, dan gaat het naar een verbeterproject. Het niveau is het gemiddelde over de weken, niet deze ene week. Zo heeft elk rood cijfer nog steeds een actie of een notitie. Voor het controleren van de telling: zie de les “Twee systemen, twee cijfers”.',
+            'Bij elk ander week- of maandcijfer, en als de actiegrens niet is overschreden, vraag je eerst of er een signaal is. Signaal: eerst de telling controleren, dan de oorzaak in het werk zoeken. Geen signaal: noteer “binnen de gewone schommeling, deze week geen actie” (of: deze maand). Nog geen grafiek met grenzen, of minder dan ongeveer tien punten (weken, of maanden bij een maandcijfer): noteer “nog te vroeg om te zeggen”, met wie de grafiek regelt en wanneer je weer kijkt.',
+            'Is het niveau niet goed genoeg, met of zonder signaal, dan gaat het naar een verbeterproject. Het niveau is het gemiddelde over de weken of maanden, niet dit ene cijfer. Zo heeft elk rood cijfer nog steeds een actie of een notitie. Voor het controleren van de telling: zie de les “Twee systemen, twee cijfers”.',
           ],
           why: [
             'Elke uitkomst heeft een eigen vervolg, dus niemand hoeft ter plekke iets te verzinnen om druk te lijken.',
@@ -583,7 +583,7 @@ export default {
       situation: {
         scene: 'In het maandoverleg van een verpakkingsfabriek vraagt de plantmanager elk afdelingshoofd om elke rode week van de afgelopen maand uit te leggen. Het grootste deel van de 90 minuten gaat op aan uitleg. Jij hebt XmR-kaarten van de vijf belangrijkste cijfers: vier zonder signaal, en de uitval op lijn 2 ligt sinds week 14 boven de bovengrens.',
         ask: 'Wat stel je de plantmanager voor?',
-        model: 'Ik zou hem de vijf grafieken laten zien en zeggen: vier laten gewone ruis zien, dus daar ging de uitleg over toeval. De uitval op lijn 2 heeft sinds week 14 een signaal: eerst controleren we de telling, dan zoeken we in het werk. De tijd gaat naar dat signaal en naar cijfers die niet goed genoeg zijn, met een verbeterproject. Losse rode weken zonder signaal krijgen een notitie.',
+        model: 'Ik zou hem de vijf grafieken laten zien en zeggen: vier laten geen signaal zien, dus daar hoeven we niet voor elke week een oorzaak te zoeken. De uitval op lijn 2 heeft sinds week 14 een signaal: eerst controleren we de telling, dan zoeken we in het werk. De tijd gaat naar dat signaal en naar cijfers die niet goed genoeg zijn, met een verbeterproject. Losse rode weken zonder signaal krijgen een notitie.',
         rubric: ['Scheidt het signaal van gewone ruis met de grafieken', 'Stuurt de overlegtijd naar signalen en naar verbetering', 'Stopt met uitleg over losse weken zonder signaal'],
         pushback: {
           lines: ['Mijn bazen bij het concern kijken naar rood en groen. Ik kan ze geen kronkelgrafieken sturen.', 'Dus jij zegt dat ik een slechte week moet negeren?'],

@@ -179,15 +179,15 @@ export default {
       title: 'Reading a chart with limits',
       pre: [
         {
-          q: 'A chart of a weekly number has a middle line and two outer lines. What are the outer lines for?',
+          q: 'You want to show in a chart how far a weekly number normally goes up and down. Where do you get those limits from?',
           options: [
-            'They show the target that was set for this number',
-            'They show the least the customer expects from delivery',
-            'They show where this number’s ordinary noise stops',
-            'They show what the best week of the year was',
+            'From the target that was set for this year',
+            'From the least the customer expects of us',
+            'From the weeks this number has already had',
+            'From the best weeks of the last twelve months',
           ],
-          answer: 'They show where this number’s ordinary noise stops',
-          why: 'The outer lines come from the number’s own weeks. They say what it usually does, not what anyone wants.',
+          answer: 'From the weeks this number has already had',
+          why: 'The limits come from the number’s own weeks, good and bad. They say what it usually does, not what anyone wants.',
         },
       ],
       parts: [
@@ -287,11 +287,11 @@ export default {
           why: 'A point outside the limits is a signal by itself, even if the weeks around it are ordinary. Eight in a row is a different rule.',
         },
         {
-          q: 'Nine weeks in a row are above the average, all within the limits. The plant follows the rule of eight. What do you read?',
+          q: 'Lead time has been below the average for eight weeks in a row, always within the limits. The plant follows the rule of eight. What do you read?',
           options: [
             'A mistake: the limits must be made wider',
             'No signal: not one point is outside the limits',
-            'No signal: above the average is good news',
+            'No signal: a shorter lead time is good news',
             'A signal: something has probably shifted',
           ],
           answer: 'A signal: something has probably shifted',
@@ -433,8 +433,8 @@ export default {
           id: 'redweek',
           title: 'The rule for red: weekly numbers',
           teach: [
-            'For any other weekly or monthly KPI, and when the line is not crossed: first ask whether there is a signal. Signal: check the count first, then look for the cause in the work. No signal: the note reads “within normal variation, no action this week”. No chart with limits yet, or fewer than about ten points (weeks, or months for a monthly KPI): the note reads “too early to tell”, with the name of who arranges the chart and the date you look again.',
-            'If the level is not good enough, with or without a signal, it goes to an improvement project. The level is the average over the weeks, not this one week. So every red still has an action or a note. For checking the count, see the lesson “Two systems, two numbers”.',
+            'For any other weekly or monthly KPI, and when the line is not crossed: first ask whether there is a signal. Signal: check the count first, then look for the cause in the work. No signal: the note reads “within normal variation, no action this week” (or: this month). No chart with limits yet, or fewer than about ten points (weeks, or months for a monthly KPI): the note reads “too early to tell”, with the name of who arranges the chart and the date you look again.',
+            'If the level is not good enough, with or without a signal, it goes to an improvement project. The level is the average over the weeks or months, not this one figure. So every red still has an action or a note. For checking the count, see the lesson “Two systems, two numbers”.',
           ],
           why: [
             'Each outcome has its own next step, so nobody has to make something up on the spot to look busy.',
@@ -476,7 +476,7 @@ export default {
       said: 'What you hear in projects: “Before anyone explains this week, is it a signal or just a normal week for this process?”',
       recall: [
         {
-          q: 'Two plants deliver 85 percent on time on average. Plant A jumps about 2 points from week to week, plant B about 6. This week both are at 78. Where is that a signal first?',
+          q: 'Two plants deliver 85 percent on time on average. Plant A jumps about 2 points from week to week, plant B about 6. This week both are at 78. At which plant is that a signal?',
           options: [
             'At B, because its number goes up and down the most',
             'At A, because its limits lie closer to the 85',
@@ -581,7 +581,7 @@ export default {
       situation: {
         scene: 'At the monthly review of a packaging plant, the plant manager asks each department head to explain every red week of the past month. Most of the 90 minutes goes on explanations. You have XmR charts of the five main numbers: four show no signal, and scrap on line 2 has been above the upper limit since week 14.',
         ask: 'What do you propose to the plant manager?',
-        model: 'I would show him the five charts and say: four show ordinary noise, so those explanations were about chance. Scrap on line 2 has had a signal since week 14: first we check the count, then we look in the work. The time goes to that signal and to numbers that are not good enough, with an improvement project. Single red weeks without a signal get a note.',
+        model: 'I would show him the five charts and say: four show no signal, so there we need not look for a cause for every week. Scrap on line 2 has had a signal since week 14: first we check the count, then we look in the work. The time goes to that signal and to numbers that are not good enough, with an improvement project. Single red weeks without a signal get a note.',
         rubric: ['Separates the signal from ordinary noise with the charts', 'Moves meeting time to signals and improvement', 'Stops explanations of single weeks without a signal'],
         pushback: {
           lines: ['My bosses at group look at red and green. I can’t send them squiggly charts.', 'So you’re telling me to ignore a bad week?'],
@@ -739,7 +739,7 @@ export default {
           options: [
             'How many weeks you need',
             'Whether the limits suit figures that are not bell-shaped',
-            'Whether a row must be in time order',
+            'Whether the weeks must be in time order',
             'How many weeks in a row make a signal',
             'Whether limits come from the process itself',
           ],

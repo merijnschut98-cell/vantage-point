@@ -67,7 +67,7 @@ export default {
     kind: 'chart', type: 'line', title: L('Eleven points down, yet an ordinary month', 'Elf punten lager, toch een gewone maand'),
     x: { from: 1, title: L('month', 'maand') }, axis: { min: 70, max: 100, step: 10, unit: pct },
     refs: [{ role: 'average', at: 85, label: usual }],
-    series: [s('solid', L('on time', 'op tijd'), [84, 86, 85, 83, 87, 84, 85, 86, 84, 85, 86, 96, 85, 84, 86, 85, 83, 86, 84, 85, 86, 84, 85, 85])],
+    series: [s('solid', L('on-time delivery', 'levering op tijd'), [84, 86, 85, 83, 87, 84, 85, 86, 84, 85, 86, 96, 85, 84, 86, 85, 83, 86, 84, 85, 86, 84, 85, 85])],
     marks: [{ at: [12], label: L('same month last year', 'dezelfde maand vorig jaar') }, { at: [24], label: L('this month', 'deze maand') }],
   },
   // perf.variation.boardcompare, part "ytd": the year to date hides the last quarter

@@ -171,7 +171,7 @@ export default {
           id: 'extreme',
           title: 'Extreem blijft zelden extreem',
           teach: [
-            'De grafiek laat drie weken zien van zes even goede teams. Niemand heeft iets veranderd. Elke week is een ander het laagste team, en het team dat vorige week laagste was, komt weer omhoog. Een rondje is het laagste team, een vierkantje het laagste van vorige week.\n\nDit heet terugkeer naar het gemiddelde (regression to the mean). Na een uitschieter, omhoog of omlaag, volgt meestal een gewonere waarde.\n\nLigt een punt buiten de grenzen, wacht dan niet: eerst de telling controleren, dan de oorzaak in het werk zoeken.',
+            'De grafiek laat drie weken zien van zes even goede teams. Niemand heeft iets veranderd. Elke week is een ander het laagste team, en het team dat vorige week laagste was, komt weer omhoog. Een ring is het laagste team, een vierkantje het laagste van vorige week.\n\nDit heet terugkeer naar het gemiddelde (regression to the mean). Na een uitschieter, omhoog of omlaag, volgt meestal een gewonere waarde.\n\nLigt een punt buiten de grenzen, wacht dan niet: eerst de telling controleren, dan de oorzaak in het werk zoeken.',
           ],
           why: ['Wie dit niet weet, ziet in elk herstel een gevolg van wat hij deed, en in elke terugval een teken dat het misgaat.'],
           simpler: ['Denk aan een slechte dag op de fiets: tegenwind, een lekke band, rood licht. De dag erna ga je vaak vlotter, zonder dat je iets anders doet. Zo gewoon is het.'],
@@ -183,7 +183,7 @@ export default {
           title: 'Straf lijkt te werken',
           teach: [
             'Team C en team D zijn even goed. In week 6 hebben ze allebei een slechte week. Team C krijgt een uitbrander, tegen team D zegt niemand iets.\n\nWat verwacht je van week 7, bij team C en bij team D? Bedenk eerst je antwoord en ga dan verder.',
-            'Het rondje is de slechte week. Daarna zitten beide teams weer rond het gewone niveau van 85, met en zonder uitbrander. De as begint bij 70, niet bij nul.\n\nWie na een slechte week moppert, ziet het vaak beter gaan. Wie na een goede week prijst, ziet het vaak zakken. Tversky en Kahneman beschreven vlieginstructeurs die daaruit afleidden dat straf helpt en lof schaadt. Die conclusie klopt niet. Het was een gesprek, geen proef. Of een uitbrander ooit helpt, zie je hier niet aan.',
+            'De ring is de slechte week. Daarna zitten beide teams weer rond het gewone niveau van 85, met en zonder uitbrander. De as begint bij 70, niet bij nul.\n\nWie na een slechte week moppert, ziet het vaak beter gaan. Wie na een goede week prijst, ziet het vaak zakken. Tversky en Kahneman beschreven vlieginstructeurs die daaruit afleidden dat straf helpt en lof schaadt. Die conclusie klopt niet. Het was een gesprek, geen proef. Of een uitbrander ooit helpt, zie je hier niet aan.',
           ],
           why: ['Eerst voorspellen maakt het verschil zichtbaar tussen wat je denkt dat hielp en wat ook zonder had gebeurd.', 'Zo wordt een manager strenger dan hij wil, omdat strengheid lijkt te werken en een compliment niet.'],
           simpler: [null, 'Denk aan een kind dat slecht slaapt en de volgende nacht weer goed, met of zonder preek. Wie gepreekt heeft, denkt dat de preek hielp, terwijl het misschien vanzelf kwam.'],
@@ -329,7 +329,7 @@ export default {
           id: 'small',
           title: 'Klein betekent wild',
           teach: [
-            'In de grafiek staan zes verzonnen vestigingen, met het deel van de orders dat op tijd was. Het rondje is een kleine vestiging: die staan bovenaan en onderaan. De grote liggen dicht bij elkaar. Bij 5 orders is één te late order 20 punten, bij 200 een half punt.\n\nDe statisticus Wainer beschreef dit voor nierkanker per Amerikaans district: de laagste én de hoogste cijfers kwamen uit dunbevolkte districten. Soms doet grootte zelf ook iets, dat kan naast elkaar bestaan.',
+            'In de grafiek staan zes verzonnen vestigingen, met het deel van de orders dat op tijd was. Een ring is een kleine vestiging: die staan bovenaan en onderaan. De grote liggen dicht bij elkaar. Bij 5 orders is één te late order 20 punten, bij 200 een half punt.\n\nDe statisticus Wainer beschreef dit voor nierkanker per Amerikaans district: de laagste én de hoogste cijfers kwamen uit dunbevolkte districten. Soms doet grootte zelf ook iets, dat kan naast elkaar bestaan.',
           ],
           why: ['Zonder dit te weten geef je de kleinste vestiging de prijs of de schuld, terwijl het aantal het meeste verklaart.'],
           simpler: ['Denk aan een quiz met twee vragen naast een quiz met honderd vragen. Bij twee vragen haalt iemand makkelijk alles goed of alles fout. Bij honderd komt iedereen dichter bij zijn eigen niveau.'],
@@ -370,7 +370,7 @@ export default {
             kind: 'faded',
             text: 'Verzonnen voorbeeld. Vier depots, te late leveringen deze maand: depot Noord 1 van 4, depot Oost 45 van 300, depot Zuid 80 van 320, depot West 2 van 6. De directie wil vrijdag een ranglijst.',
             ask: 'Wat laat jij zien, en wat zeg je over depot Zuid?',
-            reveal: 'Geen ranglijst. Toon bij elk depot het aantal: 1 van 4, 45 van 300, 80 van 320, 2 van 6. Noord en West zijn te klein om te rangschikken; neem meer maanden samen. Zuid heeft 25 procent te laat en Oost 15, allebei op ruim driehonderd orders. Dat verschil is te groot om te negeren. Vraag eerst of ze hetzelfde tellen en hetzelfde soort werk doen.',
+            reveal: 'Geen ranglijst. Toon bij elk depot het aantal: 1 van 4, 45 van 300, 80 van 320, 2 van 6. Noord en West zijn te klein om te rangschikken; neem meer maanden samen. Zuid heeft 25 procent te laat en Oost 15, allebei op driehonderd orders of meer. Dat verschil is te groot om te negeren. Vraag eerst of ze hetzelfde tellen en hetzelfde soort werk doen.',
           },
           ask: ['r3', 'c0'],
         },
@@ -488,7 +488,7 @@ export default {
           id: 'lastyear',
           title: 'Tegen vorig jaar',
           teach: [
-            'December naast december zetten is slim als er een seizoen is. Maar je meet dan tegen één maand, en die kan een uitschieter zijn.\n\nIn de grafiek staan 24 maanden; de as begint bij 70, niet bij nul. Het gewone niveau is ongeveer 85. Het rondje is dezelfde maand vorig jaar: 96. Het vierkantje is deze maand: 85, heel gewoon. Toch ziet de directie een daling van 11 punten. Vraag ook wat er vorig jaar anders was: een telfout, of iets goeds dat je kunt herhalen?',
+            'December naast december zetten is slim als er een seizoen is. Maar je meet dan tegen één maand, en die kan een uitschieter zijn.\n\nIn de grafiek staan 24 maanden; de as begint bij 70, niet bij nul. Het gewone niveau is ongeveer 85. De ring is dezelfde maand vorig jaar: 96. Het vierkantje is deze maand: 85, heel gewoon. Toch ziet de directie een daling van 11 punten. Vraag ook wat er vorig jaar anders was: een telfout, of iets goeds dat je kunt herhalen?',
           ],
           why: ['Een daling ten opzichte van een uitschieter leidt tot actie tegen niets, en een stijging tegen een slechte maand tot lof zonder reden.'],
           simpler: ['Denk aan iemand die zegt dat hij veel minder slaapt dan op vakantie. Dat klopt, maar de vakantie was de uitzondering. Je wilt weten hoe hij slaapt in een gewone week.'],
@@ -509,7 +509,7 @@ export default {
           id: 'ytd',
           title: 'Wat het jaarcijfer verbergt',
           teach: [
-            'Het jaar tot nu toe telt alle maanden samen. Een goede start kan een slecht kwartaal dekken.\n\nDe grafiek toont het cijfer per maand en het jaar tot nu toe, met elke maand evenveel orders. De as begint bij 75. Januari tot maart waren 95, daarna 83, 82 en 84. Het jaar tot nu toe is in juni 89: boven het doel van 88, terwijl de laatste drie maanden er allemaal onder lagen.',
+            'Het jaar tot nu toe telt alle maanden samen. Een goede start kan een slecht kwartaal dekken.\n\nDe grafiek toont het cijfer per maand en het jaar tot nu toe, met elke maand evenveel orders. De as begint bij 75, niet bij nul. Januari tot maart waren 95, daarna 83, 82 en 84. Het jaar tot nu toe is in juni 89: boven het doel van 88, terwijl de laatste drie maanden er allemaal onder lagen.',
           ],
           why: ['Een groen jaarcijfer haalt de aandacht weg van een probleem dat al drie maanden loopt.'],
           simpler: ['Denk aan een spaarpot die na een goede start nog vol lijkt. Als je de laatste maanden alleen maar uitgaf, zie je dat pas als je per maand kijkt.'],
@@ -538,7 +538,7 @@ export default {
             kind: 'faded',
             text: 'Verzonnen voorbeeld. De directeur heeft de dia klaar: “Levering op tijd 11 punten lager dan vorig jaar.” De vergadering is morgen. Je weet dat maand 12 vorig jaar 96 was en de andere maanden rond 85.',
             ask: 'Wat doe je vandaag?',
-            reveal: 'Vraag of hij vijf minuten heeft. Begin bij wat klopt: “De elf punten kloppen.” Vraag dan: “Mag ik je de 24 maanden laten zien? Die ene maand vorig jaar was een uitschieter.” Geef hem de grafiek en laat hem zelf kiezen wat hij ermee doet.',
+            reveal: 'Vraag of hij vijf minuten heeft. Begin bij wat klopt: “De elf punten kloppen.” Vraag dan: “Mag ik u de 24 maanden laten zien? Die ene maand vorig jaar was een uitschieter.” Geef hem de grafiek en laat hem zelf kiezen wat hij ermee doet.',
           },
           ask: ['r4', 'c0'],
         },
@@ -551,7 +551,7 @@ export default {
             '“De daling klopt, maar die ene maand vorig jaar was ongewoon hoog.”',
             '“Dat is gewoon ruis, zo’n daling hoort bij dit cijfer.”',
             '“Vergelijk liever met vorige maand, dat geeft een eerlijker beeld.”',
-            '“Daar heb je gelijk in, we moeten direct iets doen aan levering.”',
+            '“Daar hebt u gelijk in, we moeten direct iets doen aan levering.”',
           ],
           answer: '“De daling klopt, maar die ene maand vorig jaar was ongewoon hoog.”',
           why: 'Je begint bij wat klopt en voegt toe wat ontbreekt. Dat het ruis is, weet je niet zonder de andere maanden. Vorige maand is weer maar één maand. En meteen handelen lost niets op als deze maand gewoon is.',
@@ -581,13 +581,13 @@ export default {
         {
           q: 'Je vindt een vergelijking van de directeur misleidend. Wat neem je mee als je hem spreekt?',
           options: [
-            'Een uitleg over ruis en signaal, met voorbeelden per maand',
+            'Een uitleg over ruis en signaal, om de vergelijking te beoordelen',
             'Een betere vergelijking op één pagina, met bron en periode',
             'De mening van collega’s dat zijn vergelijking niet klopt',
             'Een voorstel om de dia’s voortaan zelf te maken',
           ],
           answer: 'Een betere vergelijking op één pagina, met bron en periode',
-          why: 'Met een beeld dat hij kan controleren, kan hij zelf kiezen. Een uitleg over statistiek helpt hem morgen niet, en de mening van anderen zet hem klem.',
+          why: 'Met een beeld dat hij kan controleren, kan hij zelf kiezen. Na een uitleg over statistiek heeft hij nog steeds geen betere vergelijking, en de mening van anderen zet hem klem.',
         },
         {
           kind: 'best',
@@ -629,11 +629,11 @@ export default {
       situation: {
         scene: 'Verzonnen situatie. Op de gang zegt de directeur: “Levering op tijd staat dit jaar op 89, boven het doel van 88. Morgen zeg ik het managementteam dat het goed gaat.” Jij hebt de maanden gezien. Januari tot en met maart waren 95, april, mei en juni waren 83, 82 en 84.',
         ask: 'Wat zeg je?',
-        model: 'Dat klopt, over het hele jaar zitten we boven het doel. Heb je twee minuten? Ik heb de maanden op één pagina gezet. Het eerste kwartaal was 95. De laatste drie maanden waren 83, 82 en 84, alle drie onder het doel. Wil je die erbij laten zien? Dan hoort het team het morgen van jou.',
+        model: 'Dat klopt, over het hele jaar zitten we boven het doel. Hebt u twee minuten? Ik heb de maanden op één pagina gezet. Het eerste kwartaal was 95. De laatste drie maanden waren 83, 82 en 84, alle drie onder het doel. Wilt u die erbij laten zien? Dan hoort het team het morgen van u.',
         rubric: ['Begint bij wat klopt', 'Zet de laatste drie maanden naast het jaarcijfer', 'Laat de directeur zelf kiezen en vertellen'],
         pushback: {
           lines: ['De dia’s zijn klaar, daar ga ik nu niet meer aan sleutelen.', 'We sturen op het jaarcijfer, en dat is groen.'],
-          model: 'Je dia kan blijven zoals hij is, want het jaarcijfer klopt. Deze pagina kun je er zo achter zetten. Vraagt iemand hoe het de laatste maanden gaat, dan heb je het antwoord bij de hand. Gaat het zo door, dan zakt het jaarcijfer ook onder het doel. Jij beslist wat je laat zien.',
+          model: 'Uw dia kan blijven zoals hij is, want het jaarcijfer klopt. Deze pagina kunt u er zo achter zetten. Vraagt iemand hoe het de laatste maanden gaat, dan hebt u het antwoord bij de hand. Gaat het zo door, dan zakt het jaarcijfer ook onder het doel. U beslist wat u laat zien.',
           rubric: ['Laat het jaarcijfer staan', 'Biedt een kleine stap die nu nog kan', 'Legt uit wat de directeur eraan heeft'],
         },
       },

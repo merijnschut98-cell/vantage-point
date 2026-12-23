@@ -171,7 +171,7 @@ export default {
           id: 'extreme',
           title: 'Extremes rarely stay extreme',
           teach: [
-            'The chart shows three weeks of six equally good teams. Nobody changed anything. Each week a different one is the lowest team, and the team that was lowest last week comes back up. A circle is the lowest team, a square last week’s lowest.\n\nThis is called regression to the mean. After an extreme value, up or down, usually comes a more ordinary one.\n\nIf a point lies outside the limits, do not wait: check the count first, then look for the cause in the work.',
+            'The chart shows three weeks of six equally good teams. Nobody changed anything. Each week a different one is the lowest team, and the team that was lowest last week comes back up. A ring is the lowest team, a square last week’s lowest.\n\nThis is called regression to the mean. After an extreme value, up or down, usually comes a more ordinary one.\n\nIf a point lies outside the limits, do not wait: check the count first, then look for the cause in the work.',
           ],
           why: ['If you do not know this, you see each recovery as a result of what you did, and each drop as a sign that things are going wrong.'],
           simpler: ['Picture a bad day on the bike: headwind, a flat tyre, red lights. The next day you usually go faster without doing anything different. That is how ordinary it is.'],
@@ -183,7 +183,7 @@ export default {
           title: 'Telling off seems to work',
           teach: [
             'Team C and team D are equally good. In week 6 they both have a bad week. Team C gets a telling-off, nobody says anything to team D.\n\nWhat do you expect of week 7, for team C and for team D? Think of your answer first and then go on.',
-            'The circle is the bad week. After it both teams are back around the usual level of 85, with and without a telling-off. The axis starts at 70, not at zero.\n\nIf you grumble after a bad week, things often improve. If you praise after a good week, they often drop. Tversky and Kahneman described flight instructors who concluded from this that punishment helps and praise harms. That conclusion is wrong. It was a discussion, not an experiment. Whether a telling-off ever helps, you cannot see here.',
+            'The ring is the bad week. After it both teams are back around the usual level of 85, with and without a telling-off. The axis starts at 70, not at zero.\n\nIf you grumble after a bad week, things often improve. If you praise after a good week, they often drop. Tversky and Kahneman described flight instructors who concluded from this that punishment helps and praise harms. That conclusion is wrong. It was a discussion, not an experiment. Whether a telling-off ever helps, you cannot see here.',
           ],
           why: ['Predicting first shows the gap between what you think helped and what would have happened anyway.', 'That is how a manager grows stricter than they want to be, because strictness seems to work and a compliment does not.'],
           simpler: [null, 'Picture a child who sleeps badly and well again the next night, with or without a lecture. Whoever gave the lecture thinks it helped, though it might have come by itself.'],
@@ -329,7 +329,7 @@ export default {
           id: 'small',
           title: 'Small means jumpy',
           teach: [
-            'The chart shows six made-up sites, with the share of orders on time. The circle is a small site: those are at the top and at the bottom. The large ones lie close together. With 5 orders one late order is 20 points, with 200 it is half a point.\n\nThe statistician Wainer described this for kidney cancer by American county: both the lowest and the highest rates came from thinly populated counties. Sometimes size itself also matters; both can be true.',
+            'The chart shows six made-up sites, with the share of orders on time. A ring is a small site: those are at the top and at the bottom. The large ones lie close together. With 5 orders one late order is 20 points, with 200 it is half a point.\n\nThe statistician Wainer described this for kidney cancer by American county: both the lowest and the highest rates came from thinly populated counties. Sometimes size itself also matters; both can be true.',
           ],
           why: ['If you do not know this, you give the smallest site the prize or the blame, while the number explains most of it.'],
           simpler: ['Picture a quiz with two questions next to a quiz with a hundred. With two, it is easy to get all right or all wrong. With a hundred, everyone ends up closer to their own level.'],
@@ -472,7 +472,7 @@ export default {
       title: 'The comparison senior management makes',
       pre: [
         {
-          q: 'This month delivery on time is 85 percent, the same month last year was 96. The director is shocked. What do you want to know first?',
+          q: 'This month on-time delivery is 85 percent, the same month last year was 96. The director is shocked. What do you want to know first?',
           options: [
             'Whether that month last year was an ordinary month',
             'Who was responsible for delivery this month',
@@ -488,7 +488,7 @@ export default {
           id: 'lastyear',
           title: 'Against last year',
           teach: [
-            'Putting December next to December is smart when there is a season. But then you measure against one month, and that month may be an outlier.\n\nThe chart shows 24 months; the axis starts at 70, not at zero. The usual level is about 85. The circle is the same month last year: 96. The square is this month: 85, quite ordinary. Still, senior management sees a fall of 11 points. Also ask what was different last year: a counting error, or something good you can repeat?',
+            'Putting December next to December is smart when there is a season. But then you measure against one month, and that month may be an outlier.\n\nThe chart shows 24 months; the axis starts at 70, not at zero. The usual level is about 85. The ring is the same month last year: 96. The square is this month: 85, quite ordinary. Still, senior management sees a fall of 11 points. Also ask what was different last year: a counting error, or something good you can repeat?',
           ],
           why: ['A fall against an outlier leads to action against nothing, and a rise against a bad month to praise without reason.'],
           simpler: ['Picture someone saying they sleep much less than on holiday. That is true, but the holiday was the exception. You want to know how they sleep in an ordinary week.'],
@@ -509,7 +509,7 @@ export default {
           id: 'ytd',
           title: 'What the year figure hides',
           teach: [
-            'Year to date adds all the months together. A good start can cover a bad quarter.\n\nThe chart shows the figure per month and the year to date, with the same number of orders each month. The axis starts at 75. January to March were 95, then 83, 82 and 84. In June the year to date is 89: above the target of 88, while all of the last three months were below it.',
+            'Year to date adds all the months together. A good start can cover a bad quarter.\n\nThe chart shows the figure per month and the year to date, with the same number of orders each month. The axis starts at 75, not at zero. January to March were 95, then 83, 82 and 84. In June the year to date is 89: above the target of 88, while all of the last three months were below it.',
           ],
           why: ['A green year figure draws attention away from a problem that has been running for three months.'],
           simpler: ['Picture a savings jar that still looks full after a good start. If you only spent during the last months, you only see it when you look month by month.'],
@@ -536,7 +536,7 @@ export default {
           simpler: ['Picture spinach in your boss’s teeth. You do not say it in the meeting, but you do say it quietly aside. They can fix it themselves.'],
           example: {
             kind: 'faded',
-            text: 'Made-up example. The director has the slide ready: “Delivery on time 11 points down on last year.” The meeting is tomorrow. You know that month 12 last year was 96 and the other months around 85.',
+            text: 'Made-up example. The director has the slide ready: “On-time delivery 11 points down on last year.” The meeting is tomorrow. You know that month 12 last year was 96 and the other months around 85.',
             ask: 'What do you do today?',
             reveal: 'Ask whether they have five minutes. Start with what is right: “The eleven points are correct.” Then ask: “May I show you the 24 months? That one month last year was an outlier.” Give them the chart and let them choose what to do with it.',
           },
@@ -581,13 +581,13 @@ export default {
         {
           q: 'You find a director’s comparison misleading. What do you bring when you speak to them?',
           options: [
-            'An explanation of noise and signal, with examples month by month',
+            'An explanation of noise and signal, to judge the comparison',
             'A better comparison on one page, with source and period',
             'Colleagues’ opinion that the comparison is wrong',
             'A proposal to make the slides yourself from now on',
           ],
           answer: 'A better comparison on one page, with source and period',
-          why: 'With a picture they can check, they can choose for themselves. A lesson in statistics does not help them tomorrow, and other people’s opinion corners them.',
+          why: 'With a picture they can check, they can choose for themselves. After a lesson in statistics they still have no better comparison, and other people’s opinion corners them.',
         },
         {
           kind: 'best',
@@ -627,7 +627,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Made-up situation. In the corridor the director says: “Delivery on time is at 89 this year, above the target of 88. Tomorrow I will tell the management team that things are going well.” You have seen the months. January to March were 95, April, May and June were 83, 82 and 84.',
+        scene: 'Made-up situation. In the corridor the director says: “On-time delivery is at 89 this year, above the target of 88. Tomorrow I will tell the management team that things are going well.” You have seen the months. January to March were 95, April, May and June were 83, 82 and 84.',
         ask: 'What do you say?',
         model: 'That is right, over the whole year we are above target. Do you have two minutes? I have put the months on one page. The first quarter was 95. The last three months were 83, 82 and 84, all three below target. Would you like to show those as well? Then the team hears it from you tomorrow.',
         rubric: ['Starts with what is right', 'Puts the last three months beside the year figure', 'Lets the director choose and tell it'],

@@ -25,7 +25,7 @@ All plants, teams and figures are made up.
 - `fair.six`: (90+88+86+84+82+80)/6 = 85. It fits six teams with 50 orders each and the same chance (45, 44, 43, 42, 41, 40 of 50).
 - `fair.two`: team A 86 82 88 84 81 87 85 83 89 84 86 85; team B 83 85 84 87 85 82 88 86 84 88 83 85. Both average 85.0. A is above B in weeks 1, 3, 6, 9, 11 (5), below in weeks 2, 4, 5, 7, 8, 10 (6), level in week 12.
 - `regress.three`: each week sums to 510, average 85. Week 3 is 86 89 84 85 88 78. Lowest: week 1 B (78), week 2 D (76), week 3 F (78). B returns to 88, D to 85.
-- `regress.blame`: team C 88 80 86 91 83 74 87 82 90 84; team D 82 89 84 79 88 74 86 91 81 87. Both 74 in week 6; week 7: C 87, D 86. Usual level 85. The bad week is inside the limits from weeks 1 to 5 (about 64 to 105 for C, 63 to 106 for D).
+- `regress.blame`: team C 88 80 86 91 83 74 87 82 90 84; team D 82 89 84 79 88 74 86 91 81 87. Both 74 in week 6; week 7: C 87, D 86. Usual level 85. The bad week is inside the limits from all ten weeks (about 64 to 105 for C, 63 to 106 for D), and also inside those from weeks 1 to 5 (68 to 104 and 67 to 102).
 - `smallcounts.sites`: A 5/5 = 100, B 176/200 = 88, C 258/300 = 86, D 126/150 = 84, E 205/250 = 82, F 3/5 = 60.
 - `smallcounts.limits` (table), average 85, exact binomial limits, 0.1 percent on each side: 5 orders 20 to 100, 20 orders 55 to 100, 100 orders 73 to 95, 400 orders 79 to 90 percent (rounded).
 - `boardcompare.years`: months 1-11 and 13-24 between 83 and 87; month 12 is 96; month 24 is 85; 96 - 85 = 11 points.
@@ -57,8 +57,8 @@ To build: straight lines between the limits, one below and one above; the upper 
 
 Text for the day the chart exists:
 
-- nl: "Zet je dit in één grafiek, dan heet het een trechterplot (funnel plot). Elke stip is een vestiging. Naar rechts staat het aantal orders, omhoog het percentage op tijd. De streepjeslijn is het gemiddelde, de stippellijnen zijn de grenzen. De as begint bij 50. Eén vestiging ligt buiten de grenzen: het rondje."
-- en: "In one chart this is called a funnel plot. Each dot is a site. To the right is the number of orders, upwards the percentage on time. The dashed line is the average, the dotted lines are the limits. The axis starts at 50. One site lies outside the limits: the circle."
+- nl: "Zet je dit in één grafiek, dan heet het een trechterplot (funnel plot). Elke stip is een vestiging. Naar rechts staat het aantal orders, omhoog het percentage op tijd. De streepjeslijn is het gemiddelde, de stippellijnen zijn de grenzen. De as begint bij 50. Eén vestiging ligt buiten de grenzen: de ring."
+- en: "In one chart this is called a funnel plot. Each dot is a site. To the right is the number of orders, upwards the percentage on time. The dashed line is the average, the dotted lines are the limits. The axis starts at 50. One site lies outside the limits: the ring."
 - Alt (nl): "Trechterplot van twaalf vestigingen: het aantal orders naar rechts, het percentage op tijd omhoog. Eén vestiging, met 180 orders en 68 procent, ligt onder de grens."
 - Alt (en): "Funnel plot of twelve sites: number of orders to the right, percentage on time upwards. One site, with 180 orders and 68 percent, lies below the limit."
 
