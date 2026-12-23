@@ -219,7 +219,7 @@ export default {
           id: 'hour',
           title: 'Het uur erna',
           teach: [
-            'Na het slechte nieuws komt één zin als eerste reactie; die staat in de les Psychologische veiligheid opbouwen. Daarna zeg je drie dingen: wat er nu gebeurt, wie het van jou hoort en wanneer hij iets terughoort. En dan doe je dat. Vergeet ook het terugkoppelen niet.\n\nAls consultant besluit je niet. Zeg wie dat wel doet, bijvoorbeeld de teamleider, en overleg bij twijfel met je eigen projectleider. Reageert een leidinggevende slecht op rood? Zie de les De leidinggevende coachen in het overleg.',
+            'Na het slechte nieuws komt één zin als eerste reactie; die staat in de les Psychologische veiligheid opbouwen. Daarna zeg je drie dingen: wat er nu gebeurt, wie het van jou hoort en wanneer hij iets terughoort. En dan doe je dat. Tot slot moet je terugkoppelen wat eruit kwam.\n\nAls consultant besluit je niet. Zeg wie dat wel doet, bijvoorbeeld de teamleider, en overleg bij twijfel met je eigen projectleider. Reageert een leidinggevende slecht op rood? Zie de les De leidinggevende coachen in het overleg.',
           ],
           why: [
             'Wie iets meldt en niets terughoort, meldt de volgende keer niet. Het uur erna is dus het bewijs.',

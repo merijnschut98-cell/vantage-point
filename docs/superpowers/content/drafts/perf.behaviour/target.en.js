@@ -49,7 +49,7 @@ export default {
           title: 'What gets less?',
           teach: [
             'A new number does not make the working day longer. Time for the counted work comes from somewhere. Often from work nobody counts: helping a colleague, tidying up, reporting a small fault.\n\nThat is not cheating. People do their jobs and follow what management seems to care about.',
-            'So ask one question before the start: “What will get less time because of this?” If you can do without it, fine. If you cannot, agree how you will keep an eye on it. Sometimes looking on the floor yourself is enough.',
+            'So ask one question before the start: “What will get less time because of this?” If you can do without it, no problem. If you cannot, agree how you will keep an eye on it. Sometimes looking on the floor yourself is enough.',
           ],
           why: [
             'Nobody asks after what is not on the board. It slowly fades without anyone deciding that it should.',

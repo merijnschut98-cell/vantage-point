@@ -205,7 +205,7 @@ export default {
           id: 'call',
           title: 'Phone when in doubt',
           teach: [
-            'Help the team leader agree beforehand when his people phone him: as soon as they have doubts, not only once they are certain. He can say: “If you think you may not make it, phone me.”\n\nHe also says that a call for nothing now and then is fine. Otherwise they still wait until it has certainly gone wrong.',
+            'Help the team leader agree beforehand when his people phone him: as soon as they have doubts, not only once they are certain. He can say: “If you think you may not make it, phone me.”\n\nHe also says that a call for nothing now and then is no problem. Otherwise they still wait until it has certainly gone wrong.',
           ],
           why: [
             'Being sure usually comes too late. While there is doubt, there is still time to arrange something.',
@@ -219,7 +219,7 @@ export default {
           id: 'hour',
           title: 'The hour after',
           teach: [
-            'After the bad news comes one sentence as a first reaction; that is in the lesson Building psychological safety. Then you say three things: what happens now, who will hear it from you and when he hears back. And then you do it. Do not forget to report back.\n\nAs a consultant you do not decide. Say who does, for instance the team leader, and talk to your own project lead if in doubt. Does a manager react badly to red? See the lesson Coaching the leader in the review.',
+            'After the bad news comes one sentence as a first reaction; that is in the lesson Building psychological safety. Then you say three things: what happens now, who will hear it from you and when he hears back. And then you do it. Then you report back what happened.\n\nAs a consultant you do not decide. Say who does, for instance the team leader, and talk to your own project lead if in doubt. Does a manager react badly to red? See the lesson Coaching the leader in the review.',
           ],
           why: [
             'Someone who reports something and hears nothing back will not report next time. So the hour after is the proof.',
@@ -699,7 +699,7 @@ export default {
       sayIt: 'Explain in 60 seconds how you see that red is punished and what you then propose to your project lead.',
       terms: [
         { term: 'Blame culture', def: 'A workplace where whoever reports bad news expects punishment or scorn.' },
-        { term: 'Client', def: 'The person at the company who gave the assignment and decides about it.' },
+        { term: 'Client', def: 'The company you do an assignment for, or the person there who gave it and decides about it.' },
         { term: 'Daily board', def: 'A board with the day’s figures that the team discusses together.' },
         { term: 'Signal', def: 'A change in a number that is more than normal variation.' },
       ],

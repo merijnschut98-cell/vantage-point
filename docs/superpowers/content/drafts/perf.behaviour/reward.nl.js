@@ -199,7 +199,7 @@ export default {
           id: 'threshold',
           title: 'Vanaf welke grens?',
           teach: [
-            'De grens is het punt waarboven geld komt. Vaak is het alles of niets, bijvoorbeeld bij 95 procent. Dan telt voor een ploeg die er net onder staat elke extra order. Voor een ploeg die er al ruim boven zit niet.',
+            'De uitbetaalgrens is het punt waarboven geld komt. Vaak is het alles of niets, bijvoorbeeld bij 95 procent. Dan telt voor een ploeg die er net onder staat elke extra order. Voor een ploeg die er al ruim boven zit niet.',
             'Staat een ploeg ver onder de grens, dan kan ze het opgeven. Dit volgt uit de regel zelf. Wat mensen echt doen, moet je op de vloer nakijken.',
           ],
           why: [
@@ -355,7 +355,7 @@ export default {
       sayIt: 'Leg in 60 seconden uit met welke vijf vragen je een bonusregeling leest en wat je daarna voorspelt.',
       terms: [
         { term: 'Bonusregeling', def: 'De afspraak wie extra geld krijgt, waarvoor en wanneer.' },
-        { term: 'Grens', def: 'Het punt vanaf waar er geld wordt uitbetaald.' },
+        { term: 'Uitbetaalgrens', def: 'Het punt vanaf waar er geld wordt uitbetaald.' },
         { term: 'Periode', def: 'De tijd waarover het resultaat wordt gemeten.' },
       ],
     },
