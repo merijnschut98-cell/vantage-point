@@ -3,8 +3,7 @@
     "offtopic": 4
   },
   "pm.consult": {
-    "offtopic": 6,
-    "echo": 2
+    "offtopic": 6
   },
   "pm.devops": {
     "offtopic": 1
@@ -29,24 +28,5 @@
   },
   "pm.stuck": {
     "offtopic": 3
-  },
-  "eng.flow": {
-    "absolute": 2
-  },
-  "eng.process": {
-    "absolute": 2
-  },
-  "eng.machining": {
-    "length": 1
-  },
-  "eng.lines": {
-    "length": 2
-  },
-  "pm.formats": {
-    "length": 1,
-    "echo": 1
-  },
-  "pm.run": {
-    "echo": 1
   }
 }

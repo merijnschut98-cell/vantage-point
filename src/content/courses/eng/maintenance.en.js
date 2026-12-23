@@ -559,9 +559,9 @@ export default {
         {
           q: 'Which of these task lines are specific enough to carry out and to judge? Select all that apply.',
           kind: 'all',
-          options: ['Inspect pump', 'Measure vibration on both motor bearings, act above 4.5 mm/s', 'Check the gearbox regularly', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C', 'Look at the conveyor task'],
+          options: ['Inspect the pump and report oddities to the shift lead', 'Measure vibration on both motor bearings, act above 4.5 mm/s', 'Check the gearbox regularly for wear and leaks', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C', 'Walk along the conveyor and adjust it if needed'],
           answers: ['Measure vibration on both motor bearings, act above 4.5 mm/s', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C'],
-          why: 'A good task names what to measure, where, with which tool and the value that tells you to act. “Inspect pump” and the other vague lines leave all of that open.',
+          why: 'A good task names what to measure, where, with which tool and the value that tells you to act. “Report oddities” and the other vague lines leave all of that open.',
         },
         {
           q: 'A review has deleted a block of PM tasks. What keeps the change safe?',

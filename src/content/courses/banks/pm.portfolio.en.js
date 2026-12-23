@@ -544,7 +544,7 @@ export default {
         'Account managers must check customer data in a second tool',
         'Customers who order by phone get a slower answer during the roll-out',
       ],
-      why: 'A dis-benefit is a negative effect that someone feels. Lost commission, a second tool and slower phone answers all hurt someone. Night ordering and fewer errors are benefits. Giving each dis-benefit an owner turns it from resistance into something that is managed.',
+      why: 'A dis-benefit is a negative effect that someone feels. Lost commission, a second tool and slower phone answers all hurt someone. Longer ordering hours and fewer errors are benefits. Giving each dis-benefit an owner turns it from resistance into something that is managed.',
     },
     {
       id: 'b34',

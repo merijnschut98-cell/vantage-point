@@ -810,13 +810,13 @@ export default {
           "options": [
             "Opnieuw meten op een beter meetmiddel",
             "Leveren en niets zeggen over de veiligheidsband",
-            "Afkeuren",
+            "Het onderdeel afkeuren",
             "Met de klant een regel voor zulke stuks afspreken",
             "De grens op de tekening verruimen"
           ],
           "answers": [
             "Opnieuw meten op een beter meetmiddel",
-            "Afkeuren",
+            "Het onderdeel afkeuren",
             "Met de klant een regel voor zulke stuks afspreken"
           ],
           "why": "Binnen de veiligheidsband is het onderdeel onbeslist: afkeuren, beter meten of een met de klant afgesproken regel volgen. Stilzwijgend leveren of de grens verschuiven beslist niets."

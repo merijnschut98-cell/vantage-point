@@ -52,7 +52,7 @@ function choiceSet(qn) {
   const options = isGap ? qn.choices : qn.options;
   if (!Array.isArray(options)) return null;
   const right = isGap ? qn.accept : Array.isArray(qn.answers) ? qn.answers : [qn.answer];
-  const set = new Set(right || []);
+  const set = new Set(Array.isArray(right) ? right : []);
   return { options, keys: options.filter((o) => set.has(o)), wrong: options.filter((o) => !set.has(o)) };
 }
 
@@ -60,13 +60,14 @@ function choiceSet(qn) {
 // which leaves two places for it. Only the same text counts: steps and pairs are often opposites one short word
 // apart ("before" and "after", "goes up" and "goes down"), which the word comparison of the options drops.
 const sameText = (list) => {
-  const key = (o) => String(o).trim().toLowerCase(); // not tokens: "+20 °C" and "−20 °C" differ
+  // not tokens: "+20 °C" and "−20 °C" differ; spacing and a full stop at the end do not make another text
+  const key = (o) => String(o).trim().replace(/\s+/g, ' ').replace(/[.;]$/, '').toLowerCase();
   const twice = list.find((o, i) => list.findIndex((p) => key(p) === key(o)) < i);
   return twice === undefined ? null : finding('duplicate', `"${twice}" twice`);
 };
 function listsOf(qn) {
   if (Array.isArray(qn.items)) return [qn.items];
-  if (Array.isArray(qn.pairs)) return [qn.pairs.map((p) => p[0]), qn.pairs.map((p) => p[1])];
+  if (Array.isArray(qn.pairs)) { const pairs = qn.pairs.filter(Array.isArray); return [pairs.map((p) => p[0]), pairs.map((p) => p[1])]; }
   return [];
 }
 

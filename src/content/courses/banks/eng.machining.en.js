@@ -122,7 +122,7 @@ export default {
       source: { lesson: "eng.machining.millfeeds", quote: "In milling the tool spins, so the spindle speed follows from the cutter’s diameter: n = Vc × 1,000 / (π × D), the same formula as in turning." },
       kind: "all",
       q: "A programmer moves a pocket program from a Ø16 to a Ø20 end mill, both with three teeth. The catalogue cutting speed and the feed per tooth stay the same. Which of these follow? Select all that apply.",
-      options: ["The spindle speed goes down","The table feed F goes down","The bite per tooth stays the same","The table feed F stays as it was, because the feed per tooth did not change","The spindle speed goes up, because a bigger cutter has more edge to cover"],
+      options: ["The spindle speed goes down","The table feed F goes down","The bite per tooth stays the same","The table feed F stays as it was","The spindle speed goes up"],
       answers: ["The spindle speed goes down","The table feed F goes down","The bite per tooth stays the same"],
       why: "At the same cutting speed a bigger diameter needs fewer revolutions: n = Vc × 1,000 / (π × D), so Ø20 runs a fifth slower than Ø16. The table feed is the feed per tooth times the number of teeth times the spindle speed, so with the same feed per tooth and the same three teeth it falls with the spindle speed. The bite per tooth is the catalogue value and does not change.",
     },

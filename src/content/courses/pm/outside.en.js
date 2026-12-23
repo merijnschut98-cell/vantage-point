@@ -888,7 +888,7 @@ export default {
           "options": [
             "Suppliers rarely know enough about the risks of the client",
             "The client loses its right to a warranty that way",
-            "The supplier will later bill that work as extra",
+            "The supplier will later charge for that as extra work",
             "The risks then get managed against the supplier’s goals"
           ],
           "answer": "The risks then get managed against the supplier’s goals",
@@ -1138,7 +1138,7 @@ export default {
           "options": [
             "That way you learn who will own which risk",
             "In a group the most senior voice sets the tone",
-            "Experts prefer not to talk about risks in groups",
+            "In a group, experts name too many small risks",
             "It keeps the risk register confidential"
           ],
           "answer": "In a group the most senior voice sets the tone",

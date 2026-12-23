@@ -406,7 +406,7 @@ export default {
             "De actielijst met wat echt af is",
             "Een groepsgesprek met het hele team",
             "Wat je ziet op de plek van het werk",
-            "Het laatste rapport aan de stuurgroep",
+            "Je eigen gevoel over wat er misgaat",
             "Wat mensen je onder vier ogen vertellen"
           ],
           "answers": [
@@ -414,7 +414,7 @@ export default {
             "Wat je ziet op de plek van het werk",
             "Wat mensen je onder vier ogen vertellen"
           ],
-          "why": "Papier, de vloer en gesprekken onder vier ogen vullen elkaar aan. In een groep zeggen mensen minder, en een rapport aan de stuurgroep is al een samenvatting."
+          "why": "Papier, de vloer en gesprekken onder vier ogen vullen elkaar aan. In een groep zeggen mensen minder, en een gevoel overtuigt pas als er feiten onder liggen."
         },
         {
           "q": "Koppel elke bron aan wat hij laat zien.",
@@ -2338,7 +2338,7 @@ export default {
             "“Wat moet je maandag kunnen laten zien?”",
             "“Waarom heb je me dit niet eerder gezegd?”",
             "“Wie heeft hier nog meer zicht op?”",
-            "“Wie heeft dit zo bedacht?”"
+            "“Hoeveel mensen heb je hiervoor?”"
           ],
           "answer": "“Wat moet je maandag kunnen laten zien?”",
           "why": "Achter een eis met een deadline zit vaak iets concreets dat iemand moet zien."
@@ -3488,7 +3488,7 @@ export default {
           "options": [
             "Het project stoppen",
             "Het project met het oorspronkelijke plan voortzetten",
-            "Een nieuwe einddatum, verder niets anders",
+            "Een latere einddatum bij dezelfde afspraken",
             "Het besluit een kwartaal uitstellen"
           ],
           "answer": "Het project stoppen",
@@ -3591,10 +3591,10 @@ export default {
         {
           "q": "In een herstartgesprek benoem je ook je eigen aandeel in de eerlijke analyse. Waarom?",
           "options": [
-            "Dan kan niemand je dat later nog verwijten",
+            "Dan kan de sponsor het je later niet meer verwijten",
             "Het maakt de rest van de analyse geloofwaardig",
             "Het beschermt de klant tegen schuldvragen",
-            "Na het gesprek houdt de sponsor je eerder aan"
+            "Zo kun je de andere oorzaken in het gesprek overslaan"
           ],
           "answer": "Het maakt de rest van de analyse geloofwaardig",
           "why": "Als jij je eigen fouten noemt, vertrouwt de sponsor je kijk op de rest."

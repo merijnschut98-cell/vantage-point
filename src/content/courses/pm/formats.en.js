@@ -1249,14 +1249,14 @@ export default {
             'It delivers a visible output you can photograph',
             'It brings in the people who hold the knowledge',
             'It ends with an agenda for the next meeting',
-            'It has one purpose',
+            'It has one clear purpose',
           ],
           answers: [
             'It delivers a visible output you can photograph',
             'It brings in the people who hold the knowledge',
-            'It has one purpose',
+            'It has one clear purpose',
           ],
-          why: 'A visible output, the people with the knowledge and one purpose are the three traits. Sharing progress is a meeting, and the length says nothing.',
+          why: 'A visible output, the people with the knowledge and one purpose are the three traits. Sharing progress and an agenda for the next time belong to a meeting.',
         },
       ],
       practice: [

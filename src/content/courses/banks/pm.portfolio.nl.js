@@ -544,7 +544,7 @@ export default {
         'Accountmanagers moeten klantgegevens in een tweede tool controleren',
         'Klanten die telefonisch bestellen krijgen tijdens de uitrol een trager antwoord',
       ],
-      why: 'Een negatieve baat is een nadeel dat iemand voelt. Verloren commissie, een tweede tool en tragere telefonische antwoorden doen allemaal iemand pijn. Nachtelijk bestellen en minder fouten zijn baten. Een eigenaar geven aan elke negatieve baat maakt van weerstand iets wat gestuurd wordt.',
+      why: 'Een negatieve baat is een nadeel dat iemand voelt. Verloren commissie, een tweede tool en tragere telefonische antwoorden doen allemaal iemand pijn. Ruimere besteltijden en minder fouten zijn baten. Een eigenaar geven aan elke negatieve baat maakt van weerstand iets wat gestuurd wordt.',
     },
     {
       id: 'b34',

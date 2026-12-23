@@ -888,7 +888,7 @@ export default {
           "options": [
             "Leveranciers weten zelden genoeg van de risico’s van de klant",
             "De klant verliest daardoor het recht op garantie",
-            "De leverancier rekent die regie later als meerwerk",
+            "De leverancier brengt dat later als meerwerk in rekening",
             "Dan worden de risico’s beheerst tegen de doelen van de leverancier"
           ],
           "answer": "Dan worden de risico’s beheerst tegen de doelen van de leverancier",
@@ -1138,7 +1138,7 @@ export default {
           "options": [
             "Zo weet je wie welk risico op zijn naam krijgt",
             "In een groep zet de meest senior stem de toon",
-            "Experts praten liever niet in groepen over risico’s",
+            "In een groep noemen experts te veel kleine risico’s",
             "Zo blijft het risicoregister vertrouwelijk"
           ],
           "answer": "In een groep zet de meest senior stem de toon",

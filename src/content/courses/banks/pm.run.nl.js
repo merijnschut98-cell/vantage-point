@@ -124,7 +124,7 @@ export default {
       source: { lesson: 'pm.run.scope', quote: 'Grotere worden een wijzigingsverzoek: een schriftelijk verzoek met de impact, waar de sponsor over beslist' },
       kind: 'gap',
       q: 'Vul het ontbrekende woord in.',
-      text: 'Een schriftelijk verzoek tot scopewijziging met de impact, waar de sponsor over beslist, heet een ___.',
+      text: 'Een schriftelijk voorstel om de scope aan te passen, met de impact, waar de sponsor over beslist, heet een ___.',
       accept: ['wijzigingsverzoek', 'wijzigingsverzoeken'],
       choices: ['wijzigingsverzoek', 'doelzin', 'afweging', 'mijlpaal'],
       why: 'Een wijzigingsverzoek is schriftelijk, met de impact, en de sponsor beslist. De doelzin is de regel waaraan je toetst, de afweging is wat je opgeeft en een mijlpaal is een controlepunt.',

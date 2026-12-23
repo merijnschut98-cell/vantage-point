@@ -212,3 +212,19 @@ test('gap with choices: the accepted words are right, the other choices are wron
   assert.ok(!bank.some((f) => f.rule === 'offtopic'), 'words in a word bank need not come from the lesson');
   assert.deepEqual(rules({ kind: 'gap', q: 'Vul in.', text: '___', accept: ['nooit'], why: 'x' }, { tier: 4 }), [], 'a typed gap has no options');
 });
+
+test('a malformed item gives findings or none, never a crash', () => {
+  const odd = [
+    { kind: 'match', q: 'x', pairs: [null, ['a', 'b'], 5] },
+    { kind: 'gap', q: 'x', text: '___', choices: ['a', 'b', 'c', 'd'], accept: 5 },
+    { kind: 'all', q: null, options: [null, undefined, {}, 3], answers: null },
+    { kind: 'order', q: 'x', items: [null, null, ''] },
+  ];
+  for (const qn of odd) assert.doesNotThrow(() => rules(qn), JSON.stringify(qn));
+});
+
+test('order: the same step twice is found with another end mark or spacing', () => {
+  const qn = (items) => ({ kind: 'order', q: 'Zet in volgorde.', items, why: 'x' });
+  assert.deepEqual(rules(qn(['Meet het verschil', 'Kies de oorzaak', 'Meet  het verschil.'])), ['duplicate']);
+  assert.deepEqual(rules(qn(['Meet het verschil', 'Kies de oorzaak', 'Meet het verschil opnieuw'])), []);
+});

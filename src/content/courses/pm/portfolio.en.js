@@ -1712,7 +1712,7 @@ export default {
         },
         {
           q: 'What is the main purpose of a gateway review or health check?',
-          hint: 'For each option, ask whether the project team could just as well do it itself.',
+          hint: 'Look in the example at what happens after the review.',
           options: ['To rate how well the programme manager is doing the job', 'To give decision makers an independent view before a key decision', 'To audit the supplier’s invoices and hours against the signed contract', 'To prepare the programme’s monthly progress report'],
           answer: 'To give decision makers an independent view before a key decision',
           why: 'It tests readiness and confidence from outside, at the moment it matters.',

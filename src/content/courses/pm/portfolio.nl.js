@@ -1712,7 +1712,7 @@ export default {
         },
         {
           q: 'Wat is het belangrijkste doel van een Gateway-review of gezondheidscheck?',
-          hint: 'Vraag bij elke optie of het projectteam dat net zo goed zelf kan doen.',
+          hint: 'Kijk in het voorbeeld wat er na de review gebeurt.',
           options: ['Beoordelen hoe goed de programmamanager zijn werk doet', 'Beslissers een onafhankelijke blik geven vóór een sleutelbesluit', 'De facturen en uren van de leverancier tegen het contract controleren', 'De maandelijkse voortgangsrapportage van het programma opstellen'],
           answer: 'Beslissers een onafhankelijke blik geven vóór een sleutelbesluit',
           why: 'Het toetst gereedheid en vertrouwen van buitenaf, op het moment dat het ertoe doet.',
