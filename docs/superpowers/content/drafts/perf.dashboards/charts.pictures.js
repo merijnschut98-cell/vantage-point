@@ -10,6 +10,10 @@ const nv = [14, 16, 19, 21, 24, 26];
 const sv = [22, 21, 23, 20, 22, 21];
 const reports = L('reports', 'meldingen');
 const onTime = L('on time', 'op tijd');
+const overtime = L('overtime', 'overuren');
+const faults = L('faults', 'storingen');
+const ov = [120, 130, 145, 150, 170, 180];
+const fv = [30, 31, 31, 32, 33, 33];
 const groups = (names) => names.map(([en, nl]) => L(en, nl));
 const team = (title, values) => ({ title: L(title), series: [s('solid', onTime, values)] });
 
@@ -62,15 +66,12 @@ export default {
       },
     ],
   },
-  // perf.dashboards.dense, part "bullet": stand-in for a bullet graph (limit lines where fair and good start)
+  // perf.dashboards.dense, part "bullet"
   'perf.dashboards.dense.target': {
-    kind: 'chart', type: 'bars', title: L('One number against its target', 'Eén cijfer tegen het doel'),
-    x: { labels: [L('this week', 'deze week')] }, axis: { min: 0, max: 100, step: 25, unit: pct },
-    refs: [
-      { role: 'limit', at: 75, label: L('start of fair', 'begin matig') },
-      { role: 'limit', at: 85, label: L('start of good', 'begin goed') },
-      { role: 'target', at: 90, label: L('target', 'doel') },
-    ],
+    kind: 'chart', type: 'bullet', title: L('One number against its target', 'Eén cijfer tegen het doel'),
+    x: { labels: [L('on time this week', 'op tijd deze week')] }, axis: { min: 0, max: 100, step: 25, unit: pct },
+    refs: [{ role: 'target', at: 90, label: L('target', 'doel') }],
+    bands: [{ to: 75, label: L('poor', 'slecht') }, { to: 85, label: L('fair', 'matig') }, { label: L('good', 'goed') }],
     series: [s('solid', L('actual', 'werkelijk'), [82])],
   },
   // perf.dashboards.dense, part "multiples": six teams on one scale
@@ -106,14 +107,14 @@ export default {
       { title: L('Right: axis from zero', 'Goed: as vanaf nul'), axis: { min: 0, max: 100, step: 25, unit: pct } },
     ],
   },
-  // perf.dashboards.mislead, part "twoaxes": two tight scales that make the lines look alike, then the faults from zero
+  // perf.dashboards.mislead, part "twoaxes": both lines on a second axis, then each from zero
   'perf.dashboards.mislead.measures': {
     kind: 'chart', type: 'line', title: L('The scale makes the line steep', 'De schaal maakt de lijn steil'),
     x: { labels: months },
     panels: [
-      { title: L('Overtime hours, scale 100 to 200', 'Overuren, schaal 100 tot 200'), axis: { min: 100, max: 200, step: 50 }, series: [s('solid', L('overtime', 'overuren'), [120, 130, 145, 150, 170, 180])] },
-      { title: L('Faults, scale 29 to 34', 'Storingen, schaal 29 tot 34'), axis: { min: 29, max: 34, step: 1 }, series: [s('outline', L('faults', 'storingen'), [30, 31, 31, 32, 33, 33])] },
-      { title: L('Faults, now scale 0 to 40', 'Storingen, nu schaal 0 tot 40'), axis: { min: 0, max: 40, step: 10 }, series: [s('outline', L('faults', 'storingen'), [30, 31, 31, 32, 33, 33])] },
+      { title: L('Together, with a second axis', 'Samen, met een tweede as'), axis: { min: 100, max: 200, step: 20, unit: L('hours', 'uren') }, badAxis: { min: 29, max: 34, step: 1, unit: L('number', 'aantal'), label: L('second axis', 'tweede as') }, series: [s('solid', overtime, ov), s('outline', faults, fv)] },
+      { title: L('Overtime hours from zero', 'Overuren vanaf nul'), axis: { min: 0, max: 200, step: 50 }, series: [s('solid', overtime, ov)] },
+      { title: L('Faults from zero', 'Storingen vanaf nul'), axis: { min: 0, max: 40, step: 10 }, series: [s('outline', faults, fv)] },
     ],
   },
   // perf.dashboards.mislead, part "period", question only: a whole year

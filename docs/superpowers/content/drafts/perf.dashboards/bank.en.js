@@ -212,7 +212,7 @@ export default {
         '“Yes, the bar is in the fair part and not in the poor one.”',
       ],
       answer: '“This does not show that; put a small weekly line beside it.”',
-      why: 'A bullet graph sets the present value against target and bands. The three marks are two limits and the target. It holds no earlier value, so it says nothing about better or worse than last month.',
+      why: 'A bullet graph sets the present value against target and bands. The bands lie behind the bar and the line is the target. It holds no earlier value, so it says nothing about better or worse than last month.',
     }),
     q('b19', 'charts', 3, 'dense', 'A bullet graph is a slim bar that shows one number: the value, a mark at the target and bands behind it such as poor, fair and good.', {
       kind: 'best',

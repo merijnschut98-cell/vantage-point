@@ -60,7 +60,7 @@ Left as they are:
 
 - b14, b15, b20, b25 (repair) can be answered by someone who knows the rule; that is what they test.
 - b27: all four options are possible for someone who does not know that a tool fills the first series; who knows it can guess without the chart.
-- b18: the two limit lines ("start of fair", "start of good") look alike, as in the lesson's stand-in. A different look needs a change in the chart kit.
+- b18: now a bullet graph (the chart kit has one), bands to 55 and 70, and the explanation names bands and target.
 
 ## Closest pairs with lesson questions
 

@@ -212,7 +212,7 @@ export default {
         '“Ja, de balk staat in het matige deel en niet in het slechte.”',
       ],
       answer: '“Dat staat hier niet in; zet er een lijntje per week naast.”',
-      why: 'Een bulletgrafiek zet de stand van nu naast doel en banden. De drie strepen zijn twee grenzen en het doel. Er staat geen eerdere waarde in, dus over beter of slechter dan vorige maand zegt hij niets.',
+      why: 'Een bulletgrafiek zet de stand van nu naast doel en banden. Achter de balk liggen de banden en de streep is het doel. Er staat geen eerdere waarde in, dus over beter of slechter dan vorige maand zegt hij niets.',
     }),
     q('b19', 'charts', 3, 'dense', 'Een bulletgrafiek is een smalle balk die één cijfer toont: de waarde, een streep bij het doel en op de achtergrond banden zoals slecht, matig en goed.', {
       kind: 'best',

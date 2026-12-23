@@ -64,15 +64,12 @@ export default {
       weekly('D', onTime, [91, 93, 90, 92, 89, 92, 91, 93, 90, 92], a60),
     ],
   },
-  // b18: stand-in for a bullet graph; the question is about movement
+  // b18: a bullet graph; the question is about movement
   'perf.dashboards.test.kept': {
-    kind: 'chart', type: 'bars', title: L('Appointments kept', 'Afspraken nagekomen'),
+    kind: 'chart', type: 'bullet', title: L('Appointments kept', 'Afspraken nagekomen'),
     x: names([['this week', 'deze week']]), axis: { min: 0, max: 100, step: 25, unit: pct },
-    refs: [
-      { role: 'limit', at: 55, label: L('start of fair', 'begin matig') },
-      { role: 'limit', at: 70, label: L('start of good', 'begin goed') },
-      { role: 'target', at: 78, label: L('target', 'doel') },
-    ],
+    refs: [{ role: 'target', at: 78, label: L('target', 'doel') }],
+    bands: [{ to: 55, label: L('poor', 'slecht') }, { to: 70, label: L('fair', 'matig') }, { label: L('good', 'goed') }],
     series: [s('solid', L('actual', 'werkelijk'), [64])],
   },
   // b20: a line on a cut axis, without a word about it

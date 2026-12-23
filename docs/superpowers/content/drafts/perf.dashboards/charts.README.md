@@ -8,13 +8,9 @@ Lesson pictures (at most two): `question.forms` (line and columns) and `question
 
 | Proposal asks | Component | In this draft |
 |---|---|---|
-| Bullet graph (`dense` picture 1) | no background ranges | one bar with the target line and two dotted `limit` lines where fair (75) and good (85) start (`dense.target`); the text says a real bullet graph colours the bands |
-| Second vertical axis (`mislead` picture 2) | none (`badAxis` is reserved, not built) | three panels: overtime on 100 to 200, faults on 29 to 34 (the two lines look alike), then the same faults on 0 to 40; the text asks the learner to lay the first two over each other |
 | Sparkline (`dense` part 3) | no word-sized line | described in words (the line of team A from the part before, as tall as the letters, after "Team A 86%") |
 | Separate legend in the "before" chart (`clean`) | the key and the labels at the bars are fixed | the legend is taught in part `labels` in words; before and after differ in order and axis only |
 | 3D, shadows, pie (`clean`), gauge (`dense`) | none | words only, as the proposal allows for 3D and pies |
-
-With a second axis built, `mislead.measures` can be replaced without changing the questions: panel 1 both lines on 100 to 200 (steps of 20) and 29 to 34 (steps of 1), panel 2 overtime from 0 to 200, panel 3 faults from 0 to 40; the second card of `twoaxes` then says where each line is read.
 
 `question.pick` has the order A kinds of parts (bars), B districts (bars, the answer), C months (columns), D months (line), so that the sample in the key is a filled bar.
 
@@ -41,7 +37,7 @@ The five choices, sorting, the trial with two charts side by side, the advice on
 - `clean` pre question: axis from 90, bars 93 and 96: lengths 3 and 6, twice as long, gap 3 points.
 - `clean.two`: axis from 80, 82 and 86: lengths 2 and 6, three times.
 - `clean.beforeafter`: 72 88 66 91 79 84; sorted 91 88 84 79 72 66. From 60: shafts 31, motors 6, "about five times"; 91 against 66 is 25 points.
-- `dense.target`: 82 against 90; in the fair band 75 to 85.
+- `dense.target`: a bullet graph, 82 against 90; in the fair band 75 to 85. `mislead.measures`: one panel with a second axis (`badAxis`), then each number from zero.
 - `dense` recall 1: 71 against a target of 80; fair from 60 to 75.
 - `dense` part `spark`: "Team A 86%" is the last value of team A.
 - `dense.teams`: only team D falls (86 to 71); `dense.four`: only C falls (89 to 72).

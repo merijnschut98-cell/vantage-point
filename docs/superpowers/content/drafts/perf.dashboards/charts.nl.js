@@ -368,11 +368,11 @@ export default {
           title: 'De bulletgrafiek',
           teach: [
             'Een bulletgrafiek is een smalle balk die één cijfer toont: de waarde, een streep bij het doel en op de achtergrond banden zoals slecht, matig en goed. Stephen Few ontwierp hem als vervanger van de meter.',
-            'Hieronder een eenvoudige versie. De balk is werkelijk, 82 procent. De doorgetrokken streep is doel, 90. Een echte bulletgrafiek kleurt de banden; hier wijzen twee stippellijnen aan waar ze beginnen: begin matig op 75, begin goed op 85. Onder de 75 is het slecht. Dus: matig, en nog niet op doel.',
+            'Hieronder zie je er een. De balk is werkelijk: 82 procent op tijd. De streep is doel, 90. Op de achtergrond liggen drie banden: slecht tot 75, matig van 75 tot 85, daarboven goed. De balk eindigt in de band matig en haalt de streep niet. Dus: matig, en nog niet op doel.',
           ],
           why: ['Waarde, doel en oordeel staan op één regel. Meerdere cijfers onder elkaar kosten dan weinig ruimte.', 'Met alleen het doel zie je dat je er nog niet bent. De banden zeggen hoe erg dat is.'],
           simpler: ['Denk aan een thermometer met een streepje bij de gewenste temperatuur en gekleurde zones ernaast. Je ziet de stand en meteen of dat goed is.', null],
-          pictures: [{ id: 'perf.dashboards.dense.target', alt: 'Eén liggende balk op 82 procent, tussen de lijnen voor begin matig (75) en begin goed (85), met het doel op 90.' }],
+          pictures: [{ id: 'perf.dashboards.dense.target', alt: 'Bulletgrafiek: de balk eindigt op 82 procent, in de band matig (75 tot 85), vóór de doelstreep op 90.' }],
           ask: ['r0'],
         },
         {
@@ -541,11 +541,11 @@ export default {
           title: 'Twee assen',
           teach: [
             'Een grafiek met een tweede as rechts legt twee cijfers over elkaar. De maker kiest beide schalen, en daarmee of de lijnen samen lijken te lopen. Op de volgende kaart zie je hoe dat werkt.',
-            'Boven staan de overuren, op een schaal van 100 tot 200. In het midden de storingen, op een schaal van 29 tot 34. De lijnen lijken op elkaar. Leg ze in gedachten over elkaar, met een as links en een as rechts: ze lopen samen op.\n\nOnder staan dezelfde storingen vanaf nul. Nu is de lijn bijna vlak: van 30 naar 33, een tiende erbij. De overuren gingen van 120 naar 180, de helft erbij. Geef dus elk cijfer een eigen paneel, vanaf nul.',
+            'Boven liggen overuren en storingen over elkaar. Het lijntje boven elke as laat zien welke lijn daar hoort: links de overuren, van 100 tot 200, rechts de storingen, van 29 tot 34. De lijnen lijken samen op te lopen.\n\nDaaronder staan dezelfde cijfers, elk vanaf nul. De storingen zijn nu bijna vlak: van 30 naar 33, een tiende erbij. De overuren gingen van 120 naar 180, de helft erbij. Geef dus elk cijfer een eigen paneel, vanaf nul.',
           ],
           why: ['In de praktijk lezen mensen lijnen die samen oplopen al snel als oorzaak en gevolg. Daar zegt de tekening niets over.', 'De storingen zijn twee keer dezelfde getallen. Alleen de schaal maakt de lijn steil of vlak.'],
           simpler: ['Leg twee kaarten over elkaar die elk op een andere schaal zijn getekend. Door de een groter of kleiner te maken, laat je bijna elke weg samenvallen.', null],
-          pictures: [{ id: 'perf.dashboards.mislead.measures', alt: 'Drie lijngrafieken: overuren en storingen stijgen op een krappe schaal bijna gelijk; dezelfde storingen vanaf nul zijn bijna vlak.' }],
+          pictures: [{ id: 'perf.dashboards.mislead.measures', alt: 'Drie lijngrafieken: overuren en storingen lopen met twee afgekapte assen bijna gelijk op; vanaf nul stijgen de overuren duidelijk en zijn de storingen bijna vlak.' }],
           ask: ['r1'],
         },
         {

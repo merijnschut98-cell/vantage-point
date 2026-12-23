@@ -368,11 +368,11 @@ export default {
           title: 'The bullet graph',
           teach: [
             'A bullet graph is a slim bar that shows one number: the value, a mark at the target and bands behind it such as poor, fair and good. Stephen Few designed it to replace the gauge.',
-            'Below is a simple version. The bar is actual, 82 percent. The solid line is target, 90. A real bullet graph colours the bands; here two dotted lines show where they begin: start of fair at 75, start of good at 85. Below 75 it is poor. So: fair, and not yet on target.',
+            'Below is one. The bar is actual: 82 percent on time. The upright line is target, 90. Behind them lie three bands: poor up to 75, fair from 75 to 85, good above that. The bar ends in the fair band and does not reach the line. So: fair, and not yet on target.',
           ],
           why: ['Value, target and verdict sit on one line. Several numbers under each other then take little room.', 'With only the target you see that you are not there yet. The bands say how bad that is.'],
           simpler: ['Think of a thermometer with a mark at the wanted temperature and coloured zones beside it. You see the reading and at once whether it is fine.', null],
-          pictures: [{ id: 'perf.dashboards.dense.target', alt: 'One horizontal bar at 82 percent, between the lines for start of fair (75) and start of good (85), with the target at 90.' }],
+          pictures: [{ id: 'perf.dashboards.dense.target', alt: 'Bullet graph: the bar ends at 82 percent, in the fair band (75 to 85), before the target line at 90.' }],
           ask: ['r0'],
         },
         {
@@ -541,11 +541,11 @@ export default {
           title: 'Two axes',
           teach: [
             'A chart with a second axis on the right lays two numbers on top of each other. The maker picks both scales, and with that whether the lines seem to move together. The next card shows how that works.',
-            'At the top is overtime, on a scale from 100 to 200. In the middle are the faults, on a scale from 29 to 34. The lines look alike. Imagine them on top of each other, with an axis on each side: they climb together.\n\nAt the bottom are the same faults from zero. Now the line is almost flat: from 30 to 33, a tenth more. Overtime went from 120 to 180, half as much again. So give each number its own panel, from zero.',
+            'At the top, overtime and faults lie on top of each other. The short line above each axis shows which line belongs there: overtime on the left, from 100 to 200, faults on the right, from 29 to 34. The lines seem to climb together.\n\nBelow are the same figures, each from zero. The faults are now almost flat: from 30 to 33, a tenth more. Overtime went from 120 to 180, half as much again. So give each number its own panel, from zero.',
           ],
           why: ['In practice people quickly read lines that climb together as cause and effect. The drawing says nothing about that.', 'The faults are the same figures twice. Only the scale makes the line steep or flat.'],
           simpler: ['Lay two maps over each other that are each drawn to a different scale. By making one larger or smaller you can make almost any road line up.', null],
-          pictures: [{ id: 'perf.dashboards.mislead.measures', alt: 'Three line charts: overtime and faults climb almost alike on a tight scale; the same faults from zero are almost flat.' }],
+          pictures: [{ id: 'perf.dashboards.mislead.measures', alt: 'Three line charts: with two cut-off axes overtime and faults climb almost alike; from zero, overtime clearly rises and the faults are almost flat.' }],
           ask: ['r1'],
         },
         {
