@@ -1,4 +1,5 @@
-// App-shell cache. Bump CACHE when shipping changes so clients pick them up.
+// The app shell. Bump CACHE once per push; every shipped file is in SHELL. How a version is installed and
+// served: docs/superpowers/specs/2026-12-22-sw-update-design.md.
 // The meta cache keeps its old name on purpose (it only holds reminder data).
 // Classic (non-module) worker on purpose: switching an installed worker to a
 // module does not upgrade reliably. Reminder texts are precomputed by the page.
@@ -9,6 +10,9 @@ const CACHE = 'vantage-point-v776';
 // a first full view (src/ui/film.js, cacheFilm). Never precached; kept across
 // shell versions.
 const FILMS = 'vantage-films';
+// The shell store (design: docs/superpowers/specs/2026-12-22-sw-update-design.md). Every shell file of every
+// version lives here under "<path>?v=<sha256 of its bytes>". Nothing in it is ever overwritten.
+const FILES = 'vantage-shell';
 // sha256 of shell.json, the list of every SHELL file with its hash. Empty in the repo: scripts/shell.mjs fills it
 // in for the deploy and e2e/serve.mjs for the browser tests. A worker without it does not install.
 const LIST_SHA = '';
@@ -74,19 +78,202 @@ const SHELL = [
   'src/content/courses/films/eng.transformers.principle.nl.vtt', 'src/content/courses/films/eng.transformers.principle.en.vtt', 'src/content/courses/films/eng.transformers.principle.jpg', 'src/content/courses/films/eng.moulding.cycle.nl.vtt', 'src/content/courses/films/eng.moulding.cycle.en.vtt', 'src/content/courses/films/eng.moulding.cycle.jpg', 'src/content/courses/films/eng.moulding.cooling.nl.vtt', 'src/content/courses/films/eng.moulding.cooling.en.vtt', 'src/content/courses/films/eng.moulding.cooling.jpg', 'src/content/courses/films/eng.moulding.cavities.nl.vtt', 'src/content/courses/films/eng.moulding.cavities.en.vtt', 'src/content/courses/films/eng.moulding.cavities.jpg',
 ];
 
-self.addEventListener('install', (e) => {
-  // cache: 'reload' bypasses the HTTP cache so a new version never stores old files.
-  const requests = SHELL.map((u) => new Request(u, { cache: 'reload' }));
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(requests)).then(() => self.skipWaiting()));
+const IN_SHELL = new Set(SHELL);
+const SCOPE = new URL('./', self.location.href).href;
+const LIST_KEY = `${SCOPE}shell.json?v=${LIST_SHA}`;
+const GEN_KEY = `${SCOPE}__vp-gen`;
+const HEX = /^[0-9a-f]{64}$/;
+const RETRY_MS = 10000;
+
+function keyUrl(path, hash) { return `${new URL(path, SCOPE).href}?v=${hash}`; }
+
+// 'src/app.js' for a URL inside the scope, './' for the scope itself, null for anything else. The query is ignored.
+function shellPath(url) {
+  const at = url.origin + url.pathname;
+  if (!at.startsWith(SCOPE)) return null;
+  return at.slice(SCOPE.length) || './';
+}
+
+async function sha256(buf) {
+  const digest = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// The type of a shell file comes from its name, never from what a cache or the network said: a page script can
+// rewrite a store entry with the right bytes and a wrong type, and the hash would not see it.
+const TYPES = {
+  html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8',
+  json: 'application/json; charset=utf-8', webmanifest: 'application/manifest+json; charset=utf-8', vtt: 'text/vtt; charset=utf-8',
+  svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', woff2: 'font/woff2',
+};
+function typeOf(path) {
+  return path === './' ? TYPES.html : TYPES[path.slice(path.lastIndexOf('.') + 1)] || 'application/octet-stream';
+}
+
+function stored(buf, path) {
+  return new Response(buf, { status: 200, headers: { 'Content-Type': typeOf(path), 'Content-Length': String(buf.byteLength) } });
+}
+
+// One install at a time, and never a sweep during an install. Without the Locks API both just run.
+function withLock(options, fn) {
+  const locks = self.navigator && self.navigator.locks;
+  return locks ? locks.request('vp-shell', options, fn) : fn(true);
+}
+
+// The bytes of one own-origin file, only when they have the hash asked for.
+async function download(path, hash, tries) {
+  const res = await fetch(keyUrl(path, hash), { cache: 'no-store', credentials: 'omit', redirect: 'error' });
+  if (!res.ok || res.redirected || res.type !== 'basic') throw new Error(`sw: ${path}: status ${res.status}`);
+  const buf = await res.arrayBuffer();
+  if (await sha256(buf) === hash) return buf;
+  if (tries > 1) {
+    // a copy of the previous deploy, still at the CDN: ask once more a little later
+    await new Promise((r) => setTimeout(r, RETRY_MS));
+    return download(path, hash, tries - 1);
+  }
+  throw new Error(`sw: ${path} does not match the list`);
+}
+
+// The file from a cache of the worker before this design, when that copy has the hash asked for.
+async function adopt(names, path, hash) {
+  for (const name of names) {
+    const res = await (await caches.open(name)).match(new URL(path, SCOPE).href);
+    if (!res || !res.ok) continue;
+    const buf = await res.arrayBuffer();
+    if (await sha256(buf) === hash) return buf;
+  }
+  return null;
+}
+
+// { path: hash } for exactly the SHELL list of this worker; throws on anything else.
+function readList(text) {
+  const list = JSON.parse(text);
+  const files = list && list.files;
+  if (!files || list.cache !== CACHE || Object.keys(files).length !== SHELL.length) throw new Error('sw: the list is not the one of this worker');
+  for (const p of SHELL) if (typeof files[p] !== 'string' || !HEX.test(files[p])) throw new Error(`sw: the list has no hash for ${p}`);
+  return files;
+}
+
+// The list of this worker: from the store, else from the network. Either way it must have the hash LIST_SHA.
+async function fetchList(store, tries) {
+  if (!HEX.test(LIST_SHA)) throw new Error('sw: no pinned list (LIST_SHA is empty)');
+  const kept = await store.match(LIST_KEY);
+  if (kept) {
+    const buf = await kept.arrayBuffer();
+    if (await sha256(buf) === LIST_SHA) return readList(new TextDecoder().decode(buf));
+    await store.delete(LIST_KEY);
+  }
+  const got = await download('shell.json', LIST_SHA, tries);
+  const files = readList(new TextDecoder().decode(got));
+  await store.put(LIST_KEY, stored(got, 'shell.json'));
+  return files;
+}
+
+let listOnce = null;
+function loadList(store) {
+  if (!listOnce) listOnce = fetchList(store, 1).catch((err) => { listOnce = null; throw err; });
+  return listOnce;
+}
+
+// `size` at a time. After a failure no new item is started; what is under way finishes, so that it is kept.
+async function inPool(items, size, fn) {
+  let next = 0;
+  let failed = null;
+  const run = async () => {
+    while (next < items.length && !failed) {
+      try { await fn(items[next++]); } catch (err) { failed = failed || err; }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(size, items.length) }, run));
+  if (failed) throw failed;
+}
+
+const urlsIn = async (store) => new Set((await store.keys()).map((r) => r.url));
+
+// Fills the store with every file of this version that it does not hold yet. Rejects when one file cannot be had
+// with the right hash: the worker then never installs, and the version before it stays in use, untouched.
+function installShell() {
+  return withLock({}, async () => {
+    const store = await caches.open(FILES);
+    const takeover = !(await store.match(GEN_KEY));
+    const files = await fetchList(store, 2);
+    const have = await urlsIn(store);
+    const old = (await caches.keys()).filter((k) => /^vantage-point-v\d+$/.test(k) && k !== CACHE);
+    await inPool(SHELL.filter((p) => !have.has(keyUrl(p, files[p]))), 6, async (p) => {
+      const got = (await adopt(old, p, files[p])) || (await download(p, files[p], 2));
+      await store.put(keyUrl(p, files[p]), stored(got, p));
+    });
+    const now = await urlsIn(store);
+    for (const p of SHELL) if (!now.has(keyUrl(p, files[p]))) throw new Error(`sw: ${p} is missing after the install`);
+    // No worker of this design was ever active here (a first visit, or a phone on the worker before it): take over
+    // at once, as that worker did. After that a new version waits until the page asks (message 'vp-activate').
+    if (takeover) await self.skipWaiting();
+  });
+}
+
+self.addEventListener('install', (e) => { e.waitUntil(installShell()); });
+
+// Removes what this version does not use. Skipped while another version installs or waits: it sweeps when it takes over.
+function sweep(store) {
+  return withLock({ ifAvailable: true }, async (lock) => {
+    if (!lock) return;
+    // A newer version that is installing or already waits has files here that this list does not name.
+    const reg = self.registration;
+    if (reg && (reg.installing || reg.waiting)) return;
+    const files = await loadList(store);
+    const keep = new Set([LIST_KEY, GEN_KEY, ...SHELL.map((p) => keyUrl(p, files[p]))]);
+    await Promise.all((await store.keys()).filter((r) => !keep.has(r.url)).map((r) => store.delete(r)));
+  });
+}
+
+// The empty cache named CACHE is what the version line in Settings reads. Every cache of an older worker goes,
+// first: a full phone has room again for the rest.
+async function activateShell() {
+  const keys = await caches.keys();
+  await Promise.all(keys.filter((k) => k !== CACHE && k !== META && k !== FILMS && k !== FILES).map((k) => caches.delete(k)));
+  const store = await caches.open(FILES);
+  await store.put(GEN_KEY, new Response('2')).catch(() => {});
+  await caches.open(CACHE).catch(() => {});
+  await sweep(store).catch(() => {});
+}
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(activateShell().then(moveKeptFilms).then(() => self.clients.claim()));
 });
 
-// Deletes every other cache, including the old spraakwater-v* shells.
-self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== META && k !== FILMS).map((k) => caches.delete(k))))
-    .then(moveKeptFilms)
-    .then(() => self.clients.claim()));
+// The page asks for the waiting version when it shows the home screen. Only when at most one window of the app is
+// on screen, so that no other visible window gets files of a version it did not start with. Film frames, hidden
+// windows (a forgotten tab) and pages of other sites on this origin do not count.
+self.addEventListener('message', (e) => {
+  if (!e.data || e.data.type !== 'vp-activate') return;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    const onScreen = list.filter((c) => (c.frameType || 'top-level') === 'top-level' && String(c.url).startsWith(SCOPE) && c.visibilityState === 'visible');
+    if (onScreen.length <= 1) return self.skipWaiting();
+    return null;
+  }));
 });
+
+// One shell file, from the store and checked against the list every time. A file that is missing or damaged is
+// fetched again and kept only when its hash is right; as a last resort the network answers and nothing is kept.
+async function serve(request, path) {
+  try {
+    const store = await caches.open(FILES);
+    const files = await loadList(store);
+    const key = keyUrl(path, files[path]);
+    const hit = await store.match(key);
+    if (hit) {
+      if (request.method === 'HEAD') return new Response(null, { status: 200, headers: { 'Content-Type': typeOf(path) } });
+      const buf = await hit.arrayBuffer();
+      if (await sha256(buf) === files[path]) return stored(buf, path);
+      await store.delete(key);
+    }
+    const got = await download(path, files[path], 1);
+    await store.put(key, stored(got, path));
+    return request.method === 'HEAD' ? new Response(null, { status: 200, headers: { 'Content-Type': typeOf(path) } }) : stored(got, path);
+  } catch (err) {
+    return fetch(request);
+  }
+}
 
 // Films kept offline under their old Supabase address move to their R2 address, so nothing is downloaded again.
 function moveKeptFilms() {
@@ -97,7 +284,7 @@ function moveKeptFilms() {
   })))).catch(() => {});
 }
 
-// Same-origin: cache first, refresh in the background. Everything else: network.
+// Shell files: from the store. Films: from the films cache. Everything else: the network, and nothing is stored.
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   // A film: from the films cache when it is there, cut to the asked byte range
@@ -110,24 +297,10 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (url.origin !== location.origin) return;
-  // HEAD (does this figure page exist?): answer from the cache, so it works offline.
-  if (e.request.method === 'HEAD') {
-    e.respondWith(caches.match(e.request, { ignoreSearch: true, ignoreMethod: true })
-      .then((cached) => (cached ? new Response(null, { status: cached.status, headers: cached.headers }) : fetch(e.request)))
-      .catch(() => fetch(e.request)));
-    return;
-  }
-  if (e.request.method !== 'GET') return;
-  const refresh = fetch(e.request, { cache: 'no-cache' }).then(async (res) => {
-    // Redirected responses can't be served for navigations; never cache them.
-    // One entry per path: ?retry=N and ?theme=... variants share it (matching ignores the search).
-    if (res.ok && !res.redirected) await (await caches.open(CACHE)).put(url.origin + url.pathname, res.clone());
-    return res;
-  });
-  e.waitUntil(refresh.catch(() => {}));
-  e.respondWith(caches.match(e.request, { ignoreSearch: true })
-    .then((cached) => cached || refresh)
-    .catch(() => refresh));
+  if (e.request.method !== 'GET' && e.request.method !== 'HEAD') return;
+  const path = shellPath(url);
+  if (path === null || !IN_SHELL.has(path)) return;
+  e.respondWith(serve(e.request, path));
 });
 
 // Daily reminder (best effort): Chrome fires periodicsync roughly daily for
