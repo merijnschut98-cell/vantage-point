@@ -373,7 +373,7 @@ export default {
       id: 'b36',
       topic: 'client',
       level: 3,
-      source: { lesson: 'pm.close.evaluation', quote: 'one client more or less shifts it a lot' },
+      source: { lesson: 'pm.close.evaluation', quote: 'one client more or less changes it a lot' },
       q: 'Of twenty clients, eight score 9 or 10, seven score 7 or 8 and five score 6 or lower. One client who gave a 9 now gives a 6. What is the new Net Promoter Score?',
       options: ['5', '10', '15', '35'],
       answer: '5',

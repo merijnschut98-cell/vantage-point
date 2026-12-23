@@ -5156,6 +5156,100 @@
       "profile",
       "kickoff",
       "plan"
+    ],
+    "perf.data.record": [
+      "rows",
+      "one",
+      "fields"
+    ],
+    "perf.data.routine": [
+      "existing",
+      "few",
+      "reasons",
+      "trial",
+      "back"
+    ],
+    "perf.data.method": [
+      "ways",
+      "sample",
+      "precision",
+      "stop"
+    ],
+    "perf.data.burden": [
+      "stays",
+      "who",
+      "fear",
+      "drop"
+    ],
+    "perf.data.error": [
+      "ways",
+      "more",
+      "spots"
+    ],
+    "perf.data.twoway": [
+      "back",
+      "missing",
+      "lean",
+      "again"
+    ],
+    "perf.data.goodenough": [
+      "beside",
+      "choices",
+      "note",
+      "engineer",
+      "five"
+    ],
+    "perf.data.ratings": [
+      "judged",
+      "scorer",
+      "silent",
+      "talk"
+    ],
+    "perf.data.path": [
+      "steps",
+      "loss",
+      "walk"
+    ],
+    "perf.data.extract": [
+      "ask",
+      "total",
+      "edges",
+      "original"
+    ],
+    "perf.data.reconcile": [
+      "side",
+      "piles",
+      "leads",
+      "excel",
+      "gap"
+    ],
+    "perf.data.corrections": [
+      "normal",
+      "rules",
+      "trace",
+      "justfix"
+    ],
+    "perf.data.average": [
+      "onenumber",
+      "shapes",
+      "median"
+    ],
+    "perf.data.summary": [
+      "three",
+      "open",
+      "pair"
+    ],
+    "perf.data.mix": [
+      "paradox",
+      "mix",
+      "average",
+      "show"
+    ],
+    "perf.data.blindspot": [
+      "rare",
+      "worst",
+      "swap",
+      "both"
     ]
   }
 }

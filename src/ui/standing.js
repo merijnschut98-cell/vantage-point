@@ -6,13 +6,14 @@
 // module without topics has no level. Passed lessons live in `state.courses[subject].lessons[id].passed`.
 // The start card of the course home is `todayCard` in coursehome.js, built from `courseTodayPick`.
 import { h } from './dom.js';
-import { MODULES, topicsOf } from '../content/courses/index.js';
+import { MODULES, topicsOf, isComing, lessonTotal } from '../content/courses/index.js';
 import { ROUTE } from './lessonview.js';
 
 const passedOf = (state, subject) => (((state && state.courses) || {})[subject] || { lessons: {} }).lessons || {};
 
 // Pure. level: 0 to 3, the lowest level (Basis to Expert) in which the subject still has an unpassed
 // lesson, or 3 when everything is passed. Lessons of modules without topics count towards the totals only.
+// Lessons still to be written count in the total, and a module still to come is open at every level.
 export function standing(state, subject, modules = MODULES) {
   const lessons = passedOf(state, subject);
   const done = (id) => !!(lessons[id] && lessons[id].passed);
@@ -20,10 +21,10 @@ export function standing(state, subject, modules = MODULES) {
   const all = mine.flatMap((m) => m.lessons);
   let level = 3;
   for (let i = 0; i < 4; i++) {
-    const open = mine.some((m) => (topicsOf(m) || []).some((tp) => tp.levels[i] && !done(tp.levels[i])));
+    const open = mine.some((m) => isComing(m) || (topicsOf(m) || []).some((tp) => tp.levels[i] && !done(tp.levels[i])));
     if (open) { level = i; break; }
   }
-  return { level, lessonsDone: all.filter(done).length, lessonsTotal: all.length };
+  return { level, lessonsDone: all.filter(done).length, lessonsTotal: mine.reduce((n, m) => n + lessonTotal(m), 0) };
 }
 
 // The point at fraction f (0 to 1) of the way along the route, measured in picture pixels so the

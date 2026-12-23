@@ -1,6 +1,6 @@
 // The tour page ("What's inside"): what the app holds, counted from the data
 // itself so the numbers never go stale. Pure; the screen is src/ui/tour.js.
-import { MODULES, FIELDS, shownSubjects } from '../content/courses/index.js';
+import { MODULES, FIELDS, shownSubjects, isComing } from '../content/courses/index.js';
 import { mapFor } from '../content/courses/maps/index.js';
 import { DRILLS } from './progress.js';
 
@@ -15,8 +15,9 @@ export function tourModel(manifest, modules = MODULES) {
   const course = (id) => {
     const mods = MODULES.filter((m) => m.subject === id);
     const map = mapFor(id);
-    // The first module of the subject's first field (FIELDS order): where its road or reading order starts.
-    const zone = FIELDS.find((f) => f.subject === id);
+    // The first module that can be opened, in the order of the fields: where the road or reading order starts.
+    // A module still to come opens nothing, so it is never the one to try; null when all are still to come.
+    const first = FIELDS.filter((f) => f.subject === id).flatMap((f) => f.modules).find((x) => mods.some((m) => m.id === x && !isComing(m)));
     return {
       id,
       modules: mods.length,
@@ -24,7 +25,7 @@ export function tourModel(manifest, modules = MODULES) {
       films: films ? films.filter((f) => f.startsWith(`${id}.`)).length : null,
       drills: 0,
       hasMap: Boolean(map),
-      firstModule: (zone && zone.modules[0]) || (mods[0] && mods[0].id) || null,
+      firstModule: first || null,
     };
   };
   return [

@@ -2575,6 +2575,7 @@ export default {
       "recall": [
         {
           "q": "Een manager zegt in het overleg “ja, dat regel ik”. Wat maakt van die toezegging een specifieke toezegging?",
+          "hint": "Stel je voor dat je over twee weken wilt checken of het gebeurd is. Wat moet dan vastliggen?",
           "options": [
             "Dat hij letterlijk in de notulen staat",
             "Dat de kamer ermee instemde",
@@ -3109,6 +3110,7 @@ export default {
         },
         {
           "q": "Wat is rugdekking door de sponsor?",
+          "hint": "Denk aan het leger: wat doet dekking vanuit de lucht voor de mensen op de grond?",
           "options": [
             "Het budget van het project verhogen",
             "De planning van het team wekelijks controleren",
@@ -3855,6 +3857,7 @@ export default {
         },
         {
           "q": "Het project is vastgelopen en je schrijft een herstelplan. Wat staat er in een goed herstelplan?",
+          "hint": "Een vastgelopen team moet snel weer merken dat iets lukt. Hoe ver vooruit plan je dan?",
           "options": [
             "Een nieuwe visie voor de komende twee jaar",
             "Een lijst met wat er misging",

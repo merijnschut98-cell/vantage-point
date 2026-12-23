@@ -1,4 +1,4 @@
-// perf.data (English, draft): topic D1 Can you trust the number?, four levels: every number is a little off, checking a number both ways, good enough to steer on, and scores, ratings and surveys.
+// perf.data (English, draft): topic D1 Can you trust the number?, four levels: every number is a little off, checking a number both ways, good enough to steer by, and scores, ratings and surveys.
 // Levels: Basis (error) teaches two kinds of error. Werkkennis (twoway) teaches how to find them. Gevorderd (goodenough) teaches what they mean for a decision. Expert (ratings) teaches how much weight a judged number gets.
 export default {
   lessons: [
@@ -220,7 +220,7 @@ export default {
             'A check holds for the moment you do it. After that all sorts of things change: a new crew, a different form, a busy period, or a number that suddenly matters. So repeat the check now and then, once a quarter for instance and after such a change. Agree who does it.\n\nPick different moments each time, a night shift or a busy day too.',
           ],
           why: [
-            'The way things are recorded changes slowly, without anyone noticing. If you do not look for a year, you steer on an old picture.',
+            'The way things are recorded changes slowly, without anyone noticing. If you do not look for a year, you steer by an old picture.',
           ],
           simpler: [
             'Think of the tyres of a car. Pumping them once is not enough. You look now and then, and certainly before a long drive or after hitting a kerb.',
@@ -247,7 +247,7 @@ export default {
         {
           kind: 'best',
           q: 'After a morning of watching, four short stops turn out not to be entered and one is in twice. What is the best way to report that to the team leader?',
-          options: ['The downtime on the board is mainly too low, from missed short stops', 'The number on the board is wrong, so we do not steer on it', 'Four stops short and one double, so on balance it is not so bad', 'The entering is sloppy, so we will have to take it up with the operators'],
+          options: ['The downtime on the board is mainly too low, from missed short stops', 'The number on the board is wrong, so we do not steer by it', 'Four stops short and one double, so on balance it is not so bad', 'The entering is sloppy, so we will have to take it up with the operators'],
           answer: 'The downtime on the board is mainly too low, from missed short stops',
           close: 'Four stops short and one double, so on balance it is not so bad',
           why: 'He needs the direction and the kind of error. Netting them off hides that short stops are missing.',
@@ -315,7 +315,7 @@ export default {
     {
       id: 'perf.data.goodenough',
       gist: 'Put the possible error next to the decision: if the error does not change the decision, the number is good enough.',
-      title: 'Good enough to steer on?',
+      title: 'Good enough to steer by?',
       pre: [
         {
           q: 'The board says 78 percent. Below 90 there will be an action. The number may be a few points off. What does that mean for the action?',
@@ -389,7 +389,7 @@ export default {
           id: 'five',
           title: 'Five questions for any number',
           teach: [
-            'When someone shows you a number, ask five questions.\n\n1. Where does it come from?\n2. What counts, and what does not?\n3. What is missing?\n4. Which way would a mistake pull the number?\n5. Which decision hangs on it, and would the mistake change that decision?\n\nThis is a handy list from practice, not tested in research. If you send a number to the board yourself, use the check from the module Indicators that steer.',
+            'When someone shows you a number, ask five questions.\n\n1. Where does it come from?\n2. What counts, and what does not?\n3. What is missing?\n4. Which way would a mistake pull the number?\n5. Which decision hangs on it, and would the mistake change that decision?\n\nThis is a handy list from practice, not tested in research. How to check a number you send to the board yourself belongs to the module Indicators that steer.',
           ],
           why: [
             'The last question makes the other four useful: an error matters if it changes what you do.',
@@ -471,11 +471,11 @@ export default {
           why: 'Twenty clean sheets is good news, not proof. Whether that is enough depends on the decision.',
         },
         {
-          q: 'A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer on it? Pick all the right answers.',
+          q: 'A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer by it? Pick all the right answers.',
           kind: 'all',
           options: ['Which decision do you take with this percentage?', 'Is it higher than last month’s figure?', 'Which complaints are not counted?', 'Do other departments have a percentage like this?', 'Are there complaints that stay out of the system?'],
           answers: ['Which decision do you take with this percentage?', 'Which complaints are not counted?', 'Are there complaints that stay out of the system?'],
-          why: 'What counts, what is missing and which decision hangs on it tell you whether to steer on it. A comparison does not.',
+          why: 'What counts, what is missing and which decision hangs on it tell you whether to steer by it. A comparison does not.',
         },
       ],
       situation: {
@@ -549,7 +549,7 @@ export default {
             'Think of two judges at a diving contest. If one scores higher each time, the result depends on who is sitting there. So they agree beforehand what a good dive is.',
             'Think of sorting laundry. “Dirty” means one thing to one person and another to the next, until you look at a few items together and agree what goes in which basket.',
           ],
-          pictures: [{ id: 'perf.data.ratings.scorers', alt: 'Lying bars: four workplaces, scored by two assessors. Assessor B scores higher at each place.' }],
+          pictures: [{ id: 'perf.data.ratings.scorers', alt: 'Horizontal bars: four workplaces, scored by two assessors. Assessor B scores higher at each place.' }],
           ask: ['r1', 'r2'],
         },
         {
@@ -612,15 +612,15 @@ export default {
         {
           kind: 'best',
           q: 'A customer survey has a response of 80 percent and gives an 8.2. What is best to tell senior management?',
-          options: ['With 80 percent the 8.2 is reliable enough to steer on', 'Without a full response the result may not be put on the board', 'First see who the other 20 percent are and whether they differ', 'If the response is up on last year, you can build on the 8.2'],
+          options: ['With 80 percent the 8.2 is reliable enough to steer by', 'Without a full response the result may not be put on the board', 'First see who the other 20 percent are and whether they differ', 'If the response is up on last year, you can build on the 8.2'],
           answer: 'First see who the other 20 percent are and whether they differ',
-          close: 'With 80 percent the 8.2 is reliable enough to steer on',
+          close: 'With 80 percent the 8.2 is reliable enough to steer by',
           why: 'A high response helps, but rules nothing out. If it is the unhappy customers who are silent, 8.2 is too good.',
         },
         {
           kind: 'best',
           q: 'A manager wants to give team leaders a target on the tidiness score of their own department. What is the best proposal?',
-          options: ['Bring in the target and let team leaders score each other', 'Talk about it first, and set a target only once scorers agree', 'Drop the scores, since a judgement is not a number you can steer on', 'Bring in the target with a higher norm, so that tidying up pays more'],
+          options: ['Bring in the target and let team leaders score each other', 'Talk about it first, and set a target only once scorers agree', 'Drop the scores, since a judgement is not a number you can steer by', 'Bring in the target with a higher norm, so that tidying up pays more'],
           answer: 'Talk about it first, and set a target only once scorers agree',
           close: 'Bring in the target and let team leaders score each other',
           why: 'Without agreement the target also measures who scored. Scoring each other does not solve that and adds an interest.',

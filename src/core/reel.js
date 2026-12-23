@@ -8,16 +8,18 @@ export const reelOn = (moduleId) => REEL_MODULES.includes(moduleId);
 const wordCount = (s) => (s.match(/\S+/g) || []).length;
 
 // Split `text` into pieces of at most maxWords words. Prefer the paragraph break (blank line)
-// closest to the middle, else the sentence end closest to the middle; never inside a sentence.
+// closest to the middle, else the sentence end closest to the middle; never inside a sentence, nor in a "• " line.
 export function splitBlock(text, maxWords = 90) {
   const src = String(text == null ? '' : text);
   const total = wordCount(src);
   if (total <= maxWords) return [src];
   const half = total / 2;
   // Candidate cuts as [index where the left piece ends, index where the right piece starts].
+  const inItem = (at) => src.startsWith('• ', src.lastIndexOf('\n', at - 1) + 1);
   const nearest = (re) => {
     let best = null;
     for (const m of src.matchAll(re)) {
+      if (m[1] && inItem(m.index)) continue; // a sentence end in a list item
       const left = src.slice(0, m.index + m[1].length).trim();
       const right = src.slice(m.index + m[0].length).trim();
       if (!left || !right) continue;

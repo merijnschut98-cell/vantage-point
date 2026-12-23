@@ -551,6 +551,7 @@ export default {
         },
         {
           q: 'Een manager wil in een verbeterproject elke week de uren van het team als werkpakket bijhouden om earned value te kunnen berekenen. Wat zeg je?',
+          hint: 'Earned value heeft alleen nodig wat af is. Wat kun je tellen zonder uren te schrijven?',
           options: [
             'Doe het licht: tel opgeleverde werkpakketten, want uren zeggen weinig over wat af is',
             'Doe het zwaar: hoe meer uren je boekt, hoe preciezer de SPI wordt',
@@ -1082,6 +1083,7 @@ export default {
         },
         {
           q: 'Een afdeling vraagt een extra lijn in de pilot. Wat neem je op in de impactanalyse?',
+          hint: 'Een impact raakt meer dan de planning. Loop na wat een project allemaal belooft.',
           options: ['De extra kosten en uren van het team, onderbouwd met een offerte', 'De gevolgen voor planning, budget, kwaliteit, risico’s en baten', 'De naam van de aanvrager, zijn motief en de datum van het verzoek', 'De lijst met eerdere wijzigingen en het besluit dat erover viel'],
           answer: 'De gevolgen voor planning, budget, kwaliteit, risico’s en baten',
           why: 'Een wijziging raakt meer dan geld; de beslisser moet het hele plaatje zien. Aanvrager, datum en eerdere wijzigingen horen in de log, niet in de impactanalyse.',
@@ -1588,6 +1590,7 @@ export default {
       recall: [
         {
           q: 'Na het weekoverleg schrijf je het verslag. Wat zet je erin?',
+          hint: 'Denk aan iemand die er niet bij was. Wat moet die na het overleg weten en kunnen doen?',
           options: ['Wie wat zei, zodat later te herleiden is hoe het besluit viel', 'De slides en de cijfers die in het overleg zijn getoond', 'De besluiten en de acties, met een eigenaar en een datum erbij', 'De agenda van het volgende overleg met de voorbereiding per persoon'],
           answer: 'De besluiten en de acties, met een eigenaar en een datum erbij',
           why: 'Een kort verslag met besluiten en acties met eigenaar en datum wordt gelezen en uitgevoerd. Een volledig verslag van wie wat zei is te lang om te lezen.',
@@ -1606,6 +1609,7 @@ export default {
         },
         {
           q: 'Je start een project en wilt een stand-up bij het bord. Waar is zo’n overleg voor?',
+          hint: 'Je staat erbij, dus het duurt kort. Welke vragen passen in die tijd?',
           options: ['Binnen een kwartier checken wat af is, wat de volgende stap is en wat blokkeert', 'De planning voor de komende maanden uitgebreid bespreken met het hele projectteam', 'De sponsor informeren over de status en de gevraagde besluiten', 'De prioriteiten van het team herzien en de taken opnieuw verdelen'],
           answer: 'Binnen een kwartier checken wat af is, wat de volgende stap is en wat blokkeert',
           why: 'Kort en vaak, zodat blokkades binnen dagen boven komen in plaats van binnen weken. Planning en besluiten horen in het weekoverleg en de stuurgroep.',
@@ -1745,6 +1749,7 @@ export default {
         },
         {
           q: 'Je wilt dat een teamlid zich aan een toezegging houdt. Welke aanpak werkt het best?',
+          hint: 'Denk aan wanneer je zelf een belofte het moeilijkst kunt laten vallen.',
           options: ['Een kleine, concrete taak die hij zelf hardop in het overleg noemt', 'Een mail met de afspraak, met zijn leidinggevende in de cc', 'Een grote taak met een ruime deadline, zodat hij tijd genoeg heeft', 'Een toezegging per telefoon, die je later in het verslag opneemt'],
           answer: 'Een kleine, concrete taak die hij zelf hardop in het overleg noemt',
           why: 'Mensen houden zich aan concrete beloftes die ze zelf in het openbaar deden. Een mail van jou of een grote taak met een verre deadline maakt de belofte niet van hem.',
@@ -2365,8 +2370,8 @@ export default {
         { term: 'Issue', def: 'Een probleem dat nu speelt en actie vraagt.' },
         { term: 'Risico', def: 'Iets dat misschien gaat gebeuren en het project zou raken.' },
         { term: 'Issuelog', def: 'De lijst van open problemen met gevolg, prioriteit, eigenaar, volgende actie en datum.' },
-        { term: 'Eigenaar', def: 'De ene persoon met naam die zorgt dat een issue opgelost wordt.' },
-        { term: 'Prioriteit', def: 'Hoe dringend een issue is, op basis van gevolg en urgentie.' },
+        { term: 'Eigenaar', def: 'De ene persoon met naam die ergens verantwoordelijk voor is, zoals het oplossen van een issue.' },
+        { term: 'Prioriteit', def: 'Hoe dringend iets is, zoals een issue, op basis van gevolg en urgentie.' },
       ],
     },
     {
@@ -2803,6 +2808,7 @@ export default {
         },
         {
           q: 'De productiemanager wil bij elke vertraging de directeur van de leverancier bellen. Je legt uit waarvoor de escalatiematrix dient. Welke uitleg is het best?',
+          hint: 'Matrix: een tabel met niveaus aan twee kanten. Wie praat er dan met wie, en wanneer ga je een rij omhoog?',
           options: ['De hoogste managers van beide bedrijven praten direct, zodat sneller besloten wordt', 'Het legt vast welke partij bij een boete de schuld krijgt, per niveau', 'Beide kanten escaleren tegelijk naar elkaars gelijke, na een afgesproken termijn', 'Het bepaalt hoe de boete wordt berekend en wanneer die ingaat'],
           answer: 'Beide kanten escaleren tegelijk naar elkaars gelijke, na een afgesproken termijn',
           why: 'De matrix legt vast wie op welk niveau met wie praat en wanneer het omhoog gaat, zodat beide kanten tegelijk en naar elkaars gelijke escaleren. Een directeur die een projectleider belt zet de verhoudingen scheef.',

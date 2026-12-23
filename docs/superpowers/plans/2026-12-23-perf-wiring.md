@@ -144,6 +144,8 @@ For R1 and every wave the rollback of 3.3 has been tried in a scratch worktree, 
 
 ### 3.3 Rollback
 
+R1 as built (dry run 23 Dec, no conflict, tests and validator green): `git revert 1601c9515 e1eacb0c1 f4743a3f0 515f57d67 c9b36ca68 3fbbd307d db0247081`, then a new `CACHE` and `VERSION`. A later commit that touches the generated perf.data files goes in front of this list.
+
 Never by putting old code back. Always a new commit with a new `CACHE`.
 
 | Release | Rollback |

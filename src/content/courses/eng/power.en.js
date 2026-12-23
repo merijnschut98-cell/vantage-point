@@ -109,6 +109,7 @@ export default {
         },
         {
           q: 'A drive chain has a motor at 96%, a gearbox at 94% and a pump at 65% efficiency. How does the efficiency of the whole chain compare with that of the pump?',
+          hint: 'Try it with 100 units going in. Follow them through the three parts one by one, then compare with the pump alone.',
           options: ['It is about equal, because the pump is the weakest link and sets the chain', 'It is higher, because the motor and the gearbox partly make up for the pump’s loss', 'It is lower, because the losses of the three parts multiply', 'It sits in the middle of the three, about the average'],
           answer: 'It is lower, because the losses of the three parts multiply',
           why: 'Efficiencies in a chain multiply, so the whole always lies below the weakest link: here about 59% against 65% for the pump.',
@@ -856,7 +857,7 @@ export default {
           id: 'system',
           title: 'Look at the system',
           teach: [
-            'Experts warn that the motor is often the smallest part of the loss. The machine it drives, the throttle valve and the transmission matter more: worn V-belts slip, and toothed belts or a direct coupling lose less.\n\nThe usual failure is a motor-by-motor exercise that ignores the system. A sharp question: “What does this motor drive, how many hours does it run, and at what load?”',
+            'Experts warn that the motor is often the smallest part of the loss. The machine it drives, the throttle valve and the transmission matter more: worn V-belts lose grip, and toothed belts or a direct coupling lose less.\n\nThe usual failure is a motor-by-motor exercise that ignores the system. A sharp question: “What does this motor drive, how many hours does it run, and at what load?”',
           ],
           why: [
             'The motor itself loses only a small part; what a throttle valve or a poor transmission wastes is often far more. A more efficient motor on a poor system therefore changes little on the bill.',
@@ -1489,6 +1490,7 @@ export default {
       recall: [
         {
           q: 'A fan goes from full speed to 60% speed. Roughly what happens to its power, according to the affinity laws?',
+          hint: 'Less speed means less flow and less pressure at the same time. What does that do to power, which needs both?',
           options: ['It falls to 60%, in proportion to the speed', 'It falls to about 36%, with the square of the speed', 'It falls to about 22%, with the cube of the speed', 'It stays the same, although the flow does fall'],
           answer: 'It falls to about 22%, with the cube of the speed',
           why: 'The power of a fan falls with the cube of the speed: at 60% speed a little over a fifth is left.',
@@ -1507,6 +1509,7 @@ export default {
         },
         {
           q: 'A fan runs half of the year at 70% flow. Why does it take much more power with a damper than with a VFD?',
+          hint: 'Both give the same 70% flow. Ask how each one gets there, and what the motor is doing meanwhile.',
           options: ['The damper keeps the motor at 50 Hz and burns off the surplus pressure; the VFD lowers the speed', 'The damper raises the torque of the motor, so that it draws less current', 'A VFD has no losses, a damper does', 'The damper lowers the flow and the pipe resistance, the VFD the flow but not the resistance'],
           answer: 'The damper keeps the motor at 50 Hz and burns off the surplus pressure; the VFD lowers the speed',
           why: 'Throttling leaves the motor at full speed and burns off the extra head as a loss. A VFD lowers the speed, and the power falls with the cube.',
@@ -1552,6 +1555,7 @@ export default {
       pre: [
         {
           q: 'What are harmonics on a 50 Hz supply?',
+          hint: 'The word comes from music: think of the overtones that sit above a basic note.',
           options: ['Short voltage dips when large motors start', 'Currents at whole multiples of 50 Hz', 'A slow drift of the grid frequency', 'Energy that a drive sends back to the grid'],
           answer: 'Currents at whole multiples of 50 Hz',
           why: 'Harmonics are components at 2, 3, 5, 7 … times the base frequency; together they distort the clean wave.',
@@ -1639,6 +1643,7 @@ export default {
       recall: [
         {
           q: 'A six-pulse drive with a reactor has a current THD of about 40%. What does that mean for the current it draws from the grid?',
+          hint: 'A THD compares one part of the current with another. Which two parts, and what would a clean wave score?',
           options: ['The current is smooth and almost sinusoidal, because 40% is a low figure', 'The harmonic current is roughly 40% of the current at 50 Hz: a pulsed wave', 'The drive loses 40% of its input power as heat', 'The power factor of the drive is 0.40, so 40% of the current does useful work'],
           answer: 'The harmonic current is roughly 40% of the current at 50 Hz: a pulsed wave',
           why: 'THD is the harmonic part as a percentage of the current at 50 Hz. About 40% means a strongly distorted, pulsed current, as a six-pulse rectifier draws.',
@@ -1796,6 +1801,7 @@ export default {
       recall: [
         {
           q: 'A machine builder builds STO (safe torque off) into a safety function of the drive. What does STO do to the drive?',
+          hint: 'Ask what a drive can change with its own electronics, without any extra switch or brake.',
           options: ['It isolates the motor so that work can start', 'It brakes the motor with full torque', 'It discharges the capacitors in the DC link', 'It switches off the power that makes torque'],
           answer: 'It switches off the power that makes torque',
           why: 'STO stops the drive from making torque; it is not isolation, and the drive stays live.',
@@ -1959,6 +1965,7 @@ export default {
         },
         {
           q: 'The network pressure is lowered from 8 to 6 bar. What happens to the compressor energy, roughly?',
+          hint: 'Think about which way the compressor work goes, and what happens to a hole in a pipe at lower pressure.',
           options: ['It drops by about 14%, and the leaks get smaller too', 'It stays the same, because the compressor delivers the same volume', 'It rises, because the compressor has to run longer', 'It drops a few percent, but the leaks stay the same size'],
           answer: 'It drops by about 14%, and the leaks get smaller too',
           why: 'Each bar costs roughly 7% compressor energy; two bar lower is therefore about 14% less, and at lower pressure less leaks away.',
@@ -2138,6 +2145,7 @@ export default {
         },
         {
           q: 'A hydraulic machine has an accumulator. Before maintenance, the pump is switched off and locked out. What else must be done?',
+          hint: 'Switching off the pump stops new oil. Think about what the vessel named in the question was built to do.',
           options: ['That is enough: the system is now safe', 'Bleed off the stored pressure', 'Drain the oil from the tank first', 'Replace the return-line filters first'],
           answer: 'Bleed off the stored pressure',
           why: 'An accumulator holds oil under pressure after the pump stops and can move parts or spray oil. Raised loads must also be supported or lowered.',

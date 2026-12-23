@@ -570,6 +570,7 @@ export default {
           why: "The rate is the pool cost per driver event. The same pool over twice the events gives half the rate per event.",
         },
         {
+          hint: 'A rate is a division, and the name says of what. What goes above the line, and what below it?',
           q: "You want a capacity cost rate for time-driven ABC. Which two numbers do you ask the department for?",
           options: [
             "Its yearly cost and the number of orders it has handled",
@@ -777,6 +778,7 @@ export default {
       said: "What engineers say: “Our should-cost says fourteen. Before we push, let’s see their routing. If they need nine minutes, maybe our drawing is the problem.”",
       recall: [
         {
+          hint: 'The percentage belongs to a fixed step in the number of units made. What is that step, and what is it a percentage of?',
           q: "A product follows an 85% learning curve. What does the 85% tell you?",
           options: [
             "That 85% of the units come out without defects",
@@ -788,6 +790,7 @@ export default {
           why: "The percentage is applied to the time per unit at each doubling of the total volume made so far.",
         },
         {
+          hint: 'Look at how you got from unit 100 to unit 200. Is the step from 200 to 400 the same kind of step?',
           q: "On an 85% learning curve, unit 100 takes 40 minutes and unit 200 takes 34. How does unit 400 compare with unit 200?",
           options: [
             "It takes the same 34 minutes, as the curve levels off",
@@ -810,6 +813,7 @@ export default {
           why: "Tool costs hidden in the piece price keep being paid after the tool is paid off, and ownership stays unclear.",
         },
         {
+          hint: 'The contract runs for years and the market price of steel or aluminium does not stand still. What must the clause take care of?',
           q: "A supplier and a customer sign a multi-year contract for turned parts, with a material index clause in it. What does that clause do?",
           options: [
             "It fixes the material price for the whole term of the contract",
@@ -1040,6 +1044,7 @@ export default {
           why: "On a full bottleneck the minute there is the scarce thing. So rank on contribution per bottleneck minute: what a minute there earns, not what a unit earns.",
         },
         {
+          hint: 'Suppose the order does not happen. Which spending would then not occur, and which would you have anyway?',
           q: "You judge a one-off extra order on spare capacity. Which costs belong in its variable cost per unit?",
           options: [
             "Material, process energy and packaging for that order",
@@ -1502,6 +1507,7 @@ export default {
           why: "On a full bottleneck every minute used by this order is taken from work that would have earned throughput, so that lost throughput is part of the floor.",
         },
         {
+          hint: 'In this market you cannot ask more than others do. What does that mean for the order in which you work out price and cost?',
           q: "A product team is going to design a new product for a market where the price is already roughly fixed. Where does target costing start?",
           options: [
             "From the cost price, with the usual mark-up on top",
@@ -1714,6 +1720,7 @@ export default {
           why: "Only costs that disappear with the line count. Allocated overhead stays, so the plant gives up €120,000 of contribution and saves €70,000, a net loss of €50,000. The wrong conclusion treats allocation as saving.",
         },
         {
+          hint: 'The curve adds up profit one customer at a time. Is that line bound to keep rising to the very end?',
           q: "A sales manager claims that every customer is profitable. A whale curve is drawn of the customer base. What does such a curve typically show?",
           options: [
             "That profit per customer grows in line with the revenue of the customer",
@@ -1939,6 +1946,7 @@ export default {
           why: "Material is paid when bought but booked as cost when the product is sold, so cash and the P&L move in different months.",
         },
         {
+          hint: 'Think of your own money: which spending is used up once paid, and which leaves you with a thing you own?',
           q: "Which of these is capex?",
           options: [
             "The yearly electricity bill for running the whole paint line",
@@ -2178,6 +2186,7 @@ export default {
           why: "Discounting divides by 1.10 for each year of waiting: two years out is about 83% of the amount today. The rate shrinks money received later; it does not grow it.",
         },
         {
+          hint: 'Follow the money: what will the plant pay less next month than it does now?',
           q: "A case claims “half a person freed per shift”. When is that a real cash saving?",
           options: [
             "Always: freed time is worth its hourly rate in money",
@@ -2854,6 +2863,7 @@ export default {
           why: "Days of inventory = stock divided by cost of goods sold per day. Twice the daily cost of sales on the same stock halves the days, from about 50 to about 25.",
         },
         {
+          hint: 'Think what can happen to a part while it sits on the shelf year after year.',
           q: "Which of these is part of the holding cost of a part in stock?",
           options: [
             "The purchase price paid to the supplier for the part",
@@ -3081,6 +3091,7 @@ export default {
           why: "Because the rework runs on overtime, each hour costs the wage plus the premium: with a 50% premium, €38 becomes about €57 an hour. Pricing it at €38 understates the cost.",
         },
         {
+          hint: 'Check all four: is this money to prevent a fault, to find it, or because it happened? And who notices it?',
           q: "Which of these is an external failure cost?",
           options: [
             "A customer’s warranty claim for leaking pumps",
@@ -3331,6 +3342,7 @@ export default {
           why: "Making more than you sell moves overhead into stock and lifts profit, which pushes for big batches and high utilisation.",
         },
         {
+          hint: 'A standard cost report mostly talks in money. What else does a team on the floor look at?',
           q: "A Lean team wants to know whether its work pays off and compares a weekly box score with the standard cost report. What does the box score show that the report does not?",
           options: [
             "The standard cost price of the individual part numbers in the ERP",

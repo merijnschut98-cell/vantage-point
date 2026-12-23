@@ -361,6 +361,7 @@ export default {
         },
         {
           "q": "A batch of 40 quotes went out with the wrong tariff and customers are calling in anger. The root cause is still unclear. What do you do first?",
+          "hint": "Customers are already calling. What has to happen first, and what can only come after?",
           "options": [
             "Hold a fishbone session, so that the fix is right the first time",
             "Recall the 40 quotes, call the customers and then look for the cause",
@@ -457,6 +458,7 @@ export default {
       "pre": [
         {
           "q": "A plant manager is moving a production line to a new hall and says: “There is nothing to analyse, it is not a problem.” What is Analyse in such a delivery project?",
+          "hint": "Put the two side by side: is something being set up, or is something already running made better?",
           "options": [
             "Judging what can stop the move and where the new set-up does not fit the current process",
             "Using a fishbone to look for the cause of the loss of output on the old line",
@@ -904,7 +906,7 @@ export default {
       "terms": [
         {
           "term": "System",
-          "def": "The whole of policy, set-up and resources in which people work; management owns it, not the individual employee."
+          "def": "Parts that work together, such as software; in quality work also the whole of policy, set-up and resources people work in, which management owns."
         },
         {
           "term": "Contributing causes",
@@ -1033,6 +1035,7 @@ export default {
         },
         {
           "q": "What does the line in a pareto chart show?",
+          "hint": "Each bar shows its own share. What can a line add to that?",
           "options": [
             "The trend of the count per category over time, to see whether it improves",
             "The cumulative share of the total after each bar, from left to right",
@@ -1044,6 +1047,7 @@ export default {
         },
         {
           "q": "What did Juran mean by “the vital few” in a pareto chart?",
+          "hint": "Picture a pareto chart: what stands out about the bars at the far left?",
           "options": [
             "The first few categories that together cause most of the loss",
             "The categories that are cheapest to fix",
@@ -1193,7 +1197,7 @@ export default {
           "id": "stratify",
           "title": "Stratifying",
           "teach": [
-            "Then you stratify. Stratifying is splitting the data by a factor to see whether the problem piles up in one group. Use the factors you collected in Measure: shift, region, request type, channel. Of the 68 incomplete requests, 50 (74%) come via paper or e-mail, while that channel is 40% of all requests. That is a concentration.",
+            "Then you stratify. Stratifying is splitting the data by a factor to see whether the problem piles up in one group. Use the factors you collected in Measure: crew, region, request type, channel. Of the 68 incomplete requests, 50 (74%) come via paper or e-mail, while that channel is 40% of all requests. That is a concentration.",
             "A concentration is a clue, not proof: it shows where to look next. If the factors are not in the data plan of Measure, you cannot stratify. With too few records per group a split says nothing. Always put the source and period on a chart: without those two it cannot be checked."
           ],
           "why": [
@@ -1391,7 +1395,7 @@ export default {
           "title": "A weighted pareto",
           "teach": [
             "A weighted pareto multiplies the count by the average weight per case, in days or euros. Incomplete data: 68 requests × 2 days = 136 days. Do that per bar, add up the days and sort again. For the 200 requests the total comes to 924 lost days.",
-            "On days the order shifts: the permit is at the top (39%), then design (68% cumulative), then incomplete (83%). Averages come from a sample. Say so, or an estimate sounds like a measurement."
+            "On days the order changes: the permit is at the top (39%), then design (68% cumulative), then incomplete (83%). Averages come from a sample. Say so, or an estimate sounds like a measurement."
           ],
           "why": [
             "A bar with few heavy cases gives, after multiplying by the weight, as much as a bar with many light ones. That is how the order can flip.",
@@ -1656,7 +1660,7 @@ export default {
           "id": "flat",
           "title": "A flat chart means the system",
           "teach": [
-            "A pareto without vital few, seven bars of 10 to 18%, points at the system: the process as a whole, not at a fault in one place. The answer is then a redesign of the flow, not seven repairs. An improvement that pulls at seven small bars costs a lot and delivers little.",
+            "A pareto without vital few, seven bars of 10 to 18%, points at the system: the process as a whole, not at a fault in one place. The answer is then a redesign of the flow, not seven repairs. An improvement that tugs at seven small bars costs a lot and delivers little.",
             "Say so at the tollgate and let the sponsor choose: redesign, a smaller goal or stopping. Going back to Measure is usually not needed: the data are good, they only point in another direction than the sponsor hoped."
           ],
           "why": [
@@ -2093,7 +2097,7 @@ export default {
             "Take the median of the baseline, the measurement from before your intervention in Measure, and draw it as a straight line. That gives you a fixed yardstick to see later whether something changes."
           ],
           "why": [
-            "The median only looks at the order, not at how large the extreme values are. One outlier moves the middle by at most one place, while it pulls the average along fully.",
+            "The median only looks at the order, not at how large the extreme values are. One outlier moves the middle by at most one place, while it drags the average along fully.",
             "A line with a fixed yardstick shows whether new points lie structurally higher or lower than what was normal. Without that yardstick a point is just a point."
           ],
           "simpler": [

@@ -231,6 +231,17 @@ export function renderFlashQuiz(app, {
     host.classList.add('card-rise');
   }
 
+  // Verder is hidden or gone with the old card: a keyboard or screen reader user would be on the page body.
+  // Focus that sits on something still there is left alone.
+  function focusQuestion() {
+    const a = typeof document !== 'undefined' ? document.activeElement : null;
+    if (a && a !== document.body && a.isConnected && !(typeof a.closest === 'function' && a.closest('[hidden]'))) return;
+    const q = host.querySelector('.quiz-q');
+    if (!q || typeof q.focus !== 'function') return;
+    q.setAttribute('tabindex', '-1');
+    q.focus({ preventScroll: true });
+  }
+
   if (!total) {
     fire(onDone, { firstTry: {}, sure: {}, cards: [] });
     return { next: () => false };
@@ -249,6 +260,7 @@ export function renderFlashQuiz(app, {
       draw();
       say('');
       fire(onFace, { face: 'front' });
+      focusQuestion(); // after onFace: that is where Verder gets hidden
       return true;
     },
   };

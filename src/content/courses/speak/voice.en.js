@@ -32,7 +32,7 @@ export default {
           id: 'nerves',
           title: 'Why nerves speed you up',
           teach: [
-            'Under stress your body goes on alert. You breathe higher and shorter and you talk faster, often without noticing. You want it over with.\n\nFor the listener that is tiring: you are hard to keep up with, and a hurried pace easily comes across as doubt. That you do not hear it yourself is normal: that is why we record and look back.',
+            'Under pressure your body goes on alert. You breathe higher and shorter and you talk faster, often without noticing. You want it over with.\n\nFor the listener that is tiring: you are hard to keep up with, and a hurried pace easily comes across as doubt. That you do not hear it yourself is normal: that is why we record and look back.',
           ],
           ask: ['r1'],
         },
@@ -950,6 +950,7 @@ export default {
           why: 'The difference lies in movement on the key words. Speaking louder is not the point and leaves the melody untouched.',
         },
         {
+          hint: 'Think of a page that you go over with a marker. When does the marker stop helping?',
           q: 'Why do you choose only one or two words per sentence for stress?',
           options: [
             'Stress belongs at the very start of a sentence',
@@ -1675,6 +1676,7 @@ export default {
           why: 'An extra breathing place solves the real problem: the stretch is too long for one breath. Breathing in more deeply hardly lengthens it.',
         },
         {
+          hint: 'Think of a habit you do keep, such as brushing your teeth. What makes it so easy?',
           q: 'What makes a daily warm-up easy to keep up?',
           options: [
             'Keeping it short and tying it to a fixed place and time',
@@ -1841,6 +1843,7 @@ export default {
           why: 'The exercise is about a calm, long exhale, not about breathing deep or fast. If you feel dizzy or tingly, you go back to ordinary breathing.',
         },
         {
+          hint: 'Think of what the listener needs from you and what your body needs. Which choice gives both without drawing attention to the slip?',
           q: 'In the middle of your update you notice you sound rushed. What is the best restart?',
           kind: 'best',
           options: [
@@ -2102,6 +2105,7 @@ export default {
       title: 'Volume and projection',
       pre: [
         {
+          hint: 'Picture the people right at the back having to follow you. What changes, apart from how loud?',
           q: 'You have to reach a small hall with your voice. What helps most?',
           options: [
             'Shouting until the back row hears you',

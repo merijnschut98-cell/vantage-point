@@ -522,6 +522,71 @@ export const MODULES = [
       { id: 'defend', title: { en: 'Defending your point', nl: 'Je standpunt verdedigen' } },
     ],
     topics: [], lessons: [], questions: {} },
+  // Prestaties (perf wiring plan, F2): all eight modules from the first release; a module is `coming` until its
+  // lessons are wired in. With four lessons per coming topic the subject counts 116 lessons from the start.
+  { id: 'perf.goals', subject: 'perf', track: 'direction', level: 1, coming: true, title: { en: 'Goals and targets', nl: 'Doelen en targets' }, blurb: { en: 'Set goals people reach, turn them into team goals and work with OGSM, OKR and 4DX, with an honest view of what these methods deliver.', nl: 'Doelen stellen die mensen halen, ze vertalen naar teamdoelen en werken met OGSM, OKR en 4DX, met een eerlijk oordeel over wat die methoden opleveren.' },
+    comingTopics: [
+      { id: 'goal', title: { en: 'A goal people reach', nl: 'Een doel dat mensen halen' } },
+      { id: 'cascade', title: { en: 'Cascading goals', nl: 'Doelen door de organisatie' } },
+      { id: 'ogsm', title: { en: 'OGSM: strategy on one page', nl: 'OGSM: strategie op één pagina' } },
+      { id: 'okr', title: { en: 'OKR: objectives and key results', nl: 'OKR: objectives and key results' } },
+      { id: 'execution', title: { en: '4DX: the four disciplines', nl: '4DX: de vier disciplines' } },
+    ],
+    topics: [], lessons: [], questions: {} },
+  { id: 'perf.kpis', subject: 'perf', track: 'direction', level: 1, coming: true, title: { en: 'Indicators that steer', nl: 'Indicatoren die sturen' }, blurb: { en: 'Choose the few indicators that matter, derive them from a goal and define each one so that nobody argues about what it counts.', nl: 'De paar indicatoren kiezen die tellen, ze van een doel afleiden en elk zo definiëren dat niemand discussieert over wat hij telt.' },
+    comingTopics: [
+      { id: 'few', title: { en: 'The few that matter', nl: 'De paar die tellen' } },
+      { id: 'lead', title: { en: 'Leading and lagging', nl: 'Voorlopend en achterlopend' } },
+      { id: 'tree', title: { en: 'From goal to indicators', nl: 'Van doel naar indicatoren' } },
+      { id: 'define', title: { en: 'Defining an indicator', nl: 'Een indicator definiëren' } },
+    ],
+    topics: [], lessons: [], questions: {} },
+  { id: 'perf.data', subject: 'perf', track: 'data', level: 1, title: { en: 'Data you can steer by', nl: 'Data waarop je kunt sturen' }, blurb: { en: 'How figures are collected and checked, where they come from and what one number hides.', nl: 'Hoe cijfers worden verzameld en gecontroleerd, waar ze vandaan komen en wat één cijfer verbergt.' },
+    topics: [
+      { id: 'collect', title: { en: 'Collecting data', nl: 'Gegevens verzamelen' }, levels: ['perf.data.record', 'perf.data.routine', 'perf.data.method', 'perf.data.burden'] },
+      { id: 'trust', title: { en: 'Can you trust the number?', nl: 'Kun je het cijfer vertrouwen?' }, levels: ['perf.data.error', 'perf.data.twoway', 'perf.data.goodenough', 'perf.data.ratings'] },
+      { id: 'source', title: { en: 'Where does the number come from?', nl: 'Waar komt het cijfer vandaan?' }, levels: ['perf.data.path', 'perf.data.extract', 'perf.data.reconcile', 'perf.data.corrections'] },
+      { id: 'shape', title: { en: 'What one number hides', nl: 'Wat één cijfer verbergt' }, levels: ['perf.data.average', 'perf.data.summary', 'perf.data.mix', 'perf.data.blindspot'] },
+    ],
+    lessons: ['perf.data.record', 'perf.data.routine', 'perf.data.method', 'perf.data.burden', 'perf.data.error', 'perf.data.twoway', 'perf.data.goodenough', 'perf.data.ratings', 'perf.data.path', 'perf.data.extract', 'perf.data.reconcile', 'perf.data.corrections', 'perf.data.average', 'perf.data.summary', 'perf.data.mix', 'perf.data.blindspot'],
+    questions: { 'perf.data.record': 4, 'perf.data.routine': 5, 'perf.data.method': 4, 'perf.data.burden': 4, 'perf.data.error': 4, 'perf.data.twoway': 4, 'perf.data.goodenough': 5, 'perf.data.ratings': 5, 'perf.data.path': 4, 'perf.data.extract': 4, 'perf.data.reconcile': 5, 'perf.data.corrections': 4, 'perf.data.average': 4, 'perf.data.summary': 4, 'perf.data.mix': 5, 'perf.data.blindspot': 5 },
+    parts: { 'perf.data.record': ['rows', 'one', 'fields'], 'perf.data.routine': ['existing', 'few', 'reasons', 'trial', 'back'], 'perf.data.method': ['ways', 'sample', 'precision', 'stop'], 'perf.data.burden': ['stays', 'who', 'fear', 'drop'], 'perf.data.error': ['ways', 'more', 'spots'], 'perf.data.twoway': ['back', 'missing', 'lean', 'again'], 'perf.data.goodenough': ['beside', 'choices', 'note', 'engineer', 'five'], 'perf.data.ratings': ['judged', 'scorer', 'silent', 'talk'], 'perf.data.path': ['steps', 'loss', 'walk'], 'perf.data.extract': ['ask', 'total', 'edges', 'original'], 'perf.data.reconcile': ['side', 'piles', 'leads', 'excel', 'gap'], 'perf.data.corrections': ['normal', 'rules', 'trace', 'justfix'], 'perf.data.average': ['onenumber', 'shapes', 'median'], 'perf.data.summary': ['three', 'open', 'pair'], 'perf.data.mix': ['paradox', 'mix', 'average', 'show'], 'perf.data.blindspot': ['rare', 'worst', 'swap', 'both'] } },
+  { id: 'perf.variation', subject: 'perf', track: 'data', level: 2, coming: true, title: { en: 'Variation and decisions', nl: 'Spreiding en besluiten' }, blurb: { en: 'Tell a real change from ordinary ups and downs, compare teams fairly and decide what a figure asks you to do.', nl: 'Een echte verandering onderscheiden van gewone schommeling, teams eerlijk vergelijken en besluiten wat een cijfer van je vraagt.' },
+    comingTopics: [
+      { id: 'signal', title: { en: 'Signal and noise', nl: 'Signaal en ruis' } },
+      { id: 'compare', title: { en: 'Fair comparisons', nl: 'Eerlijk vergelijken' } },
+      { id: 'decide', title: { en: 'From number to decision', nl: 'Van cijfer naar besluit' } },
+    ],
+    topics: [], lessons: [], questions: {} },
+  { id: 'perf.dashboards', subject: 'perf', track: 'data', level: 2, coming: true, title: { en: 'Dashboards and decisions', nl: 'Dashboards en besluiten' }, blurb: { en: 'Build a dashboard around the decisions it serves, with the right charts, one visual language and a board that people use.', nl: 'Een dashboard bouwen rond de besluiten die het dient, met de juiste grafieken, één beeldtaal en een bord dat mensen gebruiken.' },
+    comingTopics: [
+      { id: 'decisions', title: { en: 'Decisions first', nl: 'Eerst het besluit' } },
+      { id: 'charts', title: { en: 'Choosing the chart', nl: 'De juiste grafiek' } },
+      { id: 'notation', title: { en: 'One visual language', nl: 'Eén beeldtaal' } },
+      { id: 'board', title: { en: 'The board in use', nl: 'Het bord in gebruik' } },
+    ],
+    topics: [], lessons: [], questions: {} },
+  { id: 'perf.rhythm', subject: 'perf', track: 'people', level: 2, coming: true, title: { en: 'Rhythm and reviews', nl: 'Ritme en overleg' }, blurb: { en: 'The daily start and the monthly and quarterly review, and a fixed rhythm that turns figures into actions.', nl: 'De dagstart en de maand- en kwartaalreview, en een vast ritme dat van cijfers acties maakt.' },
+    comingTopics: [
+      { id: 'cadence', title: { en: 'The rhythm of reviews', nl: 'Het ritme van overleggen' } },
+      { id: 'daystart', title: { en: 'The daily start', nl: 'De dagstart' } },
+      { id: 'review', title: { en: 'The monthly and quarterly review', nl: 'De maand- en kwartaalreview' } },
+    ],
+    topics: [], lessons: [], questions: {} },
+  { id: 'perf.behaviour', subject: 'perf', track: 'people', level: 3, coming: true, title: { en: 'Behaviour and incentives', nl: 'Gedrag en prikkels' }, blurb: { en: 'What targets and rewards do to behaviour, and how to make it safe to put a red figure on the table.', nl: 'Wat targets en beloningen met gedrag doen, en hoe je het veilig maakt om een rood cijfer op tafel te leggen.' },
+    comingTopics: [
+      { id: 'target', title: { en: 'When a number becomes a target', nl: 'Als een cijfer een target wordt' } },
+      { id: 'reward', title: { en: 'Rewards and recognition', nl: 'Belonen en waarderen' } },
+      { id: 'red', title: { en: 'Getting red on the table', nl: 'Rood boven tafel' } },
+    ],
+    topics: [], lessons: [], questions: {} },
+  { id: 'perf.conversation', subject: 'perf', track: 'people', level: 3, coming: true, title: { en: 'The conversations', nl: 'Gesprekken over prestaties' }, blurb: { en: 'Talk about performance, give feedback on results and hold people to what they agreed.', nl: 'Praten over prestaties, feedback geven op resultaat en mensen houden aan wat is afgesproken.' },
+    comingTopics: [
+      { id: 'talk', title: { en: 'The performance conversation', nl: 'Het prestatiegesprek' } },
+      { id: 'feedback', title: { en: 'Feedback on results', nl: 'Feedback op resultaat' } },
+      { id: 'hold', title: { en: 'Agreements and holding people to them', nl: 'Afspraken en aanspreken' } },
+    ],
+    topics: [], lessons: [], questions: {} },
 ];
 
 // Speaking pilot: a module with `coming: true` has no lessons yet (a place on the map, nothing to open);
@@ -599,11 +664,22 @@ export const FIELDS = [
     title: { en: 'Speaking', nl: 'Spreken' },
     blurb: { en: 'What you say, how you say it, how you structure it and how you hold up under pressure.', nl: 'Wat je zegt, hoe je het zegt, hoe je het opbouwt en hoe je standhoudt onder druk.' },
     modules: ['speak.words', 'speak.voice', 'speak.structure', 'speak.talk', 'speak.pressure'] },
+  { id: 'perf.field.direction', subject: 'perf',
+    title: { en: 'Direction', nl: 'Richting' },
+    blurb: { en: 'Goals, targets and the few indicators that show whether you are getting there.', nl: 'Doelen, targets en de paar indicatoren die laten zien of je er komt.' },
+    modules: ['perf.goals', 'perf.kpis'] },
+  { id: 'perf.field.data', subject: 'perf',
+    title: { en: 'Data and decisions', nl: 'Data en besluiten' },
+    blurb: { en: 'Figures you can trust, what their ups and downs mean and how to show them so that a decision follows.', nl: 'Cijfers die je kunt vertrouwen, wat hun schommelingen betekenen en hoe je ze toont zodat er een besluit volgt.' },
+    modules: ['perf.data', 'perf.variation', 'perf.dashboards'] },
+  { id: 'perf.field.people', subject: 'perf',
+    title: { en: 'People and rhythm', nl: 'Mensen en ritme' },
+    blurb: { en: 'The meetings, the behaviour and the conversations that decide what happens to a number.', nl: 'De overleggen, het gedrag en de gesprekken die bepalen wat er met een cijfer gebeurt.' },
+    modules: ['perf.rhythm', 'perf.behaviour', 'perf.conversation'] },
 ];
 export const fieldOf = (moduleId, fields = FIELDS) => fields.find((f) => f.modules.includes(moduleId)) || null;
 
-// The subjects that have a course module, in SUBJECTS order. A subject without one (Performance, until its first
-// module ships) is not drawn anywhere. Course modules only: Speaking is shown by its own rule (always).
+// The subjects that have a course module, in SUBJECTS order. A subject without one is not drawn anywhere. Course modules only: Speaking is shown by its own rule (always).
 export const shownSubjects = (modules = MODULES) => SUBJECTS.filter((s) => modules.some((m) => m.subject === s));
 
 // One module file per language; rejects when the file can't be loaded. A

@@ -62,7 +62,8 @@ export function testSpecs(meta) {
 // Q3 A: a topic test at the topic's flag; a level test once that level is passed in every topic.
 export function testOpen(state, meta, spec) {
   const topics = topicsOf(meta);
-  if (!topics || !spec) return false;
+  // No topics: nothing is passed, so nothing opens ('every' on an empty list would open every level test).
+  if (!topics || !topics.length || !spec) return false;
   const lessons = passedLessons(state, meta.subject);
   if (spec.type === 'topic') {
     const t = topics.find((x) => x.id === spec.topicId);

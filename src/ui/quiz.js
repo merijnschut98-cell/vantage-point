@@ -60,6 +60,8 @@ export function guessSteps(t, q, value) {
 // review it marks the row. The caller keeps the list.
 export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = () => [], onePass = false, skippable = false, onScore = null, flag = null }, box) {
   const t = app.t;
+  // Every question was dropped (its chart did not load): nothing to ask, so nothing is answered or missed.
+  if (!questions.length) { onDone({}, {}); return; }
   let st = startQuiz(questions);
   let scored = false;
   let lastPass = [];
