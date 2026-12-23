@@ -140,12 +140,12 @@ export function renderCase(app, params, root) {
       const qid = `case-q-${id}`;
       const buttons = view.options.map((o) => h('button', { type: 'button', class: 'opt case-opt', 'data-id': o.id }, h('span', {}, o.text), h('span', { class: 'case-mine small' })));
       const paint = () => {
-        for (const b of buttons) {
-          const on = sel.includes(b.dataset.id);
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-          b.classList.toggle('case-on', on);
-          b.disabled = answered;
-          b.querySelector('.case-mine').replaceChildren(...(on ? [ico('check'), ' ', t(answered ? 'caseYours' : 'caseSelected')] : []));
+        for (const [k, btn] of buttons.entries()) {
+          const on = sel.includes(view.options[k].id);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          btn.classList.toggle('case-on', on);
+          btn.disabled = answered;
+          btn.querySelector('.case-mine').replaceChildren(...(on ? [ico('check'), ' ', t(answered ? 'caseYours' : 'caseSelected')] : []));
         }
         hint.textContent = answered ? '' : ready() ? t('caseConfirm') : step.kind === 'ask' ? t('casePickMore', step.pick - sel.length) : '';
         if (nextBtn) nextBtn.setAttribute('aria-label', ready() ? t('caseConfirmNext') : t('reelNextCard'));
@@ -154,9 +154,9 @@ export function renderCase(app, params, root) {
         pager.lock(i, !answered && !ready());
         if (nextBtn) nextBtn.hidden = !answered && !ready();
       };
-      buttons.forEach((b) => b.addEventListener('click', () => {
+      buttons.forEach((btn, k) => btn.addEventListener('click', () => {
         if (answered) return;
-        const oid = b.dataset.id;
+        const oid = view.options[k].id;
         if (step.kind !== 'ask') sel = [oid];
         else if (sel.includes(oid)) sel = sel.filter((x) => x !== oid);
         else sel = [...sel, oid].slice(-step.pick);
