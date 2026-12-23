@@ -10,7 +10,7 @@ import TIPS from '../content/tips.js';
 import { upcoming, needsReflection, unusedSkill } from '../core/realweek.js';
 import { EVENT_ICON, fmtDay, startRehearsal } from './realweek.js';
 import { startHead, kenMedalNode, subjectTitle, guideGreeting, goalLine, dueFor, stepName } from './flairui.js';
-import { guide, guideOn, statusModel } from './guide.js';
+import { guide, guideOn, statusModel, leaveAndonIntro } from './guide.js';
 import { goalProgress } from '../core/flair.js';
 import { h, DRILL_ICON, rowCard } from './dom.js';
 import { ico } from './icons.js';
@@ -447,6 +447,7 @@ export function renderHome(app, _params, root) {
   if (once.state !== s) app.setState(once.state);
 
   if (app.subject === 'start') { renderStart(app, root, showBreak, note, ken); return; }
+  leaveAndonIntro(app); // into a subject: the start screen's introduction is over
   // A course subject: its own home under the same header and bar.
   if (app.subject !== 'speak') {
     root.append(subjectHeader(app), subjectBar(app), courseHome(app, app.subject), navBar(app, 'home'));

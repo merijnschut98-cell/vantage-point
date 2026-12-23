@@ -373,7 +373,7 @@ await step('start screen: the next lesson on its painting, one button, the subje
   const lessonId = await card.getAttribute('data-lesson');
   await card.locator('.start-go').click();
   await p5.locator('main.screen.lesson').waitFor();
-  await p5.locator('.lesson button[aria-label="Sluiten"]').first().click();
+  await p5.locator('.icon-btn[aria-label="Sluiten"]').first().click();
   await p5.locator(`.start-next[data-lesson="${lessonId}"] .start-go`, { hasText: 'Verder' }).waitFor();
   await p5.locator('.start-tile-eng').click();
   await p5.locator('.course-home.course-eng').waitFor();
@@ -3250,7 +3250,7 @@ await step('polish: the real week from Settings only; welcome text; settings ord
   await dark('98-welcome-subjects-dark', async () => { await p.evaluate(() => window.__app.go('welcome')); await p.locator('.welcome-list li').first().waitFor(); });
   await p.evaluate(() => window.__app.go('welcome'));
   await p.getByRole('button', { name: 'Volgende' }).click();
-  await p.locator('.welcome-slide', { hasText: 'Extra oefeningen staan per vak' }).waitFor();
+  await p.locator('.welcome-slide', { hasText: 'elk met de andere lessen en extra oefeningen' }).waitFor();
   await p.getByRole('button', { name: 'Volgende' }).click();
   await p.locator('.welcome-slide', { hasText: 'eerst rondkijken' }).waitFor();
   await p.getByRole('button', { name: 'Ik kijk rond' }).click();

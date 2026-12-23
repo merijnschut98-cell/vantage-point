@@ -357,6 +357,18 @@ test('introduction: once per device, Ken walks in with kenIntro, marked at once 
   assert.equal(markAndonIntroSeen(m), m);
 });
 
+test('introduction: a visit to a subject ends it', () => {
+  const root = () => document.createElement('div');
+  const app = { ...appFor(stNew()), content: promptsNl, subject: 'start', setState(s) { this.state = s; }, go() {}, setSubject() {}, openModule: () => new Promise(() => {}), dueReviews: () => [] };
+  renderHome(app, {}, root());
+  app.subject = 'pm';
+  renderHome(app, {}, root());
+  app.subject = 'start';
+  const back = root();
+  renderHome(app, {}, back);
+  assert.equal(back.querySelector('.guide'), null);
+});
+
 test('introduction: one Andon and one line on a first start, on the start screen and the course homes; the speaking home never introduces him', () => {
   for (const subject of ['start', 'pm', 'eng']) {
     assert.deepEqual(guideCount(renderHomeOf(subject, stNew())), { andons: 1, lines: 1 }, subject);
