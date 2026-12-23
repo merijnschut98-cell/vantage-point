@@ -1,9 +1,15 @@
 // How the page takes a new version of the app (design: docs/superpowers/specs/2026-12-22-sw-update-design.md).
 // A new service worker installs in the background and then waits. The page asks it to take over only while the
-// home screen shows, and reloads when it has: never in the middle of a lesson. No import: runs in the page and in Node.
+// home screen (or the list of "Wereld nu") shows, and reloads when it has: never in the middle of a lesson.
+// No import: runs in the page and in Node.
 
-// container: navigator.serviceWorker. atHome(): true while the home screen shows. reload(): loads the page again.
-export function updater({ container, atHome, reload }) {
+// How often an open app looks for a new version. A withdrawn news item leaves with a version, and has to be off an
+// open phone within the hour: ten minutes for the CDN, one look that fails on an old copy, one that succeeds.
+export const LOOK_MS = 15 * 60 * 1000;
+
+// container: navigator.serviceWorker. atHome(): true while a screen shows that may be reloaded. reload(): loads the
+// page again. visible(): is the app on screen. every(fn, ms): setInterval.
+export function updater({ container, atHome, reload, visible = () => true, every = () => {} }) {
   let controlled = !!container.controller;
   const state = { ready: false };
   let reg = null;
@@ -31,6 +37,11 @@ export function updater({ container, atHome, reload }) {
       track(reg.installing);
       reg.addEventListener('updatefound', () => track(reg.installing));
       offer();
+      every(() => {
+        if (!visible()) return; // coming back on screen looks by itself (src/app.js)
+        offer();
+        reg.update().catch(() => {});
+      }, LOOK_MS);
     },
   };
 }

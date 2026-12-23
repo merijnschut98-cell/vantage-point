@@ -2269,10 +2269,10 @@ export default {
           "q": "Welke acties zijn goed geformuleerd? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "De communicatie moet de volgende keer beter",
+            "De communicatie met de klant moet de volgende keer een stuk beter en vooral sneller",
             "Vóór de kick-off van een project krijgt het team een kort inwerkdocument; eigenaar: de projectleider",
             "De risicolijst wordt om de twee weken met de klant doorgenomen; eigenaar: de projectleider",
-            "Er moet meer aandacht komen voor de planners",
+            "Er moet meer aandacht komen voor de planners, want die hoorden het vaak te laat",
             "We zouden dit eigenlijk vaker moeten doen"
           ],
           "answers": [

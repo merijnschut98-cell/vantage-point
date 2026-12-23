@@ -9,7 +9,7 @@ const pages = read('pages.yml');
 const ci = read('ci.yml');
 const smoke = read('smoke.yml');
 const sweeps = read('sweeps.yml');
-const GATE = ['npm test', 'node src/content/courses/validate.js', 'node e2e/micro.mjs', 'node e2e/look.mjs', 'node e2e/account.mjs', 'node e2e/framed.mjs', 'node e2e/csp.mjs', 'node e2e/swupdate.mjs', 'node e2e/chart.mjs'];
+const GATE = ['npm test', 'node src/content/courses/validate.js', 'node e2e/micro.mjs', 'node e2e/look.mjs', 'node e2e/account.mjs', 'node e2e/sync.mjs', 'node e2e/framed.mjs', 'node e2e/csp.mjs', 'node e2e/swupdate.mjs', 'node e2e/chart.mjs'];
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // the text of one top-level job: from "  name:" to the next two-space key or the end

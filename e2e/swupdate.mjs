@@ -2,10 +2,10 @@
 // Sections: first (a first visit ends whole and offline), update (only the changed file), cut short (the old version
 // stays whole), old copy (a CDN copy is refused), poisoned store, old phone (the move from the worker before),
 // rollback, dead version (a version that does not start is replaced by one reload), healthy lesson (a page that
-// started is never reloaded under the learner), and first and update again in WebKit where it launches.
+// started is never reloaded under the learner), news (a withdrawn item leaves an open app by itself), and first and update again in WebKit where it launches.
 // External origins are answered here, so nothing leaves the machine.
 // Run: node e2e/swupdate.mjs (SWUPDATE_ONLY=<regex> runs the matching sections only; the first seven build on
-// each other, the last two stand alone)
+// each other, the last three stand alone)
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
@@ -339,6 +339,61 @@ async function healthy(ctx) {
   await atHome(page);
 }
 
+// "Wereld nu": the news files are part of the checked version. An open app that nobody touches looks by itself (here
+// every 3 s instead of LOOK_MS), and the withdrawn item is gone from the list, also offline.
+async function news(ctx) {
+  asOnDisk();
+  const { samplePack, sampleIndex } = await import('../tests/fixtures/nowpack-sample.js');
+  const { LOOK_MS } = await import('../src/core/swupdate.js');
+  const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  const dates = (o) => ({ ...o, published: day(-1), expires: day(20) });
+  const pack = dates(samplePack());
+  pack.items = pack.items.map((i) => ({ ...i, expires: day(20) }));
+  const mod = (o) => `export default ${JSON.stringify(o)};\n`;
+  const dir = 'src/content/courses/world/now';
+  const file = `${dir}/d20261228.js`;
+  const release = (n, p) => {
+    server.fake('/sw.js', SW.replace(`vantage-point-v${N}`, `vantage-point-v${N + n}`).replace(`'${dir}/index.js',`, `'${dir}/index.js', '${file}',`));
+    server.fake(`/${dir}/index.js`, mod(sampleIndex().map(dates)));
+    server.fake(`/${file}`, mod(p));
+  };
+  try {
+    release(1, pack);
+    await ctx.addInitScript((ms) => { const real = window.setInterval; window.setInterval = (fn, t, ...a) => real(fn, t === ms ? 3000 : t, ...a); }, LOOK_MS);
+    const page = await visit(ctx);
+    const rows = () => page.locator('.now-row').count();
+    const wrong = pack.items[2];
+    const seen = () => page.locator('.now-row', { hasText: wrong.title.nl }).count();
+    await go(page, 'now');
+    await until(async () => await rows() === pack.items.length, 'the list', 15000);
+    check(await seen() === 1, 'the item is not in the list to begin with');
+    let loads = 0;
+    page.on('load', () => { loads += 1; });
+    release(2, { ...pack, items: pack.items.filter((i) => i !== wrong), withdrawn: [{ id: wrong.id, on: day(0), what: { nl: 'fout', en: 'wrong' } }] });
+    server.hits.length = 0;
+    await hasCache(page, `vantage-point-v${N + 2}`);
+    await atHome(page);
+    same(asked(), ['/shell.json', `/${file}`], 'asked');
+    await until(() => loads === 1, 'the one reload', 15000);
+    await ctx.setOffline(true);
+    await page.reload();
+    await atHome(page);
+    await go(page, 'now');
+    await until(async () => await rows() === pack.items.length - 1, 'the shorter list', 15000);
+    check(await seen() === 0, 'the withdrawn item is still there');
+    await ctx.setOffline(false);
+    // an item that is being read is not taken away under his thumb
+    await page.evaluate(({ packId, itemId }) => window.__app.go('now', { packId, itemId }), { packId: pack.id, itemId: pack.items[0].id });
+    release(3, pack);
+    await waiting(page);
+    await page.waitForTimeout(4000);
+    check(loads === 2 && await page.locator('.now-card').count() > 0, 'the item he was reading was reloaded away');
+    await page.evaluate((packId) => window.__app.go('now', { packId }), pack.id);
+    await hasCache(page, `vantage-point-v${N + 3}`);
+    await atHome(page);
+  } finally { server.unfake(`/${dir}/index.js`); server.unfake(`/${file}`); }
+}
+
 const chromium = await playwright.chromium.launch();
 {
   const ctx = await newContext(chromium);
@@ -357,7 +412,7 @@ const chromium = await playwright.chromium.launch();
   await run('[rollback]', 'rollback', () => rollback(page));
   await ctx.close();
 }
-for (const [name, section] of [['dead version', dead], ['healthy lesson', healthy]]) {
+for (const [name, section] of [['dead version', dead], ['healthy lesson', healthy], ['news', news]]) {
   const ctx = await newContext(chromium);
   await run(`[${name}]`, name, () => section(ctx));
   await ctx.close();

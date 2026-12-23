@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { updater } from '../src/core/swupdate.js';
+import { updater, LOOK_MS } from '../src/core/swupdate.js';
 
 const target = () => {
   const listeners = {};
@@ -96,8 +96,35 @@ test('app.js hands the registration to the updater and offers on every move to h
   assert.ok(!app.includes('updateReady'), 'the old flag is gone');
   assert.ok(!app.includes("addEventListener('controllerchange'"), 'the listener lives in swupdate.js');
   assert.match(app, /if \(app\.update\) app\.update\.start\(reg\)/);
-  assert.match(app, /if \(this\.update && this\.update\.state\.ready && screen === 'home'\) \{/);
+  assert.match(app, /if \(this\.update && this\.update\.state\.ready && restful\(screen, params\)\) \{/);
   const go = app.slice(app.indexOf('  go(screen, params = {}) {'));
   const set = go.indexOf('root.dataset.screen = screen;');
-  assert.ok(set > 0 && go.slice(set, set + 120).includes("if (screen === 'home' && this.update) this.update.offer();"), 'the offer comes right after the screen name is set');
+  assert.ok(set > 0 && go.slice(set, set + 160).includes("this.atRest = restful(screen, params);\n    if (this.atRest && this.update) this.update.offer();"), 'the offer comes right after the screen name is set');
+  // home and the list of "Wereld nu"; never a lesson, nor a news item that is being read
+  assert.ok(app.includes("const restful = (screen, params) => screen === 'home' || (screen === 'now' && !params.itemId);"));
+  assert.match(app, /atHome: \(\) => app\.atRest,/);
+  assert.match(app, /every: \(fn, ms\) => setInterval\(fn, ms\),/);
+});
+
+test('an open app looks for a new version every quarter of an hour, and not while it is off screen', () => {
+  const x = page();
+  let looks = 0;
+  let seen = true;
+  const timers = [];
+  x.reg.update = () => { looks += 1; return Promise.reject(new Error('offline')); };
+  const u = updater({ container: x.container, atHome: () => true, reload: () => {}, visible: () => seen, every: (fn, ms) => timers.push([fn, ms]) });
+  u.start(x.reg);
+  assert.equal(timers.length, 1);
+  const [tick, ms] = timers[0];
+  assert.equal(ms, LOOK_MS);
+  // ten minutes of the CDN, a look that fails on an old copy and one that succeeds: within the hour
+  assert.ok(10 * 60 * 1000 + 2 * LOOK_MS + 60 * 1000 < 60 * 60 * 1000);
+  tick();
+  assert.equal(looks, 1);
+  x.reg.waiting = x.worker('installed');
+  tick();
+  assert.deepEqual(x.posted, [{ type: 'vp-activate' }], 'a version that still waits is asked again');
+  seen = false;
+  tick();
+  assert.equal(looks, 2);
 });

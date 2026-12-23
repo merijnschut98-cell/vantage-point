@@ -559,9 +559,9 @@ export default {
         {
           q: 'Which of these task lines are specific enough to carry out and to judge? Select all that apply.',
           kind: 'all',
-          options: ['Inspect pump', 'Measure vibration on both motor bearings, act above 4.5 mm/s', 'Check the gearbox regularly', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C', 'Look at the conveyor task'],
+          options: ['Inspect the pump and report oddities to the shift lead', 'Measure vibration on both motor bearings, act above 4.5 mm/s', 'Check the gearbox regularly for wear and leaks', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C', 'Walk along the conveyor and adjust it if needed'],
           answers: ['Measure vibration on both motor bearings, act above 4.5 mm/s', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C'],
-          why: 'A good task names what to measure, where, with which tool and the value that tells you to act. “Inspect pump” and the other vague lines leave all of that open.',
+          why: 'A good task names what to measure, where, with which tool and the value that tells you to act. “Report oddities” and the other vague lines leave all of that open.',
         },
         {
           q: 'A review has deleted a block of PM tasks. What keeps the change safe?',
@@ -1251,7 +1251,7 @@ export default {
           id: 'flow',
           title: 'The work order flow',
           teach: [
-            'Work order flow: notification (someone reports a problem), approved, planned (tasks, parts, hours), scheduled (a date), executed, completed with feedback (what was found, what was done, time spent), closed.\n\nBreakdown orders are often created after the fact. Feedback like “fixed” or “repaired” makes root cause analysis impossible. Good plants use failure codes: what failed, why, and what was done, picked from a short list.',
+            'Work order flow: notification (someone reports a problem), approved, planned (tasks, parts, hours), scheduled (a date), executed, completed with feedback (what was found, what was done, time spent), closed.\n\nBreakdown orders are often created after the fact. Feedback like “fixed” or “repaired” makes root cause analysis impossible. Good plants use failure codes: what failed, why, and what was done, picked from a short list.\n\n“Fixed” as feedback is like “good” when you ask how the holiday was: polite, and you still know nothing.',
           ],
           why: ['Each stage shows who is waiting on whom and where jobs get stuck. Feedback and failure codes turn a closed job into data, so repeat failures and their causes show up instead of vanishing behind the word fixed.'],
           simpler: ['Think of tracking a parcel. Each stage is logged, from handed in to delivered, and a note at the end about what happened shows where parcels go astray again and again.'],
@@ -1631,9 +1631,9 @@ export default {
         },
         {
           q: 'You find technicians keeping private stashes of spare parts in their lockers. What does that tell you first?',
-          options: ['The technicians are stealing parts', 'They don’t trust the store', 'The store holds too much stock overall', 'The lockers in the workshop are too big'],
+          options: ['The technicians are stealing parts', 'They don’t trust the store', 'The store holds too much stock overall', 'They’d rather not walk to the store for one little bolt'],
           answer: 'They don’t trust the store',
-          why: 'Squirrel stores grow when the store is often empty or slow; they also make the inventory less accurate.',
+          why: 'Squirrel stores grow when the store is often empty or slow; they also make the inventory less accurate. Walking distance is solved in the open, with booked stock close to the work; hiding parts in a locker points to distrust.',
         },
         {
           q: 'For a planned job the planner reserves the parts and the store packs them in a labelled bag before the job starts. What does this take out of the job?',

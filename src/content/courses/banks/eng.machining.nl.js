@@ -122,7 +122,7 @@ export default {
       source: { lesson: "eng.machining.millfeeds", quote: "Bij frezen draait het gereedschap, dus het toerental volgt uit de diameter van de frees: n = Vc × 1.000 / (π × D), dezelfde formule als bij draaien." },
       kind: "all",
       q: "Een programmeur verplaatst een kamerprogramma van een vingerfrees Ø16 naar een Ø20, allebei met drie tanden. De cataloguswaarde voor de snijsnelheid en de voeding per tand blijven gelijk. Welke van deze dingen volgen daaruit? Kies alles wat van toepassing is.",
-      options: ["Het toerental gaat omlaag","De tafelvoeding F gaat omlaag","De hap per tand blijft gelijk","De tafelvoeding F blijft zoals hij was, want de voeding per tand is niet veranderd","Het toerental gaat omhoog, want een grotere frees heeft meer snijkant te overbruggen"],
+      options: ["Het toerental gaat omlaag","De tafelvoeding F gaat omlaag","De hap per tand blijft gelijk","De tafelvoeding F blijft zoals hij was","Het toerental gaat omhoog"],
       answers: ["Het toerental gaat omlaag","De tafelvoeding F gaat omlaag","De hap per tand blijft gelijk"],
       why: "Bij dezelfde snijsnelheid heeft een grotere diameter minder omwentelingen nodig: n = Vc × 1.000 / (π × D), dus Ø20 draait een vijfde langzamer dan Ø16. De tafelvoeding is de voeding per tand maal het aantal tanden maal het toerental, dus bij dezelfde voeding per tand en dezelfde drie tanden daalt hij mee met het toerental. De hap per tand is de cataloguswaarde en verandert niet.",
     },

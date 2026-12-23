@@ -1,5 +1,7 @@
-// Lesson paintings (gouache, 960x640 WebP). sceneFor falls back lesson -> module -> mountain.
-// Add a scene here and to SHELL in sw.js. eng.spc patterns and programme follow.
+import { metaOf } from '../content/courses/index.js';
+
+// Lesson paintings (gouache, 960x640 WebP). sceneFor falls back lesson -> module -> subject -> mountain.
+// Add a scene here and to SHELL in sw.js. The last five of eng.reliability follow.
 export const SCENES = Object.freeze({
   'eng.gridbasics.backbone': 'brand/scenes/eng.gridbasics.backbone.webp',
   'eng.gridbasics.balance': 'brand/scenes/eng.gridbasics.balance.webp',
@@ -79,13 +81,46 @@ export const SCENES = Object.freeze({
   'eng.spc.capread': 'brand/scenes/eng.spc.capread.webp',
   'eng.spc.shortrun': 'brand/scenes/eng.spc.shortrun.webp',
   'eng.spc.smallshift': 'brand/scenes/eng.spc.smallshift.webp',
+  'eng.spc.patterns': 'brand/scenes/eng.spc.patterns.webp',
+  'eng.spc.programme': 'brand/scenes/eng.spc.programme.webp',
+  'eng.reliability.mechanisms': 'brand/scenes/eng.reliability.mechanisms.webp',
+  'eng.reliability.weibull': 'brand/scenes/eng.reliability.weibull.webp',
+  'eng.reliability.rca': 'brand/scenes/eng.reliability.rca.webp',
+  'eng.reliability.lifedata': 'brand/scenes/eng.reliability.lifedata.webp',
+  'eng.reliability.criticality': 'brand/scenes/eng.reliability.criticality.webp',
+  'eng.reliability.fmeca': 'brand/scenes/eng.reliability.fmeca.webp',
+  'eng.reliability.redundancy': 'brand/scenes/eng.reliability.redundancy.webp',
+  'eng.reliability.riskbased': 'brand/scenes/eng.reliability.riskbased.webp',
+  'eng.reliability.functions': 'brand/scenes/eng.reliability.functions.webp',
+  'eng.reliability.rcm': 'brand/scenes/eng.reliability.rcm.webp',
+  'eng.reliability.program': 'brand/scenes/eng.reliability.program.webp',
 });
 
 export const FALLBACK_SCENE = 'brand/mountain.webp';
+
+// The round pictures of the start screen (192 px crops, made from the paintings). A subject to come (World knowledge) adds one line here.
+export const SUBJECT_PICTURES = Object.freeze({
+  speak: 'brand/subjects/speak.webp',
+  eng: 'brand/subjects/eng.webp',
+  pm: 'brand/subjects/pm.webp',
+  perf: 'brand/subjects/perf.webp',
+});
+
+// A subject's own painting, for its modules without one (before the mountain). Spreken: the village hall,
+// Engineering: the takt line, Projecten: the bridge being built, Prestaties: the wheelhouse.
+export const SUBJECT_SCENES = Object.freeze({
+  speak: 'brand/scenes/speak.webp',
+  eng: 'brand/scenes/eng.flow.takt.webp',
+  pm: 'brand/scenes/pm.webp',
+  perf: 'brand/scenes/perf.webp',
+});
 
 export function sceneFor(moduleId, lessonId, scenes = SCENES) {
   for (const key of [lessonId, moduleId]) {
     if (typeof key === 'string' && Object.hasOwn(scenes, key)) return scenes[key];
   }
-  return FALLBACK_SCENE;
+  // A speaking drill has no module: the subject's own name asks for its painting.
+  const meta = metaOf(moduleId);
+  const subject = meta ? meta.subject : moduleId;
+  return Object.hasOwn(SUBJECT_SCENES, subject) ? SUBJECT_SCENES[subject] : FALLBACK_SCENE;
 }

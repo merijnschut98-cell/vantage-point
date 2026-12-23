@@ -1,17 +1,30 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { REEL_MODULES, reelOn, splitBlock, reelCards, firstCardOf, gated } from '../src/core/reel.js';
+import { DECK_OFF, reelOn, splitBlock, reelCards, firstCardOf, gated } from '../src/core/reel.js';
 import { sampleLesson } from './fixtures/micro-sample.js';
+import { MODULES } from '../src/content/courses/index.js';
 
 const words = (n, end = '.') => Array.from({ length: n }, (_, i) => `w${i}`).join(' ') + end;
 const sentences = (n, len) => Array.from({ length: n }, () => words(len)).join(' ');
 const wc = (s) => s.split(/\s+/).filter(Boolean).length;
 
-test('the pilot list holds eng.gridbasics only', () => {
-  assert.deepEqual(REEL_MODULES, ['eng.gridbasics']);
+test('every module with split lessons has the deck; a module without parts does not', () => {
+  assert.deepEqual(DECK_OFF, []);
+  for (const m of MODULES) assert.equal(reelOn(m.id), !!m.parts, m.id);
   assert.equal(reelOn('eng.gridbasics'), true);
-  assert.equal(reelOn('eng.ot'), false);
+  assert.equal(reelOn('eng.ot'), true);
+  assert.equal(reelOn('speak.voice'), true);
+  assert.equal(reelOn('pm.perform'), false);
+  assert.equal(reelOn('speak.structure'), false);
   assert.equal(reelOn(undefined), false);
+});
+
+test('one place switches a module off again', () => {
+  DECK_OFF.push('eng.ot');
+  try {
+    assert.equal(reelOn('eng.ot'), false);
+    assert.equal(reelOn('eng.cyber'), true);
+  } finally { DECK_OFF.pop(); }
 });
 
 test('splitBlock keeps a short text whole', () => {

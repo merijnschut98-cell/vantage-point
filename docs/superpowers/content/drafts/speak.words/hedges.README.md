@@ -1,5 +1,7 @@
 # speak.words, topic hedges: draft notes
 
+> Superseded: the module is in the app. The text that counts is in `src/content/courses/speak/words.{nl,en}.js` and `src/content/courses/banks/speak.words.*`; the drafts here are not kept in step.
+
 Files: `hedges.nl.js`, `hedges.en.js`. Lessons `speak.words.spot`, `swap`, `fair`, `range`.
 
 ## Sources opened (23 Dec 2026)

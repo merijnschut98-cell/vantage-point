@@ -2,27 +2,16 @@
 export default {
   "items": [
     {
-      "id": "b1",
-      "topic": "cause",
-      "level": 1,
-      "source": {
-        "lesson": "pm.analyse.funnel",
-        "quote": "Een grondoorzaak is de diepste oorzaak waar je nog iets aan kunt doen."
-      },
-      "kind": "gap",
-      "q": "Vul het ontbrekende woord in.",
-      "text": "De diepste oorzaak waar je nog iets aan kunt doen is de ___.",
-      "accept": [
-        "grondoorzaak"
-      ],
-      "choices": [
-        "grondoorzaak",
-        "tegenmaatregel",
-        "symptoom",
-        "hypothese",
-        "nulmeting"
-      ],
-      "why": "De diepste oorzaak waar je iets aan kunt doen is de grondoorzaak. Een tegenmaatregel is de actie ertegen en hoort bij Improve, een symptoom is wat je ziet."
+      id: 'b1',
+      topic: 'cause',
+      level: 1,
+      source: { lesson: 'pm.analyse.funnel', quote: 'Een grondoorzaak is de diepste oorzaak waar je nog iets aan kunt doen.' },
+      kind: 'gap',
+      q: 'Vul het ontbrekende woord in.',
+      text: 'Orders gaan te laat weg doordat de scanner uitvalt: de accu is leeg, omdat er bij de inpaktafel geen lader hangt. Dieper komt het team niet, en een lader ophangen kunnen ze zelf regelen. De ontbrekende lader is de ___.',
+      accept: ['grondoorzaak'],
+      choices: ['grondoorzaak', 'tegenmaatregel', 'symptoom', 'hypothese', 'nulmeting'],
+      why: 'De diepste oorzaak waar je iets aan kunt doen is de grondoorzaak. Een tegenmaatregel is de actie ertegen en hoort bij Improve, een symptoom is wat je ziet.',
     },
     {
       "id": "b2",
@@ -155,20 +144,20 @@ export default {
         "quote": "Bij fit-gap leg je de nieuwe oplossing naast de eisen en het huidige proces uit Measure."
       },
       "kind": "all",
-      "q": "Welke dingen analyseer je bij een opleverproject, zoals een systeemovergang of verhuizing? Kies alle juiste.",
+      "q": "Een ziekenhuisapotheek stapt over drie maanden over op een nieuw bestelsysteem. Welke klussen horen bij jouw Analyse? Kies alle juiste.",
       "options": [
-        "Risico’s met kans maal gevolg en een eigenaar",
-        "De keten van afhankelijkheden die de datum bepaalt",
-        "Een fit-gap van de oplossing tegen de eisen",
-        "Het draaiboek van de verhuisdag, met een risico per uur",
-        "Het testrapport na go-live"
+        "Nagaan wat het kost als de koppeling met de groothandel te laat klaar is, en wie daarop let",
+        "Uittekenen wat af moet zijn voordat de eerste bestelling door het nieuwe systeem kan",
+        "Per eis van de apothekers kijken of het systeem die aankan zoals het geleverd wordt",
+        "Per uur uitschrijven wie op de overstapdag welke handeling in het systeem doet",
+        "Na de livegang testen of de koppeling met de groothandel werkt, en dat rapporteren"
       ],
       "answers": [
-        "Risico’s met kans maal gevolg en een eigenaar",
-        "De keten van afhankelijkheden die de datum bepaalt",
-        "Een fit-gap van de oplossing tegen de eisen"
+        "Nagaan wat het kost als de koppeling met de groothandel te laat klaar is, en wie daarop let",
+        "Uittekenen wat af moet zijn voordat de eerste bestelling door het nieuwe systeem kan",
+        "Per eis van de apothekers kijken of het systeem die aankan zoals het geleverd wordt"
       ],
-      "why": "Risico’s, afhankelijkheden en fit-gap horen bij Analyse. Het draaiboek hoort bij Improve en het rapport na go-live bij Control."
+      "why": "Een risico met een eigenaar, de keten van afhankelijkheden en de fit-gap tegen de eisen horen bij Analyse. Het draaiboek van de overstapdag hoort bij Improve en het testen na de livegang bij Control."
     },
     {
       "id": "b9",
@@ -766,7 +755,7 @@ export default {
         "Herwerk wegnemen dat zijn tijd opeet",
         "Zijn tijd beschermen tegen overleg en bijwerk",
         "Een snelle baan voor standaardaanvragen opzetten",
-        "Capaciteit toevoegen",
+        "Capaciteit toevoegen bij de bottleneck zelf",
         "Het werk sneller naar de bottleneck sturen",
         "De stap na de bottleneck sneller laten werken"
       ],
@@ -774,7 +763,7 @@ export default {
         "Herwerk wegnemen dat zijn tijd opeet",
         "Zijn tijd beschermen tegen overleg en bijwerk",
         "Een snelle baan voor standaardaanvragen opzetten",
-        "Capaciteit toevoegen"
+        "Capaciteit toevoegen bij de bottleneck zelf"
       ],
       "why": "Herwerk wegnemen, tijd beschermen, variatie verlagen en capaciteit toevoegen vergroten wat de bottleneck aflevert. Sneller werken vóór hem vergroot de rij, en erna verbetert een lokaal getal."
     },

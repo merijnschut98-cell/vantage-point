@@ -49,7 +49,7 @@
     "offtopic": 17
   },
   "pm.stuck": {
-    "offtopic": 35
+    "offtopic": 31
   },
   "pm.lead": {
     "offtopic": 14
@@ -60,13 +60,13 @@
     "offtopic": 31
   },
   "pm.portfolio": {
-    "offtopic": 23
+    "offtopic": 21
   },
   "pm.consult": {
     "offtopic": 1
   },
   "pm.agile": {
-    "offtopic": 33
+    "offtopic": 31
   },
   "pm.devops": {
     "offtopic": 1

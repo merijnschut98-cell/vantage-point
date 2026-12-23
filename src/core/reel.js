@@ -1,9 +1,11 @@
 // The lesson reel (design 2026-12-16): which full-screen cards a split lesson has.
 // Pure logic, no DOM. The pager and the lesson screen build on it.
+import { metaOf } from '../content/courses/index.js';
 
-// The pilot: modules that show their split lessons as a reel. One place to switch it on.
-export const REEL_MODULES = ['eng.gridbasics'];
-export const reelOn = (moduleId) => REEL_MODULES.includes(moduleId);
+// The rule: a module whose lessons are split into micro lessons shows them as a deck of cards; a lesson
+// without parts keeps the step-by-step flow. This list is the one place to switch a module off again.
+export const DECK_OFF = [];
+export const reelOn = (moduleId) => !DECK_OFF.includes(moduleId) && !!(metaOf(moduleId) || {}).parts;
 
 const wordCount = (s) => (s.match(/\S+/g) || []).length;
 
@@ -51,6 +53,7 @@ export function reelCards(lesson, { filmMain = false } = {}) {
         g += 1;
       });
       if (part.voice) cards.push({ kind: 'voice', part: i });
+      if (part.drill) cards.push({ kind: 'drill', part: i });
       if (part.example) cards.push({ kind: 'example', part: i, faded: part.example.kind === 'faded' });
     }
     cards.push({ kind: 'quiz', part: i });
@@ -66,4 +69,4 @@ export function firstCardOf(cards, part) {
 }
 
 // A gated card keeps the forward swipe locked until the learner has done what it asks.
-export const gated = (card) => card.kind === 'pre' || card.kind === 'quiz' || card.kind === 'voice' || card.kind === 'again' || (card.kind === 'example' && !!card.faded);
+export const gated = (card) => card.kind === 'pre' || card.kind === 'quiz' || card.kind === 'voice' || card.kind === 'drill' || card.kind === 'again' || (card.kind === 'example' && !!card.faded);

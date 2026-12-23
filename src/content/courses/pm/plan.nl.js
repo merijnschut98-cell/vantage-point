@@ -2111,7 +2111,7 @@ export default {
           title: 'Waarom we te laag schatten',
           teach: [
             'In een onderzoek van Buehler, Griffin en Ross uit 1994 dachten studenten hun scriptie in zo’n 34 dagen af te hebben; gemiddeld duurde het 56. Kahneman en Tversky gaven die neiging in 1979 een naam: de planning fallacy, tijd onderschatten door uit te gaan van het beste geval.',
-            'Mensen zien het werk soepel lopen, vergeten het wachten op anderen en hun gewone baan. Een remedie: vraag hoe lang vergelijkbare klussen echt duurden, niet hoe lang deze zou moeten duren.',
+            'Mensen zien het werk soepel lopen, vergeten het wachten op anderen en hun gewone baan. Een remedie: vraag hoe lang vergelijkbare klussen echt duurden, niet hoe lang deze zou moeten duren.\n\nHet bekendste voorbeeld staat in Sydney. Het operahuis zou in 1963 klaar zijn voor zo’n 7 miljoen Australische dollar. Het ging open in oktober 1973 en had toen 102 miljoen gekost.',
           ],
           why: [
             'Bij het schatten stel je je het werk voor als een soepel verhaal. Wachten, storingen en andere taken horen niet in dat verhaal, dus ze ontbreken in je schatting.',
@@ -3185,7 +3185,7 @@ export default {
           id: 'alive',
           title: 'De lijst levend houden',
           teach: [
-            'De meeste risicolijsten sterven na de kick-off, de startbijeenkomst. Houd de jouwe levend: alleen de top vijf komt in elke stuurgroep (de managers die het project bewaken) langs, en de eigenaar vertelt wat er sindsdien gebeurd is.\n\nRisico’s die uitkomen worden issues: problemen die nu spelen en aangepakt moeten worden, niet alleen gevolgd. Voeg nieuwe risico’s toe zodra je ze hoort, vaak bij het koffieapparaat.',
+            'De meeste risicolijsten sterven na de kick-off, de startbijeenkomst. Houd de jouwe levend: alleen de top vijf komt in elke stuurgroep (de managers die het project bewaken) langs, en de eigenaar vertelt wat er sindsdien gebeurd is.\n\nRisico’s die uitkomen worden issues: problemen die nu spelen en aangepakt moeten worden, niet alleen gevolgd. Voeg nieuwe risico’s toe zodra je ze hoort, vaak bij het koffieapparaat.\n\nDat apparaat heeft soms een actuelere risicolijst dan de projectmap.',
           ],
           why: [
             'Een lijst zonder vast moment om hem te bekijken, raakt ongemerkt verouderd. Door elke keer maar vijf risico’s en hun eigenaren te bespreken, kost het weinig tijd en blijft de lijst actueel.',
@@ -3407,7 +3407,7 @@ export default {
           title: 'De vier letters van RACI',
           teach: [
             'Bij een kabelfabriek verbeter je de wekelijkse productieplanning. Wie doet wat, en wie beslist? RACI is een tabel met rollen per resultaat (deliverable), met vier letters. In Nederland gebruik je gewoon de Engelse woorden.\n\nResponsible: wie het werk doet. Accountable: wie eigenaar is van het resultaat en zegt “dit is af”, precies één persoon. Consulted: wie vooraf input geeft, in gesprek. Informed: wie het achteraf hoort, eenrichtingsverkeer.',
-            'Twee namen onder A betekent dat niemand eigenaar is. Tien namen die allemaal C zijn, betekent trage besluiten.',
+            'Twee namen onder A betekent dat niemand eigenaar is. Tien namen die allemaal C zijn, betekent trage besluiten.\n\nEn “het team” onder A? Vraag na de training of “het team” de ballen meeneemt, en tel hoeveel er op het veld blijven liggen.',
           ],
           why: [
             'Bij werk dat meerdere mensen raakt, denkt ieder dat een ander beslist of het af is. Vaste letters per resultaat maken zichtbaar wie doet, wie beslist, wie meedenkt en wie het hoort.',

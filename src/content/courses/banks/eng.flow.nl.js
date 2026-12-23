@@ -358,7 +358,7 @@ export default {
       q: "Vul het ontbrekende woord in.",
       text: "Proefstukken en bijstellen aan het eind van een omstelling nemen vaak zo’n ___ van de omsteltijd in.",
       accept: ["de helft","helft","50%","50 procent"],
-      choices: ["de helft","een tiende","een twintigste","alles"],
+      choices: ["de helft","een tiende","een twintigste","driekwart"],
       why: "Afstellen is de grootste tijdvreter: proberen en bijstellen is vaak de helft van een omstelling. Daarom loopt de klok tot het eerste goede stuk op volle snelheid, en daarom zitten de grote winsten in vaste aanslagen, pennen en instelkaarten, die de instelling de eerste keer goed maken.",
     },
     {

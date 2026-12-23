@@ -6,7 +6,7 @@
 // Imports joins.js, aliases.js and the content index only, never storage.js or sync.js.
 import { isObject, obj, mergeLesson, mergePlans, pickReview, higherTitle, sigOf } from './joins.js';
 import { ALIAS_WAVES, lessonAlias, slotTargets } from '../content/courses/aliases.js';
-import { subjectOf, moduleOf, MODULES } from '../content/courses/index.js';
+import { subjectOf, moduleOf, MODULES, TITLE_IN_COURSE } from '../content/courses/index.js';
 
 const get = (o, k) => (isObject(o) && Object.hasOwn(o, k) ? o[k] : undefined);
 const strings = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
@@ -137,15 +137,17 @@ export function foldAliases(state, waves = ALIAS_WAVES) {
     }
   }
 
-  // 6. Title copy, with any table: the higher of the two places goes to both.
+  // 6. Title copy, with any table: the higher of the two places goes to both, for every subject an older app
+  // cleans out of state.titles.
   let titles = null;
-  const inTitles = validTitle(get(state.titles, 'perf'));
-  const inCourse = validTitle(get(read('perf'), 'title'));
-  const t = higherTitle(inTitles, inCourse);
-  if (t) {
+  for (const sub of TITLE_IN_COURSE) {
+    const inTitles = validTitle(get(state.titles, sub));
+    const inCourse = validTitle(get(read(sub), 'title'));
+    const t = higherTitle(inTitles, inCourse);
+    if (!t) continue;
     const clean = { rank: t.rank, ts: t.ts };
-    if (!sameTitle(inTitles, t)) titles = { ...obj(state.titles), perf: clean };
-    if (!sameTitle(inCourse, t)) write('perf').title = clean;
+    if (!sameTitle(inTitles, t)) titles = { ...(titles || obj(state.titles)), [sub]: clean };
+    if (!sameTitle(inCourse, t)) write(sub).title = clean;
   }
 
   if (!written.size && !out && !titles) return state;

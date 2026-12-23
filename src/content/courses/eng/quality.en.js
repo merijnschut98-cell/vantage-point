@@ -157,14 +157,14 @@ export default {
           q: "A part measures outside the spec limits. Which decisions can follow? Select all that apply.",
           kind: "all",
           options: [
-            "Scrap it",
+            "Scrap the part",
             "Widen the lower limit on the drawing itself",
             "Rework it until it fits again",
             "Ship the part anyway without saying anything",
             "Use it as is, with a written deviation from the customer",
           ],
           answers: [
-            "Scrap it",
+            "Scrap the part",
             "Rework it until it fits again",
             "Use it as is, with a written deviation from the customer",
           ],
@@ -365,7 +365,7 @@ export default {
             "Nothing, since calibration is optional in ISO 9001",
           ],
           answer: "Checking if parts approved earlier are still good",
-          why: "Clause 7.1.5.2 asks you to judge whether earlier measurement results are still valid, and to act on those parts if needed.",
+          why: "Clause 7.1.5.2 asks you to judge whether earlier measurement results are still valid, and to act on those parts if needed. Calibration often uses gauge blocks: ground blocks of a precisely known size. The Swede C.E. Johansson finished his first set around 1896 partly at home, on his wife’s sewing machine fitted with a grinding wheel.",
         },
         {
           q: "A steel part comes warm from the machine and is measured at once. What happens to the reading?",
@@ -1459,7 +1459,7 @@ export default {
             "The band gets narrower and the lower end moves up",
           ],
           answer: "The band gets narrower and the lower end moves up",
-          why: "With more parts the estimate becomes more accurate; the band around the Cpk shrinks.",
+          why: "With more parts the estimate becomes more accurate; the band around the Cpk shrinks. A small sample easily fools you. A brewer knew that: William Gosset of Guinness worked out in 1908 how careful you have to be with few measurements. He was not allowed to mention the brewery, so he published as “Student”.",
         },
         {
           q: "A customer asks for a process study for a new part. Which set-up of the study fits best?",
@@ -1897,7 +1897,7 @@ export default {
           q: "Put these defect types in the order of a Pareto chart, from large to small.",
           kind: "order",
           items: ["Scratch (36)", "Dent (20)", "Size out of spec (12)", "Wrong label (7)"],
-          why: "The Pareto chart puts the defect types from large to small.",
+          why: "The Pareto chart puts the defect types from large to small. Juran later admitted himself that he had picked the wrong name: Pareto had studied how wealth is spread, not quality faults. The name stuck anyway.",
         },
         {
           q: "A run chart shows 7 points in a row above the median. What does that say according to the usual rules?",
@@ -2183,7 +2183,7 @@ export default {
             "A chart makes the operator redundant",
           ],
           answer: "You see a change before it makes bad parts",
-          why: "SPC follows the process while it runs, so you step in before scrap arises.",
+          why: "SPC follows the process while it runs, so you step in before scrap arises. The control chart started modestly: a memo of 16 May 1924, according to his boss only about a page long, a third of it a sketch of the chart. Many a steering pack is longer and delivers less.",
         },
       ],
       practice: [
@@ -3483,7 +3483,7 @@ export default {
           kind: "all",
           options: [
             "Where and when the problem occurs",
-            "Who is to blame for it",
+            "Who is to blame for the problem",
             "What the problem is not, under equal circumstances",
             "Which action has already been chosen",
             "How many parts the problem affects",

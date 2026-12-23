@@ -275,6 +275,29 @@ test('turning sync off forgets a code asked for earlier, so the email form shows
   assert.equal(syncSection(app, () => NOW, tick).querySelectorAll('[type="email"]').length, 1);
 });
 
+test('the line follows a sync that ran by itself, and leaves "busy" alone', async () => {
+  const { app } = mkApp({ settings: { syncOn: true, syncEmail: 'me@example.com' } });
+  let st = { error: 'network', lastSync: null };
+  let turn = () => {};
+  app.syncer = { status: () => st };
+  const card = syncSection(app, () => NOW, (fn) => { turn = fn; return 0; });
+  Object.defineProperty(card, 'isConnected', { value: true });
+  const note = card.querySelectorAll('.sync-note').item(0);
+  assert.equal(note.textContent, en.syncFailed);
+  st = { error: null, lastSync: NOW };
+  turn();
+  assert.ok(note.textContent.startsWith('Last synced'), note.textContent);
+  let done;
+  app.startSync = () => new Promise((r) => { done = r; });
+  card.querySelectorAll('button').item(0).click();
+  st = { error: 'network', lastSync: NOW };
+  turn();
+  assert.equal(note.textContent, en.syncSending);
+  done({ ok: false });
+  await flush();
+  assert.equal(note.textContent, en.syncFailed);
+});
+
 test('Sync now asks for a sync of its own, not one that started before the tap', async () => {
   const { app } = mkApp({ settings: { syncOn: true, syncEmail: 'me@example.com' } });
   const asked = [];

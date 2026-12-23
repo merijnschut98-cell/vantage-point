@@ -372,3 +372,36 @@ test('a list that could not be loaded is asked again at the next request', async
   a.wire['src/app.js'] = 'app of a newer deploy';
   assert.equal(await text(w.get('src/app.js')), 'app A', 'from the store, checked, not from the network');
 });
+
+// "Wereld nu" (design, "News files"): a news change is a release. The packs are checked files like any other.
+const NEWS = 'src/content/courses/world/now/index.js';
+
+test('a news file is served from the checked store, whatever the query and whatever the network has', async () => {
+  const dev = device();
+  const a = site({ ...A, [NEWS]: 'news A' });
+  const w = worker(dev, a);
+  await w.install();
+  await w.activate();
+  a.wire[NEWS] = 'not in the list';
+  a.hits.length = 0;
+  assert.equal(await text(w.get(NEWS, { url: `${BASE}${NEWS}?v=495000.0` })), 'news A');
+  assert.deepEqual(a.hits, []);
+});
+
+test('a withdrawn item or pack is gone with the next version, offline too', async () => {
+  const PACK = 'src/content/courses/world/now/d20261228.js';
+  const dev = device();
+  const w = worker(dev, site({ ...A, [NEWS]: 'one pack', [PACK]: 'wrong item' }));
+  await w.install();
+  await w.activate();
+  const b = site({ ...A, [NEWS]: 'no pack' }, 'vantage-point-v2');
+  const w2 = worker(dev, b);
+  await w2.install();
+  assert.deepEqual(paths(b.hits), ['shell.json', NEWS]);
+  await w2.message({ type: 'vp-activate' });
+  await w2.activate();
+  w2.net.online = false;
+  assert.equal(await text(w2.get(NEWS)), 'no pack');
+  assert.ok(![...dev.entries(STORE).keys()].some((k) => k.includes(PACK)), 'the pack left the store');
+  assert.equal(w2.get(PACK), undefined);
+});

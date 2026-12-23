@@ -33,27 +33,32 @@ async function noOverflow(page, where) {
   check(o.sw <= o.cw, `${where}: horizontal scroll (${o.sw} > ${o.cw})`);
 }
 
-// Walks the lesson until the voice step shows (answers the part's questions with the first option and goes on).
+// The speaking lesson is a deck: the button on the trail, then card by card until the voice card is the one on screen
+// (answers the part's questions with the first option and goes on).
+const CUR = '.reel-card:not([aria-hidden])';
 async function toVoiceStep(page) {
-  for (let i = 0; i < 40; i++) {
-    if (await page.locator('.voice-part').count()) return;
-    const clicked = await page.evaluate(() => {
-      const opt = document.querySelector('.screen.lesson .opt:not([disabled])');
-      if (opt) { opt.click(); return 'opt'; }
-      const b = [...document.querySelectorAll('.screen.lesson .btn-primary:not([disabled])')].at(-1);
-      if (b) { b.click(); return 'next'; }
+  await page.locator('.trail-go').click();
+  for (let i = 0; i < 60; i++) {
+    if (await page.locator(`${CUR} .voice-part`).count()) return;
+    const clicked = await page.evaluate((cur) => {
+      const card = document.querySelector(cur);
+      if (!card) return 'none';
+      const shown = (b) => !b.disabled && !b.closest('[hidden]');
+      const next = [...card.querySelectorAll('.reel-next')].find(shown);
+      if (next) { next.click(); return 'next'; }
+      const b = [...card.querySelectorAll('.fc-turn, .opt, .btn-primary')].find(shown);
+      if (b) { b.click(); return 'act'; }
       return 'none';
-    });
-    if (clicked === 'none') await page.waitForTimeout(100);
-    await page.waitForTimeout(80);
+    }, CUR);
+    await page.waitForTimeout(clicked === 'none' ? 200 : 120);
   }
-  throw new Error('the voice step did not show');
+  throw new Error('the voice card did not show');
 }
 
 async function openLesson(page) {
   await page.waitForFunction(() => window.__app);
   await page.evaluate((id) => window.__app.go('lesson', { subject: 'speak', moduleId: 'speak.voice', lessonId: id }), LESSON);
-  await page.locator('.screen.lesson').waitFor();
+  await page.locator('.screen.lesson .trail-go').waitFor();
 }
 
 const fakeMic = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
@@ -108,10 +113,10 @@ const fakeMic = await chromium.launch({ args: ['--use-fake-ui-for-media-stream',
   }
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
-  const next = page.locator('.screen.lesson .btn-primary', { hasText: 'Verder' });
-  check(await yes.count() >= 1 && await next.isEnabled(), 'the part can go on after the take and the self-check');
+  const next = page.locator(`${CUR} .reel-next`);
+  check(await yes.count() >= 1 && await next.isVisible(), 'the card can turn after the take and the self-check');
   // leaving the step: the blob URL is revoked
-  if (await next.isEnabled()) await next.click(); else await page.evaluate(() => window.__app.go('home'));
+  if (await next.isVisible()) await next.click(); else await page.evaluate(() => window.__app.go('home'));
   await page.waitForTimeout(300);
   const revoked = await page.evaluate(async (u) => { try { await fetch(u); return false; } catch { return true; } }, src);
   check(revoked, 'the take is gone (its blob URL revoked) once the step is left');
@@ -137,7 +142,7 @@ const fakeMic = await chromium.launch({ args: ['--use-fake-ui-for-media-stream',
   await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
-  check(await page.locator('.screen.lesson .btn-primary', { hasText: 'Verder' }).isEnabled(), 'denied: the part can be finished');
+  check(await page.locator(`${CUR} .reel-next`).isVisible(), 'denied: the card can turn');
   await noOverflow(page, 'voice fallback at 320');
   await page.screenshot({ path: `${out}/voice-320-fallback.png`, fullPage: true });
   await ctx.close();
@@ -155,7 +160,7 @@ for (const width of [320, 360, 390]) {
   await page.locator('.speak-modules').waitFor();
   await noOverflow(page, `${width} Speaking home`);
   check(await page.locator('.speak-modules .module-row').count() === 5, `${width}: five module rows`);
-  check(await page.locator('.speak-modules button.module-row').count() === 1, `${width}: only the voice module is a button`);
+  check(await page.locator('.speak-modules button.module-row').count() === 2, `${width}: only the words and voice modules are buttons`);
   check(await page.locator('.speak-modules .module-coming button').count() === 0, `${width}: a coming module has no button`);
   // "Alle oefeningen" fold opens
   const fold = page.locator('details.practice-fold > summary');
@@ -165,19 +170,19 @@ for (const width of [320, 360, 390]) {
   await page.screenshot({ path: `${out}/voice-${width}-home.png`, fullPage: true });
   // the quick round button is there
   check(await page.locator('.quick-btn').count() === 1, `${width}: quick round`);
-  await page.locator('.speak-modules button.module-row').click();
+  await page.locator('.speak-modules button.module-row', { hasText: 'Hoe je het zegt' }).click();
   await page.locator('.screen').filter({ has: page.locator('.topic-title, .module-intro') }).first().waitFor();
   await noOverflow(page, `${width} voice module screen`);
   await page.screenshot({ path: `${out}/voice-${width}-module.png`, fullPage: true });
   // a coming module opened by id goes back to the Speaking home
-  await page.evaluate(() => window.__app.go('module', { subject: 'speak', moduleId: 'speak.words' }));
+  await page.evaluate(() => window.__app.go('module', { subject: 'speak', moduleId: 'speak.structure' }));
   await page.locator('.speak-modules').waitFor();
-  // the real-week topic picker offers only the voice module under Spreken
+  // the real-week topic picker offers only the open modules under Spreken
   await page.evaluate(() => window.__app.go('realweek'));
   await page.locator('details.rw-topic > summary').click();
   await page.locator('.rw-topic-select').waitFor();
   const speakOpts = await page.evaluate(() => [...document.querySelectorAll('.rw-topic-select option')].map((o) => o.value).filter((v) => v.startsWith('speak.')));
-  check(JSON.stringify(speakOpts) === '["speak.voice"]', `${width}: real-week speak topics ${JSON.stringify(speakOpts)}`);
+  check(JSON.stringify(speakOpts) === '["speak.words","speak.voice"]', `${width}: real-week speak topics ${JSON.stringify(speakOpts)}`);
   await ctx.close();
 }
 
@@ -208,7 +213,7 @@ for (const width of [320, 360, 390]) {
   check(topicTitles.some((t) => /Toonhoogte en melodie/.test(t)), `module screen lists the pitch topic: ${JSON.stringify(topicTitles)}`);
   check(await page.locator('.topics-coming li').count() === 0, 'no topic is still coming');
   await page.evaluate((id) => window.__app.go('lesson', { subject: 'speak', moduleId: 'speak.voice', lessonId: id }), PITCH);
-  await page.locator('.screen.lesson').waitFor();
+  await page.locator('.screen.lesson .trail-go').waitFor();
   await toVoiceStep(page);
   await noOverflow(page, 'pitch hold step');
   const requests = [];
@@ -225,7 +230,7 @@ for (const width of [320, 360, 390]) {
   if (!(await page.locator('.voice-checks').count())) await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
-  check(await page.locator('.screen.lesson .btn-primary', { hasText: 'Verder' }).isEnabled(), 'pitch: the hold part can be finished');
+  check(await page.locator(`${CUR} .reel-next`).isVisible(), 'pitch: the hold card can turn');
   await page.unroute('**/*');
   const outside = requests.filter((u) => !u.startsWith('blob:'));
   check(outside.length === 0, `pitch: network requests during the voice part: ${outside.join(', ')}`);

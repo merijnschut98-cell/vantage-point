@@ -391,6 +391,16 @@ test('every change of hands shows in handsOf, and practising does not', () => {
   assert.equal(of({ syncOwner: A, syncPrint: 'x', syncOn: true }), of({ syncOwner: A }));
 });
 
+test('an erase that could not be stored: the push that its writes cancelled is asked for again', async () => {
+  const w = world({ state: stateA({ syncOn: true, syncOwner: A, syncEmail: A }), rows: { [A]: stateA() }, session: A });
+  let asked = 0;
+  w.syncer.changed = () => { asked += 1; };
+  w.store.full = true;
+  await w.accounts.erase();
+  assert.deepEqual([w.said.at(-1), asked, w.accounts.closing], ['whoseFailed', 1, false]);
+  assert.equal(w.app.state.xp, 900);
+});
+
 test('sync off names the owner whose progress stays; erase knows when something is in no account', async () => {
   const w = world({ state: stateA() });
   assert.equal(w.accounts.staying(), '');

@@ -1,5 +1,7 @@
 # speak.words, topic `short` (Kort en helder)
 
+> Superseded: the module is in the app. The text that counts is in `src/content/courses/speak/words.{nl,en}.js` and `src/content/courses/banks/speak.words.*`; the drafts here are not kept in step.
+
 Draft in `short.nl.js` and `short.en.js`, 23 Dec 2026. Reviewed (`docs/superpowers/content/reviews/speak-words-short-review.md`), not wired in.
 
 ## For the integrator

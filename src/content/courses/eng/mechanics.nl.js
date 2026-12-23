@@ -3240,9 +3240,9 @@ export default {
           q: 'Een ontwerper kiest EN AW-6082-T6 voor een gelast aluminium frame. Wat klopt er over de naam en het lassen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'T6 betekent gegloeid en zacht',
+            'T6 is de zachte toestand: gegloeid en langzaam afgekoeld',
             'Het is een kneedlegering uit de 6000-serie met magnesium en silicium',
-            'AW staat voor een gietlegering',
+            'AW staat voor een gietlegering, in een vorm gegoten',
             'T6 is de sterke toestand: oplosgegloeid en kunstmatig verouderd',
             'Lassen kan de sterkte naast de las flink verlagen',
           ],

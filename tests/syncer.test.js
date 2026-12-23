@@ -5,6 +5,9 @@ import { createSyncer, resendWait, pendingCode } from '../src/core/syncer.js';
 import { createCloud } from '../src/core/cloud.js';
 import { defaultState } from '../src/core/storage.js';
 
+// A failed sync plans a retry: these timers must not keep the test process alive.
+const later = (fn, ms) => { const t = setTimeout(fn, ms); t.unref(); return t; };
+
 function rig({ remote = null, pullOk = true, pushOk = true, pull, push, onAccount, onAuthLost } = {}) {
   let state = { ...defaultState(), xp: 10, history: [{ ts: 1, drill: 'minute', metrics: { words: 9, fillerRate: 1 } }] };
   const pushed = [];
@@ -84,7 +87,7 @@ test('a change pulls and merges before it pushes, so a stale device never rolls 
 
 test('a lost session is reported once through onAuthLost', async () => {
   let lost = 0;
-  const syncer = createSyncer({ cloud: { pull: async () => ({ ok: false, error: 'auth' }), push: async () => ({ ok: false, error: 'auth' }) }, getState: () => defaultState(), setState: () => {}, onAuthLost: () => { lost += 1; } });
+  const syncer = createSyncer({ cloud: { pull: async () => ({ ok: false, error: 'auth' }), push: async () => ({ ok: false, error: 'auth' }) }, getState: () => defaultState(), setState: () => {}, onAuthLost: () => { lost += 1; }, schedule: later });
   await syncer.syncNow();
   assert.equal(lost, 1);
 });
@@ -205,6 +208,7 @@ function device({ row, mode = 'online', xp = 100 }) {
     cloud: createCloud({ load: async () => ({ createClient: () => client }), expect: () => 'me@example.com' }),
     getState: () => state,
     setState: (s) => { state = s; },
+    schedule: later,
   });
   // A round done on this device; what another device stores.
   const play = (ts) => { state = { ...state, history: [{ ts, drill: 'minute', metrics: { words: 9, fillerRate: 1 } }, ...state.history] }; };
@@ -517,7 +521,7 @@ test('back in the app: what the running sync brought in still counts as changed'
     pull: async () => { pulls += 1; return { ok: true, state: pulls === 1 ? { ...defaultState(), xp: 500 } : null, rev: 'r' }; },
     push: async () => { if (pulls === 1) await new Promise((r) => { release = r; }); return { ok: true, written: true, rev: 'r' }; },
   };
-  const syncer = createSyncer({ cloud, getState: () => state, setState: (s) => { state = s; } });
+  const syncer = createSyncer({ cloud, getState: () => state, setState: (s) => { state = s; }, schedule: later });
   syncer.syncNow();
   const back = syncer.syncNow({ fresh: true });
   await new Promise((r) => { setImmediate(r); });
@@ -579,7 +583,7 @@ test('a follow-up that fails still reports what the first sync brought in', asyn
     pull: async () => { pulls += 1; return pulls === 1 ? { ok: true, state: { ...defaultState(), xp: 500 }, rev: 'r' } : { ok: false, error: 'network' }; },
     push: async () => ({ ok: true, written: true, rev: 'r' }),
   };
-  const syncer = createSyncer({ cloud, getState: () => state, setState: (s) => { state = s; } });
+  const syncer = createSyncer({ cloud, getState: () => state, setState: (s) => { state = s; }, schedule: later });
   syncer.syncNow();
   assert.deepEqual(await syncer.syncNow({ fresh: true }), { ok: false, error: 'network', changed: true });
 });
@@ -587,7 +591,7 @@ test('a follow-up that fails still reports what the first sync brought in', asyn
 // app.js cannot be loaded here (it starts the app), so its wiring is read as text.
 test('app.js asks for a fresh sync on return, and startSync passes that on', () => {
   const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8').replace(/^\s*\/\/.*$|\s\/\/ .*$/gm, '').replace(/\s+/g, ' ');
-  assert.ok(app.includes("document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && takenOver(storage.getItem(KEY))) return; if (app.state.settings.syncOn && app.cloud) { if (document.visibilityState === 'hidden') app.syncer.leaving(); else { app.startSync({ fresh: true }).then((res) => { if (res.changed && root.dataset.screen === 'home') app.go('home'); }); } }"), 'return to the app');
+  assert.ok(app.includes("document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && takenOver(storage.getItem(KEY))) return; app.syncer.check?.(); if (app.state.settings.syncOn && app.cloud) { if (document.visibilityState === 'hidden') app.syncer.leaving(); else { app.startSync({ fresh: true, by: 'return' }).then((res) => { if (res.changed && root.dataset.screen === 'home') app.go('home'); }); } }"), 'return to the app');
   assert.ok(app.includes('async startSync(opts) { const first = !this.state.settings.syncOn; const res = await this.syncer.syncNow(opts);'), 'startSync');
 });
 

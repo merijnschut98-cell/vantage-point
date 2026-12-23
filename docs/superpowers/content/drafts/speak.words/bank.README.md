@@ -1,5 +1,7 @@
 # speak.words practice test draft (23 Dec)
 
+> Superseded: the module is in the app. The text that counts is in `src/content/courses/speak/words.{nl,en}.js` and `src/content/courses/banks/speak.words.*`; the drafts here are not kept in step.
+
 Draft only, not wired into the app (not in `banklist.js`). Files: `bank.blueprint.js`, `bank.nl.js`, `bank.en.js`. 40 items, no variants, no sums, no typing.
 
 ## Split

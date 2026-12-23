@@ -97,3 +97,58 @@ export function parseVoiceText(text) {
   }
   return out;
 }
+
+// ---- Reply: one recording with several turns (the other person's line, then his answer) ----
+
+// Takes the stretches in which the phone read a line aloud ([from, to] in seconds of the recording, the
+// microphone was muted then) out of the samples, before anything is measured. at(t) gives the place of a
+// moment of the recording in what is left.
+export function cutWindows(samples, sampleRate, windows = []) {
+  const n = samples.length;
+  const spans = [];
+  for (const [a, b] of [...windows].sort((x, y) => x[0] - y[0])) {
+    const from = Math.max(0, Math.min(n, Math.round(a * sampleRate)));
+    const to = Math.max(from, Math.min(n, Math.round(b * sampleRate)));
+    const last = spans[spans.length - 1];
+    if (last && from <= last[1]) last[1] = Math.max(last[1], to); else spans.push([from, to]);
+  }
+  const out = new Float32Array(n - spans.reduce((sum, [a, b]) => sum + (b - a), 0));
+  let pos = 0; let w = 0;
+  for (const [a, b] of spans) { out.set(samples.subarray(pos, a), w); w += a - pos; pos = b; }
+  out.set(samples.subarray(pos), w);
+  const at = (t) => {
+    let gone = 0;
+    for (const [a, b] of spans) gone += Math.max(0, Math.min(t * sampleRate, b) - a);
+    return Math.max(0, t - gone / sampleRate);
+  };
+  return { samples: out, at };
+}
+
+// The analysis of a reply take, turned into numbers about his own answers. marks: when each line appeared;
+// read: where the phone read a line (both in seconds of the cut recording). delays: per turn the seconds
+// from the line (or from the end of the reading) to his first sound, null when no answer was heard. A
+// silence that runs into the next turn is waiting for his turn, not a pause of his, so it is not counted.
+export function replyTake(a, marks, read = []) {
+  const delays = marks.map((m, i) => {
+    const next = i + 1 < marks.length ? marks[i + 1] : Infinity;
+    const first = a.segments.find(([from]) => from >= m - 0.1 && from < next);
+    if (!first) return null;
+    const since = Math.max(m, ...read.filter((r) => r > m && r <= first[0] + 0.1));
+    return r1(Math.max(0, first[0] - since));
+  });
+  const gaps = [];
+  for (let i = 1; i < a.segments.length; i++) {
+    const [prev, end] = a.segments[i - 1];
+    const [start] = a.segments[i];
+    if (!marks.some((m) => m > prev && m <= start + 0.1)) gaps.push(start - end);
+  }
+  const talking = a.seconds - delays.reduce((sum, d) => sum + (d || 0), 0);
+  return {
+    delays,
+    analysis: {
+      ...a,
+      phonation: talking > 0 ? Math.min(1, a.voicedSeconds / talking) : a.phonation,
+      pauses: { count: gaps.length, long: gaps.filter((g) => g >= 0.995).length, meanSec: gaps.length ? gaps.reduce((x, y) => x + y, 0) / gaps.length : null },
+    },
+  };
+}

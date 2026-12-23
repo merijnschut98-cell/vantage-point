@@ -272,6 +272,12 @@ export default {
     en: ['Choosing and introducing an MES is an IT project with a factory as the client. This module follows it from wishes to real use.',
       'First Requirements and scope: MoSCoW and an MVP. Then Choosing a vendor, SaaS and contracts: what you sign. Next ERP/MES implementation: from migration to hypercare, around the go-live. Last Testing and adoption: from UAT to use.'],
   },
+  'speak.words': {
+    nl: ['Een goed punt kan verdwijnen in een aanloop, een misschien of een verwijt. In deze module oefen je wat je zegt. Elke les legt een klein stuk uit en laat het je daarna hardop doen. Wat je in een les opneemt, blijft op je telefoon. Een paar lessen starten een oefening met spraakherkenning; daar staat bij wat er met je stem gebeurt.',
+      'Je begint met Kort en helder. Dan Assertief zonder hard, over vragen, weigeren en blijven staan. Daarna Woorden die je boodschap verzwakken. Tot slot Oneens zijn en feedback geven.'],
+    en: ['A good point can get lost in a warm-up, a maybe or a reproach. In this module you practise what you say. Each lesson explains one small idea and then has you do it aloud. What you record in a lesson stays on your phone. A few lessons start a drill with speech recognition; it says there what happens to your voice.',
+      'You begin with Short and clear. Then Assertive without being hard, about asking, refusing and standing your ground. Next Words that weaken your message. Last Disagreeing and giving feedback.'],
+  },
   'speak.voice': {
     nl: ['Hoe je iets zegt bepaalt mee of mensen je volgen en geloven. Je stem kun je trainen als een instrument: in deze module neem je jezelf op, kijkt en luistert terug en probeert het opnieuw. Je opnames blijven op je telefoon.',
       'Je begint met Tempo en de pauze: rustiger praten, pauzes op de goede plek en stilte durven laten vallen. Daarna volgen Toonhoogte en melodie, Adem, steun en warming-up, en Volume, klank en articulatie.'],
@@ -283,5 +289,41 @@ export default {
       'In Gegevens verzamelen kies je wat je vastlegt en hoe een team dat volhoudt. Het onderwerp Kun je het cijfer vertrouwen? gaat over fouten en hoe erg die zijn. Bij Waar komt het cijfer vandaan? volg je de weg van werkvloer naar bord. Het slot is Wat één cijfer verbergt, over wat een gemiddelde of totaal niet laat zien.'],
     en: ['At work you often rely on numbers that other people write down, such as stoppages, delivery dates or audit scores. When an engineer asks whether such a number is right, you want to have a good answer. So here you learn how these numbers come about, how to check them and what they do and do not say.',
       'In Collecting data you choose what to record and how a team keeps it up. Can you trust the number? is about errors and how much they matter. With Where does the number come from? you follow the path from the floor to the board. The closing topic, What one number hides, shows what an average or a total leaves out.'],
+  },
+  'world.how': {
+    nl: ['Met vuur, het weer, je eigen lichaam en de telefoon in je zak heb je elke dag te maken. Deze module laat zien hoe ze werken, zodat je het kunt uitleggen en merkt wanneer een verhaal niet klopt.',
+      'Eerst Vuur en energie: wat iets laat branden en waar energie blijft. Dan Weer: waarom het regent en wat een verwachting zegt. Daarna Het lichaam: hoe je energie krijgt en herstelt. Tot slot Chips, internet en AI: wat er gebeurt als je een pagina opent.'],
+    en: ['Fire, the weather, your own body and the phone in your pocket are part of every day. This module shows how they work, so you can explain them and notice when a story is not right.',
+      'First Fire and energy: what makes something burn and where energy goes. Then Weather: why it rains and what a forecast says. Next The body: how you get energy and recover. Last Chips, the internet and AI: what happens when you open a page.'],
+  },
+  'world.earth': {
+    nl: ['Veel nieuws wordt pas duidelijk als je weet waar iets ligt. Deze module gaat over de kaart, en over wat de plek van een land betekent voor het klimaat, de grondstoffen en de mensen.',
+      'Eerst De kaart: werelddelen, zeeën en de smalle doorgangen. Dan Klimaat: waarom het ergens warm is en wat er verandert. Daarna Grondstoffen en water: waar olie, metalen en voedsel vandaan komen. Tot slot Mensen en steden: hoe bevolkingen groeien, vergrijzen en verhuizen.'],
+    en: ['Much news only makes sense once you know where something is. This module is about the map, and about what a country\'s place on it means for its climate, its resources and its people.',
+      'First The map: continents, seas and the narrow passages. Then Climate: why a place is warm and what is changing. Next Resources and water: where oil, metals and food come from. Last People and cities: how populations grow, age and move.'],
+  },
+  'world.money': {
+    nl: ['De rente gaat omhoog, de boodschappen worden duurder en iemand begint over invoerheffingen. Deze module legt uit wat erachter zit, zodat je kunt meepraten en een goede vraag kunt stellen.',
+      'Eerst Geld en inflatie: waarom prijzen stijgen en wie daar iets aan kan doen. Dan Rente, schuld en de staat: lenen door mensen en overheden. Daarna Groei en werk: wat de cijfers over de economie zeggen. Tot slot Handel: waarom landen spullen van elkaar kopen en wat een heffing doet.'],
+    en: ['Interest rates go up, groceries get more expensive and someone brings up tariffs. This module explains what lies behind it, so you can join in and ask a good question.',
+      'First Money and inflation: why prices rise and who can do something about it. Then Interest, debt and the state: borrowing by people and governments. Next Growth and work: what the numbers on the economy say. Last Trade: why countries buy from each other and what a tariff does.'],
+  },
+  'world.power': {
+    nl: ['Een wet, een richtlijn of een veto: iemand beslist, en dat raakt ook het werk van je klant. Deze module laat zien wie dat is en hoe zo\'n besluit tot stand komt, zonder partij te kiezen.',
+      'Eerst Nederland bestuurd: Kamer, kabinet en coalitie. Dan De Europese Unie: wie daar wat doet en hoe een regel de fabriek bereikt. Daarna Staatsvormen en verkiezingen: hoe landen hun leiders kiezen. Tot slot Internationale orde en conflict: waar de VN en de NAVO voor zijn.'],
+    en: ['A law, a directive or a veto: someone decides, and it reaches your client\'s work too. This module shows who that is and how such a decision comes about, without taking sides.',
+      'First Governing the Netherlands: parliament, cabinet and coalition. Then The European Union: who does what there and how a rule reaches the factory. Next Forms of government and elections: how countries choose their leaders. Last World order and conflict: what the UN and NATO are for.'],
+  },
+  'world.business': {
+    nl: ['Elke klant moet geld verdienen en heeft eigenaren, leveranciers en concurrenten. Met deze module begrijp je beter waarom een bedrijf doet wat het doet.',
+      'Eerst Hoe een bedrijf verdient: omzet, kosten en marge. Dan Eigendom en de beurs: wie de baas is en waarom een aandeel meer of minder waard wordt. Daarna Ketens en grote spelers: de weg van grondstof tot winkel. Tot slot Markten en prijzen: hoe vraag, aanbod en regels de prijs bepalen.'],
+    en: ['Every client has to make money and has owners, suppliers and competitors. This module helps you understand why a company does what it does.',
+      'First How a company makes money: revenue, costs and margin. Then Ownership and the stock market: who is in charge and why a share price moves. Next Supply chains and big players: from raw material to shop. Last Markets and prices: how demand, supply and rules set a price.'],
+  },
+  'world.history': {
+    nl: ['Iemand zegt dat het de jaren dertig wel lijken, of dat het Westen rijk werd van de kolonies. Deze module vertelt over vier keerpunten in de geschiedenis, zodat je zulke uitspraken begrijpt en een goede vraag kunt stellen.',
+      'Eerst De grote versnelling: hoe mensen na eeuwen opeens rijker werden. Dan Rijken en hun einde: kolonies, slavernij en onafhankelijkheid. Daarna Twee wereldoorlogen: hoe het zover kwam en wat er volgde. Tot slot Koude Oorlog en daarna: twee blokken, en de wereld toen er één wegviel.'],
+    en: ['Someone says it feels like the 1930s again, or that the West got rich from its colonies. This module covers four turning points in history, so you understand such remarks and can ask a good question.',
+      'First The great acceleration: how people suddenly grew richer after centuries. Then Empires and their end: colonies, slavery and independence. Next Two world wars: how it came to that and what followed. Last The Cold War and after: two blocs, and the world once one of them was gone.'],
   },
 };

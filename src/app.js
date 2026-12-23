@@ -47,7 +47,10 @@ import { renderGlossary } from './ui/glossary.js';
 import { renderApply } from './ui/apply.js';
 import { renderListenback } from './ui/listenback.js';
 import { renderModule } from './ui/modulescreen.js';
+import { renderLevelCheck } from './ui/levelcheck.js';
 import { renderBadges } from './ui/badges.js';
+import { renderNow } from './ui/nowpack.js';
+import { routeLeave, inRound, stayHome, watchBack, resumeAtBoot, startSayItDrill } from './ui/drillround.js';
 
 const SCREENS = {
   home: renderHome,
@@ -65,12 +68,14 @@ const SCREENS = {
   lesson: renderLesson,
   due: renderDue,
   test: renderTest,
+  known: renderLevelCheck,
   situation: renderSituation,
   glossary: renderGlossary,
   apply: renderApply,
   listenback: renderListenback,
   module: renderModule,
   badges: renderBadges,
+  now: renderNow,
 };
 
 // The service worker object, or nothing: some private windows have none, and a browser that blocks site storage throws on reading it.
@@ -102,9 +107,14 @@ function writeMeta(state) {
 const root = document.getElementById('app');
 let cleanup = null;
 
+// Screens on which a new version may reload the page: home, and the list of "Wereld nu" (not an item being read), so
+// that a withdrawn item does not stay on a phone that is left there.
+const restful = (screen, params) => screen === 'home' || (screen === 'now' && !params.itemId);
+
 export const app = {
   state: load(storage),
   session: null, // { prompts, index, xp, levelUp } during a lesson
+  lessonRound: null, // { subject, lessonId, back } while a round started from a lesson runs (ui/drillround.js)
   installPrompt: null,
   navSeq: 0, // bumped on every navigation; async starters check it before navigating
   targeting: false,
@@ -112,7 +122,7 @@ export const app = {
   get lang() { return this.state.settings.lang; },
   get content() { return this.lang === 'en' ? en : nl; },
   get t() { return translator(this.lang); },
-  // 'start' (the overview of all subjects), 'speak', 'eng' or 'pm'.
+  // 'start' (the overview of all subjects) or a subject that is on screen.
   get subject() { return homeSubject(this.state.ui); },
   setSubject(id, screen = 'home') {
     this.setState({ ...this.state, ui: { ...(this.state.ui || {}), subject: id } });
@@ -145,6 +155,7 @@ export const app = {
     return this.openModule(subject, moduleId).then((mod) => {
       const l = mod.lessons.find((x) => x.id === lessonId);
       if (!l) { this.go('home'); return true; }
+      if (subject === 'speak' && startSayItDrill(this, l)) return true; // the drill of the lesson, not its sayIt text
       this.session = null;
       this.go('round', {
         prompt: { id: `course:${lessonId}`, drill: 'explain', body: l.sayIt, extra: { course: { subject, lessonId, terms: l.terms.map((x) => x.term) } }, seenIds: [] },
@@ -160,7 +171,11 @@ export const app = {
     if (this.stale) return false;
     this.state = next;
     writeMeta(next);
-    return save(storage, next);
+    const saved = save(storage, next);
+    // Sync switched off or the progress changed hands: no timer of the old situation stays. Optional call: an update
+    // that was cut short can leave this file beside an older syncer.js.
+    this.syncer?.check?.();
+    return saved;
   },
   setState(next, fromSync = false) {
     // Another person has taken over and the page is about to load again: this screen still holds the previous one.
@@ -183,6 +198,14 @@ export const app = {
       setState: (s) => this.setState(afterSync(s, Date.now()), true),
       account: owner,
       onStored: (s) => this.accounts.stored(s),
+      // A sync that failed for a passing reason is tried again, while sync is on and the app is on screen.
+      on: () => this.state.settings.syncOn && !this.stale && !this.accounts?.closing,
+      visible: () => document.visibilityState !== 'hidden',
+      retry: () => {
+        // As on return to the app: a tab that heard nothing may hold somebody else's state.
+        if (takenOver(storage.getItem(KEY))) return;
+        this.startSync({ by: 'auto' }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') this.go('home'); });
+      },
       // Signed out elsewhere or the session expired: say so, and show the sign-in form again.
       onAuthLost: () => {
         if (!this.state.settings.syncOn) return;
@@ -365,7 +388,8 @@ export const app = {
   go(screen, params = {}) {
     if (this.accounts.closing || this.stale) return;
     [screen, params] = legacyRoute(screen, params); // an old 'check' link lands on the module screen
-    if (this.update && this.update.state.ready && screen === 'home') {
+    [screen, params] = routeLeave(this, root.dataset.screen, screen, params); // a lesson's drill goes back to its lesson
+    if (this.update && this.update.state.ready && restful(screen, params)) {
       // Let the screen being left save first (a lesson's plan), then load the new version.
       if (cleanup) { try { cleanup(); } catch { /* ignore */ } }
       cleanup = null;
@@ -387,10 +411,13 @@ export const app = {
       try { cleanup(); } catch { /* ignore */ }
     }
     cleanup = null;
+    if (screen === 'home') stayHome(this);
+    if (!inRound(screen)) this.lessonRound = null; // after the cleanup: the feedback screen saves on its way out
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     root.replaceChildren();
     root.dataset.screen = screen;
-    if (screen === 'home' && this.update) this.update.offer();
+    this.atRest = restful(screen, params);
+    if (this.atRest && this.update) this.update.offer();
     let result;
     try {
       result = SCREENS[screen](app, params, root);
@@ -471,16 +498,18 @@ window.addEventListener('beforeinstallprompt', (e) => {
 
 // Updates: the installed app can stay open for days, so look for a new
 // version whenever it comes to the foreground. A new version installs in the
-// background and waits. It takes over while the home screen shows, and the
-// page then reloads: never mid-lesson (src/core/swupdate.js).
+// background and waits. It takes over while the home screen or the news list shows,
+// and the page then reloads: never mid-lesson (src/core/swupdate.js).
 if (swContainer() && location.protocol !== 'file:') {
   // Not a static import: the worker before this design puts this file in its old cache, where swupdate.js is missing
   // until the new worker is whole. The app would then not start offline. Without it a new version comes at a next start.
   import('./core/swupdate.js').then(({ updater }) => {
     app.update = updater({
       container: navigator.serviceWorker,
-      atHome: () => root.dataset.screen === 'home',
+      atHome: () => app.atRest,
       reload: () => location.reload(),
+      visible: () => document.visibilityState === 'visible',
+      every: (fn, ms) => setInterval(fn, ms),
     });
   }).catch(() => {})
     .then(() => navigator.serviceWorker.register('./sw.js').then((reg) => { app.swReg = reg; if (app.update) app.update.start(reg); }).catch((err) => { app.swError = err && err.name; }));
@@ -515,18 +544,23 @@ if (app.state.settings.syncOn) {
 window.addEventListener('online', () => {
   // As on return to the app: a tab that heard nothing may hold somebody else's state.
   if (takenOver(storage.getItem(KEY))) return;
-  // fresh: a sync that was still trying without a network does not stand in for this one.
-  if (app.state.settings.syncOn && app.cloud) app.startSync({ fresh: true }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); });
+  // A hidden app asks nothing; it syncs when it is looked at again.
+  if (document.visibilityState === 'hidden') return;
+  // fresh: a sync that was still trying without a network does not stand in for this one. If that one and this one
+  // both fail (the network is not usable yet), the syncer tries again after a minute.
+  if (app.state.settings.syncOn && app.cloud) app.startSync({ fresh: true, by: 'return' }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); });
 });
 document.addEventListener('visibilitychange', () => {
   // A tab that was frozen heard nothing: look before anything is saved or synced.
   if (document.visibilityState === 'visible' && takenOver(storage.getItem(KEY))) return;
+  // Hidden: no retry runs and no timer for one stays.
+  app.syncer.check?.();
   if (app.state.settings.syncOn && app.cloud) {
     if (document.visibilityState === 'hidden') app.syncer.leaving();
     else {
       // Show what the other device did, as on boot. fresh: a sync that was
       // under way when the app was left has an old pull.
-      app.startSync({ fresh: true }).then((res) => { if (res.changed && root.dataset.screen === 'home') app.go('home'); });
+      app.startSync({ fresh: true, by: 'return' }).then((res) => { if (res.changed && root.dataset.screen === 'home') app.go('home'); });
     }
   }
   if (document.visibilityState !== 'visible') return;
@@ -561,10 +595,11 @@ document.addEventListener('visibilitychange', () => {
     if (needsWelcome(app.state)) app.setState({ ...app.state, ui: { ...(app.state.ui || {}), pendingWelcome: true } });
     app.challengeId = prompt.id;
     app.go('round', { prompt, notice: app.t('challengeNotice'), modifier: null });
-  } else {
+  } else if (needsWelcome(app.state) || !resumeAtBoot(app)) {
     app.go(needsWelcome(app.state) ? 'welcome' : 'home');
   }
 }
+watchBack(app, root);
 window.__app = app; // handy for debugging on device
 // Last line: the app started. Without this mark src/core/swrescue.js takes a repaired version (tests hold it last).
 root.dataset.started = '1';

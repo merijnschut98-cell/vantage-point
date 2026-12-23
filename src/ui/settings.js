@@ -242,6 +242,8 @@ export function renderSettings(app, _params, root) {
         h('p', { class: 'muted small' }, t('planHelp')),
         planPicker(app, flash),
         toggle(s.remind, (e) => toggleReminder(e.target), t('remind'), remindNote),
+        // "My real week" has no button on the start screen (design B): this is its quiet way in.
+        h('div', { class: 'row' }, h('button', { class: 'btn btn-ghost small rw-entry', onclick: () => app.go('realweek') }, ico('calendar'), ' ', t('rwTitle'))),
         toggle(s.sound !== false, (e) => set({ sound: e.target.checked }), t('sound'), h('p', { class: 'muted small' }, t('soundHelp'))),
         toggle(s.cheer === true, (e) => set({ cheer: e.target.checked }), t('cheer'), h('p', { class: 'muted small' }, t('cheerHelp'))),
         toggle(s.record, (e) => set({ record: e.target.checked }), t('record'), h('p', { class: 'muted small' }, t('recordHelp'))),

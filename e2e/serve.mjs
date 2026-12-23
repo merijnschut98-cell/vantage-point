@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildShell, PIN } from '../scripts/shell.mjs';
+import { MODULES } from '../src/content/courses/index.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TYPES = {
@@ -77,7 +78,17 @@ export async function startServer() {
   const wire = (pathname, text) => { wires.set(pathname, text); };
   const cut = (pathname) => { cuts.add(pathname); };
   const clear = () => { wires.clear(); cuts.clear(); };
-  return { port, base: `http://localhost:${port}/`, stop, fake, unfake, wire, cut, clear, hits };
+  // The deck for `keep` only, through the app's own switch (DECK_OFF): for the steps that check the step-by-step
+  // flow, which still serves lessons without parts and any module switched off. look.mjs looks at the deck everywhere.
+  // deckOnly(null) puts the deck back everywhere.
+  const deckOnly = (keep) => {
+    if (!keep) { unfake('/src/core/reel.js'); return; }
+    const off = MODULES.map((m) => m.id).filter((id) => !keep.includes(id));
+    const src = fs.readFileSync(path.join(ROOT, 'src/core/reel.js'), 'utf8');
+    if (!src.includes('export const DECK_OFF = [];')) throw new Error('reel.js: DECK_OFF not found');
+    fake('/src/core/reel.js', src.replace('export const DECK_OFF = [];', `export const DECK_OFF = ${JSON.stringify(off)};`));
+  };
+  return { port, base: `http://localhost:${port}/`, stop, fake, unfake, wire, cut, clear, hits, deckOnly };
 }
 
 // `npm run serve`: node e2e/serve.mjs (port 8080 unless E2E_PORT is set)
