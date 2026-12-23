@@ -757,7 +757,8 @@ export function renderLesson(app, params, root) {
           body.push(...filmNodes(c.part));
         } else if (c.kind === 'voice') {
           el.classList.add('voice-card');
-          voiceLive = voicePart(app, { lessonId: lesson.id, part, onChange: (ok) => setGate(i, ok) });
+          const gated0 = !doneAtOpen.has(partIds[c.part]); // a micro lesson he already did: recording again locks nothing
+          voiceLive = voicePart(app, { lessonId: lesson.id, part, onChange: (ok) => { if (ok || gated0) setGate(i, ok); } });
           body.push(voiceLive.el, ...(lastRead(i) && isLastPart(i) ? endExtras() : []));
         } else if (c.kind === 'example') {
           el.classList.add('example-card');

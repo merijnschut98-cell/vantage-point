@@ -1370,7 +1370,13 @@ button.trail-stop { cursor: pointer; }
 @keyframes deck-pg-back { from { transform: translateX(-440px) rotate(-14deg); opacity: 0; } }
 @keyframes deck-pg-grow { from { transform: scaleX(var(--grow-from, 0)); } }
 .reel-x { touch-action: pan-y; }
-.reel-x .deck-stack { position: relative; height: 100%; transform: none; transition: none; }
+.reel-x .deck-stack { position: relative; height: 100%; transform: none; transition: none; will-change: auto; }
+/* A figure or film in full screen without the phone's own full screen (it was refused, or there is none): nothing around
+   it may hold a fixed box, and its card goes over the other cards. The header steps aside: the screen's fade makes the
+   lesson its own layer, so no z-index inside it reaches over the header. */
+html.figure-full-open .top { visibility: hidden; }
+html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: none; transition: none; }
+html.figure-full-open .reel-x .fc { perspective: none; }
 .reel-x .deck-sheet { position: absolute; inset: 4px 8px 12px; border-radius: var(--radius-lg); border: 1px solid var(--hairline); background: var(--card); transform: rotate(3deg); z-index: 0; }
 .reel-x .reel-card { position: absolute; inset: 4px 8px 12px; height: auto; border-radius: var(--radius-lg); touch-action: pan-y; transition: transform 260ms cubic-bezier(.2,.8,.2,1); }
 .reel-x .reel-card.deck-later, .reel-x .reel-card.deck-gone { visibility: hidden; }
@@ -1383,12 +1389,19 @@ button.trail-stop { cursor: pointer; }
 /* the done card is a card in the stack too: the sheet must not show through it */
 .reel-x .reel-card.reel-done { background: var(--card); border: 1px solid var(--hairline); padding: 16px 16px 0; }
 /* A film card stays a card of the stack (a phone takes a film card's frame away on the canvas) and is as wide as the
-   screen's column, so the film keeps its size; a film and a figure run to the card's edges, never past them. */
+   screen's column, so the film keeps its size; a film and a figure run to the card's edges, never past them.
+   On a phone that column is the whole screen: the films' 20-unit stage text is then at least 11 px at 360 px wide. */
 .reel-x .reel-card.film-card { left: 0; right: 0; background: var(--card); border: 1px solid var(--hairline); padding: 16px 16px 0; }
 .reel-x .reel-card .figure-wrap:not(.figure-full), .reel-x .reel-card .film-box.figure-wrap, .reel-x .reel-card .film-video-wrap { margin-left: -16px; margin-right: -16px; }
 .reel-x .reel-card .film-box .figure-wrap, .reel-x .reel-card .film-box .film-video-wrap { margin-top: 0; }
 .reel-card .read-along > summary { min-height: 44px; padding: 12px 0; }
 .reel-x .reel-hint { z-index: 4; }
+@media (max-width: 479px) {
+  .screen.lesson.reel-on .reel-x { margin-left: -16px; margin-right: -16px; }
+  .reel-x .deck-sheet, .reel-x .reel-card { left: 24px; right: 24px; }
+  .reel-x .reel-card.film-card { left: 0; right: 0; border-left: 0; border-right: 0; }
+  .reel-x .reel-hint { left: 32px; right: 32px; }
+}
 /* the lesson's painting on its first read card: the space is kept, so a late or missing picture never moves the text */
 .deck-scene { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-md); background: var(--bg); flex: none; }
 /* Ken peeks up from the card's bottom edge with one line, on the first read card of the lesson only */

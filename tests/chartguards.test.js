@@ -91,3 +91,20 @@ test('a lesson with a chart only in a question loads the picture file', async ()
     assert.ok(root.querySelector('.quiz-card svg.chart-svg'), 'the question is asked, with its chart');
   } finally { DECK_OFF.length = 0; delete pics[`${id}.guard`]; if (typeof stop === 'function') stop(); }
 });
+
+test('the same on the deck: the question card shows its chart', async () => {
+  const id = 'eng.power';
+  const pics = await loadPictures(id);
+  pics[`${id}.guard`] = CHARTS.fore;
+  const mod = normaliseModule(sampleModule('nl', (l) => { delete l.pre; l.practice[0].chart = `${id}.guard`; l.parts[0].ask = ['c0']; }));
+  const app = { t: translator('nl'), lang: 'nl', state: defaultState(), navSeq: 1, today: () => '2026-12-22', go() {}, setSubject() {}, setState(s) { this.state = s; }, openModule: async () => mod, openModuleTerms: async () => mod, startSayIt() {} };
+  const root = document.createElement('div');
+  const stop = renderLesson(app, { subject: 'eng', moduleId: id, lessonId: LESSON_ID }, root);
+  try {
+    await new Promise((r) => setTimeout(r, 50));
+    root.querySelector('.trail-go').click();
+    const cur = () => [...root.querySelectorAll('.reel-card')].find((c) => c.getAttribute('aria-hidden') == null);
+    for (let i = 0; i < 8 && !cur().classList.contains('quiz-pane'); i += 1) cur().querySelector('.reel-next').click();
+    assert.ok(cur().querySelector('.quiz-card svg.chart-svg'));
+  } finally { delete pics[`${id}.guard`]; if (typeof stop === 'function') stop(); }
+});

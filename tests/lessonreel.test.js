@@ -185,6 +185,21 @@ test('Focus 3: leaving a voice card ends it; coming back gives a fresh one', asy
   assert.equal(cur(root), voice);
 });
 
+test('a voice card of a micro lesson he already did never locks, also when he records again and stops halfway', async () => {
+  const voiced = normaliseModule(sampleModule('nl', (l) => {
+    l.parts[0].voice = { kind: 'read', text: 'Hallo | wereld', seconds: 30, measure: ['pauses'], check: ['pauseAtMarks'], compare: 'none' };
+  }));
+  const { app } = fakeApp(withParts(done('push', 'kwh', 'phases', 'peak'), { read: 1, passed: 2 }), voiced);
+  const root = await open(app);
+  cur(root).querySelector('.opt').click();
+  key('PageDown'); key('PageDown');
+  const say = [...cur(root).querySelectorAll('button')].find((b) => b.textContent === t('voiceSaidIt'));
+  say.click(); // said it, the self-check still open
+  assert.equal(cur(root).querySelector('.reel-next').hidden, false);
+  key('PageDown');
+  assert.equal(at(root), 3);
+});
+
 test('the last part ends in the lesson card with the bonus', async () => {
   const swapped = normaliseModule(sampleModule('nl', (l) => { l.parts[3].ask = ['r0']; }));
   const { app } = fakeApp(withParts(done('push', 'kwh', 'phases')), swapped);
