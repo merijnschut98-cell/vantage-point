@@ -8,7 +8,7 @@ Merijn is away and asked us to choose. What was decided before this design: the 
 
 **A pull or a push happens only when the session's address is the owner of the progress on the device.** Only a sign-in with no other owner, or an answer to the question, gives the progress to an account. The button "that progress is not mine" (part 4) only makes the owner unknown. A restored backup brings its own owner, and erasing leaves none.
 
-- The owner is a new device-only setting, `settings.syncOwner`: an address, `''` (nobody has signed in here), or `'?'` (there may be progress, nobody knows whose). Settings never sync.
+- The owner is a new device-only setting, `settings.syncOwner`: an address, `''` (nobody has signed in here), or `'?'` (there may be progress, nobody knows whose). Any other text that is not an address counts as `'?'`. A session without an address is signed out and changes nothing. Settings never sync.
 - The cloud layer already refuses a session for another address than the confirmed one. It now compares with `syncOwner` instead of `syncEmail`, and takes the owner at the moment of the call.
 - A sync that is under way when the owner changes stops, before it merges and before it counts as stored.
 - An open question needs no stored flag. Sync is switched on while the owner is still A and the session is B's, so every sync is refused, and that refusal is what asks. After a reload the first sync is refused again and asks again.
@@ -66,9 +66,9 @@ After a switch or an erase the page loads again. That clears whatever screens st
 | From before this fix, never an address | Same as a first sign-in |
 | Sync off and practising on | The owner stays; what is added is not "stored", so it is kept aside at a switch |
 | Erase everything | Clean device, signed out, no owner. The cloud row stays |
-| Sign-out without network | Sync goes off at once. With the new client the login is removed (a test covers it). Tried by hand with an expired token: that takes 25 seconds, so the screen waits at most 3 |
+| Sign-out without network | Sync goes off at once. The app removes the login from the device itself after the wait, also when the sign-out still hangs. Tried by hand with an expired token: that takes 25 seconds, so the screen waits at most 3 |
 | An old session of another account | The same question, or, with no progress, today's "is this you?" |
-| Restored backup | Brings its own owner. A backup from someone who never signed in has none and goes to the next person who signs in; restoring it is that person's own choice |
+| Restored backup | Brings its own owner. A backup from someone who never signed in has none and goes to the next person who signs in; restoring it is that person's own choice. When the backup has another owner than the device, the progress on the device is set aside first (unless it is stored in its account); without room for that copy the restore does not happen |
 
 **What it cannot see:** if A never signed in and B signs in on A's phone, that looks exactly like B's own first sign-in. Asking everyone would make most people answer a question about their own progress, with a "recommended" answer that is wrong for them. A limit on the amount does not help: whoever has much progress is most often its owner. So the code card tells, and offers a way out.
 
@@ -78,14 +78,22 @@ After a switch or an erase the page loads again. That clears whatever screens st
 |---|---|
 | Question open, app closed or offline | Nothing was read or written. Asked again at the next start. Without a usable login it is asked once there is a network |
 | Cancel or Escape | B is signed out, everything stays A's |
+| The switch or the copy cannot be stored | B is signed out, everything stays A's. The app says so |
 | After the copy, before the switch | Still A's device; the copy is written over next time, or goes back to A |
 | The switch itself | One write of the whole state, with the new owner in it. It happened or it did not |
 | After the switch, before the clean-up is done | The new state carries a mark (`settings.leftovers`); the next start finishes the job. Recordings made since then stay |
 | Going back to A | The copy is merged in and saved first, then removed |
 | A sync or write of A still under way | Refused or ignored (part 1). The database also refuses a row that is not the session's own |
-| A second tab with an older state in it | It loads again when another tab signs in, switches, adds or erases, and looks again when it becomes visible, before it saves anything. It compares the owner and the moment of the last switch (`settings.handed`) |
+| A second tab with an older state in it | It hears of a change of hands, or looks when it becomes visible, and loads again. It saves nothing from that moment, see below |
 
 The order is always: copy, check the copy, switch, clean up. No order sends one person's data to the other.
+
+**A second tab.** An earlier version of this part promised that such a tab loads again before it saves anything. That did not hold: a page that is told to load again runs on until the new one is there, and a late save wrote the old state back without its owner. The build review of 23 Dec found that A's progress could then go to B without a question. Now:
+
+- Every change of hands (first sign-in, switch, add, a copy taken back, "that progress is not mine", erase, a restored backup) gets a moment (`settings.handed`) that is later than the one before, also when the clock was set back. A tab compares the owner and that moment with what is stored.
+- A tab that is going to load again is stale: it stores nothing and draws nothing more.
+- A tab that sees an older moment in the storage than its own writes its own state back and stays. The older tab then sees a newer one, and loads again.
+- **Known limit:** what an older tab changed in that last moment is gone. A tab that never hears of the change (frozen by the phone) and saves before it becomes visible writes the old state; the tab that made the change puts it back when it hears of that or becomes visible. If that tab is closed by then, nothing notices.
 
 ## 6. Texts
 
