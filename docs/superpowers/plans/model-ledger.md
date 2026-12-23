@@ -984,3 +984,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | re-review practice test perf.data | sonnet | 35 | 3.9 min | 236k | approved after 4 small texts |
 | 2026-12-23 | fix practice test perf.rhythm | sonnet | 21 | 2.1 min | 207k | in re-review |
 | 2026-12-23 | re-review practice test perf.behaviour | sonnet | 28 | 2.8 min | 201k | approved after 7 small texts; not blind |
+| 2026-12-23 | security review shared phone build | opus | 38 | 14.8 min | 257k | 2 Important (two tabs), tested diff |
