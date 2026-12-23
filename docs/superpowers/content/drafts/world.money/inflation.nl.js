@@ -94,14 +94,14 @@ export default {
         {
           q: 'Op een feestje zegt iemand: “Koffie is een stuk duurder, dus dit is inflatie.” Wat is het beste weerwoord?',
           hint: 'Waarover gaat het woord inflatie: over welk soort prijsverandering?',
-          options: ['Koffie telt niet mee, omdat het uit het buitenland komt', 'Eén prijs is nog geen inflatie, het gaat om het hele pakket', 'Het klopt, zolang de koffieprijs een jaar lang hoog blijft', 'Het klopt, want koffie koop je vaker dan andere dingen'],
+          options: ['Koffie telt niet mee, omdat de bonen uit het buitenland komen', 'Eén prijs is nog geen inflatie, het gaat om het hele pakket', 'Het klopt, zolang de koffieprijs een jaar lang hoog blijft', 'Het klopt, want koffie koop je vaker dan andere dingen'],
           answer: 'Eén prijs is nog geen inflatie, het gaat om het hele pakket',
           why: 'Inflatie is een brede stijging. Koffie telt wel mee, ook al komt het van ver, maar het is een klein onderdeel van alle uitgaven.',
         },
         {
           q: 'De inflatie was in 2022 gemiddeld 10,0 procent en in 2023 gemiddeld 3,8 procent. Wat betekent dat voor de prijzen in 2023?',
           hint: 'Lees wat het cijfer meet: een niveau of een verandering?',
-          options: ['Ze daalden met ruim zes procent ten opzichte van 2022', 'Ze kwamen weer op het niveau van vóór 2022 uit', 'Ze bleven ongeveer gelijk, omdat de piek voorbij was', 'Ze stegen verder, maar minder snel dan het jaar ervoor'],
+          options: ['Ze daalden gemiddeld met ruim zes procent vergeleken met 2022', 'Ze kwamen weer op het niveau van vóór 2022 uit', 'Ze bleven ongeveer gelijk, omdat de piek voorbij was', 'Ze stegen verder, maar minder snel dan het jaar ervoor'],
           answer: 'Ze stegen verder, maar minder snel dan het jaar ervoor',
           why: 'Ook 3,8 procent is een stijging. Die komt bovenop de 10,0 procent van het jaar ervoor. De prijzen gingen dus niet terug.',
         },
@@ -125,7 +125,7 @@ export default {
         {
           q: 'Je buurman lost het laatste deel van zijn autolening af. Wat gebeurt er met dat geld?',
           hint: 'Denk aan wat er bij het afsluiten van de lening gebeurde, en draai het om.',
-          options: ['De bank zet het als biljetten terug in de kluis', 'Het verdwijnt, net zoals het bij de lening ontstond', 'Het gaat als belasting naar de centrale bank', 'Het blijft als nieuw geld op de rekening van de bank staan'],
+          options: ['De bank zet het als biljetten terug in de kluis', 'Het gaat als belasting naar de centrale bank', 'Het blijft als nieuw geld op de rekening van de bank staan', 'Het verdwijnt, net zoals het bij de lening ontstond'],
           answer: 'Het verdwijnt, net zoals het bij de lening ontstond',
           why: 'Aflossen maakt de boeking ongedaan. De bank verdient aan de rente, maar het geleende bedrag zelf bestaat daarna niet meer.',
         },
@@ -161,6 +161,7 @@ export default {
       pre: [
         {
           q: 'Raad eens: wat weegt in 2026 het zwaarst in het Nederlandse inflatiecijfer?',
+          lintOk: 'offtopic false positive: the distractors are everyday ideas about the same question',
           hint: 'Het gewicht hangt af van hoeveel geld er in totaal aan opgaat, niet van hoe vaak je het koopt.',
           options: ['De boodschappen aan eten voor thuis', 'Wonen in een eigen huis, uitgedrukt als huur', 'Benzine en diesel voor de auto samen', 'Gas, elektriciteit en brandstof voor in huis'],
           answer: 'Wonen in een eigen huis, uitgedrukt als huur',
@@ -252,7 +253,7 @@ export default {
         {
           q: 'Een collega zegt: “CPI is 3,4 en HICP is 2,9, dus één van beide is fout.” Wat klopt?',
           hint: 'Vergelijk welke uitgaven in de twee metingen zitten.',
-          options: ['De CPI is een voorlopige raming en de HICP het definitieve cijfer', 'Ze meten niet hetzelfde: de HICP laat het toegerekende wonen weg', 'De HICP telt de brandstoffen niet mee en de CPI doet dat wel', 'De CPI gaat over heel Europa en de HICP over Nederland'],
+          options: ['De CPI is een voorlopige raming en de HICP het definitieve cijfer', 'Ze meten niet hetzelfde: de HICP laat het toegerekende wonen weg', 'De HICP telt de brandstoffen niet mee en de CPI doet dat wel', 'De CPI gaat over de eurozone en de HICP over Nederland'],
           answer: 'Ze meten niet hetzelfde: de HICP laat het toegerekende wonen weg',
           why: 'Beide kloppen, met een andere kar. De HICP is er om landen te vergelijken en heeft brandstoffen wel gewoon erin.',
         },
@@ -270,8 +271,8 @@ export default {
         {
           q: 'September 2022: inflatie 14,5 procent, zonder energie en motorbrandstoffen 6,5 procent. Wat kun je hieruit halen?',
           hint: 'Trek het ene van het andere af en bedenk wat dat stuk voorstelt.',
-          options: ['De andere prijzen stonden in die maand stil', 'Energie was die maand 14,5 procent van ieders uitgaven', 'Een groot deel kwam door energie, maar de rest steeg ook flink', 'De inflatie zonder energie was het officiële cijfer'],
-          answer: 'Een groot deel kwam door energie, maar de rest steeg ook flink',
+          options: ['Veel kwam door energie, maar de rest steeg ook flink', 'De andere prijzen stonden in die maand stil', 'Energie was die maand 14,5 procent van ieders uitgaven', 'De inflatie zonder energie was het officiële cijfer'],
+          answer: 'Veel kwam door energie, maar de rest steeg ook flink',
           why: 'Zonder energie bleef 6,5 procent over, dat is veel. Het verschil komt van energie. Het officiële cijfer is de 14,5.',
         },
         {
@@ -323,8 +324,9 @@ export default {
       pre: [
         {
           q: 'Raad eens: de ECB verhoogt de rente om de inflatie te remmen. Wanneer is het meeste effect op de prijzen te verwachten?',
+          lintOk: 'offtopic false positive: the distractors are everyday ideas about the same question',
           hint: 'Denk aan alle stappen tussen een besluit in Frankfurt en het prijskaartje in de winkel.',
-          options: ['Binnen een paar weken, via de prijzen in de winkels', 'Pas na vele maanden, en niet te zeggen wanneer precies', 'De volgende maand al, zichtbaar in het inflatiecijfer', 'Na een week of zes, zodra de spaarrente is aangepast'],
+          options: ['Pas na vele maanden, en niet te zeggen wanneer precies', 'Binnen een paar weken, via de prijzen in de winkels', 'De volgende maand al, zichtbaar in het inflatiecijfer', 'Na een week of zes, zodra de spaarrente is aangepast'],
           answer: 'Pas na vele maanden, en niet te zeggen wanneer precies',
           why: 'De ECB noemt de vertraging zelf lang, wisselend en onzeker. Leningen, plannen en contracten veranderen niet in een week.',
         },
@@ -386,16 +388,16 @@ export default {
       recall: [
         {
           q: 'De prijzen in Nederland stijgen harder dan elders in de eurozone. Een collega vraagt waarom Nederland de rente niet zelf verhoogt. Wat klopt?',
-          hint: 'Denk aan wat landen met dezelfde munt delen.',
+          hint: 'Bedenk wie over de rente gaat, en voor wie die geldt.',
           options: ['De rente geldt voor het hele eurogebied tegelijk', 'Het CBS zou daarvoor eerst toestemming moeten geven', 'DNB mag het zelf verhogen als de inflatie hoog genoeg is', 'Het kabinet bepaalt de rente via de rijksbegroting'],
           answer: 'De rente geldt voor het hele eurogebied tegelijk',
-          why: 'De ECB beslist voor alle eurolanden samen. DNB denkt en stemt mee, maar kiest geen eigen rente. Het kabinet heeft er geen knop voor.',
+          why: 'De ECB beslist voor alle eurolanden samen. DNB denkt mee in de ECB, maar kiest geen eigen rente. Het kabinet heeft er geen knop voor.',
         },
         {
           q: 'De ECB verhoogt de depositorente. Wat is de eerste schakel op weg naar jouw hypotheekrente?',
           hint: 'Begin bij wie die depositorente als eerste krijgt.',
-          options: ['Het kabinet moet de hypotheekrente per wet aanpassen', 'Winkels passen hun prijzen aan aan de nieuwe rente', 'Banken krijgen zelf meer en rekenen elkaar en klanten meer', 'Werkgevers verhogen de lonen, waardoor lenen duurder wordt'],
-          answer: 'Banken krijgen zelf meer en rekenen elkaar en klanten meer',
+          options: ['Het kabinet moet de hypotheekrente per wet aanpassen', 'Winkels passen hun prijzen aan aan de nieuwe rente', 'Banken krijgen daar meer en rekenen dat door aan klanten', 'Werkgevers verhogen de lonen, waardoor lenen duurder wordt'],
+          answer: 'Banken krijgen daar meer en rekenen dat door aan klanten',
           why: 'De rente bij de centrale bank is de bodem onder de geldmarkt. Vandaaruit passen banken hun tarieven voor klanten aan.',
         },
         {
@@ -408,22 +410,24 @@ export default {
         {
           q: 'Waarom kan de ECB de inflatie niet maand voor maand precies bijsturen?',
           hint: 'Vraag je af hoeveel tijd er zit tussen de knop en het resultaat.',
-          options: ['Het CBS publiceert het inflatiecijfer maar eens per jaar', 'De rente mag volgens het verdrag twee keer per jaar wijzigen', 'De effecten komen laat en met wisselende vertraging', 'Banken moeten elke renteverhoging eerst goedkeuren'],
+          options: ['De ECB ziet de inflatie in de cijfers pas een jaar later', 'Winkels passen hun prijzen meestal een keer per jaar aan', 'De rente raakt vooral beleggingen en amper wat mensen kopen', 'De effecten komen laat en met wisselende vertraging'],
           answer: 'De effecten komen laat en met wisselende vertraging',
           why: 'Wat de bank nu doet, werkt pas later door, en niet in een vast tempo. Ze moet dus vooruitkijken en kan te veel of te weinig doen.',
         },
         {
           q: 'Een vriendin heeft haar hypotheekrente nog zes jaar vast. De ECB verhoogt de rente. Wat merkt ze nu aan haar maandlasten?',
-          hint: 'Wat betekent het woord vast in deze zin?',
+          lintOk: 'offtopic false positive: the distractors are everyday ideas about the same question',
+          hint: 'Ga na wanneer de bank haar tarief mag aanpassen.',
           options: ['Die stijgen de volgende maand met evenveel', 'Die blijven gelijk tot de vaste periode afloopt', 'Die stijgen half zoveel als de rente van de ECB', 'Die dalen, omdat de bank meer spaarrente betaalt'],
           answer: 'Die blijven gelijk tot de vaste periode afloopt',
           why: 'Een vaste rente verandert niet tussendoor. Pas bij het oversluiten of verlengen betaalt ze de dan geldende rente.',
         },
         {
           q: 'Dure energie drijft de inflatie op. Wat is het beste argument om de rente toch te verhogen?',
+          lintOk: 'offtopic false positive: the distractors are everyday ideas about the same question',
           kind: 'best',
           hint: 'Zoek wat een rente kan doen dat buiten de olie- en gasmarkt ligt.',
-          options: ['Zo worden olie en gas op de wereldmarkt snel goedkoper', 'Zo voorkom je dat dure energie doorslaat in lonen en prijzen', 'Zo verliest de centrale bank minder op haar eigen geld', 'De economie groeit nog, dus een verhoging is te dragen'],
+          options: ['Zo worden olie en gas op de wereldmarkt binnen enkele maanden goedkoper', 'Zo voorkom je dat dure energie doorslaat in lonen en prijzen', 'Zo verliest de centrale bank minder op haar eigen geld', 'De economie groeit nog, dus een verhoging is te dragen'],
           answer: 'Zo voorkom je dat dure energie doorslaat in lonen en prijzen',
           close: 'De economie groeit nog, dus een verhoging is te dragen',
           why: 'Dat ze het kan dragen, maakt verhogen mogelijk, maar zegt niet waarom het nuttig is. Het doel is dat een eenmalige schok geen blijvende inflatie wordt.',
@@ -435,7 +439,7 @@ export default {
           kind: 'gap',
           text: 'Banken krijgen op geld bij de centrale bank de ___.',
           accept: ['depositorente'],
-          hint: 'Het woord eindigt op rente en zegt iets over stallen.',
+          hint: 'Het woord beschrijft wat een bank met dat geld doet: ze zet het weg.',
           why: 'De depositorente is de knop waarmee de ECB de koers van haar beleid vooral stuurt.',
         },
         {
@@ -520,7 +524,7 @@ export default {
           id: 'cause',
           title: 'Waar kwam het vandaan',
           teach: [
-            'Over de oorzaak van 2021 en 2022 lopen de lezingen uiteen. Onderzoekers Bernanke en Blanchard vonden voor de VS dat vooral dure grondstoffen en leveringsproblemen de piek dreven. Krapte op de arbeidsmarkt speelde later een grotere rol.\n\nEen IMF-studie vond voor Europa dat hogere winsten 45 procent van de prijsstijging sinds begin 2022 verklaarden.',
+            'Over de oorzaak van 2021 en 2022 lopen de lezingen uiteen. Onderzoekers Bernanke en Blanchard vonden voor de VS dat vooral dure grondstoffen en leveringsproblemen de piek dreven. Krapte op de arbeidsmarkt speelde later een grotere rol.\n\nEen IMF-studie over Europa schreef 45 procent van de prijsstijging sinds begin 2022 toe aan hogere winsten, 40 procent aan importkosten en 25 aan loonkosten. Belastingen trokken er juist iets af.',
             'Een tweederonde-effect is als de eerste schok doorwerkt: hogere prijzen leiden tot hogere looneisen, en die weer tot hogere prijzen. Dat heet ook wel een loon-prijsspiraal. Of en hoe snel dat gebeurt, is per periode anders.',
           ],
           why: [
@@ -559,6 +563,7 @@ export default {
       recall: [
         {
           q: 'Wie heeft, gemiddeld genomen, voordeel van onverwacht hoge inflatie? Kies alle juiste.',
+          lintOk: 'offtopic false positive: the distractors are everyday ideas about the same question',
           kind: 'all',
           hint: 'Vraag per geval: ligt het bedrag dat hij moet betalen of ontvangen al vast in euro’s?',
           options: ['Iemand met geld op een spaarrekening', 'Iemand met een hypotheek met vaste rente', 'Een gepensioneerde met een uitkering zonder indexatie', 'De staat met oude leningen tegen een vaste rente', 'Een werknemer met een vast loon dat niet meestijgt'],
@@ -576,7 +581,7 @@ export default {
           q: 'Een manager zegt: “Maak het doel 3 procent, dan is het probleem opgelost.” Wat is het beste tegenargument?',
           kind: 'best',
           hint: 'Denk aan waarom een doel überhaupt werkt.',
-          options: ['Wie het doel verschuift tijdens de strijd, verliest vertrouwen', 'Met 3 procent verliest spaargeld sneller zijn waarde', 'Met 3 procent mag de centrale bank de rente niet verlagen', 'Het doel is in het verdrag letterlijk op 2 procent vastgelegd'],
+          options: ['Wie het doel verschuift tijdens de strijd, verliest vertrouwen', 'Met 3 procent verliest spaargeld sneller zijn waarde', 'Met 3 procent mag de centrale bank de rente niet verlagen', 'Het Europese verdrag legt het doel letterlijk vast op 2 procent'],
           answer: 'Wie het doel verschuift tijdens de strijd, verliest vertrouwen',
           close: 'Met 3 procent verliest spaargeld sneller zijn waarde',
           why: 'Het spaarargument klopt, maar geldt voor elk hoger cijfer. De kern is het vertrouwen: het verdrag noemt geen getal, dat koos de ECB zelf.',
@@ -584,21 +589,21 @@ export default {
         {
           q: 'Een IMF-studie vond dat winsten 45 procent van de Europese prijsstijging sinds begin 2022 verklaarden. Wat mag je daaruit afleiden?',
           hint: 'Lees voor welke periode en welk deel dit geldt.',
-          options: ['Winsten waren de enige oorzaak van de inflatie in die jaren', 'Elk bedrijf verhoogde toen zijn winstmarge flink', 'Winsten droegen toen veel bij, naast andere oorzaken', 'Lonen speelden in die periode geen enkele rol'],
+          options: ['Winsten waren de oorzaak en hogere lonen het gevolg ervan', 'De meeste bedrijven verdubbelden toen hun winstmarge', 'Winsten droegen toen veel bij, naast andere oorzaken', 'Lonen verklaarden in die periode de overige 55 procent'],
           answer: 'Winsten droegen toen veel bij, naast andere oorzaken',
-          why: '45 procent is een groot deel, maar niet alles, en het gaat om het gemiddelde in een bepaalde periode. Over een enkel bedrijf zegt het niets.',
+          why: '45 procent is veel, maar niet alles: ook importkosten en lonen telden mee. Het is een gemiddelde over een periode en zegt niets over een enkel bedrijf.',
         },
         {
           q: 'Waarom kwam de inflatie eind 2022 in het oude CBS-cijfer veel hoger uit dan wat veel huishoudens voelden aan hun energierekening?',
           hint: 'Welke contracten keek de meting naar, en welke hadden mensen?',
-          options: ['Het CBS rekende de btw op energie twee keer mee', 'Alleen nieuwe contracten telden, terwijl velen een oud contract hadden', 'Huishoudens met zonnepanelen werden niet meegerekend', 'Gas en stroom wogen in het cijfer zwaarder dan alle andere posten samen'],
+          options: ['Het CBS rekende de btw op energie twee keer mee', 'Alleen nieuwe contracten telden, terwijl velen een oud contract hadden', 'Huishoudens met zonnepanelen werden niet meegerekend', 'Gas en stroom wogen in het cijfer zwaarder dan wonen en eten samen'],
           answer: 'Alleen nieuwe contracten telden, terwijl velen een oud contract hadden',
           why: 'Nieuwe tarieven schoten omhoog, maar wie een lopend vast contract had, betaalde het oude tarief. Over de hele periode verdween het verschil grotendeels.',
         },
         {
           q: 'In een sector stijgen de cao-lonen 5 procent na twee jaar achterlopen, bij 3 procent inflatie. Wat kun je hierover het beste zeggen?',
           hint: 'Denk aan wat er nodig is voor een rondje dat zichzelf voedt.',
-          options: ['Elke loonsverhoging boven de inflatie is een loon-prijsspiraal', 'Loonsverhogingen hebben geen effect op prijzen', 'Zo’n verhoging hoort bij een inflatie van precies 5 procent', 'Het kan inhalen zijn; een spiraal vraagt dat prijzen weer meestijgen'],
+          options: ['Het is een spiraal, want het loon stijgt harder dan de prijzen', 'Zolang bedrijven winst maken, komt loon niet in prijzen terecht', 'Loon hoort de inflatie te volgen en dus op 3 procent uit te komen', 'Het kan inhalen zijn; een spiraal vraagt dat prijzen weer meestijgen'],
           answer: 'Het kan inhalen zijn; een spiraal vraagt dat prijzen weer meestijgen',
           why: 'Eerder verlies goedmaken is iets anders dan een rondje dat doorgaat. Pas als bedrijven de loonkosten in hun prijzen zetten en dat weer looneisen oproept, is er een spiraal.',
         },
@@ -609,7 +614,7 @@ export default {
           kind: 'gap',
           text: 'De schok werkt door: een ___effect.',
           accept: ['tweederonde', 'tweede-ronde'],
-          hint: 'Het is de ronde die volgt op de eerste klap.',
+          hint: 'Het woord zegt de hoeveelste golf dit is.',
           why: 'Een tweederonde-effect maakt van een eenmalige schok blijvende inflatie. Daarom let de ECB op lonen en op verwachtingen.',
         },
         {

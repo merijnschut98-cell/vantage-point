@@ -94,14 +94,14 @@ export default {
         {
           q: 'At a party someone says: “Coffee is a lot more expensive, so this is inflation.” What is the best reply?',
           hint: 'What is the word inflation about: what kind of price change?',
-          options: ['Coffee does not count, because it comes from abroad', 'One price is not inflation yet, it is about the whole basket', 'True, as long as the coffee price stays high for a year', 'True, because you buy coffee more often than other things'],
+          options: ['Coffee does not count, because the beans are imported from abroad', 'One price is not inflation yet, it is about the whole basket', 'True, as long as the coffee price stays high for a year', 'True, because you buy coffee more often than other things'],
           answer: 'One price is not inflation yet, it is about the whole basket',
           why: 'Inflation is a broad rise. Coffee does count, even though it comes from far away, but it is a small part of all spending.',
         },
         {
           q: 'Inflation averaged 10.0 percent in 2022 and 3.8 percent in 2023. What does that mean for prices in 2023?',
           hint: 'Read what the figure measures: a level or a change?',
-          options: ['They fell by more than six percent compared with 2022', 'They came back to the level from before 2022', 'They stayed about the same, because the peak had passed', 'They rose further, but less quickly than the year before'],
+          options: ['They fell on average by more than six percent compared with 2022', 'They came back to the level from before 2022', 'They stayed about the same, because the peak had passed', 'They rose further, but less quickly than the year before'],
           answer: 'They rose further, but less quickly than the year before',
           why: '3.8 percent is a rise too. It comes on top of the 10.0 percent of the year before. So prices did not go back.',
         },
@@ -125,7 +125,7 @@ export default {
         {
           q: 'Your neighbour pays off the last part of his car loan. What happens to that money?',
           hint: 'Think of what happened when the loan started, and turn it around.',
-          options: ['The bank puts it back in the vault as banknotes', 'It disappears, just as it arose with the loan', 'It goes to the central bank as a tax', 'It stays on the bank’s account as new money'],
+          options: ['The bank puts it back in the vault as banknotes', 'It goes to the central bank as a tax', 'It stays on the bank’s account as new money', 'It disappears, just as it arose with the loan'],
           answer: 'It disappears, just as it arose with the loan',
           why: 'Repaying undoes the booking. The bank earns the interest, but the borrowed sum itself no longer exists afterwards.',
         },
@@ -161,6 +161,7 @@ export default {
       pre: [
         {
           q: 'Take a guess: what weighs heaviest in the Dutch inflation figure in 2026?',
+          lintOk: 'offtopic false positive: plausible everyday ideas about the same question',
           hint: 'The weight depends on how much money goes into it in total, not on how often you buy it.',
           options: ['Your shopping for food to eat at home', 'Living in your own home, counted as a rent', 'Petrol and diesel for the car put together', 'Gas, electricity and fuel for use at home'],
           answer: 'Living in your own home, counted as a rent',
@@ -252,7 +253,7 @@ export default {
         {
           q: 'A colleague says: “CPI is 3.4 and HICP is 2.9, so one of them is wrong.” What is right?',
           hint: 'Compare which spending sits in the two measures.',
-          options: ['The CPI is a provisional estimate and the HICP the final figure', 'They measure different things: the HICP leaves out imputed housing', 'The HICP leaves out fuels and the CPI does include them', 'The CPI covers all of Europe and the HICP the Netherlands'],
+          options: ['The CPI is a provisional estimate and the HICP the final figure', 'They measure different things: the HICP leaves out imputed housing', 'The HICP leaves out fuels and the CPI does include them', 'The CPI covers the euro area and the HICP the Netherlands'],
           answer: 'They measure different things: the HICP leaves out imputed housing',
           why: 'Both are right, with a different trolley. The HICP is there to compare countries and does include fuels.',
         },
@@ -270,8 +271,8 @@ export default {
         {
           q: 'September 2022: inflation 14.5 percent, without energy and motor fuels 6.5 percent. What can you take from this?',
           hint: 'Subtract one from the other and think about what that part stands for.',
-          options: ['The other prices stood still in that month', 'Energy made up 14.5 percent of everyone’s spending', 'A large part came from energy, but the rest rose a lot too', 'Inflation without energy was the official figure'],
-          answer: 'A large part came from energy, but the rest rose a lot too',
+          options: ['Much came from energy, but the rest rose a lot too', 'The other prices stood still in that month', 'Energy made up 14.5 percent of everyone’s spending', 'Inflation without energy was the official figure'],
+          answer: 'Much came from energy, but the rest rose a lot too',
           why: 'Without energy 6.5 percent remained, which is a lot. The gap comes from energy. The official figure is the 14.5.',
         },
         {
@@ -323,8 +324,9 @@ export default {
       pre: [
         {
           q: 'Take a guess: the ECB raises the rate to slow inflation. When should you expect most of the effect on prices?',
+          lintOk: 'offtopic false positive: plausible everyday ideas about the same question',
           hint: 'Think of all the steps between a decision in Frankfurt and the price tag in the shop.',
-          options: ['Within a few weeks, through prices in the shops', 'Only after many months, and nobody can say when', 'The very next month, visible in the inflation figure', 'After about six weeks, once savings rates change'],
+          options: ['Only after many months, and nobody can say when', 'Within a few weeks, through prices in the shops', 'The very next month, visible in the inflation figure', 'After about six weeks, once savings rates change'],
           answer: 'Only after many months, and nobody can say when',
           why: 'The ECB itself calls the lag long, variable and uncertain. Loans, plans and contracts do not change within a week.',
         },
@@ -386,16 +388,16 @@ export default {
       recall: [
         {
           q: 'Prices in the Netherlands rise faster than elsewhere in the euro area. A colleague asks why the Netherlands does not raise the rate itself. What is right?',
-          hint: 'Think of what countries with the same currency share.',
+          hint: 'Think about who decides the rate, and for whom it holds.',
           options: ['The rate applies to the whole euro area at once', 'Statistics Netherlands would first have to give permission', 'DNB may raise it itself if inflation is high enough', 'The cabinet sets the rate through the state budget'],
           answer: 'The rate applies to the whole euro area at once',
-          why: 'The ECB decides for all euro countries together. DNB joins the debate and the vote, but picks no rate of its own. The cabinet has no knob for it.',
+          why: 'The ECB decides for all euro countries together. DNB takes part in the ECB, but picks no rate of its own. The cabinet has no knob for it.',
         },
         {
           q: 'The ECB raises the deposit facility rate. What is the first link on the way to your mortgage rate?',
           hint: 'Start with who gets that rate first.',
-          options: ['The cabinet must change mortgage rates by law', 'Shops change their prices to the new rate', 'Banks get more themselves and charge each other and customers more', 'Employers raise wages, which makes borrowing dearer'],
-          answer: 'Banks get more themselves and charge each other and customers more',
+          options: ['The cabinet must change mortgage rates by law', 'Shops change their prices to the new rate', 'Banks earn more there and pass that on to customers', 'Employers raise wages, which makes borrowing dearer'],
+          answer: 'Banks earn more there and pass that on to customers',
           why: 'The central bank rate is the floor under the money market. From there banks adjust their rates for customers.',
         },
         {
@@ -408,22 +410,24 @@ export default {
         {
           q: 'Why can the ECB not steer inflation precisely month by month?',
           hint: 'Ask how much time lies between the knob and the result.',
-          options: ['Statistics Netherlands publishes inflation only once a year', 'The treaty lets the rate change no more than twice a year', 'The effects come late and with a varying delay', 'Banks must first approve every rate rise'],
+          options: ['The ECB sees inflation in the figures a year late', 'Shops usually adjust their prices once a year', 'The rate mainly hits investments and hardly what people buy', 'The effects come late and with a varying delay'],
           answer: 'The effects come late and with a varying delay',
           why: 'What the bank does now only works later, and not at a fixed pace. So it must look ahead and may do too much or too little.',
         },
         {
           q: 'A friend has her mortgage rate fixed for another six years. The ECB raises the rate. What does she notice now in her monthly payment?',
-          hint: 'What does the word fixed mean in this sentence?',
+          lintOk: 'offtopic false positive: plausible everyday ideas about the same question',
+          hint: 'Check when the bank is allowed to change her rate.',
           options: ['It rises by the same amount next month', 'It stays the same until the fixed period ends', 'It rises by half as much as the ECB rate', 'It falls, because the bank pays more on savings'],
           answer: 'It stays the same until the fixed period ends',
           why: 'A fixed rate does not change in between. Only when refinancing or renewing does she pay the rate of that moment.',
         },
         {
           q: 'Dear energy is driving inflation up. What is the best argument for raising the rate anyway?',
+          lintOk: 'offtopic false positive: plausible everyday ideas about the same question',
           kind: 'best',
           hint: 'Look for something a rate can do that lies outside the oil and gas market.',
-          options: ['It makes oil and gas cheaper on the world market fast', 'It stops dear energy spreading into wages and prices', 'It makes the central bank lose less on its own money', 'The economy still grows, so a rise can be carried'],
+          options: ['It makes oil and gas cheaper on the world market within months', 'It stops dear energy spreading into wages and prices', 'It makes the central bank lose less on its own money', 'The economy still grows, so a rise can be carried'],
           answer: 'It stops dear energy spreading into wages and prices',
           close: 'The economy still grows, so a rise can be carried',
           why: 'That the economy can carry it makes a rise possible but does not say why it helps. The aim is that a one-off shock does not become lasting inflation.',
@@ -435,7 +439,7 @@ export default {
           kind: 'gap',
           text: 'Money parked at the central bank earns the ___ rate.',
           accept: ['deposit'],
-          hint: 'The word says something about putting money somewhere to keep it.',
+          hint: 'The word describes what a bank does with that money: it puts it away.',
           why: 'The deposit facility rate is the knob with which the ECB mainly steers the stance of its policy.',
         },
         {
@@ -520,7 +524,7 @@ export default {
           id: 'cause',
           title: 'Where did it come from',
           teach: [
-            'Readings of the cause of 2021 and 2022 differ. Researchers Bernanke and Blanchard found for the US that dear commodities and supply problems mainly drove the peak. A tight labour market played a bigger role later.\n\nAn IMF study found for Europe that higher profits explained 45 percent of the price rise since early 2022.',
+            'Readings of the cause of 2021 and 2022 differ. Researchers Bernanke and Blanchard found for the US that dear commodities and supply problems mainly drove the peak. A tight labour market played a bigger role later.\n\nAn IMF study of Europe put 45 percent of the price rise since early 2022 down to higher profits, 40 percent to import costs and 25 to labour costs. Taxes took a little off.',
             'A second-round effect is when the first shock carries on: higher prices lead to higher wage demands, and those again to higher prices. It is also called a wage-price spiral. Whether and how fast this happens differs from period to period.',
           ],
           why: [
@@ -559,6 +563,7 @@ export default {
       recall: [
         {
           q: 'Who benefits, on average, from unexpectedly high inflation? Choose all that apply.',
+          lintOk: 'offtopic false positive: plausible everyday ideas about the same question',
           kind: 'all',
           hint: 'Ask in each case: is the amount they must pay or receive already fixed in euros?',
           options: ['Someone with money in a savings account', 'Someone with a mortgage at a fixed rate', 'A pensioner with a benefit that is not indexed', 'The state with old loans at a fixed rate', 'An employee with a fixed wage that does not rise'],
@@ -584,21 +589,21 @@ export default {
         {
           q: 'An IMF study found that profits explained 45 percent of European price rises since early 2022. What can you conclude?',
           hint: 'Read for which period and which share this holds.',
-          options: ['Profits were the only cause of inflation in those years', 'Every firm raised its profit margin sharply then', 'Profits added a lot then, alongside other causes', 'Wages played no part at all in that period'],
+          options: ['Profits were the cause and higher wages the result of it', 'Most firms doubled their profit margin in that time', 'Profits added a lot then, alongside other causes', 'Wages explained the other 55 percent in that period'],
           answer: 'Profits added a lot then, alongside other causes',
-          why: '45 percent is a large share but not all, and it is an average over a certain period. It says nothing about any single firm.',
+          why: '45 percent is a lot but not everything: import costs and wages counted too. It is an average over a period and says nothing about any single firm.',
         },
         {
           q: 'Why did inflation in late 2022 come out far higher in the old CBS figure than what many households felt on their energy bill?',
           hint: 'Which contracts did the measurement look at, and which did people have?',
-          options: ['CBS counted the VAT on energy twice', 'Only new contracts counted, while many had an old one', 'Households with solar panels were left out', 'Gas and power weighed more in the figure than all other items together'],
+          options: ['CBS counted the VAT on energy twice', 'Only new contracts counted, while many had an old one', 'Households with solar panels were left out', 'Gas and power weighed more in the figure than housing and food together'],
           answer: 'Only new contracts counted, while many had an old one',
           why: 'New rates shot up, but whoever had a running fixed contract paid the old rate. Over the whole period the gap largely vanished.',
         },
         {
           q: 'In one sector collective pay rises 5 percent after two years of lagging, with 3 percent inflation. What is the best thing to say about it?',
           hint: 'Think of what it takes for a circle that feeds itself.',
-          options: ['Any pay rise above inflation is a wage-price spiral', 'Pay rises have no effect on prices at all', 'Such a rise belongs with inflation of exactly 5 percent', 'It may be catching up; a spiral needs prices to rise again'],
+          options: ['It is a spiral, because pay rises faster than prices do', 'While firms make profits, pay does not end up in prices', 'Pay should follow inflation and so come out at 3 percent', 'It may be catching up; a spiral needs prices to rise again'],
           answer: 'It may be catching up; a spiral needs prices to rise again',
           why: 'Making up an earlier loss differs from a circle that goes on. Only when firms put the wage cost into prices and that brings new demands is there a spiral.',
         },
@@ -609,7 +614,7 @@ export default {
           kind: 'gap',
           text: 'The shock carries on: a ___ effect.',
           accept: ['second-round', 'secondround'],
-          hint: 'It is the round that follows the first blow.',
+          hint: 'The word says which wave this is.',
           why: 'A second-round effect turns a one-off shock into lasting inflation. That is why the ECB watches wages and expectations.',
         },
         {
