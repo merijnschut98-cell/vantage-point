@@ -597,7 +597,7 @@ test('setting aside before a backup says when the device could not store it', as
 
 test('app.js sets the old progress aside before a backup of somebody else, and keeps it when that fails', () => {
   const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
-  assert.match(app, /if \(ownerOf\(read\.state\) !== ownerOf\(this\.state\) && !this\.accounts\.setAside\(\)\) return \{ ok: false, error: 'save' \};[\s\S]{0,200}importBackup\(/);
+  assert.match(app, /const theirs = ownerOf\(this\.state\) === UNKNOWN \|\| ownerOf\(read\.state\) !== ownerOf\(this\.state\);\s+if \(theirs && !this\.accounts\.setAside\(\)\) return \{ ok: false, error: 'save' \};[\s\S]{0,200}importBackup\(/);
 });
 
 test('no room to store the switch: the device stays with A, in memory too, and goes on saving', async () => {

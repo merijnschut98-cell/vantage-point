@@ -33,7 +33,7 @@ import { loadModule } from './content/courses/index.js';
 import { commitPlanDraft, newPlanId, withEnglish } from './core/course.js';
 import { backfillFlair, afterSync } from './core/flair.js';
 import { createCloud } from './core/cloud.js';
-import { createSyncer, createAccounts, ownerOf, handsOf, handedOf, authReturn } from './core/syncer.js';
+import { createSyncer, createAccounts, UNKNOWN, ownerOf, handsOf, handedOf, authReturn } from './core/syncer.js';
 import { recordings } from './core/recordings.js';
 import { confirmAccount, askWhose } from './ui/accountconfirm.js';
 import { homeSubject } from './core/today.js';
@@ -241,7 +241,9 @@ export const app = {
     const read = parseBackup(text);
     if (!read.ok) return read;
     // No room for a copy of what another person has here: nothing is replaced.
-    if (ownerOf(read.state) !== ownerOf(this.state) && !this.accounts.setAside()) return { ok: false, error: 'save' };
+    // Also when nobody knows whose it is: a backup without an owner may then be somebody else's all the same.
+    const theirs = ownerOf(this.state) === UNKNOWN || ownerOf(read.state) !== ownerOf(this.state);
+    if (theirs && !this.accounts.setAside()) return { ok: false, error: 'save' };
     // The new moment is in the first write: another tab must never see the backup as older than its own state.
     const res = importBackup(storage, text, Math.max(Date.now(), handedOf(this.state) + 1));
     if (res.ok) {
@@ -399,7 +401,7 @@ writeMeta(app.state);
 // Another tab signed in, changed hands or erased everything: this one still holds the old state, and its next save
 // would bring that back, without the owner. Then it loads again. True when it does.
 function takenOver(text) {
-  if (!text || app.accounts.closing) return !!app.stale;
+  if (!text) return !!app.stale;
   const mine = handedOf(app.state);
   let at;
   try {
@@ -410,6 +412,7 @@ function takenOver(text) {
       // An older tab wrote over a newer change of hands: put that back, the older tab then loads again. An event can be
       // old news, so look at what is stored now.
       if (at < mine) { if (storedHanded() < mine) app.write(app.state); return false; }
+      if (app.accounts.closing) return false;
     }
   } catch { return !!app.stale; }
   // This tab slept, and saved its old state before it heard: the event still holds the newer one. Put that back, and
@@ -427,6 +430,8 @@ function storedHanded() {
   try { return handedOf(JSON.parse(storage.getItem(KEY))); } catch { return Infinity; }
 }
 window.addEventListener('storage', (e) => { if (e.key === KEY) takenOver(e.newValue); });
+// The page still waits for a load that did not come through: ask again, or it stays dead.
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && app.stale) location.reload(); });
 
 // The page language follows the UI (screen readers, hyphenation, and date
 // inputs in browsers that use it).

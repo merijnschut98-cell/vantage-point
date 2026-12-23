@@ -612,6 +612,8 @@ input[type="password"], input[type="text"], input[type="search"], input[type="da
   display: flex; align-items: center; justify-content: center; height: 32px; margin: calc(-16px + env(safe-area-inset-bottom)) -24px calc(-24px - env(safe-area-inset-bottom));
   background: var(--card); border-top: 1px solid var(--hairline); color: var(--heading); font-weight: 600; cursor: pointer;
 }
+/* Not read aloud, where the browser knows the empty alternative. */
+@supports (content: '\2193' / '') { .account-sheet.more::after { content: '\2193' / ''; } }
 /* The sign-in code card: a long address wraps instead of scrolling sideways. */
 .sync-code-sent { overflow-wrap: anywhere; }
 

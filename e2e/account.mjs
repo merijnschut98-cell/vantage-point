@@ -474,6 +474,45 @@ export const accountSections = [
     check((await stored(two.tab)).settings.syncOwner === A, 'the owner is gone: the next person gets this progress without a question');
   }),
 
+  section('two tabs: a late save of an old tab does not undo "erase everything"', async ({ go, check, base }) => {
+    const page = await go({ state: stateOf({ syncOn: false }) });
+    const tab = await page.context().newPage();
+    // The old tab hears nothing: its save is the late one.
+    await tab.addInitScript(() => addEventListener('storage', (e) => e.stopImmediatePropagation(), true));
+    await tab.goto(base); await tab.waitForFunction(() => window.__app);
+    // The load after the erase does not come through: the tab that erased is still the one that listens.
+    await page.context().route(base, (route) => route.fulfill({ status: 204 }));
+    await page.evaluate(() => window.__app.accounts.erase());
+    await tab.evaluate(() => window.__app.updateSettings({ reviewCap: 40 }));
+    await page.waitForTimeout(500);
+    const st = await stored(page);
+    check(st.history.length === 0 && st.xp === 0, 'what was erased is back');
+  }),
+
+  section('two tabs: a tab whose reload did not come through asks again when it is looked at', async ({ go, check, base }) => {
+    const page = await go({ state: stateOf({ syncOn: false }) });
+    const tab = await page.context().newPage();
+    await tab.goto(base); await tab.waitForFunction(() => window.__app);
+    await page.context().route(base, (route) => route.fulfill({ status: 204 }));
+    await tab.evaluate(() => { window.__old = true; });
+    await page.evaluate(() => window.__app.accounts.notMine());
+    await tab.waitForTimeout(800);
+    check(await tab.evaluate(() => window.__old === true && window.__app.stale === true), 'the tab did not wait for its load');
+    await page.context().unroute(base);
+    await tab.bringToFront();
+    await tab.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))).catch(() => {});
+    await tab.waitForTimeout(1500);
+    check(await tab.evaluate(() => !window.__old && !!window.__app && !window.__app.stale), 'the tab stays dead');
+  }),
+
+  section('a backup without an owner over progress of an unknown owner: that progress is set aside', async ({ go, check }) => {
+    const page = await go({ state: { ...stateOf({ syncOn: false, syncOwner: '?' }), history: [{ ...HISTORY[0], transcript: 'before the backup' }] } });
+    const res = await page.evaluate((b) => window.__app.importJson(b), JSON.stringify(stateOf({ syncOn: false, syncOwner: '?' })));
+    check(res.ok, 'the restore failed');
+    const kept = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes(':kept:')).map((k) => localStorage.getItem(k)).join(''));
+    check(kept.includes('before the backup'), 'the progress of before the backup has no copy of its own');
+  }),
+
   section('a long address: the title of the question stays on the sheet', async ({ go, check }) => {
     const A = 'anna.verylongname@example.com';
     const page = await go({ state: stateOf({ syncOwner: A, syncEmail: A }) });
@@ -505,6 +544,8 @@ export const accountSections = [
     const cue = () => sheet.evaluate((e) => ({ over: e.scrollHeight > e.clientHeight, shown: getComputedStyle(e, '::after').content !== 'none' }));
     check(same(await cue(), { over: true, shown: true }), `at the top: ${JSON.stringify(await cue())}`);
     await tall(page, '.account-sheet button', 'small screen', check);
+    // The arrow is not read aloud after the last button.
+    check(await sheet.evaluate((e) => getComputedStyle(e, '::after').content.endsWith('/ ""')), `the arrow has a spoken text: ${await sheet.evaluate((e) => getComputedStyle(e, '::after').content)}`);
     // A tap on the cue scrolls on. It never answers, also when a button is under it.
     await page.waitForTimeout(400); // the sheet slides in
     await page.mouse.click(160, 552);
