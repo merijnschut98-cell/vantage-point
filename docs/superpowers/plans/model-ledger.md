@@ -1012,4 +1012,23 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | re-review practice test perf.kpis | sonnet | 31 | 2.9 min | 224k | approved after 5 small texts |
 | 2026-12-23 | shared phone: fixes from re-review 1 | sonnet | 45 | 29.5 min | 198k | all fixed, 960 taps on the strip choose nothing, in re-review |
 | 2026-12-23 | vary option order of select-all items in practice tests | sonnet | 37 | 64 min | 229k | right options evenly spread; opus review: merge, 2 test gaps closed |
-| 2026-12-23 | plan for wiring the eight perf modules | fable | - | - | - | 18 tasks plus a recipe per wave, in review |
+| 2026-12-23 | plan for wiring the eight perf modules | fable | 88 | 21.9 min | 180k | 18 tasks plus a recipe per wave, in review |
+| 2026-12-23 | second re-review shared phone | opus | 27 | 33.6 min | 227k | ready for the phone check; older live fault confirmed (restore overwrites the cloud) |
+| 2026-12-23 | review of the perf wiring plan | fable | 105 | 22.5 min | 230k | build after fixes: 11 Important, 8 Minor, tried with the real old client |
+| 2026-12-23 | app update, tasks 1 to 3 (list, test server, worker) | sonnet | 17 | 9.6 min | 153k | 2629 pass, no deviations, in review |
+| 2026-12-23 | wiring plan corrected after its review | sonnet | 20 | 3.4 min | 206k | all 19 points in, 18 tasks |
+| 2026-12-23 | perf.kpis drafts pass the app validator (33 to 0) | sonnet | 41 | 9.9 min | 296k | approved after 9 small texts |
+| 2026-12-23 | review of the perf.kpis repairs | sonnet | 27 | 5.7 min | 201k | 3 Important, 6 Minor, all applied |
+| 2026-12-23 | restore with sync on merges first (live data-loss fault) | sonnet | 30 | 31 min | 209k | 6 cases failed before, pass now; in review |
+| 2026-12-23 | review 3R of the new worker | opus | 22 | 18.6 min | 211k | go on; 1 Important (dead version not healed by reload), 3 Minor, tested diffs |
+| 2026-12-23 | perf.data drafts pass the app validator (task D1) | sonnet | 38 | 5.9 min | 206k | approved after 6 small texts |
+| 2026-12-23 | review of the perf.data repairs | sonnet | 32 | 3.5 min | 239k | 2 Important, 4 Minor, all applied |
+| 2026-12-23 | review of the restore fix | opus | 34 | 18.2 min | 228k | 4 findings (3 older and live), tested diff; security branch needs its own port |
+| 2026-12-23 | perf.goals drafts pass the app validator and lint | sonnet | 40 | 15.9 min | 311k | 185 lint findings to 0; approved after 18 small texts |
+| 2026-12-23 | review of the perf.goals repairs | sonnet | 28 | 7.7 min | 236k | 1 Important, 17 Minor, all applied |
+| 2026-12-23 | sync findings F1 to F4 fixed | sonnet | 31 | 18.1 min | 199k | 2484 tests pass; approved after diff C |
+| 2026-12-23 | perf.variation drafts pass the app validator and lint | sonnet | 28 | 7.3 min | 216k | 34 texts; approved after 2 small texts |
+| 2026-12-23 | review of the perf.variation repairs | sonnet | 30 | 3.4 min | 229k | 2 Minor, applied |
+| 2026-12-23 | perf.dashboards drafts pass the app validator and lint | sonnet | 29 | 7.2 min | 197k | 38 texts; approved after 5 small texts |
+| 2026-12-23 | re-review of the sync fixes | opus | 35 | 17.2 min | 269k | 1 Medium, 4 Low, tested diff C applied; release v777 |
+| 2026-12-23 | review of the perf.dashboards repairs | sonnet | 22 | 6.3 min | 245k | 5 Minor, applied |

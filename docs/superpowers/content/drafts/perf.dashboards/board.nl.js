@@ -80,7 +80,7 @@ export default {
           title: 'Normaal of niet',
           teach: [
             'Op een goed bord zie je in één oogopslag wat normaal is en wat niet. Normaal: het loopt zoals afgesproken. Afwijkend: het plan is niet gehaald, er ontbreekt iets of iets is gevaarlijk.\n\nTeams kleuren dat vaak groen en rood. Zet er een woord of teken bij, want niet iedereen ziet die twee kleuren goed uit elkaar.',
-            'Rood zegt alleen dat het niet volgens plan is. Het zegt niet waardoor, en ook niet dat iemand iets fout deed.\n\nGevaar staat hier los van. Kan er iemand gewond raken, dan ga je meteen naar de leidinggevende op de vloer, ook als het hele bord groen is. Wat je bij rood opschrijft, leer je in “Een prestatiebord dat stuurt”. De kleuren van een project staan in “Eerlijke status”, de volgorde van een dagstart in “Tien minuten aan het bord”.',
+            'Rood zegt alleen dat het niet volgens plan is. Het zegt niet waardoor, en ook niet dat iemand iets fout deed.\n\nGevaar staat hier los van. Kan er iemand gewond raken, dan ga je meteen naar de leidinggevende op de vloer, ook als het hele bord groen is. Wat je bij rood opschrijft, leer je in “Een prestatiebord dat stuurt”. De kleuren van een project staan in “Eerlijke status”, de volgorde van een dagstart in de module Ritme en overleg.',
           ],
           why: [
             'Een team heeft weinig tijd aan het bord. Wat afwijkt moet vanzelf opvallen, zodat het gesprek daarheen gaat.',
@@ -552,7 +552,7 @@ export default {
           id: 'mix',
           title: 'Tellen en schrijven',
           teach: [
-            'Je hoeft niet één vorm te kiezen. Laat het systeem tellen wat het goed telt, zoals aantallen en stilstand. Laat mensen erbij schrijven wat het systeem niet weet: de reden, wie iets doet en wanneer.\n\nSpreek af waar de reden staat en wie hem invult, zodat er niet twee verhalen naast elkaar bestaan. Waarom een bord en een rapport kunnen verschillen, staat in “Wat leeft waar: werktool en systeem van vastlegging”.',
+            'Je hoeft niet één vorm te kiezen: een mengvorm kan ook. Laat het systeem tellen wat het goed telt, zoals aantallen en stilstand. Laat mensen erbij schrijven wat het systeem niet weet: de reden, wie iets doet en wanneer.\n\nSpreek af waar de reden staat en wie hem invult, zodat er niet twee verhalen naast elkaar bestaan. Waarom een bord en een rapport kunnen verschillen, staat in “Wat leeft waar: werktool en systeem van vastlegging”.',
           ],
           why: [
             'Een sensor merkt dat de band stilstaat, maar niet dat de juiste lijm op was. Die kennis zit bij de mensen.',
@@ -578,7 +578,7 @@ export default {
           id: 'dying',
           title: 'Een bord dat doodgaat',
           teach: [
-            'Een bord sterft stil. Je ziet het aan de datums die oud zijn, rode vakken zonder notitie, acties zonder eigenaar en een overleg waarin niemand ernaar wijst.\n\nEén oude datum zegt weinig. Kijk een paar weken terug en vraag het team wat het bord nu oplevert. Zoek de schuld niet bij wie het invult: vaak is het besluit of het moment verdwenen.',
+            'Een bord kan ongemerkt een dood bord worden. Je ziet het aan de datums die oud zijn, rode vakken zonder notitie, acties zonder eigenaar en een overleg waarin niemand ernaar wijst.\n\nEén oude datum zegt weinig. Kijk een paar weken terug en vraag het team wat het bord nu oplevert. Zoek de schuld niet bij wie het invult: vaak is het besluit of het moment verdwenen.',
           ],
           why: [
             'Wie te vroeg concludeert, haalt iets weg dat het team nog gebruikt. Wie te laat kijkt, laat mensen voor niets invullen.',
@@ -773,7 +773,7 @@ export default {
           id: 'message',
           title: 'De boodschap als titel',
           teach: [
-            'Zet boven je pagina wat de directie moet onthouden, niet waar de pagina over gaat.\n\n“Aansluitingen op tijd per maand” is een onderwerp. “Op tijd van 82 naar 89 procent, doel 90” is een boodschap.\n\nJe presenteert dit niet alleen: je doet het samen met je projectleider. Spreek af wie welk deel vertelt.',
+            'Geef je pagina een boodschaptitel: zet erboven wat de directie moet onthouden, niet waar de pagina over gaat.\n\n“Aansluitingen op tijd per maand” is een onderwerp. “Op tijd van 82 naar 89 procent, doel 90” is een boodschap.\n\nJe presenteert dit niet alleen: je doet het samen met je projectleider. Spreek af wie welk deel vertelt.',
             'De grafiek hieronder staat er twee keer, met dezelfde punten: eerst met het onderwerp als titel, dan met de boodschap. De liggende lijn “doel” is het doel van 90 procent. De lijn “op tijd” begint bij januari; de as begint niet bij nul maar bij 60.',
           ],
           why: [
@@ -820,7 +820,7 @@ export default {
           id: 'ask',
           title: 'De vraag aan de directie',
           teach: [
-            'Eindig met wat je van de directie wilt: een besluit, hulp, of alleen dat ze het weet. Zeg welke van de drie het is.\n\nBij een besluit of hulp stel je de vraag zo dat ze ja of nee kan zeggen: wat, hoelang en wanneer jullie terugkomen. Wie mensen of geld kan vrijmaken, moet dan in de zaal zitten. Het papier en het gesprek zelf: “Voor de directie” en “Eindrapport en eindpresentatie”.',
+            'Eindig met wat je van de directie wilt: een besluit, hulp, of alleen dat ze het weet. Zeg welke van de drie het is.\n\nBij een besluit of hulp stel je een directievraag: een vraag waarop de directie ja of nee kan zeggen. Zeg daarin wat je vraagt, voor hoelang en wanneer jullie terugkomen. Wie mensen of geld kan vrijmaken, moet dan in de zaal zitten. Het papier en het gesprek zelf: “Voor de directie” en “Eindrapport en eindpresentatie”.',
           ],
           why: ['Zonder vraag knikt iedereen, gaat de volgende dia aan en blijft het team met hetzelfde probleem zitten.'],
           simpler: [

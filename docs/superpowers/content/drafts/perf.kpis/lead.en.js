@@ -32,7 +32,7 @@ export default {
           pictures: [
             {
               id: 'perf.kpis.chain',
-              alt: 'Four steps with arrows between them: input, activity, output, outcome, with under each step an example from a grid operator and a parts manufacturer.',
+              alt: 'Table with the four steps from top to bottom: input, activity, output, outcome, each with an example from a grid operator and a parts manufacturer.',
             },
           ],
           ask: ['r0', 'c0'],
@@ -58,7 +58,7 @@ export default {
           id: 'story',
           title: 'An example from start to end',
           teach: [
-            'Lay the chain side by side and walk it from left to right. Where one number is in order and the next is not, the problem sits between those two. That way the chain points you to the place, instead of you guessing at the end result.',
+            'Lay out the chain and walk it from input to outcome. Where one number is in order and the next is not, the problem sits between those two. That way the chain points you to the place, instead of you guessing at the end result.',
           ],
           why: [
             'A weak link shows the number before it as good and the number after it as poor. The step between them is where you go and look at the work.',
@@ -206,7 +206,7 @@ export default {
           id: 'back',
           title: 'Working back from the result',
           teach: [
-            'Start with the result that lags, such as late deliveries. Ask: what has to go right earlier in the work before this happens? Name a few. For deliveries: material ready, presses that do not stand still, a schedule that is right. Each answer is a candidate for a leading number.',
+            'Working back starts with the result that lags, such as late deliveries. Ask: what has to go right earlier in the work before this happens? Name a few. For deliveries: material ready, presses that do not stand still, a schedule that is right. Each answer is a candidate for a leading number.',
             'Three candidates you often meet. Material ready two days before the start. Preventive maintenance done on time: planned maintenance before something breaks. The age of the open backlog: how long requests have been waiting. Whether they work for you, you test later; first you collect candidates.',
           ],
           why: [
@@ -223,7 +223,7 @@ export default {
           id: 'week',
           title: 'What the team can move',
           teach: [
-            'A good leading number is one the team can move this week. Test each candidate: can we do something about this this week? The planner can raise the share of jobs with material ready this week. Customer satisfaction per quarter, no.',
+            'A good leading number is influenceable: the team can move it this week. Test each candidate: can we do something about this this week? The planner can raise the share of jobs with material ready this week. Customer satisfaction per quarter, no.',
             'Reading the number stays simple. A crew plans 20 jobs. For 15 the material is ready two days before: that is 75%. Compare this with the week before. Has it risen, stayed level or fallen? You do no more arithmetic; it is about the direction and the reason.',
           ],
           why: [
@@ -388,7 +388,7 @@ export default {
           id: 'two',
           title: 'Two requirements for a leading number',
           teach: [
-            'A leading number must meet two requirements. It is in the team’s hands: they can move it this week. And it really moves the result: if it rises, the result follows later. Miss one, and you are left with a board number.',
+            'A leading number must meet two requirements. It is in the team’s hands: they can move it this week. And it is predictive: if it rises, the result follows later. Miss one, and you are left with a board number.',
             'The two requirements pull against each other. What a team can easily move, such as the number of meetings held, often predicts little. What predicts a lot, such as a supplier’s delivery reliability, is not in the team’s hands. So choose the number that sits as close to the result as possible while the team can still move it itself.',
           ],
           why: [
@@ -428,7 +428,7 @@ export default {
           id: 'delay',
           title: 'The delay',
           teach: [
-            'A leading number does not work through at once. Material that is ready on time this week gives better deliveries only after two to three weeks, because the orders still have to go through the factory. In your mind, shift the line by those weeks: does it then match the result? That is how you test the delay you expect.',
+            'A leading number does not work through at once. Material that is ready on time this week gives better deliveries only after two to three weeks, because the orders still have to go through the factory. In your mind, shift the line by those weeks: does it then match the result? That is how you test the expected delay between two lines.',
             'Estimate the delay first from the process, not from the chart. If you look only in the chart, you will always find a shift that fits, also by chance. Say beforehand: I expect three weeks, and test that.',
           ],
           why: [

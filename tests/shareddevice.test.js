@@ -532,11 +532,11 @@ test('app.js wires the guards of a shared device', () => {
   assert.equal(app.split('if (this.accounts.closing || this.stale) return;').length, 3);
   assert.match(app, /onAccount: \(email\) => \{\s+if \(!this\.state\.settings\.syncOn\) return;/);
   assert.match(app, /if \(res\.ok && first && !this\.state\.settings\.syncOn\)/);
-  assert.match(app, /const \{ leftovers, \.\.\.settings \} = next\.settings;[^\n]*\n\s+this\.write\([^\n]*\n\s+this\.accounts\.boot\(\);/);
+  assert.match(app, /this\.write\(load\(storage\)\);\s+this\.accounts\.boot\(\);/);
   assert.match(app, /write\(next\) \{\s+if \(this\.stale\) return false;/);
   assert.match(app, /if \(at < mine\) \{ if \(storedHanded\(\) < mine\) app\.write\(app\.state\); return false; \}/);
   assert.match(app, /app\.stale = true;[^\n]*\n\s+location\.reload\(\);/);
-  assert.match(app, /importBackup\(storage, text, Math\.max\(Date\.now\(\), handedOf\(this\.state\) \+ 1\)\)/);
+  assert.match(app, /importBackup\(storage, text, \(backup\) => restoreState\(before, backup\), Math\.max\(Date\.now\(\), handedOf\(before\) \+ 1\)\)/);
 });
 
 test('a copy taken back shows in another tab: it cannot save the state without the copy', async () => {
@@ -621,7 +621,7 @@ test('setting aside before a backup says when the device could not store it', as
 
 test('app.js sets the old progress aside before a backup of somebody else, and keeps it when that fails', () => {
   const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
-  assert.match(app, /const theirs = ownerOf\(this\.state\) === UNKNOWN \|\| ownerOf\(read\.state\) !== ownerOf\(this\.state\);\s+if \(theirs && !this\.accounts\.setAside\(\)\) return \{ ok: false, error: 'save' \};[\s\S]{0,200}importBackup\(/);
+  assert.match(app, /if \(!sameOwner\(before, read\.state\) && !this\.accounts\.setAside\(\)\) return \{ ok: false, error: 'save' \};[\s\S]{0,200}importBackup\(/);
 });
 
 test('no room to store the switch: the device stays with A, in memory too, and goes on saving', async () => {

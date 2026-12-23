@@ -265,7 +265,7 @@ export default {
         {
           q: 'You have sorted an extract of the faults in June. What do you query before you calculate? Choose all that apply.',
           kind: 'all',
-          options: ['Thirty lines have no end time', 'One report number is in there twice with the same times', 'The first line is from three weeks before June', 'The columns are in another order than you asked', 'The machine names in the extract are in capitals'],
+          options: ['The columns are in another order than you asked', 'Thirty lines have no end time', 'The machine names in the extract are in capitals', 'One report number is in there twice with the same times', 'The first line is from three weeks before June'],
           answers: ['Thirty lines have no end time', 'One report number is in there twice with the same times', 'The first line is from three weeks before June'],
           why: 'Empty, double and outside the period change your result. Column order and capitals do not.',
         },
@@ -355,7 +355,7 @@ export default {
           id: 'leads',
           title: 'Which source leads',
           teach: [
-            'Choose per decision which source leads, not one winner for everything. For paying a contractor, the signed job sheet counts. For tomorrow’s planning, the planning board counts, because it was updated today. Ask of each source: who enters it, at what moment, and what is at stake for that person?\n\nWrite down the choice, with the reason.',
+            'Choose the leading source per decision, not one winner for everything. For paying a contractor, the signed job sheet counts. For tomorrow’s planning, the planning board counts, because it was updated today. Ask of each source: who enters it, at what moment, and what is at stake for that person?\n\nWrite down the choice, with the reason.',
           ],
           why: [
             'A source can be good enough for one use and too late or too rough for another.',
@@ -444,7 +444,7 @@ export default {
         {
           q: 'Which questions help you choose which source leads for a decision? Choose all that apply.',
           kind: 'all',
-          options: ['Who enters it, and at what moment?', 'Does the source fit what the decision asks?', 'What is at stake for the person entering it?', 'Which system counts as the official one?', 'Which source gives the kindest number?'],
+          options: ['Who enters it, and at what moment?', 'Which system counts as the official one?', 'Does the source fit what the decision asks?', 'What is at stake for the person entering it?', 'Which source gives the kindest number?'],
           answers: ['Who enters it, and at what moment?', 'Does the source fit what the decision asks?', 'What is at stake for the person entering it?'],
           why: 'You choose a source by how it comes about and what you use it for, not by status or outcome.',
         },
@@ -514,7 +514,7 @@ export default {
           id: 'rules',
           title: 'Until when and by whom',
           teach: [
-            'Agree three things: until when a week can simply be corrected, for example until the Tuesday after, who does it and who hears of it. After that moment it can still be done, but with a reason and a message.\n\nDo not leave it only to the person who is judged on the number. A second person checks the change before it goes in.',
+            'Agree three things: until when a week can simply be corrected, for example until the Tuesday after, who does it and who hears of it. After that closing moment it can still be done, but with a reason and a message.\n\nDo not leave it only to the person who is judged on the number. A second person checks the change before it goes in.',
             'In larger organisations each kind of data has a data owner: the manager who decides what it means and who makes sure it is right. The module Data and digital manufacturing covers this under data ownership. If there is such a person, your rules for correcting go to them.',
           ],
           why: [
@@ -537,7 +537,7 @@ export default {
           id: 'trace',
           title: 'A visible trace',
           teach: [
-            'Record five things for each correction, each in a field of its own: old value, new value, who, when and why. You do not remove the old value. A short note goes with the number: “week 12 from 31 to 28 faults: double reports”. In this example the planner on duty made the correction on 26 March.\n\nThese rules for correcting are good practice. They have not been proven in trials.',
+            'Leave a trace for each correction. Record five things, each in a field of its own: old value, new value, who, when and why. You do not remove the old value. A short note goes with the number: “week 12 from 31 to 28 faults: double reports”. In this example the planner on duty made the correction on 26 March.\n\nThese rules for correcting are good practice. They have not been proven in trials.',
           ],
           why: [
             'With old and new side by side anyone can see how big the change was and which way it went.',
@@ -584,7 +584,7 @@ export default {
         {
           q: 'A planner corrects the end time of a fault. What belongs in the trace? Choose all that apply.',
           kind: 'all',
-          options: ['The end time from before the change', 'Who changed it and on which day', 'The reason for the change', 'The end time after the change', 'The colour the number gets afterwards', 'The appraisal of the technician on the fault'],
+          options: ['The end time from before the change', 'The colour the number gets afterwards', 'Who changed it and on which day', 'The reason for the change', 'The appraisal of the technician on the fault', 'The end time after the change'],
           answers: ['The end time from before the change', 'Who changed it and on which day', 'The reason for the change', 'The end time after the change'],
           why: 'The trace holds old and new, who, when and why. The colour of the number and an appraisal do not belong in it.',
         },

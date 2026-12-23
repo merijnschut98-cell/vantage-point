@@ -84,6 +84,7 @@ export default {
           q: 'What turns a figure into a KPI?',
           options: ['It has been on the director’s dashboard for years', 'Someone acts on it when it moves', 'It is measured daily and recorded as a number', 'It comes straight from the ERP system (the central system for orders and stock)'],
           answer: 'Someone acts on it when it moves',
+          lintOk: 'pinned text of pm.perform.kpis: the recall slot keeps its wording',
           why: 'A KPI exists to steer. A figure that triggers no action is information, however often it is measured.',
         },
         {

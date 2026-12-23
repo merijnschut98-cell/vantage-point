@@ -85,11 +85,11 @@ function cleanEvent(e) {
   return Object.fromEntries(out);
 }
 
-// At most 200: the ones with the latest dates, in the order they came.
-export function cleanEvents(v) {
+// At most 200: the ones with the latest dates, in the order they came. The learner's own state has no such limit (cap).
+export function cleanEvents(v, cap = EVENTS_CAP) {
   const list = (Array.isArray(v) ? v : []).map(cleanEvent).filter(Boolean);
-  if (list.length <= EVENTS_CAP) return list;
-  const keep = new Set([...list].sort((a, b) => byDate(b, a)).slice(0, EVENTS_CAP));
+  if (list.length <= cap) return list;
+  const keep = new Set([...list].sort((a, b) => byDate(b, a)).slice(0, cap));
   return list.filter((e) => keep.has(e));
 }
 

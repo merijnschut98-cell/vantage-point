@@ -33,8 +33,10 @@ import { loadModule } from './content/courses/index.js';
 import { commitPlanDraft, newPlanId, withEnglish } from './core/course.js';
 import { backfillFlair, afterSync } from './core/flair.js';
 import { createCloud } from './core/cloud.js';
-import { createSyncer, createAccounts, UNKNOWN, ownerOf, handsOf, handedOf, authReturn } from './core/syncer.js';
+import { createSyncer, createAccounts, ownerOf, handsOf, handedOf, authReturn } from './core/syncer.js';
 import { recordings } from './core/recordings.js';
+import { sameOwner } from './core/storage.js';
+import { restoreState } from './core/sync.js';
 import { confirmAccount, askWhose } from './ui/accountconfirm.js';
 import { homeSubject } from './core/today.js';
 import { renderLesson } from './ui/lesson.js';
@@ -180,7 +182,11 @@ export const app = {
       onAuthLost: () => {
         if (!this.state.settings.syncOn) return;
         this.updateSettings({ syncOn: false });
-        this.toast(this.t('syncSignedOut'));
+        // Found out by a restore: one message instead of two on top of each other.
+        if (this.restoreToast && this.restoreToast.isConnected) {
+          this.restoreToast.remove();
+          this.toast(`${this.t('importDone')}. ${this.t('syncSignedOut')}`, 6000);
+        } else this.toast(this.t('syncSignedOut'));
       },
       // A session for another address than the owner (an old login link, a switch that was not finished): ask, one
       // sheet at a time. With sync off there is nothing to ask.
@@ -240,19 +246,20 @@ export const app = {
   importJson(text) {
     const read = parseBackup(text);
     if (!read.ok) return read;
-    // No room for a copy of what another person has here: nothing is replaced.
-    // Also when nobody knows whose it is: a backup without an owner may then be somebody else's all the same.
-    const theirs = ownerOf(this.state) === UNKNOWN || ownerOf(read.state) !== ownerOf(this.state);
-    if (theirs && !this.accounts.setAside()) return { ok: false, error: 'save' };
+    const before = this.state;
+    // A backup of the same owner is merged with what is here (restoreState). Any other one replaces it, so what is
+    // here is set aside first. No room for that copy: nothing is replaced.
+    if (!sameOwner(before, read.state) && !this.accounts.setAside()) return { ok: false, error: 'save' };
     // The new moment is in the first write: another tab must never see the backup as older than its own state.
-    const res = importBackup(storage, text, Math.max(Date.now(), handedOf(this.state) + 1));
+    const res = importBackup(storage, text, (backup) => restoreState(before, backup), Math.max(Date.now(), handedOf(before) + 1));
     if (res.ok) {
-      const next = load(storage);
-      const { leftovers, ...settings } = next.settings; // a backup never starts a clean-up here
-      this.write({ ...next, settings });
+      this.write(load(storage));
       this.accounts.boot();
       document.documentElement.lang = this.lang;
       this.applyTheme();
+      // With sync on a restore is a merge with the cloud row, at once: the older backup never replaces it. A backup
+      // of somebody else is refused there, and that refusal asks.
+      if (this.state.settings.syncOn) this.startSync({ fresh: true }).then((r) => { if (r.ok && r.changed && root.dataset.screen === 'home') this.go('home'); });
     }
     return res;
   },
@@ -309,15 +316,17 @@ export const app = {
     this.session = null;
     this.go('round', { prompt: prompt || fallback(), notice });
   },
+  restoreToast: null, // the "Backup restored" message, so a sign-out found by that restore replaces it
   // Small floating message that survives navigation.
-  toast(text) {
+  toast(text, ms = 2200) {
     const el = document.createElement('div');
     el.className = 'toast';
     el.setAttribute('role', 'status');
     el.textContent = text;
     document.body.append(el);
-    setTimeout(() => el.classList.add('out'), 2200);
-    setTimeout(() => el.remove(), 2700);
+    setTimeout(() => el.classList.add('out'), ms);
+    setTimeout(() => el.remove(), ms + 500);
+    return el;
   },
   // Adds an applied round's result to the running lesson, if any.
   addToSession({ xp = 0, levelUp = false, newBests = [], newMilestones = [], medals = [], speakMedals = [], titles = [], goalReached = false } = {}) {
@@ -487,6 +496,13 @@ if (app.state.settings.syncOn) {
     if (res.ok && (root.dataset.screen === 'home' || (root.dataset.screen === 'welcome' && !needsWelcome(app.state)))) app.go('home');
   });
 }
+// Without a network sync stays on; it goes on as soon as the network is back.
+window.addEventListener('online', () => {
+  // As on return to the app: a tab that heard nothing may hold somebody else's state.
+  if (takenOver(storage.getItem(KEY))) return;
+  // fresh: a sync that was still trying without a network does not stand in for this one.
+  if (app.state.settings.syncOn && app.cloud) app.startSync({ fresh: true }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); });
+});
 document.addEventListener('visibilitychange', () => {
   // A tab that was frozen heard nothing: look before anything is saved or synced.
   if (document.visibilityState === 'visible' && takenOver(storage.getItem(KEY))) return;

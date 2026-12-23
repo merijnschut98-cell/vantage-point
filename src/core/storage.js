@@ -211,19 +211,61 @@ export function parseBackup(text, modules = MODULES, waves = ALIAS_WAVES) {
   if (!isObject(parsed) || !Array.isArray(parsed.history) || typeof parsed.xp !== 'number' || !Number.isFinite(parsed.xp)) {
     return { ok: false, error: 'shape' };
   }
-  const loaded = load({ getItem: () => text, setItem() {} }, modules, waves);
-  // Keep only rounds that look like rounds: an object with a timestamp and metrics. A new object: the loaded
-  // state may be the fold's result, which is never changed in place.
-  const state = { ...loaded, history: loaded.history.filter((e) => isObject(e) && typeof e.ts === 'number' && isObject(e.metrics)) };
-  const days = Object.values(state.days).filter((n) => n > 0).length;
-  return { ok: true, state, summary: { rounds: state.history.length, days, xp: state.xp } };
+  // Damage that load() cannot even read (an object with its own toString where a number belongs) is refused.
+  try {
+    const loaded = load({ getItem: () => text, setItem() {} }, modules, waves);
+    // Keep only rounds that look like rounds: an object with a timestamp and metrics. A new object: the loaded
+    // state may be the fold's result, which is never changed in place.
+    const state = { ...loaded, history: loaded.history.filter((e) => isObject(e) && typeof e.ts === 'number' && isObject(e.metrics)) };
+    const days = Object.values(state.days).filter((n) => n > 0).length;
+    return { ok: true, state, summary: { rounds: state.history.length, days, xp: state.xp } };
+  } catch {
+    return { ok: false, error: 'shape' };
+  }
 }
 
-// Replaces the stored state with a backup, keeping the previous value aside.
-// handed: the moment of this change of hands (core/syncer.js).
-export function importBackup(backend, text, handed) {
-  const res = parseBackup(text);
-  if (!res.ok) return res;
+// ---- Whose progress a state is (shared phones; the rules are in syncer.js) ----
+
+// Progress is there, but whose is not certain. Never equal to an address.
+export const UNKNOWN = '?';
+export const address = (v) => (typeof v === 'string' ? v.trim().toLowerCase() : '');
+const isAddress = (v) => /^[^\s@]+@[^\s@]+$/.test(v);
+
+// An address, UNKNOWN, or '' (nobody signed in here yet). A state from before syncOwner: a device that syncs belongs
+// to that address; with sync off the address proves nothing, older versions stored it when the mail was asked for.
+export function ownerOf(state) {
+  const s = state.settings || {};
+  if (typeof s.syncOwner === 'string') { const v = address(s.syncOwner); return v === '' || isAddress(v) ? v : UNKNOWN; }
+  const email = address(s.syncEmail);
+  if (s.syncOn) return isAddress(email) ? email : UNKNOWN;
+  return email ? UNKNOWN : '';
+}
+
+// Two states that are certainly of the same person: only then may a restored backup be merged with what is here.
+export const sameOwner = (a, b) => ownerOf(a) !== UNKNOWN && ownerOf(a) === ownerOf(b);
+export const mergesOnRestore = (device, backup) => !!device.settings.syncOn && sameOwner(device, backup);
+
+// A backup file does not decide whether this device syncs or for which account: these stay as they are here. It does
+// bring whose progress it holds. That is read from the file and written down first: an older backup has no owner, and
+// with this device's sync switch on it ownerOf() would call the file this device's, and A's backup would land in B's
+// row. A backup also never starts a clean-up here (leftovers).
+function keepSyncChoice(state, device) {
+  const keep = (from, to, keys) => {
+    const out = { ...to };
+    for (const k of keys) { if (k in from) out[k] = from[k]; else delete out[k]; }
+    return out;
+  };
+  const { leftovers, ...settings } = state.settings;
+  return { ...state, settings: keep(device.settings, { ...settings, syncOwner: ownerOf(state) }, ['syncOn', 'syncEmail']), ui: keep(device.ui || {}, state.ui, ['syncPending']) };
+}
+
+// Replaces the stored state with a backup, keeping the previous value aside. finish(backup) gives the state to
+// store (restoreState in sync.js), so one write holds the end result. handed: the moment of this change of hands
+// (syncer.js).
+export function importBackup(backend, text, finish = (backup) => backup, handed) {
+  const read = parseBackup(text);
+  if (!read.ok) return read;
+  const res = { ...read, state: finish(keepSyncChoice(read.state, load(backend))) };
   let prev = null;
   try { prev = backend.getItem(KEY); } catch { /* treat as nothing stored */ }
   if (prev != null) {

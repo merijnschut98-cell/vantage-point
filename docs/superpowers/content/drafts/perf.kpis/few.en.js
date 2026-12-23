@@ -167,6 +167,18 @@ export default {
           'Keeps a small number of steering numbers, each with a name next to it',
           'Records what leaves and talks to the owners first',
         ],
+        pushback: {
+          lines: [
+            '“The regional manager asks about customer satisfaction. If you take it off, I will get questions about it.”',
+            '“The material number belongs to purchasing, not to us. But if it is not on our board, nobody watches it.”',
+          ],
+          model: '“Customer satisfaction does not disappear. It goes to the report, because the team can do nothing about it this week, and there you can show it to the regional manager. For the material number I ask purchasing who acts on it, and we still see it in the report. If a shortage hits your week, we agree that this person raises it in the weekly meeting.”',
+          rubric: [
+            'Says where the number goes instead of letting it vanish',
+            'Ties the choice to what the team can move this week',
+            'Gets a name next to the number that someone else steers',
+          ],
+        },
       },
       sayIt: 'Explain to a shift lead in 60 seconds how you pick, from twelve numbers, the few the team steers on.',
       terms: [
@@ -354,6 +366,18 @@ export default {
           'Gives each push number an independently measured guard',
           'Puts numbers the team does not move in the report and plans a test after a quarter',
         ],
+        pushback: {
+          lines: [
+            '“With separate numbers per team I cannot put the presses and the paint line side by side.”',
+            '“Having someone else measure costs extra work. Just let the crew count its own scrap.”',
+          ],
+          model: '“You can compare on the core: those two numbers are the same for both teams. The local numbers are for steering, not for ranking. A crew that is judged on a number and counts its own guard can make it look better than the work is. The count by someone else can stay small, for example what the next step rejects.”',
+          rubric: [
+            'Points to the core as the place to compare',
+            'Explains why someone else measures the guard',
+            'Keeps the extra work small with a count that is easy to do',
+          ],
+        },
       },
       sayIt: 'Explain to a plant director in 60 seconds why a team needs two numbers instead of one, and who measures the second.',
       terms: [
@@ -380,7 +404,7 @@ export default {
           title: 'Why boards grow',
           teach: [
             'Boards grow because adding is cheap and removing feels risky. After an incident a number is added, after a new manager another, a new system supplies dozens for free and a regulator demands a few. Each number had a good reason at the moment it arrived. Nobody is given the job of making the whole smaller.',
-            'So a senior’s first question about an inherited board is not “what can go?” but “who is in charge of the board as a whole?” Usually the answer is: nobody. Agree that first, with a name and a limit on the number of numbers. Without that agreement the board grows back after your cleanup.',
+            'So a senior’s first question about an inherited board is not “what can go?” but “who is in charge of the board as a whole?” Usually the answer is: nobody. First agree who is board manager: one name, who also guards the limit on the number of numbers. Without that agreement the board grows back after your cleanup.',
           ],
           why: [
             'Adding costs nothing and gives a feeling of control, removing can turn into a missed warning. That difference in risk keeps pushing a board in one direction.',
@@ -396,7 +420,7 @@ export default {
           id: 'question',
           title: 'The question for each number',
           teach: [
-            'Ask this about every number: “When this number went red last time, what did someone do?” If the owner names an action with a name, the number steers and stays. If they say it was discussed, it is a reporting number: it keeps people informed but steers nothing. If nobody knows, it is a candidate to drop.',
+            'Ask the pruning question about every number: “When this number went red last time, what did someone do?” If the owner names an action with a name, the number steers and stays. If they say it was discussed, it is a reporting number: it keeps people informed but steers nothing. If nobody knows, it is a candidate to drop.',
             'A second question helps when the first answer stays vague: “Who would notice if this number were gone tomorrow?” A name means someone uses it and you speak to that person beforehand. No name means it can go. Ask both without judgement: it is about the number, not the owner, and an honest “I don’t know” is a useful answer.',
           ],
           why: [
@@ -431,7 +455,7 @@ export default {
           title: 'Pruning without a fight',
           teach: [
             'A workable order. Sort each number with the question and the three tests. Talk to each owner separately. Put the proposal to whoever decides about the board. Move relocated numbers to the report for a while, for example a quarter: one sensible approach, not a rule. Then drop what nobody asked for. Record what left and why, so a number can come back with a reason.',
-            'That way you lose nobody on the way. That period is a test: if nobody asks for it in that time, it was a reporting number without a reader. What a regulator demands stays in the report, however small the board becomes. Make sure those numbers keep the definition and source that belong to them.',
+            'That way you lose nobody on the way. That period is a quarter trial: if nobody asks for it in that time, it was a reporting number without a reader. What a regulator demands stays in the report, however small the board becomes. Make sure those numbers keep the definition and source that belong to them.',
           ],
           why: [
             'Each step removes a reason for resistance: the question gives grounds, the conversation prevents the ambush and the quarter reduces the risk. Together they make the proposal hard to refuse.',
@@ -555,6 +579,18 @@ export default {
           'Uses the question about the last time it went red and talks to the owners separately beforehand',
           'Moves numbers to the report with a quarter trial instead of dropping them at once',
         ],
+        pushback: {
+          lines: [
+            '“Why a quarter in the report first? I want those numbers gone now.”',
+            '“Do not go and see every owner first. It takes weeks and everyone defends their own number.”',
+          ],
+          model: '“We can take them off the board right away. I would only stop measuring later: in the report you will notice whether anyone misses the number. The talks can be short. An owner who first hears it in the meeting will fight there, and that takes longer. The talks also show what is required.”',
+          rubric: [
+            'Separates taking a number off the board from stopping the measuring',
+            'Explains what a separate talk beforehand prevents',
+            'Holds on to the aim of a small board',
+          ],
+        },
       },
       sayIt: 'Explain to a department head in 60 seconds why you talk to each owner separately before you take numbers off a board.',
       terms: [
