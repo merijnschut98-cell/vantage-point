@@ -342,7 +342,7 @@ export default {
           id: 'spread',
           title: 'Waarom Italië meer betaalt',
           teach: [
-            'In 2025 betaalde Duitsland op tienjarig geld gemiddeld 2,6 procent, Nederland 2,8 en Italië 3,6. Het verschil met Duitsland heet de spread: een risicopremie.\n\nItalië had eind 2025 een schuld van 137 procent van het bbp, Duitsland 63. Italië gaf ook 3,8 procent van zijn bbp aan rente uit, tegen 1,1 voor Duitsland.\n\nSchuld is niet alles: Nederland heeft minder schuld dan Duitsland en betaalde toch iets meer. Ook hoe makkelijk een lening te verhandelen is, telt mee.',
+            'In 2025 betaalde Duitsland op tienjarig geld gemiddeld 2,6 procent, Nederland 2,8 en Italië 3,6. Het verschil met Duitsland heet de spread: een risicopremie.\n\nItalië had eind 2025 een schuld van 137 procent van het bbp, Duitsland 63. Italië gaf ook 3,8 procent van zijn bbp aan rente uit, tegen 1,1 voor Duitsland.\n\nSchuld is niet alles: Nederland heeft minder dan Duitsland en betaalde toch iets meer. Ook hoe makkelijk een lening te verhandelen is, telt mee.',
           ],
           why: ['Wie twijfelt of hij zijn geld terugziet, wil daar een vergoeding voor. Een hoge schuld en trage groei maken die twijfel groter.'],
           simpler: ['Aan een vriend met veel schulden leen je liever niet, of je wilt er iets extra voor terug. Zo kijkt een belegger naar een land.'],
