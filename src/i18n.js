@@ -31,6 +31,11 @@ const STRINGS = {
     voiceListen: 'Listen to your take',
     voiceCheckTitle: 'Check yourself',
     voiceStripLabel: (p, q) => `Your take: ${p} ${p === 1 ? 'phrase' : 'phrases'} and ${q} ${q === 1 ? 'pause' : 'pauses'}`,
+    voiceStopped: 'The recording stopped because the app went to the background or the microphone was taken. Nothing was kept. Start again.',
+    replyThey: 'The other person', replyYou: 'Your turn', replyHear: 'Hear it', replyStart: 'Start and answer', replyNext: 'Next line', replyEnd: 'Done',
+    replyAloud: 'Answer this out loud.', replyNow: 'Answer now, out loud.', replyWait: 'The phone is reading. Answer when it stops.', replyAnswered: 'Answered.',
+    voice_fact_before: (n, s) => `Answer ${n}: you started after ${s} ${s === '1' ? 'second' : 'seconds'}`,
+    voice_fact_beforeNone: (n) => `Answer ${n}: no clear start was heard`,
     voiceVsPrev: 'Compared with your earlier take', voiceVsBase: 'Compared with your baseline',
     voiceFirstTake: 'This is your first take. Next time you can compare.',
     voice_fact_pauses: (n, l) => `${n} ${n === 1 ? 'pause' : 'pauses'}${l ? `, ${l} of a second or more` : ''}`,
@@ -734,6 +739,11 @@ const STRINGS = {
     voiceListen: 'Luister naar je opname',
     voiceCheckTitle: 'Kijk jezelf na',
     voiceStripLabel: (p, q) => `Je opname: ${p} ${p === 1 ? 'zinsstuk' : 'zinsstukken'} en ${q} ${q === 1 ? 'pauze' : 'pauzes'}`,
+    voiceStopped: 'De opname is gestopt omdat de app naar de achtergrond ging of de microfoon werd overgenomen. Er is niets bewaard. Begin opnieuw.',
+    replyThey: 'De ander', replyYou: 'Jouw beurt', replyHear: 'Laat horen', replyStart: 'Start en antwoord', replyNext: 'Volgende zin', replyEnd: 'Klaar',
+    replyAloud: 'Antwoord hierop, hardop.', replyNow: 'Antwoord nu, hardop.', replyWait: 'De telefoon leest voor. Antwoord als hij stil is.', replyAnswered: 'Beantwoord.',
+    voice_fact_before: (n, s) => `Antwoord ${n}: je begon na ${s} ${s === '1' ? 'seconde' : 'seconden'}`,
+    voice_fact_beforeNone: (n) => `Antwoord ${n}: geen duidelijk begin gehoord`,
     voiceVsPrev: 'Vergeleken met je vorige opname', voiceVsBase: 'Vergeleken met je basislijn',
     voiceFirstTake: 'Dit is je eerste opname. Een volgende keer kun je vergelijken.',
     voice_fact_pauses: (n, l) => `${n} ${n === 1 ? 'pauze' : 'pauzes'}${l ? `, ${l} van een seconde of langer` : ''}`,
@@ -1410,7 +1420,7 @@ const STRINGS = {
 };
 
 const d = (n) => fmtNum(n, 'nl'); // nl templates: decimal comma
-const DECIMAL_KEYS = /^(pb_|weekFillers|challengeText$|lbHintPace$|voice_fact_(pace|phrases|pitch)$)/;
+const DECIMAL_KEYS = /^(pb_|weekFillers|challengeText$|lbHintPace$|voice_fact_(pace|phrases|pitch|before)$)/;
 
 export function translator(lang) {
   const table = STRINGS[lang] || STRINGS.en;
