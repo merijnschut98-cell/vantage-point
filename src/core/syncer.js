@@ -202,11 +202,12 @@ export const isStored = (state) => !!state.settings.syncPrint && state.settings.
 export function freshState(state, email, at) {
   const base = defaultState();
   const { lang, theme } = state.settings;
-  return { ...base, settings: { ...base.settings, lang, theme, syncEmail: email, syncOwner: email, syncOn: email !== '', handed: at, leftovers: { at, all: email === '' } } };
+  return { ...base, settings: { ...base.settings, lang, theme, syncEmail: email, syncOwner: email, syncOn: email !== '', handed: Math.max(at, handedOf(state) + 1), leftovers: { at, all: email === '' } } };
 }
 
 // Changes whenever the progress on the device changes hands: by a first sign-in, a switch, an "add" or an erase.
-export const handsOf = (state) => `${ownerOf(state)}|${(state.settings || {}).handed || 0}`;
+export const handedOf = (state) => { const at = (state.settings || {}).handed; return Number.isSafeInteger(at) && at > 0 ? at : 0; };
+export const handsOf = (state) => `${ownerOf(state)}|${handedOf(state)}`;
 
 // Progress set aside for someone else, until it is back with its owner.
 const KEPT = `${KEY}:kept:`;
@@ -254,6 +255,8 @@ export function removeLeftovers(store, all) {
 export function createAccounts({ store, getState, write, cloud, syncer, sync, recordings, askWhose, confirmAccount, say = () => {}, restart = () => {}, now = Date.now, wait = (ms) => new Promise((r) => { setTimeout(r, ms); }) }) {
   let closing = false;
   let asking = null;
+  // Later than every earlier change of hands, also when the clock was set back.
+  const stamp = () => Math.max(now(), handedOf(getState()) + 1);
   const set = (patch) => { const s = getState(); return write({ ...s, settings: { ...s.settings, ...patch } }); };
 
   // Progress set aside for the present owner comes back. Written first, removed after.
@@ -273,7 +276,7 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
     const s = getState();
     const { syncPending, ...ui } = s.ui || {};
     const print = ownerOf(s) === email ? s.settings.syncPrint : '';
-    if (!write({ ...s, ui, settings: { ...s.settings, syncEmail: email, syncOwner: email, syncPrint: print || '', syncOn: on } })) return false;
+    if (!write({ ...s, ui, settings: { ...s.settings, syncEmail: email, syncOwner: email, syncPrint: print || '', syncOn: on, ...(ownerOf(s) === email ? {} : { handed: stamp() }) } })) return false;
     adopt();
     return true;
   }
@@ -377,7 +380,7 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
     },
     // Progress from before any sign-in: the next account that signs in gets it, unless someone says it is not theirs.
     unclaimed: () => ownerOf(getState()) === '' && hasProgress(getState()),
-    notMine: () => set({ syncOwner: UNKNOWN }),
+    notMine: () => set({ syncOwner: UNKNOWN, handed: stamp() }),
     // Sync is off, and the progress of this address is still on the screen of whoever holds the device.
     staying() {
       const s = getState();

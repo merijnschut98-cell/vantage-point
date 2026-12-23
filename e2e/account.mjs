@@ -408,6 +408,26 @@ export const accountSections = [
     }
   }),
 
+  section('two tabs: a save while the other tab is loading again does not take the owner away', async ({ go, check, base }) => {
+    const A = 'a@example.com'; const B = 'b@example.com';
+    const page = await go({ state: { ...stateOf({ syncOn: false }), events: [{ id: 'e1', date: '2026-12-24', type: 'other', text: 'Salary talk', reflection: null }] } });
+    const tab = await page.context().newPage();
+    await tab.goto(base); await tab.waitForFunction(() => window.__app);
+    await tab.evaluate(() => { addEventListener('storage', () => setTimeout(() => window.__app.updateSettings({ reviewCap: 40 }), 0)); });
+    const signIn = async (email) => {
+      await settings(page);
+      await page.locator('.sync-card input[type=email]').fill(email);
+      await page.locator('.sync-card [data-role="send"]').click();
+      await page.locator('.sync-card [data-role="code"]').fill('123456');
+      await page.locator('.sync-card [data-role="verify"]').click();
+    };
+    await signIn(A); await page.waitForTimeout(2500); await tab.close();
+    if (await page.evaluate(() => window.__app.state.settings.syncOn)) { await page.evaluate(() => window.__app.accounts.turnOff()); await page.waitForTimeout(500); }
+    await signIn(B); await page.waitForTimeout(1500);
+    const rows = await page.evaluate(() => JSON.parse(localStorage.getItem('__rows')));
+    check(!JSON.stringify(rows[B] || null).includes('Salary'), 'the row of B holds progress of A');
+  }),
+
   section('a long address: the title of the question stays on the sheet', async ({ go, check }) => {
     const A = 'anna.verylongname@example.com';
     const page = await go({ state: stateOf({ syncOwner: A, syncEmail: A }) });

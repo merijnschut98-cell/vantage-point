@@ -33,7 +33,7 @@ import { loadModule } from './content/courses/index.js';
 import { commitPlanDraft, newPlanId, withEnglish } from './core/course.js';
 import { backfillFlair, afterSync } from './core/flair.js';
 import { createCloud } from './core/cloud.js';
-import { createSyncer, createAccounts, ownerOf, handsOf, authReturn } from './core/syncer.js';
+import { createSyncer, createAccounts, ownerOf, handsOf, handedOf, authReturn } from './core/syncer.js';
 import { recordings } from './core/recordings.js';
 import { confirmAccount, askWhose } from './ui/accountconfirm.js';
 import { homeSubject } from './core/today.js';
@@ -150,13 +150,14 @@ export const app = {
 
   // Keeps the state here and on the device; false when the device could not store it.
   write(next) {
+    if (this.stale) return false;
     this.state = next;
     writeMeta(next);
     return save(storage, next);
   },
   setState(next, fromSync = false) {
     // Another person has taken over and the page is about to load again: this screen still holds the previous one.
-    if (this.accounts.closing) return;
+    if (this.accounts.closing || this.stale) return;
     this.write(next);
     // Signed-in devices push their changes a few seconds later.
     if (!fromSync && this.syncer && next.settings.syncOn) this.syncer.changed();
@@ -241,7 +242,7 @@ export const app = {
     if (res.ok) {
       const next = load(storage);
       const { leftovers, ...settings } = next.settings; // a backup never starts a clean-up here
-      this.write({ ...next, settings });
+      this.write({ ...next, settings: { ...settings, handed: Math.max(Date.now(), handedOf(this.state) + 1) } });
       this.accounts.boot();
       document.documentElement.lang = this.lang;
       this.applyTheme();
@@ -336,7 +337,7 @@ export const app = {
   },
 
   go(screen, params = {}) {
-    if (this.accounts.closing) return;
+    if (this.accounts.closing || this.stale) return;
     [screen, params] = legacyRoute(screen, params); // an old 'check' link lands on the module screen
     if (this.updateReady && screen === 'home') {
       // Let the screen being left save first (a lesson's plan), then load the new version.
@@ -393,8 +394,15 @@ writeMeta(app.state);
 // Another tab signed in, changed hands or erased everything: this one still holds the old state, and its next save
 // would bring that back, without the owner. Then it loads again. True when it does.
 function takenOver(text) {
+  if (app.stale) return true;
   if (!text || app.accounts.closing) return false;
-  try { if (handsOf(JSON.parse(text)) === handsOf(app.state)) return false; } catch { return false; }
+  try {
+    const other = JSON.parse(text);
+    if (handsOf(other) === handsOf(app.state)) return false;
+    // An older tab wrote over a newer change of hands: put that back, the older tab then loads again.
+    if (handedOf(other) < handedOf(app.state)) { app.write(app.state); return false; }
+  } catch { return false; }
+  app.stale = true; // this page runs on until the new one is there, and may not save any more
   location.reload();
   return true;
 }

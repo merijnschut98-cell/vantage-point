@@ -1,6 +1,7 @@
 // Two people, one phone (I3): the real cloud layer, syncer, merge and storage over a stand-in server with a row per
 // account. "Reload" builds everything again from what is in the storage, as a closed app does.
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createCloud } from '../src/core/cloud.js';
 import { createSyncer, createAccounts, ownerOf, printOf, handsOf, hasProgress, isStored, listKept, UNKNOWN } from '../src/core/syncer.js';
@@ -500,4 +501,29 @@ test('recordings that could not be cleared: tried again at the next start, and t
   assert.equal(w.store.getItem('sb-x-auth-token'), B);
   assert.equal(w.app.state.settings.leftovers, undefined);
   assert.equal((await w.recordings.list()).length, 0);
+});
+
+test('every change of hands is later than the one before, also with the clock set back', async () => {
+  const w = world({ state: stateA({ handed: 9000 }), rows: { [B]: rowB() } });
+  let last = 9000;
+  const later = (what) => { const at = load(w.store).settings.handed; assert.ok(at > last, `${what}: ${at} > ${last}`); last = at; };
+  w.accounts.notMine(); later('not mine');
+  await w.signIn(B); later('switch');
+  await w.accounts.turnOff();
+  await w.signIn(B);
+  assert.equal(load(w.store).settings.handed, last, 'the same person again is no change of hands');
+  w.answer = 'add';
+  await w.accounts.turnOff();
+  await w.signIn(A); later('add');
+});
+
+// app.js cannot be loaded here: its wiring is read as text.
+test('app.js wires the guards of a shared device', () => {
+  const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+  assert.equal(app.split('if (this.accounts.closing || this.stale) return;').length, 3);
+  assert.match(app, /write\(next\) \{\s+if \(this\.stale\) return false;/);
+  assert.match(app, /if \(app\.stale\) return true;/);
+  assert.match(app, /if \(handedOf\(other\) < handedOf\(app\.state\)\) \{ app\.write\(app\.state\); return false; \}/);
+  assert.match(app, /app\.stale = true;[^\n]*\n\s+location\.reload\(\);/);
+  assert.match(app, /handed: Math\.max\(Date\.now\(\), handedOf\(this\.state\) \+ 1\)/);
 });
