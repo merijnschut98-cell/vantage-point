@@ -2,10 +2,12 @@
 // the choices colour. Pure: no DOM, no storage. Every function takes the case file and a run.
 //
 // A run, and the whole saved record of a half-finished one, is
-//   { s: <seed, 0 to 2^32 - 1>, p: 'a.ab.d' }
+//   { s: <seed, 0 to 2^32 - 1>, v: <version of the case>, n: <which play this is, 1 for the first>, p: 'a.ab.d' }
 // s fixes the order in which the options are shown, so a reload shows the same order. p holds one segment per
 // answered step, in step order: the option id, or for an ask step the picked ids in alphabetical order. The
-// step he is at is the number of segments. At most 40 bytes as JSON, so it is cheap to sync (design 9.4: it is
+// step he is at is the number of segments. v must equal the `v` of the case file: a rewritten step can keep its
+// letters, and then an old pick would stand for something he never chose. n tells a stale half run on another
+// device from a new one (mergeRuns). At most 60 bytes as JSON, so it is cheap to sync (design 9.4: it is
 // the `progress` of state.courses[subject].cases[caseId]). Everything else is worked out from the case file.
 // A stored record is untrusted: cleanRun() checks its shape without loading a case (for load() and sync),
 // readRun() also checks it against the case. Stored strings are only ever compared with option ids.
@@ -28,17 +30,33 @@ export const TIER_LABELS = {
 };
 
 const MAX_SEED = 2 ** 32 - 1;
+const MAX_COUNT = 9999;
 const PICKS_SHAPE = /^(?:[a-z]{1,5}(?:\.[a-z]{1,5}){0,5})?$/;
 
-export const startRun = (seed) => ({ s: Number.isFinite(seed) ? seed >>> 0 : 0, p: '' });
+// A new run of a case that was finished `plays` times before.
+export const startRun = (c, seed, plays = 0) => ({ s: Number.isFinite(seed) ? seed >>> 0 : 0, v: c.v, n: plays + 1, p: '' });
+
+const count = (x) => Number.isInteger(x) && x >= 1 && x <= MAX_COUNT;
 
 export function cleanRun(raw) {
   if (!raw || typeof raw !== 'object' || Object.getPrototypeOf(raw) !== Object.prototype) return null;
-  if (!Object.hasOwn(raw, 's') || !Object.hasOwn(raw, 'p')) return null;
-  const { s, p } = raw;
-  if (!Number.isInteger(s) || s < 0 || s > MAX_SEED) return null;
+  if (!['s', 'v', 'n', 'p'].every((k) => Object.hasOwn(raw, k))) return null;
+  const { s, v, n, p } = raw;
+  if (!Number.isInteger(s) || s < 0 || s > MAX_SEED || !count(v) || !count(n)) return null;
   if (typeof p !== 'string' || p.length > 40 || !PICKS_SHAPE.test(p)) return null;
-  return { s, p };
+  return { s, v, n, p };
+}
+
+// The half-finished run to keep when two devices meet. `plays` is the merged number of finished plays. Only the
+// run of the next play counts: any other belongs to a play that is finished already, or to a damaged record. Of two,
+// the one of the newer case version, then the one further on, then a fixed choice, so either order gives the same.
+export function mergeRuns(a, b, plays) {
+  const rank = (r) => [r.v, r.p ? r.p.split('.').length : 0, r.s, r.p];
+  return [cleanRun(a), cleanRun(b)].filter((r) => r && r.n === plays + 1).sort((x, y) => {
+    const [p, q] = [rank(x), rank(y)];
+    const i = p.findIndex((v, k) => v !== q[k]);
+    return i < 0 ? 0 : p[i] > q[i] ? -1 : 1;
+  })[0] || null;
 }
 
 // The ids a step takes, in stored order, or null when the pick does not fit the step.
@@ -49,12 +67,12 @@ function fit(step, picked) {
   return ids.every((id) => step.options.some((o) => o.id === id)) ? [...ids].sort() : null;
 }
 
-// The answered steps of a run. A segment that does not fit its step (a changed case, a damaged record) ends the
-// list there.
+// The answered steps of a run. A segment that does not fit its step (a damaged record) ends the list there; a run
+// of another version of the case has none.
 function answered(c, run) {
   const clean = cleanRun(run);
   const out = [];
-  const parts = clean && clean.p ? clean.p.split('.') : [];
+  const parts = clean && clean.v === c.v && clean.p ? clean.p.split('.') : [];
   for (let i = 0; i < parts.length && i < c.steps.length; i++) {
     const step = c.steps[i];
     const ids = fit(step, parts[i].split(''));
@@ -64,26 +82,29 @@ function answered(c, run) {
   return out;
 }
 
-const pack = (s, list) => ({ s, p: list.map((a) => a.ids.join('')).join('.') });
+const pack = ({ s, v, n }, list) => ({ s, v, n, p: list.map((a) => a.ids.join('')).join('.') });
 
-// A stored record checked against its case, or null when it is no record at all.
+// A stored record checked against its case, or null when it is no record or belongs to another version of the case.
+// When cleanRun(raw) is not null and this is, the case has changed: say so and offer to start again.
 export function readRun(c, raw) {
   const clean = cleanRun(raw);
-  return clean && pack(clean.s, answered(c, clean));
+  return clean && clean.v === c.v ? pack(clean, answered(c, clean)) : null;
 }
 
 export const picksOf = (c, run) => Object.fromEntries(answered(c, run).map((a) => [a.step.id, a.ids]));
 export const currentStep = (c, run) => c.steps[answered(c, run).length] || null;
 export const isDone = (c, run) => answered(c, run).length === c.steps.length;
 
-// Answers the current step. Anything that does not fit (another step, a second tap, a wrong number of picks)
-// returns the run unchanged.
+// Answers the current step. Anything that does not fit (another step, a second tap, a wrong number of picks, a
+// run of another version) returns the run unchanged.
 export function choose(c, run, stepId, picked) {
+  const clean = readRun(c, run);
+  if (!clean) return run;
   const list = answered(c, run);
   const step = c.steps[list.length];
   if (!step || step.id !== stepId) return run;
   const ids = fit(step, picked);
-  return ids ? pack(cleanRun(run)?.s ?? 0, [...list, { ids }]) : run;
+  return ids ? pack(clean, [...list, { ids }]) : run;
 }
 
 const flagSet = (list) => new Set(list.flatMap((a) => a.chosen.flatMap((o) => o.sets || [])));
@@ -124,8 +145,13 @@ export function optionOrder(c, run, stepId) {
   return out;
 }
 
-// What one step card shows: the current step, or an answered one to look back at (with `picked`). `after` is
-// what followed the step before: its `then` line, or for an ask step the answers. Null for a later step.
+// The answers of an ask step, each with its question: "Yes, of course." says nothing without it.
+const answersOf = (a, flags) => a.chosen.map((o) => ({ text: o.text, answer: [o.answer, ...linesFor(o.if, flags)].join(' ') }));
+
+// What one step card shows, and nothing that tells how good an option is (tier, reason, what follows).
+// It is: the current step, or an answered one to look back at (with `picked`). `after` is
+// what followed the step before: its `then` line, or for an ask step the questions with their answers. Null for a
+// later step.
 export function stepView(c, run, stepId) {
   const list = answered(c, run);
   const index = stepId === undefined ? list.length : c.steps.findIndex((x) => x.id === stepId);
@@ -134,14 +160,14 @@ export function stepView(c, run, stepId) {
   const prev = list[index - 1];
   const flags = flagSet(list.slice(0, index));
   return {
-    step,
+    step: { id: step.id, kind: step.kind, pick: step.kind === 'ask' ? step.pick : 1, scene: step.scene, said: step.said || [], q: step.q },
     index,
     total: c.steps.length,
     after: !prev ? null : prev.step.kind === 'ask'
-      ? { answers: prev.chosen.map((o) => [o.answer, ...linesFor(o.if, flagSet(list.slice(0, index - 1)))].join(' ')) }
+      ? { answers: answersOf(prev, flagSet(list.slice(0, index - 1))) }
       : { then: prev.chosen[0].then },
     ifLines: linesFor(step.if, flags),
-    options: optionOrder(c, run, step.id),
+    options: optionOrder(c, run, step.id).map((o) => ({ id: o.id, text: o.text })),
     picked: list[index] ? list[index].ids : null,
   };
 }
@@ -181,14 +207,16 @@ export function scoreCase(c, run) {
 }
 
 // The ending of a finished run, or null. The case file lists the variants harmful first; the first two whose
-// flag is set are told, the others are `hidden`, each with the step whose choice caused it (for the review).
+// flag is set are told, the earlier one in time first (`month`, counted from the story); the others are `hidden`,
+// each with the step whose choice caused it (for the review).
 export function endingOf(c, run) {
   const list = answered(c, run);
   if (list.length !== c.steps.length) return null;
   const flags = flagSet(list);
-  const all = c.ending.variants.filter((v) => flags.has(v.flag)).map((v) => ({ flag: v.flag, text: v.text }));
-  const shown = all.slice(0, MAX_ENDINGS);
-  const hidden = all.slice(MAX_ENDINGS).map((v) => ({ ...v, stepId: list.find((a) => flagSet([a]).has(v.flag)).step.id }));
+  const all = c.ending.variants.filter((v) => flags.has(v.flag)).map((v) => ({ flag: v.flag, month: v.month, text: v.text }));
+  const plain = ({ flag, text }) => ({ flag, text });
+  const shown = all.slice(0, MAX_ENDINGS).sort((a, b) => a.month - b.month).map(plain);
+  const hidden = all.slice(MAX_ENDINGS).map((v) => ({ ...plain(v), stepId: list.find((a) => flagSet([a]).has(v.flag)).step.id }));
   const last = list[list.length - 1];
   const ask = last.step.kind === 'ask';
   return {
@@ -196,7 +224,7 @@ export function endingOf(c, run) {
     hidden,
     texts: shown.length ? shown.map((v) => v.text) : [c.ending.default],
     lastThen: ask ? null : last.chosen[0].then,
-    lastAnswers: ask ? last.chosen.map((o) => [o.answer, ...linesFor(o.if, flagSet(list.slice(0, -1)))].join(' ')) : [],
+    lastAnswers: ask ? answersOf(last, flagSet(list.slice(0, -1))) : [],
   };
 }
 

@@ -1,5 +1,7 @@
 // The hard cases. Not in the first screen: a screen that needs them imports this file, and each case file is
 // loaded when it is opened. `anchor` is the module that must be finished before the case opens (design 4.2).
+// These files are the source: edit a case here, and write a new one here on its own branch. The folder of the case in
+// docs/superpowers/content/drafts/cases/ holds only its truth table, sources and played paths.
 export const CASES = [
   { id: 'eng.case.pomphuis', subject: 'eng', field: 'eng.field.run', anchor: 'eng.quality',
     title: { nl: 'Lekkende pomphuizen', en: 'Leaking pump housings' }, minutes: 10 },

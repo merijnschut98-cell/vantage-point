@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  startRun, choose, cleanRun, readRun, picksOf, currentStep, isDone, flagsOf, optionOrder, stepView,
+  startRun, choose, cleanRun, readRun, mergeRuns, picksOf, currentStep, isDone, flagsOf, optionOrder, stepView,
   dossierOf, scoreStep, scoreCase, bandOf, endingOf, reviewOf, takeawayLinks, caseOpen, caseXp, MAX_ENDINGS,
 } from '../src/core/cases.js';
 import { CASES, loadCase } from '../src/content/cases/index.js';
@@ -15,29 +15,31 @@ const change = await load('pm.case.omstellen');
 const combos = (list, n) => (n === 0 ? [[]] : list.flatMap((x, i) => combos(list.slice(i + 1), n - 1).map((r) => [x, ...r])));
 const picksFor = (s) => (s.kind === 'ask' ? combos(s.options.map((o) => o.id), s.pick) : s.options.map((o) => [o.id]));
 // Plays the picks ('a' or 'ab' per step) from the start.
-const play = (c, picks, seed = 1) => c.steps.reduce((run, s, i) => (picks[i] ? choose(c, run, s.id, picks[i].split('')) : run), startRun(seed));
+const play = (c, picks, seed = 1) => c.steps.reduce((run, s, i) => (picks[i] ? choose(c, run, s.id, picks[i].split('')) : run), startRun(c, seed));
 const opt = (c, stepId, id) => c.steps.find((s) => s.id === stepId).options.find((o) => o.id === id);
 
 // A small case to test one rule at a time.
 const mini = () => ({
   id: 'x.case.mini',
+  v: 1,
   steps: [
     { id: 's1', kind: 'choose', options: [{ id: 'a', tier: 'best', then: 't', sets: [] }, { id: 'b', tier: 'harm', then: 't', sets: ['f1', 'f2', 'f3'] }] },
     ...['s2', 's3', 's4'].map((id) => ({ id, kind: 'choose', options: [{ id: 'a', tier: 'best', then: 't' }, { id: 'b', tier: 'ok', then: 't' }] })),
     { id: 's5', kind: 'ask', pick: 2, options: [{ id: 'a', tier: 'best', answer: 'A', if: { f1: 'extra' } }, { id: 'b', tier: 'risky', answer: 'B' }, { id: 'c', tier: 'ok', answer: 'C' }] },
   ],
-  ending: { variants: [{ flag: 'f1', text: 'one' }, { flag: 'f2', text: 'two' }, { flag: 'f3', text: 'three' }], default: 'fine' },
+  ending: { variants: [{ flag: 'f1', month: 6, text: 'one' }, { flag: 'f2', month: 1, text: 'two' }, { flag: 'f3', month: 1, text: 'three' }], default: 'fine' },
 });
 
 test('a new run is a seed and no picks', () => {
-  assert.deepEqual(startRun(5), { s: 5, p: '' });
-  assert.deepEqual(startRun(-1), { s: 4294967295, p: '' });
-  assert.deepEqual(startRun(NaN), { s: 0, p: '' });
+  assert.deepEqual(startRun(pump, 5), { s: 5, v: 1, n: 1, p: '' });
+  assert.equal(startRun(pump, -1).s, 4294967295);
+  assert.equal(startRun(pump, NaN).s, 0);
+  assert.equal(startRun(pump, 1, 2).n, 3, 'the third play');
 });
 
 test('choose appends one step at a time and ignores what does not fit', () => {
   const c = mini();
-  let run = startRun(1);
+  let run = startRun(pump, 1);
   assert.equal(currentStep(c, run).id, 's1');
   assert.equal(choose(c, run, 's2', 'a'), run, 'not the current step');
   assert.equal(choose(c, run, 's1', 'z'), run, 'unknown option');
@@ -45,7 +47,7 @@ test('choose appends one step at a time and ignores what does not fit', () => {
   assert.equal(choose(c, run, 's1', []), run);
   assert.equal(choose(c, run, 's1', null), run);
   run = choose(c, run, 's1', 'a');
-  assert.deepEqual(run, { s: 1, p: 'a' });
+  assert.deepEqual(run, { s: 1, v: 1, n: 1, p: 'a' });
   assert.equal(choose(c, run, 's1', 'b'), run, 'a double tap changes nothing');
   run = play(c, ['a', 'a', 'a', 'a']);
   assert.equal(choose(c, run, 's5', 'a'), run, 'ask takes two');
@@ -78,19 +80,19 @@ test('scoring: tiers to points, the ask mean, the bands at 65 and 85 percent', (
 
 test('flags come from the picks, and only from earlier steps for a step', () => {
   const c = mini();
-  assert.deepEqual(flagsOf(c, startRun(1)), []);
+  assert.deepEqual(flagsOf(c, startRun(pump, 1)), []);
   const run = play(c, ['b']);
   assert.deepEqual(flagsOf(c, run), ['f1', 'f2', 'f3']);
   assert.deepEqual(flagsOf(c, run, 's1'), []);
 });
 
-test('endings: default, at most two in file order, the rest named with the step that caused it', () => {
+test('endings: default, at most two, the first of the file, the rest named with the step that caused it', () => {
   const c = mini();
   const good = endingOf(c, play(c, ['a', 'a', 'a', 'a', 'ab']));
-  assert.deepEqual(good, { shown: [], hidden: [], texts: ['fine'], lastThen: null, lastAnswers: ['A', 'B'] });
+  assert.deepEqual(good, { shown: [], hidden: [], texts: ['fine'], lastThen: null, lastAnswers: [{ text: undefined, answer: 'A' }, { text: undefined, answer: 'B' }] });
   const bad = endingOf(c, play(c, ['b', 'a', 'a', 'a', 'ab']));
   assert.equal(MAX_ENDINGS, 2);
-  assert.deepEqual(bad.texts, ['one', 'two']);
+  assert.deepEqual(bad.texts, ['two', 'one'], 'the first two of the file, told in the order of time');
   assert.deepEqual(bad.hidden, [{ flag: 'f3', text: 'three', stepId: 's1' }]);
   assert.equal(endingOf(c, play(c, ['b'])), null);
 });
@@ -110,9 +112,9 @@ test('the step view shows the reaction to the previous choice and the if lines t
   assert.deepEqual(stepView(pump, play(pump, ['a', 'ab', 'a']), 's4').ifLines, []);
   const third = stepView(pump, play(pump, ['a', 'ab']));
   assert.equal(third.step.id, 's3');
-  assert.deepEqual(third.after, { answers: [opt(pump, 's2', 'a').answer, opt(pump, 's2', 'b').answer] });
-  assert.equal(stepView(pump, startRun(1)).after, null);
-  assert.equal(stepView(pump, startRun(1), 's4'), null, 'a later step cannot be looked at');
+  assert.deepEqual(third.after, { answers: ['a', 'b'].map((id) => ({ text: opt(pump, 's2', id).text, answer: opt(pump, 's2', id).answer })) });
+  assert.equal(stepView(pump, startRun(pump, 1)).after, null);
+  assert.equal(stepView(pump, startRun(pump, 1), 's4'), null, 'a later step cannot be looked at');
   const back = stepView(pump, play(pump, ['b', 'ab']), 's1');
   assert.deepEqual(back.picked, ['b']);
 });
@@ -120,53 +122,104 @@ test('the step view shows the reaction to the previous choice and the if lines t
 test('the same seed gives the same order, another seed can give another', () => {
   const ids = (run, s) => optionOrder(pump, run, s).map((o) => o.id).join('');
   for (const s of pump.steps) {
-    assert.equal(ids(startRun(42), s.id), ids(readRun(pump, JSON.parse(JSON.stringify(startRun(42)))), s.id));
-    assert.equal([...ids(startRun(42), s.id)].sort().join(''), s.options.map((o) => o.id).sort().join(''));
+    assert.equal(ids(startRun(pump, 42), s.id), ids(readRun(pump, JSON.parse(JSON.stringify(startRun(pump, 42)))), s.id));
+    assert.equal([...ids(startRun(pump, 42), s.id)].sort().join(''), s.options.map((o) => o.id).sort().join(''));
   }
   const seen = new Set();
   const first = {};
   for (let seed = 0; seed < 600; seed++) {
-    const order = ids(startRun(seed), 's1');
+    const order = ids(startRun(pump, seed), 's1');
     seen.add(order);
     first[order[0]] = (first[order[0]] || 0) + 1;
   }
   assert.equal(seen.size, 24, 'every order of four options turns up');
   for (const n of Object.values(first)) assert.ok(n > 100 && n < 200, `first place is spread: ${JSON.stringify(first)}`);
-  assert.equal(optionOrder(pump, startRun(1), 'nope').length, 0);
+  assert.equal(optionOrder(pump, startRun(pump, 1), 'nope').length, 0);
 });
 
 test('resume: a half-finished run survives storage as a small record', () => {
   const half = play(pump, ['a', 'ab', 'd'], 3000000000);
   const text = JSON.stringify(half);
-  assert.equal(text, '{"s":3000000000,"p":"a.ab.d"}');
+  assert.equal(text, '{"s":3000000000,"v":1,"n":1,"p":"a.ab.d"}');
   const again = readRun(pump, JSON.parse(text));
   assert.deepEqual(again, half);
   assert.equal(currentStep(pump, again).id, 's4');
   const full = play(pump, ['a', 'ab', 'a', 'a', 'a', 'a'], 4294967295);
-  assert.ok(JSON.stringify(full).length <= 40, JSON.stringify(full));
+  assert.ok(JSON.stringify(full).length <= 60, JSON.stringify(full));
 });
 
 test('a damaged or tampered record is cleaned by shape', () => {
-  for (const bad of [null, undefined, 5, 'x', [], {}, { s: 'x', p: 'a' }, { s: -1, p: '' }, { s: 1.5, p: '' }, { s: 2 ** 32, p: '' }, { s: 1 }, { s: 1, p: 5 }, { s: 1, p: ['a'] }, { s: 1, p: 'A' }, { s: 1, p: '__proto__' }, { s: 1, p: 'a..b' }, { s: 1, p: 'a'.repeat(100000) }, JSON.parse('{"__proto__":{"s":1,"p":""}}'), Object.create({ s: 1, p: '' })]) {
+  const ok = { s: 1, v: 1, n: 1, p: 'a' };
+  assert.deepEqual(cleanRun(ok), ok);
+  const bads = [null, undefined, 5, 'x', [], {}, { s: 1, p: 'a' }, JSON.parse('{"__proto__":{"s":1,"v":1,"n":1,"p":""}}'), Object.create(ok),
+    ...['x', -1, 1.5, 2 ** 32, null, NaN].map((x) => ({ ...ok, s: x })),
+    ...['1', 0, -1, 1.5, 10000, Infinity, null].flatMap((x) => [{ ...ok, v: x }, { ...ok, n: x }]),
+    ...[5, ['a'], 'A', '__proto__', 'a..b', 'a.', 'a'.repeat(100000), 'a.a.a.a.a.a.a', 'a\n'].map((x) => ({ ...ok, p: x }))];
+  for (const bad of bads) {
     assert.equal(cleanRun(bad), null, String(JSON.stringify(bad)).slice(0, 60));
     assert.equal(readRun(pump, bad), null);
   }
-  const dirty = JSON.parse('{"s":7,"p":"a","__proto__":{"polluted":1},"constructor":2,"extra":"<img>"}');
+  const dirty = JSON.parse('{"s":7,"v":1,"n":1,"p":"a","__proto__":{"polluted":1},"constructor":2,"extra":"<img>"}');
   const clean = cleanRun(dirty);
-  assert.deepEqual(clean, { s: 7, p: 'a' });
-  assert.deepEqual(Object.keys(clean), ['s', 'p']);
+  assert.deepEqual(clean, { s: 7, v: 1, n: 1, p: 'a' });
+  assert.deepEqual(Object.keys(clean), ['s', 'v', 'n', 'p']);
   assert.equal(clean.polluted, undefined);
   assert.equal({}.polluted, undefined);
   // A pick the case does not know cuts the run off there; what came before is kept.
-  assert.deepEqual(readRun(pump, { s: 1, p: 'a.ab.z.a' }), { s: 1, p: 'a.ab' });
-  assert.deepEqual(readRun(pump, { s: 1, p: 'a.a' }), { s: 1, p: 'a' }, 'ask needs two');
-  assert.deepEqual(readRun(pump, { s: 1, p: 'a.aa' }), { s: 1, p: 'a' });
-  assert.deepEqual(readRun(pump, { s: 1, p: 'ab' }), { s: 1, p: '' });
-  assert.deepEqual(readRun(pump, { s: 1, p: 'a.ba' }), { s: 1, p: 'a.ab' });
-  assert.deepEqual(readRun(change, { s: 1, p: 'a.ab.a.a.a.a' }), { s: 1, p: 'a.ab.a.a.a' }, 'no more picks than steps');
+  const read = (c, picks) => readRun(c, { ...ok, p: picks }).p;
+  assert.equal(read(pump, 'a.ab.z.a'), 'a.ab');
+  assert.equal(read(pump, 'a.a'), 'a', 'ask needs two');
+  assert.equal(read(pump, 'a.aa'), 'a');
+  assert.equal(read(pump, 'ab'), '');
+  assert.equal(read(pump, 'a.ba'), 'a.ab');
+  assert.equal(read(change, 'a.ab.a.a.a.a'), 'a.ab.a.a.a', 'no more picks than steps');
   // The core never trusts a run it is handed, either.
-  assert.equal(isDone(pump, { s: 1, p: 'zzz' }), false);
+  assert.equal(isDone(pump, { ...ok, p: 'zzz' }), false);
   assert.equal(currentStep(pump, null).id, 's1');
+});
+
+test('a run of another version of the case is not read, played on or scored', () => {
+  const run = play(pump, ['a', 'ab', 'a', 'a', 'a', 'a']);
+  for (const v of [2, 7]) {
+    const later = { ...pump, v };
+    assert.equal(readRun(later, run), null);
+    assert.notEqual(cleanRun(run), null, 'so the screen can tell a changed case from no run');
+    assert.equal(choose(later, run, 's1', 'b'), run);
+    assert.equal(scoreCase(later, run), null);
+    assert.deepEqual(flagsOf(later, run), []);
+  }
+});
+
+test('two devices: the merged half run is the same in any order, and a finished play never comes back', () => {
+  const r = (p, more) => ({ s: 1, v: 1, n: 1, p, ...more });
+  assert.deepEqual(mergeRuns(r('a.ab'), r('a'), 0), r('a.ab'), 'the same run, played on');
+  assert.deepEqual(mergeRuns(r('a.ab', { s: 9 }), r('b.cd.a'), 0), r('b.cd.a'), 'two runs: the one further on');
+  assert.deepEqual(mergeRuns(r('a.ab.a.a'), r('b', { v: 2 }), 0), r('b', { v: 2 }), 'a newer version of the case');
+  assert.equal(mergeRuns(r('a.ab'), null, 1), null, 'finished on the other device');
+  assert.deepEqual(mergeRuns(r('a.ab.a'), r('b', { n: 2 }), 1), r('b', { n: 2 }), 'a replay beats the stale first run');
+  assert.equal(mergeRuns(r('a', { n: 9999 }), null, 0), null, 'a tampered count does not stay for ever');
+  assert.equal(mergeRuns({ s: 'x' }, '__proto__', 0), null);
+  const all = [null, r(''), r('a'), r('b'), r('a.ab', { s: 5 }), r('a.ab', { s: 6 }), r('c.de', { v: 2 }), r('a', { n: 2 }), { bad: 1 }];
+  for (const plays of [0, 1]) for (const a of all) {
+    assert.deepEqual(mergeRuns(a, a, plays), mergeRuns(a, null, plays));
+    for (const b of all) {
+      assert.deepEqual(mergeRuns(a, b, plays), mergeRuns(b, a, plays));
+      for (const c of all) assert.deepEqual(mergeRuns(mergeRuns(a, b, plays), c, plays), mergeRuns(a, mergeRuns(b, c, plays), plays));
+    }
+  }
+});
+
+test('the step card says nothing about how good an option is', () => {
+  for (const c of [pump, change]) {
+    let run = startRun(c, 3);
+    for (const s of c.steps) {
+      const view = stepView(c, run);
+      const text = JSON.stringify(view);
+      assert.doesNotMatch(text, /"(?:tier|why|sets|debrief)":/);
+      for (const o of s.options) for (const t of [o.why, o.then, o.answer].filter(Boolean)) assert.ok(!text.includes(JSON.stringify(t).slice(1, -1)), `${c.id} ${s.id}.${o.id}`);
+      run = choose(c, run, s.id, s.options.slice(0, view.step.pick).map((o) => o.id));
+    }
+  }
 });
 
 // Every path through a case: play it with choose(), and check the end.
@@ -185,7 +238,10 @@ function walk(c) {
       const e = endingOf(c, run);
       assert.ok(e.texts.length >= 1 && e.texts.length <= MAX_ENDINGS && e.texts.every((t) => t.trim()), run.p);
       const flagged = c.ending.variants.filter((v) => setSoFar.has(v.flag));
-      assert.deepEqual([...e.shown, ...e.hidden].map((v) => v.flag), flagged.map((v) => v.flag), run.p);
+      assert.deepEqual(new Set(e.shown.map((v) => v.flag)), new Set(flagged.slice(0, MAX_ENDINGS).map((v) => v.flag)), run.p);
+      assert.deepEqual(e.hidden.map((v) => v.flag), flagged.slice(MAX_ENDINGS).map((v) => v.flag), run.p);
+      const months = e.shown.map((v) => c.ending.variants.find((x) => x.flag === v.flag).month);
+      assert.deepEqual(months, [...months].sort((a, b) => a - b), run.p);
       if (!flagged.length) assert.deepEqual(e.texts, [c.ending.default]);
       for (const h of e.hidden) assert.ok(picksOf(c, run)[h.stepId].some((id) => opt(c, h.stepId, id).sets.includes(h.flag)));
       out.bands[r.band] = (out.bands[r.band] || 0) + 1;
@@ -194,7 +250,7 @@ function walk(c) {
     }
     const s = c.steps[i];
     const view = stepView(c, run);
-    assert.equal(view.step, s);
+    assert.equal(view.step.id, s.id);
     // No text variant refers to something that did not happen: its flag was set by an earlier pick.
     const lines = Object.entries(s.if || {}).filter(([f]) => setSoFar.has(f)).map(([, t]) => t);
     assert.deepEqual(view.ifLines, lines, run.p);
@@ -208,22 +264,19 @@ function walk(c) {
       rec(next, i + 1, new Set([...setSoFar, ...chosen.flatMap((o) => o.sets || [])]), harmed || chosen.some((o) => o.tier === 'harm'));
     }
   };
-  rec(startRun(1), 0, new Set(), false);
+  rec(startRun(c, 1), 0, new Set(), false);
   return out;
 }
 
-test('every path through the pump case ends well', () => {
-  const out = walk(pump);
-  assert.equal(out.paths, 10240);
+const PATHS = { 'eng.case.pomphuis': 10240, 'pm.case.omstellen': 2560 };
+for (const meta of CASES) test(`every path through ${meta.id} ends well`, async () => {
+  const out = walk(await loadCase(meta.id, 'nl'));
+  if (PATHS[meta.id]) assert.equal(out.paths, PATHS[meta.id]);
   assert.ok(out.bands.strong && out.bands.defensible && out.bands.learning, JSON.stringify(out.bands));
   assert.ok(out.endings.has('default'));
-});
-
-test('every path through the changeover case ends well', () => {
-  const out = walk(change);
-  assert.equal(out.paths, 2560);
-  assert.ok(out.bands.strong && out.bands.defensible && out.bands.learning, JSON.stringify(out.bands));
-  assert.ok(out.endings.has('default'));
+  // Picking at random must not usually look good: at most 3 in 100 strong, at most 1 in 3 better than "learning".
+  assert.ok(out.bands.strong < 0.03 * out.paths, JSON.stringify(out.bands));
+  assert.ok(out.bands.strong + out.bands.defensible < out.paths / 3, JSON.stringify(out.bands));
 });
 
 test('the review names every option, the pick, the debrief and the hidden endings under their step', () => {
@@ -245,7 +298,7 @@ test('the review names every option, the pick, the debrief and the hidden ending
   assert.equal(r.work, pump.debrief.work);
   assert.deepEqual(r.people.map((p) => p.name), pump.cast.map((p) => p.name));
   assert.equal(r.people[0].text, pump.debrief.people.ruud);
-  assert.equal(reviewOf(pump, startRun(1)), null);
+  assert.equal(reviewOf(pump, startRun(pump, 1)), null);
 });
 
 test('a takeaway link is open only for a lesson he has opened', () => {
@@ -276,7 +329,6 @@ test('XP: 30 for the first play, 10 more when strong, none for a replay', () => 
 });
 
 test('the case list loads each case in both languages and nothing else', async () => {
-  assert.deepEqual(CASES.map((c) => c.id), ['eng.case.pomphuis', 'pm.case.omstellen']);
   for (const meta of CASES) for (const lang of ['nl', 'en']) assert.equal((await loadCase(meta.id, lang)).title, meta.title[lang]);
   await assert.rejects(() => loadCase('__proto__', 'nl'));
   await assert.rejects(() => loadCase('../courses/index', 'nl'));

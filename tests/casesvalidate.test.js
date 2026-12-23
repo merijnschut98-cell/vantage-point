@@ -1,7 +1,7 @@
 // The hard case checks (design 5.3): each rule has a fixture that breaks it.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkCase, checkCaseParity, checkCaseList, caseProblems } from '../src/content/courses/validatecases.js';
+import { checkCase, checkCaseParity, checkCaseList, checkVersion, LOCKS, caseProblems } from '../src/content/courses/validatecases.js';
 import { CASES, loadCase } from '../src/content/cases/index.js';
 import { MODULES, FIELDS } from '../src/content/courses/index.js';
 
@@ -73,6 +73,35 @@ breaks('no option equals a lesson or bank text', (c) => { o(c, 's1', 'a').text =
 breaks('no step question equals one', (c) => { app.texts.add('wat zou jij hier nu voorstellen te doen'); s(c, 's1').q = 'Wat zou jij hier nu voorstellen te doen?'; }, /s1: question equals/);
 breaks('no markup', (c) => { o(c, 's1', 'a').then = '<b>x</b>'; }, /< or >/);
 
+breaks('a version', (c) => { delete c.v; }, /v undefined/);
+breaks('step ids that are safe', (c) => { s(c, 's1').id = 's.1'; }, /step id s\.1/);
+breaks('a harmful choice has its own ending', (c) => { c.ending.variants = c.ending.variants.filter((v) => v.flag !== 'oring'); }, /s4\.b: harmful, but without an ending/);
+breaks('a harmful question has its own ending too', (c) => { o(c, 's2', 'd').tier = 'harm'; }, /s2\.d: harmful, but without an ending/);
+breaks('each ending has a month', (c) => { delete c.ending.variants[0].month; }, /ending zwijg: month/);
+breaks('people have a name, a role and a wish', (c) => { delete c.cast[0].wants; }, /cast ruud: no wants/);
+breaks('a quote has a line', (c) => { s(c, 's1').said[0] = { who: 'lisa' }; }, /s1: empty quote/);
+breaks('a takeaway links to a lesson', (c) => { c.debrief.takeaways[0].lessons = []; }, /takeaway 1/);
+breaks('ask has a best question', (c) => { for (const x of s(c, 's2').options) x.tier = 'ok'; }, /s2: no best/);
+breaks('ask has a weak question', (c) => { for (const x of s(c, 's2').options) x.tier = 'best'; }, /s2: nothing risky/);
+breaks('sets is a list', (c) => { o(c, 's3', 'b').sets = 'traag'; }, /s3\.b: sets/);
+breaks('no unknown field, so a typing error is seen', (c) => { o(c, 's3', 'b').set = ['traag']; }, /s3\.b: unknown field set/);
+breaks('no draft marks left', (c) => { s(c, 's1').scene += ' [check]'; }, /draft mark/);
+breaks('no hidden characters', (c) => { o(c, 's1', 'a').then += '\u202e'; }, /hidden character/);
+breaks('no letter of an option in a text, they are shuffled', (c) => { o(c, 's1', 'a').why += ' Beter dan optie B.'; }, /names an option by its letter/);
+breaks('no reaction twice', (c) => { o(c, 's1', 'c').then = o(c, 's1', 'a').then; }, /s1\.a.*same|s1\.c.*same/);
+
+test('a changed option must be judged: raise v or not, and lock it again', () => {
+  const errs = [];
+  checkVersion(nl, LOCKS, errs);
+  assert.deepEqual(errs, []);
+  const run = (change, locks = LOCKS) => { const c = copy(nl); change(c); const e = []; checkVersion(c, locks, e); return e.join(); };
+  assert.match(run((c) => { o(c, 's1', 'a').text += ' Nu.'; }), /options changed.*raise v.*'1:[0-9a-z]+'/);
+  assert.match(run((c) => { o(c, 's1', 'a').tier = 'ok'; }), /options changed/);
+  assert.match(run((c) => { c.v = 2; }), /options changed|'2:/);
+  assert.equal(run((c) => { o(c, 's1', 'a').why += ' Meer uitleg.'; }), '', 'a reason may change freely');
+  assert.match(run(() => {}, {}), /no lock/);
+});
+
 test('warnings: a long step, and best the longest or first too often', () => {
   const long = errorsOf((c) => { s(c, 's1').scene = 'woord '.repeat(130); });
   assert.ok(long.warns.some((w) => /s1: step text \d+ words/.test(w)), JSON.stringify(long.warns));
@@ -100,4 +129,10 @@ test('the case list: field, anchor, subject and titles', () => {
   assert.match(run((l) => { l[0].subject = 'pm'; }), /subject/);
   assert.match(run((l) => { l[0].title.en = 'Other'; }), /title differs/);
   assert.match(run((l) => { l.push({ ...l[0] }); }), /listed twice/);
+  assert.match(run((l) => { l[0].anchor = 'eng.gridbasics'; }), /anchor eng\.gridbasics is not in field eng\.field\.run/);
+  assert.match(run((l) => { delete l[0].minutes; }), /minutes/);
+  const growing = MODULES.map((m) => (m.id === CASES[0].anchor ? { ...m, comingTopics: ['x'] } : m));
+  const errs = [];
+  checkCaseList(CASES, titles, errs, growing, FIELDS);
+  assert.match(errs.join(), /anchor eng\.quality is not complete, so the case never opens/);
 });

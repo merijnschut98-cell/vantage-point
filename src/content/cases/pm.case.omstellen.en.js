@@ -2,6 +2,7 @@
 // Truth table, sources and review: docs/superpowers/content/drafts/cases/pm.case.omstellen/.
 export default {
   id: 'pm.case.omstellen',
+  v: 1,
   title: 'The changeover project that stalls',
   opening: {
     scene: 'For the past eight weeks you, a Lean consultant, have been leading a changeover project at a plant in the south of the Netherlands that moulds plastic packaging, 180 people. The charter, signed by operations manager Hans: cut changeover time on line 4 from an average of 90 to 45 minutes in twelve weeks. The baseline is done: 92 minutes on average over 20 changeovers, from 70 to 140. Two of the last four workshops were cancelled. Hans stops you in the corridor.',
@@ -166,12 +167,12 @@ export default {
   ],
   ending: {
     variants: [
-      { flag: 'belofte', text: 'At the year-end close, "changeover time line 4" stands at 200,000 euros in Marloes\'s plan, still in red. Hans no longer brings it up.' },
-      { flag: 'omheen', text: 'The project gets finished, but for the next one Hans asks another firm. "I don\'t want people who go behind my back."' },
-      { flag: 'beste', text: 'Planning works with 50 minutes and overruns every week. "Those 50 minutes" becomes a canteen joke. From now on Peter asks for the raw figures first.' },
-      { flag: 'bas', text: 'Outside the morning shift it still takes about 55 minutes. Bas\'s people are back at 85. The Saturday shift simply carries on.' },
-      { flag: 'papier', text: 'In the quarterly report Peter writes "cannot be traced" next to your figure. From now on Marloes does not want to see a number that has not been past him.' },
-      { flag: 'charter', text: 'Hans signs off the project and thanks you politely. "Then I have my people back," he says. Nobody asks you about line 2, where changeovers take even longer.' },
+      { flag: 'belofte', month: 8, text: 'At the year-end close, "changeover time line 4" stands at 200,000 euros in Marloes\'s plan, still in red. Hans no longer brings it up.' },
+      { flag: 'omheen', month: 6, text: 'The project gets finished, but for the next one Hans asks another firm. "I don\'t want people who go behind my back."' },
+      { flag: 'beste', month: 2, text: 'Planning works with 50 minutes and overruns every week. "Those 50 minutes" becomes a canteen joke. From now on Peter asks for the raw figures first.' },
+      { flag: 'bas', month: 3, text: 'Outside the morning shift it still takes about 55 minutes. Bas\'s people are back at 85. The Saturday shift simply carries on.' },
+      { flag: 'papier', month: 4, text: 'In the quarterly report Peter writes "cannot be traced" next to your figure. From now on Marloes does not want to see a number that has not been past him.' },
+      { flag: 'charter', month: 1, text: 'Hans signs off the project and thanks you politely. "Then I have my people back," he says. Nobody asks you about line 2, where changeovers take even longer.' },
     ],
     default: 'In autumn Marloes drops the Saturday shift on line 4, for two months at first. The morning shift works with the new standard on its own. Hans asks if you would come and look at line 2.',
   },

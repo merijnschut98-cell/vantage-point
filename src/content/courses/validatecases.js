@@ -1,9 +1,34 @@
 // Checks for the hard cases in src/content/cases (design 2026-12-18, 5.3, and the review of the two pilots).
 // validate.js calls caseProblems(). Every message names the case, and the step and option where there is one.
 // caseProblems reads the files with node:fs; the app never loads this file.
+import { isComing, isRetiring, unfinished } from './index.js';
+
 const TIERS = ['best', 'ok', 'risky', 'harm'];
 const UNSAFE = ['__proto__', 'constructor', 'prototype'];
 const CARD = 90; // words on one phone card
+
+// The options of each case as they stood when `v` was last judged. A half-finished run keeps only letters, so a
+// changed option needs a decision: raise `v` in both files when a letter now stands for another choice (a run in
+// progress then starts again), leave it for a typing error. Either way put the value from the message here.
+export const LOCKS = {
+  'eng.case.pomphuis': '1:1cxiej5',
+  'pm.case.omstellen': '1:11j6nqy',
+};
+
+// The fields each part may have: a typing error such as `set` for `sets` would lose a consequence without a sound.
+const FIELDS_OF = {
+  case: ['id', 'v', 'title', 'opening', 'cast', 'steps', 'ending', 'debrief', 'sources'],
+  opening: ['scene', 'known', 'unknown'],
+  person: ['id', 'name', 'role', 'wants'],
+  step: ['id', 'kind', 'pick', 'if', 'scene', 'said', 'q', 'options'],
+  quote: ['who', 'line'],
+  choose: ['id', 'tier', 'sets', 'text', 'why', 'then'],
+  ask: ['id', 'tier', 'sets', 'if', 'text', 'why', 'answer'],
+  ending: ['variants', 'default'],
+  variant: ['flag', 'month', 'text'],
+  debrief: ['steps', 'split', 'unknowable', 'people', 'work', 'takeaways'],
+  takeaway: ['text', 'lessons'],
+};
 
 const words = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const norm = (s) => String(s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -23,11 +48,25 @@ export function checkCase(c, lang, app, errs, warns) {
   const variants = arr(c.ending?.variants);
   const debrief = c.debrief || {};
 
+  const known = (at, v, part) => keys(v).forEach((k) => { if (!FIELDS_OF[part].includes(k)) err(`${at ? `${at}: ` : ''}unknown field ${k}`); });
+
+  if (c.review) err('has review questions (dropped: nothing from a case comes back)');
+  else known('', c, 'case');
+  known('opening', opening, 'opening');
+  known('ending', c.ending, 'ending');
+  known('debrief', debrief, 'debrief');
+  if (!Number.isInteger(c.v) || c.v < 1 || c.v > 9999) err(`v ${c.v} is not a version number`);
   if (!str(c.title)) err('has no title');
   if (!str(opening.scene) || !arr(opening.known).length || !arr(opening.unknown).length) err('opening needs a scene, what is known and what is not');
   if (steps.length < 4 || steps.length > 6) err(`has ${steps.length} steps (4 to 6)`);
-  if (c.review) err('has review questions (dropped: nothing from a case comes back)');
   if (strings(c).some((t) => /[<>]/.test(t))) err('has a < or > in a text');
+  if (strings(c).some((t) => /[\p{Cc}\p{Cf}]/u.test(t))) err('has a hidden character in a text');
+  if (strings(c).some((t) => /\[[a-z]+\b[^\]]*\]|\b(?:TODO|TBD|XXX)\b/.test(t))) err('has a draft mark in a text');
+  if (strings(c).some((t) => /\b(?:optie|option|keuze|choice) [A-E]\b/.test(t))) err('names an option by its letter, and the options are shuffled');
+  for (const p of cast) {
+    known(`cast ${p.id}`, p, 'person');
+    for (const k of ['name', 'role', 'wants']) if (!str(p[k])) err(`cast ${p.id}: no ${k}`);
+  }
   const castIds = new Set(cast.map((p) => p.id));
   if (castIds.size < 3 || castIds.size > 5 || castIds.size !== cast.length) err('cast is not 3 to 5 people');
   card('opening scene', words(opening.scene));
@@ -38,6 +77,7 @@ export function checkCase(c, lang, app, errs, warns) {
   const set = new Set();
   const used = new Set(endingFlags);
   const stepIds = new Set();
+  const replies = new Map();
   let harmFree = 0;
   let bestFirst = 0;
   let bestLongest = 0;
@@ -51,10 +91,16 @@ export function checkCase(c, lang, app, errs, warns) {
     const options = arr(s.options);
     if (stepIds.has(s.id)) err(`${s.id}: duplicate step id`);
     stepIds.add(s.id);
+    if (!/^[a-z][a-z0-9]{0,9}$/.test(s.id) || UNSAFE.includes(s.id)) err(`step id ${s.id} is not simple`);
+    known(s.id, s, 'step');
     if (!str(s.scene) || !str(s.q)) err(`${s.id}: no scene or question`);
     if (new Set(options.map((o) => o.id)).size !== options.length) err(`${s.id}: duplicate option ids`);
     lines(s.id, s.if);
-    for (const q of arr(s.said)) if (!castIds.has(q.who)) err(`${s.id}: unknown cast id ${q.who}`);
+    for (const q of arr(s.said)) {
+      known(`${s.id} quote`, q, 'quote');
+      if (!castIds.has(q.who)) err(`${s.id}: unknown cast id ${q.who}`);
+      if (!str(q.line)) err(`${s.id}: empty quote`);
+    }
     const scene = [...Object.values(s.if || {}), s.scene, ...arr(s.said).map((q) => q.line)].join(' ');
     if (words(scene) > 120) warn(`${s.id}: step text ${words(scene)} words (max 120)`);
     card(`${s.id} scene card`, words(scene));
@@ -63,6 +109,13 @@ export function checkCase(c, lang, app, errs, warns) {
       const at = `${s.id}.${o.id}`;
       // The saved record keeps one letter per pick.
       if (!/^[a-z]$/.test(o.id)) err(`${s.id}: option id ${o.id} is not one letter`);
+      known(at, o, s.kind === 'ask' ? 'ask' : 'choose');
+      if (o.sets !== undefined && !Array.isArray(o.sets)) err(`${at}: sets is not a list`);
+      // Without an ending of its own a harmful choice could finish on the good default ending.
+      if (o.tier === 'harm' && !arr(o.sets).some((f) => endingFlags.has(f))) err(`${at}: harmful, but without an ending`);
+      const reply = norm(s.kind === 'ask' ? o.answer : o.then);
+      if (reply && replies.has(reply)) err(`${at}: same reaction as ${replies.get(reply)}`);
+      replies.set(reply, at);
       if (!TIERS.includes(o.tier)) err(`${at}: tier ${o.tier}`);
       if (!str(o.text)) err(`${at}: no text`);
       const w = words(o.why);
@@ -99,6 +152,8 @@ export function checkCase(c, lang, app, errs, warns) {
       if (!n('harm')) harmFree += 1;
     } else if (s.kind === 'ask') {
       if (options.length !== 5 || ![2, 3].includes(s.pick)) err(`${s.id}: ask needs 5 options and pick 2 or 3`);
+      if (!n('best')) err(`${s.id}: no best`);
+      if (!n('risky') && !n('harm')) err(`${s.id}: nothing risky, so every pick is good`);
     } else err(`${s.id}: unknown kind ${s.kind}`);
     if (options[0]?.tier === 'best') bestFirst += 1;
     const len = options.map((o) => String(o.text).length);
@@ -117,7 +172,10 @@ export function checkCase(c, lang, app, errs, warns) {
   if (order.some((w, i) => i && w > order[i - 1])) err('has a milder ending variant before a harmful one');
   variants.forEach((v, i) => {
     if (variants.findIndex((x) => x.flag === v.flag) !== i) err(`has two endings for flag ${v.flag}`);
+    known(`ending ${v.flag}`, v, 'variant');
     if (!str(v.text)) err(`ending ${v.flag}: no text`);
+    // Two endings are told in the order of time.
+    if (!Number.isInteger(v.month) || v.month < 0 || v.month > 24) err(`ending ${v.flag}: month ${v.month} (0 to 24, counted from the story)`);
     card(`ending ${v.flag}`, words(v.text));
   });
   if (!str(c.ending?.default)) err('has no default ending');
@@ -134,19 +192,34 @@ export function checkCase(c, lang, app, errs, warns) {
   card('debrief unknowable', words(debrief.unknowable));
   const takeaways = arr(debrief.takeaways);
   if (takeaways.length < 2 || takeaways.length > 3) err('needs 2 or 3 takeaways');
+  takeaways.forEach((t, i) => {
+    known(`takeaway ${i + 1}`, t, 'takeaway');
+    if (!str(t.text) || !arr(t.lessons).length) err(`takeaway ${i + 1}: needs a text and a lesson`);
+  });
   for (const t of takeaways) for (const l of arr(t.lessons)) if (!app.lessons.has(l)) err(`takeaway: unknown lesson ${l}`);
   if (!arr(c.sources).length) err('has no sources');
 }
 
 const shape = (c) => ({
+  v: c.v,
   cast: arr(c.cast).map((p) => p.id),
   steps: arr(c.steps).map((s) => ({
     id: s.id, kind: s.kind, pick: s.pick, if: keys(s.if), said: arr(s.said).map((q) => q.who),
     options: arr(s.options).map((o) => ({ id: o.id, tier: o.tier, sets: arr(o.sets), if: keys(o.if) })),
   })),
-  ending: arr(c.ending?.variants).map((v) => v.flag),
+  ending: arr(c.ending?.variants).map((v) => [v.flag, v.month]),
   debrief: { steps: keys(c.debrief?.steps), people: keys(c.debrief?.people), split: arr(c.debrief?.split).length, takeaways: arr(c.debrief?.takeaways).map((t) => t.lessons) },
 });
+
+// What a saved letter stands for, in the Dutch file: the steps, their questions, and the options with their tier and flags.
+export function checkVersion(c, locks, errs) {
+  let x = 2166136261;
+  const text = JSON.stringify(arr(c.steps).map((s) => [s.id, s.kind, s.pick, s.q, arr(s.options).map((o) => [o.id, o.tier, arr(o.sets), o.text]).sort()]));
+  for (let i = 0; i < text.length; i++) x = Math.imul(x ^ text.charCodeAt(i), 16777619);
+  const now = `${c.v}:${(x >>> 0).toString(36)}`;
+  const lock = Object.hasOwn(locks, c.id) ? locks[c.id] : null;
+  if (lock !== now) errs.push(`${c.id}: ${lock ? 'options changed since the lock: raise v if a letter now stands for another choice, then' : 'no lock:'} set LOCKS in validatecases.js to '${now}'`);
+}
 
 // Every text by its path, to compare the two languages.
 const texts = (v, path = '') => (typeof v === 'string' ? [[path, v]]
@@ -186,6 +259,11 @@ export function checkCaseList(list, titles, errs, modules, fields) {
     seen.add(c.id);
     if (!new RegExp(`^${c.subject}\\.case\\.[a-z0-9]+$`).test(c.id)) err(`id does not fit subject ${c.subject}`);
     if (modules && !modules.some((m) => m.id === c.anchor)) err(`unknown anchor module ${c.anchor}`);
+    const anchor = (modules || []).find((m) => m.id === c.anchor);
+    if (anchor && (!anchor.lessons.length || isComing(anchor) || isRetiring(anchor) || unfinished(anchor))) err(`anchor ${c.anchor} is not complete, so the case never opens`);
+    const field = (fields || []).find((f) => f.id === c.field);
+    if (anchor && field && !field.modules.includes(c.anchor)) err(`anchor ${c.anchor} is not in field ${c.field}`);
+    if (!Number.isInteger(c.minutes) || c.minutes < 5 || c.minutes > 15) err(`minutes ${c.minutes} (5 to 15)`);
     if (fields && !fields.some((f) => f.id === c.field && f.subject === c.subject)) err(`unknown field ${c.field}`);
     for (const lang of ['nl', 'en']) if (c.title?.[lang] !== titles[c.id]?.[lang]) err(`${lang} title differs from the case file`);
   }
@@ -222,6 +300,7 @@ export async function caseProblems() {
     }
     titles[meta.id] = { nl: both.nl?.title, en: both.en?.title };
     if (both.nl && both.en) checkCaseParity(both.nl, both.en, errors);
+    if (both.nl) checkVersion(both.nl, LOCKS, errors);
   }
   checkCaseList(CASES, titles, errors, MODULES, FIELDS);
   for (const f of fs.readdirSync(new URL('../cases/', import.meta.url))) {
