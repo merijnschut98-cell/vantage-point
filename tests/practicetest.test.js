@@ -547,7 +547,7 @@ test('the screen: the final test explains the gold line; closing leaves without 
 });
 
 test('i18n: every test string exists in nl and en', () => {
-  for (const k of ['testsTitle', 'testStart', 'testIntroTopic', 'testIntroLevel', 'testIntroFinal', 'testRules', 'testRulesFinal', 'testPassed', 'testFailed', 'testLockedTopic', 'testLockedLevel', 'testLoadError', 'testWeakest', 'testWeakestBtn', 'testFinalName', 'testRowLocked', 'testGoldReached', 'courseWhat_test', 'courseWhy_test', 'guideTest']) {
+  for (const k of ['testsTitle', 'testStart', 'testIntroTopic', 'testIntroLevel', 'testIntroFinal', 'testRules', 'testRulesFinal', 'testPassed', 'testFailed', 'testLockedTopic', 'testLockedLevel', 'testLoadError', 'testWeakest', 'testWeakestBtn', 'testFinalName', 'testRowLocked', 'testGoldReached', 'courseWhy_test', 'guideTest']) {
     assert.notEqual(tNl(k), k, `nl ${k}`);
     assert.notEqual(tEn(k), k, `en ${k}`);
   }

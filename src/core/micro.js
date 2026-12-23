@@ -97,6 +97,9 @@ export const partIdsOf = (meta, lessonId) => {
   return Array.isArray(ids) && ids.length ? ids : null;
 };
 
+// The estimate the deck and the start screen show: two minutes for each micro lesson left. Nothing measures it.
+export const minutesLeft = (part) => (part.total - part.index) * 2;
+
 // ---- Progress ----
 
 const recOf = (lessons, lessonId) => (lessons && lessons[lessonId]) || {};

@@ -97,14 +97,41 @@ test('streakGrewToday: peek reads without consuming, the plain call consumes onc
 });
 
 // Final review M4: a listed painting that fails to load falls back to the module's, then the mountain, then goes.
-test('stackCard: a painting that fails falls back to the mountain, then the image goes; never a broken icon', async () => {
+test('stackCard: a painting that fails falls back to the subject painting, the mountain, then the image goes; never a broken icon', async () => {
   const { FALLBACK_SCENE } = await import('../src/core/scenes.js');
   const el = stackCard(app, { moduleId: 'eng.gridbasics', lessonId: 'eng.gridbasics.basics', title: 'x', done: 0, total: 6, minutes: 2 });
   const img = el.querySelector('.stack-scene');
   assert.equal(img.getAttribute('src'), sceneFor('eng.gridbasics', 'eng.gridbasics.basics'));
   img.dispatch('error');
+  assert.equal(img.getAttribute('src'), sceneFor('eng.gridbasics'), 'the subject painting');
+  img.dispatch('error');
   assert.equal(img.getAttribute('src'), FALLBACK_SCENE);
   assert.ok(!img.hidden);
   img.dispatch('error');
   assert.equal(img.hidden, true);
+});
+
+// Review 23 Dec: with the deck everywhere the shelf holds stacks of several modules. "Flow, 2" opens those two.
+test('shelfItems: a stack opens the reviews of its own module, within the daily limit', () => {
+  const rv = (lesson, n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`nl|${lesson}#r${i}`, { box: 1, due: '2026-12-20', lesson, subject: 'eng', lastSure: true }]));
+  const st = { ...defaultState(), courseReviews: { ...rv('eng.gridbasics.basics', 3), ...rv('eng.flow.takt', 2) } };
+  const went = [];
+  const items = shelfItems({ ...app, state: st, go: (...a) => { went.push(a); } }, 'eng');
+  assert.equal(items.length, 2);
+  for (const it of items) it.onOpen();
+  for (const [i, it] of items.entries()) {
+    assert.equal(went[i][0], 'due');
+    assert.equal(went[i][1].questionIds.length, it.due);
+    assert.ok(went[i][1].questionIds.every((id) => id.startsWith(`${it.moduleId}.`)), it.moduleId);
+  }
+  const capped = { ...st, settings: { ...st.settings, reviewCap: 10 }, courses: { ...st.courses, eng: { ...st.courses.eng, sessions: [{ kind: 'due', day: app.today(), total: 9 }] } } };
+  went.length = 0;
+  shelfItems({ ...app, state: capped, go: (...a) => { went.push(a); } }, 'eng')[0].onOpen();
+  assert.equal(went[0][1].questionIds.length, 1, 'one review is left today');
+});
+
+test('the shelf counts one stack as one', () => {
+  assert.equal(translator('nl')('deckShelfDue', 1), '1 stapel te herhalen');
+  assert.equal(translator('nl')('deckShelfDue', 3), '3 stapels te herhalen');
+  assert.equal(translator('en')('deckShelfDue', 1), '1 stack to review');
 });

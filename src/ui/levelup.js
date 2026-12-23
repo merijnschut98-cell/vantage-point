@@ -1,6 +1,7 @@
 // The level-up moment (deck Task 9): shown once per module, after the last lesson's done view and before the
 // module screen. A painting, Ken rising, the XP counted up, the streak flame, one chunky button on.
 import { h } from './dom.js';
+import { isDone } from '../core/known.js';
 import { guide } from './guide.js';
 import { countUp, flame } from './motion.js';
 import { sceneFor, SCENES } from '../core/scenes.js';
@@ -26,12 +27,14 @@ export const markLevelUpSeen = (state, moduleId) => {
 };
 export const markLevelUpPending = (state, moduleId) => ({ ...state, ui: { ...(state.ui || {}), levelUpPending: { ...((state.ui || {}).levelUpPending || {}), [moduleId]: true } } });
 
-const passedIn = (state, subject, lessonId) => !!((((((state || {}).courses || {})[subject]) || {}).lessons || {})[lessonId] || {}).passed;
+const recordOf = (state, subject, lessonId) => (((((state || {}).courses || {})[subject]) || {}).lessons || {})[lessonId];
+const passedIn = (state, subject, lessonId) => !!(recordOf(state, subject, lessonId) || {}).passed;
 // The state change that reaches the level: this answer passed the module's last open lesson. Then the level-up
 // is pending; else `after` comes back unchanged. A retake (the lesson was passed before) never makes it pending.
 export function noteLevelUp(before, after, { meta, moduleId, lessonId }) {
   if (!meta || !reelOn(moduleId) || levelUpSeen(after, moduleId) || levelUpPending(after, moduleId)) return after;
-  if (passedIn(before, meta.subject, lessonId) || !passedIn(after, meta.subject, lessonId) || nextLesson(after, meta)) return after;
+  // A lesson he had marked as known was already done: doing it later reaches nothing new.
+  if (isDone(recordOf(before, meta.subject, lessonId)) || !passedIn(after, meta.subject, lessonId) || nextLesson(after, meta)) return after;
   return markLevelUpPending(after, moduleId);
 }
 

@@ -3,10 +3,11 @@
 import { h, enableOnFail } from './dom.js';
 import { ring, flame } from './motion.js';
 import { sceneFor, FALLBACK_SCENE } from '../core/scenes.js';
-import { REEL_MODULES } from '../core/reel.js';
+import { reelOn } from '../core/reel.js';
 import { MODULES } from '../content/courses/index.js';
-import { dueCourseQuestions } from '../core/coursereview.js';
-import { levelsDone } from '../core/course.js';
+import { dueCourseQuestions, dueSession } from '../core/coursereview.js';
+import { levelsDone, reviewsLeftToday } from '../core/course.js';
+import { seededRng } from '../core/lesson.js';
 import { isStreakAlive } from '../core/progress.js';
 
 export const SHELF_MAX = 3;
@@ -25,7 +26,7 @@ export function stackCard(app, { moduleId, lessonId, title, place = '', done = 0
         type: 'button', class: 'stack-top today-go',
         onclick: (e) => { const btn = e.currentTarget; btn.disabled = true; enableOnFail(btn, onOpen ? onOpen() : null); },
       },
-      stackScene(moduleId, lessonId),
+      sceneImg('stack-scene', moduleId, lessonId),
       h('span', { class: 'stack-body' },
         h('span', { class: 'stack-text' },
           place ? h('span', { class: 'stack-place' }, place) : null,
@@ -34,11 +35,12 @@ export function stackCard(app, { moduleId, lessonId, title, place = '', done = 0
         ring(fraction, { size: 48, label: `${done}/${total}` })))));
 }
 
-// The stack's painting: the lesson's, else the module's, else the mountain; when all fail the image goes (alt is empty).
-function stackScene(moduleId, lessonId) {
+// A lesson's painting (the stack, the start screen): the lesson's, else the module's, else the mountain;
+// when all fail the image goes (alt is empty).
+export function sceneImg(cls, moduleId, lessonId, attrs = {}) {
   const chain = [...new Set([sceneFor(moduleId, lessonId), sceneFor(moduleId), FALLBACK_SCENE])];
   let n = 0;
-  const img = h('img', { class: 'stack-scene', src: chain[0], alt: '', width: 960, height: 640 });
+  const img = h('img', { class: cls, src: chain[0], alt: '', width: 960, height: 640, ...attrs });
   img.addEventListener('error', () => { n += 1; if (n < chain.length) img.setAttribute('src', chain[n]); else img.hidden = true; });
   return img;
 }
@@ -63,19 +65,27 @@ export function shelf(app, items) {
 }
 
 // The shelf's items for a subject: each reel module with reviews due, from the review table and the index alone.
-// Opening one starts the subject's review session. `due` is the subject's due list, computed once per render.
+// Opening one starts a review session of that module alone, within the daily limit. `due` is the subject's due list, computed once per render.
 export function shelfItems(app, subject, due = dueCourseQuestions(app.state.courseReviews || {}, app.today(), subject, app.lang)) {
   const counts = new Map();
   for (const q of due) {
-    const id = String(q.lessonId || q.questionId).split('.').slice(0, 2).join('.');
-    if (REEL_MODULES.includes(id)) counts.set(id, (counts.get(id) || 0) + 1);
+    const id = moduleIdOf(q.lessonId || q.questionId);
+    if (reelOn(id)) counts.set(id, (counts.get(id) || 0) + 1);
   }
   return [...counts].map(([moduleId, n]) => {
     const meta = MODULES.find((m) => m.id === moduleId);
     if (!meta) return null;
     const { done, total } = levelsDone(app.state, meta);
-    return { moduleId, title: meta.title[app.lang] || meta.title.en, due: n, fraction: total ? done / total : 0, onOpen: () => app.go('due', { subject }) };
+    return { moduleId, title: meta.title[app.lang] || meta.title.en, due: n, fraction: total ? done / total : 0, onOpen: () => app.go('due', { subject, questionIds: moduleSession(app, subject, moduleId) }) };
   }).filter(Boolean);
+}
+
+const moduleIdOf = (lessonId) => String(lessonId || '').split('.').slice(0, 2).join('.');
+const seedOf = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+// The review session of one module: the subject's rules (ten at most, three lapsed, the daily limit) on its reviews.
+function moduleSession(app, subject, moduleId) {
+  const own = Object.fromEntries(Object.entries(app.state.courseReviews || {}).filter(([, r]) => r && moduleIdOf(r.lesson) === moduleId));
+  return dueSession(own, app.today(), subject, app.lang, seededRng(seedOf(`${app.today()}|${moduleId}`)), { left: reviewsLeftToday(app.state, subject, app.today()) });
 }
 
 // The streak with its flame; it grows once a day, the first time home draws on a day the streak went up

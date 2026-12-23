@@ -475,7 +475,18 @@ const deckSection = (width) => async ({ browser, server, out }) => {
   const loaded = await page.evaluate(() => { const i = document.querySelector('.reel-card:not([aria-hidden]) img.deck-scene'); return !i ? false : new Promise((r) => (i.complete ? r(i.naturalWidth > 0) : i.addEventListener('load', () => r(true), { once: true }))); });
   check(loaded, 'the painting loads');
   check(await page.locator(`${CUR} .deck-peek img.guide`).count() === 1, 'Ken peeks on the first read card');
-  check(await page.locator(`${CUR} .reel-next`).isVisible() && await page.locator(`${CUR} .reel-next.btn-chunky`).count() === 0, 'a quiet Verder on a read card');
+  // minimal buttons (Merijn, 23 Dec): two small arrows, always there, without a word, a fill, a border or a line
+  const quiet = await page.evaluate(() => {
+    const card = document.querySelector('.reel-card:not([aria-hidden])');
+    const row = card.querySelector('.reel-row'); const b = card.querySelector('.reel-next');
+    const cs = getComputedStyle(b); const rs = getComputedStyle(row); const r = b.getBoundingClientRect();
+    return { w: r.width, h: r.height, row: row.getBoundingClientRect().height, bg: cs.backgroundColor, border: cs.borderTopColor, line: rs.borderTopWidth, text: row.textContent.trim(), label: b.getAttribute('aria-label') };
+  });
+  check(quiet.w >= 44 && quiet.h >= 44 && quiet.row <= 40, `a 44 px tap area in a low row (${JSON.stringify(quiet)})`);
+  check(quiet.bg === 'rgba(0, 0, 0, 0)' && quiet.border === 'rgba(0, 0, 0, 0)' && quiet.line === '0px' && quiet.text === '', `no block, border, line or word (${JSON.stringify(quiet)})`);
+  check(quiet.label === 'Volgende kaart', 'a screen reader finds "Volgende kaart"');
+  await page.locator(`${CUR} .teach-text`).first().click();
+  check(await reelIndex(page) === 1, 'a tap on a read card does nothing');
   await noOverflow(page, `${tag} first read card`, check);
   await page.screenshot({ path: `${out}/deck-${width}-read.png` });
   await touchSwipe(page, cdp);
@@ -509,7 +520,7 @@ const deckSection = (width) => async ({ browser, server, out }) => {
     if (!left) break;
     await page.locator(`${CUR} .fc-back`).waitFor();
     check(await page.locator(`${CUR} .fc-back[data-result]`).count() === 1, 'the card is flipped to its back after an answer');
-    check(await page.locator(`${CUR} .reel-next:visible`).count() === 1 && await page.locator(`${CUR} .reel-next.btn-chunky`).count() === 0, 'one quiet Verder on the flipped card');
+    check(await page.locator(`${CUR} .reel-next:visible`).count() === 1 && await page.locator(`${CUR} .reel-next.btn-chunky`).count() === 0, 'one quiet way on from the flipped card');
     if (left.last) await page.screenshot({ path: `${out}/deck-${width}-answered.png` });
     await swipeLeft(page);
     if (left.last) {
@@ -570,10 +581,10 @@ const reelSection = (width) => async ({ browser, server, out }) => {
   check(await reelIndex(page) === 2, 'a forward swipe on an unanswered question card stays on it');
   await page.keyboard.press('ArrowRight');
   check(await reelIndex(page) === 2, 'ArrowRight stays too');
-  check(await page.locator(`${CUR} .reel-next`).isHidden(), 'no Verder button on a locked card');
+  check(await page.locator(`${CUR} .reel-next`).isHidden(), 'no arrow on a locked card');
   await answerOnCard(page);
   check(await page.locator(`${CUR} .fc-back`).count() === 1, 'the card flips to its back after an answer');
-  check(await page.locator(`${CUR} .reel-next:visible`).count() === 1 && (await page.locator(`${CUR} .reel-next`).textContent()).trim() === 'Verder', 'exactly one visible Verder in the card');
+  check(await page.locator(`${CUR} .reel-next:visible`).count() === 1 && (await page.locator(`${CUR} .reel-next`).textContent()).trim() === '', 'one arrow without a word in the card');
   await page.waitForTimeout(300);
   check(await page.evaluate(() => {
     const b = document.querySelector('.reel-card:not([aria-hidden]) .reel-next');
@@ -582,11 +593,11 @@ const reelSection = (width) => async ({ browser, server, out }) => {
     const r = b.getBoundingClientRect();
     const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
     return !!e && (e === b || b.contains(e));
-  }), 'the Verder button is not covered');
+  }), 'the arrow is not covered');
   await fits('question card, flipped');
   await pressNext(page);
   await page.locator(`${CUR} .fc-front .quiz-q`).waitFor();
-  check((await page.locator(`${CUR} .fc-count`).textContent()).trim() === 'Vraag 2 van 2' && await page.locator(`${CUR} .quiz-done-row`).count() === 0, 'Verder brings question 2 of 2, with no answered row above it');
+  check((await page.locator(`${CUR} .fc-count`).textContent()).trim() === 'Vraag 2 van 2' && await page.locator(`${CUR} .quiz-done-row`).count() === 0, 'the arrow brings question 2 of 2, with no answered row above it');
   await fits('question card, second question');
   await page.screenshot({ path: `${out}/reel-${width}-question.png` });
   await answerOnCard(page);
@@ -853,7 +864,7 @@ const flashSection = (width) => async ({ browser, server, out }) => {
     await page.locator(`${CUR} .fc-back[data-result="retry"]`).waitFor({ timeout: 1000 });
     check((await page.locator(`${CUR} .fc-xp`).textContent()).trim() === '+1 XP', 'a right answer on try 2 shows +1 XP');
     check((await page.locator(`${CUR} .fc-note`).textContent()).includes('komt aan het eind'), 'the comes-back line is on the back');
-    check(await page.locator(`${CUR} button:visible`).filter({ hasText: /^Verder$/ }).count() === 1, 'exactly one visible Verder in the card');
+    check(await page.locator(`${CUR} .reel-next:visible`).count() === 1, 'one way on in the card');
     await page.waitForTimeout(500);
     const top = await page.evaluate(() => { const c = document.querySelector('.reel-card:not([aria-hidden])'); const r = document.querySelector('.reel'); return { card: c.scrollTop, reel: r.scrollTop, top: c.getBoundingClientRect().top }; });
     check(top.card === 0 && top.reel === 0 && top.top >= 0, `the back opens at its top (card scroll ${top.card}, reel scroll ${top.reel}, card top ${Math.round(top.top)})`);
@@ -1126,6 +1137,80 @@ const endExtrasSection = (width) => async ({ browser, server, out }) => {
   return runs.flat();
 };
 
+// "Dit ken ik al": from the module screen through the check, once failed and once passed. The check is played
+// with the module's choice questions only, so every answer is a tap. No horizontal scroll, tap targets of 44 px.
+const knownCheckSection = (width, { pass, scheme = 'light' }) => async ({ browser, server, out }) => {
+  const errors = [];
+  const where = `known ${pass ? 'pass' : 'fail'} ${width} ${scheme}`;
+  const check = (ok, m) => { if (!ok) errors.push(`${where}: ${m}`); };
+  const ctx = await browser.newContext({ viewport: { width, height: 760 }, colorScheme: scheme });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`${where}: ${e.message}`));
+  const shot = (name) => (out ? page.screenshot({ path: `${out}/known-${name}-${width}-${scheme}.png`, fullPage: true }) : null);
+  const tall = async (sel) => { const b = await page.locator(sel).first().boundingBox(); check(!!b && b.height >= 44, `${sel} is lower than 44 px`); };
+  try {
+    await page.addInitScript(SKIP_WELCOME);
+    await page.goto(server.base);
+    await page.waitForFunction(() => window.__app);
+    await page.evaluate(async () => {
+      const { loadModule } = await import('/src/content/courses/index.js');
+      const full = await loadModule('eng', 'eng.flow', 'nl');
+      const mod = { ...full, lessons: full.lessons.map((l) => ({ ...l, recall: l.recall.filter((q) => q.options && q.answer && (q.kind || 'mc') !== 'all') })) };
+      window.__answers = Object.fromEntries(mod.lessons.flatMap((l) => l.recall).map((q) => [q.q, q.answer]));
+      window.__app.openModule = () => Promise.resolve(mod);
+      window.__app.go('module', { subject: 'eng', moduleId: 'eng.flow' });
+    });
+    await page.locator('.known-btn').waitFor();
+    await tall('.known-btn');
+    await noOverflow(page, where, check);
+    await shot(`button`);
+    await page.locator('.known-btn').click();
+    await page.locator('.known-start').click();
+    await page.locator('.quiz-card').waitFor();
+    check(await page.locator('.quiz-hint-btn, .quiz-back').count() === 0, 'a hint or back button during the check');
+    await noOverflow(page, where, check);
+    await shot('check');
+    // Leaving now would lose nothing: only the last answer records.
+    check(await page.evaluate(() => { const c = window.__app.state.courses.eng; return !c.levelChecks && !(c.sessions || []).length; }), 'something recorded before the last answer');
+    for (let i = 0; i < 8; i++) {
+      await page.evaluate((miss) => {
+        const right = window.__answers[document.querySelector('.quiz-card .quiz-q').textContent];
+        [...document.querySelectorAll('.quiz-card .opt')].find((b) => (b.textContent === right) !== miss).click();
+      }, !pass && i < 3);
+    }
+    await page.locator('.known-done').waitFor();
+    check(await page.locator('.known-review .review-row').count() === 8, 'not all eight questions reviewed');
+    check(await page.locator(`.known-done.${pass ? 'passed' : 'missed'}`).count() === 1, 'wrong outcome');
+    check(await page.evaluate(() => document.activeElement && document.activeElement.matches('.known-done .card-title')), 'the result heading has no focus');
+    await noOverflow(page, where, check);
+    await shot(pass ? 'pass' : 'fail');
+    if (!pass) await tall('.known-lesson');
+    await page.locator('.level-check > .btn-primary').click();
+    await page.locator('.module-screen').waitFor();
+    if (pass) {
+      await page.locator('.known-btn').waitFor();
+      check((await page.locator('.known-btn').textContent()).includes('Werkkennis'), 'Werkkennis is not offered next');
+      check(await page.locator('.path-known').count() >= 4, 'the known levels carry no label');
+      await tall('.known-undo');
+    } else {
+      check(await page.locator('.known-tomorrow').count() === 1, 'no line about tomorrow');
+      check(await page.locator('.known-btn').count() === 0, 'a second attempt the same day');
+    }
+    await noOverflow(page, where, check);
+    await shot(pass ? 'module-after-pass' : 'module-after-fail');
+    if (pass) {
+      await page.locator('.known-undo').click();
+      check(await page.locator('.path-known').count() >= 4, 'one tap already undid it');
+      await noOverflow(page, where, check);
+      await page.locator('.known-undo').click();
+      await page.locator('.known-tomorrow').waitFor();
+      check(await page.locator('.path-known').count() === 0, 'the label is still there after the undo');
+      await shot('module-after-undo');
+    }
+  } catch (e) { check(false, e.message.split('\n')[0]); } finally { await ctx.close(); }
+  return errors;
+};
+
 export const microSections = [
   ...[320, 360, 390].map((w) => ({ name: `micro lessons at ${w} px: split lesson, finish moment, reload resumes`, run: widthSection(w) })),
   ...[320, 390].map((w) => ({ name: `the last read screen of a split lesson at ${w} px: said line and figure after an example or a film`, run: endExtrasSection(w) })),
@@ -1143,6 +1228,10 @@ export const microSections = [
   { name: 'flashcards in dark mode: wrong option, first-try back and repeat card', run: flashDarkSection },
   ...[320, 390].map((w) => ({ name: `Snap ik niet at ${w} px: a tap shows the simpler text or a plain "not yet" and records the flag, offline too`, run: helpSection(w, { shot: true }) })),
   { name: 'Snap ik niet in dark mode with reduced motion', run: helpSection(390, { scheme: 'dark', reduced: true, shot: true }) },
+  ...['light', 'dark'].flatMap((scheme) => [
+    { name: `Dit ken ik al at 360 px (${scheme}): passed, the lessons are marked, Werkkennis is offered, undone with two taps`, run: knownCheckSection(360, { pass: true, scheme }) },
+    { name: `Dit ken ik al at 360 px (${scheme}): not passed, the lessons to open and tomorrow again`, run: knownCheckSection(360, { pass: false, scheme }) },
+  ]),
 ];
 
 // Run on its own: node e2e/micro.mjs [outDir]
@@ -1153,6 +1242,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = process.argv[2] || 'e2e/out';
   fs.mkdirSync(out, { recursive: true });
   const server = await startServer();
+  server.deckOnly(['eng.gridbasics']); // the step-by-step sections need it, the deck sections use this module
   const browser = await playwright.chromium.launch();
   const errors = [];
   const only = process.env.MICRO_ONLY ? new RegExp(process.env.MICRO_ONLY) : null; // MICRO_ONLY=flashcards: run the matching sections only
