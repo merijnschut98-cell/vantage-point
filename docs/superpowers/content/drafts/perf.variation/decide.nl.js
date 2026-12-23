@@ -1,0 +1,640 @@
+// perf.variation (Nederlands, concept): onderwerp V3 Van cijfer naar besluit, vier niveaus: ingrijpen, uitzoeken of laten; heb je nog een cijfer nodig; waar leg je de actiegrens; beslissen onder druk.
+// Ruis, signaal en de regel voor rood komen uit V1, eerlijk vergelijken uit V2; die worden hier niet opnieuw uitgelegd. Alle voorbeelden en cijfers zijn verzonnen; de ene studie staat met haar grenzen in de les.
+export default {
+  lessons: [
+    {
+      id: 'perf.variation.react',
+      gist: 'Bij een cijfer kun je ingrijpen, uitzoeken of laten; ook laten is een keuze, en die zeg je hardop.',
+      title: 'Ingrijpen, uitzoeken of laten',
+      pre: [
+        {
+          q: 'Een weekcijfer valt tegen en iedereen kijkt naar de teamleider. Wat kan hij kiezen?',
+          options: [
+            'Ingrijpen, omdat een tegenvaller nu eenmaal actie vraagt',
+            'Ingrijpen of wachten tot iemand anders erover begint',
+            'Ingrijpen, eerst uitzoeken of het bewust laten',
+            'Uitzoeken, en pas ingrijpen als het doel is gehaald',
+          ],
+          answer: 'Ingrijpen, eerst uitzoeken of het bewust laten',
+          why: 'Er zijn drie reacties. Niets veranderen hoort daar ook bij, als je het bewust kiest en zegt.',
+        },
+      ],
+      parts: [
+        {
+          id: 'three',
+          title: 'Drie reacties',
+          teach: [
+            'Ligt er een cijfer op tafel, dan kun je drie dingen doen.\n\nIngrijpen: je verandert nu iets in het werk. Dat past als je weet wat er mis is en wat helpt.\n\nUitzoeken: je vraagt eerst wat er speelt, met een naam en een datum. Dat past als er iets lijkt te zijn, maar je weet niet wat.\n\nLaten: je verandert niets. Dat past als je niets bijzonders ziet en het niveau goed genoeg is.',
+            'Dit gaat over gewone cijfers. Eén ernstig geval, zoals een veiligheidsincident, wordt altijd uitgezocht, rood of niet.',
+          ],
+          why: [
+            'Wie alleen “actie of geen actie” kent, grijpt in voor hij weet waarin, of schuift het cijfer stil opzij.',
+            'Een ernstig geval vraagt niet om tellen of afwachten, omdat er iemand gewond kan raken.',
+          ],
+          simpler: [
+            'Denk aan een piepje in je auto. Je kunt nu stoppen en iets doen, je kunt de garage laten kijken, of je rijdt door omdat je het geluid kent.',
+            null,
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'wrong',
+          title: 'Twee manieren om je te vergissen',
+          teach: [
+            'Je kunt je op twee manieren vergissen. Gereageerd op ruis: er was niets bijzonders en je grijpt toch in. Mensen verdoen tijd en het werk kan er onrustiger van worden. Iets echts gemist: er is wel iets veranderd en je laat het liggen. Het probleem loopt door.\n\nDe tabel zet “iets bijzonders” en “niets bijzonders” tegenover “je reageert” en “je reageert niet”. Daar zie je ook de goede uitkomsten: terecht ingegrepen en terecht gelaten. De les “Waar regelgrenzen vandaan komen” noemt de twee vergissingen de twee fouten van Deming.',
+          ],
+          why: ['Geen enkele keuze is zonder risico. Wie nooit iets wil missen, gaat vanzelf vaker op ruis reageren.'],
+          simpler: ['Denk aan een rookmelder. Gaat hij af bij elke snee brood, dan is dat lastig. Blijft hij stil bij een echte brand, dan is dat erger. Beide kunnen gebeuren.'],
+          pictures: [{ id: 'perf.variation.react.ways', alt: 'Tabel met iets bijzonders of niets bijzonders tegen reageren of niet: twee goede uitkomsten en twee vergissingen.' }],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'leave',
+          title: 'Laten is ook kiezen',
+          teach: [
+            'Niets veranderen kan een goed besluit zijn. Dan zeg je het ook. Zeg vier dingen: wat je ziet, dat je niets verandert, wanneer je weer kijkt en wanneer je het toch gaat uitzoeken.\n\n“Levering op tijd beweegt zoals de laatste weken. We veranderen niets. Maandag kijk ik weer, en zakt het verder dan we gewend zijn, dan zoek ik het uit.”',
+            'Zeg je niets, dan denkt de een dat het geregeld is en de ander dat het niemand kan schelen. Is het cijfer al lang te laag, zeg dan niet “niets”: dat hoort in een verbeterproject.',
+          ],
+          why: ['Een uitgesproken keuze kan iemand tegenspreken of aanvullen. Wie zwijgt, geeft de anderen niets om op te reageren.', 'Mensen vullen stilte zelf in, en ieder doet dat anders.'],
+          simpler: ['Denk aan een arts die zegt: “We geven nu geen medicijn. Komt u over twee weken terug.” Je weet dat er is gekeken. Loopt de arts zonder woord de kamer uit, dan weet je niets.', null],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'example',
+          title: 'Een voorbeeld: klachten',
+          teach: [
+            'Een teamleider ziet tien klachten deze week, na zeven vorige week. Voor hij iets verandert, kijkt hij naar de weken ervoor en leest hij de klachten.',
+          ],
+          why: ['Twee weken naast elkaar laten niet zien of tien veel is. De weken ervoor en de klachten zelf wel.'],
+          simpler: ['Denk aan een winkelier met een drukke dag. Voor hij extra personeel belt, kijkt hij hoe druk zijn andere dagen waren en wie er nu in de rij staat.'],
+          example: {
+            kind: 'worked',
+            text: 'Verzonnen voorbeeld. Bij een installatiebedrijf kwamen in de twaalf weken hiervoor 7, 9, 6, 8, 11, 7, 9, 8, 6, 9, 8 en 7 klachten binnen. Deze week zijn het er 10.\n\nWat zie je? Tien past bij wat eerder gebeurde. De klachten gaan over verschillende dingen en er zit geen ernstig geval bij.\n\nKeuze: laten. Je zegt: “Ik zie nog niets ongewoons. We veranderen niets. Maandag kijk ik weer, en gaan meer klachten over hetzelfde, dan zoek ik dat uit.”',
+          },
+          ask: ['r4', 'c1'],
+        },
+      ],
+      said: 'Wat je hoort bij de klant: “Er moet nu wel iets gebeuren.”',
+      recall: [
+        {
+          q: 'Offertes duren deze week twee keer zo lang als in elke week van het afgelopen half jaar. Niemand weet waardoor. Welke reactie past?',
+          options: [
+            'Uitzoeken: iemand kijkt voor vrijdag wat er speelt',
+            'Ingrijpen: vanaf morgen een extra controle op offertes',
+            'Laten: een hogere week hoort er nu eenmaal bij',
+            'Ingrijpen: de planning van de offertes omgooien',
+          ],
+          answer: 'Uitzoeken: iemand kijkt voor vrijdag wat er speelt',
+          why: 'Dit past niet bij het gewone, maar je weet niet wat er is. Ingrijpen is dan gokken, en laten mist misschien iets echts.',
+        },
+        {
+          q: 'Een ploeg verandert de werkvolgorde na een week die achteraf heel gewoon was. Welke vergissing is dat?',
+          options: [
+            'Iets echts gemist, want de week had beter gekund',
+            'Geen vergissing, want verbeteren kan geen kwaad',
+            'Terecht ingegrepen, want de ploeg deed tenminste iets',
+            'Gereageerd op ruis, want er was niets bijzonders',
+          ],
+          answer: 'Gereageerd op ruis, want er was niets bijzonders',
+          why: 'De week hoorde bij het gewone op en neer. De verandering kost tijd en kan het werk onrustiger maken.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk geval aan wat er is gebeurd.',
+          pairs: [
+            ['Niets veranderd in het werk, wel een nieuwe werkwijze ingevoerd', 'Gereageerd op ruis'],
+            ['Nieuwe leverancier levert steeds later, niemand kijkt', 'Iets echts gemist'],
+            ['Een gewone week, genoteerd en verder niets', 'Terecht gelaten'],
+            ['Een kapotte printer op de inpaktafel, dezelfde dag vervangen', 'Terecht ingegrepen'],
+          ],
+          why: 'Kijk steeds naar twee dingen: was er iets bijzonders, en is er gereageerd.',
+        },
+        {
+          kind: 'all',
+          q: 'Je besluit een tegenvallend cijfer te laten. Wat zeg je erbij? Kies alle juiste antwoorden.',
+          options: [
+            'Wat je in de weken ervoor ziet',
+            'Dat je nu niets verandert',
+            'Wanneer je weer kijkt',
+            'Wanneer je het toch gaat uitzoeken',
+            'Wie er de schuld van heeft',
+            'Dat cijfers nu eenmaal niets zeggen',
+          ],
+          answers: ['Wat je in de weken ervoor ziet', 'Dat je nu niets verandert', 'Wanneer je weer kijkt', 'Wanneer je het toch gaat uitzoeken'],
+          why: 'Met die vier weet iedereen dat er is gekeken en wat er volgt. Een schuldige hoort er niet bij, en cijfers zeggen wel iets.',
+        },
+        {
+          q: 'Een magazijn had deze week 14 verkeerde leveringen, vorige week 11. Wat doe je voor je een reactie kiest?',
+          options: [
+            'Vraag de ploeg wie de drie extra fouten maakte',
+            'Leg de weken ervoor ernaast en bekijk de fouten',
+            'Stel een dubbele controle in tot het weer 11 is',
+            'Wacht volgende week af en zeg er nu niets over',
+          ],
+          answer: 'Leg de weken ervoor ernaast en bekijk de fouten',
+          why: 'Zonder de eerdere weken weet je niet of 14 bijzonder is. Een naam zoeken of meteen controleren slaat die vraag over.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Er komt een tegenvallend cijfer op tafel. Zet je stappen in volgorde.',
+          items: ['Leg de weken ervoor ernaast', 'Kies: ingrijpen, uitzoeken of laten', 'Zeg hardop wat je kiest en wanneer je weer kijkt'],
+          why: 'Eerst zien wat gewoon is, dan kiezen, dan zorgen dat anderen de keuze kennen.',
+        },
+        {
+          kind: 'best',
+          q: 'De teamleider zegt: “Zeven klachten, gewoon een normale week. Ik zeg er niets over.” Wat is het beste antwoord?',
+          options: [
+            '“Zeg het kort: we laten het, en maandag kijken we weer.”',
+            '“Goed, dan hoeft het overleg er ook niets van te weten.”',
+            '“Grijp toch maar iets aan, anders lijkt het alsof het niet telt.”',
+            '“Zet er een verbeterplan op, één klacht is al te veel.”',
+          ],
+          answer: '“Zeg het kort: we laten het, en maandag kijken we weer.”',
+          close: '“Goed, dan hoeft het overleg er ook niets van te weten.”',
+          why: 'Zijn oordeel kan kloppen, maar een keuze die niemand hoort, lijkt op vergeten. Eén zin is genoeg.',
+        },
+      ],
+      situation: {
+        scene: 'Verzonnen situatie. In het weekoverleg van een groothandel zegt de teamleider expeditie: “Twaalf klachten, vorige week waren het er negen. Vanaf maandag controleren we elke doos twee keer.” Jij hebt de tien weken ervoor gezien: tussen 8 en 13. De klachten zijn gelezen; er zit geen ernstig geval bij.',
+        ask: 'Wat zeg je?',
+        model: 'Ik snap dat je iets wilt doen. In de tien weken ervoor zaten we tussen de 8 en 13, dus twaalf is niet nieuw. Twee keer controleren kost elke dag tijd. Ik zou nu niets veranderen en maandag weer kijken. Gaan er dan meer klachten over hetzelfde, dan zoeken we dat uit.',
+        rubric: ['Vergelijkt met de weken ervoor', 'Kiest hardop een van de drie reacties', 'Zegt wanneer er weer wordt gekeken'],
+        pushback: {
+          lines: ['Niets doen is toch geen antwoord aan een klant?', 'Als het volgende week weer twaalf is, zeg je zeker weer niets.'],
+          model: 'Een klant met een klacht krijgt gewoon antwoord, dat staat hier los van. De vraag is of we de werkwijze veranderen. Volgende week kijken we opnieuw. Blijft het hoger dan we gewend zijn, dan zoek ik uit waar het over gaat en kom ik daarmee terug.',
+          rubric: ['Scheidt de klant helpen van de werkwijze veranderen', 'Houdt vast dat er nu niets verandert', 'Noemt wanneer hij wel gaat uitzoeken'],
+        },
+      },
+      sayIt: 'Leg in 45 seconden de drie reacties op een cijfer uit, met de twee vergissingen.',
+      terms: [
+        { term: 'Ingrijpen', def: 'Nu iets veranderen in het werk.' },
+        { term: 'Uitzoeken', def: 'Eerst nagaan wat er speelt, met een naam en een datum.' },
+        { term: 'Laten', def: 'Bewust niets veranderen en zeggen wanneer je weer kijkt.' },
+      ],
+    },
+    {
+      id: 'perf.variation.nextdata',
+      gist: 'Vraag een extra cijfer alleen als een uitkomst je besluit verandert, en schrijf de regel op voor het cijfer er is.',
+      title: 'Heb je nog een cijfer nodig?',
+      pre: [
+        {
+          q: 'Een manager wil eerst nog een uitsplitsing voor hij beslist. Wanneer is dat zinvol?',
+          options: [
+            'Als de uitsplitsing binnen een week te maken is',
+            'Als het overleg dit cijfer nog niet eerder zag',
+            'Als een mogelijke uitkomst zijn keuze anders maakt',
+            'Als meer cijfers het besluit beter te verdedigen maken',
+          ],
+          answer: 'Als een mogelijke uitkomst zijn keuze anders maakt',
+          why: 'Een cijfer dat bij elke uitkomst tot dezelfde keuze leidt, kost tijd en verandert niets.',
+        },
+      ],
+      parts: [
+        {
+          id: 'decision',
+          title: 'Welk besluit hangt eraan?',
+          teach: [
+            '“Kun je dit ook per klant uitsplitsen?” Zo’n vraag klinkt redelijk en kost al snel een dag werk. Vraag eerst: welk besluit hangt eraan? Een besluit is een keuze die iemand moet maken, zoals: zetten we maandag een tweede bus in, ja of nee. Noem ook wie kiest en wanneer.\n\nKun je geen besluit noemen, dan is de vraag nieuwsgierigheid. Dat mag, maar het hoeft niemand op te houden. Of een cijfer blijvend op het bord hoort, is een andere vraag: zie “Kiezen en schrappen”.',
+          ],
+          why: ['Zonder besluit weet niemand wanneer er genoeg is uitgezocht. Dan volgt op elke uitsplitsing de volgende.'],
+          simpler: ['Denk aan het weerbericht. Je kijkt ernaar om te kiezen: fiets of auto. Heb je al besloten thuis te blijven, dan hoef je niet te weten hoe laat de bui komt.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'change',
+          title: 'Welke uitkomst verandert het?',
+          teach: [
+            'Schrijf de uitkomsten op die je kunt krijgen, en zet erachter wat je dan doet. Vraag dan: “Verandert een uitkomst het besluit?” Nee: beslis nu. Ja: vraag het cijfer.\n\nDe vraag “Wat zou je moeten zien om te beslissen?” uit “Besluiten voor elkaar krijgen” helpt hier. Jij toetst daarnaast het verzoek zelf, ook als het van jou komt.',
+          ],
+          why: ['Vooraf de uitkomsten langslopen laat zien of het cijfer iets kan doen. Achteraf lijkt elk cijfer nuttig.'],
+          simpler: ['Stel dat je twijfelt over een jas. Koop je hem toch, ongeacht wat een vriend vindt, dan hoef je het niet te vragen. Zou zijn “nee” je tegenhouden, vraag het dan wel.'],
+          pictures: [{ id: 'perf.variation.nextdata.route', alt: 'Stappen: het besluit, de uitkomsten, verandert er een het besluit, en dan nu beslissen of het cijfer vragen met de regel erbij.' }],
+          example: {
+            kind: 'worked',
+            text: 'Verzonnen voorbeeld. Een onderhoudsbedrijf wil weten of er maandag een tweede bus nodig is. Iemand vraagt de te late klussen per weekdag.\n\nBesluit: tweede bus op maandag, ja of nee. Uitkomsten: vooral maandag, of verspreid over de week. Verandert dat de keuze? Ja. Wat kost wachten? De gegevens staan in het planningssysteem, dus een paar dagen.\n\nRegel vooraf: valt de helft of meer van de te late klussen op maandag, dan de tweede bus. Anders niet, en dan kijken we naar de planning.',
+          },
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'wait',
+          title: 'Wat wachten kost',
+          teach: [
+            'Wachten op een cijfer is niet gratis. Tel wat er intussen gebeurt: te late orders die doorlopen, een aanbod dat vervalt, mensen die niet weten waar ze aan toe zijn. Tel ook het werk om het cijfer te maken.\n\nZet dat naast wat een verkeerde keuze kost. Is de keuze klein en makkelijk terug te draaien, dan is nu beslissen vaak beter. Zie “Handelen onder onzekerheid”. Hoeveel bewijs een grote keuze vraagt, staat in “De analyse verdedigen aan de fasepoort”.',
+          ],
+          why: ['Wie alleen de prijs van een fout ziet, vindt wachten altijd veilig. Intussen loopt de schade van niet kiezen gewoon door.'],
+          simpler: ['Denk aan een lekkende kraan. Je kunt een maand meten hoeveel er lekt voor je een rubbertje koopt. Dan heb je een mooi getal, en een maand water door de gootsteen.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'rule',
+          title: 'Eerst de regel, dan het cijfer',
+          teach: [
+            'Schrijf voor het cijfer binnen is een als-danregel op: komt er dit uit, dan doen we dat, anders dat. Zet erbij wie het cijfer levert, wanneer, en wat je doet als het er tussenin valt of niet op tijd is.\n\nHoe je het verzamelt, staat in “Met de hand, uit het systeem of een steekproef?”.\n\nBij een proef spreek je vooraf een stopcriterium af. Dit is hetzelfde idee voor één cijfer: de uitkomst wijst de keuze aan.',
+          ],
+          why: ['Na het cijfer leest iedereen het in de richting van wat hij al wilde. Vooraf heeft nog niemand iets te verdedigen.'],
+          simpler: ['Denk aan twee broers die om het laatste stuk taart dobbelen. Ze spreken eerst af wat vier of hoger betekent. Na de worp afspreken geeft ruzie.'],
+          ask: ['r3', 'c0'],
+        },
+      ],
+      said: 'Wat je hoort bij de klant: “Laten we dat eerst nog even per productgroep bekijken.”',
+      recall: [
+        {
+          q: 'Een manager vraagt: “Kun je de klachten ook per regio uitsplitsen?” Wat vraag je als eerste terug?',
+          options: [
+            '“Over hoeveel maanden wil je de uitsplitsing?”',
+            '“Welke keuze wil je met die uitsplitsing maken?”',
+            '“Wil je het liever als tabel of als grafiek zien?”',
+            '“Heb je al bij de klantenservice gevraagd wat zij zien?”',
+          ],
+          answer: '“Welke keuze wil je met die uitsplitsing maken?”',
+          why: 'Zonder besluit weet je niet wat de uitsplitsing moet laten zien, en ook niet wanneer ze klaar is. Periode en vorm volgen daarna.',
+        },
+        {
+          q: 'De oude printer gaat hoe dan ook weg, omdat er geen onderdelen meer te koop zijn. Iemand wil eerst drie weken de storingen tellen. Wat adviseer je?',
+          options: [
+            'Eerst drie weken verzamelen, dan staat het besluit sterker',
+            'Verzamelen en intussen het besluit opnieuw openen',
+            'Verzamelen als de leverancier er later om vraagt',
+            'Nu vervangen, want geen cijfer verandert de keuze',
+          ],
+          answer: 'Nu vervangen, want geen cijfer verandert de keuze',
+          why: 'Als elke uitkomst tot dezelfde keuze leidt, voegt het cijfer voor dit besluit niets toe. Het kost alleen tijd.',
+        },
+        {
+          kind: 'all',
+          q: 'Een uitsplitsing kost twee weken. Wat hoort bij de prijs van wachten? Kies alle juiste antwoorden.',
+          options: [
+            'Te late orders die intussen blijven doorlopen',
+            'Een aanbod van een uitzendbureau dat vrijdag vervalt',
+            'De uren om de uitsplitsing te maken',
+            'Het jaarsalaris van degene die besluit',
+            'Het aantal cijfers dat al op het bord staat',
+          ],
+          answers: ['Te late orders die intussen blijven doorlopen', 'Een aanbod van een uitzendbureau dat vrijdag vervalt', 'De uren om de uitsplitsing te maken'],
+          why: 'Die drie komen erbij doordat je wacht. Het salaris en het aantal cijfers op het bord veranderen niet door dit verzoek.',
+        },
+        {
+          q: 'Je hebt een telling aangevraagd om te kiezen tussen twee oplossingen. Wanneer schrijf je de als-danregel op?',
+          options: [
+            'Zodra de eerste cijfers binnen zijn en je een richting ziet',
+            'Na de telling, samen met degene die het meeste weet',
+            'Pas als de twee oplossingen ongeveer gelijk uitkomen',
+            'Voor de telling begint, met wie wat levert en wanneer',
+          ],
+          answer: 'Voor de telling begint, met wie wat levert en wanneer',
+          why: 'Vooraf heeft niemand de uitkomst gezien. Daarna kiest iedereen makkelijk de grens die bij zijn voorkeur past.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Er ligt een verzoek om een extra cijfer. Zet de stappen in volgorde.',
+          items: ['Noem het besluit en wie kiest', 'Ga na welke uitkomst de keuze zou veranderen', 'Weeg wat wachten kost', 'Schrijf de als-danregel op', 'Vraag het cijfer aan'],
+          why: 'Elke stap kan het verzoek al overbodig maken. Daarom komt het aanvragen achteraan.',
+        },
+        {
+          kind: 'best',
+          q: 'De manager zegt: “Ik beslis niets over de vierde ploeg zonder nog een rapport.” Wat is het beste antwoord?',
+          options: [
+            '“Prima, ik maak een zo volledig mogelijk rapport voor u.”',
+            '“Welke uitkomst in dat rapport zou uw keuze veranderen?”',
+            '“Meer cijfers helpen niet, u kunt nu gewoon beslissen.”',
+            '“Zal ik uw leidinggevende vragen of zij wil beslissen?”',
+          ],
+          answer: '“Welke uitkomst in dat rapport zou uw keuze veranderen?”',
+          close: '“Prima, ik maak een zo volledig mogelijk rapport voor u.”',
+          why: 'Zo wordt duidelijk wat het rapport moet laten zien, of dat er geen rapport nodig is. Een groot rapport kost tijd zonder dat vaststaat waarvoor.',
+        },
+      ],
+      situation: {
+        scene: 'Verzonnen situatie. Bij een groothandel moet de operationeel manager voor vrijdag kiezen: een uitzendkracht voor de avonddienst, ja of nee. Hij mailt jou: “Geef me eerst de achterstand per klant, per product en per chauffeur van het hele jaar.” Dat is ongeveer een week werk.',
+        ask: 'Wat stuur je terug?',
+        model: 'Dat kan, maar het kost een week en u wilt vrijdag kiezen. Als de achterstand vooral ’s avonds ontstaat, helpt de uitzendkracht; ontstaat ze overdag, dan niet. Dat kan ik woensdag uit het systeem halen. Ontstaat de helft of meer na vijf uur, dan zou ik de uitzendkracht nemen. Akkoord met die regel?',
+        rubric: ['Koppelt het cijfer aan het besluit van vrijdag', 'Vraagt minder, wat wel de keuze kan veranderen', 'Stelt vooraf een als-danregel voor'],
+        pushback: {
+          lines: ['Ik wil gewoon het hele plaatje hebben.', 'En als de directeur vraagt waarom ik niet per klant heb gekeken?'],
+          model: 'Het hele plaatje kan later, als u er een volgend besluit mee wilt nemen. Voor vrijdag zegt de verdeling per klant niets over de avonddienst. Vraagt de directeur ernaar, dan kunt u de regel laten zien: dit keken we na, en dit hadden we afgesproken.',
+          rubric: ['Wijst het verzoek niet botweg af', 'Houdt vast dat per klant de keuze niet verandert', 'Geeft de manager iets om uit te leggen'],
+        },
+      },
+      sayIt: 'Leg in 60 seconden uit hoe je toetst of je nog een cijfer nodig hebt.',
+      terms: [
+        { term: 'Als-danregel', def: 'Een vooraf opgeschreven afspraak: komt er dit uit, dan doen we dat.' },
+        { term: 'Prijs van wachten', def: 'Wat er misgaat of verloren gaat zolang er niet gekozen is, plus het werk voor het cijfer.' },
+      ],
+    },
+    {
+      id: 'perf.variation.threshold',
+      gist: 'Begin je actiegrens bij de normale spreiding, leg hem eerder of later naar wat missen en loos alarm kosten, en spreek af wie wat doet.',
+      title: 'Waar leg je de actiegrens?',
+      pre: [
+        {
+          q: 'Een team wil een actiegrens bij een weekcijfer. Wat is een goed vertrekpunt?',
+          options: [
+            'De gewone spreiding van het cijfer in eerdere weken',
+            'Het doel, want daaronder is een week niet goed genoeg',
+            'De beste week, zodat het team ernaar blijft streven',
+            'De slechtste week van vorig jaar, als uiterste waarde',
+          ],
+          answer: 'De gewone spreiding van het cijfer in eerdere weken',
+          why: 'Een grens binnen de gewone spreiding gaat af op ruis. Een doel zegt wat je wilt, niet wanneer er iets bijzonders is.',
+        },
+      ],
+      parts: [
+        {
+          id: 'start',
+          title: 'Begin bij de normale spreiding',
+          teach: [
+            'Een actiegrens is de afgesproken waarde waarbij iemand iets doet. Voor een cijfer dat hoog moet zijn ligt hij onder het gemiddelde.\n\nBegin bij de normale spreiding: de ondergrens uit de grafiek. Daaronder komt een week door toeval zelden. “Alerts zonder alertmoeheid” legt uit waarom een melding daar hoort, met één eigenaar.\n\nEen actiegrens is geen doel. Hoe je die twee uit elkaar houdt, staat in “Doelen waar mensen in geloven”.',
+          ],
+          why: ['Ligt de grens midden in de ruis, dan gaat hij vaak af zonder reden en leert het team hem te negeren.'],
+          simpler: ['Denk aan de temperatuur van een kind. Die schommelt over de dag. Je belt de huisarts niet bij elk tiende graadje, wel bij een waarde die niet bij het gewone schommelen past.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'move',
+          title: 'Eerder of later',
+          teach: [
+            'Soms verleg je de lijn. Eerder, dichter bij het gemiddelde: als een gemist probleem veel meer kost dan een loos alarm. Je vangt meer en krijgt vaker alarm om niets. Later, verder weg: als elk alarm duur is, bijvoorbeeld omdat er iemand van buiten moet komen.\n\nDit is redeneren over twee soorten fouten, geen onderzocht recept met een vaste uitkomst.',
+            'In de grafiek staan twintig weken levering op tijd. De lange streepjeslijn is het gemiddelde, de stippellijn de ondergrens: 85 en 77, uit de eerste twaalf weken en dus voorlopig. De streep-stiplijn is de actiegrens. Een ring is een week onder de actiegrens. De as begint bij 70, niet bij nul.\n\nBoven, op 80, gaat hij drie keer af, ook bij twee gewone weken. Onder, op 74, alleen bij de ergste.',
+          ],
+          why: [
+            'Elke plek voor de lijn ruilt de ene vergissing voor de andere. Welke duurder is, verschilt per cijfer.',
+            'Met dezelfde weken onder twee lijnen zie je wat je wint en wat je ervoor terugkrijgt aan alarmen.',
+          ],
+          simpler: [
+            'Denk aan de wekker voor een trein. Is te laat komen heel erg, dan zet je hem vroeg en sta je soms voor niets te wachten. Is vroeg opstaan zwaar, dan stel je hem later.',
+            null,
+          ],
+          pictures: [{ id: 'perf.variation.threshold.lines', alt: 'Twee keer dezelfde twintig weken, met de actiegrens op 80 en op 74. Boven liggen weken 13, 16 en 19 eronder, onder alleen week 16.' }],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'who',
+          title: 'Wie doet wat bij de grens',
+          teach: [
+            'Een lijn zonder afspraak doet niets. Schrijf erbij: wie kijkt, wat hij eerst doet, voor wanneer, en aan wie hij het meldt. Bij een vroege lijn is de eerste stap klein, zoals de telling controleren, want veel alarmen zijn ruis.\n\nWordt de actiegrens overschreden, dan doe je wat is afgesproken. Wordt hij niet overschreden, dan vraag je nog steeds of er een signaal is. Een late lijn neemt de signalen dus niet over.\n\nVoor een projectbudget met toleranties: zie “Sturen op uitzondering”.',
+          ],
+          why: ['Zonder naam en eerste stap overlegt het team pas bij het alarm wie aan zet is, en is de tijdwinst weg.'],
+          simpler: ['Denk aan een brandoefening. Niet alleen het alarm is afgesproken, ook wie de deur opent en wie telt bij de verzamelplaats. Anders staat iedereen naar elkaar te kijken.'],
+          example: {
+            kind: 'faded',
+            text: 'Verzonnen voorbeeld. Een leverancier stuurt reserveonderdelen dezelfde dag, gemiddeld bij 92 procent van de orders; de ondergrens is 84. Komt een onderdeel niet, dan staat bij de klant een machine stil. Nakijken kost de planner een half uur.',
+            ask: 'Waar leg je de actiegrens, en wie doet wat?',
+            reveal: 'Missen kost hier veel meer dan een half uur voor niets, dus leg de lijn eerder, bijvoorbeeld op 88. Spreek af: de planner controleert maandag de telling en de open orders, en meldt dinsdag aan de teamleider. Zeg erbij dat er vaker alarm om niets komt. Een grote zoektocht start pas als de planner iets vindt of als er een signaal is.',
+          },
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'one',
+          title: 'Als één geval genoeg is',
+          teach: [
+            'Voor een ernstig veiligheidsincident is er geen actiegrens. Je zoekt het uit, ook als de telling van de maand heel gewoon is. Eén is genoeg, omdat iemand gewond kan raken.\n\nKan er nu iemand gewond raken, ga dan meteen naar de leidinggevende op de vloer.',
+          ],
+          why: ['Een grens telt hoe vaak iets gebeurt. Bij gevaar voor mensen wacht je niet tot het vaak genoeg is gebeurd.'],
+          simpler: ['Denk aan een trapleuning die loslaat. Je wacht niet tot er drie mensen aan hebben getrokken. De eerste keer is al reden om hem af te zetten en te laten maken.'],
+          ask: ['r3'],
+        },
+      ],
+      said: 'Wat je hoort bij de klant: “Zet er maar een alarm op zodra we onder het doel komen.”',
+      recall: [
+        {
+          q: 'Een cijfer heeft gemiddeld 90 en een ondergrens van 82. Het team wil de actiegrens op het doel van 93. Wat gebeurt er dan?',
+          options: [
+            'Het alarm gaat pas af als het echt heel slecht gaat',
+            'Het alarm gaat af in de weken die een signaal geven',
+            'Het alarm gaat af bij de meeste gewone weken',
+            'Het alarm blijft stil, omdat 93 boven het gemiddelde ligt',
+          ],
+          answer: 'Het alarm gaat af bij de meeste gewone weken',
+          why: 'Het doel ligt boven het gemiddelde, dus een gewone week zit er meestal onder. Begin bij de spreiding en breng het te lage niveau naar een verbeterproject.',
+        },
+        {
+          q: 'Een gemist probleem bij dit cijfer kost weinig, maar elk alarm legt de productie een uur stil. Waar leg je de actiegrens?',
+          options: [
+            'Dichter bij het gemiddelde, zodat niets erdoor glipt',
+            'Verder van het gemiddelde, en de signalen blijf je lezen',
+            'Op het doel, zodat het team scherp blijft op het cijfer',
+            'Nergens, want een duur alarm levert te weinig op',
+          ],
+          answer: 'Verder van het gemiddelde, en de signalen blijf je lezen',
+          why: 'Bij dure alarmen en goedkope missers leg je de lijn later. Een reeks van acht zie je dan niet aan de lijn, dus de grafiek blijf je lezen.',
+        },
+        {
+          kind: 'all',
+          q: 'Je spreekt met een team een actiegrens af. Wat schrijf je naast de waarde? Kies alle juiste antwoorden.',
+          options: [
+            'Wie er kijkt als de lijn wordt overschreden',
+            'Wat die persoon als eerste doet en voor wanneer',
+            'Aan wie hij meldt wat hij heeft gevonden',
+            'Wie er de schuld krijgt van een slechte week',
+            'Welke kleur de lijn op het scherm moet hebben',
+          ],
+          answers: ['Wie er kijkt als de lijn wordt overschreden', 'Wat die persoon als eerste doet en voor wanneer', 'Aan wie hij meldt wat hij heeft gevonden'],
+          why: 'Met naam, eerste stap en melding kan iemand meteen beginnen. Schuld en kleur sturen geen actie.',
+        },
+        {
+          q: 'Het aantal veiligheidsincidenten ligt deze maand gewoon binnen de grenzen, maar er was één ernstig geval. Wat doe je?',
+          options: [
+            'Noteren dat de maand binnen de gewone schommeling ligt',
+            'Wachten of het aantal volgende maand boven de grens komt',
+            'De actiegrens verlagen en bij de volgende maand kijken',
+            'Dat geval uitzoeken, los van wat de telling laat zien',
+          ],
+          answer: 'Dat geval uitzoeken, los van wat de telling laat zien',
+          why: 'Een ernstig geval wordt altijd uitgezocht. De telling zegt iets over hoe vaak, niet over hoe erg.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Koppel elk geval aan de plek van de lijn die erbij past.',
+          pairs: [
+            ['Gemist probleem duur, nakijken goedkoop', 'Eerder, dichter bij het gemiddelde'],
+            ['Elk alarm duur, een gemiste week weinig erg', 'Later, verder van het gemiddelde'],
+            ['Geen reden om af te wijken', 'Op de grens van de gewone spreiding'],
+          ],
+          why: 'De gewone spreiding is het vertrekpunt. Alleen een duidelijk verschil in kosten is een reden om te schuiven.',
+        },
+        {
+          kind: 'order',
+          q: 'Een team wil een actiegrens voor een weekcijfer. Zet de stappen in volgorde.',
+          items: ['Vraag de grafiek met grenzen op', 'Weeg wat missen en wat loos alarm kost', 'Kies de plek van de lijn', 'Spreek af wie wat doet bij de grens'],
+          why: 'Zonder spreiding is er geen vertrekpunt, en de afspraak hoort bij de plek die je kiest.',
+        },
+      ],
+      situation: {
+        scene: 'Verzonnen situatie. Een teamleider klantenservice zegt: “Het doel is 95 procent binnen een dag beantwoord. Zet daar de actiegrens, dan zitten we er bovenop.” De grafiek van twintig weken heeft een gemiddelde van 92 en een ondergrens van 85.',
+        ask: 'Wat zeg je?',
+        model: 'Met de lijn op 95 gaat het alarm bijna elke week, want u zit gemiddeld op 92. Dan kijkt niemand er meer naar. Ik zou beginnen bij 85, of iets hoger als een late reactie u veel kost, en opschrijven wie dan wat doet. Dat u naar 95 wilt, is een verbeterproject.',
+        rubric: ['Legt uit dat de lijn op het doel bij ruis afgaat', 'Begint bij de spreiding en noemt wanneer eerder', 'Scheidt de actiegrens van het verbeteren naar het doel'],
+        pushback: {
+          lines: ['Met 85 accepteer je dus dat we onder de 95 zitten.', 'Liever tien keer te vaak gebeld dan een keer te laat.'],
+          model: 'Nee, 95 blijft het doel en daar werken we aan met een verbeterproject. De actiegrens zegt alleen wanneer we vandaag iets bijzonders doen. Wilt u eerder gebeld worden, dan kan 88. Reken er dan op dat een paar alarmen niets opleveren. Zullen we afspreken wie ze nakijkt?',
+          rubric: ['Houdt doel en actiegrens uit elkaar', 'Neemt de wens om eerder te weten serieus', 'Noemt de prijs in loze alarmen'],
+        },
+      },
+      sayIt: 'Leg in 60 seconden uit waarom een actiegrens op het doel meestal niet werkt.',
+      terms: [
+        { term: 'Actiegrens', def: 'De afgesproken waarde waarbij een benoemde persoon iets doet.' },
+        { term: 'Gemist probleem', def: 'Een echte verandering waarbij niemand in actie komt.' },
+      ],
+    },
+    {
+      id: 'perf.variation.pressure',
+      gist: 'Spreek vooraf af wat er bij de grens gebeurt, en beoordeel een besluit later op wat toen bekend was.',
+      title: 'Beslissen onder druk',
+      pre: [
+        {
+          q: 'Een sponsor koos op goede gronden, maar het liep slecht af. Hoe beoordelen mensen zo’n keuze vaak?',
+          options: [
+            'Milder dan bij een goede afloop, uit medelijden met hem',
+            'Hetzelfde, als ze de gronden van toen maar kennen',
+            'Strenger dan dezelfde keuze met een goede afloop',
+            'Nauwelijks, want over een slechte afloop praat men liever niet',
+          ],
+          answer: 'Strenger dan dezelfde keuze met een goede afloop',
+          why: 'De afloop kleurt het oordeel over de keuze, ook als iemand weet wat de ander toen wist.',
+        },
+      ],
+      parts: [
+        {
+          id: 'before',
+          title: 'Afspreken voordat het misgaat',
+          teach: [
+            'Onder druk kiest iemand anders dan op een rustig moment. Leg daarom voor het overleg vast wat hij doet als het cijfer de actiegrens overschrijdt of een signaal geeft, en wat hij dan laat liggen. Een alinea met datum is genoeg.\n\nBespreek eerst met je projectleider wie dit aan de sponsor vraagt. De pagina en de besluitenlijst ken je uit “Besluiten voor elkaar krijgen”; hier staat de reactie er al voor het cijfer komt.',
+          ],
+          why: ['Vooraf kan de sponsor rustig wegen. In het overleg, met een rood cijfer en toehoorders, wil hij vooral laten zien dat hij handelt.'],
+          simpler: ['Denk aan boodschappen met een lijstje. Met honger in de winkel koop je van alles. Het lijstje dat je na het eten schreef, houdt je bij wat je wilde.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'mind',
+          title: 'Wat verandert u van gedachten?',
+          teach: [
+            'Houdt iemand vast aan zijn mening terwijl de grafiek iets anders laat zien, vraag dan: “Wat zou u van gedachten doen veranderen?” Vraag het nieuwsgierig, niet als val.\n\nNoemt hij iets dat je kunt nakijken, spreek dan af wie dat doet en wanneer. Zegt hij “niets”, dan gaat het gesprek niet over de cijfers. Duw dan niet door in de zaal. Bespreek na afloop met je projectleider wat jullie doen.',
+          ],
+          why: ['Meer bewijs stapelen helpt niet zolang onduidelijk is welk bewijs telt. De vraag laat hem dat zelf noemen.'],
+          simpler: ['Stel dat een vriend zegt dat zijn oude auto prima is. Argumenten ketsen af. Vraag je wanneer hij hem wel zou wegdoen, dan noemt hij misschien de keuring. Daar kun je samen op wachten.'],
+          example: {
+            kind: 'faded',
+            text: 'Verzonnen voorbeeld. Vorige maand is vastgelegd: bij levering op tijd onder 80 procent huurt de sponsor een extra chauffeur in. Deze week is het 83, binnen de grenzen. Een grote klant heeft gemopperd, en de sponsor zegt: “Ik huur er toch een in, mijn gevoel zegt dat het misgaat.”',
+            ask: 'Wat doen jij en je projectleider?',
+            reveal: 'Laat rustig de afspraak zien: de lijn is 80, we zitten op 83 en er is geen signaal. Je projectleider of jij vraagt: “Wat zou u van gedachten doen veranderen, of wat ziet u dat niet in het cijfer zit?” Misschien weet hij iets nieuws, zoals een order die eraan komt. Kiest hij er toch voor, dan is dat zijn besluit: noteer wat hij koos en waarom, zonder verwijt.',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'outcome',
+          title: 'Goed besluit, slechte afloop',
+          teach: [
+            'Een goed besluit kan slecht aflopen en een slecht besluit goed. De afloop hangt ook af van wat niemand kon weten. De tabel zet “goed besluit” en “slecht besluit” tegenover “goede afloop” en “slechte afloop”. Het goede besluit is hier een extra bus op goede gronden: “extra bus, op tijd” of “extra bus, toch te laat”. Het slechte is op de gok niets regelen: “niets geregeld, toch op tijd” of “niets geregeld, te laat”.',
+            'Baron en Hershey (1988) lieten studenten beschreven keuzes over medische zaken en gokken om geld beoordelen. Met een goede afloop vonden ze het denkwerk beter. Het waren studenten en papieren gevallen, geen managers.',
+          ],
+          why: ['Een afloop hangt voor een deel van toeval af. Daarom zegt hij te weinig over de keuze zelf.', 'Wie op de afloop oordeelt, beloont geluk en straft pech. Mensen leren dan vooral zich in te dekken.'],
+          simpler: ['Denk aan iemand die met drank op rijdt en veilig thuiskomt. Niemand noemt dat slim. En wie nuchter rijdt en toch wordt aangereden, heeft niet verkeerd gekozen.', null],
+          pictures: [{ id: 'perf.variation.pressure.four', alt: 'Tabel met goed of slecht besluit tegen goede of slechte afloop, met in elk vak een voorbeeld over een extra bus.' }],
+          ask: ['r2'],
+        },
+        {
+          id: 'lookback',
+          title: 'Eerlijk terugkijken',
+          teach: [
+            'Kijk terug in deze volgorde. Eerst: wat wist men toen, wat was er afgesproken en welke keuzes waren er? Pas daarna de afloop. Tot slot: moet de lijn of de afspraak anders voor de volgende keer?\n\nDaarvoor heb je de notitie van toen nodig. Uit het geheugen lijkt achteraf alsof je het had kunnen zien aankomen. Dit is een werkwijze uit de praktijk, geen onderzochte methode.',
+          ],
+          why: ['De volgorde houdt de afloop even uit beeld, zodat die niet herschrijft wat men destijds redelijk kon denken.'],
+          simpler: ['Denk aan een scheidsrechter die een beslissing naspeelt. Hij kijkt wat hij op dat moment kon zien, vanaf zijn plek, niet wat de camera achter het doel later liet zien.'],
+          ask: ['r3', 'c0', 'c1'],
+        },
+      ],
+      said: 'Wat je hoort bij de directie: “Dat hadden we kunnen zien aankomen.”',
+      recall: [
+        {
+          q: 'Je wilt dat de sponsor straks niet op gevoel reageert op een rood cijfer. Wat regel je met je projectleider vooraf?',
+          options: [
+            'Een afspraak met datum over wat hij dan doet en wat niet',
+            'Een uitleg over ruis en signaal aan het begin van het overleg',
+            'Een tweede grafiek die de sponsor zelf mag samenstellen',
+            'Een regel dat de sponsor bij rood cijfers niet mag spreken',
+          ],
+          answer: 'Een afspraak met datum over wat hij dan doet en wat niet',
+          why: 'Vooraf afgesproken en opgeschreven kun je er straks samen op terugvallen. Een uitleg of een spreekverbod legt niets vast over wat hij doet.',
+        },
+        {
+          q: 'De sponsor zegt over zijn oordeel: “Niets kan mij van gedachten doen veranderen.” Wat doe je dan in het overleg?',
+          options: [
+            'Meer grafieken tonen tot hij niet meer om het bewijs heen kan',
+            'Hem vragen waarom hij de cijfers niet serieus wil nemen',
+            'Niet doorduwen en het na afloop met je projectleider bespreken',
+            'Zijn oordeel overnemen in de notitie als uitkomst van de cijfers',
+          ],
+          answer: 'Niet doorduwen en het na afloop met je projectleider bespreken',
+          why: 'Als geen bewijs telt, helpt meer bewijs niet, en in de zaal verhardt het. Zijn oordeel als uitkomst van de cijfers opschrijven klopt niet.',
+        },
+        {
+          kind: 'all',
+          q: 'Een planner huurde niets in en alles kwam toevallig op tijd. Wat hoort bij een eerlijk oordeel over die keuze? Kies alle juiste antwoorden.',
+          options: [
+            'Wat de planner op dat moment wist over de orders',
+            'Welke afspraak er gold over de actiegrens',
+            'Welke andere keuzes hij toen had',
+            'Dat het op tijd kwam, dus was de keuze goed',
+            'Dat zijn collega het achteraf anders had gedaan',
+          ],
+          answers: ['Wat de planner op dat moment wist over de orders', 'Welke afspraak er gold over de actiegrens', 'Welke andere keuzes hij toen had'],
+          why: 'Een keuze weeg je op kennis, afspraak en mogelijkheden van dat moment. De goede afloop en de wijsheid achteraf horen daar niet bij.',
+        },
+        {
+          q: 'Een besluit van drie maanden terug liep slecht af. Je leidt met je projectleider de terugblik. Waarmee begin je?',
+          options: [
+            'Met de notitie van toen: wat was bekend en afgesproken',
+            'Met wat de afloop heeft gekost aan tijd en geld',
+            'Met wie destijds over dit besluit ging',
+            'Met wat ieder nog weet van dat besluit',
+          ],
+          answer: 'Met de notitie van toen: wat was bekend en afgesproken',
+          why: 'Zo staat vast wat men redelijk kon weten voordat de afloop het beeld kleurt. Herinneringen schuiven mee met wat er daarna gebeurde.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Je helpt met je projectleider een sponsor bij zijn keuzes rond een cijfer. Zet de momenten in volgorde.',
+          items: ['Vooraf opschrijven wat hij doet bij de grens', 'In het overleg de afspraak naast het cijfer leggen', 'Noteren wat hij koos en waarom', 'Later eerst teruglezen wat toen bekend was', 'Dan de afloop bekijken en de afspraak bijstellen'],
+          why: 'Wat vooraf en tijdens is vastgelegd, is later het enige dat niet door de afloop is gekleurd.',
+        },
+        {
+          kind: 'best',
+          q: 'Na een tegenvaller zegt de sponsor: “Die planner heeft gewoon slecht gekozen.” Wat is het beste antwoord?',
+          options: [
+            '“Klopt, het ging mis, dus de keuze was niet goed.”',
+            '“Niemand kon dit weten, dus het was gewoon pech.”',
+            '“Laten we het erbij laten, anders voelt hij zich aangevallen.”',
+            '“Zullen we eerst teruglezen wat hij toen wist?”',
+          ],
+          answer: '“Zullen we eerst teruglezen wat hij toen wist?”',
+          close: '“Niemand kon dit weten, dus het was gewoon pech.”',
+          why: 'Of het pech was of een zwakke keuze, weet je pas als je ziet wat toen bekend was. De andere antwoorden kiezen al voor je kijkt.',
+        },
+      ],
+      situation: {
+        scene: 'Verzonnen situatie. Vorige maand bleef de levering op tijd boven de actiegrens en huurde de planner geen extra chauffeur in, zoals afgesproken. Daarna liep een grote order te laat. De sponsor zegt tegen jou en je projectleider: “Dat had hij moeten zien aankomen.” Je projectleider vraagt jou te reageren.',
+        ask: 'Wat zeg je tegen de sponsor?',
+        model: 'Ik snap dat die order pijn doet. Mag ik eerst de afspraak erbij pakken? De lijn was niet overschreden en de planner deed wat was afgesproken. Zullen we nagaan wat hij toen over die order wist? Had hij het kunnen weten, dan leren we daarvan. Zo niet, dan kijken we of de lijn anders moet.',
+        rubric: ['Erkent de tegenvaller', 'Scheidt wat toen bekend was van de afloop', 'Stelt voor de afspraak te bekijken in plaats van een schuldige te zoeken'],
+        pushback: {
+          lines: ['Het resultaat telt, daar worden wij op afgerekend.', 'Dus die lijn was fout en niemand heeft iets verkeerd gedaan?'],
+          model: 'Het resultaat telt zeker, daarom willen we weten wat we volgende keer anders doen. Of de lijn fout lag, weet ik nog niet. Eén late order kan ook bij een goede lijn gebeuren. Laten we kijken wat toen bekend was en daarna beslissen of de grens eerder moet.',
+          rubric: ['Neemt de druk op het resultaat serieus', 'Trekt geen conclusie uit één afloop', 'Noemt een concrete volgende stap'],
+        },
+      },
+      sayIt: 'Leg in 60 seconden uit waarom je een besluit niet op de afloop beoordeelt.',
+      terms: [
+        { term: 'Uitkomstvertekening', def: 'Een keuze beter of slechter vinden door hoe het afliep (outcome bias).' },
+        { term: 'Terugblik', def: 'Na afloop nagaan wat bekend en afgesproken was, en wat je de volgende keer anders doet.' },
+      ],
+    },
+  ],
+};
