@@ -15,7 +15,7 @@ test('every module with split lessons has the deck; a module without parts does 
   assert.equal(reelOn('eng.ot'), true);
   assert.equal(reelOn('speak.voice'), true);
   assert.equal(reelOn('pm.perform'), false);
-  assert.equal(reelOn('speak.words'), false);
+  assert.equal(reelOn('speak.structure'), false);
   assert.equal(reelOn(undefined), false);
 });
 

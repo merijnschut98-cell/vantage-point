@@ -395,7 +395,7 @@ export default {
           id: 'keep',
           title: 'Drie dingen blijven staan',
           teach: [
-            'Hoe kort ook, drie dingen schrap je niet. Gevaar: kan iemand gewond raken, dan zeg je dat als losse zin, meteen, ook tegen de leidinggevende op de vloer.\n\nOok je besluitvraag blijft: wat je van de ander nodig hebt. En je voorbehoud bij je cijfers: “Dit is op zes metingen.” Dat rijtje van drie komt uit de praktijk, niet uit onderzoek.',
+            'Hoe kort ook, drie dingen schrap je niet. Gevaar: kan iemand gewond raken, dan zeg je dat als losse zin, meteen, ook tegen de leidinggevende op de vloer.\n\nOok je besluitvraag blijft: wat je van de ander nodig hebt. En je voorbehoud bij cijfers, die van jezelf: “Dit is op zes metingen.” Dat rijtje van drie komt uit de praktijk, niet uit onderzoek.',
           ],
           why: [
             'Wat je hier weglaat, merkt de ander pas als hij al iets gedaan heeft. Bij gevaar kan er dan iemand gewond zijn.',
@@ -573,7 +573,7 @@ export default {
           id: 'mislead',
           title: 'Waar en toch misleidend',
           teach: [
-            'Kort zijn over iets pijnlijks is een risico: je kunt iets waars zeggen en toch een verkeerd beeld geven. “De doorlooptijd is gedaald” klopt, maar de ander denkt: gelukt.\n\nRogers en collega’s (2017) onderzochten dat in onderhandelingen. De misleide partij vond het oneerlijk, vooral na een rechtstreekse vraag, en de spreker liep kans op een slechtere naam. Voor een update op het werk is dat niet getest; wij denken dat het daar ook opgaat.',
+            'Kort zijn over iets pijnlijks is een risico: je kunt iets waars zeggen en toch een verkeerd beeld geven. “De doorlooptijd is gedaald” klopt, maar de ander denkt: gelukt. Dat is misleiden met ware woorden.\n\nRogers en collega’s (2017) onderzochten dat in onderhandelingen. De misleide partij vond het oneerlijk, vooral na een rechtstreekse vraag, en de spreker liep kans op een slechtere naam. Voor een update op het werk is dat niet getest; wij denken dat het daar ook opgaat.',
           ],
           why: [
             'Jij let op of je woorden kloppen, de ander op het beeld dat hij eraan overhield. Zo kun jij je eerlijk voelen en hij zich misleid.',
@@ -584,7 +584,7 @@ export default {
           id: 'name',
           title: 'Zeg wat je weglaat',
           teach: [
-            'Je hoeft niet alles te vertellen om eerlijk te zijn. Zeg in drie korte stukken wat je nu niet vertelt, waarom niet, en wanneer de ander het hoort.\n\n“Bij de avonddienst speelt nog iets. Ik wil het eerst met hen nalopen. Donderdag hoort u het.” Wat iemand je in vertrouwen zei, geef je niet door zonder te vragen.',
+            'Je hoeft niet alles te vertellen om eerlijk te zijn. Zeg in drie korte stukken wat je nu niet vertelt, waarom niet, en wanneer de ander het hoort. Dat heet hier open weglaten.\n\n“Bij de avonddienst speelt nog iets. Ik wil het eerst met hen nalopen. Donderdag hoort u het.” Wat iemand je in vertrouwen zei, geef je niet door zonder te vragen.',
           ],
           why: [
             'Wie weet dat er nog iets komt en wanneer, beslist niet op een half beeld en hoeft later niet te vermoeden dat je iets verborg.',
@@ -953,7 +953,7 @@ export default {
           id: 'question',
           title: 'Wie, wat, wanneer',
           teach: [
-            'Een verzoek past in één zin als er drie dingen in zitten: wie, wat en wanneer.\n\n“Kunnen we eens naar de storingslijst kijken?” klinkt vriendelijk, maar niemand hoeft iets te doen. “Karin, vul jij de storingslijst van lijn 2 voor donderdag twaalf uur aan?” is net zo vriendelijk, en nu kan Karin ja of nee zeggen. Bij allebei weet je of de lijst er donderdag ligt.',
+            'Een verzoek in één zin lukt als er drie dingen in zitten: wie, wat en wanneer.\n\n“Kunnen we eens naar de storingslijst kijken?” klinkt vriendelijk, maar niemand hoeft iets te doen. “Karin, vul jij de storingslijst van lijn 2 voor donderdag twaalf uur aan?” is net zo vriendelijk, en nu kan Karin ja of nee zeggen. Bij allebei weet je of de lijst er donderdag ligt.',
           ],
           why: [
             'Een open zin schuift het werk naar de ander: die moet nu raden of je iets vraagt, aan wie en voor wanneer. Raadt hij verkeerd, dan merken jullie dat pas als het te laat is.',
@@ -964,7 +964,7 @@ export default {
           id: 'refuse',
           title: 'Een nee dat je hoort',
           teach: [
-            'Ook een nee past in één zin: iets vriendelijks dat waar is, een duidelijk niet, en hooguit één reden. “Leuk dat je mij vraagt, maar ik doe dit niet, want vrijdag moet mijn rapport af.”\n\n“Dat wordt lastig” is voor jou een nee en voor de ander een misschien.\n\nWaarom één reden genoeg is en hoe je iets anders aanbiedt, staat in Projecten, in de les “Nee zeggen en een ruil aanbieden”.',
+            'Ook een hoorbaar nee past in één zin: iets vriendelijks dat waar is, een duidelijk niet, en hooguit één reden. “Leuk dat je mij vraagt, maar ik doe dit niet, want vrijdag moet mijn rapport af.”\n\n“Dat wordt lastig” is voor jou een nee en voor de ander een misschien.\n\nWaarom één reden genoeg is en hoe je iets anders aanbiedt, staat in Projecten, in de les “Nee zeggen en een ruil aanbieden”.',
           ],
           why: [
             'We denken dat een nee harder aankomt dan het doet. Dat bleek bij afgeslagen uitnodigingen onder vrienden en partners, vaak in bedachte situaties (Givi en Kirk, 2023). Dat is geen werk, maar ga wel na of je angst klopt.',
@@ -1036,7 +1036,7 @@ export default {
           kind: 'all',
           hint: 'Stel dat hij heel graag een ja wil horen. Bij welke antwoorden kan hij dat nog?',
           options: [
-            '“Dat wordt lastig deze maand.”',
+            '“Die workshop wordt lastig deze maand.”',
             '“Leuk idee, maar deze workshop geef ik niet.”',
             '“Ik weet nog niet of dat gaat lukken.”',
             '“Die neem ik er niet bij. Vraag het Sanne eens.”',
@@ -1150,7 +1150,7 @@ export default {
           id: 'choose',
           title: 'Blijven, ruilen of aanpassen',
           teach: [
-            'Blijven staan is niet altijd goed. Vraag jezelf af: hoor ik iets nieuws, of hetzelfde met meer druk?\n\nHetzelfde met meer druk, zoals een compliment, “toe nou” of “iedereen doet het”: blijf staan.\nEr kan iets anders weg of schuiven: ruil.\nEr komt een feit bij waardoor je reden of je plan niet meer klopt: pas je antwoord aan.\n\nHoe je een ruil opbouwt, staat in Projecten, in de les “Nee zeggen en een ruil aanbieden”. Hier gaat het om de keuze.',
+            'Blijven staan is niet altijd goed. Vraag jezelf af: hoor ik iets nieuws, of hetzelfde met meer druk?\n\nHetzelfde met meer druk, zoals een compliment, “toe nou” of “iedereen doet het”: blijf staan.\nEr kan iets anders weg of schuiven: ruil.\nEr komt een nieuw feit bij waardoor je reden of je plan niet meer klopt: pas je antwoord aan.\n\nHoe je een ruil opbouwt, staat in Projecten, in de les “Nee zeggen en een ruil aanbieden”. Hier gaat het om de keuze.',
           ],
           why: [
             'Wie nooit van antwoord verandert, luistert niet. Wie bij elke zucht verandert, heeft geen grens. Het verschil zit in wat de ander erbij zegt, niet in hoe hard hij het zegt.',
@@ -1378,7 +1378,7 @@ export default {
           id: 'repair',
           title: 'Als je te hard was',
           teach: [
-            'Soms schoot je echt uit. Weet je het niet zeker, vraag het dan eerst na. Vaak viel het mee; waarom, staat in Projecten, in de les “Assertief, niet agressief”.\n\nWeet je het wel zeker? Zeg dan sorry en wat je deed, zonder “maar”, en wat je de volgende keer anders doet. Je sorry gaat over de toon. Het besluit blijft staan.',
+            'Soms schoot je echt uit. Weet je het niet zeker, vraag het dan eerst na. Vaak viel het mee; waarom, staat in Projecten, in de les “Assertief, niet agressief”.\n\nWeet je het wel zeker? Herstellen doe je zo: zeg sorry en wat je deed, zonder “maar”, en wat je de volgende keer anders doet. Je sorry gaat over de toon. Het besluit blijft staan.',
           ],
           why: [
             'In een onderzoek beoordeelden mensen geschreven excuses van een verzonnen sollicitant. Het zwaarst telde dat hij zijn fout toegaf, daarna dat hij aanbood het goed te maken (Lewicki en collega’s, 2016). Excuses die je hardop zegt, zijn daar niet getest.',
@@ -1634,7 +1634,7 @@ export default {
           id: 'own',
           title: 'Zoek je eigen woord',
           teach: [
-            'Veel mensen hebben een paar vaste woorden. Bij de een is het ‘eigenlijk’, bij de ander ‘toch?’. Zelf hoor je ze nauwelijks, omdat ze automatisch komen.\n\nNeem daarom één woord tegelijk: zoek in een opname wat het vaakst terugkomt en werk deze week daaraan. Dit is praktijkervaring, geen onderzocht recept.',
+            'Veel mensen hebben een paar vaste woorden. Bij de een is het ‘eigenlijk’, bij de ander ‘toch?’. Zelf hoor je ze nauwelijks, omdat ze automatisch komen.\n\nZo’n vast woord is je gewoontewoord. Neem daarom één woord tegelijk: zoek in een opname wat het vaakst terugkomt en werk deze week daaraan. Dit is praktijkervaring, geen onderzocht recept.',
           ],
           why: ['Op één gewoonte letten lukt terwijl je praat. Alles tegelijk bewaken kost zoveel aandacht dat je je punt kwijtraakt.'],
           ask: ['r0'],
@@ -2064,7 +2064,7 @@ export default {
           id: 'share',
           title: 'Eerst iets wat echt klopt',
           teach: [
-            'De eerste zin is geen beleefd opstapje. Zeg iets wat je echt begrijpt of deelt, zoals zijn doel: “Je wilt dat de wachttijd omlaag gaat.” Vind je niets om het mee eens te zijn, vat dan samen wat hij wil.\n\nIn een online experiment kregen sommige schrijvers tips, zoals: toon begrip en zoek iets waar je het mee eens bent. Lezers met een andere mening vonden hun reacties overtuigender (Yeomans en collega’s, 2020). Het ging over maatschappelijke kwesties. De stap naar je werk is onze stap.',
+            'De eerste zin is geen beleefd opstapje. Zeg iets wat je echt begrijpt of deelt, zoals een gedeeld doel: “Je wilt dat de wachttijd omlaag gaat.” Vind je niets om het mee eens te zijn, vat dan samen wat hij wil.\n\nIn een online experiment kregen sommige schrijvers tips, zoals: toon begrip en zoek iets waar je het mee eens bent. Lezers met een andere mening vonden hun reacties overtuigender (Yeomans en collega’s, 2020). Het ging over maatschappelijke kwesties. De stap naar je werk is onze stap.',
           ],
           why: [
             'Een doel deel je vaak wel, ook als je de aanpak anders ziet. Dan gaat het verschil over de weg ernaartoe, en niet over wie van jullie gelijk heeft.',
@@ -2252,7 +2252,7 @@ export default {
           id: 'saw',
           title: 'Blijf bij wat je zag',
           teach: [
-            'De zin over gedrag bevat wat een camera had gezien of gehoord: “Je kwam om tien over zeven.” Niet “je bent slordig” of “het boeit je niet”.\n\nKluger en DeNisi (1996) legden veel studies naar feedback naast elkaar, uit het lab en van het werk. Gemiddeld hielp feedback, maar in ruim een derde van de gevallen werd de prestatie slechter. Het werkte minder goed als de aandacht van de taak naar de persoon verschoof. Dat dit ook voor jouw gesprek geldt, is onze stap.',
+            'De zin over waarneembaar gedrag bevat wat een camera had gezien of gehoord: “Je kwam om tien over zeven.” Niet “je bent slordig” of “het boeit je niet”.\n\nKluger en DeNisi (1996) legden veel studies naar feedback naast elkaar, uit het lab en van het werk. Gemiddeld hielp feedback, maar in ruim een derde van de gevallen werd de prestatie slechter. Het werkte minder goed als de aandacht van de taak naar de persoon verschoof. Dat dit ook voor jouw gesprek geldt, is onze stap.',
           ],
           why: [
             'Aan gedrag kan hij iets doen. Bij een oordeel over wie hij is, gaat zijn aandacht naar zichzelf verdedigen en blijft alles zoals het was.',
@@ -2446,7 +2446,7 @@ export default {
           id: 'hidden',
           title: 'Een vraag met een oordeel erin',
           teach: [
-            '“Vind je zelf niet dat dit wat snel gaat?” is geen vraag. Het is jouw mening met een vraagteken erachter. De ander hoort het oordeel en moet ook nog raden wat je wilt. Dat is slechter dan gewoon vragen of gewoon zeggen.\n\nDe test: kun je met elk antwoord iets? Wil je maar één antwoord horen, zeg dat dan zelf: “Ik vind dit te snel, want we hebben de oorzaak nog niet gezien.”',
+            '“Vind je zelf niet dat dit wat snel gaat?” is geen vraag. Het is een verkapte mening: jouw oordeel met een vraagteken erachter. De ander hoort het oordeel en moet ook nog raden wat je wilt. Dat is slechter dan gewoon vragen of gewoon zeggen.\n\nDe test: kun je met elk antwoord iets? Wil je maar één antwoord horen, zeg dat dan zelf: “Ik vind dit te snel, want we hebben de oorzaak nog niet gezien.”',
           ],
           why: [
             'Wie merkt dat er een goed antwoord is, gaat dat zoeken of gaat dwarsliggen. In beide gevallen denkt hij niet meer na over het werk.',
@@ -2457,7 +2457,7 @@ export default {
           id: 'switch',
           title: 'Wisselen als het niet werkt',
           teach: [
-            'Werkt je keuze niet, wissel dan en zeg dat erbij.\n\nJe vroeg, en het blijft stil of draait rond: “Ik zeg nu gewoon wat ik zie.”\nJe zei het, en hij gaat zich verdedigen: “Misschien mis ik iets. Wat heb jij gezien?”',
+            'Werkt je keuze niet, wissel dan en zeg dat erbij: openlijk wisselen.\n\nJe vroeg, en het blijft stil of draait rond: “Ik zeg nu gewoon wat ik zie.”\nJe zei het, en hij gaat zich verdedigen: “Misschien mis ik iets. Wat heb jij gezien?”',
           ],
           why: [
             'Zeg je hardop dat je wisselt, dan voelt het niet als een strikvraag die alsnog op jouw mening uitloopt.',
@@ -2631,7 +2631,7 @@ export default {
           id: 'first',
           title: 'Het nieuws voorop',
           teach: [
-            'Bij slecht nieuws wil je eerst uitleggen. Draai het om: eerst wat er verandert, dan pas waarom. “De meting van vorige week kunnen we niet gebruiken.”\n\nTwee Amerikaanse onderzoekers legden 145 mensen bedachte slechte berichten voor, telkens in twee versies. De meesten hechtten het meest aan duidelijk en direct (Manning en Amare, 2017). Ze stelden zich het nieuws alleen voor. De stap naar jouw gesprek is onze stap.\n\nVroeg melden staat in Projecten, in de les “Eerlijke status”.',
+            'Bij slecht nieuws wil je eerst uitleggen. Draai het om, nieuws voorop: eerst wat er verandert, dan pas waarom. “De meting van vorige week kunnen we niet gebruiken.”\n\nTwee Amerikaanse onderzoekers legden 145 mensen bedachte slechte berichten voor, telkens in twee versies. De meesten hechtten het meest aan duidelijk en direct (Manning en Amare, 2017). Ze stelden zich het nieuws alleen voor. De stap naar jouw gesprek is onze stap.\n\nVroeg melden staat in Projecten, in de les “Eerlijke status”.',
           ],
           why: [
             'Tijdens een aanloop voelt de ander dat er iets komt en gaat hij raden. Hij luistert dan waar het heen gaat, niet naar wat je uitlegt.',
@@ -2664,7 +2664,7 @@ export default {
           id: 'react',
           title: 'De eerste reactie',
           teach: [
-            'Reken op een reactie: boosheid, ongeloof, “kan het echt niet?”. Benoem wat je hoort: “Ik snap dat dit slecht valt, je hebt die datum genoemd.” Laat het nieuws even groot. Zeg niet “misschien worden het twee weken” omdat hij schrikt.\n\nZeg daarna wat vaststaat, wat nog open is en wanneer hij meer hoort. Beloof wat je kunt waarmaken. Meer over zo’n gesprek staat in Projecten, “Moeilijke gesprekken”.',
+            'Reken op een eerste reactie: boosheid, ongeloof, “kan het echt niet?”. Benoem wat je hoort: “Ik snap dat dit slecht valt, je hebt die datum genoemd.” Laat het nieuws even groot. Zeg niet “misschien worden het twee weken” omdat hij schrikt.\n\nZeg daarna wat vaststaat, wat nog open is en wanneer hij meer hoort. Beloof wat je kunt waarmaken. Meer over zo’n gesprek staat in Projecten, “Moeilijke gesprekken”.',
           ],
           why: [
             'Maak je het nieuws kleiner om de sfeer te redden, dan plant hij met iets wat niet klopt, en moet je het later nog eens brengen.',

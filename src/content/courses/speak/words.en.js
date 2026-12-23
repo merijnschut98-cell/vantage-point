@@ -398,7 +398,7 @@ export default {
           id: 'keep',
           title: 'Three things stay in',
           teach: [
-            'However short you are, three things stay. Danger: if someone can get hurt, say so as its own sentence, at once, and tell the supervisor on the floor.\n\nThe ask stays too: what you need from the other person. So does the caveat on your figures: “That is from six readings.” This list of three comes from practice, not from research.',
+            'However short you are, three things stay. Danger: if someone can get hurt, say so as its own sentence, at once, and tell the supervisor on the floor.\n\nThe ask stays too: what you need from the other person. So does the caveat on figures of your own: “That is from six readings.” This list of three comes from practice, not from research.',
           ],
           why: [
             'If you drop one of these, the other person finds out after acting. With danger, someone may be hurt by then.',
@@ -576,7 +576,7 @@ export default {
           id: 'mislead',
           title: 'True and still misleading',
           teach: [
-            'Being brief about something painful carries a risk: you can say something true and still leave the wrong picture. “Lead time is down” is correct, and your listener hears: it worked.\n\nRogers and colleagues (2017) studied this in negotiations. The people misled found it unethical, especially after a direct question, and the speaker risked a worse reputation. It has not been tested for updates at work; we expect the same there.',
+            'Being brief about something painful carries a risk: you can say something true and still leave the wrong picture. “Lead time is down” is correct, and your listener hears: it worked. That is misleading with true words.\n\nRogers and colleagues (2017) studied this in negotiations. The people misled found it unethical, especially after a direct question, and the speaker risked a worse reputation. It has not been tested for updates at work; we expect the same there.',
           ],
           why: [
             'You check whether your words are true; the other person goes by the picture they were left with. So you can feel honest while they feel misled.',
@@ -587,7 +587,7 @@ export default {
           id: 'name',
           title: 'Name what you leave out',
           teach: [
-            'You do not have to tell everything to be honest. In three short pieces, say what you are not going into now, why not, and when they will hear it.\n\n“There is an issue on the evening shift. I want to go through it with them first. You’ll have it on Thursday.” What someone told you in confidence you do not pass on without asking them.',
+            'You do not have to tell everything to be honest. In three short pieces, say what you are not going into now, why not, and when they will hear it. Call it leaving out openly.\n\n“There is an issue on the evening shift. I want to go through it with them first. You’ll have it on Thursday.” What someone told you in confidence you do not pass on without asking them.',
           ],
           why: [
             'Someone who knows more is coming, and when, will not decide on half a picture and has no later reason to suspect you hid something.',
@@ -956,7 +956,7 @@ export default {
           id: 'question',
           title: 'Who, what, when',
           teach: [
-            'A request fits in one sentence if it holds three things: who, what and when.\n\n“Could we have a look at the breakdown list some time?” sounds friendly, but nobody has to do anything. “Karin, will you complete the breakdown list for line 2 by twelve on Thursday?” is just as friendly, and now Karin can say yes or no. Either way, you know whether the list will be there on Thursday.',
+            'A one-sentence request works if it holds three things: who, what and when.\n\n“Could we have a look at the breakdown list some time?” sounds friendly, but nobody has to do anything. “Karin, will you complete the breakdown list for line 2 by twelve on Thursday?” is just as friendly, and now Karin can say yes or no. Either way, you know whether the list will be there on Thursday.',
           ],
           why: [
             'A vague sentence hands the work to the listener, who now has to guess whether you are asking, whom, and for when. If he guesses wrong, you both find out too late.',
@@ -967,7 +967,7 @@ export default {
           id: 'refuse',
           title: 'A no people can hear',
           teach: [
-            'A no fits in one sentence too: something kind that is true, a clear not, and one reason at most. “Nice of you to ask me, but I won’t be doing this, because my report is due on Friday.”\n\n“That’s going to be tricky” is a no to you and a maybe to the other person.\n\nWhy one reason is enough, and how to offer something else, is in Projects, in the lesson “Saying no and offering a trade”.',
+            'An audible no fits in one sentence too: something kind that is true, a clear not, and one reason at most. “Nice of you to ask me, but I won’t be doing this, because my report is due on Friday.”\n\n“That’s going to be tricky” is a no to you and a maybe to the other person.\n\nWhy one reason is enough, and how to offer something else, is in Projects, in the lesson “Saying no and offering a trade”.',
           ],
           why: [
             'We expect a no to hit harder than it does. That showed with declined invitations among friends and partners, often in imagined situations (Givi and Kirk, 2023). That isn’t work, but do check whether your fear is right.',
@@ -1039,7 +1039,7 @@ export default {
           kind: 'all',
           hint: 'Suppose he would love to hear a yes. In which answers can he still hear one?',
           options: [
-            '“That’s going to be tricky this month.”',
+            '“That workshop will be tricky this month.”',
             '“Nice idea, but I won’t be running this workshop.”',
             '“I won’t know until I’ve looked at my week.”',
             '“I’m not taking this workshop on. Try Sanne.”',
@@ -1153,7 +1153,7 @@ export default {
           id: 'choose',
           title: 'Hold, trade or change',
           teach: [
-            'Holding is not always right. Ask yourself: am I hearing something new, or the same thing with more pressure?\n\nThe same with more pressure, such as a compliment, “oh, come on” or “everyone does it”: hold.\nSomething else can go or move: trade.\nA fact turns up and your reason or your plan no longer stands: change your answer.\n\nHow to build a trade is in Projects, in the lesson “Saying no and offering a trade”. Here it is about the choice.',
+            'Holding is not always right. Ask yourself: am I hearing something new, or the same thing with more pressure?\n\nThe same with more pressure, such as a compliment, “oh, come on” or “everyone does it”: hold.\nSomething else can go or move: trade.\nA new fact turns up and your reason or your plan no longer stands: change your answer.\n\nHow to build a trade is in Projects, in the lesson “Saying no and offering a trade”. Here it is about the choice.',
           ],
           why: [
             'If you never change your answer, you aren’t listening. If you change it at every sigh, you have no boundary. The difference is in what the other person adds, not in how hard he pushes.',
@@ -1381,7 +1381,7 @@ export default {
           id: 'repair',
           title: 'When you were too hard',
           teach: [
-            'Sometimes you really did lash out. If you’re not sure, ask first. Often it wasn’t that bad; why is in Projects, in the lesson “Assertive, not aggressive”.\n\nAre you sure? Then say sorry and what you did, without a “but”, and what you will do differently next time. Your sorry is about the tone. The decision stands.',
+            'Sometimes you really did lash out. If you’re not sure, ask first. Often it wasn’t that bad; why is in Projects, in the lesson “Assertive, not aggressive”.\n\nAre you sure? To repair it, say sorry and what you did, without a “but”, and what you will do differently next time. Your sorry is about the tone. The decision stands.',
           ],
           why: [
             'In one study, people judged written apologies from an invented job applicant. Admitting the mistake counted most, then offering to make it right (Lewicki and others, 2016). Apologies said aloud were not tested.',
@@ -1637,7 +1637,7 @@ export default {
           id: 'own',
           title: 'Find your own word',
           teach: [
-            'Many people have a few fixed words. For one it is “just”, for another “right?”. You hardly hear your own, because they come by themselves.\n\nSo take one word at a time: find what comes back most in a recording and work on that this week. This is practical experience, not a tested recipe.',
+            'Many people have a few fixed words. For one it is “just”, for another “right?”. You hardly hear your own, because they come by themselves.\n\nThat is your habit word. So take one word at a time: find what comes back most in a recording and work on that this week. This is practical experience, not a tested recipe.',
           ],
           why: ['You can watch one habit while you talk. Guarding everything at once takes so much attention that you lose your point.'],
           ask: ['r0'],
@@ -2067,7 +2067,7 @@ export default {
           id: 'share',
           title: 'First something that’s true',
           teach: [
-            'The first sentence is not a polite warm-up. Say something you really understand or share, such as their aim: “You want the waiting time down.” If there is nothing you agree with, sum up what they want.\n\nIn an online experiment some of the writers were given four tips, such as: show understanding and find something you agree on. Readers with a different opinion rated their replies as more persuasive (Yeomans and others, 2020). The topics were social issues. The step to your work is ours.',
+            'The first sentence is not a polite warm-up. Say something you really understand or share, such as a shared aim: “You want the waiting time down.” If there is nothing you agree with, sum up what they want.\n\nIn an online experiment some of the writers were given four tips, such as: show understanding and find something you agree on. Readers with a different opinion rated their replies as more persuasive (Yeomans and others, 2020). The topics were social issues. The step to your work is ours.',
           ],
           why: [
             'You often share an aim even when you see the approach differently. Then the difference is about how to get there, and not about which of you is right.',
@@ -2255,7 +2255,7 @@ export default {
           id: 'saw',
           title: 'Stay with what you saw',
           teach: [
-            'The sentence about behaviour holds what a camera would have seen or heard: “You came in at ten past seven.” Not “you’re sloppy” or “you don’t care”.\n\nKluger and DeNisi (1996) pooled many studies of feedback, in the lab and at work. On average it helped, but in over a third of cases performance got worse. It worked less well when attention moved from the task to the person. That this holds for your conversation too is our step.',
+            'The sentence about observable behaviour holds what a camera would have seen or heard: “You came in at ten past seven.” Not “you’re sloppy” or “you don’t care”.\n\nKluger and DeNisi (1996) pooled many studies of feedback, in the lab and at work. On average it helped, but in over a third of cases performance got worse. It worked less well when attention moved from the task to the person. That this holds for your conversation too is our step.',
           ],
           why: [
             'He can do something about behaviour. With a judgement about who he is, his attention goes to defending himself and everything stays as it was.',
@@ -2449,7 +2449,7 @@ export default {
           id: 'hidden',
           title: 'A question with a verdict inside',
           teach: [
-            '“Don’t you think yourself that this is going a bit fast?” is not a question. It is your opinion with a question mark. They hear the verdict and also have to guess what you want. That is worse than simply asking or simply telling.\n\nThe test: can you do something with any answer? If you want to hear just one, say it yourself: “I think this is too fast, because we haven’t seen the cause yet.”',
+            '“Don’t you think yourself that this is going a bit fast?” is not a question. It is a disguised opinion with a question mark. They hear the verdict and also have to guess what you want. That is worse than simply asking or simply telling.\n\nThe test: can you do something with any answer? If you want to hear just one, say it yourself: “I think this is too fast, because we haven’t seen the cause yet.”',
           ],
           why: [
             'Someone who notices there is a right answer starts hunting for it or digs in. Either way they stop thinking about the work.',
@@ -2460,7 +2460,7 @@ export default {
           id: 'switch',
           title: 'Switch when it isn’t working',
           teach: [
-            'If your choice isn’t working, switch and say that you do.\n\nYou asked, and it stays quiet or goes round: “I’ll simply say what I see now.”\nYou told, and they start defending: “Maybe I’m missing something. What have you seen?”',
+            'If your choice isn’t working, make an open switch: change and say that you do.\n\nYou asked, and it stays quiet or goes round: “I’ll simply say what I see now.”\nYou told, and they start defending: “Maybe I’m missing something. What have you seen?”',
           ],
           why: [
             'When you say aloud that you are switching, it doesn’t feel like a trick question that ends in your opinion after all.',
@@ -2634,7 +2634,7 @@ export default {
           id: 'first',
           title: 'The news first',
           teach: [
-            'With bad news you want to explain first. Turn it round: first what changes, then why. “We can’t use last week’s measurement.”\n\nTwo American researchers showed 145 people made-up bad news, each time in two versions. Most of them valued clear and direct above all (Manning and Amare, 2017). They were only imagining the news. The step to your conversation is ours.\n\nReporting early is in Projects, in the lesson “Honest status”.',
+            'With bad news you want to explain first. Turn it round, news first: what changes, then why. “We can’t use last week’s measurement.”\n\nTwo American researchers showed 145 people made-up bad news, each time in two versions. Most of them valued clear and direct above all (Manning and Amare, 2017). They were only imagining the news. The step to your conversation is ours.\n\nReporting early is in Projects, in the lesson “Honest status”.',
           ],
           why: [
             'During a warm-up they sense something is coming and start guessing. They listen for where it is going, not to what you explain.',
@@ -2667,7 +2667,7 @@ export default {
           id: 'react',
           title: 'The first reaction',
           teach: [
-            'Expect a reaction: anger, disbelief, “is there really no way?”. Name what you hear: “I see this lands badly, you have given people that date.” Keep the news the same size. Don’t say “maybe it will be two weeks” because they are shocked.\n\nThen say what is fixed, what is still open and when they will hear more. Promise what you can deliver. More on such talks is in Projects, “Difficult conversations”.',
+            'Expect a first reaction: anger, disbelief, “is there really no way?”. Name what you hear: “I see this lands badly, you have given people that date.” Keep the news the same size. Don’t say “maybe it will be two weeks” because they are shocked.\n\nThen say what is fixed, what is still open and when they will hear more. Promise what you can deliver. More on such talks is in Projects, “Difficult conversations”.',
           ],
           why: [
             'If you shrink the news to save the mood, they plan on something that isn’t true, and you have to bring it again later.',

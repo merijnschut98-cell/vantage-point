@@ -6,58 +6,58 @@
 export default {
   'speak.words/short': {
     2: {
-      nl: 'Op Werkkennis ga je van één zin naar een hele update. Je kiest wat eruit kan en hoort in je eigen opname of het korter werd. Praat niet sneller, haal iets weg.',
-      en: 'At Working knowledge you go from one sentence to a whole update. You choose what can go and hear in your own recording whether it got shorter. Do not talk faster, take something out.',
+      nl: 'Van één zin ga je bij Werkkennis naar een hele update. Je kiest wat eruit kan en hoort in je eigen opname of het korter werd. Praat niet sneller, haal iets weg.',
+      en: 'From one sentence you move to a whole update at Working knowledge. You choose what can go and hear in your own recording whether it got shorter. Do not talk faster, take something out.',
     },
     3: {
-      nl: 'Op Gevorderd kies je per luisteraar. Dezelfde waarneming vraagt van een manager iets anders dan van een ploeg. Je leert ook wat je nooit weglaat.',
-      en: 'At Advanced you choose per listener. The same observation asks something else of a manager than of a shift. You also learn what you never leave out.',
+      nl: 'Gevorderd draait om de luisteraar voor je. Dezelfde waarneming vraagt van een manager iets anders dan van een ploeg. Je leert ook wat je nooit weglaat.',
+      en: 'Advanced is about the listener in front of you. The same observation asks something else of a manager than of a shift. You also learn what you never leave out.',
     },
     4: {
-      nl: 'Op Expert wordt kort lastig, want het nieuws is maar half goed. Je weegt wat je nu zegt en wat later, zonder een verkeerd beeld te geven.',
-      en: 'At Expert being brief gets harder, because the news is only half good. You weigh what to say now and what later, without giving a wrong picture.',
+      nl: 'Kort zijn wordt lastig bij Expert, want het nieuws is maar half goed. Je weegt wat je nu zegt en wat later, zonder een verkeerd beeld te geven.',
+      en: 'Being brief gets harder at Expert, because the news is only half good. You weigh what to say now and what later, without giving a wrong picture.',
     },
   },
   'speak.words/assert': {
     2: {
-      nl: 'Op Werkkennis vraag je en weiger je hardop. Je oefent een zin die de ander niet kan missen, en de stilte erna. Daarna hoor je of je hem heel liet.',
-      en: 'At Working knowledge you ask and refuse out loud. You practise a sentence the other person cannot miss, and the silence after it. Then you hear whether you left it whole.',
+      nl: 'Vragen en weigeren doe je bij Werkkennis hardop. Je oefent een zin die de ander niet kan missen, en de stilte erna. Daarna hoor je of je hem heel liet.',
+      en: 'Asking and refusing happen out loud at Working knowledge. You practise a sentence the other person cannot miss, and the silence after it. Then you hear whether you left it whole.',
     },
     3: {
-      nl: 'Op Gevorderd komt er druk bij. De ander vraagt door en jij kiest of je blijft staan, ruilt of je antwoord aanpast. Je oefent dat op zijn zinnen.',
-      en: 'At Advanced pressure comes in. The other person pushes and you choose whether to hold, trade or change your answer. You practise that against their lines.',
+      nl: 'Nu komt er druk bij, want dit is Gevorderd. De ander vraagt door en jij kiest of je blijft staan, ruilt of je antwoord aanpast. Je oefent dat op zijn zinnen.',
+      en: 'Now pressure comes in, because this is Advanced. The other person pushes and you choose whether to hold, trade or change your answer. You practise that against their lines.',
     },
     4: {
-      nl: 'Op Expert sta je als captain tegenover mensen die je goed kent. Het besluit ligt vast, maar de vorm kies je. Ook herstellen hoort erbij.',
-      en: 'At Expert you are the captain facing people you know well. The decision is fixed, but you choose the form. Putting things right is part of it too.',
+      nl: 'Als captain sta je bij Expert tegenover mensen die je goed kent. Het besluit ligt vast, maar de vorm kies je. Ook herstellen hoort erbij.',
+      en: 'As captain you face people you know well at Expert. The decision is fixed, but you choose the form. Putting things right is part of it too.',
     },
   },
   'speak.words/hedges': {
     2: {
-      nl: 'Op Werkkennis pak je je eigen gewoonte aan. Je neemt jezelf op, zoekt het woord dat terugkomt en probeert het nog eens. Kleine winst telt.',
-      en: 'At Working knowledge you take on your own habit. You record yourself, find the word that keeps coming back and try again. A small gain counts.',
+      nl: 'Je eigen gewoonte is bij Werkkennis aan de beurt. Je neemt jezelf op, zoekt het woord dat terugkomt en probeert het nog eens. Kleine winst telt.',
+      en: 'Your own habit gets its turn at Working knowledge. You record yourself, find the word that keeps coming back and try again. A small gain counts.',
     },
     3: {
-      nl: 'Op Gevorderd schrap je niet alles meer. Sommige voorbehouden zijn waar en nodig. Je leert kiezen wanneer je stevig praat en wanneer je ruimte laat.',
-      en: 'At Advanced you no longer cut everything. Some hedges are true and needed. You learn to choose when to speak firmly and when to leave room.',
+      nl: 'Niet alles hoeft weg, en dat maakt dit Gevorderd. Sommige voorbehouden zijn waar en nodig. Je leert kiezen wanneer je stevig praat en wanneer je ruimte laat.',
+      en: 'Not everything has to go, and that makes this Advanced. Some hedges are true and needed. You learn to choose when to speak firmly and when to leave room.',
     },
     4: {
-      nl: 'Op Expert praat je met iemand die hoger staat en zekerheid wil. Je houdt je antwoord eerlijk over wat je niet weet, ook als hij aandringt.',
-      en: 'At Expert you talk to someone senior who wants certainty. You keep your answer honest about what you do not know, even when they push.',
+      nl: 'Iemand die hoger staat wil zekerheid, en daarmee werk je bij Expert. Je houdt je antwoord eerlijk over wat je niet weet, ook als hij aandringt.',
+      en: 'Someone senior wants certainty, and you work with that at Expert. You keep your answer honest about what you do not know, even when they push.',
     },
   },
   'speak.words/disagree': {
     2: {
-      nl: 'Op Werkkennis ga je van oneens zijn naar feedback geven. Je zegt wat er gebeurde en wat je vraagt, in een paar zinnen en hardop.',
-      en: 'At Working knowledge you go from disagreeing to giving feedback. You say what happened and what you ask, in a few sentences and out loud.',
+      nl: 'Van oneens zijn stap je bij Werkkennis naar feedback geven. Je zegt wat er gebeurde en wat je vraagt, in een paar zinnen en hardop.',
+      en: 'From disagreeing you step to giving feedback at Working knowledge. You say what happened and what you ask, in a few sentences and out loud.',
     },
     3: {
-      nl: 'Op Gevorderd kies je of je vraagt of zegt. Dat hangt af van wie wat weet en hoeveel tijd er is. Je leert ook openlijk te wisselen.',
-      en: 'At Advanced you choose whether to ask or to tell. That depends on who knows what and how much time there is. You also learn to switch openly.',
+      nl: 'Vragen of zeggen is bij Gevorderd de keuze. Dat hangt af van wie wat weet en hoeveel tijd er is. Je leert ook openlijk te wisselen.',
+      en: 'Asking or telling is the choice at Advanced. That depends on who knows what and how much time there is. You also learn to switch openly.',
     },
     4: {
-      nl: 'Op Expert breng je nieuws dat niemand wil horen. De zin zelf is kort. Moeilijk wordt het na de reactie, en die oefen je hier.',
-      en: 'At Expert you bring news nobody wants to hear. The sentence itself is short. The hard part comes after the reaction, and you practise it here.',
+      nl: 'Nieuws dat niemand wil horen, breng je bij Expert. De zin zelf is kort. Moeilijk wordt het na de reactie, en die oefen je hier.',
+      en: 'News nobody wants to hear is yours to bring at Expert. The sentence itself is short. The hard part comes after the reaction, and you practise it here.',
     },
   },
   'speak.voice/pace': {
