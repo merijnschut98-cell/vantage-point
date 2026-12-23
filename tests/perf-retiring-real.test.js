@@ -23,7 +23,8 @@ const NOW = new Date(2026, 11, 23, 9).getTime();
 const TODAY = '2026-12-23';
 const SETS = [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6], [1, 2, 4, 5]];
 const real = MODULES.find((m) => m.id === 'pm.perform');
-const modulesWith = (entry) => MODULES.flatMap((m) => (m.id !== 'pm.perform' ? [m] : entry ? [entry] : []));
+// Not a swap in place: after wave 7 the index has no pm.perform left to swap, and these cases still need it.
+const modulesWith = (entry) => [...MODULES.filter((m) => m.id !== 'pm.perform'), ...(entry ? [entry] : [])];
 
 function mismatch(entry, shipped) {
   const want = pmPerformAt(shipped);
