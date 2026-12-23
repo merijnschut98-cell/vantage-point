@@ -966,3 +966,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | fix perf.dashboards charts | sonnet | 26 | 1.7 min | 229k | in re-review |
 | 2026-12-23 | review perf.dashboards notation | opus | 45 | 7.9 min | 329k | 20 Important, exact texts |
 | 2026-12-23 | draft perf.dashboards board | sonnet | 40 | 8.8 min | 331k | in review |
+| 2026-12-23 | fix perf.dashboards notation | sonnet | 21 | 1.2 min | 191k | in re-review |
