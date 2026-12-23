@@ -347,6 +347,7 @@ export default {
         },
         {
           q: 'Wat is technische schuld?',
+          hint: 'Een schuld betaal je later af, met rente. Wat is in software de lening geweest?',
           options: [
             'Geld dat IT een leverancier nog schuldig is voor software',
             'Overuren die het team nog moet opnemen',
@@ -829,6 +830,7 @@ export default {
         },
         {
           q: 'Een maakbedrijf ontwikkelt producten volgens een stage-gate-proces en wil er software-iteraties in passen. Welke beschrijving past bij dat proces?',
+          hint: 'Kijk naar de twee woorden stage en gate: wat gebeurt er bij een poort?',
           options: [
             'Een sprint van vier weken met een vaste scope',
             'Een testaanpak die software in fases controleert',
@@ -927,6 +929,7 @@ export default {
       pre: [
         {
           q: 'Hoe lang duurt een sprint, de vaste werkperiode in Scrum, volgens de Scrum Guide?',
+          hint: 'Scrum wil snel feedback. Denk aan de langste periode die daar nog bij past.',
           options: [
             'Een week, niet langer',
             'Hooguit één maand',
@@ -1038,6 +1041,7 @@ export default {
         },
         {
           q: 'Wat doet de Product Owner?',
+          hint: 'Het woord owner gaat over eigenaarschap. Waarvan is deze persoon de eigenaar: van de mensen, de planning of iets anders?',
           options: [
             'Bewaakt de waarde: wat eerst komt en waarom',
             'Schrijft mee aan de code',
@@ -1147,7 +1151,7 @@ export default {
         },
         {
           term: 'Developers',
-          def: 'De mensen in het Scrum Team die het werk maken, zoals programmeurs, testers en analisten.',
+          def: 'Mensen die een product bouwen, zoals programmeurs, testers en analisten. In Scrum: degenen in het Scrum Team die het werk maken.',
         },
       ],
     },
@@ -1281,6 +1285,7 @@ export default {
         },
         {
           q: 'Wat is de Sprint Review?',
+          hint: 'Review betekent terugkijken, maar wie zit er aan tafel en wat doe je daarna met wat je hoort?',
           options: [
             'Een beoordeling waarin de manager de output van de Developers over de sprint bespreekt',
             'Een werksessie met belanghebbenden over wat af is en wat nu komt',
@@ -1733,6 +1738,7 @@ export default {
         },
         {
           q: 'Een team spreekt over zijn “proxy Product Owner”. Welke omschrijving past daar het best bij?',
+          hint: 'Een proxy is een tussenpersoon. Wat kan een tussenpersoon meestal niet zelf?',
           options: [
             'Een tweede Product Owner die invalt in de vakanties',
             'Iemand zonder mandaat die elke beslissing moet navragen',
@@ -1986,6 +1992,7 @@ export default {
         },
         {
           q: 'Wat is een epic?',
+          hint: 'Vergelijk met een verhaal dat te lang is om in één keer te vertellen.',
           options: [
             'Een story die af is en in de review is getoond',
             'Een story te groot voor één sprint, die je later knipt',
@@ -2300,6 +2307,7 @@ export default {
       pre: [
         {
           q: 'Een team schat stories in story points. Wat meten die punten?',
+          hint: 'Punten zijn geen uren. Waarmee vergelijkt een team een story, en wat weegt mee?',
           options: [
             'Uren werk per persoon, afgerond op hele dagen',
             'De waarde van de story voor de klant, in euro’s of punten',
@@ -2425,6 +2433,7 @@ export default {
         },
         {
           q: 'Bij planning poker kiest de één 3 en de ander 13. Wat gebeurt er?',
+          hint: 'Een groot verschil betekent dat de twee iets anders voor zich zien. Wat is dan nuttig?',
           options: [
             'Je neemt het gemiddelde, 8, en gaat door',
             'De Product Owner beslist',
@@ -2436,6 +2445,7 @@ export default {
         },
         {
           q: 'Waarom kun je de story points van twee teams niet vergelijken?',
+          hint: 'Vraag je af wie bepaalt hoe groot een 5 is.',
           options: [
             'Punten zijn per team geijkt: de 5 van het ene team is niet die van het andere',
             'Story points zijn vertrouwelijk en voor het team zelf bedoeld',
@@ -2648,6 +2658,7 @@ export default {
         },
         {
           q: 'Een stuurgroep vraagt om een probabilistische voorspelling van de opleverdatum. Welk antwoord is dat?',
+          hint: 'Probabilistisch komt van kans. Welk antwoord laat zien hoe zeker het is?',
           options: [
             'Een datum met een kans erbij, zoals 85% vóór 1 maart',
             'Een datum die het team zeker haalt, omdat hij op data rust',
@@ -2889,6 +2900,7 @@ export default {
         },
         {
           q: 'Hoe definieert de Kanban Guide Kanban?',
+          hint: 'De gids noemt het een strategie, niet alleen een bord. Waarvoor is die strategie?',
           options: [
             'Als methode met vaste rollen, sprints van twee weken en een planningsoverleg',
             'Als softwarepakket om taken en tickets op een scherm te beheren',
@@ -2900,6 +2912,7 @@ export default {
         },
         {
           q: 'Wat leg je vast in de Definition of Workflow?',
+          hint: 'Denk aan alles waarover twee teamleden het anders zouden kunnen zien als ze naar hetzelfde bord kijken.',
           options: [
             'De kolommen van het bord en wie aan een kaart werkt',
             'Wat een werkitem is, begin en klaar, stappen, limieten en regels',
@@ -3128,6 +3141,7 @@ export default {
         },
         {
           q: 'Wat is een WIP-limiet?',
+          hint: 'WIP is werk dat onderhanden is. Een limiet is een bovengrens: waarop?',
           options: [
             'Een afgesproken maximum aan items tegelijk in een stap',
             'Een maximum aan werkuren per week',
@@ -3378,6 +3392,7 @@ export default {
         },
         {
           q: 'Een item op het bord is al twaalf dagen in behandeling en nog niet af. Welke omschrijving past bij de work item age van dat item?',
+          hint: 'Age is leeftijd. Vanaf wanneer tel je, en kun je al stoppen met tellen?',
           options: [
             'Hoe lang een afgerond item duurde',
             'Hoe lang een item na levering in gebruik blijft',
@@ -3467,7 +3482,7 @@ export default {
       terms: [
         {
           term: 'Throughput',
-          def: 'Het aantal werkitems dat per tijdseenheid afkomt, bijvoorbeeld per week.',
+          def: 'Het aantal werkitems dat per tijdseenheid afkomt, bijvoorbeeld per week. Niet hetzelfde als doorlooptijd (throughput time): hoe lang een item erover doet.',
         },
         {
           term: 'Cycle time',
@@ -3611,6 +3626,7 @@ export default {
         },
         {
           q: 'Je team stelt uit zijn eigen data een service level expectation op voor de stuurgroep. Welke omschrijving past daarbij?',
+          hint: 'Expectation is verwachting, geen belofte. Wat hoort er bij een eerlijke verwachting?',
           options: [
             'Een contract met boeteclausules voor een te laat item',
             'De gemiddelde cycle time over het afgelopen kwartaal',
