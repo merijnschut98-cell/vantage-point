@@ -20,7 +20,7 @@ export default {
           title: 'Imports and exports',
           teach: [
             'Exports are what a country sells abroad, imports are what it buys there. They cover goods, such as a milling machine, and services, such as advice or software.\n\nSend a German client an invoice for an improvement workshop and that is a Dutch export of services.',
-            'The difference between exports and imports is the trade balance. A country that sells more than it buys has a surplus. The other way round is a deficit.\n\nIn 2025 the Netherlands exported more than €650 billion of goods and imported nearly €585 billion: a surplus.',
+            'The difference between exports and imports is the trade balance. A country that sells more than it buys has a surplus. The other way round is a deficit.\n\nAccording to provisional CBS figures the Netherlands exported about €650 billion of goods in 2025 and imported about €580 billion: a surplus.',
           ],
           why: [
             'Where the money comes from sets the direction. If a foreigner pays, it is an export, even when nothing goes onto a lorry.',
@@ -60,7 +60,7 @@ export default {
           id: 'near',
           title: 'Big and nearby',
           teach: [
-            'Who do you trade with most? In 1962 Jan Tinbergen described a pattern that came to be called the gravity model: two countries trade more the larger their economies are, and less the further apart they lie.\n\nThat is why Germany is top for the Netherlands, with more than a fifth of goods exports in 2025. Tinbergen won the Nobel Prize in economics in 1969.',
+            'Who do you trade with most? In 1962 Jan Tinbergen described a pattern that came to be called the gravity model: two countries trade more the larger their economies are, and less the further apart they lie.\n\nThat is why Germany is top for the Netherlands, with more than a fifth of goods exports in 2025. In 1969 this Dutchman shared the first Nobel Prize in economics with a Norwegian, for other work.',
           ],
           why: ['A large economy has many buyers and much on offer. Distance costs transport and time, and often trouble with language and rules too.'],
           simpler: ['You go more often to the big supermarket round the corner than to a small shop at the other end of the country. Countries do much the same.'],
@@ -92,7 +92,7 @@ export default {
         },
         {
           q: 'A Dutch company decides to make only parts for milking robots and sells them all over Europe. What is the advantage?',
-          hint: 'Think about what happens to costs and skill when the numbers grow.',
+          hint: 'Think about what changes when the circle of customers becomes much larger.',
           options: ['It no longer faces competition from cheaper imports', 'Longer runs make the cost per unit lower', 'It runs less risk, as it hangs on a single product', 'It no longer needs to buy anything from abroad'],
           answer: 'Longer runs make the cost per unit lower',
           why: 'With more customers across the border, fixed costs are shared over more units. A single product makes you more fragile, and buying in stays necessary.',

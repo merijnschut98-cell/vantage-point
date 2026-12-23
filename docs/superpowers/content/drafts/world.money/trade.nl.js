@@ -20,7 +20,7 @@ export default {
           title: 'Invoer en uitvoer',
           teach: [
             'Uitvoer is wat een land aan het buitenland verkoopt, invoer wat het daar koopt. Het gaat om goederen, zoals een freesbank, en om diensten, zoals advies of software.\n\nStuur jij een Duitse klant een factuur voor een verbeterworkshop, dan is dat Nederlandse uitvoer van diensten.',
-            'Het verschil tussen uitvoer en invoer heet de handelsbalans. Verkoopt een land meer dan het koopt, dan is er een overschot. Andersom is het een tekort.\n\nNederland voerde in 2025 voor ruim €650 miljard aan goederen uit en voor bijna €585 miljard in: een overschot.',
+            'Het verschil tussen uitvoer en invoer heet de handelsbalans. Verkoopt een land meer dan het koopt, dan is er een overschot. Andersom is het een tekort.\n\nVolgens voorlopige CBS-cijfers voerde Nederland in 2025 voor ongeveer €650 miljard aan goederen uit en voor ongeveer €580 miljard in: een overschot.',
           ],
           why: [
             'Waar het geld vandaan komt bepaalt de richting. Betaalt een buitenlander, dan is het uitvoer, ook als er niets in een vrachtwagen gaat.',
@@ -60,7 +60,7 @@ export default {
           id: 'near',
           title: 'Groot en dichtbij',
           teach: [
-            'Met wie handel je het meest? Jan Tinbergen beschreef in 1962 een patroon dat het zwaartekrachtmodel is gaan heten: twee landen handelen meer naarmate hun economieën groter zijn, en minder naarmate ze verder van elkaar liggen.\n\nDaarom staat Duitsland voor Nederland bovenaan, met ruim een vijfde van de goederenuitvoer in 2025. Tinbergen kreeg in 1969 de Nobelprijs voor economie.',
+            'Met wie handel je het meest? Jan Tinbergen beschreef in 1962 een patroon dat het zwaartekrachtmodel is gaan heten: twee landen handelen meer naarmate hun economieën groter zijn, en minder naarmate ze verder van elkaar liggen.\n\nDaarom staat Duitsland voor Nederland bovenaan, met ruim een vijfde van de goederenuitvoer in 2025. Deze Nederlander won in 1969, samen met een Noor, de eerste Nobelprijs voor economie, voor ander werk.',
           ],
           why: ['Een grote economie heeft veel kopers en veel aanbod. Afstand kost vervoer en tijd, en vaak ook moeite met taal en regels.'],
           simpler: ['Je gaat vaker naar de grote supermarkt om de hoek dan naar een winkeltje aan de andere kant van het land. Landen doen ongeveer hetzelfde.'],
@@ -92,8 +92,8 @@ export default {
         },
         {
           q: 'Een Nederlands bedrijf besluit alleen nog onderdelen voor melkrobots te maken en verkoopt die in heel Europa. Wat is daar het voordeel van?',
-          hint: 'Denk aan wat er met kosten en vakmanschap gebeurt als de aantallen groeien.',
-          options: ['Het heeft geen last meer van concurrentie uit goedkope invoer', 'Grotere series maken de kosten per stuk lager', 'Het loopt minder risico, want zijn kopers willen hetzelfde', 'Het hoeft niets meer uit het buitenland te kopen'],
+          hint: 'Denk aan wat er verandert als de klantenkring veel groter wordt.',
+          options: ['Het heeft geen last meer van concurrentie uit goedkope invoer', 'Grotere series maken de kosten per stuk lager', 'Het loopt minder risico, omdat het op één product leunt', 'Het hoeft niets meer uit het buitenland te kopen'],
           answer: 'Grotere series maken de kosten per stuk lager',
           why: 'Met meer klanten over de grens worden vaste kosten over meer stuks verdeeld. Eén product maakt juist kwetsbaarder, en inkopen blijft nodig.',
         },
