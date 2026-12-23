@@ -1096,3 +1096,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review of the grown-lesson line | opus | - | - | - | approve with one line per topic; 24,810 readings, no false alarm |
 | 2026-12-23 | review of wave 5 | opus | - | - | - | approve; five low findings, 1400 histories, no loss; land as a merge commit |
 | 2026-12-23 | wire wave 6, perf.behaviour | sonnet | 82 | 31.3 min | 335k | 2729 pass, smoke 112, rollback dry run green; in review |
+| 2026-12-23 | review of wave 6 | opus | 63 | 11.9 min | 188k | approve; six low findings, 1600 histories, no loss |
