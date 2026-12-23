@@ -2,27 +2,16 @@
 export default {
   "items": [
     {
-      "id": "b1",
-      "topic": "cause",
-      "level": 1,
-      "source": {
-        "lesson": "pm.analyse.funnel",
-        "quote": "A root cause is the deepest cause you can still act on."
-      },
-      "kind": "gap",
-      "q": "Fill in the missing word.",
-      "text": "The deepest cause you can still act on is the ___ cause.",
-      "accept": [
-        "root"
-      ],
-      "choices": [
-        "root",
-        "possible",
-        "likely",
-        "verified",
-        "hidden"
-      ],
-      "why": "The deepest cause you can still act on is the root cause. A countermeasure is the action against it and belongs to Improve, a symptom is what you see."
+      id: 'b1',
+      topic: 'cause',
+      level: 1,
+      source: { lesson: 'pm.analyse.funnel', quote: 'A root cause is the deepest cause you can still act on.' },
+      kind: 'gap',
+      q: 'Fill in the missing word.',
+      text: 'Orders leave late because the scanner cuts out: its battery is flat, because there is no charger at the packing table. The team can get no deeper and can arrange that charger. The missing charger is the ___ cause.',
+      accept: ['root'],
+      choices: ['root', 'possible', 'likely', 'verified', 'hidden'],
+      why: 'The deepest cause you can still act on is the root cause. A countermeasure is the action against it and belongs to Improve, a symptom is what you see.',
     },
     {
       "id": "b2",

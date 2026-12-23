@@ -2,27 +2,16 @@
 export default {
   "items": [
     {
-      "id": "b1",
-      "topic": "cause",
-      "level": 1,
-      "source": {
-        "lesson": "pm.analyse.funnel",
-        "quote": "Een grondoorzaak is de diepste oorzaak waar je nog iets aan kunt doen."
-      },
-      "kind": "gap",
-      "q": "Vul het ontbrekende woord in.",
-      "text": "De diepste oorzaak waar je nog iets aan kunt doen is de ___.",
-      "accept": [
-        "grondoorzaak"
-      ],
-      "choices": [
-        "grondoorzaak",
-        "tegenmaatregel",
-        "symptoom",
-        "hypothese",
-        "nulmeting"
-      ],
-      "why": "De diepste oorzaak waar je iets aan kunt doen is de grondoorzaak. Een tegenmaatregel is de actie ertegen en hoort bij Improve, een symptoom is wat je ziet."
+      id: 'b1',
+      topic: 'cause',
+      level: 1,
+      source: { lesson: 'pm.analyse.funnel', quote: 'Een grondoorzaak is de diepste oorzaak waar je nog iets aan kunt doen.' },
+      kind: 'gap',
+      q: 'Vul het ontbrekende woord in.',
+      text: 'Orders gaan te laat weg doordat de scanner uitvalt: de accu is leeg, omdat er bij de inpaktafel geen lader hangt. Dieper komt het team niet en die lader kan het regelen. De ontbrekende lader is de ___.',
+      accept: ['grondoorzaak'],
+      choices: ['grondoorzaak', 'tegenmaatregel', 'symptoom', 'hypothese', 'nulmeting'],
+      why: 'De diepste oorzaak waar je iets aan kunt doen is de grondoorzaak. Een tegenmaatregel is de actie ertegen en hoort bij Improve, een symptoom is wat je ziet.',
     },
     {
       "id": "b2",
