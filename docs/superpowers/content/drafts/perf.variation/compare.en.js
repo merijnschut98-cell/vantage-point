@@ -361,11 +361,11 @@ export default {
           title: 'How far does chance go?',
           teach: [
             'How small a site is decides how far chance can push its figure. Suppose all sites are equally good, with an average of 85 percent. See what then fits chance:\n\n• 5 orders: 20 to 100 percent\n• 20 orders: 55 to 100 percent\n• 100 orders: 73 to 95 percent\n• 400 orders: 79 to 90 percent\n\nThose are the limits for that size. You do not have to work them out; ask an analyst for them.',
-            'If a site is inside its limits, its place in a ranking tells you nothing. If it is outside, that is a signal: check the count first, then look for the cause in the work.\n\nAn analyst can put this in one chart: a funnel plot. Each site is a dot. The more orders, the further to the right, and the closer together the limits are.',
+            'If a site is inside its limits, its place in a ranking tells you nothing. If it is outside, that is a signal: check the count first, then look for the cause in the work.\n\nIn one chart this is a funnel plot. Each dot is a site. Further right means more orders; upwards is the percentage on time, from 50. The dashed line is the average. The dotted lines are the limits: by chance alone a site almost never falls outside. One site lies outside the limits: the ring.',
           ],
           why: ['A small site may stray further than a large one. With one limit for everybody the smallest keeps getting the blame or the prize.', 'That way you only visit where something is probably going on, and not whoever had bad luck this month.'],
           simpler: ['Picture a coin. Toss it five times and it may be heads five times. Toss it a hundred times and you always end up somewhere around half. The more tosses, the smaller the part chance plays.', null],
-          pictures: [{ id: 'perf.variation.smallcounts.limits', alt: 'Table, what fits chance: 5 orders 20 to 100 percent, 20 orders 55 to 100, 100 orders 73 to 95, 400 orders 79 to 90.' }],
+          pictures: [{ id: 'perf.variation.smallcounts.funnel', alt: 'Funnel plot of twelve sites: number of orders to the right, percentage on time upwards. One site, with 180 orders and 68 percent, lies below the limit.' }],
           example: {
             kind: 'faded',
             text: 'Made-up example. Four depots, late deliveries this month: depot North 1 of 4, depot East 45 of 300, depot South 80 of 320, depot West 2 of 6. Senior management wants a ranking on Friday.',

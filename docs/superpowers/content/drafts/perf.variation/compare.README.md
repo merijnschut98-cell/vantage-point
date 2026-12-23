@@ -27,14 +27,14 @@ All plants, teams and figures are made up.
 - `regress.three`: each week sums to 510, average 85. Week 3 is 86 89 84 85 88 78. Lowest: week 1 B (78), week 2 D (76), week 3 F (78). B returns to 88, D to 85.
 - `regress.blame`: team C 88 80 86 91 83 74 87 82 90 84; team D 82 89 84 79 88 74 86 91 81 87. Both 74 in week 6; week 7: C 87, D 86. Usual level 85. The bad week is inside the limits from all ten weeks (about 64 to 105 for C, 63 to 106 for D), and also inside those from weeks 1 to 5 (68 to 104 and 67 to 102).
 - `smallcounts.sites`: A 5/5 = 100, B 176/200 = 88, C 258/300 = 86, D 126/150 = 84, E 205/250 = 82, F 3/5 = 60.
-- `smallcounts.limits` (table), average 85, exact binomial limits, 0.1 percent on each side: 5 orders 20 to 100, 20 orders 55 to 100, 100 orders 73 to 95, 400 orders 79 to 90 percent (rounded).
+- `smallcounts` part `funnel`, the four sizes in the text, average 85, exact binomial limits, 0.1 percent on each side: 5 orders 20 to 100, 20 orders 55 to 100, 100 orders 73 to 95, 400 orders 79 to 90 percent (rounded).
 - `boardcompare.years`: months 1-11 and 13-24 between 83 and 87; month 12 is 96; month 24 is 85; 96 - 85 = 11 points.
 - `boardcompare.ytd` (equal orders each month): Jan-Mar 95; April (285+83)/4 = 92; May 450/5 = 90; June 534/6 = 89. Target 88.
 - Worked and faded examples: 1/4 = 25%, 45/300 = 15%, 80/320 = 25%, 2/6 = 33%; in the worked example of `regress` 74 to 84 and 75 to 85 are both 10 points, months of the past year 74 to 94, average 85; in the scene March 74, April 86.
 
-## Funnel plot for `smallcounts`, part `funnel` (chart form does not exist yet)
+## Funnel plot for `smallcounts`, part `funnel` (`smallcounts.funnel`)
 
-The lesson is complete without it; the table above carries the idea. Data: 12 sites, orders and orders on time, with the lowest and highest percentage still inside. The limits are exact binomial limits around 85 percent, 0.1 percent on each side. They are given as data; the component does not calculate.
+Data: 12 sites, orders and orders on time, with the lowest and highest percentage still inside. The limits are exact binomial limits around 85 percent, 0.1 percent on each side. The chart computes them, and the average, from the orders and the orders on time; this table is the check.
 
 | Orders | On time | % | Lowest inside | Highest inside |
 |---|---|---|---|---|
@@ -53,14 +53,9 @@ The lesson is complete without it; the table above carries the idea. Data: 12 si
 
 Average: 1572/1850 = 85.0%. One site is outside: 180 orders, 67.8%, about 8 points below its limit.
 
-To build: straight lines between the limits, one below and one above; the upper line is capped at 100 (where there is no limit it stays at 100). A dot on a line counts as inside. One pair of limits only. Axis up 50 to 100 in steps of 10, axis across 0 to 400 orders. The site outside gets a ring. The chart replaces the table (a lesson has at most two pictures) and the second paragraph of block 2.
+Without that site the average is 1450/1670 = 86.8% and the verdict on every site is the same, so it may count in the average.
 
-Text for the day the chart exists:
-
-- nl: "Zet je dit in één grafiek, dan heet het een trechterplot (funnel plot). Elke stip is een vestiging. Naar rechts staat het aantal orders, omhoog het percentage op tijd. De streepjeslijn is het gemiddelde, de stippellijnen zijn de grenzen. De as begint bij 50. Eén vestiging ligt buiten de grenzen: de ring."
-- en: "In one chart this is called a funnel plot. Each dot is a site. To the right is the number of orders, upwards the percentage on time. The dashed line is the average, the dotted lines are the limits. The axis starts at 50. One site lies outside the limits: the ring."
-- Alt (nl): "Trechterplot van twaalf vestigingen: het aantal orders naar rechts, het percentage op tijd omhoog. Eén vestiging, met 180 orders en 68 procent, ligt onder de grens."
-- Alt (en): "Funnel plot of twelve sites: number of orders to the right, percentage on time upwards. One site, with 180 orders and 68 percent, lies below the limit."
+The chart replaced the table (a lesson has at most two pictures) and the second paragraph of block 2. A dot on a line counts as inside.
 
 ## Departures and open points
 
