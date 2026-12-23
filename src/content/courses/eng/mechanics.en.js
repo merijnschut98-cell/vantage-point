@@ -239,6 +239,7 @@ export default {
       pre: [
         {
           q: 'Two rods of the same diameter, one steel and one aluminium, carry the same pulling force. Both stay elastic. Which stretches more?',
+          hint: 'With the same size and force the stress is equal. Which property of the material then decides how much it stretches?',
           options: [
             'The aluminium rod',
             'The steel rod',
@@ -397,6 +398,7 @@ export default {
         },
         {
           q: 'An aluminium tie rod passes the strength check with room to spare. What is the best next question before it replaces a steel rod that keeps a machine aligned?',
+          hint: 'Strong enough is not the same as staying in place. What does an aligned machine need from that rod?',
           kind: 'best',
           options: [
             'Is the yield strength of the alloy high enough for this load?',
@@ -559,6 +561,7 @@ export default {
       recall: [
         {
           q: 'A cantilever bracket carries a load at its free end. Where is the bending moment largest?',
+          hint: 'A moment is force times lever arm. Walk from the load towards the wall and watch what the arm does.',
           options: [
             'Halfway along the bracket',
             'At the free end, where the load hangs',
@@ -592,6 +595,7 @@ export default {
         },
         {
           q: 'A sensor arm is made twice as long, with the same profile and load at the tip. What happens to the deflection at the tip?',
+          hint: 'Look in the deflection formula for the power that belongs to the length.',
           options: [
             'About eight times as large as before',
             'It doubles, in line with the length',
@@ -1871,6 +1875,7 @@ export default {
       recall: [
         {
           q: 'A bending shaft turns at 1,500 rpm. Why does it collect millions of load cycles in a few days?',
+          hint: 'Put a dot on the outside of the shaft and turn it slowly. What does that dot feel on the way round?',
           options: [
             'Starting and stopping count as load cycles, the turning does not',
             'Each turn takes a point at the edge from tension to compression and back',
@@ -2102,6 +2107,7 @@ export default {
         },
         {
           q: 'A fatigue fracture on a shaft shoulder shows ratchet marks all around the edge. What do they point to?',
+          hint: 'Each small step lies between two things that began separately. What does it mean to see them all around?',
           options: [
             'Many crack starts: a high stress or a sharp notch all round',
             'One crack start, with a very low stress over a long time',
@@ -2324,6 +2330,7 @@ export default {
         },
         {
           q: 'A part gets many small and sometimes large cycles, at different load levels. What does Miner’s rule add up?',
+          hint: 'Each level uses up a part of the life. How do you express that part, so that levels can be added?',
           options: [
             'The stresses of the levels, added together',
             'The cycles of the levels, added without dividing',
@@ -2657,6 +2664,7 @@ export default {
       pre: [
         {
           q: 'A steel part weighs 3 kg. An aluminium part of exactly the same shape weighs roughly how much?',
+          hint: 'The same shape means the same volume. Think about how heavy the two materials are per litre.',
           options: ['About 3 kg: same shape', 'About 2 kg', 'About 1 kg', 'About 0.3 kg'],
           answer: 'About 1 kg',
           why: 'Aluminium (2,700 kg/m³) is about a third as dense as steel (7,850 kg/m³).',
@@ -2742,6 +2750,7 @@ export default {
       recall: [
         {
           q: 'Why does an aluminium part with the same shape as a steel part weigh a lot less?',
+          hint: 'Shape and volume are equal. Which property of a material turns a volume into a weight?',
           options: [
             'Aluminium is softer, so there is less material in it',
             'The density of aluminium is about a third of that of steel',
@@ -2753,6 +2762,7 @@ export default {
         },
         {
           q: 'Why do food plants often specify 316 rather than 304 stainless steel?',
+          hint: 'Think of what gets onto the steel in a food plant, also during cleaning.',
           options: [
             '316 is cheaper, and easier to buy in sheet, bar and tube sizes',
             'Its molybdenum resists chlorides from salt and cleaners better',
@@ -2971,6 +2981,7 @@ export default {
         },
         {
           q: 'Why is steel tempered after quenching?',
+          hint: 'Think about how steel behaves straight out of the water. Would you fit a shaft like that?',
           options: [
             'To make it harder still, since quenching alone leaves it soft',
             'To regain toughness, because quenched steel is too brittle',

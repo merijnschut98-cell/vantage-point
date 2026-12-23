@@ -216,7 +216,7 @@ export default {
         },
         {
           term: 'Moment',
-          def: 'Draaiende kracht: kracht × arm, in Nm. Bij motoren heet het koppel.',
+          def: 'Draaiende kracht: kracht × arm, in Nm. Bij motoren heet het koppel. In traagheidsmoment (second moment of area) is moment iets anders: een maat voor de vorm.',
         },
         {
           term: 'Evenwicht',
@@ -244,6 +244,7 @@ export default {
       pre: [
         {
           q: 'Twee staven met dezelfde diameter, één van staal en één van aluminium, dragen dezelfde trekkracht. Allebei blijven ze elastisch. Welke rekt het meest uit?',
+          hint: 'Bij dezelfde maat en kracht is de spanning gelijk. Welke eigenschap van het materiaal bepaalt dan hoeveel het rekt?',
           options: [
             'De aluminium staaf',
             'De stalen staaf',
@@ -402,6 +403,7 @@ export default {
         },
         {
           q: 'Een aluminium trekstang haalt de sterktecheck ruim. Wat is de beste volgende vraag voordat hij een stalen stang vervangt die een machine uitgelijnd houdt?',
+          hint: 'Sterk genoeg is niet hetzelfde als op zijn plek blijven. Wat heeft een uitgelijnde machine van die stang nodig?',
           kind: 'best',
           options: [
             'Is de vloeigrens van de legering hoog genoeg voor deze last?',
@@ -501,7 +503,7 @@ export default {
           id: 'section',
           title: 'Buigspanning en weerstandsmoment',
           teach: [
-            'Buigspanning is σ = M / W: het buigend moment gedeeld door het weerstandsmoment W (section modulus), een getal dat zegt hoe goed een doorsnede weerstand biedt tegen buigen. Voor een rechthoek W = b × h² / 6 (b de breedte, h de hoogte in de lastrichting); voor een massieve ronde as W ≈ 0,1 × d³.\n\nReken in N en mm: een moment in Nm × 1.000 geeft Nmm, en Nmm / mm³ geeft MPa. De meeste rekenfouten zijn eenheidsfouten.',
+            'Buigspanning is σ = M / W: het buigend moment gedeeld door het weerstandsmoment W (section modulus), een getal dat zegt hoe goed een doorsnede weerstand biedt tegen buigen. Voor een rechthoek W = b × h² / 6 (b de breedte, h de hoogte in de lastrichting); voor een massieve ronde as W ≈ 0,1 × d³.\n\nWerk in N en mm: een moment in Nm × 1.000 geeft Nmm, en Nmm / mm³ geeft MPa. De meeste rekenfouten zijn eenheidsfouten.',
           ],
           why: [
             'Bij buigen doen de buitenste vezels het zwaarste werk, de middelste nauwelijks. Een hoge doorsnede brengt materiaal ver van het midden, waar het het meest meedraagt. Daarom telt de hoogte in het kwadraat mee in het weerstandsmoment.',
@@ -564,6 +566,7 @@ export default {
       recall: [
         {
           q: 'Een uitkragende beugel draagt een last aan het vrije eind. Waar is het buigend moment het grootst?',
+          hint: 'Een moment is kracht keer arm. Loop van de last naar de muur en kijk wat de arm doet.',
           options: [
             'Op de helft van de beugel',
             'Bij het vrije eind, waar de last hangt',
@@ -597,6 +600,7 @@ export default {
         },
         {
           q: 'Een sensorarm wordt twee keer zo lang gemaakt, met hetzelfde profiel en dezelfde last op de punt. Wat gebeurt er met de doorbuiging aan de punt?',
+          hint: 'Kijk in de formule voor de doorbuiging welke macht bij de lengte staat.',
           options: [
             'Ongeveer acht keer zo groot als eerst',
             'Die verdubbelt, net als de lengte',
@@ -1876,6 +1880,7 @@ export default {
       recall: [
         {
           q: 'Een doorbuigende as draait 1.500 toeren per minuut. Waarom krijgt hij binnen enkele dagen miljoenen lastwisselingen?',
+          hint: 'Zet een stip op de buitenkant van de as en draai hem langzaam rond. Wat voelt die stip onderweg?',
           options: [
             'Starten en stoppen tellen als lastwisseling, niet het draaien',
             'Elke omwenteling brengt een punt aan de rand van trek naar druk en terug',
@@ -2081,7 +2086,7 @@ export default {
           id: 'lab',
           title: 'Het lab en de scherpe vraag',
           teach: [
-            'Een schadeonderzoek in een lab voegt meestal een hardheidsmeting toe, een blik door de microscoop op de structuur van het staal, en een chemische analyse, om te zien of materiaal en warmtebehandeling klopten. Reken op dagen tot weken, en kosten vaak in de lage duizenden euro’s.\n\nDe module Betrouwbaarheid en assetstrategie laat zien of storingen toevallig zijn of door slijtage komen. Hier leer je één gebroken deel lezen. De scherpe vraag: “Waar begon de scheur, en waarom daar?”',
+            'Een schadeonderzoek in een lab voegt meestal een hardheidsmeting toe, een blik door de microscoop op de structuur van het staal, en een chemische analyse, om te zien of materiaal en warmtebehandeling klopten. Houd rekening met dagen tot weken, en kosten vaak in de lage duizenden euro’s.\n\nDe module Betrouwbaarheid en assetstrategie laat zien of storingen toevallig zijn of door slijtage komen. Hier leer je één gebroken deel lezen. De scherpe vraag: “Waar begon de scheur, en waarom daar?”',
           ],
           why: [
             'Een lab leest wat de breuk zelf niet toont: de hardheid, de structuur en de samenstelling. Het kost tijd en geld, maar zonder weet je niet of het materiaal, de warmtebehandeling of het ontwerp de oorzaak was.',
@@ -2107,6 +2112,7 @@ export default {
         },
         {
           q: 'Een vermoeiingsbreuk bij een asovergang toont ratchetlijnen rondom de rand. Waar wijzen die op?',
+          hint: 'Elk trapje ligt tussen twee dingen die apart begonnen. Wat betekent het als je ze rondom ziet?',
           options: [
             'Veel scheurstarts: een hoge spanning of een scherpe kerf rondom',
             'Eén scheurstart, met een heel lage spanning over lange tijd',
@@ -2329,6 +2335,7 @@ export default {
         },
         {
           q: 'Een deel krijgt veel kleine en soms grote wisselingen, op verschillende lastniveaus. Wat telt de regel van Miner bij elkaar op?',
+          hint: 'Elk niveau gebruikt een stukje van het leven op. Hoe druk je dat stukje uit, zodat je niveaus kunt optellen?',
           options: [
             'De spanningen van de niveaus, bij elkaar opgeteld',
             'De wisselingen van de niveaus, opgeteld zonder te delen',
@@ -2662,6 +2669,7 @@ export default {
       pre: [
         {
           q: 'Een stalen onderdeel weegt 3 kg. Hoeveel weegt een aluminium onderdeel met precies dezelfde vorm ongeveer?',
+          hint: 'Dezelfde vorm is hetzelfde volume. Bedenk hoe zwaar de twee materialen per liter zijn.',
           options: ['3 kg, want de vorm is gelijk', 'Ongeveer 2 kg', 'Ongeveer 1 kg', 'Ongeveer 0,3 kg'],
           answer: 'Ongeveer 1 kg',
           why: 'Aluminium (2.700 kg/m³) heeft ongeveer een derde van de dichtheid van staal (7.850 kg/m³).',
@@ -2747,6 +2755,7 @@ export default {
       recall: [
         {
           q: 'Waarom weegt een aluminium onderdeel met dezelfde vorm als een stalen onderdeel een stuk minder?',
+          hint: 'Vorm en volume zijn gelijk. Welke materiaaleigenschap maakt van een volume een gewicht?',
           options: [
             'Aluminium is zachter, dus er zit minder materiaal in',
             'De dichtheid van aluminium is ongeveer een derde van die van staal',
@@ -2758,6 +2767,7 @@ export default {
         },
         {
           q: 'Waarom schrijven voedingsfabrieken vaak rvs 316 voor in plaats van 304?',
+          hint: 'Denk aan wat er in een voedingsfabriek op het staal komt, ook tijdens het schoonmaken.',
           options: [
             '316 is goedkoper, en makkelijker te krijgen in plaat, staf en buis',
             'Het molybdeen erin weerstaat chloriden uit zout en reiniger beter',
@@ -2976,6 +2986,7 @@ export default {
         },
         {
           q: 'Waarom wordt staal na het afschrikken ontlaten?',
+          hint: 'Bedenk hoe staal zich gedraagt als het net uit het water komt. Zou je er zo een as van monteren?',
           options: [
             'Om het nog harder te maken, want afschrikken laat het zacht',
             'Om taaiheid terug te winnen, want afgeschrikt staal is te bros',
