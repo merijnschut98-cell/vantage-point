@@ -122,6 +122,7 @@ export default {
       recall: [
         {
           q: 'Een collega noemt een middag met de planners “een werksessie”. Waaraan merk je dat het er echt een is?',
+          hint: 'Vraag je af wat er aan het eind van de middag op tafel ligt, en wie daaraan gewerkt heeft.',
           options: [
             'De sponsor neemt in de zaal de besluiten over de planning',
             'De groep maakt samen iets dat na afloop zichtbaar is',
@@ -381,6 +382,7 @@ export default {
         },
         {
           q: 'Het eind van je kick-off van 60 minuten komt in zicht. Welke vijf dingen moeten nu vastliggen?',
+          hint: 'Denk aan maandagochtend: wat moet ieder dan weten om te kunnen beginnen?',
           options: [
             'Een doelzin, de rollen, het overlegritme, de werkafspraken en de eerste drie acties',
             'Het projectplan, de planning, de begroting, de risicolijst en de eerste rapportage',
@@ -731,6 +733,7 @@ export default {
         },
         {
           q: 'Een projectteam schakelt elke dag tussen taken, maar stemt alleen maandelijks af. Wat is het probleem volgens de vuistregel voor de cadans?',
+          hint: 'Vergelijk hoe snel het werk verschuift met hoe vaak het team erover praat.',
           options: [
             'Besluiten horen dagelijks, dus de stuurgroep moet vaker bijeenkomen',
             'Leren hoort maandelijks, dus de demo ontbreekt',
@@ -1445,6 +1448,7 @@ export default {
         },
         {
           q: 'Je brown-papersessie van drie uur loopt af en de huidige situatie hangt op de muur. Wat doe je als laatste, nog in de sessie zelf?',
+          hint: 'De plaat hangt er, maar straks gaat iedereen weg. Wat wordt anders niet opgevolgd?',
           options: [
             'De kaart van links naar rechts samen nog eens doorlopen en daarna fotograferen',
             'Meteen de gewenste situatie tekenen, terwijl iedereen er nog is',
@@ -1598,6 +1602,7 @@ export default {
       pre: [
         {
           q: 'Een proces wordt door 18 mensen op drie vestigingen uitgevoerd, twee uur reizen van elkaar. De sponsor wil één brown-papersessie in één zaal. Wat is het grootste probleem?',
+          hint: 'Eén grote sessie vraagt iedereen op dezelfde plek. Wat kost dat hier, en hoe kan het anders?',
           options: [
             'Het papier van drie tot vijf meter is te kort voor drie vestigingen',
             'Eén muur trekt zes tot twaalf mensen en de groep moet ervoor reizen',
@@ -2439,6 +2444,7 @@ export default {
       recall: [
         {
           q: 'Tijdens het stille schrijven van vijf minuten staat de verborgen modus aan. Wat voorkom je daarmee?',
+          hint: 'Stel dat iedereen meekijkt terwijl de eerste zijn geeltje plakt. Wat doen de anderen dan?',
           options: [
             'Dat een deelnemer per ongeluk het geeltje van een ander verwijdert',
             'Dat een eerste zichtbaar idee de ideeën van de anderen stuurt',
@@ -3174,7 +3180,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'De eerste tien weken van een verbeterproject bij een maakbedrijf met de vier werkvormen in volgorde.\n\nWeek 1: gembawalk van 45 minuten op twee ploegen met de ploegleider; opbrengst: een lijst met negen vragen. Week 2 en 3: interviewronde, negen gesprekken van 45 minuten. Week 4: terugkoppeling van de thema’s aan het team. Week 6 en 8: demo van het nieuwe planbord bij de lijn, voor de operators en de ploegleider; opbrengst: twaalf reacties, vijf aanpassingen. Week 9 en 10: een kaizen-event van vier dagen op de verpakkingsafdeling; opbrengst: een nieuwe opstelling en een opvolglijst van elf acties.',
+            text: 'De eerste tien weken van een verbeterproject bij een maakbedrijf met de vier werkvormen in volgorde.\n\nWeek 1: gembawalk van 45 minuten op twee ploegen met de ploegleider; opbrengst: een lijst met negen vragen. Week 2 en 3: interviewronde, negen gesprekken van 45 minuten. Week 4: de thema’s teruggeven aan het team. Week 6 en 8: demo van het nieuwe planbord bij de lijn, voor de operators en de ploegleider; opbrengst: twaalf reacties, vijf aanpassingen. Week 9 en 10: een kaizen-event van vier dagen op de verpakkingsafdeling; opbrengst: een nieuwe opstelling en een opvolglijst van elf acties.',
           },
           ask: [
             'r1',
@@ -3196,6 +3202,7 @@ export default {
         },
         {
           q: 'Je start op een afdeling die je niet kent en je weet nog niet wat de mensen vinden. Wanneer plan je de interviewronde?',
+          hint: 'Wat je van mensen hoort, stuurt je latere keuzes. Wanneer wil je dat dus weten?',
           options: [
             'Na de demo, om de reacties van de gebruikers te verzamelen',
             'Aan het eind, om te toetsen of het resultaat is overgekomen',
@@ -3271,6 +3278,7 @@ export default {
       practice: [
         {
           q: 'Een collega zegt: “De cijfers in het rapport zijn duidelijk, een gembawalk voegt niets toe.” Wat antwoord je?',
+          hint: 'Een rapport vat samen wat iemand gemeten heeft. Wat zie je alleen als je er zelf staat?',
           options: [
             'Je hebt gelijk, een rapport is nauwkeuriger dan kijken',
             'Cijfers laten zien wat er gemeld wordt; op de vloer zie je wat er echt gebeurt',
