@@ -1019,3 +1019,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | wiring plan corrected after its review | sonnet | 20 | 3.4 min | 206k | all 19 points in, 18 tasks |
 | 2026-12-23 | perf.kpis drafts pass the app validator (33 to 0) | sonnet | 41 | 9.9 min | 296k | approved after 9 small texts |
 | 2026-12-23 | review of the perf.kpis repairs | sonnet | 27 | 5.7 min | 201k | 3 Important, 6 Minor, all applied |
+| 2026-12-23 | restore with sync on merges first (live data-loss fault) | sonnet | - | - | - | 6 cases failed before, pass now; in review |
