@@ -404,9 +404,9 @@ export default {
           "kind": "all",
           "options": [
             "De actielijst met wat echt af is",
-            "Een vermoeden over het team dat je zelf niet toetst",
+            "Een groepsgesprek met het hele team",
             "Wat je ziet op de plek van het werk",
-            "Een statusrapport dat niet is nagelopen",
+            "Het laatste rapport aan de stuurgroep",
             "Wat mensen je onder vier ogen vertellen"
           ],
           "answers": [
@@ -414,7 +414,7 @@ export default {
             "Wat je ziet op de plek van het werk",
             "Wat mensen je onder vier ogen vertellen"
           ],
-          "why": "Papier, de vloer en gesprekken vullen elkaar aan. Een vermoeden of een rapport dat niemand nalas is geen bron: het kan afwijken zonder dat je het merkt."
+          "why": "Papier, de vloer en gesprekken onder vier ogen vullen elkaar aan. In een groep zeggen mensen minder, en een rapport aan de stuurgroep is al een samenvatting."
         },
         {
           "q": "Koppel elke bron aan wat hij laat zien.",
@@ -859,7 +859,7 @@ export default {
           "q": "Je review levert twintig bevindingen op. Waarom beperk je de aanbevelingen tot drie tot vijf?",
           "options": [
             "Het rapport moet op één pagina passen",
-            "De opdrachtgever wil dat zo",
+            "De overige bevindingen zijn te onzeker",
             "Een lange lijst wordt meestal niet uitgevoerd",
             "Meer aanbevelingen laten de projectleider er slecht uitzien"
           ],
@@ -1346,7 +1346,7 @@ export default {
         {
           "q": "Waarom vraag je de klant “Met wie zou jij hierover praten?”",
           "options": [
-            "Zo schuif je het werk stilletjes naar hen door",
+            "Zo weet je bij wie je straks kunt escaleren",
             "Het is een manier om te peilen wat ze van het plan vinden",
             "Het geeft je tijd om zelf verder na te denken",
             "Zij kennen de weg, en het bouwt eigenaarschap"
@@ -2346,7 +2346,7 @@ export default {
         {
           "q": "Waar horen afwegingen tussen tijd, scope en risico?",
           "options": [
-            "In een gesprek met de boosste manager",
+            "Bij de manager die er het meest last van heeft",
             "Binnen het projectteam, waar de kennis zit",
             "Bij de consultant, die het overzicht heeft",
             "In de stuurgroep, met de sponsor"
@@ -3488,7 +3488,7 @@ export default {
           "options": [
             "Het project stoppen",
             "Het project met het oorspronkelijke plan voortzetten",
-            "Afspreken harder te werken",
+            "Een nieuwe einddatum, verder niets anders",
             "Het besluit een kwartaal uitstellen"
           ],
           "answer": "Het project stoppen",
@@ -3591,10 +3591,10 @@ export default {
         {
           "q": "In een herstartgesprek benoem je ook je eigen aandeel in de eerlijke analyse. Waarom?",
           "options": [
-            "Je bureau schrijft dat voor in zijn werkmethode",
+            "Dan kan niemand je dat later nog verwijten",
             "Het maakt de rest van de analyse geloofwaardig",
             "Het beschermt de klant tegen schuldvragen",
-            "Het maakt het gesprek een stuk korter"
+            "Na het gesprek houdt de sponsor je eerder aan"
           ],
           "answer": "Het maakt de rest van de analyse geloofwaardig",
           "why": "Als jij je eigen fouten noemt, vertrouwt de sponsor je kijk op de rest."
