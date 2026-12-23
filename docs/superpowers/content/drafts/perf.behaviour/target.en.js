@@ -34,7 +34,7 @@ export default {
           id: 'intended',
           title: 'Often that is the point',
           teach: [
-            'That attention moves is no mistake. It is often the very reason to put a number up. A crew that sees the count of late orders every morning picks those orders up sooner. That is what you wanted.\n\nSo a number is not the problem. It only gets awkward when you forget that the attention comes from somewhere.',
+            'That attention moves is no mistake. It is often the very reason to put a number up. A crew that sees the count of late work orders every morning picks those orders up sooner. That is what you wanted.\n\nSo a number is not the problem. It only gets awkward when you forget that the attention comes from somewhere.',
           ],
           why: [
             'You want people to do something different from yesterday. If attention does not move, nothing about the work changes.',
@@ -149,7 +149,6 @@ export default {
       },
       sayIt: 'Explain to a team leader in 60 seconds what a number on the board does to attention, and which question you ask first.',
       terms: [
-        { term: 'Pick', def: 'One order line that a warehouse worker takes from the rack.' },
         { term: 'Daily stand-up', def: 'A short team meeting at the start of the day, often by the board.' },
         { term: 'Work order', def: 'An instruction for a job, saying what has to be done and where.' },
       ],
@@ -579,7 +578,7 @@ export default {
           title: 'If figures do not add up',
           teach: [
             'If you see danger, tell the supervisor on the floor at once and say that you are doing so.\n\nIf figures do not add up, first check whether it is a mistake: a different definition, a wrong date, a double count. If you see signs of fraud, tell only your own project lead what you saw or heard. He follows the client’s rules. Do not dig and do not confront anyone. There is more on this in the lesson What do you do with what you hear?',
-            'If those signs are not there, ask the person who recorded it what happened. Say beforehand that you cannot keep it to yourself. Then go to the owner of the number. Then agree what changes in the number. This order is craft, not a proven method. How you correct is covered in the data lessons.',
+            'If those signs are not there, ask the person who recorded it what happened. Say beforehand that you cannot keep it to yourself. Then go to the owner of the number. Then agree what changes in the number. This order is craft, not a proven method. How you correct is covered in the lesson Who may change a number?',
           ],
           why: [
             'A difference is often harmless. Come with an accusation that turns out wrong and the trust is gone.',
