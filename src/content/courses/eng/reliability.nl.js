@@ -404,7 +404,7 @@ export default {
         },
         {
           term: 'Slijtage',
-          def: 'Storingen die rond een leeftijd clusteren, met een stijgende faalkans (bèta boven 1); alleen hier kan vast vervangen helpen.',
+          def: 'Storingen die rond een leeftijd clusteren, met een stijgende faalkans (bèta boven 1); alleen hier kan vast vervangen helpen. Als faalmechanisme: materiaal dat door gebruik wegslijt.',
         },
       ],
     },
@@ -727,6 +727,7 @@ export default {
         },
         {
           q: 'Een Crow-AMSAA-plot van de storingen van een compressorpark heeft een helling van 1,4. Wat zegt dat?',
+          hint: 'Op de ene as tellen de storingen op, op de andere de tijd. Wat doet een lijn die steeds steiler gaat lopen?',
           options: [
             'Storingen worden vaker: het park wordt minder betrouwbaar',
             'Eén onderdeel in de compressoren slijt langzaam',
@@ -1023,6 +1024,7 @@ export default {
       pre: [
         {
           q: 'In een machine-FMEA, een tabel van hoe elk deel van een machine kan falen en wat er dan gebeurt, schrijft het team voor een transportbandaandrijving als enige regel: “motor defect”. Wat is daar mis mee?',
+          hint: 'Stel dat jij met deze regel een onderhoudstaak moet kiezen. Wat weet je dan nog niet?',
           options: [
             'Niets: de faalwijze staat erin en de oorzaak komt later',
             'Motoren horen in een proces-FMEA, niet in een machine-FMEA',
@@ -1118,6 +1120,7 @@ export default {
         },
         {
           q: 'Wat voegt een FMECA toe aan een FMEA?',
+          hint: 'Let op de extra letter C. Wat wil je met een lange lijst faalwijzen kunnen doen?',
           options: [
             'Een kritikaliteitsscore voor elke faalwijze',
             'Een kostenraming per reparatie van de asset',
@@ -1349,6 +1352,7 @@ export default {
         },
         {
           q: 'Een netbeheerder zegt dat zijn hoogspanningsnet aan het N-1-criterium voldoet. Wat vraagt dat criterium van het net?',
+          hint: 'De N staat voor alle onderdelen die er zijn. Stel je voor dat er daarvan één wegvalt.',
           options: [
             'Dat er maar één storing per jaar mag zijn',
             'Dat de levering doorgaat als één component uitvalt',
@@ -1530,6 +1534,7 @@ export default {
       recall: [
         {
           q: 'Welke twee getallen vermenigvuldig je voor het risico in euro’s per jaar van een asset?',
+          hint: 'Een risico heeft twee kanten: hoe vaak, en hoe erg. In welke eenheid moet elk van de twee staan?',
           options: [
             'De kans op falen per jaar en het gevolg in euro’s',
             'De leeftijd van de asset en de prijs van een nieuwe',
@@ -1552,6 +1557,7 @@ export default {
         },
         {
           q: 'Een veiligheidsrisico op een installatie is hoger dan het bedrijf wil. Wat vraagt het ALARP-principe dat het bedrijf doet?',
+          hint: 'De L staat voor low en de P voor practicable. Wanneer mag een bedrijf stoppen met verder verlagen?',
           options: [
             'Een risico accepteren zolang het onder €1 miljoen per jaar blijft',
             'Een risico tot nul terugbrengen, ook tegen zeer hoge kosten',
@@ -1563,6 +1569,7 @@ export default {
         },
         {
           q: 'Een transformator krijgt een health index op basis van olietests en leeftijd. Wat voedt die score in het risicomodel vooral?',
+          hint: 'Risico bestaat uit kans en gevolg. Over welk van die twee zeggen olie en leeftijd iets?',
           options: ['Het gevolg in euro’s van een storing', 'Het aantal klanten op de asset', 'De kans dat de asset uitvalt', 'De kosten van de ingreep'],
           answer: 'De kans dat de asset uitvalt',
           why: 'De health index scoort de conditie, en die stuurt de kans op falen; het gevolg komt uit wat de asset voedt en waar.',
@@ -1754,6 +1761,7 @@ export default {
         },
         {
           q: 'Welke van deze is een nevenfunctie van een pomp die zuur verpompt?',
+          hint: 'Verpompen is de hoofdzaak. Wat verwacht je daarnaast, juist omdat het om zuur gaat?',
           options: [
             'Zuur verpompen naar de reactor, 40 m³/h',
             'Geen zuur laten lekken',
@@ -2187,6 +2195,7 @@ export default {
         },
         {
           q: 'Welke van deze is een voorlopende indicator (leading indicator) voor een betrouwbaarheidsprogramma?',
+          hint: 'Welke maat kun je deze maand al zien bewegen, voordat er minder storingen zijn?',
           options: [
             'Stilstanduren op de lijn vorig kwartaal',
             'MTBF van de bottleneckmachine dit jaar',
@@ -2209,6 +2218,7 @@ export default {
         },
         {
           q: 'Wanneer is een storing een herhaalstoring die om een grondoorzaakanalyse vraagt?',
+          hint: 'Een analyse kost tijd. Denk aan wat er gelijk moet zijn, en aan hoe vaak het terug moet komen.',
           options: [
             'Bij dezelfde asset en faalwijze, 3 keer of vaker per jaar',
             'Bij een storing met de langste stilstand van het jaar',
@@ -2278,6 +2288,7 @@ export default {
       pre: [
         {
           q: 'Een bedrijf wordt gecertificeerd volgens ISO 55001. Wat laat het certificaat zien?',
+          hint: 'Zo’n certificaat toetst geen losse machine. Waar kijkt een norm voor managementsystemen wel naar?',
           options: [
             'Dat de assets van het bedrijf in goede staat zijn',
             'Dat het assets als systeem stuurt op waarde',
@@ -2375,6 +2386,7 @@ export default {
       recall: [
         {
           q: 'Je ziet een SAMP boven de assetmanagementplannen voor pompen en middenspanningskabels hangen. Waar dient dat document voor in de line of sight?',
+          hint: 'Kijk wat erboven hangt en wat eronder. Welke stap moet daartussen gezet worden?',
           options: [
             'Het noemt de reservedelen voor de assetklassen',
             'Het rekent de levensduurkosten van vervangingen uit',
@@ -2814,6 +2826,7 @@ export default {
       recall: [
         {
           q: 'Welke twee dingen bepalen de operationele beschikbaarheid van een machine?',
+          hint: 'Operationeel is zoals de fabriek het beleeft. Wat bepaalt hoe vaak je stilstaat, en wat hoe lang?',
           options: [
             'De aanschafprijs van de machine en hoe oud die is',
             'Het aantal bedieners van de machine en hun ploegen',
@@ -3273,6 +3286,7 @@ export default {
         },
         {
           q: 'Je vergelijkt twee pompen op levensduurkosten (LCC) voor een investeringsvoorstel. Wat heeft die vergelijking vooral nodig om eerlijk te zijn?',
+          hint: 'Stel dat de ene pomp 10 jaar meegaat en je van de andere alleen de aanschaf kent. Wat gaat er mis?',
           options: [
             'Dezelfde periode en alle kosten voor elke optie',
             'De laagste aanschafprijs als vertrekpunt voor alle opties',
@@ -3307,6 +3321,7 @@ export default {
         },
         {
           q: 'Waarom reken je bij een besluit over repareren of vervangen equivalente jaarkosten uit?',
+          hint: 'Een dure optie die lang meegaat en een goedkope die kort meegaat: waarom kun je de totalen niet naast elkaar leggen?',
           options: [
             'Om de aanschafprijs uit de vergelijking te halen',
             'Om de energiekosten uit de vergelijking van de opties te halen',
