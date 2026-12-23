@@ -10,6 +10,7 @@ export const ROLES = ['average', 'limit', 'target', 'action'];
 const PANEL_FIELDS = ['type', 'x', 'axis', 'cut', 'decimals', 'series', 'refs', 'marks'];
 const POINTS = { line: [1, 24], bars: [1, 6], columns: [1, 6], dots: [1, 40], funnel: [2, 40] };
 const LARGEST_SITE = 100000; // the limits are summed term by term
+const NEAR_LIMIT = 0.03; // of the rate axis: the radius of a funnel's dot (4 of 132)
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -275,19 +276,28 @@ export function checkChart(pic, at, errs) {
     const steps = (x.max - x.min) / x.step;
     if (![x.min, x.max, x.step].every(Number.isInteger) || x.min < 0 || x.step < 1 || !whole(steps) || steps < 1.5 || steps > 5.5) { e('x needs 2 to 5 whole steps of whole numbers, from 0 up'); return; }
     if ((Math.round(steps) + 1) * (String(x.max).length + 1) > 32) e('x numbers do not fit next to each other; use fewer steps');
-    if (!sized) return;
+    if (!sized || s.of.length > POINTS.funnel[1]) return; // a list that is far too long is reported, not computed
     s.of.forEach((n, i) => { if (n < x.min || n > x.max) e(`series 1 size ${i + 1} is not on the x axis`); });
-    funnelOf(p).sites.forEach((c, i) => {
+    const { sites } = funnelOf(p), seen = new Map(), outside = [];
+    sites.forEach((c, i) => {
+      const dot = `${c.k} of ${c.n}`, beyond = Math.max(c.lo - c.rate, c.rate - c.hi);
+      if (seen.has(dot)) e(`sites ${seen.get(dot)} and ${i + 1} are both ${dot} and draw as one dot; change a count`);
+      else seen.set(dot, i + 1);
+      if (beyond > 0) outside.push(i + 1);
+      if (beyond > 0 && beyond < NEAR_LIMIT * (p.axis.max - p.axis.min)) e(`site ${i + 1} (${dot}) is outside but its dot touches the limit line, which reads as inside; change its count`);
       if (!onAxis(c.rate)) e(`site ${i + 1} (${pc(c.rate, 'en')}) is off the axis`);
       if (!onAxis(c.lo) || !onAxis(c.hi)) e(`the limits of size ${c.n} run off the axis (${pc(c.lo, 'en')} to ${pc(c.hi, 'en')})`);
     });
+    // A ring says "outside", so the rings together are the sites that are. No ring at all is fine: a question may ask.
+    const ringed = (Array.isArray(p.marks) ? p.marks : []).flatMap((m) => (isObj(m) && Array.isArray(m.at) ? m.at : []));
+    if (ringed.length && [...ringed].sort((a, b) => a - b).join() !== outside.join()) e(`marks must ring exactly the sites outside their limits (${outside.join(', ') || 'none'})`);
   }
 }
 
 // The whole chart as plain sentences: every value, the looks and the range of every axis, and no judgement.
 export function chartText(t, pic, lang) {
   const many = !!pic.panels;
-  return [...(many ? [`${pic.title[lang]}.`] : []), ...panelsOf(pic).map((p, i) => {
+  return [...(many ? [`${pic.title[lang]}.`] : []), ...panelsOf(pic).flatMap((p, i) => {
     const sg = isSigned(p);
     const v = (x) => fmtValue(p, x, lang, sg);
     const unit = p.axis.unit ? ` (${p.axis.unit[lang]})` : '';
@@ -308,17 +318,16 @@ export function chartText(t, pic, lang) {
 }
 
 // A funnel in words: for every site its counts, its rate and the limits of its size. Which one is outside is read
-// from those numbers, as in the drawing.
+// from those numbers, as in the drawing. Three paragraphs: the axes, the sites, the lines and rings.
 function funnelText(t, p, lang, name, unit) {
   const f = funnelOf(p), s = p.series[0];
   const site = (c) => t('chartSite', c.k, c.n, pc(c.rate, lang));
   return [
-    `${name}: ${t('chartType_funnel')}. ${t('chartAxis', fmtValue(p, p.axis.min, lang), fmtValue(p, p.axis.max, lang))}${unit}.`,
-    t('chartAcross', p.x.title[lang], String(p.x.min), String(p.x.max)),
+    `${name}: ${t('chartType_funnel')}. ${t('chartAxis', fmtValue(p, p.axis.min, lang), fmtValue(p, p.axis.max, lang))}${unit}. ${t('chartAcross', p.x.title[lang], String(p.x.min), String(p.x.max))}`,
     `${s.label[lang]} (${t(`chartLook_${s.look}`)}): ${f.sites.map((c) => `${site(c)} ${t('chartLimits', pc(c.lo, lang), pc(c.hi, lang))}`).join('; ')}.`,
-    ...p.refs.map((r) => `${t('chartLineAt')} ${r.label[lang]}: ${r.role === 'average' ? `${pc(f.rate, lang)} ${t('chartOfAll', f.on, f.all)}` : t('chartPerSite')}.`),
-    ...(p.marks || []).map((m) => `${t('chartMarked')} ${m.label[lang]}: ${m.at.map((k) => site(f.sites[k - 1])).join('; ')}.`),
-  ].join(' ');
+    [...p.refs.map((r) => `${t('chartLineAt')} ${r.label[lang]}: ${r.role === 'average' ? `${pc(f.rate, lang)} ${t('chartOfAll', f.on, f.all)}` : t('chartPerSite')}.`),
+    ...(p.marks || []).map((m) => `${t('chartMarked')} ${m.label[lang]}: ${m.at.map((k) => site(f.sites[k - 1])).join('; ')}.`)].join(' '),
+  ];
 }
 
 // ---- Charts in questions: a question names its chart by id, `chart: '<moduleId>.<name>'` ----

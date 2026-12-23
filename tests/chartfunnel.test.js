@@ -51,15 +51,16 @@ test('the overall rate comes from the counts, and each site has its rate and lim
 });
 
 test('the words give every site with its counts, rate and limits, in both languages', () => {
-  const [nl] = chartText(translator('nl'), FUNNEL, 'nl');
-  assert.ok(nl.startsWith('Vestigingen op tijd: trechterplot, één stip per geval. As van 50 tot 100 (%). Naar rechts: orders, van 0 tot 400.'), nl);
+  const parts = chartText(translator('nl'), FUNNEL, 'nl'), nl = parts.join(' ');
+  assert.deepEqual(parts.map((s) => s.split(' ')[0]), ['Vestigingen', 'vestiging', 'Lijn'], 'three paragraphs: the axes, the sites, the lines and the ring');
+  assert.ok(nl.startsWith('Vestigingen op tijd: trechterplot. As van 50 tot 100 (%). Naar rechts: orders, van 0 tot 400.'), nl);
   assert.ok(nl.includes('vestiging (gevuld): 18 van 20 is 90,0% (grenzen 55,0% tot 100,0%); 24 van 30'), nl);
   assert.ok(nl.includes('122 van 180 is 67,8% (grenzen 76,1% tot 92,8%)'), nl);
   assert.ok(nl.includes('Lijn gemiddelde: 85,0% (1572 van 1850).'), nl);
   assert.ok(nl.includes('Lijn grenzen: bij elke stip hierboven.'), nl);
   assert.ok(nl.endsWith('Gemarkeerd buiten de grenzen: 122 van 180 is 67,8%.'), nl);
-  const [en] = chartText(translator('en'), FUNNEL, 'en');
-  assert.ok(en.includes('funnel plot, one dot per case') && en.includes('To the right: orders, from 0 to 400.'), en);
+  const en = chartText(translator('en'), FUNNEL, 'en').join(' ');
+  assert.ok(en.includes('Sites on time: funnel plot. Axis') && en.includes('To the right: orders, from 0 to 400.'), en);
   assert.ok(en.includes('122 of 180 is 67.8% (limits 76.1% to 92.8%)') && en.includes('Line average: 85.0% (1572 of 1850).'), en);
 });
 
@@ -101,10 +102,25 @@ const BAD = [
   ['no refs', (c) => { delete c.refs; }, 'refs of a funnel are one average and one limit'],
   ['a stretch', (c) => { c.marks = [{ from: 1, to: 2, label: { nl: 'a', en: 'a' } }]; }, 'mark 1: only a line chart has a stretch or a break'],
   ['a ring on no site', (c) => { c.marks[0].at = [13]; }, 'mark 1 at must list 1 to 12 different points that have a value'],
+  ['a ring on a site inside its limits', (c) => { c.marks[0].at = [7]; }, 'marks must ring exactly the sites outside their limits (8)'],
+  ['a ring on a site too many', (c) => { c.marks[0].at = [1, 8]; }, 'marks must ring exactly the sites outside their limits (8)'],
+  ['a site outside without its ring', (c) => { c.series[0].values[9] = 180; }, 'marks must ring exactly the sites outside their limits (8, 10)'],
+  ['a ring where no site is outside', (c) => { c.series[0].values[7] = 153; }, 'marks must ring exactly the sites outside their limits (none)'],
+  ['two sites on one dot', (c) => { c.series[0].of[1] = 20; c.series[0].values[1] = 18; }, 'sites 1 and 2 are both 18 of 20 and draw as one dot; change a count'],
+  ['a site just outside, on the line to the eye', (c) => { c.series[0].values[11] = 306; c.marks[0].at = [8, 12]; }, 'site 12 (306 of 400) is outside but its dot touches the limit line, which reads as inside; change its count'],
   ['a hatched dot', (c) => { c.series[0].look = 'hatched'; }, 'dots have only the looks solid and outline'],
   ['panels', (c) => { c.panels = [{ title: c.title }, { title: c.title }]; }, 'panel 1 type funnel stands alone, without panels'],
 ];
 for (const [name, change, message] of BAD) test(`refused: a funnel with ${name}`, () => assert.ok(errs(change).includes(`x: chart ${message}`), JSON.stringify(errs(change))));
+
+test('a funnel without a ring is allowed, so that a question can ask, and rings may be split over two marks', () => {
+  assert.deepEqual(errs((c) => { delete c.marks; }), []);
+  assert.deepEqual(errs((c) => { c.series[0].values[9] = 180; c.marks.push({ at: [10], label: { nl: 'ook buiten', en: 'also outside' } }); }), []);
+});
+test('a list that is far too long is refused without computing its limits', () => {
+  const many = Array.from({ length: 100000 }, () => 100000);
+  assert.ok(errs((c) => { c.series[0].of = many; c.series[0].values = many.map(() => 50000); c.x = { ...c.x, max: 100000, step: 50000 }; }).includes('x: chart series 1 needs 2 to 40 values'));
+});
 
 test('sizes belong to a funnel only, and broken data never throws', () => {
   const c = structuredClone(CHARTS.fore); c.series[0].of = [1]; const out = []; checkChart(c, 'x', out);
