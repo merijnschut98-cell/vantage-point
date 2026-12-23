@@ -311,15 +311,15 @@ test('a first sync into an empty cloud learns the updated_at, so leaving writes'
   assert.deepEqual(rounds(d.server.row.state), [1, 3]);
 });
 
-test('without an updated_at from the sync, leaving writes nothing', async () => {
+test('a write that gives no row back is not called a sync, and leaving then writes nothing', async () => {
   const d = device({ row: null });
   d.server.stamps = false;
-  assert.equal((await d.syncer.syncNow()).ok, true);
-  d.play(3);
+  assert.deepEqual(await d.syncer.syncNow(), { ok: false, error: 'push' });
+  assert.equal(d.syncer.status().lastSync, null);
+  const tried = d.server.updates;
   await d.syncer.leaving();
-  assert.equal(d.server.writes, 1);
-  assert.equal(d.server.updates, 0);
-  assert.equal(d.server.inserts, 1);
+  assert.equal(d.server.updates, tried);
+  assert.deepEqual([d.server.inserts, tried], [1, 2], 'one try and two retries');
 });
 
 test('two quick leaves in a row: the second compares with what the first stored', async () => {
