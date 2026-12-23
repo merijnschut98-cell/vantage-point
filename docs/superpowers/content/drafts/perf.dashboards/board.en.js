@@ -339,7 +339,7 @@ export default {
           why: '60 − 10 = 50 working minutes; 50 / 2 = 25 parts.',
         },
         {
-          q: 'What does SQDC stand for on a performance board?',
+          q: 'What does SQDC stand for on a performance board?', hint: 'They are four words; the first is about safety.',
           options: [
             'Speed, quantity, downtime, cost',
             'Safety, quantity, demand, capacity',
@@ -529,7 +529,7 @@ export default {
           id: 'three',
           title: 'Three questions for the form',
           teach: [
-            'Wall, screen or phone? Ask three questions first:\n1. Who has to see it, and where are they then?\n2. Who writes on it?\n3. How fast does it have to change?\n\nA team in one place that writes for itself is well served by a wall board. If a number changes every minute from a system, a screen is the obvious choice. If the team is out on the road, the phone comes into view.',
+            'Wall, screen or phone? Ask three questions first:\n1. Who has to see it, and where are they then?\n2. Who writes on it?\n3. How fast does it have to change?\n\nA team in one place that writes for itself is well served by a wall board. If a number changes every minute from a system, a screen is the obvious choice. If the team is out on the road, the phone becomes an option.',
             'Experts disagree about screens and whiteboards. A screen is current and saves writing. A board the team fills in itself gives ownership. Both come from experience, not from hard evidence. The difference from a management report is in “Shop-floor screen or management report”.',
           ],
           why: [

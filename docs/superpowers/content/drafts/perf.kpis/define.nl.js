@@ -79,7 +79,7 @@ export default {
           why: 'Bij twee juiste berekeningen ligt het verschil in de regel. Een gemiddelde van beide cijfers verbergt dat, en wie de gegevens het laatst bijwerkte verklaart geen vaste kloof.',
         },
         {
-          q: 'Welke vier vragen beantwoordt een operationele definitie van een cijfer?',
+          q: 'Welke vier vragen beantwoordt een operationele definitie van een cijfer?', hint: 'Denk aan alles waarover twee mensen die meten het oneens kunnen zijn.',
           options: ['Wie rekent het uit, wie controleert het, wie meldt het, wie beslist erover?', 'Wat telt mee en wat niet, hoe tel je, wanneer, en uit welke bron komen de gegevens?', 'Welk doel heeft het cijfer, wie is eigenaar, wat is de grens, welke actie volgt?', 'Wat kost het meten, hoe lang duurt het, wie betaalt, wat levert het op?'],
           answer: 'Wat telt mee en wat niet, hoe tel je, wanneer, en uit welke bron komen de gegevens?',
           why: 'De definitie legt vast hoe het cijfer ontstaat. Doel, eigenaar en grens horen op de KPI-kaart, maar ze maken niet dat twee mensen op hetzelfde cijfer uitkomen.',
@@ -481,7 +481,7 @@ export default {
       said: 'Wat je hoort in projecten: “Welk cijfer is nu het goede? Dat uit het directierapport of dat uit ons eigen dashboard?”',
       recall: [
         {
-          q: 'Een regel in het KPI-woordenboek heeft iets extra’s boven de KPI-kaart van een team. Wat is dat?',
+          q: 'Een regel in het KPI-woordenboek heeft iets extra’s boven de KPI-kaart van een team. Wat is dat?', hint: 'Denk aan wat je nodig hebt als een definitie later verandert.',
           options: ['Een doel voor het komende jaar en een actiegrens bij het cijfer', 'Een versienummer, de ingangsdatum en wat er veranderde', 'Een grafiek van de laatste vijf jaar met de trend', 'De namen van de mensen die het cijfer bekijken'],
           answer: 'Een versienummer, de ingangsdatum en wat er veranderde',
           why: 'Het woordenboek is de kaart met geschiedenis. Doel en actiegrens staan al op de kaart, en een grafiek of lijst van kijkers hoort er niet bij.',

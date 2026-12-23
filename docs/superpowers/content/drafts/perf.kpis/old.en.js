@@ -75,13 +75,13 @@ export default {
       said: 'What you hear in projects: “That’s a lagging number. What can the team move this week that tells us where it’s heading?”',
       recall: [
         {
-          q: 'Which of these is a leading indicator for on-time delivery?',
+          q: 'Which of these is a leading indicator for on-time delivery?', hint: 'Look for the number that moves before anything is late.',
           options: ['On-time delivery in % of order lines, last month', 'Number of customer complaints about lateness, last quarter', 'Share of orders released with all materials in stock', 'Revenue per month from the orders that were delivered'],
           answer: 'Share of orders released with all materials in stock',
           why: 'Missing materials cause late orders later on, so this number moves before the delivery result does. The others are measured after the fact.',
         },
         {
-          q: 'What turns a figure into a KPI?',
+          q: 'What turns a figure into a KPI?', hint: 'Think of the difference between a number in a list and a number that steers.',
           options: ['It has been on the director’s dashboard for years', 'Someone acts on it when it moves', 'It is measured daily and recorded as a number', 'It comes straight from the ERP system (the central system for orders and stock)'],
           answer: 'Someone acts on it when it moves',
           lintOk: 'pinned text of pm.perform.kpis: the recall slot keeps its wording',
@@ -202,7 +202,7 @@ export default {
           title: 'Branches that multiply',
           teach: [
             'At a parts manufacturer, the weekly good output of a press line = available hours × share of those hours running × parts per running hour × share of good parts.\n\nThe whole tree fits on one page: good output at the top, the four factors below. The last three resemble the three parts of OEE, a measure of how well a machine uses its planned time. More on that in Capacity and flow (OEE and the six big losses).',
-            'The outcome of a multiplication is called a product. In it, what counts is the relative change of a factor: how big the step is compared with where it stands now.\n\nGains build on each other. Set the top at 100 and let the four branches rise 10% one by one: 100 becomes 110, then 121, then just over 133, then just over 146. Together about 46%, not 40%.\n\nThe question to ask: “If this branch improves 10%, what happens at the top?”',
+            'The result of a multiplication is called a product. In it, what counts is the relative change of a factor: how big the step is compared with where it stands now.\n\nGains build on each other. Set the top at 100 and let the four branches rise 10% one by one: 100 becomes 110, then 121, then just over 133, then just over 146. Together about 46%, not 40%.\n\nThe question to ask: “If this branch improves 10%, what happens at the top?”',
           ],
           why: ['With the four factors listed you see that a bad week can come from different corners, each needing its own fix.', 'Each factor works on the product of the others. So the same step weighs more on a factor that stands low.'],
           simpler: ['Think of a shop: takings depend on how many people walk in, how many buy something and what they spend. If one of these drops, the takings drop with it.', 'Think of piggy banks. A coin added to a nearly empty one is a big jump. The same coin in a full one you hardly notice.'],
@@ -229,7 +229,7 @@ export default {
           id: 'stop',
           title: 'Test it, then stop',
           teach: [
-            'Check the tree with data before you trust it. Ask two questions.\n\nWhat makes the top swing? Look for the branch that moves along; a branch that hardly varies does not explain the swings.\n\nWhere is most to gain? Look for the branch with the biggest gap to a realistic level. That can also be a branch that has been equally low for months. Split that one further.\n\nA tree drawn once for a slide and never checked steers nothing.',
+            'Check the tree with data before you trust it. Ask two questions.\n\nWhat makes the top swing? Look for the branch that moves along; a branch that hardly varies does not explain the swings.\n\nWhere is most to gain? Look for the branch that is furthest from a realistic level. That can also be a branch that has been equally low for months. Split that one further.\n\nA tree drawn once for a slide and never checked steers nothing.',
             'Stop splitting where a team can act on the number every week. Going deeper adds boxes that nobody uses.\n\nPractitioners disagree about the exact depth; the practical test is whether someone can do something with it this week.',
           ],
           why: ['A drawn tree is a guess. With numbers for each branch you see what the result really depends on.', 'The tree connects the result to the work. Once that link is there, drawing further costs time and adds nothing.'],
@@ -467,7 +467,7 @@ export default {
       title: 'Strategy maps and testing the links',
       pre: [
         {
-          q: 'How does Kaplan and Norton’s strategy map connect the four perspectives of the balanced scorecard?',
+          q: 'How does Kaplan and Norton’s strategy map connect the four perspectives of the balanced scorecard?', hint: 'Ask yourself: if one objective succeeds, what does that do for the others?',
           options: ['As four separate lists, owned by four different directors', 'As a ranking that shows which perspective matters most this year', 'As a table listing the department behind a perspective', 'As a chain of cause and effect, from learning to finance'],
           answer: 'As a chain of cause and effect, from learning to finance',
           why: 'Skills and systems enable better processes, which give customers what they value, which drives financial results.',

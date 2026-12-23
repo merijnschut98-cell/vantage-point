@@ -290,7 +290,7 @@ export default {
           why: 'Doing more jobs can come at the cost of finished work, and repeat visits show that. Travel time and headcount say nothing about it.',
         },
         {
-          q: 'A press team pushes on parts per hour, with scrap in percent as the guard. The operators count the scrap themselves and are judged on parts per hour. What is the problem here?',
+          q: 'A press team pushes on parts per hour, with scrap in percent as the guard. The operators count the scrap themselves and are judged on parts per hour. What is the problem here?', hint: 'Look at who counts what, and who gains from the result.',
           options: ['The guard is measured by those who are judged on the push number', 'Scrap is a number that comes too late to steer with in the same week', 'A guard must be an average over a shift and not a percentage', 'Two numbers for one team are too many to follow in a meeting'],
           answer: 'The guard is measured by those who are judged on the push number',
           why: 'As long as the operators count their own guard, it can look better than the work is. Another counter, for example the quality department, solves that. Two numbers are exactly what is needed.',
@@ -404,7 +404,7 @@ export default {
           title: 'Why boards grow',
           teach: [
             'Boards grow because adding is cheap and removing feels risky. After an incident a number is added, after a new manager another, a new system supplies dozens for free and a regulator demands a few. Each number had a good reason at the moment it arrived. Nobody is given the job of making the whole smaller.',
-            'So a senior’s first question about an inherited board is not “what can go?” but “who is in charge of the board as a whole?” Usually the answer is: nobody. First agree who is board manager: one name, who also guards the limit on the number of numbers. Without that agreement the board grows back after your cleanup.',
+            'So a senior’s first question about an inherited board is not “what can go?” but “who is in charge of the board as a whole?” Usually the answer is: nobody. First agree who is board manager: one name, who also watches the limit on the number of numbers. Without that agreement the board grows back after your cleanup.',
           ],
           why: [
             'Adding costs nothing and gives a feeling of control, removing can turn into a missed warning. That difference in risk keeps pushing a board in one direction.',

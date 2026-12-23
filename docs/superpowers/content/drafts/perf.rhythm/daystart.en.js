@@ -226,7 +226,7 @@ export default {
           id: 'test',
           title: 'When someone tests you',
           teach: [
-            'Sometimes someone says: “You have been here a week. What do you know about this line?” Often that is a test: do you stay calm?\n\nDo not defend yourself and do not snap back. Admit what is true, ask for his knowledge and move on: “True, you know the line better. What should I watch today?”',
+            'Sometimes someone says: “You have been here a week. What do you know about this line?” Often that is a test: do you stay calm?\n\nDo not defend yourself and do not snap back. Admit what is true, ask for his knowledge and move on: “True, you know this line better. What should I watch today?”',
             'You do not need to know the work better than the team. You lead the meeting. And later someone from the line, such as the team leader, has to do this without you.',
           ],
           why: [
@@ -243,7 +243,7 @@ export default {
           id: 'close',
           title: 'Close out loud',
           teach: [
-            'Close by repeating the actions out loud: who, what, when. “Sem helps Noor at quarter past seven. Ans calls about the steel at half past seven.”\n\n“We will look into it” is not an action. Then ask: “Who looks, and when do we hear?”',
+            'Close by repeating the actions out loud: who, what, when. “Sem helps Noor at 7:15. Ans calls about the steel at 7:30.”\n\n“We will look into it” is not an action. Then ask: “Who looks, and when do we hear?”',
             'Come back to it the next morning. If something was not done, ask briefly what was in the way and when it can be. If someone often does not keep what he agreed, his team leader takes that up with him separately, not in the circle.',
           ],
           why: [
@@ -256,7 +256,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Made-up example. At a grid operator you lead a technicians’ start for the first time. At 7:00 six of the seven are there.\n\nYou: “Good morning, seven o’clock, we start with safety. Anything dangerous or nearly gone wrong?”\n\nSilence. You count to five. “Farid, how was the work site on Mill Road yesterday?” Farid: “The fence was open.”\n\nThen Wim starts on the new cable winch and does not stop. You: “Good point, Wim. Can you and Priya look at the winch after this? Who needs help today?”\n\nAt the end: “Priya and Wim look at the winch at quarter past seven. Farid reports the open fence to the work planner at eight.”',
+            text: 'Made-up example. At a grid operator you lead a technicians’ start for the first time. At 7:00 six of the seven are there.\n\nYou: “Good morning, seven o’clock, we start with safety. Anything dangerous or nearly gone wrong?”\n\nSilence. You count to five. “Farid, how was the work site on Mill Road yesterday?” Farid: “The fence was open.”\n\nThen Wim starts on the new cable winch and does not stop. You: “Good point, Wim. Can you and Priya look at the winch after this? Who needs help today?”\n\nAt the end: “Priya and Wim look at the winch at 7:15. Farid reports the open fence to the work planner at eight.”',
           },
           ask: ['r4'],
         },
@@ -345,7 +345,7 @@ export default {
       sayIt: 'Say your opening sentence out loud, and then the sentence with which you interrupt someone who talks too long.',
       terms: [
         { term: 'Parking', def: 'Taking a subject out of the meeting and giving it its own moment with the people it concerns.' },
-        { term: 'Line', def: 'The managers and people who do and run the work every day, not the adviser.' },
+        { term: 'The line', def: 'The managers and people who do and run the work every day, not the adviser.' },
       ],
     },
     {
@@ -544,7 +544,7 @@ export default {
       sayIt: 'Explain the four ways to a new team leader in 60 seconds, with one example for each.',
       terms: [
         { term: 'Workaround', def: 'A makeshift fix with which people work around a problem instead of reporting it.' },
-        { term: 'Owner', def: 'The person who holds an action and says when it is done.' },
+        { term: 'Owner', def: 'The person who is responsible for something; for an action, they also say when it is done.' },
       ],
     },
     {

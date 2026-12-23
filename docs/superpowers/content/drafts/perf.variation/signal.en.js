@@ -219,7 +219,7 @@ export default {
           title: 'Two rules for a signal',
           teach: [
             'Rule one: a point outside the limits is a signal. Below, in the top chart, week 17 lies under the lower limit, with a ring and the words “outside the limits”. Something probably happened that week that is not part of normal work.',
-            'Rule two: eight weeks in a row on the same side of the average is a signal too, even within the limits. In the bottom chart weeks 13 to 20 sit above it: the bracket “eight above the average”. Some plants use seven or nine; follow the plant’s rule.\n\nA run chart is a different chart: it has no limits, and its middle line is the median, the middle value. There a run often counts from six. See “Seeing the data: check sheet, Pareto and run chart”.',
+            'Rule two: a long run, eight weeks on one side of the average, is a signal too, even within the limits. In the bottom chart weeks 13 to 20 sit above it: the bracket “eight above the average”. Some plants use seven or nine; follow the plant’s rule.\n\nA run chart is a different chart: it has no limits, and its middle line is the median, the middle value. There a run often counts from six. See “Seeing the data: check sheet, Pareto and run chart”.',
           ],
           why: [
             'A stable process rarely goes outside the limits. When it does, something special is probably behind it.',
@@ -363,7 +363,7 @@ export default {
         { term: 'Average', def: 'The middle line of the chart: the values added up and divided by how many there are.' },
         { term: 'Limits', def: 'The upper and lower limits: ordinary noise of this number lies between them.' },
         { term: 'Provisional limits', def: 'Limits from few weeks, to be worked out again later with more weeks.' },
-        { term: 'Run', def: 'A number of weeks in a row on the same side of the average.' },
+        { term: 'Long run', def: 'Enough weeks in a row on the same side of the middle line to be a signal.' },
       ],
     },
     {
@@ -504,7 +504,7 @@ export default {
           why: 'A long run on one side is unlikely by chance. The others happen routinely in a stable process.',
         },
         {
-          q: 'You calculate natural process limits from a team’s weekly data. What do those limits tell you about the process?',
+          q: 'You calculate natural process limits from a team’s weekly data. What do those limits tell you about the process?', hint: 'Think of the difference between what a process does and what you want from it.',
           options: [
             'The range this process produces by itself',
             'The range of values the customer accepts from the plant',

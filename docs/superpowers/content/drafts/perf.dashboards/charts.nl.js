@@ -46,13 +46,13 @@ export default {
           id: 'table',
           title: 'Een tabel om op te zoeken',
           teach: [
-            'Soms wil je niet zien hoe het loopt, maar weten wat er staat. Hoeveel meldingen had Zuid in mei? Dat zoek je op in een tabel.\n\nEen tabel is sterk in exacte waarden en zwak in patronen: de lezer moet de getallen zelf naast elkaar leggen. Zet er daarom niet meer in dan iemand echt opzoekt.',
+            'Soms wil je niet zien hoe het loopt, maar weten wat er staat. Hoeveel storingsmeldingen had Zuid in mei? Dat zoek je op in een tabel.\n\nEen tabel is sterk in exacte waarden en zwak in patronen: de lezer moet de getallen zelf naast elkaar leggen. Zet er daarom niet meer in dan iemand echt opzoekt.',
           ],
           why: ['Uit een staaf of punt lees je een waarde alleen ongeveer. Wie er iets mee moet, zoals een bedrag overnemen, heeft het getal nodig.'],
           simpler: ['Een dienstregeling is een tabel. Je kijkt niet of de bussen vaker gaan, je zoekt de tijd van jouw bus.'],
           example: {
             kind: 'worked',
-            text: 'Verzonnen voorbeeld. Een netbeheerder telt per maand de meldingen. Noord: jan 14, feb 16, mrt 19, apr 21, mei 24, jun 26. Zuid: 22, 21, 23, 20, 22, 21. In de tabel staan per maand beide getallen.\n\nDrie vragen, drie vormen. Loopt Noord op? De lijn. Wie had in april meer? De kolommen. Hoeveel had Zuid precies in mei? De tabel: 22.',
+            text: 'Verzonnen voorbeeld. Een netbeheerder telt per maand de storingsmeldingen. Noord: jan 14, feb 16, mrt 19, apr 21, mei 24, jun 26. Zuid: 22, 21, 23, 20, 22, 21. In de tabel staan per maand beide getallen.\n\nDrie vragen, drie vormen. Loopt Noord op? De lijn. Wie had in april meer? De kolommen. Hoeveel had Zuid precies in mei? De tabel: 22.',
           },
           pictures: [{ id: 'perf.dashboards.question.table', alt: 'Tabel met per maand, januari tot en met juni, het aantal meldingen in Noord en in Zuid.' }],
           ask: ['r3'],
@@ -207,7 +207,7 @@ export default {
           id: 'labels',
           title: 'Labels en minder versiering',
           teach: [
-            'Zet de naam bij de staaf of de lijn en de waarde er vlakbij. Een losse legenda laat de lezer heen en weer kijken.\n\nHaal weg wat geen gegevens toont: 3D, schaduwen, plaatjes, zware lijnen. 3D voegt niets toe en kost in proeven een beetje nauwkeurigheid. Meer hierover staat bij “Wat een goed KPI-dashboard is”.\n\nDe titel zegt waar de grafiek over gaat, of wat de boodschap is.',
+            'Zet de naam bij de staaf of de lijn en de waarde er vlakbij. Door een losse legenda moeten de ogen van de lezer heen en weer.\n\nHaal weg wat geen gegevens toont: 3D, schaduwen, plaatjes, zware lijnen. 3D voegt niets toe en kost in proeven een beetje nauwkeurigheid. Meer hierover staat bij “Wat een goed KPI-dashboard is”.\n\nDe titel zegt waar de grafiek over gaat, of wat de boodschap is.',
           ],
           why: ['Elk ding dat niets toevoegt, vraagt toch aandacht. De lezer heeft die voor de cijfers nodig.'],
           simpler: ['Op een verkeersbord staat de plaatsnaam en de pijl, geen krul eromheen. Daarom kun je het ook lezen terwijl je er met de auto langs rijdt.'],

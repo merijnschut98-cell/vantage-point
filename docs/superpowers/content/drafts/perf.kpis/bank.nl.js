@@ -419,7 +419,7 @@ export default {
       level: 1,
       source: {
         lesson: 'perf.kpis.drivers',
-        quote: 'En samen vertellen ze het hele verhaal: ontbreekt er een stuk, dan zit er een gat in de boom.',
+        quote: 'En samen vertellen ze het hele verhaal: ontbreekt er een stuk, dan is de boom niet compleet.',
       },
       q: 'Een banketbakker zet “tijd tot de taart klaar is” bovenaan, met de takken wachten op de bakker, bakken en versieren. Elke taart koelt ook twee uur af. Wat is er mis met de boom?',
       options: [
@@ -473,7 +473,7 @@ export default {
       level: 2,
       source: {
         lesson: 'perf.kpis.tree',
-        quote: 'Zoek de tak met het grootste gat tot een realistisch niveau.',
+        quote: 'Zoek de tak die het verst van een realistisch niveau af zit.',
       },
       q: 'Een lunchzaak rekent: omzet = stoelen × gasten per stoel per dag × besteding per gast. Een vergelijkbare zaak heeft evenveel stoelen, haalt 2,2 gasten per stoel en €15; hier is het 1,4 en €14. Wat doe je eerst?',
       options: [

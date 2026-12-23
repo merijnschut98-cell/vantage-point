@@ -1044,6 +1044,9 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | perf.conversation drafts pass the app validator and lint | sonnet | 30 | 7.2 min | 243k | 34 texts; approved after 8 replacements |
 | 2026-12-23 | review of the perf.conversation repairs | sonnet | 20 | 2.9 min | 212k | 5 Minor, applied |
 | 2026-12-23 | perf foundation F4, F11, F5 | sonnet | 49 | 21.7 min | 276k | 2499 tests pass; in review (opus) |
-| 2026-12-23 | perf foundation F6 to F10 | sonnet | - | - | - | 2502 tests pass; in review (opus) |
+| 2026-12-23 | perf foundation F6 to F10 | sonnet | 51 | 17.4 min | 303k | approved after 2 fixes |
 | 2026-12-23 | app update: rescue, wiring, browser test, deploy step | sonnet | - | - | - | 2652 tests pass; final review after the merge with the restore port |
-| 2026-12-23 | terms that open the wrong meaning, six perf modules | sonnet | - | - | - | 111 replacements proposed; in review |
+| 2026-12-23 | terms that open the wrong meaning, six perf modules | sonnet | 50 | 17.5 min | 143k | 111 replacements, applied after review |
+| 2026-12-23 | review of the term repairs | sonnet | 36 | 9.7 min | 279k | 15 changed, 4 dropped, 4 added; bank checks 0 errors |
+| 2026-12-23 | review of the restore port | opus | 30 | 36.7 min | 233k | 2 medium (two open tabs), 2 low; tested diff applied |
+| 2026-12-23 | review of perf foundation F6 to F10 | opus | 38 | 20 min | 263k | 2 medium, 3 low; tested diff applied |
