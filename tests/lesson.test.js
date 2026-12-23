@@ -148,7 +148,7 @@ test('a due review in the weakest drill is skipped for a stale drill instead', (
   assert.ok(ls.some((p) => p.reason === 'stale'));
 });
 
-const FRAME_IDS = ['prep', 'star', 'wsn', 'psb', 'ppf', 'answer', 'story3'];
+const FRAME_IDS = ['prep', 'star', 'wsn', 'psb', 'ppf', 'answer', 'story3', 'scqa', 'compare', 'badnews', 'loaded'];
 
 test('frames pool: parallel, sized, every prompt tagged with a known frame', () => {
   for (const c of [en, nl]) {
