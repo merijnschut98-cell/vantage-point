@@ -428,6 +428,7 @@ export default {
       recall: [
         {
           q: 'Hoe bepaal je het positionele gewicht van een taak bij de RPW-methode?',
+          hint: 'Het gewicht moet laten zien hoeveel werk er op een taak wacht. Welk werk kan niet beginnen zolang zij niet klaar is?',
           options: ['De tijd van de langste losse taak die erna moet komen', 'Het aantal taken dat er op de lijn voor moet komen', 'De eigen tijd gedeeld door de takt van de hele lijn', 'Eigen tijd plus de tijden van alle taken die erna moeten komen'],
           answer: 'Eigen tijd plus de tijden van alle taken die erna moeten komen',
           why: 'Het gewicht telt hoeveel werk er nog achter een taak hangt, inclusief de taak zelf. Een hoog gewicht betekent dat veel werk op haar wacht.',
@@ -607,6 +608,7 @@ export default {
         },
         {
           q: 'Eén lijn bouwt de varianten A (200 seconden werk) en B (300 seconden) door elkaar. Voor de bezetting balanceer je op de gewogen werkinhoud. Wat heb je nodig om die te wegen?',
+          hint: 'A duurt korter dan B. Stel dat je bijna alleen B maakt: wat moet je dus weten voor je een gemiddelde neemt?',
           options: ['Het gewone gemiddelde van 200 en 300 seconden, want de lijn bouwt beide', 'Het verwachte aandeel van elke variant in het volume, zodat je kunt wegen', 'De werkinhoud van B alleen, want de langste variant bepaalt het tempo', 'De volgorde waarin de varianten lopen, want de reeks bepaalt het gewicht'],
           answer: 'Het verwachte aandeel van elke variant in het volume, zodat je kunt wegen',
           why: 'De gewogen werkinhoud is het gemiddelde gewogen met de aantallen, dus je hebt het aandeel van elke variant nodig. Een gewoon gemiddelde negeert de aantallen en B alleen geeft te veel mensen als A het grootste deel is; de volgorde telt pas later, voor de achterstand.',
@@ -631,6 +633,7 @@ export default {
         },
         {
           q: 'De verkoop piekt elke maand en de lijn moet steeds van bezetting wisselen. Wat doet heijunka daaraan?',
+          hint: 'Het probleem is de piek zelf. Wat verandert er voor de lijn als elke dag op de vorige lijkt?',
           options: ['Het verlaagt de takt zodat de lijn de piek net aankan', 'Het laat uitzendkrachten klaarstaan voor elke piek in de vraag', 'Het zet de pieken in de planning voor de beste operators', 'Het egaliseert de vraag, met elke dag dezelfde mix en hoeveelheid'],
           answer: 'Het egaliseert de vraag, met elke dag dezelfde mix en hoeveelheid',
           why: 'Heijunka plant de vraag gelijkmatig over de dagen. Dan blijft dezelfde bezetting en balans langer passen en hoeft de lijn niet elke week om.',
@@ -831,7 +834,7 @@ export default {
       terms: [
         { term: 'Bottleneck', def: 'De langzaamste stap, die de output van de hele lijn bepaalt. Ook constraint of knelpunt.' },
         { term: 'WIP', def: 'Work in progress, onderhanden werk: producten die gestart maar nog niet af zijn.' },
-        { term: 'Throughput', def: 'Goede output per tijdseenheid, bijvoorbeeld stuks per uur die de lijn verlaten.' },
+        { term: 'Throughput', def: 'Goede output per tijdseenheid, bijvoorbeeld stuks per uur die de lijn verlaten. Als geld, in het rekenen volgens de Theory of Constraints: omzet min totaal variabele kosten.' },
         { term: 'Wet van Little', def: 'Doorlooptijd = WIP / throughput, gemiddeld genomen.' },
         { term: 'Starved', def: 'Een station dat stilstaat omdat er geen aanvoer is.' },
         { term: 'Blocked', def: 'Een station dat stilstaat omdat het zijn afgewerkte product niet kwijt kan.' },
@@ -932,6 +935,7 @@ export default {
       recall: [
         {
           q: 'Op welke capaciteit plan je een machine?',
+          hint: 'Denk aan storingen, omstellen en afkeur. Telt de klant wat de machine op papier kan, of wat er goed van afkomt?',
           options: ['Op het getal van het typeplaatje van de fabrikant', 'Op de beste dag die de machine ooit heeft gehad', 'Op wat hij echt aan goede stuks haalt, na verliezen', 'Op het gemiddelde van het typeplaatje en de vraag'],
           answer: 'Op wat hij echt aan goede stuks haalt, na verliezen',
           why: 'Papieren capaciteit negeert stilstand, langzaam draaien en afkeur. Je plant op wat er na die verliezen (OEE) overblijft.',
@@ -1093,6 +1097,7 @@ export default {
       recall: [
         {
           q: 'Welke stap komt volgens de vijf focusstappen vóór investeren in een extra machine?',
+          hint: 'Een machine kopen kost geld en tijd. Wat kun je eerst halen uit de machine die je al hebt, en uit de rest eromheen?',
           options: ['De bezetting van de hele lijn zo hoog mogelijk maken', 'De voorraad aan het begin van de lijn flink laten groeien', 'Een nieuwe takt voor de bottleneck berekenen', 'De bottleneck benutten en de rest eraan onderschikken'],
           answer: 'De bottleneck benutten en de rest eraan onderschikken',
           why: 'Stap 2 en 3 kosten weinig of niets. Pas daarna, bij stap 4, geef je geld uit.',
@@ -1267,6 +1272,7 @@ export default {
         },
         {
           q: 'Een product wordt voor €200 verkocht en kost €140 aan materiaal en vracht. Wat is de throughput per stuk?',
+          hint: 'Welke kosten maak je alleen als je dit ene stuk verkoopt? Lonen en huur betaal je toch wel.',
           options: ['€200 throughput, de volledige verkoopprijs', '€60, wat overblijft na de variabele kosten', '€140, het materiaal en de vracht', 'Minder dan €60, na aftrek van een deel van de lonen'],
           answer: '€60, wat overblijft na de variabele kosten',
           why: 'Throughput is omzet min totaal variabele kosten: €200 min €140 is €60. Lonen horen bij de operationele kosten.',
@@ -1424,6 +1430,7 @@ export default {
         },
         {
           q: 'Welke verliezen vallen onder performance?',
+          hint: 'De machine draait, dus stilstand door storing of omstellen telt hier niet. Waardoor haalt een draaiende machine haar volle aantal niet?',
           options: ['Microstops en verlaagde snelheid', 'Omstellen', 'Opstartafkeur', 'Een storing van 2 uur aan de vulmachine'],
           answer: 'Microstops en verlaagde snelheid',
           why: 'Omstellen en storingen zijn beschikbaarheid; afkeur is kwaliteit.',
@@ -1475,7 +1482,7 @@ export default {
       terms: [
         { term: 'OEE', def: 'Overall equipment effectiveness: beschikbaarheid × performance × kwaliteit.' },
         { term: 'Beschikbaarheid', def: 'Looptijd gedeeld door geplande productietijd; verlies door storingen en omstellen.' },
-        { term: 'Performance', def: 'Ideale cyclustijd × gemaakte stuks, gedeeld door looptijd; verlies door microstops en langzaam draaien.' },
+        { term: 'Performance', def: 'In OEE: ideale cyclustijd × gemaakte stuks, gedeeld door looptijd; verlies door microstops en langzaam draaien.' },
         { term: 'Ideale cyclustijd', def: 'De snelste bewezen tijd per stuk; de meetlat voor performance.' },
         { term: 'Microstops', def: 'Korte vastlopers en stops, meestal onder 5 minuten en zelden geregistreerd.' },
         { term: 'Zes grote verliezen', def: 'Storingen, omstellen, microstops, verlaagde snelheid, opstartafkeur, productieafkeur.' },
@@ -1579,6 +1586,7 @@ export default {
         },
         {
           q: 'Waarop sorteer je een pareto-diagram van stilstand?',
+          hint: 'Het doel is zien welke oorzaak je het meeste kost. Een stop van een uur en een stop van twee minuten tellen dan niet even zwaar.',
           options: ['Op het aantal stops per oorzaak', 'Op de datum van de eerste melding', 'Op de machine met de meeste operators', 'Op de verloren minuten per oorzaak'],
           answer: 'Op de verloren minuten per oorzaak',
           why: 'Verloren tijd is wat output kost. Veel korte stops kunnen meer tijd kosten dan één lange.',
@@ -1603,6 +1611,7 @@ export default {
         },
         {
           q: 'Wat hoort op een uurbord naast de lijn?',
+          hint: 'Iemand van de volgende ploeg loopt langs en wil in tien seconden zien of het goed gaat, en zo niet waardoor.',
           options: ['De OEE van de hele maand, per machine en per dienst', 'Per uur het plan, het aantal en een korte reden bij achterstand', 'De namen van de operators die dat uur te weinig maakten', 'Het onderhoudsschema voor de lijn voor het komende jaar'],
           answer: 'Per uur het plan, het aantal en een korte reden bij achterstand',
           why: 'Het uurbord laat in dezelfde dienst zien waar het misloopt, zodat je kunt bijsturen.',
@@ -1740,6 +1749,7 @@ export default {
       recall: [
         {
           q: 'TEEP en OEE meten allebei een machine. Wat laat de TEEP zien wat de OEE buiten beschouwing laat?',
+          hint: 'Een week heeft 168 uur. Welke daarvan komen in de ene meting wel voor en in de andere niet?',
           options: ['Hoeveel stuks de machine per uur afkeurt in de geplande tijd', 'De capaciteit die nog zit in uren buiten de planning, zoals nachten', 'Hoe snel de machine draait vergeleken met haar ideale snelheid', 'Hoe lang een omstelling duurt binnen de geplande tijd'],
           answer: 'De capaciteit die nog zit in uren buiten de planning, zoals nachten',
           why: 'OEE kijkt naar de geplande uren. TEEP zet daar alle uren van de kalender naast, dus ook nachten en weekenden.',
@@ -2062,6 +2072,7 @@ export default {
         },
         {
           q: 'Wat telt mee in de omsteltijd?',
+          hint: 'De lijn verliest output zolang zij geen goed product op tempo maakt. Waar begint en eindigt dat?',
           options: ['Het wisselen van het gereedschap zelf', 'Van laatste goede A tot eerste goede B op volle snelheid', 'De tijd tot de machine weer draait, ook zonder goede stuks', 'De tijd waarin de operator het gereedschap vastpakt'],
           answer: 'Van laatste goede A tot eerste goede B op volle snelheid',
           why: 'Proefruns en afstellen aan het eind horen erbij, want pas daarna maakt de machine weer goede stuks op volle snelheid.',
