@@ -82,7 +82,7 @@ export default {
         {
           q: 'Country A and country B both have €500 billion of government debt. The GDP of A is twice that of B. What is true?',
           hint: 'What do you set a debt against to see how heavy it is?',
-          options: ['That debt is easier for B to carry than for A', 'That debt weighs the same on both, as the amount is equal', 'A pays roughly half as much interest on that debt', 'That debt is easier for A to carry than for B'],
+          options: ['For B the debt weighs less, as B is smaller', 'That debt weighs the same on both, as the amount is equal', 'A pays roughly half as much interest on that debt', 'That debt is easier for A to carry than for B'],
           answer: 'That debt is easier for A to carry than for B',
           why: 'A has twice as much economy to carry the same debt: as a share of GDP its debt is half as big. That says too little about the interest.',
         },
@@ -238,8 +238,8 @@ export default {
         {
           q: 'Samira works six hours a week in a café and would like twenty. She is looking and can do more right away. How does she count in the unemployment figure?',
           hint: 'Go through the definition of unemployed, part by part.',
-          options: ['As working, because she has paid work', 'As unemployed, because she looks and can start', 'As partly unemployed, for the hours she is missing', 'Not as working, as long as she is under twelve hours'],
-          answer: 'As working, because she has paid work',
+          options: ['As working, because she already has paid work', 'As unemployed, because she looks and can start', 'As partly unemployed, for the hours she is missing', 'Not as working, as long as she is under twelve hours'],
+          answer: 'As working, because she already has paid work',
           why: 'One hour of paid work a week is enough to count. She does want more hours, but that is not in the unemployment figure.',
         },
         {
@@ -260,9 +260,9 @@ export default {
           why: '€600,000 divided by 10,000 hours is €60 per hour.',
         },
         {
-          q: 'In a country no more hours of work are being added. How can the economy there still grow?',
+          q: 'In a country no more hours of work are being added. What can still make the economy there grow?',
           hint: 'Think of the two dials from the lesson. One of them is now stuck.',
-          options: ['Mainly by GDP in euros rising by itself', 'Mainly by the central bank creating more money', 'Mainly by people spending more of their savings', 'Mainly by more being made per hour worked'],
+          options: ['Mainly by the economy rising in euros by itself', 'Mainly by the central bank creating more money', 'Mainly by people spending more of their savings', 'Mainly by more being made per hour worked'],
           answer: 'Mainly by more being made per hour worked',
           why: 'When hours run out, productivity remains. Higher prices and more money do not produce extra goods.',
         },
@@ -279,8 +279,8 @@ export default {
           q: 'Your client freed up 10 hours a week with an improvement and wants to know whether productivity is now higher. What is the best question?',
           kind: 'best',
           hint: 'Which part of the division has changed, and has it really?',
-          options: ['How many units a week have we made since the change?', 'What does an hour of this team cost in wages now?', 'How happy is the team with the new way of working?', 'Are those hours no longer worked, or put to useful use?'],
-          answer: 'Are those hours no longer worked, or put to useful use?',
+          options: ['How many units a week have we made since the change?', 'What does an hour of this team cost in wages now?', 'How happy is the team with the new way of working?', 'Do those hours disappear, or produce other work?'],
+          answer: 'Do those hours disappear, or produce other work?',
           close: 'How many units a week have we made since the change?',
           why: 'Productivity is output divided by hours worked. The number of units matters, but without knowing what happens to the 10 hours you do not know the bottom of the division.',
         },
@@ -307,8 +307,8 @@ export default {
         {
           q: 'Take a guess: in 1995, of every €100 earned in the Dutch market sector, more than €81 went to work. How much was it in 2023?',
           hint: 'The rest of that income is company profit.',
-          options: ['Over €90, work got clearly more', 'Again over €81, exactly as in 1995', 'About €70, work got a smaller share', 'About €50, roughly a half'],
-          answer: 'About €70, work got a smaller share',
+          options: ['Over €90, work got clearly more', 'Again over €81, the same as in 1995', 'About €70, a smaller share', 'About €50, roughly a half'],
+          answer: 'About €70, a smaller share',
           why: 'According to Statistics Netherlands (CBS) it was 70 percent in 2023. It moved up and down on the way, but the trend since 1995 is down.',
         },
       ],
@@ -343,7 +343,7 @@ export default {
           id: 'dispute',
           title: 'Is pay falling behind?',
           teach: [
-            'In 2023 the research firm SEO, commissioned by employers’ organisations VNO-NCW and MKB-Nederland, wrote that labour costs have kept pace with productivity since the 1990s. Labour costs are everything an employer pays for staff, including bonuses and contributions.\n\nIn 2026 a researcher at the Ministry of Social Affairs wrote in the economics journal ESB that collectively agreed pay lags behind what productivity and prices allowed: by over 6 percent across 2000 to 2025, by roughly nothing across 2009 to 2025.',
+            'In 2023 the research firm SEO, commissioned by employers’ organisations VNO-NCW and MKB-Nederland, wrote that labour costs, all an employer pays, have kept pace with productivity since the 1990s.\n\nIn 2026 a researcher at the Ministry of Social Affairs wrote in the journal ESB that agreed pay lags behind what productivity and prices allowed: by over 6 percent across 2000 to 2025, by roughly nothing across 2009 to 2025.',
             'So they do not measure the same thing or the same years: SEO’s figures ran to 2022, the other’s to 2025. Older figures have also been revised since.\n\nIn the United States, Stansbury and Summers found two things at once: pay moves with productivity, and still a large gap has opened since 1973.',
           ],
           why: [
@@ -431,7 +431,7 @@ export default {
           q: 'According to DNB, why is the Dutch labour market so tight? Choose all that apply.',
           kind: 'all',
           hint: 'Ask yourself where extra people for all those vacancies would have to come from.',
-          options: ['More people are reaching retirement age', 'Few young people are added who can work', 'Most who can and want to work already have a job', 'Dutch people rarely work part-time', 'Many people who could work do not want to'],
+          options: ['More people are reaching retirement age', 'Dutch people rarely work part-time', 'Few young people are added who can work', 'Many people who could work do not want to', 'Most who can and want to work already have a job'],
           answers: ['More people are reaching retirement age', 'Few young people are added who can work', 'Most who can and want to work already have a job'],
           why: 'Ageing and high participation mean few people are added. Part-time work is in fact very common, and a large share of people in the Netherlands work or are looking.',
         },
@@ -447,7 +447,7 @@ export default {
         {
           q: 'A factory cannot find operators. Which approach tackles the shortage at its source, without passing it to the neighbours?',
           hint: 'What is scarce, and can you need less of it?',
-          options: ['Wait until the economy has a worse year again', 'Lure operators from the neighbours with higher pay', 'Put the vacancies on more websites at once', 'Set up the work so that an order takes fewer hours'],
+          options: ['Wait for a weak year with fewer vacancies', 'Lure operators from the neighbours with higher pay', 'Put the vacancies on more websites at once', 'Set up the work so that an order takes fewer hours'],
           answer: 'Set up the work so that an order takes fewer hours',
           why: 'Fewer hours per order makes the same people enough. Luring from the neighbours moves the shortage, and advertising or waiting leaves the need for hours as it was.',
         },
@@ -514,7 +514,7 @@ export default {
           id: 'one',
           title: 'One number or a dashboard',
           teach: [
-            'A composite measure adds several things into one number, like the UN’s Human Development Index: life expectancy, education and income. What speaks for such a number is that it draws attention and is quick to compare.\n\nA dashboard keeps the parts separate. You see what gets better and what gets worse, although a large dashboard is hard to read. In an open 2021 survey of Dutch economists, about half chose a dashboard, 6 percent one number and 45 percent both side by side.',
+            'A composite measure adds several things into one number, like the UN’s Human Development Index: life expectancy, education and income. Such a number draws attention and compares quickly.\n\nA dashboard keeps the parts separate: you see what gets better and worse, although a large one is hard to read. In an open 2021 survey, about half the Dutch economists chose a dashboard, 6 percent one number and 45 percent both.',
             'In 2019 the economist Jeroen van den Bergh called GDP a poor measure of wellbeing, but saw no need for a new total figure: a rich country can better steer on problems such as inequality and the environment.\n\nAgainst that, GDP says a lot about production and jobs. The Stiglitz commission did not want to discard it, but to put more weight on wellbeing.',
           ],
           why: [
@@ -545,7 +545,7 @@ export default {
           q: 'GDP rises, even after price rises are taken out. What can make that happen without life getting better? Choose all that apply.',
           kind: 'all',
           hint: 'Ask of each: does the total go up, and does anyone really gain from it?',
-          options: ['More traffic jams mean more petrol is sold', 'Everything gets more expensive, but nothing extra is made', 'Factories make more and the air gets dirtier for it', 'A small group does far better, most people do not', 'People cook at home more often instead of eating out'],
+          options: ['More traffic jams mean more petrol is sold', 'Prices go up, but nothing extra is made', 'Factories make more and the air gets dirtier for it', 'A small group does far better, most people do not', 'People cook at home more often instead of eating out'],
           answers: ['More traffic jams mean more petrol is sold', 'Factories make more and the air gets dirtier for it', 'A small group does far better, most people do not'],
           why: 'Jams, dirty air and a lopsided split can go together with a higher total. Price rises are already taken out, and cooking at home pushes GDP down.',
         },

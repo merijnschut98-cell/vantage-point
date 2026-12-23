@@ -82,7 +82,7 @@ export default {
         {
           q: 'Land A en land B hebben allebei €500 miljard staatsschuld. Het bbp van A is twee keer zo groot als dat van B. Wat klopt?',
           hint: 'Waar zet je een schuld naast om te zien hoe zwaar hij is?',
-          options: ['Voor B is die schuld lichter te dragen dan voor A', 'Die schuld is voor allebei even zwaar, want het bedrag is gelijk', 'A betaalt over die schuld ongeveer half zoveel rente', 'Voor A is die schuld lichter te dragen dan voor B'],
+          options: ['Bij B weegt de schuld minder, want B is kleiner', 'Die schuld is voor allebei even zwaar, want het bedrag is gelijk', 'A betaalt over die schuld ongeveer half zoveel rente', 'Voor A is die schuld lichter te dragen dan voor B'],
           answer: 'Voor A is die schuld lichter te dragen dan voor B',
           why: 'A heeft twee keer zoveel economie om dezelfde schuld te dragen: als deel van het bbp is de schuld daar half zo groot. Over de rente zegt dat niet genoeg.',
         },
@@ -260,9 +260,9 @@ export default {
           why: '€600.000 gedeeld door 10.000 uur is €60 per uur.',
         },
         {
-          q: 'In een land komen er geen gewerkte uren meer bij. Hoe kan de economie daar nog groeien?',
+          q: 'In een land komen er geen uren werk meer bij. Waardoor kan de economie daar nog groeien?',
           hint: 'Denk aan de twee knoppen uit de les. Een ervan zit nu vast.',
-          options: ['Vooral doordat het bbp in euro’s vanzelf oploopt', 'Vooral doordat de centrale bank meer geld laat maken', 'Vooral doordat mensen meer van hun spaargeld uitgeven', 'Vooral doordat er per gewerkt uur meer wordt gemaakt'],
+          options: ['Vooral doordat de economie in euro’s vanzelf oploopt', 'Vooral doordat de centrale bank meer geld laat maken', 'Vooral doordat mensen meer van hun spaargeld uitgeven', 'Vooral doordat er per gewerkt uur meer wordt gemaakt'],
           answer: 'Vooral doordat er per gewerkt uur meer wordt gemaakt',
           why: 'Als uren op zijn, blijft productiviteit over. Hogere prijzen en meer geld leveren geen extra goederen op.',
         },
@@ -279,8 +279,8 @@ export default {
           q: 'Je klant speelde met een actie 10 uur per week vrij en wil weten of de productiviteit nu hoger is. Wat is de beste vraag?',
           kind: 'best',
           hint: 'Welk deel van de deling is er veranderd, en is dat echt zo?',
-          options: ['Hoeveel stuks maken we per week sinds de actie?', 'Wat kost een uur van deze ploeg nu aan loon?', 'Hoe tevreden is de ploeg met de nieuwe werkwijze?', 'Worden die uren niet meer gewerkt, of nuttig anders ingezet?'],
-          answer: 'Worden die uren niet meer gewerkt, of nuttig anders ingezet?',
+          options: ['Hoeveel stuks maken we per week sinds de actie?', 'Wat kost een uur van deze ploeg nu aan loon?', 'Hoe tevreden is de ploeg met de nieuwe werkwijze?', 'Vallen die uren weg, of leveren ze ander werk op?'],
+          answer: 'Vallen die uren weg, of leveren ze ander werk op?',
           close: 'Hoeveel stuks maken we per week sinds de actie?',
           why: 'Productiviteit is productie gedeeld door gewerkte uren. Het aantal stuks hoort erbij, maar zonder te weten wat er met de 10 uur gebeurt, weet je de noemer niet.',
         },
@@ -307,8 +307,8 @@ export default {
         {
           q: 'Raad eens: in 1995 ging van elke €100 die in de Nederlandse marktsector werd verdiend ruim €81 naar werk. Hoeveel was dat in 2023?',
           hint: 'De rest van dat inkomen is winst van bedrijven.',
-          options: ['Ruim €90, werk kreeg duidelijk meer', 'Weer ruim €81, precies zoals in 1995', 'Ongeveer €70, werk kreeg een kleiner deel', 'Ongeveer €50, grofweg de helft'],
-          answer: 'Ongeveer €70, werk kreeg een kleiner deel',
+          options: ['Ruim €90, werk kreeg duidelijk meer', 'Weer ruim €81, net als in 1995', 'Ongeveer €70, een kleiner deel', 'Ongeveer €50, grofweg de helft'],
+          answer: 'Ongeveer €70, een kleiner deel',
           why: 'Volgens het CBS was het in 2023 70 procent. Onderweg schommelde het, maar de trend sinds 1995 is dalend.',
         },
       ],
@@ -343,7 +343,7 @@ export default {
           id: 'dispute',
           title: 'Blijven lonen achter?',
           teach: [
-            'SEO Economisch Onderzoek schreef in 2023, in opdracht van werkgeversorganisaties VNO-NCW en MKB-Nederland: sinds de jaren negentig gaan de loonkosten gelijk op met de productiviteit. Loonkosten zijn alles wat een werkgever voor personeel betaalt, met bonussen en premies.\n\nEen onderzoeker van het ministerie van Sociale Zaken schreef in 2026 in het economenblad ESB: de cao-lonen blijven achter bij wat productiviteit en prijzen toelieten. Over 2000 tot 2025 met ruim 6 procent, over 2009 tot 2025 ongeveer niet.',
+            'SEO Economisch Onderzoek schreef in 2023, in opdracht van werkgeversorganisaties VNO-NCW en MKB-Nederland: sinds de jaren negentig gaan de loonkosten, alles wat een werkgever betaalt, gelijk op met de productiviteit.\n\nEen onderzoeker van het ministerie van Sociale Zaken schreef in 2026 in het blad ESB: de cao-lonen blijven achter bij wat productiviteit en prijzen toelieten. Over 2000 tot 2025 met ruim 6 procent, over 2009 tot 2025 ongeveer niet.',
             'Ze meten dus niet hetzelfde en niet over dezelfde jaren: SEO rekende tot 2022, de ander tot 2025. Ook zijn oude cijfers intussen bijgesteld.\n\nIn Amerika vonden Stansbury en Summers twee dingen tegelijk: het loon beweegt mee met de productiviteit, en toch ontstond er sinds 1973 een grote kloof.',
           ],
           why: [
@@ -431,7 +431,7 @@ export default {
           q: 'Waardoor is de Nederlandse arbeidsmarkt volgens DNB zo krap? Kies alle juiste.',
           kind: 'all',
           hint: 'Vraag je af waar extra mensen voor al die vacatures vandaan moeten komen.',
-          options: ['Meer mensen bereiken de pensioenleeftijd', 'Er komen weinig jongeren bij die kunnen werken', 'Wie kan en wil werken, heeft meestal al werk', 'Nederlanders werken zelden in deeltijd', 'Veel mensen die kunnen werken, willen dat niet'],
+          options: ['Meer mensen bereiken de pensioenleeftijd', 'Nederlanders werken zelden in deeltijd', 'Er komen weinig jongeren bij die kunnen werken', 'Veel mensen die kunnen werken, willen dat niet', 'Wie kan en wil werken, heeft meestal al werk'],
           answers: ['Meer mensen bereiken de pensioenleeftijd', 'Er komen weinig jongeren bij die kunnen werken', 'Wie kan en wil werken, heeft meestal al werk'],
           why: 'Vergrijzing en een hoge deelname zorgen dat er weinig mensen bij komen. Deeltijd komt juist veel voor, en in Nederland werkt of zoekt een groot deel van de mensen.',
         },
@@ -447,7 +447,7 @@ export default {
         {
           q: 'Een fabriek vindt geen operators. Welke aanpak raakt het tekort bij de bron, zonder het naar de buren te schuiven?',
           hint: 'Wat is er schaars, en kun je er minder van nodig hebben?',
-          options: ['Wachten tot de economie weer een slechter jaar heeft', 'Operators bij de buren weghalen met een hoger loon', 'De vacatures op meer websites tegelijk zetten', 'Het werk zo inrichten dat een order minder uren vraagt'],
+          options: ['Wachten op een slechter jaar met minder vacatures', 'Operators bij de buren weghalen met een hoger loon', 'De vacatures op meer websites tegelijk zetten', 'Het werk zo inrichten dat een order minder uren vraagt'],
           answer: 'Het werk zo inrichten dat een order minder uren vraagt',
           why: 'Minder uren per order maakt dezelfde mensen genoeg. Weghalen bij de buren verplaatst het tekort, adverteren en wachten veranderen de vraag naar uren niet.',
         },
@@ -514,7 +514,7 @@ export default {
           id: 'one',
           title: 'Eén getal of een dashboard',
           teach: [
-            'Een samengestelde maat telt meerdere dingen op tot één getal, zoals de Human Development Index van de VN: levensverwachting, onderwijs en inkomen. Voor zo’n getal pleit dat het aandacht trekt en snel te vergelijken is.\n\nEen dashboard houdt de onderdelen apart. Je ziet wat beter en wat slechter gaat, al is een groot dashboard lastig te lezen. In een open enquête uit 2021 onder Nederlandse economen koos ongeveer de helft voor een dashboard, 6 procent voor één getal en 45 procent voor beide naast elkaar.',
+            'Een samengestelde maat telt meerdere dingen op tot één getal, zoals de Human Development Index van de VN: levensverwachting, onderwijs en inkomen. Zo’n getal trekt aandacht en vergelijkt snel.\n\nEen dashboard houdt de onderdelen apart: je ziet wat beter en slechter gaat, al leest een groot dashboard lastig. In een open enquête uit 2021 koos ongeveer de helft van de Nederlandse economen een dashboard, 6 procent één getal en 45 procent beide.',
             'Econoom Jeroen van den Bergh noemde het bbp in 2019 een slechte maat voor welzijn, maar een nieuw totaalcijfer vond hij niet nodig: een rijk land kan beter sturen op problemen als ongelijkheid en milieu.\n\nDaartegenover staat dat het bbp veel zegt over productie en werkgelegenheid. De commissie-Stiglitz wilde het niet afdanken, wel meer nadruk leggen op welzijn.',
           ],
           why: [
@@ -545,7 +545,7 @@ export default {
           q: 'Het bbp stijgt, ook na aftrek van de prijsstijging. Waardoor kan dat gebeuren zonder dat het leven beter wordt? Kies alle juiste.',
           kind: 'all',
           hint: 'Vraag bij elk: gaat het totaal omhoog, en heeft iemand daar echt iets aan?',
-          options: ['Door meer files wordt er meer benzine verkocht', 'Alles wordt duurder, maar er wordt niets extra’s gemaakt', 'Fabrieken maken meer en de lucht wordt er viezer van', 'Een kleine groep gaat er flink op vooruit, de meesten niet', 'Mensen koken vaker zelf in plaats van uit eten te gaan'],
+          options: ['Door meer files wordt er meer benzine verkocht', 'De prijzen stijgen, maar er wordt niets extra’s gemaakt', 'Fabrieken maken meer en de lucht wordt er viezer van', 'Een kleine groep gaat er flink op vooruit, de meesten niet', 'Mensen koken vaker zelf in plaats van uit eten te gaan'],
           answers: ['Door meer files wordt er meer benzine verkocht', 'Fabrieken maken meer en de lucht wordt er viezer van', 'Een kleine groep gaat er flink op vooruit, de meesten niet'],
           why: 'Files, vuile lucht en een scheve verdeling kunnen samengaan met een hoger totaal. Hogere prijzen zijn er al afgetrokken, en zelf koken duwt het bbp omlaag.',
         },
