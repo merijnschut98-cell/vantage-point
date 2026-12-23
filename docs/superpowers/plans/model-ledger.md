@@ -1131,3 +1131,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review rewritten practice-test questions | sonnet | 49 | 55 min | 143k | 15 important, fixes applied on bank-copies |
 | 2026-12-23 | strategy module proposal | fable | 78 | 9 min | 205k | proposal on dev, sources thin, review next |
 | 2026-12-23 | history module proposal (World) | fable | - | - | - | proposal on dev, review next |
+| 2026-12-23 | two pilot cases (pumps, changeover) | sonnet | 67 | 10 min | 283k | drafts on dev, blind review next |
