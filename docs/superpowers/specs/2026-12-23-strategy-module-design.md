@@ -1,8 +1,8 @@
 # Strategy module: design proposal (Task 16)
 
-Status: proposal only. Nothing is built until Merijn has answered section 7. The design holds under the recommended options; where another option changes it, a line marked **If D<n> = x** says what changes.
+Status: proposal only, reviewed on 23 December (section 8 says what the review changed and why). Nothing is built until Merijn has answered section 7. The design holds under the recommended options; where another option changes it, a line marked **If D<n> = x** says what changes.
 
-Read for this proposal: `CLAUDE.md`; Task 16 in `docs/superpowers/plans/2026-11-13-v17-big-picture.md`; addenda 14 Nov (2) and (3) in `2026-11-13-v17-big-picture-design.md`; the world design (18 Dec, `world.business`); the hard-cases design (18 Dec); the writing checklist; `src/content/courses/index.js` (modules and fields); the lessons of `pm.consult`, `pm.scaled`, `pm.portfolio`, `pm.outside`, `pm.negotiate`, `pm.lead`, `pm.perform` and `eng.cost`; and `perf.goals` as it stands on branch `perf-w7` (20 lessons: SMART, targets, cascade, hoshin and catchball, OGSM, OKR, 4DX).
+Read for this proposal: `CLAUDE.md`; Task 16 in `docs/superpowers/plans/2026-11-13-v17-big-picture.md`; addenda 14 Nov (2) and (3) in `2026-11-13-v17-big-picture-design.md`; the world design (18 Dec, `world.business`); the hard-cases design (18 Dec) and Merijn's answers to it (23 Dec); the ruling on model cards (23 Dec); the writing checklist; `src/content/courses/index.js` (modules and fields); the lessons of `pm.consult`, `pm.scaled`, `pm.portfolio`, `pm.outside`, `pm.negotiate`, `pm.lead`, `pm.perform` and `eng.cost`; and `perf.goals` as it stands on branch `perf-w7` (20 lessons: SMART, targets, cascade, hoshin and catchball, OGSM, OKR, 4DX).
 
 Merijn, 14 Nov: a strategic module, part of the project and process management area, about what a senior looks at strategically.
 
@@ -186,7 +186,7 @@ Every source below was opened on 23 December 2026, in the first pass or in the r
 
 | Claim | Source | Status |
 |---|---|---|
-| A survey of 392 finance directors: 74.9 percent always or almost always use net present value and 75.7 percent internal rate of return; payback comes next (56.7 percent) and small firms lean on it, though textbooks "have lamented the shortcomings of the payback criterion for decades" | Graham and Harvey, Journal of Financial Economics 60 (2001), https://people.duke.edu/~charvey/Research/Published_Papers/P67_The_theory_and.pdf | Confirmed in the paper itself; the payback figure is new. The survey is American and from 1999, and the lesson says so. |
+| A survey of 392 finance directors: 74.9 percent always or almost always use net present value and 75.7 percent internal rate of return; payback comes next (56.7 percent) and small firms lean on it, though textbooks "have lamented the shortcomings of the payback criterion for decades" | Graham and Harvey, Journal of Financial Economics 60 (2001), https://people.duke.edu/~charvey/Research/Published_Papers/P67_The_theory_and.pdf | Confirmed in the paper itself; the payback figure is new. The survey is North American and from 1999, and the lesson says so. |
 | "The highest ranking projects should be implemented until the budgeted capital has been expended"; these methods value a project as if managers could only accept or reject it | https://en.wikipedia.org/wiki/Capital_budgeting | Confirmed, secondary. |
 | The growth-share matrix: first sketched by Alan Zakon, made known by Bruce Henderson's essay "The Product Portfolio" (1970); four boxes (question marks, stars, cash cows, pets); at its height used by "about half of all Fortune 500 companies" | The Boston Consulting Group's own page, https://www.bcg.com/about/overview/our-history/growth-share-matrix | Confirmed, own text. **Corrected:** the first draft named only Henderson. The Fortune 500 figure is the firm's own claim and is given as such. |
 | Its critics: a study of 129 firms in which those that followed such portfolio models "had lower shareholder returns" (Slater and Zwirlein, 1992); the arbitrary growth cut-off; the warning against milking a market leader | https://en.wikipedia.org/wiki/Growth%E2%80%93share_matrix | Confirmed, secondary; the page is marked as needing better citations, so the lesson gives the study as "one study found" and not as settled. |
@@ -228,81 +228,103 @@ Every source below was opened on 23 December 2026, in the first pass or in the r
 
 - **In the lessons.** Every micro lesson ends in tap questions (best, all, order, match; multiple choice where one answer is simply right). Most are judgement questions: a short scene at a client, four things a real colleague might say or do, one better for a reason the lesson taught. Typed text is not needed anywhere.
 - **Spoken situations.** Each lesson has one situation in which Merijn says the lesson's sentence to a plant manager or director who pushes back ("We have a strategy, it's on the wall"). The rubric checks that it is a question and not a verdict, that it uses the client's own words, and that it follows the form `pm.negotiate` teaches for disagreeing with someone senior. This is where the assertiveness practice sits.
-- **The kinds of cases.** Four recurring clients, so that he gets to know them across levels: a family-owned metal subcontractor (choice: which work to refuse); a plant inside a group with a head office abroad (plant: one way of working for all); a food plant bought by an investment firm three years ago (money: the owner wants cash back); a packaging plant with one customer that takes half the volume (bets: what if they leave). All invented; real companies appear only as sourced examples (Boeing, Shell, HP).
-- **The bank: 40 questions, none taken from a lesson.** Ten per topic. Per topic: Basis 2, Werkkennis 3, Gevorderd 3, Expert 2. By kind, over the whole bank: about 20 best, 9 all, 5 multiple choice, 3 match, 2 order, 1 gap of one word. No calculation items at all (the Projects allowance is not used). No `variant:` items; all 40 are new scenes. The blueprint (`pm.strategy.blueprint.js`) gives per topic and level the aim and the real misconceptions a wrong option can use, for example: "a goal with a number is a strategy", "outsourcing is decided on price per part", "the best proposal gets the money", "the middle scenario is the likely one".
+- **The kinds of cases.** Four recurring clients, so that he gets to know them across levels: a family-owned metal subcontractor (choice: which work to refuse); a plant inside a group with a head office abroad (plant: one task, one way of working for all); a food plant bought by an investment firm three years ago (money: the owner wants cash back); a packaging plant with one customer that takes half the volume and one supplier for its film (inside: who depends on whom). All invented; real companies appear only as sourced examples (Boeing, Shell, HP).
+- **The bank: 40 questions, none taken from a lesson.** Ten per topic. Per topic: Basis 2, Werkkennis 3, Gevorderd 3, Expert 2. By kind, over the whole bank: about 20 best, 9 all, 5 multiple choice, 3 match, 2 order, 1 gap of one word. No calculation items at all (the Projects allowance is not used). No `variant:` items; all 40 are new scenes. The blueprint (`pm.strategy.blueprint.js`) gives per topic and level the aim and the real misconceptions a wrong option can use, for example: "a goal with a number is a strategy", "operational excellence means we run a Lean programme", "outsourcing is decided on price per part", "the best proposal gets the money", "the middle scenario is the likely one".
 - **Playful touches** (true, teaching something, a few per topic):
   - "Spot the choice": four sentences from made-up annual reports; tap the only one that gives something up.
   - Ken the wolf: a pack that chases every animal catches none; which of these four plants is that pack?
-  - "The strategy day with balloons": Rumelt's account of a strategy retreat that had "everything but strategy" (quoted at fs.blog; to be checked against the book before use).
-  - "Vision bingo": in 1993, 88 percent of managers in Bain's survey said they used a mission and vision statement; in 2023, 28 percent. What changed, the companies or the fashion?
+  - "Vision bingo": in 1993, 88 percent of managers in Bain's survey said they used a mission and vision statement; in 2023, 28 percent (https://www.bain.com/insights/management-tools-and-trends-2023/, 1,068 respondents, fielded Nov-Dec 2022; confirmed on the page). What changed, the companies or the fashion? Bain itself reads it as too little attention for a useful tool, and the question says so.
+  - "The bestseller": the book that told companies to choose one discipline reached the bestseller list partly because copies were bought in bulk. Does that make the idea wrong? (No; it makes the proof thin.)
   - A light comment from Andon when the learner picks "be the best at everything": "That is also what the other five plants wrote down."
 - **The field assignment.** One card per topic, done at a real client in a week, answered by tapping afterwards:
   1. *Choice:* find the client's strategy as it is written down (a slide, a poster, an intranet page). Tap: does it name a problem, does it say what they will not do, are the actions about that? Then ask one person the Basis sentence and tap how they answered (named something at once; had to think; said "nothing really"; did not ask).
   2. *Plant:* ask two people, one in sales and one in production, what wins the order. Tap whether they agreed.
   3. *Money:* ask what the last refused investment was and why. Tap which limit it hit (payback, return, direction, nobody knew).
-  4. *Bets:* in one plan, find the line about volume or price for the coming years. Tap whether an alternative is mentioned anywhere.
+  4. *Inside:* ask which bought part or service gives the most worry, and whether there is a second source. Tap what you heard (two or more sources; one, and they know it; one, and nobody had asked; did not ask).
   Each card gives XP once. Nothing he taps names the client; the answers are choices from a list, not text, so no client information is stored or synced.
-- **Hard case (D6).** One case under the hard-cases design, opened when the module is finished: "De fabriek die moet kiezen" / "The plant that has to choose". Six decisions over a year at the group plant: the head office asks for one way of working, the best customer asks for faster specials, an investment is refused, machining may go outside. Card stack, one storyline, the judgement at the end, XP and a badge, nothing in the reviews, as Merijn decided for hard cases.
+- **Hard case.** No decision needed: Merijn settled hard cases on 23 Dec (per subject, one storyline, judgement at the end, opened when the module is finished, card stack, XP and badges, nothing in the reviews; two cases first, then nine). This proposal offers one brief for that queue, as the case of the field "Portfolio and consulting": "De fabriek die moet kiezen" / "The plant that has to choose". Six decisions over a year at the group plant: the head office asks for one way of working, the best customer asks for faster specials, an investment is refused, machining may go outside. It is built in the order of the hard-cases plan, not as part of this module.
 
 ## 6. Build order, size and risks
 
 Order (each step in its own worktree; nothing is pushed without `npm test`, the validator and the shell check):
 
-1. **Source pass** (`sonnet`, read-only with synthesis): open the texts in section 4.5 that could not be opened, by other routes, and write a fact sheet per topic with URL and date. What stays closed is dropped from the level tables. Review of the fact sheet: `sonnet`.
+1. **Source pass** (`sonnet`, read-only with synthesis): section 4 is the fact sheet to start from. The pass tries once more for what section 4.5 lists as closed (above all the body of Porter 1996 for `different`, Ferdows and De Meyer, and the uncertainty article for `bets`) and writes the result into the sheet with URL and date. What stays closed stays out. Review of the fact sheet: `sonnet`.
 2. **Topic 1 `choice`, nl and en** (`sonnet`), from the level table, the fact sheet, the writing checklist and the question standard. **Review on `opus`**: it is the first topic of a module whose content is judgement and dispute, and it sets the tone for how the app talks about a client's strategy.
 3. **Topics 2, 3 and 4** (`sonnet`, three writers side by side, different files during drafting, merged by the integrator), each with a `sonnet` review that checks level separation, the borders of section 3 against the neighbouring lesson files, and every fact against the fact sheet.
-4. **Bank and blueprint** (`sonnet`), after all four topics are reviewed; review (`sonnet`) against the practice-test rules and for overlap with the lessons.
-5. **Wiring** (`sonnet`, tests first): `MODULES` and the `pm.field.portfolio` list in `index.js`, `banklist.js`, the map place, `introtext.js`, twelve level openers in `openers.pm.js`, the field assignment cards, `SHELL` for any new file. Review `sonnet`; no storage or sync change is expected, and if one turns up the review moves to `opus`.
-6. **Pictures:** the prompts for the paintings are written in step 2 to 4 and asked of Merijn a few at a time. No push waits for a painting.
-7. **Hard case** (if D6 = a): one writer and one review (`sonnet`), after the module is live.
-8. **Film** for `pm.strategy.scenarios`: decided after Merijn has done the lesson.
+4. **Model cards** (`sonnet`), after the model-cards design is on the development branch: the 21 cards of section 2a, each redrawn in our own style, with author and year, and its critics on the back where section 4 has them. The first card of the module is reviewed on `opus` if the card component is new at that moment; the rest on `sonnet`. A card whose source is not confirmed is not made.
+5. **Bank and blueprint** (`sonnet`), after all four topics are reviewed; review (`sonnet`) against the practice-test rules and for overlap with the lessons.
+6. **Wiring** (`sonnet`, tests first): `MODULES` and the `pm.field.portfolio` list in `index.js`, `banklist.js`, the map place, `introtext.js`, twelve level openers in `openers.pm.js`, the field assignment cards, `SHELL` for any new file. Review `sonnet`; no storage or sync change is expected, and if one turns up the review moves to `opus`. Security: the module adds lesson content and tap answers only; no new stored field, no new table, nothing new in sync.
+7. **Pictures:** the prompts for the paintings are written in steps 2 and 3 and asked of Merijn a few at a time. No push waits for a painting.
+8. **Film** for `pm.strategy.bets`: decided after Merijn has done the lesson.
 
-Size: 16 lessons in two languages, about 80 micro lessons, a bank of 40, 12 openers, 4 field cards, 5 to 6 pictures. **About 8 builders and 8 reviews** (one `opus` review, the rest `sonnet`), plus one builder and one review for the hard case. Three to four agents can work at once in step 3. One push per merged topic.
+Size: 16 lessons in two languages, about 80 micro lessons, 21 model cards, a bank of 40, 12 openers, 4 field cards, 3 to 4 paintings and 2 charts. **About 9 builders and 9 reviews** (one or two `opus` reviews, the rest `sonnet`). Three to four agents can work at once in step 3. One push per merged topic.
 
 Risks:
 
 | Risk | How the design limits it |
 |---|---|
-| The primary texts are behind paywalls; lessons lean on summaries | Step 1 comes first and decides what may be claimed. A lesson quotes an author only from the author's own text. D5 lets Merijn supply books if he has them. |
+| The primary texts are behind paywalls; lessons lean on summaries | Section 4 says per claim how far the source carries. A lesson quotes an author only from the author's own text, and paraphrases otherwise. |
 | A junior consultant who tells a director his strategy is bad | Every sentence is a question. The rubric of the spoken situations rejects a verdict. `pm.strategy.emerge` teaches why confident judgements about strategy are often wrong. |
-| Overlap with `perf.goals`, `pm.portfolio` and `eng.cost` | Section 3 is the brief for writers and the checklist for reviewers; the reviewer reads the neighbouring lesson files, not only their titles. |
-| Lists of boxes creep back in during writing | The lesson brief is the "decision" column of the level table, and the review asks of every lesson: which decision is taken here, and by whom? |
-| Topic 2 is broad (four different subjects under one name) | Each level still fits its role (what it is, what you read, what is decided, what a senior weighs). If the first review finds the levels do not build on each other, D1 = b or c is the way out, and it is cheaper to decide that now. |
-| "Lean is not a strategy" lands badly with a Lean consultant, or reads as an attack on his trade | The lesson gives Porter's claim, the answer from the Lean side, and what both agree on: improvement needs an aim. |
+| Overlap with `perf.goals`, `pm.portfolio` and `eng.cost` | Section 3 is the brief for writers and the checklist for reviewers; it lists the overlapping parts by name, and the reviewer reads the neighbouring lesson files. |
+| Lists of boxes creep back in, now that there are 21 model cards | A card is one tap inside a micro lesson, never the lesson. The lesson brief is the "decision" column of the level table, and the review asks of every lesson: which decision is taken here, and by whom? |
+| A model is taught as true because it has a well-known picture | Every card whose model is disputed carries the critics on its back (value disciplines, growth-share matrix, SWOT, product-process matrix). |
+| "Lean is not a strategy" lands badly with a Lean consultant, or reads as an attack on his trade | `pm.strategy.different` gives Porter's claim and the answer of two Lean authors in their own words, and what both agree on: improvement needs an aim. |
 | Named companies (Boeing, Shell, HP) age or are disputed | Only dated, sourced facts about past events; no judgement on the company today. |
-| `world.business` does not exist yet, so one border is on paper only | `pm.strategy.owner` explains the two ownership words it needs itself. When `world.business` is written, its writer gets section 3 of this document. |
-| `perf.goals` is not live yet (waves 1 to 7 are on branches) | The links to `perf.goals` are added in wiring only when its ids are live; until then the lesson says it in words (D4). |
+| `world.business` does not exist yet, so one border is on paper only | The owner is one micro lesson here, not a lesson. When `world.business` is written, its writer gets section 3 of this document. |
+| `perf.goals` is not live yet (waves 1 to 7 are on branches) | The links to `perf.goals` are added in wiring only when its ids are live; until then the lesson says it in words. |
+| The model-cards design is not on the development branch yet | Step 4 waits for it; the lessons are complete without the cards and a card is added without changing lesson text. |
 
 ## 7. Decisions for Merijn
 
-Answer by letter. The recommended option is first.
+Answer by letter. The recommended option is first. Three are left; section 8 lists the ones that were settled for you and how.
 
-1. **Which four subjects should the module cover?**
-   a. What a strategy is; what the plant is for (with "make it ourselves or buy it" as one lesson); where the money goes; choosing when you do not know the future (recommended). You get the widest view in 16 lessons, and the "what if" questions that work well in a talk with a director.
-   b. The same, but "make it ourselves or buy it" gets four lessons of its own and the "what if" subject shrinks to a part of one lesson. Better if outsourcing and moving production come up often at your clients.
-   c. All five subjects, 20 lessons. Nothing is squeezed, and it takes about a quarter more work and time.
+1. **How big should the module be?**
+   a. Four subjects, 16 lessons (recommended): is this a strategy; what the plant is for; where the money goes; what the company keeps in its own hands. "Choosing when you do not know the future" is one lesson at the highest level, not a subject of its own.
+   b. Five subjects, 20 lessons: the same four, plus "choosing when you do not know the future" as a full subject, where you also learn to make two or three pictures of the future with a team. About a quarter more work and time. Choose this if clients ask you to help with long-term plans, not only with running the plant better.
 
-2. **Where does the module sit in the app?**
-   a. In Projects, in the group with "Programmes and governance" and "The consulting craft" (recommended). It sits next to the modules it builds on, and nothing else on the map moves.
-   b. In Projects, as a group of its own called "Strategy". It stands out more, and the map and one overview film have to be redone.
-   c. In the Performance subject, next to Goals. Logical in one way (first choose, then set goals), but that subject is still being built and this would wait for it.
-
-3. **What is the module called?**
+2. **What is the module called?**
    a. "De strategie van de klant" / "The client's strategy" (recommended). It says what you will do with it: read someone else's choices.
    b. "Strategisch kijken" / "Thinking strategically". Closer to how you asked for it; a little vaguer.
    c. "Strategie" / "Strategy". Shortest; it may promise that you learn to make one.
 
-4. **When should it be built?**
+3. **When should it be built?**
    a. After the Performance modules are live (recommended). This module points to the Goals lessons in several places, and those links then work from day one.
    b. Now, alongside the rest. You have it sooner; the links to Goals are added later.
    c. Later, after The World. Then the module about companies and markets exists first and this one can lean on it.
 
-5. **The main books are not free to read online. How do we handle that?**
-   a. I use only what I can open, and leave out what I cannot check (recommended). Safe; a few good stories (Honda in America, for one) may drop out.
-   b. You tell me which of these you own or want to buy (Rumelt, *Good Strategy Bad Strategy*; Lafley and Martin, *Playing to Win*; Mintzberg, *The Rise and Fall of Strategic Planning*), and send photos of the pages I ask for. Richer lessons; it costs you some evenings.
-   c. No named authors at all, only the ideas. Simplest; you lose the names that directors use themselves.
+Not a decision, only an offer: if you own *Good Strategy Bad Strategy*, *Playing to Win*, *The Discipline of Market Leaders* or Porter's article "What Is Strategy?", say so. A photo of a few pages would let the lessons quote them and would settle two open points in section 8.
 
-6. **What extra practice do you want with it?**
-   a. One long case ("The plant that has to choose") and four small assignments to do at a real client (recommended). The most practice at speaking up; about two extra work rounds.
-   b. Only the four assignments at a client. Less to build; no long story.
-   c. Neither for now, only lessons and the test. Fastest; you can add them later.
+## 8. Review (23 December)
+
+The review opened the neighbouring lessons and as many sources as could be opened legally, and changed the proposal itself. What changed and why:
+
+**The cut of the topics.**
+
+- **`plant` held four subjects under one name** (what wins orders, whether the plant fits, make or buy, how the group is organised), so its levels did not build on each other. It is now one subject, what the plant has to be good at: `winners`, `fit`, the new `focus` (the decision when one plant has two tasks) and `different` as its Expert lesson, where the dispute "do you have to choose at all?" belongs.
+- **Make or buy and the group's organisation became a topic of their own, `inside`**, with two new lessons below them: `chain` (what a company does itself) and `depend` (who depends on whom). He meets suppliers, single sources and "one way of working for all plants" at clients now.
+- **`bets` shrank from a topic to one Expert lesson under `money`.** Three reasons. Most of it is already taught: the one-way door and the premortem in `pm.outside`, optimism and the outside view in `pm.portfolio.realism`, the low and high case, staging and the real option in `eng.cost.capexboard`. The writer's own doubt about `doubt` was right: the proof for scenario work is thin and comes mostly from one company. And he is unlikely to lead a scenario workshop within a year. The good part stays: the question "what would have to be true", now with Martin's own text as its source. D1 = b brings the full topic back.
+- **`owner` is no longer a lesson.** It had no source at all, and `world.business` plans a lesson on what changes for a client after a buyout. One micro lesson in `compete` says the owner sets what must come back; the test "would you buy this plant today" moved to `feed`.
+- **Value disciplines were missing.** Treacy and Wiersema's model, which Merijn named on 23 Dec, was not in the first draft. It now has its own lesson, `pm.strategy.disciplines`, at Gevorderd in topic 1: it is a director's decision with a trade-off (lead on one, good enough on two), and "operational excellence" is the name of Merijn's own trade used as the name of a strategy. Its critics sit in the same lesson: widely used, little tested, and a book that was sold hard. The wider dispute (must you choose at all?) is the Expert lesson of topic 2.
+- **Also added because a senior uses them and he will meet them:** Porter's generic strategies and Ansoff's four directions (as cards), reading a SWOT (in `kernel`), the product-process matrix (`fit`), the value chain (`chain`), the purchasing matrix (`depend`), the nine-box matrix (`feed`).
+- **Every lesson still starts from a decision and teaches something the level below does not**; the two-line check per lesson is in the tables of section 2.
+
+**Model cards.** Section 2a is new: 21 cards over the 16 lessons, with the status of each source; two more wait for a source.
+
+**Borders.** Section 3 now names the overlapping parts found in the neighbours' files (strategic buckets and "would you start it today" in `pm.portfolio.balance`; core competence in `eng.cost.makebuy`; competing for the same money, scenarios and staging in `eng.cost.capexboard`; investment horizons in `pm.scaled.budgets`) and says how each lesson steps around them. The field's name was wrong in the first draft; it is "Portfolio and consulting".
+
+**Sources.** Section 4 is now a table per topic: claim, source, status.
+
+- Newly confirmed from the author's or institution's own text: the 2019 meta-analysis on planning (the paper itself); Williamson's argument and the coal-mine example (the Nobel committee); Martin's "what would have to be true" (his own article); Porter on total quality as operational effectiveness (his own interview); the Lean side (two articles of the Lean Enterprise Institute); the growth-share matrix (the consulting firm's own page); Graham and Harvey's figures, with payback added; the Bain figures.
+- Newly confirmed from abstracts or open textbooks: Mintzberg and Waters (1985); what each value discipline means; two critics of the value disciplines; the reallocation study of 2020.
+- Corrected: the meta-analysis does not say planning works "when it involves the people concerned"; the HP plant went through three tasks, not two; the growth-share matrix was first sketched by Alan Zakon; the 787 dates.
+- Taken out: the Honda story; the sand cone as a fact; the Deloitte figure on taking work back; Spring and Boaden; every figure from the McKinsey article on budgets; the three horizons; the "60 percent off the diagonal" line; Rumelt's balloons story; `owner` as a lesson; the term "plant within a plant".
+
+**Decisions.** Six became three. Settled for him: the place in the app (he asked for the project and process management area on 14 Nov, and the existing field moves nothing on the map); the books (only what can be opened is used; owning a book is an offer, not a decision); the extra practice (field assignments are part of Task 16, and he settled hard cases on 23 Dec). The old first question, with three ways to cut the subjects, became a question about size only, because the cut itself could be decided on what the neighbouring lessons already teach.
+
+**What stays uncertain.**
+
+1. The Expert lesson `different` rests on a working answer (the choice bites only when a plant is close to what the best can do) that should be checked against the body of Porter's 1996 article, which is closed. If it cannot be opened, the lesson gives the two sides and no synthesis.
+2. `pm.strategy.bets` has thin sources by nature. If the uncertainty article stays closed, the lesson has one card instead of two and reasons in its own words.
+3. `pm.strategy.focus` and `pm.strategy.model` lean on one good source each (the INSEAD piece; a book about information systems). Both describe decisions he will meet, so they stay, but the writer should look for a second source.
+4. The model-cards design is not on the development branch yet; the list in section 2a may need to follow its rules for front and back.
+5. Whether 21 cards is too many is for Merijn to see on the first topic; he asked for rather too many than too few.
