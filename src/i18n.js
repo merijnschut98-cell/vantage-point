@@ -81,6 +81,7 @@ const STRINGS = {
     stepsLabel: 'Lesson steps', step_guess: 'Guess', step_read: 'Read', step_film: 'Film', step_example: 'Example', step_check: 'Check',
     // Micro lessons (a lesson in 3 to 8 short parts)
     partsLabel: 'Micro lessons', partOf: (n, total) => `Micro lesson ${n} of ${total}`, partOfTitle: (n, total, title) => `Micro lesson ${n} of ${total}: ${title}`, partLine: (a, b) => `${a} of ${b}`,
+    lessonGrown: (n) => `This lesson has grown: ${n} new question${n === 1 ? '' : 's'}.`,
     partGoTo: (n, title) => `Back to micro lesson ${n}: ${title}`, partsDone: (done, total) => `${done} of ${total} micro lessons done`, partsCount: (n) => `${n} micro lessons`,
     reelAnswerFirst: 'Answer the question first', reelNext: 'Next', reelBack: 'Back', deckPeek: 'Swipe the card left, or tap Next.',
     fcCount: (k, n) => `Question ${k} of ${n}`, fcWrong: 'Not right', fcWrongLive: 'Not right. Pick another answer.', fcWrongCheck: 'Not right. Change your answer and check again.', fcRight: 'Right', fcRightTry: (n) => `Right, on try ${n}`, fcWhy: 'Why', fcComesBack: 'This card comes back once more at the end of the lesson.', fcAnswer: 'The answer', fcTurn: 'Turn over', fcYouWrote: 'You wrote', fcModel: 'One way to put it', fcGuessLabel: 'Your guess', fcGuessLine: 'Hold on to it. You’ll come back to it at the end of the lesson.', fcGuessBtn: 'Guess',
@@ -778,6 +779,7 @@ const STRINGS = {
     stepsLabel: 'Stappen van de les', step_guess: 'Raden', step_read: 'Lezen', step_film: 'Film', step_example: 'Voorbeeld', step_check: 'Check',
     // Microlessen (een les in 3 tot 8 korte delen)
     partsLabel: 'Microlessen', partOf: (n, total) => `Microles ${n} van ${total}`, partOfTitle: (n, total, title) => `Microles ${n} van ${total}: ${title}`, partLine: (a, b) => `${a} van ${b}`,
+    lessonGrown: (n) => `Deze les is uitgebreid: ${n} nieuwe ${n === 1 ? 'vraag' : 'vragen'}.`,
     partGoTo: (n, title) => `Terug naar microles ${n}: ${title}`, partsDone: (done, total) => `${done} van ${total} microlessen klaar`, partsCount: (n) => `${n} microlessen`,
     reelAnswerFirst: 'Beantwoord eerst de vraag', reelNext: 'Verder', reelBack: 'Terug', deckPeek: 'Veeg de kaart naar links, of tik op Verder.',
     fcCount: (k, n) => `Vraag ${k} van ${n}`, fcWrong: 'Niet goed', fcWrongLive: 'Niet goed. Kies een ander antwoord.', fcWrongCheck: 'Niet goed. Pas je antwoord aan en controleer opnieuw.', fcRight: 'Goed', fcRightTry: (n) => `Goed, in poging ${n}`, fcWhy: 'Waarom', fcComesBack: 'Deze kaart komt aan het eind van de les nog één keer terug.', fcAnswer: 'Het antwoord', fcTurn: 'Draai om', fcYouWrote: 'Jij schreef', fcModel: 'Zo zou je het kunnen zeggen', fcGuessLabel: 'Jouw gok', fcGuessLine: 'Hou hem vast. Aan het eind van de les kom je erop terug.', fcGuessBtn: 'Gok',

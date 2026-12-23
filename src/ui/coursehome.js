@@ -8,7 +8,7 @@ import { mapFor } from '../content/courses/maps/index.js';
 import { subjectMap } from './subjectmap.js';
 import { guideOn, guideSays, statusLine } from './guide.js';
 import { standingPanel } from './standing.js';
-import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, reviewsLeftToday, dueSkipped, skipDueToday, partsDone } from '../core/course.js';
+import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, reviewsLeftToday, dueSkipped, skipDueToday, partsDone, newQuestions } from '../core/course.js';
 import { pathModel, topicPath } from './pathmap.js';
 import { medalSeal, metaSeal, moduleEndModel, goalLine, goldNote, stepName } from './flairui.js';
 import { testRows, testLabel } from './practicetest.js';
@@ -150,15 +150,37 @@ function topicTest(app, meta, topic) {
 export function topicsSection(app, meta, model = pathModel(app.state, meta, app.lang), onInfo = null) {
   const t = app.t;
   const go = openLesson(app, meta);
-  return h('section', { class: 'topics' }, model.topics.map((topic, i) => {
+  const lessons = ((app.state.courses || {})[meta.subject] || {}).lessons || {};
+  const notes = []; // [holder, the topic's lesson ids], only where a lesson is passed
+  const el = h('section', { class: 'topics' }, model.topics.map((topic, i) => {
+    const { levels } = meta.topics[i];
+    const note = levels.some((id) => lessons[id] && lessons[id].passed) ? h('div', { class: 'grown-notes' }) : null;
+    if (note) notes.push([note, levels]);
     const title = topicTitle(app, meta.topics[i]);
     return h('div', { class: 'topic-row' },
       h('div', { class: 'topic-head' },
         h('h3', { class: 'topic-title' }, title),
         h('span', { class: 'mono topic-count' }, t('topicCount', topic.passed))),
       topicPath(t, title, topic, go, onInfo ? (level, btn) => onInfo(topic, level, btn) : null, topicTest(app, meta, topic)),
+      note,
       onInfo ? h('div', { class: 'opener-slot', 'data-topic': topic.id }) : null);
   }));
+  if (notes.length) grownNotes(app, meta, notes);
+  return el;
+}
+
+// Under a topic's path: the levels whose lesson grew since he passed it. Which questions a lesson asks is in its
+// content, so the lines come when the module has loaded; a failed load leaves the path as it is.
+function grownNotes(app, meta, notes) {
+  const t = app.t;
+  Promise.resolve().then(() => app.openModule(meta.subject, meta.id)).then((mod) => {
+    for (const [holder, levels] of notes) {
+      holder.replaceChildren(...levels.map((id, k) => {
+        const n = newQuestions(app.state, meta.subject, mod.lessons.find((l) => l.id === id));
+        return n ? h('p', { class: 'lesson-grown muted small' }, `${t(`level_${k + 1}`)} \u00b7 ${t('lessonGrown', n)}`) : null;
+      }).filter(Boolean));
+    }
+  }).catch(() => {});
 }
 
 // The "continue" button to the module's next lesson, or null when none is left.
@@ -208,10 +230,11 @@ export function lessonList(app, meta) {
       const p = lessons[l.id] || {};
       const ids = partsOf(meta, l.id);
       const some = ids && !p.passed ? partsDone(lessons, l.id, ids) : 0;
+      const grown = newQuestions(app.state, meta.subject, l);
       return h('button', {
         class: `lesson-row${p.passed ? ' passed' : ''}`,
         onclick: () => app.go('lesson', { subject: meta.subject, moduleId: meta.id, lessonId: l.id }),
-      }, ico(p.passed ? 'circle-check' : 'circle'), h('span', {}, l.title), some ? h('span', { class: 'lesson-parts mono small muted', 'aria-label': t('partsDone', some, ids.length) }, `${some}/${ids.length}`) : null);
+      }, ico(p.passed ? 'circle-check' : 'circle'), h('span', { class: 'lesson-text' }, l.title, grown ? h('span', { class: 'lesson-grown muted small' }, t('lessonGrown', grown)) : null), some ? h('span', { class: 'lesson-parts mono small muted', 'aria-label': t('partsDone', some, ids.length) }, `${some}/${ids.length}`) : null);
     }));
   }).catch(() => list.replaceChildren(h('p', { class: 'note' }, t('loadError'))));
   return list;
