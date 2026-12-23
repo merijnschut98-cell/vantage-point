@@ -94,6 +94,7 @@ export default {
       recall: [
         {
           q: 'Een leiding heeft een wrijvingsdrukval van 0,5 bar bij 12 m³ per uur, turbulente stroming. Het debiet gaat naar 18 m³ per uur in dezelfde leiding. Wat gebeurt er ongeveer met de drukval?',
+          hint: 'Kijk eerst met welke factor het debiet groeit. Groeit de drukval bij turbulente stroming met dezelfde factor, of sneller?',
           options: ['Hij stijgt evenredig met het debiet, naar zo’n 0,75 bar', 'Hij stijgt met het kwadraat van het debiet, naar zo’n 1,1 bar', 'Hij blijft ongeveer gelijk, want de leiding is niet veranderd', 'Hij wordt ongeveer drie keer zo groot, naar zo’n 1,5 bar'],
           answer: 'Hij stijgt met het kwadraat van het debiet, naar zo’n 1,1 bar',
           why: 'Bij turbulente stroming groeit de drukval ongeveer met het debiet in het kwadraat: anderhalf keer zoveel debiet geeft ongeveer 2,25 keer zoveel drukval, dus zo’n 1,1 bar.',
@@ -156,7 +157,7 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit waarom je niet zomaar twee keer zoveel door dezelfde leiding kunt duwen.',
       terms: [
-        { term: 'Opvoerhoogte', def: 'Pompdruk uitgedrukt in meters vloeistofkolom; 10 m water is ongeveer 1 bar.' },
+        { term: 'Opvoerhoogte', def: 'Druk, zoals pompdruk, uitgedrukt in meters vloeistofkolom; 10 m water is ongeveer 1 bar.' },
         { term: 'Drukval', def: 'Druk die verloren gaat aan wrijving in leidingen, afsluiters en apparatuur; groeit bij turbulente stroming met de snelheid in het kwadraat.' },
         { term: 'DN', def: 'Nominale leidingdiameter in mm; de echte binnenmaat hangt af van de wanddikte.' },
         { term: 'Laminair', def: 'Rustige stroming in lagen, typisch voor langzame of dikke vloeistoffen; weinig menging.' },
@@ -268,6 +269,7 @@ export default {
         },
         {
           q: 'Welke twee dingen heb je nodig om in het Moody-diagram de wrijvingsfactor bij turbulente stroming af te lezen?',
+          hint: 'Stel je de grafiek voor: onderaan loopt een getal, en elke lijn staat voor een eigenschap van de buiswand.',
           options: ['Het getal van Reynolds en de relatieve ruwheid', 'Het pomptoerental en de leidinglengte', 'De temperatuur van de vloeistof en het aantal bochten', 'Het debiet in m³ per uur en de prijs van de leiding'],
           answer: 'Het getal van Reynolds en de relatieve ruwheid',
           why: 'Het Moody-diagram zet f uit tegen het getal van Reynolds, met één lijn per relatieve ruwheid: wandruwheid gedeeld door diameter.',
@@ -423,12 +425,14 @@ export default {
       recall: [
         {
           q: 'De drukval over een open regelklep in een waterleiding wordt vier keer zo groot. Wat gebeurt er met het debiet door de klep?',
+          hint: 'Denk aan de Kv-formule: het debiet groeit niet één op één met de drukval. Welke rekenstap verbindt ze?',
           options: ['Het debiet verdubbelt', 'Het debiet wordt vier keer zo groot', 'Het debiet blijft gelijk', 'Het debiet halveert'],
           answer: 'Het debiet verdubbelt',
           why: 'Voor water geldt debiet = Kv × √(drukval): vier keer zoveel drukval geeft √4 = 2 keer zoveel debiet.',
         },
         {
           q: 'Een snel sluitende klep zet water stil in een lange stalen leiding. Wat maakt de drukstoot volgens de vergelijking van Joukowsky groter?',
+          hint: 'De klap komt van vloeistof die haar beweging kwijt moet. Wat aan die beweging kan groter of kleiner zijn?',
           options: ['De klep langzaam in plaats van snel sluiten', 'Van een stalen naar een kunststof leiding overstappen', 'Water stilzetten dat met een hogere snelheid stroomt', 'Een lichtere vloeistof dan water stilzetten'],
           answer: 'Water stilzetten dat met een hogere snelheid stroomt',
           why: 'Drukstoot = dichtheid × golfsnelheid × snelheidsverandering, dus een grotere snelheidsverandering geeft een grotere stoot. Kunststof leiding heeft een tragere golf, een lichtere vloeistof een lagere dichtheid, en langzaam sluiten dempt de stoot.',
@@ -599,6 +603,7 @@ export default {
         },
         {
           q: 'Een fabriek verwacht dat de stroomprijs fors stijgt. Waarom verschuift dat de economische leidingdiameter bij een nieuw project?',
+          hint: 'De economische diameter weegt twee kosten af. Welke van de twee verandert met de stroomprijs, en welke leidingmaat verlaagt die?',
           options: ['Staalprijzen stijgen mee met de stroomprijs, dus dunnere leidingen worden goedkoper', 'Duurdere stroom maakt een hogere stroomsnelheid in de leiding lonend', 'Pompenergie weegt zwaarder, dus dikkere leidingen lonen', 'Dat doet hij niet: de maat volgt uit het debiet en de vaste ontwerpsnelheid'],
           answer: 'Pompenergie weegt zwaarder, dus dikkere leidingen lonen',
           why: 'Het optimum weegt aanschafkosten af tegen pompkosten over de levensduur; duurdere energie kantelt het naar grotere diameters.',
@@ -664,6 +669,7 @@ export default {
       pre: [
         {
           q: 'Een centrifugaalpomp, een pomp met een draaiend wiel erin, draait met de persafsluiter (de afsluiter op zijn uitlaat) helemaal dicht. Wat gebeurt er?',
+          hint: 'Het wiel blijft draaien terwijl er niets weg kan. Waar blijft dan de energie van de motor?',
           options: ['De druk stijgt wat, het debiet is nul en de vloeistof warmt op', 'De druk loopt op tot de leiding ten slotte knapt', 'De pomp slaat vanzelf af zodra het debiet op nul komt', 'Niks bijzonders: dat is gewoon een normaal werkpunt'],
           answer: 'De druk stijgt wat, het debiet is nul en de vloeistof warmt op',
           why: 'Een centrifugaalpomp heeft zijn hoogste opvoerhoogte bij nul debiet; al zijn vermogen wordt dan warmte in de ingesloten vloeistof.',
@@ -749,12 +755,14 @@ export default {
       recall: [
         {
           q: 'Een tandwielpomp, een verdringerpomp, draait en iemand draait de persafsluiter dicht. Wat beschermt pomp en leiding?',
+          hint: 'Deze pomp blijft elke omwenteling hetzelfde volume wegduwen. Waar kan die vloeistof heen als de uitlaat dicht is?',
           options: ['Een terugslagklep in de persleiding van de pomp', 'Een overdrukventiel', 'Een vuilfilter aan de zuigzijde van de pomp', 'Niks: het debiet stopt gewoon'],
           answer: 'Een overdrukventiel',
           why: 'Een verdringerpomp blijft volume duwen, dus de druk loopt op tot een overdrukventiel opent of er iets breekt. Een terugslagklep houdt alleen terugstroming tegen.',
         },
         {
           q: 'Wat is het werkpunt van een centrifugaalpomp?',
+          hint: 'De pomp kan veel combinaties leveren en het leidingwerk vraagt er ook veel. Welke ene krijg je in de praktijk?',
           options: ['Het debiet dat de fabrikant op het typeplaatje heeft gezet', 'Het snijpunt van pomp- en leidingkarakteristiek', 'Het punt op zijn karakteristiek met de hoogste opvoerhoogte', 'Het debiet waarbij de pomp begint te caviteren'],
           answer: 'Het snijpunt van pomp- en leidingkarakteristiek',
           why: 'Alleen daar is wat de pomp levert gelijk aan wat het systeem vraagt.',
@@ -1239,6 +1247,7 @@ export default {
       recall: [
         {
           q: 'Hoe bereken je het rendement van net tot water van een pompsysteem met motor, frequentieregelaar en pomp?',
+          hint: 'Elk onderdeel geeft maar een deel door van het vermogen dat het krijgt. Wat blijft er over na drie van die stappen?',
           options: ['Het gemiddelde van de rendementen van motor, regelaar en pomp', 'Het rendement van de pomp, want motor en regelaar verliezen weinig', 'Het product van de rendementen van motor, regelaar en pomp', 'Het laagste van de drie rendementen'],
           answer: 'Het product van de rendementen van motor, regelaar en pomp',
           why: 'Elke schakel verliest een deel van wat de vorige doorgeeft, dus de rendementen worden met elkaar vermenigvuldigd. Met 95%, 97% en 70% blijft er maar zo’n 64% over: lager dan elke schakel apart.',
@@ -2062,6 +2071,7 @@ export default {
         },
         {
           q: 'Waarom sturen fabrieken het condensaat terug naar de ketel?',
+          hint: 'Bedenk wat de ketel anders moet innemen: wat is er al met dit water gedaan, en wat neemt het mee?',
           options: ['De wet verplicht fabrieken om hun condensaat terug te sturen', 'Heet, schoon water: scheelt brandstof, water en chemicaliën', 'Condensaat is te vuil om in de ketel te gebruiken, dus het wordt opgewerkt', 'Teruggestuurd condensaat verhoogt de stoomdruk in de ketel'],
           answer: 'Heet, schoon water: scheelt brandstof, water en chemicaliën',
           why: 'Teruggestuurd condensaat bevat al warmte en hoeft nauwelijks behandeld te worden.',
@@ -2114,7 +2124,7 @@ export default {
         { term: 'Verzadigde stoom', def: 'Stoom op zijn kookpunt; de druk legt de temperatuur vast.' },
         { term: 'Condensaat', def: 'Het hete water dat overblijft als stoom zijn latente warmte heeft afgegeven.' },
         { term: 'Condenspot', def: 'Een automatische klep die condensaat uit stoomapparatuur laat en stoom tegenhoudt.' },
-        { term: 'Waterslag', def: 'Harde drukstoten als condensaat door stoomleidingen wordt geslagen.' },
+        { term: 'Waterslag', def: 'Harde drukstoten in een leiding, bijvoorbeeld als condensaat door stoomleidingen wordt geslagen of een vloeistof plots stopt.' },
         { term: 'Flashstoom', def: 'Stoom die ontstaat als heet condensaat naar een lagere druk gaat; normaal, geen lek.' },
       ],
     },
@@ -2125,6 +2135,7 @@ export default {
       pre: [
         {
           q: 'Hoe wordt in een open koeltoren de meeste warmte uit het water gehaald?',
+          hint: 'Denk aan hoe zweet je huid koelt. Wat gebeurt er in de toren dat veel meer warmte opneemt dan lucht opwarmen?',
           options: ['Door een klein deel van het water in de lucht te laten verdampen', 'Door het water door vinnenbuizen te laten stromen waar lucht overheen blaast', 'Door een koelmachine in de toren die met elektriciteit koude maakt', 'Door koude buitenlucht die het water afkoelt zonder dat er water verdampt'],
           answer: 'Door een klein deel van het water in de lucht te laten verdampen',
           why: 'Water verdampen kost veel warmte, dus een klein deel dat verdampt koelt de rest.',
@@ -2352,7 +2363,7 @@ export default {
             kind: 'faded',
             text: 'Een voedingsfabriek maakt 20.000 ton stoom per jaar. 45% van het condensaat komt terug op 90 °C; suppletiewater komt binnen op 10 °C. Een project kan de retour naar 75% brengen. Ketelrendement 88%, gas 31,65 MJ per m³ voor €0,45, water plus behandeling plus lozing zo’n €3 per ton. Warmte in water: 4,19 kJ per kg per °C. De extra retour is zo’n 6.000 ton per jaar; elke ton komt 80 °C warmer binnen dan suppletiewater, wat zo’n 12 m³ gas scheelt.',
             ask: 'Wat is het project per jaar waard, en wat zet je ertegenover?',
-            reveal: 'Gas: zo’n 72.000 m³ per jaar, ruwweg €32.500. Water en behandeling: 6.000 × €3 is zo’n €18.000. Samen zo’n €50.000 per jaar, af te wegen tegen leidingen, pompen en een meter tegen vervuiling.',
+            reveal: 'Gas: zo’n 72.000 m³ per jaar, ruwweg €32.500. Water en behandeling: 6.000 × €3 is zo’n €18.000. Samen zo’n €50.000 per jaar, af te wegen tegen leidingen, pompen en een meter tegen verontreiniging.',
           },
           ask: ['r2'],
         },
@@ -2406,6 +2417,7 @@ export default {
         },
         {
           q: 'Een fabriek wil weten waar haar stoom blijft: er wordt veel meer geproduceerd dan er bij de afdelingen aankomt. Wat is de beste aanpak?',
+          hint: 'Om te vinden waar iets verdwijnt heb je cijfers aan beide kanten nodig. Welke ontbreken hier?',
           kind: 'best',
           options: ['Het ketelrendement van het typeplaatje aannemen en de rest als stoomverbruik zien', 'Stoom per afdeling meten en tegen de productie zetten: het onverklaarde gat is het verlies', 'Een grotere ketel plaatsen, zodat het stoomgat bij de afdelingen niet opvalt', 'De stoomdruk verlagen zodat er minder stoom verloren kan gaan'],
           answer: 'Stoom per afdeling meten en tegen de productie zetten: het onverklaarde gat is het verlies',
@@ -2537,6 +2549,7 @@ export default {
       recall: [
         {
           q: 'Een toerenregeling kost €18.000 en bespaart €9.000 per jaar aan stroom. Hoe bereken je de terugverdientijd van die maatregel?',
+          hint: 'De terugverdientijd vraagt hoeveel jaar de besparingen nodig hebben om terug te verdienen wat je uitgaf.',
           options: ['De jaarlijkse kasbesparing gedeeld door de investering', 'De investering vermenigvuldigd met de levensduur van de maatregel', 'De investering gedeeld door de jaarlijkse kasbesparing', 'De besparing in kWh gedeeld door het aantal bedrijfsuren'],
           answer: 'De investering gedeeld door de jaarlijkse kasbesparing',
           why: 'Terugverdientijd is de investering gedeeld door de jaarlijkse kasbesparing, en is de gangbare eerste zeef. Kostprijs en investeringen laat zien hoe je daarna NPV en de rest gebruikt.',
@@ -2549,6 +2562,7 @@ export default {
         },
         {
           q: 'Een bedrijf vraagt of zijn locatie onder de Nederlandse energiebesparingsplicht valt. Welke van deze locaties valt eronder?',
+          hint: 'Er zijn twee drempels, een voor elektriciteit en een voor gas. Moet een locatie beide halen, of is één genoeg?',
           options: ['Een locatie met 40.000 kWh elektriciteit en 30.000 m³ gas per jaar', 'Een locatie met 30.000 kWh elektriciteit en 15.000 m³ gas per jaar', 'Een locatie met 45.000 kWh elektriciteit en 20.000 m³ gas per jaar', 'Een locatie met 20.000 kWh elektriciteit en 10.000 m³ gas per jaar'],
           answer: 'Een locatie met 40.000 kWh elektriciteit en 30.000 m³ gas per jaar',
           why: 'De grenzen zijn 50.000 kWh elektriciteit of 25.000 m³ gas per jaar; 30.000 m³ gas gaat over de gasgrens.',
