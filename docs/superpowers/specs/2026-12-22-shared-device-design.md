@@ -68,7 +68,7 @@ After a switch or an erase the page loads again. That clears whatever screens st
 | Erase everything | Clean device, signed out, no owner. The cloud row stays |
 | Sign-out without network | Sync goes off at once. The app removes the login from the device itself after the wait, also when the sign-out still hangs. Tried by hand with an expired token: that takes 25 seconds, so the screen waits at most 3 |
 | An old session of another account | The same question, or, with no progress, today's "is this you?" |
-| Restored backup | Brings its own owner. A backup from someone who never signed in has none and goes to the next person who signs in; restoring it is that person's own choice. When the backup has another owner than the device, the progress on the device is set aside first (unless it is stored in its account); without room for that copy the restore does not happen |
+| Restored backup | Brings its own owner. A backup from someone who never signed in has none and goes to the next person who signs in; restoring it is that person's own choice. When the backup has another owner than the device, or nobody knows whose the progress on the device is, that progress is set aside first (unless it is stored in its account); without room for that copy the restore does not happen, and nothing is overwritten, the state from before an earlier restore included |
 
 **What it cannot see:** if A never signed in and B signs in on A's phone, that looks exactly like B's own first sign-in. Asking everyone would make most people answer a question about their own progress, with a "recommended" answer that is wrong for them. A limit on the amount does not help: whoever has much progress is most often its owner. So the code card tells, and offers a way out.
 
@@ -91,9 +91,10 @@ The order is always: copy, check the copy, switch, clean up. No order sends one 
 **A second tab.** An earlier version of this part promised that such a tab loads again before it saves anything. That did not hold: a page that is told to load again runs on until the new one is there, and a late save wrote the old state back without its owner. The build review of 23 Dec found that A's progress could then go to B without a question. Now:
 
 - Every change of hands (first sign-in, switch, add, a copy taken back, "that progress is not mine", erase, a restored backup) gets a moment (`settings.handed`) that is later than the one before, also when the clock was set back. A tab compares the owner and that moment with what is stored.
-- A tab that is going to load again is stale: it stores nothing and draws nothing more.
-- A tab that sees an older moment in the storage than its own writes its own state back and stays. The older tab then sees a newer one, and loads again.
-- **Known limit:** what an older tab changed in that last moment is gone. A tab that never hears of the change (frozen by the phone) and saves before it becomes visible writes the old state; the tab that made the change puts it back when it hears of that or becomes visible. If that tab is closed by then, nothing notices.
+- A tab that is going to load again is stale: it stores nothing and draws nothing more. It can still sign out the shared login, when it was in the middle of a sign-in; the other person then signs in again. If the load does not come through, it asks again when it is looked at.
+- A tab that sees an older moment in the storage than its own writes its own state back and stays, also during a switch or an erase. The older tab then sees a newer one, and loads again. An event can be old news, so the tab compares with what is stored now. A restored backup has its new moment in the first write, so no tab sees it as older.
+- A tab that slept and saved its old state before it heard of a change still gets the newer state with the news. It puts that back itself, and then loads again.
+- **Known limit:** what an older tab changed in that last moment is gone. A tab that the phone closes before it hears anything, after it saved its old state, leaves that state behind when the tab that made the change is closed too: nothing notices.
 
 ## 6. Texts
 
@@ -122,6 +123,8 @@ The order is always: copy, check the copy, switch, clean up. No order sends one 
 | Erase, the button | Alles op dit apparaat wissen | Delete everything on this device |
 | Erase, the question | Alles op dit apparaat wissen? Voortgang, opnames, instellingen en de API-sleutel verdwijnen en je wordt uitgelogd. Dit kan niet ongedaan worden. Wat in een account staat, blijft daar. (Let op: een deel van de voortgang staat misschien nog niet in een account. Dat ben je dan kwijt.) (Ook de bewaarde voortgang van a@… verdwijnt. Dit is misschien de enige kopie.) | Delete everything on this device? Progress, recordings, settings and the API key go, and you are signed out. This cannot be undone. What is in an account stays there. (Careful: some of the progress may not be in an account yet. That will be lost.) (The kept progress of a@… goes too. This may be the only copy.) |
 | Sync help, only with progress without an owner | De voortgang op dit apparaat gaat dan naar jouw account. | The progress on this device then goes into your account. |
+
+**When a finger can choose.** On a small screen the sheet ends in a strip with an arrow. A tap on it scrolls on and never chooses; it lies at the lower edge at every scroll position. A tap on a button counts only when it begins at least 0.4 s after the sheet appeared and after the last scroll, so neither the tap that opened the question nor the tap that stops a scroll chooses. Keys are not held back. The arrow is not read aloud where the browser can leave it out.
 
 Button 1 is the main button when the owner is known. When it is unknown neither choice stands out, because the progress is often the person's own. The focus starts on Cancel.
 
@@ -155,3 +158,28 @@ A working version was made in a scratch copy of `security-leave`, with all five 
 - **The line promises exactly what the code does.** Recordings, settings and the key go only when the other person starts fresh. One more short sentence tells the person who leaves how to leave nothing behind, by the name of the group in Settings.
 - **The help text says that progress goes along only when that is true:** when it belongs to nobody yet.
 - **Every text about a kept copy says that it is not protected.**
+
+## 12. Check on the phone
+
+After the re-review of 23 Dec. Use one tab. First: Settings, "Exporteer mijn data". "The other person" is a second address of your own.
+
+Steps 1 to 5, by Merijn on his iPhone:
+
+1. Open the app after the update. No question; Settings says that sync is on for your address.
+2. Turn sync off. The card says that your progress is still on this device.
+3. Sign in with the second address. The question names your first address. If there is a strip with an arrow at the lower edge, tap it once: the sheet scrolls on and nothing is chosen. Then scroll to "Annuleren en uitloggen". There are three choices. On a tall screen there may be no strip. A tap within half a second of a scroll does nothing, on purpose.
+4. Swipe the app away and open it again. The same question is there.
+5. Choose "Annuleren en uitloggen". Your progress is still there. Then sign in with your own address again: no question comes, and sync is on.
+
+Steps 6 and 7 delete the recordings, settings and API key, so they are done in a browser:
+
+6. Turn sync off, sign in with the second address and choose "Begin met alleen mijn voortgang". The app starts empty.
+7. Turn sync off, sign in with your own address and choose "Begin met alleen mijn voortgang". The progress is back.
+
+**Result of steps 6 and 7** (23 Dec, Chromium at 390 x 844 and 320 x 568, Dutch, touch, made-up data, the stand-in service of `e2e/account.mjs`; no contact with the live service):
+
+- Step 6: the question named the first address and said that it is already in its own account. After the choice the app showed the welcome screen with 0 XP, no rounds, no events, no API key, no work context and no recording; the language stayed Dutch; no copy was kept, because everything was stored. The row of the second account held nothing of the first.
+- Step 7: a question came again, naming the second address, although that account holds nothing. After the choice the 120 XP, the round and the event were back, from the account. The API key, the work context and the recording did not come back: they never leave the device.
+- No page error and no request outside the local server.
+
+**Seen in step 7, not changed:** after one sync an account without progress differs from a clean state in empty fields (`bests.byDrill`, `badges`, `filmsSeen`), so `hasProgress` says yes and the question comes where the design (part 4) says it does not. It errs on the side of asking.
