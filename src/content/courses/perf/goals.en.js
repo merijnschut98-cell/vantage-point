@@ -726,7 +726,7 @@ export default {
      "title": "Point 11 and the system",
      "teach": [
       "W. Edwards Deming, the statistician who taught quality in Japan after the war, listed 14 points for management in Out of the Crisis (1986). Point 11: eliminate quotas on the floor, and eliminate management by objective, managing by numerical goals; substitute leadership.\n\nHis reasoning: in a stable process, one whose results vary only around a steady average, the system sets the result. A target without a method changes the pressure, not the result. His question was: by what method?",
-      "The arithmetic behind it: in a stable process about half the weeks fall below the average, by nature. Set the target at the average and about half the weeks turn red, each one triggering explanations of noise. The background is in the lesson Every number moves in the module Variation and decisions."
+      "The arithmetic behind it: in a stable process about half the weeks fall below the average, by nature. Set the target at the average and about half the weeks turn red, each one triggering explanations of noise. The background is in the lesson Signals and noise in the review in the module Variation and decisions."
      ],
      "why": [
       "If the work does not change, the same work gives the same pattern. Shouting louder adds nothing to how the process runs.",
