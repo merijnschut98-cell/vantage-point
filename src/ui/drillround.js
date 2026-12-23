@@ -100,6 +100,6 @@ export function drillCard(app, { drill, ready, onStart, onSaid }) {
       h('p', { class: 'muted small' }, t('drillSpeechNote')),
     ] : h('p', { class: 'note' }, t('drillGone')),
     ready ? h('p', { class: 'drill-done', role: 'status' }, ico('circle-check'), ' ', t('drillDone')) : null,
-    prompt ? h('button', { type: 'button', class: `btn btn-big ${ready ? 'btn-ghost' : 'btn-primary'} drill-start`, onclick: onStart }, ico('mic'), ' ', t(ready ? 'drillAgain' : 'drillStart')) : null,
-    ready ? null : h('button', { type: 'button', class: 'btn btn-big btn-ghost drill-said', onclick: onSaid }, t('drillSaid')));
+    prompt ? h('button', { type: 'button', class: `btn ${ready ? 'btn-quiet' : 'btn-primary btn-big'} drill-start`, onclick: onStart }, ico('mic'), ' ', t(ready ? 'drillAgain' : 'drillStart')) : null,
+    ready ? null : h('button', { type: 'button', class: 'btn btn-quiet drill-said', onclick: onSaid }, t('drillSaid')));
 }

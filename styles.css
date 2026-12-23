@@ -2085,6 +2085,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 
 /* A lesson part that starts a drill (ui/drillround.js). */
 .drill-part .btn { margin-top: 8px; white-space: normal; }
+.drill-part .btn-quiet, .reply-hear, .reply-end.btn-quiet { width: auto; max-width: 100%; align-self: center; color: var(--muted); }
 .drill-title { overflow-wrap: anywhere; }
 
 /* Reply (speaking): the other person's lines on the left, his own turns on the right (src/ui/voicepart.js). */
