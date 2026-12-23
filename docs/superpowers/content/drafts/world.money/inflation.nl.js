@@ -154,5 +154,167 @@ export default {
         { term: 'giraal geld', def: 'Geld als tegoed op een bankrekening, niet als munt of biljet.' },
       ],
     },
+    {
+      id: 'world.money.measure',
+      gist: 'Het CBS volgt de prijzen van wat huishoudens kopen en laat elke uitgave meetellen naar hoeveel geld eraan opgaat.',
+      title: 'Hoe het cijfer ontstaat',
+      pre: [
+        {
+          q: 'Raad eens: wat weegt in 2026 het zwaarst in het Nederlandse inflatiecijfer?',
+          hint: 'Het gewicht hangt af van hoeveel geld er in totaal aan opgaat, niet van hoe vaak je het koopt.',
+          options: ['De boodschappen aan eten voor thuis', 'Wonen in een eigen huis, uitgedrukt als huur', 'Benzine en diesel voor de auto samen', 'Gas, elektriciteit en brandstof voor in huis'],
+          answer: 'Wonen in een eigen huis, uitgedrukt als huur',
+          why: 'In 2026 weegt die post ongeveer 12 procent, eten ongeveer 11. Gas en stroom samen ruim 3 procent en motorbrandstoffen ongeveer 2,5 procent.',
+        },
+      ],
+      parts: [
+        {
+          id: 'weights',
+          title: 'Een kar met gewichten',
+          teach: [
+            'Elke maand berekent het CBS de consumentenprijsindex, de CPI. Dat is de prijs van een grote denkbeeldige kar met alles wat huishoudens kopen.\n\nElke uitgave krijgt een gewicht. Eten weegt in 2026 ongeveer 11 procent, gas en stroom ruim 3 procent (stand december 2026). Elke januari worden de gewichten bijgewerkt.',
+            'De prijzen komen vooral uit bestanden die winkels zelf sturen, met per artikel de prijs en het aantal verkochte stuks. Ook verzamelen computers prijzen van websites. Prijsopnemers met een klembord in de winkel zijn er sinds 2020 niet meer.',
+          ],
+          why: [
+            'Een stijging van 20 procent op iets waar je weinig aan uitgeeft, merk je minder dan 3 procent op iets groots. Het gewicht regelt dat.',
+            'Het CBS wil weten wat mensen echt betalen en hoeveel ze kopen. Kassagegevens laten beide zien, voor veel meer artikelen dan een mens kan opschrijven.',
+          ],
+          simpler: [
+            'Denk aan een recept. Van het ene ingrediënt gaat een kilo in de pan, van het andere een snufje. Wordt de hoofdzaak duurder, dan merk je dat in de prijs van het hele gerecht veel sterker.',
+            'Vroeger zou iemand langs de schappen lopen. Nu sturen veel winkels hun verkoopgegevens zelf op, zoals een kassarol van het hele land, en lezen computers de prijzen op websites.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'home',
+          title: 'Wonen telt, rente niet',
+          teach: [
+            'Huurders betalen echte huur, en die telt mee. Woon je in een koophuis, dan rekent het CBS met een ‘toegerekende huur’: wat een vergelijkbare huurwoning zou kosten.\n\nDe aankoop van het huis en de rente op leningen tellen niet mee. Een duurdere hypotheek zie je dus niet rechtstreeks in de CPI.',
+          ],
+          why: ['Een huis en een lening ziet het CBS als vermogen, niet als verbruik. Wonen verbruik je wel, en daarvoor is de huurprijs de maatstaf.'],
+          whyMore: ['Zo worden huurders en huiseigenaren gelijk behandeld: beiden gebruiken elke maand een dak boven hun hoofd.'],
+          simpler: ['Stel dat twee buren in gelijke huizen wonen, de een huurt en de ander kocht. Het CBS doet alsof ook de koper huur betaalt, zodat hun woonkosten op dezelfde manier meetellen.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'yours',
+          title: 'Jouw inflatie is anders',
+          teach: [
+            'De CPI is een gemiddelde huishouden. Rijd je veel, dan voel je brandstof sterker dan het cijfer zegt.\n\nDaarnaast bestaat de HICP, de Europese meting waarmee landen te vergelijken zijn. Die laat de toegerekende huur weg. In november 2026: CPI 3,4 procent, HICP 2,9, eurozone 3,7. Voor contracten met CPI gebruik je dus de CPI.',
+          ],
+          why: ['Europa wil overal hetzelfde meten, en landen verschillen sterk in hoeveel mensen een huis kopen. Daarom loopt de Europese maat anders.'],
+          simpler: ['Twee thermometers kunnen in dezelfde kamer iets anders aanwijzen als de ene bij het raam hangt. CPI en HICP meten hetzelfde onderwerp, maar niet precies dezelfde spullen.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'causes',
+          title: 'Vraag of aanbod',
+          teach: [
+            'Prijzen kunnen stijgen door meer vraag: veel mensen willen iets kopen en het aanbod komt niet mee. Of door een schok in het aanbod: maken of aanleveren wordt duurder.\n\n2022 was vooral het tweede. Energie werd veel duurder door de oorlog tegen Oekraïne. In september 2022 was de inflatie 14,5 procent, zonder energie en motorbrandstoffen 6,5.',
+            'Ook in 2026 kwam er zo’n schok: sinds maart duwt de oorlog in het Midden-Oosten de energieprijzen omhoog. Energie zit in vrijwel alles, van vervoer tot brood, dus een dure liter komt later in andere prijzen terug.',
+          ],
+          why: [
+            'Bij te veel vraag kunnen verkopers meer vragen zonder klanten te verliezen. Bij dure inkoop moeten ze wel, ook als niemand meer koopt.',
+            'Bijna elk bedrijf gebruikt energie om te maken of te vervoeren. Daardoor werkt één dure grondstof door in veel andere prijzen.',
+          ],
+          simpler: [
+            'Stel een concert met honderd kaartjes. Willen duizend mensen erheen, dan is dat vraag. Wordt de zaalhuur ineens verdubbeld, dan stijgt de prijs door een schok in de kosten.',
+            'Denk aan de benzine van een bakker die brood rondbrengt. Wordt die duurder, dan wil de bakker dat terugzien in de prijs van het brood, ook als hij zelf niets verandert.',
+          ],
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'index',
+          title: 'De prijslijst van je klant',
+          example: {
+            kind: 'worked',
+            text: 'Een klant huurt een machine voor €50.000 per jaar. Het contract zegt: “Jaarlijks in januari aanpassen met de CPI-inflatie van november.”\n\nStap 1: zoek het cijfer. November 2026: 3,4 procent.\nStap 2: reken. €50.000 × 1,034 = €51.700.\nStap 3: controleer welke maat er staat. Staat er HICP, dan reken je met 2,9 en kom je op €51.450.\n\nHet verschil van €250 zit in één woord in het contract.',
+          },
+          ask: ['r5', 'c1'],
+        },
+      ],
+      said: 'Wat je hoort: “De inflatie is 3,4 procent? Bij mij voelt het als veel meer.”',
+      recall: [
+        {
+          q: 'Benzine stijgt dit jaar 10 procent en kappersbezoek ook 10 procent. Huishoudens geven veel meer uit aan benzine dan aan de kapper. Wat doet dat in de CPI?',
+          hint: 'Kijk naar wat naast de prijsstijging nodig is om het gemiddelde te berekenen.',
+          options: ['Beide tellen even zwaar, want de stijging is gelijk', 'De kapper telt zwaarder, want dat is arbeid', 'Benzine duwt het gemiddelde harder omhoog dan de kapper', 'Geen van beide telt, want losse prijzen wegen niet mee'],
+          answer: 'Benzine duwt het gemiddelde harder omhoog dan de kapper',
+          why: 'Het gewicht volgt uit wat huishoudens samen uitgeven. Bij dezelfde stijging trekt de grotere post het gemiddelde harder.',
+        },
+        {
+          q: 'Stel: de hypotheekrente stijgt fors, terwijl huren en huizenprijzen gelijk blijven. Wat gebeurt er rechtstreeks met de CPI door die renteverhoging?',
+          hint: 'Ga na wat het CBS voor een koophuis meetelt, en wat niet.',
+          options: ['Niets rechtstreeks, want rente zit niet in de CPI', 'Die stijgt, want maandlasten tellen mee als woonkosten', 'Die stijgt, omdat de toegerekende huur de hypotheek volgt', 'Die daalt, omdat mensen dan minder huizen kopen'],
+          answer: 'Niets rechtstreeks, want rente zit niet in de CPI',
+          why: 'De toegerekende huur volgt de huren van huurwoningen, niet de hypotheek. Indirect kan hogere rente wel prijzen drukken, door minder vraag.',
+        },
+        {
+          q: 'Een collega zegt: “CPI is 3,4 en HICP is 2,9, dus één van beide is fout.” Wat klopt?',
+          hint: 'Vergelijk welke uitgaven in de twee metingen zitten.',
+          options: ['De CPI is een voorlopige raming en de HICP het definitieve cijfer', 'Ze meten niet hetzelfde: de HICP laat het toegerekende wonen weg', 'De HICP telt de brandstoffen niet mee en de CPI doet dat wel', 'De CPI gaat over heel Europa en de HICP over Nederland'],
+          answer: 'Ze meten niet hetzelfde: de HICP laat het toegerekende wonen weg',
+          why: 'Beide kloppen, met een andere kar. De HICP is er om landen te vergelijken en heeft brandstoffen wel gewoon erin.',
+        },
+        {
+          q: 'Wat is elk voorbeeld vooral: meer vraag, of een schok in de kosten?',
+          kind: 'match',
+          hint: 'Vraag per geval: willen kopers meer, of wordt leveren duurder?',
+          pairs: [
+            ['Iedereen wil ineens een nieuwe e-bike en winkels hebben er te weinig', 'Meer vraag'],
+            ['Gas wordt duur door een oorlog, waardoor bakken meer kost', 'Hogere kosten door aanvoer'],
+            ['Een misoogst maakt cacao veel schaarser voor chocolademakers', 'Kleiner aanbod door de natuur'],
+          ],
+          why: 'Bij de e-bike drijft de koper de prijs op. Bij gas en cacao wordt het aanleveren zelf duurder of schaarser, ook zonder extra vraag.',
+        },
+        {
+          q: 'September 2022: inflatie 14,5 procent, zonder energie en motorbrandstoffen 6,5 procent. Wat kun je hieruit halen?',
+          hint: 'Trek het ene van het andere af en bedenk wat dat stuk voorstelt.',
+          options: ['De andere prijzen stonden in die maand stil', 'Energie was die maand 14,5 procent van ieders uitgaven', 'Een groot deel kwam door energie, maar de rest steeg ook flink', 'De inflatie zonder energie was het officiële cijfer'],
+          answer: 'Een groot deel kwam door energie, maar de rest steeg ook flink',
+          why: 'Zonder energie bleef 6,5 procent over, dat is veel. Het verschil komt van energie. Het officiële cijfer is de 14,5.',
+        },
+        {
+          q: 'Je huur is €1.000 per maand en gaat met 4 procent omhoog. Wat betaal je daarna?',
+          hint: 'Reken eerst uit hoeveel de verhoging in euro’s is.',
+          kind: 'num',
+          number: 1040,
+          tolerance: 0.5,
+          unit: 'euro',
+          why: '4 procent van €1.000 is €40. De volgende verhoging reken je over €1.040, niet over €1.000.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Wat zit in de CPI? Kies alle juiste.',
+          kind: 'all',
+          hint: 'Vraag per post of een huishouden iets verbruikt, of vermogen opbouwt of leent.',
+          options: ['De huur van een appartement', 'De aankoopprijs van een koophuis', 'De rente op een autolening', 'Een bezoek aan de kapper', 'De toegerekende huur van een eigen woning'],
+          answers: ['De huur van een appartement', 'Een bezoek aan de kapper', 'De toegerekende huur van een eigen woning'],
+          why: 'Verbruik telt: huur, kapper en toegerekende huur. Een huis kopen is vermogen en rente is de prijs van een lening.',
+        },
+        {
+          q: 'Een contract indexeert op de CPI van november. Zet de stappen in volgorde.',
+          kind: 'order',
+          hint: 'Begin bij de tekst van het contract, niet bij de rekenmachine.',
+          items: ['Lees in het contract welke maat en welke maand gelden', 'Zoek het cijfer van die maat en maand op', 'Vermenigvuldig het oude bedrag met het nieuwe percentage', 'Leg de klant het oude en nieuwe bedrag voor'],
+          why: 'Eerst weten wat afgesproken is, dan het juiste cijfer, dan rekenen en dan pas delen. Andersom reken je mogelijk met de verkeerde maat.',
+        },
+      ],
+      situation: {
+        scene: 'In de auto naar een klant zegt een collega: “3,4 procent inflatie? Dat geloof ik niet, mijn boodschappen zijn veel duurder geworden.”',
+        ask: 'Leg uit waarom zijn ervaring en het cijfer beide kunnen kloppen.',
+        model: 'Het cijfer is een gemiddelde over alles wat huishoudens kopen, met gewichten. Jouw kar kan anders zijn, bijvoorbeeld meer vers, of veel rijden. Bovendien vergelijkt het cijfer met een jaar geleden, niet met een paar jaar terug.',
+        rubric: ['Je noemt dat het een gemiddelde met gewichten is', 'Je laat ruimte voor zijn eigen ervaring', 'Je zegt waarmee het cijfer vergelijkt'],
+      },
+      sayIt: 'Leg in twintig seconden uit waarom een hypotheek die duurder wordt niet rechtstreeks in de inflatie zit.',
+      terms: [
+        { term: 'consumentenprijsindex', def: 'De prijs van een kar met alles wat huishoudens kopen, per maand gevolgd (CPI).' },
+        { term: 'weging', def: 'Hoe zwaar een uitgave meetelt, naar het geld dat eraan opgaat.' },
+        { term: 'toegerekende huur', def: 'Een huur die het CBS toekent aan een koopwoning, om wonen te meten.' },
+        { term: 'HICP', def: 'De Europese inflatiemaat, waarmee landen te vergelijken zijn.' },
+        { term: 'indexeren', def: 'Een bedrag in een contract laten meegaan met een prijsindex.' },
+      ],
+    },
   ],
 };

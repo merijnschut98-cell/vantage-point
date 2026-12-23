@@ -154,5 +154,167 @@ export default {
         { term: 'bank money', def: 'Money as a balance on a bank account, not as a coin or note.' },
       ],
     },
+    {
+      id: 'world.money.measure',
+      gist: 'Statistics Netherlands tracks the prices of what households buy and lets each expense count by how much money goes into it.',
+      title: 'Where the figure comes from',
+      pre: [
+        {
+          q: 'Take a guess: what weighs heaviest in the Dutch inflation figure in 2026?',
+          hint: 'The weight depends on how much money goes into it in total, not on how often you buy it.',
+          options: ['Your shopping for food to eat at home', 'Living in your own home, counted as a rent', 'Petrol and diesel for the car put together', 'Gas, electricity and fuel for use at home'],
+          answer: 'Living in your own home, counted as a rent',
+          why: 'In 2026 that item weighs about 12 percent, food about 11. Gas and power together weigh just over 3 percent and motor fuels about 2.5 percent.',
+        },
+      ],
+      parts: [
+        {
+          id: 'weights',
+          title: 'A trolley with weights',
+          teach: [
+            'Every month Statistics Netherlands (CBS) works out the consumer price index, the CPI. That is the price of a large imagined trolley with everything households buy.\n\nEach expense gets a weight. Food weighs about 11 percent in 2026, gas and power just over 3 percent (as of December 2026). The weights are updated every January.',
+            'The prices come mostly from files that shops send themselves, with the price and number sold for each item. Computers also collect prices from websites. Price collectors with a clipboard in the shop have been gone since 2020.',
+          ],
+          why: [
+            'A 20 percent rise on something you spend little on is felt less than 3 percent on something big. The weight takes care of that.',
+            'CBS wants to know what people really pay and how much they buy. Till data shows both, for far more items than a person could write down.',
+          ],
+          simpler: [
+            'Think of a recipe. One ingredient goes in by the kilo, another by the pinch. If the main one gets dearer, the price of the whole dish rises far more.',
+            'Once someone would walk past the shelves. Now many shops send their sales data themselves, like a till roll for the whole country, and computers read prices on websites.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'home',
+          title: 'Housing counts, interest not',
+          teach: [
+            'Tenants pay real rent, and that counts. If you live in a home you own, CBS uses an ‘imputed rent’: what a comparable rented home would cost.\n\nBuying the house and interest on loans do not count. So a dearer mortgage does not show up directly in the CPI.',
+          ],
+          why: ['CBS treats a house and a loan as wealth, not as consumption. Living somewhere you do consume, and the rent is the yardstick for that.'],
+          whyMore: ['This treats tenants and owners alike: both use a roof over their heads every month.'],
+          simpler: ['Say two neighbours live in equal houses, one rents and one bought. CBS pretends the buyer pays rent too, so both kinds of housing cost count in the same way.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'yours',
+          title: 'Your inflation differs',
+          teach: [
+            'The CPI is about an average household. If you drive a lot, you feel fuel more than the figure says.\n\nThere is also the HICP, the European measure that lets countries be compared. It leaves out imputed rent. In November 2026: CPI 3.4 percent, HICP 2.9, eurozone 3.7. A contract that says CPI uses the CPI.',
+          ],
+          why: ['Europe wants to measure the same thing everywhere, and countries differ greatly in how many people buy a home. So the European measure runs differently.'],
+          simpler: ['Two thermometers in one room can read differently if one hangs by the window. CPI and HICP measure the same subject, but not quite the same things.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'causes',
+          title: 'Demand or supply',
+          teach: [
+            'Prices can rise because of more demand: many people want to buy something and supply does not keep up. Or because of a supply shock: making or delivering gets more expensive.\n\n2022 was mostly the second. Energy became much dearer because of the war against Ukraine. In September 2022 inflation was 14.5 percent, without energy and motor fuels 6.5.',
+            'In 2026 another such shock came: since March the war in the Middle East has pushed energy prices up. Energy sits in nearly everything, from transport to bread, so a dear litre later shows up in other prices.',
+          ],
+          why: [
+            'With too much demand sellers can ask more without losing customers. With dear inputs they have to, even if nobody buys more.',
+            'Almost every firm uses energy to make or move things. So one expensive input works through into many other prices.',
+          ],
+          simpler: [
+            'Picture a concert with a hundred tickets. If a thousand people want to go, that is demand. If the hall rent suddenly doubles, the price rises because of a shock in costs.',
+            'Think of the petrol of a baker who delivers bread. If it gets dearer, the baker wants to see that back in the bread price, even though he changes nothing.',
+          ],
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'index',
+          title: 'Your client’s price list',
+          example: {
+            kind: 'worked',
+            text: 'A client rents a machine for €50,000 a year. The contract says: “Adjust every January by the CPI inflation of November.”\n\nStep 1: find the figure. November 2026: 3.4 percent.\nStep 2: calculate. €50,000 × 1.034 = €51,700.\nStep 3: check which measure it names. If it says HICP, you use 2.9 and get €51,450.\n\nThe gap of €250 sits in one word of the contract.',
+          },
+          ask: ['r5', 'c1'],
+        },
+      ],
+      said: 'What you hear: “Inflation is 3.4 percent? It feels like much more to me.”',
+      recall: [
+        {
+          q: 'Petrol rises 10 percent this year and so does a visit to the hairdresser. Households spend far more on petrol than on haircuts. What does that do in the CPI?',
+          hint: 'Look at what you need besides the price rise to work out the average.',
+          options: ['Both weigh the same, because the rise is the same', 'The hairdresser weighs more, because it is labour', 'Petrol pushes the average up harder than haircuts do', 'Neither counts, because single prices carry no weight'],
+          answer: 'Petrol pushes the average up harder than haircuts do',
+          why: 'The weight follows from what households spend together. At the same rise the bigger item pulls the average harder.',
+        },
+        {
+          q: 'Say mortgage rates rise sharply while rents and house prices stay the same. What happens directly to the CPI because of that rate rise?',
+          hint: 'Check what CBS counts for an owned home, and what it does not.',
+          options: ['Nothing directly, since interest is not in the CPI', 'It rises, as monthly payments count as housing costs', 'It rises, because imputed rent follows the mortgage', 'It falls, because people then buy fewer houses'],
+          answer: 'Nothing directly, since interest is not in the CPI',
+          why: 'Imputed rent follows the rents of rented homes, not the mortgage. Indirectly a higher rate can press prices down, through less demand.',
+        },
+        {
+          q: 'A colleague says: “CPI is 3.4 and HICP is 2.9, so one of them is wrong.” What is right?',
+          hint: 'Compare which spending sits in the two measures.',
+          options: ['The CPI is a provisional estimate and the HICP the final figure', 'They measure different things: the HICP leaves out imputed housing', 'The HICP leaves out fuels and the CPI does include them', 'The CPI covers all of Europe and the HICP the Netherlands'],
+          answer: 'They measure different things: the HICP leaves out imputed housing',
+          why: 'Both are right, with a different trolley. The HICP is there to compare countries and does include fuels.',
+        },
+        {
+          q: 'What is each example mainly: more demand, or a shock in costs?',
+          kind: 'match',
+          hint: 'Ask of each case: do buyers want more, or does delivering get dearer?',
+          pairs: [
+            ['Suddenly everyone wants an e-bike and shops have too few', 'More demand'],
+            ['Gas gets dear because of a war, which makes baking cost more', 'Higher costs through supply'],
+            ['A failed harvest makes cocoa far scarcer for chocolate makers', 'Less supply because of nature'],
+          ],
+          why: 'With the e-bike the buyer drives the price up. With gas and cocoa delivering itself becomes dearer or scarcer, without extra demand.',
+        },
+        {
+          q: 'September 2022: inflation 14.5 percent, without energy and motor fuels 6.5 percent. What can you take from this?',
+          hint: 'Subtract one from the other and think about what that part stands for.',
+          options: ['The other prices stood still in that month', 'Energy made up 14.5 percent of everyone’s spending', 'A large part came from energy, but the rest rose a lot too', 'Inflation without energy was the official figure'],
+          answer: 'A large part came from energy, but the rest rose a lot too',
+          why: 'Without energy 6.5 percent remained, which is a lot. The gap comes from energy. The official figure is the 14.5.',
+        },
+        {
+          q: 'Your rent is €1,000 a month and goes up by 4 percent. What do you pay afterwards?',
+          hint: 'First work out what the increase is in euros.',
+          kind: 'num',
+          number: 1040,
+          tolerance: 0.5,
+          unit: 'euros',
+          why: '4 percent of €1,000 is €40. The next increase is worked out on €1,040, not on €1,000.',
+        },
+      ],
+      practice: [
+        {
+          q: 'What is in the CPI? Choose all that apply.',
+          kind: 'all',
+          hint: 'For each item ask whether a household consumes something, or builds wealth or borrows.',
+          options: ['The rent of a flat', 'The purchase price of a house', 'The interest on a car loan', 'A visit to the hairdresser', 'The imputed rent of an owned home'],
+          answers: ['The rent of a flat', 'A visit to the hairdresser', 'The imputed rent of an owned home'],
+          why: 'Consumption counts: rent, haircut and imputed rent. Buying a house is wealth and interest is the price of a loan.',
+        },
+        {
+          q: 'A contract indexes on the November CPI. Put the steps in order.',
+          kind: 'order',
+          hint: 'Start with the wording of the contract, not with the calculator.',
+          items: ['Read in the contract which measure and month apply', 'Look up the figure for that measure and month', 'Multiply the old amount by the new percentage', 'Show the client the old and the new amount'],
+          why: 'First know what was agreed, then the right figure, then the sum, and only then share. The other way round you may use the wrong measure.',
+        },
+      ],
+      situation: {
+        scene: 'In the car to a client a colleague says: “3.4 percent inflation? I don’t believe it, my groceries have become far more expensive.”',
+        ask: 'Explain why his experience and the figure can both be right.',
+        model: 'The figure is an average over everything households buy, with weights. Your trolley can differ, say more fresh food, or a lot of driving. It also compares with a year ago, not with a few years back.',
+        rubric: ['You say it is a weighted average', 'You leave room for his own experience', 'You say what the figure compares with'],
+      },
+      sayIt: 'Explain in twenty seconds why a mortgage getting dearer is not directly part of inflation.',
+      terms: [
+        { term: 'consumer price index', def: 'The price of a trolley with everything households buy, tracked monthly (CPI).' },
+        { term: 'weighting', def: 'How heavily an expense counts, by the money that goes into it.' },
+        { term: 'imputed rent', def: 'A rent that Statistics Netherlands assigns to an owned home, to measure housing.' },
+        { term: 'HICP', def: 'The European inflation measure that lets countries be compared.' },
+        { term: 'indexing', def: 'Letting an amount in a contract follow a price index.' },
+      ],
+    },
   ],
 };
