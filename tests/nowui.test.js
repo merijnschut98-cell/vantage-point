@@ -188,3 +188,69 @@ test('a part that is not there leaves nothing behind on the card', async () => {
   for (const c of all(root, '.now-card')) assert.ok(!/null|undefined/.test(c.textContent), c.textContent);
   stop();
 });
+
+// ---- Review of 23 December ----
+test('the views say that they are a summary in our words', async () => {
+  for (const [lang, re] of [['nl', /in onze woorden/], ['en', /in our words/]]) {
+    const { root, stop } = await render(makeApp({ lang }), { itemId: 'i3' });
+    assert.match(all(root, '.now-card')[2].querySelector('.now-views h3').textContent, re);
+    stop();
+  }
+});
+
+test('an older pack beside a newer one says so, and never that there is no newer one', async () => {
+  const older = { id: 'world.now.d20261228', published: '2026-12-28', expires: '2027-02-04' };
+  const newer = { id: 'world.now.d20270104', published: '2027-01-04', expires: '2027-02-10' };
+  const app = makeApp({ day: '2027-01-08', index: [older, newer] });
+  for (const params of [{ packId: older.id }, { packId: older.id, itemId: 'i1' }]) {
+    const { root, stop } = await render(app, params);
+    assert.match(root.querySelector('.now-old').textContent, /Er is een nieuwer pack/);
+    assert.doesNotMatch(root.querySelector('.now-old').textContent, /nog geen/);
+    stop();
+  }
+});
+
+test('an item of a pack that is not there never opens the same number in another pack', async () => {
+  const { root, stop } = await render(makeApp(), { packId: 'world.now.d20261221', itemId: 'i3' });
+  assert.equal(all(root, '.now-card').length, 0);
+  assert.equal(all(root, '.now-row').length, 8, 'the list of the pack that is there');
+  assert.equal(root.querySelector('h1').className, 'now-title');
+  stop();
+});
+
+test('an old pack he never opened is not called new', async () => {
+  const card = nowCard(makeApp({ day: '2027-01-11' }));
+  await card.ready;
+  assert.doesNotMatch(card.textContent, /nieuw\b/);
+  assert.match(card.textContent, /14 dagen oud/);
+});
+
+test('a corrected item says so in the list and on the card, with what was wrong', async () => {
+  const pack = samplePack();
+  pack.items[0].corrected = { on: '2026-12-30', what: { nl: 'De datum klopte niet.', en: 'The date was wrong.' } };
+  const app = makeApp({ pack, day: '2026-12-30' });
+  app.state.courses.world.lessons[PACK] = { parts: { i1: { ts: 1, ok: true } } };
+  const { root } = await render(app);
+  assert.match(all(root, '.now-row')[0].textContent, /gelezen · verbeterd op 30 dec/);
+  const deck = await render(app, { itemId: 'i1' });
+  assert.match(deck.root.querySelector('.now-corrected').textContent, /Verbeterd op 30 dec: De datum klopte niet\./);
+  assert.equal(all(deck.root, '.now-corrected').length, 1);
+  deck.stop();
+});
+
+test('what he read and was withdrawn is told once more in the list', async () => {
+  const pack = samplePack();
+  pack.withdrawn = [{ id: 'i9', on: '2026-12-30', what: { nl: 'De bron trok het bericht in.', en: 'The source withdrew it.' } }];
+  const app = makeApp({ pack, day: '2026-12-30' });
+  assert.equal((await render(app)).root.querySelector('.now-withdrawn'), null);
+  app.state.courses.world.lessons[PACK] = { parts: { i9: { ts: 1, ok: true } } };
+  assert.match((await render(app)).root.querySelector('.now-withdrawn').textContent, /Een bericht dat je las, is op 30 dec ingetrokken: De bron trok het bericht in\./);
+});
+
+test('who speaks for himself follows the list of sites, not the pack', async () => {
+  const pack = samplePack();
+  pack.items[0].sources = [{ name: 'ASML', url: 'https://www.asml.com/x', date: '2026-12-23', tier: 'A' }, { name: 'NOS', url: 'https://nos.nl/x', date: '2026-12-23', tier: 'party' }];
+  const { root, stop } = await render(makeApp({ pack }), { itemId: 'i1' });
+  assert.match(root.querySelector('.now-sources').textContent, /ASML, 23 dec \(eigen verklaring\) · NOS, 23 dec$/);
+  stop();
+});

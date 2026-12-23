@@ -9,6 +9,7 @@ const CACHE = 'vantage-point-v795';
 // a first full view (src/ui/film.js, cacheFilm). Never precached; kept across
 // shell versions.
 const FILMS = 'vantage-films';
+const NEWS_WAIT_MS = 3000;
 importScripts('src/core/filmrange.js');
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
@@ -118,6 +119,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (e.request.method !== 'GET') return;
+  const news = url.pathname.includes('/src/content/courses/world/now/');
   const refresh = fetch(e.request, { cache: 'no-cache' }).then(async (res) => {
     // Redirected responses can't be served for navigations; never cache them.
     // One entry per path: ?retry=N and ?theme=... variants share it (matching ignores the search).
@@ -125,6 +127,18 @@ self.addEventListener('fetch', (e) => {
     return res;
   });
   e.waitUntil(refresh.catch(() => {}));
+  // "Wereld nu": news. A corrected or withdrawn item has to be right at this look, so the network goes first and the
+  // kept copy is for offline, a server error or a slow line. A pack that is off the site leaves the cache too.
+  if (news) {
+    const kept = () => caches.match(e.request, { ignoreSearch: true });
+    const late = new Promise((resolve) => { setTimeout(resolve, NEWS_WAIT_MS); });
+    e.respondWith(Promise.race([refresh, late]).catch(() => null).then(async (res) => {
+      if (res && res.ok) return res;
+      if (res && (res.status === 404 || res.status === 410)) { await (await caches.open(CACHE)).delete(url.origin + url.pathname); return res; }
+      return (await kept()) || refresh;
+    }));
+    return;
+  }
   e.respondWith(caches.match(e.request, { ignoreSearch: true })
     .then((cached) => cached || refresh)
     .catch(() => refresh));

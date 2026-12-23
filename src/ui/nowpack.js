@@ -8,7 +8,7 @@ import { helpBlock } from './lesson.js';
 import { MODULES, isComing } from '../content/courses/index.js';
 import { nowSite } from '../content/courses/nowsources.js';
 import { blockVersion } from '../core/unclear.js';
-import { NOW_SOURCE, openNow, visibleItems, packAge, isOld, readItems, applyNowItem } from '../core/now.js';
+import { NOW_SOURCE, openNow, visibleItems, packAge, isOld, readItems, applyNowItem, withdrawnRead } from '../core/now.js';
 
 const source = (app) => app.nowSource || NOW_SOURCE;
 const open = (app, wanted) => openNow(source(app), app.state, app.today(), wanted);
@@ -17,10 +17,18 @@ const fmt = (app, day) => {
   return new Date(y, m - 1, d).toLocaleDateString(app.lang === 'en' ? 'en-GB' : 'nl-NL', { day: 'numeric', month: 'short', ...(String(y) === app.today().slice(0, 4) ? {} : { year: 'numeric' }) });
 };
 const moduleTitle = (app, id) => { const m = MODULES.find((x) => x.id === id); return m ? m.title[app.lang] : ''; };
-const ageLine = (app, pack) => `${app.t('nowFrom', fmt(app, pack.published))} · ${app.t('nowAge', packAge(pack, app.today()))}`;
+const age = (app, pack) => { const n = packAge(pack, app.today()); return n === null ? null : app.t('nowAge', n); };
+const join = (...parts) => parts.filter(Boolean).join(' · ');
+const ageLine = (app, pack) => join(app.t('nowFrom', fmt(app, pack.published)), age(app, pack));
 // "23 dec", and for a running event "23 dec, 22:00 (Nederlandse tijd)".
 const moment = (app, asOf) => (asOf.length > 10 ? app.t('nowTime', fmt(app, asOf.slice(0, 10)), asOf.slice(11, 16)) : fmt(app, asOf));
-const oldLine = (app, pack) => (isOld(pack, app.today()) ? h('p', { class: 'now-old note small' }, app.t('nowOld')) : null);
+// An older pack beside a newer one, or a newest one that is more than a week old.
+const oldLine = (app, packs, pack) => {
+  const text = packs.length && packs[0].id !== pack.id ? 'nowOlder' : isOld(pack, app.today()) ? 'nowOld' : null;
+  return text ? h('p', { class: 'now-old note small' }, app.t(text)) : null;
+};
+
+const sentence = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // The card on the subject home. Empty until the index is there; `ready` resolves when it is filled.
 export function nowCard(app) {
@@ -31,8 +39,9 @@ export function nowCard(app) {
     const items = visibleItems(pack, app.today());
     if (!items.length) { box.append(h('p', { class: 'muted small now-soon' }, `${t('nowTitle')}: ${t('nowSoon')}`)); return; }
     const done = items.filter((i) => readItems(app.state, pack.id).has(i.id)).length;
-    const meta = [done ? t('nowProgress', done, items.length) : t('nowNew'), t('nowCard', items.length, fmt(app, pack.expires)), isOld(pack, app.today()) ? t('nowAge', packAge(pack, app.today())) : null];
-    box.append(rowCard({ cls: 'now-entry', icon: 'globe', label: t('nowTitle'), meta: meta.filter(Boolean).join(' · '), onclick: () => app.go('now', { packId: pack.id }) }));
+    const old = isOld(pack, app.today());
+    const meta = join(done ? t('nowProgress', done, items.length) : old ? null : t('nowNew'), t('nowCard', items.length, fmt(app, pack.expires)), old ? age(app, pack) : null);
+    box.append(rowCard({ cls: 'now-entry', icon: 'globe', label: t('nowTitle'), meta, onclick: () => app.go('now', { packId: pack.id }) }));
   });
   return box;
 }
@@ -44,7 +53,8 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
   let dead = false;
   const back = h('button', { type: 'button', class: 'btn btn-quiet small now-back', onclick: () => (itemId ? app.go('now', { packId }) : app.go('home')) },
     ico('chevron-left'), ' ', itemId ? t('nowToList') : t('lessonBack'));
-  const head = h('header', { class: 'now-head' }, back, h('h1', { class: itemId ? 'sr' : 'now-title' }, t('nowTitle')));
+  const title = h('h1', { class: itemId ? 'sr' : 'now-title' }, t('nowTitle'));
+  const head = h('header', { class: 'now-head' }, back, title);
   const main = h('main', { class: 'screen now-screen' }, head);
   root.append(main);
 
@@ -57,8 +67,14 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
       return;
     }
     if (!items.length) { main.append(h('p', { class: 'note now-soon' }, t('nowSoon'))); return; }
-    const at = items.findIndex((i) => i.id === itemId);
-    if (at >= 0) { packId = pack.id; deck(pack, items, at); } else list(packs, pack, items);
+    // Item numbers are per pack: when another pack than the one asked for is here, show its list.
+    const at = !packId || packId === pack.id ? items.findIndex((i) => i.id === itemId) : -1;
+    packId = pack.id;
+    if (at >= 0) { deck(packs, pack, items, at); return; }
+    itemId = null;
+    back.replaceChildren(ico('chevron-left'), ' ', t('lessonBack'));
+    title.className = 'now-title';
+    list(packs, pack, items);
   });
   return stop;
 
@@ -66,23 +82,24 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
     const read = readItems(app.state, pack.id);
     main.append(
       h('p', { class: 'now-age muted small' }, ageLine(app, pack)),
-      ...[oldLine(app, pack)].filter(Boolean),
+      ...[oldLine(app, packs, pack)].filter(Boolean),
+      ...withdrawnRead(pack, app.state).map((w) => h('p', { class: 'now-withdrawn note small' }, t('nowWithdrawn', fmt(app, w.on)), ' ', w.what[app.lang])),
       h('p', { class: 'muted small' }, t('nowProgress', items.filter((i) => read.has(i.id)).length, items.length)),
       h('div', { class: 'now-list' }, items.map((i) => rowCard({
         cls: `now-row${read.has(i.id) ? ' read' : ''}`, icon: read.has(i.id) ? 'circle-check' : 'globe', label: i.title[app.lang],
-        meta: [moduleTitle(app, i.module), read.has(i.id) ? t('nowRead') : null].filter(Boolean).join(' · '),
+        meta: join(moduleTitle(app, i.module), read.has(i.id) ? t('nowRead') : null, i.corrected ? t('nowCorrected', fmt(app, i.corrected.on)) : null),
         onclick: () => app.go('now', { packId: pack.id, itemId: i.id }),
       }))));
     const others = packs.filter((e) => e.id !== pack.id);
     if (others.length) {
       main.append(h('h2', { class: 'now-sub' }, t('nowOthers')), ...others.map((e) => rowCard({
-        cls: 'now-pack', icon: 'calendar', label: t('nowFrom', fmt(app, e.published)), meta: t('nowAge', packAge(e, app.today())),
+        cls: 'now-pack', icon: 'calendar', label: t('nowFrom', fmt(app, e.published)), meta: age(app, e),
         onclick: () => app.go('now', { packId: e.id }),
       })));
     }
   }
 
-  function deck(pack, items, at) {
+  function deck(packs, pack, items, at) {
     main.className = 'screen lesson reel-on now-screen';
     // The pager of the lesson cards, with their one-time hint of the swipe.
     pager = reelPager(app, {
@@ -91,7 +108,7 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
     });
     items.forEach((item, i) => pager.add(card(pack, item, i, items.length)));
     pager.go(at, { instant: true });
-    main.append(h('p', { class: 'now-age muted small' }, ageLine(app, pack)), ...[oldLine(app, pack)].filter(Boolean), pager.el);
+    main.append(h('p', { class: 'now-age muted small' }, ageLine(app, pack)), ...[oldLine(app, packs, pack)].filter(Boolean), pager.el);
     if (typeof pager.el.getBoundingClientRect === 'function' && main.style && typeof main.style.setProperty === 'function') {
       main.style.setProperty('--reel-offset', `${Math.round(pager.el.getBoundingClientRect().top + (window.scrollY || 0) + 16)}px`);
     }
@@ -124,6 +141,7 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
     const fold = (cls, label, ...kids) => h('details', { class: cls }, h('summary', {}, label), ...kids);
     // inside h() a missing part is left out (append() itself would write "null")
     body.append(h('div', { class: 'now-story' },
+      item.corrected ? h('p', { class: 'now-corrected note small' }, `${sentence(t('nowCorrected', fmt(app, item.corrected.on)))}: `, item.corrected.what[lang]) : null,
       h('p', { class: 'now-text' }, item.text[lang]),
       h('p', { class: 'now-care' }, h('b', {}, `${t('nowCare')}: `), item.care[lang]),
       fold('now-background', t('nowBackground'), h('p', {}, item.background[lang])),
@@ -135,7 +153,7 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
       h('p', { class: 'now-sources muted small' }, `${t('nowSource')}: `, item.sources.map((s, k) => {
         const site = nowSite(s.url);
         const label = `${s.name}, ${fmt(app, s.date)}`;
-        return [k ? ' · ' : null, site ? h('a', { href: site.href, target: '_blank', rel: 'noopener noreferrer' }, label) : label, s.tier === 'party' ? ` (${t('nowParty')})` : null];
+        return [k ? ' · ' : null, site ? h('a', { href: site.href, target: '_blank', rel: 'noopener noreferrer' }, label) : label, site && site.tier === 'party' ? ` (${t('nowParty')})` : null];
       })),
       fold('now-why', t('nowWhy'), h('p', {}, item.why[lang]), link),
       helpBlock(app, { id: pack.id }, { id: item.id, teach: [item.text[lang]] }, 0),

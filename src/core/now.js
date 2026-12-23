@@ -24,14 +24,22 @@ export function livePacks(index, today) {
 }
 
 const both = (v) => isObj(v) && typeof v.nl === 'string' && typeof v.en === 'string';
-const shownItem = (i) => isObj(i) && ITEM_ID.test(i.id) && isDay(i.expires) && typeof i.asOf === 'string' && isDay(i.asOf.slice(0, 10))
-  && both(i.title) && both(i.text) && both(i.why) && both(i.care) && both(i.background) && both(i.unknown)
-  && Array.isArray(i.sources) && Array.isArray(i.ask) && i.ask.every((q) => isObj(q) && both(q.q) && both(q.why) && Array.isArray(q.options) && q.options.every(both));
+export const HEDGES = ['confirmed', 'reported', 'estimate', 'forecast'];
+// { on, what }: a correction or a withdrawal
+const changed = (c) => isObj(c) && isDay(c.on) && both(c.what);
+const allOf = (list, ok) => Array.isArray(list) && list.length > 0 && list.every((x) => isObj(x) && ok(x));
+// Everything the card reads is there. The validator refuses more; this only keeps one bad item from taking the screen down.
+const shownItem = (i) => isObj(i) && ITEM_ID.test(i.id) && isDay(i.expires) && typeof i.asOf === 'string' && /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(i.asOf) && isDay(i.asOf.slice(0, 10))
+  && [i.title, i.text, i.why, i.care, i.background, i.unknown].every(both) && HEDGES.includes(i.hedge)
+  && allOf(i.sources, (s) => typeof s.name === 'string' && isDay(s.date))
+  && allOf(i.ask, (q) => both(q.q) && both(q.why) && allOf(q.options, both))
+  && (i.contested !== true || allOf(i.views, (v) => both(v.who) && both(v.view)))
+  && (i.corrected === undefined || changed(i.corrected));
 
 export const visibleItems = (pack, today) => ((pack && Array.isArray(pack.items) ? pack.items : []).filter((i) => shownItem(i) && i.expires >= today));
 
-// Days since the pack was published; never below 0 (a phone clock behind).
-export const packAge = (pack, today) => Math.max(0, days(pack.published, today) || 0);
+// Days since the pack was published; null when the phone's clock stands before that day: then no age is claimed.
+export const packAge = (pack, today) => { const n = days(pack.published, today); return n >= 0 ? n : null; };
 export const isOld = (pack, today) => packAge(pack, today) > OLD_AFTER;
 
 const partsOf = (state, packId) => {
@@ -39,6 +47,11 @@ const partsOf = (state, packId) => {
   return rec && isObj(rec.parts) ? rec.parts : {};
 };
 export const readItems = (state, packId) => new Set(Object.entries(partsOf(state, packId)).filter(([, p]) => validPart(p)).map(([k]) => k));
+// Items taken out of the pack because they were wrong, as far as he read them: he is told once more.
+export function withdrawnRead(pack, state) {
+  const read = readItems(state, pack.id);
+  return (Array.isArray(pack.withdrawn) ? pack.withdrawn : []).filter((w) => changed(w) && read.has(w.id));
+}
 
 // One item read (its questions answered). The first time: recorded, XP as a micro lesson part (15 over the
 // pack) and the streak. A second time, or an id that is not of this pack: the same state object.
@@ -53,9 +66,11 @@ export function applyNowItem(state, { packId, itemId, itemIds }, today, now) {
 }
 
 // ---- Loading on demand ----
-// A failed import is cached by the module map, so a retry asks for a new address (as loadModule does).
+// A module is loaded once per address for as long as the app stays open, and that can be days. The address changes
+// every hour, so a corrected or withdrawn item is gone at the next look (sw.js asks the network first for these
+// files). A failed import is cached as well, so a retry asks for a new address too (as loadModule does).
 let failures = 0;
-const load = (path) => import(`../content/courses/world/now/${path}${failures ? `?retry=${failures}` : ''}`)
+const load = (path) => import(`../content/courses/world/now/${path}?v=${Math.floor(Date.now() / 36e5)}.${failures}`)
   .then((m) => m.default, (err) => { failures += 1; throw err; });
 export const loadNowIndex = () => load('index.js');
 export const loadNowPack = (id) => (PACK_ID.test(id) ? load(`${id.slice(10)}.js`) : Promise.reject(new Error(`pack id ${id}`)));

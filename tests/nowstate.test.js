@@ -2,13 +2,22 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { livePacks, visibleItems, packAge, isOld, readItems, applyNowItem, openNow, loadNowIndex, loadNowPack } from '../src/core/now.js';
+import { livePacks, visibleItems, packAge, isOld, readItems, applyNowItem, openNow, loadNowIndex, loadNowPack, withdrawnRead } from '../src/core/now.js';
 import { defaultState, load, save } from '../src/core/storage.js';
 import { mergeStates, syncable } from '../src/core/sync.js';
 import { mergeStates as oldMerge, syncable as oldSyncable } from './fixtures/pre-world-client/sync.js';
 import { load as oldLoad, save as oldSave } from './fixtures/pre-world-client/storage.js';
 import { samplePack, sampleIndex } from './fixtures/nowpack-sample.js';
 import { mem } from './fixtures/perf-gen.js';
+import * as course from '../src/core/course.js';
+import { MODULES } from '../src/content/courses/index.js';
+import { settleParts } from '../src/core/micro.js';
+import { newBadges } from '../src/core/badges.js';
+import { newLookBacks } from '../src/core/lookback.js';
+import { backfillFlair } from '../src/core/flair.js';
+import { standing } from '../src/ui/standing.js';
+
+const newMedals = (x) => { const b = backfillFlair(x, NOW).state; return [b.titles, b.courses.world.medals, b.courses.world.title]; };
 
 const today = '2026-12-28';
 const NOW = Date.parse('2026-12-28T12:00:00Z');
@@ -42,7 +51,6 @@ test('a pack says how old it is, and past a week it is old', () => {
   assert.equal(packAge(p, '2027-01-04'), 7);
   assert.equal(isOld(p, '2027-01-04'), false);
   assert.equal(isOld(p, '2027-01-05'), true);
-  assert.equal(packAge(p, '2026-12-01'), 0, 'a clock behind never gives a negative age');
 });
 
 test('reading an item stores its pack and item id only, gives XP as a micro part and keeps the streak', () => {
@@ -126,4 +134,44 @@ test('packs load on demand only: nothing the first screen imports names a pack o
   assert.ok(!/^import .*world\/now/m.test(src));
   assert.deepEqual(await loadNowIndex(), (await import('../src/content/courses/world/now/index.js')).default);
   await assert.rejects(loadNowPack('../../x'), /pack id/);
+});
+
+// ---- Review of 23 December ----
+test('a broken item never takes the screen down: it is left out', () => {
+  const broken = [(i) => { i.sources = [null]; }, (i) => { i.sources = [{ url: 'https://nos.nl/a', date: '2026-12-24' }]; }, (i) => { i.sources[0].date = 'x'; },
+    (i) => { i.ask = []; }, (i) => { i.ask[0].options = []; }, (i) => { i.contested = true; i.views = [null]; }, (i) => { i.contested = true; i.views = [{ who: { nl: 'x' } }]; },
+    (i) => { i.hedge = 'constructor'; }, (i) => { i.asOf = '2026-12-24Tx'; }, (i) => { i.corrected = { on: 'x' }; }];
+  for (const b of broken) {
+    const p = samplePack();
+    b(p.items[0]);
+    assert.deepEqual(visibleItems(p, today).map((i) => i.id), ids.slice(1), String(b));
+  }
+});
+
+test('reading every pack changes nothing that counts lessons: next lesson, resume, standing, medals, tests, reviews', () => {
+  let s = defaultState();
+  for (const day of ['d20261221', 'd20261228']) for (const id of ids) s = applyNowItem(s, { packId: `world.now.${day}`, itemId: id, itemIds: ids }, today, NOW).state;
+  const fresh = defaultState();
+  const seen = (x) => ({
+    next: course.nextCourseLesson(x, 'world'), resume: course.resumeLesson(x, 'world'), recommended: course.recommendedModule(x, 'world'), worked: course.lastWorkedIn(x, 'world'),
+    due: course.dueWaiting(x, 'world', 'nl', today), pick: course.courseTodayPick(x, 'world', 'nl', today), done: MODULES.map((m) => course.levelsDone(x, m)),
+    medals: newMedals(x), badges: newBadges(x, NOW), look: newLookBacks(x), standing: standing(x, 'world'), summary: course.courseSummary(x, 'world', 'nl', today),
+  });
+  assert.deepEqual(seen(s), seen(fresh));
+  assert.equal(settleParts(s, MODULES), s);
+});
+
+test('a phone clock that runs behind never says the pack came out today', () => {
+  assert.equal(packAge(samplePack(), '2026-12-27'), null);
+  assert.equal(packAge(samplePack(), today), 0);
+  assert.equal(isOld(samplePack(), '2026-12-27'), false);
+});
+
+test('withdrawn: only what he read, and only well-formed entries', () => {
+  const p = samplePack();
+  const what = { nl: 'De bron trok het in.', en: 'The source withdrew it.' };
+  p.withdrawn = [{ id: 'i9', on: today, what }, { id: 'i10', on: today, what }, { id: 'i11', on: 'x', what }, null];
+  const s = { courses: { world: { lessons: { [PACK]: { parts: { i9: { ts: 1, ok: true }, i11: { ts: 1, ok: true } } } } } } };
+  assert.deepEqual(withdrawnRead(p, s).map((w) => w.id), ['i9']);
+  assert.deepEqual(withdrawnRead({ ...p, withdrawn: 'x' }, s), []);
 });

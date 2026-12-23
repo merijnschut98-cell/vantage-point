@@ -2,6 +2,7 @@
 // Returns a list of problems; empty means fine. Pure.
 import { MODULES } from './index.js';
 import { nowSite } from './nowsources.js';
+import { HEDGES } from '../../core/now.js';
 
 export const NOW_LIMITS = {
   items: [8, 12], modules: 4, unlinked: 3, perPlace: 3, perPlaceNl: 5, packs: 6, staleDays: 21, maxDays: 84, titleChars: 48,
@@ -28,7 +29,6 @@ const FIRST_PERSON = {
   en: /(?<![\p{L}])([Ww]e|I|[Mm]e|[Mm]y|us|Us|[Oo]urs?)(?![\p{L}])/u,
 };
 const unquoted = (s) => s.replace(/"[^"]*"|“[^”]*”/g, ' ');
-const HEDGES = ['confirmed', 'reported', 'estimate', 'forecast'];
 // Words that judge. Not in the app's own voice; in the running text only inside a quote. Exactly these forms.
 const LOADED = /(?<![\p{L}])(radicaal|radicale|radical|populist(?:isch|ische)?|extremist(?:isch|ische|en|s)?|gematigde?|moderates?|extreemrechtse?|extreemlinkse?|far-right|far-left)(?![\p{L}])/iu;
 
