@@ -40,7 +40,7 @@ export default {
           simpler: ['Het is als een afspraak maken: wie, wat, wanneer en waarover. Mist er één, dan komt er niemand op het goede moment.'],
           example: {
             kind: 'worked',
-            text: 'Verzonnen voorbeeld. Een planner bij een netbeheerder zegt: “Ik wil een dashboard van onze klussen.” Jij vraagt wat hij ermee beslist. Hij antwoordt: op maandag kies ik welke late klussen deze week voorrang krijgen.\n\nDe besluitzin, deel voor deel. Wie: de planner. Beslist wat: welke late klus voorrang krijgt. Welk overleg: het maandagoverleg. Welk cijfer: dagen te laat per klus.',
+            text: 'Verzonnen voorbeeld. Een planner bij een netbeheerder zegt: “Ik wil een dashboard van onze klussen.” Jij vraagt wat hij ermee beslist. Hij antwoordt: op maandag kies ik welke late klussen deze week voorrang krijgen.\n\nDe besluitzin, deel voor deel.\n• Wie: de planner.\n• Beslist wat: welke late klus voorrang krijgt.\n• Welk overleg: het maandagoverleg.\n• Welk cijfer: dagen te laat per klus.',
           },
           pictures: [
             {
@@ -54,7 +54,7 @@ export default {
           id: 'uses',
           title: 'Kijken, uitzoeken, opzoeken',
           teach: [
-            'Mensen gebruiken cijfers op drie manieren. Kijken: loopt het zoals bedoeld? Kort, op een vast moment. Uitzoeken: waarom loopt het zo? Je klikt door of vraagt meer gegevens, over één vraag. Opzoeken: hoe staat het met dit ene ding? Een lijst of tabel.\n\nEen dashboard is vooral om te kijken. Uitzoeken en opzoeken hebben vaak een eigen scherm of rapport nodig.\n\nDe planner kijkt op maandag naar zijn late klussen. Wil hij weten waarom een klus te laat is, dan is dat uitzoeken. Eén klantafspraak nakijken is opzoeken.',
+            'Mensen gebruiken cijfers op drie manieren.\nKijken: loopt het zoals bedoeld? Kort, op een vast moment.\nUitzoeken: waarom loopt het zo? Je klikt door of vraagt meer gegevens, over één vraag.\nOpzoeken: hoe staat het met dit ene ding? Een lijst of tabel.\n\nEen dashboard is vooral om te kijken. Uitzoeken en opzoeken hebben vaak een eigen scherm of rapport nodig.\n\nDe planner kijkt op maandag naar zijn late klussen. Wil hij weten waarom een klus te laat is, dan is dat uitzoeken. Eén klantafspraak nakijken is opzoeken.',
           ],
           why: ['Elk gebruik vraagt een ander detail. Alles op één scherm maakt kijken traag en zoeken lastig.'],
           simpler: ['Denk aan je bankzaken. Een blik op het saldo, uitpluizen waar het geld bleef, en één betaling terugvinden zijn drie verschillende dingen.'],
@@ -249,7 +249,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Verzonnen voorbeeld. De teamleider onderhoud van een onderdelenfabrikant wil “alles van de werkorders”. Je vraagt naar zijn laatste besluit: welke machine krijgt morgen een monteur?\n\nBesluit: een monteur toewijzen. Vraag: welke machines stonden deze week het langst stil? Cijfer: uren stilstand per machine deze week. Schets op papier: een lijst met vier machines en verzonnen uren.\n\nProef met de lezer: “Wat zou je nu doen?” Hij zegt: “Eerst vragen of er onderdelen zijn.” Je zet “onderdelen aanwezig: ja of nee” naast elke machine en vraagt het opnieuw. Nu wijst hij een machine aan.',
+            text: 'Verzonnen voorbeeld. De teamleider onderhoud van een onderdelenfabrikant wil “alles van de werkorders”. Je vraagt naar zijn laatste besluit: welke machine krijgt morgen een monteur?\n• Besluit: een monteur toewijzen.\n• Vraag: welke machines stonden deze week het langst stil?\n• Cijfer: uren stilstand per machine deze week.\n• Schets op papier: een lijst met vier machines en verzonnen uren.\n\nProef met de lezer: “Wat zou je nu doen?” Hij zegt: “Eerst vragen of er onderdelen zijn.” Je zet “onderdelen aanwezig: ja of nee” naast elke machine en vraagt het opnieuw. Nu wijst hij een machine aan.',
           },
           ask: ['r5', 'c0', 'c1'],
         },
@@ -409,7 +409,7 @@ export default {
           id: 'kinds',
           title: 'Dashboard, melding of rapport',
           teach: [
-            'Stel per cijfer drie vragen, van boven naar beneden. Bij een ja stop je; bij een nee ga je naar de volgende vraag.\n\nMoet iemand nu iets doen met dit cijfer? Ja: melding, aan één persoon (“Alerts zonder alertmoeheid”). Hangt het besluit van dit overleg eraan? Ja: eerste scherm. Gebruikt iemand het om iets uit te zoeken? Ja: een klik dieper, zoals een grafiek met grenzen. Drie keer nee: rapport, om later op te zoeken of vast te leggen.',
+            'Stel per cijfer drie vragen, van boven naar beneden. Bij een ja stop je; bij een nee ga je naar de volgende vraag.\n• Moet iemand nu iets doen met dit cijfer? Ja: melding, aan één persoon (“Alerts zonder alertmoeheid”).\n• Hangt het besluit van dit overleg eraan? Ja: eerste scherm.\n• Gebruikt iemand het om iets uit te zoeken? Ja: een klik dieper, zoals een grafiek met grenzen.\n• Drie keer nee: rapport, om later op te zoeken of vast te leggen.',
           ],
           why: ['Een melding onderbreekt iemand, dus die verdient alleen wat niet kan wachten. De rest heeft een rustiger plek.'],
           simpler: ['Een brandalarm, het prikbord in de gang en een map in de kast: alle drie geven informatie, maar niet met dezelfde haast.'],
@@ -444,7 +444,7 @@ export default {
             kind: 'faded',
             text: 'Verzonnen voorbeeld. Het team aansluitingen van een netbeheerder. De teamleider verdeelt elke ochtend de monteurs. De regiomanager besluit eens per maand over extra mensen. Op de wensenlijst staan: afspraken van vandaag zonder monteur, wachttijd per aanvraag, het aantal aanvragen per maand, redenen van uitstel en de gegevens van één klant.',
             ask: 'Wat zet je waar, voor wie, en hoe vers?',
-            reveal: 'Teamleider, eerste scherm: afspraken zonder monteur en de langst wachtende aanvragen, bijgewerkt vóór het ochtendoverleg. Een klik dieper: redenen van uitstel. Klantgegevens: opzoeken in het aanvraagsysteem. Regiomanager: een eigen maandweergave met aanvragen per maand en wachttijd, uit dezelfde bron. Een melding is alleen zinvol als een afspraak van vandaag nog geen monteur heeft en iemand dat nu kan oplossen.',
+            reveal: '• Teamleider, eerste scherm: afspraken zonder monteur en de langst wachtende aanvragen, bijgewerkt vóór het ochtendoverleg. Een klik dieper: redenen van uitstel. Klantgegevens: opzoeken in het aanvraagsysteem.\n• Regiomanager: een eigen maandweergave met aanvragen per maand en wachttijd, uit dezelfde bron.\nEen melding is alleen zinvol als een afspraak van vandaag nog geen monteur heeft en iemand dat nu kan oplossen.',
           },
         },
       ],
@@ -575,7 +575,7 @@ export default {
           id: 'seen',
           title: 'Wie wordt zichtbaar?',
           teach: [
-            'Let op de zichtbaarheid: wie komt er op het scherm, wie ziet dat en wat kan de kijker ermee doen? Weten de mensen dit? Cijfers per persoon zetten iemand snel te kijk. Ook zonder naam kan iemand herkenbaar zijn. Vaak is een cijfer per team genoeg. Betrek de mensen die erop komen, voor je bouwt.\n\nWordt een cijfer een doel, dan gaan mensen het bespelen (meer in de module Gedrag en prikkels). Over teamcijfers voor de directie gaat ook “Sturen met DORA zonder de meting kapot te maken”.',
+            'Let op de zichtbaarheid: wie komt er op het scherm, wie ziet dat en wat kan de kijker ermee doen? Weten de mensen dit? Cijfers per persoon zetten iemand snel te kijk. Ook zonder naam kan iemand herkenbaar zijn. Vaak is een cijfer per team genoeg. Betrek de mensen die erop komen, voor je bouwt.\n\nWordt een cijfer een doel, dan gaan mensen het bespelen (dat hoort bij de module Gedrag en prikkels). Over teamcijfers voor de directie gaat ook “Sturen met DORA zonder de meting kapot te maken”.',
             'Heeft een Nederlands bedrijf een ondernemingsraad, dan heeft die meestal instemmingsrecht bij een regeling voor systemen waarmee je aanwezigheid, gedrag of prestaties van medewerkers kunt volgen (Wet op de ondernemingsraden, artikel 27). Het telt ook als volgen niet de bedoeling is. Gaat een cijfer over een herkenbare persoon, dan gelden ook de privacyregels. Beoordeel dit niet zelf: leg het voor aan je projectleider, vóór er iets wordt gebouwd.',
           ],
           why: [

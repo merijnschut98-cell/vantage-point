@@ -80,7 +80,7 @@ export default {
           title: 'Normal or not',
           teach: [
             'On a good board you see at a glance what is normal and what is not. Normal: things run as agreed. Abnormal: the plan was missed, something is missing or something is dangerous.\n\nTeams often colour this green and red. Add a word or a sign, because not everyone can tell those two colours apart.',
-            'Red only says it is not according to plan. It does not say why, and not that someone did something wrong.\n\nDanger is separate. If someone could get hurt, you go straight to the supervisor on the floor, even when the whole board is green. What you write at a red is in “A performance board that steers”. The colours of a project are in “Honest status”, the order of a daily start in the module Rhythm and reviews.',
+            'Red only says it is not according to plan. It does not say why, and not that someone did something wrong.\n\nDanger is separate. If someone could get hurt, you go straight to the supervisor on the floor, even when the whole board is green. What you write at a red is in “A performance board that steers”. The colours of a project are in “Honest status”. The order of a daily start belongs to the module Rhythm and reviews.',
           ],
           why: [
             'A team has little time at the board. What is off has to stand out by itself, so that the talk goes there.',
@@ -254,7 +254,7 @@ export default {
           title: 'Every red: action or note',
           teach: [
             'Each day is marked red or green against the target. The rule that makes it work: every red has an action or a note next to it.\n\nAnything serious, such as a safety incident, is always looked into, red or not.\n\nMissed hour or day: write the reason next to it; if it keeps coming back, it becomes an action with an owner. Limits and signals are in “Where do you set the action line?” and “Signals and noise in the review”.',
-            'Weekly or monthly KPI: action line crossed, do what was agreed. Otherwise: is there a signal? Yes: check the count, then find the cause. No: note “within normal variation, no action this week” (or: this month). No chart with limits yet, or fewer than about ten points: “too early to tell”, with who arranges the chart and when you look again. Level not good enough, signal or not: improvement project.',
+            'Weekly or monthly KPI:\n• Action line crossed, do what was agreed.\n• Otherwise: is there a signal? Yes: check the count, then find the cause. No: note “within normal variation, no action this week” (or: this month).\n• No chart with limits yet, or fewer than about ten points: “too early to tell”, with who arranges the chart and when you look again.\n• Level not good enough, signal or not: improvement project.',
           ],
           why: [
             'You still know a reason when it has just happened, and someone can still help. A week later it is guesswork.',
@@ -298,7 +298,7 @@ export default {
           title: 'Leaders who follow up',
           teach: [
             'Mann names four elements of lean management: leader standard work, visual controls, daily accountability and leadership discipline. The board is a visual control: it shows normal against abnormal at a glance. On its own it is wallpaper; it works only if leaders look at it at fixed times and follow up the actions.\n\nThe other elements are in Land (Leader standard work and the gemba walk).',
-            'In practice it looks like this. Leader standard work: the manager has a fixed round. Daily accountability: whoever has an action says where it stands. Discipline: the round happens when it is busy too.\n\nAt the board the manager asks about the work and the actions, not about who got it wrong.',
+            'In practice it looks like this.\n• Leader standard work: the manager has a fixed round.\n• Daily accountability: whoever has an action says where it stands.\n• Discipline: the round happens when it is busy too.\n\nAt the board the manager asks about the work and the actions, not about who got it wrong.',
           ],
           why: [
             'A team stops writing things down if nothing happens with the reasons. Following up shows that filling in is worth it.',
@@ -314,7 +314,7 @@ export default {
           id: 'wrong',
           title: 'What goes wrong',
           teach: [
-            'What goes wrong: a board updated by an office clerk for visitors; yesterday’s data from the system; twenty-five charts nobody can read from two metres; red days that stay red for weeks without a note.\n\nA ranking with names belongs on this list too: then the board is about people instead of about the work, and nobody is keen to write an honest reason any more. See also “When the scoreboard turns into blame”.',
+            'What goes wrong:\n• A board updated by an office clerk for visitors\n• Yesterday’s data from the system\n• Twenty-five charts nobody can read from two metres\n• Red days that stay red for weeks without a note.\n\nA ranking with names belongs on this list too: then the board is about people instead of about the work, and nobody is keen to write an honest reason any more. See also “When the scoreboard turns into blame”.',
             'A sharp question to ask at the board: “What changed on the floor because of what was on this board yesterday?”',
           ],
           why: [
@@ -588,7 +588,7 @@ export default {
           id: 'repair',
           title: 'Repair or stop',
           teach: [
-            'There are three ways out. Repair: the decision still exists, but a fixed moment or an owner is missing. Shrink: a few numbers are needed, the rest are not. Stop: nobody decides anything with it any more.\n\nYou do not choose that alone. The team and its team lead decide. You bring what you saw, together with your project lead. For a dashboard that can go, see “Whose dashboard is it?”.',
+            'There are three ways out.\n• Repair: the decision still exists, but a fixed moment or an owner is missing.\n• Shrink: a few numbers are needed, the rest are not.\n• Stop: nobody decides anything with it any more.\n\nYou do not choose that alone. The team and its team lead decide. You bring what you saw, together with your project lead. For a dashboard that can go, see “Whose dashboard is it?”.',
           ],
           why: [
             'They do the work and have to carry on with it. A board removed or done up from outside is once again not theirs.',

@@ -80,7 +80,7 @@ export default {
           title: 'Normaal of niet',
           teach: [
             'Op een goed bord zie je in één oogopslag wat normaal is en wat niet. Normaal: het loopt zoals afgesproken. Afwijkend: het plan is niet gehaald, er ontbreekt iets of iets is gevaarlijk.\n\nTeams kleuren dat vaak groen en rood. Zet er een woord of teken bij, want niet iedereen ziet die twee kleuren goed uit elkaar.',
-            'Rood zegt alleen dat het niet volgens plan is. Het zegt niet waardoor, en ook niet dat iemand iets fout deed.\n\nGevaar staat hier los van. Kan er iemand gewond raken, dan ga je meteen naar de leidinggevende op de vloer, ook als het hele bord groen is. Wat je bij rood opschrijft, leer je in “Een prestatiebord dat stuurt”. De kleuren van een project staan in “Eerlijke status”, de volgorde van een dagstart in de module Ritme en overleg.',
+            'Rood zegt alleen dat het niet volgens plan is. Het zegt niet waardoor, en ook niet dat iemand iets fout deed.\n\nGevaar staat hier los van. Kan er iemand gewond raken, dan ga je meteen naar de leidinggevende op de vloer, ook als het hele bord groen is. Wat je bij rood opschrijft, leer je in “Een prestatiebord dat stuurt”. De kleuren van een project staan in “Eerlijke status”. De volgorde van een dagstart hoort bij de module Ritme en overleg.',
           ],
           why: [
             'Een team heeft weinig tijd aan het bord. Wat afwijkt moet vanzelf opvallen, zodat het gesprek daarheen gaat.',
@@ -260,7 +260,7 @@ export default {
           title: 'Elk rood: actie of notitie',
           teach: [
             'Elke dag wordt rood of groen gekleurd tegenover het doel. De regel die het laat werken: bij elk rood staat een actie of een notitie.\n\nIets ernstigs, zoals een veiligheidsincident, wordt altijd uitgezocht, rood of niet.\n\nGemist uur of gemiste dag: schrijf de reden erbij; komt die steeds terug, dan wordt het een actie met een eigenaar. Grenzen en signalen leer je in “Waar leg je de actiegrens?” en “Signaal en ruis in het overleg”.',
-            'Week- of maandcijfer: is de actiegrens overschreden, doe dan wat is afgesproken. Anders: is er een signaal? Ja: controleer de telling, zoek dan de oorzaak. Nee: noteer “binnen de gewone schommeling, deze week geen actie” (of: deze maand). Nog geen grafiek met grenzen of minder dan ongeveer tien punten: “nog te vroeg om te zeggen”, met wie de grafiek regelt en wanneer je weer kijkt. Niveau niet goed genoeg, signaal of niet: verbeterproject.',
+            'Week- of maandcijfer:\n• Is de actiegrens overschreden, doe dan wat is afgesproken.\n• Anders: is er een signaal? Ja: controleer de telling, zoek dan de oorzaak. Nee: noteer “binnen de gewone schommeling, deze week geen actie” (of: deze maand).\n• Nog geen grafiek met grenzen of minder dan ongeveer tien punten: “nog te vroeg om te zeggen”, met wie de grafiek regelt en wanneer je weer kijkt.\n• Niveau niet goed genoeg, signaal of niet: verbeterproject.',
           ],
           why: [
             'Een reden weet je nog als het net gebeurd is, en dan kan iemand nog helpen. Een week later is het gokken.',
@@ -304,7 +304,7 @@ export default {
           title: 'Leiders die opvolgen',
           teach: [
             'Mann noemt vier elementen van lean management: leiderstandaardwerk, visuele sturing, dagelijkse verantwoording en discipline van leidinggevenden. Het bord is visuele sturing (visual control): het laat in één oogopslag normaal tegenover afwijkend zien. Op zichzelf is het behang; het werkt alleen als leidinggevenden er op vaste tijden naar kijken en de acties opvolgen.\n\nDe andere elementen staan in Landen (Leiderstandaardwerk en de gembawalk).',
-            'In de praktijk ziet dat er zo uit. Leiderstandaardwerk: de chef heeft een vaste ronde. Dagelijkse verantwoording: wie een actie heeft, zegt hoe het staat. Discipline: de ronde gaat ook door als het druk is.\n\nBij het bord vraagt de chef naar het werk en de acties, niet naar wie het fout deed.',
+            'In de praktijk ziet dat er zo uit.\n• Leiderstandaardwerk: de chef heeft een vaste ronde.\n• Dagelijkse verantwoording: wie een actie heeft, zegt hoe het staat.\n• Discipline: de ronde gaat ook door als het druk is.\n\nBij het bord vraagt de chef naar het werk en de acties, niet naar wie het fout deed.',
           ],
           why: [
             'Het team stopt met opschrijven als er niets met de redenen gebeurt. Opvolgen laat zien dat invullen zin heeft.',
@@ -320,7 +320,7 @@ export default {
           id: 'wrong',
           title: 'Wat misgaat',
           teach: [
-            'Wat misgaat: een bord dat een kantoormedewerker bijwerkt voor bezoekers; data van gisteren uit het systeem; vijfentwintig grafieken die niemand op twee meter kan lezen; rode dagen die wekenlang rood blijven zonder notitie.\n\nOok een ranglijst met namen hoort hierbij: dan gaat het bord over mensen in plaats van over het werk, en schrijft niemand nog graag een eerlijke reden op. Zie ook “Als het bord een schandpaal wordt”.',
+            'Wat misgaat:\n• Een bord dat een kantoormedewerker bijwerkt voor bezoekers\n• Data van gisteren uit het systeem\n• Vijfentwintig grafieken die niemand op twee meter kan lezen\n• Rode dagen die wekenlang rood blijven zonder notitie.\n\nOok een ranglijst met namen hoort hierbij: dan gaat het bord over mensen in plaats van over het werk, en schrijft niemand nog graag een eerlijke reden op. Zie ook “Als het bord een schandpaal wordt”.',
             'Een scherpe vraag voor bij het bord: “Wat is er op de vloer veranderd door wat hier gisteren op het bord stond?”',
           ],
           why: [
@@ -592,7 +592,7 @@ export default {
           id: 'repair',
           title: 'Repareren of stoppen',
           teach: [
-            'Er zijn drie uitwegen. Repareren: het besluit bestaat nog, maar er mist een vast moment of een eigenaar. Kleiner maken: een paar cijfers zijn nodig, de rest niet. Stoppen: niemand beslist er nog iets mee.\n\nDat kies je niet alleen. Het team en zijn teamleider beslissen. Jij brengt wat je zag, samen met je projectleider. Voor een dashboard dat weg kan, zie “Van wie is dit dashboard?”.',
+            'Er zijn drie uitwegen.\n• Repareren: het besluit bestaat nog, maar er mist een vast moment of een eigenaar.\n• Kleiner maken: een paar cijfers zijn nodig, de rest niet.\n• Stoppen: niemand beslist er nog iets mee.\n\nDat kies je niet alleen. Het team en zijn teamleider beslissen. Jij brengt wat je zag, samen met je projectleider. Voor een dashboard dat weg kan, zie “Van wie is dit dashboard?”.',
           ],
           why: [
             'Zij doen het werk en moeten ermee verder. Een bord dat van buiten is weggehaald of opgeknapt, is weer niet van hen.',

@@ -40,7 +40,7 @@ export default {
           simpler: ['It is like making an appointment: who, what, when and about what. Leave one out and nobody turns up at the right moment.'],
           example: {
             kind: 'worked',
-            text: 'Made-up example. A planner at a grid operator says: “I want a dashboard of our jobs.” You ask what he decides with it. He answers: on Monday I choose which late jobs get priority this week.\n\nThe decision sentence, part by part. Who: the planner. Decides what: which late job gets priority. Which meeting: the Monday meeting. Which number: days late per job.',
+            text: 'Made-up example. A planner at a grid operator says: “I want a dashboard of our jobs.” You ask what he decides with it. He answers: on Monday I choose which late jobs get priority this week.\n\nThe decision sentence, part by part.\n• Who: the planner.\n• Decides what: which late job gets priority.\n• Which meeting: the Monday meeting.\n• Which number: days late per job.',
           },
           pictures: [
             {
@@ -54,7 +54,7 @@ export default {
           id: 'uses',
           title: 'Watching, finding out, looking up',
           teach: [
-            'People use numbers in three ways. Watching: is it going as intended? Short, at a set moment. Finding out: why is it going this way? You click through or ask for more data, about one question. Looking up: where does this one thing stand? A list or a table.\n\nA dashboard is mainly for watching. Finding out and looking up often need their own screen or report.\n\nOn Monday the planner watches his late jobs. Asking why one is late is finding out. Checking one customer’s appointment is looking up.',
+            'People use numbers in three ways.\nWatching: is it going as intended? Short, at a set moment.\nFinding out: why is it going this way? You click through or ask for more data, about one question.\nLooking up: where does this one thing stand? A list or a table.\n\nA dashboard is mainly for watching. Finding out and looking up often need their own screen or report.\n\nOn Monday the planner watches his late jobs. Asking why one is late is finding out. Checking one customer’s appointment is looking up.',
           ],
           why: ['Each use needs a different level of detail. Everything on one screen makes watching slow and searching hard.'],
           simpler: ['Think of your bank account. A glance at the balance, working out where the money went and finding one payment are three different things.'],
@@ -249,7 +249,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Made-up example. The maintenance team lead at a parts manufacturer wants “everything about the work orders”. You ask about his last decision: which machine gets a mechanic tomorrow?\n\nDecision: assign a mechanic. Question: which machines were down longest this week? Number: hours of downtime per machine this week. Sketch on paper: a list of four machines with made-up hours.\n\nTest with the reader: “What would you do now?” He says: “First ask whether there are parts.” You add “parts available: yes or no” next to each machine and ask again. Now he points at a machine.',
+            text: 'Made-up example. The maintenance team lead at a parts manufacturer wants “everything about the work orders”. You ask about his last decision: which machine gets a mechanic tomorrow?\n• Decision: assign a mechanic.\n• Question: which machines were down longest this week?\n• Number: hours of downtime per machine this week.\n• Sketch on paper: a list of four machines with made-up hours.\n\nTest with the reader: “What would you do now?” He says: “First ask whether there are parts.” You add “parts available: yes or no” next to each machine and ask again. Now he points at a machine.',
           },
           ask: ['r5', 'c0', 'c1'],
         },
@@ -409,7 +409,7 @@ export default {
           id: 'kinds',
           title: 'Dashboard, alert or report',
           teach: [
-            'Ask three questions about each number, from top to bottom. At a yes you stop; at a no you go to the next question.\n\nMust someone act on this number now? Yes: alert, to one person (“Alerts without alert fatigue”). Does the decision of this meeting hang on it? Yes: first screen. Does anyone use it to find something out? Yes: a click deeper, such as a chart with limits. Three times no: report, to look up later or to record.',
+            'Ask three questions about each number, from top to bottom. At a yes you stop; at a no you go to the next question.\n• Must someone act on this number now? Yes: alert, to one person (“Alerts without alert fatigue”).\n• Does the decision of this meeting hang on it? Yes: first screen.\n• Does anyone use it to find something out? Yes: a click deeper, such as a chart with limits.\n• Three times no: report, to look up later or to record.',
           ],
           why: ['An alert interrupts a person, so it is only for what cannot wait. The rest has a calmer place.'],
           simpler: ['A fire alarm, the notice board in the hall and a folder in the cupboard: all three inform, but not with the same hurry.'],
@@ -444,7 +444,7 @@ export default {
             kind: 'faded',
             text: 'Made-up example. The connections team of a grid operator. The team lead shares out mechanics every morning. The regional manager decides once a month about extra staff. The wish list holds: today’s appointments without a mechanic, waiting time per request, the number of requests per month, reasons for delay and the details of one customer.',
             ask: 'What goes where, for whom, and how fresh?',
-            reveal: 'Team lead, first screen: appointments without a mechanic and the longest waiting requests, updated before the morning meeting. A click deeper: reasons for delay. Customer details: look them up in the request system. Regional manager: a monthly view of his own with requests per month and waiting time, from the same source. An alert only makes sense if an appointment today still has no mechanic and someone can fix that now.',
+            reveal: '• Team lead, first screen: appointments without a mechanic and the longest waiting requests, updated before the morning meeting. A click deeper: reasons for delay. Customer details: look them up in the request system.\n• Regional manager: a monthly view of his own with requests per month and waiting time, from the same source.\nAn alert only makes sense if an appointment today still has no mechanic and someone can fix that now.',
           },
         },
       ],
@@ -575,7 +575,7 @@ export default {
           id: 'seen',
           title: 'Who becomes visible?',
           teach: [
-            'Check visibility: who appears on the screen, who sees it and what can the viewer do with it? Do the people know? Numbers per person quickly put someone on display. People can be recognisable without a name too. A number per team is often enough. Involve the people who appear on it, before you build.\n\nWhen a number becomes a target, people start to game it (more in the module Behaviour and incentives). Team numbers shown to senior management also come up in “Steering with DORA without breaking the measure”.',
+            'Check visibility: who appears on the screen, who sees it and what can the viewer do with it? Do the people know? Numbers per person quickly put someone on display. People can be recognisable without a name too. A number per team is often enough. Involve the people who appear on it, before you build.\n\nWhen a number becomes a target, people start to game it (part of the module Behaviour and incentives). Team numbers shown to senior management also come up in “Steering with DORA without breaking the measure”.',
             'Where a Dutch company has a works council, the council usually has a right of consent over arrangements for systems that can be used to follow employees’ attendance, behaviour or performance (Works Councils Act, article 27). That counts even if following people is not the aim. If a number is about a recognisable person, privacy rules apply as well. Do not judge this yourself: put it to your project lead before anything is built.',
           ],
           why: [
