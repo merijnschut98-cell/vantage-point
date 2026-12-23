@@ -58,7 +58,7 @@ const NOW = new Date(2026, 10, 2, 9).getTime();
 
 test('start screen: one card per subject in a fixed order, each with its next step and a reason', () => {
   const cards = startCards(defaultState(), TODAY, nl, 'nl', NOW);
-  assert.deepEqual(cards.map((c) => c.subject), ['speak', 'eng', 'pm']);
+  assert.deepEqual(cards.map((c) => c.subject), ['speak', 'eng', 'pm', 'perf']);
   assert.equal(cards[0].reason, 'fresh');
   assert.ok(cards[0].drill, 'speaking card names a drill');
   assert.equal(cards[1].reason, 'lesson');
@@ -71,11 +71,11 @@ test('start screen: one card per subject in a fixed order, each with its next st
 
 test('start screen: exactly one card is suggested, the first subject not yet practised today', () => {
   const fresh = startCards(defaultState(), TODAY, nl, 'nl', NOW);
-  assert.deepEqual(fresh.map((c) => c.suggested), [true, false, false]);
+  assert.deepEqual(fresh.map((c) => c.suggested), [true, false, false, false]);
   const spoke = { ...defaultState(), history: [{ ts: NOW - 3600000, drill: 'minute', rating: 3, lang: 'nl', promptId: 'x:y', metrics: { words: 50, fillerRate: 2 } }] };
   const a = startCards(spoke, TODAY, nl, 'nl', NOW);
-  assert.deepEqual(a.map((c) => [c.done, c.suggested]), [[true, false], [false, true], [false, false]]);
-  const all = { ...spoke, courses: { eng: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] }, pm: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] } } };
+  assert.deepEqual(a.map((c) => [c.done, c.suggested]), [[true, false], [false, true], [false, false], [false, false]]);
+  const all = { ...spoke, courses: { eng: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] }, pm: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] }, perf: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] } } };
   const b = startCards(all, TODAY, nl, 'nl', NOW);
   assert.ok(b.every((c) => c.done));
   assert.equal(b.filter((c) => c.suggested).length, 1, 'still one suggestion when everything is done');

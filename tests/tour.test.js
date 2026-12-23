@@ -11,9 +11,9 @@ installFakeDom();
 const { tourModel, FEATURED_FILM } = await import('../src/core/tour.js');
 const manifest = JSON.parse(readFileSync(new URL('../src/content/courses/films/manifest.json', import.meta.url), 'utf8'));
 
-test('tourModel: the three subjects in order, counts computed from the data', () => {
+test('tourModel: the four subjects in order, counts computed from the data', () => {
   const m = tourModel(manifest);
-  assert.deepEqual(m.map((s) => s.id), ['speak', 'eng', 'pm']);
+  assert.deepEqual(m.map((s) => s.id), ['speak', 'eng', 'pm', 'perf']);
   for (const id of ['eng', 'pm']) {
     const s = m.find((x) => x.id === id);
     const mods = MODULES.filter((x) => x.subject === id);
@@ -23,6 +23,12 @@ test('tourModel: the three subjects in order, counts computed from the data', ()
     assert.equal(s.hasMap, true);
     assert.ok(MODULES.find((x) => x.id === s.firstModule && x.subject === id));
   }
+  // Prestaties: eight places, no map until wiring F3.
+  const perf = m.find((x) => x.id === 'perf');
+  assert.equal(perf.modules, 8);
+  assert.equal(perf.lessons, MODULES.filter((x) => x.subject === 'perf').reduce((n, x) => n + x.lessons.length, 0));
+  assert.equal(perf.films, 0);
+  assert.equal(perf.firstModule, 'perf.goals');
   const speak = m[0];
   assert.equal(speak.drills, DRILLS.length);
   assert.equal(speak.hasMap, false);
