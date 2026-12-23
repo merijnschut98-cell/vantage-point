@@ -6,7 +6,7 @@ import { THEMES } from '../core/storage.js';
 import { checkKey } from '../core/claude.js';
 import { parseBackup } from '../core/storage.js';
 import { navBar } from './home.js';
-import { versionName } from '../core/version.js';
+import { VERSION, offlineState } from '../core/version.js';
 import { planPicker } from './plan.js';
 import { recordings } from '../core/recordings.js';
 import { isAndroid, deviceTrackInput } from '../core/micshare.js';
@@ -112,9 +112,6 @@ export function renderSettings(app, _params, root) {
 
   // Import: read the picked file, show what it holds, replace only after a confirm.
   // File contents only ever reach the screen as numbers via textContent.
-  // In the layout from the first frame, one line high and unseen until filled: a redraw keeps scrollY, so a line
-  // that appeared after the redraw would shift the page under him.
-  const versionLine = h('p', { class: 'muted small version-line version-empty' }, '\u00a0');
   const importArea = h('div', { class: 'import-area', 'aria-live': 'polite' });
   const importErr = (code) => app.toast(t(code === 'json' ? 'importErrJson' : code === 'shape' ? 'importErrShape' : code === 'save' ? 'importErrSave' : 'importErrRead'));
   function showImportConfirm(text, summary) {
@@ -197,6 +194,16 @@ export function renderSettings(app, _params, root) {
     h('label', { class: 'toggle' }, h('input', { type: 'checkbox', checked, onchange }), h('span', {}, label)),
     help);
 
+  // The version line. In the layout from the first frame at its final height: a redraw keeps scrollY, so a line that
+  // grew after the redraw would shift the page under him. Every text it can get lies unseen in the same grid cell,
+  // so the tallest one sets the height, at any width and text size.
+  const offlineText = (id, name) => (id === 'storage' || id === 'failed' ? t(`offline_${id}`, name) : t(`offline_${id}`));
+  const offlineNow = h('span', { class: 'version-now' }, '\u00a0');
+  const versionLine = h('p', { class: 'muted small version-line' },
+    h('span', { class: 'version-num' }, t('versionNumber', VERSION)),
+    h('span', { class: 'version-state' }, offlineNow,
+      ['ready', 'notReady', 'installing', 'unsupported', 'storage', 'failed'].map((id) => h('span', { class: 'version-size', 'aria-hidden': 'true' }, offlineText(id, 'n'.repeat(40))))));
+
   root.append(
     h('header', { class: 'top' }, h('h1', { class: 'round-title' }, t('settingsTitle')), status),
     h('main', { class: 'screen settings' },
@@ -260,15 +267,15 @@ export function renderSettings(app, _params, root) {
             class: 'btn btn-danger small',
             onclick: () => { if (window.confirm(t('resetConfirm'))) { app.reset(); app.go('home'); } },
           }, t('resetData'))),
-        importArea)),
-    versionLine,
+        importArea),
+      // Inside main, whose bottom padding keeps it above the fixed nav bar.
+      versionLine),
     navBar(app, 'settings'),
   );
-  // Merijn's check for the wave-1 gate: the line reads the CACHE name of sw.js. Text only, and unseen when empty.
-  if (globalThis.caches && typeof globalThis.caches.keys === 'function') {
-    Promise.resolve().then(() => globalThis.caches.keys()).then((keys) => {
-      versionLine.textContent = versionName(keys) || '\u00a0';
-      versionLine.classList.toggle('version-empty', versionLine.textContent === '\u00a0');
-    }).catch(() => {});
-  }
+  // The offline part follows. A caches call may never answer: then "not ready yet", until a late answer comes.
+  const slow = setTimeout(() => { offlineNow.textContent = offlineText('notReady'); }, 2500);
+  offlineState({ nav: globalThis.navigator || {}, cachesApi: globalThis.caches, swReg: app.swReg, swError: app.swError }).then((state) => {
+    clearTimeout(slow);
+    offlineNow.textContent = offlineText(state.id, state.name);
+  });
 }

@@ -29,7 +29,7 @@ Every `Agent` call carries an explicit `model` (`haiku`, `sonnet`, `opus` or `fa
 
 - Work on branch `claude/improvisation-practice-game-voon91`; draft PR #1 is never merged.
 - Test first. Every film or content piece gets a review agent before merge; render a film right after its review.
-- Bump `CACHE` in `sw.js` once per push; every new page, VTT and poster is in the `SHELL` list (`tests/swshell.test.js`).
+- Bump `CACHE` in `sw.js` once per push (and `VERSION` in `src/core/version.js` with it); every new page, VTT and poster is in the `SHELL` list (`tests/swshell.test.js`).
 - Before every push: `npm test`, `node src/content/courses/validate.js`, `bash scripts/shellcheck.sh` (it checks HEAD, so commit first).
 - No model names in commit message bodies.
 - Never ask for or show secrets.
