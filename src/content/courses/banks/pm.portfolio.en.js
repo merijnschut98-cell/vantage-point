@@ -534,9 +534,9 @@ export default {
       q: 'A programme gives customers a self-service portal for orders. Which of these are dis-benefits that belong on the benefits map, each with an owner? Select all that apply.',
       options: [
         'Sales assistants lose the commission they earned on phone orders',
-        'Customers can order at night',
+        'Customers can now order in the evening and at weekends too',
         'Account managers must check customer data in a second tool',
-        'Order errors fall by 40%',
+        'Order errors fall by 40% because nobody has to retype an order',
         'Customers who order by phone get a slower answer during the roll-out',
       ],
       answers: [
@@ -544,7 +544,7 @@ export default {
         'Account managers must check customer data in a second tool',
         'Customers who order by phone get a slower answer during the roll-out',
       ],
-      why: 'A dis-benefit is a negative effect that someone feels. Lost commission, a second tool and slower phone answers all hurt someone. Night ordering and fewer errors are benefits. Giving each dis-benefit an owner turns it from resistance into something that is managed.',
+      why: 'A dis-benefit is a negative effect that someone feels. Lost commission, a second tool and slower phone answers all hurt someone. Longer ordering hours and fewer errors are benefits. Giving each dis-benefit an owner turns it from resistance into something that is managed.',
     },
     {
       id: 'b34',

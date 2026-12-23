@@ -23,8 +23,8 @@ export default {
       source: { lesson: "eng.lines.linebasics", quote: "The station with the longest cycle time sets the output of the line, and every cycle time must stay at or below takt." },
       kind: "all",
       q: "Customer demand rises by a quarter while the working time per shift stays the same. Which statements are correct? Select all that apply.",
-      options: ["The takt stays the same, because cycle times belong to the stations and not to demand","The cycle times of the stations get shorter by themselves, because the line runs more products","A station that was just under the old takt may now be over the new one","The takt gets shorter","The takt gets longer, because more products share the same shift"],
-      answers: ["The takt gets shorter","A station that was just under the old takt may now be over the new one"],
+      options: ["The takt stays the same, because cycle times belong to the stations and not to demand","The cycle times of the stations get shorter by themselves, because the line runs more products","A station that was just under the old takt may now be over the new one","The takt gets shorter, because less time is left per product","The takt gets longer, because more products share the same shift"],
+      answers: ["The takt gets shorter, because less time is left per product","A station that was just under the old takt may now be over the new one"],
       why: "More products in the same working time leave less time per product, so the takt gets shorter. The cycle times do not change by themselves, so a station with little margin under the old takt can now fall behind. Takt follows from demand and working time, not from the stations.",
     },
     {

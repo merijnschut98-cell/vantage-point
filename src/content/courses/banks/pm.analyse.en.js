@@ -766,7 +766,7 @@ export default {
         "Remove the rework that eats its time",
         "Protect its time from meetings and side work",
         "Set up a fast lane for standard requests",
-        "Add capacity",
+        "Add capacity at the constraint itself",
         "Send the work to the constraint faster",
         "Make the step after the constraint work faster"
       ],
@@ -774,7 +774,7 @@ export default {
         "Remove the rework that eats its time",
         "Protect its time from meetings and side work",
         "Set up a fast lane for standard requests",
-        "Add capacity"
+        "Add capacity at the constraint itself"
       ],
       "why": "Removing rework, protecting time, reducing variation and adding capacity increase what the constraint delivers. Working faster before it grows the queue, and after it improves a local figure."
     },

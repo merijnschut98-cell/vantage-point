@@ -358,7 +358,7 @@ export default {
       q: "Fill in the missing word.",
       text: "Trial parts and tweaking at the end of a changeover often take up about ___ of the changeover time.",
       accept: ["half","50%","50 percent"],
-      choices: ["half","a tenth","a twentieth","all"],
+      choices: ["half","a tenth","a twentieth","three quarters"],
       why: "Adjustment is the killer: trial and tweak is often half of a changeover. That is why the clock runs to the first good part at full speed, and why fixed locators, pins and setting sheets, which make the setting right the first time, are where the big gains sit.",
     },
     {

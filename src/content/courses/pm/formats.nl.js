@@ -1249,14 +1249,14 @@ export default {
             'Ze levert een zichtbare uitkomst op die je kunt fotograferen',
             'Ze haalt de mensen erbij die de kennis hebben',
             'Ze eindigt met een agenda voor het volgende overleg',
-            'Ze heeft één doel',
+            'Ze heeft één duidelijk doel',
           ],
           answers: [
             'Ze levert een zichtbare uitkomst op die je kunt fotograferen',
             'Ze haalt de mensen erbij die de kennis hebben',
-            'Ze heeft één doel',
+            'Ze heeft één duidelijk doel',
           ],
-          why: 'Een zichtbare uitkomst, de mensen met de kennis en één doel zijn de drie kenmerken. Voortgang delen is een overleg, en de duur zegt niets.',
+          why: 'Een zichtbare uitkomst, de mensen met de kennis en één doel zijn de drie kenmerken. Voortgang delen en een agenda voor de volgende keer horen bij een overleg.',
         },
       ],
       practice: [

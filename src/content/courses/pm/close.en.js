@@ -2269,10 +2269,10 @@ export default {
           "q": "Which actions are well formulated? Select all that apply.",
           "kind": "all",
           "options": [
-            "Communication must be better next time",
+            "Communication with the client must be a good deal better and much quicker next time",
             "Before the kick-off of a project the team gets a short onboarding document; owner: the project manager",
             "The risk list is reviewed with the client fortnightly; owner: the project manager",
-            "There should be more attention for the planners",
+            "There should be more attention for the planners, because they often heard things too late",
             "We really ought to do this more often"
           ],
           "answers": [

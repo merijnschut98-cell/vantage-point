@@ -157,14 +157,14 @@ export default {
           q: "Een deel meet buiten de specgrenzen. Welke beslissingen kunnen daarna volgen? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
-            "Afkeuren",
+            "Het deel afkeuren",
             "De ondergrens op de tekening zelf ruimer maken",
             "Nabewerken tot het weer past",
             "Het deel zonder iets te zeggen toch leveren",
             "Gebruiken zoals het is, met schriftelijke deviatie van de klant",
           ],
           answers: [
-            "Afkeuren",
+            "Het deel afkeuren",
             "Nabewerken tot het weer past",
             "Gebruiken zoals het is, met schriftelijke deviatie van de klant",
           ],
@@ -3478,7 +3478,7 @@ export default {
           kind: "all",
           options: [
             "Waar en wanneer het probleem optreedt",
-            "Wie er de schuld aan heeft",
+            "Wie er schuld heeft aan het probleem",
             "Wat het probleem niet is, bij gelijke omstandigheden",
             "Welke maatregel al is gekozen",
             "Hoeveel delen het probleem treft",

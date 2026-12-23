@@ -23,8 +23,8 @@ export default {
       source: { lesson: "eng.lines.linebasics", quote: "Het station met de langste cyclustijd bepaalt de output van de lijn, en elke cyclustijd moet op of onder de takt blijven." },
       kind: "all",
       q: "De vraag van de klant stijgt met een kwart en de werktijd per dienst blijft gelijk. Welke uitspraken kloppen? Kies alles wat van toepassing is.",
-      options: ["De takt blijft gelijk, want cyclustijden horen bij de stations en niet bij de vraag","De cyclustijden van de stations worden vanzelf korter, omdat de lijn meer producten draait","Een station dat net onder de oude takt zat, kan nu boven de nieuwe zitten","De takt wordt korter","De takt wordt langer, omdat meer producten dezelfde dienst delen"],
-      answers: ["De takt wordt korter","Een station dat net onder de oude takt zat, kan nu boven de nieuwe zitten"],
+      options: ["De takt blijft gelijk, want cyclustijden horen bij de stations en niet bij de vraag","De cyclustijden van de stations worden vanzelf korter, omdat de lijn meer producten draait","Een station dat net onder de oude takt zat, kan nu boven de nieuwe zitten","De takt wordt korter, omdat er minder tijd per product overblijft","De takt wordt langer, omdat meer producten dezelfde dienst delen"],
+      answers: ["De takt wordt korter, omdat er minder tijd per product overblijft","Een station dat net onder de oude takt zat, kan nu boven de nieuwe zitten"],
       why: "Meer producten in dezelfde werktijd laten minder tijd per product over, dus de takt wordt korter. De cyclustijden veranderen niet vanzelf, dus een station met weinig marge onder de oude takt kan nu achterop raken. De takt volgt uit vraag en werktijd, niet uit de stations.",
     },
     {

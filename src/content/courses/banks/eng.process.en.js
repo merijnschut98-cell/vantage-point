@@ -22,7 +22,7 @@ export default {
       q: "Fill in the missing word.",
       text: "A fermenter is built for a flow of 10 m³ per hour. The plant halves the flow and changes nothing else. The residence time in the vessel is now ___ as long as before.",
       accept: ["twice","double"],
-      choices: ["twice","half","exactly","four times"],
+      choices: ["twice","half","just","four times"],
       why: "Residence time is the volume of the vessel divided by the flow. Halve the flow through the same vessel and every litre stays twice as long. It is the mirror image of the usual worry that more flow shortens the time.",
     },
     {

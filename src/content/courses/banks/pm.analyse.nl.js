@@ -766,7 +766,7 @@ export default {
         "Herwerk wegnemen dat zijn tijd opeet",
         "Zijn tijd beschermen tegen overleg en bijwerk",
         "Een snelle baan voor standaardaanvragen opzetten",
-        "Capaciteit toevoegen",
+        "Capaciteit toevoegen bij de bottleneck zelf",
         "Het werk sneller naar de bottleneck sturen",
         "De stap na de bottleneck sneller laten werken"
       ],
@@ -774,7 +774,7 @@ export default {
         "Herwerk wegnemen dat zijn tijd opeet",
         "Zijn tijd beschermen tegen overleg en bijwerk",
         "Een snelle baan voor standaardaanvragen opzetten",
-        "Capaciteit toevoegen"
+        "Capaciteit toevoegen bij de bottleneck zelf"
       ],
       "why": "Herwerk wegnemen, tijd beschermen, variatie verlagen en capaciteit toevoegen vergroten wat de bottleneck aflevert. Sneller werken vóór hem vergroot de rij, en erna verbetert een lokaal getal."
     },

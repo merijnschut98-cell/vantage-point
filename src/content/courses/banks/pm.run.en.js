@@ -124,7 +124,7 @@ export default {
       source: { lesson: 'pm.run.scope', quote: 'A written request for a scope change with its impact, decided by the sponsor' },
       kind: 'gap',
       q: 'Fill in the missing word.',
-      text: 'A written request for a scope change, with its impact, that the sponsor decides on is called a ___.',
+      text: 'A written proposal to alter the scope, with its impact, that the sponsor decides on is called a ___.',
       accept: ['change request', 'change requests'],
       choices: ['change request', 'goal sentence', 'trade-off', 'milestone'],
       why: 'A change request is written, with the impact, and the sponsor decides. The goal sentence is the line you test against, the trade-off is what you give up and a milestone is a checkpoint.',
