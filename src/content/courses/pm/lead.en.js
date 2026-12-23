@@ -39,7 +39,7 @@ export default {
           id: 'junior',
           title: 'Lacking position power',
           teach: [
-            'As a junior consultant you have almost no position power. A stakeholder, anyone who can help or block your project or who feels its effects, doesn’t report to you. Even the sponsor, the senior manager who commissioned the project and backs it, only lends you a little of their position power, and it wears thin each time you use it.\n\nSo your influence comes from expert, referent and information power. The good news: those three grow with your own work, week by week.',
+            'As a junior consultant you have almost no position power. A stakeholder, anyone who can help or block your project or who feels its effects, doesn’t report to you. Even the sponsor, the senior manager who commissioned the project and backs it, only lends you a little of their position power, and it wears thin each time you use it.\n\nSo your influence comes from expert, referent and information power. The good news: those three build up with your own work, week by week.',
           ],
           why: [
             'Position power is borrowed from the organisation: it belongs to the role, not to you. When you use your sponsor’s power you draw on their credit, and each request leaves less.',
@@ -395,6 +395,7 @@ export default {
         },
         {
           q: 'Which check separates persuasion from manipulation?',
+          hint: 'Ask yourself what the other person would do if they knew everything you know.',
           options: [
             'Is it true, and would they agree if they knew what you were doing?',
             'Does it get a yes faster than an argument based on data would?',
@@ -621,6 +622,7 @@ export default {
       recall: [
         {
           q: 'You want two hours from a planner who does not work for you. In influence without authority, what is your “currency”?',
+          hint: 'You can only trade something the other person wants. Whose wishes count then?',
           options: [
             'The formal right to ask them, through your role in the project',
             'Something they value that you can offer',
@@ -654,6 +656,7 @@ export default {
         },
         {
           q: 'You’re the youngest in the room. What builds credibility fastest?',
+          hint: 'As the youngest you have no years to point to. What can someone check for themselves?',
           options: [
             'Precise numbers and doing what you said, when you said it',
             'Mentioning the big-name clients your firm has worked for',
@@ -872,6 +875,7 @@ export default {
       recall: [
         {
           q: 'You want to know who really carries weight in a change. What does the advice network show you?',
+          hint: 'An org chart shows who is the boss. What does asking for advice show?',
           options: [
             'Who formally reports to whom, as drawn on the org chart',
             'Whom people actually go to for help with their work',
@@ -894,6 +898,7 @@ export default {
         },
         {
           q: 'Why build a coalition instead of relying on one strong sponsor?',
+          hint: 'What happens to your change if that one person gets another job next year?',
           options: [
             'So the change doesn’t depend on one person who may move or lose interest',
             'Because sponsors are usually not allowed to back a project alone',
@@ -1369,6 +1374,7 @@ export default {
       recall: [
         {
           q: 'What are the two axes of Radical Candor?',
+          hint: 'There are two sides: what you feel for someone, and what you dare to say.',
           options: [
             'How quickly and how often you give feedback',
             'Care personally and challenge directly',
@@ -2123,6 +2129,7 @@ export default {
       recall: [
         {
           q: 'What is the difference between reflecting and paraphrasing?',
+          hint: 'One is about what you hear beneath the words, the other about the words themselves.',
           options: [
             'Reflecting is for the content, paraphrasing for the feeling',
             'Reflecting is a question, paraphrasing is a statement',
@@ -2370,6 +2377,7 @@ export default {
       recall: [
         {
           q: 'What is a target condition?',
+          hint: 'A goal says what you want to reach. What does a condition describe?',
           options: [
             'The long-term challenge the board sets for the plant for the next three years',
             'How the process should work at a date not far off, described concretely',
@@ -2663,6 +2671,7 @@ export default {
         },
         {
           q: 'In a plant you want the coaches to improve too. What does a second coach do for that?',
+          hint: 'A coach learns too. What must someone watch to be able to help them?',
           options: [
             'Watches the coaching cycle and coaches the coach afterwards, in private',
             'Takes over the coaching cycles when the first coach is on holiday',
@@ -2715,6 +2724,7 @@ export default {
         {
           kind: 'mc',
           q: 'A beginner is given a starter kata with a fixed format for the experiment record. Why do they follow it strictly at first?',
+          hint: 'Think of learning a sport: why copy the basic movement exactly at first?',
           options: [
             'The core gets practised before anything is adapted',
             'Following strictly stops the learner from deviating',
@@ -3814,7 +3824,7 @@ export default {
       terms: [
         {
           term: 'Commitment',
-          def: 'Really backing a decision and acting on it, even one you argued against.',
+          def: 'Really standing by a choice or promise and acting on it, even a decision you argued against.',
         },
         {
           term: 'Accountability',
