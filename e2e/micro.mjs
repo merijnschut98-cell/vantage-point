@@ -1181,6 +1181,122 @@ const endExtrasSection = (width) => async ({ browser, server, out }) => {
   return runs.flat();
 };
 
+// Reply (speaking): the lesson of tests/fixtures/reply-sample.js, with Chromium's fake microphone and a stand-in
+// for the phone's voice. Checks: the first line before the start, the microphone muted while a line is read
+// and for the echo tail after it, the next line in a live region, the two sides apart, one take with numbers
+// only, no network request, the microphone off afterwards and when the app is hidden; no sideways scroll,
+// also with all text at 150%.
+const replySection = (width, { scheme = 'light', reduced = false, big = false, denied = false } = {}) => async ({ browser, server, out }) => {
+  const errors = [];
+  const tag = `[reply ${width}${big ? ' 150%' : ''}${scheme === 'dark' ? ' dark' : ''}${denied ? ' no mic' : ''}]`;
+  const check = (ok, msg) => { if (!ok) errors.push(`${tag} ${msg}`); };
+  const mic = await browser.browserType().launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
+  try {
+    const ctx = await mic.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block', colorScheme: scheme, reducedMotion: reduced ? 'reduce' : 'no-preference', permissions: ['microphone'] });
+    await ctx.addInitScript(SKIP_WELCOME);
+    await ctx.addInitScript((deny) => {
+      window.__tracks = [];
+      const gum = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+      navigator.mediaDevices.getUserMedia = async (c) => {
+        if (deny) throw new DOMException('denied', 'NotAllowedError');
+        const s = await gum(c);
+        window.__tracks.push(...s.getTracks());
+        return s;
+      };
+      const synth = { speaking: false, getVoices: () => [], cancel() { this.speaking = false; }, speak(u) { this.speaking = true; setTimeout(() => { this.speaking = false; if (u.onend) u.onend(); }, 900); } };
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: synth });
+      window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+    }, denied);
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errors.push(`${tag} ${e.message}`));
+    await page.goto(server.base);
+    await page.waitForFunction(() => window.__app);
+    await page.evaluate(async () => {
+      const { replyModule } = await import('/tests/fixtures/reply-sample.js');
+      const { normaliseModule } = await import('/src/content/courses/index.js');
+      const mod = normaliseModule(replyModule('nl'));
+      window.__app.openModuleTerms = () => Promise.resolve(mod);
+      window.__app.openModule = () => Promise.resolve(mod);
+      window.__app.go('lesson', { subject: 'speak', moduleId: 'speak.voice', lessonId: 'eng.sample.grid' });
+    });
+    await page.locator('.screen.lesson .card').first().waitFor();
+    for (let i = 0; i < 8 && !(await page.locator('.voice-reply').count()); i++) {
+      await page.evaluate(() => (document.querySelector('.screen.lesson .opt:not([disabled])') || [...document.querySelectorAll('.screen.lesson .btn-primary:not([disabled])')].at(-1))?.click());
+      await page.waitForTimeout(150);
+    }
+    const enlarge = async () => {
+      if (!big) return;
+      await page.evaluate(() => {
+        const all = [...document.querySelectorAll('body, body *')].filter((e) => !e.dataset.big);
+        const sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize));
+        all.forEach((e, i) => { e.dataset.big = '1'; e.style.setProperty('font-size', `${sizes[i] * 1.5}px`, 'important'); });
+      });
+    };
+    const look = async (where, name) => {
+      await enlarge();
+      await noOverflow(page, where, check);
+      const cut = await page.evaluate(() => [...document.querySelectorAll('.voice-reply *')].filter((e) => !e.closest('.sr-only, svg') && e.getBoundingClientRect().right > document.documentElement.clientWidth + 1).map((e) => e.className || e.tagName));
+      check(!cut.length, `${where}: past the right edge: ${cut.join(', ')}`);
+      if (name) await page.screenshot({ path: `${out}/reply-${width}-${name}${big ? '-150' : ''}${scheme === 'dark' ? '-dark' : ''}.png`, fullPage: true });
+    };
+    const btn = (name) => page.locator('.voice-reply').getByRole('button', { name, exact: true });
+    check(await page.locator('.reply-text').count() === 1, 'the first line is on the screen before he starts');
+    check(await btn('Laat horen').count() === 1, 'it can be heard');
+    await look('before the start', 'start');
+    if (denied) {
+      await btn('Start en antwoord').click();
+      await btn('Volgende zin').click();
+      await btn('Volgende zin').click();
+      check(await page.locator('.reply-text').count() === 3, 'without a microphone all lines can be read');
+      await btn('Ik zei het hardop').click();
+      await look('without a microphone', 'nomic');
+    } else {
+      const requests = [];
+      await page.route('**/*', (route) => { requests.push(route.request().url()); route.continue(); });
+      await btn('Start en antwoord').click();
+      await page.locator('.reply-on').waitFor();
+      await page.waitForTimeout(1500);
+      await btn('Volgende zin').click();
+      check(await page.locator('.reply-text').count() === 2, 'the next line appears');
+      check((await page.locator('.reply-live').textContent()).includes('het moet echt vandaag'), 'a screen reader hears it');
+      const sides = await page.evaluate(() => { const l = document.querySelector('.reply-line').getBoundingClientRect(); const t = document.querySelector('.reply-turn').getBoundingClientRect(); return { line: l.left, turn: t.left }; });
+      check(sides.turn > sides.line, 'his turn stands apart from the other line');
+      await btn('Laat horen').click();
+      const micOn = () => page.evaluate(() => window.__tracks[0].enabled);
+      check(!(await micOn()), 'muted while the line is read');
+      await page.waitForTimeout(1100);
+      check(!(await micOn()), 'still muted right after the voice');
+      await look('while the phone reads', 'reading');
+      await page.waitForFunction(() => window.__tracks[0].enabled, null, { timeout: 4000 });
+      await page.waitForTimeout(2500);
+      await look('second turn', 'turn');
+      await btn('Volgende zin').focus();
+      await page.keyboard.press('Enter');
+      check(await page.evaluate(() => document.activeElement.classList.contains('reply-end')), 'the keyboard goes on to the button that is left');
+      await btn('Klaar').click();
+      await page.locator('.take-strip').waitFor({ timeout: 10000 });
+      check(await page.evaluate(() => window.__tracks.every((t) => t.readyState === 'ended')), 'the microphone is off');
+      check(await page.locator('.voice-facts li', { hasText: 'Antwoord 2' }).count() === 1, 'the seconds before each answer are shown');
+      const log = await page.evaluate(() => window.__app.state.voiceLog);
+      check(log.length === 1 && log[0].kind === 'reply' && Object.values(log[0].stats).every((v) => v === null || typeof v === 'number'), `one reply take with numbers only: ${JSON.stringify(log)}`);
+      await look('with the take', 'take');
+      // hidden mid-take: the microphone stops and nothing is kept
+      await btn('Opnieuw opnemen').click();
+      await btn('Start en antwoord').click();
+      await page.locator('.reply-on').waitFor();
+      await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });
+      check(await page.evaluate(() => window.__tracks.every((t) => t.readyState === 'ended')), 'hidden: the microphone is off');
+      check(await page.locator('.voice-reply .notice').count() === 1 && await btn('Start en antwoord').count() === 1, 'hidden: he can start again');
+      check(await page.evaluate(() => window.__app.state.voiceLog.length) === 1, 'hidden: nothing is logged');
+      await page.waitForTimeout(300);
+      const outside = requests.filter((u) => !u.startsWith('blob:'));
+      check(!outside.length, `network requests during the exchange: ${outside.join(', ')}`);
+    }
+    await ctx.close();
+  } catch (e) { check(false, e.message.split('\n')[0]); } finally { await mic.close(); }
+  return errors;
+};
+
 export const microSections = [
   { name: 'a drill in a lesson: every way out of the round, a reload, a link', run: drillSection },
   ...[320, 360, 390].map((w) => ({ name: `micro lessons at ${w} px: split lesson, finish moment, reload resumes`, run: widthSection(w) })),
@@ -1199,6 +1315,10 @@ export const microSections = [
   { name: 'flashcards in dark mode: wrong option, first-try back and repeat card', run: flashDarkSection },
   ...[320, 390].map((w) => ({ name: `Snap ik niet at ${w} px: a tap shows the simpler text or a plain "not yet" and records the flag, offline too`, run: helpSection(w, { shot: true }) })),
   { name: 'Snap ik niet in dark mode with reduced motion', run: helpSection(390, { scheme: 'dark', reduced: true, shot: true }) },
+  ...[320, 390].map((w) => ({ name: `reply at ${w} px: lines, muted while read, one take, numbers only, off when hidden`, run: replySection(w) })),
+  { name: 'reply at 320 px with text at 150 percent', run: replySection(320, { big: true }) },
+  { name: 'reply in dark mode with reduced motion', run: replySection(390, { scheme: 'dark', reduced: true }) },
+  { name: 'reply without a microphone at 320 px', run: replySection(320, { denied: true }) },
 ];
 
 // Run on its own: node e2e/micro.mjs [outDir]

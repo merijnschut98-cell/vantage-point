@@ -2,12 +2,19 @@
 // back, compare with his own earlier take, and check yourself. Everything stays on the device: the take
 // is recorded with the microphone, decoded and analysed here (core/voicestats.js), played back from a
 // local blob and thrown away when the part is left. Only a handful of numbers go to the voice log.
+// A reply part is a short exchange: the other person's line, his answer, the next line, one recording for
+// the whole. The phone may read a line aloud; the microphone is muted while it does, and that stretch is
+// cut out before anything is measured.
 // No speech recognition runs in this part. It never fails on a number: it is done with a take of three
 // seconds of sound (or "I said it out loud") and the self-check.
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { analyseTake, summarise } from '../core/voicestats.js';
-import { addTake, lastTake, baselineTake, compareTakes, captureTier, voiceDone, voiceFacts, parseVoiceText } from '../core/voicelog.js';
+import { addTake, lastTake, baselineTake, compareTakes, captureTier, voiceDone, voiceFacts, parseVoiceText, cutWindows, replyTake } from '../core/voicelog.js';
+import { say, hush, voiceSupported } from '../core/voice.js';
+
+// Silence kept after the phone's voice, so its echo and a slow speaker are not heard as him.
+export const ECHO_TAIL_MS = 600;
 
 export function captureEnv(win = typeof window !== 'undefined' ? window : {}, nav = typeof navigator !== 'undefined' ? navigator : {}) {
   return {
@@ -41,7 +48,7 @@ export function takeStrip(analysis, t) {
 const NODE = { bar: () => h('span', { class: 'vt-bar', 'aria-label': '' }, '|'), bold: (p) => h('strong', { class: 'vt-key' }, p.text), text: (p) => p.text };
 export const voiceTextNodes = (text) => parseVoiceText(text).map((p) => NODE[p.type](p));
 
-// part: the lesson part ({id, voice:{kind, text?, seconds, measure, check, compare, baseline?}}).
+// part: the lesson part ({id, voice:{kind, text?, lines?, seconds, measure, check, compare, baseline?}}).
 // Returns { el, cleanup, isDone() }. onChange runs whenever the part becomes done or stops being done.
 export function voicePart(app, { lessonId, part, onChange = () => {} }) {
   const t = app.t;
@@ -55,7 +62,24 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
   let url = null;
   let notice = '';
   const answers = {}; // self-check id -> true | false
-  const root = h('section', { class: 'card voice-part' });
+  const reply = v.kind === 'reply';
+  const root = h('section', { class: `card voice-part${reply ? ' voice-reply' : ''}`, tabindex: '-1' });
+  // A reply card keeps one live region, so a screen reader hears each new line as it appears.
+  const body = reply ? h('div', {}) : root;
+  const live = reply ? h('p', { class: 'sr-only reply-live', 'aria-live': 'polite' }) : null;
+  if (reply) root.append(body, live);
+  let turn = 0; // the line on screen
+  let speaking = false; // the phone's voice, or the silence kept after it
+  let sayNo = 0; // only the latest reading may give the microphone back
+  let recording = false;
+  let recStart = 0;
+  let mutedFrom = null; // recording time at which the microphone was muted
+  let muted = []; // [from, to] in recording time
+  let marks = [0]; // recording time at which each line appeared
+  let timerText = null;
+  let wakeLock = null; // keeps the screen on during a take: a dark screen hides the app and ends the take
+  let stopAt = 0; // recording time at which the recorder was told to stop
+  let epoch = 0; // raised when a take is thrown away, so a late stream or recorder is closed
 
   const isDone = () => voiceDone(analysis, said) && v.check.every((c) => c in answers);
   // disposed: the step was left. From then on nothing is drawn, logged or kept, and a stream or a decode
@@ -66,15 +90,85 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
   const stopTracks = (s) => { if (s) for (const tr of s.getTracks()) { try { tr.stop(); } catch { /* already stopped */ } } };
   const stopRecorder = () => {
     if (timer) { clearInterval(timer); timer = null; }
-    if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch { /* already stopped */ } }
+    if (recorder && recorder.state !== 'inactive') { stopAt = elapsed(); try { recorder.stop(); } catch { /* already stopped */ } }
   };
-  const release = () => { stopRecorder(); stopTracks(stream); stream = null; };
+  const letSleep = () => { const w = wakeLock; wakeLock = null; if (w) Promise.resolve(w.release()).catch(() => {}); };
+  const release = () => { stopRecorder(); stopTracks(stream); stream = null; letSleep(); };
+  // Without a screen lock (an older browser, battery saver) the take still works.
+  async function stayAwake(mine) {
+    try {
+      const w = await navigator.wakeLock.request('screen');
+      if (disposed || mine !== epoch || !recording) await w.release(); else wakeLock = w;
+    } catch { /* not available */ }
+  }
+  const elapsed = () => (Date.now() - recStart) / 1000;
+  const mutedSeconds = () => muted.reduce((sum, [a, b]) => sum + b - a, 0) + (mutedFrom === null ? 0 : elapsed() - mutedFrom);
+  const setMic = (on) => { if (stream) for (const tr of stream.getTracks()) tr.enabled = on; };
+  const mute = () => { setMic(false); if (recording && mutedFrom === null) mutedFrom = elapsed(); };
+  const unmute = () => { setMic(true); if (mutedFrom !== null) { muted.push([mutedFrom, elapsed()]); mutedFrom = null; } };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  // The voice has been told to stop or has ended: wait until it is quiet, plus the echo, then listen again.
+  async function settle(no) {
+    for (let i = 0; i < 20 && window.speechSynthesis && window.speechSynthesis.speaking; i++) await wait(100);
+    if (no !== sayNo || disposed) return;
+    if (window.speechSynthesis && window.speechSynthesis.speaking) hush(); // still busy after two seconds
+    await wait(ECHO_TAIL_MS);
+    if (no !== sayNo || disposed) return;
+    speaking = false;
+    unmute();
+    draw();
+  }
+  const stopVoice = () => { sayNo++; if (speaking) hush(); };
+  async function hear() {
+    if (speaking || disposed) return;
+    const no = ++sayNo;
+    speaking = true;
+    notice = '';
+    mute(); // before the first sound of the phone
+    draw();
+    const heard = await say(v.lines[turn], app.lang);
+    if (no !== sayNo || disposed) return;
+    if (heard === 'failed') notice = t('replyNoVoice');
+    hush(); // say() also gives up after a while: the voice must really be off
+    settle(no);
+  }
+  const announce = () => { live.textContent = `${t('replyThey')}: ${v.lines[turn]}`; };
+  function nextLine() {
+    if (turn >= v.lines.length - 1) return;
+    if (speaking) { stopVoice(); settle(sayNo); }
+    turn++;
+    notice = '';
+    if (recording) marks.push(elapsed());
+    draw();
+    announce();
+    const controls = body.querySelector('.reply-controls');
+    if (controls && controls.scrollIntoView) controls.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  // The phone was locked or sent to the background, or a call took the microphone: the voice and the
+  // microphone stop and the half take is thrown away.
+  function interrupt() {
+    if (disposed) return;
+    const was = speaking;
+    stopVoice();
+    speaking = false;
+    // Still waiting for the permission: that stream is checked when it arrives.
+    if (!busy || !stream) { if (was) draw(); return; }
+    epoch++;
+    busy = false;
+    recording = false;
+    release();
+    turn = 0;
+    notice = t('voiceStopped');
+    draw();
+  }
+  const onHidden = () => { if (document.visibilityState === 'hidden') interrupt(); };
+  document.addEventListener('visibilitychange', onHidden);
   const dropUrl = () => { if (url) { URL.revokeObjectURL(url); url = null; } };
-  const cleanup = () => { disposed = true; release(); dropUrl(); };
+  const cleanup = () => { disposed = true; stopVoice(); speaking = false; document.removeEventListener('visibilitychange', onHidden); release(); dropUrl(); };
   const changed = () => { if (disposed) return; draw(); onChange(isDone()); };
 
   // The recording is decoded and analysed here, then thrown away except for the blob URL to listen back.
-  async function finish(chunks, type) {
+  async function finish(chunks, type, turns) {
     let ctx = null;
     try {
       const blob = new Blob(chunks, { type });
@@ -84,7 +178,22 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
       ctx = new Ctx();
       const audio = await ctx.decodeAudioData(buf);
       if (disposed) return;
-      const result = analyseTake(audio.getChannelData(0), audio.sampleRate);
+      let samples = audio.getChannelData(0);
+      let cut = null;
+      // What the phone itself said is taken out before anything is measured. A recorder that started late
+      // holds less than the clock says: every moment moves forward by that much.
+      if (reply) {
+        const late = Math.min(2, Math.max(0, turns.stopAt - audio.duration));
+        const shift = (at) => Math.max(0, at - late);
+        turns = { muted: turns.muted.map((w) => w.map(shift)), marks: turns.marks.map(shift) };
+        cut = cutWindows(samples, audio.sampleRate, turns.muted);
+        samples = cut.samples;
+      }
+      let result = analyseTake(samples, audio.sampleRate);
+      if (result && reply) {
+        const own = replyTake(result, turns.marks.map(cut.at), turns.muted.map(([a]) => cut.at(a)));
+        result = { ...own.analysis, delays: own.delays };
+      }
       dropUrl();
       url = URL.createObjectURL(blob);
       analysis = result;
@@ -93,11 +202,12 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
         const prior = v.compare === 'baseline' ? baselineTake(app.state) : v.compare === 'previous' ? lastTake(app.state, { kind: v.kind, lessonId, partId: part.id }) : null;
         result.previous = prior;
         app.setState(addTake(app.state, { ts: Date.now(), lessonId, partId: part.id, kind: v.kind, lang: app.lang, stats: summarise(result), ...(v.baseline ? { baseline: true } : {}) }));
-      } else notice = t('voiceTooShort');
+      } else { notice = t('voiceTooShort'); turn = 0; }
     } catch {
       if (disposed) return;
       analysis = null; tier = 'self'; notice = t('voiceDecodeFail');
     } finally {
+      busy = false;
       if (ctx) { try { Promise.resolve(ctx.close()).catch(() => {}); } catch { /* closed */ } }
     }
     changed();
@@ -107,15 +217,24 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
     if (busy || disposed) return;
     busy = true;
     notice = '';
+    const mine = epoch;
     let s;
     try {
       // Raw sound: the processing a phone applies for calls would hide exactly what we measure.
       s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     } catch {
+      if (mine !== epoch) return;
       busy = false; tier = 'self'; notice = t('voiceNoMic'); changed(); return;
     }
-    if (disposed) { stopTracks(s); return; }
+    if (disposed || mine !== epoch) { stopTracks(s); return; }
+    if (document.visibilityState === 'hidden') { stopTracks(s); busy = false; draw(); return; }
     stream = s;
+    // 'mute' is the phone silencing the microphone (a call), never our own muting.
+    for (const tr of s.getTracks()) if (tr.addEventListener) for (const type of ['ended', 'mute']) tr.addEventListener(type, () => { if (mine === epoch && stream === s) interrupt(); });
+    muted = []; mutedFrom = null; marks = [0]; turn = 0;
+    // The phone still talking (he tapped "Hear it" first): the recording starts muted.
+    const voiceOn = reply && (speaking || Boolean(window.speechSynthesis && window.speechSynthesis.speaking));
+    if (voiceOn) { speaking = true; stopVoice(); setMic(false); }
     const chunks = [];
     let rec;
     try {
@@ -123,53 +242,105 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
       recorder = rec;
       rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
       rec.onstop = () => {
+        if (mine !== epoch) return; // thrown away
+        // A recorder that stops because its track was taken: not a take.
+        if (s.getTracks().some((tr) => tr.readyState === 'ended') && !disposed) { interrupt(); return; }
         const type = rec.mimeType || 'audio/webm';
+        if (mutedFrom !== null) { muted.push([mutedFrom, elapsed()]); mutedFrom = null; }
+        recording = false;
+        stopVoice(); speaking = false; // "Done" while the phone was still reading
         release();
-        busy = false;
-        if (!disposed) finish(chunks, type);
+        // Stopped, or out of time, before the last line: half an exchange is not a take.
+        if (reply && turn < v.lines.length - 1) { busy = false; turn = 0; notice = t('replyNotAll'); draw(); return; }
+        if (!disposed) finish(chunks, type, { muted, marks, stopAt }); // busy until that is done
       };
       rec.start();
     } catch {
       release(); busy = false; tier = 'self'; notice = t('voiceNoMic'); changed(); return;
     }
-    const started = Date.now();
-    draw(true, 0);
+    recStart = Date.now();
+    recording = true;
+    stayAwake(mine);
+    if (voiceOn) { mutedFrom = 0; settle(sayNo); }
+    draw();
     timer = setInterval(() => {
-      const secs = (Date.now() - started) / 1000;
+      const secs = elapsed() - mutedSeconds(); // the limit counts listening time only
       if (secs >= v.seconds) { stopRecorder(); return; }
-      draw(true, secs);
+      if (timerText) timerText.textContent = `${Math.floor(secs)} / ${v.seconds} s`;
     }, 250);
   }
 
   function chooseBox(id) {
-    const btn = (val, label) => h('button', { type: 'button', class: `btn btn-ghost small check-${val}`, 'aria-pressed': String(answers[id] === val), onclick: () => { answers[id] = val; changed(); } }, label);
+    const btn = (val, label) => h('button', { type: 'button', class: `btn btn-ghost small check-${val}`, 'data-f': `${id}-${val}`, 'aria-pressed': String(answers[id] === val), onclick: () => { answers[id] = val; changed(); } }, label);
     return h('div', { class: 'voice-check' }, h('p', { class: 'voice-check-q' }, t(`voice_check_${id}`)), h('div', { class: 'row' }, btn(true, t('voiceYes')), btn(false, t('voiceNotYet'))));
   }
 
-  function draw(recording = false, secs = 0) {
+  // The exchange so far: the other person's lines on the left, his own turns on the right.
+  function talk() {
+    const out = [];
+    for (let i = 0; i <= turn; i++) {
+      out.push(h('div', { class: 'reply-line' },
+        h('p', { class: 'reply-who' }, t('replyThey')),
+        h('p', { class: 'reply-text', lang: app.lang }, v.lines[i]),
+        i === turn && voiceSupported ? h('button', { type: 'button', class: 'btn btn-ghost small reply-hear', 'data-f': 'hear', 'aria-disabled': speaking ? 'true' : null, onclick: hear }, ico('volume-2'), ' ', t('replyHear')) : null));
+      const now = i === turn && !analysis && !said;
+      out.push(h('div', { class: `reply-turn${now && recording ? ' reply-on' : ''}` },
+        h('p', { class: 'reply-who' }, t('replyYou')),
+        h('p', { class: 'reply-state', role: now && recording ? 'status' : null }, now ? t(!recording ? 'replyAloud' : speaking ? 'replyWait' : 'replyNow') : t('replyAnswered'))));
+    }
+    return out;
+  }
+
+  function controls() {
+    const last = turn >= v.lines.length - 1;
+    const next = (cls) => h('button', { type: 'button', class: `btn ${cls} reply-next`, 'data-f': 'next', onclick: nextLine }, t('replyNext'));
+    const out = [];
+    if (recording) {
+      timerText = h('span', {}, `${Math.floor(Math.max(0, elapsed() - mutedSeconds()))} / ${v.seconds} s`);
+      out.push(h('p', { class: 'voice-timer', role: 'timer' }, ico('mic'), ' ', timerText),
+        last ? null : next('btn-primary btn-big'),
+        h('button', { type: 'button', class: `btn ${last ? 'btn-primary btn-big' : 'btn-ghost small'} reply-end`, 'data-f': 'main', onclick: stopRecorder }, ico('square'), ' ', t(last ? 'replyEnd' : 'voiceStop')));
+    } else if (tier === 'full' && !analysis && !busy) {
+      out.push(h('button', { type: 'button', class: 'btn btn-primary btn-big', 'data-f': 'main', onclick: record }, ico('mic'), ' ', t('replyStart')));
+    } else if (tier === 'self' && !said) {
+      out.push(h('p', { class: 'muted small' }, t('voiceSelfNote')),
+        last ? h('button', { type: 'button', class: 'btn btn-primary btn-big', 'data-f': 'main', onclick: () => { said = true; changed(); } }, t('voiceSaidIt')) : next('btn-primary btn-big'));
+    }
+    return out.length ? h('div', { class: 'reply-controls' }, out) : null;
+  }
+
+  function draw() {
+    if (disposed) return;
     const kids = [];
+    if (reply) kids.push(...talk());
     if (v.text) kids.push(h('p', { class: 'voice-text', lang: app.lang }, ...voiceTextNodes(v.text)));
     kids.push(h('p', { class: 'muted small voice-privacy' }, t('voicePrivacy')));
     if (notice) kids.push(h('p', { class: 'notice', role: 'status' }, notice));
-    if (recording) {
-      kids.push(h('p', { class: 'voice-timer', role: 'timer' }, ico('mic'), ' ', `${Math.floor(secs)} / ${v.seconds} s`),
-        h('button', { type: 'button', class: 'btn btn-primary btn-big', onclick: stopRecorder }, ico('square'), ' ', t('voiceStop')));
+    if (reply) {
+      const c = controls();
+      if (c) kids.push(c);
+    } else if (recording) {
+      timerText = h('span', {}, `${Math.floor(elapsed())} / ${v.seconds} s`);
+      kids.push(h('p', { class: 'voice-timer', role: 'timer' }, ico('mic'), ' ', timerText),
+        h('button', { type: 'button', class: 'btn btn-primary btn-big', 'data-f': 'main', onclick: stopRecorder }, ico('square'), ' ', t('voiceStop')));
     } else if (tier === 'full' && !analysis) {
-      kids.push(h('button', { type: 'button', class: 'btn btn-primary btn-big', onclick: record }, ico('mic'), ' ', t('voiceRecord')));
+      kids.push(h('button', { type: 'button', class: 'btn btn-primary btn-big', 'data-f': 'main', onclick: record }, ico('mic'), ' ', t('voiceRecord')));
     } else if (tier === 'self' && !said) {
       kids.push(h('p', { class: 'muted small' }, t('voiceSelfNote')),
-        h('button', { type: 'button', class: 'btn btn-primary btn-big', onclick: () => { said = true; changed(); } }, t('voiceSaidIt')));
+        h('button', { type: 'button', class: 'btn btn-primary btn-big', 'data-f': 'main', onclick: () => { said = true; changed(); } }, t('voiceSaidIt')));
     }
     if (analysis) {
       kids.push(takeStrip(analysis, t));
-      const facts = voiceFacts(analysis, v.measure);
+      // How long he waited before each answer: information, never a mark.
+      const waits = (analysis.delays || []).map((d, i) => (d === null ? ['beforeNone', i + 1] : ['before', i + 1, d]));
+      const facts = [...waits, ...voiceFacts(analysis, v.measure)];
       if (facts.length) kids.push(h('ul', { class: 'voice-facts' }, facts.map(([k, ...n]) => h('li', {}, t(`voice_fact_${k}`, ...n)))));
       const cmp = analysis.previous ? compareTakes(analysis.previous.stats, summarise(analysis)) : [];
       if (cmp.length) kids.push(h('div', { class: 'voice-compare' }, h('p', { class: 'muted small' }, t(v.compare === 'baseline' ? 'voiceVsBase' : 'voiceVsPrev')),
         h('ul', { class: 'voice-facts' }, cmp.map((c) => h('li', {}, t(`voice_cmp_${c.key}_${c.change}`))))));
       else if (v.compare !== 'none') kids.push(h('p', { class: 'muted small' }, t('voiceFirstTake')));
       if (url) kids.push(h('audio', { class: 'voice-audio', controls: true, src: url, 'aria-label': t('voiceListen') }));
-      kids.push(h('button', { type: 'button', class: 'btn btn-ghost small', onclick: () => { analysis = null; dropUrl(); changed(); } }, t('voiceAgain')));
+      kids.push(h('button', { type: 'button', class: 'btn btn-ghost small', 'data-f': 'again', onclick: () => { analysis = null; if (reply) { if (speaking) { stopVoice(); settle(sayNo); } turn = 0; said = false; } dropUrl(); changed(); } }, t('voiceAgain')));
       // Too little voice to count (a quiet mic, a far phone): say so, and let him go on by saying it aloud.
       if (!voiceDone(analysis, said)) {
         kids.push(h('p', { class: 'notice', role: 'status' }, t('voiceTooQuiet')),
@@ -177,7 +348,15 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
       }
     }
     if (voiceDone(analysis, said)) kids.push(h('div', { class: 'voice-checks' }, h('h3', { class: 'small' }, t('voiceCheckTitle')), v.check.map(chooseBox)));
-    root.replaceChildren(...kids);
+    // The card is drawn anew: the keyboard or screen reader stays on the same button, or goes to the main one.
+    const active = document.activeElement;
+    const at = active && active !== root && body.contains(active) ? active.getAttribute('data-f') : null;
+    body.replaceChildren(...kids);
+    if (at) {
+      const all = [...body.querySelectorAll('[data-f]')];
+      const to = all.find((b) => b.getAttribute('data-f') === at) || all.find((b) => b.getAttribute('data-f') === 'main') || root;
+      to.focus({ preventScroll: true });
+    }
   }
 
   draw();
