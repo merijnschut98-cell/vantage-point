@@ -1757,9 +1757,9 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 
 /* v18 G1: lesson pictures (src/ui/picture.js). Every colour is a token, so light and dark both work. */
 .picture { margin: 16px 0 4px; }
-/* On the smallest phones a card's picture runs to the card's edges, so its text stays 11 px or more (a chart has its
-   own rule further down). */
-@media (max-width: 349px) { .card .picture:not(.chart) { margin-left: -16px; margin-right: -16px; } }
+/* On the smallest phones a card's picture runs to the card's edges, so its text stays 11 px or more (a film card has
+   no padding to run over, a chart has its own rule further down). */
+@media (max-width: 349px) { .card:not(.film-card) .picture:not(.chart), .reel-card .picture:not(.chart) { margin-left: -16px; margin-right: -16px; } }
 .pic-svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
 .pic-box { stroke: color-mix(in srgb, var(--muted) 45%, var(--card)); stroke-width: 1; fill: var(--card); }
 .pic-head { fill: var(--primary); }

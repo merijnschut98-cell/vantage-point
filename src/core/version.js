@@ -23,6 +23,7 @@ export async function offlineState({ nav, cachesApi, swReg, swError }) {
   try {
     if (!('serviceWorker' in nav)) return { id: 'unsupported' };
     const sw = nav.serviceWorker; // throws SecurityError when the browser blocks site storage
+    if (!sw) return { id: 'unsupported' }; // there in name only: some private windows
     if (!cachesApi) return { id: 'storage', name: 'NotSupportedError' };
     const stored = await shellReady(cachesApi);
     if (stored && sw.controller) return { id: 'ready' };

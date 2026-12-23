@@ -305,6 +305,9 @@ export function renderLesson(app, params, root) {
     function land() {
       const card = main.querySelector('.lesson-done') || main.querySelector('.card'); // the end screen holds cards of its own
       if (!card || typeof card.focus !== 'function') return;
+      // Its name, or a screen reader has nothing to say on arriving: the end's title, the question, else the micro lesson.
+      const own = card.querySelector('.view-title') || card.querySelector('.quiz-q');
+      card.setAttribute('aria-label', own ? own.textContent : parts ? t('partOfTitle', pi + 1, parts.length, parts[pi].title) : lesson.title);
       card.setAttribute('tabindex', '-1');
       card.focus({ preventScroll: true });
     }
@@ -1011,7 +1014,7 @@ export function renderLesson(app, params, root) {
     // The end of a lesson is the view (look Task 5): the mountain, the gist, one button on.
     // The celebration's own Ken figure gives way to the wolf in the picture (one Ken, one bubble
     // at most); a medal's bubble stays. Plan, guess, explain back, situation and say-it sit behind More.
-    function done(res) { main.replaceChildren(doneView(res)); land(); }
+    function done(res) { main.replaceChildren(doneView(res)); window.scrollTo(0, 0); land(); } // the answers were scrolled down
     function doneView(res, run = null) {
       finished = true;
       const minimal = reelMode && run !== null; // the deck's lighter end screen: the run's XP, one medal line at most

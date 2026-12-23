@@ -357,6 +357,9 @@ const trackFocus = () => {
 
 test('after Verder the new step takes focus, through the questions to the lesson end; opening takes none', async () => {
   const restore = trackFocus();
+  const scrolls = [];
+  const scrollTo = window.scrollTo;
+  window.scrollTo = (...at) => { scrolls.push(at); };
   try {
     const { app } = fakeApp(withParts(done('push', 'kwh', 'ledger')));
     const root = document.createElement('div');
@@ -369,6 +372,7 @@ test('after Verder the new step takes focus, through the questions to the lesson
       // a tap on an answer redraws inside the quiz; only the steps the lesson draws are counted
       const answering = !!root.querySelector('.quiz-card') || !!root.querySelector('.quiz-review');
       document.activeElement = null;
+      scrolls.length = 0;
       const num = root.querySelector('.quiz-num'); // the guess back, a number
       if (num) { num.value = String(all.find((x) => x.q === root.querySelector('.quiz-q').textContent).number); primary(root).click(); }
       else if (root.querySelector('.kind-order')) {
@@ -390,8 +394,11 @@ test('after Verder the new step takes focus, through the questions to the lesson
       seen.add(card().className);
       assert.equal(document.activeElement, card(), `focus is on ${card().className}`);
       assert.equal(card().getAttribute('tabindex'), '-1');
+      if (!card().classList.contains('part-finish')) assert.ok(card().getAttribute('aria-label'), `a screen reader hears a name on ${card().className}`);
     }
     assert.ok(root.querySelector('.lesson-done'));
+    assert.equal(root.querySelector('.lesson-done').getAttribute('aria-label'), root.querySelector('.view-title').textContent);
+    assert.deepEqual(scrolls.at(-1), [0, 0], 'the end opens at its top, not where the answers were scrolled to');
     assert.ok(seen.size >= 3, [...seen].join(' | '));
-  } finally { restore(); }
+  } finally { restore(); window.scrollTo = scrollTo; }
 });

@@ -187,5 +187,5 @@ test('a very long word in a table\'s row head widens that column; a short one le
 
 test('on the smallest phones a picture runs to its card\'s edges, so its text stays 11 px', () => {
   const sheet = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
-  assert.match(sheet, /@media \(max-width: 349px\) \{ \.card \.picture:not\(\.chart\) \{ margin-left: -16px; margin-right: -16px; \} \}/);
+  assert.match(sheet, /@media \(max-width: 349px\) \{ \.card:not\(\.film-card\) \.picture:not\(\.chart\), \.reel-card \.picture:not\(\.chart\) \{ margin-left: -16px; margin-right: -16px; \} \}/);
 });

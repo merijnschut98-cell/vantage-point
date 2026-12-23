@@ -49,6 +49,7 @@ test('offline state: ready, not ready, installing and the refusals', async () =>
   assert.deepEqual(await state({ nav: nav(null, { installing: {} }) }), { id: 'installing' });
   assert.deepEqual(await state({ cachesApi: cachesWith([]), nav: nav({}, { waiting: {} }) }), { id: 'installing' });
   assert.deepEqual(await state({ nav: {} }), { id: 'unsupported' });
+  assert.deepEqual(await state({ nav: { serviceWorker: undefined } }), { id: 'unsupported' }, 'a private window has it in name only');
   assert.deepEqual(await state({ cachesApi: { match: async () => { throw boom('SecurityError'); } } }), { id: 'storage', name: 'SecurityError' });
   assert.deepEqual(await state({ cachesApi: undefined }), { id: 'storage', name: 'NotSupportedError' });
   assert.deepEqual(await state({ nav: nav(null), swError: 'SecurityError' }), { id: 'failed', name: 'SecurityError' });
