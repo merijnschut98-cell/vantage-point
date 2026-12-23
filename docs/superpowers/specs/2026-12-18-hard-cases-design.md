@@ -639,3 +639,13 @@ Answer by letter. The recommended option is first and marked.
 ## Merijn's answers (23 Dec 2026)
 
 D1 a: per subject, a block of practice cases under the modules, with a link from the module a case leans on. D2 a: one storyline that his choices colour. D3 a: quality of the choices only in the review at the end. D4 a: opens when the module it leans on is finished, all four levels. D5 a: two pilots, he plays them on his phone, then one per field, nine in all. D6 a: XP the first time, extra for a strong first try, a few badges, no effect on medals. D7 c: nothing comes back in the reviews (differs from the recommendation: drop the two review questions per case, the ids `#c1`, their tests and the due-list work; replaying stays possible, without XP). D8: on the card stack (asked anew now that the deck goes to every module); building starts when the deck is live everywhere.
+
+## As built (23 Dec 2026, after the review of the core)
+
+Where this differs from sections 2, 5 and 9, this holds; the reasons are in `docs/superpowers/content/reviews/cases-core-review.md`.
+
+- The case files are `src/content/cases/<caseId>.nl.js` and `.en.js`, and they are the only copy. The list `CASES` is in `src/content/cases/index.js`. The drafts folder keeps the truth table, the sources and the played paths.
+- A case has a version `v`; an ending variant has a `month`, and the two endings shown are told in the order of time.
+- A half-finished run is `{ s, v, n, p }`: seed, version of the case, which play it is, and the picks.
+- Step kinds are `choose` and `ask`. The kind `flag` (2.2) is not built: it has one right set of ticks, so it is a lesson question.
+- `node src/content/courses/validate.js` replaces the script that checked the drafts.
