@@ -996,3 +996,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | fixes practice test perf.dashboards | sonnet | 35 | 3.3 min | 217k | 20 points plus blind notes, in re-review |
 | 2026-12-23 | second blind round, dashboards test | sonnet | 18 | 0.5 min | 93k | 37 of 38 right; 1 option changed |
 | 2026-12-23 | re-review practice test perf.dashboards | sonnet | 26 | 1.8 min | 203k | approved after 2 small texts |
+| 2026-12-23 | fixes shared phone (I1, I2, M1-M9) | sonnet | - | - | - | 13 commits, 2587 tests, in re-review |
