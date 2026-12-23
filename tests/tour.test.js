@@ -23,11 +23,12 @@ test('tourModel: the four subjects in order, counts computed from the data', () 
     assert.equal(s.hasMap, true);
     assert.ok(MODULES.find((x) => x.id === s.firstModule && x.subject === id));
   }
-  // Prestaties: eight places, no map until wiring F3.
+  // Prestaties: eight places on its own map.
   const perf = m.find((x) => x.id === 'perf');
   assert.equal(perf.modules, 8);
   assert.equal(perf.lessons, MODULES.filter((x) => x.subject === 'perf').reduce((n, x) => n + x.lessons.length, 0));
   assert.equal(perf.films, 0);
+  assert.equal(perf.hasMap, true);
   assert.equal(perf.firstModule, 'perf.goals');
   const speak = m[0];
   assert.equal(speak.drills, DRILLS.length);
@@ -78,13 +79,13 @@ test('welcome: the last slide offers two choices, Aan de slag and Ik kijk rond',
   assert.equal(app.state.onboarded, true);
 });
 
-test('tour: Engineering and Projecten list the map zones in the map order', async () => {
+test('tour: Engineering, Projecten and Prestaties list the map zones in the map order', async () => {
   const { renderTour } = await import('../src/ui/tour.js');
   const { mapFor } = await import('../src/content/courses/maps/index.js');
   const app = { lang: 'nl', state: defaultState(), today: () => '2026-11-16', t: (k, ...a) => (typeof STRINGS.nl[k] === 'function' ? STRINGS.nl[k](...a) : STRINGS.nl[k]), setSubject() {}, go() {} };
   const root = document.createElement('div');
   renderTour(app, {}, root);
-  for (const id of ['eng', 'pm']) {
+  for (const id of ['eng', 'pm', 'perf']) {
     const rows = root.querySelectorAll('.tour-' + id + ' .tour-zone');
     const zones = mapFor(id).zones;
     assert.equal(rows.length, zones.length);
