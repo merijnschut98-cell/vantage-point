@@ -468,6 +468,7 @@ export default {
         },
         {
           q: 'Je zit bij de fasepoort van Measure. De sponsor vraagt wat de handtekening op de kaart van de huidige situatie voor het project betekent. Welk antwoord klopt?',
+          hint: 'Wat zegt een handtekening onder een kaart van vandaag, en wat nog niet?',
           options: ['Dat de kaart perfect is en het proces niet meer ter discussie staat', 'Dat de verbeteringen op de kaart zijn goedgekeurd en in de volgende fase worden doorgevoerd door de sponsor', 'Dat de kaart eigendom van de sponsor is en naar de directie gaat', 'Dat de baaneigenaren hem accepteren als hoe het proces nu loopt, met genoteerd wat hij weglaat'],
           answer: 'Dat de baaneigenaren hem accepteren als hoe het proces nu loopt, met genoteerd wat hij weglaat',
           why: 'De handtekening is akkoord over het uitgangspunt, niet over een oplossing en niet over perfectie. Daarom noteer je wat de kaart buiten beeld laat. Verbeteringen goedkeuren hoort bij Analyse en Improve.',
@@ -568,6 +569,7 @@ export default {
         },
         {
           q: 'Een collega wil de nulmeting nemen na de eerste snelle verbeteringen, “want dan zijn de getallen schoner”. Wat is daar mis mee?',
+          hint: 'Na de eerste verbeteringen is het proces al anders. Waarmee vergelijk je dan straks?',
           options: ['Niets, zolang de snelle verbeteringen bij de nulmeting worden genoemd', 'Je meet een proces dat al veranderd is, dus de startlijn is beter dan de echte', 'De nulmeting zou gedaan worden door iemand anders dan de mensen die het werk doen', 'Snelle verbeteringen zijn niet toegestaan tijdens Measure, dus de getallen worden afgewezen'],
           answer: 'Je meet een proces dat al veranderd is, dus de startlijn is beter dan de echte',
           why: 'Een nulmeting beschrijft het proces voor elke verandering. De verbeteringen opsommen maakt ze niet ongedaan, en ze zijn niet verboden, ze komen alleen na de nulmeting.',
@@ -1170,7 +1172,7 @@ export default {
         {
           id: 'rty',
           title: 'Ketenrendement',
-          teach: ['Het ketenrendement (rolled throughput yield, RTY) is het aandeel items dat alle stappen de eerste keer goed doorkomt: vermenigvuldig de first pass yields. Stappen van 95%, 90% en 98% geven 0,95 × 0,90 × 0,98 = 0,838, dus 83,8%: zo’n 16 van de 100 items heeft ergens herwerk nodig. Het is hetzelfde als het %C&A vermenigvuldigen dat je op een proceskaart onder elk vak zet.'],
+          teach: ['Het ketenrendement (RTY) is het aandeel items dat alle stappen de eerste keer goed doorkomt: vermenigvuldig de first pass yields. Stappen van 95%, 90% en 98% geven 0,95 × 0,90 × 0,98 = 0,838, dus 83,8%: zo’n 16 van de 100 items heeft ergens herwerk nodig. Het is hetzelfde als het %C&A vermenigvuldigen dat je op een proceskaart onder elk vak zet.'],
           why: ['Een item moet bij elke stap opnieuw slagen. De kans dat het alle stappen haalt is de kans van stap 1 maal die van stap 2 maal die van stap 3, en elke factor is kleiner dan 1.'],
           simpler: ['Denk aan drie schakelaars achter elkaar die elk meestal werken. Het licht gaat alleen aan als alle drie werken. Hoe meer schakelaars, hoe vaker het licht uitblijft, ook al falen ze zelden.'],
           ask: ['r3'],
@@ -1211,6 +1213,7 @@ export default {
         },
         {
           q: 'Vier stappen hebben een first pass yield van 98%, 95%, 90% en 99%. Welke uitspraak over het ketenrendement klopt?',
+          hint: 'Elk stuk moet alle vier de stappen door. Wat doe je dan met de vier aandelen?',
           options: ['Ongeveer 95% van de items komt door, het gemiddelde van de vier stappen', 'Ongeveer 90% van de items komt door, het rendement van de zwakste stap', 'Ongeveer 83% van de items komt alle vier de stappen de eerste keer goed door', 'Ongeveer 99% van de items komt door, want de laatste stap controleert alles'],
           answer: 'Ongeveer 83% van de items komt alle vier de stappen de eerste keer goed door',
           why: 'Je vermenigvuldigt: 0,98 × 0,95 × 0,90 × 0,99 = 0,83. Een gemiddelde of de zwakste stap verbergt dat elke stap zijn deel verliest, en een laatste controle maakt eerder herwerk niet ongedaan.',
@@ -1258,7 +1261,7 @@ export default {
         },
         {
           term: 'Ketenrendement',
-          def: 'Het aandeel items dat alle stappen de eerste keer goed doorkomt: het product van de first pass yields (RTY).',
+          def: 'Het aandeel items dat alle stappen de eerste keer goed doorkomt: het product van de first pass yields (rolled throughput yield, RTY).',
         },
       ],
     },
@@ -1343,6 +1346,7 @@ export default {
         },
         {
           q: 'De klant rapporteert al “gemiddelde offertetijd per maand” aan zijn toezichthouder. Jouw hoofdmaat is het aandeel binnen 10 dagen. Wat is de beste manier om daarmee om te gaan?',
+          hint: 'De klant moet zijn getal blijven melden. Kan jouw maat ernaast bestaan, en over welke periode?',
           kind: 'best',
           options: ['Het gemiddelde van de toezichthouder als hoofdmaat gebruiken, zodat het resultaat past bij wat de klant rapporteert', 'Slechts je eigen maat rapporteren, want het gemiddelde verbergt de late offertes', 'Beide tonen voor de nulmetingsperiode en met de sponsor afspreken op welke het project wordt beoordeeld vóór de fasepoort', 'Het aandeel binnen 10 dagen laten vallen, want twee maten verwarren de directie'],
           answer: 'Beide tonen voor de nulmetingsperiode en met de sponsor afspreken op welke het project wordt beoordeeld vóór de fasepoort',
@@ -1848,6 +1852,7 @@ export default {
         },
         {
           q: 'Twee processen hebben 6.210 en 250.000 DPMO. Wat zegt het sigmaniveau over de twee?',
+          hint: 'Kijk welke van de twee vaker de eis mist, en hoe de schaal daarop reageert.',
           options: ['Het tweede proces heeft het hogere sigmaniveau, want 250.000 is een groter getal', 'Ze hebben hetzelfde sigmaniveau, want sigma meet de spreiding en niet de defecten', 'Het eerste proces heeft het hogere sigmaniveau: minder defecten per miljoen geeft meer sigma', 'Dat valt niet te zeggen zonder een Cpk van beide processen'],
           answer: 'Het eerste proces heeft het hogere sigmaniveau: minder defecten per miljoen geeft meer sigma',
           why: 'Het sigmaniveau is een andere schaal voor hetzelfde aandeel defecten. Minder defecten per miljoen horen bij meer sigma’s: 6.210 DPMO is ongeveer 4 sigma en 250.000 is ongeveer 2,2 sigma.',
