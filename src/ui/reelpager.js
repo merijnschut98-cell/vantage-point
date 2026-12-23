@@ -25,6 +25,9 @@ export const EAT_MS = 400; // how long after a sideways mouse drag its own click
 // marked data-no-swipe (a running take). A picture, a chart and an order question are only tapped, so a swipe there
 // turns the card like anywhere else. A swipe on the header and the edges (surface) turns the card too.
 export const NO_SWIPE = ['video', 'audio', 'input', 'select', 'textarea', '[data-no-swipe]', '.film-stage', '.figure-wrap'];
+// Android's back gesture starts at the side of the screen: a touch that starts there turns no card.
+export const EDGE_PX = 24;
+const atSide = (x) => { const w = typeof window !== 'undefined' ? window.innerWidth : 0; return w > 0 && (x < EDGE_PX || x > w - EDGE_PX); };
 export const FOLLOW_PX = 8; // a drag decides between sideways (the card follows) and up-down (the card scrolls)
 
 const reducedMotion = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && !!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -250,7 +253,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip,
   };
   const pt = (p) => [p.clientX || 0, p.clientY || 0];
   // One finger swipes. A second finger (a pinch) ends the drag, and what is left of it starts none.
-  const onTouchStart = (e) => { if (e.touches && e.touches.length > 1) { cancel(); return; } if (ownGesture(e)) { start = null; return; } const p = e.touches && e.touches[0]; if (p) begin(...pt(p)); };
+  const onTouchStart = (e) => { if (e.touches && e.touches.length > 1) { cancel(); return; } if (ownGesture(e)) { start = null; return; } const p = e.touches && e.touches[0]; if (p && sideways && atSide(p.clientX)) { start = null; return; } if (p) begin(...pt(p)); };
   const onTouchMove = (e) => { const p = e.touches && e.touches[0]; if (p) follow(...pt(p)); };
   const onTouchEnd = (e) => { const p = e.changedTouches && e.changedTouches[0]; if (p) finish(...pt(p)); };
   const onTouchCancel = () => cancel();

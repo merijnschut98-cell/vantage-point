@@ -70,6 +70,11 @@ export function renderFeedback(app, params, root) {
     return undefined;
   }
 
+  // The phone's back (no cross here): home, or the lesson it came from, with the round saved.
+  const head = root.querySelector('header');
+  head.setAttribute('data-back', '');
+  head.vpBack = () => { commit(); app.go('home'); };
+
   function commit() {
     if (st.applied) return st.result;
     st.applied = true;
