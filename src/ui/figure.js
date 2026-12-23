@@ -8,6 +8,12 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 
+// The page check, loaded only when a film or figure opens: the worker refreshes this file in the cache of the old
+// version, where a new module is missing until the new worker has its whole list, and a static import would then
+// stop the app from starting offline. When it cannot be loaded this rejects, so the caller takes its fallback and
+// nothing goes into a frame unchecked.
+const allowedPage = (...a) => import('../core/framecsp.js').then((m) => m.allowedPage(...a));
+
 // The app's theme setting, resolved to what the figure page understands.
 export function figureTheme(setting, prefersDark) {
   if (setting === 'light' || setting === 'dark') return setting;
@@ -32,12 +38,16 @@ export async function figureAvailable(src, fetchFn = globalThis.fetch) {
 // The query string goes in the frame name (the page reads it with searchOf);
 // call this before the frame goes into the document, as a frame takes its
 // name when it is created.
-export async function loadFigure(frame, src, fetchFn = globalThis.fetch) {
+export async function loadFigure(frame, src, fetchFn = globalThis.fetch, wait) {
   const q = src.indexOf('?');
-  try {
+  const get = async () => {
     const res = await fetchFn(q < 0 ? src : src.slice(0, q));
-    if (!res || !res.ok) return false;
-    const html = await res.text();
+    return res && res.ok ? res.text() : null;
+  };
+  try {
+    const first = await get();
+    const html = first === null ? null : await allowedPage(first, get, wait);
+    if (html === null) return false;
     frame.name = q < 0 ? '' : src.slice(q);
     frame.srcdoc = html;
     return true;
