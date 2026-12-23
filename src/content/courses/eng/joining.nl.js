@@ -1851,7 +1851,7 @@ export default {
         },
         {
           term: 'Vervorming',
-          def: 'Krom trekken of krimpen van het onderdeel door de laswarmte.',
+          def: 'Krom trekken of krimpen van het onderdeel door de laswarmte. Algemeen: een verandering van vorm, ook onder belasting.',
         },
         {
           term: 'ISO 5817',
@@ -3167,7 +3167,7 @@ export default {
           id: 'springs',
           title: 'Twee veren in een verbinding',
           teach: [
-            'Een voorgespannen verbinding is een systeem van twee veren: de bout wordt uitgerekt, de geklemde delen worden samengedrukt. De verspanningsdriehoek tekent dat: kracht tegen vormverandering, met een steile lijn voor de stijve delen en een vlakkere lijn voor de slankere bout.\n\nKomt er van buiten een trekkracht bij, dan rekt de bout iets verder en ontspannen de delen iets. Hoeveel elk krijgt, hangt af van hun stijfheid.',
+            'Een voorgespannen verbinding is een systeem van twee veren: de bout wordt uitgerekt, de geklemde delen worden samengedrukt. De verspanningsdriehoek tekent dat: kracht tegen vervorming, met een steile lijn voor de stijve delen en een vlakkere lijn voor de slankere bout.\n\nKomt er van buiten een trekkracht bij, dan rekt de bout iets verder en ontspannen de delen iets. Hoeveel elk krijgt, hangt af van hun stijfheid.',
           ],
           why: [
             'De bout rekt uit en de delen worden ingedrukt: allebei veren, maar de delen zijn veel stijver. Een externe kracht verdeelt zich over die veren naar hun stijfheid.',
