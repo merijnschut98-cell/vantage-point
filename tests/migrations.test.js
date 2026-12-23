@@ -200,6 +200,8 @@ test('the progress check stops when the trigger that renews updated_at is not th
   assert.match(sql, /'hard_stops_pass',[^']*?and k\.updated_at_renewed, 'checks'/);
   assert.ok(sql.includes("'updated_at_renewed', k.updated_at_renewed"), 'not among the checks');
   assert.ok(sql.includes("exists ( select 1 from pg_trigger t where t.tgrelid = 'public.progress'::regclass and t.tgname = 'progress_touch' "
-    + "and t.tgenabled in ('o', 'a') and t.tgtype = 23 and t.tgqual is null and t.tgattr::text = '') as updated_at_renewed"), 'another condition');
+    + "and t.tgenabled in ('o', 'a') and t.tgtype = 23 and t.tgqual is null and t.tgattr::text = '' and (select p.prosrc ~* "), 'another condition');
+  assert.ok(sql.includes("from pg_proc p where p.oid = t.tgfoid)) and (select count(*) = 1 from pg_trigger t "
+    + "where t.tgrelid = 'public.progress'::regclass and not t.tgisinternal) as updated_at_renewed"), 'the function or a second trigger is not checked');
   assert.ok(sql.includes("'function', pg_get_functiondef(tgfoid)"), 'the function is not shown');
 });

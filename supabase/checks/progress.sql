@@ -116,11 +116,18 @@ from (
 
     -- The app writes only onto the updated_at it saw, and never sends one itself: without this
     -- trigger (for each row, before, insert and update: tgtype 23) a write could replace newer progress.
+    -- Its function must only set updated_at to the time and return the row. Strict on purpose: another
+    -- harmless wording stops here too; read the function under triggers, then add that wording.
     exists (
       select 1 from pg_trigger t
       where t.tgrelid = 'public.progress'::regclass and t.tgname = 'progress_touch'
         and t.tgenabled in ('O', 'A') and t.tgtype = 23
-        and t.tgqual is null and t.tgattr::text = '') as updated_at_renewed,
+        and t.tgqual is null and t.tgattr::text = ''
+        and (select p.prosrc ~* '^\s*begin\s+new\.updated_at\s*:?=\s*(now|clock_timestamp)\(\)\s*\u003b\s*return\s+new\s*\u003b\s*end\s*\u003b?\s*$'
+          from pg_proc p where p.oid = t.tgfoid))
+    -- A later trigger could put the old value back.
+    and (select count(*) = 1 from pg_trigger t
+      where t.tgrelid = 'public.progress'::regclass and not t.tgisinternal) as updated_at_renewed,
 
     (select count(*) = 2
       from pg_roles

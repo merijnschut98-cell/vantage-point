@@ -526,13 +526,55 @@ test('back in the app: what the running sync brought in still counts as changed'
   assert.equal(pulls, 2);
 });
 
+// Timers and answers by hand: `due` holds the planned syncs, `answer` lets a write finish.
+function slow({ fail = 0 } = {}) {
+  let state = { ...defaultState() };
+  const due = []; const sent = []; const waiting = [];
+  const cloud = {
+    pull: async () => ({ ok: true, state: null, rev: 'r' }),
+    push: async (s) => {
+      sent.push(s.xp);
+      const n = sent.length;
+      await new Promise((r) => { waiting.push(r); });
+      return n <= fail ? { ok: false, error: 'network' } : { ok: true, written: true, rev: 'r' };
+    },
+  };
+  const syncer = createSyncer({ cloud, getState: () => state, setState: (s) => { state = s; }, schedule: (f) => due.push(f), cancel: () => {} });
+  const settle = () => new Promise((r) => { setImmediate(r); });
+  return {
+    syncer, due, sent,
+    earn: (xp) => { state = { ...state, xp }; syncer.changed(); due.shift()(); },
+    answer: async () => { await settle(); waiting.shift()(); await settle(); },
+  };
+}
+
+test('changes that keep coming while syncs are writing: each reaches the cloud, and then it stops', async () => {
+  const d = slow();
+  d.syncer.syncNow();
+  await new Promise((r) => { setImmediate(r); });
+  d.earn(1);
+  await d.answer();
+  d.earn(2);
+  d.earn(3);
+  await d.answer();
+  await d.answer();
+  assert.deepEqual(d.sent, [0, 1, 3]);
+  assert.equal(d.due.length, 0, 'a finished sync plans another one');
+});
+
+test('a change while a sync is failing still gets its own sync', async () => {
+  const d = slow({ fail: 1 });
+  d.syncer.syncNow();
+  await new Promise((r) => { setImmediate(r); });
+  d.earn(7);
+  await d.answer();
+  await d.answer();
+  assert.deepEqual(d.sent, [0, 7]);
+});
+
 // app.js cannot be loaded here (it starts the app), so its wiring is read as text.
 test('app.js asks for a fresh sync on return, and startSync passes that on', () => {
-  const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
-  const onReturn = app.match(/^document\.addEventListener\('visibilitychange',[\s\S]*?^\}\);/m);
-  assert.ok(onReturn, 'no visibilitychange handler');
-  assert.match(onReturn[0], /app\.startSync\(\{ fresh: true \}\)/);
-  const startSync = app.match(/^ {2}async startSync\(opts\) \{[\s\S]*?^ {2}\},/m);
-  assert.ok(startSync, 'startSync takes no options');
-  assert.match(startSync[0], /this\.syncer\.syncNow\(opts\)/);
+  const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8').replace(/^\s*\/\/.*$|\s\/\/ .*$/gm, '').replace(/\s+/g, ' ');
+  assert.ok(app.includes("document.addEventListener('visibilitychange', () => { if (app.state.settings.syncOn && app.cloud) { if (document.visibilityState === 'hidden') app.syncer.leaving(); else { app.startSync({ fresh: true }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); }); } }"), 'return to the app');
+  assert.ok(app.includes('async startSync(opts) { this.ensureCloud(); const res = await this.syncer.syncNow(opts);'), 'startSync');
 });
