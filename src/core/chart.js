@@ -42,6 +42,25 @@ function evenInTime(labels) {
   });
 }
 
+// ---- The funnel plot: sites of different size on one rate ----
+export const FUNNEL_ALPHA = 0.001; // the share of chance outside each limit
+// The lowest count of n that is still inside: the first k with P(X <= k) above alpha, X binomial(n, p). The terms are
+// built in logs, so a large n does not underflow to nothing. A tail of exactly alpha is outside; the margin keeps
+// that so where floats round it up (0.1 ** 3).
+function firstInside(n, p) {
+  if (p <= 0) return 0;
+  if (p >= 1) return n;
+  let term = n * Math.log1p(-p), below = 0;
+  for (let k = 0; k < n; k += 1) {
+    below += Math.exp(term);
+    if (below > FUNNEL_ALPHA * (1 + 1e-9)) return k;
+    term += Math.log(((n - k) / (k + 1)) * (p / (1 - p)));
+  }
+  return n;
+}
+// [lowest, highest] count inside. The highest is the lowest of the misses, counted from the other end.
+export const binomialLimits = (n, p) => [firstInside(n, p), n - firstInside(n, 1 - p)];
+
 // The rows of a panel's key: { id, name, label } plus what the sample needs. Same id = same sample.
 export function keyRows(p, lang) {
   return [

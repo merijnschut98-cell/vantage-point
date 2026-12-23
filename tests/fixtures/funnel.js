@@ -1,0 +1,3 @@
+// The funnel of perf.variation.smallcounts: twelve sites (drafts/perf.variation/compare.README.md).
+const L = (en, nl = en) => ({ en, nl });
+export const FUNNEL = {kind:'chart',type:'funnel',title:L('Sites on time','Vestigingen op tijd'),axis:{min:50,max:100,step:10,unit:L('%')},x:{min:0,max:400,step:100,title:L('orders')},refs:[{role:'average',label:L('average','gemiddelde')},{role:'limit',label:L('limits','grenzen')}],series:[{look:'solid',label:L('site','vestiging'),values:[18,24,35,51,66,87,122,122,193,228,278,348],of:[20,30,40,60,80,100,140,180,220,260,320,400]}],marks:[{at:[8],label:L('outside the limits','buiten de grenzen')}]};
