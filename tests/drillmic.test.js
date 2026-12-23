@@ -56,7 +56,7 @@ test('switching away during a drill of a lesson closes the microphone and starts
   assert.equal(calls.length, 1);
   assert.equal(calls[0][0], 'round');
   assert.equal(calls[0][1].prompt.id, 'work:w01');
-  assert.equal(calls[0][1].notice, t('voiceStopped'));
+  assert.equal(calls[0][1].notice, t('drillStopped'));
   leave(); // what app.go does with the old screen
   await tick(5);
   assert.ok(recs.every((r) => !r.on), 'nothing listens any more');

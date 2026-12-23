@@ -1637,7 +1637,7 @@ export default {
           id: 'own',
           title: 'Find your own word',
           teach: [
-            'Many people have a few fixed words. For one it is “just”, for another “right?”. You hardly hear your own habit word, because it comes by itself.\n\nSo take one word at a time: find what comes back most in a recording and work on that this week. This is practical experience, not a tested recipe.',
+            'Many people have a few fixed words. For one it is “just”, for another “right?”. You hardly hear your own habit words, because they come by themselves.\n\nSo take one word at a time: find what comes back most in a recording and work on that this week. This is practical experience, not a tested recipe.',
           ],
           why: ['You can watch one habit while you talk. Guarding everything at once takes so much attention that you lose your point.'],
           ask: ['r0'],

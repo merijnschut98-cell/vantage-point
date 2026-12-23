@@ -263,7 +263,7 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
   let begun = false;
   const onHidden = () => {
     if (document.visibilityState !== 'hidden' || !begun || finished || st.mode !== 'speak') return;
-    app.go('round', { prompt, previous, timing: timingOverride, modifier: st.modifier || null, notice: t('voiceStopped') });
+    app.go('round', { prompt, previous, timing: timingOverride, modifier: st.modifier || null, notice: t('drillStopped') });
   };
   async function stayAwake() {
     try {
