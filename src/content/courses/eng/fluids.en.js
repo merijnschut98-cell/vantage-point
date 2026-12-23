@@ -94,6 +94,7 @@ export default {
       recall: [
         {
           q: 'A pipe has a friction pressure drop of 0.5 bar at 12 m³ per hour, turbulent flow. The flow is raised to 18 m³ per hour in the same pipe. Roughly what happens to the drop?',
+          hint: 'First see by what factor the flow grows. In turbulent flow, does the drop grow by that same factor, or faster?',
           options: ['It rises in proportion to the flow, to about 0.75 bar', 'It rises with the square of the flow, to about 1.1 bar', 'It stays about the same, because the pipe has not changed', 'It becomes about three times larger, to about 1.5 bar'],
           answer: 'It rises with the square of the flow, to about 1.1 bar',
           why: 'In turbulent flow the drop grows roughly with the flow squared: one and a half times the flow gives about 2.25 times the drop, so about 1.1 bar.',
@@ -156,7 +157,7 @@ export default {
       },
       sayIt: 'Explain to a production manager in 60 seconds why you can’t just push twice as much through the same pipe.',
       terms: [
-        { term: 'Head', def: 'Pump pressure expressed as metres of liquid column; 10 m of water is about 1 bar.' },
+        { term: 'Head', def: 'Pressure, such as a pump’s, expressed as metres of liquid column; 10 m of water is about 1 bar.' },
         { term: 'Pressure drop', def: 'Pressure lost to friction in pipes, valves and equipment; grows with velocity squared in turbulent flow.' },
         { term: 'DN', def: 'Nominal pipe diameter in mm; the real inside diameter depends on the wall thickness.' },
         { term: 'Laminar', def: 'Smooth flow in layers, typical of slow or thick liquids; little mixing.' },
@@ -268,6 +269,7 @@ export default {
         },
         {
           q: 'On a Moody chart, which two things do you need to read off the friction factor for turbulent flow?',
+          hint: 'Picture the chart: one number runs along the bottom, and each curve stands for a property of the pipe wall.',
           options: ['The Reynolds number and the relative roughness', 'The pump speed and the total length of the pipe', 'The liquid temperature and the number of bends', 'The flow in m³ per hour and the price of the pipe'],
           answer: 'The Reynolds number and the relative roughness',
           why: 'The Moody chart plots f against the Reynolds number, with one curve per relative roughness: wall roughness divided by diameter.',
@@ -381,7 +383,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A pressure survey on the cooling water supply to a chemical reactor, at the normal flow of 20 m³ per hour: pump discharge 5.2 bar, after the heat exchanger 4.6 bar, before the control valve 4.4 bar, after the valve 1.4 bar, return to the tower 1.0 bar. The valve has a rated Kv of 40. At this flow it works at a Kv of about 11.5, roughly 29% of its rating, and it takes 3.0 of the 4.2 bar circuit drop: about 71%.',
+            text: 'A pressure survey on the cooling water supply to a chemical reactor, at the normal flow of 20 m³ per hour: pump discharge 5.2 bar, after the heat exchanger 4.6 bar, before the control valve 4.4 bar, after the valve 1.4 bar, return to the tower 1.0 bar. The valve has a rated Kv of 40. At this flow it works at a Kv of about 11.5, roughly 29% of its rated value, and it takes 3.0 of the 4.2 bar circuit drop: about 71%.',
             ask: 'What does this say about the valve, and what do you propose?',
             reveal: 'The valve is far larger than this duty needs and lives at under a third of its range, while it burns most of the pump pressure. About 2 bar of that is unnecessary: roughly 1.1 kW of hydraulic power lost all year, before pump and motor losses.\n\nTrim the impeller or add a speed drive, so the valve takes about 1 bar and still controls.',
           },
@@ -423,12 +425,14 @@ export default {
       recall: [
         {
           q: 'The pressure drop across an open control valve in a water line becomes four times larger. What happens to the flow through the valve?',
+          hint: 'Think of the Kv formula: the flow does not grow one-for-one with the drop. Which mathematical step links them?',
           options: ['The flow doubles', 'The flow becomes four times larger', 'The flow stays the same', 'The flow halves'],
           answer: 'The flow doubles',
           why: 'For water, flow = Kv × √(pressure drop): four times the drop gives √4 = 2 times the flow.',
         },
         {
           q: 'A quick-closing valve stops water in a long steel line. According to the Joukowsky equation, what makes the pressure surge larger?',
+          hint: 'The surge comes from liquid that has to lose its motion. What about that motion can be bigger or smaller?',
           options: ['Closing the valve slowly instead of quickly', 'Switching from steel to plastic pipe', 'Stopping water that flows at a higher velocity', 'Stopping a lighter liquid than water'],
           answer: 'Stopping water that flows at a higher velocity',
           why: 'Surge = density × wave speed × change in velocity, so a larger velocity change gives a larger surge. Plastic pipe has a slower wave, a lighter liquid a lower density, and slow closing damps the surge.',
@@ -599,6 +603,7 @@ export default {
         },
         {
           q: 'A plant expects the electricity price to rise sharply. Why does that shift the economic pipe diameter on a new project?',
+          hint: 'The economic diameter balances two costs. Which of the two changes with the power price, and which pipe size lowers it?',
           options: ['Steel prices rise with the power price, so thinner pipes get cheaper', 'Dearer power makes a higher flow velocity in the pipe worthwhile', 'Pumping energy weighs more, so larger pipes pay off', 'It doesn’t: the pipe size follows from the flow and the fixed design velocity'],
           answer: 'Pumping energy weighs more, so larger pipes pay off',
           why: 'The optimum balances purchase cost against lifetime pumping cost; dearer energy tips it to bigger diameters.',
@@ -664,6 +669,7 @@ export default {
       pre: [
         {
           q: 'A centrifugal pump, one with a spinning wheel inside, runs with its discharge valve (the valve on its outlet) fully closed. What happens?',
+          hint: 'The wheel keeps turning while nothing can leave. Where does the energy from the motor end up?',
           options: ['Pressure rises a little, flow is zero and the liquid heats up', 'The pressure climbs until the pipe finally bursts open', 'The pump stops by itself as soon as the flow drops to zero', 'Nothing special happens: it is a normal operating point'],
           answer: 'Pressure rises a little, flow is zero and the liquid heats up',
           why: 'A centrifugal pump has a maximum head at zero flow; all its power then turns into heat in the trapped liquid.',
@@ -749,12 +755,14 @@ export default {
       recall: [
         {
           q: 'A gear pump, a positive displacement pump, is running and someone closes the discharge valve. What protects the pump and pipe?',
+          hint: 'This pump keeps pushing the same volume every turn. Where can that liquid go if the outlet is shut?',
           options: ['A check valve in the discharge line', 'A pressure relief valve', 'A strainer on the suction side of the pump', 'Nothing: the flow simply stops'],
           answer: 'A pressure relief valve',
           why: 'A positive displacement pump keeps pushing volume, so pressure climbs until a relief valve opens or something breaks. A check valve only stops backflow.',
         },
         {
           q: 'What is the duty point of a centrifugal pump?',
+          hint: 'The pump can offer many combinations, and the pipework asks for many. Which single one do you get in practice?',
           options: ['The flow printed on its nameplate by the pump maker', 'Where the pump curve and the system curve cross', 'The point on its curve with the highest head', 'The flow at which the pump starts to cavitate'],
           answer: 'Where the pump curve and the system curve cross',
           why: 'That is the only flow and head where what the pump delivers equals what the system needs.',
@@ -1239,6 +1247,7 @@ export default {
       recall: [
         {
           q: 'How do you work out the wire-to-water efficiency of a pump system with a motor, a drive and a pump?',
+          hint: 'Try it with round numbers: feed 100 units of electricity in and follow them through each part.',
           options: ['The average of the motor, drive and pump efficiencies', 'The pump efficiency, because motor and drive lose little', 'The product of the motor, drive and pump efficiencies', 'The lowest of the three efficiencies'],
           answer: 'The product of the motor, drive and pump efficiencies',
           why: 'Each link loses a share of what the previous one passes on, so the efficiencies multiply. With 95%, 97% and 70% only about 64% is left: lower than any single link.',
@@ -1844,7 +1853,7 @@ export default {
             'Every day the losses grow, but a cleaning costs a fixed amount. Averaged per day, waiting wins at first because the fixed cost spreads; later the growing loss wins. The minimum lies where they balance.',
           ],
           simpler: [
-            'Think of going to the hairdresser. If you go far too often, it costs a lot of time and money. If you never go, your hair gets worse and worse and you cannot see anything. Somewhere in the middle you have the lowest cost for a neat head. Cleaning works the same way.',
+            'Think of going to the hairdresser. If you go far too often, it costs a lot of time and money. If you never go, your hair gets worse and worse and you cannot see anything. Somewhere in the middle you have the lowest cost for looking neat. Cleaning works the same way.',
           ],
           ask: ['r2', 'c0'],
         },
@@ -2062,6 +2071,7 @@ export default {
         },
         {
           q: 'Why do plants return condensate to the boiler?',
+          hint: 'Think about what the boiler would otherwise have to take in: what was already done to this water, and what does it carry?',
           options: ['Dutch law requires plants to return their condensate', 'It is hot, clean water: it saves fuel, water and chemicals', 'Condensate is too dirty to use in the boiler, so it is reprocessed', 'Returned condensate raises the steam pressure in the boiler'],
           answer: 'It is hot, clean water: it saves fuel, water and chemicals',
           why: 'Returned condensate already carries heat and needs little treatment.',
@@ -2114,7 +2124,7 @@ export default {
         { term: 'Saturated steam', def: 'Steam at its boiling point; its pressure fixes its temperature.' },
         { term: 'Condensate', def: 'The hot water left after steam has given up its latent heat.' },
         { term: 'Steam trap', def: 'An automatic valve that lets condensate out of steam equipment and keeps steam in.' },
-        { term: 'Water hammer', def: 'Violent pressure shocks when condensate is slammed through steam pipes.' },
+        { term: 'Water hammer', def: 'Violent pressure shocks in a pipe, for example when condensate is slammed through steam pipes or a liquid stops suddenly.' },
         { term: 'Flash steam', def: 'Steam that forms when hot condensate drops to a lower pressure; normal, not a leak.' },
       ],
     },
@@ -2125,6 +2135,7 @@ export default {
       pre: [
         {
           q: 'In an open cooling tower, how is most of the heat removed from the water?',
+          hint: 'The air in the tower takes up only a little heat by getting warmer. What else can it take up?',
           options: ['By evaporating a small part of the water into the air', 'By running the water through finned tubes with air blown over them', 'By a chiller in the tower that makes cold with electricity', 'By cold outside air that cools the water without any water evaporating'],
           answer: 'By evaporating a small part of the water into the air',
           why: 'Evaporating water takes a lot of heat, so a small share that evaporates cools the rest.',
@@ -2405,7 +2416,8 @@ export default {
           why: 'The DOE advises testing weekly to monthly at high pressure and at least yearly at low pressure. Bare pipes lose heat as long as they are hot, also with dry steam.',
         },
         {
-          q: 'A plant wants to know where its steam goes: far more is produced than arrives at the departments. What is the best approach?',
+          q: 'A plant wants to know where its steam goes: far more is produced than arrives at the departments. What is the best way to go about it?',
+          hint: 'Ask for each option what you would really know afterwards that you do not know now.',
           kind: 'best',
           options: ['Assume the boiler efficiency from the nameplate and call the rest consumption', 'Measure steam per department and set it against the production: the unexplained gap is the loss', 'Fit a larger boiler so the gap is no longer noticed', 'Lower the steam pressure so less can be lost'],
           answer: 'Measure steam per department and set it against the production: the unexplained gap is the loss',
@@ -2537,6 +2549,7 @@ export default {
       recall: [
         {
           q: 'A speed drive costs €18,000 and saves €9,000 a year in electricity. How do you work out the payback time of that measure?',
+          hint: 'Try it on the two amounts in the question: which sum gives a number of years that makes sense?',
           options: ['The yearly cash saving divided by the investment', 'The investment multiplied by the life of the measure', 'The investment divided by the yearly cash saving', 'The saving in kWh divided by the running hours'],
           answer: 'The investment divided by the yearly cash saving',
           why: 'Payback time is the investment divided by the yearly cash saving, and it is the common first filter. Cost engineering shows how to use NPV and the rest after that.',
@@ -2549,6 +2562,7 @@ export default {
         },
         {
           q: 'A company asks whether its site falls under the Dutch energy-saving obligation. Which of these sites does?',
+          hint: 'There are two thresholds, one for electricity and one for gas. Must a site pass both, or is one enough?',
           options: ['A site using 40,000 kWh of electricity and 30,000 m³ of gas a year', 'A site using 30,000 kWh of electricity and 15,000 m³ of gas a year', 'A site using 45,000 kWh of electricity and 20,000 m³ of gas a year', 'A site using 20,000 kWh of electricity and 10,000 m³ of gas a year'],
           answer: 'A site using 40,000 kWh of electricity and 30,000 m³ of gas a year',
           why: 'The thresholds are 50,000 kWh of electricity or 25,000 m³ of gas a year; 30,000 m³ of gas crosses the gas threshold.',
