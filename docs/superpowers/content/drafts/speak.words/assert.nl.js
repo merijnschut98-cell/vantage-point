@@ -747,7 +747,7 @@ export default {
       },
       sayIt: 'Zeg één besluit twee keer hardop: tegen een vriend in je team en tegen iemand die je amper kent. Wat bleef gelijk, en wat werd anders?',
       terms: [
-        { term: 'boodschap', def: 'Het besluit of de vraag zelf. Die blijft voor iedereen even duidelijk.' },
+        { term: 'kern', def: 'Het besluit of de vraag zelf. Die blijft voor iedereen even duidelijk.' },
         { term: 'vorm', def: 'Alles eromheen: de plek, de tijd, je toon. Die pas je aan de persoon aan.' },
         { term: 'herstellen', def: 'Zeggen wat je verkeerd deed en wat je anders gaat doen, zonder je besluit terug te nemen.' },
       ],

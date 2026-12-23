@@ -747,7 +747,7 @@ export default {
       },
       sayIt: 'Say one decision aloud twice: to a friend in your team and to someone you hardly know. What stayed the same, and what changed?',
       terms: [
-        { term: 'message', def: 'The decision or the question itself. It stays equally clear for everyone.' },
+        { term: 'core', def: 'The decision or the question itself. It stays equally clear for everyone.' },
         { term: 'form', def: 'Everything around it: the place, the time, your tone. You fit that to the person.' },
         { term: 'repair', def: 'Saying what you did wrong and what you will do differently, without taking back your decision.' },
       ],
