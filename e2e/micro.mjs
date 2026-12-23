@@ -467,13 +467,17 @@ const filmScrubSection = (width) => async ({ browser, server }) => {
   await page.waitForTimeout(500);
   check(!followed, 'a finger drag on the video does not move the card');
   check(await reelIndex(page) === at0, 'and does not page');
-  await page.mouse.move(a, y);
+  // measured again: on a busy machine the poster can arrive late and move the video (this failed twice on 23 Dec)
+  const now = await video.boundingBox();
+  const y2 = Math.round(now.y + now.height / 2);
+  const under = await page.evaluate(([px, py]) => { const e = document.elementFromPoint(px, py); return e ? `${e.tagName}.${e.className}` : 'nothing'; }, [a, y2]);
+  await page.mouse.move(a, y2);
   await page.mouse.down();
-  await page.mouse.move((a + b) / 2, y, { steps: 4 });
-  await page.mouse.move(b, y, { steps: 4 });
+  await page.mouse.move((a + b) / 2, y2, { steps: 4 });
+  await page.mouse.move(b, y2, { steps: 4 });
   await page.mouse.up();
   await page.waitForTimeout(500);
-  check(await reelIndex(page) === at0, 'a mouse drag on the video does not page');
+  check(await reelIndex(page) === at0, `a mouse drag on the video does not page (video at ${Math.round(box.y)}, then ${Math.round(now.y)}; under the pointer: ${under})`);
   check(await page.evaluate(() => !document.querySelector('.reel-card:not([aria-hidden])').style.transform), 'the card is in place');
   await ctx.close();
   return errors;

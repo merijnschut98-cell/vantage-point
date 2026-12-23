@@ -365,7 +365,7 @@ export default {
             "Niets, want kalibratie is in ISO 9001 vrijblijvend",
           ],
           answer: "Nagaan of eerder goedgekeurde delen nog te vertrouwen zijn",
-          why: "Paragraaf 7.1.5.2 vraagt dat je beoordeelt of eerdere meetuitkomsten nog geldig zijn, en zo nodig actie neemt op die delen.",
+          why: "Paragraaf 7.1.5.2 vraagt dat je beoordeelt of eerdere meetuitkomsten nog geldig zijn, en zo nodig actie neemt op die delen. Kalibreren gebeurt vaak met eindmaten: geslepen blokjes van een precies bekende maat. De Zweed C.E. Johansson slijpte zijn eerste set rond 1896 deels thuis af, op de naaimachine van zijn vrouw met een slijpschijf erop.",
         },
         {
           q: "Een stalen deel komt warm uit de machine en wordt direct gemeten. Wat gebeurt er met de uitkomst?",
@@ -1454,7 +1454,7 @@ export default {
             "De band wordt smaller en de onderkant komt hoger te liggen",
           ],
           answer: "De band wordt smaller en de onderkant komt hoger te liggen",
-          why: "Met meer delen wordt de schatting nauwkeuriger; de band om de Cpk krimpt.",
+          why: "Met meer delen wordt de schatting nauwkeuriger; de band om de Cpk krimpt. Een kleine steekproef houdt je makkelijk voor de gek. Een brouwer wist dat al: William Gosset van Guinness werkte in 1908 uit hoe voorzichtig je met weinig metingen moet zijn. Omdat hij de brouwerij niet mocht noemen, publiceerde hij als “Student”.",
         },
         {
           q: "Een klant vraagt een processtudie voor een nieuw onderdeel. Welke opzet van de studie past daarbij het best?",
@@ -1892,7 +1892,7 @@ export default {
           q: "Zet deze foutsoorten in de volgorde van een pareto-diagram, van groot naar klein.",
           kind: "order",
           items: ["Kras (36)", "Deuk (20)", "Maat buiten spec (12)", "Verkeerd etiket (7)"],
-          why: "Het pareto-diagram zet de foutsoorten van groot naar klein.",
+          why: "Het pareto-diagram zet de foutsoorten van groot naar klein. Juran gaf later zelf toe dat hij de verkeerde naam had gekozen: Pareto had de verdeling van rijkdom bestudeerd, niet van kwaliteitsfouten. De naam is toch blijven plakken.",
         },
         {
           q: "Een verloopgrafiek toont 7 punten op rij boven de mediaan. Wat zegt dat volgens de gangbare regels?",
@@ -2178,7 +2178,7 @@ export default {
             "Een kaart maakt de operator overbodig",
           ],
           answer: "Je ziet een verandering voor er slechte delen komen",
-          why: "SPC volgt het proces terwijl het draait, zodat je ingrijpt voordat er afkeur ontstaat.",
+          why: "SPC volgt het proces terwijl het draait, zodat je ingrijpt voordat er afkeur ontstaat. De regelkaart begon bescheiden: een memo van 16 mei 1924, volgens zijn chef maar ongeveer een bladzijde lang, waarvan een derde een schets van de kaart was. Menig stuurgroepstuk is langer en levert minder op.",
         },
       ],
       practice: [

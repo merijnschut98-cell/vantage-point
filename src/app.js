@@ -42,6 +42,7 @@ import { homeSubject } from './core/today.js';
 import { renderLesson } from './ui/lesson.js';
 import { renderDue } from './ui/due.js';
 import { renderTest } from './ui/practicetest.js';
+import { renderPiece } from './ui/spokencheck.js';
 import { renderSituation } from './ui/situation.js';
 import { renderGlossary } from './ui/glossary.js';
 import { renderApply } from './ui/apply.js';
@@ -51,6 +52,7 @@ import { renderLevelCheck } from './ui/levelcheck.js';
 import { renderBadges } from './ui/badges.js';
 import { routeLeave, inRound, stayHome, resumeAtBoot, startSayItDrill } from './ui/drillround.js';
 import { watchBack } from './ui/backnav.js';
+import { renderNow } from './ui/nowpack.js';
 
 const SCREENS = {
   home: renderHome,
@@ -68,6 +70,7 @@ const SCREENS = {
   lesson: renderLesson,
   due: renderDue,
   test: renderTest,
+  piece: renderPiece,
   known: renderLevelCheck,
   situation: renderSituation,
   glossary: renderGlossary,
@@ -75,6 +78,7 @@ const SCREENS = {
   listenback: renderListenback,
   module: renderModule,
   badges: renderBadges,
+  now: renderNow,
 };
 
 // The service worker object, or nothing: some private windows have none, and a browser that blocks site storage throws on reading it.

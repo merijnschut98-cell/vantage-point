@@ -2,7 +2,7 @@ import { h, aiErrorText } from './dom.js';
 import { ico } from './icons.js';
 import { makePrompt } from '../core/lesson.js';
 import { runPartner, MAX_USER_TURNS } from '../core/partner.js';
-import { createRecognizer, speechSupported, refreshOnDevice } from '../core/speech.js';
+import { createRecognizer, speechSupported, refreshOnDevice, onAppHidden } from '../core/speech.js';
 import { say, hush } from '../core/voice.js';
 import { tokenize } from '../core/metrics.js';
 
@@ -192,10 +192,20 @@ export function renderConversation(app, _params, root) {
     }
   }
 
+  // Switching to another app while he talks closes the microphone; the conversation stays and this answer starts again.
+  const offHidden = onAppHidden(() => {
+    if (!recognizer) return;
+    const r = recognizer;
+    recognizer = null;
+    r.stop();
+    showInput(t('answerStopped'));
+  });
+
   showIntro();
 
   return () => {
     alive = false;
+    offHidden();
     if (recognizer) recognizer.stop();
     hush();
   };

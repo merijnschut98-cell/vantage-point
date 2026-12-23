@@ -2903,7 +2903,7 @@ export default {
           q: 'Een leverancier geeft voor een wisselplaat een kleine Taylor-exponent n op. Wat betekent dat in de werkplaats?',
           options: ['De standtijd hangt nauwelijks af van de snelheid', 'De standtijd reageert sterk op de snijsnelheid', 'Het gereedschap is van keramiek', 'Het gereedschap is te hard voor het materiaal'],
           answer: 'De standtijd reageert sterk op de snijsnelheid',
-          why: 'De standtijd verandert met de snelheidsverhouding tot de macht 1/n; een kleine n maakt die macht groot.',
+          why: 'De standtijd verandert met de snelheidsverhouding tot de macht 1/n; een kleine n maakt die macht groot. Taylor zelf had trouwens meer dan één talent: in 1881 won hij met Clarence Clark het eerste Amerikaanse dubbelkampioenschap tennis. De standtijd van zijn racket heeft hij niet in de vergelijking meegenomen.',
         },
         {
           q: 'Een lab test de standtijd van een draaiplaat. Wat is een gangbaar criterium voor het einde van de standtijd?',

@@ -17,6 +17,7 @@ import { drillTile } from './home.js';
 import { speakModuleModel, comingTopicsOf } from '../core/speakmodules.js';
 import { lookBackSheet } from './lookback.js';
 import { knownSection } from './levelcheck.js';
+import { spokenRow } from './spokencheck.js';
 import { newLookBacks, markLookBack } from '../core/lookback.js';
 import { FROM_MODULE } from '../core/moduleexit.js';
 import { levelTestId } from '../core/testrules.js';
@@ -194,6 +195,7 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
     comingTopicsList(app, meta),
     moduleDrills(app, meta),
     parts.tests ? levelTestRows(app, meta) : null,
+    spokenRow(app, meta),
     parts.medal ? moduleEnd(app, meta) : null));
   // Leaving the screen closes an open film, as in a lesson.
   return () => closeFilms();

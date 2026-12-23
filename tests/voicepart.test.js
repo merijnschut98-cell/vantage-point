@@ -57,6 +57,7 @@ test('the self-check items of the speaking modules have the contract texts in bo
     thenQuiet: ['Stopte je na je punt, zonder uitleg of excuses?', 'Did you stop after your point, without explaining or apologising?'],
     noShrink: ['Lukte het zonder woorden die je boodschap kleiner maken?', 'Did you manage without words that shrink your message?'],
     heldLine: ['Bleef je bij je punt toen de ander aandrong?', 'Did you keep to your point when the other person pushed?'],
+    oneRequest: ['Eindigde je met één verzoek: wie, wat en wanneer?', 'Did you end with one request: who, what and when?'],
   };
   for (const [id, [nl, en]] of Object.entries(want)) {
     assert.ok(VOICE_CHECKS.includes(id), id);
