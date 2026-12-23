@@ -38,7 +38,8 @@ export function updater({ container, atHome, reload, visible = () => true, every
       reg.addEventListener('updatefound', () => track(reg.installing));
       offer();
       every(() => {
-        if (!visible()) return; // coming back on screen looks by itself (src/app.js)
+        // Not while off screen: coming back looks by itself (the visibilitychange listener of the app).
+        if (!visible()) return;
         offer();
         reg.update().catch(() => {});
       }, LOOK_MS);
