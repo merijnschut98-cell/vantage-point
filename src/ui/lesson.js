@@ -1054,7 +1054,7 @@ export function renderLesson(app, params, root) {
         subject, level: place.level, text,
         onBegin: () => { app.setState(markLevelSeen(app.state, subject, topicKey, place.level)); draw(); },
       });
-      main.replaceChildren(placeText ? h('p', { class: 'lesson-place muted small' }, placeText) : null, ...nodes);
+      main.replaceChildren(...(placeText ? [h('p', { class: 'lesson-place muted small' }, placeText)] : []), ...nodes);
       const heading = main.querySelector('.opener-title');
       if (heading && typeof heading.focus === 'function') heading.focus({ preventScroll: true });
     });
