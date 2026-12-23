@@ -12,10 +12,11 @@ const src = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'u
 
 const NAME = `vantage-point-v${VERSION}`;
 const boom = (name) => Object.assign(new Error('secret@example.com'), { name });
-const cachesWith = (names, held = CORE) => ({
-  keys: async () => names,
-  open: async (n) => ({ match: async (u) => (n === NAME && held.includes(u) ? {} : undefined) }),
-});
+// caches as the worker sees them: match() looks through every cache; `stored` maps a cache name to its files.
+const cachesWith = (names, held = CORE) => {
+  const stored = new Map(names.map((n) => [n, held]));
+  return { match: async (u) => ([...stored.values()].some((files) => files.includes(u)) ? {} : undefined) };
+};
 const nav = (controller, reg) => ({ serviceWorker: { controller, getRegistration: async () => reg } });
 
 test('the constant in the source is the number of CACHE in sw.js', () => {
@@ -26,14 +27,12 @@ test('the core files of the ready check are in the SHELL list', () => {
   for (const p of CORE) assert.ok(src('sw.js').includes(`'${p}'`), p);
 });
 
-test('ready means the cache of this version holds the core files', async () => {
+test('ready means the stored files hold the core of the app, under any cache name', async () => {
   assert.equal(await shellReady(cachesWith([NAME])), true);
+  assert.equal(await shellReady(cachesWith(['vantage-point-v1'])), true, 'after a failed update the old cache serves the app');
   assert.equal(await shellReady(cachesWith([NAME], [])), false, 'an empty cache left by a failed install');
   assert.equal(await shellReady(cachesWith([NAME], CORE.slice(1))), false);
-  let opened = 0;
-  assert.equal(await shellReady({ keys: async () => ['vantage-point-v1'], open: async () => { opened++; } }), false);
-  assert.equal(opened, 0, 'looking may not create the cache');
-  await assert.rejects(shellReady({ keys: async () => { throw boom('SecurityError'); } }));
+  await assert.rejects(shellReady({ match: async () => { throw boom('SecurityError'); } }));
 });
 
 test('only a plain error name of at most 40 letters passes', () => {
@@ -50,7 +49,7 @@ test('offline state: ready, not ready, installing and the refusals', async () =>
   assert.deepEqual(await state({ nav: nav(null, { installing: {} }) }), { id: 'installing' });
   assert.deepEqual(await state({ cachesApi: cachesWith([]), nav: nav({}, { waiting: {} }) }), { id: 'installing' });
   assert.deepEqual(await state({ nav: {} }), { id: 'unsupported' });
-  assert.deepEqual(await state({ cachesApi: { keys: async () => { throw boom('SecurityError'); } } }), { id: 'storage', name: 'SecurityError' });
+  assert.deepEqual(await state({ cachesApi: { match: async () => { throw boom('SecurityError'); } } }), { id: 'storage', name: 'SecurityError' });
   assert.deepEqual(await state({ cachesApi: undefined }), { id: 'storage', name: 'NotSupportedError' });
   assert.deepEqual(await state({ nav: nav(null), swError: 'SecurityError' }), { id: 'failed', name: 'SecurityError' });
   assert.deepEqual(await state({ nav: nav(null), swError: 'http://x' }), { id: 'failed', name: 'Error' });
@@ -116,15 +115,21 @@ test('a caches call that never answers: not ready after a short time, the true a
   mock.timers.enable({ apis: ['setTimeout'] });
   try {
     let answer;
-    const slow = { ...cachesWith([NAME]), keys: () => new Promise((r) => { answer = r; }) };
+    const gate = new Promise((r) => { answer = r; });
+    const slow = { match: () => gate };
     await draw('en', nav({}), slow, {}, async (line, now) => {
       await tick();
       assert.equal(now(), '\u00a0');
       mock.timers.tick(3000);
       assert.equal(now(), STRINGS.en.offline_notReady);
-      answer([NAME]);
+      answer({});
       await tick();
       assert.equal(now(), STRINGS.en.offline_ready);
+    });
+    await draw('en', nav({}), cachesWith([NAME]), {}, async (line, now) => {
+      await tick();
+      mock.timers.tick(3000);
+      assert.equal(now(), STRINGS.en.offline_ready, 'the short-time text never overwrites an answer');
     });
   } finally { mock.timers.reset(); }
 });
