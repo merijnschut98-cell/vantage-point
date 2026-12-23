@@ -28,3 +28,14 @@ Facts in an item rest on the lesson sentence named in the table (sources of the 
 | b9 | inflation | 3 | best | renteverhoging raakt ook een bedrijf zonder leningen, via klanten | lesson ecb: “Huishoudens en bedrijven kopen en investeren minder, en verkopers kunnen hun prijzen moeilijker verhogen.” |
 | b10 | inflation | 4 | all | wie betaalt voor een hogere rente | lesson tradeoffs: “Lenen wordt duurder voor bedrijven, voor huiskopers en voor de staat.” |
 | b11 | inflation | 4 | mc | betwiste oorzaak van 2021-2022 eerlijk weergeven | lesson tradeoffs: “Over 2021 en 2022 zijn economen het niet eens.” |
+| b12 | debt | 1 | mc, sum | rente-op-rente: verdubbeltijd (simpele som) | lesson loan: “Bij 5 procent per jaar is een bedrag na ongeveer veertien jaar verdubbeld.” |
+| b13 | debt | 1 | gap | JKP om leningen te vergelijken | lesson loan: “Het jaarlijks kostenpercentage, JKP, telt rente en kosten samen.” |
+| b14 | debt | 1 | mc | rentevaste periode geeft zekerheid over de maandlast | lesson loan: “Zo lang verandert je rente niet.” |
+| b15 | debt | 2 | mc, sum | schuld aan het eind van het jaar = schuld plus tekort (simpele som) | lesson budget: “Geef je meer uit dan je ontvangt, dan is er een tekort.” |
+| b16 | debt | 2 | mc, chart | grafiek: een kleiner tekort laat de schuld nog steeds groeien | Chart: Eurostat gov_10dd_edpt1 (2) |
+| b17 | debt | 2 | order | hoe een hogere marktrente langzaam in de rentenota komt | lesson budget: “Dat komt niet ineens: oude leningen met lage rente lopen af en worden vervangen door nieuwe.” |
+| b18 | debt | 3 | mc, chart | grafiek: rente omhoog is nog geen grotere spread | Chart: Eurostat irt_lt_mcby_a (3) |
+| b19 | debt | 3 | mc | marktrente omhoog, koers van bestaande obligatie omlaag | lesson bonds: “Koers omlaag betekent rendement omhoog; het nieuws noemt dat 'de rente stijgt'.” |
+| b20 | debt | 3 | best | wat voorstanders van obligaties kopen door de ECB zouden zeggen | lesson bonds: “Anderen, zoals De Grauwe en Ji, vonden dat een flink deel van de sprong door paniek kwam, en ook dat beleggers ineens wel op hoge schulden gingen letten.” |
+| b21 | debt | 4 | best | wat ontbreekt: rente naast groei | lesson burden: “Een vuistregel: kijk naar de rente naast de groei.” |
+| b22 | debt | 4 | mc | Reinhart en Rogoff na de rekenfout: niet alles weg | lesson burden: “In hun herstelde cijfers groeiden die landen nog steeds het traagst, maar de diepe val was weg.” |
