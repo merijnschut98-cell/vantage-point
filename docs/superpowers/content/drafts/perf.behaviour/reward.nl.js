@@ -161,8 +161,6 @@ export default {
       terms: [
         { term: 'Boete', def: 'Geld dat iemand betaalt omdat hij een afspraak of regel niet haalt.' },
         { term: 'Bonus', def: 'Extra geld dat iemand krijgt als een afgesproken uitkomst wordt gehaald.' },
-        { term: 'Urenbriefje', def: 'Het formulier waarop je noteert hoeveel uur je waaraan werkte.' },
-        { term: 'HR', def: 'De personeelsafdeling van een bedrijf.' },
       ],
     },
     {
@@ -201,7 +199,7 @@ export default {
           id: 'threshold',
           title: 'Vanaf welke grens?',
           teach: [
-            'De grens is het punt waarboven geld komt. Vaak is het alles of niets, bijvoorbeeld bij 95 procent. Dan telt voor een ploeg die er net onder staat elke extra order. Voor een ploeg die er al ruim boven zit niet.',
+            'De uitbetaalgrens is het punt waarboven geld komt. Vaak is het alles of niets, bijvoorbeeld bij 95 procent. Dan telt voor een ploeg die er net onder staat elke extra order. Voor een ploeg die er al ruim boven zit niet.',
             'Staat een ploeg ver onder de grens, dan kan ze het opgeven. Dit volgt uit de regel zelf. Wat mensen echt doen, moet je op de vloer nakijken.',
           ],
           why: [
@@ -357,9 +355,8 @@ export default {
       sayIt: 'Leg in 60 seconden uit met welke vijf vragen je een bonusregeling leest en wat je daarna voorspelt.',
       terms: [
         { term: 'Bonusregeling', def: 'De afspraak wie extra geld krijgt, waarvoor en wanneer.' },
-        { term: 'Grens', def: 'Het punt vanaf waar er geld wordt uitbetaald.' },
+        { term: 'Uitbetaalgrens', def: 'Het punt vanaf waar er geld wordt uitbetaald.' },
         { term: 'Periode', def: 'De tijd waarover het resultaat wordt gemeten.' },
-        { term: 'Uitval', def: 'Producten die worden afgekeurd.' },
       ],
     },
     {
@@ -399,7 +396,7 @@ export default {
           title: 'Wat geld doet',
           teach: [
             'Geld dat vooraf is beloofd, kan het plezier in leuk werk verminderen. Daarover zijn onderzoekers het oneens: het ene overzicht van studies vindt dat, een ander zegt dat het meestal meevalt.',
-            'Let ook op het stoppen. In een fabriek konden medewerkers één dag lang iets verdienen: geld, een maaltijdbon of een compliment. Die dag lag de productie hoger. Daarna zakte de productie na het geld zelfs onder het oude niveau, na het compliment niet. Het was één fabriek, over korte tijd.',
+            'Let ook op het stoppen. In een fabriek konden medewerkers één dag lang iets verdienen: een geldbonus, een maaltijdbon of een compliment. Die dag lag de productie hoger. Daarna zakte de productie na het geld zelfs onder het oude niveau, na het compliment niet. Het was één fabriek, over korte tijd.',
           ],
           why: [
             'Als deskundigen het oneens zijn, beloof je een klant niets in een van beide richtingen.',
@@ -426,7 +423,7 @@ export default {
           id: 'remove',
           title: 'Wat mensen dwarszit weghalen',
           teach: [
-            'Soms is de beste beloning dat de ergernis weggaat: het kapotte gereedschap, de dubbele invoer. Vraag: “Wat kost je het meeste ergernis?” Los je iets op, zeg dan dat het door hun melding komt. Dit is advies uit de praktijk.',
+            'Soms is de beste beloning dat de ergernis weggaat: het kapotte gereedschap, de dubbele invoer. Vraag: “Wat kost je het meeste ergernis?” Los je iets op, zeg dan dat het door hun melding komt. Ook dat is erkenning. Dit is advies uit de praktijk.',
             'Zien mensen zelf kleine vooruitgang, dan helpt dat ook. Dat staat in Als je vastzit (Weer in beweging: kleine successen).',
           ],
           why: ['Een opgelost probleem merkt iemand elke werkdag, een bedankje maar even.', 'Zo verbind je erkenning aan iets wat mensen dagelijks ervaren.'],
@@ -749,7 +746,6 @@ export default {
       terms: [
         { term: 'Cao', def: 'Afspraak tussen werkgevers en vakbonden over loon en arbeidsvoorwaarden.' },
         { term: 'Ondernemingsraad', def: 'De gekozen vertegenwoordiging van het personeel in een bedrijf.' },
-        { term: 'First time right', def: 'Het deel van het werk dat zonder herstel klaar is.' },
       ],
     },
   ],

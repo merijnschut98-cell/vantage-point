@@ -468,7 +468,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
 // once, but the page reloads only on the home screen, never mid-lesson.
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const hadController = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('./sw.js').then((reg) => { app.swReg = reg; }).catch(() => {});
+  navigator.serviceWorker.register('./sw.js').then((reg) => { app.swReg = reg; }).catch((err) => { app.swError = err && err.name; });
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController || app.updateReady) return; // first install: nothing old to replace
     app.updateReady = true;

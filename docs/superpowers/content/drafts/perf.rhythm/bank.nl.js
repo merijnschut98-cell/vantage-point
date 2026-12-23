@@ -188,10 +188,10 @@ export default {
       options: [
         '“Baas, Sanne en ik hebben de folders van gisteren samen afgekregen.”',
         '“Sanne en ik melden u even dat de snijmachine weer vastliep.”',
-        '“Sanne, jij wacht op papier. Ik heb een pallet over, wil je die?”',
+        '“Sanne, jij wacht op papier. Ik heb een pallet over, die mag je hebben.”',
         '“Sanne doet vandaag de posters, zoals u vorige week vroeg.”',
       ],
-      answer: '“Sanne, jij wacht op papier. Ik heb een pallet over, wil je die?”',
+      answer: '“Sanne, jij wacht op papier. Ik heb een pallet over, die mag je hebben.”',
       why: 'Wie een collega aanspreekt op wat die nodig heeft, praat met het team over het werk. Aan de baas melden wat af is of misging, blijft een rondje voor de chef, hoe kort ook.',
     },
     {

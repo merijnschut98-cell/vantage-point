@@ -154,7 +154,6 @@ export default {
       sayIt: 'Leg in 60 seconden uit waarom rood vaak verborgen blijft en wat iemand die bang is anders nodig heeft dan iemand die moedeloos is.',
       terms: [
         { term: 'Rood', def: 'Een cijfer of status die buiten de afspraak valt en aandacht vraagt.' },
-        { term: 'Dagoverleg', def: 'Een kort overleg van een team aan het begin van de dag, vaak bij het bord.' },
         { term: 'Moedeloos', def: 'Niet meer geloven dat iets verandert, en het daarom opgeven.' },
       ],
     },
@@ -189,7 +188,7 @@ export default {
           id: 'worry',
           title: 'Een vraag die iets oplevert',
           teach: [
-            'Vraag open en concreet, en ga ervan uit dat er iets is: “Waar maak je je het meest zorgen over?” of “Wat zou dit kunnen tegenhouden?” Wacht daarna. Stilte hoort erbij.',
+            'Stel een open vraag, heel concreet, en ga ervan uit dat er iets is: “Waar maak je je het meest zorgen over?” of “Wat zou dit kunnen tegenhouden?” Wacht daarna. Stilte hoort erbij.',
             'In experimenten (Minson en collega’s, 2018) gaven mensen vaker een probleem toe als de vraag ervan uitging dat er een was. Dat ging om onderhandelingen en sollicitaties, niet om werkvloeren. Vroeg iemand naar iets zeldzaams, dan vond men de vrager minder prettig.',
           ],
           why: [
@@ -220,7 +219,7 @@ export default {
           id: 'hour',
           title: 'Het uur erna',
           teach: [
-            'Na het slechte nieuws komt één zin als eerste reactie; die staat in de les Psychologische veiligheid opbouwen. Daarna zeg je drie dingen: wat er nu gebeurt, wie het van jou hoort en wanneer hij iets terughoort. En dan doe je dat.\n\nAls consultant besluit je niet. Zeg wie dat wel doet, bijvoorbeeld de teamleider, en overleg bij twijfel met je eigen projectleider. Reageert een leidinggevende slecht op rood? Zie de les De leidinggevende coachen in de review.',
+            'Na het slechte nieuws komt één zin als eerste reactie; die staat in de les Psychologische veiligheid opbouwen. Daarna zeg je drie dingen: wat er nu gebeurt, wie het van jou hoort en wanneer hij iets terughoort. En dan doe je dat. Tot slot moet je terugkoppelen wat eruit kwam.\n\nAls consultant besluit je niet. Zeg wie dat wel doet, bijvoorbeeld de teamleider, en overleg bij twijfel met je eigen projectleider. Reageert een leidinggevende slecht op rood? Zie de les De leidinggevende coachen in het overleg.',
           ],
           why: [
             'Wie iets meldt en niets terughoort, meldt de volgende keer niet. Het uur erna is dus het bewijs.',
@@ -316,9 +315,8 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit hoe je zo vraagt dat slecht nieuws op tijd komt.',
       terms: [
-        { term: 'Zorgvraag', def: 'Een open vraag die ervan uitgaat dat er iets te melden kan zijn.' },
+        { term: 'Open vraag', def: 'Een vraag die je niet met alleen ja of nee kunt beantwoorden.' },
         { term: 'Terugkoppelen', def: 'Aan iemand laten weten wat er met zijn melding is gebeurd.' },
-        { term: 'Lijn', def: 'De rij machines of werkplekken waarover een product achter elkaar gaat.' },
       ],
     },
     {
@@ -381,7 +379,7 @@ export default {
           title: 'Drie routes',
           teach: [
             'Drie soorten nieuws los je niet alleen op.\n\nGevaar: zeg het direct tegen de leidinggevende op de vloer. Bij een noodgeval waarschuw je de bhv, de hulpverleners van het bedrijf. Houd mensen op afstand; repareer of test niets zelf. Een naam alleen als dat nodig is. Licht daarna je projectleider in; gebeurt er niets, dan meteen.\n\nTekenen van fraude: vertel je eigen projectleider wat je zag of hoorde. De naam gaat alleen naar hem. Hij volgt de regels van de klant. Zoek niets uit en spreek niemand erop aan.',
-            'Ongewenst gedrag: luister en wijs op de vertrouwenspersoon van het bedrijf waar de ander werkt, of op HR als die er niet is. De persoon kiest de volgende stap, tenzij er direct gevaar is of een regel je verplicht te melden. Ga niet zelf naar de teamleider; die kan het zijn. Haal bij direct gevaar meteen hulp bij iemand die er niet bij betrokken is.\n\nOverkomt het jou? Ga naar je projectleider of de vertrouwenspersoon van je eigen bedrijf.\n\nDit is geen juridisch advies: de regels van de klant gelden.',
+            'Ongewenst gedrag: luister en wijs op de vertrouwenspersoon van het bedrijf waar de ander werkt, of op HR als die er niet is. De persoon kiest de volgende stap, tenzij er direct gevaar is of er een meldplicht geldt. Ga niet zelf naar de teamleider; die kan het zijn. Haal bij direct gevaar meteen hulp bij iemand die er niet bij betrokken is.\n\nOverkomt het jou? Ga naar je projectleider of de vertrouwenspersoon van je eigen bedrijf.\n\nDit is geen juridisch advies: de regels van de klant gelden.',
           ],
           why: [
             'Bij gevaar is wachten het risico zelf. Zeg wel tegen wie het je vertelde dat je het meldt. Bij fraude kan eigen speurwerk bewijs bederven en mensen onterecht verdacht maken.',
@@ -591,7 +589,7 @@ export default {
           id: 'advice',
           title: 'Doorgaan, kleiner of nog niet',
           teach: [
-            'Sluit af met een advies aan je eigen projectleider: doorgaan, kleiner of nog niet. Zet er twee dingen bij die je zag, als waarneming en niet als oordeel over mensen. Je beslist niet alleen. Hoe een leidinggevende op rood kan reageren, staat in de les De leidinggevende coachen in de review.\n\nHet advies heeft drie stappen:\nWat je zag, twee dingen.\nJe keuze: doorgaan, kleiner of nog niet.\nVoorleggen aan je eigen projectleider.',
+            'Sluit af met een advies aan je eigen projectleider: doorgaan, kleiner of nog niet. Zet er twee dingen bij die je zag, als waarneming en niet als oordeel over mensen. Je beslist niet alleen. Hoe een leidinggevende op rood kan reageren, staat in de les De leidinggevende coachen in het overleg.\n\nHet advies heeft drie stappen:\nWat je zag, twee dingen.\nJe keuze: doorgaan, kleiner of nog niet.\nVoorleggen aan je eigen projectleider.',
           ],
           why: [
             'Met waarnemingen kan je projectleider het gesprek met de klant voeren. Een oordeel over de baas maakt dat moeilijk.',

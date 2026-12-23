@@ -36,7 +36,7 @@ export default {
           id: 'order',
           title: 'De volgorde',
           teach: [
-            'Houd elke dag dezelfde volgorde aan:\n1. Veiligheid: is er iets gevaarlijk, of bijna misgegaan?\n2. Gisteren: eerst de afgesproken acties, dan de cijfers.\n3. Vandaag: wat staat er op de planning, en wat ontbreekt?\n4. Wie heeft hulp nodig?\n5. Wie doet wat, en voor wanneer?\n\nEen actie is een klus die iemand op zich nam, zoals “Samir belt de leverancier”.',
+            'Houd elke dag dezelfde volgorde aan:\n1. Veiligheid: is er iets gevaarlijk, of was er een bijna-ongeluk?\n2. Gisteren: eerst de afgesproken acties, dan de cijfers.\n3. Vandaag: wat staat er op de planning, en wat ontbreekt?\n4. Wie heeft hulp nodig?\n5. Wie doet wat, en voor wanneer?\n\nEen actie is een klus die iemand op zich nam, zoals “Samir belt de leverancier”.',
             'Waarom veiligheid eerst? Een gevaar kan vandaag iemand pijn doen, en over een paar minuten staan mensen weer aan het werk.\n\nEen week- of maandoverleg opent meestal met de acties van de vorige keer. Daar gaat het om opvolgen over langere tijd. Aan het bord gaat het eerst om de mensen die zo beginnen.',
           ],
           why: [
@@ -543,7 +543,6 @@ export default {
       },
       sayIt: 'Leg in 60 seconden de vier wegen uit aan een nieuwe teamleider, met één voorbeeld per weg.',
       terms: [
-        { term: 'Escaleren', def: 'Een probleem een laag hoger brengen omdat het team er niet zelf over kan beslissen of hulp nodig heeft.' },
         { term: 'Workaround', def: 'Een noodoplossing waarmee mensen om een probleem heen werken in plaats van het te melden.' },
         { term: 'Eigenaar', def: 'De persoon bij wie een actie ligt en die zegt wanneer ze klaar is.' },
       ],
@@ -616,7 +615,7 @@ export default {
           id: 'ritual',
           title: 'Een dagstart voor de vorm',
           teach: [
-            'Een dagstart kan blijven bestaan zonder nog iets te doen. Je herkent het zo:\n• niemand vraagt om hulp;\n• iedereen zegt “geen bijzonderheden”;\n• na afloop verandert er niets: geen actie, geen ander plan.',
+            'Een dagstart kan blijven bestaan zonder nog iets te doen. Zo’n dagstart voor de vorm herken je hieraan:\n• niemand vraagt om hulp;\n• iedereen zegt “geen bijzonderheden”;\n• na afloop verandert er niets: geen actie, geen ander plan.',
             'Eén rustige ochtend zegt niets. Kijk een paar weken mee en tel: hoe vaak vroeg iemand hulp, en wat gebeurde daarna?\n\nZeg tegen de manager wat je ziet, zonder iemand de schuld te geven. Kopieer je dit team, dan kopieer je ook de lege vorm.',
           ],
           why: [
