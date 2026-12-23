@@ -216,7 +216,7 @@ export default {
           id: 'range',
           title: 'Bandbreedte en actiegrens',
           teach: [
-            'Werk met een bandbreedte, niet met één punt, want resultaten schommelen van week tot week. “Tussen 83 en 87%, mikpunt 85” laat een team een normale week onderscheiden van een echte verandering. Eén punt maakt van elke normale dip een mislukking.\n\nHoud het doel (waar we heen willen) los van de actiegrens (trigger): het niveau waarop we stoppen en een oorzaak zoeken, zoals elke week onder de 80%. Hoe je een actiegrens uit de data haalt, staat in de module over spreiding.',
+            'Werk met een bandbreedte, niet met één punt, want resultaten schommelen van week tot week. “Tussen 83 en 87%, mikpunt 85” laat een team een normale week onderscheiden van een echte verandering. Eén punt maakt van elke normale dip een mislukking.\n\nHoud het doel (waar we heen willen) los van de actiegrens (trigger): het niveau waarop we stoppen en een oorzaak zoeken, zoals elke week onder de 80%. Hoe je een actiegrens uit de data haalt, staat in de module Spreiding en besluiten.',
           ],
           why: [
             'Geen twee weken zijn gelijk. Een band met een aparte ondergrens vertelt wanneer je niets hoeft te doen en wanneer wel.',
@@ -272,9 +272,10 @@ export default {
       ],
       practice: [
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Een team krijgt een moeilijk doel. Welke dingen moeten geregeld zijn om het te laten werken? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het team vindt het doel haalbaar en de moeite waard', 'Het team kan het werk dat ervoor nodig is', 'Het team ziet onderweg hoe het ervoor staat', 'Er hangt een bonus aan vast', 'De directie kondigt het zelf aan'],
+          options: ['Er hangt een bonus aan vast', 'Het team vindt het doel haalbaar en de moeite waard', 'Het team kan het werk dat ervoor nodig is', 'De directie kondigt het zelf aan', 'Het team ziet onderweg hoe het ervoor staat'],
           answers: ['Het team vindt het doel haalbaar en de moeite waard', 'Het team kan het werk dat ervoor nodig is', 'Het team ziet onderweg hoe het ervoor staat'],
           why: 'Acceptatie, vaardigheid en feedback zijn de voorwaarden. Een bonus of een aankondiging vervangt die niet.',
         },
@@ -334,7 +335,7 @@ export default {
       pre: [
         {
           q: 'Een team krijgt een nieuwe machine die niemand kent. Welk doel past in de eerste weken meestal het best?',
-          options: ['Zo snel mogelijk de productie van de oude machine halen', 'Drie manieren vinden om betrouwbaar om te stellen', 'Elke dag het uurdoel van de ervaren lijn halen', 'Geen enkel doel, tot iedereen de machine kent'],
+          options: ['Zo snel mogelijk de productie van de oude machine halen', 'Drie manieren vinden om betrouwbaar om te stellen', 'Het uurdoel van de ervaren lijn halen, vanaf dag één', 'Nog geen doel, tot de mensen de machine kennen'],
           answer: 'Drie manieren vinden om betrouwbaar om te stellen',
           why: 'Als nog niemand weet hoe het moet, helpt een doel om te leren meer dan een doel op de uitkomst.',
         },
@@ -421,17 +422,18 @@ export default {
         },
         {
           q: 'Welke organisatie kan volgens Sitkin en collega’s een stretchdoel het best dragen?',
-          options: ['Een organisatie die het de laatste tijd goed deed en ruimte over heeft', 'Een organisatie die verlies maakt en snel een ommekeer nodig heeft', 'Een organisatie waar elke afdeling al volledig bezet is', 'Een organisatie die net een reeks projecten heeft zien mislukken'],
+          options: ['Een organisatie die het de laatste tijd goed deed en ruimte over heeft', 'Een organisatie die verlies maakt en snel een ommekeer nodig heeft', 'Een organisatie waar de afdelingen al volgepland zijn', 'Een organisatie die net een reeks projecten heeft zien mislukken'],
           answer: 'Een organisatie die het de laatste tijd goed deed en ruimte over heeft',
           why: 'Die kan proberen en missen zonder om te vallen. Juist organisaties in nood grijpen er vaker naar, en dat is de paradox.',
         },
         {
           q: 'Een teamleider heeft negen doelen voor zijn ploeg. Wat is het waarschijnlijkste gevolg?',
-          options: ['Elk doel krijgt evenveel aandacht, omdat ze allemaal op het bord staan', 'Mensen pakken er een paar op en laten de rest liggen', 'De ploeg werkt harder, omdat er meer te halen valt', 'De kwaliteit stijgt, omdat er meer wordt gecontroleerd'],
+          options: ['De doelen krijgen evenveel aandacht, omdat ze op hetzelfde bord staan', 'Mensen pakken er een paar op en laten de rest liggen', 'De ploeg werkt harder, omdat er meer te halen valt', 'De kwaliteit stijgt, omdat er meer wordt gecontroleerd'],
           answer: 'Mensen pakken er een paar op en laten de rest liggen',
           why: 'Aandacht is beperkt. Zonder gekozen voorrang beslist iedereen zelf, vaak voor wat het makkelijkst te tellen is.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Vier orderpickers helpen elkaar bij zware orders. Elk krijgt een eigen doel voor regels per uur. Wat is het grootste risico?',
           options: ['De cijfers zijn niet meer per dag te meten', 'Niemand helpt nog bij zware orders', 'De snelste picker raakt ontmoedigd omdat anderen achterblijven', 'Regels per uur laten niet meer zien wie het hardst werkt'],
           answer: 'Niemand helpt nog bij zware orders',
@@ -451,9 +453,10 @@ export default {
           why: 'Het soort doel volgt uit de taak en de omstandigheden, niet uit hoe ambitieus de manager wil klinken.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Welke feiten pleiten ervoor een stretchdoel te steunen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Twee mensen kunnen een dag per week vrij worden gemaakt', 'Het team mag proberen en missen zonder verwijt', 'De resultaten waren het afgelopen jaar goed', 'Het doel staat al op een poster in de hal', 'Er is een bonus voor de snelste persoon'],
+          options: ['Twee mensen kunnen een dag per week vrij worden gemaakt', 'Het doel staat al op een poster in de hal', 'Het team mag proberen en missen zonder verwijt', 'De resultaten waren het afgelopen jaar goed', 'Er is een bonus voor de snelste persoon'],
           answers: ['Twee mensen kunnen een dag per week vrij worden gemaakt', 'Het team mag proberen en missen zonder verwijt', 'De resultaten waren het afgelopen jaar goed'],
           why: 'Reserve, ruimte om te leren en een stevige basis bepalen of een sprong kan. Posters en bonussen veranderen dat niet.',
         },
@@ -506,7 +509,7 @@ export default {
           title: 'Punt 11 en het systeem',
           teach: [
             'W. Edwards Deming, de statisticus die na de oorlog kwaliteit doceerde in Japan, zette in Out of the Crisis (1986) 14 punten voor management op een rij. Punt 11: schaf quota op de vloer af, en schaf sturen op doelstellingen (management by objective) af, managen met getalsdoelen; zet er leiderschap voor in de plaats.\n\nZijn redenering: in een stabiel proces, waarvan de resultaten alleen rond een vast gemiddelde schommelen, bepaalt het systeem het resultaat. Een doel zonder methode verandert de druk, niet het resultaat. Zijn vraag was: met welke methode?',
-            'De rekensom erachter: in een stabiel proces valt ongeveer de helft van de weken onder het gemiddelde, vanzelf. Zet het doel op het gemiddelde en ongeveer de helft van de weken wordt rood, en elke rode week leidt tot uitleg van ruis. De achtergrond staat in de module over spreiding.',
+            'De rekensom erachter: in een stabiel proces valt ongeveer de helft van de weken onder het gemiddelde, vanzelf. Zet het doel op het gemiddelde en ongeveer de helft van de weken wordt rood, en elke rode week leidt tot uitleg van ruis. De achtergrond staat in de module Spreiding en besluiten.',
           ],
           why: [
             'Als het werk niet verandert, levert hetzelfde werk hetzelfde patroon op. Harder roepen voegt niets toe aan hoe het proces loopt.',
@@ -568,7 +571,7 @@ export default {
             kind: 'faded',
             text: 'De maandelijkse leverbetrouwbaarheid van een verspaningsbedrijf lag de afgelopen 12 maanden tussen 84% en 92%, gemiddeld 88%, zonder trend en zonder verandering in de werkwijze. Voor volgend jaar zet het concern een doel van 90%, met een bonus voor de fabrieksleiding als het jaargemiddelde dat haalt. Verder verandert er niks.',
             ask: 'Wat voorspel je, en wat stel je voor?',
-            reveal: 'Voorspel dat de meeste maanden rood worden: met hetzelfde systeem blijven de resultaten rond 88% schommelen. Verwacht elke maand uitleg, en misschien creatief tellen, zoals meten tegen nieuwe toezeggingen.\n\nStel voor eerst de methode te benoemen, bijvoorbeeld een materiaalgereedheidscheck en een vaste volgorde op de bottleneck, en het doel pas te zetten als het effect daarvan bekend is. Laat de natuurlijke bandbreedte van het cijfer zien (de module over spreiding), en maak de bonus los van deze ene KPI.',
+            reveal: 'Voorspel dat de meeste maanden rood worden: met hetzelfde systeem blijven de resultaten rond 88% schommelen. Verwacht elke maand uitleg, en misschien creatief tellen, zoals meten tegen nieuwe toezeggingen.\n\nStel voor eerst de methode te benoemen, bijvoorbeeld een materiaalgereedheidscheck en een vaste volgorde op de bottleneck, en het doel pas te zetten als het effect daarvan bekend is. Laat de natuurlijke bandbreedte van het cijfer zien (de module Spreiding en besluiten), en maak de bonus los van deze ene KPI.',
           },
           ask: ['r3', 'c2'],
         },
@@ -614,9 +617,10 @@ export default {
           why: 'Alleen de eerste verandert het werk zo dat het resultaat echt beter wordt.',
         },
         {
+          lintOk: 'select-all: the absolute word is in a right answer, there is no single key',
           q: 'Welke signalen wijzen op mogelijke vervorming rond een doel? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het cijfer is elke maand precies gelijk aan het doel', 'De definitie van “te laat” is kort na het nieuwe doel veranderd', 'Aan het eind van de maand worden klussen doorgeschoven', 'Het cijfer schommelt van week tot week rond een gemiddelde', 'Het team heeft een nieuwe werkwijze getest en opgeschreven'],
+          options: ['Het team heeft een nieuwe werkwijze getest en opgeschreven', 'Het cijfer is elke maand precies gelijk aan het doel', 'Het cijfer schommelt van week tot week rond een gemiddelde', 'De definitie van “te laat” is kort na het nieuwe doel veranderd', 'Aan het eind van de maand worden klussen doorgeschoven'],
           answers: ['Het cijfer is elke maand precies gelijk aan het doel', 'De definitie van “te laat” is kort na het nieuwe doel veranderd', 'Aan het eind van de maand worden klussen doorgeschoven'],
           why: 'Gewone schommeling hoort bij echt werk, en een getest nieuwe werkwijze is verbetering. De andere drie veranderen het cijfer zonder het werk te verbeteren.',
         },

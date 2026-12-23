@@ -84,11 +84,12 @@ export default {
       recall: [
         {
           q: 'What is a cascade of goals?',
-          options: ['A yearly speech in which the director presents the plant goal', 'Translating a goal step by step into goals closer to the work', 'Giving every department the same percentage to improve by', 'Reporting all team figures upwards into one plant dashboard'],
+          options: ['A yearly speech in which the director presents the plant goal', 'Translating a goal step by step into goals closer to the work', 'Giving the departments the same percentage to improve by', 'Reporting the team figures upwards into one plant dashboard'],
           answer: 'Translating a goal step by step into goals closer to the work',
           why: 'Each level works out which part of the goal above it can move, and with what.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Which answer from an operator shows line of sight best?',
           kind: 'best',
           options: ['“The plant wants 90% on time this year, it is on the poster.”', '“If we check parts early, fewer orders leave the plant late.”', '“Our team number is on the board and it was green last week.”', '“My team leader knows how our goal fits in with the rest.”'],
@@ -118,15 +119,16 @@ export default {
       ],
       practice: [
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Which signs show that a team has line of sight? Choose all correct answers.',
           kind: 'all',
-          options: ['Members can name their team’s number', 'Members can say what it does for the plant', 'Members can tell what they can change about it', 'Members received the plant plan by email', 'The goal is printed in large type'],
+          options: ['Members can name their team’s number', 'The goal is printed in large type', 'Members can say what it does for the plant', 'Members received the plant plan by email', 'Members can tell what they can change about it'],
           answers: ['Members can name their team’s number', 'Members can say what it does for the plant', 'Members can tell what they can change about it'],
           why: 'Line of sight is understanding and being able to act. Sending or printing a plan shows neither.',
         },
         {
           q: 'Which of these is an example of 4DX, not of OKR or OGSM?',
-          options: ['A page that lists the strategies under each measurable goal', 'A team with a top goal, a scoreboard and a weekly meeting', 'A quarter with an objective and three results to reach', 'A manager who agrees yearly goals with each team leader'],
+          options: ['A page that lists the strategies under the measurable goals', 'A team with a top goal, a scoreboard and a weekly meeting', 'A quarter with an objective and three results to reach', 'A manager who agrees yearly goals with the team leaders'],
           answer: 'A team with a top goal, a scoreboard and a weekly meeting',
           why: 'One or two very important goals, a scoreboard and a weekly rhythm are marks of 4DX.',
         },
@@ -174,7 +176,7 @@ export default {
       pre: [
         {
           q: 'A plant wants 20% less scrap. Should every team get “20% less scrap” as its goal?',
-          options: ['Yes, because an equal share is fair to all the teams', 'No, because teams differ in how much they cause and control', 'Yes, because the plant figure then adds up to exactly 20%', 'No, because each team should set whatever goal it likes best'],
+          options: ['Yes, because an equal share is fair to the teams', 'No, because teams differ in how much they cause and control', 'Yes, because the plant figure then adds up to 20%', 'No, because teams should set whatever goal they like best'],
           answer: 'No, because teams differ in how much they cause and control',
           why: 'One team may cause most of the scrap and another hardly any. The same percentage asks the impossible from one and nothing from the other.',
         },
@@ -184,7 +186,7 @@ export default {
           id: 'control',
           title: 'What this team controls',
           teach: [
-            'Start with the team, not with the percentage. List what causes the plant figure, then mark what this team can change itself, what it can influence with help, and what it cannot touch.\n\nThe team goal goes on the first group. Take late deliveries: a packing team controls how fast it packs, influences when parts arrive, and cannot touch the customer’s order date.',
+            'Start with the team, not with the percentage. Look at control and influence: list what causes the plant figure, then mark what this team can change itself, what it can influence with help, and what it cannot touch.\n\nThe team goal goes on the first group. Take late deliveries: a packing team controls how fast it packs, influences when parts arrive, and cannot touch the customer’s order date.',
           ],
           why: [
             'A goal on something outside the team’s hands gives it nothing to do on Monday morning. It can only wait and explain.',
@@ -252,17 +254,19 @@ export default {
           why: 'The team controls its own packing day. A share of the plant figure sounds linked, but much of it lies outside the team’s hands.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Why does “every team minus 20%” usually fail as a way to cascade a scrap goal?',
           options: ['Percentages are too hard for operators to follow each week', 'The scrap does not come from all teams in equal measure', 'A goal of 20% is always too high to be reached in one year', 'Teams will add their figures up to more than the plant’s'],
           answer: 'The scrap does not come from all teams in equal measure',
           why: 'An equal cut asks a lot of teams with little to gain and too little help for the biggest source.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'A team leader has six goals from the cascade. What is the best advice?',
           kind: 'best',
-          options: ['Keep all six, but review two of them at every weekly meeting', 'Pick one or two that move the goal above, and watch the rest', 'Give each team member one of the six goals to own this year', 'Ask the plant manager to merge the six into one total score'],
+          options: ['Keep the six, but review them two at a time in the weekly meeting', 'Pick one or two that move the goal above, and watch the rest', 'Make team members the owner of one of the six goals this year', 'Ask the plant manager to merge the six into one total score'],
           answer: 'Pick one or two that move the goal above, and watch the rest',
-          close: 'Keep all six, but review two of them at every weekly meeting',
+          close: 'Keep the six, but review them two at a time in the weekly meeting',
           why: 'Choosing puts the hours where they count. Rotating the review still leaves six goals competing for the same hours.',
         },
         {
@@ -286,9 +290,10 @@ export default {
           why: 'The team goal goes on what the desk controls. What it only influences needs a named partner.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Which belong in a well-written team goal from a cascade? Choose all correct answers.',
           kind: 'all',
-          options: ['The level now', 'The level to reach and a date', 'Who does the first action', 'The bonus of the plant manager', 'The same percentage as every other team'],
+          options: ['The bonus of the plant manager', 'The level now', 'The same percentage as the other teams', 'The level to reach and a date', 'Who does the first action'],
           answers: ['The level now', 'The level to reach and a date', 'Who does the first action'],
           why: 'A start, an end, a date and an owner make it workable. Bonuses and equal percentages add nothing to that.',
         },
@@ -347,7 +352,7 @@ export default {
           title: 'Breakthrough or daily work',
           teach: [
             'Hoshin kanri, Japanese for roughly “direction management” and in English often called policy deployment, grew in Japanese companies in the 1960s as part of total quality control (TQC). The book Hoshin Kanri, edited by Yoji Akao (English edition 1991), is a standard reference.',
-            'It separates two kinds of work: a few breakthrough objectives that need a real change this year, and daily management, keeping the normal work at its standard. Some books plan breakthroughs over several years; this year’s objectives are then a slice of them.\n\nThe module on meeting rhythm covers the daily side. Your decision: does this goal need a new way of working, or only a steady one?',
+            'It separates two kinds of work: a few breakthrough objectives that need a real change this year, and daily management, keeping the normal work at its standard. Some books plan breakthroughs over several years; this year’s objectives are then a slice of them.\n\nThe module Rhythm and reviews covers the daily side. Your decision: does this goal need a new way of working, or only a steady one?',
           ],
           why: [
             'Companies wanted the few changes that mattered to get attention without the daily work slipping. A method with two tracks does that.',
@@ -461,10 +466,11 @@ export default {
           why: 'The answer from below comes before the agreement. Agreeing first and asking afterwards is not catchball.',
         },
         {
+          lintOk: 'select-all: the absolute word is in a right answer, there is no single key',
           q: 'Which signs show hoshin has gone hollow? Choose all correct answers.',
           kind: 'all',
-          options: ['The answer to catchball was fixed beforehand', 'The X-matrix is never opened after January', 'There are fifteen breakthroughs', 'A department states what it cannot do', 'The monthly check leads to a changed plan', 'The X-matrix links each objective to an owner'],
-          answers: ['The answer to catchball was fixed beforehand', 'The X-matrix is never opened after January', 'There are fifteen breakthroughs'],
+          options: ['The monthly check leads to a changed plan', 'The X-matrix is never opened after January', 'A department states what it cannot do', 'The answer to catchball was fixed beforehand', 'There are fifteen breakthroughs', 'The X-matrix links the objectives to owners'],
+          answers: ['The X-matrix is never opened after January', 'The answer to catchball was fixed beforehand', 'There are fifteen breakthroughs'],
           why: 'A stated limit, a changed plan and a named owner are the method working. The other three leave it on paper.',
         },
       ],
@@ -505,8 +511,9 @@ export default {
       title: 'When a cascade removes ownership',
       pre: [
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'A meta-analysis of management by objectives found larger productivity gains under one condition. Which?',
-          options: ['Goals were linked to a yearly bonus for each manager', 'Top management was strongly committed to the approach', 'Every employee received an individual written target', 'The goals were cascaded all the way down within one month'],
+          options: ['Goals were linked to a yearly management bonus', 'Top management was strongly committed to the approach', 'Employees received individual written targets', 'The goals were cascaded to the bottom within one month'],
           answer: 'Top management was strongly committed to the approach',
           why: 'Rodgers and Hunter (1991) found clearly larger gains where top management was committed.',
         },
@@ -516,7 +523,7 @@ export default {
           id: 'choice',
           title: 'Goals from above, owners below',
           teach: [
-            'A cascade can work so neatly that nothing is left to choose. Every team receives a number and a method, and owns neither. People then report on the goal instead of working on it.\n\nDecide per level what is fixed and what is open. Often the direction and the group’s number are fixed, while the team chooses the measure it watches, the means and the order of work. Say out loud which is which.',
+            'A cascade can work so neatly that nothing is left to choose. Every team receives a number and a method, and has no ownership of either. People then report on the goal instead of working on it.\n\nDecide per level what is fixed and what is open. Often the direction and the group’s number are fixed, while the team chooses the measure it watches, the means and the order of work. Say out loud which is which.',
           ],
           why: [
             'People look after what they helped shape. Where nothing is open, a missed goal is the fault of whoever wrote it.',
@@ -530,7 +537,7 @@ export default {
           id: 'clash',
           title: 'Departments against each other',
           teach: [
-            'Each function can get a sensible goal that works against another. Sales is pushed on volume and promises short delivery times; the plant is pushed on low stock and cannot keep them. Purchasing saves on price and production gets the scrap.\n\nA cascade that only runs downwards never shows this. Lay the goals of neighbouring departments side by side, find the clashes, and have the manager above both decide the order or the floor.',
+            'Each function can get a sensible goal that works against another: a goal conflict. Sales is pushed on volume and promises short delivery times; the plant is pushed on low stock and cannot keep them. Purchasing saves on price and production gets the scrap.\n\nA cascade that only runs downwards never shows this. Lay the goals of neighbouring departments side by side, find the clashes, and have the manager above both decide the order or the floor.',
           ],
           why: [
             'Each manager is judged on their own number, so each does the sensible thing for it. Only the level above can see both and choose.',
@@ -583,29 +590,31 @@ export default {
         {
           q: 'A director wants every team to get its number and method from head office. What is the best reply?',
           kind: 'best',
-          options: ['Agree, because identical methods will make the results easy to compare', 'Fix the direction and number, and leave the teams room in the means', 'Let each team choose its own direction, number and method freely', 'Send out the numbers first, then ask the teams for their comments'],
+          options: ['Agree, because identical methods will make the results easy to compare', 'Fix the direction and number, and leave the teams room in the means', 'Let the teams choose their own direction, number and method freely', 'Send out the numbers first, then ask the teams for their comments'],
           answer: 'Fix the direction and number, and leave the teams room in the means',
           close: 'Send out the numbers first, then ask the teams for their comments',
           why: 'It keeps the line to the group goal and gives the team something to own. Comments after the fact change little.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Sales is judged on volume, the plant on low stock, and the two keep clashing. Who should settle it, and how?',
-          options: ['The two team leaders, by splitting the difference each week', 'The manager above both, by setting which goal comes first', 'The planner, by changing the schedule whenever one complains', 'Sales, because the customer’s order always has priority'],
+          options: ['The two team leaders, by splitting the difference weekly', 'The manager above both, by setting which goal comes first', 'The planner, by changing the schedule whenever one complains', 'Sales, because the customer’s order has priority'],
           answer: 'The manager above both, by setting which goal comes first',
           why: 'Neither side can give up its own number alone. The level above can order the goals or set a floor.',
         },
         {
           q: 'A client says: “Research proves cascading works, 68 out of 70.” What is the best reply?',
           kind: 'best',
-          options: ['“That settles it, so we can roll the cascade out this month.”', '“MBO studies; gains were larger with a committed top.”', '“That research is rather old, so we can simply ignore its result.”', '“Deming showed that all goals do harm, so drop the cascade.”'],
+          options: ['“That settles it, so we can roll the cascade out this month.”', '“MBO studies; gains were larger with a committed top.”', '“That research is rather old, so we can simply ignore its result.”', '“Deming showed that goals do harm, so drop the cascade.”'],
           answer: '“MBO studies; gains were larger with a committed top.”',
           close: '“That research is rather old, so we can simply ignore its result.”',
           why: 'It says what was studied and what went with larger gains, without claiming cause. Age is a fair caution, but no reason to throw the finding away.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Which is the best question to ask before cascading a group target?',
           kind: 'best',
-          options: ['Which template shall we use so all the pages look alike?', 'What is fixed here, and what may the level below decide?', 'How soon can every team have its number on the board?', 'Which team leader is most likely to object to the number?'],
+          options: ['Which template shall we use so the pages look alike?', 'What is fixed here, and what may the level below decide?', 'How soon can the teams have their numbers on the board?', 'Which team leader is most likely to object to the number?'],
           answer: 'What is fixed here, and what may the level below decide?',
           close: 'Which team leader is most likely to object to the number?',
           why: 'It sets out where ownership can exist. Knowing who objects helps, but the reason for the objection matters more.',
@@ -615,7 +624,7 @@ export default {
         {
           q: 'Which signs suggest a cascade has removed ownership? Choose all correct answers.',
           kind: 'all',
-          options: ['Teams report the number but do not act on it', 'A missed goal is blamed on whoever set it', 'No team chose any part of its means', 'A team asks for help to close a gap', 'A team proposes another way to measure'],
+          options: ['A team asks for help to close a gap', 'Teams report the number but do not act on it', 'A missed goal is blamed on whoever set it', 'A team proposes another way to measure', 'No team chose any part of its means'],
           answers: ['Teams report the number but do not act on it', 'A missed goal is blamed on whoever set it', 'No team chose any part of its means'],
           why: 'Asking for help and proposing a better measure are what owners do.',
         },
