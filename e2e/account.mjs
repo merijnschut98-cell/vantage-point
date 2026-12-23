@@ -428,6 +428,19 @@ export const accountSections = [
     check(!JSON.stringify(rows[B] || null).includes('Salary'), 'the row of B holds progress of A');
   }),
 
+  section('two tabs: a copy taken back in one tab is not lost by a save in the other', async ({ go, check, base }) => {
+    const page = await go({ state: stateOf({ syncOn: false, syncOwner: 'b@example.com', syncEmail: 'b@example.com' }) });
+    await page.evaluate(() => localStorage.setItem('spraakwater:v1:kept:?1', JSON.stringify({ history: [{ ts: 7, drill: 'minute', transcript: 'set aside', metrics: { words: 9, fillerRate: 1 } }] })));
+    const tab = await page.context().newPage();
+    await tab.goto(base); await tab.waitForFunction(() => window.__app);
+    await tab.evaluate(() => { addEventListener('storage', () => setTimeout(() => window.__app.updateSettings({ reviewCap: 40 }), 0)); });
+    check(await page.evaluate(() => window.__app.accounts.takeBack('spraakwater:v1:kept:?1')), 'the copy was not taken back');
+    await page.waitForTimeout(1500);
+    await tab.waitForFunction(() => window.__app);
+    await tab.evaluate(() => window.__app.updateSettings({ reviewCap: 30 }));
+    check(JSON.stringify(await stored(tab)).includes('set aside'), 'the copy is nowhere any more');
+  }),
+
   section('a long address: the title of the question stays on the sheet', async ({ go, check }) => {
     const A = 'anna.verylongname@example.com';
     const page = await go({ state: stateOf({ syncOwner: A, syncEmail: A }) });

@@ -509,6 +509,7 @@ test('every change of hands is later than the one before, also with the clock se
   const later = (what) => { const at = load(w.store).settings.handed; assert.ok(at > last, `${what}: ${at} > ${last}`); last = at; };
   w.accounts.notMine(); later('not mine');
   await w.signIn(B); later('switch');
+  w.accounts.takeBack(w.accounts.kept()[0].key); later('taken back');
   await w.accounts.turnOff();
   await w.signIn(B);
   assert.equal(load(w.store).settings.handed, last, 'the same person again is no change of hands');
@@ -526,4 +527,12 @@ test('app.js wires the guards of a shared device', () => {
   assert.match(app, /if \(handedOf\(other\) < handedOf\(app\.state\)\) \{ app\.write\(app\.state\); return false; \}/);
   assert.match(app, /app\.stale = true;[^\n]*\n\s+location\.reload\(\);/);
   assert.match(app, /handed: Math\.max\(Date\.now\(\), handedOf\(this\.state\) \+ 1\)/);
+});
+
+test('a copy taken back shows in another tab: it cannot save the state without the copy', async () => {
+  const w = world({ state: { ...rowB(), settings: { ...defaultState().settings, syncOwner: B, syncEmail: B, handed: 7 } } });
+  w.store.setItem(`${KEY}:kept:?1`, JSON.stringify({ history: [round(7, 'set aside')] }));
+  const other = load(w.store); // what a second tab holds
+  assert.equal(w.accounts.takeBack(`${KEY}:kept:?1`), true);
+  assert.notEqual(handsOf(load(w.store)), handsOf(other));
 });

@@ -267,7 +267,8 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
   }
   function takeBack(k) {
     const s = getState();
-    if (!write(mergeStates(s, k.state))) { write(s); return false; }
+    const m = mergeStates(s, k.state);
+    if (!write({ ...m, settings: { ...m.settings, handed: stamp() } })) { write(s); return false; }
     drop(store, k.key);
     return true;
   }
