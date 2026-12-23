@@ -36,22 +36,58 @@ const rateLimited = (error) => error.status === 429 || /rate limit/i.test(error.
 // tests/vendor.test.js shows this on the real SDK.
 export async function authFetch(input, init) {
   const res = await fetch(input, init);
-  const refresh = String((input && input.url) || input).includes('/auth/v1/token?grant_type=refresh_token');
   const json = /json/i.test(res.headers.get('content-type') || '');
-  return refresh && !res.ok && (res.status >= 500 || res.status === 429 || !json) ? new Response(null, { status: 503 }) : res;
+  if (!(isRefresh(input) && !res.ok && (res.status >= 500 || res.status === 429 || !json))) return res;
+  const wait = retryAfter(res);
+  return new Response(null, { status: 503, headers: wait ? { 'retry-after': String(wait) } : {} });
 }
+
+// What passes without the user doing anything: no answer at all, a timeout, a
+// rate limit, a server that is broken. Any other answer is a refusal.
+const passes = (status) => !status || status === 408 || status === 425 || status === 429 || status >= 500;
+
+// Seconds from a Retry-After header (a number or a date), or null. A rate limit
+// without one is a minute.
+function retryAfter(res) {
+  const v = String(res.headers.get('retry-after') || '').trim();
+  const secs = /^\d+$/.test(v) ? Number(v) : Math.ceil((Date.parse(v) - Date.now()) / 1000);
+  if (Number.isFinite(secs) && secs > 0) return Math.min(secs, 86400);
+  return res.status === 429 ? 60 : null;
+}
+
+const isRefresh = (input) => String((input && input.url) || input).includes('/auth/v1/token?grant_type=refresh_token');
 
 // expect: optional () => the address this device confirmed for sync. When it
 // is given, pull and push refuse a session for any other account.
 export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? `?retry=${attempt}` : ''}`), url = SUPABASE_URL, key = SUPABASE_KEY, expect } = {}) {
   let client = null;
   let attempt = 0;
+  // Until when the server asked to be left alone. The client retries a failed
+  // token refresh by itself within the attempt: during a wait those tries get
+  // their answer here and never leave the device.
+  let quietUntil = 0;
+  let refreshQuietUntil = 0;
+  const politeFetch = async (input, init) => {
+    if (isRefresh(input) && Date.now() < refreshQuietUntil) return new Response(null, { status: 503 });
+    const res = await authFetch(input, init);
+    const wait = res.ok ? null : retryAfter(res);
+    if (wait) {
+      quietUntil = Math.max(quietUntil, Date.now() + wait * 1000);
+      if (isRefresh(input)) refreshQuietUntil = Date.now() + wait * 1000;
+    }
+    return res;
+  };
+  const waited = () => (quietUntil > Date.now() ? { wait: Math.ceil((quietUntil - Date.now()) / 1000) } : {});
+  // A failed table call, with whether trying again by itself makes sense.
+  const refusal = (name, error, status) => ({ ok: false, error: name, detail: error.message, passing: passes(status), ...waited() });
   const get = async () => {
     // A browser remembers a failed import; a retry asks for a fresh URL.
     if (!client) {
       let mod;
       try { mod = await load(attempt); } catch (e) { attempt += 1; throw e; }
-      client = mod.createClient(url, key, { auth: { persistSession: true, detectSessionInUrl: false, flowType: 'implicit' }, global: { fetch: authFetch } });
+      // db.retry off: the client would retry a read by itself, waiting inside the
+      // attempt for as long as a server says. The syncer decides when to try again.
+      client = mod.createClient(url, key, { auth: { persistSession: true, detectSessionInUrl: false, flowType: 'implicit' }, db: { retry: false }, global: { fetch: politeFetch } });
     }
     return client;
   };
@@ -68,7 +104,7 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
     const u = (data.session || {}).user || null;
     // A refresh that failed for lack of network keeps the stored session, so
     // it is not a sign-out. The client repeats that answer for a minute.
-    if (!u && error && error.name === 'AuthRetryableFetchError') return { refused: { ok: false, error: 'network' } };
+    if (!u && error && error.name === 'AuthRetryableFetchError') return { refused: { ok: false, error: 'network', ...waited() } };
     if (!u) return { refused: { ok: false, error: 'auth' } };
     if (expect && !sameAccount(u.email, want)) return { refused: { ok: false, error: 'account', email: u.email } };
     return { u };
@@ -108,8 +144,8 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
       const c = await get();
       const { u, refused } = await account(c, want);
       if (refused) return refused;
-      const { data, error } = await c.from('progress').select('state, updated_at').eq('user_id', u.id).maybeSingle();
-      if (error) return { ok: false, error: 'pull', detail: error.message };
+      const { data, error, status } = await c.from('progress').select('state, updated_at').eq('user_id', u.id).maybeSingle();
+      if (error) return refusal('pull', error, status);
       // rev: the row's updated_at, the exact string, for the write that follows.
       return { ok: true, state: data ? data.state : null, rev: revOf([data]) };
     }),
@@ -128,9 +164,9 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
       const write = typeof rev === 'string' && rev !== ''
         ? table.update({ state: row }).eq('user_id', u.id).eq('updated_at', rev)
         : table.insert({ user_id: u.id, state: row });
-      const { data, error } = await write.select('updated_at');
+      const { data, error, status } = await write.select('updated_at');
       // 23505: the row exists already, another device made it first.
-      if (error && error.code !== '23505') return { ok: false, error: 'push', detail: error.message };
+      if (error && error.code !== '23505') return refusal('push', error, status);
       // The row that was written comes back; no row back means nothing was written.
       const next = error ? null : revOf(data);
       return { ok: true, written: next !== null, rev: next };

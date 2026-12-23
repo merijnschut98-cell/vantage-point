@@ -160,7 +160,11 @@ export const app = {
     if (this.stale) return false;
     this.state = next;
     writeMeta(next);
-    return save(storage, next);
+    const saved = save(storage, next);
+    // Sync switched off or the progress changed hands: no timer of the old situation stays. Optional call: an update
+    // that was cut short can leave this file beside an older syncer.js.
+    this.syncer?.check?.();
+    return saved;
   },
   setState(next, fromSync = false) {
     // Another person has taken over and the page is about to load again: this screen still holds the previous one.
@@ -183,6 +187,14 @@ export const app = {
       setState: (s) => this.setState(afterSync(s, Date.now()), true),
       account: owner,
       onStored: (s) => this.accounts.stored(s),
+      // A sync that failed for a passing reason is tried again, while sync is on and the app is on screen.
+      on: () => this.state.settings.syncOn && !this.stale && !this.accounts?.closing,
+      visible: () => document.visibilityState !== 'hidden',
+      retry: () => {
+        // As on return to the app: a tab that heard nothing may hold somebody else's state.
+        if (takenOver(storage.getItem(KEY))) return;
+        this.startSync({ by: 'auto' }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') this.go('home'); });
+      },
       // Signed out elsewhere or the session expired: say so, and show the sign-in form again.
       onAuthLost: () => {
         if (!this.state.settings.syncOn) return;
@@ -516,12 +528,14 @@ window.addEventListener('online', () => {
 document.addEventListener('visibilitychange', () => {
   // A tab that was frozen heard nothing: look before anything is saved or synced.
   if (document.visibilityState === 'visible' && takenOver(storage.getItem(KEY))) return;
+  // Hidden: no retry runs and no timer for one stays.
+  app.syncer.check?.();
   if (app.state.settings.syncOn && app.cloud) {
     if (document.visibilityState === 'hidden') app.syncer.leaving();
     else {
       // Show what the other device did, as on boot. fresh: a sync that was
       // under way when the app was left has an old pull.
-      app.startSync({ fresh: true }).then((res) => { if (res.changed && root.dataset.screen === 'home') app.go('home'); });
+      app.startSync({ fresh: true, by: 'return' }).then((res) => { if (res.changed && root.dataset.screen === 'home') app.go('home'); });
     }
   }
   if (document.visibilityState !== 'visible') return;
