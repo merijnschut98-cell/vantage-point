@@ -289,7 +289,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Made-up example. An assembly cell works to a takt of 1.5 minutes per unit. Every hour the team lead fills in plan, actual and reason.\n\nHour 7–8, no break: plan 60 / 1.5 = 40, actual 38. Reason: “jig changed”.\nHour 8–9: plan 40, actual 29. Reason: “waiting for housings”, the third time this week. At 8:45 the cell stands still and the team lead calls logistics; at 9:05 the housings arrive.\nHour 9–10, 15-minute break: plan 45 / 1.5 = 30, actual 27. Reason: “started at 9:05”.\n\nPer hour, plan and actual: 40 and 38, 40 and 29, 30 and 27. Together 94 of 110, so 16 behind. At the 10:00 meeting the action list gets: “Housings at the cell by 6:45, check for a week. Owner: logistics lead.”',
+            text: 'Made-up example. An assembly cell works to a takt of 1.5 minutes per unit. Every hour the team lead fills in plan, actual and reason.\n\nHour 7–8, no break: plan 60 / 1.5 = 40, actual 38. Reason: “jig changed”.\nHour 8–9: plan 40, actual 29. Reason: “waiting for housings”, the third time this week. At 8:45 the cell stands still and the team lead calls logistics; at 9:04 the housings arrive.\nHour 9–10, 15-minute break: plan 45 / 1.5 = 30, actual 27. Reason: “started at 9:04”.\n\nPer hour, plan and actual: 40 and 38, 40 and 29, 30 and 27. Together 94 of 110, so 16 behind. At the 10:00 meeting the action list gets: “Housings at the cell by 6:45, check for a week. Owner: logistics lead.”',
           },
           ask: ['r0', 'r3'],
         },
@@ -666,11 +666,11 @@ export default {
           kind: 'match',
           q: 'Three boards have stalled. Match each board to the proposal that you and your project lead put to the team and its team lead.',
           pairs: [
-            ['The team shares out work with it, but nobody has filled it in since Ria left', 'Repair'],
+            ['The team still shares out work at the board, but nobody has filled it in since Ria left', 'Repair'],
             ['The delivery row is discussed every day, the six charts below it never', 'Shrink'],
             ['The line has closed and the people now work with the board in hall 2', 'Stop'],
           ],
-          why: 'Where work is still shared out with it, the decision still exists and an owner is missing. Where only one row is discussed, only part of it is needed. With the closed line nobody decides anything with it any more. The team and its team lead choose.',
+          why: 'Where work is still shared out at the board, the decision still exists and an owner is missing. Where only one row is discussed, only part of it is needed. With the closed line nobody decides anything with it any more. The team and its team lead choose.',
         },
       ],
       practice: [
@@ -694,7 +694,7 @@ export default {
             'Whether the screen can be larger, so the crew sees the stoppages',
           ],
           answer: 'Whether it was agreed who fills in the reason, and at what moment',
-          why: 'If it was not agreed, everyone thinks someone else is doing it. A machine often does not know the reason, a larger screen fills no sheet, and asking who left them empty looks for a culprit.',
+          why: 'If it was not agreed, everyone thinks someone else is doing it. A machine often does not know the reason, a larger screen fills no sheet, and asking who left lines empty looks for a culprit.',
         },
         {
           q: 'A board has not been updated for three weeks. The manager says: “That team lead is simply sloppy.” What do you tell him?',

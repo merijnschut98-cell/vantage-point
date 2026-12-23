@@ -20,7 +20,7 @@ export default {
     rows: [
       [L('7–8'), L('40 and 38', '40 en 38'), L('jig changed', 'mal gewisseld')],
       [L('8–9'), L('40 and 29', '40 en 29'), L('waiting for housings', 'wachten op behuizingen')],
-      [L('9–10'), L('30 and 27', '30 en 27'), L('started at 9:05', 'pas om 9:05 gestart')],
+      [L('9–10'), L('30 and 27', '30 en 27'), L('started at 9:04', 'pas om 9:04 gestart')],
     ],
   },
   // perf.dashboards.alive, part "dying": the board of the faded example

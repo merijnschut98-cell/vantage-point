@@ -148,7 +148,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een heftruck reed bijna iemand aan, waardoor een vracht te laat vertrok. De teamleider schrijft bij Levering: “vracht laat, bijna aanrijding”. Wat stel je voor?',
+          q: 'Een heftruck reed bijna iemand aan, waardoor een vracht te laat vertrok. De teamleider schrijft bij Levering: “vracht laat, bijna-aanrijding”. Wat stel je voor?',
           options: [
             '“Laat het zo staan, de late vracht kwam door dat voorval.”',
             '“Zet het bij Kosten, want te laat leveren kost geld.”',
@@ -295,7 +295,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Verzonnen voorbeeld. Een assemblagecel werkt met een takt van 1,5 minuut per stuk. De teamleider vult per uur in: plan, werkelijk en reden.\n\nUur 7–8, geen pauze: plan 60 / 1,5 = 40, werkelijk 38. Reden: “mal gewisseld”.\nUur 8–9: plan 40, werkelijk 29. Reden: “wachten op behuizingen”, deze week voor de derde keer. Om 8:45 staat de cel stil en belt de teamleider logistiek; om 9:05 zijn de behuizingen er.\nUur 9–10, 15 minuten pauze: plan 45 / 1,5 = 30, werkelijk 27. Reden: “pas om 9:05 gestart”.\n\nPer uur, plan en werkelijk: 40 en 38, 40 en 29, 30 en 27. Samen 94 van 110, dus 16 achter. In het overleg van 10:00 komt op de actielijst: “Behuizingen om 6:45 bij de cel, een week lang controleren. Eigenaar: teamleider logistiek.”',
+            text: 'Verzonnen voorbeeld. Een assemblagecel werkt met een takt van 1,5 minuut per stuk. De teamleider vult per uur in: plan, werkelijk en reden.\n\nUur 7–8, geen pauze: plan 60 / 1,5 = 40, werkelijk 38. Reden: “mal gewisseld”.\nUur 8–9: plan 40, werkelijk 29. Reden: “wachten op behuizingen”, deze week voor de derde keer. Om 8:45 staat de cel stil en belt de teamleider logistiek; om 9:04 zijn de behuizingen er.\nUur 9–10, 15 minuten pauze: plan 45 / 1,5 = 30, werkelijk 27. Reden: “pas om 9:04 gestart”.\n\nPer uur, plan en werkelijk: 40 en 38, 40 en 29, 30 en 27. Samen 94 van 110, dus 16 achter. In het overleg van 10:00 komt op de actielijst: “Behuizingen om 6:45 bij de cel, een week lang controleren. Eigenaar: teamleider logistiek.”',
           },
           ask: ['r0', 'r3'],
         },
@@ -415,7 +415,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een teamleider vraagt of hun bord in ongeveer een minuut te lezen is. Hoe test je dat?',
+          q: 'Een teamleider vraagt of het bord van zijn team in ongeveer een minuut te lezen is. Hoe test je dat?',
           options: [
             'Iemand van een ander team laten vertellen waar het nu achterloopt',
             'Het eigen team vragen of het bord voor hen duidelijk genoeg is',
@@ -670,11 +670,11 @@ export default {
           kind: 'match',
           q: 'Drie borden staan stil. Koppel elk bord aan het voorstel dat jij en je projectleider aan het team en zijn teamleider voorleggen.',
           pairs: [
-            ['Het team verdeelt er werk mee, maar sinds Ria weg is vult niemand het in', 'Repareren'],
+            ['Het team verdeelt bij het bord nog het werk, maar sinds Ria weg is vult niemand het in', 'Repareren'],
             ['De rij Levering wordt elke dag besproken, de zes grafieken eronder nooit', 'Kleiner maken'],
             ['De lijn is gesloten en de mensen werken nu met het bord van hal 2', 'Stoppen'],
           ],
-          why: 'Wordt er nog werk mee verdeeld, dan bestaat het besluit nog en mist er een eigenaar. Wordt alleen één rij besproken, dan is maar een deel nodig. Bij de gesloten lijn beslist niemand er nog iets mee. Het team en de teamleider kiezen.',
+          why: 'Wordt er bij het bord nog werk verdeeld, dan bestaat het besluit nog en mist er een eigenaar. Wordt alleen één rij besproken, dan is maar een deel nodig. Bij de gesloten lijn beslist niemand er nog iets mee. Het team en de teamleider kiezen.',
         },
       ],
       practice: [
@@ -698,7 +698,7 @@ export default {
             'Of het scherm groter kan, zodat iedereen de stilstand ziet',
           ],
           answer: 'Of is afgesproken wie de reden invult, en op welk moment',
-          why: 'Is dat niet afgesproken, dan denkt ieder dat een ander het doet. Een machine weet de reden vaak niet, een groter scherm vult geen blad, en vragen wie ze leeg liet, zoekt een schuldige.',
+          why: 'Is dat niet afgesproken, dan denkt ieder dat een ander het doet. Een machine weet de reden vaak niet, een groter scherm vult geen blad, en vragen wie er regels leeg liet, zoekt een schuldige.',
         },
         {
           q: 'Een bord is drie weken niet bijgewerkt. De manager zegt: “Die teamleider is gewoon slordig.” Wat zeg je tegen hem?',

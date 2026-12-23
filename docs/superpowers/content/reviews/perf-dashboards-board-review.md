@@ -823,3 +823,86 @@ Recall questions come back in the card decks without the chart, so the stem has 
 - **`eng.industry40.floor`,** nl and en: point “Sturen op prestaties, Een prestatiebord dat stuurt” to the new subject when the wave ships.
 - **Index:** `board` needs 7 recall questions; the alias `pm.perform.board` → `perf.dashboards.board` belongs to the same push.
 - No change is needed in `perf.variation`, `perf.behaviour`, `perf.rhythm` or the other three topics of this module.
+
+## Re-review 1
+
+23 Dec 2026, fix commit 38848344. Scope: the fixes only.
+
+| Lesson | Verdict |
+|---|---|
+| `readboard` | **Approved.** One Minor left (E1). |
+| `board` | **Changes needed**: the worked example (E2, Important) and one Minor (E3). |
+| `alive` | **Approved after two Minors** (E4, E5). |
+| `story` | **Approved.** Nothing left. |
+
+**Findings of the first review.** All 36 are solved in both languages and in the pictures. Checked by script: every new text is in the drafts, apart from the deviations below. The author’s checks give zero findings, key positions 4, 8, 8 and 7, no key clearly longest or shortest. Pre-question, r0 to r3, `gist`, `title`, `said`, `sayIt`, situation and term 1 of `board` are identical to the old lesson; the quotes of `b31` to `b33` are in place.
+
+**Deviations: all right.** `board` c2 and its explanation (“de chef” / “the manager” instead of a pronoun with no one to point at). `alive` gist (“met drie vragen”). `alive` c1 option and r4 explanation (no more “the first case”, “the second”, which broke checklist rule 14). Only the c1 explanation kept a loose “ze” / “them” (E5).
+
+**New or changed questions.** Answered without the key: the same answer every time, and no question with two defensible answers. None repeats a question in `charts`, `decisions`, `notation`, `perf.variation`, `perf.behaviour` or `eng.industry40.floor` and `.kpi`. Within the topic, `alive` r4 (the Shrink pair) and c3 are close; one is a three-way choice and one a proposal, so both can stay.
+
+**The rule for red, near misses and figures per person:** right and the same throughout the topic.
+
+**The worked example cannot stay as it is.** Stopped at about 8:43 with 29 whole units (43.5 minutes), started again at 9:05, 15 minutes of break: 40 minutes is 26 units, not 27. There is no half unit to carry over in the story. Smallest change: the housings arrive at 9:04. Then there are 41 minutes, 27.3 units, so 27 fits. All totals, the table rows, the alt text, the kept questions and the bank stay.
+
+| Hour | Working minutes used | Possible | Actual |
+|---|---|---|---|
+| 7–8 | 60, with a jig change | 40 | 38 |
+| 8–9 | about 43.5, then no housings | 29 | 29 |
+| 9–10 | 56 from 9:04, minus 15 break = 41 | 27.3 | 27 |
+
+### E1. Minor (`readboard` c0, older than the fix). Missing hyphen
+
+- **nl**
+  - Old: `“vracht laat, bijna aanrijding”`
+  - New: `“vracht laat, bijna-aanrijding”`
+
+### E2. Important (`board`, worked example). 27 units do not fit after 9:05
+
+- **nl**
+  - Old: `om 9:05 zijn de behuizingen er.`
+  - New: `om 9:04 zijn de behuizingen er.`
+- **nl**
+  - Old: `“pas om 9:05 gestart”`
+  - New: `“pas om 9:04 gestart”`
+- **en**
+  - Old: `at 9:05 the housings arrive.`
+  - New: `at 9:04 the housings arrive.`
+- **en**
+  - Old: `“started at 9:05”`
+  - New: `“started at 9:04”`
+- **pictures**
+  - Old: `L('started at 9:05', 'pas om 9:05 gestart')`
+  - New: `L('started at 9:04', 'pas om 9:04 gestart')`
+
+For the integrator: the topic README says 9:05 too.
+
+### E3. Minor (`board` c0). “hun bord” after one team lead
+
+- **nl**
+  - Old: `Een teamleider vraagt of hun bord in ongeveer een minuut te lezen is.`
+  - New: `Een teamleider vraagt of het bord van zijn team in ongeveer een minuut te lezen is.`
+
+### E4. Minor (`alive` r4). A team cannot share out work with a board nobody fills in
+
+- **nl**
+  - Old: `Het team verdeelt er werk mee, maar sinds Ria weg is vult niemand het in`
+  - New: `Het team verdeelt bij het bord nog het werk, maar sinds Ria weg is vult niemand het in`
+- **nl**
+  - Old: `Wordt er nog werk mee verdeeld, dan`
+  - New: `Wordt er bij het bord nog werk verdeeld, dan`
+- **en**
+  - Old: `The team shares out work with it, but nobody has filled it in since Ria left`
+  - New: `The team still shares out work at the board, but nobody has filled it in since Ria left`
+- **en**
+  - Old: `Where work is still shared out with it,`
+  - New: `Where work is still shared out at the board,`
+
+### E5. Minor (`alive` c1). “ze” / “them” in the explanation points at nothing
+
+- **nl**
+  - Old: `en vragen wie ze leeg liet, zoekt een schuldige.`
+  - New: `en vragen wie er regels leeg liet, zoekt een schuldige.`
+- **en**
+  - Old: `and asking who left them empty looks for a culprit.`
+  - New: `and asking who left lines empty looks for a culprit.`

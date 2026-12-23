@@ -21,7 +21,7 @@ Pictures: `readboard.board` (table), `board.hours` (table), `alive.dying` (table
 - `gist`, `title`, `said`, `sayIt` and the whole situation with pushback: unchanged, both languages.
 - Terms: the second term stays "Prestatiebord" / "Performance board", so `pm.perform.board#1` in the `pm.field.people` film only needs the new lesson id. "SQDC" moved to `readboard`; "Takt" took its place.
 - The description of what is on a board moved to `readboard`; screens against whiteboards moved to `alive`.
-- Worked example: every missed hour now has a reason (the old one had one of three). The housings now arrive at 9:05, not 9:20: with 9:20 the 27 units after nine could not be made. The action is justified by "third time this week". The team lead calls at 8:45, when the cell stands still.
+- Worked example: every missed hour now has a reason (the old one had one of three). The housings now arrive at 9:04, not 9:20: with 9:20 the 27 units after nine could not be made. The action is justified by "third time this week". The team lead calls at 8:45, when the cell stands still.
 - The index needs 7 recall questions for this lesson.
 
 ## Bank quotes (proposal, section 6)
@@ -35,7 +35,7 @@ No new study or law. Mann (*Creating a Lean Culture*) is carried over from the l
 ## Numbers
 
 - Board of `readboard`: quality 5 against 2 and delivery 46 against 50 are red; overtime 4 against at most 6 is not.
-- Hours: 60/1.5 = 40, 45/1.5 = 30; 38 + 29 + 27 = 94 of 110, 16 behind. After a start at 9:05 there are 40 minutes, so 26.7 units.
+- Hours: 60/1.5 = 40, 45/1.5 = 30; 38 + 29 + 27 = 94 of 110, 16 behind. After a start at 9:04, less a 15-minute break, there are 41 minutes, so 27.3 units.
 - `story`: 82, 83, 84, 86, 88, 89 against 90. South (about a sixth of the work) 85 to 74 fits the total if the other two go from about 81 to 92.
 
 ## Choices and doubts
