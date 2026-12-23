@@ -305,11 +305,11 @@ export default {
       title: 'Loon, productiviteit en krapte',
       pre: [
         {
-          q: 'Raad eens: in 1995 ging van elke €100 die in de Nederlandse marktsector werd verdiend ruim €81 naar werk. Hoeveel was dat in 2025?',
+          q: 'Raad eens: in 1995 ging van elke €100 die in de Nederlandse marktsector werd verdiend ruim €81 naar werk. Hoeveel was dat in 2023?',
           hint: 'De rest van dat inkomen is winst van bedrijven.',
-          options: ['Ruim €90, werk kreeg duidelijk meer', 'Weer ruim €81, net als dertig jaar eerder', 'Ongeveer €71, werk kreeg een kleiner deel', 'Ongeveer €50, grofweg de helft'],
-          answer: 'Ongeveer €71, werk kreeg een kleiner deel',
-          why: 'Volgens het CBS was het in 2025 voorlopig 70,6 procent. Onderweg schommelde het, maar de trend sinds 1995 is dalend.',
+          options: ['Ruim €90, werk kreeg duidelijk meer', 'Weer ruim €81, precies zoals in 1995', 'Ongeveer €70, werk kreeg een kleiner deel', 'Ongeveer €50, grofweg de helft'],
+          answer: 'Ongeveer €70, werk kreeg een kleiner deel',
+          why: 'Volgens het CBS was het in 2023 70 procent. Onderweg schommelde het, maar de trend sinds 1995 is dalend.',
         },
       ],
       parts: [
@@ -327,7 +327,7 @@ export default {
           id: 'share',
           title: 'Het deel voor werk',
           teach: [
-            'De arbeidsinkomensquote, de aiq, is het deel van het in de marktsector verdiende inkomen dat naar werk gaat, van werknemers en zelfstandigen. De rest is winst van bedrijven.\n\nOverheid, zorg en onderwijs horen niet bij de marktsector. Volgens het CBS is de aiq sinds 1995 trendmatig gedaald. Over de oorzaken verschillen economen.',
+            'De arbeidsinkomensquote, de aiq, is het deel van het in de marktsector verdiende inkomen dat naar werk gaat, van werknemers en zelfstandigen. De rest is winst van bedrijven.\n\nOverheid, zorg en onderwijs horen niet bij de marktsector. Volgens het CBS is de aiq sinds 1995 trendmatig gedaald. Over de oorzaken, en over hoeveel dit cijfer zegt, verschillen economen.',
           ],
           why: ['Stijgt het loon per uur minder snel dan de waarde per uur, dan krimpt het deel voor werk.'],
           simpler: ['Zie wat een marktkraam na de inkoop overhoudt als een taart. Een stuk gaat naar wie erin werkt, de rest naar de eigenaar. De aiq is de grootte van dat eerste stuk.'],
@@ -343,8 +343,8 @@ export default {
           id: 'dispute',
           title: 'Blijven lonen achter?',
           teach: [
-            'SEO Economisch Onderzoek schreef in 2023, in opdracht van werkgeversorganisaties VNO-NCW en MKB-Nederland, dat de loonkosten sinds de jaren negentig gelijk opgaan met de productiviteit.\n\nEen onderzoeker van het ministerie van Sociale Zaken schreef in 2026 in het economenblad ESB dat de cao-lonen achterblijven: over 2000 tot 2025 met ruim 6 procent, al zag hij over 2009 tot 2025 ongeveer geen achterstand.',
-            'Ze meten niet hetzelfde: SEO kijkt naar de loonkosten per werknemer, de ander naar cao-lonen. Diezelfde onderzoeker schreef in 2021 met een collega nog dat het achterblijven een mythe was. Nieuwere cijfers veranderden dat.\n\nIn Amerika zagen Stansbury en Summers beide: loon beweegt mee met productiviteit, en toch ontstond er sinds 1973 een grote kloof.',
+            'SEO Economisch Onderzoek schreef in 2023, in opdracht van werkgeversorganisaties VNO-NCW en MKB-Nederland: sinds de jaren negentig gaan de loonkosten gelijk op met de productiviteit. Loonkosten zijn alles wat een werkgever voor personeel betaalt, met bonussen en premies.\n\nEen onderzoeker van het ministerie van Sociale Zaken schreef in 2026 in het economenblad ESB: de cao-lonen blijven achter bij wat productiviteit en prijzen toelieten. Over 2000 tot 2025 met ruim 6 procent, over 2009 tot 2025 ongeveer niet.',
+            'Ze meten dus niet hetzelfde en niet over dezelfde jaren: SEO rekende tot 2022, de ander tot 2025. Ook zijn oude cijfers intussen bijgesteld.\n\nIn Amerika vonden Stansbury en Summers twee dingen tegelijk: het loon beweegt mee met de productiviteit, en toch ontstond er sinds 1973 een grote kloof.',
           ],
           why: [
             'Welk loon, welke sector en welke jaren je kiest, kan de uitkomst veranderen. Lees dat eerst.',
@@ -360,7 +360,7 @@ export default {
           id: 'barber',
           title: 'De kapper krijgt ook meer',
           teach: [
-            'Een strijkkwartet heeft voor een stuk van Beethoven nog steeds vier mensen en evenveel tijd nodig. Toch verdienen musici nu meer dan toen.\n\nWerkgevers vissen in dezelfde vijver. Stijgen de lonen waar de productiviteit groeit, dan moet de rest mee, anders vertrekt het personeel. Daardoor worden knippen, zorg en concerten relatief duurder. Dit heet het Baumol-effect.',
+            'Een strijkkwartet heeft voor een stuk van Beethoven nog steeds vier mensen en evenveel tijd nodig. Toch verdienen musici nu meer dan toen.\n\nWerkgevers vissen in dezelfde vijver. Stijgen de lonen waar de productiviteit groeit, dan moet de rest mee, anders vertrekt het personeel. Daardoor worden knippen, zorg en concerten relatief duurder. Dit heet het Baumol-effect. Hoeveel het verklaart, vooral in zorg en onderwijs, is betwist.',
           ],
           why: ['Mensen kunnen kiezen waar ze werken. Een beroep waar je niet sneller wordt, moet toch een loon bieden dat de moeite waard is.'],
           simpler: ['Stel dat de fabriek naast de kapsalon de lonen verhoogt. De kapper kan niet harder knippen, maar zijn personeel kan wel naar de fabriek. Dus gaat de knipbeurt omhoog.'],
@@ -370,8 +370,8 @@ export default {
           id: 'tight',
           title: 'Waarom het zo krap is',
           teach: [
-            'Krapte betekent veel vacatures tegenover weinig mensen die zoeken. Begin 2016 waren er ongeveer 22 vacatures per 100 werklozen, in het voorjaar van 2022 wel 142. In de zomer van 2025 kwam het voor het eerst in vier jaar weer onder de 100.',
-            'DNB wijst vooral op vergrijzing: meer mensen gaan met pensioen en er komen weinig jongeren bij. Wie kan en wil werken, werkt meestal al. Bijna de helft werkt in deeltijd, maar meer uren krijg je niet zomaar. Daarbovenop schommelt de krapte met de economie.',
+            'Krapte betekent veel vacatures tegenover weinig mensen die zoeken. Begin 2016 waren er ongeveer 22 vacatures per 100 werklozen, in het voorjaar van 2022 wel 142. Daarna werd het weer wat rustiger.',
+            'De Nederlandsche Bank (DNB) noemt als een belangrijke reden dat wie kan en wil werken, dat meestal al doet. Daarbij komt vergrijzing: meer mensen gaan met pensioen en er komen weinig jongeren bij. Bijna de helft werkt in deeltijd, maar meer uren krijg je niet zomaar.',
           ],
           why: [
             'Een verhouding zegt meer dan het aantal vacatures alleen: ze laat zien hoeveel mensen er tegenover elke plek staan.',
@@ -411,7 +411,7 @@ export default {
           options: ['Neem voor het loon het gemiddelde van de twee', 'Kijk eerst welk loon en welke jaren elk meet', 'Kijk eerst wie voor elk onderzoek betaalde', 'Neem het nieuwste onderzoek, dat vervangt het oude'],
           answer: 'Kijk eerst welk loon en welke jaren elk meet',
           close: 'Kijk eerst wie voor elk onderzoek betaalde',
-          why: 'Meet de een loonkosten en de ander cao-lonen, dan kunnen beide kloppen. De opdrachtgever is goed om te weten, maar verklaart het verschil niet.',
+          why: 'Meet de een loonkosten en de ander cao-lonen, over andere jaren, dan kunnen beide kloppen. De opdrachtgever is goed om te weten, maar verklaart het verschil niet.',
         },
         {
           q: 'Een vakbondslid zegt: “In Amerika is elk verband tussen productiviteit en loon weg.” Wat past bij wat Stansbury en Summers vonden?',
@@ -428,12 +428,12 @@ export default {
           why: 'Dat is het Baumol-effect. Sectoren concurreren om dezelfde mensen, ook als ze niet even hard productiever worden.',
         },
         {
-          q: 'Waarom blijft de Nederlandse arbeidsmarkt volgens DNB structureel krap? Kies alle juiste.',
+          q: 'Waardoor is de Nederlandse arbeidsmarkt volgens DNB zo krap? Kies alle juiste.',
           kind: 'all',
-          hint: 'Zoek wat niet met een betere conjunctuur of een slechter jaar verdwijnt.',
-          options: ['Meer mensen bereiken de pensioenleeftijd', 'Er komen weinig jongeren bij die kunnen werken', 'Wie kan en wil werken, heeft meestal al werk', 'Nederlanders werken zelden in deeltijd', 'Er waren in 2016 weinig vacatures per werkloze'],
+          hint: 'Vraag je af waar extra mensen voor al die vacatures vandaan moeten komen.',
+          options: ['Meer mensen bereiken de pensioenleeftijd', 'Er komen weinig jongeren bij die kunnen werken', 'Wie kan en wil werken, heeft meestal al werk', 'Nederlanders werken zelden in deeltijd', 'Veel mensen die kunnen werken, willen dat niet'],
           answers: ['Meer mensen bereiken de pensioenleeftijd', 'Er komen weinig jongeren bij die kunnen werken', 'Wie kan en wil werken, heeft meestal al werk'],
-          why: 'Vergrijzing en een hoge deelname zorgen dat er weinig mensen bij komen. Deeltijd komt juist veel voor, en 2016 zegt niets over de oorzaak.',
+          why: 'Vergrijzing en een hoge deelname zorgen dat er weinig mensen bij komen. Deeltijd komt juist veel voor, en in Nederland werkt of zoekt een groot deel van de mensen.',
         },
       ],
       practice: [

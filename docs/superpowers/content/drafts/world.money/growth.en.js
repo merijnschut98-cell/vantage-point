@@ -305,11 +305,11 @@ export default {
       title: 'Pay, productivity and shortages',
       pre: [
         {
-          q: 'Take a guess: in 1995, of every €100 earned in the Dutch market sector, more than €81 went to work. How much was it in 2025?',
+          q: 'Take a guess: in 1995, of every €100 earned in the Dutch market sector, more than €81 went to work. How much was it in 2023?',
           hint: 'The rest of that income is company profit.',
-          options: ['Over €90, work got clearly more', 'Again over €81, as thirty years before', 'About €71, work got a smaller share', 'About €50, roughly a half'],
-          answer: 'About €71, work got a smaller share',
-          why: 'According to Statistics Netherlands (CBS) it was 70.6 percent in 2025, a provisional figure. It moved up and down on the way, but the trend since 1995 is down.',
+          options: ['Over €90, work got clearly more', 'Again over €81, exactly as in 1995', 'About €70, work got a smaller share', 'About €50, roughly a half'],
+          answer: 'About €70, work got a smaller share',
+          why: 'According to Statistics Netherlands (CBS) it was 70 percent in 2023. It moved up and down on the way, but the trend since 1995 is down.',
         },
       ],
       parts: [
@@ -327,7 +327,7 @@ export default {
           id: 'share',
           title: 'The share for work',
           teach: [
-            'The labour income share is the part of the income earned in the market sector that goes to work, for employees and the self-employed. The rest is company profit.\n\nGovernment, care and education are not in the market sector. According to CBS the share has trended down since 1995. Economists disagree about why.',
+            'The labour income share is the part of the income earned in the market sector that goes to work, for employees and the self-employed. The rest is company profit.\n\nGovernment, care and education are not in the market sector. According to CBS the share has trended down since 1995. Economists disagree about why, and about how much this figure tells you.',
           ],
           why: ['If pay per hour rises more slowly than value per hour, the share for work shrinks.'],
           simpler: ['See what a market stall has left after buying its goods as a pie. One piece goes to whoever works there, the rest to the owner. The labour share is the size of that first piece.'],
@@ -343,8 +343,8 @@ export default {
           id: 'dispute',
           title: 'Is pay falling behind?',
           teach: [
-            'In 2023 the research firm SEO, commissioned by employers’ organisations VNO-NCW and MKB-Nederland, wrote that labour costs have kept pace with productivity since the 1990s.\n\nIn 2026 a researcher at the Ministry of Social Affairs wrote in the economics journal ESB that collectively agreed pay lags: by over 6 percent across 2000 to 2025, though across 2009 to 2025 he saw roughly no gap.',
-            'They do not measure the same thing: SEO looks at labour costs per employee, the other at agreed pay. In 2021 that same researcher had written with a colleague that the lag was a myth. Newer figures changed that.\n\nIn the United States, Stansbury and Summers found both: pay moves with productivity, and still a large gap has opened since 1973.',
+            'In 2023 the research firm SEO, commissioned by employers’ organisations VNO-NCW and MKB-Nederland, wrote that labour costs have kept pace with productivity since the 1990s. Labour costs are everything an employer pays for staff, including bonuses and contributions.\n\nIn 2026 a researcher at the Ministry of Social Affairs wrote in the economics journal ESB that collectively agreed pay lags behind what productivity and prices allowed: by over 6 percent across 2000 to 2025, by roughly nothing across 2009 to 2025.',
+            'So they do not measure the same thing or the same years: SEO’s figures ran to 2022, the other’s to 2025. Older figures have also been revised since.\n\nIn the United States, Stansbury and Summers found two things at once: pay moves with productivity, and still a large gap has opened since 1973.',
           ],
           why: [
             'Which pay, which sector and which years you choose can change the result. Read that first.',
@@ -360,7 +360,7 @@ export default {
           id: 'barber',
           title: 'The barber gets more too',
           teach: [
-            'A string quartet still needs four people and as much time for a Beethoven piece as it did back then. Yet musicians earn more now than then.\n\nEmployers fish in the same pond. If pay rises where productivity grows, the rest has to follow or people leave. So haircuts, care and concerts get relatively more expensive. This is called the Baumol effect.',
+            'A string quartet still needs four people and as much time for a Beethoven piece as it did back then. Yet musicians earn more now than then.\n\nEmployers fish in the same pond. If pay rises where productivity grows, the rest has to follow or people leave. So haircuts, care and concerts get relatively more expensive. This is called the Baumol effect. How much it explains, mainly in care and education, is disputed.',
           ],
           why: ['People can choose where to work. A job in which you do not get any faster still has to pay enough to be worth it.'],
           simpler: ['Say the factory next to the barber’s raises pay. The barber cannot cut faster, but his staff can walk over to the factory. So the price of a haircut goes up.'],
@@ -370,8 +370,8 @@ export default {
           id: 'tight',
           title: 'Why workers are scarce',
           teach: [
-            'A tight labour market means many vacancies and few people looking. In early 2016 there were about 22 vacancies per 100 unemployed, in spring 2022 as many as 142. In summer 2025 it fell below 100 for the first time in four years.',
-            'The Dutch central bank DNB points mainly to ageing: more people retire and few young people are added. Most who can and want to work already do. Almost half work part-time, but extra hours do not come easily. On top of that, the shortage moves with the economy.',
+            'A tight labour market means many vacancies and few people looking. In early 2016 there were about 22 vacancies per 100 unemployed, in spring 2022 as many as 142. After that things calmed down a little.',
+            'The Dutch central bank DNB names as one key reason that most people who can and want to work already do. Ageing adds to it: more people retire and few young people are added. Almost half work part-time, but extra hours do not come easily.',
           ],
           why: [
             'A ratio says more than the number of vacancies alone: it shows how many people there are for each open place.',
@@ -411,7 +411,7 @@ export default {
           options: ['Average the pay figures from the two studies', 'First see which pay and which years each measures', 'First see who paid for each piece of research', 'Take the newest research, it replaces the older'],
           answer: 'First see which pay and which years each measures',
           close: 'First see who paid for each piece of research',
-          why: 'If one measures labour costs and the other agreed pay, both can be right. Who paid is good to know but does not explain the difference.',
+          why: 'If one measures labour costs and the other agreed pay, over other years, both can be right. Who paid is good to know but does not explain the difference.',
         },
         {
           q: 'A union member says: “In the United States every link between productivity and pay is gone.” What fits what Stansbury and Summers found?',
@@ -428,12 +428,12 @@ export default {
           why: 'This is the Baumol effect. Sectors compete for the same people, even when they do not become more productive at the same pace.',
         },
         {
-          q: 'According to DNB, why does the Dutch labour market stay structurally tight? Choose all that apply.',
+          q: 'According to DNB, why is the Dutch labour market so tight? Choose all that apply.',
           kind: 'all',
-          hint: 'Look for what does not disappear with a better or a worse year.',
-          options: ['More people are reaching retirement age', 'Few young people are added who can work', 'Most who can and want to work already have a job', 'Dutch people rarely work part-time', 'In 2016 there were few vacancies per unemployed person'],
+          hint: 'Ask yourself where extra people for all those vacancies would have to come from.',
+          options: ['More people are reaching retirement age', 'Few young people are added who can work', 'Most who can and want to work already have a job', 'Dutch people rarely work part-time', 'Many people who could work do not want to'],
           answers: ['More people are reaching retirement age', 'Few young people are added who can work', 'Most who can and want to work already have a job'],
-          why: 'Ageing and high participation mean few people are added. Part-time work is in fact very common, and 2016 says nothing about the cause.',
+          why: 'Ageing and high participation mean few people are added. Part-time work is in fact very common, and a large share of people in the Netherlands work or are looking.',
         },
       ],
       practice: [
