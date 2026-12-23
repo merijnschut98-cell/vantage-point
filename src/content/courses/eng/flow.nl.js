@@ -1100,7 +1100,7 @@ export default {
           hint: 'Een extra machine kost veel geld en tijd. Welke stappen kosten bijna niets en horen dus eerst?',
           options: ['De bezetting van de hele lijn zo hoog mogelijk maken', 'De voorraad aan het begin van de lijn flink laten groeien', 'Een nieuwe takt voor de bottleneck berekenen', 'De bottleneck benutten en de rest eraan onderschikken'],
           answer: 'De bottleneck benutten en de rest eraan onderschikken',
-          why: 'Stap 2 en 3 kosten weinig of niets. Pas daarna, bij stap 4, geef je geld uit.',
+          why: 'Stap 2 en 3 kosten weinig of niets. Pas daarna, bij stap 4, geef je geld uit. The Goal is geschreven als roman, en de bekendste bottleneck daarin is geen machine maar een padvinder: Herbie, de langzaamste op een wandeltocht. Laat hem vooraan lopen en neem spullen uit zijn rugzak, en de groep blijft bij elkaar en komt sneller aan.',
         },
         {
           q: 'Pauzetijd op de bottleneck gaat verloren. Wat levert het aflossen van de pauzes de fabriek op?',
@@ -1599,9 +1599,9 @@ export default {
         },
         {
           q: 'In de stilstandregistratie is “overig” de grootste post, met 30% van de minuten. Wat doe je eerst?',
-          options: ['De codelijst met de operators herzien en inkorten', 'Overig uit de pareto weglaten', 'Operators een boete geven voor overig', 'Een duurder registratiesysteem kopen dat zelf de oorzaak raadt'],
+          options: ['De codelijst met de operators herzien en inkorten', 'Overig uit de pareto weglaten', 'De code “overig” omdopen tot “diversen”', 'Een duurder registratiesysteem kopen dat zelf de oorzaak raadt'],
           answer: 'De codelijst met de operators herzien en inkorten',
-          why: 'Als 30% op overig staat, passen de codes niet bij wat er echt gebeurt. Weglaten verstopt juist de grootste post.',
+          why: 'Als 30% op overig staat, passen de codes niet bij wat er echt gebeurt. Weglaten verstopt juist de grootste post. Een andere naam verandert niets aan de minuten.',
         },
         {
           q: 'Welke gegevens leg je bij elke stop minimaal vast?',
@@ -2230,7 +2230,7 @@ export default {
           q: 'Een omstelanalyse toont dat een flink deel van de omstelling extern werk is. Wat doe je ermee?',
           options: ['Dat deel schrappen, want extern werk is overbodig', 'Dat deel door twee mensen tegelijk laten doen tijdens de stop', 'Het naar vóór de stop halen, zodat de machine korter stilstaat', 'Dat deel na de stop doen, als de machine weer draait'],
           answer: 'Het naar vóór de stop halen, zodat de machine korter stilstaat',
-          why: 'Extern werk heeft de stilstaande machine niet nodig. Vooraf doen haalt het uit de stilstand.',
+          why: 'Extern werk heeft de stilstaande machine niet nodig. Vooraf doen haalt het uit de stilstand. Bij hockey zie je hetzelfde: de wissel staat al klaar, stick in de hand en bitje in, voordat de ander het veld af komt. Niemand gaat zich omkleden terwijl zijn ploeg een man minder heeft.',
         },
         {
           q: 'Wat maakt een SMED-verbetering blijvend?',
