@@ -252,7 +252,7 @@ export default {
       q: 'You want to speed up a late project. Which statements about speeding up are true? Tick all that apply.',
       options: ['Crashing mainly costs money, fast-tracking mainly risk', 'Speeding up a task with float doesn’t shorten the project', 'After crashing, another chain can become the critical path', 'Fast-tracking is safe when the input is still moving', 'Adding people to a late software project speeds it up according to Brooks'],
       answers: ['Crashing mainly costs money, fast-tracking mainly risk', 'Speeding up a task with float doesn’t shorten the project', 'After crashing, another chain can become the critical path'],
-      why: 'Crashing costs money, fast-tracking risk; only the critical path counts, and when you shorten it another chain can become critical. Fast-tracking with moving input is a gamble, and Brooks says the opposite of the last statement.',
+      why: 'Crashing costs money, fast-tracking risk; only the critical path counts, and when you shorten it another chain can become critical. Fast-tracking with moving input is a gamble, and Brooks says the opposite about adding people: it makes a late software project later.',
     },
     {
       id: 'b23',

@@ -11,6 +11,7 @@ import { countRound } from './course.js';
 import { scheduleCourseReview } from './coursereview.js';
 import { seededRng } from './lesson.js';
 import { kindOf } from './questionkinds.js';
+import { lettered } from './chart.js';
 import { awardFlair, goalJustReached } from './flair.js';
 import { lessonOf, bankQuestionId, isBankQuestion, topicsOf } from '../content/courses/index.js';
 import { PASS_PCT, GOLD_PCT, parseTestId, testRecord } from './testrules.js';
@@ -35,6 +36,57 @@ function shuffled(list, rng) {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
+}
+
+// ---- The order of the options of a select-all item ----
+// The banks list the right options first, so a test shows them shuffled. Options that
+// belong in their order stay: letters that name panels, and a series going up or down.
+
+const MONTHS = ['january|januari', 'february|februari', 'march|maart', 'april', 'may|mei', 'june|juni', 'july|juli', 'august|augustus', 'september', 'october|oktober', 'november', 'december'];
+const MONTH = MONTHS.join('|');
+const DATE = new RegExp(`^(?:(\\d{1,2}) )?(${MONTH})(?: (\\d{4}))?$`, 'i');
+// Days per unit of a duration, nl and en.
+const DURATIONS = [[/^(minute|minutes|min|minuut|minuten)$/i, 1 / 1440], [/^(hour|hours|uur)$/i, 1 / 24], [/^(day|days|dag|dagen)$/i, 1],
+  [/^(week|weeks|weken)$/i, 7], [/^(month|months|maand|maanden)$/i, 30.4], [/^(year|years|jaar)$/i, 365]];
+const QUANTITY = /^(?:(?:about|around|roughly|ongeveer|circa|zo’n) )?(?:[€$£] ?)?(\d+(?:[.,]\d+)*) ?(\D{0,20})$/i;
+const LABELLED = /^(\p{L}{1,12} ?)(\d+)(?::|$)/u;
+
+// "1.000" and "1,000" are a thousand, "1,5" and "0.125" are not.
+const numberOf = (s) => Number(/^[1-9]\d{0,2}([.,]\d{3})+$/.test(s) ? s.replace(/[.,]/g, '') : s.replace(',', '.'));
+
+// The value of one option within a series, with what it must share with the others. null: not part of a series.
+function seriesKey(option) {
+  const date = DATE.exec(option);
+  if (date) {
+    const month = MONTHS.findIndex((m) => new RegExp(`^(${m})$`, 'i').test(date[2]));
+    return { group: `date ${!!date[1]} ${!!date[3]}`, value: Number(date[3] || 0) * 10000 + month * 100 + Number(date[1] || 0) };
+  }
+  const q = QUANTITY.exec(option);
+  if (q) {
+    const unit = q[2].trim();
+    const time = DURATIONS.find(([re]) => re.test(unit));
+    return time ? { group: 'time', value: numberOf(q[1]) * time[1] } : { group: `unit ${unit.toLowerCase().replace(/s$/, '')}`, value: numberOf(q[1]) };
+  }
+  const label = LABELLED.exec(option);
+  return label ? { group: `label ${label[1]}`, value: Number(label[2]) } : null;
+}
+
+export function keepsOrder(q) {
+  const options = (q && q.options) || [];
+  if (lettered(q) || options.every((o) => /^[A-F]$/.test(o))) return true;
+  const keys = options.map(seriesKey);
+  if (!keys.every((k) => k && k.group === keys[0].group)) return false;
+  const steps = keys.slice(1).map((k, i) => Math.sign(k.value - keys[i].value));
+  return steps.every((s) => s !== 0 && s === steps[0]);
+}
+
+// A select-all item as a test shows it: the options shuffled by position, so nl and en
+// get the same order, and `answers` in that order for the review. Grading goes by text.
+// Anything else comes back as it is.
+export function shownOrder(q, seed) {
+  if (kindOf(q) !== 'all' || keepsOrder(q)) return q;
+  const options = shuffled(q.options, seededRng(seedOf(seed)));
+  return { ...q, options, answers: options.filter((o) => q.answers.includes(o)) };
 }
 
 // Every question a test of this module may draw on: the bank's items, each with its
@@ -117,7 +169,9 @@ export function composeTest(spec, pool, { attempt = 0, lastIds = [] } = {}) {
   // Short of items at some level: the highest levels first, new items before repeats.
   for (const level of [4, 3, 2, 1]) fill((x) => x.level === level, spec.size, false);
   for (const level of [4, 3, 2, 1]) fill((x) => x.level === level, spec.size, true);
-  return shuffled(chosen, rng);
+  // The order of the options is part of the attempt: the same when it is drawn again (also in the other
+  // language), another one next time.
+  return shuffled(chosen, rng).map((q) => shownOrder(q, `${spec.id}|${attempt}|${q.id}`));
 }
 
 // The score of an attempt: results maps a question id to right or wrong on the
