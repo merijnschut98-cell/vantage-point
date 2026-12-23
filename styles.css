@@ -807,20 +807,25 @@ details.finder summary::-webkit-details-marker { display: none; }
 .due-card .hero-title { font-size: var(--text-md); }
 .due-card .hero-title .ico { color: var(--muted); }
 .due-card .hero-sub { color: var(--muted); opacity: 1; }
-.subject-bar { display: flex; gap: 8px; padding: 8px 16px 0; max-width: 560px; margin: 0 auto; width: 100%; }
+/* Four subjects. Phones: the icon above its word, four in a row, each tab as wide as its word needs. When the
+   words do not fit (large text on a narrow phone) the second pair moves down, so no word is ever cut. */
+.subject-bar { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 16px 0; max-width: 560px; margin: 0 auto; width: 100%; }
+.subject-pair { flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 4px; }
 .subject-tab {
-  flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--border-subtle); background: transparent; color: var(--muted);
-  border-radius: var(--radius-sm); font: inherit; font-weight: 500; font-size: var(--text-sm); cursor: pointer;
+  flex: 1 1 auto; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 4px; border: 1px solid var(--border-subtle); background: transparent; color: var(--muted);
+  border-radius: var(--radius-sm); font: inherit; font-weight: 500; font-size: var(--text-sm); line-height: 1.2; cursor: pointer;
   transition: background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
 }
-/* Selected subject: outlined and tinted, so the screen's one filled button stays the only fill. */
-.subject-tab { min-width: 0; padding: 0 8px; }
-/* 320 px: three tabs with an icon and a word each overflowed by about 23 px. Tighter bar and tabs, tabs sized by their word; 44 px tall, the label stays 0.85rem. */
 @media (max-width: 359px) {
-  .subject-bar { gap: 4px; padding-left: 8px; padding-right: 8px; }
-  .subject-tab { flex: 1 1 auto; gap: 4px; padding: 0 8px; font-size: var(--text-sm); }
+  .subject-bar { padding-left: 8px; padding-right: 8px; }
 }
-.subject-tab.on { border-color: var(--accent); background: var(--tint); color: var(--heading); font-weight: 600; }
+/* Wide enough: the icon beside the word. */
+@media (min-width: 560px) {
+  .subject-bar, .subject-pair { gap: 8px; }
+  .subject-tab { flex-direction: row; gap: 8px; padding: 0 8px; }
+}
+/* Selected subject: outlined, tinted, bold and underlined, so it is clear without colour; the screen's one filled button stays the only fill. */
+.subject-tab.on { border-color: var(--accent); background: var(--tint); color: var(--heading); font-weight: 600; box-shadow: inset 0 -3px 0 var(--accent-dark); }
 .subject-tab.on .ico { color: var(--accent-dark); }
 .track .card-title { margin-bottom: 8px; }
 .module { border-top: 1px solid var(--border-subtle); padding: 8px 0; }
@@ -1564,6 +1569,9 @@ button.trail-stop { cursor: pointer; }
 .subject-map-wrap .z-making { --zone: var(--primary); }
 .subject-map-wrap .z-energy { --zone: var(--ok); }
 .subject-map-wrap .z-digital { --zone: var(--secondary-fill); }
+/* The Prestaties zones; "people" takes the colour of the Projects zone with that name. */
+.course-perf .z-direction { --zone: var(--accent); }
+.course-perf .z-data { --zone: var(--zone-better); }
 /* v273: the phone layout (map.phone, drawn by subjectMap when the card is under 460 px): a 300-unit sheet, so 12.4 units
    are 13.4 px at 390, 12.2 px at 360 and 10.5 px at 320 (UI phase 5; a row of three holds short titles only). These rules start with .subject-map-wrap, so the films do not carry them. */
 .subject-map-wrap .subject-map-phone { max-width: 400px; margin: 0 auto; }
@@ -1620,8 +1628,8 @@ button.trail-stop { cursor: pointer; }
 .tour-zone:focus-visible { outline: 2px solid var(--heading); outline-offset: 2px; }
 .tour-zone-dot { width: 14px; height: 14px; border-radius: 4px; flex: none; background: var(--zone, var(--line)); }
 .tour-zone-name { flex: 1; }
-.zd-run, .zd-lifecycle { --zone: var(--accent); }
-.zd-better { --zone: var(--zone-better); }
+.zd-run, .zd-lifecycle, .zd-direction { --zone: var(--accent); }
+.zd-better, .zd-data { --zone: var(--zone-better); }
 .zd-making, .zd-portfolio { --zone: var(--primary); }
 .zd-energy, .zd-people { --zone: var(--ok); }
 .zd-digital, .zd-it { --zone: var(--secondary-fill); }

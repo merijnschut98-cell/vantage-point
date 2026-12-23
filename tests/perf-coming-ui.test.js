@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import fs from 'node:fs';
 import { installFakeDom } from './fixtures/fakedom.js';
 installFakeDom();
 const { MODULES, isComing } = await import('../src/content/courses/index.js');
@@ -121,4 +122,25 @@ test('no step ever leads into a coming module', () => {
   const both = { ...s, events: [{ ...event, topics: ['perf.goals', 'perf.data'] }] };
   const pick = courseTodayPick(both, 'perf', 'nl', TODAY, oneLive);
   assert.deepEqual([pick.moduleId, pick.lessonId], ['perf.data', LIVE[0]]);
+});
+
+// F5. A node test cannot see pixels: e2e/look.mjs measures the tabs. Pinned here: the parts they are made of.
+test('the subject bar holds four tabs in two pairs, each with an icon and a label, the chosen one pressed', async () => {
+  const { subjectBar } = await import('../src/ui/subjectbar.js');
+  const bar = subjectBar({ t: translator('nl'), subject: 'perf', setSubject() {} });
+  const pairs = Array.from(bar.querySelectorAll('.subject-pair'));
+  assert.deepEqual(pairs.map((p) => p.querySelectorAll('.subject-tab').length), [2, 2]);
+  const tabs = Array.from(bar.querySelectorAll('.subject-tab'));
+  assert.deepEqual(tabs.map((x) => x.textContent), ['Spreken', 'Engineering', 'Projecten', 'Prestaties']);
+  for (const tab of tabs) assert.ok(tab.querySelector('span'));
+  assert.deepEqual(tabs.map((x) => x.getAttribute('aria-pressed')), ['false', 'false', 'false', 'true']);
+});
+
+test('every zone of the Prestaties map has a colour, on the map and on the tour', () => {
+  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  for (const z of perf.zones.map((x) => x.field.split('.').pop())) {
+    assert.match(css, new RegExp(`\\.z-${z} \\{ --zone:`), `map ${z}`);
+    assert.match(css, new RegExp(`\\.zd-${z}\\b[^{]*\\{ --zone:`), `tour ${z}`);
+  }
+  assert.match(css, /\.subject-tab\.on \{[^}]*box-shadow:/, 'the chosen tab has a mark that is not only a colour');
 });
