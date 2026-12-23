@@ -36,15 +36,15 @@ export default {
         {
           who: { nl: 'Rusland, het Kremlin en Defensie', en: 'Russia, the Kremlin and Defence Ministry' },
           view: {
-            nl: 'Wij stoppen in deze periodes alle aanvallen op Oekraïne. Bij een schending reageren wij meteen. Onze aanvallen vlak ervoor golden militaire doelen.',
-            en: 'During these periods we halt all strikes on Ukraine. If the truce is broken we respond at once. Our strikes just before it were aimed at military targets.',
+            nl: 'Rusland zegt in deze periodes alle aanvallen op Oekraïne te stoppen en bij een schending meteen te reageren. De aanvallen vlak ervoor golden volgens Moskou militaire doelen.',
+            en: 'Russia says it halts all strikes on Ukraine in these periods and responds at once if the truce is broken. According to Moscow, the strikes just before it were aimed at military targets.',
           },
         },
         {
           who: { nl: 'Oekraïne, president Zelensky', en: 'Ukraine, President Zelensky' },
           view: {
-            nl: 'Wij steunen de pauzes en willen daarna liever niet terug naar de oorlog. Dat Rusland vlak ervoor nog zwaar aanvalt, laat zien dat het levens wil verwoesten.',
-            en: 'We support the pauses and would rather not return to war after them. That Russia still attacks heavily just before them shows that it wants to destroy lives.',
+            nl: 'Zelensky steunt de pauzes en wil daarna liever niet terug naar de oorlog. Dat Rusland vlak ervoor nog zwaar aanvalt, laat volgens hem zien dat het levens wil verwoesten.',
+            en: 'Zelensky supports the pauses and would rather not return to war after them. That Russia still attacks heavily just before them shows, he says, that it wants to destroy lives.',
           },
         },
       ],
@@ -129,29 +129,29 @@ export default {
         {
           who: { nl: 'Voorstanders in het Amerikaanse Congres', en: 'Supporters in the US Congress' },
           view: {
-            nl: 'Het gaat om nationale veiligheid: China mag de machines en onderdelen die bedrijven in de VS niet mogen leveren, niet via andere landen krijgen.',
-            en: 'This is about national security: China should not get through other countries the machines and parts that US firms may not supply.',
+            nl: 'Voor hen gaat het om nationale veiligheid: China mag de machines en onderdelen die bedrijven in de VS niet mogen leveren, niet via andere landen krijgen.',
+            en: 'For them this is about national security: China should not get through other countries the machines and parts that US firms may not supply.',
           },
         },
         {
           who: { nl: 'President Trump, die nog twijfelt', en: 'President Trump, who is still undecided' },
           view: {
-            nl: 'Ik bekijk de wet nog. Zij kan de koersen van chipbedrijven flink laten dalen, en dat is niet goed voor ons, want wij maken chips.',
-            en: 'I am still looking at the bill. It could push down the shares of chip companies a lot, and that is not good for us, because we make chips.',
+            nl: 'Trump zegt dat hij de wet nog bekijkt. Zij kan volgens hem de koersen van chipbedrijven flink laten dalen, en dat is niet goed voor een land dat chips maakt.',
+            en: 'Trump says he is still looking at the bill. In his view it could push down the shares of chip companies a lot, which is not good for a country that makes chips.',
           },
         },
         {
           who: { nl: 'Nederlandse regering en Europese Commissie', en: 'Dutch government and European Commission' },
           view: {
-            nl: 'Wij willen ook economische veiligheid, maar deze wet is onnodig: ons exportbeleid is al streng. Regels opleggen buiten je eigen grenzen past niet tussen nauwe partners.',
-            en: 'We want economic security too, but this law is unnecessary: our export policy is already strict. Imposing rules beyond your own borders does not suit close partners.',
+            nl: 'Zij willen ook economische veiligheid, maar vinden deze wet onnodig: hun exportbeleid is al streng. Regels opleggen buiten je eigen grenzen past volgens hen niet tussen nauwe partners.',
+            en: 'They want economic security too, but find this law unnecessary: their export policy is already strict. Imposing rules beyond your own borders, they say, does not suit close partners.',
           },
         },
         {
           who: { nl: 'China', en: 'China' },
           view: {
-            nl: 'Washington wil met sancties andere landen dwingen zijn eigen regels te volgen en stelt Amerikaans recht boven internationale handelsregels. China waarschuwt voor tegenmaatregelen.',
-            en: 'Washington wants to use sanctions to force other countries to follow its own rules and puts US law above international trade rules. China warns of countermeasures.',
+            nl: 'Volgens China wil Washington andere landen met sancties dwingen de Amerikaanse regels te volgen en stelt het Amerikaans recht boven internationale handelsregels. China waarschuwt voor tegenmaatregelen.',
+            en: 'According to China, Washington wants to use sanctions to force other countries to follow US rules and puts US law above international trade rules. China warns of countermeasures.',
           },
         },
       ],
@@ -250,22 +250,22 @@ export default {
         {
           who: { nl: 'Iran, regering (november)', en: 'Iran, government (November)' },
           view: {
-            nl: 'De zeestraat gaat open als aan onze voorwaarden is voldaan, zoals het einde van de sancties en van de zeeblokkade. De oplossing is diplomatie met respect, geen geweld.',
-            en: 'The strait opens once our conditions are met, such as an end to the sanctions and the naval blockade. The solution is diplomacy with respect, not force.',
+            nl: 'Iran wil de zeestraat openen als aan zijn voorwaarden is voldaan, zoals het einde van de sancties en van de zeeblokkade. De oplossing is volgens Teheran diplomatie met respect, geen geweld.',
+            en: 'Iran says it will open the strait once its conditions are met, such as an end to the sanctions and the naval blockade. The solution, Tehran says, is diplomacy with respect, not force.',
           },
         },
         {
           who: { nl: 'Verenigde Staten, regering (november)', en: 'United States, government (November)' },
           view: {
-            nl: 'Wij staan open voor diplomatie. De economische druk op Iran werkt zo sterk dat grote gevechtsacties nu niet nodig zijn.',
-            en: 'We are open to diplomacy. Economic pressure on Iran works so strongly that major combat operations are not needed now.',
+            nl: 'De Verenigde Staten zeggen open te staan voor diplomatie. De economische druk op Iran werkt volgens Washington zo sterk dat grote gevechtsacties nu niet nodig zijn.',
+            en: 'The United States says it is open to diplomacy. According to Washington, economic pressure on Iran works so strongly that major combat operations are not needed now.',
           },
         },
         {
           who: { nl: 'De VN, Moreira da Silva', en: 'The UN, Moreira da Silva' },
           view: {
-            nl: 'Het zaaiseizoen kan niet wachten op een vredesakkoord. Laat de kunstmest alvast door terwijl de landen verder praten.',
-            en: 'Sowing cannot be put off until there is a peace deal. Let the fertiliser through while the countries go on talking.',
+            nl: 'Volgens Moreira da Silva kan het zaaiseizoen niet wachten op een vredesakkoord. Hij wil dat de kunstmest alvast doorgaat terwijl de landen verder praten.',
+            en: 'Moreira da Silva says sowing cannot be put off until there is a peace deal. He wants the fertiliser let through while the countries go on talking.',
           },
         },
       ],
@@ -492,22 +492,22 @@ export default {
         {
           who: { nl: 'Voorstanders, zoals Retailleau (Les Républicains)', en: 'Supporters, such as Retailleau (Les Républicains)' },
           view: {
-            nl: 'Een tweede ronde op de dag na 1 mei is onverstandig: er kan onrust komen, en overzeese gebieden zouden op 1 mei zelf moeten stemmen. Beter laat dan nooit.',
-            en: 'A second round on the day after 1 May is unwise: there could be unrest, and overseas territories would have to vote on 1 May itself. Better late than never.',
+            nl: 'Zij vinden een tweede ronde op de dag na 1 mei onverstandig: er kan onrust komen, en overzeese gebieden zouden op 1 mei zelf moeten stemmen. Voor hen geldt: beter laat dan nooit.',
+            en: 'They find a second round on the day after 1 May unwise: there could be unrest, and overseas territories would have to vote on 1 May itself. For them: better late than never.',
           },
         },
         {
           who: { nl: 'Tegenstander Mélenchon (La France insoumise)', en: 'Opponent Mélenchon (La France insoumise)' },
           view: {
-            nl: 'De data stonden vast en campagnes hebben daarop zalen geboekt. Wie betaalt de kosten nu die bijeenkomsten niet doorgaan?',
-            en: 'The dates were set and campaigns booked venues for them. Who pays the costs now that those meetings are off?',
+            nl: 'Mélenchon wijst erop dat de data vaststonden en campagnes daarop zalen hebben geboekt. Hij vraagt wie de kosten betaalt nu die bijeenkomsten niet doorgaan.',
+            en: 'Mélenchon points out that the dates were set and campaigns booked venues for them. He asks who pays the costs now that those meetings are off.',
           },
         },
         {
           who: { nl: 'Critici van het late besluit, links en rechts', en: 'Critics of the late decision, left and right' },
           view: {
-            nl: 'De regering had dit eerder moeten zien. Volgens de Socialistische Partij improviseert het Élysée; het Rassemblement National zegt dat Macron eerder naar de partijen had moeten luisteren.',
-            en: 'The government should have seen this earlier. The Socialist Party says the Élysée is improvising; the Rassemblement National says Macron should have listened to the parties sooner.',
+            nl: 'Zij vinden dat de regering dit eerder had moeten zien. Volgens de Socialistische Partij improviseert het Élysée; het Rassemblement National zegt dat Macron eerder naar de partijen had moeten luisteren.',
+            en: 'They say the government should have seen this earlier. The Socialist Party says the Élysée is improvising; the Rassemblement National says Macron should have listened to the parties sooner.',
           },
         },
       ],

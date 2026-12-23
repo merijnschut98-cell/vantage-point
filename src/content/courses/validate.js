@@ -1051,8 +1051,10 @@ export async function runAll() {
     const openers = (await import(`./openers.${subject}.js`)).default;
     report(`openers ${subject} (${Object.keys(openers).length} topics)`, checkOpeners(MODULES.filter((m) => m.subject === subject), openers));
   }
-  // "Wereld nu": the live packs, by today's date (an expired pack has to leave the index)
-  report('world now', await (await import('./validatenow.js')).nowProblems(root, new Date().toLocaleDateString('sv-SE')));
+  // "Wereld nu": the live packs. One that has expired is a warning: the app hides it by itself.
+  const news = await (await import('./validatenow.js')).nowProblems(root, new Date().toLocaleDateString('sv-SE'));
+  report('world now', news.problems);
+  news.warnings.forEach((w) => console.log(`world now, warning: ${w}`));
   console.log(problems.length ? `\n${problems.length} problems in total:\n${problems.join('\n')}` : '\nvalidate: all content checks passed');
   return problems.length;
 }

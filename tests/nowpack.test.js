@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { checkNowPack, checkNowIndex } from '../src/content/courses/validatenow.js';
+import { checkNowPack, checkNowIndex, packSourceProblems, nowWarnings } from '../src/content/courses/validatenow.js';
 import { samplePack, sampleIndex } from './fixtures/nowpack-sample.js';
 
 const today = '2026-12-28';
@@ -145,7 +145,6 @@ test('the live index, the files and the service worker list agree', () => {
   assert.equal(run([], {}), '');
   assert.match(run(sampleIndex(), {}), /file d20261228.js missing/);
   assert.match(run(sampleIndex(), { 'world.now.d20261228': pack() }, today, ''), /not in SHELL/);
-  assert.match(run(sampleIndex(), { 'world.now.d20261228': pack() }, '2027-02-05'), /expired: take it out of the index/);
   assert.match(run([{ ...sampleIndex()[0], expires: '2027-02-01' }], { 'world.now.d20261228': pack() }), /index and pack differ/);
   assert.match(run(sampleIndex(), { 'world.now.d20261228': samplePack() }), /a test fixture is never published/);
   assert.match(run(Array.from({ length: 7 }, () => sampleIndex()[0]), { 'world.now.d20261228': pack() }), /at most 6 packs/);
@@ -171,4 +170,83 @@ test('the sites the first source check asked for: five as press, a company statu
   assert.equal(status.tier, 'party');
   assert.equal(status.org, nowSite('https://www.intersolve.nl/').org, 'one company is one source');
   assert.equal(nowSite('https://intersolve.com/'), null);
+});
+
+// ---- Review of 23 December ----
+
+test('hidden, right-to-left and other odd characters, foreign letters, web addresses and endless words are refused', () => {
+  for (const c of ['\u202E', '\u2066', '\u200B', '\u200F', '\u0007', '\n', '\u2028', '\uE000', '\uFEFF']) {
+    assert.match(errs((p, i) => { i.title.nl = `Een${c} titel`; }), /hidden or control character/, JSON.stringify(c));
+  }
+  assert.match(errs((p, i) => { i.title.nl = 'e\u0301\u0301\u0301 titel'; }), /hidden or control character/);
+  assert.match(errs((p, i) => { i.sources[0].name = 'N\u041ES'; }), /not a Latin letter/, 'a Cyrillic O in NOS');
+  assert.match(errs((p, i) => { i.title.nl = 'שלום nu'; }), /not a Latin letter/);
+  assert.match(errs((p, i) => { i.care.nl = `Dit is ${'a'.repeat(41)} voor jou.`; }), /longer than 40 characters/);
+  assert.match(errs((p, i) => { i.care.nl = 'Kijk nu op www.example.com voor meer.'; }), /web address/);
+  assert.match(errs((p, i) => { i.sources[0].name = 'x '.repeat(40).trim(); }), /source 0 name has 79 characters/);
+  assert.equal(errs((p, i) => { i.title = { nl: 'Zelensky’s één café: 5 µm', en: 'Łódź, Köln and Élysée' }; }), '');
+});
+
+test('a field nobody knows is refused: a typing error would silently be left out', () => {
+  assert.match(errs((p, i) => { i.runing = true; }), /i1: unknown field runing/);
+  assert.match(errs((p) => { p.html = 'x'; }), /unknown field html/);
+  assert.match(errs((p, i) => { i.sources[0].note = 'x'; }), /source 0: unknown field note/);
+  assert.match(errs((p, i) => { i.ask[0].hint = 'x'; }), /question 0: unknown field hint/);
+});
+
+test('a pack file holds data only: no code, no import, no template, before anything runs it', () => {
+  const ok = "// a note\nexport default {\n  id: 'x', n: 1, ok: true, items: [{ q: \"it's\", w: 'l\\'eau' }],\n};\n";
+  assert.deepEqual(packSourceProblems(ok), []);
+  assert.deepEqual(packSourceProblems('// none\nexport default [];\n'), []);
+  for (const bad of [
+    `import x from './y.js';\n${ok}`, `fetch('https://x');\n${ok}`, `${ok}fetch('x');`, 'export default { a: `x` };', 'export default { a: alert(1) };',
+    "export default { a: 'x' + b };", 'export default { get a() { return 1; } };', "export default { ['a']: 1 };", "export default { '__proto__': {} };", 'export default { __proto__: {} };',
+    '// note\u2028fetch(1)\nexport default {};', 'export default {}; export default {};', 'const a = 1;', '',
+  ]) assert.notDeepEqual(packSourceProblems(bad), [], bad);
+});
+
+test('the first draft and the live folder are data only', () => {
+  const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  assert.deepEqual(packSourceProblems(read('docs/superpowers/content/drafts/world.now/d20261224.js')), []);
+  for (const f of fs.readdirSync(new URL('../src/content/courses/world/now/', import.meta.url))) assert.deepEqual(packSourceProblems(read(`src/content/courses/world/now/${f}`)), [], f);
+});
+
+test('a summary of a view is never written as if the party speaks itself', () => {
+  const view = (nl, en = 'The government says an early date is better.') => errs((p) => { p.items[2].views[0].view = { nl, en }; });
+  for (const s of ['Wij willen snel duidelijkheid.', 'Dit is goed voor ons land.', 'Ik bekijk het nog even.', 'Dat is onze keuze.']) assert.match(view(s), /view 0 nl speaks as "/, s);
+  assert.match(view('De regering wil snel duidelijkheid.', 'We want clarity soon.'), /view 0 en speaks as "we"/i);
+  assert.equal(view('De regering wil snel duidelijkheid.', 'The US government wants clarity soon.'), '', 'US is a country');
+  assert.equal(view('De regering zegt: "Wij willen snel duidelijkheid."'), '', 'a real quote, in quotation marks');
+});
+
+test('an expired pack in the index is a warning and never blocks a push; the app hides it', () => {
+  const pack = samplePack();
+  delete pack.fixture;
+  const at = (day) => [checkNowIndex(sampleIndex(), { 'world.now.d20261228': pack }, { today: day, shell: "'src/content/courses/world/now/d20261228.js'" }), nowWarnings(sampleIndex(), day)];
+  assert.deepEqual(at('2027-02-04'), [[], []], 'the last day');
+  const [problems, warnings] = at('2027-02-05');
+  assert.deepEqual(problems, [], 'the day after');
+  assert.match(warnings.join(), /world\.now\.d20261228: expired on 2027-02-04/);
+  assert.deepEqual(at('2028-02-05')[0], []);
+});
+
+test('a correction says when and what; it may rest on news from after the pack came out', () => {
+  const what = { nl: 'De datum klopte niet: het was 23 december.', en: 'The date was wrong: it was 23 December.' };
+  const fix = (more, day = '2026-12-30') => { const p = samplePack(); delete p.fixture; Object.assign(p.items[0], more); return checkNowPack(p, { today: day }).join('\n'); };
+  const later = { asOf: '2026-12-29', sources: samplePack().items[0].sources.map((s) => ({ ...s, date: '2026-12-29' })) };
+  assert.equal(fix({ corrected: { on: '2026-12-29', what }, ...later }), '');
+  assert.match(fix(later), /asOf is after published/);
+  assert.match(fix({ corrected: { on: '2026-12-27', what } }), /corrected needs a date/);
+  assert.match(fix({ corrected: { on: '2027-01-15', what } }), /corrected needs a date/);
+  assert.match(fix({ corrected: { on: '2026-12-29' } }), /corrected needs nl and en/);
+});
+
+test('an item can be withdrawn at once, also when fewer than eight are left', () => {
+  const why = { nl: 'De bron trok het bericht in.', en: 'The source withdrew the story.' };
+  const without = (more) => { const p = samplePack(); delete p.fixture; p.items.splice(0, 2); Object.assign(p, more); return checkNowPack(p, { today: '2026-12-30' }).join('\n'); };
+  const gone = (id) => ({ id, on: '2026-12-29', what: why });
+  assert.match(without({}), /6 items/);
+  assert.equal(without({ withdrawn: [gone('i1'), gone('i2')] }), '');
+  assert.match(without({ withdrawn: [gone('i1'), gone('i3')] }), /withdrawn i3 is still in the pack/);
+  assert.match(without({ withdrawn: [gone('i1'), { id: 'i2' }] }), /withdrawn i2 needs/);
 });
