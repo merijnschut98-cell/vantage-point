@@ -836,6 +836,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | pm.portfolio deck-ready + fix | sonnet | 34 | 23 min | 252k | approved after 1 round |
 | 2026-12-22 | pm.plan deck-ready + self-fix + fix | sonnet | 69 | 59 min | 250k | approved after 1 round |
 | 2026-12-22 | pm.run deck-ready + fix | sonnet | 32 | 23 min | 250k | approved after 1 round + integrator text |
+| 2026-12-22 | Review of the smoke test rewrite (parallel workers, updated steps) | opus | 20 | 2 min | 184k | sent back once: a marker that could miss its fix, a stderr false alarm, 3 lost checks; all fixed by the integrator |
 | 2026-12-22 | bank pass 1 (8 items) + fix | sonnet | 33 | 11 min | 246k | approved after 1 round |
 | 2026-12-22 | proposal perf.data | opus | 52 | 4 min | 263k | done, review pending |
 | 2026-12-22 | proposal perf.variation | opus | 61 | 5 min | 268k | done, review pending |
@@ -1053,3 +1054,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review of perf foundation F4, F5, F11 | opus | - | - | - | 1 Important, 1 Medium, 2 small; tested diff applied |
 | 2026-12-23 | intros and openers for seven perf modules | sonnet | 22 | 2.9 min | 223k | 178 texts; approved after 118 replacements |
 | 2026-12-23 | review of the intros and openers | sonnet | 24 | 5.3 min | 284k | 9 truth or safety findings; many openers gave an answer away; applied |
+| 2026-12-23 | assembler script; perf.data wired with intro, openers and content tests | sonnet | 76 | 30.5 min | 329k | 2560 tests pass; two repairs, then final review |
+| 2026-12-23 | review and takeover of PR 3, smoke test | sonnet | - | - | - | 165 of 165 steps pass; one step repaired |
+| 2026-12-23 | review of the perf.data intro and openers | sonnet | 22 | 4.5 min | 218k | 28 texts rewritten |
