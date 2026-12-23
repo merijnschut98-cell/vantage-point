@@ -49,6 +49,7 @@ import { renderListenback } from './ui/listenback.js';
 import { renderModule } from './ui/modulescreen.js';
 import { renderLevelCheck } from './ui/levelcheck.js';
 import { renderBadges } from './ui/badges.js';
+import { loadCaseScreen } from './ui/caseloader.js';
 
 const SCREENS = {
   home: renderHome,
@@ -73,6 +74,7 @@ const SCREENS = {
   listenback: renderListenback,
   module: renderModule,
   badges: renderBadges,
+  case: loadCaseScreen,
 };
 
 // The service worker object, or nothing: some private windows have none, and a browser that blocks site storage throws on reading it.

@@ -358,6 +358,8 @@ test('only the case screen imports the core of the hard cases, and only on deman
   const statics = (code) => [...code.matchAll(/^\s*(?:import|export)\b(?!\s*\()[^;]*?['"]([^'"]+)['"]/gm)].map((m) => m[1]);
   const mayCore = new Set(['ui/casescreen.js', 'core/caseplay.js']);
   const mayList = new Set(['ui/casescreen.js', 'ui/caseblock.js', 'core/caserecord.js']);
+  // The loader reaches the screen with import(), when a case is opened.
+  assert.match(readFileSync(new URL('ui/caseloader.js', src), 'utf8'), /import\(`\.\/casescreen\.js/);
   for (const f of readdirSync(src, { recursive: true }).map((x) => x.replaceAll('\\', '/')).filter((x) => x.endsWith('.js'))) {
     if (f.startsWith('content/cases/') || f === 'core/cases.js' || f === 'content/courses/validatecases.js') continue;
     const code = readFileSync(new URL(f, src), 'utf8');

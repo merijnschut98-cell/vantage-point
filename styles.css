@@ -2082,3 +2082,46 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .view-quiet .quiet-line, .view-quiet .xp-line { justify-content: flex-start; text-align: left; }
 .account-choice { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 8px; }
 .account-choice .btn { white-space: normal; }
+
+/* The hard cases (src/ui/casescreen.js, caseblock.js): the lesson's card stack. A choice is marked with a border and
+   a word, never by colour alone, and says nothing about right or wrong until the review. */
+.case-card { line-height: 1.45; }
+.case-card > * { margin: 0; flex: none; }
+.case-card > .reel-row { margin: auto -8px 0; }
+.case-head { font-family: var(--font-display); font-size: var(--text-md); font-weight: 600; color: var(--heading); }
+.case-sub { font-size: var(--text-sm); font-weight: 600; color: var(--heading); margin: 4px 0 0; }
+.case-list { padding-left: 20px; }
+.case-list li + li { margin-top: 4px; }
+.case-card p { margin: 0; }
+.case-person p + p { margin-top: 4px; }
+.case-after { background: var(--tint); border-radius: var(--radius-sm); padding: 8px 12px; }
+.case-answer + .case-answer { margin-top: 8px; }
+.case-asked { margin-bottom: 4px; }
+.case-said { padding-left: 16px; }
+.case-if { font-style: italic; }
+.case-dossier summary, .case-rest summary { min-height: 44px; display: flex; align-items: center; gap: 8px; color: var(--accent-dark); cursor: pointer; }
+.case-rest > * + * { margin-top: 12px; }
+.case-opt { display: flex; flex-direction: column; gap: 4px; line-height: 1.4; }
+.case-opt.case-on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--tint); }
+.case-opt:disabled { cursor: default; color: var(--ink); }
+.quiz-opts .case-opt:disabled:not(.case-on) { color: var(--muted); }
+.case-mine { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--accent-dark); }
+.case-mine:empty { display: none; }
+.case-mine .ico, .case-mark .ico, .case-harm .ico { width: 16px; height: 16px; flex: none; }
+.case-hint { min-height: 1.45em; color: var(--muted); }
+.case-band { font-family: var(--font-display); font-size: var(--text-xl); color: var(--heading); }
+.case-harm { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 2px solid var(--bad); border-radius: var(--radius-sm); color: var(--bad); font-weight: 600; }
+.case-marks { list-style: none; padding: 0; }
+.case-marks li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--hairline); }
+.case-mark { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.case-mark-harm { color: var(--bad); }
+.case-choice { border: 1px solid var(--hairline); border-radius: var(--radius-sm); padding: 12px; }
+.case-choice > p + p { margin-top: 4px; }
+.case-choice.case-picked { border-color: var(--accent); }
+.case-choice.case-choice-harm { border: 2px solid var(--bad); }
+.case-choice-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.case-takeaway .case-lesson { min-height: 44px; padding: 8px 0; text-align: left; }
+.case-end { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.case-block { display: flex; flex-direction: column; gap: 8px; }
+.case-block .card-title { margin: 0; }
+.case-locked { display: flex; align-items: center; gap: 12px; padding: 8px 12px; min-height: 48px; color: var(--muted); }

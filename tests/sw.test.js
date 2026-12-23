@@ -8,9 +8,7 @@ test('service worker precaches every source file', () => {
   const sw = fs.readFileSync('sw.js', 'utf8');
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true })
     .flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)]));
-  // The hard cases have no screen yet: nothing loads them, so they are not precached. The change that adds the
-  // screen lists them in SHELL and removes this exception.
-  for (const file of walk('src').filter((f) => !f.startsWith(path.join('src', 'content', 'cases') + path.sep))) assert.ok(sw.includes(`'${file}'`), `${file} missing from sw.js`);
+  for (const file of walk('src')) assert.ok(sw.includes(`'${file}'`), `${file} missing from sw.js`);
   for (const file of fs.readdirSync('icons').filter((f) => !f.startsWith('maskable.svg'))) {
     assert.ok(sw.includes(`'icons/${file}'`), `icons/${file} missing from sw.js`);
   }
