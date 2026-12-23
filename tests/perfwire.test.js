@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { TABLE, loadDrafts, assemble } from '../scripts/perfwire.mjs';
+import { TABLE, loadDrafts, assemble, withoutDraftNote } from '../scripts/perfwire.mjs';
 import { MODULES } from '../src/content/courses/index.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -41,6 +41,26 @@ test('perfwire: the picture file holds every picture and the bank files are byte
   assert.deepEqual(Object.keys(parse(files['src/content/courses/pictures/perf.demo.js'])), ['perf.demo.a.table', 'perf.demo.test.dots']);
   for (const f of ['nl', 'en', 'blueprint']) {
     assert.equal(files[`src/content/courses/banks/perf.demo.${f}.js`], fs.readFileSync(path.join(ROOT, `tests/fixtures/perfwire/perf.demo/bank.${f}.js`), 'utf8'));
+  }
+});
+
+test('perfwire: the shipped bank files drop the "not wired" note of the draft, and nothing else', () => {
+  const rest = 'Ids are never reused.\n// DRAFT: not wired into the app stays where it is not the header.\nexport default { items: [] };\n';
+  const { files } = assemble(ID, SPEC, broken((d) => {
+    d.bank.en = `// Bank perf.demo (English), DRAFT: not wired into the app. ${rest}`;
+    d.bank.nl = `// Toetsbank perf.demo (Nederlands), CONCEPT: niet aangesloten op de app. ${rest}`;
+    d.bank.blueprint = '// Blueprint perf.demo, DRAFT: what each level tests.\nexport default {};\n';
+  }));
+  assert.equal(files['src/content/courses/banks/perf.demo.en.js'], `// Bank perf.demo (English). ${rest}`);
+  assert.equal(files['src/content/courses/banks/perf.demo.nl.js'], `// Toetsbank perf.demo (Nederlands). ${rest}`);
+  assert.equal(files['src/content/courses/banks/perf.demo.blueprint.js'], '// Blueprint perf.demo, DRAFT: what each level tests.\nexport default {};\n');
+});
+
+test('perfwire: every draft bank of the eight modules loses its note', () => {
+  for (const id of Object.keys(TABLE)) for (const lang of ['nl', 'en']) {
+    const text = fs.readFileSync(path.join(ROOT, 'docs/superpowers/content/drafts', id, `bank.${lang}.js`), 'utf8');
+    const first = withoutDraftNote(text).split('\n')[0];
+    assert.doesNotMatch(first, /DRAFT|CONCEPT|not wired|niet aangesloten/, `${id} ${lang}`);
   }
 });
 

@@ -133,6 +133,10 @@ function checkParity(lessons) {
   });
 }
 
+// The first line of a draft bank says it is not wired into the app; the shipped copy leaves that note out, and only that.
+const DRAFT_NOTE = /^(\/\/[^\n]*?), (?:DRAFT: not wired into the app|CONCEPT: niet aangesloten op de app)(?=\.)/;
+export const withoutDraftNote = (text) => text.replace(DRAFT_NOTE, '$1');
+
 // A value as a module file. JSON drops or changes some values without a word, so that is checked.
 function moduleText(value, what) {
   const text = JSON.stringify(value, null, 1);
@@ -172,7 +176,7 @@ export function assemble(id, spec, drafts) {
     pictures[p.id] = p.value;
   }
   if (Object.keys(pictures).length) files[`src/content/courses/pictures/${id}.js`] = moduleText(pictures, `${id} pictures`);
-  for (const f of [...LANGS, 'blueprint']) files[`src/content/courses/banks/${id}.${f}.js`] = drafts.bank[f];
+  for (const f of [...LANGS, 'blueprint']) files[`src/content/courses/banks/${id}.${f}.js`] = withoutDraftNote(drafts.bank[f]);
 
   const parts = Object.fromEntries(byLang.nl.filter((l) => l.parts).map((l) => [l.id, l.parts.map((p) => p.id)]));
   const entry = {
