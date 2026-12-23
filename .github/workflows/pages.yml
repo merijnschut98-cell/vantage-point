@@ -45,6 +45,7 @@ jobs:
       - run: node e2e/account.mjs
       - run: node e2e/framed.mjs
       - run: node e2e/csp.mjs
+      - run: node e2e/chart.mjs
   build:
     needs: [unit, e2e]
     runs-on: ubuntu-latest

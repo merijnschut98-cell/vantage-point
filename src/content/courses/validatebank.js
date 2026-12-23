@@ -15,6 +15,8 @@
 // can load it too (the AI test generator checks its items with the same rules).
 import { KINDS, kindOf, answerText } from '../../core/questionkinds.js';
 import { nearDuplicate, stemOf } from '../../core/testgen.js';
+import { chartValues, checkChart, checkChartQuestion, hasChart } from '../../core/chart.js';
+import { flatLesson } from '../../core/micro.js';
 import { checkQuestion, checkKindParity, checkSelectAllSpread, calcItems } from './validate.js';
 export { calcItems }; // the one definition lives in validate.js (lessons are capped the same way)
 
@@ -131,6 +133,23 @@ export function calcProblems(moduleId, bank, pending = []) {
   return [];
 }
 
+// A chart in a test is a chart of the module, and never one with the values of a lesson's chart.
+function checkBankCharts(items, pictures, lessons, lang, errs) {
+  const valid = (id) => { const pic = (pictures || {})[id]; if (!pic || pic.kind !== 'chart') return null; const bad = []; checkChart(pic, id, bad); return bad.length ? null : pic; };
+  const taught = new Map();
+  for (const l of (lessons || []).map(flatLesson)) for (const id of [...(l.pictures || []).map((p) => p.id), ...(l.practice || []).filter(hasChart).map((q) => q.chart)]) {
+    const pic = valid(id);
+    if (pic) for (const v of chartValues(pic)) taught.set(v, id);
+  }
+  for (const it of (items || []).filter(hasChart)) {
+    const at = `${lang} bank ${it.id}`;
+    checkChartQuestion(it, pictures, lang, at, errs);
+    const pic = valid(it.chart);
+    const same = pic && chartValues(pic).find((v) => taught.has(v));
+    if (same) errs.push(`${at}: chart ${it.chart} has the values of ${taught.get(same)}, which the lesson shows; change the numbers`);
+  }
+}
+
 // One bank, one language. lessons: the module's lessons in that language.
 function checkItems(bank, meta, lessons, lang, errs) {
   const items = bank && Array.isArray(bank.items) ? bank.items : null;
@@ -242,7 +261,7 @@ export function checkBlueprint(bp, meta) {
 
 // bankEn, bankNl: the bank files' default exports. blueprint: its default export.
 // lessons: { en: [lesson], nl: [lesson] } (the module's lessons).
-export function checkBank(bankEn, bankNl, blueprint, meta, lessons) {
+export function checkBank(bankEn, bankNl, blueprint, meta, lessons, pictures = null) {
   const errors = [];
   const warnings = [];
   if (!Array.isArray(meta.topics)) return { errors: [`${meta.id}: a bank needs a module with topics`], warnings };
@@ -250,6 +269,8 @@ export function checkBank(bankEn, bankNl, blueprint, meta, lessons) {
   const nl = checkItems(bankNl, meta, lessons.nl, 'nl', errors);
   const retiredOf = (b) => (b && Array.isArray(b.retired) ? b.retired : []);
   checkParity(en, nl, errors, retiredOf(bankEn), retiredOf(bankNl));
+  checkBankCharts(en, pictures, lessons.en, 'en', errors);
+  checkBankCharts(nl, pictures, lessons.nl, 'nl', errors);
   errors.push(...checkBlueprint(blueprint, meta));
   checkSizes(en, meta, warnings);
   return { errors, warnings };
@@ -259,7 +280,7 @@ export function checkBank(bankEn, bankNl, blueprint, meta, lessons) {
 // some of the three files, but not all, does not.
 // load: async ('en' | 'nl' | 'blueprint') => default export, or null when there is no such file.
 // lessonsOf: async (lang) => the module's lessons in that language.
-export async function checkModuleBank(meta, load, lessonsOf) {
+export async function checkModuleBank(meta, load, lessonsOf, pictures = null) {
   const [en, nl, bp] = [await load('en'), await load('nl'), await load('blueprint')];
   if (!en && !nl && !bp) return { errors: [], warnings: [], present: false };
   const errors = [];
@@ -267,7 +288,7 @@ export async function checkModuleBank(meta, load, lessonsOf) {
   if (!nl) errors.push(`${meta.id}: bank file for nl missing`);
   if (!bp) errors.push(`${meta.id}: blueprint file missing`);
   if (errors.length) return { errors, warnings: [], present: true };
-  const r = checkBank(en, nl, bp, meta, { en: await lessonsOf('en'), nl: await lessonsOf('nl') });
+  const r = checkBank(en, nl, bp, meta, { en: await lessonsOf('en'), nl: await lessonsOf('nl') }, pictures);
   return { ...r, present: true };
 }
 
@@ -275,14 +296,15 @@ export async function checkModuleBank(meta, load, lessonsOf) {
 // loads the module's bank files from disk, prints warnings and returns the errors.
 export async function bankProblems(meta) {
   const fs = await import('node:fs');
-  const { loadModule } = await import('./index.js');
+  const { loadModule, loadPictures } = await import('./index.js');
   const { BANKS } = await import('./banklist.js');
   const dir = new URL('./banks/', import.meta.url);
   const load = async (which) => {
     const file = new URL(`${meta.id}.${which}.js`, dir);
     return fs.existsSync(file) ? (await import(file.href)).default : null;
   };
-  const r = await checkModuleBank(meta, load, async (lang) => (await loadModule(meta.subject, meta.id, lang)).lessons);
+  const r = await checkModuleBank(meta, load, async (lang) => (await loadModule(meta.subject, meta.id, lang)).lessons,
+    fs.existsSync(new URL(`../pictures/${meta.id}.js`, dir)) ? await loadPictures(meta.id) : null);
   // The ratchet: a copy listed in bank-copies-pending.json is allowed until it is rewritten; the list only shrinks.
   const pending = JSON.parse(fs.readFileSync(new URL('../../../tests/fixtures/bank-copies-pending.json', import.meta.url), 'utf8')).items
     .filter((x) => x.startsWith(`${meta.id}:`)).map((x) => x.slice(meta.id.length + 1));

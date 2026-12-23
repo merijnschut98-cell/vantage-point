@@ -16,7 +16,7 @@ It is for a junior Lean consultant among engineers who is learning to be more as
 
 ## 2. Topics and levels
 
-Three topics, 12 lessons: 2 old, 10 new. New ids are proposals, fixed when written. The lesson form is the same as in `perf.rhythm`. Each lesson says in its first line who the learner is. **Open:** which role is choice 2 for Merijn. The recommendation is mostly the consultant at a client, with one scene as team captain in every topic.
+Three topics, 12 lessons: 2 old, 10 new. New ids are proposals, fixed when written. The lesson form is the same as in `perf.rhythm`. Each lesson says in its first line who the learner is. **Decided (Merijn, 22 Dec):** mostly the consultant at a client, with one scene as team captain in every topic.
 
 **Talk practice.** These lessons train words: `leadstart`, `askred`, `confidence`, `payround`, `dialogue`, `stuck`, `person`, `teamnumbers`, `coach`, `owner`, `agree` and `promise`. Each has at least three tap questions in which someone says something and the learner picks his answer. At least two of them belong together: he answers, the other person reacts, he answers again. The options are full sentences of at most 20 words, as people say them in Dutch, not translated. The wrong ones are too soft, too hard, or solve it for the other person. The explanation says what the other person will probably do after each option. The open situation stays as an extra.
 
@@ -77,6 +77,7 @@ All eight question slots carry over at the same place, and the answers stay.
 
 **Changes for the rule for red.** The line on six to eight points goes. The example gets a chart with limits over at least twenty weeks, with last week below the lower limit; the split of the missed jobs stays. `dialogue#r3` keeps its numbers. If an action line was agreed and it is crossed, the talk starts from what was agreed, as the shared rule says.
 
+- `dialogue` gets two appended slots, `r4` and `r5`, because part 3 is new.
 - No further sums in these two lessons.
 - `dialogue` goes from level 1 to 2. What the talk is for moves to the new Basis lesson. The question before the lesson stays answerable from the text.
 - `coach` keeps the counts of its example. "Apparently because they felt safe to" stays that careful.
@@ -141,7 +142,7 @@ Each question has one lesson that teaches it. The neighbours use one line and a 
 - *For any other weekly or monthly KPI, and when the line is not crossed:* first ask whether there is a signal.
   - Signal: check the count first, then look for the cause in the work.
   - No signal: the note reads "within normal variation, no action this week".
-  - No chart with limits yet, or fewer than about ten weeks: the note reads "too early to tell", with the name of the person who arranges the chart and the date you look again.
+  - No chart with limits yet, or fewer than about ten points (weeks, or months for a monthly KPI): the note reads "too early to tell", with the name of the person who arranges the chart and the date you look again.
 - *If the level is not good enough,* with or without a signal, it goes to an improvement project.
 
 So every red still has an action or a note.

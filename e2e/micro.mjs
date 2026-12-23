@@ -82,6 +82,20 @@ const widthSection = (width) => async ({ browser, server, out }) => {
   check(segs.length === 4, `${width}: ${segs.length} segments`);
   check(segs.every((s) => s.h >= 24 && s.right <= width - 8), `${width}: segments ${JSON.stringify(segs)}`);
   await page.screenshot({ path: `${out}/micro-${width}-start.png`, fullPage: true });
+  // the first read card goes back to the guess: kept, not asked again
+  const guess = await page.locator('.pre-card .opt').first().innerText();
+  await page.locator('.pre-card .opt').first().click();
+  await page.locator('.lesson > .pre-next').click();
+  await page.locator('.teach-card').waitFor();
+  const wayBack = page.locator('.lesson > .lesson-back');
+  check(await wayBack.count() === 1, `${width}: a way back from the first read card`);
+  if (await wayBack.count()) {
+    await wayBack.click();
+    await page.locator('.pre-card').waitFor();
+    check((await page.locator('.pre-card').innerText()).includes(guess), `${width}: going back shows the kept guess`);
+    check(await page.locator('.pre-card .opt').count() === 0, `${width}: going back asked the guess again`);
+    await page.locator('.lesson > .pre-next').click();
+  }
   try {
     await playPart(page);
   } catch (e) { errors.push(`${width}: ${e.message}`); await page.screenshot({ path: `${out}/micro-${width}-FAIL.png`, fullPage: true }); await ctx.close(); return errors; }

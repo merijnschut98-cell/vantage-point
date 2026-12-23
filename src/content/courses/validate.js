@@ -4,6 +4,7 @@
 import { containsAnswer } from '../../core/hint.js';
 import { KINDS, kindOf, gapKey } from '../../core/questionkinds.js';
 import { KINDS as PICTURE_KINDS, pictureLabels } from '../../ui/picture.js';
+import { checkChart, chartWords, checkChartQuestion, hasChart } from '../../core/chart.js';
 import { flatLesson } from '../../core/micro.js';
 import { BANKS } from './banklist.js';
 
@@ -38,8 +39,9 @@ export function checkQuestion(qn, where, errs, lang = null) {
     if (!(typeof qn.tolerance === 'number' && qn.tolerance > 0)) errs.push(`${where}: numeric question needs a tolerance > 0`);
     if (typeof qn.unit !== 'string') errs.push(`${where}: numeric question needs a unit (may be empty)`);
   } else if (kind === 'mc' || kind === 'best') {
-    if (!Array.isArray(qn.options) || qn.options.length !== 4 || !qn.options.every(str)) errs.push(`${where}: needs 4 options`);
-    else if (new Set(qn.options).size !== 4) errs.push(`${where}: options must be distinct`);
+    const counts = hasChart(qn) ? [3, 4] : [4]; // two charts and "both" make three options
+    if (!Array.isArray(qn.options) || !counts.includes(qn.options.length) || !qn.options.every(str)) errs.push(`${where}: needs ${counts.join(' or ')} options`);
+    else if (new Set(qn.options).size !== qn.options.length) errs.push(`${where}: options must be distinct`);
     if (!Array.isArray(qn.options) || !qn.options.includes(qn.answer)) errs.push(`${where}: answer not in options`);
     if (kind === 'best') {
       if (!Array.isArray(qn.options) || !qn.options.includes(qn.close)) errs.push(`${where}: best answer needs close (the runner-up) among the options`);
@@ -702,6 +704,8 @@ function tiersOf(meta) {
 export function checkKindParity(qa, qb, where, errs) {
   if (!qa || !qb) return;
   if (kindOf(qa) !== kindOf(qb)) { errs.push(`${where}: kind differs between en and nl (${kindOf(qa)} / ${kindOf(qb)})`); return; }
+  if (qa.chart !== qb.chart) errs.push(`${where}: chart differs between en and nl`);
+  if (['mc', 'best'].includes(kindOf(qa)) && (qa.options || []).length !== (qb.options || []).length) errs.push(`${where}: option counts differ between en and nl`);
   const kind = kindOf(qa);
   const at = (q, k) => (Array.isArray(q.options) ? q.options.indexOf(q[k]) : -1);
   if (kind === 'best' && at(qa, 'close') !== at(qb, 'close')) errs.push(`${where}: runner-up position differs between en and nl`);
@@ -896,7 +900,8 @@ const labelOk = (l) => (Array.isArray(l) ? l.length > 0 && l.every(isL) : isL(l)
 
 // The shape of one picture: its kind, and that every label has both languages.
 export function checkPictureData(pic, at, errs) {
-  if (!pic || !PICTURE_KINDS.includes(pic.kind)) { errs.push(`${at}: picture kind must be one of ${PICTURE_KINDS.join(', ')}`); return; }
+  if (pic && pic.kind === 'chart') { checkChart(pic, at, errs); return; }
+  if (!pic || !PICTURE_KINDS.includes(pic.kind)) { errs.push(`${at}: picture kind must be one of ${[...PICTURE_KINDS, 'chart'].join(', ')}`); return; }
   const bad = [];
   const add = (l) => { if (l != null && !labelOk(l)) bad.push(JSON.stringify(l)); };
   const node = (n) => { add(n.label); (n.children || []).forEach(node); };
@@ -953,8 +958,15 @@ export function checkPictureLabels(lesson, pictures, lang, errs) {
   for (const p of lesson.pictures || []) {
     const pic = pictures && pictures[p.id];
     if (!pic) continue;
-    for (const label of pictureLabels(pic, lang)) if (!text.includes(label.toLowerCase())) errs.push(`${lang} ${lesson.id}: picture label "${label}" does not occur in the lesson text`);
+    if (pic.kind === 'chart') { const bad = []; checkChart(pic, p.id, bad); if (bad.length) continue; } // reported by checkPictureData
+    for (const label of pic.kind === 'chart' ? chartWords(pic, lang) : pictureLabels(pic, lang)) if (!text.includes(label.toLowerCase())) errs.push(`${lang} ${lesson.id}: picture label "${label}" does not occur in the lesson text`);
   }
+}
+
+// Only practice questions carry a chart: pre and recall questions come back in the card decks, which show no pictures.
+export function checkLessonCharts(l, pictures, lang, errs) {
+  for (const sec of ['pre', 'recall']) (l[sec] || []).forEach((q, i) => { if (hasChart(q)) errs.push(`${lang} ${l.id} ${sec} ${i}: only a practice question may have a chart`); });
+  (l.practice || []).forEach((q, i) => checkChartQuestion(q, pictures, lang, `${lang} ${l.id} practice ${i}`, errs));
 }
 
 // All the picture checks of one module in both languages (validateModule and runAll call this).
@@ -966,7 +978,11 @@ export function checkModulePictures(en, nl, pictures, moduleId) {
     for (const l of files[lang]) if (l && l.pictures) checkPictureLabels(l, pictures, lang, errs);
   }
   checkPicturesParity(files.en, files.nl, errs);
-  for (const [id, pic] of Object.entries(pictures || {})) checkPictureData(pic, `picture ${id}`, errs);
+  for (const lang of ['en', 'nl']) for (const l of files[lang]) if (l) checkLessonCharts(l, pictures, lang, errs);
+  for (const [id, pic] of Object.entries(pictures || {})) {
+    checkPictureData(pic, `picture ${id}`, errs);
+    if (pic && pic.kind === 'chart' && !id.startsWith(`${moduleId}.`)) errs.push(`picture ${id}: a chart id starts with "${moduleId}."`);
+  }
   return errs;
 }
 

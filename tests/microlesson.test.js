@@ -172,6 +172,53 @@ test('outside the pilot the end screen keeps the guess review after a pre guess'
   assert.ok(card.querySelector('.guess-review'), 'the full view keeps the guess review');
 });
 
+const lessonBackBtn = (root) => root.querySelector('.lesson-back');
+async function openSplit(state, edit = null) {
+  const { app } = fakeApp(state);
+  if (edit) { const m = normaliseModule(sampleModule('nl', edit)); app.openModule = app.openModuleTerms = () => Promise.resolve(m); }
+  const root = document.createElement('div');
+  renderLesson(app, params, root);
+  await tick();
+  return root;
+}
+
+test('the first read card of a split lesson goes back to the guess, which is kept and not asked again', async () => {
+  const root = await openSplit();
+  root.querySelector('.opt').click(); // the guess
+  const guess = lessonNl.pre[0].options[0];
+  primary(root).click();
+  assert.ok(root.querySelector('.teach-card'));
+  lessonBackBtn(root).click();
+  assert.ok(root.querySelector('.pre-card').textContent.includes(t('preGuessed', guess)));
+  assert.equal(root.querySelectorAll('.opt').length, 0, 'the guess is not asked again');
+  assert.equal(lessonBackBtn(root), null, 'nothing before the first guess');
+  primary(root).click();
+  assert.ok(root.querySelector('.teach-card'), 'and on to the reading again');
+});
+
+test('back from the first read card lands on the last of two guesses', async () => {
+  const second = { q: 'Tweede gok?', options: ['a', 'b', 'c', 'd'], answer: 'a', why: 'w' };
+  const root = await openSplit(undefined, (l) => { l.pre = [...l.pre, second]; });
+  for (let i = 0; i < 2; i++) { root.querySelector('.opt').click(); primary(root).click(); }
+  lessonBackBtn(root).click();
+  assert.match(root.querySelector('.pre-card').textContent, /Tweede gok/);
+  lessonBackBtn(root).click();
+  assert.ok(root.querySelector('.pre-card').textContent.includes(lessonNl.pre[0].q));
+});
+
+test('no way back to a guess that was not made in this visit, nor from the first card of a later part', async () => {
+  const root = await openSplit(withParts(done('push')));
+  assert.equal(lessonBackBtn(root), null, 'part 2, first card');
+  root.querySelector('button.part-jump').click(); // back to part 1, no guess made this visit
+  assert.ok(root.querySelector('.teach-card'));
+  assert.equal(lessonBackBtn(root), null);
+  // guessed in this visit, then on to part 2: still no way back from its first card
+  const fresh = await openSplit();
+  await playPart(fresh);
+  fresh.querySelector('.part-next-btn').click();
+  assert.equal(lessonBackBtn(fresh), null);
+});
+
 test('partBar: states, labels and the jump callback', () => {
   const parts = sampleLesson('nl').parts;
   const jumped = [];
