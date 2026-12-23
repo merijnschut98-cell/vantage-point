@@ -326,3 +326,24 @@ test('wave 3: a box already earned on the new id beats the old one (test 9)', ()
   const s = { ...copy(BEFORE.state), courseReviews: { ...copy(BEFORE.state.courseReviews), [T]: earned } };
   assert.deepEqual(F(s).courseReviews[T], earned);
 });
+
+// Wave 7, the last: the dialogue lesson gained two recall questions on the way.
+test('wave 7: dialogue and coach keep passed, perfect and their four boxes; the two new dialogue questions get none', () => {
+  const s = copy(BEFORE.state);
+  const rec = { passed: '2026-12-01', perfect: '2026-12-02' };
+  const moves = [['pm.perform.dialogue', 'perf.conversation.dialogue'], ['pm.perform.coach', 'perf.conversation.coach']];
+  for (const [o] of moves) {
+    s.courses.pm.lessons[o] = { ...s.courses.pm.lessons[o], ...rec };
+    for (const lang of ['nl', 'en']) for (let r = 0; r < 4; r++) s.courseReviews[`${lang}|${o}#r${r}`] = { box: r + 2, due: `2027-02-0${r + 1}`, lesson: o, subject: 'pm', lastSure: true };
+  }
+  const f = F(s);
+  for (const [o, to] of moves) {
+    assert.equal(f.courses.perf.lessons[to].passed, rec.passed, to);
+    assert.equal(f.courses.perf.lessons[to].perfect, rec.perfect, to);
+    assert.deepEqual(f.courses.pm.lessons[o], s.courses.pm.lessons[o], o);
+    for (const lang of ['nl', 'en']) for (let r = 0; r < 4; r++) assert.deepEqual([f.courseReviews[`${lang}|${to}#r${r}`].box, f.courseReviews[`${lang}|${to}#r${r}`].due], [r + 2, `2027-02-0${r + 1}`], `${lang} ${to} r${r}`);
+  }
+  for (const r of [4, 5]) assert.equal(f.courseReviews[`nl|perf.conversation.dialogue#r${r}`], undefined);
+  const meta = MODULES.find((m) => m.id === 'perf.conversation');
+  assert.deepEqual(moves.map(([, to]) => meta.questions[to]), [6, 4]);
+});
