@@ -1169,3 +1169,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | Playful touches review | sonnet | 58 | 10 min | 190k | 11 kept, 12 changed, 1 cut; two facts corrected |
 | 2026-12-23 | Money final review | opus | 113 | 40 min | 161k | ready for Merijn; three weakest lessons improved, bank 44/44; merged hidden |
 | 2026-12-23 | Spoken gold check, microphone off when hidden | sonnet | - | - | - | 3041 pass; opus review running |
+| 2026-12-23 | "Wereld nu" review | opus | 52 | 69 min | 322k | four high points fixed (a pack could run code; withdrawn items stayed); merged hidden |
