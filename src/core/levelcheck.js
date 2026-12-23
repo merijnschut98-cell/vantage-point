@@ -24,8 +24,8 @@ const atLevel = (meta, level) => (topicsOf(meta) || []).map((t) => ({ topicId: t
 
 // ---- Which questions can be asked without the lesson ----
 // A question that points at the lesson's own material (its example, the lesson, a film, its practice text or
-// exercise) cannot be answered by someone who knows the subject but never read it. So does a short list of
-// questions about a person from a lesson's story. A chart question stays: its chart comes with it.
+// exercise) cannot be answered by someone who knows the subject but never read it. Neither can the
+// questions on the list below. A chart question stays: its chart comes with it.
 const NEEDS = [
   /\b(the|this|that)( [\p{L}\p{N}-]+){0,3} example\b/iu,
   /\b(this|the) lesson\b(?! (for|of)\b)/i,
@@ -36,7 +36,18 @@ const NEEDS = [
   /\b(de|deze) (film|video)\b/i, /\bhet filmpje\b/i,
   /\boefentekst\b/i, /[’']s tekst\b/i, /\b(de|je) oefening\b/i,
 ];
-export const STORY_QUESTIONS = new Set(['speak.voice.stress#r4', 'speak.voice.volume#r5', 'speak.voice.finish#r5']);
+// Read one by one (review, 23 Dec). A story told in full in the question itself may stay.
+export const STORY_QUESTIONS = new Set([
+  // a person or a project from the lesson's story
+  'speak.voice.stress#r4', 'speak.voice.volume#r5', 'speak.voice.finish#r5', 'speak.voice.pause#r4', 'speak.voice.breath#r5',
+  'pm.scaled.backlog#r1', 'pm.scaled.stagegate#r3', 'pm.scaled.stagegate#r6', 'pm.scaled.piplanning#r5', 'pm.scaled.longlead#r6',
+  'pm.consult.independence#r5', 'pm.consult.roles#r6', 'pm.formats.session#r5', 'eng.cyber.iec62443#r4', 'eng.lines.pokayoke#r4',
+  // the lesson's own set of questions
+  'pm.outside.phasequestions#r0', 'pm.outside.phasequestions#r1',
+  // the lesson's exercise, or what the app measures and shows in it
+  'speak.voice.pace#r3', 'speak.voice.pace#r4', 'speak.voice.pitch#r3', 'speak.voice.pitch#r4', 'speak.voice.breath#r4',
+  'speak.voice.volume#r4', 'speak.voice.finish#r2', 'speak.voice.finish#r4',
+]);
 export function standsAlone(q) {
   if (!q || STORY_QUESTIONS.has(q.id)) return false;
   const text = String(q.q || q.text || '');

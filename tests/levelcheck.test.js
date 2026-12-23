@@ -6,7 +6,7 @@ import {
   checkOpen, triedToday, eligible, eligibleCount, composeCheck, checkPassed, applyCheck, canUndo, undoCheck, standsAlone, CHECK_SIZE, CHECK_MIN, STORY_QUESTIONS,
 } from '../src/core/levelcheck.js';
 import { isKnown, isDone, showsKnown, cleanLevelChecks, mergeLevelChecks } from '../src/core/known.js';
-import { applyLesson, applyPart, nextLesson, levelsDone, topicRows, resumeLesson, markOpened } from '../src/core/course.js';
+import { applyLesson, applyPart, nextLesson, levelsDone, topicRows, resumeLesson, markOpened, recallQuestions, levelState } from '../src/core/course.js';
 import { levelTests, levelTestId } from '../src/core/testrules.js';
 import { newLookBacks } from '../src/core/lookback.js';
 import { medalFor, awardFlair } from '../src/core/flair.js';
@@ -271,12 +271,55 @@ test('damaged records and attempts are dropped on load and on merge', () => {
   assert.deepEqual(mergeLevelChecks(x, y), mergeLevelChecks(y, x));
 });
 
-test('every open topic module has at least eight eligible questions at Basis and Werkkennis', async () => {
+test('every open topic module keeps at least twelve eligible questions at Basis and Werkkennis, from every topic', async () => {
+  const seen = new Set();
   for (const m of MODULES.filter((x) => topicsOf(x) && !x.coming && !x.retiring)) {
     for (const lang of ['nl', 'en']) {
       const content = await loadModule(m.subject, m.id, lang);
-      for (const level of [1, 2]) assert.ok(eligibleCount(defaultState(), m, level, content) >= CHECK_SIZE, `${m.id} ${lang} ${level}`);
+      for (const level of [1, 2]) {
+        assert.ok(eligibleCount(defaultState(), m, level, content) >= 12, `${m.id} ${lang} ${level}`);
+        const topics = eligible(defaultState(), m, level, content);
+        assert.equal(topics.length, topicsOf(m).filter((t) => t.levels[level - 1]).length, `${m.id} ${lang} ${level}: a topic without a question`);
+        const drawn = composeCheck(defaultState(), m, level, content);
+        assert.equal(new Set(drawn.map((q) => q.topic)).size, Math.min(CHECK_SIZE, topics.length), `${m.id} ${lang} ${level}: a topic is left out of the draw`);
+        assert.ok(drawn.every((q) => !STORY_QUESTIONS.has(q.id)));
+        const at = new Set(topicsOf(m).map((t) => t.levels[level - 1]));
+        for (const l of content.lessons.filter((x) => at.has(x.id))) for (const q of recallQuestions(l)) seen.add(q.id);
+      }
     }
   }
+  for (const id of STORY_QUESTIONS) assert.ok(seen.has(id), `${id}: on the list, but no such question`);
   assert.ok(eligible(defaultState(), meta, 1, mod).length === 4);
+});
+
+test('the list of questions that lean on a lesson: its own story, exercise, app reading or question set', () => {
+  for (const id of ['pm.scaled.piplanning#r5', 'pm.scaled.stagegate#r3', 'pm.consult.independence#r5', 'pm.outside.phasequestions#r0', 'speak.voice.finish#r4', 'eng.lines.pokayoke#r4']) {
+    assert.equal(standsAlone({ id, q: 'Any text' }), false, id);
+  }
+  // a story told in full in the question itself is fine
+  for (const id of ['pm.land.resistance#r0', 'pm.scaled.why#r4', 'pm.scaled.options#r3']) assert.equal(standsAlone({ id, q: 'Any text' }), true, id);
+});
+
+test('a known lesson never shows as owned, however well its questions sit in review', () => {
+  const s = run(defaultState(), 1, 0).state;
+  const id = ids(1)[0];
+  const n = meta.questions[id];
+  const courseReviews = Object.fromEntries(Array.from({ length: n }, (_, i) => [`nl|${id}#r${i}`, { box: 9, due: TOMORROW, lesson: id }]));
+  assert.equal(levelState({ ...s, courseReviews }, 'eng', id, n, 'nl'), 'passed');
+  assert.equal(levelState({ ...withLessons(s, { [id]: { ...recOf(s, id), passed: 9 } }), courseReviews }, 'eng', id, n, 'nl'), 'owned');
+});
+
+test('a stamp far in the future is no stamp: it cannot lock a lesson as known or as undone', () => {
+  const id = ids(1)[0];
+  for (const huge of [1e308, Number.MAX_SAFE_INTEGER, 9e15]) {
+    for (const k of ['known', 'unknown']) {
+      const bad = withLessons(defaultState(), { [id]: { [k]: huge } });
+      for (const s of [reload(bad), mergeStates(defaultState(), syncable(bad)), mergeStates(bad, syncable(defaultState()))]) {
+        assert.equal(isDone(lessonsOf(s)[id]), false, `${k} ${huge}`);
+        const res = run(s, 1, 0);
+        assert.equal(isKnown(recOf(res.state, id)), true);
+        assert.equal(isKnown(recOf(undoCheck(res.state, meta, 1, NOW + 5), id)), false);
+      }
+    }
+  }
 });

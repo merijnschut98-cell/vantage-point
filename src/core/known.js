@@ -10,7 +10,10 @@
 // simply shows such a lesson as not done yet: nothing is lost and nothing is claimed.
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
-export const isStamp = (v) => typeof v === 'number' && Number.isFinite(v) && v > 0;
+// A time in ms before the year 2100. A larger number (a damaged or made-up record) is no stamp: marks only go up,
+// so it could never be passed by a real one, and past 2^53 even known + 1 is the same number.
+const STAMP_END = 4102444800000;
+export const isStamp = (v) => typeof v === 'number' && v > 0 && v < STAMP_END;
 
 export const isKnown = (rec) => isObj(rec) && isStamp(rec.known) && rec.known > (isStamp(rec.unknown) ? rec.unknown : 0);
 // Finished for what opens next: done by himself, or marked known.

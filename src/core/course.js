@@ -434,11 +434,12 @@ export function nextLesson(state, meta) {
   return moduleBreadth(meta).find((id) => !done(id)) || null;
 }
 
-// One level of a topic: todo (not passed), passed, or owned (passed and every
-// recall question at the owned box in this language).
+// One level of a topic: todo (not finished), passed (done or marked known), or owned
+// (done himself and every recall question at the owned box in this language).
 export function levelState(state, subject, lessonId, count, lang) {
   const p = passedIn(state, subject)[lessonId];
   if (!isDone(p)) return 'todo';
+  if (showsKnown(p)) return 'passed';
   const reviews = state.courseReviews || {};
   const owned = count > 0 && Array.from({ length: count }, (_, i) => ((reviews[`${lang}|${lessonId}#r${i}`] || {}).box || 0) >= OWNED_BOX).every(Boolean);
   return owned ? 'owned' : 'passed';
