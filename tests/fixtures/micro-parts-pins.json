@@ -5732,6 +5732,84 @@
       "again",
       "goals",
       "stop"
+    ],
+    "perf.behaviour.attention": [
+      "shift",
+      "intended",
+      "less",
+      "warehouse"
+    ],
+    "perf.behaviour.gaming": [
+      "goodhart",
+      "forms",
+      "signs",
+      "pair"
+    ],
+    "perf.behaviour.campbell": [
+      "work",
+      "safety",
+      "use",
+      "away"
+    ],
+    "perf.behaviour.redesign": [
+      "beat",
+      "beside",
+      "trial",
+      "bent",
+      "page"
+    ],
+    "perf.behaviour.fine": [
+      "daycare",
+      "price",
+      "bonus",
+      "timesheets"
+    ],
+    "perf.behaviour.bonusread": [
+      "five",
+      "threshold",
+      "influence",
+      "lastweek",
+      "page"
+    ],
+    "perf.behaviour.recognise": [
+      "work",
+      "money",
+      "praise",
+      "remove",
+      "choose"
+    ],
+    "perf.behaviour.payround": [
+      "notyours",
+      "yours",
+      "existing",
+      "trial",
+      "halfpage"
+    ],
+    "perf.behaviour.hidden": [
+      "reasons",
+      "scared",
+      "fix",
+      "planner"
+    ],
+    "perf.behaviour.askred": [
+      "yes",
+      "worry",
+      "call",
+      "hour"
+    ],
+    "perf.behaviour.confidence": [
+      "promise",
+      "name",
+      "five",
+      "routes",
+      "day"
+    ],
+    "perf.behaviour.blame": [
+      "signs",
+      "wait",
+      "team",
+      "middle",
+      "advice"
     ]
   }
 }

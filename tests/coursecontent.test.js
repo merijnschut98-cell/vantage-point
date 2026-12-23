@@ -29,7 +29,7 @@ test('index: every module has a known subject and track, â‰¥ 3 lessons, level 1â
     assert.ok(SUBJECTS.includes(m.subject), m.id);
     assert.ok(TRACKS[m.subject].includes(m.track), m.id);
     assert.ok(m.id.startsWith(`${m.subject}.`), m.id);
-    assert.ok(m.lessons.length >= 3, m.id);
+    assert.ok(m.lessons.length >= (m.retiring ? 1 : 3), m.id); // a retiring list only shrinks; its exact shape is pinned in perf-retiring-real.test.js
     assert.ok([1, 2, 3, 4].includes(m.level), m.id);
     for (const l of ['en', 'nl']) assert.ok(m.title[l] && m.blurb[l], `${m.id} ${l}`);
     for (const id of m.lessons) assert.ok(id.startsWith(`${m.id}.`), id);

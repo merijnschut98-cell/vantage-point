@@ -19,6 +19,8 @@ export const ALIAS_WAVES = Object.freeze([
     lessons: { 'pm.perform.board': 'perf.dashboards.board' } },
   { wave: 5, module: 'perf.rhythm', seedDue: '2027-01-08',
     lessons: { 'pm.perform.rhythm': 'perf.rhythm.cadence', 'pm.perform.monthly': 'perf.rhythm.monthly' } },
+  { wave: 6, module: 'perf.behaviour', seedDue: '2027-01-09',
+    lessons: { 'pm.perform.gaming': 'perf.behaviour.gaming', 'pm.perform.campbell': 'perf.behaviour.campbell' } },
 ]);
 
 const has = (o, k) => o !== null && typeof o === 'object' && Object.hasOwn(o, k);

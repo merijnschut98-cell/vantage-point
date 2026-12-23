@@ -1,0 +1,275 @@
+{
+ "entry": {
+  "id": "perf.behaviour",
+  "subject": "perf",
+  "track": "people",
+  "level": 3,
+  "topics": [
+   {
+    "id": "target",
+    "title": {
+     "en": "When a number becomes a target",
+     "nl": "Als een cijfer een target wordt"
+    },
+    "levels": [
+     "perf.behaviour.attention",
+     "perf.behaviour.gaming",
+     "perf.behaviour.campbell",
+     "perf.behaviour.redesign"
+    ]
+   },
+   {
+    "id": "reward",
+    "title": {
+     "en": "Rewards and recognition",
+     "nl": "Belonen en waarderen"
+    },
+    "levels": [
+     "perf.behaviour.fine",
+     "perf.behaviour.bonusread",
+     "perf.behaviour.recognise",
+     "perf.behaviour.payround"
+    ]
+   },
+   {
+    "id": "red",
+    "title": {
+     "en": "Getting red on the table",
+     "nl": "Rood boven tafel"
+    },
+    "levels": [
+     "perf.behaviour.hidden",
+     "perf.behaviour.askred",
+     "perf.behaviour.confidence",
+     "perf.behaviour.blame"
+    ]
+   }
+  ],
+  "lessons": [
+   "perf.behaviour.attention",
+   "perf.behaviour.gaming",
+   "perf.behaviour.campbell",
+   "perf.behaviour.redesign",
+   "perf.behaviour.fine",
+   "perf.behaviour.bonusread",
+   "perf.behaviour.recognise",
+   "perf.behaviour.payround",
+   "perf.behaviour.hidden",
+   "perf.behaviour.askred",
+   "perf.behaviour.confidence",
+   "perf.behaviour.blame"
+  ],
+  "questions": {
+   "perf.behaviour.attention": 4,
+   "perf.behaviour.gaming": 4,
+   "perf.behaviour.campbell": 4,
+   "perf.behaviour.redesign": 5,
+   "perf.behaviour.fine": 4,
+   "perf.behaviour.bonusread": 5,
+   "perf.behaviour.recognise": 5,
+   "perf.behaviour.payround": 6,
+   "perf.behaviour.hidden": 4,
+   "perf.behaviour.askred": 4,
+   "perf.behaviour.confidence": 5,
+   "perf.behaviour.blame": 5
+  },
+  "parts": {
+   "perf.behaviour.attention": [
+    "shift",
+    "intended",
+    "less",
+    "warehouse"
+   ],
+   "perf.behaviour.gaming": [
+    "goodhart",
+    "forms",
+    "signs",
+    "pair"
+   ],
+   "perf.behaviour.campbell": [
+    "work",
+    "safety",
+    "use",
+    "away"
+   ],
+   "perf.behaviour.redesign": [
+    "beat",
+    "beside",
+    "trial",
+    "bent",
+    "page"
+   ],
+   "perf.behaviour.fine": [
+    "daycare",
+    "price",
+    "bonus",
+    "timesheets"
+   ],
+   "perf.behaviour.bonusread": [
+    "five",
+    "threshold",
+    "influence",
+    "lastweek",
+    "page"
+   ],
+   "perf.behaviour.recognise": [
+    "work",
+    "money",
+    "praise",
+    "remove",
+    "choose"
+   ],
+   "perf.behaviour.payround": [
+    "notyours",
+    "yours",
+    "existing",
+    "trial",
+    "halfpage"
+   ],
+   "perf.behaviour.hidden": [
+    "reasons",
+    "scared",
+    "fix",
+    "planner"
+   ],
+   "perf.behaviour.askred": [
+    "yes",
+    "worry",
+    "call",
+    "hour"
+   ],
+   "perf.behaviour.confidence": [
+    "promise",
+    "name",
+    "five",
+    "routes",
+    "day"
+   ],
+   "perf.behaviour.blame": [
+    "signs",
+    "wait",
+    "team",
+    "middle",
+    "advice"
+   ]
+  }
+ },
+ "parts": {
+  "perf.behaviour.attention": [
+   "shift",
+   "intended",
+   "less",
+   "warehouse"
+  ],
+  "perf.behaviour.gaming": [
+   "goodhart",
+   "forms",
+   "signs",
+   "pair"
+  ],
+  "perf.behaviour.campbell": [
+   "work",
+   "safety",
+   "use",
+   "away"
+  ],
+  "perf.behaviour.redesign": [
+   "beat",
+   "beside",
+   "trial",
+   "bent",
+   "page"
+  ],
+  "perf.behaviour.fine": [
+   "daycare",
+   "price",
+   "bonus",
+   "timesheets"
+  ],
+  "perf.behaviour.bonusread": [
+   "five",
+   "threshold",
+   "influence",
+   "lastweek",
+   "page"
+  ],
+  "perf.behaviour.recognise": [
+   "work",
+   "money",
+   "praise",
+   "remove",
+   "choose"
+  ],
+  "perf.behaviour.payround": [
+   "notyours",
+   "yours",
+   "existing",
+   "trial",
+   "halfpage"
+  ],
+  "perf.behaviour.hidden": [
+   "reasons",
+   "scared",
+   "fix",
+   "planner"
+  ],
+  "perf.behaviour.askred": [
+   "yes",
+   "worry",
+   "call",
+   "hour"
+  ],
+  "perf.behaviour.confidence": [
+   "promise",
+   "name",
+   "five",
+   "routes",
+   "day"
+  ],
+  "perf.behaviour.blame": [
+   "signs",
+   "wait",
+   "team",
+   "middle",
+   "advice"
+  ]
+ },
+ "shell": [
+  "src/content/courses/perf/behaviour.nl.js",
+  "src/content/courses/perf/behaviour.en.js",
+  "src/content/courses/pictures/perf.behaviour.js",
+  "src/content/courses/banks/perf.behaviour.nl.js",
+  "src/content/courses/banks/perf.behaviour.en.js",
+  "src/content/courses/banks/perf.behaviour.blueprint.js"
+ ],
+ "sizes": {
+  "src/content/courses/perf/behaviour.nl.js": {
+   "raw": 165779,
+   "gzip": 47056
+  },
+  "src/content/courses/perf/behaviour.en.js": {
+   "raw": 161880,
+   "gzip": 45374
+  },
+  "src/content/courses/pictures/perf.behaviour.js": {
+   "raw": 9775,
+   "gzip": 2184
+  },
+  "src/content/courses/banks/perf.behaviour.nl.js": {
+   "raw": 37500,
+   "gzip": 10849
+  },
+  "src/content/courses/banks/perf.behaviour.en.js": {
+   "raw": 36746,
+   "gzip": 10478
+  },
+  "src/content/courses/banks/perf.behaviour.blueprint.js": {
+   "raw": 6552,
+   "gzip": 2809
+  }
+ },
+ "total": {
+  "raw": 418232,
+  "gzip": 118750
+ }
+}
