@@ -9,6 +9,7 @@ export default {
       pre: [
         {
           q: 'What turns a set of projects into a programme, rather than just a list of projects?',
+          hint: 'Look at what the projects have to do with each other: the goal, not the plan or the boss.',
           options: ['They share one budget, approved once by the board for all of them', 'They share one sponsor who signs off all of them', 'Together they deliver an outcome none of them achieves alone', 'They are similar in content and use the same method'],
           answer: 'Together they deliver an outcome none of them achieves alone',
           why: 'A shared budget or sponsor is administration. A programme exists because the goal needs the projects together.',
@@ -93,6 +94,7 @@ export default {
         },
         {
           q: 'What does each line of a dependency list need?',
+          hint: 'Imagine the receiver asks tomorrow: who arranges this, by when, and what if not?',
           options: ['An owner, a date, and what happens if it slips', 'Mainly the items on the critical path (the chain of tasks that sets the end date)', 'A risk score from the programme’s standard matrix', 'The names of both teams and their project leads'],
           answer: 'An owner, a date, and what happens if it slips',
           why: 'Without an owner and a consequence, a dependency is just an observation.',
@@ -151,6 +153,7 @@ export default {
       pre: [
         {
           q: 'In MSP, the British programme method, who is accountable for the programme delivering its benefits?',
+          hint: 'Think of the one business person above the programme, not of who runs it day to day.',
           options: ['The Senior Responsible Owner, a senior manager from the business', 'The programme manager, who runs the day-to-day work and the plan', 'The project managers jointly, per project for their own share of it', 'The programme office, which collects the reports and figures'],
           answer: 'The Senior Responsible Owner, a senior manager from the business',
           why: 'MSP puts accountability with one senior person from the business, because benefits only appear when the business changes how it works.',
@@ -246,12 +249,14 @@ export default {
         },
         {
           q: 'What is a tranche in MSP?',
+          hint: 'The word means a slice or portion. What should be possible at the end of such a slice?',
           options: ['A part of the budget that finance releases per quarter', 'A team of specialists shared by the projects in the programme', 'A phase of one project with its own stage plan and tolerances', 'A block of projects ending in a usable step change and a review'],
           answer: 'A block of projects ending in a usable step change and a review',
           why: 'Each tranche delivers something the business can use, and the board then decides whether to continue.',
         },
         {
           q: 'What does the target operating model (earlier called the blueprint) describe?',
+          hint: 'It is a picture of later. What should an employee be able to read from it?',
           options: ['How the business will work afterwards: processes, people, systems, data', 'The order, dates and milestones of the projects, tranche by tranche', 'The budget per tranche and the managers who approve the parts', 'The risks of the programme, with an owner and a response per risk'],
           answer: 'How the business will work afterwards: processes, people, systems, data',
           why: 'It is the detailed picture of the future state; the gap with today defines the programme.',
@@ -523,6 +528,7 @@ export default {
       recall: [
         {
           q: 'Four projects land on the same shift leads in one quarter. Which description fits change saturation?',
+          hint: 'Look at who wants something from the same people at the same time.',
           options: ['More change hitting one group than it can absorb while running production', 'More projects in the portfolio than this year’s capex budget can pay for', 'The point at which a project has fully realised its benefits', 'A workforce that resists change on principle'],
           answer: 'More change hitting one group than it can absorb while running production',
           why: 'Saturation is about one group’s absorption limit, not about budget or attitude.',
@@ -823,6 +829,7 @@ export default {
         },
         {
           q: 'What do you put in a capacity matrix?',
+          hint: 'A matrix has rows, columns and cells. What do you want to see in it for scarce people?',
           options: ['The total headcount of the departments involved in the projects', 'The scarce people, their days per project and their real availability', 'The budget per project and how much of it has already been spent so far', 'The hours booked on projects last year, per person per month'],
           answer: 'The scarce people, their days per project and their real availability',
           why: 'Conflicts live in a few named people, not in the totals.',
@@ -1111,6 +1118,7 @@ export default {
         },
         {
           q: 'You want to stop small, safe projects from crowding out strategic work. How do strategic buckets work?',
+          hint: 'When everything competes in one list, the small and safe wins. What can you agree on beforehand?',
           options: ['Groups of projects that share one sponsor and one budget line', 'Capacity split in advance across types of work, ranked within each', 'The three largest projects that together carry the strategy', 'Reserves kept back for urgent projects that come up during the year'],
           answer: 'Capacity split in advance across types of work, ranked within each',
           why: 'Buckets protect strategic work from being crowded out by small, safe projects.',
@@ -1329,7 +1337,7 @@ export default {
     },
     {
       id: 'pm.portfolio.gates',
-      gist: 'A stage gate has four outcomes, go, kill, hold or recycle, on criteria fixed in advance, decided by whoever controls the money and people.',
+      gist: 'A stage gate has four possible decisions, go, kill, hold or recycle, on criteria fixed in advance, decided by whoever controls the money and people.',
       title: 'Stage gates for capex and projects',
       pre: [
         {
@@ -1345,7 +1353,7 @@ export default {
           title: 'What a stage gate is',
           teach: [
             'A stage gate cuts a project into phases with a decision moment between them. At each decision moment, the gate, the gatekeepers decide whether money and people go to the next phase. Most manufacturers use this for capex, capital expenditure: money for assets that last years, like machines and buildings.\n\nTypical gates: idea, feasibility, business case and approval, execution, review after start-up.',
-            'At each gate there are four outcomes: go (fund the next phase), kill (stop), hold (good, but no money or people now) and recycle (redo part of the phase). Many companies also have a conditional go: proceed once one condition is met, before a fixed date.',
+            'At each gate there are four possible decisions: go (fund the next phase), kill (stop), hold (good, but no money or people now) and recycle (redo part of the phase). Many companies also have a conditional go: proceed once one condition is met, before a fixed date.',
           ],
           why: [
             'Spending money in phases keeps the damage small if it turns out not to hold. At each decision moment you know more than at the last, so the decision is better than one big gamble up front.',
@@ -1471,7 +1479,7 @@ export default {
           ],
         },
       },
-      sayIt: 'Explain to a plant manager in 60 seconds how a stage gate works for a capex investment, with the four outcomes.',
+      sayIt: 'Explain to a plant manager in 60 seconds how a stage gate works for a capex investment, with the four possible decisions.',
       terms: [
         { term: 'Stage gate', def: 'A decision point between stages of a project where gatekeepers decide whether money and people go to the next stage.' },
         { term: 'Gatekeeper', def: 'A person at a gate who owns the resources and decides go, kill, hold or recycle.' },
@@ -1697,12 +1705,14 @@ export default {
       recall: [
         {
           q: 'In the Three Lines Model, where does a PMO that checks and challenges project reports usually sit?',
+          hint: 'A PMO helps management. Which part of the model looks on independently, from a distance?',
           options: ['First line, because it runs the projects itself', 'Third line, because it reports to the board directly', 'Outside the model, because it is a temporary unit', 'Second line, supporting and challenging management'],
           answer: 'Second line, supporting and challenging management',
           why: 'Support and challenge is the second line; independent assurance is internal audit’s role.',
         },
         {
           q: 'What is the main purpose of a gateway review or health check?',
+          hint: 'A review at a key moment comes before a decision. What does the decision maker want to know then?',
           options: ['To replace the steering group for one important meeting', 'To give decision makers an independent view before a key decision', 'To audit the supplier’s invoices and hours against the signed contract', 'To prepare the programme’s monthly progress report'],
           answer: 'To give decision makers an independent view before a key decision',
           why: 'It tests readiness and confidence from outside, at the moment it matters.',
@@ -2013,6 +2023,7 @@ export default {
         },
         {
           q: 'What is a dis-benefit?',
+          hint: 'Not every effect of a change is a gain. Think of who gets extra work from it.',
           options: ['A negative effect of the change that someone feels', 'A benefit that turned out smaller than planned', 'A cost line of the project in the business case', 'A benefit claimed by two projects at the same time'],
           answer: 'A negative effect of the change that someone feels',
           why: 'Dis-benefits are real consequences for people; owning them early reduces resistance.',
@@ -2301,6 +2312,7 @@ export default {
         },
         {
           q: 'Why hold a post-investment review 12–18 months after start-up?',
+          hint: 'A business case is a forecast. What can you only do with a forecast after a year?',
           options: ['To decide on the bonus of the project manager', 'To assess the supplier for the next tender', 'To restart the project if the benefits come in too low', 'To compare actual with promised and feed future cases'],
           answer: 'To compare actual with promised and feed future cases',
           why: 'It builds the reference class that makes the next business cases more realistic.',
