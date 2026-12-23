@@ -1057,3 +1057,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | assembler script; perf.data wired with intro, openers and content tests | sonnet | 76 | 30.5 min | 329k | 2560 tests pass; two repairs, then final review |
 | 2026-12-23 | review and takeover of PR 3, smoke test | sonnet | - | - | - | 165 of 165 steps pass; one step repaired |
 | 2026-12-23 | review of the perf.data intro and openers | sonnet | 22 | 4.5 min | 218k | 28 texts rewritten |
+| 2026-12-23 | lists in lesson text, drift test, bank header, null after a term | sonnet | 42 | 14 min | 253k | 2576 tests pass; in the R1 final review |
