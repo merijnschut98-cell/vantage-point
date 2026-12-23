@@ -188,7 +188,7 @@ export default {
           id: 'jobless',
           title: 'Who is unemployed',
           teach: [
-            'CBS counts someone as unemployed who has no paid work, looked for it recently and can start right away. One hour of paid work a week already counts as work.\n\nWho is not looking does not count, even when sitting at home. In 2025 there were 396 thousand unemployed on average: 3.9 percent of the labour force, everyone who works or is unemployed.',
+            'CBS counts someone as unemployed who has no paid work, looked for it recently and can start right away. One hour of paid work a week already counts as work.\n\nWho is not looking does not count, even when sitting at home. The labour force is everyone who works or is unemployed. In 2025, 3.9 percent of it was unemployed.',
           ],
           why: ['The figure measures who is available for work now and has not found a place. Not who receives benefits or wants more hours.'],
           simpler: ['Think of the queue at a counter. You count who is in line and can be helped right now, not everyone at home who also wanted to ask something.'],
@@ -212,7 +212,7 @@ export default {
           id: 'growth',
           title: 'Two dials for growth',
           teach: [
-            'An economy grows by working more hours, or by making more per hour.\n\nIn the Netherlands that second dial turns slowly. In the ten years to 2025, output per hour rose by about 0.3 percent a year on average. In the ten years before that it was 0.7, and earlier still 1.7.',
+            'An economy grows by working more hours, or by making more per hour.\n\nIn the Netherlands that second dial turns slowly. Between 2013 and 2023, output per hour rose by about 0.3 percent a year on average. In the ten years before that it was still nearly 0.9.',
           ],
           why: ['More hours runs out somewhere, because there are only so many people. Making more per hour can keep raising prosperity.'],
           simpler: ['Two dials in a factory: run an extra shift, or have the same shift work smarter. The first dial soon reaches its end.'],
@@ -260,8 +260,8 @@ export default {
           why: '€600,000 divided by 10,000 hours is €60 per hour.',
         },
         {
-          q: 'A country has hardly any extra people to put to work. How can its economy still grow?',
-          hint: 'Which of the two dials is left?',
+          q: 'In a country no more hours of work are being added. How can the economy there still grow?',
+          hint: 'Think of the two dials from the lesson. One of them is now stuck.',
           options: ['Mainly by GDP in euros rising by itself', 'Mainly by the central bank creating more money', 'Mainly by people spending more of their savings', 'Mainly by more being made per hour worked'],
           answer: 'Mainly by more being made per hour worked',
           why: 'When hours run out, productivity remains. Higher prices and more money do not produce extra goods.',
@@ -269,7 +269,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A year later that company adds €630,000 in 10,500 hours. Prices stayed the same. The director calls it a leap in productivity. What do you say?',
+          q: 'A company added €600,000 of value in 10,000 hours. A year later it is €630,000 in 10,500 hours, with the same prices. The director calls it a leap in productivity. What do you say?',
           hint: 'Work it out per hour again.',
           options: ['It is a leap of 5 percent, because value rose that much', 'It is a drop, because 500 hours were added', 'More was made, but per hour it stayed the same', 'You will know once you have counted the units'],
           answer: 'More was made, but per hour it stayed the same',

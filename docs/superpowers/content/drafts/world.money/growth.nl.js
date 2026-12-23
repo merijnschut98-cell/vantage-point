@@ -188,7 +188,7 @@ export default {
           id: 'jobless',
           title: 'Wie is werkloos',
           teach: [
-            'Werkloos is volgens het CBS wie geen betaald werk heeft, er kort geleden naar zocht en meteen kan beginnen. Eén uur betaald werk per week is al werk.\n\nWie niet zoekt, telt niet als werkloos, ook al zit hij thuis. In 2025 waren er gemiddeld 396 duizend werklozen: 3,9 procent van de beroepsbevolking, iedereen die werkt of werkloos is.',
+            'Werkloos is volgens het CBS wie geen betaald werk heeft, er kort geleden naar zocht en meteen kan beginnen. Eén uur betaald werk per week is al werk.\n\nWie niet zoekt, telt niet als werkloos, ook al zit hij thuis. De beroepsbevolking is iedereen die werkt of werkloos is. Daarvan was in 2025 3,9 procent werkloos.',
           ],
           why: ['Het cijfer meet wie nu beschikbaar is voor werk en nog geen plek vond. Niet wie een uitkering krijgt of meer uren zou willen.'],
           simpler: ['Denk aan de rij bij een loket. Je telt wie in de rij staat en meteen geholpen kan worden, niet iedereen die thuis ook iets had willen vragen.'],
@@ -212,7 +212,7 @@ export default {
           id: 'growth',
           title: 'Twee knoppen voor groei',
           teach: [
-            'Een economie groeit door meer uren te werken, of door per uur meer te maken.\n\nDie tweede knop draait in Nederland langzaam. Tot en met 2025 steeg de productie per uur tien jaar lang gemiddeld met zo’n 0,3 procent per jaar. In de tien jaar daarvoor was dat 0,7, en nog eerder 1,7.',
+            'Een economie groeit door meer uren te werken, of door per uur meer te maken.\n\nDie tweede knop draait in Nederland langzaam. Tussen 2013 en 2023 steeg de productie per uur gemiddeld met zo’n 0,3 procent per jaar. In de tien jaar daarvoor was dat nog bijna 0,9.',
           ],
           why: ['Meer uren houdt ergens op, want er zijn maar zoveel mensen. Per uur meer maken kan de welvaart blijven verhogen.'],
           simpler: ['Twee knoppen in een fabriek: een extra ploeg draaien, of dezelfde ploeg slimmer laten werken. Aan de eerste knop kom je snel aan het eind.'],
@@ -260,8 +260,8 @@ export default {
           why: '€600.000 gedeeld door 10.000 uur is €60 per uur.',
         },
         {
-          q: 'Een land heeft nauwelijks extra mensen om aan het werk te zetten. Hoe kan de economie dan nog groeien?',
-          hint: 'Welke van de twee knoppen blijft over?',
+          q: 'In een land komen er geen gewerkte uren meer bij. Hoe kan de economie daar nog groeien?',
+          hint: 'Denk aan de twee knoppen uit de les. Een ervan zit nu vast.',
           options: ['Vooral doordat het bbp in euro’s vanzelf oploopt', 'Vooral doordat de centrale bank meer geld laat maken', 'Vooral doordat mensen meer van hun spaargeld uitgeven', 'Vooral doordat er per gewerkt uur meer wordt gemaakt'],
           answer: 'Vooral doordat er per gewerkt uur meer wordt gemaakt',
           why: 'Als uren op zijn, blijft productiviteit over. Hogere prijzen en meer geld leveren geen extra goederen op.',
@@ -269,7 +269,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een jaar later voegt dat bedrijf €630.000 toe in 10.500 uur. De prijzen bleven gelijk. De directeur spreekt van een productiviteitssprong. Wat zeg je?',
+          q: 'Een bedrijf voegde €600.000 waarde toe in 10.000 uur. Een jaar later is dat €630.000 in 10.500 uur, bij gelijke prijzen. De directeur spreekt van een productiviteitssprong. Wat zeg je?',
           hint: 'Reken opnieuw per uur.',
           options: ['Het is een sprong van 5 procent, want de waarde steeg zo veel', 'Het is een daling, want er zijn 500 uren bij gekomen', 'Er is meer gemaakt, maar per uur bleef het gelijk', 'Dat weet je pas als je het aantal stuks hebt geteld'],
           answer: 'Er is meer gemaakt, maar per uur bleef het gelijk',
