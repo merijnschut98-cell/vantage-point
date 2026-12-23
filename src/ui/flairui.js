@@ -12,7 +12,7 @@ import { guide, guideSays, guideLine, guideOn, statusModel, statusLine, andonInt
 import { dueSignal } from '../core/course.js';
 import { introFilm } from './film.js';
 import { introSeen } from '../core/course.js';
-import { MODULES, placeOf, hasBank, isRetiring } from '../content/courses/index.js';
+import { MODULES, placeOf, hasBank, isRetiring, ALL_SUBJECTS } from '../content/courses/index.js';
 
 const CHECK_PATH = '<path class="seal-check" d="M7.5 12.5 10.5 15.5 16.5 9" />';
 
@@ -373,9 +373,9 @@ export function dueFor(app, subject) {
   const course = (sub) => dueSignal(app.state, sub, app.lang, app.today());
   const prompts = () => (typeof app.dueReviews === 'function' ? app.dueReviews().length : 0);
   const speak = () => prompts() + course('speak');
-  if (subject === 'eng' || subject === 'pm' || subject === 'perf') return course(subject);
   if (subject === 'speak') return speak();
-  return course('eng') + course('pm') + course('perf') + speak();
+  if (ALL_SUBJECTS.includes(subject)) return course(subject);
+  return ALL_SUBJECTS.filter((s) => s !== 'speak').reduce((n, s) => n + course(s), 0) + speak();
 }
 
 // What Ken shows with a module's intro, from the state alone (pure): idle

@@ -284,4 +284,40 @@ export default {
     en: ['At work you often rely on numbers that other people write down, such as stoppages, delivery dates or audit scores. When an engineer asks whether such a number is right, you want to have a good answer. So here you learn how these numbers come about, how to check them and what they do and do not say.',
       'In Collecting data you choose what to record and how a team keeps it up. Can you trust the number? is about errors and how much they matter. With Where does the number come from? you follow the path from the floor to the board. The closing topic, What one number hides, shows what an average or a total leaves out.'],
   },
+  'world.how': {
+    nl: ['Vuur, weer, je eigen lichaam en de telefoon in je zak gebruik je elke dag. Deze module laat zien hoe ze werken, zodat je een verklaring kunt geven en een vreemde bewering herkent.',
+      'Eerst Vuur en energie: wat iets laat branden en waar energie blijft. Dan Weer: waarom het regent en wat een verwachting zegt. Daarna Het lichaam: hoe je energie krijgt en herstelt. Tot slot Chips, internet en AI: wat er gebeurt als je een pagina opent.'],
+    en: ['You use fire, weather, your own body and the phone in your pocket every day. This module shows how they work, so you can explain them and spot a strange claim.',
+      'First Fire and energy: what makes something burn and where energy goes. Then Weather: why it rains and what a forecast says. Next The body: how you get energy and recover. Last Chips, the internet and AI: what happens when you open a page.'],
+  },
+  'world.earth': {
+    nl: ['Veel nieuws wordt pas duidelijk als je weet waar iets ligt. Deze module gaat over de kaart en over wat de ligging van een land met klimaat, spullen en mensen te maken heeft.',
+      'Eerst De kaart: werelddelen, zeeën en de smalle doorgangen. Dan Klimaat: waarom het ergens warm is en wat er verandert. Daarna Grondstoffen en water: waar olie, metalen en voedsel vandaan komen. Tot slot Mensen en steden: hoe bevolkingen groeien, vergrijzen en verhuizen.'],
+    en: ['Much news only makes sense once you know where something is. This module is about the map and about what the place of a country has to do with climate, goods and people.',
+      'First The map: continents, seas and the narrow passages. Then Climate: why a place is warm and what is changing. Next Resources and water: where oil, metals and food come from. Last People and cities: how populations grow, age and move.'],
+  },
+  'world.history': {
+    nl: ['Grenzen, talen en bondgenootschappen van nu zijn ergens begonnen. Deze module volgt een paar grote keerpunten, zodat je begrijpt waarom landen elkaar zien zoals ze doen.',
+      'Eerst Van boeren tot rijken: hoe mensen gingen samenleven in staten. Dan Handel en kolonies: hoe werelddelen met elkaar verbonden raakten. Daarna De industriële revolutie: waarom sommige landen rijk werden. Tot slot De twintigste eeuw: oorlogen en de weg naar Europa.'],
+    en: ['The borders, languages and alliances of today started somewhere. This module follows a few big turning points, so you understand why countries see each other the way they do.',
+      'First From farmers to empires: how people came to live together in states. Then Trade and colonies: how continents became linked. Next The Industrial Revolution: why some countries grew rich. Last The twentieth century: wars and the road to Europe.'],
+  },
+  'world.money': {
+    nl: ['De rente gaat omhoog, de boodschappen worden duurder en iemand begint over invoerheffingen. Deze module legt uit wat erachter zit, zodat je kunt meepraten en een goede vraag kunt stellen.',
+      'Eerst Geld en inflatie: waarom prijzen stijgen en wie daaraan kan draaien. Dan Rente, schuld en de staat: lenen door mensen en overheden. Daarna Groei en werk: wat de cijfers over de economie zeggen. Tot slot Handel: waarom landen ruilen en wat een heffing doet.'],
+    en: ['Interest rates go up, groceries get dearer and someone starts about tariffs. This module explains what lies behind it, so you can join in and ask a good question.',
+      'First Money and inflation: why prices rise and who can steer them. Then Interest, debt and the state: borrowing by people and governments. Next Growth and work: what the numbers on the economy say. Last Trade: why countries exchange goods and what a tariff does.'],
+  },
+  'world.power': {
+    nl: ['Een wet, een richtlijn of een veto: iemand beslist, en dat raakt ook het werk van je klant. Deze module laat zien wie dat is en hoe zo\'n besluit tot stand komt, zonder partij te kiezen.',
+      'Eerst Nederland bestuurd: Kamer, kabinet en coalitie. Dan De Europese Unie: wie daar wat doet en hoe een regel de fabriek bereikt. Daarna Staatsvormen en verkiezingen: hoe landen hun leiders kiezen. Tot slot Internationale orde en conflict: waar de VN en de NAVO voor zijn.'],
+    en: ['A law, a directive or a veto: someone decides, and it reaches your client\'s work too. This module shows who that is and how such a decision comes about, without taking sides.',
+      'First Governing the Netherlands: parliament, cabinet and coalition. Then The European Union: who does what there and how a rule reaches the factory. Next Forms of government and elections: how countries pick leaders. Last World order and conflict: what the UN and NATO are for.'],
+  },
+  'world.business': {
+    nl: ['Elke klant moet geld verdienen en heeft eigenaren, leveranciers en concurrenten. Deze module geeft het beeld om te begrijpen waarom een bedrijf doet wat het doet.',
+      'Eerst Hoe een bedrijf verdient: omzet, kosten en marge. Dan Eigendom en de beurs: wie de baas is en waarom een koers beweegt. Daarna Ketens en grote spelers: de weg van grondstof tot winkel. Tot slot Markten en prijzen: hoe vraag, aanbod en regels de prijs bepalen.'],
+    en: ['Every client has to make money and has owners, suppliers and competitors. This module gives the picture to understand why a company does what it does.',
+      'First How a company makes money: revenue, costs and margin. Then Ownership and the stock market: who is in charge and why a price moves. Next Supply chains and big players: from raw material to shop. Last Markets and prices: how demand, supply and rules set a price.'],
+  },
 };

@@ -6,8 +6,15 @@
 import { BANKS } from './banklist.js';
 import { flatLesson, partIdsOf } from '../../core/micro.js';
 
-export const SUBJECTS = ['eng', 'pm', 'speak', 'perf'];
-export const TRACKS = { eng: ['basics', 'discrete', 'grid', 'it'], pm: ['project', 'agile'], speak: ['core', 'use', 'pressure'], perf: ['direction', 'data', 'people'] };
+// The one list of subjects. ALL_SUBJECTS: every subject the app knows (storage, sync, titles, content checks),
+// in storage order. SUBJECT_BAR: the subjects on screen, in the order of the subject bar, the start screen and
+// the welcome and tour lists. World knowledge opens by adding 'world' here, and nowhere else.
+export const ALL_SUBJECTS = ['eng', 'pm', 'speak', 'perf', 'world'];
+export const SUBJECT_BAR = ['speak', 'eng', 'pm', 'perf'];
+// Subjects whose title is also kept in courses.<subject>.title: an app from before the subject cleans them out of
+// state.titles, but carries the course record through a sync.
+export const TITLE_IN_COURSE = ['perf', 'world'];
+export const TRACKS = { eng: ['basics', 'discrete', 'grid', 'it'], pm: ['project', 'agile'], speak: ['core', 'use', 'pressure'], perf: ['direction', 'data', 'people'], world: ['planet', 'society'] };
 
 export const MODULES = [
   { id: 'eng.flow', subject: 'eng', track: 'basics', level: 1, title: { en: 'Capacity and flow', nl: 'Capaciteit en flow' }, blurb: { en: 'Takt, bottlenecks, OEE: how much a line can make and why it doesn’t.', nl: 'Takt, bottlenecks, OEE: hoeveel een lijn kan maken en waarom dat niet lukt.' },
@@ -587,6 +594,55 @@ export const MODULES = [
       { id: 'hold', title: { en: 'Agreements and holding people to them', nl: 'Afspraken en aanspreken' } },
     ],
     topics: [], lessons: [], questions: {} },
+  // World knowledge (design 2026-12-18): six modules, all still to come. Topics of history are a proposal.
+  { id: 'world.how', subject: 'world', track: 'planet', level: 1, coming: true, title: { en: 'How things work', nl: 'Hoe dingen werken' }, blurb: { en: 'Fire, weather, the body and chips: how the things around you work and how to judge a claim about them.', nl: 'Vuur, weer, het lichaam en chips: hoe de dingen om je heen werken en hoe je een bewering erover beoordeelt.' },
+    comingTopics: [
+      { id: 'fire', title: { en: 'Fire and energy', nl: 'Vuur en energie' } },
+      { id: 'weather', title: { en: 'Weather', nl: 'Weer' } },
+      { id: 'body', title: { en: 'The body', nl: 'Het lichaam' } },
+      { id: 'chips', title: { en: 'Chips, the internet and AI', nl: 'Chips, internet en AI' } },
+    ],
+    topics: [], lessons: [], questions: {} },
+  { id: 'world.earth', subject: 'world', track: 'planet', level: 1, coming: true, title: { en: 'Earth and map', nl: 'Aarde en kaart' }, blurb: { en: 'The map, the climate, resources and people: where things are and why that matters.', nl: 'De kaart, het klimaat, grondstoffen en mensen: waar dingen liggen en waarom dat uitmaakt.' },
+    comingTopics: [
+      { id: 'map', title: { en: 'The map', nl: 'De kaart' } },
+      { id: 'climate', title: { en: 'Climate', nl: 'Klimaat' } },
+      { id: 'resources', title: { en: 'Resources and water', nl: 'Grondstoffen en water' } },
+      { id: 'people', title: { en: 'People and cities', nl: 'Mensen en steden' } },
+    ],
+    topics: [], lessons: [], questions: {} },
+  { id: 'world.history', subject: 'world', track: 'planet', level: 2, coming: true, title: { en: 'How we got here', nl: 'Hoe we hier kwamen' }, blurb: { en: 'The turning points that shaped the world of today, from the first empires to a united Europe.', nl: 'De keerpunten die de wereld van nu vormden, van de eerste rijken tot het verenigde Europa.' },
+    comingTopics: [
+      { id: 'early', title: { en: 'From farmers to empires', nl: 'Van boeren tot rijken' } },
+      { id: 'exchange', title: { en: 'Trade and colonies', nl: 'Handel en kolonies' } },
+      { id: 'industry', title: { en: 'The Industrial Revolution', nl: 'De industriële revolutie' } },
+      { id: 'century', title: { en: 'The twentieth century', nl: 'De twintigste eeuw' } },
+    ],
+    topics: [], lessons: [], questions: {} },
+  { id: 'world.money', subject: 'world', track: 'society', level: 1, coming: true, title: { en: 'Money and the economy', nl: 'Geld en economie' }, blurb: { en: 'Inflation, interest, growth and trade: what lies behind the economic news.', nl: 'Inflatie, rente, groei en handel: wat er achter het economische nieuws zit.' },
+    comingTopics: [
+      { id: 'inflation', title: { en: 'Money and inflation', nl: 'Geld en inflatie' } },
+      { id: 'debt', title: { en: 'Interest, debt and the state', nl: 'Rente, schuld en de staat' } },
+      { id: 'growth', title: { en: 'Growth and work', nl: 'Groei en werk' } },
+      { id: 'trade', title: { en: 'Trade', nl: 'Handel' } },
+    ],
+    topics: [], lessons: [], questions: {} },
+  { id: 'world.power', subject: 'world', track: 'society', level: 2, coming: true, title: { en: 'Power and politics', nl: 'Macht en politiek' }, blurb: { en: 'Who decides in the Netherlands, in Europe and in the world, and by which rules.', nl: 'Wie beslist in Nederland, in Europa en in de wereld, en volgens welke regels.' },
+    comingTopics: [
+      { id: 'netherlands', title: { en: 'Governing the Netherlands', nl: 'Nederland bestuurd' } },
+      { id: 'eu', title: { en: 'The European Union', nl: 'De Europese Unie' } },
+      { id: 'systems', title: { en: 'Forms of government and elections', nl: 'Staatsvormen en verkiezingen' } },
+      { id: 'order', title: { en: 'World order and conflict', nl: 'Internationale orde en conflict' } },
+    ],
+    topics: [], lessons: [], questions: {} },
+  { id: 'world.business', subject: 'world', track: 'society', level: 2, coming: true, title: { en: 'Companies and markets', nl: 'Bedrijven en markten' }, blurb: { en: 'How a company makes money, who owns it and how markets and supply chains work.', nl: 'Hoe een bedrijf verdient, wie de eigenaar is en hoe markten en ketens werken.' },
+    comingTopics: [
+      { id: 'earns', title: { en: 'How a company makes money', nl: 'Hoe een bedrijf verdient' } },
+      { id: 'ownership', title: { en: 'Ownership and the stock market', nl: 'Eigendom en de beurs' } },
+      { id: 'chains', title: { en: 'Supply chains and big players', nl: 'Ketens en grote spelers' } },
+      { id: 'markets', title: { en: 'Markets and prices', nl: 'Markten en prijzen' } },
+    ],
+    topics: [], lessons: [], questions: {} },
 ];
 
 // Speaking pilot: a module with `coming: true` has no lessons yet (a place on the map, nothing to open);
@@ -676,11 +732,20 @@ export const FIELDS = [
     title: { en: 'People and rhythm', nl: 'Mensen en ritme' },
     blurb: { en: 'The meetings, the behaviour and the conversations that decide what happens to a number.', nl: 'De overleggen, het gedrag en de gesprekken die bepalen wat er met een cijfer gebeurt.' },
     modules: ['perf.rhythm', 'perf.behaviour', 'perf.conversation'] },
+  { id: 'world.field.works', subject: 'world',
+    title: { en: 'How the world works', nl: 'Hoe de wereld werkt' },
+    blurb: { en: 'How everyday things work, where things are and how the world got to where it is.', nl: 'Hoe alledaagse dingen werken, waar alles ligt en hoe de wereld geworden is wat ze is.' },
+    modules: ['world.how', 'world.earth', 'world.history'] },
+  { id: 'world.field.society', subject: 'world',
+    title: { en: 'Money, power and business', nl: 'Geld, macht en bedrijven' },
+    blurb: { en: 'The economy, politics and companies behind the talk at work and the news.', nl: 'De economie, de politiek en de bedrijven achter de gesprekken op het werk en het nieuws.' },
+    modules: ['world.money', 'world.power', 'world.business'] },
 ];
 export const fieldOf = (moduleId, fields = FIELDS) => fields.find((f) => f.modules.includes(moduleId)) || null;
 
-// The subjects that have a course module, in SUBJECTS order. A subject without one is not drawn anywhere. Course modules only: Speaking is shown by its own rule (always).
-export const shownSubjects = (modules = MODULES) => SUBJECTS.filter((s) => modules.some((m) => m.subject === s));
+// The subjects on screen that have a course module, in storage order. A subject without one, or not on the bar,
+// is not drawn anywhere. Course modules only: Speaking is shown by its own rule (always).
+export const shownSubjects = (modules = MODULES, bar = SUBJECT_BAR) => ALL_SUBJECTS.filter((s) => bar.includes(s) && modules.some((m) => m.subject === s));
 
 // One module file per language; rejects when the file can't be loaded. A
 // browser remembers a failed import, so a retry asks for a fresh URL.
@@ -718,7 +783,7 @@ export async function loadPictures(moduleId, attempt = 0) {
 }
 
 export async function loadOpeners(subject, attempt = 0) {
-  if (!SUBJECTS.includes(subject)) throw new Error(`no openers for ${subject}`);
+  if (!ALL_SUBJECTS.includes(subject)) throw new Error(`no openers for ${subject}`);
   const mod = await import(`./openers.${subject}.js${attempt ? `?retry=${attempt}` : ''}`);
   return mod.default;
 }
