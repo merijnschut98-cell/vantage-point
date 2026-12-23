@@ -9,7 +9,7 @@ import { mergeStates, syncable } from '../src/core/sync.js';
 import { foldAliases, isLive } from '../src/core/idalias.js';
 import { ALIAS_WAVES, lessonAlias, slotTargets } from '../src/content/courses/aliases.js';
 import { mergeLesson, pickReview, sigOf } from '../src/core/joins.js';
-import { MODULES, moduleOf } from '../src/content/courses/index.js';
+import { MODULES, moduleOf, loadModule } from '../src/content/courses/index.js';
 import { scheduleCourseReview, dueCount, dueCourseQuestions } from '../src/core/coursereview.js';
 import { livePlansOf, courseSummary } from '../src/core/course.js';
 import { titleFor, newMedals } from '../src/core/flair.js';
@@ -228,4 +228,36 @@ test('the shipped waves: a moved lesson is due, planned, counted and titled once
     assert.equal(newMedals(s, 'perf').some(([id]) => id === b.module), false);
   }
   assert.ok(titleFor(s, 'pm', BEFORE.now) >= 0 && s.titles.pm.rank === BEFORE.state.titles.pm.rank);
+});
+
+test('wave 3: signals grows from four to eight questions and gets parts; what was done stays done', async () => {
+  const o = 'pm.perform.signals', n = 'perf.variation.signals';
+  const perfect = { passed: 1700000000000, perfect: 1700000000000, read: true };
+  const s = copy(BEFORE.state);
+  s.courses.pm.lessons[o] = { ...s.courses.pm.lessons[o], ...perfect };
+  s.courseReviews[`en|${o}#r0`] = { box: 5, due: '2027-03-01', lesson: o, subject: 'pm', lastSure: true };
+  const f = loadNow(s);
+  for (const k of ['passed', 'perfect', 'read']) assert.equal(f.courses.perf.lessons[n][k], s.courses.pm.lessons[o][k], k);
+  // the retyped slot r0 keeps its box and due day, in each language on its own
+  assert.equal(f.courseReviews[`en|${n}#r0`].box, 5);
+  assert.equal(f.courseReviews[`en|${n}#r0`].due, '2027-03-01');
+  assert.equal(f.courseReviews[`nl|${n}#r0`].due, s.courseReviews[`nl|${o}#r0`].due);
+  // every slot that carries a box asks a question the lesson has now, and each of the eight is there
+  const meta = MODULES.find((m) => m.id === 'perf.variation');
+  assert.equal(meta.questions[n], 8);
+  for (const lang of ['nl', 'en']) {
+    const lesson = (await loadModule('perf', 'perf.variation', lang)).lessons.find((l) => l.id === n);
+    assert.equal(lesson.recall.length, 8, lang);
+    assert.equal(lesson.recall[0].options.length, 4, `${lang}: r0 is a choice now`);
+    assert.deepEqual(lesson.parts.map((p) => p.id), ['two', 'limits', 'redday', 'redweek', 'target', 'redraw']);
+  }
+  const due = dueCourseQuestions(f.courseReviews, '2027-06-01', 'perf', 'nl').filter((q) => q.lessonId === n).map((q) => q.questionId).sort();
+  assert.deepEqual(due, [0, 1, 2, 3].map((r) => `${n}#r${r}`));
+});
+
+test('wave 3: a box already earned on the new id beats the old one (test 9)', () => {
+  const T = 'nl|perf.variation.signals#r2';
+  const earned = { box: 5, due: '2027-03-01', lesson: 'perf.variation.signals', subject: 'perf', lastSure: true };
+  const s = { ...copy(BEFORE.state), courseReviews: { ...copy(BEFORE.state.courseReviews), [T]: earned } };
+  assert.deepEqual(F(s).courseReviews[T], earned);
 });
