@@ -363,7 +363,7 @@ export default {
         '“Then we count three more weeks, as two calls say nothing yet.”',
       ],
       answer: '“Both calls changed the work, so this start is still doing something.”',
-      why: 'Whether a start does something shows in what happens after a call for help, not in the number alone. Here each call led to different work. Arranging a question turns it into a form.',
+      why: 'Whether a start does something shows in what happens after a call for help, not in the number alone. Here each call led to different work. Arranging a question beforehand is what makes it an empty form.',
     },
     {
       id: 'b24',

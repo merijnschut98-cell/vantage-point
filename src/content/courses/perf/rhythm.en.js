@@ -51,7 +51,7 @@ export default {
       "Other methods work with fixed moments too, such as the weekly 4DX session and the OKR check-in. Those are in Goals and targets (Running 4DX with one team and Writing a small OKR set)."
      ],
      "why": [
-      "With that sentence everyone knows where to take a question and who cuts the knot.",
+      "With that sentence everyone knows where to take a question and who makes the decision.",
       "When you meet those words at a client, you know they mean a fixed rhythm."
      ],
      "simpler": [
@@ -119,7 +119,7 @@ export default {
        "Quarterly review"
       ]
      ],
-     "why": "A sick colleague touches today. A cause that keeps returning is for the week. You look at a trend monthly and a big purchase quarterly."
+     "why": "A sick colleague affects today. A cause that keeps returning is for the week. You look at a trend monthly and a big purchase quarterly."
     },
     {
      "q": "In the daily start a fitter asks: “Should we start working with a second shift next year?” What do you say?",
@@ -609,9 +609,9 @@ export default {
      ],
      "example": {
       "kind": "faded",
-      "text": "Made-up example. A maintenance crew’s action list has twelve open actions. The crew has eight hours a week together. Five of them:\n1. The instruction for replacing filters is up. Stoppages from blocked filters have not been checked.\n2. A new warehouse layout, with building work and dozens of hours, has been open for three months.\n3. A new sticker for a tap that has since been removed.\n4. Weekly greasing, brought in after three breakages. The breakages just go on.\n5. A spare pump has been ordered and arrives in two weeks.\nThe other seven are small or double.",
+      "text": "Made-up example. A maintenance crew’s action list has twelve open actions. The crew has eight hours a week together. Five of them:\n1. The instruction for replacing filters is up. Stoppages from blocked filters have not been checked.\n2. A new warehouse layout, with building work and dozens of hours, has been open for three months.\n3. A new sticker for a tap that has since been removed.\n4. Weekly greasing, brought in after three breakages. The breakages just go on.\n5. A spare pump has been ordered and arrives in two weeks.\nThe other seven are small or duplicates.",
       "ask": "What do you do with the first five, and what with the other seven?",
-      "reveal": "1: the instruction is done, whether it worked you do not know yet: add the stoppages and a date. 2: hand over to a project. 3: drop, the tap is gone. 4: renew: greasing does not help, find the cause. 5: keep, with the delivery date. The seven: merge the doubles and count whether the rest fits in eight hours a week."
+      "reveal": "1: the instruction is done, whether it worked you do not know yet: add the stoppages and a date. 2: hand over to a project. 3: drop, the tap is gone. 4: renew: greasing does not help, find the cause. 5: keep, with the delivery date. The seven: merge the duplicates and count whether the rest fits in eight hours a week."
      },
      "ask": [
       "r4"
@@ -1612,7 +1612,7 @@ export default {
       "Both patterns are rules of thumb from practice, not proven by research. See them as a reason to go and look, not as a verdict on the team or the leader."
      ],
      "why": [
-      "If every small thing goes upwards, the work waits for answers and the manager fills up.",
+      "If every small thing goes upwards, the work waits for answers and the manager’s desk fills up.",
       "A full or empty board can also have an ordinary cause, such as a quiet period or one broken machine."
      ],
      "simpler": [
@@ -1835,7 +1835,7 @@ export default {
       "Afterwards a condition sounds like obstruction. Beforehand it is an agreement that you can both check."
      ],
      "simpler": [
-      "Think of a child that wants a second pet. First it looks after the first for a month. Then everyone knows what it takes and whether it is meant.",
+      "Think of a child that wants a second pet. First it looks after the first for a month. Then everyone knows what it takes and whether the child is serious.",
       "Think of a trial period. You agree beforehand when you look back and at what, so that nobody later says the rules changed."
      ],
      "ask": [
@@ -1854,7 +1854,7 @@ export default {
       "A successful second start makes the third easier. A failed one makes every next one suspect."
      ],
      "simpler": [
-      "Think of having a new recipe tried out. You ask a friend who likes cooking and has time, not the one already saying it will be nothing.",
+      "Think of having a new recipe tried out. You ask a friend who likes cooking and has time, not the one already saying it will come to nothing.",
       "Think of learning to swim. You do not start in a rough sea, because after a bad first time nobody wants to go in again."
      ],
      "ask": [
@@ -2328,7 +2328,7 @@ export default {
    "pre": [
     {
      "q": "What is a bowling chart, in a monthly performance review?",
-     "hint": "The name comes from the score sheet in bowling. What can you follow on such a sheet during a game?",
+     "hint": "In bowling you fill in the sheet all game long, turn by turn. What would a company want to track that way?",
      "options": [
       "A league table that ranks the teams on their monthly scores",
       "A Pareto chart of the year’s biggest losses, largest first",

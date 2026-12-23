@@ -574,7 +574,7 @@ export default {
           id: 'rhythm',
           title: 'Een pagina zonder ritme',
           teach: [
-            'Een pagina die je in januari schrijft en in december opent, is een poster. Spreek vooraf af wanneer het dashboard wordt besproken, door wie en wat mag veranderen.\n\nWeeg daarna hoe een rood cijfer wordt ontvangen. Levert het verwijten op, dan kunnen mensen leren groen te melden. Hoe je zulke overleggen op elkaar laat aansluiten, staat in de les Een ritme dat blijft draaien van de module Ritme en overleg.',
+            'Een pagina die je in januari schrijft en in december opent, is een poster. Spreek vooraf af wanneer het dashboard wordt besproken, door wie en wat mag veranderen.\n\nWeeg daarna hoe een rood cijfer wordt ontvangen. Levert het verwijten op, dan kunnen mensen leren groen te melden. Hoe je dit overleg laat aansluiten op de andere, staat in de les Een ritme dat blijft draaien van de module Ritme en overleg.',
           ],
           why: [
             'Goal-setting onderzoek noemt terugkoppeling als voorwaarde. Zonder evaluatie is die er nauwelijks, en kun je niet bijsturen zolang het ertoe doet.',

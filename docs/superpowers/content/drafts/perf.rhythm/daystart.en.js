@@ -424,7 +424,7 @@ export default {
             'Both patterns are rules of thumb from practice, not proven by research. See them as a reason to go and look, not as a verdict on the team or the leader.',
           ],
           why: [
-            'If every small thing goes upwards, the work waits for answers and the manager fills up.',
+            'If every small thing goes upwards, the work waits for answers and the manager’s desk fills up.',
             'A full or empty board can also have an ordinary cause, such as a quiet period or one broken machine.',
           ],
           simpler: [
@@ -572,7 +572,7 @@ export default {
             'Afterwards a condition sounds like obstruction. Beforehand it is an agreement that you can both check.',
           ],
           simpler: [
-            'Think of a child that wants a second pet. First it looks after the first for a month. Then everyone knows what it takes and whether it is meant.',
+            'Think of a child that wants a second pet. First it looks after the first for a month. Then everyone knows what it takes and whether the child is serious.',
             'Think of a trial period. You agree beforehand when you look back and at what, so that nobody later says the rules changed.',
           ],
           ask: ['r0'],
@@ -589,7 +589,7 @@ export default {
             'A successful second start makes the third easier. A failed one makes every next one suspect.',
           ],
           simpler: [
-            'Think of having a new recipe tried out. You ask a friend who likes cooking and has time, not the one already saying it will be nothing.',
+            'Think of having a new recipe tried out. You ask a friend who likes cooking and has time, not the one already saying it will come to nothing.',
             'Think of learning to swim. You do not start in a rough sea, because after a bad first time nobody wants to go in again.',
           ],
           ask: ['r1'],
