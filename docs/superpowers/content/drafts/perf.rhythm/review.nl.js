@@ -165,7 +165,7 @@ export default {
       sayIt: 'Leg in 60 seconden uit waarom een fabriek naast de week ook een maandreview nodig heeft, en hoe je een rij leest.',
       terms: [
         { term: 'Maandreview', def: 'Het maandelijkse overleg van de plantmanager over de trend van de cijfers en over mensen en geld.' },
-        { term: 'Rood jaar', def: 'Een jaar waarin het totaal sinds januari het plan niet haalt.' },
+        { term: 'Plantmanager', def: 'De leidinggevende van de hele fabriek, boven de afdelingshoofden.' },
       ],
     },
     {

@@ -188,10 +188,10 @@ export default {
       options: [
         '“Boss, Sanne and I got the leaflets finished together yesterday.”',
         '“Sanne and I just want to tell you that the cutter jammed again.”',
-        '“Sanne, you are waiting for paper. I have a spare pallet, want it?”',
+        '“Sanne, you are waiting for paper. I have a spare pallet, take it.”',
         '“Sanne is doing the posters today, as you asked us to last week.”',
       ],
-      answer: '“Sanne, you are waiting for paper. I have a spare pallet, want it?”',
+      answer: '“Sanne, you are waiting for paper. I have a spare pallet, take it.”',
       why: 'Speaking to a colleague about what they need is talking with the team about the work. Telling the boss what got finished or went wrong is still a round for the boss, however short.',
     },
     {

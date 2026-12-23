@@ -165,7 +165,7 @@ export default {
       sayIt: 'Explain in 60 seconds why a plant needs a monthly review next to the weekly meeting, and how you read a row.',
       terms: [
         { term: 'Monthly review', def: 'The plant manager’s monthly meeting on the trend of the figures and on people and money.' },
-        { term: 'Red year', def: 'A year in which the total since January does not meet the plan.' },
+        { term: 'Plant manager', def: 'The person in charge of the whole plant, above the department heads.' },
       ],
     },
     {

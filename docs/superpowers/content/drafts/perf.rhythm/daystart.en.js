@@ -365,7 +365,7 @@ export default {
           id: 'ways',
           title: 'Four ways out',
           teach: [
-            'Quickly pick one of four:\n• Fix it now: small, known and safe to do. One person sees to it at once, the start carries on.\n• Afterwards, with two: digging in or more work, which the team can do itself.\n• One level up: another department is needed, or someone higher decides.\n• Leave it: not worth it, say why.\n\nGoing up a level is called escalating. The rule for it is in Land (Tiered meetings and escalation).\n\nThese four ways come from practice; research has not tested them.',
+            'Quickly pick one of four:\n• Fix it now: small, known and safe to do. One person sees to it at once, the start carries on.\n• Afterwards, with two: digging in or more work, which the team can do itself.\n• One level up: another department is needed, or someone higher decides.\n• Leave it: not worth it, say why.\n\nGoing up a level is called escalation. The rule for it is in Land (Tiered meetings and escalation).\n\nThese four ways come from practice; research has not tested them.',
             'Ask the questions in a fixed order.\n• Can someone get hurt? Yes: make it safe first, then go on. No: next question.\n• Someone from outside needed? Yes: one level up. No: next question.\n• Small and known? Yes: fix it now. No: next question.\n• Worth the effort? Yes: afterwards, with two. No: leave it.\n\nSomeone from outside is also needed when the team may not decide on it. Never leave a safety report lying.',
           ],
           why: [
@@ -615,7 +615,7 @@ export default {
           id: 'ritual',
           title: 'A daily start for show',
           teach: [
-            'A daily start can carry on without doing anything any more. You recognise such a daily start for show like this:\n• nobody asks for help;\n• everyone says “nothing to report”;\n• afterwards nothing changes: no action, no other plan.',
+            'A daily start can carry on without doing anything any more. You can tell a daily start for show by this:\n• nobody asks for help;\n• everyone says “nothing to report”;\n• afterwards nothing changes: no action, no other plan.',
             'One quiet morning says nothing. Watch for a few weeks and count: how often did someone ask for help, and what happened then?\n\nTell the manager what you see, without blaming anyone. Copy this team and you copy the empty form too.',
           ],
           why: [
