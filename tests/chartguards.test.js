@@ -1,7 +1,6 @@
 // Guards of the chart questions that the other two files leave open.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { installFakeDom } from './fixtures/fakedom.js';
 import { CHARTS } from './fixtures/charts.js';
 import { meta, lessons, bankEn, bankNl, blueprint } from './fixtures/bank/tiny.js';
@@ -9,11 +8,14 @@ import { translator } from '../src/i18n.js';
 import { defaultState } from '../src/core/storage.js';
 import { checkChartQuestion, withCharts } from '../src/core/chart.js';
 import { checkModulePictures, checkQuestion } from '../src/content/courses/validate.js';
-import { checkBank, checkModuleBank } from '../src/content/courses/validatebank.js';
+import { bankProblems, checkBank, checkModuleBank } from '../src/content/courses/validatebank.js';
+import { MODULES, loadPictures, normaliseModule } from '../src/content/courses/index.js';
+import { LESSON_ID, sampleModule } from './fixtures/micro-sample.js';
 import { buildGenRequest } from '../src/core/testgen.js';
 
 installFakeDom();
 const { renderFlashQuiz } = await import('../src/ui/flashquiz.js');
+const { renderLesson } = await import('../src/ui/lesson.js');
 const pictures = { 'm.x.cut': CHARTS.mislead, 'm.x.fore': CHARTS.fore, 'm.x.table': { kind: 'table' } };
 const q = { q: 'x', why: 'w', options: ['a1', 'b1', 'c1', 'd1'], answer: 'a1', chart: 'm.x.cut' };
 const errs = (x, lang = 'en', pics = pictures) => { const out = []; checkChartQuestion(x, pics, lang, 'q', out); return out; };
@@ -43,7 +45,6 @@ test('the bank check looks at both languages, at the charts of practice question
   assert.equal(checkBank(en, nl, blueprint, meta, ls, pictures).errors.filter((e) => e.includes('which the lesson shows')).length, 2);
   const r = await checkModuleBank(meta, async (w) => ({ en, nl, blueprint })[w], async (l) => lessons[l], pictures);
   assert.deepEqual(r.errors, []);
-  assert.match(readFileSync(new URL('../src/content/courses/validatebank.js', import.meta.url), 'utf8'), /\? await loadPictures\(meta\.id\) : null\)/);
 });
 test('a chart item is not an example for the model', () => {
   const [en] = banks('m.x.cut');
@@ -63,6 +64,28 @@ test('the card: letters of a select-all stay in order in the series, and the bac
   await new Promise((r) => setTimeout(r, 500));
   assert.ok(box.querySelector('.fc-back .chart-again'));
 });
-test('a lesson with a chart only in a question loads the picture file', () => {
-  assert.match(readFileSync(new URL('../src/ui/lesson.js', import.meta.url), 'utf8'), /\(lesson\.practice \|\| \[\]\)\.some\(hasChart\) \? loadPictures\(/);
+test('the bank command reads the picture file of the module', async () => {
+  const id = 'eng.power';
+  const pics = await loadPictures(id);
+  const files = await Promise.all(['en', 'nl'].map(async (l) => (await import(`../src/content/courses/banks/${id}.${l}.js`)).default));
+  const items = files.map((f) => f.items.find((x) => !x.kind || x.kind === 'mc'));
+  pics[`${id}.guard`] = CHARTS.mislead;
+  for (const x of items) x.chart = `${id}.guard`;
+  try {
+    assert.deepEqual((await bankProblems(MODULES.find((m) => m.id === id))).filter((e) => e.includes('is not a chart in the module')), []);
+  } finally { delete pics[`${id}.guard`]; for (const x of items) delete x.chart; }
+});
+test('a lesson with a chart only in a question loads the picture file', async () => {
+  const id = 'eng.power';
+  const pics = await loadPictures(id);
+  pics[`${id}.guard`] = CHARTS.fore;
+  const mod = normaliseModule(sampleModule('nl', (l) => { delete l.pre; l.practice[0].chart = `${id}.guard`; l.parts[0].ask = ['c0']; }));
+  const app = { t: translator('nl'), lang: 'nl', state: defaultState(), navSeq: 1, today: () => '2026-12-22', go() {}, setSubject() {}, setState(s) { this.state = s; }, openModule: async () => mod, openModuleTerms: async () => mod, startSayIt() {} };
+  const root = document.createElement('div');
+  const stop = renderLesson(app, { subject: 'eng', moduleId: id, lessonId: LESSON_ID }, root);
+  try {
+    await new Promise((r) => setTimeout(r, 50));
+    for (let i = 0; i < 6 && !root.querySelector('.quiz-card'); i += 1) [...root.querySelectorAll('.btn-primary')].at(-1).click();
+    assert.ok(root.querySelector('.quiz-card svg.chart-svg'), 'the question is asked, with its chart');
+  } finally { delete pics[`${id}.guard`]; if (typeof stop === 'function') stop(); }
 });
