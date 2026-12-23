@@ -7,9 +7,9 @@ export default {
     kind: 'table',
     head: [L('Row', 'Rij'), L('Status', 'Stand'), L('Action', 'Actie')],
     rows: [
-      [L('Safety', 'Veiligheid'), L('0, plan 0, level', '0, plan 0, gelijk'), L('none', 'geen')],
-      [L('Quality', 'Kwaliteit'), L('5, plan 2, red, rising', '5, plan 2, rood, loopt op'), L('die shifted', 'matrijs verschoven')],
-      [L('Delivery', 'Levering'), L('46, plan 50, red, level', '46, plan 50, rood, gelijk'), L('steel late', 'staal te laat')],
+      [L('Safety', 'Veiligheid'), L('0, plan 0, steady', '0, plan 0, blijft gelijk'), L('none', 'geen')],
+      [L('Quality', 'Kwaliteit'), L('5, plan 2, red, rising', '5, plan 2, rood, loopt op'), L('Ali resets it at 10:00', 'Ali stelt om 10:00 af')],
+      [L('Delivery', 'Levering'), L('46, plan 50, red, steady', '46, plan 50, rood, blijft gelijk'), L('Noor calls at 9:00', 'Noor belt om 9:00')],
       [L('Cost', 'Kosten'), L('4, plan 6, falling', '4, plan 6, daalt'), L('none', 'geen')],
     ],
   },
@@ -18,7 +18,7 @@ export default {
     kind: 'table',
     head: [L('Hour', 'Uur'), L('plan and actual', 'plan en werkelijk'), L('Reason', 'Reden')],
     rows: [
-      [L('7–8'), L('40 and 38', '40 en 38'), L('die changed', 'mal gewisseld')],
+      [L('7–8'), L('40 and 38', '40 en 38'), L('jig changed', 'mal gewisseld')],
       [L('8–9'), L('40 and 29', '40 en 29'), L('waiting for housings', 'wachten op behuizingen')],
       [L('9–10'), L('30 and 27', '30 en 27'), L('started at 9:05', 'pas om 9:05 gestart')],
     ],
@@ -41,8 +41,8 @@ export default {
     series: [{ look: 'solid', label: L('on time', 'op tijd'), values: [82, 83, 84, 86, 88, 89] }],
     refs: [{ role: 'target', at: 90, label: L('target', 'doel') }],
     panels: [
-      { title: L('Topic: on time per month', 'Onderwerp: op tijd per maand') },
-      { title: L('Message: 82 to 89, target 90', 'Boodschap: 82 naar 89, doel 90') },
+      { title: L('Connections on time per month', 'Aansluitingen op tijd per maand') },
+      { title: L('On time up from 82 to 89 percent, target 90', 'Op tijd van 82 naar 89 procent, doel 90') },
     ],
   },
 };
