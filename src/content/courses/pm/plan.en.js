@@ -2111,7 +2111,7 @@ export default {
           title: 'Why we estimate too low',
           teach: [
             'In a 1994 study by Buehler, Griffin and Ross, students thought they would finish their thesis in about 34 days; on average it took 56. Kahneman and Tversky gave that tendency a name in 1979: the planning fallacy, underestimating time by assuming the best case.',
-            'People picture the work running smoothly and forget waiting for others and their ordinary job. A remedy: ask how long comparable jobs really took, not how long this one should take.',
+            'People picture the work running smoothly and forget waiting for others and their ordinary job. A remedy: ask how long comparable jobs really took, not how long this one should take. The best-known example stands in Sydney. The Opera House was due in early 1963 for about 7 million Australian dollars. It opened in October 1973, having cost 102 million.',
           ],
           why: [
             'When estimating you picture the work as a smooth story. Waiting, breakdowns and other tasks are not part of that story, so they are missing from your estimate.',
@@ -3185,7 +3185,7 @@ export default {
           id: 'alive',
           title: 'Keeping the list alive',
           teach: [
-            'Most registers die after the kick-off, the opening meeting. Keep yours alive: only the top five are discussed in each steering group (the managers who oversee the project), each with its owner saying what happened since.\n\nRisks that came true become issues: problems that are happening now and need handling, not watching. Add new risks as you hear them, often in the coffee machine conversation.',
+            'Most registers die after the kick-off, the opening meeting. Keep yours alive: only the top five are discussed in each steering group (the managers who oversee the project), each with its owner saying what happened since.\n\nRisks that came true become issues: problems that are happening now and need handling, not watching. Add new risks as you hear them, often in the coffee machine conversation. That machine sometimes holds a more up-to-date risk register than the project folder.',
           ],
           why: [
             'A list without a fixed moment to look at it quietly goes out of date. Discussing only five risks and their owners each time costs little time and keeps the list current.',
@@ -3407,7 +3407,7 @@ export default {
           title: 'The four letters of RACI',
           teach: [
             'At a cable manufacturer you improve the weekly production planning. Who does what, and who decides? RACI is a table of roles per deliverable, with four letters.\n\nResponsible: who does the work. Accountable: who owns the result and says “this is done”, exactly one person. Consulted: who gives input before, in a two-way talk. Informed: who hears after, one way.',
-            'Two names under A means nobody is accountable. A table with ten names that are all C means decisions will be slow.',
+            'Two names under A means nobody is accountable. A table with ten names that are all C means decisions will be slow. And if “the team” is under A? Try phoning “the team” on a Friday afternoon and see who picks up.',
           ],
           why: [
             'With work that touches several people, each assumes someone else decides whether it is done. Fixed letters per deliverable show who does it, who decides, who thinks along and who is told.',
