@@ -190,6 +190,7 @@ export default {
         },
         {
           q: 'Je WBS is klaar. Een teamlid zegt: “De toestemming van de ondernemingsraad moet ook geregeld worden, maar die staat nergens.” Wat zegt de 100%-regel hierover?',
+          hint: 'Loop na wat de boom moet dekken: alleen techniek, of al het werk dat nodig is?',
           options: [
             'Die toestemming hoort in de planning in plaats van in de boom, want de boom toont resultaten',
             'Die toestemming hoort als werkpakket onder een resultaat in de boom, anders doet niemand het',
@@ -1686,6 +1687,7 @@ export default {
         },
         {
           q: 'Je rekent het netwerk door en ziet dat activiteit F totale speling 0 heeft. De planner wil F toch een week later starten omdat de teamleider op vakantie is. Wat betekent dat voor het project?',
+          hint: 'Stel dat F een week later klaar is. Volg de keten tot het einde: wat gebeurt daar?',
           options: [
             'De einddatum blijft gelijk: speling 0 betekent dat F onafhankelijk is',
             'De einddatum blijft gelijk, tenzij F ook langer duurt dan gepland',
@@ -1946,6 +1948,7 @@ export default {
         },
         {
           q: 'Een softwareproject loopt twee maanden achter. De manager wil vier ontwikkelaars toevoegen om de datum te halen. Wat voorspelt de wet van Brooks?',
+          hint: 'Nieuwe mensen moeten iets leren en met anderen praten. Wie doet dat werk erbij?',
           options: [
             'Een kleiner effect dan verwacht, want de nieuwe mensen werken parallel',
             'Hetzelfde tempo, want de inwerktijd valt weg tegen hun extra uren',
@@ -1957,6 +1960,7 @@ export default {
         },
         {
           q: 'In de mijlpaaltrendanalyse stijgt de verwachte datum van “pilot live” vier rapportages achter elkaar met een week, terwijl het team elke week “groen” meldt. Wat betekent dat?',
+          hint: 'Eén punt zegt weinig. Wat vertelt een lijn die steeds omhooggaat over de komende weken?',
           options: [
             'Normaal: de datum beweegt mee met kleine, verwachte afwijkingen in het werk',
             'De basisplanning past zich aan, zodat de trend op de grafiek vlak blijft',
@@ -2364,7 +2368,7 @@ export default {
         },
         {
           term: 'Doorlooptijd',
-          def: 'Kalendertijd van start tot klaar, afhankelijk van hoeveel uur per week mensen hebben.',
+          def: 'Kalendertijd van start tot klaar. Bij een taak hangt die ook af van hoeveel uur per week mensen hebben.',
         },
         {
           term: 'Buffer',
@@ -3036,6 +3040,7 @@ export default {
         },
         {
           q: 'Een collega zegt: “De kritieke keten is gewoon het kritieke pad onder een andere naam.” Wat is hier het best tegenin te brengen?',
+          hint: 'Denk aan twee taken die niet van elkaar afhangen maar wel dezelfde persoon nodig hebben.',
           options: [
             'De keten houdt ook rekening met gedeelde mensen en machines, en werkt met één gedeelde buffer',
             'De keten bevat de taken die inhoudelijk van elkaar afhankelijk zijn',
@@ -3127,6 +3132,7 @@ export default {
       pre: [
         {
           q: 'Je start een project en wilt vroeg risico’s vinden. Een collega stelt een pre-mortem voor. Wat doe je in zo’n sessie?',
+          hint: 'Pre betekent vooraf, mortem verwijst naar de dood. Waar plaats je jezelf dan in gedachten?',
           options: [
             'Je kijkt met het team terug op wat er in het vorige project misging',
             'Je berekent het budget dat voor risico’s nodig is',
