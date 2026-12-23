@@ -112,6 +112,7 @@ export default {
           "why": "Seconden en sneller is niveau 1 en 2, dagen tot seconden is niveau 3, maanden tot dagen is niveau 4."
         },
         {
+          hint: 'Denk aan de grens tussen de fabriek en kantoor. Welke twee moeten daar iets aan elkaar doorgeven?',
           "q": "Waar gaat de ISA-95-norm vooral over?",
           "options": [
             "Hoe PLC’s van verschillende merken hetzelfde programma draaien",
@@ -310,6 +311,7 @@ export default {
           "why": "ISA-95 is een functiemodel; Purdue wordt vooral als netwerkarchitectuur gebruikt, met de DMZ op 3.5."
         },
         {
+          hint: 'De vraag gaat over de taak, niet over de plek. Wat doet een MES, ongeacht waar de server staat?',
           "q": "Een MES draait als dienst in de cloud. Op welk ISA-95-niveau hoort het functioneel?",
           "options": [
             "Niveau 5, omdat het in de cloud draait",
@@ -321,6 +323,7 @@ export default {
           "why": "Waar de server staat verandert de taak niet. In het netwerk staat het wel buiten de fabriek, en dat vraagt een veilige route."
         },
         {
+          hint: 'Niveau 3 is nog productie, niveau 4 al kantoor. Wat zet een beveiliger daar graag tussen?',
           "q": "Wat staat er in het Purdue-model op niveau 3.5?",
           "options": [
             "De sensoren en actuatoren aan de machines zelf",
@@ -731,6 +734,7 @@ export default {
           "why": "Alleen de besturing bij de machine haalt zulke reactietijden betrouwbaar. Een rondje naar de cloud kost al tientallen milliseconden, en de lijn kan wegvallen."
         },
         {
+          hint: 'Autonomie is op eigen benen staan. Wat zou bij de groep wegvallen, en wat wil je dan weten over de site?',
           "q": "Een groep verbindt alle fabrieken met één cloud. Wat betekent site-autonomie voor een fabriek in die groep?",
           "options": [
             "Hoe lang een site zonder centrale systemen draait",
@@ -942,6 +946,7 @@ export default {
           "why": "Het MES bewaart wat er echt op de vloer gebeurde: tijden, afkeur en batches. De stuklijst en de voorraad staan in het ERP."
         },
         {
+          hint: 'Denk aan een routebeschrijving voor het product door de fabriek. Wat moet daar allemaal in staan?',
           "q": "Wat zegt de routing van een product?",
           "options": [
             "Welke materialen er in het product gaan en hoeveel",
@@ -1146,6 +1151,7 @@ export default {
           "why": "De productieorder is het totaal van het ERP. Het MES knipt die in werkorders die passen bij lijnen, machines en diensten."
         },
         {
+          hint: 'Het ERP vroeg om iets te maken. Wat wil het daarna terughoren om de administratie bij te werken?',
           "q": "Wat gaat er volgens ISA-95 omhoog van MES naar ERP?",
           "options": [
             "De productieplanning met de orders voor deze week",
@@ -1168,6 +1174,7 @@ export default {
           "why": "Het recept gaat naar de PLC: temperaturen, snelheden en tijden. De materialen staan in de stuklijst."
         },
         {
+          hint: 'Niemand telt aan de lijn hoeveel granulaat er per dop verbruikt is. Toch moet de voorraad kloppen. Hoe zou het systeem dat oplossen?',
           "q": "Wat is backflush?",
           "options": [
             "Een order terugsturen naar het ERP als die niet past",
@@ -1585,6 +1592,7 @@ export default {
           "why": "Stamdata worden meestal in het ERP beheerd. Het MES krijgt een kopie; wijzigen in de kopie geeft twee waarheden."
         },
         {
+          hint: 'Vraag je af waar het ERP mee plant en boekt. Heeft het daarvoor elke dop apart nodig?',
           "q": "Op welke granulariteit wil het ERP meestal horen wat er gemaakt is?",
           "options": [
             "Per stuk, direct na de cyclus",
@@ -1775,6 +1783,7 @@ export default {
           "why": "Een deadband, compressie en report by exception bewaren alleen de waarden die ertoe doen. Een korter interval slaat meer op, en een kwaliteit voegt informatie toe in plaats van weg te halen."
         },
         {
+          hint: 'Een temperatuur die stil staat, trilt toch een beetje. Wat wil je met die kleine schommelingen niet hoeven doen?',
           "q": "Wat doet een deadband van 0,5 °C op een temperatuurtag?",
           "options": [
             "De temperatuur mag nooit meer dan 0,5 °C afwijken",
@@ -1968,6 +1977,7 @@ export default {
       "said": "Wat de integrator zegt: “Als de bouwer EUROMAP 77 levert, ben ik in een dag klaar. Met losse registers ben ik een week aan het puzzelen.”",
       "recall": [
         {
+          hint: 'Stel je een lijst voor met alleen getallen. Wat moet je nog weten voordat je er iets mee kunt?',
           "q": "Wat voegt het informatiemodel van OPC UA toe aan een lijst waarden?",
           "options": [
             "Een snellere verbinding dan gewoon Ethernet kan leveren",
@@ -1979,6 +1989,7 @@ export default {
           "why": "De client ziet niet alleen 213, maar “temperatuur zone 1 in °C” en waar die bij hoort."
         },
         {
+          hint: 'Een companion is een metgezel: iets extra’s naast de basisstandaard. Wat zou elke bouwer van hetzelfde soort machine graag gelijk hebben?',
           "q": "Wat is een companion specification?",
           "options": [
             "Een afgesproken informatiemodel voor één soort machine",
@@ -2001,6 +2012,7 @@ export default {
           "why": "Client en server herkennen elkaar met certificaten met een einddatum. Zet die einddatum in de onderhoudsplanning."
         },
         {
+          hint: 'Vergelijk elke minuut vragen of er post is met een bel aan de deur. Wat scheelt dat?',
           "q": "Wat is het voordeel van een abonnement boven polling?",
           "options": [
             "De client heeft dan geen certificaat of wachtwoord meer nodig",
@@ -2207,6 +2219,7 @@ export default {
           "why": "Een last will wordt bij de broker bewaard zodra het apparaat verbinding maakt, en verstuurd als het apparaat verdwijnt zonder af te melden."
         },
         {
+          hint: 'Een wildcard vult iets in dat je openlaat. Tel hoeveel stukken tussen de schuine strepen het plusje hier vervangt.',
           "q": "Een dashboard abonneert zich op fabriek/lijn1/+/status. Wat betekent de wildcard + in dat abonnement?",
           "options": [
             "Precies één laag van het topic",
@@ -2434,6 +2447,7 @@ export default {
           "why": "Als alles via één plek loopt, raakt een uitval of inbraak alles, dus de broker heeft redundantie en strakke toegangsregels nodig."
         },
         {
+          hint: 'Vraag jezelf af: welke organisatie zou dit hebben vastgelegd, met een nummer en een tekst? Ken je die?',
           "q": "Een leverancier noemt de unified namespace een standaard. Wat is de unified namespace formeel?",
           "options": [
             "Een officiële ISO-norm sinds 2016, net als MQTT zelf",
@@ -2445,6 +2459,7 @@ export default {
           "why": "De term is populair geworden via consultants en leveranciers; er is geen norm die dat vastlegt."
         },
         {
+          hint: 'Denk aan een scoreboard: daar lees je hoe het er op dit moment voor staat. Welke gegevens passen daarbij?',
           "q": "Een fabriek zet een unified namespace op. Welke gegevens passen daar het best in?",
           "options": [
             "De huidige toestand, zoals een machinestatus",
@@ -2647,6 +2662,7 @@ export default {
       "said": "Wat het hoofd automatisering zegt: “IT mag die pc patchen, maar pas als de bouwer de update heeft goedgekeurd. Dat staat nu op papier.”",
       "recall": [
         {
+          hint: 'Bij RACI is er per taak maar één persoon met de A. Wat is zijn rol als het misgaat?',
           "q": "Wat betekent de A in een RACI-tabel?",
           "options": [
             "Assistent: helpt bij de uitvoering",
@@ -2880,6 +2896,7 @@ export default {
           "why": "Een Windows-versie krijgt ongeveer tien jaar patches, terwijl de machine en haar PLC twintig jaar mee kunnen. Plan de stap voor de pc dus vroeg, samen met de bouwer."
         },
         {
+          hint: 'Niet elke update van de softwaremaker mag zomaar op een machine. Wie moet er eerst naar kijken, en wat doet die dan?',
           "q": "Wat is een vrijgegeven patch?",
           "options": [
             "Een update die gratis te downloaden is voor iedereen",
@@ -2902,6 +2919,7 @@ export default {
           "why": "Afschermen maakt het lek moeilijk bereikbaar. Een onbekende virusscanner kan de bedieningssoftware zelf verstoren."
         },
         {
+          hint: 'Denk aan een auto die niet meer nieuw te koop is. Wat kun je dan nog wel krijgen, en hoe lang?',
           "q": "Wat betekent fase-uit bij een PLC-serie?",
           "options": [
             "Geen verkoop meer, wel nog een tijd onderdelen",
@@ -3334,6 +3352,7 @@ export default {
           "why": "De asseteigenaar blijft eindverantwoordelijk, ook als leveranciers en integrators het werk doen."
         },
         {
+          hint: 'Vier afdelingen aan één tafel. Waar zouden ze het over eens moeten worden, en wat als ze het oneens blijven?',
           "q": "Een groep met meerdere fabrieken richt een OT-stuurgroep op. Wat is de belangrijkste taak van die stuurgroep?",
           "options": [
             "Samen standaarden vaststellen en knopen doorhakken",
