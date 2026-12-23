@@ -346,17 +346,15 @@ export default {
         lesson: 'perf.behaviour.bonusread',
         quote: 'Ask the people themselves: “What decides this number in an ordinary week?”'
       },
-      kind: 'best',
       q: 'A bakery pays the night crew a bonus if shops get their bread in time. A carrier delivers it. What is your best first step?',
       options: [
-        'Ask the manager whether the crew can steer the delivery time',
+        'Explain to the manager that the crew cannot steer the delivery time',
         'Suggest that the manager raises the sum as a stronger push',
         'Ask the carrier whether it wants to share in the bonus too',
         'Ask the bakers what makes the bread arrive late at times'
       ],
       answer: 'Ask the bakers what makes the bread arrive late at times',
-      close: 'Ask the manager whether the crew can steer the delivery time',
-      why: 'First you hear what the bakers themselves can steer, such as having the load ready on time. If it turns out to come mostly from outside, you tell the manager. Asking the manager makes sense, but the bakers know better what decides the time.'
+      why: 'First you hear what the bakers themselves can steer, such as having the load ready on time. If it turns out to come mostly from outside, you tell the manager. Saying so now would be a guess: the bakers know best what decides the time.'
     },
     {
       id: 'b20',

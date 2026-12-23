@@ -492,7 +492,7 @@ export default {
     }),
     q('b42', 'shape', 4, 'blindspot', "Kijk naar de slechtste drie, niet alleen naar het percentage.", {
       kind: "all",
-      q: "Onder het maandcijfer van een netbeheerder komen de ergste gevallen te staan. Welke horen daarbij? Kies alle juiste.",
+      q: "Een netbeheerder zet bij het maandcijfer ook een lijstje met de ergste gevallen. Welke horen daarbij? Kies alle juiste.",
       options: [
         "Een school die een hele dag dicht moest door een storing",
         "Een storing die 10 minuten na de streeftijd was verholpen",

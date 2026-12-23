@@ -10,7 +10,7 @@ Draft only, not wired into the app (not in `banklist.js`). Files: `bank.blueprin
 | `reward` | b15-b17 | b18-b20 | b21-b23 | b24-b25 | 3/3/3/2 = 11 |
 | `red` | b26-b28 | b29-b31 | b32-b34 | b35-b36 | 3/3/3/2 = 11 |
 
-Kinds: 29 mc, 4 best (b11, b19, b25, b27), 2 select-all (b28, b34), 1 order (b14), 1 match (b24). No `num` and no gap item, so the validator warns about both.
+Kinds: 30 mc, 3 best (b11, b25, b27), 2 select-all (b28, b34), 1 order (b14), 1 match (b24). No `num` and no gap item, so the validator warns about both.
 
 Chart items: b7 (which way of working makes a gap under the threshold and a pile-up on it, columns), b8 (which of A to D shows a side effect in the second number), b12 (fewer reports, more breakdowns, two panels of two columns).
 
@@ -66,5 +66,9 @@ Scripts outside the repo: `checkBank` on the drafts with the twelve draft lesson
 - b33: "alert first aid and supervisor" names two warnings at once. The learner cannot hold Milan back, only tell him to keep away.
 - b23: the lesson's finding is a one-day reward in one factory; the scene is a month-long bonus. The key says only what was seen in one factory, after "may".
 - b12: the Dutch "Vraag hoe melden nu voelt" is short; "hoe het nu is om te melden" is the longer form.
-- b19: the manager stays a fair second best (the reviewer agreed).
+- b19: two of two blind readers took asking the manager as the first step, so that option became an untested claim to the manager and the item became `mc`.
 - b36, b18: among the longer stems; check them on a phone.
+
+## Blind round (23 Dec)
+
+A reader without the key answered all 32 choice items without a chart: 31 agreed with the key. b19 differed and was changed; four Dutch phrases that had to be read twice were rewritten.

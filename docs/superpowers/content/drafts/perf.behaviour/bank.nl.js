@@ -346,17 +346,15 @@ export default {
         lesson: 'perf.behaviour.bonusread',
         quote: 'Vraag het de mensen zelf: “Wat bepaalt dit cijfer in een gewone week?”'
       },
-      kind: 'best',
       q: 'Een bakkerij betaalt de nachtploeg een bonus als winkels hun brood op tijd hebben. Een vervoerder brengt het rond. Wat is je beste eerste stap?',
       options: [
-        'De manager vragen of de ploeg de levertijd wel in de hand heeft',
+        'De manager uitleggen dat de ploeg de levertijd niet in de hand heeft',
         'De manager voorstellen het bedrag te verhogen als prikkel',
         'De vervoerder vragen of hij ook aan de bonus wil meedoen',
         'De bakkers vragen waardoor brood soms te laat aankomt'
       ],
       answer: 'De bakkers vragen waardoor brood soms te laat aankomt',
-      close: 'De manager vragen of de ploeg de levertijd wel in de hand heeft',
-      why: 'Eerst hoor je wat de bakkers zelf kunnen sturen, zoals op tijd klaarzetten. Blijkt het vooral van buiten te komen, dan zeg je dat tegen de manager. Het aan de manager vragen is zinnig, maar de bakkers weten beter wat de tijd bepaalt.'
+      why: 'Eerst hoor je wat de bakkers zelf kunnen sturen, zoals op tijd klaarzetten. Blijkt het vooral van buiten te komen, dan zeg je dat tegen de manager. Zeg je dat nu al, dan is het een gok: de bakkers weten het beste wat de tijd bepaalt.'
     },
     {
       id: 'b20',
@@ -370,7 +368,7 @@ export default {
       options: [
         '“Het is een vermoeden uit de regel. Laten we eerst gaan kijken.”',
         '“Doe dat vooral snel, dan stopt het nog voor de maand om is.”',
-        '“Het is een vermoeden uit de regel. Pas vast de grens aan.”',
+        '“Het is een vermoeden uit de regel. Pas de grens alvast aan.”',
         '“Wacht tot het kwartaal om is, dan zie je het in de cijfers.”'
       ],
       answer: '“Het is een vermoeden uit de regel. Laten we eerst gaan kijken.”',
@@ -407,7 +405,7 @@ export default {
         'Het stuurt op schonere kamers, want geld maakt zorgvuldiger',
         'Het doet weinig, want werkplezier weegt bij schoonmaken het zwaarst',
         'Het stuurt vooral op meer kamers, niet vanzelf op schonere kamers',
-        'Het verlaagt de kwaliteit, want geld en plezier bijten elkaar'
+        'Het verlaagt de kwaliteit, want betalen maakt het werk minder leuk'
       ],
       answer: 'Het stuurt vooral op meer kamers, niet vanzelf op schonere kamers',
       why: 'In het overzicht van studies voorspelt een beloning vooral hoeveel iemand doet. De kliniek wil kwaliteit, en die volgt daar niet uit. Dat geld en plezier elkaar moeten bijten, is niet gezegd.'
@@ -629,7 +627,7 @@ export default {
         quote: 'Vraag bij de start van een opdracht vier dingen'
       },
       kind: 'all',
-      q: 'Maandag begin je bij een nieuwe klant. Welke vragen stel je vooraf, zodat je weet waar je met gehoord nieuws heen kunt? Kies alle juiste antwoorden.',
+      q: 'Maandag begin je bij een nieuwe klant. Welke vragen stel je vooraf, zodat je weet bij wie je terechtkunt met wat je hoort? Kies alle juiste antwoorden.',
       options: [
         'Aan wie meld ik het als ik gevaar zie?',
         'Welk cijfer staat hier het vaakst op rood?',
@@ -657,11 +655,11 @@ export default {
       q: 'In een bedrijf dat rood straft, wil een teamleider met één ploeg beginnen: de reden naast elke gemiste dag, wie er helpt, en na zes weken terugkijken. Wat mist er vooral?',
       options: [
         'Dat een gemiste dag tot op de oorzaak wordt uitgezocht',
-        'Dat hij vooraf zegt niemand in de groep op rood aan te spreken',
+        'Dat hij belooft niemand in de groep op rood aan te spreken',
         'Dat de andere ploegen het bord zien en ervan kunnen leren',
         'Dat er een grens komt voor het aantal rode dagen per week'
       ],
-      answer: 'Dat hij vooraf zegt niemand in de groep op rood aan te spreken',
+      answer: 'Dat hij belooft niemand in de groep op rood aan te spreken',
       why: 'Zonder die uitspraak weet de ploeg niet of melden veilig is. Eén gemiste dag start geen zoektocht, andere ploegen laten meekijken maakt er een schandpaal van, en een grens voor rood leert vooral groen te schrijven.'
     },
     {

@@ -79,3 +79,7 @@ Script (outside the repo): `checkBank` (blueprint included) with the lessons fla
 1. b36 counts the delivered order of 16 days as late; no option depends on it.
 2. b29: the key is the only option about today. That is the house rule for danger; one wrong option also goes to the supervisor, but later.
 3. In Dutch the right answer is often second longest (8 of 27 longest, 8 second, 7 third, 4 shortest; no action, see the review).
+
+## Blind round (23 Dec)
+
+A reader without the key answered all 27 choice items without a chart: all agreed with the key. The stem of b42 was made clearer.
