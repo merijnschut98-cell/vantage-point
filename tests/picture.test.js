@@ -175,3 +175,17 @@ test('the lesson draws a chart from nodes and the older kinds from the kit', asy
   assert.ok(chart.querySelector('details'));
   assert.equal(pictureFigure(t, SAMPLES.table, 'nl', 'Alt').querySelector('details'), null);
 });
+
+// 320 px phones: "Samenwerkingsbord" ran out of its column over the text beside it, and every picture's text was under 11 px.
+test('a very long word in a table\'s row head widens that column; a short one leaves it', () => {
+  const tableOf = (head) => ({ kind: 'table', head: [{ nl: 'a', en: 'a' }, { nl: 'b', en: 'b' }], rows: [[{ nl: head, en: head }, { nl: 'c', en: 'c' }]] });
+  const firstWidth = (head) => Number(pictureSvg(tableOf(head), 'nl', 'x').match(/<rect class="pic-box pic-head" x="0" y="0" width="([\d.]+)"/)[1]);
+  assert.equal(firstWidth('Gereedschap'), Math.round(PIC_W * 0.38));
+  assert.ok(firstWidth('Samenwerkingsbord') >= 17 * 0.55 * PIC_FONT + 8);
+  assert.ok(firstWidth('x'.repeat(40)) <= 150, 'the other columns keep their room');
+});
+
+test('on the smallest phones a picture runs to its card\'s edges, so its text stays 11 px', () => {
+  const sheet = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(sheet, /@media \(max-width: 349px\) \{ \.card \.picture:not\(\.chart\) \{ margin-left: -16px; margin-right: -16px; \} \}/);
+});
