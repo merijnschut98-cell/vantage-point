@@ -361,11 +361,11 @@ export default {
           title: 'Hoe ver gaat toeval?',
           teach: [
             'Hoe klein een vestiging is, bepaalt hoe ver toeval haar cijfer kan duwen. Stel dat alle vestigingen even goed zijn en gemiddeld 85 procent halen. Kijk wat er dan past bij toeval:\n\n• 5 orders: 20 tot 100 procent\n• 20 orders: 55 tot 100 procent\n• 100 orders: 73 tot 95 procent\n• 400 orders: 79 tot 90 procent\n\nDat zijn de grenzen voor die grootte. Je hoeft ze niet uit te rekenen; vraag ze aan een analist.',
-            'Ligt een vestiging binnen haar grenzen, dan zegt haar plek op een ranglijst niets. Ligt ze erbuiten, dan is dat een signaal: eerst de telling controleren, dan de oorzaak in het werk zoeken.\n\nEen analist kan dit in één grafiek zetten: een trechterplot (funnel plot). Elke vestiging is een stip. Hoe meer orders, hoe verder naar rechts, en hoe dichter de grenzen bij elkaar liggen.',
+            'Ligt een vestiging binnen haar grenzen, dan zegt haar plek op een ranglijst niets. Ligt ze erbuiten, dan is dat een signaal: eerst de telling controleren, dan de oorzaak in het werk zoeken.\n\nIn één grafiek heet dit een trechterplot (funnel plot). Elke stip is een vestiging. Hoe verder naar rechts, hoe meer orders; omhoog staat het percentage op tijd, vanaf 50. De streepjeslijn is het gemiddelde. De stippellijnen zijn de grenzen: door toeval alleen valt een vestiging er bijna nooit buiten. Eén vestiging ligt buiten de grenzen: de ring.',
           ],
           why: ['Een kleine vestiging mag verder afwijken dan een grote. Met één grens voor iedereen krijgt de kleinste steeds de schuld of de prijs.', 'Zo ga je alleen op bezoek waar waarschijnlijk iets aan de hand is, en niet bij wie deze maand pech had.'],
           simpler: ['Denk aan een munt. Gooi je vijf keer, dan kan het vijf keer kop zijn. Gooi je honderd keer, dan zit je altijd ergens rond de helft. Hoe vaker je gooit, hoe kleiner de rol van toeval.', null],
-          pictures: [{ id: 'perf.variation.smallcounts.limits', alt: 'Tabel, wat past bij toeval: 5 orders 20 tot 100 procent, 20 orders 55 tot 100, 100 orders 73 tot 95, 400 orders 79 tot 90.' }],
+          pictures: [{ id: 'perf.variation.smallcounts.funnel', alt: 'Trechterplot van twaalf vestigingen: het aantal orders naar rechts, het percentage op tijd omhoog. Eén vestiging, met 180 orders en 68 procent, ligt onder de grens.' }],
           example: {
             kind: 'faded',
             text: 'Verzonnen voorbeeld. Vier depots, te late leveringen deze maand: depot Noord 1 van 4, depot Oost 45 van 300, depot Zuid 80 van 320, depot West 2 van 6. De directie wil vrijdag een ranglijst.',

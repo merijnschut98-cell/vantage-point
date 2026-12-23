@@ -51,16 +51,13 @@ export default {
     series: [s('solid', L('on time', 'op tijd'), [100, 88, 86, 84, 82, 60])],
     marks: [{ at: [1, 6], label: L('small site', 'kleine vestiging') }],
   },
-  // perf.variation.smallcounts, part "funnel": what fits chance per size, average 85; exact binomial limits, 0.1% on each side
-  'perf.variation.smallcounts.limits': {
-    kind: 'table',
-    head: [L('orders'), L('fits chance', 'past bij toeval')],
-    rows: [
-      [L('5'), L('20 to 100 percent', '20 tot 100 procent')],
-      [L('20'), L('55 to 100 percent', '55 tot 100 procent')],
-      [L('100'), L('73 to 95 percent', '73 tot 95 procent')],
-      [L('400'), L('79 to 90 percent', '79 tot 90 procent')],
-    ],
+  // perf.variation.smallcounts, part "funnel": twelve sites; the average (1572 of 1850) and the exact binomial limits, 0.1% on each side, are computed by the chart
+  'perf.variation.smallcounts.funnel': {
+    kind: 'chart', type: 'funnel', title: L('Orders on time, per site', 'Orders op tijd, per vestiging'),
+    axis: { min: 50, max: 100, step: 10, unit: pct }, x: { min: 0, max: 400, step: 100, title: L('orders') },
+    refs: [{ role: 'average', label: L('average', 'gemiddelde') }, { role: 'limit', label: L('limits', 'grenzen') }],
+    series: [{ look: 'solid', label: L('site', 'vestiging'), values: [18, 24, 35, 51, 66, 87, 122, 122, 193, 228, 278, 348], of: [20, 30, 40, 60, 80, 100, 140, 180, 220, 260, 320, 400] }],
+    marks: [{ at: [8], label: L('outside the limits', 'buiten de grenzen') }],
   },
   // perf.variation.boardcompare, part "lastyear": one odd month last year
   'perf.variation.boardcompare.years': {
