@@ -951,3 +951,8 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | draft perf.dashboards decisions | sonnet | 39 | 7.3 min | 277k | reviewed |
 | 2026-12-23 | review perf.dashboards decisions | opus | 35 | 6.5 min | 242k | 20 Important, exact texts |
 | 2026-12-23 | re-review shared-device design | opus | 20 | 25 min | 218k | ready to build after 5 points |
+| 2026-12-23 | fix perf.rhythm review | sonnet | 23 | 1.8 min | 208k | merged |
+| 2026-12-23 | re-review perf.rhythm review | sonnet | 26 | 1.8 min | 197k | approved after 4 small texts |
+| 2026-12-23 | fix perf.dashboards decisions | sonnet | 21 | 1.6 min | 217k | merged |
+| 2026-12-23 | re-review perf.dashboards decisions | sonnet | 20 | 2 min | 175k | approved after 4 small texts |
+| 2026-12-23 | practice test perf.variation (13 charts) | sonnet | 46 | 10.4 min | 140k | in review |

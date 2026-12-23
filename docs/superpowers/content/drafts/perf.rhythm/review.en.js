@@ -209,11 +209,11 @@ export default {
           title: 'First: is there a signal?',
           teach: [
             'Anything serious, such as a safety incident, is always looked into, red or not. That does not wait for this meeting.\n\nFor any other red row:\n1. Is the action line crossed? Do what was agreed.\n2. If not: is there a chart with limits and about ten points? No: “too early to tell”, with who arranges the chart and when you look again.\n3. Is there a signal? Yes: check the count, then find the cause. No: “within normal variation”.\n\nLevel not good enough, signal or not: improvement project.',
-            'A bowling chart has at most twelve points, and in spring only a few. So the owner of a red row brings the weekly figures behind it, or last year’s months.\n\nAn action line is the agreed value at which someone acts. How to see a signal is in Variation and decisions (Signals and noise in the review). Single missed days belong in the daily start, not here.',
+            'A bowling chart has at most twelve points, and in spring only a few. So the owner of a red row brings more points than the chart shows: a shorter period per point, or last year as well.\n\nAn action line is the agreed value at which someone acts. How to see a signal is in Variation and decisions (Signals and noise in the review). Single missed days belong in the daily start, not here.',
           ],
           why: [
             'Red says the plan was missed, not that something has changed. Without that question the meeting invents causes for ordinary noise.',
-            'A few monthly points show nothing yet, so you need the weeks behind them.',
+            'A few monthly points show nothing yet, so you need more of them.',
           ],
           simpler: [
             'Think of the bathroom scales. A kilo more today says little. Only a series of readings shows whether something is shifting.',
@@ -568,7 +568,7 @@ export default {
           id: 'list',
           title: 'Five boxes per decision',
           teach: [
-            'Make a list of last quarter’s decisions. Each decision gets five boxes: Decision, When and who, Known then, Expected and So far. Under Expected, also put when it should show.\n\nTake it from the team’s decision log, where each decision is noted at once, and from the minutes. Not from memory. See Run (Getting decisions made).',
+            'Make a list of last quarter’s decisions. Each decision is one row of the list, with five boxes: Decision, When and who, Known then, Expected and So far. Under Expected, also put when it should show.\n\nTake it from the team’s decision log, where each decision is noted at once, and from the minutes. Not from memory. See Run (Getting decisions made).',
             'The table gives an example, with the boxes below each other. Extra check on line 3. 14 April, quality manager. Known then: six complaints in March. Expected: three at most in June. So far: six in June.\n\nNo expectation written down? Say so honestly and don’t make one up afterwards. Do write down what you expect for the next decision.',
           ],
           why: [
@@ -657,7 +657,7 @@ export default {
           kind: 'match',
           q: 'The managers go through four decisions. Match each sentence to the answer it gives to “would we do it again?”',
           pairs: [
-            ['“The supplier went bankrupt. Nobody could know that, and he was the best choice then.”', 'Yes'],
+            ['“The supplier went bankrupt. Nobody could have known that, and it was the best choice at the time.”', 'Yes'],
             ['“In March we already knew that machine was going. We should not have spent anything more on it.”', 'No'],
             ['“An extra planner was right, but we already knew then that things got stuck in purchasing.”', 'Yes, but differently'],
             ['“The new layout has only been running for two weeks. We look on 1 September.”', 'Too early to say'],

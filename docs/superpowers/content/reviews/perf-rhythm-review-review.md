@@ -670,3 +670,56 @@ Every other manager in R1 to R3 is “je”.
 - **Index:** `perf.rhythm.monthly` has 5 recall questions; the old lesson had 4.
 - **Bank writer:** do not reuse the new questions here (weeks behind a red April, no signal but red all year, the four answers to “would we do it again?”).
 - **README of this topic:** update the slot table (r4, c1), the pictures (five, not four), the moved example in `quarter`, the 85 that became 80, and the two doubts, which are settled in A1 and M1.
+
+## Re-review 1
+
+23 Dec 2026. Diff 531385ed..64f0255b, fixes only.
+
+| Lesson | Verdict |
+|---|---|
+| `decidemonth` | Approved |
+| `monthly` | Approved after R1 (Minor) |
+| `adjust` | Approved after R2 (Minor) |
+| `quarter` | Approved after R3 and R4 (Minor) |
+
+Checked and in order: the new questions have one defensible answer and do not double `cadence`, `daystart`, `signal` or `decide` drafts; the rule for red in `monthly` agrees with `signals`; the serious event stands alone; the learner now builds one decision box by box; want, expect and give keep one meaning; all numbers recalculated (80, 95, 25). Both deviations of the author are right (recall 0 is identical to the live question; "Zo kiest de ander" / "That way the other person chooses").
+
+### R1. Minor. `monthly` recall 4: the card hands over the key
+
+The card says the owner brings "de weekcijfers erachter"; the key is "De weekcijfers van het afgelopen half jaar" (the edit list of this review caused this). Let the card give the idea and the question apply it.
+
+- **nl**
+  - Old: Daarom brengt de eigenaar van een rode regel de weekcijfers erachter mee, of de maanden van vorig jaar.
+  - New: Daarom brengt de eigenaar van een rode regel meer punten mee dan de kaart laat zien: een kortere periode per punt, of vorig jaar erbij.
+- **nl**
+  - Old: Met een paar maandpunten kun je nog niets zien, dus je hebt de weken erachter nodig.
+  - New: Met een paar maandpunten kun je nog niets zien, dus je hebt er meer nodig.
+- **en**
+  - Old: So the owner of a red row brings the weekly figures behind it, or last year’s months.
+  - New: So the owner of a red row brings more points than the chart shows: a shorter period per point, or last year as well.
+- **en**
+  - Old: A few monthly points show nothing yet, so you need the weeks behind them.
+  - New: A few monthly points show nothing yet, so you need more of them.
+
+### R2. Minor. `adjust` recall 2: "komt ... klaar" is not natural Dutch
+
+- **nl** (twice)
+  - Old: Het verdeelstation voor 400 aansluitingen komt een jaar later klaar
+  - New: Het verdeelstation voor 400 aansluitingen is pas een jaar later klaar
+
+### R3. Minor. `quarter` recall 2: a supplier is not "he" in English
+
+- **en**
+  - Old: “The supplier went bankrupt. Nobody could know that, and he was the best choice then.”
+  - New: “The supplier went bankrupt. Nobody could have known that, and it was the best choice at the time.”
+
+### R4. Minor. `quarter`: "regel" / "row" for a decision is never introduced
+
+Recall 1, practice 1 and the pushback model speak of the row of a decision; the card now only has five boxes.
+
+- **nl**
+  - Old: Elk besluit krijgt vijf vakjes:
+  - New: Elk besluit is een regel op de lijst, met vijf vakjes:
+- **en**
+  - Old: Each decision gets five boxes:
+  - New: Each decision is one row of the list, with five boxes:

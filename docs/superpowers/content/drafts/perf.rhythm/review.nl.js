@@ -209,11 +209,11 @@ export default {
           title: 'Eerst: is er een signaal?',
           teach: [
             'Een ernstig voorval, zoals een veiligheidsincident, wordt altijd uitgezocht, rood of niet. Dat wacht niet op dit overleg.\n\nVraag bij elke andere rode regel:\n1. Is de actiegrens overschreden? Doe wat is afgesproken.\n2. Zo niet: is er een grafiek met grenzen en zo’n tien punten? Nee: “nog te vroeg om te zeggen”, met wie de grafiek regelt en wanneer je weer kijkt.\n3. Is er een signaal? Ja: controleer eerst de telling, zoek dan de oorzaak. Nee: “binnen de gewone schommeling”.\n\nNiveau niet goed genoeg, signaal of niet: verbeterproject.',
-            'Een bowlingkaart heeft hooguit twaalf punten, en in het voorjaar maar een paar. Daarom brengt de eigenaar van een rode regel de weekcijfers erachter mee, of de maanden van vorig jaar.\n\nEen actiegrens is de afgesproken waarde waarbij iemand iets doet. Hoe je een signaal ziet, staat in Spreiding en besluiten (Signaal en ruis in het overleg). Losse gemiste dagen horen in de dagstart, niet hier.',
+            'Een bowlingkaart heeft hooguit twaalf punten, en in het voorjaar maar een paar. Daarom brengt de eigenaar van een rode regel meer punten mee dan de kaart laat zien: een kortere periode per punt, of vorig jaar erbij.\n\nEen actiegrens is de afgesproken waarde waarbij iemand iets doet. Hoe je een signaal ziet, staat in Spreiding en besluiten (Signaal en ruis in het overleg). Losse gemiste dagen horen in de dagstart, niet hier.',
           ],
           why: [
             'Rood zegt dat het plan niet gehaald is, niet dat er iets veranderd is. Zonder die vraag gaat het overleg oorzaken verzinnen voor gewone ruis.',
-            'Met een paar maandpunten kun je nog niets zien, dus je hebt de weken erachter nodig.',
+            'Met een paar maandpunten kun je nog niets zien, dus je hebt er meer nodig.',
           ],
           simpler: [
             'Denk aan de weegschaal. Vandaag een kilo meer zegt weinig. Pas als je een reeks ziet, weet je of er iets verschuift.',
@@ -467,11 +467,11 @@ export default {
           q: 'Een netbeheerder kijkt in juli naar zijn jaardoel. In welk geval is wijzigen van het doel het beste te verdedigen?',
           options: [
             'Het eerste halfjaar liep veel slechter dan iedereen had gedacht',
-            'Het verdeelstation voor 400 aansluitingen komt een jaar later klaar',
+            'Het verdeelstation voor 400 aansluitingen is pas een jaar later klaar',
             'De ploegen vinden het doel ontmoedigend en haken vaker af',
             'Een andere regio koos een lager doel en doet het daar goed mee',
           ],
-          answer: 'Het verdeelstation voor 400 aansluitingen komt een jaar later klaar',
+          answer: 'Het verdeelstation voor 400 aansluitingen is pas een jaar later klaar',
           close: 'Het eerste halfjaar liep veel slechter dan iedereen had gedacht',
           why: 'Het doel rekende op dat station, en het komt er dit jaar niet. Een tegenvallend halfjaar vraagt eerst om anders werken, verschuiven of openlijk minder verwachten.',
         },
@@ -568,7 +568,7 @@ export default {
           id: 'list',
           title: 'Vijf vakjes per besluit',
           teach: [
-            'Maak een lijst van de besluiten van vorig kwartaal. Elk besluit krijgt vijf vakjes: Besluit, Wanneer en wie, Toen bekend, Verwacht en Tot nu toe. Zet bij Verwacht ook wanneer het te zien zou zijn.\n\nHaal het uit de besluitenlijst van het team, waarin elk besluit meteen is genoteerd, en uit de notulen. Niet uit je geheugen. Zie Uitvoeren (Besluiten voor elkaar krijgen).',
+            'Maak een lijst van de besluiten van vorig kwartaal. Elk besluit is een regel op de lijst, met vijf vakjes: Besluit, Wanneer en wie, Toen bekend, Verwacht en Tot nu toe. Zet bij Verwacht ook wanneer het te zien zou zijn.\n\nHaal het uit de besluitenlijst van het team, waarin elk besluit meteen is genoteerd, en uit de notulen. Niet uit je geheugen. Zie Uitvoeren (Besluiten voor elkaar krijgen).',
             'De tabel geeft een voorbeeld, met de vakjes onder elkaar. Extra controle op lijn 3. 14 april, kwaliteitschef. Toen bekend: zes klachten in maart. Verwacht: hoogstens drie in juni. Tot nu toe: zes in juni.\n\nStond er geen verwachting opgeschreven? Zeg dat eerlijk en verzin er achteraf geen. Schrijf voor het volgende besluit wel op wat je verwacht.',
           ],
           why: [
