@@ -520,7 +520,7 @@ export default {
           id: 'china',
           title: 'Hoe China het ziet',
           teach: [
-            'Volgens China rekken de VS het begrip veiligheid op, zetten ze bondgenoten onder druk om China’s chipsector klein te houden en breken ze zo de keten. Nederland riep het op exportcontroles niet te misbruiken.\n\nZelf voerde China in augustus 2023 een vergunning in voor gallium en germanium, metalen voor onder meer chips. Beijings reden: nationale veiligheid, niet gericht tegen een bepaald land. Toch zag bijna iedereen het als tegenzet, zelfs een commentaar van het Chinese staatspersbureau.',
+            'China zegt: de VS rekken het begrip veiligheid op, zetten bondgenoten onder druk om onze chipsector klein te houden en breken zo de keten. Nederland vroeg het om geen misbruik van exportcontroles te maken.\n\nIn augustus 2023 voerde China zelf een vergunning in voor gallium en germanium, metalen voor onder meer chips. Zijn reden: veiligheid, tegen geen bepaald land. Toch gold het breed als tegenzet, ook volgens een commentaar van het Chinese staatspersbureau.',
           ],
           why: ['Wie de reden van de ander afdoet als smoes, begrijpt niet waarop hij reageert. Het helpt om elke uitleg in de woorden van de spreker te kennen.'],
           simpler: ['Twee buren zetten elk een hek. Ieder zegt: voor mijn veiligheid. En ieder vindt het hek van de ander een aanval.'],
@@ -603,7 +603,7 @@ export default {
         {
           q: 'Een regering verbiedt de uitvoer van een machine, voor de veiligheid. Tegenstanders betwijfelen of dat werkt en wijzen op de prijs ervan. Wat is hun argument?',
           hint: 'Denk een paar jaar vooruit, aan beide landen.',
-          options: ['Eigen bedrijven verliezen omzet, al kan de ander er nooit meer omheen', 'De ander bouwt het dan zelf, en eigen bedrijven winnen er klanten bij', 'Bondgenoten doen gewoon mee, dus de ander kan het nergens meer kopen', 'De ander kan het zelf gaan bouwen, en eigen bedrijven verliezen omzet'],
+          options: ['Eigen bedrijven verliezen omzet, al kan de ander er niet omheen', 'De ander bouwt het dan zelf, en eigen bedrijven winnen er klanten bij', 'Bondgenoten doen gewoon mee, dus de ander kan het nergens meer kopen', 'De ander kan het zelf gaan bouwen, en eigen bedrijven verliezen omzet'],
           answer: 'De ander kan het zelf gaan bouwen, en eigen bedrijven verliezen omzet',
           why: 'Dit raakt zowel de werking als de kosten. Voorstanders antwoorden dat vertraging ook telt. Wie gelijk krijgt, hangt af van tijd, bondgenoten en de ernst van het risico.',
         },

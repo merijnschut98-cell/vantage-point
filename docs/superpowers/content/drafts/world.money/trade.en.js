@@ -603,7 +603,7 @@ export default {
         {
           q: 'A government bans the export of a machine, for security. Opponents doubt that it works and point to what it costs. What is their argument?',
           hint: 'Think a few years ahead, about both countries.',
-          options: ['Home firms lose sales, though the other side can never get round it', 'The other side then builds it, and home firms gain customers from that', 'Allies simply join in, so the other side cannot buy it anywhere else', 'The other side can build it itself, and home firms lose sales'],
+          options: ['Home firms lose sales, though the other side cannot get round it', 'The other side then builds it, and home firms gain customers from that', 'Allies simply join in, so the other side cannot buy it anywhere else', 'The other side can build it itself, and home firms lose sales'],
           answer: 'The other side can build it itself, and home firms lose sales',
           why: 'This touches both whether it works and what it costs. Supporters answer that delay counts too. Who is right depends on time, allies and how serious the risk is.',
         },
