@@ -21,7 +21,7 @@ export default {
           title: 'Two halves: injecting and clamping',
           teach: [
             'An injection moulding machine, a moulding press for short, makes plastic parts by squirting molten plastic into a steel mould and letting it set. It has two halves.\n\nThe injection unit melts the plastic. Granules, rice-sized plastic pellets, drop from the hopper, a funnel on top, into the barrel: a heated steel tube with heater bands around it. Inside turns the screw, a thick steel auger like the one in a meat grinder, which melts, mixes and pushes the plastic forward.',
-            'The clamp unit holds the mould: a steel block with the shape of the part cut into it, split in two halves. One half is bolted to the fixed platen, a thick steel plate. The other sits on the moving platen, which slides along four tie bars, thick steel columns at the corners.\n\nSo the machine is a large, precise press with a heated syringe on one side. Older hydraulic presses hiss and hum; modern all-electric ones mostly whir.',
+            'The clamp unit holds the mould: a steel block with the shape of the part cut into it, split in two halves. One half is bolted to the fixed platen, a thick steel plate. The other sits on the moving platen, which moves along four tie bars, thick steel columns at the corners.\n\nSo the machine is a large, precise press with a heated syringe on one side. Older hydraulic presses hiss and hum; modern all-electric ones mostly whir.',
           ],
           why: [
             'Plastic has to turn liquid first and then set again in a closed mould. The screw and the heater bands melt it in the injection unit, and the mould gives it its shape: two separate jobs.',
@@ -96,6 +96,7 @@ export default {
         },
         {
           q: 'What happens during the holding pressure phase?',
+          hint: 'What does plastic do as it cools in the mould, and what must the screw still do then?',
           options: ['The screw keeps pushing as it shrinks', 'The mould opens a little to let air out', 'The screw turns back to dose the next shot', 'The ejector pins push the part out'],
           answer: 'The screw keeps pushing as it shrinks',
           why: 'Plastic shrinks as it cools; holding pressure pushes in extra melt until the gate freezes.',
@@ -126,6 +127,7 @@ export default {
         },
         {
           q: 'A designer makes a 15 × 20 cm housing five millimetres taller, in the direction the mould opens. What happens to the projected area?',
+          hint: 'Picture the part under a lamp shining in the opening direction. What does extra height do to the shadow?',
           options: ['The area grows with the extra height', 'The area stays the same: you look along the press direction', 'The area gets smaller because the housing is sturdier', 'The area doubles because the wall is taller'],
           answer: 'The area stays the same: you look along the press direction',
           why: 'The projected area is the shadow seen along the press direction. Extra height in that direction does not change the shadow.',
@@ -179,6 +181,7 @@ export default {
       pre: [
         {
           q: 'While the part cools in the mould, the screw turns and slides slowly backwards. What is it doing?',
+          hint: 'What has to be ready before the next shot can start?',
           options: ['Cleaning the barrel and flushing it', 'Releasing the pressure from the mould', 'Melting and dosing the next shot', 'Cooling the plastic down quickly'],
           answer: 'Melting and dosing the next shot',
           why: 'This is dosing: the turning screw melts plastic and collects it in front of its tip, and that melt pushes the screw back.',
@@ -203,7 +206,7 @@ export default {
           id: 'melt',
           title: 'Where the heat comes from',
           teach: [
-            'Most of the heat comes not from the heater bands but from friction: the screw shears the plastic as it turns. The heater bands mainly keep the barrel at temperature.\n\nDosing works like this: the screw turns, melt collects in front of its tip, and that melt pushes the screw back until it has travelled the set dosing stroke, the distance that equals one shot. Back pressure, the resistance the screw pushes against while it slides back, makes the melt denser and better mixed.',
+            'Most of the heat comes not from the heater bands but from friction: the screw shears the plastic as it turns. The heater bands mainly keep the barrel at temperature.\n\nDosing works like this: the screw turns, melt collects in front of its tip, and that melt pushes the screw back until it has travelled the set dosing stroke, the distance that equals one shot. Back pressure, the resistance the screw pushes against while it moves back, makes the melt denser and better mixed.',
           ],
           why: [
             'Kneading takes force and that force turns into heat. The plastic is sheared between the screw and the barrel wall, so most of the heat arises in the plastic itself.',
@@ -756,6 +759,7 @@ export default {
         },
         {
           q: 'A designer puts a solid boss for a screw in a lid with a thin wall. Which part decides the cooling time of the whole part?',
+          hint: 'The part can only leave the mould when every area is stiff enough. Which area gets there last?',
           options: ['The average of the walls', 'The solid boss: the thickest part must be stiff', 'The thin wall: that is where most of the plastic is', 'The tie bars of the press'],
           answer: 'The solid boss: the thickest part must be stiff',
           why: 'The part may only leave when its thickest section is stiff enough. A solid boss cools much more slowly than the thin wall around it.',
@@ -780,6 +784,7 @@ export default {
         },
         {
           q: 'A designer wants a thinner wall on a part, from 3 to 2 mm. A colleague says the cooling time becomes two thirds. What do you say?',
+          hint: 'Heat has to travel from the middle to the steel. Ask whether the time simply follows the thickness, or changes faster than that.',
           options: ['That is right: the wall is two thirds, so the cooling time too', 'No: cooling time falls with the square, to about 45%', 'No: cooling time does not change with wall thickness', 'No: cooling time falls with the square root, to about 80%'],
           answer: 'No: cooling time falls with the square, to about 45%',
           why: 'Cooling time follows the square of the thickness: (2 / 3)² is about 0.44. A third thinner gives more than a third saved.',
@@ -1561,6 +1566,7 @@ export default {
         },
         {
           q: 'What is post-shrinkage?',
+          hint: 'Look at the word part ‘post’. What can still go on inside a semi-crystalline plastic after the part has left the mould?',
           options: ['Shrinkage in the mould during the holding pressure phase', 'Shrinkage that goes on for days as crystals keep forming', 'Shrinkage of the mould steel after the mould has cooled', 'Shrinkage of the granules while they dry in the dryer'],
           answer: 'Shrinkage that goes on for days as crystals keep forming',
           why: 'Crystals that did not form in a cold mould form later, and the part keeps shrinking.',
@@ -1726,6 +1732,7 @@ export default {
         },
         {
           q: 'Why can settings not save a PC part damaged by hydrolysis?',
+          hint: 'The water has done something to the long molecules themselves. Can a press setting undo that?',
           options: ['The colour of the part has changed because of the water', 'The part stays brittle: the chains are cut short', 'The mould is damaged by the hot water vapour', 'Hydrolysis touches the surface, not the core'],
           answer: 'The part stays brittle: the chains are cut short',
           why: 'Hydrolysis breaks the molecules in the melt; that loss of strength cannot be undone.',
@@ -1888,12 +1895,14 @@ export default {
         },
         {
           q: 'A glass-filled part warps after ejection. What is the main cause of warpage in glass-filled parts?',
+          hint: 'The fibres mostly lie one way and are far stiffer than the plastic. What does that mean for shrinking?',
           options: ['Wet material that brings moisture into the melt', 'Too much clamp force on the mould halves', 'Different shrinkage along and across the fibres', 'Too short a cycle with too little cooling'],
           answer: 'Different shrinkage along and across the fibres',
           why: 'Anisotropic shrinkage pulls the part harder in one direction than the other.',
         },
         {
           q: 'Besides the average melt flow index, what should a specification for recyclate ask for?',
+          hint: 'An average can look fine while one delivery flows very differently from the next. What do you want to know then?',
           options: ['The colour of the bags of granules', 'The spread of the MFI per batch', 'The supplier’s logo next to the average MFI', 'The granule size of the recyclate'],
           answer: 'The spread of the MFI per batch',
           why: 'Batch-to-batch variation, not the average, pushes a process out of its window.',
@@ -2246,12 +2255,14 @@ export default {
         },
         {
           q: 'What is a boundary sample?',
+          hint: 'Operators disagree about what is still good. What could you put in their hands?',
           options: ['The first part of a new order', 'A limit-of-good part kept at the machine', 'A part from the last shot before maintenance', 'A part from a fill study of the mould'],
           answer: 'A limit-of-good part kept at the machine',
           why: 'It makes the limit visible, so every shift judges parts the same way.',
         },
         {
           q: 'What do the kept parts of a fill study show in a row?',
+          hint: 'Each kept part was filled with a little more plastic than the one before. What do you see when you lay them side by side?',
           options: ['How moist the material was', 'How much the plastic costs per part made', 'How fast the cooling works', 'How the flow front moves in the cavity'],
           answer: 'How the flow front moves in the cavity',
           why: 'Each part stops at a different moment of filling. Together they show where the plastic hesitates and where air stays trapped.',
@@ -2572,6 +2583,7 @@ export default {
         },
         {
           q: 'Why does a cavity pressure sensor catch problems that machine signals miss?',
+          hint: 'Where do the machine signals measure, and where is the part made?',
           options: ['It is more expensive than the machine signals', 'It measures the pressure in the cavity itself', 'It measures the clamp force of the press', 'It replaces the check ring of the screw'],
           answer: 'It measures the pressure in the cavity itself',
           why: 'A leak or a cold nozzle changes what reaches the cavity without changing the machine’s own signals.',
@@ -2590,6 +2602,7 @@ export default {
         },
         {
           q: 'A DOE reports a main effect for the holding time. What does that number say?',
+          hint: 'Two values of the setting were tried. What can you get from the two averages?',
           options: ['Which setting was changed first', 'Whether it works together with another setting', 'How much the result moves between its low and high value', 'How many runs the setting needs'],
           answer: 'How much the result moves between its low and high value',
           why: 'The main effect is the average result at high minus the average at low. Whether one setting depends on another is something else: an interaction.',
@@ -2626,7 +2639,7 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds why a DOE and a cavity pressure sensor beat another round of adjusting settings.',
       terms: [
-        { term: 'DOE', def: 'Design of experiments: changing several settings at once in a planned pattern to learn their effects.' },
+        { term: 'DOE, design of experiments', def: 'Design of experiments: changing several settings at once in a planned pattern to learn their effects.' },
         { term: 'Main effect', def: 'The average result at a setting’s high value minus the average at its low value.' },
         { term: 'Interaction', def: 'When the effect of one setting depends on the value of another.' },
         { term: 'Cavity pressure sensor', def: 'A sensor in the mould that measures the plastic pressure inside the cavity every shot.' },
@@ -2745,12 +2758,14 @@ export default {
         },
         {
           q: 'Holding pressure is applied until the gate freezes. Why does the setter not hold longer?',
+          hint: 'The entry is closed. What can the screw still change after that, and what keeps running?',
           options: ['The part would shrink too much', 'The mould would open by itself', 'The plastic would burn in the barrel', 'Nothing more gets in: it adds time'],
           answer: 'Nothing more gets in: it adds time',
           why: 'Once the gate is solid, no plastic can enter. Holding longer only keeps the mould closed for nothing and lengthens the cycle.',
         },
         {
           q: 'What is a setting sheet?',
+          hint: 'Another setter starts the same mould on the same press tomorrow. What does that person need?',
           options: ['The order schedule for the press this week', 'The user manual of the injection machine', 'A list of defects found in the mould', 'The approved list for one mould and press'],
           answer: 'The approved list for one mould and press',
           why: 'It is the agreed starting point for every run of that mould.',
@@ -2916,6 +2931,7 @@ export default {
         },
         {
           q: 'What does a wide process window mean?',
+          hint: 'Think of a window: the wider it is, the more room there is. Room for what?',
           options: ['The machine has a big window on screen', 'The mould has many cavities side by side', 'Parts are good at one fixed setting', 'Parts stay good through small variations'],
           answer: 'Parts stay good through small variations',
           why: 'A wide window means the process is robust.',
@@ -3157,6 +3173,7 @@ export default {
       pre: [
         {
           q: 'In medical device moulding, what is IQ/OQ/PQ?',
+          hint: 'Three steps: first what is installed, then how it operates, then how it performs in production. Which option follows that line?',
           options: ['Three inspection levels for incoming material at the press', 'Three classes of mould for medical devices', 'Three steps: installation, process and production proven', 'Three shifts of quality checks in the week'],
           answer: 'Three steps: installation, process and production proven',
           why: 'Installation, operational and performance qualification build the evidence step by step.',
@@ -3259,6 +3276,7 @@ export default {
         },
         {
           q: 'Which change to the press, the mould or the material typically triggers revalidation of the whole process?',
+          hint: 'What was the proof made on? Find the change that replaces a big part of that.',
           options: ['A new operator on the night shift', 'Moving the tool to another machine', 'Weighing a shot on the hour', 'Cleaning the vents during a shift check'],
           answer: 'Moving the tool to another machine',
           why: 'Another press can change what the process does, so the evidence has to be renewed.',
@@ -3580,18 +3598,21 @@ export default {
         },
         {
           q: 'What is the advantage of a tunnel gate?',
+          hint: 'With an ordinary gate someone or something still has to cut the runner off. What does the angled hole do when the mould opens?',
           options: ['It needs no cooling channels', 'It makes the mould cheaper than a hot runner', 'It leaves no mark on the part', 'The runner shears off by itself on ejection'],
           answer: 'The runner shears off by itself on ejection',
           why: 'The angled gate below the parting line is cut by the ejection movement, so no trimming is needed.',
         },
         {
           q: 'What is a draft angle for?',
+          hint: 'Think of turning out a sandcastle. Why is a bucket wider at the top than at the bottom?',
           options: ['To make the part cool down faster', 'To let the part release without scraping', 'To make the part stronger after ejection', 'To let air escape from the cavity'],
           answer: 'To let the part release without scraping',
           why: 'A slight taper on walls in the opening direction lets the part come free.',
         },
         {
           q: 'Which feature makes a slide necessary?',
+          hint: 'The mould opens in one direction. What kind of shape would be in the way then?',
           options: ['A thick wall somewhere in the part', 'A long flow path for the plastic', 'An undercut, such as a side hole or snap hook', 'A large flat surface on the part'],
           answer: 'An undercut, such as a side hole or snap hook',
           why: 'An undercut blocks straight release, so a block must move sideways first.',
@@ -3916,12 +3937,14 @@ export default {
         },
         {
           q: 'The customer sends the part design and no steel has been machined yet. What is the aim of a DFM review with the customer?',
+          hint: 'No steel has been cut yet. What is still cheap to change at this point?',
           options: ['Choose the press that suits the part', 'Adjust the design so it moulds well', 'Set the holding pressure for the first trial', 'Approve the first parts for the customer'],
           answer: 'Adjust the design so it moulds well',
           why: 'Changes are cheap on paper and expensive in steel.',
         },
         {
           q: 'A mould maker runs a fill simulation before any steel is cut. What does that simulation predict about the part and the mould?',
+          hint: 'A computer lets the mould fill virtually. What can you watch there before there is any steel?',
           options: ['The mould price and the lead time', 'Flow, weld lines and warpage in advance', 'The outcome of the PPAP run at the customer', 'The cycle time of the operator at the press'],
           answer: 'Flow, weld lines and warpage in advance',
           why: 'It models the filling so problems are fixed in the design.',
