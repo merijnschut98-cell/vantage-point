@@ -39,6 +39,7 @@ test('grown ui: the words, one and more, in both languages', () => {
   assert.equal(t('lessonGrown', 4), LINE(4));
   assert.equal(translator('en')('lessonGrown', 1), 'This lesson has grown: 1 new question.');
   assert.equal(translator('en')('lessonGrown', 4), 'This lesson has grown: 4 new questions.');
+  assert.equal(translator('en')('grownLevels', translator('en')('grownAt', 2, 'Basics')), 'New questions: 2 in Basics.');
 });
 
 test('grown ui: the first card says it, the next one does not', async () => {
@@ -88,10 +89,10 @@ test('grown ui: a lesson list of a module without topics carries the line under 
   assert.equal(quiet.querySelector('.lesson-grown'), null);
 });
 
-test('grown ui: a topic module names the level under the topic path, and loads nothing when no lesson is passed', async () => {
+test('grown ui: a topic module names the levels under the topic path in one line, and loads nothing when no lesson is passed', async () => {
   const meta = MODULES.find((m) => m.id === 'eng.gridbasics');
   const real = await loadModule('eng', 'eng.gridbasics', 'nl');
-  const id = meta.topics[0].levels[0];
+  const [id, second] = meta.topics[0].levels;
   const ids = real.lessons.find((l) => l.id === id).recall.map((_, i) => `${id}#r${i}`);
   const state = defaultState();
   state.courses.eng.lessons = { [id]: { passed: 5 } };
@@ -100,7 +101,20 @@ test('grown ui: a topic module names the level under the topic path, and loads n
   const el = topicsSection(app, meta);
   await tick();
   const notes = [...el.querySelectorAll('.lesson-grown')].map((n) => n.textContent);
-  assert.deepEqual(notes, [`Basis · ${LINE(2)}`]);
+  assert.deepEqual(notes, ['Nieuwe vragen: 2 in Basis.']);
+  // Two levels of the topic grew: still one line.
+  const more = structuredClone(state);
+  more.courses.eng.lessons[second] = { passed: 6 };
+  const n2 = real.lessons.find((l) => l.id === second).recall.length;
+  for (let i = 0; i < n2 - 1; i++) more.courseReviews[`nl|${second}#r${i}`] = { box: 2, due: '2027-01-01', lesson: second, subject: 'eng' };
+  const both = topicsSection(fakeApp(more, real), meta);
+  await tick();
+  assert.deepEqual([...both.querySelectorAll('.lesson-grown')].map((n) => n.textContent), ['Nieuwe vragen: 2 in Basis, 1 in Werkkennis.']);
+  // A module that does not load leaves the path as it is, without an unhandled rejection.
+  const off = topicsSection({ ...fakeApp(state, real), openModule: () => Promise.reject(new Error('offline')) }, meta);
+  await tick();
+  assert.equal(off.querySelector('.lesson-grown'), null);
+  assert.ok(off.querySelector('.path-stop'));
 
   let loads = 0;
   const fresh = { ...fakeApp(defaultState(), real), openModule: () => { loads += 1; return Promise.resolve(real); } };

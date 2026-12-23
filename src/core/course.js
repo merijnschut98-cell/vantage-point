@@ -752,7 +752,7 @@ export function newQuestions(state, subject, lesson) {
   const courses = state && state.courses;
   const course = courses && Object.hasOwn(courses, subject) ? courses[subject] : null;
   const rec = course && course.lessons && Object.hasOwn(course.lessons, id) ? course.lessons[id] : null;
-  if (!rec || !Number.isFinite(rec.passed)) return 0;
+  if (!rec || !rec.passed || !Number.isFinite(rec.passed)) return 0; // 0 is not passed, as everywhere else
   const reviews = state.courseReviews || {};
   const boxed = (i) => ['nl', 'en'].some((lang) => isObject(reviews[`${lang}|${id}#r${i}`]));
   const recall = lesson.recall || [];

@@ -155,8 +155,10 @@ test('grown: stored data is untrusted and never breaks or invents a line', () =>
     assert.equal(newQuestions({ ...old, courseReviews: { ...old.courseReviews, [`nl|${ID}#r0`]: v } }, 'eng', newLesson), v && typeof v === 'object' && !Array.isArray(v) ? 4 : 5);
   }
   const state = passOld();
-  const rec = { ...recOf(state), passed: 'yes' };
-  assert.equal(count({ ...state, courses: { ...state.courses, eng: { ...state.courses.eng, lessons: { [ID]: rec } } } }), 0);
+  for (const passed of ['yes', 0, null, true]) {
+    const rec = { ...recOf(state), passed };
+    assert.equal(count({ ...state, courses: { ...state.courses, eng: { ...state.courses.eng, lessons: { [ID]: rec } } } }), 0);
+  }
   const junk = { ...recOf(state), parts: { two: { ts: 'x', ok: 1 }, redday: null } };
   assert.equal(count({ ...state, courses: { ...state.courses, eng: { ...state.courses.eng, lessons: { [ID]: junk } } } }), 4);
   assert.equal(newQuestions(state, 'eng', null), 0);

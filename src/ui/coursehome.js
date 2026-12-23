@@ -169,16 +169,18 @@ export function topicsSection(app, meta, model = pathModel(app.state, meta, app.
   return el;
 }
 
-// Under a topic's path: the levels whose lesson grew since he passed it. Which questions a lesson asks is in its
-// content, so the lines come when the module has loaded; a failed load leaves the path as it is.
+// Under a topic's path, one line: the levels whose lesson grew since he passed it, by the names under the stops.
+// Which questions a lesson asks is in its content, so the lines come when the module has loaded; a failed load
+// leaves the path as it is.
 function grownNotes(app, meta, notes) {
   const t = app.t;
   Promise.resolve().then(() => app.openModule(meta.subject, meta.id)).then((mod) => {
     for (const [holder, levels] of notes) {
-      holder.replaceChildren(...levels.map((id, k) => {
+      const list = levels.map((id, k) => {
         const n = newQuestions(app.state, meta.subject, mod.lessons.find((l) => l.id === id));
-        return n ? h('p', { class: 'lesson-grown muted small' }, `${t(`level_${k + 1}`)} \u00b7 ${t('lessonGrown', n)}`) : null;
-      }).filter(Boolean));
+        return n ? t('grownAt', n, t(`level_${k + 1}`)) : null;
+      }).filter(Boolean);
+      if (list.length) holder.replaceChildren(h('p', { class: 'lesson-grown muted small' }, t('grownLevels', list.join(', '))));
     }
   }).catch(() => {});
 }
