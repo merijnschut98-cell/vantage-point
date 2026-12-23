@@ -1003,3 +1003,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | re-review reworked old lessons perf.kpis | sonnet | 26 | 4.2 min | 207k | approved after 5 small texts |
 | 2026-12-23 | second blind round, goals test | sonnet | 1 | 0.3 min | 89k | 41 of 42 right |
 | 2026-12-23 | re-review practice test perf.goals | sonnet | 30 | 2.7 min | 239k | approved after 3 small texts |
+| 2026-12-23 | draft practice test perf.kpis (42 items, 2 charts) | sonnet | - | - | - | in review |
