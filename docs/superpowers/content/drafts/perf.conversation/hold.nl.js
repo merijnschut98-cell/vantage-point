@@ -222,7 +222,7 @@ export default {
           title: 'Een eerlijke nee is winst',
           teach: [
             'Maak het makkelijk om nu nee te zeggen: “Als het niet past, hoor ik dat liever nu dan donderdag.” Een nee nu geeft tijd voor een andere dag of een andere weg. Stil blijven en niet leveren geeft die tijd niet.',
-            'Zegt hij nee, dan vraag je wat wel kan. Ga niet duwen tot hij toch ja zegt: dat ja houdt niet. Meer over nee zeggen staat in Onderhandelen en voet bij stuk houden.',
+            'Zegt hij nee, dan vraag je wat wel kan. Ga niet duwen tot hij toch ja zegt: dat ja houdt niet. Meer over nee zeggen staat in Onderhandelen en voet bij stuk houden (Nee zeggen en een ruil aanbieden).',
           ],
           why: [
             'Wie ja moet zeggen om van je af te komen, doet het niet. De afspraak bestaat dan alleen op papier.',

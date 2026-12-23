@@ -39,7 +39,7 @@ export default {
           title: 'Fact, explanation, judgement',
           teach: [
             'Keep three things apart. The fact is what the number says, for example “7 of the 10 orders left on the planned day”. The explanation is what you think is behind it. The judgement is what you think of it.',
-            'You can check a fact together. An explanation is a guess: you still have to check it, so ask about it. A judgement is your opinion about good or bad.\n\nIn the talk, say the fact first.',
+            '• You can check a fact together.\n• An explanation is a guess: you still have to check it, so ask about it.\n• A judgement is your opinion about good or bad.\n\nIn the talk, say the fact first.',
           ],
           why: [
             'The other person may agree with a number and not with your explanation. Mix them, and he rejects the whole story at once.',
@@ -613,7 +613,7 @@ export default {
           title: 'Three questions for his manager',
           teach: [
             'If something is left that seems to lie with Hans, that is a talk between Hans and his manager. Give her three questions to ask Hans himself: Do you know how? Do you have what you need? What is in the way?',
-            'Do not answer those questions for Hans, not even if Sandra insists. You do not know what he would say. How to help someone along with questions is in the module Leading people.',
+            'Do not answer those questions for Hans, not even if Sandra insists. You do not know what he would say. How to help someone along with questions is in Leading people (Coaching with Toyota Kata).',
           ],
           why: [
             'A verdict on someone without his side is a guess. These three questions are about things a manager can do something about: explanation, means and obstacles.',
