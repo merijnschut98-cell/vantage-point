@@ -2375,7 +2375,7 @@ export default {
           id: 'helps',
           title: 'Waar een batterij helpt',
           teach: [
-            'Waar het helpt: achter het knelpunt geplaatst en gestuurd op het lokale probleem. In een gebied vol zon laadt hij ’s middags en loopt hij ’s avonds leeg.\n\nPeak shaving is de hoogste pieken van een aansluiting afvlakken. Een batterij achter de meter, aan de kant van de klant, kan de afnamepiek van een fabriek afvlakken, zodat het bedrijf met een kleinere aansluiting toe kan. Bij een druk LS-station kan een kleine batterij een trafowissel een paar jaar uitstellen.',
+            'Waar het helpt: achter het knelpunt geplaatst en gestuurd op het lokale probleem. In een gebied vol zon laadt hij ’s middags en loopt hij ’s avonds leeg.\n\nPeak shaving is de hoogste pieken van een aansluiting aftoppen. Een batterij achter de meter, aan de kant van de klant, kan de afnamepiek van een fabriek aftoppen, zodat het bedrijf met een kleinere aansluiting toe kan. Bij een druk LS-station kan een kleine batterij een trafowissel een paar jaar uitstellen.',
           ],
           why: [
             'Een batterij verlicht het knelpunt alleen als hij erachter staat en geladen is voor de piek. Laadt hij als het lokaal druk is, of ontlaadt hij waar de kabel al leeg is, dan maakt hij het erger.',
