@@ -73,6 +73,7 @@ test('pass and fail on screen: every question with the answers; a miss names the
     await tick();
     assert.equal(after.querySelector('.known-btn').textContent, 'Dit ken ik al: Werkkennis');
     const undo = after.querySelector('.known-undo');
+    assert.ok(after.childNodes[1].querySelector('.known-undo'), 'the next check first, the undo below it');
     undo.click();
     assert.equal(ok.calls.length, 0, 'the first tap only asks');
     undo.click();

@@ -1139,7 +1139,7 @@ const knownCheckSection = (width, { pass, scheme = 'light' }) => async ({ browse
   const tall = async (sel) => { const b = await page.locator(sel).first().boundingBox(); check(!!b && b.height >= 44, `${sel} is lower than 44 px`); };
   try {
     await page.addInitScript(SKIP_WELCOME);
-    await page.goto(server.url);
+    await page.goto(server.base);
     await page.waitForFunction(() => window.__app);
     await page.evaluate(async () => {
       const { loadModule } = await import('/src/content/courses/index.js');
@@ -1159,6 +1159,8 @@ const knownCheckSection = (width, { pass, scheme = 'light' }) => async ({ browse
     check(await page.locator('.quiz-hint-btn, .quiz-back').count() === 0, 'a hint or back button during the check');
     await noOverflow(page, where, check);
     await shot('check');
+    // Leaving now would lose nothing: only the last answer records.
+    check(await page.evaluate(() => { const c = window.__app.state.courses.eng; return !c.levelChecks && !(c.sessions || []).length; }), 'something recorded before the last answer');
     for (let i = 0; i < 8; i++) {
       await page.evaluate((miss) => {
         const right = window.__answers[document.querySelector('.quiz-card .quiz-q').textContent];
@@ -1185,6 +1187,15 @@ const knownCheckSection = (width, { pass, scheme = 'light' }) => async ({ browse
     }
     await noOverflow(page, where, check);
     await shot(pass ? 'module-after-pass' : 'module-after-fail');
+    if (pass) {
+      await page.locator('.known-undo').click();
+      check(await page.locator('.path-known').count() >= 4, 'one tap already undid it');
+      await noOverflow(page, where, check);
+      await page.locator('.known-undo').click();
+      await page.locator('.known-tomorrow').waitFor();
+      check(await page.locator('.path-known').count() === 0, 'the label is still there after the undo');
+      await shot('module-after-undo');
+    }
   } catch (e) { check(false, e.message.split('\n')[0]); } finally { await ctx.close(); }
   return errors;
 };
@@ -1206,8 +1217,10 @@ export const microSections = [
   { name: 'flashcards in dark mode: wrong option, first-try back and repeat card', run: flashDarkSection },
   ...[320, 390].map((w) => ({ name: `Snap ik niet at ${w} px: a tap shows the simpler text or a plain "not yet" and records the flag, offline too`, run: helpSection(w, { shot: true }) })),
   { name: 'Snap ik niet in dark mode with reduced motion', run: helpSection(390, { scheme: 'dark', reduced: true, shot: true }) },
-  { name: 'Dit ken ik al at 360 px: passed, the lessons are marked and Werkkennis is offered', run: knownCheckSection(360, { pass: true }) },
-  { name: 'Dit ken ik al at 360 px in dark mode: not passed, the lessons to open and tomorrow again', run: knownCheckSection(360, { pass: false, scheme: 'dark' }) },
+  ...['light', 'dark'].flatMap((scheme) => [
+    { name: `Dit ken ik al at 360 px (${scheme}): passed, the lessons are marked, Werkkennis is offered, undone with two taps`, run: knownCheckSection(360, { pass: true, scheme }) },
+    { name: `Dit ken ik al at 360 px (${scheme}): not passed, the lessons to open and tomorrow again`, run: knownCheckSection(360, { pass: false, scheme }) },
+  ]),
 ];
 
 // Run on its own: node e2e/micro.mjs [outDir]

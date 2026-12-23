@@ -20,6 +20,7 @@ export function knownSection(app, meta) {
   const today = app.today();
   const box = h('div', { class: 'known-row' });
   const checks = [];
+  const undos = []; // below the checks: the way on comes first
   for (const level of CHECK_LEVELS) {
     const name = t(`level_${level}`);
     if (checkOpen(app.state, meta, level)) {
@@ -39,9 +40,10 @@ export function knownSection(app, meta) {
           app.go('module', { subject: meta.subject, moduleId: meta.id });
         },
       }, t('knownUndo', name));
-      box.append(h('div', { class: 'known-item' }, btn));
+      undos.push(h('div', { class: 'known-item' }, btn));
     }
   }
+  box.append(...undos);
   if (!box.childNodes.length) return null;
   // The button shows once the questions are counted: a level with too few of them gets none.
   if (checks.length) {

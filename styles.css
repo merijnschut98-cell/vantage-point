@@ -888,7 +888,7 @@ details.finder summary::-webkit-details-marker { display: none; }
 .known-row:has(.known-item:not(:empty)) { margin-top: -8px; }
 .known-row .known-item:empty { display: none; }
 .path-known { font-size: var(--text-xs); line-height: 1.15; letter-spacing: -0.05em; color: var(--muted); font-style: italic; text-align: center; }
-.known-missed { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.known-missed { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .module-screen .module-continue { width: 100%; margin-top: 4px; }
 .lesson-list { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 8px; }
 .lesson-row { display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 8px 8px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
