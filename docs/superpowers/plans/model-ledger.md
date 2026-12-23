@@ -1068,3 +1068,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review of wave 1 (perf.kpis, moved lessons) | opus | 55 | 18 min | 118k | 2000 simulated sync histories, no loss; text fixes applied |
 | 2026-12-23 | wire perf.goals, wave 2 | sonnet | - | - | - | 2597 tests pass; in opus review |
 | 2026-12-23 | review of wave 2 (perf.goals) | opus | 69 | 20.6 min | 147k | 2100 simulated histories, no loss; low findings applied |
+| 2026-12-23 | two Dutch legal points (bill 35.592, AP on illness) | haiku | 14 | 1.0 min | 101k | bill last seen pending; AP site closed to fetching |
+| 2026-12-23 | English read of perf.data, kpis, goals | sonnet | 36 | 14.4 min | 136k | no truth errors; 84 replacements applied |
+| 2026-12-23 | prepare drafts of waves 4 to 7 | sonnet | 52 | 25.1 min | 255k | 5 commits; in review |
