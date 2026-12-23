@@ -99,7 +99,7 @@ export default {
         {
           q: 'What goes with bias? Pick all the right answers.',
           kind: 'all',
-          options: ['More data does not make it disappear', 'The gap keeps going the same way', 'You tackle it where things are written down', 'Over a month the gap averages out', 'It arises when someone crosses things out on purpose'],
+          options: ['Over a month the gap averages out', 'More data does not make it disappear', 'The gap keeps going the same way', 'It arises when someone crosses things out on purpose', 'You tackle it where things are written down'],
           answers: ['More data does not make it disappear', 'The gap keeps going the same way', 'You tackle it where things are written down'],
           why: 'Bias stays however much you collect, and usually nobody means it. You change something about the writing down.',
         },
@@ -329,7 +329,7 @@ export default {
           id: 'beside',
           title: 'The error next to the decision',
           teach: [
-            'A number need not be perfect, but it must be good enough for what you do with it. Take a limit of 90, and a number that may be 3 points off.\n\nIf it says 78 on the board, the true value is 75 to 81. It stays below: the error does not matter. If it says 91, that is 88 to 94. The true value can be below: the error does matter.',
+            'A number need not be perfect, but it must be good enough for what you do with it. Take an action line of 90, and a number that may be 3 points off.\n\nIf it says 78 on the board, the true value is 75 to 81. It stays below: the error does not matter. If it says 91, that is 88 to 94. The true value can be below: the error does matter.',
             'And a check without errors is no proof. Draw 20 lines by lot, not the top ones. If none is wrong, up to about 15 in 100 in the whole file can still be wrong. It says nothing about missing lines. More in the lesson Measuring before concluding.',
           ],
           why: [
@@ -340,7 +340,7 @@ export default {
             'Think of a bridge with three metres of clearance. If your lorry is two metres high, a centimetre does not matter. If it is nearly three, you want to know exactly.',
             'Think of apples in a crate. You pick up a few and they are sound. That is good news, but a rotten one may still lie at the bottom.',
           ],
-          pictures: [{ id: 'perf.data.goodenough.range', alt: 'Table: at 78 the number stays below the limit of 90, at 91 it can be below it.' }],
+          pictures: [{ id: 'perf.data.goodenough.range', alt: 'Table: at 78 the number stays below the action line of 90, at 91 it can be below it.' }],
           ask: ['r0', 'c0', 'c2'],
         },
         {
@@ -473,7 +473,7 @@ export default {
         {
           q: 'A colleague reports: “90 percent of complaints are solved within a week.” Which questions help you decide whether you can steer on it? Pick all the right answers.',
           kind: 'all',
-          options: ['Which decision do you take with this percentage?', 'Which complaints are not counted?', 'Are there complaints that stay out of the system?', 'Is it higher than last month’s figure?', 'Do other departments have a percentage like this?'],
+          options: ['Which decision do you take with this percentage?', 'Is it higher than last month’s figure?', 'Which complaints are not counted?', 'Do other departments have a percentage like this?', 'Are there complaints that stay out of the system?'],
           answers: ['Which decision do you take with this percentage?', 'Which complaints are not counted?', 'Are there complaints that stay out of the system?'],
           why: 'What counts, what is missing and which decision hangs on it tell you whether to steer on it. A comparison does not.',
         },
@@ -570,7 +570,7 @@ export default {
           id: 'talk',
           title: 'Talk or target',
           teach: [
-            'A score like this opens a talk well: what did the auditor see, what does the team think, what is changing? As a target to judge people on, it is weak. It then pays to choose the scorer, to tidy up just before the audit or to ask happy customers.\n\nBy rule of thumb, set a target only once scorers agree, the description is fixed and something countable stands beside it. See the lesson When the number becomes the goal.',
+            'A score like this opens a talk well: what did the auditor see, what does the team think, what is changing? As a target to judge people on, it is weak. It then pays to choose the scorer, to tidy up just before the audit or to ask happy customers.\n\nBy rule of thumb, set a target only once scorers agree, the description is fixed and something countable stands beside it. See the module Behaviour and incentives.',
           ],
           why: [
             'A judgement is easier to influence than a count. The more hangs on it, the more that starts to play a part.',

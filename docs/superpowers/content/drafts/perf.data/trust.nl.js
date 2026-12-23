@@ -99,7 +99,7 @@ export default {
         {
           q: 'Wat past bij een vaste afwijking? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Meer gegevens laten hem niet verdwijnen', 'De afwijking gaat telkens dezelfde kant op', 'Je pakt hem aan waar genoteerd wordt', 'Over een maand middelt de afwijking vanzelf uit', 'Hij ontstaat als iemand met opzet iets wegstreept'],
+          options: ['Over een maand middelt de afwijking vanzelf uit', 'Meer gegevens laten hem niet verdwijnen', 'De afwijking gaat telkens dezelfde kant op', 'Hij ontstaat als iemand met opzet iets wegstreept', 'Je pakt hem aan waar genoteerd wordt'],
           answers: ['Meer gegevens laten hem niet verdwijnen', 'De afwijking gaat telkens dezelfde kant op', 'Je pakt hem aan waar genoteerd wordt'],
           why: 'Een vaste afwijking blijft staan hoeveel je ook verzamelt, en opzet is er meestal niet bij. Je verandert iets aan het noteren.',
         },
@@ -329,7 +329,7 @@ export default {
           id: 'beside',
           title: 'De fout naast het besluit',
           teach: [
-            'Een cijfer hoeft niet perfect te zijn, wel goed genoeg voor wat je ermee doet. Stel: je hebt een grens van 90, en het cijfer kan er 3 punten naast zitten.\n\nStaat er op het bord 78, dan is de echte waarde 75 tot 81. Die blijft eronder: de fout doet er niet toe. Staat er 91, dan is dat 88 tot 94. De echte waarde kan eronder liggen: de fout doet er wel toe.',
+            'Een cijfer hoeft niet perfect te zijn, wel goed genoeg voor wat je ermee doet. Stel: je hebt een actiegrens van 90, en het cijfer kan er 3 punten naast zitten.\n\nStaat er op het bord 78, dan is de echte waarde 75 tot 81. Die blijft eronder: de fout doet er niet toe. Staat er 91, dan is dat 88 tot 94. De echte waarde kan eronder liggen: de fout doet er wel toe.',
             'En een controle zonder fouten is geen bewijs. Loot 20 regels, pak niet de bovenste. Is er geen fout bij, dan kunnen er in het hele bestand nog tot ongeveer 15 van de 100 fout zijn. Over ontbrekende regels zegt dit niets. Meer in de les Meten voordat je concludeert.',
           ],
           why: [
@@ -340,7 +340,7 @@ export default {
             'Denk aan een viaduct met drie meter doorrijhoogte. Is je vrachtwagen twee meter hoog, dan maakt een centimeter niet uit. Is hij bijna drie meter, dan wil je het precies weten.',
             'Denk aan appels in een kist. Je pakt er een paar en ze zijn gaaf. Dat is goed nieuws, maar er kan onderin nog een rotte liggen.',
           ],
-          pictures: [{ id: 'perf.data.goodenough.range', alt: 'Tabel: bij 78 blijft het cijfer onder de grens van 90, bij 91 kan het eronder zijn.' }],
+          pictures: [{ id: 'perf.data.goodenough.range', alt: 'Tabel: bij 78 blijft het cijfer onder de actiegrens van 90, bij 91 kan het eronder zijn.' }],
           ask: ['r0', 'c0', 'c2'],
         },
         {
@@ -473,7 +473,7 @@ export default {
         {
           q: 'Een collega meldt: “90 procent van de klachten is binnen een week opgelost.” Welke vragen helpen je beslissen of je erop kunt sturen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Welk besluit neem je met dit percentage?', 'Welke klachten tellen niet mee?', 'Zijn er klachten die niet in het systeem komen?', 'Is het hoger dan het cijfer van vorige maand?', 'Hebben andere afdelingen ook zo’n cijfer?'],
+          options: ['Welk besluit neem je met dit percentage?', 'Is het hoger dan het cijfer van vorige maand?', 'Welke klachten tellen niet mee?', 'Hebben andere afdelingen ook zo’n cijfer?', 'Zijn er klachten die niet in het systeem komen?'],
           answers: ['Welk besluit neem je met dit percentage?', 'Welke klachten tellen niet mee?', 'Zijn er klachten die niet in het systeem komen?'],
           why: 'Wat meetelt, wat ontbreekt en welk besluit eraan hangt zeggen of je erop kunt sturen. Een vergelijking zegt dat niet.',
         },
@@ -570,7 +570,7 @@ export default {
           id: 'talk',
           title: 'Gesprek of doel',
           teach: [
-            'Zo’n score opent goed een gesprek: wat zag de auditor, wat vindt het team, wat verandert er? Als afrekendoel is hij zwakker. Dan gaat het lonen om de beoordelaar te kiezen, vlak voor de audit op te ruimen of tevreden klanten te vragen.\n\nPraktijkregel: maak er pas een doel van als beoordelaars het eens zijn, de omschrijving vastligt en er iets telbaars naast staat. Meer in de les Als het cijfer het doel wordt.',
+            'Zo’n score opent goed een gesprek: wat zag de auditor, wat vindt het team, wat verandert er? Als afrekendoel is hij zwakker. Dan gaat het lonen om de beoordelaar te kiezen, vlak voor de audit op te ruimen of tevreden klanten te vragen.\n\nPraktijkregel: maak er pas een doel van als beoordelaars het eens zijn, de omschrijving vastligt en er iets telbaars naast staat. Meer in de module Gedrag en prikkels.',
           ],
           why: [
             'Een oordeel is makkelijker te beïnvloeden dan een telling. Hoe meer er van afhangt, hoe meer dat gaat spelen.',

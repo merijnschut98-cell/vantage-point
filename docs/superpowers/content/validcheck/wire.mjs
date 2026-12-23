@@ -10,6 +10,12 @@ const TABLE = {
       ['lead', 'Leading and lagging', 'Voorlopend en achterlopend', ['chain', 'findlead', 'predict', 'activity']],
       ['tree', 'From goal to indicators', 'Van doel naar indicatoren', ['drivers', 'tree', 'shape', 'strategymap']],
       ['define', 'Defining an indicator', 'Een indicator definiëren', ['meaning', 'kpicard', 'change', 'dictionary']]] },
+  'perf.data': { track: 'data', level: 1, title: ['Data and measuring', 'Data en meten'], files: ['collect', 'trust', 'source', 'shape'], pictures: ['collect.pictures', 'trust.pictures', 'source.pictures', 'shape.pictures'],
+    topics: [
+      ['collect', 'Collecting data', 'Gegevens verzamelen', ['record', 'routine', 'method', 'burden']],
+      ['trust', 'Can you trust it', 'Kun je het vertrouwen', ['error', 'twoway', 'goodenough', 'ratings']],
+      ['source', 'One source', 'Eén bron', ['path', 'extract', 'reconcile', 'corrections']],
+      ['shape', 'The shape of data', 'De vorm van data', ['average', 'summary', 'mix', 'blindspot']]] },
 };
 const T = TABLE[id];
 const [subject, slug] = id.split('.');
@@ -37,7 +43,7 @@ for (const lang of ['nl', 'en']) {
 fs.copyFileSync(path.join(D, 'bank.blueprint.js'), path.join(C, 'banks', `${id}.blueprint.js`));
 shell.push(`src/content/courses/banks/${id}.blueprint.js`);
 const pics = {};
-for (const f of [...T.pictures.map((p) => `pictures.${p}.js`), 'bank.pictures.js']) for (const [k, v] of Object.entries(await load(f))) { if (pics[k]) throw new Error(`picture twice ${k}`); pics[k] = v; }
+for (const f of [...T.pictures.map((p) => (p.includes('.') ? `${p}.js` : `pictures.${p}.js`)), 'bank.pictures.js']) for (const [k, v] of Object.entries(await load(f))) { if (pics[k]) throw new Error(`picture twice ${k}`); pics[k] = v; }
 fs.writeFileSync(path.join(C, 'pictures', `${id}.js`), `export default ${j(pics, null, 1)};\n`);
 shell.push(`src/content/courses/pictures/${id}.js`, `src/content/courses/maps/${subject}.js`);
 const sub = (file, a, b) => { const p = path.join(out, file); const s = fs.readFileSync(p, 'utf8'); const t = s.replace(a, b); if (t === s) throw new Error(`no match in ${file}: ${a}`); fs.writeFileSync(p, t); };
