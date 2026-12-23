@@ -89,10 +89,13 @@ test('offer before start, and without a waiting worker, does nothing', () => {
 
 test('app.js hands the registration to the updater and offers on every move to home', () => {
   const app = fs.readFileSync('src/app.js', 'utf8');
-  assert.match(app, /import \{ updater \} from '\.\/core\/swupdate\.js';/);
+  // Under the worker before this one a new file is missing until the update is whole: with a static import a phone whose
+  // update was cut short would not start offline.
+  assert.match(app, /import\('\.\/core\/swupdate\.js'\)\.then\(/);
+  assert.ok(!/^import .*swupdate/m.test(app), 'no static import');
   assert.ok(!app.includes('updateReady'), 'the old flag is gone');
   assert.ok(!app.includes("addEventListener('controllerchange'"), 'the listener lives in swupdate.js');
-  assert.match(app, /app\.update\.start\(reg\)/);
+  assert.match(app, /if \(app\.update\) app\.update\.start\(reg\)/);
   assert.match(app, /if \(this\.update && this\.update\.state\.ready && screen === 'home'\) \{/);
   const go = app.slice(app.indexOf('  go(screen, params = {}) {'));
   const set = go.indexOf('root.dataset.screen = screen;');

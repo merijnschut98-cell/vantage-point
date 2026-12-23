@@ -33,7 +33,6 @@ import { loadModule } from './content/courses/index.js';
 import { commitPlanDraft, newPlanId, withEnglish } from './core/course.js';
 import { backfillFlair, afterSync } from './core/flair.js';
 import { createCloud } from './core/cloud.js';
-import { updater } from './core/swupdate.js';
 import { createSyncer, createAccounts, ownerOf, handsOf, handedOf, authReturn } from './core/syncer.js';
 import { recordings } from './core/recordings.js';
 import { sameOwner } from './core/storage.js';
@@ -470,12 +469,16 @@ window.addEventListener('beforeinstallprompt', (e) => {
 // background and waits. It takes over while the home screen shows, and the
 // page then reloads: never mid-lesson (src/core/swupdate.js).
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  app.update = updater({
-    container: navigator.serviceWorker,
-    atHome: () => root.dataset.screen === 'home',
-    reload: () => location.reload(),
-  });
-  navigator.serviceWorker.register('./sw.js').then((reg) => { app.swReg = reg; app.update.start(reg); }).catch((err) => { app.swError = err && err.name; });
+  // Not a static import: the worker before this design puts this file in its old cache, where swupdate.js is missing
+  // until the new worker is whole. The app would then not start offline. Without it a new version comes at a next start.
+  import('./core/swupdate.js').then(({ updater }) => {
+    app.update = updater({
+      container: navigator.serviceWorker,
+      atHome: () => root.dataset.screen === 'home',
+      reload: () => location.reload(),
+    });
+  }).catch(() => {})
+    .then(() => navigator.serviceWorker.register('./sw.js').then((reg) => { app.swReg = reg; if (app.update) app.update.start(reg); }).catch((err) => { app.swError = err && err.name; }));
 }
 
 // Cover missed days with streak freezes: at boot and whenever the installed
