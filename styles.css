@@ -881,7 +881,7 @@ details.finder summary::-webkit-details-marker { display: none; }
 .topic-count { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); }
 .lesson .card { margin-bottom: 12px; }
 .teach-text { font-size: var(--text-md); line-height: 28px; margin: 8px 0; }
-.teach-text p { margin: 0 0 0.8em; }
+.teach-text p { margin: 0 0 0.8em; white-space: pre-line; } /* a single line break in the content (steps, checks, rows of a file) stays a line break */
 .teach-text p:last-child { margin-bottom: 0; }
 button.term { all: unset; cursor: pointer; color: inherit; text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 button.term[aria-expanded="true"] { color: var(--accent-dark); }
