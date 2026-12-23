@@ -249,7 +249,9 @@ function checkKindMix(l, at, errs) {
 // ---- Voice parts (Speaking pilot, design 4.2) ----
 // A part may carry a `voice` take: he records, sees the picture, listens back and ticks a self-check.
 // It never fails on a measured number. The fixed lists live here and in i18n (voice_check_<id>).
-export const VOICE_KINDS = ['read', 'hold', 'glide', 'free', 'shadow'];
+export const VOICE_KINDS = ['read', 'hold', 'glide', 'free', 'shadow', 'reply'];
+export const VOICE_LINES = [1, 3];
+export const VOICE_LINE_CHARS = 160;
 export const VOICE_MEASURES = ['pauses', 'pace', 'phrases', 'pitch', 'volume', 'endings', 'phonation'];
 export const VOICE_CHECKS = ['calmPace', 'pauseAtMarks', 'pauseAtKey', 'fewFillers', 'wholePhrases', 'slowKey', 'twoCounts', 'clearEnd', 'heardBack', 'steadyTone', 'keyWord', 'fallEnd', 'lowerSlower', 'moreMelody', 'easyBreath', 'breathAtPauses', 'calmStart', 'frontHum', 'clearWords', 'strongEnd', 'carries', 'fitsRoom', 'together', 'coreFirst', 'thenQuiet', 'noShrink', 'heldLine'];
 export const VOICE_COMPARE = ['previous', 'baseline', 'none'];
@@ -260,17 +262,25 @@ export function checkVoice(v, w, errs) {
   if (!VOICE_KINDS.includes(v.kind)) errs.push(`${w}: voice kind must be one of ${VOICE_KINDS.join(', ')}`);
   if ((v.kind === 'read' || v.kind === 'shadow') && !str(v.text)) errs.push(`${w}: a ${v.kind} voice part needs text`);
   if (v.kind !== 'read' && v.kind !== 'shadow' && 'text' in v) errs.push(`${w}: only read and shadow take text`);
+  if (v.kind === 'reply') {
+    const l = v.lines;
+    if (!Array.isArray(l) || l.length < VOICE_LINES[0] || l.length > VOICE_LINES[1] || !l.every((x) => str(x) && x.length <= VOICE_LINE_CHARS && !/[<>|\n]|\*\*/.test(x))) errs.push(`${w}: a reply voice part needs ${VOICE_LINES[0]} to ${VOICE_LINES[1]} lines of plain text, at most ${VOICE_LINE_CHARS} characters each`);
+  } else if ('lines' in v) errs.push(`${w}: only reply takes lines`);
   if (!(Number.isInteger(v.seconds) && v.seconds >= VOICE_SECONDS[0] && v.seconds <= VOICE_SECONDS[1])) errs.push(`${w}: voice seconds must be a whole number from ${VOICE_SECONDS[0]} to ${VOICE_SECONDS[1]}`);
   if (!Array.isArray(v.measure) || !v.measure.length || !v.measure.every((m) => VOICE_MEASURES.includes(m)) || !distinct(v.measure)) errs.push(`${w}: voice measure must list known measures (${VOICE_MEASURES.join(', ')})`);
   if (!Array.isArray(v.check) || !v.check.length || v.check.length > 3 || !v.check.every((c) => VOICE_CHECKS.includes(c)) || !distinct(v.check)) errs.push(`${w}: voice check must list 1 to 3 known self-check items (${VOICE_CHECKS.join(', ')})`);
   if ('compare' in v && !VOICE_COMPARE.includes(v.compare)) errs.push(`${w}: voice compare must be one of ${VOICE_COMPARE.join(', ')}`);
-  for (const k of Object.keys(v)) if (!['kind', 'text', 'seconds', 'measure', 'check', 'compare', 'baseline'].includes(k)) errs.push(`${w}: unknown voice field ${k}`);
+  for (const k of Object.keys(v)) if (!['kind', 'text', 'lines', 'seconds', 'measure', 'check', 'compare', 'baseline'].includes(k)) errs.push(`${w}: unknown voice field ${k}`);
   if ('baseline' in v && v.baseline !== true) errs.push(`${w}: voice baseline must be true`);
 }
 
 // Every lesson of the voice module has at least one voice part, and en and nl agree on them.
 export function checkVoiceModule(en, nl, meta) {
   const errs = [];
+  // In every module: a reply part has as many lines in en as in nl.
+  const counts = (file) => ((file && file.lessons) || []).flatMap((l) => (Array.isArray(l.parts) ? l.parts : []).filter((p) => p && p.voice && Array.isArray(p.voice.lines)).map((p) => [`${l.id}.${p.id}`, p.voice.lines.length]));
+  const nlCounts = new Map(counts(nl));
+  for (const [id, n] of counts(en)) if (nlCounts.has(id) && nlCounts.get(id) !== n) errs.push(`${id}: voice lines differ in number between en and nl`);
   if (meta.id !== 'speak.voice') return errs;
   for (const [lang, file] of [['en', en], ['nl', nl]]) {
     for (const l of (file && file.lessons) || []) {
