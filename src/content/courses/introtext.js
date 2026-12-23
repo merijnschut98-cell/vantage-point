@@ -320,4 +320,10 @@ export default {
     en: ['A target or a bonus does something to people, and not always what was intended. This module shows how numbers steer behaviour and why bad news sometimes stays put. After it you can warn a client about side effects and help make sure problems come out into the open.',
       'You start with When a number becomes a target. Then comes Rewards and recognition, about money, compliments and removing annoyances. Last is Getting red on the table: how to hear the bad news in time and what you do with it next.'],
   },
+  'perf.conversation': {
+    nl: ['Een rood cijfer leidt snel tot de opdracht om beter je best te doen, en daar heeft niemand iets aan. In deze module oefen je gesprekken over prestaties die eindigen in iets wat iemand kan doen. Je leert ook terugkoppelen aan een team en afspraken opvolgen zonder dat je iemands baas bent.',
+      'Eerst Het prestatiegesprek, met feiten, oorzaak en afspraak. Dan Feedback op resultaat, aan een team en aan een leidinggevende. Tot slot Afspraken en aanspreken: een afspraak die houdt en wat je doet als dat niet lukt.'],
+    en: ['A red number easily turns into an order to try harder, and that helps nobody. In this module you practise conversations about performance that end in something a person can do. You also learn to give a team feedback and to follow up agreements without being anybody’s boss.',
+      'First The performance conversation, with facts, cause and commitment. Then Feedback on results, to a team and to a leader. Last Agreements and holding people to them: an agreement that holds and what you do when it does not.'],
+  },
 };
