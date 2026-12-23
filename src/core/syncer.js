@@ -312,11 +312,14 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
     return true;
   }
 
+  const dropLogin = () => { for (const k of keysOf(store).filter((x) => x.startsWith('sb-'))) drop(store, k); };
+  // `leaving` stays until the login is gone: a page that closes or loads again before that leaves the rest to boot().
   async function off() {
-    set({ syncOn: false }); // first: nothing may ask or sync while the sign-out runs
+    set({ syncOn: false, leaving: true }); // first: nothing may ask or sync while the sign-out runs
     // Without a network and with a token that has run out, the client tries for 25 seconds.
     await Promise.race([cloud.signOut(), wait(3000)]);
-    for (const k of keysOf(store).filter((x) => x.startsWith('sb-'))) drop(store, k);
+    dropLogin();
+    set({ leaving: undefined });
   }
 
   async function decide(email, verified) {
@@ -373,7 +376,7 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
     },
     // One last sync while the login is still there, so that nothing has to be set aside later.
     async turnOff() {
-      set({ syncOn: false });
+      set({ syncOn: false, leaving: true });
       await Promise.race([syncer.syncNow({ fresh: true }), wait(5000)]);
       await off();
     },
@@ -385,6 +388,10 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
     },
     // At every start and after a restored backup, before the first sync.
     boot() {
+      if (getState().settings.leaving) {
+        if (!getState().settings.syncOn) dropLogin();
+        set({ leaving: undefined });
+      }
       if (typeof getState().settings.syncOwner !== 'string') {
         const owner = ownerOf(getState());
         if (owner) set({ syncOwner: owner });
