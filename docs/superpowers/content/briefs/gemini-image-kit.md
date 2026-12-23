@@ -270,7 +270,7 @@ Check: as above.
 | wig | A glass lantern with a steady flame standing on a windy quay, dry leaves whirling around it. |
 | wigrun | A blank chalk scoreboard with wooden pegs beside a village sports pitch, a box of chalk on the shelf below. |
 | wigfit | An iron hand pump in a farmyard with water pouring from its spout into a half-filled bucket. |
-| wiglast | Empty, weathered wooden stocks standing on a village green. |
+| wiglast | A young tree standing firmly on its own in a meadow, the stake and cloth ties that once held it lying in the grass beside it. |
 
 Check: as above.
 
@@ -322,7 +322,7 @@ Check: as above.
 |---|---|
 | risk | A clear workshop walkway with the power cables carried safely overhead in a tray, a coiled floor cable lying put away at the side. |
 | lmra | A flat roof glistening wet after rain, a guard rail along its edge and the roof hatch still closed. |
-| bowtie | Several slices of holed Swiss cheese standing upright one behind another on a wooden board, their holes not lining up. |
+| bowtie | A heavy iron mooring ring set in a stone quay, three ropes running into it from the left and three running out of it to the right, all pulled taut. |
 | change | A machine newly moved on a factory floor, its old outline still visible, fresh yellow walkway lines painted beside the faded old ones. |
 | loto | A rotary isolator handle on a grey cabinet turned to off, a red lockout hasp and padlock through it with a blank tag. |
 | nen3140 | A closed and locked grey switch cabinet in a substation room, a yellow and black line painted on the floor in front of it. |
