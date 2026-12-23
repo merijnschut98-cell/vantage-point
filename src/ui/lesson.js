@@ -54,7 +54,8 @@ export function prose(cls, text, terms = []) {
         def.hidden = same;
         if (!same) {
           btn.setAttribute('aria-expanded', 'true');
-          def.replaceChildren(h('b', {}, seg.term), seg.en ? h('span', { class: 'term-en', lang: 'en' }, ` · EN: ${seg.en}`) : null, ': ', seg.def);
+          // Spread, not null: replaceChildren would write the word "null".
+          def.replaceChildren(h('b', {}, seg.term), ...(seg.en ? [h('span', { class: 'term-en', lang: 'en' }, ` · EN: ${seg.en}`)] : []), ': ', seg.def);
         }
       };
       return en ? [btn, en] : btn;
@@ -1047,7 +1048,7 @@ export function renderLesson(app, params, root) {
         subject, level: place.level, text,
         onBegin: () => { app.setState(markLevelSeen(app.state, subject, topicKey, place.level)); draw(); },
       });
-      main.replaceChildren(placeText ? h('p', { class: 'lesson-place muted small' }, placeText) : null, ...nodes);
+      main.replaceChildren(...(placeText ? [h('p', { class: 'lesson-place muted small' }, placeText)] : []), ...nodes);
       const heading = main.querySelector('.opener-title');
       if (heading && typeof heading.focus === 'function') heading.focus({ preventScroll: true });
     });

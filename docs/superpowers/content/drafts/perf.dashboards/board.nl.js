@@ -345,7 +345,7 @@ export default {
           why: '60 − 10 = 50 werkminuten; 50 / 2 = 25 stuks.',
         },
         {
-          q: 'Waar staat SQDC voor op een prestatiebord?',
+          q: 'Waar staat SQDC voor op een prestatiebord?', hint: 'Het zijn vier Engelse woorden; het eerste gaat over veiligheid.',
           options: [
             'Speed, quantity, downtime, cost: snelheid, aantal, stilstand, kosten',
             'Safety, quantity, demand, capacity: veiligheid, aantal, vraag, capaciteit',

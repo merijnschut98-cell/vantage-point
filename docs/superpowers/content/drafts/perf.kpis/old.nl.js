@@ -78,13 +78,13 @@ export default {
       said: 'Wat je hoort in projecten: “Dat is een achterlopend cijfer. Wat kan het team deze week bewegen dat laat zien waar het heen gaat?”',
       recall: [
         {
-          q: 'Welke van deze is een voorlopende indicator voor leverbetrouwbaarheid?',
+          q: 'Welke van deze is een voorlopende indicator voor leverbetrouwbaarheid?', hint: 'Zoek het cijfer dat al beweegt voordat er iets te laat is.',
           options: ['Leverbetrouwbaarheid in % van de orderregels, over vorige maand', 'Aantal klantklachten over te late levering, in het vorige kwartaal', 'Aandeel orders dat wordt vrijgegeven met al het materiaal op voorraad', 'Omzet per maand uit de orders die geleverd zijn'],
           answer: 'Aandeel orders dat wordt vrijgegeven met al het materiaal op voorraad',
           why: 'Ontbrekend materiaal zorgt later voor late orders, dus dit cijfer beweegt vóór het leverresultaat. De andere worden achteraf gemeten.',
         },
         {
-          q: 'Wat maakt van een cijfer een KPI?',
+          q: 'Wat maakt van een cijfer een KPI?', hint: 'Denk aan het verschil tussen een cijfer op een lijst en een cijfer dat stuurt.',
           options: ['Het staat al jaren op het dashboard van de directie', 'Iemand handelt erop als het beweegt', 'Het wordt dagelijks als cijfer gemeten en vastgelegd', 'Het komt rechtstreeks uit het ERP-systeem (het centrale systeem voor orders en voorraad)'],
           answer: 'Iemand handelt erop als het beweegt',
           lintOk: 'pinned text of pm.perform.kpis: the recall slot keeps its wording',
@@ -235,7 +235,7 @@ export default {
           id: 'stop',
           title: 'Toetsen en stoppen',
           teach: [
-            'Toets de boom met data voordat je erop vertrouwt. Stel twee vragen.\n\nWaardoor schommelt de top? Zoek de tak die meebeweegt; een tak die nauwelijks varieert, verklaart de schommeling niet.\n\nWaar valt het meest te winnen? Zoek de tak met het grootste gat tot een realistisch niveau. Dat kan ook een tak zijn die al maanden even laag staat. Splits die verder.\n\nEen boom die één keer voor een slide is getekend en nooit getoetst, stuurt niets.',
+            'Toets de boom met data voordat je erop vertrouwt. Stel twee vragen.\n\nWaardoor schommelt de top? Zoek de tak die meebeweegt; een tak die nauwelijks varieert, verklaart de schommeling niet.\n\nWaar valt het meest te winnen? Zoek de tak die het verst van een realistisch niveau af zit. Dat kan ook een tak zijn die al maanden even laag staat. Splits die verder.\n\nEen boom die één keer voor een slide is getekend en nooit getoetst, stuurt niets.',
             'Stop met opdelen waar een team wekelijks op het cijfer kan handelen. Dieper gaan voegt vakjes toe waar niemand iets mee doet.\n\nOver de precieze diepte verschillen adviseurs van mening; de praktische toets is of iemand er deze week iets mee kan.',
           ],
           why: ['Een getekende boom is een vermoeden. Met cijfers per tak zie je waar het resultaat werkelijk van afhangt.', 'De boom verbindt het resultaat met werk. Is die verbinding er, dan kost verder tekenen tijd zonder dat er iets bij komt.'],
@@ -476,7 +476,7 @@ export default {
       title: 'Strategiekaarten en de verbanden toetsen',
       pre: [
         {
-          q: 'Hoe verbindt de strategiekaart van Kaplan en Norton de vier invalshoeken van de balanced scorecard?',
+          q: 'Hoe verbindt de strategiekaart van Kaplan en Norton de vier invalshoeken van de balanced scorecard?', hint: 'Vraag je af: als dit doel lukt, wat doet dat voor de andere doelen?',
           options: ['Als vier losse lijsten, ieder van een andere directeur', 'Als een rangorde van welke invalshoek dit jaar het zwaarst telt', 'Als een tabel met per invalshoek de afdeling die erover gaat', 'Als een keten van oorzaak en gevolg, van leren tot financiën'],
           answer: 'Als een keten van oorzaak en gevolg, van leren tot financiën',
           why: 'Vaardigheden en systemen maken betere processen mogelijk, die klanten geven wat ze belangrijk vinden, wat de financiële resultaten drijft.',

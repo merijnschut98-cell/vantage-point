@@ -836,6 +836,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | pm.portfolio deck-ready + fix | sonnet | 34 | 23 min | 252k | approved after 1 round |
 | 2026-12-22 | pm.plan deck-ready + self-fix + fix | sonnet | 69 | 59 min | 250k | approved after 1 round |
 | 2026-12-22 | pm.run deck-ready + fix | sonnet | 32 | 23 min | 250k | approved after 1 round + integrator text |
+| 2026-12-22 | Review of the smoke test rewrite (parallel workers, updated steps) | opus | 20 | 2 min | 184k | sent back once: a marker that could miss its fix, a stderr false alarm, 3 lost checks; all fixed by the integrator |
 | 2026-12-22 | bank pass 1 (8 items) + fix | sonnet | 33 | 11 min | 246k | approved after 1 round |
 | 2026-12-22 | proposal perf.data | opus | 52 | 4 min | 263k | done, review pending |
 | 2026-12-22 | proposal perf.variation | opus | 61 | 5 min | 268k | done, review pending |
@@ -1043,7 +1044,17 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review of the version line | sonnet | - | - | - | 1 Important, 2 Minor, tested diff applied |
 | 2026-12-23 | perf.conversation drafts pass the app validator and lint | sonnet | 30 | 7.2 min | 243k | 34 texts; approved after 8 replacements |
 | 2026-12-23 | review of the perf.conversation repairs | sonnet | 20 | 2.9 min | 212k | 5 Minor, applied |
-| 2026-12-23 | perf foundation F4, F11, F5 | sonnet | 49 | 21.7 min | 276k | 2499 tests pass; in review (opus) |
-| 2026-12-23 | perf foundation F6 to F10 | sonnet | - | - | - | 2502 tests pass; in review (opus) |
+| 2026-12-23 | perf foundation F4, F11, F5 | sonnet | 49 | 21.7 min | 276k | approved after 4 fixes |
+| 2026-12-23 | perf foundation F6 to F10 | sonnet | 51 | 17.4 min | 303k | approved after 2 fixes |
 | 2026-12-23 | app update: rescue, wiring, browser test, deploy step | sonnet | - | - | - | 2652 tests pass; final review after the merge with the restore port |
-| 2026-12-23 | terms that open the wrong meaning, six perf modules | sonnet | - | - | - | 111 replacements proposed; in review |
+| 2026-12-23 | terms that open the wrong meaning, six perf modules | sonnet | 50 | 17.5 min | 143k | 111 replacements, applied after review |
+| 2026-12-23 | review of the term repairs | sonnet | 36 | 9.7 min | 279k | 15 changed, 4 dropped, 4 added; bank checks 0 errors |
+| 2026-12-23 | review of the restore port | opus | 30 | 36.7 min | 233k | 2 medium (two open tabs), 2 low; tested diff applied |
+| 2026-12-23 | review of perf foundation F6 to F10 | opus | 38 | 20 min | 263k | 2 medium, 3 low; tested diff applied |
+| 2026-12-23 | review of perf foundation F4, F5, F11 | opus | - | - | - | 1 Important, 1 Medium, 2 small; tested diff applied |
+| 2026-12-23 | intros and openers for seven perf modules | sonnet | 22 | 2.9 min | 223k | 178 texts; approved after 118 replacements |
+| 2026-12-23 | review of the intros and openers | sonnet | 24 | 5.3 min | 284k | 9 truth or safety findings; many openers gave an answer away; applied |
+| 2026-12-23 | assembler script; perf.data wired with intro, openers and content tests | sonnet | 76 | 30.5 min | 329k | 2560 tests pass; two repairs, then final review |
+| 2026-12-23 | review and takeover of PR 3, smoke test | sonnet | - | - | - | 165 of 165 steps pass; one step repaired |
+| 2026-12-23 | review of the perf.data intro and openers | sonnet | 22 | 4.5 min | 218k | 28 texts rewritten |
+| 2026-12-23 | lists in lesson text, drift test, bank header, null after a term | sonnet | 42 | 14 min | 253k | 2576 tests pass; in the R1 final review |

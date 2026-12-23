@@ -33,7 +33,7 @@ export default {
           title: 'What does this depend on?',
           teach: [
             'The question that builds the tree is always the same: “what does this depend on?” For the lead time of a connection there are three answers: the preparation, waiting for a crew and the execution. Each answer is a driver: something the result above it depends on. Each driver is a branch of the tree.\n\nThen you ask the same question for each branch, until you reach something someone can act on.',
-            'A good branch meets two requirements. The branches under one point do not overlap, so nobody counts the same time twice. And together they tell the whole story: if a piece is missing, there is a gap in the tree. When in doubt, write the branches on separate notes and shuffle them.',
+            'A good branch meets two requirements. The branches under one point do not overlap, so nobody counts the same time twice. And together they tell the whole story: if a piece is missing, the tree is not complete. When in doubt, write the branches on separate notes and shuffle them.',
           ],
           why: [
             'Asking the same question again and again is enough to build a tree. Each answer becomes a branch, and you do not need to be able to calculate anything.',
@@ -85,7 +85,7 @@ export default {
           why: 'Each branch is an answer to “what does this depend on?”. Owner, size and cost are good follow-up questions, but they do not produce new branches.',
         },
         {
-          q: 'In the connection tree, “intake” and “design and permits” together are the branch “preparation”. A colleague adds “apply for permits” as a separate branch next to “design and permits”. What is wrong?',
+          q: 'In the connection tree, “intake” and “design and permits” together are the branch “preparation”. A colleague adds “apply for permits” as a separate branch next to “design and permits”. What is wrong?', hint: 'Check under which branch a permit application already falls.',
           options: ['The tree gets too deep to fit on a single page any more', 'There is no number on the branch, so you cannot test it with data', 'The branches overlap, so the same time is counted twice', 'An owner is missing, so nobody can steer the branch'],
           answer: 'The branches overlap, so the same time is counted twice',
           why: 'Permits are already part of “design and permits”, so the time counts twice. Number and owner come later, and depth is not the problem here.',
@@ -264,7 +264,7 @@ export default {
       said: 'What you hear in projects: “Can we not put a formula on every box? Then it is exact.”',
       recall: [
         {
-          q: 'Which of these is a good reason to draw a logic tree instead of a math tree?',
+          q: 'Which of these is a good reason to draw a logic tree instead of a math tree?', hint: 'Think of what a math tree needs before you can draw it.',
           options: ['The result depends on several things, and nobody knows how they combine', 'The branches are about the same size, so a formula would be too simple', 'The tree has more than three levels and would be hard to read on one page', 'The top number is a percentage, and formulas do not work on percentages'],
           answer: 'The result depends on several things, and nobody knows how they combine',
           why: 'A math tree needs a formula that is really how the result is made. Without it a logic tree is more honest. Size, depth and the kind of top number do not decide it.',

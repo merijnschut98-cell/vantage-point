@@ -100,7 +100,7 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'What does a lead measure add to a lag measure?',
+          q: 'What does a lead measure add to a lag measure?', hint: 'Think of the moment at which you first see the result.',
           options: ['It proves afterwards that the goal was met', 'It shows in time something the team can still act on', 'It replaces the goal as soon as the team has begun working', 'It sets a tighter target for the same result weekly'],
           answer: 'It shows in time something the team can still act on',
           why: 'The lag says how it ended. The lead comes earlier and should both predict the lag and be within reach.',

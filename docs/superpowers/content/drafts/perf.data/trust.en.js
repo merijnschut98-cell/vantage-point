@@ -298,7 +298,7 @@ export default {
             'Why would anything not be in there? Reporting is compulsory.',
             'And if a few are missing, so what?',
           ],
-          model: 'Compulsory does not mean it works out on a busy night, and that is nobody’s fault. If a few are missing, I want to know whether they are the long faults, because then 96 looks too good. If they are random ones, we can use the number with a short note.',
+          model: 'Compulsory does not mean it works out on a busy night, and that is nobody’s fault. If a few are missing, I want to know whether they are the long faults, because then 96 looks too good. If they are random ones, we can use the number with a short caveat.',
           rubric: [
             'Makes no reproach of the missing reports',
             'Explains which way the number could lean',
@@ -347,7 +347,7 @@ export default {
           id: 'choices',
           title: 'Four choices',
           teach: [
-            'You have four choices. Use it: the error does not change the decision. Use it with a note: the reader must know something. Repair it first: the error can turn the decision round and can be fixed. Stop showing it: it cannot be fixed and sends people wrong.\n\nAs an adviser you propose the choice; whoever looks after the number decides. Not showing it is a choice too: a number that stays up keeps counting.',
+            'You have four choices. Use it: the error does not change the decision. Use it with a caveat: the reader must know something. Repair it first: the error can turn the decision round and can be fixed. Stop showing it: it cannot be fixed and sends people wrong.\n\nAs an adviser you propose the choice; whoever looks after the number decides. Not showing it is a choice too: a number that stays up keeps counting.',
           ],
           why: [
             'Without the four choices it stays at “the data aren’t right”, and either nothing happens or it all just carries on.',
@@ -359,9 +359,9 @@ export default {
         },
         {
           id: 'note',
-          title: 'Writing a note',
+          title: 'Writing a caveat',
           teach: [
-            'A good note says three things: what may be wrong, which way the number leans and what that means for the decision. For example: “Short stops are missing, so the real downtime is higher. Line 3 is already over the limit, so this changes nothing about the decision to tackle it.”\n\nPut it with the number itself, not in an appendix. “Data may be inaccurate” helps nobody.',
+            'A good caveat says three things: what may be wrong, which way the number leans and what that means for the decision. For example: “Short stops are missing, so the real downtime is higher. Line 3 is already over the limit, so this changes nothing about the decision to tackle it.”\n\nPut it with the number itself, not in an appendix. “Data may be inaccurate” helps nobody.',
           ],
           why: [
             'The reader decides with what he sees. If the warning is somewhere else, he decides without it.',
@@ -400,8 +400,8 @@ export default {
           example: {
             kind: 'faded',
             text: 'This example is made up. A maintenance manager shows you: 92 percent of preventive maintenance is on time. If it drops below 90, he asks for more people. You find that a job with a moved date counts as on time, and that this concerns about 5 in 100 jobs.',
-            ask: 'Which of the four choices fits, and what do you put in the note?',
-            reveal: 'Repair it first: from now on count against the first planned date. Until then, use it with a note. If all 5 of those jobs were late, it is 87 and not 92.\n\n“Jobs with a moved date now count as on time. The real figure may be around 87, below the limit of 90. Do not decide yet that no extra people are needed.”',
+            ask: 'Which of the four choices fits, and what do you put in the caveat?',
+            reveal: 'Repair it first: from now on count against the first planned date. Until then, use it with a caveat. If all 5 of those jobs were late, it is 87 and not 92.\n\n“Jobs with a moved date now count as on time. The real figure may be around 87, below the limit of 90. Do not decide yet that no extra people are needed.”',
           },
           ask: ['r4', 'c3'],
         },
@@ -425,7 +425,7 @@ export default {
           why: 'The number sets the order wrong and cannot be repaired. A footnote does not change what people do with it.',
         },
         {
-          q: 'Short stops are not entered and the number goes on the board anyway. Which note helps the reader most?',
+          q: 'Short stops are not entered and the number goes on the board anyway. Which caveat helps the reader most?',
           options: ['The data on downtime may be inaccurate in some respects', 'People are working hard at the moment on the entering of short stops', 'Short stops are missing, so the real downtime is higher than this', 'The number comes from the fault system, extract of Monday'],
           answer: 'Short stops are missing, so the real downtime is higher than this',
           why: 'That sentence says what is missing and which way it leans. The other three do not say how to read the number.',
@@ -456,7 +456,7 @@ export default {
           kind: 'match',
           pairs: [
             ['The gap does not change the decision', 'Use it'],
-            ['The reader must know something to read it well', 'Use it with a note'],
+            ['The reader must know something to read it well', 'Use it with a caveat'],
             ['The error can turn the decision round and can be fixed', 'Repair it first'],
             ['Cannot be repaired and sends people the wrong way', 'Stop showing it'],
           ],
@@ -502,7 +502,7 @@ export default {
       },
       sayIt: 'Explain in 60 seconds when an error in a number matters.',
       terms: [
-        { term: 'Note', def: 'A short sentence next to a number that says how to read it.' },
+        { term: 'Caveat', def: 'A short sentence next to a number that says how to read it.' },
         { term: 'Gauge', def: 'An instrument you measure with, such as a calliper or a sensor.' },
         { term: 'Action line', def: 'An agreed value at which you start doing something.' },
       ],

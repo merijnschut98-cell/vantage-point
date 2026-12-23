@@ -419,7 +419,7 @@ export default {
       level: 1,
       source: {
         lesson: 'perf.kpis.drivers',
-        quote: 'And together they tell the whole story: if a piece is missing, there is a gap in the tree.',
+        quote: 'And together they tell the whole story: if a piece is missing, the tree is not complete.',
       },
       q: 'A pastry maker puts “time until the cake is ready” at the top, with the branches waiting for the baker, baking and decorating. Every cake also cools for two hours. What is wrong with the tree?',
       options: [
@@ -473,7 +473,7 @@ export default {
       level: 2,
       source: {
         lesson: 'perf.kpis.tree',
-        quote: 'Look for the branch with the biggest gap to a realistic level.',
+        quote: 'Look for the branch that is furthest from a realistic level.',
       },
       q: 'A lunch bar works out: revenue = seats × guests per seat per day × spend per guest. A similar place has as many seats and gets 2.2 guests per seat and €15; here it is 1.4 and €14. What do you do first?',
       options: [

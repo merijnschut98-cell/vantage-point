@@ -100,7 +100,7 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Wat voegt een voorlopend cijfer toe aan een achterlopend cijfer?',
+          q: 'Wat voegt een voorlopend cijfer toe aan een achterlopend cijfer?', hint: 'Denk aan het moment waarop je het resultaat pas ziet.',
           options: ['Het bewijst achteraf dat het doel is gehaald', 'Het toont op tijd iets waar het team nog op kan sturen', 'Het vervangt het doel zodra het team begonnen is', 'Het stelt wekelijks een strakkere norm voor hetzelfde'],
           answer: 'Het toont op tijd iets waar het team nog op kan sturen',
           why: 'Het achterlopende cijfer zegt hoe het afliep. Het voorlopende komt eerder, voorspelt dat en ligt binnen bereik.',

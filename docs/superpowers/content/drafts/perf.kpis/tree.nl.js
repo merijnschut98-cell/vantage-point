@@ -33,7 +33,7 @@ export default {
           title: 'Waar hangt dit van af?',
           teach: [
             'De vraag die de boom bouwt is steeds dezelfde: “waar hangt dit van af?” Voor de doorlooptijd van een aansluiting zijn er drie antwoorden: de voorbereiding, het wachten op een ploeg en het uitvoeren. Elk antwoord is een driver: iets waar het resultaat erboven van afhangt. Elke driver is een tak van de boom.\n\nDaarna stel je dezelfde vraag per tak, tot je bij iets komt waar iemand iets aan kan doen.',
-            'Een goede tak voldoet aan twee eisen. De takken onder één punt overlappen niet, zodat niemand dezelfde tijd twee keer telt. En samen vertellen ze het hele verhaal: ontbreekt er een stuk, dan zit er een gat in de boom. Bij twijfel schrijf je de takken op losse briefjes en schuif je ze rond.',
+            'Een goede tak voldoet aan twee eisen. De takken onder één punt overlappen niet, zodat niemand dezelfde tijd twee keer telt. En samen vertellen ze het hele verhaal: ontbreekt er een stuk, dan is de boom niet compleet. Bij twijfel schrijf je de takken op losse briefjes en schuif je ze rond.',
           ],
           why: [
             'Dezelfde vraag steeds opnieuw stellen is genoeg om een boom te bouwen. Elk antwoord wordt een tak, en je hoeft niets te kunnen rekenen.',
@@ -85,7 +85,7 @@ export default {
           why: 'Elke tak is een antwoord op “waar hangt dit van af?”. Eigenaar, omvang en kosten zijn goede vervolgvragen, maar ze leveren geen nieuwe takken.',
         },
         {
-          q: 'In de boom van de aansluiting zijn “intake” en “ontwerp en vergunningen” samen de tak “voorbereiding”. Een collega voegt “vergunningen aanvragen” toe als aparte tak naast “ontwerp en vergunningen”. Wat is er mis?',
+          q: 'In de boom van de aansluiting zijn “intake” en “ontwerp en vergunningen” samen de tak “voorbereiding”. Een collega voegt “vergunningen aanvragen” toe als aparte tak naast “ontwerp en vergunningen”. Wat is er mis?', hint: 'Ga na onder welke tak een vergunningsaanvraag nu al valt.',
           options: ['De boom wordt te diep om nog op één pagina te kunnen passen', 'Er staat geen cijfer bij de tak, dus je kunt hem niet met data toetsen', 'De takken overlappen, dus dezelfde tijd wordt twee keer geteld', 'Er mist een eigenaar, dus niemand kan de tak aansturen'],
           answer: 'De takken overlappen, dus dezelfde tijd wordt twee keer geteld',
           why: 'Vergunningen zitten al in “ontwerp en vergunningen”, dus de tijd telt dubbel. Cijfer en eigenaar komen later, en de diepte is hier niet het probleem.',
@@ -264,7 +264,7 @@ export default {
       said: 'Wat je hoort in projecten: “Kunnen we niet gewoon een formule op elk vakje zetten? Dan is het exact.”',
       recall: [
         {
-          q: 'Welke van deze is een goede reden om een logische boom te tekenen in plaats van een rekenboom?',
+          q: 'Welke van deze is een goede reden om een logische boom te tekenen in plaats van een rekenboom?', hint: 'Denk aan wat een rekenboom nodig heeft voordat je hem kunt tekenen.',
           options: ['Het resultaat hangt van meerdere dingen af en niemand weet hoe ze samenkomen', 'De takken zijn ongeveer even groot, dus een formule zou te simpel zijn', 'De boom heeft meer dan drie niveaus en zou op één pagina te druk worden voor lezers', 'Het cijfer bovenaan is een percentage, en op percentages werken formules niet'],
           answer: 'Het resultaat hangt van meerdere dingen af en niemand weet hoe ze samenkomen',
           why: 'Een rekenboom heeft een formule nodig die echt is hoe het resultaat ontstaat. Zonder die formule is een logische boom eerlijker. Grootte, diepte en het soort cijfer bovenaan beslissen het niet.',
