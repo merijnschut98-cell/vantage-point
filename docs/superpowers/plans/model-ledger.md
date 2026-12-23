@@ -1134,3 +1134,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | two pilot cases (pumps, changeover) | sonnet | 67 | 10 min | 283k | drafts on dev, blind review next |
 | 2026-12-23 | World Money, topic inflation (4 lessons) | sonnet | - | - | - | drafts on branch world-money, opus review running |
 | 2026-12-23 | World knowledge groundwork (subject list, old-client proof) | sonnet | - | ~20 min | - | on branch world-plumbing, 2863 pass, opus review running |
+| 2026-12-23 | blind review of the pilot cases | opus | - | - | - | 40 of 46 tiers equal; three commits, both approved |
