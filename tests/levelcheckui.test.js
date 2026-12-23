@@ -8,6 +8,7 @@ import { MODULES, topicsOf, loadModule } from '../src/content/courses/index.js';
 
 installFakeDom();
 const { knownSection, renderLevelCheck } = await import('../src/ui/levelcheck.js');
+const { pathModel, topicPath } = await import('../src/ui/pathmap.js');
 const meta = MODULES.find((m) => m.id === 'eng.flow');
 const full = await loadModule('eng', 'eng.flow', 'nl');
 // Choice questions only, so the test can tap its way through.
@@ -78,4 +79,27 @@ test('pass and fail on screen: every question with the answers; a miss names the
     assert.equal(ok.calls[0][0], 'module');
     assert.ok(ok.app.state.courses.eng.lessons[level1[0]].unknown);
   }
+});
+
+test('opened again on the same day: the line says tomorrow and there is no start', () => {
+  const s = defaultState();
+  s.courses.eng.levelChecks = { 'eng.flow/1': { day: '2026-12-23', n: 1, items: [] } };
+  const { app } = fakeApp(s);
+  const el = root();
+  renderLevelCheck(app, { subject: 'eng', moduleId: 'eng.flow', level: 1 }, el);
+  assert.equal(el.querySelector('.known-start'), null);
+  assert.ok(el.textContent.includes(app.t('knownTomorrow', app.t('level_1'))));
+});
+
+test('on the path a known lesson says so, in sight and for a screen reader; one he did himself does not', () => {
+  const [known, own] = level1;
+  const s = defaultState();
+  s.courses.eng.lessons = { [known]: { known: 5 }, [own]: { passed: 5, known: 4 } };
+  const model = pathModel(s, meta, 'nl');
+  const t = translator('nl');
+  const draw = (i) => topicPath(t, 'Onderwerp', model.topics[i], () => {});
+  const el = draw(0);
+  assert.equal(el.querySelectorAll('.path-known').length, 1);
+  assert.ok(el.querySelector('.s-known').getAttribute('aria-label').includes(t('chipState_known')));
+  assert.equal(draw(1).querySelector('.path-known'), null);
 });

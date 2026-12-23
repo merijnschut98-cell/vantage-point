@@ -12,6 +12,9 @@ import { newLookBacks } from '../src/core/lookback.js';
 import { medalFor, awardFlair } from '../src/core/flair.js';
 import { defaultState, load, save } from '../src/core/storage.js';
 import { mergeStates, syncable } from '../src/core/sync.js';
+import { mergeLesson } from '../src/core/joins.js';
+import { recommendedModule, nextCourseLesson } from '../src/core/course.js';
+import { standing } from '../src/ui/standing.js';
 import { mergeStates as oldMerge, syncable as oldSyncable } from './fixtures/v18-client/sync.js';
 import { load as oldLoad, save as oldSave } from './fixtures/v18-client/storage.js';
 
@@ -322,4 +325,60 @@ test('a stamp far in the future is no stamp: it cannot lock a lesson as known or
       }
     }
   }
+});
+
+test('the undo wins with a clock that stands behind, and a new mark wins over an undo from the future', () => {
+  const id = ids(1)[0];
+  assert.equal(isKnown({ known: 5, unknown: 5 }), false, 'the same moment: not known');
+  const s = run(defaultState(), 1, 0).state;
+  const u = undoCheck(s, meta, 1, NOW - 86400000);
+  assert.equal(isDone(recOf(u, id)), false);
+  const ahead = withLessons(defaultState(), Object.fromEntries(ids(1).map((x) => [x, { known: NOW, unknown: NOW + 5 * 86400000 }])));
+  assert.equal(isKnown(recOf(run(ahead, 1, 0).state, id)), true);
+});
+
+test('undo leaves the record of a lesson he did himself as it is', () => {
+  const [mine, both] = ids(1);
+  const s = withLessons(run(withLessons(defaultState(), { [mine]: { passed: 4 } }), 1, 0).state, { [both]: { known: NOW, passed: NOW + 5 } });
+  const u = undoCheck(s, meta, 1, NOW + 1000);
+  assert.deepEqual(recOf(u, mine), { passed: 4 });
+  assert.deepEqual(recOf(u, both), { known: NOW, passed: NOW + 5 });
+  assert.equal(isDone(recOf(u, ids(1)[2])), false);
+});
+
+test('undo on the phone while the laptop went on at Werkkennis: no work is lost, Basis is open again', () => {
+  const base = run(defaultState(), 1, 0).state;
+  const phone = undoCheck(base, meta, 1, NOW + 1000);
+  const did = applyLesson(base, { subject: 'eng', lessonId: ids(2)[0], firstTry: { [`${ids(2)[0]}#r0`]: true }, lang: 'nl' }, TODAY, NOW + 500).state;
+  for (const m of [mergeStates(phone, syncable(did)), mergeStates(did, syncable(phone))]) {
+    assert.equal(recOf(m, ids(2)[0]).passed, NOW + 500);
+    assert.ok(ids(1).every((id) => !isDone(recOf(m, id))));
+    assert.ok(topicRows(m, meta, 'nl')[0].levels.some((l) => l.lessonId === ids(2)[0]), 'the Werkkennis lesson he did stays in sight');
+    assert.equal(checkOpen(m, meta, 1), true);
+    assert.equal(nextLesson(m, meta), ids(1)[0]);
+  }
+});
+
+test('attempts merge to the later day and the higher count, alike in either order; damaged ones are dropped', () => {
+  const at = (day, n, r) => ({ 'eng.flow/1': { day, n, items: [`${ids(1)[0]}#r${r}`] } });
+  for (const [a, b] of [[at(TOMORROW, 1, 0), at(TODAY, 4, 1)], [at(TODAY, 2, 0), at(TODAY, 3, 1)]]) {
+    const want = a['eng.flow/1'].day === TOMORROW ? at(TOMORROW, 4, 0) : at(TODAY, 3, 1);
+    assert.deepEqual(mergeLevelChecks(a, b), want);
+    assert.deepEqual(mergeLevelChecks(b, a), want);
+  }
+  const s = defaultState();
+  s.courses.eng.levelChecks = JSON.parse('{"__proto__":{"day":"2026-12-23","n":1},"eng.flow/1":{"day":"x","n":1},"eng.flow/2":{"day":"2026-12-23","n":1e9}}');
+  for (const m of [mergeStates(defaultState(), s), mergeStates(s, defaultState()), reload(s)]) assert.deepEqual(m.courses.eng.levelChecks, {});
+  assert.deepEqual(mergeLesson({ known: '<img>', opened: 1 }, { unknown: 1e300 }), { opened: 1 });
+});
+
+test('the recommended module, the next lesson of the subject and the head of the course home count a known lesson as done', () => {
+  const all = MODULES.filter((m) => m.id === 'eng.flow');
+  const before = standing(defaultState(), 'eng', all);
+  const s = run(defaultState(), 1, 0).state;
+  assert.equal(standing(s, 'eng', all).lessonsDone, 4);
+  assert.equal(standing(s, 'eng', all).level, before.level + 1);
+  const every = withLessons(defaultState(), Object.fromEntries(meta.lessons.map((id) => [id, { known: NOW }])));
+  assert.equal(recommendedModule(every, 'eng', all), null);
+  assert.equal(nextCourseLesson(every, 'eng', all), null);
 });
