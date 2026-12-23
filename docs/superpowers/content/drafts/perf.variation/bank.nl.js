@@ -338,8 +338,8 @@ export default {
       q: 'Een helpdesk kiest een actiegrens voor deze klachten. Welke voorstellen kloppen? Kies alle juiste antwoorden.',
       options: [
         '“Rond 26, als een week te laat reageren klanten kost.”',
-        '“Rond 36, als bij een alarm een dure expert moet komen.”',
         '“Rond 14, als een week te laat reageren klanten kost.”',
+        '“Rond 36, als bij een alarm een dure expert moet komen.”',
         '“Rond 20, als bij een alarm een dure expert moet komen.”',
       ],
       answers: ['“Rond 26, als een week te laat reageren klanten kost.”', '“Rond 36, als bij een alarm een dure expert moet komen.”'],

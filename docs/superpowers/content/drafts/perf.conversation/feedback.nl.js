@@ -55,7 +55,7 @@ export default {
           title: 'Ook een compliment over het werk',
           teach: [
             'Goed nieuws telt ook. “Goed gedaan, jullie zijn toppers” zegt niet wat ze moeten herhalen. “Deze week had elke pallet een label, ook bij de spoedorder” zegt dat wel.\n\nEen compliment dat je niet kunt nakijken, is een oordeel met een vriendelijk gezicht.',
-            'Wees bij goed nieuws net zo concreet als bij slecht nieuws. Kijk eerst of het meer is dan toeval: één goede dag zegt weinig. Noem dan wat je zag en vraag wat ze anders deden.',
+            'Geef bij goed nieuws een concreet compliment, net zo precies als je bij slecht nieuws bent. Kijk eerst of het meer is dan toeval: één goede dag zegt weinig. Noem dan wat je zag en vraag wat ze anders deden.',
           ],
           why: [
             'Wie weet wat er goed ging, kan het nog eens doen. Bij een vaag compliment blijft hij raden, of denkt hij dat je maar wat zegt.',
@@ -241,7 +241,7 @@ export default {
           id: 'try',
           title: 'Eén ding om te proberen',
           teach: [
-            'Sluit af met één ding dat zij willen proberen, in hun eigen woorden. Vraag: “Wat willen jullie de komende weken proberen?” Schrijf het op zoals ze het zeggen, met een naam en een dag waarop jullie weer kijken.',
+            'Sluit af met één ding om te proberen, door henzelf gekozen en in hun eigen woorden. Vraag: “Wat willen jullie de komende weken proberen?” Schrijf het op zoals ze het zeggen, met een naam en een dag waarop jullie weer kijken.',
             'Komen ze met niets, dwing dan niets af. Zeg wanneer je terugkomt. Verzin je zelf de actie, dan is het jouw plan en wachten ze af.',
           ],
           why: [
@@ -367,7 +367,7 @@ export default {
           title: 'Vier redenen',
           teach: [
             'In deze les ben je junior Lean-consultant bij een klant. Een ploeg krijgt al maanden zijn cijfers en er verandert niets.\n\nVraag dan niet om meer inzet. Zoek eerst welke van vier redenen speelt. Dit is ervaring uit de praktijk, geen bewezen indeling.',
-            'Ze kunnen er niet bij, want de oorzaak ligt ergens anders. Het komt te laat, als niemand meer weet wat er toen gebeurde. Ze weten niet wat ze anders moeten doen. Of het voelt als een ranglijst, en dan beschermen ze zich.',
+            'Ze hebben geen invloed op het cijfer, want de oorzaak ligt ergens anders. Het komt te laat, als niemand meer weet wat er toen gebeurde. Ze weten niet wat ze anders moeten doen. Of het voelt als een ranglijst, en dan beschermen ze zich.',
           ],
           why: [
             'Elke reden vraagt iets anders. Kies je zomaar een middel, zoals een extra overleg, dan kost het tijd en blijft de oorzaak staan.',
@@ -552,8 +552,8 @@ export default {
           id: 'look',
           title: 'Eerst kijken',
           teach: [
-            'In deze les ben je junior Lean-consultant en coach je een plantmanager, die niet jouw baas is. Zijn eerste reactie op rood bepaalt of mensen rood blijven laten zien.\n\nPsychologische veiligheid is de gedeelde overtuiging dat het team veilig is om risico te nemen bij elkaar (Edmondson, 1999). Meer staat in Mensen leiden (Psychologische veiligheid opbouwen).',
-            'Coach niet meteen. Kijk eerst een heel overleg: wie praat het meest, wat zegt hij als eerste bij rood, en komt iemand met een probleem dat nog niet op het bord staat?',
+            'In deze les ben je junior Lean-consultant en coach je een plantmanager, die niet jouw baas is. Zijn eerste reactie op rood bepaalt of mensen rood blijven laten zien.\n\nPsychologische veiligheid is de gedeelde overtuiging dat het team veilig is om interpersoonlijk risico te nemen (Edmondson, 1999). Meer staat in Mensen leiden (Psychologische veiligheid opbouwen).',
+            'Coach niet meteen. Kijk eerst een heel overleg, met een observatieformulier erbij: wie praat het meest, wat zegt hij als eerste bij rood, en komt iemand met een probleem dat nog niet op het bord staat?',
           ],
           why: [
             'Durven melden is wat het overleg nodig heeft: zonder meldingen stuurt de manager op een mooier beeld dan het is.',
@@ -701,7 +701,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit hoe de reactie van een leidinggevende op een rood cijfer bepaalt wat mensen hem de volgende keer vertellen.',
       terms: [
-        { term: 'Psychologische veiligheid', def: 'De gedeelde overtuiging dat het team veilig is om interpersoonlijk risico te nemen, zoals een fout toegeven (Edmondson, 1999).' },
+        { term: 'Psychologische veiligheid', def: 'De gedeelde overtuiging dat het team veilig is voor interpersoonlijk risico, zoals een fout toegeven (Edmondson, 1999).' },
         { term: 'Observatieformulier', def: 'Een simpele turflijst van wat een leidinggevende in een overleg doet, zoals vragen tegenover uitspraken en eerste woorden bij een rood cijfer.' },
         { term: 'Interpersoonlijk risico', def: 'Iets doen in een team waardoor je dom, onkundig of negatief kunt overkomen, zoals een fout toegeven of met een rood cijfer komen.' },
       ],

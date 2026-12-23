@@ -207,7 +207,7 @@ export default {
           id: 'reasons',
           title: 'Een korte redenenlijst',
           teach: [
-            'Voor het “waarom” geef je een korte lijst met redenen in de woorden van de ploeg, om uit te kiezen. Kies de redenen zo dat er per stilstand maar één past, en dat er bij elke reden iemand is die er iets aan kan doen.\n\nZet er “anders” bij, met een paar woorden toelichting. Komt daar steeds hetzelfde terug, maak er dan een eigen reden van.',
+            'Voor het “waarom” geef je een redenenlijst: een korte lijst in de woorden van de ploeg, om uit te kiezen. Kies de redenen zo dat er per stilstand maar één past, en dat er bij elke reden iemand is die er iets aan kan doen.\n\nZet er “anders” bij, met een paar woorden toelichting. Komt daar steeds hetzelfde terug, maak er dan een eigen reden van.',
             'Een blad waarop je alleen kruisjes of streepjes zet, heet een turflijst (check sheet); de les over datatools in Engineering laat er meer van zien. Voor een eenmalige nulmeting in een project is er het dataverzamelplan uit de module Meten. Hier gaat het om iets dat elke week doorloopt.',
           ],
           why: [
@@ -234,7 +234,7 @@ export default {
           id: 'trial',
           title: 'Eén dienst proberen',
           teach: [
-            'Probeer het blad eerst één dienst uit met de mensen die het gaan gebruiken, en sta erbij. Waar aarzelen ze? Welke reden past niet? Wanneer vullen ze in, en wat slaan ze over?\n\nPas het dezelfde week aan. Spreek ook een vast moment af, bijvoorbeeld bij elke herstart, niet “als je tijd hebt”. En spreek af wie het blad bewaakt: één persoon, met naam.',
+            'Draai eerst een proefdienst: probeer het blad één dienst uit met de mensen die het gaan gebruiken, en sta erbij. Waar aarzelen ze? Welke reden past niet? Wanneer vullen ze in, en wat slaan ze over?\n\nPas het dezelfde week aan. Spreek ook een vast moment af, bijvoorbeeld bij elke herstart, niet “als je tijd hebt”. En spreek af wie het blad bewaakt: één persoon, met naam.',
           ],
           why: [
             'Aan een bureau zie je niet dat er geen pen ligt, dat “wachten” twee dingen betekent of dat het blad te ver van de machine hangt.',
@@ -368,7 +368,7 @@ export default {
           title: 'Drie manieren',
           teach: [
             'Je kunt op drie manieren aan gegevens komen. Uit een systeem: je haalt op wat al geboekt is. Automatisch: een machine of sensor meet zelf. Met de hand: iemand noteert of turft.\n\nDe les over machinedata in Engineering vat het samen: machines zijn goed in wanneer en hoe lang, mensen zijn nodig voor het waarom. De steekproef uit de titel is een andere keuze: hoeveel gevallen je bekijkt. Die komt hierna.',
-            'Let bij het kiezen op drie dingen: waar is het cijfer voor, wat kost het de mensen, en wat kan er misgaan? Een systeem is goedkoop, maar telt volgens zijn eigen definitie en weet alleen wat geboekt is. Automatisch geeft precieze tijden, maar moet eerst worden ingericht en ziet de oorzaak niet. Met de hand volgt jouw definitie, maar kost elke keer tijd en wordt vergeten of mooier gemaakt.',
+            'Let bij het kiezen op drie dingen: waar is het cijfer voor, wat kost het de mensen, en wat kan er misgaan? Een systeem is goedkoop, maar telt volgens zijn eigen definitie en weet alleen wat geboekt is. Automatisch meten geeft precieze tijden, maar moet eerst worden ingericht en ziet de oorzaak niet. Met de hand volgt jouw definitie, maar kost elke keer tijd en wordt vergeten of mooier gemaakt.',
           ],
           why: [
             'De drie verschillen in wat ze kosten en waar ze de fout in gaan. Daarom kies je per cijfer, en niet één keer voor alles.',
@@ -415,7 +415,7 @@ export default {
           id: 'stop',
           title: 'Wanneer stop je?',
           teach: [
-            'Spreek vóór je begint af wanneer je stopt of opnieuw kijkt. Een einddatum past bij een vraag die je één keer beantwoordt: “vier weken turven waar de stilstand zit”. Een herzieningsdatum past bij een cijfer dat blijft: “op 1 april kijken we of de velden nog kloppen”.\n\nZet die datum op het blad, met een naam. Of je het cijfer überhaupt nodig hebt, is een eerdere vraag; die hoort bij het kiezen van KPI’s.',
+            'Spreek vóór je begint af wanneer je stopt of opnieuw kijkt. Een einddatum past bij een vraag die je één keer beantwoordt: “vier weken turven waar de stilstand zit”. Een herzieningsdatum past bij een cijfer dat blijft: “op 1 april kijken we of de velden nog kloppen”.\n\nZet die datum op het blad, met een naam. Of je het cijfer überhaupt nodig hebt, is een eerdere vraag; die hoort bij de module Indicatoren die sturen.',
           ],
           why: [
             'Beginnen vraagt een besluit, doorgaan niet. Zonder datum op papier blijft een tijdelijk lijstje liggen tot iemand zich afvraagt waar het voor was.',
@@ -537,7 +537,7 @@ export default {
           id: 'stays',
           title: 'Waarom formulieren blijven',
           teach: [
-            'Een formulier ontstaat na een incident, een audit of een klacht. Iemand voegt een veld toe, niemand haalt er ooit een weg. Na een paar jaar vult een monteur per klus drie keer hetzelfde in.\n\nTel de last daarom eens op: hoeveel minuten per keer, hoe vaak, door hoeveel mensen. Het blijft een schatting, maar het maakt het gesprek concreet.',
+            'Een formulier ontstaat na een incident, een audit of een klacht. Iemand voegt een veld toe, niemand haalt er ooit een weg. Na een paar jaar vult een monteur per klus drie keer hetzelfde in.\n\nTel de registratielast daarom eens op: hoeveel minuten per keer, hoe vaak, door hoeveel mensen. Het blijft een schatting, maar het maakt het gesprek concreet.',
             'Er is nog een tweede prijs. Wie bij elke klus vakjes invult waarvan hij het nut niet ziet, vult vaak ook de nuttige op de automatische piloot in. Dit is, zoals de rest van deze les, praktijkervaring en geen getoetst onderzoek.',
           ],
           why: [
@@ -588,7 +588,7 @@ export default {
           id: 'drop',
           title: 'Stoppen en wie beslist',
           teach: [
-            'Stoppen is een besluit van de eigenaar van het werkproces, niet van wie er genoeg van heeft. Vraag eerst per formulier: eist een wet, een klant of een norm waarvoor het bedrijf gecertificeerd is dit? Laat dat nakijken door wie over kwaliteit of veiligheid gaat, met de eis erbij. “Dat moet van de audit” is nog geen bewijs.',
+            'Stoppen is een besluit van de proceseigenaar, niet van wie er genoeg van heeft. Vraag eerst per formulier of het een verplichte registratie is: eist een wet, een klant of een norm waarvoor het bedrijf gecertificeerd is dit? Laat dat nakijken door wie over kwaliteit of veiligheid gaat, met de eis erbij. “Dat moet van de audit” is nog geen bewijs.',
             'Voor de rest: stop, voeg samen of maak korter. Schrijf op wat stopt, waarom en wanneer je terugkijkt. Haal ook de lege kopieën uit de la. Al ingevulde formulieren bewaar je zolang dat moet.',
           ],
           why: [

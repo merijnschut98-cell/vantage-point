@@ -43,7 +43,7 @@ export default {
       level: 1,
       source: {
         lesson: 'perf.behaviour.attention',
-        quote: 'If you can do without it, fine. If you cannot, agree how you will keep an eye on it.'
+        quote: 'If you can do without it, no problem. If you cannot, agree how you will keep an eye on it.'
       },
       q: 'A print shop is going to count orders per day. The printers expect less time for two things: sorting old proofs and reporting that ink is running low. The boss can do without the first, not the second. What do you advise?',
       options: [
@@ -416,7 +416,7 @@ export default {
       level: 3,
       source: {
         lesson: 'perf.behaviour.recognise',
-        quote: 'Afterwards output after the cash even fell below the old level; after the compliment it did not.'
+        quote: 'Afterwards output after the money even fell below the old level; after the compliment it did not.'
       },
       q: 'A sweet factory paid a cash bonus for a month. Since it stopped, output has been lower than before the bonus. The manager says: “They’ve got lazy.” What do you say?',
       options: [

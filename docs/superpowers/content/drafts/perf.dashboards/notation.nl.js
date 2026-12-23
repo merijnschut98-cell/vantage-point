@@ -239,7 +239,7 @@ export default {
           id: 'meaning',
           title: 'Goed of slecht, niet plus/min',
           teach: [
-            'Kleur een afwijking naar wat ze betekent: groen voor goed, rood voor slecht. Een plus is bij omzet goed en bij kosten slecht. Spreek per cijfer af welke kant goed is, met de eigenaar ervan.\n\nRood zegt alleen: slechter dan plan. Eén rode week of maand is nog geen reden om een oorzaak te zoeken. Vraag eerst: is een afgesproken actiegrens overschreden, of is er een signaal? Zie “Een prestatiebord dat stuurt”.\n\nDe grafiek toont alleen de verschillen, met opzet zonder groen en rood. Lees het woord.',
+            'Kleur naar betekenis: groen voor een gunstige afwijking, rood voor een slechte. Een plus is bij omzet goed en bij kosten slecht. Spreek per cijfer af welke kant goed is, met de eigenaar ervan.\n\nRood zegt alleen: slechter dan plan. Eén rode week of maand is nog geen reden om een oorzaak te zoeken. Vraag eerst: is een afgesproken actiegrens overschreden, of is er een signaal? Zie “Een prestatiebord dat stuurt”.\n\nDe grafiek toont alleen de verschillen, met opzet zonder groen en rood. Lees het woord.',
           ],
           why: ['Wie rood ziet, denkt “mis”. Staat rood bij een meevaller, dan verliest de kleur haar betekenis.'],
           simpler: ['Tien euro meer op je loon is fijn, tien euro meer op je energierekening niet. Hetzelfde plusteken, een ander oordeel.'],
@@ -379,7 +379,7 @@ export default {
       terms: [
         { term: 'Spreiding', def: 'Hoeveel een cijfer uit zichzelf op en neer beweegt; dat gewone op en neer heet ook ruis.' },
         { term: 'Gunstige afwijking', def: 'Een verschil met het plan dat goed is, zoals lagere kosten of hogere omzet.' },
-        { term: 'Gelijke schaal', def: 'Dezelfde lengte betekent in beide grafieken hetzelfde verschil.' },
+        { term: 'Dezelfde schaal', def: 'Dezelfde lengte betekent in beide grafieken hetzelfde verschil.' },
       ],
     },
     {
@@ -613,7 +613,7 @@ export default {
           id: 'first',
           title: 'Welk rapport eerst',
           teach: [
-            'Begin niet met het grootste rapport. Kies er een dat elke week wordt gebruikt en een eigenaar heeft die de nieuwe stijl wil. Dan merk je snel wat werkt en krijg je antwoorden.\n\nHoud het bij één afdeling. Lukt het daar, dan is er iets om te laten zien. Stem de keuze af met het afdelingshoofd en je projectleider; jij stelt voor.',
+            'Ga je rapporten omzetten, begin dan niet met het grootste. Kies er een dat elke week wordt gebruikt en een eigenaar heeft die de nieuwe stijl wil. Dan merk je snel wat werkt en krijg je antwoorden.\n\nHoud het bij één afdeling. Lukt het daar, dan is er iets om te laten zien. Stem de keuze af met het afdelingshoofd en je projectleider; jij stelt voor.',
           ],
           why: ['Een rapport dat niemand leest, leert je niets. Een rapport zonder eigenaar blijft na de proef liggen.'],
           simpler: ['Verbouw je een huis, dan begin je met de kamer die je elke dag gebruikt en waar iemand mee wil denken, niet met de zolder.'],
@@ -623,7 +623,7 @@ export default {
           id: 'sidebyside',
           title: 'Oud en nieuw naast elkaar',
           teach: [
-            'Lever een paar weken lang oud en nieuw naast elkaar, met dezelfde cijfers. In de grafiek staat boven het oude rapport en onder het nieuwe: het oude gaf plan gevuld en werkelijk vaag, het nieuwe werkelijk gevuld en plan omlijnd.\n\nZeg vooraf hoelang dit duurt en wie dan beslist. Zonder einddatum blijven beide bestaan en leest iedereen het oude.',
+            'Lever een paar weken lang oud en nieuw naast elkaar, met dezelfde cijfers. In de grafiek staat boven het oude rapport en onder het nieuwe: het oude gaf plan gevuld en werkelijk vaag, het nieuwe werkelijk gevuld en plan omlijnd.\n\nZeg vooraf hoelang deze proefperiode duurt en wie daarna beslist. Zonder einddatum blijven beide bestaan en leest iedereen het oude.',
           ],
           why: ['Lezers kunnen controleren of er niets is weggevallen. Dat scheelt wantrouwen. Het kost wel tijdelijk dubbel werk.'],
           simpler: ['Bij een nieuwe route houd je de eerste keren de oude in je hoofd om te controleren. Na een paar ritten vertrouw je de nieuwe en laat je de oude los.'],

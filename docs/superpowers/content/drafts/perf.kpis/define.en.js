@@ -204,7 +204,7 @@ export default {
           id: 'parallel',
           title: 'Two definitions side by side',
           teach: [
-            'The safest way is to measure both definitions side by side for a while. Calculate the old and the new number every week and put them in one chart. That shows how big the difference is and whether it is stable.\n\nIf the difference is about the same every week, it is a shift and you can translate between old and new. If the difference swings widely, the two rules measure something different and translating is risky.',
+            'The safest way is measuring side by side: both definitions, for a while. Calculate the old and the new number every week and put them in one chart. That shows how big the difference is and whether it is stable.\n\nIf the difference is about the same every week, it is a shift and you can translate between old and new. If the difference swings widely, the two rules measure something different and translating is risky.',
             'Keep the parallel period long enough to see the normal swings, for example a few months instead of a few weeks. Set the new target on that data: do not carry over the old target, because it belongs to the old rule.\n\nClose the old series with a date and a note, so nobody keeps updating it later.',
           ],
           why: [
@@ -458,7 +458,7 @@ export default {
           id: 'check',
           title: 'The check for senior management',
           teach: [
-            'Before a number goes to senior management, you go through five things. Definition: is it in the dictionary, in the current version? Source: where does it come from and when was the data updated? Version: is the rule the same as in the previous report, or is there a break on the chart? Owner: who answers questions? And one sentence about what the number hides.',
+            'Before a number goes to senior management, you go through five things. Definition: is it in the dictionary, in the current version? Source: where does it come from and when was the data updated? Version: is the rule the same as in the previous report, or is there a break on the chart? Owner: who answers questions? And what it hides, in one sentence.',
             'That last sentence is the hardest and the most useful. An average hides the outliers, a percentage hides the volumes and a group number hides the plant that lags. Write it for senior management in plain words, such as: “This number says nothing about the large orders that are late.” If you cannot, take another look at the number before it leaves.',
           ],
           why: [
@@ -530,8 +530,8 @@ export default {
           kind: 'all',
           options: [
             'The same name means the same definition',
-            'A local variant gets a name of its own and an entry of its own in the dictionary',
             'A plant adjusts the group definition in its own report if the outcome fits better',
+            'A local variant gets a name of its own and an entry of its own in the dictionary',
             'A local variant stays on without anyone looking at it any more',
           ],
           answers: [

@@ -32,7 +32,7 @@ export default {
   },
   // perf.dashboards.question, part "number", question only: choose the chart
   'perf.dashboards.question.pick': {
-    kind: 'chart', small: true, title: L('Which chart answers it?', 'Welke grafiek geeft antwoord?'), axis: { min: 0, max: 40, step: 20 },
+    kind: 'chart', small: true, title: L('Four charts to choose from', 'Vier grafieken om uit te kiezen'), axis: { min: 0, max: 40, step: 20 },
     panels: [
       { title: L('A'), type: 'bars', x: { labels: groups([['cable', 'kabel'], ['box', 'kast'], ['meter', 'meter']]) }, series: [s('solid', reports, [38, 29, 20])] },
       { title: L('B'), type: 'bars', x: { labels: groups([['North', 'Noord'], ['West', 'West'], ['South', 'Zuid'], ['East', 'Oost']]) }, series: [s('solid', reports, [26, 23, 21, 17])] },

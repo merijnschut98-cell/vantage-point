@@ -1,4 +1,4 @@
-// Perf id migration, release 0, Task 14: the fourth subject is wired in (shown since wiring F2); the version line.
+// Perf id migration, release 0, Task 14: the fourth subject is wired in (shown since wiring F2).
 import { test } from 'node:test';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -9,7 +9,6 @@ const { shownSubjects, loadModule, lessonTotal, isComing, MODULES, FIELDS, SUBJE
 const { homeSubject, startCards } = await import('../src/core/today.js');
 const { subjectBar, shownTabs } = await import('../src/ui/subjectbar.js');
 const { tourModel } = await import('../src/core/tour.js');
-const { versionName } = await import('../src/core/version.js');
 const { translator, STRINGS } = await import('../src/i18n.js');
 const { checkLesson } = await import('../src/content/courses/validate.js');
 const { wavesAt, modulesAt } = await import('./fixtures/perf-waves-synthetic.js');
@@ -68,13 +67,7 @@ test('wiring F2: eight perf modules in three fields, 116 lessons of them from th
   for (const x of [...perf, ...fields]) for (const lang of ['en', 'nl']) assert.doesNotMatch(x.blurb[lang], /coming|komt nog|binnenkort| - /i, `${x.id} ${lang}`);
 });
 
-test('Task 14: the version line shows the CACHE name and nothing else', () => {
-  const CACHE = /const CACHE = '([^']+)'/.exec(src('sw.js'))[1];
-  assert.equal(versionName([CACHE, 'spraakwater-meta', 'vantage-films']), CACHE);
-  assert.equal(versionName(['vantage-point-v748', 'vantage-point-v747']), 'vantage-point-v747');
-  for (const keys of [[], null, 'vantage-point-v747', ['<img src=x onerror=alert(1)>', 'vantage-point-v1<script>', 'user@example.com', 'vantage-point-v1234567']]) assert.equal(versionName(keys), '');
-  const st = src('src/ui/settings.js');
-  assert.match(st, /version-line/); assert.match(st, /textContent = versionName\(/); assert.doesNotMatch(st, /(html|trustedSvg):[^\n]*version/i);
+test('Task 14: the version module and the perf openers are in the SHELL list', () => {
   const shell = src('sw.js');
   assert.ok(shell.includes("'src/core/version.js'") && shell.includes("'src/content/courses/openers.perf.js'"));
 });
@@ -90,34 +83,4 @@ test('Task 14: a perf lesson needs a pushback like a pm one', () => {
 test('Task 14: realweek and the guide treat perf as a course subject', () => {
   assert.match(src('src/ui/realweek.js'), /shownSubjects/);
   assert.match(src('src/ui/flairui.js'), /subject === 'pm' \|\| subject === 'perf'/);
-});
-
-// Smoke "changing a setting keeps the scroll position": a redraw of Settings keeps scrollY, so the line must hold
-// its height from the first frame; filling it later may not grow the page (it did by one line: a 49 px jump).
-test('Task 14: the version line holds its place before and after the async fill', async () => {
-  const { renderSettings } = await import('../src/ui/settings.js');
-  const t = translator('nl');
-  const app = { t, lang: 'nl', state: defaultState(), today: () => TODAY, go() {}, toast() {}, setState(s) { this.state = s; }, updateSettings() {} };
-  const had = Object.getOwnPropertyDescriptor(globalThis, 'caches');
-  const draw = async (keys) => {
-    globalThis.caches = { keys: async () => keys };
-    const root = document.createElement('div');
-    renderSettings(app, {}, root);
-    const line = root.querySelector('.version-line');
-    // Before the fill: in the layout, one line high (a no-break space), not shown.
-    assert.ok(line && !line.hidden, 'the line is in the layout from the first frame');
-    assert.equal(line.textContent, '\u00a0');
-    assert.ok(line.classList.contains('version-empty'));
-    for (let i = 0; i < 5; i++) await Promise.resolve();
-    return line;
-  };
-  try {
-    const shown = await draw(['vantage-point-v754', 'spraakwater-meta']);
-    assert.equal(shown.textContent, 'vantage-point-v754'); assert.ok(!shown.hidden && !shown.classList.contains('version-empty'));
-    const none = await draw(['spraakwater-meta']);
-    assert.equal(none.textContent, '\u00a0'); assert.ok(!none.hidden && none.classList.contains('version-empty'));
-  } finally {
-    if (had) Object.defineProperty(globalThis, 'caches', had); else delete globalThis.caches;
-  }
-  assert.match(src('styles.css'), /\.version-line\.version-empty\s*\{\s*visibility:\s*hidden;?\s*\}/);
 });

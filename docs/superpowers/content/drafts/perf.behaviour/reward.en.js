@@ -161,8 +161,6 @@ export default {
       terms: [
         { term: 'Fine', def: 'Money someone pays for missing an agreement or rule.' },
         { term: 'Bonus', def: 'Extra money someone gets when an agreed result is reached.' },
-        { term: 'Timesheet', def: 'The form on which you note how many hours you worked on what.' },
-        { term: 'HR', def: 'The personnel department of a company.' },
       ],
     },
     {
@@ -201,7 +199,7 @@ export default {
           id: 'threshold',
           title: 'From which limit?',
           teach: [
-            'The limit is the point above which money comes. Often it is all or nothing, for example at 95 percent. Then every extra order counts for a crew just below it. For a crew well above it, it does not.',
+            'The payout threshold is the point above which money comes. Often it is all or nothing, for example at 95 percent. Then every extra order counts for a crew just below it. For a crew well above it, it does not.',
             'A crew far below the limit may give up. This follows from the rule itself. What people really do, you have to check on the floor.',
           ],
           why: [
@@ -346,9 +344,8 @@ export default {
       sayIt: 'Explain in 60 seconds the five questions you use to read a bonus scheme and what you predict after that.',
       terms: [
         { term: 'Bonus scheme', def: 'The agreement on who gets extra money, for what and when.' },
-        { term: 'Limit', def: 'The point from which money is paid out.' },
+        { term: 'Payout threshold', def: 'The point from which money is paid out.' },
         { term: 'Period', def: 'The time over which the result is measured.' },
-        { term: 'Scrap', def: 'Products that are rejected.' },
       ],
     },
     {
@@ -384,8 +381,8 @@ export default {
           id: 'money',
           title: 'What money does',
           teach: [
-            'Money promised in advance can lessen the fun in enjoyable work. Researchers disagree about that: one overview of studies finds it, another says it mostly turns out fine.',
-            'Mind the stopping too. In a factory, staff could earn something for one day: cash, a meal voucher or a compliment. Output was higher that day. Afterwards output after the cash even fell below the old level; after the compliment it did not. It was one factory, over a short time.',
+            'Money promised in advance can lessen the fun in enjoyable work. Researchers disagree about that: one overview of studies finds it, another says it is usually not so bad.',
+            'Mind the stopping too. In a factory, staff could earn something for one day: a money bonus, a meal voucher or a compliment. Output was higher that day. Afterwards output after the money even fell below the old level; after the compliment it did not. It was one factory, over a short time.',
           ],
           why: ['When experts disagree, you promise a client nothing in either direction.', 'After a temporary money bonus, less work may get done than before it.'],
           simpler: [null, 'Think of pocket money for washing up. Stop it and the dishes may simply stay. A thank-you might not have done that.'],
@@ -409,7 +406,7 @@ export default {
           id: 'remove',
           title: 'Remove what bothers people',
           teach: [
-            'Sometimes the best reward is that the nuisance goes away: the broken tool, the double data entry. Ask: “What annoys you most?” If you solve something, say it happened because they reported it. This is advice from practice.',
+            'Sometimes the best reward is that the nuisance goes away: the broken tool, the double data entry. Ask: “What annoys you most?” If you solve something, say it happened because they reported it. That is recognition too. This is advice from practice.',
             'Seeing small progress themselves helps people too. That is in When you’re stuck (Moving again: small wins).',
           ],
           why: ['A solved problem is felt every working day, a thank-you only briefly.', 'That way you tie recognition to something people experience daily.'],
@@ -734,7 +731,6 @@ export default {
       terms: [
         { term: 'Collective agreement', def: 'A deal between employers and trade unions on pay and conditions of work.' },
         { term: 'Works council', def: 'The elected body of staff in a company.' },
-        { term: 'First time right', def: 'The share of work that is finished without rework.' },
       ],
     },
   ],

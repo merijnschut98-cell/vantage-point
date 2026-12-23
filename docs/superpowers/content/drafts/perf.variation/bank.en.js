@@ -338,8 +338,8 @@ export default {
       q: 'A help desk chooses an action line for these complaints. Which proposals are right? Choose every correct answer.',
       options: [
         '“Around 26, if reacting a week late costs you customers.”',
-        '“Around 36, if an alarm brings in a costly expert.”',
         '“Around 14, if reacting a week late costs you customers.”',
+        '“Around 36, if an alarm brings in a costly expert.”',
         '“Around 20, if an alarm brings in a costly expert.”',
       ],
       answers: ['“Around 26, if reacting a week late costs you customers.”', '“Around 36, if an alarm brings in a costly expert.”'],
