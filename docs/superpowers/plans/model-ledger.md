@@ -1129,4 +1129,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | lesson part starts a drill and comes back | sonnet | - | - | - | sw-drill 10873075b, all checks green; opus review running |
 | 2026-12-23 | review Reply exercise | opus | - | 45 min | - | 3 important, 5 medium, 3 small; fixes applied on sw-reply |
 | 2026-12-23 | review rewritten practice-test questions | sonnet | 49 | 55 min | 143k | 15 important, fixes applied on bank-copies |
-| 2026-12-23 | strategy module proposal | fable | - | ~40 min | - | proposal on dev, sources thin, review next |
+| 2026-12-23 | strategy module proposal | fable | 78 | 9 min | 205k | proposal on dev, sources thin, review next |
