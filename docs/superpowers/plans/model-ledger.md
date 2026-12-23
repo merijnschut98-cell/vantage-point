@@ -935,3 +935,9 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | fix perf.conversation practice test | sonnet | 16 | 1.8 min | 197k | merged |
 | 2026-12-23 | fix perf.variation signal | sonnet | 27 | 2.2 min | 199k | merged, in re-review |
 | 2026-12-23 | fix perf.variation compare | sonnet | 28 | 2.2 min | 201k | merged, in re-review |
+| 2026-12-23 | re-review perf.variation signal + compare | opus | 37 | 3.5 min | 288k | approved after 13 small texts |
+| 2026-12-23 | last texts perf.variation | sonnet | 19 | 1 min | 130k | merged |
+| 2026-12-23 | fix chart stage 2 | sonnet | 27 | 9.3 min | 168k | in re-review |
+| 2026-12-23 | fix security Task 13 | sonnet | 19 | 3.1 min | 145k | approved |
+| 2026-12-23 | re-review security Task 13 | opus | 17 | 4.9 min | 150k | approved; database check sharpened |
+| 2026-12-23 | last points security Task 13 | sonnet | 7 | 2.4 min | 112k | on claude/security-hold |
