@@ -165,7 +165,8 @@ async function fetchList(store, tries) {
   }
   const got = await download('shell.json', LIST_SHA, tries);
   const files = readList(new TextDecoder().decode(got));
-  await store.put(LIST_KEY, stored(got, 'shell.json'));
+  // Without room an install fails here; a worker in use goes on with the checked list it has in hand.
+  await store.put(LIST_KEY, stored(got, 'shell.json')).catch((err) => { if (tries > 1) throw err; });
   return files;
 }
 
@@ -198,7 +199,7 @@ function installShell() {
     const takeover = !(await store.match(GEN_KEY));
     const files = await fetchList(store, 2);
     const have = await urlsIn(store);
-    const old = (await caches.keys()).filter((k) => /^vantage-point-v\d+$/.test(k) && k !== CACHE);
+    const old = (await caches.keys()).filter((k) => /^vantage-point-v\d+$/.test(k));
     await inPool(SHELL.filter((p) => !have.has(keyUrl(p, files[p]))), 6, async (p) => {
       const got = (await adopt(old, p, files[p])) || (await download(p, files[p], 2));
       await store.put(keyUrl(p, files[p]), stored(got, p));
@@ -217,12 +218,14 @@ self.addEventListener('install', (e) => { e.waitUntil(installShell()); });
 function sweep(store) {
   return withLock({ ifAvailable: true }, async (lock) => {
     if (!lock) return;
-    // A newer version that is installing or already waits has files here that this list does not name.
-    const reg = self.registration;
-    if (reg && (reg.installing || reg.waiting)) return;
     const files = await loadList(store);
     const keep = new Set([LIST_KEY, GEN_KEY, ...SHELL.map((p) => keyUrl(p, files[p]))]);
-    await Promise.all((await store.keys()).filter((r) => !keep.has(r.url)).map((r) => store.delete(r)));
+    const drop = (await store.keys()).filter((r) => !keep.has(r.url));
+    // A newer version that is installing or already waits has files here that this list does not name. Asked last,
+    // right before the delete: without the Locks API nothing else keeps an install out.
+    const reg = self.registration;
+    if (reg && (reg.installing || reg.waiting)) return;
+    await Promise.all(drop.map((r) => store.delete(r)));
   });
 }
 
@@ -233,6 +236,7 @@ async function activateShell() {
   await Promise.all(keys.filter((k) => k !== CACHE && k !== META && k !== FILMS && k !== FILES).map((k) => caches.delete(k)));
   const store = await caches.open(FILES);
   await store.put(GEN_KEY, new Response('2')).catch(() => {});
+  await caches.delete(CACHE).catch(() => {}); // full when the worker before this design had the same name
   await caches.open(CACHE).catch(() => {});
   await sweep(store).catch(() => {});
 }
@@ -268,7 +272,7 @@ async function serve(request, path) {
       await store.delete(key);
     }
     const got = await download(path, files[path], 1);
-    await store.put(key, stored(got, path));
+    await store.put(key, stored(got, path)).catch(() => {}); // no room: the checked bytes still answer this request
     return request.method === 'HEAD' ? new Response(null, { status: 200, headers: { 'Content-Type': typeOf(path) } }) : stored(got, path);
   } catch (err) {
     return fetch(request);

@@ -295,3 +295,80 @@ test('after a failed download no new one starts', async () => {
   await assert.rejects(worker(device(), s).install(), /Failed to fetch/);
   assert.ok(s.hits.length <= 1 + 2 + 6, `${s.hits.length} requests for a site that is down`);
 });
+
+// A phone without room: from now on every put on this device fails.
+const fill = (dev) => {
+  const open = dev.cache;
+  dev.cache = (name) => ({ ...open(name), put: async () => { throw new Error('QuotaExceededError'); } });
+};
+
+test('a full phone: a checked download answers the request, also when it cannot be stored', async () => {
+  const { dev, a, w } = await onA();
+  dev.entries(STORE).delete(keyOf(dev, 'src/tips.js?v='));
+  fill(dev);
+  a.hits.length = 0;
+  assert.equal(await text(w.get('src/tips.js')), 'tips A');
+  assert.equal(a.hits.length, 1, 'no second, unchecked request');
+});
+
+test('a full phone: a list that cannot be stored again is still used', async () => {
+  const { dev, a } = await onA();
+  dev.entries(STORE).delete(keyOf(dev, 'shell.json?v='));
+  fill(dev);
+  a.wire['src/app.js'] = 'app of a newer deploy';
+  assert.equal(await text(worker(dev, a).get('src/app.js')), 'app A');
+  await assert.rejects(worker(dev, site({ ...A, 'src/tips.js': 'tips B' }, 'vantage-point-v2')).install(), /QuotaExceededError/);
+});
+
+test('an old cache with the same name as this version is used and emptied', async () => {
+  const dev = device();
+  const old = dev.cache('vantage-point-v1');
+  for (const [p, body] of Object.entries(A)) await old.put(BASE + p, new Response(body));
+  const a = site(A, 'vantage-point-v1');
+  const w = worker(dev, a);
+  await w.install();
+  assert.deepEqual(paths(a.hits), ['index.html', 'shell.json']);
+  await w.activate();
+  assert.equal(dev.entries('vantage-point-v1').size, 0);
+});
+
+test('without the Locks API: an install that starts while the sweep reads the store keeps its files', async () => {
+  const { dev } = await onA();
+  const x = worker(dev, site({ ...A, 'src/tips.js': 'tips X' }, 'vantage-point-v2'), { locks: false });
+  await x.install();
+  const open = dev.cache;
+  dev.cache = (name) => ({ ...open(name), keys: async () => { const k = await open(name).keys(); if (name === STORE) x.setRegistration({ installing: {}, waiting: null }); return k; } });
+  await x.activate();
+  assert.equal(dev.entries(STORE).size, 9, 'nothing was swept');
+});
+
+// Three lines that no other test guards.
+test('an install fails when a stored file is not there at the end', async () => {
+  const dev = device();
+  const open = dev.cache;
+  dev.cache = (name) => ({ ...open(name), put: async (r, res) => (String(r).includes('src/tips.js?v=') ? undefined : open(name).put(r, res)) });
+  await assert.rejects(worker(dev, site(A, 'vantage-point-v1')).install(), /src\/tips\.js is missing after the install/);
+});
+
+test('a marker that cannot be written does not stop the activation', async () => {
+  const { dev } = await onA();
+  const w2 = worker(dev, site({ ...A, 'src/tips.js': 'tips B' }, 'vantage-point-v2'));
+  await w2.install();
+  dev.entries(STORE).delete(keyOf(dev, '__vp-gen'));
+  const open = dev.cache;
+  dev.cache = (name) => ({ ...open(name), put: async () => { throw new Error('QuotaExceededError'); } });
+  await w2.activate();
+  assert.equal(w2.flags.claimed, 1);
+  assert.equal(dev.entries(STORE).size, 6, 'five files and the list: the old ones were swept');
+});
+
+test('a list that could not be loaded is asked again at the next request', async () => {
+  const { dev, a } = await onA();
+  dev.entries(STORE).delete(keyOf(dev, 'shell.json?v='));
+  const w = worker(dev, a);
+  a.down.add('shell.json');
+  await w.get('src/app.js');
+  a.down.delete('shell.json');
+  a.wire['src/app.js'] = 'app of a newer deploy';
+  assert.equal(await text(w.get('src/app.js')), 'app A', 'from the store, checked, not from the network');
+});
