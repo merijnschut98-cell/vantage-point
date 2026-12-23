@@ -9,7 +9,7 @@ import { h, DRILL_ICON, fmtTime } from './dom.js';
 const secs = (s) => (s >= 60 ? fmtTime(s) : `${fmtTime(s)}s`);
 import { ico } from './icons.js';
 import { drillTiming, twistEvery, debateSide, CUED_DRILLS } from '../core/progress.js';
-import { createRecognizer, speechSupported, joinText, probeTrackInput, refreshOnDevice } from '../core/speech.js';
+import { createRecognizer, speechSupported, joinText, probeTrackInput, refreshOnDevice, onAppHidden } from '../core/speech.js';
 import { say, hush, voiceSupported, speakCapMs } from '../core/voice.js';
 import { prepSecondsUsed } from '../core/quests.js';
 import TIPS from '../content/tips.js';
@@ -256,6 +256,22 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
   let micTrack = null; // its audio track, for the recogniser ('track' route)
   let meterOk = false; // the meter may run this round
 
+  // A spoken round (from home, the daily session or a lesson): switching to another app closes the microphone. Nothing
+  // of the round is kept and its start screen comes back with the reason. The screen is kept on, so that a dark screen
+  // alone does not end it. A round that is finished keeps its result.
+  let wakeLock = null;
+  let begun = false;
+  const offHidden = onAppHidden(() => {
+    if (!begun || finished || st.mode !== 'speak') return;
+    app.go('round', { prompt, previous, timing: timingOverride, modifier: st.modifier || null, notice: t('drillStopped') });
+  });
+  async function stayAwake() {
+    try {
+      const w = await navigator.wakeLock.request('screen');
+      if (disposed) await w.release(); else wakeLock = w;
+    } catch { /* not available: the round still works */ }
+  }
+
   const stopMic = () => {
     if (mic) { try { mic.getTracks().forEach((tr) => tr.stop()); } catch { /* ignore */ } }
     mic = null;
@@ -384,6 +400,8 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
   }
 
   async function begin() {
+    begun = true;
+    if (st.mode === 'speak') stayAwake();
     if ((app.state.ui || {}).nextModifier && modifier === undefined) app.setState(takeQueuedModifier(app.state).state);
     // Spoken-cue drills would record the app's own voice: no recording there,
     // and no meter (it starts with the answer, which cued drills run per item).
@@ -651,6 +669,8 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
   function switchToTyping() {
     if (recognizer) { recognizer.stop(); recognizer = null; }
     if (meter) { meter.stop(); meter = null; }
+    // He types from here on: the recorder may not go on listening.
+    if (recorder) { recorder.stop().then(stopMic); recorder = null; } else stopMic();
     st.live = null;
     st.cleanEl = null;
     const ta = typingArea();
@@ -713,6 +733,8 @@ export function renderRound(app, { prompt, notice = '', previous = null, timing:
   return () => {
     disposed = true;
     finished = true;
+    offHidden();
+    if (wakeLock) { Promise.resolve(wakeLock.release()).catch(() => {}); wakeLock = null; }
     clearTimer();
     hush();
     if (recognizer) recognizer.stop();

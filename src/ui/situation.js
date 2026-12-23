@@ -7,9 +7,10 @@ import { h } from './dom.js';
 import { ico } from './icons.js';
 import { applySituation, paragraphs } from '../core/course.js';
 import { paraNodes } from './lesson.js';
+import { sayItLabel } from './drillround.js';
 import { runGrade, runScene } from '../core/coursecoach.js';
 import { pushbackTurns, runPushback, runPushbackGrade, applyPushback } from '../core/pushback.js';
-import { createRecognizer, speechSupported, refreshOnDevice } from '../core/speech.js';
+import { createRecognizer, speechSupported, refreshOnDevice, onAppHidden } from '../core/speech.js';
 
 const prose = (cls, text) => h('div', { class: cls }, paragraphs(text).map(paraNodes));
 
@@ -21,6 +22,7 @@ export function renderSituation(app, params, root) {
   const seq = app.navSeq;
   const main = h('main', { class: 'screen situation' }, h('p', { class: 'muted loading' }, '…'));
   let rec = null;
+  let micIdle = null; // puts the button of the running answer back
   root.append(
     h('header', { class: 'top round-top' },
       h('button', { class: 'icon-btn', 'aria-label': t('close'), onclick: exit }, ico('x')),
@@ -37,6 +39,9 @@ export function renderSituation(app, params, root) {
     main.replaceChildren(h('section', { class: 'card load-error' }, h('p', {}, t('loadError')),
       h('button', { class: 'btn btn-primary', onclick: () => app.go('situation', nextParams(params, { subject, moduleId, lessonId })) }, t('retry'))));
   });
+
+  // Switching to another app closes the microphone. What he said so far stays in the box.
+  const offHidden = onAppHidden(() => { if (rec) { rec.stop(); micIdle(); } });
 
   const stopRec = () => { if (rec) { rec.stop(); rec = null; } };
 
@@ -56,6 +61,7 @@ export function renderSituation(app, params, root) {
             onText: (final, interim) => { const said = `${final}${final && interim ? ' ' : ''}${interim || ''}`; ta.value = `${base}${base && said ? ' ' : ''}${said}`; },
             onError: idle,
           });
+          micIdle = idle;
           if (rec.start() === false) { idle(); return; }
           micBtn.replaceChildren(ico('square'), ' ', t('sitStop'));
         },
@@ -139,7 +145,7 @@ export function renderSituation(app, params, root) {
         h('p', { class: 'said' }, lesson.situation.model)),
       // Spread, not null: replaceChildren would render a null as text.
       ...(pushbackTurns(lesson.situation).length ? [h('button', { class: 'btn btn-ghost pb-open', onclick: () => pushback(lesson, answer) }, t('pbOpen'))] : []),
-      h('button', { class: 'btn btn-ghost', onclick: () => app.startSayIt(subject, moduleId, lesson.id) }, ico('mic'), ' ', t('openSayIt')),
+      h('button', { class: 'btn btn-ghost', onclick: () => app.startSayIt(subject, moduleId, lesson.id) }, ico('mic'), ' ', t(sayItLabel(subject, lesson, app.content))),
       h('button', { class: 'btn btn-primary btn-big', onclick: exit }, t('backToCourse')));
   }
 
@@ -216,5 +222,5 @@ export function renderSituation(app, params, root) {
     turn(0);
   }
 
-  return () => { if (rec) { try { rec.stop(); } catch { /* already stopped */ } } };
+  return () => { offHidden(); if (rec) { try { rec.stop(); } catch { /* already stopped */ } } };
 }

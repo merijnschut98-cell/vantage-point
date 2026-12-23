@@ -52,7 +52,7 @@ export default {
           id: 'scale',
           title: 'Scale and dimensions',
           teach: [
-            'Scale says how big the drawing is compared with the real part: 1:2 means drawn at half size, 2:1 at double size.\n\nNever measure off a print with a ruler: paper stretches and prints get shrunk to fit. Read the dimensions, the numbers on the drawing. Many drawings say it outright: “do not scale”.',
+            'Scale says how big the drawing is compared with the real part: 1:2 means drawn at half size, 2:1 at double size.\n\nNever measure off a print with a ruler: paper stretches and prints get shrunk to fit. Read the dimensions, the numbers on the drawing. Many drawings say it outright: “do not scale”.\n\nThe paper itself is neatly designed: A0 is as good as 1 m², and each next size is half of it. So an A4 sheet is one sixteenth of a square metre.',
           ],
           why: [
             'A big part does not fit a sheet at full size, so the drawing is shrunk or enlarged. The scale says by how much. A print can shrink or stretch too, so only the number on the drawing is reliable.',
@@ -872,7 +872,7 @@ export default {
           ],
           answer: 'Ask the drawing office which value is right',
           close: 'Use the wider of the two values',
-          why: 'A dimension given twice with two values is a drawing error. Only the drawing office knows which dimension is functional and which value is right; picking one yourself is guessing, even if you take the wider one.',
+          why: 'A dimension given twice with two values is a drawing error. Only the drawing office knows which dimension is functional and which value is right; picking one yourself is guessing, even if you take the wider one. And always check the unit: mm, unless the drawing says otherwise. In 1999 NASA’s Mars Climate Orbiter, an uncrewed probe, was lost because English units had not been converted to metric.',
         },
       ],
       practice: [

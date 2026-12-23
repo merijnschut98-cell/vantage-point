@@ -160,7 +160,7 @@ for (const width of [320, 360, 390]) {
   await page.locator('.speak-modules').waitFor();
   await noOverflow(page, `${width} Speaking home`);
   check(await page.locator('.speak-modules .module-row').count() === 5, `${width}: five module rows`);
-  check(await page.locator('.speak-modules button.module-row').count() === 1, `${width}: only the voice module is a button`);
+  check(await page.locator('.speak-modules button.module-row').count() === 2, `${width}: only the words and voice modules are buttons`);
   check(await page.locator('.speak-modules .module-coming button').count() === 0, `${width}: a coming module has no button`);
   // "Alle oefeningen" fold opens
   const fold = page.locator('details.practice-fold > summary');
@@ -170,19 +170,19 @@ for (const width of [320, 360, 390]) {
   await page.screenshot({ path: `${out}/voice-${width}-home.png`, fullPage: true });
   // the quick round button is there
   check(await page.locator('.quick-btn').count() === 1, `${width}: quick round`);
-  await page.locator('.speak-modules button.module-row').click();
+  await page.locator('.speak-modules button.module-row', { hasText: 'Hoe je het zegt' }).click();
   await page.locator('.screen').filter({ has: page.locator('.topic-title, .module-intro') }).first().waitFor();
   await noOverflow(page, `${width} voice module screen`);
   await page.screenshot({ path: `${out}/voice-${width}-module.png`, fullPage: true });
   // a coming module opened by id goes back to the Speaking home
-  await page.evaluate(() => window.__app.go('module', { subject: 'speak', moduleId: 'speak.words' }));
+  await page.evaluate(() => window.__app.go('module', { subject: 'speak', moduleId: 'speak.structure' }));
   await page.locator('.speak-modules').waitFor();
-  // the real-week topic picker offers only the voice module under Spreken
+  // the real-week topic picker offers only the open modules under Spreken
   await page.evaluate(() => window.__app.go('realweek'));
   await page.locator('details.rw-topic > summary').click();
   await page.locator('.rw-topic-select').waitFor();
   const speakOpts = await page.evaluate(() => [...document.querySelectorAll('.rw-topic-select option')].map((o) => o.value).filter((v) => v.startsWith('speak.')));
-  check(JSON.stringify(speakOpts) === '["speak.voice"]', `${width}: real-week speak topics ${JSON.stringify(speakOpts)}`);
+  check(JSON.stringify(speakOpts) === '["speak.words","speak.voice"]', `${width}: real-week speak topics ${JSON.stringify(speakOpts)}`);
   await ctx.close();
 }
 
@@ -237,7 +237,151 @@ for (const width of [320, 360, 390]) {
   await ctx.close();
 }
 
+// 5. The module piece (the spoken check for gold): from the module screen, the microphone released when the app is
+// hidden and on leaving, no request, only the rating stored; without a microphone it can be finished too.
+const PIECE = (best) => `try { if (!localStorage.getItem('spraakwater:v1')) {
+  const ids = ['core','trim','leaveout','nuance','tone','ask','hold','rank','spot','swap','fair','range','differ','feedback','askortell','badnews'];
+  localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'speak' }, settings: { lang: 'nl' }, courses: { speak: {
+    lessons: Object.fromEntries(ids.map((i) => ['speak.words.' + i, { passed: 1, perfect: 1 }])),
+    medals: { 'speak.words': { tier: 'silver', ts: 1 } },
+    tests: { 'speak.words:level:4': { best: ${best}, last: ${best}, attempts: 1, lastDay: '2026-12-23', byTopic: {}, items: [] } } } } })); } } catch {}`;
+const counting = () => {
+  window.__liveTracks = 0;
+  const gum = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+  navigator.mediaDevices.getUserMedia = async (c) => {
+    const st = await gum(c);
+    for (const t of st.getTracks()) { window.__liveTracks++; const stop = t.stop.bind(t); t.stop = () => { if (t.readyState !== 'ended') window.__liveTracks--; stop(); }; }
+    return st;
+  };
+};
+const finalId = await import('../src/core/testrules.js').then((m) => m.finalTestId('speak.words'));
+const hide = (page, to) => page.evaluate((v) => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => v }); document.dispatchEvent(new Event('visibilitychange')); }, to);
+for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100, mic: true }, { name: '360-dark-130', width: 360, scheme: 'dark', scale: 130, mic: true }, { name: '320-nomic-130', width: 320, scheme: 'light', scale: 130, mic: false }]) {
+  const ctx = await fakeMic.newContext({ viewport: { width: look.width, height: 760 }, serviceWorkers: 'block', colorScheme: look.scheme, reducedMotion: 'reduce', ...(look.mic ? { permissions: ['microphone'] } : {}) });
+  await ctx.addInitScript(PIECE(95).replace('speak.words:level:4', finalId));
+  await ctx.addInitScript(look.mic ? counting : () => { navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`[piece ${look.name}] ${e.message}`));
+  await page.goto(server.base);
+  await page.waitForFunction(() => window.__app);
+  // the app's sizes are in px: enlarge what is on the screen, each element once
+  const enlarge = () => page.evaluate((by) => {
+    if (by === 1) return;
+    const all = [...document.querySelectorAll('body, body *')];
+    for (const e of all) e.style.fontSize = ''; // never twice: a child added later would inherit the larger size
+    const sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize));
+    all.forEach((e, i) => { e.style.fontSize = `${sizes[i] * by}px`; });
+  }, look.scale / 100);
+  const fits = async (where) => {
+    await enlarge();
+    await noOverflow(page, `${look.name} ${where}`);
+    const cut = await page.evaluate(() => [...document.querySelectorAll('main *')].filter((e) => !e.closest('svg, .sr, .sr-only') && e.getBoundingClientRect().right > document.documentElement.clientWidth + 1).map((e) => e.className || e.tagName));
+    check(!cut.length, `${look.name} ${where}: cut off ${JSON.stringify(cut)}`);
+  };
+  await page.evaluate(() => window.__app.go('module', { subject: 'speak', moduleId: 'speak.words' }));
+  await page.locator('.spoken-row').waitFor();
+  await fits('module screen');
+  await page.locator('.spoken-row').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${out}/piece-${look.name}-module.png` });
+  await page.locator('.spoken-open').focus();
+  await page.keyboard.press('Enter');
+  await page.locator('.spoken-screen .voice-part').waitFor();
+  await fits('piece start');
+  await page.screenshot({ path: `${out}/piece-${look.name}-start.png`, fullPage: true });
+  check(await page.locator('.spoken-screen .btn-primary').count() === 1, `${look.name}: one filled button`);
+  const requests = [];
+  await page.route('**/*', (route) => { requests.push(route.request().url()); route.continue(); });
+  await page.getByRole('button', { name: 'Opnemen' }).click();
+  if (look.mic) {
+    await page.locator('.voice-timer').waitFor();
+    await hide(page, 'hidden');
+    check(await page.evaluate(() => window.__liveTracks) === 0, `${look.name}: the microphone is released when the app is hidden`);
+    await hide(page, 'visible');
+    await page.getByRole('button', { name: 'Opnemen' }).click();
+    await page.locator('.voice-timer').waitFor();
+    await page.waitForTimeout(4500);
+    await page.getByRole('button', { name: 'Stop' }).click();
+    await page.locator('.take-strip').waitFor({ timeout: 10000 });
+    check(await page.evaluate(() => window.__liveTracks) === 0, `${look.name}: released after the take`);
+    if (!(await page.locator('.voice-checks').count())) await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
+  } else {
+    await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
+  }
+  const yes = page.locator('.voice-checks button.check-true');
+  for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
+  await page.locator('.spoken-rate').waitFor();
+  const four = page.getByRole('button', { name: '4 van 5' });
+  await four.focus();
+  await page.keyboard.press('Enter');
+  check(await four.getAttribute('aria-pressed') === 'true' && await four.evaluate((b) => document.activeElement === b), `${look.name}: the rating keeps the focus`);
+  const boxes = await page.locator('.spoken-n').evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => [r.width, r.height]));
+  check(boxes.every(([w, h]) => w >= 44 && h >= 44), `${look.name}: rating targets of 44 px ${JSON.stringify(boxes)}`);
+  const speak = await page.evaluate(() => window.__app.state.courses.speak);
+  check(speak.spoken['speak.words'].rating === 4 && Object.keys(speak.spoken['speak.words']).sort().join() === 'rating,ts', `${look.name}: only the rating and the moment are stored`);
+  check(speak.medals['speak.words'].tier === 'gold', `${look.name}: gold after the 4`);
+  check((await page.evaluate(() => window.__app.state.voiceLog.length)) === 0, `${look.name}: nothing in the voice log`);
+  await fits('piece rated');
+  await page.screenshot({ path: `${out}/piece-${look.name}-rated.png`, fullPage: true });
+  if (look.mic) {
+    // leaving while recording releases the microphone
+    await page.getByRole('button', { name: 'Opnieuw opnemen' }).click();
+    check(await page.locator('.spoken-rate').isHidden(), `${look.name}: the rating goes with the take`);
+    await page.getByRole('button', { name: 'Opnemen', exact: true }).click();
+    await page.locator('.voice-timer').waitFor();
+    await page.locator('.spoken-back').click();
+    await page.locator('.spoken-row').waitFor();
+    check(await page.evaluate(() => window.__liveTracks) === 0, `${look.name}: released on leaving`);
+  }
+  await page.unroute('**/*');
+  // the app's own files (Ken's picture at the gold moment) may load; nothing goes anywhere else
+  const outside = requests.filter((u) => !u.startsWith('blob:') && !(u.startsWith(server.base) && /\.(js|css|webp|png|svg|woff2)(\?.*)?$/.test(u)));
+  check(outside.length === 0, `${look.name}: requests during the module piece: ${outside.join(', ')}`);
+  await ctx.close();
+}
+
+// 6. An ordinary round (from home) with a recording: hidden while it listens closes the microphone and the round starts
+// again with the reason. The recogniser is a stand-in, the recorder's microphone is Chromium's fake one.
+{
+  const ctx = await fakeMic.newContext({ viewport: { width: 360, height: 760 }, serviceWorkers: 'block', permissions: ['microphone'] });
+  await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'speak' }, settings: { lang: 'nl', mode: 'speak', record: true } })); } catch {}`);
+  await ctx.addInitScript(counting);
+  await ctx.addInitScript(() => {
+    window.__listening = 0;
+    window.SpeechRecognition = window.webkitSpeechRecognition = class {
+      start(track) { if (track && track.readyState === 'ended') throw new DOMException('ended', 'InvalidStateError'); if (!this.on) { this.on = true; window.__listening++; } }
+      stop() { if (!this.on) return; this.on = false; window.__listening--; setTimeout(() => this.onend && this.onend(), 0); }
+      abort() { this.stop(); }
+    };
+  });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`[round] ${e.message}`));
+  await page.goto(server.base);
+  await page.waitForFunction(() => window.__app);
+  await page.locator('.quick-btn').click();
+  const go = async () => {
+    await page.locator('.screen.round .sticky-cta .btn-primary').click();
+    await page.waitForFunction(() => window.__liveTracks > 0);
+    const now = page.getByRole('button', { name: 'Ik ben er klaar voor' });
+    for (let i = 0; i < 40 && !(await page.evaluate(() => window.__listening)); i++) { if (await now.count()) await now.click(); await page.waitForTimeout(100); }
+  };
+  await go();
+  check(await page.evaluate(() => window.__listening) === 1, 'round: it listens');
+  await hide(page, 'hidden');
+  await page.waitForTimeout(300);
+  check(await page.evaluate(() => window.__listening) === 0 && await page.evaluate(() => window.__liveTracks) === 0, 'round: recogniser and microphone closed when hidden');
+  await hide(page, 'visible');
+  check(await page.locator('.screen.round .note', { hasText: 'naar de achtergrond' }).count() === 1, 'round: back at its start with the reason');
+  check((await page.evaluate(() => window.__app.state.history.length)) === 0, 'round: nothing was scored');
+  await noOverflow(page, 'round after hiding');
+  await go();
+  check(await page.evaluate(() => window.__listening) === 1, 'round: it can start again');
+  await page.evaluate(() => window.__app.go('home'));
+  await page.waitForTimeout(300);
+  check(await page.evaluate(() => window.__liveTracks) === 0, 'round: closed on leaving');
+  await ctx.close();
+}
+
 await fakeMic.close();
 server.stop();
 if (errors.length) { console.log('FAIL\n' + errors.join('\n')); process.exit(1); }
-console.log('ok   voice part: zero requests with a fake mic, numbers-only log, mic released, take revoked; mic refused falls back; Speaking home and module at 320, 360, 390 px');
+console.log('ok   voice part: zero requests with a fake mic, numbers-only log, mic released, take revoked; mic refused falls back; Speaking home and module at 320, 360, 390 px; module piece; an ordinary round hidden while it listens');

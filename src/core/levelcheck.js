@@ -9,7 +9,7 @@ import { shuffled } from './questionkinds.js';
 import { isDone, showsKnown, isStamp, CHECK_SIZE, cleanLevelChecks } from './known.js';
 import { anyPart } from './micro.js';
 import { levelTestId } from './testrules.js';
-import { topicsOf, isComing, isRetiring, placeOf } from '../content/courses/index.js';
+import { SUBJECT_BAR, topicsOf, isComing, isRetiring, placeOf } from '../content/courses/index.js';
 
 export { CHECK_SIZE };
 export const CHECK_MIN = 5;
@@ -43,9 +43,9 @@ export const STORY_QUESTIONS = new Set([
   'pm.scaled.backlog#r1', 'pm.scaled.stagegate#r3', 'pm.scaled.stagegate#r6', 'pm.scaled.piplanning#r5', 'pm.scaled.longlead#r6',
   'pm.consult.independence#r5', 'pm.consult.roles#r6', 'pm.formats.session#r5', 'eng.cyber.iec62443#r4', 'eng.lines.pokayoke#r4',
   // the lesson's own set of questions
-  'pm.outside.phasequestions#r0', 'pm.outside.phasequestions#r1',
+  'speak.words.spot#r3', 'pm.outside.phasequestions#r0', 'pm.outside.phasequestions#r1',
   // the lesson's exercise, or what the app measures and shows in it
-  'speak.voice.pace#r3', 'speak.voice.pace#r4', 'speak.voice.pitch#r3', 'speak.voice.pitch#r4', 'speak.voice.breath#r4',
+  'speak.words.tone#r3', 'speak.voice.pace#r3', 'speak.voice.pace#r4', 'speak.voice.pitch#r3', 'speak.voice.pitch#r4', 'speak.voice.breath#r4',
   'speak.voice.volume#r4', 'speak.voice.finish#r2', 'speak.voice.finish#r4',
 ]);
 export function standsAlone(q) {
@@ -56,9 +56,10 @@ export function standsAlone(q) {
 
 // ---- When the check is offered ----
 // Basis or Werkkennis of a topic module that is open (not to come, not retiring), while that level still has a
-// lesson to finish; Werkkennis only once Basis is finished in every topic.
-export function checkOpen(state, meta, level) {
-  if (!meta || !CHECK_LEVELS.includes(level) || !topicsOf(meta) || isComing(meta) || isRetiring(meta)) return false;
+// lesson to finish; Werkkennis only once Basis is finished in every topic. Never for a subject that is not on
+// screen: a written module of a hidden subject (World knowledge) stays closed until the bar has it.
+export function checkOpen(state, meta, level, bar = SUBJECT_BAR) {
+  if (!meta || !bar.includes(meta.subject) || !CHECK_LEVELS.includes(level) || !topicsOf(meta) || isComing(meta) || isRetiring(meta)) return false;
   const lessons = lessonsOf(state, meta.subject);
   if (level === 2 && !topicsOf(meta).every((t) => isDone(lessons[t.levels[0]]))) return false;
   return atLevel(meta, level).some((x) => !isDone(lessons[x.lessonId]));

@@ -2940,4 +2940,9 @@ export default {
       ],
     },
   ],
+  // The set piece for gold: one recording of it that he rates himself (ui/spokencheck.js).
+  setPiece: {
+    task: 'Vertel een team in ongeveer een minuut over één verandering in jullie werk, bijvoorbeeld een dagstart die vanaf maandag een kwartier eerder begint: wat er verandert, waarom, en wat je van hen vraagt. Wees even stil voor je hoofdpunt, leg de klemtoon op de woorden die tellen en laat je zinnen aan het eind zakken.',
+    voice: { kind: 'free', seconds: 75, measure: ['pauses', 'pace', 'pitch', 'endings'], check: ['pauseAtKey', 'keyWord', 'fallEnd', 'calmPace'], compare: 'none' },
+  },
 };

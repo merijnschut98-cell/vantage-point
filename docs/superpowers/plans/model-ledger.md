@@ -1160,3 +1160,14 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review home screen design B | sonnet | 67 | 48 min | 246k | good; a due "did you use it?" was unreachable, zero-medals note gone; merged for 794 |
 | 2026-12-23 | review card stacks everywhere, small quiet buttons | opus | 112 | 97 min | 256k | shelf stacks opened the wrong reviews, figures under the header, small film text: fixed; merged for 795 |
 | 2026-12-23 | "What you say": merges, wiring, checks | sonnet | 84 | 24 min | 488k | 3014 pass; final opus review running |
+| 2026-12-23 | fact check first "Wereld nu" | opus | - | - | - | six items changed, one replaced; advice: not without a second checker |
+| 2026-12-23 | Money wired (hidden), 14 lesson charts | sonnet | - | - | - | 2962 pass; final opus review running |
+| 2026-12-23 | Model cards: design, list of 411, prototype | fable | - | - | - | merged as docs; found the card edge fault in v795 |
+| 2026-12-23 | "Wereld nu": format, screen, storage, manual | sonnet | - | - | - | 2997 pass; opus review running |
+| 2026-12-23 | Playful touches, first 24 | sonnet | - | - | - | 2960 pass; review running |
+| 2026-12-23 | "What you say" final review | opus | 74 | 27 min | 208k | live as v796 after two important fixes (privacy text, microphone) |
+| 2026-12-23 | Playful touches review | sonnet | 58 | 10 min | 190k | 11 kept, 12 changed, 1 cut; two facts corrected |
+| 2026-12-23 | Money final review | opus | 113 | 40 min | 161k | ready for Merijn; three weakest lessons improved, bank 44/44; merged hidden |
+| 2026-12-23 | Spoken gold check, microphone off when hidden | sonnet | - | - | - | 3041 pass; opus review running |
+| 2026-12-23 | "Wereld nu" review | opus | 52 | 69 min | 322k | four high points fixed (a pack could run code; withdrawn items stayed); merged hidden |
+| 2026-12-23 | Spoken gold review | opus | 39 | 22 min | 252k | live after fixes (recorder stayed on; rating could disappear) |

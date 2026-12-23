@@ -2,6 +2,7 @@
 // either device survives. Device settings (API key, theme, language) and ui
 // state never leave the device. Pure.
 import { cleanVoiceLog } from './voicelog.js';
+import { cleanSpoken, mergeSpoken } from './spoken.js';
 import { mergeUnclear, cleanUnclear } from './unclear.js';
 import { BADGES, FILMS_SEEN_CAP } from './badges.js';
 import { cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, cleanFolded, cleanCourseTitle, MEDAL_TIERS, mergesOnRestore } from './storage.js';
@@ -105,6 +106,9 @@ function mergeCourses(a, b) {
       // v17 Task 19: topic levels whose opener he has seen; the same union.
       seenLevels: [...new Set([...strings(cx.seenLevels), ...strings(cy.seenLevels)])].sort().slice(0, SEEN_LEVELS_CAP),
     };
+    // The spoken check for gold (spoken.js): the higher rating wins.
+    delete out.spoken;
+    if ('spoken' in cx || 'spoken' in cy) out.spoken = mergeSpoken(cx.spoken, cy.spoken);
     // "Dit ken ik al": the attempts of the level checks (known.js).
     delete out.levelChecks;
     if ('levelChecks' in cx || 'levelChecks' in cy) out.levelChecks = mergeLevelChecks(cx.levelChecks, cy.levelChecks);
@@ -212,12 +216,12 @@ function clean(row, eventsCap) {
   if (isObj(r.courses)) {
     out.courses = Object.fromEntries(Object.entries(r.courses).map(([k, c]) => {
       if (!isObj(c)) return [k, c];
-      const { folded, title, levelChecks, cases, ...rest } = c;
+      const { folded, title, levelChecks, cases, spoken, ...rest } = c;
       const ct = 'title' in c ? cleanCourseTitle(title) : null;
       return [k, { ...rest, ...(isObj(c.lessons) ? { lessons: cleanLessons(c.lessons) } : {}), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests),
         ...('levelChecks' in c ? { levelChecks: cleanLevelChecks(levelChecks) } : {}),
         ...('cases' in c ? { cases: cleanCases(cases) } : {}),
-        ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...(ct ? { title: ct } : {}) }];
+        ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...('spoken' in c ? { spoken: cleanSpoken(spoken) } : {}), ...(ct ? { title: ct } : {}) }];
     }));
   }
   return out;

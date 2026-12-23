@@ -340,6 +340,29 @@ Check: as above.
 
 Check: as above.
 
+### world.money (16 lessons)
+
+| Lesson | Request |
+|---|---|
+| money | A shopping basket with bread, coffee and vegetables on a shop counter, a few coins and a blank bank card beside it, soft morning light. |
+| measure | A kitchen table with a long blank till receipt, a set of old brass balance scales holding a loaf on one side and a small house model on the other. |
+| ecb | The hallway of a block of flats in the evening, one large round thermostat dial without numbers on the wall, warm light under some doors and cold blue light under others. |
+| tradeoffs | A wooden seesaw in an empty park, a piggy bank on one end and a small brick house on the other, long evening shadows. |
+| loan | A small snowball rolling down a gentle snowy hill, leaving a widening track, a wooden house with warm windows at the foot. |
+| budget | An old white bathtub standing in a meadow, the tap running and the drain open, evening light on the water. |
+| bonds | A harbour quay with two sailing boats of the same size, one riding high and calm, one low with a heavy load, a lighthouse behind. |
+| burden | A mountain path with a hiker's large backpack leaning on a rock, the path climbing on to a clear summit. |
+| gdp | A village bakery at dawn, a sack of flour by the door, loaves on wooden shelves, a windmill visible through the window. |
+| cycle | A quiet factory hall in morning light, a large blank wall clock, two workbenches, one tidy and busy with parts, one empty. |
+| wages | A barber's shop next to a factory gate on one street, a violin case leaning against the barber's window, evening light. |
+| broad | A wide Dutch landscape seen from a dike: houses, a motorway with a line of cars, meadows, a heron in a ditch, hazy air over a far chimney. |
+| swap | A market stall table where two plain wooden crates have been swapped halfway, one with fish and one with bananas, a calm sea behind. |
+| tariffs | A wide river harbour in morning mist, stacked containers in muted colours, a single striped barrier arm half raised on the quay. |
+| shocks | A very large container ship lying crosswise in a narrow desert canal, small boats waiting behind it, warm evening light. |
+| geo | One narrow stone bridge as the only way between two cliffs, a lit workshop with a round silver wafer on a bench in the foreground. |
+
+Check: as above.
+
 ## Read-card pictures (one-offs)
 
 Same chat and the same scene line as the lesson paintings (no Ken, 3:2). These sit inside a lesson on a read card, not on the home stack. Name each "Picture – <id>".

@@ -4,9 +4,11 @@ import { cleanOpenGroups, cleanSpeakOpen } from './layout.js';
 import { cleanParts, cleanAgain, settleParts } from './micro.js';
 import { cleanUnclear } from './unclear.js';
 import { cleanVoiceLog } from './voicelog.js';
+import { cleanVisit } from './lessondrill.js';
 import { cleanKnown, cleanLevelChecks } from './known.js';
 import { cleanCases } from './caserecord.js';
 import { MODULES, ALL_SUBJECTS } from '../content/courses/index.js';
+import { cleanSpoken } from './spoken.js';
 import { isObject, isDay, validPlan, cleanPlans, validProgramme } from './joins.js';
 import { foldAliases, foldPlanDraft } from './idalias.js';
 import { ALIAS_WAVES } from '../content/courses/aliases.js';
@@ -138,9 +140,9 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   const courses = isObject(parsed.courses) ? parsed.courses : {};
   merged.courses = Object.fromEntries(Object.keys(base.courses).map((k) => {
     const c = isObject(courses[k]) ? courses[k] : {};
-    const { dueSkip, folded, title, levelChecks, cases, ...rest } = c;
+    const { dueSkip, folded, title, levelChecks, cases, spoken, ...rest } = c;
     const ct = cleanCourseTitle(title);
-    return [k, { ...rest, ...('levelChecks' in c ? { levelChecks: cleanLevelChecks(levelChecks) } : {}), ...('cases' in c ? { cases: cleanCases(cases) } : {}), ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...(ct ? { title: ct } : {}), lessons: cleanLessons(c.lessons), sessions: Array.isArray(c.sessions) ? c.sessions : [], plans: cleanPlans(c.plans), prepped: strings(c.prepped), seenIntros: strings(c.seenIntros).slice(-200), seenLevels: strings(c.seenLevels).slice(-1200), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests), ...(isDay(dueSkip) ? { dueSkip } : {}) }];
+    return [k, { ...rest, ...('levelChecks' in c ? { levelChecks: cleanLevelChecks(levelChecks) } : {}), ...('cases' in c ? { cases: cleanCases(cases) } : {}), ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...('spoken' in c ? { spoken: cleanSpoken(spoken) } : {}), ...(ct ? { title: ct } : {}), lessons: cleanLessons(c.lessons), sessions: Array.isArray(c.sessions) ? c.sessions : [], plans: cleanPlans(c.plans), prepped: strings(c.prepped), seenIntros: strings(c.seenIntros).slice(-200), seenLevels: strings(c.seenLevels).slice(-1200), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests), ...(isDay(dueSkip) ? { dueSkip } : {}) }];
   }));
   merged.unclear = cleanUnclear(parsed.unclear);
   merged.xpDays = cleanXpDays(parsed.xpDays);
@@ -187,6 +189,11 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   if ('speakOpen' in merged.ui) {
     const o = cleanSpeakOpen(merged.ui.speakOpen);
     if (o) merged.ui.speakOpen = o; else delete merged.ui.speakOpen;
+  }
+  // The way back from a drill to the lesson that started it (device only).
+  if ('drillVisit' in merged.ui) {
+    const v = cleanVisit(merged.ui.drillVisit);
+    if (v) merged.ui.drillVisit = v; else delete merged.ui.drillVisit;
   }
   // A plan typed on the lesson-done card, not yet turned into a plan (device only).
   const pd = merged.ui.planDraft;

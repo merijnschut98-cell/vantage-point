@@ -1100,7 +1100,7 @@ export default {
           hint: 'An extra machine costs a lot of money and time. Which steps cost almost nothing and so come first?',
           options: ['Push utilisation of the whole line as high as possible', 'Build up a lot more stock at the very start of the line', 'Calculate a new takt for the bottleneck', 'Exploit the bottleneck and subordinate the rest to it'],
           answer: 'Exploit the bottleneck and subordinate the rest to it',
-          why: 'Steps 2 and 3 cost little or nothing. Only after that, at step 4, do you spend money.',
+          why: 'Steps 2 and 3 cost little or nothing. Only after that, at step 4, do you spend money. The Goal is written as a novel, and its best-known bottleneck is not a machine but a boy scout: Herbie, the slowest on a hike. Let him walk at the front and take some weight out of his backpack, and the troop stays together and gets there sooner.',
         },
         {
           q: 'Break time on the bottleneck is lost. What does covering the breaks yield for the plant?',
@@ -1599,9 +1599,9 @@ export default {
         },
         {
           q: 'In the downtime log, “other” is the biggest item, with 30% of the minutes. What do you do first?',
-          options: ['Review and shorten the code list with the operators', 'Leave other out of the Pareto', 'Fine operators for booking other', 'Buy a more expensive logging system that guesses the cause itself'],
+          options: ['Review and shorten the code list with the operators', 'Leave other out of the Pareto', 'Ask the operators to pick “other” less often', 'Buy a more expensive logging system that guesses the cause itself'],
           answer: 'Review and shorten the code list with the operators',
-          why: 'If 30% is booked as other, the codes don’t match what really happens. Leaving it out hides the biggest item.',
+          why: 'If 30% is booked as other, the codes don’t match what really happens. Leaving it out hides the biggest item. If you only ask for less “other”, the minutes move to a wrong code.',
         },
         {
           q: 'Which data do you record at minimum for every stop?',
@@ -2230,7 +2230,7 @@ export default {
           q: 'A changeover analysis shows that a large part of the changeover is external work. What do you do with it?',
           options: ['Delete that part, because external work is superfluous', 'Have two people do that part together during the stop', 'Move it to before the stop, so the machine stands still less', 'Do that part after the stop, once the machine runs again'],
           answer: 'Move it to before the stop, so the machine stands still less',
-          why: 'External work does not need the stopped machine. Doing it beforehand takes it out of the standstill.',
+          why: 'External work does not need the stopped machine. Doing it beforehand takes it out of the standstill. Same with a hockey substitution: you wait at the halfway line, mouthguard in and stick in hand. Anyone still looking for their shin pads has turned external work into internal work.',
         },
         {
           q: 'What makes a SMED improvement last?',

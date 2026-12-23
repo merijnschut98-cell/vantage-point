@@ -21,6 +21,7 @@ import { reelOn } from '../core/reel.js';
 import { isDone, showsKnown } from '../core/known.js';
 import { stackCard, shelf, shelfItems } from './deckhome.js';
 import { caseBlock } from './caseblock.js';
+import { nowCard } from './nowpack.js';
 import { dueCourseQuestions, dueCount } from '../core/coursereview.js';
 
 export const COURSE_ICON = { test: 'notebook-pen', apply: 'pen-line', prep: 'calendar', due: 'repeat', lesson: 'book-open', situation: 'drama', sayIt: 'mic', maintain: 'wrench', done: 'circle-check' };
@@ -431,6 +432,7 @@ export function courseHome(app, subject) {
   return h('main', { class: `screen home course-home course-${subject}` },
     h('h1', { class: 'sr' }, t(`subject_${subject}`)),
     standingPanel(app, subject),
+    subject === 'world' ? nowCard(app) : null, // "Wereld nu": loads its pack by itself
     ...homeOrder(subject, Boolean(map)).flatMap((k) => blocks[k]()),
     guideOn(app.state) ? goalLine(app) : null);
 }
