@@ -1084,3 +1084,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | review of term group 3 | sonnet | - | - | - | 63 of 114 hinted questions replaced |
 | 2026-12-23 | 96 painting requests (4 perf modules, maintenance, safety) | sonnet | 9 | 2.6 min | 137k | two rewritten by the integrator |
 | 2026-12-23 | review of the drafts of waves 4 to 7 | sonnet | 52 | 31.4 min | 284k | 16 pairs applied: chairing, action line, one list |
+| 2026-12-23 | wire wave 3, perf.variation | sonnet | 114 | 70.3 min | 366k | approved after one sentence and 5 pairs |
+| 2026-12-23 | review of wave 3 | opus | 73 | 25.1 min | 152k | approve; 1400 simulated histories, no loss |
