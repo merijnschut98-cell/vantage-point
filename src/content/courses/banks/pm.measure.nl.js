@@ -163,12 +163,16 @@ export default {
         "lesson": "pm.measure.vsm",
         "quote": "Neem de familie waar klanten het meest wachten: volume maal doorlooptijd."
       },
-      "q": "Familie D heeft 520 aanvragen per jaar met een doorlooptijd van 14 werkdagen. Hoeveel aanvraagdagen klantwachten is dat?",
-      "number": 7280,
-      "tolerance": 10,
-      "unit": "aanvraagdagen",
-      "why": "520 × 14 = 7.280 aanvraagdagen. Vergelijk dat getal tussen families om te zien waar klanten het meest wachten.",
-      "hint": "Vermenigvuldig het volume met de doorlooptijd."
+      "q": "Vier aanvraagfamilies delen één team. In welke familie wachten klanten in totaal het meest?",
+      "options": [
+        "Familie E: 40 per jaar, elk 150 werkdagen",
+        "Familie F: 1.500 per jaar, elk 4 werkdagen",
+        "Familie G: 90 per jaar, elk 70 werkdagen",
+        "Familie D: 520 per jaar, elk 14 werkdagen"
+      ],
+      "answer": "Familie D: 520 per jaar, elk 14 werkdagen",
+      "hint": "Totale wachttijd is volume maal doorlooptijd.",
+      "why": "D: 520 × 14 = 7.280 aanvraagdagen. E: 40 × 150 = 6.000. F: 1.500 × 4 = 6.000. G: 90 × 70 = 6.300. Niet de langste doorlooptijd en niet het grootste volume beslist."
     },
     {
       "id": "b9",

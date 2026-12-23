@@ -40,7 +40,7 @@ export default {
       level: 2,
       source: { lesson: "eng.cost.hourrate", quote: "depreciation, interest and space are fixed per year; energy and wear move with running hours" },
       q: "A planner says: \"If we run this lathe in two shifts instead of one, its hour rate will halve.\" The machine itself does not change. What is the sound response?",
-      options: ["It halves: the yearly cost of the machine is spread over twice the hours, so the rate is cut in half","It stays the same: a rate is a price per hour, so it does not depend on how many hours are run","It falls by less than half: fixed yearly costs spread over more hours, but running an hour costs the same","It rises, because a second shift wears the machine faster, and that outweighs the spreading of costs over the hours"],
+      options: ["It halves: the yearly cost of the machine is spread over twice the hours, so the rate is cut in half","It stays the same: a rate is a price per hour, so it does not depend on how many hours are run","It rises, because a second shift wears the machine faster, and that outweighs the spreading of costs over the hours","It falls by less than half: fixed yearly costs spread over more hours, but running an hour costs the same"],
       answer: "It falls by less than half: fixed yearly costs spread over more hours, but running an hour costs the same",
       why: "Depreciation, interest and space are yearly amounts, so they spread over twice the hours. Energy, wear and tooling are paid per running hour and do not shrink. Part of the rate halves and part stays, so the rate falls by less than half.",
     },

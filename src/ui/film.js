@@ -14,6 +14,9 @@ import { figureTheme, figureAvailable } from './figure.js';
 import { say, hush } from '../core/voice.js';
 import { markFilmSeen, filmIdOf, newBadges, unlockBadge, badgeName } from '../core/badges.js';
 
+// The page check, loaded only when a film or figure opens (see figure.js).
+const allowedPage = (...a) => import('../core/framecsp.js').then((m) => m.allowedPage(...a));
+
 const REF = /^([a-z]+(?:\.[a-z0-9]+)+)(?:#([1-9]))?$/;
 
 // 'eng.machining.turning#3' → { id, scene: 3 }; anything else → null.
@@ -53,12 +56,14 @@ export function filmMessage(event, frameWindow) {
   return { op: d.op };
 }
 
-// Hands the page to the frame. Resolves false when it cannot be had.
-export async function loadFilm(frame, url, fetchFn = globalThis.fetch) {
+// Hands the page to the frame. Resolves false when it cannot be had, or when the page's policy does not allow it.
+export async function loadFilm(frame, url, fetchFn = globalThis.fetch, wait) {
   try {
-    const res = await fetchFn(url);
-    if (!res || !res.ok) return false;
-    frame.srcdoc = await res.text();
+    const get = () => loadText(url, fetchFn);
+    const first = await get();
+    const page = first === null ? null : await allowedPage(first, get, wait);
+    if (page === null) return false;
+    frame.srcdoc = page;
     return true;
   } catch {
     return false;
@@ -299,10 +304,15 @@ export function filmStep(app, lesson, level, { text, onSeen = () => {} } = {}) {
           s.paras.map((seg) => h('p', {}, segNodes(seg))))));
       read.hidden = false;
     }
-    const asFrame = () => {
+    const asFrame = async () => {
       if (!data) { asText(); return; }
+      const wasThere = box.isConnected;
+      const page = await allowedPage(html, () => loadText(src.slice(0, src.indexOf('?')))).catch(() => null);
+      // the learner may have left while the page was fetched again: open nothing then
+      if (wasThere && !box.isConnected) return;
+      if (page === null) { asText(); return; }
       const frame = filmFrame(app, src);
-      frame.srcdoc = html;
+      frame.srcdoc = page;
       stage.replaceChildren(h('figure', { class: 'figure-wrap film-box' }, frame));
       box.dataset.mode = 'frame';
     };

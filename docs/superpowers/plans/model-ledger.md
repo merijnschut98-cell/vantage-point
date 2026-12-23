@@ -836,3 +836,46 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | pm.portfolio deck-ready + fix | sonnet | 34 | 23 min | 252k | approved after 1 round |
 | 2026-12-22 | pm.plan deck-ready + self-fix + fix | sonnet | 69 | 59 min | 250k | approved after 1 round |
 | 2026-12-22 | pm.run deck-ready + fix | sonnet | 32 | 23 min | 250k | approved after 1 round + integrator text |
+| 2026-12-22 | bank pass 1 (8 items) + fix | sonnet | 33 | 11 min | 246k | approved after 1 round |
+| 2026-12-22 | proposal perf.data | opus | 52 | 4 min | 263k | done, review pending |
+| 2026-12-22 | proposal perf.variation | opus | 61 | 5 min | 268k | done, review pending |
+| 2026-12-22 | bank pass 2 eng (10 typed, 18 moved) | sonnet | 30 | 10 min | 222k | built, review pending |
+| 2026-12-22 | proposal perf.dashboards | opus | 77 | 6 min | 310k | done, changes needed |
+| 2026-12-22 | bank pass 2 pm (15 typed) | sonnet | 42 | 13 min | 276k | built, count incomplete, review pending |
+| 2026-12-22 | joint review of 3 perf proposals | opus | 44 | 5 min | 320k | 13 important findings |
+| 2026-12-22 | review bank pass 2 eng | sonnet | n/a | n/a | n/a | 4 important findings (usage lost in restart) |
+| 2026-12-22 | review bank pass 2 pm | sonnet | n/a | n/a | n/a | 10 important findings (usage lost in restart) |
+| 2026-12-22 | security T9 CSP | sonnet | n/a | n/a | n/a | done with concerns, review pending |
+| 2026-12-22 | security T10 Supabase client | sonnet | n/a | n/a | n/a | done with concerns, review pending |
+| 2026-12-22 | review security T9 | opus | 17 | 3 min | 174k | approved, 1 condition for Push C |
+| 2026-12-22 | review security T10 | opus | 26 | 5 min | 193k | changes requested: stale push after offline |
+| 2026-12-22 | review bank pass 2b (41 items) | sonnet | 31 | 5 min | 294k | 12 important findings |
+| 2026-12-22 | revision of 3 perf proposals | opus | 51 | 8 min | 275k | 6 findings left after re-review |
+| 2026-12-22 | re-review of 3 perf proposals | opus | n/a | n/a | n/a | exact replacement text given |
+| 2026-12-22 | re-review of 3 perf proposals (usage) | opus | 37 | 4 min | 220k | see line above |
+| 2026-12-22 | proposals rhythm, behaviour, conversation | opus | 95 | 9 min | 212k | done, review pending |
+| 2026-12-22 | fix security T10 round 1 | sonnet | 10 | 8 min | 146k | fixed, re-review pending |
+| 2026-12-22 | fix rounds bank eng (2 commits) | sonnet | 20 | 15 min | 181k | re-review pending |
+| 2026-12-22 | fix rounds bank pm (2 commits) | sonnet | 25 | 13 min | 223k | re-review pending |
+| 2026-12-22 | review rhythm, behaviour, conversation | opus | 44 | 5 min | 309k | 12 important findings, exact text |
+| 2026-12-22 | re-review security T10 | opus | 4 | 1 min | 214k | approved |
+| 2026-12-22 | re-review bank eng | sonnet | 10 | 1 min | 139k | 4 wording points |
+| 2026-12-22 | review lesson end extras (figure, said line) | opus | 6 | 1 min | 115k | approved, 1 nit taken |
+| 2026-12-22 | re-review bank pm | sonnet | 25 | 7 min | 199k | 4 important, 1 minor, exact text |
+| 2026-12-22 | proposals rhythm, behaviour, conversation: review fixes | opus | 6 | 2 min | 244k | all applied |
+| 2026-12-22 | draft perf.data source | sonnet | 23 | 8 min | 278k | sent back once |
+| 2026-12-22 | draft perf.data collect | sonnet | 22 | 9 min | 286k | sent back once |
+| 2026-12-22 | design + plan chart component | opus | 76 | 29 min | 322k | in build |
+| 2026-12-22 | security combined check + Task 12 | opus | 24 | 20 min | 177k | approved |
+| 2026-12-22 | review Task 12 | opus | 12 | 2 min | 139k | approved, 1 follow-up task |
+| 2026-12-22 | review draft collect | sonnet | 19 | 3 min | 205k | 9 important |
+| 2026-12-22 | review draft source | sonnet | 18 | 3 min | 231k | 12 important |
+| 2026-12-22 | build chart component tasks 1-3 | sonnet | 30 | 17 min | 192k | in review |
+| 2026-12-22 | collect fixes | sonnet | 3 | 1 min | 304k | approved, 2 minors by integrator |
+| 2026-12-22 | re-review collect | sonnet | 19 | 1 min | 160k | approved |
+| 2026-12-22 | source fixes | sonnet | 6 | 2 min | 310k | sent back, exact text |
+| 2026-12-22 | re-review source | sonnet | 17 | 2 min | 194k | 1 important, 10 small |
+| 2026-12-22 | source fixes round 2 | sonnet | 3 | 1 min | 317k | accepted, lint 0 |
+| 2026-12-22 | review chart component tasks 1-3 | opus | 33 | 5 min | 241k | 9 important, 8 minor, exact diff |
+| 2026-12-22 | final review security branch | opus | 29 | 10 min | 226k | ship with conditions, 3 important |
+| 2026-12-22 | draft perf.rhythm daystart | sonnet | 31 | 11 min | 322k | in review |

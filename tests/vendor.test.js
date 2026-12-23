@@ -20,7 +20,13 @@ test('no module is imported from another origin', () => {
   }
   // An e2e that still stubs the old CDN would load the real SDK and call the real service.
   const files = [...walk('src'), 'sw.js', ...walk('e2e').filter((f) => f.endsWith('.mjs') && !f.startsWith('e2e/out'))];
-  for (const file of files) assert.ok(!read(file).includes('esm.sh'), `${file} names esm.sh`);
+  // e2e/csp.mjs proves the policy blocks a script from that host: its import and the stub answering it, nothing else.
+  const probe = [`import('https://esm.sh/x.js')`, `url.hostname === 'esm.sh'`];
+  for (const file of files) {
+    let code = read(file);
+    if (file === 'e2e/csp.mjs') for (const line of probe) code = code.replace(line, '');
+    assert.ok(!code.includes('esm.sh'), `${file} names esm.sh`);
+  }
 });
 
 test('the app loads both SDKs from src/vendor', () => {
