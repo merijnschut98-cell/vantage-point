@@ -165,6 +165,18 @@ test('a written module of a subject that is not on screen stays out of every lis
   assert.ok(!tourModel(null).some((s) => JSON.stringify(s).includes('world.money')));
 });
 
+// "I know this already" writes to the record and to spaced review, so it is closed in the rules, not only on screen.
+test('"I know this already" is closed for a module of a subject that is not on screen, and opens with the bar', async () => {
+  const { checkOpen, applyCheck } = await import('../src/core/levelcheck.js');
+  const meta = MODULES.find((m) => m.id === 'world.money');
+  assert.equal(checkOpen(defaultState(), meta, 1), false);
+  assert.equal(checkOpen(defaultState(), meta, 1, OPEN_BAR), true);
+  const lesson = (await loadModule('world', 'world.money', 'nl')).lessons[0];
+  const questions = lesson.recall.map((q) => ({ ...q, topic: 'inflation', lessonId: lesson.id }));
+  const results = Object.fromEntries(questions.map((q) => [q.id, true]));
+  assert.equal(applyCheck(defaultState(), { subject: 'world', meta, level: 1, questions, results, lang: 'nl' }, '2026-12-23', 1), null);
+});
+
 // The start screen's next step, also with stored data that says he last worked in World knowledge: never the hidden
 // subject. "I know this already" sits on the module screen only, which the bar does not lead to.
 test('the start screen never offers the hidden subject, also when stored data says he worked there', async () => {

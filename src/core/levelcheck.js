@@ -9,7 +9,7 @@ import { shuffled } from './questionkinds.js';
 import { isDone, showsKnown, isStamp, CHECK_SIZE, cleanLevelChecks } from './known.js';
 import { anyPart } from './micro.js';
 import { levelTestId } from './testrules.js';
-import { topicsOf, isComing, isRetiring, placeOf } from '../content/courses/index.js';
+import { SUBJECT_BAR, topicsOf, isComing, isRetiring, placeOf } from '../content/courses/index.js';
 
 export { CHECK_SIZE };
 export const CHECK_MIN = 5;
@@ -56,9 +56,10 @@ export function standsAlone(q) {
 
 // ---- When the check is offered ----
 // Basis or Werkkennis of a topic module that is open (not to come, not retiring), while that level still has a
-// lesson to finish; Werkkennis only once Basis is finished in every topic.
-export function checkOpen(state, meta, level) {
-  if (!meta || !CHECK_LEVELS.includes(level) || !topicsOf(meta) || isComing(meta) || isRetiring(meta)) return false;
+// lesson to finish; Werkkennis only once Basis is finished in every topic. Never for a subject that is not on
+// screen: a written module of a hidden subject (World knowledge) stays closed until the bar has it.
+export function checkOpen(state, meta, level, bar = SUBJECT_BAR) {
+  if (!meta || !bar.includes(meta.subject) || !CHECK_LEVELS.includes(level) || !topicsOf(meta) || isComing(meta) || isRetiring(meta)) return false;
   const lessons = lessonsOf(state, meta.subject);
   if (level === 2 && !topicsOf(meta).every((t) => isDone(lessons[t.levels[0]]))) return false;
   return atLevel(meta, level).some((x) => !isDone(lessons[x.lessonId]));
