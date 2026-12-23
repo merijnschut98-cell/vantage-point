@@ -296,4 +296,10 @@ export default {
     en: ['Nearly every company sets goals, and many teams are not sure what they can do about them. This module is about goals people find believable and about the road from the goal of a plant to the work of a team. You also learn to fill in well-known methods and to say honestly what has been shown about them.',
       'You start with A goal people reach. Then comes Cascading goals, from plant to team. After that you meet OGSM: strategy on one page and OKR: objectives and key results. The last topic is 4DX: the four disciplines.'],
   },
+  'perf.variation': {
+    nl: ['Elk cijfer gaat op en neer, ook als niemand iets verandert. Wie op elke schommeling reageert, maakt veel drukte en mist soms de echte verandering. Na deze module kun je zien of er iets aan de hand is, teams eerlijk naast elkaar zetten en zeggen wat een cijfer van je vraagt.',
+      'Eerst Signaal en ruis, over het verschil tussen gewone schommeling en een echte verandering. Dan Eerlijk vergelijken, met teams, locaties en jaren naast elkaar. Tot slot Van cijfer naar besluit: ingrijpen, verder kijken of laten gaan.'],
+    en: ['Every number goes up and down, even when nobody changes anything. Reacting to every swing creates a lot of fuss and can still miss the real change. After this module you can tell whether something is going on, compare teams fairly and say what a number asks you to do.',
+      'First Signal and noise, about the difference between ordinary ups and downs and a real change. Then Fair comparisons, with teams, sites and years side by side. Last From number to decision: step in, look further or leave it.'],
+  },
 };
