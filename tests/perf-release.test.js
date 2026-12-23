@@ -6,11 +6,13 @@ import fs from 'node:fs';
 import { ALIAS_WAVES } from '../src/content/courses/aliases.js';
 import { MODULES, FIELDS, BANKS } from '../src/content/courses/index.js';
 
-const PLAN = JSON.parse(fs.readFileSync(new URL('./fixtures/perf-alias-plan.json', import.meta.url), 'utf8')).rows;
+const fixture = (name) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
+const PLAN = fixture('perf-alias-plan.json').rows;
+const SHIPPED = fixture('alias-shipped.json').blocks; // every block that ever shipped, the withdrawn ones too
 const PERF = ['goals', 'kpis', 'data', 'variation', 'dashboards', 'rhythm', 'behaviour', 'conversation'].map((s) => `perf.${s}`);
 
 // Every problem, each starting with the number of the rule it breaks.
-function releaseProblems(waves, modules, plan, banks) {
+function releaseProblems(waves, modules, plan, banks, shippedEver = waves) {
   const out = [];
   const byId = new Map(modules.map((m) => [m.id, m]));
   const blocks = waves.filter((b) => b && typeof b.wave === 'number' && !b.withdrawn);
@@ -40,16 +42,25 @@ function releaseProblems(waves, modules, plan, banks) {
     if (!mod) out.push(`6: bank ${id} has no module`);
     else if (mod.coming === true || mod.retiring === true) out.push(`6: bank ${id} belongs to a module that is ${mod.coming ? 'coming' : 'retiring'}`);
   }
+  for (const m of modules) if (m.subject === 'perf' && m.coming !== true && !banks.includes(m.id)) out.push(`6: ${m.id} is live but has no bank`);
+  // The number of a block is the plan's number for its module, and waves ship in order: 1, 2, 3, without a gap.
+  // A withdrawn wave still counts as shipped, so waves 1, 2, 4, 5 may be live after a rollback of 3.
+  for (const b of blocks) {
+    const row = plan.find((r) => r.module === b.module);
+    if (!row || row.wave !== b.wave) out.push(`7: the block of ${b.module} has number ${b.wave}, the plan says ${row ? row.wave : 'none'}`);
+  }
+  const order = shippedEver.filter((b) => b && typeof b.wave === 'number').map((b) => b.wave);
+  if (order.some((w, i) => w !== i + 1)) out.push(`7: the waves shipped in the order ${order.join(', ')}`);
   return out;
 }
 
-const problems = (rule, { waves = ALIAS_WAVES, modules = MODULES, plan = PLAN, banks = BANKS } = {}) =>
-  releaseProblems(waves, modules, plan, banks).filter((p) => p.startsWith(`${rule}:`));
+const problems = (rule, { waves = ALIAS_WAVES, modules = MODULES, plan = PLAN, banks = BANKS, shippedEver = waves } = {}) =>
+  releaseProblems(waves, modules, plan, banks, shippedEver).filter((p) => p.startsWith(`${rule}:`));
 const edit = (id, change) => MODULES.map((m) => (m.id === id ? { ...m, ...change } : m));
 const block1 = { wave: 1, module: 'perf.kpis', seedDue: '2027-01-04', lessons: Object.fromEntries(PLAN.filter((r) => r.wave === 1).map((r) => [r.old, r.new])) };
 
 test('release guard: the shipped lists agree', () => {
-  assert.deepEqual(releaseProblems(ALIAS_WAVES, MODULES, PLAN, BANKS), []);
+  assert.deepEqual(releaseProblems(ALIAS_WAVES, MODULES, PLAN, BANKS, SHIPPED), []);
   assert.equal(PLAN.length, 16);
 });
 
@@ -85,6 +96,43 @@ test('release guard 6: a bank belongs to a live module', () => {
   assert.ok(problems(6, { banks: [...BANKS, 'perf.kpis'] }).some((p) => /perf\.kpis belongs to a module that is coming/.test(p)));
   assert.ok(problems(6, { modules: edit('pm.perform', { retiring: true }) }).some((p) => /pm\.perform belongs to a module that is retiring/.test(p)));
   assert.equal(problems(6, { banks: [...BANKS, 'perf.nope'] }).length, 1);
+});
+
+// The lists as they must be once the modules of `slugs` are live (made up from the plan, not from today's lists).
+const WAVE_ORDER = [...new Map(PLAN.map((r) => [r.wave, r.module])).values()];
+function releaseAt(live) {
+  const rows = PLAN.filter((r) => live.includes(r.module));
+  const open = (m) => { const { coming, comingTopics, ...rest } = m; return { ...rest, lessons: PLAN.filter((r) => r.module === m.id).map((r) => r.new) }; };
+  const perform = { id: 'pm.perform', subject: 'pm', lessons: PLAN.filter((r) => !rows.includes(r)).map((r) => r.old), ...(live.length ? { retiring: true } : {}) };
+  const perf = PERF.map((id) => { const m = { id, subject: 'perf', coming: true, lessons: [] }; return live.includes(id) || id === 'perf.data' ? open(m) : m; });
+  return {
+    waves: live.map((module) => { const own = rows.filter((r) => r.module === module); return { wave: own[0].wave, module, seedDue: '2027-01-04', lessons: Object.fromEntries(own.map((r) => [r.old, r.new])) }; }),
+    modules: [...(live.length === WAVE_ORDER.length ? [] : [perform]), ...perf],
+    banks: ['perf.data', ...live],
+  };
+}
+const all = ({ waves, modules, banks }, shippedEver = waves) => releaseProblems(waves, modules, PLAN, banks, shippedEver);
+
+test('release guard: every release of the plan passes, and a rollback of one wave', () => {
+  for (let n = 0; n <= WAVE_ORDER.length; n++) assert.deepEqual(all(releaseAt(WAVE_ORDER.slice(0, n))), [], `after wave ${n}`);
+  const ever = releaseAt(WAVE_ORDER.slice(0, 5)).waves;
+  const back = releaseAt(WAVE_ORDER.slice(0, 5).filter((m) => m !== 'perf.variation'));
+  assert.deepEqual(all(back, ever.map((b) => (b.wave === 3 ? { ...b, withdrawn: true } : b))), []);
+  assert.ok(all(back).some((p) => /^7: the waves shipped in the order 1, 2, 4, 5/.test(p)));
+});
+
+test('release guard 6: a live perf module has a bank', () => {
+  const one = releaseAt(['perf.kpis']);
+  assert.deepEqual(all({ ...one, banks: ['perf.data'] }), ['6: perf.kpis is live but has no bank']);
+  assert.deepEqual(all({ ...one, banks: ['perf.kpis'] }), ['6: perf.data is live but has no bank']);
+});
+
+test('release guard 7: the block carries the number of the plan and the waves ship in order', () => {
+  const one = releaseAt(['perf.kpis']);
+  assert.ok(all({ ...one, waves: [{ ...one.waves[0], wave: 3 }] }).some((p) => /perf\.kpis has number 3, the plan says 1/.test(p)));
+  assert.deepEqual(all(releaseAt(['perf.goals'])), ['7: the waves shipped in the order 2']);
+  const two = releaseAt(['perf.kpis', 'perf.goals']);
+  assert.deepEqual(all({ ...two, waves: [...two.waves].reverse() }), ['7: the waves shipped in the order 2, 1']);
 });
 
 test('release guard: the three perf fields hold the eight modules', () => {

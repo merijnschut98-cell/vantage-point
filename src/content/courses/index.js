@@ -524,7 +524,7 @@ export const MODULES = [
     topics: [], lessons: [], questions: {} },
   // Prestaties (perf wiring plan, F2): all eight modules from the first release; a module is `coming` until its
   // lessons are wired in. With four lessons per coming topic the subject counts 116 lessons from the start.
-  { id: 'perf.goals', subject: 'perf', track: 'direction', level: 1, coming: true, title: { en: 'Goals and targets', nl: 'Doelen en targets' }, blurb: { en: 'Set goals people can reach, pass them down the organisation and turn them into results with OGSM, OKR and 4DX.', nl: 'Doelen stellen die mensen halen, ze door de organisatie vertalen en er met OGSM, OKR en 4DX resultaat van maken.' },
+  { id: 'perf.goals', subject: 'perf', track: 'direction', level: 1, coming: true, title: { en: 'Goals and targets', nl: 'Doelen en targets' }, blurb: { en: 'Set goals people reach, turn them into team goals and work with OGSM, OKR and 4DX, with an honest view of what these methods deliver.', nl: 'Doelen stellen die mensen halen, ze vertalen naar teamdoelen en werken met OGSM, OKR en 4DX, met een eerlijk oordeel over wat die methoden opleveren.' },
     comingTopics: [
       { id: 'goal', title: { en: 'A goal people reach', nl: 'Een doel dat mensen halen' } },
       { id: 'cascade', title: { en: 'Cascading goals', nl: 'Doelen door de organisatie' } },
@@ -541,7 +541,7 @@ export const MODULES = [
       { id: 'define', title: { en: 'Defining an indicator', nl: 'Een indicator definiëren' } },
     ],
     topics: [], lessons: [], questions: {} },
-  { id: 'perf.data', subject: 'perf', track: 'data', level: 1, coming: true, title: { en: 'Data you can steer on', nl: 'Data waarop je kunt sturen' }, blurb: { en: 'How figures are collected and checked, where they come from and what a single number hides.', nl: 'Hoe cijfers worden verzameld en gecontroleerd, waar ze vandaan komen en wat één getal verbergt.' },
+  { id: 'perf.data', subject: 'perf', track: 'data', level: 1, coming: true, title: { en: 'Data you can steer on', nl: 'Data waarop je kunt sturen' }, blurb: { en: 'How figures are collected and checked, where they come from and what one number hides.', nl: 'Hoe cijfers worden verzameld en gecontroleerd, waar ze vandaan komen en wat één cijfer verbergt.' },
     comingTopics: [
       { id: 'collect', title: { en: 'Collecting data', nl: 'Gegevens verzamelen' } },
       { id: 'trust', title: { en: 'Can you trust the number?', nl: 'Kun je het cijfer vertrouwen?' } },

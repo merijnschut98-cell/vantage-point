@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { MODULES } from '../src/content/courses/index.js';
 import { lessonSteps } from '../src/core/course.js';
 
 test('lesson steps: four labelled steps, the current one marked; a lesson without a guess starts at Read', () => {
@@ -78,6 +79,12 @@ test('start screen: exactly one card is suggested, the first subject not yet pra
   const all = { ...spoke, courses: { eng: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] }, pm: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] }, perf: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] } } };
   const b = startCards(all, TODAY, nl, 'nl', NOW);
   assert.ok(b.every((c) => c.done));
+  // A subject whose modules are all still to come has nothing to begin: never suggested.
+  const { perf, ...three } = all.courses;
+  const coming = MODULES.map((m) => (m.subject === 'perf' ? { ...m, coming: true, topics: [], lessons: [], questions: {} } : m));
+  const c = startCards({ ...all, courses: three }, TODAY, nl, 'nl', NOW, coming);
+  assert.deepEqual(c.map((x) => [x.subject, x.reason === 'done', x.suggested]).at(-1), ['perf', true, false]);
+  assert.equal(c.filter((x) => x.suggested).length, 1);
   assert.equal(b.filter((c) => c.suggested).length, 1, 'still one suggestion when everything is done');
   assert.equal(b[0].suggested, true);
 });

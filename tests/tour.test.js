@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { installFakeDom } from './fixtures/fakedom.js';
-import { MODULES } from '../src/content/courses/index.js';
+import { MODULES, FIELDS, isComing } from '../src/content/courses/index.js';
 import { DRILLS } from '../src/core/progress.js';
 import { STRINGS } from '../src/i18n.js';
 import { defaultState } from '../src/core/storage.js';
@@ -29,7 +29,11 @@ test('tourModel: the four subjects in order, counts computed from the data', () 
   assert.equal(perf.lessons, MODULES.filter((x) => x.subject === 'perf').reduce((n, x) => n + x.lessons.length, 0));
   assert.equal(perf.films, 0);
   assert.equal(perf.hasMap, true);
-  assert.equal(perf.firstModule, 'perf.goals');
+  // The module to try is one that opens: the first live one in the order of the fields, none while all are coming.
+  const order = FIELDS.filter((f) => f.subject === 'perf').flatMap((f) => f.modules);
+  assert.equal(perf.firstModule, order.find((id) => !isComing(MODULES.find((x) => x.id === id))) || null);
+  assert.equal(m.find((x) => x.id === 'eng').firstModule, 'eng.flow');
+  assert.equal(m.find((x) => x.id === 'pm').firstModule, 'pm.approach');
   const speak = m[0];
   assert.equal(speak.drills, DRILLS.length);
   assert.equal(speak.hasMap, false);
