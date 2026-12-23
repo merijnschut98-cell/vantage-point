@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-22-shared-device-design.md`. Read it first; part 1 (the rule) and part 5 (the order) are what the reviewers check.
 
-**About the code here.** It comes from a working version on `security-leave` at `edd1169`; `npm test` passed after each of the five tasks (2374, 2399, 2401, 2403, 2412 tests passed, 0 failures) and `e2e/account.mjs` after Task 4 and after Task 5. The diffs are the exact changes. If a later fix of Task 13 moved the lines, make the same change by hand and keep that fix. Still work test first: put in the tests, see them fail for the stated reason, then the code.
+**About the code here.** It comes from a working version on `security-leave` at `edd1169`; `npm test` passed after each of the five tasks (2374, 2399, 2401, 2403, 2414 tests passed, 0 failures) and `e2e/account.mjs` after Task 4 and after Task 5. The diffs are the exact changes. If a later fix of Task 13 moved the lines, make the same change by hand and keep that fix. Still work test first: put in the tests, see them fail for the stated reason, then the code.
 
 ## Global Constraints
 
@@ -1826,10 +1826,11 @@ diff --git a/src/ui/sync.js b/src/ui/sync.js
 - `createAccounts` also gives `unclaimed()`, `notMine()`, `staying()` (an address or `''`) and `unsaved()`.
 - `resetConfirm(others, unsaved)`: `others` is now the list of owners, `''` for an unknown one.
 - `syncHelp(along)`: a function now. The sentence that the progress on this device goes into your account shows only when `unclaimed()` is true. With an owner, or an unknown one, the question comes first.
+- `keptTakeConfirm(to)`: a function now. `to` is the owner of the progress on the device, `''` when there is none or it is unknown.
 
-- [ ] **Step 1: Put in the test parts** of the diff below (everything under `tests/` and `e2e/`).
-- [ ] **Step 2: Run** `node --test tests/shareddevice.test.js tests/syncsection.test.js`. Expected: `shareddevice` fails because `handsOf` is not exported, and the four new card tests fail. Run `node e2e/account.mjs`. Expected: only `shared phone` fails, because `syncStays` does not exist yet, and `two tabs`, twice, with "the owner is gone".
-- [ ] **Step 3: Put in the rest** of the diff.
+- [ ] **Step 1: Put in the test parts** of the two diffs below, in this order (everything under `tests/` and `e2e/`).
+- [ ] **Step 2: Run** `node --test tests/shareddevice.test.js tests/syncsection.test.js`. Expected: `shareddevice` fails because `handsOf` is not exported, and the four new card tests and `progress that is set aside` fail. Run `node e2e/account.mjs`. Expected: only `shared phone` fails, because `syncStays` does not exist yet, and `two tabs`, twice, with "the owner is gone".
+- [ ] **Step 3: Put in the rest** of both diffs.
 - [ ] **Step 4: Run** `npm test`, `node src/content/courses/validate.js`, `node e2e/account.mjs`, `node e2e/look.mjs`, `node e2e/micro.mjs`. Expected: `# fail 0`, and no line that starts with `FAIL`.
 - [ ] **Step 5: Look at the code card** with the "not mine" line, and at the sync card after turning sync off, at 320 x 640 in Dutch and English, light and dark. Nothing scrolls sideways and every button is at least 44 px high. Put the screenshots with the report.
 - [ ] **Step 6: Commit** `git add src/core/syncer.js src/app.js src/ui/sync.js src/ui/settings.js src/i18n.js tests/shareddevice.test.js tests/syncsection.test.js tests/flairui.test.js tests/perf-subject.test.js e2e/account.mjs && git commit -m "Shared phone: other tabs follow, and the owner hears what stays behind"`.
@@ -2276,6 +2277,177 @@ index fed5744..139362c 100644
 +});
 ```
 
+```diff
+diff --git a/src/core/syncer.js b/src/core/syncer.js
+index feb88cd..9d3b1fd 100644
+--- a/src/core/syncer.js
++++ b/src/core/syncer.js
+@@ -262,7 +262,8 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
+     for (const k of listKept(store)) if (k.owner === owner) takeBack(k);
+   }
+   function takeBack(k) {
+-    if (!write(mergeStates(getState(), k.state))) return false;
++    const s = getState();
++    if (!write(mergeStates(s, k.state))) { write(s); return false; }
+     drop(store, k.key);
+     return true;
+   }
+diff --git a/src/i18n.js b/src/i18n.js
+index f881dd0..b677aa4 100644
+--- a/src/i18n.js
++++ b/src/i18n.js
+@@ -265,13 +265,13 @@ const STRINGS = {
+     whoseFreshUnknown: 'This progress does not go into your account. A copy stays on this device. You can find it in Settings, under Sync.',
+     whoseGone: 'Recordings on this device are deleted for good. The settings and the API key go too.',
+     syncAlong: 'There is already progress on this device. When you sign in, it goes into your account.', syncNotMine: 'That progress is not mine', syncAlongAsk: 'After you sign in, we ask what to do with that progress.',
+-    syncStays: (a) => `The progress of ${a} is still on this device. If someone else signs in here and starts fresh, recordings, settings and the API key are deleted for good.`,
++    syncStays: (a) => `The progress of ${a} is still on this device. If someone else signs in here and starts fresh, recordings, settings and the API key are deleted for good. You can erase everything here under Data.`,
+     whoseAdd: 'Add this progress to my account', whoseAddNote: (a, b) => `Only if ${a} is also you. Everything goes into the account of ${b}. You cannot undo this.`,
+     whoseAddUnknown: (b) => `Only if this progress is yours. Everything goes into the account of ${b}. You cannot undo this.`,
+     whoseCancel: 'Cancel and sign out', whoseFailed: 'That did not work: this device could not store it. Nothing has changed.',
+     keptFor: (a) => `This device also holds progress from ${a} that may not be in their account yet. The copy is not protected. ${a} gets it back by signing in here.`,
+     keptUnknown: 'This device also holds progress, and we do not know whose it is. The copy is not protected.', keptTake: 'This is mine: add it',
+-    keptTakeConfirm: 'Add this progress to yours? Only do this if you did it yourself. You cannot undo this.',
++    keptTakeConfirm: (b) => (b ? `This progress goes into the account of ${b}. Only do this if that is you and you did it yourself. You cannot undo this. Is that not you? Then sign in with your own address first.` : 'Add this progress to yours? Only do this if you did it yourself. You cannot undo this.'),
+     figureTitle: 'Interactive figure', figureLoading: 'Loading the figure…', figureHint: 'Try it: tap, drag or use the arrow keys.', figureClose: 'Close full screen',
+     moduleIntro: 'Start here: the big picture', filmWatch: 'Watch the film', filmAlso: 'Watch the film too', filmSpeed: 'Playback speed', filmClose: 'Close the film', filmTitle: 'Explainer film with narration',
+     filmReadAlong: 'Read along', filmKeep: 'Keep offline', filmKept: 'Kept offline', filmKeepFailed: 'Could not keep it; try again', filmCaptions: 'English captions', filmVideo: 'Explainer film', filmFallback: 'The video is not available right now; here is the animated version.', filmTextFallback: 'The film is not available right now; here is the text.',
+@@ -962,13 +962,13 @@ const STRINGS = {
+     whoseFreshUnknown: 'Deze voortgang komt niet in jouw account. Een kopie blijft op dit apparaat. Je vindt die in Instellingen, bij Synchroniseren.',
+     whoseGone: 'Opnames op dit apparaat worden voorgoed gewist. Ook de instellingen en de API-sleutel verdwijnen.',
+     syncAlong: 'Op dit apparaat staat al voortgang. Als je inlogt, gaat die naar jouw account.', syncNotMine: 'Die voortgang is niet van mij', syncAlongAsk: 'Na het inloggen vragen we wat er met die voortgang moet gebeuren.',
+-    syncStays: (a) => `De voortgang van ${a} staat nog op dit apparaat. Logt iemand anders hier in en begint die opnieuw, dan worden opnames, instellingen en de API-sleutel voorgoed gewist.`,
++    syncStays: (a) => `De voortgang van ${a} staat nog op dit apparaat. Logt iemand anders hier in en begint die opnieuw, dan worden opnames, instellingen en de API-sleutel voorgoed gewist. Alles hier wissen kan bij Gegevens.`,
+     whoseAdd: 'Voeg deze voortgang toe aan mijn account', whoseAddNote: (a, b) => `Alleen als ${a} ook van jou is. Alles gaat naar het account van ${b}. Je kunt dit niet terugdraaien.`,
+     whoseAddUnknown: (b) => `Alleen als deze voortgang van jou is. Alles gaat naar het account van ${b}. Je kunt dit niet terugdraaien.`,
+     whoseCancel: 'Annuleren en uitloggen', whoseFailed: 'Dat lukte niet: dit apparaat kon het niet opslaan. Er is niets veranderd.',
+     keptFor: (a) => `Op dit apparaat staat ook voortgang van ${a} die misschien nog niet in dat account staat. De kopie is niet beveiligd. ${a} krijgt die terug door hier in te loggen.`,
+     keptUnknown: 'Op dit apparaat staat ook voortgang waarvan we niet weten van wie die is. De kopie is niet beveiligd.', keptTake: 'Dit is van mij: voeg toe',
+-    keptTakeConfirm: 'Deze voortgang bij die van jou voegen? Doe dit alleen als je die zelf hebt gemaakt. Je kunt dit niet terugdraaien.',
++    keptTakeConfirm: (b) => (b ? `Deze voortgang gaat naar het account van ${b}. Doe dit alleen als jij dat bent en je die zelf hebt gemaakt. Je kunt dit niet terugdraaien. Ben jij dat niet? Log dan eerst in met je eigen adres.` : 'Deze voortgang bij die van jou voegen? Doe dit alleen als je die zelf hebt gemaakt. Je kunt dit niet terugdraaien.'),
+     figureTitle: 'Interactieve figuur', figureLoading: 'Figuur laden…', figureHint: 'Probeer het: tik, sleep of gebruik de pijltjestoetsen.', figureClose: 'Volledig scherm sluiten',
+     moduleIntro: 'Begin hier: het grote plaatje', filmWatch: 'Bekijk de film', filmAlso: 'Bekijk ook de film', filmSpeed: 'Afspeelsnelheid', filmClose: 'Film sluiten', filmTitle: 'Uitlegfilm met gesproken uitleg',
+     filmReadAlong: 'Lees mee', filmKeep: 'Bewaar offline', filmKept: 'Offline bewaard', filmKeepFailed: 'Bewaren lukte niet; probeer opnieuw', filmCaptions: 'Nederlandse ondertiteling', filmVideo: 'Uitlegfilm', filmFallback: 'De video is nu niet beschikbaar; hier is de geanimeerde versie.', filmTextFallback: 'De film is nu niet beschikbaar; hier is de tekst.',
+diff --git a/src/ui/sync.js b/src/ui/sync.js
+index 09e6021..26d56c9 100644
+--- a/src/ui/sync.js
++++ b/src/ui/sync.js
+@@ -3,7 +3,7 @@
+ // the address (settings.syncEmail).
+ import { h } from './dom.js';
+ import { cleanCode } from '../core/cloud.js';
+-import { pendingCode, resendWait } from '../core/syncer.js';
++import { pendingCode, resendWait, ownerOf, UNKNOWN } from '../core/syncer.js';
+ 
+ const timeFmt = (lang, ts) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(ts);
+ 
+@@ -115,7 +115,8 @@ const keptLines = (app) => app.accounts.kept().map(({ key, owner }) => h('div',
+   owner ? null : h('button', {
+     type: 'button', class: 'btn btn-quiet small', 'data-role': 'take',
+     onclick: async () => {
+-      if (!window.confirm(app.t('keptTakeConfirm'))) return;
++      const to = ownerOf(app.state); // it goes into this account, whoever holds the device
++      if (!window.confirm(app.t('keptTakeConfirm', to === UNKNOWN ? '' : to))) return;
+       if (!app.accounts.takeBack(key)) app.toast(app.t('whoseFailed'));
+       else if (app.state.settings.syncOn) await app.startSync();
+       app.go('settings');
+diff --git a/tests/flairui.test.js b/tests/flairui.test.js
+index 24c57b9..4a041e2 100644
+--- a/tests/flairui.test.js
++++ b/tests/flairui.test.js
+@@ -250,6 +250,24 @@ test('the done screen heads the unlocked milestones with the badges title', asyn
+   assert.ok(root.textContent.includes(t('ms_firstWords')));
+ });
+ 
++test('settings: erase names whose copies go, warns about what is in no account, and only goes on after a yes', async () => {
++  const { renderSettings } = await import('../src/ui/settings.js');
++  const had = Object.getOwnPropertyDescriptor(window, 'confirm');
++  let erased = 0;
++  let asked = '';
++  for (const [unsaved, yes] of [[true, false], [false, true]]) {
++    const app = { t, lang: 'nl', state: defaultState(), today: () => TODAY, accounts: { kept: () => [{ key: 'k1', owner: 'a@example.com' }, { key: 'k2', owner: '' }], unclaimed: () => false, staying: () => '', unsaved: () => unsaved, erase: () => { erased += 1; } }, go() {}, toast() {}, setState() {}, updateSettings() {} };
++    const root = document.createElement('div');
++    renderSettings(app, {}, root);
++    window.confirm = (text) => { asked = text; return yes; };
++    [...root.querySelectorAll('button')].find((b) => b.textContent === t('resetData')).click();
++    assert.equal(asked, t('resetConfirm', ['a@example.com', ''], unsaved));
++    assert.equal(asked.includes('misschien nog niet in een account'), unsaved);
++    assert.equal(erased, yes ? 1 : 0);
++  }
++  if (had) Object.defineProperty(window, 'confirm', had); else delete window.confirm;
++});
++
+ test('settings: picking the other language unlocks bilingual and toasts; picking the same one does not', async () => {
+   const { renderSettings } = await import('../src/ui/settings.js');
+   const toasts = [];
+diff --git a/tests/shareddevice.test.js b/tests/shareddevice.test.js
+index 9272073..da24782 100644
+--- a/tests/shareddevice.test.js
++++ b/tests/shareddevice.test.js
+@@ -355,6 +355,18 @@ test('no room to give the copy back: the copy stays until it could be stored', a
+   assert.deepEqual(listKept(w.store), []);
+ });
+ 
++test('no room to add a copy without a name: nothing has changed, in memory too', async () => {
++  const w = world({ state: { ...rowB(), settings: { ...defaultState().settings, syncOn: true, syncOwner: B, syncEmail: B } }, rows: { [B]: rowB() }, session: B });
++  w.store.setItem(`${KEY}:kept:?1`, JSON.stringify({ history: [round(7, 'set aside')] }));
++  const { setItem } = w.store;
++  w.store.setItem = (k, v) => { if (k === KEY) throw new Error('QuotaExceededError'); setItem(k, v); };
++  assert.equal(w.accounts.takeBack(`${KEY}:kept:?1`), false);
++  assert.deepEqual(texts(w.app.state), ['words of B']);
++  await w.syncer.syncNow();
++  assert.deepEqual(texts(w.row(B)), ['words of B']);
++  assert.equal(listKept(w.store).length, 1);
++});
++
+ test('A never signed in, and B says the progress is not theirs: B gets nothing of it, and A can take it back', async () => {
+   const w = world({ state: stateA(), rows: { [B]: rowB() } });
+   assert.equal(w.accounts.unclaimed(), true);
+@@ -381,6 +393,8 @@ test('sync off names the owner whose progress stays; erase knows when something
+   await w.accounts.turnOff();
+   assert.equal(w.accounts.staying(), A);
+   assert.equal(w.accounts.unsaved(), false);
++  assert.equal(world({ state: stateA({ syncOwner: UNKNOWN }) }).accounts.staying(), '', 'an unknown owner has no name to show');
++  assert.equal(world({ state: { ...defaultState(), settings: { ...defaultState().settings, syncOwner: A } } }).accounts.staying(), '', 'nothing of A is here');
+ });
+ 
+ test('erase everything: progress, copies, recordings and the login go; the row stays; a sync under way brings nothing back', async () => {
+@@ -398,6 +412,7 @@ test('erase everything: progress, copies, recordings and the login go; the row s
+   assert.deepEqual(Array.from({ length: w.store.length }, (_, i) => w.store.key(i)).sort(), [KEY, 'vp:filmMuted']);
+   assert.equal(hasProgress(load(w.store)), false);
+   assert.equal(ownerOf(load(w.store)), '');
++  assert.equal(load(w.store).settings.handed, 5000, 'other tabs can see that it changed hands');
+   assert.equal(w.app.state.settings.leftovers, undefined);
+   assert.equal((await w.recordings.list()).length, 0);
+   assert.equal(w.row(A).xp, 900);
+diff --git a/tests/syncsection.test.js b/tests/syncsection.test.js
+index 139362c..216744a 100644
+--- a/tests/syncsection.test.js
++++ b/tests/syncsection.test.js
+@@ -297,8 +297,11 @@ test('progress that is set aside shows in the card; only a copy without a name c
+     assert.ok(card.textContent.includes(en.keptFor('<b>a@example.com')));
+     assert.ok(card.textContent.includes(en.keptUnknown));
+     assert.equal(card.querySelectorAll('[data-role="take"]').length, 1);
+-    globalThis.window.confirm = () => false;
++    let asked = '';
++    globalThis.window.confirm = (text) => { asked = text; return false; };
+     one(card, 'take').click(); await flush();
++    assert.equal(asked, en.keptTakeConfirm(settings.syncEmail || ''));
++    assert.equal(asked.includes('me@example.com'), !!settings.syncOn, 'it names the account the progress goes into');
+     assert.deepEqual(rec.takeBackCalls, []);
+     globalThis.window.confirm = () => true;
+     one(card, 'take').click(); await flush();
+@@ -337,6 +340,8 @@ test('the help says that progress goes along only when it is unclaimed; a copy s
+ test('what cannot come back is said to be gone for good, in the line and in the question', () => {
+   for (const text of [en.syncStays('x'), en.whoseGone]) assert.match(text, /deleted for good/);
+   for (const text of [STRINGS.nl.syncStays('x'), STRINGS.nl.whoseGone]) assert.match(text, /voorgoed gewist/);
++  // The way to leave nothing behind, by the name of its group in Settings.
++  for (const s of [en, STRINGS.nl]) assert.ok(s.syncStays('x').endsWith(` ${s.set_data}.`));
+ });
+ 
+ test('sync off: the card says whose progress stays on the device, and what goes when someone starts fresh', () => {
+```
+
 ---
 
 ## Integrator
@@ -2292,4 +2464,4 @@ Use two addresses of your own. About five minutes.
 2. Sign in with the second address. **You get the question, and it says that your progress is already in your account.** Choose "Start with only my progress". **You see an empty start.**
 3. Do one lesson part. Turn off sync, and sign in with your own address. Choose the same. **Your own progress is back, without that lesson part.**
 4. Your API key and your recordings are gone from the phone after step 2; that is meant to happen. Have the key at hand if you use the coach.
-5. After turning off sync in step 1, read the line under the email field. **It says that your progress is still on this device, and that recordings, settings and the API key are deleted for good if someone else signs in here and starts fresh.**
+5. After turning off sync in step 1, read the line under the email field. **It says that your progress is still on this device, and that recordings, settings and the API key are deleted for good if someone else signs in here and starts fresh.** **It also says that you can erase everything under Data.**
