@@ -13,7 +13,7 @@ export default {
           q: 'Een team schrijft een OKR. Welke hiervan is een kernresultaat?',
           options: ['Het team worden dat klanten vertrouwen', 'Een wekelijks klachtenoverleg', 'Herhaalbezoeken van 12% naar 8%', 'Een werkinstructie voor reparaties'],
           answer: 'Herhaalbezoeken van 12% naar 8%',
-          why: 'Een kernresultaat is een uitkomst die je kunt meten. De eerste is een objective; de andere twee zijn taken.',
+          why: 'Een kernresultaat is een uitkomst die je kunt meten. “Het team worden dat klanten vertrouwen” is een objective; het overleg en de werkinstructie zijn taken.',
         },
       ],
       parts: [
@@ -100,7 +100,7 @@ export default {
         },
         {
           q: 'Waarom stellen veel organisaties OKR’s per kwartaal en niet alleen per jaar?',
-          options: ['Zodat de kernresultaten klein genoeg zijn om in een keer af te ronden', 'Omdat drie maanden genoeg is om een verbetering af te ronden', 'Zodat een verkeerde keuze al vroeg blijkt en te herstellen is', 'Zodat managers hun mensen vier keer per jaar kunnen beoordelen'],
+          options: ['Zodat de kernresultaten klein genoeg zijn om in een keer af te ronden', 'Omdat een verbetering na drie maanden klaar hoort te zijn', 'Zodat een verkeerde keuze al vroeg blijkt en te herstellen is', 'Zodat managers hun mensen vier keer per jaar kunnen beoordelen'],
           answer: 'Zodat een verkeerde keuze al vroeg blijkt en te herstellen is',
           why: 'Een kortere cyclus geeft meer momenten om te leren en bij te sturen. Het belooft niet dat het werk dan af is.',
         },
@@ -120,7 +120,7 @@ export default {
           kind: 'all',
           options: ['Omsteltijd van 50 naar 30 minuten', 'Uitval van 4% naar 3% van de delen', 'Twee verbeterworkshops gaan houden', 'Een nieuwe labelprinter aanschaffen', 'Late orders van 40 naar 15 per week'],
           answers: ['Omsteltijd van 50 naar 30 minuten', 'Uitval van 4% naar 3% van de delen', 'Late orders van 40 naar 15 per week'],
-          why: 'Deze drie zeggen wat er daarna anders is. Workshops en een printer zijn dingen die je doet of koopt.',
+          why: 'De kernresultaten zeggen wat er daarna anders is. Workshops en een printer zijn dingen die je doet of koopt.',
         },
         {
           q: 'Koppel elke regel aan zijn plek in een OKR-set.',
@@ -593,7 +593,7 @@ export default {
             kind: 'faded',
             text: 'Een verzonnen onderdelenfabrikant. HR stelt voor: vanaf januari volgt 30% van de bonus van elke teamleider de gemiddelde OKR-score. Teams scoren nu ongeveer 0,6 op een mix van vaste en gewaagde regels, en de fabrieksmanager is blij met de gewaagde.',
             ask: 'Wat verwacht je, en wat stel je in plaats daarvan voor?',
-            reveal: 'Verwacht dat de gewaagde regels verdwijnen, de scores stijgen en er discussie komt over wat meetelt. Een hoger gemiddelde zegt dan weinig.\n\nStel voor: houd de score buiten de formule. Neem loonbesluiten op een breder oordeel over de rol, waarin OKR-werk besproken kan worden. Moet er toch een bonus aan cijfers hangen, dan is dat een vraag van beloningsontwerp met eigen risico’s; haal HR erbij en kijk in de module Gedrag en prikkels, en zeg wat het bewijs niet vertelt.',
+            reveal: 'Verwacht dat de gewaagde regels verdwijnen, de scores stijgen en er discussie komt over wat meetelt. Een hoger gemiddelde zegt dan weinig.\n\nStel voor: houd de score buiten de formule. Neem loonbesluiten op een breder oordeel over de rol, waarin OKR-werk besproken kan worden. Moet er toch een bonus aan cijfers hangen, dan is dat een vraag van beloningsontwerp met eigen risico’s; haal HR erbij, kijk in de module Gedrag en prikkels en zeg wat het bewijs niet vertelt.',
           },
           ask: ['r4', 'c2'],
         },
@@ -601,16 +601,15 @@ export default {
       said: 'Wat je in projecten hoort: “Wat zou jij opschrijven als je bonus ervan afhing?”',
       recall: [
         {
-          lintOk: 'the absolute claim is the misconception this option stands for',
           q: 'Waarom stopt het afschaffen van de bonus niet al het spelen met kernresultaten?',
-          options: ['Omdat teams hun scores dan verborgen houden voor het management', 'Omdat een gemist doel ook zonder geld op het spel pijn doet', 'Omdat scores niet te controleren zijn als loon erbuiten blijft', 'Omdat alleen met toegezegde kernresultaten ooit te spelen valt'],
+          options: ['Omdat teams hun scores dan verborgen houden voor het management', 'Omdat een gemist doel ook zonder geld op het spel pijn doet', 'Omdat scores niet te controleren zijn als loon erbuiten blijft', 'Omdat het spelen vooral bij de toegezegde kernresultaten zit'],
           answer: 'Omdat een gemist doel ook zonder geld op het spel pijn doet',
           why: 'Labonderzoek vond opschroeven bij een gemist doel met en zonder beloning. Geld is een van meerdere soorten druk.',
         },
         {
           q: 'Een manager zegt: “Dan mogen OKR’s nooit in een beoordelingsgesprek ter sprake komen.” Wat is het beste antwoord?',
           kind: 'best',
-          options: ['“Klopt, doelen horen niet thuis in dat gesprek.”', '“Bespreek wat gedaan en geleerd is; geen geld aan de score.”', '“Ze mogen het loon bepalen, als het de gewaagde regels zijn.”', '“Ze mogen het loon bepalen, mits het team ze zelf schrijft.”'],
+          options: ['“Klopt, doelen horen niet thuis in dat gesprek.”', '“Bespreek wat gedaan en geleerd is; geen geld aan de score.”', '“Ze mogen het loon bepalen, als het om de gewaagde regels gaat.”', '“Ze mogen het loon bepalen, mits het team ze zelf schrijft.”'],
           answer: '“Bespreek wat gedaan en geleerd is; geen geld aan de score.”',
           close: '“Klopt, doelen horen niet thuis in dat gesprek.”',
           why: 'Wat iemand deed en leerde doet ertoe. Het risico zit in de automatische koppeling tussen score en geld.',

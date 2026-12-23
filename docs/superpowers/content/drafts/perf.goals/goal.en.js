@@ -435,8 +435,8 @@ export default {
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Four order pickers help each other with heavy orders. Each gets a personal target for lines per hour. What is the biggest risk?',
-          options: ['The numbers can no longer be measured per day', 'Nobody helps with heavy orders any more', 'The fastest picker loses heart because others lag', 'Lines per hour stop showing who works hardest'],
-          answer: 'Nobody helps with heavy orders any more',
+          options: ['The numbers can no longer be measured per day', 'Nobody helps the others with heavy orders', 'The fastest picker loses heart because others lag', 'Lines per hour stop showing who works hardest'],
+          answer: 'Nobody helps the others with heavy orders',
           why: 'Helping costs you your own lines. For work that depends on each other, a team goal fits better.',
         },
       ],

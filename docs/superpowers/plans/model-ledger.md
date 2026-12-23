@@ -1024,4 +1024,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | perf.data drafts pass the app validator (task D1) | sonnet | 38 | 5.9 min | 206k | approved after 6 small texts |
 | 2026-12-23 | review of the perf.data repairs | sonnet | 32 | 3.5 min | 239k | 2 Important, 4 Minor, all applied |
 | 2026-12-23 | review of the restore fix | opus | 34 | 18.2 min | 228k | 4 findings (3 older and live), tested diff; security branch needs its own port |
-| 2026-12-23 | perf.goals drafts pass the app validator and lint | sonnet | - | - | - | 185 lint findings to 0; in review |
+| 2026-12-23 | perf.goals drafts pass the app validator and lint | sonnet | 40 | 15.9 min | 311k | 185 lint findings to 0; approved after 18 small texts |
+| 2026-12-23 | review of the perf.goals repairs | sonnet | 28 | 7.7 min | 236k | 1 Important, 17 Minor, all applied |

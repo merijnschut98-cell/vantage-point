@@ -435,8 +435,8 @@ export default {
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Vier orderpickers helpen elkaar bij zware orders. Elk krijgt een eigen doel voor regels per uur. Wat is het grootste risico?',
-          options: ['De cijfers zijn niet meer per dag te meten', 'Niemand helpt nog bij zware orders', 'De snelste picker raakt ontmoedigd omdat anderen achterblijven', 'Regels per uur laten niet meer zien wie het hardst werkt'],
-          answer: 'Niemand helpt nog bij zware orders',
+          options: ['De cijfers zijn niet meer per dag te meten', 'Niemand helpt de anderen nog bij zware orders', 'De snelste picker raakt ontmoedigd omdat anderen achterblijven', 'Regels per uur laten niet meer zien wie het hardst werkt'],
+          answer: 'Niemand helpt de anderen nog bij zware orders',
           why: 'Helpen kost je eigen regels. Bij werk dat van elkaar afhangt, past een doel voor het team beter.',
         },
       ],

@@ -13,7 +13,7 @@ export default {
           q: 'A team writes an OKR. Which of these is a key result?',
           options: ['Become the team that customers trust', 'A weekly complaint meeting', 'Repeat visits down from 12% to 8%', 'A new work instruction for repairs'],
           answer: 'Repeat visits down from 12% to 8%',
-          why: 'A key result is an outcome you can measure. The first is an objective; the other two are tasks.',
+          why: 'A key result is an outcome you can measure. “Become the team that customers trust” is an objective; the meeting and the work instruction are tasks.',
         },
       ],
       parts: [
@@ -100,7 +100,7 @@ export default {
         },
         {
           q: 'Why do many organisations set OKRs for a quarter rather than only for a year?',
-          options: ['So that the key results are small enough to finish in one go', 'Because three months is enough to finish any improvement', 'So that a wrong choice shows up early and can be corrected', 'So that managers can rate their people four times a year'],
+          options: ['So that the key results are small enough to finish in one go', 'Because an improvement ought to be done within three months', 'So that a wrong choice shows up early and can be corrected', 'So that managers can rate their people four times a year'],
           answer: 'So that a wrong choice shows up early and can be corrected',
           why: 'A shorter cycle gives more moments to learn and adjust. It does not promise that the work is finished.',
         },
@@ -120,7 +120,7 @@ export default {
           kind: 'all',
           options: ['Changeover time from 50 to 30 minutes', 'Scrap from 4% to 3% of parts', 'Hold two improvement workshops', 'Buy a new label printer', 'Late orders from 40 to 15 a week'],
           answers: ['Changeover time from 50 to 30 minutes', 'Scrap from 4% to 3% of parts', 'Late orders from 40 to 15 a week'],
-          why: 'The three say what is different afterwards. Workshops and a printer are things you do or buy.',
+          why: 'The key results say what is different afterwards. Workshops and a printer are things you do or buy.',
         },
         {
           q: 'Match each line to its place in an OKR set.',
@@ -177,7 +177,7 @@ export default {
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'A team wants a key result on late deliveries. Which wording is most useful?',
-          options: ['Work much harder on delivering on time', 'Deliver far fewer orders too late than now', 'On time from 80% to 90% of orders by 31 March', 'Meet about late deliveries on Monday mornings'],
+          options: ['Work much harder on delivering on time', 'Deliver far fewer orders too late than now', 'On time from 80% to 90% of orders by 31 March', 'Hold a weekly meeting about late deliveries'],
           answer: 'On time from 80% to 90% of orders by 31 March',
           why: 'It gives the level now, the level to reach and a date, so anyone can check it.',
         },
@@ -294,7 +294,7 @@ export default {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Which belong in a weekly check-in? Choose all correct answers.',
           kind: 'all',
-          options: ['What the team tried last week', 'A final grade per person', 'Where the figures stand now', 'A new objective weekly', 'Who needs help, and from whom'],
+          options: ['What the team tried last week', 'A final grade per person', 'Where the figures stand now', 'Picking a new objective weekly', 'Who needs help, and from whom'],
           answers: ['What the team tried last week', 'Where the figures stand now', 'Who needs help, and from whom'],
           why: 'The check-in steers the work. Grading people and changing the objective weekly do not.',
         },
@@ -593,7 +593,7 @@ export default {
             kind: 'faded',
             text: 'A made-up parts manufacturer. HR proposes: from January, 30% of each team leader’s bonus follows the average OKR score. Teams now score about 0.6 on a mix of firm and bold lines, and the plant manager likes the bold ones.',
             ask: 'What do you expect, and what do you propose instead?',
-            reveal: 'Expect bold lines to vanish, scores to rise and discussions about how to count. A higher average would then say little.\n\nPropose: keep the score out of the formula. Base pay decisions on a broader judgement of the role, in which OKR work can be discussed. Where a bonus must hang on figures, that is a pay design question with its own gaming risks; bring in HR and look in the module Behaviour and incentives, and say what the evidence does not tell.',
+            reveal: 'Expect bold lines to vanish, scores to rise and discussions about how to count. A higher average would then say little.\n\nPropose: keep the score out of the formula. Base pay decisions on a broader judgement of the role, in which OKR work can be discussed. Where a bonus must hang on figures, that is a pay design question with its own gaming risks; bring in HR, check the module Behaviour and incentives, and say what the evidence does not tell.',
           },
           ask: ['r4', 'c2'],
         },
@@ -601,9 +601,8 @@ export default {
       said: 'What you hear in projects: “What would you write down if your bonus depended on it?”',
       recall: [
         {
-          lintOk: 'the absolute claim is the misconception this option stands for',
           q: 'Why does removing the bonus not end all gaming of key results?',
-          options: ['Because teams then hide their scores from management', 'Because missing a goal stings without money too', 'Because scores cannot be checked once pay is left out', 'Because only committed key results can ever be gamed'],
+          options: ['Because teams then hide their scores from management', 'Because missing a goal stings without money too', 'Because scores cannot be checked once pay is left out', 'Because gaming sits mainly with the committed key results'],
           answer: 'Because missing a goal stings without money too',
           why: 'Lab work found overstating near a missed goal with and without a reward. Pay is one pressure among several.',
         },

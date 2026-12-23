@@ -264,7 +264,7 @@ export default {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'A team leader has six goals from the cascade. What is the best advice?',
           kind: 'best',
-          options: ['Keep the six, but review them two at a time in the weekly meeting', 'Pick one or two that move the goal above, and watch the rest', 'Make team members the owner of one of the six goals this year', 'Ask the plant manager to merge the six into one total score'],
+          options: ['Keep the six, but review them two at a time in the weekly meeting', 'Pick one or two that move the goal above, and watch the rest', 'Split the six goals between the team members for this year', 'Ask the plant manager to merge the six into one total score'],
           answer: 'Pick one or two that move the goal above, and watch the rest',
           close: 'Keep the six, but review them two at a time in the weekly meeting',
           why: 'Choosing puts the hours where they count. Rotating the review still leaves six goals competing for the same hours.',
@@ -513,7 +513,7 @@ export default {
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'A meta-analysis of management by objectives found larger productivity gains under one condition. Which?',
-          options: ['Goals were linked to a yearly management bonus', 'Top management was strongly committed to the approach', 'Employees received individual written targets', 'The goals were cascaded to the bottom within one month'],
+          options: ['Goals were linked to a yearly bonus per manager', 'Top management was strongly committed to the approach', 'Employees received individual written targets', 'The goals were cascaded to the bottom within one month'],
           answer: 'Top management was strongly committed to the approach',
           why: 'Rodgers and Hunter (1991) found clearly larger gains where top management was committed.',
         },

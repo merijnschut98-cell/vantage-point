@@ -264,7 +264,7 @@ export default {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Een teamleider heeft zes doelen uit de cascade. Wat is het beste advies?',
           kind: 'best',
-          options: ['Zes houden, maar er per weekoverleg om de beurt twee bespreken', 'Een of twee kiezen die het doel erboven bewegen, de rest volgen', 'De teamleden dit jaar eigenaar maken van een van de zes doelen', 'De plantmanager vragen de zes tot één totaalscore te bundelen'],
+          options: ['Zes houden, maar er per weekoverleg om de beurt twee bespreken', 'Een of twee kiezen die het doel erboven bewegen, de rest volgen', 'De zes doelen dit jaar over de teamleden verdelen', 'De plantmanager vragen de zes tot één totaalscore te bundelen'],
           answer: 'Een of twee kiezen die het doel erboven bewegen, de rest volgen',
           close: 'Zes houden, maar er per weekoverleg om de beurt twee bespreken',
           why: 'Door te kiezen gaan de uren naar wat telt. Om de beurt bespreken laat nog steeds zes doelen om dezelfde uren vechten.',

@@ -265,7 +265,7 @@ export default {
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Which scoreboard does its job for the team?',
-          options: ['A monthly slide deck with trends for the sixty indicators', 'A wall chart where the team sees at once if it is ahead', 'A spreadsheet that the leader keeps and mails on request', 'A list of the open team actions with owners named'],
+          options: ['A monthly slide deck with the trends of sixty indicators', 'A wall chart where the team sees at once if it is ahead', 'A spreadsheet that the leader keeps and mails on request', 'A list of the open team actions with owners named'],
           answer: 'A wall chart where the team sees at once if it is ahead',
           why: 'Simple, visible, lead and lag together, readable in seconds.',
         },
@@ -338,7 +338,7 @@ export default {
       pre: [
         {
           q: 'A process has a recurring fault and nobody knows its cause. A manager proposes 4DX with two lead measures. What is the main problem?',
-          options: ['A fault cannot be written as from X to Y', 'The actions that would predict it are still a guess', 'A fault belongs to maintenance and not to a WIG', 'The goal should first be split over several more teams'],
+          options: ['A fault does not fit the form “from X to Y”', 'The actions that would predict it are still a guess', 'A fault belongs to maintenance and not to a WIG', 'The goal should first be split over several more teams'],
           answer: 'The actions that would predict it are still a guess',
           why: 'Without a known cause a lead measure is a guess. Find the cause first, for example with an A3.',
         },
@@ -551,7 +551,7 @@ export default {
           id: 'after',
           title: 'After the consultant',
           teach: [
-            'A rhythm that you run stops when you leave. The authors want the team’s own leader to lead 4DX, as a lasting process rather than an event.\n\nSo, as our advice for the handover: let the leader chair from the second week, have a team member update the board, agree who coaches the leader, and set a date to decide whether to go on.',
+            'A rhythm that you run stops when you leave. The authors want the team’s own leader to lead 4DX, as a lasting process rather than an event.\n\nOur advice for the handover is therefore: let the leader chair from the second week, have a team member update the board, agree who coaches the leader, and set a date to decide whether to go on.',
           ],
           why: [
             'People watch what their own leader spends time on. A session that only happens when the consultant visits reads as optional.',

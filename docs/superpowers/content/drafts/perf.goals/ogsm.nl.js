@@ -131,8 +131,8 @@ export default {
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Op een pagina staat “veilig werken” als Strategy. Waarom zakt die bij de toets van de auteurs?',
-          options: ['Er staat geen cijfer bij, dus kan het niet op de pagina', 'Niemand kiest het tegendeel, dus ze kiest niets', 'Veiligheid is een dag-KPI en hoort daarom niet op de pagina', 'Ze is te kort om de operators te zeggen wat ze moeten doen'],
-          answer: 'Niemand kiest het tegendeel, dus ze kiest niets',
+          options: ['Er staat geen cijfer bij, dus kan het niet op de pagina', 'Niemand zou het tegendeel kiezen, dus ze kiest niets', 'Veiligheid is een dag-KPI en hoort daarom niet op de pagina', 'Ze is te kort om de operators te zeggen wat ze moeten doen'],
+          answer: 'Niemand zou het tegendeel kiezen, dus ze kiest niets',
           why: 'Strategies hebben geen cijfer nodig. Ze hebben een echt alternatief nodig.',
         },
         {

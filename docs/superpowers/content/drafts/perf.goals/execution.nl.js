@@ -128,8 +128,8 @@ export default {
         },
         {
           q: 'Een team wil vijf wildly important goals. Wat zouden de auteurs van 4DX zeggen?',
-          options: ['Vijf kan, met een eigen scorebord per doel', 'Breng het terug tot hooguit twee', 'Neem er vijf en geef ze om de beurt een week', 'Laat ieder teamlid een eigen doel uitkiezen'],
-          answer: 'Breng het terug tot hooguit twee',
+          options: ['Vijf kan, met een eigen scorebord per doel', 'Breng het terug tot hooguit twee doelen', 'Neem er vijf en geef ze om de beurt een week', 'Laat ieder teamlid een eigen doel uitkiezen'],
+          answer: 'Breng het terug tot hooguit twee doelen',
           why: 'Hun regel is dat geen team aan meer dan twee WIG’s tegelijk werkt.',
         },
         {
@@ -265,7 +265,7 @@ export default {
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Welk scorebord doet zijn werk voor het team?',
-          options: ['Een maandelijkse presentatie met trends van de zestig cijfers', 'Een muurgrafiek waarop het team meteen ziet of het voorligt', 'Een spreadsheet die de leider bijhoudt en op verzoek mailt', 'Een lijst van de open teamacties met de naam per eigenaar erbij'],
+          options: ['Een maandelijkse presentatie met de trends van zestig cijfers', 'Een muurgrafiek waarop het team meteen ziet of het voorligt', 'Een spreadsheet die de leider bijhoudt en op verzoek mailt', 'Een lijst van de open teamacties met de naam per eigenaar erbij'],
           answer: 'Een muurgrafiek waarop het team meteen ziet of het voorligt',
           why: 'Simpel, zichtbaar, voorlopend en achterlopend samen, in seconden te lezen.',
         },
@@ -338,7 +338,7 @@ export default {
       pre: [
         {
           q: 'Een proces heeft een terugkerende fout en niemand kent de oorzaak. Een manager stelt 4DX voor met twee voorlopende cijfers. Wat is het grootste probleem?',
-          options: ['Een fout is niet als van X naar Y te schrijven', 'Welke acties hem voorspellen is nog een gok', 'Een fout is iets voor onderhoud en niet voor een WIG', 'Het doel moet eerst over meer teams worden verdeeld'],
+          options: ['Een fout past niet in de vorm “van X naar Y”', 'Welke acties hem voorspellen is nog een gok', 'Een fout is iets voor onderhoud en niet voor een WIG', 'Het doel moet eerst over meer teams worden verdeeld'],
           answer: 'Welke acties hem voorspellen is nog een gok',
           why: 'Zonder bekende oorzaak is een voorlopend cijfer een gok. Zoek eerst de oorzaak, bijvoorbeeld met een A3.',
         },
@@ -551,7 +551,7 @@ export default {
           id: 'after',
           title: 'Na de consultant',
           teach: [
-            'Een ritme dat jij leidt, stopt als jij weggaat. De auteurs willen dat de eigen teamleider 4DX leidt, als blijvend proces en niet als eenmalig evenement.\n\nDus, als ons advies voor de overdracht: laat de leider vanaf week twee voorzitten, laat een teamlid het bord bijwerken, spreek af wie de leider coacht en prik een datum om te beslissen over doorgaan.',
+            'Een ritme dat jij leidt, stopt als jij weggaat. De auteurs willen dat de eigen teamleider 4DX leidt, als blijvend proces en niet als eenmalig evenement.\n\nOns advies voor de overdracht is daarom: laat de leider vanaf week twee voorzitten, laat een teamlid het bord bijwerken, spreek af wie de leider coacht en prik een datum om te beslissen over doorgaan.',
           ],
           why: [
             'Mensen kijken waar hun eigen leider tijd aan geeft. Een sessie die alleen is als de consultant komt, lijkt vrijblijvend.',
@@ -633,9 +633,9 @@ export default {
         {
           q: 'Een klant zegt dat de week van het team vol zit en wil toch 4DX. Welke vraag kun je het beste eerst stellen?',
           kind: 'best',
-          options: ['“Hoeveel cijfers kunnen de teamborden straks tegelijk tonen?”', '“Welke klus verschuift of stopt om de sessie te laten passen?”', '“Zijn de managers al naar de training over de disciplines geweest?”', '“Wilt u in uw teams op dezelfde dag beginnen?”'],
+          options: ['“Hoeveel cijfers kunnen de teamborden straks tegelijk tonen?”', '“Welke klus verschuift of stopt om de sessie te laten passen?”', '“Zijn de managers al naar de training over de disciplines geweest?”', '“Wilt u dat uw teams op dezelfde dag beginnen?”'],
           answer: '“Welke klus verschuift of stopt om de sessie te laten passen?”',
-          close: '“Wilt u in uw teams op dezelfde dag beginnen?”',
+          close: '“Wilt u dat uw teams op dezelfde dag beginnen?”',
           why: 'De uren komen ergens vandaan. Wijkt er niets, dan beslist de wervelwind.',
         },
       ],
@@ -650,7 +650,7 @@ export default {
         {
           q: 'Wat hoort in een eerlijk antwoord over het bewijs? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De verhalen van de uitgever beslissen', 'Sommige gewoontes zijn onderzocht', 'De hele methode mist gecontroleerde toetsen', 'Zonder studie kan het niet werken', 'Een kleine proef hier zegt meer dan de folder'],
+          options: ['De verhalen van de uitgever beslissen de zaak', 'Sommige gewoontes zijn onderzocht', 'De hele methode mist gecontroleerde toetsen', 'Zonder studie kan het niet werken', 'Een kleine proef hier zegt meer dan de folder'],
           answers: ['Sommige gewoontes zijn onderzocht', 'De hele methode mist gecontroleerde toetsen', 'Een kleine proef hier zegt meer dan de folder'],
           why: 'Een eigen proef geeft informatie zonder veel te bewijzen. Verhalen van de verkoper beslissen niets, en een ontbrekende studie bewijst geen mislukking.',
         },
