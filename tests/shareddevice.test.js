@@ -548,3 +548,11 @@ test('no room to store a first sign-in: nothing is sent, and it is said', async 
   assert.equal(w.app.state.settings.syncOn, false);
   assert.equal(w.store.getItem('sb-x-auth-token'), null);
 });
+
+test('a session without an address never erases anything', async () => {
+  const w = world({ state: stateA({ syncOn: true, syncOwner: A, syncEmail: A }) });
+  w.store.setItem(`${KEY}:kept:${B}`, JSON.stringify(rowB()));
+  assert.equal(await w.accounts.ask(undefined), 'no');
+  assert.equal(await w.accounts.signedIn(''), 'no');
+  assert.deepEqual([w.asked, w.restarts, texts(load(w.store)), listKept(w.store).length], [[], 0, ['secret of A'], 1]);
+});

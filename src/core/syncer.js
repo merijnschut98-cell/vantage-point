@@ -339,6 +339,8 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
   }
 
   const ask = (email, verified = false) => {
+    // No address is nobody: '' would mean "erase everything" further on.
+    if (!address(email)) return off().then(() => { say('syncSignedOut'); return 'no'; });
     if (!asking) asking = decide(address(email), verified).finally(() => { asking = null; });
     return asking;
   };
@@ -350,6 +352,7 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
     signedIn(email) {
       const to = address(email);
       const from = ownerOf(getState());
+      if (!to) return ask(to);
       if (from === '' || from === to) {
         const before = getState();
         if (claim(to, !!before.settings.syncOn)) return Promise.resolve('same');
