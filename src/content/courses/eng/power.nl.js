@@ -109,6 +109,7 @@ export default {
         },
         {
           q: 'Een aandrijfketen heeft een motor van 96%, een tandwielkast van 94% en een pomp van 65% rendement. Hoe verhoudt het rendement van de hele keten zich tot dat van de pomp?',
+          hint: 'Bedenk dat elk onderdeel maar een deel doorgeeft van wat het krijgt. Wat blijft er na drie van die stappen over?',
           options: ['Het is ongeveer gelijk, want de pomp is de zwakste schakel en bepaalt de keten', 'Het ligt hoger, want motor en tandwielkast maken het verlies van de pomp deels goed', 'Het ligt lager, want de verliezen van de drie onderdelen vermenigvuldigen zich', 'Het ligt midden tussen de drie, ongeveer op het gemiddelde'],
           answer: 'Het ligt lager, want de verliezen van de drie onderdelen vermenigvuldigen zich',
           why: 'Rendementen in een keten vermenigvuldigen zich, dus het geheel ligt altijd onder de zwakste schakel: hier zo’n 59% tegen 65% voor de pomp.',
@@ -1489,6 +1490,7 @@ export default {
       recall: [
         {
           q: 'Een ventilator gaat van vol toerental naar 60% toerental. Wat gebeurt er ongeveer met zijn vermogen volgens de affiniteitswetten?',
+          hint: 'Minder toerental betekent tegelijk minder debiet en minder druk. Wat doet dat met het vermogen, dat van beide afhangt?',
           options: ['Het daalt tot 60%, evenredig met het toerental', 'Het daalt tot ongeveer 36%, met het kwadraat van het toerental', 'Het daalt tot ongeveer 22%, met de derde macht van het toerental', 'Het blijft gelijk, het debiet daalt wel'],
           answer: 'Het daalt tot ongeveer 22%, met de derde macht van het toerental',
           why: 'Het vermogen van een ventilator daalt met de derde macht van het toerental: bij 60% toerental blijft ruim een vijfde over.',
@@ -1507,6 +1509,7 @@ export default {
         },
         {
           q: 'Een ventilator draait de helft van het jaar op 70% debiet. Waarom neemt hij met een smoorklep veel meer vermogen op dan met een frequentieregelaar?',
+          hint: 'Vergelijk wat de motor in beide gevallen doet, en waar de druk blijft die niemand nodig heeft.',
           options: ['De klep houdt de motor op 50 Hz en verstookt de overtollige druk; de regelaar verlaagt het toerental', 'De klep verhoogt het koppel van de motor, waardoor die minder stroom trekt', 'Een frequentieregelaar heeft geen verliezen, een klep wel', 'De klep verlaagt het debiet én de leidingweerstand, de regelaar het debiet maar niet de weerstand'],
           answer: 'De klep houdt de motor op 50 Hz en verstookt de overtollige druk; de regelaar verlaagt het toerental',
           why: 'Smoren laat de motor op vol toerental draaien en verstookt de extra opvoerhoogte als verlies. Een regelaar verlaagt het toerental, en het vermogen daalt met de derde macht.',
@@ -1552,6 +1555,7 @@ export default {
       pre: [
         {
           q: 'Wat zijn harmonischen op een net van 50 Hz?',
+          hint: 'Het woord komt uit de muziek: denk aan de boventonen boven een grondtoon.',
           options: ['Korte spanningsdips als grote motoren starten', 'Stromen op hele veelvouden van 50 Hz', 'Een langzaam verloop van de frequentie op het net', 'Energie die een regelaar terugstuurt naar het net'],
           answer: 'Stromen op hele veelvouden van 50 Hz',
           why: 'Harmonischen zijn componenten op 2, 3, 5, 7 … keer de grondfrequentie; samen vervormen ze de zuivere golf.',
@@ -1639,6 +1643,7 @@ export default {
       recall: [
         {
           q: 'Een zespulsregelaar met smoorspoel heeft een stroom-THD van zo’n 40%. Wat betekent dat voor de stroom die hij uit het net trekt?',
+          hint: 'Een THD vergelijkt een deel van de stroom met een ander deel. Welke twee, en wat zou een schone golf scoren?',
           options: ['De stroom is glad en bijna sinusvormig, want 40% is een laag getal', 'De harmonische stroom is ruwweg 40% van de stroom op 50 Hz: een gepulste golf', 'De regelaar verliest 40% van zijn opgenomen vermogen als warmte', 'De arbeidsfactor van de regelaar is 0,40, dus de stroom doet 40% nuttig werk'],
           answer: 'De harmonische stroom is ruwweg 40% van de stroom op 50 Hz: een gepulste golf',
           why: 'THD is het harmonische deel als percentage van de stroom op 50 Hz. Zo’n 40% betekent een sterk vervormde, gepulste stroom, zoals een zespulsgelijkrichter die trekt.',
@@ -1796,6 +1801,7 @@ export default {
       recall: [
         {
           q: 'Een machinebouwer bouwt STO (safe torque off) in een veiligheidsfunctie van de regelaar. Wat doet STO met de regelaar?',
+          hint: 'Lees de drie woorden van de naam. Het gaat om één ding dat de motor dan niet meer kan leveren.',
           options: ['Hij scheidt de motor zodat het werk kan beginnen', 'Hij remt de motor af met vol koppel', 'Hij ontlaadt de condensatoren in de tussenkring', 'Hij schakelt het vermogen af dat koppel maakt'],
           answer: 'Hij schakelt het vermogen af dat koppel maakt',
           why: 'STO laat de regelaar geen koppel meer maken; het is geen scheiding, en de regelaar blijft onder spanning.',
@@ -1959,6 +1965,7 @@ export default {
         },
         {
           q: 'De netdruk gaat omlaag van 8 naar 6 bar. Wat gebeurt er ruwweg met de compressorenergie?',
+          hint: 'Bedenk welke kant het werk van de compressor op gaat, en wat een gaatje in de leiding doet bij lagere druk.',
           options: ['Het daalt met zo’n 14%, en de lekken worden ook kleiner', 'Het blijft gelijk, want de compressor levert hetzelfde volume', 'Het stijgt, want de compressor moet langer draaien', 'Het daalt een paar procent, maar de lekken blijven even groot'],
           answer: 'Het daalt met zo’n 14%, en de lekken worden ook kleiner',
           why: 'Elke bar kost ruwweg 7% compressorenergie; twee bar lager is dus zo’n 14% minder, en bij lagere druk lekt er ook minder weg.',
@@ -2138,6 +2145,7 @@ export default {
         },
         {
           q: 'Een hydraulische machine heeft een accumulator. Voor onderhoud is de pomp uitgezet en vergrendeld. Wat moet er nog meer gebeuren?',
+          hint: 'Met de pomp uit komt er geen nieuwe olie. Bedenk waarvoor het vat uit de vraag gemaakt is.',
           options: ['Dit is voldoende: het systeem is nu veilig', 'De accumulator drukloos maken', 'Eerst de olie uit de tank aftappen', 'Eerst de filters van de hydraulische pomp vervangen'],
           answer: 'De accumulator drukloos maken',
           why: 'Een accumulator houdt olie onder druk als de pomp stilstaat en kan delen laten bewegen of olie laten spuiten. Opgeheven lasten moet je ook ondersteunen of laten zakken.',
