@@ -267,3 +267,53 @@ test('speaking modules: drill progress and medals survive', async () => {
   // the course record for Speaking exists and is empty: lessons will count on top, never replace
   assert.deepEqual(state.courses.speak.lessons, {});
 });
+
+// A round a lesson started (speak.words): it adds a normal round and leaves what was there. The way back
+// sits in state.ui, which an older version of the app keeps and ignores, and which never syncs.
+test('a round started from a lesson leaves older rounds, medals and older clients’ state as they were', async () => {
+  const { load, KEY } = await import('../src/core/storage.js');
+  const { applyRound } = await import('../src/core/round.js');
+  const { markSayIt, applyPart } = await import('../src/core/course.js');
+  const { mergeStates } = await import('../src/core/sync.js');
+  const { setVisit, cleanVisit, drillPrompt } = await import('../src/core/lessondrill.js');
+  const { analyze } = await import('../src/core/metrics.js');
+  const { default: nl } = await import('../src/content/prompts.nl.js');
+  const fx = fixture('v19-state-before-speak-modules.json');
+  const old = structuredClone(fx.state);
+  // fields this version does not know, as a newer device would leave them
+  old.somethingNewer = { kept: true };
+  old.courses = { ...(old.courses || {}), speak: { lessons: { 'speak.words.short': { opened: 1, newerField: 'kept' } }, sessions: [], plans: [], prepped: [], newerCourseField: 7 } };
+  const state = load({ getItem: (k) => (k === KEY ? JSON.stringify(old) : null), setItem() {} });
+  const before = structuredClone(state);
+  const prompt = drillPrompt({ id: 'real', promptId: 'work:w01' }, nl);
+  const transcript = 'een twee drie vier vijf zes zeven acht negen tien';
+  const now = fx.expected.now + 1000;
+  const away = setVisit(state, cleanVisit({ subject: 'speak', moduleId: 'speak.words', lessonId: 'speak.words.short', partId: 'say', pending: true, ts: now }));
+  let next = applyRound(away, { prompt, transcript, durationS: 30, targetS: 60, metrics: analyze(transcript, 30, 'nl'), lang: 'nl', mode: 'type' }, '2026-12-23', now).state;
+  next = markSayIt(next, 'speak', 'speak.words.short', now);
+  next = applyPart(next, { subject: 'speak', lessonId: 'speak.words.short', partId: 'say', partIds: ['say', 'b', 'c'], firstTry: {}, lang: 'nl' }, '2026-12-23', now).state;
+  // exactly one round more, a normal one, and the older ones untouched
+  assert.equal(next.history.length, before.history.length + 1);
+  assert.deepEqual(next.history.slice(1), before.history);
+  assert.equal(next.history[0].drill, 'real');
+  assert.equal('course' in next.history[0].extra, false, 'the history entry is that of any round of this drill');
+  for (const [k, m] of Object.entries(before.speakMedals || {})) assert.ok(next.speakMedals[k].ts === m.ts || next.speakMedals[k].tier !== m.tier, `${k}: a medal keeps its date unless it went up`);
+  for (const [k, v] of Object.entries(before.titles || {})) assert.ok(next.titles[k].rank >= v.rank, k);
+  for (const k of Object.keys(before.bests || {})) assert.ok(k in next.bests, k);
+  assert.ok(next.xp > before.xp);
+  assert.deepEqual(next.somethingNewer, { kept: true });
+  assert.equal(next.courses.speak.newerCourseField, 7);
+  assert.equal(next.courses.speak.lessons['speak.words.short'].newerField, 'kept');
+  // a sync with a device still on the older state: nothing earned here or there is lost, and ui stays local
+  const merged = mergeStates(next, structuredClone(before));
+  assert.equal(merged.history.length, next.history.length);
+  assert.equal(merged.xp, next.xp);
+  assert.ok(merged.courses.speak.lessons['speak.words.short'].parts.say);
+  assert.equal(merged.courses.speak.lessons['speak.words.short'].newerField, 'kept');
+  assert.deepEqual(merged.somethingNewer, { kept: true });
+  assert.deepEqual(merged.ui, next.ui);
+  const other = mergeStates(structuredClone(before), next);
+  assert.equal('drillVisit' in (other.ui || {}), false, 'the way back does not travel to another device');
+  assert.equal(other.history.length, next.history.length);
+  assert.equal(other.courses.speak.lessons['speak.words.short'].newerField, 'kept');
+});

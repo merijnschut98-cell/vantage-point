@@ -48,6 +48,7 @@ import { renderApply } from './ui/apply.js';
 import { renderListenback } from './ui/listenback.js';
 import { renderModule } from './ui/modulescreen.js';
 import { renderBadges } from './ui/badges.js';
+import { routeLeave, inRound, stayHome, watchBack, resumeAtBoot, startSayItDrill } from './ui/drillround.js';
 
 const SCREENS = {
   home: renderHome,
@@ -105,6 +106,7 @@ let cleanup = null;
 export const app = {
   state: load(storage),
   session: null, // { prompts, index, xp, levelUp } during a lesson
+  lessonRound: null, // { subject, lessonId, back } while a round started from a lesson runs (ui/drillround.js)
   installPrompt: null,
   navSeq: 0, // bumped on every navigation; async starters check it before navigating
   targeting: false,
@@ -145,6 +147,7 @@ export const app = {
     return this.openModule(subject, moduleId).then((mod) => {
       const l = mod.lessons.find((x) => x.id === lessonId);
       if (!l) { this.go('home'); return true; }
+      if (subject === 'speak' && startSayItDrill(this, l)) return true; // the drill of the lesson, not its sayIt text
       this.session = null;
       this.go('round', {
         prompt: { id: `course:${lessonId}`, drill: 'explain', body: l.sayIt, extra: { course: { subject, lessonId, terms: l.terms.map((x) => x.term) } }, seenIds: [] },
@@ -377,6 +380,7 @@ export const app = {
   go(screen, params = {}) {
     if (this.accounts.closing || this.stale) return;
     [screen, params] = legacyRoute(screen, params); // an old 'check' link lands on the module screen
+    [screen, params] = routeLeave(this, root.dataset.screen, screen, params); // a lesson's drill goes back to its lesson
     if (this.updateReady && screen === 'home') {
       // Let the screen being left save first (a lesson's plan), then load the new version.
       if (cleanup) { try { cleanup(); } catch { /* ignore */ } }
@@ -399,6 +403,8 @@ export const app = {
       try { cleanup(); } catch { /* ignore */ }
     }
     cleanup = null;
+    if (screen === 'home') stayHome(this);
+    if (!inRound(screen)) this.lessonRound = null; // after the cleanup: the feedback screen saves on its way out
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     root.replaceChildren();
     root.dataset.screen = screen;
@@ -573,8 +579,9 @@ document.addEventListener('visibilitychange', () => {
     if (needsWelcome(app.state)) app.setState({ ...app.state, ui: { ...(app.state.ui || {}), pendingWelcome: true } });
     app.challengeId = prompt.id;
     app.go('round', { prompt, notice: app.t('challengeNotice'), modifier: null });
-  } else {
+  } else if (needsWelcome(app.state) || !resumeAtBoot(app)) {
     app.go(needsWelcome(app.state) ? 'welcome' : 'home');
   }
 }
+watchBack(app, root);
 window.__app = app; // handy for debugging on device

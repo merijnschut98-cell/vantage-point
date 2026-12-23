@@ -6,6 +6,10 @@ import { KINDS, kindOf, gapKey } from '../../core/questionkinds.js';
 import { KINDS as PICTURE_KINDS, pictureLabels } from '../../ui/picture.js';
 import { checkChart, chartWords, checkChartQuestion, hasChart } from '../../core/chart.js';
 import { flatLesson } from '../../core/micro.js';
+import { DRILLS } from '../../core/progress.js';
+import { drillPrompt } from '../../core/lessondrill.js';
+import promptsEn from '../prompts.en.js';
+import promptsNl from '../prompts.nl.js';
 import { BANKS } from './banklist.js';
 import { ALL_SUBJECTS } from './index.js';
 
@@ -270,14 +274,14 @@ export function checkVoice(v, w, errs) {
   if ('baseline' in v && v.baseline !== true) errs.push(`${w}: voice baseline must be true`);
 }
 
-// Every lesson of the voice module has at least one voice part, and en and nl agree on them.
+// Every lesson of a Speaking module has at least one part done out loud (a voice or a drill),
+// and en and nl agree on them.
 export function checkVoiceModule(en, nl, meta) {
   const errs = [];
-  if (meta.id !== 'speak.voice') return errs;
+  if (meta.subject !== 'speak') return errs;
   for (const [lang, file] of [['en', en], ['nl', nl]]) {
     for (const l of (file && file.lessons) || []) {
-      if (!l || !Array.isArray(l.parts)) continue;
-      if (!l.parts.some((p) => p && p.voice)) errs.push(`${lang} ${l.id}: a lesson of the voice module has at least one voice part`);
+      if (l && !(Array.isArray(l.parts) && l.parts.some((p) => p && (p.voice || p.drill)))) errs.push(`${lang} ${l.id}: a lesson of a Speaking module has at least one part done out loud (voice or drill)`);
     }
   }
   for (const id of meta.lessons) {
@@ -286,8 +290,23 @@ export function checkVoiceModule(en, nl, meta) {
     if (!a || !b || !Array.isArray(a.parts) || !Array.isArray(b.parts)) continue;
     const shape = (l) => JSON.stringify(l.parts.map((p) => (p.voice ? [p.voice.kind, p.voice.seconds, p.voice.measure, p.voice.check, p.voice.compare || null, !!p.voice.baseline] : null)));
     if (shape(a) !== shape(b)) errs.push(`${id}: voice parts differ between en and nl (kind, seconds, measure, check, compare and baseline must match)`);
+    const drills = (l) => JSON.stringify(l.parts.map((p) => (p.drill ? [p.drill.id, p.drill.promptId] : null)));
+    if (drills(a) !== drills(b)) errs.push(`${id}: drill parts differ between en and nl (the part, the drill id and the promptId must match)`);
   }
   return errs;
+}
+
+// A part that starts a drill (speak-words-contract): a known drill and a prompt the app can rebuild in both
+// languages; never with a voice or a film.
+export function checkDrill(p, w, errs) {
+  const d = p.drill;
+  if ('voice' in p) errs.push(`${w}: a part has a voice or a drill, not both`);
+  if (p.film) errs.push(`${w}: a film part cannot start a drill`);
+  if (!d || typeof d !== 'object' || Array.isArray(d)) { errs.push(`${w}: drill must be an object { id, promptId }`); return; }
+  for (const k of Object.keys(d)) if (k !== 'id' && k !== 'promptId') errs.push(`${w}: unknown drill field ${k}`);
+  if (!DRILLS.includes(d.id)) { errs.push(`${w}: drill id must be one of ${DRILLS.join(', ')}`); return; }
+  const missing = [['en', promptsEn], ['nl', promptsNl]].filter(([, content]) => !drillPrompt(d, content)).map(([lang]) => lang);
+  if (missing.length) errs.push(`${w}: drill prompt ${JSON.stringify(d.promptId)} cannot be rebuilt in ${missing.join(', ')}`);
 }
 
 // ---- The why (design 2026-12-12-why-design.md, sections 5 and 6) ----
@@ -422,6 +441,7 @@ export function checkParts(l, meta, lang, errs, whyPending = undefined) {
     if ('voice' in p) checkVoice(p.voice, w, errs);
     checkWhy(p, w, errs, Array.isArray(whyPending) && !whyPending.includes(l.id));
     checkSimpler(p, w, errs);
+    if ('drill' in p) checkDrill(p, w, errs);
     const ask = p.ask;
     if (!Array.isArray(ask) || ask.length < 1 || ask.length > 3) { errs.push(`${w}: ask needs 1 to 3 questions`); return; }
     let hasRecall = false;

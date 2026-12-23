@@ -11,6 +11,7 @@ import { modifierCheck } from '../core/modifiers.js';
 import { applyRound } from '../core/round.js';
 import { celebrationOf } from '../core/flair.js';
 import { markSayIt } from '../core/course.js';
+import { drillRoundSaved } from './drillround.js';
 import { runCoach } from '../core/coach.js';
 import { play } from '../core/sound.js';
 import { checkFollowUp } from '../core/followup.js';
@@ -47,6 +48,8 @@ export function renderFeedback(app, params, root) {
   if (params.pauses != null) metrics.pauses = params.pauses;
   const clean = cleanRun(tokenize(transcript), lang).max;
   const st = { rating: null, coach: null, applied: false };
+  // A round a lesson part started: it goes back to the lesson (ui/drillround.js).
+  const toLesson = !!(app.lessonRound && app.lessonRound.back);
 
   let audioUrl = null;
 
@@ -62,7 +65,7 @@ export function renderFeedback(app, params, root) {
     add(
       h('section', { class: `card center${params.micClash ? ' mic-clash' : ''}` }, h('p', {}, params.micClash ? t(clashNotice(params.micClash)) : t('tooShort'))),
       h('button', { class: 'btn btn-primary btn-big', onclick: () => app.go('round', { prompt, modifier }) }, t('retry')),
-      h('button', { class: 'btn btn-ghost', onclick: () => app.nextAfterRound() }, t('skip')),
+      h('button', { class: 'btn btn-ghost', onclick: () => app.nextAfterRound() }, t(toLesson ? 'drillBack' : 'skip')),
     );
     return undefined;
   }
@@ -86,8 +89,9 @@ export function renderFeedback(app, params, root) {
       recordings().save(recordingMeta({ ts: now, prompt, lang, durationS, rating: st.rating, coach: st.coach, transcript }), audio);
     }
     // A say-it round from a course lesson also marks that lesson.
-    const course = prompt.extra && prompt.extra.course;
+    const course = (prompt.extra && prompt.extra.course) || app.lessonRound;
     app.setState(course ? markSayIt(state, course.subject, course.lessonId, Date.now()) : state);
+    drillRoundSaved(app);
     if (newBests.length) play('best', app.state.settings);
     else if (completedQuests.length) play('quest', app.state.settings);
     completedQuests.forEach((id, i) => setTimeout(() => app.toast(`${t('questDone')}: ${t(`quest_${id}`)} · +15 XP`), i * 900));
@@ -183,7 +187,7 @@ export function renderFeedback(app, params, root) {
 
   // Self rating
   const nextBtn = h('button', { class: 'btn btn-primary btn-big', onclick: onNext },
-    app.session && app.session.index + 1 >= app.session.prompts.length ? t('finish') : t('next'));
+    toLesson ? t('drillBack') : app.session && app.session.index + 1 >= app.session.prompts.length ? t('finish') : t('next'));
   const rateButtons = t('rate').map((label, i) => h('button', {
     class: 'rate-btn',
     'aria-pressed': 'false',
@@ -236,11 +240,12 @@ export function renderFeedback(app, params, root) {
     st.last = state;
     const head = h('h2', { class: 'card-title' }, t('coach'));
     if (state === 'nokey') {
-      coachCard.replaceChildren(head, h('p', { class: 'muted' }, t('coachNoKey')),
-        h('button', {
+      // In a lesson round the way on is the lesson, not Settings.
+      coachCard.replaceChildren(...[head, h('p', { class: 'muted' }, t('coachNoKey')),
+        toLesson ? null : h('button', {
           class: 'btn btn-ghost small',
           onclick: () => { commit(); app.session = null; app.go('settings'); },
-        }, t('nav_settings')));
+        }, t('nav_settings'))].filter(Boolean));
     } else if (state === 'loading') {
       coachCard.replaceChildren(head, h('div', { class: 'shimmer' }), h('p', { class: 'muted small' }, t('coachLoading')), fixBlock());
     } else if (state && state.ok === false) {
@@ -451,6 +456,8 @@ export function renderFeedback(app, params, root) {
   else renderCoach('nokey');
 
   return () => {
+    // Back button on a lesson's round: it was finished, so it counts (commit() saves once).
+    if (toLesson && app.lessonRound) commit();
     alive = false;
     if (audioUrl) URL.revokeObjectURL(audioUrl);
   };
