@@ -1055,3 +1055,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | intros and openers for seven perf modules | sonnet | 22 | 2.9 min | 223k | 178 texts; approved after 118 replacements |
 | 2026-12-23 | review of the intros and openers | sonnet | 24 | 5.3 min | 284k | 9 truth or safety findings; many openers gave an answer away; applied |
 | 2026-12-23 | assembler script; perf.data wired with intro, openers and content tests | sonnet | 76 | 30.5 min | 329k | 2560 tests pass; two repairs, then final review |
+| 2026-12-23 | review and takeover of PR 3, smoke test | sonnet | - | - | - | 165 of 165 steps pass; one step repaired |
+| 2026-12-23 | review of the perf.data intro and openers | sonnet | 22 | 4.5 min | 218k | 28 texts rewritten |
