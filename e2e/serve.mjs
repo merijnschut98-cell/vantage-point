@@ -50,7 +50,9 @@ export async function startServer() {
   const fake = (pathname, body) => { fakes.set(pathname, body); };
   // The deck for `keep` only, through the app's own switch (DECK_OFF): for the steps that check the step-by-step
   // flow, which still serves lessons without parts and any module switched off. look.mjs looks at the deck everywhere.
+  // deckOnly(null) puts the deck back everywhere.
   const deckOnly = (keep) => {
+    if (!keep) { fakes.delete('/src/core/reel.js'); return; }
     const off = MODULES.map((m) => m.id).filter((id) => !keep.includes(id));
     const src = fs.readFileSync(path.join(ROOT, 'src/core/reel.js'), 'utf8');
     if (!src.includes('export const DECK_OFF = [];')) throw new Error('reel.js: DECK_OFF not found');

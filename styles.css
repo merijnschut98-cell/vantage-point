@@ -1178,7 +1178,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
    screen while a long card scrolls. A long word breaks rather than push the card wide. */
 .reel-card { padding-bottom: 0; scroll-padding-bottom: 56px; overflow-wrap: anywhere; }
 .reel-card .match-item, .reel-card .order-slot { overflow-wrap: anywhere; min-width: 44px; }
-.reel-card > .reel-row { position: sticky; bottom: 0; flex: none; display: flex; align-items: flex-end; height: 40px; margin: auto -12px 0; background: var(--card); z-index: 1; }
+.reel-card > .reel-row { position: sticky; bottom: 0; flex: none; display: flex; align-items: flex-end; height: 40px; margin: auto -8px 0; background: var(--card); z-index: 1; }
 .reel-card > .reel-row .btn { display: flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; min-height: 44px; margin: -4px 0 0; padding: 0; color: var(--muted); }
 .reel-card > .reel-row .btn[hidden] { display: none; }
 .reel-card > .reel-row .btn .ico { width: 18px; height: 18px; }
@@ -1860,7 +1860,10 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .ch-band { fill: var(--tint); }
 /* A reel card is narrower than a plain card; on the smallest phones a card with a chart has less padding at the sides,
    its Back and Next row with it, so chart text stays 12 px or more. */
-@media (max-width: 349px) { .reel-card:has(.chart) { padding-left: 8px; padding-right: 8px; } }
+@media (max-width: 349px) {
+  .reel-card:has(.chart) { padding-left: 8px; padding-right: 8px; }
+  .reel-x .deck-sheet, .reel-x .reel-card:not(.film-card) { left: 16px; right: 16px; } /* the text in a drawing stays 11 px or more */
+}
 .chart-numbers { margin: 8px auto 0; max-width: 340px; }
 .chart-again { font-weight: 400; } /* the back of a card writes its answer in bold */
 .chart-numbers > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--ink-2); font-size: var(--text-sm); }

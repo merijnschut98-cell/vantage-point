@@ -498,7 +498,7 @@ async function reelEndCheck(page, lang, check) {
 // One card of every kind the deck holds, from a passed lesson: the part's segment, then on until that card is up.
 // Nothing on it may stick out sideways. At the owner's phone widths, 360 light and 412 dark.
 const DECK_CARDS = [
-  { name: 'film', subject: 'eng', moduleId: 'eng.quality', lessonId: 'eng.quality.variation', part: 4, card: '.film-card', has: '.figure-wrap' },
+  { name: 'film', subject: 'eng', moduleId: 'eng.quality', lessonId: 'eng.quality.variation', part: 4, card: '.film-card', has: '.film-stage' },
   { name: 'figure', subject: 'eng', moduleId: 'eng.quality', lessonId: 'eng.quality.capability', part: 5, card: '.example-card', has: '.figure-wrap' },
   { name: 'chart', subject: 'perf', moduleId: 'perf.data', lessonId: 'perf.data.summary', part: 1, card: '.teach-card', has: '.chart-svg' },
   { name: 'voice', subject: 'speak', moduleId: 'speak.voice', lessonId: 'speak.voice.pace', part: 3, card: '.voice-card', has: '.voice-part' },
@@ -625,11 +625,12 @@ async function settingsCheck(page, lang, check) {
 const PHONE_CHECKS = [
   { name: 'settings text 150%', run: settingsCheck },
   ...PICTURE_LESSONS.map((l) => ({ name: `picture-text ${l.lessonId} (${l.kinds.join(', ')})`, run: (page, lang, check) => pictureCheck(page, l, lang, check) })),
-  { name: 'end-at-top pm.land.savings', run: endCheck },
+  { name: 'end-at-top pm.land.savings (step by step)', run: endCheck, deckOnly: [MODULE] }, // that flow is what a module switched off gets
   { name: `end-at-top ${LESSON} (reel)`, run: reelEndCheck },
 ];
 
-async function phoneCheck(browser, server, lang, { name, run: body }) {
+async function phoneCheck(browser, server, lang, { name, run: body, deckOnly = null }) {
+  server.deckOnly(deckOnly);
   const tag = `${name} 320x640 ${lang}`;
   const errors = [];
   const check = (ok, msg) => { if (!ok) errors.push(`${tag}: ${msg}`); };
@@ -675,6 +676,7 @@ for (const lang of ['nl', 'en']) for (const one of PHONE_CHECKS) {
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
   all.push(...r.errors);
 }
+server.deckOnly(null);
 // The deck's cards, all at once: each is its own context and takes a few seconds.
 for (const r of await Promise.all(DECK_CARDS.flatMap((c) => [{ w: 360, h: 740, scheme: 'light' }, { w: 412, h: 820, scheme: 'dark' }].map((v) => runDeck(browser, server, out, c, v))))) {
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
