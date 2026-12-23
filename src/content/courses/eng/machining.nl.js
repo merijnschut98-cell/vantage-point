@@ -716,6 +716,7 @@ export default {
         },
         {
           q: 'Welk gereedschap gebruik je om de grote bovenkant van een blok in een paar banen vlak te maken?',
+          hint: 'Welke frees is breed gemaakt om in weinig banen veel oppervlak te nemen?',
           options: ['Een ruimer', 'Een vlakfrees', 'Een tap', 'Een draaibeitel'],
           answer: 'Een vlakfrees',
           why: 'Een vlakfrees is een brede schijf met wisselplaten rondom, gemaakt om vlakken te frezen.',
@@ -1077,6 +1078,7 @@ export default {
       pre: [
         {
           q: 'Een blok moet aan vijf kanten bewerkt worden. Op een drieassige machine bereikt de frees alleen de bovenkant. Hoe vaak moet het blok dan minstens omgespannen worden?',
+          hint: 'Tel de vlakken die bewerkt moeten worden en bedenk hoeveel er in de eerste opspanning al klaar zijn.',
           options: ['Niet één keer', 'Eén keer', 'Vier keer', 'Twee keer'],
           answer: 'Vier keer',
           why: 'Vijf kanten, en per opspanning is er één bereikbaar: de eerste opspanning plus vier keer omspannen.',
@@ -3418,6 +3420,7 @@ export default {
         },
         {
           q: 'De hal warmt 10 °C op. Wat groeit meer, een aluminium blok of een stalen blok van dezelfde afmeting?',
+          hint: 'Gelijke maat en gelijke opwarming: dan telt alleen het materiaal. Wat weet je van de uitzetting van beide metalen?',
           options: ['Het aluminium blok, want aluminium zet ongeveer twee keer zo veel uit', 'Het stalen blok, want staal is het zwaardere metaal', 'Beide groeien evenveel, want ze hebben dezelfde afmeting', 'Geen van beide groeit, want warmte verandert hooguit het oppervlak'],
           answer: 'Het aluminium blok, want aluminium zet ongeveer twee keer zo veel uit',
           why: 'Per graad zet aluminium ongeveer twee keer zo veel uit als staal. Dezelfde temperatuurstijging verschuift de maat van een aluminium stuk dus ongeveer twee keer zo ver.',

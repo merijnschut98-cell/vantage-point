@@ -716,6 +716,7 @@ export default {
         },
         {
           q: 'Which tool do you use to make the large top face of a block flat in a few passes?',
+          hint: 'Which cutter is made wide, to take a lot of surface in few passes?',
           options: ['A reamer', 'A face mill', 'A tap', 'A lathe tool'],
           answer: 'A face mill',
           why: 'A face mill is a wide disc with inserts all around, made for milling flat faces.',
@@ -1077,6 +1078,7 @@ export default {
       pre: [
         {
           q: 'A block must be machined on five sides. On a three-axis machine the cutter only reaches the top. How many times must the block be re-clamped at least?',
+          hint: 'Count the faces that need work, and think how many are already done in the first clamping.',
           options: ['Not even once', 'Once', 'Four times', 'Twice'],
           answer: 'Four times',
           why: 'Five sides, and each setup reaches one of them: the first setup plus four re-clamps.',
@@ -2018,7 +2020,7 @@ export default {
           id: 'words',
           title: 'Words and blocks',
           teach: [
-            'A program is a list of lines; each line is called a program block, or block for short. The control reads them from top to bottom, one block at a time. A block starts with a line number (N10, N20) and holds a few words: a letter plus a number.\n\nG-words say how to move, X, Y and Z say where to. F is the feed (in mm/min on a mill), S the spindle speed in rpm, T the tool number.',
+            'A program is a list of lines; each line is called a block. The control reads them from top to bottom, one block at a time. A block starts with a line number (N10, N20) and holds a few words: a letter plus a number.\n\nG-words say how to move, X, Y and Z say where to. F is the feed (in mm/min on a mill), S the spindle speed in rpm, T the tool number.',
           ],
           why: [
             'The control reads each line from top to bottom. Each word is a letter that says what it is and a number that gives the value, so F640 says that the feed is 640.',
@@ -2151,7 +2153,7 @@ export default {
       },
       sayIt: 'Explain to a new planner in 60 seconds how to read a line of G-code, and why one line can mean more than it says.',
       terms: [
-        { term: 'Program block', def: 'One line of a CNC program, read and carried out as one step.' },
+        { term: 'Block', def: 'One line of a CNC program, read and carried out as one step. Elsewhere also a solid piece of material.' },
         { term: 'Modal', def: 'A code that stays active on the following lines until another code of its group replaces it.' },
         { term: 'Absolute programming', def: 'G90: coordinates are measured from the zero point.' },
         { term: 'Incremental programming', def: 'G91: coordinates are distances from the current position.' },
@@ -3418,6 +3420,7 @@ export default {
         },
         {
           q: 'The shop warms up by 10 °C. Which grows more, an aluminium block or a steel block of the same size?',
+          hint: 'Same size and same warming, so only the material counts. What do you know about how much each metal expands?',
           options: ['The aluminium block, since aluminium expands about twice as much', 'The steel block, since steel is the heavier metal', 'Both grow the same, since they have the same size', 'Neither grows, since heat changes just the surface'],
           answer: 'The aluminium block, since aluminium expands about twice as much',
           why: 'For each degree, aluminium expands about twice as much as steel. The same temperature change therefore moves an aluminium part’s size about twice as far.',
