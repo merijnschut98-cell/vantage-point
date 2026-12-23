@@ -4,16 +4,16 @@ One primer per Gemini chat, then one short request per picture. The primer fixes
 
 ## Where you are (update after every batch)
 
-**Next time, start here:** open a new Gemini chat, paste the Primer below (with `wolf-sit.png` attached), wait for "Ready", paste the scene line from "Lesson paintings", then send **Scene – eng.quality.controlplan**, then **Scene – eng.quality.eightd**. After that, continue with eng.process.
+**Next time, start here:** open a new Gemini chat, paste the Primer below (with `wolf-sit.png` attached), wait for "Ready", paste the scene line from "Lesson paintings", then send **Scene – eng.process.buffers**, then **Scene – eng.process.debottleneck**. After that, continue with eng.spc.
 
 | Batch | Status |
 |---|---|
 | Ken poses: cheer, think, howl, peek, rest | done 21 Dec, in `brand/ken/` |
 | Scenes eng.gridbasics: 16 of 16 | done 21 Dec, in `brand/scenes/` (sources in `docs/superpowers/specs/look-and-feel/scenes/`) |
 | Scenes eng.flow: 16 of 16 | done 21 Dec |
-| Scenes eng.quality: 14 of 16 (tolerance to fmea) | done 21 Dec |
-| Scenes eng.quality.controlplan, eng.quality.eightd | **next** (Gemini limit reached 21 Dec) |
-| Scenes eng.process (16) | prompts ready, not started |
+| Scenes eng.quality: 16 of 16 | done 23 Dec |
+| Scenes eng.process: 14 of 16 | done 23 Dec |
+| Scenes eng.process.buffers, eng.process.debottleneck | **next** |
 | Scenes eng.spc (16) | prompts ready, not started |
 | Scenes eng.reliability (16) | prompts ready, not started |
 | Read-card pictures (4 one-offs, below) | prompts ready, not started |
@@ -121,8 +121,8 @@ Check: as above.
 | spcpractice (done) | Rows of freshly cast aluminium parts cooling on a rack, a sample tray with a few parts pulled out. |
 | nonconform (done) | A corner of a factory hall fenced off with wire mesh and red tape, a pallet of rejected parts behind it. |
 | fmea (done) | A half-assembled wheel hub on a test bench with a cutaway section showing the bearing, a red felt marker beside it. |
-| **controlplan (next)** | A measuring fixture beside a machine with a steel shaft clamped in it, a stack of empty sample bags on the table. |
-| eightd | A cracked steel bracket broken in two on a workbench, a magnifying glass lying next to it, raking light. |
+| controlplan (done) | A measuring fixture beside a machine with a steel shaft clamped in it, a stack of empty sample bags on the table. |
+| eightd (done) | A cracked steel bracket broken in two on a workbench, a magnifying glass lying next to it, raking light. |
 
 Check: as above.
 
@@ -130,22 +130,22 @@ Check: as above.
 
 | Lesson | Request |
 |---|---|
-| types | A row of large stainless steel batch vessels with manways and a catwalk in a bright process hall. |
-| diagrams | A chemical plant seen from a low hill: pipe racks, tanks and a stack in morning haze. |
-| buffers | Two large cylindrical storage tanks standing between a process building and a pipe rack. |
-| continuous | A stainless steel pipe with a glass sight section where creamy white liquid meets a pink liquid. |
-| variables | A close view of a pump skid with a pressure gauge dial, a thermometer well and a small flow meter on the pipe, no readable markings. |
-| loops | A pneumatic control valve on a pipe in the foreground, the pipe running far away to a sensor in the distance. |
-| strategies | Two feed pipes, one tinted red and one white, merging into a mixing tee with a small valve on each. |
-| variability | A filling spout above an open paper sack on a scale, grain heaped slightly above the rim and spilling over. |
-| mass | A truck weighbridge with a tanker lorry standing on it, a small weighing cabin beside it. |
-| energy | A tall evaporator column at a food plant with a plume of white steam rising from its vent stack. |
-| blending | A large blending tank with an agitator motor on top and a recycle pipe looping from its outlet back to its inlet. |
-| pinch | A bundle of heat exchanger tubes pulled out of its shell and lying on the grass beside a plant. |
-| batch | A tall stainless steel tank on legs with a bottom discharge valve above a row of waiting barrels. |
-| scaleup | A small glass laboratory flask on a bench in the foreground, a huge stainless steel tank looming in the soft background. |
-| scheduling | A cleaned, empty mixing tank with its hatch open and a hose lying on a wet floor beside it. |
-| debottleneck | A pipe rack where one pipe narrows to a much smaller diameter between two wide sections, utility lines alongside. |
+| types (done) | A row of large stainless steel batch vessels with manways and a catwalk in a bright process hall. |
+| diagrams (done) | A chemical plant seen from a low hill: pipe racks, tanks and a stack in morning haze. |
+| **buffers (next)** | Two large cylindrical storage tanks standing between a process building and a pipe rack. |
+| continuous (done) | A stainless steel pipe with a glass sight section where creamy white liquid meets a pink liquid. |
+| variables (done) | A close view of a pump skid with a pressure gauge dial, a thermometer well and a small flow meter on the pipe, no readable markings. |
+| loops (done) | A pneumatic control valve on a pipe in the foreground, the pipe running far away to a sensor in the distance. |
+| strategies (done) | Two feed pipes, one tinted red and one white, merging into a mixing tee with a small valve on each. |
+| variability (done) | A filling spout above an open paper sack on a scale, grain heaped slightly above the rim and spilling over. |
+| mass (done) | A truck weighbridge with a tanker lorry standing on it, a small weighing cabin beside it. |
+| energy (done) | A tall evaporator column at a food plant with a plume of white steam rising from its vent stack. |
+| blending (done) | A large blending tank with an agitator motor on top and a recycle pipe looping from its outlet back to its inlet. |
+| pinch (done) | A bundle of heat exchanger tubes pulled out of its shell and lying on the grass beside a plant. |
+| batch (done) | A tall stainless steel tank on legs with a bottom discharge valve above a row of waiting barrels. |
+| scaleup (done) | A small glass laboratory flask on a bench in the foreground, a huge stainless steel tank looming in the soft background. |
+| scheduling (done) | A cleaned, empty mixing tank with its hatch open and a hose lying on a wet floor beside it. |
+| **debottleneck (next)** | A pipe rack where one pipe narrows to a much smaller diameter between two wide sections, utility lines alongside. |
 
 Check: as above.
 
