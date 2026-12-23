@@ -290,6 +290,7 @@ export function filmStep(app, lesson, level, { text, onSeen = () => {} } = {}) {
   const theme = figureTheme(app.state.settings.theme, typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches);
   const src = filmSrc(film.id, theme, lang, { level, scene: film.scene, muted: mutedPref.read() });
   Promise.all([loadManifest(), loadText(src.slice(0, src.indexOf('?')))]).then(([manifest, html]) => {
+    if (!box.isConnected) return; // closed or left while it loaded: a film opened since keeps playing
     const data = filmDataOf(html);
     const script = readAlong(data, lang);
     if (script.length) {

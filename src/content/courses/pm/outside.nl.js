@@ -609,7 +609,7 @@ export default {
       "recall": [
         {
           "q": "Wat staat in de vertrouwensformule van Maister, Green en Galford onder de streep, en deelt al het andere?",
-          "hint": "Drie dingen bouwen vertrouwen op, één ding deelt het weg. Wat zou dat laatste kunnen zijn?",
+          "hint": "Denk aan een adviseur die je niet vertrouwde, al kende die zijn vak.",
           "options": [
             "Geloofwaardigheid, wat je zegt en weet",
             "Eigenbelang, je aandacht voor jezelf",
@@ -1364,7 +1364,7 @@ export default {
       "recall": [
         {
           "q": "Wat gebeurt er in een premortem?",
-          "hint": "Pre betekent vooraf. Wat stelt een team zich dan voor, en op welk moment?",
+          "hint": "Vergelijk met een post-mortem: wat verandert er als je zo’n sessie in de tijd verschuift?",
           "options": [
             "Het team bespreekt na afloop wat er misging",
             "De leverancier loopt zijn testresultaten met het team door",
@@ -1387,7 +1387,7 @@ export default {
         },
         {
           "q": "Wat is het sterkste bewijs dat een scanner aan de lijn werkt?",
-          "hint": "Vergelijk wat iemand denkt met wat je zelf kunt zien gebeuren.",
+          "hint": "Vraag bij elk geval wat er precies geprobeerd is, en waar.",
           "options": [
             "“Ik weet vrij zeker dat hij werkt; het is een standaardscanner”",
             "“Bij een andere klant werkte hij vorig jaar prima”",
@@ -1399,7 +1399,7 @@ export default {
         },
         {
           "q": "Wat is een single point of failure?",
-          "hint": "Vraag je af wat er gebeurt als morgen precies dat ene wegvalt.",
+          "hint": "Bedenk waarom een passagiersvliegtuig meer dan één motor heeft.",
           "options": [
             "Het risico met de hoogste score op het risicoregister van het project",
             "Een risico zonder eigenaar of beheersmaatregel",
@@ -1894,7 +1894,7 @@ export default {
         },
         {
           "q": "Je wilt zeker weten dat je een expert goed begrepen hebt voordat je het aan de sponsor vertelt. Wat doe je bij terugvertellen?",
-          "hint": "Hoe merk je dat je iets verkeerd hebt begrepen, als alleen de expert praat?",
+          "hint": "Kijk naar de twee woorden: wat gaat er terug, en naar wie?",
           "options": [
             "Het verslag van het overleg ter controle en goedkeuring naar de expert sturen",
             "De expert de basis van projectmanagement uitleggen",
@@ -2129,7 +2129,7 @@ export default {
         },
         {
           "q": "Wat is het vier-ogenprincipe?",
-          "hint": "Tel de ogen: hoeveel mensen zijn dat, en wat doet de tweede?",
+          "hint": "De naam telt lichaamsdelen. Vertaal dat naar mensen en hun taken.",
           "options": [
             "Belangrijk werk wordt gecontroleerd door een tweede bevoegde persoon",
             "Kritische onderdelen worden bij twee leveranciers gekocht",
@@ -2388,7 +2388,7 @@ export default {
         },
         {
           "q": "Wie hoort de gewichten in een gewogen score vast te stellen?",
-          "hint": "Een gewicht zegt wat zwaarder telt voor het bedrijf. Wie mag die keuze maken?",
+          "hint": "Bedenk wie ermee moet leven als prijs zwaarder gaat tellen dan kwaliteit.",
           "options": [
             "De meest senior expert, die weet wat technisch telt",
             "De sponsor, want de gewichten zijn een zakelijke keuze",
@@ -2615,7 +2615,7 @@ export default {
       "recall": [
         {
           "q": "Een expert springt de hele dag tussen drie projecten. Wat wordt met contextwisseling bedoeld?",
-          "hint": "Denk aan wat de expert elke keer moet doen voor hij weer verder kan.",
+          "hint": "Context is wat je in je hoofd moet hebben voor je aan de slag kunt. Bij welke opties bouw je dat opnieuw op?",
           "options": [
             "Halverwege een project van leverancier wisselen",
             "De scope veranderen nadat de planning met de sponsor is afgesproken",
@@ -2880,7 +2880,7 @@ export default {
         },
         {
           "q": "Je leest in een rapport van een leverancier het woord “watermeloenstatus”. Wat bedoelt de schrijver daarmee?",
-          "hint": "Denk aan de vrucht zelf: welke kleur zie je buiten, en welke binnen?",
+          "hint": "Vertaal de vrucht naar een rapport: wat zie je eerst, en wat na het doorsnijden?",
           "options": [
             "Een project dat rood is maar langzaam groen wordt",
             "Een status die aan het eind van de maand wordt bijgewerkt",
@@ -3117,7 +3117,7 @@ export default {
       "recall": [
         {
           "q": "Waarom is percentage gereed buiten je vak een zwakke maat?",
-          "hint": "Wie bepaalt dat percentage, en hoe zou jij dat kunnen nakijken?",
+          "hint": "Stel dat een leverancier zegt dat een onderdeel voor 70% klaar is. Wat zou je dan willen vragen?",
           "options": [
             "Het is te grof om er een besluit op te baseren",
             "Een percentage zegt niets over de kosten",
@@ -3618,7 +3618,7 @@ export default {
       "recall": [
         {
           "q": "Je schrijft een update voor een senior manager. Wat zegt het piramideprincipe daarover?",
-          "hint": "Een drukke manager leest misschien alleen de eerste regel. Wat moet daar staan?",
+          "hint": "Bedenk hoe een drukke manager leest, en wat die met je update moet doen.",
           "options": [
             "Begin met de achtergrond en bouw op naar de conclusie",
             "Vertel senior mensen het pas als laatste, als al het detail rond is",
@@ -3879,7 +3879,7 @@ export default {
         },
         {
           "q": "Je bouwt een begrippenlijst op in een nieuw vakgebied. Wat hoort er in een regel van je lijst?",
-          "hint": "Over twee weken lees je de regel terug. Wat heb je nodig om het woord weer te snappen en te gebruiken?",
+          "hint": "Denk aan een woord dat je opzocht en toch vergat. Wat ontbrak er?",
           "options": [
             "De term, zodat de lijst kort blijft",
             "De term, een betekenis in één regel en een voorbeeld",

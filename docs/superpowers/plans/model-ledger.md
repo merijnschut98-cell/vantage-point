@@ -1062,3 +1062,37 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | term meanings in 19 live Projects modules | sonnet | - | - | - | about 8,800 places read; 170 hints, 50 sentences, 20 definitions; in review |
 | 2026-12-23 | final review of release R1 (perf.data) | opus | 95 | 22.7 min | 295k | release after small fixes, applied; rollback tried |
 | 2026-12-23 | review of the term repairs in Projects | sonnet | - | - | - | 36 hints still gave the answer; about 50 replacements applied |
+| 2026-12-23 | funnel plot in the chart code | sonnet | 33 | 8.3 min | 202k | 123 charts unchanged |
+| 2026-12-23 | review of the funnel plot | opus | - | - | - | five code fixes, two text fixes, applied |
+| 2026-12-23 | wire perf.kpis, wave 1 with moved lessons | sonnet | - | - | - | 2592 tests pass; in opus review |
+| 2026-12-23 | review of wave 1 (perf.kpis, moved lessons) | opus | 55 | 18 min | 118k | 2000 simulated sync histories, no loss; text fixes applied |
+| 2026-12-23 | wire perf.goals, wave 2 | sonnet | - | - | - | 2597 tests pass; in opus review |
+| 2026-12-23 | review of wave 2 (perf.goals) | opus | 69 | 20.6 min | 147k | 2100 simulated histories, no loss; low findings applied |
+| 2026-12-23 | two Dutch legal points (bill 35.592, AP on illness) | haiku | 14 | 1.0 min | 101k | bill last seen pending; AP site closed to fetching |
+| 2026-12-23 | English read of perf.data, kpis, goals | sonnet | 36 | 14.4 min | 136k | no truth errors; 84 replacements applied |
+| 2026-12-23 | prepare drafts of waves 4 to 7 | sonnet | 52 | 25.1 min | 255k | 5 commits; in review |
+| 2026-12-23 | term check Engineering group 1 (7 modules) | sonnet | 65 | 27.6 min | 114k | 120 hints, 12 definitions, 17 sentences; in review |
+| 2026-12-23 | term check Engineering group 4 (7 modules) | sonnet | - | - | - | 98 hints, 7 definitions, about 12 sentences; in review |
+| 2026-12-23 | bullet graph and second axis | sonnet | 31 | 29.8 min | 202k | 125 existing charts unchanged; in opus review |
+| 2026-12-23 | term check Engineering group 3 (7 modules) | sonnet | 49 | 32.6 min | 362k | about 113 hints, 15 terms; in review |
+| 2026-12-23 | term check Engineering group 2 (6 modules) | sonnet | - | - | - | 99 hints, about 15 terms; in review |
+| 2026-12-23 | review of term group 1 | sonnet | 32 | 10.1 min | 229k | 39 of 120 hints still gave the answer; 86 replacements |
+| 2026-12-23 | review of bullet graph and second axis | opus | 30 | 10.3 min | 207k | 2 medium, 5 low; diff applied |
+| 2026-12-23 | queue of small app faults | sonnet | 72 | 40.0 min | 288k | 5 of 6 repaired, 1 not reproduced; in opus review |
+| 2026-12-23 | review of term group 4 | sonnet | - | - | - | 49 of 98 hints gave the answer; 102 replacements |
+| 2026-12-23 | review of term group 2 | sonnet | 28 | 8.1 min | 221k | 56 of 99 hints replaced |
+| 2026-12-23 | review of term group 3 | sonnet | - | - | - | 63 of 114 hinted questions replaced |
+| 2026-12-23 | 96 painting requests (4 perf modules, maintenance, safety) | sonnet | 9 | 2.6 min | 137k | two rewritten by the integrator |
+| 2026-12-23 | review of the drafts of waves 4 to 7 | sonnet | 52 | 31.4 min | 284k | 16 pairs applied: chairing, action line, one list |
+| 2026-12-23 | wire wave 3, perf.variation | sonnet | 114 | 70.3 min | 366k | approved after one sentence and 5 pairs |
+| 2026-12-23 | review of wave 3 | opus | 73 | 25.1 min | 152k | approve; 1400 simulated histories, no loss |
+| 2026-12-23 | review of the app faults (ui-queue) | opus | - | - | - | merge with repair; lesson end opened scrolled down |
+| 2026-12-23 | hints and "steer on" in Projects | sonnet | 28 | 11.1 min | 256k | 164 of 345 hints replaced, in review |
+| 2026-12-23 | review of the hints in Projects | sonnet | 19 | 4.5 min | 208k | 26 of 164 replaced again, 8 sentences; with the hint rules in the brief 16 percent failed, before that about half |
+| 2026-12-23 | wire wave 4, perf.dashboards | sonnet | 89 | 50.7 min | 155k | 2717 pass, smoke 112 of 112; in review |
+| 2026-12-23 | "this lesson has grown" line | sonnet | - | - | - | 2627 pass; in opus review |
+| 2026-12-23 | review of wave 4 | opus | - | - | - | approve; three low findings, 1400 histories, no loss |
+| 2026-12-23 | wire wave 5, perf.rhythm | sonnet | 90 | 22.3 min | 352k | 2724 pass, smoke 112, rollback dry run green; in review |
+| 2026-12-23 | review of the grown-lesson line | opus | - | - | - | approve with one line per topic; 24,810 readings, no false alarm |
+| 2026-12-23 | review of wave 5 | opus | - | - | - | approve; five low findings, 1400 histories, no loss; land as a merge commit |
+| 2026-12-23 | wire wave 6, perf.behaviour | sonnet | 82 | 31.3 min | 335k | 2729 pass, smoke 112, rollback dry run green; in review |

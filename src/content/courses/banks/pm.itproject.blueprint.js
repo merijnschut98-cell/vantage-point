@@ -78,7 +78,7 @@ export default {
       ),
       4: L(
         ['Hypercare sturen op wat echt draait: meldingen sorteren op prioriteit en de beste mensen van de partner via het contract behouden.'],
-        ['Steer hypercare on what really runs: sort reports by priority, and keep the partner’s best people through the contract.'],
+        ['Steer hypercare by what really runs: sort reports by priority, and keep the partner’s best people through the contract.'],
         ['Dalende tickets zien als bewijs dat een specialist niet meer nodig is', 'Een overdracht op papier zien als vervanging van de persoon', 'Een korting op de slotbetaling zien als compensatie', 'Meldingen op volgorde van binnenkomst of van lawaai behandelen in plaats van op prioriteit'],
         ['Seeing falling tickets as proof that a specialist is no longer needed', 'Seeing a paper handover as a replacement for the person', 'Seeing a discount on the final payment as compensation', 'Handling reports in order of arrival or noise instead of priority'],
       ),

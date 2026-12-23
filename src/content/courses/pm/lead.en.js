@@ -395,7 +395,7 @@ export default {
         },
         {
           q: 'Which check separates persuasion from manipulation?',
-          hint: 'Speed and past success say nothing about fairness. What does?',
+          hint: 'Try each check on a message that works but tricks people. Which one would catch it?',
           options: [
             'Is it true, and would they agree if they knew what you were doing?',
             'Does it get a yes faster than an argument based on data would?',
@@ -622,7 +622,7 @@ export default {
       recall: [
         {
           q: 'You want two hours from a planner who does not work for you. In influence without authority, what is your “currency”?',
-          hint: 'You can only trade something the other person wants. Whose wishes count then?',
+          hint: 'For each option, ask why a planner with a full week would say yes.',
           options: [
             'The formal right to ask them, through your role in the project',
             'Something they value that you can offer',
@@ -656,7 +656,7 @@ export default {
         },
         {
           q: 'You’re the youngest in the room. What builds credibility fastest?',
-          hint: 'As the youngest you have no years to point to. What can someone check for themselves?',
+          hint: 'Think of someone you came to trust quickly. What did you notice about them?',
           options: [
             'Precise numbers and doing what you said, when you said it',
             'Mentioning the big-name clients your firm has worked for',
@@ -875,7 +875,7 @@ export default {
       recall: [
         {
           q: 'You want to know who really carries weight in a change. What does the advice network show you?',
-          hint: 'An org chart shows who is the boss. What does asking for advice show?',
+          hint: 'Think about what you would have to ask people in order to draw this network.',
           options: [
             'Who formally reports to whom, as drawn on the org chart',
             'Whom people actually go to for help with their work',
@@ -898,7 +898,7 @@ export default {
         },
         {
           q: 'Why build a coalition instead of relying on one strong sponsor?',
-          hint: 'Think of a table with one leg.',
+          hint: 'Imagine the project a year from now. What around it could be different?',
           options: [
             'So the change doesn’t depend on one person who may move or lose interest',
             'Because sponsors are usually not allowed to back a project alone',
@@ -1374,7 +1374,7 @@ export default {
       recall: [
         {
           q: 'What are the two axes of Radical Candor?',
-          hint: 'Think of someone you could take hard feedback from. What did they do that made you accept it?',
+          hint: 'An axis is something you can have more or less of. Which two make or break feedback?',
           options: [
             'How quickly and how often you give feedback',
             'Care personally and challenge directly',
@@ -2129,7 +2129,7 @@ export default {
       recall: [
         {
           q: 'What is the difference between reflecting and paraphrasing?',
-          hint: '“Paraphrase” contains “phrase”. Start there.',
+          hint: 'A colleague says, upset, that the plan has failed. What different things could you respond to?',
           options: [
             'Reflecting is for the content, paraphrasing for the feeling',
             'Reflecting is a question, paraphrasing is a statement',
@@ -2377,7 +2377,7 @@ export default {
       recall: [
         {
           q: 'What is a target condition?',
-          hint: 'A goal says what you want to reach. What does a condition describe?',
+          hint: 'Compare it with a goal: what could you see with your own eyes once you are there?',
           options: [
             'The long-term challenge the board sets for the plant for the next three years',
             'How the process should work at a date not far off, described concretely',
@@ -2671,7 +2671,7 @@ export default {
         },
         {
           q: 'In a plant you want the coaches to improve too. What does a second coach do for that?',
-          hint: 'A coach learns too. What must someone watch to be able to help them?',
+          hint: 'Think of how a driving instructor gets better at teaching.',
           options: [
             'Watches the coaching cycle and coaches the coach afterwards, in private',
             'Takes over the coaching cycles when the first coach is on holiday',
@@ -2724,7 +2724,7 @@ export default {
         {
           kind: 'mc',
           q: 'A beginner is given a starter kata with a fixed format for the experiment record. Why do they follow it strictly at first?',
-          hint: 'Think of learning a sport: why copy the basic movement exactly at first?',
+          hint: 'Think about what a beginner cannot yet judge.',
           options: [
             'The core gets practised before anything is adapted',
             'Following strictly stops the learner from deviating',

@@ -139,6 +139,7 @@ export default {
         },
         {
           q: 'Een collega vraagt waarom het net wisselstroom gebruikt, terwijl zonnepanelen gelijkstroom maken. Wat is de kern van je antwoord?',
+          hint: 'Denk aan de lange weg van een windpark naar je stopcontact. Wat maakt het mogelijk veel vermogen met weinig verlies te vervoeren?',
           options: [
             'Een transformator kan wisselspanning omhoog en omlaag zetten',
             'Wisselstroom is veiliger om aan te raken dan gelijkstroom, dus kies je die in huis',
@@ -176,6 +177,7 @@ export default {
         },
         {
           q: 'Een buurman zegt: “Mijn warmtepomp gebruikt 6 kW per jaar.” Wat is de beste manier om dat recht te zetten?',
+          hint: 'Vergelijk met een auto: snelheid is iets anders dan de afstand die je in een jaar rijdt. Wat is hier wat?',
           kind: 'best',
           options: [
             'Zeg het liever in ampère, want dat ziet de zekering',
@@ -342,6 +344,7 @@ export default {
         },
         {
           q: 'Wat beschrijft gelijktijdigheid?',
+          hint: 'Een planner kent de piek van elk huis apart. Waarom mag hij die voor één kabel niet zomaar optellen?',
           options: [
             'Hoeveel woningen in een straat zonnepanelen op het dak hebben',
             'Welk deel van de maximale belasting op hetzelfde moment optreedt',
@@ -364,6 +367,7 @@ export default {
         },
         {
           q: 'Een bewoner klaagt dat zijn omvormer op zonnige dagen steeds afschakelt. Wat is een waarschijnlijke oorzaak?',
+          hint: 'Op een zonnige middag sturen veel daken tegelijk stroom de straat in. Wat verandert daardoor op de kabel?',
           options: [
             'De spanning aan het eind van de LS-kabel komt boven de grens',
             'De slimme meter in de meterkast is kapot en schakelt hem af',
@@ -1015,7 +1019,7 @@ export default {
             'Ze worden twee keer zo groot, want de spanning wordt twee keer zo hoog',
           ],
           answer: 'Ze worden zo’n vier keer zo klein, want het verlies gaat kwadratisch',
-          hint: 'Dubbele spanning halveert de stroom, en verliezen gaan met het kwadraat van de stroom.',
+          hint: 'Doe het in twee stappen: eerst wat de stroom doet bij hetzelfde vermogen, dan hoe de warmte in een kabel van de stroom afhangt.',
           why: 'Dubbele spanning halveert de stroom, en de warmte die in een kabel verloren gaat groeit met het kwadraat van de stroom. De verliezen worden dus ongeveer vier keer zo klein, niet twee keer.',
         },
         {
@@ -1217,6 +1221,7 @@ export default {
         },
         {
           q: 'Een monteur opent het netstation in een woonstraat. Wat verwacht hij daarin te vinden?',
+          hint: 'Volg de stroom: hij komt op middenspanning binnen en moet naar de huizen. Wat is daarvoor nodig, aan elke kant?',
           options: ['Een 150/10 kV-transformator met een rail voor hoogspanning', 'Een kleine centrale die de straat zelf van stroom voorziet', 'Een MS-installatie, een 10 kV/400 V-trafo en LS-zekeringen', 'Een rij meters van de woningen, zonder transformator'],
           answer: 'Een MS-installatie, een 10 kV/400 V-trafo en LS-zekeringen',
           why: 'Het netstation zet MS om naar LS en verdeelt dat over de straatkabels.',
@@ -1396,7 +1401,7 @@ export default {
           q: 'Een energieleverancier heeft aan TenneT opgegeven dat zijn klanten morgen samen 500 MWh gebruiken. Het wordt 560 MWh. Wat gebeurt er?',
           options: ['Niets, want de frequentie vangt het verschil vanzelf op', 'De regionale netbeheerder koopt het verschil in en rekent het later door', 'De klanten van de leverancier krijgen die dag minder stroom', 'De leverancier betaalt voor de afwijking: de onbalansprijs'],
           answer: 'De leverancier betaalt voor de afwijking: de onbalansprijs',
-          hint: 'Wie van zijn eigen programma afwijkt, draagt de kosten van het bijspringen.',
+          hint: 'Het net moet elk moment in balans zijn, dus die extra 60 MWh komt ergens vandaan. Bedenk wat een opgegeven getal waard is.',
           why: 'Een leverancier is vaak de balanceringsverantwoordelijke (BRP). Afwijken van het opgegeven programma is onbalans, en de BRP betaalt de onbalansprijs. Het verschil wordt wel opgevangen, maar met reserves die geld kosten, en dat betaalt de BRP.',
         },
         {

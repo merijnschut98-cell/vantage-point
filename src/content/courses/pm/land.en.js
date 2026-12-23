@@ -300,7 +300,7 @@ export default {
         },
         {
           q: 'A sheet at the station gives the steps in order, but no pace or stock rule yet. Which three elements belong together in standardised work, according to the Lean Enterprise Institute?',
-          hint: 'Look at which of the three elements are missing from the sheet, and what you still have then.',
+          hint: 'The question says what the sheet has and what it lacks. Start from those three things.',
           options: [
             'Takt time, work sequence and standard work-in-process',
             'Cycle time, work instruction and standard work-in-process',
@@ -687,7 +687,7 @@ export default {
       recall: [
         {
           q: 'A project brought the changeover time from 40 to 30 minutes with PDCA. Three months later it is back at 38, because shifts fall back on their own way. Which step was skipped after the improvement?',
-          hint: 'The improvement has been reached. Which of the two cycles makes sure it stays?',
+          hint: 'Look at those three months: what was there for the shifts to fall back on?',
           options: [
             'PDCA once more, now with a sharper target for the changeover time',
             'A new baseline and a new project plan for the line',
@@ -1892,7 +1892,7 @@ export default {
         ],
         pushback: {
           lines: [
-            '“I steer on the numbers. I get them in my mail every morning. Why would I go to the floor for that?”',
+            '“I steer by the numbers. I get them in my mail every morning. Why would I go to the floor for that?”',
             '“If I stand there, the team leaders will feel checked on.”',
           ],
           model: '“The numbers tell you what went wrong yesterday, not why. On the floor you see the why, and the team leaders see that it matters to you. They feel checked on if you come to find faults. If you come to ask what holds them back and fix some of it, they’ll start waiting for you.”',
@@ -2012,7 +2012,7 @@ export default {
         },
         {
           q: 'The team reports a material problem, but there is no agreement on when something must go up. What makes an escalation rule complete?',
-          hint: 'The team cannot solve it itself. What must have been agreed beforehand?',
+          hint: 'Picture a team member at the line with a shortage. What does that person need from the rule?',
           options: [
             'A list of the managers per tier and their deputies in case of absence',
             'When it goes up, and that the answer is on the team board the next day',
@@ -2652,7 +2652,7 @@ export default {
       pre: [
         {
           q: 'The project nearly reached its goal and the client is satisfied. The sponsor wants to close without a review. What still belongs to it according to hansei?',
-          hint: 'Almost succeeding is information too. What would you yourself do with it next time?',
+          hint: 'Ask what each option leaves the team with for its next project.',
           options: [
             'Nothing more, because reflecting is for projects that failed',
             'Honestly looking at what could have been better, even if it went well',
@@ -2907,7 +2907,7 @@ export default {
       recall: [
         {
           q: 'Region South wants to take over the readiness check from North. The planner says: “Then we simply send their sheet.” What do Lean people mean by “copy and improve”?',
-          hint: 'The other region works a bit differently. What do you take along: the solution or the thinking?',
+          hint: 'Ask how North came to that sheet in the first place.',
           options: [
             'Take over North’s checklist as it is, so the regions share one way of working',
             'Take over the thinking behind it and adapt the checklist to your own jobs',
@@ -2919,7 +2919,7 @@ export default {
         },
         {
           q: 'The director wants to roll out from line 1 next quarter, which has had green figures for two weeks. When is line 1 ready as a model line?',
-          hint: 'Two green weeks can also come from the extra attention. What do you want to see before others copy this line?',
+          hint: 'Others will copy what line 1 does. What would you regret having copied?',
           options: [
             'Once the first good weeks are over and the figures stay green',
             'When management has seen the results in a presentation',
@@ -2944,7 +2944,7 @@ export default {
         },
         {
           q: 'The director proposes asking a central department to collect the improvements. According to the Lean Enterprise Institute, what is the core of yokoten?',
-          hint: 'An idea from a central department travels one way. Which other way could it travel?',
+          hint: 'For each option, ask who ends up doing their work differently.',
           options: [
             'A central department that approves and prescribes improvements',
             'A yearly contest in which lines present their best improvement',

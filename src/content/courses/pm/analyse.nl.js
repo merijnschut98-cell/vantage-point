@@ -361,7 +361,7 @@ export default {
         },
         {
           "q": "Een partij van 40 offertes ging met een verkeerd tarief de deur uit en klanten bellen boos. De grondoorzaak is nog onduidelijk. Wat doe je eerst?",
-          "hint": "Klanten bellen nu al. Wat moet er eerst, en wat kan daarna pas?",
+          "hint": "Stel je bij elke optie morgenochtend voor. Welke ellende is er dan nog?",
           "options": [
             "Een visgraatsessie houden, zodat de oplossing in één keer goed is",
             "De 40 offertes terughalen, de klanten bellen en daarna de oorzaak zoeken",
@@ -458,7 +458,7 @@ export default {
       "pre": [
         {
           "q": "De fabrieksdirecteur verhuist een productielijn naar een nieuwe hal en zegt: “Er valt niets te analyseren, het is geen probleem.” Wat is Analyse in zo’n opleverproject?",
-          "hint": "Zet de twee woorden naast elkaar: wordt er iets neergezet, of iets dat al draait beter gemaakt?",
+          "hint": "De manager koppelt analyse aan problemen. Vraag je af wat hier nog meer het onderzoeken waard is.",
           "options": [
             "Beoordelen wat de verhuizing kan tegenhouden en waar de nieuwe opstelling niet past bij het huidige proces",
             "Met een visgraat zoeken naar de oorzaak van het verlies aan opbrengst op de productielijn",
@@ -580,7 +580,7 @@ export default {
           ],
           "answer": "32%",
           "why": "De 11 aanpassingen en de 5 gaten vragen allebei een besluit: 16 van de 50 is 32%. Bij 10% tel je alleen de gaten, bij 22% tel je alleen de aanpassingen en bij 47% deel je de 16 door de 34.",
-          "hint": "Vraag je af bij welke eisen nog een keuze openstaat."
+          "hint": "Kijk wat er met elk van de drie groepen verder moet gebeuren."
         },
         {
           "q": "Risico’s: migratie van 120 aanvragen (kans 3, gevolg 5), planners niet getraind (kans 4, gevolg 3), interface te laat (kans 2, gevolg 4). In welke volgorde krijgen ze aandacht?",
@@ -1035,7 +1035,7 @@ export default {
         },
         {
           "q": "Wat toont de lijn in een paretodiagram?",
-          "hint": "De staven tonen elk hun eigen aandeel. Wat kan een lijn daar nog aan toevoegen?",
+          "hint": "Stel je de grafiek voor en volg de lijn tot het einde. Waar komt hij uit?",
           "options": [
             "De trend van het aantal per categorie over de tijd, om te zien of het verbetert",
             "Het opgetelde aandeel van het totaal na elke staaf, van links naar rechts",
@@ -1047,7 +1047,7 @@ export default {
         },
         {
           "q": "Wat bedoelde Juran met “de vitale weinigen” in een paretodiagram?",
-          "hint": "Kijk in gedachten naar een paretodiagram: wat valt op aan de staven helemaal links?",
+          "hint": "Juran zette ze tegenover de “useful many”. Waarop kan hij die twee hebben gescheiden?",
           "options": [
             "De weinige eerste categorieën die samen het grootste deel van het verlies veroorzaken",
             "De categorieën die het goedkoopst op te lossen zijn, ongeacht hun aandeel in het verlies",

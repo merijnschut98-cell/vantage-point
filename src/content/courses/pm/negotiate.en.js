@@ -162,7 +162,7 @@ export default {
               "Looking at interests instead of fighting over positions"
             ]
           ],
-          "why": "The position is the demand, the interest the reason behind it. A package deal makes trading possible, and principled negotiation is the approach that steers on interests."
+          "why": "The position is the demand, the interest the reason behind it. A package deal makes trading possible, and principled negotiation is the approach that focuses on interests."
         },
         {
           "q": "The other side states a demand. Put your steps in the order in which you turn it into a good agreement.",
@@ -229,7 +229,7 @@ export default {
       "pre": [
         {
           "q": "Your colleague asks: “What is your BATNA for this meeting?” What does he mean?",
-          "hint": "It is what lets you say no. What do you need to know for that?",
+          "hint": "Think about where your strength in a negotiation comes from.",
           "options": [
             "Your opening offer, the first number you put on the table",
             "What you will actually do if you can’t reach a deal",
@@ -320,7 +320,7 @@ export default {
       "recall": [
         {
           "q": "What is the ZOPA?",
-          "hint": "The A in ZOPA stands for agreement. Where is an agreement still possible?",
+          "hint": "Think about what has to be true before you both want to sign.",
           "options": [
             "Your opening offer minus your own walk-away point, in euros",
             "The range between your own walk-away point and the other side’s",
@@ -782,7 +782,7 @@ export default {
       "recall": [
         {
           "q": "A client says: “You are 15% more expensive than the competition.” What is your value proposition in this talk?",
-          "hint": "A discount does not answer the question. Why would he pay more for you?",
+          "hint": "Hear the remark from his side. What is he really asking you?",
           "options": [
             "What you offer that he can’t easily get elsewhere, in his own terms",
             "The lowest price at which your firm can still deliver the work well",
@@ -1494,7 +1494,7 @@ export default {
         },
         {
           "q": "You want to learn what the client values most without asking him directly. What do you do, following the MESO idea?",
-          "hint": "If the other side picks among several packages, what does that choice tell you?",
+          "hint": "Ask what you could read from his reaction under each option.",
           "options": [
             "Offer one strong package and scale it back step by step when he objects",
             "Discuss the open issues in one round and then submit a single proposal",
@@ -1719,7 +1719,7 @@ export default {
         },
         {
           "q": "Midway through, the client suddenly raises his demand and you feel yourself getting angry. What do you do when you “go to the balcony”?",
-          "hint": "From a balcony you see the whole stage. What do you want to see before you answer?",
+          "hint": "Think about what anger does to your next sentence.",
           "options": [
             "You step back in your mind, so you don’t react on impulse",
             "You lift the talk straight up to a higher level in the organisation",
@@ -2165,7 +2165,7 @@ export default {
         },
         {
           "q": "What does rate integrity mean?",
-          "hint": "Integrity here means holding firm. Holding firm against whom or what?",
+          "hint": "Suppose a client asks why you charge this rate. What could you answer under each option?",
           "options": [
             "Your rate is checked yearly by an independent auditor of your choice",
             "Your rate rises automatically with inflation in January, for your whole client base",
@@ -2283,7 +2283,7 @@ export default {
       "pre": [
         {
           "q": "Your proposal assumes the client delivers clean data in week 1. In week 3 there is still no data. What helps you most now?",
-          "hint": "Your price counted on something. What do you have in hand if that turns out not to be true?",
+          "hint": "Think ahead to the talk about extra time or money. What would carry your case?",
           "options": [
             "A friendly reminder email to the client’s data owner, copying the sponsor",
             "Working the weekends to catch up the two lost weeks",
@@ -2374,7 +2374,7 @@ export default {
         },
         {
           "q": "A client keeps sending comments on your report and won’t approve it. What could you have settled in advance with acceptance criteria?",
-          "hint": "Without an agreed end it can always be better. What should have been fixed at the start?",
+          "hint": "Think of the word acceptance: who accepts what, and on what grounds?",
           "options": [
             "When a delivery counts as finished",
             "How much the phases of the work cost",
@@ -3045,7 +3045,7 @@ export default {
       "recall": [
         {
           "q": "What is assertiveness?",
-          "hint": "Think of someone who says no clearly without starting a fight. What do they do?",
+          "hint": "Check for each option who gets something out of it, and who gives something up.",
           "options": [
             "Getting your own way while keeping the other side calm and friendly",
             "Giving way politely to avoid friction with more senior people",
@@ -3522,7 +3522,7 @@ export default {
       "recall": [
         {
           "q": "The client presses for a discount for the third time and you have already explained why that is not possible. What does the broken record technique do here?",
-          "hint": "Think of an old record that skips. What stays the same every time?",
+          "hint": "The name is a picture of a sound. Check what each option does to your message.",
           "options": [
             "You repeat your strongest argument a little louder the next time",
             "You write down the objections so you can answer them later",
@@ -3534,7 +3534,7 @@ export default {
         },
         {
           "q": "You and the client’s manager can’t agree and the issue has to go to the sponsor. How do you handle a joint escalation?",
-          "hint": "If you go up together, what must the decider be able to see in one go?",
+          "hint": "Ask what each option does to your relationship with that manager afterwards.",
           "options": [
             "You present it together, with one shared description of both options",
             "You put it to your own sponsor first, and the other side follows the same day",

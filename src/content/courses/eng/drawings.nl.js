@@ -165,7 +165,7 @@ export default {
       },
       sayIt: 'Leg een nieuwe operator in 60 seconden uit hoe je controleert of een tekening de juiste is en waar je de belangrijkste informatie vindt.',
       terms: [
-        { term: 'Doorsnede', def: 'Aanzicht van een denkbeeldige snede door het onderdeel, met arcering op het doorgesneden materiaal.' },
+        { term: 'Doorsnede', def: 'Aanzicht van een denkbeeldige snede door het onderdeel, met arcering op het doorgesneden materiaal. Het woord betekent ook: de dwarsdoorsnede van een onderdeel op één plek.' },
         { term: 'Stempel', def: 'Vak rechtsonder met tekeningnummer, materiaal, schaal, toleranties en revisie.' },
         { term: 'Revisie', def: 'De versie van een tekening; elke wijziging krijgt een nieuwe letter en een regel in de tabel.' },
         { term: 'Europese projectie', def: 'First-angle-indeling; het bovenaanzicht staat onder het vooraanzicht.' },
@@ -180,6 +180,7 @@ export default {
       pre: [
         {
           q: 'Op een samenstellingstekening staan kleine rondjes met een nummer aan het eind van dunne lijntjes naar de onderdelen. Waar zijn ze voor?',
+          hint: 'Een monteur heeft het blad naast een bak onderdelen liggen. Wat moet hij van elk onderdeel weten, behalve waar het zit?',
           options: [
             'Ze markeren de punten die een CMM op het deel moet aftasten bij de keuring',
             'Ze laten zien waar elke las op het frame komt',
@@ -481,6 +482,7 @@ export default {
         },
         {
           q: 'Een ruwheidssymbool heeft een streep over het vinkje. Wat voegt die streep toe?',
+          hint: 'Een streep maakt van een vrije keuze een eis. Over welke keuze in de werkplaats kan het gaan?',
           options: [
             'Het oppervlak moet spiegelglad gepolijst worden',
             'Er mag geen materiaal van het oppervlak af',
@@ -915,6 +917,7 @@ export default {
       pre: [
         {
           q: 'Een gat heeft een positietolerantie van Ø0,2 mm ten opzichte van referenties A, B en C (de vlakken waarvanaf het onderdeel gemeten wordt). Welke vorm heeft de zone waarin het hart moet vallen?',
+          hint: 'Let op het teken vóór de 0,2. Waar kom je dat teken verder tegen op een tekening?',
           options: ['Een vierkant van 0,2 × 0,2', 'Een cirkel van Ø0,2', 'Een strook van 0,2', 'Een rechthoek van 0,1 × 0,2'],
           answer: 'Een cirkel van Ø0,2',
           why: 'Positiezones zijn rond, en dat past bij hoe een bout echt in een gat valt: die kan in elke richting evenveel verschuiven.',
@@ -1289,6 +1292,7 @@ export default {
       pre: [
         {
           q: 'Een pen Ø20 ±0,05 is iets krom, maar elke tweepuntsmeting eroverheen valt binnen de maat. Is hij goed volgens de standaardregels van ISO 8015, zonder Ⓔ op de tekening?',
+          hint: 'Vraag je af wat een tweepuntsmeting wel en niet ziet, en of de tekening over de vorm iets eist.',
           options: [
             'Nee, een kromme pen keurt af, welke norm ook',
             'Pas als een gaat-ring over de hele pen past',
@@ -1777,6 +1781,7 @@ export default {
         },
         {
           q: 'Welke hiervan is een veiligheidsfunctie en geen procesinterlock?',
+          hint: 'Vraag bij elk voorbeeld: wat gaat er mis als het niet werkt, een product of een mens?',
           options: [
             'Een pomp die niet start als de zuigklep dicht is',
             'Een transportband die stopt als de volgende machine verderop helemaal vol staat',
@@ -1866,6 +1871,7 @@ export default {
       pre: [
         {
           q: 'In welke toestand staan de contacten van een relais getekend in een stroomloopschema?',
+          hint: 'Een tekening moet één vaste stand kiezen. Welke stand kan iedereen zich zonder uitleg voorstellen?',
           options: [
             'In rust: spoel uit, niets ingedrukt',
             'In de toestand terwijl de machine draait',
@@ -1991,6 +1997,7 @@ export default {
         },
         {
           q: 'Wat zegt het “+”-deel in een referentieaanduiding als =PUMP1+CAB1−Q1?',
+          hint: 'Elk van de drie tekens beantwoordt een eigen vraag over een apparaat. Lees PUMP1, CAB1 en Q1: welke vraag hoort bij de plus?',
           options: ['Waar het apparaat zit', 'Welk type apparaat het is', 'Welke functie het apparaat heeft', 'Op welke klem de draad landt'],
           answer: 'Waar het apparaat zit',
           why: '“=” is functie, “+” is locatie, “−” is het product, volgens IEC 81346.',
@@ -2185,6 +2192,7 @@ export default {
         },
         {
           q: 'In een cause-and-effectmatrix staat een X waar rij PSHH 205 en kolom “P-101 stoppen” elkaar kruisen. Wat betekent dat?',
+          hint: 'Denk aan de naam van de matrix. Wat staat er in de rijen en wat in de kolommen?',
           options: [
             'P-101 trapt PSHH 205 uit als hij stopt',
             'Als PSHH 205 tript, stopt P-101',
@@ -2377,6 +2385,7 @@ export default {
         },
         {
           q: 'Welke hiervan is open sturing?',
+          hint: 'Vraag bij elk voorbeeld: kijkt het ergens naar wat het resultaat is?',
           options: [
             'Een thermostaat die de temperatuur meet en de verwarming schakelt',
             'Cruise control in een auto',
@@ -2596,6 +2605,7 @@ export default {
         },
         {
           q: 'Veel procesfabrieken kiezen voor lambda-tuning. Wat kies je daarbij zelf?',
+          hint: 'Lambda is een tijd. Waar zou een engineer in gewone woorden om vragen als een kring te wild reageert?',
           options: [
             'Hoe groot de kritische versterking van de kring is',
             'Hoe groot de blijvende afwijking van de kring mag zijn',
@@ -2926,7 +2936,7 @@ export default {
           id: 'lasting',
           title: 'Verbetering vasthouden',
           teach: [
-            'Verbeteringen slijten. Een eenmalige inregelactie ziet er maanden goed uit, dan slijten kleppen, veranderen producten en gaan kringen terug in hand. Wat blijft: een KPI voor kringgezondheid (loop health KPI), zoals het aandeel belangrijke kringen in normale stand, maandelijks besproken; een eigenaar, meestal een regeltechnicus; klepwerk ingepland in het CMMS, het onderhoudssysteem.\n\nEen scherpe vraag: wie is na het project eigenaar van de kringprestaties, en naar welk getal kijkt die elke maand?',
+            'Verbeteringen slijten. Een eenmalige inregelactie ziet er maanden goed uit, dan slijten kleppen, veranderen producten en gaan kringen terug in hand. Wat blijft: een KPI voor kringgezondheid (loop health KPI), zoals het aandeel belangrijke kringen in normale stand, maandelijks besproken; een eigenaar, meestal een regeltechnicus; klepwerk ingepland in het onderhoudssysteem.\n\nEen scherpe vraag: wie is na het project eigenaar van de kringprestaties, en naar welk getal kijkt die elke maand?',
           ],
           why: [
             'Een kring is geen eenmalige reparatie: kleppen slijten en producten veranderen. Wat blijft werken is een getal dat iemand elke maand bekijkt, een eigenaar en ingepland klepwerk.',

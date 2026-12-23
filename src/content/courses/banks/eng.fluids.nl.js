@@ -508,7 +508,7 @@ export default {
       options: ['Een pijpenbundelwisselaar, want zijn bundel trek je uit de mantel, dus elk oppervlak is sneller te zien dan bij platen', 'Een pijpenbundelwisselaar, want hij is steviger gebouwd, en dat telt bij voeding zwaarder dan snel open kunnen', 'Een platenwisselaar, want hij is compact en efficiënt, en een kleiner apparaat is ook sneller van binnen te zien', 'Een platenwisselaar, want zijn platen met pakkingen gaan uit elkaar, dus je kunt daarna elk oppervlak controleren'],
       answer: 'Een platenwisselaar, want zijn platen met pakkingen gaan uit elkaar, dus je kunt daarna elk oppervlak controleren',
       why: 'Een platenwisselaar is een pakket dunne platen met pakkingen: compact, efficiënt en makkelijk open te maken en te reinigen, wat past bij voeding. Hij is beperkt in druk en gevoelig voor deeltjes; bij hoge druk, hoge temperatuur of een vuile stroom is een pijpenbundelwisselaar de gebruikelijke keuze.',
-      hint: 'Bedenk wat je van elk type kunt bereiken als het open is.'
+      hint: 'De vraag noemt twee wensen voor deze warmtewisselaar. Toets elke optie op beide.'
     },
     {
       id: 'b27',
