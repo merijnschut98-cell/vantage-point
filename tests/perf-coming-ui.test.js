@@ -18,11 +18,13 @@ const { pickableModules } = await import('../src/core/realweek.js');
 const sha = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
 const perf = mapFor('perf');
 const PERF = MODULES.filter((m) => m.subject === 'perf');
-const COMING = PERF.filter(isComing); // seven; perf.data is open since D2
+const COMING = PERF.filter(isComing); // six; perf.data is open since D2, perf.kpis since W1
 const TODAY = '2026-12-23';
 // perf.data as it will be once wired: live, with two lessons.
 const LIVE = ['perf.data.collect.basis', 'perf.data.trust.basis'];
-const oneLive = MODULES.map((m) => (m.id === 'perf.data' ? { ...m, coming: false, comingTopics: undefined, topics: undefined, lessons: LIVE, questions: {} } : m));
+// Performance as it was at R1, with perf.kpis still to come: the cases that need exactly one open module.
+const R1 = MODULES.map((m) => (m.id === 'perf.kpis' ? { ...m, coming: true, topics: [], lessons: [], questions: {}, comingTopics: m.topics.map(({ id, title }) => ({ id, title })) } : m));
+const oneLive = R1.map((m) => (m.id === 'perf.data' ? { ...m, coming: false, comingTopics: undefined, topics: undefined, lessons: LIVE, questions: {} } : m));
 const progressFor = (modules = MODULES, lang = 'nl') => mapProgress(defaultState(), 'perf', perf, translator(lang), modules);
 const groups = (svg) => [...svg.matchAll(/<g class="map-place[^"]*"[^>]*>/g)].map((m) => m[0]);
 const appOf = (state, went = []) => ({ state, lang: 'nl', t: translator('nl'), today: () => TODAY, go: (...a) => went.push(a), setState() {}, openModule: async () => ({ lessons: [] }) });
@@ -31,7 +33,8 @@ test('the other maps are drawn byte for byte as before, in the film and in the a
   const pinned = {
     'eng nl null': ['00b5bdd3382b8664', '0cd36eaf993bb8e8'], 'eng nl phone': ['042be790ce593a8f', 'bd6ff65a588f77c2'],
     'eng en null': ['baf8feef028c28a0', '338ec294e2e0a8a8'], 'eng en phone': ['78654bbab08938a0', '4813865da2edd90f'],
-    'pm nl phone': ['5ae4e8c76d074e34', 'e9744fb04c8c262c'], 'pm en phone': ['86819d7594b974f7', 'd46a3ba3a9d89b8c'],
+    // W1 changed only the counts in the app drawing of pm: pm.perform holds 12 lessons, its zone 76.
+    'pm nl phone': ['5ae4e8c76d074e34', 'aa8fbb0bd6a07577'], 'pm en phone': ['86819d7594b974f7', 'f6f877045f775894'],
   };
   for (const [key, [plain, app]] of Object.entries(pinned)) {
     const [s, lang, l] = key.split(' ');
@@ -49,17 +52,17 @@ test('a coming place is a picture with a name, not a button, and says "komt nog"
     const svg = mapSvg(perf, { lang: 'nl', layout, interactive: true, progress: progressFor() });
     const g = groups(svg);
     assert.equal(g.length, 8);
-    const coming = g.filter((x) => !x.includes('data-module="perf.data"'));
-    assert.equal(coming.length, 7);
+    const coming = g.filter((x) => !/data-module="perf\.(data|kpis)"/.test(x));
+    assert.equal(coming.length, 6);
     for (const x of coming) {
       assert.match(x, /class="map-place coming"/);
       assert.match(x, /role="img"/);
       assert.doesNotMatch(x, /tabindex|role="button"|aria-label/);
     }
-    assert.equal((svg.match(/<title>[^<]+, komt nog<\/title>/g) || []).length, 7);
-    assert.equal((svg.match(/<text class="map-soon"[^>]*>komt nog<\/text>/g) || []).length, 7);
-    assert.equal((svg.match(/class="map-prog"/g) || []).length, 1, 'no empty bar on a coming place');
-    assert.equal((svg.match(/class="map-zone-count/g) || []).length, 1, 'no 0/0');
+    assert.equal((svg.match(/<title>[^<]+, komt nog<\/title>/g) || []).length, 6);
+    assert.equal((svg.match(/<text class="map-soon"[^>]*>komt nog<\/text>/g) || []).length, 6);
+    assert.equal((svg.match(/class="map-prog"/g) || []).length, 2, 'no empty bar on a coming place');
+    assert.equal((svg.match(/class="map-zone-count/g) || []).length, 2, 'no 0/0');
   }
   assert.match(mapSvg(perf, { lang: 'en', interactive: true, progress: progressFor(MODULES, 'en') }), /<title>Goals and targets, to come<\/title>/);
 });
@@ -88,7 +91,7 @@ test('a click, Enter or Space on a coming place opens nothing', () => {
 });
 
 test('the zones count live modules only; a zone with none has no count', () => {
-  assert.deepEqual(progressFor().zones, { 'perf.field.data': { done: 0, total: 16 } });
+  assert.deepEqual(progressFor().zones, { 'perf.field.direction': { done: 0, total: 16 }, 'perf.field.data': { done: 0, total: 16 } });
   assert.deepEqual(progressFor(oneLive).zones, { 'perf.field.data': { done: 0, total: 2 } });
   for (const id of COMING.map((m) => m.id)) assert.deepEqual(progressFor().places[id], { done: 0, total: 0, label: 'komt nog', soon: true });
 });
@@ -96,7 +99,7 @@ test('the zones count live modules only; a zone with none has no count', () => {
 test('the course home lists a coming module as a plain block with its topics, never a button or a fold', () => {
   const el = courseHome(appOf(defaultState()), 'perf');
   const rows = Array.from(el.querySelectorAll('.module-coming'));
-  assert.equal(rows.length, 7);
+  assert.equal(rows.length, 6);
   for (const [i, row] of rows.entries()) {
     assert.equal(row.tagName, 'DIV');
     assert.equal(row.querySelectorAll('button').length + row.querySelectorAll('details').length + row.querySelectorAll('[tabindex]').length, 0);
@@ -115,15 +118,15 @@ test('the course home lists a coming module as a plain block with its topics, ne
 
 test('no step ever leads into a coming module', () => {
   const s = defaultState();
-  assert.equal(COMING.length, 7);
+  assert.equal(COMING.length, 6);
   assert.ok(COMING.every((m) => nextLesson(s, m) === null));
-  assert.deepEqual(pickableModules('perf').map((m) => m.id), ['perf.data']);
+  assert.deepEqual(pickableModules('perf').map((m) => m.id), ['perf.kpis', 'perf.data']);
   const first = courseTodayPick(s, 'perf', 'nl', TODAY);
-  assert.deepEqual([first.reason, first.moduleId, first.lessonId], ['lesson', 'perf.data', 'perf.data.record']);
+  assert.deepEqual([first.reason, first.moduleId, first.lessonId], ['lesson', 'perf.kpis', 'perf.kpis.steer']);
   // An event with only a coming topic never leads into it.
   const event = { id: 'e1', type: 'meeting', date: TODAY, text: 'review', reflection: null };
   const only = { ...s, events: [{ ...event, topics: ['perf.goals'] }] };
-  assert.equal(courseTodayPick(only, 'perf', 'nl', TODAY).moduleId, 'perf.data');
+  assert.equal(courseTodayPick(only, 'perf', 'nl', TODAY).moduleId, 'perf.kpis');
   // A coming topic before a live one: the live module's first lesson, not an empty button.
   const both = { ...s, events: [{ ...event, topics: ['perf.goals', 'perf.data'] }] };
   const pick = courseTodayPick(both, 'perf', 'nl', TODAY, oneLive);

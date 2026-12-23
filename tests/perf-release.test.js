@@ -56,7 +56,10 @@ function releaseProblems(waves, modules, plan, banks, shippedEver = waves) {
 
 const problems = (rule, { waves = ALIAS_WAVES, modules = MODULES, plan = PLAN, banks = BANKS, shippedEver = waves } = {}) =>
   releaseProblems(waves, modules, plan, banks, shippedEver).filter((p) => p.startsWith(`${rule}:`));
-const edit = (id, change) => MODULES.map((m) => (m.id === id ? { ...m, ...change } : m));
+const edit = (id, change, modules = MODULES) => modules.map((m) => (m.id === id ? { ...m, ...change } : m));
+// The failing cases start from the lists before wave 1, made from the plan, so they hold after every release.
+const before = () => releaseAt([]);
+const early = (rule, change = {}) => problems(rule, { ...before(), ...change });
 const block1 = { wave: 1, module: 'perf.kpis', seedDue: '2027-01-04', lessons: Object.fromEntries(PLAN.filter((r) => r.wave === 1).map((r) => [r.old, r.new])) };
 
 test('release guard: the shipped lists agree', () => {
@@ -65,21 +68,21 @@ test('release guard: the shipped lists agree', () => {
 });
 
 test('release guard 1: a module is live exactly when its block ships', () => {
-  assert.ok(problems(1, { modules: edit('perf.kpis', { coming: false }) }).some((p) => /perf\.kpis is live but has no/.test(p)));
-  assert.ok(problems(1, { waves: [block1] }).some((p) => /perf\.kpis is coming but has/.test(p)));
+  assert.ok(early(1, { modules: edit('perf.kpis', { coming: false }, before().modules) }).some((p) => /perf\.kpis is live but has no/.test(p)));
+  assert.ok(early(1, { waves: [block1] }).some((p) => /perf\.kpis is coming but has/.test(p)));
 });
 
 test('release guard 2: a lesson is in pm.perform or in its new module', () => {
-  const lessons = MODULES.find((m) => m.id === 'pm.perform').lessons.filter((l) => l !== 'pm.perform.kpis');
-  assert.ok(problems(2, { modules: edit('pm.perform', { lessons }) }).some((p) => /pm\.perform\.kpis has no block/.test(p)));
-  const early = problems(2, { waves: [block1] });
-  assert.ok(early.some((p) => /still in pm\.perform/.test(p)) && early.some((p) => /target of pm\.perform\.kpis/.test(p)), early.join('; '));
+  const lessons = before().modules.find((m) => m.id === 'pm.perform').lessons.filter((l) => l !== 'pm.perform.kpis');
+  assert.ok(early(2, { modules: edit('pm.perform', { lessons }, before().modules) }).some((p) => /pm\.perform\.kpis has no block/.test(p)));
+  const found = early(2, { waves: [block1] });
+  assert.ok(found.some((p) => /still in pm\.perform/.test(p)) && found.some((p) => /target of pm\.perform\.kpis/.test(p)), found.join('; '));
 });
 
 test('release guard 3: pm.perform is retiring from the first block and gone after the last', () => {
-  assert.ok(problems(3, { waves: [block1] }).some((p) => /retiring/.test(p)));
-  assert.ok(problems(3, { modules: edit('pm.perform', { retiring: true }) }).length === 1);
-  assert.ok(problems(3, { modules: MODULES.filter((m) => m.id !== 'pm.perform') }).some((p) => /not in MODULES with 0/.test(p)));
+  assert.ok(early(3, { waves: [block1] }).some((p) => /retiring/.test(p)));
+  assert.ok(early(3, { modules: edit('pm.perform', { retiring: true }, before().modules) }).length === 1);
+  assert.ok(early(3, { modules: before().modules.filter((m) => m.id !== 'pm.perform') }).some((p) => /not in MODULES with 0/.test(p)));
 });
 
 test('release guard 4: perf.data is there and moves no old lesson', () => {
@@ -93,9 +96,10 @@ test('release guard 5: exactly the eight perf modules', () => {
 });
 
 test('release guard 6: a bank belongs to a live module', () => {
-  assert.ok(problems(6, { banks: [...BANKS, 'perf.kpis'] }).some((p) => /perf\.kpis belongs to a module that is coming/.test(p)));
-  assert.ok(problems(6, { modules: edit('pm.perform', { retiring: true }) }).some((p) => /pm\.perform belongs to a module that is retiring/.test(p)));
-  assert.equal(problems(6, { banks: [...BANKS, 'perf.nope'] }).length, 1);
+  const { modules, banks } = before();
+  assert.ok(early(6, { banks: [...banks, 'perf.kpis'] }).some((p) => /perf\.kpis belongs to a module that is coming/.test(p)));
+  assert.ok(early(6, { modules: edit('pm.perform', { retiring: true }, modules), banks: [...banks, 'pm.perform'] }).some((p) => /pm\.perform belongs to a module that is retiring/.test(p)));
+  assert.equal(early(6, { banks: [...banks, 'perf.nope'] }).length, 1);
 });
 
 // The lists as they must be once the modules of `slugs` are live (made up from the plan, not from today's lists).

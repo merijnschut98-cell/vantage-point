@@ -37,7 +37,7 @@ test('Task 11: a retiring module is a plain list, with no medal and no tests', a
   const live = { id: 'eng.gridbasics', subject: 'eng' };
   assert.ok(levelUpStep(papp, { meta: live, subject: 'eng', moduleId: 'eng.gridbasics', reached: true }));
   assert.equal(levelUpStep(papp, { meta: { ...live, retiring: true }, subject: 'eng', moduleId: 'eng.gridbasics', reached: true }), null);
-  for (const m of MODULES) if (!m.coming) assert.equal(screenParts(m).path, true, m.id);
+  for (const m of MODULES) if (!m.coming) assert.equal(screenParts(m).path, m.id !== 'pm.perform', m.id);
 });
 
 test('Task 11: the 20px indent rule still matches the lesson list in a module row', () => {

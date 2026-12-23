@@ -42,7 +42,7 @@ test('the route paragraph names every topic, in the order of the path', () => {
     for (const lang of ['nl', 'en']) {
       const route = norm(introTextOf(TEXTS, m.id, lang)[1]);
       let at = -1;
-      for (const t of m.topics) {
+      for (const t of m.topics || []) { // a retiring module has none
         const i = route.indexOf(norm(t.title[lang]), at + 1);
         assert.ok(i > at, `${m.id} ${lang}: topic "${t.title[lang]}" missing or out of order in the route paragraph`);
         at = i;

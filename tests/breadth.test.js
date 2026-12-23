@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { defaultState } from '../src/core/storage.js';
-import { MODULES, topicsOf } from '../src/content/courses/index.js';
+import { MODULES, topicsOf, isRetiring } from '../src/content/courses/index.js';
 import { mapFor } from '../src/content/courses/maps/index.js';
 import { nextLesson, recommendedModule, courseTodayPick, roadOrder, breadthOrder, nextCourseLesson, lessonEndNext } from '../src/core/course.js';
 
@@ -22,9 +22,9 @@ test('roadOrder: Projects follows the road (Approach, Intake, Measure, Analyse, 
   const ids = roadOrder('pm').map((m) => m.id);
   assert.deepEqual(ids, ['pm.approach', 'pm.intake', 'pm.measure', 'pm.analyse', 'pm.plan', 'pm.run', 'pm.land', 'pm.close',
     'pm.formats', 'pm.agile', 'pm.devops',
-    'pm.stuck', 'pm.lead', 'pm.negotiate', 'pm.outside', 'pm.perform', 'pm.scaled', 'pm.itproject',
+    'pm.stuck', 'pm.lead', 'pm.negotiate', 'pm.outside', 'pm.scaled', 'pm.itproject',
     'pm.portfolio', 'pm.consult']);
-  assert.equal(ids.length, MODULES.filter((m) => m.subject === 'pm').length);
+  assert.equal(ids.length, MODULES.filter((m) => m.subject === 'pm' && !isRetiring(m)).length); // pm.perform retires: not on the road
 });
 
 test('roadOrder: Engineering has a map but no road, so it goes by module level, map order within a level (no L4 module before an L1 one)', () => {
@@ -41,7 +41,7 @@ test('breadthOrder: all Basis first, then all Werkkennis, in module order', () =
   assert.deepEqual(order.slice(0, basis.length), basis);
   assert.deepEqual(order.slice(basis.length, basis.length + 4), levelOf(meta('pm.approach'), 1));
   assert.equal(order.length, new Set(order).size);
-  assert.equal(order.length, MODULES.filter((m) => m.subject === 'pm').reduce((n, m) => n + m.lessons.length, 0));
+  assert.equal(order.length, MODULES.filter((m) => m.subject === 'pm' && !isRetiring(m)).reduce((n, m) => n + m.lessons.length, 0));
 });
 
 test('all Basis lessons of Approach, Intake, Measure and Analyse done: next is Plan\'s first Basis lesson, not Intake Werkkennis', () => {

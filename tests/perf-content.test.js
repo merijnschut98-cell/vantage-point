@@ -5,7 +5,9 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { MODULES, loadModule, loadBank, bankQuestionId } from '../src/content/courses/index.js';
 import { bankProblems } from '../src/content/courses/validatebank.js';
-import { lessonAlias } from '../src/content/courses/aliases.js';
+import { lessonAlias, ALIAS_WAVES } from '../src/content/courses/aliases.js';
+import { checkLesson, retiringTier } from '../src/content/courses/validate.js';
+import { ENTRY } from './fixtures/pm-perform-at.js';
 import { filmDataOf } from '../src/ui/film.js';
 import { aliasPinProblems } from './fixtures/perf-pins.js';
 import { BEFORE } from './fixtures/perf-gen.js';
@@ -66,7 +68,14 @@ test('pins: all sixteen old lessons are pinned, and the six existing pins are un
 test('pins: the new pins match the live content of the old lessons', () => {
   const meta = MODULES.find((m) => m.id === 'pm.perform');
   assert.ok(meta);
-  for (const id of Object.keys(pins)) assert.equal(meta.questions[id], pins[id].questions, id);
+  // A moved lesson is pinned on its new id (test 21); its count there is the pin plus the slots its wave appended.
+  const moved = lessonAlias();
+  const APPENDED = { 'perf.kpis.steer': 1 };
+  for (const id of Object.keys(pins)) {
+    const to = moved[id];
+    if (!to) assert.equal(meta.questions[id], pins[id].questions, id);
+    else assert.equal(MODULES.find((m) => m.lessons.includes(to)).questions[to], pins[id].questions + (APPENDED[to] || 0), `${id} -> ${to}`);
+  }
 });
 
 test('test 21: a pin is found through the alias, at the carried index', () => {
@@ -90,7 +99,8 @@ test('test 21: a pin is found through the alias, at the carried index', () => {
 test('test 20: a lesson that still has to move has no micro parts, and no unclear tap sits under an old id', () => {
   const pm = MODULES.find((m) => m.id === 'pm.perform');
   const waiting = plan.rows.map((r) => r.old).filter((o) => !(o in lessonAlias()));
-  assert.equal(waiting.length, 16, 'the table is empty in release 0');
+  const shipped = new Set(ALIAS_WAVES.map((b) => b.wave));
+  assert.equal(waiting.length, 16 - plan.rows.filter((r) => shipped.has(r.wave)).length);
   for (const o of waiting) assert.equal(((pm || {}).parts || {})[o], undefined, o);
   assert.deepEqual(Object.keys(BEFORE.state.unclear || {}).filter((key) => key.includes('pm.perform.')), []);
 });
@@ -123,6 +133,21 @@ test('lint hint: no new hand-rolled lesson id prefix in src/core and src/ui', ()
     for (const f of fs.readdirSync(new URL(`../${dir}/`, import.meta.url)).filter((x) => x.endsWith('.js'))) {
       const n = (src(`${dir}/${f}`).match(HAND) || []).length;
       assert.ok(n <= (BASELINE[`${dir}/${f}`] || 0), `${dir}/${f}: ${n} hand-rolled id prefixes, none allowed in a file outside the baseline`);
+    }
+  }
+});
+
+// W1: pm.perform retires and loses its topics. The lessons that wait in it keep the level of their old place.
+test('a retiring module: each waiting lesson keeps the level it was written for', () => {
+  const { topics, lessons } = ENTRY;
+  const meta = MODULES.find((m) => m.id === 'pm.perform');
+  const worked = (tier) => ({ worked: tier < 3, faded: tier >= 3 });
+  for (const id of lessons) {
+    const tier = topics.map((t) => t.levels.indexOf(id)).find((i) => i >= 0) + 1;
+    for (const [kind, ok] of Object.entries(worked(tier))) {
+      const errs = [];
+      checkLesson({ id, example: { kind, text: 'x', ask: 'x', reveal: 'x' } }, meta, 'en', errs, retiringTier(meta, id));
+      assert.equal(errs.some((e) => /faded example/.test(e)), !ok, `${id}: ${kind} at level ${tier}`);
     }
   }
 });

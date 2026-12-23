@@ -220,9 +220,9 @@ export default {
   },
   'pm.perform': {
     nl: ['Wat je meet stuurt gedrag, ten goede en ten kwade. Deze module gaat over cijfers kiezen die sturen en een routine bouwen die erop reageert.',
-      'Eerst Indicatoren die sturen: wat je meet en waarom. Dan Doelen en targets: wat redelijk is. Daarna Het prestatiegesprek en gedrag: hoe cijfers mensen raken. Tot slot Ritme en systeem: een vaste routine die ze gebruikt.'],
+      'De lessen van deze module verhuizen stap voor stap naar Prestaties. Wat hier nog staat, kun je gewoon blijven volgen.'],
     en: ['What you measure steers behaviour, for better and for worse. This module is about choosing numbers that steer and building a routine that responds to them.',
-      'First Indicators that steer: what you measure and why. Then Goals and targets: what is reasonable. Next The performance conversation and behaviour: how numbers affect people. Last Rhythm and system: a routine that uses them.'],
+      'The lessons of this module are moving to Performance step by step. What is still here you can keep following.'],
   },
   'pm.negotiate': {
     nl: ['Onderhandelen begint al voor je aan tafel zit en gaat over meer dan prijs. Deze module laat zien hoe je voorbereidt, biedt, ruilt en voet bij stuk houdt.',

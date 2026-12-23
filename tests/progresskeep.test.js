@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { MODULES, loadModule, moduleOf } from '../src/content/courses/index.js';
+import { MODULES, loadModule, moduleOf, isRetiring } from '../src/content/courses/index.js';
 import { kindOf } from '../src/core/questionkinds.js';
 import { slotProblems, aliasPinProblems } from './fixtures/perf-pins.js';
 import { ALIAS_WAVES, canonical, slotTargets, lessonAlias } from '../src/content/courses/aliases.js';
@@ -64,7 +64,7 @@ test('v13: modules rebuilt as topics × levels keep their old lessons’ recall 
     // an id that is an alias source may have left its module (a retiring one); the others stay in it and the module has topics
     const moves = lessonAlias();
     for (const id of Object.keys(pins)) if (!(id in moves)) assert.equal(moduleOf(id), mod, `${f}: ${id} is from another module`);
-    if (Object.keys(pins).some((id) => !(id in moves))) assert.ok(Array.isArray(MODULES.find((m) => m.id === mod).topics), `${mod} has no topics yet`);
+    if (Object.keys(pins).some((id) => !(id in moves))) { const meta = MODULES.find((m) => m.id === mod); assert.ok(Array.isArray(meta.topics) || isRetiring(meta), `${mod} has no topics yet`); }
     await assertKept(pins);
   }
 });
@@ -134,12 +134,14 @@ export function partPinProblems(modules, pins) {
 }
 
 // The retype list against the recall pins: [] when every entry is a pinned num slot of a split lesson.
-export function retypeProblems(retypedSlots, modules, recallPins) {
+// A slot is keyed by the id it was pinned under; a moved lesson is split under its new id (the alias table).
+export function retypeProblems(retypedSlots, modules, recallPins, waves = ALIAS_WAVES) {
   const out = [];
   for (const slot of Object.keys(retypedSlots)) {
     const [lessonId, n] = slot.split('#r');
-    const meta = modules.find((m) => m.id === moduleOf(lessonId));
-    if (!meta || !(meta.parts || {})[lessonId]) out.push(`${slot}: a slot is retyped only when its lesson is split`);
+    const now = canonical(waves, lessonId);
+    const meta = modules.find((m) => m.id === moduleOf(now));
+    if (!meta || !(meta.parts || {})[now]) out.push(`${slot}: a slot is retyped only when its lesson is split`);
     const pin = recallPins[lessonId];
     if (!pin || ['en', 'nl'].some((lang) => !(pin[lang] && pin[lang].recall[Number(n)] && pin[lang].recall[Number(n)].kind === 'num'))) out.push(`${slot}: only a pinned num slot can be retyped`);
   }
@@ -169,6 +171,11 @@ test('v19: only a pinned num slot of a split lesson can be on the retype list', 
     'eng.x.b': { en: { recall: [{ kind: 'num', number: 3 }] }, nl: { recall: [{ kind: 'num', number: 3 }] } } };
   assert.deepEqual(retypeProblems({ 'eng.x.a#r0': 'reason' }, mods, pins), []);
   assert.match(retypeProblems({ 'eng.x.b#r0': 'reason' }, mods, pins).join(), /only when its lesson is split/);
+  // a moved lesson: split under its new id it may be retyped, else not; the pin stays on the old id
+  const moved = { 'pm.old.a': { en: pins['eng.x.a'].en, nl: pins['eng.x.a'].nl } };
+  const to = (target) => [{ wave: 1, lessons: { 'pm.old.a': target } }];
+  assert.deepEqual(retypeProblems({ 'pm.old.a#r0': 'reason' }, mods, moved, to('eng.x.a')), []);
+  assert.match(retypeProblems({ 'pm.old.a#r0': 'reason' }, mods, moved, to('eng.x.b')).join(), /only when its lesson is split/);
   assert.match(retypeProblems({ 'eng.x.a#r1': 'reason' }, mods, pins).join(), /only a pinned num slot/);
   assert.match(retypeProblems({ 'eng.x.a#r5': 'reason' }, mods, pins).join(), /only a pinned num slot/);
 });

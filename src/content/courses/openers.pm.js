@@ -513,62 +513,6 @@ export default {
       en: 'With Expert a senior builds psychological safety. It is about how to measure it and how to respond when someone raises a problem. Afterwards you can read a score and choose a response that makes the next report possible.',
     },
   },
-  'pm.perform/indicators': {
-    2: {
-      nl: 'Nu je Werkkennis opent, vertaal je strategie naar de cijfers van een team. Je breekt een uitkomst op in delen die het team zelf kan beïnvloeden. Dan kun je beantwoorden hoe je een weekuitkomst uit uren, benutting en tempo opbouwt.',
-      en: 'As you step into Working knowledge, you translate strategy into a team’s numbers. You break an outcome into parts the team can influence itself. Then you can answer how to build a weekly output from hours, utilisation and speed.',
-    },
-    3: {
-      nl: 'Op Gevorderd definieer je een kengetal zodat niemand ruzie maakt. Je beslist wat telt, wanneer en vanaf welk moment. Straks kun je uitleggen wat een operationele definitie is en hoe je een leverpercentage zo vastlegt dat het niet kan schuiven.',
-      en: 'At Advanced you define a KPI so nobody argues. You decide what counts, when and from which moment. By the end you can explain what an operational definition is and how to fix a delivery percentage so it cannot drift.',
-    },
-    4: {
-      nl: 'Met Expert toetst een senior de samenhang tussen kengetallen. Het gaat om een strategiekaart, om maten zonder verband en om kritiek op de logica van de kaart. Aan het eind kun je een scorekaart terugbrengen tot wat echt stuurt.',
-      en: 'From Expert on, a senior tests the links between indicators. It is about a strategy map, measures without a connection and criticism of the logic of the map. Once you finish, you can cut a scorecard back to what really steers.',
-    },
-  },
-  'pm.perform/targets': {
-    2: {
-      nl: 'Zodra je Werkkennis bereikt, maak je doelen waar mensen in geloven. Je kijkt wanneer een moeilijk doel werkt en waarom een bandbreedte beter kan zijn dan één getal. Na afloop kun je beantwoorden onder welke voorwaarden een moeilijk doel presteert en waarom je een bereik kiest.',
-      en: 'When you reach Working knowledge, you make targets people believe in. You look at when a hard target works and why a range can beat a single figure. After this you can answer under which conditions a hard target performs and why to choose a range.',
-    },
-    3: {
-      nl: 'Bij Gevorderd stuur je met Hoshin Kanri. Je laat doelen via heen-en-weer gesprekken door de organisatie lopen en bepaalt wat een doorbraak is. Daarna kun je uitleggen wat een doorbraakdoel bepaalt en hoe je een bedrag aan slechte kwaliteit in doelen omzet.',
-      en: 'With Advanced you steer with Hoshin Kanri. You let targets flow through the organisation via back-and-forth conversations and determine what a breakthrough is. Afterwards you can explain what sets a breakthrough target and how to turn a cost of poor quality into goals.',
-    },
-    4: {
-      nl: 'Vanaf Expert weegt een senior doelen tegen spreiding. Het gaat om wat mensen doen als ze onder druk staan en om schommelingen die geen signaal zijn. Als je klaar bent, kun je beoordelen of een gemist doel een reden is voor actie of voor rust.',
-      en: 'Once you open Expert, a senior weighs targets against variation. It is about what people do under pressure and swings that are not a signal. When you are done, you can judge whether a missed target is a reason for action or for calm.',
-    },
-  },
-  'pm.perform/behaviour': {
-    2: {
-      nl: 'Op Werkkennis herken je gedrag dat cijfers vervormt. Je kent de wet van Goodhart en let op waarschuwingstekens. Straks kun je beantwoorden wat die wet zegt en wat je doet bij een vermoeden van gamen.',
-      en: 'At Working knowledge you recognise behaviour that distorts figures. You know Goodhart’s law and watch for warning signs. By the end you can answer what that law says and what to do when you suspect gaming.',
-    },
-    3: {
-      nl: 'Met Gevorderd kies je tussen meten om te leren en meten om te oordelen. Je ziet wat een oordeel met de gemeten waarden doet. Aan het eind kun je uitleggen wat Campbell toevoegt en waarom meldingen kunnen dalen terwijl het risico gelijk blijft.',
-      en: 'From Advanced on, you choose between measuring to learn and measuring to judge. You see what a verdict does to the measured values. Once you finish, you can explain what Campbell adds and why reports can fall while the risk stays the same.',
-    },
-    4: {
-      nl: 'Nu je Expert opent, coacht een senior de leider in de review. Het gaat om de verhouding tussen vragen en beweringen en om veiligheid in het gesprek. Dan kun je een reviewgesprek beoordelen op wat het met het team doet.',
-      en: 'As you step into Expert, a senior coaches the leader in the review. It is about the ratio of questions to statements and safety in the conversation. Then you can assess a review conversation on what it does to the team.',
-    },
-  },
-  'pm.perform/rhythm': {
-    2: {
-      nl: 'Bij Werkkennis bouw je een ritme dat blijft. Je kiest wie de review voorzit en welke cijfers bij welke frequentie horen. Daarna kun je beantwoorden wie een nieuwe review het best leidt en welk getal in een maandelijks overleg past.',
-      en: 'With Working knowledge you build a rhythm that lasts. You choose who chairs the review and which figures belong to which frequency. Afterwards you can answer who best leads a new review and which figure fits a monthly meeting.',
-    },
-    3: {
-      nl: 'Vanaf Gevorderd leid je de maandelijkse review van de plantmanager. Je kijkt naar plan tegen werkelijk en stuurt op afwijkingen. Als je klaar bent, kun je uitleggen wat sturen op uitzonderingen betekent en welke maanden aandacht verdienen.',
-      en: 'Once you open Advanced, you lead the plant manager’s monthly review. You look at plan against actual and steer on deviations. When you are done, you can explain what managing by exception means and which months deserve attention.',
-    },
-    4: {
-      nl: 'Zodra je Expert bereikt, scheidt een senior signaal van ruis in de review. Het gaat om natuurlijke grenzen van een wekelijks cijfer en om wanneer een reeks echt verschoven is. Na afloop kun je beoordelen of een afwijking uitleg vraagt of niet.',
-      en: 'When you reach Expert, a senior separates signal from noise in the review. It is about the natural limits of a weekly figure and when a series has really shifted. After this you can judge whether a deviation needs an explanation or not.',
-    },
-  },
   'pm.negotiate/prepare': {
     2: {
       nl: 'Op Werkkennis ken je je eigen alternatief en dat van de ander. Je zoekt de ruimte waarin een akkoord mogelijk is. Daarna kun je uitrekenen waar je ondergrens ligt en wat je het best doet voordat je onderhandelt met een zwak alternatief.',

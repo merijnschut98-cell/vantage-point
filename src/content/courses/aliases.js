@@ -7,7 +7,11 @@
 // Wave block: { wave: 1..7, module: 'perf.<slug>', seedDue: 'YYYY-MM-DD', lessons: { old: new },
 //   slots?: { old: { r<i>: 'r<j>' | { seed: 'r<j>' } } } }; an unlisted slot carries its box at the same index.
 // Fix block: { wave: '<k>-fix<n>', seedDue, slots } with no lessons and no module.
-export const ALIAS_WAVES = Object.freeze([]);
+export const ALIAS_WAVES = Object.freeze([
+  { wave: 1, module: 'perf.kpis', seedDue: '2027-01-04',
+    lessons: { 'pm.perform.kpis': 'perf.kpis.steer', 'pm.perform.tree': 'perf.kpis.tree', 'pm.perform.kpicard': 'perf.kpis.kpicard', 'pm.perform.strategymap': 'perf.kpis.strategymap' },
+    slots: { 'pm.perform.tree': { r0: { seed: 'r0' } }, 'pm.perform.strategymap': { r0: { seed: 'r0' } } } },
+]);
 
 const has = (o, k) => o !== null && typeof o === 'object' && Object.hasOwn(o, k);
 

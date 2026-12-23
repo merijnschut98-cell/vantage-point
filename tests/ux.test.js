@@ -82,10 +82,10 @@ test('start screen: exactly one card is suggested, the first subject not yet pra
   const all = { ...spoke, courses: { eng: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] }, pm: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] }, perf: { lessons: {}, sessions: [{ day: TODAY, kind: 'lesson', ts: NOW }] } } };
   const b = startCards(all, TODAY, nl, 'nl', NOW);
   assert.ok(b.every((c) => c.done));
-  // A subject whose modules are all still to come has nothing to begin: never suggested. perf.data is live,
-  // so it is left out: what remains of perf is the seven modules still to come.
+  // A subject whose modules are all still to come has nothing to begin: never suggested. perf.data and
+  // perf.kpis are live, so they are left out: what remains of perf is the six modules still to come.
   const { perf, ...three } = all.courses;
-  const coming = MODULES.filter((m) => m.id !== 'perf.data');
+  const coming = MODULES.filter((m) => !['perf.data', 'perf.kpis'].includes(m.id));
   const c = startCards({ ...all, courses: three }, TODAY, nl, 'nl', NOW, coming);
   assert.deepEqual(c.map((x) => [x.subject, x.reason === 'done', x.suggested]).at(-1), ['perf', true, false]);
   assert.equal(c.filter((x) => x.suggested).length, 1);

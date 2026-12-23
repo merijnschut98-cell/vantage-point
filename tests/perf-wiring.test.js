@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import { load, save, parseBackup, defaultState, FOLDED_KEY, FOLDED_VALUE } from '../src/core/storage.js';
 import { mergeStates, syncable } from '../src/core/sync.js';
 import { foldAliases } from '../src/core/idalias.js';
+import { MODULES } from '../src/content/courses/index.js';
+import { ENTRY } from './fixtures/pm-perform-at.js';
 import { sigMax } from '../src/core/joins.js';
 import { lessonAlias, slotTargets } from '../src/content/courses/aliases.js';
 import { scheduleCourseReview } from '../src/core/coursereview.js';
@@ -20,10 +22,12 @@ const M = (k) => (l, r) => mergeStates(l, r, wavesAt(k));
 const memWith = (s) => { const b = mem(); oldSave(b, s); return b; };
 const copy = (o) => JSON.parse(JSON.stringify(o));
 
-test('perf wiring: with the real, empty table the new load is the w0 load plus an empty perf record (Focus 5)', () => {
+// The module list as it was before wave 1.
+const FROZEN = MODULES.map((m) => (m.id === 'pm.perform' ? ENTRY : m));
+test('perf wiring: with an empty table and the module list from before wave 1, the new load is the w0 load plus an empty perf record (Focus 5)', () => {
   for (const raw of [JSON.stringify(BEFORE.state), read('v18-state-before-micro.json'), JSON.stringify(JSON.parse(read('v19-state-before-speak-modules.json')).state)]) {
-    const now = load({ getItem: () => raw, setItem() {} });
-    const was = oldLoad({ getItem: () => raw, setItem() {} });
+    const now = load({ getItem: () => raw, setItem() {} }, FROZEN, []);
+    const was = oldLoad({ getItem: () => raw, setItem() {} }, FROZEN);
     assert.deepEqual(now, { ...was, courses: { ...was.courses, perf: defaultState().courses.perf } });
   }
 });

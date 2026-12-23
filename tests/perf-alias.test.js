@@ -89,7 +89,6 @@ test('the fold: plans, prepped events and the plan draft', () => {
 
 test('release 0: an empty table leaves the state alone, but the title is copied both ways', () => {
   assert.equal(F(BEFORE.state, []), BEFORE.state);
-  assert.equal(F(BEFORE.state), BEFORE.state);
   const t = { rank: 1, ts: 111 }; const withPerf = { ...BEFORE.state, courses: { ...BEFORE.state.courses, perf: { lessons: {}, sessions: [], plans: [], prepped: [] } } };
   assert.deepEqual(F({ ...withPerf, titles: { ...withPerf.titles, perf: t } }, []).courses.perf.title, t);                          // titles -> copy
   assert.deepEqual(F({ ...withPerf, courses: { ...withPerf.courses, perf: { ...withPerf.courses.perf, title: t } } }, []).titles.perf, t);   // copy -> titles (a w0 phone stripped it)

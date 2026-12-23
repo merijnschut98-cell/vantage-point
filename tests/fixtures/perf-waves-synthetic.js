@@ -1,7 +1,7 @@
 // A synthetic table for the perf id move: nine shipped blocks (one withdrawn, one fix), the module lists of
 // each release, and the old lesson sizes. Tests use it in place of the real, empty ALIAS_WAVES.
 // A "wave-k client" is today's code with wavesAt(k) and modulesAt(k).
-import { MODULES } from '../../src/content/courses/index.js';
+import { ENTRY } from './pm-perform-at.js';
 
 const deepFreeze = (o) => { if (o && typeof o === 'object' && !Object.isFrozen(o)) { Object.freeze(o); Object.values(o).forEach(deepFreeze); } return o; };
 const pairs = (module, slugs) => Object.fromEntries(slugs.map((s) => [`pm.perform.${s}`, `${module}.${s}`]));
@@ -24,7 +24,8 @@ export const WAVES = deepFreeze(SHIPPED.filter((b) => !b.withdrawn));
 export const RELEASES = 8;
 export const wavesAt = (k) => WAVES.slice(0, k);
 
-const live = MODULES.find((m) => m.id === 'pm.perform');
+// pm.perform as it was before wave 1 (frozen): the live entry loses lessons with every wave.
+const live = ENTRY;
 export const OLD_QUESTIONS = Object.fromEntries(live.lessons.map((l) => [l, 4]));
 
 const text = (en, nl = en) => ({ en, nl });

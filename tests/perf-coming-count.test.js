@@ -17,7 +17,9 @@ const TODAY = '2026-12-23';
 // perf.data live, with 16 lessons in four topics of four levels.
 const TOPICS = ['collect', 'trust', 'source', 'shape'].map((id) => ({ id, title: { en: id, nl: id }, levels: [1, 2, 3, 4].map((n) => `perf.data.${id}.${n}`) }));
 const LESSONS = TOPICS.flatMap((t) => t.levels);
-const dataLive = MODULES.map((m) => (m.id === 'perf.data' ? { ...m, coming: false, comingTopics: undefined, topics: TOPICS, lessons: LESSONS, questions: {} } : m));
+// Performance as it was at R1, with perf.kpis still to come: the cases that need exactly one open module.
+const R1 = MODULES.map((m) => (m.id === 'perf.kpis' ? { ...m, coming: true, topics: [], lessons: [], questions: {}, comingTopics: m.topics.map(({ id, title }) => ({ id, title })) } : m));
+const dataLive = R1.map((m) => (m.id === 'perf.data' ? { ...m, coming: false, comingTopics: undefined, topics: TOPICS, lessons: LESSONS, questions: {} } : m));
 const passed = (subject, ids) => ({ ...defaultState(), courses: { ...defaultState().courses, [subject]: { lessons: Object.fromEntries(ids.map((id) => [id, { passed: 1 }])), sessions: [] } } });
 const owned = (state, subject, modules) => courseSummary(state, subject, 'nl', TODAY, modules).tracks.map((x) => `${x.track} ${x.owned}/${x.total}`);
 
@@ -30,14 +32,14 @@ test('with one module live and passed, the level does not pass the modules still
 });
 
 test('a coming module is in neither the owned count nor the total of its track', () => {
-  assert.deepEqual(owned(defaultState(), 'perf'), ['direction 0/0', 'data 0/1', 'people 0/0']);
+  assert.deepEqual(owned(defaultState(), 'perf'), ['direction 0/1', 'data 0/1', 'people 0/0']);
   assert.deepEqual(owned(passed('perf', LESSONS), 'perf', dataLive), ['direction 0/0', 'data 1/1', 'people 0/0']);
 });
 
 test('eng and pm count as before', () => {
   const basis = (subject) => MODULES.filter((m) => m.subject === subject).flatMap((m) => (topicsOf(m) || []).map((t) => t.levels[0]).filter(Boolean));
   const all = (subject) => MODULES.filter((m) => m.subject === subject).flatMap((m) => m.lessons);
-  const pins = {eng: [[{level: 0, lessonsDone: 0, lessonsTotal: 448}, ['basics 0/12', 'discrete 0/5', 'grid 0/5', 'it 0/4']], [{level: 1, lessonsDone: 112, lessonsTotal: 448}, ['basics 0/12', 'discrete 0/5', 'grid 0/5', 'it 0/4']], [{level: 3, lessonsDone: 448, lessonsTotal: 448}, ['basics 0/12', 'discrete 0/5', 'grid 0/5', 'it 0/4']]], pm: [[{level: 0, lessonsDone: 0, lessonsTotal: 320}, ['project 0/16', 'agile 0/4']], [{level: 1, lessonsDone: 80, lessonsTotal: 320}, ['project 0/16', 'agile 0/4']], [{level: 3, lessonsDone: 320, lessonsTotal: 320}, ['project 0/16', 'agile 0/4']]]};
+  const pins = {eng: [[{level: 0, lessonsDone: 0, lessonsTotal: 448}, ['basics 0/12', 'discrete 0/5', 'grid 0/5', 'it 0/4']], [{level: 1, lessonsDone: 112, lessonsTotal: 448}, ['basics 0/12', 'discrete 0/5', 'grid 0/5', 'it 0/4']], [{level: 3, lessonsDone: 448, lessonsTotal: 448}, ['basics 0/12', 'discrete 0/5', 'grid 0/5', 'it 0/4']]], pm: [[{level: 0, lessonsDone: 0, lessonsTotal: 316}, ['project 0/16', 'agile 0/4']], [{level: 1, lessonsDone: 76, lessonsTotal: 316}, ['project 0/16', 'agile 0/4']], [{level: 3, lessonsDone: 316, lessonsTotal: 316}, ['project 0/16', 'agile 0/4']]]}; // W1: four lessons left pm.perform
   for (const subject of ['eng', 'pm']) {
     const got = [defaultState(), passed(subject, basis(subject)), passed(subject, all(subject))]
       .map((s) => [standing(s, subject), owned(s, subject)]);
@@ -59,14 +61,13 @@ test('Progress counts only the open module of Performance, none of it owned', ()
 });
 
 test('Progress says so where a subject has no module open (the state after a rollback)', () => {
-  const at = MODULES.findIndex((m) => m.id === 'perf.data');
-  const real = MODULES[at];
-  MODULES[at] = { ...real, coming: true, topics: [], lessons: [], questions: {} };
+  const open = MODULES.map((m, i) => [i, m]).filter(([, m]) => m.subject === 'perf' && !m.coming);
+  for (const [i, m] of open) MODULES[i] = { ...m, coming: true, topics: [], lessons: [], questions: {} };
   try {
     const text = progressText();
     assert.doesNotMatch(text, /[1-9]\/\d|0\/0/);
     assert.match(text, /Er is nog geen module open\./);
-  } finally { MODULES[at] = real; }
+  } finally { for (const [i, m] of open) MODULES[i] = m; }
 });
 
 test('the title card never asks for levels or medals the open modules cannot give', () => {
@@ -80,7 +81,7 @@ test('the title card never asks for levels or medals the open modules cannot giv
   assert.equal(line(passed('perf', LESSONS.slice(0, 5)), dataLive), 'Nog 7 niveaus en 1 bronzen medaille tot Gezel');
   assert.match(line(passed('perf', LESSONS), dataLive), /^Volgende titel: Vakman\. /);
   // Enough lessons open but too few modules for the medals: also later.
-  const wide = MODULES.map((m) => (m.id === 'perf.data' ? { ...m, coming: false, comingTopics: undefined, topics: undefined, lessons: Array.from({ length: 200 }, (_, i) => `perf.data.x${i}`), questions: {} } : m));
+  const wide = R1.map((m) => (m.id === 'perf.data' ? { ...m, coming: false, comingTopics: undefined, topics: undefined, lessons: Array.from({ length: 200 }, (_, i) => `perf.data.x${i}`), questions: {} } : m));
   assert.match(line({ ...defaultState(), titles: { perf: { rank: 2, ts: 1 } } }, wide), /^Volgende titel: Vakman\. /);
   // Subjects with every module open keep their count at every rank.
   for (const subject of ['eng', 'pm']) for (const rank of [0, 1, 2, 3]) assert.match(line({ ...defaultState(), titles: rank ? { [subject]: { rank, ts: 1 } } : {} }, MODULES, subject), /^Nog \d+ niveaus? /, `${subject} ${rank}`);

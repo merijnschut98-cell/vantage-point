@@ -1,4 +1,8 @@
 {
   "about": "Every alias block that has ever shipped, byte for byte, in order. An undone block stays here with \"withdrawn\": true. ALIAS_WAVES must equal the blocks without the withdrawn mark (design 3.4, rule 1).",
-  "blocks": []
+  "blocks": [
+    { "wave": 1, "module": "perf.kpis", "seedDue": "2027-01-04",
+      "lessons": { "pm.perform.kpis": "perf.kpis.steer", "pm.perform.tree": "perf.kpis.tree", "pm.perform.kpicard": "perf.kpis.kpicard", "pm.perform.strategymap": "perf.kpis.strategymap" },
+      "slots": { "pm.perform.tree": { "r0": { "seed": "r0" } }, "pm.perform.strategymap": { "r0": { "seed": "r0" } } } }
+  ]
 }

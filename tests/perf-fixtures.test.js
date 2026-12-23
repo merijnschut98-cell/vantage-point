@@ -5,7 +5,7 @@ import { SHIPPED, WAVES, RELEASES, wavesAt, modulesAt, withdrawnEra, OLD_QUESTIO
 import { BEFORE, mem, mulberry32, SEEDS, variant, withNewWork, addDays } from './fixtures/perf-gen.js';
 import { tableProblems } from './fixtures/perf-table-rules.js';
 import { lessonAlias } from '../src/content/courses/aliases.js';
-import { MODULES } from '../src/content/courses/index.js';
+import { ENTRY } from './fixtures/pm-perform-at.js';
 import { load as oldLoad, save as oldSave } from './fixtures/perf-w0-client/storage.js';
 import fs from 'node:fs';
 
@@ -45,7 +45,7 @@ test('the modules of each release', () => {
   assert.deepEqual(modulesAt(1).find((m) => m.id === 'perf.kpis').parts, { 'perf.kpis.steer': ['a', 'b', 'c'] });
   assert.equal(modulesAt(7).find((m) => m.id === 'perf.kpis').questions['perf.kpis.strategymap'], 4);
   assert.equal(modulesAt(8).find((m) => m.id === 'perf.kpis').questions['perf.kpis.strategymap'], 5);
-  const live = MODULES.find((m) => m.id === 'pm.perform');
+  const live = ENTRY;
   assert.deepEqual(modulesAt(0).find((m) => m.id === 'pm.perform').topics, live.topics);
   assert.deepEqual(modulesAt(0).find((m) => m.id === 'pm.perform').questions, live.questions);
   assert.equal(modulesAt(1).find((m) => m.id === 'perf.kpis').track, 'direction');

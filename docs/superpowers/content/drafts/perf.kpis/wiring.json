@@ -1,0 +1,332 @@
+{
+ "entry": {
+  "id": "perf.kpis",
+  "subject": "perf",
+  "track": "direction",
+  "level": 1,
+  "topics": [
+   {
+    "id": "few",
+    "title": {
+     "en": "The few that matter",
+     "nl": "De paar die tellen"
+    },
+    "levels": [
+     "perf.kpis.steer",
+     "perf.kpis.choose",
+     "perf.kpis.basket",
+     "perf.kpis.prune"
+    ]
+   },
+   {
+    "id": "lead",
+    "title": {
+     "en": "Leading and lagging",
+     "nl": "Voorlopend en achterlopend"
+    },
+    "levels": [
+     "perf.kpis.chain",
+     "perf.kpis.findlead",
+     "perf.kpis.predict",
+     "perf.kpis.activity"
+    ]
+   },
+   {
+    "id": "tree",
+    "title": {
+     "en": "From goal to indicators",
+     "nl": "Van doel naar indicatoren"
+    },
+    "levels": [
+     "perf.kpis.drivers",
+     "perf.kpis.tree",
+     "perf.kpis.shape",
+     "perf.kpis.strategymap"
+    ]
+   },
+   {
+    "id": "define",
+    "title": {
+     "en": "Defining an indicator",
+     "nl": "Een indicator definiëren"
+    },
+    "levels": [
+     "perf.kpis.meaning",
+     "perf.kpis.kpicard",
+     "perf.kpis.change",
+     "perf.kpis.dictionary"
+    ]
+   }
+  ],
+  "lessons": [
+   "perf.kpis.steer",
+   "perf.kpis.choose",
+   "perf.kpis.basket",
+   "perf.kpis.prune",
+   "perf.kpis.chain",
+   "perf.kpis.findlead",
+   "perf.kpis.predict",
+   "perf.kpis.activity",
+   "perf.kpis.drivers",
+   "perf.kpis.tree",
+   "perf.kpis.shape",
+   "perf.kpis.strategymap",
+   "perf.kpis.meaning",
+   "perf.kpis.kpicard",
+   "perf.kpis.change",
+   "perf.kpis.dictionary"
+  ],
+  "questions": {
+   "perf.kpis.steer": 5,
+   "perf.kpis.choose": 5,
+   "perf.kpis.basket": 5,
+   "perf.kpis.prune": 5,
+   "perf.kpis.chain": 4,
+   "perf.kpis.findlead": 5,
+   "perf.kpis.predict": 5,
+   "perf.kpis.activity": 5,
+   "perf.kpis.drivers": 4,
+   "perf.kpis.tree": 4,
+   "perf.kpis.shape": 5,
+   "perf.kpis.strategymap": 4,
+   "perf.kpis.meaning": 4,
+   "perf.kpis.kpicard": 4,
+   "perf.kpis.change": 5,
+   "perf.kpis.dictionary": 5
+  },
+  "parts": {
+   "perf.kpis.steer": [
+    "steer",
+    "leadlag",
+    "pair",
+    "views"
+   ],
+   "perf.kpis.choose": [
+    "tests",
+    "twelve",
+    "retire",
+    "no"
+   ],
+   "perf.kpis.basket": [
+    "guard",
+    "levels",
+    "standard",
+    "test"
+   ],
+   "perf.kpis.prune": [
+    "grow",
+    "question",
+    "lose",
+    "prune",
+    "back"
+   ],
+   "perf.kpis.chain": [
+    "words",
+    "place",
+    "story"
+   ],
+   "perf.kpis.findlead": [
+    "sort",
+    "back",
+    "week",
+    "write"
+   ],
+   "perf.kpis.predict": [
+    "two",
+    "lines",
+    "delay",
+    "apart"
+   ],
+   "perf.kpis.activity": [
+    "count",
+    "slow",
+    "honest",
+    "questions"
+   ],
+   "perf.kpis.drivers": [
+    "top",
+    "depends",
+    "read"
+   ],
+   "perf.kpis.tree": [
+    "kinds",
+    "factors",
+    "owner",
+    "stop"
+   ],
+   "perf.kpis.shape": [
+    "fit",
+    "push",
+    "depth",
+    "audience"
+   ],
+   "perf.kpis.strategymap": [
+    "arrow",
+    "test",
+    "clean",
+    "gaps"
+   ],
+   "perf.kpis.meaning": [
+    "twopeople",
+    "fourq",
+    "late"
+   ],
+   "perf.kpis.kpicard": [
+    "card",
+    "ratio",
+    "tail",
+    "break"
+   ],
+   "perf.kpis.change": [
+    "cost",
+    "parallel",
+    "restate",
+    "plants",
+    "system"
+   ],
+   "perf.kpis.dictionary": [
+    "book",
+    "who",
+    "local",
+    "model",
+    "check"
+   ]
+  }
+ },
+ "parts": {
+  "perf.kpis.steer": [
+   "steer",
+   "leadlag",
+   "pair",
+   "views"
+  ],
+  "perf.kpis.choose": [
+   "tests",
+   "twelve",
+   "retire",
+   "no"
+  ],
+  "perf.kpis.basket": [
+   "guard",
+   "levels",
+   "standard",
+   "test"
+  ],
+  "perf.kpis.prune": [
+   "grow",
+   "question",
+   "lose",
+   "prune",
+   "back"
+  ],
+  "perf.kpis.chain": [
+   "words",
+   "place",
+   "story"
+  ],
+  "perf.kpis.findlead": [
+   "sort",
+   "back",
+   "week",
+   "write"
+  ],
+  "perf.kpis.predict": [
+   "two",
+   "lines",
+   "delay",
+   "apart"
+  ],
+  "perf.kpis.activity": [
+   "count",
+   "slow",
+   "honest",
+   "questions"
+  ],
+  "perf.kpis.drivers": [
+   "top",
+   "depends",
+   "read"
+  ],
+  "perf.kpis.tree": [
+   "kinds",
+   "factors",
+   "owner",
+   "stop"
+  ],
+  "perf.kpis.shape": [
+   "fit",
+   "push",
+   "depth",
+   "audience"
+  ],
+  "perf.kpis.strategymap": [
+   "arrow",
+   "test",
+   "clean",
+   "gaps"
+  ],
+  "perf.kpis.meaning": [
+   "twopeople",
+   "fourq",
+   "late"
+  ],
+  "perf.kpis.kpicard": [
+   "card",
+   "ratio",
+   "tail",
+   "break"
+  ],
+  "perf.kpis.change": [
+   "cost",
+   "parallel",
+   "restate",
+   "plants",
+   "system"
+  ],
+  "perf.kpis.dictionary": [
+   "book",
+   "who",
+   "local",
+   "model",
+   "check"
+  ]
+ },
+ "shell": [
+  "src/content/courses/perf/kpis.nl.js",
+  "src/content/courses/perf/kpis.en.js",
+  "src/content/courses/pictures/perf.kpis.js",
+  "src/content/courses/banks/perf.kpis.nl.js",
+  "src/content/courses/banks/perf.kpis.en.js",
+  "src/content/courses/banks/perf.kpis.blueprint.js"
+ ],
+ "sizes": {
+  "src/content/courses/perf/kpis.nl.js": {
+   "raw": 265881,
+   "gzip": 72593
+  },
+  "src/content/courses/perf/kpis.en.js": {
+   "raw": 255270,
+   "gzip": 69028
+  },
+  "src/content/courses/pictures/perf.kpis.js": {
+   "raw": 13762,
+   "gzip": 2992
+  },
+  "src/content/courses/banks/perf.kpis.nl.js": {
+   "raw": 49719,
+   "gzip": 13940
+  },
+  "src/content/courses/banks/perf.kpis.en.js": {
+   "raw": 47898,
+   "gzip": 13289
+  },
+  "src/content/courses/banks/perf.kpis.blueprint.js": {
+   "raw": 9858,
+   "gzip": 3934
+  }
+ },
+ "total": {
+  "raw": 642388,
+  "gzip": 175776
+ }
+}

@@ -1,6 +1,7 @@
 // Checks one course module (both languages) against the lesson schema. Used by
 // the content tests and by whoever writes content. Returns a list of problems;
 // an empty list means the module is valid. Pure.
+import { retiringTier } from '../../core/questionlint.js';
 import { containsAnswer } from '../../core/hint.js';
 import { KINDS, kindOf, gapKey } from '../../core/questionkinds.js';
 import { KINDS as PICTURE_KINDS, pictureLabels } from '../../ui/picture.js';
@@ -94,6 +95,8 @@ function checkPushback(p, at, errs) {
   else if (words(p.model) > 70) errs.push(`${at}: pushback model has ${words(p.model)} words (max 70)`);
   if (!Array.isArray(p.rubric) || p.rubric.length !== 3 || !p.rubric.every(str)) errs.push(`${at}: pushback rubric needs exactly 3 lines`);
 }
+
+export { retiringTier };
 
 // tier: the lesson's level, from its place in a topic, else the module level.
 export function checkLesson(l, meta, lang, errs, tier = meta.level) {
@@ -781,7 +784,7 @@ export function validateModule(en, nl, meta, opts = {}) {
       if (!l || !meta.lessons.includes(l.id)) continue;
       if (Array.isArray(l.parts)) checkParts(l, meta, lang, errs, opts.whyPending); // micro lessons: the parts first, then today's checks on the flattened lesson
       else if (meta.parts && meta.parts[l.id]) errs.push(`${lang} ${l.id}: the index lists parts for it but the lesson has none`);
-      checkLesson(flatLesson(l), meta, lang, errs, tiers.get(l.id) ?? meta.level);
+      checkLesson(flatLesson(l), meta, lang, errs, tiers.get(l.id) ?? retiringTier(meta, l.id) ?? meta.level);
     }
     checkSelectAllSpread(lessons.filter(Boolean), lang, errs);
     // A topic module defines each term once (in the lowest level that uses it);

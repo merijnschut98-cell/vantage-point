@@ -124,7 +124,7 @@ for (const subject of SUBJECTS) {
     const sentences = (s) => String(s).split(/(?<=[.!?])\s+|\n+/).map((x) => x.trim()).filter((x) => x.length >= 30);
     for (const m of mods(subject)) {
       const lessons = { nl: (await loadModule(subject, m.id, 'nl')).lessons, en: (await loadModule(subject, m.id, 'en')).lessons };
-      for (const t of m.topics) {
+      for (const t of m.topics || []) { // a retiring module has none
         for (const level of [2, 3, 4]) {
           const id = t.levels[level - 1];
           if (!id) continue;

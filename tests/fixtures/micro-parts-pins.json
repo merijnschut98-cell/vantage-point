@@ -5250,6 +5250,102 @@
       "worst",
       "swap",
       "both"
+    ],
+    "perf.kpis.steer": [
+      "steer",
+      "leadlag",
+      "pair",
+      "views"
+    ],
+    "perf.kpis.choose": [
+      "tests",
+      "twelve",
+      "retire",
+      "no"
+    ],
+    "perf.kpis.basket": [
+      "guard",
+      "levels",
+      "standard",
+      "test"
+    ],
+    "perf.kpis.prune": [
+      "grow",
+      "question",
+      "lose",
+      "prune",
+      "back"
+    ],
+    "perf.kpis.chain": [
+      "words",
+      "place",
+      "story"
+    ],
+    "perf.kpis.findlead": [
+      "sort",
+      "back",
+      "week",
+      "write"
+    ],
+    "perf.kpis.predict": [
+      "two",
+      "lines",
+      "delay",
+      "apart"
+    ],
+    "perf.kpis.activity": [
+      "count",
+      "slow",
+      "honest",
+      "questions"
+    ],
+    "perf.kpis.drivers": [
+      "top",
+      "depends",
+      "read"
+    ],
+    "perf.kpis.tree": [
+      "kinds",
+      "factors",
+      "owner",
+      "stop"
+    ],
+    "perf.kpis.shape": [
+      "fit",
+      "push",
+      "depth",
+      "audience"
+    ],
+    "perf.kpis.strategymap": [
+      "arrow",
+      "test",
+      "clean",
+      "gaps"
+    ],
+    "perf.kpis.meaning": [
+      "twopeople",
+      "fourq",
+      "late"
+    ],
+    "perf.kpis.kpicard": [
+      "card",
+      "ratio",
+      "tail",
+      "break"
+    ],
+    "perf.kpis.change": [
+      "cost",
+      "parallel",
+      "restate",
+      "plants",
+      "system"
+    ],
+    "perf.kpis.dictionary": [
+      "book",
+      "who",
+      "local",
+      "model",
+      "check"
     ]
   }
 }

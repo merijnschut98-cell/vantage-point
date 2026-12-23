@@ -108,6 +108,14 @@ export function lintQuestion(qn, ctx = {}) {
   return out;
 }
 
+// A retiring module has no topics any more (perf id move), but its waiting lessons were written for their old
+// place in them. The level of each, so the level rules keep judging them as before.
+const RETIRING_TIERS = { 'pm.perform': {
+  kpis: 1, tree: 2, kpicard: 3, strategymap: 4, smart: 1, targets: 2, hoshin: 3, deming: 4,
+  dialogue: 1, gaming: 2, campbell: 3, coach: 4, board: 1, rhythm: 2, monthly: 3, signals: 4,
+} };
+export const retiringTier = (meta, id) => (meta.retiring === true ? (RETIRING_TIERS[meta.id] || {})[String(id).split('.')[2]] : undefined);
+
 function tiersOf(meta) {
   const tiers = new Map();
   for (const t of Array.isArray(meta.topics) ? meta.topics : []) ((t && t.levels) || []).forEach((id, i) => { if (!tiers.has(id)) tiers.set(id, i + 1); });
@@ -119,7 +127,7 @@ export function lintModule(moduleContent, meta, lang) {
   const tiers = tiersOf(meta);
   const out = [];
   for (const l of (moduleContent && moduleContent.lessons) || []) {
-    const tier = tiers.get(l.id) ?? meta.level;
+    const tier = tiers.get(l.id) ?? retiringTier(meta, l.id) ?? meta.level;
     const topicText = [l.title, ...(l.teach || []), l.example && l.example.text, l.said, ...(l.terms || []).flatMap((t) => [t.term, t.def])].filter(Boolean).join(' ');
     const groups = [['pre', 'p', l.pre || []], ['recall', 'r', l.recall || []], ['recall', 'c', l.practice || []]]; // practice (#c) is linted as recall
     for (const [kind, tag, list] of groups) {

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { ALIAS_WAVES, lessonAlias, slotTargets, canonical } from '../src/content/courses/aliases.js';
 import { MODULES } from '../src/content/courses/index.js';
 import { tableProblems } from './fixtures/perf-table-rules.js';
+import { ENTRY } from './fixtures/pm-perform-at.js';
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
 const src = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -72,7 +73,8 @@ test('design tests 18 and 19: the real table is the shipped blocks and the plan'
   const shipped = read('alias-shipped.json');
   const plan = read('perf-alias-plan.json');
   assert.equal(JSON.stringify(ALIAS_WAVES), JSON.stringify(shipped.blocks.filter((b) => !b.withdrawn)));
-  assert.deepEqual(tableProblems(ALIAS_WAVES, { shipped, plan }), []);
+  // the old lessons' question counts come from the frozen entry: the index loses them with every wave
+  assert.deepEqual(tableProblems(ALIAS_WAVES, { shipped, plan, oldQuestions: ENTRY.questions }), []);
   assert.equal(plan.rows.length, 16);
   const still = (MODULES.find((m) => m.id === 'pm.perform') || { lessons: [] }).lessons;
   assert.deepEqual(new Set(plan.rows.map((r) => r.old)), new Set([...still, ...Object.keys(lessonAlias())]));
@@ -81,7 +83,7 @@ test('design tests 18 and 19: the real table is the shipped blocks and the plan'
   assert.deepEqual(count, { 'perf.kpis': 4, 'perf.goals': 4, 'perf.variation': 1, 'perf.dashboards': 1, 'perf.rhythm': 2, 'perf.behaviour': 2, 'perf.conversation': 2 });
   for (const r of plan.rows) assert.ok(r.new.startsWith(`${r.module}.`));
   assert.equal(Object.isFrozen(ALIAS_WAVES), true);
-  assert.deepEqual(ALIAS_WAVES, []);
+  assert.deepEqual(ALIAS_WAVES.map((b) => b.wave), shipped.blocks.filter((b) => !b.withdrawn).map((b) => b.wave));
 });
 
 test('the table file is in the service worker shell', () => {
