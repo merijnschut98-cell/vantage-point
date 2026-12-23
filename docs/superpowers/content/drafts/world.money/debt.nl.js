@@ -516,7 +516,7 @@ export default {
           ],
           why: ['Meer geld kan de vraag aanjagen, maar alleen als het ook wordt uitgegeven. Blijft het op rekeningen staan, dan stijgen de prijzen niet mee.'],
           simpler: ['Stel dat iedereen ineens meer geld heeft maar niets extra koopt. Dan gebeurt er weinig. Pas als men gaat uitgeven, merk je het aan de prijzen.'],
-          ask: ['c0'],
+          ask: ['r6', 'c0'],
         },
         {
           id: 'money',
@@ -546,7 +546,7 @@ export default {
           ],
           why: ['De premie van een jongere kan langer renderen. Met dezelfde opbouw voor iedereen kwam dat voordeel deels bij ouderen terecht.'],
           simpler: ['Stel dat twee mensen evenveel inleggen, de een jong en de ander bijna met pensioen. Het geld van de jongste groeit nog veel jaren, dat van de oudste niet.'],
-          ask: ['c1'],
+          ask: ['r7', 'c1'],
         },
         {
           id: 'debate',
@@ -583,8 +583,8 @@ export default {
         {
           q: 'De schuld van een land gaat van 89 naar 91 procent van het bbp. Een collega zegt: “Nu zakt de groei in.” Wat klopt na de discussie van 2013?',
           hint: 'Kijk naar wat er bij de nameting veranderde en wat er bleef.',
-          options: ['Twee punten erbij geeft geen aangetoonde knik in de groei', 'Boven 90 procent krimpt de economie gemiddeld', 'Schuld en groei hebben niets met elkaar te maken', 'De grens ligt niet bij 90 maar precies bij 60'],
-          answer: 'Twee punten erbij geeft geen aangetoonde knik in de groei',
+          options: ['Twee punten erbij geeft geen bewezen knik in de groei', 'Boven 90 procent krimpt de economie gemiddeld', 'Schuld en groei hebben niets met elkaar te maken', 'De grens ligt niet bij 90 maar precies bij 60'],
+          answer: 'Twee punten erbij geeft geen bewezen knik in de groei',
           lintOk: 'absolute: the wrong options are the overclaims this question tests',
           why: 'Na de rekenfout bleef er wat lagere groei bij hoge schuld, maar geen scherpe drempel. Wat oorzaak is en wat gevolg, is niet beslecht.',
         },
@@ -598,8 +598,8 @@ export default {
         {
           q: 'Een collega van 26 vraagt wat het nieuwe pensioenstelsel voor hem verandert. Wat klopt voor de meeste regelingen?',
           hint: 'Denk aan waar de inleg terechtkomt en wie de schommelingen merkt.',
-          options: ['Zijn pensioenbedrag staat nu vast en zeker', 'Zijn inleg gaat naar een eigen pot die kan stijgen en dalen', 'Zijn oude opbouw vervalt en begint opnieuw bij nul', 'Zijn premie gaat voortaan naar de staatsschuld'],
-          answer: 'Zijn inleg gaat naar een eigen pot die kan stijgen en dalen',
+          options: ['Zijn pensioenbedrag staat nu vast en zeker', 'Zijn inleg gaat naar een eigen pot die op en neer kan', 'Zijn oude opbouw vervalt en begint opnieuw bij nul', 'Zijn premie gaat voortaan naar de staatsschuld'],
+          answer: 'Zijn inleg gaat naar een eigen pot die op en neer kan',
           why: 'Er is een eigen pot, en de uitkering hangt sterker af van de beleggingen. Oude opbouw wordt meestal omgezet, niet gewist.',
         },
         {
@@ -609,6 +609,22 @@ export default {
           options: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Tegenstanders wezen op de kosten van twee stelsels naast elkaar', 'Tegenstanders vonden dat eigen keuze de solidariteit aantast', 'Het voorstel wilde iedereen in het oude stelsel houden', 'Invaren betekent dat oude aanspraken worden gewist'],
           answers: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Tegenstanders wezen op de kosten van twee stelsels naast elkaar', 'Tegenstanders vonden dat eigen keuze de solidariteit aantast'],
           why: 'Het voorstel gaf ieder een eigen keuze, het hield niet iedereen in het oude stelsel. Invaren zet oude aanspraken om naar een persoonlijk vermogen.',
+        },
+        {
+          q: 'Een kennis stelt voor: “Laat de ECB de nieuwe uitgaven van de staat gewoon rechtstreeks betalen.” Wat klopt voor de eurozone?',
+          hint: 'Let op van wie de centrale bank wel en niet mag kopen.',
+          options: ['Rechtstreeks bij een staat kopen is de centrale bank verboden', 'Het mag zolang de inflatie onder de twee procent blijft', 'Het mag als het parlement van dat land ermee instemt', 'Het gebeurde al toen de ECB obligaties op de markt kocht'],
+          answer: 'Rechtstreeks bij een staat kopen is de centrale bank verboden',
+          why: 'Kopen op de markt, van beleggers, is iets anders dan de staat zelf betalen. Het tweede sluit het Europese verdrag uit.',
+        },
+        {
+          q: 'Een collega van 50 zegt: “Die overstap raakt mij net zo als iemand van 25.” Wat is het beste antwoord?',
+          kind: 'best',
+          hint: 'Denk aan hoe lang een premie nog kan renderen.',
+          options: ['Je kunt zelf weigeren dat je oude pensioen meegaat', 'Vooral mensen onder de 30 gaan er waarschijnlijk op achteruit', 'Je oude opbouw valt weg, dus je begint opnieuw bij nul', 'Rond jouw leeftijd kan er nadeel zijn, vraag naar compensatie'],
+          answer: 'Rond jouw leeftijd kan er nadeel zijn, vraag naar compensatie',
+          close: 'Je kunt zelf weigeren dat je oude pensioen meegaat',
+          why: 'Tussen ongeveer 40 en 55 kan de overstap nadelig uitpakken, en soms is er compensatie. Bij een pensioenfonds kun je dat niet zelf weigeren: werkgevers en vakbonden beslissen over invaren.',
         },
       ],
       practice: [

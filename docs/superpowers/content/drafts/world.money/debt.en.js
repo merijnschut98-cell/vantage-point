@@ -369,7 +369,7 @@ export default {
           id: 'ecb',
           title: 'The bank that can step in',
           teach: [
-            'In July 2012 the president of the ECB said that, within its mandate, the bank would do whatever it took to save the euro. Rates then came down again.\n\nSince 2022 the ECB also has a tool, the TPI, to buy bonds when markets get unsettled without good reason. Conditions apply, such as sustainable public finances.\n\nNot everyone is at ease with this. In 2015, when the ECB started buying government bonds on a large scale, the German central bank warned that such a buyer can ease the pressure on governments to get their budgets in order.',
+            'In July 2012 the ECB president said the bank would, within its mandate, do whatever it took to save the euro. Rates then fell.\n\nSince 2022 the ECB also has a tool, the TPI, to buy bonds when markets get unsettled without good reason. Conditions apply, such as sustainable public finances.\n\nNot everyone likes this. In 2015, as the ECB began large-scale bond buying, the German central bank warned that such a buyer eases the pressure on governments to fix their budgets.',
           ],
           why: ['A buyer with deep pockets standing by removes the fear that nobody will lend any more. Sometimes the threat alone is enough.'],
           simpler: ['If a rich uncle promises to help in a panic, the queue at the bank gets shorter by itself, often without him paying a thing.'],
@@ -436,7 +436,7 @@ export default {
           q: 'Fill in: the difference in interest between a country’s government bonds and Germany’s is called the ___.',
           kind: 'gap',
           text: 'Italy compared with Germany: the ___.',
-          accept: ['spread', 'risk premium', 'yield spread'],
+          accept: ['spread'],
           hint: 'It measures the distance between two rates.',
           why: 'The spread is the extra rate investors ask.',
         },
@@ -515,7 +515,7 @@ export default {
           ],
           why: ['More money can drive up demand, but only if it is spent. If it stays in accounts, prices do not follow.'],
           simpler: ['Say everyone suddenly has more money but buys nothing extra. Little happens. Only when people start spending do you see it in prices.'],
-          ask: ['c0'],
+          ask: ['r6', 'c0'],
         },
         {
           id: 'money',
@@ -545,7 +545,7 @@ export default {
           ],
           why: ['A young person’s premium has longer to earn returns. With the same accrual for everyone, part of that advantage went to older people.'],
           simpler: ['Say two people put in the same amount, one young and one close to retiring. The youngest one’s money grows for many more years, the oldest one’s does not.'],
-          ask: ['c1'],
+          ask: ['r7', 'c1'],
         },
         {
           id: 'debate',
@@ -597,8 +597,8 @@ export default {
         {
           q: 'A colleague of 26 asks what the new pension system changes for him. What is right for most schemes?',
           hint: 'Think of where the contribution ends up and who notices the ups and downs.',
-          options: ['His pension amount is now fixed and certain', 'His contribution goes into an own pot that can rise and fall', 'His old accrual is lost and starts again at zero', 'His premium now goes to the government debt'],
-          answer: 'His contribution goes into an own pot that can rise and fall',
+          options: ['His pension amount is now fixed and certain', 'His money goes into an own pot that can rise and fall', 'His old accrual is lost and starts again at zero', 'His premium now goes to the government debt'],
+          answer: 'His money goes into an own pot that can rise and fall',
           why: 'There is an own pot, and the payout depends more strongly on the investments. Old accrual is usually converted, not wiped.',
         },
         {
@@ -608,6 +608,22 @@ export default {
           options: ['Supporters of own choice pointed to more investment risk', 'Opponents pointed to the cost of two systems side by side', 'Opponents held that own choice weakens solidarity', 'The proposal wanted to keep everyone in the old system', 'Converting means old entitlements are wiped'],
           answers: ['Supporters of own choice pointed to more investment risk', 'Opponents pointed to the cost of two systems side by side', 'Opponents held that own choice weakens solidarity'],
           why: 'The proposal gave each person a choice; it did not keep everyone in the old system. Converting turns old entitlements into a personal pot.',
+        },
+        {
+          q: 'An acquaintance suggests: “Just let the ECB pay for the state’s new spending directly.” What holds in the euro area?',
+          hint: 'Note from whom the central bank may and may not buy.',
+          options: ['The central bank is banned from buying straight from a state', 'It is allowed as long as inflation stays below two per cent', 'It is allowed if the parliament of that country agrees to it', 'It already happened when the ECB bought bonds on the market'],
+          answer: 'The central bank is banned from buying straight from a state',
+          why: 'Buying on the market, from investors, is not the same as paying the state itself. The European treaty rules out the second.',
+        },
+        {
+          q: 'A colleague of 50 says: “That switch hits me the same as someone of 25.” What is the best answer?',
+          kind: 'best',
+          hint: 'Think of how long a premium still has to earn returns.',
+          options: ['You can refuse to have your old pension moved over', 'It is mainly people under 30 who are likely to lose out', 'Your old accrual is wiped, so you start again from zero', 'Around your age you may lose out, so ask about compensation'],
+          answer: 'Around your age you may lose out, so ask about compensation',
+          close: 'You can refuse to have your old pension moved over',
+          why: 'Between roughly 40 and 55 the switch can work out badly, and sometimes there is compensation. With a pension fund you cannot refuse on your own: employers and unions decide on the move.',
         },
       ],
       practice: [
