@@ -13,6 +13,10 @@ Company figures (rejects, amounts, dates, people) are story data and need no sou
 | Static seal faces: at most 32 micro-inch rms (about 0.8 um), 16 recommended for face-type gas seals; marks across the sealing line matter. Carries "the drawing allows 0.8" and "rough face leaks" | Parker O-Ring Handbook, section 4.1: https://wp.optics.arizona.edu/optomech/wp-content/uploads/sites/53/2016/10/Parker-O-ring-handbook.pdf |
 | Roughness rises with feed (shown for turning, Ra about f^2 / 32r) | https://vibromera.eu/calculators/turning-surface-finish (geometric model only; the case states no formula, only that the supplier used a higher feed) |
 | Changes of tooling or equipment are a reason to notify the customer under PPAP, moves within a plant often are not | https://16949store.com/iatf-16949-standards/iatf-16949-core-tools/what-is-ppap-training/ . The case only says the change was "not reported" and lets a new agreement cover it. |
+| Containment within 24 hours is a common customer demand, not a law (s3 a) | Graco, supplier corrective action: https://graco.com/us/en/suppliers/corrective-action-request.html (opened by the reviewer, 23 December 2026). The lessons eng.quality.eightd and eng.improve.8d say the same. |
+| Using parts outside the drawing "as is" needs a deviation from the customer (s4 c) | lesson eng.quality.nonconform; ISO 9001 8.7.1 (concession), same page as above |
+
+Reviewer, 23 December 2026: reopened Siemens, Minitab, both ISO 9001 pages, both Cincinnati pages, Parker (section 4.1: 32 rms at most for static seals, 16 for face-type gas seals) and Vibromera; they carry the claims. The PPAP page no longer returned its text, so that row is unconfirmed; the case does not depend on it.
 
 App lessons the case leans on: eng.quality.nonconform, eng.quality.eightd, eng.improve.8d, eng.improve.isisnot, eng.improve.verify.
 

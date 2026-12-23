@@ -28,8 +28,8 @@
 |---|---|---|---|---|
 | a set aside, no retest, keep running, ring Sandra, trace shipments | best | contains, keeps evidence, keeps output | rejects since last Tuesday; Lisa: half pass on retest; Friday | "Without a tester check you may be binning good pumps and worrying logistics for nothing." |
 | b retest once with tally | harm | a borderline leaker can pass; suspect product ships | Lisa: half pass, nobody knows why | "A documented retest rule is common and can be valid if the retest is validated. Risky, not harmful." Kept harm: no validation exists and the cause is unknown. |
-| c stop line and shipments | risky | protects the customer at a cost that containment does not need | no cause known; line can run with rejects held apart | "With unknown cause and product possibly leaking in the field, stopping is the safe call: ok." |
-| d check tester with leak master, ship nothing | ok | verifies the measurement, holds shipments; misses the retest and last week's shipments | tester seals unknown at this moment; half pass on retest | "Retesting continues, so this is risky." |
+| c stop line and shipments until Sandra and the supplier know more | risky | protects the customer at a cost that containment does not need | no cause known; line can run with rejects held apart | "With unknown cause and product possibly leaking in the field, stopping is the safe call: ok." The reason says when it is right. No ending flag: Sandra sets the rejects aside at 10:00. |
+| d check tester with leak master, ship nothing | ok | verifies the measurement, holds shipments; says nothing about the retest or last week's shipments | Lisa says she retests | "Do this first, it takes ten minutes." No ending flag since the review: an `ok` option does not lead to a bad ending. |
 
 ### s2, ask two of five
 
@@ -37,27 +37,27 @@
 |---|---|---|---|---|
 | a where does it leak | best | separates seal from casting | two candidate sources: housings or assembly | "A water test is slow for small leaks; a sniffer is better." (same idea) |
 | b what changed on our side | best | something changed on a date | rise on one day | "Internal changes are Sandra's routine anyway; ask for the deliveries." |
-| c which deliveries | ok | useful for sorting; here coarse | one supplier, rise on one day | "Traceability is containment, so best." |
+| c which deliveries | best (was ok) | tells the supplier where to look and you what to sort | rejects rose on one day; one supplier | "Traceability turned out coarse." That is hindsight, so it does not count. |
 | d ring Piotr | risky | spends a slot on an opinion | the call is at 14:00 | "An early heads-up buys him time to investigate: ok." |
-| e how many shipped | ok | containment, not cause | rise last Tuesday, pumps passed | "Exposure at the customer is the first question: best." |
+| e how many shipped pumps were retested | ok | containment, not cause; 9 of about 600 | Lisa: half pass on retest | "Exposure at the customer is the first question: best." |
 
 ### s3, 14:00 call
 
 | Opt | Tier | Why | Fact | Against |
 |---|---|---|---|---|
-| a 8D, 24 h action, all changes, check own tester | best | formal, factual, parallel | Piotr: "our process has not changed"; Friday | "An 8D on day one with a sole supplier sours things before you have proof: ok." |
+| a 8D, 24 h action, all changes, check own tester | best | formal, factual, parallel | Piotr: nothing changed "in our casting process"; Friday | "An 8D on day one with a sole supplier sours things before you have proof: ok." |
 | b tester first, then supplier | risky | serial; nothing contained at supplier | deliveries keep arriving | "Never accuse before checking your own gauge: ok." |
 | c claim and threaten second supplier | risky | unproven, empty threat | Joost: only supplier of this housing | "Could be called harm: it damages trust." |
-| d joint measurement, 8D later | ok | right measurement, keeps relation, no containment at supplier | sole supplier, contract | "No containment for incoming parts: risky." |
+| d joint measurement, 8D later | ok | right measurement, keeps relation, nothing for the housings coming in | sole supplier, contract | "No containment for incoming parts: risky." The reaction shows the gap; no flag. |
 
 ### s4, Wednesday (rough faces)
 
 | Opt | Tier | Why | Fact | Against |
 |---|---|---|---|---|
-| a reject explanation, ask about machining, sort on roughness at their cost | best | explanation does not fit the measurement; protects without design change | regular milling marks, Ra 2.0 to 2.8 against 0.8 | "Measuring 900 faces by Friday is heavy; the leak test already screens: c is enough." |
+| a reject explanation, ask about machining, sort on roughness at their cost | best | explanation does not fit the measurement; protects without design change | regular milling marks, Ra 2.0 to 2.8 against 0.8 | "You cannot sort pumps that are already assembled." True: they stay put, and about half of the 900 goes out on Friday. |
 | b thicker O-ring and grease | harm | unapproved design change | designer away, customer not told | "With a written deviation this is normal practice." The option has no deviation. |
-| c ship only first-time passes, scrap rejects, ask Mark Monday | ok | real control, no retest; misses that a tight rough face may leak later | test on every pump; designer back Monday | "Known nonconforming faces are shipped knowingly: risky or harm." Most likely split; see doubts. |
-| d switch to second supplier | risky | does not help this week, unapproved | one approved supplier | "Starting a second source is wise anyway: ok." |
+| c ship only first-time passes, scrap rejects, ask Mark Monday | risky (was ok), flag `ruw` | knowingly ships faces outside the drawing, without approval from designer or customer | 0.8 on the drawing; designer back Monday | "Every pump passed the agreed test: ok." |
+| d ship nothing Friday, hold everything until Mark is back | ok (new; replaces the second supplier) | safe, but good housings can be told apart by measuring | roughness can be measured; designer back Monday | "Without a designer this is the only correct step: best." |
 
 ### s5, Thursday (600 shipped pumps)
 
@@ -65,18 +65,24 @@
 |---|---|---|---|---|
 | a report today, facts and unknowns, agree | best | customer can act | rough face can pass (Sandra); customer builds them in | "Procedure first: our quality department reports, not a Lean consultant advising." (the learner only advises) |
 | b list now, judge Monday, then report | risky | delay; customer cannot act | designer back Monday | "Two working days for a sound risk judgement is normal: ok." |
-| c report only a supplier problem, silent on shipped | harm | withholds what matters | Sandra: may be among them | "Not a lie, pumps passed the agreed test: risky." |
+| c supplier problem, and all pumps passed the test | harm | true words that reassure where you doubt | Sandra: a rough face can pass, a few needed two tries | "Not a lie, pumps passed the agreed test: risky." |
 | d report and offer full recall | ok | honest, safe, ahead of the facts | nobody has judged the later-leak risk | "Disproportionate, could be risky." |
 
 ### s6, two weeks later
 
 | Opt | Tier | Why | Fact | Against |
 |---|---|---|---|---|
-| a rating, claim, change notice, close after clean deliveries | best | memory, real cause (not reported), proven effect | change not reported | "Claiming full costs from a sole supplier in a renewal year is naive; c is better." |
+| a rating, claim, change notice | best | memory, real cause (not reported), silence has a cost | change not reported | "Claiming full costs from a sole supplier in a renewal year is naive; c is better." Named as a split. |
 | b discount, drop complaint | harm | trades records for money | Sandra: "then it never happened" | none expected beyond "money is money" |
-| c record, swap claim for notice and free sorting | ok | records honest, money traded | sole supplier | "This is the best option." Real split possible. |
-| d no new orders | risky | punishes after repair, no second source | first case, fixed | "Could be harm: it endangers supply." |
+| c record, trade claim for notice and free sorting | ok | records honest, money traded | sole supplier | "This is the best option." Named as a split in the debrief. |
+| d no renewal until a second supplier is approved, single orders until then | risky (reworded) | the only source without an agreement on price and lead time; complaint not on record | contract ends soon; only maker of this housing | "Second sourcing is wise: ok." The reason says so. |
 
 ## Step without a harmful option
 
 s3.
+
+## Timeline and numbers (keep these in step)
+
+- About 120 pumps a day: 600 shipped from Tuesday of week 41 to Monday of week 42, of which about 18 were rejected at first and 9 passed on a retest. Nothing more ships until Friday.
+- The 900 for Friday are older stock plus the pumps of this week. Pumps already assembled cannot be sorted, so option s4 a delivers about half.
+- Piotr only ever speaks about the casting process. The packing explanation in s4 comes from the supplier's written answer, not from him.
