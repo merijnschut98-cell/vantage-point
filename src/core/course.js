@@ -5,6 +5,7 @@ import { isoWeekKey } from './boss.js';
 import { scheduleCourseReview, dueCount, maintenanceQuestion, reviewCapOf, reviewsLeft, OWNED_BOX } from './coursereview.js';
 import { lessonOf, moduleOf, MODULES, TRACKS, topicsOf, placeOf, isRetiring, isComing } from '../content/courses/index.js';
 import { liveLessons, isLive, topicsView } from './idalias.js';
+import { isObject } from './joins.js';
 import { canonical, ALIAS_WAVES } from '../content/courses/aliases.js';
 import { mapFor } from '../content/courses/maps/index.js';
 import { TEXT_FIRST_FILMS } from '../content/courses/films/textfirst.js';
@@ -739,6 +740,33 @@ export function lessonCards(lesson, { earlier = [], guesses = [] } = {}) {
 export function seriesOf(rec, questions) {
   const pending = new Set(pendingAgain(rec));
   return (questions || []).filter((q) => q && pending.has(q.id));
+}
+
+// A lesson that grew (ruling 23 Dec): how many questions of a passed lesson the learner never did. Read only,
+// from what is stored already: a question has a review box (either language) once it has been answered, or lies
+// in a part that was recorded. Zero whenever that is not certain: no box at all for the lesson (old data), a
+// question the lesson does not ask (no part asks it; in an unsplit lesson a chart, which may not load, or one
+// past the quiz size).
+export function newQuestions(state, subject, lesson) {
+  const id = lesson && lesson.id;
+  const courses = state && state.courses;
+  const course = courses && Object.hasOwn(courses, subject) ? courses[subject] : null;
+  const rec = course && course.lessons && Object.hasOwn(course.lessons, id) ? course.lessons[id] : null;
+  if (!rec || !rec.passed || !Number.isFinite(rec.passed)) return 0; // 0 is not passed, as everywhere else
+  const reviews = state.courseReviews || {};
+  const boxed = (i) => ['nl', 'en'].some((lang) => isObject(reviews[`${lang}|${id}#r${i}`]));
+  const recall = lesson.recall || [];
+  if (!recall.some((_, i) => boxed(i))) return 0;
+  const parts = Array.isArray(lesson.parts) && lesson.parts.length ? lesson.parts : null;
+  const place = placeOf(id);
+  const size = quizSize(place ? place.level : null);
+  const asked = (i) => (parts ? parts.filter((p) => (p.ask || []).includes(`r${i}`)) : []);
+  return recall.filter((q, i) => {
+    if (boxed(i)) return false;
+    if (!parts) return i < size && !q.chart;
+    const holders = asked(i);
+    return holders.length > 0 && !holders.some((p) => isObject(rec.parts) && validPart(rec.parts[p.id]));
+  }).length;
 }
 
 // The guess question in the review: what he guessed, what he says now and the

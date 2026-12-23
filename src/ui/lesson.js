@@ -7,7 +7,7 @@ import { renderQuiz } from './quiz.js';
 import { renderFlashQuiz } from './flashquiz.js';
 import { flipTo, autoGrow } from './flashcard.js';
 import { celebration, ledByResult, goalRing } from './flairui.js';
-import { applyLesson, applyPart, applyTopUp, lessonCards, seriesOf, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, listRuns, glossary } from '../core/course.js';
+import { applyLesson, applyPart, applyTopUp, lessonCards, seriesOf, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, newQuestions, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, listRuns, glossary } from '../core/course.js';
 import { metaOf, placeOf, loadOpeners, loadPictures } from '../content/courses/index.js';
 import { pictureSvg } from './picture.js';
 import { chartFigure } from './chart.js';
@@ -269,8 +269,16 @@ export function renderLesson(app, params, root) {
     const place = placeOf(lesson.id);
     const placeText = place ? placeLabel(t, app.lang, lesson.id) : '';
     const doneSet = () => new Set(partIds.filter((id) => partDone(lessonsNow(), lesson.id, id)));
+    // A passed lesson with questions he never did says so on its first card (and on the reel's trail). Read only.
+    const grownLine = () => {
+      const n = newQuestions(app.state, subject, lesson);
+      return n ? h('p', { class: 'lesson-grown muted small' }, t('lessonGrown', n)) : null;
+    };
+    const spot = () => [finished, p, block, pre, pi, stage, item].join();
+    let firstSpot = null;
     const show = (...nodes) => main.replaceChildren(...[
       placeText ? h('p', { class: 'lesson-place muted small' }, placeText) : null,
+      (firstSpot ??= spot()) === spot() ? grownLine() : null,
       parts ? partBar(t, parts, doneSet(), finished ? null : pi, goPart) : stepIndicator(t, phases, finished ? 'done' : phases[p], jump), ...nodes].filter(Boolean));
 
     // Micro lessons: where each button leads.
@@ -554,6 +562,7 @@ export function renderLesson(app, params, root) {
       const pending = rec.passed ? seriesOf(rec, charted(lessonCards(lesson, { earlier: earlierOf(lesson, mod) }))).length : 0;
       const model = trailModel(app.state, meta, lesson, { filmMain: filmIsMain(lesson), pending });
       main.replaceChildren(...[placeText ? h('p', { class: 'lesson-place muted small' }, placeText) : null,
+        grownLine(),
         lessonTrail(app, { lesson, model, onStart: (card) => openReel(card) })].filter(Boolean));
     }
 

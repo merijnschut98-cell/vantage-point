@@ -874,6 +874,9 @@ details.finder summary::-webkit-details-marker { display: none; }
 .lesson-row { display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 8px 8px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .lesson-row .ico { color: var(--muted); }
 .lesson-row.passed .ico { color: var(--good); }
+/* A lesson that grew after he passed it: one quiet line, under the title in a list, under the path or the place. */
+.lesson-text { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+p.lesson-grown { margin: 8px 0 0; }
 /* Topic modules: one row per topic, four level chips. State is an icon plus a
    tint, never colour alone; the suggested chip gets a ring, not a fill. */
 .module > .module-continue { margin-left: 20px; }
