@@ -56,7 +56,7 @@ export default {
           id: 'steps',
           title: 'The four steps of the belt',
           teach: [
-            'After a commit the pipeline starts by itself. Step 1 is the build: the code is turned into something a computer can run. Step 2: automated tests check that everything still works.\n\nStep 3: the result is stored as an artefact, a fixed package that no longer changes. Step 4: that artefact is installed on a test environment and later on the real systems. If a step fails, the conveyor stops and the team is told at once.',
+            'After a commit the pipeline starts by itself. Step 1 is the build: the code is turned into something a computer can run. Step 2: automated tests check that everything still works.\n\nStep 3: the result is stored as an artefact, a fixed package that stays as it is. Step 4: that artefact is installed on a test environment and later on the real systems. If a step fails, the conveyor stops and the team is told at once.',
           ],
           why: [
             'Each step checks something the previous step cannot. That is why the belt stops as soon as a step fails: what is not right yet must not move on towards the real systems.',
@@ -128,6 +128,7 @@ export default {
         },
         {
           q: 'What is an artefact in a pipeline?',
+          hint: 'Think about what is ready after the first step, and whether the test environment gets something different from the real one.',
           options: [
             'The fixed package of built software that no longer changes',
             'The report with the test results and the findings for that version',
@@ -337,6 +338,7 @@ export default {
         },
         {
           q: 'What does an integration test check?',
+          hint: 'Look at the word integration: is it about one piece or more than one?',
           options: [
             'Whether one function on its own gives the right outcome',
             'Whether a user can complete the whole task',
@@ -348,6 +350,7 @@ export default {
         },
         {
           q: 'What does the test pyramid say?',
+          hint: 'Picture a pyramid: the bottom has the most room. Which kind of test is cheap enough to sit there?',
           options: [
             'Many fast unit tests, fewer integration tests, few end-to-end',
             'Mostly end-to-end tests, because they are the closest to practice',
@@ -359,6 +362,7 @@ export default {
         },
         {
           q: 'Why is a flaky test (a test that sometimes fails without the code changing) dangerous?',
+          hint: 'Think of a fire alarm that often goes off for no reason. What do people do after a while?',
           options: [
             'It makes the pipeline run too long',
             'The team starts ignoring red alerts, even for real faults',
@@ -568,6 +572,7 @@ export default {
         },
         {
           q: 'A team says it does continuous integration. Which description really fits that way of working?',
+          hint: 'Look at how often the work comes together and what then happens by itself.',
           options: [
             'A server that builds the code whenever someone asks it to',
             'At the end of the sprint, merge the branches and test',
@@ -697,6 +702,7 @@ export default {
       pre: [
         {
           q: 'What is the difference between continuous delivery and continuous deployment?',
+          hint: 'In both the version is ready. Ask yourself who takes the last step.',
           options: [
             'They are two names for the same way of working',
             'Delivery is about hardware, deployment about software',
@@ -728,7 +734,7 @@ export default {
           id: 'window',
           title: 'The maintenance window',
           teach: [
-            'In a factory continuous deployment rarely fits everywhere. Software that controls a machine, such as PLC code (the programmable controller in a machine) or SCADA (the system with which operators monitor and operate a plant), you preferably don’t change during a production run, even if the PLC allows changes while running.\n\nThere you work with a maintenance window: an agreed moment, for example at a shift change or planned stop, when an update is allowed. Continuous delivery is still possible: the version is ready, tested, and waits for the window.',
+            'In a factory continuous deployment rarely fits everywhere. Software that controls a machine, such as PLC code (the programmable controller in a machine) or SCADA (the system with which operators monitor and operate a plant), you preferably don’t update during a production run, even if the PLC allows changes while running.\n\nThere you work with a maintenance window: an agreed moment, for example at a shift handover or planned stop, when an update is allowed. Continuous delivery is still possible: the version is ready, tested, and waits for the window.',
           ],
           why: [
             'A machine that runs is making product. If the controls change in the middle of a run, quality or safety can be put at risk. A window puts the update at a moment when there is nothing to spoil.',
@@ -787,7 +793,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A soft-drinks plant has three kinds of software. The question per kind: continuous deployment, continuous delivery or manual with a fixed window?\n\nKind 1, the dashboard showing OEE (Overall Equipment Effectiveness, how well a line uses its time) in the canteen. If it goes wrong for an hour, nothing stops. Advice: continuous deployment, every approved version goes live by itself.\n\nKind 2, the MES that sends orders to the lines. A fault can stop production. Advice: continuous delivery, the version waits tested and goes live in an agreed window at the shift change, with someone from production present.',
+            text: 'A soft-drinks plant has three kinds of software. The question per kind: continuous deployment, continuous delivery or manual with a fixed window?\n\nKind 1, the dashboard showing OEE (Overall Equipment Effectiveness, how well a line uses its time) in the canteen. If it goes wrong for an hour, nothing stops. Advice: continuous deployment, every approved version goes live by itself.\n\nKind 2, the MES that sends orders to the lines. A fault can stop production. Advice: continuous delivery, the version waits tested and goes live in an agreed window at the shift handover, with someone from production present.',
             ask: 'Kind 3 is the PLC code of the filling machine, which controls fill height and the dosing pump. What do you advise?',
             reveal: 'No continuous deployment. Update only in a planned maintenance window during a stop, after a test on a simulation or test rig, with a recorded version you can restore, and a check with production before the line restarts. Version control and automated checks do help here: you know exactly which code is on the machine. The pace is lower because a fault here touches product quality or safety.',
           },
@@ -885,7 +891,7 @@ export default {
       situation: {
         scene: 'At a bakery with five lines the new IT manager wants “continuous deployment for everything, just like Spotify”. Maintenance is angry: “He’ll be updating our oven control in the middle of the night.” You are asked to mediate.',
         ask: 'What do you propose, so both sides gain something?',
-        model: '“Let’s look per kind of software at what a fault costs. For dashboards and reports continuous deployment is fine. For the MES: ready and tested, and live in an agreed window at the shift change. For the oven control: only at a planned stop, with maintenance present. What we do everywhere: version control and automated tests, so we always know what is running.”',
+        model: '“Let’s look per kind of software at what a fault costs. For dashboards and reports continuous deployment is fine. For the MES: ready and tested, and live in an agreed window at the shift handover. For the oven control: only at a planned stop, with maintenance present. What we do everywhere: version control and automated tests, so we always know what is running.”',
         rubric: [
           'Distinguishes by what a fault costs per kind of software',
           'Gives OT its own, more careful rhythm',
@@ -1031,7 +1037,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'The IT team of a confectionery plant builds links between ERP and MES. You collect the numbers for the last 4 weeks.\n\nDeployment frequency: 8 deployments in 4 weeks, so 8 / 4 = 2 per week.\nChange lead time: a typical change is in production 6 working days after the commit, mainly because it waits for a weekly test slot.\nChange fail rate: 2 of the 8 deployments had to be rolled back at once. 2 / 8 = 25%.\nRecovery time: the two failed deployments were recovered after 1 hour and after 3 hours.\n\nConclusion: the team delivers fairly often, but one in four deployments goes wrong. That is where the first improvement lies.',
+            text: 'The IT team of a confectionery plant makes links between ERP and MES. You collect the numbers for the last 4 weeks.\n\nDeployment frequency: 8 deployments in 4 weeks, so 8 / 4 = 2 per week.\nChange lead time: a typical change is in production 6 working days after the commit, mainly because it waits for a weekly test slot.\nChange fail rate: 2 of the 8 deployments had to be rolled back at once. 2 / 8 = 25%.\nRecovery time: the two failed deployments were recovered after 1 hour and after 3 hours.\n\nConclusion: the team delivers fairly often, but one in four deployments goes wrong. That is where the first improvement lies.',
           },
           pictures: [
             {
@@ -1060,6 +1066,7 @@ export default {
         },
         {
           q: 'What does change lead time measure according to DORA?',
+          hint: 'Look for the start point and the end point. It is about the stretch the IT team travels with code.',
           options: [
             'The time from the first idea until the change runs in production',
             'The time from commit until the change runs in production',
@@ -1174,7 +1181,7 @@ export default {
         },
         {
           term: 'Production',
-          def: 'The real systems that users and the factory use, as opposed to test and development environments.',
+          def: 'Making products on the floor. In IT: the real systems that users and the factory use, as opposed to test and development environments.',
         },
       ],
     },
@@ -1309,6 +1316,7 @@ export default {
         },
         {
           q: 'What does the rework rate, the metric DORA added in 2024, measure?',
+          hint: 'Rework is work you did not plan. Which deployments are those, and why do they happen?',
           options: [
             'The share of code rewritten within a month',
             'The share of unplanned deployments to fix an incident',
@@ -1554,6 +1562,7 @@ export default {
         },
         {
           q: 'A team counts reliability as a delivery metric. What does DORA itself now say about reliability?',
+          hint: 'Is reliability about delivering changes, or about what happens afterwards while the service runs?',
           options: [
             'That it is the most important of the delivery metrics',
             'That it measures the same as the failed deployment recovery time',
@@ -1783,6 +1792,7 @@ export default {
         },
         {
           q: 'A team automates its tests and is shocked by the numbers after three months. What does the J-curve say about what to expect?',
+          hint: 'Look at the shape of the letter J: where does the line start and where does it go first?',
           options: [
             'The numbers improve at once and then level off',
             'The numbers drop for good if you want too much at once',
@@ -2005,6 +2015,7 @@ export default {
         },
         {
           q: 'What is the purpose of the acceptance environment?',
+          hint: 'To accept is to say yes. Who has to say yes, and what should that environment then resemble?',
           options: [
             'Users check on a copy of production whether it is right',
             'Developers try out new ideas there',
@@ -2016,6 +2027,7 @@ export default {
         },
         {
           q: 'What is configuration?',
+          hint: 'Think of what differs per environment while the software itself stays the same.',
           options: [
             'The code of the software itself',
             'Settings outside the code, such as database or printer',
@@ -2230,6 +2242,7 @@ export default {
         },
         {
           q: 'What is the difference between a deploy and a release?',
+          hint: 'Two moments: one is technical work, the other is something the user notices. Which is which?',
           options: [
             'A release is installing, a deploy is switching on for users',
             'They mean the same, the department picks the word',
@@ -2241,6 +2254,7 @@ export default {
         },
         {
           q: 'What does a dark launch do?',
+          hint: 'Something happens in the dark: it runs, but who can see it?',
           options: [
             'New code runs on real data, without the result being visible',
             'New code is installed at night, when nobody in the factory is working',
@@ -2469,6 +2483,7 @@ export default {
         },
         {
           q: 'A team chooses blue-green deployment over a rolling update. What is the biggest advantage of that?',
+          hint: 'Two environments stand side by side. What can you do with the old one if the new one disappoints?',
           options: [
             'You need one production environment',
             'The database doesn’t have to change along',
@@ -2615,7 +2630,7 @@ export default {
           id: 'data',
           title: 'The problem is in the data',
           teach: [
-            'The hard part is in the data. A database migration changes the structure of the database, for example splitting a column. The old code no longer understands the new structure, and data that came in after the migration doesn’t fit back.\n\nThat is why good teams work with expand-contract: first expand the database so old and new code both work, then the new code goes live, and only when everything is stable remove the old part.',
+            'The hard part is in the data. A database migration alters the structure of the database, for example splitting a column. The old code no longer understands the new structure, and data that came in after the migration doesn’t fit back.\n\nThat is why good teams work with expand-contract: first expand the database so old and new code both work, then the new code goes live, and only when everything is stable remove the old part.',
           ],
           why: [
             'Code can simply be replaced, but data changes through use itself. After a migration there is new data in a form the old code does not know. Expand-contract keeps old and new readable at the same time.',
@@ -2687,6 +2702,7 @@ export default {
       recall: [
         {
           q: 'After a failed update a team chooses between two ways. What is the difference between rollback and roll forward?',
+          hint: 'Look at the two words: back and forward. Which way do you go?',
           options: [
             'Rollback restores the previous version; roll forward quickly makes a new one',
             'Rollback is for servers, roll forward for the database',
@@ -2720,6 +2736,7 @@ export default {
         },
         {
           q: 'A team writes a rollback plan for an MES go-live. What belongs in it?',
+          hint: 'Picture the moment it goes wrong: which questions do you not want to be discussing then?',
           options: [
             'Who decides, on which signal, how long it takes and who does it',
             'The total cost of the update and who has to pay for it',
@@ -2939,6 +2956,7 @@ export default {
         },
         {
           q: 'What is a problem in ITIL?',
+          hint: 'An incident is the interruption itself. In ITIL, what sits behind it?',
           options: [
             'An incident that lasts longer than a day',
             'The cause, or potential cause, of incidents',
@@ -2950,6 +2968,7 @@ export default {
         },
         {
           q: 'What is the goal with an incident?',
+          hint: 'Think of someone on the line who cannot work right now. What do they need first?',
           options: [
             'Find the cause before you touch anything',
             'Record who caused the outage',
@@ -3039,7 +3058,7 @@ export default {
         },
         {
           term: 'Problem',
-          def: 'In ITIL: the cause or potential cause of one or more incidents. Goal: preventing it from coming back.',
+          def: 'Something that goes wrong. In ITIL: the cause or potential cause of one or more incidents; goal: preventing it from coming back.',
         },
         {
           term: 'Change',
@@ -3159,6 +3178,7 @@ export default {
         },
         {
           q: 'What is the difference between response time and resolution time?',
+          hint: 'When you call a mechanic there are two times you want to know. Which?',
           options: [
             'Response: how soon someone starts; resolution: how soon it is fixed',
             'Response: how soon it is fixed; resolution: how soon someone starts',
@@ -3181,6 +3201,7 @@ export default {
         },
         {
           q: 'What is a watermelon SLA?',
+          hint: 'Think of the fruit: which colour do you see outside, and which inside?',
           options: [
             'An SLA whose priority changes per season',
             'An SLA without a penalty if the supplier fails',
@@ -3301,7 +3322,7 @@ export default {
           id: 'pm',
           title: 'What a post-mortem is',
           teach: [
-            'A post-mortem (also incident review) is a structured discussion after a major outage. The goal: understanding what happened, why, and what changes so it doesn’t come back. The result is a short document with a timeline, causes and actions with an owner.\n\nGoogle made the approach widely known in the book Site Reliability Engineering (2016), with a chapter on postmortem culture.',
+            'A post-mortem (also incident review) is a structured discussion after a major outage. The goal: understanding what happened, why, and what to do differently so it doesn’t come back. The result is a short document with a timeline, causes and actions with an owner.\n\nGoogle made the approach widely known in the book Site Reliability Engineering (2016), with a chapter on postmortem culture.',
           ],
           why: [
             'Without a structured look back the same outages keep returning. A short document with timeline, causes and actions makes the learning visible.',
@@ -3333,7 +3354,7 @@ export default {
           id: 'timeline',
           title: 'Timeline and 5 Whys',
           teach: [
-            'A timeline is the backbone: minute by minute what happened, what people saw and what they did. Then you look for causes, for example with the 5 Whys: asking “why?” again and again until you reach something you can change. Taiichi Ohno made the method known at Toyota.\n\nCareful: complex outages often have several contributing causes, not one root.',
+            'A timeline is the backbone: minute by minute what happened, what people saw and what they did. Then you look for causes, for example with the 5 Whys: asking “why?” again and again until you reach something you can fix. Taiichi Ohno made the method known at Toyota.\n\nCareful: complex outages often have several contributing causes, not one root.',
           ],
           why: [
             'A minute-by-minute timeline shows facts instead of memories. By asking why again and again you get from the symptom to a cause you can change.',
@@ -3401,6 +3422,7 @@ export default {
         },
         {
           q: 'A team holds a blameless post-mortem after a major outage. What does that mean?',
+          hint: 'The word says what you are not looking for. So what are you looking for?',
           options: [
             'Nobody is held to account for anything',
             'You look for what made the mistake possible, not who',
@@ -3423,6 +3445,7 @@ export default {
         },
         {
           q: 'After a series of post-mortems a manager wants to know where it goes wrong. What is usually the weakest point?',
+          hint: 'The discussion itself often works. Look at what happens in the weeks after it.',
           options: [
             'The timeline, which is rarely right',
             'The follow-up: actions without an owner and date',
@@ -3651,6 +3674,7 @@ export default {
         },
         {
           q: 'A Lean team has an A3 on its board. What kind of document is that?',
+          hint: 'The name comes from the paper size. What does Toyota put on that one sheet?',
           options: [
             'A form for requesting changes',
             'An ITIL certificate at the third level',
