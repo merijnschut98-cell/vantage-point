@@ -4,7 +4,7 @@
 // the level tests and the medal.
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { metaOf, fieldOf, SUBJECTS, isComing, topicsOf, isRetiring } from '../content/courses/index.js';
+import { metaOf, fieldOf, ALL_SUBJECTS, isComing, topicsOf, isRetiring } from '../content/courses/index.js';
 import { phaseOf } from '../content/courses/maps/index.js';
 import { STRINGS } from '../i18n.js';
 import { introSeen, markIntroSeen, openerText, introTextOf } from '../core/course.js';
@@ -109,7 +109,7 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
   const meta = moduleFor(moduleId);
   // A module that no longer exists: the course home of the subject he came
   // from, or home when that is unknown too.
-  if (!meta) { if (SUBJECTS.includes(subject)) app.setSubject(subject); else app.go('home'); return; }
+  if (!meta) { if (ALL_SUBJECTS.includes(subject)) app.setSubject(subject); else app.go('home'); return; }
   // A module still to come (Speaking pilot) has nothing to open: its subject's home, where it is listed.
   if (isComing(meta)) { app.setSubject(meta.subject); return; }
   const t = app.t;

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { installFakeDom } from './fixtures/fakedom.js';
 installFakeDom();
 const { defaultState, load, save } = await import('../src/core/storage.js');
-const { shownSubjects, loadModule, lessonTotal, isComing, MODULES, FIELDS, SUBJECTS, TRACKS } = await import('../src/content/courses/index.js');
+const { shownSubjects, loadModule, lessonTotal, isComing, MODULES, FIELDS, ALL_SUBJECTS: SUBJECTS, TRACKS } = await import('../src/content/courses/index.js');
 const { homeSubject, startCards } = await import('../src/core/today.js');
 const { subjectBar, shownTabs } = await import('../src/ui/subjectbar.js');
 const { tourModel } = await import('../src/core/tour.js');
@@ -19,7 +19,7 @@ const load1 = (s) => { const b = mem(); save(b, s); return load(b, modulesAt(1),
 const TODAY = BEFORE.today, NOW = BEFORE.now;
 
 test('Task 14: shown subjects come from course modules only', () => {
-  assert.deepEqual(SUBJECTS, ['eng', 'pm', 'speak', 'perf']);
+  assert.deepEqual(SUBJECTS, ['eng', 'pm', 'speak', 'perf', 'world']);
   assert.deepEqual(TRACKS.perf, ['direction', 'data', 'people']);
   assert.deepEqual(shownSubjects(), ['eng', 'pm', 'speak', 'perf']);
   assert.deepEqual(shownSubjects(modulesAt(1)), ['pm', 'perf']);
@@ -86,5 +86,5 @@ test('Task 14: a perf lesson needs a pushback like a pm one', () => {
 
 test('Task 14: realweek and the guide treat perf as a course subject', () => {
   assert.match(src('src/ui/realweek.js'), /shownSubjects/);
-  assert.match(src('src/ui/flairui.js'), /subject === 'pm' \|\| subject === 'perf'/);
+  assert.match(src('src/ui/flairui.js'), /ALL_SUBJECTS\.includes\(subject\)/);
 });

@@ -112,7 +112,7 @@ export const app = {
   get lang() { return this.state.settings.lang; },
   get content() { return this.lang === 'en' ? en : nl; },
   get t() { return translator(this.lang); },
-  // 'start' (the overview of all subjects), 'speak', 'eng' or 'pm'.
+  // 'start' (the overview of all subjects) or a subject that is on screen.
   get subject() { return homeSubject(this.state.ui); },
   setSubject(id, screen = 'home') {
     this.setState({ ...this.state, ui: { ...(this.state.ui || {}), subject: id } });
