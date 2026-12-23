@@ -26,7 +26,7 @@ parts: {
 questions: { 'world.money.swap': 6, 'world.money.tariffs': 6, 'world.money.shocks': 6, 'world.money.geo': 6 },
 ```
 
-`checkBy` 2027-12-01: the one sentence that can age is "only ASML has EUV" (lesson geo, with "stand december 2026"). Everything else is a dated, closed period. The 2025 CBS figures are provisional; a later revision may move a decimal.
+`checkBy` 2027-12-01: the one sentence that can age is "ASML is the only supplier of EUV machines" (lesson geo, with "stand december 2026"). Everything else is a dated, closed period. The 2025 CBS figures are provisional; a later revision may move a decimal.
 
 Links, not repeated: make-or-buy and total cost of a supplier are in `eng.cost`; money, prices and the ECB are in the inflation topic.
 
@@ -37,7 +37,7 @@ Links, not repeated: make-or-buy and total cost of a supplier are in `eng.cost`;
 | Goods exports 2025 €653.7 bn, imports €582.9 bn; Germany 22.2% of exports, then Belgium, France, UK, US; re-export 48.8% of goods exports; cocoa from Côte d'Ivoire and Ghana; chip machines, China still the largest buyer in 2025 | swap, tariffs, geo | CBS, Nederland Handelsland 2026, https://www.cbs.nl/-/media/_pdf/2026/37/nederland-handelsland-2026.pdf |
 | Re-export example (phones from China to Germany) | tariffs | same publication |
 | Earnings per euro of export 2025: re-export 13 cents, Dutch make 53, services 64 | tariffs | CBS, 4 Nov 2026, https://www.cbs.nl/nl-nl/nieuws/2026/45/export-van-diensten-levert-meer-op-en-creeert-meer-banen |
-| Rotterdam 2024: 13.8 million TEU | tariffs | Port of Rotterdam, 21 Feb 2025, https://portofrotterdam.com/en/node/4758 |
+| Rotterdam 2025: 14.2 million TEU | tariffs | Port of Rotterdam, annual figures 2025, https://www.portofrotterdam.com/en/news-and-press-releases/throughput-port-rotterdam-shows-slight-decline |
 | Comparative advantage, Ricardo 1817; Samuelson's "true and not obvious" | swap | Econlib, https://www.econlib.org/library/Enc/ComparativeAdvantage.html |
 | Gravity model, Tinbergen 1962 (size and distance is the textbook statement) | swap | Springer, SN Business & Economics 2023, https://link.springer.com/content/pdf/10.1007/s43546-023-00461-0.pdf |
 | Tinbergen, Nobel Prize 1969 | swap | https://www.nobelprize.org/prizes/economic-sciences/1969/summary/ |
@@ -47,27 +47,33 @@ Links, not repeated: make-or-buy and total cost of a supplier are in `eng.cost`;
 | 2018 tariffs borne mainly by US buyers and firms | tariffs | Amiti, Redding, Weinstein, CEPR DP13564, https://www.princeton.edu/~reddings/papers/CEPR-DP13564.pdf |
 | Border pass-through almost full, shop prices mixed (margins) | tariffs | Cavallo, Gopinath, Neiman, Tang (2019), https://bfi.uchicago.edu/wp-content/uploads/BFI_WP_2019124-1.pdf |
 | EU duties on Chinese electric cars, October 2024, up to 35.3% on top of 10%, anti-subsidy | tariffs | European Commission IP/24/5589, https://ec.europa.eu/commission/presscorner/api/documents?reference=IP/24/5589&language=en |
-| China "does not recognize nor accept" it, calls it protectionism | tariffs | Global Times (Chinese state media), Oct 2024, https://www.globaltimes.cn/page/202410/1322115.shtml |
+| China: not WTO-conform, "protectionist move under the guise of fair competition" | tariffs | MOFCOM spokesperson, 30 and 31 Oct 2024, https://english.news.cn/20241030/89665fcfb3684a9abc1585c2c856e24f/c.html and https://english.mofcom.gov.cn/News/PressConference/art/2024/art_62d85e8c78c644daa2a990ff445baa3e.html |
 | Ever Given, six days, March 2021; Suez about 12% of world trade | shocks | New Zealand MFAT, 18 Apr 2021, https://www.mfat.govt.nz/assets/Trade/MFAT-Market-reports/The-Importance-of-the-Suez-Canal-to-Global-Trade-18-April-2021.pdf |
-| Kraljic 1983, two axes, four groups | shocks | HBR Sept 1983, https://hbr.org/1983/09/purchasing-must-become-supply-management ; groups as in https://www.mindtools.com/a4xtspf/the-kraljic-portfolio-purchasing-model |
+| Kraljic 1983, two axes, four groups | shocks | HBR Sept 1983 (title, author, date only; the text is behind a paywall), https://hbr.org/1983/09/purchasing-must-become-supply-management ; the four names in https://en.wikipedia.org/wiki/Kraljic_matrix |
 | Relocalisation: trade -18% or more, GDP -5% or more, no more resilient, GDP less stable in over half of economies; scenario is a 25% tariff on all imports plus subsidies and sourcing limits | shocks | OECD Supply Chain Resilience Review, June 2025, https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/oecd-supply-chain-resilience-review_9930d256/94e3a8ea-en.pdf |
 | Chips Act: more own production, fewer dependencies | shocks | European Commission, https://digital-strategy.ec.europa.eu/en/policies/european-chips-act |
-| Sanctions succeed in about one third (cases since 1914) | shocks | Hufbauer, Schott, Elliott, Oegg, PIIE slides 2008, https://www.piie.com/sites/default/files/publications/papers/hufbauer0708ppt.pdf |
-| Pape disputes that optimism ("Why Economic Sanctions Do Not Work", 1997) | shocks | Belfer Center, https://www.belfercenter.org/publication/why-economic-sanctions-still-do-not-work |
+| Sanctions contributed to the goal in about one third, often partly; observations First World War to 2000 | shocks | Hufbauer, Schott, Elliott, Oegg, PIIE slides 2008, https://www.piie.com/sites/default/files/publications/papers/hufbauer0708ppt.pdf |
+| Pape challenged that in 1997; Elliott, co-author, replied that the study asked whether sanctions contributed, not whether they caused | shocks | Belfer Center abstract, https://www.belfercenter.org/publication/why-economic-sanctions-still-do-not-work ; year of the first article https://cpost.uchicago.edu/publications/why_economic_sanctions_do_not_work/ |
 | EUV "unique to ASML" | geo | ASML, https://www.asml.com/en/products/euv-lithography-systems |
 | Weaponised interdependence, chokepoint and panopticon | geo | Farrell, Newman, 2019, abstract, https://cyberlaw.stanford.edu/publications/weaponized-interdependence-how-global-economic-networks-shape-state-coercion/ |
 | US controls 7 Oct 2022 and their stated reason | geo | BIS, https://www.bis.gov/press-release/commerce-implements-new-export-controls-advanced-computing-semiconductor-manufacturing-items-peoples |
 | Dutch licence from 1 Sept 2023, national security, country-neutral, "unique position" | geo | Rijksoverheid, 30 June 2023, https://www.rijksoverheid.nl/actueel/nieuws/2023/06/30/aanvullende-exportmaatregelen-kabinet-voor-geavanceerde-productieapparatuur-halfgeleiders |
-| China: "abusing export control measures", US "decoupling" and disrupting the chain | geo | SCMP, 1 July 2023, https://www.scmp.com/news/china/diplomacy/article/3226232/china-hits-out-us-coercion-after-dutch-move-curb-chip-gear-exports ; also AJOT/Reuters, 9 Sept 2024, https://www.ajot.com/news/china-says-dissatisfied-with-new-dutch-export-controls-on-asml-chipmaking-tools |
-| Gallium and germanium licences from 1 Aug 2023; reason national security, no country targeted | geo | NBC News, July 2023, https://www.nbcnews.com/news/world/china-says-told-us-europe-export-controls-advance-rcna92812 |
+| China: US stretches national security, pressures allies, breaks the chain; asks NL not to abuse export controls | geo | MOFCOM spokesperson, 1 July 2023 (Xinhua), https://english.news.cn/20230701/48491b8bf819433fb107bc80b20e9a9c/c.html |
+| Gallium and germanium licences from 1 Aug 2023; national security, no country targeted, not a ban | geo | MOFCOM press conference 6 July 2023, https://english.mofcom.gov.cn/News/PressConference/art/2023/art_36fb2d80e4b4453891bb8fc83e2b3c4e.html |
+| "Widely seen as a countermeasure" | geo | Xinhua commentary 7 July 2023, https://english.news.cn/20230707/529797c1514240538b6d7d73e5d4a84c/c.html |
+| Ban on exports to the US, Dec 2024; suspended Nov 2025 | geo | https://english.news.cn/20241203/ffe0f7adcb4c4e2ea54e7516cc63604b/c.html and https://english.news.cn/20251109/5edd761a05be48a0b369f12cdea0e78c/c.html |
 | 98% of EU rare earths from China; de-risk, not decouple | geo | Von der Leyen, speech 30 Mar 2023, https://ec.europa.eu/commission/presscorner/api/documents?reference=SPEECH/23/2063&language=en |
 | At most 65% of a strategic raw material from one third country, benchmark 2030 | geo | European Commission, https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials/critical-raw-materials-act_en |
-| China shock: one quarter of the fall in US manufacturing employment, 1990-2007 | geo | Autor, Dorn, Hanson, IZA DP 7150, https://docs.iza.org/dp7150.pdf |
-| Net -0.2 to -0.3 million jobs 1991-2007, roughly balanced to 2011 | geo | Feenstra, Ma, Xu, 2017, https://conference.nber.org/conf_papers/f100632.pdf |
+| China shock: local wages and work down, one quarter of the fall in US manufacturing employment, 1990-2007 | geo | Autor, Dorn, Hanson 2013, https://www.ddorn.net/papers/Autor-Dorn-Hanson-ChinaSyndrome.pdf |
+| Against all US exports: net -0.2 to -0.3 million jobs 1991-2007, roughly balanced to 2011 | geo | Feenstra, Ma, Xu, 2017, https://conference.nber.org/conf_papers/f100632.pdf |
 
 Textbook ideas without their own source: trade balance, export and import of services, economies of scale, free trade area against customs union, rules of origin, single market, gains and losses unevenly spread, buffer and second supplier.
 
-Weakest sources, for the reviewer: China's words come through SCMP, AJOT, NBC and Global Times, not through the ministry's own transcripts.
+Weakest sources after review: the Kraljic quadrant names (encyclopaedia) and Pape's own wording (only the abstract of the 1998 exchange was opened).
+
+Removed in review: "on top of the usual 10 percent" for car duties (not confirmed).
+
+All CBS figures for 2025 are provisional; the card says so once.
 
 Invented numbers, marked as such in the lesson: the bracket (€200, €212, 10%), the €300 part with 4%, Priya and Tom, you and Sam.
 
@@ -84,12 +90,12 @@ Basis: uitvoer, invoer, handelsbalans, comparatief voordeel, zwaartekrachtmodel.
 | swap, near | Gravity model | two circles sized by economy, a line for distance; back: bigger pulls, further weakens (Tinbergen, 1962) | own drawing |
 | swap, winners | Spread gain, concentrated loss | many small coins against one closed gate; back: why the loss is louder | own drawing |
 | tariffs, duty | Who pays a tariff | a price tag at the border; back: seller, importer, buyer (who carries what) | own drawing |
-| tariffs, block | Free trade area, customs union, single market | three steps; back: what each step adds | textbook staircase (author to be looked up; Balassa 1961 not checked) |
+| tariffs, block | Free trade area, customs union, single market | three steps; back: what each step adds | own drawing |
 | tariffs, hub | Transit against re-export | a box passing through; back: the owner changes | own drawing |
 | tariffs, reexport | What stays per euro | three bars 13, 53, 64 cents (CBS, 2025) | own drawing |
 | shocks, buffer | Three insurances | stock, second supplier, closer; back: what each costs | own drawing |
 | shocks, kraljic | Kraljic matrix | four boxes; back: what to do in each (Kraljic, 1983) | yes, the known matrix |
-| shocks, sanctions | Did the sanction work | goal, damage, other causes; back: the one third (Hufbauer and others) and Pape's doubt (1997) | own drawing |
+| shocks, sanctions | Did the sanction work | goal, damage, other causes; back: the one third (Hufbauer and others), Pape's attack (1997) and the reply | own drawing |
 | geo, chokepoint | Weaponised interdependence | a network with one hub; back: cut off and watch (Farrell and Newman, 2019) | own drawing |
 | geo, depend | De-risking against decoupling | thinner line against cut line (European Commission, 2023) | own drawing |
 | geo, jobs | The China shock | one town against the whole country (Autor, Dorn, Hanson, 2013) | own drawing |
