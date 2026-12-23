@@ -300,6 +300,7 @@ export default {
         },
         {
           q: 'A sheet at the station gives the steps in order, but no pace or stock rule yet. Which three elements belong together in standardised work, according to the Lean Enterprise Institute?',
+          hint: 'Look at which of the three elements are missing from the sheet, and what you still have then.',
           options: [
             'Takt time, work sequence and standard work-in-process',
             'Cycle time, work instruction and standard work-in-process',
@@ -686,6 +687,7 @@ export default {
       recall: [
         {
           q: 'A project brought the changeover time from 40 to 30 minutes with PDCA. Three months later it is back at 38, because shifts fall back on their own way. Which step was skipped after the improvement?',
+          hint: 'The improvement has been reached. Which of the two cycles makes sure it stays?',
           options: [
             'PDCA once more, now with a sharper target for the changeover time',
             'A new baseline and a new project plan for the line',
@@ -1048,7 +1050,7 @@ export default {
           title: 'What resistance tells you',
           teach: [
             'Resistance tells you something real. Usually one of these: a loss, something they give up (status, skill, control, overtime pay); extra work for them; an earlier project that failed and they paid for it; or a flaw in your design they can see and you can’t.\n\nAsk before you judge: “What would have to be true for this to work for you?”',
-            'Work with it, not against it. Invite the sharpest critic into the design: their objections make it better, and a converted critic convinces others more than you ever will.\n\nThis is old news. In 1948 Coch and French showed at a pyjama factory in Virginia that workers who helped design a new method got their output back faster, and quit less, than workers who were simply told.',
+            'Work with it, not against it. Invite the sharpest critic into the design: their objections make it better, and a converted critic convinces others more than you ever will.\n\nThis is old news. In 1948 Coch and French showed at a pyjama factory in Virginia that workers who helped design a new method got back to their old pace faster, and quit less, than workers who were simply told.',
           ],
           why: [
             'An objection rarely comes from nowhere. Usually someone is protecting something they may lose, or has seen that something does not work. Then asking why is handier than persuading.',
@@ -1838,6 +1840,7 @@ export default {
         },
         {
           q: 'Team leader Kees fills in his leader standard work of fifteen items in one go every Friday. What do you do?',
+          hint: 'Think of what happens to the fixed round when all it produces is ticked boxes.',
           options: [
             'Cut it back together to three or four items that he really does daily',
             'Ask him to fill in the card on Monday for the whole week ahead',
@@ -2009,6 +2012,7 @@ export default {
         },
         {
           q: 'The team reports a material problem, but there is no agreement on when something must go up. What makes an escalation rule complete?',
+          hint: 'The team cannot solve it itself. What must have been agreed beforehand?',
           options: [
             'A list of the managers per tier and their deputies in case of absence',
             'When it goes up, and that the answer is on the team board the next day',
@@ -2144,11 +2148,11 @@ export default {
           id: 'fatigue',
           title: 'Audit fatigue',
           teach: [
-            'Watch out for audit fatigue: after a few months audits become a ritual. Auditors tick boxes from their desk, questions are so familiar they are always green, and nobody does anything with the outcome.\n\nSignals: a 100% completion rate with zero findings, audits always at the same time, or rising scrap with green audits. Then refresh the questions and have a higher layer walk along.',
+            'Watch out for audit fatigue: after a few months audits become a ritual. Auditors tick boxes from their desk, questions are so familiar they are always green, and nobody does anything with the result.\n\nSignals: a 100% completion rate with zero findings, audits always at the same time, or rising scrap with green audits. Then refresh the questions and have a higher layer walk along.',
             'Experts argue about scoring. Some give each line a percentage and post league tables; others say that is exactly what leads to kind filling-in, and prefer to look at which findings were resolved.\n\nAn audit is about the process, not about judging people. Say so at the start, and act on it. Sharp question for the quality manager: “Which audit found something last month that made us change something?”',
           ],
           why: [
-            'What is always the same stops being noticed. Familiar questions and a fixed time let people prepare, and if nothing happens with the outcome, the reason to look carefully disappears.',
+            'What is always the same stops being noticed. Familiar questions and a fixed time let people prepare, and if nothing happens with the result, the reason to look carefully disappears.',
             'A league table turns the audit into an assessment, and then filling in kindly is the smartest move. If you look at resolved findings, you reward finding and fixing.',
           ],
           simpler: [
@@ -2447,7 +2451,7 @@ export default {
     },
     {
       id: 'pm.land.savings',
-      gist: 'A hard saving shows in the profit and loss account; freed-up hours stay soft until you sell more with them or cut costs.',
+      gist: 'A hard saving shows in the P&L account; freed-up hours stay soft until you sell more with them or cut costs.',
       title: 'Hard and soft savings',
       pre: [
         {
@@ -2467,7 +2471,7 @@ export default {
           id: 'kinds',
           title: 'Hard and soft savings',
           teach: [
-            'A metalworking company stops its Saturday shift. That money really stops going out. Controllers, the finance people, draw a sharp line here. Hard savings are money really no longer spent and visible in the profit and loss account: less material thrown away, less overtime paid, a rented warehouse given up.',
+            'A metalworking company stops its Saturday shift. That money really stops going out. Controllers, the finance people, draw a sharp line here. Hard savings are money really no longer spent and visible in the P&L account: less material thrown away, less overtime paid, a rented warehouse given up.',
             'Soft savings are valuable but not directly visible in costs. There are two forms. Cost avoidance: money you don’t have to spend, such as a second machine you don’t need to buy because the first can now do enough. Real money, but it never shows as a fall. Freed capacity: hours of people or machines that come free. Only money when you use them.',
           ],
           why: [
@@ -2481,7 +2485,7 @@ export default {
           pictures: [
             {
               id: 'pm.land.savings.kinds',
-              alt: 'Outline of savings: hard savings, visible in the profit and loss account, and soft savings, split into cost avoidance and freed capacity.',
+              alt: 'Outline of savings: hard savings, visible in the P&L account, and soft savings, split into cost avoidance and freed capacity.',
             },
           ],
           ask: ['r0', 'c0'],
@@ -2541,7 +2545,7 @@ export default {
         {
           q: 'An improvement in the warehouse means a second forklift does not have to be bought. What kind of saving is that?',
           options: [
-            'A hard saving in this year’s profit and loss account',
+            'A hard saving in this year’s P&L account',
             'Freed capacity of the forklift drivers in the warehouse',
             'Cost avoidance: real money, but no drop in existing costs',
             'No saving, because the forklift had not been bought yet and so cost nothing',
@@ -2589,7 +2593,7 @@ export default {
           q: 'You explain the kinds of saving to a project lead. Match each description to the term.',
           kind: 'match',
           pairs: [
-            ['Less overtime paid, visible in the profit and loss account', 'Hard savings'],
+            ['Less overtime paid, visible in the P&L account', 'Hard savings'],
             ['A machine you don’t have to buy', 'Cost avoidance'],
             ['Hours on a machine that come free but earn nothing yet', 'Freed capacity'],
           ],
@@ -2633,7 +2637,7 @@ export default {
       },
       sayIt: 'Explain to a project lead in 60 seconds why freed hours are not yet a saving, and when they become one.',
       terms: [
-        { term: 'Hard savings', def: 'Money really no longer spent and visible in the profit and loss account.' },
+        { term: 'Hard savings', def: 'Money really no longer spent and visible in the P&L account.' },
         { term: 'Soft savings', def: 'A valuable improvement not directly visible in costs, such as cost avoidance or freed capacity.' },
         { term: 'Cost avoidance', def: 'Money you don’t have to spend, such as an investment no longer needed.' },
         { term: 'Freed capacity', def: 'Hours of people or machines that come free; only money when you use them.' },
@@ -2648,6 +2652,7 @@ export default {
       pre: [
         {
           q: 'The project nearly reached its goal and the client is satisfied. The sponsor wants to close without a review. What still belongs to it according to hansei?',
+          hint: 'Almost succeeding is information too. What would you yourself do with it next time?',
           options: [
             'Nothing more, because reflecting is for projects that failed',
             'Honestly looking at what could have been better, even if it went well',
@@ -2902,6 +2907,7 @@ export default {
       recall: [
         {
           q: 'Region South wants to take over the readiness check from North. The planner says: “Then we simply send their sheet.” What do Lean people mean by “copy and improve”?',
+          hint: 'The other region works a bit differently. What do you take along: the solution or the thinking?',
           options: [
             'Take over North’s checklist as it is, so the regions share one way of working',
             'Take over the thinking behind it and adapt the checklist to your own jobs',
@@ -2913,6 +2919,7 @@ export default {
         },
         {
           q: 'The director wants to roll out from line 1 next quarter, which has had green figures for two weeks. When is line 1 ready as a model line?',
+          hint: 'Two green weeks can also come from the extra attention. What do you want to see before others copy this line?',
           options: [
             'Once the first good weeks are over and the figures stay green',
             'When management has seen the results in a presentation',
@@ -2937,6 +2944,7 @@ export default {
         },
         {
           q: 'The director proposes asking a central department to collect the improvements. According to the Lean Enterprise Institute, what is the core of yokoten?',
+          hint: 'An idea from a central department travels one way. Which other way could it travel?',
           options: [
             'A central department that approves and prescribes improvements',
             'A yearly contest in which lines present their best improvement',

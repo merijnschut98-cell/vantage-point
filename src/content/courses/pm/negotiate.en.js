@@ -202,7 +202,7 @@ export default {
       "terms": [
         {
           "term": "Position",
-          "def": "What someone says they want; a demand that can only be accepted or refused."
+          "def": "What someone says they want or think. In bargaining: a demand that can only be accepted or refused."
         },
         {
           "term": "Interest",
@@ -229,6 +229,7 @@ export default {
       "pre": [
         {
           "q": "Your colleague asks: “What is your BATNA for this meeting?” What does he mean?",
+          "hint": "It is what lets you say no. What do you need to know for that?",
           "options": [
             "Your opening offer, the first number you put on the table",
             "What you will actually do if you can’t reach a deal",
@@ -319,6 +320,7 @@ export default {
       "recall": [
         {
           "q": "What is the ZOPA?",
+          "hint": "The A in ZOPA stands for agreement. Where is an agreement still possible?",
           "options": [
             "Your opening offer minus your own walk-away point, in euros",
             "The range between your own walk-away point and the other side’s",
@@ -780,6 +782,7 @@ export default {
       "recall": [
         {
           "q": "A client says: “You are 15% more expensive than the competition.” What is your value proposition in this talk?",
+          "hint": "A discount does not answer the question. Why would he pay more for you?",
           "options": [
             "What you offer that he can’t easily get elsewhere, in his own terms",
             "The lowest price at which your firm can still deliver the work well",
@@ -1491,6 +1494,7 @@ export default {
         },
         {
           "q": "You want to learn what the client values most without asking him directly. What do you do, following the MESO idea?",
+          "hint": "If the other side picks among several packages, what does that choice tell you?",
           "options": [
             "Offer one strong package and scale it back step by step when he objects",
             "Discuss the open issues in one round and then submit a single proposal",
@@ -1715,6 +1719,7 @@ export default {
         },
         {
           "q": "Midway through, the client suddenly raises his demand and you feel yourself getting angry. What do you do when you “go to the balcony”?",
+          "hint": "From a balcony you see the whole stage. What do you want to see before you answer?",
           "options": [
             "You step back in your mind, so you don’t react on impulse",
             "You lift the talk straight up to a higher level in the organisation",
@@ -1945,6 +1950,7 @@ export default {
         },
         {
           "q": "Why keep a change log during a project?",
+          "hint": "Suppose the hours add up at the end. What do you want to be able to show then?",
           "options": [
             "To bill the client for even the smallest request, hour by hour",
             "So the talk is about facts: what was asked, how much work, what was decided",
@@ -2159,6 +2165,7 @@ export default {
         },
         {
           "q": "What does rate integrity mean?",
+          "hint": "Integrity here means holding firm. Holding firm against whom or what?",
           "options": [
             "Your rate is checked yearly by an independent auditor of your choice",
             "Your rate rises automatically with inflation in January, for your whole client base",
@@ -2276,6 +2283,7 @@ export default {
       "pre": [
         {
           "q": "Your proposal assumes the client delivers clean data in week 1. In week 3 there is still no data. What helps you most now?",
+          "hint": "Your price counted on something. What do you have in hand if that turns out not to be true?",
           "options": [
             "A friendly reminder email to the client’s data owner, copying the sponsor",
             "Working the weekends to catch up the two lost weeks",
@@ -2366,6 +2374,7 @@ export default {
         },
         {
           "q": "A client keeps sending comments on your report and won’t approve it. What could you have settled in advance with acceptance criteria?",
+          "hint": "Without an agreed end it can always be better. What should have been fixed at the start?",
           "options": [
             "When a delivery counts as finished",
             "How much the phases of the work cost",
@@ -3036,6 +3045,7 @@ export default {
       "recall": [
         {
           "q": "What is assertiveness?",
+          "hint": "Think of someone who says no clearly without starting a fight. What do they do?",
           "options": [
             "Getting your own way while keeping the other side calm and friendly",
             "Giving way politely to avoid friction with more senior people",
@@ -3047,6 +3057,7 @@ export default {
         },
         {
           "q": "What is the line-crossing illusion?",
+          "hint": "Compare how hard you thought you sounded with how others heard it.",
           "options": [
             "Believing you came across as too passive when others actually saw you as pushy",
             "Believing you were too pushy when others judged you appropriately assertive",
@@ -3511,6 +3522,7 @@ export default {
       "recall": [
         {
           "q": "The client presses for a discount for the third time and you have already explained why that is not possible. What does the broken record technique do here?",
+          "hint": "Think of an old record that skips. What stays the same every time?",
           "options": [
             "You repeat your strongest argument a little louder the next time",
             "You write down the objections so you can answer them later",
@@ -3522,6 +3534,7 @@ export default {
         },
         {
           "q": "You and the client’s manager can’t agree and the issue has to go to the sponsor. How do you handle a joint escalation?",
+          "hint": "If you go up together, what must the decider be able to see in one go?",
           "options": [
             "You present it together, with one shared description of both options",
             "You put it to your own sponsor first, and the other side follows the same day",

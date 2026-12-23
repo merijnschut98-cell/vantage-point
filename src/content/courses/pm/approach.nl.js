@@ -135,6 +135,7 @@ export default {
         },
         {
           q: 'Wat is een mandaat?',
+          hint: 'Denk aan wat je van de sponsor nodig hebt voordat je op maandag mensen om hun tijd mag vragen.',
           options: [
             'Het plan met de basisplanning waartegen je later meet',
             'De manager die het budget heeft en de grote besluiten neemt',
@@ -990,6 +991,7 @@ export default {
         },
         {
           q: 'Een kandidaat laat een certificaat zien. Wat weet je daarmee?',
+          hint: 'Een certificaat hangt aan een toets. Wat heeft die toets gemeten, en wat niet?',
           options: [
             'Dat de projecten van de kandidaat vaker tot een goed einde komen dan andere',
             'Dat de kandidaat de methode goed met agile kan combineren',
@@ -1224,6 +1226,7 @@ export default {
         },
         {
           q: 'Een team heeft de offertetijd van 6 naar 3,4 dagen gebracht en wil sluiten. De teamleider zegt: “Het werkt, borgen is overbodig.” Wat is je antwoord?',
+          hint: 'Denk aan een verbetering die je een half jaar later nergens meer terugzag. Wat ontbrak daar?',
           options: [
             'Zonder eigenaar, vaste meting en afspraken zakt het getal terug zodra de aandacht weg is',
             'De test van drie weken is te kort; borgen is extra tijd om de oplossing echt te bewijzen',
@@ -2113,6 +2116,7 @@ export default {
         },
         {
           q: 'Een kaart op het bord heeft een eigenaar en een datum, maar het team ruziet over wanneer ze af is. Wat ontbreekt?',
+          hint: 'Eigenaar en datum zeggen wie en wanneer. Waarover zegt de kaart nog niets?',
           options: [
             'Een label voor de werkstroom waartoe de kaart hoort',
             'Een klaar-criterium: hoe zien we dat het af is',
@@ -2196,7 +2200,7 @@ export default {
         },
         {
           term: 'Eigenaar',
-          def: 'De ene persoon die verantwoordelijk is dat een kaart af komt.',
+          def: 'De ene persoon of partij die ergens verantwoordelijk voor is, zoals dat een kaart af komt.',
         },
         {
           term: 'Klaar-criterium',
@@ -2204,7 +2208,7 @@ export default {
         },
         {
           term: 'Label',
-          def: 'Een gekleurde markering op een kaart, bijvoorbeeld voor een werkstroom of een risico.',
+          def: 'Een merkje of etiket op iets. Op een bord: een gekleurde markering op een kaart, bijvoorbeeld voor een werkstroom of een risico.',
         },
         {
           term: 'Filter op achterstand',
@@ -2374,6 +2378,7 @@ export default {
         },
         {
           q: 'Je legt je keuzematrix voor aan de IT van de klant. Waar gaat het gesprek over?',
+          hint: 'Een matrix is er niet om het merk te verdedigen. Wat maakt hij zichtbaar?',
           options: [
             'Welke eis de keuze heeft beslist',
             'Welke tool de hoogste totaalscore heeft gekregen',
@@ -2995,6 +3000,7 @@ export default {
       recall: [
         {
           q: 'Op een backlogbord staat het item “Snellere werkvoorbereiding” met 31 onderliggende items. Wat voor soort werkitem is dat?',
+          hint: 'Kijk naar de grootte: hoeveel items hangen eronder? Zet de soorten van klein naar groot.',
           options: [
             'Een epic: een groot stuk werk met features en stories eronder',
             'Een story: een kleine behoefte van een gebruiker',
@@ -3329,7 +3335,7 @@ export default {
         },
         {
           term: 'Afsluitmoment',
-          def: 'De datum waarop de cijfers voor de rapportage vastliggen.',
+          def: 'Het moment waarna niets meer wordt meegenomen, zoals de datum waarop de cijfers voor de rapportage vastliggen.',
         },
         {
           term: 'Verversmoment',

@@ -222,7 +222,7 @@ export default {
         },
         {
           term: 'Problem',
-          def: 'The cause underneath the symptom that a project can change.',
+          def: 'In an intake: the cause underneath the symptom that a project can change. In everyday talk also: something that goes wrong.',
         },
         {
           term: 'Goal',
@@ -1032,6 +1032,7 @@ export default {
       recall: [
         {
           q: 'At a grid operator the project has to shorten connection lead times. Which of these people is the sponsor?',
+          hint: 'Think about whom you need when the project needs extra money or gets stuck.',
           options: [
             'The head of work preparation, who runs the process daily and has to live with the change',
             'The planner who first raised the project with management',
@@ -1720,6 +1721,7 @@ export default {
       recall: [
         {
           q: 'A plant manager wants to push through a shift change and says: “I have the power, a coalition is not needed.” What do you set against that using Kotter’s idea?',
+          hint: 'Power can impose something. What else do you need to bring people along?',
           options: [
             'A large group of employees who openly support the project, from the floor to management',
             'The project’s steering group with the plant manager and the biggest supplier',
@@ -1947,6 +1949,7 @@ export default {
         },
         {
           q: 'Midway through the project the plant manager asks: “While you are at it, could you also look at line 2?” Why was it good that you had written down what is out of scope?',
+          hint: 'Think of the moment someone asks for something extra. What makes saying no easier then?',
           options: [
             'The contract forbids you to do extra work, even when it is small',
             'It makes the charter shorter, so the scope stays small by itself',
@@ -2647,6 +2650,7 @@ export default {
         },
         {
           q: 'Midway through the diagnosis the production manager asks you to include assembly: 5 extra days, €5,000, which takes you above the phase tolerance. What do you do?',
+          hint: 'A limit was agreed and it is being passed. Who may decide about that?',
           options: [
             'Write a half-page change request and put it forward with time, cost and yield',
             'Take it on quietly and report it at the next check',
@@ -3510,7 +3514,7 @@ export default {
             kind: 'faded',
             text: 'An investment in quick-change systems in an injection moulding department costs €60,000. The production manager expects €20,000 of benefits a year, so a payback period of 3 years; the company’s limit is 3 years. Two earlier projects in the plant show that benefits came out about 25% lower than estimated. The finance director asks: “How certain is that 3 years?”',
             ask: 'Work through the setback and say what you answer the finance director.',
-            reveal: 'With 25% lower benefits: €20,000 × 0.75 = €15,000 a year. Payback period: €60,000 / €15,000 = 4 years, above the limit.\n\nAnswer: “In the expected case 3 years, right on the limit. If the benefits fall short like on the last two projects, 4 years. So it depends mainly on those benefits. Proposal: first convert one machine for €15,000 and measure for three months. Then you know before you invest in the rest.” So an uncertain yes becomes a small, smart step.',
+            reveal: 'With 25% lower benefits: €20,000 × 0.75 = €15,000 a year. Payback period: €60,000 / €15,000 = 4 years, above the limit.\n\nAnswer: “In the expected case 3 years, right on the limit. If the benefits fall short like on the last two projects, 4 years. So it depends mainly on those benefits. My advice: first convert one machine for €15,000 and measure for three months. Then you know before you invest in the rest.” So an uncertain yes becomes a small, smart step.',
           },
           ask: ['r6'],
         },
