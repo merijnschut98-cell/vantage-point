@@ -109,7 +109,7 @@ export default {
         },
         {
           q: 'A drive chain has a motor at 96%, a gearbox at 94% and a pump at 65% efficiency. How does the efficiency of the whole chain compare with that of the pump?',
-          hint: 'Think of each part passing on only a share of what it receives. What is left after three such steps?',
+          hint: 'Try it with 100 units going in. Follow them through the three parts one by one, then compare with the pump alone.',
           options: ['It is about equal, because the pump is the weakest link and sets the chain', 'It is higher, because the motor and the gearbox partly make up for the pump’s loss', 'It is lower, because the losses of the three parts multiply', 'It sits in the middle of the three, about the average'],
           answer: 'It is lower, because the losses of the three parts multiply',
           why: 'Efficiencies in a chain multiply, so the whole always lies below the weakest link: here about 59% against 65% for the pump.',
@@ -1509,7 +1509,7 @@ export default {
         },
         {
           q: 'A fan runs half of the year at 70% flow. Why does it take much more power with a damper than with a VFD?',
-          hint: 'Compare what the motor does in each case, and where the pressure that nobody needs ends up.',
+          hint: 'Both give the same 70% flow. Ask how each one gets there, and what the motor is doing meanwhile.',
           options: ['The damper keeps the motor at 50 Hz and burns off the surplus pressure; the VFD lowers the speed', 'The damper raises the torque of the motor, so that it draws less current', 'A VFD has no losses, a damper does', 'The damper lowers the flow and the pipe resistance, the VFD the flow but not the resistance'],
           answer: 'The damper keeps the motor at 50 Hz and burns off the surplus pressure; the VFD lowers the speed',
           why: 'Throttling leaves the motor at full speed and burns off the extra head as a loss. A VFD lowers the speed, and the power falls with the cube.',
@@ -1801,7 +1801,7 @@ export default {
       recall: [
         {
           q: 'A machine builder builds STO (safe torque off) into a safety function of the drive. What does STO do to the drive?',
-          hint: 'Read the three words of the name. It is about one thing the motor can then no longer deliver.',
+          hint: 'Ask what a drive can change with its own electronics, without any extra switch or brake.',
           options: ['It isolates the motor so that work can start', 'It brakes the motor with full torque', 'It discharges the capacitors in the DC link', 'It switches off the power that makes torque'],
           answer: 'It switches off the power that makes torque',
           why: 'STO stops the drive from making torque; it is not isolation, and the drive stays live.',

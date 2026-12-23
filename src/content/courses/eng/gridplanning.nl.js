@@ -1601,7 +1601,7 @@ export default {
         },
         {
           q: 'Wat is een no-regretmaatregel in netplanning?',
-          hint: 'De toekomst kan verschillende kanten op. Van welke stap heb je geen spijt, welke kant het ook op gaat?',
+          hint: 'Het plan heeft meerdere scenario’s. Waar is een planner bang voor nadat hij geld aan een maatregel heeft uitgegeven?',
           options: ['Een maatregel waar geen bewoner bezwaar tegen maakt', 'De goedkoopste optie op de korte lijst', 'Een stap die in elk scenario nuttig is', 'Een maatregel waarvoor geen vergunning of inspraak nodig is'],
           answer: 'Een stap die in elk scenario nuttig is',
           why: 'Zoals vroeg een locatie kopen: dat betaalt zich terug welk scenario er ook uitkomt.',
@@ -2274,7 +2274,7 @@ export default {
         },
         {
           q: 'Waar wordt GOPACS vooral voor gebruikt?',
-          hint: 'GOPACS is een gezamenlijk handelsplatform. Bedenk wat netbeheerders moeten kopen als één gebied te vol is.',
+          hint: 'GOPACS is iets wat de netbeheerders delen. Welk probleem kunnen ze alleen met hulp van marktpartijen oplossen?',
           options: ['Capaciteitskaarten van het net publiceren', 'Aansluitkosten factureren aan nieuwe klanten', 'Redispatch inkopen als er congestie is', 'Kabelwerk van de netbeheerders plannen'],
           answer: 'Redispatch inkopen als er congestie is',
           why: 'Het koppelt een bod binnen het congestiegebied aan een tegenbod erbuiten, zodat het knelpunt verdwijnt zonder de balans te verstoren.',

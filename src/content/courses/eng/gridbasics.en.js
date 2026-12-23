@@ -139,7 +139,7 @@ export default {
         },
         {
           q: 'A colleague asks why the grid uses alternating current when solar panels make direct current. What is the core of your answer?',
-          hint: 'Think about the trip from a wind farm to your socket. What has to change along the way, and which device does that?',
+          hint: 'Think about the long distance between a wind farm and your socket. What makes it possible to move much power with little loss?',
           options: [
             'A transformer can step AC voltage up and down',
             'AC is safer to touch than DC, so homes are wired for it',
@@ -344,7 +344,7 @@ export default {
         },
         {
           q: 'What does simultaneity describe?',
-          hint: 'Think of a street at six o’clock: not every home reaches its own maximum then. What would a planner want to know about that?',
+          hint: 'A planner knows the peak of every single home. Why may he not just add them up for one cable?',
           options: [
             'How many homes in a street have solar panels on the roof',
             'How much of the maximum load occurs at the same moment',
@@ -367,7 +367,7 @@ export default {
         },
         {
           q: 'A resident complains that the solar inverter keeps switching off on sunny days. What is a likely cause?',
-          hint: 'Think about where the power goes on a sunny afternoon, and what that does at the far end of a long cable.',
+          hint: 'On a sunny afternoon many roofs send power into the street at once. What does that change on the cable?',
           options: [
             'The voltage at the end of the LV cable rises above the limit',
             'The smart meter in the meter cupboard is broken and trips it',
@@ -1401,7 +1401,7 @@ export default {
           q: 'An energy supplier told TenneT that its customers will use 500 MWh together tomorrow. It turns out to be 560 MWh. What happens?',
           options: ['Nothing, because the frequency absorbs the difference by itself', 'The regional grid operator buys the difference and passes the cost on later', 'The supplier’s customers get less power that day', 'The supplier pays for the deviation: the imbalance price'],
           answer: 'The supplier pays for the deviation: the imbalance price',
-          hint: 'Someone has to make up the extra 60 MWh that nobody announced. Who had announced the other figure?',
+          hint: 'The grid must balance at every moment, so the extra 60 MWh comes from somewhere. Think about what an announced figure is worth.',
           why: 'A supplier is often the balance responsible party (BRP). Deviating from the programme is imbalance, and the BRP pays the imbalance price. The difference is absorbed, but with reserves that cost money, and the BRP pays for that.',
         },
         {

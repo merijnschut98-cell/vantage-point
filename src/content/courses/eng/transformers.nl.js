@@ -455,7 +455,7 @@ export default {
         },
         {
           q: 'Een inkoper vergelijkt twee offertes met verlieskapitalisatie en ziet in de formule een A-waarde staan. Waar staat die A-waarde voor?',
-          hint: 'Een verlies loopt tientallen jaren, de prijs betaal je één keer. Wat moet er met een kW gebeuren voordat je die twee kunt optellen?',
+          hint: 'De inkoper wil één bedrag om twee offertes te vergelijken. Wat kost elke transformator hem nog naast de aankoopprijs?',
           options: ['De prijs van één kW transformatorvermogen', 'De waarde vandaag van één kW nullastverlies over de levensduur', 'De jaarlijkse onderhoudskosten van één kW transformatorvermogen', 'De boete per kW die een leverancier boven de Ecodesigngrens betaalt'],
           answer: 'De waarde vandaag van één kW nullastverlies over de levensduur',
           why: 'A prijst een kilowatt die het hele jaar en de hele levensduur verloren gaat, teruggerekend naar vandaag; B doet hetzelfde voor belastingverliezen, bij de gemiddelde belasting.',
@@ -1303,7 +1303,7 @@ export default {
         },
         {
           q: 'Een oude transformator is licht belast; een jongere in een ander station draait elke avond heet. Wat is omwisselen?',
-          hint: 'Er wordt niets gesloopt of gekocht. Bedenk wat je dan nog kunt veranderen: waar elk van de twee staat.',
+          hint: 'De twee verschillen in leeftijd en in hoe zwaar ze belast zijn. Hoe zou je dat verschil kunnen benutten?',
           options: ['Beide vervangen door één grotere transformator', 'De oude terugverkopen aan zijn fabrikant', 'Beide stations samen op één gedeelde ring zetten', 'Ze verwisselen zodat de oude koeler draait'],
           answer: 'Ze verwisselen zodat de oude koeler draait',
           why: 'De oude gaat naar de lichte belasting en veroudert langzaam; de jongere neemt de zware belasting over.',
@@ -1474,7 +1474,7 @@ export default {
         },
         {
           q: 'Waarom zijn overgangsmoffen gevoelig?',
-          hint: 'Bedenk voor welke kabels zo’n mof nodig is, bijvoorbeeld als nieuwe kabel op een tracé van vóór de jaren negentig komt.',
+          hint: 'Vraag je af wat deze mof lastiger te monteren maakt dan een gewone. Het woord overgang helpt je.',
           options: ['Ze voeren meer stroom dan andere moffen', 'Ze verbinden twee verschillende kabeltypes', 'Ze komen vooral voor in oude LS-netten', 'Ze worden in een fabriek gemaakt, niet ter plaatse'],
           answer: 'Ze verbinden twee verschillende kabeltypes',
           why: 'Papierkabel en XLPE aan elkaar maken vraagt andere materialen, extra vakmanschap en zorg.',
@@ -1675,7 +1675,7 @@ export default {
         },
         {
           q: 'Waarvoor dient het normaal openpunt in een MS-ring?',
-          hint: 'Stel je een kabelfout voor ergens in de ring. Hoe krijgen de huizen erachter weer stroom vóór de reparatie?',
+          hint: 'Zie de ring als een lus die op één plek open staat. Wanneer zou het helpen die opening te verplaatsen?',
           options: ['De kortsluitverklikkers kunnen maandelijks getest worden', 'De ring voert in normaal bedrijf twee keer zoveel stroom', 'Na een storing kan het gezonde deel van de andere kant gevoed worden', 'Klanten aan de ring krijgen een hogere spanning'],
           answer: 'Na een storing kan het gezonde deel van de andere kant gevoed worden',
           why: 'De ring is als lus gebouwd maar wordt open bedreven, dus elke helft wordt van één kant gevoed. Na een storing voedt het sluiten van het openpunt het gezonde deel van de andere kant.',
@@ -1818,7 +1818,7 @@ export default {
         },
         {
           q: 'Een kabelstuk laat bij een test een hoge tan delta zien. Waar wijst dat vooral op?',
-          hint: 'Deze test kijkt naar de hele lengte tegelijk, niet naar één plek. Wat kan isolatie over de hele lengte aantasten?',
+          hint: 'Tan delta meet hoeveel energie verloren gaat in het materiaal tussen geleider en scherm. Wat zou dat verlies verhogen?',
           options: ['Er zit één slechte mof op een bekende plek', 'De isolatie als geheel is nat of aangetast', 'Een eindsluiting is slecht gemonteerd', 'Het kabelstuk is overbelast en wordt te warm'],
           answer: 'De isolatie als geheel is nat of aangetast',
           why: 'Tan delta meet verliezen over de hele isolatie; losse zwakke plekken vind je met PD.',
@@ -2000,7 +2000,7 @@ export default {
         },
         {
           q: 'Een netbeheerder laat naast een zwaar belast MS-tracé een glasvezel voor DTS meelopen. Wat voegt DTS toe aan het tracé?',
-          hint: 'De letters staan voor distributed temperature sensing. Bedenk wat een vezel langs het hele tracé geeft dat één sensor niet kan.',
+          hint: 'Wat begrenst dit zwaar belaste tracé, en waar erlangs kan dat het ergst zijn?',
           options: ['Elke meter een temperatuurmeting', 'Een meting van partiële ontlading langs het tracé', 'Automatisch afschakelen bij oververhitting', 'Een tweede, parallelle kabel als reserve'],
           answer: 'Elke meter een temperatuurmeting',
           why: 'Een glasvezel langs de kabel meet de temperatuur over de hele lengte, zodat je het echte hete punt kent.',
@@ -2672,14 +2672,14 @@ export default {
         },
         {
           q: 'Een netbeheerder wil zijn vervangingsprogramma voor oude stations goedkoper maken door te bundelen. Wat is bundelen in zo’n programma?',
-          hint: 'Denk aan een straat die één keer open gaat. Wat kan er nog meer gebeuren zolang hij open is?',
+          hint: 'Zet op een rij wat een klus aan een station kost naast de transformator zelf. Hoe kan een programma daarop besparen?',
           options: ['Transformatoren per tien tegelijk bestellen', 'Vervangen en verzwaren in één en dezelfde klus', 'Stations van één leeftijdsgroep in één jaar vervangen', 'De klanten van een oud station over naburige stations verdelen'],
           answer: 'Vervangen en verzwaren in één en dezelfde klus',
           why: 'Waar een straat verzwaard moet worden, gaat het oude station er in dezelfde klus uit voor een groter: één keer graven, één onderbreking.',
         },
         {
           q: 'Bij een transformator in of naast een gebouw kiest een netbeheerder voor natuurlijke ester in plaats van minerale olie. Waarom?',
-          hint: 'Wat kan er misgaan met een vloeistofgevulde transformator vlak bij mensen, en met de bodem als hij lekt?',
+          hint: 'Kijk waar deze transformator staat. Welke risico’s wegen daar zwaarder dan in een weiland ver van gebouwen?',
           options: ['Brandt minder snel en breekt af in de bodem', 'Het is goedkoper dan minerale olie', 'Er is geen stalen tank om de wikkelingen heen nodig', 'Het geleidt warmte slechter dan minerale olie'],
           answer: 'Brandt minder snel en breekt af in de bodem',
           why: 'Het brandpunt ligt boven 300 °C en het breekt af in de bodem, wat brand- en vervuilingsrisico verlaagt.',

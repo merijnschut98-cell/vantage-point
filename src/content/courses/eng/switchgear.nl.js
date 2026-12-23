@@ -132,7 +132,7 @@ export default {
         },
         {
           q: 'Wat zorgt ervoor dat een vermogensschakelaar opent bij een kabelfout in de ring?',
-          hint: 'Een schakelaar kan de stroom niet zelf beoordelen. Welk apparaat houdt de stroom in de gaten en geeft opdrachten?',
+          hint: 'Bedenk hoe de schakelaar te weten komt dat er ver van zijn contacten een kabelfout is.',
           options: ['Een monteur die ter plaatse de schakelaar bedient', 'Het beveiligingsrelais dat de fout ziet en hem opdracht geeft', 'De foutstroom zelf, die de contacten uit elkaar drukt', 'Een zekering in de kabel die eerst doorsmelt'],
           answer: 'Het beveiligingsrelais dat de fout ziet en hem opdracht geeft',
           why: 'Het relais bewaakt de stroom en geeft de opdracht om te openen als het een fout ziet. De schakelaar zelf onderbreekt de stroom, telkens opnieuw.',
@@ -179,7 +179,7 @@ export default {
       pre: [
         {
           q: 'Een netbeheerder bedrijft zijn MS-net op 10 kV. Welke toegekende spanning staat er meestal op de typeplaat van de schakelinstallatie?',
-          hint: 'De apparatuur moet iets meer aankunnen dan de spanning waarop het net gewoonlijk draait. Welke normwaarde ligt net boven 10 kV?',
+          hint: 'De spanning van een net is nooit precies constant. Wat betekent dat voor waarop de apparatuur gebouwd moet zijn?',
           options: ['10 kV, gelijk aan de netspanning', '8 kV, lager dan de netspanning om de installatie te sparen', '20 kV, het dubbele van de netspanning', '12 kV, één normstap hoger'],
           answer: '12 kV, één normstap hoger',
           why: 'Apparatuur krijgt een waarde voor de hoogste spanning die het net kan bereiken. Voor 10 kV-netten is dat de standaardwaarde 12 kV; voor 20 kV-netten 24 kV.',
@@ -274,7 +274,7 @@ export default {
         },
         {
           q: 'Wat vertelt de toegekende stroom op een typeplaat je?',
-          hint: 'Vergelijk het met de andere stromen op de plaat, die maar een seconde of een ogenblik duren.',
+          hint: 'De typeplaat hoort bij het apparaat, niet bij de instellingen. Wat begrenst het op een gewone dag zonder fout?',
           options: ['De foutstroom die hij in een fractie van een seconde onderbreekt', 'De stroom die hij continu kan voeren zonder te warm te worden', 'De stroom waarop het beveiligingsrelais is ingesteld', 'De eerste piek van een fout, als de magnetische krachten het grootst zijn'],
           answer: 'De stroom die hij continu kan voeren zonder te warm te worden',
           why: 'De toegekende stroom gaat over normale, continue belasting; de foutwaarden zijn aparte getallen.',
@@ -755,14 +755,14 @@ export default {
         },
         {
           q: 'Wat zit er in een typische RMU?',
-          hint: 'Bedenk wat een netstation moet verbinden: de kabel die binnenkomt, de kabel die doorloopt, en de woningen.',
+          hint: 'Begin bij de naam, ring main unit. Wat moet zo’n kast voor de ring doen, en wat voor de straat?',
           options: ['Een rij velden met een vermogensschakelaar en relais per veld, zoals in een onderstation', 'Een transformator met een lastscheider en LS-zekeringen, zonder velden voor de ring', 'Twee kabelvelden voor de ring en één transformatorveld', 'Een transformatorveld; de ringkabels worden apart geschakeld'],
           answer: 'Twee kabelvelden voor de ring en één transformatorveld',
           why: 'De RMU koppelt het netstation in de ring en voedt de transformator.',
         },
         {
           q: 'Wat is het grootste voordeel van een gasgeïsoleerde installatie ten opzichte van een luchtgeïsoleerde?',
-          hint: 'Het gas isoleert veel beter dan lucht. Wat doet dat met de afstanden die binnenin nodig zijn?',
+          hint: 'Bedenk wat voorkomt dat delen onder spanning overslaan, en wat er verandert als dat materiaal beter wordt.',
           options: ['Hij is veel compacter', 'Hij is goedkoper in aanschaf', 'Hij is goedkoper af te voeren', 'Hij is makkelijker op locatie te repareren'],
           answer: 'Hij is veel compacter',
           why: 'SF6 isoleert veel beter dan lucht, dus de delen kunnen dichter op elkaar.',
@@ -932,7 +932,7 @@ export default {
         },
         {
           q: 'Een netbeheerder voert een zelfherstellende ring in voor zijn MS-net. Wat doet die ring bij een kabelstoring?',
-          hint: 'Denk aan de stappen die een ploeg anders met de hand doet na een storing, en wie ze nu doet.',
+          hint: 'Bedenk wat een ploeg moet doen voordat het licht weer brandt, lang voordat de kapotte kabel hersteld is.',
           options: ['Hij vindt, scheidt en herstelt automatisch, vaak binnen een minuut', 'Hij repareert het defecte kabelstuk zelf, zonder dat er een monteur nodig is', 'Hij voorkomt storingen door kabels die te warm lopen vooraf af te schakelen', 'Hij vervangt de beveiligingsrelais in het onderstation door software'],
           answer: 'Hij vindt, scheidt en herstelt automatisch, vaak binnen een minuut',
           why: 'Het systeem voert de schakelstappen zelf uit in plaats van een bedrijfsvoerder.',
@@ -1074,7 +1074,7 @@ export default {
       recall: [
         {
           q: 'Een netbeheerder dimensioneert de stationsbatterij van een nieuw onderstation. Waarop moet die berekend zijn?',
-          hint: 'Zet op een rij wat tijdens een lange uitval moet blijven werken, en wat helemaal aan het eind nog een keer moet gebeuren.',
+          hint: 'Vraag je af wat in het station van deze batterij afhangt, en in welke situatie hij nergens hulp van krijgt.',
           options: ['De stroom van de klanten op de rail voor de duur van een uitval van het net', 'Uren ruststroom van relais en afstandsbediening, plus de uitschakelpulsen aan het eind', 'Een paar seconden, genoeg om één schakelaar te openen zodra er een fout komt', 'Energie om het station na een uitval van het net opnieuw op te starten'],
           answer: 'Uren ruststroom van relais en afstandsbediening, plus de uitschakelpulsen aan het eind',
           why: 'Relais, uitschakelspoelen en afstandsbediening draaien op de batterij. Hij is berekend op uren ruststroom plus de uitschakelpulsen aan het eind, zodat de beveiliging werkt als de wisselspanning wegvalt.',
@@ -1094,7 +1094,7 @@ export default {
         },
         {
           q: 'Een veld heeft een stille fout in zijn uitschakelcircuit. Wat meldt de uitschakelcircuitbewaking?',
-          hint: 'De fout is stil: je merkt niets tot er uitgeschakeld moet worden. Wat in de weg van relais naar schakelaar kan dat veroorzaken?',
+          hint: 'Kijk naar de naam: er wordt een circuit bewaakt. Wat kan er met een circuit misgaan zonder dat iemand het merkt?',
           options: ['Een beveiligingsinstelling die niet meer bij het nieuwe net past', 'Een schakelaar die te veel schakelingen heeft gedaan', 'Een fout op het veld voordat het relais hem ziet', 'Een onderbreking in de bedrading van relais naar uitschakelspoel'],
           answer: 'Een onderbreking in de bedrading van relais naar uitschakelspoel',
           why: 'Een kapot uitschakelcircuit laat in normaal bedrijf niets zien; de bewaking maakt het zichtbaar voordat een fout dat doet.',
@@ -1257,7 +1257,7 @@ export default {
         },
         {
           q: 'Bij het kiezen van een isolatiegas noem je het GWP. Wat vergelijkt die waarde?',
-          hint: 'De letters staan voor global warming potential. Zo’n potentieel geef je ten opzichte van een referentiegas: welk ken je?',
+          hint: 'Bedenk waarom SF6 wordt uitgefaseerd, en wat een weggelekte kilo nog lang na het lek doet.',
           options: ['Hoe snel een gas door een afdichting lekt, vergeleken met lucht', 'Hoe goed een gas isoleert, vergeleken met droge lucht', 'Hoe sterk een gas het klimaat opwarmt, vergeleken met CO2', 'Hoeveel terugwinnen kost, vergeleken met SF6'],
           answer: 'Hoe sterk een gas het klimaat opwarmt, vergeleken met CO2',
           why: 'Aardopwarmingsvermogen over 100 jaar: CO2 is 1, SF6 zo’n 23.500.',
@@ -1426,7 +1426,7 @@ export default {
       recall: [
         {
           q: 'Een spanningstransformator maakt van 10 kV zo’n 100 V. Waarom sluit je het relais niet gewoon direct op de 10 kV aan?',
-          hint: 'Bedenk wat een klein elektronisch apparaat en de monteur die het test veilig aankunnen.',
+          hint: 'Wat zou er in een relais en zijn kast nodig zijn om 10 kV rechtstreeks aan te kunnen?',
           options: ['Een relais is gemaakt om stroom te meten, dus de spanning wordt apart beveiligd', 'De 100 V is voor meters die monteurs aflezen, dus het relais zelf kan 10 kV aan', 'De netspanning schommelt te veel voor een instelling, dus die wordt eerst vlak gemaakt', '10 kV is gevaarlijk voor relais en monteurs, dus de spanning gaat eerst omlaag'],
           answer: '10 kV is gevaarlijk voor relais en monteurs, dus de spanning gaat eerst omlaag',
           why: 'Een spanningstransformator schaalt de netspanning terug naar een veilige standaardwaarde, zodat relais en mensen eromheen niet met 10 kV in aanraking komen.',
@@ -1584,7 +1584,7 @@ export default {
         },
         {
           q: 'Wat doet tijdselectiviteit?',
-          hint: 'Twee relais zien dezelfde fout. Welk moet handelen, en wat moet het andere intussen doen?',
+          hint: 'Hoeveel van de streng wordt donker bij een fout aan het eind? Dat hangt af van welk relais opent.',
           options: ['De relais langs de streng op hetzelfde moment laten afschakelen, zodat het net zo snel mogelijk weer veilig is', 'De ring na een fout automatisch omschakelen naar de andere kant', 'De lengte van de kabel tot aan de fout meten vanuit het onderstation', 'Het dichtstbijzijnde relais eerst laten afschakelen en de relais erboven net wat langer laten wachten'],
           answer: 'Het dichtstbijzijnde relais eerst laten afschakelen en de relais erboven net wat langer laten wachten',
           why: 'Elke stap omhoog krijgt extra vertraging, zodat het dichtstbijzijnde apparaat de fout eerst afschakelt.',
@@ -2224,7 +2224,7 @@ export default {
         },
         {
           q: 'Wat doet een aardgarnituur op de werkplek?',
-          hint: 'Bedenk waar een terugkerende spanning heen moet, op elk van de drie fasen.',
+          hint: 'Hij komt erop nadat is vastgesteld dat er geen spanning staat. Wat moet er gebeuren als er tóch spanning terugkomt?',
           options: ['Verbindt alle fasen met elkaar en met aarde', 'Meet of de kabel nog onder spanning staat voordat de ploeg begint', 'Vergrendelt de stationsschakelaar', 'Beperkt de foutstroom als iemand per ongeluk inschakelt'],
           answer: 'Verbindt alle fasen met elkaar en met aarde',
           why: 'Komt er spanning op, dan voert de garnituur de stroom naar aarde tot de beveiliging afschakelt, en de ploeg kan zien dat hij erop zit.',
@@ -2379,14 +2379,14 @@ export default {
       recall: [
         {
           q: 'Een aannemer hoort over BEI-BHS en BEI-BLS bij het werken in MS-stations. Wat doen die twee documenten?',
-          hint: 'NEN-normen gelden voor elk bedrijf. Wat willen de netbeheerders onderling nog afspreken?',
+          hint: 'NEN-normen zijn algemeen. Wat ligt er dan nog open voor een aannemer die voor meerdere netbeheerders werkt?',
           options: ['Ze vervangen NEN 3140 en 3840', 'Ze leggen de tarieven vast voor schakelwerk door aannemers', 'Ze maken van de NEN-normen gedeelde sectorregels', 'Ze geven de schakelprogramma’s voor de Nederlandse onderstations'],
           answer: 'Ze maken van de NEN-normen gedeelde sectorregels',
           why: 'BEI bouwt op de normen en vervangt ze niet; het geeft één aanwijzingsbeleid en werkwijze over de netbeheerders heen.',
         },
         {
           q: 'Welke van deze is een bedieningshandeling die volgens NEN 3840 een opgeleid, aangewezen persoon vraagt?',
-          hint: 'Zoek de keuze waarbij iemand iets aan de installatie doet dat gevaar kan opleveren.',
+          hint: 'Stel je elke handeling voor. Waar staat de persoon, en wat gebeurt er met hem als het misgaat?',
           options: ['Een MS-vermogensschakelaar uitrijden', 'Een drukknop op een lessenaar op afstand indrukken', 'De SF6-drukmeter aflezen', 'De schakelteller opschrijven'],
           answer: 'Een MS-vermogensschakelaar uitrijden',
           why: 'Een MS-vermogensschakelaar uitrijden kan gevaarlijk misgaan; een drukknop op een bedieningslessenaar indrukken is niet zo’n handeling.',

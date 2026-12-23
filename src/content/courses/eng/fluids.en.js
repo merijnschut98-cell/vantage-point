@@ -1247,7 +1247,7 @@ export default {
       recall: [
         {
           q: 'How do you work out the wire-to-water efficiency of a pump system with a motor, a drive and a pump?',
-          hint: 'Each part passes on only a share of the power it receives. What is left after three such steps?',
+          hint: 'Try it with round numbers: feed 100 units of electricity in and follow them through each part.',
           options: ['The average of the motor, drive and pump efficiencies', 'The pump efficiency, because motor and drive lose little', 'The product of the motor, drive and pump efficiencies', 'The lowest of the three efficiencies'],
           answer: 'The product of the motor, drive and pump efficiencies',
           why: 'Each link loses a share of what the previous one passes on, so the efficiencies multiply. With 95%, 97% and 70% only about 64% is left: lower than any single link.',
@@ -1853,7 +1853,7 @@ export default {
             'Every day the losses grow, but a cleaning costs a fixed amount. Averaged per day, waiting wins at first because the fixed cost spreads; later the growing loss wins. The minimum lies where they balance.',
           ],
           simpler: [
-            'Think of going to the hairdresser. If you go far too often, it costs a lot of time and money. If you never go, your hair gets worse and worse and you cannot see anything. Somewhere in the middle you have the lowest cost for a neat head. Cleaning works the same way.',
+            'Think of going to the hairdresser. If you go far too often, it costs a lot of time and money. If you never go, your hair gets worse and worse and you cannot see anything. Somewhere in the middle you have the lowest cost for looking neat. Cleaning works the same way.',
           ],
           ask: ['r2', 'c0'],
         },
@@ -2135,7 +2135,7 @@ export default {
       pre: [
         {
           q: 'In an open cooling tower, how is most of the heat removed from the water?',
-          hint: 'Think of how sweat cools your skin. What happens in the tower that takes far more heat than warming the air?',
+          hint: 'The air in the tower takes up only a little heat by getting warmer. What else can it take up?',
           options: ['By evaporating a small part of the water into the air', 'By running the water through finned tubes with air blown over them', 'By a chiller in the tower that makes cold with electricity', 'By cold outside air that cools the water without any water evaporating'],
           answer: 'By evaporating a small part of the water into the air',
           why: 'Evaporating water takes a lot of heat, so a small share that evaporates cools the rest.',
@@ -2416,8 +2416,8 @@ export default {
           why: 'The DOE advises testing weekly to monthly at high pressure and at least yearly at low pressure. Bare pipes lose heat as long as they are hot, also with dry steam.',
         },
         {
-          q: 'A plant wants to know where its steam goes: far more is produced than arrives at the departments. What is the best way to find out?',
-          hint: 'To find where something disappears, you need numbers at both ends. Which of them are missing here?',
+          q: 'A plant wants to know where its steam goes: far more is produced than arrives at the departments. What is the best way to go about it?',
+          hint: 'Ask for each option what you would really know afterwards that you do not know now.',
           kind: 'best',
           options: ['Assume the boiler efficiency from the nameplate and call the rest consumption', 'Measure steam per department and set it against the production: the unexplained gap is the loss', 'Fit a larger boiler so the gap is no longer noticed', 'Lower the steam pressure so less can be lost'],
           answer: 'Measure steam per department and set it against the production: the unexplained gap is the loss',
@@ -2549,7 +2549,7 @@ export default {
       recall: [
         {
           q: 'A speed drive costs €18,000 and saves €9,000 a year in electricity. How do you work out the payback time of that measure?',
-          hint: 'Payback time asks how many years the savings need to earn back what you spent.',
+          hint: 'Try it on the two amounts in the question: which sum gives a number of years that makes sense?',
           options: ['The yearly cash saving divided by the investment', 'The investment multiplied by the life of the measure', 'The investment divided by the yearly cash saving', 'The saving in kWh divided by the running hours'],
           answer: 'The investment divided by the yearly cash saving',
           why: 'Payback time is the investment divided by the yearly cash saving, and it is the common first filter. Cost engineering shows how to use NPV and the rest after that.',

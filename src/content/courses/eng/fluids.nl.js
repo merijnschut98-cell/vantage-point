@@ -1247,7 +1247,7 @@ export default {
       recall: [
         {
           q: 'Hoe bereken je het rendement van net tot water van een pompsysteem met motor, frequentieregelaar en pomp?',
-          hint: 'Elk onderdeel geeft maar een deel door van het vermogen dat het krijgt. Wat blijft er over na drie van die stappen?',
+          hint: 'Probeer het met ronde getallen: stop er 100 eenheden stroom in en volg die door elk onderdeel.',
           options: ['Het gemiddelde van de rendementen van motor, regelaar en pomp', 'Het rendement van de pomp, want motor en regelaar verliezen weinig', 'Het product van de rendementen van motor, regelaar en pomp', 'Het laagste van de drie rendementen'],
           answer: 'Het product van de rendementen van motor, regelaar en pomp',
           why: 'Elke schakel verliest een deel van wat de vorige doorgeeft, dus de rendementen worden met elkaar vermenigvuldigd. Met 95%, 97% en 70% blijft er maar zo’n 64% over: lager dan elke schakel apart.',
@@ -2135,7 +2135,7 @@ export default {
       pre: [
         {
           q: 'Hoe wordt in een open koeltoren de meeste warmte uit het water gehaald?',
-          hint: 'Denk aan hoe zweet je huid koelt. Wat gebeurt er in de toren dat veel meer warmte opneemt dan lucht opwarmen?',
+          hint: 'De lucht in de toren neemt maar weinig warmte op door zelf warmer te worden. Wat kan hij nog meer opnemen?',
           options: ['Door een klein deel van het water in de lucht te laten verdampen', 'Door het water door vinnenbuizen te laten stromen waar lucht overheen blaast', 'Door een koelmachine in de toren die met elektriciteit koude maakt', 'Door koude buitenlucht die het water afkoelt zonder dat er water verdampt'],
           answer: 'Door een klein deel van het water in de lucht te laten verdampen',
           why: 'Water verdampen kost veel warmte, dus een klein deel dat verdampt koelt de rest.',
@@ -2417,7 +2417,7 @@ export default {
         },
         {
           q: 'Een fabriek wil weten waar haar stoom blijft: er wordt veel meer geproduceerd dan er bij de afdelingen aankomt. Wat is de beste aanpak?',
-          hint: 'Om te vinden waar iets verdwijnt heb je cijfers aan beide kanten nodig. Welke ontbreken hier?',
+          hint: 'Vraag bij elke optie wat je daarna echt weet dat je nu niet weet.',
           kind: 'best',
           options: ['Het ketelrendement van het typeplaatje aannemen en de rest als stoomverbruik zien', 'Stoom per afdeling meten en tegen de productie zetten: het onverklaarde gat is het verlies', 'Een grotere ketel plaatsen, zodat het stoomgat bij de afdelingen niet opvalt', 'De stoomdruk verlagen zodat er minder stoom verloren kan gaan'],
           answer: 'Stoom per afdeling meten en tegen de productie zetten: het onverklaarde gat is het verlies',
@@ -2549,7 +2549,7 @@ export default {
       recall: [
         {
           q: 'Een toerenregeling kost €18.000 en bespaart €9.000 per jaar aan stroom. Hoe bereken je de terugverdientijd van die maatregel?',
-          hint: 'De terugverdientijd vraagt hoeveel jaar de besparingen nodig hebben om terug te verdienen wat je uitgaf.',
+          hint: 'Probeer het met de twee bedragen uit de vraag: welke bewerking geeft een aantal jaren dat kan kloppen?',
           options: ['De jaarlijkse kasbesparing gedeeld door de investering', 'De investering vermenigvuldigd met de levensduur van de maatregel', 'De investering gedeeld door de jaarlijkse kasbesparing', 'De besparing in kWh gedeeld door het aantal bedrijfsuren'],
           answer: 'De investering gedeeld door de jaarlijkse kasbesparing',
           why: 'Terugverdientijd is de investering gedeeld door de jaarlijkse kasbesparing, en is de gangbare eerste zeef. Kostprijs en investeringen laat zien hoe je daarna NPV en de rest gebruikt.',

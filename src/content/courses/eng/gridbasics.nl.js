@@ -139,7 +139,7 @@ export default {
         },
         {
           q: 'Een collega vraagt waarom het net wisselstroom gebruikt, terwijl zonnepanelen gelijkstroom maken. Wat is de kern van je antwoord?',
-          hint: 'Denk aan de weg van een windpark naar je stopcontact. Wat moet er onderweg veranderen, en welk apparaat doet dat?',
+          hint: 'Denk aan de lange weg van een windpark naar je stopcontact. Wat maakt het mogelijk veel vermogen met weinig verlies te vervoeren?',
           options: [
             'Een transformator kan wisselspanning omhoog en omlaag zetten',
             'Wisselstroom is veiliger om aan te raken dan gelijkstroom, dus kies je die in huis',
@@ -344,7 +344,7 @@ export default {
         },
         {
           q: 'Wat beschrijft gelijktijdigheid?',
-          hint: 'Denk aan een straat om zes uur: niet elk huis zit dan op zijn eigen maximum. Wat wil een planner daarover weten?',
+          hint: 'Een planner kent de piek van elk huis apart. Waarom mag hij die voor één kabel niet zomaar optellen?',
           options: [
             'Hoeveel woningen in een straat zonnepanelen op het dak hebben',
             'Welk deel van de maximale belasting op hetzelfde moment optreedt',
@@ -367,7 +367,7 @@ export default {
         },
         {
           q: 'Een bewoner klaagt dat zijn omvormer op zonnige dagen steeds afschakelt. Wat is een waarschijnlijke oorzaak?',
-          hint: 'Denk na over waar de stroom op een zonnige middag heen gaat, en wat dat aan het eind van een lange kabel doet.',
+          hint: 'Op een zonnige middag sturen veel daken tegelijk stroom de straat in. Wat verandert daardoor op de kabel?',
           options: [
             'De spanning aan het eind van de LS-kabel komt boven de grens',
             'De slimme meter in de meterkast is kapot en schakelt hem af',
@@ -1401,7 +1401,7 @@ export default {
           q: 'Een energieleverancier heeft aan TenneT opgegeven dat zijn klanten morgen samen 500 MWh gebruiken. Het wordt 560 MWh. Wat gebeurt er?',
           options: ['Niets, want de frequentie vangt het verschil vanzelf op', 'De regionale netbeheerder koopt het verschil in en rekent het later door', 'De klanten van de leverancier krijgen die dag minder stroom', 'De leverancier betaalt voor de afwijking: de onbalansprijs'],
           answer: 'De leverancier betaalt voor de afwijking: de onbalansprijs',
-          hint: 'Iemand moet de 60 MWh bijleveren die niemand had aangekondigd. Wie had het andere getal opgegeven?',
+          hint: 'Het net moet elk moment in balans zijn, dus die extra 60 MWh komt ergens vandaan. Bedenk wat een opgegeven getal waard is.',
           why: 'Een leverancier is vaak de balanceringsverantwoordelijke (BRP). Afwijken van het opgegeven programma is onbalans, en de BRP betaalt de onbalansprijs. Het verschil wordt wel opgevangen, maar met reserves die geld kosten, en dat betaalt de BRP.',
         },
         {

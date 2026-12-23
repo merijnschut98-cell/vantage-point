@@ -1601,7 +1601,7 @@ export default {
         },
         {
           q: 'What is a no-regret measure in grid planning?',
-          hint: 'The future can go several ways. What would you still be glad to have done, whichever way it goes?',
+          hint: 'The plan has several scenarios. What is a planner afraid of after spending money on a measure?',
           options: ['A measure no resident objects to', 'The cheapest option on the shortlist', 'A step that is useful in every scenario', 'A measure that needs no permit or consultation at all'],
           answer: 'A step that is useful in every scenario',
           why: 'Like buying a site early: it pays off whichever scenario comes true.',
@@ -2274,7 +2274,7 @@ export default {
         },
         {
           q: 'What is GOPACS mainly used for?',
-          hint: 'GOPACS is a shared market platform. Think of what grid operators need to buy when one area is too full.',
+          hint: 'GOPACS is something the grid operators share. Which problem can they only solve with help from market parties?',
           options: ['Publishing capacity maps of the grid', 'Billing connection costs to new customers', 'Buying redispatch against congestion', 'Planning the grid operators’ cable work'],
           answer: 'Buying redispatch against congestion',
           why: 'It links a bid inside the congestion area to a counter-bid outside it, so the bottleneck disappears without upsetting the balance.',

@@ -109,7 +109,7 @@ export default {
         },
         {
           q: 'Een aandrijfketen heeft een motor van 96%, een tandwielkast van 94% en een pomp van 65% rendement. Hoe verhoudt het rendement van de hele keten zich tot dat van de pomp?',
-          hint: 'Bedenk dat elk onderdeel maar een deel doorgeeft van wat het krijgt. Wat blijft er na drie van die stappen over?',
+          hint: 'Stop er in gedachten 100 in. Volg die één voor één door de drie onderdelen en vergelijk dan met de pomp alleen.',
           options: ['Het is ongeveer gelijk, want de pomp is de zwakste schakel en bepaalt de keten', 'Het ligt hoger, want motor en tandwielkast maken het verlies van de pomp deels goed', 'Het ligt lager, want de verliezen van de drie onderdelen vermenigvuldigen zich', 'Het ligt midden tussen de drie, ongeveer op het gemiddelde'],
           answer: 'Het ligt lager, want de verliezen van de drie onderdelen vermenigvuldigen zich',
           why: 'Rendementen in een keten vermenigvuldigen zich, dus het geheel ligt altijd onder de zwakste schakel: hier zo’n 59% tegen 65% voor de pomp.',
@@ -1509,7 +1509,7 @@ export default {
         },
         {
           q: 'Een ventilator draait de helft van het jaar op 70% debiet. Waarom neemt hij met een smoorklep veel meer vermogen op dan met een frequentieregelaar?',
-          hint: 'Vergelijk wat de motor in beide gevallen doet, en waar de druk blijft die niemand nodig heeft.',
+          hint: 'Beide geven dezelfde 70% debiet. Vraag je af hoe elk daar komt, en wat de motor intussen doet.',
           options: ['De klep houdt de motor op 50 Hz en verstookt de overtollige druk; de regelaar verlaagt het toerental', 'De klep verhoogt het koppel van de motor, waardoor die minder stroom trekt', 'Een frequentieregelaar heeft geen verliezen, een klep wel', 'De klep verlaagt het debiet én de leidingweerstand, de regelaar het debiet maar niet de weerstand'],
           answer: 'De klep houdt de motor op 50 Hz en verstookt de overtollige druk; de regelaar verlaagt het toerental',
           why: 'Smoren laat de motor op vol toerental draaien en verstookt de extra opvoerhoogte als verlies. Een regelaar verlaagt het toerental, en het vermogen daalt met de derde macht.',
@@ -1801,7 +1801,7 @@ export default {
       recall: [
         {
           q: 'Een machinebouwer bouwt STO (safe torque off) in een veiligheidsfunctie van de regelaar. Wat doet STO met de regelaar?',
-          hint: 'Lees de drie woorden van de naam. Het gaat om één ding dat de motor dan niet meer kan leveren.',
+          hint: 'Vraag je af wat een regelaar met zijn eigen elektronica kan veranderen, zonder extra schakelaar of rem.',
           options: ['Hij scheidt de motor zodat het werk kan beginnen', 'Hij remt de motor af met vol koppel', 'Hij ontlaadt de condensatoren in de tussenkring', 'Hij schakelt het vermogen af dat koppel maakt'],
           answer: 'Hij schakelt het vermogen af dat koppel maakt',
           why: 'STO laat de regelaar geen koppel meer maken; het is geen scheiding, en de regelaar blijft onder spanning.',

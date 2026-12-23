@@ -455,7 +455,7 @@ export default {
         },
         {
           q: 'A buyer compares two tenders using loss capitalisation and sees an A value in the formula. What does that A value stand for?',
-          hint: 'A loss goes on for decades while the price is paid once. What must happen to a kW before the two can be added?',
+          hint: 'The buyer wants one amount to compare two offers. Besides the purchase price, what will each transformer cost him?',
           options: ['The price of one kW of transformer capacity', 'The lifetime value, today, of one kW of no-load loss', 'The yearly maintenance cost of one kW of transformer capacity', 'The penalty a supplier pays per kW above the Ecodesign limit'],
           answer: 'The lifetime value, today, of one kW of no-load loss',
           why: 'A prices a kilowatt lost all year for the whole life, brought back to today; B does the same for load losses, at the average load.',
@@ -1303,7 +1303,7 @@ export default {
         },
         {
           q: 'An old transformer is lightly loaded; a younger one in another station runs hot every evening. What is a swap?',
-          hint: 'Neither transformer is scrapped or bought. Think about what else you can change: where each one stands.',
+          hint: 'The two differ in age and in how hard they work. How could that difference be put to use?',
           options: ['Replacing both units with one larger unit', 'Selling the old unit back to its manufacturer', 'Switching both stations onto one shared ring', 'Exchanging them so the old one runs cooler'],
           answer: 'Exchanging them so the old one runs cooler',
           why: 'The old unit moves to the light load and ages slowly; the younger one takes the heavy load.',
@@ -1474,7 +1474,7 @@ export default {
         },
         {
           q: 'Why are transition joints sensitive?',
-          hint: 'Think about which cables such a joint is needed for, for example when new cable meets a route from before the 1990s.',
+          hint: 'Ask what would make this joint harder to make than an ordinary one. The word transition is your clue.',
           options: ['They carry more current than other joints', 'They join two different cable types', 'They are used mostly in old LV networks', 'They are made in a factory, not on site'],
           answer: 'They join two different cable types',
           why: 'Joining paper-insulated and XLPE cable needs different materials, extra skill and care.',
@@ -1675,7 +1675,7 @@ export default {
         },
         {
           q: 'What is the normally open point in an MV ring for?',
-          hint: 'Picture a cable fault somewhere in the ring. How could the homes beyond it get power again before the repair?',
+          hint: 'Picture the ring as a loop that is open in one place. When could it help to move that opening?',
           options: ['The fault indicators can be tested monthly', 'The ring carries twice the current in normal operation', 'After a fault the healthy part is fed from the other side', 'Customers on the ring get a higher voltage'],
           answer: 'After a fault the healthy part is fed from the other side',
           why: 'The ring is built as a loop but run open, so each half is fed from one side. After a fault, closing the open point feeds the healthy part from the other side.',
@@ -1818,7 +1818,7 @@ export default {
         },
         {
           q: 'A cable section shows a high tan delta in a test. What does that mainly point to?',
-          hint: 'This test looks at the whole length at once, not at one spot. What could affect insulation along its length?',
+          hint: 'Tan delta measures how much energy is lost in the material between conductor and screen. What would raise that loss?',
           options: ['There is one bad joint at a known spot', 'The insulation as a whole is wet or degraded', 'A termination was fitted badly', 'The cable section is overloaded and runs too hot'],
           answer: 'The insulation as a whole is wet or degraded',
           why: 'Tan delta measures losses over the whole insulation; single weak spots are found with PD.',
@@ -2000,7 +2000,7 @@ export default {
         },
         {
           q: 'A grid operator runs a fibre for DTS alongside a heavily loaded MV route. What does DTS add to the route?',
-          hint: 'The letters stand for distributed temperature sensing. Think about what a fibre along the whole route gives that one sensor cannot.',
+          hint: 'What limits this heavily loaded route, and where along it could that be worst?',
           options: ['A temperature reading every metre', 'A partial-discharge measurement along the route', 'Automatic switching when it overheats', 'A second, parallel cable for backup'],
           answer: 'A temperature reading every metre',
           why: 'An optical fibre along the cable measures temperature along its whole length, so the real hot spot is known.',
@@ -2453,7 +2453,7 @@ export default {
           id: 'delivery',
           title: 'Delivery times',
           teach: [
-            'The delivery time, from order to unit on site, rose sharply after 2021: at the 2023–2024 peak often a year or more for distribution transformers, and two to four years for large power transformers. Electrical steel, copper and test-bay capacity were the bottlenecks. Figures move every year, so ask suppliers, not old reports.\n\nIt works like the delivery time of a spare part: the longer it is, the more units sit in the pipeline and the earlier you must order.',
+            'The delivery time, from order to unit on site, rose sharply after 2021: at the 2023–2024 peak often a year or more for distribution transformers, and two to four years for large power transformers. Electrical steel, copper and test-bay capacity were the bottlenecks. Figures move every year, so ask suppliers, not old reports.\n\nIt works as with any spare part: the longer it takes to arrive, the more units sit in the pipeline and the earlier you must order.',
           ],
           why: [
             'A factory builds at a steady pace and has a full order book, so a new order slides in behind the rest. If demand rises or raw materials are scarce, the queue gets longer.',
@@ -2672,14 +2672,14 @@ export default {
         },
         {
           q: 'A grid operator wants to make its replacement programme for old stations cheaper by bundling. What is bundling in such a programme?',
-          hint: 'Think of a street that is dug up once. What else could be done while it is open?',
+          hint: 'List what a job at a station costs besides the transformer itself. How could a programme save on that?',
           options: ['Ordering transformers in bundles of ten', 'Replacing and reinforcing in one single job', 'Replacing the stations of one age group in a single year', 'Spreading an old station’s customers over neighbouring stations'],
           answer: 'Replacing and reinforcing in one single job',
           why: 'Where a street needs reinforcement, the old station is replaced by a bigger one in the same job: one dig, one outage.',
         },
         {
           q: 'For a transformer in or next to a building, a grid operator chooses natural ester instead of mineral oil. Why?',
-          hint: 'What could go wrong with a liquid-filled transformer next to people, and to the soil if it leaks?',
+          hint: 'Look at where this transformer stands. Which risks weigh more there than in a field far from buildings?',
           options: ['It burns less easily and is biodegradable', 'It is cheaper than mineral oil', 'It needs no steel tank around the windings', 'It conducts heat less than mineral oil'],
           answer: 'It burns less easily and is biodegradable',
           why: 'Its fire point is above 300 °C and it breaks down in soil, which lowers fire and pollution risk.',

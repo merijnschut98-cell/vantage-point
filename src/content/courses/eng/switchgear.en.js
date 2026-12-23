@@ -132,7 +132,7 @@ export default {
         },
         {
           q: 'What makes a circuit breaker open on a cable fault in the ring?',
-          hint: 'A breaker cannot judge the current itself. Which device watches the current and gives orders?',
+          hint: 'Think about how the breaker gets to know that there is a fault in a cable far from its contacts.',
           options: ['A technician who operates the breaker on site', 'The protection relay, which sees the fault and gives it the order', 'The fault current itself, which pushes the contacts apart', 'A fuse in the cable that melts first'],
           answer: 'The protection relay, which sees the fault and gives it the order',
           why: 'The relay monitors the current and gives the order to open when it sees a fault. The breaker itself interrupts the current, again and again.',
@@ -179,7 +179,7 @@ export default {
       pre: [
         {
           q: 'A grid operator runs its MV network at 10 kV. Which rated voltage do you usually find on the nameplate of its switchgear?',
-          hint: 'The equipment must stand a bit more than the voltage the network normally runs at. Which standard value sits just above 10 kV?',
+          hint: 'A network voltage is never perfectly constant. What does that mean for what the equipment must be built for?',
           options: ['10 kV, equal to the network voltage', '8 kV, below the network voltage to spare the equipment', '20 kV, double the network voltage', '12 kV, one standard step up'],
           answer: '12 kV, one standard step up',
           why: 'Equipment is rated for the highest voltage the network may reach. For 10 kV networks that is the standard value 12 kV; for 20 kV networks, 24 kV.',
@@ -274,7 +274,7 @@ export default {
         },
         {
           q: 'What does the rated current on a nameplate tell you?',
-          hint: 'Compare it with the other currents on the plate, which last only a second or an instant.',
+          hint: 'The nameplate belongs to the equipment, not to its settings. What limits it on an ordinary day without a fault?',
           options: ['The fault current it can interrupt in a fraction of a second', 'The current it can carry continuously without overheating', 'The current the protection relay is set to trip at', 'The first peak of a fault, when magnetic forces are largest'],
           answer: 'The current it can carry continuously without overheating',
           why: 'Rated current is about normal, continuous load; the fault ratings are separate values.',
@@ -454,7 +454,7 @@ export default {
         },
         {
           q: 'A short circuit in a 50 Hz grid starts at an unlucky moment, so the fault current is shifted to one side. What does that DC component mean for the breaker?',
-          hint: 'Picture the current wave pushed up to one side. What happens to its first top, and to the current the contacts must break?',
+          hint: 'Picture the current wave pushed up to one side. What happens to its first swing, and to the current the contacts must break?',
           options: ['The first peak is higher and the breaker must also interrupt such a shifted current', 'The fault current is smaller than normal, because the direct current cancels the alternating current', 'The component dies out after several seconds, so the breaker has to wait that long', 'For the breaker the steady fault current counts; the first peak is outside its job'],
           answer: 'The first peak is higher and the breaker must also interrupt such a shifted current',
           why: 'A fault that starts at an unlucky moment has a DC component that dies out over tens of milliseconds. The first peak can reach about 2.5 times the steady fault current, and the breaker must also interrupt such a shifted current.',
@@ -755,14 +755,14 @@ export default {
         },
         {
           q: 'What does a typical ring main unit contain?',
-          hint: 'Think of what a street station must connect: the cable coming in, the cable going on, and the homes.',
+          hint: 'Start from the name, ring main unit. What must such a unit do for the ring, and what for the street?',
           options: ['A row of panels with a circuit breaker and relay per panel, as in a primary substation', 'A transformer with a load-break switch and LV fuses, with no panels for the ring', 'Two cable panels for the ring and one transformer panel', 'A transformer panel; the ring cables are switched separately'],
           answer: 'Two cable panels for the ring and one transformer panel',
           why: 'The RMU connects the secondary substation into the ring and feeds the transformer.',
         },
         {
           q: 'What is the main advantage of gas-insulated switchgear over air-insulated?',
-          hint: 'The gas insulates much better than air. What does that do to the distances needed inside?',
+          hint: 'Think about what stops live parts from flashing over, and what changes when that material gets better.',
           options: ['It is much more compact', 'It is cheaper to buy', 'It is cheaper to dispose of', 'It is easier to repair on site'],
           answer: 'It is much more compact',
           why: 'SF6 insulates far better than air, so parts can sit closer together.',
@@ -932,7 +932,7 @@ export default {
         },
         {
           q: 'A grid operator introduces a self-healing ring for its MV network. What does that ring do after a cable fault?',
-          hint: 'Think of the steps a crew would otherwise do by hand after a fault, and who does them now.',
+          hint: 'Think of what a crew has to do before the lights are back on, long before the damaged cable is repaired.',
           options: ['Locates, isolates and restores automatically, often within a minute', 'Repairs the faulty cable section itself, without a technician', 'Prevents faults by switching off cables that run too warm beforehand', 'Replaces the protection relays in the substation with software'],
           answer: 'Locates, isolates and restores automatically, often within a minute',
           why: 'The system runs the switching steps itself instead of an operator.',
@@ -1074,7 +1074,7 @@ export default {
       recall: [
         {
           q: 'A grid operator sizes the station battery of a new substation. What must it be sized for?',
-          hint: 'List what still has to work during a long outage, and what has to happen once more at the very end of it.',
+          hint: 'Ask what in the station depends on this battery, and in which situation it gets no help from elsewhere.',
           options: ['The current of the customers on the busbar for the length of a grid outage', 'Hours of quiescent current for relays and remote control, plus the trip pulses at the end', 'A few seconds, enough to open one breaker as soon as a fault comes', 'Energy to restart the station after a grid outage'],
           answer: 'Hours of quiescent current for relays and remote control, plus the trip pulses at the end',
           why: 'Relays, trip coils and remote control run on the battery. It is sized for hours of quiescent current plus the trip pulses at the end, so the protection works when the AC supply is gone.',
@@ -1094,7 +1094,7 @@ export default {
         },
         {
           q: 'A bay has a silent fault in its trip circuit. What does trip circuit supervision detect?',
-          hint: 'The fault is silent: nothing happens until a trip is needed. What in the path from relay to breaker could cause that?',
+          hint: 'Look at the name: a circuit is being watched. What can go wrong with a circuit without anyone noticing?',
           options: ['A protection setting that no longer fits the network', 'A breaker that has done too many operations', 'A fault on the feeder before the relay sees it', 'A break in the wiring from relay to trip coil'],
           answer: 'A break in the wiring from relay to trip coil',
           why: 'A broken trip circuit shows nothing in normal service; supervision makes it visible before a fault does.',
@@ -1257,7 +1257,7 @@ export default {
         },
         {
           q: 'When choosing an insulating gas you quote its GWP. What does that value compare?',
-          hint: 'The letters stand for global warming potential. A potential is given against a reference gas: which one do you know?',
+          hint: 'Think about why SF6 is being phased out, and what a leaked kilo does long after the leak.',
           options: ['How fast a gas leaks through a seal, compared with air', 'How well a gas insulates compared with dry air', 'How strongly a gas warms the climate compared with CO2', 'How much a gas costs to recover compared with SF6'],
           answer: 'How strongly a gas warms the climate compared with CO2',
           why: 'Global warming potential over 100 years: CO2 is 1, SF6 about 23,500.',
@@ -1426,7 +1426,7 @@ export default {
       recall: [
         {
           q: 'A voltage transformer turns 10 kV into about 100 V. Why not connect the relay straight to the 10 kV?',
-          hint: 'Think of what a small electronic device and the person testing it can safely handle.',
+          hint: 'What would have to be built into a relay, and into its cabinet, to take 10 kV directly?',
           options: ['A relay is built to measure current, so the voltage is guarded separately', 'The 100 V is for meters that staff read, so the relay itself could take 10 kV', 'The grid voltage swings too much to compare with a setting, so it is steadied first', '10 kV is dangerous for relays and staff, so the voltage is first scaled down'],
           answer: '10 kV is dangerous for relays and staff, so the voltage is first scaled down',
           why: 'A voltage transformer scales the network voltage down to a safe standard value, so relays and the people around them do not come into contact with 10 kV.',
@@ -1584,7 +1584,7 @@ export default {
         },
         {
           q: 'What does time grading do?',
-          hint: 'Two relays see the same fault. Which one should act, and what must the other one do meanwhile?',
+          hint: 'How much of the feeder goes dark for a fault at the far end? That depends on which relay opens.',
           options: ['It makes the relays along the feeder trip at the same moment, to be fast', 'It switches the ring over automatically to the other side after a fault', 'It measures the length of the cable to the fault from the substation', 'It lets the nearest relay trip first and upstream relays wait a little longer'],
           answer: 'It lets the nearest relay trip first and upstream relays wait a little longer',
           why: 'Each step upstream adds a delay so the nearest device clears the fault first.',
@@ -2224,7 +2224,7 @@ export default {
         },
         {
           q: 'What does an earthing set do at the work location?',
-          hint: 'Think about where a returning voltage should go, on any of the three phases.',
+          hint: 'It is fitted after the voltage is proven gone. What must happen if voltage comes back anyway while people are working?',
           options: ['Connects all phases to each other and to earth', 'Measures whether the cable is still live before the crew starts', 'Locks the station switch', 'Limits the fault current if someone switches on by mistake'],
           answer: 'Connects all phases to each other and to earth',
           why: 'If voltage returns, the set carries the current to earth until the protection trips, and the crew can see it is on.',
@@ -2379,14 +2379,14 @@ export default {
       recall: [
         {
           q: 'A contractor hears about BEI-BHS and BEI-BLS when working in MV stations. What do those two documents do?',
-          hint: 'NEN standards apply to every company. What would the grid operators still want to agree among themselves?',
+          hint: 'NEN standards are general. What is then still open for a contractor who works for several grid operators?',
           options: ['They replace NEN 3140 and 3840', 'They set the tariffs for switching work by contractors', 'They turn the NEN standards into shared sector rules', 'They list the switching programmes for the Dutch substations'],
           answer: 'They turn the NEN standards into shared sector rules',
           why: 'BEI builds on the standards, it does not replace them; it gives one appointment policy and way of working across operators.',
         },
         {
           q: 'Which of these is an operating action that needs a trained, appointed person under NEN 3840?',
-          hint: 'Look for the choice where someone does something to the installation that could cause danger.',
+          hint: 'Picture each action as it is carried out. Where is the person, and what happens to them if it goes wrong?',
           options: ['Racking out an MV circuit breaker', 'Pressing a push button on a remote desk', 'Reading the SF6 pressure gauge', 'Writing down the operations counter'],
           answer: 'Racking out an MV circuit breaker',
           why: 'Racking out an MV breaker can go dangerously wrong; pressing a push button on a control desk is not such an action.',

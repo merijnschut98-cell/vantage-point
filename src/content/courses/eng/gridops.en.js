@@ -106,14 +106,14 @@ export default {
         },
         {
           q: 'What changed about the connection term on 21 February 2025?',
-          hint: 'Before that date there was one fixed number for everyone. Think about what a law can say instead of a number.',
+          hint: 'Think about how different a house and a large factory are, and what that means for one rule for both.',
           options: ['The 18 weeks became 26 weeks for small and 52 for large consumption', 'The term stayed 18 weeks, but the ACM may now deviate from it', 'The fixed 18 weeks went; a reasonable term applies', 'The Energy Act took over the term and made it 12 weeks'],
           answer: 'The fixed 18 weeks went; a reasonable term applies',
           why: 'According to the European Court the regulator should set terms; the statutory 18 weeks went, and the ACM is working out what replaces it.',
         },
         {
           q: 'A large consumer has a signed offer, but there is no transport capacity in its area. What happens to its connection term?',
-          hint: 'Can an operator be held to a date while there is nothing to deliver over that connection?',
+          hint: 'Separate two things: the cable to the site and the right to use power over it. What does the term wait for here?',
           options: ['It moves until transport capacity is available', 'The operator is fined once the connection term of 52 weeks has passed', 'The connection term lapses and the customer has to apply again', 'It stays 26 weeks, as the code sets for simple jobs'],
           answer: 'It moves until transport capacity is available',
           why: 'Without transport the connection need not be ready earlier than the transport; the customer is on the queue.',
@@ -256,14 +256,14 @@ export default {
         },
         {
           q: 'What does a readiness check before execution prevent?',
-          hint: 'Picture a crew on site in the morning. What could be missing that someone could have checked at a desk?',
+          hint: 'The name says something is checked for being ready. Ask what, and who suffers if it is not.',
           options: ['Crews arriving at jobs that cannot be done yet', 'Customers asking for new connections too often', 'The need for permits from the municipality before digging', 'Switching plans getting a second check by a colleague'],
           answer: 'Crews arriving at jobs that cannot be done yet',
           why: 'A job only enters the weekly schedule when design, permit, material, switching plan and crew are ready.',
         },
         {
           q: 'Why does skipping the as-built step hurt later jobs?',
-          hint: 'Ask what the next designer looks at before starting, and where that information comes from.',
+          hint: 'As-built means recording what was really done. Who relies on that record later?',
           options: ['The customer is not billed for the connection', 'The protection settings are lost from the relay', 'The next job starts on wrong network data', 'The crew is not paid for the hours it worked'],
           answer: 'The next job starts on wrong network data',
           why: 'The GIS no longer matches what is in the ground.',
@@ -871,7 +871,7 @@ export default {
       recall: [
         {
           q: 'Which are the first three of the five safety rules, in order?',
-          hint: 'Follow the work: first take the voltage away, then make sure it cannot come back. What must you know before touching?',
+          hint: 'Walk through it as the person who will touch the cable. Which step only makes sense after another one is done?',
           options: ['Earth and short-circuit, then disconnect and verify absence of voltage', 'Disconnect, secure against reconnection, verify absence of voltage', 'Verify absence of voltage first, then disconnect and secure the switch', 'Secure against reconnection, earth, disconnect'],
           answer: 'Disconnect, secure against reconnection, verify absence of voltage',
           why: 'Disconnect, lock it so nobody switches it back on, then prove it is dead. Only then earth and short-circuit (rule 4) and cover adjacent live parts (rule 5).',
@@ -1037,7 +1037,7 @@ export default {
         },
         {
           q: 'A crew leader sees a better order for next week’s jobs, but it is a frozen week. May the crew leader change the plan?',
-          hint: 'Others have built their week on this plan. What would have to be at stake to overrule that?',
+          hint: 'Why is a plan frozen at all, and what is lost if every better idea can still change it?',
           options: ['Yes, within the week the crew leader may rearrange what fits', 'Only for a real emergency; otherwise the plan stays as announced', 'No, but jobs may swap days as long as the hours stay the same', 'Yes, if the customer of the job agrees'],
           answer: 'Only for a real emergency; otherwise the plan stays as announced',
           why: 'That way crews, switching technicians and customers can rely on the plan.',
@@ -1356,14 +1356,14 @@ export default {
         },
         {
           q: 'Why are MV rings run open at a normally open point?',
-          hint: 'Think about two things: how simple a fault is to find and clear with one path, and what you have if that path breaks.',
+          hint: 'Picture the ring closed: what would a relay see during a fault? Then ask why it is still built as a ring.',
           options: ['Simple fault currents and protection, with a backup route', 'Because closed MV rings are not allowed under Dutch law or the code', 'To save cable compared with a closed ring', 'So the control room can see the load per half of the ring'],
           answer: 'Simple fault currents and protection, with a backup route',
           why: 'Run open, each half is a simple radial line that is easy to protect; the open point is the backup you close after a fault.',
         },
         {
           q: 'CAIDI (average minutes per interruption) goes from 80 to 100 minutes while SAIFI (interruptions per customer per year) stays the same. What happened?',
-          hint: 'One figure counts how often, the other how long. Which of the two moved here?',
+          hint: 'SAIDI is SAIFI times CAIDI. Work out what that does here, and check each option against it.',
           options: ['There were fewer outages per customer', 'Interruptions took longer on average to restore', 'More customers were hit by a single interruption at once', 'SAIDI stayed the same because SAIFI stayed the same'],
           answer: 'Interruptions took longer on average to restore',
           why: 'CAIDI is duration per interruption; same frequency, longer duration, so SAIDI = SAIFI × CAIDI rises by 25% too.',
@@ -1703,7 +1703,7 @@ export default {
         },
         {
           q: 'A grid operator wants to work to ISO 55000 and asks what that means in practice for its asset managers. What is the core?',
-          hint: 'An asset lasts decades. Think of which things pull against each other when you decide about it.',
+          hint: 'Think of what the organisation wants from its assets, and what that asks of one decision about one asset.',
           options: ['Replace assets at the end of their design life, whatever their state', 'Use a digital twin to back any single decision about assets', 'Inspect assets across the region annually, without exception', 'Balance lifetime cost, risk and performance, linked to goals'],
           answer: 'Balance lifetime cost, risk and performance, linked to goals',
           why: 'It is a management system for getting value from assets, not a replacement rule.',
@@ -2019,21 +2019,21 @@ export default {
         },
         {
           q: 'What does a CSP do?',
-          hint: 'Many customers are too small to join alone. What could a go-between do for them?',
+          hint: 'CSP stands for congestion service provider. Think about who such a provider works for, and what it does in the market.',
           options: ['It pools customers’ flexible capacity and offers it', 'It matches an order inside the area with one outside', 'It approves the bids on behalf of the regulator ACM', 'It forecasts the load per substation for the operator'],
           answer: 'It pools customers’ flexible capacity and offers it',
           why: 'Most businesses do not trade themselves; a CSP does it for them, including on GOPACS.',
         },
         {
           q: 'What is the advantage of a capacity-limiting contract over redispatch alone?',
-          hint: 'With redispatch you wait to see who bids. What changes when you have signed something beforehand?',
+          hint: 'It is the day before a cold peak. With redispatch alone, what is the control room still unsure of?',
           options: ['It shifts production to outside the area', 'It needs no forecast of tomorrow’s load', 'The operator knows in advance it can call it off', 'It also applies to households with a heat pump'],
           answer: 'The operator knows in advance it can call it off',
           why: 'With a CBC the customer must stay below the level when asked; with redispatch you hope for bids.',
         },
         {
           q: 'Which description fits congestion management?',
-          hint: 'The grid is only full at some moments. Which option does something about those moments without building?',
+          hint: 'Think about when the grid is actually full, and what could be changed at exactly that time.',
           options: ['Making a transformer heavier so the grid is less full', 'Disconnecting customers from the grid once it gets too busy', 'Building a new substation so that the peak fits in it', 'Steering consumption or feed-in at peaks with flexibility'],
           answer: 'Steering consumption or feed-in at peaks with flexibility',
           why: 'Congestion management steers consumption or feed-in at peak moments with contracts or paid flexibility, so more customers fit on a full grid. Reinforcing is what it bridges.',
@@ -2175,7 +2175,7 @@ export default {
       recall: [
         {
           q: 'A station has room now, but a lot of capacity has been promised to customers who have yet to build. Why can there still be transport scarcity?',
-          hint: 'The operator looks ahead. What will load the station later, although it does not today?',
+          hint: 'Think of a restaurant with few guests tonight but every table booked. What does the owner tell someone without a booking?',
           options: ['Because the grid operator counts the present load, without growth', 'Because promised capacity and growth count in the expected peak', 'Because promised capacity shows up in the load at construction', 'Because the ACM lowers the station’s limit for the peak'],
           answer: 'Because promised capacity and growth count in the expected peak',
           why: 'Transport scarcity arises when the expected peak, including promised capacity and growth, is larger than what the grid can carry. Looking at today’s load alone misses that.',
@@ -2512,7 +2512,7 @@ export default {
         },
         {
           q: 'An operator wants a battery to charge more on a sunny afternoon to relieve a feed-in bottleneck. What makes that possible under the capacity steering contract?',
-          hint: 'At that moment too much is fed in. Which way must the customer’s use move, and does the contract have to be a one-way street?',
+          hint: 'First work out what would relieve a grid with too much fed into it. Then check each option against that.',
           options: ['The contract also applies to households with solar panels', 'The operator operates the battery remotely without a call-off', 'The contract can also ask for more use, against the congestion', 'The contract replaces the queue for transport capacity'],
           answer: 'The contract can also ask for more use, against the congestion',
           why: 'Where the CBC only limits, the CSC can also ask a customer to charge or take power when that helps the bottleneck.',

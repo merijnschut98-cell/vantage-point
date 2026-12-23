@@ -106,14 +106,14 @@ export default {
         },
         {
           q: 'Wat veranderde er op 21 februari 2025 aan de aansluittermijn?',
-          hint: 'Vóór die datum gold voor iedereen één vast getal. Bedenk wat een wet in plaats van een getal kan zeggen.',
+          hint: 'Bedenk hoe verschillend een huis en een grote fabriek zijn, en wat dat betekent voor één regel voor allebei.',
           options: ['De 18 weken werd 26 weken voor kleinverbruik en 52 voor grootverbruik', 'De termijn bleef 18 weken, maar de ACM mag nu van die termijn afwijken', 'De vaste 18 weken verviel; een redelijke termijn geldt', 'De Energiewet nam de termijn over en maakte er 12 weken van'],
           answer: 'De vaste 18 weken verviel; een redelijke termijn geldt',
           why: 'Volgens het Europese Hof hoort de toezichthouder termijnen vast te stellen; de wettelijke 18 weken verdween, de ACM werkt de invulling uit.',
         },
         {
           q: 'Een grootverbruiker heeft een getekende offerte, maar er is geen transportcapaciteit in zijn gebied. Wat gebeurt er met zijn aansluittermijn?',
-          hint: 'Kan een netbeheerder aan een datum gehouden worden als er niets over die aansluiting te leveren valt?',
+          hint: 'Houd twee dingen uit elkaar: de kabel naar het terrein en het recht om er stroom over te gebruiken. Waarop wacht de termijn hier?',
           options: ['Die schuift op tot er transportcapaciteit is', 'De netbeheerder krijgt een boete als de aansluittermijn van 52 weken verstrijkt', 'De aansluittermijn vervalt en de klant moet opnieuw aanvragen', 'Die blijft 26 weken, zoals de code voor eenvoudig werk zegt'],
           answer: 'Die schuift op tot er transportcapaciteit is',
           why: 'Zonder transport hoeft de aansluiting niet eerder klaar te zijn dan het transport; de klant staat op de wachtrij.',
@@ -256,14 +256,14 @@ export default {
         },
         {
           q: 'Wat voorkomt een gereedheidscheck vóór de uitvoering?',
-          hint: 'Stel je een ploeg voor die ’s ochtends op locatie staat. Wat kan ontbreken dat iemand vanaf een bureau had kunnen nakijken?',
+          hint: 'De naam zegt dat wordt nagegaan of iets gereed is. Vraag je af wat, en wie er last van heeft als dat niet zo is.',
           options: ['Dat ploegen komen bij klussen die nog niet kunnen', 'Dat klanten te vaak nieuwe aansluitingen aanvragen', 'Dat er vergunningen van de gemeente nodig zijn', 'Dat schakelplannen een tweede controle door een collega krijgen'],
           answer: 'Dat ploegen komen bij klussen die nog niet kunnen',
           why: 'Een klus komt pas in de weekplanning als ontwerp, vergunning, materiaal, schakelplan en ploeg klaar zijn.',
         },
         {
           q: 'Waarom schaadt het overslaan van de revisie latere klussen?',
-          hint: 'Vraag je af waar de volgende ontwerper naar kijkt voor hij begint, en waar die informatie vandaan komt.',
+          hint: 'Revisie legt vast wat er echt is gebouwd. Wie vertrouwt daar later op?',
           options: ['De klant krijgt geen rekening voor de aansluiting', 'De beveiligingsinstellingen raken kwijt uit het relais', 'De volgende klus begint op verkeerde netdata', 'De ploeg wordt niet betaald voor de gewerkte uren'],
           answer: 'De volgende klus begint op verkeerde netdata',
           why: 'Het GIS klopt dan niet meer met wat er in de grond ligt.',
@@ -871,7 +871,7 @@ export default {
       recall: [
         {
           q: 'Wat zijn de eerste drie van de vijf veiligheidsregels, op volgorde?',
-          hint: 'Volg het werk: eerst de spanning eraf, dan zorgen dat hij niet terug kan komen. Wat moet je weten voor je iets aanraakt?',
+          hint: 'Loop het door als degene die de kabel gaat aanraken. Welke stap heeft pas zin nadat een andere is gedaan?',
           options: ['Eerst aarden en kortsluiten, dan vrijschakelen en spanningsloosheid vaststellen', 'Vrijschakelen, beveiligen tegen herinschakelen, spanningsloosheid vaststellen', 'Eerst spanningsloosheid vaststellen, dan vrijschakelen en beveiligen tegen inschakelen', 'Beveiligen tegen herinschakelen, aarden, vrijschakelen'],
           answer: 'Vrijschakelen, beveiligen tegen herinschakelen, spanningsloosheid vaststellen',
           why: 'Vrijschakelen, vergrendelen zodat niemand terugschakelt, dan bewijzen dat het spanningsloos is. Pas daarna aarden en kortsluiten (regel 4) en naastgelegen delen afschermen (regel 5).',
@@ -1037,7 +1037,7 @@ export default {
         },
         {
           q: 'Een ploegleider ziet een betere volgorde voor de klussen van volgende week, maar dat is een bevroren week. Mag de ploegleider het plan wijzigen?',
-          hint: 'Anderen hebben hun week op dit plan gebouwd. Wat moet er op het spel staan om dat te doorbreken?',
+          hint: 'Waarom wordt een plan bevroren, en wat gaat er verloren als elk beter idee het nog mag veranderen?',
           options: ['Ja, binnen de week mag de ploegleider zelf herschikken wat past', 'Alleen bij echte nood; anders blijft het plan zoals aangekondigd', 'Nee, maar klussen mogen van dag wisselen als de uren gelijk blijven', 'Ja, als de klant van de klus daarmee akkoord is'],
           answer: 'Alleen bij echte nood; anders blijft het plan zoals aangekondigd',
           why: 'Zo kunnen ploegen, schakelmonteurs en klanten op het plan rekenen.',
@@ -1356,14 +1356,14 @@ export default {
         },
         {
           q: 'Waarom worden MS-ringen open bedreven, met een normaal openpunt?',
-          hint: 'Denk aan twee dingen: hoe eenvoudig een fout te vinden is met één weg, en wat je hebt als die weg breekt.',
+          hint: 'Stel je de ring gesloten voor: wat ziet een relais dan bij een fout? En waarom is het dan toch een ring?',
           options: ['Eenvoudige kortsluitstromen en beveiliging, met een reserveroute', 'Omdat gesloten MS-ringen wettelijk en in de code niet zijn toegestaan', 'Om kabel te besparen ten opzichte van een gesloten ring', 'Zodat het bedrijfsvoeringscentrum per helft van de ring de belasting ziet'],
           answer: 'Eenvoudige kortsluitstromen en beveiliging, met een reserveroute',
           why: 'Open bedreven is elke helft een eenvoudige uitloper die makkelijk te beveiligen is; het openpunt is de reserve die je na een storing sluit.',
         },
         {
           q: 'De CAIDI (gemiddelde minuten per onderbreking) gaat van 80 naar 100 minuten, terwijl de SAIFI (onderbrekingen per klant per jaar) gelijk blijft. Wat is er gebeurd?',
-          hint: 'Het ene cijfer telt hoe vaak, het andere hoe lang. Welk van de twee is hier veranderd?',
+          hint: 'SAIDI is SAIFI maal CAIDI. Ga na wat dat hier doet, en houd elke optie ernaast.',
           options: ['Er waren minder storingen per klant', 'Onderbrekingen duurden gemiddeld langer om te herstellen', 'Meer klanten werden door één onderbreking tegelijk geraakt', 'De SAIDI bleef gelijk omdat de SAIFI gelijk bleef'],
           answer: 'Onderbrekingen duurden gemiddeld langer om te herstellen',
           why: 'CAIDI is de duur per onderbreking; zelfde frequentie, langere duur, dus SAIDI = SAIFI × CAIDI stijgt ook met 25%.',
@@ -1703,7 +1703,7 @@ export default {
         },
         {
           q: 'Een netbeheerder wil werken volgens ISO 55000 en vraagt wat dat in de praktijk van zijn assetmanagers vraagt. Wat is de kern?',
-          hint: 'Een asset gaat tientallen jaren mee. Bedenk welke dingen tegen elkaar in trekken als je erover beslist.',
+          hint: 'Bedenk wat de organisatie van haar assets wil, en wat dat vraagt van één besluit over één asset.',
           options: ['Assets vervangen aan het eind van hun ontwerplevensduur, hoe ze er ook bij staan', 'Een digital twin gebruiken bij ieder afzonderlijk besluit over assets', 'Assets jaarlijks inspecteren in de hele regio, zonder uitzondering', 'Kosten, risico en prestaties over de levensduur afwegen, gekoppeld aan doelen'],
           answer: 'Kosten, risico en prestaties over de levensduur afwegen, gekoppeld aan doelen',
           why: 'Het is een managementsysteem om waarde uit assets te halen, geen vervangingsregel.',
@@ -2019,21 +2019,21 @@ export default {
         },
         {
           q: 'Wat doet een CSP?',
-          hint: 'Veel klanten zijn te klein om zelf mee te doen. Wat kan een tussenpartij voor hen doen?',
+          hint: 'CSP staat voor congestion service provider. Bedenk voor wie zo’n dienstverlener werkt, en wat hij op de markt doet.',
           options: ['Het bundelt het flexibele vermogen van klanten en biedt het aan', 'Het koppelt een order in het gebied aan een order erbuiten', 'Het keurt de biedingen goed namens de toezichthouder ACM', 'Het voorspelt voor de netbeheerder de belasting per station'],
           answer: 'Het bundelt het flexibele vermogen van klanten en biedt het aan',
           why: 'De meeste bedrijven handelen niet zelf; een CSP doet dat voor ze, ook op GOPACS.',
         },
         {
           q: 'Wat is het voordeel van een capaciteitsbeperkingscontract boven alleen redispatch?',
-          hint: 'Bij redispatch wacht je af wie er biedt. Wat verandert er als je van tevoren iets hebt getekend?',
+          hint: 'Het is een dag voor een koude piek. Waar is de regelkamer met alleen redispatch nog onzeker over?',
           options: ['Het verschuift productie naar buiten het gebied', 'Er is geen prognose van de belasting voor nodig', 'De netbeheerder weet vooraf dat hij kan afroepen', 'Het geldt ook voor huishoudens met een warmtepomp'],
           answer: 'De netbeheerder weet vooraf dat hij kan afroepen',
           why: 'Met een CBC is de klant verplicht onder de grens te blijven als erom gevraagd wordt; bij redispatch hoop je op biedingen.',
         },
         {
           q: 'Welke omschrijving past bij congestiemanagement?',
-          hint: 'Het net is alleen op sommige momenten vol. Welke optie doet iets aan die momenten zonder te bouwen?',
+          hint: 'Bedenk wanneer het net echt vol is, en wat je precies op dat moment zou kunnen veranderen.',
           options: ['Een transformator zwaarder maken zodat het net minder vol zit', 'Klanten van het net afkoppelen zodra het te druk wordt', 'Een nieuw onderstation bouwen zodat de piek erin past', 'Afname of invoeding op pieken sturen, met contracten en flexibiliteit'],
           answer: 'Afname of invoeding op pieken sturen, met contracten en flexibiliteit',
           why: 'Congestiemanagement stuurt afname of invoeding op piekmomenten met contracten of betaalde flexibiliteit, zodat er meer klanten op een vol net passen. Verzwaren is wat het overbrugt.',
@@ -2175,7 +2175,7 @@ export default {
       recall: [
         {
           q: 'Een station heeft nu ruimte, maar er is veel capaciteit toegezegd aan klanten die nog moeten bouwen. Waarom kan er toch transportschaarste zijn?',
-          hint: 'De netbeheerder kijkt vooruit. Wat belast het station later, al doet het dat vandaag niet?',
+          hint: 'Denk aan een restaurant met weinig gasten maar elke tafel gereserveerd. Wat zegt de eigenaar tegen iemand zonder reservering?',
           options: ['Omdat de netbeheerder de huidige belasting telt, zonder groei', 'Omdat toegezegde capaciteit en groei meetellen in de verwachte piek', 'Omdat toegezegde capaciteit pas bij de bouw in de belasting verschijnt', 'Omdat de ACM de grens van het station voor de piek verlaagt'],
           answer: 'Omdat toegezegde capaciteit en groei meetellen in de verwachte piek',
           why: 'Transportschaarste ontstaat als de verwachte piek, inclusief toegezegde capaciteit en groei, groter is dan wat het net kan dragen. Alleen kijken naar de belasting van nu mist dat.',
@@ -2512,7 +2512,7 @@ export default {
         },
         {
           q: 'Een netbeheerder wil dat een batterij op een zonnige middag juist méér laadt om een invoedingsknelpunt te verlichten. Wat maakt dat mogelijk onder het capaciteitssturingscontract?',
-          hint: 'Op dat moment wordt er te veel ingevoed. Welke kant moet het gebruik van de klant op, en hoeft het contract eenrichtingsverkeer te zijn?',
+          hint: 'Ga eerst na wat een net met te veel invoeding ontlast. Houd daar dan elke optie naast.',
           options: ['Het contract geldt ook voor huishoudens met zonnepanelen', 'De netbeheerder bedient de batterij op afstand zonder afroep', 'Het contract kan ook om méér gebruik vragen, tegen de congestie in', 'Het contract vervangt de wachtrij voor transportcapaciteit'],
           answer: 'Het contract kan ook om méér gebruik vragen, tegen de congestie in',
           why: 'Waar het CBC alleen beperkt, kan het CSC ook vragen om juist te laden of af te nemen als dat het knelpunt helpt.',
