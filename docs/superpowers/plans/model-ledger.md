@@ -1137,3 +1137,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | blind review of the pilot cases | opus | - | - | - | 40 of 46 tiers equal; three commits, both approved |
 | 2026-12-23 | review strategy proposal | fable | - | - | - | topics recut, 21 model cards, sources corrected, 6 decisions became 3 |
 | 2026-12-23 | review Money, inflation (4 lessons) | opus | - | - | - | two factual errors, one-sided card fixed; pattern set |
+| 2026-12-23 | review history proposal | fable | - | - | - | framing fault out, facts on UN/NATO/Nobel sources, 4 decisions for Merijn |
