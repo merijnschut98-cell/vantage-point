@@ -1086,7 +1086,7 @@ export default {
             kind: 'faded',
             text: 'Een HS/MS-station heeft twee trafo’s van 40 MVA, dus een vaste capaciteit van zo’n 40 MVA. De piekbelasting is 46 MVA en groeit met zo’n 2 MVA per jaar. Valt in de piek een trafo uit, dan draagt de andere 46 MVA, 115%. In normaal bedrijf staat 34 MVA aan trafocapaciteit stil. Er is een nieuw station in de buurt gepland, maar dat duurt nog 6 jaar; over 3 jaar is de piek al 52 MVA.\n\nEr liggen twee nieuwe aanvragen: een koelhuis van 3 MVA en een batterij van 4 MVA.',
             ask: 'Wat zou jij nu doen?',
-            reveal: 'Het station zit al 6 MVA boven N-1, dus nieuwe vaste aanvragen kunnen niet. De 115% is een paar koude uren te overleven, maar alleen als je belasting kunt verplaatsen: vraag dus hoeveel MVA je via het MS-net naar buurstations kunt omschakelen.\n\nOmdat een groot deel in normaal bedrijf stilstaat, kun je beide aanvragen wel non-firm aanbieden: normaal volledige capaciteit, teruggeregeld als een trafo eruit ligt. Let op de groei: de reserve wordt elk jaar dunner.',
+            reveal: 'Het station zit al 6 MVA boven N-1, dus nieuwe vaste aanvragen kunnen niet. De 115% is een paar koude uren te overleven, maar alleen als je belasting kunt verplaatsen: vraag dus hoeveel MVA je via het MS-net naar buurstations kunt omschakelen.\n\nOmdat een groot deel in normaal bedrijf stilstaat, kun je beide aanvragen wel non-firm aanbieden: normaal volle capaciteit, teruggeregeld als een trafo eruit ligt. Let op de groei: de reserve wordt elk jaar dunner.',
           },
           ask: ['r5'],
         },
