@@ -1382,6 +1382,12 @@ button.trail-stop { cursor: pointer; }
 .reel-x .reel-card.deck-back { animation: deck-pg-back 450ms cubic-bezier(.2,.8,.2,1); }
 /* the done card is a card in the stack too: the sheet must not show through it */
 .reel-x .reel-card.reel-done { background: var(--card); border: 1px solid var(--hairline); padding: 16px 16px 0; }
+/* A film card stays a card of the stack (a phone takes a film card's frame away on the canvas) and is as wide as the
+   screen's column, so the film keeps its size; a film and a figure run to the card's edges, never past them. */
+.reel-x .reel-card.film-card { left: 0; right: 0; background: var(--card); border: 1px solid var(--hairline); padding: 16px 16px 0; }
+.reel-x .reel-card .figure-wrap:not(.figure-full), .reel-x .reel-card .film-box.figure-wrap, .reel-x .reel-card .film-video-wrap { margin-left: -16px; margin-right: -16px; }
+.reel-x .reel-card .film-box .figure-wrap, .reel-x .reel-card .film-box .film-video-wrap { margin-top: 0; }
+.reel-card .read-along > summary { min-height: 44px; padding: 12px 0; }
 .reel-x .reel-hint { z-index: 4; }
 /* the lesson's painting on its first read card: the space is kept, so a late or missing picture never moves the text */
 .deck-scene { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-md); background: var(--bg); flex: none; }
