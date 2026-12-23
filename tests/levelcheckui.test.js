@@ -104,3 +104,37 @@ test('on the path a known lesson says so, in sight and for a screen reader; one 
   assert.ok(el.querySelector('.s-known').getAttribute('aria-label').includes(t('chipState_known')));
   assert.equal(draw(1).querySelector('.path-known'), null);
 });
+
+test('a speaking module: before and after the check it says that knowing it is not yet saying it; other subjects do not', async () => {
+  const speak = MODULES.find((m) => m.id === 'speak.words');
+  const words = await loadModule('speak', 'speak.words', 'nl');
+  const only = { ...words, lessons: words.lessons.map((l) => ({ ...l, recall: l.recall.filter((q) => q.options && q.answer && (q.kind || 'mc') !== 'all') })) };
+  const { app } = fakeApp();
+  app.openModule = () => Promise.resolve(only);
+  const el = root();
+  renderLevelCheck(app, { subject: 'speak', moduleId: speak.id, level: 1 }, el);
+  await tick();
+  assert.ok(el.textContent.includes(app.t('knownSpeak')));
+  el.querySelector('.known-start').click();
+  await tick();
+  const all = only.lessons.flatMap((l) => l.recall);
+  for (let guard = 0; guard < 40 && !el.querySelector('.known-done'); guard++) {
+    const q = all.find((x) => x.q === el.querySelector('.quiz-q').textContent);
+    [...el.querySelectorAll('.opt')].find((o) => o.textContent === q.answer).click();
+  }
+  assert.ok(el.querySelector('.known-done').className.includes('passed'));
+  assert.ok(el.textContent.includes(app.t('knownSpeak')));
+  const eng = await sit(fakeApp().app, 0);
+  assert.ok(!eng.textContent.includes(app.t('knownSpeak')));
+});
+
+test('questions about the lesson itself stay out of the check of speak.words', async () => {
+  const { eligible } = await import('../src/core/levelcheck.js');
+  const speak = MODULES.find((m) => m.id === 'speak.words');
+  for (const lang of ['nl', 'en']) {
+    const mod2 = await loadModule('speak', 'speak.words', lang);
+    const ids = eligible(defaultState(), speak, 1, mod2).flatMap((x) => x.questions.map((q) => q.id));
+    for (const id of ['speak.words.tone#r3', 'speak.words.spot#r3']) assert.ok(!ids.includes(id), `${lang} ${id}`);
+    assert.ok(ids.includes('speak.words.tone#r2'));
+  }
+});

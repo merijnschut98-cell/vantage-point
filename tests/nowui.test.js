@@ -130,7 +130,9 @@ test('a link to a module that is not open shows nothing; an item without a link 
   delete pack.items[1].module;
   delete pack.items[1].topic;
   const { root, stop } = await render(makeApp({ pack }), { itemId: 'i1' });
-  assert.equal(all(root, '.now-lesson').length, 0, 'every World knowledge module is still coming');
+  const links = all(root, '.now-card').map((c, i) => [pack.items[i].module, all(c, '.now-lesson').length]);
+  const { MODULES } = await import('../src/content/courses/index.js');
+  for (const [id, n] of links) assert.equal(n, MODULES.some((m) => m.id === id && !m.coming) ? 1 : 0, String(id));
   assert.equal(all(root, '.now-card')[1].querySelector('.now-meta').textContent, '2/8');
   stop();
 });

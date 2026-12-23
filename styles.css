@@ -1390,15 +1390,15 @@ button.trail-stop { cursor: pointer; }
 @keyframes deck-pg-back { from { transform: translateX(-440px) rotate(-14deg); opacity: 0; } }
 @keyframes deck-pg-grow { from { transform: scaleX(var(--grow-from, 0)); } }
 .reel-x { touch-action: pan-y; }
-.reel-x .deck-stack { position: relative; height: 100%; transform: none; transition: none; will-change: auto; }
+.reel-x .deck-stack { position: relative; height: 100%; margin: 0; transform: none; transition: none; will-change: auto; }
 /* A figure or film in full screen without the phone's own full screen (it was refused, or there is none): nothing around
    it may hold a fixed box, and its card goes over the other cards. The header steps aside: the screen's fade makes the
    lesson its own layer, so no z-index inside it reaches over the header. */
 html.figure-full-open .top { visibility: hidden; }
 html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: none; transition: none; }
 html.figure-full-open .reel-x .fc { perspective: none; }
-.reel-x .deck-sheet { position: absolute; inset: 4px 8px 12px; border-radius: var(--radius-lg); border: 1px solid var(--hairline); background: var(--card); transform: rotate(3deg); z-index: 0; }
-.reel-x .reel-card { position: absolute; inset: 4px 8px 12px; height: auto; border-radius: var(--radius-lg); touch-action: pan-y; transition: transform 260ms cubic-bezier(.2,.8,.2,1); }
+.reel-x .deck-sheet { position: absolute; inset: 12px 8px; border-radius: var(--radius-lg); border: 1px solid var(--hairline); background: var(--card); transform: rotate(3deg); z-index: 0; }
+.reel-x .reel-card { position: absolute; inset: 12px 8px; height: auto; border-radius: var(--radius-lg); touch-action: pan-y; transition: transform 260ms cubic-bezier(.2,.8,.2,1); }
 .reel-x .reel-card.deck-later, .reel-x .reel-card.deck-gone { visibility: hidden; }
 .reel-x .reel-card.deck-under { z-index: 1; }
 .reel-x .reel-card.deck-top { z-index: 2; }
@@ -1419,7 +1419,7 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 /* the gesture, shown once per phone: the card moves a little to the left and back, one line says it */
 @keyframes deck-pg-nudge { 0%, 100% { transform: none; } 35% { transform: translateX(-28px) rotate(-2deg); } 65% { transform: none; } 80% { transform: translateX(-12px); } }
 .reel-x .reel-card.deck-nudge { animation: deck-pg-nudge 1200ms cubic-bezier(.2,.8,.2,1) 700ms; }
-.reel-x .swipe-tip { position: absolute; z-index: 4; bottom: 4px; left: 72px; right: 72px; margin: 0; padding: 4px 0; color: var(--muted); background: var(--card); text-align: center; pointer-events: none; }
+.reel-x .swipe-tip { position: absolute; z-index: 4; bottom: 18px; left: 72px; right: 72px; margin: 0; padding: 4px 0; color: var(--muted); background: var(--card); text-align: center; pointer-events: none; }
 .reel-x .swipe-tip[hidden] { display: none; }
 /* the header and the space around the card take the same sideways swipe */
 .screen.lesson.reel-on, .round-top:has(+ .reel-on) { touch-action: pan-y; }
@@ -2103,3 +2103,31 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .view-quiet .quiet-line, .view-quiet .xp-line { justify-content: flex-start; text-align: left; }
 .account-choice { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 8px; }
 .account-choice .btn { white-space: normal; }
+
+/* A lesson part that starts a drill (ui/drillround.js): its buttons in the middle, as on the reply card. */
+.drill-part { display: flex; flex-direction: column; }
+.drill-part .btn { margin-top: 8px; white-space: normal; }
+.drill-part .btn-quiet, .reply-hear, .reply-end.btn-quiet { width: auto; max-width: 100%; align-self: center; color: var(--muted); }
+.drill-title { overflow-wrap: anywhere; }
+
+/* The buttons of a voice card in the middle too. */
+.voice-part > .btn, .voice-reply > div > .btn { display: block; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+
+/* Reply (speaking): the other person's lines on the left, his own turns on the right (src/ui/voicepart.js). */
+.voice-reply { overflow-wrap: break-word; }
+.take-strip { display: block; width: 100%; height: auto; margin: 8px 0; }
+.take-strip-bg { fill: var(--line); }
+.take-strip-phrase { fill: var(--accent); }
+.reply-line, .reply-turn { border-radius: var(--radius-lg); padding: 8px 12px; margin: 0 0 8px; }
+.reply-line { margin-right: 16px; background: var(--tint); border: 1px solid var(--hairline); border-top-left-radius: 2px; }
+.reply-turn { margin-left: 16px; border: 1px dashed var(--muted); border-top-right-radius: 2px; }
+.reply-turn.reply-on { border: 2px solid var(--accent); }
+.reply-who { margin: 0; font-size: var(--text-sm); font-weight: 600; color: var(--accent-dark); }
+.reply-turn .reply-who { text-align: right; }
+.reply-text { margin: 4px 0; }
+.reply-state { margin: 4px 0 0; color: var(--muted); }
+.reply-on .reply-state { color: var(--ink); }
+.reply-hear { min-height: 44px; }
+.reply-hear[aria-disabled] { opacity: 0.55; cursor: default; }
+.reply-controls { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 8px 0; }
+.reply-controls p { margin: 0; }

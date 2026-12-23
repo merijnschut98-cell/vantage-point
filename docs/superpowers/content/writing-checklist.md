@@ -77,3 +77,16 @@ Added after the review of `perf.variation.compare` (23 Dec):
 
 - New recall questions go in a new micro lesson at the end, never in one that exists: a learner who already did that part would never hear of them ("Deze les is uitgebreid" counts by part).
 - Existing questions keep their place in the list; new ones are appended.
+
+## Model cards (Merijn, 23 December: "When relevant, but I'd prefer to have more of them than too little")
+
+A model, framework or format that a lesson introduces gets its known picture, redrawn in our own style with author and year, or one of our own where none exists, on a separate card that turns around on a tap. Leave it out only when a picture adds nothing to understanding; when in doubt, make the card. Design: `docs/superpowers/specs/2026-12-23-model-cards-design.md`.
+
+- The card belongs to the lesson that introduces the model. A later lesson points to it and gets no second card.
+- Front: the drawing with the names of the parts, at most 10 labels. Back: 3 to 5 parts with one short sentence each, one example from his work, the maker and the year.
+- Open a source for the usual form and the maker before you draw, and note its address. A maker you cannot confirm is not named.
+- Try a shared shape first (triangle, two by two, loop, steps, tree, line, bars, sheet and so on). A single drawing only when the shape itself is the point.
+- Our own drawing and our own sentences, always. Never copy artwork, a logo or the owner's wording. Protected names (section 5 of the design) are named once, with their mark.
+- A disputed or often misread model says so on the back, in one line.
+- No picture twice: if the read card already draws the model, that drawing moves to the card.
+- No card on purpose? Say why in `noModel`. The checker only warns.

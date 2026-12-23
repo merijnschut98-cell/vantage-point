@@ -80,10 +80,12 @@ export function renderLevelCheck(app, params, root) {
   if (triedToday(app.state, meta, level, app.today())) { closed(t('knownTomorrow', name)); return; }
   if (!checkOpen(app.state, meta, level)) { closed(t('knownClosed')); return; }
 
+  // Speaking: knowing it is not yet saying it, and neither screen may suggest so.
+  const speakNote = () => (meta.subject === 'speak' ? h('p', { class: 'small known-speak' }, t('knownSpeak')) : null);
   const intro = h('p', { class: 'known-intro', 'aria-live': 'polite' });
   const note = h('div', { 'aria-live': 'polite' });
   const start = h('button', { class: 'btn btn-primary btn-big known-start', onclick: () => begin() }, ico('play'), ' ', t('testStart'));
-  main.replaceChildren(h('section', { class: 'card test-intro' }, title, intro, h('p', { class: 'small muted' }, t('knownNoXp'))), note, start, back());
+  main.replaceChildren(h('section', { class: 'card test-intro' }, title, intro, speakNote(), h('p', { class: 'small muted' }, t('knownNoXp'))), note, start, back());
 
   // The same draw for the count on the intro and for the start. A failed load leaves the error and a retry.
   let drawn = null;
@@ -136,6 +138,7 @@ export function renderLevelCheck(app, params, root) {
       res.passed
         ? h('p', {}, level === 1 ? t('knownPassedOpen', name, t('level_2')) : t('knownPassedOpen', name, t('level_3')))
         : h('p', {}, t('knownFailedLine', res.total - 1)),
+      res.passed ? speakNote() : null,
       !res.passed && res.missed.length ? [
         h('h3', { class: 'topic-title' }, t('knownMissed')),
         h('ul', { class: 'known-missed' }, res.missed.map((m) => h('li', {}, h('button', {

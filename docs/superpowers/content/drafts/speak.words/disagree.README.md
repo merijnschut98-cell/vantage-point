@@ -1,5 +1,7 @@
 # speak.words, topic `disagree`: Oneens zijn en feedback geven / Disagreeing and giving feedback (draft)
 
+> Superseded: the module is in the app. The text that counts is in `src/content/courses/speak/words.{nl,en}.js` and `src/content/courses/banks/speak.words.*`; the drafts here are not kept in step.
+
 23 Dec 2026. Files `disagree.nl.js` and `disagree.en.js`. Reviewed on 23 Dec (`docs/superpowers/content/reviews/speak-words-disagree-review.md`), not wired in.
 
 | Level | Lesson | id | Parts | Out loud | Pre / recall / practice |

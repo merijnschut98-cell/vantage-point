@@ -2903,7 +2903,7 @@ export default {
           q: 'A supplier quotes a small Taylor exponent n for an insert. What does that mean on the shop floor?',
           options: ['Tool life hardly depends on speed', 'Tool life reacts strongly to speed', 'The tool is made of ceramic', 'The tool is too hard for the material'],
           answer: 'Tool life reacts strongly to speed',
-          why: 'Tool life changes with the speed ratio to the power 1/n; a small n makes that power large.',
+          why: 'Tool life changes with the speed ratio to the power 1/n; a small n makes that power large. Taylor had more than one talent: in 1881 he and Clarence Clark won the first US tennis doubles championship. He left the tool life of his racket out of the equation.',
         },
         {
           q: 'A lab runs a tool-life test on a turning insert. What is a common end-of-life criterion?',

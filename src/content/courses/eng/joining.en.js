@@ -3694,7 +3694,7 @@ export default {
             'The length of the strip divided by the force',
           ],
           answer: 'Breaking force divided by the bond area',
-          why: 'Strength is force per area. If you divide the breaking force by the bond area, you get the stress in MPa at which the adhesive broke.',
+          why: 'Strength is force per area. If you divide the breaking force by the bond area, you get the stress in MPa at which the adhesive broke. Strongest is not always best. In 1968 Spencer Silver of 3M set out to make a strong adhesive for aircraft and got one you can simply peel off again. Years later it ended up on the Post-it note.',
         },
         {
           q: 'The line has stopped for 40 minutes. The open time of the 2K adhesive is 20 minutes. What must happen before you restart?',
@@ -3948,7 +3948,7 @@ export default {
             'Recording the force-displacement curve of the rivets',
             'Laying the curves over a window from the validation',
           ],
-          why: 'The tool records the curve of the rivets and the controller checks it against a window from the validation. Sawing is possible only a few times per shift and the colour of the head says nothing.',
+          why: 'The tool records the curve of the rivets and the controller checks it against a window from the validation. Sawing is possible only a few times per shift and the colour of the head says nothing. Sawing them all open is like cutting every cake to see whether it is done: now you know, and there is nothing left to serve.',
         },
         {
           q: 'A cross-section of a self-piercing rivet shows a good interlock, but the head sits far above the sheet and little thickness is left under the rivet. What is the best description of your worry?',

@@ -7,6 +7,7 @@ import { h } from './dom.js';
 import { ico } from './icons.js';
 import { applySituation, paragraphs } from '../core/course.js';
 import { paraNodes } from './lesson.js';
+import { sayItLabel } from './drillround.js';
 import { runGrade, runScene } from '../core/coursecoach.js';
 import { pushbackTurns, runPushback, runPushbackGrade, applyPushback } from '../core/pushback.js';
 import { createRecognizer, speechSupported, refreshOnDevice } from '../core/speech.js';
@@ -139,7 +140,7 @@ export function renderSituation(app, params, root) {
         h('p', { class: 'said' }, lesson.situation.model)),
       // Spread, not null: replaceChildren would render a null as text.
       ...(pushbackTurns(lesson.situation).length ? [h('button', { class: 'btn btn-ghost pb-open', onclick: () => pushback(lesson, answer) }, t('pbOpen'))] : []),
-      h('button', { class: 'btn btn-ghost', onclick: () => app.startSayIt(subject, moduleId, lesson.id) }, ico('mic'), ' ', t('openSayIt')),
+      h('button', { class: 'btn btn-ghost', onclick: () => app.startSayIt(subject, moduleId, lesson.id) }, ico('mic'), ' ', t(sayItLabel(subject, lesson, app.content))),
       h('button', { class: 'btn btn-primary btn-big', onclick: exit }, t('backToCourse')));
   }
 

@@ -272,6 +272,12 @@ export default {
     en: ['Choosing and introducing an MES is an IT project with a factory as the client. This module follows it from wishes to real use.',
       'First Requirements and scope: MoSCoW and an MVP. Then Choosing a vendor, SaaS and contracts: what you sign. Next ERP/MES implementation: from migration to hypercare, around the go-live. Last Testing and adoption: from UAT to use.'],
   },
+  'speak.words': {
+    nl: ['Een goed punt kan verdwijnen in een aanloop, een misschien of een verwijt. In deze module oefen je wat je zegt. Elke les legt een klein stuk uit en laat het je daarna hardop doen. Wat je in een les opneemt, blijft op je telefoon. Een paar lessen starten een oefening met spraakherkenning; daar staat bij wat er met je stem gebeurt.',
+      'Je begint met Kort en helder. Dan Assertief zonder hard, over vragen, weigeren en blijven staan. Daarna Woorden die je boodschap verzwakken. Tot slot Oneens zijn en feedback geven.'],
+    en: ['A good point can get lost in a warm-up, a maybe or a reproach. In this module you practise what you say. Each lesson explains one small idea and then has you do it aloud. What you record in a lesson stays on your phone. A few lessons start a drill with speech recognition; it says there what happens to your voice.',
+      'You begin with Short and clear. Then Assertive without being hard, about asking, refusing and standing your ground. Next Words that weaken your message. Last Disagreeing and giving feedback.'],
+  },
   'speak.voice': {
     nl: ['Hoe je iets zegt bepaalt mee of mensen je volgen en geloven. Je stem kun je trainen als een instrument: in deze module neem je jezelf op, kijkt en luistert terug en probeert het opnieuw. Je opnames blijven op je telefoon.',
       'Je begint met Tempo en de pauze: rustiger praten, pauzes op de goede plek en stilte durven laten vallen. Daarna volgen Toonhoogte en melodie, Adem, steun en warming-up, en Volume, klank en articulatie.'],

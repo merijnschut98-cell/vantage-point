@@ -294,7 +294,7 @@ export default {
           options: ['8 persoonsuren', '15 persoonsuren', '2 persoonsuren', '120 persoonsuren'],
           answer: '2 persoonsuren',
           hint: 'Zet de minuten om in uren en tel iedereen mee die zit te lezen.',
-          why: '15 minuten = 0,25 uur; 8 × 0,25 = 2 persoonsuren. Een vooraf gelezen stuk houdt die tijd over voor de besluiten.',
+          why: '15 minuten = 0,25 uur; 8 × 0,25 = 2 persoonsuren. Een vooraf gelezen stuk houdt die tijd over voor de besluiten. Zegt iemand in de zaal dat hij het stuk “vluchtig heeft bekeken”, ga er dan van uit dat het in de lift was.',
         },
         {
           q: 'Een verbeterproject heeft de fase Analyse afgerond. Wie besluit of het naar Improve gaat, en hoe heet dat moment?',
