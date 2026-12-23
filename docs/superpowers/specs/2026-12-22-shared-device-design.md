@@ -93,7 +93,7 @@ The order is always: copy, check the copy, switch, clean up. No order sends one 
 |---|---|---|
 | Title | Op dit apparaat staat voortgang van a@… | This device has progress from a@… |
 | Title, unknown | Van wie is de voortgang op dit apparaat? | Whose progress is on this device? |
-| Body | Je bent ingelogd als b@…. Er wordt niets verstuurd tot je kiest. Is dat niet jouw adres? Annuleer dan. | You are signed in as b@…. Nothing is sent until you choose. Is that not your address? Then cancel. |
+| Body | Je bent ingelogd als b@…. Er wordt niets verstuurd tot je kiest. Is dat niet jouw adres? Annuleer dan, onderaan. | You are signed in as b@…. Nothing is sent until you choose. Is that not your address? Then cancel, at the bottom. |
 | Button 1 | Begin met alleen mijn voortgang | Start with only my progress |
 | Under it, all stored | De voortgang van a@… staat al in het eigen account van a@…. Van dit apparaat wordt die verwijderd. | The progress of a@… is already in their own account. It is removed from this device. |
 | Under it, not certain | De voortgang van a@… komt niet in jouw account. Een kopie blijft op dit apparaat tot a@… hier weer inlogt, want misschien staat nog niet alles in dat account. | The progress of a@… does not go into your account. A copy stays on this device until a@… signs in here again, because not all of it may be in their account yet. |

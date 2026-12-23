@@ -458,6 +458,31 @@ export const accountSections = [
     check(await title.textContent() === en.whoseTitle(A), `the title reads ${await title.textContent()}`);
   }),
 
+  section('a small screen: the question shows that there is more below', async ({ go, check }) => {
+    const A = 'a@example.com';
+    const page = await go({ state: stateOf({ syncOn: false, syncOwner: A, syncEmail: A }) });
+    await page.setViewportSize({ width: 320, height: 568 });
+    await settings(page);
+    await page.locator('.sync-card input[type=email]').fill('b@example.com');
+    await page.locator('.sync-card [data-role="send"]').click();
+    await page.locator('.sync-card [data-role="code"]').fill('123456');
+    await page.locator('.sync-card [data-role="verify"]').click();
+    const sheet = page.locator('.account-sheet');
+    await sheet.waitFor();
+    const cue = () => sheet.evaluate((e) => ({ over: e.scrollHeight > e.clientHeight, shown: getComputedStyle(e, '::after').content !== 'none' }));
+    check(same(await cue(), { over: true, shown: true }), `at the top: ${JSON.stringify(await cue())}`);
+    await tall(page, '.account-sheet button', 'small screen', check);
+    // The cue lets a tap through to what is under it, and goes away at the end.
+    check(await sheet.evaluate((e) => getComputedStyle(e, '::after').pointerEvents) === 'none', 'the cue takes taps');
+    await sheet.evaluate((e) => { e.scrollTop = e.scrollHeight; });
+    await page.waitForTimeout(200);
+    check(!(await cue()).shown, 'the cue stays at the end');
+    await sheet.evaluate((e) => { e.scrollTop = 0; });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(200);
+    check(same(await cue(), { over: false, shown: false }), `on a tall screen: ${JSON.stringify(await cue())}`);
+  }),
+
   section('erase everything: signs out, and leaves nothing of a person on the device', async ({ go, check }) => {
     const page = await go({ state: stateOf({ syncOn: true, syncEmail: 'me@example.com', apiKey: 'sk-ant-test' }), cfg: { session: 'me@example.com' } });
     await firstTwo(page);

@@ -602,6 +602,15 @@ input[type="password"], input[type="text"], input[type="search"], input[type="da
 .account-sheet h2, .account-sheet p { overflow-wrap: anywhere; }
 .account-sheet-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 8px; }
 .account-sheet-actions .btn { width: 100%; }
+/* On a small screen: a fade and an arrow at the lower edge say that there are more choices. Taps go through, it
+   takes no height of its own, and a focused button scrolls clear of it. */
+.account-sheet { scroll-padding-bottom: 48px; }
+.account-sheet.more::after {
+  content: '\2193'; position: sticky; bottom: calc(-24px - env(safe-area-inset-bottom)); flex: none; align-self: stretch;
+  display: flex; align-items: flex-end; justify-content: center; height: 56px; margin: -64px -24px 0; padding-bottom: 4px;
+  color: var(--heading); font-weight: 600; pointer-events: none; background: linear-gradient(transparent, var(--card) 70%);
+  box-shadow: inset 0 -10px 10px -10px color-mix(in srgb, var(--ink) 45%, transparent);
+}
 /* The sign-in code card: a long address wraps instead of scrolling sideways. */
 .sync-code-sent { overflow-wrap: anywhere; }
 
