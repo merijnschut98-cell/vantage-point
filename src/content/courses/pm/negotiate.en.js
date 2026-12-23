@@ -1024,7 +1024,7 @@ export default {
             "It makes the talk shorter, because both sides agree quickly"
           ],
           "answer": "It pulls later estimates toward itself, even if it was arbitrary",
-          "why": "Even an arbitrary first number shifts what people see as reasonable. Even a wheel of fortune works. Tversky and Kahneman had people watch a wheel stop on 10 or 65 and then estimate what share of UN countries are African. After 10 the average was about 25%, after 65 about 45%."
+          "why": "Even an arbitrary first number shifts what people see as reasonable. A wheel of fortune is enough. Tversky and Kahneman had people watch a wheel stop on 10 or 65 and then estimate what share of UN countries are African. The median guess was 25% after a 10 and 45% after a 65."
         },
         {
           "q": "What makes a good first offer?",

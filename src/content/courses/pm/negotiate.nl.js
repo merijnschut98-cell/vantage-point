@@ -1024,7 +1024,7 @@ export default {
             "Het maakt het gesprek korter, omdat beide kanten het snel eens zijn"
           ],
           "answer": "Het trekt latere schattingen naar zich toe, ook als het willekeurig was",
-          "why": "Zelfs een willekeurig eerste getal verschuift wat mensen redelijk vinden. Zelfs een rad van fortuin werkt. Tversky en Kahneman lieten mensen kijken naar een rad dat op 10 of 65 stopte en daarna schatten welk deel van de VN-landen Afrikaans is. Na 10 was dat gemiddeld rond 25%, na 65 rond 45%."
+          "why": "Zelfs een willekeurig eerste getal verschuift wat mensen redelijk vinden. Een rad van fortuin werkt al. Tversky en Kahneman lieten mensen kijken naar een rad dat op 10 of 65 stopte en daarna schatten welk deel van de VN-landen Afrikaans is. De middelste schatting was 25% na een 10 en 45% na een 65."
         },
         {
           "q": "Wat maakt een goed eerste bod?",

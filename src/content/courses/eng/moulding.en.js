@@ -117,7 +117,7 @@ export default {
           q: 'The plastic granules are not melting properly and end up as lumps in the part. Which part of the machine do you check?',
           options: ['The clamp unit with the tie bars', 'The injection unit: barrel and screw', 'The ejector pins in the mould', 'The fixed platen with the mould half'],
           answer: 'The injection unit: barrel and screw',
-          why: 'The injection unit melts the plastic, with the screw and the heater bands. The clamp unit only holds the mould shut. That screw is younger than the machine itself: John Wesley Hyatt and his brother Isaiah patented an early injection moulding machine as far back as 1872. The screw only arrived in 1946.',
+          why: 'The injection unit melts the plastic, with the screw and the heater bands. The clamp unit only holds the mould shut. The first machines had a plunger instead of a screw, like a syringe: John Wesley Hyatt and his brother Isaiah patented that in 1872. The screw that both melts and pushes in like a plunger only arrived around the 1950s.',
         },
         {
           q: 'A mould is released for press 4 only, and more and more orders want to run there. What do you expect?',

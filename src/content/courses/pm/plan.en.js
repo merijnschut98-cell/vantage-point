@@ -2111,7 +2111,7 @@ export default {
           title: 'Why we estimate too low',
           teach: [
             'In a 1994 study by Buehler, Griffin and Ross, students thought they would finish their thesis in about 34 days; on average it took 56. Kahneman and Tversky gave that tendency a name in 1979: the planning fallacy, underestimating time by assuming the best case.',
-            'People picture the work running smoothly and forget waiting for others and their ordinary job. A remedy: ask how long comparable jobs really took, not how long this one should take.\n\nThe best-known example stands in Sydney. The Opera House was due in early 1963 for about 7 million Australian dollars. It opened in October 1973, having cost 102 million.',
+            'People picture the work running smoothly and forget waiting for others and their ordinary job. A remedy: ask how long comparable jobs really took, not how long this one should take.\n\nThe best-known example stands in Sydney. The Opera House was due in 1963 for about 7 million Australian dollars. It opened in October 1973, having cost 102 million.',
           ],
           why: [
             'When estimating you picture the work as a smooth story. Waiting, breakdowns and other tasks are not part of that story, so they are missing from your estimate.',

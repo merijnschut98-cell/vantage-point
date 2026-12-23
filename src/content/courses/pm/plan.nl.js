@@ -2111,7 +2111,7 @@ export default {
           title: 'Waarom we te laag schatten',
           teach: [
             'In een onderzoek van Buehler, Griffin en Ross uit 1994 dachten studenten hun scriptie in zo’n 34 dagen af te hebben; gemiddeld duurde het 56. Kahneman en Tversky gaven die neiging in 1979 een naam: de planning fallacy, tijd onderschatten door uit te gaan van het beste geval.',
-            'Mensen zien het werk soepel lopen, vergeten het wachten op anderen en hun gewone baan. Een remedie: vraag hoe lang vergelijkbare klussen echt duurden, niet hoe lang deze zou moeten duren.\n\nHet bekendste voorbeeld staat in Sydney. Het operahuis zou begin 1963 klaar zijn voor zo’n 7 miljoen Australische dollar. Het ging open in oktober 1973 en had toen 102 miljoen gekost.',
+            'Mensen zien het werk soepel lopen, vergeten het wachten op anderen en hun gewone baan. Een remedie: vraag hoe lang vergelijkbare klussen echt duurden, niet hoe lang deze zou moeten duren.\n\nHet bekendste voorbeeld staat in Sydney. Het operahuis zou in 1963 klaar zijn voor zo’n 7 miljoen Australische dollar. Het ging open in oktober 1973 en had toen 102 miljoen gekost.',
           ],
           why: [
             'Bij het schatten stel je je het werk voor als een soepel verhaal. Wachten, storingen en andere taken horen niet in dat verhaal, dus ze ontbreken in je schatting.',
