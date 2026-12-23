@@ -1081,3 +1081,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | queue of small app faults | sonnet | 72 | 40.0 min | 288k | 5 of 6 repaired, 1 not reproduced; in opus review |
 | 2026-12-23 | review of term group 4 | sonnet | - | - | - | 49 of 98 hints gave the answer; 102 replacements |
 | 2026-12-23 | review of term group 2 | sonnet | 28 | 8.1 min | 221k | 56 of 99 hints replaced |
+| 2026-12-23 | review of term group 3 | sonnet | - | - | - | 63 of 114 hinted questions replaced |
