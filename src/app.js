@@ -46,7 +46,7 @@ import { renderApply } from './ui/apply.js';
 import { renderListenback } from './ui/listenback.js';
 import { renderModule } from './ui/modulescreen.js';
 import { renderBadges } from './ui/badges.js';
-import { routeLeave, inRound, watchBack, resumeAtBoot } from './ui/drillround.js';
+import { routeLeave, inRound, watchBack, resumeAtBoot, startSayItDrill } from './ui/drillround.js';
 
 const SCREENS = {
   home: renderHome,
@@ -145,6 +145,7 @@ export const app = {
     return this.openModule(subject, moduleId).then((mod) => {
       const l = mod.lessons.find((x) => x.id === lessonId);
       if (!l) { this.go('home'); return true; }
+      if (subject === 'speak') return startSayItDrill(this, moduleId, l); // the drill of the lesson, not its sayIt text
       this.session = null;
       this.go('round', {
         prompt: { id: `course:${lessonId}`, drill: 'explain', body: l.sayIt, extra: { course: { subject, lessonId, terms: l.terms.map((x) => x.term) } }, seenIds: [] },

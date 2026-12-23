@@ -30,7 +30,7 @@ import { goalProgress } from '../core/flair.js';
 import { CARD_XP, pendingAgain } from '../core/micro.js';
 import { cheerOn, play as playCue } from '../core/sound.js';
 import { voicePart } from './voicepart.js';
-import { drillCard, startDrillPart } from './drillround.js';
+import { drillCard, startDrillPart, hasSayIt } from './drillround.js';
 import { visitOf, setVisit, clearVisit, cleanVisit } from '../core/lessondrill.js';
 import { unclearKey, hasUnclear, markUnclear } from '../core/unclear.js';
 
@@ -1073,7 +1073,7 @@ export function renderLesson(app, params, root) {
         onBack: through(exit),
         more: [
           h('button', { class: 'btn btn-ghost', onclick: () => app.go('situation', nextParams(params, { subject, moduleId, lessonId: lesson.id })) }, ico('drama'), ' ', t('openSituation')),
-          h('button', { class: 'btn btn-ghost', onclick: () => app.startSayIt(subject, moduleId, lesson.id) }, ico('mic'), ' ', t('openSayIt')),
+          hasSayIt(subject, lesson, app.content) ? h('button', { class: 'btn btn-ghost', onclick: () => app.startSayIt(subject, moduleId, lesson.id) }, ico('mic'), ' ', t(subject === 'speak' ? 'drillSayIt' : 'openSayIt')) : null,
           explainBack(),
           planCard(),
           minimal ? null : guessCard(),

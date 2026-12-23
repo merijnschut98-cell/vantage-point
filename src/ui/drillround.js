@@ -4,7 +4,7 @@
 import { h, DRILL_ICON } from './dom.js';
 import { ico } from './icons.js';
 import { MODULES } from '../content/courses/index.js';
-import { drillPrompt, cleanVisit, setVisit, lessonTarget, resumeTarget } from '../core/lessondrill.js';
+import { drillPrompt, lessonDrill, cleanVisit, setVisit, lessonTarget, resumeTarget } from '../core/lessondrill.js';
 
 const IN_ROUND = ['round', 'feedback'];
 export const inRound = (screen) => IN_ROUND.includes(screen);
@@ -23,6 +23,19 @@ export function startDrillPart(app, visit, drill) {
   app.lessonRound = { subject: visit.subject, lessonId: visit.lessonId, back: true };
   pushEntry();
   app.go('round', { prompt, modifier: null });
+  return true;
+}
+
+// "Say it" (done card, situation screen, course home): a Speaking lesson has its drill's prompt, or no button.
+export const hasSayIt = (subject, lesson, content) => subject !== 'speak' || !!lessonDrill(lesson, content);
+
+// The "Say it" round of a Speaking lesson. It ends on home as any "Say it" round; without a drill the lesson opens.
+export function startSayItDrill(app, moduleId, lesson) {
+  const found = lessonDrill(lesson, app.content);
+  if (!found) { app.go('lesson', { subject: 'speak', moduleId, lessonId: lesson.id }); return true; }
+  app.session = null;
+  app.lessonRound = { subject: 'speak', lessonId: lesson.id, back: false };
+  app.go('round', { prompt: found.prompt, modifier: null });
   return true;
 }
 

@@ -292,6 +292,10 @@ export function checkVoiceModule(en, nl, meta) {
     const drills = (l) => JSON.stringify(l.parts.map((p) => (p.drill ? [p.drill.id, p.drill.promptId] : null)));
     if (drills(a) !== drills(b)) errs.push(`${id}: drill parts differ between en and nl (the part, the drill id and the promptId must match)`);
   }
+  // The course home offers "Say it" from the index alone, so it must list exactly the lessons with a drill.
+  const has = meta.lessons.filter((id) => [en, nl].some((file) => ((file && file.lessons) || []).some((l) => l && l.id === id && (l.parts || []).some((p) => p && p.drill))));
+  const listed = meta.drills || [];
+  if (listed.join() !== has.join()) errs.push(`${meta.id}: index drills [${listed.join(', ')}] differ from the lessons with a drill part [${has.join(', ')}] (meta.drills, in lesson order)`);
   return errs;
 }
 
