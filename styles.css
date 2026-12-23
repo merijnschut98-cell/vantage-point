@@ -1571,6 +1571,19 @@ button.trail-stop { cursor: pointer; }
 .subject-map-wrap .subject-map-phone .map-zone-label { font-size: 12.4px; }
 .subject-map-wrap .subject-map-phone .map-road { stroke-width: 11; }
 .subject-map-wrap .subject-map-phone .map-road-line { stroke-width: 1.5; stroke-dasharray: 5 5; }
+/* A module still to come: a dashed, paler place that says so in words; nothing to press. Wrapper rules, so the films do not carry them. */
+.subject-map-wrap .map-place.coming { cursor: default; }
+.subject-map-wrap .map-place.coming .map-hit { fill: transparent; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+.subject-map-wrap .map-place.coming .map-obj { opacity: 0.55; }
+.subject-map-wrap .map-place.coming .map-label { fill: var(--ink-2); }
+.subject-map-wrap .map-soon { fill: var(--heading); font: 500 13px/1 var(--font-body, system-ui, sans-serif); pointer-events: none; }
+.subject-map-wrap .subject-map-phone .map-soon { font-size: 11px; }
+.all-modules .module-coming { padding-left: 20px; }
+.all-modules .module-coming .module-row { cursor: default; }
+.all-modules .module-coming .module-row > * { grid-column: 1 / -1; }
+.all-modules .module-coming .module-title { color: var(--ink-2); }
+.all-modules .module-coming > .module-blurb { margin-left: 0; }
+.all-modules .module-coming .coming-row { min-height: 0; padding: 0; border: 0; }
 
 /* v17: the map first on a subject home, and the field films under the next step */
 .map-card { padding-bottom: 12px; }
