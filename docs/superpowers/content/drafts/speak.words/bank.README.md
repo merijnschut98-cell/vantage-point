@@ -11,7 +11,7 @@ Draft only, not wired into the app (not in `banklist.js`). Files: `bank.blueprin
 | `hedges` | b21-b23 | b24-b25 | b26-b28 | b29-b30 | 3/2/3/2 |
 | `disagree` | b31-b32 | b33-b35 | b36-b37 | b38-b40 | 2/3/2/3 |
 
-Ten items per level and per topic. Kinds: 25 mc, 9 best (b5, b10, b17, b19, b27, b30, b35, b37, b40), 4 select-all (b3, b12, b22, b39), 1 match (b7), 1 gap with a word bank (b25). Team as captain: b18, b19, b26, b33. No `order` item: the orders these lessons teach are already asked in the lessons. The validator therefore warns "no order item" and "no num item".
+Ten items per level and per topic. Kinds: 25 mc, 10 best (b5, b10, b17, b19, b20, b27, b30, b35, b37, b40), 4 select-all (b3, b12, b22, b39), 1 match (b7). Team as captain: b18, b19, b26, b33. No `order` item: the orders these lessons teach are already asked in the lessons. The validator therefore warns "no order item", "no gap item" and "no num item".
 
 ## Checks
 
@@ -20,7 +20,6 @@ By script outside the repo, on the drafts with the sixteen draft lessons (flatte
 ## Choices and doubts
 
 - `disagree` was still in review when this was written: b31-b40 rest on its ideas. Run the source-quote check again after the repair.
-- b34 (the other person points at a colleague) is not taught as such; it applies "one request, stay with your point".
-- b17 and b27: the runner-up is strong; the reviewer should try to defend it.
+- b34 was replaced after review: it now tests "ask why first" (part `four` of `feedback`). b16 and b20 were replaced too (they retold a lesson question and the worked example).
 - b2 uses "u" towards a team lead on purpose; the other items use "je".
 - Source quotes are the nearest sentence in the lesson; for some items the point sits partly in the lesson's `why`.
