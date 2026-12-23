@@ -1,5 +1,7 @@
 # speak.words, topic `assert`: Assertief zonder hard / Assertive without being hard (draft, reviewed 23 Dec 2026: `docs/superpowers/content/reviews/speak-words-assert-review.md`)
 
+> Superseded: the module is in the app. The text that counts is in `src/content/courses/speak/words.{nl,en}.js` and `src/content/courses/banks/speak.words.*`; the drafts here are not kept in step.
+
 | Level | Lesson | id | Parts | Out loud | Pre / recall / practice |
 |---|---|---|---|---|---|
 | Basis | Zacht, hard of helder / Soft, hard or clear | `speak.words.tone` | three, build, warm, hear, own | `hear` (read), `own` (free) | 1 / 5 / 1 |
