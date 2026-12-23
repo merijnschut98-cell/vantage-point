@@ -144,12 +144,13 @@ const SCREENS = [
   { name: 'start', setup: async (page) => { await seed(page, stateOf({ subject: 'start' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.screen.start').waitFor(); } },
   { name: 'course', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(() => window.__app.go('home')); await page.locator('.standing').waitFor(); } },
   {
-    // Prestaties: all modules still to come; and the four subject tabs, at every phone width and with larger text.
+    // Prestaties: one module open (perf.data) among seven still to come; and the four subject tabs, at every phone width and with larger text.
     name: 'course-perf',
     desktop: true,
     setup: async (page) => { await seed(page, stateOf({ subject: 'perf' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.map-place').first().waitFor(); },
     extra: async (page, check) => {
-      check((await page.locator('.map-place.coming[role="img"]').count()) === 8 && (await page.locator('.map-place[role="button"], .map-place[tabindex]').count()) === 0, 'the eight coming places are pictures, not buttons');
+      check((await page.locator('.map-place.coming[role="img"]').count()) === 7 && (await page.locator('.map-place[role="button"], .map-place[tabindex]').count()) === 1
+        && (await page.locator('.map-place[role="button"][data-module="perf.data"]').count()) === 1, 'the seven coming places are pictures, not buttons; perf.data is the one button');
       const size = page.viewportSize();
       const widths = size.width < 560 ? (size.width === 390 ? [320, 360, 384, 390, 430] : [320]) : [size.width];
       // Android's font size 1.3 scales the pixel text sizes, so the tokens are scaled here.

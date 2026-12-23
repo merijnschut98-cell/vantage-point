@@ -9,7 +9,7 @@ import { afterSync, newTitles } from '../src/core/flair.js';
 import { foldAliases } from '../src/core/idalias.js';
 import { pickReview, sigOf, sigMax } from '../src/core/joins.js';
 import { lessonAlias, slotTargets, canonical } from '../src/content/courses/aliases.js';
-import { subjectOf } from '../src/content/courses/index.js';
+import { MODULES, subjectOf } from '../src/content/courses/index.js';
 import { scheduleCourseReview, dueCount, dueCourseQuestions } from '../src/core/coursereview.js';
 import { addPlan, answerPlan, livePlansOf } from '../src/core/course.js';
 import { load as oldLoad, save as oldSave } from './fixtures/perf-w0-client/storage.js';
@@ -22,19 +22,15 @@ const loadK = (k) => (s) => { const b = mem(); save(b, s); return load(b, module
 const loadW0 = (s) => { const b = mem(); oldSave(b, s); return oldLoad(b, modulesAt(0)); };
 const DAY = 86400000;
 
-// F9 (perf wiring): the release with perf.data live and no alias block. A stand-in module of two lessons with the
-// real ids; D5 replaces DATA by the real MODULES.
+// F9 (perf wiring): the release with perf.data live, on the real module list. No alias block names perf.data, so the
+// client takes an empty table and these cases stay as they are when later waves add blocks. Two of its lessons.
 const DATA_IDS = ['perf.data.record', 'perf.data.routine'];
-const DATA = [...modulesAt(0), {
-  id: 'perf.data', subject: 'perf', track: 'data', level: 1, title: { en: 'Data', nl: 'Data' }, blurb: { en: 'Data.', nl: 'Data.' },
-  lessons: DATA_IDS, questions: { 'perf.data.record': 4, 'perf.data.routine': 5 }, parts: { 'perf.data.record': ['rows', 'one', 'fields'] },
-}];
-const loadData = (s) => { const b = mem(); save(b, s); return load(b, DATA, []); };
+const loadData = (s) => { const b = mem(); save(b, s); return load(b, MODULES, []); };
 
 // The device model: a client is its own load, merge, row and after-merge step.
 const client = (kind) => {
   if (kind === 'w0') return { load: loadW0, merge: oldMerge, row: oldSyncable, after: (s) => s };
-  if (kind === 'data') return { load: loadData, merge: (l, r) => mergeStates(l, r, []), row: syncable, after: (s) => afterSync(s, BEFORE.now, DATA) };
+  if (kind === 'data') return { load: loadData, merge: (l, r) => mergeStates(l, r, []), row: syncable, after: (s) => afterSync(s, BEFORE.now, MODULES) };
   return { load: loadK(kind), merge: (l, r) => mergeStates(l, r, wavesAt(kind)), row: syncable, after: (s) => afterSync(s, BEFORE.now, modulesAt(kind)) };
 };
 const newDevice = (kind, state = BEFORE.state) => ({ kind, state: client(kind).load(state) });
@@ -303,7 +299,7 @@ test('perf old client: test 14, rollback from wave 3 to the wave-2 release and f
 });
 
 // ---- F9: a phone from before release 0 against perf.data progress ----
-const PARTS = Object.fromEntries(['rows', 'one', 'fields'].map((id, i) => [id, { ts: BEFORE.now + i, ok: true }]));
+const PARTS = Object.fromEntries(MODULES.find((m) => m.id === 'perf.data').parts['perf.data.record'].map((id, i) => [id, { ts: BEFORE.now + i, ok: true }]));
 const BOXES = DATA_IDS.map((id) => `nl|${id}#r0`);
 const TEST_ID = 'perf.data/level/1';
 
