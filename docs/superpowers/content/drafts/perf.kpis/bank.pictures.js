@@ -10,7 +10,7 @@ export default {
     kind: 'chart', type: 'line', title: L('Crew East, 14 weeks', 'Ploeg Oost, 14 weken'),
     x: { from: 1, title: L('Week', 'Week') }, axis: { min: 50, max: 100, step: 10, unit: percent },
     series: [
-      s('solid', L('material ready', 'materiaal klaar'), [62, 63, 61, 62, 71, 78, 80, 79, 81, 69, 68, 67, 68, 69]),
+      s('solid', L('orders checked', 'orders gecontroleerd'), [62, 63, 61, 62, 71, 78, 80, 79, 81, 69, 68, 67, 68, 69]),
       s('outline', L('result', 'resultaat'), [83, 84, 83, 83, 84, 83, 84, 89, 94, 95, 94, 95, 89, 85]),
     ],
   },
