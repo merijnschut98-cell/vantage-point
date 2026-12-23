@@ -43,6 +43,7 @@ export default {
             'Paying back is called repaying. With an annuity your monthly sum of interest plus repayment stays the same. At first that is mostly interest, later mostly repayment.\n\nWith a linear loan you repay the same slice every month. The interest then falls with it, so your payment starts higher and keeps getting lower.',
           ],
           why: ['Interest is worked out on what is still owed. The sooner the debt shrinks, the less you pay in total.'],
+          whyMore: ['Less interest in euros is not automatically the better deal. Inflation makes a debt worth relatively less, and according to the Dutch consumers’ association (Consumentenbond) an annuity can come out slightly ahead when inflation is around 3 per cent or higher.'],
           simpler: ['Think of emptying a bucket. Scoop a lot at the start and there is little water in it for most of the time, so it costs less.'],
           ask: ['r2'],
         },
@@ -61,7 +62,7 @@ export default {
           id: 'compare',
           title: 'Comparing loans',
           teach: [
-            'A low rate can turn out expensive because of fees. The annual percentage rate, APR (JKP in Dutch), adds rate and costs together. That is how you compare loans.\n\nOne for a party: DUO’s interest on student debt follows what the Dutch state itself pays to borrow. After your studies it is fixed for five years at a time. Under the 35-year repayment rules it was 2.57 per cent for 2025.',
+            'A low rate can turn out expensive because of fees. The annual percentage rate, APR (JKP in Dutch), adds rate and costs together. That is how you compare loans.\n\nOne for a party: DUO’s interest on student debt follows what the Dutch state itself pays to borrow. After your studies it is fixed for five years at a time. For 2025 DUO set it at 2.57 per cent under the 35-year repayment rules.',
           ],
           why: ['The government borrows the money first and then lends it on. Its own rate is therefore the base of what you pay.'],
           simpler: ['Two phone plans with the same monthly price can end up different if one of the two has a start-up fee. So you compare the whole picture, not just the monthly price.'],
@@ -103,11 +104,11 @@ export default {
           why: 'The fixed period gives certainty in both directions. Switching early is possible but often costs a fee.',
         },
         {
-          q: 'Offer A: €2,000 at 6 per cent, no fees. Offer B: 5 per cent plus a €50 fee. You repay everything after a year. What do you choose, and why?',
+          q: 'You borrow €5,000 and repay everything after a year. Offer A: 6 per cent plus an €80 fee. Offer B: 8 per cent with no fees. What do you choose, and why?',
           hint: 'Turn both offers into euros.',
-          options: ['B, because the rate is one point lower', 'A, because it costs less in total', 'B, because the fee is a one-off', 'It makes no difference over one year'],
+          options: ['B, because no fee comes on top there', 'A, because it costs less in total', 'B, because the fee of A counts twice', 'Neither, because fee and rate cancel out'],
           answer: 'A, because it costs less in total',
-          why: 'A costs €120, B €100 plus €50 is €150. Over more years B’s lower rate can earn back the fee.',
+          why: 'A costs €300 interest plus an €80 fee, €380 together. B costs €400 in interest. No fee does not automatically mean cheaper.',
         },
         {
           q: 'Which statements about a mortgage are right? Pick all that apply.',
@@ -120,13 +121,13 @@ export default {
       ],
       practice: [
         {
-          q: 'You borrow €2,000 at 6 per cent a year and repay everything only after one year. How much interest do you pay, in euros?',
+          q: 'You borrow €1,500 at 4 per cent a year and repay everything only after one year. How much interest do you pay, in euros?',
           hint: 'First work out what 1 per cent of the amount is.',
           kind: 'num',
-          number: 120,
+          number: 60,
           tolerance: 0.5,
           unit: 'euros',
-          why: '1 per cent of €2,000 is €20, so 6 per cent is €120. The €2,000 itself is paid back on top.',
+          why: '1 per cent of €1,500 is €15, so 4 per cent is €60. The €1,500 itself is paid back on top.',
         },
         {
           q: 'Match each word to what it means.',

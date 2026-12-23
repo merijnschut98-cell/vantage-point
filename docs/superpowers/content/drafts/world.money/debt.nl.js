@@ -43,6 +43,7 @@ export default {
             'Terugbetalen heet aflossen. Bij een annuïteit is je maandbedrag aan rente plus aflossing steeds gelijk. In het begin is dat vooral rente, later vooral aflossing.\n\nBij een lineaire lening los je elke maand evenveel af. De rente daalt dan mee, dus je maandbedrag begint hoger en wordt steeds lager.',
           ],
           why: ['Rente wordt berekend over wat er nog openstaat. Hoe eerder de schuld krimpt, hoe minder je in totaal betaalt.'],
+          whyMore: ['Minder rente in euro’s is niet vanzelf voordeliger. Door inflatie wordt een schuld relatief minder waard, en volgens de Consumentenbond kan de annuïteit bij een inflatie van rond de 3 procent of hoger iets gunstiger uitpakken.'],
           simpler: ['Denk aan een emmer die je leegschept. Schep je bij het begin veel, dan staat er het grootste deel van de tijd weinig water in en kost het dus minder.'],
           ask: ['r2'],
         },
@@ -61,7 +62,7 @@ export default {
           id: 'compare',
           title: 'Leningen vergelijken',
           teach: [
-            'Een lage rente kan duur uitvallen door kosten. Het jaarlijks kostenpercentage, JKP, telt rente en kosten samen. Zo kun je leningen vergelijken.\n\nEen weetje voor op een feestje: de rente van DUO op studieschuld hangt aan wat de Nederlandse staat zelf betaalt om te lenen. Na je studie staat ze telkens vijf jaar vast. Wie in 35 jaar terugbetaalt, kreeg voor 2025 2,57 procent.',
+            'Een lage rente kan duur uitvallen door kosten. Het jaarlijks kostenpercentage, JKP, telt rente en kosten samen. Zo kun je leningen vergelijken.\n\nEen weetje voor op een feestje: de rente van DUO op studieschuld hangt aan wat de Nederlandse staat zelf betaalt om te lenen. Na je studie staat ze telkens vijf jaar vast. Voor 2025 stelde DUO het onder de 35-jaarsregels vast op 2,57 procent.',
           ],
           why: ['De overheid leent het geld eerst zelf, voordat ze het doorleent. Haar eigen rente is dan de basis voor wat jij betaalt.'],
           simpler: ['Twee telefoonabonnementen met dezelfde maandprijs kunnen anders uitpakken als één van de twee instapkosten vraagt. Je vergelijkt daarom het hele plaatje, niet alleen de maandprijs.'],
@@ -103,11 +104,11 @@ export default {
           why: 'De vaste periode geeft zekerheid in beide richtingen. Eerder overstappen kan, maar dat kost vaak een vergoeding.',
         },
         {
-          q: 'Aanbod A: €2.000 tegen 6 procent, zonder kosten. Aanbod B: 5 procent plus €50 kosten. Je betaalt alles na een jaar terug. Wat kies je, en waarom?',
+          q: 'Je leent €5.000 en betaalt alles na een jaar terug. Aanbod A: 6 procent plus €80 kosten. Aanbod B: 8 procent zonder kosten. Wat kies je, en waarom?',
           hint: 'Reken beide aanbiedingen om naar euro’s.',
-          options: ['B, want de rente is een procentpunt lager', 'A, want die kost in totaal minder', 'B, want kosten betaal je maar een keer', 'Maakt niet uit, het scheelt niets per jaar'],
+          options: ['B, want daar komen geen kosten bovenop', 'A, want die kost in totaal minder', 'B, want bij A tellen de kosten dubbel', 'Geen verschil, want de kosten en de rente vallen weg'],
           answer: 'A, want die kost in totaal minder',
-          why: 'A kost €120, B €100 plus €50 is €150. Over meer jaren kan de lagere rente van B de kosten wel terugverdienen.',
+          why: 'A kost €300 rente plus €80 kosten, samen €380. B kost €400 aan rente. Zonder kosten is dus niet vanzelf goedkoper.',
         },
         {
           q: 'Welke uitspraken over een hypotheek kloppen? Kies alle juiste.',
@@ -120,13 +121,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Je leent €2.000 tegen 6 procent per jaar en lost pas na een jaar alles af. Wat betaal je aan rente, in euro?',
+          q: 'Je leent €1.500 tegen 4 procent per jaar en lost pas na een jaar alles af. Wat betaal je aan rente, in euro?',
           hint: 'Bereken eerst wat 1 procent van het bedrag is.',
           kind: 'num',
-          number: 120,
+          number: 60,
           tolerance: 0.5,
           unit: 'euro',
-          why: '1 procent van €2.000 is €20, dus 6 procent is €120. De €2.000 zelf betaal je daarbovenop terug.',
+          why: '1 procent van €1.500 is €15, dus 4 procent is €60. De €1.500 zelf betaal je daarbovenop terug.',
         },
         {
           q: 'Koppel elk begrip aan wat het betekent.',
