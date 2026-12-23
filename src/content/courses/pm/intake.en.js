@@ -1032,7 +1032,7 @@ export default {
       recall: [
         {
           q: 'At a grid operator the project has to shorten connection lead times. Which of these people is the sponsor?',
-          hint: 'Think about whom you need when the project needs extra money or gets stuck.',
+          hint: 'Ask what sets a sponsor apart from others who have a stake in the project.',
           options: [
             'The head of work preparation, who runs the process daily and has to live with the change',
             'The planner who first raised the project with management',
@@ -2334,7 +2334,7 @@ export default {
           id: 'needs',
           title: 'Making the customer need measurable',
           teach: [
-            'Each output has a customer requirement: what the customer needs from that output, preferably measurable. “Order confirmation within 24 hours, with a delivery date we keep.” Customer requirements show what “good” is, and so what the project must steer on.',
+            'Each output has a customer requirement: what the customer needs from that output, preferably measurable. “Order confirmation within 24 hours, with a delivery date we keep.” Customer requirements show what “good” is, and so what the project must steer by.',
             'In Six Sigma a critical customer requirement is called a CTQ (critical to quality). Ask the customer directly: what the department thinks the customer wants is often something else.',
           ],
           why: [
@@ -2342,7 +2342,7 @@ export default {
             'People who work with customers a lot tend to rely on the last complaint they heard. Only the customer knows what they need, and that often differs from what the department thinks.',
           ],
           simpler: [
-            'Think of a restaurant that says: our guests want a big menu. But the guests actually want the food to arrive on time. Only when you ask what they need do you know what to steer on.',
+            'Think of a restaurant that says: our guests want a big menu. But the guests actually want the food to arrive on time. Only when you ask what they need do you know what to steer by.',
             'Think of a baker who thinks his customers want cheap bread, while they mostly want it fresh. The only reliable answer comes from the customer directly, not from the team in the shop.',
           ],
           ask: ['r2'],
@@ -2427,7 +2427,7 @@ export default {
             'Take over the sponsor’s requirement as the customer’s requirement',
           ],
           answer: 'Ask the customer directly what they need from the output, preferably measurable',
-          why: 'What the department thinks the customer wants is often something other than what the customer needs. A customer requirement shows what good is and so what the project must steer on; ask the customer.',
+          why: 'What the department thinks the customer wants is often something other than what the customer needs. A customer requirement shows what good is and so what the project must steer by; ask the customer.',
         },
         {
           kind: 'best',

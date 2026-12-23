@@ -40,7 +40,7 @@ export default {
           id: "rootcause",
           title: "Root cause and countermeasure",
           teach: [
-            "A root cause is the cause that, once removed, stops the problem coming back. Toyota calls the action a countermeasure rather than a solution: it is a step you test, and you change it if the problem returns.\n\nCheck a chain with the therefore test: read it backwards from the last answer and say “therefore” between each step. “No strainer, therefore scrap in the pump, therefore a worn shaft...” If one step doesn’t follow, the chain has a gap.",
+            "A root cause is the cause that, once removed, stops the problem coming back. Toyota calls the action a countermeasure rather than a solution: it is a step you test, and you change it if the problem returns.\n\nCheck a chain with the therefore test: read it backwards from the last answer and say “therefore” between each step. “No strainer, therefore scrap in the pump, therefore a worn shaft...” If one step doesn’t follow, the chain has a hole in it.",
           ],
           why: [
             "Only a cause that makes the problem vanish when you remove it can explain the problem. Calling the action a test keeps the team watching whether the problem really stays away.",
@@ -98,6 +98,7 @@ export default {
         },
         {
           q: "What is a root cause?",
+          hint: 'Suppose three people each name a different cause. What test would tell you who has got hold of the deepest one?',
           options: [
             "The cause the most experienced engineer in the room names",
             "The cause that, once removed, stops the problem returning",
@@ -120,6 +121,7 @@ export default {
         },
         {
           q: "Why does Toyota call the action a countermeasure rather than a solution?",
+          hint: 'A solution sounds finished. What do you not know yet on the day you put it in?',
           options: [
             "It is a step you test and may change",
             "A countermeasure is a temporary stopgap, a solution stays",
@@ -275,6 +277,7 @@ export default {
       recall: [
         {
           q: "A team finishes a fishbone with a long list of candidate causes and little time. What is the best next step?",
+          hint: 'Time is short and not everything can be tested. How do you shorten the list before testing anything, without guessing?',
           options: [
             "Test the candidates one by one in the order they were written down",
             "Vote on the three most likely candidates and test those first",
@@ -688,6 +691,7 @@ export default {
         },
         {
           q: "A team claims to have found the root cause. Which evidence convinces you most?",
+          hint: 'Good stories and a majority vote can both be wrong. What could you do yourself and then watch happen?',
           options: [
             "You can turn the defect on and off with the cause",
             "The defect has stopped since the day the fix went in",
@@ -699,6 +703,7 @@ export default {
         },
         {
           q: "The cause of a defect on machine 4 has been removed. Under read-across, what do you do next with machines 5 and 6?",
+          hint: 'Machines 5 and 6 resemble machine 4 but are not the same one. What do you not know yet about those two?',
           options: [
             "Read the machine 4 8D report aloud at the board to the operators",
             "Check the customer’s complaint data for machines 5 and 6",
@@ -805,7 +810,7 @@ export default {
           title: "Going to see for yourself",
           teach: [
             "Gemba is Japanese for “the actual place”: in a plant, the shop floor where the parts are made. Genchi genbutsu, literally “actual place, actual thing”, means going to see for yourself. Jeffrey Liker names it as one of the fourteen principles in The Toyota Way (2004): you understand a problem by seeing it, not from a report or a screen.\n\nA report shows what someone chose to record, often days later, in categories like “handling damage” that already contain a guess.",
-            "Lean people often speak of the three actuals, san gen in Japanese: the actual place, gemba (go to the machine); the actual part, gembutsu (hold the bad part next to a good one, under good light); and the actual facts, genjitsu (count and time what you see).\n\nA scratched part tells you a lot: which face, how far from the end, in which direction. Ten scratched parts with the scratch in the same spot point to one place in the process.",
+            "Lean people often speak of the three actuals, san gen in Japanese: the actual place, gemba (go to the machine); the actual part, gembutsu (hold the bad part next to a good one, under good light); and the actual facts, genjitsu (count and time what you see).\n\nA scratched part tells you a great deal: which face, how far from the end, in which direction. Ten scratched parts with the scratch in the same spot point to one place in the process.",
           ],
           why: [
             "A report shows only what someone chose to record, and its categories already contain a guess. The actual place and part show what really happens before anyone has interpreted it.",
@@ -869,6 +874,7 @@ export default {
         },
         {
           q: "What does genchi genbutsu mean?",
+          hint: 'Genchi is close to gemba and genbutsu to gembutsu. What do those two words stand for in the three actuals?',
           options: [
             "Write the problem down in full before you start work on it",
             "Have the experts review the reports before you decide anything",
@@ -1064,6 +1070,7 @@ export default {
         },
         {
           q: "What is the point of cause?",
+          hint: 'A defect can be found late and made early. Going back up the flow, which spot are you looking for?',
           options: [
             "The department with the highest scrap cost",
             "The place where the problem first occurs",
@@ -1075,6 +1082,7 @@ export default {
         },
         {
           q: "In Toyota Business Practices, what comes before analysing the root cause?",
+          hint: 'Suppose you have to start on the root cause of “too much scrap” tomorrow. What are you still missing before you can begin?',
           options: [
             "Choosing the countermeasures and agreeing a budget per measure",
             "Standardising the current way of working on the lines",
@@ -1447,6 +1455,7 @@ export default {
         },
         {
           q: "In a 2×2 test the pull strength is measured for every combination of A and B. How do you find the main effect of A?",
+          hint: 'You want to know what A does, apart from B. Which runs do you set against each other, and how many do you use?',
           options: [
             "Average the runs at high A, then subtract the average of the runs at low A",
             "Take the best run and subtract the worst run of the test",
@@ -1525,11 +1534,11 @@ export default {
         },
         {
           term: "Level",
-          def: "A value at which you test a factor, such as low and high.",
+          def: "A value at which you test a factor, such as low and high. Elsewhere also a layer in the organisation.",
         },
         {
           term: "Response",
-          def: "What you measure in each run, such as defect rate or strength.",
+          def: "What you measure in each run, such as defect rate or strength. Elsewhere also an answer or a reaction.",
         },
         {
           term: "Main effect",
@@ -1631,6 +1640,7 @@ export default {
       recall: [
         {
           q: "A team can run one big trial every two weeks, or small trials of a day each, several a week. What is the main benefit of the small trials?",
+          hint: 'Compare what you have learned after two weeks in both cases, above all if your first idea is wrong.',
           options: [
             "They need no written prediction, since they are so small",
             "More turns of the cycle in the same weeks, each cheap to undo",
@@ -1664,6 +1674,7 @@ export default {
         },
         {
           q: "Why did Deming prefer PDSA to PDCA?",
+          hint: 'Compare the two words: Check and Study. What do you do when studying that you skip when ticking off?',
           options: [
             "PDSA is the official name for the cycle at Toyota plants",
             "Study adds an extra step for training the whole team on it",
@@ -1853,6 +1864,7 @@ export default {
         },
         {
           q: "What is nemawashi?",
+          hint: 'Think of a meeting where nobody is surprised. What happened before it?',
           options: [
             "The final sign-off of the A3 by the responsible manager",
             "The follow-up box at the bottom right of the A3 sheet",
@@ -2154,7 +2166,7 @@ export default {
           id: "mentor",
           title: "The mentor and the boxes",
           teach: [
-            "In Managing to Learn, Shook tells the story of a manager, Ken, coaching a young manager, Desi, through his A3. The A3 goes back and forth several times. Ken doesn’t rewrite it; he asks questions until Desi sees the gaps himself.\n\nThat is the role of a mentor: someone more experienced who develops the A3 owner’s thinking through questions, without taking the problem over. At Toyota, solving the problem and developing the person count equally.",
+            "In Managing to Learn, Shook tells the story of a manager, Ken, coaching a young manager, Desi, through his A3. The A3 goes back and forth several times. Ken doesn’t rewrite it; he asks questions until Desi sees for himself what is missing.\n\nThat is the role of a mentor: someone more experienced who develops the A3 owner’s thinking through questions, without taking the problem over. At Toyota, solving the problem and developing the person count equally.",
             "Review it box by box. Is the background linked to a business goal? Does the current condition show facts from the floor and a point of cause, or opinions? Is the target a result, with a number and a date?\n\nDoes the analysis reach a cause that explains where the problem does and doesn’t occur (the is/is-not test)? Does each countermeasure address a confirmed cause? Does the follow-up say how the result will be checked against a prediction?",
           ],
           why: [
@@ -2220,6 +2232,7 @@ export default {
       recall: [
         {
           q: "A reviewer goes through an A3 box by box. Which question belongs to the current-condition box?",
+          hint: 'This box describes what is there now, not yet why or what you will do. What do you want to be able to check there?',
           options: [
             "Is the target a result, with a number and a date, not an action?",
             "Does the countermeasure address a confirmed cause from the analysis?",
@@ -2432,6 +2445,7 @@ export default {
         },
         {
           q: "What is the difference between daily kaizen and a kaizen event?",
+          hint: 'Look at who does it, for how long, and how big the step is. Compare those three for both.',
           options: [
             "Daily kaizen is small steps by the team; an event is a few days on one area",
             "Daily kaizen is done by managers; an event is done by operators on the floor",
@@ -2864,6 +2878,7 @@ export default {
         },
         {
           q: "A senior engineer says they already know the cause. What is the best response?",
+          hint: 'The engineer may well be right. How do you take the idea seriously without ending the search?',
           options: [
             "Ask them to leave the room so the others can speak freely",
             "Record it as a theory and ask what would rule it out",
@@ -3082,6 +3097,7 @@ export default {
         },
         {
           q: "Spear and Bowen name four rules. Which of them says how improvement should happen?",
+          hint: 'Three of the rules are about how the work runs. Look for the one about changing it: who does it, and how?',
           options: [
             "Work is specified in content, sequence, timing and outcome",
             "Improvement by experiment, with a teacher, at the lowest level",
@@ -3093,6 +3109,7 @@ export default {
         },
         {
           q: "A plant sets up a kaizen promotion office that does the improving for the lines. What is the main risk?",
+          hint: 'Picture the line a year later, when the office is away for a week. What can the people there do themselves?',
           options: [
             "It improves things for the line, so the line never learns",
             "It costs more each year than all the savings it reports",

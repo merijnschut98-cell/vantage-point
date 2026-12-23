@@ -128,7 +128,7 @@ export default {
         },
         {
           q: 'Wat is een artefact in een pipeline?',
-          hint: 'Denk aan wat de build oplevert, en of de testomgeving iets anders krijgt dan de echte.',
+          hint: 'Volg een nieuwe versie van de ontwikkelaar tot de werkvloer en benoem wat er meereist.',
           options: [
             'Het vaste pakket gebouwde software dat niet meer verandert',
             'Het verslag met de uitkomsten en bevindingen van de tests bij die versie',
@@ -333,12 +333,12 @@ export default {
             'Veel: het laat zien dat de etiketprinter en de database nog goed samenwerken',
           ],
           answer: 'Veel: een foute datum valt al bij deze aanpassing op, voordat die op een etiket komt',
-          hint: 'Wat kan er gebeuren tussen de dag van de controle en nu?',
+          hint: 'Vergelijk wat een controle met de hand en een test in de pipeline je vertellen, en wanneer.',
           why: 'Een controle met de hand zegt alleen iets over die dag. De unittest herhaalt haar bij elke wijziging, zodat een bijwerking meteen opvalt.',
         },
         {
           q: 'Wat controleert een integratietest?',
-          hint: 'Kijk naar het woord integratie: waarover gaat dat, over één stukje of over meer?',
+          hint: 'Kijk wat elke optie op de proef stelt, en hoe groot dat is.',
           options: [
             'Of één functie los de juiste uitkomst geeft',
             'Of een gebruiker de hele handeling kan afronden',
@@ -350,7 +350,7 @@ export default {
         },
         {
           q: 'Wat zegt de testpiramide?',
-          hint: 'Teken een piramide: onderaan is de meeste ruimte. Welke soort test is goedkoop genoeg om daar te staan?',
+          hint: 'Maak van de vorm een regel over aantallen, en vraag je af waarom die loont.',
           options: [
             'Veel snelle unittests, minder integratietests, weinig end-to-end',
             'Vooral end-to-end-tests, omdat die het meest op de praktijk lijken',
@@ -362,7 +362,7 @@ export default {
         },
         {
           q: 'Waarom is een wankele test (een test die soms faalt zonder dat de code veranderde) gevaarlijk?',
-          hint: 'Denk aan een brandalarm dat vaak zonder reden afgaat. Wat doen mensen na een tijd?',
+          hint: 'Bedenk waar een mislukte test voor dient, en wie er iets mee moet doen.',
           options: [
             'Hij laat de pipeline te lang draaien',
             'Het team gaat rode meldingen negeren, ook bij echte fouten',
@@ -572,7 +572,7 @@ export default {
         },
         {
           q: 'Een team zegt dat het continuous integration doet. Welke beschrijving past echt bij die werkwijze?',
-          hint: 'Let op hoe vaak het werk samenkomt en wat er dan vanzelf gebeurt.',
+          hint: 'Vraag bij elke beschrijving hoe lang een fout onopgemerkt kan blijven.',
           options: [
             'Een server die de code bouwt zodra iemand daarom vraagt',
             'Aan het eind van de sprint de branches samenvoegen en testen',
@@ -702,7 +702,7 @@ export default {
       pre: [
         {
           q: 'Wat is het verschil tussen continuous delivery en continuous deployment?',
-          hint: 'Bij allebei staat de versie klaar. Vraag je af wie de laatste stap zet.',
+          hint: 'Allebei bouwen en testen ze op dezelfde manier. Zoek de ene stap waarin ze kunnen verschillen.',
           options: [
             'Het zijn twee namen voor dezelfde werkwijze',
             'Delivery gaat over hardware, deployment over software',
@@ -1066,7 +1066,7 @@ export default {
         },
         {
           q: 'Wat meet de doorlooptijd van een wijziging (change lead time) volgens DORA?',
-          hint: 'Zoek het beginpunt en het eindpunt. Het gaat om het deel van de weg dat het IT-team met code aflegt.',
+          hint: 'Vergelijk waar de klok start en stopt, en welke van die momenten een systeem kan vastleggen.',
           options: [
             'De tijd van het eerste idee tot de wijziging in productie draait',
             'De tijd van commit tot de wijziging in productie draait',
@@ -1316,7 +1316,7 @@ export default {
         },
         {
           q: 'Wat meet het herwerkpercentage (deployment rework rate), de meting die DORA in 2024 toevoegde?',
-          hint: 'Herwerk is iets opnieuw moeten doen. Wat moet er bij deploys opnieuw, en wat dwingt daartoe?',
+          hint: 'Neem het woord rework mee naar de fabriek: wat wordt overgedaan, en waarom? Kijk dan naar delivery.',
           options: [
             'Het aandeel code dat binnen een maand opnieuw is geschreven',
             'Het aandeel ongeplande deploys om een storing op te lossen',
@@ -1562,7 +1562,7 @@ export default {
         },
         {
           q: 'Een team rekent betrouwbaarheid mee als leveringsmeting. Wat zegt DORA nu zelf over betrouwbaarheid (reliability)?',
-          hint: 'Gaat betrouwbaarheid over het afleveren van wijzigingen, of over wat er daarna gebeurt als de dienst draait?',
+          hint: 'Vergelijk reliability met de andere metrics: wat moet er gebeuren voordat je elk kunt meten?',
           options: [
             'Dat het de belangrijkste van de leveringsmetingen is',
             'Dat het hetzelfde meet als de hersteltijd na een mislukte deploy',
@@ -1792,7 +1792,7 @@ export default {
         },
         {
           q: 'Een team automatiseert zijn tests en schrikt van de cijfers na drie maanden. Wat zegt de J-curve over wat je dan kunt verwachten?',
-          hint: 'Kijk naar de vorm van de letter J: waar begint de lijn en waar gaat hij eerst heen?',
+          hint: 'Drie maanden is maar één punt op een lijn. Vraag wat elke optie zegt over de maanden daarna.',
           options: [
             'De cijfers verbeteren direct en vlakken daarna af',
             'De cijfers dalen blijvend als je te veel tegelijk wilt',
@@ -2015,7 +2015,7 @@ export default {
         },
         {
           q: 'Wat is het doel van de acceptatieomgeving?',
-          hint: 'Accepteren is ja zeggen. Wie moet ja zeggen, en waarop moet die omgeving dan lijken?',
+          hint: 'Zet haar in de rij omgevingen: wat is er al gebeurd, en wat komt erna?',
           options: [
             'Gebruikers controleren op een kopie van productie of het klopt',
             'Ontwikkelaars proberen daar nieuwe ideeën uit',
@@ -2027,7 +2027,7 @@ export default {
         },
         {
           q: 'Wat is configuratie?',
-          hint: 'Denk aan wat per omgeving anders is, terwijl de software zelf gelijk blijft.',
+          hint: 'Vraag bij elke optie wie dat aanpast, en of de software zich daarna anders gedraagt.',
           options: [
             'De code van de software zelf',
             'Instellingen buiten de code, zoals database of printer',
@@ -2242,7 +2242,7 @@ export default {
         },
         {
           q: 'Wat is het verschil tussen een deploy en een release?',
-          hint: 'Twee momenten: het ene is werk van de techniek, het andere merkt de gebruiker. Welk is welk?',
+          hint: 'Kijk bij elk paar betekenissen of je het ene kunt doen zonder het andere.',
           options: [
             'Een release is installeren, een deploy is aanzetten voor gebruikers',
             'Ze betekenen hetzelfde, de afdeling kiest het woord',
@@ -2254,7 +2254,7 @@ export default {
         },
         {
           q: 'Wat doet een dark launch?',
-          hint: 'Dark betekent donker: iets gebeurt wel, maar voor wie is het te zien?',
+          hint: 'Kijk naar het woord dark, donker: vraag bij elke optie wie wat niet kan zien.',
           options: [
             'Nieuwe code draait op echte gegevens, zonder dat het resultaat zichtbaar is',
             'Nieuwe code wordt ’s nachts geïnstalleerd, als niemand in de fabriek werkt',
@@ -2483,7 +2483,7 @@ export default {
         },
         {
           q: 'Een team kiest voor blue-green deployment boven een rolling update. Wat is het grootste voordeel daarvan?',
-          hint: 'Er staan twee omgevingen naast elkaar. Wat kun je met de oude doen als de nieuwe tegenvalt?',
+          hint: 'Stel je de twee opstellingen voor, blauw en groen, en vergelijk dat met servers één voor één vervangen.',
           options: [
             'Je hebt maar één productieomgeving nodig',
             'De database hoeft niet mee te veranderen',
@@ -2702,7 +2702,7 @@ export default {
       recall: [
         {
           q: 'Na een mislukte update kiest een team tussen twee wegen. Wat is het verschil tussen rollback en roll forward?',
-          hint: 'Let op de twee Engelse woorden: back en forward. Welke kant ga je op?',
+          hint: 'Allebei beginnen ze bij een mislukte update. Vraag welke versie de gebruikers daarna draaien.',
           options: [
             'Rollback zet de vorige versie terug; roll forward maakt snel een nieuwe',
             'Rollback is voor servers, roll forward voor de database',
@@ -2956,7 +2956,7 @@ export default {
         },
         {
           q: 'Wat is in ITIL een probleem?',
-          hint: 'Een incident is de onderbreking zelf. Wat zit daar in ITIL achter?',
+          hint: 'ITIL legt incidenten en problems apart vast. Vraag je af waarom één dossier niet genoeg is.',
           options: [
             'Een incident dat langer dan een dag duurt',
             'De oorzaak, of mogelijke oorzaak, van incidenten',
@@ -2968,7 +2968,7 @@ export default {
         },
         {
           q: 'Wat is het doel bij een incident?',
-          hint: 'Denk aan iemand aan de lijn die nu niet kan werken. Wat heeft die het eerst nodig?',
+          hint: 'Vergelijk incidentmanagement met problemmanagement: welke vraag hoort bij welk?',
           options: [
             'De oorzaak vinden voordat je iets aanraakt',
             'Vastleggen wie de storing veroorzaakte',
@@ -3178,7 +3178,7 @@ export default {
         },
         {
           q: 'Wat is het verschil tussen responstijd en oplostijd?',
-          hint: 'Bel je een monteur, dan zijn er twee tijden die je wilt weten. Welke?',
+          hint: 'Neem de twee woorden letterlijk en vraag waar elk van de twee klokken op wacht.',
           options: [
             'Responstijd: hoe snel iemand begint; oplostijd: hoe snel het verholpen is',
             'Responstijd: hoe snel het verholpen is; oplostijd: hoe snel iemand begint',
@@ -3201,7 +3201,7 @@ export default {
         },
         {
           q: 'Wat is een watermeloen-SLA?',
-          hint: 'Denk aan de vrucht: welke kleur zie je buiten, en welke binnen?',
+          hint: 'De naam komt van hoe de vrucht eruitziet vóór en na het snijden. Vertaal dat naar een contract.',
           options: [
             'Een SLA waarin de prioriteit per seizoen wisselt',
             'Een SLA zonder boete als de leverancier faalt',
@@ -3417,12 +3417,12 @@ export default {
             'Sluiten, want de ongelezen waarschuwing maakte de schijf niet vol en is bijzaak',
           ],
           answer: 'Doorgaan, want de ongelezen waarschuwing hielp mee en vraagt ook een actie',
-          hint: 'Wat is er nodig om dezelfde storing een volgende keer te voorkomen?',
+          hint: 'Kijk wat elk van de twee bevindingen zou veranderen als je er iets mee doet.',
           why: 'Grote storingen hebben vaak meer dan één oorzaak die meehelpt. Alleen de schijf oplossen laat de volgende waarschuwing ongelezen.',
         },
         {
           q: 'Een team houdt een schuldvrije (blameless) post-mortem na een grote storing. Wat houdt dat in?',
-          hint: 'Het woord zegt wat er niet gezocht wordt. Wat zoek je dan wel?',
+          hint: 'Bedenk wat mensen je zouden vertellen als ze voor hun baan vreesden.',
           options: [
             'Niemand wordt ergens op aangesproken',
             'Je zoekt wat de fout mogelijk maakte, niet wie',
@@ -3445,7 +3445,7 @@ export default {
         },
         {
           q: 'Na een reeks post-mortems wil een manager weten waar het misgaat. Wat is meestal het zwakste punt?',
-          hint: 'De bespreking zelf lukt vaak wel. Kijk wat er in de weken erna gebeurt.',
+          hint: 'Vraag bij elke optie wat het team kwijt is als die klopt.',
           options: [
             'De tijdlijn, die zelden klopt',
             'De opvolging: acties zonder eigenaar en datum',
@@ -3674,7 +3674,7 @@ export default {
         },
         {
           q: 'Op het bord van een Lean-team hangt een A3. Wat voor document is dat?',
-          hint: 'De naam komt van het papierformaat. Wat zet Toyota op dat ene vel?',
+          hint: 'Lean-teams gebruiken het terwijl ze iets verbeteren. Welke opties kunnen daarbij helpen?',
           options: [
             'Een formulier voor het aanvragen van wijzigingen',
             'Een ITIL-certificaat op het derde niveau',

@@ -776,3 +776,14 @@ test('applyPart with cards: a poisoned stored again does not throw; a duplicate 
   const d = part(defaultState(), 'push', [{ id: `${L}#r0`, xp: 2 }, { id: `${L}#r0`, xp: 2 }, { id: `${L}#r0`, xp: 2 }]);
   assert.equal(d.xp, 2);
 });
+
+test('withEnglish: the article that keeps an English term off other words stays out of the note (pm.run minutes)', async () => {
+  const [nl, en] = await Promise.all([import('../src/content/courses/pm/run.nl.js'), import('../src/content/courses/pm/run.en.js')]).then((m) => m.map((x) => x.default));
+  const rhythm = (mod) => mod.lessons.find((l) => l.id === 'pm.run.rhythm').terms;
+  assert.ok(rhythm(en).some((x) => x.term === 'The minutes'), 'the English course keeps its name: plain "minutes" would open on times');
+  assert.equal(rhythm(withEnglish(nl, en)).find((x) => x.term === 'Notulen').en, 'minutes');
+  assert.ok(rhythm(en).some((x) => x.term === 'The minutes'), 'the English lesson is not changed');
+  const mod = (term, en2) => [{ lessons: [{ id: 'a', terms: [{ term }] }] }, { lessons: [{ id: 'a', terms: [{ term: en2 }] }] }];
+  assert.equal(withEnglish(...mod('Open Groep', 'The Open Group')).lessons[0].terms[0].en, 'The Open Group', 'a name keeps its article');
+  assert.equal(withEnglish(...mod('Minutes', 'The minutes')).lessons[0].terms[0].en, undefined, 'the same word needs no note');
+});

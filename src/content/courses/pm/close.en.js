@@ -261,7 +261,7 @@ export default {
       "pre": [
         {
           "q": "You plot the weekly scrap figures, the share of production that is thrown away, over time and draw a centre line through them. Why do many improvers choose the median rather than the average?",
-          "hint": "One odd week drags a mean off course. Which measure hardly suffers from that?",
+          "hint": "Write down five weekly figures, change one of them, and watch both centre lines.",
           "options": [
             "The median is the value that occurs most often, so it shows what an ordinary week looks like",
             "One extreme week barely moves the median, and half the points lie above it",
@@ -1475,7 +1475,7 @@ export default {
         },
         {
           "q": "You are finishing a project and the line must be able to check in a year how things were measured. Where do you keep the project archive?",
-          "hint": "Think of someone searching a year from now, after you have left. What can they reach?",
+          "hint": "Ask of each option who can still open it in a year, and what they would find there.",
           "options": [
             "In the project team’s mailboxes, because they hold what was discussed and decided along the way",
             "In one place at the client: charter, criteria, sign-off, definitions, data, final report",
@@ -1725,7 +1725,7 @@ export default {
         },
         {
           "q": "You stop a project in the middle of a changeover of four lines, after the steering group has decided so. Which end state of that changeover is a safe stopping point?",
-          "hint": "The line has to carry on tomorrow without the project. What must then be in order per line?",
+          "hint": "Picture the first shift after you have gone. What could confuse them in each state?",
           "options": [
             "Two lines on the new standard and two on the old one, with a plan for later",
             "The state at the last invoiced milestone, even if the lines differ from one another because of it",
@@ -2442,7 +2442,7 @@ export default {
         },
         {
           "q": "You start on your case-history page for the project. What goes on it?",
-          "hint": "Suppose you tell this to a new client in two years. Which four things do they want to hear?",
+          "hint": "Think about what a new client would ask you about an earlier job.",
           "options": [
             "Your hours, your invoices and the settlement with the client, per project",
             "The slides and analyses of the project as an appendix, in case someone wants them",
@@ -2710,7 +2710,7 @@ export default {
         },
         {
           "q": "Sales and planning disagree about the most important lesson, and the loudest voice often wins. What do you use dot voting for?",
-          "hint": "The loudest voice counts most now. How does everyone get equal weight?",
+          "hint": "Picture dot voting in the room: what does each person do, and what comes out?",
           "options": [
             "To measure how important the group finds the project and the team",
             "To let the group choose the themes, so the loudest voice does not decide what you tackle",
@@ -2722,7 +2722,7 @@ export default {
         },
         {
           "q": "For a short project you choose the 4Ls as the format for collecting data. Which four questions do you ask the group?",
-          "hint": "Two of the Ls are “liked” and “learned”. What could the other two be?",
+          "hint": "Each of the four L’s stands for its own word. Test every question in an option against one of them.",
           "options": [
             "What went well, what went wrong, what do we change and who does it",
             "What do you want to keep, stop, start and speed up",
@@ -2935,7 +2935,7 @@ export default {
       "recall": [
         {
           "q": "A firm starts with a full value stream map at every client. Which reaction from a consultant is double-loop learning?",
-          "hint": "Ask of each reaction: is the same work done better afterwards, or could different work come out of it?",
+          "hint": "The firm’s habit is in the first sentence. Check what each reaction does with that habit.",
           "options": [
             "Questioning whether a full value stream map is really needed for a small client with one line",
             "Making the value stream map faster by requesting the client’s data beforehand",
@@ -3381,7 +3381,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "After a planning project at a grid operator you agreed follow-ups at one, three and six months. After one month you check the KPI, the key number the project steered on, with the owner.\n\nIn month two you send the planning manager a short article on material reservations, because she mentioned it in the retro. At three months she says: “Planning runs now, but half of our delay is material.” You ask what she has already tried and whether it would help if you sketched an approach.\n\nShe says yes; a week later you send an outline of one A4. It becomes a project in the next quarter, with her as sponsor."
+            "text": "After a planning project at a grid operator you agreed follow-ups at one, three and six months. After one month you check the KPI, the key number the project steered by, with the owner.\n\nIn month two you send the planning manager a short article on material reservations, because she mentioned it in the retro. At three months she says: “Planning runs now, but half of our delay is material.” You ask what she has already tried and whether it would help if you sketched an approach.\n\nShe says yes; a week later you send an outline of one A4. It becomes a project in the next quarter, with her as sponsor."
           },
           "ask": [
             "r0",
@@ -3802,7 +3802,7 @@ export default {
       "pre": [
         {
           "q": "A client wants you to solve the problem and deliver a report; you want their own planners to manage it after you leave. Which approach does Schein call process consultation?",
-          "hint": "What happens the next time the problem returns and you are gone?",
+          "hint": "Schein sets this against the expert and the doctor. Compare the options with those two roles.",
           "options": [
             "You solve the problem and deliver a report with recommendations",
             "You stay present and lead the work yourself until the result is confirmed",

@@ -139,6 +139,7 @@ export default {
         },
         {
           q: 'A colleague asks why the grid uses alternating current when solar panels make direct current. What is the core of your answer?',
+          hint: 'Think about the long distance between a wind farm and your socket. What makes it possible to move much power with little loss?',
           options: [
             'A transformer can step AC voltage up and down',
             'AC is safer to touch than DC, so homes are wired for it',
@@ -176,6 +177,7 @@ export default {
         },
         {
           q: 'A neighbour says: “My heat pump uses 6 kW a year.” What is the best way to put that right?',
+          hint: 'Compare with a car: speed is one thing, the distance driven in a year another. Which is which here?',
           kind: 'best',
           options: [
             'Say it in amperes instead, because that is what the fuse sees',
@@ -342,6 +344,7 @@ export default {
         },
         {
           q: 'What does simultaneity describe?',
+          hint: 'A planner knows the peak of every single home. Why may he not just add them up for one cable?',
           options: [
             'How many homes in a street have solar panels on the roof',
             'How much of the maximum load occurs at the same moment',
@@ -364,6 +367,7 @@ export default {
         },
         {
           q: 'A resident complains that the solar inverter keeps switching off on sunny days. What is a likely cause?',
+          hint: 'On a sunny afternoon many roofs send power into the street at once. What does that change on the cable?',
           options: [
             'The voltage at the end of the LV cable rises above the limit',
             'The smart meter in the meter cupboard is broken and trips it',
@@ -1015,7 +1019,7 @@ export default {
             'They double, because the voltage doubles and so does the power',
           ],
           answer: 'They fall to about a quarter, because losses follow the current squared',
-          hint: 'Double the voltage halves the current, and losses go with the square of the current.',
+          hint: 'Work it in two steps: first what happens to the current for the same power, then how the heat in a cable follows the current.',
           why: 'Double the voltage halves the current, and the heat lost in a cable grows with the current squared, so the losses fall to about a quarter, not a half.',
         },
         {
@@ -1217,6 +1221,7 @@ export default {
         },
         {
           q: 'A technician opens the distribution substation in a residential street. What does he expect to find inside?',
+          hint: 'Follow the power: it arrives at medium voltage and must leave for the homes. What is needed for that, on each side?',
           options: ['A 150/10 kV transformer with its own high-voltage busbar', 'A small power plant that supplies the street itself', 'MV switchgear, a 10 kV/400 V transformer and LV fuses', 'A row of meters for the homes, without a transformer'],
           answer: 'MV switchgear, a 10 kV/400 V transformer and LV fuses',
           why: 'The distribution substation steps MV down to LV and spreads it over the street cables.',
@@ -1396,7 +1401,7 @@ export default {
           q: 'An energy supplier told TenneT that its customers will use 500 MWh together tomorrow. It turns out to be 560 MWh. What happens?',
           options: ['Nothing, because the frequency absorbs the difference by itself', 'The regional grid operator buys the difference and passes the cost on later', 'The supplier’s customers get less power that day', 'The supplier pays for the deviation: the imbalance price'],
           answer: 'The supplier pays for the deviation: the imbalance price',
-          hint: 'Whoever deviates from its own programme bears the cost of stepping in.',
+          hint: 'The grid must balance at every moment, so the extra 60 MWh comes from somewhere. Think about what an announced figure is worth.',
           why: 'A supplier is often the balance responsible party (BRP). Deviating from the programme is imbalance, and the BRP pays the imbalance price. The difference is absorbed, but with reserves that cost money, and the BRP pays for that.',
         },
         {
@@ -1715,7 +1720,7 @@ export default {
           ],
           simpler: [
             'Outages mostly come from the neighbourhood, not the national grid: an excavator hits a cable, an old joint between two cable pieces gives way, a fuse blows. It is a leak in the street pipe, not the main pipe. MV cables run between the substations, LV cables to the homes.',
-            'Just as you count delay in minutes for a train service, a grid operator counts outage minutes: how many minutes a customer is without power in a year, on average. Unplanned outages give about twenty minutes, with planned work on top. Grid operators steer on that.',
+            'Just as you count delay in minutes for a train service, a grid operator counts outage minutes: how many minutes a customer is without power in a year, on average. Unplanned outages give about twenty minutes, with planned work on top. Grid operators watch that figure closely.',
           ],
           ask: ['r2', 'r0'],
         },
@@ -2135,7 +2140,7 @@ export default {
             kind: 'faded',
             text: 'A distribution centre near Tilburg has a CTC of 1,200 kW. Its highest quarter-hour value over the past twelve months was 560 kW. The area is congested.\n\nIn two years the company wants to charge 30 electric vans, each at 22 kW. All vans together ask about 660 kW.',
             ask: 'What do you advise the company to do with its charging plans and its CTC?',
-            reveal: 'If all vans charge at once, the peak is the current 560 kW plus 660 kW, about 1,220 kW: just above the CTC. With smart charging at night, when the halls are quiet, it fits easily, so no higher CTC is needed.\n\nBut the company now uses less than half its CTC (560 of 1,200 kW). In a congested area the operator can then take part back under use it or lose it. So put the charging plans on paper now, with numbers and dates, so the capacity has a well-founded purpose.',
+            reveal: 'If all vans charge at once, the peak is today’s 560 kW plus 660 kW, about 1,220 kW: just above the CTC. With smart charging at night, when the halls are quiet, it fits easily, so no higher CTC is needed.\n\nBut the company now uses less than half its CTC (560 of 1,200 kW). In a congested area the operator can then take part back under use it or lose it. So put the charging plans on paper now, with numbers and dates, so the capacity has a well-founded purpose.',
           },
           why: [
             'Every customer who asks for generous room reserves room for a peak that may never come. In a full area room is scarce, so what you hold pushes someone else further back in the queue.',
@@ -2306,7 +2311,7 @@ export default {
           title: 'From yardstick to actual costs',
           teach: [
             'Until 2026 the ACM used yardstick competition: the operators were compared with each other, and their tariffs followed the sector’s average costs. Whoever worked cheaper than average kept the difference as profit. Whoever worked more expensively lost out.',
-            'From 2027 that changes. Under cost-based regulation an operator gets back its actual efficient costs, plus a return the ACM sets in advance. Each year the tariffs are corrected from estimates to actual costs.\n\nThe reason: steering on average costs left too little room for the investment the energy transition needs.',
+            'From 2027 that changes. Under cost-based regulation an operator gets back its actual efficient costs, plus a return the ACM sets in advance. Each year the tariffs are corrected from estimates to actual costs.\n\nThe reason: regulating by average costs left too little room for the investment the energy transition needs.',
           ],
           why: [
             'Without a real competitor, comparing with the others imitates that pressure: whoever spends less than the average keeps the difference.',
@@ -2314,7 +2319,7 @@ export default {
           ],
           simpler: [
             'Up to and including 2026 it was a contest for the lowest cost. The ACM compared the grid operators and tariffs followed the sector’s average costs. Whoever worked cheaper kept the difference as profit. Whoever was dearer lost out.',
-            'From 2027 it works like an expense claim: you get your real, efficient costs back plus a return fixed in advance. Each year tariffs are adjusted from estimate to actual. The reason: steering on averages left too little room for the investments the energy transition needs.',
+            'From 2027 it works like an expense claim: you get your real, efficient costs back plus a return fixed in advance. Each year tariffs are adjusted from estimate to actual. The reason: regulating by averages left too little room for the investments the energy transition needs.',
           ],
           ask: ['r1', 'c0'],
         },
@@ -2706,7 +2711,7 @@ export default {
           title: 'Overload now, shortage ahead',
           teach: [
             'Two words often get mixed up in conversation. Grid congestion in the strict sense is overload now: at peak moments the grid is asked for more than a cable or station can safely carry. Transport scarcity is an expectation: there may be room today, but the operator expects a shortfall soon.',
-            'How does it work that out? That future peak is the current peak, plus the capacity already promised to new customers (even if they are still building), plus natural growth at existing customers. Think of a restaurant: few guests tonight, but every table is already booked.\n\nWhat the news calls “grid congestion” is usually transport scarcity.',
+            'How does it work that out? That future peak is today’s peak, plus the capacity already promised to new customers (even if they are still building), plus natural growth at existing customers. Think of a restaurant: few guests tonight, but every table is already booked.\n\nWhat the news calls “grid congestion” is usually transport scarcity.',
           ],
           why: [
             'A grid has to be safe not only today but later too. Promised connections will use room and building takes years, so the grid operator looks at what is coming and not only at now.',
@@ -2714,7 +2719,7 @@ export default {
           ],
           simpler: [
             'Grid congestion is a jam that is there now. Transport scarcity is a hotel that is empty tonight but already fully booked: there is room today, but the grid operator expects a shortfall soon.',
-            'This is how the grid operator counts: the current peak, plus the capacity already promised to new customers, even if they are still building, plus the growth at existing customers. As with the hotel, the bookings count, not tonight’s guests. What the news calls grid congestion is usually transport scarcity.',
+            'This is how the grid operator counts: today’s peak, plus the capacity already promised to new customers, even if they are still building, plus the growth at existing customers. As with the hotel, the bookings count, not tonight’s guests. What the news calls grid congestion is usually transport scarcity.',
           ],
           ask: ['r0', 'r1'],
         },
@@ -2883,7 +2888,7 @@ export default {
       situation: {
         scene: 'You’re at Enexis in a conversation with an alderwoman. She points at the capacity map: “By your own measurements the station is only 80% loaded. Why is it red then?”',
         ask: 'How do you explain it, and what do you ask back?',
-        model: 'Red is about transport scarcity, not today’s load: the current peak plus what has already been promised to customers who are still building, plus growth. Those promises are commitments we have to keep. What I would ask back: which of the municipality’s projects matter most, and do they fall under social prioritisation? And is there power among the promises that is probably not going to be used?',
+        model: 'Red is about transport scarcity, not just today’s load: the peak we have now plus what has already been promised to customers who are still building, plus growth. Those promises are commitments we have to keep. What I would ask back: which of the municipality’s projects matter most, and do they fall under social prioritisation? And is there power among the promises that is probably not going to be used?',
         rubric: [
           'Explains the difference between load now and transport scarcity',
           'Names promises and growth as part of the future peak',

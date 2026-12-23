@@ -163,7 +163,7 @@ export default {
       id: 'b16',
       topic: 'scope',
       level: 3,
-      source: { lesson: 'pm.run.replan', quote: 'the budget the project manager steers on, and they manage it' },
+      source: { lesson: 'pm.run.replan', quote: 'the budget the project manager steers by, and they manage it' },
       q: 'Two late deliveries have cost 18 thousand euros from the contingency reserve. Who may decide on the use of that reserve in this project?',
       options: ['The sponsor, because reserves need a decision and a signature from above the project', 'The steering group, because the spending exceeds a tolerance', 'The project manager, because the reserve sits in their cost baseline', 'The team, because the late deliveries happened in their work packages, so they know the impact'],
       answer: 'The project manager, because the reserve sits in their cost baseline',
@@ -306,7 +306,7 @@ export default {
       q: 'A programme team of 15 people works as one group. You split it into three workstreams of 5 people. How many fewer communication channels are there within the groups than in the one team of 15?',
       options: ['30 channels', '75 channels', '95 channels', '105 channels'],
       answer: '75 channels',
-      hint: 'Use n × (n − 1) / 2, first for 15 people and then for 5.',
+      hint: 'Count the pairs before and after the split, and note how many groups there are after it.',
       why: '15 × 14 / 2 = 105; three workstreams of 5 have 3 × 10 = 30 together. That makes 105 − 30 = 75 fewer channels; contacts between the workstreams then run through the leads and the dependencies.',
     },
     {

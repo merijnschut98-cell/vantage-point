@@ -551,7 +551,7 @@ export default {
         },
         {
           q: 'Een manager wil in een verbeterproject elke week de uren van het team als werkpakket bijhouden om earned value te kunnen berekenen. Wat zeg je?',
-          hint: 'Earned value heeft alleen nodig wat af is. Wat kun je tellen zonder uren te schrijven?',
+          hint: 'Bedenk wat de berekening als invoer nodig heeft, en wat elk antwoord het team kost.',
           options: [
             'Doe het licht: tel opgeleverde werkpakketten, want uren zeggen weinig over wat af is',
             'Doe het zwaar: hoe meer uren je boekt, hoe preciezer de SPI wordt',
@@ -1083,7 +1083,7 @@ export default {
         },
         {
           q: 'Een afdeling vraagt een extra lijn in de pilot. Wat neem je op in de impactanalyse?',
-          hint: 'Een impact raakt meer dan de planning. Loop na wat een project allemaal belooft.',
+          hint: 'Bedenk wat de stuurgroep moet afwegen voordat ze ja kan zeggen.',
           options: ['De extra kosten en uren van het team, onderbouwd met een offerte', 'De gevolgen voor planning, budget, kwaliteit, risico’s en baten', 'De naam van de aanvrager, zijn motief en de datum van het verzoek', 'De lijst met eerdere wijzigingen en het besluit dat erover viel'],
           answer: 'De gevolgen voor planning, budget, kwaliteit, risico’s en baten',
           why: 'Een wijziging raakt meer dan geld; de beslisser moet het hele plaatje zien. Aanvrager, datum en eerdere wijzigingen horen in de log, niet in de impactanalyse.',
@@ -1590,7 +1590,7 @@ export default {
       recall: [
         {
           q: 'Na het weekoverleg schrijf je het verslag. Wat zet je erin?',
-          hint: 'Denk aan iemand die er niet bij was. Wat moet die na het overleg weten en kunnen doen?',
+          hint: 'Stel dat je de notulen een maand later leest. Welk deel zoek je dan op?',
           options: ['Wie wat zei, zodat later te herleiden is hoe het besluit viel', 'De slides en de cijfers die in het overleg zijn getoond', 'De besluiten en de acties, met een eigenaar en een datum erbij', 'De agenda van het volgende overleg met de voorbereiding per persoon'],
           answer: 'De besluiten en de acties, met een eigenaar en een datum erbij',
           why: 'Een kort verslag met besluiten en acties met eigenaar en datum wordt gelezen en uitgevoerd. Een volledig verslag van wie wat zei is te lang om te lezen.',
@@ -1609,7 +1609,7 @@ export default {
         },
         {
           q: 'Je start een project en wilt een stand-up bij het bord. Waar is zo’n overleg voor?',
-          hint: 'Je staat erbij, dus het duurt kort. Welke vragen passen in die tijd?',
+          hint: 'Stel je het team voor, staand bij het bord. Wat kunnen ze daar even snel regelen?',
           options: ['Binnen een kwartier checken wat af is, wat de volgende stap is en wat blokkeert', 'De planning voor de komende maanden uitgebreid bespreken met het hele projectteam', 'De sponsor informeren over de status en de gevraagde besluiten', 'De prioriteiten van het team herzien en de taken opnieuw verdelen'],
           answer: 'Binnen een kwartier checken wat af is, wat de volgende stap is en wat blokkeert',
           why: 'Kort en vaak, zodat blokkades binnen dagen boven komen in plaats van binnen weken. Planning en besluiten horen in het weekoverleg en de stuurgroep.',
@@ -2808,7 +2808,7 @@ export default {
         },
         {
           q: 'De productiemanager wil bij elke vertraging de directeur van de leverancier bellen. Je legt uit waarvoor de escalatiematrix dient. Welke uitleg is het best?',
-          hint: 'Matrix: een tabel met niveaus aan twee kanten. Wie praat er dan met wie, en wanneer ga je een rij omhoog?',
+          hint: 'Stel je het moment voor dat een vertraging gemeld wordt. Wie bij jullie hoort dat eerst?',
           options: ['De hoogste managers van beide bedrijven praten direct, zodat sneller besloten wordt', 'Het legt vast welke partij bij een boete de schuld krijgt, per niveau', 'Beide kanten escaleren tegelijk naar elkaars gelijke, na een afgesproken termijn', 'Het bepaalt hoe de boete wordt berekend en wanneer die ingaat'],
           answer: 'Beide kanten escaleren tegelijk naar elkaars gelijke, na een afgesproken termijn',
           why: 'De matrix legt vast wie op welk niveau met wie praat en wanneer het omhoog gaat, zodat beide kanten tegelijk en naar elkaars gelijke escaleren. Een directeur die een projectleider belt zet de verhoudingen scheef.',

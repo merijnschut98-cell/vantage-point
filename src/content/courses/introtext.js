@@ -233,7 +233,7 @@ export default {
   'pm.outside': {
     nl: ['Soms is de inhoud te technisch om zelf te beoordelen. Deze module laat zien wat je rol dan is, welke vragen een plan toetsen en hoe je op bewijs stuurt.',
       'Eerst Instelling: wat van je verwacht wordt. Dan Vragen stellen: de vragen die een plan toetsen. Daarna Werken met experts: begrijpen zonder het zelf te zijn. Tot slot Sturen en besluiten: kiezen op bewijs.'],
-    en: ['Sometimes the content is too technical to judge yourself. This module shows what your role is then, which questions test a plan and how to steer on evidence.',
+    en: ['Sometimes the content is too technical to judge yourself. This module shows what your role is then, which questions test a plan and how to steer by evidence.',
       'First Mindset: what is expected of you. Then Asking questions: the questions that test a plan. Next Working with experts: understanding without being one. Last Steering and deciding: choosing on evidence.'],
   },
   'pm.portfolio': {

@@ -282,6 +282,7 @@ export default {
         },
         {
           q: 'Wat geeft de stroomtabel naast een PFD je?',
+          hint: 'Let op de naam: een tabel per stroom. Gaat die over de onderdelen, over het bedienen of over wat er loopt?',
           options: [
             'De code en het type van elke afsluiter en elk instrument op de lijn',
             'Het ontwerpdebiet, de temperatuur, druk en samenstelling van elke stroom',
@@ -293,6 +294,7 @@ export default {
         },
         {
           q: 'Waarom hebben hygiëne-engineers in een voedingsbedrijf een hekel aan een dood leidingstuk?',
+          hint: 'Stel je een zijtakje voor dat nergens heen gaat. Wat gebeurt daar tijdens productie, en tijdens spoelen?',
           options: [
             'Het product stroomt er te snel doorheen en slijt het zijtakje',
             'Het laat de debietmeter erachter te hoog aanwijzen',
@@ -315,6 +317,7 @@ export default {
         },
         {
           q: 'Een Lean-collega laat een waardestroomkaart zien van een lijn waar het product veel wacht. Wat laat het processchema (PFD) zien dat die kaart niet laat zien?',
+          hint: 'De kaart gaat over tijd en wachten. Een PFD is van een procesengineer: wat staat daarop dat je niet met een stopwatch meet?',
           options: [
             'Hoe lang het product tussen twee stappen in voorraad staat',
             'Welke informatie tussen planning en productie heen en weer gaat',
@@ -847,6 +850,7 @@ export default {
         },
         {
           q: 'Een debietmeter toont 12 m³ per uur siroop. Het recept rekent in kilo’s per uur. Wat heb je nog nodig om het massadebiet te weten?',
+          hint: 'Je hebt liters en je wilt kilo’s. Welke eigenschap van de vloeistof verbindt die twee?',
           why: 'Massadebiet is volumedebiet maal dichtheid. Zonder de dichtheid blijft het een volume, en een recept rekent in kilo’s.',
           options: [
             'De druk in de leiding',
@@ -1008,6 +1012,7 @@ export default {
       recall: [
         {
           q: 'De sensor van een temperatuurkring zit ver achter de stoomklep in de leiding. Wat is de dode tijd van die kring?',
+          hint: 'Eerst gebeurt er op de meter niets, daarna beweegt hij. Welk stuk is de dode tijd, en waardoor ontstaat het hier?',
           why: 'Dode tijd is de vertraging voordat de meting iets ziet, hier de reistijd van het product tussen klep en sensor. De tijdconstante is iets anders: de tijd om 63% van de verandering te maken.',
           options: [
             'De tijd die de stoomklep nodig heeft om helemaal open te gaan',
@@ -1219,6 +1224,7 @@ export default {
         },
         {
           q: 'Een operator vraagt waarom je voorwaartskoppeling toevoegt aan een kring die al terugkoppeling heeft. Wat is het belangrijkste voordeel?',
+          hint: 'Terugkoppeling komt pas in actie als de meting afwijkt. Wat meet de extra regeling dat de kring nog niet meet?',
           options: [
             'Ze heeft geen model van het proces nodig, dus is ze eenvoudig in te stellen',
             'Ze maakt de terugkoppelkring overbodig, zodat die uit kan',
@@ -1989,6 +1995,7 @@ export default {
         },
         {
           q: 'Een lus hergebruikt reinigingswater en tapt daar een kleine spuistroom van af. Waarom is die spuistroom nodig?',
+          hint: 'Spuien is water weggooien. Vraag je af wat je daarmee uit de lus krijgt dat er anders niet uit kan.',
           options: [
             'Om het verlies aan reinigingswater in de lus op te vangen',
             'Om het water tussen twee reinigingen af te koelen',
@@ -2450,7 +2457,7 @@ export default {
         },
         {
           term: 'Fase',
-          def: 'Eén stap van een batchrecept, zoals doseren, opwarmen of overpompen (ISA-88-term).',
+          def: 'Eén stap van een batchrecept, zoals doseren, opwarmen of overpompen (ISA-88-term). Los daarvan betekent het ook een stadium, of de toestand van een stof, zoals vloeistof of damp.',
         },
       ],
     },
@@ -2760,6 +2767,7 @@ export default {
         },
         {
           q: 'Een batchvat staat vaak te wachten terwijl operators de grondstoffen afwegen. Wat verandert er als je voorafwegen invoert?',
+          hint: 'Teken de cyclus van het vat. Welke stappen hebben het vat echt nodig, en welke kunnen ernaast gebeuren?',
           options: [
             'Het maakt de weging nauwkeuriger, zodat de batch minder vaak wordt afgekeurd',
             'Het vervangt de labcontrole die een batch nodig heeft voor vrijgave',
@@ -2927,6 +2935,7 @@ export default {
       recall: [
         {
           q: 'Een batchfabriek heeft een menger, twee parallel werkende reactoren en een vuller. Eén reactor doet er per batch langer over dan elke andere eenheid, dus een collega noemt de reactoren de bottleneck. Wat check je eerst?',
+          hint: 'Een bottleneck bepaalt hoe vaak er een batch uit de lijn komt. Is het getal van je collega daarvoor het juiste, bij deze opstelling?',
           options: [
             'Of de reactoren de meeste storingen hebben in de batchrapporten',
             'Of beide reactoren samen per batch nog langer duren dan de andere stappen',
@@ -2949,6 +2958,7 @@ export default {
         },
         {
           q: 'Een manager wil weten hoeveel de fabriek echt kan halen voor een nieuwe order. Wat is de aangetoonde capaciteit?',
+          hint: 'Let op het woord aangetoond. Wat zou je de manager als bewijs op tafel kunnen leggen?',
           options: [
             'De capaciteit die op de typeplaatjes van de apparatuur staat',
             'De capaciteit waarvoor de fabriek ooit oorspronkelijk ontworpen en gebouwd is',
