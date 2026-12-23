@@ -9,25 +9,24 @@
     "offtopic": 1
   },
   "pm.itproject": {
-    "offtopic": 3
+    "offtopic": 2
   },
   "pm.lead": {
-    "offtopic": 6
+    "offtopic": 4
   },
   "pm.negotiate": {
     "offtopic": 2
   },
   "pm.outside": {
-    "offtopic": 8,
-    "absolute": 1
+    "offtopic": 5
   },
   "pm.perform": {
-    "offtopic": 8
+    "offtopic": 6
   },
   "pm.portfolio": {
-    "offtopic": 2
+    "offtopic": 1
   },
   "pm.stuck": {
-    "offtopic": 4
+    "offtopic": 3
   }
 }

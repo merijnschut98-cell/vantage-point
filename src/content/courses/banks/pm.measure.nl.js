@@ -110,30 +110,15 @@ export default {
       "why": "Je loopt eerst mee, tekent dan de kaart met de mensen die het werk doen en zet daarna de data onder elk vakje. De totalen komen als laatste, want het zijn sommen van die getallen."
     },
     {
-      "id": "b6",
-      "topic": "current",
-      "level": 2,
-      "source": {
-        "lesson": "pm.measure.map",
-        "quote": "Het aantal overdrachten, want elke overdracht is een kans om te wachten of iets kwijt te raken."
-      },
-      "kind": "all",
-      "q": "Welke getallen zet je onder elk vakje van de kaart? Kies alle juiste antwoorden.",
-      "options": [
-        "Bewerkingstijd",
-        "Wachttijd voor de volgende stap",
-        "Het aantal overdrachten",
-        "% compleet en juist",
-        "De streeftijd uit de procedure",
-        "De naam van de langzaamste medewerker bij de stap"
-      ],
-      "answers": [
-        "Bewerkingstijd",
-        "Wachttijd voor de volgende stap",
-        "Het aantal overdrachten",
-        "% compleet en juist"
-      ],
-      "why": "Onder elk vakje horen bewerkingstijd, wachttijd, de overdrachten en het %C&A. Een streeftijd laat zien hoe het hoort te lopen en een naam maakt van de kaart een oordeel over een persoon."
+      id: 'b6',
+      topic: 'current',
+      level: 2,
+      source: { lesson: 'pm.measure.map', quote: 'Het aantal overdrachten, want elke overdracht is een kans om te wachten of iets kwijt te raken.' },
+      kind: 'all',
+      q: 'Collega’s hebben bij het vakje ‘intake’ van de proceskaart briefjes geplakt. Welke laat je er als gegeven onder staan? Kies alle juiste antwoorden.',
+      options: ['“Hier werkt iemand zo’n twintig minuten aan één aanvraag”', '“Ligt gemiddeld twee dagen tot de planner hem oppakt”', '“Het dossier gaat hier drie keer naar een ander”', '“Van de tien komen er zeven bruikbaar bij de volgende stap”', '“Dit hoort volgens de werkinstructie binnen een dag klaar te zijn”', '“Sanne doet hier het langst over van iedereen”'],
+      answers: ['“Hier werkt iemand zo’n twintig minuten aan één aanvraag”', '“Ligt gemiddeld twee dagen tot de planner hem oppakt”', '“Het dossier gaat hier drie keer naar een ander”', '“Van de tien komen er zeven bruikbaar bij de volgende stap”'],
+      why: 'Onder elk vakje horen bewerkingstijd, wachttijd, de overdrachten en het %C&A. Een streeftijd laat zien hoe het hoort te lopen en een naam maakt van de kaart een oordeel over een persoon.',
     },
     {
       "id": "b7",
@@ -533,58 +518,31 @@ export default {
       "why": "Met beide versies in de getekende notitie kan niemand aan het eind zeggen dat de nulmeting is gladgestreken, en het besluit blijft zichtbaar. Weglaten of laten staan laat één partij winnen, en gladstrijken verbergt een feit."
     },
     {
-      "id": "b21",
-      "topic": "flow",
-      "level": 1,
-      "source": {
-        "lesson": "pm.measure.flowbasics",
-        "quote": "Throughput is het aantal items dat per periode klaar komt, zoals 30 aanvragen per week."
-      },
-      "kind": "gap",
-      "q": "Vul het ontbrekende woord in.",
-      "text": "Het aantal items dat per periode klaar komt, zoals per week, heet de ___.",
-      "accept": [
-        "throughput",
-        "doorvoer"
-      ],
-      "choices": [
-        "throughput",
-        "doorlooptijd",
-        "onderhanden werk",
-        "takttijd",
-        "bewerkingstijd"
-      ],
-      "why": "Throughput is wat er per periode klaar komt. Onderhanden werk is wat gestart is en nog niet klaar, en doorlooptijd is hoe lang een item duurt."
+      id: 'b21',
+      topic: 'flow',
+      level: 1,
+      source: { lesson: 'pm.measure.flowbasics', quote: 'Throughput is het aantal items dat per periode klaar komt, zoals 30 aanvragen per week.' },
+      kind: 'gap',
+      q: 'Vul het ontbrekende woord in.',
+      text: 'Twee teams zijn per aanvraag even lang bezig, maar het ene levert er veertig per week af en het andere vijfentwintig. Ze verschillen in ___.',
+      accept: ['throughput', 'doorvoer'],
+      choices: ['throughput', 'doorlooptijd', 'onderhanden werk', 'takttijd', 'bewerkingstijd'],
+      why: 'Throughput is wat er per periode klaar komt. Onderhanden werk is wat gestart is en nog niet klaar, en doorlooptijd is hoe lang een item duurt.',
     },
     {
-      "id": "b22",
-      "topic": "flow",
-      "level": 1,
-      "source": {
-        "lesson": "pm.measure.flowbasics",
-        "quote": "Doorlooptijd is de verstreken tijd vanaf het moment dat een item binnenkomt tot het vertrekt."
-      },
-      "kind": "match",
-      "q": "Koppel elke flowmaat aan wat hij zegt.",
-      "pairs": [
-        [
-          "Doorlooptijd",
-          "Verstreken tijd van binnenkomst tot vertrek, wachten inbegrepen"
-        ],
-        [
-          "Bewerkingstijd",
-          "De tijd dat iemand echt aan het item werkt"
-        ],
-        [
-          "Onderhanden werk",
-          "Items die gestart zijn en nog niet klaar"
-        ],
-        [
-          "First pass yield",
-          "Het aandeel dat een stap de eerste keer goed doorkomt"
-        ]
+      id: 'b22',
+      topic: 'flow',
+      level: 1,
+      source: { lesson: 'pm.measure.flowbasics', quote: 'Doorlooptijd is de verstreken tijd vanaf het moment dat een item binnenkomt tot het vertrekt.' },
+      kind: 'match',
+      q: 'Je luistert mee op een hypotheekafdeling. Koppel elke uitspraak aan de flowmaat die erin zit.',
+      pairs: [
+        ['“Aangevraagd op 2 mei, antwoord verstuurd op 30 mei”', 'Doorlooptijd'],
+        ['“Met zo’n dossier zit ik drie kwartier echt te werken”', 'Bewerkingstijd'],
+        ['“Er liggen er vanochtend 64 begonnen maar niet af”', 'Onderhanden werk'],
+        ['“Van elke tien kan ik er zes zo doorsturen, zonder iets na te vragen”', 'First pass yield'],
       ],
-      "why": "Doorlooptijd bevat het wachten en bewerkingstijd niet. Onderhanden werk telt de stapel en first pass yield telt hoeveel de eerste keer goed gaat."
+      why: 'Doorlooptijd is van binnenkomst tot vertrek, wachten inbegrepen; bewerkingstijd alleen het echte werk. Onderhanden werk telt de stapel en first pass yield telt hoeveel de eerste keer goed gaat.',
     },
     {
       "id": "b23",
@@ -742,28 +700,16 @@ export default {
       "why": "De controller beslist wat als besparing telt en tegen welk tarief vastgezet kapitaal wordt gewaardeerd, dus dat spreek je af vóór de nulmeting wordt bevroren. De andere vragen komen later of horen bij anderen."
     },
     {
-      "id": "b31",
-      "topic": "trust",
-      "level": 1,
-      "source": {
-        "lesson": "pm.measure.trust",
-        "quote": "Data kunnen liegen door hoe en wanneer mensen boeken; volg tien records terug naar wat echt gebeurde voordat je erop bouwt."
-      },
-      "kind": "gap",
-      "q": "Vul het ontbrekende woord in.",
-      "text": "De basiscontrole op data is om tien ___ terug te volgen naar wat er echt gebeurde.",
-      "accept": [
-        "records",
-        "items"
-      ],
-      "choices": [
-        "records",
-        "leveranciers",
-        "planners",
-        "systemen",
-        "klanten"
-      ],
-      "why": "Je neemt tien records uit de data en volgt ze terug naar de mensen of de documenten. Dat vertelt je meer dan een week data opschonen."
+      id: 'b31',
+      topic: 'trust',
+      level: 1,
+      source: { lesson: 'pm.measure.trust', quote: 'Data kunnen liegen door hoe en wanneer mensen boeken; volg tien records terug naar wat echt gebeurde voordat je erop bouwt.' },
+      kind: 'gap',
+      q: 'Vul het ontbrekende woord in.',
+      text: 'Een leidinggevende wil de wachttijden uit het systeem eerst een week laten opschonen. Jij stelt voor er tien ___ uit te pakken en bij de behandelaars na te vragen hoe het ging.',
+      accept: ['records', 'items'],
+      choices: ['records', 'leveranciers', 'planners', 'systemen', 'gemiddelden'],
+      why: 'Je neemt tien records uit de data en volgt ze terug naar de mensen of de documenten. Dat vertelt je meer dan een week data opschonen.',
     },
     {
       "id": "b32",

@@ -404,9 +404,9 @@ export default {
           "kind": "all",
           "options": [
             "The action list with what is really done",
-            "A hunch about the team you do not test yourself",
+            "A group talk with the whole team",
             "What you see at the place where the work happens",
-            "A status report that has not been checked",
+            "Your own feeling about what goes wrong",
             "What people tell you one-on-one"
           ],
           "answers": [
@@ -414,7 +414,7 @@ export default {
             "What you see at the place where the work happens",
             "What people tell you one-on-one"
           ],
-          "why": "Paper, the floor and conversations complement each other. A hunch or a report nobody checked is no source: it can be off without you noticing."
+          "why": "Paper, the floor and one-on-one talks complement each other. People say less in a group, and a feeling only convinces once there are facts beneath it."
         },
         {
           "q": "Match each source to what it shows.",
@@ -859,7 +859,7 @@ export default {
           "q": "Your review yields twenty findings. Why do you limit the recommendations to three to five?",
           "options": [
             "The report must fit on one page",
-            "The client wants it that way",
+            "The other findings are too uncertain",
             "A long list usually does not get done",
             "More recommendations make the project manager look bad"
           ],
@@ -1346,7 +1346,7 @@ export default {
         {
           "q": "Why ask the client “Who would you talk to about this?”",
           "options": [
-            "It quietly shifts the work over to them",
+            "It tells you whom to escalate to later on",
             "It is a way to gauge what they think of the plan",
             "It gives you time to keep thinking it over yourself",
             "They know the way, and it builds ownership"
@@ -2338,7 +2338,7 @@ export default {
             "“What do you need to show on Monday?”",
             "“Why didn’t you tell me about this earlier?”",
             "“Who else has a view on this?”",
-            "“Who came up with this?”"
+            "“How many people do you have for this?”"
           ],
           "answer": "“What do you need to show on Monday?”",
           "why": "Behind a deadline demand there is often a specific thing to show someone."
@@ -2346,7 +2346,7 @@ export default {
         {
           "q": "Where do trade-offs between time, scope and risk belong?",
           "options": [
-            "In a call with the angriest manager",
+            "With the manager who is hit the hardest",
             "Within the project team, where the knowledge is",
             "With the consultant, who has the overview",
             "In the steering group, with the sponsor"
@@ -3488,7 +3488,7 @@ export default {
           "options": [
             "Stopping the project",
             "Continuing the project on the original plan",
-            "Agreeing to work harder",
+            "A later end date under the same agreements",
             "Putting the decision off for a quarter"
           ],
           "answer": "Stopping the project",
@@ -3591,10 +3591,10 @@ export default {
         {
           "q": "In a reset conversation you also name your own part in the honest assessment. Why?",
           "options": [
-            "Your firm’s method prescribes it",
+            "The sponsor can then not hold it against you later",
             "It makes the rest of the assessment credible",
             "It protects the client from questions of blame",
-            "It makes the conversation a lot shorter"
+            "The conversation can then skip the other causes"
           ],
           "answer": "It makes the rest of the assessment credible",
           "why": "When you name your own mistakes, the sponsor trusts your view of the rest."

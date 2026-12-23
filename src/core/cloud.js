@@ -36,26 +36,71 @@ const rateLimited = (error) => error.status === 429 || /rate limit/i.test(error.
 // tests/vendor.test.js shows this on the real SDK.
 export async function authFetch(input, init) {
   const res = await fetch(input, init);
-  const refresh = String((input && input.url) || input).includes('/auth/v1/token?grant_type=refresh_token');
   const json = /json/i.test(res.headers.get('content-type') || '');
-  return refresh && !res.ok && (res.status >= 500 || res.status === 429 || !json) ? new Response(null, { status: 503 }) : res;
+  if (!(isRefresh(input) && !res.ok && (res.status >= 500 || res.status === 429 || !json))) return res;
+  const wait = retryAfter(res);
+  return new Response(null, { status: 503, headers: wait ? { 'retry-after': String(wait) } : {} });
 }
+
+// What passes without the user doing anything: no answer at all, a timeout, a
+// rate limit, a server that is broken. Also 401: on a device whose clock is
+// behind, the token has run out before the client knows, and is renewed later.
+// It never ends the session. Any other answer is a refusal.
+const passes = (status) => !status || status === 401 || status === 408 || status === 425 || status === 429 || status >= 500;
+
+// Seconds from a Retry-After header (a number or a date), or null. A rate limit
+// without one is a minute.
+function retryAfter(res) {
+  const v = String(res.headers.get('retry-after') || '').trim();
+  const secs = /^\d+$/.test(v) ? Number(v) : Math.ceil((Date.parse(v) - Date.now()) / 1000);
+  if (Number.isFinite(secs) && secs > 0) return Math.min(secs, 86400);
+  return res.status === 429 ? 60 : null;
+}
+
+const isRefresh = (input) => String((input && input.url) || input).includes('/auth/v1/token?grant_type=refresh_token');
 
 // expect: optional () => the address this device confirmed for sync. When it
 // is given, pull and push refuse a session for any other account.
 export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? `?retry=${attempt}` : ''}`), url = SUPABASE_URL, key = SUPABASE_KEY, expect } = {}) {
   let client = null;
   let attempt = 0;
+  // Until when the server asked to be left alone. The client retries a failed
+  // token refresh by itself within the attempt: during a wait those tries get
+  // their answer here and never leave the device.
+  const NONE = { from: 0, until: 0 };
+  let quiet = NONE;
+  let refreshQuiet = NONE;
+  // Seconds left; none when the clock was set back to before it was asked.
+  const left = (q) => (Date.now() >= q.from && Date.now() < q.until ? Math.ceil((q.until - Date.now()) / 1000) : 0);
+  const politeFetch = async (input, init) => {
+    if (isRefresh(input) && left(refreshQuiet)) return new Response(null, { status: 503 });
+    const res = await authFetch(input, init);
+    const wait = res.ok ? null : retryAfter(res);
+    if (wait) {
+      const asked = { from: Date.now(), until: Date.now() + wait * 1000 };
+      if (wait > left(quiet)) quiet = asked;
+      if (isRefresh(input)) refreshQuiet = asked;
+    }
+    return res;
+  };
+  const waited = () => (left(quiet) ? { wait: left(quiet) } : {});
+  // A failed table call, with whether trying again by itself makes sense.
+  const refusal = (name, error, status) => ({ ok: false, error: name, detail: error.message, passing: passes(status), ...waited() });
   const get = async () => {
     // A browser remembers a failed import; a retry asks for a fresh URL.
     if (!client) {
       let mod;
       try { mod = await load(attempt); } catch (e) { attempt += 1; throw e; }
-      client = mod.createClient(url, key, { auth: { persistSession: true, detectSessionInUrl: false, flowType: 'implicit' }, global: { fetch: authFetch } });
+      // db.retry off: the client would retry a read by itself, waiting inside the
+      // attempt for as long as a server says. The syncer decides when to try again.
+      client = mod.createClient(url, key, { auth: { persistSession: true, detectSessionInUrl: false, flowType: 'implicit' }, db: { retry: false }, global: { fetch: politeFetch } });
     }
     return client;
   };
   const user = async (c) => ((await c.auth.getSession()).data.session || {}).user || null;
+  // The sign-out that is still running. With a token that has run out and no answer the client goes on for 25 seconds,
+  // longer than the app waits, and at the end it removes whatever session is stored then.
+  let signingOut = null;
   const safely = async (fn) => {
     try { return await fn(); } catch (e) { return { ok: false, error: 'network', detail: String(e && e.message) }; }
   };
@@ -68,7 +113,7 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
     const u = (data.session || {}).user || null;
     // A refresh that failed for lack of network keeps the stored session, so
     // it is not a sign-out. The client repeats that answer for a minute.
-    if (!u && error && error.name === 'AuthRetryableFetchError') return { refused: { ok: false, error: 'network' } };
+    if (!u && error && error.name === 'AuthRetryableFetchError') return { refused: { ok: false, error: 'network', ...waited() } };
     if (!u) return { refused: { ok: false, error: 'auth' } };
     if (expect && !sameAccount(u.email, want)) return { refused: { ok: false, error: 'account', email: u.email } };
     return { u };
@@ -93,6 +138,8 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
       const token = cleanCode(code);
       if (!token) return { ok: false, error: 'code' };
       const c = await get();
+      // Or it would remove the session that this code gives. Never longer than 30 seconds: a request can hang.
+      if (signingOut) await Promise.race([signingOut, new Promise((r) => { setTimeout(r, 30000); })]);
       const { data, error } = await c.auth.verifyOtp({ email: addr, token, type: 'email' });
       if (error) return { ok: false, error: rateLimited(error) ? 'rate' : 'code', detail: error.message };
       const s = data && data.session;
@@ -108,8 +155,8 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
       const c = await get();
       const { u, refused } = await account(c, want);
       if (refused) return refused;
-      const { data, error } = await c.from('progress').select('state, updated_at').eq('user_id', u.id).maybeSingle();
-      if (error) return { ok: false, error: 'pull', detail: error.message };
+      const { data, error, status } = await c.from('progress').select('state, updated_at').eq('user_id', u.id).maybeSingle();
+      if (error) return refusal('pull', error, status);
       // rev: the row's updated_at, the exact string, for the write that follows.
       return { ok: true, state: data ? data.state : null, rev: revOf([data]) };
     }),
@@ -128,16 +175,19 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
       const write = typeof rev === 'string' && rev !== ''
         ? table.update({ state: row }).eq('user_id', u.id).eq('updated_at', rev)
         : table.insert({ user_id: u.id, state: row });
-      const { data, error } = await write.select('updated_at');
+      const { data, error, status } = await write.select('updated_at');
       // 23505: the row exists already, another device made it first.
-      if (error && error.code !== '23505') return { ok: false, error: 'push', detail: error.message };
+      if (error && error.code !== '23505') return refusal('push', error, status);
       // The row that was written comes back; no row back means nothing was written.
       const next = error ? null : revOf(data);
       return { ok: true, written: next !== null, rev: next };
     }),
     signOut: () => safely(async () => {
       const c = await get();
-      await c.auth.signOut({ scope: 'local' }); // other devices stay signed in
+      const leaving = c.auth.signOut({ scope: 'local' }); // other devices stay signed in
+      const over = () => { signingOut = null; };
+      signingOut = Promise.resolve(leaving).then(over, over);
+      await leaving;
       // The client reports a failed request but may have dropped the session all the same: look, do not guess.
       return (await user(c)) ? { ok: false, error: 'signout' } : { ok: true };
     }),

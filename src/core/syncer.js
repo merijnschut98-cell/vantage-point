@@ -7,14 +7,31 @@ const PUSH_DELAY = 3000;
 const WRITE_TRIES = 3;
 export const RESEND_SECONDS = 60;
 export const CODE_WINDOW_MS = 3600000;
+// The pauses before the next try after a failure that passes without the user; the last one repeats. Eight seconds
+// first: a phone that wakes up often has no usable network for a moment, and says nothing when it has. Then a minute:
+// the client keeps the answer of a failed token refresh for that long. At most a quarter of an hour: an app left open
+// through a long outage asks four times an hour and is still soon back in step.
+export const RETRY_SECONDS = [8, 60, 120, 240, 480, 900];
+// A server that asks to wait is obeyed, but never for longer than a day (a timer cannot run much past three weeks).
+const WAIT_MAX_MS = 86400000;
+// Who asked for a sync. The later one of the list wins when two share an attempt.
+const BY = ['auto', 'return', 'user'];
 
 // onAccount(email): the cloud refused a session for another account than the
 // confirmed one; nothing was read or written.
 // account(): whose progress is on the device. A sync that was under way when it changed stops there.
 // onStored(state): the row of that account now holds this state.
-export function createSyncer({ cloud, getState, setState, now = Date.now, schedule = setTimeout, cancel = clearTimeout, onAuthLost = () => {}, onAccount = () => {}, account = () => '', onStored = () => {} }) {
+// on(), visible(): a retry is planned and run only while sync is on and the app is on screen.
+// retry(): what a planned retry calls; it must end in syncNow({ by: 'auto' }) or in nothing.
+export function createSyncer({ cloud, getState, setState, now = Date.now, schedule = setTimeout, cancel = clearTimeout, onAuthLost = () => {}, onAccount = () => {}, account = () => '', onStored = () => {}, on = () => true, visible = () => true, retry }) {
   let running = null;
   let timer = null;
+  let timerFor = '';
+  // The last failure, when it passes by itself: whose, when, and not to be tried before `notBefore`.
+  let wanted = null;
+  let retryTimer = null;
+  // How many retries in a row have failed since the count last started.
+  let step = 0;
   // True only while the last sync succeeded and no new one has started: only
   // then is it safe to push without a pull first.
   let inStep = false;
@@ -23,8 +40,33 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
   let rev = null;
   const st = { lastSync: null, error: null };
 
+  const stopRetry = () => {
+    if (retryTimer !== null) cancel(retryTimer);
+    retryTimer = null;
+  };
+  const stopPush = () => {
+    if (timer) cancel(timer);
+    timer = null;
+  };
+  // Still to be obeyed. A clock that was set back to before the failure says nothing about the wait: then it is over.
+  const held = () => !!wanted && wanted.who === account() && now() >= wanted.at && now() < wanted.notBefore;
+  // Plans the retry from the moment of the failure, so planning it again does not push it back.
+  function arm() {
+    stopRetry();
+    if (running || !wanted || wanted.who !== account() || !on() || !visible()) return;
+    const pause = RETRY_SECONDS[Math.min(step, RETRY_SECONDS.length - 1)] * 1000;
+    const longest = Math.max(pause, wanted.notBefore - wanted.at);
+    const due = Math.max(wanted.at + pause, wanted.notBefore) - now();
+    retryTimer = schedule(fire, Math.max(0, Math.min(due, longest, WAIT_MAX_MS)));
+  }
+  let fire;
+
   const failed = (res) => {
     st.error = res.error;
+    const passes = res.passing === true || res.error === 'network';
+    const asked = Number.isFinite(res.wait) ? Math.max(0, res.wait * 1000) : 0;
+    wanted = passes ? { who: account(), at: now(), notBefore: now() + Math.min(asked, WAIT_MAX_MS) } : null;
+    if (!passes) step = 0;
     if (res.error === 'account') onAccount(res.email);
     return res;
   };
@@ -36,6 +78,7 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
   async function run() {
     const who = account();
     inStep = false;
+    wanted = null;
     let changed = false;
     // The write holds only if the row is still the one that was pulled. If it
     // is not, another device wrote: pull and merge again, at most twice more.
@@ -66,42 +109,65 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
       onStored(mine);
       st.lastSync = now();
       st.error = null;
+      step = 0;
       return { ok: true, changed };
     }
-    return { ...failed({ ok: false, error: 'push' }), changed };
+    failed({ ok: false, error: 'push', passing: true });
+    return { ok: false, error: 'push', changed };
   }
 
   // The sync asked for while another one was running, to start after it.
   let next = null;
+  let nextBy = 'auto';
 
-  return {
+  const api = {
     // One sync at a time; a second call waits for the running one. With
     // `fresh` (back in the app) it gets a sync that pulls after this call:
     // the running one may have pulled long ago, before the page was frozen.
-    syncNow({ fresh = false } = {}) {
+    // by: 'user' (a button, a sign-in), 'return' (back in the app or online)
+    // or 'auto' (a change on the device, a retry). The first two start the
+    // pauses again; the last two wait when the server asked for that.
+    syncNow({ fresh = false, by = 'user' } = {}) {
+      if (by !== 'auto') step = 0;
       if (!running) {
-        running = run().finally(() => { running = null; });
+        if (by !== 'user' && held()) {
+          arm();
+          return Promise.resolve({ ok: false, error: st.error, changed: false });
+        }
+        stopRetry();
+        running = run().finally(() => { running = null; arm(); });
         return running;
       }
       if (!fresh) return running;
       if (!next) {
         let changed = false;
+        nextBy = by;
         next = running
           .then((res) => { changed = !!res.changed; }, () => {})
-          .then(() => { next = null; return this.syncNow(); })
+          .then(() => { next = null; return this.syncNow({ by: nextBy }); })
           // what the first one brought in still needs drawing
           .then((res) => ({ ...res, changed: res.changed || changed }));
-      }
+      } else if (BY.indexOf(by) > BY.indexOf(nextBy)) nextBy = by;
       return next;
+    },
+    // After anything that may have switched sync off, changed whose progress
+    // this is, or hidden the app: what no longer applies is cancelled, and a
+    // retry that may run again is planned.
+    check() {
+      if (timer && (!on() || timerFor !== account())) stopPush();
+      if (wanted && wanted.who !== account()) { wanted = null; step = 0; stopRetry(); }
+      if (!on() || !visible()) stopRetry();
+      else if (retryTimer === null) arm();
     },
     // Something changed locally: sync soon. Always pull and merge first, so
     // a device that was away never rolls the cloud back.
     changed() {
-      if (timer) cancel(timer);
+      stopPush();
+      timerFor = account();
       timer = schedule(async () => {
         timer = null;
         // A sync that is running may have merged before this change.
-        await this.syncNow({ fresh: true });
+        await this.syncNow({ fresh: true, by: 'auto' });
       }, PUSH_DELAY);
     },
     // The app goes to the background: one last push, with no pull, so only
@@ -123,6 +189,16 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
     },
     status: () => ({ ...st }),
   };
+
+  fire = () => {
+    retryTimer = null;
+    // Asked again here: nobody may have said that sync went off or the app went away.
+    if (!wanted || wanted.who !== account() || !on() || !visible()) return;
+    if (held()) { arm(); return; }
+    step += 1; // if this one fails too, the next pause is longer
+    (retry || (() => api.syncNow({ by: 'auto' })))();
+  };
+  return api;
 }
 
 // What the page URL says after a login link: a session token, an error (an
@@ -305,7 +381,13 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
     const s = getState();
     const login = !!(s.settings.syncOn || s.settings.syncEmail);
     closing = true;
-    if (!write(freshState(s, email, now()))) { write(s); closing = false; return false; }
+    if (!write(freshState(s, email, now()))) {
+      write(s);
+      closing = false;
+      // Those two writes cancelled a push that was waiting.
+      if (s.settings.syncOn) syncer.changed?.();
+      return false;
+    }
     if (email === '' && login) await Promise.race([cloud.signOut(), wait(3000)]);
     await Promise.race([tidy(), wait(3000)]);
     restart();

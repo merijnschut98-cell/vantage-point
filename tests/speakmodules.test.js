@@ -1,7 +1,7 @@
 // Speaking as a course subject (design 2026-12-10-speaking-modules, 1.1 to 1.4).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MODULES, SUBJECTS, TRACKS, FIELDS, metaOf, lessonTotal, isComing } from '../src/content/courses/index.js';
+import { MODULES, ALL_SUBJECTS as SUBJECTS, TRACKS, FIELDS, metaOf, lessonTotal, isComing } from '../src/content/courses/index.js';
 import { DRILLS } from '../src/core/progress.js';
 import { DRILL_GROUPS, SPEAK_BANDS } from '../src/core/layout.js';
 import { DRILL_MODULE, GROUP_MODULE, drillsOf, drillModule, speakModuleModel, basicsBadge } from '../src/core/speakmodules.js';

@@ -1,6 +1,6 @@
 // The tour page ("What's inside"): what the app holds, counted from the data
 // itself so the numbers never go stale. Pure; the screen is src/ui/tour.js.
-import { MODULES, FIELDS, shownSubjects, isComing } from '../content/courses/index.js';
+import { MODULES, FIELDS, SUBJECT_BAR, shownSubjects, isComing } from '../content/courses/index.js';
 import { mapFor } from '../content/courses/maps/index.js';
 import { DRILLS } from './progress.js';
 
@@ -28,10 +28,10 @@ export function tourModel(manifest, modules = MODULES) {
       firstModule: first || null,
     };
   };
-  return [
-    { id: 'speak', modules: 0, lessons: 0, films: 0, drills: DRILLS.length, hasMap: false, firstModule: null },
-    course('eng'),
-    course('pm'),
-    ...(shownSubjects(modules).includes('perf') ? [course('perf')] : []),
-  ];
+  // Speaking, Engineering and Projects are always listed; a later subject once it has a module.
+  const listed = (id) => id === 'eng' || id === 'pm' || shownSubjects(modules).includes(id);
+  return SUBJECT_BAR.flatMap((id) => {
+    if (id === 'speak') return [{ id, modules: 0, lessons: 0, films: 0, drills: DRILLS.length, hasMap: false, firstModule: null }];
+    return listed(id) ? [course(id)] : [];
+  });
 }

@@ -1122,3 +1122,25 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | sync tries again by itself, real client browser test | sonnet | - | - | - | sync-retry 3dd9325c0, all checks green; opus review running |
 | 2026-12-23 | question checker repaired, four pm modules gone through | sonnet | - | - | - | lint-all 7dd52d546; findings 475 to 464; opus review running |
 | 2026-12-23 | review question checker and rewritten questions | opus | - | - | - | 3 important; 17 questions repaired; findings 464 to 440; fixes applied on lint-all |
+| 2026-12-23 | review sync retry | opus | - | - | - | 2 important, 8 minor; fixes applied on sync-retry, goes in after the security release |
+| 2026-12-23 | Reply exercise in lessons | sonnet | 38 | 101 min | 230k | sw-reply 7e0172c77; opus review running |
+| 2026-12-23 | practice tests: answers copied from lessons | sonnet | 55 | 28 min | 182k | 40 items rewritten, new validator rule; review waits |
+| 2026-12-23 | review four extra frames | opus | 30 | 50 min | 236k | 2 important; fixes applied on sw-frames |
+| 2026-12-23 | lesson part starts a drill and comes back | sonnet | - | - | - | sw-drill 10873075b, all checks green; opus review running |
+| 2026-12-23 | review Reply exercise | opus | - | 45 min | - | 3 important, 5 medium, 3 small; fixes applied on sw-reply |
+| 2026-12-23 | review rewritten practice-test questions | sonnet | 49 | 55 min | 143k | 15 important, fixes applied on bank-copies |
+| 2026-12-23 | strategy module proposal | fable | 78 | 9 min | 205k | proposal on dev, sources thin, review next |
+| 2026-12-23 | history module proposal (World) | fable | - | - | - | proposal on dev, review next |
+| 2026-12-23 | two pilot cases (pumps, changeover) | sonnet | 67 | 10 min | 283k | drafts on dev, blind review next |
+| 2026-12-23 | World Money, topic inflation (4 lessons) | sonnet | - | - | - | drafts on branch world-money, opus review running |
+| 2026-12-23 | World knowledge groundwork (subject list, old-client proof) | sonnet | - | ~20 min | - | on branch world-plumbing, 2863 pass, opus review running |
+| 2026-12-23 | blind review of the pilot cases | opus | - | - | - | 40 of 46 tiers equal; three commits, both approved |
+| 2026-12-23 | review strategy proposal | fable | - | - | - | topics recut, 21 model cards, sources corrected, 6 decisions became 3 |
+| 2026-12-23 | review Money, inflation (4 lessons) | opus | - | - | - | two factual errors, one-sided card fixed; pattern set |
+| 2026-12-23 | review history proposal | fable | - | - | - | framing fault out, facts on UN/NATO/Nobel sources, 4 decisions for Merijn |
+| 2026-12-23 | World Money, topic growth and work (4 lessons) | sonnet | - | - | - | draft on branch money-growth, review running |
+| 2026-12-23 | World Money, topic debt and the state (4 lessons) | sonnet | - | - | - | draft on branch money-debt, review running |
+| 2026-12-23 | hard cases core and validator | sonnet | - | - | - | branch cases-core 7e50b6acd, 2921 pass; opus review running |
+| 2026-12-23 | World Money, topic trade (4 lessons) | sonnet | - | - | - | draft on branch money-trade, review running |
+| 2026-12-23 | review app-size | opus | - | 58 min | - | safe, gain not shown; not merged |
+| 2026-12-23 | review World groundwork | opus | 43 | 21 min | 324k | ready, 16 of 16 mutations caught; merged for 792 |

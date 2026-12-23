@@ -14,7 +14,22 @@ export function seededRng(seed) {
 }
 
 // Structure frames for the frame drill (steps live in i18n and coach.js).
-export const FRAME_IDS = ['prep', 'star', 'wsn', 'psb', 'ppf', 'answer', 'story3'];
+export const BASIC_FRAMES = ['prep', 'star', 'wsn', 'psb', 'ppf', 'answer', 'story3'];
+export const FRAME_IDS = [...BASIC_FRAMES, 'scqa', 'compare', 'badnews', 'loaded'];
+
+// The frames after the basic seven join once he has had this many frame prompts. Counted from `seen`, which
+// syncs, only grows and is at hand wherever a prompt is made: his level and history play no part.
+export const NEW_FRAMES_AFTER = 5;
+const framesFor = (seen) => (Object.keys(seen).filter((k) => k.startsWith('frame:')).length >= NEW_FRAMES_AFTER ? FRAME_IDS : BASIC_FRAMES);
+
+// Two structures that can both be defended for the same prompt never stand next to each other in the pick step.
+const RIVALS = {
+  scqa: ['wsn', 'psb', 'ppf', 'answer', 'compare', 'badnews', 'loaded'],
+  compare: ['prep', 'answer'],
+  badnews: ['wsn', 'answer'],
+  loaded: ['prep', 'wsn', 'ppf', 'answer'],
+};
+export const rivals = (a, b) => (RIVALS[a] || []).includes(b) || (RIVALS[b] || []).includes(a);
 
 const pickOne = (arr, rng) => arr[Math.floor(rng() * arr.length)];
 
@@ -117,8 +132,9 @@ export function makePrompt(drill, content, rng, seen = {}) {
       return { id: u.seenId, drill, body: u.item.text, extra: { cues: [u.item.text], detail: u.item.detail }, seenIds: [u.seenId] };
     }
     case 'frame': {
-      const [f] = pickFresh(content.frames, 'frame', seen, rng);
-      const others = shuffle(FRAME_IDS.filter((x) => x !== f.item.frame), rng).slice(0, 2);
+      const open = framesFor(seen);
+      const [f] = pickFresh(content.frames.filter((p) => open.includes(p.frame)), 'frame', seen, rng);
+      const others = shuffle(open.filter((x) => x !== f.item.frame && !rivals(x, f.item.frame)), rng).slice(0, 2);
       return {
         id: f.seenId, drill, body: f.item.text,
         extra: { frame: f.item.frame, options: shuffle([f.item.frame, ...others], rng) }, seenIds: [f.seenId],

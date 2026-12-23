@@ -3235,9 +3235,9 @@ export default {
           q: 'A designer chooses EN AW-6082-T6 for a welded aluminium frame. What is true about the name and the welding? Select all that apply.',
           kind: 'all',
           options: [
-            'T6 means annealed and soft',
+            'T6 is the soft temper: annealed and cooled slowly',
             'It is a wrought alloy from the 6000 series with magnesium and silicon',
-            'AW stands for a casting alloy',
+            'AW stands for a casting alloy, poured into a mould',
             'T6 is the strong temper: solution treated and artificially aged',
             'Welding can strongly lower the strength next to the weld',
           ],

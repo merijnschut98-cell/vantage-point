@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { syncable } from '../src/core/sync.js';
 import { defaultState, MEDAL_TIERS } from '../src/core/storage.js';
-import { MODULES, SUBJECTS } from '../src/content/courses/index.js';
+import { MODULES, ALL_SUBJECTS as SUBJECTS } from '../src/content/courses/index.js';
 import { BADGES, FILMS_SEEN_CAP } from '../src/core/badges.js';
 import { VOICE_LOG_CAP, cleanVoiceLog } from '../src/core/voicelog.js';
 import { DRILLS } from '../src/core/progress.js';

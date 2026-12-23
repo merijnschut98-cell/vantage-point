@@ -1270,7 +1270,7 @@ export default {
             'The deviation is structural and the steering group chooses a new course after an exception report',
             'The project manager wants the colours in the report to turn green again',
             'The project has taken a new course that the steering group has approved',
-            'A supplier is a week late, but the team makes it up without a decision',
+            'A supplier is a week late, but the team makes it up without a decision by the steering group',
           ],
           answers: [
             'The deviation is structural and the steering group chooses a new course after an exception report',

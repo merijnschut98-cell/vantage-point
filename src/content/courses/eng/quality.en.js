@@ -157,14 +157,14 @@ export default {
           q: "A part measures outside the spec limits. Which decisions can follow? Select all that apply.",
           kind: "all",
           options: [
-            "Scrap it",
+            "Scrap the part",
             "Widen the lower limit on the drawing itself",
             "Rework it until it fits again",
             "Ship the part anyway without saying anything",
             "Use it as is, with a written deviation from the customer",
           ],
           answers: [
-            "Scrap it",
+            "Scrap the part",
             "Rework it until it fits again",
             "Use it as is, with a written deviation from the customer",
           ],
@@ -3483,7 +3483,7 @@ export default {
           kind: "all",
           options: [
             "Where and when the problem occurs",
-            "Who is to blame for it",
+            "Who is to blame for the problem",
             "What the problem is not, under equal circumstances",
             "Which action has already been chosen",
             "How many parts the problem affects",

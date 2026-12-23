@@ -287,7 +287,7 @@ export default {
         'Een planner wijst erop dat de voorgestelde cut-off-tijd botst met de laatste veerboot naar het depot op het eiland, en hij heeft gelijk',
         'De directeur vraagt dezelfde cijfers per weekdag, dan per klant, dan per chauffeur, terwijl de conclusie niet verandert',
         'De controller zegt dat de besparing te hoog is, omdat je overwerk tegen het volle tarief rekende, en ze heeft gelijk',
-        'Een planner vraagt of de nieuwe regel ook geldt voor spoedorders van de grootste klant',
+        'De directeur vraagt of de nieuwe regel ook geldt voor spoedorders van de grootste klant',
         'Als hij de data ziet, zegt de directeur: “Dat is een kwestie van houding. Als iedereen het wilde, waren de leveringen op tijd.”'
       ],
       answers: [
