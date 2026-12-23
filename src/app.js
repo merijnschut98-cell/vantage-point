@@ -42,6 +42,7 @@ import { homeSubject } from './core/today.js';
 import { renderLesson } from './ui/lesson.js';
 import { renderDue } from './ui/due.js';
 import { renderTest } from './ui/practicetest.js';
+import { renderPiece } from './ui/spokencheck.js';
 import { renderSituation } from './ui/situation.js';
 import { renderGlossary } from './ui/glossary.js';
 import { renderApply } from './ui/apply.js';
@@ -67,6 +68,7 @@ const SCREENS = {
   lesson: renderLesson,
   due: renderDue,
   test: renderTest,
+  piece: renderPiece,
   known: renderLevelCheck,
   situation: renderSituation,
   glossary: renderGlossary,

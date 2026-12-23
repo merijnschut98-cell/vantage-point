@@ -7,6 +7,7 @@ import { ico } from './icons.js';
 import { renderQuiz } from './quiz.js';
 import { guideSays } from './guide.js';
 import { celebration } from './flairui.js';
+import { goldSteps, storedMedal } from '../core/flair.js';
 import { progressBar } from './home.js';
 import { hasChart, withCharts } from '../core/chart.js';
 import { MODULES, topicsOf, loadBank, loadPictures, loadBlueprint, hasBank } from '../content/courses/index.js';
@@ -77,6 +78,15 @@ function bars(t, rows) {
     h('span', { class: 'mono small test-bar-count' }, t('testBarCount', correct, total)))));
 }
 
+// The line under a final test. A module with a spoken check may not say gold while the recording is missing.
+function goldLine(app, res, meta) {
+  const t = app.t;
+  if (!res.gold) return t('testGoldNeeds', GOLD_PCT);
+  const tier = storedMedal(app.state, meta.subject, meta.id);
+  if (tier === 'gold' || !goldSteps(app.state, meta).spoken) return t('testGoldReached');
+  return t(tier === 'silver' ? 'testGoldRecording' : 'testGoldRecordingLater');
+}
+
 // The result card (UI phase 3, F2): the score leads (one large figure with a thin bar that marks the
 // pass line), then the sentence and the count; Ken follows the result, never the goal: a miss shows
 // he sits, a pass celebrates. XP and the daily goal are quiet lines under him.
@@ -99,7 +109,7 @@ export function testResultCard(app, res, { meta, spec, subject }) {
     // The figure and the bar are hidden from screen readers; focus lands on the heading, and this line
     // reads the whole score after it ("3 van 12 goed (25%)").
     h('p', { class: 'result-count muted' }, h('span', { 'aria-hidden': 'true' }, t('testCount', res.correct, res.total)), h('span', { class: 'sr' }, t('testScore', res.correct, res.total, res.pct))),
-    spec.final ? h('p', { class: 'small' }, res.gold ? t('testGoldReached') : t('testGoldNeeds', GOLD_PCT)) : null,
+    spec.final ? h('p', { class: 'small' }, goldLine(app, res, meta)) : null,
     res.passed ? null : h('p', { class: 'small muted' }, t('testNeed', PASS_PCT)),
     res.passed && res.xp ? h('p', { class: 'xp-line xp-rise' }, `+${res.xp} XP`) : null,
     ...c.nodes.filter((n) => n !== c.goal),
@@ -172,7 +182,7 @@ export function renderTest(app, params, root) {
       spec.type === 'level' ? h('p', { class: 'look-back-intro muted small' }, t('lookBackIntro', t(`level_${spec.level}`))) : null,
       guideSays(app.state, { mood: 'idle', size: 48, line: t('guideTest') }),
       intro,
-      h('p', { class: 'small muted' }, spec.final ? t('testRulesFinal', PASS_PCT, GOLD_PCT) : t('testRules', PASS_PCT)),
+      h('p', { class: 'small muted' }, spec.final ? t(meta.spokenCheck ? 'testRulesFinalSpoken' : 'testRulesFinal', PASS_PCT, GOLD_PCT) : t('testRules', PASS_PCT)),
       h('p', { class: 'small muted' }, t('testMadeUp')),
       rec ? h('p', { class: 'small test-best' }, t('testBest', rec.best, rec.attempts)) : null),
     // replaceChildren is the DOM's own: a null child would print "null", so drop the absent AI box.

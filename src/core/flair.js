@@ -9,6 +9,7 @@ import { finalTestId, GOLD_PCT } from './testrules.js';
 import { settleParts } from './micro.js';
 import { kenMedalEarned } from './lookback.js';
 import { newBadges, hasKenMedal } from './badges.js';
+import { spokenRating, SPOKEN_GOLD } from './spoken.js';
 
 export { hasKenMedal };
 
@@ -25,7 +26,18 @@ const courseOf = (state, subject) => ((state && state.courses) || {})[subject] |
 // The tier the rules give a course module now, or null. Bronze: every level
 // passed. Silver: bronze and a perfect quiz on ceil(75%) of the levels. Gold:
 // silver and the final test (the Expert level test) at 90 percent or more (v18),
-// or a perfect module check (one done earlier still counts: nobody loses a medal).
+// or a perfect module check (one done earlier still counts: nobody loses a medal). A Speaking module with a set
+// piece (meta.spokenCheck) also needs a recording of it that he rates 4 or higher. A stored gold is never taken away.
+export function goldSteps(state, meta) {
+  const c = courseOf(state, meta.subject);
+  const check = (c.checks || {})[meta.id];
+  const final = (c.tests || {})[finalTestId(meta.id)];
+  return {
+    test: !((check && check.perfect) || (final && final.best >= GOLD_PCT)),
+    spoken: !!meta.spokenCheck && spokenRating(state, meta.id) < SPOKEN_GOLD,
+  };
+}
+
 export function medalFor(state, meta) {
   if (isRetiring(meta)) return null;
   const c = courseOf(state, meta.subject);
@@ -33,9 +45,8 @@ export function medalFor(state, meta) {
   if (!meta.lessons.length || unfinished(meta) || !meta.lessons.every((id) => lessons[id] && lessons[id].passed)) return null;
   const perfect = meta.lessons.filter((id) => lessons[id].perfect).length;
   if (perfect < Math.ceil(meta.lessons.length * SILVER_SHARE)) return 'bronze';
-  const check = (c.checks || {})[meta.id];
-  const final = (c.tests || {})[finalTestId(meta.id)];
-  return (check && check.perfect) || (final && final.best >= GOLD_PCT) ? 'gold' : 'silver';
+  const open = goldSteps(state, meta);
+  return open.test || open.spoken ? 'silver' : 'gold';
 }
 
 // The stored medal of a module (what the screens show), or null.

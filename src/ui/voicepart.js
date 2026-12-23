@@ -50,7 +50,8 @@ export const voiceTextNodes = (text) => parseVoiceText(text).map((p) => NODE[p.t
 
 // part: the lesson part ({id, voice:{kind, text?, lines?, seconds, measure, check, compare, baseline?}}).
 // Returns { el, cleanup, isDone() }. onChange runs whenever the part becomes done or stops being done.
-export function voicePart(app, { lessonId, part, onChange = () => {} }) {
+// piece: the module piece. Nothing of a take is kept, not even its numbers, and "Record again" starts afresh.
+export function voicePart(app, { lessonId, part, onChange = () => {}, piece = false }) {
   const t = app.t;
   const v = part.voice;
   let tier = captureTier(captureEnv());
@@ -201,7 +202,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
         // Compared with his own earlier take of this same part (the same text or task), never another one.
         const prior = v.compare === 'baseline' ? baselineTake(app.state) : v.compare === 'previous' ? lastTake(app.state, { kind: v.kind, lessonId, partId: part.id }) : null;
         result.previous = prior;
-        app.setState(addTake(app.state, { ts: Date.now(), lessonId, partId: part.id, kind: v.kind, lang: app.lang, stats: summarise(result), ...(v.baseline ? { baseline: true } : {}) }));
+        if (!piece) app.setState(addTake(app.state, { ts: Date.now(), lessonId, partId: part.id, kind: v.kind, lang: app.lang, stats: summarise(result), ...(v.baseline ? { baseline: true } : {}) }));
       } else { notice = t('voiceTooShort'); turn = 0; }
     } catch {
       if (disposed) return;
@@ -343,7 +344,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
         h('ul', { class: 'voice-facts' }, cmp.map((c) => h('li', {}, t(`voice_cmp_${c.key}_${c.change}`))))));
       else if (v.compare !== 'none') kids.push(h('p', { class: 'muted small' }, t('voiceFirstTake')));
       if (url) kids.push(h('audio', { class: 'voice-audio', controls: true, src: url, 'aria-label': t('voiceListen') }));
-      kids.push(h('button', { type: 'button', class: 'btn btn-ghost small', 'data-f': 'again', onclick: () => { analysis = null; if (reply) { if (speaking) { stopVoice(); settle(sayNo); } turn = 0; said = false; } dropUrl(); changed(); } }, t('voiceAgain')));
+      kids.push(h('button', { type: 'button', class: 'btn btn-ghost small', 'data-f': 'again', onclick: () => { analysis = null; if (reply) { if (speaking) { stopVoice(); settle(sayNo); } turn = 0; said = false; } if (piece) { said = false; for (const id of Object.keys(answers)) delete answers[id]; } dropUrl(); changed(); } }, t('voiceAgain')));
       // Too little voice to count (a quiet mic, a far phone): say so, and let him go on by saying it aloud.
       if (!voiceDone(analysis, said)) {
         kids.push(h('p', { class: 'notice', role: 'status' }, t('voiceTooQuiet')),

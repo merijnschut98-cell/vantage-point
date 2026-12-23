@@ -263,7 +263,7 @@ export const VOICE_CHECKS = ['calmPace', 'pauseAtMarks', 'pauseAtKey', 'fewFille
 export const VOICE_COMPARE = ['previous', 'baseline', 'none'];
 export const VOICE_SECONDS = [5, 120];
 
-export function checkVoice(v, w, errs) {
+export function checkVoice(v, w, errs, { maxChecks = 3 } = {}) {
   if (!v || typeof v !== 'object' || Array.isArray(v)) { errs.push(`${w}: voice must be an object`); return; }
   if (!VOICE_KINDS.includes(v.kind)) errs.push(`${w}: voice kind must be one of ${VOICE_KINDS.join(', ')}`);
   if ((v.kind === 'read' || v.kind === 'shadow') && !str(v.text)) errs.push(`${w}: a ${v.kind} voice part needs text`);
@@ -274,7 +274,7 @@ export function checkVoice(v, w, errs) {
   } else if ('lines' in v) errs.push(`${w}: only reply takes lines`);
   if (!(Number.isInteger(v.seconds) && v.seconds >= VOICE_SECONDS[0] && v.seconds <= VOICE_SECONDS[1])) errs.push(`${w}: voice seconds must be a whole number from ${VOICE_SECONDS[0]} to ${VOICE_SECONDS[1]}`);
   if (!Array.isArray(v.measure) || !v.measure.length || !v.measure.every((m) => VOICE_MEASURES.includes(m)) || !distinct(v.measure)) errs.push(`${w}: voice measure must list known measures (${VOICE_MEASURES.join(', ')})`);
-  if (!Array.isArray(v.check) || !v.check.length || v.check.length > 3 || !v.check.every((c) => VOICE_CHECKS.includes(c)) || !distinct(v.check)) errs.push(`${w}: voice check must list 1 to 3 known self-check items (${VOICE_CHECKS.join(', ')})`);
+  if (!Array.isArray(v.check) || !v.check.length || v.check.length > maxChecks || !v.check.every((c) => VOICE_CHECKS.includes(c)) || !distinct(v.check)) errs.push(`${w}: voice check must list 1 to ${maxChecks} known self-check items (${VOICE_CHECKS.join(', ')})`);
   if ('compare' in v && !VOICE_COMPARE.includes(v.compare)) errs.push(`${w}: voice compare must be one of ${VOICE_COMPARE.join(', ')}`);
   for (const k of Object.keys(v)) if (!['kind', 'text', 'lines', 'seconds', 'measure', 'check', 'compare', 'baseline'].includes(k)) errs.push(`${w}: unknown voice field ${k}`);
   if ('baseline' in v && v.baseline !== true) errs.push(`${w}: voice baseline must be true`);
@@ -306,6 +306,27 @@ export function checkVoiceModule(en, nl, meta) {
     const drills = (l) => JSON.stringify(l.parts.map((p) => (p.drill ? [p.drill.id, p.drill.promptId] : null)));
     if (drills(a) !== drills(b)) errs.push(`${id}: drill parts differ between en and nl (the part, the drill id and the promptId must match)`);
   }
+  return errs;
+}
+
+// The set piece of the spoken gold check (design 2026-12-23): a module with meta.spokenCheck has one in nl and en,
+// a task and a `free` voice block with 2 to 4 self-check items, the same in both; no other module has one.
+export function checkSetPiece(en, nl, meta) {
+  const errs = [];
+  for (const [lang, file] of [['en', en], ['nl', nl]]) {
+    const p = file && file.setPiece;
+    const at = `${lang} ${meta.id} setPiece`;
+    if (!meta.spokenCheck) { if (p) errs.push(`${at}: the module has no spokenCheck in the index`); continue; }
+    if (!p || typeof p !== 'object' || !str(p.task) || /[<>|]|\*\*/.test(p.task)) { errs.push(`${at}: needs a task in plain text`); continue; }
+    for (const k of Object.keys(p)) if (k !== 'task' && k !== 'voice') errs.push(`${at}: unknown field ${k}`);
+    checkVoice(p.voice, at, errs, { maxChecks: 4 });
+    const v = p.voice || {};
+    if (v.kind !== 'free' || (v.compare && v.compare !== 'none') || 'baseline' in v) errs.push(`${at}: the voice block is free, compares with nothing and is no baseline`);
+    if (Array.isArray(v.check) && v.check.length < 2) errs.push(`${at}: needs 2 to 4 self-check items`);
+  }
+  const a = en && en.setPiece;
+  const b = nl && nl.setPiece;
+  if (meta.spokenCheck && a && b && JSON.stringify(a.voice) !== JSON.stringify(b.voice)) errs.push(`${meta.id} setPiece: the voice block differs between en and nl`);
   return errs;
 }
 
@@ -803,6 +824,7 @@ export function validateModule(en, nl, meta, opts = {}) {
   if (topical) errs.push(...checkTopics(meta));
   errs.push(...checkIntro(meta));
   errs.push(...checkVoiceModule(en, nl, meta));
+  errs.push(...checkSetPiece(en, nl, meta));
   for (const id of Object.keys(meta.parts || {})) if (!meta.lessons.includes(id)) errs.push(`${meta.id}: parts lists ${id}, which is not a lesson of the module`);
   const tiers = tiersOf(meta);
   const byLang = { en, nl };

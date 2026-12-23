@@ -2928,4 +2928,9 @@ export default {
       ],
     },
   ],
+  // The set piece for gold: one recording of it that he rates himself (ui/spokencheck.js).
+  setPiece: {
+    task: 'Tell your team in about a minute what changes next week and what you need from them. Be quiet for a moment before your main point, let your sentences fall at the end and close with one clear request.',
+    voice: { kind: 'free', seconds: 75, measure: ['pauses', 'pace', 'pitch', 'endings'], check: ['pauseAtKey', 'fallEnd', 'calmPace'], compare: 'none' },
+  },
 };

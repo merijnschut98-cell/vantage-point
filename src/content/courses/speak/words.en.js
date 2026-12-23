@@ -2803,4 +2803,9 @@ export default {
       ],
     },
   ],
+  // The set piece for gold: one recording of it that he rates himself (ui/spokencheck.js).
+  setPiece: {
+    task: 'Give your team leader or your client an update of about a minute on something you are working on now. Start with your message, say only what the other person needs, and end with one clear request: what you need, from whom and by when.',
+    voice: { kind: 'free', seconds: 75, measure: ['pauses', 'pace', 'phrases'], check: ['coreFirst', 'noShrink', 'thenQuiet'], compare: 'none' },
+  },
 };
