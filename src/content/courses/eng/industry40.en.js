@@ -377,7 +377,7 @@ export default {
           "why": "OPC UA describes what each value means and secures the connection, which plain register reads do not."
         },
         {
-          hint: 'Think of a spinning wheel on film: too few frames and it seems to stand still. How many samples per wave do you need at least?',
+          hint: 'Picture a wheel on film: with too few frames it seems to stand still. How many samples per wave do you need?',
           "q": "You want to see vibration up to 1 kHz on a gearbox. What sampling rate do you need?",
           "options": [
             "About 1 sample per second",
