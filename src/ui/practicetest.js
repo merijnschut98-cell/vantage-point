@@ -173,6 +173,7 @@ export function renderTest(app, params, root) {
       guideSays(app.state, { mood: 'idle', size: 48, line: t('guideTest') }),
       intro,
       h('p', { class: 'small muted' }, spec.final ? t('testRulesFinal', PASS_PCT, GOLD_PCT) : t('testRules', PASS_PCT)),
+      h('p', { class: 'small muted' }, t('testMadeUp')),
       rec ? h('p', { class: 'small test-best' }, t('testBest', rec.best, rec.attempts)) : null),
     // replaceChildren is the DOM's own: a null child would print "null", so drop the absent AI box.
     ...[note, start, extraBox(), back()].filter(Boolean));
