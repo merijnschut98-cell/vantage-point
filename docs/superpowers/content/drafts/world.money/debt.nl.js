@@ -333,7 +333,7 @@ export default {
           id: 'price',
           title: 'Koers en rente',
           teach: [
-            'Een obligatie mag je doorverkopen, zoals een concertkaartje. De prijs op die markt heet de koers.\n\nStel dat een obligatie €100 aflost en €2 rente geeft. Wil de markt nu meer, dan zakt de koers, bijvoorbeeld naar €95. De koper krijgt dezelfde €2 plus €5 winst bij aflossen, dus zijn rendement stijgt. Koers omlaag betekent rente omhoog.',
+            'Een obligatie mag je doorverkopen, zoals een concertkaartje. De prijs op die markt heet de koers.\n\nStel dat een obligatie €100 aflost en €2 rente geeft. Wil de markt nu meer, dan zakt de koers, bijvoorbeeld naar €95. De koper krijgt dezelfde €2 plus €5 winst bij aflossen, dus zijn rendement stijgt. Koers omlaag betekent rendement omhoog; het nieuws noemt dat ‘de rente stijgt’.',
           ],
           why: ['De coupon ligt vast. Wil een nieuwe koper meer rendement, dan kan dat alleen door minder te betalen voor hetzelfde papier.'],
           simpler: ['Een kaartje met een vaste waarde wordt goedkoper doorverkocht als niemand erheen wil. Wie het dan koopt, heeft een beter koopje.'],
@@ -343,7 +343,7 @@ export default {
           id: 'spread',
           title: 'Waarom Italië meer betaalt',
           teach: [
-            'In 2025 betaalde Duitsland op tienjarig geld gemiddeld 2,6 procent, Nederland 2,8 en Italië 3,6. Het verschil met Duitsland heet de spread: een risicopremie.\n\nItalië had eind 2025 een schuld van 137 procent van het bbp, Duitsland 63. Italië gaf ook 3,8 procent van zijn bbp aan rente uit, tegen 1,1 voor Duitsland.\n\nSchuld is niet alles: Nederland heeft minder dan Duitsland en betaalde toch iets meer. Ook hoe makkelijk een lening te verhandelen is, telt mee.',
+            'In 2025 betaalde Duitsland op tienjarig geld gemiddeld 2,6 procent, Nederland 2,8 en Italië 3,6. Het verschil met Duitsland heet de spread, vaak gezien als risicopremie.\n\nItalië had eind 2025 een schuld van 137 procent van het bbp, Duitsland 63.\n\nSchuld is niet alles: Nederland heeft minder schuld dan Duitsland en betaalde toch iets meer. Onderzoek naar zulke verschillen vindt dat bijvoorbeeld ook meetelt hoe makkelijk een lening te verhandelen is.',
           ],
           why: ['Wie twijfelt of hij zijn geld terugziet, wil daar een vergoeding voor. Een hoge schuld en trage groei maken die twijfel groter.'],
           simpler: ['Aan een vriend met veel schulden leen je liever niet, of je wilt er iets extra voor terug. Zo kijkt een belegger naar een land.'],
@@ -353,7 +353,7 @@ export default {
           id: 'panic',
           title: 'Feiten of paniek',
           teach: [
-            'In 2011 liep de rente van Italië op tot gemiddeld 5,4 procent, die van Duitsland was 2,6. In Griekenland kwam het gemiddelde van 2012 boven de 22.\n\nHoe kwam dat? Sommige onderzoekers zien vooral de cijfers van een land, waar markten sinds de crisis strenger op letten. Anderen, zoals De Grauwe en Ji, vonden dat een groot deel van de sprong door paniek kwam.',
+            'In 2011 liep de rente van Italië op tot gemiddeld 5,4 procent, die van Duitsland was 2,6. In Griekenland kwam het gemiddelde van 2012 boven de 22.\n\nHoe kwam dat? Sommige onderzoekers zien vooral de cijfers van een land, waar markten sinds de crisis strenger op letten. Anderen, zoals De Grauwe en Ji, vonden dat een flink deel van de sprong door paniek kwam, en ook dat beleggers ineens wel op hoge schulden gingen letten.',
           ],
           why: ['Vragen beleggers meer rente uit angst, dan wordt de schuld duurder en de angst lijkt terecht. Zo kan een verwachting zichzelf waarmaken.'],
           simpler: ['Stel dat mensen denken dat een bank omvalt en massaal geld halen. Dan kan die bank omvallen, ook als ze eerst gezond was.'],
@@ -369,7 +369,7 @@ export default {
           id: 'ecb',
           title: 'De bank die kan ingrijpen',
           teach: [
-            'In juli 2012 zei de president van de ECB dat de bank binnen haar mandaat alles zou doen om de euro te bewaren. Daarna daalden de rentes weer.\n\nSinds 2022 heeft de ECB ook een instrument, TPI, om obligaties te kopen als de markt ongegrond onrustig wordt. Daar gelden voorwaarden voor, zoals houdbare overheidsfinanciën.',
+            'In juli 2012 zei de president van de ECB dat de bank binnen haar mandaat alles zou doen om de euro te bewaren. Daarna daalden de rentes weer.\n\nSinds 2022 heeft de ECB ook een instrument, TPI, om obligaties te kopen als de markt ongegrond onrustig wordt. Daar gelden voorwaarden voor, zoals houdbare overheidsfinanciën.\n\nNiet iedereen is daar gerust op. De Duitse centrale bank waarschuwde in 2015, toen de ECB grootschalig staatsobligaties ging kopen, dat zo’n koper de druk op regeringen kan verlagen om hun begroting op orde te brengen.',
           ],
           why: ['Een koper met veel geld die klaarstaat, haalt de angst weg dat niemand meer wil lenen. Soms is de dreiging al genoeg.'],
           simpler: ['Als een rijke oom belooft dat hij bij paniek bijspringt, wordt de rij bij de bank vanzelf korter, vaak zonder dat hij iets betaalt.'],
@@ -379,7 +379,7 @@ export default {
           id: 'rules',
           title: 'De Europese afspraken',
           teach: [
-            'De EU-landen spraken af: het tekort hoort niet boven 3 procent van het bbp, de schuld niet boven 60. Sinds 2024 krijgt elk land een plan van vier jaar, te verlengen tot zeven, dat de groei van de uitgaven begrenst, rente niet meegerekend. Boven 90 procent schuld moet die jaarlijks gemiddeld een punt dalen, tussen 60 en 90 een half punt.\n\nIn juli 2024 begon de Raad een tekortprocedure tegen zeven landen, waaronder Italië en Frankrijk.',
+            'De EU-landen spraken af: het tekort hoort niet boven 3 procent van het bbp, de schuld niet boven 60. Sinds 2024 krijgt een land daarvoor een meerjarenplan dat de groei van de uitgaven begrenst, rente niet meegerekend. Boven 90 procent moet de schuld gemiddeld een punt per jaar dalen.\n\nIn juli 2024 begon de Raad een tekortprocedure tegen zeven landen, waaronder Italië en Frankrijk.',
           ],
           why: ['Zeker met één munt raakt een probleem in het ene land ook de anderen. De afspraken proberen dat vooraf te beperken.'],
           simpler: ['In een flat met een gedeeld dak mag niemand zijn deel laten verrotten. Daarom zijn er regels over wat iedereen moet doen.'],
@@ -411,18 +411,18 @@ export default {
           why: 'De spread is de prijs van twijfel: hoe groter de kans op problemen, hoe meer vergoeding een belegger wil.',
         },
         {
-          q: 'In 2011 en 2012 stegen de rentes in Zuid-Europa plots sterk. Wat vonden De Grauwe en Ji?',
-          hint: 'Lees wat zij niet door de schuldcijfers konden verklaren.',
-          options: ['Het kwam door de oplopende schuld van die landen', 'De ECB had de rente in die landen zelf verhoogd', 'Een groot deel kwam door zichzelf versterkende angst', 'De cijfers klopten niet, dus rekenen had weinig zin'],
-          answer: 'Een groot deel kwam door zichzelf versterkende angst',
-          why: 'Zij zagen dat de schuldcijfers de sprong maar deels verklaarden. Andere onderzoekers leggen meer nadruk op de cijfers zelf.',
+          q: 'De rente van een land springt omhoog, terwijl de schuldcijfers maar een klein deel van die sprong verklaren. Waar zouden De Grauwe en Ji vooral naar kijken?',
+          hint: 'Wat kan er bij beleggers veranderen als de cijfers hetzelfde blijven?',
+          options: ['Naar de coupon op de oude leningen', 'Naar een aparte rente die de ECB daar rekent', 'Naar angst onder beleggers die zichzelf voedt', 'Naar de winst van de banken in dat land'],
+          answer: 'Naar angst onder beleggers die zichzelf voedt',
+          why: 'Zij vonden voor 2010 en 2011 dat de schuldcijfers de sprong maar deels verklaarden. Andere onderzoekers leggen meer nadruk op de cijfers zelf.',
         },
         {
-          q: 'De ECB kan obligaties opkopen als de markt ongegrond onrustig wordt. Wat hoort daar volgens de eigen afspraken bij?',
-          hint: 'Vraag je af of de hulp zonder eisen komt.',
-          options: ['Het land moet houdbare overheidsfinanciën hebben', 'Het beleid van het land doet er daarbij niet toe', 'De vier grootste eurolanden komen als eerste aan de beurt', 'De ECB leent het geld direct aan de regering zelf'],
-          answer: 'Het land moet houdbare overheidsfinanciën hebben',
-          why: 'TPI kent voorwaarden over beleid en schuld. De ECB koopt op de markt, niet rechtstreeks van regeringen.',
+          q: 'Welk land maakt volgens de opzet van TPI de meeste kans dat de ECB zijn obligaties koopt?',
+          hint: 'Weeg twee dingen: hoe de financiën ervoor staan en waarom de rente oploopt.',
+          options: ['Gezonde financiën, maar de rente schiet zonder duidelijke reden omhoog', 'Een oplopende schuld, waardoor beleggers om goede redenen meer rente vragen', 'De hoogste rente van de eurozone, wat daar ook de oorzaak van is', 'Een lege schatkist, waardoor de regering een directe ECB-lening vraagt'],
+          answer: 'Gezonde financiën, maar de rente schiet zonder duidelijke reden omhoog',
+          why: 'TPI is bedoeld tegen ongegronde onrust, voor landen met houdbare financiën. De ECB koopt op de markt en leent niet rechtstreeks aan regeringen.',
         },
         {
           q: 'Een land heeft een schuld van 110 procent van het bbp en wil zijn uitgaven snel verhogen. Wat speelt volgens de Europese afspraken van 2024?',
@@ -452,7 +452,7 @@ export default {
       situation: {
         scene: 'Een klant uit Italië zegt: “Wij betalen meer rente dan jullie, en dat ligt alleen aan de speculanten.”',
         ask: 'Geef in drie zinnen beide kanten van het verhaal.',
-        model: 'Daar zit iets in: onderzoek vond dat paniek in 2010 en 2011 een groot deel van de sprong verklaarde. Markten letten ook op de schuld en de groei, en die schuld is hoog. Hoe zwaar elk telt, daarover verschillen onderzoekers.',
+        model: 'Daar zit iets in: een studie vond dat paniek in 2010 en 2011 een flink deel van de sprong verklaarde. Markten letten ook op de schuld en de groei, en die schuld is hoog. Hoe zwaar elk telt, daarover verschillen onderzoekers.',
         rubric: ['Je erkent dat angst een rol kan spelen', 'Je noemt ook de cijfers van het land', 'Je doet geen uitspraak die je niet kunt onderbouwen'],
       },
       sayIt: 'Leg in dertig seconden uit waarom een lagere koers een hogere rente betekent.',
