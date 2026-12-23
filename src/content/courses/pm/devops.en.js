@@ -1792,7 +1792,7 @@ export default {
         },
         {
           q: 'A team automates its tests and is shocked by the numbers after three months. What does the J-curve say about what to expect?',
-          hint: 'Picture the team’s figures month by month while they are still learning the new tools.',
+          hint: 'Three months is just one point on a line. Ask what each option says about the months after it.',
           options: [
             'The numbers improve at once and then level off',
             'The numbers drop for good if you want too much at once',
@@ -2027,7 +2027,7 @@ export default {
         },
         {
           q: 'What is configuration?',
-          hint: 'You configure a new phone. Compare what you do then with the four options.',
+          hint: 'Ask for each option who would change it, and whether the software then behaves differently.',
           options: [
             'The code of the software itself',
             'Settings outside the code, such as database or printer',
@@ -2254,7 +2254,7 @@ export default {
         },
         {
           q: 'What does a dark launch do?',
-          hint: 'A dark launch is a way of testing. Ask what each option would teach the team.',
+          hint: 'Look at the word dark: for each option, ask who cannot see what.',
           options: [
             'New code runs on real data, without the result being visible',
             'New code is installed at night, when nobody in the factory is working',
@@ -3445,7 +3445,7 @@ export default {
         },
         {
           q: 'After a series of post-mortems a manager wants to know where it goes wrong. What is usually the weakest point?',
-          hint: 'Walk through a post-mortem from start to end and beyond. Where could its value leak away?',
+          hint: 'For each option, ask what the team would lose if it were true.',
           options: [
             'The timeline, which is rarely right',
             'The follow-up: actions without an owner and date',
@@ -3674,7 +3674,7 @@ export default {
         },
         {
           q: 'A Lean team has an A3 on its board. What kind of document is that?',
-          hint: 'Think of what a Lean team hangs on its board in order to work from it.',
+          hint: 'Lean teams use it while they improve something. Which options could help with that work?',
           options: [
             'A form for requesting changes',
             'An ITIL certificate at the third level',

@@ -153,7 +153,7 @@ export default {
       pre: [
         {
           q: 'Wie is in MSP, de Britse programmamethode, eindverantwoordelijk voor de baten van een programma?',
-          hint: 'Vraag wie van deze mensen nog om het resultaat geeft als het laatste project is afgesloten.',
+          hint: 'Vraag bij elke rol wat je die persoon kunt verwijten als de baten uitblijven.',
           options: ['De Senior Responsible Owner, een senior manager uit de business', 'De programmamanager, die het dagelijkse werk en de planning draait', 'De projectmanagers samen, per project voor zijn eigen deel ervan', 'Het programmabureau, dat de rapportages en cijfers verzamelt'],
           answer: 'De Senior Responsible Owner, een senior manager uit de business',
           why: 'MSP legt de eindverantwoordelijkheid bij één senior persoon uit de business, omdat baten pas ontstaan als de business anders gaat werken.',
@@ -256,7 +256,7 @@ export default {
         },
         {
           q: 'Wat beschrijft het doelbedrijfsmodel (vroeger de blauwdruk)?',
-          hint: 'De naam zegt operating model. Bedenk wat opereren voor een organisatie betekent.',
+          hint: 'De oude naam is blauwdruk. Vraag wat een bouwer aan elke optie zou hebben.',
           options: ['Hoe de business straks werkt: processen, mensen, systemen, data', 'De volgorde, data en mijlpalen van de projecten in het programma', 'Het budget per tranche en de managers die de onderdelen goedkeuren', 'De risico’s van het programma, met per risico een eigenaar en aanpak'],
           answer: 'Hoe de business straks werkt: processen, mensen, systemen, data',
           why: 'Het is het gedetailleerde beeld van de toekomst; het gat met vandaag bepaalt het programma.',
@@ -1712,7 +1712,7 @@ export default {
         },
         {
           q: 'Wat is het belangrijkste doel van een Gateway-review of gezondheidscheck?',
-          hint: 'Vraag je af wat het eigen rapport van het projectteam niet kan bieden.',
+          hint: 'Vraag bij elke optie of het projectteam dat net zo goed zelf kan doen.',
           options: ['De stuurgroep voor één belangrijk overleg vervangen', 'Beslissers een onafhankelijke blik geven vóór een sleutelbesluit', 'De facturen en uren van de leverancier tegen het contract controleren', 'De maandelijkse voortgangsrapportage van het programma opstellen'],
           answer: 'Beslissers een onafhankelijke blik geven vóór een sleutelbesluit',
           why: 'Het toetst gereedheid en vertrouwen van buitenaf, op het moment dat het ertoe doet.',
@@ -2023,7 +2023,7 @@ export default {
         },
         {
           q: 'Wat is een negatieve baat?',
-          hint: 'Denk aan iedereen die met een project te maken krijgt, niet alleen aan wie erom vroeg.',
+          hint: 'Neem de twee woorden uit de term apart en toets elke optie aan allebei.',
           options: ['Een nadeel van de verandering dat iemand voelt', 'Een baat die kleiner uitviel dan gepland', 'Een kostenpost van het project in de businesscase', 'Een baat die twee projecten tegelijk claimen'],
           answer: 'Een nadeel van de verandering dat iemand voelt',
           why: 'Negatieve baten zijn echte gevolgen voor mensen; er vroeg eigenaar van zijn vermindert weerstand.',

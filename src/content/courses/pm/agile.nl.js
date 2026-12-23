@@ -830,7 +830,7 @@ export default {
         },
         {
           q: 'Een maakbedrijf ontwikkelt producten volgens een stage-gate-proces en wil er software-iteraties in passen. Welke beschrijving past bij dat proces?',
-          hint: 'Het proces beschrijft de hele weg van idee tot product. Welke optie beschrijft die weg?',
+          hint: 'Het bedrijf werkte al zo voordat er software aan te pas kwam. Welke opties zijn dan nog zinvol?',
           options: [
             'Een sprint van vier weken met een vaste scope',
             'Een testaanpak die software in fases controleert',
@@ -1738,7 +1738,7 @@ export default {
         },
         {
           q: 'Een team spreekt over zijn “proxy Product Owner”. Welke omschrijving past daar het best bij?',
-          hint: 'Het team bedoelt het niet als compliment. Waar lopen ze tegenaan als ze een antwoord nodig hebben?',
+          hint: 'Kijk naar het woord proxy: namens wie handelt zo iemand, en hoe ver reikt dat?',
           options: [
             'Een tweede Product Owner die invalt in de vakanties',
             'Iemand zonder mandaat die elke beslissing moet navragen',
@@ -2433,7 +2433,7 @@ export default {
         },
         {
           q: 'Bij planning poker kiest de één 3 en de ander 13. Wat gebeurt er?',
-          hint: 'Een groot verschil betekent dat de twee iets anders voor zich zien. Wat is dan nuttig?',
+          hint: 'Vraag je af wat zo’n groot verschil zegt over hoe elk van de twee het werk ziet.',
           options: [
             'Je neemt het gemiddelde, 8, en gaat door',
             'De Product Owner beslist',

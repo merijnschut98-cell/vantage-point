@@ -153,7 +153,7 @@ export default {
       pre: [
         {
           q: 'In MSP, the British programme method, who is accountable for the programme delivering its benefits?',
-          hint: 'Ask which of these people still cares about the results once the last project has closed.',
+          hint: 'Ask for each role what you could blame that person for if the benefits never came.',
           options: ['The Senior Responsible Owner, a senior manager from the business', 'The programme manager, who runs the day-to-day work and the plan', 'The project managers jointly, per project for their own share of it', 'The programme office, which collects the reports and figures'],
           answer: 'The Senior Responsible Owner, a senior manager from the business',
           why: 'MSP puts accountability with one senior person from the business, because benefits only appear when the business changes how it works.',
@@ -256,7 +256,7 @@ export default {
         },
         {
           q: 'What does the target operating model (earlier called the blueprint) describe?',
-          hint: 'The name says operating model. Think about what operating means for an organisation.',
+          hint: 'The older name is blueprint. Ask what a builder could do with each option.',
           options: ['How the business will work afterwards: processes, people, systems, data', 'The order, dates and milestones of the projects, tranche by tranche', 'The budget per tranche and the managers who approve the parts', 'The risks of the programme, with an owner and a response per risk'],
           answer: 'How the business will work afterwards: processes, people, systems, data',
           why: 'It is the detailed picture of the future state; the gap with today defines the programme.',
@@ -1712,7 +1712,7 @@ export default {
         },
         {
           q: 'What is the main purpose of a gateway review or health check?',
-          hint: 'Ask what the project team’s own report cannot offer.',
+          hint: 'For each option, ask whether the project team could just as well do it itself.',
           options: ['To replace the steering group for one important meeting', 'To give decision makers an independent view before a key decision', 'To audit the supplier’s invoices and hours against the signed contract', 'To prepare the programme’s monthly progress report'],
           answer: 'To give decision makers an independent view before a key decision',
           why: 'It tests readiness and confidence from outside, at the moment it matters.',
@@ -2023,7 +2023,7 @@ export default {
         },
         {
           q: 'What is a dis-benefit?',
-          hint: 'Think of everyone a project touches, not only those who asked for it.',
+          hint: 'Take the word dis-benefit apart, and check each option against both halves.',
           options: ['A negative effect of the change that someone feels', 'A benefit that turned out smaller than planned', 'A cost line of the project in the business case', 'A benefit claimed by two projects at the same time'],
           answer: 'A negative effect of the change that someone feels',
           why: 'Dis-benefits are real consequences for people; owning them early reduces resistance.',

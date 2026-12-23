@@ -2722,7 +2722,7 @@ export default {
         },
         {
           "q": "For a short project you choose the 4Ls as the format for collecting data. Which four questions do you ask the group?",
-          "hint": "A set may start out right and still go astray. Check all four questions.",
+          "hint": "Each of the four L’s stands for its own word. Test every question in an option against one of them.",
           "options": [
             "What went well, what went wrong, what do we change and who does it",
             "What do you want to keep, stop, start and speed up",
@@ -2935,7 +2935,7 @@ export default {
       "recall": [
         {
           "q": "A firm starts with a full value stream map at every client. Which reaction from a consultant is double-loop learning?",
-          "hint": "Ask of each reaction what the consultant takes for granted.",
+          "hint": "The firm’s habit is in the first sentence. Check what each reaction does with that habit.",
           "options": [
             "Questioning whether a full value stream map is really needed for a small client with one line",
             "Making the value stream map faster by requesting the client’s data beforehand",

@@ -2722,7 +2722,7 @@ export default {
         },
         {
           "q": "Je kiest voor een kort project de 4L als format om gegevens te verzamelen. Welke vier vragen stel je de groep?",
-          "hint": "Een rijtje kan goed beginnen en toch afdwalen. Controleer alle vier de vragen.",
+          "hint": "Elke L staat voor een eigen woord. Leg bij elke optie iedere vraag naast zo’n woord.",
           "options": [
             "Wat ging goed, wat ging fout, wat veranderen we en wie doet dat",
             "Wat wil je houden, wat wil je stoppen, wat wil je beginnen en wat versnellen",
@@ -2935,7 +2935,7 @@ export default {
       "recall": [
         {
           "q": "Een bureau begint bij elke klant met een volledige waardestroomkaart. Welke reactie van een consultant is dubbele-lusleren?",
-          "hint": "Vraag bij elke reactie wat de consultant als vanzelfsprekend aanneemt.",
+          "hint": "De gewoonte van het bureau staat in de eerste zin. Kijk wat elke reactie met die gewoonte doet.",
           "options": [
             "Bevragen of een volledige waardestroomkaart bij een kleine klant met één lijn echt nodig is",
             "De waardestroomkaart sneller maken door vooraf de data van de klant op te vragen",

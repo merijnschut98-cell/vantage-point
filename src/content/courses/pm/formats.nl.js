@@ -382,7 +382,7 @@ export default {
         },
         {
           q: 'Het eind van je kick-off van 60 minuten komt in zicht. Welke vijf dingen moeten nu vastliggen?',
-          hint: 'Stel je voor dat het team de zaal uitloopt. Met welk lijstje kunnen ze beginnen, en welk vraagt nog weken?',
+          hint: 'Tel per lijstje hoeveel punten de mensen in de zaal zelf kunnen beslissen.',
           options: [
             'Een doelzin, de rollen, het overlegritme, de werkafspraken en de eerste drie acties',
             'Het projectplan, de planning, de begroting, de risicolijst en de eerste rapportage',
@@ -1448,7 +1448,7 @@ export default {
         },
         {
           q: 'Je brown-papersessie van drie uur loopt af en de huidige situatie hangt op de muur. Wat doe je als laatste, nog in de sessie zelf?',
-          hint: 'Vraag je af wat er nog fout kan zijn of kwijt kan raken, en wie dat nu nog kan rechtzetten.',
+          hint: 'Bedenk wat alleen nog kan zolang deze mensen in de zaal zijn.',
           options: [
             'De kaart van links naar rechts samen nog eens doorlopen en daarna fotograferen',
             'Meteen de gewenste situatie tekenen, terwijl iedereen er nog is',

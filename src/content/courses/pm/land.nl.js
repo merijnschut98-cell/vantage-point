@@ -303,7 +303,7 @@ export default {
         },
         {
           q: 'Een blad bij het station geeft de stappen in volgorde, maar nog geen tempo of voorraadregel. Welke drie elementen horen volgens het Lean Enterprise Institute samen bij standaardwerk?',
-          hint: 'Bedenk wat een operator nodig heeft zodat het werk elke dienst hetzelfde loopt.',
+          hint: 'De vraag zegt wat er op het blad staat en wat ontbreekt. Ga van die drie dingen uit.',
           options: [
             'Takttijd, werkvolgorde en standaard onderhanden werk',
             'Cyclustijd, werkinstructie en standaard onderhanden werk',
@@ -2034,7 +2034,7 @@ export default {
         },
         {
           q: 'Het team meldt een materiaalprobleem, maar er is geen afspraak over wanneer iets omhoog moet. Wat maakt een escalatieregel compleet?',
-          hint: 'Stel je het team voor een dag na de melding. Waardoor zou de regel nutteloos zijn?',
+          hint: 'Stel je een teamlid voor met een tekort aan de lijn. Wat heeft die persoon aan de regel nodig?',
           options: [
             'Een lijst met de managers per tier en hun plaatsvervangers bij afwezigheid',
             'Wanneer het omhoog gaat, en dat het antwoord terugkomt op het teambord',
@@ -2939,7 +2939,7 @@ export default {
         },
         {
           q: 'De directeur wil volgend kwartaal vanaf lijn 1 uitrollen, die sinds twee weken groene cijfers heeft. Wanneer is lijn 1 klaar als modellijn?',
-          hint: 'Anderen gaan kopiëren wat lijn 1 doet. Van welk kopieerwerk zou je spijt krijgen?',
+          hint: 'Anderen gaan kopiëren wat lijn 1 doet. Wat zou je liever niet gekopieerd zien?',
           options: [
             'Zodra de eerste goede weken voorbij zijn en de cijfers groen blijven',
             'Als de directie de resultaten in een presentatie heeft gezien',
@@ -2964,7 +2964,7 @@ export default {
         },
         {
           q: 'De directeur stelt voor een centrale afdeling te vragen de verbeteringen te verzamelen. Wat is volgens het Lean Enterprise Institute de kern van yokoten?',
-          hint: 'Het Japanse woord gaat over ideeën die reizen. Kijk in elke optie wie wat aan wie doorgeeft.',
+          hint: 'Vraag bij elke optie wie er daarna anders gaat werken.',
           options: [
             'Een centrale afdeling die verbeteringen goedkeurt en voorschrijft',
             'Een jaarlijkse wedstrijd waarin lijnen hun beste verbetering presenteren',

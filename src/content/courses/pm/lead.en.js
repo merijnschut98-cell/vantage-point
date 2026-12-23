@@ -622,7 +622,7 @@ export default {
       recall: [
         {
           q: 'You want two hours from a planner who does not work for you. In influence without authority, what is your “currency”?',
-          hint: 'Think of what the planner gets back for the two hours in each option.',
+          hint: 'For each option, ask why a planner with a full week would say yes.',
           options: [
             'The formal right to ask them, through your role in the project',
             'Something they value that you can offer',

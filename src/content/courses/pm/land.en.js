@@ -300,7 +300,7 @@ export default {
         },
         {
           q: 'A sheet at the station gives the steps in order, but no pace or stock rule yet. Which three elements belong together in standardised work, according to the Lean Enterprise Institute?',
-          hint: 'Think about what an operator needs so that the work runs the same every shift.',
+          hint: 'The question says what the sheet has and what it lacks. Start from those three things.',
           options: [
             'Takt time, work sequence and standard work-in-process',
             'Cycle time, work instruction and standard work-in-process',
@@ -2012,7 +2012,7 @@ export default {
         },
         {
           q: 'The team reports a material problem, but there is no agreement on when something must go up. What makes an escalation rule complete?',
-          hint: 'Picture the team a day after raising a problem. What would make the rule useless?',
+          hint: 'Picture a team member at the line with a shortage. What does that person need from the rule?',
           options: [
             'A list of the managers per tier and their deputies in case of absence',
             'When it goes up, and that the answer is on the team board the next day',
@@ -2944,7 +2944,7 @@ export default {
         },
         {
           q: 'The director proposes asking a central department to collect the improvements. According to the Lean Enterprise Institute, what is the core of yokoten?',
-          hint: 'The Japanese word is about ideas travelling. Check who passes what to whom in each option.',
+          hint: 'For each option, ask who ends up doing their work differently.',
           options: [
             'A central department that approves and prescribes improvements',
             'A yearly contest in which lines present their best improvement',

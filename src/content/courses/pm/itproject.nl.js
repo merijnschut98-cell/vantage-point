@@ -2302,7 +2302,7 @@ export default {
         },
         {
           q: 'Wat doe je bij de afstemming?',
-          hint: 'Denk aan wat erbij komt kijken als je je eigen administratie naast een bankafschrift legt.',
+          hint: 'Bedenk wat de business moet zien voordat ze de nieuwe data vertrouwt.',
           options: [
             'De data een tweede keer laden om zeker te weten dat alles is aangekomen',
             'De getallen in oud en nieuw vergelijken en elk verschil verklaren',
@@ -3468,7 +3468,7 @@ export default {
         },
         {
           q: 'Waarom train je in een trainingsomgeving en niet in het echte systeem?',
-          hint: 'Vraag je af wat een cursist na een les in het systeem achterlaat.',
+          hint: 'Stel je een training voor na de go-live, als het echte systeem draait. Welke redenen gelden dan nog?',
           options: [
             'Omdat het echte systeem te traag is als veel mensen tegelijk inloggen',
             'Zodat oefenorders nooit met echte mengen, op data die per sessie wordt teruggezet',

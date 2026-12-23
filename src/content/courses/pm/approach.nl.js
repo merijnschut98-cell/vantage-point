@@ -991,7 +991,7 @@ export default {
         },
         {
           q: 'Een kandidaat laat een certificaat zien. Wat weet je daarmee?',
-          hint: 'Vergelijk het met een rijbewijs. Wat heeft iemand gezien voordat hij het afgeeft?',
+          hint: 'Vraag bij elke bewering wat iemand had moeten zien om dat te kunnen zeggen.',
           options: [
             'Dat de projecten van de kandidaat vaker tot een goed einde komen dan andere',
             'Dat de kandidaat de methode goed met agile kan combineren',

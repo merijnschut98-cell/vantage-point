@@ -2165,7 +2165,7 @@ export default {
         },
         {
           "q": "What does rate integrity mean?",
-          "hint": "Think of what a client would conclude on hearing what another client pays you.",
+          "hint": "Suppose a client asks why you charge this rate. What could you answer under each option?",
           "options": [
             "Your rate is checked yearly by an independent auditor of your choice",
             "Your rate rises automatically with inflation in January, for your whole client base",

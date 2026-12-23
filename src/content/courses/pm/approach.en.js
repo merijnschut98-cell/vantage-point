@@ -987,7 +987,7 @@ export default {
         },
         {
           q: 'A candidate shows a certificate. What does that tell you?',
-          hint: 'Compare it with a driving licence. What has someone seen before handing it out?',
+          hint: 'For each claim, ask what someone would have had to watch before they could make it.',
           options: [
             'That the candidate’s projects succeed more often than those of others',
             'That the candidate can combine the method well with agile',

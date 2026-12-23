@@ -580,7 +580,7 @@ export default {
             kind: 'faded',
             text: 'At the end of a PI at Digitaal Net the committed objectives together had 90 points of value from the Business Owners. 70 points were achieved. Sanne works out 70 / 90 = 78%.\n\nThe two missed objectives both depended on the capacity API from the Interfaces team, which already proved too slow in the System Demo of iteration 2. In Inspect and Adapt Kees asks: “This is below 80%. Should the teams take on a smaller plan next PI?”',
             ask: 'What do you say, and what do you have the train do in the workshop?',
-            reveal: 'The number alone says little: 78% is just under the 80 to 100% counted as healthy, but two failed objectives with one cause is a signal. A smaller promise does not remove the cause. Use the workshop to find the root: why did the capacity API stay behind after the System Demo of iteration 2, and why did nobody escalate? Possible measures: plan the API earlier, give Interfaces more room, or discuss the dependency as a risk at PI Planning. Prevent the train from steering by the number instead of by the work.',
+            reveal: 'The number alone says little: 78% is just under the 80 to 100% counted as healthy, but two failed objectives with one cause is a signal. A smaller promise does not remove the cause. Use the workshop to find the root: why did the capacity API stay behind after the System Demo of iteration 2, and why did nobody escalate? Possible measures: plan the API earlier, give Interfaces more room, or discuss the dependency as a risk at PI Planning. Keep the train from chasing the number instead of doing the work.',
           },
           pictures: [
             {
@@ -1550,7 +1550,7 @@ export default {
           ],
           answer: 'Go on (persevere): the measurement supports the hypothesis',
           close: 'Run another MVP until the figure is far above the hypothesis',
-          why: 'The figure meets the hypothesis, so persevere. Another MVP costs time without changing the decision. Raising the hypothesis afterwards steers by the figure instead of by the work.',
+          why: 'The figure meets the hypothesis, so persevere. Another MVP costs time without changing the decision. Raising the hypothesis afterwards puts the figure ahead of the work.',
         },
         {
           q: 'There are nine epics in Analyzing, while the portfolio can carry out only three a year. Which measure helps best?',

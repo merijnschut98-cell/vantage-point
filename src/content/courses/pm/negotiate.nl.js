@@ -2165,7 +2165,7 @@ export default {
         },
         {
           "q": "Wat betekent tariefvastheid?",
-          "hint": "Bedenk wat een klant concludeert als hij hoort wat een andere klant jou betaalt.",
+          "hint": "Stel dat een klant vraagt waarom je dit tarief rekent. Wat kun je bij elke optie antwoorden?",
           "options": [
             "Je tarief wordt ieder jaar gecontroleerd door een onafhankelijke accountant naar keuze",
             "Je tarief stijgt in januari automatisch mee met de inflatie, voor al je klanten",

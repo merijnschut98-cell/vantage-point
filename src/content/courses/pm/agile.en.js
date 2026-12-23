@@ -830,7 +830,7 @@ export default {
         },
         {
           q: 'A manufacturer develops products with a stage-gate process and wants to fit software iterations into it. Which description fits that process?',
-          hint: 'The process covers the whole road from idea to product. Which option describes that road?',
+          hint: 'The company ran this process before any software came into it. Which options would still make sense then?',
           options: [
             'A four-week sprint with a fixed scope',
             'A test approach that checks software in stages',
@@ -1738,7 +1738,7 @@ export default {
         },
         {
           q: 'A team talks about its “proxy Product Owner”. Which description fits that best?',
-          hint: 'The team does not mean it as praise. What would they run into when they need an answer?',
+          hint: 'Look at the word proxy: on whose behalf does such a person act, and how far does that go?',
           options: [
             'A second Product Owner who stands in during holidays',
             'Someone without a mandate who must check every decision',
@@ -2433,7 +2433,7 @@ export default {
         },
         {
           q: 'In planning poker one person picks 3 and another 13. What happens?',
-          hint: 'A large gap means the two picture something different. What helps then?',
+          hint: 'Ask yourself what a gap that large says about how each of the two sees the work.',
           options: [
             'You take the average, 8, and move on',
             'The Product Owner decides',
@@ -2705,7 +2705,7 @@ export default {
             'With what percentage of certainty is this date given?',
             'When do we update the forecast?',
           ],
-          why: 'Credible means asking for the source, the certainty and the update. Padding a date without data or pushing people gives false certainty.',
+          why: 'Credible means asking for the source, the certainty and the update. Padding a date without data or singling out people gives false certainty.',
         },
       ],
       practice: [

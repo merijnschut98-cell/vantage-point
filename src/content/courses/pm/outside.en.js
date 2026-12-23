@@ -2615,7 +2615,7 @@ export default {
       "recall": [
         {
           "q": "An expert jumps between three projects all day. What is meant by context switching?",
-          "hint": "Context is what you need in your head for one task. What is being switched here?",
+          "hint": "Context is what you need in your head before you can work. Which options would make you build it up again?",
           "options": [
             "Changing suppliers halfway through a project",
             "Changing the project scope after the plan has been agreed with the sponsor",
@@ -3117,7 +3117,7 @@ export default {
       "recall": [
         {
           "q": "Why is percent complete a weak measure outside your field?",
-          "hint": "Think of a job you once called almost finished. What happened next?",
+          "hint": "Picture a supplier telling you a part is 70% done. What would you want to ask?",
           "options": [
             "It is too coarse to base a decision on",
             "A percentage says nothing about cost",

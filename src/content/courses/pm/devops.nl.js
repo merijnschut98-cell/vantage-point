@@ -1792,7 +1792,7 @@ export default {
         },
         {
           q: 'Een team automatiseert zijn tests en schrikt van de cijfers na drie maanden. Wat zegt de J-curve over wat je dan kunt verwachten?',
-          hint: 'Stel je de cijfers van het team maand na maand voor, terwijl ze het nieuwe gereedschap nog leren.',
+          hint: 'Drie maanden is maar één punt op een lijn. Vraag wat elke optie zegt over de maanden daarna.',
           options: [
             'De cijfers verbeteren direct en vlakken daarna af',
             'De cijfers dalen blijvend als je te veel tegelijk wilt',
@@ -2027,7 +2027,7 @@ export default {
         },
         {
           q: 'Wat is configuratie?',
-          hint: 'Je configureert een nieuwe telefoon. Vergelijk wat je dan doet met de vier opties.',
+          hint: 'Vraag bij elke optie wie dat aanpast, en of de software zich daarna anders gedraagt.',
           options: [
             'De code van de software zelf',
             'Instellingen buiten de code, zoals database of printer',
@@ -2254,7 +2254,7 @@ export default {
         },
         {
           q: 'Wat doet een dark launch?',
-          hint: 'Een dark launch is een manier van testen. Vraag wat het team van elke optie zou leren.',
+          hint: 'Kijk naar het woord dark, donker: vraag bij elke optie wie wat niet kan zien.',
           options: [
             'Nieuwe code draait op echte gegevens, zonder dat het resultaat zichtbaar is',
             'Nieuwe code wordt ’s nachts geïnstalleerd, als niemand in de fabriek werkt',
@@ -3445,7 +3445,7 @@ export default {
         },
         {
           q: 'Na een reeks post-mortems wil een manager weten waar het misgaat. Wat is meestal het zwakste punt?',
-          hint: 'Loop een post-mortem van begin tot eind en verder door. Waar kan de opbrengst weglekken?',
+          hint: 'Vraag bij elke optie wat het team kwijt is als die klopt.',
           options: [
             'De tijdlijn, die zelden klopt',
             'De opvolging: acties zonder eigenaar en datum',
@@ -3674,7 +3674,7 @@ export default {
         },
         {
           q: 'Op het bord van een Lean-team hangt een A3. Wat voor document is dat?',
-          hint: 'Denk aan wat een Lean-team op zijn bord hangt om ermee te werken.',
+          hint: 'Lean-teams gebruiken het terwijl ze iets verbeteren. Welke opties kunnen daarbij helpen?',
           options: [
             'Een formulier voor het aanvragen van wijzigingen',
             'Een ITIL-certificaat op het derde niveau',

@@ -2302,7 +2302,7 @@ export default {
         },
         {
           q: 'What do you do in reconciliation?',
-          hint: 'Think of what reconciling your own records with a bank statement involves.',
+          hint: 'Think about what the business needs to see before it trusts the new data.',
           options: [
             'Load the data a second time to be sure that it all arrived',
             'Compare the numbers in old and new and explain every difference',
@@ -3468,7 +3468,7 @@ export default {
         },
         {
           q: 'Why train in a training environment and not on the real system?',
-          hint: 'Ask what a learner leaves behind in a system after a lesson.',
+          hint: 'Picture a training after go-live, when the real system is running. Which reasons would still hold?',
           options: [
             'Because the real system is too slow when many people log in at once',
             'So practice orders never mix with real ones, on data reset each session',

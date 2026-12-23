@@ -2615,7 +2615,7 @@ export default {
       "recall": [
         {
           "q": "Een expert springt de hele dag tussen drie projecten. Wat wordt met contextwisseling bedoeld?",
-          "hint": "Context is wat je voor één taak in je hoofd moet hebben. Wat wordt hier gewisseld?",
+          "hint": "Context is wat je in je hoofd moet hebben voor je aan de slag kunt. Bij welke opties bouw je dat opnieuw op?",
           "options": [
             "Halverwege een project van leverancier wisselen",
             "De scope veranderen nadat de planning met de sponsor is afgesproken",
@@ -3117,7 +3117,7 @@ export default {
       "recall": [
         {
           "q": "Waarom is percentage gereed buiten je vak een zwakke maat?",
-          "hint": "Denk aan een klus die je ooit bijna klaar noemde. Wat gebeurde er daarna?",
+          "hint": "Stel dat een leverancier zegt dat een onderdeel voor 70% klaar is. Wat zou je dan willen vragen?",
           "options": [
             "Het is te grof om er een besluit op te baseren",
             "Een percentage zegt niets over de kosten",

@@ -382,7 +382,7 @@ export default {
         },
         {
           q: 'The end of your 60-minute kick-off is in sight. Which five things must now be settled?',
-          hint: 'Picture the team walking out of the room. Which list lets them start, and which needs weeks more?',
+          hint: 'Count for each list how many of its items the people in the room can settle themselves.',
           options: [
             'A goal sentence, the roles, the meeting rhythm, working agreements and the first three actions',
             'The project plan, the schedule, the budget, the risk list and the first report',
@@ -1448,7 +1448,7 @@ export default {
         },
         {
           q: 'Your three-hour brown paper session is ending and the as-is hangs on the wall. What do you do last, still in the session itself?',
-          hint: 'Ask what could still be wrong or get lost, and who can still put it right.',
+          hint: 'Think about what is only possible while these people are still in the room.',
           options: [
             'Walk through the map from left to right together once more and photograph it',
             'Draw the to-be straight away, while everyone is still there',

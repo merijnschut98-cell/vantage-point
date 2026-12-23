@@ -622,7 +622,7 @@ export default {
       recall: [
         {
           q: 'Je wilt twee uur van een planner die niet voor je werkt. Wat is bij invloed zonder macht je “valuta”?',
-          hint: 'Bedenk bij elke optie wat de planner voor die twee uur terugkrijgt.',
+          hint: 'Vraag bij elke optie waarom een planner met een volle week ja zou zeggen.',
           options: [
             'Het formele recht om hem iets te vragen, via je rol in het project',
             'Iets wat hij waardeert en wat jij kunt bieden',

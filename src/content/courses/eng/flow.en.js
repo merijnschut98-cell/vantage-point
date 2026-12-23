@@ -757,7 +757,7 @@ export default {
           id: 'shift',
           title: 'The bottleneck moves',
           teach: [
-            'Bottlenecks move. Fix one and the second slowest takes over. A different product mix can also move it, because some products take much longer on one machine than on another.\n\nExperts differ on the remedy: Theory of Constraints says schedule around that one bottleneck; lean (the Toyota way of removing waste) says make the flow even. Either way: find it first. Ask the shift leader: “Which machine must never stand still?”',
+            'Bottlenecks move. Fix one and the second slowest takes over. A different product mix can also move it, because some products take much longer on one machine than on another.\n\nExperts differ on the remedy: Theory of Constraints says run everything at the pace of that one bottleneck; lean (the Toyota way of removing waste) says make the flow even. Either way: find it first. Ask the shift leader: “Which machine must never stand still?”',
           ],
           why: [
             'Remove the narrowest step and the next narrowest becomes the new limit. Output only rises up to the pace of that new step, and with a different mix the limit can sit somewhere else again.',
