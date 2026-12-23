@@ -35,3 +35,7 @@
 ## Not checked
 
 A real phone: real speech recognition, a phone call during a drill, the phone's own voice in the reply exercise, and a screen reader.
+
+## Checks
+
+`npm test` 3020 passed, 0 failed, 2 skipped; `validate.js`, the question lint for this module and `shellcheck.sh` clean; `e2e/voice.mjs` green. `e2e/micro.mjs`: the first complete run, next to `npm test`, failed on one check outside this module ("a mouse drag on the video does not page", film card at 390 px). That section then passed four times on its own, and a second complete run was green (44 lines). The cause was not traced; the pager itself is not changed on this branch.
