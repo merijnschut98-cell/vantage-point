@@ -328,11 +328,11 @@ export default {
       title: 'When the chain breaks',
       pre: [
         {
-          q: 'Take a guess: the OECD modelled what happens if countries make much more themselves. What did that do to how well economies withstand shocks?',
-          hint: 'If you buy less from others, you also have fewer other addresses.',
-          options: ['It did not improve, and often even got worse', 'It improved a lot, as the chain can then not be hit', 'It improved a little, mainly in small countries', 'The economy reacted to shocks as it had before'],
-          answer: 'It did not improve, and often even got worse',
-          why: 'In the model, making more at home was not sturdier. In more than half of the economies GDP even swung more when shocks hit. It is a model, not a measurement.',
+          q: 'Take a guess: the OECD ran a model in which all countries make much more themselves. How sturdy were the economies in that model when shocks hit?',
+          hint: 'A shock can start far away, but also at home.',
+          options: ['No sturdier, and often even a bit shakier', 'Much sturdier, as the chain can then not be hit', 'A little sturdier, mainly in small countries', 'Sturdier, as long as allies keep on delivering'],
+          answer: 'No sturdier, and often even a bit shakier',
+          why: 'In the model it made little difference, and in more than half of the economies GDP even swung more when shocks hit. It is the outcome of a model, not something measured.',
         },
       ],
       parts: [
@@ -360,7 +360,7 @@ export default {
           id: 'kraljic',
           title: 'What deserves insurance',
           teach: [
-            'Not every part asks for the same. In 1983 Peter Kraljic proposed sorting purchases on two axes: how much it means for your profit and how big the supply risk is.\n\nHigh on both: strategic, plan together with the supplier. Only risk high: bottleneck, stock and certainty. Only profit: leverage, negotiate. Both low: routine, just keep it simple.',
+            'Not every part asks for the same. In 1983 Peter Kraljic proposed sorting purchases on two axes: how much it means for your profit and how big the supply risk is.\n\nHigh on both: strategic, plan together with the supplier. Only the risk high: bottleneck, make sure of supply. Only the profit high: leverage, negotiate. Both low: routine, keep it simple.',
           ],
           why: ['A cheap part with a single supplier can do more damage than an expensive part you can buy anywhere.'],
           simpler: ['Two questions per part: does it matter much for the money, and could I easily lose it? The answer to both sets how much attention it gets.'],
@@ -370,10 +370,10 @@ export default {
           id: 'reshore',
           title: 'Bring back or spread',
           teach: [
-            'Supporters of more home production say you do not want to depend on one faraway country for things you need. That is why the EU wants, with the Chips Act, to grow its own chip production and depend less.\n\nThe OECD modelled the other end in 2025: bringing chains home cost over 18 percent of trade and over 5 percent of GDP, without clearly more resilience.',
+            'Supporters of more home production say you do not want to depend on one faraway country for things you need. That is why the EU wants, with the Chips Act, to grow its own chip production and depend less.\n\nIn 2025 the OECD ran a model in which all countries do that, for all imports. In it trade would shrink by over 18 percent and GDP by over 5 percent, without clearly more resilience. Protecting a few critical products in a targeted way was not tested by this.',
           ],
           why: ['A single supplier in your own country is also a single point that can fail: a fire or strike then hits everything at once.'],
-          whyMore: ['The model uses a 25 percent duty on all imports, plus subsidies and sourcing rules. That differs from protecting a few critical products in a targeted way.'],
+          whyMore: ['The model uses a 25 percent duty on all imports, plus subsidies and sourcing rules. The outcome hangs on assumptions like these.'],
           simpler: ['All your eggs in one basket at home are still all your eggs in one basket. More addresses is not the same as everything close by.'],
           ask: ['r3', 'c1'],
         },
@@ -381,7 +381,7 @@ export default {
           id: 'sanctions',
           title: 'Sanctions as a weapon',
           teach: [
-            'Sanctions are trade or money measures meant to move a country or person to do something. A study led by Gary Hufbauer looked at cases since 1914 and saw success in about one in three.\n\nThe political scientist Robert Pape disputed it: in his view sanctions do not work and that optimism was not justified. The quarrel is mainly about what you credit to the sanctions.',
+            'Sanctions are trade or money measures meant to move a country or person to do something. Gary Hufbauer and colleagues looked at cases from 1914 to 2000. In about one in three, sanctions clearly contributed to the goal, often to part of it.\n\nRobert Pape attacked this in 1997: in his view sanctions do not work and the hope was not justified. One of the authors replied that the study asked whether sanctions helped, not whether they did it on their own.',
           ],
           why: ['Outcomes have several causes at once, such as military pressure or change inside the country itself. That makes counting hard.'],
           simpler: ['After a diet you weigh less, but you also exercised. Someone who credits the diet and someone who credits the sport can point at the same scales.'],
@@ -422,13 +422,13 @@ export default {
         {
           q: 'A small screw costs next to nothing, but your factory stops without it and there is only one supplier. Which Kraljic box is it in, and what do you do?',
           hint: 'Put the screw on the money axis first and then on the risk axis.',
-          options: ['Leverage: negotiate hard on the price', 'Routine: order it as simply as possible', 'Strategic: plan the new factory with the supplier', 'Bottleneck: build stock and find a second supplier'],
+          options: ['Leverage: negotiate hard on the price', 'Routine: order it as simply as possible', 'Strategic: plan years ahead with the supplier', 'Bottleneck: build stock and find a second supplier'],
           answer: 'Bottleneck: build stock and find a second supplier',
           why: 'Little profit at stake and high risk is a bottleneck. Negotiating does not help if you have nowhere else to go.',
         },
         {
           q: 'Your client wants to replace its only faraway supplier with one supplier round the corner, to lower risk. What is missing from the plan?',
-          hint: 'Count how many addresses there are before and after the change.',
+          hint: 'Picture a fire breaking out at the new place.',
           options: ['A lower price, as nearby is cheaper', 'A ban on imports of other parts', 'A second address, as it stays one point', 'A longer contract with that one supplier'],
           answer: 'A second address, as it stays one point',
           why: 'Closer shortens the road, but one supplier is still one supplier. A fire there hits you just as hard.',

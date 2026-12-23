@@ -328,11 +328,11 @@ export default {
       title: 'Als de keten breekt',
       pre: [
         {
-          q: 'Raad eens: de OESO rekende door wat er gebeurt als landen veel meer zelf gaan maken. Wat deed dat met de schokbestendigheid van de economie?',
-          hint: 'Wie minder bij anderen koopt, heeft ook minder andere adressen.',
-          options: ['Die werd er niet beter op, en vaak zelfs minder', 'Die werd veel beter, want de keten is dan niet te raken', 'Die werd iets beter, maar vooral in kleine landen', 'De economie reageerde bij schokken niet anders dan eerst'],
-          answer: 'Die werd er niet beter op, en vaak zelfs minder',
-          why: 'In het model was meer zelf maken niet robuuster. In meer dan de helft van de economieën werd het bbp bij schokken zelfs wisselvalliger. Het is een model, geen meting.',
+          q: 'Raad eens: de OESO liet een rekenmodel draaien waarin alle landen veel meer zelf maken. Hoe stevig stonden de economieën in dat model bij schokken?',
+          hint: 'Een schok kan ver weg beginnen, maar ook in eigen land.',
+          options: ['Niet steviger, en vaak zelfs wat wankeler', 'Veel steviger, want de keten is dan niet te raken', 'Iets steviger, maar vooral in kleine landen', 'Steviger, zolang bondgenoten blijven leveren'],
+          answer: 'Niet steviger, en vaak zelfs wat wankeler',
+          why: 'In het model maakte het weinig verschil, en in meer dan de helft van de economieën werd het bbp bij schokken zelfs wisselvalliger. Het is de uitkomst van een model, niet iets wat is gemeten.',
         },
       ],
       parts: [
@@ -360,7 +360,7 @@ export default {
           id: 'kraljic',
           title: 'Wat verdient een verzekering',
           teach: [
-            'Niet elk onderdeel vraagt om hetzelfde. Peter Kraljic stelde in 1983 voor inkoop in te delen op twee assen: hoeveel het voor je winst betekent en hoe groot het leveringsrisico is.\n\nHoog op allebei: strategisch, samen met de leverancier plannen. Alleen risico hoog: knelpunt, voorraad en zekerheid. Alleen winst: hefboom, onderhandelen. Allebei laag: routine, gewoon eenvoudig maken.',
+            'Niet elk onderdeel vraagt om hetzelfde. Peter Kraljic stelde in 1983 voor inkoop in te delen op twee assen: hoeveel het voor je winst betekent en hoe groot het leveringsrisico is.\n\nHoog op allebei: strategisch, samen met de leverancier plannen. Alleen het risico hoog: knelpunt, zorg voor zekerheid. Alleen de winst hoog: hefboom, onderhandelen. Allebei laag: routine, eenvoudig houden.',
           ],
           why: ['Een goedkoop onderdeel met één leverancier kan meer schade doen dan een duur onderdeel dat je overal koopt.'],
           simpler: ['Twee vragen per onderdeel: maakt het veel uit voor het geld, en raak ik het makkelijk kwijt? Het antwoord op beide bepaalt hoeveel aandacht het krijgt.'],
@@ -370,10 +370,10 @@ export default {
           id: 'reshore',
           title: 'Terughalen of spreiden',
           teach: [
-            'Voorstanders van meer eigen productie zeggen dat je niet wilt afhangen van één ver land voor spullen die je nodig hebt. De EU wil daarom met de Chips Act de eigen chipproductie vergroten en minder afhankelijk zijn.\n\nDe OESO modelleerde in 2025 het andere uiterste: terughalen kostte ruim 18 procent handel en ruim 5 procent van het bbp, zonder duidelijk meer weerbaarheid.',
+            'Voorstanders van meer eigen productie zeggen dat je niet wilt afhangen van één ver land voor spullen die je nodig hebt. De EU wil daarom met de Chips Act de eigen chipproductie vergroten en minder afhankelijk zijn.\n\nDe OESO rekende in 2025 een model door waarin alle landen dat doen, voor alle invoer. Daarin zou de handel ruim 18 procent krimpen en het bbp ruim 5 procent, zonder duidelijk meer weerbaarheid. Gericht een paar kritieke producten beschermen is daarmee niet getest.',
           ],
           why: ['Eén leverancier in eigen land is ook één punt dat kan falen: een brand of staking raakt dan alles tegelijk.'],
-          whyMore: ['Het model rekent met een heffing van 25 procent op alle invoer, plus subsidies en inkoopeisen. Dat is iets anders dan gericht een paar kritieke producten beschermen.'],
+          whyMore: ['Het model rekent met een heffing van 25 procent op alle invoer, plus subsidies en inkoopeisen. De uitkomst hangt aan zulke aannames.'],
           simpler: ['Alle eieren in één mandje thuis is nog steeds alle eieren in één mandje. Meer adressen is iets anders dan alles dichtbij.'],
           ask: ['r3', 'c1'],
         },
@@ -381,7 +381,7 @@ export default {
           id: 'sanctions',
           title: 'Sancties als wapen',
           teach: [
-            'Sancties zijn handels- of geldmaatregelen om een land of persoon tot iets te bewegen. Een studie onder leiding van Gary Hufbauer keek naar gevallen sinds 1914 en zag succes in ongeveer een op de drie.\n\nDe politicoloog Robert Pape bestreed dat: volgens hem werken sancties niet en was dat optimisme niet terecht. De ruzie gaat vooral over wat je aan de sancties toeschrijft.',
+            'Sancties zijn handels- of geldmaatregelen om een land of persoon tot iets te bewegen. Gary Hufbauer en collega’s bekeken gevallen van 1914 tot 2000. In ongeveer een op de drie droegen sancties duidelijk bij aan het doel, vaak aan een deel ervan.\n\nRobert Pape viel dat in 1997 aan: volgens hem werken sancties niet en was de hoop niet terecht. Een van de auteurs antwoordde dat de studie vroeg of sancties meehielpen, niet of ze het alleen deden.',
           ],
           why: ['Uitkomsten hebben meer oorzaken tegelijk, zoals druk van het leger of verandering in het land zelf. Dat maakt tellen lastig.'],
           simpler: ['Na een dieet weeg je minder, maar je sportte ook. Wie het dieet de eer geeft en wie het sporten, kunnen allebei naar dezelfde weegschaal wijzen.'],
@@ -422,13 +422,13 @@ export default {
         {
           q: 'Een schroefje kost bijna niets, maar je fabriek staat stil zonder en er is maar één leverancier. In welk vak van Kraljic hoort het, en wat doe je?',
           hint: 'Zet het schroefje eerst op de as van het geld en dan op de as van het risico.',
-          options: ['Hefboom: hard onderhandelen over de prijs', 'Routine: zo eenvoudig mogelijk bestellen', 'Strategisch: samen met de leverancier de nieuwe fabriek plannen', 'Knelpunt: voorraad aanleggen en een tweede leverancier zoeken'],
+          options: ['Hefboom: hard onderhandelen over de prijs', 'Routine: zo eenvoudig mogelijk bestellen', 'Strategisch: met de leverancier jaren vooruit plannen', 'Knelpunt: voorraad aanleggen en een tweede leverancier zoeken'],
           answer: 'Knelpunt: voorraad aanleggen en een tweede leverancier zoeken',
           why: 'Weinig winstbelang en hoog risico is een knelpunt. Onderhandelen helpt niet als je nergens anders heen kunt.',
         },
         {
           q: 'Je klant wil zijn enige leverancier ver weg vervangen door één leverancier om de hoek, om het risico te beperken. Wat ontbreekt in dat plan?',
-          hint: 'Tel hoeveel adressen er voor en na de verandering zijn.',
+          hint: 'Stel je voor dat er op de nieuwe plek brand uitbreekt.',
           options: ['Een lagere prijs, want dichtbij is goedkoper', 'Een verbod op import van andere onderdelen', 'Een tweede adres, want het blijft één punt', 'Een langer contract met die ene leverancier'],
           answer: 'Een tweede adres, want het blijft één punt',
           why: 'Dichterbij verkort de weg, maar één leverancier blijft één leverancier. Een brand daar raakt je even hard.',
@@ -454,7 +454,7 @@ export default {
           q: 'Vul in: productie terughalen naar het eigen land heet ___.',
           kind: 'gap',
           text: 'Terug naar eigen land: ___.',
-          accept: ['reshoring', 'herlokalisatie'],
+          accept: ['reshoring', 're-shoring', 'herlokalisatie'],
           hint: 'Een Engels woord met het voorvoegsel voor terug.',
           why: 'Reshoring is terug naar eigen land; nearshoring is dichtbij, friendshoring bij bondgenoten.',
         },
