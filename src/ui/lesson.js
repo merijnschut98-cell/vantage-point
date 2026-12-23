@@ -229,7 +229,7 @@ export function renderLesson(app, params, root) {
     const phases = lessonPhases(lesson);
     // Micro lessons: a split lesson runs its parts (design 3.1); an unsplit one runs as before.
     const parts = Array.isArray(lesson.parts) && lesson.parts.length ? lesson.parts : null;
-    const reelMode = !!parts && reelOn(moduleId); // a split lesson of a pilot module is a reel of cards
+    const reelMode = !!parts && reelOn(moduleId); // a split lesson is a deck of cards, unless its module is switched off (DECK_OFF)
     const partIds = parts ? parts.map((x) => x.id) : [];
     const lessonsNow = () => ((app.state.courses || {})[subject] || {}).lessons || {};
     // An answer's new state is saved with the level-up pending when it passed the module's last lesson; this
@@ -546,7 +546,7 @@ export function renderLesson(app, params, root) {
       return img;
     }
 
-    // ---- The lesson reel (design 2026-12-16): a split lesson of a pilot module as full-screen cards ----
+    // ---- The lesson reel (design 2026-12-16): a split lesson as full-screen cards ----
     // Read cards, then one question card per micro lesson, then the next micro lesson. The progress line is
     // the part bar (a segment fills when its whole micro lesson is done). Cards are built when first entered
     // and kept, so an answered question card stays as it was left; a film or voice card is built fresh each time.

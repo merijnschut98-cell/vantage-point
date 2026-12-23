@@ -127,3 +127,9 @@ test('shelfItems: a stack opens the reviews of its own module, within the daily 
   shelfItems({ ...app, state: capped, go: (...a) => { went.push(a); } }, 'eng')[0].onOpen();
   assert.equal(went[0][1].questionIds.length, 1, 'one review is left today');
 });
+
+test('the shelf counts one stack as one', () => {
+  assert.equal(translator('nl')('deckShelfDue', 1), '1 stapel te herhalen');
+  assert.equal(translator('nl')('deckShelfDue', 3), '3 stapels te herhalen');
+  assert.equal(translator('en')('deckShelfDue', 1), '1 stack to review');
+});
