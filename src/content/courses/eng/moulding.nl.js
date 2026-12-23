@@ -117,7 +117,7 @@ export default {
           q: 'De kunststofkorrels worden niet goed gesmolten en komen als stukjes in het product terecht. Bij welk deel van de machine zoek je de oorzaak?',
           options: ['De sluitunit met de geleidekolommen', 'De spuitunit met de cilinder en de schroef', 'De uitwerppennen in de matrijs', 'De vaste plaat met de matrijshelft'],
           answer: 'De spuitunit met de cilinder en de schroef',
-          why: 'De spuitunit smelt de kunststof, met de schroef en de verwarmingsbanden. De sluitunit houdt alleen de matrijs dicht. De eerste machines hadden geen schroef maar een zuiger, als bij een injectiespuit: daar kregen John Wesley Hyatt en zijn broer Isaiah in 1872 patent op. De schroef die smelt én als zuiger inspuit, kwam pas rond de jaren vijftig.',
+          why: 'De spuitunit smelt de kunststof, met de schroef en de verwarmingsbanden. De sluitunit houdt alleen de matrijs dicht. Eerst was er alleen een zuiger, als in een injectiespuit (patent van de broers Hyatt, 1872). De schroef die smelt én inspuit, kwam pas rond de jaren vijftig.',
         },
         {
           q: 'Een matrijs is alleen vrijgegeven op pers 4, en steeds meer orders willen daar draaien. Wat verwacht je?',

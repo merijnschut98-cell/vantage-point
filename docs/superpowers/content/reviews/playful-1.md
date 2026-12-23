@@ -40,3 +40,41 @@ Note: Sydney, Eiffel and similar facts come from secondary pages (mostly Wikiped
 1. eng.joining.rivets: the Eiffel Tower's rivets are a different kind from the self-piercing rivets of the lesson, so the link is loose.
 2. pm.plan.raci: the line about phoning "the team" is wry but teaches little beyond the card.
 3. eng.flow.smed: the hockey picture; "a player short" is only true for a moment during a rolling substitution.
+
+## Review (2026-12-23)
+
+The table above shows the writer's text; where a verdict says "changed" or "cut", the lesson files hold the new text (nl and en).
+
+| touch | verdict | reason |
+|---|---|---|
+| eng.flow.toc (Herbie) | keep | checked: LitCharts chapter 15 |
+| eng.flow.smed | changed | "a player short" was wrong for a rolling substitution; now ends on external work turned internal |
+| eng.quality.capstudy (Gosset) | changed | "with a straight face" was forced; facts hold (Wikipedia, MacTutor DNB) |
+| eng.quality.spc (memo) | keep | MacTutor; date also in a search of Quality Digest and others |
+| eng.quality.datatools (Juran) | keep | Juran 1974 PDF text read |
+| eng.quality.gauges (Johansson) | keep | Linda Hall Library; second accounts in a search |
+| eng.drawings.views (A0) | changed | "maat" clashed with the dimensions on the card; now "formaat" (ISO 216 page) |
+| eng.drawings.dims (Mars) | keep | NASA mission page and the investigation board's finding |
+| eng.joining.rivets | changed | Eiffel rivets are another kind; now: sawing open every joint is cutting every cake |
+| eng.joining.adhesives (Post-it) | keep | Wikipedia; aircraft goal confirmed by further search results |
+| eng.moulding.machine | changed | "the screw only arrived in 1946" misleads: the reciprocating screw of today is US patent 2,734,226 (Willert, filed 1952, granted 1956); 1872 is US patent 133,229, a plunger (both on Google Patents) |
+| eng.moulding.setup | changed | "the sheet has none of them" did not add up |
+| eng.machining.toollife (tennis) | keep | Wikipedia and the Tennis Hall of Fame |
+| eng.maintenance.cmms | keep | |
+| eng.maintenance.stores (wrong option) | changed | "runs nicely" gave itself away; now walking distance, with the reason it is wrong in the explanation |
+| eng.flow.downtime (wrong option) | changed | nobody would rename first; now "ask operators to pick other less often" |
+| pm.plan.estimate (Sydney) | changed | "early 1963" is disputed between sources: now "in 1963"; 7 and 102 million and October 1973 on the Opera House's own page |
+| pm.plan.raci | changed | now: "the team" brings in the balls after training, count what stays on the pitch |
+| pm.plan.risk | keep | |
+| pm.agile.whyagile (Snowbird) | keep | agilemanifesto.org/history: 11 to 13 February 2001 |
+| pm.negotiate.anchor (wheel) | changed | 25 and 45 are medians, not averages (Plous, reprint at courses.eller.arizona.edu/mgmt/delaney/p_chapter13.pdf) |
+| pm.negotiate.scope | keep | |
+| pm.run.steerco | changed | Dutch "dat dat" |
+| pm.devops.environments | cut | the lesson's "said" line right after makes the same "works on my machine" joke, better |
+
+Length: judged by counting (no screen check in this review); the added parts are as long as before or shorter.
+
+Rules for the next batch:
+1. Read the whole lesson first, the "said" line included, so a joke is not told twice.
+2. For a fact, say exactly what the source says (median or average, which screw, which month); check the object in the story is the same kind as the one in the lesson.
+3. A playful comparison ends on the lesson's own point (external work, the A in RACI); a wrong option stays something a colleague would really do.
