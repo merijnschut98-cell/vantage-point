@@ -494,7 +494,81 @@ async function reelEndCheck(page, lang, check) {
   check(at && at.card === 0 && at.page === 0 && at.reel === 0 && at.top >= 0, `the end screen does not open at the top ${JSON.stringify(at)}`);
 }
 
+// Settings with all text at 150%: every element's own size is scaled, so pixel, rem and token sizes grow alike.
+async function settingsCheck(page, lang, check) {
+  await seed(page, { ...stateOf({ subject: 'eng' }), settings: { lang } });
+  await page.evaluate(() => window.__app.go('settings'));
+  await page.locator('.version-now', { hasText: /\w/ }).waitFor();
+  await page.waitForTimeout(700); // the screen fades in; a faded element counts as hidden
+  const bad = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const all = [...document.querySelectorAll('body, body *')];
+    const sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize));
+    all.forEach((e, i) => e.style.setProperty('font-size', `${sizes[i] * 1.5}px`, 'important'));
+    const out = [];
+    const W = document.documentElement.clientWidth;
+    if (document.documentElement.scrollWidth > W) out.push(`sideways scroll ${document.documentElement.scrollWidth} > ${W}`);
+    const vis = (e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !e.closest('.sr');
+    const name = (e) => `${e.tagName.toLowerCase()}.${String(e.className).split(' ')[0]} "${(e.textContent || '').trim().slice(0, 30)}"`;
+    const lines = [];
+    const walker = document.createTreeWalker(document.getElementById('app'), NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement;
+      if (!n.nodeValue.trim() || !vis(el) || el.closest('select')) continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      let layer = null; // the fixed nav bar lies over the page by design
+      for (let a = el; a && !layer; a = a.parentElement) if (/fixed|sticky/.test(getComputedStyle(a).position)) layer = a;
+      for (const r of range.getClientRects()) {
+        if (r.width < 1) continue;
+        lines.push({ n, el, r, layer });
+        if (r.left < -0.5 || r.right > W + 0.5) out.push(`text off the screen: ${name(el)}`);
+        for (let a = el; a && a !== document.body; a = a.parentElement) {
+          const s = getComputedStyle(a);
+          const b = a.getBoundingClientRect();
+          const clips = s.overflowX !== 'visible' || s.overflowY !== 'visible';
+          if ((clips || a.matches('button, .card, .segmented, label.file-btn')) && (r.left < b.left - 1 || r.right > b.right + 1 || (clips && (r.top < b.top - 2 || r.bottom > b.bottom + 2)))) { out.push(`cut text: ${name(el)} in ${name(a).split(' ')[0]}`); break; }
+        }
+      }
+    }
+    for (let i = 0; i < lines.length; i++) {
+      for (let j = i + 1; j < lines.length; j++) {
+        const a = lines[i];
+        const b = lines[j];
+        if (a.n === b.n || a.layer !== b.layer) continue;
+        const x = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+        const y = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+        if (x > 1.5 && y > 0.3 * Math.min(a.r.height, b.r.height)) out.push(`overlapping text: ${name(a.el)} and ${name(b.el)}`);
+      }
+    }
+    // What a field shows: the chosen option, the typed value or the placeholder.
+    const ctx = document.createElement('canvas').getContext('2d');
+    for (const e of document.querySelectorAll('#app select, #app input:not([type=checkbox]):not([type=file])')) {
+      if (!vis(e)) continue;
+      const s = getComputedStyle(e);
+      ctx.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+      const select = e.tagName === 'SELECT';
+      const text = select ? e.selectedOptions[0].textContent : e.value || e.placeholder;
+      // a select keeps its arrow's room (about 20 px); an input's text may run into its right padding
+      const room = e.clientWidth - parseFloat(s.paddingLeft) - (select ? parseFloat(s.paddingRight) + 20 : 0);
+      if (ctx.measureText(text).width > room + 1) out.push(`cut in a field: "${text}" needs ${Math.round(ctx.measureText(text).width)} px of ${Math.round(room)}`);
+    }
+    const controls = [...document.querySelectorAll('#app button, #app a[href], #app input:not(.file-input), #app select, #app textarea, #app summary, #app label.file-btn')].filter(vis);
+    for (const e of controls) {
+      e.scrollIntoView({ block: 'center' });
+      const r = e.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      const own = hit && (e.contains(hit) || (e.closest('label') && e.closest('label').contains(hit)));
+      if (!r.width || r.left < -0.5 || r.right > W + 0.5 || !own) out.push(`not reachable: ${name(e)}`);
+    }
+    if (controls.length < 30) out.push(`only ${controls.length} controls found`);
+    return [...new Set(out)];
+  });
+  check(!bad.length, bad.join('; '));
+}
+
 const PHONE_CHECKS = [
+  { name: 'settings text 150%', run: settingsCheck },
   ...PICTURE_LESSONS.map((l) => ({ name: `picture-text ${l.lessonId} (${l.kinds.join(', ')})`, run: (page, lang, check) => pictureCheck(page, l, lang, check) })),
   { name: 'end-at-top pm.land.savings', run: endCheck },
   { name: `end-at-top ${LESSON} (reel)`, run: reelEndCheck },
@@ -530,12 +604,15 @@ const server = await startServer();
 const browser = await playwright.chromium.launch();
 const all = [];
 const DESKTOP = { w: 1280, h: 800 };
+let seenScreens = 0;
 for (const size of [...SIZES, DESKTOP]) for (const scheme of SCHEMES) for (const screen of SCREENS.filter((s) => size !== DESKTOP || s.desktop)) {
   const r = await run(browser, server, out, size, scheme, screen);
+  seenScreens += 1;
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
   all.push(...r.errors);
 }
 // Every kind of picture the app has is measured: a new kind needs a lesson in PICTURE_LESSONS.
+if (seenScreens < SCREENS.length * SIZES.length * SCHEMES.length) all.push(`only ${seenScreens} screens were looked at`);
 const unmeasured = [...KINDS, 'chart', 'figure'].filter((k) => !PICTURE_LESSONS.some((l) => l.kinds.includes(k)));
 if (unmeasured.length) all.push(`no lesson measures the picture kind(s): ${unmeasured.join(', ')}`);
 for (const lang of ['nl', 'en']) for (const one of PHONE_CHECKS) {

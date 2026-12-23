@@ -13,6 +13,8 @@ on:
       - src/app.js
       - src/i18n.js
       - src/core/**
+      # only the number, and it changes with every push
+      - '!src/core/version.js'
       - src/ui/**
       - src/content/*.js
       - src/content/courses/aliases.js
