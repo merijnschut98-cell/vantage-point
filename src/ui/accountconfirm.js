@@ -21,7 +21,7 @@ function sheetOf(title, body, choices, cancel) {
     let overlay = null;
     const answer = (v) => {
       if (!overlay) return;
-      window.removeEventListener('resize', more);
+      window.removeEventListener?.('resize', more);
       overlay.remove();
       overlay = null;
       if (before && typeof before.focus === 'function' && before.isConnected) before.focus();
@@ -34,7 +34,7 @@ function sheetOf(title, body, choices, cancel) {
       buttons.push(b);
       return notes.length ? h('div', { class: 'account-choice' }, b, h('p', { class: 'muted small', id: noteId }, notes.join(' '))) : b;
     });
-    // 'more' while there is something below the edge: the sheet then fades out into an arrow (styles.css).
+    // 'more' while there is something below the edge: the sheet then ends in a strip with an arrow (styles.css).
     const more = () => sheet.classList.toggle('more', sheet.scrollTop + sheet.clientHeight < sheet.scrollHeight - 2);
     const sheet = h('div', {
       onscroll: more,
@@ -53,7 +53,7 @@ function sheetOf(title, body, choices, cancel) {
     overlay = h('div', { class: 'badge-sheet-overlay account-sheet-overlay' }, sheet);
     document.body.append(overlay);
     more();
-    window.addEventListener('resize', more);
+    window.addEventListener?.('resize', more);
     // The sheet may be taller than the screen: it opens at its title.
     buttons[buttons.length - 1].focus({ preventScroll: true });
   });
