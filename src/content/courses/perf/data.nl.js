@@ -1549,7 +1549,7 @@ export default {
      "id": "five",
      "title": "Vijf vragen bij elk cijfer",
      "teach": [
-      "Laat iemand je een cijfer zien, stel dan vijf vragen.\n\n1. Waar komt het vandaan?\n2. Wat telt mee, en wat niet?\n3. Wat ontbreekt?\n4. Naar welke kant zou een fout het cijfer trekken?\n5. Welk besluit hangt eraan, en zou de fout dat besluit veranderen?\n\nDit is een handige lijst uit de praktijk, niet in onderzoek getest. Stuur je zelf een cijfer naar het bord, gebruik dan de controle uit de module Indicatoren die sturen."
+      "Laat iemand je een cijfer zien, stel dan vijf vragen.\n\n1. Waar komt het vandaan?\n2. Wat telt mee, en wat niet?\n3. Wat ontbreekt?\n4. Naar welke kant zou een fout het cijfer trekken?\n5. Welk besluit hangt eraan, en zou de fout dat besluit veranderen?\n\nDit is een handige lijst uit de praktijk, niet in onderzoek getest. Hoe je een cijfer controleert dat je zelf naar het bord stuurt, hoort bij de module Indicatoren die sturen."
      ],
      "why": [
       "De laatste vraag maakt de andere vier nuttig: een fout doet ertoe als hij verandert wat je doet."
