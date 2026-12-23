@@ -578,7 +578,7 @@ export default {
      "title": "A set per level",
      "teach": [
       "A director, a regional manager and a team each have their own set. The director of a grid operator watches customer minutes lost. The regional manager watches the share of outages restored within the agreed repair time. The team watches what it can move this week. Each set holds different numbers, not the same numbers in a smaller size.",
-      "The sets still connect. Each team number explains part of the number above it. The outage crew watches the time to the first technician on site, with repeat outages within thirty days as the guard. Planning watches jobs done on the planned day and the maintenance crew watches preventive maintenance on time. That draws a line from team to director. How goals run along that line is in Goals and targets."
+      "The sets still connect. Each team number explains part of the number above it. The outage crew watches the time to the first technician on site, with repeat outages within thirty days as the guard. Planning watches jobs done on the planned day and the maintenance crew watches preventive maintenance on time. That draws a line from team to director. How goals run along that line belongs to Goals and targets."
      ],
      "why": [
       "A director decides about the whole region and a team about the coming week. Each level therefore needs numbers that fit its own decisions.",
@@ -630,7 +630,7 @@ export default {
      "title": "How to test a set",
      "teach": [
       "Neely, Gregory and Platts (1995) look at a measurement system on three levels: the single measure, the set as a whole and how that set fits the environment it works in. A list of good single numbers is therefore not yet a good set. Test the set itself. One: can the team turn everything green while the goal above does not move? Then a number is missing. Two: can a push number improve without a guard noticing? Then a guard is missing.",
-      "Three: does a decision get worse if you remove a number? If not, it can go. Repeat these tests after a quarter, because teams learn to play a set. How that works is in Behaviour and incentives. A test you do only once does not last long."
+      "Three: does a decision get worse if you remove a number? If not, it can go. Repeat these tests after a quarter, because teams learn to play a set. How that works belongs to Behaviour and incentives. A test you do only once does not last long."
      ],
      "why": [
       "A set can consist of good numbers and still show the wrong thing. Only the set as a whole answers the question of whether the team is doing the right thing.",

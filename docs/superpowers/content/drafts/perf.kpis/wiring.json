@@ -301,12 +301,12 @@
  ],
  "sizes": {
   "src/content/courses/perf/kpis.nl.js": {
-   "raw": 265881,
-   "gzip": 72593
+   "raw": 265885,
+   "gzip": 72594
   },
   "src/content/courses/perf/kpis.en.js": {
-   "raw": 255270,
-   "gzip": 69028
+   "raw": 255280,
+   "gzip": 69031
   },
   "src/content/courses/pictures/perf.kpis.js": {
    "raw": 13762,
@@ -326,7 +326,7 @@
   }
  },
  "total": {
-  "raw": 642388,
-  "gzip": 175776
+  "raw": 642402,
+  "gzip": 175780
  }
 }

@@ -578,7 +578,7 @@ export default {
      "title": "Een set per niveau",
      "teach": [
       "Een directeur, een regiomanager en een team hebben elk een eigen set. De directeur van een netbeheerder let op verloren klantminuten. De regiomanager let op het aandeel storingen dat binnen de afgesproken hersteltijd is opgelost. Het team let op wat het deze week kan bewegen. Elke set bevat dus andere cijfers, geen dezelfde cijfers in kleiner formaat.",
-      "De sets sluiten toch op elkaar aan. Elk teamcijfer verklaart een deel van het cijfer erboven. De storingsploeg let op de tijd tot de eerste monteur ter plaatse, met herhaalstoringen binnen dertig dagen als bewaker. De planning let op afspraken uitgevoerd op de geplande dag en de onderhoudsploeg op preventief onderhoud op tijd. Zo loopt er een lijn van team naar directeur. Hoe doelen langs die lijn doorlopen staat in Doelen en targets."
+      "De sets sluiten toch op elkaar aan. Elk teamcijfer verklaart een deel van het cijfer erboven. De storingsploeg let op de tijd tot de eerste monteur ter plaatse, met herhaalstoringen binnen dertig dagen als bewaker. De planning let op afspraken uitgevoerd op de geplande dag en de onderhoudsploeg op preventief onderhoud op tijd. Zo loopt er een lijn van team naar directeur. Hoe doelen langs die lijn doorlopen, hoort bij Doelen en targets."
      ],
      "why": [
       "Een directeur beslist over de hele regio en een team over de komende week. Elk niveau heeft dus cijfers nodig die bij zijn eigen beslissingen passen.",
@@ -630,7 +630,7 @@ export default {
      "title": "Hoe je een set toetst",
      "teach": [
       "Neely, Gregory en Platts (1995) bekijken een meetsysteem op drie niveaus: de losse maat, de set als geheel en hoe die set past bij de omgeving waarin hij werkt. Een lijst goede losse cijfers is dus nog geen goede set. Toets de set zelf. Eén: kan het team alles groen krijgen terwijl het doel erboven niet beweegt? Dan mist er een cijfer. Twee: kan een duwcijfer verbeteren zonder dat een bewaker het merkt? Dan mist er een bewaker.",
-      "Drie: wordt een beslissing slechter als je een cijfer weghaalt? Zo niet, dan kan het weg. Doe deze toetsen na een kwartaal opnieuw, want teams leren een set te bespelen. Hoe dat bespelen werkt staat in Gedrag en prikkels. Een toets die je één keer doet, houdt niet lang stand."
+      "Drie: wordt een beslissing slechter als je een cijfer weghaalt? Zo niet, dan kan het weg. Doe deze toetsen na een kwartaal opnieuw, want teams leren een set te bespelen. Hoe dat bespelen werkt, hoort bij Gedrag en prikkels. Een toets die je één keer doet, houdt niet lang stand."
      ],
      "why": [
       "Een set kan uit goede cijfers bestaan en toch het verkeerde laten zien. Alleen de set als geheel beantwoordt de vraag of het team het goede doet.",
