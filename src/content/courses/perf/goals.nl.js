@@ -467,7 +467,7 @@ export default {
     },
     {
      "term": "Actiegrens",
-     "def": "Het niveau waarop het team stopt en een oorzaak zoekt, los van het doel."
+     "def": "De afgesproken waarde waarbij iemand iets doet, los van het doel."
     }
    ]
   },
