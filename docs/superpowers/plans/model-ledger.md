@@ -1143,3 +1143,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | hard cases core and validator | sonnet | - | - | - | branch cases-core 7e50b6acd, 2921 pass; opus review running |
 | 2026-12-23 | World Money, topic trade (4 lessons) | sonnet | - | - | - | draft on branch money-trade, review running |
 | 2026-12-23 | review app-size | opus | - | 58 min | - | safe, gain not shown; not merged |
+| 2026-12-23 | review World groundwork | opus | 43 | 21 min | 324k | ready, 16 of 16 mutations caught; merged for 792 |
