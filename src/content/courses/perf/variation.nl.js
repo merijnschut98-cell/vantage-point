@@ -2617,7 +2617,7 @@ export default {
    "terms": [
     {
      "term": "Actiegrens",
-     "def": "De afgesproken waarde waarbij een benoemde persoon iets doet."
+     "def": "De afgesproken waarde waarbij iemand iets doet, los van het doel."
     },
     {
      "term": "Gemist probleem",
