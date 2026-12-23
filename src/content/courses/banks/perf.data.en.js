@@ -1,4 +1,4 @@
-// Practice-test bank perf.data (English), DRAFT: not wired into the app. Ids b1, b2, ... are never reused; a dropped item goes into retired.
+// Practice-test bank perf.data (English). Ids b1, b2, ... are never reused; a dropped item goes into retired.
 // All questions are new; none is a variant of a lesson question. Charts are in bank.pictures.js. All companies and numbers are made up.
 const q = (id, topic, level, lesson, quote, rest) => ({ id, topic, level, source: { lesson: `perf.data.${lesson}`, quote }, ...rest });
 
