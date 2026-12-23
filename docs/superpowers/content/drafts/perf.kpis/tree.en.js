@@ -169,12 +169,12 @@ export default {
     },
     {
       id: 'perf.kpis.shape',
-      gist: 'Decide per branch whether a formula fits and how deep to go: deeper where the gap is big and unclear, shallower where nobody can measure or act.',
+      gist: 'Decide per branch on formula and depth: deep where the gap is big and unclear, shallow where nobody can measure or act.',
       title: 'Choosing the type and depth of a tree',
       pre: [
         {
           q: 'A parts manufacturer wants a tree for “customer satisfaction with deliveries”. A colleague proposes a formula: satisfaction = on-time share × quality share × price rating. What is the best reaction?',
-          options: ['Fine: a formula makes the tree exact, and the board can check every box', 'Add more factors to the formula until it matches the survey scores each month', 'Check whether satisfaction multiplies like that; if not, use a logic tree', 'Drop the tree: satisfaction is a feeling and cannot be split into drivers'],
+          options: ['Fine: a formula makes the tree exact, and senior management can check the boxes', 'Add more factors to the formula until it matches the monthly survey scores', 'Check whether satisfaction multiplies like that; if not, use a logic tree', 'Drop the tree: satisfaction is a feeling and cannot be split into drivers'],
           answer: 'Check whether satisfaction multiplies like that; if not, use a logic tree',
           why: 'A formula is only honest when the result really is made that way. Nobody knows that satisfaction multiplies, so a logic tree with the main drivers says what you know and no more.',
         },
@@ -184,7 +184,7 @@ export default {
           id: 'fit',
           title: 'When a formula fits',
           teach: [
-            'There are two kinds of tree: a math tree, whose branches add or multiply exactly to the top, and a logic tree, which lists the main drivers without a formula. Here you decide which one to draw. A math tree is only honest when three things hold: the units fit the formula (like is added to like, and the factors multiply to the unit at the top), the branches do not overlap, and the formula really is how the result is made. The lead time of a connection is the sum of steps that run one after another. The good output of a line is hours times running share times rate times good share.',
+            'A math tree adds or multiplies exactly to the top; a logic tree lists the main drivers without a formula. A math tree is only honest when three things hold: the units fit (like is added to like, factors multiply to the unit at the top), the branches do not overlap, and the result really is made that way. The lead time of a connection is the sum of steps one after another. The good output of a line is hours times running share times rate times good share.',
             'When one of the three fails, a formula gives false precision. “Customer satisfaction = on-time share × quality share × price rating” looks exact, but nobody knows that satisfaction works like a product. Steps that run in parallel do not add up to the lead time either: only the longest one counts. A logic tree says “satisfaction depends on speed, quality and contact” and stays honest. Mixing is fine: a formula for the part that a process makes, labels for the part that depends on people.',
           ],
           why: [
@@ -193,6 +193,7 @@ export default {
           ],
           simpler: [
             'Think of a recipe and a dinner party. In a recipe the amounts add up exactly, and you can calculate the cost. Whether the evening is a success depends on the food, the mood and the company, but not by a formula.',
+            'Think of cooking with potatoes and sauce on the stove at the same time. You eat when the slowest pan is done. Add the two cooking times together and you get a figure that looks exact and is still wrong.',
           ],
           ask: ['r0', 'c0'],
         },
@@ -201,7 +202,7 @@ export default {
           title: 'Branches that push each other',
           teach: [
             'In a math tree the branches look independent: raise each of four factors by 10 percent and the top rises by about 46 percent, (1.1 × 1.1 × 1.1 × 1.1 is about 1.46). In practice branches often push each other. Running a press faster raises the rate per running hour, but may lower the share of good parts. Planning more jobs for each crew raises its use, but also the share of jobs that are not ready to start.',
-            'When you see this, do three things. Mark the pair on the tree. Put a guard next to the push number, as with paired indicators, two numbers that guard each other, such as output with quality. And test with data: compare the weeks with a higher rate with their good share. Do not promise the board the multiplied gain. Say “at most this, and probably less”.',
+            'When you see this interaction between branches, do three things. Mark the pair on the tree. Put a guard next to the push number, as with paired indicators, two numbers that guard each other, such as output with quality. And test with data: compare the weeks with a higher rate with their good share. Do not promise senior management the multiplied gain. Say “at most this, and probably less”.',
           ],
           why: [
             'The multiplication only holds when the other factors stay where they are. When they move along, the gain at the top is smaller, or it is gone.',
@@ -209,6 +210,7 @@ export default {
           ],
           simpler: [
             'Think of mopping a floor. Going faster gets the floor wet sooner, but streaks stay behind. A tree that counts only the speed forgets the streaks.',
+            'Think of turning up the oven so you can eat sooner. You also look through the little window to see that the crust is not burning. That way you see at once what the hurry costs, not only at the table.',
           ],
           ask: ['r1', 'c1'],
         },
@@ -216,7 +218,7 @@ export default {
           id: 'depth',
           title: 'How deep, per branch',
           teach: [
-            'A common rule is to stop where a team can act every week. What you decide now is that this is rarely the same depth everywhere. Go deeper where a branch is big and its cause is unclear. Stay shallow where it is small, or where you already know what to do. Take the duration of a power outage: detecting the fault, travel, finding the cause, repair and switching back. If the data show that finding the cause is the biggest step, that branch gets two more levels: information from the control room, remote diagnosis and the crew on site. The other branches stay as they are.',
+            'A common rule: stop where a team can act every week. The depth of a tree is then rarely the same everywhere. Go deeper where a branch is big and its cause unclear. Stay shallow where it is small, or where you already know what to do. Take the duration of a power outage: detecting the fault, travel, finding the cause, repair and switching back. If data show that finding the cause is biggest, split only that branch: information from the control room, remote diagnosis and the crew on site.',
             'Every level costs something: a number that someone must measure every week, and an owner. A level with no data and no owner is a guess drawn as a box. Too shallow gives a slogan nobody can act on, too deep gives forty numbers nobody reads. A check per branch: if I split this, would anyone do something different? If not, stop.',
           ],
           why: [
@@ -225,11 +227,12 @@ export default {
           ],
           simpler: [
             'Think of a map. For the stretch you do not know you zoom in on the street plan, and for the motorway you look at the whole country. A map zoomed in everywhere would be too big to read.',
+            'Think of plants in your home. Every extra plant needs water and someone who remembers it. Put in too many and you forget half of them. So only add one when somebody is really going to look after it.',
           ],
           pictures: [
             {
               id: 'perf.kpis.shape.depth',
-              alt: 'Driver tree for the duration of a power outage: five branches, of which only finding the cause has a second level, with information from the control room, remote diagnosis and the crew on site.',
+              alt: 'Driver tree for the duration of a power outage: five branches, only finding the cause split further, into control room information, remote diagnosis and the crew on site.',
             },
           ],
           ask: ['r2', 'c2'],
@@ -238,7 +241,7 @@ export default {
           id: 'audience',
           title: 'One tree, several depths',
           teach: [
-            'The same tree is read at different depths. The director sees the top two levels and the one or two red branches. The plant manager sees three levels. A crew sees only its own branches, with three to seven numbers, because a team steers on only a few at a time. So you do not draw three trees but one, and show each reader the part that fits his decision. When two teams share a branch, such as waiting for a crew, which depends on both planning and the field crews, one of them gets the owner role and the other a supporting number. Otherwise nobody owns the branch.',
+            'One tree is read at different depths. The director sees the top two levels and the red branches, the plant manager three levels. A crew sees only its own branches, with three to seven numbers, because a team steers on only a few at a time. Show each reader the part that fits his decision. A shared branch, such as waiting for a crew, depends on both planning and the field crews. Give one of them the owner role and the other a supporting number, or nobody owns the branch.',
             'The balanced scorecard looks at a business unit from four views (financial, customer, internal processes, learning and growth) and does a different job: it checks whether the board as a whole is in balance. The scorecard says something is off, the tree says where to look. So use the scorecard for the overview and draw a tree under a number that turns red. The trap is a scorecard that holds the numbers of every tree: it is then no longer an overview.',
           ],
           why: [
@@ -247,6 +250,7 @@ export default {
           ],
           simpler: [
             'Think of the flight information at an airport. The big board shows all departures, the gate shows only your flight. It is the same information at a different depth for each reader.',
+            'Think of a car and a garage. A light on the dashboard says something is wrong. What is wrong, the mechanic looks for under the bonnet. Put every part on the dashboard and nobody can read it any more.',
           ],
           example: {
             kind: 'faded',
@@ -267,13 +271,13 @@ export default {
         },
         {
           q: 'A press line raises its rate per running hour by 10 percent, and the share of good parts drops. A colleague says: “So good output goes up 10 percent.” What do you say?',
-          options: ['Yes: in a math tree every gain in a branch carries through to the top in full', 'It is exact, as long as the rate is measured every week on the line', 'The rate does not belong in the tree, because it hurts the good share', 'No: the branches push each other, so check the good share with data'],
+          options: ['Yes: in a math tree a gain in a branch carries through to the top in full', 'It is exact, as long as the rate is measured every week on the line', 'The rate does not belong in the tree, because it hurts the good share', 'No: the branches push each other, so check the good share with data'],
           answer: 'No: the branches push each other, so check the good share with data',
           why: 'The multiplication only holds when the other factors stay where they are. When one drops along with the rate, the gain is smaller. Data show how much.',
         },
         {
           q: 'A branch in the tree is small and has no data and no owner. What do you do with it?',
-          options: ['Split it further, so the tree is complete and no branch is left unexplained', 'Leave it at this level: a split would be a box nobody can measure or own', 'Give it to the director, because he sees the whole and can decide on it', 'Remove the branch, because a small branch does not matter for the result'],
+          options: ['Split it up, so the tree is complete and no branch is left unexplained', 'Leave it at this level: a split would be a box nobody can measure or own', 'Give it to the director, because he sees the whole and can decide on it', 'Remove the branch, because a small branch does not matter for the result'],
           answer: 'Leave it at this level: a split would be a box nobody can measure or own',
           why: 'Every level costs a number and an owner. A level without them is a guess. Removing the branch makes the tree incomplete, because it still belongs to the result.',
         },

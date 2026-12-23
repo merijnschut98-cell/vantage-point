@@ -137,3 +137,140 @@ test('a push refused for the wrong account tells the app once too', async () => 
   assert.equal(r.syncer.status().error, 'account');
   assert.equal(r.syncer.status().lastSync, null);
 });
+
+// Restoring a backup: an older state may only reach the cloud through a merge.
+const round = (ts) => ({ ts, drill: 'minute', metrics: { words: 9, fillerRate: 1 } });
+function service() {
+  const s = { row: null, fail: false, gate: null, state: { ...defaultState(), xp: 130, history: [round(2), round(1)] } };
+  const older = () => { s.state = { ...defaultState(), xp: 120, history: [round(1)] }; };
+  const cloud = {
+    pull: async () => { if (s.gate) await s.gate; return s.fail ? { ok: false, error: 'network' } : { ok: true, state: s.row }; },
+    push: async (state) => { s.row = state; return { ok: true }; },
+  };
+  const syncer = createSyncer({ cloud, getState: () => s.state, setState: (x) => { s.state = x; }, schedule: () => 1, cancel: () => {} });
+  return { s, syncer, older, rounds: () => s.row.history.map((e) => e.ts) };
+}
+
+test('leaving the app pushes only after a pull, merge and push have worked', async () => {
+  const { s, syncer } = service();
+  await syncer.leaving();
+  assert.equal(s.row, null, 'not before the first sync');
+  await syncer.syncNow();
+  s.state = { ...s.state, xp: 140 };
+  await syncer.leaving();
+  assert.equal(s.row.xp, 140);
+  s.fail = true;
+  await syncer.syncNow();
+  s.state = { ...s.state, xp: 150 };
+  await syncer.leaving();
+  assert.equal(s.row.xp, 140, 'not after a failed sync');
+});
+
+test('after a restore nothing is pushed on leaving until the merge has worked, and then both rounds are there', async () => {
+  const { s, syncer, older, rounds } = service();
+  await syncer.syncNow();
+  older();
+  s.fail = true;
+  const res = await syncer.restored();
+  assert.equal(res.ok, false);
+  await syncer.leaving();
+  assert.deepEqual(rounds(), [2, 1]);
+  s.fail = false;
+  await syncer.syncNow();
+  assert.deepEqual(rounds(), [2, 1]);
+  assert.deepEqual(s.state.history.map((e) => e.ts), [2, 1]);
+  assert.equal(s.state.xp, 130);
+});
+
+test('a restore while a sync is running: that sync does not count, and another one follows', async () => {
+  const { s, syncer, older, rounds } = service();
+  await syncer.syncNow();
+  // A push that hangs: the running sync merged before the restore and ends after it.
+  let release;
+  s.gate = new Promise((r) => { release = r; });
+  const running = syncer.syncNow();
+  older();
+  const after = syncer.restored();
+  await syncer.leaving();
+  assert.deepEqual(rounds(), [2, 1]);
+  release();
+  await running;
+  const res = await after;
+  assert.equal(res.ok, true);
+  assert.deepEqual(rounds(), [2, 1]);
+  assert.deepEqual(s.state.history.map((e) => e.ts), [2, 1]);
+});
+
+test('a sync that started before a restore does not allow a push on leaving', async () => {
+  const state = { now: { ...defaultState(), xp: 130 }, row: null, pulls: 0 };
+  let release;
+  const cloud = {
+    pull: async () => { state.pulls += 1; return state.pulls > 1 ? { ok: false, error: 'network' } : { ok: true, state: null }; },
+    push: (x) => new Promise((r) => { release = () => { state.row = x; r({ ok: true }); }; }),
+  };
+  const syncer = createSyncer({ cloud, getState: () => state.now, setState: (x) => { state.now = x; }, schedule: () => 1, cancel: () => {} });
+  const running = syncer.syncNow();
+  while (!release) await new Promise((r) => setImmediate(r));
+  state.now = { ...defaultState(), xp: 120 };
+  const after = syncer.restored();
+  release();
+  await running;
+  await after; // its pull fails
+  await syncer.leaving();
+  assert.equal(state.row.xp, 130);
+});
+
+// Another device may have written a newer row: without new work here, leaving must not push.
+test('leaving the app pushes nothing when nothing that syncs has changed', async () => {
+  const { s, syncer } = service();
+  await syncer.syncNow();
+  s.row = { marker: 'another device' };
+  await syncer.leaving();
+  assert.deepEqual(s.row, { marker: 'another device' }, 'nothing changed');
+  s.state = { ...s.state, ui: { syncPending: null }, settings: { ...s.state.settings, syncOn: true }, plan: { cue: 'x', hour: 1 } };
+  await syncer.leaving();
+  assert.deepEqual(s.row, { marker: 'another device' }, 'only what stays on this device changed');
+  s.state = { ...s.state, xp: 140 };
+  await syncer.leaving();
+  assert.equal(s.row.xp, 140);
+});
+
+test('a restore during a sync that brought something in still reports a change', async () => {
+  const { s, syncer } = service();
+  s.row = { ...defaultState(), xp: 500 };
+  const running = syncer.syncNow();
+  const after = syncer.restored();
+  assert.equal((await running).changed, true);
+  assert.equal((await after).changed, true);
+});
+
+test('what the merge earned on this device goes to the row in the same sync', async () => {
+  const s = { state: { ...defaultState(), xp: 10 }, row: { ...defaultState(), xp: 50 } };
+  const syncer = createSyncer({
+    cloud: { pull: async () => ({ ok: true, state: s.row }), push: async (x) => { s.row = x; return { ok: true }; } },
+    getState: () => s.state,
+    setState: (x) => { s.state = { ...x, badges: { packRunner: 5 } }; }, // as app.js does through afterSync
+  });
+  await syncer.syncNow();
+  assert.deepEqual(s.row.badges, { packRunner: 5 });
+});
+
+test('a change during a slow sync is synced by its own timer', async () => {
+  const s = { state: { ...defaultState(), xp: 10 }, row: null };
+  let release;
+  let fire;
+  const cloud = {
+    pull: async () => ({ ok: true, state: s.row }),
+    push: async (x) => { if (!release) await new Promise((r) => { release = r; }); s.row = x; return { ok: true }; },
+  };
+  const syncer = createSyncer({ cloud, getState: () => s.state, setState: (x) => { s.state = x; }, schedule: (fn) => { fire = fn; return 1; }, cancel: () => {} });
+  const running = syncer.syncNow();
+  while (!release) await new Promise((r) => setImmediate(r));
+  s.state = { ...s.state, xp: 99 };
+  syncer.changed();
+  const timer = fire();
+  release();
+  await running;
+  await timer;
+  assert.equal(s.row.xp, 99);
+});

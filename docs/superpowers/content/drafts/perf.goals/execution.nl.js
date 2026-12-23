@@ -51,7 +51,7 @@ export default {
           id: 'leads',
           title: 'Voorlopende cijfers, kort',
           teach: [
-            'Een achterlopend cijfer (lag measure) zegt of het doel is gehaald. Als je het ziet, is het werk erachter al voorbij. Een voorlopend cijfer (lead measure) laat eerder zien of je er waarschijnlijk komt. De auteurs vragen twee dingen: het voorspelt het resultaat, en het team kan het beïnvloeden.\n\nDe module over kengetallen leert voorlopend en achterlopend volledig.',
+            'Een achterlopend cijfer (lag measure) zegt of het doel is gehaald. Als je het ziet, is het werk erachter al voorbij. Een voorlopend cijfer (lead measure) laat eerder zien of je er waarschijnlijk komt. De auteurs vragen twee dingen: het voorspelt het resultaat, en het team kan het beïnvloeden.\n\nDe module Indicatoren die sturen leert voorlopend en achterlopend volledig.',
           ],
           why: [
             'Aan het resultaat van vorige maand kan een team niet werken. Wel aan iets van deze week, als dat het resultaat echt aandrijft.',
@@ -83,22 +83,25 @@ export default {
       said: 'Wat je hoort in projecten: “Dit hadden we maanden geleden afgesproken. Wanneer hadden we het moeten doen?”',
       recall: [
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Een bakkerij start met 4DX. Wat hoort bij haar wervelwind?',
           options: ['Een brand die de hele bakkerij een week of langer stillegt', 'De orders van vandaag gebakken de deur uit krijgen', 'De nieuwe ideeën die de eigenaar van een vakbeurs meeneemt', 'De verwarring terwijl het personeel een nieuwe oven leert kennen'],
           answer: 'De orders van vandaag gebakken de deur uit krijgen',
           why: 'Het is gewoon werk, geen crisis. Het is nodig, en het concurreert met elke verbetering.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Welke regel is het beste geschreven als wildly important goal?',
           kind: 'best',
-          options: ['Veel beter gaan leveren dan we vorig jaar deden', 'Te late orders van 40 naar 15 per maand voor 1 oktober', 'Elke maandagochtend een leveroverleg houden', 'Te late orders zo laag houden als we ook maar kunnen'],
+          options: ['Veel beter gaan leveren dan we vorig jaar deden', 'Te late orders van 40 naar 15 per maand voor 1 oktober', 'Op maandagochtend een leveroverleg houden', 'Te late orders zo laag houden als we ook maar kunnen'],
           answer: 'Te late orders van 40 naar 15 per maand voor 1 oktober',
           close: 'Te late orders zo laag houden als we ook maar kunnen',
           why: 'Er staat waar je nu bent, waar je heen wilt en wanneer. “Zo laag als we kunnen” mist de laatste twee.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Wat voegt een voorlopend cijfer toe aan een achterlopend cijfer?',
-          options: ['Het bewijst achteraf dat het doel is gehaald', 'Het toont op tijd iets waar het team nog op kan sturen', 'Het vervangt het doel zodra het team begonnen is', 'Het stelt elke week een strakkere norm voor hetzelfde'],
+          options: ['Het bewijst achteraf dat het doel is gehaald', 'Het toont op tijd iets waar het team nog op kan sturen', 'Het vervangt het doel zodra het team begonnen is', 'Het stelt wekelijks een strakkere norm voor hetzelfde'],
           answer: 'Het toont op tijd iets waar het team nog op kan sturen',
           why: 'Het achterlopende cijfer zegt hoe het afliep. Het voorlopende komt eerder, voorspelt dat en ligt binnen bereik.',
         },
@@ -116,16 +119,17 @@ export default {
       ],
       practice: [
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Wat doet de dagelijkse wervelwind? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Hij vraagt nu meteen aandacht', 'Hij houdt het bedrijf draaiende', 'Hij kan nieuw werk verdringen', 'Hij verdwijnt zodra er een WIG is', 'Hij wijst op slecht leiderschap'],
+          options: ['Hij wijst op slecht leiderschap', 'Hij vraagt nu meteen aandacht', 'Hij verdwijnt zodra er een WIG is', 'Hij houdt het bedrijf draaiende', 'Hij kan nieuw werk verdringen'],
           answers: ['Hij vraagt nu meteen aandacht', 'Hij houdt het bedrijf draaiende', 'Hij kan nieuw werk verdringen'],
           why: 'De wervelwind blijft. 4DX maakt daarbinnen ruimte voor één verbetering.',
         },
         {
           q: 'Een team wil vijf wildly important goals. Wat zouden de auteurs van 4DX zeggen?',
-          options: ['Vijf kan, als elk doel een eigen scorebord heeft', 'Breng het terug tot hooguit twee', 'Neem er vijf en geef elk één week per maand', 'Laat ieder teamlid een eigen doel uitkiezen'],
-          answer: 'Breng het terug tot hooguit twee',
+          options: ['Vijf kan, met een eigen scorebord per doel', 'Breng het terug tot hooguit twee doelen', 'Neem er vijf en geef ze om de beurt een week', 'Laat ieder teamlid een eigen doel uitkiezen'],
+          answer: 'Breng het terug tot hooguit twee doelen',
           why: 'Hun regel is dat geen team aan meer dan twee WIG’s tegelijk werkt.',
         },
         {
@@ -196,7 +200,7 @@ export default {
           id: 'leads',
           title: 'Twee voorlopende cijfers kiezen',
           teach: [
-            'Zet met het team op een rij wat het anders kan doen. Toets elk idee: voorspelt het het doel, kan het team het beïnvloeden, en komt het steeds terug in plaats van eenmalig werk? Kies er een of twee en tel ze per week of per dag.\n\nHoe je een voorlopend cijfer vindt en controleert staat in de kengetallenmodule, onderwerp Voorlopend en achterlopend.',
+            'Zet met het team op een rij wat het anders kan doen. Toets elk idee: voorspelt het het doel, kan het team het beïnvloeden, en komt het steeds terug in plaats van eenmalig werk? Kies er een of twee en tel ze per week of per dag.\n\nHoe je een voorlopend cijfer vindt en controleert staat in de module Indicatoren die sturen, onderwerp Voorlopend en achterlopend.',
           ],
           why: [
             'Een eenmalige actie is één keer klaar en voorspelt daarna niets. Terugkerend gedrag kun je week na week tellen en bijsturen.',
@@ -210,7 +214,7 @@ export default {
           id: 'scoreboard',
           title: 'Een spelersbord',
           teach: [
-            'Dit bord is voor het team, niet voor een rapport aan het management. De auteurs toetsen het met vier vragen: is het simpel, ziet het team het makkelijk, staan voorlopend en achterlopend erop, en zie je binnen zo’n vijf seconden of je wint?\n\nLaat het team het tekenen en noem wie het wanneer bijwerkt. Een whiteboard is genoeg.',
+            'Een spelersbord is voor het team, niet voor een rapport aan het management. De auteurs toetsen het met vier vragen: is het simpel, ziet het team het makkelijk, staan voorlopend en achterlopend erop, en zie je binnen zo’n vijf seconden of je wint?\n\nLaat het team het tekenen en noem wie het wanneer bijwerkt. Een whiteboard is genoeg.',
           ],
           why: [
             'Naar een bord dat uitleg vraagt, kijkt niemand. Een bord dat het team zelf tekende, blijft eerder actueel.',
@@ -224,7 +228,7 @@ export default {
           id: 'session',
           title: 'De wekelijkse sessie',
           teach: [
-            'Kom op een vaste tijd bijeen, minstens wekelijks, alleen over de WIG. De auteurs houden het op hooguit 20 tot 30 minuten. Drie stappen: melden hoe de toezeggingen van vorige week gingen, naar het bord kijken en nieuwe doen.\n\nIeder beantwoordt: welke een of twee dingen kan ik deze week doen die het bord het meest bewegen?',
+            'Houd de WIG-sessie op een vaste tijd, minstens wekelijks, alleen over de WIG. De auteurs houden het op hooguit 20 tot 30 minuten. Drie stappen: melden hoe de toezeggingen van vorige week gingen, naar het bord kijken en nieuwe doen.\n\nIeder beantwoordt: welke een of twee dingen kan ik deze week doen die het bord het meest bewegen?',
           ],
           why: [
             'Een toezegging die je zelf kiest en voor collega’s uitspreekt, vergeet je minder snel dan een uitgedeelde taak.',
@@ -242,6 +246,7 @@ export default {
       said: 'Wat je hoort in projecten: “Wat ga je precies doen voor volgende week dinsdag?”',
       recall: [
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Een expeditieteam twijfelt tussen te late vrachtwagens en traag papierwerk. Wat is de beste vraag om zijn WIG te kiezen?',
           kind: 'best',
           options: ['“Welke van die twee klussen kost ons nu de meeste uren?”', '“Als de rest gelijk blijft, wat merkt de klant dan het meest?”', '“Welk doel koos het magazijnteam dit jaar voor zichzelf?”', '“Welke van de twee krijgen we zonder extra moeite af?”'],
@@ -252,18 +257,20 @@ export default {
         {
           q: 'Een magazijnteam wil minder pickfouten. Wat is het beste voorlopende cijfer?',
           kind: 'best',
-          options: ['Pickfouten die klanten elke maand melden', 'Deel van de picks dat met een locatiescan is gecontroleerd', 'Voor eind mei op alle stellingen nieuwe etiketten aanbrengen', 'Overuren die in het hele magazijn worden gemaakt'],
+          options: ['Pickfouten die klanten maandelijks melden', 'Deel van de picks dat met een locatiescan is gecontroleerd', 'Voor eind mei op de stellingen nieuwe etiketten aanbrengen', 'Overuren die in het hele magazijn worden gemaakt'],
           answer: 'Deel van de picks dat met een locatiescan is gecontroleerd',
-          close: 'Voor eind mei op alle stellingen nieuwe etiketten aanbrengen',
+          close: 'Voor eind mei op de stellingen nieuwe etiketten aanbrengen',
           why: 'Scannen komt steeds terug en de pickers beheersen het. Etiketten zijn eenmalig werk. Gemelde fouten lopen achter.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Welk scorebord doet zijn werk voor het team?',
-          options: ['Een maandelijkse presentatie met trends van alle zestig cijfers', 'Een muurgrafiek waarop het team meteen ziet of het voorligt', 'Een spreadsheet die de leider bijhoudt en op verzoek mailt', 'Een lijst van alle open teamacties met de naam per eigenaar erbij'],
+          options: ['Een maandelijkse presentatie met de trends van zestig cijfers', 'Een muurgrafiek waarop het team meteen ziet of het voorligt', 'Een spreadsheet die de leider bijhoudt en op verzoek mailt', 'Een lijst van de open teamacties met de naam per eigenaar erbij'],
           answer: 'Een muurgrafiek waarop het team meteen ziet of het voorligt',
           why: 'Simpel, zichtbaar, voorlopend en achterlopend samen, in seconden te lezen.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Een teamlid zegt in de sessie: “Ik ga proberen beter op de kwaliteit te letten.” Wat is de beste reactie?',
           kind: 'best',
           options: ['“Goed, aandacht is wat we nodig hebben. Volgende, graag.”', '“Wat doe je voor volgende week dat we kunnen nagaan?”', '“Ik geef je wel een taak, dat is sneller voor ons allebei.”', '“Laat kwaliteit erbuiten, de sessie gaat over het doel.”'],
@@ -274,10 +281,11 @@ export default {
       ],
       practice: [
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Welke zijn eenmalige acties en geen voorlopende cijfers? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een tweede etikettenscanner kopen', 'Alle vloerlijnen overschilderen', 'De nieuwe checklist schrijven', 'Deel nagetelde dozen per dienst', 'Controles bij de dienststart'],
-          answers: ['Een tweede etikettenscanner kopen', 'Alle vloerlijnen overschilderen', 'De nieuwe checklist schrijven'],
+          options: ['Een tweede etikettenscanner kopen', 'Controles bij de dienststart', 'De vloerlijnen overschilderen', 'Deel nagetelde dozen per dienst', 'De nieuwe checklist schrijven'],
+          answers: ['Een tweede etikettenscanner kopen', 'De vloerlijnen overschilderen', 'De nieuwe checklist schrijven'],
           why: 'Het kunnen goede weektoezeggingen zijn, maar eenmaal gedaan valt er niets meer te volgen.',
         },
         {
@@ -319,7 +327,7 @@ export default {
       terms: [
         { term: 'Spelersbord', def: 'Een simpel bord dat het team zelf bijhoudt en in seconden kan lezen.' },
         { term: 'WIG-sessie', def: 'Een kort, frequent overleg alleen over de WIG: melden, terugkijken, toezeggen.' },
-        { term: 'Toezegging (commitment)', def: 'Iets concreets dat iemand zelf kiest om deze week een voorlopend cijfer te bewegen.' },
+        { term: 'Toezegging', def: 'Iets concreets dat iemand zelf kiest om deze week een voorlopend cijfer te bewegen.' },
       ],
     },
     // Gevorderd. Voegt toe: kiezen of 4DX bij dit team en doel past, het naast het dagritme en hoshin plaatsen, het bord verklaren met getoetste theorie, en de tellerval herkennen. Recall r0 t/m r3.
@@ -330,7 +338,7 @@ export default {
       pre: [
         {
           q: 'Een proces heeft een terugkerende fout en niemand kent de oorzaak. Een manager stelt 4DX voor met twee voorlopende cijfers. Wat is het grootste probleem?',
-          options: ['Een fout kun je nooit als van X naar Y schrijven', 'Welke acties hem voorspellen is nog een gok', 'Een fout is iets voor onderhoud en niet voor een WIG', 'Het doel moet eerst over meer teams worden verdeeld'],
+          options: ['Een fout past niet in de vorm “van X naar Y”', 'Welke acties hem voorspellen is nog een gok', 'Een fout is iets voor onderhoud en niet voor een WIG', 'Het doel moet eerst over meer teams worden verdeeld'],
           answer: 'Welke acties hem voorspellen is nog een gok',
           why: 'Zonder bekende oorzaak is een voorlopend cijfer een gok. Zoek eerst de oorzaak, bijvoorbeeld met een A3.',
         },
@@ -354,7 +362,7 @@ export default {
           id: 'rhythm',
           title: 'Naast het dagritme',
           teach: [
-            'Tier-overleggen, behandeld in de module over overlegritme, pakken de problemen van vandaag. De WIG-sessie werkt aan één verandering. Ons advies: houd de agenda’s apart en hang de sessie aan een moment dat er al is. Volgt het dagoverleg het doel al goed, voeg dan alleen de weektoezegging toe.',
+            'Tier-overleggen, behandeld in de module Ritme en overleg, pakken de problemen van vandaag. De WIG-sessie werkt aan één verandering. Ons advies: houd de agenda’s apart en hang de sessie aan een moment dat er al is. Volgt het dagoverleg het doel al goed, voeg dan alleen de weektoezegging toe.',
             'Een hoshin-doorbraak (onderwerp cascade) wordt over niveaus heen gekozen, met catchball. Een WIG kan het deel van het team daarin zijn. De auteurs zeggen ook dat de top team-WIG’s mag afkeuren, maar niet dicteren.',
           ],
           why: [
@@ -388,7 +396,7 @@ export default {
           id: 'count',
           title: 'Als alleen de telling telt',
           teach: [
-            'Een voorlopend cijfer is een gok dat deze actie dat resultaat aandrijft. Wordt het zelf de norm, dan kunnen mensen de telling verhogen zonder het effect: rondes afvinken vanachter het bureau, controles van een paar tellen.\n\nLees voorlopend en achterlopend daarom naast elkaar, met de vertraging die je verwacht, en kijk naar het werk zelf. De kengetallenmodule leert deze controle.',
+            'Een voorlopend cijfer is een gok dat deze actie dat resultaat aandrijft. Wordt het zelf de norm, dan kunnen mensen de telling verhogen zonder het effect: rondes afvinken vanachter het bureau, controles van een paar tellen. Dat is de tellerval.\n\nLees voorlopend en achterlopend daarom naast elkaar, met de vertraging die je verwacht, en kijk naar het werk zelf. De module Indicatoren die sturen leert deze controle.',
           ],
           why: [
             'Groen voorlopend en vlak achterlopend betekent dat er iets niet klopt: de actie wordt slecht gedaan, de vertraging is langer, of de gok was fout.',
@@ -408,7 +416,8 @@ export default {
       said: 'Wat je hoort in projecten: “We hebben alle controles gedaan. Waarom beweegt het cijfer dan niet?”',
       recall: [
         {
-          q: 'Welke situatie is de beste voor 4DX?',
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
+          q: 'Je kunt één van vier teams helpen met 4DX. Welke situatie past het beste bij die aanpak?',
           kind: 'best',
           options: ['Een servicedesk waarvan de vertraging vooral aan een leverancier ligt', 'Een ploeg die weet waarom ombouwen uitloopt en dat kan veranderen', 'Een lab dat snel een helemaal nieuwe testmethode moet uitzoeken', 'Een lijn met een storing die niemand tot nu toe kon verklaren'],
           answer: 'Een ploeg die weet waarom ombouwen uitloopt en dat kan veranderen',
@@ -425,13 +434,13 @@ export default {
         },
         {
           q: 'Wat kun je eerlijk zeggen over onderzoek en een 4DX-scorebord?',
-          options: ['Experimenten hebben laten zien dat 4DX-borden resultaten verhogen', 'Voortgang noteren helpt; 4DX als geheel mist een gecontroleerde toets', 'Alle feedback helpt, dus een groter bord helpt nog meer', 'Er is geen enkel onderzoek naar iets wat een scorebord doet'],
+          options: ['Experimenten hebben laten zien dat 4DX-borden resultaten verhogen', 'Voortgang noteren helpt; 4DX als geheel mist een gecontroleerde toets', 'Feedback helpt, dus een groter bord helpt nog meer', 'Er is geen onderzoek naar wat een scorebord doet'],
           answer: 'Voortgang noteren helpt; 4DX als geheel mist een gecontroleerde toets',
           why: 'De bevindingen gaan over voortgang volgen, doelen en feedback in het algemeen. Sommige feedback verlaagt zelfs de prestatie.',
         },
         {
           q: 'Een voorlopend cijfer haalt wekenlang de norm, het achterlopende beweegt niet. Wat controleer je eerst?',
-          options: ['Of de norm voor de actie niet hoger moet', 'Of de actie goed wordt gedaan en het resultaat aandrijft', 'Of je het achterlopende cijfer door een makkelijker kunt vervangen', 'Of het team elke week genoeg toezeggingen doet'],
+          options: ['Of de norm voor de actie niet hoger moet', 'Of de actie goed wordt gedaan en het resultaat aandrijft', 'Of je het achterlopende cijfer door een makkelijker kunt vervangen', 'Of het team wekelijks genoeg toezeggingen doet'],
           answer: 'Of de actie goed wordt gedaan en het resultaat aandrijft',
           why: 'Houd ook rekening met de vertraging. Een telling kan vol zijn terwijl het werk erachter dun is of ernaast zit.',
         },
@@ -440,7 +449,7 @@ export default {
         {
           q: 'Wat pleit ertegen om nu voor dit doel met 4DX te starten? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De oorzaak van het gat is onbekend', 'Een andere afdeling zit aan de knoppen', 'Niemand gebruikte de nieuwe werkwijze al', 'Het team overlegt al elke dag', 'Het doel heeft een beginstand en datum'],
+          options: ['Het team overlegt al dagelijks', 'De oorzaak van het gat is onbekend', 'Het doel heeft een beginstand en datum', 'Een andere afdeling zit aan de knoppen', 'Niemand gebruikte de nieuwe werkwijze al'],
           answers: ['De oorzaak van het gat is onbekend', 'Een andere afdeling zit aan de knoppen', 'Niemand gebruikte de nieuwe werkwijze al'],
           why: 'Een dagoverleg en een helder doel helpen juist.',
         },
@@ -458,9 +467,9 @@ export default {
         {
           q: 'Op een bord staat bij de naam van elke operator een rode of groene stip. Wat is het beste advies?',
           kind: 'best',
-          options: ['Zo laten, want met namen op een bord gaan mensen harder werken', 'Teamcijfers over het werk tonen, zonder ranglijst van mensen', 'De stippen houden en elke week de groenste een kleine prijs geven', 'Het bord weghalen, want elke zichtbare stand doet kwaad'],
+          options: ['Zo laten, want met namen op een bord gaan mensen harder werken', 'Teamcijfers over het werk tonen, zonder ranglijst van mensen', 'De stippen houden en wekelijks de groenste een kleine prijs geven', 'Het bord weghalen, want een zichtbare stand doet kwaad'],
           answer: 'Teamcijfers over het werk tonen, zonder ranglijst van mensen',
-          close: 'Het bord weghalen, want elke zichtbare stand doet kwaad',
+          close: 'Het bord weghalen, want een zichtbare stand doet kwaad',
           why: 'Feedback die naar de persoon wijst kan averechts werken. Een teamstand over het werk houdt het voordeel van zicht op voortgang.',
         },
       ],
@@ -511,7 +520,7 @@ export default {
           id: 'blame',
           title: 'Het bord als schandpaal',
           teach: [
-            'Een scorebord moet een team laten zien of zijn gok werkt. Gebruik je het om te beschamen, dan kan het veilige doelen en mooie cijfers uitlokken. Dat is de waarschuwing van Campbell (1979, module over gedrag): hoe meer een cijfer bepaalt wat mensen overkomt, hoe meer het wordt verbogen. Kluger en DeNisi vonden dat feedback minder goed werkt naarmate de aandacht meer naar de persoon gaat.',
+            'Een scorebord moet een team laten zien of zijn gok werkt. Gebruik je het om te beschamen, dan kan het veilige doelen en mooie cijfers uitlokken. Dat is de waarschuwing van Campbell (1979, module Gedrag en prikkels): hoe meer een cijfer bepaalt wat mensen overkomt, hoe meer het wordt verbogen. Kluger en DeNisi vonden dat feedback minder goed werkt naarmate de aandacht meer naar de persoon gaat.',
             'Bij een gemiste toezegging begint het voorbeeld van de auteurs zelf met respect tonen, zegt dan hoe belangrijk iemands bijdrage voor het team is, en vraagt of die volgende week kan inhalen. Ons advies aan leiders: vraag wat in de weg zat voor je vraagt wie.',
           ],
           why: [
@@ -528,7 +537,7 @@ export default {
           id: 'more',
           title: 'Nog een doel erbij',
           teach: [
-            'Leiders blijven goede ideeën krijgen, en elk komt binnen als “ook belangrijk”. De regel van de auteurs is hooguit twee WIG’s per team. Vraag de leider: welke van nu vervangt dit? Of parkeer het tot een WIG is gehaald.\n\nDringende zaken zoals een veiligheidsprobleem pak je meteen op in het dagelijkse werk. Dat hoeft geen WIG te worden.',
+            'Leiders blijven goede ideeën krijgen, en elk komt binnen als “ook belangrijk”. Zo ontstaat doelstapeling. De regel van de auteurs is hooguit twee WIG’s per team. Vraag de leider: welke van nu vervangt dit? Of parkeer het tot een WIG is gehaald.\n\nDringende zaken zoals een veiligheidsprobleem pak je meteen op in het dagelijkse werk. Dat hoeft geen WIG te worden.',
           ],
           why: [
             'Elk extra doel neemt uren van de andere. Zonder uitgesproken ruil kiest het team in stilte, vaak voor wat de baas het laatst noemde.',
@@ -542,7 +551,7 @@ export default {
           id: 'after',
           title: 'Na de consultant',
           teach: [
-            'Een ritme dat jij leidt, stopt als jij weggaat. De auteurs willen dat de eigen teamleider 4DX leidt, als blijvend proces en niet als eenmalig evenement.\n\nDus, als ons advies: laat de leider vanaf week twee voorzitten, laat een teamlid het bord bijwerken, spreek af wie de leider coacht en prik een datum om te beslissen over doorgaan.',
+            'Een ritme dat jij leidt, stopt als jij weggaat. De auteurs willen dat de eigen teamleider 4DX leidt, als blijvend proces en niet als eenmalig evenement.\n\nOns advies voor de overdracht is daarom: laat de leider vanaf week twee voorzitten, laat een teamlid het bord bijwerken, spreek af wie de leider coacht en prik een datum om te beslissen over doorgaan.',
           ],
           why: [
             'Mensen kijken waar hun eigen leider tijd aan geeft. Een sessie die alleen is als de consultant komt, lijkt vrijblijvend.',
@@ -592,12 +601,13 @@ export default {
         {
           q: 'Een teamlid meldt een gemiste toezegging. Wat is de beste eerste reactie van de leider?',
           kind: 'best',
-          options: ['“Wie had er nog meer voor moeten zorgen dat dit gebeurde?”', '“Er zat vast iets in de weg; wat maakt dat het deze week lukt?”', '“Geen enkel probleem, toezeggingen zijn maar een richtlijn.”', '“Ik noteer het voor je volgende beoordelingsgesprek.”'],
+          options: ['“Wie had er nog meer voor moeten zorgen dat dit gebeurde?”', '“Er zat vast iets in de weg; wat maakt dat het deze week lukt?”', '“Geen probleem, toezeggingen zijn maar een richtlijn.”', '“Ik noteer het voor je volgende beoordelingsgesprek.”'],
           answer: '“Er zat vast iets in de weg; wat maakt dat het deze week lukt?”',
-          close: '“Geen enkel probleem, toezeggingen zijn maar een richtlijn.”',
+          close: '“Geen probleem, toezeggingen zijn maar een richtlijn.”',
           why: 'Zo blijft de toezegging serieus zonder dat eerlijkheid duur wordt. Wegwuiven holt de sessie uit.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Een directeur wil een derde WIG geven aan een team dat er twee heeft. Wat zeg je het beste?',
           kind: 'best',
           options: ['“Voeg hem toe en maak de weeksessie langer om hem in te passen.”', '“Welke van de twee moet wijken, of kan deze wachten?”', '“De methode verbiedt het, dus daar kan ik u niet mee helpen.”', '“Geef hem aan het halve team, dan heeft niemand er drie.”'],
@@ -607,11 +617,12 @@ export default {
         },
         {
           q: 'Je coacht teamleider Nadia en vertrekt in juni. Welk plan geeft haar weeksessie de beste kans?',
-          options: ['Jij zit voor tot juni en zij neemt het op je laatste dag over', 'Zij zit vanaf week twee voor, jij coacht, samen oordeel je in mei', 'Het bord wordt digitaal, zodat herinneringen de mensen vanzelf bereiken', 'De vestigingsdirecteur schuift na je vertrek bij elke sessie aan'],
+          options: ['Jij zit voor tot juni en zij neemt het op je laatste dag over', 'Zij zit vanaf week twee voor, jij coacht, samen oordeel je in mei', 'Het bord wordt digitaal, zodat herinneringen de mensen vanzelf bereiken', 'De vestigingsdirecteur schuift na je vertrek bij de sessies aan'],
           answer: 'Zij zit vanaf week twee voor, jij coacht, samen oordeel je in mei',
           why: 'Het eigenaarschap verhuist terwijl er nog hulp is. Herinneringen en bezoekers vervangen de leider niet.',
         },
         {
+          lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Een folder zegt: “4DX is bewezen, kijk naar deze resultaten.” Wat is het beste antwoord?',
           kind: 'best',
           options: ['“Dit zijn klantverhalen van de verkoper, geen gecontroleerde toets.”', '“Zulke resultaten zijn vast verzonnen, dus ik zou ze gewoon negeren.”', '“Met zoveel verhalen kunnen we op hetzelfde effect rekenen.”', '“Bewijs doet er niet toe zolang de teams het prettig vinden.”'],
@@ -622,9 +633,9 @@ export default {
         {
           q: 'Een klant zegt dat de week van het team vol zit en wil toch 4DX. Welke vraag kun je het beste eerst stellen?',
           kind: 'best',
-          options: ['“Hoeveel cijfers kan elk van de teamborden straks tegelijk tonen?”', '“Welke klus verschuift of stopt om de sessie te laten passen?”', '“Is elke manager al naar de training over de disciplines geweest?”', '“Wilt u in alle teams op dezelfde dag beginnen?”'],
+          options: ['“Hoeveel cijfers kunnen de teamborden straks tegelijk tonen?”', '“Welke klus verschuift of stopt om de sessie te laten passen?”', '“Zijn de managers al naar de training over de disciplines geweest?”', '“Wilt u dat uw teams op dezelfde dag beginnen?”'],
           answer: '“Welke klus verschuift of stopt om de sessie te laten passen?”',
-          close: '“Wilt u in alle teams op dezelfde dag beginnen?”',
+          close: '“Wilt u dat uw teams op dezelfde dag beginnen?”',
           why: 'De uren komen ergens vandaan. Wijkt er niets, dan beslist de wervelwind.',
         },
       ],
@@ -632,14 +643,14 @@ export default {
         {
           q: 'Wat wijst erop dat een bord voor verwijten wordt gebruikt? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Cijfers komen pas na de slechte week', 'Doelen staan op wat zeker lukt', 'Niemand vraagt hulp in de sessie', 'Een team meldt rood en zegt waarom', 'Een team wijzigt een voorlopend cijfer'],
-          answers: ['Cijfers komen pas na de slechte week', 'Doelen staan op wat zeker lukt', 'Niemand vraagt hulp in de sessie'],
+          options: ['Doelen staan op wat zeker lukt', 'Een team meldt rood en zegt waarom', 'Cijfers komen pas na de slechte week', 'Een team wijzigt een voorlopend cijfer', 'Niemand vraagt hulp in de sessie'],
+          answers: ['Doelen staan op wat zeker lukt', 'Cijfers komen pas na de slechte week', 'Niemand vraagt hulp in de sessie'],
           why: 'Open rood en een gewijzigde gok tonen een team dat zijn bord durft te gebruiken. De andere drie zijn signalen, geen bewijs: ga ze na.',
         },
         {
           q: 'Wat hoort in een eerlijk antwoord over het bewijs? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Sommige gewoontes zijn onderzocht', 'De hele methode mist gecontroleerde toetsen', 'Een kleine proef hier zegt meer dan de folder', 'De verhalen van de uitgever beslissen', 'Zonder studie kan het niet werken'],
+          options: ['De verhalen van de uitgever beslissen de zaak', 'Sommige gewoontes zijn onderzocht', 'De hele methode mist gecontroleerde toetsen', 'Zonder studie kan het niet werken', 'Een kleine proef hier zegt meer dan de folder'],
           answers: ['Sommige gewoontes zijn onderzocht', 'De hele methode mist gecontroleerde toetsen', 'Een kleine proef hier zegt meer dan de folder'],
           why: 'Een eigen proef geeft informatie zonder veel te bewijzen. Verhalen van de verkoper beslissen niets, en een ontbrekende studie bewijst geen mislukking.',
         },
@@ -674,7 +685,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat er in een jaar met 4DX mis kan gaan en hoe je dat voorkomt.',
       terms: [
-        { term: 'Doelen die stapelen', def: 'Er komen steeds doelen bij zonder dat er een afgaat.' },
+        { term: 'Doelstapeling', def: 'Er komen steeds doelen bij zonder dat er een afgaat.' },
         { term: 'Gecontroleerd onderzoek', def: 'Onderzoek dat groepen met en zonder iets vergelijkt, om te zien wat het veroorzaakte.' },
         { term: 'Overdracht', def: 'Het leiden van een routine overgeven van de consultant aan de mensen van de klant.' },
       ],

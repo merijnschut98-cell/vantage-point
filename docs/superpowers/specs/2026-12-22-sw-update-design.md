@@ -1,7 +1,18 @@
 # How the service worker installs an update: design
 
 Date: 22 Dec 2026. Plan: `docs/superpowers/plans/2026-12-22-sw-update.md`.
-Checked against `sw.js` at `c0c5ed1` (CACHE `vantage-point-v767`) and against branch `push-c` at `efc66b0`.
+Checked against `sw.js` at `c0c5ed1` (CACHE `vantage-point-v767`) and against the Content Security Policy (commit 5aae2f54).
+The build is made on top of the local branch `security-hold`, which holds that policy.
+
+## Requirements
+
+1. An update downloads only the files that changed.
+2. A version is whole or it is not used: no cache, and no open lesson, holds files of two versions.
+3. A first visit ends offline-ready, and a cut-short install goes on where it stopped.
+4. A new version never takes over in the middle of a lesson.
+5. A phone on today's worker moves over without a full download, and one revert brings today's worker back.
+6. An old copy from the CDN cannot get into a version.
+7. The developer routine does not change: SHELL, one bump, three checks.
 
 ## The problem, checked in the code
 
@@ -19,7 +30,7 @@ Corrections to the numbers:
 **Claim 2: new files end up in the old cache.** True, and wider than the review said.
 `sw.js:118-121`: for every own-origin GET the worker also fetches the file from the network and stores it in the cache named `CACHE`. For the worker that is active, that is the *old* cache. This happens on every request after a deploy, not only while a new version installs. So the old cache turns into a mix file by file, as files are asked for.
 
-Reproduced with today's `sw.js` in a sandbox (`claim2.mjs` in the scratch folder): one online visit after a deploy leaves `vantage-point-v767` with the new `index.html` next to the old `src/app.js`. If the new `index.html` (or the new `app.js`) needs a module that the old cache does not have, the app is blank offline. Branch `push-c` already works around this: `src/ui/figure.js` loads `framecsp.js` lazily "because a static import would stop the app from starting offline".
+Reproduced with today's `sw.js` in a sandbox (`claim2.mjs` in the scratch folder): one online visit after a deploy leaves `vantage-point-v767` with the new `index.html` next to the old `src/app.js`. If the new `index.html` (or the new `app.js`) needs a module that the old cache does not have, the app is blank offline. The Content Security Policy (commit 5aae2f54) already works around this: `src/ui/figure.js` loads `framecsp.js` lazily "because a static import would stop the app from starting offline".
 
 One more hole: `sw.js:125` uses `caches.match`, which looks in every cache, also in the half-filled cache of the version that is installing.
 
@@ -93,7 +104,7 @@ The key keeps the path readable (`src/app.js?v=3f2a…`). Tools and the smoke te
 - **Checked** on the phone, three times: the list against `LIST_SHA` when it is fetched and every time the worker starts; every file against the list before it goes into the store; every file again each time it is served.
 - **Trusted** because of one chain: the browser fetches `sw.js` over HTTPS from our own origin and compares it byte for byte (this is today's root of trust, unchanged); `sw.js` pins the list; the list pins every file. A wrong byte anywhere below `sw.js` breaks a hash and is refused.
 
-A page script cannot change `LIST_SHA`: it lives in the worker script, which only the browser's own update can replace. So a script that got into the page cannot make a poisoned file stick in the store. The serve-time check refuses it.
+A page script cannot change `LIST_SHA`: it lives in the worker script, which only the browser's own update can replace. So a script that got into the page cannot make a poisoned file stick in the store. The serve-time check refuses it. The type of a file is taken from its name in the worker, not from the store, because the hash covers the bytes only.
 
 ### Install (the new worker, in the background)
 
@@ -110,7 +121,7 @@ A page script cannot change `LIST_SHA`: it lives in the worker script, which onl
 
 ### Activation
 
-The new worker writes the marker, opens the empty cache named `CACHE`, deletes every cache except the four in the table, and sweeps the store: every key that its own list does not name is removed. The sweep is skipped while another install runs (Web Locks, lock `vp-shell`): that install's worker sweeps later.
+The new worker writes the marker, opens the empty cache named `CACHE`, deletes every cache except the four in the table, and sweeps the store: every key that its own list does not name is removed. The sweep is skipped while another version installs or waits (the registration shows it; a Web Lock `vp-shell` covers the moment in between): that version sweeps when it takes over.
 
 ### Serving
 
@@ -122,7 +133,7 @@ The new worker writes the marker, opens the empty cache named `CACHE`, deletes e
 
 Today the new worker takes over the moment it is installed, and the open page then gets new files while it still runs old code. That is the same mix, in memory.
 
-New rule: an installed worker waits. The page sends it `{ type: 'vp-activate' }` when the home screen shows (at start, when the install finishes while home is open, and on every move to home). The worker takes over only if one window of the app is open. The page reloads on `controllerchange`, as it does today. When the app is closed and opened again, the browser activates the waiting worker by itself.
+New rule: an installed worker waits. The page sends it `{ type: 'vp-activate' }` when the home screen shows (at start, when the install finishes while home is open, and on every move to home). The worker takes over only if at most one window of the app is on screen. It counts top-level windows of its own scope that are visible: not a film frame, not a page of another site on the same origin, and not a hidden window such as a forgotten tab. The page reloads on `controllerchange`, as it does today. A hidden window that shows home reloads at once; one that sits in a lesson reloads when it goes home, and until then it may get new files under old code (see "Not covered"). When the app is closed and opened again, the browser activates the waiting worker by itself.
 
 One small fix on the way: a page that has been open since a first visit ignores every takeover today (`hadController` is false for its whole life). It now ignores only the first one, which is the worker taking the page on.
 
@@ -148,11 +159,12 @@ During this one move the phone holds the old cache and the new store together: a
 
 ### An old copy from the CDN (requirement 6)
 
-- Every file is fetched as `<path>?v=<hash>`. A new hash is a new address, so the browser cache and the CDN have no old copy under it in the normal case.
-- If an old copy comes anyway (the CDN mid-deploy), its hash is wrong. It is not stored. After one retry the install fails and the old version stays.
-- An old `shell.json` fails against `LIST_SHA`. An old `sw.js` is simply the old version, complete in itself: the update comes a few minutes later.
+- Measured on the live site (22 Dec): the CDN ignores the query string and keeps a file for 600 seconds. `<path>?v=<hash>` is therefore the key in the store, not a new address on the network. `shell.json` has one address for all versions.
+- After a deploy the CDN can hold the copy of the version before for `sw.js`, for `shell.json` and for each changed file, each for up to ten minutes, unless GitHub Pages clears it at a deploy (not known; the release task measures it).
+- An old copy has the wrong hash. It is not stored. The install fails and the version before stays, whole.
+- The next try comes at the next page load or return to the app. At the latest ten minutes after the last deploy it succeeds.
 
-So an old copy can delay a version. It cannot get into one.
+So an old copy can delay a version by up to ten minutes after each deploy, and longer on a day when deploys follow each other within ten minutes. It cannot get into a version.
 
 ### The developer routine (requirement 7)
 
@@ -161,16 +173,16 @@ Nothing changes for a push: add new files to `SHELL`, bump `CACHE` once, run the
 - **A forgotten file**: `tests/sw.test.js` already fails when a file under `src/` or `icons/` is not in `SHELL`. `scripts/shell.mjs` fails the deploy when a `SHELL` entry is not in the site. `npm test` runs the same function on the repo (`node scripts/shell.mjs --check`).
 - **An outdated hash cannot exist**: no hash is typed or committed. The deploy job computes them from the files it uploads, then `--verify` reads the result back and checks every hash before the upload step.
 - **A forgotten bump**: `LIST_SHA` changes whenever a shell file changes, so phones still update. Only the number in Settings stays old. Still bump: the number is how Merijn sees which version a phone runs.
-- **Merge conflicts**: none added. A committed list would change in every push of both sessions and conflict every time, like the CSP line of `push-c` does for films. The price of not committing it: the repo's `sw.js` does not install when served by a plain file server. `npm run serve` therefore becomes `node e2e/serve.mjs`.
+- **Merge conflicts**: none added. A committed list would change in every push of both sessions and conflict every time, like the CSP line of the Content Security Policy (commit 5aae2f54) does for films. The price of not committing it: the repo's `sw.js` does not install when served by a plain file server. `npm run serve` therefore becomes `node e2e/serve.mjs`.
 
-### Fit with push-c (the Content Security Policy)
+### Fit with the Content Security Policy
 
-Read: `git diff claude/improvisation-practice-game-voon91...push-c` (one commit, `efc66b0`).
+Read: `git show 5aae2f54`.
 
 - The policy is a meta tag in `index.html`. A meta policy does not apply to the service worker, and the worker's own fetches are all own-origin. `crypto.subtle` needs no permission. Nothing in the policy has to change.
-- The policy lists a hash for every inline script of every film and figure page. So `index.html` and those pages must be from the same version. Today they are not (claim 2), and `push-c` adds `allowedPage()` to fall back to text when they are out of step. With this design a phone always gets `index.html` and the pages from one list, so that fallback only fires in the two cases under "Not covered". It stays as a safety net. Its second fetch no longer gets a newer page; two comments in `push-c` say it does and are corrected in the plan.
+- The policy lists a hash for every inline script of every film and figure page. So `index.html` and those pages must be from the same version. Today they are not (claim 2), and the Content Security Policy (commit 5aae2f54) adds `allowedPage()` to fall back to text when they are out of step. With this design a phone always gets `index.html` and the pages from one list, so that fallback only fires in the two cases under "Not covered". It stays as a safety net. Its second fetch no longer gets a newer page; two comments of that commit say it does and are corrected in the plan.
 - `index.html` grows from 1.1 KB to 11.7 KB and changes with every film. It is one shell file like any other.
-- Both branches add a line to the e2e job of `pages.yml` and to `GATE` in `tests/workflow.test.js`. This work starts from a branch that already holds `push-c`.
+- The policy and this work both add a line to the e2e job of `pages.yml` and to `GATE` in `tests/workflow.test.js`. This work is built on top of `security-hold`, which already holds the policy.
 - `e2e/csp.mjs` section `offline` waits for a controlling worker and then reloads offline. It keeps passing: on a first visit the new worker takes over at once.
 
 ## Failure cases
@@ -179,29 +191,30 @@ Read: `git diff claude/improvisation-practice-game-voon91...push-c` (one commit,
 |---|---|---|
 | Connection drops in the middle of an update | Install fails. Fetched files stay in the store. | Nothing. The old version works, online and offline. The update goes on at the next start or return to the app. |
 | The app or phone is closed in the middle of an update | Same. | Same. |
-| The CDN gives an old copy of a file | Wrong hash, one retry after 10 s, then the install fails. | Nothing. Old version. Next check a few minutes later succeeds. |
+| The CDN gives an old copy of a file | Wrong hash, one retry after 10 s, then the install fails. | Nothing. Old version. A check after the CDN let go of the old copy (at most ten minutes after the deploy) succeeds. |
 | The CDN gives an old or broken `shell.json` | Fails against the pin. | Nothing. Old version. |
-| The phone's storage is full | A `put` fails, the install fails. | Update: nothing, old version. First visit: the app works online only. |
+| The phone's storage is full | A `put` fails, the install fails. What was stored stays until a version activates. | Update: nothing, old version. First visit: the app works online only. |
 | First visit, connection lost before the install is complete | No worker is active. The next online visit goes on where it stopped. | Online: the app works. Offline: the browser's "no connection" page. No version line in Settings yet. |
 | A new version is ready while a lesson is open | The worker waits. | Nothing during the lesson. Back on home, the page reloads once into the new version. |
-| Two windows of the app are open | The worker waits until one is closed, or until the app is closed and opened. | Nothing. The update comes later. |
+| Two windows of the app are on screen | The worker waits until only one is on screen, or until the app is closed and opened. | Nothing. The update comes later. |
+| A second window of the app is open but hidden (a forgotten tab) | The worker takes over when the visible window shows home. | A hidden window on home reloads at once; one in a lesson reloads when it goes home. |
 | A stored file is damaged or missing | Refused at serve time. Online: fetched again, checked, stored. Offline: that one request fails. | Online: nothing. Offline: one lesson, picture or film does not open; the app's own fallbacks show (text for a film). The rest works. |
 | A phone last opened many versions ago, on today's worker | One install. Right files are taken from the old cache, the rest downloaded. Takes over at once. | The app opens in the old version, then reloads once on home. |
 | A rollback by `git revert` | Phones install today's kind of worker and download the whole shell once. | The page reloads once on home. |
 | A deploy without the build step, or with a broken list | `--verify` stops the deploy. If it still got out: no worker installs. | Phones keep their version. New visitors have no offline app until the next good deploy. |
-| The browser has no Web Locks (before 2022) | Install and sweep run without the lock. | Nothing. A sweep that hits a running install can make that install fail once; it runs again. |
+| The browser has no Web Locks (before 2022) | Install and sweep run without the lock. | Nothing. The registration check still holds the sweep back. |
 | The browser clears the site's storage | Worker, store and progress on that phone are gone, as today. | Like a first visit. |
 
 ## Not covered
 
 - **The very first page load.** Without a worker the browser loads the page straight from the network. No hash is checked there. HTTPS is the only guard, as for any website.
 - **The page of the old worker during the one move.** When the first worker of this design takes over, the open page still runs old code and gets new files until it reloads on home. Today that happens at every update; after the move only here and in the next case.
-- **A second window.** A window that sits in a lesson while another one triggered the takeover gets new files until it goes home.
+- **A second window.** A hidden window that sits in a lesson while another one triggered the takeover gets new files until it goes home.
 - **Changed bytes inside a file.** A lesson file of 400 KB with one changed word is downloaded whole.
 - **The kept films and the reminder cache.** `vantage-films` holds responses from the R2 origin, put there by the page; `spraakwater-meta` holds reminder texts. Both are as they were. The standing rule "the worker stores no responses from other origins" is true for the worker; the film cache is filled by the page. See "For Merijn".
 - **`src/core/filmrange.js`**, which the worker loads with `importScripts`. The browser may take it from its own cache for up to ten minutes after a deploy. As today.
 - **Learner data.** Progress lives in localStorage and Supabase. This design does not touch it.
-- **The live site.** Nothing here was tested against GitHub Pages. That the CDN compresses text and treats `?v=` as a new address is common knowledge about Pages, not a measurement. The design is safe without either; they only change how much is downloaded. The release task checks on a phone.
+- **Whether GitHub Pages clears the CDN at a deploy.** Measured: text is sent with gzip, `max-age=600`, and the query string is ignored. Not measured: whether a deploy clears the copies. The release task measures it. The design is safe either way.
 
 ## Rulings
 
@@ -210,13 +223,13 @@ Each line: the choice, the reason, and what it costs if it is wrong.
 1. **Approach B, one content store with a pinned list.** Reason above. If wrong: one revert brings back today's worker; phones download the shell once.
 2. **The list is built at deploy time and in the test server, never committed.** No conflict between two sessions, no stale hash possible. Cost if wrong: a plain file server cannot run the worker; fix is to commit the list and take the conflicts.
 3. **First visit: everything at once, resumable. No core first.** The part that could wait is 8 percent. Cost if wrong: a first visit on a slow connection is not offline-ready for minutes; a core split can be added later, the store allows it.
-4. **A new version waits and takes over on the home screen, one window only.** No lesson gets files of two versions. Cost if wrong: a phone that never shows home and is never closed stays on its version; it still works.
+4. **A new version waits and takes over on the home screen, when at most one window of the app is on screen.** A lesson on screen gets no files of two versions, and a forgotten tab cannot hold the phone back for weeks. A hidden window in a lesson may get new files under old code until it goes home. Cost if wrong: a phone that never shows home and is never closed stays on its version; so does a phone that always has two windows of the app on screen. It still works.
 5. **The first worker of this design takes over at once.** Old pages cannot send the message. Cost if wrong: one mixed session per phone, as with every update today.
 6. **Every file is hashed again when it is served.** A poisoned or damaged store entry is never used. Cost: a few milliseconds per file on a slow phone (not measured on a phone). If it hurts: remove four lines in `serve()`.
 7. **No good copy anywhere: pass the request to the network, store nothing.** An online learner gets a working app instead of a blank one. Cost if wrong: one session may mix two versions; nothing of it is kept.
 8. **The background refresh is removed.** It is the cause of claim 2. Cost: a content fix reaches a phone only through a new worker, so only after a deploy with a changed shell. That is every push.
-9. **One retry after 10 s on a wrong hash, none on a network error.** Covers a CDN that is mid-deploy. Cost if wrong: an update is one app start later.
-10. **Fetch as `<path>?v=<hash>` with `cache: 'no-store'`.** New content, new address. Cost if the CDN ignores the query: nothing breaks, the hash check still decides.
+9. **One retry after 10 s on a wrong hash, none on a network error.** Covers a deploy that is half done. It does not cover the ten minutes in which the CDN can hold an old copy; the next update check does. Cost if wrong: an update is one app start later.
+10. **The store key is `<path>?v=<hash>`; the same address is asked from the network, with `cache: 'no-store'`.** The CDN ignores the query (measured), so this is not a new address there. The hash check decides. Cost: none.
 11. **`SHELL` stays a hand-kept list in `sw.js`, and `CACHE` is still bumped.** 20 tests and the routine depend on it. Cost: none new.
 12. **Full SHA-256 in hex.** Easy to read and compare by hand. Cost: the list is 40 KB per update; base64 would save 8 KB.
 13. **Web Locks between install and sweep; no guard without the API.** Cost if wrong: on a browser from before 2022 a rare failed install, which runs again.

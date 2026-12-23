@@ -58,7 +58,7 @@ export default {
       q: "The catalogue draws the chip-breaker window of an insert as feed 0.2 to 0.5 mm/rev and depth of cut 1.5 to 5 mm. Which of these passes will make short, broken chips? Select all that apply.",
       options: ["Feed 0.30, depth of cut 3 mm","Feed 0.12, depth of cut 0.4 mm","Feed 0.25, depth of cut 1 mm","Feed 0.40, depth of cut 4 mm","Feed 0.60, depth of cut 2 mm"],
       answers: ["Feed 0.30, depth of cut 3 mm","Feed 0.40, depth of cut 4 mm"],
-      why: "A chip breaker curls the chip until it snaps, but only inside its window of feed and depth of cut. The first and the fourth pass lie inside both ranges. The light finishing pass and the pass with too little depth sit below the window, so the chip stays long; the pass with too much feed sits above it, where the chip is too thick for the breaker to curl.",
+      why: "A chip breaker curls the chip until it snaps, but only inside its window of feed and depth of cut. The passes at feed 0.30 and 0.40 lie inside both ranges. The light finishing pass and the pass with too little depth sit below the window, so the chip stays long; the pass with too much feed sits above it, where the chip is too thick for the breaker to curl.",
     },
     {
       id: "b6",

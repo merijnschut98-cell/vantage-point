@@ -182,22 +182,22 @@ Grades as in the research: **A** experiments, reviews, mathematics or a standard
 
 ## 6. Practice test
 
-About 34 items. Three old items move with their source lesson under new ids; 31 are new.
+35 items (34 planned, one added after the review of the draft). Three old items move with their source lesson under new ids; 32 are new.
 
 | Topic | Basis | Werkkennis | Gevorderd | Expert | Total |
 |---|---|---|---|---|---|
-| V1 Signal and noise | 4 | 3 | 3 (b38 to b40) | 3 | 13 |
+| V1 Signal and noise | 4 | 4 | 3 (b38 to b40) | 3 | 14 |
 | V2 Fair comparisons | 3 | 3 | 3 | 2 | 11 |
 | V3 From number to decision | 3 | 2 | 3 | 2 | 10 |
 
 - This meets the validator's minimums: 8 per topic, 2 per cell, 10 Basis items for the first level test, and at least 5 at each level.
-- **Charts:** about 14 of the 34 items, 6 of them in V1.
+- **Charts:** 15 of the 35 items, 7 of them in V1.
   - Read: noise, a point outside or a run of eight, and what do you do now (V1); what does this funnel plot say about the smallest site (V2).
   - Choose: which of three charts supports "it got better"; which comparison answers the director's question (V1, V2).
   - Repair: the limits rest on five weeks; the chart starts at the worst week (V1, V2).
   - Put together: what you ask the analyst for, and which lines belong on the chart (V1); where the early and the late action line go (V3).
 - **Core question type:** a small chart or a row of weeks and "what do you do?". Traps: explaining noise, ignoring a run inside the limits, comparing with the worst week, trusting a small site's percentage, asking for data that changes nothing.
-- **b38 needs a new stem.** It asks for a signal without giving the limits, so the learner must compute one. Print the limits (about 29 and 54). b39 and b40 stay, checked against the reworked text. One wrong option of b38 says a signal needs eight points in a row; that stays wrong, because a run is only one of the two rules.
+- **b38 is rewritten as a jump-rule item** (bank id b8). With printed limits and one week outside it repeated the first `readchart` recall question, so it now asks about a jump above the upper range limit between two weeks that both lie inside the limits; the average, limits and range limit are printed. b39 and b40 stay, checked against the reworked text. One wrong option of b8 says a signal needs eight weeks in a row; that stays wrong, because a run is only one of the rules.
 - At most two one-step calculation items; the plan is none or one. The validator enforces that cap only for Engineering modules, so the review counts by hand.
 - At most 6 variants, every number changed. No lesson question as it stands. No test until the bank and its review exist.
 

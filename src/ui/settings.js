@@ -118,19 +118,22 @@ export function renderSettings(app, _params, root) {
   const importArea = h('div', { class: 'import-area', 'aria-live': 'polite' });
   const importErr = (code) => app.toast(t(code === 'json' ? 'importErrJson' : code === 'shape' ? 'importErrShape' : code === 'save' ? 'importErrSave' : 'importErrRead'));
   function showImportConfirm(text, summary) {
+    const synced = !!app.state.settings.syncOn; // then the backup is merged, not put in place of what is there
     importArea.replaceChildren(h('div', { class: 'card import-confirm' },
-      h('p', {}, t('importConfirm')),
+      h('p', {}, t(synced ? 'importConfirmSync' : 'importConfirm')),
       h('p', { class: 'import-summary' }, h('strong', {}, t('importSummary', summary.rounds, summary.days, summary.xp))),
       h('div', { class: 'row' },
         h('button', {
           class: 'btn btn-danger small',
           onclick: () => {
+            // Sync went on or off while the card was open: show the card that is true now.
+            if (!!app.state.settings.syncOn !== synced) return showImportConfirm(text, summary);
             const res = app.importJson(text);
             if (!res.ok) { importArea.replaceChildren(); return importErr(res.error); }
-            app.toast(t('importDone'));
+            app.restoreToast = app.toast(t('importDone'));
             app.go('home');
           },
-        }, t('importReplace')),
+        }, t(synced ? 'importMerge' : 'importReplace')),
         h('button', { class: 'btn btn-ghost small', onclick: () => importArea.replaceChildren() }, t('importCancel')))));
   }
   async function pickBackup(input) {

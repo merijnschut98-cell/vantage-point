@@ -30,7 +30,7 @@ export default {
     head: [L('on the board', 'op het bord'), L('78', '78'), L('91', '91')],
     rows: [
       [L('true value', 'echte waarde'), L('75 to 81', '75 tot 81'), L('88 to 94', '88 tot 94')],
-      [L('limit of 90', 'grens van 90'), L('stays below', 'blijft eronder'), L('can be below', 'kan eronder liggen')],
+      [L('action line of 90', 'actiegrens van 90'), L('stays below', 'blijft eronder'), L('can be below', 'kan eronder liggen')],
       [L('the error', 'de fout'), L('does not matter', 'doet er niet toe'), L('does matter', 'doet er wel toe')],
     ],
   },

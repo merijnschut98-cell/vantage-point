@@ -171,10 +171,10 @@ function cleanWeekly(w) {
 
 // A remote row is outside this device's control: keep only well-formed parts. A key this version does not
 // know passes, so an older app never drops what a newer one syncs.
-function clean(row) {
+function clean(row, eventsCap) {
   const r = defuse(stripUnsafeKeys(row));
   const out = { ...r };
-  out.events = cleanEvents(r.events);
+  out.events = cleanEvents(r.events, eventsCap);
   out.reviews = Object.fromEntries(Object.entries(obj(r.reviews)).filter(([, v]) => isObj(v)));
   out.friendAsks = cleanFriendAsks(r.friendAsks);
   out.friendRatings = cleanFriendRatings(r.friendRatings);
@@ -263,4 +263,12 @@ export function mergeStates(local, remote, waves = ALIAS_WAVES) {
   m.quests = dayOf(r.quests) > dayOf(l.quests) ? r.quests : l.quests;
   for (const k of LOCAL_ONLY) { if (k in l) m[k] = l[k]; else delete m[k]; }
   return foldAliases(m, waves);
+}
+
+// The state after a restore, from the phone's state and the parsed backup (both untrusted). The backup is cleaned
+// like a cloud row, so its damaged parts never stop a later sync. With sync on it is merged with what is on the
+// phone, which is cleaned too: nothing done here is dropped. Settings, ui and plan come from the backup.
+export function restoreState(device, backup) {
+  const { settings, ui, plan } = backup;
+  return { ...(settings.syncOn ? mergeStates(clean(device, Infinity), backup) : clean(backup, Infinity)), settings, ui, plan };
 }

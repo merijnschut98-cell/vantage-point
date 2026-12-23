@@ -884,3 +884,36 @@ test('the screen: charts load only for a bank that has them, and a failed load c
   bad.root.querySelector('.test-start').click(); await tick(); await tick(); await tick();
   assert.deepEqual(bad.loads.map(([, a]) => a), [0, 1]);
 });
+
+test('the screen: a select-all item of a kept extra set is shown shuffled, the same order when taken again', async () => {
+  const { saveSet, setKey } = await import('../src/core/testgen.js');
+  const { shownOrder } = await import('../src/core/practicetest.js');
+  const topicId = REAL.topics[0].id;
+  const item = { id: `${REAL.topics[0].levels[0]}#g1`, src: 'ai', topic: topicId, level: 1, kind: 'all', q: 'Welke?', options: ['alfa', 'bravo', 'charlie', 'delta', 'echo'], answers: ['alfa', 'bravo'], why: 'w', source: { lesson: REAL.topics[0].levels[0], quote: 'q' } };
+  const mem = new Map();
+  const had = globalThis.localStorage;
+  globalThis.localStorage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  try {
+    const ts = 1000;
+    saveSet(globalThis.localStorage, setKey('nl', 'pm.plan', topicId), { id: 'g1', ts, items: [item] });
+    const state = REALPASSED(REAL.lessons);
+    const shownNow = async () => {
+      const { app } = fakeApp({ state: { ...state, settings: { ...state.settings, apiKey: 'sk-test' } }, openModule: () => Promise.resolve({ lessons: [] }), loadBank: async () => ({ items: [] }) });
+      const root = document.createElement('div');
+      renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: `pm.plan/topic/${topicId}`, from: 'module' }, root);
+      root.querySelector('.test-extra-sets button').click(); await tick(); await tick();
+      const shown = [...root.querySelectorAll('.opt-tick')].map((b) => b.textContent);
+      root.querySelector('.quiz-flag').click();
+      return shown;
+    };
+    const want = shownOrder(item, `${ts}|${item.id}`).options;
+    assert.notDeepEqual(want, item.options);
+    assert.deepEqual(await shownNow(), want);
+    assert.deepEqual(await shownNow(), want);
+    // "Klopt niet" keeps the question as the set has it, so the same question is one entry.
+    const { readFlags } = await import('../src/core/testgen.js');
+    assert.deepEqual(readFlags(globalThis.localStorage).map((f) => f.item.options), [item.options]);
+  } finally {
+    globalThis.localStorage = had;
+  }
+});
