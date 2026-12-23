@@ -1,6 +1,6 @@
 # "Wereld nu": the weekly pack
 
-A complete instruction for the weekly work session. It needs a session with web access and this repository. Three roles: a **writer** (`sonnet`), a **source checker** who is a fresh agent and never the writer (`sonnet`; `opus` for the first published pack and for every item on an election or an armed conflict), and the **integrator** (the session itself). Every agent call names its model. Do not create or change a scheduled task from this instruction.
+A complete instruction for the weekly work session. It needs a session with web access and this repository. Four roles: a **writer** (`sonnet`), a **source checker** who is a fresh agent and never the writer (`sonnet`; `opus` for the first published pack and for every item on an election or an armed conflict), a **second checker**, fresh again, who sees only the final text (same model rule), and the **integrator** (the session itself). Every agent call names its model. Do not create or change a scheduled task from this instruction.
 
 Background, if needed: `docs/superpowers/specs/2026-12-18-the-world-design.md` sections 3, 4 and 6.
 
@@ -8,13 +8,19 @@ Background, if needed: `docs/superpowers/specs/2026-12-18-the-world-design.md` s
 
 Merijn: 28, Dutch, a junior Lean consultant who works among engineers and is not one, reads on a phone in spare minutes. A pack is what helps him follow the talk at lunch and ask a sensible question. It is not a news app: no live feed, no investment or money advice, nothing to worry him.
 
+## What the first pack taught
+
+In the first draft five of ten items had something wrong, incomplete or overtaken, although every source was real and had been opened. Good outlets contradict each other on plain facts, so counting sources does not settle a fact. The validator checks form, not truth.
+
+**The standard answer to doubt is: leave it out.** A number, a quote, a detail or a whole item.
+
 ## When NOT to publish
 
 Publish nothing this week, and say so in the session's report, when any of these holds. A missed week is fine: the app says how old the last pack is and that there is no newer one yet.
 
 - Web access fails, or sources cannot be opened. Never write from memory or from a search summary.
 - Fewer than 8 items survive the check. Do not fill up with weak items.
-- There was no check by a second, fresh agent, or an `opus` check is required (above) and cannot be run.
+- The source check or the second check by a fresh agent did not happen, or an `opus` check is required (above) and cannot be run.
 - The check is unfinished: corrections noted but not made in the pack, in both languages.
 - `npm test`, the validator or the shell check fails and cannot be fixed within this instruction (never by loosening a test, a limit or the list of sites).
 - The balance check fails and there is no time to repair it.
@@ -36,7 +42,7 @@ One doubtful item is not a reason to skip the week: drop the item. Never soften 
 - A **combined item** (two facts in one) needs this for each half. Better: make two items, or drop a half.
 - A party's own statement (a company about itself, a union, an employers' organisation) has tier `party`. It counts for a plain fact about itself; it never counts as one of the two for a contested fact.
 - Tier `C` (think tank, institute with a position) is for a view, never one of the two.
-- The allowed sites and their tiers are in `src/content/courses/nowsources.js`. A new site is not added in the weekly session: list it in the report.
+- The allowed sites and their tiers are in `src/content/courses/nowsources.js`. A company's own status page is `party`. A new site is not added in the weekly session: list it in the report.
 - Not used: social media, unsourced blogs, opinion pieces as fact, AI output, Wikipedia as the end source.
 - A page that will not open is not a source, even when a search result quotes it.
 - Two sources give different numbers (a date, a duration, a count): find the primary source or a third one, or leave the number out. One outlet is sometimes simply wrong.
@@ -96,9 +102,18 @@ A fresh agent with the pack and the writer's note. For every item:
 2. Check independence: agency or office copies count once; each half of a combined item; party statements. The validator cannot see this.
 3. Check the hedge, `unknown` (is something there settled by now?), the views, the loaded words, the questions (one right answer, supported by the text).
 4. Check the balance of the whole pack.
-5. **Just before publishing**, look again at every item with `running: true` and everything that was pending: update the text, the tense and `asOf`, or drop it. An event due at a given hour may have happened by the time he reads: write so that stays true.
 
-Verdict per item: pass, fixed (say what), or dropped. An item that cannot be confirmed is dropped, not softened. The checker corrects the pack itself, not only its notes.
+Verdict per item: pass, fixed (say what), or dropped. An item that cannot be confirmed is dropped, not softened. The checker corrects the pack itself, not only its notes. A sentence the checker adds needs the same source as any other: in the first pack two unsupported lines came in during the check.
+
+Every statement must be visible to the reader in the item's `sources`. A fact that rests on a page not listed there is either given its source or taken out.
+
+## Second checker
+
+A fresh agent who gets **only the final pack**: not the writer's note, not the first checker's notes. It opens every listed source again and checks each sentence in both languages against them, including the views, the questions and their explanations. What it cannot find in a listed source comes out. If that leaves a gap the item needs, drop the item. After its changes the validator runs again.
+
+## Last look
+
+**Within one hour before publishing**, the second checker (or a fresh agent) opens the newest pages for every item with `running: true` and everything that was pending: update the text, the tense and `asOf`, or drop the item. More than an hour passes before the push: look again. An event due at a given hour may have happened by the time he reads: write so that stays true.
 
 ## Integrator
 

@@ -7,12 +7,12 @@ const sites = (tier, list) => Object.fromEntries(list.split(' ').map((d) => [d, 
 
 export const NOW_SITES = {
   ...sites('A', 'cbs.nl europa.eu ecb.europa.eu ec.europa.eu consilium.europa.eu europarl.europa.eu dnb.nl cpb.nl afm.nl acm.nl imf.org worldbank.org oecd.org iea.org wto.org un.org who.int nato.int ipcc.ch wmo.int knmi.nl meteo.be rivm.nl rijksoverheid.nl officielebekendmakingen.nl tweedekamer.nl eerstekamer.nl kiesraad.nl scp.nl'),
-  ...sites('B', 'nos.nl reuters.com apnews.com pbs.org bbc.com bbc.co.uk ft.com nrc.nl volkskrant.nl fd.nl rd.nl economist.com nbcnews.com france24.com euronews.com aljazeera.com vrt.be weeronline.nl accountant.nl thenextweb.com theartnewspaper.com'),
+  ...sites('B', 'nos.nl reuters.com apnews.com pbs.org bbc.com bbc.co.uk ft.com nrc.nl volkskrant.nl fd.nl rd.nl economist.com nbcnews.com france24.com euronews.com aljazeera.com vrt.be weeronline.nl accountant.nl thenextweb.com theartnewspaper.com abcnews.com security.nl kyivindependent.com space.com lcp.fr'),
   ...sites('C', 'clingendael.org bruegel.org hcss.nl'),
-  ...sites('party', 'asml.com shell.com unilever.com philips.com aholddelhaize.com intersolve.nl awvn.nl vno-ncw.nl mkb.nl fnv.nl cnv.nl'),
+  ...sites('party', 'asml.com shell.com unilever.com philips.com aholddelhaize.com intersolve.nl awvn.nl vno-ncw.nl mkb.nl fnv.nl cnv.nl status.intersolve.com'),
 };
 // Two addresses of one organisation are one source.
-const SAME = { 'bbc.co.uk': 'bbc.com' };
+const SAME = { 'bbc.co.uk': 'bbc.com', 'status.intersolve.com': 'intersolve.nl' };
 
 // { host, tier, org } for an https address on a listed site, else null. No user name, password or port.
 export function nowSite(url) {

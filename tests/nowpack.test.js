@@ -163,3 +163,12 @@ test('the shipped index passes, and no made-up pack is in the app', async () => 
     assert.ok(!/VERZONNEN|MADE-UP|fixture: true/.test(fs.readFileSync(new URL(`../src/content/courses/world/now/${f}`, import.meta.url), 'utf8')), f);
   }
 });
+
+test('the sites the first source check asked for: five as press, a company status page as its own word', async () => {
+  const { nowSite } = await import('../src/content/courses/nowsources.js');
+  for (const d of ['abcnews.com', 'www.security.nl', 'kyivindependent.com', 'www.space.com', 'www.lcp.fr']) assert.equal(nowSite(`https://${d}/x`)?.tier, 'B', d);
+  const status = nowSite('https://status.intersolve.com/');
+  assert.equal(status.tier, 'party');
+  assert.equal(status.org, nowSite('https://www.intersolve.nl/').org, 'one company is one source');
+  assert.equal(nowSite('https://intersolve.com/'), null);
+});
