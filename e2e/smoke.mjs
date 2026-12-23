@@ -193,6 +193,11 @@ const KEY = 'spraakwater:v1';
 // The shared page: ctx and page are the current ones, replaced by openPage.
 let ctx = null;
 let page = null;
+// What the shared page loaded badly, in order: printed when a step fails. On 23 December a reload stayed blank on
+// GitHub, without one error on the page.
+const loads = [];
+const note = (line) => { loads.push(line); if (loads.length > 40) loads.shift(); };
+
 // Opens a new shared page in its own context. state: the raw stored state to start from; without it
 // the first run is done and nothing else, with `fresh` not even that (the welcome screens show).
 async function openPage({ state = null, fresh = false, round = false } = {}) {
@@ -205,6 +210,11 @@ async function openPage({ state = null, fresh = false, round = false } = {}) {
   page = await ctx.newPage();
   page.on('pageerror', onPageError);
   page.on('console', onConsole);
+  loads.length = 0;
+  page.on('requestfailed', (r) => note(`failed ${r.url()} ${(r.failure() || {}).errorText}`));
+  page.on('response', (r) => { if (r.status() >= 400) note(`${r.status()} ${r.url()}`); });
+  page.on('console', (m) => { if (m.type() === 'warning') note(`warning ${m.text().slice(0, 200)}`); });
+  page.on('framenavigated', (f) => { if (f === page.mainFrame()) note(`opened ${f.url()}`); });
   await page.goto(BASE);
   if (fresh) return;
   await page.evaluate(async ([key, raw]) => {
@@ -273,12 +283,13 @@ const step = async (name, fn) => {
       const seenThere = pg.evaluate((k) => {
         const st = JSON.parse(localStorage.getItem(k) || '{}');
         const app = window.__app;
-        return JSON.stringify({ url: location.pathname + location.search, ready: document.readyState, screen: (document.getElementById('app') || { dataset: {} }).dataset.screen,
+        return JSON.stringify({ url: location.pathname + location.search, ready: document.readyState, loaded: app ? undefined : performance.getEntriesByType('resource').filter((e) => /\.js/.test(e.name)).map((e) => `${e.name.split('/').pop()}:${e.responseStatus}:${e.decodedBodySize}`).filter((e) => !/:200:[1-9]/.test(e)).slice(0, 20), files: performance.getEntriesByType('resource').length, screen: (document.getElementById('app') || { dataset: {} }).dataset.screen,
           weekly: st.weekly, weeklyInApp: app && app.state.weekly, updateReady: app && app.updateReady, controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
           rounds: (st.history || []).slice(0, 12).map((r) => `${r.drill} ${new Date(r.ts).toISOString().slice(0, 16)}`), events: (st.events || []).length, text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 300) });
       }, KEY).catch((err) => err.message.split('\n')[0]);
       console.log('SEEN', await Promise.race([seenThere, new Promise((r) => { setTimeout(() => r('the page does not answer'), 5000); })]));
     }
+    if (loads.length) console.log('LOADS', loads.join(' | '));
     // One broken step must not fail the next: go on from the state before it, on a new page.
     opening = before ? { state: before } : { fresh: false };
   }
