@@ -8,15 +8,15 @@ export default {
       title: 'Wie besluit wat?',
       pre: [
         {
-          q: 'Een teamleider vraagt je om een dashboard. Wat wil je als eerste van haar weten?',
+          q: 'Een teamleider krijgt elke maandag een scherm met twaalf cijfers. Ze noemt het handig, maar doet er nooit iets anders door. Wat zegt dat?',
           options: [
-            'Welke cijfers al in het systeem staan en hoe vers ze zijn',
-            'Hoeveel tegels ze graag op één scherm wil zien staan',
-            'Wat ze ermee wil beslissen, en in welk overleg',
-            'Welke grafieken en cijfers het bedrijf gewend is',
+            'Het scherm moet vaker worden ververst dan één keer per week',
+            'Er staan nog te weinig cijfers op voor een goed overzicht',
+            'Het scherm dient waarschijnlijk geen besluit van haar',
+            'De cijfers moeten groter en met meer kleur in beeld'
           ],
-          answer: 'Wat ze ermee wil beslissen, en in welk overleg',
-          why: 'Het besluit bepaalt welke paar cijfers nodig zijn. Wat er in het systeem staat of hoe het eruitziet, komt later.',
+          answer: 'Het scherm dient waarschijnlijk geen besluit van haar',
+          why: 'Een dashboard is er om iets te beslissen of te doen. Verandert er niets na het kijken, dan is niet duidelijk waarvoor het er is.'
         },
       ],
       parts: [
@@ -28,7 +28,7 @@ export default {
           ],
           why: ['Zonder besluit weet niemand welk cijfer ertoe doet, dus komt alles erop en leest niemand het.'],
           simpler: ['Denk aan een boodschappenlijst. Je maakt haar voor de maaltijd van vanavond, niet om alles te noemen wat de winkel verkoopt.'],
-          ask: ['r0'],
+          ask: ['r0', 'c0'],
         },
         {
           id: 'sentence',
@@ -38,24 +38,9 @@ export default {
           ],
           why: ['Vier vaste plekken laten meteen zien wat ontbreekt. Een wens als “meer inzicht” vult er geen een.'],
           simpler: ['Het is als een afspraak maken: wie, wat, wanneer en waarover. Mist er één, dan komt er niemand op het goede moment.'],
-          ask: ['r1', 'c0'],
-        },
-        {
-          id: 'uses',
-          title: 'Kijken, uitzoeken, opzoeken',
-          teach: [
-            'Mensen gebruiken cijfers op drie manieren. Kijken: loopt het zoals bedoeld? Kort, op een vast moment. Uitzoeken: waarom loopt het zo? Je klikt door of vraagt meer gegevens, over één vraag. Opzoeken: hoe staat het met dit ene ding? Een lijst of tabel.\n\nEen dashboard is vooral om te kijken. Uitzoeken en opzoeken hebben vaak een eigen scherm of rapport nodig.',
-          ],
-          why: ['Elk gebruik vraagt een ander detail. Alles op één scherm maakt kijken traag en zoeken lastig.'],
-          simpler: ['Denk aan je bankzaken. Een blik op het saldo, uitpluizen waar het geld bleef, en één betaling terugvinden zijn drie verschillende dingen.'],
-          ask: ['r2', 'r3'],
-        },
-        {
-          id: 'example',
-          title: 'Een voorbeeld',
           example: {
             kind: 'worked',
-            text: 'Verzonnen voorbeeld. Een planner bij een netbeheerder zegt: “Ik wil een dashboard van onze klussen.” Jij vraagt wat hij ermee beslist. Hij antwoordt: op maandag kies ik welke late klussen deze week voorrang krijgen.\n\nDe besluitzin, deel voor deel. Wie: de planner. Beslist wat: welke late klus voorrang krijgt. Welk overleg: het maandagoverleg. Welk cijfer: dagen te laat per klus.\n\nDat is kijken: op maandag, kort, de late klussen met de oudste bovenaan. Waarom een klus te laat is, zoekt hij daarna uit. Waar één klant op wacht, zoekt hij op.',
+            text: 'Verzonnen voorbeeld. Een planner bij een netbeheerder zegt: “Ik wil een dashboard van onze klussen.” Jij vraagt wat hij ermee beslist. Hij antwoordt: op maandag kies ik welke late klussen deze week voorrang krijgen.\n\nDe besluitzin, deel voor deel. Wie: de planner. Beslist wat: welke late klus voorrang krijgt. Welk overleg: het maandagoverleg. Welk cijfer: dagen te laat per klus.',
           },
           pictures: [
             {
@@ -63,7 +48,17 @@ export default {
               alt: 'Tabel met de vier delen van de besluitzin van de planner: wie, beslist wat, welk overleg en welk cijfer.',
             },
           ],
-          ask: ['r4', 'r5', 'c1'],
+          ask: ['r1', 'r4', 'r5'],
+        },
+        {
+          id: 'uses',
+          title: 'Kijken, uitzoeken, opzoeken',
+          teach: [
+            'Mensen gebruiken cijfers op drie manieren. Kijken: loopt het zoals bedoeld? Kort, op een vast moment. Uitzoeken: waarom loopt het zo? Je klikt door of vraagt meer gegevens, over één vraag. Opzoeken: hoe staat het met dit ene ding? Een lijst of tabel.\n\nEen dashboard is vooral om te kijken. Uitzoeken en opzoeken hebben vaak een eigen scherm of rapport nodig.\n\nDe planner kijkt op maandag naar zijn late klussen. Waarom een klus te laat is, zoekt hij uit. De afspraak met één klant zoekt hij op.',
+          ],
+          why: ['Elk gebruik vraagt een ander detail. Alles op één scherm maakt kijken traag en zoeken lastig.'],
+          simpler: ['Denk aan je bankzaken. Een blik op het saldo, uitpluizen waar het geld bleef, en één betaling terugvinden zijn drie verschillende dingen.'],
+          ask: ['r2', 'r3'],
         },
       ],
       said: 'Wat je hoort bij de klant: “Ik wil gewoon een dashboard, dan zien we het vanzelf wel.”',
@@ -74,21 +69,21 @@ export default {
             'Een scherm met alle meetwaarden van elke machine, ververst per minuut',
             'Een scherm dat de inkoper elke vrijdag opent om te kiezen wat hij bijbestelt',
             'Een scherm in de hal met de omzet van het concern sinds januari',
-            'Een scherm dat is gebouwd omdat de sensoren de gegevens toch al leveren',
+            'Een scherm dat de ploeg elke ochtend doorneemt en daarna weer sluit',
           ],
           answer: 'Een scherm dat de inkoper elke vrijdag opent om te kiezen wat hij bijbestelt',
           why: 'Bij dit scherm is er een lezer, een moment en iets wat hij daarna doet. De andere drie tonen gegevens zonder dat duidelijk is wie er iets mee beslist.',
         },
         {
-          q: 'Een teamleider zegt: “Ik beslis in het weekoverleg wie extra hulp krijgt.” Wat mist er nog aan de besluitzin?',
+          q: 'Je schrijft op: “De teamleider onderhoud beslist welke machine eerst een beurt krijgt, op het aantal draaiuren.” Het overleg ken je niet. Wat doe je?',
           options: [
-            'Wie het besluit neemt',
-            'In welk overleg het gebeurt',
-            'Wat er wordt besloten',
-            'Op welk cijfer het besluit rust',
+            'Het weekoverleg invullen, want daar zit hij meestal bij',
+            'De zin zo laten, want dat blijkt wel als het scherm er is',
+            'Een scherm voorstellen dat in ieder overleg te gebruiken is',
+            'Hem vragen in welk overleg hij dit besluit neemt'
           ],
-          answer: 'Op welk cijfer het besluit rust',
-          why: 'Wie, wat en welk overleg staan er al. Zonder cijfer weet je niet wat er op het scherm moet komen.',
+          answer: 'Hem vragen in welk overleg hij dit besluit neemt',
+          why: 'Het overleg bepaalt wanneer de cijfers klaar moeten zijn en wie meekijkt. Een gok ziet er in de zin net zo zeker uit als een antwoord.'
         },
         {
           kind: 'match',
@@ -103,24 +98,24 @@ export default {
         {
           q: 'Een monteur wil weten welk onderdeel bij storingsmelding 214 hoort. Wat helpt haar het beste?',
           options: [
-            'Een lijst waarin ze melding 214 terug kan vinden',
+            'Een lijst met alle meldingen en hun onderdelen',
             'Een scherm met het aantal meldingen van deze maand',
             'Een groot cijfer met het aantal open meldingen van nu',
             'Een scherm dat rood kleurt als er veel storingen zijn',
           ],
-          answer: 'Een lijst waarin ze melding 214 terug kan vinden',
-          why: 'Ze zoekt één ding op. Een overzicht, een totaal of een kleur is om te kijken en geeft haar het onderdeel niet.',
+          answer: 'Een lijst met alle meldingen en hun onderdelen',
+          why: 'Ze zoekt één ding op. Een aantal of een kleur is om te kijken en geeft haar het onderdeel niet.',
         },
         {
-          q: 'Een kantoorteam verwerkt aanvragen. De teamleider verdeelt elke ochtend het werk. Welke besluitzin past?',
+          q: 'Een kantoorteam verwerkt aanvragen. Vier collega’s schrijven een besluitzin. Welke is compleet?',
           options: [
             'De teamleider verdeelt in het ochtendoverleg de aanvragen, op het aantal open dagen per aanvraag',
-            'Het team bekijkt aanvragen, doorlooptijd, klachten en de bezetting op een groot scherm',
-            'De teamleider wil in het ochtendoverleg meer en beter inzicht krijgen in de aanvragen',
-            'De afdeling krijgt een actueel overzicht waarmee iedereen op de werkvloer beter kan sturen',
+            'De teamleider bekijkt in het ochtendoverleg hoeveel dagen de aanvragen al openstaan',
+            'De teamleider verdeelt in het ochtendoverleg de aanvragen, zodat iedereen genoeg te doen heeft',
+            'In het ochtendoverleg worden de aanvragen verdeeld, op het aantal open dagen per aanvraag'
           ],
           answer: 'De teamleider verdeelt in het ochtendoverleg de aanvragen, op het aantal open dagen per aanvraag',
-          why: 'Deze zin noemt wie, wat, welk overleg en welk cijfer. De andere spreken van inzicht of overzicht zonder besluit of noemen alleen wat er op het scherm staat.',
+          why: 'Deze zin noemt wie, wat, welk overleg en welk cijfer. Bekijken is nog geen besluit, “genoeg te doen” is geen cijfer, en “worden verdeeld” zegt niet door wie.'
         },
         {
           kind: 'all',
@@ -138,18 +133,7 @@ export default {
       ],
       practice: [
         {
-          kind: 'match',
-          q: 'Een teamleider bij een netbeheerder vult de besluitzin in. Koppel elk stuk aan zijn plek.',
-          pairs: [
-            ['De teamleider aansluitingen', 'Wie'],
-            ['Welke aanvraag deze week eerst wordt ingepland', 'Beslist wat'],
-            ['Het overleg op dinsdagochtend', 'Welk overleg'],
-            ['Weken wachttijd per aanvraag', 'Welk cijfer'],
-          ],
-          why: 'Zo staat de zin compleet: wie, wat, waar en waarop.',
-        },
-        {
-          q: 'Een magazijnchef zegt: “Ik wil kunnen zien hoeveel pallets er staan.” Wat vraag je als eerste door?',
+          q: 'Een magazijnchef zegt: “Ik wil kunnen zien hoeveel pallets er staan.” Welke vraag stel je als eerste?',
           options: [
             '“Welk soort grafiek wilt u het liefst voor de pallets?”',
             '“Uit welk systeem kan ik de palletstanden ophalen?”',
@@ -161,15 +145,26 @@ export default {
         },
       ],
       situation: {
-        scene: 'Verzonnen situatie. Je zit bij een onderdelenfabrikant. De teamleider kwaliteit zegt: “Kun je een dashboard maken met onze kwaliteit erop? Dan hebben we inzicht.”',
+        scene: 'Verzonnen situatie. Je zit bij een onderdelenfabrikant. De teamleider kwaliteit zegt: “Kun je een dashboard maken met onze kwaliteit erop? Dan kijk ik ernaar in het weekoverleg.”',
         ask: 'Wat zeg je?',
-        model: 'Graag. Help me eerst: wie kijkt ernaar, en in welk overleg? Wat beslissen jullie daar dat nu lastig gaat? Als we dat weten, kies ik met jou het cijfer dat daarbij hoort. Dan staat er op het scherm wat je nodig hebt, en niet alles wat we toevallig meten.',
-        rubric: ['Vraagt naar de lezer en het overleg', 'Vraagt welk besluit nu lastig is', 'Legt uit waarom dit vóór het bouwen komt'],
+        model: 'Graag. Wie en welk overleg weet ik nu: jij, in het weekoverleg. Wat kies of verander je daar als je de kwaliteit ziet? En aan welk cijfer zie je dat? Dan schrijven we het op in één zin: jij beslist in het weekoverleg dit, op dat cijfer. Met die zin weten we wat er op het scherm moet.',
+        rubric: [
+          'Neemt over wat al bekend is: wie en welk overleg',
+          'Vraagt naar het besluit en naar het cijfer',
+          'Zegt dat het samen één zin wordt'
+        ],
         pushback: {
-          lines: ['Wat ik ga beslissen weet ik nog niet. Ik wil gewoon zien hoe het gaat.', 'Jij bent toch de specialist, verzin het maar.'],
-          model: 'Dat kan. Denk even aan de laatste keer dat de kwaliteit je zorgen gaf: wat deed je toen, en wat had je willen weten? Daar beginnen we. Ik kan wel een voorstel doen, maar jij beslist straks, dus het moet bij jouw werk passen.',
-          rubric: ['Neemt zijn onzekerheid serieus', 'Gebruikt een recent geval om het besluit te vinden', 'Houdt het besluit bij de teamleider'],
-        },
+          lines: [
+            'Wat ik ga beslissen weet ik nog niet. Ik wil gewoon zien hoe het gaat.',
+            'Jij bent toch de specialist, verzin het maar.'
+          ],
+          model: 'Zien hoe het gaat is een goed begin. Stel, je ziet volgende week dat het slechter gaat. Wat doe je dan anders dan nu? Daar zit je besluit. Ik help je graag met een voorstel, maar jij neemt het besluit, dus vul ik het niet voor je in.',
+          rubric: [
+            'Neemt de onzekerheid serieus',
+            'Vraagt wat de teamleider dan anders doet',
+            'Laat het besluit bij de teamleider'
+          ]
+        }
       },
       sayIt: 'Leg in 30 seconden uit waarom je eerst naar het besluit vraagt en pas dan naar het scherm.',
       terms: [
@@ -273,15 +268,15 @@ export default {
           why: 'Een echt moment levert een besluit en de vraag erachter op. De andere vragen houden het gesprek bij de lijst.',
         },
         {
-          q: 'Een magazijnchef beslist elke ochtend wie er gaat inpakken. Welke vraag hoort bij dat besluit?',
+          q: 'Een magazijnchef beslist elke ochtend hoeveel mensen er gaan inpakken. Welke vraag hoort bij dat besluit?',
           options: [
             'Hoeveel orders heeft het magazijn dit jaar verwerkt?',
             'Welke medewerker heeft de meeste orders ingepakt?',
-            'Welke orders moeten vandaag nog de deur uit?',
+            'Hoeveel orders moeten vandaag nog de deur uit?',
             'Hoe tevreden zijn de klanten over de verpakking?',
           ],
-          answer: 'Welke orders moeten vandaag nog de deur uit?',
-          why: 'Die vraag vertelt waar vandaag handen nodig zijn. De andere gaan over de lange termijn of over personen, niet over de verdeling van vanochtend.',
+          answer: 'Hoeveel orders moeten vandaag nog de deur uit?',
+          why: 'Dat aantal vertelt hoeveel handen er vandaag nodig zijn. De andere vragen gaan over een heel jaar, over één persoon of over de klant.',
         },
         {
           kind: 'match',
@@ -296,24 +291,24 @@ export default {
         {
           q: 'De vraag is: “Welke aanvragen wachten het langst?” Het systeem telt vooral aantallen per maand. Wat doe je?',
           options: [
-            'Zeggen dat die aantallen de vraag niet beantwoorden en de wachttijd vragen',
+            'Zeggen dat die aantallen de vraag niet beantwoorden en om de wachttijd vragen',
             'De aantallen per maand tonen, want die zijn er al',
             'De wachttijd schatten uit de aantallen en die schatting op het scherm zetten',
             'De vraag aanpassen zodat de aantallen per maand erbij passen',
           ],
-          answer: 'Zeggen dat die aantallen de vraag niet beantwoorden en de wachttijd vragen',
+          answer: 'Zeggen dat die aantallen de vraag niet beantwoorden en om de wachttijd vragen',
           why: 'Aantallen zeggen niet hoe lang iemand wacht. Een schatting of een bijgestelde vraag verbergt dat het cijfer ontbreekt.',
         },
         {
-          q: 'Waarom vul je in de schets verzonnen waarden in, met een slechte week erbij?',
+          q: 'Een collega vult zijn schets alleen met goede weken, “dat oogt netter”. Wat gaat er mis bij de proef?',
           options: [
-            'Zodat de klant ziet hoeveel werk het bouwen gaat kosten',
-            'Zodat de lezer kan laten zien wat hij dan zou doen',
-            'Omdat echte waarden pas mogen worden getoond na het bouwen',
-            'Omdat de schets dan meteen als eerste versie kan worden gebruikt',
+            'De lezer ziet niet hoeveel werk het bouwen nog gaat kosten',
+            'De lezer hoeft niets te beslissen, dus je leert weinig',
+            'De lezer gaat over de kleuren praten en niet over de cijfers',
+            'De lezer kan de schets niet als eerste versie gebruiken'
           ],
-          answer: 'Zodat de lezer kan laten zien wat hij dan zou doen',
-          why: 'Zonder waarden blijft het bij vormen. Een slechte week dwingt tot een reactie, en het woord verzonnen voorkomt dat iemand ze echt neemt.',
+          answer: 'De lezer hoeft niets te beslissen, dus je leert weinig',
+          why: 'Bij een goede week is “niets doen” al een antwoord. Pas bij een slechte week zie je of het scherm hem helpt kiezen.'
         },
         {
           kind: 'best',
@@ -338,15 +333,20 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Bij de proef zegt de lezer: “Ik zou eerst even bellen.” Wat kan dat betekenen? Kies alle juiste.',
+          q: 'Bij de proef zegt de lezer: “Ik zou eerst even bellen.” Wat doe je? Kies alle juiste.',
           options: [
-            'Een gegeven dat hij nodig heeft, staat niet op de schets',
-            'De schets moet nu snel worden gebouwd om te zien of het meevalt',
-            'Het cijfer op de schets beantwoordt zijn vraag niet',
-            'Zijn besluit is anders dan jij dacht',
+            'Vragen wie hij zou bellen en wat hij dan wil weten',
+            'Uitleggen hoe hij de schets had moeten lezen',
+            'Wat hij mist op de schets erbij zetten',
+            'Vast laten bouwen en het gegeven later toevoegen',
+            'Opnieuw vragen wat hij nu zou doen'
           ],
-          answers: ['Een gegeven dat hij nodig heeft, staat niet op de schets', 'Het cijfer op de schets beantwoordt zijn vraag niet', 'Zijn besluit is anders dan jij dacht'],
-          why: 'Bellen is een teken dat er iets ontbreekt of niet klopt. Bouwen maakt dat alleen duurder om te veranderen.',
+          answers: [
+            'Vragen wie hij zou bellen en wat hij dan wil weten',
+            'Wat hij mist op de schets erbij zetten',
+            'Opnieuw vragen wat hij nu zou doen'
+          ],
+          why: 'Bellen laat zien dat er iets ontbreekt. Je zoekt uit wat, past de schets aan en doet de proef over. Straks staat er niemand naast hem die het uitlegt.'
         },
       ],
       situation: {
@@ -356,7 +356,7 @@ export default {
         rubric: ['Erkent de zorg om iets te missen', 'Vraagt naar een recent besluit', 'Zegt wat er met de rest gebeurt'],
         pushback: {
           lines: ['Eerst tekenen? Laat het meteen bouwen, dat scheelt tijd.', 'Die lijst voor later ken ik. Daar komt nooit iets van.'],
-          model: 'Een schets kost een uur en aanpassen kost een streep. Gebouwd en toch verkeerd kost weken. Voor de lijst spreken we een datum af: dan kijken we samen wat je in het rapport nodig hebt. Zullen we nu beginnen met één vraag?',
+          model: 'Een schets kost een uur en aanpassen kost een streep. Is het gebouwd en toch verkeerd, dan kan het weken kosten. Voor de lijst spreken we een datum af: dan kijken we samen wat je in het rapport nodig hebt. Zullen we nu beginnen met één vraag?',
           rubric: ['Vergelijkt de kosten van schets en bouwen', 'Geeft de lijst een datum', 'Stelt een kleine eerste stap voor'],
         },
       },
@@ -399,9 +399,9 @@ export default {
           id: 'down',
           title: 'De weg naar beneden',
           teach: [
-            'Een klik dieper staat wat je nodig hebt om uit te zoeken: per lijn, per week, de redenen. Teken bij elk cijfer de volgende vraag: als dit afwijkt, wat wil je dan weten? Zo ontwerp je een weg, geen stapel schermen. Een driverboom helpt daarbij (“Een driverboom in één plaatje”).\n\nEen grafiek met grenzen hoort ook een klik dieper (“Een grafiek met grenzen lezen”). Verstop niets wat het overleg elke keer nodig heeft.',
+            'Een klik dieper staat wat je nodig hebt om uit te zoeken: per lijn, per week, de redenen. Schrijf bij elk cijfer de volgende vraag: als dit afwijkt, wat wil je dan weten? Zo ontwerp je een weg, geen stapel schermen. Een driverboom helpt daarbij (“Een driverboom in één plaatje”).\n\nEen grafiek met grenzen hoort ook een klik dieper (“Een grafiek met grenzen lezen”). Verstop niets wat het overleg elke keer nodig heeft.',
           ],
-          why: ['Wat onder een klik zit, wordt zelden geopend. Daarom bewaar je het voor de momenten waarop iemand echt doorvraagt.'],
+          why: ['Wat onder een klik zit, wordt minder snel gezien. Daarom bewaar je het voor de momenten waarop iemand echt doorvraagt.'],
           simpler: ['Denk aan een kaart: eerst het hele land, dan de stad, dan de straat. Elke stap kies je omdat je iets zoekt.'],
           ask: ['r1'],
         },
@@ -409,14 +409,14 @@ export default {
           id: 'kinds',
           title: 'Dashboard, melding of rapport',
           teach: [
-            'Kies per cijfer. Moet iemand nu iets doen? Dan is het een melding, aan één persoon (“Alerts zonder alertmoeheid”). Zo nee: hangt het besluit van dit overleg eraan? Dan komt het op het eerste scherm. Zo nee: gebruikt iemand het om uit te zoeken, zoals een grafiek met grenzen? Dan een klik dieper. Anders is het een rapport, om later op te zoeken of vast te leggen.',
+            'Stel per cijfer drie vragen, van boven naar beneden. Bij een ja stop je; bij een nee ga je naar de volgende vraag.\n\nMoet iemand nu iets doen? Ja: melding, aan één persoon (“Alerts zonder alertmoeheid”). Hangt het besluit van dit overleg eraan? Ja: eerste scherm. Gebruikt iemand het om iets uit te zoeken? Ja: een klik dieper, zoals een grafiek met grenzen. Drie keer nee: rapport, om later op te zoeken of vast te leggen.',
           ],
           why: ['Een melding onderbreekt iemand, dus die verdient alleen wat niet kan wachten. De rest heeft een rustiger plek.'],
           simpler: ['Een brandalarm, het prikbord in de gang en een map in de kast: alle drie geven informatie, maar niet met dezelfde haast.'],
           pictures: [
             {
               id: 'perf.dashboards.layers.ladder',
-              alt: 'Vier stappen onder elkaar met elk een vraag: melding, eerste scherm, een klik dieper met grafiek met grenzen, rapport.',
+              alt: 'Drie vragen onder elkaar. Ja geeft melding, eerste scherm of een klik dieper; nee gaat naar de volgende vraag. Drie keer nee geeft rapport.',
             },
           ],
           ask: ['r2', 'c0'],
@@ -435,7 +435,7 @@ export default {
           id: 'fresh',
           title: 'Hoe vers moet het zijn?',
           teach: [
-            'Ververs zo vaak als het volgende besluit vraagt. Grijpt iemand binnen het uur in, dan moet het per uur of vaker. Beslist iemand elke ochtend, dan is de stand van gisteravond genoeg. Zet er altijd bij wanneer de gegevens voor het laatst zijn bijgewerkt.\n\nLive klinkt aantrekkelijk, maar het is duurder om te bouwen en cijfers die tijdens een overleg verspringen geven discussie.',
+            'Ververs zo vaak als het volgende besluit vraagt. Kan iemand elk uur ingrijpen, ververs dan minstens elk uur. Beslist iemand elke ochtend, dan is de stand van gisteravond genoeg. Zet er altijd bij wanneer de gegevens voor het laatst zijn bijgewerkt.\n\nLive klinkt aantrekkelijk, maar het is duurder om te bouwen en cijfers die tijdens een overleg verspringen geven discussie.',
           ],
           why: ['Versheid die niemand gebruikt, kost geld en onderhoud. Zonder tijdstempel weet de lezer niet of hij naar oud nieuws kijkt.'],
           simpler: ['Het weerbericht voor de week hoef je niet elke minuut te zien. De regenradar, als je nu op de fiets stapt, wel.'],
@@ -444,7 +444,7 @@ export default {
             kind: 'faded',
             text: 'Verzonnen voorbeeld. Het team aansluitingen van een netbeheerder. De teamleider verdeelt elke ochtend de monteurs. De regiomanager besluit eens per maand over extra mensen. Op de wensenlijst staan: afspraken van vandaag zonder monteur, wachttijd per aanvraag, het aantal aanvragen per maand, redenen van uitstel en de gegevens van één klant.',
             ask: 'Wat zet je waar, voor wie, en hoe vers?',
-            reveal: 'Teamleider, eerste scherm: afspraken zonder monteur en de langst wachtende aanvragen, bijgewerkt voor het ochtendoverleg. Een klik dieper: redenen van uitstel. Klantgegevens: opzoeken in het aanvraagsysteem. Regiomanager: een eigen maandweergave met aanvragen per maand en wachttijd, uit dezelfde bron. Een melding is alleen zinvol als een afspraak van vandaag nog geen monteur heeft en iemand dat nu kan oplossen.',
+            reveal: 'Teamleider, eerste scherm: afspraken zonder monteur en de langst wachtende aanvragen, bijgewerkt vóór het ochtendoverleg. Een klik dieper: redenen van uitstel. Klantgegevens: opzoeken in het aanvraagsysteem. Regiomanager: een eigen maandweergave met aanvragen per maand en wachttijd, uit dezelfde bron. Een melding is alleen zinvol als een afspraak van vandaag nog geen monteur heeft en iemand dat nu kan oplossen.',
           },
         },
       ],
@@ -457,18 +457,18 @@ export default {
             'De klussen van vandaag die nog niemand hebben',
             'De wachttijd per klus over de afgelopen jaren',
             'Welke monteurs vandaag beschikbaar zijn',
-            'Het adres en telefoonnummer van de klanten',
+            'De telefoonnummers en facturen van de klanten',
           ],
           answers: ['De klussen van vandaag die nog niemand hebben', 'Welke monteurs vandaag beschikbaar zijn'],
-          why: 'Zijn keuze van vanochtend hangt aan open klussen en beschikbare mensen. Jaarcijfers en klantgegevens helpen hem pas later of zoekt hij op.',
+          why: 'Zijn keuze van vanochtend hangt aan open klussen en beschikbare mensen. Jaarcijfers helpen hem vanochtend niet, en een telefoonnummer of factuur zoekt hij op.',
         },
         {
           q: 'Op het scherm van een teamleider staat de uitval van gisteren per lijn. Wat zet je een klik dieper?',
           options: [
             'De uitval per soort fout en per dienst, voor de lijn die afwijkt',
             'De uitval per jaar van het hele bedrijf, over tien jaar terug',
-            'Dezelfde uitval van gisteren, maar met een andere kleur',
-            'De lijst met de onderdelen waaruit een lijn bestaat',
+            'De uitval van gisteren nog eens, nu als grafiek in plaats van getal',
+            'Het aantal orders en de levertijd van gisteren, per lijn',
           ],
           answer: 'De uitval per soort fout en per dienst, voor de lijn die afwijkt',
           why: 'Dat is de volgende vraag als een lijn afwijkt. De rest hangt niet aan die vraag.',
@@ -486,26 +486,26 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Teamleiders kijken elke dag per order, de directie elk kwartaal per vestiging. Wat is je beste voorstel?',
+          q: 'Teamleider en regiomanager hebben elk een weergave uit dezelfde bron. De manager wil een order pas na twee dagen “te laat” noemen, de teamleider al na één. Wat is het beste voorstel?',
           options: [
-            'Eén scherm met de orders, waar de directie zelf doorheen klikt',
-            'Twee weergaven uit dezelfde bron, met dezelfde definities',
-            'Twee aparte bestanden, die de afdelingen zelf bijhouden',
-            'Het kwartaalbeeld, dat de teamleiders dan ook moeten gebruiken',
+            'In beide weergaven erbij zetten hoe daar wordt geteld',
+            'Samen één definitie kiezen en die in beide gebruiken',
+            'De telling van de manager nemen, want die beslist over meer',
+            'Twee bronnen maken, met in beide een eigen telling'
           ],
-          answer: 'Twee weergaven uit dezelfde bron, met dezelfde definities',
-          close: 'Eén scherm met de orders, waar de directie zelf doorheen klikt',
-          why: 'Ritme en detail verschillen, dus elk krijgt een eigen weergave. Eén bron houdt de getallen gelijk; aparte bestanden lopen uit elkaar.',
+          answer: 'Samen één definitie kiezen en die in beide gebruiken',
+          close: 'In beide weergaven erbij zetten hoe daar wordt geteld',
+          why: 'Anders heet hetzelfde woord op twee schermen iets anders, en gaat het overleg over de telling. Uitleg erbij is eerlijk, maar lost dat niet op.'
         },
         {
           q: 'Het bezoekteam plant elke vrijdag de bezoeken van volgende week. De teamleider vraagt om een live scherm. Wat zeg je?',
           options: [
             'Live is beter, dan klopt het scherm op ieder moment van de week',
             'Live is niet mogelijk zolang de gegevens met de hand worden ingevoerd',
-            'Een bijwerking voor vrijdagochtend past bij het besluit dat je neemt',
+            'De stand van donderdagavond is genoeg voor het besluit op vrijdag',
             'Eén keer per maand is genoeg, want een planning verandert weinig',
           ],
-          answer: 'Een bijwerking voor vrijdagochtend past bij het besluit dat je neemt',
+          answer: 'De stand van donderdagavond is genoeg voor het besluit op vrijdag',
           why: 'Het besluit valt op vrijdag. Vaker verversen voegt weinig toe, en per maand is te oud om de week mee te plannen.',
         },
       ],
@@ -515,7 +515,7 @@ export default {
           options: [
             'De melding bouwen en hem vragen de berichten voortaan zelf te filteren',
             'De melding naar het hele team sturen, zodat er vast iemand op reageert',
-            'Dagelijks een verzamelmelding sturen met de cijfers erin',
+            'De melding aan zijn assistent sturen, die hem dan kan inlichten',
             'Vragen wat hij dan moet doen, en anders het cijfer op het scherm zetten',
           ],
           answer: 'Vragen wat hij dan moet doen, en anders het cijfer op het scherm zetten',
@@ -526,23 +526,23 @@ export default {
           q: 'Een team wil een live scherm. Welke nadelen noem je erbij? Kies alle juiste.',
           options: [
             'Het bouwen en onderhouden kost meer',
-            'De cijfers zijn minder nauwkeurig dan een dag later',
+            'Het scherm is dan niet meer op een telefoon te lezen',
             'Cijfers kunnen tijdens het overleg verspringen',
             'De lezer kan dan niet meer zien wanneer het is bijgewerkt',
           ],
           answers: ['Het bouwen en onderhouden kost meer', 'Cijfers kunnen tijdens het overleg verspringen'],
-          why: 'Live kost meer en verschuift het gesprek naar de cijfers zelf. Een tijdstempel kun je altijd tonen, en live is niet vanzelf minder nauwkeurig.',
+          why: 'Live kost meer en verschuift het gesprek naar de cijfers zelf. Een tijdstempel kun je altijd tonen, en of het op een telefoon past, hangt af van wat je erop zet.',
         },
       ],
       situation: {
-        scene: 'Verzonnen situatie. Bij een netbeheerder wil de regiomanager het dagscherm van de teamleider overnemen, “dan kijken we naar hetzelfde”. Jij en je projectleider hebben het gesprek met de manager voorbereid.',
+        scene: 'Verzonnen situatie. Bij een netbeheerder wil de regiomanager het dagscherm van de teamleider overnemen, “dan kijken we naar hetzelfde”. Je projectleider zit naast je en laat jou het voorstel doen.',
         ask: 'Wat stel je voor?',
-        model: 'Het dagscherm helpt de teamleider vandaag monteurs te verdelen. U beslist per maand over capaciteit, dat vraagt trends over weken. Ik stel twee weergaven voor uit dezelfde bron, met dezelfde definities, zodat jullie cijfers nooit verschillen. Een wijziging voeren we dan op beide door. Welk besluit neemt u het vaakst?',
+        model: 'Het dagscherm helpt de teamleider vandaag monteurs te verdelen. U beslist per maand over capaciteit, dat vraagt trends over weken. Ik stel twee weergaven voor uit dezelfde bron, met dezelfde definities, zodat hetzelfde woord op beide hetzelfde betekent. Een wijziging voeren we dan op beide door. Welk besluit neemt u het vaakst?',
         rubric: ['Benoemt het verschil in besluit en ritme', 'Houdt één bron en één definitie', 'Vraagt naar het besluit van de manager'],
         pushback: {
           lines: ['Twee schermen is twee keer werk. Ik kijk wel mee op het dagscherm.', 'Dus ik mag niet zien wat mijn team ziet?'],
-          model: 'Kijken mag, alles staat in dezelfde bron. Alleen helpt het dagscherm u niet bij uw maandbesluit. Twee weergaven kosten wat meer onderhoud, dat klopt. Zullen we u eerst een maandoverzicht op papier laten zien en daarna kiezen? Dan weegt u het zelf.',
-          rubric: ['Zegt dat de cijfers open blijven', 'Is eerlijk over het extra onderhoud', 'Stelt een proef met een schets voor'],
+          model: 'We willen niets voor u verbergen: beide komen uit dezelfde bron. Meekijken op het dagscherm bespreken we graag samen met de teamleider. Alleen helpt het u niet bij uw maandbesluit. Twee weergaven kosten wat meer onderhoud, dat klopt. Zullen we u eerst een maandoverzicht op papier laten zien en daarna kiezen? Dan weegt u het zelf.',
+          rubric: ['Verbergt niets en betrekt de teamleider', 'Is eerlijk over het extra onderhoud', 'Stelt een proef met een schets voor'],
         },
       },
       sayIt: 'Leg in 45 seconden uit wat op het eerste scherm komt en wat ergens anders.',
@@ -562,11 +562,11 @@ export default {
           q: 'Een nieuw scherm toont per medewerker hoeveel aanvragen die afhandelt. Wat weegt een ervaren adviseur eerst?',
           options: [
             'Of de grafiek op het scherm van de telefoon goed leesbaar is',
-            'Wie wie nu kan zien, en wat dat met de mensen doet',
+            'Wie er nu zichtbaar wordt, en wat dat met mensen doet',
             'Of de cijfers per uur kunnen worden ververst',
             'Welke medewerkers boven en onder het gemiddelde zitten',
           ],
-          answer: 'Wie wie nu kan zien, en wat dat met de mensen doet',
+          answer: 'Wie er nu zichtbaar wordt, en wat dat met mensen doet',
           why: 'Een scherm maakt personen zichtbaar. Dat raakt vertrouwen en privacy, en daarover ga je praten voordat iemand het bouwt.',
         },
       ],
@@ -575,8 +575,8 @@ export default {
           id: 'seen',
           title: 'Wie wordt zichtbaar?',
           teach: [
-            'Vraag wie er op het scherm komt, wie dat ziet en wat de kijker ermee kan doen. Weten de mensen dit? Cijfers per persoon zetten iemand snel te kijk. Vaak is een cijfer per team genoeg. Betrek de mensen die erop komen, voor je bouwt.\n\nWordt een cijfer een doel, dan gaan mensen het bespelen (“Als het cijfer het doel wordt”). Over teamcijfers voor de directie gaat ook “Sturen met DORA zonder de meting kapot te maken”.',
-            'Heeft een Nederlands bedrijf een ondernemingsraad, dan heeft die instemmingsrecht bij een regeling voor voorzieningen waarmee je gedrag of prestaties van medewerkers kunt volgen (Wet op de ondernemingsraden, artikel 27). Ook de privacyregels gelden. Beoordeel dat niet zelf: meld het bij je projectleider.',
+            'Vraag wie er op het scherm komt, wie dat ziet en wat de kijker ermee kan doen. Weten de mensen dit? Cijfers per persoon zetten iemand snel te kijk. Ook zonder naam kan iemand herkenbaar zijn. Vaak is een cijfer per team genoeg. Betrek de mensen die erop komen, voor je bouwt.\n\nWordt een cijfer een doel, dan gaan mensen het bespelen (“Als het cijfer het doel wordt”). Over teamcijfers voor de directie gaat ook “Sturen met DORA zonder de meting kapot te maken”.',
+            'Heeft een Nederlands bedrijf een ondernemingsraad, dan heeft die meestal instemmingsrecht bij een regeling voor systemen waarmee je aanwezigheid, gedrag of prestaties van medewerkers kunt volgen (Wet op de ondernemingsraden, artikel 27). Het telt ook als volgen niet de bedoeling is. Gaat een cijfer over een herkenbare persoon, dan gelden ook de privacyregels. Beoordeel dit niet zelf: leg het voor aan je projectleider, vóór er iets wordt gebouwd.',
           ],
           why: [
             'Wie zich bekeken voelt, gaat het cijfer beschermen. Dan verliest het zijn waarde en raakt het vertrouwen beschadigd.',
@@ -586,13 +586,13 @@ export default {
             'Stel dat je eigen stappenteller op het prikbord van kantoor hangt. Je zou anders gaan lopen, of je teller thuislaten.',
             'Voor een camera op de werkvloer vraag je eerst wat mag en aan wie. Voor een scherm dat mensen volgt, geldt hetzelfde.',
           ],
-          ask: ['r0'],
+          ask: ['r0', 'c0'],
         },
         {
           id: 'after',
           title: 'Een eigenaar na jou',
           teach: [
-            'Een dashboard zonder eigenaar veroudert. Spreek vóór het bouwen een persoon bij de klant af, met tijd ervoor. Die kijkt of het wordt gebruikt, past definities aan, haalt weg wat niet meer dient en zet het zo nodig uit.\n\nDraag het over voordat je vertrekt: waar de gegevens vandaan komen, wie je belt als het breekt. Vind je niemand, bouw dan niet, of bouw met een einddatum.',
+            'Een dashboard zonder eigenaar veroudert. Spreek vóór het bouwen een persoon bij de klant af, met tijd ervoor. Die kijkt of het wordt gebruikt, past definities aan, haalt weg wat niet meer dient en zet het zo nodig uit.\n\nDraag het over voordat je vertrekt: waar de gegevens vandaan komen, wie je belt als het breekt. Vind je niemand? Bespreek dan met je projectleider of je niet bouwt, of bouwt met een einddatum.',
           ],
           why: ['Jij gaat weg, het werk niet. Alles wat alleen jij kunt bijhouden, stopt op de dag dat je vertrekt.'],
           simpler: ['Een moestuin die je voor iemand aanlegt, blijft alleen groen als er daarna iemand is die water geeft en het onkruid wiedt.'],
@@ -605,8 +605,8 @@ export default {
             'Soms is er genoeg informatie en gebeurt er toch niets: mensen mogen niet ingrijpen, er is geen capaciteit, geen overleg waarin het besluit valt, of niemand durft het te zeggen. Een nieuw scherm lost dat niet op.\n\nBespreek je vermoeden eerst met je projectleider. Breng het dan samen aan de klant, als vraag. Zie ook “Wat voor helper ben je? Rollen volgens Block en Schein”.',
           ],
           why: ['Een dashboard toont iets; het geeft niemand tijd, bevoegdheid of veiligheid. Daar moet een ander soort werk voor gebeuren.'],
-          simpler: ['Een extra weegschaal maakt je niet lichter als je al weet wat je weegt en geen tijd hebt om te bewegen.'],
-          ask: ['r2', 'c0'],
+          simpler: ['Is het koud op kantoor en mag niemand aan de verwarming komen? Dan wordt het niet warmer als je een tweede thermometer ophangt.'],
+          ask: ['r2'],
         },
         {
           id: 'off',
@@ -616,37 +616,37 @@ export default {
           ],
           why: ['Een verlaten scherm blijft oude cijfers tonen. Iemand die er toevallig op kijkt, neemt ze misschien voor waar.'],
           simpler: ['Een bord met een verlopen aanbieding haal je weg, anders staat er morgen iemand aan de balie die die aanbieding nog wil hebben.'],
-          ask: ['r3'],
+          ask: ['r3', 'c1'],
         },
         {
           id: 'evidence',
           title: 'Eerlijk over bewijs',
           teach: [
-            'Beloof niet dat een dashboard de resultaten verbetert. Xie en collega’s (2022) namen 11 proeven in de zorg samen. In 8 ging het om het dashboard alleen, met wisselende uitkomsten. In 3 zat het in een breder pakket, en die meldden alle drie verbetering. De auteurs noemen het bewijs beperkt. In fabrieken is dit zo niet onderzocht.',
+            'Beloof niet dat een dashboard de resultaten verbetert. Xie en collega’s (2022) zetten 11 proeven in de zorg op een rij, over medicijngebruik en het aanvragen van onderzoek. In 8 ging het om het dashboard alleen, met wisselende uitkomsten. In 3 zat het in een breder pakket, en die meldden alle drie verbetering. De auteurs noemen het bewijs beperkt. Zulke proeven in fabrieken hebben wij niet gevonden.',
           ],
           why: ['Wie te veel belooft, verliest zijn geloofwaardigheid zodra de cijfers niet bewegen. Zeg wat een scherm doet: zichtbaar maken.'],
           simpler: ['Een kaart helpt je de weg zien. Of je ook gaat lopen en aankomt, hangt van meer af dan de kaart.'],
-          ask: ['r4', 'c1'],
+          ask: ['r4'],
           example: {
             kind: 'faded',
             text: 'Verzonnen voorbeeld. Bij de facturenafdeling van een onderdelenfabrikant vraagt de manager een scherm met achterstand per medewerker, met namen, voor in het overleg. Het team weet er niets van. De facturen blijven liggen omdat twee leidinggevenden ze moeten goedkeuren en dat zelden doen. Niemand is als eigenaar genoemd.',
             ask: 'Wat adviseer je, en aan wie eerst?',
-            reveal: 'Eerst je projectleider. Het probleem zit vooral bij de goedkeuring, niet bij de medewerkers, dus namen op een scherm lossen weinig op en schaden vertrouwen. Stel voor: een teamcijfer met de wachttijd op goedkeuring, na gesprek met het team en met een eigenaar. Vraag of de ondernemingsraad en privacy een rol spelen.',
+            reveal: 'Eerst je projectleider. Het probleem zit vooral bij de goedkeuring, niet bij de medewerkers, dus namen op een scherm lossen weinig op en kunnen het vertrouwen schaden. Stel voor: een teamcijfer met de wachttijd op goedkeuring, na gesprek met het team en met een eigenaar. Vraag of de ondernemingsraad en privacy een rol spelen.',
           },
         },
       ],
       said: 'Wat je hoort bij de klant: “Zet de namen erbij, dan weet tenminste iedereen wie achterloopt.”',
       recall: [
         {
-          q: 'Een manager wil een scherm met de reparatietijd per monteur. Welke reactie past het beste bij jouw rol?',
+          q: 'Een scherm toont de stilstand per lijn, zonder namen. Op elke lijn werkt één vaste operator. Wat zeg je tegen je projectleider?',
           options: [
-            'Meebouwen, en je projectleider inlichten zodra het scherm hangt',
-            'Zeggen dat het niet mag en het onderwerp verder laten rusten',
-            'Vragen wat het moet oplossen en het aan je projectleider voorleggen',
-            'De namen vervangen door nummers en het scherm toch zo bouwen',
+            '“Er staan geen namen op, dus privacy speelt hier geen rol.”',
+            '“Het gaat over machines, dus we hoeven niemand iets te vragen.”',
+            '“Iedereen ziet zo toch hoe één persoon werkt. Wie moet dat weten?”',
+            '“Ik heb de wet erop nagelezen en volgens mij mag het gewoon.”'
           ],
-          answer: 'Vragen wat het moet oplossen en het aan je projectleider voorleggen',
-          why: 'Je begint bij het doel en neemt de privacyvraag mee naar iemand die daarover gaat. Nummers verbergen weinig als het team klein is.',
+          answer: '“Iedereen ziet zo toch hoe één persoon werkt. Wie moet dat weten?”',
+          why: 'Met één vaste operator is de lijn een persoon. Dan kunnen privacy en de ondernemingsraad een rol spelen. Je projectleider bespreekt met de klant wie dat beoordeelt.'
         },
         {
           kind: 'all',
@@ -661,7 +661,7 @@ export default {
           why: 'Een eigenaar en de kennis over bron en storing houden het overeind. Kennis die alleen bij jou zit, verdwijnt, en een scherm hoort ook te kunnen stoppen.',
         },
         {
-          q: 'De planning weet elke dag welke orders achterlopen, maar mag zelf niets verschuiven. Wat betekent dat voor je voorstel voor een dashboard?',
+          q: 'De planning ziet elke dag welke orders achterlopen. Ze vraagt de ploegleiders dan om te schuiven, en die zeggen meestal nee. Wat betekent dat voor je voorstel voor een dashboard?',
           options: [
             'Een beter scherm laat de planning sneller zien wat er achterloopt',
             'Een scherm met kleuren maakt duidelijk wie de achterstand veroorzaakt',
@@ -672,26 +672,26 @@ export default {
           why: 'De informatie is er al. Wat ontbreekt is de ruimte om te handelen, en daarover moet iemand een besluit nemen.',
         },
         {
-          q: 'Een dashboard voor een afgesloten verbouwing staat nog aan. Wat doe je als eigenaar?',
+          q: 'Je wilt weten of een dashboard nog wordt gebruikt. De IT-afdeling kan een lijst maken van wie het opent, met namen. Wat doe je?',
           options: [
-            'Laten staan, want ooit kan iemand de cijfers weer willen zien',
-            'Navragen of het nog gebruikt wordt, een datum aankondigen en de definities bewaren',
-            'Meteen verwijderen, met bronnen en definities, zodat er niets oud blijft staan',
-            'Nieuwe cijfers toevoegen, zodat het weer een reden heeft',
+            'De lijst opvragen, want het gaat om gebruik en niet om prestaties',
+            'De lezers zelf vragen of ze het nog gebruiken, zonder die lijst',
+            'De lijst opvragen en hem weggooien zodra je het weet',
+            'Het dashboard zonder bericht uitzetten en kijken wie er belt'
           ],
-          answer: 'Navragen of het nog gebruikt wordt, een datum aankondigen en de definities bewaren',
-          why: 'Zo kan niemand oude cijfers voor waar houden, en kan het terug als blijkt dat iemand het mist.',
+          answer: 'De lezers zelf vragen of ze het nog gebruiken, zonder die lijst',
+          why: 'Een lijst met namen laat zien wat ieder persoonlijk doet, ook als je dat niet zoekt. Uitzetten zonder bericht treft juist wie het nog nodig heeft.'
         },
         {
           q: 'In een gesprek met je projectleider erbij vraagt de directeur jou: “Is bewezen dat dit dashboard onze resultaten verbetert?” Wat antwoord je?',
           options: [
             '“Ja, onderzoek in de zorg laat zien dat een dashboard resultaten verbetert.”',
-            '“Nee, onderzoek laat zien dat een dashboard geen enkel effect heeft.”',
-            '“Niet vanzelf. Alleen een scherm gaf in de zorg wisselende uitkomsten.”',
+            '“Nee, uit onderzoek blijkt dat een dashboard geen effect heeft.”',
+            '“Nee. In de zorg gaf een scherm op zichzelf wisselende uitkomsten.”',
             '“Zeker, als we de cijfers maar vaak genoeg in het overleg bespreken.”',
           ],
-          answer: '“Niet vanzelf. Alleen een scherm gaf in de zorg wisselende uitkomsten.”',
-          why: 'Zo zeg je wat bekend is: in de zorg waren de uitkomsten wisselend, en in een breder pakket meldden proeven verbetering. Voor fabrieken is het niet zo onderzocht.',
+          answer: '“Nee. In de zorg gaf een scherm op zichzelf wisselende uitkomsten.”',
+          why: 'Zo zeg je wat bekend is: in de zorg waren de uitkomsten wisselend, en in een breder pakket meldden proeven verbetering. Voor fabrieken kennen wij zulke proeven niet.',
         },
       ],
       practice: [
@@ -699,18 +699,18 @@ export default {
           kind: 'best',
           q: 'Een teamleider zegt: “Zet de achterstand per persoon op het scherm in de gang.” Wat is het beste eerste antwoord?',
           options: [
-            '“Goed idee, dan ziet iedereen wie hulp nodig heeft.”',
+            '“Zullen we de namen weglaten en het team als geheel tonen?”',
             '“Dat doe ik niet, dat is niet fatsoenlijk tegenover je mensen.”',
             '“Ik bouw het, maar laat de ondernemingsraad er later naar kijken.”',
             '“Wat wil je ermee oplossen, en weten je mensen hiervan?”',
           ],
           answer: '“Wat wil je ermee oplossen, en weten je mensen hiervan?”',
-          close: '“Goed idee, dan ziet iedereen wie hulp nodig heeft.”',
-          why: 'Je houdt het gesprek open en haalt doel en betrokkenheid boven tafel. Meteen weigeren of bouwen slaat dat over.',
+          close: '“Zullen we de namen weglaten en het team als geheel tonen?”',
+          why: 'Zo hoor je het doel, en of de mensen het weten. Namen weglaten is vaak goed, maar nu weet je nog niet wat hij wil oplossen. Weigeren of alvast bouwen slaat het gesprek over.',
         },
         {
           kind: 'order',
-          q: 'Je hoort dat een dashboard niemand meer helpt. Zet de stappen op volgorde.',
+          q: 'Het besluit waar een dashboard voor was, bestaat niet meer. Zet de stappen op volgorde.',
           items: ['Vraag de lezers of ze het nog gebruiken', 'Kondig een datum aan waarop het stopt', 'Zet het uit en bewaar de definities'],
           why: 'Eerst weten of iemand het mist, dan waarschuwen, en pas dan uitzetten met een weg terug.',
         },
@@ -722,7 +722,7 @@ export default {
         rubric: ['Vraagt naar het doel achter de namen', 'Stelt een teamcijfer als alternatief voor', 'Betrekt het team en noemt de regels'],
         pushback: {
           lines: ['Anders verschuilt iedereen zich achter het team. Ik wil het zien.', 'Als dit dashboard er is, gaan de cijfers toch omhoog?'],
-          model: 'Dat je wilt zien waar het vastloopt, snap ik. Dat bespreek je liever in een gesprek dan op een wand. Dat cijfers vanzelf beter worden, kan ik niet beloven: een scherm alleen gaf in de zorg wisselende uitkomsten. Wel kunnen we kijken welke aanvragen blijven liggen en waarom.',
+          model: 'Dat je wilt zien waar het vastloopt, snap ik. Dat bespreek je liever in een gesprek dan op een wand. Dat cijfers vanzelf beter worden, kan ik niet beloven: in de zorg gaf een scherm op zichzelf wisselende uitkomsten. Wel kunnen we kijken welke aanvragen blijven liggen en waarom.',
           rubric: ['Neemt de zorg over het team serieus', 'Belooft geen betere resultaten', 'Biedt een andere weg naar inzicht'],
         },
       },
@@ -730,7 +730,7 @@ export default {
       terms: [
         { term: 'Eigenaar van het dashboard', def: 'De persoon bij de klant die het verzorgt, aanpast en zo nodig uitzet.' },
         { term: 'Zichtbaarheid', def: 'Wie door het scherm wat van wie kan zien.' },
-        { term: 'Instemmingsrecht', def: 'Het recht van de ondernemingsraad om eerst ja te zeggen voordat iets mag worden ingevoerd.' },
+        { term: 'Instemmingsrecht', def: 'Voor bepaalde besluiten heeft de werkgever vooraf de instemming van de ondernemingsraad nodig.' },
       ],
     },
   ],

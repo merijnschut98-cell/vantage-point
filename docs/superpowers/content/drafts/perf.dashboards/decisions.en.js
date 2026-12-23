@@ -8,15 +8,15 @@ export default {
       title: 'Who decides what?',
       pre: [
         {
-          q: 'A team lead asks you for a dashboard. What do you want to hear from her first?',
+          q: 'Every Monday a team lead gets a screen with twelve numbers. She calls it handy, but never does anything differently because of it. What does that tell you?',
           options: [
-            'Which numbers are already in the system and how fresh they are',
-            'How many tiles she would like to see on a single screen',
-            'What she wants to decide with it, and in which meeting',
-            'Which colours and charts the company is used to seeing',
+            'The screen should be refreshed more often than once a week',
+            'There are still too few numbers on it for a good overview',
+            'The screen probably does not serve a decision of hers',
+            'The numbers should be larger and shown in more colour'
           ],
-          answer: 'What she wants to decide with it, and in which meeting',
-          why: 'The decision tells you which few numbers are needed. What sits in the system, or how it looks, comes later.',
+          answer: 'The screen probably does not serve a decision of hers',
+          why: 'A dashboard is there to decide or do something. If nothing changes after looking, it is not clear what it is for.'
         },
       ],
       parts: [
@@ -28,7 +28,7 @@ export default {
           ],
           why: ['Without a decision nobody knows which number matters, so everything goes on and nobody reads it.'],
           simpler: ['Think of a shopping list. You write it for tonight’s meal, not to name everything that the shop around the corner sells.'],
-          ask: ['r0'],
+          ask: ['r0', 'c0'],
         },
         {
           id: 'sentence',
@@ -38,24 +38,9 @@ export default {
           ],
           why: ['Four fixed places show at once what is missing. A wish such as “more insight” fills none of them.'],
           simpler: ['It is like making an appointment: who, what, when and about what. Leave one out and nobody turns up at the right moment.'],
-          ask: ['r1', 'c0'],
-        },
-        {
-          id: 'uses',
-          title: 'Watching, finding out, looking up',
-          teach: [
-            'People use numbers in three ways. Watching: is it going as intended? Short, at a set moment. Finding out: why is it going this way? You click through or ask for more data, about one question. Looking up: where does this one thing stand? A list or a table.\n\nA dashboard is mainly for watching. Finding out and looking up often need their own screen or report.',
-          ],
-          why: ['Each use needs a different level of detail. Everything on one screen makes watching slow and searching hard.'],
-          simpler: ['Think of your bank account. A glance at the balance, working out where the money went and finding one payment are three different things.'],
-          ask: ['r2', 'r3'],
-        },
-        {
-          id: 'example',
-          title: 'An example',
           example: {
             kind: 'worked',
-            text: 'Made-up example. A planner at a grid operator says: “I want a dashboard of our jobs.” You ask what he decides with it. He answers: on Monday I choose which late jobs get priority this week.\n\nThe decision sentence, part by part. Who: the planner. Decides what: which late job gets priority. Which meeting: the Monday meeting. Which number: days late per job.\n\nThat is watching: on Monday, briefly, the late jobs with the oldest at the top. Why a job is late, he finds out afterwards. Where one customer’s job stands, he looks up.',
+            text: 'Made-up example. A planner at a grid operator says: “I want a dashboard of our jobs.” You ask what he decides with it. He answers: on Monday I choose which late jobs get priority this week.\n\nThe decision sentence, part by part. Who: the planner. Decides what: which late job gets priority. Which meeting: the Monday meeting. Which number: days late per job.',
           },
           pictures: [
             {
@@ -63,7 +48,17 @@ export default {
               alt: 'Table with the four parts of the planner’s decision sentence: who, decides what, which meeting and which number.',
             },
           ],
-          ask: ['r4', 'r5', 'c1'],
+          ask: ['r1', 'r4', 'r5'],
+        },
+        {
+          id: 'uses',
+          title: 'Watching, finding out, looking up',
+          teach: [
+            'People use numbers in three ways. Watching: is it going as intended? Short, at a set moment. Finding out: why is it going this way? You click through or ask for more data, about one question. Looking up: where does this one thing stand? A list or a table.\n\nA dashboard is mainly for watching. Finding out and looking up often need their own screen or report.\n\nOn Monday the planner watches his late jobs. Why one is late, he finds out. One customer’s appointment, he looks up.',
+          ],
+          why: ['Each use needs a different level of detail. Everything on one screen makes watching slow and searching hard.'],
+          simpler: ['Think of your bank account. A glance at the balance, working out where the money went and finding one payment are three different things.'],
+          ask: ['r2', 'r3'],
         },
       ],
       said: 'What you hear at a client: “Just give me a dashboard, we will see what it says.”',
@@ -74,21 +69,21 @@ export default {
             'A screen with every reading from every machine, refreshed each minute',
             'A screen the buyer opens every Friday to choose what to reorder',
             'A screen in the hall with the group’s sales since January',
-            'A screen built because the sensors supply the data anyway',
+            'A screen the shift goes through each morning and then closes',
           ],
           answer: 'A screen the buyer opens every Friday to choose what to reorder',
           why: 'This screen has a reader, a moment and something he does next. The other three show data without it being clear who decides anything.',
         },
         {
-          q: 'A team lead says: “In the weekly meeting I decide who gets extra help.” What is still missing from the decision sentence?',
+          q: 'You write down: “The maintenance team lead decides which machine is serviced first, on its running hours.” You do not know the meeting. What do you do?',
           options: [
-            'Who is the one taking the decision',
-            'In which meeting it is taken',
-            'What it is that gets decided',
-            'Which number the decision uses',
+            'Fill in the weekly meeting, as he is usually there',
+            'Leave the sentence, it will become clear once the screen is up',
+            'Propose a screen that will suit any meeting he picks',
+            'Ask him in which meeting he takes this decision'
           ],
-          answer: 'Which number the decision uses',
-          why: 'Who, what and which meeting are there already. Without the number you do not know what belongs on the screen.',
+          answer: 'Ask him in which meeting he takes this decision',
+          why: 'The meeting settles when the numbers have to be ready and who else is looking. In the sentence, a guess looks just as certain as an answer.'
         },
         {
           kind: 'match',
@@ -103,24 +98,24 @@ export default {
         {
           q: 'A mechanic wants to know which part belongs to fault report 214. What helps her most?',
           options: [
-            'A list in which she can look up fault report 214',
-            'An overview showing this month’s faults as a chart',
+            'A list of all fault reports and their parts',
+            'A screen with the number of reports this month',
             'One big number with the count of open reports right now',
             'A screen that turns red when there are many faults',
           ],
-          answer: 'A list in which she can look up fault report 214',
-          why: 'She is looking up one thing. An overview, a total or a colour is for watching and does not give her the part.',
+          answer: 'A list of all fault reports and their parts',
+          why: 'She is looking up one thing. A count or a colour is for watching and does not give her the part.',
         },
         {
-          q: 'An office team handles applications. The team lead shares out the work each morning. Which decision sentence fits?',
+          q: 'An office team handles applications. Four colleagues write a decision sentence. Which one is complete?',
           options: [
-            'The team lead shares out applications in the morning meeting, on the number of days each is open',
-            'The team sees applications, lead time, complaints and staffing together on one large screen',
-            'The team lead wants more and better insight into the applications in the morning meeting',
-            'The department gets an up-to-date overview that helps everyone on the floor to steer better',
+            'The team lead shares out the applications in the morning meeting, on the number of days each is open',
+            'The team lead looks in the morning meeting at the number of days each application is open',
+            'The team lead shares out the applications in the morning meeting, so that everyone has enough to do',
+            'The applications are shared out in the morning meeting, on the number of days that each is open'
           ],
-          answer: 'The team lead shares out applications in the morning meeting, on the number of days each is open',
-          why: 'This sentence names who, what, which meeting and which number. The others speak of insight or overview without a decision, or only say what is on the screen.',
+          answer: 'The team lead shares out the applications in the morning meeting, on the number of days each is open',
+          why: 'This sentence names who, what, which meeting and which number. Looking is not yet a decision, “enough to do” is not a number, and “are shared out” does not say by whom.'
         },
         {
           kind: 'all',
@@ -138,18 +133,7 @@ export default {
       ],
       practice: [
         {
-          kind: 'match',
-          q: 'A team lead at a grid operator fills in the decision sentence. Put each piece in its place.',
-          pairs: [
-            ['The connections team lead', 'Who'],
-            ['Which request gets planned first this week', 'Decides what'],
-            ['The meeting on Tuesday morning', 'Which meeting'],
-            ['Weeks of waiting per request', 'Which number'],
-          ],
-          why: 'Now the sentence is complete: who, what, where and on what.',
-        },
-        {
-          q: 'A warehouse manager says: “I want to see how many pallets there are.” What do you ask next?',
+          q: 'A warehouse manager says: “I want to see how many pallets there are.” Which question do you ask first?',
           options: [
             '“Which type of chart would you most like for the pallets?”',
             '“Which system can I pull the pallet counts from for you?”',
@@ -161,15 +145,26 @@ export default {
         },
       ],
       situation: {
-        scene: 'Made-up situation. You are at a parts manufacturer. The quality team lead says: “Can you make a dashboard with our quality on it? Then we have insight.”',
+        scene: 'Made-up situation. You are at a parts manufacturer. The quality team lead says: “Can you make a dashboard with our quality on it? Then I will look at it in the weekly meeting.”',
         ask: 'What do you say?',
-        model: 'Gladly. Help me first: who will look at it, and in which meeting? What do you decide there that is hard to decide now? Once we know that, you and I pick the number that goes with it. Then the screen shows what you need, and not everything we happen to measure.',
-        rubric: ['Asks about the reader and the meeting', 'Asks which decision is hard now', 'Explains why this comes before building'],
+        model: 'Gladly. I already have who and which meeting: you, in the weekly meeting. What do you choose or change there when you see the quality? And which number tells you? Then we write it as one sentence: in the weekly meeting you decide this, on that number. With that sentence we know what the screen needs.',
+        rubric: [
+          'Picks up what is already known: who and which meeting',
+          'Asks for the decision and for the number',
+          'Says that together it becomes one sentence'
+        ],
         pushback: {
-          lines: ['I do not know yet what I will decide. I just want to see how it goes.', 'You are the specialist, you work it out.'],
-          model: 'That is fine. Think of the last time quality worried you: what did you do, and what did you wish you knew? We start there. I can suggest something, but you will be deciding with it, so it has to fit your work.',
-          rubric: ['Takes his uncertainty seriously', 'Uses a recent case to find the decision', 'Keeps the decision with the team lead'],
-        },
+          lines: [
+            'I do not know yet what I will decide. I just want to see how it goes.',
+            'You are the specialist, you work it out.'
+          ],
+          model: 'Seeing how it goes is a good start. Suppose next week you see it getting worse. What would you do differently from now? That is your decision. I am happy to help with a suggestion, but the decision is yours, so I will not fill it in for you.',
+          rubric: [
+            'Takes the uncertainty seriously',
+            'Asks what the team lead would do differently',
+            'Leaves the decision with the team lead'
+          ]
+        }
       },
       sayIt: 'Explain in 30 seconds why you ask about the decision before you ask about the screen.',
       terms: [
@@ -273,15 +268,15 @@ export default {
           why: 'A real moment gives you a decision and the question behind it. The other questions keep the talk on the list.',
         },
         {
-          q: 'A warehouse manager decides every morning who will pack. Which question goes with that decision?',
+          q: 'A warehouse manager decides every morning how many people will pack. Which question goes with that decision?',
           options: [
             'How many orders has the warehouse handled this year?',
             'Which employee has packed the most orders?',
-            'Which orders still have to leave today?',
+            'How many orders still have to leave today?',
             'How satisfied are customers with the packing of orders?',
           ],
-          answer: 'Which orders still have to leave today?',
-          why: 'That question tells where hands are needed today. The others are about the long run or about persons, not about this morning’s split.',
+          answer: 'How many orders still have to leave today?',
+          why: 'That number tells how many hands are needed today. The other questions are about a whole year, about one person or about the customer.',
         },
         {
           kind: 'match',
@@ -305,15 +300,15 @@ export default {
           why: 'Counts do not say how long someone waits. An estimate or an adjusted question hides that the number is missing.',
         },
         {
-          q: 'Why do you fill the sketch with made-up values, including a bad week?',
+          q: 'A colleague fills his sketch with good weeks only, “it looks tidier”. What goes wrong in the test?',
           options: [
-            'So the client can see how much work building it will take',
-            'So the reader can show what he would do in that case',
-            'Because real values may be shown once the screen has been built',
-            'Because the sketch can then serve as the first version right away',
+            'The reader cannot see how much work the building will take',
+            'The reader has nothing to decide, so you learn little',
+            'The reader will talk about the colours, not about the numbers',
+            'The reader cannot use the sketch as a first version'
           ],
-          answer: 'So the reader can show what he would do in that case',
-          why: 'Without values it stays a matter of shapes. A bad week forces a reaction, and the words “made up” stop anyone taking them as real.',
+          answer: 'The reader has nothing to decide, so you learn little',
+          why: 'In a good week “do nothing” is already an answer. Only a bad week shows whether the screen helps him choose.'
         },
         {
           kind: 'best',
@@ -338,15 +333,20 @@ export default {
         },
         {
           kind: 'all',
-          q: 'In the test the reader says: “I would ring someone first.” What can that mean? Choose all that are right.',
+          q: 'In the test the reader says: “I would ring someone first.” What do you do? Choose all that are right.',
           options: [
-            'Something he needs is not on the sketch',
-            'The sketch must be built quickly now to see if it is fine',
-            'The number on the sketch does not answer his question',
-            'His decision is different from what you thought',
+            'Ask whom he would ring and what he wants to know',
+            'Explain how he should have read the sketch',
+            'Add what he is missing to the sketch',
+            'Have it built already and add that item later',
+            'Ask again what he would do now'
           ],
-          answers: ['Something he needs is not on the sketch', 'The number on the sketch does not answer his question', 'His decision is different from what you thought'],
-          why: 'Ringing someone shows that something is missing or wrong. Building only makes that dearer to change.',
+          answers: [
+            'Ask whom he would ring and what he wants to know',
+            'Add what he is missing to the sketch',
+            'Ask again what he would do now'
+          ],
+          why: 'Ringing shows that something is missing. You find out what, change the sketch and do the test again. Later nobody will stand next to him to explain it.'
         },
       ],
       situation: {
@@ -356,7 +356,7 @@ export default {
         rubric: ['Acknowledges the fear of missing something', 'Asks about a recent decision', 'Says what happens to the rest'],
         pushback: {
           lines: ['Drawing first? Just have it built, that saves time.', 'I know those lists for later. Nothing ever comes of them.'],
-          model: 'A sketch costs an hour and a change costs one line. Built and still wrong costs weeks. For the list we set a date: then we look together at what you need in the report. Shall we start now with one question?',
+          model: 'A sketch costs an hour and a change costs one line. If it is built and still wrong, it can cost weeks. For the list we set a date: then we look together at what you need in the report. Shall we start now with one question?',
           rubric: ['Compares the cost of sketching and building', 'Gives the list a date', 'Proposes a small first step'],
         },
       },
@@ -401,7 +401,7 @@ export default {
           teach: [
             'A click deeper holds what you need to find something out: per line, per week, the reasons. For each number, write the next question: if this is off, what do you want to know? Then you design a path, not a pile of screens. A driver tree helps (“A driver tree in one picture”).\n\nA chart with limits also sits a click deeper (“Reading a chart with limits”). Hide nothing that the meeting needs every time.',
           ],
-          why: ['What sits behind a click is rarely opened. So you keep it for the moments when someone really asks further.'],
+          why: ['What sits behind a click is seen less easily. So you keep it for the moments when someone really asks further.'],
           simpler: ['Think of a map: first the whole country, then the town, then the street. You take each step because you are looking for something.'],
           ask: ['r1'],
         },
@@ -409,14 +409,14 @@ export default {
           id: 'kinds',
           title: 'Dashboard, alert or report',
           teach: [
-            'Choose for each number. Must someone do something now? Then it is an alert, to one person (“Alerts without alert fatigue”). If not: does the decision of this meeting hang on it? Then it goes on the first screen. If not: does anyone use it to find something out, such as a chart with limits? Then a click deeper. Otherwise it is a report, to look up or record.',
+            'Ask three questions about each number, from top to bottom. At a yes you stop; at a no you go to the next question.\n\nMust someone do something now? Yes: alert, to one person (“Alerts without alert fatigue”). Does the decision of this meeting hang on it? Yes: first screen. Does anyone use it to find something out? Yes: a click deeper, such as a chart with limits. Three times no: report, to look up later or to record.',
           ],
           why: ['An alert interrupts a person, so it is only for what cannot wait. The rest has a calmer place.'],
           simpler: ['A fire alarm, the notice board in the hall and a folder in the cupboard: all three inform, but not with the same hurry.'],
           pictures: [
             {
               id: 'perf.dashboards.layers.ladder',
-              alt: 'Four steps one under another, each with a question: alert, first screen, a click deeper with chart with limits, report.',
+              alt: 'Three questions one under another. Yes gives alert, first screen or a click deeper; no goes to the next question. Three times no gives report.',
             },
           ],
           ask: ['r2', 'c0'],
@@ -435,7 +435,7 @@ export default {
           id: 'fresh',
           title: 'How fresh must it be?',
           teach: [
-            'Refresh as often as the next decision needs. If someone steps in within the hour, it has to be hourly or faster. If someone decides each morning, last night’s figures will do. Always show when the data was last updated.\n\nLive sounds attractive, but it costs more to build, and numbers that jump during a meeting start arguments.',
+            'Refresh as often as the next decision needs. If someone can step in every hour, refresh at least every hour. If someone decides each morning, last night’s figures will do. Always show when the data was last updated.\n\nLive sounds attractive, but it costs more to build, and numbers that jump during a meeting start arguments.',
           ],
           why: ['Freshness nobody uses costs money and upkeep. Without a time stamp the reader cannot tell he is looking at old news.'],
           simpler: ['You do not need next week’s forecast every minute. The rain radar, when you are about to get on your bike, you do.'],
@@ -457,18 +457,18 @@ export default {
             'Today’s jobs that nobody has yet',
             'Waiting time per job over the past few years',
             'Which mechanics are available today',
-            'The addresses and phone numbers of the customers',
+            'The phone numbers and invoices of the customers',
           ],
           answers: ['Today’s jobs that nobody has yet', 'Which mechanics are available today'],
-          why: 'This morning’s choice hangs on open jobs and available people. Yearly figures and customer details help later or he looks them up.',
+          why: 'This morning’s choice hangs on open jobs and available people. Yearly figures do not help him this morning, and a phone number or an invoice he looks up.',
         },
         {
           q: 'A team lead’s screen shows yesterday’s scrap per line. What do you put a click deeper?',
           options: [
             'Scrap by type of fault and by shift, for the line that is off',
             'Yearly scrap for the whole company, over ten years back',
-            'The same scrap from yesterday, shown in another colour',
-            'The list of the parts that a line is built from',
+            'Yesterday’s scrap once more, now as a chart instead of a number',
+            'Yesterday’s orders and delivery times, per line',
           ],
           answer: 'Scrap by type of fault and by shift, for the line that is off',
           why: 'That is the next question when a line is off. The rest does not hang on that question.',
@@ -486,26 +486,26 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Team leads look at orders every day, senior management at sites every quarter. What is your best proposal?',
+          q: 'A team lead and a regional manager each have a view from the same source. The manager wants to call an order “late” only after two days, the team lead after one. What is the best proposal?',
           options: [
-            'One screen with the orders, for senior management to click through',
-            'Two views from the same source, with the same definitions',
-            'Two separate files, which the departments keep up for their own screen',
-            'The quarterly picture, which the team leads must then use too',
+            'State on both views how the counting is done there',
+            'Choose one definition together and use it on both',
+            'Take the manager’s count, as he decides about more',
+            'Set up two sources, so that both can count their own way'
           ],
-          answer: 'Two views from the same source, with the same definitions',
-          close: 'One screen with the orders, for senior management to click through',
-          why: 'Rhythm and detail differ, so each gets a view. One source keeps the numbers equal; separate files drift apart.',
+          answer: 'Choose one definition together and use it on both',
+          close: 'State on both views how the counting is done there',
+          why: 'Otherwise the same word means two things on two screens, and the meeting is about the counting. A note is honest, but does not solve that.'
         },
         {
           q: 'The visiting team plans next week’s visits every Friday. The team lead asks for a live screen. What do you say?',
           options: [
             'Live is better, as the screen is then right at any moment',
             'Live is not possible while the data is still typed in by hand',
-            'An update before Friday morning fits the decision you take',
+            'Thursday evening’s figures will do for the decision on Friday',
             'Once a month is enough, as a plan hardly changes anyway',
           ],
-          answer: 'An update before Friday morning fits the decision you take',
+          answer: 'Thursday evening’s figures will do for the decision on Friday',
           why: 'The decision falls on Friday. Refreshing more often adds little, and monthly is too old to plan a week with.',
         },
       ],
@@ -515,7 +515,7 @@ export default {
           options: [
             'Build the alert and ask him to filter the messages himself from now on',
             'Send the alert to the whole team, so that someone is sure to respond',
-            'Send one combined message a day with the numbers in it',
+            'Send the alert to his assistant, who can then let him know',
             'Ask what he must do then, and otherwise put the number on the screen',
           ],
           answer: 'Ask what he must do then, and otherwise put the number on the screen',
@@ -526,23 +526,23 @@ export default {
           q: 'A team wants a live screen. Which drawbacks do you mention? Choose all that are right.',
           options: [
             'It costs more to build and maintain',
-            'The numbers are less accurate than a day later',
+            'The screen can no longer be read on a phone',
             'Numbers can jump while the meeting is going on',
             'The reader can no longer see when it was updated',
           ],
           answers: ['It costs more to build and maintain', 'Numbers can jump while the meeting is going on'],
-          why: 'Live costs more and pulls the talk towards the numbers themselves. You can always show a time stamp, and live is not less accurate by itself.',
+          why: 'Live costs more and pulls the talk towards the numbers themselves. You can always show a time stamp, and whether it fits a phone depends on what you put on it.',
         },
       ],
       situation: {
-        scene: 'Made-up situation. At a grid operator the regional manager wants to take over the team lead’s daily screen, “so we look at the same thing”. You and your project lead have prepared the talk with him.',
+        scene: 'Made-up situation. At a grid operator the regional manager wants to take over the team lead’s daily screen, “so we look at the same thing”. Your project lead sits next to you and lets you make the proposal.',
         ask: 'What do you propose?',
-        model: 'The daily screen helps the team lead share out mechanics today. You decide about capacity once a month, which needs trends over weeks. I propose two views from the same source, with the same definitions, so your numbers never differ. A change then goes into both. Which decision do you take most often?',
+        model: 'The daily screen helps the team lead share out mechanics today. You decide about capacity once a month, which needs trends over weeks. I propose two views from the same source, with the same definitions, so the same word means the same on both. A change then goes into both. Which decision do you take most often?',
         rubric: ['Names the difference in decision and rhythm', 'Keeps one source and one definition', 'Asks about the manager’s decision'],
         pushback: {
           lines: ['Two screens is twice the work. I will just look at the daily one.', 'So I am not allowed to see what my team sees?'],
-          model: 'You can look, it is all in the same source. It is only that the daily screen does not help your monthly decision. Two views do cost a bit more upkeep, that is true. Shall we show you a monthly view on paper first and then choose? Then you weigh it yourself.',
-          rubric: ['Says the numbers stay open', 'Is honest about the extra upkeep', 'Proposes a trial with a sketch'],
+          model: 'We do not want to hide anything: both come from the same source. Looking in on the daily screen is something we would like to discuss together with the team lead. It just does not help your monthly decision. Two views do cost a bit more upkeep, that is true. Shall we show you a monthly view on paper first and then choose? Then you weigh it yourself.',
+          rubric: ['Hides nothing and involves the team lead', 'Is honest about the extra upkeep', 'Proposes a trial with a sketch'],
         },
       },
       sayIt: 'Explain in 45 seconds what goes on the first screen and what goes elsewhere.',
@@ -562,11 +562,11 @@ export default {
           q: 'A new screen shows how many requests each employee handles. What does an experienced adviser weigh first?',
           options: [
             'Whether the chart can be read easily on a phone screen',
-            'Who can now see whom, and what that does to people',
+            'Who now becomes visible, and what that does to people',
             'Whether the numbers can be refreshed by the hour',
             'Which employees are above and below the average',
           ],
-          answer: 'Who can now see whom, and what that does to people',
+          answer: 'Who now becomes visible, and what that does to people',
           why: 'A screen makes people visible. That touches trust and privacy, and you talk about it before anyone builds.',
         },
       ],
@@ -575,8 +575,8 @@ export default {
           id: 'seen',
           title: 'Who becomes visible?',
           teach: [
-            'Ask who appears on the screen, who sees it and what the viewer can do with it. Do the people know? Numbers per person quickly put someone on display. A number per team is often enough. Involve the people who appear on it, before you build.\n\nWhen a number becomes a target, people start to game it (“When the number becomes the goal”). Team numbers shown to senior management also come up in “Steering with DORA without breaking the measure”.',
-            'Where a Dutch company has a works council, it has a right of consent over rules for facilities that can be used to follow employees’ behaviour or performance (Works Councils Act, article 27). Privacy rules apply too. Do not judge that yourself: raise it with your project lead.',
+            'Ask who appears on the screen, who sees it and what the viewer can do with it. Do the people know? Numbers per person quickly put someone on display. People can be recognisable without a name too. A number per team is often enough. Involve the people who appear on it, before you build.\n\nWhen a number becomes a target, people start to game it (“When the number becomes the goal”). Team numbers shown to senior management also come up in “Steering with DORA without breaking the measure”.',
+            'Where a Dutch company has a works council, the council usually has a right of consent over arrangements for systems that can be used to follow employees’ attendance, behaviour or performance (Works Councils Act, article 27). That counts even if following people is not the aim. If a number is about a recognisable person, privacy rules apply as well. Do not judge this yourself: put it to your project lead before anything is built.',
           ],
           why: [
             'People who feel watched start to protect the number. Then it loses its value and trust is damaged.',
@@ -586,13 +586,13 @@ export default {
             'Imagine your own step counter pinned on the office notice board. You would walk differently, or simply leave it at home.',
             'Before a camera goes up on the shop floor you ask what is allowed. A screen that follows people is no different.',
           ],
-          ask: ['r0'],
+          ask: ['r0', 'c0'],
         },
         {
           id: 'after',
           title: 'An owner after you',
           teach: [
-            'A dashboard without an owner goes stale. Before building, agree on a person at the client who has time for it. That person checks whether it is used, adjusts definitions, removes what no longer serves and switches it off if need be.\n\nHand it over before you leave: where the data comes from, whom to ring when it breaks. If you find nobody, do not build, or build with an end date.',
+            'A dashboard without an owner goes stale. Before building, agree on a person at the client who has time for it. That person checks whether it is used, adjusts definitions, removes what no longer serves and switches it off if need be.\n\nHand it over before you leave: where the data comes from, whom to ring when it breaks. If you find nobody, discuss with your project lead whether not to build, or to build with an end date.',
           ],
           why: ['You leave, the work stays. Whatever only you can keep up stops on the day you go.'],
           simpler: ['A vegetable garden you lay out for someone stays green only if afterwards somebody is there to water and weed it.'],
@@ -605,8 +605,8 @@ export default {
             'Sometimes there is enough information and still nothing happens: people are not allowed to step in, there is no capacity, no meeting where the decision falls, or nobody dares to say it. A new screen does not fix that.\n\nTalk over your hunch with your project lead first. Then bring it to the client together, as a question. See also “Which helper are you? Roles per Block and Schein”.',
           ],
           why: ['A dashboard shows something; it gives nobody time, authority or safety. That calls for a different kind of work.'],
-          simpler: ['An extra set of scales makes you no lighter if you already know your weight and have no time to move.'],
-          ask: ['r2', 'c0'],
+          simpler: ['Suppose the office is cold and nobody is allowed to touch the heating. Hanging up a second thermometer will not make it any warmer.'],
+          ask: ['r2'],
         },
         {
           id: 'off',
@@ -616,37 +616,37 @@ export default {
           ],
           why: ['An abandoned screen keeps showing old numbers. Someone who happens to look may take them for true.'],
           simpler: ['You take down a sign with an offer that has expired, or someone turns up at the counter for it.'],
-          ask: ['r3'],
+          ask: ['r3', 'c1'],
         },
         {
           id: 'evidence',
           title: 'Honest about evidence',
           teach: [
-            'Do not promise that a dashboard will improve results. Xie and colleagues (2022) brought together 11 trials in healthcare. In 8 the dashboard stood alone, with mixed results. In 3 it was part of a wider package, and all three reported improvement. The authors call the evidence limited. It has not been studied this way in factories.',
+            'Do not promise that a dashboard will improve results. Xie and colleagues (2022) reviewed 11 trials in healthcare, about the use of medicines and the ordering of tests. In 8 the dashboard stood alone, with mixed results. In 3 it was part of a wider package, and all three reported improvement. The authors call the evidence limited. We found no such trials in factories.',
           ],
           why: ['Promise too much and you lose credibility the moment the numbers stay put. Say what a screen does: it makes things visible.'],
           simpler: ['A map helps you see the way ahead. Whether you actually set off and arrive depends on much more than the map.'],
-          ask: ['r4', 'c1'],
+          ask: ['r4'],
           example: {
             kind: 'faded',
             text: 'Made-up example. In the invoicing department of a parts manufacturer the manager asks for a screen with the backlog per employee, with names, for the team meeting. The team knows nothing about it. Invoices pile up because two managers have to approve them and rarely do. Nobody has been named as owner.',
             ask: 'What do you advise, and to whom first?',
-            reveal: 'Your project lead first. The problem lies mainly in the approval, not in the employees, so names on a screen solve little and damage trust. Propose: a team number with the waiting time for approval, after talking with the team, and with an owner. Ask whether the works council and privacy come into it.',
+            reveal: 'Your project lead first. The problem lies mainly in the approval, not in the employees, so names on a screen solve little and can damage trust. Propose: a team number with the waiting time for approval, after talking with the team, and with an owner. Ask whether the works council and privacy come into it.',
           },
         },
       ],
       said: 'What you hear at a client: “Put the names on it, then at least everyone knows who is behind.”',
       recall: [
         {
-          q: 'A manager wants a screen with repair time per mechanic. Which response fits your role best?',
+          q: 'A screen shows downtime per line, without names. Each line has one regular operator. What do you say to your project lead?',
           options: [
-            'Help build it, and tell your project lead once the screen is up',
-            'Say that it is not allowed and drop the subject after that',
-            'Ask what it should solve and put it to your project lead',
-            'Swap the names for numbers and build the screen as asked',
+            '“There are no names on it, so privacy plays no part here.”',
+            '“It is about machines, so we need not ask anyone.”',
+            '“Everyone can still see how one person works. Who should know this?”',
+            '“I read up on the law, and as far as I can see it is allowed.”'
           ],
-          answer: 'Ask what it should solve and put it to your project lead',
-          why: 'You start from the aim and take the privacy question to someone who deals with it. Numbers hide little in a small team.',
+          answer: '“Everyone can still see how one person works. Who should know this?”',
+          why: 'With one regular operator, the line is a person. Then privacy and the works council may come into it. Your project lead discusses with the client who judges that.'
         },
         {
           kind: 'all',
@@ -661,7 +661,7 @@ export default {
           why: 'An owner and knowledge of source and failure keep it going. Knowledge that only you hold disappears, and a screen should be able to stop.',
         },
         {
-          q: 'The planners know every day which orders are behind, but are not allowed to move anything. What does that mean for your dashboard proposal?',
+          q: 'The planners see every day which orders are behind. They then ask the shift leads to move things, who usually say no. What does that mean for your dashboard proposal?',
           options: [
             'A better screen lets the planners see faster what is behind',
             'A screen with colours makes clear who is causing the backlog',
@@ -672,26 +672,26 @@ export default {
           why: 'The information is already there. What is missing is room to act, and someone has to take a decision about that.',
         },
         {
-          q: 'A dashboard for a finished refit is still running. What do you do as its owner?',
+          q: 'You want to know whether a dashboard is still used. IT can make a list of who opens it, with names. What do you do?',
           options: [
-            'Leave it up, as someone may want to see the numbers again one day',
-            'Ask whether it is still used, announce a date and keep the definitions',
-            'Delete it at once, sources and definitions too, so nothing old remains',
-            'Add new numbers to it, so that it has a reason to exist again',
+            'Ask for the list, as it is about use and not about performance',
+            'Ask the readers whether they still use it, without that list',
+            'Ask for the list and throw it away as soon as you know',
+            'Switch the dashboard off unannounced and see who rings'
           ],
-          answer: 'Ask whether it is still used, announce a date and keep the definitions',
-          why: 'Then nobody can take old numbers for true, and it can come back if it turns out someone misses it.',
+          answer: 'Ask the readers whether they still use it, without that list',
+          why: 'A list with names shows what each person does, even if you are not looking for that. Switching off unannounced hits exactly those who still need it.'
         },
         {
           q: 'In a talk with your project lead present, the director asks you: “Is it proven that this dashboard will improve our results?” What do you answer?',
           options: [
             '“Yes, research in healthcare shows that a dashboard improves results.”',
             '“No, research shows that a dashboard has no effect whatsoever.”',
-            '“Not by itself. A screen alone gave mixed results in healthcare.”',
+            '“No. In healthcare, a screen by itself gave mixed results.”',
             '“Surely, as long as we discuss the numbers often enough in meetings.”',
           ],
-          answer: '“Not by itself. A screen alone gave mixed results in healthcare.”',
-          why: 'That says what is known: results in healthcare were mixed, and trials of a wider package reported improvement. Factories have not been studied this way.',
+          answer: '“No. In healthcare, a screen by itself gave mixed results.”',
+          why: 'That says what is known: results in healthcare were mixed, and trials of a wider package reported improvement. We know of no such trials in factories.',
         },
       ],
       practice: [
@@ -699,18 +699,18 @@ export default {
           kind: 'best',
           q: 'A team lead says: “Put the backlog per person on the screen in the corridor.” What is the best first reply?',
           options: [
-            '“Good idea, then everyone can see who needs help.”',
+            '“Shall we leave the names off and show the team as a whole?”',
             '“I will not do that, it is not decent towards your people.”',
             '“I will build it and let the works council look at it later.”',
             '“What do you want it to solve, and do your people know?”',
           ],
           answer: '“What do you want it to solve, and do your people know?”',
-          close: '“Good idea, then everyone can see who needs help.”',
-          why: 'You keep the talk open and bring out aim and involvement. Refusing or building straight away skips that.',
+          close: '“Shall we leave the names off and show the team as a whole?”',
+          why: 'This way you hear the aim, and whether the people know. Leaving names off is often right, but you do not know yet what he wants to solve. Refusing, or building already, skips the conversation.',
         },
         {
           kind: 'order',
-          q: 'You hear that a dashboard no longer helps anyone. Put the steps in order.',
+          q: 'The decision that a dashboard was made for no longer exists. Put the steps in order.',
           items: ['Ask the readers whether they still use it', 'Announce a date on which it stops', 'Switch it off and keep the definitions'],
           why: 'First learn whether anyone misses it, then warn, and only then switch off, with a way back.',
         },
@@ -722,7 +722,7 @@ export default {
         rubric: ['Asks about the aim behind the names', 'Offers a team number as an alternative', 'Involves the team and names the rules'],
         pushback: {
           lines: ['Otherwise everyone hides behind the team. I want to see it.', 'Once this dashboard is up, the numbers will go up, right?'],
-          model: 'I understand that you want to see where it gets stuck. That is better raised in a conversation than on a wall. I cannot promise that numbers improve by themselves: a screen alone gave mixed results in healthcare. What we can do is look at which applications are left lying, and why.',
+          model: 'I understand that you want to see where it gets stuck. That is better raised in a conversation than on a wall. I cannot promise that numbers improve by themselves: in healthcare a screen by itself gave mixed results. What we can do is look at which applications are left lying, and why.',
           rubric: ['Takes the worry about the team seriously', 'Promises no better results', 'Offers another way to insight'],
         },
       },
@@ -730,7 +730,7 @@ export default {
       terms: [
         { term: 'Dashboard owner', def: 'The person at the client who looks after it, adjusts it and switches it off if need be.' },
         { term: 'Visibility', def: 'Who can see what about whom through the screen.' },
-        { term: 'Right of consent', def: 'The right of the works council to say yes before something may be introduced.' },
+        { term: 'Right of consent', def: 'For certain decisions the employer needs the works council’s consent beforehand.' },
       ],
     },
   ],
