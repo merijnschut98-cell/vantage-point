@@ -52,10 +52,12 @@ test('the client never reads a session from the URL', async () => {
   assert.equal(fake.options.auth.persistSession, true);
 });
 
-test('cleanCode takes six digits, with or without spaces, and nothing else', () => {
+test('cleanCode takes six to ten digits, with or without spaces, and nothing else', () => {
   assert.equal(cleanCode('123456'), '123456');
   assert.equal(cleanCode(' 123 456 '), '123456');
-  for (const bad of ['12345', '1234567', '12345a', '', null, undefined, '１２３４５６']) assert.equal(cleanCode(bad), null);
+  assert.equal(cleanCode('12345678'), '12345678', 'the project may send eight');
+  assert.equal(cleanCode('1234 5678'), '12345678');
+  for (const bad of ['12345', '12345678901', '1234567a', '', null, undefined, '１２３４５６']) assert.equal(cleanCode(bad), null);
 });
 
 test('verify sends the address, the code and the email type, and gives the session address back', async () => {
