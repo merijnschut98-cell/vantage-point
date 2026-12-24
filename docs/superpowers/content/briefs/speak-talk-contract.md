@@ -132,7 +132,7 @@ One name, one job, in the whole module.
 | `listen` | A shipyard for sailing boats (`summary`); a crisps factory (`feeling`); a workshop for fire engines (`worry`); a toy warehouse with a daily start (`room`); **team: the dressing room after 3-4 in the last minute** | Freek (joiner), Wilma (purchasing); Gerrit (operator); Rianne (head of the workshop); Omar (picker), Loes (team leader) | wrong parts from a supplier (`l03`), no time because of outages (`w14`), 4-0 and silence (`c12`) |
 | `ask` | A rental firm for scaffolding; a workshop that sews uniforms; a housing association with a sponsor; the kitchen of a zoo | Bilal, Vera, Margriet (sponsor), Stefan | a pile of panels (`w05`), wind farms (`u02`), the five interview questions of `pm.formats` |
 | `contact` | A cable factory; a reception of a trade association; the coffee corner of a municipality; a glass factory | Jolanda, Pieter, Nel, Aziz | every other `scenario`, "what annoys you most" (`w22`) |
-| `tension` | An ice cream factory; a chain of campsites; a museum depot; two heads of department who both want the same meeting room for a year | Corrie, Hugo, Erik and Saskia, Evelien | late delivery and blame (`w33`), kit colour (`c08`, only the drill), any other `yesAnd` prompt |
+| `tension` | An ice cream factory; a chain of campsites; a museum depot; two heads of department who both want the same meeting room for a year | Corrie, Hugo, Erik and Saskia, Evelien. Only in one question or example: Rutger, Lotte (planners, the van); Ruben, Iris (planners, the rota); Jeroen, Fleur, Lieke (colleagues in the depot) | late delivery and blame (`w33`), kit colour (`c08`, only the drill), any other `yesAnd` prompt |
 
 Team situations: the Reply of `room`, the drill of `steer`, nothing else (about one in ten). Do not use a situation of any `listen`, `followUp`, `scenario`, `work` or `captain` prompt, except in the part that starts it. Also not: every situation listed as used in `speak-structure-contract.md` and `speak-pressure-contract.md`.
 
@@ -172,9 +172,9 @@ No card for `room`, `open`, `hook`, `upward`, `opener`, `exit`, `floor`, `busine
 
 | Id | nl | en | Used by |
 |---|---|---|---|
-| `gaveBack` | Zei je terug wat de ander zei, voordat je met iets van jezelf kwam? | Did you say back what the other person said before you added anything of your own? | `summary`, `feeling`, `worry`, `room`, `cool` |
+| `gaveBack` | Zei je terug wat de ander zei, voordat je met iets van jezelf kwam? | Did you say back what the other person said before you added anything of your own? | `summary`, `feeling`, `worry`, `room`, `cool`, `steer`, `business` |
 | `noFix` | Hield je je oplossing nog even voor je? | Did you keep your solution to yourself for now? | `feeling`, `worry`, `funnel` |
-| `oneOpen` | Stelde je één vraag, en was die open? | Did you ask one question, and was it open? | `room`, `open`, `hook`, `funnel`, `upward`, `floor` |
+| `oneOpen` | Stelde je één vraag tegelijk, en was die open? | Did you ask one question at a time, and was it open? | `room`, `open`, `hook`, `funnel`, `upward`, `floor` |
 | `hisWord` | Kwam er een woord van de ander terug in je zin? | Did one of the other person's words come back in your sentence? | `hook`, `exit`, `build` |
 
 2. **Wanted: `earFirst: true` on a Reply.** The line is spoken and its text appears only after he has answered (or at once with "show the text", without sound, or for a screen reader). Reason: with the text on screen he reads; he does not have to listen. The lessons work without it: the card asks him to tap "Hear it" and look away.
