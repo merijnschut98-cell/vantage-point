@@ -1211,3 +1211,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | "Gesprek" topic tension | sonnet | - | - | - | draft |
 | 2026-12-24 | "Gesprek" topic ask | sonnet | - | - | - | draft; module review started |
 | 2026-12-24 | "Gesprek" practice test, 40 items | opus | - | - | - | draft; blind review follows |
+| 2026-12-24 | "Gesprek" review of sixteen lessons | opus | - | - | - | good after repairs; no wrong keys, five serious text faults |
