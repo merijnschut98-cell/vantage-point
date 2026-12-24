@@ -30,3 +30,7 @@ Kinds: 1 two places differ; 2 a sum that does not add up; 3 an explanation that 
 | riskdesign, example | Not building is weighed as a normal option | n1 and bank: the law requires N-1 here | 1, 4 | Done, nl and en: not building needs an exemption from the ACM |
 | bank b17, b33, b39 (nl) | firm, clipping, versterking, disconteringsvoet, break-evenjaar | Lesson: vast, aftoppen, verzwaring, discontovoet, omslagjaar | 1 | Done |
 | **eng.ot** | no contradiction; three language slips in patching (nl) | | | Done |
+| **eng.cyber** | | | | |
+| zones, example (safety) | "Cooling with safety system" is one zone, seven zones and six conduits | Text and pre-question: a safety system gets its own zone | 1, 4 | Done, nl and en: eight zones, seven conduits |
+| reporting, model answer | The 24 hours run "since IT got the suspicion" | Text, example and recall 2: from the moment you are aware that it is significant | 1, 4 | Done, nl and en |
+| patchlevel, zones, incident (nl) | "het HMI", "een puur IT-aanpak", "herstelsoefening" | "de HMI" elsewhere | 1 | Done |
