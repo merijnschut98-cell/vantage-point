@@ -113,6 +113,7 @@ export default {
         },
         {
           hint: 'Denk aan de grens tussen de fabriek en kantoor. Welke twee moeten daar iets aan elkaar doorgeven?',
+          "lintOk": "Eén programma voor alle merken PLC’s is het werk van een andere norm (IEC 61131-3); normen worden vaak verward.",
           "q": "Waar gaat de ISA-95-norm vooral over?",
           "options": [
             "Hoe PLC’s van verschillende merken hetzelfde programma draaien",
@@ -520,15 +521,16 @@ export default {
           "why": "De hiërarchie loopt van het hele bedrijf tot het kleinste stuk apparatuur waarop je data verzamelt."
         },
         {
+          "lintOk": "Dit zijn taken van de niveaus onder het MES; niveau 2 en 3 worden vaak door elkaar gehaald.",
           "q": "Welke vier werkgebieden onderscheidt ISA-95 binnen MOM op niveau 3?",
           "options": [
             "Productie, kwaliteit, onderhoud en voorraad",
-            "Inkoop, verkoop, financiën en personeelszaken",
+            "Productie, inkoop, verkoop en voorraad",
             "Sensoren, besturing, bewaking en planning",
-            "Netwerk, servers, databases en applicaties"
+            "Productie, kwaliteit, inkoop en financiën"
           ],
           "answer": "Productie, kwaliteit, onderhoud en voorraad",
-          "why": "Deel 3 van ISA-95 beschrijft deze vier gebieden. Inkoop en financiën horen bij niveau 4."
+          "why": "Deel 3 van ISA-95 beschrijft deze vier gebieden. Inkoop, verkoop en financiën horen bij niveau 4."
         },
         {
           "q": "Een fabriek bouwt de apparatuurhiërarchie van ISA-95 op voor het MES. Wat is daarin een werkeenheid?",
@@ -958,15 +960,16 @@ export default {
           "why": "De materialen staan in de stuklijst; de routing beschrijft de bewerkingen, het werkcentrum en de standaardtijd."
         },
         {
+          "lintOk": "De PLC bestuurt de machine, dus denken dat de operator hem ook daar bedient ligt voor de hand.",
           "q": "Waar ziet en bedient een operator de machine?",
           "options": [
             "Op de HMI, het aanraakscherm aan de machine",
-            "Op het scherm van het ERP in het kantoor",
+            "Op het scherm van het MES, waar de orders staan",
             "In de historian, via een trendgrafiek",
-            "In de PLC, via de knipperende lampjes op de kaart"
+            "Op de PLC, de besturing in de schakelkast"
           ],
           "answer": "Op de HMI, het aanraakscherm aan de machine",
-          "why": "De HMI is het bedieningsscherm. SCADA bewaakt meerdere machines; het ERP is voor planning en boeking."
+          "why": "De HMI is het bedieningsscherm. De PLC stuurt de machine, maar de operator kijkt en tikt op de HMI. SCADA bewaakt de hele installatie en het MES verdeelt de orders."
         },
         {
           "q": "In de stamdata staat 10 seconden cyclustijd; de machine haalt er 12. Wat zie je in de rapportage?",
@@ -1479,6 +1482,7 @@ export default {
       "title": "Een MES-ERP-koppeling beoordelen",
       "pre": [
         {
+          "lintOk": "Het systeem het dichtst bij de machine vertrouwen is de gewone reflex; de les laat zien dat elk systeem iets anders telt.",
           "q": "De PLC telt 10.240 stuks, het MES 10.160 en het ERP 9.700. Welk systeem heeft gelijk?",
           "options": [
             "De PLC, want die zit het dichtst bij de machine",
@@ -1593,6 +1597,7 @@ export default {
         },
         {
           hint: 'Vraag je af waar het ERP mee plant en boekt. Heeft het daarvoor elke dop apart nodig?',
+          "lintOk": "Een boekhouder denkt aan de kwartaalafsluiting; voor voorraad en planning is dat te laat.",
           "q": "Op welke granulariteit wil het ERP meestal horen wat er gemaakt is?",
           "options": [
             "Per stuk, direct na de cyclus",
@@ -1604,6 +1609,7 @@ export default {
           "why": "Per stuk is te veel voor het ERP; per kwartaal te weinig voor voorraad en planning. Per order of dienst is gangbaar."
         },
         {
+          "lintOk": "Eigenaar klinkt als degene die wensen verzamelt; dat is de producteigenaar, niet de bewaker van de koppeling.",
           "q": "Een koppeling tussen MES en ERP heeft een eigenaar. Wat is de belangrijkste taak van die interface-eigenaar?",
           "options": [
             "De software van de koppeling zelf schrijven en testen",
@@ -1795,6 +1801,7 @@ export default {
           "why": "Kleine schommelingen binnen de drempel worden niet bewaard; dat scheelt veel opslag."
         },
         {
+          "lintOk": "Minimum, maximum en gemiddelde zie je in elke trend; ze worden berekend en horen niet bij één opgeslagen waarde.",
           "q": "Welke drie delen horen bij elke opgeslagen tagwaarde?",
           "options": [
             "Naam, eenheid en leverancier",
@@ -2460,6 +2467,7 @@ export default {
         },
         {
           hint: 'Denk aan waar een scoreboard voor is, en wat je juist in een archief of een brievenbus zou zoeken.',
+          "lintOk": "Trenddata lijkt thuis te horen op de plek waar alle data samenkomt; de les geeft die aan de historian.",
           "q": "Een fabriek zet een unified namespace op. Welke gegevens passen daar het best in?",
           "options": [
             "De huidige toestand, zoals een machinestatus",
@@ -2663,6 +2671,7 @@ export default {
       "recall": [
         {
           hint: 'De R doet het werk, de C wordt geraadpleegd, de I geïnformeerd. Welke rol mist er dan nog?',
+          "lintOk": "Wie de afkorting niet kent, vult bij de A een woord in dat past bij een taakverdeling; dit is zo’n woord.",
           "q": "Wat betekent de A in een RACI-tabel?",
           "options": [
             "Assistent: helpt bij de uitvoering",
@@ -2696,15 +2705,16 @@ export default {
           "why": "Schaduw-IT lost vaak een echt probleem op, maar zonder beheer wordt het een risico."
         },
         {
+          "lintOk": "Een frequentieregelaar heeft ook software en instellingen, dus hij lijkt grijs gebied; hij is duidelijk van de technische kant.",
           "q": "Welk apparaat is een typisch grijs gebied tussen IT en OT?",
           "options": [
             "Een laptop op de financiële afdeling",
-            "De printer van het planningskantoor op het kantoornetwerk",
-            "De telefooncentrale bij de receptie",
+            "De ERP-server op het hoofdkantoor",
+            "De frequentieregelaar van een transportband",
             "De Windows-pc met bedieningssoftware op de lijn"
           ],
           "answer": "De Windows-pc met bedieningssoftware op de lijn",
-          "why": "IT kent Windows, OT kent de machine, de bouwer kent de software. Zonder afspraak doet niemand het onderhoud."
+          "why": "IT kent Windows, OT kent de machine, de bouwer kent de software. Zonder afspraak doet niemand het onderhoud. Een ERP-server is duidelijk van IT, een frequentieregelaar duidelijk van de technische kant."
         },
         {
           "q": "Op de vloer zegt de een “dat is van IT” en de ander “dat is van de bouwer” over hetzelfde apparaat. Wat laat dat zien?",
@@ -2800,6 +2810,7 @@ export default {
       "title": "Patchen en levenscycli op de vloer",
       "pre": [
         {
+          "lintOk": "Of de pc het nieuwe Windows aankan is een echte vraag bij een upgrade; de goedkeuring van de bouwer gaat eraan vooraf.",
           "q": "Microsoft stopte op 14 oktober 2025 met de gewone ondersteuning van Windows 10. Op 30 lijn-pc’s draait nog Windows 10. Wat is het eerste wat je wilt weten?",
           "options": [
             "Hoeveel een nieuwe pc per stuk kost",
@@ -2920,15 +2931,16 @@ export default {
         },
         {
           hint: 'Denk aan een automodel waar de fabrikant mee stopt. Wat verandert er voor jou meteen, en wat pas veel later?',
+          "lintOk": "Een officiële einddatum wordt vaak als verbod gelezen; de PLC’s mogen en kunnen gewoon doordraaien.",
           "q": "Wat betekent fase-uit bij een PLC-serie?",
           "options": [
             "Geen verkoop meer, wel nog een tijd onderdelen",
-            "De PLC’s werken vanaf die datum helemaal niet meer",
-            "De PLC krijgt een gratis update naar een nieuwe versie",
+            "Geen onderdelen meer, wel nog een tijd verkoop",
+            "Geen patches meer, maar de verkoop loopt door",
             "De PLC mag volgens de wet niet meer gebruikt worden"
           ],
           "answer": "Geen verkoop meer, wel nog een tijd onderdelen",
-          "why": "De PLC’s draaien gewoon door, maar vervanging wordt steeds moeilijker en duurder. Tijd om te plannen."
+          "why": "De verkoop stopt als eerste. De PLC’s draaien gewoon door, maar vervanging wordt steeds moeilijker en duurder. Tijd om te plannen."
         },
         {
           "q": "Midden in de maand wordt een ernstig beveiligingslek bekendgemaakt, ruim voor het volgende patchvenster. Wat doe je?",
@@ -3356,9 +3368,9 @@ export default {
           "q": "Een groep met meerdere fabrieken richt een OT-stuurgroep op. Wat is de belangrijkste taak van die stuurgroep?",
           "options": [
             "Samen standaarden vaststellen en knopen doorhakken",
-            "De storingsmeldingen van de operators in de fabriek behandelen",
+            "De IT-directeur adviseren, die daarna de standaarden vaststelt",
             "De nieuwe machines voor de fabrieken inkopen",
-            "De PLC’s van de sites zelf programmeren"
+            "De OT-projecten in de fabrieken uitvoeren en opleveren"
           ],
           "answer": "Samen standaarden vaststellen en knopen doorhakken",
           "why": "Het is het vaste overleg waar de partijen samen beslissen over standaarden en conflicten."

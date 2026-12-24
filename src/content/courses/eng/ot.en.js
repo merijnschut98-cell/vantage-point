@@ -520,15 +520,16 @@ export default {
           "why": "The hierarchy runs from the whole company down to the smallest piece of equipment you collect data on."
         },
         {
+          "lintOk": "These are tasks of the levels below the MES; levels 2 and 3 are often mixed up.",
           "q": "Which four operations areas does ISA-95 distinguish within MOM at level 3?",
           "options": [
             "Production, quality, maintenance and inventory",
-            "Purchasing, sales, finance and human resources",
+            "Production, purchasing, sales and inventory",
             "Sensors, control, monitoring and planning",
-            "Network, servers, databases and applications"
+            "Production, quality, purchasing and finance"
           ],
           "answer": "Production, quality, maintenance and inventory",
-          "why": "Part 3 of ISA-95 describes these four areas. Purchasing and finance belong to level 4."
+          "why": "Part 3 of ISA-95 describes these four areas. Purchasing, sales and finance belong to level 4."
         },
         {
           "q": "A plant builds the ISA-95 equipment hierarchy for its MES. What is a work unit in it?",
@@ -961,12 +962,12 @@ export default {
           "q": "Where does an operator see and operate the machine?",
           "options": [
             "On the HMI, the touch screen on the machine",
-            "On the ERP screen in the office",
+            "On the MES screen, where the orders are",
             "In the historian, through a trend chart",
-            "In the PLC, through the blinking lights on the card"
+            "On the PLC, the controller in the cabinet"
           ],
           "answer": "On the HMI, the touch screen on the machine",
-          "why": "The HMI is the operating screen. SCADA monitors several machines; the ERP is for planning and booking."
+          "why": "The HMI is the operating screen. The PLC controls the machine, but the operator looks at and taps on the HMI. SCADA monitors the whole installation and the MES distributes the orders."
         },
         {
           "q": "The master data says 10 seconds cycle time; the machine manages 12. What do you see in the reports?",
@@ -1479,6 +1480,7 @@ export default {
       "title": "Judging an MES–ERP interface",
       "pre": [
         {
+          "lintOk": "Trusting the system closest to the machine is the usual reflex; the lesson shows that each system counts something else.",
           "q": "The PLC counts 10,240 parts, the MES 10,160 and the ERP 9,700. Which system is right?",
           "options": [
             "The PLC, because it is closest to the machine",
@@ -1593,6 +1595,7 @@ export default {
         },
         {
           hint: 'Ask what the ERP plans and books with. Does it need every single part for that?',
+          "lintOk": "An hourly figure is what production steers on, so it tempts; the ERP needs it per order or shift.",
           "q": "At what granularity does the ERP usually want to hear what was made?",
           "options": [
             "Per part, straight after the cycle",
@@ -1604,6 +1607,7 @@ export default {
           "why": "Per part is too much for the ERP; per quarter too little for stock and planning. Per order or shift is common."
         },
         {
+          "lintOk": "Owner sounds like the person who collects wishes; that is a product owner, not the one who watches the interface.",
           "q": "An interface between the MES and the ERP has an owner. What is the main task of that interface owner?",
           "options": [
             "Writing and testing the interface software personally",
@@ -1795,6 +1799,7 @@ export default {
           "why": "Small fluctuations within the threshold are not kept; that saves a lot of storage."
         },
         {
+          "lintOk": "Minimum, maximum and average appear in every trend; they are calculated and do not belong to one stored value.",
           "q": "Which three parts belong to every stored tag value?",
           "options": [
             "Name, unit and supplier",
@@ -2460,6 +2465,7 @@ export default {
         },
         {
           hint: 'Think of what a scoreboard is for, and what you would rather look up in an archive or a mailbox.',
+          "lintOk": "Fast raw values seem to fit the place where all data meets; the lesson keeps them out of the namespace.",
           "q": "A plant sets up a unified namespace. Which data fits it best?",
           "options": [
             "The current state, such as a machine status",
@@ -2696,15 +2702,16 @@ export default {
           "why": "Shadow IT often solves a real problem, but without management it becomes a risk."
         },
         {
+          "lintOk": "A frequency inverter also has software and settings, so it seems a grey area; it clearly belongs to the technical side.",
           "q": "Which device is a typical grey area between IT and OT?",
           "options": [
             "A laptop in the finance department",
-            "The printer of the planning office on the office network",
-            "The telephone exchange at reception",
+            "The ERP server at head office",
+            "The frequency inverter that drives a conveyor",
             "The line’s Windows PC with machine software"
           ],
           "answer": "The line’s Windows PC with machine software",
-          "why": "IT knows Windows, OT knows the machine, the builder knows the software. Without an agreement nobody maintains it."
+          "why": "IT knows Windows, OT knows the machine, the builder knows the software. Without an agreement nobody maintains it. An ERP server clearly belongs to IT, a frequency inverter clearly to the technical side."
         },
         {
           "q": "On the floor one person says “that belongs to IT” and another says “that belongs to the builder” about the same device. What does that show?",
@@ -2923,12 +2930,12 @@ export default {
           "q": "What does phase-out mean for a PLC series?",
           "options": [
             "No more sales, but spare parts for a while",
-            "The PLCs stop working altogether from that date",
-            "The PLC gets a free update to a new version",
+            "No more spare parts, but sales for a while",
+            "No more patches, but sales carry on",
             "The law no longer allows the PLC to be used"
           ],
           "answer": "No more sales, but spare parts for a while",
-          "why": "The PLCs keep running, but replacement gets harder and more expensive. Time to plan."
+          "why": "Sales stop first. The PLCs keep running, but replacement gets harder and more expensive. Time to plan."
         },
         {
           "q": "A serious security hole is announced in the middle of the month, well before the next patch window. What do you do?",
@@ -3356,9 +3363,9 @@ export default {
           "q": "A group with several plants sets up an OT steering group. What is the main task of that group?",
           "options": [
             "It sets standards together and makes the calls",
-            "It handles the fault reports from the operators",
+            "It advises the IT director, who then sets the standards",
             "It buys the new machines for the plants",
-            "It programs the PLCs of the sites itself"
+            "It carries out and delivers the OT projects in the plants"
           ],
           "answer": "It sets standards together and makes the calls",
           "why": "It is the standing meeting where IT, OT, production and maintenance decide together on standards and conflicts."

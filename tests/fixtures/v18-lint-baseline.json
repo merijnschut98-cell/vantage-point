@@ -31,9 +31,7 @@
   },
   "eng.cost": {},
   "eng.itbasics": {},
-  "eng.ot": {
-    "offtopic": 20
-  },
+  "eng.ot": {},
   "eng.cyber": {},
   "eng.industry40": {},
   "eng.process": {},
