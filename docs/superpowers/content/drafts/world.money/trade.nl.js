@@ -98,7 +98,7 @@ export default {
           why: 'Met meer klanten over de grens worden vaste kosten over meer stuks verdeeld. Eén product maakt juist kwetsbaarder, en inkopen blijft nodig.',
         },
         {
-          q: 'Priya schrijft een offerte in 1 uur en een analyse in 4 uur. Tom doet over de offerte 3 uur en over de analyse 5 uur. Wie doet bij ruilen de analyses?',
+          q: 'Priya schrijft een offerte in 1 uur en een analyse in 4 uur, Tom in 3 en 5 uur. Ze willen samen zo veel mogelijk afkrijgen door het werk te verdelen. Wie doet de analyses?',
           hint: 'Reken voor ieder uit hoeveel offertes er in de tijd van één analyse passen.',
           options: ['Priya, want zij is bij de analyse een uur sneller dan Tom', 'Priya, want zij is bij beide taken de snelste van de twee', 'Geen van beiden, Priya doet ze beter zelf erbij', 'Tom, want zijn analyse kost hem minder offertes'],
           answer: 'Tom, want zijn analyse kost hem minder offertes',
@@ -420,7 +420,7 @@ export default {
           why: 'Voorraad is tijd, een tweede leverancier is keus, dichterbij is afstand. Geen van de drie helpt tegen alles.',
         },
         {
-          q: 'Een schroefje kost bijna niets, maar je fabriek staat stil zonder en er is maar één leverancier. In welk vak van Kraljic hoort het, en wat doe je?',
+          q: 'Een schroefje kost bijna niets, maar je fabriek staat stil zonder en er is maar één leverancier. Kraljic deelt inkoop in vakken in, naar belang voor de winst en risico van levering. In welk vak hoort het schroefje, en wat doe je?',
           hint: 'Zet het schroefje eerst op de as van het geld en dan op de as van het risico.',
           options: ['Hefboom: hard onderhandelen over de prijs', 'Routine: zo eenvoudig mogelijk bestellen', 'Strategisch: met de leverancier jaren vooruit plannen', 'Knelpunt: voorraad opbouwen en een tweede adres zoeken'],
           answer: 'Knelpunt: voorraad opbouwen en een tweede adres zoeken',
@@ -434,7 +434,7 @@ export default {
           why: 'Dichterbij verkort de weg, maar één leverancier blijft één leverancier. Een brand daar raakt je even hard.',
         },
         {
-          q: 'Welke uitspraken over onderzoek naar sancties kloppen volgens de les? Kies alle juiste.',
+          q: 'Sancties, zoals een handelsverbod, moeten een land van koers doen veranderen. Onderzoekers kijken of dat lukt. Welke uitspraken over dat onderzoek kloppen? Kies alle juiste.',
           kind: 'all',
           hint: 'Let op wat de studie telde en waar de kritiek op gericht was.',
           options: ['Een grote studie telde succes in ongeveer een derde van de gevallen', 'Onderzoekers zijn het eens over hoeveel sancties bijdragen', 'Een criticus vindt het optimisme van die studie niet terecht', 'Een sanctie die schade doet, heeft daarmee haar doel bereikt'],
@@ -562,14 +562,14 @@ export default {
       said: 'Wat je hoort: “Zolang wij die machine maken, houden we China gewoon tegen.”',
       recall: [
         {
-          q: 'Een land is de enige leverancier van een smeermiddel dat elke turbine nodig heeft. Volgens het idee van Farrell en Newman: wanneer kan het dat als drukmiddel gebruiken?',
+          q: 'Farrell en Newman beschreven hoe landen onderlinge afhankelijkheid als wapen kunnen gebruiken. Een land is de enige leverancier van een smeermiddel dat elke turbine nodig heeft. Wanneer werkt dat volgens hun idee als drukmiddel?',
           hint: 'Stel je de dag voor dat de levering stopt.',
           options: ['Als het smeermiddel duurder is dan de andere onderdelen', 'Als het smeermiddel in eigen land ook veel gebruikt wordt', 'Als de afnemer de grondstof zelf in de grond heeft', 'Als de afnemer niet snel een ander adres kan vinden'],
           answer: 'Als de afnemer niet snel een ander adres kan vinden',
           why: 'Macht komt van het ontbreken van een uitweg, niet van de prijs. Kan de afnemer overstappen of zelf maken, dan valt de druk weg.',
         },
         {
-          q: 'Drie spelers legden de chipbeperkingen uit of reageerden erop. Koppel elke speler aan wat hij zelf zei.',
+          q: 'In 2022 en 2023 kwamen er nieuwe regels voor de uitvoer van geavanceerde chips en chipmachines. Drie regeringen zeiden daar iets over. Koppel elke regering aan wat zij zelf zei.',
           kind: 'match',
           hint: 'Let op welk woord ieder zelf gebruikt voor waarom.',
           pairs: [
@@ -594,7 +594,7 @@ export default {
           why: 'De-risking verkleint kwetsbaarheid zonder te ontkoppelen. Een vaste prijs verandert niets aan het ontbreken van een uitweg.',
         },
         {
-          q: 'Uit een studie blijkt dat invoer een regio veel banen kostte. Een ander cijfer voor het hele land, met de banen door uitvoer erbij, is ongeveer in evenwicht. Wat verbergt dat landcijfer?',
+          q: 'Een studie vond dat goedkope invoer in één regio veel banen kostte. Tel je het hele land, met de nieuwe banen door uitvoer erbij, dan is het ongeveer in evenwicht. Wat zie je niet aan dat landelijke cijfer?',
           hint: 'Denk aan waar de nieuwe banen ontstaan en wie ze krijgt.',
           options: ['Dat verlies op de ene plek niet vanzelf wordt opgevangen op een andere', 'Dat de studie over de regio de uitvoer veel te zwaar heeft meegeteld', 'Dat er in werkelijkheid in het hele land geen banen verloren gingen', 'Dat invoer uit China ook in de regio zelf nieuwe fabrieken meebracht'],
           answer: 'Dat verlies op de ene plek niet vanzelf wordt opgevangen op een andere',
@@ -617,7 +617,7 @@ export default {
           why: 'Een vergunningplicht is geen verbod. Wel kan de uitvoer later of niet doorgaan, dus een tweede bron en wat voorraad blijven verstandig.',
         },
         {
-          q: 'Welke vragen horen bij het wegen van een exportverbod? Kies alle juiste.',
+          q: 'Een regering denkt erover de uitvoer van een machine naar een bepaald land te verbieden. Welke vragen helpen om te wegen of dat verstandig is? Kies alle juiste.',
           kind: 'all',
           hint: 'Denk aan werking, tegenzetten en kosten.',
           options: ['Kan de ander zelf een alternatief bouwen', 'Staat de machine op de prijslijst van de fabrikant', 'Kan de ander met iets anders terugslaan', 'Doen bondgenoten met het verbod mee'],

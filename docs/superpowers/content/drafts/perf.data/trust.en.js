@@ -95,14 +95,14 @@ export default {
       ],
       practice: [
         {
-          q: 'What goes with bias? Pick all the right answers.',
+          q: 'A scale or a way of writing things down can be wrong in the same direction every time, for example always a bit low. This is called bias. What is true about it? Pick all the right answers.',
           kind: 'all',
           options: ['Over a month the gap averages out', 'More data does not make it disappear', 'The gap keeps going the same way', 'It arises when someone crosses things out on purpose', 'You tackle it where things are written down'],
           answers: ['More data does not make it disappear', 'The gap keeps going the same way', 'You tackle it where things are written down'],
           why: 'Bias stays however much you collect, and usually nobody means it. You change something about the writing down.',
         },
         {
-          q: 'Match each example to the weak spot.',
+          q: 'Operators write down themselves when and why the machine stopped. That can go wrong in three ways: forgetting, guessing or choosing badly. Match each example to what goes wrong.',
           kind: 'match',
           pairs: [
             ['A stop of two minutes is written nowhere', 'Forgetting'],
@@ -152,7 +152,7 @@ export default {
       title: 'Checking a number both ways',
       pre: [
         {
-          q: 'You check more and more lines from the system against the work itself. What will you never find that way, however many lines you take?',
+          q: 'You are checking whether the system is right. You take lines from the system and find out for each what really happened. Which error will you never find that way, however many lines you check?',
           options: ['That a job has been put into the system twice by mistake', 'That the end time of a job has been entered wrongly', 'That a job is marked done while people are still on it', 'That work was done which never made it into the system'],
           answer: 'That work was done which never made it into the system',
           why: 'You always start from a line. Work that never got in has no line to start from.',
@@ -247,7 +247,7 @@ export default {
           why: 'He needs the direction and the kind of error. Netting them off hides that short stops are missing.',
         },
         {
-          q: 'After your check in March a new crew starts with a different form. What do you do with that result?',
+          q: 'In March you checked whether the times one crew writes down are right. After that a new crew takes over, with a different form. What do you do with the March result?',
           options: ['That result still holds, because the check has been done', 'It lapses, and the number comes off the board until next year', 'You check again, because the way of recording has changed', 'You add the error of March to the new figures from now on'],
           answer: 'You check again, because the way of recording has changed',
           why: 'Another crew and another form can bring other errors. The old result says nothing about them.',
@@ -255,13 +255,13 @@ export default {
       ],
       practice: [
         {
-          q: 'You check from floor to system. Put the steps in order.',
+          q: 'You want to know whether everything that happens on the floor also gets into the system. Put the steps of this check in the right order.',
           kind: 'order',
-          items: ['Say what you are going to do and why', 'Watch half a shift and note what happens', 'Look up the noted cases in the system', 'Write down what is missing and which way the number leans'],
+          items: ['Tell the crew what you are going to do and why', 'Watch for half a shift and note what happens', 'Look up in the system what you noted', 'Write down what is missing there and which way the number leans'],
           why: 'First explain, then watch, then look up. You know the direction only after looking up.',
         },
         {
-          q: 'Match each finding to what it does to the number.',
+          q: 'You are producing figures on jobs and downtime and find three kinds of error in the data. Match each error to what it does to the figure.',
           kind: 'match',
           pairs: [
             ['A job is in the system twice', 'The number of jobs is too high'],
@@ -271,7 +271,7 @@ export default {
           why: 'Double adds, missed takes away, and guessing goes both ways.',
         },
         {
-          q: 'What can you use to find what is not in the system? Pick all the right answers.',
+          q: 'You suspect that not all faults and jobs are in the maintenance system. What can you use to find the ones that are missing? Pick all the right answers.',
           kind: 'all',
           options: ['Watching at the workplace', 'The logbook of the fault line', 'A chart from the system covering a year', 'The paper job sheets of a day', 'An extract from the same system'],
           answers: ['Watching at the workplace', 'The logbook of the fault line', 'The paper job sheets of a day'],
@@ -421,7 +421,7 @@ export default {
           why: 'That sentence says what is missing and which way it leans. The other three do not say how to read the number.',
         },
         {
-          q: 'An engineer supplies dimensions of a part, and you are deciding on a tight margin. Which question do you ask him?',
+          q: 'An engineer takes the dimensions of a part. You are deciding on a tight margin: one dimension is very close to the reject line. Which question do you ask him?',
           options: ['Can you take the dimensions again until they fall within the margin?', 'Is the measurement error small enough to tell good from bad here?', 'Could we widen the margin a little, so that the dimensions fit inside?', 'Are you sure the operator has taken these dimensions correctly?'],
           answer: 'Is the measurement error small enough to tell good from bad here?',
           why: 'It puts the error next to the decision. Measuring again until it fits, widening the margin or suspecting someone does not help.',
@@ -435,14 +435,14 @@ export default {
       ],
       practice: [
         {
-          q: 'The limit is 90. Each option shows where the true value of a number may lie. For which does the error matter? Pick all the right answers.',
+          q: 'A figure must not drop below 90, or action is needed. Because of measurement error you only know the range the true figure lies in. For which ranges does the error matter for the decision? Pick all the right answers.',
           kind: 'all',
           options: ['67 to 73', '85 to 91', '89 to 95', '94 to 100', '88 to 94'],
           answers: ['85 to 91', '89 to 95', '88 to 94'],
           why: 'In those three the limit of 90 lies within what is possible. The others lie wholly below or above it.',
         },
         {
-          q: 'Match each state of affairs to the choice that fits.',
+          q: 'A figure a team steers by turns out to be not quite right. What you do with it depends on how much that matters. Match each case to the right choice.',
           kind: 'match',
           pairs: [
             ['The gap does not change the decision', 'Use it'],
@@ -590,7 +590,7 @@ export default {
           why: 'The gap tells you the description leaves room. An average hides that, and the next gap will come back.',
         },
         {
-          q: 'After a change of auditor the scores of the departments all jump a point at once. Which reading is the most careful?',
+          q: 'A different auditor has just started scoring how tidy the workplaces are. At once the scores of all departments are a point higher. Which explanation is the most careful?',
           options: ['The new auditor may score more generously, so do not just compare', 'The departments have tidied up together, so that may be celebrated', 'The old auditor was too strict, so add a point to his scores', 'The jump is chance and will disappear by itself next month'],
           answer: 'The new auditor may score more generously, so do not just compare',
           why: 'A jump across the whole group at once fits a different scorer. You know for sure only when both score the same places.',

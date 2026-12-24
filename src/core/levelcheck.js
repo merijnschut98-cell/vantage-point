@@ -55,7 +55,7 @@ export const STORY_QUESTIONS = new Set([
   'pm.lead.teams#r4', 'pm.outside.redflags#r2', 'pm.scaled.roles#r0', 'pm.scaled.epics#r2', 'pm.scaled.integration#r0',
   'pm.scaled.integration#r1', 'pm.scaled.descale#r0', 'pm.scaled.budgets#r0', 'pm.scaled.hybridgov#r0', 'pm.scaled.hybridgov#r2',
   'pm.scaled.hybridgov#r3', 'pm.scaled.critique#r4', 'pm.consult.thought#r5', 'pm.consult.bid#r5', 'pm.devops.postmortem#r4',
-  'perf.data.blindspot#r4', 'speak.words.range#r0', 'speak.words.range#r5', 'speak.words.hold#r4', 'speak.structure.detail#r3',
+  'speak.words.range#r0', 'speak.words.range#r5', 'speak.words.hold#r4', 'speak.structure.detail#r3',
   'speak.structure.tradeoff#r2', 'speak.structure.tradeoff#r3',
   // Gevorderd and Expert: the lesson's exercise, or what the app measures and shows in it
   'speak.voice.room#r4', 'speak.voice.silence#r2', 'speak.voice.melody#r3', 'speak.voice.melody#r4', 'speak.voice.voiceday#r4',
