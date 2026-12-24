@@ -1,34 +1,25 @@
 {
   "eng.flow": {},
   "eng.quality": {},
-  "eng.mechanics": {
-    "offtopic": 25
-  },
+  "eng.mechanics": {},
   "eng.maintenance": {
     "offtopic": 17
   },
   "eng.drawings": {},
-  "eng.safety": {
-    "offtopic": 29
-  },
+  "eng.safety": {},
   "eng.power": {
     "offtopic": 13
   },
   "eng.spc": {},
   "eng.reliability": {},
-  "eng.machining": {
-    "offtopic": 38
-  },
+  "eng.machining": {},
   "eng.joining": {
     "offtopic": 14
   },
   "eng.moulding": {
-    "offtopic": 28,
     "duplicate": 0
   },
-  "eng.lines": {
-    "offtopic": 30
-  },
+  "eng.lines": {},
   "eng.cost": {},
   "eng.itbasics": {},
   "eng.ot": {

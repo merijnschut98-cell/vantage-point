@@ -3233,7 +3233,7 @@ export default {
         },
         {
           q: 'A pallet holds four parts in four fixture positions. Parts from one position are always worse. Where do you look first?',
-          options: ['The CAM program', 'The wear on the cutting tool that machines the four', 'The operator’s training', 'The spot where the bad ones are clamped: locating points, jaws, chips'],
+          options: ['The CAM program', 'The wear on the cutting tool that machines the parts', 'The operator’s training', 'The spot where the bad ones are clamped: locating points, jaws, chips'],
           answer: 'The spot where the bad ones are clamped: locating points, jaws, chips',
           why: 'A problem tied to one position points to the workholding there: its locating points, its jaws, or chips under the part.',
         },

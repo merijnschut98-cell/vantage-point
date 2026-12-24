@@ -4045,7 +4045,7 @@ export default {
       title: 'Risico en waarde: NPV, opstartverlies en waarom automatiseringsprojecten mislukken',
       pre: [
         {
-          q: 'Waarom kan een cel met een terugverdientijd van 3 jaar toch een slechte investering zijn?',
+          lintOk: 'A slower cobot is a real worry about the cell, but payback already counts its output; the question is how long savings run.', q: 'Waarom kan een cel met een terugverdientijd van 3 jaar toch een slechte investering zijn?',
           options: ['Omdat de cel in drie diensten draait', 'Omdat de cel in één keer een groot bedrag kost', 'Omdat het product stopt voordat de cel is terugverdiend', 'Omdat een cobot in de cel langzamer werkt dan een gewone robot'],
           answer: 'Omdat het product stopt voordat de cel is terugverdiend',
           why: 'De terugverdientijd zegt niks over of de besparing lang genoeg doorloopt.',

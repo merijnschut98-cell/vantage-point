@@ -3233,7 +3233,7 @@ export default {
         },
         {
           q: 'Een pallet draagt vier werkstukken in vier malposities. De stukken van één positie zijn altijd slechter. Waar kijk je eerst?',
-          options: ['Het CAM-programma', 'De slijtage van het gereedschap dat de vier bewerkt', 'De opleiding van de operator', 'Die malpositie: positioneerpunten, bekken, spanen'],
+          options: ['Het CAM-programma', 'De slijtage van het gereedschap dat de stukken bewerkt', 'De opleiding van de operator', 'Die malpositie: positioneerpunten, bekken, spanen'],
           answer: 'Die malpositie: positioneerpunten, bekken, spanen',
           why: 'Een probleem dat aan één positie vastzit, wijst naar de opspanning daar: de positioneerpunten, de bekken of spanen onder het werkstuk.',
         },
