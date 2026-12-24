@@ -187,7 +187,7 @@ export default {
           id: 'steps',
           title: 'Situatie, taak, actie, resultaat',
           teach: [
-            'STAR ken je uit “Welk raamwerk past?”. Nu vul je de vier stukken.\n\nSituatie: waar en wat speelde er, in een of twee zinnen. Taak (task): wat jij moest doen. Actie: wat je deed, stap voor stap. Resultaat (result): wat er daarna anders was.\n\nDe meeste tijd gaat naar de actie. Daar hoort de ander hoe jij werkt.',
+            '“Wat heb jij daar gedaan?” Voor zo’n vraag is er STAR, vier stukken op een vaste volgorde.\n\nSituatie: waar en wat speelde er, in een of twee zinnen. Taak (task): wat jij moest doen. Actie: wat je deed, stap voor stap. Resultaat (result): wat er daarna anders was.\n\nDe meeste tijd gaat naar de actie. Daar hoort de ander hoe jij werkt.',
           ],
           why: [
             'Een lange situatie is makkelijk te vertellen, want die ken je goed. Alleen blijft er dan weinig tijd over voor het stuk waar de vraag over ging.',
@@ -720,7 +720,7 @@ export default {
       situation: {
         scene: 'Je wilt dat je team na de training zelf de doelen terugzet. Vorige week deed de terreinman dat alleen en kwam hij te laat thuis. Hij vertelde het je en vindt het goed dat je het noemt.',
         ask: 'Zeg het tegen je team, met het verhaal en je vraag.',
-        model: '“Vorige week sleepte de terreinman na onze training de doelen alleen terug, en daardoor was hij te laat thuis. Ik mag het van hem vertellen. Vanaf donderdag zetten we ze met vier man terug voor we gaan douchen. Wie doet er deze week mee?”',
+        model: '“Vorige week sleepte de terreinman na onze training de doelen alleen terug, en daardoor was hij te laat thuis. Ik mag het van hem vertellen. Vanaf donderdag zetten we ze met z’n vieren terug voor we gaan douchen. Wie doet er deze week mee?”',
         rubric: [
           'Je vertelt wat er gebeurde, zonder het groter te maken',
           'De ander in het verhaal heeft het goedgevonden',
