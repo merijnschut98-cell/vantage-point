@@ -308,7 +308,7 @@ export default {
             'Je zegt wat er nu komt',
             'Je begint aan dat punt',
           ],
-          why: 'De stilte geeft je lucht, de terugblik brengt jou en hen op dezelfde plek, en de vooruitblik haalt het volgende punt terug.',
+          why: 'De stilte geeft je lucht, de terugblik brengt jou en hen op dezelfde plek, en de vooruitblik haalt het volgende punt terug. Ook een navigatie is even stil als hij herberekent, en niemand stapt daarom uit.',
         },
         {
           q: 'In je opname hoor je na het eerste punt vier tellen stilte, en dan: “Dat was de aanmelding. Nu de wachtruimte.” Wat vind je ervan?',
