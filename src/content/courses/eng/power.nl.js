@@ -426,9 +426,9 @@ export default {
         },
         {
           q: 'Een fabriek met veel frequentieregelaars heeft een condensatorbank waarvan steeds de zekeringen springen. Wat is de waarschijnlijkste oorzaak?',
-          options: ['De bank is te klein voor de belasting van de fabriek', 'De aanloopstroom van de motoren op de regelaars', 'De bank compenseert te veel en levert terug', 'Resonantie met harmonischen: niet gesperd'],
-          answer: 'Resonantie met harmonischen: niet gesperd',
-          why: 'Condensatoren en transformator resoneren rond de 5e of 7e harmonische; een gesperde bank legt die resonantie eronder. Motoren op een regelaar lopen juist rustig aan, en te veel compenseren verhoogt vooral de spanning.',
+          options: ['De bank is te klein voor de belasting van de fabriek', 'De aanloopstroom van de motoren op de regelaars', 'De bank compenseert te veel en levert terug', 'De bank resoneert met de harmonischen van de regelaars'],
+          answer: 'De bank resoneert met de harmonischen van de regelaars',
+          why: 'Regelaars maken harmonischen: extra stromen op veelvouden van 50 Hz. Condensatoren en transformator kunnen daarop resoneren, rond de 5e of 7e harmonische. Een gesperde bank (met spoelen ervoor) legt die resonantie eronder. Motoren op een regelaar lopen juist rustig aan, en te veel compenseren verhoogt vooral de spanning.',
         },
         {
           q: 'Welke van deze belastingen veroorzaken een lage arbeidsfactor? Kies alle juiste antwoorden.',
@@ -595,9 +595,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen om een besparing aan te tonen op volgorde.',
+          q: 'Een fabriek heeft een besparingsproject gedaan. In welke volgorde toon je aan wat het in een maand opleverde?',
           kind: 'order',
-          items: ['Een baseline fitten op een referentieperiode', 'De baseline het verbruik voor de nieuwe maand laten voorspellen', 'Het werkelijke verbruik meten met de gekozen meter', 'De besparing berekenen als voorspeld min werkelijk'],
+          items: ['Leg met een periode vóór het project vast hoe verbruik en productie samenhangen: de baseline', 'Meet verbruik en productie in de maand na het project', 'Laat de baseline met die productie voorspellen wat er zonder project was verbruikt', 'Trek het gemeten verbruik van die voorspelling af'],
           why: 'De baseline voorspelt wat er zonder project zou zijn verbruikt; het verschil met de meting is de vermeden energie.',
         },
       ],
@@ -910,11 +910,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Circulatiepompen kregen na storingen een zuiniger motor, één IE-klasse hoger. Sommige hangen aan een frequentieregelaar, andere direct op het net. Er is evenveel water nodig als eerst, maar de meter toont minder besparing dan berekend. Welke stappen halen die terug?',
+          q: 'Circulatiepompen kregen een zuiniger motor, één IE-klasse hoger. Sommige hangen aan een frequentieregelaar, andere direct op het net. De fabriek vraagt evenveel water, maar bespaart minder dan berekend. Welke stappen halen die besparing terug? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Met regelaar: laat hem de pomp geleidelijker starten', 'Met regelaar: laat hem de pomp iets trager draaien', 'Met regelaar: vervang hem door een maat groter', 'Zonder regelaar: laat de waaier iets afdraaien', 'Zonder regelaar: laat een iets grotere waaier monteren'],
           answers: ['Met regelaar: laat hem de pomp iets trager draaien', 'Zonder regelaar: laat de waaier iets afdraaien'],
-          why: 'Een motor van hogere klasse slipt minder, dus de pomp draait iets sneller en geeft te veel water; dat kost duidelijk meer vermogen. Trager draaien via de regelaar, of zonder regelaar de waaier afdraaien, brengt het debiet terug. Geleidelijker starten verandert alleen de eerste seconden, een grotere regelaar verandert het toerental niet en een grotere waaier geeft nog meer water.',
+          why: 'Een zuiniger motor slipt minder, dus de pomp draait iets sneller en geeft te veel water; dat kost duidelijk meer vermogen. Trager draaien, of zonder regelaar de waaier afdraaien, brengt het debiet terug. Geleidelijker starten scheelt alleen seconden, een grotere regelaar verandert het toerental niet en een grotere waaier geeft nog meer water.',
         },
       ],
       situation: {
@@ -1064,7 +1064,7 @@ export default {
           q: 'De beveiliging heeft een motor afgeschakeld. In welke volgorde ga je te werk?',
           kind: 'order',
           items: ['Vaststellen welke beveiliging afschakelde en hoe vaak', 'Spanningen, stromen en isolatie meten op wat die melding aanwijst', 'Uit die metingen de oorzaak halen en die wegnemen', 'Het relais resetten en de motor weer starten'],
-          why: 'Een afschakeling steeds resetten zonder de oorzaak te vinden, verstopt het probleem alleen.',
+          why: 'Een afschakeling steeds resetten zonder de oorzaak te vinden, verstopt het probleem alleen. Meten doet een vakbekwaam persoon, en de isolatie meet je met de spanning eraf.',
         },
       ],
       situation: {
@@ -1344,8 +1344,8 @@ export default {
         },
         {
           q: 'Welk apparaat gebruik je om een motor langdurig op een zelfgekozen, ander toerental te laten draaien?',
-          options: ['Een magneetschakelaar met thermisch relais', 'Een softstarter met een lange aanloop', 'Een frequentieregelaar', 'Een ster-driehoekschakeling met tijdrelais'],
-          answer: 'Een frequentieregelaar',
+          options: ['Een magneetschakelaar met thermisch relais', 'Een softstarter met een lange aanloop', 'Een frequentieregelaar tussen net en motor', 'Een ster-driehoekschakeling met tijdrelais'],
+          answer: 'Een frequentieregelaar tussen net en motor',
           why: 'Alleen een frequentieregelaar verandert de voedingsfrequentie, en die bepaalt het toerental.',
         },
         {
@@ -1784,7 +1784,7 @@ export default {
           id: 'emc',
           title: 'EMC-categorie en reserves',
           teach: [
-            'De EMC-categorie in IEC 61800-3 zegt waar een regelaar mag worden gebruikt: C1 in woningen, C2 in de industrie met professionele installatie, C3 op industriële netten, C4 voor grote speciale systemen. Een C3-regelaar op een voeding die met kantoren wordt gedeeld, kan problemen geven.\n\nVoor de fabriek: standaardiseer op een paar regelaartypes voor reserves en kennis, en bewaar parameterback-ups. Een scherpe vraag: “Als deze regelaar om drie uur ’s nachts stukgaat, wie heeft dan de parameters en een reserve?”',
+            'De EMC-categorie in IEC 61800-3 zegt waar een regelaar mag worden gebruikt: C1 in woningen, C2 ook bij woningen en kantoren, als een vakman hem installeert, C3 op industriële netten, C4 voor grote speciale systemen. Een C3-regelaar op een voeding die met kantoren wordt gedeeld, kan problemen geven.\n\nVoor de fabriek: standaardiseer op een paar regelaartypes voor reserves en kennis, en bewaar parameterback-ups. Een scherpe vraag: “Als deze regelaar om drie uur ’s nachts stukgaat, wie heeft dan de parameters en een reserve?”',
           ],
           why: [
             'Een regelaar schakelt snel en zendt daardoor hoogfrequente storing uit via kabels en lucht. Een kantoor of woning met gevoelige apparatuur verdraagt daar minder van dan een fabriek, dus de toegestane storing hangt af van waar de regelaar staat.',
@@ -1833,7 +1833,7 @@ export default {
           kind: 'match',
           pairs: [
             ['C1', 'In woningen'],
-            ['C2', 'In de industrie met professionele installatie'],
+            ['C2', 'Ook bij woningen en kantoren, als een vakman hem installeert'],
             ['C3', 'Op industriële netten'],
             ['C4', 'Voor grote speciale systemen'],
           ],
@@ -1968,7 +1968,7 @@ export default {
           why: 'Als niets lucht gebruikt, is wat de compressor nog levert gelijk aan wat weglekt. Hoe vaker hij in last draait, hoe groter de lekkage.',
         },
         {
-          q: 'In het persluchtnet van een fabriek gaat de druk omlaag van 8 naar 6 bar. Wat gebeurt er ruwweg met de energie van de compressor?',
+          q: 'In het persluchtnet van een fabriek gaat de druk omlaag van 8 naar 6 bar. Wat gebeurt er ruwweg met het energieverbruik van de compressor?',
           hint: 'Bedenk welke kant het werk van de compressor op gaat, en wat een gaatje in de leiding doet bij lagere druk.',
           options: ['Het daalt met zo’n 14%, en de lekken worden ook kleiner', 'Het blijft gelijk, want de compressor levert hetzelfde volume', 'Het stijgt, want de compressor moet langer draaien', 'Het daalt een paar procent, maar de lekken blijven even groot'],
           answer: 'Het daalt met zo’n 14%, en de lekken worden ook kleiner',
@@ -2012,9 +2012,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen om perslucht zuiniger te maken in de goede volgorde.',
+          q: 'Een fabriek wil minder stroom kwijt zijn aan perslucht. In welke volgorde pak je dat aan?',
           kind: 'order',
-          items: ['Doe een weekendtest om de lekkage te meten', 'Zoek en repareer de lekken', 'Zet de netdruk een bar lager'],
+          items: ['Doe een weekendtest om de lekkage te meten', 'Repareer de lekken die de test aan het licht bracht', 'Verlaag de netdruk een bar, nu de lekken dicht zijn'],
           why: 'Meet eerst wat er weglekt, repareer dat en verlaag dan de druk. Lagere druk op een lekkend net is minder winst.',
         },
       ],
@@ -2291,7 +2291,7 @@ export default {
       recall: [
         {
           q: 'Specifiek vermogen is de kW die nodig is om 1 m³ perslucht per minuut te maken. Een compressorruimte als geheel meet 12, een goede schroefcompressor op 7 bar haalt 6 tot 7. Wat is de waarschijnlijkste oorzaak van het gat?',
-          options: ['Nullast, lekken en een slechte regeling kosten veel vermogen', 'Schroefcompressoren halen als hele ruimte nu eenmaal zo’n 12', 'De stroomprijs in de compressorruimte is hoog', 'Het kW per m³/min van een ruimte is niet te vergelijken met dat van een compressor'],
+          options: ['Nullast, lekken en een slechte regeling kosten veel vermogen', 'Schroefcompressoren halen als hele ruimte nu eenmaal zo’n 12', 'De stroomprijs in de compressorruimte is hoog', 'De kW per m³/min van een ruimte is niet te vergelijken met die van een compressor'],
           answer: 'Nullast, lekken en een slechte regeling kosten veel vermogen',
           why: 'Een hele ruimte zit vaak flink boven de waarde van de compressor zelf. Het verschil zit in nullast, lekken, druk en regeling; de stroomprijs speelt geen rol in kW per m³/min.',
         },
@@ -2329,10 +2329,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen voor een compressorruimte in de goede volgorde.',
+          q: 'Een fabriek wil haar compressorruimte vernieuwen en zuiniger maken. In welke volgorde pak je dat aan?',
           kind: 'order',
-          items: ['Log vraag en vermogen over een paar weken', 'Los de lekken op', 'Kies de toerengeregelde bijregelaar op wat overblijft', 'Kijk of de warmte terug te winnen is'],
-          why: 'Eerst meten wat je hebt, dan de vraag verkleinen, dan pas de machine kiezen. Warmteterugwinning komt als laatste, op de uren die overblijven.',
+          items: ['Meet een paar weken luchtvraag en vermogen', 'Los de lekken op die uit die meting blijken', 'Kies de toerengeregelde bijregelaar op de vraag die zonder die lekken overblijft', 'Reken met de draaiuren van die nieuwe opstelling uit of warmte terugwinnen loont'],
+          why: 'Eerst meten wat je hebt, dan de vraag verkleinen, dan pas de machine kiezen. Hoeveel warmte er terug te winnen is, hangt af van de uren die de nieuwe opstelling draait.',
         },
       ],
       situation: {

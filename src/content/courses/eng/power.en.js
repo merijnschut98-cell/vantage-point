@@ -272,8 +272,8 @@ export default {
         },
         {
           q: 'A plant asks for a quote on a bigger, efficient compressor. What do you want to know first?',
-          options: ['Whether the new compressor fits in the room', 'What leaks or can be turned off, first', 'Which supplier offers the best service contracts', 'How long the warranty on the new machine runs'],
-          answer: 'What leaks or can be turned off, first',
+          options: ['Whether the new compressor fits in the room', 'What leaks or can be switched off before you size it', 'Which supplier offers the best service contracts', 'How long the warranty on the new machine runs'],
+          answer: 'What leaks or can be switched off before you size it',
           why: 'What you switch off or seal does not have to be bought: shrinking the demand first makes the new installation smaller.',
         },
         {
@@ -424,9 +424,9 @@ export default {
         },
         {
           q: 'A plant with many VFDs has a capacitor bank whose fuses keep blowing. What is the most likely cause?',
-          options: ['The bank is too small for the plant’s load', 'The starting current of the motors on the drives', 'The bank overcompensates and feeds back', 'Resonance with drive harmonics: no detuning'],
-          answer: 'Resonance with drive harmonics: no detuning',
-          why: 'Capacitors and the transformer resonate near the 5th or 7th harmonic; a detuned bank moves that resonance below them. Motors on a drive actually start gently, and overcompensation mainly raises the voltage.',
+          options: ['The bank is too small for the plant’s load', 'The starting current of the motors on the drives', 'The bank overcompensates and feeds back', 'The bank resonates with the harmonics of the drives'],
+          answer: 'The bank resonates with the harmonics of the drives',
+          why: 'Drives create harmonics: extra currents at multiples of 50 Hz. Capacitors and the transformer can resonate with them, near the 5th or 7th harmonic. A detuned bank (with reactors in series) moves that resonance below them. Motors on a drive actually start gently, and overcompensation mainly raises the voltage.',
         },
         {
           q: 'Which of these loads cause a low power factor? Choose all that apply.',
@@ -593,9 +593,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of proving a saving in order.',
+          q: 'A plant has carried out a savings project. In what order do you prove what it saved in a month?',
           kind: 'order',
-          items: ['Fit a baseline on a reference period', 'Let the baseline predict the use for the new month', 'Measure the actual use with the chosen meter', 'Work out the saving as predicted minus actual'],
+          items: ['Use a period before the project to record how energy use and output relate: the baseline', 'Measure energy use and output in the month after the project', 'Let the baseline predict from that output what would have been used without the project', 'Subtract the measured use from that prediction'],
           why: 'The baseline predicts what would have been used without the project; the difference with the measurement is the avoided energy.',
         },
       ],
@@ -908,11 +908,11 @@ export default {
       ],
       practice: [
         {
-          q: 'After failures, circulation pumps got a more efficient motor, one IE class higher. Some are fed by a drive, others sit straight on the grid. The same water is needed as before, but the meter shows less saving than calculated. Which steps win it back?',
+          q: 'Circulation pumps got a more efficient motor, one IE class higher. Some are fed by a drive, others sit straight on the grid. The plant needs the same water but saves less than calculated. Which steps win that saving back? Choose all that apply.',
           kind: 'all',
           options: ['With a drive: let it start the pump more gradually', 'With a drive: let it run the pump a little slower', 'With a drive: swap it for one a size larger', 'Without a drive: have the impeller machined down', 'Without a drive: have a slightly larger impeller fitted'],
           answers: ['With a drive: let it run the pump a little slower', 'Without a drive: have the impeller machined down'],
-          why: 'A higher-class motor slips less, so the pump turns a little faster and moves too much water, costing clearly more power. Slowing it through the drive, or without a drive trimming the impeller, brings the flow back. A gentler start changes only the first seconds, a larger drive keeps the same speed and a larger impeller moves even more.',
+          why: 'A more efficient motor slips less, so the pump turns a little faster and moves too much water, which costs clearly more power. Running slower, or trimming the impeller without a drive, brings the flow back. A gentler start saves only seconds, a larger drive keeps the same speed and a larger impeller moves even more.',
         },
       ],
       situation: {
@@ -1062,7 +1062,7 @@ export default {
           q: 'The protection has tripped a motor. In what order do you go to work?',
           kind: 'order',
           items: ['Establish which protection tripped and how often', 'Measure voltages, currents and insulation where that trip points', 'Work out the cause from those readings and remove it', 'Reset the relay and start the motor again'],
-          why: 'Resetting a trip again and again without finding the cause only hides the problem.',
+          why: 'Resetting a trip again and again without finding the cause only hides the problem. A skilled person does the measuring, and insulation is measured with the power off.',
         },
       ],
       situation: {
@@ -1782,7 +1782,7 @@ export default {
           id: 'emc',
           title: 'EMC category and spares',
           teach: [
-            'The EMC category in IEC 61800-3 says where a drive may be used: C1 in homes, C2 in industry with professional installation, C3 on industrial networks, C4 for large special systems. A C3 drive on a supply shared with offices can cause trouble.\n\nFor the plant: standardise on a few drive models for spares and skills, and keep parameter backups. A sharp question: “When this drive dies at 3 a.m., who has the parameters and a spare?”',
+            'The EMC category in IEC 61800-3 says where a drive may be used: C1 in homes, C2 also near homes and offices, if a professional installs it, C3 on industrial networks, C4 for large special systems. A C3 drive on a supply shared with offices can cause trouble.\n\nFor the plant: standardise on a few drive models for spares and skills, and keep parameter backups. A sharp question: “When this drive dies at 3 a.m., who has the parameters and a spare?”',
           ],
           why: [
             'A drive switches fast and so sends out high-frequency interference through cables and air. An office or home with sensitive equipment tolerates less of it than a factory, so the allowed interference depends on where the drive stands.',
@@ -1831,7 +1831,7 @@ export default {
           kind: 'match',
           pairs: [
             ['C1', 'In homes'],
-            ['C2', 'In industry with professional installation'],
+            ['C2', 'Also near homes and offices, if a professional installs it'],
             ['C3', 'On industrial networks'],
             ['C4', 'For large special systems'],
           ],
@@ -2009,9 +2009,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps to make compressed air more efficient in the right order.',
+          q: 'A plant wants to spend less electricity on compressed air. In what order do you tackle it?',
           kind: 'order',
-          items: ['Run a weekend test to measure the leakage', 'Find and repair the leaks', 'Lower the network pressure by a bar'],
+          items: ['Run a weekend test to measure the leakage', 'Repair the leaks that the test brought to light', 'Lower the network pressure by a bar, now the leaks are closed'],
           why: 'First measure what leaks away, repair it, then lower the pressure. Lower pressure on a leaking network gains less.',
         },
       ],
@@ -2327,10 +2327,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps for a compressor room in the right order.',
+          q: 'A plant wants to renew its compressor room and make it more efficient. In what order do you tackle it?',
           kind: 'order',
-          items: ['Log demand and power over a few weeks', 'Fix the leaks', 'Size the VSD trim compressor on what is left', 'See whether the heat can be recovered'],
-          why: 'First measure what you have, then shrink the demand, then choose the machine. Heat recovery comes last, on the hours that remain.',
+          items: ['Measure air demand and power over a few weeks', 'Fix the leaks that show up in that measurement', 'Size the VSD trim compressor on the demand left without those leaks', 'Use the running hours of that new set-up to work out whether heat recovery pays'],
+          why: 'First measure what you have, then shrink the demand, and only then choose the machine. How much heat can be recovered depends on the hours the new set-up runs.',
         },
       ],
       situation: {
