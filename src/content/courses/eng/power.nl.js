@@ -274,8 +274,8 @@ export default {
         },
         {
           q: 'Een fabriek vraagt een offerte voor een grotere, zuinige compressor. Wat wil je eerst weten?',
-          options: ['Of de nieuwe compressor in de ruimte past', 'Wat er uit kan of lekt, voor je de maat kiest', 'Welke leverancier de beste servicecontracten biedt', 'Hoe lang de garantie op de nieuwe machine loopt'],
-          answer: 'Wat er uit kan of lekt, voor je de maat kiest',
+          options: ['Of de nieuwe compressor in de ruimte past', 'Wat er nu uit kan of lekt, voor je de maat kiest', 'Welke leverancier de beste servicecontracten biedt', 'Hoe lang de garantie op de nieuwe machine loopt'],
+          answer: 'Wat er nu uit kan of lekt, voor je de maat kiest',
           why: 'Wat je uitzet of dichtstopt, hoeft niet gekocht te worden: eerst de vraag verkleinen maakt de nieuwe installatie kleiner.',
         },
         {
@@ -288,9 +288,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen van een energieonderzoek op volgorde.',
+          q: 'Een fabriek wil minder energie gebruiken en vraagt jou de boel te onderzoeken. In welke volgorde pak je dat aan?',
           kind: 'order',
-          items: ['Het belastingprofiel van een paar weken ophalen', 'De basislast en de pieken benoemen', 'Een nachtronde doen en uitzetten wat niet nodig is', 'Pas daarna kijken of een investering nog nodig is'],
+          items: ['Het verbruik per kwartier van een paar weken ophalen', 'In die meetreeks de basislast en de pieken benoemen', 'Een nachtronde doen en uitzetten wat van die basislast niet nodig is', 'Kijken of er dan nog een investering nodig is'],
           why: 'Eerst meten en begrijpen, dan de goedkope maatregelen, en pas daarna investeren in nieuwe installaties.',
         },
       ],
@@ -413,7 +413,7 @@ export default {
           why: 'Kabels en transformatoren dragen schijnbaar vermogen in kVA. Bij een lage arbeidsfactor is dat veel hoger dan de kW op de meter, en dat verwarmt de transformator.',
         },
         {
-          q: 'Een fabriek betaalt maar weinig voor blindverbruik. Waarom kan haar lage arbeidsfactor in een congestiegebied toch tellen?',
+          q: 'Een fabriek heeft een lage arbeidsfactor, maar de kosten daarvoor op de rekening zijn klein. Waarom kan dat in een gebied met een vol elektriciteitsnet toch tellen?',
           options: ['Hij vreet kVA-capaciteit in transformator en kabels', 'Hij verhoogt de prijs per kWh bij de energieleverancier', 'Hij laat asynchrone motoren langzamer draaien', 'Hij voorkomt dat de meter de maandpiek registreert'],
           answer: 'Hij vreet kVA-capaciteit in transformator en kabels',
           why: 'Kabels en transformatoren dragen kVA, geen kW; blindstroom neemt ruimte in die het net misschien niet kan uitbreiden.',
@@ -562,7 +562,7 @@ export default {
       said: 'Wat energiemanagers zeggen: “De kWh per ton ging omhoog, dus de directie denkt dat we gefaald hebben. Zet het tegen de baseline en we hebben acht procent bespaard.”',
       recall: [
         {
-          q: 'Een fabriek wil de energiebesparing van een maand bepalen met een baseline. Wat voorspelt de baseline voor die maand?',
+          q: 'Een fabriek wil weten hoeveel energie ze in een maand bespaarde. Ze vergelijkt het verbruik met een baseline: een voorspelling op basis van een eerdere periode. Hoe is die voorspelling opgebouwd?',
           options: ['Een vast deel plus een helling maal de productie van die maand', 'Het verbruik van dezelfde maand een jaar eerder', 'Het gemiddelde verbruik per ton van het referentiejaar maal de productie', 'De kWh van de maand ervoor, gecorrigeerd voor de buitentemperatuur'],
           answer: 'Een vast deel plus een helling maal de productie van die maand',
           why: 'Het model heeft een vast deel (de basislast) en een deel dat met de productie meegroeit. De besparing is dat voorspelde verbruik min het werkelijke.',
@@ -574,7 +574,7 @@ export default {
           why: 'Het vaste deel van de energie blijft, terwijl het aantal ton daalt, dus de verhouding stijgt vanzelf.',
         },
         {
-          q: 'Eén compressorproject krijgt een eigen tussenmeter, die al zijn energie voor en na registreert. Welke IPMVP-optie is dat?',
+          q: 'IPMVP, een protocol om besparingen aan te tonen, kent vier opties. Een compressorproject krijgt een eigen meter die voor en na alle energie ervan registreert. Welke optie is dat?',
           options: ['Optie A: één sleutelparameter meten, de rest schatten', 'Optie B: alles bij het project meten', 'Optie C: de hoofdmeter gebruiken', 'Optie D: een simulatiemodel kalibreren'],
           answer: 'Optie B: alles bij het project meten',
           why: 'Optie B isoleert het project en meet al zijn parameters; A schat een deel, C gebruikt de hoofdmeter, D een model.',
@@ -873,9 +873,9 @@ export default {
       said: 'Wat engineers zeggen: “Dat is een vijfenvijftig op een klus van tweeëntwintig kilowatt. Als hij weer stukgaat, zetten we er een zevenendertig in, IE4.”',
       recall: [
         {
-          q: 'Welke motor is de sterkste kandidaat voor een kleinere motor bij de volgende vervanging?',
-          options: ['Een motor van 30 kW, gemeten op 9 kW', 'Een motor van 30 kW, gemeten op 24 kW', 'Een motor van 30 kW, gemeten op 30 kW', 'Een motor van 30 kW die 500 uur per jaar draait'],
-          answer: 'Een motor van 30 kW, gemeten op 9 kW',
+          q: 'Een te grote motor kun je bij vervanging kleiner kiezen. Welke van deze motoren is daarvoor de sterkste kandidaat?',
+          options: ['Een motor van 30 kW die gemeten 9 kW aan de as levert', 'Een motor van 30 kW die gemeten 24 kW aan de as levert', 'Een motor van 30 kW die gemeten 30 kW aan de as levert', 'Een motor van 30 kW die 500 uur per jaar draait'],
+          answer: 'Een motor van 30 kW die gemeten 9 kW aan de as levert',
           why: 'Op 30% belasting is hij flink overgedimensioneerd; rendement en arbeidsfactor zijn slecht onder zo’n 40% belasting.',
         },
         {
@@ -910,7 +910,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Na storingen kregen meerdere circulatiepompen in een fabriek een nieuwe motor van één IE-klasse hoger. Sommige hangen aan een frequentieregelaar, andere zitten direct op het net. De lussen vragen hetzelfde debiet als eerst, maar de meter laat minder besparing zien dan de leverancier had berekend. Welke stappen halen de besparing terug? Kies alle juiste antwoorden.',
+          q: 'Circulatiepompen kregen na storingen een zuiniger motor, één IE-klasse hoger. Sommige hangen aan een frequentieregelaar, andere direct op het net. Er is evenveel water nodig als eerst, maar de meter toont minder besparing dan berekend. Welke stappen halen die terug?',
           kind: 'all',
           options: ['Met regelaar: laat hem de pomp geleidelijker starten', 'Met regelaar: laat hem de pomp iets trager draaien', 'Met regelaar: vervang hem door een maat groter', 'Zonder regelaar: laat de waaier iets afdraaien', 'Zonder regelaar: laat een iets grotere waaier monteren'],
           answers: ['Met regelaar: laat hem de pomp iets trager draaien', 'Zonder regelaar: laat de waaier iets afdraaien'],
@@ -1061,9 +1061,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen na een afschakeling van een motor op volgorde.',
+          q: 'De beveiliging heeft een motor afgeschakeld. In welke volgorde ga je te werk?',
           kind: 'order',
-          items: ['Vaststellen wat afschakelde en hoe vaak', 'De spanningen, stromen en isolatie meten', 'De oorzaak vinden en wegnemen', 'Pas daarna het relais resetten'],
+          items: ['Vaststellen welke beveiliging afschakelde en hoe vaak', 'Spanningen, stromen en isolatie meten op wat die melding aanwijst', 'Uit die metingen de oorzaak halen en die wegnemen', 'Het relais resetten en de motor weer starten'],
           why: 'Een afschakeling steeds resetten zonder de oorzaak te vinden, verstopt het probleem alleen.',
         },
       ],
@@ -1186,9 +1186,9 @@ export default {
           why: 'Besparingen schalen met de kWh: veel vermogen en veel uren. De reservemotor is groot maar draait bijna niet.',
         },
         {
-          q: 'Een fabriek beslist elke motorstoring pas op het moment van de storing. Waarom is een motorenbestand met een beleid vooraf beter?',
-          options: ['Omdat een doorgebrande motor in de meeste gevallen herwikkeld moet worden', 'Omdat de leverancier bij een storing korting geeft op een nieuwe motor', 'Omdat een herwikkelde motor een hoger rendement heeft dan een nieuwe', 'Omdat een storing anders in haast wordt beslist en wat op de plank ligt wint'],
-          answer: 'Omdat een storing anders in haast wordt beslist en wat op de plank ligt wint',
+          q: 'Een fabriek bedenkt pas bij een motorstoring of ze repareert of vervangt. Waarom werkt een lijst van alle motoren met die keuze vooraf beter?',
+          options: ['Omdat een doorgebrande motor in de meeste gevallen herwikkeld moet worden', 'Omdat de leverancier bij een storing korting geeft op een nieuwe motor', 'Omdat een herwikkelde motor een hoger rendement heeft dan een nieuwe', 'Omdat anders de haast beslist en wat op de plank ligt wint'],
+          answer: 'Omdat anders de haast beslist en wat op de plank ligt wint',
           why: 'Zonder bestand en beleid wordt elke storing in haast beslist: het antwoord is wat op de plank ligt of het snelst te repareren is, niet wat over de levensduur het goedkoopst is.',
         },
         {
@@ -1198,7 +1198,7 @@ export default {
           why: 'Een oververhit blikpakket krijgt hogere verliezen; de motor draait dan de rest van zijn leven minder zuinig.',
         },
         {
-          q: 'Een grote ventilatormotor met veel draaiuren is doorgebrand en herwikkelen kost bijna de helft van een nieuwe IE4-motor. Wat weeg je volgens een goed beleid mee?',
+          q: 'Een grote ventilatormotor die veel uren draait is doorgebrand. Herwikkelen kost bijna de helft van een nieuwe, zuinige IE4-motor. Wat hoort volgens goed motorbeleid in de afweging?',
           options: ['De reparatieprijs: die ligt onder de nieuwprijs, dus herwikkelen wint', 'Wat het energieverlies na herwikkelen kost bij zoveel draaiuren', 'Welke leverancier de motor het eerst kan leveren, wat het verbruik ook is', 'Het merk van de oude motor, want een ander merk past niet op de fundering'],
           answer: 'Wat het energieverlies na herwikkelen kost bij zoveel draaiuren',
           why: 'Herwikkelen is alleen goedkoop als de reparatie ruim onder de nieuwprijs blijft én het energieverlies klein is. Bij veel draaiuren verdient de zuinigere motor zichzelf vaak terug.',
@@ -1343,7 +1343,7 @@ export default {
           why: 'Een motor die direct op het net start, zet zijn hele aanloopkoppel in één keer op de aandrijving, dus iedere start is een klap. De motor schiet niet door: de rotor blijft net onder het toerental van het veld. Slip is een toerentalverschil in de motor, en het aanloopkoppel is hoog, niet laag.',
         },
         {
-          q: 'Met welk apparaat kun je een motor continu op een ander toerental laten draaien?',
+          q: 'Welk apparaat gebruik je om een motor langdurig op een zelfgekozen, ander toerental te laten draaien?',
           options: ['Een magneetschakelaar met thermisch relais', 'Een softstarter met een lange aanloop', 'Een frequentieregelaar', 'Een ster-driehoekschakeling met tijdrelais'],
           answer: 'Een frequentieregelaar',
           why: 'Alleen een frequentieregelaar verandert de voedingsfrequentie, en die bepaalt het toerental.',
@@ -1492,7 +1492,7 @@ export default {
       said: 'Wat engineers zeggen: “Die ventilator hangt de halve dag op een klep. Zet er een regelaar op en haal die klep eruit. Op de transportband bespaar je er niks mee.”',
       recall: [
         {
-          q: 'Een ventilator gaat van vol toerental naar 60% toerental. Wat gebeurt er ongeveer met zijn vermogen volgens de affiniteitswetten?',
+          q: 'Een ventilator gaat van vol toerental naar 60% toerental. Wat gebeurt er volgens de vuistregels voor ventilatoren (de affiniteitswetten) ongeveer met zijn vermogen?',
           hint: 'Minder toerental betekent tegelijk minder debiet en minder druk. Wat doet dat met het vermogen, dat van beide afhangt?',
           options: ['Het daalt tot 60%, evenredig met het toerental', 'Het daalt tot ongeveer 36%, met het kwadraat van het toerental', 'Het daalt tot ongeveer 22%, met de derde macht van het toerental', 'Het blijft gelijk, het debiet daalt wel'],
           answer: 'Het daalt tot ongeveer 22%, met de derde macht van het toerental',
@@ -1646,14 +1646,14 @@ export default {
       said: 'Wat elektriciens zeggen: “We zitten nu al op zeven procent THD op de hoofdverdeler. Nog een lijn met zespulsregelaars en we gaan erover. Die moeten een active front end hebben.”',
       recall: [
         {
-          q: 'Een zespulsregelaar met smoorspoel heeft een stroom-THD van zo’n 40%. Wat betekent dat voor de stroom die hij uit het net trekt?',
+          q: 'Een veelgebruikte frequentieregelaar (zes pulsen, met smoorspoel) trekt een vervormde stroom. De maat daarvoor heet stroom-THD en is hier zo’n 40%. Wat betekent dat voor de stroom uit het net?',
           hint: 'Een THD vergelijkt een deel van de stroom met een ander deel. Welke twee, en wat zou een schone golf scoren?',
           options: ['De stroom is glad en bijna sinusvormig, want 40% is een laag getal', 'De harmonische stroom is ruwweg 40% van de stroom op 50 Hz: een gepulste golf', 'De regelaar verliest 40% van zijn opgenomen vermogen als warmte', 'De arbeidsfactor van de regelaar is 0,40, dus de stroom doet 40% nuttig werk'],
           answer: 'De harmonische stroom is ruwweg 40% van de stroom op 50 Hz: een gepulste golf',
           why: 'THD is het harmonische deel als percentage van de stroom op 50 Hz. Zo’n 40% betekent een sterk vervormde, gepulste stroom, zoals een zespulsgelijkrichter die trekt.',
         },
         {
-          q: 'Een fabriek met veel regelaars wil weten of ze aan IEEE 519 voldoet. Waar moet de harmonische vervorming dan worden beoordeeld?',
+          q: 'IEEE 519 stelt grenzen aan harmonischen, de vervorming van stroom en spanning. Een fabriek met veel regelaars wil weten of ze voldoet. Waar moet de vervorming dan worden beoordeeld?',
           options: ['Op de ingangsklemmen van een afzonderlijke frequentieregelaar', 'Waar de fabriek op het net van de netbeheerder aansluit', 'Op de klemmen van een afzonderlijke motor', 'Binnen in de tussenkring van een regelaar'],
           answer: 'Waar de fabriek op het net van de netbeheerder aansluit',
           why: 'IEEE 519 legt grenzen op het point of common coupling, waar andere klanten er last van kunnen krijgen, niet bij een regelaar of motor.',
@@ -1804,7 +1804,7 @@ export default {
       said: 'Wat engineers zeggen: “Heavy duty op een ventilator? Dat is gewoon een grotere regelaar voor niks. Steek dat geld in terugleveren op de takel en een uitgangsfilter op die lange kabel.”',
       recall: [
         {
-          q: 'Een machinebouwer bouwt STO (safe torque off) in een veiligheidsfunctie van de regelaar. Wat doet STO met de regelaar?',
+          q: 'STO (safe torque off) is een veiligheidsfunctie in een frequentieregelaar. Wat doet de regelaar als een machinebouwer STO aanspreekt?',
           hint: 'Vraag je af wat een regelaar met zijn eigen elektronica kan veranderen, zonder extra schakelaar of rem.',
           options: ['Hij scheidt de motor zodat het werk kan beginnen', 'Hij remt de motor af met vol koppel', 'Hij ontlaadt de condensatoren in de tussenkring', 'Hij schakelt het vermogen af dat koppel maakt'],
           answer: 'Hij schakelt het vermogen af dat koppel maakt',
@@ -1817,19 +1817,19 @@ export default {
           why: 'Waar vaak en veel wordt geremd, zoals bij takels en kranen, loont terugleveren. Een remweerstand is prima voor een ventilator die één keer per dag uitloopt.',
         },
         {
-          q: 'Een machinebouwer kiest elke regelaar voor heavy duty op 150%, ook die van de koelwaterpompen. Wat vraag je?',
+          q: 'Een machinebouwer kiest elke frequentieregelaar ‘heavy duty’, geschikt voor 150% overbelasting, ook die van de koelwaterpompen. Wat vraag je?',
           options: ['Of de pompen met normal duty toe kunnen', 'Of de regelaars ook op 60 Hz kunnen draaien', 'Of de pompmotoren IE5 kunnen worden', 'Of de kabels naar de regelaars dik genoeg zijn'],
           answer: 'Of de pompen met normal duty toe kunnen',
           why: 'Pompen starten licht en worden zelden overbelast, dus normal duty volstaat; heavy duty betekent een grotere, duurdere regelaar.',
         },
         {
-          q: 'Een leverancier noemt voor zijn regelaar alleen het rendement bij vollast. Waarom is dat te weinig volgens de rendementsklassen van IEC 61800-9-2?',
+          q: 'IEC 61800-9-2 is de norm met rendementsklassen voor frequentieregelaars. Een leverancier noemt alleen het rendement bij vollast. Waarom is dat volgens die norm te weinig?',
           options: ['De machine werkt zelden op vollast; de verliezen op de echte werkpunten tellen', 'Het rendement bij vollast is bij regelaars van verschillende merken gelijk, dus het zegt niets', 'Een regelaar heeft bij vollast geen verlies, dus de waarde is nul', 'IEC 61800-9-2 kent een rendement voor de motor en regelaar samen, niet voor de regelaar'],
           answer: 'De machine werkt zelden op vollast; de verliezen op de echte werkpunten tellen',
           why: 'De norm vraagt verliezen op de werkpunten die de machine echt ziet. Een regelaar die veel op deellast draait, heeft daar een heel ander rendement dan bij vollast.',
         },
         {
-          q: 'Koppel elke EMC-categorie aan waar de regelaar mag worden gebruikt.',
+          q: 'Een frequentieregelaar kan elektrische storing geven bij andere apparaten (EMC). De norm deelt regelaars daarom in categorieën in. Waar mag elke categorie worden gebruikt?',
           kind: 'match',
           pairs: [
             ['C1', 'In woningen'],
@@ -1842,7 +1842,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een monteur moet na een STO-stop aan de motor werken. Welke stappen horen daarbij? Kies alle juiste antwoorden.',
+          q: 'Een machine is stilgezet met STO (safe torque off), zodat de regelaar geen koppel meer maakt. Nu moet een monteur aan de motor werken. Welke stappen horen daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['De regelaar vergrendelen en spanningsloosheid vaststellen', 'De STO-stop als scheiding beschouwen', 'Wachten tot de tussenkring is ontladen, volgens het label', 'Beginnen zodra de motor stilstaat', 'Onthouden dat de regelaar zelf onder spanning blijft'],
           answers: ['De regelaar vergrendelen en spanningsloosheid vaststellen', 'Wachten tot de tussenkring is ontladen, volgens het label', 'Onthouden dat de regelaar zelf onder spanning blijft'],
@@ -1968,7 +1968,7 @@ export default {
           why: 'Als niets lucht gebruikt, is wat de compressor nog levert gelijk aan wat weglekt. Hoe vaker hij in last draait, hoe groter de lekkage.',
         },
         {
-          q: 'De netdruk gaat omlaag van 8 naar 6 bar. Wat gebeurt er ruwweg met de compressorenergie?',
+          q: 'In het persluchtnet van een fabriek gaat de druk omlaag van 8 naar 6 bar. Wat gebeurt er ruwweg met de energie van de compressor?',
           hint: 'Bedenk welke kant het werk van de compressor op gaat, en wat een gaatje in de leiding doet bij lagere druk.',
           options: ['Het daalt met zo’n 14%, en de lekken worden ook kleiner', 'Het blijft gelijk, want de compressor levert hetzelfde volume', 'Het stijgt, want de compressor moet langer draaien', 'Het daalt een paar procent, maar de lekken blijven even groot'],
           answer: 'Het daalt met zo’n 14%, en de lekken worden ook kleiner',
@@ -1982,9 +1982,9 @@ export default {
           why: 'Een ultrasone detector hoort het sissen van lucht die uit een lek ontsnapt, ook in een lawaaiige hal. Daarna label je elk lek en repareer je het.',
         },
         {
-          q: 'Eén machine heeft 7,5 bar nodig; al het andere werkt op 6 bar. Het net draait op 8 bar. Wat is de beste aanpak?',
-          options: ['Het hele net voor de zekerheid op 8 bar houden', 'Die machine lokaal boosten, de rest verlagen', 'Het net op 7,5 bar zetten, wat die machine vraagt', 'Een tweede compressor zodat 8 bar blijft'],
-          answer: 'Die machine lokaal boosten, de rest verlagen',
+          q: 'Een persluchtnet draait op 8 bar. Eén machine heeft 7,5 bar nodig, al het andere 6 bar. Wat is de beste aanpak?',
+          options: ['Het hele net voor de zekerheid op 8 bar houden', 'Bij die machine de druk opvoeren, de rest verlagen', 'Het net op 7,5 bar zetten, wat die machine vraagt', 'Een tweede compressor zodat 8 bar blijft'],
+          answer: 'Bij die machine de druk opvoeren, de rest verlagen',
           why: 'Een booster of dikkere aanvoerleiding voor die ene machine laat het net zakken; één veeleisende gebruiker hoort niet de druk, en de energiekosten, van de hele fabriek te bepalen.',
         },
         {
@@ -2290,25 +2290,25 @@ export default {
       said: 'Wat engineers zeggen: “Tien kilowatt per kuub. De halve ruimte draait in nullast. Lekken eruit, dan één toerengeregelde als bijregelaar en een masterregeling.”',
       recall: [
         {
-          q: 'Een compressorruimte meet als geheel 12 kW per m³/min, terwijl een goede schroefcompressor op 7 bar 6 tot 7 nodig heeft. Wat is de meest waarschijnlijke oorzaak van het gat?',
+          q: 'Specifiek vermogen is de kW die nodig is om 1 m³ perslucht per minuut te maken. Een compressorruimte als geheel meet 12, een goede schroefcompressor op 7 bar haalt 6 tot 7. Wat is de waarschijnlijkste oorzaak van het gat?',
           options: ['Nullast, lekken en een slechte regeling kosten veel vermogen', 'Schroefcompressoren halen als hele ruimte nu eenmaal zo’n 12', 'De stroomprijs in de compressorruimte is hoog', 'Het kW per m³/min van een ruimte is niet te vergelijken met dat van een compressor'],
           answer: 'Nullast, lekken en een slechte regeling kosten veel vermogen',
           why: 'Een hele ruimte zit vaak flink boven de waarde van de compressor zelf. Het verschil zit in nullast, lekken, druk en regeling; de stroomprijs speelt geen rol in kW per m³/min.',
         },
         {
-          q: 'Een fabriek laat ’s nachts een vasttoerige compressor in nullast draaien op een rustig terrein. Wat trekt hij in die tijd?',
+          q: 'Een compressor met vast toerental draait ’s nachts in nullast door, terwijl er nauwelijks lucht wordt gevraagd. Wat trekt hij in die tijd?',
           options: ['Vrijwel niets, want de compressor perst geen lucht samen', 'Ongeveer zijn volle vollastvermogen', 'Zo’n kwart tot een derde van vollast', 'Zo’n 5% van zijn vollastvermogen'],
           answer: 'Zo’n kwart tot een derde van vollast',
           why: 'In nullast drijft hij nog steeds motor en compressorelement aan: ruwweg 25 tot 35% van het vollastvermogen.',
         },
         {
-          q: 'Eén verpakkingsmachine heeft heel droge lucht nodig. Een engineer stelt een adsorptiedroger met −40 °C dauwpunt voor de hele fabriek voor. Wat vraag je eerst?',
+          q: 'Een verpakkingsmachine heeft heel droge lucht nodig. Een engineer stelt voor de hele fabriek een adsorptiedroger voor met −40 °C dauwpunt (hoe lager, hoe droger). Wat vraag je eerst?',
           options: ['Hoeveel lucht zo’n droger voor zichzelf gebruikt', 'Of de droger buiten kan worden geplaatst', 'Of een koeldroger ook −40 °C dauwpunt haalt', 'Welke gebruikers echt zo droog nodig hebben'],
           answer: 'Welke gebruikers echt zo droog nodig hebben',
           why: 'Een adsorptiedroger gebruikt een deel van de lucht om te regenereren; alles drogen voor één gebruiker verspilt energie. Een lokale droger kan volstaan. Een koeldroger komt niet verder dan zo’n +3 °C.',
         },
         {
-          q: 'Systeem A levert lucht tegen 6 kW per m³/min, systeem B tegen 9. De stroomprijs is gelijk. Wat klopt?',
+          q: 'Systeem A heeft 6 kW nodig om 1 m³ perslucht per minuut te maken, systeem B 9 kW. De stroomprijs is gelijk. Wat klopt?',
           options: ['Systeem B kost per m³ lucht ongeveer 9% meer', 'Systeem B kost per m³ lucht ongeveer de helft meer', 'Beide kosten evenveel, ze leveren dezelfde lucht', 'Systeem A kost meer, want het is zuiniger gebouwd'],
           answer: 'Systeem B kost per m³ lucht ongeveer de helft meer',
           why: 'De kosten per m³ volgen het specifiek vermogen: 9 / 6 = 1,5, dus de helft meer voor dezelfde lucht.',
@@ -2481,10 +2481,10 @@ export default {
           why: 'ISO 4413 en 4414 geven de regels voor vloeistof- en luchtaandrijvingen; machinebouwers gebruiken ze voor de EU-machineregels.',
         },
         {
-          q: 'Welke uitspraken over het afsluit- en ontluchtingsventiel en het softstartventiel kloppen? Kies alle juiste antwoorden.',
+          q: 'Op de luchttoevoer van een pneumatische machine zitten een afsluit- en ontluchtingsventiel en een softstartventiel. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het softstartventiel bouwt de druk meteen volledig op', 'Het afsluit- en ontluchtingsventiel is vergrendelbaar', 'Het laat de lucht achter het ventiel ontsnappen', 'Het softstartventiel beschermt de luchtdroger', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
-          answers: ['Het afsluit- en ontluchtingsventiel is vergrendelbaar', 'Het laat de lucht achter het ventiel ontsnappen', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
+          options: ['Het softstartventiel bouwt de druk meteen volledig op', 'Het afsluit- en ontluchtingsventiel is vergrendelbaar', 'Het ontluchtingsventiel laat de lucht erachter ontsnappen', 'Het softstartventiel beschermt de luchtdroger', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
+          answers: ['Het afsluit- en ontluchtingsventiel is vergrendelbaar', 'Het ontluchtingsventiel laat de lucht erachter ontsnappen', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
           why: 'Het ventiel sluit de toevoer af en laat de lucht erachter ontsnappen. Na de stop bouwt het softstartventiel de druk langzaam op, zodat verschoven cilinders niet klappen.',
         },
       ],
