@@ -424,7 +424,7 @@ await step('start screen: the next lesson on its painting, one button, the subje
   await p5.waitForFunction(() => (JSON.parse(localStorage.getItem('spraakwater:v1')).ui.drillGroups || []).includes('basics'), null, { timeout: 3000 });
   for (const g of ['Basis', 'Structuur', 'Gesprek en luisteren', 'Onder druk']) await p5.locator('.group-name', { hasText: g }).waitFor();
   await p5.locator('.group-basics .drill-minute').waitFor();
-  await onePrimary(p5, 'speaking home with a drill group open');
+  await noPrimary(p5, 'speaking home with a drill group open');
   await shot5('82-more-practice');
   await p5.reload();
   await p5.locator('details.practice-fold[open] details.group-basics[open]').waitFor();
@@ -487,10 +487,11 @@ await step('speaking home: one next round on top, quests and practice collapsed,
   const snap = async (n) => { await pg.screenshot({ path: `${out}/${n}.png`, fullPage: true, animations: 'disabled' }); };
   await pg.goto(BASE);
   await pg.locator('.today-card .today-go').waitFor();
-  // The next round is the first card and the only filled button.
-  const first = await pg.evaluate(() => document.querySelector('.speak-home .band .card, .speak-home .band .btn').className);
-  if (!/today-card/.test(first)) throw new Error(`first card is not the next round: ${first}`);
-  await onePrimary(pg, 'speaking home, folds closed');
+  // The next round is the strip on top, above the module cards and the bands.
+  const top = await pg.evaluate(() => [...document.querySelector('.speak-home').children].map((e) => e.className));
+  const at = (re) => top.findIndex((c) => re.test(c));
+  if (!(at(/today-card/) >= 0 && at(/today-card/) < at(/theme-stage/) && at(/today-card/) < at(/^bands/))) throw new Error(`the next round is not on top: ${top.join(' | ')}`);
+  await noPrimary(pg, 'speaking home, folds closed');
   if (await pg.locator('details.speak-fold[open]').count()) throw new Error('quests and practice should start closed');
   // Closed, each fold says what is inside in one line.
   const q = (await pg.locator('details.quest-card > summary').innerText()).replace(/\s+/g, ' ');
@@ -524,7 +525,7 @@ await step('speaking home: one next round on top, quests and practice collapsed,
   await pg.keyboard.press('Enter');
   await pg.locator('.quest-card .quest').first().waitFor({ state: 'visible' });
   await pg.waitForFunction(() => (JSON.parse(localStorage.getItem('spraakwater:v1')).ui.speakOpen || []).includes('quests'), null, { timeout: 3000 });
-  await onePrimary(pg, 'speaking home, quests open');
+  await noPrimary(pg, 'speaking home, quests open');
   await pg.reload();
   await pg.locator('details.quest-card[open]').waitFor();
   if (await pg.locator('details.practice-fold[open]').count()) throw new Error('practice should still be closed');
@@ -535,7 +536,7 @@ await step('speaking home: one next round on top, quests and practice collapsed,
   await pg.locator('details.practice-fold[open]').waitFor();
   const ui = await pg.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).ui.speakOpen);
   if (ui.join() !== 'quests,practice') throw new Error(`speakOpen: ${ui}`);
-  await onePrimary(pg, 'speaking home, quests and practice open');
+  await noPrimary(pg, 'speaking home, quests and practice open');
   const wide = await pg.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   if (wide) throw new Error('horizontal scroll with the folds open');
   await snap('speak-home-open');
@@ -559,10 +560,10 @@ await step('one filled button per screen: speaking home, course home, every less
   // Later steps expect untouched course progress: put it back afterwards.
   const saved = await page.evaluate(() => localStorage.getItem('spraakwater:v1'));
   await page.locator('.btn-hero').waitFor();
-  await onePrimary(page, 'speaking home');
+  await noPrimary(page, 'speaking home'); // cards and the strip: nothing filled (24 Dec)
   await page.locator('.subject-tab', { hasText: 'Engineering' }).click();
   await page.locator('.course-today .today-go').waitFor();
-  await onePrimary(page, 'course home');
+  await noPrimary(page, 'course home');
   await page.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.flow' }));
   await page.locator('.module-screen .module-next').waitFor();
   await noPrimary(page, 'module screen');
@@ -1865,7 +1866,7 @@ await step('boss card shows on a Friday', async () => {
   await p2.goto(BASE);
   await p2.locator('.boss-card').waitFor({ timeout: 5000 });
   // The next round stays the only filled button: the boss card is outlined like the lesson card, in both themes.
-  await onePrimary(p2, 'speaking home with the boss card');
+  await noPrimary(p2, 'speaking home with the boss card');
   for (const theme of ['light', 'dark']) {
     await p2.evaluate((th) => window.__app.updateSettings({ theme: th }), theme);
     await p2.locator('.boss-card').waitFor();
@@ -1928,7 +1929,7 @@ await step('4-week programme: start plays the baseline, Today shows the week, st
   const prog = await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).programme);
   if (!prog || !prog.baseline || !prog.baseline.promptId) throw new Error('baseline not stored');
   await page.goto(BASE);
-  await page.locator('.today-label', { hasText: 'Week 1 van 4' }).waitFor();
+  await page.locator('.today-card .strip-kicker', { hasText: 'Week 1 van 4' }).waitFor();
   await page.locator('.programme-card', { hasText: 'helderheid en structuur' }).scrollIntoViewIfNeeded();
   await shot('25c-programme-on');
   await page.getByRole('button', { name: 'Stop het programma' }).click();
@@ -3209,7 +3210,7 @@ await step('layout: each home at 390 px in light and dark, one primary, bands, t
   for (const sub of ['start', 'speak', 'eng', 'pm']) {
     const redraw = async () => { await p.evaluate((x) => window.__app.setSubject(x), sub); await p.locator(ready[sub]).first().waitFor(); };
     await redraw();
-    const filled = sub === 'eng' || sub === 'pm' ? noPrimary : onePrimary; // a subject page is cards: nothing filled
+    const filled = sub === 'start' ? onePrimary : noPrimary; // a subject page is cards: nothing filled
     await filled(p, `${sub} home`);
     const wide = await p.evaluate(() => document.documentElement.scrollWidth > 390);
     if (wide) throw new Error(`${sub} home scrolls sideways at 390 px`);
@@ -3917,7 +3918,7 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   await p.locator('.speak-home .guide-greeting .goal-line').waitFor();
   if (await p.locator('.speak-home .guide-say, .speak-home [data-line="intro"]').count()) throw new Error('speaking home: a bubble or an introduction');
   await p.evaluate(() => { const a = window.__app; a.setState({ ...a.state, xpDays: {} }); a.go('home'); });
-  await onePrimary(p, 'speaking home with Andon');
+  await noPrimary(p, 'speaking home with Andon');
   await both('andon-home');
   // Projects home: no Ken either; with the daily goal half done the XP left is a small line at the bottom.
   await p.locator('.subject-tab', { hasText: 'Projecten' }).click();
