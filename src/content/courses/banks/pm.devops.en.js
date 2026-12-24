@@ -143,7 +143,6 @@ export default {
       topic: 'pipeline',
       level: 4,
       source: { lesson: 'pm.devops.cdflow', quote: 'Continuous delivery: every version that comes through the pipeline can go live at any moment, but a person chooses when.' },
-      kind: 'best',
       q: 'A bank wants a pipeline for its payment app. The compliance manager objects: “Every change in production must be approved by a second person, so a pipeline that puts everything live automatically is out of the question.” What is the best reply?',
       options: [
         'You are right: a pipeline suits teams that put their changes live without a human step, so the bank should stay with manual work',
@@ -152,7 +151,6 @@ export default {
         'Let the pipeline put the change live automatically and have the second person check the log afterwards',
       ],
       answer: 'The pipeline need not go live automatically: the tested version waits, and the second person approves before it goes live',
-      close: 'Let the pipeline put the change live automatically and have the second person check the log afterwards',
       why: 'In continuous delivery every version from the pipeline waits ready and tested, and a person chooses when it goes live. Approval by a second person fits that well, and the pipeline records the tests as evidence. Only continuous deployment goes live automatically. Approving before the build without tests, or only checking afterwards, removes the control instead.',
     },
     {
@@ -239,7 +237,6 @@ export default {
       topic: 'dora',
       level: 2,
       source: { lesson: 'pm.devops.measure', quote: 'Instability: change fail rate and rework rate, how well the deployments go.' },
-      kind: 'best',
       q: 'Over a quarter a team’s deployment frequency rises from 8 to 20 a month and its lead time falls from 6 to 2 days. The change fail rate stays at 5%, but the rework rate rises from 4% to 14%. Which reading is best?',
       options: [
         'The fail rate stayed the same, so stability has not changed and the improvement can simply be reported to the board',
@@ -248,7 +245,6 @@ export default {
         'Speed is what counts for the business, and more rework is a normal price for delivering more often',
       ],
       answer: 'Throughput improved, instability worsened: the gain is not clean, so find out what the unplanned deployments fixed',
-      close: 'Speed is what counts for the business, and more rework is a normal price for delivering more often',
       why: 'Deployment frequency and lead time (throughput) improved, but the rework rate, which belongs to instability, rose sharply while the fail rate stayed flat. The gain is not clean: look at what the extra unplanned deployments repaired. Reading only the fail rate hides this, and more rework is not a normal price.',
     },
     {
@@ -272,7 +268,6 @@ export default {
       topic: 'dora',
       level: 3,
       source: { lesson: 'pm.devops.benchmark', quote: 'A team can deliver fast and still have a service that keeps stalling.' },
-      kind: 'best',
       q: 'A webshop team deploys ten times a day with lead times under an hour, yet the shop is down for a few minutes twice a week at peak times. Which reading is best against DORA?',
       options: [
         'The outages show that deploying ten times a day is too often for this shop, so the team should halve the frequency',
@@ -281,7 +276,6 @@ export default {
         'Delivery and reliability differ: look at availability and speed of the service next to the delivery metrics',
       ],
       answer: 'Delivery and reliability differ: look at availability and speed of the service next to the delivery metrics',
-      close: 'The outages show that deploying ten times a day is too often for this shop, so the team should halve the frequency',
       why: 'DORA treats reliability, whether a service does what users expect, as an operational measure next to the delivery metrics. A team can deliver fast and still run an unreliable service, so both need to be looked at. Nothing in the figures shows that deploying less often would remove the outages.',
     },
     {
@@ -289,7 +283,6 @@ export default {
       topic: 'dora',
       level: 4,
       source: { lesson: 'pm.devops.metricsuse', quote: 'So the question after a measurement is not “how do we push this number up?” but “which capability is holding us back?”.' },
-      kind: 'best',
       q: 'The team of an airport baggage system measures a low deployment frequency and long lead times. Its tests take three hours, and every change touches code shared by all parts of the system. Which investment addresses the cause best?',
       options: [
         'Make the tests fast and split the code so that parts can be changed independently of each other',
@@ -298,7 +291,6 @@ export default {
         'Ask the developers to work longer hours in the weeks before a release',
       ],
       answer: 'Make the tests fast and split the code so that parts can be changed independently of each other',
-      close: 'Set a target of twenty deployments a month and report progress weekly in the management meeting',
       why: 'DORA numbers are outcomes. They improve through capabilities such as test automation and a loosely coupled architecture, and the slow tests and shared code are the visible causes here. A target only pushes the number, a release manager speeds up one step while the chain stays slow, and longer hours treat the symptom.',
     },
     {
@@ -410,7 +402,6 @@ export default {
       topic: 'release',
       level: 2,
       source: { lesson: 'pm.devops.flags', quote: 'That is why temporary flags should get an end date.' },
-      kind: 'best',
       q: 'A team has 14 release flags. Nine of them belong to features that have been on for everybody for months. Which action is best?',
       options: [
         'Move the fourteen flags into one configuration file, so they are easier to find',
@@ -419,7 +410,6 @@ export default {
         'Remove those nine flags and the old code paths, and give new flags an end date at creation',
       ],
       answer: 'Remove those nine flags and the old code paths, and give new flags an end date at creation',
-      close: 'Keep the nine flags, because they may serve as emergency buttons for the features later on',
       why: 'Every flag is an extra path in the code, and the combinations grow quickly, so a release flag that has done its job should go. Flags meant as emergency buttons are ops flags, which are chosen on purpose and are not simply the old release flags. Moving them to a file changes nothing, and testing all combinations is not practical.',
     },
     {
@@ -427,7 +417,6 @@ export default {
       topic: 'release',
       level: 3,
       source: { lesson: 'pm.devops.strategies', quote: 'In a rolling update you replace the servers one by one, or in small groups.' },
-      kind: 'best',
       q: 'A hospital’s imaging software runs on two servers behind a router, round the clock. There is no budget for a third server, and there are too few users for a useful percentage split. Which way to put an update live is best?',
       options: [
         'Send five percent of the users to the new version and judge the result after an hour',
@@ -436,7 +425,6 @@ export default {
         'Update both servers at the same moment during the quietest hour of the night',
       ],
       answer: 'Update one server, route work to it, watch it for a while, then update the other',
-      close: 'Build a full duplicate of the two servers and switch the whole group of users over in one go',
       why: 'A rolling update needs no extra hardware, and the blast radius is one server at a time while the other keeps serving. Blue-green needs a full second environment, which the budget does not allow. A canary split needs enough users to see a difference, and updating both at once puts the whole service at risk.',
     },
     {
@@ -575,7 +563,6 @@ export default {
       topic: 'itsm',
       level: 2,
       source: { lesson: 'pm.devops.sla', quote: 'All numbers meet the agreement, but the users are unhappy, because the SLA measures the wrong thing.' },
-      kind: 'best',
       q: 'An SLA reports that 100 percent of tickets get a response within 15 minutes. The responses are automatic mails saying “we received your ticket”, and the plant users are still unhappy. Which change to the SLA is best?',
       options: [
         'Shorten the response time from 15 to 5 minutes, so that users hear back sooner than now',
@@ -584,7 +571,6 @@ export default {
         'Replace the response time by the number of tickets that are closed per week',
       ],
       answer: 'Define response as a person starting on the ticket, with a resolution time per priority',
-      close: 'Shorten the response time from 15 to 5 minutes, so that users hear back sooner than now',
       why: 'This SLA is green while the users are unhappy because it measures what is easy to measure. A real response is a person starting on the outage, and the resolution time says when the line runs again. A shorter automatic response does not change what the floor notices, and tickets closed per week says nothing about speed.',
     },
     {
@@ -592,7 +578,6 @@ export default {
       topic: 'itsm',
       level: 3,
       source: { lesson: 'pm.devops.postmortem', quote: 'The core is that the discussion is blameless: you look for what in the system made the mistake possible, not for who made it.' },
-      kind: 'best',
       q: 'In a post-mortem the timeline shows that an operator ran the wrong script. Two scripts have nearly the same name, and the confirmation screen does not show which production line the script will act on. Which action is best?',
       options: [
         'Send the operator on a refresher course on the use of the scripts and on the lines',
@@ -601,7 +586,6 @@ export default {
         'Withdraw the operator’s right to run scripts until the next review has taken place',
       ],
       answer: 'Rename the scripts to differ clearly and let the confirmation name the target line',
-      close: 'Send the operator on a refresher course on the use of the scripts and on the lines',
       why: 'A blameless review asks what in the system made the mistake possible. Similar names and a confirmation that hides the target are system causes that can be removed. Training or withdrawing rights points at the person, and a second watcher adds a manual step without removing the cause.',
     },
     {

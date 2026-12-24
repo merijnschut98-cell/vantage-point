@@ -104,7 +104,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A grid operator wants 92% of orders on time and has five projects running. Which belong in a programme for this goal? Select all that apply.',
+          q: 'A factory wants 92% of orders on time at the customer; now it is 82%. Five projects are running. Which belong in a programme for this goal? Select all that apply.',
           kind: 'all',
           options: ['A new process that has materials ready for production in time', 'A change in the planning tool, so orders show up earlier', 'A project that lowers the energy use of the presses', 'A change in how sales promise delivery dates, so promises match what planning can deliver', 'A new leave system for the planners'],
           answers: ['A new process that has materials ready for production in time', 'A change in the planning tool, so orders show up earlier', 'A change in how sales promise delivery dates, so promises match what planning can deliver'],
@@ -1573,7 +1573,7 @@ export default {
           q: 'You are writing a paper for the board that may only be one page. What goes at the top?',
           options: ['The background of the project', 'The decision you need', 'Your method and approach', 'A summary of the progress so far'],
           answer: 'The decision you need',
-          why: 'Readers stop after the first paragraph; it must contain the ask.',
+          why: 'Readers stop after the first paragraph; it must contain the ask. An ask that waits until page three has not been made yet.',
         },
         {
           q: 'A colleague is unhappy: the board started asking questions a few minutes in, and she never finished her slides. What do you advise for next time?',

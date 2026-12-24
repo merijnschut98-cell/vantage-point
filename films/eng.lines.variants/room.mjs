@@ -11,9 +11,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { defineFilm, auditReport, resolveFilm, allLessons } from '../_kit/build-film.mjs';
 import { beatStarts, wordsOf, minSceneDur } from '../_kit/timeline.mjs';
+import { anatomySkill } from '../../scripts/anatomy-skill.mjs';
 
-const SKILL = process.env.ANATOMY_SKILL
-  ?? '/root/.claude/skills/synced/59baa0b0-2d6e-4f06-b18f-f0d55a7a3cd1_1e0d6f08-7fe3-4a9a-a188-69ec2a55ed01/anatomy';
+const SKILL = anatomySkill();
 export const k = await import(pathToFileURL(join(SKILL, 'kit/iso-kit.mjs')).href);
 const G = await import(pathToFileURL(join(SKILL, 'kit/lathe.mjs')).href);
 export const { kitScript } = await import(pathToFileURL(join(SKILL, 'scripts/inline-kit.mjs')).href);

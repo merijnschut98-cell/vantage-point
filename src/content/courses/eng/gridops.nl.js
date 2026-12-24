@@ -556,7 +556,7 @@ export default {
             kind: 'faded',
             text: 'Een regio van Stedin heeft 1.320 aansluitorders in de werkvoorraad en maakt er 60 per week af. Er komen 70 per week binnen. Het verkoopteam belooft nieuwe klanten 18 weken.\n\nDe leverbetrouwbaarheid is gezakt naar 40%, en een kwart van de telefoontjes gaat over “waar blijft mijn aansluiting?”.',
             ask: 'Wat zou jij nu doen?',
-            reveal: 'De doorlooptijd is nu 22 weken, dus 18 weken beloven is een belofte die je bijna nooit haalt. En de voorraad groeit met 10 orders per week: over een kwartaal is hij 1.450, en dan is de doorlooptijd zo’n 24 weken.\n\nStap één: beloof op gemeten doorlooptijd, en laat de klant de status zien. Dat haalt faalvraag weg en geeft tijd terug. Stap twee: vergroot de doorstroom waar de bottleneck zit, of het nu werkvoorbereiding of ploegen zijn. Stap drie: start niet meer orders dan je afmaakt.',
+            reveal: 'De doorlooptijd is nu 22 weken, dus 18 weken beloven is een belofte die je meestal niet haalt. En de voorraad groeit met 10 orders per week: over een kwartaal is hij 1.450, en dan is de doorlooptijd zo’n 24 weken.\n\nStap één: beloof op gemeten doorlooptijd, en laat de klant de status zien. Dat haalt faalvraag weg en geeft tijd terug. Stap twee: vergroot de doorstroom waar de bottleneck zit, of het nu werkvoorbereiding of ploegen zijn. Stap drie: start niet meer orders dan je afmaakt.',
           },
           ask: ['r5'],
         },
@@ -1391,7 +1391,7 @@ export default {
           q: 'Hoe hoort een netbeheerder meestal van een storing op het laagspanningsnet in een straat?',
           options: ['Via SCADA, dat de LS-kabels in elke straat continu meet', 'Via klanten die bellen en steeds vaker slimme meters en sensoren', 'Via de beveiliging in het onderstation, die de straat bewaakt', 'Via een ploeg die de wijk dagelijks controleert'],
           answer: 'Via klanten die bellen en steeds vaker slimme meters en sensoren',
-          why: 'Het LS-net wordt nauwelijks gemeten. Vaak komt de melding van klanten die bellen, en steeds vaker van slimme meters en sensoren in netstations.',
+          why: 'Het LS-net wordt nauwelijks gemeten. Vaak komt de melding van klanten die bellen, en steeds vaker van slimme meters en sensoren in netstations. De snelste sensor in een straat is soms iemand die net zijn wifi kwijt is.',
         },
       ],
       practice: [
@@ -1962,7 +1962,7 @@ export default {
           id: 'contract',
           title: 'CSP en capaciteitscontract',
           teach: [
-            'De netbeheerder betaalt het prijsverschil tussen die twee orders, de spread. De meeste bedrijven doen niet zelf mee, maar via een CSP (congestion service provider): een partij die het flexibele vermogen van klanten bundelt en aanbiedt.\n\nHet tweede middel is een contract. Met het capaciteitsbeperkingscontract (CBC) krijgt een klant betaald om onder een afgesproken grens te blijven als de netbeheerder erom vraagt, op vaste momenten of een dag vooraf afgeroepen; het capaciteitssturingscontract (CSC) bouwt daarop voort. Dat is zekerder dan hopen op biedingen.',
+            'De netbeheerder betaalt het prijsverschil tussen die twee orders, de spread. Bieden mag alleen via een erkende CSP (congestion service provider): een partij die het flexibele vermogen van klanten bundelt en aanbiedt.\n\nHet tweede middel is een contract. Met het capaciteitsbeperkingscontract (CBC) krijgt een klant betaald om onder een afgesproken grens te blijven als de netbeheerder erom vraagt, op vaste momenten of een dag vooraf afgeroepen; het capaciteitssturingscontract (CSC) bouwt daarop voort. Dat is zekerder dan hopen op biedingen.',
           ],
           why: [
             'Bij een contract staan hoeveelheid, grens en afroeptijd vooraf vast, en is de vergoeding afgesproken. De netbeheerder hoeft dus niet te hopen dat er op het juiste moment iemand een bod doet.',
@@ -2024,7 +2024,7 @@ export default {
           hint: 'CSP staat voor congestion service provider. Bedenk voor wie zo’n dienstverlener werkt, en wat hij op de markt doet.',
           options: ['Het bundelt het flexibele vermogen van klanten en biedt het aan', 'Het koppelt een order in het gebied aan een order erbuiten', 'Het keurt de biedingen goed namens de toezichthouder ACM', 'Het voorspelt voor de netbeheerder de belasting per station'],
           answer: 'Het bundelt het flexibele vermogen van klanten en biedt het aan',
-          why: 'De meeste bedrijven handelen niet zelf; een CSP doet dat voor ze, ook op GOPACS.',
+          why: 'Voor redispatch is een CSP verplicht: die zet de biedingen van klanten op GOPACS.',
         },
         {
           q: 'Wat is het voordeel van een capaciteitsbeperkingscontract boven alleen redispatch?',

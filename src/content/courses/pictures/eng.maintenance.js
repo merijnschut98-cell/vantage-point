@@ -10,7 +10,7 @@ const PICTURES = {
     kind: 'table',
     head: [L('Strategy', 'Strategie'), L('Use', 'Gebruik')],
     rows: [
-      [L('Reactive maintenance', 'Correctief onderhoud'), L('failure is cheap, safe', 'uitval goedkoop en veilig is')],
+      [L('Corrective maintenance', 'Correctief onderhoud'), L('failure is cheap, safe', 'uitval goedkoop en veilig is')],
       [L('Preventive maintenance', 'Preventief onderhoud'), L('parts that clearly wear out with use', 'onderdelen die duidelijk slijten door gebruik')],
       [L('Condition-based maintenance', 'Toestandsafhankelijk onderhoud'), L('act when it crosses a threshold', 'over een grenswaarde')],
       [L('Predictive maintenance', 'Predictief onderhoud'), L('critical, expensive assets', 'kritische, dure assets')],

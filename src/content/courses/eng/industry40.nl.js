@@ -824,7 +824,7 @@ export default {
       "recall": [
         {
           "q": "Een rapport heeft drie velden per stop nodig, en drie onafhankelijke controles laten elk de meeste records door. Wat verwacht je van de records die door alle drie komen?",
-          "why": "De percentages vermenigvuldigen: 0,96 × 0,94 × 0,90 is zo’n 0,81, lager dan zelfs de 90% van de zwakste controle. Onafhankelijke controles versterken elkaar niet.",
+          "why": "De percentages vermenigvuldigen. Laten drie controles 96%, 94% en 90% door, dan blijft 0,96 × 0,94 × 0,90, zo’n 81%, over: minder dan de 90% van de zwakste. Onafhankelijke controles versterken elkaar niet.",
           "options": [
             "Ongeveer het gemiddelde van de drie percentages",
             "Meer dan een losse controle, omdat de controles elkaar steunen",
@@ -1355,7 +1355,7 @@ export default {
             "Een langer vernieuwschema voor de bestaande rapporten"
           ],
           "answer": "Eén gecertificeerd semantisch model dat de rapporten delen",
-          "why": "Verschillende cijfers komen van verschillende definities. Eén gedeeld model houdt één definitie van OEE, ten koste van wat snelheid bij het bouwen van nieuwe rapporten."
+          "why": "Verschillende cijfers komen van verschillende definities. Eén gedeeld model houdt één definitie van OEE, ten koste van wat snelheid bij het bouwen van nieuwe rapporten. Anders begint elk overleg met de vraag van wie deze OEE eigenlijk is."
         }
       ],
       "practice": [
@@ -2503,7 +2503,7 @@ export default {
             "Het nuttige principe is dat wie data maakt ook de kwaliteit voor anderen bezit",
             "Het kan te zwaar zijn voor één fabriek"
           ],
-          "why": "Data mesh spreidt eigenaarschap over de domeinen die de data maken. Het is het tegenovergestelde van één centraal team, en het volledige idee kan te zwaar zijn voor één fabriek; het principe is wat meeneemt."
+          "why": "Data mesh spreidt eigenaarschap over de domeinen die de data maken. Het is het tegenovergestelde van één centraal team, en het volledige idee kan te zwaar zijn voor één fabriek; het principe is wat je meeneemt."
         },
         {
           "q": "Na een MES-update is er een stopcategorie bijgekomen, en het financiële rapport boekt die stops nu als geplande tijd. Productie en financiën wijzen naar elkaar. Wie beslist wat de categorie betekent?",

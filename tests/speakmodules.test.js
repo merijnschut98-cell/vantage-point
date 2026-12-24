@@ -12,18 +12,18 @@ import { pickableModules, addEvent } from '../src/core/realweek.js';
 
 const SPEAK = ['speak.words', 'speak.voice', 'speak.structure', 'speak.talk', 'speak.pressure'];
 
-test('speak is a course subject with five modules in three tracks, three open', () => {
+test('speak is a course subject with five modules in three tracks', () => {
   assert.ok(SUBJECTS.includes('speak'));
   assert.deepEqual(TRACKS.speak, ['core', 'use', 'pressure']);
   const own = MODULES.filter((m) => m.subject === 'speak');
   assert.deepEqual(own.map((m) => m.id), SPEAK);
-  assert.deepEqual(own.filter((m) => !isComing(m)).map((m) => m.id), ['speak.words', 'speak.voice', 'speak.structure']);
+  assert.deepEqual(own.filter((m) => !isComing(m)).map((m) => m.id), ['speak.words', 'speak.voice', 'speak.structure', 'speak.talk', 'speak.pressure']);
   assert.deepEqual(own.map((m) => [m.id, m.track, m.level]), [['speak.words', 'core', 1], ['speak.voice', 'core', 1], ['speak.structure', 'use', 2], ['speak.talk', 'use', 2], ['speak.pressure', 'pressure', 3]]);
   assert.deepEqual(metaOf('speak.voice').topics.map((t) => t.id), ['pace', 'pitch', 'breath', 'clarity']);
   assert.equal((metaOf('speak.voice').comingTopics || []).length, 0, 'all four voice topics are written, so none is listed as coming');
   assert.equal(lessonTotal(metaOf('speak.voice')), 16);
   assert.equal(lessonTotal(metaOf('speak.words')), 16);
-  assert.equal(lessonTotal(metaOf('speak.structure')), 16);
+  for (const m of own) assert.equal(lessonTotal(m), 16, m.id);
 });
 
 test('a field and a map hold the five modules', () => {
@@ -95,9 +95,9 @@ test('review: the done-card plan draft of a Speaking lesson survives a reload', 
 });
 
 test('review: the real-week topic picker never offers a module still to come', () => {
-  assert.deepEqual(pickableModules('speak').map((m) => m.id), ['speak.words', 'speak.voice', 'speak.structure']);
+  assert.deepEqual(pickableModules('speak').map((m) => m.id), MODULES.filter((m) => m.subject === 'speak' && !isComing(m)).map((m) => m.id));
   assert.ok(pickableModules('eng').length > 5);
-  const ev = addEvent([], { type: 'teamtalk', date: '2026-12-11', text: 'MT', topics: ['speak.talk', 'speak.voice'] }, 'e1');
+  const ev = addEvent([], { type: 'teamtalk', date: '2026-12-11', text: 'MT', topics: ['perf.goals', 'speak.voice'] }, 'e1');
   assert.deepEqual(ev[0].topics, ['speak.voice'], 'a coming module is not kept as an event topic');
 });
 
@@ -109,8 +109,8 @@ installFakeDom();
 const { renderModule } = await import('../src/ui/modulescreen.js');
 
 test('comingTopicsOf: the topics still to be written, in the language, none for a module without any', () => {
-  assert.deepEqual(comingTopicsOf(metaOf('speak.talk'), 'nl').map((x) => x.title).slice(0, 2), ['Actief luisteren', 'Doorvragen']);
-  assert.equal(comingTopicsOf(metaOf('speak.talk'), 'en')[0].title, 'Active listening');
+  assert.deepEqual(comingTopicsOf(metaOf('perf.goals'), 'nl').map((x) => x.title), metaOf('perf.goals').comingTopics.map((x) => x.title.nl));
+  assert.equal(comingTopicsOf(metaOf('perf.goals'), 'en')[0].title, metaOf('perf.goals').comingTopics[0].title.en);
   assert.deepEqual(comingTopicsOf(metaOf('speak.voice'), 'nl'), [], 'all voice topics are written');
   assert.deepEqual(comingTopicsOf(metaOf('pm.intake'), 'nl'), []);
 });

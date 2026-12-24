@@ -707,7 +707,7 @@ export default {
             'That a standard is meant for new employees in their first month on the floor',
           ],
           answer: 'That the standard is the best known method of today and may change after a test',
-          why: 'A standard records the current best way, precisely so you can see when something is better. The first option is what the team leader thinks; free adaptation per shift is the opposite extreme.',
+          why: 'A standard records the current best way, precisely so you can see when something is better. The team leader treats the standard as a law; free adaptation per shift is the opposite extreme.',
         },
         {
           q: 'At a metal company a better clamping order was approved after a week-long trial and the sheet was changed. Which step do projects most often forget afterwards?',
@@ -718,7 +718,7 @@ export default {
             'Train the shifts and take the old version off the floor',
           ],
           answer: 'Train the shifts and take the old version off the floor',
-          why: 'Without training and without removing the old sheet, two ways will hang side by side. Thanking, checking and reporting are good, but the floor falls apart without the fourth.',
+          why: 'Without training and without removing the old sheet, two ways will hang side by side. Thanking, checking and reporting are good, but without this step the floor falls apart.',
         },
         {
           q: 'On a line with thirty operators no improvement proposals have come in for half a year, while the standard is three years old. What is the most likely explanation?',

@@ -5,7 +5,7 @@
 // A question may carry `lintOk: 'reason'` to be skipped (testgen strips that field from generated items).
 // Pure.
 
-export const RULES = ['absolute', 'length', 'offtopic', 'duplicate', 'echo', 'definition', 'shortstem', 'nobody'];
+export const RULES = ['absolute', 'length', 'offtopic', 'duplicate', 'echo', 'definition', 'shortstem', 'nobody', 'byplace'];
 
 const ABSOLUTE = {
   nl: ['altijd', 'nooit', 'alle', 'alles', 'alleen', 'precies', 'elke', 'elk', 'steeds', 'uitsluitend', 'enkel', 'verdere', 'geen enkele'],
@@ -21,6 +21,40 @@ const NOBODY = {
   nl: /^((er is )?geen verschil|negeer|negeren|(niets|niks) doen|doe (niets|niks)|aantal (slides|pagina)|hoeveel (slides|pagina))/i,
   en: /^((there is )?no difference|ignore|ignoring|do nothing|number of (slides|pages)|how many (slides|pages))/i,
 };
+// An explanation or hint that names an option by its place ("the first answer", "option B"): the place is not
+// the same every time an option list is shown. Name the option by what it says. Three forms count:
+// 1. "the", an ordinal and "answer" or "option", with at most two of the words in FILL between them ("the last two
+//    options"). Without "the" it is an idiom ("a second option", "as a last option") or somebody's own answer ("his
+//    first answer"); with "of", "that" or "from" after it, it is an answer or option from the story.
+// 2. a letter or a number after "answer" or "option" ("answer C", "option 2").
+// 3. not seen: an ordinal alone ("the third blames"). That is far more often a step, a number or a sentence, so
+//    a reviewer has to catch it.
+// What the question itself calls that ("the second option in the paper", "option B" of a standard) is its own name: see placeNamed.
+const ORD = { nl: 'eerste|tweede|derde|vierde|vijfde|zesde|zevende|achtste|laatste|voorlaatste|middelste|bovenste|onderste|[1-8]e', en: 'first|second|third|fourth|fifth|sixth|seventh|eighth|last|middle|top|bottom|1st|2nd|3rd|[4-8]th' };
+const FILL = { nl: 'twee|drie|vier|andere|juiste|goede|foute|verkeerde', en: 'two|three|four|other|right|correct|wrong' };
+const PLACE = {
+  nl: new RegExp(`\\b(?:de|het)\\s+(?:${ORD.nl})(?:(?:\\s*,\\s*|\\s+(?:en|of)\\s+)(?:(?:de|het)\\s+)?(?:${ORD.nl}))*(?:\\s+(?:${FILL.nl})){0,2}\\s+(?:antwoord(?:en)?|opties?)\\b(?!\\s+(?:die|dat|waar)\\b|\\s+(?:van|uit)\\b(?!\\s+(?:de|het)\\s+(?:lijst|rij|vier|vijf|zes)\\b))`, 'i'),
+  en: new RegExp(`\\bthe\\s+(?:${ORD.en})(?:(?:\\s*,\\s*|\\s+(?:and|or)\\s+)(?:the\\s+)?(?:${ORD.en}))*(?:\\s+(?:${FILL.en})){0,2}\\s+(?:answers?|options?)\\b(?!\\s+(?:that|which|you|they|he|she)\\b|\\s+(?:of|from)\\b(?!\\s+(?:the|these)\\s+(?:list|row|four|five|six)\\b))`, 'i'),
+};
+// the letter is a capital; a number is one digit with no decimals, unit or per cent sign after it
+const UNIT = '[.,]?\\d|\\s*(?:%|(?:procent|per|weken|week|dagen|dag|uur|uren|minuten|maanden|maand|jaar|keer|stuks|punten|mensen|weeks|days?|hours?|minutes|months?|years?|times|pieces|points|people|met(?:er|re)s?|[mck]?m|kg|k?W)\\b)';
+const LABEL = {
+  nl: new RegExp(`\\b(?:[Aa]ntwoord|[Oo]ptie)\\s+(?:[A-H]|[1-8](?!${UNIT}))(?![\\p{L}\\d])`, 'u'),
+  en: new RegExp(`\\b(?:[Aa]nswer|[Oo]ption)\\s+(?:[A-H]|[1-8](?!${UNIT}))(?![\\p{L}\\d])`, 'u'),
+};
+function placeNamed(qn, lang) {
+  const own = [qn.q, qn.text, ...[qn.options, qn.choices, qn.items].flatMap((x) => (Array.isArray(x) ? x : [])), ...(Array.isArray(qn.pairs) ? qn.pairs.flat() : [])].map(String).join(' \n ').toLowerCase();
+  for (const re of [PLACE[lang], LABEL[lang]]) {
+    for (const x of [qn.why, qn.hint]) {
+      const m = re.exec(String(x || '').slice(0, 4000)); // an explanation is short; a runaway one costs no time
+      if (!m || own.includes(m[0].toLowerCase())) continue;
+      const digit = /\s([1-8])$/.exec(m[0]);
+      if (digit && own.split(' \n ').some((o) => o.trim().startsWith(digit[1]))) continue; // "the answer 6": the value itself
+      return m[0];
+    }
+  }
+  return null;
+}
 // "Wat is de eerste stap" is a decision question, not a definition question.
 const DECISION_STEM = /^(wat\s+is\s+(de|het|je|uw)\s+(eerste|beste|juiste|volgende|slimste|verstandigste|belangrijkste|grootste|eerste)\b|what\s+is\s+the\s+(first|best|right|next|smartest|most|biggest|main)\b)/i;
 const NEGATION = /\b(niet|geen|nooit|not|no|never|without|zonder)\b/g;
@@ -84,8 +118,10 @@ function duplicateIn(list) {
       const union = new Set([...a, ...b]).size;
       const digits = (o) => [...(String(o).match(/\d+(?:[.,]\d+)?/g) || []), ...(String(o).toLowerCase().match(/\b(één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|twintig|honderd|duizend|half|one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand)\b/g) || [])].join(',');
       const negs = (o) => (norm(o).match(NEGATION) || []).length;
+      // "vóór" and "na" are too short or too common to be content words, yet they turn an option round
+      const moment = (o) => (String(o).normalize('NFC').toLowerCase().match(/(?<!\p{L})(vóór|na|before|after)(?!\p{L})/gu) || []).join();
       const sameOrder = oa.filter((w) => b.has(w)).join() === ob.filter((w) => a.has(w)).join();
-      if (union >= 3 && shared / union >= 0.8 && sameOrder && digits(list[i]) === digits(list[j]) && negs(list[i]) === negs(list[j])) return finding('duplicate', `"${list[i]}" ~ "${list[j]}"`);
+      if (union >= 3 && shared / union >= 0.8 && sameOrder && digits(list[i]) === digits(list[j]) && negs(list[i]) === negs(list[j]) && moment(list[i]) === moment(list[j])) return finding('duplicate', `"${list[i]}" ~ "${list[j]}"`);
     }
   }
   return null;
@@ -110,8 +146,14 @@ function lengthFinding({ options, keys, wrong }) {
 export function lintQuestion(qn, ctx = {}) {
   const lang = ctx.lang === 'en' ? 'en' : 'nl';
   const out = [];
-  if (!qn || 'lintOk' in qn) return out;
+  if (!qn) return out;
   const set = choiceSet(qn);
+  // 9. an option named by its place. Before lintOk: a reason given for another rule does not cover this one.
+  if (set || listsOf(qn).length) {
+    const by = placeNamed(qn, lang);
+    if (by) out.push(finding('byplace', `an option named by its place: "${by}"`));
+  }
+  if ('lintOk' in qn) return out;
   if (!set) {
     for (const list of listsOf(qn)) {
       const dup = sameText(list);

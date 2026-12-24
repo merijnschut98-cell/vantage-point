@@ -19,7 +19,7 @@ export default {
           id: 'reactive',
           title: 'Run to failure',
           teach: [
-            'Reactive maintenance, also called run-to-failure or breakdown maintenance: you fix a machine only when it breaks. That is fine when failure is cheap, safe and not on the bottleneck, the slowest step that sets the output of the whole line. Think of a light fitting, or a small motor with a spare on the shelf.\n\nAs a default it’s expensive: an unplanned repair is often quoted at three to five times the cost of the same repair planned, through rush parts, overtime and lost output.',
+            'Corrective maintenance, also called run-to-failure or breakdown maintenance: you fix a machine only when it breaks. That is fine when failure is cheap, safe and not on the bottleneck, the slowest step that sets the output of the whole line. Think of a light fitting, or a small motor with a spare on the shelf.\n\nAs a default it’s expensive: an unplanned repair is often quoted at three to five times the cost of the same repair planned, through rush parts, overtime and lost output.',
           ],
           why: ['An unplanned repair costs extra because everything is done in a rush: parts are bought at once, people work overtime, and output is lost while the machine stands. When a failure is cheap and harmless, those extras stay small.'],
           simpler: ['Think of the bulb in a torch you rarely use. You do not check it every week. When it fails you put in a new bulb, which costs little and bothers nobody. Waiting for failure makes sense when failing costs almost nothing.'],
@@ -53,7 +53,7 @@ export default {
           pictures: [
             {
               id: 'eng.maintenance.strategies.four',
-              alt: 'Table of the four maintenance strategies and when each fits: reactive when failure is cheap and safe, preventive for parts that wear, condition-based over a threshold, predictive for critical assets.',
+              alt: 'Table of the four maintenance strategies and when each fits: corrective when failure is cheap and safe, preventive for parts that wear, condition-based over a threshold, predictive for critical assets.',
             },
           ],
           ask: ['r3', 'c1'],
@@ -107,18 +107,18 @@ export default {
           kind: 'all',
           options: ['It needs sensors on the bearings', 'Good parts get thrown away', 'It waits for the breakdown before any work', 'Opening a machine can bring in a fault, such as dirt'],
           answers: ['Good parts get thrown away', 'Opening a machine can bring in a fault, such as dirt'],
-          why: 'Replacing on the calendar discards parts that were still fine, and every opening of a machine risks a fitting error. Sensors belong to condition-based work, and waiting for the breakdown is reactive maintenance.',
+          why: 'Replacing on the calendar discards parts that were still fine, and every opening of a machine risks a fitting error. Sensors belong to condition-based work, and waiting for the breakdown is corrective maintenance.',
         },
         {
           q: 'Match each strategy to what triggers the work.',
           kind: 'match',
           pairs: [
-            ['Reactive', 'A breakdown'],
+            ['Corrective', 'A breakdown'],
             ['Preventive', 'The calendar or the running hours'],
             ['Condition-based', 'A measurement crossing a limit'],
             ['Predictive', 'A forecast of when the limit will be crossed'],
           ],
-          why: 'Reactive waits for the breakdown, preventive follows time or use, condition-based follows a measurement over a threshold, and predictive forecasts the moment from the trend.',
+          why: 'Corrective waits for the breakdown, preventive follows time or use, condition-based follows a measurement over a threshold, and predictive forecasts the moment from the trend.',
         },
       ],
       situation: {
@@ -130,8 +130,8 @@ export default {
       sayIt: 'Explain to a plant manager in 60 seconds the four maintenance strategies and why you don’t pick one for the whole plant.',
       terms: [
         {
-          term: 'Reactive maintenance',
-          def: 'Run-to-failure: deliberately fixing only after a breakdown.',
+          term: 'Corrective maintenance',
+          def: 'Run-to-failure: deliberately fixing only after a breakdown. Broader (EN 13306): any repair after a fault has been recognised.',
         },
         {
           term: 'Preventive maintenance',

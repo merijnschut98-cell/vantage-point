@@ -80,7 +80,6 @@ export default {
         "lesson": "eng.industry40.machinedata",
         "quote": "Daarna volgt contextualisering: toevoegen welke order, welk product en welke dienst draaide, want een stroom tagwaarden, de benoemde datapunten in een PLC, betekent zonder die context niets."
       },
-      "kind": "best",
       "q": "In de historian van een verpakkingslijn staan 40 tags met tijdstempel: snelheden, temperaturen en tellers, maar nergens staat welke folie er geladen was. Een kwaliteitsengineer vraagt of de hoge afkeur van dinsdag van de nieuwe folieleverancier kwam. Wat is de beste volgende stap?",
       "options": [
         "De leverancier om zijn eigen kwaliteitsgegevens van de geleverde foliepartij vragen",
@@ -89,7 +88,6 @@ export default {
         "Eerst alle tags opschonen: klokverschillen en eenheden moeten kloppen voordat je iets vergelijkt"
       ],
       "answer": "Vastleggen welke foliepartij in elk tijdvenster op de lijn lag en dat aan de tagdata koppelen",
-      "close": "De leverancier om zijn eigen kwaliteitsgegevens van de geleverde foliepartij vragen",
       "why": "Een stroom tagwaarden zegt weinig zonder context. Als je elk tijdvenster koppelt aan de foliepartij die liep, kun je de nieuwe leverancier met de oude vergelijken. De gegevens van de leverancier, een model of meer opschonen vertellen niet welke folie wanneer liep."
     },
     {
@@ -134,7 +132,7 @@ export default {
         "Nagaan of de productgegevens het nieuwe product in flessen tellen, terwijl de oude producten in dozen werden geteld",
         "De MES-telling over de week vergelijken met de pallets die de lijn hebben verlaten"
       ],
-      "why": "Een output die in het systeem stijgt terwijl de pallets gelijk blijven, wijst op instellingen en niet op de lijn. De flessen per cyclus en de eenheid in de productgegevens bepalen hoe een machinesignaal een telling wordt, en de pallets laten zien wat er echt uitkwam. Het nieuwe niveau als nulmeting nemen accepteert de fout, een snellere teller herstelt een verkeerde omrekening niet, en met de hand tellen vervangt de fout door extra werk."
+      "why": "Een output die in het systeem stijgt terwijl de pallets gelijk blijven, wijst op instellingen en niet op de lijn. De flessen per cyclus en de eenheid in de productgegevens bepalen hoe een machinesignaal een telling wordt, en de pallets laten zien wat er echt uitkwam. Het nieuwe niveau als nulmeting nemen accepteert de fout, meer redencodes herstellen een verkeerde omrekening niet, en met de hand tellen vervangt de fout door extra werk."
     },
     {
       "id": "b7",
@@ -144,7 +142,6 @@ export default {
         "lesson": "eng.industry40.mes",
         "quote": "Veel MES-projecten lopen vast omdat die te laat worden opgeschoond, of omdat operators extra moeten typen en er niets voor terugkrijgen."
       },
-      "kind": "best",
       "q": "Een fabriek introduceert zo’n vier nieuwe producten per maand. In het MES voert een planner de routing en cyclustijd van een nieuw product in na de eerste run, als de cijfers vreemd lijken. Welke verandering is het beste?",
       "options": [
         "Operators de cyclustijd op de terminal laten aanpassen als ze denken dat hij niet klopt of te traag is",
@@ -153,7 +150,6 @@ export default {
         "De OEE van nieuwe producten de eerste maand uit de managementrapporten weglaten, totdat de cijfers zich hebben gestabiliseerd"
       ],
       "answer": "Een complete routing en een afgesproken ideale cyclustijd, met een eigenaar, eisen voordat de eerste order wordt vrijgegeven",
-      "close": "Nog een analist aannemen die de cyclustijden van de nieuwe producten aan het einde van de maand corrigeert",
       "why": "Een foute stamdatawaarde werkt door in elk rapport dat hem gebruikt, dus de controle hoort vóór de eerste order, waar de fout goedkoop is, en met een eigenaar die ervoor instaat. Corrigeren aan het einde van de maand is te laat, vrije wijzigingen op de terminal scheppen nieuwe waarden zonder eigenaar, en cijfers weglaten verbergt het probleem."
     },
     {
@@ -230,7 +226,6 @@ export default {
         "lesson": "eng.industry40.kpi",
         "quote": "In de praktijk: een simpele staaf of lijn met het doel als dunne lijn wint van een meter (gauge), die veel ruimte kost voor één getal."
       },
-      "kind": "best",
       "q": "Het kwaliteitsteam wil het first pass yield van de afgelopen acht weken per dag tonen, tegen een doel van 96%. Welke weergave is de beste?",
       "options": [
         "Een tabel met de 56 dagwaarden waarin de dagen onder het doel rood zijn",
@@ -239,7 +234,6 @@ export default {
         "Een lijngrafiek met de dagwaarden en het doel van 96% als referentielijn"
       ],
       "answer": "Een lijngrafiek met de dagwaarden en het doel van 96% als referentielijn",
-      "close": "Een meter met de waarde van vandaag en een groene, gele en rode zone",
       "why": "Een simpele lijn met een dunne doellijn laat niveau, trend en afstand tot het doel in één oogopslag zien. Een meter toont één waarde op veel ruimte en geen trend, 3D en arcering voegen inkt zonder data toe, en bij een tabel moet de lezer het patroon zelf zien."
     },
     {
@@ -336,7 +330,6 @@ export default {
         "lesson": "eng.industry40.floor",
         "quote": "Veel Lean-fabrieken werken met getrapt overleg (tiered meetings): tier 1 bij de lijn aan het begin van elke dienst, tier 2 voor de afdeling, tier 3 voor de fabriek, waarbij elke laag doorgeeft wat hij zelf niet kan oplossen."
       },
-      "kind": "best",
       "q": "Op het tier 1-bord van lijn 5 loopt het team al drie dagen achter op plan, omdat een ingekocht onderdeel steeds te laat komt, wat het team niet kan beïnvloeden. Wat is de beste volgende stap in een getrapt overleg?",
       "options": [
         "Het probleem doorgeven aan het tier 2-overleg, dat op de toelevering kan sturen",
@@ -345,7 +338,6 @@ export default {
         "Het op het tier 1-bord laten staan tot het team het zelf heeft opgelost"
       ],
       "answer": "Het probleem doorgeven aan het tier 2-overleg, dat op de toelevering kan sturen",
-      "close": "Wachten op het tier 3-overleg van de fabriek, dat naar trends over weken kijkt",
       "why": "Elke laag geeft door wat hij zelf niet kan oplossen. Het team kan de toelevering niet beïnvloeden, dus gaat het naar het afdelingsniveau, waar iemand met inkoop kan praten. Het op de lijn laten staan houdt het vast, wachten op tier 3 is te traag, en het lijnscherm aanpassen doet niets aan het late onderdeel."
     },
     {
@@ -356,7 +348,6 @@ export default {
         "lesson": "eng.industry40.floor",
         "quote": "Een scherm kan andon-oproepen tonen, maar vervangt de oproep zelf niet."
       },
-      "kind": "best",
       "q": "Op lijn 6 toont een nieuw scherm andon-oproepen in rood. Sindsdien drukken operators op de knop en gaan ze door, in de veronderstelling dat de supervisor het scherm ziet, en de tijd tot er hulp komt is verdubbeld. Wat is de beste manier vooruit?",
       "options": [
         "De andon-oproepen op het scherm uitzetten en voor de hele lijn weer naar het whiteboard gaan",
@@ -365,7 +356,6 @@ export default {
         "Het licht of geluid bij de lijn als de oproep zelf houden en het scherm de oproepen alleen laten tonen en vastleggen"
       ],
       "answer": "Het licht of geluid bij de lijn als de oproep zelf houden en het scherm de oproepen alleen laten tonen en vastleggen",
-      "close": "Het scherm op een groter display boven de lijn hangen, zodat de supervisors op de werkvloer geen oproep kunnen missen",
       "why": "Een scherm is een goede weergave en vastlegging, maar vervangt de oproep zelf niet: een licht of geluid bij de lijn brengt hulp op gang. Een groter scherm hangt nog steeds af van iemand die kijkt, twee keer drukken is een omweg, en terug naar het whiteboard gooit de vastlegging weg."
     },
     {
@@ -386,7 +376,7 @@ export default {
       ],
       "answer": "Het aanmaken open houden, maar bij elke alert een eigenaar en een actie eisen en ongebruikte alerts maandelijks schrappen",
       "close": "Het aanmaken naar het centrale team verplaatsen, zodat de regels onderling consistent blijven en het aantal alerts laag blijft",
-      "why": "Open aanmaken laat alerts vermenigvuldigen en een centrale poort houdt nuttige tegen. Een lichte afspraak, een eigenaar en een benoemde actie per alert, plus een maandelijkse controle die schrapt waar niemand op handelde, houdt de voordelen van beide. Aanmaken bij een centraal team brengt de flessenhals terug, dempen op aantal kan een echte storing het zwijgen opleggen, en een gedeelde mailbox leidt tot alertmoeheid."
+      "why": "Open aanmaken laat alerts vermenigvuldigen en een centrale poort houdt nuttige tegen. Een lichte afspraak, een eigenaar en een benoemde actie per alert, plus een maandelijkse controle die schrapt waar niemand op handelde, houdt de voordelen van beide. Een centraal team past bij de paar alerts over veiligheid, maar wordt voor alle alerts een flessenhals."
     },
     {
       "id": "b19",
@@ -396,7 +386,6 @@ export default {
         "lesson": "eng.industry40.alerts",
         "quote": "Voeg bij snelle sensorwaarden persistentie toe: alleen alarmeren als de waarde bijvoorbeeld drie aflezingen achter elkaar buiten de grens blijft, zodat één ruizige aflezing niemand wakker maakt."
       },
-      "kind": "best",
       "q": "Een sensor in een koelcel leest de temperatuur één keer per minuut. Als de deur openstaat, ligt de aflezing 2 tot 4 minuten boven de grens, wat onschuldig is; voedsel loopt pas risico na zo’n 30 minuten boven de grens. De alert gaat nu af bij de eerste aflezing boven de grens. Wat is de beste aanpassing?",
       "options": [
         "De alert laten afgaan na twee aflezingen achter elkaar boven de grens",
@@ -405,7 +394,6 @@ export default {
         "De grens met 2 °C verhogen, zodat deuropeningen hem niet meer halen"
       ],
       "answer": "De alert laten afgaan als de aflezing zo’n 10 minuten boven de grens is gebleven",
-      "close": "De alert laten afgaan na 30 minuten boven de grens, als het voedsel risico loopt",
       "why": "Persistentie betekent alleen alarmeren als een waarde buiten de grens blijft. De wachttijd moet langer zijn dan de onschuldige uitschieters van maximaal 4 minuten en kort genoeg om tijd te laten voor actie voordat het voedsel bij 30 minuten risico loopt: zo’n 10 minuten doet beide. Twee aflezingen gaan nog steeds af bij een deuropening, 30 minuten wachten laat geen tijd om te handelen, en een hogere grens verbergt echte, kleinere afwijkingen."
     },
     {
@@ -447,7 +435,6 @@ export default {
         "lesson": "eng.industry40.stack",
         "quote": "Dezelfde productie is vaak drie verschillende getallen."
       },
-      "kind": "best",
       "q": "De MES-tegel voor lijn 3 toont voor vorige week een OEE van 78%, terwijl het SCADA-scherm 84% toont. De plantmanager vraagt welke klopt. Wat is de beste eerste vraag?",
       "options": [
         "Wat telt elk systeem, en hoe definieert elk systeem geplande tijd en goede stuks?",
@@ -456,7 +443,6 @@ export default {
         "Welk van de twee vernieuwt het vaakst, want het nieuwste getal is het beste?"
       ],
       "answer": "Wat telt elk systeem, en hoe definieert elk systeem geplande tijd en goede stuks?",
-      "close": "Welk van de twee getallen zit het dichtst bij de machine, want dat is de waarheid?",
       "why": "Dezelfde productie wordt vaak op verschillende manieren geteld, en elk systeem klopt voor zijn eigen doel. Een OEE hangt af van wat er geteld wordt en hoe tijd en goede stuks zijn gedefinieerd, dus dat komt eerst; pas daarna kun je afspreken welk systeem de bron van waarheid voor de KPI is. Het getal dat het dichtst bij de machine zit kiezen, middelen of het nieuwste nemen slaat die stap over."
     },
     {
@@ -467,7 +453,6 @@ export default {
         "lesson": "eng.industry40.stack",
         "quote": "De PLC zit het dichtst bij de werkelijkheid; bestaande systemen zijn sneller en veiliger aan te tappen."
       },
-      "kind": "best",
       "q": "Een team heeft de ovenwaarde van lijn 4 elke minuut nodig voor een rapport. De historian bewaart de temperatuur al om de 5 seconden. Een ontwikkelaar stelt voor de PLC rechtstreeks met een script uit te lezen. Wat is het beste advies?",
       "options": [
         "Het MES de ovenwaarde laten leveren, want dat kent de orders",
@@ -476,7 +461,6 @@ export default {
         "Eerst uit de historian lezen; het signaal wordt daar al verzameld en de PLC krijgt er geen extra belasting bij"
       ],
       "answer": "Eerst uit de historian lezen; het signaal wordt daar al verzameld en de PLC krijgt er geen extra belasting bij",
-      "close": "De PLC rechtstreeks uitlezen, want de PLC zit het dichtst bij de werkelijkheid en de historian kan achterlopen",
       "why": "Bestaande systemen zoals de historian zijn sneller en veiliger aan te tappen, en een waarde om de 5 seconden is ruim genoeg voor een rapport per minuut. De PLC rechtstreeks uitlezen geeft extra belasting en risico en vraagt eerst de besturingsengineer en OT-security, IT alleen kan dat niet goedkeuren, en het MES bewaart geen procesdata op dit detailniveau."
     },
     {
@@ -506,7 +490,6 @@ export default {
         "lesson": "eng.industry40.pipeline",
         "quote": "Veel platforms noemen hun lagen brons (ruw), zilver (opgeschoond) en goud (klaar voor rapporten), de zogeheten medallion-architectuur; de namen verschillen."
       },
-      "kind": "best",
       "q": "Een platform bewaart data in een brons-, zilver- en goudlaag. Een nieuw Power BI-rapport heeft afkeur per product per dag nodig. Welke laag is de beste bron voor het semantisch model?",
       "options": [
         "Brons, want de ruwe data bevatten het meeste detail voor het afkeurrapport van dit product",
@@ -515,7 +498,6 @@ export default {
         "Geen laag: Power BI hoort rechtstreeks uit de bronsystemen te lezen, zonder platform of model ertussen"
       ],
       "answer": "Goud: opgeschoonde data, gecombineerd en klaargemaakt voor rapporten, zoals afkeur per product",
-      "close": "Brons, want de ruwe data bevatten het meeste detail voor het afkeurrapport van dit product",
       "why": "De goudlaag bevat data die opgeschoond, gecombineerd en klaar voor rapporten zijn, zodat het rapport één afgesproken definitie van afkeur krijgt. Uit ruwe of half opgeschoonde lagen lezen laat elk rapport het opschonen herhalen, en naar de bronsystemen gaan omzeilt het platform en zijn lineage."
     },
     {
@@ -526,7 +508,6 @@ export default {
         "lesson": "eng.industry40.pipeline",
         "quote": "Elke seconde van elke tag kopiëren is duur en wordt zelden gebruikt."
       },
-      "kind": "best",
       "q": "Een historian bevat secondewaarden van 3.000 tags. Een team wil ze allemaal naar de cloud kopiëren ‘voor toekomstige AI’, terwijl de eerste toepassing een wekelijks energierapport per lijn is. Wat is het beste advies?",
       "options": [
         "De energietotalen per lijn en dienst voor het rapport kopiëren en de ruwe seconden in de historian laten",
@@ -535,7 +516,6 @@ export default {
         "Het nu kopiëren, want opslag in de cloud is goedkoop en een latere AI-toepassing wil misschien het volledige detail"
       ],
       "answer": "De energietotalen per lijn en dienst voor het rapport kopiëren en de ruwe seconden in de historian laten",
-      "close": "Het nu kopiëren, want opslag in de cloud is goedkoop en een latere AI-toepassing wil misschien het volledige detail",
       "why": "Elke seconde van elke tag kopiëren is duur en wordt zelden gebruikt. Totalen per dienst beantwoorden de vraag van vandaag met een fractie van het volume, terwijl de historian het detail bewaart voor de dag dat een vraag het nodig heeft. Het rapport rechtstreeks aan de historian koppelen negeert het platform, en een kopie per seconde van de grootste verbruikers betaalt nog steeds voor detail waar niemand om vroeg."
     },
     {
@@ -546,7 +526,6 @@ export default {
         "lesson": "eng.industry40.ownership",
         "quote": "Typische fout: een data-eigenaar die op papier staat maar nooit iets beslist."
       },
-      "kind": "best",
       "q": "De plantmanager is op papier de data-eigenaar voor stilstand. Het afgelopen jaar heeft IT de redenlijst drie keer aangepast op verzoek van wie er maar om vroeg, en elke keer ging er een rapport kapot. Wat is de beste oplossing?",
       "options": [
         "De redenlijst een jaar bevriezen, zodat er in de rapporten niets meer kan kapotgaan",
@@ -555,7 +534,6 @@ export default {
         "Elke rapporteigenaar een privékopie van de lijst laten houden, zodat wijzigingen elders zijn rapport niet bereiken, ook niet bij een nieuwe versie"
       ],
       "answer": "De eigenaar elke wijziging laten beslissen, met een steward die haar voorbereidt en de rapporteigenaren vooraf informeren",
-      "close": "Het eigenaarschap naar IT verplaatsen, want IT voert de wijzigingen toch al door en beheert de lijst",
       "why": "Een eigenaar die alleen op papier bestaat is een typische fout: iemand moet over wijzigingen beslissen, en de gebruikers van de data moeten het horen voordat het live gaat. De steward doet het dagelijkse werk, de eigenaar beslist. IT houdt de systemen draaiend maar kan niet bepalen wat een categorie betekent, een bevroren lijst houdt de fabriek van leren af, en privékopieën splitsen één betekenis in meerdere."
     },
     {
@@ -738,7 +716,6 @@ export default {
         "lesson": "eng.industry40.predictive",
         "quote": "De keerzijde: een anomalie betekent “anders”, niet “kapot”."
       },
-      "kind": "best",
       "q": "Bij een mixermotor geeft een anomaliemodel een melding de ochtend nadat de fabriek in een geplande wijziging het toerental van de motor van 1.200 naar 1.500 omw/min heeft verhoogd. Wat is de beste eerste stap?",
       "options": [
         "Het lager van de motor bij de eerstvolgende stop vervangen, want het model heeft abnormale trilling gezien",
@@ -747,7 +724,6 @@ export default {
         "Een week wachten of de melding terugkomt voordat je iemand van onderhoud inlicht"
       ],
       "answer": "Nagaan of de geplande toerentalwijziging de afwijking verklaart, voor je van storing uitgaat",
-      "close": "Het lager van de motor bij de eerstvolgende stop vervangen, want het model heeft abnormale trilling gezien",
       "why": "Een anomalie betekent “anders”, niet “kapot”. Een hoger toerental verandert de trilling van een gezonde motor, dus hij valt op zonder dat er iets stuk is. Ga eerst de verklaring na en beslis dan of het model het nieuwe toerental als normaal moet leren. Onderdelen vervangen, historie weggooien of in stilte wachten slaat die controle over."
     },
     {
@@ -794,7 +770,7 @@ export default {
       ],
       "answer": "De keurders eerst afspreken wat bij de rand als fout telt, met beelden, en de betwiste beelden opnieuw labelen",
       "close": "Een derde keurder de meningsverschillen over de 500 beelden laten beslechten en het model op zijn oordelen trainen",
-      "why": "Het model leert de onenigheid van de keurders mee, dus het eerste probleem is de onuitgesproken grens tussen goed en fout. Die grens afspreken met voorbeeldbeelden en de betwiste beelden opnieuw labelen geeft consistente labels. Een derde keurder beslecht losse gevallen zonder het criterium vast te leggen, betwiste beelden weglaten haalt precies de twijfelgevallen weg die het systeem zal tegenkomen, en meer beelden op dezelfde manier labelen voegt meer onenigheid toe."
+      "why": "Het model leert de onenigheid van de keurders mee, dus het eerste probleem is de onuitgesproken grens tussen goed en fout. Die grens afspreken met voorbeeldbeelden en de betwiste beelden opnieuw labelen geeft consistente labels. Een derde keurder is prima voor een paar losse gevallen, maar bij één op de zes ontbreekt het criterium zelf."
     },
     {
       "id": "b38",
@@ -804,7 +780,6 @@ export default {
         "lesson": "eng.industry40.twin",
         "quote": "Validatie betekent nagaan of het model de huidige werkelijkheid nabootst, voordat je zijn antwoorden over morgen vertrouwt."
       },
-      "kind": "best",
       "q": "Een simulatie van een bestaande vullijn geeft 1.240 stuks per uur, terwijl de lijn in het echt 1.020 maakt. Het team wil het model toch gebruiken om de buffers van een geplande tweede lijn te dimensioneren. Wat is de beste reactie?",
       "options": [
         "Het model gebruiken om buffergroottes onderling te rangschikken, want de fout werkt dan op de groottes even sterk door",
@@ -813,7 +788,6 @@ export default {
         "Het model boven het gemeten getal vertrouwen, want het model zelf bevat geen meetfouten, anders dan het gemeten getal"
       ],
       "answer": "Eerst uitzoeken wat het model weglaat, zoals korte stops, dat met metingen toevoegen en opnieuw met 1.020 vergelijken",
-      "close": "Het model gebruiken om buffergroottes onderling te rangschikken, want de fout werkt dan op de groottes even sterk door",
       "why": "Een model moet de output van vandaag nabootsen voordat zijn antwoorden over morgen te vertrouwen zijn. Een verschil van 18% betekent dat het verliezen weglaat, en de ontbrekende korte stops en het leeglopen bepalen juist hoe groot een buffer moet zijn, dus de uitkomst terugschalen of groottes vergelijken herstelt dat niet. Het gemeten getal is de werkelijkheid waartegen het model wordt gecontroleerd."
     },
     {

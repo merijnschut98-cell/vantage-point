@@ -210,10 +210,10 @@ export default {
       pairs: [
         ['Contracting the outcome', 'Agreeing beforehand with the sponsor what is fixed, what is open and who decides'],
         ['Neutrality', 'Leading the process without steering the answer'],
-        ['Psychological safety', 'Rules that keep it about the process and not about people'],
+        ['Psychological safety', 'The feeling that you may take a risk without being punished'],
         ['IAF competencies', 'Six areas that serve as a checklist for your own practice'],
       ],
-      why: 'Contracting the outcome is the agreement with the sponsor about what is fixed and open, neutrality is leading the process without steering the answer, psychological safety is the rules that keep it about the process and not about people, and the IAF competencies are the checklist of six areas.',
+      why: 'Contracting the outcome is the agreement with the sponsor about what is fixed and open, neutrality is leading the process without steering the answer, psychological safety is the feeling that you may take a risk without being punished, and the IAF competencies are the checklist of six areas.',
     },
     {
       id: 'b20',
@@ -299,11 +299,9 @@ export default {
       topic: 'ideas',
       level: 3,
       source: { lesson: 'pm.formats.decide', quote: 'Hard to reverse and affecting many people: consent from those affected, or an advice process with real input.' },
-      kind: 'best',
       q: 'A new split of forty people into fixed teams is set for three years and decides whom they work with every day. As the manager you have the mandate. What is the best way to decide?',
       options: ['Let those affected raise objections and only fix it when no serious objection remains', 'Choose yourself after a quick question in the team app, since you hold the mandate', 'Vote with dots at the start of the day and bring in the split with the most dots', 'Hold off until the forty people agree on which split is best'],
       answer: 'Let those affected raise objections and only fix it when no serious objection remains',
-      close: 'Hold off until the forty people agree on which split is best',
       why: 'It is hard to reverse and affects many people, so it calls for consent from those affected or an advice process with real input. Waiting until everyone prefers the same one is the slowest route and not needed here.',
     },
     {

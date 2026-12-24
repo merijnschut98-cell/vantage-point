@@ -144,7 +144,7 @@ export default {
             'End on a thank you, because after three points they want to go',
           ],
           answer: 'End on your request, with who does what and by when',
-          why: 'A summary helps people remember, but the crew still doesn’t know what changes today. Take questions before your close. Otherwise it is the last answer that walks out of the door, and not your request.',
+          why: 'A summary helps people remember, but the crew still doesn’t know what changes today. Take questions before your close. Otherwise they walk out with the answer to the last question, and not with your request.',
         },
       ],
       practice: [
@@ -308,7 +308,7 @@ export default {
             'You say what comes now',
             'You start on that point',
           ],
-          why: 'The silence gives you air, the look back puts you and them in the same place, and the look ahead brings the next point back.',
+          why: 'The silence gives you air, the look back puts you and them in the same place, and the look ahead brings the next point back. A satnav also goes quiet while it recalculates, and nobody gets out of the car over it.',
         },
         {
           q: 'In your recording you hear four seconds of silence after point one, then: “That was the check-in. Now the waiting room.” What do you make of it?',

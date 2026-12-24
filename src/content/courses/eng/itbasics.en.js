@@ -279,7 +279,7 @@ export default {
           "id": "request",
           "title": "A good rule request",
           "teach": [
-            "A good rule request is specific: “From MES server 10.20.8.20 to historian 10.20.8.12, port 1433, read only, for OEE reporting, owner: production IT.” Then the network team can judge the risk and remove the rule later.\n\nVague requests (“MES must be able to reach the historian”) stall or get set up too wide. Rules that are too wide often stay for years, because nobody remembers what they were for."
+            "A good rule request is specific: “From MES terminal 10.20.5.40 to historian 10.20.8.12, port 1433, read only, for OEE reporting, owner: production IT.” Then the network team can judge the risk and remove the rule later.\n\nVague requests (“MES must be able to reach the historian”) stall or get set up too wide. Rules that are too wide often stay for years, because nobody remembers what they were for."
           ],
           "why": [
             "Whoever has to judge a rule must be able to assess the risk and remove the rule later. That only works if it is recorded who, what, where to and what for."
@@ -1452,7 +1452,7 @@ export default {
           "id": "limits",
           "title": "Not everything equally critical",
           "teach": [
-            "What experts discuss: how strict to set RPO and RTO per system. Not everything is equally critical: the MES that sends orders to the line is, the archive of old reports isn’t.\n\nTypical failure: one RPO and RTO for everything, never agreed with production. Sharp question for IT: “When did you last restore the MES from a backup, and how long did it take?” The answer is your real RTO."
+            "What experts discuss: how strict to set RPO and RTO per system. Not everything is equally critical: the MES that sends orders to the line is, the archive of old reports isn’t.\n\nTypical failure: one RPO and RTO for everything, never agreed with production. Sharp question for IT: “When did you last restore the MES from a backup, and how long did it take?” The answer is your real recovery time."
           ],
           "why": [
             "Systems differ in what a loss costs: an MES that sends orders to the line costs production at once, an archive does not. One standard for everything is therefore too strict for one system and too loose for another."
@@ -1726,7 +1726,7 @@ export default {
             "The right to switch supplier immediately"
           ],
           "answer": "A discount on the monthly fee of the service",
-          "why": "SLA compensation is usually service credits: part of the monthly fee back, far below the real damage."
+          "why": "SLA compensation is usually service credits: part of the monthly fee back, far below the real damage. Do the sum too: 99.9% a month allows 43 minutes of downtime, and they will not politely fall in the break."
         },
         {
           "q": "The MES server runs 100% of the time, but operators complain that orders often don’t come through. What is the best conclusion?",
@@ -3318,7 +3318,7 @@ export default {
             "The ERP corrects the unit by itself and nothing goes wrong"
           ],
           "answer": "Far too many pieces in the ERP, with no error message",
-          "why": "A mapping error gives no error message, only wrong numbers. Booking boxes as pieces gives far too many pieces in stock."
+          "why": "A mapping error gives no error message, only wrong numbers. Booking pieces as boxes gives far too many pieces in stock."
         },
         {
           hint: 'Think of a tray for post that could not be delivered. What would a full tray tell you about that office?',

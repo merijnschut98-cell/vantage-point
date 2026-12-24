@@ -1721,7 +1721,7 @@ export default {
           q: 'Why do you measure the moisture in granules instead of looking at them?',
           options: ['Dry and wet granules look different', 'Water is visible on the outside of the granule', 'You trust the moisture the supplier states', 'The water is too little to see or feel'],
           answer: 'The water is too little to see or feel',
-          why: 'A limit such as 0.02% is only a few grams of water per hundred kilos. You cannot see or feel that, so only a measurement shows whether the granules are dry enough.',
+          why: 'A limit such as 0.02% is only twenty grams of water per hundred kilos. You cannot see or feel that, so only a measurement shows whether the granules are dry enough.',
         },
         {
           q: 'The moisture limit for PET is much lower than for PA. Which measuring method fits?',
@@ -1760,7 +1760,7 @@ export default {
           q: 'Put the checks of the dryer in a sensible order.',
           kind: 'order',
           items: ['A reading above the limit is a stop', 'Log the dew point and the moisture reading', 'Go through the four points of the dryer', 'Fix the cause and measure again'],
-          why: 'First you stop on a reading that is too high, then you go through the dryer and record, and only then do you measure again.',
+          why: 'First you stop on a reading that is too high, then you record the values and go through the dryer, and only then do you measure again.',
         },
         {
           q: 'Match each fault to what happens in the dryer.',

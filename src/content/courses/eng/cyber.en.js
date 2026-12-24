@@ -1211,7 +1211,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "A food plant has an office, a DMZ, plant-wide systems (MES, historian), three production lines and an ammonia cooling plant with a safety system.\n\nStep 1, zones: office, DMZ, plant systems, line 1, line 2, line 3, cooling with safety system: seven zones. Step 2, conduits: office–DMZ, DMZ–plant systems, plant systems to each line (three), plant systems–cooling: six conduits. Step 3: the cooling only sends measurements out, so it gets a data diode. Step 4: for each conduit, note which ports and which direction."
+            "text": "A food plant has an office, a DMZ, plant-wide systems (MES, historian), three production lines and an ammonia cooling plant with a safety system.\n\nStep 1, zones: office, DMZ, plant systems, line 1, line 2, line 3, cooling, safety system of the cooling: eight zones. Step 2, conduits: office–DMZ, DMZ–plant systems, plant systems to each line (three), plant systems–cooling, cooling–safety system: seven conduits. Step 3: the cooling only sends measurements out, so it gets a data diode. Step 4: for each conduit, note which ports and which direction."
           },
           "ask": [
             "r1"
@@ -2696,7 +2696,7 @@ export default {
       "situation": {
         "scene": "Friday afternoon at a machine builder: IT suspects an attacker is in, but is not yet sure. The IT manager wants to decide only on Monday whether to report: “Certainty first.”",
         "ask": "What do you advise?",
-        "model": "If it is significant, the 24-hour clock has been running since IT got the suspicion, and Monday is too late. Let us decide now with management and IT whether it may be significant. If so, we send a short early warning today; it may be incomplete and we add to it within 72 hours.",
+        "model": "Waiting until Monday is no option: as soon as we know the incident is significant, the 24-hour clock runs, also at the weekend. Let us decide now with management and IT whether it may be significant. If so, we send a short early warning today; it may be incomplete and we add to it within 72 hours.",
         "rubric": [
           "Explains that the clock runs from awareness",
           "Proposes a quick decision on significance, with management",

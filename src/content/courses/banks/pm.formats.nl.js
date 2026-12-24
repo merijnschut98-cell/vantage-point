@@ -210,10 +210,10 @@ export default {
       pairs: [
         ['Uitkomst contracteren', 'Vooraf met de sponsor afspreken wat vaststaat, wat open is en wie beslist'],
         ['Neutraliteit', 'Het proces leiden zonder het antwoord te sturen'],
-        ['Psychologische veiligheid', 'Regels waardoor het over het proces gaat en niet over personen'],
+        ['Psychologische veiligheid', 'Het gevoel dat je risico mag nemen zonder afgestraft te worden'],
         ['IAF-competenties', 'Zes gebieden die dienen als checklist voor je eigen praktijk'],
       ],
-      why: 'Uitkomst contracteren is de afspraak met de sponsor over wat vaststaat en open is, neutraliteit is het proces leiden zonder het antwoord te sturen, psychologische veiligheid zijn de regels dat het over het proces gaat en niet over personen, en de IAF-competenties zijn de checklist van zes gebieden.',
+      why: 'Uitkomst contracteren is de afspraak met de sponsor over wat vaststaat en open is, neutraliteit is het proces leiden zonder het antwoord te sturen, psychologische veiligheid is het gevoel dat je risico mag nemen zonder straf, en de IAF-competenties zijn de checklist van zes gebieden.',
     },
     {
       id: 'b20',
@@ -299,11 +299,9 @@ export default {
       topic: 'ideas',
       level: 3,
       source: { lesson: 'pm.formats.decide', quote: 'Moeilijk terug te draaien en raakt veel mensen: consent van wie het raakt, of een adviesbesluit met echte inbreng.' },
-      kind: 'best',
       q: 'Een nieuwe indeling van veertig mensen in vaste teams ligt drie jaar vast en bepaalt met wie ze elke dag werken. Jij hebt als manager het mandaat. Wat is de beste manier om te besluiten?',
       options: ['De betrokkenen hun bezwaren laten geven en pas vaststellen als er geen zwaar bezwaar meer ligt', 'Zelf kiezen na een korte vraag in de teamapp, omdat jij het mandaat ervoor hebt', 'Bij de dagstart met stippen stemmen en de indeling met de meeste stippen invoeren', 'Wachten met vaststellen tot de veertig mensen het eens zijn over de beste indeling'],
       answer: 'De betrokkenen hun bezwaren laten geven en pas vaststellen als er geen zwaar bezwaar meer ligt',
-      close: 'Wachten met vaststellen tot de veertig mensen het eens zijn over de beste indeling',
       why: 'Het is moeilijk terug te draaien en raakt veel mensen, dus vraagt het consent van wie het raakt of een adviesbesluit met echte inbreng. Wachten tot iedereen hetzelfde het beste vindt is het traagst en hier niet nodig.',
     },
     {

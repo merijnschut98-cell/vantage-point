@@ -1166,7 +1166,7 @@ export default {
             "“Sorry, we don’t lower our rates, not even for regular clients.”"
           ],
           "answer": "“If you confirm the start date this week, I can look at the fee.”",
-          "why": "It ties your step to one of theirs. The second gives for nothing, the third is heard as yes, and the fourth closes the talk."
+          "why": "Asking them to confirm the start date ties your step to one of theirs. “5% off” gives for nothing, “I’ll see what I can do” is heard as yes, and “we don’t lower our rates” closes the talk."
         }
       ],
       "parts": [
@@ -2955,7 +2955,7 @@ export default {
             "“Friday won’t work for the full analysis. Key findings Friday, the rest Tuesday.”"
           ],
           "answer": "“Friday won’t work for the full analysis. Key findings Friday, the rest Tuesday.”",
-          "why": "It states the position, gives an option and doesn’t apologise or attack. The first and third hedge; the second blames."
+          "why": "It states the position, gives an option and doesn’t apologise or attack. “Sorry to bother you” and “just wanted to check” hedge; “you should have told me sooner” blames."
         }
       ],
       "parts": [
@@ -3092,7 +3092,7 @@ export default {
             "“Thanks for the data. I need the last two weeks too, by Wednesday.”"
           ],
           "answer": "“Thanks for the data. I need the last two weeks too, by Wednesday.”",
-          "why": "It thanks for real work and then asks clearly, as an equal. The first two defer; the third withholds appreciation."
+          "why": "It thanks for real work and then asks clearly, as an equal. “Sorry to take up your time” and “you probably know best” defer; “no need to thank you” withholds appreciation."
         },
         {
           "q": "In a court study two witnesses tell the same story: one with “sort of” and “I guess”, the other without. Who did participants find more credible?",

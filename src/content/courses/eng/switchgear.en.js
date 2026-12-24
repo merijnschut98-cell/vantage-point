@@ -62,13 +62,13 @@ export default {
           id: 'disconnector',
           title: 'Disconnector and earthing switch',
           teach: [
-            'A disconnector may only be operated without current. Its job is to create a safe, reliable gap, so people can work behind it.\n\nAn earthing switch connects a dead section to earth, so that if voltage comes back by mistake, the current flows to earth and not through a person. In modern units these functions are often combined in one switch, with mechanical interlocks that block the wrong sequence, such as earthing a cable that is still live.',
+            'A disconnector may only be operated without current. Its job is to create a safe, reliable gap, so people can work behind it.\n\nAn earthing switch connects a dead section to earth, so that unexpected voltage flows to earth and not through a person. In modern units these functions are often in one switch, with interlocks: it can only go to earth once it is open.\n\nThe interlock does not know whether the cable is dead: voltage can still come from the far end. So always test first.',
           ],
           why: [
-            'A disconnector has no arc-quenching system: opening it under current draws an arc that does not go out. So it stays simple and dependable when open. An earthing switch gives stray voltage a safe path to ground.',
+            'A disconnector has no arc-quenching system: opened under current, its arc does not go out. An earthing switch gives stray voltage a safe path to ground. An interlock sees only its own switch, not the cable voltage.',
           ],
           simpler: [
-            'Think of a drawbridge. You only raise it when no traffic is crossing, and then it stands clearly open. A disconnector works like that: it makes a safe separation when no current flows. A lock stops anyone raising the bridge while traffic is still coming.',
+            'Think of a drawbridge. You only raise it when no traffic is crossing, and then it stands clearly open. A disconnector works like that: it makes a safe separation when no current flows. The lock only watches the barrier on your side. Is someone coming from the far side? You check that yourself.',
           ],
           ask: ['r1'],
         },
@@ -169,7 +169,7 @@ export default {
         { term: 'Load-break switch', def: 'Switches normal load and can close onto a fault, but cannot interrupt a short circuit.' },
         { term: 'Fuse', def: 'Interrupts a fault by melting, once; then it must be replaced.' },
         { term: 'Disconnector', def: 'Operated without current to create a safe gap for work.' },
-        { term: 'Earthing switch', def: 'Connects a dead section to earth, so returning voltage flows to earth instead of through a person.' },
+        { term: 'Earthing switch', def: 'Connects a section to earth after a test has shown it is dead, so returning voltage flows to earth instead of through a person.' },
       ],
     },
     {
@@ -259,7 +259,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Stedin designs a new secondary substation on a 10 kV ring. The fault level at that spot is 250 MVA, the highest load on the ring cable is 400 A.\n\nRated voltage: 10 kV network, so 12 kV equipment. Rated current: 630 A, above the 400 A. A fault level of 250 MVA gives a fault current of about 14.4 kA, so the short-time withstand current must be at least that; the standard RMU with 16 kA for 1 s fits. The first peak is then about 36 kA, and the plate says 40 kA. All four ratings sit above the duty, with some room for growth.',
+            text: 'Stedin designs a new secondary substation on a 10 kV ring. The fault level at that spot is 250 MVA, the highest load on the ring cable is 400 A.\n\nRated voltage: 10 kV network, so 12 kV equipment. Rated current: 630 A, above the 400 A. A fault level of 250 MVA gives a fault current of about 14.4 kA, so the short-time withstand current must be at least that; the standard RMU with 16 kA for 1 s fits. The first peak is then about 36 kA, and the plate says 40 kA. All four ratings sit above what can occur there, with some room for growth.',
           },
           ask: ['r4'],
         },
@@ -550,7 +550,7 @@ export default {
             kind: 'faded',
             text: 'An HV/MV substation of Liander has two 40 MVA transformers, each with an impedance of 12%, feeding a 10 kV busbar in two halves. The bus coupler is normally open. The 10 kV switchgear is rated 20 kA. The planner wants to close the coupler permanently, so both transformers share the growing load.',
             ask: 'What happens to the fault level, and what do you ask?',
-            reveal: 'With a strong HV grid behind it, one transformer limits the fault level to about 333 MVA, roughly 19.2 kA: just under the 20 kA rating. With the coupler closed both feed the fault: about 667 MVA, roughly 38.5 kA, almost double the rating. These are upper bounds, because the HV grid adds some impedance, but the margin is gone.\n\nAsk: can the load be shared another way, by moving feeders between halves? If closing is needed, which lever: a fault current limiter in the coupler, or new 31.5 kA switchgear? And who signs off the fault level check before the coupler is closed?',
+            reveal: 'With a strong HV grid behind it, one transformer limits the fault level to about 333 MVA, roughly 19.2 kA: just under the 20 kA rating. With the coupler closed both feed the fault: about 667 MVA, roughly 38.5 kA, almost double the rating. These are quick estimates: the impedance of the HV grid takes a little off, the voltage factor in the standard adds a little. Either way the margin is gone.\n\nAsk: can the load be shared another way, by moving feeders between halves? If closing is needed, which lever: a fault current limiter in the coupler, or new 31.5 kA switchgear? And who signs off the fault level check before the coupler is closed?',
           },
           ask: ['r1'],
         },
@@ -722,7 +722,7 @@ export default {
           id: 'arc',
           title: 'Mimic diagram and internal arc',
           teach: [
-            'On site you see a mimic diagram on the front of the switchgear: a line drawing of the circuit with indicators that show which switch is open, closed or earthed. A pressure gauge shows the gas is still in. Interlocks and padlocks block wrong operations.\n\nThe main risk is an internal arc, a fault inside the cabinet. Good switchgear is tested for it (internal arc classification), so the blast is vented away from the operator.',
+            'On site you see a mimic diagram on the front of the switchgear: a line drawing of the circuit with indicators that show which switch is open, closed or earthed. A pressure gauge shows the gas is still in. Interlocks and padlocks block many wrong operations, but do not test for voltage.\n\nThe main risk is an internal arc, a fault inside the cabinet. Good switchgear is tested for it (internal arc classification), so the blast is vented away from the operator.',
           ],
           why: [
             'In a closed cabinet the arc has nowhere to go: the heat pressurises the gas at lightning speed. Without an outlet the cabinet can burst. A tested installation channels that pressure along a known route, away from the operator.',
@@ -1264,7 +1264,7 @@ export default {
           hint: 'Think about why SF6 is being phased out, and what a leaked kilo does long after the leak.',
           options: ['How fast a gas leaks through a seal, compared with air', 'How well a gas insulates compared with dry air', 'How strongly a gas warms the climate compared with CO2', 'How much a gas costs to recover compared with SF6'],
           answer: 'How strongly a gas warms the climate compared with CO2',
-          why: 'Global warming potential over 100 years: CO2 is 1, SF6 about 23,500.',
+          why: 'Global warming potential over 100 years: CO2 is 1, SF6 about 23,500. Nike once filled the air cushions in its shoes with SF6 too; since 2006 it has used nitrogen.',
         },
         {
           q: 'What changes from 1 January 2035 for the installed SF6 fleet?',
@@ -1439,7 +1439,7 @@ export default {
           q: 'Where must the lower overcurrent setting lie?',
           options: ['Just below the normal load current, to be on the safe side', 'Above the highest normal load and below the lowest fault current', 'At the cable rating, the current the cable can carry', 'Above the highest fault current, so that it does not trip by mistake, not even briefly'],
           answer: 'Above the highest normal load and below the lowest fault current',
-          why: 'Otherwise it either trips on normal load or misses real faults.',
+          why: 'Otherwise it either trips on normal load or misses real faults. On a drawing this often shows as 50/51: not a fraction but two function numbers, 50 for instant and 51 for delayed.',
         },
         {
           q: 'What does earth-fault protection typically measure?',
@@ -1620,7 +1620,7 @@ export default {
           q: 'Why does a grid operator want selectivity in its grid?',
           options: ['So the fault current in the grid stays lower', 'So as few customers as possible lose power in a fault', 'So the protections trip at the same moment in a fault', 'So a fault is automatically rerouted through the ring'],
           answer: 'So as few customers as possible lose power in a fault',
-          why: 'Only the protection closest to the fault trips, so as few customers as possible lose power. Everything above it, closer to the source, stays on.',
+          why: 'Only the protection closest to the fault trips, so as few customers as possible lose power. Everything above it, closer to the source, stays on. You want the same at home: a faulty toaster takes out one circuit, not the whole street.',
         },
       ],
       practice: [
@@ -1981,7 +1981,7 @@ export default {
           id: 'rules',
           title: 'The five safety rules',
           teach: [
-            'Most work on the grid is done dead: with the part you work on switched off and made safe. For that, the European standard EN 50110 (Dutch edition NEN-EN 50110) sets five safety rules, always in this order.\n\n1. Disconnect completely, on all sides power can come from. 2. Secure against reconnection, with a lock and a tag.\n\n3. Verify that it is dead, with a tester proven on a known live source just before use. 4. Earth and short-circuit.\n\n5. Protect against adjacent live parts, with shields or barriers.',
+            'Most work on the grid is done dead: with the part you work on switched off and made safe. For that, the European standard EN 50110 (Dutch edition NEN-EN 50110) sets five safety rules, always in this order.\n\n1. Disconnect completely, on all sides power can come from. 2. Secure against reconnection, with a lock and a tag.\n\n3. Verify that it is dead, with a tester proven on a live source before and after. 4. Earth and short-circuit.\n\n5. Protect against adjacent live parts, with shields or barriers.',
           ],
           why: [
             'Each rule closes a different gap: isolating removes the source, locking keeps it away, testing proves it, earthing catches what still gets in and screening covers what is still live.',
@@ -2047,7 +2047,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Work on an MV cable between secondary substations 8 and 9. The control room and the IV prepare a switching plan. A technician opens the switches in both stations (rule 1), locks them and hangs tags (rule 2).\n\nIn both stations, they test that all three cores are dead, after first proving the tester on a live source (rule 3). They close the earthing switches at both ends (rule 4) and cover nearby live parts in the station (rule 5). Only then does the WV release the cable for the jointing crew. In the trench, before cutting, the crew identifies the right cable and proves it dead again, for example with a remote cable-spiking tool.',
+            text: 'Work on an MV cable between secondary substations 8 and 9. The control room and the IV prepare a switching plan. A technician opens the switches in both stations (rule 1), locks them and hangs tags (rule 2).\n\nIn both stations, they test that all three cores are dead, proving the tester on a live source before and after (rule 3). They close the earthing switches at both ends (rule 4) and cover nearby live parts in the station (rule 5). Only then does the WV release the cable for the jointing crew. In the trench, before cutting, the crew identifies the right cable and proves it dead again, for example with a remote cable-spiking tool.',
           },
           ask: ['r4'],
         },
@@ -2172,7 +2172,7 @@ export default {
             'Then rule 4. In a modern RMU the earthing switch does it: interlocked with the load-break switch, so it can only close when the cable switch is open. Earthing switches with a making capacity (class E1 or E2 in IEC 62271-102) can close onto a live cable a few times; class E0 cannot.\n\nAt the work location itself, such as an opened cable in a trench, the crew adds an earthing set: portable clamps and cables that connect all three phases to each other and to earth, visible on site.',
           ],
           why: [
-            'The earthing switch shorts the cable to earth, so that voltage which still gets in finds a path of very low resistance. Because of the interlock it can only close when the cable switch is open.',
+            'The earthing switch shorts the cable to earth, so voltage that still gets in finds a path of very low resistance. It can only close when the cable switch is open; the interlock does not see far-end voltage.',
           ],
           simpler: [
             'A lightning rod gives the discharge a thick, short route to the ground, so it does not search through the roof and walls. Earthing does that for unexpected voltage: the current takes the path of least resistance.',

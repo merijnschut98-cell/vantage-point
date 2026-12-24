@@ -249,10 +249,10 @@ export default {
       source: { lesson: 'pm.intake.coalition', quote: 'Three weeks to a management decision can work, but as a proposed decision' },
       kind: 'best',
       q: 'The plant manager wants the MT to decide on moving from three to two shifts in three weeks. The works council knows nothing yet. What is the best approach?',
-      options: ['Say three weeks works as an intended decision and brief the works council informally this week', 'Take the MT decision and inform the works council afterwards so it can explain it', 'Convince the shift leads first so there is support, and involve the works council after the roll-out', 'Postpone the MT decision until the works council has given formal advice, even if that takes months'],
+      options: ['Say three weeks works as an intended decision and brief the works council informally this week', 'Take the MT decision and inform the works council afterwards so it can explain it', 'Convince the shift leads first so there is support, and involve the works council after the roll-out', 'Postpone the MT decision until the works council has given formal consent, even if that takes months'],
       answer: 'Say three weeks works as an intended decision and brief the works council informally this week',
-      close: 'Postpone the MT decision until the works council has given formal advice, even if that takes months',
-      why: 'The MT takes an intended decision; the works council is briefed beforehand so it thinks along instead of blocking afterwards. Postponing until the formal advice is also defensible and wins when the council is already openly opposed and pushing on costs more than waiting; a few weeks now prevent months of delay later.',
+      close: 'Postpone the MT decision until the works council has given formal consent, even if that takes months',
+      why: 'The MT takes an intended decision; it only becomes final when the works council consents. Brief the council beforehand and it thinks along instead of blocking afterwards. Waiting for the formal consent first is also defensible and wins when the council is already openly opposed and pushing on costs more than waiting.',
     },
     {
       id: 'b22',
@@ -478,7 +478,7 @@ export default {
       options: ['“What will you do with the result once it is ready?”', '“What decision will this help you make?”', '“Who gets the report first?”', '“Is a reorganisation planned?”'],
       answer: '“What decision will this help you make?”',
       close: '“What will you do with the result once it is ready?”',
-      why: '“What decision will this help you make?” is direct and kind and invites an honest answer. “What will you do with the result” is also good and wins when you want to open more softly; the last two accuse or give away your suspicion.',
+      why: '“What decision will this help you make?” is direct and kind and invites an honest answer. “What will you do with the result” is also good and wins when you want to open more softly; asking who sees the report first or whether a reorganisation is planned accuses or gives away your suspicion.',
     },
     {
       id: 'b41',
@@ -521,7 +521,7 @@ export default {
       options: ['“Expect 3 years, at the limit; with 25% lower benefits 4 years. First convert one machine and measure for three months.”', '“A certain 3 years: the production manager knows the benefits of their department best and has done it before.”', '“A range of low, expected and high; the controller works out the net present value, and then we decide together with the sponsor.”', '“Estimated a bit more optimistically it is well under the 3-year limit, so we can start now without a pilot.”'],
       answer: '“Expect 3 years, at the limit; with 25% lower benefits 4 years. First convert one machine and measure for three months.”',
       close: '“A range of low, expected and high; the controller works out the net present value, and then we decide together with the sponsor.”',
-      why: 'The first answer is honest about the limit, says what happens if benefits fall short and turns an uncertain yes into a small, smart step. The range with NPV is also good and wins when the director already agrees with the approach and only wants to see the calculation; here it lacks the step that reduces the risk.',
+      why: '“Expect 3 years, at the limit” is honest about the limit, says what happens if benefits fall short and turns an uncertain yes into a small, smart step. The range with NPV is also good and wins when the director already agrees with the approach and only wants to see the calculation; here it lacks the step that reduces the risk.',
     },
   ],
 };

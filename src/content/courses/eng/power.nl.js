@@ -2437,7 +2437,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Een dubbelwerkende pneumatische cilinder, boring 50 mm en slag 200 mm, werkt op 6 bar overdruk, 2 cycli per minuut, 4.000 uur per jaar. Hij verbruikt zo’n 26.000 m³ vrije lucht per jaar. Bij 0,11 kWh per m³ en €0,15 per kWh is dat zo’n 2.900 kWh, ruwweg €430 per jaar, nog zonder lekken.',
+            text: 'Een dubbelwerkende pneumatische cilinder, boring 50 mm en slag 200 mm, werkt op 6 bar overdruk, 20 cycli per minuut, 4.000 uur per jaar. Hij verbruikt zo’n 26.000 m³ vrije lucht per jaar. Bij 0,11 kWh per m³ en €0,15 per kWh is dat zo’n 2.900 kWh, ruwweg €430 per jaar, nog zonder lekken.',
             ask: 'Wat betekent dit voor een lijn met 40 van zulke cilinders?',
             reveal: 'Dat is zo’n €17.000 per jaar aan lucht, nog zonder lekken.\n\nEen elektrische actuator voor de drukste cilinders is het bekijken waard.',
           },

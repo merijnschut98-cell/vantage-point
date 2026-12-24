@@ -487,7 +487,7 @@ export default {
             'That the box came back with a different carrier',
             'That the manual was completely rewritten in May',
           ],
-          why: 'The note and the place of the manual carry the point. That it was rewritten in May is about the manual too, but not about where it is. Take that out, along with lunch and the carrier, and nothing falls over.',
+          why: 'The note and the place of the manual carry the point. That it was rewritten in May is about the manual too, but not about where it is. Take that out, along with lunch and the carrier, and nothing falls over. The lunch was surely good; it just does nothing for your point.',
         },
         {
           q: 'You have told about that night. The plant manager asks: “Was that one time or does it happen more often?” You counted four reports since September. What do you say?',

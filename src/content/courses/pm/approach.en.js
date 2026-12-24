@@ -37,7 +37,7 @@ export default {
           id: 'products',
           title: 'What each phase leaves behind',
           teach: [
-            'Each phase leaves one thing behind that the next one needs: a phase product. Without it, the next phase does not know what it builds on.\n\nDefine delivers a project order: one page with the agreed problem. Measure delivers a baseline: how long it takes now, in numbers everyone agrees with. Analyse delivers verified causes, checked with figures. Improve delivers a tested solution with an introduction plan. Control delivers a handover plan, a handover and the proven result.',
+            'Each phase leaves one thing behind that the next one needs: a phase product. Without it, the next phase does not know what it builds on.\n\nDefine delivers a project charter: one page with the agreed problem. Measure delivers a baseline: how long it takes now, in numbers everyone agrees with. Analyse delivers verified causes, checked with figures. Improve delivers a tested solution with an introduction plan. Control delivers a handover plan, a handover and the proven result.',
           ],
           why: [
             'Phases build on each other. If a phase leaves its product behind, the next one has to guess what the last one decided, and it guesses differently from the rest.',
@@ -92,7 +92,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A grid operator wants “faster job preparation for low-voltage connections”. You walk the route.\n\nDefine: job preparation now takes 15 working days on average and must go to 10. Phase product: a project order, signed by the head of planning (the sponsor).\nMeasure: forty connections over four weeks give 15 working days as the baseline.\nAnalyse: the waiting time sits mostly with permits that arrive late.\nImprove: a pilot in week 8, finished in week 20, on a plan with a baseline schedule.\nControl: the new checklist is part of the regular work of four planners; the team leader takes it over. After eight weeks of measuring, the average is 11 working days. The steering group takes the closing decision.',
+            text: 'A grid operator wants “faster job preparation for low-voltage connections”. You walk the route.\n\nDefine: job preparation now takes 15 working days on average and must go to 10. Phase product: a project charter, signed by the head of planning (the sponsor).\nMeasure: forty connections over four weeks give 15 working days as the baseline.\nAnalyse: the waiting time sits mostly with permits that arrive late.\nImprove: a pilot in week 8, finished in week 20, on a plan with a baseline schedule.\nControl: the new checklist is part of the regular work of four planners; the team leader takes it over. After eight weeks of measuring, the average is 11 working days. The steering group takes the closing decision.',
           },
           ask: ['r2'],
         },
@@ -104,11 +104,11 @@ export default {
           options: [
             'A baseline measurement everybody accepts',
             'A control plan with the proven result',
-            'An agreed problem and a mandate document',
+            'An agreed problem with a project charter',
             'A tested solution, brought in on a plan',
           ],
-          answer: 'An agreed problem and a mandate document',
-          why: 'Define delivers what the project is: an agreed problem and a mandate document. The other three are the products of Measure, Control and Improve; each builds on Define.',
+          answer: 'An agreed problem with a project charter',
+          why: 'Define delivers what the project is: an agreed problem and a project charter. The other three are the products of Measure, Control and Improve; each builds on Define.',
         },
         {
           q: 'Why do you not draw up a schedule before the problem is agreed?',
@@ -174,12 +174,12 @@ export default {
           kind: 'match',
           q: 'Match each phase to the phase product it must leave behind.',
           pairs: [
-            ['Define', 'A project order with an agreed problem'],
+            ['Define', 'A project charter with an agreed problem'],
             ['Measure', 'A baseline everyone agrees with'],
             ['Analyse', 'Verified causes'],
             ['Control', 'A handover plan, a handover and the proven result'],
           ],
-          why: 'Each phase leaves behind what the next one needs: the order, the baseline, the confirmed causes and, at the end, the handover.',
+          why: 'Each phase leaves behind what the next one needs: the charter, the baseline, the confirmed causes and, at the end, the handover.',
         },
       ],
       situation: {
@@ -239,9 +239,9 @@ export default {
             'Rewrite the project plan so that it is yours and you understand it well',
             'Hold a new kick-off to have the team commit again to the plan',
             'Ask the team for a new status report with the actions listed in one place',
-            'Read the project mandate, the plan and the latest status reports and talk to the team',
+            'Read the project charter, the plan and the latest status reports and talk to the team',
           ],
-          answer: 'Read the project mandate, the plan and the latest status reports and talk to the team',
+          answer: 'Read the project charter, the plan and the latest status reports and talk to the team',
           why: 'First see what is really there: reading and talking, two days spent on understanding and not on changing. Rewriting or starting over throws away good agreements before you know them.',
         },
       ],
@@ -281,13 +281,13 @@ export default {
           id: 'documents',
           title: 'Documents in a fixed order',
           teach: [
-            'Read the documents in a fixed order: the project order, the plan, the last three status reports (the project leader’s regular updates), the decision list and the risk list. The order shows what was intended, the reports show what happened.\n\nThe difference between the two is your job. If every report says “green” while the actions pile up, the report measures something other than reality.',
+            'Read the documents in a fixed order: the project charter, the plan, the last three status reports (the project leader’s regular updates), the decision list and the risk list. The charter shows what was intended, the reports show what happened.\n\nThe difference between the two is your job. If every report says “green” while the actions pile up, the report measures something other than reality.',
           ],
           why: [
-            'A report tells you what the writer wants you to know. Only when laid next to the order do you see what is missing, such as actions piling up while the colour stays green.',
+            'A report tells you what the writer wants you to know. Only when laid next to the charter do you see what is missing, such as actions piling up while the colour stays green.',
           ],
           simpler: [
-            'Think of a shopping list and the receipt. The list shows what you meant to buy, the receipt what you really bought. The difference between the two tells the story. That is how you lay the order next to the status reports.',
+            'Think of a shopping list and the receipt. The list shows what you meant to buy, the receipt what you really bought. The difference between the two tells the story. That is how you lay the charter next to the status reports.',
           ],
           ask: ['r0', 'c0'],
         },
@@ -309,7 +309,7 @@ export default {
           id: 'missing',
           title: 'The missing phase product',
           teach: [
-            'Then walk the DMAIC route and look for the missing phase product. Is there a project order with an agreed problem, a baseline everyone agrees with, a plan with a baseline schedule (the approved schedule you measure against later), a working rhythm? Fill in what is missing, in the order of the route: not everything at once and not by starting over.\n\nIf the order is missing, start there: without it the rest has nothing to rest on.',
+            'Then walk the DMAIC route and look for the missing phase product. Is there a project charter with an agreed problem, a baseline everyone agrees with, a plan with a baseline schedule (the approved schedule you measure against later), a working rhythm? Fill in what is missing, in the order of the route: not everything at once and not by starting over.\n\nIf the charter is missing, start there: without it the rest has nothing to rest on.',
           ],
           why: [
             'A missing phase product is a hole under everything that comes after. Whoever fills the holes in route order builds on what already stands instead of tearing it down.',
@@ -319,7 +319,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At a manufacturer you take over a project preparing a production line move.\n\nDay 1: talk with the sponsor, who decides and confirms the budget. Day 2: you read the order, the plan and three status reports; all three say “green”. Day 3: four conversations of 20 minutes with team members. Two independently say that the machine supplier hasn’t confirmed a date. Day 4: status check: 14 open actions, 9 older than four weeks (64%). The plan has no baseline schedule and the line’s current throughput is recorded nowhere: two phase products are missing. Day 5: you give the sponsor three findings and one proposal: first the supplier’s date, then a baseline of the line and a baseline schedule.',
+            text: 'At a manufacturer you take over a project preparing a production line move.\n\nDay 1: talk with the sponsor, who decides and confirms the budget. Day 2: you read the charter, the plan and three status reports; all three say “green”. Day 3: four conversations of 20 minutes with team members. Two independently say that the machine supplier hasn’t confirmed a date. Day 4: status check: 14 open actions, 9 older than four weeks (64%). The plan has no baseline schedule and the line’s current throughput is recorded nowhere: two phase products are missing. Day 5: you give the sponsor three findings and one proposal: first the supplier’s date, then a baseline of the line and a baseline schedule.',
           },
           ask: ['r3'],
         },
@@ -332,12 +332,12 @@ export default {
           options: [
             'The plan as the sponsor and the client approved it',
             'The steering group’s decision log since the start',
-            'The last three status reports, next to the project mandate',
+            'The last three status reports, next to the project charter',
             'The risk register as the previous project manager wrote it',
           ],
-          answer: 'The last three status reports, next to the project mandate',
+          answer: 'The last three status reports, next to the project charter',
           close: 'The steering group’s decision log since the start',
-          why: 'The project mandate shows what was intended, the status reports what happened; the difference is your work. The decision log is defensible and wins when you want to know who decided what, but it does not show progress.',
+          why: 'The project charter shows what was intended, the status reports what happened; the difference is your work. The decision log is defensible and wins when you want to know who decided what, but it does not show progress.',
         },
         {
           q: 'The team works with its own schedule in Excel that is newer than the schedule in the project file. Against which do you measure progress?',
@@ -363,28 +363,28 @@ export default {
           hint: 'Think about why you took that first measurement.',
         },
         {
-          q: 'You see there is a schedule but no written project mandate. What do you do?',
+          q: 'You see there is a schedule but no written project charter. What do you do?',
           options: [
-            'Keep working with the schedule; a mandate document is merely a formality',
-            'First have the sponsor establish the mandate',
-            'Hold a kick-off in which the team confirms the mandate verbally',
-            'Have the team write a mandate itself and treat it as established',
+            'Keep working with the schedule; a charter is merely a formality',
+            'First have the sponsor establish the charter',
+            'Hold a kick-off in which the team confirms the charter verbally',
+            'Have the team write a charter itself and treat it as established',
           ],
-          answer: 'First have the sponsor establish the mandate',
-          why: 'Without a mandate nobody knows what the plan is checked against, and the sponsor has to stand behind it. A verbal confirmation or a mandate written by the team does not carry their signature.',
+          answer: 'First have the sponsor establish the charter',
+          why: 'Without a charter nobody knows what the plan is checked against, and the sponsor has to stand behind it. A verbal confirmation or a charter written by the team does not carry their signature.',
         },
         {
           kind: 'all',
           q: 'On Tuesday you take over a running project. Which things belong in the first two days? Select all that apply.',
           options: [
             'Write a new plan that is yours',
-            'Read what is there and talk to the team',
+            'Talk to the sponsor and read what is there',
             'Hold a kick-off where the team commits again',
             'First understand what your predecessor promised',
             'Leave good agreements alone until you know them',
           ],
           answers: [
-            'Read what is there and talk to the team',
+            'Talk to the sponsor and read what is there',
             'First understand what your predecessor promised',
             'Leave good agreements alone until you know them',
           ],
@@ -395,14 +395,14 @@ export default {
         {
           kind: 'order',
           q: 'You are about to read the documents of a running project. Put them in the order in which you read them.',
-          items: ['The project order', 'The plan', 'The last three status reports', 'The decision list', 'The risk list'],
-          why: 'First what was intended (order, plan), then what happened (reports, decisions), and the risk list shows what can still go wrong.',
+          items: ['The project charter', 'The plan', 'The last three status reports', 'The decision list', 'The risk list'],
+          why: 'First what was intended (charter, plan), then what happened (reports, decisions), and the risk list shows what can still go wrong.',
         },
       ],
       situation: {
         scene: 'You are at a manufacturer. The previous project lead has left and the director says: “Pick it up tomorrow, we have no time to lose.” You want two days first to read and talk.',
         ask: 'How do you ask for those two days?',
-        model: '“I start tomorrow and use the first two days for five things: talk with you, read the documents, hear the team, measure the status and report back. After that I know where we really stand and where I can gain the most speed. On Friday you get three findings and one proposal.”',
+        model: '“I start tomorrow. The first two days are for understanding: on day one I talk with you, on day two I read the charter, the plan and the latest reports. Then I hear the team and measure the status in numbers. On day five you get three findings and one proposal.”',
         rubric: [
           'Promises to start tomorrow',
           'Turns the two days into a concrete programme',
@@ -413,7 +413,7 @@ export default {
             '“The team is already unsettled. If you start asking questions it only gets worse.”',
             '“The plan is there, you only have to execute it.”',
           ],
-          model: '“That is exactly why I want to listen: what people do not know makes them uneasy. I keep the conversations short and say I am not overturning the plan but understanding it. If the plan holds, you will see that on Friday and I carry it out. If there is a gap, we know now and not in three months.”',
+          model: '“That is exactly why I want to listen: what people do not know makes them uneasy. I keep the conversations short and say I am not overturning the plan but understanding it. If the plan holds, you will hear that on day five and I carry it out. If there is a gap, we know now and not in three months.”',
           rubric: [
             'Acknowledges the unease in the team',
             'Makes clear it is about understanding, not overturning',
@@ -895,7 +895,7 @@ export default {
           id: 'predagile',
           title: 'Predictive and agile',
           teach: [
-            'Predictive: plan first, then carry out and manage deviations. You design a new order process, build it and introduce it; it takes about six months. Waterfall (phases in a fixed order), PRINCE2 (a method with stages, themes and roles) and stage-gate (a decision gate after each phase) belong here.',
+            'Predictive: plan first, then carry out and manage deviations. You design a new order process, build it and introduce it; it takes about six months. Waterfall (phases in a fixed order), PRINCE2 (a method with stages, practices and roles) and stage-gate (a decision gate after each phase) belong here.',
             'Agile: short rounds that each deliver something that works. In rounds of two weeks you test a new weekly cut-off time with one team, see what happens and adjust. Scrum (working in sprints, short rounds), Kanban (work on a board, with a limit on what runs at once) and SAFe (agile for many teams together) belong here.',
           ],
           why: [
@@ -949,7 +949,7 @@ export default {
           id: 'framework',
           title: 'Framework, method and certificate',
           teach: [
-            'The PMBOK Guide of PMI and the ICB of IPMA are not a method but a body of knowledge: they describe what a project manager must know and be able to do. PMI and IPMA are organisations of project managers. PRINCE2 is a method, with stages, themes and roles.',
+            'The PMBOK Guide of PMI and the ICB of IPMA are not a method but a body of knowledge: they describe what a project manager must know and be able to do. PMI and IPMA are organisations of project managers. PRINCE2 is a method, with stages, roles and practices: fixed subjects such as risk and quality. They used to be called themes, and you will still hear that.',
             'A certificate proves that someone passed an exam, not how a project works. Ask further: which parts do you really use? PeopleCert, the owner of PRINCE2, also writes that the latest PRINCE2 works together with Agile, Lean and ITIL (a management method for IT services).',
           ],
           why: [
@@ -980,10 +980,10 @@ export default {
           options: [
             'A body of knowledge from PMI with performance domains',
             'An agile framework for small teams working in sprints',
-            'A method with themes, stages and roles',
+            'A method with practices, stages and roles',
             'A certificate that project managers get after an exam',
           ],
-          answer: 'A method with themes, stages and roles',
+          answer: 'A method with practices, stages and roles',
           why: 'PRINCE2 prescribes a way of working; the PMBOK Guide describes knowledge. It is neither an agile framework nor a certificate, even though an exam is attached to it.',
         },
         {
@@ -1090,7 +1090,7 @@ export default {
         },
         {
           term: 'Certificate',
-          def: 'Proof that someone followed a course and passed an exam.',
+          def: 'Proof that someone passed an exam.',
         },
         {
           term: 'DMAIC',
@@ -1129,7 +1129,7 @@ export default {
           id: 'define',
           title: 'Defining and measuring',
           teach: [
-            'DMAIC is a project structure with five phases. Define: you write a project charter (a Six Sigma project charter): the problem, the goal in numbers, the scope (what is and is not part of the project), the team and the date. For the quote: 80% within 3 working days, instead of “faster”.',
+            'DMAIC is a project structure with five phases. Define: you write a project charter: the problem, the goal in numbers, the scope (what is and is not part of the project), the team and the date. For the quote: 80% within 3 working days, instead of “faster”.',
             'Measure: you make a baseline of current performance, with a fixed definition, a fixed source and a fixed period. For the quote: 40 quotes over four weeks, 6.0 working days on average. Result of these two phases: one number everybody agrees on, and a goal you can check later.',
           ],
           why: [
@@ -2059,7 +2059,7 @@ export default {
           id: 'card',
           title: 'Three things on a card',
           teach: [
-            'Each card has three things. An owner: one name, not a group. A date by which it must be done. And a done criterion: how do we see that it is finished? For example: “wiring tested and signed by the electrician”.\n\nFive minutes per card, during set-up.',
+            'Each card has three things. An owner: one name, not a group. A date by which it must be done. And a done criterion: how do we see that it is finished? For example: “wiring tested and signed by the electrician”.\n\nTwo minutes per card, during set-up.',
           ],
           why: [
             'Every missing thing leaves a gap. Without an owner everyone thinks someone else does it, without a date there is no signal when it is late, and without a done criterion the team argues about what done means.',
@@ -2370,7 +2370,7 @@ export default {
           why: 'The client’s rules come first: what is not allowed, you need not compare. Dashboards, price and what other projects use come after.',
         },
         {
-          q: 'Six of the twelve team members already work in Jira, the other six in your board. The project is halfway. What do you do?',
+          q: 'Eight of the twelve team members already work in Jira, the other four in your board. The project is halfway. What do you do?',
           options: [
             'Move the whole team to one of the two tools this week',
             'Keep both administrations side by side, with a weekly check',

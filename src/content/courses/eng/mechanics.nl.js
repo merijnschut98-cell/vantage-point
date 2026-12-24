@@ -3233,7 +3233,7 @@ export default {
             'Een roestvast staal: 17% chroom, 12% nikkel, 2% molybdeen',
           ],
           answer: 'Een roestvast staal: 17% chroom, 12% nikkel, 2% molybdeen',
-          why: 'X staat voor hooggelegeerd staal met gewone procenten; de 2 vooraan is 0,02% koolstof. Het is 1.4404, bekend als 316L.',
+          why: 'X staat voor hooggelegeerd staal met gewone procenten; de 2 vooraan is 0,02% koolstof. Het is 1.4404, bekend als 316L. Op roestvaste bouten zie je de familie terug: A4 is de 316-kant, met molybdeen, A2 de 304-kant.',
         },
         {
           q: 'Een ontwerper kiest EN AW-6082-T6 voor een gelast aluminium frame. Wat klopt er over de naam en het lassen? Kies alle juiste antwoorden.',

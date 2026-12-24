@@ -5582,6 +5582,232 @@
       "slot",
       "long",
       "short"
+    ],
+    "speak.pressure.visible": [
+      "inside",
+      "wait",
+      "them",
+      "excuse",
+      "say"
+    ],
+    "speak.pressure.start": [
+      "sentence",
+      "stand",
+      "wobble",
+      "round",
+      "say"
+    ],
+    "speak.pressure.blank": [
+      "back",
+      "core",
+      "open",
+      "choose",
+      "reply"
+    ],
+    "speak.pressure.longday": [
+      "weigh",
+      "fixed",
+      "close",
+      "repair",
+      "switch",
+      "three"
+    ],
+    "speak.pressure.choice": [
+      "choose",
+      "reason",
+      "enough",
+      "round"
+    ],
+    "speak.pressure.holding": [
+      "silence",
+      "core",
+      "praise",
+      "theirs",
+      "reply"
+    ],
+    "speak.pressure.hanger": [
+      "word",
+      "two",
+      "leave",
+      "round",
+      "again"
+    ],
+    "speak.pressure.impromptu": [
+      "yours",
+      "person",
+      "wish",
+      "stop",
+      "say"
+    ],
+    "speak.pressure.abc": [
+      "hear",
+      "answer",
+      "check",
+      "round"
+    ],
+    "speak.pressure.floor": [
+      "finish",
+      "give",
+      "back",
+      "third",
+      "round",
+      "reply"
+    ],
+    "speak.pressure.loaded": [
+      "spot",
+      "fair",
+      "dodge",
+      "round",
+      "reply"
+    ],
+    "speak.pressure.dontknow": [
+      "split",
+      "row",
+      "trust",
+      "promise",
+      "reply"
+    ],
+    "speak.pressure.claim": [
+      "three",
+      "proof",
+      "listener",
+      "say"
+    ],
+    "speak.pressure.both": [
+      "nod",
+      "strong",
+      "weak",
+      "round"
+    ],
+    "speak.pressure.concede": [
+      "which",
+      "grant",
+      "answer",
+      "keep",
+      "reply"
+    ],
+    "speak.pressure.yield": [
+      "before",
+      "public",
+      "bend",
+      "truth",
+      "reply"
+    ],
+    "speak.talk.summary": [
+      "wait",
+      "back",
+      "wrong",
+      "round",
+      "reply"
+    ],
+    "speak.talk.feeling": [
+      "two",
+      "name",
+      "size",
+      "sense",
+      "reply"
+    ],
+    "speak.talk.worry": [
+      "mood",
+      "choose",
+      "under",
+      "leave",
+      "reply"
+    ],
+    "speak.talk.room": [
+      "who",
+      "unsaid",
+      "invite",
+      "bridge",
+      "reply"
+    ],
+    "speak.talk.open": [
+      "closed",
+      "make",
+      "fake",
+      "one",
+      "say"
+    ],
+    "speak.talk.hook": [
+      "list",
+      "word",
+      "which",
+      "round",
+      "reply"
+    ],
+    "speak.talk.funnel": [
+      "broad",
+      "precise",
+      "aim",
+      "start",
+      "round",
+      "coach"
+    ],
+    "speak.talk.upward": [
+      "reason",
+      "place",
+      "quiet",
+      "noanswer",
+      "reply"
+    ],
+    "speak.talk.opener": [
+      "greeting",
+      "see",
+      "detail",
+      "short",
+      "round"
+    ],
+    "speak.talk.exit": [
+      "offer",
+      "take",
+      "stop",
+      "round",
+      "say"
+    ],
+    "speak.talk.floor": [
+      "place",
+      "hands",
+      "curious",
+      "same",
+      "round",
+      "say"
+    ],
+    "speak.talk.business": [
+      "signal",
+      "open",
+      "nottoday",
+      "tactic",
+      "reply"
+    ],
+    "speak.talk.yesand": [
+      "but",
+      "and",
+      "mean",
+      "round",
+      "say"
+    ],
+    "speak.talk.build": [
+      "useful",
+      "add",
+      "problem",
+      "honest",
+      "reply"
+    ],
+    "speak.talk.cool": [
+      "slow",
+      "name",
+      "aim",
+      "break",
+      "stop",
+      "reply"
+    ],
+    "speak.talk.steer": [
+      "weigh",
+      "honour",
+      "park",
+      "question",
+      "round",
+      "reply"
     ]
   }
 }

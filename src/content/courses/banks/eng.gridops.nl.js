@@ -75,11 +75,9 @@ export default {
       topic: 'connect',
       level: 3,
       source: { lesson: 'eng.gridops.data', quote: 'Een twin is zo goed als zijn topologie.' },
-      kind: 'best',
       q: 'Een netbeheerder moet binnen zes weken een congestieberekening afronden voor een wijk waarvan de digital twin rust op LS-aansluitingen die voor ongeveer 70% kloppen. De uitkomst bepaalt hoeveel nieuwe aansluitingen er passen. Wat is de beste manier om met de data om te gaan?',
       options: ['Draai de berekening zoals hij is en voeg een veiligheidsmarge toe voor de fout in het register, en herhaal hem als de opschoning van het GIS is afgerond', 'Controleer eerst de topologie waar het model overbelasting toont, met stations- en slimmemeterdata per straat, en accepteer elders minder nauwkeurigheid', 'Stel de berekening uit tot het hele GIS-register van de regio is opgeschoond en draai hem dan op de schone data', 'Vervang de twin door de belasting gemeten in het onderstation, zonder enig model van het LS-net eronder'],
       answer: 'Controleer eerst de topologie waar het model overbelasting toont, met stations- en slimmemeterdata per straat, en accepteer elders minder nauwkeurigheid',
-      close: 'Draai de berekening zoals hij is en voeg een veiligheidsmarge toe voor de fout in het register, en herhaal hem als de opschoning van het GIS is afgerond',
       why: 'Een verkeerde topologie geeft voor hele straten verkeerde congestieantwoorden, dus een marge op een slecht model herstelt dat niet; een marge past bij een kleine willekeurige fout, niet bij een huis aan de verkeerde kabel. Een opschoonactie voor de hele regio kost jaren en vervalt weer. Controleren waar het besluit valt, met metingen per station en straat (privacyregels beperken slimmemeterdata tot dat niveau), geeft op tijd een bruikbaar antwoord.',
     },
     {
@@ -220,7 +218,7 @@ export default {
       options: ['Begin met bundelen, want de grootste verspilling heeft het meest te winnen en reizen is waar ploegen het meeste verliezen', 'Laat de ploegleider beslissen, want de ploeg kent het werk het best', 'Doe beide tegelijk, zodat er geen verspilling overblijft, en meet na een jaar opnieuw', 'Vraag per ingreep hoeveel punten van de dienst hij teruggeeft, niet hoe groot de verspilling is waarop hij mikt'],
       answer: 'Vraag per ingreep hoeveel punten van de dienst hij teruggeeft, niet hoe groot de verspilling is waarop hij mikt',
       close: 'Begin met bundelen, want de grootste verspilling heeft het meest te winnen en reizen is waar ploegen het meeste verliezen',
-      why: 'De grootste verspilling is niet automatisch de grootste winst: het gaat om het deel dat een ingreep wegneemt. Bundelen haalt misschien maar een kwart van het reizen weg, kitting de helft van de materiaal- en zoektijd. Vragen hoeveel punten elk teruggeeft, beslist de volgorde op feiten. Beginnen bij de grootste verspilling is de verleidelijke tweede keuze.',
+      why: 'De grootste verspilling is niet automatisch de grootste winst: het gaat om het deel dat een ingreep wegneemt. Bundelen haalt misschien maar een kwart van het reizen weg, kitting de helft van de materiaal- en zoektijd. Vragen hoeveel punten elk teruggeeft, beslist de volgorde op feiten. Beginnen bij de grootste verspilling is alleen verdedigbaar als niemand de winst kan schatten.',
     },
 
     // ---- outage: Storingen en assetrisico ----
@@ -291,11 +289,9 @@ export default {
       topic: 'outage',
       level: 3,
       source: { lesson: 'eng.gridops.assets', quote: 'zoals alleen op afstand schakelen zodat niemand ervoor staat' },
-      kind: 'best',
       q: 'Een netbeheerder ontdekt dat een type MS-schakelinstallatie een faalwijze heeft die een intern vlamboogincident kan geven. Er staan 40 exemplaren van dat type in het net en het budget laat 6 vervangingen per jaar toe. 9 ervan staan in stations die een ziekenhuis of een tunnel voeden en de 12 oudste staan in bedrijventerreinen. Wat is de beste aanpak?',
       options: ['Vervang eerst de 12 oudste, want leeftijd is het sterkste teken van de faalwijze en zij staan het langst onder belasting', 'Vervang per jaar 6 door loting gekozen exemplaren, zodat geen regio wordt voorgetrokken en het budget gelijk verdeeld is', 'Wacht op de eerste uitval van een exemplaar voordat je ingrijpt, want de faalkans per exemplaar is per jaar laag', 'Laat de 40 exemplaren nu op afstand bedienen en vervang op effect, te beginnen met de 9 bij het ziekenhuis en de tunnel'],
       answer: 'Laat de 40 exemplaren nu op afstand bedienen en vervang op effect, te beginnen met de 9 bij het ziekenhuis en de tunnel',
-      close: 'Vervang eerst de 12 oudste, want leeftijd is het sterkste teken van de faalwijze en zij staan het langst onder belasting',
       why: 'Een bekende zwakte in een type is een typeprobleem: dat krijgt een programma voor de hele populatie, met intussen een tussenmaatregel, zoals alleen op afstand schakelen zodat niemand voor de kast staat. De faalkans is voor alle 40 gelijk, dus de volgorde van vervangen volgt het effect. Leeftijd is hier een zwakkere leidraad dan effect; de oudste in bedrijventerreinen komen na de exemplaren die een ziekenhuis en een tunnel voeden.',
     },
     {
@@ -343,7 +339,7 @@ export default {
         ['Hetzelfde station piekt op elke winterse werkdagavond en de netbeheerder wil zekerheid zonder te hopen op biedingen', 'Een capaciteitscontract met een afroep'],
         ['Een glastuinbouwbedrijf wil zijn flexibiliteit aanbieden maar kan zelf niet handelen op een platform', 'Een CSP die het met andere klanten bundelt'],
       ],
-      why: 'Redispatch verschuift belasting of invoeding van binnen naar buiten het gebied en past bij een eenmalig tekort morgen. Een capaciteitscontract geeft zekerheid bij een terugkerende piek. Een CSP laat bedrijven die niet zelf kunnen handelen toch meedoen.',
+      why: 'Redispatch verschuift belasting of invoeding van binnen naar buiten het gebied en past bij een eenmalig tekort morgen. Een capaciteitscontract geeft zekerheid bij een terugkerende piek. Bieden mag alleen via een erkende CSP, die ook kleinere klanten bundelt.',
     },
     {
       id: 'b32',
@@ -404,7 +400,7 @@ export default {
       q: 'De prognose voor morgen 17:00 tot 19:00 ligt 3 MW boven de grens van een station. Al drie weken ligt de echte belasting op dat uur boven de prognose, en klant A, die hier kan worden afgeroepen, leverde elke keer maar een deel van wat was besteld. Hoe plant de desk?',
       options: ['Niet meer dan 3 MW afroepen, want prognose en bestelling zijn de beste informatie die de desk heeft', 'Niets afroepen, want de prognose kan net zo vaak te hoog als te laag zijn', 'De prognose corrigeren voor de bekende afwijking en meer dan 3 MW bestellen, rekenend op maar een deel van wat klant A levert', 'Wachten tot de avond en kijken wat het bedrijfsvoeringscentrum meet, want handelen op een prognose kost geld als die onjuist blijkt'],
       answer: 'De prognose corrigeren voor de bekende afwijking en meer dan 3 MW bestellen, rekenend op maar een deel van wat klant A levert',
-      why: 'Een prognose die weken te laag zit heeft een afwijking, en een klant die 80% levert moet voor 80% meetellen. Plannen op de kale prognose en de volle bestelling laat het station boven zijn grens. Te laag overbelast het station, te hoog kost flexibiliteit die niet nodig was, dus de desk meet beide en corrigeert.',
+      why: 'Een prognose die weken te laag zit heeft een afwijking, en een klant die steeds maar een deel levert, moet ook maar voor dat deel meetellen. Plannen op de kale prognose en de volle bestelling laat het station boven zijn grens. Te laag overbelast het station, te hoog kost flexibiliteit die niet nodig was, dus de desk meet beide en corrigeert.',
     },
     {
       id: 'b38',

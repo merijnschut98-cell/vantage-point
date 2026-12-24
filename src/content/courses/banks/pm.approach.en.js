@@ -153,7 +153,7 @@ export default {
       q: 'A job advert asks for “experience with the ICB method”. A colleague asks how to apply that method in his project. What do you answer?',
       options: ['The ICB describes what a project manager must be able to do; it is not a step plan for your project', 'You go through the phases of the ICB in order and ask the sponsor to agree between the phases', 'You get the IPMA certificate first, because after that you may use the ICB in a project', 'You cannot: the ICB is IPMA’s exam, and an exam is not something you apply in a project'],
       answer: 'The ICB describes what a project manager must be able to do; it is not a step plan for your project',
-      why: 'The ICB of IPMA is, like the PMBOK Guide, a body of knowledge and not a method. Phases, themes and roles belong to a method such as PRINCE2. A certificate proves an exam, not a way of working.',
+      why: 'The ICB of IPMA is, like the PMBOK Guide, a body of knowledge and not a method. Stages, practices and roles belong to a method such as PRINCE2. A certificate proves an exam, not a way of working.',
     },
     {
       id: 'b14',
@@ -306,7 +306,7 @@ export default {
       options: ['Set up your own tool and mail the technicians a weekly export of the tasks on Friday', 'Ask for read access to their board and keep your tasks in your firm’s tool', 'Ask their IT for a guest account, check your rights and put your tasks on their board', 'Ask the technicians to work in your firm’s tool for this shutdown, because it can do more'],
       answer: 'Ask their IT for a guest account, check your rights and put your tasks on their board',
       close: 'Ask for read access to their board and keep your tasks in your firm’s tool',
-      why: 'Work in what the client already uses, and arrange your guest access and rights first. With read access and a list of your own, the facts sit in two places and one soon falls behind.',
+      why: 'Work in what the client already uses, and arrange your guest access and rights first. Read access with a list of your own wins only when their IT gives no guest accounts: the facts then sit in two places and one soon falls behind.',
     },
     {
       id: 'b27',
