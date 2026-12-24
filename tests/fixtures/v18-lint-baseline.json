@@ -35,9 +35,7 @@
   "eng.process": {},
   "eng.fluids": {},
   "eng.gridbasics": {},
-  "eng.transformers": {
-    "offtopic": 15
-  },
+  "eng.transformers": {},
   "eng.switchgear": {},
   "eng.gridplanning": {},
   "pm.stuck": {},
