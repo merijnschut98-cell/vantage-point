@@ -93,7 +93,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.run.exception', quote: 'Narrow limits give control but many escalations; wide limits give room but more surprises.' },
       q: 'A project has a fixed launch date, and a late delivery costs the client a lot. The budget has some room. How do you propose to set the tolerances with the steering group?',
-      options: ['Wide on time and narrow on cost, so that the steering group watches the money more closely', 'Wide on both, so that the project manager can steer without calling anyone', 'Narrow on time, so that a slip is reported early, and wider on cost, where the room is', 'Narrow on both, so that a small deviation already reaches the steering group and nothing slips by'],
+      options: ['Wide on time and narrow on cost, so that the steering group watches the money closely and can step in', 'Wide on both, so that the project manager can steer without calling anyone, and the project can move on calmly', 'Narrow on time, so that a slip is reported early, and wider on cost, where the room is', 'Narrow on both, so that a small deviation already reaches the steering group'],
       answer: 'Narrow on time, so that a slip is reported early, and wider on cost, where the room is',
       why: 'Tolerances should be tight where a deviation hurts most and wide where there is room. Narrow limits give control but many escalations, wide limits give room but more surprises. A late launch costs the client most, so the time limit is narrow and the cost limit wider. Narrow on everything floods the steering group, wide on everything leaves surprises.',
     },

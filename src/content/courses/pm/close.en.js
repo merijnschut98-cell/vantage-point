@@ -3441,7 +3441,7 @@ export default {
           "q": "After closing you don’t know whether the client has a next challenge. What do you do?",
           "options": [
             "Assume the client has no next challenge and let the contact rest",
-            "Send a standard quote with your firm’s services",
+            "Send a standard quote for a next project, so the client can respond",
             "Simply ask: “What is on your plate next year?”, and listen",
             "Ask your manager to phone the client with a proposal for your firm"
           ],

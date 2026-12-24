@@ -179,7 +179,7 @@ export default {
       level: 3,
       source: { lesson: 'pm.formats.design', quote: 'Solve it by letting someone else facilitate, or by saying aloud when you step out of the role to add content.' },
       q: 'You are the facilitator and also the expert on the system. What is the honest way to handle this?',
-      options: ['Facilitate, and put your own answer on the board as the first note', 'Stay silent about your expertise, so you remain neutral', 'Ask the sponsor to decide on behalf of the group', 'Let someone else facilitate, or say aloud when you add content'],
+      options: ['Facilitate, and put your own answer on the board first, so the group builds on it', 'Stay silent about your expertise, so you remain neutral', 'Ask the sponsor to decide on behalf of the group', 'Let someone else facilitate, or say aloud when you add content'],
       answer: 'Let someone else facilitate, or say aloud when you add content',
       why: 'The two-role problem: you steer without noticing it. Let someone else facilitate, or say aloud when you step out of the role to add content. Do not use it to push your own answer through.',
     },
