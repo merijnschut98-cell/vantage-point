@@ -408,7 +408,7 @@ export default {
           q: 'Een transformator van 1.000 kVA loopt warm, terwijl de meter 640 kW toont. Wat verklaart dat het beste?',
           options: ['Hij draagt kVA, en bij een lage arbeidsfactor is dat veel meer dan kW', 'De kW-meter loopt achter, dus de echte kW zijn hoger dan hij toont', 'Blindvermogen wordt in de wikkelingen omgezet in nuttige kW', 'Een transformator wordt vanzelf warm zodra hij boven 60% van zijn nominale belasting belast is'],
           answer: 'Hij draagt kVA, en bij een lage arbeidsfactor is dat veel meer dan kW',
-          why: 'Kabels en transformatoren dragen schijnbaar vermogen in kVA. Bij een lage arbeidsfactor is dat veel hoger dan de kW op de meter, en dat verwarmt de transformator. Denk aan bier: kW is het bier, kvar het schuim en kVA het glas dat je voor allebei nodig hebt. Schuim kun je niet drinken, maar het neemt wel ruimte in. Het plaatje is niet exact, want kW en kvar tel je niet zomaar op.',
+          why: 'Kabels en transformatoren dragen schijnbaar vermogen in kVA. Bij een lage arbeidsfactor is dat veel hoger dan de kW op de meter, en dat verwarmt de transformator.',
         },
         {
           q: 'Een fabriek betaalt maar weinig voor blindverbruik. Waarom kan haar lage arbeidsfactor in een congestiegebied toch tellen?',
