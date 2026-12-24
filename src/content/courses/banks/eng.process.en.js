@@ -167,7 +167,7 @@ export default {
       q: "A temperature loop is tuned well during the day. At night the flow through the pipe halves and the loop starts to swing. What is the most likely reason?",
       options: ["The sensor drifts at night, because the hall is cooler and its electronics change", "The time constant of the loop halves, so the controller reacts too slowly", "The valve works almost closed at the lower flow, so its steps get coarser", "The dead time doubles, because the product needs twice as long to reach the sensor"],
       answer: "The dead time doubles, because the product needs twice as long to reach the sensor",
-      why: "Dead time is a transport delay: the pipe volume between valve and sensor divided by the flow. When the flow halves, the dead time doubles, so a controller tuned for the day sees the effect of its moves too late and swings. A drifting sensor would give an offset, not a swing, and a slower time constant would not make the loop oscillate.",
+      why: "Dead time is a transport delay: the pipe volume between valve and sensor divided by the flow. When the flow halves, the dead time doubles, so a controller tuned for the day sees the effect of its moves too late and swings. A drifting sensor would give an offset, not a swing, and a loop whose time constant halves reacts faster, not slower.",
     },
     {
       id: "b16",

@@ -244,7 +244,7 @@ export default {
       q: "Om een gereedschapswissel te besparen laat een programmeur de korte voorboor weg vóór een lange hardmetalen boor met koeling door de spil (20 × D). Nu begint ongeveer één gat op dertig buiten positie en breekt de boor bij het aansnijden. Wat verklaart dat?",
       options: ["Een lange boor buigt mee: zijn punt glijdt op een vlakke ondergrond opzij voor hij bijt; het geleidegat gaf houvast","Zonder geleidegat kunnen de spanen nergens heen, dus ze lopen vast bij het begin van het gat, vlak onder het oppervlak","Zonder geleidegat is de koeldruk te laag om de punt bij het aansnijden van het gat te bereiken, zeker bij 20 × D","Het geleidegat had de punt bij het aansnijden gekoeld, en nu raakt de punt oververhit en breekt hij daar uit"],
       answer: "Een lange boor buigt mee: zijn punt glijdt op een vlakke ondergrond opzij voor hij bijt; het geleidegat gaf houvast",
-      why: "Een lange, slanke boor buigt makkelijk en glijdt, net als elke boor, een fractie opzij als hij op een vlakke ondergrond begint. De korte voorboor maakt een stijve, nauwkeurige start waar de lange boor dan in volgt. Zonder voorboor dwaalt af de lange boor en kan de belasting bij het aansnijden hem breken. De spanen gaan weg langs de groeven en de koeling komt door de boor, dus geen van beide hangt van het geleidegat af.",
+      why: "Een lange, slanke boor buigt makkelijk en glijdt, net als elke boor, een fractie opzij als hij op een vlakke ondergrond begint. De korte voorboor maakt een stijve, nauwkeurige start waar de lange boor dan in volgt. Zonder voorboor dwaalt de lange boor af en kan de belasting bij het aansnijden hem breken. De spanen gaan weg langs de groeven en de koeling komt door de boor, dus geen van beide hangt van het geleidegat af.",
     },
     {
       id: "b23",
@@ -359,11 +359,11 @@ export default {
       id: "b33",
       topic: "tooling",
       level: 1,
-      source: { lesson: "eng.machining.toolbasics", quote: "Hardmetaal is piepkleine korrels wolfraamcarbide, gebonden met kobalt: veel harder, en het blijft hard als het heet is, dus het snijdt zo’n drie tot vier keer sneller." },
-      q: "Een werkplaats vervangt HSS-vingerfrezen door hardmetalen op een oude freesmachine waarvan de spil bij een frees Ø16 op 1.500 omw/min stopt. Na een maand zegt de manager dat hardmetaal weinig extra output opleverde. Wat is de waarschijnlijke reden?",
+      source: { lesson: "eng.machining.toolbasics", quote: "Hardmetaal is piepkleine korrels wolfraamcarbide, gebonden met kobalt: veel harder, en het blijft hard als het heet is, dus het snijdt minstens drie tot vier keer sneller." },
+      q: "Een werkplaats vervangt HSS-vingerfrezen door hardmetalen op een oude machine die staal freest met een frees Ø16 en niet verder komt dan 600 omw/min. Na een maand zegt de manager dat hardmetaal weinig extra output opleverde. Wat is de waarschijnlijke reden?",
       options: ["Hardmetaal is brosser dan HSS, dus moet het langzamer draaien dan HSS","De machine haalt de snijsnelheid niet waar hardmetaal voor gemaakt is, dus het snelheidsvoordeel blijft onbenut","De coating van een hardmetalen frees slijt eraf bij lage toerentallen, waardoor hij sneller stomp wordt dan de oude HSS-frees","Hardmetaal loont bij draaien, maar niet bij frezen"],
       answer: "De machine haalt de snijsnelheid niet waar hardmetaal voor gemaakt is, dus het snelheidsvoordeel blijft onbenut",
-      why: "Hardmetaal blijft hard als het heet is, en daardoor kan het zo’n drie tot vier keer sneller snijden dan HSS. Bij 1.500 omw/min haalt een frees Ø16 maar zo’n 75 m/min, een snelheid waarbij HSS al ruim kan meekomen, dus die extra mogelijkheid wordt nooit gebruikt. Hardmetaal gaat wel langer mee, maar de output komt van de snelheid.",
+      why: "Hardmetaal blijft hard als het heet is, en daardoor kan het minstens drie tot vier keer sneller snijden dan HSS. Bij 600 omw/min haalt een frees Ø16 maar zo’n 30 m/min, een snelheid die HSS in staal ook aankan, dus die extra mogelijkheid wordt nooit gebruikt. Hardmetaal gaat wel langer mee, maar de output komt van de snelheid.",
     },
     {
       id: "b34",

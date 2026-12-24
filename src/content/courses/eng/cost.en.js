@@ -1989,7 +1989,7 @@ export default {
             "Treating a scrapping loss on paper as cash that goes out",
             "Accepting “not in the budget” without asking which budget",
           ],
-          why: "The first and fourth options are good habits. The others each mix up cost and cash, or treat spent money as part of the choice.",
+          why: "Asking whether it is cash or a cost, and looking at what the old machine could be sold for, are good habits. The others each mix up cost and cash, or treat spent money as part of the choice.",
         },
         {
           q: "Match each item to how it counts in the investment decision.",

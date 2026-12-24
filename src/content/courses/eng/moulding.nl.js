@@ -1722,7 +1722,7 @@ export default {
           q: 'Waarom meet je het vocht in korrels in plaats van te kijken?',
           options: ['Droge en natte korrels zien er verschillend uit', 'Water zit zichtbaar aan de buitenkant van de korrel', 'Je vertrouwt op het vocht dat de leverancier opgeeft', 'De hoeveelheid water is te klein om te zien of te voelen'],
           answer: 'De hoeveelheid water is te klein om te zien of te voelen',
-          why: 'Een grens als 0,02% is maar een paar gram water per honderd kilo. Dat zie of voel je niet, dus alleen een meting laat zien of de korrels droog genoeg zijn.',
+          why: 'Een grens als 0,02% is maar twintig gram water per honderd kilo. Dat zie of voel je niet, dus alleen een meting laat zien of de korrels droog genoeg zijn.',
         },
         {
           q: 'Voor PET is de grens voor restvocht veel lager dan voor PA. Welke meetmethode past daarbij?',
@@ -1761,7 +1761,7 @@ export default {
           q: 'Zet de controle van de droger in een logische volgorde.',
           kind: 'order',
           items: ['Een meting boven de grens is een stop', 'Het dauwpunt en de vochtmeting loggen', 'De vier punten van de droger nalopen', 'De oorzaak oplossen en opnieuw meten'],
-          why: 'Eerst stop je bij een te hoge meting, dan loop je de droger na en leg je vast, en pas daarna meet je opnieuw.',
+          why: 'Eerst stop je bij een te hoge meting, dan leg je de waarden vast en loop je de droger na, en pas daarna meet je opnieuw.',
         },
         {
           q: 'Koppel elke fout aan wat er in de droger gebeurt.',

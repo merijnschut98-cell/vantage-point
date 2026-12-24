@@ -167,7 +167,7 @@ export default {
       q: "Een temperatuurkring is overdag goed afgesteld. ’s Nachts halveert het debiet door de leiding en de kring gaat slingeren. Wat is de meest waarschijnlijke reden?",
       options: ["De sensor driftt ’s nachts, omdat de hal koeler is en de elektronica verandert", "De tijdconstante van de kring halveert, zodat de regelaar te traag reageert", "De klep werkt bij het lagere debiet bijna dicht, waardoor haar stappen grover worden", "De dode tijd verdubbelt, omdat het product twee keer zo lang naar de sensor onderweg is"],
       answer: "De dode tijd verdubbelt, omdat het product twee keer zo lang naar de sensor onderweg is",
-      why: "Dode tijd is een transportvertraging: het leidingvolume tussen klep en sensor gedeeld door het debiet. Als het debiet halveert, verdubbelt de dode tijd, dus een regelaar die op de dag is afgesteld ziet het effect van zijn stappen te laat en gaat slingeren. Een driftende sensor geeft een afwijking, geen slingering, en een tragere tijdconstante laat de kring niet oscilleren.",
+      why: "Dode tijd is een transportvertraging: het leidingvolume tussen klep en sensor gedeeld door het debiet. Als het debiet halveert, verdubbelt de dode tijd, dus een regelaar die op de dag is afgesteld ziet het effect van zijn stappen te laat en gaat slingeren. Een driftende sensor geeft een afwijking, geen slingering, en een kring waarvan de tijdconstante halveert, reageert sneller, niet trager.",
     },
     {
       id: "b16",

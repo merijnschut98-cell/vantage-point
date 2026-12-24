@@ -2726,7 +2726,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Eén mengvat heeft 120 uur per week. Er moeten 8 batches gewone saus en 4 batches notensaus in, van 6 uur per batch: 72 uur mengen. Een wissel vraagt een spoeling van 0,5 uur, behalve van noten naar gewoon: dat vraagt een allergeenreiniging van 3 uur.\n\nWisselt de planner af, gewoon en noten, vier keer, dan zijn er 4 allergeenreinigingen en 7 spoelingen: 87,5 uur. Met een campagne van eerst alle gewone saus en dan alle notensaus is er één allergeenreiniging, na de laatste notenbatch: 80,5 uur.',
+            text: 'Eén mengvat heeft 120 uur per week. Er moeten 8 batches gewone saus en 4 batches notensaus in, van 6 uur per batch: 72 uur mengen. Een wissel vraagt een spoeling van 0,5 uur, behalve van noten naar gewoon: dat vraagt een allergeenreiniging van 3 uur.\n\nWisselt de planner af, gewoon en noten, vier keer, dan zijn er 4 allergeenreinigingen en 8 spoelingen: 88 uur. Met een campagne van eerst alle gewone saus en dan alle notensaus is er één allergeenreiniging, na de laatste notenbatch: 80,5 uur.',
             ask: 'Een klant vraagt om één extra batch deze week. Maakt het uit of dat gewone saus of notensaus is, en waar zet je hem?',
             reveal: 'Zet hem bij zijn eigen groep: een extra gewone batch in de gewone run, een extra notenbatch in de notenrun. Dat kost zijn 6 uur mengen plus een spoeling van 0,5 uur: 6,5 uur, ruim binnen de 120 uur.\n\nZet je een gewone batch tussen de notenbatches, dan breek je de campagne en heb je een extra allergeenreiniging van 3 uur nodig: 6 + 3 = 9 uur. Daarom krijgen allergeenproducten één vaste plek in de week.',
           },

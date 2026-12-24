@@ -611,7 +611,7 @@ export default {
         lesson: 'eng.fluids.steam',
         quote: 'Condensing 1 kg at about 7 bar(g) releases around 2,050 kJ, at a fixed temperature of about 170 °C.'
       },
-      q: 'A food plant heats a product to 95 °C with steam at 3 bar(g), which condenses at about 143 °C. A project proposes to use 90 °C water from a heat recovery loop instead, because that heat is free. What is the problem?',
+      q: 'A food plant heats a product to 95 °C with steam at 3 bar(g), which condenses at about 144 °C. A project proposes to use 90 °C water from a heat recovery loop instead, because that heat is free. What is the problem?',
       options: [
         'Hot water carries more heat per kilogram than condensing steam, so the heater would have to be made smaller and cheaper',
         'Hot water loops need a steam trap at the heater, so the project saves no equipment and no maintenance',
