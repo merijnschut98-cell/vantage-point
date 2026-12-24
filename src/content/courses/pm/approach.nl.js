@@ -122,7 +122,7 @@ export default {
           why: 'Een plan is zo goed als het probleem waarop het gebouwd is: de netbeheerder maakte een planning voor software terwijl het probleem in vergunningen zat. Dat de data ontbreken of de scope vastligt, speelt hier geen rol.',
         },
         {
-          q: 'Een netbeheerder verhuist zijn controlekamer naar een ander gebouw, en je leidt dit als opleverproject. Waar kijk je in Analyse vooral naar?',
+          q: 'Een netbeheerder brengt zijn controlekamer over naar een ander gebouw. Je verbetert niets: het moet gewoon goed gaan. Waar kijk je in de analysefase vooral naar?',
           options: [
             'Waar de verhuizing van afhangt, en wat er gebeurt als daar iets uitloopt',
             'Wat de oude kamer nu doet en op de eerste dag meteen weer moet werken',
@@ -398,8 +398,8 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'Je gaat de stukken van een lopend project lezen. Zet ze in de volgorde waarin je ze leest.',
-          items: ['De projectopdracht', 'Het plan', 'De laatste drie statusrapporten', 'De besluitenlijst', 'De risicolijst'],
+          q: 'Je leest de stukken van een lopend project: eerst wat de bedoeling was, dan hoe het liep, en als laatste wat er nog mis kan gaan. Zet ze in de volgorde waarin je ze leest.',
+          items: ['De projectopdracht', 'Het plan', 'De laatste drie statusrapporten', 'De besluitenlijst, met de besluiten achter die rapporten', 'De risicolijst'],
           why: 'Eerst wat bedoeld was (opdracht, plan), dan wat er gebeurde (rapporten, besluiten), en de risicolijst laat zien wat er nog kan misgaan.',
         },
       ],
@@ -811,14 +811,14 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'De klant wil een vaste prijs voordat het probleem bekend is. Zet de stappen van een verstandige uitweg in volgorde.',
+          q: 'Een klant wil vandaag voor het hele project tekenen, maar niemand weet nog waardoor zijn leveringen te laat zijn. Jij raadt aan het in twee keer te doen. Zet in volgorde wat er dan gebeurt.',
           items: [
-            'Voer de eerste fase uit als korte, aparte opdracht',
-            'Laat de sponsor de cijfers zien',
-            'Neem samen een herbesluit',
-            'Start de volgende fase, of besluit niet te starten',
+            'Een korte, losse opdracht: zoek uit waar de tijd verloren gaat',
+            'Laat de sponsor in cijfers zien wat je vond',
+            'Beslis samen opnieuw wat de moeite waard is',
+            'Begin aan de rest, of stop hier',
           ],
-          why: 'Eerst koop je inzicht met een korte fase, dan laat je de cijfers zien, dan volgt het herbesluit, en pas daarna start de rest of valt het besluit om niet te beginnen.',
+          why: 'Eerst koop je inzicht met een korte opdracht, dan laat je zien wat je vond, dan beslissen jullie opnieuw, en pas daarna start de rest of houdt het op. Zo belooft niemand een prijs voor iets wat hij niet kent.',
         },
       ],
       situation: {

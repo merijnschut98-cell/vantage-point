@@ -102,7 +102,7 @@ export default {
         {
           q: 'An improvement project runs in five phases. The first is called Define. What must be ready at the end of that phase?',
           options: [
-            'A measurement of how the project problem looks now, which everyone accepts',
+            'A measurement of how things go in the project now, which everyone accepts',
             'A proven result and a plan to hold on to it',
             'An agreed problem, written down in a project charter',
             'A tested solution, brought in on a plan',
@@ -122,7 +122,7 @@ export default {
           why: 'A plan is only as good as the problem it is built on: the grid operator planned software while the problem sat in permits. Missing data or a frozen scope do not come into it.',
         },
         {
-          q: 'A grid operator moves its control room to another building, and you run this as a delivery project. What do you mainly look into during Analyse?',
+          q: 'A grid operator takes its control room to another building. You are not improving anything: it simply has to go well. What do you mainly look into in the Analyse phase?',
           options: [
             'What the move depends on, and what happens if one of those runs late',
             'What the old room does today that must still work on the first day',
@@ -394,8 +394,8 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'You are about to read the documents of a running project. Put them in the order in which you read them.',
-          items: ['The project charter', 'The plan', 'The last three status reports', 'The decision list', 'The risk list'],
+          q: 'You read the documents of a running project: first what was intended, then how it went, and last what can still go wrong. Put them in the order in which you read them.',
+          items: ['The project charter', 'The plan', 'The last three status reports', 'The decision list, with the decisions behind those reports', 'The risk list'],
           why: 'First what was intended (charter, plan), then what happened (reports, decisions), and the risk list shows what can still go wrong.',
         },
       ],
@@ -807,14 +807,14 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'The client wants a fixed price before the problem is known. Put the steps of a sensible way out in order.',
+          q: 'A client wants to sign for the whole project today, but nobody knows yet why its deliveries are late. You advise doing it in two goes. Put in order what happens then.',
           items: [
-            'Carry out the first phase as a short, separate assignment',
-            'Show the sponsor the figures',
-            'Take a new decision together',
-            'Start the next phase, or decide not to start',
+            'A short, separate assignment: find out where the time is lost',
+            'Show the sponsor in figures what you found',
+            'Decide together again what is worth doing',
+            'Start on the rest, or stop here',
           ],
-          why: 'First you buy insight with a short phase, then you show the figures, then comes the new decision, and only after that the rest starts or the decision not to begin falls.',
+          why: 'First you buy insight with a short assignment, then you show what you found, then you decide again, and only after that the rest starts or it ends. That way nobody promises a price for something they do not know.',
         },
       ],
       situation: {
@@ -3035,7 +3035,7 @@ export default {
             'These are four problems, which you solve separately',
             'It is one cause: solve it and four tasks can move on',
             'The team works too slowly and needs extra people',
-            'These are four reports, which you give the sponsor apart',
+            'These are four separate reports to the sponsor',
           ],
           answer: 'It is one cause: solve it and four tasks can move on',
           why: 'When four tasks wait for the same thing, that is good news: with one solution you help all four. Separate solutions or four reports do not touch the cause, and more people get stuck on the same test environment.',
