@@ -2486,7 +2486,7 @@ export default {
             'Een stemming met handopsteken na een korte inleiding',
           ],
           answer: '1-2-4-All: eerst alleen, dan in paren, viertallen en met de hele groep',
-          why: '1-2-4-All laat mensen eerst alleen en in kleine groepjes denken voordat de hele groep praat, in ongeveer een kwartier. De open ronde brengt de productieblokkade terug; een stemming verzamelt geen ideeën.',
+          why: '1-2-4-All laat mensen eerst alleen en in kleine groepjes denken voordat de hele groep praat, in ongeveer twaalf minuten. De open ronde brengt de productieblokkade terug; een stemming verzamelt geen ideeën.',
         },
         {
           q: 'Koppel elk onderdeel van het digitale bord aan wat het doet.',
@@ -3129,7 +3129,7 @@ export default {
           title: 'Gesprekken en de demo',
           teach: [
             'De interviewronde (interview round): losse gesprekken met mensen uit verschillende lagen. Acht tot tien gesprekken van 45 minuten; opbrengst: thema’s en citaten.',
-            'De demo: het werkende resultaat laten zien aan de mensen die ermee gaan werken, op de plek waar ze het gebruiken; 30 tot 60 minuten; opbrengst: een lijst met reacties.',
+            'De demo: het werkende resultaat laten zien aan de mensen die ermee gaan werken, op de plek waar ze het gebruiken; 30 tot 45 minuten; opbrengst: een lijst met reacties.',
           ],
           why: [
             'In een apart gesprek zegt iemand dingen die hij in een groep inslikt. Door verschillende lagen te spreken zie je waar het beeld van de een afwijkt van dat van de ander.',
@@ -3293,7 +3293,7 @@ export default {
       situation: {
         scene: 'Je start een project bij een maakbedrijf. De manager zegt: “Ik regel een zaal voor een kick-off en een workshop. Op de vloer heb je niets te zoeken, daar werken ze hard.”',
         ask: 'Wat zeg je?',
-        model: '“Die twee bijeenkomsten zijn goed. Mag ik daarnaast een uur met de ploegleider meelopen, zonder iets te vragen of te veranderen? Dan weet ik wat er echt gebeurt en maak ik de workshop beter. Ik kom buiten de piektijden en zeg tegen de operators dat ik leer, niet beoordeel.”',
+        model: '“Die twee bijeenkomsten zijn goed. Mag ik daarnaast een uur met de ploegleider meelopen, zonder iets te veranderen? Dan weet ik wat er echt gebeurt en maak ik de workshop beter. Ik kom buiten de piektijden en zeg tegen de operators dat ik leer, niet beoordeel.”',
         rubric: [
           'Erkent de geplande bijeenkomsten',
           'Vraagt een kleine, concrete tijd op de vloer',
@@ -3493,7 +3493,7 @@ export default {
           options: [
             'Uitvoerders aan de vloer',
             'Een teamleider en een manager',
-            'Een lijst van de sponsor, aangevuld met namen die je zelf toevoegt',
+            'Alleen de namen die de sponsor op zijn lijst zet',
             'Iemand uit het proces ervoor of erna',
             'Twintig mensen uit dezelfde laag, want dat is sneller',
           ],

@@ -210,10 +210,10 @@ export default {
       pairs: [
         ['Contracting the outcome', 'Agreeing beforehand with the sponsor what is fixed, what is open and who decides'],
         ['Neutrality', 'Leading the process without steering the answer'],
-        ['Psychological safety', 'Rules that keep it about the process and not about people'],
+        ['Psychological safety', 'The feeling that you may take a risk without being punished'],
         ['IAF competencies', 'Six areas that serve as a checklist for your own practice'],
       ],
-      why: 'Contracting the outcome is the agreement with the sponsor about what is fixed and open, neutrality is leading the process without steering the answer, psychological safety is the rules that keep it about the process and not about people, and the IAF competencies are the checklist of six areas.',
+      why: 'Contracting the outcome is the agreement with the sponsor about what is fixed and open, neutrality is leading the process without steering the answer, psychological safety is the feeling that you may take a risk without being punished, and the IAF competencies are the checklist of six areas.',
     },
     {
       id: 'b20',

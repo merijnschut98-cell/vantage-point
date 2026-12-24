@@ -3129,7 +3129,7 @@ export default {
           title: 'Conversations and the demo',
           teach: [
             'The interview round: conversations with people at different levels. Eight to ten conversations of 45 minutes; output: themes and quotes.',
-            'The demo: showing the working result to its users, where they use it; 30 to 60 minutes; output: a list of reactions.',
+            'The demo: showing the working result to its users, where they use it; 30 to 45 minutes; output: a list of reactions.',
           ],
           why: [
             'In a separate conversation someone says things they would swallow in a group. By speaking to different levels you see where one person’s picture differs from another’s.',
@@ -3293,7 +3293,7 @@ export default {
       situation: {
         scene: 'You start a project at a manufacturer. The manager says: “I will arrange a room for a kick-off and a workshop. You have no business on the floor, they are working hard there.”',
         ask: 'What do you say?',
-        model: '“Those two meetings are good. May I also walk along for an hour with the shift leader, without asking or changing anything? Then I know what really happens and I make the workshop better. I will come outside peak times and tell the operators that I am learning, not judging.”',
+        model: '“Those two meetings are good. May I also walk along for an hour with the shift leader, without changing anything? Then I know what really happens and I make the workshop better. I will come outside peak times and tell the operators that I am learning, not judging.”',
         rubric: [
           'Acknowledges the planned meetings',
           'Asks for a small, concrete time on the floor',
@@ -3493,7 +3493,7 @@ export default {
           options: [
             'Operators on the floor',
             'A team lead and a manager',
-            'A list from the sponsor, topped up with names you add yourself',
+            'Only the names the sponsor puts on the list',
             'Someone from the process before or after',
             'Twenty people from the same level, because that is faster',
           ],

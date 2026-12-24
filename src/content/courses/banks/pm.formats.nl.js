@@ -210,10 +210,10 @@ export default {
       pairs: [
         ['Uitkomst contracteren', 'Vooraf met de sponsor afspreken wat vaststaat, wat open is en wie beslist'],
         ['Neutraliteit', 'Het proces leiden zonder het antwoord te sturen'],
-        ['Psychologische veiligheid', 'Regels waardoor het over het proces gaat en niet over personen'],
+        ['Psychologische veiligheid', 'Het gevoel dat je risico mag nemen zonder afgestraft te worden'],
         ['IAF-competenties', 'Zes gebieden die dienen als checklist voor je eigen praktijk'],
       ],
-      why: 'Uitkomst contracteren is de afspraak met de sponsor over wat vaststaat en open is, neutraliteit is het proces leiden zonder het antwoord te sturen, psychologische veiligheid zijn de regels dat het over het proces gaat en niet over personen, en de IAF-competenties zijn de checklist van zes gebieden.',
+      why: 'Uitkomst contracteren is de afspraak met de sponsor over wat vaststaat en open is, neutraliteit is het proces leiden zonder het antwoord te sturen, psychologische veiligheid is het gevoel dat je risico mag nemen zonder straf, en de IAF-competenties zijn de checklist van zes gebieden.',
     },
     {
       id: 'b20',
