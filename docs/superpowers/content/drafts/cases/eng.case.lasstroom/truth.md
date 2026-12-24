@@ -46,7 +46,7 @@ Numbers: 60 frames a week for eight weeks is 480; Dennis is one of six welders, 
 | s2 a how were the 160 welds checked | best | can sink "his welds are good" |
 | s2 d on which frames does the recipe burn through | best | can sink "the recipe value is wrong" |
 | s2 b how many others deviate | ok | size, not cause |
-| s2 c output at the old current | ok | needed later |
+| s2 c output if everyone follows the recipe | ok | needed later |
 | s2 e the set maker's table | risky | no approval, always a convenient figure |
 | s3 b ask the sawing shop for gap under 2 mm, gauge | best | the gap is already outside the recipe and is the cause |
 | s3 a test 160 on a test piece, Monique's budget | ok | the proper route; right when the gap cannot be prevented |
