@@ -127,7 +127,7 @@ export default {
             'Processes and tools over individuals and interactions',
           ],
           answer: 'Working software over comprehensive documentation',
-          why: 'It is one of the four values. The other three options turn values round: the manifesto puts the left-hand item first. By the closing line documentation has value too, but working software weighs more. It was written at Snowbird, a ski resort in Utah. Three days in the mountains, four values: not every away day manages that.',
+          why: 'It is one of the four values. The other three options turn values round: the manifesto puts the left-hand item first. By the closing line documentation has value too, but working software weighs more. The manifesto was written at Snowbird, a ski resort in Utah. Three days in the mountains, four values: not every away day manages that.',
         },
         {
           q: 'What is the biggest risk of the waterfall approach for software?',

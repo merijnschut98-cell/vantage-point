@@ -1234,7 +1234,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'You help a furniture factory’s IT department with its first DORA measurement, over 4 weeks.\n\nStep 1, definitions: a deployment is any new version in production; failed means a rollback or urgent fix within 24 hours.\nStep 2, counting: 20 deployments, so 20 / 4 = 5 per week. 3 deployments failed: 3 / 20 = 15%.\nStep 3, lead time of five sample changes: 2, 5, 24, 72 and 288 hours. Average: (2 + 5 + 24 + 72 + 288) / 5 = 391 / 5 = about 78 hours, over 3 days. Median: the middle one, 24 hours.\nStep 4: the 288-hour change (12 days) waited for approval, the question for the next meeting.',
+            text: 'You help a furniture factory’s IT department with its first DORA measurement, over 4 weeks.\n\nStep 1, definitions: a deployment is any new version in production; failed means a rollback or urgent fix within 24 hours.\nStep 2, counting: 20 deployments, so 20 / 4 = 5 per week. 3 deployments failed: 3 / 20 = 15%.\nStep 3, lead time of five sample changes: 2, 5, 24, 72 and 288 hours. Average: (2 + 5 + 24 + 72 + 288) / 5 = 391 / 5 = about 78 hours, over 3 days. Median: the middle one, 24 hours.\nStep 4: the 288-hour change (12 days) waited for approval. Ask about that at the next meeting.',
           },
           ask: [
             'r1',

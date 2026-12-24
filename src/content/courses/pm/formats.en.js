@@ -2730,7 +2730,7 @@ export default {
           ],
           answer: 'An advice process: you ask the four departments for advice and decide yourself',
           close: 'Consensus: the decision waits until the four departments back it',
-          why: 'Hard to reverse and involving many people, it needs real input, and you are the owner: an advice process in which you listen and then decide yourself. Consensus is the slowest, kept for decisions that truly need everyone’s support; here the director decides. A majority or a quick question is too light.',
+          why: 'Hard to reverse and involving many people, it needs real input, and you are the owner: an advice process in which you listen and then decide yourself. Consensus is the slowest, kept for decisions that truly need everyone’s support; here the director decides, so an advice process fits better. A majority or a quick question is too light.',
         },
         {
           q: 'Match each situation with the decision rule that fits.',

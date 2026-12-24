@@ -3547,7 +3547,7 @@ export default {
           ],
           answer: 'Met hem opschrijven wat hij doet, zoals binnen een week beslissen over scope',
           close: 'Het team laten opschrijven wat de sponsor moet doen en dat aan hem voorleggen',
-          why: 'Concrete taken met een termijn, samen opgeschreven: dan is de rol controleerbaar en heeft hij er zelf ja op gezegd. Het team zijn verwachtingen laten opschrijven is ook goed en wint als je hem pas over weken spreekt, maar zonder zijn toezegging blijft het een wens. Een rol uit de methode laten lezen is algemeen en vraagt geen toezegging.',
+          why: 'Concrete taken met een termijn, samen opgeschreven: dan is de rol controleerbaar en heeft hij er zelf ja op gezegd. Het team laten opschrijven wat het verwacht is ook goed en wint als je hem pas over weken spreekt, maar zonder zijn toezegging blijft het een wens. Een rol uit de methode laten lezen is algemeen en vraagt geen toezegging.',
         },
         {
           q: 'Welke uitspraken over een RACI kloppen? Kies alle juiste antwoorden.',
