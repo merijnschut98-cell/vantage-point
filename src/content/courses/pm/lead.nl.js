@@ -1679,11 +1679,11 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Welke zinnen gaan over je eigen bijdrage en niet over schuld? Kies alle juiste antwoorden.',
+          q: 'Een klus met een collega liep mis. Je bespreekt het en begint met je eigen bijdrage: wat jij zelf deed of liet liggen. Welke zinnen passen daarbij? Kies alle juiste antwoorden.',
           options: [
             'Jij draagt de schuld dat de data te laat kwam',
             'Ik heb niet gezegd wanneer ik de data nodig had',
-            'Door jouw opmerking liep het project vertraging op',
+            'Jij had voor deze klus de data eerder moeten sturen',
             'Ik reageerde pas in het gesprek toen het al fout liep',
             'Het is jouw schuld dat dit misging',
           ],
@@ -1691,7 +1691,7 @@ export default {
             'Ik heb niet gezegd wanneer ik de data nodig had',
             'Ik reageerde pas in het gesprek toen het al fout liep',
           ],
-          why: 'Bijdrage gaat over wat je zelf deed of liet liggen. Zinnen over wat de ander deed of zou moeten doen zijn schuld, en brengen de ander in de verdediging.',
+          why: 'Vertel je eerst wat jij zelf had kunnen doen, dan durft de ander ook te zeggen wat er bij hem misging. Zinnen over wat de ander fout deed, geven hem de schuld. Dan gaat hij zich verdedigen en leren jullie weinig.',
         },
         {
           kind: 'order',

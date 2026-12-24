@@ -1679,11 +1679,11 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Which sentences are about your own contribution and not about blame? Select all that apply.',
+          q: 'A job with a colleague went wrong. You discuss it and start with your own contribution: what you yourself did or left undone. Which sentences fit that? Select all that apply.',
           options: [
             'You carry the blame that the data came late',
             'I did not say when I needed the data',
-            'Because of your remark the project fell behind',
+            'You should have sent the data for this job earlier',
             'I reacted late, when it was already going wrong',
             'You are to blame for this going wrong',
           ],
@@ -1691,7 +1691,7 @@ export default {
             'I did not say when I needed the data',
             'I reacted late, when it was already going wrong',
           ],
-          why: 'Contribution is about what you did or left undone. Sentences about what the other did or should do are blame, and put the other on the defensive.',
+          why: 'If you first say what you could have done yourself, the other also dares to say what went wrong on their side. Sentences about what the other did wrong blame them. Then they start defending themselves and you both learn little.',
         },
         {
           kind: 'order',
