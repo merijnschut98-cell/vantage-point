@@ -49,7 +49,7 @@ export default {
         quote: 'Een Should have is belangrijk, maar een tijdelijke omweg kan.',
       },
       kind: 'match',
-      q: 'Een apothekersketen sorteert de regels voor haar nieuwe voorraadsysteem met MoSCoW. Koppel elke regel aan het bakje waar hij thuishoort.',
+      q: 'Een apothekersketen verdeelt de eisen voor haar nieuwe voorraadsysteem met MoSCoW. Koppel elke eis aan de groep waar hij thuishoort.',
       pairs: [
         [
           'Het systeem blokkeert het afleveren van een geneesmiddel na de houdbaarheidsdatum, wat de wet verbiedt',
@@ -79,17 +79,17 @@ export default {
         quote: 'Een MVP moet het hele proces van begin tot eind dekken, dun maar compleet',
       },
       kind: 'all',
-      q: 'Een rederij wil met een nieuw boekingssysteem live gaan. Welke van deze scopes kan als MVP dienen? Kies alles wat klopt.',
+      q: 'Een rederij wil eerst met een kleine versie van een nieuw boekingssysteem live gaan, waarmee al echt gewerkt kan worden (MVP). Welke van deze versies kunnen dat zijn? Kies alles wat klopt.',
       lintOk: 'one module finished completely is the usual misreading of an MVP; the words come from the case in the question',
       options: [
-        'Boeking, laadplan, cognossement en factuur voor één route, in een eenvoudige vorm',
+        'Boeking, laadplan, vrachtbrief en factuur voor één route, in een eenvoudige vorm',
         'De boekingsschermen volledig uitgewerkt met opties en rapporten, en nog niets voor laden of factureren',
         'De factuurmodule tot in detail voor de routes, met de boeking pas na een paar maanden',
         'Van boeking tot factuur voor het hele routenet, met de standaardvelden en zonder extra rapporten',
-        'Boeking en laadplan voor het hele routenet, met cognossement en factuur in een latere release',
+        'Boeking en laadplan voor het hele routenet, met vrachtbrief en factuur in een latere release',
       ],
       answers: [
-        'Boeking, laadplan, cognossement en factuur voor één route, in een eenvoudige vorm',
+        'Boeking, laadplan, vrachtbrief en factuur voor één route, in een eenvoudige vorm',
         'Van boeking tot factuur voor het hele routenet, met de standaardvelden en zonder extra rapporten',
       ],
       why: 'Een MVP dekt het hele proces van boeking tot factuur, in een dunne vorm. Of dat voor één route is of voor alle routes maakt niet uit, zolang er geen stap ontbreekt. Een module tot in detail, of een proces waarvan de laatste stappen ontbreken, geeft niemand iets waarmee hij kan werken.',
@@ -103,7 +103,7 @@ export default {
         quote: 'DSDM geeft twee vuistregels: de Musts kosten meestal niet meer dan 60% van de inspanning',
       },
       kind: 'mc',
-      q: 'Een project heeft 400 persoondagen bouwcapaciteit tot de go-live. Na het sorteren met MoSCoW kosten de Musts 290 dagen. Met de vuistregel dat Musts hooguit 60% van de inspanning mogen kosten: hoeveel dagen aan Musts moeten minimaal naar Should of Could?',
+      q: 'Een project heeft 400 persoondagen om te bouwen. De onmisbare onderdelen (Musts) kosten 290 dagen. De vuistregel: Musts mogen hooguit 60% van het werk zijn. Hoeveel dagen aan Musts moet je dan minstens minder noodzakelijk maken?',
       options: [
         'Minstens 10 persoondagen',
         'Minstens 50 persoondagen',
@@ -122,7 +122,7 @@ export default {
         quote: 'Voor de rest is het proces aanpassen meestal goedkoper.',
       },
       kind: 'best',
-      q: 'De SaaS-ERP van een retailer heeft een ondersteunde instelling die ongeveer 80% dekt van wat de inkopers willen voor het goedkeuren van grote inkooporders. De resterende 20% vraagt eigen code. Welk voorstel aan de design authority is het beste?',
+      q: 'Nieuwe cloudsoftware van een retailer heeft een instelling die 80% dekt van wat inkopers willen voor het goedkeuren van grote orders. De rest vraagt eigen code. Welk voorstel aan de groep die over het ontwerp beslist is het beste?',
       options: [
         'De instelling gebruiken, de inkopers de rest via het proces laten oplossen en het besluit met de reden in het besluitenlogboek zetten',
         'De partner de hele goedkeuringsstroom als eigen code laten bouwen, zodat de inkopers krijgen wat ze vroegen',
@@ -142,7 +142,7 @@ export default {
         quote: 'Bij SaaS, software die je huurt en die de leverancier draait, is maatwerk vaak beperkt tot uitbreidingen via vaste koppelingen',
       },
       kind: 'mc',
-      q: 'De leverancier van een SaaS-ERP werkt zijn product vier keer per jaar bij voor alle klanten. Een importeur van levensmiddelen heeft een add-on nodig die douanetoeslagen voor zijn facturen berekent. Waarom is een uitbreiding via de vaste koppeling van de leverancier meestal verstandiger dan eigen code in het systeem?',
+      q: 'Een leverancier van cloudsoftware werkt zijn product vier keer per jaar bij voor alle klanten. Een importeur wil zelf een functie toevoegen die douanetoeslagen op facturen berekent. Waarom is aansluiten via de vaste koppeling van de leverancier meestal verstandiger dan eigen code ín het systeem?',
       options: [
         'De leverancier bouwt en test een uitbreiding op eigen kosten, als onderdeel van het abonnement',
         'Eigen code in een SaaS-systeem is volgens het contract niet toegestaan, dus een uitbreiding is de legale route om te kiezen',
@@ -161,7 +161,7 @@ export default {
         quote: 'Voor elk gat zijn er vier',
       },
       kind: 'match',
-      q: 'Een ziekenhuis heeft een fit-to-standardworkshop voor zijn SaaS-ERP afgerond en sorteert drie gaten. Koppel elk gat aan het antwoord dat het waarschijnlijk krijgt.',
+      q: 'Een ziekenhuis legde zijn wensen naast de standaard van nieuwe inkoopsoftware in de cloud en vond drie verschillen. Koppel elk verschil aan de oplossing die het waarschijnlijk krijgt.',
       pairs: [
         [
           'Inkopers willen dat op de inkooporder-pdf de naam van de leverancier boven het adres staat, zoals in het oude systeem',
@@ -186,14 +186,14 @@ export default {
         lesson: 'pm.itproject.scopegov',
         quote: 'Welke requirements dienen helemaal geen uitkomst? Dat zijn kandidaten voor Won’t have.',
       },
-      q: 'Acht weken voor de vaste go-live van een bemanningsplanningssysteem laat de traceability-matrix zien dat 14 requirements aan geen enkele uitkomst en geen enkele test gekoppeld zijn. De bouw loopt twee weken achter. Welke stap is de beste?',
+      q: 'Acht weken voor de vaste startdatum van een planningssysteem blijken 14 eisen aan geen doel en geen test gekoppeld te zijn. De bouw loopt twee weken achter. Welke stap is de beste?',
       options: [
         'De 14 meteen uit het plan halen, want regels zonder uitkomst of test kunnen geen doel hebben',
         'De partner vragen de 14 als laatste te bouwen, zodat ze vanzelf afvallen als de tijd opraakt',
         'De 14 in scope houden tot de go-live en de partner extra ontwikkelaars laten inzetten om de twee weken terug te winnen',
-        'Nagaan dat geen van de 14 een wettelijke plicht is en ze dan aan de stuurgroep voorleggen als Won’t have of Could',
+        'Nagaan dat geen van de 14 een wettelijke plicht is en ze dan aan de stuurgroep voorleggen om te schrappen of uit te stellen',
       ],
-      answer: 'Nagaan dat geen van de 14 een wettelijke plicht is en ze dan aan de stuurgroep voorleggen als Won’t have of Could',
+      answer: 'Nagaan dat geen van de 14 een wettelijke plicht is en ze dan aan de stuurgroep voorleggen om te schrappen of uit te stellen',
       why: 'Regels die geen uitkomst dienen en geen test hebben zijn de eerste kandidaten om te schrappen. Maar een controle op wettelijke of veiligheidsplichten gaat vooraf aan het besluit, en dat besluit neemt de stuurgroep, met een vervolgrelease als iemand ze toch wil. Ze als laatste bouwen laat het besluit bij toeval vallen, en laat mensen toevoegen brengt de tijd zelden terug.',
     },
     {
@@ -205,7 +205,7 @@ export default {
         quote: 'Waar experts verschillen: sommige scope kan niet meebewegen.',
       },
       kind: 'all',
-      q: 'Een verzekeraar moet live zijn vóór het nieuwe belastingjaar en de datum kan niet schuiven. Welke van deze onderdelen mag je eerlijk tot de scopereserve rekenen, om te laten vallen als het project uitloopt? Kies alles wat klopt.',
+      q: 'Een verzekeraar moet vóór het nieuwe belastingjaar live zijn en die datum kan niet schuiven. Welke onderdelen kun je achter de hand houden om te schrappen als het project uitloopt (scopereserve)? Kies alles wat klopt.',
       options: [
         'De premieberekening volgens de nieuwe belastingregels',
         'Automatische herinneringsbrieven voor onbetaalde premies, die medewerkers een paar maanden met de hand kunnen versturen',
@@ -252,7 +252,7 @@ export default {
         quote: 'Zet het antwoord in één tabel die alle drie tekenen.',
       },
       kind: 'mc',
-      q: 'Bij een ziekenhuis gaat een SaaS-invoering van start. De projectleider maakt een tabel van wie wat doet en vraagt de leverancier, de partner en het ziekenhuis die te tekenen. Welke regel van het concept doet zijn werk niet?',
+      q: 'Een ziekenhuis voert cloudsoftware in. De projectleider maakt een tabel van wie wat doet, die leverancier, implementatiepartner en ziekenhuis tekenen, zodat daar later geen discussie over komt. Welke regel voorkomt die discussie niet?',
       options: [
         'Het systeem hosten en beveiligingsupdates doorvoeren: de softwareleverancier',
         'De leveranciersdata opschonen vóór de migratie: de afdeling inkoop van het ziekenhuis, met een benoemde eigenaar per datasoort',
@@ -271,7 +271,7 @@ export default {
         quote: 'Je ziet snel wie het echt in de standaard heeft en wie slides laat zien of belooft “dat staat op de roadmap”.',
       },
       kind: 'mc',
-      q: 'In een scripted demo voor het logistieke systeem van een ziekenhuis antwoordt een leverancier op het scenario “een afdeling heeft ’s nachts een geneesmiddel niet meer” met “dat staat gepland voor de volgende release”. Hoe scoren de key users dat scenario?',
+      q: 'In een demo moet een leverancier laten zien wat zijn systeem doet als een afdeling ’s nachts een geneesmiddel niet meer heeft. Zijn antwoord: “Dat staat gepland voor de volgende versie.” Hoe scoren de gebruikers dit onderdeel?',
       options: [
         'Halverwege, omdat de leverancier zegt dat het komt en de volgende release al over een paar maanden verschijnt',
         'Het scenario voor deze leverancier weglaten, zodat één gat de vergelijking niet vertekent',
@@ -289,7 +289,7 @@ export default {
         lesson: 'pm.itproject.selection',
         quote: 'Door de gewichten eerst vast te leggen, kan niemand de uitkomst achteraf sturen.',
       },
-      q: 'Na de scripted demo’s scoort de leverancier die de IT-directeur graag wil het laagst op het scenario dat het ziekenhuis het meest kritiek vindt: een tekort aan een geneesmiddel tijdens een nachtdienst. De IT-directeur vraagt het gewicht van dat scenario te verlagen, want “demo’s zijn toneel”. Welke reactie van de projectleider is de beste?',
+      q: 'Leveranciers geven een demo volgens vaste situaties met een vooraf afgesproken gewicht. De favoriet van de IT-directeur scoort laag op de belangrijkste: ’s nachts een geneesmiddel tekort. Hij wil dat gewicht verlagen, want “demo’s zijn toneel”. Wat is de beste reactie?',
       options: [
         'De wijziging toestaan, want de IT-directeur gaat het systeem beheren en weet het best wat voor de gebruikers het belangrijkst is',
         'De vooraf afgesproken gewichten houden en dat scenario verder toetsen bij de referenties van de twee koplopers',
@@ -308,7 +308,7 @@ export default {
         quote: 'Dan een referentiebezoek: je bezoekt of belt een klant van vergelijkbare omvang en sector, liefst een die met dezelfde partner werkte.',
       },
       kind: 'all',
-      q: 'Het selectieteam van een ziekenhuis regelt de referentiegesprekken voor de twee koplopers. Welke van deze opzetten geven het team een betrouwbaar beeld? Kies alles wat klopt.',
+      q: 'Een ziekenhuis wil voor zijn twee beste software-aanbieders bellen met bestaande klanten van hen (referenties). Welke van deze afspraken geven een betrouwbaar beeld? Kies alles wat klopt.',
       options: [
         'Het team kiest zelf ook een klant, uit de lijst van een gebruikersgroep, naast die de leverancier voorstelt',
         'De klanten die de leverancier voorstelt en die hij vóór het gesprek heeft ingelicht',
@@ -332,7 +332,7 @@ export default {
         quote: 'Over vijf jaar liggen de twee vaak dicht bij elkaar; over tien jaar kan het veel schelen.',
       },
       kind: 'mc',
-      q: 'Een transportbedrijf vergelijkt twee opties. SaaS kost €150.000 per jaar. On-premises kost €500.000 vooraf plus €60.000 per jaar voor onderhoud en hosting. Als je al het andere buiten beschouwing laat: na hoeveel jaar is on-premises in totaal de goedkoopste optie?',
+      q: 'Een transportbedrijf kan software huren in de cloud (SaaS) voor €150.000 per jaar, of zelf kopen en draaien (on-premises) voor €500.000 vooraf plus €60.000 per jaar. Na hoeveel hele jaren is zelf kopen in totaal goedkoper?',
       options: ['Na 3 jaar', 'Na 4 jaar', 'Na 6 jaar', 'Na 8 jaar'],
       answer: 'Na 6 jaar',
       why: 'On-premises bespaart elk jaar €150.000 − €60.000 = €90.000, dus de €500.000 is na ongeveer 5,6 jaar terugverdiend. Na 5 jaar is SaaS nog goedkoper (€750.000 tegen €800.000); na 6 jaar wint on-premises (€860.000 tegen €900.000). De andere antwoorden komen uit delen door het verkeerde jaarbedrag.',
@@ -366,7 +366,7 @@ export default {
         quote: 'Vraag wat er niet in de offerte zit: reiskosten, licenties voor testomgevingen, de koppelingen met je andere systemen.',
       },
       kind: 'mc',
-      q: 'In de offerte van een partner voor de invoering van een MES bij een drukkerij staat op pagina 1 €480.000. Een bijlage op pagina 3 stelt dat datamigratie, de koppelingen met de weegschalen en de training van eindgebruikers er niet in zitten. Hoe begroot de projectleider?',
+      q: 'Een partner biedt aan een productiesysteem in te voeren bij een drukkerij voor €480.000. Een bijlage zegt dat datamigratie, de koppelingen met de weegschalen en de gebruikerstraining er niet in zitten. Wat zet de projectleider in de begroting?',
       options: [
         'Op €480.000, met 10% reserve erbovenop voor tegenvallers, want de partner heeft de kern van het werk geprijsd en de rest is klein',
         'Op €480.000, want een getekende offerte is een toezegging voor het hele project',
@@ -385,7 +385,7 @@ export default {
         quote: 'Een exitclausule regelt hoe je al je data terugkrijgt als het contract stopt: in welk formaat, binnen hoeveel dagen, tegen welke kosten, en hoe lang de leverancier hem bewaart voordat hij wordt gewist.',
       },
       kind: 'best',
-      q: 'In een SaaS-contract van een waterschap staat: “Na afloop van het contract wist de leverancier alle gegevens van de klant binnen 30 dagen.” Het waterschap moet zijn assetgegevens tientallen jaren bewaren. Welke wijziging is de beste?',
+      q: 'In een contract voor cloudsoftware van een waterschap staat: “Na afloop wist de leverancier alle gegevens van de klant binnen 30 dagen.” Het waterschap moet de gegevens over zijn pompen en leidingen tientallen jaren bewaren. Welke wijziging is de beste?',
       options: [
         'Pas wissen nadat het waterschap heeft bevestigd dat de teruggeleverde export compleet en leesbaar is, en het formaat en de bewaartermijn noemen',
         'Het recht toevoegen om het datacenter van de leverancier eens per jaar te auditen, uit te voeren door het eigen securityteam van het waterschap',
@@ -405,7 +405,7 @@ export default {
         quote: 'Een vaste prijs, scope en prijs vooraf afgesproken, legt het risico bij de partner, maar vraagt een vaste scope',
       },
       kind: 'mc',
-      q: 'Een implementatiecontract met een vaste prijs dekt een scopelijst. Halverwege het ontwerp vraagt de klant om vijf extra koppelingen. Wat moet er in het contract al staan voor deze situatie?',
+      q: 'Een partner voert een systeem in voor een vaste prijs, voor een afgesproken lijst werk. Halverwege het ontwerp vraagt de klant vijf extra koppelingen. Wat moet er dan al in het contract staan?',
       options: [
         'Een wijzigingsprocedure: elk verzoek wordt ingeschat, geprijsd en door beide kanten goedgekeurd voor de partner begint',
         'Een clausule dat de vaste prijs de wijzigingen omvat die de klant tot de go-live vraagt',
@@ -469,7 +469,7 @@ export default {
         'Twee leveranciersrecords voor hetzelfde bedrijf, één met het bankrekeningnummer en één met de open orders',
         'De actuele stuklijst van een product dat nog in productie is',
         'Prijslijsten die drie jaar geleden zijn verlopen en al lang niet meer worden gebruikt',
-        'De voorraad van 600 pallets in het magazijn, zoals geteld bij de freeze',
+        'De voorraad van 600 pallets in het magazijn, zoals geteld vlak voor de overstap',
       ],
       answers: [
         'Een klantaccount waar al negen jaar geen order voor is geweest en geen open factuur voor staat',
@@ -487,9 +487,9 @@ export default {
         quote: 'Opschonen is werk voor de business, de mensen die eigenaar zijn van de data, zoals inkoop voor leveranciers en engineering voor stuklijsten.',
       },
       kind: 'match',
-      q: 'De tweede proefmigratie bij een farmaceutische groothandel wijst records af om vier verschillende redenen. Koppel elke afwijzing aan degene die haar moet oplossen.',
+      q: 'Bij de tweede proefmigratie van gegevens naar een nieuw systeem worden bij een farmaceutische groothandel regels om vier redenen afgekeurd. Koppel elke reden aan degene die het moet oplossen.',
       pairs: [
-        ['Producten zonder verpakkingsstap in hun routing', 'Procesengineering'],
+        ['Producten waarbij de verpakkingsstap in de lijst met productiestappen ontbreekt', 'Procesengineering'],
         ['Klantrecords zonder betalingsvoorwaarden', 'Financiën (debiteurenbeheer)'],
         [
           'Locaties in het voorraadbestand die niet meer in het magazijn bestaan',
@@ -530,7 +530,7 @@ export default {
         quote: 'Leg het zo dat terugzetten ruim voor de eerste ploeg klaar zou zijn.',
       },
       kind: 'mc',
-      q: 'Het terugzetten van het oude systeem na een mislukte cutover duurt 14 uur. De eerste ploeg begint maandag om 06:00 en het draaiboek houdt 2 uur veiligheidsmarge aan. Wat is het laatste moment om te besluiten terug te gaan?',
+      q: 'Een bedrijf stapt in het weekend over op een nieuw systeem. Maandag om 06:00 begint de eerste ploeg. Mislukt de overstap, dan duurt teruggaan naar het oude systeem 14 uur, en je wilt 2 uur marge. Wanneer moet je uiterlijk besluiten terug te gaan?',
       options: ['Zondag 12:00', 'Zondag 14:00', 'Zondag 16:00', 'Zondag 20:00'],
       answer: 'Zondag 14:00',
       why: 'Werk terug vanaf de eerste ploeg: 06:00 min de 2 uur marge is 04:00, en min de 14 uur herstel geeft zondag 14:00. Later zou een herstel niet op tijd klaar zijn, dus de go/no-go vóór dat moment is de laatste waarbij terug nog open staat.',
@@ -544,7 +544,7 @@ export default {
         quote: 'Een benoemd persoon beslist, meestal de sponsor of de plantmanager. Niet de partner, die er belang bij heeft om door te gaan.',
       },
       kind: 'best',
-      q: 'De sponsor van een MES-go-live zit in een vliegtuig als de go/no-go van zaterdag aan de orde is. De projectleider van de partner biedt aan het besluit te nemen, omdat hij de toestand van het systeem het best kent. Welke reactie is de beste?',
+      q: 'Zaterdag moet de sponsor beslissen of een nieuw productiesysteem live gaat (go/no-go), maar hij zit dan in een vliegtuig. De projectleider van de implementatiepartner kent het systeem het best en biedt aan te beslissen. Wat is de beste reactie?',
       options: [
         'Het aanbod aannemen, want de partner heeft de meeste informatie en de criteria zijn toch al vooraf afgesproken door de partijen',
         'De go/no-go uitstellen tot de sponsor geland is en het team zolang stand-by houden',
@@ -579,7 +579,7 @@ export default {
         quote: 'Koppel dit aan het contract: een laatste betaling na de hypercare houdt de partner op de vloer.',
       },
       kind: 'best',
-      q: 'Op dag 10 van de hypercare bij een veerdienst haalt de partner zijn meest ervaren consultant weg voor een andere klant. De tickets dalen, maar de maandafsluiting is nog twee weken weg. Welke stap is de beste?',
+      q: 'Tien dagen na de start van een nieuw systeem haalt de partner zijn beste consultant weg uit de extra ondersteuning (hypercare), al is de eerste maandafsluiting pas over twee weken. In het contract staan die consultant bij naam en een slotbetaling. Welke stap is de beste?',
       options: [
         'De verplaatsing accepteren, maar de partner vragen om een schriftelijke overdracht van de kennis die de consultant over de klant en de open punten heeft',
         'De verplaatsing accepteren, als de vervanger dezelfde functietitel en een vergelijkbaar aantal jaren ervaring heeft',
@@ -599,7 +599,7 @@ export default {
         quote: 'Prioriteit 1: een lijn staat stil of je kunt niet verzenden. Prioriteit 2: er is een omweg.',
       },
       kind: 'order',
-      q: 'Om 07:00 op dag 3 na de go-live liggen er vier meldingen open in de war room. Zet ze in de volgorde waarin ze behandeld moeten worden, van eerst naar laatst.',
+      q: 'Drie dagen na de start van een nieuw systeem liggen er ’s ochtends vier meldingen bij het supportteam. In welke volgorde pak je ze op? Zet de eerste bovenaan.',
       items: [
         'De koppeling met de weegschaal ligt eruit, waardoor geen pallet voor verzending vrijgegeven kan worden',
         'De nachtploeg kan de nieuwe etiketten niet printen en schrijft ze met de hand',
@@ -617,14 +617,14 @@ export default {
         quote: 'Of ze testen alleen het “happy path”, waarin alles goed gaat.',
       },
       kind: 'mc',
-      q: 'De UAT bij een pompenfabrikant eindigt goed: alle 100 scripts slagen, en het zijn allemaal rechttoe-rechtaan gevallen. Twee weken na de go-live lopen ploegleiders in één week tegen drie situaties aan die niemand had getest. Wat ontbrak er in de UAT?',
+      q: 'Bij de gebruikerstest (UAT) van een pompenfabrikant slagen alle 100 scripts, allemaal eenvoudige gevallen. Twee weken na de start lopen ploegleiders in één week tegen drie situaties aan die niemand had getest. Wat ontbrak in de test?',
       options: [
-        'Scenario’s uit lastige gevallen in het dagelijkse werk, naast de rechttoe-rechtaan gevallen',
+        'Scenario’s uit lastige gevallen in het dagelijkse werk, naast de eenvoudige gevallen',
         'Een tweede ronde met dezelfde scripts, uitgevoerd door de eigen testers van de implementatiepartner',
         'Meer testscripts voor de schermen die de ploegleiders dagelijks gebruiken',
         'Een ketentest over de systemen heen voordat de UAT begon',
       ],
-      answer: 'Scenario’s uit lastige gevallen in het dagelijkse werk, naast de rechttoe-rechtaan gevallen',
+      answer: 'Scenario’s uit lastige gevallen in het dagelijkse werk, naast de eenvoudige gevallen',
       why: 'Een UAT die alleen rechttoe-rechtaan gevallen laat slagen bewijst weinig over het echte werk. Scenario’s uit lastige situaties, zoals tekorten, retouren of blokkades, zijn waar het systeem echt wordt getest. Meer scripts van dezelfde soort, of tests door de partner, herhalen het gat.',
     },
     {
@@ -636,7 +636,7 @@ export default {
         quote: 'De UAT eindigt met een sign-off: de formele acceptatie door de proceseigenaren dat de test aan de afgesproken criteria voldeed.',
       },
       kind: 'mc',
-      q: 'Het magazijnproces van het nieuwe ERP van een retailer heeft zijn UAT doorlopen. Wie moet het accepteren met een sign-off?',
+      q: 'Gebruikers hebben getest of het magazijnproces in het nieuwe systeem van een retailer werkt. Wie moet dat proces nu formeel goedkeuren?',
       options: [
         'De projectleider, die het plan het best kent en voor de processen tegelijk kan tekenen',
         'De testmanager van de implementatiepartner, die de scripts voor het magazijnproces met de key users uitvoerde',
@@ -655,7 +655,7 @@ export default {
         quote: 'Een gangbare schaal: 1, blokkerend, het proces kan niet verder, bijvoorbeeld je kunt niet verzenden of geen voorraad boeken; 2, zwaar, maar er is een omweg; 3, klein; 4, cosmetisch, zoals een typefout.',
       },
       kind: 'match',
-      q: 'Tijdens de UAT van een ziekenhuissysteem worden vier bevindingen getrieerd. Koppel elke bevinding aan de ernst die erbij hoort.',
+      q: 'Gebruikers testen een nieuw ziekenhuissysteem en vinden vier fouten. Koppel elke fout aan hoe ernstig die is.',
       pairs: [
         [
           'Verpleegkundigen kunnen niet registreren dat een geneesmiddel is gegeven, waardoor een afdeling niet verder kan',
@@ -685,7 +685,7 @@ export default {
         quote: 'Prioriteit is iets anders: hoe snel het opgelost moet worden.',
       },
       kind: 'mc',
-      q: 'Op de factuur-pdf van een nieuw ERP staat nog het oude logo van het bedrijf. Morgen is de audit van een klant, en de auditor kijkt naar de facturen. Hoe zien ernst en prioriteit eruit?',
+      q: 'Op de facturen uit een nieuw systeem staat nog het oude logo. Morgen bekijkt een auditor van een klant die facturen. Hoe schat je de ernst (hoe zwaar de fout is) en de prioriteit (hoe snel hij weg moet) in?',
       options: [
         'De ernst stijgt naar blokkerend, omdat het effect op de audit groot is',
         'Beide blijven laag: een logo stopt geen werk en prioriteit volgt de ernst',
@@ -704,14 +704,14 @@ export default {
         quote: 'Elk scenario verwijst terug naar de requirements, zodat je weet dat elke Must getest is.',
       },
       kind: 'mc',
-      q: 'Aan het eind van een UAT ontdekt de kwaliteitsmanager dat een Must over het registreren van een geretourneerde pallet in geen enkel testscript voorkwam. Welke werkwijze had dit gat zichtbaar gemaakt voordat de test begon?',
+      q: 'Na de gebruikerstest (UAT) blijkt dat een onmisbare eis, het registreren van een geretourneerde pallet, nergens is getest. Wat had dit gat al vóór de test zichtbaar gemaakt?',
       options: [
         'De partner laten bevestigen dat alle configuratie in zijn eigen systeemtest is getest',
         'De UAT in twee rondes doen in plaats van in één, met dezelfde scripts',
-        'Elk scenario koppelen aan de requirements die het dekt, zodat een Must zonder opvalt',
+        'Elk testscript koppelen aan de eisen die het test, zodat een eis zonder script opvalt',
         'De key users tijdens de test vrij scripts laten toevoegen uit wat ze tegenkomen',
       ],
-      answer: 'Elk scenario koppelen aan de requirements die het dekt, zodat een Must zonder opvalt',
+      answer: 'Elk testscript koppelen aan de eisen die het test, zodat een eis zonder script opvalt',
       why: 'Als elk scenario terugverwijst naar requirements, laat een lijst van Musts tegenover scenario’s meteen zien welke Must geen test heeft, nog voor de test begint. De systeemtest van de partner controleert zijn eigen configuratie, niet wat de gebruikers nodig hebben. Een tweede ronde met dezelfde scripts herhaalt het gat, en scripts die onderweg worden toegevoegd geven geen overzicht.',
     },
     {
@@ -723,7 +723,7 @@ export default {
         quote: 'Let op functiescheiding: één persoon mag niet twee stappen doen die samen fraude mogelijk maken, zoals een leverancier aanmaken en die betalen.',
       },
       kind: 'best',
-      q: 'Een accountant ziet dat in het nieuwe ERP een salarisadministrateur het bankrekeningnummer van een medewerker kan wijzigen en ook de salarisbetaalrun kan goedkeuren. De oorzaak: testrollen met ruime rechten zijn naar productie gekopieerd. Welke reactie is de beste?',
+      q: 'Een accountant ziet dat in het nieuwe ERP een salarisadministrateur het bankrekeningnummer van een medewerker kan wijzigen en ook de salarisbetaling kan goedkeuren. De ruime rechten van het testsysteem zijn meegekopieerd. Wat is de beste reactie?',
       options: [
         'De accountant vragen een schriftelijke verklaring te accepteren dat de administrateurs de combinatie niet zullen misbruiken',
         'De rol splitsen zodat bankrekeningen wijzigen en betaalruns goedkeuren bij verschillende mensen liggen, en testen met echte accounts',
@@ -742,7 +742,7 @@ export default {
         lesson: 'pm.itproject.roles',
         quote: 'Train-the-trainer betekent dat de partner de key users traint, en de key users hun collega’s.',
       },
-      q: 'Een key user in een magazijn zegt dat ze haar collega’s niet gaat trainen: “Ik ben geen docent.” Het plan voor de 180 gebruikers rekent op train-the-trainer. Welke reactie is de beste?',
+      q: 'Het plan is dat ervaren gebruikers (key users) de 180 collega’s in een magazijn zelf trainen. Een key user zegt: “Ik ga niemand trainen, ik ben geen docent.” Wat is de beste reactie?',
       options: [
         'Haar het materiaal van de partner en een co-trainer voor de eerste sessies geven, en haar de taken laten leren die ze zelf doet',
         'Haar vervangen door een key user van een andere afdeling die graag lesgeeft, ook al kent hij het magazijnwerk nog niet goed genoeg',
@@ -761,14 +761,14 @@ export default {
         quote: 'Houd de trainingsgereedheid bij: het deel van de gebruikers per rol dat getraind is en met een eigen account kan inloggen.',
       },
       kind: 'mc',
-      q: 'Twee weken voor de go-live wordt een planner bevorderd tot ploegleider. Ze heeft de plannertraining gevolgd en heeft een planneraccount. Hoe telt ze mee in het cijfer voor trainingsgereedheid van de ploegleiders?',
+      q: 'Een project telt per rol wie klaar is voor de start van een nieuw systeem. Een planner wordt twee weken ervoor ploegleider. Ze volgde de plannertraining en heeft een planneraccount. Is ze klaar als ploegleider?',
       options: [
-        'Ze telt als gereed, want ze is getraind en kan met haar eigen account inloggen',
-        'Ze is als ploegleider pas gereed als ze op die taken is getraind en met die rol inlogt',
-        'Ze telt in beide rollen mee, want ze kent de schermen van de planner en van de ploegleider',
-        'Ze blijft buiten de cijfers tot de go/no-go, waar het team haar ter plekke controleert',
+        'Ja, ze is getraind en kan met haar eigen account inloggen, dus ze telt als klaar',
+        'Nog niet: eerst een training voor de taken van ploegleider en inloggen met die rol',
+        'Ja, in beide rollen, want ze kent de schermen van de planner en van de ploegleider',
+        'Dat blijft open tot het startbesluit, waar het team haar training ter plekke controleert',
       ],
-      answer: 'Ze is als ploegleider pas gereed als ze op die taken is getraind en met die rol inlogt',
+      answer: 'Nog niet: eerst een training voor de taken van ploegleider en inloggen met die rol',
       why: 'Gereedheid wordt per rol geteld: het deel van de gebruikers dat voor die rol getraind is en er met een eigen account in kan inloggen. Training en een account voor een andere rol tellen niet mee, dus ze is als ploegleider nog niet gereed, hoe ervaren ze ook is. De go/no-go heeft het echte cijfer vooraf nodig, niet een controle op de dag zelf.',
     },
     {
