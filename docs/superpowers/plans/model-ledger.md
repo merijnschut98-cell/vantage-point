@@ -1231,3 +1231,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Weld cell film in 3D, Dutch | main | - | - | - | rendered, closing card repaired, sent |
 | 2026-12-24 | Weak wrong options, Projecten, blind check | opus | - | - | - | 23 of 94 questions rewritten, 5 had a second right answer |
 | 2026-12-24 | Rewritten Projecten options, blind read | sonnet | - | - | - | 23 of 23, no second right answer; merged |
+| 2026-12-24 | Weak wrong options, Engineering, blind check | opus | - | - | - | 30 of 108 questions rewritten; fresh read follows |
