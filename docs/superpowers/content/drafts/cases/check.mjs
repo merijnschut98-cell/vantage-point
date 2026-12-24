@@ -25,6 +25,7 @@ export const DRAFTS = [
   { id: 'eng.case.proefje', subject: 'eng', field: 'eng.field.better', anchor: 'eng.improve', minutes: 11 },
   { id: 'eng.case.lasstroom', subject: 'eng', field: 'eng.field.making', anchor: 'eng.joining', minutes: 11 },
   { id: 'eng.case.aansluiting', subject: 'eng', field: 'eng.field.energy', anchor: 'eng.gridops', minutes: 11 },
+  { id: 'eng.case.modem', subject: 'eng', field: 'eng.field.digital', anchor: 'eng.ot', minutes: 11 },
   { id: 'pm.case.golive', subject: 'pm', field: 'pm.field.it', anchor: 'pm.itproject', minutes: 11 },
   { id: 'pm.case.overdracht', subject: 'pm', field: 'pm.field.lifecycle', anchor: 'pm.land', minutes: 11 },
 ];
