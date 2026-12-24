@@ -19,7 +19,7 @@ export default {
           id: 'reactive',
           title: 'Run to failure',
           teach: [
-            'Reactive maintenance, also called run-to-failure or breakdown maintenance: you fix a machine only when it breaks. That is fine when failure is cheap, safe and not on the bottleneck, the slowest step that sets the output of the whole line. Think of a light fitting, or a small motor with a spare on the shelf.\n\nAs a default it’s expensive: an unplanned repair is often quoted at three to five times the cost of the same repair planned, through rush parts, overtime and lost output.',
+            'Corrective maintenance, also called reactive maintenance, run-to-failure or breakdown maintenance: you fix a machine only when it breaks. That is fine when failure is cheap, safe and not on the bottleneck, the slowest step that sets the output of the whole line. Think of a light fitting, or a small motor with a spare on the shelf.\n\nAs a default it’s expensive: an unplanned repair is often quoted at three to five times the cost of the same repair planned, through rush parts, overtime and lost output.',
           ],
           why: ['An unplanned repair costs extra because everything is done in a rush: parts are bought at once, people work overtime, and output is lost while the machine stands. When a failure is cheap and harmless, those extras stay small.'],
           simpler: ['Think of the bulb in a torch you rarely use. You do not check it every week. When it fails you put in a new bulb, which costs little and bothers nobody. Waiting for failure makes sense when failing costs almost nothing.'],
@@ -130,8 +130,8 @@ export default {
       sayIt: 'Explain to a plant manager in 60 seconds the four maintenance strategies and why you don’t pick one for the whole plant.',
       terms: [
         {
-          term: 'Reactive maintenance',
-          def: 'Run-to-failure: deliberately fixing only after a breakdown.',
+          term: 'Corrective maintenance',
+          def: 'Run-to-failure: deliberately fixing only after a breakdown. Broader (EN 13306): any repair after a fault has been recognised.',
         },
         {
           term: 'Preventive maintenance',

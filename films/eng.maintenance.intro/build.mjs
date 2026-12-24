@@ -58,9 +58,9 @@ import { pmWorld, PM_CSS } from '../_pm/world.mjs';
 import { hallWorld, HALL_CSS } from '../pm.plan.intro/hall.mjs';
 import { MODULES } from '../../src/content/courses/index.js';
 import engMap from '../../src/content/courses/maps/eng.js';
+import { anatomySkill } from '../../scripts/anatomy-skill.mjs';
 
-const SKILL = process.env.ANATOMY_SKILL
-  ?? '/root/.claude/skills/synced/59baa0b0-2d6e-4f06-b18f-f0d55a7a3cd1_1e0d6f08-7fe3-4a9a-a188-69ec2a55ed01/anatomy';
+const SKILL = anatomySkill();
 const k = await import(pathToFileURL(join(SKILL, 'kit/iso-kit.mjs')).href);
 const G = await import(pathToFileURL(join(SKILL, 'kit/lathe.mjs')).href);
 const { kitScript } = await import(pathToFileURL(join(SKILL, 'scripts/inline-kit.mjs')).href);
@@ -86,7 +86,7 @@ assert(MOD.blurb.nl.includes('Van storing tot voorspellend') && MOD.blurb.nl.inc
 assert(MOD.blurb.en.includes('From breakdown to predictive') && MOD.blurb.en.includes('the numbers that show whether maintenance works'), 'the module blurb (en) goes from breakdown to predictive and names the numbers');
 // s2: the four strategies; parts wear with age or fail at random; the bathtub curve holds for only part of the equipment
 has('eng.maintenance.strategies', ['Correctief onderhoud', 'Preventief onderhoud gaat op tijd of gebruik: je onderhoudt of vervangt met een vast interval', 'Toestandsafhankelijk onderhoud: je meet de conditie', 'Predictief onderhoud gaat een stap verder: je gebruikt de trend om te voorspellen']);
-has('eng.maintenance.strategies', ['Reactive maintenance, also called run-to-failure', 'Preventive maintenance is time- or usage-based: you service or replace at a fixed interval', 'Condition-based maintenance: you measure the condition', 'Predictive maintenance goes one step further: you use the trend to forecast'], 'en');
+has('eng.maintenance.strategies', ['Corrective maintenance, also called reactive maintenance, run-to-failure', 'Preventive maintenance is time- or usage-based: you service or replace at a fixed interval', 'Condition-based maintenance: you measure the condition', 'Predictive maintenance goes one step further: you use the trend to forecast'], 'en');
 has('eng.maintenance.failure', ['de badkuipkromme (bathtub curve): een grafiek van de faalkans tegen de leeftijd', 'Slijtage', 'Willekeurig falen', 'geldt maar voor een deel van de apparatuur', 'Het schoolboek suggereert dat alle apparatuur zo werkt. Dat klopt niet', 'een onderdeel dat willekeurig faalt op schema vervangen, vermindert de storingen niet']);
 has('eng.maintenance.failure', ['the bathtub curve: a graph of failure rate against age', 'Wear', 'Random failure', 'true for only some equipment', 'The textbook suggests all equipment looks like this. It doesn’t', 'replacing a randomly failing part on a schedule does not reduce failures'], 'en');
 // s3: operators do the basic care; clean, inspect, lubricate, tighten; a tag on every abnormality; the CILT standard is one sheet at the machine

@@ -84,8 +84,10 @@ function duplicateIn(list) {
       const union = new Set([...a, ...b]).size;
       const digits = (o) => [...(String(o).match(/\d+(?:[.,]\d+)?/g) || []), ...(String(o).toLowerCase().match(/\b(één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|twintig|honderd|duizend|half|one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand)\b/g) || [])].join(',');
       const negs = (o) => (norm(o).match(NEGATION) || []).length;
+      // "vóór" and "na" are too short or too common to be content words, yet they turn an option round
+      const moment = (o) => (String(o).normalize('NFC').toLowerCase().match(/(?<!\p{L})(vóór|na|before|after)(?!\p{L})/gu) || []).join();
       const sameOrder = oa.filter((w) => b.has(w)).join() === ob.filter((w) => a.has(w)).join();
-      if (union >= 3 && shared / union >= 0.8 && sameOrder && digits(list[i]) === digits(list[j]) && negs(list[i]) === negs(list[j])) return finding('duplicate', `"${list[i]}" ~ "${list[j]}"`);
+      if (union >= 3 && shared / union >= 0.8 && sameOrder && digits(list[i]) === digits(list[j]) && negs(list[i]) === negs(list[j]) && moment(list[i]) === moment(list[j])) return finding('duplicate', `"${list[i]}" ~ "${list[j]}"`);
     }
   }
   return null;
