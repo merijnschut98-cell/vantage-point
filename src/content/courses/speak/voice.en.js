@@ -575,7 +575,7 @@ export default {
           ],
           answer: 'Stay quiet for two counts and then answer calmly',
           close: 'Answer at once, so that you sound sure and strong',
-          why: 'A short silence gives you room to choose and sounds considered. Answering at once seems sure, but raises the chance of a hurried answer.',
+          why: 'A short silence gives you room to choose and sounds considered. Answering at once seems sure, but raises the chance of a hurried answer. In a study of yes-or-no questions in ten languages, even in Danish, the slowest, the answer came after about half a second on average. Two counts is a good deal longer. No wonder it feels endless to you.',
         },
         {
           q: 'You talk to an international team in a video call. What helps? Pick every correct answer.',

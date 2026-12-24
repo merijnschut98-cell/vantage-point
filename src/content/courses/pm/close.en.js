@@ -3675,7 +3675,7 @@ export default {
             "Not counted, because the NPS looks at the extremes of the scale and not at the middle"
           ],
           "answer": "As passive: they count in the number of answers, but not in the subtraction",
-          "why": "An 8 is passive: satisfied, but not enthusiastic. Passives count in the total and not in the subtraction of promoters minus detractors."
+          "why": "An 8 is passive: satisfied, but not enthusiastic. Passives count in the total and not in the subtraction of promoters minus detractors. At a Dutch school an 8 is something you mention at home. In this score it earns you no point. So ask what would have made it a 9."
         },
         {
           "q": "Your firm has twelve client evaluations this year. The partners want to compare the NPS with last year. Where do you get the most from?",

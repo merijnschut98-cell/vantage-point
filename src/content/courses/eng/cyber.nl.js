@@ -570,7 +570,7 @@ export default {
             "Het wachtwoord van vorig jaar met één cijfer veranderd"
           ],
           "answer": "Vier willekeurige woorden achter elkaar",
-          "why": "Lengte vermenigvuldigt het werk. Vier willekeurige woorden houden dagen stand, acht willekeurige letters vallen snel en een veranderd cijfer voegt bijna niets toe."
+          "why": "Lengte vermenigvuldigt het werk. Vier willekeurige woorden houden dagen stand, acht willekeurige letters vallen snel en een veranderd cijfer voegt bijna niets toe. Aan de andere kant van de schaal: het Britse cybercentrum NCSC telde in 2019 in gelekte gegevens 23,2 miljoen accounts met het wachtwoord 123456. Daar heb je geen kraakcomputer voor nodig."
         },
         {
           hint: 'De nepsite geeft alles wat je invoert of goedkeurt meteen door. Aan welk soort bewijs heeft de aanvaller dan niets?',

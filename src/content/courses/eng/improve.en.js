@@ -515,7 +515,7 @@ export default {
             "Because operators remember changes from that date better than older ones",
           ],
           answer: "Because a problem that starts on a date usually has a trigger",
-          why: "Tools, programs, suppliers, people and maintenance jobs are the usual triggers.",
+          why: "Tools, programs, suppliers, people and maintenance jobs are the usual triggers. Same at home: “nobody touched it” usually means somebody did. Ask what changed, not who did it.",
         },
         {
           q: "A tile press makes glazed floor tiles. Match each note on the problem to the line of the is/is-not table it belongs to.",

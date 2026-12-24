@@ -408,7 +408,7 @@ export default {
           q: 'A 1,000 kVA transformer runs warm while the meter shows 640 kW. What explains it best?',
           options: ['It carries kVA, and at a low power factor that is far more than kW', 'The kW meter lags, so the real kW are higher than it shows', 'Reactive power is turned into useful kW in the windings', 'A transformer gets warm by itself once it is loaded above 60% of rating'],
           answer: 'It carries kVA, and at a low power factor that is far more than kW',
-          why: 'Cables and transformers carry apparent power in kVA. At a low power factor that is much higher than the kW on the meter, and that heats the transformer.',
+          why: 'Cables and transformers carry apparent power in kVA. At a low power factor that is much higher than the kW on the meter, and that heats the transformer. Think of a beer: kW is the beer, kvar the foam and kVA the glass you need for both. You cannot drink foam, but it does take up room. The picture is not exact, because kW and kvar do not simply add up.',
         },
         {
           q: 'A plant pays only a small reactive energy charge. Why can its low power factor still matter in a congested grid area?',

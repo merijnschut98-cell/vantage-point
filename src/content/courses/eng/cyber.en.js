@@ -570,7 +570,7 @@ export default {
             "Last year’s password with one digit changed"
           ],
           "answer": "Four random words in a row",
-          "why": "Length multiplies the work. Four random words hold out for days, while eight random letters fall quickly and a changed digit adds almost nothing."
+          "why": "Length multiplies the work. Four random words hold out for days, while eight random letters fall quickly and a changed digit adds almost nothing. At the other end of the scale: in 2019 the British cyber centre NCSC counted 23.2 million breached accounts with the password 123456. No cracking rig needed for that one."
         },
         {
           hint: 'The fake site passes on at once whatever you give it. With which kind of proof does that get the attacker nowhere?',

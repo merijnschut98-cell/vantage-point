@@ -79,7 +79,7 @@ export default {
             'Whether some orders took far longer than the others',
           ],
           answer: 'Whether some orders took far longer than the others',
-          why: 'The average sums the cases up. Outliers can be hidden in it; you see them only in the single cases.',
+          why: 'The average sums the cases up. Outliers can be hidden in it; you see them only in the single cases. An average can even describe nobody. A 1952 US Air Force study checked 4,063 flying personnel on ten body measurements: not one was around average on all ten. So look at the cases, not only at the middle.',
         },
         {
           q: 'A crew does four repairs in about 10 days and four in about 30. The average is 20. What do you tell a customer?',

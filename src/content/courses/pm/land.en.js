@@ -115,7 +115,7 @@ export default {
             'That the training must be repeated for more people',
           ],
           answer: 'That the instruction or the training must improve',
-          why: 'A mistake that many people share points to the system: the instruction or the training. Inattention or resistance does not explain a pattern of eight in twelve.',
+          why: 'A mistake that many people share points to the system: the instruction or the training. Inattention or resistance does not explain a pattern of eight in twelve. The same on the hockey pitch: if eight players run the wrong way in the press, you do not bench eight people. You explain the press again.',
         },
         {
           q: 'The new changeover checklist goes live in six weeks. When do you train the operators?',

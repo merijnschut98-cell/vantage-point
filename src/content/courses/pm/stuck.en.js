@@ -1078,7 +1078,7 @@ export default {
             "You put it in writing and not by phone"
           ],
           "answer": "You name a specific moment and keep to it",
-          "why": "A kept promise builds trust; a vague one sounds like avoidance."
+          "why": "A kept promise builds trust; a vague one sounds like avoidance. “We should grab a coffee some time” is a promise nobody has to keep. “Thursday at ten” is one you do."
         },
         {
           "q": "A supplier reports that tomorrow’s delivery will not arrive and you do not yet know why. What do you put in your first message to the client?",
@@ -2638,7 +2638,7 @@ export default {
             "A manager who names a date and a person at the decision"
           ],
           "answer": "A commitment without name and date, with new questions after it",
-          "why": "A vague commitment lets someone say yes without having to do anything. The new questions keep the decision open."
+          "why": "A vague commitment lets someone say yes without having to do anything. The new questions keep the decision open. The name comes from American politics. If Congress adjourns within the ten days the president has to sign, he can stop a bill simply by not signing it. No loud no, and Congress cannot vote to override it."
         },
         {
           "q": "Someone nods in the steering group, but you suspect their own boss thinks differently. Which question to that person helps most?",

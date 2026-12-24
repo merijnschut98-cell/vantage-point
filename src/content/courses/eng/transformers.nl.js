@@ -795,7 +795,7 @@ export default {
           q: 'Waarom is een piek van een uur op 120% meestal minder schadelijk dan weken op 120%?',
           options: ['De olie koelt sneller bij korte pieken', 'Een transformator warmt langzaam op, over uren', 'Pieken vallen vooral ’s nachts, als het koel is', 'De aftakschakelaar vangt de extra stroom op'],
           answer: 'Een transformator warmt langzaam op, over uren',
-          why: 'Door zijn thermische traagheid haalt een korte piek de volle temperatuur niet.',
+          why: 'Door zijn thermische traagheid haalt een korte piek de volle temperatuur niet. Vergelijk het met sporten: een sprint van tien seconden houd je prima vol, dat tempo twee helften lang niet. Ook voor het papier telt vooral hoe lang de hitte duurt.',
         },
         {
           q: 'Waarom worden netstationtransformatoren zelden op olie bemonsterd?',
