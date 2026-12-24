@@ -32,7 +32,7 @@ Micro lessons are a proposal; between 3 and 8 per lesson. **Bold** is said out l
 | Lesson | Teaches, on top of the level below | Micro lessons | Out loud | Terms | Reminder of |
 |---|---|---|---|---|---|
 | 1 `picture` *Eerst het beeld, dan de term* | Start from something the listener knows, then name the term. Why knowing a lot gets in the way | `known`, `term`, `curse`, **`say`** | Drill `explain` `concept:c02` | beeld, vakterm | `eng.flow.bottleneck` |
-| 2 `floor` *Zestig seconden op de vloer* | From a picture to his own work: what it is, where he sees it, what changes for him today | `where`, `today`, `length`, **`say`** | Drill `real` `work:w02` | eigen werk als voorbeeld | `eng.flow.takt` |
+| 2 `floor` *Zestig seconden op de vloer* | From a picture to his own work: what it is, where he sees it, what changes for him today | `where`, `today`, `length`, **`say`** | Drill `real` `work:w02` | eigen werk als voorbeeld; wat, waar, vandaag | `eng.flow.takt` |
 | 3 `check` *Wat weet hij al?* | Ask first, then choose the depth. Let him use it instead of asking whether it is clear. Where the comparison stops working | `ask`, `depth`, `breaks`, `apply`, **`reply`** | Reply, two lines | instapvraag, toepassingsvraag | `pm.outside.jargon` |
 | 4 `tradeoff` *Een keuze uitleggen* | Two or three options on the same measures, the price of each, your advice. Fair to the option you do not want | `measures`, `fair`, `advice`, **`round`**, **`take`** | Drill `frame` `frame:f51`; Take 90 s on another choice | maatstaf, prijs van een keuze | `pm.run.decisions` |
 
@@ -52,7 +52,7 @@ Micro lessons are a proposal; between 3 and 8 per lesson. **Bold** is said out l
 | 1 `shape` *Openen, drie punten, sluiten* | An opening that says what they get, at most three points, a close they can act on | `open`, `three`, `close`, **`read`** | Take, read a marked text | opening, slot | `pm.close.report` |
 | 2 `bridge` *Van punt naar punt* | The sentence between two points: what was that, what comes now. A gap does not matter if the bridge holds | `sentence`, `why`, **`round`**, **`say`** | Drill `bridge` `topic:t13`; Take 90 s | brugzin | `speak.voice.silence` |
 | 3 `pitch` *Een voorstel pitchen* | Choose what this listener has to hear to say yes: his problem, your solution, what it gives him, one next step | `problem`, `benefit`, `step`, `objection`, **`say`** | Drill `frame` `frame:f10` | voordeel voor hem, volgende stap | `speak.structure.pick`; `pm.intake.proposal` |
-| 4 `cut` *Als je tijd gehalveerd wordt* | "You have three minutes left." Decide what stays, do not talk faster, hand over the rest. When you ask for a new slot | `stays`, `say`, `slot`, **`long`**, **`short`** | Take 90 s, then 30 s | kernversie | `pm.portfolio.boardroom` |
+| 4 `cut` *Als je tijd gehalveerd wordt* | "You have three minutes left." Decide what stays, do not talk faster, hand over the rest. When you ask for a new slot | `stays`, `say`, `slot`, **`long`**, **`short`** | Take 90 s, then 30 s | kernversie, uitloop (en: run over) | `pm.portfolio.boardroom` |
 
 `topic:t35` is taken by `speak.words.trim`.
 
@@ -133,7 +133,7 @@ Built on 24 December: the two items below; a `text` of at most 40 words on a `re
 
 Reason: PREP and the MT update turn on these two, and no existing item asks them. `oneRequest` asks for who, what and when, which is not a decision.
 
-Not needed: a new exercise, a new drill or new prompts. Gold uses what exists: `spokenCheck: true` in the index and a `setPiece` in the content, written with the last topic. Proposal: "Praat het MT in ongeveer anderhalve minuut bij over iets waar je nu aan werkt en waarvoor je een besluit nodig hebt", free, 90 seconds, `coreFirst`, `decisionSaid`, `clearEnd`.
+Not needed: a new exercise, a new drill or new prompts. Gold uses what exists: `spokenCheck: true` in the index and a `setPiece` in the content, written with the last topic. The set piece is in `drafts/speak.structure/module.js`: "Praat het MT in ongeveer anderhalve minuut bij over iets waar je nu aan werkt en waarvoor je een besluit nodig hebt", free, `coreFirst`, `decisionSaid`, `clearEnd`. The recording stops at 105 seconds: the task asks for about 90, and the recorder cuts off at its limit, so the last sentence needs room (the other two modules ask for about 60 and stop at 75).
 
 ## What went wrong in speak.words, and how to avoid it here
 

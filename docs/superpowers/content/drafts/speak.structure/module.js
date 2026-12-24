@@ -35,8 +35,8 @@ export default {
     },
     explain: {
       2: {
-        nl: 'Een goed beeld helpt pas echt als hij het in zijn eigen werk ziet. Op Werkkennis neem je je uitleg mee naar de vloer. Aan het eind weet hij wat er vandaag voor hem verandert.',
-        en: 'A good picture only really helps once he sees it in his own work. At Working knowledge you take your explanation to the shop floor. By the end he knows what changes for him today.',
+        nl: 'Een goed beeld helpt pas echt als de ander het in zijn eigen werk ziet. Op Werkkennis neem je je uitleg mee naar de vloer. Aan het eind weet hij wat er vandaag voor hem verandert.',
+        en: 'A good picture only really helps once the other person sees it in their own work. At Working knowledge you take your explanation to the shop floor. By the end they know what changes for them today.',
       },
       3: {
         nl: 'De één geef je te veel uitleg, de ander te weinig. Op Gevorderd vraag je eerst wat iemand al weet. Daarna laat je hem je uitleg gebruiken, want knikken zegt weinig.',
@@ -49,7 +49,7 @@ export default {
     },
     story: {
       2: {
-        nl: 'Een verhaal over je werk moet laten horen wat jij deed. Op Werkkennis vertel je er een die echt gebeurd is. Je zegt eerlijk wat van jou was en wat van het team.',
+        nl: 'Een verhaal over je werk moet laten horen wat jij deed. Op Werkkennis vertel je er een dat echt gebeurd is. Je zegt eerlijk wat van jou was en wat van het team.',
         en: 'A story about your work has to let people hear what you did. At Working knowledge you tell one that really happened. You say honestly what was yours and what was the team’s.',
       },
       3: {
@@ -57,8 +57,8 @@ export default {
         en: 'A story rarely gets better with more details. At Advanced you choose what carries your point and leave out the rest. Sometimes a figure works better, and you learn to see that too.',
       },
       4: {
-        nl: 'Na een goed verhaal wil een groep iets gaan doen. Op Expert vertel je er zo een en vraag je daarna om een stap. Je leert ook van wie een verhaal is, en wat je zegt als het niet blijkt te kloppen.',
-        en: 'After a good story a group wants to act. At Expert you tell one like that and then ask for a step. You also learn whose story it is, and what to say when it turns out to be wrong.',
+        nl: 'Met een goed verhaal kun je een groep in beweging krijgen. Op Expert vertel je er zo een en vraag je daarna om een stap. Je leert ook van wie een verhaal is, en wat je zegt als het niet blijkt te kloppen.',
+        en: 'A good story can get a group moving. At Expert you tell one like that and then ask for a step. You also learn whose story it is, and what to say when it turns out to be wrong.',
       },
     },
     present: {
@@ -71,8 +71,8 @@ export default {
         en: 'Whoever has to say yes first wants to know what it brings him. At Advanced you build a proposal around his problem, not around your idea. You end with a step he can take right away.',
       },
       4: {
-        nl: 'Het overleg loopt uit en je krijgt nog maar de helft van je tijd. Op Expert beslis je ter plekke wat blijft en wat je later geeft. Sneller praten helpt dan niet.',
-        en: 'The meeting runs over and you get only half your time. At Expert you decide on the spot what stays and what you hand over later. Talking faster does not help then.',
+        nl: 'Het overleg loopt uit en je krijgt nog maar de helft van je tijd. Op Expert beslis je ter plekke wat blijft en wat je nastuurt. Sneller praten helpt dan niet.',
+        en: 'The meeting runs over and you get only half your time. At Expert you decide on the spot what stays and what you send afterwards. Talking faster does not help then.',
       },
     },
   },

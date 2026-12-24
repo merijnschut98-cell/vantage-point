@@ -84,6 +84,12 @@ export function openTexts(texts, { module }, { files, entry }) {
   if (!files.bank) stop(`${id} has no practice test yet (bank.nl.js, bank.en.js, bank.blueprint.js), so it stays hidden`);
   const at = new RegExp(`^  \\{ id: ${q(id).replaceAll('.', '\\.')},[\\s\\S]*?(?=^  (?:\\{ id: |//))`, 'm');
   if (!at.test(texts.index)) stop(`${id} has no entry in the index`);
+  const there = (x) => typeof x === 'string' && x.trim() !== '';
+  for (const l of LANGS) {
+    for (const [t] of module.topics) for (const n of [2, 3, 4]) if (!there(((((module.openers || {})[t] || {})[n]) || {})[l])) stop(`opener ${t} ${n} ${l} is missing`);
+    const intro = (module.intro || {})[l];
+    if (!Array.isArray(intro) || intro.length !== 2 || !intro.every(there)) stop(`introduction ${l} needs two paragraphs`);
+  }
   const lang2 = (x) => `{ nl: ${q(x.nl)}, en: ${q(x.en)} }`;
   const openers = module.topics.map(([t]) => `  ${q(`${id}/${t}`)}: {\n${[2, 3, 4].map((n) => `    ${n}: ${lang2(module.openers[t][n])},\n`).join('')}  },\n`).join('');
   const intro = `  ${q(id)}: {\n${LANGS.map((l) => `    ${l}: ${literal(module.intro[l])},\n`).join('')}  },\n`;

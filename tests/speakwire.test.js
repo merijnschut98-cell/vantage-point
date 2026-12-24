@@ -112,6 +112,15 @@ test('opened in a copy: one entry changes, everything that comes with it is ther
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
+test('a text that is missing stops the script instead of reaching the app as "undefined"', () => {
+  const lose = (fn) => { const d = structuredClone(DRAFTS); fn(d.module); return d; };
+  assert.throws(() => build(META, lose((m) => { delete m.setPiece.task.en; })), /speak\.structure en holds a value/);
+  for (const [fn, what] of [[(m) => { delete m.openers.story[3].nl; }, /opener story 3 nl/], [(m) => { delete m.openers.answer; }, /opener answer 2 nl/], [(m) => { m.intro.en.pop(); }, /introduction en/]]) {
+    const d = lose(fn);
+    assert.throws(() => openTexts(texts(), d, build(META, d)), what);
+  }
+});
+
 test('the entry reads back as it was, with quotes in a title', () => {
   const entry = { ...BUILT.entry, title: { en: "It's \\ here", nl: 'Zo’n' } };
   assert.deepEqual(new Function(`return [${entryText(entry)}][0];`)(), entry);
