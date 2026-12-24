@@ -146,7 +146,7 @@ export default {
       kind: 'match',
       q: 'Een team bereidt de verhuizing voor van het voorraadsysteem van een ziekenhuisapotheek en praat over wat er mis kan gaan. Koppel elke opmerking aan het begrip dat erbij past.',
       pairs: [['De hele apotheekrobot loopt via één netwerkswitch en er is geen reserve', 'Single point of failure'], ['In de planningssessie vraagt de projectleider iedereen zich voor te stellen dat de verhuizing over een jaar is mislukt, en alleen op te schrijven wat er gebeurde', 'Premortem'], ['Een risico op de lijst luidt “wifi in de kelder is mogelijk zwak”, zonder actie en zonder naam erbij', 'Risico zonder maatregel of eigenaar'], ['“Het werkte prima in het andere ziekenhuis” wordt aangevoerd als bewijs dat het hier werkt', 'Zwak bewijs']],
-      why: 'Eén onderdeel waarvan uitval alles stillegt is een single point of failure. Je het mislukken voorstellen en alleen opschrijven wat er gebeurde is een premortem. Een risico zonder actie en eigenaar is slechts een zorg. “Elders werkte het” is een van de lagere treden op de bewijsladder, geen test op je eigen locatie.',
+      why: 'Eén onderdeel dat bij uitval alles stillegt, is een single point of failure. Doen alsof het project al mislukt is en opschrijven wat er gebeurde, heet een premortem. Aan een risico zonder actie en eigenaar doet niemand iets. En wat elders werkte, kan hier anders lopen: dat weet je pas na een test op je eigen locatie.',
     },
     {
       id: 'b15',

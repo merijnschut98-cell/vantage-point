@@ -146,7 +146,7 @@ export default {
       kind: 'match',
       q: 'A team prepares the move of a hospital pharmacy’s stock system and talks about what could go wrong. Match each remark to the term that fits it.',
       pairs: [['The whole pharmacy robot runs through one network switch, and there is no spare', 'Single point of failure'], ['At the planning session the project leader asks everyone to picture the move as failed a year from now, and to write down alone what happened', 'Premortem'], ['A risk on the list reads “wifi in the cellar may be weak”, with no action and no name next to it', 'Risk without mitigation or owner'], ['“It worked fine at the other hospital” is offered as proof that it will work here', 'Weak evidence']],
-      why: 'One part whose failure stops everything is a single point of failure. Picturing the failure and writing down alone what happened is a premortem. A risk without an action and an owner is just a worry. “It worked elsewhere” is the second step of the evidence ladder, not a test on your own site.',
+      why: 'One part whose failure stops everything is a single point of failure. Pretending that the project has already failed and writing down what happened is called a premortem. A risk without an action and an owner is a worry nobody acts on. And what worked elsewhere may go differently here: you only know after a test at your own site.',
     },
     {
       id: 'b15',
