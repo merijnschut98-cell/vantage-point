@@ -24,7 +24,7 @@ const breaks = (name, change, expected) => test(`rule: ${name}`, () => {
   assert.ok(errs.some((e) => expected.test(e)), `${expected} not in ${JSON.stringify(errs)}`);
 });
 
-test('the two cases pass, in both languages and against each other', async () => {
+test('every case passes, in both languages and against each other', async () => {
   const { errors, warnings } = await caseProblems();
   assert.deepEqual(errors, []);
   assert.deepEqual(warnings, []);
@@ -135,4 +135,30 @@ test('the case list: field, anchor, subject and titles', () => {
   const errs = [];
   checkCaseList(CASES, titles, errs, growing, FIELDS);
   assert.match(errs.join(), /anchor eng\.quality is not complete, so the case never opens/);
+});
+
+// Merijn: per subject, one case per field, open when its module is finished.
+test('the nine after the pilots each stand on their own module', () => {
+  const at = Object.fromEntries(CASES.map((c) => [c.id, c.anchor]));
+  assert.deepEqual(at, {
+    'eng.case.pomphuis': 'eng.quality', 'eng.case.ovenlager': 'eng.maintenance', 'eng.case.lasstroom': 'eng.joining',
+    'eng.case.aansluiting': 'eng.gridops', 'eng.case.modem': 'eng.ot', 'eng.case.proefje': 'eng.improve',
+    'pm.case.omstellen': 'pm.stuck', 'pm.case.golive': 'pm.itproject', 'pm.case.overdracht': 'pm.land',
+    'pm.case.wiezei': 'pm.consult', 'pm.case.aanvoerder': 'pm.lead',
+  });
+  assert.equal(new Set(Object.values(at)).size, CASES.length, 'a module opens one case');
+});
+
+test('every case is stored for use without a network', async () => {
+  const { readFileSync } = await import('node:fs');
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  for (const c of CASES) for (const lang of ['nl', 'en']) assert.ok(sw.includes(`'src/content/cases/${c.id}.${lang}.js'`), `${c.id} ${lang}`);
+});
+
+test('the Dutch case speaks of the projectopdracht, as the lessons do', async () => {
+  for (const meta of CASES) {
+    const c = structuredClone(await loadCase(meta.id, 'nl'));
+    const texts = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.entries(v).filter(([k]) => !['flag', 'sets', 'sources'].includes(k)).flatMap(([, x]) => texts(x)) : []);
+    assert.deepEqual(texts(c).filter((x) => /charter/i.test(x)), [], meta.id);
+  }
 });

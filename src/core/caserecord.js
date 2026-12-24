@@ -15,7 +15,7 @@ const MAX_SEED = 2 ** 32 - 1;
 const MAX_COUNT = 9999;
 const MAX_PLAYS = MAX_COUNT - 1; // the count stops here: one more would be no valid count, and read as never played
 const PICKS_SHAPE = /^(?:[a-z]{1,5}(?:\.[a-z]{1,5}){0,5})?$/;
-// A case of a newer app (the nine after the pilots) has an id of this shape. Its record is carried along, cleaned
+// A case of a newer app has an id of this shape. Its record is carried along, cleaned
 // like the others, so that an older app never drops it in a sync. This app reads and shows only the ids in CASES.
 const LATER_ID = /^(?:eng|pm|perf|speak|world)\.case\.[a-z][a-z0-9-]{0,30}$/;
 const LATER_MAX = 40;

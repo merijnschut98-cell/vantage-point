@@ -45,6 +45,7 @@
   --mark: rgba(168, 116, 51, 0.24); /* filler highlight: ochre wash */
   --tint: rgba(39, 111, 129, 0.1); /* petrol wash for quiet panels */
   --radius: var(--radius-md);
+  --scrim: rgba(23, 35, 28, 0.45); /* behind a sheet: dark in both themes, so never made from --ink */
   color-scheme: light;
 }
 
@@ -74,6 +75,7 @@
     --zone-better: color-mix(in srgb, color-mix(in srgb, var(--danger-300) 70%, var(--warn-500)) 75%, var(--bone));
     --mark: rgba(168, 116, 51, 0.4);
     --tint: rgba(92, 159, 174, 0.12);
+    --scrim: rgba(0, 0, 0, 0.6);
     --border-subtle: var(--border-subtle-inverse);
     --shadow-card: var(--shadow-card-inverse);
     --shadow-lift: 0 6px 28px rgba(0,0,0,.6);
@@ -104,6 +106,7 @@
   --zone-better: color-mix(in srgb, color-mix(in srgb, var(--danger-300) 70%, var(--warn-500)) 75%, var(--bone));
   --mark: rgba(168, 116, 51, 0.4);
   --tint: rgba(92, 159, 174, 0.12);
+  --scrim: rgba(0, 0, 0, 0.6);
   --border-subtle: var(--border-subtle-inverse);
   --shadow-card: var(--shadow-card-inverse);
   --shadow-lift: 0 6px 28px rgba(0,0,0,.6);
@@ -566,7 +569,8 @@ input[type="password"], input[type="text"], input[type="search"], input[type="da
 .badges-top { display: flex; align-items: center; gap: 12px; padding: 4px 0 8px; }
 .badges-ken { flex: none; border: 0; background: none; padding: 0; line-height: 0; cursor: pointer; border-radius: var(--radius-md); -webkit-tap-highlight-color: transparent; }
 .badges-count { margin: 0 0 8px; font-size: var(--text-sm); }
-.badges-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+/* three columns, two where large text would break a word of a name ("weggeweest") */
+.badges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(max((100% - 24px) / 3, var(--text-sm) * 6.2), 1fr)); gap: 12px; }
 .badge-btn {
   display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; padding: 0; border: 0; background: none;
   font: inherit; color: var(--heading); cursor: pointer; border-radius: var(--radius-md);
@@ -589,7 +593,7 @@ input[type="password"], input[type="text"], input[type="search"], input[type="da
 
 .badge-sheet-overlay {
   position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center;
-  background: color-mix(in srgb, var(--ink) 45%, transparent); animation: vp-fade var(--motion-base) var(--ease-entrance) both;
+  background: var(--scrim); animation: vp-fade var(--motion-base) var(--ease-entrance) both;
 }
 .badge-sheet {
   position: relative; width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; box-sizing: border-box;
@@ -2264,6 +2268,8 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .case-end { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
 .case-block { display: flex; flex-direction: column; gap: 8px; }
 .case-block .card-title { margin: 0; }
+.case-more > summary { min-height: 44px; display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: var(--text-sm); cursor: pointer; }
+.case-more > .case-row + .case-row { margin-top: 8px; }
 .case-locked { display: flex; align-items: center; gap: 12px; padding: 8px 12px; min-height: 48px; color: var(--muted); }
 
 /* A lesson part that starts a drill (ui/drillround.js): its buttons in the middle, as on the reply card. */
