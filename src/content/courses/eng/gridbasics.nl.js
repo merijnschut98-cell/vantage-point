@@ -150,7 +150,7 @@ export default {
           why: 'Met een transformator reist stroom op hoge spanning, met weinig verlies, en gaat hij vlak bij huis weer omlaag. Batterijen slaan juist gelijkstroom op.',
         },
         {
-          q: 'Koppel elke grootheid aan wat ze beschrijft.',
+          q: 'Een nieuwe collega haalt vier woorden over elektriciteit door elkaar. Welke omschrijving hoort bij elk woord?',
           kind: 'match',
           pairs: [['Spanning', 'De elektrische druk'], ['Stroom', 'Hoeveel elektriciteit er doorheen stroomt'], ['Vermogen', 'Hoe snel energie wordt gebruikt'], ['Kilowatt', 'Duizend watt']],
           why: 'Spanning duwt, stroom stroomt en vermogen is het tempo waarin energie wordt gebruikt, meestal geteld in kilowatt van 1.000 W.',
@@ -165,7 +165,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een waterleiding staat onder hoge druk, maar er sijpelt een straaltje door. Welk elektrisch beeld hoort daarbij?',
+          q: 'Je vergelijkt elektriciteit met water in een leiding. In de leiding staat veel druk, maar er komt maar een dun straaltje uit. Wat komt daarmee overeen bij elektriciteit?',
           options: [
             'Hoge stroom zonder spanning',
             'Lage spanning met heel veel vermogen',
@@ -378,13 +378,13 @@ export default {
           why: 'Omvormers schakelen af als de spanning boven zo’n 253 V komt.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een planner gebruikt drie termen als hij zegt hoe zwaar een kabel belast is. Welke omschrijving hoort bij elke term?',
           kind: 'match',
           pairs: [['kVA', 'Wat een kabel of transformator moet dragen'], ['kW', 'Het nuttige deel dat werk doet'], ['Arbeidsfactor', 'kW gedeeld door kVA, voor woningen 0,9 tot 1']],
           why: 'kVA is wat de apparatuur draagt, kW is het nuttige deel, en de verhouding tussen die twee is de arbeidsfactor.',
         },
         {
-          q: 'Een planner moet de gelijktijdigheid kiezen voor 200 nieuwe warmtepompen. Wat is het beste antwoord?',
+          q: 'Een planner rekent uit hoe zwaar 200 nieuwe warmtepompen het net belasten. Hij moet kiezen welk deel ervan tegelijk draait, de gelijktijdigheid, en vraagt jouw advies. Wat is het beste antwoord?',
           kind: 'best',
           options: [
             'Een hoge waarde nemen voor de zekerheid, want een overbelast net is erger dan te vroeg graven',
@@ -406,13 +406,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen van een snelle check op volgorde: kan dit netstation de warmtepompen aan?',
+          q: 'In een straat komen warmtepompen en laadpalen bij. Je controleert snel of het netstation dat aankan. Zet de stappen op volgorde.',
           kind: 'order',
           items: [
-            'Neem de piek van het station van nu',
-            'Tel de warmtepompen op een koude avond erbij',
-            'Tel de auto’s erbij die na het werk laden',
-            'Vergelijk de nieuwe piek met de capaciteit van de transformator',
+            'Zoek op hoe hoog de piek van het station nu is',
+            'Schat wat de nieuwe apparaten op het uur van die piek extra vragen',
+            'Tel die extra vraag bij de piek van nu op',
+            'Vergelijk die som met wat de transformator kan dragen',
           ],
           why: 'Begin bij de piek van nu, tel de nieuwe belasting op met hun hoge gelijktijdigheid, en vergelijk het resultaat pas dan met wat de transformator kan dragen.',
         },
@@ -624,13 +624,13 @@ export default {
           why: 'De aftakschakelaar zet de spanning voor de hele kabel lager, mits de winteravond het nog toelaat. Een kabel en een station vragen graafwerk; zwaardere zekeringen doen niets aan de spanning.',
         },
         {
-          q: 'In een dorp vallen omvormers uit aan het eind van lange kabels. Zet de stappen op een verstandige volgorde.',
+          q: 'In een dorp schakelen omvormers van zonnepanelen uit. Je zoekt uit waarom en lost het op. Zet de stappen in een verstandige volgorde.',
           kind: 'order',
           items: [
-            'Vraag of de klachten aan het eind van lange kabels zitten',
-            'Haal spanningsmetingen per kabel op',
-            'Kies de goedkoopste maatregel die werkt',
-            'Controleer of de winteravond nog binnen de band blijft',
+            'Vraag of de klachten van het eind van lange kabels komen',
+            'Meet op die kabels hoe hoog de spanning wordt',
+            'Kies op grond van die metingen de goedkoopste maatregel die werkt',
+            'Controleer of die maatregel de spanning op winteravonden niet te laag maakt',
           ],
           why: 'Zoek eerst uit of het een spanningsprobleem is, meet het dan, kies de goedkoopste maatregel en controleer dat die geen nieuw probleem op een winteravond geeft.',
         },
@@ -644,16 +644,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Klachten over omvormers die uitvallen komen van het eind van lange kabels. Wat is de beste eerste vraag?',
+          q: 'Omvormers van zonnepanelen schakelen zichzelf uit. De klachten komen van huizen aan het eind van lange straatkabels. Wat is de beste eerste vraag?',
           kind: 'best',
           options: [
-            'Hoeveel zonnepanelen heeft het dorp in totaal?',
+            'Hoeveel zonnepanelen liggen er in totaal in het dorp?',
             'Hoe oud is de oudste kabel in het dorp?',
-            'Hebben we spanningsmetingen per kabel?',
-            'Zit deze kabel vol op stroom of op spanning?',
+            'Hebben we metingen van de spanning op deze kabels?',
+            'Is de kabel te zwaar belast, of de spanning te hoog?',
           ],
-          answer: 'Zit deze kabel vol op stroom of op spanning?',
-          close: 'Hebben we spanningsmetingen per kabel?',
+          answer: 'Is de kabel te zwaar belast, of de spanning te hoog?',
+          close: 'Hebben we metingen van de spanning op deze kabels?',
           why: 'Stroom en spanning vragen elk een andere oplossing, dus eerst moet duidelijk zijn welke grens bereikt wordt. Dat vertelt je ook wát je moet meten en waar. Naar metingen vragen is de beste eerste vraag als je al weet dat het om de spanning gaat.',
         },
         {
@@ -827,7 +827,7 @@ export default {
           why: 'De piek zegt hoe hoog; het aantal kwartieren zegt hoe lang. Samen zie je of het station een paar uur vol zit of elke winteravond.',
         },
         {
-          q: 'Een station zit gemiddeld 2 MW boven zijn grens, maar slechts 100 uur per jaar. Hoe verhoudt de flex die nodig is zich tot wat het station per jaar transporteert?',
+          q: 'Een station zit 100 uur per jaar boven zijn grens, gemiddeld 2 MW erboven. Je wilt klanten vragen in die uren minder te gebruiken. Hoeveel energie is dat, vergeleken met wat het station in een jaar doorgeeft?',
           options: [
             'Klein: alleen de 2 MW boven de grens in die 100 uur moet schuiven',
             'Even groot als het jaarverbruik, want de hele belasting moet verschoven worden',
@@ -860,20 +860,20 @@ export default {
           why: 'Het station voedde tijdelijk extra klanten. Voor de structurele piek reken je met de normale toestand, en je houdt de storingsweek apart als stresstest.',
         },
         {
-          q: 'Zet de stappen op volgorde om te zien hoeveel een station boven zijn grens zit.',
+          q: 'Je wilt weten hoeveel uur per jaar een station te vol zit, en hoe ver. Zet de stappen op volgorde.',
           kind: 'order',
           items: [
-            'Haal de kwartierwaarden van een jaar op',
-            'Sorteer ze van hoog naar laag',
-            'Teken de grens van het station in de kromme',
-            'Lees af hoeveel uur en hoe ver het erboven zit',
+            'Haal voor een heel jaar de belasting per kwartier op',
+            'Zet die waarden van hoog naar laag in een grafiek',
+            'Trek in die grafiek een streep op de grens van het station',
+            'Lees af hoeveel uur en hoe ver de waarden boven de streep liggen',
           ],
           why: 'De kromme wordt gebouwd uit de gesorteerde kwartieren. Met de grens erin lees je de uren en de energie erboven af.',
         },
         {
-          q: 'Welke dingen kunnen een belastingduurkromme misleidend maken? Kies alle juiste antwoorden.',
+          q: 'Een planner zet alle kwartierwaarden van een jaar van een station van hoog naar laag in een grafiek, de belastingduurkromme. Wat kan ervoor zorgen dat die een verkeerd beeld geeft? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De piek die links in de kromme staat', 'Een zachte winter die de echte piek verbergt', 'Een storing waardoor het station een week extra klanten voedt', 'Ontbrekende kwartieren of een verkeerd ingestelde meter', 'Het sorteren van de waarden van hoog naar laag', 'Klanten die hun toegezegde capaciteit nog niet gebruiken'],
+          options: ['Dat de piek links in de grafiek staat', 'Een zachte winter die de echte piek verbergt', 'Een storing waardoor het station een week extra klanten voedt', 'Ontbrekende kwartieren of een verkeerd ingestelde meter', 'Het sorteren van de waarden van hoog naar laag', 'Klanten die hun toegezegde capaciteit nog niet gebruiken'],
           answers: ['Een zachte winter die de echte piek verbergt', 'Een storing waardoor het station een week extra klanten voedt', 'Ontbrekende kwartieren of een verkeerd ingestelde meter', 'Klanten die hun toegezegde capaciteit nog niet gebruiken'],
           why: 'Een zachte winter, een storing, ontbrekende data en nog ongebruikte toegezegde capaciteit laten de gemeten kromme afwijken van de echte. Het sorteren en de piek links zijn gewoon hoe de kromme getekend wordt.',
         },
@@ -1011,7 +1011,7 @@ export default {
       said: 'Wat engineers zeggen: “Dat is de kant van TenneT in het station. Wij beginnen bij de 10 kV-rail.”',
       recall: [
         {
-          q: 'Een netbeheerder zet een MS-net om van 10 kV naar 20 kV. Er gaat hetzelfde vermogen over dezelfde kabels. Wat gebeurt er met de kabelverliezen?',
+          q: 'Een netbeheerder zet een middenspanningsnet om van 10 kV naar 20 kV. Er gaat hetzelfde vermogen over dezelfde kabels. Wat gebeurt er met de kabelverliezen?',
           options: [
             'Ze worden twee keer zo klein, want het verlies volgt de stroom die halveert',
             'Ze blijven gelijk, want het vermogen en de kabels blijven gelijk',
@@ -1068,14 +1068,14 @@ export default {
           why: 'TenneT beheert het landelijke net van 110 kV en hoger; de drie grote regionale netbeheerders hebben elk hun eigen gebied voor het MS- en LS-net.',
         },
         {
-          q: 'Een glastuinbouwgebied wil er 20 MW bij. De regionale netbeheerder zegt: “De 150/20 kV-transformator in het onderstation zit vol.” Wat is de beste eerste vraag?',
+          q: 'Kwekers willen samen 20 MW extra. Jij werkt bij de regionale netbeheerder, en een collega zegt dat de 150/20 kV-transformator in het onderstation vol zit. Wat is de beste eerste vraag?',
           options: [
-            'Wie is de eigenaar, en zit de grens bij TenneT of bij ons?',
+            'Van wie is die transformator: zit de grens bij TenneT of bij ons?',
             'Kunnen de kwekers zelf dikkere kabels in hun eigen straat leggen?',
             'Kan TenneT naast de kassen een nieuw 380 kV-station bouwen?',
             'Kan de leverancier voor het gebied meer kWh inkopen?',
           ],
-          answer: 'Wie is de eigenaar, en zit de grens bij TenneT of bij ons?',
+          answer: 'Van wie is die transformator: zit de grens bij TenneT of bij ons?',
           why: 'Zoek eerst uit aan wiens kant de grens zit en wie in actie moet komen. Een nieuw 380 kV-station kan uiteindelijk nodig zijn, maar het staat ver van een eerste vraag. Dikkere kabels helpen niet als de transformator vol zit, en kWh van een leverancier zijn het probleem niet.',
         },
       ],
@@ -1114,7 +1114,7 @@ export default {
       title: 'Van onderstation tot stopcontact',
       pre: [
         {
-          q: 'Een MS-kabel loopt in een lus vanuit het onderstation langs zo’n 15 netstations en weer terug. Hoe wordt die lus meestal bedreven?',
+          q: 'Een middenspanningskabel loopt in een lus vanuit het onderstation langs zo’n 15 netstations en weer terug. Hoe wordt die lus meestal bedreven?',
           options: ['Open op één punt, zodat elke helft van één kant gevoed wordt', 'Gesloten, zodat elk netstation van twee kanten tegelijk gevoed wordt', 'Elk netstation met een eigen kabel rechtstreeks uit het onderstation', 'Alleen tijdens de piekuren; daarbuiten staat de ring uit'],
           answer: 'Open op één punt, zodat elke helft van één kant gevoed wordt',
           why: 'Een ring wordt als lus gebouwd maar open bedreven, zodat je na een storing het openpunt kunt sluiten om weer te voeden.',
@@ -1218,10 +1218,10 @@ export default {
           why: 'Het LS-rek in een netstation heeft zekeringen voor elke uitgaande straatkabel, dus een fout op één kabel zet alleen die kabel uit. De MS-ring en zijn openpunt spelen bij een storing in een straatkabel geen rol.',
         },
         {
-          q: 'Een monteur opent het netstation in een woonstraat. Wat verwacht hij daarin te vinden?',
+          q: 'Een monteur opent een netstation, het huisje met stroomapparatuur in een woonstraat. Wat verwacht hij daarin te vinden?',
           hint: 'Volg de stroom: hij komt op middenspanning binnen en moet naar de huizen. Wat is daarvoor nodig, aan elke kant?',
-          options: ['Een 150/10 kV-transformator met een rail voor hoogspanning', 'Een kleine centrale die de straat zelf van stroom voorziet', 'Een MS-installatie, een 10 kV/400 V-trafo en LS-zekeringen', 'Een rij meters van de woningen, zonder transformator'],
-          answer: 'Een MS-installatie, een 10 kV/400 V-trafo en LS-zekeringen',
+          options: ['Een 150/10 kV-transformator met een rail voor hoogspanning', 'Een kleine centrale die de straat zelf van stroom voorziet', 'Schakelaars, een trafo van 10 kV naar 400 V en zekeringen', 'Een rij meters van de woningen, zonder transformator'],
+          answer: 'Schakelaars, een trafo van 10 kV naar 400 V en zekeringen',
           why: 'Het netstation zet MS om naar LS en verdeelt dat over de straatkabels.',
         },
         {
@@ -1237,21 +1237,21 @@ export default {
           why: 'De aansluiting en de meter zijn van de netbeheerder; de installatie daarachter van de eigenaar.',
         },
         {
-          q: 'Op een MS-ring valt een kabel uit. Zet op volgorde wat er daarna gebeurt, van eerst naar laatst.',
+          q: 'Een middenspanningskabel loopt als een ring, die normaal op één punt open staat. Er gaat een stuk kapot. Wat gebeurt er dan, van eerst naar laatst?',
           kind: 'order',
           items: [
-            'Een storing legt één stuk van de ring plat',
-            'De bedrijfsvoerders schakelen het kapotte stuk vrij',
-            'De bedrijfsvoerders sluiten het normaal openpunt',
-            'Klanten hebben weer stroom terwijl de kabel wordt gerepareerd',
+            'Door de storing valt een stuk van de ring uit',
+            'De bedrijfsvoerders schakelen dat kapotte stuk los van de rest',
+            'Ze sluiten het open punt, nu het kapotte stuk los is',
+            'Klanten hebben weer stroom terwijl het stuk wordt gerepareerd',
           ],
           why: 'Eerst wordt het kapotte stuk vrijgeschakeld, daarna gaat het openpunt dicht en voedt de andere kant van de ring de rest. De reparatie mag intussen rustig duren.',
         },
         {
-          q: 'Een netbeheerder wil dat klanten na een MS-kabelstoring sneller weer stroom hebben. Welke maatregelen helpen? Kies alles wat past.',
+          q: 'Een middenspanningskabel gaat kapot en klanten zitten zonder stroom. De netbeheerder wil dat ze voortaan sneller weer stroom hebben. Welke maatregelen helpen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een ring met een normaal openpunt dat je kunt omschakelen', 'Afstandsbediening van die schakelaar, zodat niemand eerst naar het station hoeft te rijden', 'Een dikkere LS-kabel in de straten', 'Een grotere transformator in de netstations', 'Kortsluitverklikkers die laten zien langs welk stuk de foutstroom ging'],
-          answers: ['Een ring met een normaal openpunt dat je kunt omschakelen', 'Afstandsbediening van die schakelaar, zodat niemand eerst naar het station hoeft te rijden', 'Kortsluitverklikkers die laten zien langs welk stuk de foutstroom ging'],
+          options: ['Een ring met een open punt dat je na een storing kunt sluiten', 'Schakelaars op afstand bedienen, zodat niemand eerst hoeft te rijden', 'Dikkere kabels voor laagspanning in de straten', 'Een grotere transformator in de netstations', 'Verklikkers die laten zien langs welk stuk de foutstroom ging'],
+          answers: ['Een ring met een open punt dat je na een storing kunt sluiten', 'Schakelaars op afstand bedienen, zodat niemand eerst hoeft te rijden', 'Verklikkers die laten zien langs welk stuk de foutstroom ging'],
           why: 'Herstel draait om snel vinden welk stuk kapot is en daar omheen schakelen. De dikte van de LS-kabel of de grootte van de transformator verandert dat niet.',
         },
       ],
@@ -1431,14 +1431,14 @@ export default {
           why: 'FCR vangt de afwijking binnen seconden op, aFRR neemt het binnen minuten over en mFRR wordt afgeroepen bij langere afwijkingen, tot de frequentie weer op 50 Hz staat.',
         },
         {
-          q: 'Een collega zegt: “Als de kolen- en gascentrales dicht zijn en alles zon en wind via omvormers is, wordt de frequentie gevoeliger.” Wat is de reden?',
+          q: 'Een collega zegt: “Straks zijn de kolen- en gascentrales dicht en komt de stroom van zon en wind via omvormers. Dan verandert de netfrequentie, normaal 50 Hz, na een storing sneller.” Wat is de reden?',
           options: [
             'Omvormers laten de frequentie boven 50 Hz stijgen',
-            'Ze geven niet vanzelf inertie, dus de frequentie kan na een verstoring sneller veranderen',
+            'Ze missen de zware draaiende massa die een daling vanzelf afremt',
             'Ze kunnen geen reservevermogen leveren',
             'Ze schakelen uit zodra de frequentie merkbaar van 50 Hz afwijkt',
           ],
-          answer: 'Ze geven niet vanzelf inertie, dus de frequentie kan na een verstoring sneller veranderen',
+          answer: 'Ze missen de zware draaiende massa die een daling vanzelf afremt',
           why: 'Draaiende generatoren remmen een snelle frequentiedaling af met hun zware massa. Zon en wind via omvormers doen dat niet vanzelf.',
         },
         {
@@ -1617,9 +1617,9 @@ export default {
           why: 'Een kabel werkt als condensator; bij wisselstroom groeit de laadstroom met de lengte tot er weinig ruimte voor transport overblijft. Gelijkstroom heeft dat niet, maar vraagt converterstations.',
         },
         {
-          q: 'Een bedrijventerrein moet wachten op een aansluiting, terwijl het MS-net van de regionale netbeheerder daar nog ruimte heeft. Wat is een waarschijnlijke verklaring?',
-          options: ['De MS-kabels van de bedrijven zijn te dun', 'De grens zit hoger, bij TenneT', 'De frequentie is in die regio net te laag', 'De klanten hebben hun aanvraag te laat ingediend'],
-          answer: 'De grens zit hoger, bij TenneT',
+          q: 'Een bedrijventerrein moet wachten op een aansluiting, terwijl de middenspanningskabels van de regionale netbeheerder daar nog ruimte hebben. Wat is een waarschijnlijke verklaring?',
+          options: ['De kabels van de bedrijven zelf zijn te dun', 'De grens zit een laag hoger, in het net van TenneT', 'De frequentie is in die regio net te laag', 'De klanten hebben hun aanvraag te laat ingediend'],
+          answer: 'De grens zit een laag hoger, in het net van TenneT',
           why: 'Elke laag hangt aan de laag erboven: als het hoogspanningsstation vol zit, helpt ruimte in het MS-net niet.',
         },
         {
@@ -1645,10 +1645,10 @@ export default {
           why: 'De lange verbindingen naar Noorwegen, Groot-Brittannië en Denemarken zijn gelijkstroomkabels; de directe buren Duitsland en België zijn met wisselstroomlijnen verbonden.',
         },
         {
-          q: 'Een elektrische boiler van 200 MW wil aansluiten in een gebied waar het dichtstbijzijnde 380 kV-station acht jaar vol zit. Wat is nog de moeite van onderzoeken waard? Kies alles wat past.',
+          q: 'Een fabriek wil een elektrische boiler van 200 MW aansluiten. Het dichtstbijzijnde 380 kV-station van TenneT zit nog acht jaar vol. Wat is toch de moeite van onderzoeken waard? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De boiler in fasen aansluiten, met een contract dat in drukke uren mag worden teruggeregeld', 'Een langere MS-kabel vanuit het regionale net', 'Een hybride opzet: boilers bij veel wind, gas als reserve', 'Acht jaar wachten en tot dan niets doen', 'Afspreken wie het gesprek met TenneT voert'],
-          answers: ['De boiler in fasen aansluiten, met een contract dat in drukke uren mag worden teruggeregeld', 'Een hybride opzet: boilers bij veel wind, gas als reserve', 'Afspreken wie het gesprek met TenneT voert'],
+          options: ['De boiler in stappen aansluiten, en in drukke uren laten terugregelen', 'Een langere middenspanningskabel vanuit het regionale net', 'Elektrisch stoken bij veel wind, met gas als reserve', 'Acht jaar wachten en tot dan niets doen', 'Afspreken wie het gesprek met TenneT voert'],
+          answers: ['De boiler in stappen aansluiten, en in drukke uren laten terugregelen', 'Elektrisch stoken bij veel wind, met gas als reserve', 'Afspreken wie het gesprek met TenneT voert'],
           why: 'De grens zit bij TenneT, dus een MS-kabel helpt niet, en niets doen verspilt de jaren. Fasering, een hybride opzet en een duidelijke trekker maken van de acht jaar een plan in stappen.',
         },
       ],
@@ -1800,9 +1800,9 @@ export default {
           why: 'Een regionale netbeheerder is een gereguleerd monopolie, dus klanten kunnen niet overstappen. De ACM bepaalt hoeveel inkomsten hij via de tarieven mag halen. Je leverancier verkoopt alleen energie.',
         },
         {
-          q: 'Een straat zit een uur zonder stroom en de bedrading in de huizen is in orde. Waar is de storing het waarschijnlijkst begonnen?',
-          options: ['Bij de centrales die de stroom opwekken', 'In het 380 kV-net van TenneT', 'In de bedrading van een van de huizen zelf', 'In het MS- en LS-net'],
-          answer: 'In het MS- en LS-net',
+          q: 'Een straat zit een uur zonder stroom. De bedrading in de huizen is in orde. Waar ligt de oorzaak het waarschijnlijkst?',
+          options: ['Bij de centrales die de stroom opwekken', 'In het 380 kV-net van TenneT', 'In de bedrading van een van de huizen zelf', 'In de kabels van de wijk of de straat'],
+          answer: 'In de kabels van de wijk of de straat',
           why: 'Kabelschade, kapotte moffen en doorgeslagen zekeringen in de kabels van de wijk en de straat veroorzaken de meeste storingen. Het landelijke net en de centrales zijn veel minder vaak de oorzaak.',
         },
         {
@@ -1990,7 +1990,7 @@ export default {
           why: 'De Energiewet verving de Elektriciteitswet 1998 en de Gaswet, dus een regel uit een oud document toets je aan de nieuwe wet. Veel regels gelden nog, maar dat mag je niet aannemen.',
         },
         {
-          q: 'In een aanbesteding uit 2025 staat dat afspraken over congestiemanagement de “Netcode” volgen. Onder welke naam zoek je die regels nu?',
+          q: 'Een stuk uit 2025 zegt dat afspraken over een vol stroomnet de “Netcode” volgen, een oud pakket regels. Sinds 2026 staan die regels in nieuwe codes. In welke zoek je ze nu?',
           options: [
             'Tarievencode elektriciteit 2026',
             'Begrippencode elektriciteit 2026',
@@ -2023,16 +2023,16 @@ export default {
           why: 'De wet scheidt het monopolie op het net van de markt voor productie en levering, zodat de netbeheerder iedereen onder dezelfde regels behandelt.',
         },
         {
-          q: 'Een regionale netbeheerder bedenkt vijf ideeën. Welke kan hij zelf invoeren, zonder wijziging van de code? Kies alle juiste antwoorden.',
+          q: 'Een regionale netbeheerder bedenkt vijf ideeën. Welke kan hij zelf invoeren, zonder dat de landelijke regels voor netbeheerders, de codes, veranderd moeten worden? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een nieuwe interne checklist om aanvragen sneller te behandelen', 'Een nieuw soort transportcontract dat de code niet kent', 'Een andere volgorde in de wachtrij dan de code en het prioriteringskader geven', 'Een andere tariefopbouw dan in de Tarievencode', 'Een interne afspraak over hoe het werk wordt gepland'],
+          options: ['Een nieuwe interne checklist om aanvragen sneller te behandelen', 'Een nieuw soort transportcontract dat die regels niet kennen', 'Een andere volgorde in de wachtrij dan de regels voorschrijven', 'Een andere tariefopbouw dan in de landelijke tariefregels', 'Een interne afspraak over hoe het werk wordt gepland'],
           answers: ['Een nieuwe interne checklist om aanvragen sneller te behandelen', 'Een interne afspraak over hoe het werk wordt gepland'],
           why: 'Interne afspraken en werkwijzen mag de netbeheerder zelf veranderen. Een nieuw soort contract, een andere volgorde in de wachtrij en een andere tariefopbouw staan in de codes, dus daarvoor is een codewijziging nodig.',
         },
       ],
       practice: [
         {
-          q: 'Koppel elke behoefte aan de code waarin je het vindt.',
+          q: 'Je werkt bij een netbeheerder en zoekt iets op in de drie landelijke codes, de regelboeken. Wat vind je in welke code?',
           kind: 'match',
           pairs: [
             ['Hoe de tarieven zijn opgebouwd', 'Tarievencode elektriciteit 2026'],
@@ -2174,15 +2174,15 @@ export default {
       said: 'Wat engineers zeggen: “Ze hebben twaalfhonderd kilowatt gecontracteerd en halen nooit meer dan zeshonderd. Dat vermogen kan iemand op de wachtrij helpen.”',
       recall: [
         {
-          q: 'De aansluiting van een fabriek kan fysiek 1.500 kVA aan, maar haar transportcontract zegt 900 kW. Een nieuwe lijn heeft 1.200 kW nodig. Wat moet de fabriek regelen?',
+          q: 'De kabel naar een fabriek kan 1.500 kVA aan, maar volgens het contract met de netbeheerder mag ze 900 kW afnemen. Een nieuwe productielijn vraagt 1.200 kW. Wat moet de fabriek regelen?',
           options: [
-            'Een hoger GTV in haar aansluit- en transportovereenkomst',
+            'Een hoger gecontracteerd vermogen bij de netbeheerder',
             'Een dikkere kabel tussen de fabriek en de straat',
             'Een apart contract met haar energieleverancier voor de extra kW',
-            'Een nieuwe balanceringsverantwoordelijke voor de extra 300 kW',
+            'Een andere partij die haar verbruik vooraf aan TenneT opgeeft',
           ],
-          answer: 'Een hoger GTV in haar aansluit- en transportovereenkomst',
-          why: 'De kabel kan genoeg, maar het GTV is het recht om te transporteren, en dat staat in de aansluit- en transportovereenkomst. De leverancier en de balanceringsverantwoordelijke regelen energie, geen transport.',
+          answer: 'Een hoger gecontracteerd vermogen bij de netbeheerder',
+          why: 'De kabel kan genoeg, maar het gecontracteerd transportvermogen (GTV) is het recht om stroom te transporteren, en dat staat in het contract met de netbeheerder. De leverancier en de partij die het verbruik opgeeft regelen energie, geen transport.',
         },
         {
           q: 'Een bakker met een 3 × 25 A-aansluiting en een fabriek hebben allebei één erg drukke ochtend. Wie betaalt extra voor die ene piek?',
@@ -2196,7 +2196,7 @@ export default {
           why: 'Grootverbruik betaalt voor het GTV en voor de kWmax. Een kleine aansluiting betaalt een vast capaciteitstarief dat afhangt van de grootte van de aansluiting, dus één drukke ochtend kost de bakker niets extra.',
         },
         {
-          q: 'In een congestiegebied wacht een fabriek op de wachtrij voor 1 MW extra GTV, hoewel de kabel het aankan. Het magazijn ernaast laat het hele jaar 1,5 MW van zijn GTV liggen. Wat kan de netbeheerder doen?',
+          q: 'Op een plek waar het net vol is, wacht een fabriek op 1 MW extra gecontracteerd vermogen (GTV), hoewel de kabel het aankan. Het magazijn ernaast gebruikt het hele jaar 1,5 MW van zijn GTV niet. Wat kan de netbeheerder doen?',
           options: [
             'Met het magazijn praten over een lager GTV, wat ruimte kan vrijmaken voor de fabriek',
             'De fabriek het 1 MW nu geven, want de kabel kan het aan',
@@ -2207,14 +2207,14 @@ export default {
           why: 'In een congestiegebied kan ongebruikt GTV na een gesprek worden teruggenomen, en dat maakt ruimte voor wie wacht. De kabel alleen beslist niet: het GTV is een recht dat de netbeheerder moet kunnen geven.',
         },
         {
-          q: 'In een congestiegebied: bij welke klanten kan de netbeheerder met GOTORK een deel van het GTV terugvragen? Kies alle juiste antwoorden.',
+          q: 'Het net in een gebied is vol. Van welke klanten kan de netbeheerder een deel van hun GTV terugvragen, het vermogen dat ze volgens contract mogen afnemen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Een ziekenhuis dat een derde van zijn GTV gebruikt', 'Een magazijn dat twaalf maanden hooguit de helft van zijn GTV gebruikte', 'Een distributiecentrum dat twaalf maanden ongeveer 80% van zijn GTV gebruikte', 'Een fabriek die twaalf maanden 1 MW of meer van zijn GTV liet liggen', 'Een klant die al twintig jaar is aangesloten en twaalf maanden hooguit de helft van zijn GTV gebruikte'],
           answers: ['Een magazijn dat twaalf maanden hooguit de helft van zijn GTV gebruikte', 'Een fabriek die twaalf maanden 1 MW of meer van zijn GTV liet liggen', 'Een klant die al twintig jaar is aangesloten en twaalf maanden hooguit de helft van zijn GTV gebruikte'],
           why: 'Het criterium is hooguit de helft over twaalf maanden, of 1 MW of meer ongebruikt, en het geldt ook voor klanten die al jaren zijn aangesloten. Ziekenhuizen kunnen onder meer worden uitgezonderd, en wie zijn GTV echt gebruikt, hoeft niets terug te geven.',
         },
         {
-          q: 'Een koelhuis in een congestiegebied heeft een GTV van 600 kW en haalde vorig jaar een piek van 480 kW. Een nieuwe vrieslijn voegt 150 kW toe. De bedrijfsleider wil 1.100 kW aanvragen “voor de zekerheid”. Wat is het beste advies?',
+          q: 'Het net rond een koelhuis is vol. Het koelhuis mag volgens contract 600 kW afnemen en piekte vorig jaar op 480 kW. Een nieuwe vrieslijn vraagt 150 kW extra. De bedrijfsleider wil 1.100 kW aanvragen “voor de zekerheid”. Wat is het beste advies?',
           options: [
             'Vraag aan wat het profiel laat zien, ongeveer 650 kW: de piek plus de nieuwe lijn, met een kleine marge',
             'Vraag toch 1.100 kW aan en geef later terug wat te veel blijkt',
@@ -2240,7 +2240,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke omschrijving aan de juiste term.',
+          q: 'Een bedrijf wil weten wat het met de netbeheerder heeft afgesproken. Welke term hoort bij welke omschrijving?',
           kind: 'match',
           pairs: [
             ['De fysieke verbinding met kabel, schakelaars en meter', 'Aansluitcapaciteit'],
@@ -2412,7 +2412,7 @@ export default {
           why: 'Netbeheerders investeren meer dan ooit voor de energietransitie, en dat geld wordt over tientallen jaren via de nettarieven terugbetaald. Het gaat niet om de energieprijs van de leverancier of om dividend.',
         },
         {
-          q: 'De kosten van een netbeheerder liggen ruim boven de sector. Wat kan de ACM doen?',
+          q: 'De kosten van één netbeheerder liggen ruim boven die van de andere netbeheerders. Wat kan de ACM, de toezichthouder, doen?',
           options: [
             'De bedrijfsvoeringsprocessen toetsen, een verbeterplan eisen en evident inefficiënte kosten niet vergoeden',
             'Zijn tarief vastzetten op het sectorgemiddelde, zoals bij de oude maatstafmethode',
@@ -2434,7 +2434,7 @@ export default {
           why: 'Bij kostengebaseerde regulering stelt de ACM de tarieven elk jaar bij naar de werkelijke kosten, en de aandeelhouders zijn publieke partijen.',
         },
         {
-          q: 'Onder kostengebaseerde regulering blijft een besparing niet bij de netbeheerder. Wat is het beste argument voor een Lean-programma, voor de netbeheerder zelf?',
+          q: 'De inkomsten van een netbeheerder volgen zijn werkelijke kosten, dus wat hij bespaart, houdt hij niet zelf. Wat is voor de netbeheerder zelf het beste argument voor een Lean-programma?',
           kind: 'best',
           options: [
             'Dezelfde mensen kunnen meer aansluiten en verzwaren',
@@ -2449,10 +2449,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet de stappen op volgorde, van het besluit tot de correctie.',
+          q: 'Hoe komt het nettarief van een netbeheerder tot stand, met de controle erna? Zet de stappen op volgorde.',
           kind: 'order',
           items: [
-            'De ACM legt in een methodebesluit de methode vast voor 2027–2031',
+            'De ACM legt vast met welke methode in 2027–2031 wordt gerekend',
             'Elk jaar volgt het nettarief uit de toegestane inkomsten, op basis van geschatte kosten',
             'In de loop van het jaar maakt de netbeheerder zijn werkelijke kosten',
             'Het tarief wordt bijgesteld van schatting naar werkelijke efficiënte kosten',
@@ -2662,7 +2662,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een onderstation zit in de drukke uren vol en de netbeheerder zoekt een oplossing. Welke uitleg hoort bij welk woord?',
           kind: 'match',
           pairs: [
             ['Congestiemanagement', 'Klanten betalen of contracteren om op de piek minder af te nemen of in te voeden'],
@@ -2809,7 +2809,7 @@ export default {
           why: 'De toekomstige piek is 31 plus 6 plus 2, dus 39 MW van de 40. Beloofde capaciteit telt één keer mee, en al voordat de klanten haar gebruiken.',
         },
         {
-          q: 'Gebied A is vandaag op de avondpiek overbelast. Gebied B is vandaag niet overbelast, maar de netbeheerder verwacht straks wel een piek boven de capaciteit. Welke woorden horen erbij?',
+          q: 'Gebied A is vandaag op de avondpiek overbelast. Gebied B nu niet, maar de netbeheerder verwacht dat de piek daar straks boven de capaciteit komt. Welke woorden horen bij A en B?',
           options: [
             'Beide hebben netcongestie in strikte zin, want beide gelden als vol',
             'A heeft transportschaarste en B heeft netcongestie',
@@ -2820,14 +2820,14 @@ export default {
           why: 'Netcongestie in strikte zin is overbelasting nu, zoals in A. Transportschaarste is een verwacht tekort, zoals in B, waar toezeggingen en groei de toekomstige piek boven de capaciteit duwen.',
         },
         {
-          q: 'Een netbeheerder in een rood gebied krijgt een aanvraag van een bakkerij en wil die meteen op de wachtrij zetten om tijd te winnen. Wat schrijft de Systeemcode eerst voor?',
+          q: 'Het net in een gebied zit vol. Een bakkerij vraagt meer capaciteit aan, en de netbeheerder wil haar meteen op de wachtrij zetten. Wat moet er volgens de landelijke regels eerst gebeuren?',
           options: [
             'Goedkeuring van de ACM, de toezichthouder, voor deze ene aanvraag',
             'Een nieuwe capaciteitskaart van het gebied voordat de aanvraag wordt behandeld',
-            'Een gepubliceerd onderzoek of congestiemanagement ruimte kan maken',
+            'Een openbaar onderzoek of klanten met een lagere piek ruimte maken',
             'Een controle of de bakkerij eerst capaciteit bij TenneT heeft gevraagd',
           ],
-          answer: 'Een gepubliceerd onderzoek of congestiemanagement ruimte kan maken',
+          answer: 'Een openbaar onderzoek of klanten met een lagere piek ruimte maken',
           why: 'Voordat een netbeheerder nee zegt, moet hij onderzoeken of klanten die hun piek willen verlagen ruimte kunnen maken. Pas als dat niet genoeg oplevert, komt de aanvraag op de wachtrij.',
         },
         {
@@ -2860,20 +2860,20 @@ export default {
           why: 'Gemeenten kunnen voor woningbouw en scholen tot tien jaar vooruit aanvragen. Dat maakt geen extra ruimte op het station, maar zekert wel een tijdige plek in de rij.',
         },
         {
-          q: 'Drie jaar geleden is ontwikkelaars 20 MW toegezegd in een rood gebied, en er is niets van afgenomen. De gemeente zegt dat het gebied te vroeg rood is geworden. Wat is het sterkste voorstel?',
+          q: 'Drie jaar geleden is ontwikkelaars 20 MW toegezegd, die ze nog niet gebruiken. Mede daardoor is het gebied nu vol: nieuwe aanvragen wachten. De gemeente vindt dat te vroeg. Wat is het sterkste voorstel?',
           options: [
             'Stoppen met het meetellen van toezeggingen, zodat de kaart de piek van vandaag toont',
             'De grens van het station op papier verhogen, zodat de toezeggingen erin passen',
-            'Ongebruikte toegezegde capaciteit terugnemen (GOTORK), zodat anderen erop kunnen',
+            'Ongebruikte toegezegde capaciteit terugnemen, zodat anderen erop kunnen',
             'Het gebied groen kleuren tot de ontwikkelaars stroom gaan afnemen',
           ],
-          answer: 'Ongebruikte toegezegde capaciteit terugnemen (GOTORK), zodat anderen erop kunnen',
+          answer: 'Ongebruikte toegezegde capaciteit terugnemen, zodat anderen erop kunnen',
           why: 'Toegezegde capaciteit telt mee in de toekomstige piek, ook als niemand haar gebruikt. Wat ongebruikt blijft terugnemen maakt echt ruimte. Toezeggingen negeren breekt afspraken, en de kaart omkleuren of een grens op papier verhogen maakt geen echte ruimte.',
         },
       ],
       practice: [
         {
-          q: 'Zet de stappen van een aanvraag in een rood gebied op volgorde, van eerst naar laatst.',
+          q: 'Het net in een gebied is vol. Een klant wil daar meer vermogen. Zet op volgorde wat er met die aanvraag gebeurt.',
           kind: 'order',
           items: [
             'Een klant vraagt nieuwe of zwaardere capaciteit aan',
@@ -3015,20 +3015,20 @@ export default {
       said: 'Wat engineers zeggen: “Samen vragen ze 3 MW en er is 2 MW. Als hub passen ze er toch alle drie op.”',
       recall: [
         {
-          q: 'Een voedingsbedrijf op de wachtrij ziet dat zijn piek van 1.000 kW ontstaat op een paar ochtenden waarop alle machines tegelijk opstarten. Welke maatregel past het best bij die piek?',
+          q: 'Een voedingsbedrijf wacht op de wachtrij voor een zwaardere aansluiting. Zijn piek van 1.000 kW ontstaat op een paar ochtenden waarop alle machines tegelijk aangaan. Welke maatregel past het best bij die piek?',
           options: [
             'Een grotere aansluiting vragen bij de netbeheerder en op de wachtrij blijven staan',
-            'Peak shaving achter de meter, met sturing die het opstarten spreidt',
+            'Een regeling in het eigen pand die het opstarten van de machines spreidt',
             'De hoofdzekering van de aansluiting vervangen door een hogere',
             'Overstappen naar een leverancier met een goedkoper tarief voor piekuren',
           ],
-          answer: 'Peak shaving achter de meter, met sturing die het opstarten spreidt',
+          answer: 'Een regeling in het eigen pand die het opstarten van de machines spreidt',
           why: 'Een piek door gelijktijdig opstarten verlaag je met sturing achter de meter, zonder iets aan het net te veranderen. Een grotere aansluiting betekent wachten, een zekering is geen netcapaciteit, en het tarief van een leverancier verandert de belasting van het net niet.',
         },
         {
-          q: 'Drie bedrijven op één terrein overwegen een groepstransportovereenkomst met de netbeheerder. Vink elke uitspraak erover aan die klopt.',
+          q: 'Drie bedrijven op één terrein overwegen een groepstransportovereenkomst met de netbeheerder. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De bedrijven houden ieder een eigen contract met de netbeheerder', 'Ze sluiten samen één transportcontract met de netbeheerder', 'De groep krijgt de som van haar losse aanvragen', 'Vanaf 1 januari 2027 moeten netbeheerders hem aanbieden', 'Ze verdelen het gecontracteerde vermogen onderling'],
+          options: ['De bedrijven houden ieder een eigen contract met de netbeheerder', 'Ze sluiten samen één transportcontract met de netbeheerder', 'De groep krijgt evenveel vermogen als de drie losse aanvragen samen', 'Vanaf 1 januari 2027 moeten netbeheerders hem aanbieden', 'Ze verdelen het gecontracteerde vermogen onderling'],
           answers: ['Ze sluiten samen één transportcontract met de netbeheerder', 'Vanaf 1 januari 2027 moeten netbeheerders hem aanbieden', 'Ze verdelen het gecontracteerde vermogen onderling'],
           why: 'Een groepstransportovereenkomst is één contract dat de groep onderling verdeelt, en netbeheerders moeten het vanaf 1 januari 2027 aanbieden. Omdat de pieken niet samenvallen, heeft de groep minder nodig dan de som van de losse aanvragen, en houden de bedrijven niet ieder een eigen contract.',
         },
@@ -3068,7 +3068,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke optie aan hoe hij werkt.',
+          q: 'Een bedrijf wil op het drukste moment minder uit het net halen en bekijkt drie mogelijkheden. Hoe werkt elke mogelijkheid?',
           kind: 'match',
           pairs: [
             ['Batterij', 'Laadt als het rustig is en ontlaadt op de piek'],
@@ -3269,7 +3269,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk onderdeel aan wat het is.',
+          q: 'In stukken over het volle stroomnet kom je LAN en II3050 tegen, naast het bouwen van hoogspanning. Welke omschrijving hoort bij welk van de drie?',
           kind: 'match',
           pairs: [
             ['LAN', 'De gezamenlijke aanpak van Rijk, netbeheerders, ACM en regio’s sinds eind 2022'],

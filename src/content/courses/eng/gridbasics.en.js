@@ -150,7 +150,7 @@ export default {
           why: 'With a transformer, power travels at high voltage with little loss and is stepped down again close to home. Batteries in fact store DC.',
         },
         {
-          q: 'Match each quantity to what it describes.',
+          q: 'A new colleague mixes up four words about electricity. Which description goes with each word?',
           kind: 'match',
           pairs: [['Voltage', 'The electrical push'], ['Current', 'How much electricity flows through'], ['Power', 'How fast energy is used'], ['Kilowatt', 'A thousand watts']],
           why: 'Voltage pushes, current flows and power is the rate at which energy is used, usually counted in kilowatts of 1,000 W each.',
@@ -165,7 +165,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A water pipe at high pressure has just a trickle flowing. Which electrical picture matches?',
+          q: 'You compare electricity with water in a pipe. The pressure in the pipe is high, but only a thin trickle comes out. What matches this in electricity?',
           options: [
             'High current with no voltage',
             'Low voltage with a great deal of power',
@@ -378,13 +378,13 @@ export default {
           why: 'Inverters disconnect when the voltage goes above about 253 V.',
         },
         {
-          q: 'Match each term to what it means.',
+          q: 'A planner uses three terms to say how heavily a cable is loaded. Which description goes with each term?',
           kind: 'match',
           pairs: [['kVA', 'What a cable or transformer has to carry'], ['kW', 'The useful part that does the work'], ['Power factor', 'kW divided by kVA, 0.9 to 1 for homes']],
           why: 'kVA is what the equipment carries, kW is the useful part, and the ratio of the two is the power factor.',
         },
         {
-          q: 'A planner has to choose the simultaneity for 200 new heat pumps. What is the best reply?',
+          q: 'A planner works out how heavily 200 new heat pumps will load the grid. He has to choose what share runs at the same time, the simultaneity, and asks your advice. What is the best reply?',
           kind: 'best',
           options: [
             'Choose a high value to be safe, since an overloaded grid is worse than digging early',
@@ -406,13 +406,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of a quick check in order: can this station take the heat pumps?',
+          q: 'A street is getting heat pumps and car chargers. You do a quick check of whether the distribution substation can take them. Put the steps in order.',
           kind: 'order',
           items: [
-            'Take today’s peak of the station',
-            'Add the heat pumps on a cold evening',
-            'Add the cars that charge after work',
-            'Compare the new peak with the transformer’s rating',
+            'Look up how high the station’s peak is now',
+            'Estimate what the new devices add in the hour of that peak',
+            'Add that extra demand to today’s peak',
+            'Compare that total with what the transformer can carry',
           ],
           why: 'Start from the peak of today, add the new loads at their high simultaneity, and only then compare the result with what the transformer can carry.',
         },
@@ -624,13 +624,13 @@ export default {
           why: 'The tap changer lowers the voltage for the whole cable, provided the winter evening still allows it. A cable and a station need digging; bigger fuses do nothing for the voltage.',
         },
         {
-          q: 'Inverters trip at the end of long cables in a village. Put the steps in a sensible order.',
+          q: 'In a village, solar panel inverters keep switching off. You find out why and solve it. Put the steps in a sensible order.',
           kind: 'order',
           items: [
-            'Ask whether the complaints sit at the ends of long cables',
-            'Get voltage measurements per cable',
-            'Pick the cheapest fix that works',
-            'Check that the winter evening still stays within the band',
+            'Ask whether the complaints come from the ends of long cables',
+            'Measure on those cables how high the voltage gets',
+            'Use those measurements to pick the cheapest fix that works',
+            'Check that this fix does not make the voltage too low on winter evenings',
           ],
           why: 'First find out whether it is a voltage problem, then measure it, pick the cheapest fix and check that it does not cause a new problem on a winter evening.',
         },
@@ -644,16 +644,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Complaints about tripping inverters come from the ends of long cables. What is the best first question?',
+          q: 'Solar panel inverters are switching themselves off. The complaints come from homes at the ends of long street cables. What is the best first question?',
           kind: 'best',
           options: [
-            'How many panels does the village have in total?',
+            'How many solar panels does the village have in total?',
             'How old is the oldest cable in the village?',
-            'Do we have voltage measurements per cable?',
-            'Is this cable full on current, or on voltage?',
+            'Do we have voltage measurements for these cables?',
+            'Is the cable overloaded, or is the voltage too high?',
           ],
-          answer: 'Is this cable full on current, or on voltage?',
-          close: 'Do we have voltage measurements per cable?',
+          answer: 'Is the cable overloaded, or is the voltage too high?',
+          close: 'Do we have voltage measurements for these cables?',
           why: 'Current and voltage each need a different solution, so first it must be clear which limit is reached. That also tells you what to measure and where. Asking for measurements is the best first question when you already know that it is about the voltage.',
         },
         {
@@ -827,7 +827,7 @@ export default {
           why: 'The peak says how high; the count of quarter-hours says how long. Together they show whether the station is full for a few hours or on every winter evening.',
         },
         {
-          q: 'A station is 2 MW over its limit on average, but for just 100 hours a year. How does the flexibility needed compare with what the station carries in a year?',
+          q: 'A station is over its limit for 100 hours a year, by 2 MW on average. You want customers to use less in those hours. How much energy is that, compared with what the station passes on in a year?',
           options: [
             'Small: only the 2 MW above the limit in those 100 hours has to move',
             'Equal to the yearly energy, because the whole load must be shifted',
@@ -860,20 +860,20 @@ export default {
           why: 'The station fed extra customers for a while. For the structural peak you use the normal state, and keep the fault week apart as a stress test.',
         },
         {
-          q: 'Put the steps in order to see how far over its limit a station is.',
+          q: 'You want to know for how many hours a year a station is too full, and by how much. Put the steps in order.',
           kind: 'order',
           items: [
-            'Get the quarter-hour values of a year',
-            'Sort them from high to low',
-            'Draw the station’s limit into the curve',
-            'Read off how many hours and how far over',
+            'Get the load for every quarter-hour of a whole year',
+            'Plot those values in a chart, from high to low',
+            'Draw a line in that chart at the station’s limit',
+            'Read off for how many hours, and how far, the values sit above the line',
           ],
           why: 'The curve is built from the quarter-hours, sorted. With the limit drawn in, the hours and the energy above it can be read off.',
         },
         {
-          q: 'Which of these can make a load duration curve misleading? Tick all that apply.',
+          q: 'A planner plots every quarter-hour value of a station over a year, from high to low: the load duration curve. What can make it give a wrong picture? Select all that apply.',
           kind: 'all',
-          options: ['The peak sitting on the left of the curve', 'A mild winter that hides the real peak', 'A fault that makes the station feed extra customers for a week', 'Missing quarter-hours or a wrongly set meter', 'Sorting the values from high to low', 'Customers who do not yet use their promised capacity'],
+          options: ['The peak sitting on the left of the chart', 'A mild winter that hides the real peak', 'A fault that makes the station feed extra customers for a week', 'Missing quarter-hours or a wrongly set meter', 'Sorting the values from high to low', 'Customers who do not yet use their promised capacity'],
           answers: ['A mild winter that hides the real peak', 'A fault that makes the station feed extra customers for a week', 'Missing quarter-hours or a wrongly set meter', 'Customers who do not yet use their promised capacity'],
           why: 'A mild winter, a fault, missing data and unused promised capacity all make the measured curve differ from the real one. The sorting and the peak on the left are just how the curve is drawn.',
         },
@@ -1011,7 +1011,7 @@ export default {
       said: 'What engineers say: “That’s TenneT’s side of the station. We start at the 10 kV rail.”',
       recall: [
         {
-          q: 'An operator converts an MV grid from 10 kV to 20 kV. The same power goes over the same cables. What happens to the cable losses?',
+          q: 'An operator converts a medium-voltage grid from 10 kV to 20 kV. The same power goes over the same cables. What happens to the cable losses?',
           options: [
             'They halve, because the voltage doubles and the losses fall along with the current',
             'They stay the same, because the power stays the same',
@@ -1068,14 +1068,14 @@ export default {
           why: 'TenneT runs the national grid of 110 kV and higher; the three large regional operators each have their own area for the MV and LV grid.',
         },
         {
-          q: 'A greenhouse area wants 20 MW more. The regional operator says: “The 150/20 kV transformer at the substation is full.” What is the best first question?',
+          q: 'Greenhouse growers want 20 MW more between them. You work for the regional operator, and a colleague says the 150/20 kV transformer at the substation is full. What is the best first question?',
           options: [
-            'Who is the owner, and is the limit on TenneT’s side or ours?',
+            'Whose is it: does the limit sit on TenneT’s side or on ours?',
             'Can the greenhouses simply lay thicker cables in their own street?',
             'Can TenneT build a new 380 kV station next to the greenhouses?',
             'Can the supplier buy more kWh for the area?',
           ],
-          answer: 'Who is the owner, and is the limit on TenneT’s side or ours?',
+          answer: 'Whose is it: does the limit sit on TenneT’s side or on ours?',
           why: 'First find out on whose side the limit sits and who has to act. A new 380 kV station may be needed in the end, but it is a long way from the first question. Thicker cables do not help when the transformer is full, and kWh from a supplier are not the issue.',
         },
       ],
@@ -1114,7 +1114,7 @@ export default {
       title: 'From substation to socket',
       pre: [
         {
-          q: 'An MV cable runs in a loop from the substation past about 15 distribution substations and back. How is that loop usually operated?',
+          q: 'A medium-voltage cable runs in a loop from the substation past about 15 distribution substations and back. How is that loop usually operated?',
           options: ['Open at one point, so each half is fed from one side', 'Closed, so each distribution substation is fed from both sides at once', 'Each distribution substation fed by its own cable from the substation', 'Only during peak hours; outside them the ring is off'],
           answer: 'Open at one point, so each half is fed from one side',
           why: 'A ring is built as a loop but run open, so after a fault the open point can be closed to restore supply.',
@@ -1218,10 +1218,10 @@ export default {
           why: 'The LV rack in a distribution substation has fuses for each outgoing street cable, so a fault on one cable takes out that cable only. The MV ring and its open point play no part in a street cable fault.',
         },
         {
-          q: 'A technician opens the distribution substation in a residential street. What does he expect to find inside?',
+          q: 'A technician opens a distribution substation, the small cabinet of power equipment in a residential street. What does he expect to find inside?',
           hint: 'Follow the power: it arrives at medium voltage and must leave for the homes. What is needed for that, on each side?',
-          options: ['A 150/10 kV transformer with its own high-voltage busbar', 'A small power plant that supplies the street itself', 'MV switchgear, a 10 kV/400 V transformer and LV fuses', 'A row of meters for the homes, without a transformer'],
-          answer: 'MV switchgear, a 10 kV/400 V transformer and LV fuses',
+          options: ['A 150/10 kV transformer with its own high-voltage busbar', 'A small power plant that supplies the street itself', 'Switches, a 10 kV to 400 V transformer and fuses', 'A row of meters for the homes, without a transformer'],
+          answer: 'Switches, a 10 kV to 400 V transformer and fuses',
           why: 'The distribution substation steps MV down to LV and spreads it over the street cables.',
         },
         {
@@ -1237,21 +1237,21 @@ export default {
           why: 'The connection and meter belong to the grid operator; the installation after it to the owner.',
         },
         {
-          q: 'A cable on an MV ring fails. Put what happens next in order, first to last.',
+          q: 'A medium-voltage cable runs as a ring that is normally open at one point. One section fails. What happens then, from first to last?',
           kind: 'order',
           items: [
-            'A fault takes out one section of the ring',
-            'Operators switch the damaged section free',
-            'Operators close the normally open point',
-            'Customers are back on supply while the cable is repaired',
+            'The fault takes out a section of the ring',
+            'Operators cut that damaged section off from the rest',
+            'They close the open point, now that the damaged section is cut off',
+            'Customers are back on supply while the section is repaired',
           ],
           why: 'The damaged section is isolated first, and then the open point is closed so the other side of the ring feeds the rest. The repair can take its time.',
         },
         {
-          q: 'A grid operator wants customers back on supply faster after an MV cable fault. Which measures help? Tick all that apply.',
+          q: 'A medium-voltage cable fails and customers are without power. The grid operator wants them back on supply faster next time. Which measures help? Select all that apply.',
           kind: 'all',
-          options: ['A ring with a normally open point that can be switched', 'Remote control of that switch, so nobody has to drive to the station first', 'A thicker LV cable in the streets', 'A larger transformer in the distribution substations', 'Fault indicators that show which section the fault current passed'],
-          answers: ['A ring with a normally open point that can be switched', 'Remote control of that switch, so nobody has to drive to the station first', 'Fault indicators that show which section the fault current passed'],
+          options: ['A ring with an open point that can be closed after a fault', 'Working switches remotely, so nobody has to drive there first', 'Thicker low-voltage cables in the streets', 'A larger transformer in the distribution substations', 'Indicators that show which section the fault current passed'],
+          answers: ['A ring with an open point that can be closed after a fault', 'Working switches remotely, so nobody has to drive there first', 'Indicators that show which section the fault current passed'],
           why: 'Restoring supply is about finding the faulty section and switching around it quickly. The size of the LV cable or the transformer does not change that.',
         },
       ],
@@ -1431,14 +1431,14 @@ export default {
           why: 'FCR catches the deviation within seconds, aFRR takes over within minutes and mFRR is called on for longer deviations, until the frequency is back at 50 Hz.',
         },
         {
-          q: 'A colleague says: “If the coal and gas plants are gone and everything is solar and wind through inverters, the frequency gets more sensitive.” What is the reason?',
+          q: 'A colleague says: “Soon the coal and gas plants are gone and power comes from solar and wind through inverters. Then the grid frequency, normally 50 Hz, changes faster after a fault.” What is the reason?',
           options: [
             'Inverters let the frequency rise above 50 Hz',
-            'They do not give inertia by themselves, so the frequency can change faster after a disturbance',
+            'They lack the heavy spinning mass that slows a fall by itself',
             'They cannot supply reserve power',
             'They switch off as soon as the frequency deviates from 50 Hz',
           ],
-          answer: 'They do not give inertia by themselves, so the frequency can change faster after a disturbance',
+          answer: 'They lack the heavy spinning mass that slows a fall by itself',
           why: 'Spinning generators slow a fast frequency fall with their heavy mass. Solar and wind through inverters do not do that by themselves.',
         },
         {
@@ -1617,9 +1617,9 @@ export default {
           why: 'A cable acts as a capacitor; with AC the charging current grows with length until little room is left for transport. Direct current does not have that, but it needs converter stations.',
         },
         {
-          q: 'An industrial estate has to wait for a connection, while the regional operator’s MV grid there still has room. What is a likely explanation?',
-          options: ['The MV cables of the businesses are too thin', 'The limit sits higher up, at TenneT', 'The frequency in that region is slightly too low', 'The customers applied too late'],
-          answer: 'The limit sits higher up, at TenneT',
+          q: 'An industrial estate has to wait for a connection, while the regional operator’s medium-voltage cables there still have room. What is a likely explanation?',
+          options: ['The businesses’ own cables are too thin', 'The limit sits one layer up, in TenneT’s grid', 'The frequency in that region is slightly too low', 'The customers applied too late'],
+          answer: 'The limit sits one layer up, in TenneT’s grid',
           why: 'Every layer hangs on the layer above it: if the high-voltage station is full, room in the MV grid does not help.',
         },
         {
@@ -1645,10 +1645,10 @@ export default {
           why: 'The long connections to Norway, Great Britain and Denmark are direct-current cables; the direct neighbours Germany and Belgium are linked with AC lines.',
         },
         {
-          q: 'A 200 MW electric boiler wants to connect in an area where the nearest 380 kV station is full for eight years. What is still worth investigating? Tick all that apply.',
+          q: 'A factory wants to connect a 200 MW electric boiler. TenneT’s nearest 380 kV station is full for another eight years. What is still worth investigating? Select all that apply.',
           kind: 'all',
-          options: ['Connecting the boiler in phases, with a contract that can be curtailed in busy hours', 'A longer MV cable from the regional grid', 'A hybrid set-up: boilers when it is windy, gas as backup', 'Waiting eight years and doing nothing until then', 'Agreeing who has the conversation with TenneT'],
-          answers: ['Connecting the boiler in phases, with a contract that can be curtailed in busy hours', 'A hybrid set-up: boilers when it is windy, gas as backup', 'Agreeing who has the conversation with TenneT'],
+          options: ['Connecting the boiler in steps, and turning it down in busy hours', 'A longer medium-voltage cable from the regional grid', 'Electric heating when it is windy, with gas as backup', 'Waiting eight years and doing nothing until then', 'Agreeing who has the conversation with TenneT'],
+          answers: ['Connecting the boiler in steps, and turning it down in busy hours', 'Electric heating when it is windy, with gas as backup', 'Agreeing who has the conversation with TenneT'],
           why: 'The limit is at TenneT, so an MV cable does not help, and doing nothing wastes the years. Phasing, a hybrid set-up and a clear owner turn the eight years into a plan in steps.',
         },
       ],
@@ -1800,9 +1800,9 @@ export default {
           why: 'A regional operator is a regulated monopoly, so customers cannot switch. The ACM sets how much income it may earn through tariffs. Your supplier only sells energy.',
         },
         {
-          q: 'A street loses power for an hour and the wiring inside the houses is fine. Where did the fault most likely start?',
-          options: ['At the power plants that generate it', 'In TenneT’s 380 kV grid', 'In the wiring of one of the houses itself', 'In the MV and LV grid'],
-          answer: 'In the MV and LV grid',
+          q: 'A street is without power for an hour. The wiring inside the houses is fine. Where does the cause most likely lie?',
+          options: ['At the power plants that generate it', 'In TenneT’s 380 kV grid', 'In the wiring of one of the houses itself', 'In the cables of the area or the street'],
+          answer: 'In the cables of the area or the street',
           why: 'Cable damage, failing joints and blown fuses in the cables of the area and the street cause most outages. The national grid and the power plants are much less often the cause.',
         },
         {
@@ -1990,7 +1990,7 @@ export default {
           why: 'The Energy Act replaced the Electricity Act of 1998 and the Gas Act, so a rule from an old document has to be checked against it. Many rules carry over, but you cannot assume it.',
         },
         {
-          q: 'A tender from 2025 says agreements on congestion management follow “the Grid Code”. Under which name do you look for those rules now? The names are English renderings of the Dutch titles.',
+          q: 'A document from 2025 says agreements about a full grid follow “the Grid Code”, an old set of rules. Since 2026 those rules sit in new codes. In which do you look now? The names are English renderings of the Dutch titles.',
           options: ['Electricity Tariff Code 2026', 'Electricity Definitions Code 2026', 'Electricity System Code 2026', 'Electricity Connection Code 2026'],
           answer: 'Electricity System Code 2026',
           why: 'The rules for connection, transport and congestion management are now in the System Code. The Tariff Code is about tariffs and the Definitions Code about technical terms.',
@@ -2018,16 +2018,16 @@ export default {
           why: 'The law separates the monopoly on the grid from the market for generation and supply, so the operator treats every customer under the same rules.',
         },
         {
-          q: 'A regional operator brings forward five ideas. Which can it introduce itself, without a change of the code? Tick all that apply.',
+          q: 'A regional operator has five ideas. Which can it introduce itself, without the national rules for grid operators, the codes, having to change? Select all that apply.',
           kind: 'all',
-          options: ['A new internal checklist to handle applications faster', 'A new kind of transport contract that the code does not know', 'A different order in the queue than the code and the prioritisation framework give', 'A different tariff structure than the one in the Tariff Code', 'An internal agreement on how the work is planned'],
+          options: ['A new internal checklist to handle applications faster', 'A new kind of transport contract that those rules do not know', 'A different order in the queue than the rules prescribe', 'A different tariff structure than in the national tariff rules', 'An internal agreement on how the work is planned'],
           answers: ['A new internal checklist to handle applications faster', 'An internal agreement on how the work is planned'],
           why: 'Internal agreements and ways of working are the operator’s own to change. A new kind of contract, a different queue order and another tariff structure all sit in the codes, so they need a code change.',
         },
       ],
       practice: [
         {
-          q: 'Match each need to the code where you find it.',
+          q: 'You work for a grid operator and look something up in the three national codes, the rule books. What do you find in which code?',
           kind: 'match',
           pairs: [
             ['How the tariffs are built up', 'Electricity Tariff Code 2026'],
@@ -2169,15 +2169,15 @@ export default {
       said: 'What engineers say: “They contracted twelve hundred kilowatts and never go above six hundred. That capacity could help someone on the waiting list.”',
       recall: [
         {
-          q: 'A factory’s connection can physically carry 1,500 kVA, but its transport contract says 900 kW. A new line needs 1,200 kW. What does the factory have to arrange?',
+          q: 'The cable to a factory can carry 1,500 kVA, but under its contract with the grid operator it may draw 900 kW. A new production line needs 1,200 kW. What does the factory have to arrange?',
           options: [
-            'A higher CTC in its connection and transport agreement',
+            'A higher contracted capacity with the grid operator',
             'A thicker cable between the factory and the street',
             'A separate contract with its energy supplier for the extra kW',
-            'A new balance responsible party for the extra 300 kW',
+            'A different party to report its use to TenneT in advance',
           ],
-          answer: 'A higher CTC in its connection and transport agreement',
-          why: 'The cable can do enough, but the CTC is the right to transport, and that is in the connection and transport agreement. The supplier and the balance responsible party handle energy, not transport.',
+          answer: 'A higher contracted capacity with the grid operator',
+          why: 'The cable can do enough, but the contracted transport capacity (CTC) is the right to transport, and that is in the contract with the grid operator. The supplier and the party that reports the use handle energy, not transport.',
         },
         {
           q: 'A bakery on a 3 × 25 A connection and a factory both have one very busy morning. Who pays extra for that single peak?',
@@ -2191,7 +2191,7 @@ export default {
           why: 'Large consumption pays for the CTC and for the kWmax. A small connection pays a fixed capacity tariff that depends on the size of the connection, so one busy morning costs the bakery nothing extra.',
         },
         {
-          q: 'In a congested area a factory waits on the list for 1 MW more CTC, although the cable could carry it. Next door, a warehouse leaves 1.5 MW of its CTC unused all year. What can the operator do?',
+          q: 'Where the grid is full, a factory waits for 1 MW more contracted capacity (CTC), although the cable could carry it. The warehouse next door leaves 1.5 MW of its CTC unused all year. What can the operator do?',
           options: [
             'Talk to the warehouse about a lower CTC, which can free capacity for the factory',
             'Give the factory its 1 MW now, because the cable can carry it',
@@ -2202,14 +2202,14 @@ export default {
           why: 'In a congested area unused CTC can be taken back, after a conversation, and that frees room for those waiting. The cable alone does not decide: the CTC is a right the operator has to be able to give.',
         },
         {
-          q: 'In a congested area, with which of these customers can the operator ask for part of the CTC back under use it or lose it? Tick all that apply.',
+          q: 'The grid in an area is full. From which customers can the operator ask back part of their CTC, the capacity their contract lets them draw? Select all that apply.',
           kind: 'all',
           options: ['A hospital that used a third of its CTC', 'A warehouse that used at most half of its CTC over twelve months', 'A distribution centre that used about 80% of its CTC over twelve months', 'A plant that left 1 MW or more of its CTC unused over twelve months', 'A customer connected for twenty years that used at most half of its CTC over twelve months'],
           answers: ['A warehouse that used at most half of its CTC over twelve months', 'A plant that left 1 MW or more of its CTC unused over twelve months', 'A customer connected for twenty years that used at most half of its CTC over twelve months'],
           why: 'The criterion is at most half over twelve months, or 1 MW or more unused, and it also covers customers connected for years. Hospitals, among others, can be exempt, and a customer that really uses its CTC has nothing to give back.',
         },
         {
-          q: 'A cold store in a congested area has a CTC of 600 kW and peaked at 480 kW last year. A new freezer line adds 150 kW. The manager wants to apply for 1,100 kW “to be safe”. What is the best advice?',
+          q: 'The grid around a cold store is full. Its contract allows 600 kW and it peaked at 480 kW last year. A new freezer line needs 150 kW more. The manager wants to apply for 1,100 kW “to be safe”. What is the best advice?',
           options: [
             'Apply for what the profile shows, about 650 kW: the peak plus the new line, with a small margin',
             'Apply for 1,100 kW anyway, and give back later what proves too much',
@@ -2235,7 +2235,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each description to the right term.',
+          q: 'A company wants to know what it has agreed with the grid operator. Which term goes with which description?',
           kind: 'match',
           pairs: [
             ['The physical link with cable, switchgear and meter', 'Connection capacity'],
@@ -2407,7 +2407,7 @@ export default {
           why: 'Operators are investing more than ever for the energy transition, and that money is paid back through the grid tariffs over decades. It is not about the supplier’s energy price or a dividend.',
         },
         {
-          q: 'A grid operator’s costs are well above the sector. What can the ACM do?',
+          q: 'The costs of one grid operator are well above those of the others. What can the ACM, the regulator, do?',
           options: [
             'Review its processes, demand an improvement plan and withhold inefficient costs',
             'Set its tariff at the sector average, as under the old yardstick method',
@@ -2429,7 +2429,7 @@ export default {
           why: 'Under cost-based regulation the ACM corrects the tariffs to actual costs each year, and the shareholders are public bodies.',
         },
         {
-          q: 'Under cost-based regulation a saving does not stay with the operator. Which argument for a Lean programme is best for the operator itself?',
+          q: 'A grid operator’s revenue follows its actual costs, so it does not keep what it saves. What is the best argument for a Lean programme for the operator itself?',
           kind: 'best',
           options: [
             'The same people can connect and reinforce more',
@@ -2444,10 +2444,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps in order, from the decision to the correction.',
+          q: 'How does a grid operator’s tariff come about, including the check afterwards? Put the steps in order.',
           kind: 'order',
           items: [
-            'The ACM sets the method for 2027–2031 in a method decision',
+            'The ACM fixes the method that will be used in 2027–2031',
             'Each year the tariff is set from the allowed revenue, using estimated costs',
             'During the year the operator makes its actual costs',
             'The tariff is corrected from the estimates to the actual efficient costs',
@@ -2657,7 +2657,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term to what it means.',
+          q: 'A substation is full in the busy hours and the grid operator is looking for a solution. Which explanation goes with which word?',
           kind: 'match',
           pairs: [
             ['Congestion management', 'Paying or contracting customers to use less or feed in less at the peak'],
@@ -2804,7 +2804,7 @@ export default {
           why: 'The future peak is 31 plus 6 plus 2, so 39 MW of the 40. Promised capacity counts once, and before the customers use it.',
         },
         {
-          q: 'Area A is overloaded today at the evening peak. Area B is not overloaded today, but the operator expects a peak above capacity soon. Which words fit?',
+          q: 'Area A is overloaded today at the evening peak. Area B is not, but the operator expects its peak to rise above capacity soon. Which words fit A and B?',
           options: [
             'Both have grid congestion in the strict sense, because both count as full',
             'A has transport scarcity and B has grid congestion',
@@ -2815,14 +2815,14 @@ export default {
           why: 'Grid congestion in the strict sense is overload now, as in A. Transport scarcity is an expected shortfall, as in B, where promises and growth push the future peak above capacity.',
         },
         {
-          q: 'An operator in a red area gets an application from a bakery and wants to put it straight on the queue to save time. What does the System Code require first?',
+          q: 'The grid in an area is full. A bakery applies for more capacity, and the operator wants to put it straight on the queue. What do the national rules require first?',
           options: [
             'Approval from the ACM, the regulator, for this one application',
             'A new capacity map of the area before the application is handled',
-            'A published study of whether congestion management makes room',
+            'A published study of whether customers can lower their peak to make room',
             'A check that the bakery has first asked TenneT for capacity',
           ],
-          answer: 'A published study of whether congestion management makes room',
+          answer: 'A published study of whether customers can lower their peak to make room',
           why: 'Before an operator says no, it must study whether customers willing to limit their peak can create room. Only if that does not yield enough does the application go on the queue.',
         },
         {
@@ -2855,20 +2855,20 @@ export default {
           why: 'Municipalities can apply up to ten years ahead for housing and schools. That creates no extra room at the station, but secures a timely place in the queue.',
         },
         {
-          q: 'Three years ago developers were promised 20 MW in a red area, and none of it has been used. The municipality says the area turned red too early. What is the strongest proposal?',
+          q: 'Three years ago developers were promised 20 MW, which they still do not use. Partly because of this the area is now full and new applications wait. The municipality calls that too early. What is the strongest proposal?',
           options: [
             'Stop counting promises, so the map shows today’s peak',
             'Raise the station’s limit on paper, so the promises fit',
-            'Take back promised capacity that stays unused (use it or lose it), so it can go to others',
+            'Take back promised capacity that stays unused, so it can go to others',
             'Colour the area green until the developers actually start taking power',
           ],
-          answer: 'Take back promised capacity that stays unused (use it or lose it), so it can go to others',
+          answer: 'Take back promised capacity that stays unused, so it can go to others',
           why: 'Promised capacity counts in the future peak even if nobody uses it. Taking back what stays unused creates real room. Ignoring promises breaks agreements, and recolouring the map or raising a limit on paper creates no real room.',
         },
       ],
       practice: [
         {
-          q: 'Put the steps of an application in a red area in order, first to last.',
+          q: 'The grid in an area is full. A customer there wants more capacity. Put in order what happens with that application.',
           kind: 'order',
           items: [
             'A customer applies for new or bigger capacity',
@@ -3010,20 +3010,20 @@ export default {
       said: 'What engineers say: “Together they ask 3 MW and there is 2 MW. As a hub, all three still fit.”',
       recall: [
         {
-          q: 'A food company on the queue sees that its 1,000 kW peak comes from a few mornings when all machines start at once. Which measure fits that peak best?',
+          q: 'A food company is in the queue for a bigger connection. Its 1,000 kW peak comes from a few mornings when all machines start at once. Which measure fits that peak best?',
           options: [
             'Asking the operator for a larger connection and waiting in the queue',
-            'Peak shaving behind the meter, staggering the machine start-up',
+            'A control system on its own site that staggers the machine start-up',
             'Replacing the main fuse of the connection by a higher one',
             'Switching to a supplier with a cheaper tariff for peak hours',
           ],
-          answer: 'Peak shaving behind the meter, staggering the machine start-up',
+          answer: 'A control system on its own site that staggers the machine start-up',
           why: 'A peak from everything starting at once is lowered by control behind the meter, without changing anything on the grid. A larger connection means waiting, a fuse is not grid capacity, and a supplier’s tariff does not change the load on the grid.',
         },
         {
-          q: 'Three companies on one estate are considering a group transport agreement with the operator. Tick every statement about it that is true.',
+          q: 'Three companies on one estate are considering a group transport agreement with the operator. Which statements about it are true? Select all that apply.',
           kind: 'all',
-          options: ['The companies keep separate contracts of their own with the operator', 'They sign one transport contract with the grid operator together', 'The group is given the sum of its separate applications', 'From 1 January 2027 grid operators must offer it', 'They share the contracted capacity among themselves'],
+          options: ['The companies keep separate contracts of their own with the operator', 'They sign one transport contract with the grid operator together', 'The group is given as much capacity as the three separate applications', 'From 1 January 2027 grid operators must offer it', 'They share the contracted capacity among themselves'],
           answers: ['They sign one transport contract with the grid operator together', 'From 1 January 2027 grid operators must offer it', 'They share the contracted capacity among themselves'],
           why: 'A group transport agreement is one contract that the group shares among itself, and operators must offer it from 1 January 2027. Because the peaks do not coincide, the group needs less than the sum of the separate applications, and the companies do not keep separate contracts of their own.',
         },
@@ -3063,7 +3063,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each option to how it works.',
+          q: 'A company wants to draw less from the grid at the busiest moment and looks at three options. How does each option work?',
           kind: 'match',
           pairs: [
             ['Battery', 'Charges when it is quiet and discharges at the peak'],
@@ -3264,7 +3264,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each item to what it is.',
+          q: 'In documents about the full power grid you come across LAN and II3050, next to building high-voltage lines. Which description goes with which of the three?',
           kind: 'match',
           pairs: [
             ['LAN', 'The joint approach of government, operators, ACM and regions since late 2022'],
