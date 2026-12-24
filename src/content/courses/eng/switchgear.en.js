@@ -146,10 +146,10 @@ export default {
             'A digger hits the ring cable',
             'The relay sees the fault current and gives the order to open',
             'The circuit breaker interrupts the fault',
-            'A technician opens the load-break switches on both sides of the damage',
+            'A technician opens and locks the load-break switches on both sides of the damage',
             'The damaged section is cut off, so the circuit breaker closes again',
           ],
-          why: 'First the relay sees the fault and the circuit breaker interrupts it. Only when the panel is dead do technicians open the load-break switches around the damaged section, and then the circuit breaker closes again.',
+          why: 'The relay sees the fault and the circuit breaker interrupts it. Only when the panel is dead do technicians open the load-break switches around the damage and lock them. Then the rest of the ring gets power again. Nobody works on the damaged section yet: first it must be tested dead and earthed.',
         },
       ],
       situation: {
@@ -280,10 +280,10 @@ export default {
           why: 'Rated current is about normal, continuous load; the fault ratings are separate values.',
         },
         {
-          q: 'Which rating does a load-break switch have that matters when someone closes it onto a fault?',
-          options: ['Making capacity', 'Breaking capacity for short circuits', 'Its normal current rating', 'Its rated voltage'],
+          q: 'A technician closes a load-break switch while there is still a short circuit on the cable behind it. Which rating says whether the switch can handle that?',
+          options: ['Making capacity', 'Breaking capacity', 'Its normal current rating', 'Its rated voltage'],
           answer: 'Making capacity',
-          why: 'A load-break switch may close onto a fault, so it has a making capacity; it cannot break a short circuit.',
+          why: 'The making capacity says which short-circuit current it can handle while closing. A load-break switch cannot interrupt that current: a fuse or the circuit breaker does that.',
         },
         {
           q: 'The fault level at a customer’s MV connection has risen above the short-time withstand current of the customer’s switchgear. What does that mean?',
@@ -443,7 +443,7 @@ export default {
           why: 'M1 covers 2,000 operations; M2 is for frequent switching, 10,000 operations.',
         },
         {
-          q: 'An engineer explains how a switch interrupts a current. Which explanation goes with which term?',
+          q: 'An engineer explains how a circuit breaker interrupts a current. Which explanation goes with which term?',
           kind: 'match',
           pairs: [
             ['Current zero', 'The moment, 100 times a second at 50 Hz, when alternating current passes through zero and an arc can die out'],
@@ -625,15 +625,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the measures against a fault level that is too high in order, from cheap to expensive.',
+          q: 'In a substation the fault level is too high for the switchgear. Put the measures in order, from cheap to expensive.',
           kind: 'order',
           items: [
-            'Split the busbar: bus coupler open',
-            'A transformer with higher impedance or a reactor',
-            'Fit a fault current limiter',
-            'Replace the switchgear',
+            'Open the bus coupler, so the busbar works in two halves',
+            'A transformer with higher impedance or a reactor (a coil in series)',
+            'A limiter that cuts off the fault current within milliseconds',
+            'Replace all the switchgear with a stronger type',
           ],
-          why: 'The order from the lesson: busbar splitting is cheapest, then more impedance, then a limiter, and on the expensive side replacing the switchgear itself.',
+          why: 'Splitting the busbar is only a different way of switching. A reactor is an ordinary extra component, a limiter a special device. New switchgear replaces everything at once and so costs the most.',
         },
       ],
       situation: {
@@ -1084,10 +1084,10 @@ export default {
           why: 'Relays, trip coils and remote control run on the battery. It is sized for hours of quiescent current plus the trip pulses at the end, so the protection works when the AC supply is gone.',
         },
         {
-          q: 'In a substation the coupler in the middle of the busbar is switched on. What does that coupler do then?',
+          q: 'In a substation the coupler in the middle of the busbar is closed. What does that coupler do then?',
           options: ['It splits the busbar so a fault there is fed by fewer sources', 'It earths the busbar section so crews can do maintenance on it', 'It joins two busbar sections, so the transformers share the load', 'It measures the current going into the substation from the HV side'],
           answer: 'It joins two busbar sections, so the transformers share the load',
-          why: 'Closed, both sections and their transformers work together; the price is a higher fault level.',
+          why: 'Both sections and their transformers then work together; the price is a higher fault level.',
         },
         {
           q: 'A technician finds out which parts of a substation hang on the station battery. Which are they?',
@@ -1914,11 +1914,11 @@ export default {
           why: 'A directional relay trips only for current flowing out to a fault on its own feeder, not for current flowing back from the park.',
         },
         {
-          q: 'Why can loss-of-mains protection and fault ride-through pull against each other?',
+          q: 'A solar park gets two rules. Fault ride-through is about short voltage dips from a distant fault. Loss-of-mains protection is about a piece of grid that has come loose (an island). Why can these two work against each other?',
           hint: 'One rule is for a short voltage dip, the other for a cut-off piece of grid. What should the park do in each?',
-          options: ['Both are set by the same relay in the substation', 'Fault ride-through does not apply to solar parks', 'Loss-of-mains protection is not allowed in the Netherlands', 'The park must stay on for a dip but go off for an island'],
-          answer: 'The park must stay on for a dip but go off for an island',
-          why: 'A dip from a distant fault and the start of an island can look alike; settings must separate them.',
+          options: ['Both are set by the same relay in the substation', 'Fault ride-through applies to wind farms, not to solar parks', 'Loss-of-mains protection is not allowed in the Netherlands', 'The park must keep running in a dip and stop in an island'],
+          answer: 'The park must keep running in a dip and stop in an island',
+          why: 'During a short dip the park must stay on, or a lot of power drops out at once. In an island it must go off, because crews think the grid is dead. At first the two look alike, so the settings must tell them apart.',
         },
         {
           q: 'A solar park is coming onto an outgoing cable (feeder). Four terms come up in the study of the protection. Which explanation goes with which term?',
@@ -2260,16 +2260,16 @@ export default {
       ],
       practice: [
         {
-          q: 'A crew is going to repair a medium-voltage cable in a trench; it comes from a ring main unit in a distribution substation. Put the steps in order.',
+          q: 'A crew has to repair a medium-voltage cable in a trench. It comes from a ring main unit in a distribution substation. At the other end of the cable a colleague does the same as in this station. Put the steps in order.',
           kind: 'order',
           items: [
             'Open and lock the cable switch',
-            'Check the voltage indicator with the test box',
-            'Read all three phases: no voltage',
+            'Check the voltage indicator with the test box, a small voltage source',
+            'Read all three phases: no voltage. Then check the indicator once more',
             'Close the earthing switch',
-            'In the trench, spike the cable and fit the earthing set',
+            'In the trench, drive a pin through the cable from a distance (spiking), then fit the earthing set',
           ],
-          why: 'First isolate and lock, then check the indicator and read all three phases, and only then earth. In the trench the crew proves once more that the cable is dead before fitting the earthing set.',
+          why: 'First isolate and lock, then measure with an indicator that is checked before and after, and only then earth. In the trench the crew first finds the right cable. Spiking proves that it is dead; if it goes wrong, nobody is standing next to it. Then comes the earthing set: portable clamps and leads to earth.',
         },
       ],
       situation: {
@@ -2405,9 +2405,9 @@ export default {
         },
         {
           q: 'The standard for high voltage (NEN 3840) says to split the role of installation responsible person (IV) over more people only where needed. Why?',
-          options: ['Because more IVs cost more consultation, which makes operations dearer', 'Because a split role does not fit the appointment by the employer', 'Because the operator then has to keep track of more appointments', 'Because every boundary between IVs is a gap risk'],
-          answer: 'Because every boundary between IVs is a gap risk',
-          why: 'Where two people share responsibility for one installation, something can fall between them.',
+          options: ['Because more IVs cost more consultation, which makes operations dearer', 'Because a split role does not fit the appointment by the employer', 'Because the operator then has to keep track of more appointments', 'Because on every boundary between two IVs a task can be left undone'],
+          answer: 'Because on every boundary between two IVs a task can be left undone',
+          why: 'Where two people are responsible for one installation together, each sometimes thinks the other takes care of it. On such a boundary a switching order, for example, can fall between them.',
         },
         {
           q: 'A contractor who works in medium-voltage substations gets to hear these four terms. Which explanation goes with which term?',
@@ -2423,7 +2423,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Work is done on a medium-voltage installation. The IV is responsible for the installation, the WV leads the job. Put the steps in order.',
+          q: 'Work is done on a medium-voltage installation. The installation responsible person (IV) is in charge of the installation, the work responsible person (WV) leads the job. Put the steps in order.',
           kind: 'order',
           items: [
             'The IV or the control room makes the work area safe',
@@ -2432,7 +2432,7 @@ export default {
             'The WV reports back: everyone clear, working earths removed',
             'The IV switches back on',
           ],
-          why: 'First the safe work area and the written handover, then the work. Only after the WV’s handback, with everyone clear and the earths removed, may the IV switch back on.',
+          why: 'First the safe work area and the written handover, then the work. Only after the WV’s handback, with everyone clear and the working earths removed, does the IV have the earths in the station taken off and switch back on. Switching on sooner can put someone on a live cable.',
         },
       ],
       situation: {
@@ -2562,9 +2562,9 @@ export default {
         },
         {
           q: 'A factory’s installation responsible person (IV) inspects its old medium-voltage installation. Under the standard (NEN 3840), against which safety level does he judge it?',
-          options: ['The level of the year it was built', 'The level in the manufacturer’s manual', 'The level the grid operator uses on its side', 'Today’s state of the art'],
-          answer: 'Today’s state of the art',
-          why: 'NEN 3840 judges the installation against today’s level; a deviation is a defect whose risk the IV judges.',
+          options: ['The level of the year it was built', 'The level in the manufacturer’s manual', 'The level the grid operator uses on its side', 'The state of the art as it is today'],
+          answer: 'The state of the art as it is today',
+          why: 'What counts is how safe such an installation is by today’s understanding. It need not meet every building standard of today, but a deviation is a defect whose risk the IV judges.',
         },
         {
           q: 'How often does NEN 3840 ask at least for a visual check of an MV installation?',
@@ -2592,15 +2592,15 @@ export default {
       ],
       practice: [
         {
-          q: 'A factory has its own old 10 kV installation. The person responsible (IV) knows too little about it, the breakers are too weak and the relays old. Put the approach in order, most urgent first.',
+          q: 'A factory has its own old 10 kV installation. The installation responsible person (IV) knows too little about it, the breakers are rated too low and the relays are old. Put the approach in order, most urgent first.',
           kind: 'order',
           items: [
             'Appoint an IV who does know medium voltage',
-            'Have that IV deal with the breakers that cannot handle a heavy fault',
+            'Have that IV deal with the breakers that can burst open at a heavy fault',
             'Check that the relays trip in time, before the grid operator’s do',
             'Plan a full inspection and a maintenance plan for the years after',
           ],
-          why: 'First the role, because without a competent IV you cannot judge the risks. Then the urgent defect, then the main protection, and finally inspection and maintenance plan.',
+          why: 'Without a competent IV nobody can judge the risks. A breaker that is rated too low can burst open at a heavy fault while someone stands next to it, so that comes first. A slow relay mainly lets a fault last longer and cuts off more people. Inspection and maintenance plan are about the years after.',
         },
       ],
       situation: {
