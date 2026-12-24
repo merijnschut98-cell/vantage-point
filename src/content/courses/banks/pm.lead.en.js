@@ -82,7 +82,7 @@ export default {
       kind: 'order',
       q: 'You want to win over an important stakeholder, who is still neutral, for your proposal. Put the steps in the right order.',
       items: ['Put all stakeholders on a map of influence and attitude', 'Find out what the most important neutral stakeholder is measured on', 'Give something first that they value, such as data or a report', 'Make your request one-to-one, before the group meeting'],
-      why: 'First map who is who, then find out their interest, then give first (reciprocity) and only after that ask, in private before the group meeting starts.',
+      why: 'The map shows who really matters. Then you find out what that person cares about, because otherwise you do not know what to give. People who receive something first are quicker to help in return. And in private they can voice doubts without an audience, so you ask before the group meeting.',
     },
     {
       id: 'b9',
@@ -253,7 +253,7 @@ export default {
       kind: 'order',
       q: 'A team improves its work with small experiments, following the four steps of the improvement kata. Put the steps in the right order.',
       items: ['Understand which way it has to go: the big challenge', 'Map how things are going now', 'Choose what you want to have reached in a few weeks', 'Work towards that goal step by step with small experiments'],
-      why: 'First you know where it has to go, then where you stand now, then you pick the target condition for the coming period and then you experiment towards it.',
+      why: 'Without a direction you do not know what improving means here. Without a picture of today you choose a goal that is too easy or out of reach. And only with a goal for the coming weeks can an experiment show whether you are getting closer. That is why the experiments come last.',
     },
     {
       id: 'b25',

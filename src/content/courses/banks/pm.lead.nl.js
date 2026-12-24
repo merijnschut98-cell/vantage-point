@@ -82,7 +82,7 @@ export default {
       kind: 'order',
       q: 'Je wilt een belangrijke stakeholder, die nu nog neutraal is, meekrijgen voor je voorstel. Zet de stappen in de goede volgorde.',
       items: ['Alle stakeholders op invloed en houding op een kaart zetten', 'Uitzoeken waar de belangrijkste neutrale stakeholder op wordt afgerekend', 'Eerst iets geven wat hij waardeert, zoals data of een rapportage', 'Eén-op-één je verzoek doen, vóór het groepsoverleg'],
-      why: 'Eerst in kaart brengen wie wie is, dan zijn belang uitzoeken, dan eerst geven (wederkerigheid) en pas daarna vragen, onder vier ogen voordat het groepsoverleg begint.',
+      why: 'Met de kaart zie je wie er echt toe doet. Dan zoek je uit wat die persoon belangrijk vindt, want anders weet je niet wat je kunt geven. Wie eerst iets krijgt, helpt daarna eerder terug. En onder vier ogen kan hij twijfel uitspreken zonder publiek, dus vraag je het vóór het groepsoverleg.',
     },
     {
       id: 'b9',
@@ -253,7 +253,7 @@ export default {
       kind: 'order',
       q: 'Een team verbetert zijn werk met kleine proeven, volgens de vier stappen van de verbeterkata. Zet de stappen in de goede volgorde.',
       items: ['Begrijpen welke kant het op moet: de grote uitdaging', 'In beeld brengen hoe het nu gaat', 'Kiezen wat je over een paar weken bereikt wilt hebben', 'Met kleine proeven stap voor stap naar dat doel werken'],
-      why: 'Eerst weet je waar het heen moet, dan waar je nu staat, dan kies je de doeltoestand voor de komende tijd en daarna experimenteer je ernaartoe.',
+      why: 'Zonder richting weet je niet wat verbeteren hier is. Zonder beeld van nu kies je een doel dat te makkelijk of onhaalbaar is. En pas met een doel voor de komende weken kun je bij een proef zien of je dichterbij komt. Daarom komen de proeven als laatste.',
     },
     {
       id: 'b25',
