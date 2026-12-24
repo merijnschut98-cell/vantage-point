@@ -1040,8 +1040,8 @@ export default {
           example: {
             kind: 'faded',
             text: 'Hot work at a parts manufacturer: welding a bracket to a steel platform above a hydraulic power unit, the pump and oil tank that drive the presses. The issuer from production and the welding crew leader walk the area together.\n\nThe permit lists: flammable material removed or covered within the distance in the site rule; the hydraulic unit covered with a fire blanket; an extinguisher at hand; a fire watch during the work; valid today from 08:00 to 16:00. Both sign. At 14:30 the welding is done and the crew leader wants to hand the permit back.',
-            ask: 'What still has to happen before the issuer closes the permit and the isolations on the hydraulic unit come off?',
-            reveal: 'The fire watch stays for the set time after the welding stops, because smouldering material can flare up later. The crew leader hands the permit back in person; the issuer walks the area and checks it, including under the platform and around the hydraulic unit. Only then does the issuer close the permit, and only after that are the isolations removed and the unit restarted. If the job ran past 16:00 or into the next shift, the permit would be extended or handed over in person, not just left open.',
+            ask: 'What still has to happen before the isolations on the hydraulic unit may come off?',
+            reveal: 'The fire watch stays for the set time after the welding stops, because smouldering material can flare up later. The crew leader hands the permit back in person; the issuer walks the area and checks it, including under the platform and around the hydraulic unit. Only when the issuer signs that it is safe are the isolations removed and the unit restarted. Some companies close the permit with that signature, others only after testing. If the job ran past 16:00 or into the next shift, the permit would be extended or handed over in person, not just left open.',
           },
           ask: ['r5'],
         },

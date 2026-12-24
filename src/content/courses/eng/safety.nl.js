@@ -1048,8 +1048,8 @@ export default {
           example: {
             kind: 'faded',
             text: 'Heet werk bij een onderdelenfabrikant: een beugel lassen aan een stalen bordes boven een hydraulisch aggregaat, de pomp en olietank die de persen aandrijven. De afgever van productie en de ploegleider van de lassers lopen samen het gebied door.\n\nOp de vergunning staat: brandbaar materiaal weggehaald of afgedekt binnen de afstand uit de bedrijfsregel; het aggregaat afgedekt met een blusdeken; een blusser binnen handbereik; een brandwacht tijdens het werk; geldig vandaag van 8.00 tot 16.00 uur. Allebei tekenen. Om 14.30 uur is het lassen klaar en wil de ploegleider de vergunning teruggeven.',
-            ask: 'Wat moet er nog gebeuren voordat de afgever de vergunning afsluit en de scheidingen op het aggregaat eraf gaan?',
-            reveal: 'De brandwacht blijft de vastgestelde tijd na het lassen, omdat smeulend materiaal later kan opvlammen. De ploegleider geeft de vergunning persoonlijk terug; de afgever loopt het gebied door en controleert het, ook onder het bordes en rond het aggregaat. Pas dan sluit de afgever de vergunning af, en pas daarna gaan de scheidingen eraf en wordt het aggregaat weer gestart. Liep de klus na 16.00 uur door of over in de volgende dienst, dan wordt de vergunning verlengd of persoonlijk overgedragen, niet gewoon open gelaten.',
+            ask: 'Wat moet er nog gebeuren voordat de scheidingen op het aggregaat eraf mogen?',
+            reveal: 'De brandwacht blijft de vastgestelde tijd na het lassen, omdat smeulend materiaal later kan opvlammen. De ploegleider geeft de vergunning persoonlijk terug; de afgever loopt het gebied door en controleert het, ook onder het bordes en rond het aggregaat. Pas als hij tekent dat het veilig is, gaan de scheidingen eraf en start het aggregaat weer. Sommige bedrijven sluiten de vergunning bij die handtekening, andere pas als er getest is. Liep de klus na 16.00 uur door of over in de volgende dienst, dan wordt de vergunning verlengd of persoonlijk overgedragen, niet gewoon open gelaten.',
           },
           ask: ['r5'],
         },
