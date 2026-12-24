@@ -22,3 +22,5 @@ Kinds: 1 two places differ; 2 a sum that does not add up; 3 an explanation that 
 | drying, first practice question | Order: log the values, then go through the four points | Explanation: go through the dryer, then record | 1 | Done: same order |
 | **eng.drawings** | nothing found | | | |
 | **eng.spc** | nothing found | | | |
+| **eng.cost** | | | | |
+| cashflow, recall 5 | Options are shuffled on screen | Explanation: "The first and fourth options are good habits" | 3 | Done: names both by content |
