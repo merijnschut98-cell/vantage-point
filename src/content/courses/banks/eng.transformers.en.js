@@ -206,12 +206,7 @@ export default {
       q: 'A health index has been used for five years. Last year the 1,000 units that scored above 7 had 12 failures (1.2%) and the other 11,000 units had 48 (0.44%). The 1,000 oldest units, by age alone, had 11 failures (1.1%). What is the best conclusion?',
       options: ['The index works: units above 7 fail clearly more often than the rest, so the replacements should be ranked on the index from now on', 'The index is wrong, because the 48 failures of the other group outnumber the 12 of the top group', 'The index separates risk about as well as age does, so ask what its other inputs add before the board relies on it', 'The index says nothing, because 12 failures among 1,000 units are too few to compare with anything'],
       answer: 'The index separates risk about as well as age does, so ask what its other inputs add before the board relies on it',
-<<<<<<< HEAD
       why: 'Compare rates, not counts: the top group fails at 1.2% a year, the rest at 0.44%, so the index does separate them. But the 1,000 oldest units fail at 1.1%, nearly as often: age alone does almost the same job. A calibrated index should beat age, so its extra inputs have not shown their worth yet.',
-=======
-      close: 'The index works: units above 7 fail clearly more often than the rest, so the replacements should be ranked on the index from now on',
-      why: 'Compare rates, not counts: the top group fails at 1.2% a year, the rest at 0.44%, so the index does separate them. But the 1,000 oldest units fail at 1.1%, nearly as often as the top group: age alone does almost the same job. A calibrated index should beat age, so its extra inputs have not shown their worth yet. Whoever sets the 48 failures next to the 12 compares counts instead of rates.',
->>>>>>> clash-eng2
     },
     {
       id: 'b20',
@@ -325,12 +320,7 @@ export default {
       q: 'A 10 kV cable route has a table rating of 300 A at 15 °C soil. On about ten winter evenings a year the feeder carries 330 A for three hours. The soil there is moist and about 8 °C, the route has no crossings and the cable is 20 years old. What is the best first step?',
       options: ['Add the 30 A to the rating, since the table already holds a large margin', 'Reinforce the route at once, since a load above the table rating is not allowed on a cable that is already 20 years old', 'Move the peaks to the summer, when the warmer ground conducts heat better', 'Calculate the conductor temperature for this peak and the real soil: cold soil and a short peak may leave room'],
       answer: 'Calculate the conductor temperature for this peak and the real soil: cold soil and a short peak may leave room',
-<<<<<<< HEAD
-      why: 'The table rating assumes 15 °C soil and a continuous load. Moist soil at 8 °C and a peak of three hours, which a slowly heating cable can absorb, may leave room for 330 A, but only a calculation or a DTS measurement shows it. Reinforcing at once may be wasted money; adding the 30 A unchecked ignores the age of the cable; warm summer ground conducts heat worse, not better.',
-=======
-      close: 'Reinforce the route at once, since a load above the table rating is not allowed on a cable that is already 20 years old',
       why: 'The table rating assumes 15 °C soil and a continuous load. Moist soil at 8 °C and a peak of three hours, which a slowly heating cable can absorb, may leave room for 330 A, but only a calculation or a DTS measurement shows it. Reinforcing at once may be wasted money; adding the 30 A unchecked counts on a margin nobody has calculated; warm summer ground leaves less room for heat, not more.',
->>>>>>> clash-eng2
     },
     // ---- supply: Connections, standards and supply ----
     {
