@@ -80,22 +80,14 @@ export default {
       "why": "Multiply each score by its weight and add up: late pickup 7 × 6 + 2 × 2 = 46, wrong address 4 × 6 + 9 × 2 = 42. Adding the raw scores (13 against 9) or swapping the weights turns the order around."
     },
     {
-      "id": "b5",
-      "topic": "cause",
-      "level": 2,
-      "source": {
-        "lesson": "pm.analyse.choose",
-        "quote": "First group the duplicates and remove what is not a cause, such as a solution in disguise (“two more people”)."
-      },
-      "kind": "order",
-      "q": "Your team has 30 notes with possible causes of a problem and must pick a few to investigate. Put the steps in the right order.",
-      "items": [
-        "Merge duplicate notes and remove solutions dressed up as causes",
-        "Give each cause a score for each project goal, with a reason",
-        "Per cause, add up every score times the weight of that goal",
-        "Test the causes with the highest totals, within the time agreed"
-      ],
-      "why": "First clean up, then score, then add up and only then test. The score table only chooses which causes you investigate; it does not prove that they really are causes."
+      id: 'b5',
+      topic: 'cause',
+      level: 2,
+      source: { lesson: 'pm.analyse.choose', quote: 'The matrix chooses what you test; it never proves a cause.' },
+      q: 'A cause is at the top of your cause-and-effect matrix. In the data it occurs just as often with late orders as with orders on time. What do you do?',
+      options: ['Tackle it anyway, because the team gave it the highest score', 'Record the cause as not shown and test the next one on the list', 'Adjust the scores until they match the data and add up the totals again', 'Keep measuring for longer until a difference between the two groups does appear'],
+      answer: 'Record the cause as not shown and test the next one on the list',
+      why: 'The matrix puts opinions in order and chooses what you test; it proves nothing. If the cause occurs just as often with late and timely orders, it does not explain the difference. Tweaking scores or measuring on until it fits is working towards the answer.',
     },
     {
       "id": "b6",
@@ -116,24 +108,16 @@ export default {
       "why": "A clear cause with a cheap, reversible fix is a quick fix: do it and measure. A big study or a recall is more than the case asks for."
     },
     {
-      "id": "b7",
-      "topic": "cause",
-      "level": 3,
-      "source": {
-        "lesson": "pm.analyse.delivery",
-        "quote": "Not “why does the process fail?”, but “what can stop us from delivering, and where does the new solution not fit the work it must carry?”."
-      },
-      "kind": "best",
-      "q": "A production line moves to a new hall in eight weeks. You want to do a short analysis first, the plant manager wants to skip it. What is the best proposal?",
-      "options": [
-        "Spend a few days on what can go wrong, what depends on what and what does not fit, then decide",
-        "Use 5 whys on the breakdowns of the old line, so that they do not move along to the new hall",
-        "Drop the analysis and spend those days on planning the move",
-        "First find the causes of the problems on the old line in full, and then move"
-      ],
-      "answer": "Spend a few days on what can go wrong, what depends on what and what does not fit, then decide",
-      "close": "Use 5 whys on the breakdowns of the old line, so that they do not move along to the new hall",
-      "why": "For a move the analysis is light: what can block the handover, and where does the new place not fit the work? Looking into the breakdowns of the old line is the closest alternative, and wins when those breakdowns are the reason for the move."
+      id: 'b7',
+      topic: 'cause',
+      level: 3,
+      source: { lesson: 'pm.analyse.delivery', quote: 'Not “why does the process fail?”, but “what can stop us from delivering, and where does the new solution not fit the work it must carry?”.' },
+      kind: 'best',
+      q: 'In six weeks a warehouse starts working with new handheld scanners. You want to do a short analysis first, the warehouse manager wants to skip it. What is the best proposal?',
+      options: ['Spend a few days on what can go wrong, what depends on what and what does not fit, then decide', 'Use 5 whys on the faults of the old scanners, so that they do not come back', 'Drop the analysis and spend those days on training the staff', 'First find the causes of the current picking errors in full, then introduce the scanners'],
+      answer: 'Spend a few days on what can go wrong, what depends on what and what does not fit, then decide',
+      close: 'Use 5 whys on the faults of the old scanners, so that they do not come back',
+      why: 'For a roll-out the analysis is light: what can block the start, and where does the new tool not fit the work? Looking into the faults of the old scanners is the closest alternative, and wins when those faults are why they are being replaced.',
     },
     {
       "id": "b8",
@@ -389,22 +373,15 @@ export default {
       "why": "22% and 14% together are 36% of 60 hours, about 22 hours. So even with both causes completely gone, about 38 hours remain. Say so before you start improving, while there is still time to adjust."
     },
     {
-      "id": "b20",
-      "topic": "pareto",
-      "level": 4,
-      "source": {
-        "lesson": "pm.analyse.rescope",
-        "quote": "points at the system: the process as a whole, not at a fault in one place."
-      },
-      "q": "Your analysis finds six causes that each account for 14 to 20% of the loss. None of them stands out. What do you advise the sponsor?",
-      "options": [
-        "Make six improvement plans, one per cause, so that the teams have their own task",
-        "Choose the two largest causes, since together they account for 40%",
-        "Reject the count and measure again how the loss comes about",
-        "Redesign the whole process, make the goal smaller or stop"
-      ],
-      "answer": "Redesign the whole process, make the goal smaller or stop",
-      "why": "If no cause stands out, the problem is in the process as a whole. Six separate plans stay six repairs, measuring again does not change that, and 40% is too little to narrow down to two causes."
+      id: 'b20',
+      topic: 'pareto',
+      level: 4,
+      source: { lesson: 'pm.analyse.rescope', quote: 'points at the system: the process as a whole, not at a fault in one place.' },
+      q: 'Your analysis finds six causes that each account for 14 to 20% of the loss. None of them stands out. What do you advise the sponsor?',
+      options: ['Make six improvement plans, one per cause, so that the teams have their own task', 'Choose the two largest causes, since together they account for 40%', 'Reject the count and measure again how the loss comes about', 'Redesign the whole process, make the goal smaller or stop'],
+      answer: 'Redesign the whole process, make the goal smaller or stop',
+      why: 'If no cause stands out, the problem is in the process as a whole. Six separate plans stay six repairs, measuring again does not change that, and 40% is too little to narrow down to two causes.',
+      variant: 'pm.analyse.rescope#r2',
     },
     {
       "id": "b21",

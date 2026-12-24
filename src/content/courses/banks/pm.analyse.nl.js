@@ -80,22 +80,14 @@ export default {
       "why": "Vermenigvuldig elke score met zijn gewicht en tel op: late ophaling 7 × 6 + 2 × 2 = 46, fout adres 4 × 6 + 9 × 2 = 42. De kale scores optellen (13 tegen 9) of de gewichten omdraaien keert de volgorde om."
     },
     {
-      "id": "b5",
-      "topic": "cause",
-      "level": 2,
-      "source": {
-        "lesson": "pm.analyse.choose",
-        "quote": "Groepeer eerst de dubbelingen en haal weg wat geen oorzaak is, zoals een oplossing in vermomming (“twee mensen erbij”)."
-      },
-      "kind": "order",
-      "q": "Je team heeft 30 briefjes met mogelijke oorzaken van een probleem en moet er een paar kiezen om uit te zoeken. Zet de stappen in de goede volgorde.",
-      "items": [
-        "Dubbele briefjes samenvoegen en oplossingen die als oorzaak vermomd zijn weghalen",
-        "Elke oorzaak per projectdoel een score geven, met een reden",
-        "Per oorzaak elke score maal het gewicht van dat doel optellen",
-        "De oorzaken met de hoogste totalen toetsen, binnen de afgesproken tijd"
-      ],
-      "why": "Eerst opschonen, dan scoren, dan optellen en pas daarna toetsen. De scoretabel kiest alleen welke oorzaken je onderzoekt; ze bewijst niet dat het ook echt oorzaken zijn."
+      id: 'b5',
+      topic: 'cause',
+      level: 2,
+      source: { lesson: 'pm.analyse.choose', quote: 'De matrix kiest wat je toetst, ze bewijst nooit een oorzaak.' },
+      q: 'Een oorzaak staat bovenaan in je oorzaak-gevolgmatrix. In de data komt ze bij te late en bij tijdige orders even vaak voor. Wat doe je?',
+      options: ['Haar toch aanpakken, omdat het team haar de hoogste score gaf', 'Haar als niet aangetoond noteren en de volgende van de lijst toetsen', 'De scores bijstellen tot ze bij de data passen en de totalen opnieuw uitrekenen', 'Langer blijven meten totdat er tussen de twee groepen wel een verschil te zien is'],
+      answer: 'Haar als niet aangetoond noteren en de volgende van de lijst toetsen',
+      why: 'De matrix ordent meningen en kiest wat je toetst; ze bewijst niets. Komt de oorzaak bij te late en tijdige orders even vaak voor, dan verklaart ze het verschil niet. Scores bijschaven of doormeten tot het klopt, is naar het antwoord toe werken.',
     },
     {
       "id": "b6",
@@ -116,24 +108,16 @@ export default {
       "why": "Een duidelijke oorzaak met een goedkope, omkeerbare fix is een snelle fix: doen en meten. Een groot onderzoek of terughalen is hier meer dan de zaak vraagt."
     },
     {
-      "id": "b7",
-      "topic": "cause",
-      "level": 3,
-      "source": {
-        "lesson": "pm.analyse.delivery",
-        "quote": "Niet “waarom faalt het proces?”, maar “wat kan ons beletten op te leveren, en waar past de nieuwe oplossing niet op het werk dat ze moet dragen?”."
-      },
-      "kind": "best",
-      "q": "Een productielijn verhuist over acht weken naar een nieuwe hal. Jij wilt eerst een korte analyse doen, de fabrieksdirecteur wil die overslaan. Wat is het beste voorstel?",
-      "options": [
-        "Een paar dagen nagaan wat kan misgaan, wat van wat afhangt en wat niet past, met een besluit",
-        "Met 5 keer waarom de storingen van de oude lijn analyseren, zodat die niet meegaan naar de hal",
-        "De analyse schrappen en die dagen aan de planning van de verhuizing besteden",
-        "Eerst de oorzaken van de problemen op de oude lijn volledig uitzoeken, en dan pas verhuizen"
-      ],
-      "answer": "Een paar dagen nagaan wat kan misgaan, wat van wat afhangt en wat niet past, met een besluit",
-      "close": "Met 5 keer waarom de storingen van de oude lijn analyseren, zodat die niet meegaan naar de hal",
-      "why": "Bij een verhuizing is de analyse licht: wat kan de oplevering tegenhouden, en waar past de nieuwe plek niet bij het werk? De storingen van de oude lijn uitzoeken is het naaste alternatief, en wint als die storingen de reden voor de verhuizing zijn."
+      id: 'b7',
+      topic: 'cause',
+      level: 3,
+      source: { lesson: 'pm.analyse.delivery', quote: 'Niet “waarom faalt het proces?”, maar “wat kan ons beletten op te leveren, en waar past de nieuwe oplossing niet op het werk dat ze moet dragen?”.' },
+      kind: 'best',
+      q: 'Over zes weken gaat een magazijn werken met nieuwe handscanners. Jij wilt eerst een korte analyse doen, de magazijnmanager wil die overslaan. Wat is het beste voorstel?',
+      options: ['Een paar dagen nagaan wat kan misgaan, wat van wat afhangt en wat niet past, met een besluit', 'De pickfouten van de oude scanners in het magazijn met 5 keer waarom uitzoeken, voor de start', 'De analyse schrappen en die dagen aan de training van de medewerkers besteden', 'Eerst de oorzaken van de huidige pickfouten volledig uitzoeken, en dan pas invoeren'],
+      answer: 'Een paar dagen nagaan wat kan misgaan, wat van wat afhangt en wat niet past, met een besluit',
+      close: 'De pickfouten van de oude scanners in het magazijn met 5 keer waarom uitzoeken, voor de start',
+      why: 'Bij een invoering is de analyse licht: wat kan de start tegenhouden, en waar past het nieuwe niet bij het werk? De fouten van de oude scanners uitzoeken is het naaste alternatief, en wint als die fouten de reden voor de vervanging zijn.',
     },
     {
       "id": "b8",
@@ -389,22 +373,15 @@ export default {
       "why": "22% en 14% is samen 36% van 60 uur, ongeveer 22 uur. Ook als beide oorzaken helemaal weg zijn, blijft er dus zo’n 38 uur over. Meld dat voordat je gaat verbeteren, dan kan er nog worden bijgestuurd."
     },
     {
-      "id": "b20",
-      "topic": "pareto",
-      "level": 4,
-      "source": {
-        "lesson": "pm.analyse.rescope",
-        "quote": "wijst op het systeem: het proces als geheel, niet op een fout op één plek."
-      },
-      "q": "Uit je analyse komen zes oorzaken die elk 14 tot 20% van het verlies geven. Geen enkele springt eruit. Wat adviseer je de sponsor?",
-      "options": [
-        "Zes verbeterplannen maken, één per oorzaak uit de analyse, zodat de teams een eigen taak hebben",
-        "De twee grootste oorzaken kiezen, want samen zijn die goed voor 40%",
-        "De telling verwerpen en opnieuw gaan meten hoe het verlies ontstaat",
-        "Het hele proces opnieuw ontwerpen, het doel kleiner maken of stoppen"
-      ],
-      "answer": "Het hele proces opnieuw ontwerpen, het doel kleiner maken of stoppen",
-      "why": "Springt geen oorzaak eruit, dan zit het probleem in het proces als geheel. Zes losse plannen blijven zes reparaties, opnieuw meten verandert dat niet, en 40% is te weinig om je tot twee oorzaken te beperken."
+      id: 'b20',
+      topic: 'pareto',
+      level: 4,
+      source: { lesson: 'pm.analyse.rescope', quote: 'wijst op het systeem: het proces als geheel, niet op een fout op één plek.' },
+      q: 'Uit je analyse komen zes oorzaken die elk 14 tot 20% van het verlies geven. Geen enkele springt eruit. Wat adviseer je de sponsor?',
+      options: ['Zes verbeterplannen maken, één per oorzaak uit de analyse, zodat de teams een eigen taak hebben', 'De twee grootste oorzaken kiezen, want samen zijn die goed voor 40%', 'De telling verwerpen en opnieuw gaan meten hoe het verlies ontstaat', 'Het hele proces opnieuw ontwerpen, het doel kleiner maken of stoppen'],
+      answer: 'Het hele proces opnieuw ontwerpen, het doel kleiner maken of stoppen',
+      why: 'Springt geen oorzaak eruit, dan zit het probleem in het proces als geheel. Zes losse plannen blijven zes reparaties, opnieuw meten verandert dat niet, en 40% is te weinig om je tot twee oorzaken te beperken.',
+      variant: 'pm.analyse.rescope#r2',
     },
     {
       "id": "b21",
