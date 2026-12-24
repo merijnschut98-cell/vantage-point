@@ -1143,7 +1143,7 @@ export default {
           id: 'forms',
           title: 'The forms of resistance',
           teach: [
-            'Block names many forms. A flood of detail, or a request for yet more detail. Time: “not right now”. Impracticality: “that will not work here”. Silence. Moralising: “people should just do their jobs”. Pressing for solutions: “just tell us what to do”. Attack.\n\nOne of the hardest is compliance: saying yes to everything, and then nothing changes.',
+            'Block names many forms. A flood of detail, or a request for yet more detail. Time: “not right now”. Impracticality: “that will not work here”. Silence. Moralising: “people should just do their jobs”. Pressing for solutions: “just tell us what to do”. Attack.\n\nOne of the hardest is nodding along (Block calls it compliance): saying yes to everything, and then nothing changes.',
           ],
           why: [
             'A fear looks for a way out that is socially acceptable. Detail, lack of time or “that will not work here” sound reasonable, but keep the change at a distance.',
@@ -1186,7 +1186,7 @@ export default {
             kind: 'faded',
             text: 'Week 6 at a food factory. Your data shows that most planning changes come from the sponsor’s own weekly production meeting: decisions there throw the schedule three days ahead. You presented it two weeks ago.\n\nSince then the sponsor has twice asked for more data, and last Friday he said: “Interesting, but not workable here. Our customers are different.” The team leaders no longer ask you about it.',
             ask: 'What would you do now?',
-            reveal: 'Recognise the form: more detail, then impracticality. The finding touches his own meeting, so control and face are at stake.\n\nAsk for half an hour with him alone. Name it neutrally: “This is the third time we have gone back to the data. My feeling is that the conclusion is uncomfortable, because it is about your meeting. Is that right?” Then be silent.\n\nIf he answers, give him the direction: “How would you like to test it? For example freeze the schedule two days ahead for four weeks, and you decide what counts as an exception.”',
+            reveal: 'Recognise the form: more detail, then impracticality. The finding touches his own meeting, so control and face are at stake.\n\nAsk for half an hour with him alone. Name it neutrally: “We have gone back to the data twice, and now it will not work here. My feeling is that the conclusion is uncomfortable, because it is about your meeting. Is that right?” Then be silent.\n\nIf he answers, give him the direction: “How would you like to test it? For example freeze the schedule two days ahead for four weeks, and you decide what counts as an exception.”',
           },
           ask: ['r5'],
         },
@@ -1224,8 +1224,8 @@ export default {
         },
         {
           q: 'Which form of resistance sounds most like agreement, and only shows itself when the follow-up never happens?',
-          options: ['Attack: open criticism of your method and your data', 'Moralising about how other people ought to behave', 'A flood of detail about how the process really works', 'Compliance: yes to everything, then nothing changes'],
-          answer: 'Compliance: yes to everything, then nothing changes',
+          options: ['Attack: open criticism of your method and your data', 'Moralising about how other people ought to behave', 'A flood of detail about how the process really works', 'Nodding along: yes to everything, then nothing changes'],
+          answer: 'Nodding along: yes to everything, then nothing changes',
           why: 'It sounds like support, so you only notice it when nothing happens.',
         },
         {
@@ -1235,9 +1235,9 @@ export default {
             ['“Not right now”', 'Time'],
             ['“That will not work here”', 'Impracticality'],
             ['“Just tell us what to do”', 'Pressing for a solution'],
-            ['Saying yes to everything, then doing nothing', 'Compliance'],
+            ['Saying yes to everything, then doing nothing', 'Nodding along'],
           ],
-          why: '“Not right now” is time, “that will not work here” is impracticality, “just tell us what to do” is pressing for a solution, and saying yes without acting is compliance.',
+          why: '“Not right now” is time, “that will not work here” is impracticality, “just tell us what to do” is pressing for a solution, and saying yes without acting is nodding along.',
         },
         {
           q: 'According to Block, which responses to resistance help? Select all that apply.',
@@ -1283,7 +1283,7 @@ export default {
           def: 'Describing what you see happening, without blame or interpretation.',
         },
         {
-          term: 'Compliance',
+          term: 'Nodding along',
           def: 'Agreeing to everything without acting on it; a form of resistance that looks like support.',
         },
       ],

@@ -396,10 +396,10 @@ export default {
       source: { lesson: 'pm.lead.teams', quote: 'Silence isn’t yes, so ask the quiet ones by name.' },
       kind: 'best',
       q: 'At the end of the meeting at a machine builder everyone nods at the new decision. The planner has said nothing. What is the best next step?',
-      options: ['Ask the planner by name if they can live with it, and fix who does what by when', 'Leave the decision as it is, because silence means the planner does not mind', 'Hold a pre-mortem: suppose this has failed in three months, how could that be?', 'Take the decision to the sponsor in private, right after the meeting is over'],
+      options: ['Ask the planner by name if they can live with it, and fix who does what by when', 'Leave the decision as it is, because silence means the planner does not mind', 'Hold a premortem: suppose this has failed in three months, how could that be?', 'Take the decision to the sponsor in private, right after the meeting is over'],
       answer: 'Ask the planner by name if they can live with it, and fix who does what by when',
-      close: 'Hold a pre-mortem: suppose this has failed in three months, how could that be?',
-      why: 'Silence is not a yes: you ask the quiet people by name and fix who, what and when. A pre-mortem is also good and wins when the decision is big and doubts have not yet been voiced. Reading silence as agreement does not work, and bringing in the sponsor is for a deeper conflict.',
+      close: 'Hold a premortem: suppose this has failed in three months, how could that be?',
+      why: 'Silence is not a yes: you ask the quiet people by name and fix who, what and when. A premortem is also good and wins when the decision is big and doubts have not yet been voiced. Reading silence as agreement does not work, and bringing in the sponsor is for a deeper conflict.',
     },
     {
       id: 'b38',

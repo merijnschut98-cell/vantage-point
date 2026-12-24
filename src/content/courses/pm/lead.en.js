@@ -3650,10 +3650,10 @@ export default {
           id: 'outsider',
           title: 'Making disagreement safe',
           teach: [
-            'As an outsider you’re not the boss, but you shape the meeting. Make disagreement safe: “What would go wrong with this?” “Who sees it differently?” Go round the table and let the quietest people speak first.\n\nA pre-mortem helps: “It’s three months from now and this has failed. Why?” Gary Klein, who developed it, cites (2007) a study by Mitchell, Russo and Pennington (1989) in which people who imagined an event had already happened came up with about 30% more reasons. Then use the reasons to adjust the plan.',
+            'As an outsider you’re not the boss, but you shape the meeting. Make disagreement safe: “What would go wrong with this?” “Who sees it differently?” Go round the table and let the quietest people speak first.\n\nA premortem helps: “It’s three months from now and this has failed. Why?” Gary Klein, who developed it, cites (2007) a study by Mitchell, Russo and Pennington (1989) in which people who imagined an event had already happened came up with about 30% more reasons. Then use the reasons to adjust the plan.',
           ],
           why: [
-            'As an outsider you have no authority, but you shape how the meeting runs. Letting the quiet people start stops them from adapting to the louder voices. A pre-mortem makes criticism safe because it is about an imagined failure.',
+            'As an outsider you have no authority, but you shape how the meeting runs. Letting the quiet people start stops them from adapting to the louder voices. A premortem makes criticism safe because it is about an imagined failure.',
           ],
           simpler: [
             'Think of the chair of a club meeting who asks: “Who sees it differently?” and gives the floor to whoever has not spoken yet. That way the room hears the quiet voices too, not just the loud ones.',
@@ -3680,7 +3680,7 @@ export default {
             kind: 'faded',
             text: 'A project team at a machine builder: maintenance lead, production lead, two operators, a planner and a quality engineer. Meetings are pleasant and actions get agreed, but 60% aren’t done by the next meeting.\n\nThe operators almost never speak. After meetings, the production lead complains to you about maintenance.',
             ask: 'What would you do next?',
-            reveal: 'This is artificial harmony and no commitment, with low trust between production and maintenance underneath.\n\nNext meeting: go round the table starting with the operators, and run a pre-mortem on the main action. Close each action with an owner and a date, and ask each person by name if they can live with it.\n\nThen talk to the production lead one-on-one: “You’ve told me this three times now. Are you willing to say it to them, with me in the room?” If it turns out to be a deeper conflict between the two managers, bring it to the sponsor.',
+            reveal: 'This is artificial harmony and no commitment, with low trust between production and maintenance underneath.\n\nNext meeting: go round the table starting with the operators, and run a premortem on the main action. Close each action with an owner and a date, and ask each person by name if they can live with it.\n\nThen talk to the production lead one-on-one: “You’ve told me this three times now. Are you willing to say it to them, with me in the room?” If it turns out to be a deeper conflict between the two managers, bring it to the sponsor.',
           },
           ask: [
             'r7',
@@ -3725,7 +3725,7 @@ export default {
           why: 'Once senior people have spoken, others tend to agree; going first gives them room.',
         },
         {
-          q: 'Before a big improvement project starts you want to hear what is bothering the team. What does a pre-mortem do?',
+          q: 'Before a big improvement project starts you want to hear what is bothering the team. What does a premortem do?',
           options: [
             'Brings doubts into the open by imagining the plan has already failed',
             'Reviews a project after it has finished to find out what went wrong and why',
@@ -3771,7 +3771,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put a pre-mortem in the right order.',
+          q: 'Put a premortem in the right order.',
           items: [
             'Imagine the project has failed months from now',
             'Ask everyone why it failed',
@@ -3852,7 +3852,7 @@ export default {
           def: 'A team that avoids open disagreement, so conflict moves to the corridor (Lencioni).',
         },
         {
-          term: 'Pre-mortem',
+          term: 'Premortem',
           def: 'Imagining the plan has failed and asking why, before you start (Klein).',
         },
       ],

@@ -283,7 +283,7 @@ export default {
       ],
       answer: 'Ask for a short one-to-one and say: “We agreed on everything, but I see no change yet. What makes it hard to start?”',
       close: 'Send her a written reminder with the action list, the owners and the deadlines that were agreed in the meeting, and copy her assistant',
-      why: 'Agreeing to everything and then changing nothing is compliance, a form of resistance that looks like support. More logic or more pressure tends to make it worse. Name what you see in neutral words, ask what makes starting hard, and then let her answer.'
+      why: 'Agreeing to everything and then changing nothing is nodding along, a form of resistance that looks like support. More logic or more pressure tends to make it worse. Name what you see in neutral words, ask what makes starting hard, and then let her answer.'
     },
     {
       id: 'b17',

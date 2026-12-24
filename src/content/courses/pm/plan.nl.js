@@ -3134,7 +3134,7 @@ export default {
       title: 'Een risicolijst die gebruikt wordt',
       pre: [
         {
-          q: 'Je start een project en wilt vroeg risico’s vinden. Een collega stelt een pre-mortem voor. Wat doe je in zo’n sessie?',
+          q: 'Je start een project en wilt vroeg risico’s vinden. Een collega stelt een premortem voor. Wat doe je in zo’n sessie?',
           hint: 'Vergelijk met een post-mortem en vraag wat er anders moet als je haar aan het begin houdt.',
           options: [
             'Je kijkt met het team terug op wat er in het vorige project misging',
@@ -3143,7 +3143,7 @@ export default {
             'Je laat het team stemmen welke risico’s het grootst zijn',
           ],
           answer: 'Je stelt je voor dat het project is mislukt en schrijft op waarom',
-          why: 'Bij een pre-mortem neem je aan dat het project al mislukt is en schrijf je op waarom; dat maakt het veilig om zaken te noemen die mensen anders niet zeggen. Terugkijken op een vorig project is een evaluatie.',
+          why: 'Bij een premortem neem je aan dat het project al mislukt is en schrijf je op waarom; dat maakt het veilig om zaken te noemen die mensen anders niet zeggen. Terugkijken op een vorig project is een evaluatie.',
         },
       ],
       parts: [
@@ -3202,9 +3202,9 @@ export default {
         },
         {
           id: 'premortem',
-          title: 'De pre-mortem',
+          title: 'De premortem',
           teach: [
-            'De pre-mortem, beschreven door Gary Klein in 2007: “Stel, het is over zes maanden en dit project is mislukt. Schrijf alleen op waarom.” Haal daarna per ronde één reden per persoon op.',
+            'De premortem, beschreven door Gary Klein in 2007: “Stel, het is over zes maanden en dit project is mislukt. Schrijf alleen op waarom.” Haal daarna per ronde één reden per persoon op.',
             'Omdat het mislukken als feit wordt voorgesteld, noemen mensen dingen die ze anders niet zeggen: de sponsor vertrekt misschien, de nachtploeg accepteert het niet, de IT-aanpassing heeft geen budget. Klein haalt Mitchell, Russo en Pennington (1989) aan: volgens hem vergroot deze “prospective hindsight” (terugkijken vanuit een bedachte toekomst) het vermogen om de juiste redenen te noemen met 30%.',
           ],
           why: [
@@ -3217,7 +3217,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij de kick-off van een stilstandproject bij een bakkerij doe je een pre-mortem van 20 minuten met zes mensen. Redenen die boven komen: “onderhoud had nooit tijd door de zomerpiek” (drie mensen), “operators stopten na twee weken met stops registreren”, “de nieuwe manager blies het af”. De belangrijkste maak je tot regels in de risicolijst.\n\nZomerpiek: kans hoog, impact hoog, eigenaar de onderhoudsmanager, actie: analyse voor juni plannen en per monteur 4 uur per week reserveren. Registreren: eigenaar de ploegleider, actie: registreren met één tik op de lijnterminal (het scherm bij de lijn) voor week 3. Elke stuurgroep begint met de top vijf van de lijst.',
+            text: 'Bij de kick-off van een stilstandproject bij een bakkerij doe je een premortem van 20 minuten met zes mensen. Redenen die boven komen: “onderhoud had nooit tijd door de zomerpiek” (drie mensen), “operators stopten na twee weken met stops registreren”, “de nieuwe manager blies het af”. De belangrijkste maak je tot regels in de risicolijst.\n\nZomerpiek: kans hoog, impact hoog, eigenaar de onderhoudsmanager, actie: analyse voor juni plannen en per monteur 4 uur per week reserveren. Registreren: eigenaar de ploegleider, actie: registreren met één tik op de lijnterminal (het scherm bij de lijn) voor week 3. Elke stuurgroep begint met de top vijf van de lijst.',
           },
           ask: [
             'r3',
@@ -3279,7 +3279,7 @@ export default {
           why: 'Formuleer het als thema (“sponsorschap en zichtbare steun”) en bespreek het echte punt één op één met wie er iets aan kan doen. Letterlijk opschrijven kost je zijn steun; weglaten maakt het risico onzichtbaar. De sponsor laten overtuigen kan deel zijn van dat gesprek, maar dan staat het risico nergens.',
         },
         {
-          q: 'Bij een pre-mortem zeg je: “Stel, het is over zes maanden en dit project is mislukt. Schrijf op waarom.” Waarom levert dat meer op dan vragen wat er mis kan gaan?',
+          q: 'Bij een premortem zeg je: “Stel, het is over zes maanden en dit project is mislukt. Schrijf op waarom.” Waarom levert dat meer op dan vragen wat er mis kan gaan?',
           options: [
             'Als het mislukken een feit is, noemen mensen wat ze anders verzwijgen',
             'Terugkijken gaat sneller, dus de lijst is in twintig minuten klaar',
@@ -3287,7 +3287,7 @@ export default {
             'Mensen noemen dan vooral risico’s die in het vorige project uitkwamen',
           ],
           answer: 'Als het mislukken een feit is, noemen mensen wat ze anders verzwijgen',
-          why: 'Omdat het mislukken als feit wordt voorgesteld, noemen mensen dingen die ze anders niet zeggen, zoals een sponsor die misschien vertrekt; volgens Klein noemen ze zo 30% meer juiste redenen. Snelheid is bijzaak, kans en impact scoor je daarna, en een pre-mortem kijkt vooruit naar dit project, niet terug naar het vorige.',
+          why: 'Omdat het mislukken als feit wordt voorgesteld, noemen mensen dingen die ze anders niet zeggen, zoals een sponsor die misschien vertrekt; volgens Klein noemen ze zo 30% meer juiste redenen. Snelheid is bijzaak, kans en impact scoor je daarna, en een premortem kijkt vooruit naar dit project, niet terug naar het vorige.',
         },
         {
           q: 'Het risico: de machinedata van voor 2023 is misschien onbruikbaar. Welke acties zijn goede beheersmaatregelen? Kies alle juiste antwoorden.',
@@ -3323,11 +3323,11 @@ export default {
               'Een risico dat is uitgekomen en nu speelt',
             ],
             [
-              'Pre-mortem',
+              'Premortem',
               'Je stelt je voor dat het project is mislukt en schrijft op waarom',
             ],
           ],
-          why: 'De eigenaar is een persoon, de beheersmaatregel een actie nu, een issue is een uitgekomen risico en de pre-mortem is een sessie met terugkijken vanuit een bedachte mislukking.',
+          why: 'De eigenaar is een persoon, de beheersmaatregel een actie nu, een issue is een uitgekomen risico en de premortem is een sessie met terugkijken vanuit een bedachte mislukking.',
         },
         {
           q: 'Risico A scoort 12 (kans 3, impact 4), risico B scoort 10 (kans 2, impact 5). Hoe ga je met dat verschil om?',
@@ -3344,9 +3344,9 @@ export default {
       situation: {
         scene: 'Je zit bij de kick-off van een project bij een netbeheerder om de werkvoorbereiding (vergunningen, materiaal en ploegen klaarzetten voor een klus) te versnellen. De sfeer is beleefd. Niemand noemt zorgen, maar vorige week hoorde je van een planner dat “dit al twee keer eerder geprobeerd is”.',
         ask: 'Hoe krijg je de echte risico’s boven tafel?',
-        model: 'Ik zou een korte pre-mortem doen: “Stel, het is over een jaar en dit project is mislukt, net als de vorige twee. Schrijf alleen op waarom.” Daarna per ronde één reden per persoon ophalen. Ook zou ik open vragen: “Wat gebeurde er met de eerdere pogingen?” en de belangrijkste redenen omzetten in risico’s met een eigenaar en een actie.',
+        model: 'Ik zou een korte premortem doen: “Stel, het is over een jaar en dit project is mislukt, net als de vorige twee. Schrijf alleen op waarom.” Daarna per ronde één reden per persoon ophalen. Ook zou ik open vragen: “Wat gebeurde er met de eerdere pogingen?” en de belangrijkste redenen omzetten in risico’s met een eigenaar en een actie.',
         rubric: [
-          'Gebruikt een pre-mortem of iets vergelijkbaars om risico’s veilig te laten benoemen',
+          'Gebruikt een premortem of iets vergelijkbaars om risico’s veilig te laten benoemen',
           'Vraagt open naar de eerdere pogingen',
           'Zet redenen om in risico’s met een eigenaar en een actie',
         ],
@@ -3363,7 +3363,7 @@ export default {
           ],
         },
       },
-      sayIt: 'Leg een teamleider bij de klant in 60 seconden uit hoe een pre-mortem werkt en waarom het helpt.',
+      sayIt: 'Leg een teamleider bij de klant in 60 seconden uit hoe een premortem werkt en waarom het helpt.',
       terms: [
         {
           term: 'Risicolijst',
@@ -3378,7 +3378,7 @@ export default {
           def: 'Een actie die je nu neemt om een risico kleiner of minder schadelijk te maken.',
         },
         {
-          term: 'Pre-mortem',
+          term: 'Premortem',
           def: 'Je voorstellen dat het project mislukt is en opschrijven waarom, om risico’s vroeg te vinden.',
         },
         {

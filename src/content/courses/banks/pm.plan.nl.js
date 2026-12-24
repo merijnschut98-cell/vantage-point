@@ -508,7 +508,7 @@ export default {
       level: 1,
       source: { lesson: 'pm.plan.risk', quote: 'De belangrijkste maak je tot regels in de risicolijst' },
       kind: 'order',
-      q: 'Zet de stappen van een pre-mortem in de goede volgorde.',
+      q: 'Zet de stappen van een premortem in de goede volgorde.',
       items: ['Het mislukken als feit voorstellen: “Stel, het project is mislukt.”', 'Iedereen schrijft zelf op waarom het mislukt is', 'Per ronde één reden per persoon ophalen', 'De belangrijkste redenen tot regels in de risicolijst maken'],
       why: 'Eerst het mislukken als feit, dan ieder voor zich opschrijven, dan per ronde één reden per persoon ophalen, en pas daarna de belangrijkste redenen tot regels met een eigenaar en een actie maken.',
     },

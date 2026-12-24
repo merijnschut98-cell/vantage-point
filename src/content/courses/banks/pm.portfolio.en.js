@@ -45,7 +45,7 @@ export default {
       q: 'At the monthly report of a bank’s mortgage programme, all three projects show green. The one figure the programme exists for, the share of applications processed within 5 days, has stayed at 61% for four months. What do you change first?',
       options: [
         'Ask the project leads for a more detailed status, with a list of milestones',
-        'Replace the project leads whose projects have not moved the figure in four months',
+        'Replace the project leads whose projects have not moved the figure',
         'Put the 61% on the first line of the report, next to the three project statuses',
         'Switch the project statuses from colours to percentages complete',
       ],

@@ -793,7 +793,7 @@ export default {
           "id": "accountable",
           "title": "Eindverantwoordelijk en de RACI",
           "teach": [
-            "Eindverantwoordelijk (accountable) betekent dat jij voor het resultaat instaat, wie het werk ook doet. In een RACI, een tabel van wie Responsible is (het doet), Accountable (ervoor instaat), Consulted (vooraf gevraagd) en Informed (achteraf geïnformeerd), heeft elke taak precies één A.\n\nDe experts zijn vaak de R. De A voor het totale resultaat, de planning en het risicobeeld blijft bij jou en de sponsor. Je delegeert taken, geen eindverantwoordelijkheid."
+            "Wie eindverantwoordelijk (accountable) is, staat in voor het resultaat, wie het werk ook doet. In een RACI, een tabel van wie Responsible is (het doet), Accountable (ervoor instaat), Consulted (vooraf gevraagd) en Informed (achteraf geïnformeerd), heeft elke taak precies één A.\n\nDe experts zijn vaak de R. De A voor het resultaat van het project ligt bij de sponsor; de A voor de planning en het risicobeeld bij jou. Je delegeert taken, geen eindverantwoordelijkheid."
           ],
           "why": [
             "Iemand moet voor het resultaat instaan, anders kan iedereen naar een ander wijzen als het misgaat. Eén A per taak maakt dat zichtbaar, terwijl experts het werk nog steeds als R kunnen doen."
@@ -897,7 +897,7 @@ export default {
             "Dan worden de risico’s beheerst tegen de doelen van de leverancier"
           ],
           "answer": "Dan worden de risico’s beheerst tegen de doelen van de leverancier",
-          "why": "Het doel van de leverancier, zoals binnen budget blijven, is niet altijd het doel van de klant. En jij blijft eindverantwoordelijk: je delegeert taken, niet het instaan voor het resultaat."
+          "why": "Het doel van de leverancier, zoals binnen budget blijven, is niet altijd het doel van de klant. En jij blijft eindverantwoordelijk voor het risicobeeld: je delegeert taken, niet het instaan ervoor."
         },
         {
           "q": "Een expert zegt: “Die test slaan we over, dat is technisch.” Wat is de betere lezing?",
@@ -929,7 +929,7 @@ export default {
           "pairs": [
             [
               "Eindverantwoordelijk",
-              "Jij staat in voor het resultaat, wie het werk ook doet"
+              "Instaan voor het resultaat, wie het werk ook doet"
             ],
             [
               "RACI",

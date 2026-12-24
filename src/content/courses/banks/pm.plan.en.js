@@ -508,7 +508,7 @@ export default {
       level: 1,
       source: { lesson: 'pm.plan.risk', quote: 'You turn the top ones into register lines' },
       kind: 'order',
-      q: 'Put the steps of a pre-mortem in the right order.',
+      q: 'Put the steps of a premortem in the right order.',
       items: ['Present the failure as a fact: “Imagine the project has failed.”', 'Everyone writes down alone why it failed', 'Collect one reason per person per round', 'Turn the top reasons into lines in the risk register'],
       why: 'First the failure as a fact, then everyone writes alone, then collect one reason per person per round, and only then turn the top reasons into lines with an owner and an action.',
     },

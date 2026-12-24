@@ -3649,10 +3649,10 @@ export default {
           id: 'outsider',
           title: 'Onenigheid veilig maken',
           teach: [
-            'Als buitenstaander ben je niet de baas, maar je bepaalt mee het overleg. Maak onenigheid veilig: “Wat zou hier misgaan?” “Wie ziet het anders?” Doe een rondje en laat de stilste mensen eerst praten.\n\nEen pre-mortem helpt: “Het is drie maanden later en dit is mislukt. Hoe kan dat?” Gary Klein, die de methode bedacht, noemt (2007) een onderzoek van Mitchell, Russo en Pennington (1989) waarin mensen zo’n 30% meer oorzaken bedachten als ze zich voorstelden dat het al gebeurd was. Pas daarna het plan aan op de oorzaken.',
+            'Als buitenstaander ben je niet de baas, maar je bepaalt mee het overleg. Maak onenigheid veilig: “Wat zou hier misgaan?” “Wie ziet het anders?” Doe een rondje en laat de stilste mensen eerst praten.\n\nEen premortem helpt: “Het is drie maanden later en dit is mislukt. Hoe kan dat?” Gary Klein, die de methode bedacht, noemt (2007) een onderzoek van Mitchell, Russo en Pennington (1989) waarin mensen zo’n 30% meer oorzaken bedachten als ze zich voorstelden dat het al gebeurd was. Pas daarna het plan aan op de oorzaken.',
           ],
           why: [
-            'Je hebt als buitenstaander geen gezag, maar je bepaalt hoe het overleg loopt. Stille mensen laten beginnen voorkomt dat zij zich aan de luidere stemmen aanpassen. Een pre-mortem maakt kritiek veilig omdat het om een denkbeeldige mislukking gaat.',
+            'Je hebt als buitenstaander geen gezag, maar je bepaalt hoe het overleg loopt. Stille mensen laten beginnen voorkomt dat zij zich aan de luidere stemmen aanpassen. Een premortem maakt kritiek veilig omdat het om een denkbeeldige mislukking gaat.',
           ],
           simpler: [
             'Denk aan een voorzitter van een verenigingsvergadering die vraagt: “Wie ziet het anders?” en het woord geeft aan wie nog niets zei. Zo hoort de zaal ook de stille stemmen, niet alleen de luide.',
@@ -3679,7 +3679,7 @@ export default {
             kind: 'faded',
             text: 'Een projectteam bij een machinebouwer: de teamleider onderhoud, de teamleider productie, twee operators, een planner en een kwaliteitsengineer. De overleggen zijn gezellig en er worden acties afgesproken, maar 60% is bij het volgende overleg niet gedaan.\n\nDe operators zeggen bijna nooit iets. Na afloop klaagt de teamleider productie bij jou over onderhoud.',
             ask: 'Wat zou jij nu doen?',
-            reveal: 'Dit is kunstmatige harmonie zonder commitment, met daaronder weinig vertrouwen tussen productie en onderhoud.\n\nVolgend overleg: doe een rondje dat begint bij de operators, en houd een pre-mortem op de belangrijkste actie. Sluit elke actie af met een eigenaar en een datum, en vraag iedereen bij naam of hij ermee kan leven.\n\nPraat daarna één-op-één met de teamleider productie: “Je hebt me dit nu drie keer verteld. Ben je bereid het hem zelf te zeggen, met mij erbij?” Blijkt het een dieper conflict tussen de twee leidinggevenden, breng het dan bij de sponsor.',
+            reveal: 'Dit is kunstmatige harmonie zonder commitment, met daaronder weinig vertrouwen tussen productie en onderhoud.\n\nVolgend overleg: doe een rondje dat begint bij de operators, en houd een premortem op de belangrijkste actie. Sluit elke actie af met een eigenaar en een datum, en vraag iedereen bij naam of hij ermee kan leven.\n\nPraat daarna één-op-één met de teamleider productie: “Je hebt me dit nu drie keer verteld. Ben je bereid het hem zelf te zeggen, met mij erbij?” Blijkt het een dieper conflict tussen de twee leidinggevenden, breng het dan bij de sponsor.',
           },
           ask: [
             'r7',
@@ -3723,7 +3723,7 @@ export default {
           why: 'Als de senioren al gesproken hebben, gaan anderen meestal mee; eerst mogen geeft ze ruimte.',
         },
         {
-          q: 'Voor de start van een groot verbeterproject wil je weten wat het team dwarszit. Wat doet een pre-mortem?',
+          q: 'Voor de start van een groot verbeterproject wil je weten wat het team dwarszit. Wat doet een premortem?',
           options: [
             'Twijfels boven tafel halen door je voor te stellen dat het plan al mislukt is',
             'Een project evalueren nadat het is afgerond, om te zien wat er misging en waarom',
@@ -3769,7 +3769,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Zet een pre-mortem in de goede volgorde.',
+          q: 'Zet een premortem in de goede volgorde.',
           items: [
             'Stel je voor dat het project over maanden mislukt is',
             'Vraag iedereen waarom het mislukte',
@@ -3850,7 +3850,7 @@ export default {
           def: 'Een team dat openlijke onenigheid vermijdt, zodat het conflict naar de gang verhuist (Lencioni).',
         },
         {
-          term: 'Pre-mortem',
+          term: 'Premortem',
           def: 'Je voorstellen dat het plan mislukt is en vragen waarom, voordat je begint (Klein).',
         },
       ],

@@ -252,7 +252,7 @@ export default {
       options: ['Zeggen dat drie weken kan als voorgenomen besluit en de OR deze week informeel bijpraten', 'Het MT-besluit nemen en de OR achteraf informeren zodat hij het kan uitleggen', 'De ploegleiders eerst overtuigen, zodat er draagvlak is, en de OR pas na de uitrol betrekken', 'Het MT-besluit uitstellen tot de OR formeel heeft ingestemd, ook als dat maanden duurt'],
       answer: 'Zeggen dat drie weken kan als voorgenomen besluit en de OR deze week informeel bijpraten',
       close: 'Het MT-besluit uitstellen tot de OR formeel heeft ingestemd, ook als dat maanden duurt',
-      why: 'Het MT neemt een voorgenomen besluit; de OR wordt vooraf bijgepraat, zodat hij meedenkt in plaats van achteraf blokkeert. Uitstellen tot de formele instemming is ook verdedigbaar en wint als de OR al openlijk tegen is en doorzetten meer kost dan wachten; een paar weken nu voorkomt maanden vertraging later.',
+      why: 'Het MT neemt een voorgenomen besluit; definitief wordt het pas als de OR instemt. Praat je hem vooraf bij, dan denkt hij mee in plaats van achteraf te blokkeren. Eerst op de formele instemming wachten is ook verdedigbaar en wint als de OR al openlijk tegen is en doorzetten meer kost dan wachten.',
     },
     {
       id: 'b22',

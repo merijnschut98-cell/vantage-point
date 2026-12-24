@@ -33,9 +33,9 @@ export default {
     },
     advisor: {
       1: L(
-        ['Opmerkingen van een klant herkennen als geloofwaardigheid, betrouwbaarheid, intimiteit of zelfgerichtheid, en zien dat zelfgerichtheid als deler de rest wegdrukt.'],
+        ['Opmerkingen van een klant herkennen als geloofwaardigheid, betrouwbaarheid, nabijheid of eigenbelang, en zien dat eigenbelang als deler de rest wegdrukt.'],
         ['Recognise a client’s remarks as credibility, reliability, intimacy or self-orientation, and see that self-orientation as the divisor pushes the rest down.'],
-        ['Zelfgerichtheid zien als een extra deel dat erbij komt', 'Denken dat sterke analyse de rest compenseert', 'Een onthulde twijfel zien als bewijs van geloofwaardigheid'],
+        ['Eigenbelang zien als een extra deel dat erbij komt', 'Denken dat sterke analyse de rest compenseert', 'Een onthulde twijfel zien als bewijs van geloofwaardigheid'],
         ['Seeing self-orientation as one more part that is added', 'Thinking that strong analysis makes up for the rest', 'Seeing a shared doubt as proof of credibility'],
       ),
       2: L(
@@ -45,8 +45,8 @@ export default {
         ['Always choosing the collaborative role, even in a crisis', 'Presenting a diagnosis as process consulting', 'Seeing sending a benchmark as letting the client see for himself'],
       ),
       3: L(
-        ['Meegaandheid en andere vormen van weerstand herkennen, ze onderscheiden van een echt bezwaar dat verdwijnt als je het beantwoordt, en neutraal benoemen wat je ziet.'],
-        ['Recognise compliance and other forms of resistance, tell them from a genuine objection that goes away when you answer it, and name neutrally what you see.'],
+        ['Jaknikken en andere vormen van weerstand herkennen, ze onderscheiden van een echt bezwaar dat verdwijnt als je het beantwoordt, en neutraal benoemen wat je ziet.'],
+        ['Recognise nodding along and other forms of resistance, tell them from a genuine objection that goes away when you answer it, and name neutrally what you see.'],
         ['Een herinnering of meer data als aanpak van weerstand', 'Een hoger niveau erbij halen om druk te zetten', 'Elk bezwaar zien als weerstand, ook als het een controleerbaar feit is'],
         ['A reminder or more data as the way to handle resistance', 'Bringing in a higher level to apply pressure', 'Seeing every objection as resistance, even a checkable fact'],
       ),

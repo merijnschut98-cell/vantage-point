@@ -396,10 +396,10 @@ export default {
       source: { lesson: 'pm.lead.teams', quote: 'Stilte is geen ja, dus vraag de stille mensen bij naam.' },
       kind: 'best',
       q: 'Aan het eind van het overleg bij een machinebouwer knikt iedereen bij het nieuwe besluit. De planner heeft niets gezegd. Wat is de beste volgende stap?',
-      options: ['De planner bij naam vragen of hij ermee kan leven; wie wat wanneer doet vastleggen', 'Het besluit laten staan, want stilte betekent dat de planner er geen moeite mee heeft', 'Een pre-mortem houden: stel dat dit over drie maanden mislukt is, hoe kan dat dan?', 'Het besluit na afloop onder vier ogen aan de sponsor voorleggen, buiten de groep om'],
+      options: ['De planner bij naam vragen of hij ermee kan leven; wie wat wanneer doet vastleggen', 'Het besluit laten staan, want stilte betekent dat de planner er geen moeite mee heeft', 'Een premortem houden: stel dat dit over drie maanden mislukt is, hoe kan dat dan?', 'Het besluit na afloop onder vier ogen aan de sponsor voorleggen, buiten de groep om'],
       answer: 'De planner bij naam vragen of hij ermee kan leven; wie wat wanneer doet vastleggen',
-      close: 'Een pre-mortem houden: stel dat dit over drie maanden mislukt is, hoe kan dat dan?',
-      why: 'Stilte is geen ja: je vraagt de stille mensen bij naam en legt wie, wat en wanneer vast. Een pre-mortem is ook goed en wint als het besluit groot is en de twijfels nog niet zijn uitgesproken. Stilte als instemming lezen werkt niet, en de sponsor erbij halen is voor een dieper conflict.',
+      close: 'Een premortem houden: stel dat dit over drie maanden mislukt is, hoe kan dat dan?',
+      why: 'Stilte is geen ja: je vraagt de stille mensen bij naam en legt wie, wat en wanneer vast. Een premortem is ook goed en wint als het besluit groot is en de twijfels nog niet zijn uitgesproken. Stilte als instemming lezen werkt niet, en de sponsor erbij halen is voor een dieper conflict.',
     },
     {
       id: 'b38',

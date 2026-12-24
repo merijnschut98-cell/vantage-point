@@ -382,13 +382,13 @@ export default {
           q: 'Je neemt op dinsdag een lopend project over. Welke dingen horen bij de eerste twee dagen? Kies alle juiste antwoorden.',
           options: [
             'Een nieuw plan schrijven dat van jou is',
-            'Lezen wat er ligt en met het team praten',
+            'De sponsor spreken en lezen wat er ligt',
             'Een kick-off houden waarin het team opnieuw toezegt',
             'Eerst begrijpen wat je voorganger heeft beloofd',
             'Goede afspraken laten staan tot je ze kent',
           ],
           answers: [
-            'Lezen wat er ligt en met het team praten',
+            'De sponsor spreken en lezen wat er ligt',
             'Eerst begrijpen wat je voorganger heeft beloofd',
             'Goede afspraken laten staan tot je ze kent',
           ],
@@ -406,7 +406,7 @@ export default {
       situation: {
         scene: 'Je zit bij een maakbedrijf. De vorige projectleider is vertrokken en de directeur zegt: “Pak het morgen op, we hebben geen tijd te verliezen.” Jij wilt eerst twee dagen om te lezen en te praten.',
         ask: 'Hoe vraag je die twee dagen?',
-        model: '“Ik begin morgen en doe de eerste twee dagen vijf dingen: u spreken, de stukken lezen, het team horen, de status meten en terugkoppelen. Daarna weet ik waar we echt staan en waar ik de meeste vaart kan maken. Vrijdag krijgt u drie bevindingen en één voorstel.”',
+        model: '“Ik begin morgen. De eerste twee dagen gaan over begrijpen: op dag één spreek ik u, op dag twee lees ik de opdracht, het plan en de laatste rapporten. Daarna hoor ik het team en meet ik de status in getallen. Op dag vijf krijgt u drie bevindingen en één voorstel.”',
         rubric: [
           'Zegt toe morgen te starten',
           'Maakt van de twee dagen een concreet programma',
@@ -417,7 +417,7 @@ export default {
             '“Het team heeft al last van onrust. Als je gaat vragen stellen, wordt het alleen erger.”',
             '“Het plan ligt er, je hoeft het alleen uit te voeren.”',
           ],
-          model: '“Juist daarom wil ik luisteren: wat mensen niet weten, maakt ze onrustig. Ik houd de gesprekken kort en zeg dat ik het plan niet omgooi maar begrijp. Als het plan klopt, merkt u dat vrijdag en voer ik het uit. Als er een gat zit, weten we dat nu en niet over drie maanden.”',
+          model: '“Juist daarom wil ik luisteren: wat mensen niet weten, maakt ze onrustig. Ik houd de gesprekken kort en zeg dat ik het plan niet omgooi maar begrijp. Als het plan klopt, hoort u dat op dag vijf en voer ik het uit. Als er een gat zit, weten we dat nu en niet over drie maanden.”',
           rubric: [
             'Erkent de onrust in het team',
             'Maakt duidelijk dat het om begrijpen gaat, niet om omgooien',
@@ -899,7 +899,7 @@ export default {
           id: 'predagile',
           title: 'Voorspellend en agile',
           teach: [
-            'Voorspellend (predictive): eerst plannen, dan uitvoeren en afwijkingen beheren. Je ontwerpt een nieuw orderproces, bouwt het en voert het in; na ongeveer zes maanden is het klaar. Hier horen waterfall (fasen in vaste volgorde), PRINCE2 (een methode met fasen, thema’s en rollen) en stage-gate (een besluitpoort na elke fase) bij.',
+            'Voorspellend (predictive): eerst plannen, dan uitvoeren en afwijkingen beheren. Je ontwerpt een nieuw orderproces, bouwt het en voert het in; na ongeveer zes maanden is het klaar. Hier horen waterfall (fasen in vaste volgorde), PRINCE2 (een methode met fasen, practices en rollen) en stage-gate (een besluitpoort na elke fase) bij.',
             'Agile: korte rondes met elke keer iets werkends. In rondes van twee weken test je met één team een nieuwe wekelijkse afsluittijd, kijkt wat er gebeurt en past aan. Hier horen Scrum (werken in sprints, korte rondes), Kanban (werk op een bord, met een grens aan wat tegelijk loopt) en SAFe (agile voor veel teams samen) bij.',
           ],
           why: [
@@ -953,7 +953,7 @@ export default {
           id: 'framework',
           title: 'Raamwerk, methode en certificaat',
           teach: [
-            'De PMBOK Guide van PMI en de ICB van IPMA zijn geen methode maar een kennisraamwerk (body of knowledge): ze beschrijven wat een projectmanager moet weten en kunnen. PMI en IPMA zijn organisaties van projectmanagers. PRINCE2 is wel een methode, met thema’s, fasen en rollen.',
+            'De PMBOK Guide van PMI en de ICB van IPMA zijn geen methode maar een kennisraamwerk (body of knowledge): ze beschrijven wat een projectmanager moet weten en kunnen. PMI en IPMA zijn organisaties van projectmanagers. PRINCE2 is wel een methode, met fasen, rollen en practices: vaste onderwerpen zoals risico en kwaliteit. Vroeger heetten die thema’s, en zo hoor je ze nog vaak.',
             'Een certificaat (certificate) bewijst dat iemand een examen haalde, niet hoe een project werkt. Vraag door: welke onderdelen gebruiken jullie echt? Ook de nieuwste PRINCE2 sluit aan op Agile, Lean en ITIL (een beheermethode voor IT-diensten), schrijft PeopleCert, de beheerder van PRINCE2.',
           ],
           why: [
@@ -984,10 +984,10 @@ export default {
           options: [
             'Een kennisraamwerk van PMI met prestatiedomeinen',
             'Een agile raamwerk voor kleine teams die in sprints werken',
-            'Een methode met thema’s, fasen en rollen',
+            'Een methode met practices, fasen en rollen',
             'Een certificaat dat projectleiders na een examen krijgen',
           ],
-          answer: 'Een methode met thema’s, fasen en rollen',
+          answer: 'Een methode met practices, fasen en rollen',
           why: 'PRINCE2 schrijft een manier van werken voor; de PMBOK Guide beschrijft kennis. Het is geen agile raamwerk en geen certificaat, ook al is er een examen aan verbonden.',
         },
         {
@@ -1133,7 +1133,7 @@ export default {
           id: 'define',
           title: 'Definiëren en meten',
           teach: [
-            'DMAIC is een projectstructuur met vijf fasen. Definiëren: je schrijft een projectdefinitie (Six Sigma project charter): het probleem, het doel in getallen, de scope (wat wel en niet bij het project hoort), het team en de datum. Bij de offerte: 80% binnen 3 werkdagen, in plaats van “sneller”.',
+            'DMAIC is een projectstructuur met vijf fasen. Definiëren: je schrijft een projectopdracht (project charter): het probleem, het doel in getallen, de scope (wat wel en niet bij het project hoort), het team en de datum. Bij de offerte: 80% binnen 3 werkdagen, in plaats van “sneller”.',
             'Meten: je maakt een nulmeting (baseline) van de huidige prestatie, met een vaste definitie, een vaste bron en een vaste periode. Bij de offerte: 40 offertes over vier weken, gemiddeld 6,0 werkdagen. Resultaat van deze twee fasen: één getal waar iedereen het over eens is, en een doel dat je later kunt controleren.',
           ],
           why: [
@@ -1313,7 +1313,7 @@ export default {
       sayIt: 'Leg in 60 seconden uit wat elke DMAIC-fase oplevert en waarom je niet meteen aan een oplossing begint.',
       terms: [
         {
-          term: 'Projectdefinitie',
+          term: 'Projectopdracht',
           def: 'De korte afspraak aan het begin van DMAIC over probleem, doel in getallen, scope, team en datum.',
         },
         {

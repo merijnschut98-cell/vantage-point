@@ -163,7 +163,7 @@ export default {
       id: 'b10',
       topic: 'offer',
       level: 4,
-      source: { lesson: 'pm.consult.bid', quote: 'Werken tegen uurtarief met een maximum waarboven je stopt of opnieuw afspreekt.' },
+      source: { lesson: 'pm.consult.bid', quote: 'Werken tegen dagtarief met een maximum waarboven je stopt of opnieuw afspreekt.' },
       kind: 'best',
       q: 'Een ziekenhuislaboratorium wil een studie naar zijn digitale pathologieproces. Niemand kan zeggen of het 20 of 55 dagen kost, maar de financieel directeur eist een budgetplafond. Welke contractvorm is het beste?',
       options: [
@@ -186,10 +186,10 @@ export default {
       pairs: [
         [ '“De drie interviews die je deze week beloofde zijn gedaan, en ik kreeg de notities aan het eind van elke dag, zoals je zei.”', 'Betrouwbaarheid' ],
         [ '“Je legde uit waarom de prognose elke december afwijkt, en je antwoorden hielden stand toen mijn controller doorvroeg.”', 'Geloofwaardigheid' ],
-        [ '“Mag ik je iets vragen wat ik mijn eigen team niet durf te vragen: denk je dat ik de juiste persoon ben om dit te leiden?”', 'Intimiteit' ],
-        [ '“Toen ik op een gat in je analyse wees, besteedde je het overleg aan bewijzen dat je het zelf al had gezien.”', 'Zelfgerichtheid' ]
+        [ '“Mag ik je iets vragen wat ik mijn eigen team niet durf te vragen: denk je dat ik de juiste persoon ben om dit te leiden?”', 'Nabijheid' ],
+        [ '“Toen ik op een gat in je analyse wees, besteedde je het overleg aan bewijzen dat je het zelf al had gezien.”', 'Eigenbelang' ]
       ],
-      why: 'Notities leveren op het moment dat je zei ze te leveren is betrouwbaarheid. Een prognose zo uitleggen dat ze de vragen van de controller doorstaat is geloofwaardigheid. Een manager die je iets vraagt wat ze haar eigen team niet vraagt, laat intimiteit zien: ze voelt zich veilig bij je. Je eigen straatje verdedigen in plaats van luisteren is zelfgerichtheid, de deler die de rest omlaag haalt.'
+      why: 'Notities leveren op het moment dat je zei ze te leveren is betrouwbaarheid. Een prognose zo uitleggen dat ze de vragen van de controller doorstaat is geloofwaardigheid. Een manager die je iets vraagt wat ze haar eigen team niet vraagt, laat nabijheid zien: ze voelt zich veilig bij je. Je eigen straatje verdedigen in plaats van luisteren is eigenbelang, de deler die de rest omlaag haalt.'
     },
     {
       id: 'b12',
@@ -197,14 +197,14 @@ export default {
       level: 1,
       source: {
         lesson: 'pm.consult.trust',
-        quote: 'Vertrouwen is geloofwaardigheid plus betrouwbaarheid plus intimiteit, gedeeld door zelfgerichtheid'
+        quote: 'Vertrouwen is geloofwaardigheid plus betrouwbaarheid plus nabijheid, gedeeld door eigenbelang'
       },
       kind: 'gap',
       q: 'Vul het ontbrekende getal in.',
-      text: 'In de vertrouwensformule scoort een adviseur 5 op geloofwaardigheid, 4 op betrouwbaarheid en 3 op intimiteit. Als haar zelfgerichtheid verdubbelt van 2 naar 4, zakt haar vertrouwensscore van 6 naar ___ .',
+      text: 'In de vertrouwensformule scoort een adviseur 5 op geloofwaardigheid, 4 op betrouwbaarheid en 3 op nabijheid. Als haar eigenbelang verdubbelt van 2 naar 4, zakt haar vertrouwensscore van 6 naar ___ .',
       accept: [ '3' ],
       choices: [ '3', '4', '6', '8' ],
-      why: '(5 + 4 + 3) / 2 = 6, en (5 + 4 + 3) / 4 = 3. Zelfgerichtheid is de deler, dus verdubbelt ze, dan halveert het vertrouwen, hoe sterk de andere drie scores ook zijn. De scores zijn slechts schattingen, maar de rekensom laat zien waarom zelfgerichtheid de rest kan wegstrepen.'
+      why: '(5 + 4 + 3) / 2 = 6, en (5 + 4 + 3) / 4 = 3. Eigenbelang is de deler, dus verdubbelt het, dan halveert het vertrouwen, hoe sterk de andere drie scores ook zijn. De scores zijn slechts schattingen, maar de rekensom laat zien waarom eigenbelang de rest kan wegstrepen.'
     },
     {
       id: 'b13',
@@ -275,7 +275,7 @@ export default {
       ],
       answer: 'Een kort gesprek onder vier ogen vragen en zeggen: “We waren het eens, maar ik zie nog geen verandering. Wat maakt het moeilijk om te beginnen?”',
       close: 'Haar een schriftelijke herinnering sturen met de actielijst, de eigenaren en de deadlines die in het overleg zijn afgesproken, met haar assistent in kopie',
-      why: 'Overal mee instemmen en dan niets veranderen is meegaandheid, een vorm van weerstand die op steun lijkt. Meer logica of meer druk maakt het meestal erger. Benoem in neutrale woorden wat je ziet, vraag wat het starten moeilijk maakt, en laat haar dan antwoorden.'
+      why: 'Overal mee instemmen en dan niets veranderen is jaknikken, een vorm van weerstand die op steun lijkt. Meer logica of meer druk maakt het meestal erger. Benoem in neutrale woorden wat je ziet, vraag wat het starten moeilijk maakt, en laat haar dan antwoorden.'
     },
     {
       id: 'b17',

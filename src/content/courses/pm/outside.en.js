@@ -791,7 +791,7 @@ export default {
           "id": "accountable",
           "title": "Accountable and the RACI",
           "teach": [
-            "Accountable means you answer for the result, whoever does the work. In a RACI chart, a table of who is Responsible (does it), Accountable (answers for it), Consulted (asked before) and Informed (told after), each task has exactly one A.\n\nThe experts are often R. The A for the overall result, the plan and the risk picture stays with you and the sponsor. You delegate tasks, not accountability."
+            "Whoever is accountable answers for the result, whoever does the work. In a RACI chart, a table of who is Responsible (does it), Accountable (answers for it), Consulted (asked before) and Informed (told after), each task has exactly one A.\n\nThe experts are often R. The A for the project’s result lies with the sponsor; the A for the plan and the risk picture with you. You delegate tasks, not accountability."
           ],
           "why": [
             "Someone must answer for the result, or everybody can point at someone else when it fails. One A per task makes that visible, while experts can still do the work as R."
@@ -893,7 +893,7 @@ export default {
             "The risks then get managed against the supplier’s goals"
           ],
           "answer": "The risks then get managed against the supplier’s goals",
-          "why": "The supplier’s goal, such as finishing on budget, isn’t always the client’s goal. And you stay accountable: you delegate tasks, not answering for the result."
+          "why": "The supplier’s goal, such as finishing on budget, isn’t always the client’s goal. And you stay accountable for the risk picture: you delegate tasks, not answering for it."
         },
         {
           "q": "An expert says: “We’ll skip that test, it’s technical.” What is the better reading?",

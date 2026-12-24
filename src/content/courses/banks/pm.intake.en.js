@@ -252,7 +252,7 @@ export default {
       options: ['Say three weeks works as an intended decision and brief the works council informally this week', 'Take the MT decision and inform the works council afterwards so it can explain it', 'Convince the shift leads first so there is support, and involve the works council after the roll-out', 'Postpone the MT decision until the works council has given formal consent, even if that takes months'],
       answer: 'Say three weeks works as an intended decision and brief the works council informally this week',
       close: 'Postpone the MT decision until the works council has given formal consent, even if that takes months',
-      why: 'The MT takes an intended decision; the works council is briefed beforehand so it thinks along instead of blocking afterwards. Postponing until the formal consent is also defensible and wins when the council is already openly opposed and pushing on costs more than waiting; a few weeks now prevent months of delay later.',
+      why: 'The MT takes an intended decision; it only becomes final when the works council consents. Brief the council beforehand and it thinks along instead of blocking afterwards. Waiting for the formal consent first is also defensible and wins when the council is already openly opposed and pushing on costs more than waiting.',
     },
     {
       id: 'b22',
