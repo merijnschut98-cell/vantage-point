@@ -316,8 +316,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Week 6 at a cable manufacturer, in a project to shorten changeover time. It feels slow. You gather facts first.\n\nPaper: in three weeks 30 actions were committed and 18 are done, a PPC of 60%. Of the 12 open actions, 9 belong to the two shift leads of the night shift. On the decision log, “extra changeover cart” has been open for four weeks.\n\nGemba, for the changeover project: at 23:00 you stand at line 4. The night shift does not know the new changeover sequence; the board hangs in the day shift’s area.\n\nConversations: a shift lead says: “We were never invited.”\n\nConclusion: not a capacity problem, but a communication gap with the night shift, plus one decision that sits with the sponsor. You invite the night shift and put the extra changeover cart on the steering group agenda.",
-            "split": "Gemba, for the changeover"
+            "text": "Week 6 at a cable manufacturer, in a project to shorten changeover time. It feels slow. You gather facts first.\n\nPaper: in three weeks 30 actions were committed and 18 are done, a PPC of 60%. Of the 12 open actions, 9 belong to the two shift leads of the night shift. On the decision log, “extra changeover cart” has been open for four weeks.\n\nThen the gemba at the cable plant: at 23:00 you stand at line 4. The night shift does not know the new changeover sequence; the board hangs in the day shift’s area.\n\nConversations: a shift lead says: “We were never invited.”\n\nConclusion: not a capacity problem, but a communication gap with the night shift, plus one decision that sits with the sponsor. You invite the night shift and put the extra changeover cart on the steering group agenda.",
+            "split": "Then the gemba"
           },
           "ask": [
             "r2",
@@ -3791,7 +3791,7 @@ export default {
             "kind": "faded",
             "text": "Week 11 of 16 at a food plant, just after a reset conversation. The sponsor chose: aim for 68% OEE with the current team, same end date. Six weeks are left; the team has about 50 working days available in total.\n\nThe list has twelve actions, estimated at 70 days together, including: quick changeover (SMED) on the two busiest lines, a breakdown analysis, a new dashboard, training for all shifts and an app for the stop logs. The production manager also wants a second pilot on line 5. Everyone calls everything “essential”.",
             "ask": "What would you do now?",
-            "reveal": "Make a six-week recovery plan. With the production manager and team, sort the twelve actions with MoSCoW. Must haves may take about 60% of the 50 days: some 30. That is probably SMED on the two busiest lines and the breakdown analysis, as they do most for OEE. Training for the shifts on those lines is a should; dashboard and app are coulds; the line 5 pilot is a won’t, for after the project.\n\nSet a weekly milestone with evidence, such as “line 2: three changeovers under 40 minutes”, and a twenty-minute Friday check with the sponsor. Agree a check-in point: if OEE is not above 66% in week 14, we discuss stopping and handing over."
+            "reveal": "Make a six-week recovery plan. With the production manager and the team, sort the twelve actions with MoSCoW. Must haves may take about 60% of the 50 days: some 30 days. That is probably SMED on the two busiest lines and the breakdown analysis, as they do most for OEE. Training for the shifts on those lines is a should; the dashboard and the app are coulds; the line 5 pilot is a won’t, for after the project.\n\nSet a weekly milestone with evidence, such as “line 2: three changeovers under 40 minutes”, and a twenty-minute Friday check with the sponsor. Agree a check-in point: if OEE is not above 66% in week 14, we discuss stopping and handing over."
           },
           "ask": [
             "r2",

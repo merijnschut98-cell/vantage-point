@@ -309,8 +309,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "At a plastics processor, a factory that injection-moulds trays, you measure scrap for 12 weeks: 6.8 · 5.9 · 7.4 · 6.1 · 5.2 · 6.6 · 5.7 · 7.9 · 6.0 · 5.4 · 6.9 · 5.8%. Sorted, 6.0 and 6.1 sit in the middle, so the median is 6.05%.\n\nAfter the new set-up card for mould changes: 5.1 · 4.8 · 5.5 · 4.2 · 4.9 · 5.0 · 4.6%. Seven points in a row under the median: a shift. Not a trend, because the points go up and down.\n\nIn your closing report you write: “Since the set-up card, scrap has been under the old median of 6.05% in all seven weeks; median now 4.9%.” No claim on one week, but a pattern that rarely happens by chance.",
-            "split": "After the new set-up card"
+            "text": "At a plastics processor, a factory that injection-moulds trays, you measure scrap for 12 weeks: 6.8 · 5.9 · 7.4 · 6.1 · 5.2 · 6.6 · 5.7 · 7.9 · 6.0 · 5.4 · 6.9 · 5.8%. Sorted, 6.0 and 6.1 sit in the middle, so the median is 6.05%.\n\nScrap after the new set-up card for mould changes: 5.1 · 4.8 · 5.5 · 4.2 · 4.9 · 5.0 · 4.6%. Seven points in a row under the median: a shift. Not a trend, because the points go up and down.\n\nIn your closing report you write: “Since the set-up card, scrap has been under the old median of 6.05% in all seven weeks; median now 4.9%.” No claim on one week, but a pattern that rarely happens by chance.",
+            "split": "Scrap after the new set-up card"
           },
           "ask": [
             "r1",
@@ -1193,8 +1193,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "At a cable manufacturer, the charter said: on-time delivery (the share of orders shipped on the promised date) at least 90% for eight weeks; a weekly planning meeting run by the planning manager; the capacity model, a spreadsheet of hours needed versus hours available, documented and explained to both planners.\n\nIn the closing meeting you show one page: on-time delivery 91 to 94% for nine weeks (met), planning manager chairs since week 7 (met), model documented but not yet explained to the second planner (partly met).\n\nAfter your one page, the sponsor asks about a link to the sales forecast, which was never in scope. You say: “Good idea; I’d put it on the open points list for IT.” Open points: train second planner (planning manager, 15 May), sales forecast link (IT lead, to assess by June). They sign.",
-            "split": "After your one page"
+            "text": "At a cable manufacturer, the charter said: on-time delivery (the share of orders shipped on the promised date) at least 90% for eight weeks; a weekly planning meeting run by the planning manager; the capacity model, a spreadsheet of hours needed versus hours available, documented and explained to both planners.\n\nIn the closing meeting you show one page: on-time delivery 91 to 94% for nine weeks (met), planning manager chairs since week 7 (met), model documented but not yet explained to the second planner (partly met).\n\nAt the end of that meeting, the sponsor asks about a link to the sales forecast, which was never in scope. You say: “Good idea; I’d put it on the open points list for IT.” Open points: train second planner (planning manager, 15 May), sales forecast link (IT lead, to assess by June). They sign.",
+            "split": "At the end of that meeting"
           },
           "pictures": [
             {

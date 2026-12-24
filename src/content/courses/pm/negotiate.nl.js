@@ -293,7 +293,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Een onderdelenfabrikant koopt gecoate beugels bij één leverancier, en die kondigt een prijsverhoging van 12% aan. Een tweede leverancier heeft een prijs geoffreerd van 4% boven de huidige, maar heeft 10 weken nodig om de onderdelen te kwalificeren. Zelf coaten kan niet.\n\nStap voor stap: Je BATNA is overstappen naar de tweede leverancier na 10 weken kwalificatie. Die van hen is jouw volume kwijtraken.\n\nStart de kwalificatie van de tweede leverancier nu al: dat verbetert je alternatief, hoe het ook loopt. Onderhandel dan: vraag wat achter de 12% zit (energie, grondstof?) en stel bijvoorbeeld 4% nu voor, met een indexclausule (index clause): een regel in het contract die een deel van de prijs laat meebewegen met een gepubliceerde energieprijsindex. Je ondergrens ligt rond de 4% van de tweede leverancier plus de kosten van het kwalificeren.",
+            "text": "Een onderdelenfabrikant koopt gecoate beugels bij één leverancier, en die kondigt een prijsverhoging van 12% aan. Een tweede leverancier heeft een prijs geoffreerd van 4% boven de huidige, maar heeft 10 weken nodig om de onderdelen te kwalificeren. Zelf coaten kan niet.\n\nStap voor stap: Je BATNA is overstappen naar de tweede leverancier na 10 weken kwalificatie. Die van hen is jouw volume kwijtraken.\n\nStart de kwalificatie van de tweede leverancier nu al: dat verbetert je alternatief, hoe het ook loopt. Onderhandel dan met je huidige leverancier: vraag wat achter de 12% zit (energie, grondstof?) en stel bijvoorbeeld 4% nu voor, met een indexclausule (index clause): een regel in het contract die een deel van de prijs laat meebewegen met een gepubliceerde energieprijsindex. Je ondergrens ligt rond de 4% van de tweede leverancier plus de kosten van het kwalificeren.",
             "split": "Start de kwalificatie van"
           },
           "ask": [
@@ -1200,7 +1200,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Een klant wil je diagnose van 20 dagen terug naar 15. Onder 16,5 dag wordt het werk te dun, dus dat is je ondergrens. Je plant drie stappen, elk voorwaardelijk en elk kleiner.\n\nStap 1: “Als we de data op dag één hebben, kan ik 18,5 doen.” 1,5 dag, gekocht met iets wat tijd bespaart.\n\nStap 2, na hun volgende duw: “Als jullie planner bij de twee workshops is, 17,5.” Eén dag, weer gekocht.\n\nStap 3, de laatste: “Als we het tweede locatiebezoek laten vallen, 17, en verder kan ik niet.” Een halve dag, en je zegt dat dit het eind is.\n\nJe eindigt een halve dag boven je ondergrens, en elke stap maakte de kortere klus mogelijk."
+            "text": "Een klant wil dat je diagnose van 20 dagen teruggaat naar 15. Onder 16,5 dag wordt het werk te dun, dus dat is je ondergrens. Je plant drie stappen, elk voorwaardelijk en elk kleiner.\n\nStap 1: “Als we de data op dag één hebben, kan ik 18,5 doen.” 1,5 dag, gekocht met iets wat tijd bespaart.\n\nStap 2, na hun volgende duw: “Als jullie planner bij de twee workshops is, 17,5.” Eén dag, weer gekocht.\n\nStap 3, de laatste: “Als we het tweede locatiebezoek laten vallen, 17, en verder kan ik niet.” Een halve dag, en je zegt dat dit het eind is.\n\nJe eindigt een halve dag boven je ondergrens, en elke stap maakte de kortere klus mogelijk."
           },
           "ask": [
             "r1",

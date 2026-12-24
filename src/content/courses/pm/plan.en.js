@@ -681,7 +681,7 @@ export default {
           ],
           answer: 'The quality criteria: what the team lead checks',
           close: 'The purpose of the product: why we train them',
-          why: 'A large part of a product description is about quality: without a criterion nobody knows when it is done, and here you answer “who says this is good, and how can they tell?”. The purpose is useful too and wins when nobody knows why it is needed; for trained work planners it is clear, the checkable end point is not.',
+          why: 'A large part of a product description is about quality: without a criterion nobody knows when it is done, and here you answer “who says this is good, and how can they tell?”. The purpose is useful too and wins when nobody knows why it is needed; for trained work planners that is clear, the checkable end point is not.',
         },
         {
           q: 'The pilot of a new packing method cannot start without a test report from an outside lab. Your team needs that report first, to set up the packing machine. The lab asks what date you need it by. What do you answer?',

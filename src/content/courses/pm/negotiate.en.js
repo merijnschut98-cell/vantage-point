@@ -293,7 +293,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "A parts manufacturer buys coated brackets from one supplier, who announces a price rise of 12%. A second supplier has quoted 4% above today’s price, but needs 10 weeks to qualify the parts. Coating in-house is not possible.\n\nStep by step: Your BATNA is switching to the second supplier after 10 weeks of qualification. Theirs is losing your volume.\n\nStart qualifying the second supplier now: it improves your alternative whatever happens. Then negotiate: ask what drives the 12% (energy, raw material?) and propose, say, 4% now with an index clause: a contract line that moves part of the price up or down with a published energy price index. Your walk-away point is near the second supplier’s 4% plus the cost of qualifying.",
+            "text": "A parts manufacturer buys coated brackets from one supplier, who announces a price rise of 12%. A second supplier has quoted 4% above today’s price, but needs 10 weeks to qualify the parts. Coating in-house is not possible.\n\nStep by step: Your BATNA is switching to the second supplier after 10 weeks of qualification. Theirs is losing your volume.\n\nStart qualifying the second supplier now: it improves your alternative whatever happens. Then negotiate with your current supplier: ask what drives the 12% (energy, raw material?) and propose, say, 4% now with an index clause: a contract line that moves part of the price up or down with a published energy price index. Your walk-away point is near the second supplier’s 4% plus the cost of qualifying.",
             "split": "Start qualifying the second"
           },
           "ask": [
@@ -1200,7 +1200,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "A client asks you to bring a 20-day diagnostic down to 15 days. Below 16.5 days the work gets too thin, so that’s your walk-away point. You plan three steps, each conditional and each smaller.\n\nStep 1: “If we can have the data on day one, I can do 18.5.” 1.5 days, bought with something that saves time.\n\nStep 2, after their next push: “If your planner joins the two workshops, 17.5.” One day, again bought.\n\nStep 3, last: “If we drop the second site visit, 17, and that’s as far as I can go.” Half a day, and you say it is the end.\n\nYou finish half a day above walk-away, and each step made the shorter job possible."
+            "text": "A client asks you to bring a 20-day diagnostic down to 15 days. Below 16.5 days the work gets too thin, so that’s your walk-away point. You plan three steps, each conditional and smaller.\n\nStep 1: “If we can have the data on day one, I can do 18.5.” 1.5 days, bought with something that saves time.\n\nStep 2, after their next push: “If your planner joins the two workshops, 17.5.” One day, again bought.\n\nStep 3, last: “If we drop the second site visit, 17, and that’s as far as I can go.” Half a day, and say it is the end.\n\nYou finish half a day above your walk-away point, and each step made the shorter job possible."
           },
           "ask": [
             "r1",

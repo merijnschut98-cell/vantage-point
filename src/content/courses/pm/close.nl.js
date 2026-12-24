@@ -309,8 +309,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Bij een kunststofverwerker, een fabriek die bakjes spuitgiet, mat je 12 weken de afkeur: 6,8 · 5,9 · 7,4 · 6,1 · 5,2 · 6,6 · 5,7 · 7,9 · 6,0 · 5,4 · 6,9 · 5,8%. Op volgorde gezet liggen 6,0 en 6,1 in het midden, dus de mediaan is 6,05%.\n\nNa de nieuwe instelkaart voor de matrijswissel: 5,1 · 4,8 · 5,5 · 4,2 · 4,9 · 5,0 · 4,6%. Zeven punten op rij onder de mediaan: een verschuiving. Geen trend, want de punten gaan op en neer.\n\nIn je eindrapport schrijf je: “Afkeur sinds de instelkaart in alle zeven weken onder de oude mediaan van 6,05%; mediaan nu 4,9%.” Geen claim op één week, wel een patroon dat bij toeval zelden voorkomt.",
-            "split": "Na de nieuwe instelkaart"
+            "text": "Bij een kunststofverwerker, een fabriek die bakjes spuitgiet, mat je 12 weken de afkeur: 6,8 · 5,9 · 7,4 · 6,1 · 5,2 · 6,6 · 5,7 · 7,9 · 6,0 · 5,4 · 6,9 · 5,8%. Op volgorde gezet liggen 6,0 en 6,1 in het midden, dus de mediaan is 6,05%.\n\nAfkeur na de nieuwe instelkaart voor de matrijswissel: 5,1 · 4,8 · 5,5 · 4,2 · 4,9 · 5,0 · 4,6%. Zeven punten op rij onder de mediaan: een verschuiving. Geen trend, want de punten gaan op en neer.\n\nIn je eindrapport schrijf je: “Afkeur sinds de instelkaart in alle zeven weken onder de oude mediaan van 6,05%; mediaan nu 4,9%.” Geen claim op één week, wel een patroon dat bij toeval zelden voorkomt.",
+            "split": "Afkeur na de nieuwe instelkaart"
           },
           "ask": [
             "r1",
@@ -1193,8 +1193,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Bij een kabelfabrikant stond in de projectopdracht: leverbetrouwbaarheid (het deel van de orders dat op de beloofde datum de deur uit gaat) minstens 90% gedurende acht weken; een wekelijks planningsoverleg geleid door de planningsmanager; het capaciteitsmodel, een rekenblad met benodigde tegenover beschikbare uren, gedocumenteerd en uitgelegd aan beide planners.\n\nIn het afsluitende overleg laat je één A4 zien: leverbetrouwbaarheid 91 tot 94% gedurende negen weken (gehaald), planningsmanager zit voor sinds week 7 (gehaald), model gedocumenteerd maar nog niet uitgelegd aan de tweede planner (deels gehaald).\n\nNa je A4 vraagt de sponsor naar een koppeling met de verkoopprognose, die nooit in scope was. Je zegt: “Goed idee; ik zou het op de openpuntenlijst voor IT zetten.” Open punten: tweede planner trainen (planningsmanager, 15 mei), koppeling verkoopprognose (IT-lead, beoordelen vóór juni). Hij tekent.",
-            "split": "Na je A4 vraagt"
+            "text": "Bij een kabelfabrikant stond in de projectopdracht: leverbetrouwbaarheid (het deel van de orders dat op de beloofde datum de deur uit gaat) minstens 90% gedurende acht weken; een wekelijks planningsoverleg geleid door de planningsmanager; het capaciteitsmodel, een rekenblad met benodigde tegenover beschikbare uren, gedocumenteerd en uitgelegd aan beide planners.\n\nIn het afsluitende overleg laat je één A4 zien: leverbetrouwbaarheid 91 tot 94% gedurende negen weken (gehaald), planningsmanager zit voor sinds week 7 (gehaald), model gedocumenteerd maar nog niet uitgelegd aan de tweede planner (deels gehaald).\n\nAan het eind van dat overleg vraagt de sponsor naar een koppeling met de verkoopprognose, die nooit in scope was. Je zegt: “Goed idee; ik zou het op de openpuntenlijst voor IT zetten.” Open punten: tweede planner trainen (planningsmanager, 15 mei), koppeling verkoopprognose (IT-lead, beoordelen vóór juni). Hij tekent.",
+            "split": "Aan het eind van dat overleg"
           },
           "pictures": [
             {
