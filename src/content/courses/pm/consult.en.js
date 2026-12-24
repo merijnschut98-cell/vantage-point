@@ -109,7 +109,7 @@ export default {
             'As long as possible, so the first phase covers the whole job',
           ],
           answer: 'Short and cheap, ending in a choice: go on or stop',
-          why: 'A short first phase with a go or no-go decision lowers the risk for both sides, and lets you price the rest on real data.',
+          why: 'The client doesn’t know you well yet and says yes more easily to something small. Meanwhile you see what his data and people are really like. After that you can estimate the rest better, and you can both stop without a fight if it doesn’t fit.',
         },
         {
           q: 'You write the first paragraph of a proposal for a grid operator with many cancelled jobs. Which opening fits best?',
@@ -137,7 +137,7 @@ export default {
             ['Baseline', 'That number today, measured before you start'],
             ['Go/no-go decision', 'The choice at the end of a phase'],
           ],
-          why: 'The sponsor pays and owns the project, the measure is the number that shows success, the baseline is that number today and the go/no-go is the choice at the end of a phase.',
+          why: 'Without these four, nobody knows later whether the project worked. If you don’t measure beforehand how things stand, you can’t show an improvement. And if there is no moment to stop and nobody who may decide, a project runs on, even if it delivers nothing.',
         },
       ],
       situation: {
@@ -309,7 +309,7 @@ export default {
             'A better atmosphere in the project and less pressure on your rate',
           ],
           answer: 'Something of value, such as a reference or less scope',
-          why: 'A traded discount keeps your price credible; a free one undermines it.',
+          why: 'If you ask for nothing back, the client thinks your price was too high at first, and he asks for a discount again next time. If you do less work or get a reference, your price still holds. A vague promise of later work is worth nothing: you can’t hold him to it.',
         },
         {
           q: 'A job can take longer than expected. There are three ways to charge for your work. What goes with which way?',
@@ -319,7 +319,7 @@ export default {
             ['Fixed price', 'The consultant carries the overrun risk'],
             ['Value fee', 'The reward follows the measured result'],
           ],
-          why: 'With a day rate the client carries the overrun, with a fixed price the consultant, and with a value fee the reward follows the measured result.',
+          why: 'With any price, ask: who pays if it takes longer? If you charge per day, the client does. If the price is fixed, you do. If your pay depends on the result, you earn well only if the result comes, however many days it takes.',
         },
         {
           q: 'A plant director asks for one fixed price to reduce scrap in his factory. You have not seen his data, a competitor offers €30,000, and you estimate 30 days if everything goes well. What is sensible here? Select all that apply.',
@@ -391,9 +391,9 @@ export default {
       title: 'Value pricing and its critics',
       pre: [
         {
-          q: 'What does a value-based fee start from?',
-          options: ['The number of days you expect to work', 'The rates your competitors charge', 'What the result is worth to them', 'Your own costs plus a fixed margin'],
-          answer: 'What the result is worth to them',
+          q: 'A client asks what your project costs. You don’t want to charge a day rate but a value-based fee: a price that does not depend on your days. What do you need to know first?',
+          options: ['How many days you expect to work on the project', 'What your competitors charge for this kind of work', 'How much money the result brings the client', 'How high your own costs are, with a margin on top'],
+          answer: 'How much money the result brings the client',
           why: 'If your work saves the client €300,000 a year, that is where the talk about your price starts, even if it takes you only 15 days. Your costs and days only tell you whether it pays for you. So agree on the value before you name a price.',
         },
       ],
@@ -511,7 +511,7 @@ export default {
             ['Success fee', 'Part of the fee depends on the result'],
             ['Attribution', 'Showing which part of the result was yours'],
           ],
-          why: 'Return is what the client gets divided by the fee, the value conversation covers goals and worth before the price, a success fee hangs on the result, and attribution shows which part was yours.',
+          why: 'First you talk about what it brings the client, and only then about money. If it brings in ten times your price, that price sounds small. If your pay depends on the result, also agree how you show which part was yours. Otherwise you will argue about it later.',
         },
         {
           q: 'A manufacturer wants to pay you only with 20% of what he saves on packaging film over two years, with no fixed fee. Which objections are fair? Select all that apply.',
@@ -527,7 +527,7 @@ export default {
             'A new film supplier changes that figure too, so your share becomes a discussion',
             'With 20% at stake your own analysis of the saving is no longer neutral',
           ],
-          why: 'The new film supplier and the summer volumes move the same figure, and a large share makes your analysis non-neutral. That the client wants to pay for results and has a controller are not objections.',
+          why: 'If the film gets cheaper through another supplier, the figure falls without you too, and you end up arguing about that. And you earn more if the saving looks high, so nobody trusts your calculation. A controller who measures is an advantage, in fact.',
         },
       ],
       situation: {
@@ -694,8 +694,8 @@ export default {
         {
           q: 'You write a fixed-price proposal and do not want to carry every risk yourself, such as messy data. Which agreements move or share risk with the client? Select all that apply.',
           kind: 'all',
-          options: ['Write down an assumption such as “data in week 1”', 'Put a flat 20% margin on the bid', 'Charge the days worked, up to an agreed maximum', 'A fixed price per phase', 'Say nothing about the risk and hope it goes well', 'The client pays part of the overrun above an agreed amount'],
-          answers: ['Write down an assumption such as “data in week 1”', 'Charge the days worked, up to an agreed maximum', 'A fixed price per phase', 'The client pays part of the overrun above an agreed amount'],
+          options: ['Write down that you count on complete data in week 1', 'Put a flat 20% margin on the bid', 'Charge the days worked, up to an agreed maximum', 'A fixed price per phase', 'Say nothing about the risk and hope it goes well', 'The client pays part of the overrun above an agreed amount'],
+          answers: ['Write down that you count on complete data in week 1', 'Charge the days worked, up to an agreed maximum', 'A fixed price per phase', 'The client pays part of the overrun above an agreed amount'],
           why: 'If you state that the data must be ready in week 1, a delay there is not your cost. With a price per phase, days up to a maximum or shared overrun, the client pays part too. With a 20% markup or silence, you pay for any setback that is bigger.',
         },
       ],
@@ -754,7 +754,7 @@ export default {
           q: 'What builds a new client’s trust in you fastest in the first months?',
           options: ['Showing your expertise in every meeting', 'Small promises kept, every time', 'Answering the client’s questions within an hour', 'A strong reference from another client'],
           answer: 'Small promises kept, every time',
-          why: 'Clients rarely judge your method early on; they judge whether you are dependable.',
+          why: 'At the start the client doesn’t yet know whether you are good, but he does see whether you do what you say. Send something three times on the day you named, and he counts on you. Any consultant can show knowledge, and a reference is about another project.',
         },
       ],
       parts: [
@@ -854,7 +854,7 @@ export default {
           q: 'You want a client to trust you. What shows them most clearly that you are mainly busy with your own interest?',
           options: ['Asking the client about their goals for the year', 'Sending the minutes the same day', 'Turning each meeting toward your next phase', 'Admitting you don’t know a number'],
           answer: 'Turning each meeting toward your next phase',
-          why: 'It shows the client that your interest is in your next invoice.',
+          why: 'He wants to talk about his problem and you start on your next assignment. Then with every piece of advice he wonders what you earn from it. If you honestly say you don’t know a number, he believes the numbers you do give.',
         },
         {
           q: 'Sometimes you advise a client to buy less paid work than he asks for. Why can that very thing lead to you working for him longer and more often?',
@@ -865,7 +865,7 @@ export default {
             'It lets you avoid the difficult parts of the work',
           ],
           answer: 'The client then sees that his interest comes before your fee',
-          why: 'Low self-orientation is visible and rare, and clients remember it.',
+          why: 'Most people expect a consultant to sell as many days as possible. If you don’t, the client believes your next advice too. That he pays less now matters less: he calls you again, precisely because he knows you say honestly what is needed.',
         },
         {
           q: 'According to a well-known equation, whether a client trusts you depends on four things. Which question goes with which?',
@@ -876,7 +876,7 @@ export default {
             ['Intimacy', 'Does the client dare to tell you what worries them?'],
             ['Self-orientation', 'Are you busy with yourself instead of with the client?'],
           ],
-          why: 'Credibility is about knowing what you talk about, reliability about doing what you say, intimacy about daring to tell, and self-orientation about who is at the centre.',
+          why: 'If a client holds something back, this shows you where the problem is. Showing more knowledge doesn’t help if you forget your agreements. And if he thinks you are there mainly for yourself, the other three make little difference: that weighs most in the formula.',
         },
         {
           q: 'Which habits build reliability? Select all that apply.',
@@ -1008,7 +1008,7 @@ export default {
           q: 'Edgar Schein, who wrote about helping, advises mainly asking questions in a first conversation, not yet telling the client what to do. Why?',
           options: ['Clients pay more for a lot of questions', 'Giving advice quickly comes across as arrogant', 'You get faster access to the client’s management that way', 'You don’t yet know what is really wrong'],
           answer: 'You don’t yet know what is really wrong',
-          why: 'Asking first prevents a quick diagnosis of the wrong problem.',
+          why: 'What the client mentions first is often not the real problem. If you give advice at once, he may solve the wrong thing and only notice later. A few more questions cost little time and make him think for himself as well.',
         },
         {
           q: 'You run an improvement project together with the client and you make the decisions together. In such a collaboration, who brings what?',
@@ -1019,7 +1019,7 @@ export default {
             'You and the client bring the same expertise, so nobody needs to lead',
           ],
           answer: 'The client brings knowledge of the business, you the method',
-          why: 'Each side brings what it knows best, and decisions are shared.',
+          why: 'The client knows how things really work there, you know how to tackle a problem step by step. Without one of the two, the solution doesn’t fit or never comes. And because he shares the decisions, the plan feels like his as well.',
         },
         {
           q: 'You work like a doctor: you find out yourself what is wrong at the client and then tell him what to do. He took no part in the research. What is your main risk?',
@@ -1039,7 +1039,7 @@ export default {
             ],
             ['Doctor role', 'You diagnose and prescribe'],
           ],
-          why: 'The expert gets the problem and solves it, a pair of hands does what is asked, the collaborative role solves it together, and the doctor diagnoses and prescribes.',
+          why: 'Agree in advance which role you have, because the client does something different in each. With extra hands he decides and you work. With the expert and the doctor you do the thinking, and then he may do nothing with it later. If you search together, it is his solution too.',
         },
         {
           q: 'A director says: “We are looking for someone to fill in this report for us.” After that his team has to make the report itself every month, but it cannot do that yet. What is the best answer?',
@@ -1121,7 +1121,7 @@ export default {
           q: 'The sponsor asks for more data for the third time on a finding the data already supports. What is most likely going on?',
           options: ['Resistance to what the outcome means for them', 'They have not yet read your earlier analysis', 'The data really is too thin to decide on', 'They find the way you present the data unclear'],
           answer: 'Resistance to what the outcome means for them',
-          why: 'When answered questions keep returning, the issue is usually emotional, not factual.',
+          why: 'If the data is already clear, another table gives him nothing new. He probably finds the outcome unpleasant, for example because his own department has to change. Ask about that calmly, instead of making yet another analysis.',
         },
       ],
       parts: [
@@ -1220,7 +1220,7 @@ export default {
             '“If you don’t accept this finding, the whole project will fail.”',
           ],
           answer: '“We keep returning to the data. Is something else up?”',
-          why: 'It describes what is happening without blaming, and invites the real concern.',
+          why: 'You say only what keeps happening, and ask what is going on. He can answer that without defending himself. If you call him defensive or say that he knows it anyway, the talk is about him and no longer about what bothers him.',
         },
         {
           q: 'Which form of resistance sounds most like agreement, and only shows itself when the follow-up never happens?',
@@ -1237,7 +1237,7 @@ export default {
             ['“Just tell us what to do”', 'Pressing for a solution'],
             ['Saying yes to everything, then doing nothing', 'Nodding along'],
           ],
-          why: '“Not right now” is time, “that will not work here” is impracticality, “just tell us what to do” is pressing for a solution, and saying yes without acting is nodding along.',
+          why: 'Resistance hardly ever sounds like “I don’t want this”. If you recognise the form, you know what to ask: with “not now”, when it would suit, and with yes to everything, who will do what. If you answer only the words, you talk past the real objection.',
         },
         {
           q: 'A client keeps asking new questions and puts off every decision. Your answers are good, but nothing changes: he is holding it back. What helps then? Select all that apply.',
@@ -1393,7 +1393,7 @@ export default {
           hint: 'Think of the difference between a jigsaw and rush-hour traffic.',
           options: ['It has one clear root cause that an expert can find and fix', 'It keeps changing, with many causes and no fixed solution', 'It involves more than three departments at the same time', 'It costs more than the client’s yearly budget'],
           answer: 'It keeps changing, with many causes and no fixed solution',
-          why: 'A puzzle has an answer; a mess has only better and worse next steps.',
+          why: 'With a puzzle, an expert finds the cause and then it is done. In a mess something keeps changing, so a plan for a year is wrong after a month. Take small steps there and look at what happens after each one.',
         },
         {
           q: 'You have become personal with a client: you also talk about what is on your minds. What risk does that bring you as an adviser?',
@@ -1421,7 +1421,7 @@ export default {
               'A changing problem with many causes and no ready-made solution',
             ],
           ],
-          why: 'Personization is seeing the other as a person, humble inquiry is asking out of real curiosity, the adaptive move is a small joint step and a mess is a changing problem without a ready-made solution.',
+          why: 'Schein uses them together. If a client tells you more because he knows you, and you ask on without already knowing the answer, you hear what is really going on. If the problem keeps changing, a big plan makes no sense and you try out something small together.',
         },
         {
           q: 'A director calls: “Our performance culture is broken, design us a system of key figures (KPIs).” You suspect there is more going on. What do you do in the first conversation? Select all that apply.',
@@ -1591,7 +1591,7 @@ export default {
             'Use it as an anonymous example in a proposal, not on your website',
           ],
           answer: 'Ask permission and show them the text first',
-          why: 'The story is partly theirs; permission keeps the relationship and the confidentiality intact.',
+          why: 'The case holds figures from his company, and those are his. Even without a name, people in the trade often recognise the factory. If you show the text first, he can say what must stay out, and later he won’t mind recommending you.',
         },
         {
           q: 'With a conflict of interest you can no longer advise fairly, because someone gains from one particular outcome: you yourself or another client. In which situations does that happen? Select all that apply.',
@@ -1669,7 +1669,7 @@ export default {
             'Personal data, protected under the GDPR',
           ],
           answer: 'Personal data, protected under the GDPR',
-          why: 'Anything about an identifiable person is personal data, also work data.',
+          why: 'You can see who it is about, so it is personal data, even if it comes from a machine. A figure about someone’s work can harm them, for example in a ranking of the slowest people. That is why privacy law (the GDPR) applies, whether they ask for it or not.',
         },
       ],
       parts: [
@@ -1747,11 +1747,11 @@ export default {
           why: 'This is called a processor agreement. The client stays responsible for the data, so you both record what you use it for and how you protect it. Consent from the employees arranges nothing between you and the client, and no permit is needed here.',
         },
         {
-          q: 'What does data minimisation mean in practice?',
-          hint: 'Think about what you would do before asking the client for a file.',
-          options: ['Ask only for the data your question needs', 'Replace names with codes so nobody recognises the people', 'Ask for all available data, so nothing is missing later', 'Keep the data as long as possible, for later projects'],
-          answer: 'Ask only for the data your question needs',
-          why: 'Less personal data means less risk and fewer rules to meet.',
+          q: 'You are finding out why crews start late. The client offers you the whole personnel file, including home addresses and sick leave. Privacy law asks for data minimisation. What do you do?',
+          hint: 'See which data says something about starting late.',
+          options: ['Ask for only the data that you need for this', 'Replace the names with codes and use the file', 'Accept the file, so that nothing is missing later', 'Store the file safely, for later projects as well'],
+          answer: 'Ask for only the data that you need for this',
+          why: 'An address tells you nothing about starting late, so you don’t need it. And what you don’t have, you can’t lose. With codes instead of names you still have too much, and someone can still be recognised from an address or sick leave.',
         },
         {
           q: 'A client wants a dashboard that shows each operator’s performance by name. What do you check first?',
@@ -1774,7 +1774,7 @@ export default {
             ['Processor agreement', 'Sets out what you may do with the client’s data'],
             ['Non-disclosure agreement', 'You sign that you keep all the client’s information secret'],
           ],
-          why: 'Personal data is identifiable data about a person, the GDPR is the privacy law, the processor agreement sets what you may do with the data, and an NDA keeps information secret.',
+          why: 'They belong together. As soon as you can recognise someone in the data, privacy law applies. It wants you to put on paper what you do with the data. Confidentiality is something else: it also protects figures with no person in them, such as prices.',
         },
         {
           q: 'A factory asks you to analyse three months of machine stops “per operator, so we see who is slow”. The file contains names. What is wise to do? Select all that apply.',
@@ -1914,22 +1914,22 @@ export default {
       said: 'What you hear in projects: “Between us, who would you keep?”',
       recall: [
         {
-          q: 'Midway through an assignment you must choose between two things that both matter. What is the first step?',
-          options: ['Ask the sponsor which option they prefer', 'Choose the option that keeps the client', 'Say in one sentence which values clash', 'Look up whether the options are legal'],
-          answer: 'Say in one sentence which values clash',
-          why: 'Until you can say which values clash, you can’t weigh the options.',
+          q: 'Employees told you in confidence what is going wrong. The sponsor, who pays you, asks who said what. You want to be open with him, but also keep your word. What do you do first?',
+          options: ['Ask the sponsor which solution he would like best', 'Choose whatever keeps the client happy with your work', 'Tell yourself in one sentence what clashes here', 'Look up whether by law the sponsor has a right to the names'],
+          answer: 'Tell yourself in one sentence what clashes here',
+          why: 'Here, being open with your sponsor clashes with your promise to the employees. Once you say that, you see what you want to protect and can think of options, such as describing the problem without giving the names. The law says what is allowed, not what is right.',
         },
         {
           q: 'A vendor you might recommend offers you tickets for a sold-out match. What is the best reaction?',
           options: ['Decline, and say why given your advice', 'Accept, because refusing would offend the vendor', 'Accept, but pay for the tickets yourself later', 'Accept and tell the vendor it won’t influence your advice'],
           answer: 'Decline, and say why given your advice',
-          why: 'While your advice is open, a gift from an interested party bends it, or looks as if it does.',
+          why: 'If you take the tickets, you may not want to disappoint the supplier, even if you don’t notice it yourself. And if the client hears about it, he no longer trusts your advice. If you explain why you decline, the supplier understands that it is not about him.',
         },
         {
           q: 'Why talk to a peer before you decide on a dilemma?',
           options: ['A peer can take the decision off your hands', 'Then the client can no longer challenge your decision later', 'Then the peer shares responsibility for your decision', 'Saying it aloud exposes your own blind spots'],
           answer: 'Saying it aloud exposes your own blind spots',
-          why: 'Explaining a case to a peer shows where you are rationalising.',
+          why: 'In your head, your own story soon sounds good. When you have to explain it aloud, you hear where it doesn’t hold, and a peer asks about what you skipped. The decision and its consequences do stay yours. Tell it without names, because these are confidential matters.',
         },
         {
           q: 'During a line study you see operators bypassing a machine guard. Is this a dilemma?',
@@ -2079,7 +2079,7 @@ export default {
           q: 'You are considering ending an assignment because the client keeps ignoring your advice. What usually comes first, before you withdraw?',
           options: ['A public statement explaining your reasons for leaving', 'A formal complaint to the Ooa about the client', 'Stopping the work at once, without warning them first', 'Raising it in private first, then in writing'],
           answer: 'Raising it in private first, then in writing',
-          why: 'Most conflicts end once the issue is named clearly and an alternative is offered.',
+          why: 'The client may not know how serious you think it is. If you say it calmly in private, he can still change something. After that it is on paper what you said. If you stop without warning, the problem might have been solved after all.',
         },
         {
           q: 'A client claims that in the Netherlands you can’t simply call yourself a management consultant. Is it a protected title?',
@@ -2096,13 +2096,13 @@ export default {
             'Finishing the report under your own name',
           ],
           answer: 'Handing over the work done, so nothing is lost',
-          why: 'You leave the assignment, not the client’s interest.',
+          why: 'The people at the client have to go on without you. If they get your analyses, files and agreements, someone else doesn’t have to start again. If you hold something back until there is a successor, the work stops. A letter about what went wrong doesn’t help them now.',
         },
         {
           q: 'After the work, a client claims €200,000 in damage because of an error in your analysis. What does a liability cap in your general terms do?',
           options: ['It limits what the client can claim from you', 'It caps the number of days you may bill the client', 'It sets the most the client must ever pay you', 'It also applies to damage caused by your gross negligence'],
           answer: 'It limits what the client can claim from you',
-          why: 'It sets a ceiling on damages, often the fee of the assignment.',
+          why: 'Without such a limit, one mistake can cost you more than you earn in years. The terms say, for example, that you pay back at most the amount of the assignment. With gross negligence that usually doesn’t protect you, so careful work is still needed.',
         },
         {
           q: 'Which reasons are good grounds for withdrawing? Select all that apply.',
@@ -2119,7 +2119,7 @@ export default {
             'Your report is used for a decision your evidence contradicts',
             'You can no longer add value',
           ],
-          why: 'Misrepresenting data, a report used against your own evidence and no longer being able to add value are grounds. A finding the sponsor disagrees with or a week’s delay are not.',
+          why: 'In two of these, your name would stand under something that is not true. And if you can add nothing more, the client pays for nothing. A week’s delay or a sponsor who disagrees is part of normal work: you talk about it and adjust the plan.',
         },
         {
           q: 'A sponsor wants you to stand behind something that is not right, and you are thinking of ending the assignment. Put the steps in the right order.',
@@ -2251,10 +2251,10 @@ export default {
       said: 'What you hear in projects: “Funny you should call. We were just talking about our warehouse.”',
       recall: [
         {
-          q: 'When is the best moment to raise problems you saw outside your scope?',
-          options: ['In the middle of the project, to grow it', 'Better not; raising them quickly looks like selling', 'At close-out, once; the client decides', 'In a separate sales meeting a few weeks later'],
-          answer: 'At close-out, once; the client decides',
-          why: 'Raised once at the right time, it is advice; pushed repeatedly, it is selling.',
+          q: 'You are improving the planning at a factory. You see that new people are poorly trained on the job, but that is outside your assignment and it is not urgent. When do you raise it?',
+          options: ['Halfway through the project, so your assignment grows', 'Better not, because it soon looks like selling', 'At close-out, once, and the client decides', 'A few weeks after the end, in a sales meeting'],
+          answer: 'At close-out, once, and the client decides',
+          why: 'At close-out your result is there, so the client knows what you can do and it does not distract from the work. If you say nothing, he misses something useful. If you keep bringing it up, he thinks you are after a new assignment.',
         },
         {
           q: 'Why do you call a client again 3 and 6 months after the end of a project?',
@@ -2271,14 +2271,14 @@ export default {
           q: 'Your only contact at a client is the sponsor. What is the risk?',
           options: ['No risk; the sponsor is the one who decides anyway', 'The project costs more because she is busy', 'The client gets bored with the same face', 'The account ends when she leaves or changes role'],
           answer: 'The account ends when she leaves or changes role',
-          why: 'A relationship that hangs on one person is only as stable as that person’s job.',
+          why: 'If she gets another job, nobody there knows you or your work, and you start from zero again. So make sure you also know her boss and the people on the floor, and that they see what the project delivers.',
         },
         {
           q: 'At the end of a project you want to point the client to an “adjacent problem”. What kind of problem is that?',
           hint: 'For each option, ask how you would have found out about it.',
           options: ['A problem near the one you solved, seen in the work', 'A problem you saw at the client’s closest competitor', 'Any new sales opportunity you spot at the client', 'A problem the client has already solved on its own'],
           answer: 'A problem near the one you solved, seen in the work',
-          why: 'You have evidence for it and context the client trusts, so raising it is advice, not a pitch.',
+          why: 'While you solved one problem, you saw the other with your own eyes. So you can say exactly where it is and what it costs. That makes it useful advice and not a sales pitch, even though a new assignment may come from it.',
         },
         {
           q: 'Why is a second project at a known client more attractive than finding a new client? Select all that apply.',
@@ -2338,10 +2338,10 @@ export default {
       title: 'Building your own practice',
       pre: [
         {
-          q: 'An independent consultant has about 200 working days a year after holidays and sickness. Part of that goes on finding clients, admin, writing and learning. Roughly how many days can he bill?',
+          q: 'You are an independent consultant and work 200 days a year. About 30 to 40% of that goes on finding clients, admin and learning. You are setting your day rate. How many paid days do you count on?',
           options: ['About 160 to 180', 'About 190 to 200', 'About 120 to 140', 'About 60 to 80'],
           answer: 'About 120 to 140',
-          why: 'That other work usually takes 30–40% of the time, and nobody pays for those days. If you count on 160 days or more, you ask too low a rate or have no time to find the next client.',
+          why: 'Nobody pays for finding clients and admin, so 60 to 70% of the 200 days is left: 120 to 140. Those days have to earn your whole year. If you count on 160 days or more, you charge too little per day.',
         },
       ],
       parts: [
@@ -2446,7 +2446,7 @@ export default {
             'The client’s logo with a short word of praise underneath',
           ],
           answer: 'Figures from before and after, what you did, and a client quote',
-          why: 'Numbers and a client’s own words are proof; a list of services is a claim.',
+          why: 'A reader who doesn’t know you wants to know whether you can really do it. Figures from before and after show the difference, and a client has no reason to make you look better. A list of services says only what you think of your own work.',
         },
         {
           q: 'You are starting out as an independent consultant. A colleague advises you to focus on one type of client and one type of problem. Why is that smart?',
@@ -2470,7 +2470,7 @@ export default {
             'Days as a subcontractor cannot be billed',
           ],
           answer: 'Together that is 160 days; you can bill 120 to 140',
-          why: 'Together that is 160 days within about a year, more than the 120 to 140 you can bill, and then there is no time left for acquisition or cases.',
+          why: 'You also need days to find clients, do your admin and learn. With 160 paid days, all of that moves to your evenings, and next year you have no new client. So ask whether it can also be done in fewer days.',
         },
       ],
       practice: [
@@ -2486,15 +2486,15 @@ export default {
           why: 'Acquisition, administration, writing and learning take 30 to 40% of their working days, so part of those 200 days is not billable.',
         },
         {
-          q: 'Which sentence is the best positioning for a new practice?',
+          q: 'You start as an independent consultant. You want people to remember, after a short talk, what they can call you for. Which sentence about yourself works best then?',
           options: [
-            'I help grid operators bring down the cancellation rate of their jobs',
-            'I help industrial companies become more efficient',
+            'I help grid operators have fewer of their jobs cancelled',
+            'I help industrial companies to work more efficiently',
             'I am building a broad practice in performance management',
             'I am a consultant and can help many clients',
           ],
-          answer: 'I help grid operators bring down the cancellation rate of their jobs',
-          why: 'The sentence about grid operators is narrow and shows who you work for and which problem you solve, so it is easy to remember and pass on. A broad sentence stays vague.',
+          answer: 'I help grid operators have fewer of their jobs cancelled',
+          why: 'You hear who he works for and which problem he solves. Anyone who later talks to a grid operator with cancelled jobs will think of him. A great many consultants say “work more efficiently”, so that does not stick. Choosing one kind of client and one problem like this is called your positioning.',
         },
         {
           q: 'You put a finished project on one page, to show new clients what you can do. Put the parts in the order in which a reader follows the story best.',
@@ -2655,10 +2655,10 @@ export default {
           why: 'You want to know whether it helps your practice, and work comes from clients. Whoever brings up your article unprompted is already talking with you. Invitations to speak show that peers know you; that is the best measure when you mainly want to be known in your field.',
         },
         {
-          q: 'You have three cases, finished projects, and want to write an article about them. Which claim can you fairly make?',
-          options: ['A general theory of performance management', 'A claim about cases you have not yet done', 'What you saw in those cases, and its limits', 'A guarantee that your method works for others too'],
-          answer: 'What you saw in those cases, and its limits',
-          why: 'Claim no more than your evidence supports; it keeps you credible.',
+          q: 'You have finished three projects and are writing an article about them. What can you honestly claim in it?',
+          options: ['How performance management works at companies in general', 'What will probably happen in your next few projects', 'What you saw in those projects, and where it may not hold', 'That your method will work just as well at other companies'],
+          answer: 'What you saw in those projects, and where it may not hold',
+          why: 'Three projects show what happened there, not how it goes everywhere. So add what was special, for example that they were small factories. If you promise more, a reader only needs to know one other example and he no longer believes the rest either.',
         },
         {
           q: 'You are looking for an opening line for an article. You want a point of view that clients could disagree with. Which lines are suitable? Select all that apply.',
@@ -2690,7 +2690,7 @@ export default {
             'A guest article in the trade magazine in month 3',
             'Judge success by new conversations with planning managers',
           ],
-          why: 'An article a month around one point of view, a guest article, a talk and a small benchmark, and measuring by conversations. Counting likes or writing a general theory does not fit the plan.',
+          why: 'Articles on one subject with an example show what you can do, and in the trade journal the right people read you. You see whether it works from talks with planning managers, because they hand out the work. A like can come from anyone, and a general theory makes nobody think of you.',
         },
       ],
       situation: {
@@ -2855,11 +2855,11 @@ export default {
           kind: 'match',
           pairs: [
             ['Brains work', 'New, complex problems, high rates'],
-            ['Grey-hair work', 'Problems the client saw elsewhere; he pays for experience'],
+            ['Grey-hair work', 'Problems the firm has seen before; the client pays for that experience'],
             ['Procedure work', 'Known, repeatable problems; the client buys efficiency'],
             ['Leverage', 'Delivering work through others, such as associates'],
           ],
-          why: 'Brains work is new and complex, grey-hair work is what the client saw elsewhere and procedure work is known and repeatable, with leverage as the way to deliver work through others.',
+          why: 'The difference sets your price. For something new a client pays a lot, because hardly anyone can do it. For fixed steps he compares on price. Experience sits in between: you recognise the problem from before. If you let others do the work, you earn on their days too.',
         },
         {
           q: 'Of your €170,000 turnover, €95,000 comes from one grid operator. You have worked there four days a week in the planning team for 14 months, with your own desk. It offers you another year. What do you weigh up? Select all that apply.',
