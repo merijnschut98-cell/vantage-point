@@ -663,7 +663,7 @@ export default {
           ],
           answer: '“Wie zaterdag als laatste van het veld gaat, telt even de ballen.”',
           close: '“Laten we er met z’n allen wat beter op gaan letten dit seizoen.”',
-          why: 'Eén ding, met een moment en een persoon. “Worden geteld” heeft wel een moment, maar niemand weet door wie. Vraag je het allemaal, dan kijkt iedereen naar een ander. “Beter letten” kan als je de sfeer wilt zetten.',
+          why: 'Eén ding, met een moment en een persoon. “Worden geteld” heeft wel een moment, maar niemand weet door wie. Vraag je het aan iedereen, dan kijkt iedereen naar een ander. “Beter letten” kan als je de sfeer wilt zetten.',
         },
         {
           q: 'Een operator vertelde je over een fout die ze zelf maakte. Je wilt het in de teamstart gebruiken. Welke zinnen vragen haar echt om toestemming? Kies alle juiste antwoorden.',
