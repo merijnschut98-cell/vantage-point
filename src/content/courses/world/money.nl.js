@@ -1127,7 +1127,7 @@ export default {
       pre: [
         {
           q: 'Raad eens: tussen 2020 en 2025 daalde de Griekse schuld als deel van de economie met 64 punten. Wat deed de schuld in euro’s?',
-          hint: 'De breuk heeft twee delen. Welke kan sneller veranderen dan het andere?',
+          hint: 'De breuk heeft twee delen. Welk deel kan sneller veranderen?',
           options: ['De euroschuld werd een derde kleiner', 'De euroschuld werd de helft kleiner', 'Die steeg zelfs een klein beetje', 'De euroschuld verdween bijna'],
           answer: 'Die steeg zelfs een klein beetje',
           why: 'In euro’s ging de schuld van 351 naar 363 miljard. De economie groeide in geld, ook door hogere prijzen, veel harder: van 168 naar 250 miljard.',
