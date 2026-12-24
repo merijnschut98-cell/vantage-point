@@ -970,10 +970,10 @@ export default {
           why: 'Measuring people touches their privacy. Ask for consent, collect no more than needed, rather count per team and throw personal data away afterwards.',
         },
         {
-          q: 'According to the system, a team normally finishes 40 requests a week. While you sit in, it is 47. You want to know by what percentage that is higher. Put the steps in order.',
+          q: 'Next week you will sit in with a team and want to know what percentage more requests they finish then than normally. You record what is normal before the sitting in starts. Put the steps in order.',
           kind: 'order',
           items: ['Take the weekly average from the system for earlier weeks', 'Count the weekly average in the weeks you sit in', 'Subtract the system average from the observed average', 'Divide the difference by the system average'],
-          why: 'First you need both averages, then the difference, and you divide that by the normal number: 7 of 40 is 17.5%. That shows how much the watching may have done.',
+          why: 'First you record the normal level, then you count while sitting in, then you take the difference and divide it by the normal level. With 40 normally and 47 while you watch, that is 7 of 40: 17.5%.',
         },
       ],
       situation: {
@@ -1232,7 +1232,7 @@ export default {
           why: 'The law links lead time, work in progress and throughput and holds for a stable process with averages over the same period and the same items.',
         },
         {
-          q: 'The sponsor asks how long a request takes, what part of that is real work and how many go right the first time. Put your steps in the right order.',
+          q: 'The sponsor asks three questions about a request: how long does it take, what part of that is real work and how many go right the first time? You answer them in that order. Put the steps in order.',
           kind: 'order',
           items: ['Count how many requests are open and how many are finished a week', 'Divide those two to know how long a request takes', 'Divide the working time by that duration for the share of real work', 'Multiply the share that goes right the first time of each step'],
           why: 'The duration follows from what is open divided by what gets finished a week. You need that duration to see what share is work. After that you look per step at what goes right the first time.',

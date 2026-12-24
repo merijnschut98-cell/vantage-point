@@ -970,10 +970,10 @@ export default {
           why: 'Meten aan mensen raakt hun privacy. Vraag instemming, verzamel niet meer dan nodig, tel liever per team en gooi persoonlijke gegevens na afloop weg.',
         },
         {
-          q: 'Volgens het systeem rondt een team normaal 40 aanvragen per week af. Terwijl jij meekijkt, zijn het er 47. Je wilt weten hoeveel procent hoger dat is. Zet de stappen in volgorde.',
+          q: 'Volgende week ga je meekijken bij een team en je wilt weten hoeveel procent meer aanvragen ze dan afronden dan normaal. Wat normaal is, leg je vast voordat het meekijken begint. Zet de stappen in volgorde.',
           kind: 'order',
           items: ['Neem het weekgemiddelde uit het systeem van eerdere weken', 'Tel het weekgemiddelde in de weken dat je meekijkt', 'Trek het systeemgemiddelde af van het geobserveerde gemiddelde', 'Deel het verschil door het systeemgemiddelde'],
-          why: 'Eerst heb je beide gemiddelden nodig, dan het verschil, en dat deel je door het gewone aantal: 7 van 40 is 17,5%. Zo zie je hoeveel het meekijken kan hebben gedaan.',
+          why: 'Eerst leg je het gewone niveau vast, dan tel je tijdens het meekijken, dan neem je het verschil en deel je dat door het gewone. Bij 40 normaal en 47 tijdens het meekijken is dat 7 van 40: 17,5%.',
         },
       ],
       situation: {
@@ -1232,7 +1232,7 @@ export default {
           why: 'De wet verbindt doorlooptijd, onderhanden werk en throughput en geldt voor een stabiel proces met gemiddelden over dezelfde periode en dezelfde items.',
         },
         {
-          q: 'De sponsor vraagt hoe lang een aanvraag duurt, welk deel daarvan echt werk is en hoeveel er in één keer goed gaat. Zet je stappen in de juiste volgorde.',
+          q: 'De sponsor stelt drie vragen over een aanvraag: hoe lang duurt die, welk deel daarvan is echt werk en hoeveel gaat in één keer goed? Je beantwoordt ze in die volgorde. Zet de stappen goed.',
           kind: 'order',
           items: ['Tel hoeveel aanvragen er openstaan en hoeveel er per week klaar komen', 'Deel die twee om te weten hoe lang een aanvraag duurt', 'Deel de werktijd door die duur voor het deel echt werk', 'Vermenigvuldig per stap het deel dat in één keer goed gaat'],
           why: 'De duur volgt uit wat openstaat gedeeld door wat per week klaar komt. Die duur heb je nodig om te zien welk deel werk is. Daarna kijk je per stap wat in één keer goed gaat.',

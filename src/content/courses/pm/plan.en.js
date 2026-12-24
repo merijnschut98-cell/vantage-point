@@ -649,7 +649,7 @@ export default {
       said: 'What you hear in projects: “A product description for a training? We just give the training, don’t we?”',
       recall: [
         {
-          q: 'You plan a project starting from what has to be delivered, not from the tasks. Put the four steps in the right order.',
+          q: 'PRINCE2 has you plan a project starting from what has to be delivered, not from the tasks. Put the four steps in the right order.',
           kind: 'order',
           items: [
             'Describe the end product and when the client accepts it',
@@ -2297,9 +2297,9 @@ export default {
           q: 'The sponsor asks how long a task takes. A colleague does the work. Put what you do to give an honest answer in the right order.',
           kind: 'order',
           items: [
-            'Ask the owner for the best and worst case',
-            'Work out the average of the best, likely and worst case',
-            'Ask how many hours a week they can really spend and convert to calendar weeks',
+            'Ask the owner for the best, likely and worst case',
+            'Work out the average from those three cases',
+            'Ask their hours per week and turn the average into calendar weeks',
             'Give a range, plus when you will narrow it',
           ],
           why: 'First the three points, then the average in hours, then the conversion to calendar weeks, and only then do you give the range to the sponsor.',

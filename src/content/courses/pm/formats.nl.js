@@ -649,7 +649,7 @@ export default {
           why: 'Besluiten loopt via stuurgroep en sponsorgesprek, afstemmen via stand-up en weekoverleg. Leren (demo, terugblik) ontbreekt. Rapporteren is geen van de drie taken.',
         },
         {
-          q: 'Bij een weekoverleg zitten vijf mensen samen in een zaal en doet één collega online mee. Je wilt dat die collega niet achterblijft. Wat doe je?',
+          q: 'Bij een weekoverleg zitten vijf mensen samen in een zaal en doet één collega online mee. Je wilt dat iedereen op gelijke voet meedoet. Wat doe je?',
           options: [
             'Wie op afstand zit, krijgt als eerste het woord bij het openen van een agendapunt',
             'De zaal gebruikt één camera en één microfoon, zodat de collega het gesprek volgt',

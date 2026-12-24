@@ -649,7 +649,7 @@ export default {
       said: 'Wat je hoort in projecten: “Een productbeschrijving voor een training? Die training geven we gewoon, toch?”',
       recall: [
         {
-          q: 'Je plant een project niet vanuit de taken, maar vanuit wat er opgeleverd moet worden. Zet de vier stappen in de goede volgorde.',
+          q: 'Volgens PRINCE2 plan je een project vanuit wat er opgeleverd moet worden, niet vanuit de taken. Zet de vier stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Beschrijf het eindproduct en wanneer de klant het accepteert',
@@ -2297,9 +2297,9 @@ export default {
           q: 'De sponsor vraagt hoe lang een taak duurt. Een collega doet het werk. Zet in de goede volgorde wat je doet om hem een eerlijk antwoord te geven.',
           kind: 'order',
           items: [
-            'Vraag de eigenaar naar het beste en het slechtste geval',
-            'Reken het gemiddelde uit van beste, waarschijnlijke en slechtste geval',
-            'Vraag hoeveel uur per week hij echt kan besteden en reken om naar kalenderweken',
+            'Vraag de eigenaar naar het beste, waarschijnlijke en slechtste geval',
+            'Reken uit die drie gevallen het gemiddelde uit',
+            'Vraag zijn uren per week en reken het gemiddelde om naar kalenderweken',
             'Noem een bandbreedte, plus wanneer je hem kleiner maakt',
           ],
           why: 'Eerst de drie punten, dan het gemiddelde in uren, dan de omrekening naar kalenderweken, en pas dan noem je de bandbreedte aan de sponsor.',

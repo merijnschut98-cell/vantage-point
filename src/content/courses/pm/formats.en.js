@@ -649,7 +649,7 @@ export default {
           why: 'Deciding runs through the steering group and sponsor check-in, coordinating through the stand-up and weekly. Learning (demo, retrospective) is missing. Reporting is not one of the three tasks.',
         },
         {
-          q: 'In a weekly meeting five people sit together in a room and one colleague joins online. You do not want that colleague to be left behind. What do you do?',
+          q: 'In a weekly meeting five people sit together in a room and one colleague joins online. You want everyone to take part on an equal footing. What do you do?',
           options: [
             'The person on the remote link speaks first when an agenda point is opened',
             'The room uses one camera and one microphone, so the colleague follows the conversation',
