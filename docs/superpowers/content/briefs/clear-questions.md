@@ -115,10 +115,11 @@ Measured 24 December, by one reader, in Dutch. "To repair" is S plus V.
 | pm.measure | 116 | 70 | 8 | done, 70 rewritten |
 | pm.plan | 131 | 53 | 5 | done, 53 rewritten |
 | pm.formats | 134 | 30 | 5 | done, 30 rewritten |
+| pm.run | 127 | 20 | 1 | done, 20 rewritten |
 
 To do, in this order (number of questions):
 
-- Projects: run 127, land 114, close 131, stuck 138, lead 135, perform 80, negotiate 118, outside 128, portfolio 112, consult 118, agile 112, scaled 119, devops 112, itproject 116.
+- Projects: land 114, close 131, stuck 138, lead 135, perform 80, negotiate 118, outside 128, portfolio 112, consult 118, agile 112, scaled 119, devops 112, itproject 116.
 - Speaking: words 115, voice 120, structure 122, talk 136, pressure 128.
 - Engineering: flow 133, quality 133, process 117, mechanics 126, maintenance 133, drawings 129, safety 138, fluids 128, power 117, improve 116, spc 114, reliability 131, machining 202, joining 197, moulding 211, lines 201, cost 115, itbasics 113, ot 122, cyber 114, industry40 122, gridbasics 133, transformers 135, switchgear 122, gridops 120, gridplanning 131.
 - Performance: data 128. World: money 146.

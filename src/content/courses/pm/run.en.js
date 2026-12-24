@@ -125,7 +125,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Your project uses the agreed colours. Which of these situations are amber? Select all that apply.',
+          q: 'Your project reports each milestone as green (on schedule), amber or red (cannot be saved without the steering group). Which of these situations are amber? Select all that apply.',
           kind: 'all',
           options: [
             'A milestone is two weeks behind and the team plans overtime to catch up',
@@ -284,7 +284,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Your steering pack showing amber has already gone out, but today the milestone turns out to be red. The steering group is tomorrow. What is the best step today?',
+          q: 'Your steering group paper showing amber (the team can fix it) has gone out. Today the milestone turns out to be red: it will not work without the steering group, which meets tomorrow. What is the best step today?',
           options: ['Explain the colour in the steering group itself, where everyone can think along at once', 'Phone the sponsor in person today, before they hear it in the room for the first time', 'Ask the team for a catch-up plan today, so it can stay amber', 'Put the red as the first agenda item, so it is decided on straight away'],
           answer: 'Phone the sponsor in person today, before they hear it in the room for the first time',
           close: 'Put the red as the first agenda item, so it is decided on straight away',
@@ -489,7 +489,7 @@ export default {
           why: 'The 0/100 rule counts a package only when it is finished and accepted. Half belongs to the 50/50 rule; the team’s percentages are exactly the feeling the rule replaces.',
         },
         {
-          q: 'In an improvement project at a factory the work is hard to cut into pieces and part of the value sits in behaviour that changes. How do you best use earned value?',
+          q: 'Earned value measures progress by counting finished work against the budget. In an improvement project at a factory the work is hard to cut into pieces and much of it is about new behaviour. How do you best use earned value then?',
           options: [
             'Fully: book a team member’s hours as a work package of its own',
             'No: earned value is meant for construction and does not fit here',
@@ -712,7 +712,7 @@ export default {
           why: 'Limit = 160 × 1.05 = 168; 175 − 168 = 7 thousand euros above it (15 above the budget).',
         },
         {
-          q: 'One expensive measurement made the stage 10 thousand euros dearer and that will not happen again. BAC is 200, EV 100 and AC 110, all in thousands of euros. Which forecast (EAC) fits best?',
+          q: 'A stage has a budget of 200 thousand euros (BAC). The finished work was budgeted at 100 thousand (EV) and cost 110 thousand (AC). That was due to one expensive measurement, which will not recur. Which final cost (EAC) do you forecast?',
           options: ['EAC is 200 thousand: the budget stays, because the stage is not finished yet', 'EAC is 220 thousand: the budget divided by the CPI, the overrun continues', 'EAC is 210 thousand: the actual cost plus the remaining work at budget', 'EAC is 100 thousand: the earned value, because that is the work that is done'],
           answer: 'EAC is 210 thousand: the actual cost plus the remaining work at budget',
           why: 'The overrun was a one-off, so the remaining work of 100 costs what was budgeted: 110 + (200 − 100) = 210. BAC / CPI = 200 / 0.91 ≈ 220 assumes it carries on.',
@@ -754,7 +754,7 @@ export default {
           why: 'EAC = BAC / CPI = 60 / 0.75 = 80 thousand euros. Multiplying gives 45 and makes the overrun disappear.',
         },
         {
-          q: 'You wonder which assumption fits your forecast. Which situations fit “AC plus the remaining work at budget”? Select all that apply.',
+          q: 'You forecast the final cost of a project like this: what has been spent (AC) plus the remaining work at budget. In which situations is that way of working it out right? Select all that apply.',
           kind: 'all',
           options: [
             'The team structurally works more expensively than expected',
@@ -828,7 +828,7 @@ export default {
       title: 'Scope creep',
       pre: [
         {
-          q: 'A client says in week 5: “While you’re at it, could you also have a look at line 4?” What is this, according to the lesson?',
+          q: 'In week 5 a client says: “While you’re at it, could you also have a look at line 4?” Your project is not about line 4. What do you call this?',
           options: ['Scope creep: a small request that lets the scope grow unnoticed', 'A change request, because the client asked for it', 'Gold plating, because the project delivers something extra', 'A legitimate scope change, because the client pays for the project'],
           answer: 'Scope creep: a small request that lets the scope grow unnoticed',
           why: 'A small request nobody formally agrees is scope creep. A change request is written with its impact and the sponsor decides; gold plating is what the team adds on its own.',
@@ -955,12 +955,12 @@ export default {
           why: 'Scope creep and gold plating are two sides of unnoticed growth; the change request and the goal sentence are your tools against it.',
         },
         {
-          q: 'A client asks whether line 4 can be included as well. Put your response in a sensible order.',
+          q: 'A client asks whether line 4 can be added to your project. Put your response in a sensible order.',
           kind: 'order',
           items: [
             'Test the request against the goal sentence',
-            'Make visible what it costs in time, cost, risk and goal',
-            'Say “yes, and this is the cost” and show the trade-off',
+            'Work out what it costs in time, money, risk and goal',
+            'Answer the client: “Yes, and this is the cost.”',
             'Let the sponsor choose',
           ],
           why: 'First the test against the goal, then the price, then the trade-off to the client, and finally the sponsor chooses.',
@@ -1076,7 +1076,7 @@ export default {
       said: 'What you hear in projects: “But that was agreed ages ago? I told you in the canteen.”',
       recall: [
         {
-          q: 'The mandate: the project manager up to three days of work with no effect on the end date, the sponsor up to 10% of the budget, above that the steering group. A department asks for a one-day training, well within the budget, but it can only be held a week after the planned end, so the project would finish a week later. Who decides?',
+          q: 'The project manager decides up to three days of extra work if the end date stays put. The sponsor decides up to 10% of the budget, above that the steering group. A one-day training fits the budget easily but can only happen a week after the end date. Who decides?',
           options: ['The project manager, because one day of work stays within the three days agreed', 'The steering group, because moving the end date is more than a sponsor may approve', 'The sponsor, because a training costs money and spending is for the sponsor to approve', 'The sponsor, because a later end date goes beyond what the project manager decides'],
           answer: 'The sponsor, because a later end date goes beyond what the project manager decides',
           hint: 'Check the request against each part of the mandate.',
@@ -1629,11 +1629,11 @@ export default {
           why: 'Each meeting has its own pace and question; the minutes record what was decided and who does what.',
         },
         {
-          q: 'You prepare a decision item for the steering group. Put the steps in a sensible order.',
+          q: 'You have something for the steering group that it may have to decide on. Put the steps of preparing it in a sensible order.',
           kind: 'order',
           items: [
             'Label the item as to decide, to discuss or to inform',
-            'Write the decision item as a yes-or-no question',
+            'If it is a decision, write it as a yes-or-no question',
             'Make the decision note with the question, the options, your advice and the deadline',
             'Send the agenda and the note two days before',
           ],
@@ -1781,7 +1781,7 @@ export default {
           why: 'At every step you stand beside the person: find the obstacle, be honest about the line manager and make the result visible.',
         },
         {
-          q: 'Which things help a team member keep a commitment? Choose all that apply.',
+          q: 'A team member promises to do a task. What helps to make sure it really happens? Select all that apply.',
           kind: 'all',
           options: [
             'Making the task bigger than they named themselves, to be sure',
@@ -2127,7 +2127,7 @@ export default {
           why: 'Each level gets its own meeting, so not everyone sits in everything.',
         },
         {
-          q: 'Which things belong on the programme’s dependency board? Choose all that apply.',
+          q: 'In a programme the workstreams (sub-projects) wait for each other’s work. You track those dependencies on one board. What belongs on it? Select all that apply.',
           kind: 'all',
           options: [
             'The detailed plans of the workstreams, task by task',
@@ -2155,7 +2155,7 @@ export default {
           why: 'The risk sits at the seams. This question brings the dependencies up, even if the workstream itself is green.',
         },
         {
-          q: 'You redesign a programme’s meeting system. Put the steps in order.',
+          q: 'You redesign the meetings of a programme. You start with what the workstreams need from each other and then arrange the meetings from the bottom (the team) upwards. Put the steps in order.',
           kind: 'order',
           items: [
             'Put the dependencies on one board',
@@ -2333,7 +2333,7 @@ export default {
           why: 'A risk may still happen and stays on the risk register; an issue is happening now and goes in the log, with an owner.',
         },
         {
-          q: 'A new issue comes in. Put the steps in a sensible order.',
+          q: 'A new problem comes in for your project’s issue log, the list of problems that are happening now. The owner helps decide how urgent it is. Put the steps in order.',
           kind: 'order',
           items: [
             'Put the issue in the log with number and date',
@@ -2498,7 +2498,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You prepare a decision for the steering group. Which things belong in or with the note? Choose all that apply.',
+          q: 'You want the steering group to take a decision and write a one-page note for it. What belongs in it or with it? Select all that apply.',
           kind: 'all',
           options: [
             'The problem and its causes, without options',
@@ -2633,20 +2633,20 @@ export default {
       said: 'What you hear in projects: “I didn’t want to make a fuss straight away, so I tried a bit longer myself.”',
       recall: [
         {
-          q: 'A sponsor says problems reach him weeks late. Every tier already meets daily, yet problems a team cannot solve sit on its board for weeks. What do you propose?',
+          q: 'A sponsor says problems reach him weeks late. The team, project leads and directors each already meet daily, yet problems a team cannot solve itself stay on the team board for weeks. What do you propose?',
           options: ['Let the sponsor join the workstream stand-ups, so problems reach him straight away', 'Agree how many working days a problem may stay on each tier before it moves one up', 'Agree within how many working days a team must solve a problem on its own tier', 'Agree one day a week on which a tier passes its open problems to the next one up'],
           answer: 'Agree how many working days a problem may stay on each tier before it moves one up',
           hint: 'Think about what happens to a problem between two meetings.',
           why: 'What is missing is an escalation rule: how long a problem may stay on a tier before it goes up. A deadline for solving it keeps the problem with the team, a fixed weekly day can add a week per tier, and a sponsor at the stand-up skips the tiers.',
         },
         {
-          q: 'Tier 2 discusses the points that also came up in the stand-ups and the meeting overruns. What is the fix?',
+          q: 'Problems go first to a team’s daily stand-up (tier 1) and then to the project manager with the workstream leads (tier 2). Tier 2 goes over the stand-up points again and runs late. What is the fix?',
           options: ['Limit tier 2 to what tier 1 could not solve', 'Drop tier 1 and discuss the points directly in tier 2', 'Extend tier 2 by half an hour, so the details also get covered', 'Hold tier 2 more often, so the points stay smaller'],
           answer: 'Limit tier 2 to what tier 1 could not solve',
           why: 'Otherwise tier 2 becomes a second tier 1 and only costs time. Only what the tier below could not solve goes up.',
         },
         {
-          q: 'A planner raised a problem at tier 1 and tier 3 rejected it. Why must they still get that “no” back?',
+          q: 'A planner raised a problem in the stand-up. It moved up and the highest meeting said no to their proposal. Why must the planner still be told that “no”?',
           options: ['Because the rejection has to be in the issue log for the next audit', 'Because otherwise they raise the problem at tier 1 again', 'Because otherwise people stop escalating and problems stay put', 'Because otherwise tier 3 gets the feeling that tier 1 is not doing its job'],
           answer: 'Because otherwise people stop escalating and problems stay put',
           why: 'Without feedback escalating feels like throwing something into a black hole and people stop. A higher tier always sends an answer back, even if it is no.',
@@ -2660,7 +2660,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You explain a project’s tier meetings. Match each level to who or what belongs there.',
+          q: 'In a project a problem moves up from the team until someone can solve it (tier meetings). Match each level, and the obeya, to what belongs there.',
           kind: 'match',
           pairs: [
             ['Tier 1', 'A workstream’s stand-up, daily at the board'],
@@ -2815,7 +2815,7 @@ export default {
           why: 'The matrix records who talks to whom at which level and when it goes up, so both sides escalate together and to their equals. A director calling a project manager throws the relationship off balance.',
         },
         {
-          q: 'The cell arrives six weeks late; the joint issue log shows that two weeks come from drawings the plant delivered late. The production manager wants the full penalty. What do you advise?',
+          q: 'A supplier delivers your production cell six weeks late. Your shared issue list shows that two weeks happened because your own plant sent drawings late. The production manager wants the full penalty. What do you advise?',
           options: ['Let purchasing or a lawyer split the blame by week; the plant’s two weeks carry no penalty', 'Demand the full penalty and, if there is an objection, use the joint issue log as evidence', 'Demand the penalty for four weeks and send the notice of default yourself by email', 'Waive the penalty, to avoid damaging the relationship with the supplier on the next project'],
           answer: 'Let purchasing or a lawyer split the blame by week; the plant’s two weeks carry no penalty',
           why: 'For delay the supplier cannot be blamed for, no penalty is due; and a notice of default is legal work for which you bring in purchasing or lawyers. The log helps to separate the weeks, not to demand the full penalty.',
@@ -2840,7 +2840,7 @@ export default {
           why: 'The log and matrix keep the conversation fair and level; the penalty and notice of default are the legal safety net.',
         },
         {
-          q: 'The supplier is late. Which steps are sensible? Choose all that apply.',
+          q: 'A supplier to your project is late. Which steps are sensible? Select all that apply.',
           kind: 'all',
           options: [
             'Call the supplier’s director straight away',
