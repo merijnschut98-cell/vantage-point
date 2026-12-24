@@ -474,6 +474,7 @@ async function pictureCheck(page, { subject, moduleId, lessonId, kinds }, lang, 
   for (const i of [...ids.keys()].slice(1).concat(0)) {
     await page.locator('.part-bar li').nth(i).locator('button').click();
     for (let step = 0; step < 30; step++) {
+      await cardStill(page); // a card comes up from scale .9: measured in that moment, 11.8 px is 10.6
       for (const p of await pictureTexts(page)) seen.set(p.label, p);
       if (kinds.includes('figure') && !figure) {
         const wrap = page.locator('.lesson .figure-wrap:not(.film-box)');
