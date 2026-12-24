@@ -82,6 +82,7 @@ export default {
           why: 'The board decides on the seams between projects; project detail drowns that out.',
         },
         {
+          lintOk: 'Losing the goals at the kick-off is a common belief about why programmes fail; the lesson points to the seams between projects.',
           q: 'Where do most programme failures happen?',
           options: ['Inside the largest project of the programme', 'In the teams that are given too few people', 'At the seams between projects', 'At the kick-off, when the goals are set'],
           answer: 'At the seams between projects',
@@ -679,7 +680,7 @@ export default {
         },
         {
           q: 'Why rank by value per scarce day rather than by total value?',
-          options: ['It shows what each day of your bottleneck people buys', 'It favours the biggest projects, which carry the strategy', 'It shows which department gets the largest share of the budget', 'It makes the risk of each project irrelevant'],
+          options: ['It shows what each day of your bottleneck people buys', 'It favours the biggest projects, which carry the strategy', 'It puts the smallest projects first, as they finish soonest', 'It makes the risk of each project irrelevant'],
           answer: 'It shows what each day of your bottleneck people buys',
           why: 'The scarce people are the constraint, so their days are the currency.',
         },
@@ -690,6 +691,7 @@ export default {
           why: 'It makes the trade-off visible and gives the choice to the person who owns both.',
         },
         {
+          lintOk: 'Budgets spread too thin is what a colleague would say first; the lesson says scarce people are the limit and switching eats time.',
           q: 'Why do twelve projects at half speed deliver less than six at full speed?',
           options: ['The budgets get split into pieces too small to use', 'The project managers are overloaded by the extra reporting', 'Switching and waiting eat the time', 'They don’t; the total output is the same'],
           answer: 'Switching and waiting eat the time',
@@ -1436,6 +1438,7 @@ export default {
           why: 'The investment is €585k + €45k = €630k and the yearly saving 12 × €15k = €180k: 630 ÷ 180 = 3.5 years. 0.3 divides the wrong way round, 3.25 leaves out the installation, and 42 counts the months as years.',
         },
         {
+          lintOk: 'The other options are real planning terms, chosen as names one could confuse; the question tests knowing the right name.',
           q: 'A manager splits a €400k investment into eight requests of €50k, each within their own approval limit. What is this called?',
           options: ['Rolling wave planning', 'Fast-tracking', 'Salami slicing', 'Capacity allocation'],
           answer: 'Salami slicing',
@@ -1566,6 +1569,7 @@ export default {
       said: 'What you hear in projects: “What exactly are you asking us to decide?”',
       recall: [
         {
+          lintOk: 'Opening with method or progress is how many papers really start; the lesson puts the decision needed at the top.',
           q: 'You are writing a paper for the board that may only be one page. What goes at the top?',
           options: ['The background of the project', 'The decision you need', 'Your method and approach', 'A summary of the progress so far'],
           answer: 'The decision you need',
@@ -1642,6 +1646,7 @@ export default {
       title: 'Independent assurance and the PMO',
       pre: [
         {
+          lintOk: 'The supplier is on site daily and seems to see most, but has a stake in green; that is what this question tests.',
           q: 'A €6M ERP programme has reported green for nine months. Who is best placed to tell the board whether that green is real?',
           options: ['The programme manager, who knows the details of the programme best', 'The ERP supplier, whose consultants are on site daily', 'Someone independent of the programme, such as a reviewer', 'The finance department, which checks the programme’s invoices'],
           answer: 'Someone independent of the programme, such as a reviewer',
@@ -1857,6 +1862,7 @@ export default {
       said: 'What you hear in projects: “The project is closed. So who is watching the number now?”',
       recall: [
         {
+          lintOk: 'Seeing the consultant who designed it as owner is a real mistake, especially for a consultant; the lesson puts it in the line.',
           q: 'Who should own the benefit of a project?',
           options: ['The project lead who delivered the change', 'The consultant who designed the solution', 'The line manager whose KPI or budget carries it', 'The finance department that books the result monthly'],
           answer: 'The line manager whose KPI or budget carries it',

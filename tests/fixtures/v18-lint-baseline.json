@@ -57,9 +57,7 @@
   "pm.outside": {
     "offtopic": 31
   },
-  "pm.portfolio": {
-    "offtopic": 21
-  },
+  "pm.portfolio": {},
   "pm.consult": {
     "offtopic": 1
   },
