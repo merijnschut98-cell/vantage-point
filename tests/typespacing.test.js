@@ -46,8 +46,8 @@ test('spacing is on the 4 px grid', () => {
 });
 
 test('uppercase mono is for eyebrows and data, not for section headings or stage tabs', () => {
-  // Section headings, fold titles (the zone and track folds, the Speaking folds), stage tabs and the module field line.
-  const plain = ['.band-title', '.track-head .card-title', '.speak-fold > .fold-head .card-title', '.step', '.module-field'];
+  // Section headings, fold titles (the Speaking folds), stage tabs and the module field line.
+  const plain = ['.band-title', '.speak-fold > .fold-head .card-title', '.step', '.module-field'];
   const has = (r, sel) => r.sel.split(',').map((x) => x.trim()).includes(sel);
   for (const sel of plain) {
     const own = rules.filter((r) => has(r, sel));
@@ -58,7 +58,7 @@ test('uppercase mono is for eyebrows and data, not for section headings or stage
     assert.deepEqual(upper.map((r) => r.sel), [], sel);
   }
   // The fold titles override the uppercase eyebrow of .card-title: text-transform none, Fraunces.
-  for (const sel of ['.track-head .card-title', '.speak-fold > .fold-head .card-title']) {
+  for (const sel of ['.speak-fold > .fold-head .card-title']) {
     const r = rules.find((x) => has(x, sel));
     assert.match(r.body, /text-transform:\s*none/, sel);
     assert.match(r.body, /font-family:\s*var\(--font-display\)/, sel);

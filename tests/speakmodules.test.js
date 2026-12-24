@@ -65,9 +65,8 @@ test('a module shows the higher of its course medal and its old group medal', ()
 test('the speaking home has no drill-group fold; its drills hang under "Alle oefeningen"', () => {
   const items = SPEAK_BANDS.flatMap((b) => b.items);
   assert.ok(!items.includes('groups'));
-  assert.ok(items.includes('modules'));
+  assert.ok(!items.includes('modules') && !items.includes('next'), 'the modules are cards and the next round a strip, above the bands');
   assert.ok(items.includes('allDrills'));
-  assert.equal(SPEAK_BANDS[0].items[0], 'next');
 });
 
 // ---- review ----

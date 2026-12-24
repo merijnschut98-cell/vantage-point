@@ -22,7 +22,6 @@ const ALLOWED = {
   'src/ui/lessonview.js': { trustedSvg: 1 },
   'src/ui/flairui.js': { trustedSvg: 3 },
   'src/ui/partfinish.js': { trustedSvg: 1 },
-  'src/ui/standing.js': { trustedSvg: 1 },
 };
 // The attribute forms count too, as h() and setAttribute reach the same sinks: a key, quoted or not, written
 // out or as shorthand (the name after `{` or `,` and before `:`, `,` or `}`).

@@ -5,7 +5,7 @@ import { todayPick, startNext, neverWorked, homeNotices, SUBJECTS } from '../cor
 import { speakLayout, toggleSpeak, speakOpen, DRILL_GROUPS, groupProgress, openGroups, toggleGroup } from '../core/layout.js';
 import { programmeWeek, PROGRAMME, startProgramme, stopProgramme, baselineDue } from '../core/programme.js';
 import { challengePrompt } from '../core/share.js';
-import { MODULES, isComing, shownSubjects } from '../content/courses/index.js';
+import { MODULES, shownSubjects } from '../content/courses/index.js';
 import TIPS from '../content/tips.js';
 import { upcoming, needsReflection, unusedSkill } from '../core/realweek.js';
 import { EVENT_ICON, fmtDay, startRehearsal } from './realweek.js';
@@ -19,8 +19,9 @@ import { currentQuests, questTarget } from '../core/quests.js';
 import { bossAvailable } from '../core/boss.js';
 import { makePrompt } from '../core/lesson.js';
 import { subjectBar, SUBJECT_TABS } from './subjectbar.js';
-import { levelsDone, dueSignal } from '../core/course.js';
-import { courseHome, modSummary, moduleMeta, planRow } from './coursehome.js';
+import { dueSignal } from '../core/course.js';
+import { planRow } from './coursehome.js';
+import { courseHome, subjectHead, stripCard, moduleCard, cardGrid, keepPlace, leavePlace } from './subjectpage.js';
 import { listenEntry } from './listenback.js';
 import { streakFlame, sceneImg } from './deckhome.js';
 import { SUBJECT_PICTURES } from '../core/scenes.js';
@@ -126,31 +127,32 @@ function realWeekCard(app) {
   return rowCard({ cls: 'rw-invite', icon: 'calendar', label: t('rwTitle'), meta: t('rwEntry'), onclick: open });
 }
 
-// "One next thing": the single round recommended now, and why.
+// "One next thing" as the strip of the subject page: the single round recommended now, and why.
 function todayCard(app) {
   const t = app.t;
   const pick = todayPick(app.state, app.today(), app.content, app.lang);
   const d = pick.prompt.drill;
   const why = pick.reason === 'event' ? t('todayWhy_event', pick.event.text) : t(`todayWhy_${pick.reason}`);
-  const go = (ev) => {
-    ev.currentTarget.disabled = true;
+  const go = () => {
     if (pick.reason === 'event') { startRehearsal(app, pick.event); return; }
     app.session = null;
     app.go('round', { prompt: pick.prompt });
   };
   const week = programmeWeek(app.state, app.today());
-  return h('section', { class: 'card action-card today-card' },
-    h('p', { class: 'today-label' }, week ? `${t('todayNext')} · ${t('progWeek', week, t(`progTheme_${PROGRAMME[week - 1].id}`))}` : t('todayNext')),
-    h('h3', { class: 'action-title today-what' }, ico(DRILL_ICON[d]), ' ', t(`drill_${d}`)),
-    h('p', { class: 'action-line muted' }, why),
-    nudgeLine(app),
-    h('button', { class: 'btn btn-primary today-go', onclick: go }, ico('play'), ' ', pick.reason === 'event' ? t('todayRehearse') : t('todayGo')));
+  const { el, titleEl } = stripCard(app, {
+    cls: 'today-card', scene: ['speak'], onOpen: go,
+    kicker: week ? `${t('todayNext')} · ${t('progWeek', week, t(`progTheme_${PROGRAMME[week - 1].id}`))}` : t('todayNext'),
+    title: pick.reason === 'event' ? t('todayRehearse') : t(`drill_${d}`),
+    line: [h('span', { class: 'strip-line today-why-line' }, why), nudgeLine(app)],
+  });
+  titleEl.classList.add('today-what');
+  return el;
 }
 
 // One line toward the real-life skill he hasn't used lately; the pick itself stays the same.
 function nudgeLine(app) {
   const skill = unusedSkill(app.state.events, Date.now());
-  return skill ? h('p', { class: 'muted small today-nudge' }, app.t('todayNudge', app.t(`skill_${skill}`))) : null;
+  return skill ? h('span', { class: 'strip-line today-nudge' }, app.t('todayNudge', app.t(`skill_${skill}`))) : null;
 }
 
 // "What's coming up?": real situations, each mapped to the drills that train it.
@@ -236,21 +238,6 @@ function drillGroup(app, g, open) {
   h('div', { class: 'drill-grid' }, g.drills.map((d) => drillTile(app, d))));
 }
 
-// The speaking modules, first on the practise band: one row per module. An open module opens its
-// screen; a module still to come is a quiet row with a label, never a dead button.
-function speakModules(app) {
-  const t = app.t;
-  const rows = MODULES.filter((m) => m.subject === 'speak').map((meta) => (isComing(meta)
-    ? h('div', { class: 'module topic-module module-coming' },
-      modSummary(app, meta, 'div', { class: 'module-row', 'aria-disabled': 'true' }, h('span', { class: 'pill tier' }, t('moduleComing'))))
-    : h('div', { class: 'module topic-module' },
-      modSummary(app, meta, 'button', {
-        type: 'button', class: 'module-row module-link',
-        onclick: () => app.go('module', { subject: 'speak', moduleId: meta.id }),
-      }, ...moduleMeta(app, meta, t('moduleLevels', ...((m) => [m.done, m.total])(levelsDone(app.state, meta))))))));
-  return h('section', { class: 'card row-group speak-modules', 'aria-label': t('speakModules') }, rows);
-}
-
 // The speaking home below the header: four bands (speakLayout), one primary button; quests and practice fold shut.
 function speakBands(app) {
   const t = app.t;
@@ -262,7 +249,6 @@ function speakBands(app) {
   const courseDue = dueSignal(s, 'speak', app.lang, today);
   const open = openGroups(s.ui);
   const ITEMS = {
-    next: () => todayCard(app),
     quests: (o) => questCard(app, o),
     lesson: () => rowCard({
       cls: 'btn-hero', icon: 'layers', label: doneToday ? t('lessonDone') : t('todayLesson'),
@@ -275,7 +261,6 @@ function speakBands(app) {
       planRow(app, 'speak'),
     ].filter(Boolean),
     quick: () => rowCard({ cls: 'quick-btn', icon: 'timer', label: t('quickRound'), onclick: () => app.startQuick() }),
-    modules: () => speakModules(app),
     allDrills: (o) => speakFold(app, 'practice', 'card practice-fold', o,
       [h('h2', { class: 'card-title' }, t('speakPractice')),
         h('span', { class: 'muted small' }, t('speakPracticeCount', DRILL_GROUPS.reduce((n, g) => n + g.drills.length, 0)))],
@@ -444,30 +429,32 @@ export function renderHome(app, _params, root) {
   const s = app.state;
   const today = app.today();
   // A level-up he left without seeing (the cross on the done card, back, the app closed) shows once, first.
-  if (levelUpAtHome(app, root)) return;
+  if (levelUpAtHome(app, root)) return undefined;
   // Gentle, once a day: the streak broke, but the total never resets. And,
   // on the start screen, the one-time flair line. Decided before drawing.
   const once = homeNotices(s, today, { broke: app.broke, onStart: app.subject === 'start' });
   const { showBreak, note, ken } = once;
   if (once.state !== s) app.setState(once.state);
 
-  if (app.subject === 'start') { renderStart(app, root, showBreak, note, ken); return; }
+  if (app.subject === 'start') { app.subjectView = null; renderStart(app, root, showBreak, note, ken); return undefined; }
   leaveAndonIntro(app); // into a subject: the start screen's introduction is over
   // A course subject: its own home under the same header and bar.
   if (app.subject !== 'speak') {
     root.append(subjectHeader(app), subjectBar(app), courseHome(app, app.subject), navBar(app, 'home'));
-    return;
+    return leavePlace(app, app.subject);
   }
-  // Speaking: four bands, Vandaag first.
-  root.append(
-    subjectHeader(app),
-    subjectBar(app),
-    h('main', { class: 'screen home speak-home' },
-      h('h1', { class: 'sr' }, t('subject_speak')),
-      breakCard(app, showBreak),
-      speakGreeting(app),
-      h('div', { class: 'bands' }, ...speakBands(app)),
-      navigator.onLine ? null : h('p', { class: 'note' }, t('offline'))),
-    navBar(app, 'home'),
-  );
+  // Speaking, as the other subject pages: the next round as the strip, the modules as cards, then the bands.
+  const main = h('main', { class: 'screen home subject-page speak-home' });
+  keepPlace(app, 'speak');
+  main.append(...[
+    subjectHead(app, 'speak'),
+    breakCard(app, showBreak),
+    speakGreeting(app),
+    todayCard(app),
+    h('div', { class: 'theme-stage' }, cardGrid(app, MODULES.filter((m) => m.subject === 'speak').map((m) => moduleCard(app, m)))),
+    h('div', { class: 'bands' }, ...speakBands(app)),
+    navigator.onLine ? null : h('p', { class: 'note' }, t('offline')),
+  ].filter(Boolean));
+  root.append(subjectHeader(app), subjectBar(app), main, navBar(app, 'home'));
+  return leavePlace(app, 'speak');
 }
