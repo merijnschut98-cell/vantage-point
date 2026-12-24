@@ -56,7 +56,7 @@ export default {
           'Must have',
         ],
         [
-          'De eerste drie maanden maakt de filiaalmanager de wekelijkse bestellijst met de hand in een spreadsheet',
+          'Het systeem maakt zelf de wekelijkse bestellijst; de eerste maanden kan de filiaalmanager dat nog met de hand',
           'Should have',
         ],
         [
@@ -68,7 +68,7 @@ export default {
           'Won’t have this time',
         ],
       ],
-      why: 'De wet maakt de eerste regel tot een Must: zonder dit is de go-live onwettig. Een werkbare handmatige route, hoe vervelend ook, maakt de tweede tot een Should. Een kleurenthema is prettig maar niet nodig, dus een Could die als eerste afvalt als de tijd krap wordt. De koppeling met de klantenapp is een Won’t have omdat dat is afgesproken en vastgelegd, niet omdat het vergeten is.',
+      why: 'Zonder de blokkade is werken met het systeem verboden, dus dat is een Must. De bestellijst is belangrijk, maar kan een tijdje met de hand: een Should. Een kleurenthema is leuk en valt als eerste af: een Could. Over de klantenapp is afgesproken dat hij er nu niet in komt, en dat staat op de lijst: een Won’t have.',
     },
     {
       id: 'b4',
@@ -176,7 +176,7 @@ export default {
           'Een uitbreiding naast het systeem',
         ],
       ],
-      why: 'Een pdf-indeling in de volgorde van het oude systeem is gewoonte, en gewoonte is zelden code waard. Een verplicht veld is een ondersteunde instelling, die updates overleeft. Een koppeling met een systeem dat de standaard niet kent is een echt gat, en dat vul je bij voorkeur met een uitbreiding naast het systeem via de vaste koppeling van de leverancier, niet met eigen code erin.',
+      why: 'De volgorde op een pdf is een gewoonte: daar verandert het werk niet door, dus neem je de standaard over. Voor het verplichte veld heeft het systeem al een instelling. Een koppeling met de buizenpost bestaat nog niet, dus die moet iemand bouwen. Doe dat liever naast het systeem, dan gaat hij bij een update niet stuk.',
     },
     {
       id: 'b9',
@@ -194,7 +194,7 @@ export default {
         'Nagaan dat geen van de 14 een wettelijke plicht is en ze dan aan de stuurgroep voorleggen om te schrappen of uit te stellen',
       ],
       answer: 'Nagaan dat geen van de 14 een wettelijke plicht is en ze dan aan de stuurgroep voorleggen om te schrappen of uit te stellen',
-      why: 'Regels die geen uitkomst dienen en geen test hebben zijn de eerste kandidaten om te schrappen. Maar een controle op wettelijke of veiligheidsplichten gaat vooraf aan het besluit, en dat besluit neemt de stuurgroep, met een vervolgrelease als iemand ze toch wil. Ze als laatste bouwen laat het besluit bij toeval vallen, en laat mensen toevoegen brengt de tijd zelden terug.',
+      why: 'Eisen zonder doel en zonder test leveren waarschijnlijk weinig op, dus daar win je tijd. Maar er kan een wettelijke plicht tussen zitten waar niemand een test voor schreef; dat zoek je eerst uit. De stuurgroep beslist daarna. Als laatste bouwen laat het toeval beslissen, en extra mensen inwerken kost zo laat juist tijd.',
     },
     {
       id: 'b10',
@@ -321,7 +321,7 @@ export default {
         'Referenties krijgen dezelfde vragen, en de antwoorden worden per vraag opgeschreven',
         'Een klant die al meer dan een half jaar live is, met de eerste maandafsluiting achter de rug',
       ],
-      why: 'Referentiegesprekken helpen alleen als het beeld niet is opgepoetst. Een klant die het team zelf vindt weegt op tegen de keuze van de leverancier, dezelfde vragen maken de antwoorden vergelijkbaar, en een klant die al maanden live is kan vertellen hoe de go-live en de eerste afsluiting echt gingen. Door de leverancier ingelichte referenties en klanten die nog niet live zijn geven glans en verwachtingen, geen ervaring.',
+      why: 'Je wilt weten hoe het echt ging. Een klant die je zelf vindt, is niet door de leverancier uitgezocht. Een klant die al maanden met het systeem werkt, weet wat er na de start misging. En met dezelfde vragen kun je antwoorden vergelijken. Wie vooraf is ingelicht of nog niet is gestart, geeft een te mooi beeld.',
     },
     {
       id: 'b16',
@@ -374,7 +374,7 @@ export default {
         'Op €480.000 plus de kosten van de uitgesloten onderdelen, opgevraagd als bandbreedtes, en een reserve over het totaal',
       ],
       answer: 'Op €480.000 plus de kosten van de uitgesloten onderdelen, opgevraagd als bandbreedtes, en een reserve over het totaal',
-      why: 'Een offerte toont alleen wat de partner heeft toegezegd. Migratie, koppelingen en training zijn echt werk waar iemand voor betaalt, dus de projectleider telt ze erbij, als bandbreedtes, en houdt een reserve over het geheel aan. Een reserve over alleen de kern verbergt de uitgesloten onderdelen, een offerte is alleen een toezegging voor wat erin staat, en de leverancier van het pakket betaalt het werk van de partner niet.',
+      why: 'De partner belooft alleen wat in de offerte staat. De data, de koppelingen en de training moeten toch gebeuren, dus daar komt nog een rekening voor. Vraag die kosten nu op, met een laagste en een hoogste bedrag. Tien procent reserve is bedoeld voor tegenvallers, niet voor werk waarvan je al weet dat het komt.',
     },
     {
       id: 'b19',
@@ -451,7 +451,7 @@ export default {
         'De vier andere remises in maand vijf zonder training overschakelen, om de contractdatum te halen',
       ],
       answer: 'Het contract van het oude systeem verlengen tot de laatste remise is overgeschakeld, of de fasering korter maken',
-      why: 'Zolang de andere remises nog in het oude systeem werken, moet het blijven draaien en ondersteund zijn: dat is de meerprijs van een gefaseerde start. Het contract moet dus doorlopen tot de laatste remise is overgeschakeld, of de fasering moet korter. Een leesmodus helpt niet, want die remises moeten er nog in kunnen werken, en overschakelen zonder training verplaatst het risico alleen.',
+      why: 'Vier remises werken na maand vier nog in het oude systeem. Loopt het contract dan af, dan kunnen ze geen dienstregeling maken. Dus verleng je het, of je schakelt sneller over. Alleen kunnen lezen helpt niet, want ze moeten er plannen in maken. Zonder training overschakelen haalt de datum, maar brengt het rijden in gevaar.',
     },
     {
       id: 'b23',
@@ -511,15 +511,15 @@ export default {
         quote: 'Vaak begint die met een pilot: één vestiging of lijn die voorgaat, zodat je leert voordat de rest volgt.',
       },
       kind: 'mc',
-      q: 'Een voedingsgroep met vier fabrieken plant een nieuw MES. De fabrieken werken nogal verschillend en de groep heeft geen ervaring met dit systeem. Wanneer loont een start met een pilotfabriek het meest?',
+      q: 'Een voedingsgroep krijgt in vier fabrieken nieuwe software om de productie te volgen. De fabrieken werken heel verschillend, en niemand kent het systeem. Je overweegt om met één fabriek te beginnen, als proef (pilot). Wanneer levert dat het meest op?',
       options: [
-        'Als de eerste fabriek lessen oplevert die het plan voor de andere drie fabrieken nog veranderen',
-        'Als de vier fabrieken toch in hetzelfde weekend overschakelen, zodat de pilot slechts een repetitie is',
-        'Als de groep tijdelijke koppelingen tussen het oude en het nieuwe systeem wil vermijden',
-        'Als de eerste fabriek de grootste is, want haar volume bewijst dat het systeem voor iedereen werkt',
+        'Als er na de eerste fabriek tijd is om het plan voor de andere drie aan te passen',
+        'Als de vier fabrieken in hetzelfde weekend starten, en de proef een generale repetitie is',
+        'Als de groep geen tijdelijke koppelingen wil tussen het oude en het nieuwe systeem',
+        'Als de eerste fabriek de grootste is, want dan is het bewezen voor de andere drie',
       ],
-      answer: 'Als de eerste fabriek lessen oplevert die het plan voor de andere drie fabrieken nog veranderen',
-      why: 'Een pilot is de eerste vestiging die live gaat, zodat je leert voordat de rest volgt. Dat loont als de fabrieken verschillen en het plan nog kan veranderen. Als alle fabrieken in één weekend overschakelen valt er niets meer te leren, een pilot voegt de tijdelijke koppelingen toe die je wilde vermijden, en beginnen bij de grootste fabriek zet het meeste volume als eerste op het spel.',
+      answer: 'Als er na de eerste fabriek tijd is om het plan voor de andere drie aan te passen',
+      why: 'Een proef is er om van te leren, dus je moet daarna nog iets kunnen veranderen. In één weekend overal starten laat daar geen tijd voor. Een proef vraagt juist wel tijdelijke koppelingen, want oud en nieuw draaien naast elkaar. En de grootste fabriek eerst maakt een fout het duurst.',
     },
     {
       id: 'b26',
@@ -654,27 +654,16 @@ export default {
         lesson: 'pm.itproject.defects',
         quote: 'Een gangbare schaal: 1, blokkerend, het proces kan niet verder, bijvoorbeeld je kunt niet verzenden of geen voorraad boeken; 2, zwaar, maar er is een omweg; 3, klein; 4, cosmetisch, zoals een typefout.',
       },
-      kind: 'match',
-      q: 'Gebruikers testen een nieuw ziekenhuissysteem en vinden vier fouten. Koppel elke fout aan hoe ernstig die is.',
-      pairs: [
-        [
-          'Verpleegkundigen kunnen niet registreren dat een geneesmiddel is gegeven, waardoor een afdeling niet verder kan',
-          'Ernst 1: blokkerend',
-        ],
-        [
-          'De factuurrun mislukt, maar financiën kan hem een week lang vanuit een spreadsheet draaien',
-          'Ernst 2: zwaar, met een omweg',
-        ],
-        [
-          'De ontslagbrief print, maar de datum heeft een ander formaat dan elders',
-          'Ernst 3: klein',
-        ],
-        [
-          'Op de geprinte afdelingslijst staat het logo van het ziekenhuis twee millimeter te ver naar links',
-          'Ernst 4: cosmetisch',
-        ],
+      kind: 'mc',
+      q: 'In een winkel wordt een nieuw kassasysteem getest. Vier fouten zijn gemeld. Een fout heet ‘blokkerend’, de zwaarste soort, als het werk erdoor stilvalt en er geen omweg is. Welke fout is dat?',
+      options: [
+        'Klanten kunnen niet pinnen, en contant betalen kan in deze winkel niet',
+        'De kassabon print niet, maar de klant kan hem per mail krijgen',
+        'Het dagrapport ontbreekt, maar de chef kan de omzet zelf optellen',
+        'Het logo op het scherm is verouderd, een fout waar de directeur boos om is',
       ],
-      why: 'Ernst gaat over impact. Een afdeling die niet verder kan is blokkerend. Een factuurrun met een werkbare handmatige route is zwaar maar niet blokkerend. Een afwijkend datumformaat is klein, en een iets verschoven logo is cosmetisch.',
+      answer: 'Klanten kunnen niet pinnen, en contant betalen kan in deze winkel niet',
+      why: 'Zonder betaling kan de winkel niets verkopen, en er is geen andere manier. Dus die fout moet weg voordat je start. Bij de bon en het dagrapport loopt het werk door met een omweg: vervelend, maar niet blokkerend. Hoe boos iemand is telt niet mee: een oude kleur houdt geen klant tegen.',
     },
     {
       id: 'b34',
@@ -769,7 +758,7 @@ export default {
         'Dat blijft open tot het startbesluit, waar het team haar training ter plekke controleert',
       ],
       answer: 'Nog niet: eerst een training voor de taken van ploegleider en inloggen met die rol',
-      why: 'Gereedheid wordt per rol geteld: het deel van de gebruikers dat voor die rol getraind is en er met een eigen account in kan inloggen. Training en een account voor een andere rol tellen niet mee, dus ze is als ploegleider nog niet gereed, hoe ervaren ze ook is. De go/no-go heeft het echte cijfer vooraf nodig, niet een controle op de dag zelf.',
+      why: 'Ze kent het werk en de schermen van een planner, maar als ploegleider doet ze straks andere taken met andere rechten. Zonder training en zonder werkend account loopt ze op de eerste dag vast. Daarom tel je per rol wie klaar is, en regel je dit nu: op de dag van het startbesluit is het te laat.',
     },
     {
       id: 'b39',

@@ -56,7 +56,7 @@ export default {
           'Must have',
         ],
         [
-          'For the first three months the branch manager builds the weekly order list by hand in a spreadsheet',
+          'The system makes the weekly order list itself; for the first months the branch manager can still do that by hand',
           'Should have',
         ],
         ['Branches can choose a colour theme for the shelf-label screens', 'Could have'],
@@ -65,7 +65,7 @@ export default {
           'Won’t have this time',
         ],
       ],
-      why: 'The law makes the first line a Must: go-live is unlawful without it. A workable manual route, even a tiresome one, makes the second a Should. A colour theme is pleasant but not needed, so it is a Could and goes first when time runs short. The loyalty link is a Won’t have because it was agreed and recorded, not forgotten.',
+      why: 'Without the block, working with the system is forbidden, so that is a Must. The order list is important, but can be done by hand for a while: a Should. A colour theme is nice and drops out first: a Could. The loyalty app was agreed not to be included now, and it is on the list: a Won’t have.',
     },
     {
       id: 'b4',
@@ -172,7 +172,7 @@ export default {
           'An extension next to the system',
         ],
       ],
-      why: 'A PDF layout in the old order is habit, and habit is rarely worth code. A mandatory field is a supported setting, which survives updates. A link to a system that the standard knows nothing about is a real gap, and the preferred way to fill it is an extension next to the system through the vendor’s fixed interface, not own code inside it.',
+      why: 'The order on a PDF is a habit: it does not change the work, so you adopt the standard. For the mandatory field the system already has a setting. A link to the tube system does not exist yet, so somebody has to build it. Preferably next to the system, so that an update does not break it.',
     },
     {
       id: 'b9',
@@ -190,7 +190,7 @@ export default {
         'Check that none of the 14 is a legal duty, then put them to the steering group to drop or postpone',
       ],
       answer: 'Check that none of the 14 is a legal duty, then put them to the steering group to drop or postpone',
-      why: 'Lines that serve no outcome and have no test are the first candidates to give up. But a check for legal or safety duties comes before the decision, and the steering group takes it, with a follow-up release if someone still wants them. Building them last lets the decision happen by accident, and adding people late rarely brings the time back.',
+      why: 'Requirements without a goal and a test probably yield little, so that is where you win time. But one may be a legal duty that nobody wrote a test for; you find that out first. Then the steering group decides. Building them last leaves it to chance, and bringing in extra people this late costs time.',
     },
     {
       id: 'b10',
@@ -318,7 +318,7 @@ export default {
         'References are asked the same questions, and the answers are written down per question',
         'A customer that went live over six months ago, with the first month-end close behind it',
       ],
-      why: 'Reference calls only help when the picture is not polished. A customer the team finds itself balances the vendor’s choices, the same questions make the answers comparable, and a customer that has been live for months can say how go-live and the first close really went. References briefed by the vendor, and customers that are not live yet, give polish and hopes, not experience.',
+      why: 'You want to know how it really went. A customer you find yourself was not picked by the vendor. A customer that has worked with the system for months knows what went wrong after the start. And the same questions let you compare answers. Those who were briefed or have not started yet give too rosy a picture.',
     },
     {
       id: 'b16',
@@ -371,7 +371,7 @@ export default {
         'At €480,000 plus the cost of the excluded items, asked for as ranges, and a reserve over the total',
       ],
       answer: 'At €480,000 plus the cost of the excluded items, asked for as ranges, and a reserve over the total',
-      why: 'A quote shows only what the partner has agreed to do. Migration, interfaces and training are real work that someone pays for, so the project lead adds them, as ranges, and keeps a reserve over the whole. A reserve on the core alone hides the excluded items, a quote is a commitment only for what it covers, and the package vendor does not pay for the partner’s set-up.',
+      why: 'The partner promises only what is in the quote. The data, the links and the training have to be done anyway, so another bill will follow. Ask for those costs now, with a lowest and a highest amount. A ten percent reserve is meant for surprises, not for work you already know is coming.',
     },
     {
       id: 'b19',
@@ -448,7 +448,7 @@ export default {
         'Switch the four other depots over in month five without training, to meet the contract date',
       ],
       answer: 'Extend the contract of the old system until the last depot has switched over, or shorten the phasing',
-      why: 'While the other depots still work in the old system, it has to keep running and stay supported: that is the extra cost of a phased start. So the contract has to run until the last depot has switched, or the phasing has to be shorter. A view mode does not help, because those depots still have to work in it, and switching without training only moves the risk.',
+      why: 'Four depots still work in the old system after month four. If the contract runs out then, they cannot make a timetable. So you extend it, or switch over faster. View mode does not help, because they have to make plans in it. Switching without training meets the date, but puts the bus service at risk.',
     },
     {
       id: 'b23',
@@ -508,15 +508,15 @@ export default {
         quote: 'It often starts with a pilot: one site or line that goes first, so you learn before the rest follows.',
       },
       kind: 'mc',
-      q: 'A food group with four plants plans a new MES. The plants work quite differently from one another, and the group has no experience with this system. When does starting with a pilot plant pay off most?',
+      q: 'A food group is getting new software in four plants to track production. The plants work very differently, and nobody knows the system. You are thinking of starting with one plant, as a pilot. When does that yield most?',
       options: [
-        'When the first plant can teach lessons that still change the plan for the three others',
-        'When the four plants must switch over in the same weekend anyway, so the pilot is merely a rehearsal',
-        'When the group wants to avoid temporary links between the old and the new system',
-        'When the first plant is the largest, because its volume proves that the system works for everyone',
+        'When there is time after the first plant to adjust the plan for the other three',
+        'When the four plants start in the same weekend, and the pilot is a dress rehearsal',
+        'When the group wants no temporary links between the old and the new system',
+        'When the first plant is the largest, because then it is proven for the other three',
       ],
-      answer: 'When the first plant can teach lessons that still change the plan for the three others',
-      why: 'A pilot is the first site that goes live, so you learn before the rest follows. That pays off when the plants differ and the plan can still change. With one weekend for all plants there is nothing left to learn, a pilot adds the temporary links it was supposed to avoid, and starting with the largest plant puts the most volume at risk first.',
+      answer: 'When there is time after the first plant to adjust the plan for the other three',
+      why: 'A pilot is there to learn from, so you must still be able to change something afterwards. Starting everywhere in one weekend leaves no time for that. A pilot does need temporary links, because old and new run side by side. And the largest plant first makes a mistake most expensive.',
     },
     {
       id: 'b26',
@@ -651,27 +651,16 @@ export default {
         lesson: 'pm.itproject.defects',
         quote: 'A common scale: 1, blocking, the process cannot continue, for example you cannot ship or book stock; 2, serious, but there is a workaround; 3, minor; 4, cosmetic, such as a typo.',
       },
-      kind: 'match',
-      q: 'Users are testing a new hospital system and find four faults. Match each fault to how severe it is.',
-      pairs: [
-        [
-          'Nurses cannot register that a medicine was given, so a ward cannot carry on',
-          'Severity 1: blocking',
-        ],
-        [
-          'The invoice run fails, but finance can run it from a spreadsheet for a week',
-          'Severity 2: serious, with a workaround',
-        ],
-        [
-          'The discharge letter prints, but the date has a different format than elsewhere',
-          'Severity 3: minor',
-        ],
-        [
-          'On the printed ward list the hospital logo sits two millimetres too far to the left',
-          'Severity 4: cosmetic',
-        ],
+      kind: 'mc',
+      q: 'A shop is testing a new till system. Four faults have been reported. A fault is called ‘blocking’, the most severe kind, if it brings the work to a stop and there is no workaround. Which fault is that?',
+      options: [
+        'Customers cannot pay by card, and this shop does not accept cash',
+        'The receipt does not print, but the customer can get it by mail',
+        'The daily report is missing, but the manager can add up the sales',
+        'The logo on the screen is outdated, a fault the director is angry about',
       ],
-      why: 'Severity is about impact. A ward that cannot continue is blocking. An invoice run with a workable manual route is serious but not blocking. A date format that differs is minor, and a slightly misplaced logo is cosmetic.',
+      answer: 'Customers cannot pay by card, and this shop does not accept cash',
+      why: 'Without payment the shop cannot sell anything, and there is no other way. So that fault has to go before you start. With the receipt and the daily report the work goes on with a workaround: annoying, but not blocking. How angry somebody is does not count: an old colour stops no customer.',
     },
     {
       id: 'b34',
@@ -766,7 +755,7 @@ export default {
         'That stays open until the go-live decision, where the team checks her on the spot',
       ],
       answer: 'Not yet: first a training on the shift leader’s tasks and a login with that role',
-      why: 'Readiness is counted per role: the share of users who are trained for that role and can log in with their own account in it. Training and an account for another role do not carry over, so she is not ready as a shift leader yet, however experienced she is. The go/no-go needs the real figure beforehand, not a check on the day.',
+      why: 'She knows a planner’s work and screens, but as a shift leader she will do other tasks with other access rights. Without training and a working account she gets stuck on the first day. That is why you count per role who is ready, and arrange this now: on the day of the go-live decision it is too late.',
     },
     {
       id: 'b39',
