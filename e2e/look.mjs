@@ -259,8 +259,8 @@ const SCREENS = [
     setup: async (page) => {
       await seed(page, stateOf({ basis: true }));
       await page.evaluate(([m]) => window.__app.go('test', { subject: 'eng', moduleId: m, testId: `${m}/level/1` }), [MODULE]);
-      await page.locator('.test-start').click();
-      await page.locator('.quiz-q').first().waitFor();
+      await page.locator('.test-intro .reel-next:visible').click();
+      await page.locator('.deck-top .quiz-q').waitFor();
     },
   },
   { name: 'account', setup: async (page) => { await seed(page, stateOf({ subject: 'start' })); await page.evaluate(() => window.__app.go('settings')); await page.locator('.version-now', { hasText: /\w/ }).waitFor(); } },

@@ -895,6 +895,12 @@ details.finder summary::-webkit-details-marker { display: none; }
 .run-on:last-child { margin-bottom: 12px; }
 .card-run .run-on + .reel-row { margin-top: 0; }
 .card-run .due-done { text-align: center; }
+/* a practice test: the hand-in card, the result, and the answer cards that turn on a tap */
+.card-run .hand-in { text-align: center; }
+.card-run .run-on .btn-primary { margin: 8px 0; }
+.card-run .test-done .test-see { margin-bottom: 4px; }
+.reel-card.can-turn { cursor: pointer; }
+.answer-turn, .answer-turn + .quiz-flag { min-height: 44px; }
 /* no arrow to show (an open question on the first card): no empty band over the answers */
 .card-run .quiz-pane > .reel-row:not(:has(.btn:not([hidden]))) { position: static; height: 16px; }
 .known-row:has(.known-item:not(:empty)) { margin-top: -8px; }
@@ -1519,10 +1525,9 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .test-chip.passed { color: var(--accent-dark); }
 .test-chip.locked { color: var(--muted); }
 .test-chip.coming { color: var(--muted); }
-.test-extra { margin-top: 12px; }
+.test-extra { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--hairline); }
 .test-extra .test-extra-btn { margin: 8px 0; }
 .test-extra-sets { margin-top: 8px; }
-.extra-note { margin: 0 0 8px; }
 .quiz-flag { margin-left: auto; }
 .review-row.flagged { opacity: 0.7; }
 .flag-list { list-style: none; margin: 8px 0; padding: 0; }

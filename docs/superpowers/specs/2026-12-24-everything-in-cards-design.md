@@ -103,6 +103,13 @@ When he sees whether an answer was right is a real choice, because it changes bo
 
 Recommended: **A**, with the rule that a begun test goes on where it was. One way everywhere, the cards turn as he asked, and the larger leak is closed. C if gold should stay as strict as it is today.
 
+**Chosen and built: B** (Merijn, 24 Dec: "Only at the end in practice tests."). How it stands:
+- A tap marks the answer and the next card comes. A kind that needs more taps has the button "Verder", or a swipe takes what stands there. A swipe back goes to every question before; a changed answer counts, an emptied one is open again and holds him there.
+- After the last question comes the hand-in card with the one filled button, "Lever in". A swipe there does not hand in. With every question answered the cross and the phone's back go to this card first; leaving it hands nothing in and nothing is scored.
+- After "Lever in" there is no way back to the questions: the result, then one card per question, the misses first, his answer on the front, the right answer and the why on the back.
+- The extra test (step 4) runs the same way. "Klopt niet" stands on the question and on both sides of its answer card; flagged there, it leaves the score on the result.
+- In code: `silent` in `flashquiz.js`, `handIn` and `after` in `cardrun.js`, `src/ui/answercard.js`. Nothing is kept during a test, so a test he leaves starts again with the same questions, as before.
+
 Whatever is chosen, the extra test follows the topic tests, and a question he flags with "Klopt niet" is left out of the score as today.
 
 ### 3.3 "Heb je het gebruikt?"

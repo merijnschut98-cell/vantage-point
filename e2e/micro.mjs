@@ -1722,6 +1722,142 @@ export const dueSection = (width, { scheme = 'light', reduced = false, big = fal
   return errors;
 };
 
+// A practice test (ui/practicetest.js) as one stack of cards, played with a finger's moves: every question of a real
+// bank, right and wrong in turn; nothing may tell which. Back to change an answer, the hand-in card, the cross and the
+// phone's back with every question answered, the result, and the answer cards that turn, the misses first.
+export const testSection = (width, { scheme = 'light', reduced = false, big = false, height = 760, lang = 'nl', module: mod = 'pm.plan', id = 'level/4' }) => async ({ browser, server, out }) => {
+  const errors = [];
+  const where = `test ${width} ${scheme} ${lang}`;
+  const check = (ok, m) => { if (!ok) errors.push(`${where}: ${m}`); };
+  const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: scheme, reducedMotion: reduced ? 'reduce' : 'no-preference', hasTouch: true });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`${where}: ${e.message}`));
+  const shot = async (name) => { if (!out) return; await cardStill(page); await page.screenshot({ path: `${out}/test-${name}-${width}-${scheme}-${lang}.png` }); };
+  const top = '.practice-test .deck-top';
+  const tall = async (sel) => { await cardStill(page); const b = await page.locator(sel).first().boundingBox(); check(!!b && b.height >= 44 && b.width >= 44, `${sel} is smaller than 44 px`); };
+  const swipe = async (dir) => {
+    await cardStill(page);
+    const b = await page.locator(top).boundingBox();
+    const y = b.y + 30;
+    const [from, to] = dir > 0 ? [b.x + b.width * 0.8, b.x + 10] : [b.x + 40, b.x + b.width - 20];
+    await page.mouse.move(from, y); await page.mouse.down();
+    await page.mouse.move((from + to) / 2, y, { steps: 4 }); await page.mouse.move(to, y, { steps: 4 });
+    await page.mouse.up();
+  };
+  const tests = () => page.evaluate(() => { const c = JSON.parse(localStorage.getItem('spraakwater:v1')).courses; return Object.values(c).flatMap((x) => Object.values((x && x.tests) || {})); });
+  // Fills the card on top in the page itself: right or wrong, whatever its kind. Returns the kind.
+  const answer = (right) => page.evaluate(async ([sel, good]) => {
+    const el = document.querySelector(sel);
+    const { judge, kindOf } = await import('/src/core/questionkinds.js');
+    const q = window.__bank.find((x) => x.q === el.querySelector('.quiz-q').textContent && (!x.text || el.querySelector('.gap-text')) && (!x.options || [...el.querySelectorAll('.opt')].some((o) => o.textContent.trim() === x.options[0].trim())));
+    if (!q) return `no question for ${el.querySelector('.quiz-q').textContent}`;
+    const kind = kindOf(q);
+    const byText = (s, x) => [...el.querySelectorAll(s)].find((b) => (b.querySelector('.item, .opt-text') || b).textContent.trim() === String(x).trim());
+    if (kind === 'mc' || kind === 'best') { byText('.opt', good ? q.answer : q.options.find((o) => o !== q.answer)).click(); return kind; }
+    if (kind === 'all') for (const o of good ? q.answers : q.options) byText('.opt-tick', o).click();
+    if (kind === 'num') { const i = el.querySelector('.quiz-num'); i.value = good ? String(q.number).replace('.', ',') : '98765'; i.dispatchEvent(new Event('input')); }
+    if (kind === 'gap') { const i = el.querySelector('.gap-input'); if (i) { i.value = good ? q.accept[0] : 'zzz'; i.dispatchEvent(new Event('input')); } else byText('.gap-chip', q.choices.find((c) => judge(q, c) === good)).click(); }
+    if (kind === 'order') for (const x of good ? q.items : [...q.items].reverse()) byText('.order-item', x).click();
+    if (kind === 'match') q.pairs.forEach(([l], i) => { byText('.match-col:first-child .match-item', l).click(); byText('.match-col:last-child .match-item', q.pairs[(i + (good ? 0 : 1)) % q.pairs.length][1]).click(); });
+    return kind;
+  }, [top, right]);
+  const silent = async (when) => {
+    const n = await page.evaluate(() => document.querySelectorAll('.practice-test :is(.fc-wrong, .fc-right, .fc-wrong-part, .fc-back, .fc-buzz, .fc-petrol)').length);
+    check(n === 0, `${when}: something shows right or wrong`);
+  };
+  try {
+    await page.addInitScript(SKIP_WELCOME);
+    await page.goto(server.base);
+    await page.waitForFunction(() => window.__app);
+    if (big) await page.evaluate(() => {
+      const root = document.documentElement;
+      for (const k of ['2xs', 'xs', 'sm', 'base', 'md', 'lg', 'xl', '2xl', '3xl']) { const v = parseFloat(getComputedStyle(root).getPropertyValue(`--text-${k}`)); if (v) root.style.setProperty(`--text-${k}`, `${v * 1.3}px`); }
+    });
+    await page.evaluate(async ([m, l, test]) => {
+      const { MODULES, loadBank } = await import('/src/content/courses/index.js');
+      const meta = MODULES.find((x) => x.id === m);
+      const a = window.__app;
+      a.setState({ ...a.state, settings: { ...a.state.settings, lang: l }, courses: { ...a.state.courses, [meta.subject]: { ...(a.state.courses[meta.subject] || { sessions: [] }), lessons: Object.fromEntries(meta.lessons.map((x) => [x, { passed: 1, read: 1 }])) } } });
+      window.__bank = (await loadBank(m, a.lang)).items;
+      a.go('module', { subject: meta.subject, moduleId: m });
+      a.go('test', { subject: meta.subject, moduleId: m, testId: `${m}/${test}`, from: 'module' });
+    }, [mod, lang, id]);
+    await page.locator(`${top} .reel-next:visible`).waitFor();
+    check(await page.locator('.practice-test .btn-primary:visible').count() === 0, 'a filled button on the intro');
+    await noOverflow(page, where, check);
+    await shot('intro');
+    await swipe(1);
+    const total = Number((await page.locator(`${top} .fc-count`).textContent()).match(/\d+/g)[1]);
+    const seen = new Set();
+    for (let i = 0; i < total; i++) {
+      await page.locator(`${top} .fc-count`, { hasText: new RegExp(`${i + 1} (van|of) ${total}$`) }).waitFor();
+      await cardStill(page);
+      if (i === 0) { await swipe(1); check((await page.locator(`${top} .fc-count`).textContent()).includes(`1 `), 'a swipe passed an open question'); await cardStill(page); }
+      const right = i % 3 !== 1;
+      const kind = await answer(right);
+      check(!kind.startsWith('no '), kind);
+      await silent(`question ${i + 1}`);
+      if (!seen.has(kind)) { seen.add(kind); await noOverflow(page, `${where} ${kind}`, check); if (!['mc', 'best'].includes(kind)) await shot(kind); }
+      const go = page.locator(`${top} .quiz-check`);
+      if (!['mc', 'best'].includes(kind)) { if (i % 2) await swipe(1); else await go.click(); }
+      await silent(`after question ${i + 1}`);
+      if (i === 2) { // back twice, change nothing, on again
+        await swipe(-1); await page.locator(`${top} .fc-count`, { hasText: /3 (van|of)/ }).waitFor();
+        await swipe(-1); await page.locator(`${top} .fc-count`, { hasText: /2 (van|of)/ }).waitFor();
+        await silent('looking back');
+        await shot('back');
+        await swipe(1); await page.locator(`${top} .fc-count`, { hasText: /3 (van|of)/ }).waitFor();
+        await page.locator(`${top} .reel-next`).click();
+      }
+    }
+    await page.locator(`${top}.hand-in`).waitFor();
+    check(await page.locator(`${top} .btn-primary`).count() === 1, 'one filled button on the hand-in card');
+    await tall('.test-hand');
+    await noOverflow(page, where, check);
+    await shot('hand-in');
+    await swipe(1);
+    check(await page.locator('.reel-hint:not(:empty)').count() === 1 && await page.locator(`${top}.hand-in`).count() === 1, 'a swipe handed in, or said nothing');
+    await page.waitForTimeout(700);
+    for (const how of ['cross', 'back']) {
+      await swipe(-1);
+      await page.locator(`${top} .fc-count`).waitFor();
+      if (how === 'cross') await page.locator('.round-top .icon-btn').click(); else await page.goBack();
+      await page.locator(`${top}.hand-in`).waitFor({ timeout: 5000 }).catch(() => check(false, `the ${how} did not go to the hand-in card`));
+    }
+    check((await tests()).length === 0, 'a score before he handed in');
+    await cardStill(page);
+    await page.locator('.test-hand').click();
+    await page.locator(`${top}.test-done`).waitFor();
+    const rec = (await tests())[0];
+    const missed = Math.floor((total + 1) / 3);
+    check(rec && rec.attempts === 1 && rec.last === Math.floor(((total - missed) * 100) / total), `the record: ${JSON.stringify(rec)} of ${total}`);
+    check(await page.locator(`${top} .btn-primary:visible`).count() <= 1, 'more than one filled button on the result');
+    await tall(`${top} .test-back`);
+    await noOverflow(page, where, check);
+    await shot('result');
+    await page.locator(`${top}`).evaluate((e) => { e.scrollTop = e.scrollHeight; });
+    await shot('result-end');
+    await swipe(-1);
+    check(await page.locator(`${top}.test-done`).count() === 1, 'back to the questions after handing in');
+    for (let i = 0; i < total; i++) {
+      await swipe(1);
+      const label = new RegExp(i < missed ? `^(Fout|Wrong), ${i + 1} ` : `^(Goed|Right), ${i - missed + 1} `);
+      await page.locator(`${top} .fc-front .fc-count`, { hasText: label }).waitFor({ timeout: 5000 }).catch(() => check(false, `answer card ${i + 1}: not ${label}`));
+      await cardStill(page);
+      if (i === 0) { await tall(`${top} .answer-turn`); await shot('answer'); }
+      if (i > 1 && i !== missed) continue;
+      if (i) await page.locator(`${top} .answer-turn`).click(); else await page.locator(`${top} .quiz-q`).tap();
+      await page.locator(`${top} .fc-back`).waitFor();
+      await noOverflow(page, where, check);
+      await shot(`answer-back-${i}`);
+    }
+    await page.locator('.round-top .icon-btn').click();
+    await page.locator('.practice-test').waitFor({ state: 'detached' });
+    check((await tests())[0].attempts === 1, 'leaving scored it again');
+  } catch (e) { check(false, e.message.split('\n')[0]); await shot('error').catch(() => {}); } finally { await ctx.close(); }
+  return errors;
+};
+
 // The hard cases: both pilots played to the end once at 360 or 412 px. The block on the subject home (locked, then
 // open), a choice confirmed by a drag, a key and the small arrow, nothing about quality before the end, a reload
 // half way, the review, and no sideways scroll. `big`: all text at 130 percent. `offline`: the last part without a network.
@@ -1916,6 +2052,8 @@ export const microSections = [
   { name: 'Dit ken ik al at 320 px with text at 130 percent and reduced motion', run: knownCheckSection(320, { pass: true, reduced: true, big: true, height: 640 }) },
   { name: 'Ophalen as cards at 360 px with text at 130 percent: every kind, skipped, left halfway three ways', run: dueSection(360, { big: true }) },
   { name: 'Ophalen as cards at 412 px, dark, reduced motion', run: dueSection(412, { scheme: 'dark', reduced: true, height: 892 }) },
+  { name: 'a practice test as cards at 360 px with text at 130 percent: silent until he hands in, then the answers', run: testSection(360, { big: true }) },
+  { name: 'a practice test as cards at 412 px, dark, English, reduced motion', run: testSection(412, { scheme: 'dark', lang: 'en', reduced: true, height: 892 }) },
   ...[360, 412].map((w) => ({ name: `hard cases at ${w} px: both pilots played to the end, reload half way, the review`, run: caseSection({ width: w }) })),
   { name: 'hard cases at 360 px, dark, English, reduced motion, offline after a reload', run: caseSection({ width: 360, scheme: 'dark', lang: 'en', offline: true, ids: ['pm.case.omstellen'] }) },
   { name: 'hard cases at 360 px with all text at 130 percent', run: caseSection({ width: 360, big: true, ids: ['eng.case.pomphuis'] }) },
