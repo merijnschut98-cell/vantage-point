@@ -59,7 +59,7 @@ test('offline state: ready, not ready, installing and the refusals', async () =>
 });
 
 test('app.js keeps the name of a failed registration', () => {
-  assert.match(src('src/app.js'), /register\('\.\/sw\.js'\)[^\n]*\.catch\(\(err\) => \{ app\.swError = err && err\.name; \}\);/);
+  assert.match(src('src/app.js'), /register\('\.\/sw\.js'\)[^\n]*\.catch\(\(err\) => \{ app\.swError = err && err\.name; \}\)\)?;/);
 });
 
 const tick = async () => { for (let i = 0; i < 30; i++) await Promise.resolve(); };

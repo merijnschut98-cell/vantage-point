@@ -31,7 +31,7 @@ No build step. Plain ES modules, a service worker for offline use.
 ```bash
 npm test                                   # unit tests (node --test)
 node src/content/courses/validate.js       # content checks
-npm run serve                              # http://localhost:8080
+npm run serve                              # http://localhost:8080; an edit shows after a reload of the home screen (the new version installs, then the page reloads once).
 node e2e/smoke.mjs                         # Playwright end-to-end smoke test, all of it, in parallel (about 10 minutes)
 E2E_SET=app node e2e/smoke.mjs             # only the steps through the app (about 3 minutes)
 E2E_ONLY=offline node e2e/smoke.mjs        # only the steps whose name or group contains "offline"

@@ -9,7 +9,8 @@ const PERSON = ['spraakwater:v1:backup', 'spraakwater:corrupt:1', 'vp:testgen:v1
 const ONLY_ERASE = ['spraakwater:v1:kept:a@example.com', 'sb-x-auth-token'];
 const DEVICE = ['vp:filmMuted', 'vp:filmSpeed', 'spraakwater:micTrack'];
 const STATE = ['spraakwater:v1']; // replaced as a whole
-const OTHER = ['spraakwater-meta', 'vantage-recordings', 'vantage-films', 'vp-figure', 'vp-film']; // caches, IndexedDB, frame messages
+// Caches, IndexedDB, frame messages, the message to the service worker and the tab's own reload count (sessionStorage).
+const OTHER = ['spraakwater-meta', 'vantage-recordings', 'vantage-films', 'vp-figure', 'vp-film', 'vp-activate', 'vp-rescue'];
 
 test('no stored key without a rule', () => {
   const src = new URL('../src/', import.meta.url);
