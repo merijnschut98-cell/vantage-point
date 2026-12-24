@@ -243,7 +243,7 @@ export default {
           why: 'The weight follows from what all households together spend. At the same rise the bigger item pulls the average harder.',
         },
         {
-          q: 'Say mortgage rates rise sharply while rents and house prices stay the same. What happens directly to the CPI because of that rate rise?',
+          q: 'Say mortgage rates rise sharply while rents and house prices stay the same. The CPI is the figure that measures inflation. What happens to the CPI directly because of the higher rate?',
           hint: 'Check what CBS counts for an owned home, and what it does not.',
           options: ['Nothing directly, since interest is not in the CPI', 'It rises, as monthly payments count as housing costs', 'It rises, because imputed rent follows the mortgage', 'It falls, because people then buy fewer houses'],
           answer: 'Nothing directly, since interest is not in the CPI',
@@ -284,7 +284,7 @@ export default {
       ],
       practice: [
         {
-          q: 'What is in the CPI? Choose all that apply.',
+          q: 'The CPI is the figure from Statistics Netherlands (CBS) that measures inflation. Which of these items count in it? Choose all that apply.',
           kind: 'all',
           hint: 'For each item ask whether a household consumes something, or builds wealth or borrows.',
           options: ['The rent of a flat', 'The purchase price of a house', 'The interest on a car loan', 'A visit to the hairdresser', 'The imputed rent of an owned home'],
@@ -391,7 +391,7 @@ export default {
           why: 'The ECB decides for all euro countries together. DNB takes part in the ECB, but picks no rate of its own. The cabinet has no say in it.',
         },
         {
-          q: 'The ECB raises the deposit facility rate. What is the first link on the way to your mortgage rate?',
+          q: 'The European Central Bank (ECB) raises the rate it sets itself for banks. What is the first link on the way to a higher rate on your mortgage?',
           hint: 'Start with who gets that rate first.',
           options: ['The ECB sends banks a new rate for mortgages', 'Shops adjust their prices to the new rate', 'Parking money earns banks more, so borrowing gets pricier', 'Employers raise wages, so borrowing gets more expensive'],
           answer: 'Parking money earns banks more, so borrowing gets pricier',
@@ -574,7 +574,7 @@ export default {
           why: 'A little inflation keeps room between the target and falling prices. Interest, pay rises and money growth can all exist at zero percent inflation.',
         },
         {
-          q: 'A manager says: “Make the target 3 percent and the problem is solved.” What do opponents see as the best argument against it?',
+          q: 'Inflation is high. A manager says: “Let the ECB raise its inflation target from 2 to 3 percent and the problem is solved.” What do opponents see as the best argument against it?',
           kind: 'best',
           hint: 'Why does a target work in the first place?',
           options: ['Moving the target in the middle of the fight costs trust', 'At 3 percent savings lose their value faster', 'At 3 percent the central bank may not cut the rate', 'The European treaty literally fixes the target at 2 percent'],
@@ -614,7 +614,7 @@ export default {
           why: 'A second-round effect turns a one-off shock into lasting inflation. That is why the ECB watches wages and expectations.',
         },
         {
-          q: 'Match each position to its argument.',
+          q: 'The European Central Bank aims for 2 percent inflation. Not everyone thinks that is the best target. Match each position to its argument.',
           kind: 'match',
           hint: 'Ask of each position which problem it wants to solve or avoid.',
           pairs: [

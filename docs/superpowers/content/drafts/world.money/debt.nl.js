@@ -111,10 +111,10 @@ export default {
           why: 'A kost €300 rente plus €80 kosten, samen €380. B kost €400 aan rente. Zonder kosten is dus niet vanzelf goedkoper.',
         },
         {
-          q: 'Welke uitspraken over een hypotheek kloppen? Kies alle juiste.',
+          q: 'Een vriend koopt zijn eerste huis en vraagt hoe een hypotheek werkt. Welke uitspraken kun je hem als juist meegeven? Kies alle juiste.',
           kind: 'all',
           hint: 'Vraag per zin wat de bank en de lener elkaar beloven.',
-          options: ['Het huis dient als onderpand voor de bank', 'Een vaste rente daalt mee met de markt', 'De rentevaste periode houdt je rente tijdelijk gelijk', 'Rente trek je af, ongeacht hoe je aflost'],
+          options: ['Het huis dient als onderpand voor de bank', 'Een vaste rente daalt mee met de markt', 'De rentevaste periode houdt je rente tijdelijk gelijk', 'Je trekt de rente af van de belasting, hoe je ook aflost'],
           answers: ['Het huis dient als onderpand voor de bank', 'De rentevaste periode houdt je rente tijdelijk gelijk'],
           why: 'Het huis is de zekerheid en de vaste periode houdt de rente gelijk. Voor renteaftrek gelden voorwaarden aan de manier van aflossen.',
         },
@@ -236,7 +236,7 @@ export default {
           why: 'Van de €510 miljard kwam het meeste uit belastingen en premies. Bijna de helft van de uitgaven waren sociale uitkeringen; rente was een veel kleiner deel.',
         },
         {
-          q: 'Een jaar lang heeft de overheid een klein overschot. Wat gebeurt er met de schuld in de badkuip, als er verder niets gebeurt?',
+          q: 'Zie de staatsschuld als het water in een bad. De overheid heeft een jaar lang een klein overschot: er komt meer geld binnen dan ze uitgeeft. Wat gebeurt er met het water, als er verder niets gebeurt?',
           hint: 'Stel je voor wat er uit de kraan komt en wat er wegloopt.',
           options: ['Het water stijgt, want er komt geld binnen', 'Het water blijft gelijk, want de schuld is van eerder', 'Het bad loopt in één jaar leeg', 'Het water zakt, want er wordt meer terugbetaald'],
           answer: 'Het water zakt, want er wordt meer terugbetaald',
@@ -416,21 +416,21 @@ export default {
           why: 'De spread is de prijs van twijfel: hoe groter de kans op problemen, hoe meer vergoeding een belegger wil.',
         },
         {
-          q: 'De rente van een land springt omhoog, terwijl de schuldcijfers maar een klein deel van die sprong verklaren. Waar zouden De Grauwe en Ji vooral naar kijken?',
+          q: 'De rente die een land betaalt springt omhoog, terwijl zijn schuldcijfers maar een klein deel van die sprong verklaren. Waar zouden de economen De Grauwe en Ji vooral naar kijken?',
           hint: 'Wat kan er bij beleggers veranderen als de cijfers hetzelfde blijven?',
           options: ['Naar de coupon op de oude leningen', 'Naar een aparte rente die de ECB daar rekent', 'Naar angst onder beleggers die zichzelf voedt', 'Naar de winst van de banken in dat land'],
           answer: 'Naar angst onder beleggers die zichzelf voedt',
           why: 'Zij vonden voor 2010 en 2011 dat de schuldcijfers de sprong maar deels verklaarden. Andere onderzoekers leggen meer nadruk op de cijfers zelf.',
         },
         {
-          q: 'Welk land maakt volgens de opzet van TPI de meeste kans dat de ECB zijn obligaties koopt?',
+          q: 'De ECB heeft een vangnet, TPI, waarmee ze staatsleningen van een land kan kopen. Welk land maakt volgens de opzet de meeste kans op zulke steun?',
           hint: 'Weeg twee dingen: hoe de financiën ervoor staan en waarom de rente oploopt.',
           options: ['Gezonde financiën, maar de rente schiet zonder duidelijke reden omhoog', 'Een oplopende schuld, waardoor beleggers om goede redenen meer rente vragen', 'De hoogste rente van de eurozone, wat daar ook de oorzaak van is', 'Een lege schatkist, waardoor de regering een directe ECB-lening vraagt'],
           answer: 'Gezonde financiën, maar de rente schiet zonder duidelijke reden omhoog',
           why: 'TPI is bedoeld tegen ongegronde onrust, voor landen met houdbare financiën. De ECB koopt op de markt en leent niet rechtstreeks aan regeringen.',
         },
         {
-          q: 'Een land heeft een schuld van 110 procent van het bbp en wil zijn uitgaven snel verhogen. Wat speelt volgens de Europese afspraken van 2024?',
+          q: 'De EU heeft sinds 2024 nieuwe begrotingsregels. Een land met een schuld van 110 procent van het bbp wil snel veel meer gaan uitgeven. Wat geldt er volgens die regels?',
           hint: 'Kijk naar de grens bij 90 procent en naar wat het plan begrenst.',
           options: ['Niets, want het gaat om het tekort van dit jaar', 'Het land volgt een uitgavenplan en de schuld moet dalen', 'Het land moet de schuld boven 60 meteen aflossen', 'De ECB beslist welke uitgaven het land mag doen'],
           answer: 'Het land volgt een uitgavenplan en de schuld moet dalen',
@@ -447,7 +447,7 @@ export default {
           why: 'De spread is de extra rente die beleggers vragen.',
         },
         {
-          q: 'Zet de keten in volgorde: hoe twijfel zichzelf kan versterken.',
+          q: 'Een land heeft veel schuld. Dan kan twijfel bij de mensen die het geld lenen zichzelf versterken. Zet de stappen in de goede volgorde.',
           kind: 'order',
           hint: 'Begin bij wat beleggers denken en eindig bij de gevolgen voor de schuld.',
           items: ['Beleggers gaan twijfelen aan het land', 'Ze vragen meer rente of verkopen', 'Nieuw lenen wordt duurder voor de staat', 'De schuld wordt zwaarder en de twijfel groeit'],
@@ -475,7 +475,7 @@ export default {
       title: 'Wat kan een land dragen',
       pre: [
         {
-          q: 'Raad eens: tussen 2020 en 2025 daalde de Griekse schuld als deel van de economie met 64 punten. Wat deed de schuld in euro’s?',
+          q: 'Raad eens: de Griekse overheidsschuld, gemeten als deel van de economie, daalde tussen 2020 en 2025 met 64 procentpunten. Wat deed het bedrag van de schuld in euro’s?',
           hint: 'De breuk heeft twee delen. Welke kan sneller veranderen dan het andere?',
           options: ['De euroschuld werd een derde kleiner', 'De euroschuld werd de helft kleiner', 'Die steeg zelfs een klein beetje', 'De euroschuld verdween bijna'],
           answer: 'Die steeg zelfs een klein beetje',
@@ -584,7 +584,7 @@ export default {
           why: 'Blanchard zelf noemde voorwaarden: rente onder groei. Die kan omslaan, en ook beleggers kunnen een toeslag eisen. Dat maakt “voor altijd” te stellig.',
         },
         {
-          q: 'De schuld van een land gaat van 89 naar 91 procent van het bbp. Een collega zegt: “Nu zakt de groei in.” Wat klopt na de discussie van 2013?',
+          q: 'In 2013 kregen economen ruzie over een studie die 90 procent schuld als grens voor de groei zag. Een land gaat van 89 naar 91 procent van het bbp en een collega zegt: “Nu zakt de groei in.” Wat klopt na die discussie?',
           hint: 'Kijk naar wat er bij de nameting veranderde en wat er bleef.',
           options: ['Twee punten erbij geeft geen bewezen knik in de groei', 'Boven 90 procent krimpt de economie gemiddeld', 'Schuld en groei hebben niets met elkaar te maken', 'De grens ligt niet bij 90 maar precies bij 60'],
           answer: 'Twee punten erbij geeft geen bewezen knik in de groei',
@@ -606,12 +606,12 @@ export default {
           why: 'Er is een eigen pot, en de uitkering hangt sterker af van de beleggingen. Oude opbouw wordt meestal omgezet, niet gewist.',
         },
         {
-          q: 'Welke uitspraken over het debat rond invaren kloppen? Kies alle juiste.',
+          q: 'In 2025 stemde de Tweede Kamer over een voorstel: ieder mag zelf kiezen of zijn opgebouwde pensioen meegaat naar het nieuwe pensioenstelsel. Welke uitspraken over dat debat kloppen? Kies alle juiste.',
           kind: 'all',
           hint: 'Vraag per zin welke kant zoiets zou zeggen, en of het bij het voorstel past.',
-          options: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Het voorstel wilde iedereen in het oude stelsel houden', 'Tegenstanders van eigen keuze wezen op de kosten van twee stelsels', 'Tegenstanders van eigen keuze vonden dat die solidariteit aantast', 'Invaren betekent dat oude aanspraken worden gewist'],
+          options: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Het voorstel wilde iedereen in het oude stelsel houden', 'Tegenstanders van eigen keuze wezen op de kosten van twee stelsels', 'Tegenstanders van eigen keuze vonden dat die solidariteit aantast', 'Wie niet wilde overstappen, zou zijn opgebouwde pensioen kwijtraken'],
           answers: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Tegenstanders van eigen keuze wezen op de kosten van twee stelsels', 'Tegenstanders van eigen keuze vonden dat die solidariteit aantast'],
-          why: 'Het voorstel gaf ieder een eigen keuze, het hield niet iedereen in het oude stelsel. Invaren zet oude aanspraken om naar een persoonlijk vermogen.',
+          why: 'Met het voorstel kon je meegaan of in het oude stelsel blijven, zonder je opbouw kwijt te raken. Meegaan heet invaren: oude aanspraken worden dan een persoonlijk vermogen.',
         },
         {
           q: 'Een kennis stelt voor: “Laat de ECB de nieuwe uitgaven van de staat gewoon rechtstreeks betalen.” Wat klopt voor de eurozone?',
@@ -621,7 +621,7 @@ export default {
           why: 'Kopen op de markt, van beleggers, is iets anders dan de staat zelf betalen. Het tweede sluit het Europese verdrag uit.',
         },
         {
-          q: 'Een collega van 50 zegt: “Die overstap raakt mij net zo als iemand van 25.” Wat is het beste antwoord?',
+          q: 'Nederlandse pensioenen gaan over naar een nieuw stelsel. Een collega van 50 zegt: “Die overstap raakt mij net zo als iemand van 25.” Wat is het beste antwoord?',
           hint: 'Denk aan hoe lang een premie nog kan renderen.',
           options: ['Je kunt zelf weigeren dat je oude pensioen meegaat', 'Vooral mensen onder de 30 gaan er waarschijnlijk op achteruit', 'Je oude opbouw valt weg, dus je begint opnieuw bij nul', 'Rond jouw leeftijd kan er nadeel zijn, vraag naar compensatie'],
           answer: 'Rond jouw leeftijd kan er nadeel zijn, vraag naar compensatie',
@@ -630,7 +630,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk standpunt over schuld aan wie of wat erbij past.',
+          q: 'Je leest drie bekende, omstreden uitspraken uit de economie. Koppel elke uitspraak aan wie erbij hoort.',
           kind: 'match',
           hint: 'Vraag per zin of het over rente, een grens of geld gaat.',
           pairs: [

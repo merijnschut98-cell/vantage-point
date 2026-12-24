@@ -98,7 +98,7 @@ export default {
           why: 'With more customers across the border, fixed costs are shared over more units. A single product makes you more fragile, and buying in stays necessary.',
         },
         {
-          q: 'Priya writes a quote in 1 hour and an analysis in 4 hours. Tom needs 3 hours for a quote and 5 for an analysis. If they swap work, who does the analyses?',
+          q: 'Priya writes a quote in 1 hour and an analysis in 4 hours, Tom in 3 and 5 hours. They want to get as much done together as they can by splitting the work. Who does the analyses?',
           hint: 'For each of them, work out how many quotes fit in the time of one analysis.',
           options: ['Priya, as she is an hour faster than Tom at the analysis', 'Priya, as she is the faster of the two at both tasks', 'Neither, as Priya had better keep both tasks herself', 'Tom, as an analysis costs him fewer quotes than her'],
           answer: 'Tom, as an analysis costs him fewer quotes than her',
@@ -420,7 +420,7 @@ export default {
           why: 'Stock is time, a second supplier is choice, closer is distance. None of the three helps against everything.',
         },
         {
-          q: 'A small screw costs next to nothing, but your factory stops without it and there is only one supplier. Which Kraljic box is it in, and what do you do?',
+          q: 'A small screw costs next to nothing, but your factory stops without it and there is only one supplier. Kraljic sorts purchasing into boxes, by weight for profit and supply risk. Which box is the screw in, and what do you do?',
           hint: 'Put the screw on the money axis first and then on the risk axis.',
           options: ['Leverage: negotiate hard on the price', 'Routine: order it as simply as possible', 'Strategic: plan years ahead with the supplier', 'Bottleneck: build stock and find a second supplier'],
           answer: 'Bottleneck: build stock and find a second supplier',
@@ -434,7 +434,7 @@ export default {
           why: 'Closer shortens the road, but one supplier is still one supplier. A fire there hits you just as hard.',
         },
         {
-          q: 'Which statements about research on sanctions are correct according to the lesson? Choose all that apply.',
+          q: 'Sanctions, such as a trade ban, are meant to make a country change course. Researchers look at whether that works. Which statements about that research are correct? Choose all that apply.',
           kind: 'all',
           hint: 'Note what the study counted and what the criticism aimed at.',
           options: ['A large study counted success in about a third of cases', 'Researchers agree on how much sanctions contribute', 'A critic finds that study’s optimism unjustified', 'A sanction that does damage has thereby reached its goal'],
@@ -562,14 +562,14 @@ export default {
       said: 'What you hear: “As long as we make that machine, we just hold China back.”',
       recall: [
         {
-          q: 'A country is the only supplier of a lubricant that every turbine needs. Following the idea of Farrell and Newman: when can it use that as pressure?',
+          q: 'Farrell and Newman described how countries can use mutual dependence as a weapon. A country is the only supplier of a lubricant that every turbine needs. Following their idea, when does that work as pressure?',
           hint: 'Picture the day the deliveries stop.',
           options: ['When the lubricant costs more than the other parts', 'When the lubricant is also used a lot at home', 'When the buyer has the raw material in its own soil', 'When the buyer cannot quickly find another address'],
           answer: 'When the buyer cannot quickly find another address',
           why: 'Power comes from the lack of a way out, not from the price. If the buyer can switch or make it, the pressure is gone.',
         },
         {
-          q: 'Three players explained the limits on chips or their reaction to them. Match each player to what it said itself.',
+          q: 'In 2022 and 2023 new rules came in for exporting advanced chips and chip machines. Three governments spoke about them. Match each government to what it said itself.',
           kind: 'match',
           hint: 'Watch which word each one uses for why.',
           pairs: [
@@ -594,7 +594,7 @@ export default {
           why: 'De-risking lowers vulnerability without decoupling. A fixed price changes nothing about the lack of a way out.',
         },
         {
-          q: 'A study finds that imports cost one region many jobs. Another figure for the whole country, with jobs from exports added, is roughly in balance. What does that national figure hide?',
+          q: 'A study found that cheap imports cost one region many jobs. Count the whole country, with new jobs from exports added, and it is roughly in balance. What does that national figure not show you?',
           hint: 'Think about where new jobs arise and who gets them.',
           options: ['That a loss in one place is not made good in another by itself', 'That the study of the region gave exports far too much weight', 'That in reality no jobs were lost anywhere in the country', 'That imports from China also brought new factories to the region'],
           answer: 'That a loss in one place is not made good in another by itself',
@@ -617,7 +617,7 @@ export default {
           why: 'A licence requirement is not a ban. Exports can still be delayed or refused though, so a second source and some stock remain wise.',
         },
         {
-          q: 'Which questions belong to weighing an export ban? Choose all that apply.',
+          q: 'A government is thinking about banning the export of a machine to a certain country. Which questions help to weigh whether that is wise? Choose all that apply.',
           kind: 'all',
           hint: 'Think about effect, counter-moves and costs.',
           options: ['Can the other side build an alternative itself', 'Is the machine on the maker’s price list', 'Can the other side hit back with something else', 'Do allies join the ban'],
