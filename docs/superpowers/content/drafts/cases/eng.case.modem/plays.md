@@ -13,4 +13,4 @@ Picks per step s1 to s5 (option letters). Figures from the app's own scoring.
 | Mark wins | b bd a a c | 40 | learning | kastje, open | omweg |
 | Careful and slow | a ae b d b | 60 | learning | alleen |  |
 
-All 2560 paths: mean 56, 85 or more 2.1 percent, 60 or more 43.7 percent. Always the longest or the shortest option scores 36 to 63.
+All 2560 paths: mean 56, 85 or more 2.1 percent, 60 or more 43.7 percent. Always the longest or the shortest option scores 50 to 63.

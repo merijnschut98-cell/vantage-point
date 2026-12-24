@@ -13,4 +13,4 @@ Picks per step s1 to s5 (option letters). Figures from the app's own scoring.
 | Please the coach | b bd c b c | 43 | learning | beloofd, stil | laten |
 | Mixed | b bc a b b | 50 | learning | stil |  |
 
-All 2560 paths: mean 56, 85 or more 2.1 percent, 60 or more 43.7 percent. Always the longest or the shortest option stays at 70 or under.
+All 2560 paths: mean 56, 85 or more 2.1 percent, 60 or more 43.7 percent. LEN

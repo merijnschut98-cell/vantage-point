@@ -7,6 +7,7 @@
 - The supplier's box sits on the control system and has its own line out, around the firewall. Samira does not approve it as it is. An approved connection needs a firewall rule, a test and a stop of the line: Saturday 11 April.
 - Operators can tally each stop in four boxes (feeder, glue, folding, other); writing sentences does not work.
 - The maintenance log holds only 11 calls in a month.
+- On the 26th the tally sheets point to the feeder; the board says yes if the machine figures show the same. Without tallies the decision is put off, or taken on 23 April.
 - From Monday 16 to Wednesday 25 March: eight working days of tallying.
 
 ## People
@@ -23,10 +24,10 @@
 | Flag | Set by | Used |
 |---|---|---|
 | kastje | s1 b (harm) | line at s2 and s3, ending |
-| later | s3 b (ok) | line at s4 |
-| geturfd | s3 d (best) | line at s4 |
-| omweg | s3 a (risky) | line at s4, ending |
-| stiekem | s3 c (harm) | line at s4, ending |
+| later | s3 b (ok) | line at s4 and s5 |
+| geturfd | s3 d (best) | line at s4 and s5 |
+| omweg | s3 a (risky) | line at s4 and s5, ending |
+| stiekem | s3 c (harm) | line at s4 and s5, ending |
 | zelf | s4 c (risky) | ending |
 | alleen | s4 d (risky) | ending |
 | open | s5 c (harm) | ending |
@@ -45,13 +46,13 @@ s1 d (read the manual yourself) is risky without an ending: it loses a few days 
 | s2 b what does the board decide | best | can sink "we need machine data" |
 | s2 d can operators tally | best | can sink "only a box is in time" |
 | s2 a maintenance calls | ok | shows the log is thin |
-| s2 e what the approved route takes | ok | dates the other way, chooses nothing |
+| s2 e what the approved route takes | ok | Samira is already on it; does not say whether the data is needed |
 | s2 c price and trial length | risky | says nothing about what it may do |
 | s3 d tally until the 26th | best | in time, no connection; wins while tallying works |
 | s3 b move the decision | ok | right if nothing can be counted by hand |
 | s3 a go to the IT manager | risky | over Samira's head |
 | s3 c box by day only | harm | a rejected connection switched on |
-| s4 b network Samira, data maintenance | best | one name per task that stays |
+| s4 b maintenance signs for the connection, Samira for the network | best | one name to call, and it stays |
 | s4 a Mark owns it | ok | right if maintenance has nobody |
 | s4 c yourself until June | risky | nobody else learns it |
 | s4 d all with Samira | risky | no user-owner |
@@ -71,4 +72,4 @@ s1 d (read the manual yourself) is risky without an ending: it loses a few days 
 
 ## Not yet done
 
-Not reviewed. Nobody who runs OT has read it. Story data without a source: all figures, dates, the 45,000 euros, the price of the box.
+Reviewed on 24 December 2026 (`docs/superpowers/content/reviews/cases-next4-review.md`). Nobody who runs OT has read it. Story data without a source: all figures, dates, the 45,000 euros, the price of the box.

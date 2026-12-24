@@ -3,10 +3,10 @@
 ## What really happens
 
 - A kitchen factory in Gelderland; orders reach customers late too often. Eight employees spoke one by one, promised: reported without names. Monday 2 March first impression, Thursday 5 March the presentation.
-- Five of the eight say planning decisions are reversed after release. The sharpest example (promises on Friday afternoon to the biggest customer, without the planning) comes from Lotte, the only one who can see it.
-- Hans wants to act, not punish: one example and one day is enough for him.
+- Five of the eight say planning decisions are reversed after release. The sharpest example (on Friday afternoon sales promises the biggest customer an earlier date, without asking planning) comes from Lotte, the only one in planning who sees it.
+- Hans wants to act, not punish: one good example is enough for him.
 - A colleague says that someone who complained in a team meeting last year got no more overtime. It is hearsay; the case does not confirm it.
-- Six weeks later a second round in assembly, paid and in writing.
+- Six weeks later a second round in assembly, paid.
 
 ## People
 
@@ -48,7 +48,7 @@
 | s3 b leave it out | ok | right if she cannot be reached |
 | s3 c change day and customer | risky | a made-up fact |
 | s3 d verbatim without name | harm | only she can know it |
-| s4 d Hans first says what changes, replies on paper | best | the team sees something before it must speak |
+| s4 d Hans first says what changes, then typed replies without names, through the consultant | best | the team sees something before it must speak |
 | s4 b you lead the group without him | ok | right if nobody dares with him there |
 | s4 a Hans does the round | risky | silence or standing out |
 | s4 c Hans visits the open ones | harm | your selection |
@@ -68,4 +68,4 @@
 
 ## Not yet done
 
-Not reviewed. Story data without a source: all figures, names, the overtime story.
+Reviewed on 24 December 2026 (`docs/superpowers/content/reviews/cases-next4-review.md`). Story data without a source: all figures, names, the overtime story.
