@@ -84,7 +84,7 @@ Micro lessons are a proposal; between 3 and 8 per lesson. **Bold** is said out l
 | 3 `concede` *Geef een punt toe* | Which objection you grant and which you answer. Naming one without an answer costs you | `which`, `grant`, `answer`, `keep`, **`reply`** | Reply, two lines | toegeven, weerleggen | `speak.words.differ` |
 | 4 `yield` *Buigen of blijven* | Decide beforehand what would change your mind. Move a senior without beating him in public. Give in out loud without shrinking. What you never give away: a finding that is true | `before`, `public`, `bend`, `truth`, **`reply`** | Reply, three lines | omslagpunt, gezicht laten houden | `pm.negotiate.senior` |
 
-Changes from the proposal, with the reason: `debate` gets `opinion:o28` (juniors who lead improvement projects), because `speak.structure.prep` uses `o03`. `loaded` starts `frame:f67` in place of `pressure:p10`: Merijn approved the frame `loaded`, and its other home is nowhere; the age question comes back in the Reply. `blank` has a Reply in place of a Take, because someone who loses the thread is usually pulled out of it.
+Changes from the proposal, with the reason: `debate` gets `opinion:o28` (juniors who lead improvement projects), because `speak.structure.prep` uses `o03`. `loaded` starts `frame:f67` in place of `pressure:p10`: the frame `loaded` was made for this lesson (his answer to question 4), and no other lesson starts it; the age question comes back in the Reply. `blank` has a Reply in place of a Take, because someone who loses the thread is usually pulled out of it.
 
 `frame:f63` to `f68`: only `f67` is started. Do not use the situation of any `pressure`, `work` or `frame` prompt in a lesson, except in the part that starts it.
 
@@ -107,9 +107,9 @@ Rules for a Reply: the lines give the facts, or they stand in `text` (at most 40
 
 | Topic | Its situations | Names | Not |
 |---|---|---|---|
-| `nerves` | An industrial laundry (hotel linen, towels, the folding machine); planners and drivers of a bus company; a furniture maker (paint shop, dust from the saw room); a rental firm for care beds; a first talk at a chocolate factory; **team: one opening in `longday`** | Lotte, Theo | the drill topic |
+| `nerves` | An industrial laundry (hotel linen, towels, the folding machine); planners and drivers of a bus company; a furniture maker (paint shop, dust from the saw room); a rental firm for care beds; a first talk at a chocolate factory; **team: one opening in `longday`** | Esther, Theo | the drill topic |
 | `quick` | The lift with a site manager; a choice between two suppliers of cardboard boxes; a brewery that plans bottling; a trade podcast; farewell drinks of a shift leader at a client; **team: the end-of-season party in `impromptu`** | Marleen, Wim | selling yourself in 30 seconds (`w07`) |
-| `hard` | A wholesaler of medicines and its returns; a printing works; a flower auction; a water company and its leak measurements, with their own expert | Carla, Peter | changeover time (`p01`), any prompt `p02` to `p29` |
+| `hard` | A wholesaler of medicines and its returns; a printing works; a flower auction; a water company and its leak measurements, with their own expert | Carla, Gijs | changeover time (`p01`), any prompt `p02` to `p29` |
 | `defend` | The daily start at a firm that maintains lifts; packing at a web shop; a hospital kitchen; recycling yards with a regional manager who wants a finding out of the report | Mirjam, Arjan | "we moved the stations last year" (`p06`) |
 
 About one in ten situations is about his team: the two above, and nothing else. Also not here: every situation listed as used in `speak-structure-contract.md` (its own table and the list of `speak.words`).
