@@ -73,6 +73,20 @@ try {
   await back(); w = await where(); check(w.screen === 'home' && w.subject === 'start' && w.vp === 0, `then the start screen ${JSON.stringify(w)}`);
   await left('after the chain');
 
+  // a turned theme card on the subject page: back turns it back first, then leaves the page
+  await open();
+  await tap('.start-tile-eng');
+  await tap('.theme-card');
+  w = await where(); check(w.vp === 2 && await page.locator('.theme-back:not([hidden])').count() === 1, `a turned card is one entry more: ${JSON.stringify(w)}`);
+  await back(); w = await where(); check(w.screen === 'home' && w.subject === 'eng' && await page.locator('.theme-grid:not([hidden])').count() === 1, `back turns the card back: ${JSON.stringify(w)}`);
+  // and from a module opened on a turned card: the module, the turned card, the cards, the start screen
+  await tap('.theme-card');
+  await tap('.theme-row');
+  await back(); w = await where(); check(w.screen === 'home' && w.subject === 'eng' && await page.locator('.theme-back:not([hidden])').count() === 1, `from the module back to the turned card: ${JSON.stringify(w)}`);
+  await back(); check(await page.locator('.theme-grid:not([hidden])').count() === 1, 'then the card turns back');
+  await back(); w = await where(); check(w.screen === 'home' && w.subject === 'start' && w.vp === 0, `then the start screen ${JSON.stringify(w)}`);
+  await left('after the turned card');
+
   // back and the cross go to the same place: a lesson opened from the start screen returns there
   for (const how of ['back', 'cross']) {
     await open();

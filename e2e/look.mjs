@@ -1,5 +1,5 @@
 // The look on phone sizes (look plan Task 7): 390x844 and 320x640, light and dark. Opens the start screen, a course home
-// (with the standing panel), the Prestaties home with its subject tabs, a lesson part, the lesson end and a module screen with the look-back card, from seeded
+// (its theme cards), the Prestaties home with its subject tabs, a lesson part, the lesson end and a module screen with the look-back card, from seeded
 // localStorage state, and asserts: no horizontal scroll; .bubble and img.guide inside the viewport; at most one .bubble
 // visible per screen; the summit dot inside the hero on the lesson end; the guide images loaded. One screenshot per screen
 // in e2e/out-look/. Prints "ok ..." / "FAIL ..." per check; exits non-zero on any FAIL.
@@ -148,15 +148,21 @@ const choiceIdx = (page) => page.evaluate(async ([moduleId, lessonId]) => {
 
 const SCREENS = [
   { name: 'start', setup: async (page) => { await seed(page, stateOf({ subject: 'start' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.screen.start').waitFor(); } },
-  { name: 'course', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(() => window.__app.go('home')); await page.locator('.standing').waitFor(); } },
+  { name: 'course', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(() => window.__app.go('home')); await page.locator('.subject-page .theme-grid').waitFor(); } },
   {
     // Prestaties: one module open (perf.data) among seven still to come; and the four subject tabs, at every phone width and with larger text.
     name: 'course-perf',
     desktop: true,
-    setup: async (page) => { await seed(page, stateOf({ subject: 'perf' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.map-place').first().waitFor(); },
+    setup: async (page) => { await seed(page, stateOf({ subject: 'perf' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.course-perf .theme-grid').waitFor(); },
     extra: async (page, check) => {
-      check((await page.locator('.map-place.coming[role="img"]').count()) === 7 && (await page.locator('.map-place[role="button"], .map-place[tabindex]').count()) === 1
-        && (await page.locator('.map-place[role="button"][data-module="perf.data"]').count()) === 1, 'the seven coming places are pictures, not buttons; perf.data is the one button');
+      let soon = 0; let open = 0;
+      for (let i = 0; i < await page.locator('.theme-card').count(); i++) {
+        await page.locator('.theme-card').nth(i).click();
+        soon += await page.locator('div.theme-row.is-soon').count();
+        open += await page.locator('button.theme-row').count();
+        await page.locator('.theme-turn').click();
+      }
+      check(soon === 7 && open === 1, `the seven coming modules are rows without a button, perf.data is the one button (${soon}, ${open})`);
       const size = page.viewportSize();
       const widths = size.width < 560 ? (size.width === 390 ? [320, 360, 384, 390, 430] : [320]) : [size.width];
       // Android's font size 1.3 scales the pixel text sizes, so the tokens are scaled here.

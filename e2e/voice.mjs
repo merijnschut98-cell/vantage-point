@@ -157,12 +157,12 @@ for (const width of [320, 360, 390]) {
   await page.goto(server.base);
   await page.waitForFunction(() => window.__app);
   await page.evaluate(() => window.__app.setSubject('speak'));
-  await page.locator('.speak-modules').waitFor();
+  await page.locator('.speak-home .theme-grid').waitFor();
   await noOverflow(page, `${width} Speaking home`);
-  check(await page.locator('.speak-modules .module-row').count() === 5, `${width}: five module rows`);
+  check(await page.locator('.speak-home .theme-card').count() === 5, `${width}: five module cards`);
   const speakIds = await page.evaluate(async () => { const { MODULES, isComing } = await import('/src/content/courses/index.js'); const own = MODULES.filter((m) => m.subject === 'speak'); return { open: own.filter((m) => !isComing(m)).map((m) => m.id), coming: own.filter(isComing).map((m) => m.id) }; });
-  check(await page.locator('.speak-modules button.module-row').count() === speakIds.open.length, `${width}: the open modules are buttons, and only those`);
-  check(await page.locator('.speak-modules .module-coming button').count() === 0, `${width}: a coming module has no button`);
+  check(await page.locator('.speak-home button.theme-card').count() === speakIds.open.length, `${width}: the open modules are buttons, and only those`);
+  check(await page.locator('.speak-home .theme-card.is-soon button').count() === 0, `${width}: a coming module has no button`);
   // "Alle oefeningen" fold opens
   const fold = page.locator('details.practice-fold > summary');
   if (await fold.count()) { await fold.click(); await page.locator('.drill-groups').waitFor(); }
@@ -171,14 +171,14 @@ for (const width of [320, 360, 390]) {
   await page.screenshot({ path: `${out}/voice-${width}-home.png`, fullPage: true });
   // the quick round button is there
   check(await page.locator('.quick-btn').count() === 1, `${width}: quick round`);
-  await page.locator('.speak-modules button.module-row', { hasText: 'Hoe je het zegt' }).click();
+  await page.locator('.speak-home button.theme-card', { hasText: 'Hoe je het zegt' }).click();
   await page.locator('.module-screen .chapters').waitFor();
   await noOverflow(page, `${width} voice module screen`);
   await page.screenshot({ path: `${out}/voice-${width}-module.png`, fullPage: true });
   // a coming module opened by id goes back to the Speaking home
   if (speakIds.coming.length) {
     await page.evaluate((moduleId) => window.__app.go('module', { subject: 'speak', moduleId }), speakIds.coming[0]);
-    await page.locator('.speak-modules').waitFor();
+    await page.locator('.speak-home .theme-grid').waitFor();
   }
   // the real-week topic picker offers only the open modules under Spreken
   await page.evaluate(() => window.__app.go('realweek'));
