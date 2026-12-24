@@ -1804,6 +1804,7 @@ export const testSection = (width, { scheme = 'light', reduced = false, big = fa
       if (!['mc', 'best'].includes(kind)) { if (i % 2) await swipe(1); else await go.click(); }
       await silent(`after question ${i + 1}`);
       if (i === 2) { // back twice, change nothing, on again
+        await page.locator(`${top} .fc-count`, { hasText: /4 (van|of)/ }).waitFor(); // the moment the tap shows takes no swipe
         await swipe(-1); await page.locator(`${top} .fc-count`, { hasText: /3 (van|of)/ }).waitFor();
         await swipe(-1); await page.locator(`${top} .fc-count`, { hasText: /2 (van|of)/ }).waitFor();
         await silent('looking back');
