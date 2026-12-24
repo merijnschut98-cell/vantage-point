@@ -79,7 +79,7 @@ export default {
             '“Denk aan rekeningen die je hebt voorgeschoten en nog niet terug hebt.”',
             '“Denk aan een monteur met half werk aan vijf machines tegelijk.”',
             '“Dat is het werk waaraan we begonnen zijn en wat nog niet klaar is.”',
-            '“Bij ons in de hal liggen nu een stuk of veertig halve orders.”',
+            '“Bij ons ligt voorraad in de hal: een stuk of veertig halve orders.”',
           ],
           answer: '“Denk aan rekeningen die je hebt voorgeschoten en nog niet terug hebt.”',
           why: 'Voorschieten en wachten op je geld kent zij. De monteur is ook een beeld, maar uit de werkplaats, niet van haar bureau. De veertig orders zijn goed om daarna te noemen: ze zeggen nog niet waarom dat erg is.',
