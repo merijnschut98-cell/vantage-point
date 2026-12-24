@@ -1749,7 +1749,9 @@ export const testSection = (width, { scheme = 'light', reduced = false, big = fa
   const answer = (right) => page.evaluate(async ([sel, good]) => {
     const el = document.querySelector(sel);
     const { judge, kindOf } = await import('/src/core/questionkinds.js');
-    const q = window.__bank.find((x) => x.q === el.querySelector('.quiz-q').textContent && (!x.text || el.querySelector('.gap-text')) && (!x.options || [...el.querySelectorAll('.opt')].some((o) => o.textContent.trim() === x.options[0].trim())));
+    // several questions may share their first line ("Vul het woord in"): one of their own words has to be on the card too
+    const own = (x) => (x.text ? x.text.split('___')[0] : x.options ? x.options[0] : x.items ? x.items[0] : x.pairs ? x.pairs[0][0] : '').trim();
+    const q = window.__bank.find((x) => x.q === el.querySelector('.quiz-q').textContent && el.textContent.includes(own(x)));
     if (!q) return `no question for ${el.querySelector('.quiz-q').textContent}`;
     const kind = kindOf(q);
     const byText = (s, x) => [...el.querySelectorAll(s)].find((b) => (b.querySelector('.item, .opt-text') || b).textContent.trim() === String(x).trim());
