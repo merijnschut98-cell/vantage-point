@@ -147,7 +147,7 @@ export default {
           why: 'You say what you think and then really ask. The other three have your answer built in: the foreman hears what you want and repeats it back.',
         },
         {
-          q: 'A colleague says: “The new planner doesn’t pick up the phone.” What do you say?',
+          q: 'A colleague says: “The new planner doesn’t pick up the phone.” You know nothing more and want to hear what is going on. What do you ask?',
           hint: 'How many questions can he hold in his head?',
           options: [
             '“When did you ring, how often, and did you tell him?”',
@@ -318,7 +318,7 @@ export default {
           why: 'Three of them fill it in already: a risk, a backlog, a comparison. So repeating her word is not enough. Only she knows what is in it: waiting, explaining to the customer, or overtime.',
         },
         {
-          q: 'Vera says: “Six pairs of trousers came back from the customer yesterday. Still the hem. I’ve stopped saying anything about it.” Which words are good hooks? Choose every right answer.',
+          q: 'Vera says: “Yesterday six pairs of trousers came back from the client. Still the hem. I’m not saying anything about it anymore.” Which words show there is more behind it, worth following up? Choose all that apply.',
           kind: 'all',
           hint: 'Which words make you want to know what came before?',
           options: ['still', 'yesterday', 'stopped saying anything', 'six', 'the customer'],
@@ -326,7 +326,7 @@ export default {
           why: '“Still” points to a history, and if she has stopped, she did say something before. “Yesterday”, “six” and “the customer” are facts you can ask later.',
         },
         {
-          q: 'You hear one line: “I did the whole course and actually I still don’t know if I’m going to use it.” Which question takes the word with the most in it?',
+          q: 'A colleague says: “I’ve done the whole course and actually I don’t know yet whether I’ll use it.” You want to follow up on the word with the most behind it. Which question do you ask?',
           hint: 'Which word announces something that hasn’t been said yet?',
           options: [
             '“How long did that course take altogether?”',
@@ -338,7 +338,7 @@ export default {
           why: '“Actually, I don’t know” is the part that is still open. The length and the sign-up are facts, and explaining it to someone is your plan.',
         },
         {
-          q: 'Put in the right order how you ask Vera further.',
+          q: 'Vera is telling you about a problem in her sewing workshop. You want to follow up on one word that stands out. Put your steps in the right order.',
           kind: 'order',
           hint: 'What must you have heard before you can pick anything?',
           items: [
@@ -350,7 +350,7 @@ export default {
           why: 'Listen first, then pick, then ask, then go quiet. If you pick while she is still talking, you miss the end of her sentence, and that is often where the best hook is.',
         },
         {
-          q: 'Match each line to the question that carries on from its strongest hook.',
+          q: 'Three colleagues say something with more behind it. Which question do you ask after which sentence?',
           kind: 'match',
           hint: 'In each line, look for what comes back, what doesn’t sit right, or what is hanging on.',
           pairs: [
@@ -507,7 +507,7 @@ export default {
           why: 'Wide first, with no guess in it. “What is wrong with the layout” starts with what too, but he said nothing about the layout. The walking is your idea as well. And you can only check once you have heard something.',
         },
         {
-          q: 'You go through the funnel with Stefan. Put your sentences in the right order.',
+          q: 'Stefan, a zookeeper, comes to you with a problem about the feed. Put your four sentences in a good order.',
           kind: 'order',
           hint: 'What do you end with, and why not start there?',
           items: [
@@ -574,7 +574,7 @@ export default {
       ],
       practice: [
         {
-          q: 'The zoo has a penguin that in the mornings only eats herring from the left tub. Stefan is complaining. Which wide question do you ask?',
+          q: 'Stefan, a zookeeper, complains: in the mornings one penguin eats herring from the left tub and nowhere else. You know nothing more and want to hear his whole story. Which question do you ask?',
           hint: 'Does that question start with his story or with the tub?',
           options: [
             '“Does the right tub have a different kind of herring?”',
@@ -768,14 +768,14 @@ export default {
           why: 'She said nothing about May: no yes and no no. Fill in either one and you promise the team something she didn’t say. And with “clear” you walk off with a half answer.',
         },
         {
-          q: 'Put a hard question upwards in the right order.',
+          q: 'You want to ask your director something awkward, for instance whether your department is going to disappear. Put the steps in the right order.',
           kind: 'order',
           hint: 'What must she know before the question arrives?',
           items: [
             'Choose whether to ask alone or in the meeting',
             'Say in one sentence why you are asking',
             'Ask one question and then go quiet',
-            'Hand back what you got and ask the rest or a moment',
+            'Repeat what you did hear and ask for the rest or a time',
           ],
           why: 'The place first, because the answer depends on it. Then the reason, then the question, and only after the silence what you do with her answer.',
         },

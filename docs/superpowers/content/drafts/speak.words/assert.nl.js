@@ -8,7 +8,7 @@ export default {
       title: 'Zacht, hard of helder',
       pre: [
         {
-          q: 'Een collega stuurt je de cijfers voor de tweede week te laat. Na welke zin weet ze wat er mis is en wat jij volgende week van haar wilt?',
+          q: 'Een collega levert jou elke week cijfers. Ze zijn nu voor de tweede week op rij te laat. Na welke zin weet ze wat er mis is en wat jij van haar wilt?',
           hint: 'Stel dat jij de collega bent. Na welke zin hoef je niets meer te vragen?',
           options: [
             '“Sorry dat ik weer zeur, maar kan het misschien iets eerder?”',
@@ -110,7 +110,7 @@ export default {
           why: 'De eerste zin klinkt aardig, maar niemand hoeft er iets mee. De tweede lokt een verdediging uit. De derde noemt iets wat je kunt nakijken en vraagt één ding.',
         },
         {
-          q: 'Je zegt tegen een logistiek medewerker: “De pallet stond om kwart over zes nog in het magazijn. (…) Zet jij hem morgen om zes uur bij de lijn?” Welke zin zet je op de puntjes, als ‘wat ik denk’?',
+          q: 'Je spreekt een logistiek medewerker aan: “De pallet stond om kwart over zes nog in het magazijn. (…) Zet jij hem morgen om zes uur bij de lijn?” Op de puntjes zeg je wat jij ervan denkt. Welke zin werkt daar het best?',
           hint: 'Stel dat jij die medewerker bent. Bij welke zin wil je helpen, en bij welke wil je jezelf verdedigen?',
           options: [
             '“Jij vindt op tijd leveren niet zo belangrijk.”',
@@ -136,19 +136,19 @@ export default {
           why: 'Ze hoort wat haar lijst opleverde en wat je vandaag wilt. De zin over de grafiek is ook helder en prima als je haast hebt, maar er zit niets in over haar werk. “Topper” klinkt warm, maar het verzoek is weg.',
         },
         {
-          q: 'Je luistert je heldere versie terug, en hij klinkt als een verwijt. Wat probeer je als eerste?',
+          q: 'Je oefent hardop een verzoek aan een collega: “Stuur je de cijfers voortaan dinsdag?” In de opname klinkt het als een verwijt. Wat probeer je als eerste?',
           hint: 'Kijk bij elke optie wat er met je verzoek gebeurt.',
           options: [
             'Dezelfde zin trager zeggen, met een rustig einde',
             'Er “sorry” voor zetten, dan klinkt de zin vriendelijker',
             'Dinsdag weglaten, zodat het verzoek minder streng is',
-            'Er een langere uitleg bij geven over het rapport',
+            'Er een langere uitleg over de cijfers bij geven',
           ],
           answer: 'Dezelfde zin trager zeggen, met een rustig einde',
           why: 'Het verwijt zit in hoe je het zegt. Haal je de dag weg of zet je er “sorry” voor, dan klinkt het misschien zachter, maar weet de ander ook minder goed wat je wilt.',
         },
         {
-          q: 'Je hoort in je eigen opname: “Het overleg begon drie keer te laat. We komen niet meer aan de acties toe. Dit moet echt beter.” Wat verbeter je?',
+          q: 'Je wilt een collega die het ochtendoverleg opent, aanspreken. In je proefopname hoor je: “Het overleg begon drie keer te laat. We komen niet meer aan de acties toe. Dit moet echt beter.” Wat verbeter je?',
           hint: 'Loop de drie zinnen langs. Bij welke zin weet de ander morgen nog niet wat hij moet doen?',
           options: [
             'De laatste zin: vraag om iets concreets, zoals “Open jij het morgen om half negen?”',
@@ -162,7 +162,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Welke zinnen zijn ‘wat ik zie’? Kies alle juiste antwoorden.',
+          q: 'Je wilt een probleem bespreken en begint met wat je zelf hebt gezien of gehoord, niet met wat je ervan vindt. Welke zinnen kun je daarvoor gebruiken? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Bij welke zinnen kun je samen naar iets toe lopen of iets openen om het te controleren?',
           options: [
@@ -349,7 +349,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je hebt net iets gevraagd of geweigerd, en je zegt er nog iets achteraan. Koppel het zinnetje aan wat het doet.',
+          q: 'Je vraagt of weigert iets en plakt er nog een zinnetje achter. Wat richt elk zinnetje aan?',
           kind: 'match',
           hint: 'Bedenk per zinnetje wat de ander er nu mee kan doen wat eerst niet kon.',
           pairs: [
@@ -505,7 +505,7 @@ export default {
           why: 'Hij hoort dat een feit je antwoord veranderde. Zeg je dat hij het vaak genoeg vroeg, dan leert hij dat aandringen bij jou werkt. En sorry hoeft niet: je eerste nee klopte met wat je toen wist.',
         },
         {
-          q: 'Je manager zei: “Ik heb al gezegd dat er maandag iemand langskomt.” Wat betekent dat voor jouw nee?',
+          q: 'Je hebt nee gezegd tegen een extra klant, omdat je week vol zit. Je manager zegt daarop: “Ik heb al gezegd dat er maandag iemand langskomt.” Wat betekent dat voor jouw nee?',
           hint: 'Je reden was een volle week. Wat doet zijn zin met die reden?',
           options: [
             'Veel: er ligt een belofte aan een klant, en die gaat voor',
@@ -517,7 +517,7 @@ export default {
           why: 'Zijn belofte maakt jouw week niet leger. Hij zit wel met een probleem, dus help hem zoeken: “Zullen we kijken wie er maandag kan gaan?” Zo blijf je staan en laat je hem niet alleen.',
         },
         {
-          q: 'Je manager begint voor de derde keer over de bakkerij. Je vraagt wat erachter zit. Hij zegt: “Ik heb hier niemand anders voor.” Wat is het beste antwoord?',
+          q: 'Je manager wil dat je er een klant bij neemt, een bakkerij. Je hebt al twee keer nee gezegd. Hij begint er weer over: “Ik heb hier niemand anders voor.” Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Bedenk bij elk antwoord wat jullie daarna tegen elkaar zouden zeggen.',
           options: [
@@ -696,7 +696,7 @@ export default {
           why: 'Misschien is dit zijn nee, misschien kijkt hij echt in zijn agenda. Je maakt het makkelijk om nee te zeggen, en dan hoor je het. “Wees gewoon direct” vraagt hem te praten zoals jij.',
         },
         {
-          q: 'Bas zegt: “We zijn al tien jaar vrienden. Dan kun je mij toch wel laten beginnen?” Wat is het beste antwoord?',
+          q: 'Je bent captain van je team en hebt besloten dat je vriend Bas zondag op de bank begint. Hij zegt: “We zijn al tien jaar vrienden. Dan kun je mij toch wel laten beginnen?” Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Hij zegt twee dingen: iets over zondag en iets over jullie. Welk antwoord laat geen van beide liggen?',
           options: [

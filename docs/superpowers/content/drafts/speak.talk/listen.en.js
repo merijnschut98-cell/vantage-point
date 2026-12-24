@@ -179,11 +179,11 @@ export default {
       ],
       practice: [
         {
-          q: 'The baker sighs: “That till again.” Put the conversation in the right order.',
+          q: 'The baker grumbles: “That till again.” Put the conversation that follows in the right order.',
           kind: 'order',
           hint: 'Where do you hear a correction, and what must come before it?',
           items: [
-            'You look at him and wait until he has finished',
+            'You listen until he has finished grumbling',
             '“Your till is broken, and now you do all the sums in your head. Is that it?”',
             '“It still does the sums. It’s just the receipt that won’t come out.”',
             '“Ah, so anyone who wants a receipt gets it from you in pen.”',
@@ -338,7 +338,7 @@ export default {
           why: 'She can now say yes, or “no, I saw it coming”. “You’re disappointed” may be spot on, but you tell her what she feels and how you caught her. With “level-headed” you believe her words and miss the drawing.',
         },
         {
-          q: 'A colleague worked on a poster for three months. “They took my name off it.” His voice shakes. Which answer is as big as what you hear?',
+          q: 'A colleague spent three months on a poster and says in a shaking voice: “My name has been taken off.” Which answer matches how hard this hits him?',
           hint: 'Put the sentences in order from small to big.',
           options: [
             '“That’s a bit of a shame for you, isn’t it?”',
@@ -823,13 +823,13 @@ export default {
           why: 'Someone can let a note or the coffee pass, and nobody notices. “Go on, just say it” sounds warm, but whoever stays silent now is really saying that he is not at ease. That is saying something too.',
         },
         {
-          q: 'Christmas Eve. Everyone praises Dad’s soup, made from Grandma’s recipe. Grandma is the one person who says nothing. Put what follows in the right order.',
+          q: 'Christmas Eve. Everyone praises Dad’s soup, made from Grandma’s recipe. Grandma alone says nothing, and you want to know why. Put what happens next in the right order.',
           kind: 'order',
           hint: 'What do you need from Grandma before Dad may hear anything?',
           items: [
             '“Grandma, it’s your recipe. Is there anything we should know? Later is fine too.”',
-            '“No, dear. You just enjoy it.”',
-            'In the kitchen she whispers: “There’s no mace in it.”',
+            '“It’s nothing, love. You enjoy your soup.”',
+            'Later, in the kitchen, she whispers: “There’s no mace in it.”',
             '“May I tell Dad that?”',
             'Dad gets a jar of mace, and doesn’t ask who it’s from',
           ],

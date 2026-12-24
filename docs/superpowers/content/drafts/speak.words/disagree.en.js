@@ -123,7 +123,7 @@ export default {
           why: 'Summing up is not agreeing, so it works when you disagree too. A compliment you don’t mean makes your second sentence hard to believe.',
         },
         {
-          q: 'A colleague wants to rearrange the whole warehouse this weekend. You already said: “You want nobody to have to search any more.” What is the best second sentence?',
+          q: 'A colleague wants to rearrange the whole warehouse this weekend. You have your doubts. You already said: “You want nobody to have to search any more.” What is the best thing to say next?',
           kind: 'best',
           hint: 'See which sentence gives a reason and also does something with what he wants.',
           options: [
@@ -149,7 +149,7 @@ export default {
           why: 'Without a reason and another route he can only ask “why not?” or repeat his plan. A compliment or an apology gives him nothing to work with.',
         },
         {
-          q: 'Match each sentence to what it does.',
+          q: 'A colleague makes a proposal for the department and you respond. What are you doing with each of these sentences?',
           kind: 'match',
           hint: 'Read each sentence right to the end. What does the other person know then that they didn’t before?',
           pairs: [
@@ -281,7 +281,7 @@ export default {
       said: 'What colleagues say: “It took under a minute, and I knew what to do differently on Wednesday.”',
       recall: [
         {
-          q: 'A colleague promised the client something without checking with you. Put your feedback in the order of this lesson.',
+          q: 'This morning your colleague promised the client a report for Friday without checking with you. So you have to move your visit on Thursday. You raise it with him. Put your sentences in the right order.',
           kind: 'order',
           hint: 'Start with where and when. End with what he can do next time.',
           items: [
@@ -293,7 +293,7 @@ export default {
           why: 'First the moment, then what he did, then what it cost you, then what you ask. If you start with the request, he doesn’t know where it comes from.',
         },
         {
-          q: 'You think a colleague reports sloppily. Which sentence belongs in the place of behaviour?',
+          q: 'You think a colleague reports sloppily and are going to give him feedback. You first want to say what he did, without your judgement. Which sentence do you choose?',
           hint: 'With which sentence can the two of you open something and check it?',
           options: [
             '“Your report last week really was rather sloppy.”',
@@ -317,7 +317,7 @@ export default {
           why: 'His reply is about himself, so he heard a judgement. A compliment first would not have changed that. Go back to the moment: “I mean Friday, the two totals.”',
         },
         {
-          q: 'A colleague was going to book a meeting room for the talk with the client and forgot. Which effect is best to name?',
+          q: 'Your colleague was going to book a meeting room for a talk with a client and forgot. In your feedback you want to say what came of it. Which sentence is best to use?',
           hint: 'Which consequence did you go through yourself, and can he picture it?',
           options: [
             '“Everyone in the team finds that really very annoying.”',
@@ -341,7 +341,7 @@ export default {
           why: 'This sentence has no place. It turns one lorry into a case file, and the other person will talk about those months instead of about counting this afternoon.',
         },
         {
-          q: 'You said about an A3: “You drew a new cart, but it doesn’t say why fitters walk now. Because of that I couldn’t follow the step.” Which request fits after it?',
+          q: 'A colleague shows you his A3. You say: “You drew a new cart, but it doesn’t say why fitters walk now. Because of that I couldn’t follow the step.” Which request do you end with?',
           hint: 'After which request does he know what he will do this afternoon?',
           options: [
             '“Could you take a sharper look at the whole solution?”',
@@ -355,7 +355,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each sentence of the feedback to its name.',
+          q: 'You give a colleague feedback about the daily start, in four sentences. Which one is the situation, which the behaviour, which the effect and which the request?',
           kind: 'match',
           hint: 'First find the sentence that asks for something, then the sentence that only names a moment.',
           pairs: [
@@ -524,7 +524,7 @@ export default {
           why: 'You switch openly from telling to asking, and you can follow up any answer. Telling again gets another defence, and walking away leaves the schedule tight.',
         },
         {
-          q: 'A learner wants to try a different sequence at one workbench for an hour. You expect it to fail, and still you ask a question. When would you simply tell him instead?',
+          q: 'A learner wants to spend an hour at one workbench doing his steps in a different order. You expect it to fail, but you ask a question so that he learns from it. When would you simply tell him?',
           hint: 'Look for what changes in the situation itself, and not just in the conversation.',
           options: [
             'If a second coach also thinks that his sequence won’t work',
@@ -536,13 +536,13 @@ export default {
           why: 'Then a miss suddenly costs a lot, and the room to learn is gone. Someone agreeing with you still leaves it an expectation. And thinking is just what your question was meant to start.',
         },
         {
-          q: 'Match each situation to what you do.',
+          q: 'Sometimes it is better to ask a colleague questions, sometimes better to say what you know. What do you do in each of these situations?',
           kind: 'match',
           hint: 'For each one, see who knows something the other misses, and how much hurry there is.',
           pairs: [
             ['An operator knows the machine better than you, and there is time', 'Ask and listen'],
             ['You have a fact your colleague misses, and it has to happen today', 'Tell it, with your reason'],
-            ['Your questions have been going round for ten minutes', 'Switch aloud to telling'],
+            ['You have asked questions for ten minutes and got nowhere', 'Say aloud: no more questions, this is what I see'],
           ],
           why: 'The choice follows from who knows what and how much time there is. And a choice that isn’t working may be changed.',
         },
@@ -727,7 +727,7 @@ export default {
           why: 'Both keep three weeks. The best one shows you heard what he wants and gives a next moment. The short answer fits when he asks a third time and nothing is left to discuss.',
         },
         {
-          q: 'You practised your message and hear: “The good news first: the tests are going fine. Just the handover will be a bit later.” What is the problem?',
+          q: 'You have to tell someone that the handover will be late. You practise out loud and hear: “The good news first: the tests are going fine. Just the handover will be a bit later.” What is the problem?',
           hint: 'Write down what the other person knows for sure after these sentences, and what not yet.',
           options: [
             'The news comes after something good, and it sounds small and vague',
@@ -741,7 +741,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You bring bad news that touches the other person. Put the steps in the order of this lesson.',
+          q: 'You have to tell a colleague something that will hit him hard, for example that his contract will not be renewed. Put the steps in the right order.',
           kind: 'order',
           hint: 'Which step can you take only after the other person has said or done something?',
           items: [

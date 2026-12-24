@@ -296,13 +296,13 @@ export default {
           why: 'Those are what, where and today. The car plants and your report may well be true and interesting, but they don’t help him with his mould. If he wants to know, he will ask.',
         },
         {
-          q: 'Put the explanation of a reorder card in the order of this lesson: what, where, today.',
+          q: 'You are explaining to a new colleague how to reorder material with a card. Put your three sentences in a good order.',
           kind: 'order',
           hint: 'Start with the sentence that says what the thing is.',
           items: [
             '“A card is an order: make another full bin of these.”',
-            '“Look, that yellow card at the bottom of the bin of caps.”',
-            '“From today you put it on the board as soon as you see it.”',
+            '“A card like that sits at the bottom of the bin with the caps: look, the yellow one.”',
+            '“See it lying there? Then, from today, hang it on the board.”',
           ],
           why: 'First what it is, then where he sees it, then what he does. Start with the action and he doesn’t know yet what you are talking about.',
         },
@@ -447,7 +447,7 @@ export default {
           why: 'His answer shows what he does now and which words he uses. If he says yes to “have you ever heard of it”, you know little; that question is enough if you only want to know whether the word is new. What he wants from it is a good question too, but then you hear his goal, not his knowledge.',
         },
         {
-          q: 'Wouter says: “Stock is my daily work, but I don’t know those cards.” Where do you begin?',
+          q: 'You are going to explain to Wouter how reordering with cards works. He says: “Stock is my daily work, but I don’t know those cards.” Where do you start?',
           hint: 'What do you no longer have to teach him?',
           options: [
             'At what stock costs, so he sees why it matters',
@@ -459,7 +459,7 @@ export default {
           why: 'He knows stock better than you do. What is new is what the cards change, so begin there. The cupboard is a good picture for someone who never reorders anything; he does it every day. And rules without that difference are just things to memorise.',
         },
         {
-          q: 'Which questions make the other person use your explanation? Pick all the right ones.',
+          q: 'You have explained to a colleague how reordering with cards works. Which questions show you that he can apply it himself? Choose all that apply.',
           kind: 'all',
           hint: 'Can he answer it with just “yes”?',
           options: [
@@ -476,7 +476,7 @@ export default {
           why: 'These two can only be answered by using your explanation. “Could you explain this” looks like it, but a polite yes will do. And with “which part was hard” you hear what he thinks of it, not what he can do with it.',
         },
         {
-          q: 'After your explanation Fatma says: “So if a point is above the line, I reject that batch.” What is the best answer?',
+          q: 'You explained a control chart to Fatma, a graph of measurements with limit lines that come from the process itself. She says: “So with a point above the line I reject that batch.” What is the best answer?',
           kind: 'best',
           hint: 'Whose slip is it that she thinks this now, and what does she need?',
           options: [
@@ -503,7 +503,7 @@ export default {
           why: 'A football corner can go straight in, this one can’t: that is where your picture stops. The other sentences are true too, but football is just the same. They make your explanation longer and don’t stop him getting it wrong.',
         },
         {
-          q: 'Put the steps of an explanation to a colleague in the order of this lesson.',
+          q: 'You are going to explain something new to a colleague using a comparison. Put the steps in a good order.',
           kind: 'order',
           hint: 'What do you need to know before you choose a picture?',
           items: [
@@ -517,7 +517,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each picture to the sentence that says where it stops.',
+          q: 'You explain something with a comparison and add where it stops being true. Which sentence goes with which comparison?',
           kind: 'match',
           hint: 'What do you do in real life that your picture leaves out?',
           pairs: [
@@ -648,7 +648,7 @@ export default {
           why: 'Both systems get the same two points. The other sentences sound complete, but something is missing in each: the training for B, the cost of both, or the training for A. That B is nicer or reliable says nothing about A.',
         },
         {
-          q: 'The director said last week: “I don’t want another customer without power for four hours.” You compare one crew with two. Which measure is best to put first?',
+          q: 'The director said: “I don’t want any more customers without power for four hours.” You are comparing one crew of fault engineers with two for him. Which figure per option is best to put first?',
           kind: 'best',
           hint: 'Which figure answers exactly his worry?',
           options: [
@@ -662,7 +662,7 @@ export default {
           why: 'His worry is the long outage. The average drive is a good second, and fits if he had brought up the ordinary outage. But an average hides exactly those extremes that keep him awake. Cost belongs in there too, but it isn’t what he brought up.',
         },
         {
-          q: 'You want two crews. Which sentence about the one crew would its supporter recognise?',
+          q: 'You want two crews of engineers, your colleague wants one. Before you give your advice, you sum up his proposal. Which sentence would he recognise as his own story?',
           hint: 'What does the supporter say as an argument?',
           options: [
             '“That crew is cheaper, although customers do wait longer for power.”',
@@ -692,7 +692,7 @@ export default {
           why: 'Money, experience and rostering work are what you give up. The extra half hour on the road is a price too, but it belongs to the other option. Mention just that one, and your advice seems to be free.',
         },
         {
-          q: 'The director knows a choice has to be made and has two minutes. Money hasn’t come up yet. What is the best first sentence?',
+          q: 'The director has to choose between one and two crews of engineers. He knows that, he has two minutes, and money has not come up yet. What is the best first sentence?',
           kind: 'best',
           hint: 'What does he want to hear before he looks at the clock?',
           options: [
@@ -718,7 +718,7 @@ export default {
           why: 'Only then do you compare along the same points. Naming as many upsides looks fair, but he still doesn’t know what your option costs. Announcing a preference is polite, and changes nothing about that.',
         },
         {
-          q: 'You record your advice and hear at the end: “So yes, those are sort of the two sides.” How do you end the second time?',
+          q: 'You are practising your advice to the director: two crews of engineers instead of one. In your recording you end like this: “So yeah, that’s more or less both sides.” How do you end the second time?',
           hint: 'What should the decision maker do after your last sentence?',
           options: [
             '“So: two crews cost more, but customers get their power back sooner.”',

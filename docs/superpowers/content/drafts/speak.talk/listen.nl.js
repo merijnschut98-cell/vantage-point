@@ -179,11 +179,11 @@ export default {
       ],
       practice: [
         {
-          q: 'De bakker zucht: “Die kassa weer.” Zet het gesprek in de goede volgorde.',
+          q: 'De bakker moppert: “Die kassa weer.” Zet het gesprek dat volgt in de goede volgorde.',
           kind: 'order',
           hint: 'Waar hoor je iets verbeteren, en wat moet daar dus voor zitten?',
           items: [
-            'Je kijkt hem aan en wacht tot hij is uitgepraat',
+            'Je luistert tot hij klaar is met mopperen',
             '“Je kassa is kapot, en nu reken je alles uit je hoofd. Klopt dat?”',
             '“Rekenen doet hij nog. Alleen de bon komt er niet meer uit.”',
             '“Ah, en wie een bon wil, krijgt hem van jou met de pen.”',
@@ -338,7 +338,7 @@ export default {
           why: 'Ze kan nu ja zeggen, of “nee hoor, ik zag het aankomen”. “Je bent teleurgesteld” is misschien raak, maar je vertelt haar wat ze voelt en hoe je haar betrapt hebt. Met “nuchter” geloof je haar woorden en mis je de tekening.',
         },
         {
-          q: 'Een collega werkte drie maanden aan een poster. “Mijn naam is er afgehaald.” Zijn stem trilt. Welk antwoord is even groot als wat je hoort?',
+          q: 'Een collega werkte drie maanden aan een poster en zegt met trillende stem: “Mijn naam is er afgehaald.” Welk antwoord past bij hoe hard dit hem raakt?',
           hint: 'Leg de zinnen op volgorde van klein naar groot.',
           options: [
             '“Dat is best wel jammer voor je, hè?”',
@@ -823,13 +823,13 @@ export default {
           why: 'Een briefje of de koffie kan iemand laten lopen, en niemand merkt het. “Zeg het maar gerust” klinkt warm, maar wie nu zwijgt, zegt eigenlijk dat hij zich niet op zijn gemak voelt. Dat is ook iets zeggen.',
         },
         {
-          q: 'Kerstavond. Iedereen prijst de soep van papa, naar het recept van oma. Alleen oma zegt niets. Zet het vervolg in de goede volgorde.',
+          q: 'Kerstavond. Iedereen prijst de soep van papa, naar het recept van oma. Alleen oma zegt niets, en jij wilt weten waarom. Zet in de goede volgorde wat er dan gebeurt.',
           kind: 'order',
           hint: 'Wat heb je van oma nodig voordat papa iets mag weten?',
           items: [
             '“Oma, het is jouw recept. Is er iets wat we moeten weten? Mag ook straks.”',
-            '“Nee hoor, kind. Eet maar lekker door.”',
-            'In de keuken fluistert ze: “Er zit geen foelie in.”',
+            '“Er is niets, kind. Eet maar lekker door.”',
+            'Later, in de keuken, fluistert ze: “Er zit geen foelie in.”',
             '“Mag ik dat aan papa vertellen?”',
             'Papa krijgt een potje foelie, en vraagt niet van wie',
           ],

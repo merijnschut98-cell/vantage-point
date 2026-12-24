@@ -123,7 +123,7 @@ export default {
           why: 'Samenvatten is geen instemmen, dus het kan ook als je het oneens bent. Een compliment dat je niet meent, maakt je tweede zin ongeloofwaardig.',
         },
         {
-          q: 'Een collega wil dit weekend het hele magazijn opnieuw indelen. Je zei al: “Je wilt dat niemand meer hoeft te zoeken.” Wat is de beste tweede zin?',
+          q: 'Een collega wil dit weekend het hele magazijn opnieuw indelen. Jij hebt je twijfels. Je zei al: “Je wilt dat niemand meer hoeft te zoeken.” Wat is de beste zin om daarna te zeggen?',
           kind: 'best',
           hint: 'Kijk welke zin een reden geeft en ook iets doet met wat hij wil.',
           options: [
@@ -149,7 +149,7 @@ export default {
           why: 'Zonder reden en zonder andere weg kan hij alleen vragen “waarom niet?” of zijn plan herhalen. Een compliment of excuus geeft hem niets om mee te werken.',
         },
         {
-          q: 'Koppel elke zin aan wat hij doet.',
+          q: 'Een collega doet een voorstel voor de afdeling en jij reageert. Wat doe je met elk van deze zinnen?',
           kind: 'match',
           hint: 'Lees elke zin helemaal uit. Wat weet de ander daarna wat hij eerst niet wist?',
           pairs: [
@@ -281,7 +281,7 @@ export default {
       said: 'Wat collega’s zeggen: “Het duurde nog geen minuut, en ik wist wat ik woensdag anders moest doen.”',
       recall: [
         {
-          q: 'Een collega zegde bij de klant iets toe zonder overleg. Zet je feedback in de volgorde van deze les.',
+          q: 'Je collega beloofde de klant vanmorgen een rapport voor vrijdag, zonder met jou te overleggen. Daardoor moet jij je bezoek van donderdag verzetten. Je spreekt hem aan. Zet je zinnen in de goede volgorde.',
           kind: 'order',
           hint: 'Begin bij waar en wanneer. Eindig bij wat hij de volgende keer kan doen.',
           items: [
@@ -293,7 +293,7 @@ export default {
           why: 'Eerst het moment, dan wat hij deed, dan wat dat jou kostte, dan wat je vraagt. Begin je met het verzoek, dan weet hij niet waar het vandaan komt.',
         },
         {
-          q: 'Je vindt dat een collega slordig rapporteert. Welke zin hoort op de plek van gedrag?',
+          q: 'Je vindt dat een collega slordig rapporteert en gaat hem feedback geven. Je wilt eerst zeggen wat hij deed, zonder je oordeel. Welke zin kies je?',
           hint: 'Bij welke zin kunnen jullie samen iets openslaan om hem te controleren?',
           options: [
             '“Je rapport van vorige week was echt behoorlijk slordig.”',
@@ -317,7 +317,7 @@ export default {
           why: 'Zijn antwoord gaat over hemzelf, dus hij hoorde een oordeel. Een compliment vooraf had dat niet veranderd. Ga terug naar het moment: “Ik bedoel vrijdag, de twee totalen.”',
         },
         {
-          q: 'Een collega zou een vergaderzaal reserveren voor het gesprek met de klant en vergat het. Welk effect kun je het best noemen?',
+          q: 'Je collega zou een vergaderzaal reserveren voor een gesprek met een klant en vergat het. In je feedback wil je zeggen wat het gevolg was. Welke zin kun je het best gebruiken?',
           hint: 'Welk gevolg heb je zelf meegemaakt, en kan hij zich voorstellen?',
           options: [
             '“Iedereen in het team vindt dat heel erg vervelend.”',
@@ -341,7 +341,7 @@ export default {
           why: 'Deze zin heeft geen plek. Hij maakt van één vrachtwagen een dossier, en de ander gaat over die maanden praten in plaats van over het tellen van vanmiddag.',
         },
         {
-          q: 'Je zei over een A3: “Je tekende een nieuwe kar, maar er staat niet bij waarom monteurs nu lopen. Daardoor kon ik die stap niet volgen.” Welk verzoek past erachter?',
+          q: 'Een collega laat je zijn A3 zien. Je zegt: “Je tekende een nieuwe kar, maar er staat niet bij waarom monteurs nu lopen. Daardoor kon ik die stap niet volgen.” Met welk verzoek sluit je af?',
           hint: 'Na welk verzoek weet hij wat hij vanmiddag gaat doen?',
           options: [
             '“Kun je de oplossing als geheel nog wat scherper bekijken?”',
@@ -355,7 +355,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke zin van de feedback aan zijn naam.',
+          q: 'Je geeft een collega feedback over de dagstart, in vier zinnen. Welke zin is de situatie, welke het gedrag, welke het effect en welke het verzoek?',
           kind: 'match',
           hint: 'Zoek eerst de zin die om iets vraagt, en dan de zin die alleen een moment noemt.',
           pairs: [
@@ -524,7 +524,7 @@ export default {
           why: 'Je wisselt openlijk van zeggen naar vragen, en op elk antwoord kun je door. Nog eens zeggen levert nog eens verdedigen op, en weglopen lost de krappe planning niet op.',
         },
         {
-          q: 'Een leerling wil aan één werkbank een uur lang een andere volgorde proberen. Jij verwacht dat het niet werkt, en toch stel je een vraag. Wanneer zou je het hem wél gewoon zeggen?',
+          q: 'Een leerling wil een uur lang aan één werkbank zijn handelingen in een andere volgorde doen. Jij verwacht dat het niet werkt, maar stelt een vraag, zodat hij ervan leert. Wanneer zou je het wél gewoon zeggen?',
           hint: 'Zoek wat er in de situatie zelf verandert, en niet alleen in het gesprek.',
           options: [
             'Als een tweede coach ook denkt dat zijn volgorde niet gaat werken',
@@ -536,13 +536,13 @@ export default {
           why: 'Dan kost een misser ineens veel, en is de ruimte om te leren weg. Dat een ander het met je eens is, maakt het nog steeds een verwachting. En nadenken is juist wat je vraag moest doen.',
         },
         {
-          q: 'Koppel elke situatie aan wat je doet.',
+          q: 'Soms kun je een collega beter vragen stellen, soms beter zeggen wat jij weet. Wat doe je in elk van deze situaties?',
           kind: 'match',
           hint: 'Kijk per situatie wie iets weet wat de ander mist, en hoeveel haast er is.',
           pairs: [
             ['Een operator kent de machine beter dan jij, en er is tijd', 'Vragen en luisteren'],
             ['Jij hebt een feit dat je collega mist, en het moet vandaag', 'Het zeggen, met je reden'],
-            ['Je vragen draaien al tien minuten rond', 'Hardop wisselen naar zeggen'],
+            ['Je stelt al tien minuten vragen en komt niet verder', 'Hardop zeggen: ik stop met vragen, dit zie ik'],
           ],
           why: 'De keuze volgt uit wie wat weet en hoeveel tijd er is. En een keuze die niet werkt, mag je veranderen.',
         },
@@ -727,7 +727,7 @@ export default {
           why: 'Beide houden drie weken. De beste laat horen wat hij wil en geeft een volgend moment. Het korte antwoord past als hij het voor de derde keer vraagt en er niets meer te bespreken is.',
         },
         {
-          q: 'Je oefende je bericht en hoort terug: “Eerst het goede nieuws: de tests lopen prima. Alleen wordt de oplevering wat later.” Wat is het probleem?',
+          q: 'Je moet iemand vertellen dat de oplevering later wordt. Je oefent hardop en hoort: “Eerst het goede nieuws: de tests lopen prima. Alleen wordt de oplevering wat later.” Wat is het probleem?',
           hint: 'Schrijf op wat de ander na deze zinnen zeker weet, en wat nog niet.',
           options: [
             'Het nieuws staat achter iets goeds, en het klinkt klein en vaag',
@@ -741,7 +741,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je brengt slecht nieuws dat de ander zelf raakt. Zet de stappen in de volgorde van deze les.',
+          q: 'Je moet een collega iets vertellen dat hem hard raakt, bijvoorbeeld dat zijn contract niet wordt verlengd. Zet de stappen in de goede volgorde.',
           kind: 'order',
           hint: 'Welke stap kun je pas zetten als de ander iets heeft gezegd of gedaan?',
           items: [

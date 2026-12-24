@@ -123,7 +123,7 @@ export default {
           why: 'Who does what, and by when: that can start tomorrow. “Get to work on it” sounds like a request too, but on what exactly, and when is it done? The benefits sum up your story and ask nothing.',
         },
         {
-          q: 'Put the sentences of a short talk about the front desk in order.',
+          q: 'You give colleagues a short presentation about the reception desk. Your request has to be the last thing they hear. Put the four sentences in a good order.',
           kind: 'order',
           hint: 'Which sentence announces, and after which one does everyone get up?',
           items: [
@@ -149,13 +149,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Which piece of the close is each sentence? Match them.',
+          q: 'These are some of the sentences in your presentation about the reception desk. What does each sentence do in your talk?',
           kind: 'match',
           hint: 'Read each one and ask whether it looks ahead, tells something, keeps something back or asks something.',
           pairs: [
             ['“I’ll show where visitors get stuck, then ask you something.”', 'Opening'],
             ['“At the desk there is just one chair for people waiting.”', 'One of the points'],
-            ['“What I saw in the car park, I’ll email on Friday.”', 'What you keep back'],
+            ['“What I saw in the car park, I’ll email on Friday.”', 'What you leave for later'],
             ['“On Monday, send visitors by the side door and report back.”', 'Close'],
           ],
           why: 'The opening announces, a point tells what you found, the rest goes in the email and the close asks for something with a moment attached.',
@@ -256,7 +256,7 @@ export default {
       said: 'What visitors say after a good tour: “I always knew where we were.”',
       recall: [
         {
-          q: 'You tell fitters first how a new form works and then when it takes effect. Which sentence is the bridge?',
+          q: 'You first explain to engineers how to fill in a new form and then when it starts. Which sentence best takes you from the first part to the second?',
           hint: 'Look for the sentence that faces both ways.',
           options: [
             '“That’s how you fill it in. Is that clear to your crew so far?”',
@@ -285,7 +285,7 @@ export default {
           why: 'In these two the second follows from the first: “only” and “so” make the link. “That was the scrap, my next point is the rosters” is a tidy bridge, but you don’t hear what those two have to do with each other.',
         },
         {
-          q: 'Your talk opens with the queue at the canteen till. Point two is the waiting time, point three the new chairs. You can’t find a bridge. What is best?',
+          q: 'Your talk opens with the queue at the canteen till. Point two is the waiting time, point three the new chairs. You cannot find a good sentence to lead into the chairs. What is the best thing to do?',
           kind: 'best',
           hint: 'Lay your third point next to your first sentence.',
           options: [
@@ -336,7 +336,7 @@ export default {
           why: 'Each bridge names what is done and opens what comes: from seeing to explaining, from explaining to acting, from acting to asking.',
         },
         {
-          q: 'A friend is showing you his new house. In the kitchen he says: “So no cooking happens here.” Which sentence takes you upstairs with a bridge?',
+          q: 'A friend is showing you round his new house. In the kitchen he says: “No cooking goes on here.” Then he wants to go upstairs. Which sentence connects the kitchen with upstairs?',
           hint: 'A good bridge carries something from one room into the next.',
           options: [
             '“Right, up the stairs we go then, mind the little step.”',
@@ -463,7 +463,7 @@ export default {
           why: 'She is stuck with the late hours, so that is what she listens to. The fitters’ trouble is a good first sentence for their team leader, and the late jobs for the planner. Ask for the trial once she has recognised her problem.',
         },
         {
-          q: 'You propose to Tom that the boxes on the rack are arranged by size. Which sentence names the benefit for him?',
+          q: 'Tom runs the packing department. You suggest to him sorting the boxes on the rack by size. Which sentence names a benefit for him?',
           hint: 'Tom walks round his own department tomorrow. What does he see?',
           options: [
             '“Your people don’t have to do a thing, I’ll put up the stickers.”',
@@ -487,7 +487,7 @@ export default {
           why: 'One bay, one week, a start date: that is manageable. “A few doors sometime soon” sounds just as small, but after her yes you still have to agree where and when. Bays along the whole dock are too big for a short talk.',
         },
         {
-          q: 'The woman in charge of the dock says: “A bay like that costs me space.” You want the trial at door four. What is the best answer?',
+          q: 'You want to tape off a bay for empty pallets at loading door four for a week. The loading dock supervisor says: “A bay like that costs me space.” What is the best answer?',
           kind: 'best',
           hint: 'She gets something back on her worry first. Where do you end after that?',
           options: [
@@ -531,7 +531,7 @@ export default {
           why: 'Less flattening and a slower-filling skip he sees himself. Ordering fewer boxes is a gain too, and CO2 figures count as well, but someone else notices those.',
         },
         {
-          q: 'Who gets which first sentence? Match them.',
+          q: 'You want to bring in a smaller box for small orders and put it to three people. Who gets which first sentence?',
           kind: 'match',
           hint: 'For each person, think about what is on their desk this week.',
           pairs: [
@@ -656,7 +656,7 @@ export default {
       said: 'What a chair may say after a good short version: “Clear. Send that page and we’ll decide.”',
       recall: [
         {
-          q: 'You had ten minutes on half-empty return trips and now get three. You are asking for a four-week trial. What belongs in your core version? Choose all that apply.',
+          q: 'You had ten minutes to ask for a trial with the lorries’ return trips, and now you get three. What do you keep in your talk? Choose all that apply.',
           kind: 'all',
           hint: 'What must someone know to say yes? The rest can go on paper.',
           options: [
@@ -709,7 +709,7 @@ export default {
           why: 'They hear where you stand and get time to choose. “It can be adjusted later” takes the pressure off, but a quick yes with many open questions often comes back. Take it off the agenda, and you don’t use your three minutes.',
         },
         {
-          q: 'Your long version builds up and puts the request in the last sentence. Halfway, the chair says: “Wrap up, your time’s gone.” What has the steering group heard?',
+          q: 'Your ten-minute talk first gives all the reasons and asks for something in the last sentence. Halfway through, the chair says: “Wrap up, your time is up.” What has the steering group heard by then?',
           hint: 'Picture your story in two halves. What is in the second?',
           options: [
             'The reasons, and what you’re asking follows from those',

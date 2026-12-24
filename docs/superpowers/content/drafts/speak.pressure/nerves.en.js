@@ -145,7 +145,7 @@ export default {
           why: 'You give an honest answer, and then you’re back at your subject. “Can you tell?” is an understandable question, but you’ll walk in thinking about your face. Tell everyone in a minute, and you open with your nerves.',
         },
         {
-          q: 'Beforehand you gave your nerves an 8. Listening back, you hear a 5. Only your first sentence is far too fast. What do you do in the second take?',
+          q: 'You recorded a short update. Beforehand you thought your nerves would sound like an 8 out of 10; on playback you hear a 5. Your first sentence alone goes much too fast. What do you do in the second recording?',
           hint: 'One thing stood out. So how much needs to change?',
           options: [
             'You wait until you feel calmer, and then record',
@@ -300,7 +300,7 @@ export default {
           why: 'You can picture the umbrella and the glove, and you say them without tripping. “The objective is the centralisation” says the same in written language. And “we’ll be talking about” names the subject, not what will change.',
         },
         {
-          q: 'Your bag is still on the table and you have a cable in your hand. Eight people go quiet. Put your fixed start in the right order.',
+          q: 'You are about to open a meeting. Your bag is still on the table and you have a cable in your hand. Eight people fall silent. Put your steps in the right order.',
           kind: 'order',
           hint: 'What has to be done before you look at someone? And what comes only once you have someone?',
           items: [
@@ -336,7 +336,7 @@ export default {
           why: 'The noise is gone by then, and everyone hears your start properly in one go. Summing up for the latecomer is kind, but after two sentences there is little to sum up, and the rest are waiting. A joke is fine, as long as you then go back to your first sentence.',
         },
         {
-          q: 'In your round you hear five ‘ums’, each just before a new sentence. Tomorrow you open a meeting. What do you take from this?',
+          q: 'You practised a one-minute talk out loud. In the recording you hear ‘um’ five times, each time just before a new sentence. Tomorrow you open a meeting. What do you do differently then?',
           hint: 'Where do they sit? What else could be there?',
           options: [
             'You learn your whole opening by heart, so there is no gap',
@@ -537,7 +537,7 @@ export default {
           why: 'If you still have your last sentence, that’s the shortest way back. If time is nearly up, the core goes first. And once everyone can see it, one ordinary sentence is calmer than pretending.',
         },
         {
-          q: 'You jumped to your core sentence, and the steering group is about to say yes to the door. Then you remember what you left out: the paint shop will be down for two days. What do you say?',
+          q: 'You lost your thread and went straight to your main point. The steering group is about to say yes. Then you remember what you skipped: your plan stops the paint shop for two days. What do you say?',
           hint: 'What exactly are they saying yes to now?',
           options: [
             '“Great. What it means for the paint shop, I’ll email you today.”',
@@ -563,7 +563,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A friend is telling a joke. “A penguin walks into a pub, sits down at the bar, and…” He has forgotten the rest. How does he pick up his last point?',
+          q: 'A friend is telling a joke: “A penguin walks into a café, sits down at the bar, and…” Then for a moment he loses the rest of the joke. How does he best carry on?',
           hint: 'What was the last thing the penguin did?',
           options: [
             '“So there he is, this penguin, at the bar, with his little legs…”',
@@ -575,7 +575,7 @@ export default {
           why: 'He keeps the penguin at the bar, and meanwhile he looks for the punchline. Starting all over can help too, but then he’ll soon be stuck in exactly the same spot. The punchline was never found.',
         },
         {
-          q: 'Colleagues are making up an emergency sentence for their next presentation. Which ones will do the job? Pick every correct answer.',
+          q: 'Some colleagues prepare a sentence for when they lose their thread during a presentation. Which sentences let them carry on well? Choose all that apply.',
           kind: 'all',
           hint: 'Say the sentence out loud. Does the room know afterwards that you’ll go on?',
           options: [
@@ -805,7 +805,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A waiter drops a bowl of soup at table four. It has been cleaned up. Then he walks over to table five, where they saw it all. How does he begin?',
+          q: 'A waiter drops a bowl of soup at table four. It has been cleared up. Then he walks to table five, where they saw it all. He does not want their meal to be about the soup. What does he start with?',
           hint: 'What did the people at table five come for?',
           options: [
             '“Sorry about that a moment ago. It gave me a fright as well.”',
@@ -822,7 +822,7 @@ export default {
           hint: 'Ask of each thing: who will be in trouble over this, and when?',
           pairs: [
             ['At twelve a mechanic drives to the address you got wrong', 'Ring now'],
-            ['You promised the director a list before five', 'On your closing note, with a time next to it'],
+            ['You promised the director a list before five', 'Write it down, with a time'],
             ['Someone sighed when you started talking', 'Leave it until tonight, if you still remember it then'],
           ],
           why: 'The mechanic will soon be at the wrong door, so you can’t ring too early. The list has time, but it also has a limit. And that sigh? Maybe his train was late.',

@@ -129,7 +129,7 @@ export default {
           why: 'She was right that you said three, so “Right” fits. Without “Does that help?” the answer is good, and enough if she is already nodding. But she has just questioned your figure. If you ask nothing, she may still be on three while you move on.',
         },
         {
-          q: 'Carla cuts in: “Isn’t a second table like that an expensive joke?” It costs two hours a day and saves two days of waiting. Put your reaction in the right order.',
+          q: 'You propose a second checking table for returns. Carla cuts in: “Isn’t a second table like that rather expensive?” It costs two hours a day and saves two days of waiting. Put your response in the right order.',
           kind: 'order',
           hint: 'What does she have to notice first, before figures are any use?',
           items: [
@@ -320,7 +320,7 @@ export default {
           why: 'His point stays on the table and you are back on yours. “As I was in the middle of saying” sounds like a rap on the knuckles. And suggesting the press comes first gives your whole story away.',
         },
         {
-          q: 'Niels cuts in for the third time, about the machine again. Petra has just stepped into the corridor to take a call. What is the best thing to say?',
+          q: 'You were explaining something to Petra, but she has just stepped into the corridor to take a call. Niels interrupts you for the third time, about the machine again. What is best?',
           kind: 'best',
           hint: 'What have you already tried the last two times?',
           options: [
@@ -498,7 +498,7 @@ export default {
       said: 'What a shift lead may say later: “I was winding you up with that question, and you just answered it.”',
       recall: [
         {
-          q: 'You are with the morning shift at the auction. Which questions treat something as true that you must look at first? Pick every correct one.',
+          q: 'You are with the morning shift at the auction. Some questions have a claim hidden in them that you should not just swallow. Which questions? Choose all that apply.',
           kind: 'all',
           hint: 'Put “is that so?” after each question and see where it means something.',
           options: [
@@ -580,7 +580,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each question to what it quietly treats as true.',
+          q: 'Some questions have something hidden in them that the asker already takes to be true. What is that for each of these questions?',
           kind: 'match',
           hint: 'Which sentence has to be right before the question makes sense?',
           pairs: [

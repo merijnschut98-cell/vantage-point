@@ -135,7 +135,7 @@ export default {
           why: 'Yes, no and “all but one page” are all answers. The other two hold an answer as well, but only in the second sentence. The first is about Ruud, or about your evening.',
         },
         {
-          q: 'In your recording you hear: “Well, look, the last test worked, so we’ll make it.” How do you say it to your manager the second time?',
+          q: 'Your manager wants to know whether you will make the date. In your practice recording you hear yourself: “So, look, the last test passed, so we’ll make it.” How do you say it the second time?',
           hint: 'Suppose she walks on after four words. Which version tells her enough?',
           options: [
             '“The last test worked, so we’ll make it.”',
@@ -149,7 +149,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Which question is probably behind it? Match them.',
+          q: 'You are working as a consultant at a client and someone asks you these questions. What do they probably really want to know?',
           kind: 'match',
           hint: 'For each one, think of the moment someone asks it. What is he worried about?',
           pairs: [
@@ -255,7 +255,7 @@ export default {
       said: 'What you hear in a meeting: “OK, so that’s what you think. But where have you seen it?”',
       recall: [
         {
-          q: 'Someone asks: “Do we really need to ring the client every week?” Put the answer in the order of PREP.',
+          q: 'Someone asks: “Do we really have to phone the client every week?” You think so, and want to say that straight away. Put your four sentences in a good order.',
           kind: 'order',
           hint: 'First find the sentence that is an answer even without the others.',
           items: [
@@ -305,7 +305,7 @@ export default {
           why: 'Everyone stepped around it and no one said a word: that is what the puddle shows. “Hear from the people” is close, but here nobody told him anything. That reason needs a different example.',
         },
         {
-          q: 'You began with: “Hang the instruction on the machine, not in a folder.” Which sentences bring you back to that point? Pick every correct answer.',
+          q: 'You opened your short argument with: “Hang the instruction on the machine, not in a folder.” At the end you want to make that point again. Which sentences do that? Choose all that apply.',
           kind: 'all',
           hint: 'Suppose someone walks in at your last sentence. Does he know what you want?',
           options: [
@@ -324,7 +324,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Your sixteen-year-old nephew knows PREP too: “I want to stay until one. Then I can cycle home with the others. Last time I had to leave at eleven and I cycled alone.” Which sentence finishes it?',
+          q: 'Your sixteen-year-old nephew wants to stay at a party until one. He says: “I want to stay until one. Then I can cycle back with the others. Last time I had to leave at eleven and cycled alone.” Which last sentence finishes it off?',
           hint: 'His dad is about to say something. What should he hear last?',
           options: [
             '“And around eleven it’s just starting to be fun there.”',
@@ -428,11 +428,11 @@ export default {
       said: 'What an experienced colleague might tell you: “Nice story. But that’s not what he asked.”',
       recall: [
         {
-          q: 'Four people ask you something. Match each question to the order that fits.',
+          q: 'Four people ask you something. In what order do you build each answer?',
           kind: 'match',
           hint: 'For each question, first say in one word what he wants to hear.',
           pairs: [
-            ['“Would you let everyone work from home on Fridays?”', 'Point, reason, example, point'],
+            ['“Would you let everyone work from home on Fridays?”', 'What is going on, what it means, what now'],
             ['“Tell me about a job that went badly at first.”', 'Situation, task, action, result'],
             ['“I saw an email about the move. What’s happening?”', 'What, so what, now what'],
             ['“You had an idea for that overfull archive?”', 'Problem, solution, benefit'],
@@ -440,7 +440,7 @@ export default {
           why: 'Would you: an opinion. Tell me about: something you’ve been through. What’s happening: news. An idea: a proposal.',
         },
         {
-          q: 'From Monday the side entrance is closed for three weeks. You tell the head of reception. Which sentence is her “so what”?',
+          q: 'The side entrance closes on Monday for three weeks. You are telling the head of reception. Which sentence says what she is going to notice of it?',
           hint: 'In your mind, spend an hour with her on Monday morning.',
           options: [
             '“They’re putting in a new floor, and it needs time to dry.”',
@@ -452,7 +452,7 @@ export default {
           why: 'This is what she will notice. The warehouse going the long way round is a consequence too, but someone else’s. The sign is a good next step; without this sentence she doesn’t know why.',
         },
         {
-          q: 'You ring a colleague in IT. Put your sentences in the order what, so what, now what.',
+          q: 'You phone a colleague in IT about the badge reader at the entrance. Order your three sentences so that he sees at once why you are asking him for something.',
           kind: 'order',
           hint: 'Which sentence only makes sense once you know the other two?',
           items: [
@@ -463,7 +463,7 @@ export default {
           why: 'First what is happening, then what it means, then what you do and what he can do. Start with the request, and he will ask at once: why?',
         },
         {
-          q: 'You spent a day with the cleaning team and saw that the bins are still empty at the midday round. The facilities manager asks: “So, do I need to change the schedule?” What is the best first sentence?',
+          q: 'You spent a day with the cleaners. At the afternoon round the bins are still empty, and you think that round can go. The head of facilities asks: “So, should I change anything in the rota?” What is the best first sentence?',
           kind: 'best',
           hint: 'What kind of question is this: what you saw, or what you make of it?',
           options: [

@@ -129,7 +129,7 @@ export default {
           why: 'Ze had gelijk dat je drie zei, dus “klopt” past. Zonder “Helpt dat?” is het antwoord goed, en genoeg als ze al knikt. Maar ze trok je cijfer net in twijfel. Vraag je niets, dan zit ze misschien nog bij drie terwijl jij al verder bent.',
         },
         {
-          q: 'Carla onderbreekt: “Is zo’n tweede tafel niet een dure grap?” Hij kost twee uur per dag en scheelt twee dagen wachten. Zet je reactie in de goede volgorde.',
+          q: 'Je stelt een tweede controletafel voor de retouren voor. Carla onderbreekt: “Is zo’n tweede tafel niet een dure grap?” De tafel kost twee uur per dag en scheelt twee dagen wachten. Zet je reactie in de goede volgorde.',
           kind: 'order',
           hint: 'Wat moet ze eerst merken, voordat cijfers zin hebben?',
           items: [
@@ -320,7 +320,7 @@ export default {
           why: 'Zijn punt blijft staan en jij bent weer bij het jouwe. “Zoals ik al aan het zeggen was” klinkt als een tik op de vingers. En wie voorstelt eerst over de pers te praten, geeft het hele verhaal weg.',
         },
         {
-          q: 'Niels onderbreekt je voor de derde keer, weer over de machine. Petra is net de gang op gelopen voor een telefoontje. Wat is het beste?',
+          q: 'Je legde Petra iets uit, maar zij is net de gang op voor een telefoontje. Niels onderbreekt je voor de derde keer, weer over de machine. Wat is het beste?',
           kind: 'best',
           hint: 'Wat heb je de vorige twee keer al geprobeerd?',
           options: [
@@ -498,7 +498,7 @@ export default {
       said: 'Wat een ploegleider later kan zeggen: “Ik zat je te pesten met die vraag, en je gaf gewoon antwoord.”',
       recall: [
         {
-          q: 'Je staat bij de ochtendploeg van de veiling. Welke vragen houden iets voor waar dat je eerst moet bekijken? Kies alle juiste antwoorden.',
+          q: 'Je staat bij de ochtendploeg van de veiling. In sommige vragen zit al een bewering verstopt die je niet zomaar moet slikken. In welke vragen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Zet achter elke vraag “is dat zo?” en kijk bij welke dat iets betekent.',
           options: [
@@ -580,7 +580,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke vraag aan wat ze stilletjes voor waar houdt.',
+          q: 'In sommige vragen zit al iets verstopt dat de vrager voor waar houdt. Wat is dat bij elk van deze vragen?',
           kind: 'match',
           hint: 'Welke zin moet al kloppen voordat de vraag zin heeft?',
           pairs: [

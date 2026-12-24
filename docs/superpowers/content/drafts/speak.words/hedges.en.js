@@ -70,14 +70,14 @@ export default {
           why: 'Four softeners in one sentence: you cannot hear whether this is urgent or a passing thought. So it stays on the shelf, which he did not want. One more “maybe” and it is a weather forecast.',
         },
         {
-          q: 'Match each sentence to the kind it contains.',
+          q: 'Four sentences, each weakened in a different way. Which way is in which sentence?',
           kind: 'match',
           hint: 'For each one, ask what the speaker is trying to avoid or get.',
           pairs: [
-            ['“It could be that the line runs late.”', 'Hedge'],
-            ['“Can I add a tiny thing?”', 'Shrinking word'],
-            ['“We start Friday, yeah?”', 'Tag question'],
-            ['“Sorry, I have the figures here.”', 'Needless sorry'],
+            ['“It could be that the line runs late.”', 'Hedge: you keep your options open'],
+            ['“Can I add a tiny thing?”', 'Shrinking word: you make your point small'],
+            ['“We start Friday, yeah?”', 'Tag question: you ask for a yes afterwards'],
+            ['“Sorry, I have the figures here.”', 'Sorry when you did nothing wrong'],
           ],
           why: '“Could be” lets doubt in, “tiny” makes the point smaller, “yeah?” asks for agreement, and the sorry apologises for simply doing your job.',
         },
@@ -90,11 +90,11 @@ export default {
           why: 'Without those three the question is whole: “Could I see the plan for next week?” “Could I” is simply asking politely, and “for next week” is information.',
         },
         {
-          q: 'Four colleagues say something about the stock. Which sentence has none of the four kinds in it?',
+          q: 'Four colleagues say something about the stock in the warehouse. Which sentence has no word or tail that weakens the message?',
           hint: 'Run through the four kinds one by one for each sentence.',
           options: ['The stock count is off again, right?', 'I think the stock count is off again.', 'The stock count is kind of off again.', 'Can we go over the stock count tomorrow?'],
           answer: 'Can we go over the stock count tomorrow?',
-          why: 'A question is not a softener in itself: this one says what you want and when. The others have a tag question, a hedge or a shrinking word.',
+          why: 'A question is not a softener in itself: this one says what you want and when. In the others, “right?”, “I think” and “kind of” weaken the message.',
         },
         {
           q: 'You have decided that you start on Monday. You tell the team: “We start on Monday, right?” How might the team take that?',
@@ -199,7 +199,7 @@ export default {
       said: 'What you hear: “I never thought I said ‘just’ so much, until I started counting.”',
       recall: [
         {
-          q: 'In your take you count “just” three times, “sorry” once and “maybe” once. What is the best choice for this week?',
+          q: 'You want to lose the words that weaken your sentences. In a recording of yourself you hear “just” three times, “sorry” once and “maybe” once. What is the best thing to practise this week?',
           kind: 'best',
           hint: 'For each choice, ask how often you would really get to practise it this week.',
           options: ['Work on the sorry, because it stands out most', 'Keep an eye on the three words together', 'Tackle “just”, the word that comes up most', 'Wait until more takes show a pattern'],
@@ -208,14 +208,14 @@ export default {
           why: '“Just” comes up most, so practising it pays off most. If that one sorry weighs heavily in an important talk, it makes a good second.',
         },
         {
-          q: 'Why do you count when you listen back, and not while you are talking?',
+          q: 'You want to know how often you use words like “just” and “maybe”. Why do you record yourself and count afterwards, instead of while you are talking?',
           hint: 'Compare the two moments. What is different for you as the speaker?',
           options: ['While talking you need your attention for your point', 'On playback you hear how the other person took it', 'It takes a week of takes to have enough to count', 'You count fewer that way, which keeps you motivated'],
           answer: 'While talking you need your attention for your point',
           why: 'Talking, thinking and counting at once goes badly. Afterwards you can calmly hear what you did.',
         },
         {
-          q: 'Match each sentence to what you do with it.',
+          q: 'You want to speak more clearly and hear yourself say these four sentences. What do you do with each one from now on?',
           kind: 'match',
           hint: 'For each one, ask whether something happened that truly calls for an apology, and what the core is.',
           pairs: [
@@ -234,7 +234,7 @@ export default {
           why: 'Your idea stays whole, with a plain verb. “That has to change” sounds firm but does not say what you want; the other two go vague or ask permission first.',
         },
         {
-          q: 'In your first take you said “maybe” five times. In the second you say “maybe” once and “I guess” four times. How do you read that?',
+          q: 'You are practising to stop weakening your sentences. In your first recording you say “maybe” five times. In the second you say “maybe” once and “I guess” four times. What does that say about your progress?',
           hint: 'Which of the four kinds does each word belong to?',
           options: ['A clear gain, because “maybe” is almost gone', 'A failure, because “maybe” is still in there', 'Impossible to say without a colleague’s take', 'You have swapped one hedge for another one'],
           answer: 'You have swapped one hedge for another one',
@@ -342,7 +342,7 @@ export default {
       said: 'What you hear: “Just tell me what you do know and what you don’t.”',
       recall: [
         {
-          q: 'You are talking with colleagues. Which sentences rightly leave something open? Pick all that apply.',
+          q: 'You are talking with colleagues. Sometimes you leave something open because that is honest, sometimes you weaken your sentence for nothing. In which sentences is it honest? Pick all that apply.',
           kind: 'all',
           hint: 'For each one, ask what the speaker does not yet know, or what they want from the other person.',
           options: ['“I don’t know yet if the valve is the cause.”', '“Sorry, I maybe just want to say something.”', '“This is a first draft, please add to it.”', '“I think I took that measurement myself.”', '“I think it goes differently. What did you see?”'],
@@ -357,7 +357,7 @@ export default {
           why: 'The fact stands firm and the hedge sits on what is open. Waiting for the end holds back four days of information your lead can use now.',
         },
         {
-          q: 'You can put your idea firmly or openly. Which circumstance argues most strongly for the firm version?',
+          q: 'You have an idea for your department. You can put it firmly (“We are going to do it this way”) or openly (“What do you think?”). When is there most reason to be firm?',
           hint: 'Say someone asks: “Why?” What could you answer?',
           options: ['It is your decision and you have measured it', 'You think it is a good idea and believe in it', 'You expect criticism if you leave room', 'Others often find you too careful'],
           answer: 'It is your decision and you have measured it',
@@ -380,7 +380,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A seasoned operator proudly suggests a fix that, by your measurements, does not tackle the waiting. What is the best reply?',
+          q: 'A seasoned operator proudly suggests a fix for the waiting on his line. You have measured that the waiting comes from supply, which his fix does not touch. What is the best reply?',
           kind: 'best',
           hint: 'You want your measurement to stand and also to hear what they know.',
           options: ['That doesn’t tackle the waiting, the data points to supply.', 'Let’s try it on Monday, then we’ll see whether it works.', 'My data points to supply. Can you help me see what I’m missing?', 'Sorry, maybe my data is wrong, I don’t want to be difficult.'],
@@ -474,21 +474,21 @@ export default {
       said: 'What you hear: “Come on, just give me the number.”',
       recall: [
         {
-          q: 'You want to tell the director honestly how loose your estimate is, without losing trust needlessly. Which sentence fits the British research?',
+          q: 'You estimate that an improvement will bring in 28 thousand euros a year, but that is not certain. The director has to know how loose the figure is, without losing trust in you needlessly. Which sentence fits?',
           hint: 'Think back to the two ways of showing doubt that the research compared.',
           options: ['It’s 28 thousand, though it could be a bit higher or lower', 'It’s 28 thousand, with a range of 20 to 35 thousand', 'It’s a good number, though I can’t say how high yet', 'It’s 28 thousand euros, you can simply count on that'],
           answer: 'It’s 28 thousand, with a range of 20 to 35 thousand',
-          why: 'A range in figures cost little trust, the vague add-on more. The research was about facts; for a forecast it is a pointer, not proof.',
+          why: 'In British research a range in figures cost little trust, and a vague add-on like “a bit higher or lower” cost more. That was about facts; for an estimate it is a pointer, not proof.',
         },
         {
-          q: 'Put your answer to the director in the order of this lesson.',
+          q: 'The director asks what your new work sequence will bring in per year. You know that just roughly. In what order do you say these three things?',
           kind: 'order',
           hint: 'Start with the answer to their question and end with what is still to happen.',
           items: ['Name the range', 'Say what it depends on', 'Say which measurement will narrow it, and when'],
           why: 'Their question gets an answer straight away. The condition explains the width and the measurement shows when it shrinks.',
         },
         {
-          q: 'Your range is wide because the night shift is not taking part yet. You have told the director so. Which third sentence helps them most?',
+          q: 'You told the director that a new work sequence will bring in 20 to 35 thousand euros a year. The figures are that far apart because you have not measured the night shift yet, and you said so. Which sentence helps them most next?',
           hint: 'What can they put in their diary from your sentence?',
           options: ['I’ll measure nights for three weeks and narrow it on the 14th.', 'I’ll keep an eye on the range and tell you if anything changes.', 'It may also be that we end up getting rather little out of it.', 'But it’s still an estimate, so please be careful with it.'],
           answer: 'I’ll measure nights for three weeks and narrow it on the 14th.',
@@ -512,7 +512,7 @@ export default {
           why: 'Both stick to the measurement and give something to plan on; for a lead time, seven is the careful end. A “yes” promises the best outcome, and hoping or waiting gives the client nothing to plan on.',
         },
         {
-          q: 'You have given your planning figure with its basis. It goes quiet and the director looks at their screen. What do you do?',
+          q: 'The director wants one figure for the budget. You say: “Count on 20 thousand until I have measured the night shift.” They lean back and say nothing. What do you do?',
           hint: 'Is there anything your answer still lacks?',
           options: ['Wait for them to respond', 'Add one more condition', 'Offer a higher number anyway', 'Ask whether that number is okay'],
           answer: 'Wait for them to respond',
@@ -521,7 +521,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A week later a management memo says: “will save 35 thousand”. That was your top figure. What do you do?',
+          q: 'You said an improvement will bring in 20 to 35 thousand euros a year, if the night shift joins in. A week later a management memo says: “will bring in 35 thousand”. What do you do?',
           hint: 'Who is making decisions on that number in the meantime?',
           options: ['Wait and see if the number turns out right anyway', 'Explain it in your final report a month from now', 'Stress the uncertainty at the next meeting', 'Send the writer the range and the condition today'],
           answer: 'Send the writer the range and the condition today',

@@ -8,7 +8,7 @@ export default {
       title: 'Soft, hard or clear',
       pre: [
         {
-          q: 'A colleague sends you the figures late for the second week. After which sentence does she know what is wrong and what you want from her next week?',
+          q: 'A colleague sends you figures every week. They are now late for the second week running. After which sentence does she know what is wrong and what you want from her?',
           hint: 'Imagine you are the colleague. After which sentence do you have nothing left to ask?',
           options: [
             '“Sorry to be a pain again, but could it maybe be a bit earlier?”',
@@ -110,7 +110,7 @@ export default {
           why: 'The first sounds kind, but nobody has to do anything with it. The second invites a defence. The third names something you can check and asks for one thing.',
         },
         {
-          q: 'You say to a warehouse worker: “The pallet was still in the warehouse at quarter past six. (…) Will you put it by the line at six tomorrow?” Which sentence goes on the dots, as ‘what I think’?',
+          q: 'You speak to a warehouse worker: “The pallet was still in the warehouse at quarter past six. (…) Will you put it by the line at six tomorrow?” On the dots you say what you make of it. Which sentence works best there?',
           hint: 'Imagine you are that worker. Which sentence makes you want to help, and which makes you want to defend yourself?',
           options: [
             '“You don’t care much about delivering on time.”',
@@ -136,19 +136,19 @@ export default {
           why: 'She hears what her log led to and what you want today. The sentence about the chart is clear too, and fine when you are in a hurry, but it says nothing about her work. “A star” sounds warm, but the request has gone.',
         },
         {
-          q: 'You listen back to your clear version, and it sounds like an accusation. What do you try first?',
+          q: 'You practise a request to a colleague out loud: “Will you send the figures on Tuesday from now on?” In the recording it sounds like an accusation. What do you try first?',
           hint: 'With each option, look at what happens to your request.',
           options: [
             'Say the same sentence slower, with a calm ending',
             'Put “sorry” in front, so the sentence sounds kinder',
             'Take the day out, so that it is less of a demand',
-            'Add a longer explanation of what the report is for',
+            'Add a longer explanation of what the figures are for',
           ],
           answer: 'Say the same sentence slower, with a calm ending',
           why: 'The accusation is in how you say it. Take out the day or put “sorry” in front, and it may sound softer, but the other person is also less sure what you want.',
         },
         {
-          q: 'In your own recording you hear: “The meeting started late three times. We no longer get to the actions. This really has to improve.” What do you improve?',
+          q: 'You want to speak to a colleague who opens the morning meeting. In your practice recording you hear: “The meeting started late three times. We no longer get to the actions. This really has to improve.” What do you improve?',
           hint: 'Go through the three sentences. After which one does he still not know what to do tomorrow?',
           options: [
             'The last sentence: ask for something concrete, like “Will you open it at half past eight?”',
@@ -162,7 +162,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Which sentences are ‘what I see’? Pick every correct answer.',
+          q: 'You want to raise a problem and start with what you saw or heard yourself, not with what you make of it. Which sentences can you use for that? Pick every correct answer.',
           kind: 'all',
           hint: 'For which sentences could you walk over to something together, or open something, to check?',
           options: [
@@ -349,7 +349,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You have just asked or refused something, and you add a few words. Match the words with what they do.',
+          q: 'You ask or refuse something and tack a few words on at the end. What damage does each one do?',
           kind: 'match',
           hint: 'For each one, think what the other person can do now that wasn’t possible before.',
           pairs: [
@@ -505,7 +505,7 @@ export default {
           why: 'He hears that a fact changed your answer. Tell him he asked often enough, and he learns that pushing works with you. And there is no need for sorry: your first no was right, given what you knew.',
         },
         {
-          q: 'Your manager said: “I’ve already told them someone will come by on Monday.” What does that mean for your no?',
+          q: 'You have said no to an extra client, because your week is full. Your manager replies: “I’ve already told them someone will come by on Monday.” What does that mean for your no?',
           hint: 'Your reason was a full week. What does his sentence do to that reason?',
           options: [
             'A lot: a client has been promised something, and that comes first',
@@ -517,7 +517,7 @@ export default {
           why: 'His promise doesn’t empty your week. He does have a problem, though, so help him look: “Shall we see who could go on Monday?” You hold, and you don’t leave him on his own with it.',
         },
         {
-          q: 'Your manager brings up the bakery for the third time. You ask what is behind it. He says: “I’ve got nobody else for this.” What is the best answer?',
+          q: 'Your manager wants you to take on one more client, a bakery. You have said no twice. He brings it up again: “I’ve got nobody else for this.” What is the best answer?',
           kind: 'best',
           hint: 'For each answer, think what the two of you would say to each other next.',
           options: [
@@ -696,7 +696,7 @@ export default {
           why: 'Maybe this is his no, maybe he really will check his diary. You make it easy to say no, and then you will hear it. “Just be direct” asks him to talk the way you do.',
         },
         {
-          q: 'Bas says: “We’ve been friends for ten years. Surely you can let me start?” What is the best answer?',
+          q: 'You are captain of your team and have decided that your friend Bas starts on the bench on Sunday. He says: “We’ve been friends for ten years. Surely you can let me start?” What is the best answer?',
           kind: 'best',
           hint: 'He says two things: one about Sunday and one about the two of you. Which answer leaves neither lying there?',
           options: [

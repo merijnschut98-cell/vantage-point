@@ -150,7 +150,7 @@ export default {
           why: 'Zo blijft de deur open en kost het haar niets. Uitleggen, doorvragen en navragen maken van één druk moment iets waar ze op moet reageren.',
         },
         {
-          q: 'Aan de lunchtafel vraagt een man van de klant: “Lekker weekend gehad?” Wat is het beste antwoord voor het praatje?',
+          q: 'Aan de lunchtafel vraagt een man van de klant, die je nauwelijks kent: “Lekker weekend gehad?” Je wilt er een praatje van maken. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Kijk bij elk antwoord wat hij ermee kan.',
           options: [
@@ -287,7 +287,7 @@ export default {
       said: 'Wat je na een goede slotzin kunt horen: “Ga maar gauw. Volgende week de rest.”',
       recall: [
         {
-          q: 'Een inkoper van de kabelfabriek vraagt: “En, hoe was je vakantie?” Welk antwoord gooit een haakje uit?',
+          q: 'Een inkoper van de kabelfabriek vraagt: “En, hoe was je vakantie?” Met welk antwoord geef je hem iets waar hij op door kan vragen?',
           hint: 'Bij welk antwoord weet hij meteen wat hij kan vragen?',
           options: [
             '“Heel goed, echt even bijgekomen. Lekker rustig gehad, dank je.”',
@@ -370,7 +370,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je staat met de plantmanager bij de poort en hij vraagt of het lukt. Zet het praatje in de goede volgorde.',
+          q: 'De plantmanager komt bij de poort naast je staan en vraagt of het een beetje lukt. Er volgt een kort praatje dat jij afsluit. Zet het in de goede volgorde.',
           kind: 'order',
           hint: 'Welke zin kan er niet zijn zonder de zin van een ander ervoor?',
           items: [
@@ -822,7 +822,7 @@ export default {
           why: 'Had ze gezegd “Mag ik het over je verzekering hebben?”, dan kon je ja of nee zeggen en bleef de rest gewoon belangstelling. Nu twijfel je zelfs aan de vraag over je hockey.',
         },
         {
-          q: 'Jolanda wil er meer over horen. Zet jouw zinnen voor een openlijke overstap in de goede volgorde.',
+          q: 'Op een borrel vertelt Jolanda over een probleem dat jullie bureau kent, en ze wil er meer over horen. Je wilt eerlijk laten merken dat je nu over werk begint. Zet je zinnen in de goede volgorde.',
           kind: 'order',
           hint: 'Wat moet zij weten voor ze op een afspraak kan antwoorden?',
           items: [

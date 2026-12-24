@@ -70,14 +70,14 @@ export default {
           why: 'Vier afzwakkers in één zin: je hoort niet of dit haast heeft of een losse gedachte is. Dan blijft het liggen, en dat wilde hij niet. Nog één “misschien” erbij en het is een weerbericht.',
         },
         {
-          q: 'Koppel elke zin aan de soort die erin zit.',
+          q: 'Vier zinnen, elk op een andere manier zwakker gemaakt. Welke manier zit in welke zin?',
           kind: 'match',
           hint: 'Vraag per zin wat de spreker daarmee probeert te voorkomen of te krijgen.',
           pairs: [
-            ['“Het zou kunnen dat de lijn uitloopt.”', 'Voorbehoud'],
-            ['“Mag ik iets kleins zeggen?”', 'Kleinmaker'],
-            ['“We starten vrijdag, hè?”', 'Aanhangvraag'],
-            ['“Sorry, ik heb hier de cijfers.”', 'Onnodige sorry'],
+            ['“Het zou kunnen dat de lijn uitloopt.”', 'Voorbehoud: je houdt een slag om de arm'],
+            ['“Mag ik iets kleins zeggen?”', 'Kleinmaker: je maakt je punt klein'],
+            ['“We starten vrijdag, hè?”', 'Aanhangvraag: je vraagt achteraf om een ja'],
+            ['“Sorry, ik heb hier de cijfers.”', 'Sorry zonder dat je iets fout deed'],
           ],
           why: '‘Zou kunnen’ laat twijfel horen, ‘iets kleins’ maakt je punt kleiner, ‘hè?’ vraagt instemming en de sorry verontschuldigt iets dat gewoon je werk is.',
         },
@@ -90,11 +90,11 @@ export default {
           why: 'Zonder die drie blijft de vraag heel: “Mag ik de planning van volgende week zien?” ‘Mag ik’ is gewoon beleefd vragen, en ‘van volgende week’ is informatie.',
         },
         {
-          q: 'Vier collega’s zeggen iets over de voorraad. In welke zin zit geen van de vier soorten?',
+          q: 'Vier collega’s zeggen iets over de voorraad in het magazijn. Welke zin heeft geen woord of staartje dat de boodschap zwakker maakt?',
           hint: 'Loop de vier soorten één voor één na bij elke zin.',
           options: ['De voorraad klopt deze week weer niet, toch?', 'Volgens mij klopt de voorraad weer niet.', 'De voorraad loopt een beetje uit de pas.', 'Kunnen we morgen samen de voorraad nalopen?'],
           answer: 'Kunnen we morgen samen de voorraad nalopen?',
-          why: 'Een vraag is op zichzelf geen afzwakker: deze zegt wat je wilt en wanneer. In de andere zinnen zit een aanhangvraag, een voorbehoud of een kleinmaker.',
+          why: 'Een vraag is op zichzelf geen verzwakking: deze zegt wat je wilt en wanneer. In de andere zinnen maken “toch?”, “volgens mij” en “een beetje” de boodschap zwakker.',
         },
         {
           q: 'Je hebt besloten dat jullie maandag starten. Je zegt tegen het team: “We starten maandag, toch?” Hoe kan het team dat opvatten?',
@@ -199,7 +199,7 @@ export default {
       said: 'Wat je hoort: “Ik dacht dat ik nooit ‘eigenlijk’ zei, tot ik ging turven.”',
       recall: [
         {
-          q: 'Je telt in je opname drie keer “eigenlijk”, één keer “sorry” en één keer “misschien”. Wat is de beste keuze voor deze week?',
+          q: 'Je wilt af van woorden die je zinnen zwakker maken. In een opname van jezelf hoor je drie keer “eigenlijk”, één keer “sorry” en één keer “misschien”. Waar kun je deze week het beste op oefenen?',
           kind: 'best',
           hint: 'Bedenk bij elke keuze hoe vaak je er deze week echt op kunt oefenen.',
           options: ['Aan de sorry werken, want die valt het meest op', 'De drie woorden samen in de gaten houden', '“Eigenlijk” aanpakken, het woord dat het vaakst komt', 'Wachten tot meer opnames een patroon laten zien'],
@@ -208,14 +208,14 @@ export default {
           why: '‘Eigenlijk’ komt het vaakst voor, dus daar levert oefenen het meest op. Weegt die ene sorry zwaar in een belangrijk gesprek, dan is dat een goede tweede.',
         },
         {
-          q: 'Waarom tel je bij het terugluisteren, en niet terwijl je praat?',
+          q: 'Je wilt weten hoe vaak je woorden als “eigenlijk” en “misschien” gebruikt. Waarom neem je jezelf op en tel je pas daarna, in plaats van tijdens het praten?',
           hint: 'Vergelijk de twee momenten. Wat is er voor jou als spreker anders?',
           options: ['Terwijl je praat heb je je aandacht nodig voor je punt', 'Bij het terugluisteren hoor je hoe de ander het opvatte', 'Pas na een week opnames valt er genoeg te tellen', 'Zo tel je minder woorden, en dat motiveert je'],
           answer: 'Terwijl je praat heb je je aandacht nodig voor je punt',
           why: 'Praten, denken en turven tegelijk lukt slecht. Achteraf kun je rustig horen wat je deed.',
         },
         {
-          q: 'Koppel elke zin aan wat je ermee doet.',
+          q: 'Je wilt duidelijker praten en hoort jezelf deze vier zinnen zeggen. Wat doe je voortaan met elk ervan?',
           kind: 'match',
           hint: 'Vraag per zin of er iets gebeurd is dat echt een excuus vraagt, en wat de kern is.',
           pairs: [
@@ -234,7 +234,7 @@ export default {
           why: 'Je voorstel blijft heel, met een gewoon werkwoord. “Dat moet anders” klinkt stevig, maar zegt niet wat je wilt; de andere twee worden vaag of vragen eerst toestemming.',
         },
         {
-          q: 'In je eerste opname zei je vijf keer “misschien”. In je tweede zeg je één keer “misschien” en vier keer “volgens mij”. Hoe lees je dat?',
+          q: 'Je oefent om je zinnen minder af te zwakken. In je eerste opname zeg je vijf keer “misschien”. In je tweede zeg je één keer “misschien” en vier keer “volgens mij”. Wat zegt dat over je vooruitgang?',
           hint: 'Bij welke van de vier soorten hoort elk woord?',
           options: ['Flinke winst, want “misschien” is bijna weg', 'Mislukt, want “misschien” zit er nog in', 'Niet te zeggen zonder de opname van een collega', 'Je ruilde het ene voorbehoud voor het andere'],
           answer: 'Je ruilde het ene voorbehoud voor het andere',
@@ -342,7 +342,7 @@ export default {
       said: 'Wat je hoort: “Zeg gewoon wat je wel weet en wat niet.”',
       recall: [
         {
-          q: 'Je overlegt met collega’s. Welke zinnen houden terecht iets open? Kies alle juiste.',
+          q: 'Je overlegt met collega’s. Soms laat je in een zin iets open omdat dat eerlijk is, soms maak je je zin voor niets zwakker. In welke zinnen is het eerlijk? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Vraag bij elke zin: wat weet de spreker nog niet, of wat vraagt hij van de ander?',
           options: ['“Of de klep de oorzaak is, weet ik nog niet.”', '“Sorry, ik wil misschien heel even iets zeggen.”', '“Dit is een eerste opzet, vul gerust aan.”', '“Ik heb, denk ik, zelf die meting gedaan.”', '“Volgens mij loopt het anders. Wat zag jij?”'],
@@ -357,7 +357,7 @@ export default {
           why: 'Het feit staat stevig en het voorbehoud zit bij wat open is. Wachten tot het einde houdt vier dagen informatie achter die de teamlead nu kan gebruiken.',
         },
         {
-          q: 'Je kunt je idee stevig of open brengen. Welke omstandigheid pleit het sterkst voor de stevige versie?',
+          q: 'Je hebt een idee voor je afdeling. Je kunt het stellig brengen (“We gaan het zo doen”) of open (“Wat vinden jullie?”). Wanneer is er de meeste reden om stellig te zijn?',
           hint: 'Stel dat iemand vraagt: “Hoezo?” Wat kun je dan antwoorden?',
           options: ['Het is jouw besluit en je hebt het gemeten', 'Je vindt het een goed idee en gelooft erin', 'Je verwacht kritiek als je ruimte laat', 'Anderen vinden je vaak te voorzichtig'],
           answer: 'Het is jouw besluit en je hebt het gemeten',
@@ -380,7 +380,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een ervaren operator stelt trots een oplossing voor die volgens jouw meting het wachten niet aanpakt. Wat is de beste reactie?',
+          q: 'Een ervaren operator stelt trots een idee voor tegen het wachten aan zijn lijn. Jij hebt gemeten dat het wachten door de aanvoer komt, en daar doet zijn idee niets aan. Wat is de beste reactie?',
           kind: 'best',
           hint: 'Je wilt je meting overeind houden en ook horen wat hij weet.',
           options: ['Dat pakt het wachten niet aan, de meting wijst naar de aanvoer.', 'We proberen het maandag, dan zien we vanzelf of het werkt.', 'Mijn meting wijst naar de aanvoer. Kijk je mee wat ik mis?', 'Sorry, misschien klopt mijn meting niet, ik wil niet lastig zijn.'],
@@ -474,21 +474,21 @@ export default {
       said: 'Wat je hoort: “Geef me nou gewoon het getal.”',
       recall: [
         {
-          q: 'Je wilt de directeur eerlijk zeggen hoe los je schatting is, zonder onnodig vertrouwen te verliezen. Welke zin past bij het Britse onderzoek?',
+          q: 'Je schat dat een verbetering 28 duizend euro per jaar oplevert, maar zeker is dat niet. De directeur moet weten hoe los dat getal is, zonder dat hij onnodig vertrouwen in je verliest. Welke zin past daarbij?',
           hint: 'Denk terug aan de twee manieren van twijfel die het onderzoek vergeleek.',
           options: ['Het is 28 duizend, al kan het iets hoger of lager uitvallen', 'Het is 28 duizend, met een bereik van 20 tot 35 duizend', 'Het is een flink getal, al weet ik nog niet hoe hoog', 'Het is 28 duizend euro, daar kun je gewoon van uitgaan'],
           answer: 'Het is 28 duizend, met een bereik van 20 tot 35 duizend',
-          why: 'Een bereik in cijfers kostte weinig vertrouwen, de vage toevoeging meer. Het onderzoek ging over feiten; voor een voorspelling is het een aanwijzing, geen bewijs.',
+          why: 'In Brits onderzoek kostte een bereik in cijfers weinig vertrouwen, en een vage toevoeging zoals “iets hoger of lager” meer. Dat ging over feiten; voor een schatting is het een aanwijzing, geen bewijs.',
         },
         {
-          q: 'Zet je antwoord aan de directeur in de volgorde van deze les.',
+          q: 'De directeur vraagt wat jouw nieuwe werkvolgorde per jaar oplevert. Je weet dat alleen ongeveer. In welke volgorde zeg je deze drie dingen?',
           kind: 'order',
           hint: 'Begin met het antwoord op zijn vraag en eindig met wat er nog gaat gebeuren.',
           items: ['Noem het bereik', 'Zeg waar het van afhangt', 'Zeg welke meting het smaller maakt, en wanneer'],
           why: 'Zijn vraag krijgt meteen antwoord. De voorwaarde verklaart de breedte en de meting laat zien wanneer die kleiner wordt.',
         },
         {
-          q: 'Je bereik is breed doordat de nachtploeg nog niet meedoet. Dat heb je de directeur gezegd. Welke derde zin helpt hem het meest?',
+          q: 'Je zei tegen de directeur dat een nieuwe werkvolgorde 20 tot 35 duizend euro per jaar oplevert. Dat loopt zo ver uiteen omdat je de nachtploeg nog niet hebt gemeten, en dat heb je erbij gezegd. Welke zin helpt hem daarna het meest?',
           hint: 'Wat kan hij met je zin in zijn agenda zetten?',
           options: ['Ik meet drie weken in de nacht en kom de 14e met een smaller bereik.', 'Ik blijf het in de gaten houden en laat het weten als er iets is.', 'Het kan ook zijn dat we er uiteindelijk weinig aan overhouden.', 'Maar het blijft een schatting, dus wees er voorzichtig mee.'],
           answer: 'Ik meet drie weken in de nacht en kom de 14e met een smaller bereik.',
@@ -512,7 +512,7 @@ export default {
           why: 'Beide blijven bij de meting en geven houvast; bij een doorlooptijd is zeven de voorzichtige kant. Een ‘ja’ belooft de beste uitkomst, en hopen of afwachten geeft de klant niets om op te plannen.',
         },
         {
-          q: 'Je hebt je rekengetal met basis gegeven. Het blijft stil en de directeur kijkt naar zijn scherm. Wat doe je?',
+          q: 'De directeur wil één getal voor zijn begroting. Je zegt: “Reken met 20 duizend tot ik de nachtploeg heb gemeten.” Hij leunt achterover en zegt niets. Wat doe je?',
           hint: 'Is er iets dat je antwoord nog mist?',
           options: ['Wachten tot hij reageert', 'Nog een voorwaarde toevoegen', 'Alsnog een hoger getal noemen', 'Vragen of dat getal zo goed is'],
           answer: 'Wachten tot hij reageert',
@@ -521,7 +521,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een week later lees je in een directiememo: “levert 35 duizend op”. Dat was jouw bovenkant. Wat doe je?',
+          q: 'Je zei dat een verbetering 20 tot 35 duizend euro per jaar oplevert, als ook de nachtploeg meedoet. Een week later lees je in een memo van de directie: “levert 35 duizend op”. Wat doe je?',
           hint: 'Wie neemt intussen beslissingen op dat getal?',
           options: ['Afwachten of dat getal na de meting toch klopt', 'Het over een maand in je eindrapport uitleggen', 'In het volgende overleg de onzekerheid benadrukken', 'De schrijver vandaag het bereik en de voorwaarde sturen'],
           answer: 'De schrijver vandaag het bereik en de voorwaarde sturen',
