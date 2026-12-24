@@ -33,7 +33,7 @@ try {
     return { screen: root.dataset.screen, subject: window.__app.subject, stack: !!root.querySelector('.reel-on'), trail: !!root.querySelector('.lesson-trail'), vp: (history.state && history.state.vp) || 0 };
   });
   const back = async () => { await page.goBack().catch(() => {}); await settle(); };
-  const open = async () => { await page.goto('about:blank'); await page.goto(server.base); await page.waitForFunction(() => window.__app); await settle(); };
+  const open = async () => { await page.goto('about:blank'); await page.goto(server.base); await page.waitForFunction(() => window.__app); await settle(); await page.evaluate(() => { if (window.__app.subject !== 'start') window.__app.setSubject('start'); }); await settle(); };
   const tap = async (sel) => { await page.locator(sel).first().tap(); await settle(); };
   const app = (fn, arg) => page.evaluate(fn, arg);
   // taken: the phone takes the touch over for its own back gesture, and the page gets a touchcancel
@@ -80,7 +80,7 @@ try {
     await app(() => window.__app.setSubject('start'));
     await app((p) => window.__app.go('lesson', p), LESSON);
     await page.locator('.trail-go').waitFor();
-    await tap('.screen');
+    await tap('.round-title');
     if (how === 'back') await back(); else await tap('.round-top .icon-btn');
     w = await where(); check(w.screen === 'home' && w.subject === 'start' && w.vp === 0, `${how} on a lesson opened from the start screen ${JSON.stringify(w)}`);
     await left(`after ${how} on that lesson`);
@@ -102,8 +102,9 @@ try {
 
   // a practice test: as its cross
   await open();
-  await app(() => window.__app.go('test', { subject: 'eng', moduleId: 'eng.gridbasics', testId: 'eng.gridbasics:L1', from: 'module' }));
-  await tap('.screen');
+  await app(() => window.__app.go('test', { subject: 'eng', moduleId: 'eng.gridbasics', testId: 'eng.gridbasics/level/1', from: 'module' }));
+  check((await where()).screen === 'test', 'a practice test is open');
+  await tap('.round-title');
   await back(); w = await where(); check(w.screen === 'module', `back from a test: its module ${JSON.stringify(w)}`);
 
   // a sheet closes first
@@ -145,7 +146,7 @@ try {
   await app(() => window.__app.go('home'));
   await tap('.start-tile-speak');
   await app(() => window.__app.startDrill('minute'));
-  await tap('.screen');
+  await tap('.round-title');
   await back(); w = await where(); check(w.screen === 'home' && w.subject === 'speak', `back from a round: home ${JSON.stringify(w)}`);
 
   // a session of three rounds: back on the feedback goes on to the next round, as its button; that round's back is its cross
@@ -158,12 +159,12 @@ try {
     a.session = { prompts, index: 0, xp: 0, levelUp: false };
     a.go('feedback', { prompt: prompts[0], transcript: 'een twee drie vier vijf zes zeven acht', durationS: 20, targetS: 60, mode: 'type', audio: null });
   });
-  await tap('.screen');
+  await tap('.round-title');
   const before = await rounds();
   await back(); w = await where();
   check(w.screen === 'round' && await page.evaluate(() => window.__app.session && window.__app.session.index) === 1, `back on the feedback: the next round ${JSON.stringify(w)}`);
   check(await rounds() === before + 1, `the round is saved once (${before} to ${await rounds()})`);
-  await tap('.screen');
+  await tap('.round-title');
   await back(); w = await where(); check(w.screen === 'home' && await rounds() === before + 1, `then home, nothing counted again ${JSON.stringify(w)}`);
 
   // the welcome: the slide before, and out from the first
