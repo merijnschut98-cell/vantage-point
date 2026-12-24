@@ -73,7 +73,7 @@ export default {
       said: 'Wat je een leidinggevende vaak hoort zeggen: “Zeg eerst wat er is. Als ik meer wil weten, vraag ik het wel.”',
       recall: [
         {
-          q: 'Een teamleider vraagt je naar de proef met het nieuwe bord. Wat is de beste openingszin?',
+          q: 'Operators schrijven sinds kort op een nieuw bord welke machine hapert. De teamleider, die dat moet laten oplossen, vraagt je hoe de proef met het bord gaat. Wat is de beste openingszin?',
           kind: 'best',
           options: [
             'Even over het bord: we hebben het nu een week of twee hangen',
@@ -83,7 +83,7 @@ export default {
           ],
           answer: 'Het bord werkt: storingen komen nu dezelfde dag bij je',
           close: 'Het bord werkt goed en de meeste mensen zijn er blij mee',
-          why: '“Het bord werkt: storingen komen dezelfde dag bij je” zegt wat er is en wat de teamleider merkt. “Goed en mensen zijn blij” is een oordeel zonder gevolg voor hem; het zou beter zijn als hij alleen naar de sfeer vroeg.',
+          why: 'Hij hoort meteen dat het werkt en wat hij ervan merkt: hij weet storingen eerder. “Goed” en “mensen zijn er blij mee” zeggen niet wat er voor hem verandert. Dat antwoord zou beter zijn als hij alleen naar de sfeer vroeg.',
           hint: 'Kijk bij elke zin wat de teamleider er morgen aan heeft.',
         },
         {
@@ -100,7 +100,7 @@ export default {
             'De stop past niet in één weekend, dus een order schuift',
             'De klachten komen vooral van één afdeling',
           ],
-          why: '“Past niet in één weekend” en “vooral van één afdeling” kunnen waar of niet waar zijn en vragen om een vervolg. De andere drie noemen alleen waar het over gaat. Zeg je alleen “de omsteltijd”, dan zet je teamleider zich alvast schrap.',
+          why: '“Past niet in één weekend” en “vooral van één afdeling” kunnen waar of niet waar zijn, en je kunt er iets mee. De andere drie noemen alleen waar het over gaat. Dan weet de ander nog niet wat je erover wilt zeggen.',
           hint: 'Probeer na elke zin “o, dus...” te zeggen. Lukt dat?',
         },
         {
@@ -363,15 +363,15 @@ export default {
       title: 'Wat laat je weg?',
       pre: [
         {
-          q: 'Er is iets misgegaan met een verpakking. Je vertelt het aan de inkoper, die over de leverancier gaat, en aan de operator, die inpakt. Wat verschilt er tussen je twee verhalen?',
+          q: 'Een partij dozen scheurt bij het inpakken. Je vertelt het aan de inkoper, die de leverancier kan aanspreken, en aan de operator, die de dozen vult. Wat verschilt er tussen je twee verhalen?',
           options: [
             'Niets: wie het hele verhaal geeft, kan niets vergeten',
-            'Welke onderdelen je kiest, omdat ze er iets anders mee doen',
+            'Welke feiten je kiest, omdat ieder er iets anders mee moet',
             'Wat er gebeurd is, zodat het voor ieder goed klinkt',
             'Vooral de lengte, omdat de operator minder tijd heeft',
           ],
-          answer: 'Welke onderdelen je kiest, omdat ze er iets anders mee doen',
-          why: 'De feiten blijven gelijk, de keuze verschilt: de inkoper moet iets met de leverancier, de operator iets aan de lijn.',
+          answer: 'Welke feiten je kiest, omdat ieder er iets anders mee moet',
+          why: 'Er is maar één waarheid, maar niet elk feit is voor ieder nuttig. De inkoper wil weten uit welke levering de dozen komen, de operator welke dozen hij opzij moet leggen.',
           hint: 'Denk aan wat ieder na jouw verhaal gaat doen.',
         },
       ],
@@ -467,21 +467,21 @@ export default {
             'Je voorstel nog eens zonder redenen, zodat je niet duwt',
           ],
           answer: 'De twee sterke, omdat hij op de kwaliteit zal letten',
-          why: 'Hij moet met de machine werken, dus hij weegt elke reden. Zwakke redenen voegen dan weinig toe en geven hem iets om op te schieten. In het experiment hielp een langere lijst vooral bij wie het onderwerp niet raakte.',
+          why: 'Hij moet straks met de machine werken, dus hij bekijkt je redenen kritisch. Een zwakke reden haalt hij makkelijk onderuit, en dan gaat het gesprek daarover. Veel redenen helpen eerder bij iemand voor wie het onderwerp weinig uitmaakt.',
           hint: 'Hoeveel staat er voor deze man op het spel?',
         },
         {
           q: 'Je houdt je verslag aan de teamleider zo kort mogelijk. Wat blijft er sowieso in staan? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Dat iemand gewond kan raken door een overbrugde beveiliging',
+            'Dat iemand gewond kan raken door een uitgeschakelde beveiliging',
             'Hoe lang je hebt gezocht voordat je het cijfer had',
             'Dat je van hem vandaag een keuze nodig hebt',
             'Dat je cijfer op één dienst berust',
             'Welke collega’s je hebben geholpen met de metingen',
           ],
           answers: [
-            'Dat iemand gewond kan raken door een overbrugde beveiliging',
+            'Dat iemand gewond kan raken door een uitgeschakelde beveiliging',
             'Dat je van hem vandaag een keuze nodig hebt',
             'Dat je cijfer op één dienst berust',
           ],
@@ -496,7 +496,7 @@ export default {
             ['De kwaliteitsmanager', 'Hoeveel pakken met een fout etiket de deur uit kunnen zijn'],
             ['De planner', 'Hoeveel uur de lijn vandaag stilstaat'],
           ],
-          why: 'Ieder hoort eerst wat bij zijn eigen volgende stap hoort.',
+          why: 'Ieder hoort eerst wat hij nodig heeft voor zijn volgende stap. De operator moet de goede rol pakken, de kwaliteitsmanager moet foute pakken tegenhouden en de planner moet de verloren uren opvangen.',
           hint: 'Kijk per persoon wat hij als eerste gaat doen.',
         },
         {
@@ -512,15 +512,15 @@ export default {
           hint: 'Stel dat hij na je eerste zin wordt weggeroepen.',
         },
         {
-          q: 'Je hebt een teamleider over een probleem verteld. Nu moet je hetzelfde aan een inkoper vertellen. Zet de stappen voor die tweede versie in de goede volgorde.',
+          q: 'Je hebt een teamleider over een probleem verteld. Straks vertel je het aan een inkoper. Je oefent dat eerst met een opname op je telefoon. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
-            'Vraag je af wat deze persoon moet doen',
-            'Kies de feiten die daarbij helpen',
-            'Spreek die feiten in, in woorden die de ander kent',
-            'Luister terug of gevaar, besluit en twijfel erin zitten',
+            'Vraag je af wat de inkoper moet doen',
+            'Kies de feiten die hij daarvoor nodig heeft',
+            'Spreek die feiten in, in woorden die hij kent',
+            'Luister terug of je geen gevaar of twijfel hebt weggelaten',
           ],
-          why: 'Eerst de luisteraar, dan de keuze, dan het zeggen. De controle komt als laatste, want pas dan hoor je wat er ontbreekt.',
+          why: 'Wat de inkoper moet doen, bepaalt welke feiten je kiest. Pas als je die hebt ingesproken, kun je terugluisteren of er iets belangrijks ontbreekt.',
           hint: 'Welke stap heeft de uitkomst van een andere stap nodig?',
         },
       ],

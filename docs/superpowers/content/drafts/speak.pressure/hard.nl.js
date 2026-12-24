@@ -115,7 +115,7 @@ export default {
           why: 'Hij mag zeggen wat er nog zit. “Duidelijk zo? Mooi” beantwoordt zichzelf, en “Snap je” legt het bij hem. Nog meer uitleg kan verkeerd gokken: je weet niet wat hem dwarszit.',
         },
         {
-          q: 'Carla onderbreekt: “Vier dagen? Vorige maand zei je drie.” Die drie ging over één rustige week; vier is het over de hele maand. Daarna wil je verder. Wat is het beste antwoord?',
+          q: 'Carla onderbreekt: “Vier dagen? Vorige maand zei je drie.” Die drie ging over één rustige week, vier over de hele maand. Je wilt pas verder als je weet dat ze het snapt. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Wat weet je na je antwoord nog niet over haar?',
           options: [
@@ -126,7 +126,7 @@ export default {
           ],
           answer: '“Klopt, drie was een rustige week. De maand is vier. Helpt dat?”',
           close: '“Klopt. Toen keek ik naar een stille week, de maand geeft vier.”',
-          why: 'Ze had gelijk dat je drie zei, dus “klopt” past. Zonder “Helpt dat?” is het antwoord goed, en genoeg als ze al knikt. Maar ze trok je cijfer net in twijfel. Vraag je niets, dan zit ze misschien nog bij drie terwijl jij al verder bent.',
+          why: 'Je zegt waar het verschil vandaan komt, en hoort meteen of ze het nu snapt. Zonder die vraag is het antwoord ook goed, als je haar al ziet knikken. Weet je dat niet, dan twijfelt ze misschien nog terwijl jij al verdergaat.',
         },
         {
           q: 'Je stelt een tweede controletafel voor de retouren voor. Carla onderbreekt: “Is zo’n tweede tafel niet een dure grap?” De tafel kost twee uur per dag en scheelt twee dagen wachten. Zet je reactie in de goede volgorde.',
@@ -186,7 +186,7 @@ export default {
             'Je wacht tot hij klaar is en laat jouw zin zitten',
           ],
           answer: 'Je zegt rustig dat je je zin afmaakt, en doet dat',
-          why: 'Eén gewone zin, en iedereen weet dat hij zo aan de beurt is. Harder praten werkt even, maar dan praten er twee mensen en hoort niemand iets. In deze les lees je ook wanneer je wel stopt.',
+          why: 'Eén gewone zin, en iedereen weet dat hij zo aan de beurt is. Harder praten werkt even, maar dan verstaat niemand nog iets. Stoppen is goed als hij iets belangrijks weet, maar dit is klein en je zin is bijna af.',
         },
       ],
       parts: [
@@ -320,7 +320,7 @@ export default {
           why: 'Zijn punt blijft staan en jij bent weer bij het jouwe. “Zoals ik al aan het zeggen was” klinkt als een tik op de vingers. En wie voorstelt eerst over de pers te praten, geeft het hele verhaal weg.',
         },
         {
-          q: 'Je legt de ploeg iets uit. Petra, de directeur, is net de gang op voor een telefoontje. Niels onderbreekt je voor de derde keer, weer over de machine. Wat is het beste?',
+          q: 'Je legt de ploeg iets uit en hebt geen haast. Niels onderbreekt je voor de derde keer, weer over de machine. Twee keer zei je al: “Straks ben jij.” Hij wordt er alleen maar feller van. Wat is nu het beste?',
           kind: 'best',
           hint: 'Wat heb je de vorige twee keer al geprobeerd?',
           options: [
@@ -331,7 +331,7 @@ export default {
           ],
           answer: '“Niels, dit zit je hoog. Vertel alles, dan rond ik af.”',
           close: '“Ik maak mijn zin even af, Niels. Daarna ben jij.”',
-          why: 'Bij de eerste keer is “Ik maak mijn zin even af” goed. Nu komt hij voor de derde keer terug: er wil iets uit. Geef dat ruimte, met de afspraak dat jij daarna afrondt. Tellen hoe vaak hij inviel, maakt er ruzie van.',
+          why: 'Wachten hielp twee keer niet: de machine zit hem dwars, en zolang hij dat niet kwijt kan, komt hij terug. Laat hem dus vertellen, en spreek af dat jij daarna verdergaat. De eerste keer was “ik maak mijn zin even af” wel goed. Tellen hoe vaak hij het deed, geeft ruzie.',
         },
         {
           q: 'Niels valt in met iets wat jij niet wist, over de nieuwe lijm. Jij zegt “Ga maar”. Zet het vervolg in de goede volgorde.',
@@ -369,19 +369,19 @@ export default {
             '“Jij wint,” en je eigen verhaal dan maar laten zitten',
           ],
           answer: '“Vertel alles over die T. rex, daarna mag ik weer.”',
-          why: 'Een derde “zo meteen” gelooft hij niet meer. Geef de T. rex zijn moment, met de afspraak dat jij daarna komt. Bij een planner heet de T. rex meestal plaatmachine.',
+          why: 'Een derde “zo meteen” gelooft hij niet meer. Laat hem dus eerst vertellen, en spreek af dat jij daarna aan de beurt bent. Met een collega die steeds over hetzelfde begint, werkt het net zo.',
         },
         {
-          q: 'Koppel elk moment in het overleg aan wat je doet.',
+          q: 'Je vertelt iets in een overleg en een collega praat door je heen. Wat doe je op elk van deze vier momenten?',
           kind: 'match',
           hint: 'Kijk per moment: wie heeft nu iets wat de zaal nodig heeft?',
           pairs: [
             ['Hij vult iets kleins aan en je zin is bijna af', 'Je zin afmaken'],
-            ['Hij weet iets wat jouw verhaal verandert', 'Het woord weggeven'],
-            ['Hij is uitgesproken en iedereen kijkt rond', 'Zijn punt terugzeggen en verder'],
-            ['Hij komt voor de derde keer met hetzelfde', 'Benoemen wat hem hoog zit'],
+            ['Hij weet iets wat jouw verhaal verandert', 'Stoppen en hem laten vertellen'],
+            ['Hij is uitgesproken en iedereen kijkt rond', 'Zijn punt kort herhalen en zelf verdergaan'],
+            ['Hij komt voor de derde keer met hetzelfde', 'Zeggen dat je merkt dat het hem dwarszit'],
           ],
-          why: 'Klein en bijna klaar: afmaken. Nieuw en belangrijk: weggeven. Is hij klaar, dan neem je het terug voordat een ander het pakt. De derde keer vraagt iets anders dan de eerste.',
+          why: 'Is het klein, dan kan het wachten tot na je zin. Is het nieuw en belangrijk, dan moet iedereen het horen. Is hij klaar, ga dan zelf verder, anders begint iemand anders. En komt hij steeds terug, dan helpt alleen vragen wat er speelt.',
         },
       ],
       situation: {
@@ -415,7 +415,7 @@ export default {
             'Hij vraagt om uitleg van het hele plan',
           ],
           answer: 'Hij neemt al aan dat het ingewikkelder is',
-          why: 'Wie begint met “omdat”, heeft ja gezegd tegen “ingewikkelder”. Dat hij tegen de scan is, weet je niet; hij kan best een punt hebben over die scan. In deze les leer je allebei serieus nemen.',
+          why: 'Leg je meteen uit waarom, dan zeg je eigenlijk dat het ingewikkelder is. Dat staat nog niet vast. Of hij tegen de scan is, weet je ook niet: hij kan best een punt hebben. Vraag dus eerst wat er voor hem lastiger werd.',
         },
       ],
       parts: [
@@ -551,7 +551,7 @@ export default {
             '“Door de huur van extra karren. Die had ik niet meegerekend.”',
           ],
           answer: '“Door de huur van extra karren. Die had ik niet meegerekend.”',
-          why: 'Scherp is nog geen addertje: de proef was duurder, en je weet waarom. Dan antwoord je. Zeggen dat het een aanname is, betwist iets wat klopt, en wat hij oplevert vroeg niemand.',
+          why: 'De toon is scherp, maar de vraag klopt: de proef was duurder en je weet waarom. Dus zeg je dat gewoon. Zeg je dat het nog maar een aanname is, dan ontken je iets wat waar is. En wat de proef gaat opleveren, was de vraag niet.',
         },
         {
           q: 'Een teamleider vraagt: “Jullie bord is toch al mislukt?” Twee van de drie ploegen gebruiken het, de nacht niet. Wat zeg je?',
@@ -588,7 +588,7 @@ export default {
             ['“Waarom wil niemand meer in de nacht werken?”', 'De nacht is niet gewild'],
             ['“Hoe lossen jullie je eigen rommel op?”', 'De rommel komt van jullie'],
           ],
-          why: 'Elke vraag doet alsof er al iets vaststaat. Ga je op het “wanneer”, “waarom” of “hoe” in, dan teken je ervoor.',
+          why: 'Elke vraag doet alsof er al iets vaststaat. Wie meteen uitlegt wanneer, waarom of hoe, zegt daarmee ongemerkt dat het klopt. Kijk dus eerst of het wel waar is.',
         },
         {
           q: 'Ronald zegt: “Door jullie staat mijn ploeg te wachten.” Ze wachtten dinsdag echt, bij de koeling. Zet je antwoord in de goede volgorde.',
@@ -732,7 +732,7 @@ export default {
           why: 'Alleen de meterstanden zijn gezien. Een lek en de oude leidingen zijn verklaringen, en volgende week is een verwachting. Die kun je noemen, met “ik denk” ervoor.',
         },
         {
-          q: 'Jaap vraagt na elkaar: waar het lek zit, hoeveel water het is en hoe oud de leiding is. De eerste twee wist je niet, de derde ook niet. Wat zeg je?',
+          q: 'Je onderzoekt waarom wijk West zoveel water verbruikt. Jaap vraagt na elkaar: waar het lek zit, hoeveel water het is en hoe oud de leiding is. De eerste twee wist je niet, de derde ook niet. Wat zeg je?',
           hint: 'Waar moet de zaal na deze beurt aan kunnen vasthouden?',
           options: [
             '“Die leiding is een jaar of veertig, schat ik zo.”',
@@ -741,19 +741,19 @@ export default {
             '“Ook niet. Zullen we de vragen bewaren tot na het overleg?”',
           ],
           answer: '“Ook niet. Wat vaststaat: ’s nachts vraagt West meer water.”',
-          why: 'Kort toegeven en dan het vaste punt terugzetten. Met “een jaar of veertig” geef je de zaal een getal dat je niet hebt. Sorry zeggen maakt van drie gewone gaten een mislukt bezoek.',
+          why: 'Je bent eerlijk, en de mensen horen ook wat je wel weet. “Een jaar of veertig” is een gok, die ze zullen onthouden als feit. Sorry zeggen hoeft niet: dat je drie dingen nog niet weet, maakt je bezoek niet mislukt.',
         },
         {
-          q: 'Jaap komt voor de derde keer op de meter terug: “Hoe weet je dat die klopt?” De meter is van hen, jij hebt hem uitgelezen en niet getest. Wat is het beste antwoord?',
+          q: 'Volgens de watermeter verbruikt wijk West veel meer dan eerst. Jaap vraagt nu voor de derde keer: “Hoe weet je dat die meter klopt?” De meter is van zijn bedrijf. Jij hebt hem uitgelezen, niet getest. Wat is het beste antwoord?',
           hint: 'Wie in de zaal kan de twijfel echt wegnemen?',
           options: [
             '“Die meter liet drie nachten hetzelfde zien, dus ik vertrouw hem.”',
-            '“Twaalf procent is veel meer dan je van een foute meter verwacht.”',
+            '“De stijging is veel te groot om van een foute meter te komen.”',
             '“Ik heb dit soort metingen vaker gedaan, daar kun je op rekenen.”',
             '“Dat weet ik niet. Ik las jullie meter uit. Zullen we hem samen testen?”',
           ],
           answer: '“Dat weet ik niet. Ik las jullie meter uit. Zullen we hem samen testen?”',
-          why: 'Zijn derde keer gaat om vertrouwen: je zegt hoe je het weet en laat hem meekijken. Drie gelijke nachten zegt iets, maar een meter die fout staat, staat ook drie nachten fout.',
+          why: 'Hij vraagt het steeds weer, dus hij vertrouwt de meter niet. Jij zegt eerlijk dat je het niet weet, en bij een test ziet hij het zelf. Drie gelijke nachten lijken bewijs, maar een meter die fout staat, staat ook drie nachten fout.',
         },
         {
           q: 'Heleen vraagt voor iedereen: “Wanneer weten we hoeveel water we kwijt zijn?” Jaap kan maandag twee meters vergelijken. Het rekenwerk plant een andere afdeling. Wat beloof je?',
@@ -768,7 +768,7 @@ export default {
           why: 'Een dag, iets wat je kunt leveren, en de naam van wie je nodig hebt. Het aantal liters heb je niet in de hand. “Zodra er nieuws is” heeft geen dag, dus niemand weet wanneer hij mag vragen.',
         },
         {
-          q: 'Na drie vragen zegt Heleen: “Dus eigenlijk weten jullie niks.” Je hebt de meterstanden, een vermoeden en de test van donderdag. Wat zeg je?',
+          q: 'Je onderzoekt het waterverbruik in wijk West. Je hebt de meterstanden, een vermoeden van een lek en donderdag een test. Na drie vragen zegt Heleen: “Dus eigenlijk weten jullie niks.” Wat zeg je?',
           hint: 'Wat neemt haar zin aan, en wat daarvan is waar?',
           options: [
             '“West gebruikt meer, dat staat vast. De plek weet ik nog niet.”',
@@ -777,7 +777,7 @@ export default {
             '“We weten dat West lekt. De plek zoeken we nog even op.”',
           ],
           answer: '“West gebruikt meer, dat staat vast. De plek weet ik nog niet.”',
-          why: 'Haar “niks” klopt niet, en je laat dat zien met het ene dat vaststaat. “Best veel” zegt niet wat. Meegaan in “weinig zeker” gooit je meting weg, en “West lekt” weet je niet.',
+          why: 'Je laat met één feit zien dat “niks” niet klopt, en je bent eerlijk over de rest. “Best veel” zegt niet wat je dan weet. Met “er is weinig zeker” doe je alsof je meting niet telt. En dat West lekt, is nog maar een vermoeden.',
         },
       ],
       practice: [
@@ -793,15 +793,15 @@ export default {
           why: 'Niemand zet de radio uit omdat de weerman over drie weken niets weet. Juist omdat hij dat zegt, neem je zijn bui van morgen serieus.',
         },
         {
-          q: 'Je hebt al twee keer “weet ik niet” gezegd en daar komt de derde vraag, weer iets wat je niet weet. Zet je antwoord in volgorde.',
+          q: 'Je onderzoekt een mogelijk waterlek in wijk West. Je hebt al twee keer “weet ik niet” gezegd en daar komt de derde vraag, weer iets wat je niet weet. Zet je antwoord in volgorde.',
           kind: 'order',
-          hint: 'Wat hoort eerst: het gat, het vaste punt of wat je gaat doen?',
+          hint: 'Waar vroeg diegene naar, en waarmee wil je eindigen?',
           items: [
             '“Ook dat weet ik niet.”',
             '“Wat wel vaststaat: West gebruikt ’s nachts meer.”',
             '“Dinsdag hoor je van mij wat de meting zegt.”',
           ],
-          why: 'Eerst eerlijk over de vraag, dan wat overeind staat, dan wat jij doet. Eindig je met het gat, dan is dat wat de zaal mee naar huis neemt.',
+          why: 'Eerst een eerlijk antwoord op de vraag, dan wat je wel weet, dan wanneer ze meer horen. Eindig je met “weet ik niet”, dan is dat wat de mensen onthouden.',
         },
       ],
       situation: {

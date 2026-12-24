@@ -17,7 +17,7 @@ export default {
           ],
           answer: 'Je zegt iets gewoons over wat jullie allebei zien, zoals de rij',
           lintOk: 'de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen',
-          why: 'Slim hoeft niet. Een gewone zin zegt al: ik zie je staan. In deze les hoor je wat er na die zin kan komen, en wat je doet als er niets komt.',
+          why: 'Slim hoeft niet. Met een gewone zin over de rij laat je merken dat je haar ziet, en ze kan er makkelijk iets op terugzeggen. Vragen hoe haar hele afdeling in elkaar zit, is veel voor bij de koffie.',
         },
       ],
       parts: [
@@ -211,7 +211,7 @@ export default {
           ],
           answer: 'Je zegt dat je de trein moet halen en dat je het leuk vond',
           lintOk: 'de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen',
-          why: 'Eén eerlijke zin, en hij hoeft niets te raden. In deze les leer je hoe je een gesprek eerst op gang houdt, en het daarna zo afsluit.',
+          why: 'Met één eerlijke zin weet hij waarom je gaat, en dat het niet aan hem ligt. Blijf je weg na een drankje, of kijk je steeds op je telefoon, dan moet hij raden wat er is.',
         },
       ],
       parts: [
@@ -413,7 +413,7 @@ export default {
             'Zodra je naast hem staat, hard genoeg om over de band te komen',
           ],
           answer: 'Als hij even opkijkt of de band stilstaat, en dan kort',
-          why: 'Een knik kan altijd, een gesprek niet. In deze les lees je eerst de plek, en kijk je daarna wat je er vraagt.',
+          why: 'Hij heeft zijn ogen en handen nodig voor de flessen, dus een gesprek stoort hem nu. Staat de band stil of kijkt hij op, dan heeft hij even tijd. Aan het eind van zijn dienst wil hij waarschijnlijk naar huis.',
         },
       ],
       parts: [
@@ -585,7 +585,7 @@ export default {
           why: 'Ze weet wie je bent en mag nee zeggen. De machine is een aardig onderwerp, maar ze weet nog niet wie het vraagt. “Verspilling zoeken” klinkt als een controle, en “niet schrikken” ook, op zijn eigen manier.',
         },
         {
-          q: 'De directeur vraagt bij de lift: “En, wat zeggen ze beneden?” Eén operator vertelde je dat hij baalt van het nieuwe rooster. Verder sprak je niemand. Wat kun je het best zeggen?',
+          q: 'De directeur vraagt bij de lift: “En, wat zeggen ze beneden?” Je sprak pas één operator. Hij baalt van het nieuwe rooster en weet niet dat jij dit aan de directeur kunt vertellen. Wat kun je het best zeggen?',
           hint: 'Van wie is dat verhaal, en weet hij dat jij hier staat?',
           options: [
             '“Eén van hen baalt van het nieuwe rooster, ik zeg niet wie.”',
@@ -594,12 +594,12 @@ export default {
             '“Het nieuwe rooster zit ze dwars, dat moet u echt weten.”',
           ],
           answer: '“Ik sprak er pas één. Wat wilt u zelf van hen weten?”',
-          why: 'Je hebt maar één gesprek, en hij vroeg niet of jij het doorgaf. Zonder naam is hij nog te raden. “Best tevreden” is niet waar, en “het zit ze dwars” maakt van één man een hele ploeg.',
+          why: 'Je bent eerlijk over hoe weinig je weet, en wat de operator je vertelde blijft tussen jullie. Zonder naam kan de directeur nog steeds raden wie het was. “Best tevreden” is niet waar, en “het zit ze dwars” maakt van één man een hele ploeg.',
         },
       ],
       practice: [
         {
-          q: 'Vier momenten op één ochtend in de fabriek. Wat doe je? Koppel.',
+          q: 'Je bent een ochtend in een fabriek en wilt een operator iets vragen over zijn werk. Je ziet hem op vier momenten. Wat doe je op elk moment?',
           kind: 'match',
           hint: 'Kijk per moment of hij kan, en of hij wil.',
           pairs: [
@@ -608,7 +608,7 @@ export default {
             ['Hij zit in de pauzeruimte met zijn brood', 'Een gewoon praatje, je vragen kunnen later'],
             ['Hij zegt: “Nu even niet”', '“Prima, ik probeer het vanmiddag”'],
           ],
-          why: 'Hetzelfde mens, vier antwoorden. De pauze is van hem: daar mag je gezellig zijn, maar je lijstje blijft in je zak tenzij hij zelf over het werk begint.',
+          why: 'Heeft hij zijn handen vol, dan stoor je hem. Staat de band stil, dan heeft hij tijd, maar hij weet nog niet wie je bent. Zijn pauze is van hem, dus praat dan niet over je vragen. En zegt hij nee, dan kom je later terug.',
         },
       ],
       situation: {
@@ -642,7 +642,7 @@ export default {
             'Een richtprijs noemen, zodat ze weet waar ze aan toe is',
           ],
           answer: 'Uitzoeken of ze er hier en nu over verder wil praten',
-          why: 'Een probleem noemen is nog geen vraag om hulp. Jij kunt gelijk hebben dat je het kunt oplossen, en zij toch gewoon stoom afblazen. In deze les leer je het verschil te zien, en wat je dan doet.',
+          why: 'Wie een probleem noemt, vraagt nog niet om hulp. Misschien wil ze gewoon even klagen. Begin je meteen over wat jullie doen of wat het kost, dan voelt het voor haar alsof je iets wilt verkopen.',
         },
       ],
       parts: [
@@ -737,7 +737,7 @@ export default {
           why: 'Hij vraagt niets en kijkt al verder. Meteen hulp aanbieden maakt van een zucht een verkoopgesprek. Snel van onderwerp wisselen is ook raar: hij mag er best over doorgaan.',
         },
         {
-          q: 'Voor de derde keer die avond komt een klant terug op haar uitval. Nu neemt ze je mee naar een rustige hoek en vraagt: “Hoe pakken jullie zoiets aan?” Wat past?',
+          q: 'Op een receptie vertelt een klant al voor de derde keer over haar machine die steeds stilvalt. Nu neemt ze je mee naar een rustige hoek en vraagt: “Hoe pakken jullie zoiets aan?” Wat past?',
           hint: 'Tel de tekenen die ze geeft.',
           options: [
             'Je houdt het gezellig: een receptie is niet voor werk bedoeld',
@@ -746,7 +746,7 @@ export default {
             'Je zegt dat je daar niets over mag zeggen zonder je projectleider erbij',
           ],
           answer: 'Je zegt in twee zinnen hoe jullie beginnen en stelt een moment voor',
-          why: 'Ze komt terug, zoekt rust en vraagt ernaar: nu is het een vraag. Een college van een kwartier past niet bij een hoek op een receptie. En zwijgen is niet nodig: hoe jullie beginnen mag je vertellen.',
+          why: 'Ze vraagt er nu zelf naar, op een plek waar ze rustig kan praten. Dus mag je antwoorden, kort, want het blijft een receptie. Een uitleg van een kwartier is daar te lang. Zwijgen hoeft niet: hoe jullie beginnen is geen geheim.',
         },
         {
           q: 'Een klant noemt bij de koffie een voorraadprobleem waar jullie veel aan doen. Jij bent junior en wilt er een vervolg aan geven. Welke zin is het beste?',
@@ -764,7 +764,7 @@ export default {
           why: 'Zij ziet de stap en kan nee zeggen. “Weet ons te vinden” is netjes en kan bij een vluchtig contact genoeg zijn, maar er gebeurt niets. De lunch verbergt de bedoeling, en een derde minder kun je niet beloven.',
         },
         {
-          q: 'Je zou Jolanda kunnen helpen. Bij welke van deze omstandigheden begin je op de receptie toch niet over een opdracht? Kies alle juiste antwoorden.',
+          q: 'Op een receptie vertelt Jolanda over een probleem in haar bedrijf. Jouw bureau zou haar kunnen helpen. In welke situaties begin je daar vanavond toch niet over? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Kijk wie het kan horen, en wat zij zelf aangeeft.',
           options: [
@@ -779,7 +779,7 @@ export default {
             'Haar grootste concurrent staat aan dezelfde statafel',
             'Ze zegt dat ze vanavond geen woord over werk meer wil horen',
           ],
-          why: 'Vertrouwen, meeluisteraars en haar eigen nee gaan voor. Dat ze zelf vraagt, is juist de opening. En nog geen klant zijn is geen bezwaar, zolang je openlijk bent.',
+          why: 'Je zou iets doorvertellen wat nog geheim is, een concurrent laten meeluisteren, of doen alsof je haar “geen werk vanavond” niet hoorde. Vraagt ze er zelf naar, dan mag het juist. En dat ze nog geen klant is, maakt niet uit als je eerlijk zegt dat het over werk gaat.',
         },
         {
           q: 'Een collega noteert na elke borrel de kinderen en hobby’s van zijn contacten. Hij begint er de volgende keer over, vlak voor zijn aanbod. Wat is hier mis?',

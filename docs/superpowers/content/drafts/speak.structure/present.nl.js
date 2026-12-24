@@ -135,16 +135,16 @@ export default {
           why: 'Eerst wat ze krijgen, dan het punt, dan ruimte voor vragen en als laatste je vraag. Zo is de zin die blijft hangen de jouwe.',
         },
         {
-          q: 'In je opname van de toolbox hoor je na het derde punt: “Ja, eh, dus dat. Vragen?” Wat doe je de tweede keer anders?',
+          q: 'Je oefent een praatje voor monteurs. Je wilt dat ze vanaf maandag iets anders doen. In je opname hoor je na het derde punt: “Ja, eh, dus dat. Vragen?” Hoe eindig je de tweede keer?',
           hint: 'Waar gaan de monteurs straks mee naar buiten?',
           options: [
-            'Eindigen op je vraag, met wie iets doet en wanneer',
-            'Eindigen met je drie punten, samengevat in één zin',
-            'Eindigen met de vragen, want dan is het besproken',
-            'Eindigen met een bedankje, want na drie punten willen ze weg',
+            'Met je verzoek: wie doet wat, en vanaf wanneer',
+            'Met je drie punten, samengevat in één korte zin',
+            'Met hun vragen, want dan is het besproken',
+            'Met een bedankje, want na drie punten willen ze weg',
           ],
-          answer: 'Eindigen op je vraag, met wie iets doet en wanneer',
-          why: 'Een samenvatting helpt onthouden, maar de ploeg weet dan nog niet wat er vandaag anders moet. Vragen haal je op vóór je slot. Anders nemen ze het antwoord op de laatste vraag mee naar buiten, en niet jouw vraag.',
+          answer: 'Met je verzoek: wie doet wat, en vanaf wanneer',
+          why: 'Wat ze het laatst horen, nemen ze mee. Dat moet dus je verzoek zijn. Een samenvatting helpt onthouden, maar zegt niet wat ze maandag doen. Vragen beantwoord je vlak vóór je slot, anders onthouden ze die vragen en niet je verzoek.',
         },
       ],
       practice: [
@@ -325,7 +325,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Welke brug past bij welke overgang? Koppel.',
+          q: 'In een presentatie wil je dat je publiek hoort wat er nu komt. Daarom zeg je een zinnetje tussen twee stukken. Welk zinnetje past bij welke overgang?',
           kind: 'match',
           hint: 'Welke zin kijkt terug naar iets wat je ziet, welke naar iets wat je weet?',
           pairs: [
@@ -333,7 +333,7 @@ export default {
             ['Van de oorzaak naar je voorstel', '“Dat weten we nu. Wat doen we eraan?”'],
             ['Van je laatste punt naar je slot', '“Dat waren de drie. Nu mijn vraag.”'],
           ],
-          why: 'Elke brug noemt wat af is en opent wat komt: van zien naar verklaren, van verklaren naar doen, van doen naar vragen.',
+          why: 'Elk zinnetje sluit het vorige stuk af en opent het volgende. Na het probleem vraag je waar het door komt, na de oorzaak wat je eraan doet, en na je laatste punt zeg je wat je van je publiek wilt.',
         },
         {
           q: 'Een vriend leidt jullie door zijn nieuwe huis. In de keuken zegt hij: “Hier wordt dus niet gekookt.” Daarna wil hij naar boven. Welke zin verbindt de keuken met boven?',
@@ -501,16 +501,16 @@ export default {
           why: 'Je neemt haar zorg serieus, maakt de proef klein en vraagt je stap. “Dat valt mee” heeft dezelfde vraag, maar begint met haar ongelijk. Eerst opmeten is netjes als je geen antwoord hebt, en hier heb je er een.',
         },
         {
-          q: 'Na twintig seconden van je pitch merk je dat je nog vertelt hoe je alles hebt uitgezocht. De ander kijkt op zijn horloge. Wat doe je?',
+          q: 'Je hebt een minuut om iemand voor je idee te winnen. Na twintig seconden vertel je nog steeds hoe je alles hebt uitgezocht, en hij kijkt op zijn horloge. Wat doe je?',
           hint: 'Wat heeft hij nodig om straks ja of nee te kunnen zeggen?',
           options: [
-            'Naar je oplossing, en die daarna stap voor stap uitleggen',
-            'Eerst het getal noemen waar je het langst naar hebt gezocht',
-            'Naar wat hij ervan merkt, en daarna naar wat je van hem vraagt',
-            'Vragen of hij liever op een ander moment verder praat',
+            'Je gaat door naar je oplossing en legt die stap voor stap uit',
+            'Je noemt eerst het getal waar je het langst naar hebt gezocht',
+            'Je zegt wat hij ervan merkt en daarna wat je van hem vraagt',
+            'Je vraagt of hij liever op een ander moment verder praat',
           ],
-          answer: 'Naar wat hij ervan merkt, en daarna naar wat je van hem vraagt',
-          why: 'Hoe je het uitzocht kan wachten tot hij ernaar vraagt. Je oplossing stap voor stap is de volgende lange uitleg, en hij keek al op zijn horloge. Een ander moment is beleefd, maar dan heb je je vraag niet gesteld.',
+          answer: 'Je zegt wat hij ervan merkt en daarna wat je van hem vraagt',
+          why: 'Met wat hij ervan merkt heb je zijn aandacht terug, en met je vraag kan hij kiezen. Je oplossing stap voor stap is weer een lange uitleg. Een ander moment voorstellen is beleefd, maar dan weet hij nog niet wat je van hem wilt.',
         },
       ],
       practice: [
