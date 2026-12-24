@@ -57,8 +57,11 @@ test('the hidden text passes the same checks as an open module', async () => {
 
 test('a drafted practice test is checked before the module opens', { skip: !DRAFTS.bank }, async () => {
   const dir = path.join(ROOT, 'docs/superpowers/content/drafts', ID);
-  const r = await checkModuleBank(BUILT.entry, async (w) => (await import(pathToFileURL(path.join(dir, `bank.${w}.js`)).href)).default, async (lang) => FILES[lang].lessons.map(flatLesson), null);
-  assert.deepEqual(r.errors, []);
+  const load = async (w) => (await import(pathToFileURL(path.join(dir, `bank.${w}.js`)).href)).default;
+  const r = await checkModuleBank(BUILT.entry, load, async (lang) => FILES[lang].lessons.map(flatLesson), null);
+  const bank = { nl: await load('nl'), en: await load('en') };
+  const order = selectAllOrderProblems(ID, FILES, { nl: bank.nl.items, en: bank.en.items }, JSON.parse(read('tests/fixtures/selectall-order-pending.json')).items);
+  assert.deepEqual([...r.errors, ...order], []);
 });
 
 // ---- the opening, rehearsed in a copy ----
