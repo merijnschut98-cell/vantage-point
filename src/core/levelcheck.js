@@ -51,7 +51,7 @@ export const STORY_QUESTIONS = new Set([
   'speak.voice.volume#r4', 'speak.voice.finish#r2', 'speak.voice.finish#r4',
   // Gevorderd and Expert (24 Dec): the running case of the lesson, or something it set out just before
   'pm.measure.vsm#r1', 'pm.measure.vsm#r3', 'pm.measure.delivery#r1', 'pm.measure.delivery#r2', 'pm.measure.delivery#r3',
-  'pm.analyse.delivery#r3', 'pm.analyse.rescope#r3', 'pm.run.multiparty#r2', 'pm.stuck.turf#r1', 'pm.stuck.turf#r5',
+  'pm.run.multiparty#r2', 'pm.stuck.turf#r1', 'pm.stuck.turf#r5',
   'pm.lead.teams#r4', 'pm.outside.redflags#r2', 'pm.scaled.roles#r0', 'pm.scaled.epics#r2', 'pm.scaled.integration#r0',
   'pm.scaled.integration#r1', 'pm.scaled.descale#r0', 'pm.scaled.budgets#r0', 'pm.scaled.hybridgov#r0', 'pm.scaled.hybridgov#r2',
   'pm.scaled.hybridgov#r3', 'pm.scaled.critique#r4', 'pm.consult.thought#r5', 'pm.consult.bid#r5', 'pm.devops.postmortem#r4',

@@ -1,0 +1,160 @@
+# Brief: make the lesson questions of one module clear
+
+Merijn, 24 December, about two questions he met outside their lesson: "Als ik heeeeeeel goed lees begrijp ik misschien wat er bedoeld is, maar het is zo vaag dat je er amper van leert." You take one module, find the questions a reader does not understand in one reading, and rewrite those in Dutch and English. Only the lesson questions (`pre`, `recall`, `practice`), not the banks, not the cards.
+
+The standard is "Clear in one reading" in `docs/superpowers/content/writing-checklist.md`. Read that first, with its three examples.
+
+## Your files
+
+`src/content/courses/<subject>/<module>.nl.js` and `.en.js`. Nothing else, except the state table below. Scratch files stay outside the repository (`$S` below). No push, no `CACHE` or `VERSION`.
+
+## Step 1. Read cold, before you see anything else
+
+Do not open the lesson or the module file yet. Knowing the story makes every question look clear.
+
+```
+node scripts/cold-questions.mjs pm.measure --seed k1 --out $S/k1 > $S/k1.txt
+```
+
+Read `k1.txt` from top to bottom. Do not open `key.json`. Mark each question at your first reading:
+
+- **C** clear at once: you know the situation, what is asked, and what each option means. Not knowing the answer is fine.
+- **S** you had to read it again, or guess what a word, "it" or an option points to.
+- **V** vague: you still do not know what is meant, or you need the lesson for it.
+
+In doubt between C and S: S. Write `$S/k1/marks.json`: `{ "1": "C", "2": "S", ... }`, every number once. Then:
+
+```
+node scripts/cold-questions.mjs --score $S/k1/marks.json --key $S/k1/key.json     # the counts, for the table
+node scripts/show-questions.mjs  $S/k1/marks.json  $S/k1/key.json                 # the S and V questions, with everything
+```
+
+## Step 2. Rewrite every S and V
+
+What goes wrong most, and what to do:
+
+| Fault | Repair |
+|---|---|
+| It leans on the lesson's story: "uit het voorbeeld", "familie C", "de route", "de vier vaste dingen", "in een ander project" | Put the two facts you need on the card, drop the name |
+| A term only the lesson explains: SIPOC, SCQ, %C&A, "bevriezen", "tak", "fasepoort" | Say what it is in a few words, or use the ordinary words and name the term in the feedback |
+| "Volgens Block", "volgens de stakeholdermap" as the whole question | Describe the situation and ask what you do; the name goes in the feedback |
+| "Welke uitspraken over X kloppen?" without a reason to ask | Say in one sentence what X is or who is asking |
+| A match or order question that is only "Koppel elk begrip aan zijn omschrijving" | Say what the things are part of, and ask a real question: "Welke tool past bij welk project?" |
+| Note style: colons, bare figures, labels as options | Whole sentences; say what each figure counts |
+| The last sentence does not say what to give ("Wat vertelt dat je?", "Wat stel je vast?") | Ask for one thing: a cause, a next step, a sentence to say |
+
+These rules hold for every change:
+
+1. The same question in the same place. Never move, add or remove a question or an option: people's progress hangs on the place.
+2. The right answer keeps its meaning and the fact stays true. The other options stay wrong, for the same reason as before. If a question is wrong or has two right answers, do not repair it silently: put it in your report.
+3. The scene does not give the answer away.
+4. The right option is not the longest or shortest by more than 15 percent.
+5. A wrong option has no absolute word when no right one has: altijd, nooit, alle, alles, alleen, precies, elke, elk, steeds, uitsluitend, enkel; always, never, all, every, each, only, exactly, solely, none.
+6. A best-answer question (`best`) has "beste" (en: "best") in the question. The feedback says why the best one wins, and when the runner-up would be right.
+7. A select-all question ends with "Kies alle juiste antwoorden." ("Select all that apply.").
+8. Question about 45 words at most, feedback at most 60. The feedback does not name an option by its letter or place; options are shuffled.
+9. English says the same as the Dutch. Write it as English, not word for word.
+10. A figure stays the same figure. Reckon a calculation again after you change its text.
+11. Not the same scene as a question in `src/content/courses/banks/<module>.nl.js`.
+
+An example with everything (pm.approach.toolchoice#r5):
+
+- Before: "Je legt je keuzematrix voor aan de IT van de klant. Waar gaat het gesprek over?" Right: "Welke eis de keuze heeft beslist".
+- After: "Je vergeleek een paar tools in een tabel met eisen en scores, en koos er één. Nu leg je die keuze voor aan de IT-afdeling van de klant. Waar moet het gesprek over gaan?" Right: "Welke eis bij deze keuze de doorslag gaf". Feedback: "Als IT weet welke eis de doorslag gaf, kan ze zeggen of die eis klopt. Over een totaalscore of een aantal tools valt weinig te zeggen, en de voorkeur van je team is voor IT geen argument."
+
+Write the changes in one file and let the script put them in. Do not edit the module by hand.
+
+```js
+// $S/changes.mjs   letters: the order in the file, as show-questions prints them; leave out what stays the same
+export default {
+  'pm.measure.agree#r2': { nl: { q: '...', why: '...', o: { a: '...', d: '...' } }, en: { q: '...', why: '...', o: { a: '...', d: '...' } } },
+  'pm.measure.map#c0':   { nl: { q: '...', l: { a: '...' }, r: { a: '...' } }, en: { /* the same fields */ } },   // match: left and right
+};
+```
+
+```
+node scripts/apply-questions.mjs $S/changes.mjs --dry
+node scripts/apply-questions.mjs $S/changes.mjs
+```
+
+Look at every "look again" line.
+
+## Step 3. Check
+
+```
+node scripts/lintquestions.js --list          # must print nothing
+node src/content/courses/validate.js          # "all content checks passed"
+node --test tests/filmcontent.test.js         # texts a film uses are unchanged
+```
+
+If `filmcontent` fails, put that text back as it was and list the question in your report.
+
+## Step 4. Read cold again
+
+```
+node scripts/cold-questions.mjs pm.measure --ids $S/ids.json --seed second --out $S/k2 > $S/k2.txt     # ids.json: a list of the changed ids
+```
+
+Preferably another agent does this one: the writer knows what was meant. It gets only `k2.txt` and the C, S, V rules above. Everything must be C. Repair what is not, and read those again.
+
+## Step 5. Commit and hand over
+
+`npm test`, then one commit per module: "pm.measure: 70 of 116 questions rewritten so that each stands on its own". Update the table below in the same commit. Report: the counts per level, three before/after examples in Dutch, and the questions you doubt.
+
+A review agent then checks ten changed questions against the old text: same meaning, still true, Dutch and English equal.
+
+## State
+
+Measured 24 December, by one reader, in Dutch. "To repair" is S plus V.
+
+| Module | Questions | To repair | Of which vague | State |
+|---|---|---|---|---|
+| pm.analyse | 112 | 81 | 23 | done |
+| pm.approach | 124 | 42 (another marking of the same sheet: 34) | 12 | done, 40 rewritten |
+| pm.intake | 118 | 31 | 2 | done |
+| pm.measure | 116 | 70 | 8 | measured; the ids are below |
+
+To do, in this order (number of questions):
+
+- Projects: plan 131, formats 134, run 127, land 114, close 131, stuck 138, lead 135, perform 80, negotiate 118, outside 128, portfolio 112, consult 118, agile 112, scaled 119, devops 112, itproject 116.
+- Speaking: words 115, voice 120, structure 122, talk 136, pressure 128.
+- Engineering: flow 133, quality 133, process 117, mechanics 126, maintenance 133, drawings 129, safety 138, fluids 128, power 117, improve 116, spc 114, reliability 131, machining 202, joining 197, moulding 211, lines 201, cost 115, itbasics 113, ot 122, cyber 114, industry40 122, gridbasics 133, transformers 135, switchgear 122, gridops 120, gridplanning 131.
+- Performance: data 128. World: money 146.
+
+### The sample
+
+150 questions, drawn at random over all subjects: 102 clear, 37 second reading, 11 vague.
+
+| Subject | Read | Clear | Second reading | Vague |
+|---|---|---|---|---|
+| Engineering | 55 | 40 | 14 | 1 |
+| Projects | 45 | 30 | 10 | 5 |
+| Speaking | 20 | 12 | 6 | 2 |
+| World | 18 | 12 | 4 | 2 |
+| Performance | 12 | 8 | 3 | 1 |
+
+| Level | Read | Clear | Second reading | Vague |
+|---|---|---|---|---|
+| 1 | 34 | 22 | 9 | 3 |
+| 2 | 46 | 32 | 13 | 1 |
+| 3 | 39 | 26 | 11 | 2 |
+| 4 | 31 | 22 | 4 | 5 |
+
+Questions asked before a lesson (`pre`) are clear in 23 of 25 cases, those asked after it (`recall`) in 67 of 104, practice in 12 of 21. They were written with the lesson's story in mind.
+
+### How many are left
+
+About 2,000 to 2,300 of the roughly 6,500 questions outside the three modules that are done. Projects: 670 to 960 (33 percent in the sample, 47 percent in the four modules read in full). Engineering about 970, Speaking about 235, World and Performance about 45 each. The numbers for Speaking, World and Performance rest on 12 to 20 questions each, so expect them to be off by half. Modules differ a lot: 26 percent in pm.intake, 72 percent in pm.analyse. The banks are not measured.
+
+### pm.measure: the ids to repair
+
+Vague: challenge#c1, capability#r2, vsm#r3, exposes#c1, delivery#r1, agree#r2, vsm#c1, vsm#r2.
+
+Second reading: metrics#p0 #r2 #r3 #c0, agree#r0 #r1 #r3 #r4 #c0 #c1, map#r2 #r3 #c0 #c1, trust#r1 #r3 #c1, capability#p0 #r1 #r3 #r4 #r5 #c0, money#p0 #r1 #r2 #c0 #c1, delivery#r0 #r2 #r3 #c0 #c1, challenge#p0 #r0 #r2 #r3 #c0, little#r1 #r3 #c1, vsm#p0 #r0 #r1 #c0, people#r0 #r1 #r2 #r3 #c0 #c1, exposes#p0 #r0 #r1 #r2 #r3 #c0, plan#r1 #c0 #c1, flowbasics#r2, walk#r2.
+
+With this list you skip step 1 for pm.measure and give the ids to `show-questions.mjs`.
+
+## Not to do
+
+- No automatic check instead of the reading. One on the known words was tried on 262 marked questions: it found 22 of the 129 unclear ones, with 11 false alarms.
+- Do not take questions off `STORY_QUESTIONS` in `src/core/levelcheck.js`. The questions on it that now stand on their own (pm.analyse.delivery#r3, pm.analyse.rescope#r3) are for the integrator.
