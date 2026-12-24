@@ -77,14 +77,15 @@ export default {
           hint: 'Bedenk dat de houtzagerij ook in de optelling zit.',
           options: ['Het hele bedrag waarvoor hij de tafel verkoopt', 'Wat hij bovenop het ingekochte hout toevoegde', 'De winst op de verkoop, na al zijn kosten', 'Het bedrag dat hij voor het hout betaalde'],
           answer: 'Wat hij bovenop het ingekochte hout toevoegde',
-          why: 'Het hout telt al bij de zagerij. De toegevoegde waarde is meer dan de winst: ook zijn loon en de afschrijving van zijn zaag zitten erin.',
+          why: 'Het hout telt al bij de zagerij. De toegevoegde waarde is meer dan de winst: ook zijn loon en het slijten van zijn zaag zitten erin.',
         },
         {
-          q: 'Land A en land B hebben allebei €500 miljard staatsschuld. Het bbp van A is twee keer zo groot als dat van B. Wat klopt?',
-          hint: 'Waar zet je een schuld naast om te zien hoe zwaar hij is?',
-          options: ['Bij B weegt de schuld minder, want B is kleiner', 'Die schuld is voor allebei even zwaar, want het bedrag is gelijk', 'A betaalt over die schuld ongeveer half zoveel rente', 'Voor A is die schuld lichter te dragen dan voor B'],
-          answer: 'Voor A is die schuld lichter te dragen dan voor B',
-          why: 'A heeft twee keer zoveel economie om dezelfde schuld te dragen: als deel van het bbp is de schuld daar half zo groot. Over de rente zegt dat niet genoeg.',
+          q: 'Een kapsalon voegt in een jaar €200.000 toe aan het bbp. Bij wie komt dat bedrag terecht?',
+          hint: 'De inkoop is er al af. Wie krijgt er dan nog geld uit de salon?',
+          options: ['Bij de eigenaar, want loon is een kostenpost', 'Bij de leveranciers van shampoo, stroom en stoelen', 'Bij de klanten, want zij zien er beter uit', 'Bij de kappers, de eigenaar en de belastingdienst'],
+          answer: 'Bij de kappers, de eigenaar en de belastingdienst',
+          lintOk: 'offtopic false positive: the suppliers are the double count this question tests',
+          why: 'Loon, winst en belasting vormen samen de toegevoegde waarde. Voor de eigenaar is loon een kostenpost, voor het bbp is het inkomen van de kapper. Shampoo en stroom tellen bij de leveranciers.',
         },
         {
           q: 'Het CBS meldt hoeveel de economie in volume is gegroeid. Wat maakt zo’n volumecijfer hoger? Kies alle juiste.',
@@ -102,13 +103,13 @@ export default {
           why: 'De zorg zelf is niet anders, maar nu loopt ze via de markt en krijgt ze een prijs. Het werk van je vader telde niet mee.',
         },
         {
-          q: 'Vul het woord in.',
+          q: 'Was je zelf je ramen, dan telt dat niet mee in het bbp, het cijfer voor de economie van een land. Betaal je een glazenwasser, dan wel. Vul het woord in.',
           kind: 'gap',
           hint: 'Denk aan het verschil tussen zelf koken en uit eten.',
           text: 'Het bbp meet vooral wat via een ___ loopt.',
           accept: ['markt'],
           choices: ['markt', 'gezin', 'vereniging', 'wet'],
-          why: 'Wat wordt gekocht en verkocht, heeft een prijs en laat zich tellen. Werk in huis of voor een club meestal niet.',
+          why: 'Op een markt wordt iets gekocht en verkocht. Het heeft dan een prijs, en die kun je optellen. Werk in je eigen huis of voor een club heeft meestal geen prijs. Daarom valt het buiten het bbp.',
         },
         {
           q: 'Het bbp van een land groeit dit jaar 2 procent en het aantal inwoners 3 procent. Wat gebeurde er per inwoner?',
@@ -305,7 +306,7 @@ export default {
       title: 'Loon, productiviteit en krapte',
       pre: [
         {
-          q: 'Raad eens: in 1995 ging van elke €100 die in de Nederlandse marktsector werd verdiend ruim €81 naar werk. Hoeveel was dat in 2023?',
+          q: 'Raad eens: in 1995 ging van elke €100 die in de Nederlandse marktsector (dus zonder overheid, zorg en onderwijs) werd verdiend ruim €81 naar werk. Hoeveel was dat in 2023?',
           hint: 'De rest van dat inkomen is winst van bedrijven.',
           options: ['Ruim €90, werk kreeg duidelijk meer', 'Weer ruim €81, net als in 1995', 'Ongeveer €70, een kleiner deel', 'Ongeveer €50, grofweg de helft'],
           answer: 'Ongeveer €70, een kleiner deel',
@@ -550,7 +551,7 @@ export default {
           why: 'Files, vuile lucht en een scheve verdeling kunnen samengaan met een hoger totaal. Hogere prijzen zijn er al afgetrokken, en zelf koken duwt het bbp omlaag.',
         },
         {
-          q: 'Koppel elk voorbeeld aan de kant van brede welvaart waar het bij hoort.',
+          q: 'Het CBS meet brede welvaart: hoe goed mensen het hebben, ook los van geld. Dat bekijkt het van drie kanten. Koppel elk voorbeeld aan de kant waar het bij hoort.',
           kind: 'match',
           hint: 'Vraag bij elk: voor wie en wanneer telt dit?',
           pairs: [
@@ -558,7 +559,7 @@ export default {
             ['De voorraad natuur voor onze kleinkinderen', 'Later'],
             ['De milieudruk door wat wij invoeren', 'Elders'],
           ],
-          why: 'Hier en nu gaat over de huidige inwoners, later over volgende generaties en elders over de gevolgen buiten Nederland.',
+          why: 'Gezondheid nu gaat over wie hier vandaag leeft. Natuur voor je kleinkinderen telt pas later. En de milieudruk van wat wij invoeren, voelen mensen in andere landen. Zo zie je ook of we het hier goed hebben ten koste van anderen.',
         },
         {
           q: 'Het CBS meet brede welvaart: hoe het met mensen gaat, ook los van geld. Een directeur zegt: “Bijna 85 procent is tevreden, dus met de brede welvaart zit het goed.” Wat ziet hij over het hoofd?',
@@ -568,13 +569,13 @@ export default {
           why: 'Eén goed cijfer zegt niets over de andere delen. De CBS-monitor over 2025 zag veel tevredenheid, maar ook te veel stikstof en minder sociaal contact en vertrouwen. Tevredenheid telt wel mee, en de inkomens zijn juist hoog.',
         },
         {
-          q: 'Een klant vraagt of het in Nederland goed gaat. Wat is de beste samenvatting van de monitor van 2026?',
+          q: 'Een klein land meldt dat zijn economie in één jaar 20 procent is gegroeid. De lonen en het aantal banen veranderden nauwelijks. Wat is de beste eerste vraag?',
           kind: 'best',
-          hint: 'Een goede samenvatting laat beide kanten zien.',
-          options: ['Met inkomen, werk en tevredenheid gaat het goed', 'Op de meeste punten staat Nederland achteraan in de EU', 'Velen hebben het goed, maar natuur en later vragen zorg', 'Dat volgt uit hoe hard het bbp dat jaar is gegroeid'],
-          answer: 'Velen hebben het goed, maar natuur en later vragen zorg',
-          close: 'Met inkomen, werk en tevredenheid gaat het goed',
-          why: 'Het goede nieuws klopt, maar alleen dat noemen laat de zorgen over natuur en volgende generaties weg.',
+          hint: 'Wat kan het bbp laten stijgen zonder dat er iemand meer werkt?',
+          options: ['Is de prijsstijging wel van dat cijfer afgetrokken?', 'Zijn er dat jaar veel meer toeristen gekomen?', 'Hebben grote bedrijven daar bezit ondergebracht?', 'Zijn de mensen er meer uren gaan maken?'],
+          answer: 'Hebben grote bedrijven daar bezit ondergebracht?',
+          close: 'Is de prijsstijging wel van dat cijfer afgetrokken?',
+          why: 'Lonen en banen bewogen nauwelijks, en bezit op papier geeft zo’n sprong die bijna niemand merkt. Meer toeristen of meer uren zou je daar wel zien. Bij een groeicijfer zijn de prijzen meestal al afgetrokken; ernaar vragen gaat voor als iemand een bedrag in euro’s noemt.',
         },
         {
           q: 'Een wethouder wil alles over hoe het met de gemeente gaat samenvoegen tot één cijfer. Anderen willen de cijfers los naast elkaar zien, op een dashboard. Wat is hun beste bezwaar tegen dat ene cijfer?',
@@ -595,18 +596,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Twee gemeenten hebben evenveel bbp per inwoner. In de ene is de lucht vuil en de wachttijd voor zorg lang. Wat zegt brede welvaart hier extra?',
+          q: 'Twee gemeenten hebben evenveel bbp per inwoner. In de ene is de lucht vuil en wachten mensen lang op zorg. Je kijkt niet alleen naar het bbp, maar naar brede welvaart: hoe goed mensen het hebben. Wat zie je dan extra?',
           hint: 'Kijk welke gegevens in de vraag niet in geld staan.',
           options: ['Dat daar minder wordt geproduceerd dan het lijkt', 'Dat het leven daar op die punten minder goed is', 'Dat de inkomens daar ongelijker zijn verdeeld', 'Dat die gemeente volgend jaar minder zal groeien'],
           answer: 'Dat het leven daar op die punten minder goed is',
-          why: 'Lucht en zorg horen bij brede welvaart, niet bij het bbp. Over verdeling of toekomstige groei zegt dit voorbeeld niets.',
+          why: 'Het bbp telt wat er wordt gemaakt en betaald, dus daarin lijken de gemeenten gelijk. Vuile lucht en lang wachten zie je er niet in, terwijl mensen er wel last van hebben. Over inkomens of latere groei zeggen deze feiten niets.',
         },
         {
           q: 'Een collega moppert op het bbp, het bekende cijfer voor de economie van een land: “Schaf het maar af.” Wat is een sterke reden om het te houden?',
           hint: 'Waar is de maat wel voor gemaakt?',
-          options: ['Het meet hoe tevreden mensen met hun leven zijn', 'Het houdt al rekening met schade aan het milieu', 'Het meet productie volgens internationale afspraken', 'Het laat zien hoe inkomens in een land verdeeld zijn'],
-          answer: 'Het meet productie volgens internationale afspraken',
-          why: 'Daarvoor is het goed en vergelijkbaar. Tevredenheid, milieuschade en verdeling meet het niet, en daarvoor zijn aanvullende cijfers nodig.',
+          options: ['Het meet hoe tevreden mensen met hun leven zijn', 'Het houdt al rekening met schade aan het milieu', 'Je kunt er de productie van landen goed mee vergelijken', 'Het laat zien hoe inkomens in een land verdeeld zijn'],
+          answer: 'Je kunt er de productie van landen goed mee vergelijken',
+          why: 'Landen berekenen het bbp volgens dezelfde internationale afspraken. Daarom kun je hun productie naast elkaar zetten en zien hoe die verandert. Tevredenheid, milieuschade en verdeling zitten er niet in. Daarvoor heb je er andere cijfers bij nodig.',
         },
       ],
       situation: {

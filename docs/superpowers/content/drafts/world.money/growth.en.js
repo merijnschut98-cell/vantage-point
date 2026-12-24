@@ -80,11 +80,12 @@ export default {
           why: 'The wood is already counted at the sawmill. Added value is more than profit: his wages and the wear on his saw are in it too.',
         },
         {
-          q: 'Country A and country B both have €500 billion of government debt. The GDP of A is twice that of B. What is true?',
-          hint: 'What do you set a debt against to see how heavy it is?',
-          options: ['For B the debt weighs less, as B is smaller', 'That debt weighs the same on both, as the amount is equal', 'A pays roughly half as much interest on that debt', 'That debt is easier for A to carry than for B'],
-          answer: 'That debt is easier for A to carry than for B',
-          why: 'A has twice as much economy to carry the same debt: as a share of GDP its debt is half as big. That says too little about the interest.',
+          q: 'A hair salon adds €200,000 to GDP in a year. Who ends up with that amount?',
+          hint: 'Purchases are already taken off. Who else gets money out of the salon?',
+          options: ['The owner, because wages are a cost', 'The suppliers of shampoo, power and chairs', 'The customers, because they look better', 'The barbers, the owner and the tax office'],
+          answer: 'The barbers, the owner and the tax office',
+          lintOk: 'offtopic false positive: the suppliers are the double count this question tests',
+          why: 'Wages, profit and tax together make up added value. To the owner wages are a cost, to GDP they are the barber’s income. Shampoo and power are counted at the suppliers.',
         },
         {
           q: 'Statistics Netherlands (CBS) reports how much the economy grew in volume. What makes such a volume figure higher? Choose all that apply.',
@@ -102,13 +103,13 @@ export default {
           why: 'The care itself is no different, but now it goes through the market and gets a price. Your father’s work was not counted.',
         },
         {
-          q: 'Fill in the word.',
+          q: 'If you clean your own windows, that does not count in GDP, the figure for a country’s economy. If you pay a window cleaner, it does. Fill in the word.',
           kind: 'gap',
           hint: 'Think of the difference between cooking at home and eating out.',
           text: 'GDP mainly measures what goes through a ___.',
           accept: ['market'],
           choices: ['market', 'family', 'club', 'law'],
-          why: 'What is bought and sold has a price and can be counted. Work at home or for a club mostly cannot.',
+          why: 'On a market something is bought and sold. It then has a price, and prices can be added up. Work in your own home or for a club mostly has no price. That is why it falls outside GDP.',
         },
         {
           q: 'A country’s GDP grows 2 percent this year and its population 3 percent. What happened per head?',
@@ -305,7 +306,7 @@ export default {
       title: 'Pay, productivity and shortages',
       pre: [
         {
-          q: 'Take a guess: in 1995, of every €100 earned in the Dutch market sector, more than €81 went to work. How much was it in 2023?',
+          q: 'Take a guess: in 1995, of every €100 earned in the Dutch market sector (so without government, care and education), more than €81 went to work. How much was it in 2023?',
           hint: 'The rest of that income is company profit.',
           options: ['Over €90, work got clearly more', 'Again over €81, the same as in 1995', 'About €70, a smaller share', 'About €50, roughly a half'],
           answer: 'About €70, a smaller share',
@@ -550,7 +551,7 @@ export default {
           why: 'Jams, dirty air and a lopsided split can go together with a higher total. Price rises are already taken out, and cooking at home pushes GDP down.',
         },
         {
-          q: 'Match each example to the side of broad prosperity it belongs to.',
+          q: 'Statistics Netherlands measures broad prosperity: how well people are doing, also apart from money. It looks at that from three sides. Match each example to the side it belongs to.',
           kind: 'match',
           hint: 'Ask of each: for whom and when does this count?',
           pairs: [
@@ -558,7 +559,7 @@ export default {
             ['The stock of nature for our grandchildren', 'Later'],
             ['The environmental pressure caused by what we import', 'Elsewhere'],
           ],
-          why: 'Here and now is about today’s residents, later about coming generations and elsewhere about effects outside the Netherlands.',
+          why: 'Health now is about the people living here today. Nature for your grandchildren only counts later. And the environmental pressure of what we import is felt by people in other countries. So you also see whether we do well here at the expense of others.',
         },
         {
           q: 'CBS measures broad prosperity: how people are doing, apart from money too. A director says: “Almost 85 percent are satisfied, so broad prosperity is fine.” What is he overlooking?',
@@ -568,13 +569,13 @@ export default {
           why: 'One good figure says nothing about the other parts. The CBS monitor on 2025 found much satisfaction, but also too much nitrogen and less social contact and trust. Satisfaction does count, and incomes are in fact high.',
         },
         {
-          q: 'A client asks whether the Netherlands is doing well. What is the best summary of the 2026 monitor?',
+          q: 'A small country reports that its economy grew 20 percent in one year. Pay and the number of jobs hardly changed. What is the best first question?',
           kind: 'best',
-          hint: 'A good summary shows both sides.',
-          options: ['Income, work and satisfaction are doing well', 'The Netherlands trails the EU on most points', 'Many do well, but nature and later need attention', 'That follows from how fast GDP grew that year'],
-          answer: 'Many do well, but nature and later need attention',
-          close: 'Income, work and satisfaction are doing well',
-          why: 'The good news is true, but giving only that leaves out the concerns about nature and coming generations.',
+          hint: 'What can push GDP up without anyone working more?',
+          options: ['Have price rises been taken out of that figure?', 'Did many more tourists come that year?', 'Did big companies move assets there?', 'Did people there start working more hours?'],
+          answer: 'Did big companies move assets there?',
+          close: 'Have price rises been taken out of that figure?',
+          why: 'Wages and jobs hardly moved, and assets on paper give just such a jump that hardly anyone notices. More tourists or more hours would show up there. Price rises are usually already taken out of a growth figure; asking about them comes first when someone quotes an amount in euros.',
         },
         {
           q: 'An alderman wants to merge everything about how the town is doing into one figure. Others want the figures side by side, on a dashboard. What is their best objection to that single figure?',
@@ -595,18 +596,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Two towns have the same GDP per head. In one the air is dirty and the wait for care is long. What does broad prosperity add here?',
+          q: 'Two towns have the same GDP per head. In one the air is dirty and people wait long for care. You look not just at GDP but at broad prosperity: how well people are doing. What more do you see then?',
           hint: 'See which facts in the question are not in money.',
           options: ['That less is produced there than it seems', 'That life there is worse on those points', 'That incomes there are shared more unevenly', 'That this town will grow less next year'],
           answer: 'That life there is worse on those points',
-          why: 'Air and care belong to broad prosperity, not to GDP. This example says nothing about sharing or future growth.',
+          why: 'GDP counts what is made and paid for, so there the towns look the same. Dirty air and long waits do not show in it, although people do suffer from them. These facts say nothing about incomes or later growth.',
         },
         {
           q: 'A colleague grumbles about GDP, the well-known figure for a country’s economy: “Just scrap it.” What is a strong reason to keep it?',
           hint: 'What was the measure made for?',
-          options: ['It measures how satisfied people are with life', 'It already takes damage to the environment into account', 'It measures production by international rules', 'It shows how incomes are shared within a country'],
-          answer: 'It measures production by international rules',
-          why: 'For that it is good and comparable. It does not measure satisfaction, environmental damage or sharing, and those need extra figures.',
+          options: ['It measures how satisfied people are with life', 'It already takes damage to the environment into account', 'It lets you compare the production of countries well', 'It shows how incomes are shared within a country'],
+          answer: 'It lets you compare the production of countries well',
+          why: 'Countries work out GDP by the same international rules. That is why you can put their production side by side and see how it changes. Satisfaction, environmental damage and how income is shared are not in it. For those you need other figures as well.',
         },
       ],
       situation: {

@@ -243,11 +243,11 @@ export default {
       said: 'What you hear: “Inflation is only 3 percent? It feels like a lot more to me.”',
       recall: [
         {
-          q: 'Petrol goes up 10 percent this year and so does a haircut. Households spend far more on petrol than on haircuts. What does that do in the CPI?',
+          q: 'Petrol goes up 10 percent this year and so does a haircut. Households spend far more on petrol than on haircuts. What does that do to the CPI, the figure for inflation?',
           hint: 'Look at what you need besides the price rise to work out the average.',
           options: ['Petrol and haircuts count equally, as the rise is equal', 'The hairdresser weighs more, because it is labour', 'Petrol pushes the average up harder than haircuts do', 'Neither counts, because single prices carry no weight'],
           answer: 'Petrol pushes the average up harder than haircuts do',
-          why: 'The weight follows from what all households together spend. At the same rise the bigger item pulls the average harder.',
+          why: 'The CPI is an average in which an item weighs more if households spend more money on it. So at the same rise, petrol pulls the figure up harder than haircuts do.',
         },
         {
           q: 'Say mortgage rates rise sharply while rents and house prices stay the same. The CPI is the figure that measures inflation. What happens to the CPI directly because of the higher rate?',
@@ -257,11 +257,11 @@ export default {
           why: 'Imputed rent follows the rents of rented homes, not the mortgage. Indirectly a higher rate can press prices down, through less demand.',
         },
         {
-          q: 'For 2022 inflation was 10.0 percent by the CPI and 11.6 by the HICP. A colleague says: “So one of the two is wrong.” What is right?',
+          q: 'For 2022 the Netherlands had two inflation figures: 10.0 percent by the CPI of Statistics Netherlands and 11.6 percent by the HICP, the European measure. A colleague says: “So one of the two is wrong.” What is right?',
           hint: 'Compare which spending sits in the two measures.',
-          options: ['The CPI is a first estimate and the HICP is the final figure', 'They measure different things: the HICP leaves out imputed rent', 'The HICP leaves out fuels, while the CPI does include them', 'The CPI covers the euro area and the HICP the Netherlands'],
-          answer: 'They measure different things: the HICP leaves out imputed rent',
-          why: 'Both are right, with a different basket. The HICP is there to compare countries and does include fuels.',
+          options: ['The CPI is a first estimate for the year and the HICP the final figure', 'They measure different things: the HICP leaves out owner-occupied homes', 'The HICP leaves out fuels, while the CPI does include them', 'The CPI covers the whole euro area and the HICP the Netherlands'],
+          answer: 'They measure different things: the HICP leaves out owner-occupied homes',
+          why: 'Both are right. For an owner-occupied home the CPI counts an amount of rent, the HICP does not. So energy weighs more in the HICP, and energy got very expensive in 2022. The HICP is there to compare countries.',
         },
         {
           q: 'Why does the price rise? Match each example to its cause.',
@@ -282,11 +282,11 @@ export default {
           why: 'Without energy 6.5 percent remained, which is a lot. The gap comes from energy. The official figure is the 14.5.',
         },
         {
-          q: 'A contract says: “adjust by the CPI inflation of November”. Your client’s buyer uses the HICP, because it is lower this year. What do you do?',
+          q: 'A contract says: “adjust the price by the CPI inflation of November”. Your client’s buyer uses another inflation figure, the European HICP, because it is lower this year. What do you do?',
           hint: 'What did the two of you sign?',
           options: ['You take the average of the CPI and the HICP of November', 'You go along with the HICP, since that is the European norm', 'You take the CPI of January, since that is when the price starts', 'You stick to the CPI of November, as the contract has it'],
           answer: 'You stick to the CPI of November, as the contract has it',
-          why: 'A contract applies as written. The HICP is a good measure, but not the one you agreed on. If someone wants another one, you settle that in the next contract.',
+          why: 'A contract applies as written, even in a year when another figure is more favourable. The HICP is a good measure, but not the one you agreed on. If someone prefers it, you settle that in the next contract.',
         },
       ],
       practice: [
@@ -299,11 +299,11 @@ export default {
           why: 'Consumption counts: rent, haircut and imputed rent. Buying a house is wealth and interest is the price of a loan.',
         },
         {
-          q: 'A contract indexes on the November CPI. Put the steps in order.',
+          q: 'Under a contract your price goes up each year with inflation. You are going to set the new price for your client. Put the steps in the right order.',
           kind: 'order',
           hint: 'Start with the wording of the contract, not with the calculator.',
-          items: ['Read in the contract which measure and month apply', 'Look up the figure for that measure and month', 'Multiply the old amount by the new percentage', 'Show the client the old and the new amount'],
-          why: 'First you need to know what was agreed, then the right figure, then the sum, and only then do you share it. The other way round you may use the wrong measure.',
+          items: ['Read in the contract which inflation figure and month apply', 'Look up that figure for that month', 'Raise the old amount by that percentage', 'Show the client the old and the new amount'],
+          why: 'There is more than one inflation figure, and a new one comes out every month. If you do not read the contract first, you may look up the wrong one. Without a percentage you cannot calculate, and without the calculation you have nothing to show the client.',
         },
       ],
       situation: {
@@ -400,10 +400,10 @@ export default {
         },
         {
           q: 'The European Central Bank (ECB) raises the rate it sets itself for banks. What is the first link on the way to a higher rate on your mortgage?',
-          hint: 'Start with who gets that rate first.',
+          hint: 'Start with who is first to get that rate from the ECB.',
           options: ['The ECB sends banks a new rate for mortgages', 'Shops adjust their prices to the new rate', 'Parking money earns banks more, so borrowing gets pricier', 'Employers raise wages, so borrowing gets more expensive'],
           answer: 'Parking money earns banks more, so borrowing gets pricier',
-          why: 'The central bank rate is the floor under the money market. From there each bank adjusts its own rates; the ECB does not prescribe a mortgage rate.',
+          why: 'A bank can now leave its money at the ECB for more interest. It will only lend it to you if that pays more as well. That is how the mortgage rate goes up. Each bank sets its own: the ECB does not prescribe a mortgage rate.',
         },
         {
           q: 'Put the chain of a rate rise in order.',
@@ -444,7 +444,7 @@ export default {
           text: 'Money parked at the central bank earns the ___ rate.',
           accept: ['deposit'],
           hint: 'The word describes what a bank does with that money: it puts it away.',
-          why: 'The deposit facility rate is the ECB’s main tool for steering its policy.',
+          why: 'This is the rate the ECB mainly steers with. If the deposit rate goes up, banks earn more on money they leave there. Borrowing then gets dearer for their customers too.',
         },
         {
           q: 'Match each situation to the route by which a rate rise works.',
@@ -576,11 +576,11 @@ export default {
           why: 'People with a fixed debt repay in cheaper euros. People who save or receive a fixed amount can buy less with it.',
         },
         {
-          q: 'A colleague suggests: “Aim at zero percent, then everything stays the same price.” What is a strong ECB reason against that?',
+          q: 'The ECB wants prices to rise by about 2 percent a year. A colleague says: “Aim at zero percent, then everything keeps the same price.” What is a strong ECB reason against that?',
           hint: 'You rarely hit a target exactly.',
-          options: ['At zero savers no longer get any interest from their bank', 'At zero employers are no longer allowed to raise wages', 'At zero the amount of money around can no longer grow', 'At zero one small setback already puts you in deflation'],
-          answer: 'At zero one small setback already puts you in deflation',
-          why: 'A little inflation keeps room between the target and falling prices. Interest, pay rises and money growth can all exist at zero percent inflation.',
+          options: ['At zero savers no longer get any interest from their bank', 'At zero employers are no longer allowed to raise wages', 'At zero the amount of money around can no longer grow', 'At zero one small setback already makes prices start to fall'],
+          answer: 'At zero one small setback already makes prices start to fall',
+          why: 'Falling prices (deflation) are hard to fight, because the interest rate cannot go down without limit. With a target of 2 percent you stay further away from that. Interest, pay rises and more money around can all exist at zero percent inflation.',
         },
         {
           q: 'Inflation is high. A manager says: “Let the ECB raise its inflation target from 2 to 3 percent and the problem is solved.” What do opponents see as the best argument against it?',
@@ -606,21 +606,21 @@ export default {
           why: 'New rates shot up, but people with a fixed contract still paid the old one. For them the blow came later. So the figure ran ahead of their bill rather than behind it.',
         },
         {
-          q: 'In one sector collectively agreed pay rises 5 percent after two years of lagging, with 3 percent inflation. Someone calls it a wage-price spiral. What is the best reply?',
+          q: 'In one industry, pay lagged behind prices for two years. Now it rises 5 percent, with 3 percent inflation. Someone says: “This is a wage-price spiral: wages and prices are chasing each other up.” What is the best reply?',
           hint: 'Think of what it takes for a circle that feeds itself.',
           options: ['That is right, because pay is rising faster than prices', 'That is impossible while firms in the sector make a profit', 'That is right, because pay should move in step with inflation', 'That depends on whether this makes prices rise faster again'],
           answer: 'That depends on whether this makes prices rise faster again',
-          why: 'Making up an earlier loss is not the same as a circle that keeps going. There is only a spiral when firms pass the wage cost on in their prices and that brings new wage demands.',
+          why: 'Here workers are first catching up on what they lost. That is not a spiral yet. A spiral only starts when firms pass the higher wages on in their prices, and workers then ask for more pay again.',
         },
       ],
       practice: [
         {
-          q: 'Fill in: when the first price shock carries on through wages and prices, it is called a ___ effect.',
+          q: 'Energy suddenly gets expensive. So people ask for more pay, and that makes firms raise their other prices too. What do you call it when a first blow carries on like this? Fill in the word.',
           kind: 'gap',
-          text: 'The shock carries on: a ___ effect.',
+          text: 'The first blow carries on: a ___ effect.',
           accept: ['second-round', 'secondround'],
           hint: 'The first blow is the energy price itself. And after that?',
-          why: 'A second-round effect turns a one-off shock into lasting inflation. That is why the ECB watches wages and expectations.',
+          why: 'The expensive energy is the first round, the higher pay and other prices are the second. That way a blow that falls once can turn into lasting inflation. That is why the ECB watches wages and what people expect of prices.',
         },
         {
           q: 'The European Central Bank aims for 2 percent inflation. Not everyone thinks that is the best target. Match each position to its argument.',
@@ -629,9 +629,9 @@ export default {
           pairs: [
             ['Raise the target to 3 percent', 'There is then more room to cut the rate later'],
             ['Stick to 2 percent', 'Moving it costs trust in the target'],
-            ['Work with a range', 'Steering to one point is not possible anyway'],
+            ['Work with a range, such as 1 to 3 percent', 'Steering to one point is not possible anyway'],
           ],
-          why: 'All three can be defended. They weigh differently what matters more: room, trust or honesty about what the bank can do.',
+          why: 'With a higher target the interest rate is usually higher too, so it can go down further later. If you move the target, people start to think it may shift again. And because inflation cannot be steered to the decimal, others want a margin. All three can be defended.',
         },
       ],
       situation: {
@@ -737,11 +737,11 @@ export default {
           why: 'After a year there is €1,050. 5 percent of that is €52.50, a little more than the first €50.',
         },
         {
-          q: 'You take a linear loan instead of an annuity, with the same rate and term. What will you notice?',
+          q: 'You can pay back a loan in two ways. Linear: you repay the same amount of debt each month. Annuity: you pay the same total of interest and repayment each month. Rate and term are equal, and you choose linear. What do you notice, compared with an annuity?',
           hint: 'In a linear loan the repayment slice is fixed. What happens to the interest then?',
           options: ['Your payment stays equal, with less interest overall', 'You start lower and end higher, with more interest overall', 'Your payment rises yearly along with prices', 'You start higher and end lower, with less interest overall'],
           answer: 'You start higher and end lower, with less interest overall',
-          why: 'You repay a lot straight away, so the interest falls every month. It does need room in your budget at the start.',
+          why: 'You repay more from the start, so your debt falls faster. On a smaller debt you pay less interest: your monthly payment falls and you pay less interest overall. You do need to be able to pay more per month at the start.',
         },
         {
           q: 'A friend picks a ten-year fixed-rate period. After three years market rates fall sharply. What applies to her?',
@@ -777,7 +777,7 @@ export default {
           why: '1 percent of €1,500 is €15, so 4 percent is €60. The €1,500 itself is paid back on top.',
         },
         {
-          q: 'Match each word to what it means.',
+          q: 'A friend gets a mortgage offer. She asks you what four words in it mean. Match each word to its meaning.',
           kind: 'match',
           hint: 'For each word, ask whether it is about the price, the security or paying back.',
           pairs: [
@@ -786,7 +786,7 @@ export default {
             ['Collateral', 'Something the bank can fall back on'],
             ['APR', 'Rate and costs together per year'],
           ],
-          why: 'Interest is the price, repaying shrinks the debt, collateral is the security and the APR makes offers comparable.',
+          why: 'You pay interest because you use someone else’s money; repaying makes the debt itself smaller. The collateral, here the house, can be sold by the bank if you stop paying. APR is the annual percentage rate: it includes the costs too, so you can compare offers fairly.',
         },
       ],
       situation: {
@@ -891,11 +891,11 @@ export default {
           why: 'A surplus means more comes in than goes out. The government can use it to borrow less or repay.',
         },
         {
-          q: 'A country’s debt rises by 3 percent while the economy grows by 6 percent. What happens to debt as a share of GDP?',
-          hint: 'Compare how fast the top and the bottom of the fraction grow.',
-          options: ['It falls, because the bottom grows faster', 'It rises, because the debt has gone up', 'It stays the same, because both grow', 'It drops to zero, because growth is higher'],
-          answer: 'It falls, because the bottom grows faster',
-          why: 'You divide the debt by GDP. If GDP grows faster than debt, the fraction gets smaller even though the amount is bigger.',
+          q: 'A country’s government debt rises by 3 percent in a year. Its GDP, everything the country earns in a year, rises by 6 percent. What happens to the debt as a share of GDP?',
+          hint: 'Compare how fast the debt and GDP are growing.',
+          options: ['It falls, because GDP grows faster', 'It rises, because the debt has gone up', 'It stays the same, because both grow', 'It drops to zero, because growth is higher'],
+          answer: 'It falls, because GDP grows faster',
+          why: 'Suppose the debt is 50 and GDP 100, so the debt is 50 percent. A year later the debt is 51.5 and GDP 106. That is less than 49 percent. The amount got bigger, but the share got smaller.',
         },
         {
           q: 'The state lends €12 billion to a state-owned company and will get it back later. What does that do to the deficit and the debt right away?',
@@ -921,19 +921,19 @@ export default {
       ],
       practice: [
         {
-          q: 'Fill in the missing word.',
+          q: 'In one year a government spends more than comes in. What do you call the amount it is short? Fill in the word.',
           kind: 'gap',
           text: 'More spending than income in a year: a ___.',
           accept: ['deficit', 'shortfall'],
           hint: 'The word says that something is missing.',
-          why: 'The deficit is about one year; debt is what is still owed from all the years.',
+          why: 'A deficit is about one year. The government has to borrow that money. That makes the national debt grow: everything still owed from all the years together.',
         },
         {
-          q: 'Put the steps around the national budget in order.',
+          q: 'Every year the government makes a plan for its income and spending. Put what happens to that plan and the money in the right order.',
           kind: 'order',
           hint: 'Start with the plan and end with what is still owed.',
-          items: ['The cabinet presents the budget memorandum', 'Both houses approve the budget', 'The government receives and spends money', 'A deficit is added to the debt'],
-          why: 'First the plan, then approval, then carrying it out. Only then do you see whether there is a deficit that adds to the debt.',
+          items: ['The cabinet presents its plan, with the budget memorandum', 'Both houses approve the budget', 'The government receives and spends money', 'A deficit is added to the debt'],
+          why: 'Without a plan the houses of parliament have nothing to approve, and without their approval the government may not spend the money. Only after the year do you know whether more went out than came in. That deficit was borrowed, so it adds to the debt.',
         },
       ],
       situation: {
@@ -1050,32 +1050,32 @@ export default {
           why: 'A bond is a loan: fixed coupon, fixed end date, money back. Profit sharing belongs to shares.',
         },
         {
-          q: 'An investor buys a bond with €2 interest for €90 instead of €100. What happens to his return, if the state pays?',
+          q: 'A government bond pays €2 interest every year and €100 back at the end. An investor buys it for €90 instead of €100, and the state pays as agreed. How high is his return, compared with someone who paid €100?',
           hint: 'Compare what he puts in with what he gets each year and at the end.',
-          options: ['It falls, because he got a discount on the coupon', 'It stays 2 percent, because the coupon is fixed', 'It goes up, because he bought it more cheaply', 'It becomes zero, because the price has dropped'],
-          answer: 'It goes up, because he bought it more cheaply',
-          why: 'He still receives €2 a year and €100 at the end, but put in €90. That is why the rate moves opposite to the price.',
+          options: ['Lower, because he got a discount on the interest', 'The same, because the interest of €2 is fixed', 'Higher, because he bought the bond more cheaply', 'Zero, because the price of the bond has dropped'],
+          answer: 'Higher, because he bought the bond more cheaply',
+          why: 'He gets the same money back, but put in €10 less. So he earns more per euro he put in. That is how price and rate hang together: if the price of government bonds falls, the rate a buyer earns on them rises.',
         },
         {
-          q: 'A country pays clearly more on ten-year loans than Germany. What does that spread say about how investors see it?',
+          q: 'A country pays clearly more interest on ten-year loans than Germany. What does that difference say about how investors see that country?',
           hint: 'Why would someone ask extra to lend money?',
-          options: ['They think it is richer and want a share in it', 'The ECB obliges them to charge a higher rate', 'They see less risk and are keen to step in', 'They expect more risk and want money for it'],
-          answer: 'They expect more risk and want money for it',
-          why: 'The spread is the price of doubt: the bigger the chance of trouble, the more an investor wants in return.',
+          options: ['They think it is richer and want a share in it', 'The ECB obliges them to charge a higher rate', 'They see less risk and are keen to step in', 'They see more risk and want to be paid more for that'],
+          answer: 'They see more risk and want to be paid more for that',
+          why: 'Someone who is afraid of not getting his money back only lends it for more interest. Investors compare countries with Germany, because they see it as very safe. The difference in interest is called the spread.',
         },
         {
-          q: 'The interest rate a country pays jumps, while its debt figures explain only a small part of that jump. What would the economists De Grauwe and Ji mainly look at?',
+          q: 'The interest rate a country pays on its debt suddenly jumps. The debt itself has hardly changed. What would the economists De Grauwe and Ji, who studied such jumps, mainly look at?',
           hint: 'What can change among investors while the figures stay the same?',
-          options: ['The coupon on the old loans', 'A separate rate the ECB charges there', 'Fear among investors that feeds itself', 'The profits of the banks in that country'],
-          answer: 'Fear among investors that feeds itself',
-          why: 'For 2010 and 2011 they found that the debt figures explained only part of the jump. Other researchers put more weight on the figures themselves.',
+          options: ['The fixed interest on the old loans', 'A separate rate the ECB charges there', 'Investors who take fright at each other’s fear', 'The profits of the banks in that country'],
+          answer: 'Investors who take fright at each other’s fear',
+          why: 'If a few investors sell out of fear, the rate rises. That scares others, and they sell too. De Grauwe and Ji found that the debt figures explained only part of the jumps in 2010 and 2011. Other researchers put more weight on those figures.',
         },
         {
-          q: 'The European Central Bank has a safety net, the TPI, under which it can buy a country’s government bonds. Under its design, which country is most likely to get this help?',
+          q: 'The ECB has an emergency tool, the TPI. With it the bank can buy a country’s government bonds, so that the interest rate there falls. Under the rules, which country is most likely to get that help?',
           hint: 'Weigh two things: the state of the finances and why the rate is rising.',
-          options: ['Sound finances, but the rate shoots up without a clear reason', 'A rising debt, so investors have good reasons to ask a higher rate', 'The highest rate in the euro area, whatever the cause of it', 'An empty treasury, so the government asks the ECB for a direct loan'],
-          answer: 'Sound finances, but the rate shoots up without a clear reason',
-          why: 'The TPI is meant against unrest without good reason, for countries with sustainable finances. The ECB buys on the market and does not lend straight to governments.',
+          options: ['A country with sound finances, where the rate shoots up without a good reason', 'A country with a rising debt, where investors rightly ask for a higher rate', 'The country with the highest rate in the euro area, whatever the cause of it', 'A country with an empty treasury that asks the ECB for a direct loan'],
+          answer: 'A country with sound finances, where the rate shoots up without a good reason',
+          why: 'The TPI is meant against panic on the market, for countries with their finances in order. If the rate is high because the debt is getting out of hand, it is not meant for that. The ECB buys the bonds from investors; it may not lend straight to a government.',
         },
         {
           q: 'The EU has had new budget rules since 2024. A country with debt of 110 percent of GDP wants to spend much more, fast. What applies under those rules?',
@@ -1092,14 +1092,14 @@ export default {
           text: 'Italy compared with Germany: the ___.',
           accept: ['spread'],
           hint: 'It measures the distance between two rates.',
-          why: 'The spread is the extra rate investors ask.',
+          why: 'The spread shows how much extra interest investors want for lending to this country rather than to Germany, which they see as very safe. When it widens, they often see more risk.',
         },
         {
           q: 'A country has a lot of debt. Then doubt among the people who lend it money can feed itself. Put the steps in the right order.',
           kind: 'order',
           hint: 'Start with what investors think and end with the effect on the debt.',
           items: ['Investors start to doubt the country', 'They ask a higher rate or sell', 'New borrowing gets dearer for the state', 'The debt weighs more and the doubt grows'],
-          why: 'This is the self-feeding story. Whether it played in a given year is a matter of research.',
+          why: 'Anyone in doubt wants more interest or gets rid of the loan. So the state pays more for each new loan, and that makes the debt heavier. That gives investors another reason to doubt. How much this counted in a given year is something economists still study.',
         },
       ],
       situation: {
@@ -1217,12 +1217,12 @@ export default {
       said: 'What you hear: “Above 90 percent a country goes bust, and the new pension is a casino.”',
       recall: [
         {
-          q: 'Two countries have the same debt ratio and otherwise the same budget. In country A the economy grows 5 percent in money with 3 percent interest, in country B it is the other way round. What do you expect?',
-          hint: 'Which of the two grows faster, the top or the bottom?',
-          options: ['The ratio falls more easily in B than in A', 'Both ratios stay put, the debt is the same', 'It depends on the deficit, not rate or growth', 'The ratio falls more easily in A than in B'],
-          answer: 'The ratio falls more easily in A than in B',
+          q: 'Two countries have an equally large debt, measured as a share of their economy, and otherwise the same budget. In country A the economy grows 5 percent in money and the interest rate is 3 percent. In country B it is the other way round. What do you expect?',
+          hint: 'Which grows faster: the debt through interest, or the economy?',
+          options: ['In B the debt shrinks more easily as a share than in A', 'In both the share stays put, as the debt is equally big', 'It depends on the deficit, not on the rate or growth', 'In A the debt shrinks more easily as a share than in B'],
+          answer: 'In A the debt shrinks more easily as a share than in B',
           lintOk: 'duplicate and offtopic: the mirrored options are the choice this question tests',
-          why: 'With growth above the rate the debt gets relatively lighter. In country B the snowball works against it.',
+          why: 'Interest makes the debt grow, growth makes the economy bigger. In A the economy grows faster, so the debt gets lighter in proportion. In B the debt grows faster and weighs more and more. Debt as a share of the economy is called the debt ratio.',
         },
         {
           q: 'A manager says: “With rates as low as in 2020, debt is free forever.” What is the best reply?',
@@ -1279,15 +1279,15 @@ export default {
       ],
       practice: [
         {
-          q: 'You read three well-known, disputed claims from economics. Match each claim to who goes with it.',
+          q: 'You read three well-known claims from economics that are still being argued about. Match each claim to the researcher it belongs to.',
           kind: 'match',
           hint: 'For each sentence, ask whether it is about interest, a limit or money.',
           pairs: [
-            ['Debt may cost little if the rate stays below growth', 'Blanchard in 2019'],
-            ['Above 90 percent a country grows clearly more slowly', 'Reinhart and Rogoff'],
-            ['Inflation is always a monetary phenomenon', 'Friedman'],
+            ['Debt may cost little if the interest rate stays below growth', 'Blanchard, who in 2019 asked what public debt costs when borrowing is cheap'],
+            ['A country with a debt above 90 percent of its economy grows clearly more slowly', 'Reinhart and Rogoff, who compared countries with much and little debt'],
+            ['Inflation always comes from too much money', 'Friedman, who set the amount of money next to prices'],
           ],
-          why: 'All three are well known and disputed. They answer different questions: interest, size and money.',
+          why: 'Blanchard himself warned that the rate can rise again. In Reinhart and Rogoff’s work a calculation error turned up later: the sharp limit of 90 percent disappeared. And at low inflation the link between money and prices is almost gone. So never repeat such a claim without the debate around it.',
         },
         {
           q: 'Fill in: moving old pension entitlements into the new system is called ___.',
@@ -1295,7 +1295,7 @@ export default {
           text: 'Moving old entitlements over: ___.',
           accept: ['invaren', 'conversion', 'converting'],
           hint: 'The Dutch word is normally used for ships, not for money.',
-          why: 'With invaren the accrual from the old system moves into the personal pot.',
+          why: 'With invaren, the pension you already built up moves to your own share in the new system. If that does not happen, the old pension stays under the old rules. Employers and unions decide on it.',
         },
       ],
       situation: {
@@ -1416,13 +1416,13 @@ export default {
           why: 'The care itself is no different, but now it goes through the market and gets a price. Your father’s work was not counted.',
         },
         {
-          q: 'Fill in the word.',
+          q: 'If you clean your own windows, that does not count in GDP, the figure for a country’s economy. If you pay a window cleaner, it does. Fill in the word.',
           kind: 'gap',
           hint: 'Think of the difference between cooking at home and eating out.',
           text: 'GDP mainly measures what goes through a ___.',
           accept: ['market'],
           choices: ['market', 'family', 'club', 'law'],
-          why: 'What is bought and sold has a price and can be counted. Work at home or for a club mostly cannot.',
+          why: 'On a market something is bought and sold. It then has a price, and prices can be added up. Work in your own home or for a club mostly has no price. That is why it falls outside GDP.',
         },
         {
           q: 'A country’s GDP grows 2 percent this year and its population 3 percent. What happened per head?',
@@ -1874,7 +1874,7 @@ export default {
           why: 'Jams, dirty air and a lopsided split can go together with a higher total. Price rises are already taken out, and cooking at home pushes GDP down.',
         },
         {
-          q: 'Match each example to the side of broad prosperity it belongs to.',
+          q: 'Statistics Netherlands measures broad prosperity: how well people are doing, also apart from money. It looks at that from three sides. Match each example to the side it belongs to.',
           kind: 'match',
           hint: 'Ask of each: for whom and when does this count?',
           pairs: [
@@ -1882,7 +1882,7 @@ export default {
             ['The stock of nature for our grandchildren', 'Later'],
             ['The environmental pressure caused by what we import', 'Elsewhere'],
           ],
-          why: 'Here and now is about today’s residents, later about coming generations and elsewhere about effects outside the Netherlands.',
+          why: 'Health now is about the people living here today. Nature for your grandchildren only counts later. And the environmental pressure of what we import is felt by people in other countries. So you also see whether we do well here at the expense of others.',
         },
         {
           q: 'CBS measures broad prosperity: how people are doing, apart from money too. A director says: “Almost 85 percent are satisfied, so broad prosperity is fine.” What is he overlooking?',
@@ -1919,18 +1919,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Two towns have the same GDP per head. In one the air is dirty and the wait for care is long. What does broad prosperity add here?',
+          q: 'Two towns have the same GDP per head. In one the air is dirty and people wait long for care. You look not just at GDP but at broad prosperity: how well people are doing. What more do you see then?',
           hint: 'See which facts in the question are not in money.',
           options: ['That less is produced there than it seems', 'That life there is worse on those points', 'That incomes there are shared more unevenly', 'That this town will grow less next year'],
           answer: 'That life there is worse on those points',
-          why: 'Air and care belong to broad prosperity, not to GDP. This example says nothing about sharing or future growth.',
+          why: 'GDP counts what is made and paid for, so there the towns look the same. Dirty air and long waits do not show in it, although people do suffer from them. These facts say nothing about incomes or later growth.',
         },
         {
           q: 'A colleague grumbles about GDP, the well-known figure for a country’s economy: “Just scrap it.” What is a strong reason to keep it?',
           hint: 'What was the measure made for?',
-          options: ['It measures how satisfied people are with life', 'It already takes damage to the environment into account', 'It measures production by international rules', 'It shows how incomes are shared within a country'],
-          answer: 'It measures production by international rules',
-          why: 'For that it is good and comparable. It does not measure satisfaction, environmental damage or sharing, and those need extra figures.',
+          options: ['It measures how satisfied people are with life', 'It already takes damage to the environment into account', 'It lets you compare the production of countries well', 'It shows how incomes are shared within a country'],
+          answer: 'It lets you compare the production of countries well',
+          why: 'Countries work out GDP by the same international rules. That is why you can put their production side by side and see how it changes. Satisfaction, environmental damage and how income is shared are not in it. For those you need other figures as well.',
         },
       ],
       situation: {
@@ -2046,16 +2046,16 @@ export default {
         {
           q: 'Priya writes a quote in 1 hour and an analysis in 4 hours, Tom in 3 and 5 hours. They want to get as much done together as they can by splitting the work. Who does the analyses?',
           hint: 'For each of them, work out how many quotes fit in the time of one analysis.',
-          options: ['Priya, as she is an hour faster than Tom at the analysis', 'Priya, as she is the faster of the two at both tasks', 'Neither, as Priya had better keep both tasks herself', 'Tom, as an analysis costs him fewer quotes than her'],
-          answer: 'Tom, as an analysis costs him fewer quotes than her',
-          why: 'An analysis costs Priya 4 quotes and Tom fewer than 2. Tom gives up less for it, even though he is slower in hours.',
+          options: ['Priya, as she is an hour faster than Tom at the analysis', 'Priya, as she is the faster of the two at both tasks', 'Neither, as Priya had better keep both tasks herself', 'Tom, as he leaves fewer quotes undone for each one'],
+          answer: 'Tom, as he leaves fewer quotes undone for each one',
+          why: 'In the 4 hours for one analysis Priya could have written 4 quotes. Tom takes 5 hours for an analysis and writes fewer than 2 quotes in that time. So if Tom does the analyses, less work is left undone, even though he is slower. This is called comparative advantage.',
         },
         {
-          q: 'Two possible customer countries for a Dutch machine builder are the same size. One borders the Netherlands, the other is on the far side of the world. What does the gravity model predict?',
+          q: 'A model predicts trade between countries from the size of their economies and the distance. Two countries are the same size: one borders the Netherlands, the other is on the far side of the world. How much does the Netherlands trade with those two, says the model?',
           hint: 'Two things count in the model. One of them is equal here.',
           options: ['The same with both, as their economies are equally big', 'More with the far one, as there is less on offer nearby', 'More with the neighbour, as distance holds trade back', 'Little with both, as the model fails for small countries'],
           answer: 'More with the neighbour, as distance holds trade back',
-          why: 'With equal size, distance decides. Transport, time and differences in language or rules make far away more costly.',
+          why: 'The economies are equally large, so distance decides. Transport costs more and takes longer, and language and rules often differ more. It is called the gravity model: large countries attract each other, and distance weakens that pull.',
         },
         {
           q: 'Which statements about gains and losses from trade are correct? Choose all that apply.',
@@ -2205,15 +2205,15 @@ export default {
           why: 'The seller asks the same, so the charge comes on top inside the US. That the treasury gets the money does not make it free for the buyer.',
         },
         {
-          q: 'Match each form to what the members agree.',
+          q: 'Countries can agree in three ways to trade with each other more easily. It is often about tariffs: charges on goods that cross the border. Match each form to what the members agree.',
           kind: 'match',
           hint: 'For each form, check: what do members do among themselves, and what towards the rest?',
           pairs: [
-            ['Free trade area', 'No tariffs inside, each its own tariff outwards'],
-            ['Customs union', 'No tariffs inside, one shared tariff outwards'],
+            ['Free trade area', 'No tariffs among members, each its own tariff for other countries'],
+            ['Customs union', 'No tariffs among members, one shared tariff for other countries'],
             ['Single market', 'Rules for products and services aligned as well'],
           ],
-          why: 'The steps stack up: first tariffs gone between members, then one outer wall, then shared rules as well.',
+          why: 'Each form goes a step further. First the charges between the members go. In a customs union they also ask the same tariff from the rest of the world. In a single market, like that of the EU, the same rules for products and services apply on top of that.',
         },
         {
           q: 'In 2024 the EU put an extra duty on electric cars from China. How did the European Commission explain it?',
@@ -2230,11 +2230,11 @@ export default {
           why: 'Transit goods stay foreign property. Once a Dutch company owns them and changes nothing, it is re-export.',
         },
         {
-          q: 'An alderman cheers: “Our region exports a billion, so we earn a billion.” It turns out to be mostly re-export. What is wrong?',
+          q: 'An alderman cheers: “Our region exports a billion, so we earn a billion.” It turns out to be mostly goods that firms buy abroad and sell abroad again without any processing. What is wrong?',
           hint: 'Think of what a shop keeps out of what goes into the till.',
-          options: ['Nothing, as what the region exports it has earned there', 'Re-export is not counted anywhere in the CBS figures', 'Re-export earns more per euro than home-made goods', 'Most of that sum first went on buying the goods'],
+          options: ['Nothing, as what the region exports it has earned there', 'Exports of such goods are not counted in the CBS figures', 'Such reselling earns more per euro than home-made goods', 'Most of that sum first went on buying the goods'],
           answer: 'Most of that sum first went on buying the goods',
-          why: 'According to CBS the Netherlands keeps 13 cents per euro of re-export, against 53 cents on its own goods. Turnover is not earnings.',
+          why: 'If you resell something, you have to pay for it yourself first. According to CBS the Netherlands keeps 13 cents per euro of such re-exports, against 53 cents on its own goods. So a billion in sales is nowhere near a billion in income.',
         },
         {
           q: 'A part costs €300 outside the EU and €320 inside it. Say the import duty is 4 percent on the €300. Your client picks the EU supplier at once, “because a tariff is added outside the EU”. What do you say?',
@@ -2253,12 +2253,12 @@ export default {
           why: 'After the outer border it moves freely through the customs union. Italy charges nothing extra.',
         },
         {
-          q: 'A government wants to bring in a tariff. Which aims can it serve with that? Choose all that apply.',
+          q: 'A government wants an import tariff: a charge on goods from abroad. Which aims can it serve with that? Choose all that apply.',
           kind: 'all',
           hint: 'A tariff makes imports dearer. What could you want to achieve with that?',
           options: ['Protecting jobs at home', 'Making goods cheaper for buyers', 'Raising money for the government', 'Answering state support elsewhere'],
           answers: ['Protecting jobs at home', 'Raising money for the government', 'Answering state support elsewhere'],
-          why: 'A tariff makes imports dearer, not cheaper. The other three are reasons that supporters give.',
+          why: 'Goods from abroad get dearer, so buyers sooner choose something made at home. That can protect jobs. The charge is also income for the government. And it can take away a head start that a foreign factory has through state support. Buyers actually pay more.',
         },
       ],
       situation: {
@@ -2363,15 +2363,15 @@ export default {
           why: 'Without a buffer and a second address the whole line waits for the smallest part. Approving a new supplier takes time.',
         },
         {
-          q: 'Match each measure to what you buy with it.',
+          q: 'A factory gets a part from one supplier in Asia and fears that delivery may stop one day. It looks at three measures. Match each measure to what it brings.',
           kind: 'match',
           hint: 'For each measure, ask which problem it makes smaller.',
           pairs: [
             ['Four weeks of extra stock', 'Time to sit out a disruption'],
             ['Approving a second supplier', 'Another address if the first one drops out'],
-            ['Moving production to Poland', 'A shorter road and less time on the way'],
+            ['Having the part made in Poland', 'A shorter road and less time on the way'],
           ],
-          why: 'Stock is time, a second supplier is choice, closer is distance. None of the three helps against everything.',
+          why: 'With extra stock you keep working for four weeks while delivery is at a standstill. A second supplier takes over if the first drops out. Poland shortens the trip, but with one factory there you are still vulnerable. None of the three helps against everything.',
         },
         {
           q: 'A small screw costs next to nothing, but your factory stops without it and there is only one supplier. Kraljic sorts purchasing into boxes, by weight for profit and supply risk. Which box is the screw in, and what do you do?',
@@ -2388,12 +2388,12 @@ export default {
           why: 'Closer shortens the road, but one supplier is still one supplier. A fire there hits you just as hard.',
         },
         {
-          q: 'Sanctions, such as a trade ban, are meant to make a country change course. Researchers look at whether that works. Which statements about that research are correct? Choose all that apply.',
+          q: 'Sanctions, such as a trade ban, are meant to make a country act differently. A well-known study counted how often that worked. What is right about such studies? Choose all that apply.',
           kind: 'all',
-          hint: 'Note what the study counted and what the criticism aimed at.',
-          options: ['A large study counted success in about a third of cases', 'Researchers agree on how much sanctions contribute', 'A critic finds that study’s optimism unjustified', 'A sanction that does damage has thereby reached its goal'],
-          answers: ['A large study counted success in about a third of cases', 'A critic finds that study’s optimism unjustified'],
-          why: 'What you may credit to sanctions is exactly what is disputed. Damage is not yet the same as a changed choice.',
+          hint: 'Keep two things apart: doing damage, and really making a country act differently.',
+          options: ['The study counted success in about a third of the cases', 'Researchers agree on how much sanctions contribute', 'A critic finds the study too positive about sanctions', 'A sanction that does damage has thereby reached its goal'],
+          answers: ['The study counted success in about a third of the cases', 'A critic finds the study too positive about sanctions'],
+          why: 'A sanction succeeds when the country changes its choice, not when it suffers damage. In about a third of the cases the study saw that sanctions contributed to that. According to the critic Pape they do not work. So researchers do not agree.',
         },
         {
           q: 'A year after sanctions the target country’s economy has shrunk, but government policy has not changed. What can you conclude from that?',
@@ -2534,14 +2534,14 @@ export default {
             ['The Dutch government, 2023', 'National security, and our rule names no country'],
             ['China’s commerce ministry, 2023', 'The US stretches security and puts pressure on allies'],
           ],
-          why: 'Each player explains the measure differently. Whoever leads the talk should be able to give all three.',
+          why: 'The US pointed to weapons and human rights in China. The Netherlands named security, without naming a country. China says the US abuses the word security to keep the Chinese chip sector small. It is about the same rules, but whoever hears one story misses two others.',
         },
         {
-          q: 'In 2023 China introduced a licence for gallium and germanium. A colleague says: “China admits itself that it is an act of revenge.” What is right?',
+          q: 'Since 2023 you need a licence in China to export gallium and germanium, metals used for chips among other things. A colleague says: “China admits itself that it is an act of revenge.” What is right?',
           hint: 'Keep apart what a government says and what others read into it.',
-          options: ['Beijing said it was a counter-move against the US', 'Beijing said it was about the price of the metals', 'Beijing said security, and not aimed at one country', 'Beijing itself gave no reason for the licence'],
-          answer: 'Beijing said security, and not aimed at one country',
-          why: 'Many saw it as an answer to the chip limits, and there is reason to. Beijing did not admit that: it named security.',
+          options: ['Beijing said it was a counter-move against the US', 'Beijing said it was about the price of the metals', 'Beijing named security and said it meant no country', 'Beijing itself gave no reason for the new licence'],
+          answer: 'Beijing named security and said it meant no country',
+          why: 'The US had earlier restricted the export of chips and chip machines to China, so many saw this as an answer to that. China itself did not say so: it named security. Keep apart what a government says and what others read into it.',
         },
         {
           q: 'A client buys 98 percent of a metal in one country. He wants to lower the risk without breaking the relationship. Which approach fits what the EU calls de-risking?',
@@ -2553,16 +2553,16 @@ export default {
         {
           q: 'A study found that cheap imports cost one region many jobs. Count the whole country, with new jobs from exports added, and it is roughly in balance. What does that national figure not show you?',
           hint: 'Think about where new jobs arise and who gets them.',
-          options: ['That a loss in one place is not made good in another by itself', 'That the study of the region gave exports far too much weight', 'That in reality no jobs were lost anywhere in the country', 'That imports from China also brought new factories to the region'],
+          options: ['That a loss in one place is not made good in another by itself', 'That the study of the region gave exports far too much weight', 'That in reality no jobs were lost anywhere in the country', 'That cheap imports also brought new factories to the region itself'],
           answer: 'That a loss in one place is not made good in another by itself',
-          why: 'New jobs somewhere else do not help the man at the closed factory gate. A national total averages that away.',
+          why: 'A new job in a port city does not help someone who lost his work in another town. Not everyone can move or learn another trade. In a national total, losses and gains cancel out, so it does not show you that.',
         },
         {
-          q: 'A government bans the export of a machine, for security. Opponents doubt that it works and point to what it costs. What is their argument?',
+          q: 'A government bans the export of a machine, for security. Opponents doubt that it works, and say it costs your own country money. What is their argument?',
           hint: 'Think a few years ahead, about both countries.',
           options: ['Home firms lose sales, though the other side cannot get round it', 'The other side then builds it, and home firms gain customers from that', 'Allies simply join in, so the other side cannot buy it anywhere else', 'The other side can build it itself, and home firms lose sales'],
           answer: 'The other side can build it itself, and home firms lose sales',
-          why: 'This touches both whether it works and what it costs. Supporters answer that delay counts too. Who is right depends on time, allies and how serious the risk is.',
+          why: 'If the other side builds the machine itself after a few years, the ban only worked for a while. Meanwhile the home factory loses customers. Supporters answer that delay is worth something too. Who is right depends on time, allies and how serious the danger is.',
         },
       ],
       practice: [

@@ -243,11 +243,11 @@ export default {
       said: 'Wat je hoort: “De inflatie is maar 3 procent? Bij mij voelt het als veel meer.”',
       recall: [
         {
-          q: 'Benzine stijgt dit jaar 10 procent en kappersbezoek ook 10 procent. Huishoudens geven veel meer uit aan benzine dan aan de kapper. Wat doet dat in de CPI?',
+          q: 'Benzine stijgt dit jaar 10 procent en kappersbezoek ook 10 procent. Huishoudens geven veel meer uit aan benzine dan aan de kapper. Wat doet dat met de CPI, het cijfer voor de inflatie?',
           hint: 'Kijk naar wat naast de prijsstijging nodig is om het gemiddelde te berekenen.',
           options: ['Beide tellen even zwaar, want de stijging is gelijk', 'De kapper telt zwaarder, want dat is arbeid', 'Benzine duwt het gemiddelde harder omhoog dan de kapper', 'Geen van beide telt, want losse prijzen wegen niet mee'],
           answer: 'Benzine duwt het gemiddelde harder omhoog dan de kapper',
-          why: 'Het gewicht volgt uit wat huishoudens samen uitgeven. Bij dezelfde stijging trekt de grotere post het gemiddelde harder.',
+          why: 'De CPI is een gemiddelde waarin een uitgave zwaarder telt als huishoudens er meer geld aan kwijt zijn. Bij dezelfde stijging trekt benzine het cijfer dus harder omhoog dan de kapper.',
         },
         {
           q: 'Stel: de hypotheekrente stijgt fors, terwijl huren en huizenprijzen gelijk blijven. De CPI is het cijfer dat de inflatie meet. Wat gebeurt er door die hogere rente rechtstreeks met de CPI?',
@@ -257,11 +257,11 @@ export default {
           why: 'De toegerekende huur volgt de huren van huurwoningen, niet de hypotheek. Indirect kan hogere rente wel prijzen drukken, door minder vraag.',
         },
         {
-          q: 'Over 2022 was de CPI-inflatie 10,0 procent en die volgens de HICP 11,6. Een collega zegt: “Dan is één van de twee dus fout.” Wat klopt?',
+          q: 'Over 2022 had Nederland twee inflatiecijfers: 10,0 procent volgens de CPI van het CBS en 11,6 procent volgens de HICP, de Europese maat. Een collega zegt: “Dan is één van de twee dus fout.” Wat klopt?',
           hint: 'Vergelijk welke uitgaven in de twee metingen zitten.',
-          options: ['De CPI is een voorlopige raming en de HICP het definitieve cijfer', 'Ze meten niet hetzelfde: de HICP laat het toegerekende wonen weg', 'De HICP telt de brandstoffen niet mee en de CPI doet dat wel', 'De CPI gaat over de eurozone en de HICP over Nederland'],
-          answer: 'Ze meten niet hetzelfde: de HICP laat het toegerekende wonen weg',
-          why: 'Beide kloppen, met een andere kar. De HICP is er om landen te vergelijken en heeft brandstoffen wel gewoon erin.',
+          options: ['De CPI is een voorlopige raming, en de HICP het definitieve cijfer', 'Ze meten niet hetzelfde: de HICP laat wonen in een eigen huis weg', 'De HICP telt de brandstoffen niet mee en de CPI doet dat wel', 'De CPI gaat over heel de eurozone, en de HICP over Nederland'],
+          answer: 'Ze meten niet hetzelfde: de HICP laat wonen in een eigen huis weg',
+          why: 'Beide kloppen. De CPI rekent voor een eigen huis een huurbedrag mee, de HICP niet. Daardoor telt energie in de HICP zwaarder, en die werd in 2022 juist heel duur. De HICP is er om landen met elkaar te vergelijken.',
         },
         {
           q: 'Waardoor stijgt de prijs? Koppel elk voorbeeld aan de oorzaak.',
@@ -282,11 +282,11 @@ export default {
           why: 'Zonder energie bleef 6,5 procent over, dat is veel. Het verschil komt van energie. Het officiële cijfer is de 14,5.',
         },
         {
-          q: 'In een contract staat: “aanpassen met de CPI-inflatie van november”. De inkoper van je klant rekent met de HICP, want die is dit jaar lager. Wat doe je?',
+          q: 'In een contract staat: “prijs aanpassen met de CPI-inflatie van november”. De inkoper van je klant rekent met een ander inflatiecijfer, de Europese HICP, want dat is dit jaar lager. Wat doe je?',
           hint: 'Wat hebben jullie samen ondertekend?',
           options: ['Je neemt het gemiddelde van de CPI en de HICP van november', 'Je gaat mee met de HICP, want dat is de Europese norm', 'Je neemt de CPI van januari, want dan gaat de prijs in', 'Je houdt je aan de CPI van november, zoals het er staat'],
           answer: 'Je houdt je aan de CPI van november, zoals het er staat',
-          why: 'Een contract geldt zoals het er staat. De HICP is een goede maat, maar niet de maat die jullie afspraken. Wil iemand een andere, dan regel je dat in het volgende contract.',
+          why: 'Een contract geldt zoals het er staat, ook in een jaar waarin een ander cijfer voordeliger is. De HICP is een goede maat, maar niet de maat die jullie afspraken. Wil iemand die liever, dan regel je dat in het volgende contract.',
         },
       ],
       practice: [
@@ -299,11 +299,11 @@ export default {
           why: 'Verbruik telt: huur, kapper en toegerekende huur. Een huis kopen is vermogen en rente is de prijs van een lening.',
         },
         {
-          q: 'Een contract indexeert op de CPI van november. Zet de stappen in volgorde.',
+          q: 'Volgens een contract gaat je prijs elk jaar mee omhoog met de inflatie. Je gaat de nieuwe prijs voor je klant bepalen. Zet de stappen in de goede volgorde.',
           kind: 'order',
           hint: 'Begin bij de tekst van het contract, niet bij de rekenmachine.',
-          items: ['Lees in het contract welke maat en welke maand gelden', 'Zoek het cijfer van die maat en maand op', 'Vermenigvuldig het oude bedrag met het nieuwe percentage', 'Leg de klant het oude en nieuwe bedrag voor'],
-          why: 'Eerst weten wat afgesproken is, dan het juiste cijfer, dan rekenen en dan pas delen. Andersom reken je mogelijk met de verkeerde maat.',
+          items: ['Lees in het contract welk inflatiecijfer en welke maand gelden', 'Zoek dat cijfer voor die maand op', 'Verhoog het oude bedrag met dat percentage', 'Leg de klant het oude en het nieuwe bedrag voor'],
+          why: 'Er is meer dan één inflatiecijfer, en elke maand komt er een nieuw. Lees je het contract niet eerst, dan zoek je misschien het verkeerde op. Zonder percentage kun je niet rekenen, en zonder berekening heb je de klant niets te laten zien.',
         },
       ],
       situation: {
@@ -400,10 +400,10 @@ export default {
         },
         {
           q: 'De Europese Centrale Bank (ECB) verhoogt de rente die ze zelf voor banken vaststelt. Wat is de eerste schakel op weg naar een hogere rente voor jouw hypotheek?',
-          hint: 'Begin bij wie die depositorente als eerste krijgt.',
+          hint: 'Begin bij wie die rente van de ECB als eerste krijgt.',
           options: ['De ECB stuurt banken een nieuw tarief voor hypotheken', 'Winkels passen hun prijzen aan de nieuwe rente aan', 'Geld stallen levert banken meer op, dus lenen wordt duurder', 'Werkgevers verhogen de lonen, dus lenen wordt duurder'],
           answer: 'Geld stallen levert banken meer op, dus lenen wordt duurder',
-          why: 'De rente bij de centrale bank is de bodem onder de geldmarkt. Van daaruit stelt elke bank zelf haar tarieven bij; de ECB schrijft geen hypotheekrente voor.',
+          why: 'Een bank kan haar geld nu tegen meer rente bij de ECB laten staan. Ze leent het dan pas aan jou uit als dat ook meer opbrengt. Zo gaat de hypotheekrente omhoog. Elke bank bepaalt die zelf: de ECB schrijft geen hypotheekrente voor.',
         },
         {
           q: 'Zet de keten van een renteverhoging in volgorde.',
@@ -444,7 +444,7 @@ export default {
           text: 'Banken krijgen op geld bij de centrale bank de ___.',
           accept: ['depositorente', 'deposito', 'depositofaciliteit'],
           hint: 'Het woord beschrijft wat een bank met dat geld doet: ze zet het weg.',
-          why: 'Met de depositorente stuurt de ECB haar beleid vooral.',
+          why: 'Dit is de rente waarmee de ECB vooral stuurt. Gaat de depositorente omhoog, dan verdienen banken meer aan geld dat ze laten staan. Lenen wordt voor hun klanten dan ook duurder.',
         },
         {
           q: 'Koppel elke situatie aan de weg waarlangs een renteverhoging werkt.',
@@ -576,11 +576,11 @@ export default {
           why: 'Wie een vaste schuld heeft, betaalt terug in goedkopere euro’s. Wie een vast bedrag ontvangt of spaart, kan er minder mee kopen.',
         },
         {
-          q: 'Een collega stelt voor: “Mik op nul procent, dan blijft alles even duur.” Wat is een sterke reden van de ECB daartegen?',
+          q: 'De ECB wil dat de prijzen met ongeveer 2 procent per jaar stijgen. Een collega zegt: “Mik op nul procent, dan blijft alles even duur.” Wat is een sterke reden van de ECB daartegen?',
           hint: 'Een doel raak je zelden precies.',
-          options: ['Bij nul krijgen spaarders geen rente meer van hun bank', 'Bij nul mogen werkgevers de lonen niet meer verhogen', 'Bij nul groeit de hoeveelheid geld in omloop niet meer', 'Bij nul zit je na een kleine tegenvaller al in deflatie'],
-          answer: 'Bij nul zit je na een kleine tegenvaller al in deflatie',
-          why: 'Een kleine inflatie houdt ruimte tussen het doel en dalende prijzen. Rente, loonsverhoging en geldgroei kunnen bij nul procent inflatie gewoon bestaan.',
+          options: ['Bij nul krijgen spaarders geen rente meer van hun bank', 'Bij nul mogen werkgevers de lonen niet meer verhogen', 'Bij nul groeit de hoeveelheid geld in omloop niet meer', 'Bij nul gaan de prijzen na een kleine tegenvaller al dalen'],
+          answer: 'Bij nul gaan de prijzen na een kleine tegenvaller al dalen',
+          why: 'Dalende prijzen (deflatie) zijn moeilijk te bestrijden, want de rente kan niet onbeperkt omlaag. Met een doel van 2 procent blijf je daar verder vandaan. Rente, loonsverhoging en meer geld in omloop kunnen bij nul procent inflatie gewoon bestaan.',
         },
         {
           q: 'De inflatie is hoog. Een manager zegt: “Laat de ECB haar inflatiedoel van 2 naar 3 procent verhogen, dan is het probleem opgelost.” Wat is volgens tegenstanders het beste argument daartegen?',
@@ -606,21 +606,21 @@ export default {
           why: 'Nieuwe tarieven schoten omhoog, maar wie een vast contract had, betaalde nog het oude. Voor hen kwam de klap later. Het cijfer liep dus eerder voor op hun rekening dan achter.',
         },
         {
-          q: 'In een sector stijgen de cao-lonen 5 procent na twee jaar achterlopen, bij 3 procent inflatie. Iemand noemt het een loon-prijsspiraal. Wat is de beste reactie?',
+          q: 'In een bedrijfstak bleven de lonen twee jaar achter bij de prijzen. Nu stijgen ze 5 procent, bij 3 procent inflatie. Iemand zegt: “Dit is een loon-prijsspiraal: lonen en prijzen jagen elkaar omhoog.” Wat is de beste reactie?',
           hint: 'Denk aan wat er nodig is voor een rondje dat zichzelf voedt.',
           options: ['Dat klopt, want het loon stijgt harder dan de prijzen', 'Dat kan niet zolang bedrijven in die sector winst maken', 'Dat klopt, want loon hoort gelijk op te gaan met inflatie', 'Dat hangt ervan af of de prijzen hierdoor weer harder stijgen'],
           answer: 'Dat hangt ervan af of de prijzen hierdoor weer harder stijgen',
-          why: 'Eerder verlies goedmaken is iets anders dan een rondje dat doorgaat. Pas als bedrijven de loonkosten in hun prijzen zetten en dat weer looneisen oproept, is er een spiraal.',
+          why: 'Hier halen werknemers eerst in wat ze verloren. Dat is nog geen spiraal. Die ontstaat pas als bedrijven de hogere lonen in hun prijzen doorrekenen, en werknemers daarna opnieuw meer loon vragen.',
         },
       ],
       practice: [
         {
-          q: 'Vul in: als de eerste prijsschok via lonen en prijzen doorwerkt, heet dat een ___effect.',
+          q: 'Energie wordt plotseling duur. Daarom vragen mensen meer loon, en daardoor verhogen bedrijven ook hun andere prijzen. Hoe heet het dat zo’n eerste klap doorwerkt? Vul het woord in.',
           kind: 'gap',
-          text: 'De schok werkt door: een ___effect.',
+          text: 'De eerste klap werkt door: een ___effect.',
           accept: ['tweederonde', 'tweede-ronde'],
           hint: 'De eerste klap is de energieprijs zelf. En daarna?',
-          why: 'Een tweederonde-effect maakt van een eenmalige schok blijvende inflatie. Daarom let de ECB op lonen en op verwachtingen.',
+          why: 'De dure energie is de eerste ronde, de hogere lonen en andere prijzen zijn de tweede. Zo kan een klap die één keer valt, blijvende inflatie worden. Daarom let de ECB op lonen en op wat mensen van de prijzen verwachten.',
         },
         {
           q: 'De ECB mikt op 2 procent inflatie. Niet iedereen vindt dat het beste doel. Koppel elk standpunt aan zijn argument.',
@@ -629,9 +629,9 @@ export default {
           pairs: [
             ['Verhoog het doel naar 3 procent', 'Dan is er later meer ruimte om de rente te verlagen'],
             ['Houd vast aan 2 procent', 'Verplaatsen kost vertrouwen in het doel'],
-            ['Werk met een bandbreedte', 'Precies op een punt sturen lukt toch niet'],
+            ['Werk met een bandbreedte, zoals 1 tot 3 procent', 'Precies op een punt sturen lukt toch niet'],
           ],
-          why: 'Alle drie zijn verdedigbaar. Ze wegen verschillend wat zwaarder is: ruimte, vertrouwen of eerlijkheid over wat de bank kan.',
+          why: 'Bij een hoger doel ligt de rente meestal ook hoger, dus kan ze later verder omlaag. Verplaats je het doel, dan gaan mensen denken dat het nog eens kan schuiven. En omdat inflatie niet op de komma te sturen is, willen anderen een marge. Alle drie zijn verdedigbaar.',
         },
       ],
       situation: {
@@ -737,11 +737,11 @@ export default {
           why: 'Na een jaar staat er €1.050. 5 procent daarvan is €52,50, iets meer dan de eerste €50.',
         },
         {
-          q: 'Je neemt een lineaire lening in plaats van een annuïteit, met dezelfde rente en looptijd. Wat merk je?',
+          q: 'Je kunt een lening op twee manieren terugbetalen. Lineair: je lost elke maand evenveel af. Annuïteit: je betaalt elke maand hetzelfde totaal aan rente en aflossing. Rente en looptijd zijn gelijk, en jij kiest lineair. Wat merk je, vergeleken met een annuïteit?',
           hint: 'Bij lineair ligt het bedrag aan aflossing vast. Wat gebeurt er dan met de rente?',
           options: ['Je maandbedrag blijft gelijk, met minder totale rente', 'Je begint lager en eindigt hoger, met meer totale rente', 'Je maandbedrag stijgt jaarlijks met de prijzen mee', 'Je begint hoger en eindigt lager, met minder totale rente'],
           answer: 'Je begint hoger en eindigt lager, met minder totale rente',
-          why: 'Je lost meteen veel af, dus de rente daalt elke maand. Dat vraagt wel ruimte in je budget aan het begin.',
+          why: 'Je lost vanaf het begin meer af, dus je schuld daalt sneller. Over een kleinere schuld betaal je minder rente: je maandbedrag zakt en in totaal ben je minder rente kwijt. Je moet in het begin dan wel meer per maand kunnen betalen.',
         },
         {
           q: 'Een vriendin kiest een rentevaste periode van tien jaar. Na drie jaar daalt de rente in de markt flink. Wat geldt voor haar?',
@@ -777,7 +777,7 @@ export default {
           why: '1 procent van €1.500 is €15, dus 4 procent is €60. De €1.500 zelf betaal je daarbovenop terug.',
         },
         {
-          q: 'Koppel elk begrip aan wat het betekent.',
+          q: 'Een vriendin krijgt een offerte voor een hypotheek. Ze vraagt je wat vier woorden daarin betekenen. Koppel elk woord aan zijn betekenis.',
           kind: 'match',
           hint: 'Vraag bij elk begrip of het over de prijs, de zekerheid of het terugbetalen gaat.',
           pairs: [
@@ -786,7 +786,7 @@ export default {
             ['Onderpand', 'Iets waar de bank op terug kan vallen'],
             ['JKP', 'Rente en kosten samen per jaar'],
           ],
-          why: 'Rente is de prijs, aflossen verkleint de schuld, onderpand is de zekerheid en het JKP maakt aanbiedingen vergelijkbaar.',
+          why: 'Rente betaal je omdat je geld van een ander gebruikt; aflossen maakt de schuld zelf kleiner. Het onderpand, hier het huis, kan de bank verkopen als je niet meer betaalt. JKP is het jaarlijks kostenpercentage: daarin zitten ook de kosten, zodat je aanbiedingen eerlijk vergelijkt.',
         },
       ],
       situation: {
@@ -891,11 +891,11 @@ export default {
           why: 'Een overschot betekent dat er meer binnenkomt dan eruit gaat. Dat geld kan de overheid gebruiken om minder te lenen of af te lossen.',
         },
         {
-          q: 'De schuld van een land stijgt met 3 procent, de economie groeit met 6 procent. Wat gebeurt er met de schuld als deel van het bbp?',
-          hint: 'Vergelijk hoe snel de teller en de noemer van de breuk groeien.',
-          options: ['Die daalt, want de noemer groeit sneller', 'Die stijgt, want de schuld is toegenomen', 'Die blijft gelijk, want beide groeien', 'Die wordt nul, want de groei is hoger'],
-          answer: 'Die daalt, want de noemer groeit sneller',
-          why: 'Je deelt de schuld door het bbp. Groeit het bbp harder dan de schuld, dan wordt de breuk kleiner, ook al is het bedrag groter.',
+          q: 'De staatsschuld van een land stijgt in een jaar met 3 procent. Het bbp, alles wat het land in een jaar verdient, stijgt met 6 procent. Wat gebeurt er met de schuld als deel van het bbp?',
+          hint: 'Vergelijk hoe snel de schuld en het bbp groeien.',
+          options: ['Die daalt, want het bbp groeit sneller', 'Die stijgt, want de schuld is toegenomen', 'Die blijft gelijk, want beide groeien', 'Die wordt nul, want de groei is hoger'],
+          answer: 'Die daalt, want het bbp groeit sneller',
+          why: 'Stel: de schuld is 50 en het bbp 100, dus de schuld is 50 procent. Een jaar later is de schuld 51,5 en het bbp 106. Dat is nog geen 49 procent. Het bedrag werd groter, maar het deel kleiner.',
         },
         {
           q: 'De Staat leent €12 miljard aan een staatsbedrijf, en krijgt dat later terug. Wat doet dat meteen met het tekort en de schuld?',
@@ -921,19 +921,19 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul het ontbrekende woord in.',
+          q: 'Een regering geeft in één jaar meer uit dan er binnenkomt. Hoe heet het bedrag dat ze te weinig heeft? Vul het woord in.',
           kind: 'gap',
           text: 'Meer uitgaven dan inkomsten in een jaar: een ___.',
           accept: ['tekort', 'begrotingstekort', 'overheidstekort'],
           hint: 'Het woord zegt dat er iets ontbreekt.',
-          why: 'Het tekort gaat over een jaar; de schuld is wat er door de jaren heen openstaat.',
+          why: 'Een tekort gaat over één jaar. De regering moet dat geld lenen. Daardoor groeit de staatsschuld: alles wat er van alle jaren samen nog openstaat.',
         },
         {
-          q: 'Zet de stappen rond de rijksbegroting in de goede volgorde.',
+          q: 'Elk jaar maakt de regering een plan voor haar inkomsten en uitgaven. Zet in de goede volgorde wat er met dat plan en het geld gebeurt.',
           kind: 'order',
           hint: 'Begin met het plan en eindig bij wat er openstaat.',
-          items: ['Het kabinet legt de Miljoenennota voor', 'Beide Kamers keuren de begroting goed', 'De overheid ontvangt en geeft geld uit', 'Een tekort komt bij de schuld'],
-          why: 'Eerst het plan, dan de instemming, dan de uitvoering. Pas daarna blijkt of er een tekort is dat de schuld vergroot.',
+          items: ['Het kabinet legt zijn plan voor, met de Miljoenennota', 'Beide Kamers keuren de begroting goed', 'De overheid ontvangt en geeft geld uit', 'Een tekort komt bij de schuld'],
+          why: 'Zonder plan kunnen de Kamers niets goedkeuren, en zonder hun akkoord mag de regering het geld niet uitgeven. Pas na het jaar weet je of er meer uitging dan binnenkwam. Dat tekort is geleend en komt dus bij de schuld.',
         },
       ],
       situation: {
@@ -1050,33 +1050,33 @@ export default {
           why: 'Een obligatie is een lening: vaste coupon, vaste einddatum, inleg terug. Winstdeling hoort bij aandelen.',
         },
         {
-          q: 'Een belegger koopt een obligatie die €2 rente geeft voor €90 in plaats van €100. Wat gebeurt er met zijn rendement, als de staat betaalt?',
+          q: 'Een staatslening betaalt elk jaar €2 rente en aan het einde €100 terug. Een belegger koopt hem niet voor €100 maar voor €90, en de staat betaalt gewoon. Hoe hoog is zijn rendement, vergeleken met iemand die €100 betaalde?',
           hint: 'Vergelijk wat hij inlegt met wat hij jaarlijks en aan het einde krijgt.',
-          options: ['Het daalt, want hij kreeg korting op de coupon', 'Het blijft 2 procent, want de coupon ligt vast', 'Het stijgt, want hij kocht goedkoper', 'Het wordt nul, want de koers is gezakt'],
-          answer: 'Het stijgt, want hij kocht goedkoper',
-          why: 'Hij ontvangt nog steeds €2 per jaar en €100 aan het einde, maar legde €90 in. Daarom beweegt de rente tegengesteld aan de koers.',
+          options: ['Lager, want hij kreeg korting op de rente', 'Even hoog, want de rente van €2 ligt vast', 'Hoger, want hij kocht de lening goedkoper', 'Nul, want de prijs van de lening is gezakt'],
+          answer: 'Hoger, want hij kocht de lening goedkoper',
+          why: 'Hij krijgt hetzelfde geld terug, maar legde €10 minder in. Per ingelegde euro verdient hij dus meer. Zo hangen prijs en rente samen: zakt de prijs van staatsleningen, dan stijgt de rente die een koper ermee verdient.',
         },
         {
-          q: 'Een land betaalt op tienjarige leningen duidelijk meer rente dan Duitsland. Wat zegt die spread over hoe beleggers kijken?',
+          q: 'Een land betaalt op leningen van tien jaar duidelijk meer rente dan Duitsland. Wat zegt dat verschil over hoe beleggers naar dat land kijken?',
           hint: 'Waarom zou iemand extra vergoeding vragen om geld uit te lenen?',
-          options: ['Ze vinden dat land rijker en willen er delen in', 'Ze moeten van de ECB een hoger percentage rekenen', 'Ze zien er minder risico en willen er graag instappen', 'Ze verwachten er meer risico en vragen daarvoor geld'],
-          answer: 'Ze verwachten er meer risico en vragen daarvoor geld',
+          options: ['Ze vinden dat land rijker en willen er delen in', 'Ze moeten van de ECB een hoger percentage rekenen', 'Ze zien er minder risico en willen er graag instappen', 'Ze zien er meer risico en willen daar meer rente voor'],
+          answer: 'Ze zien er meer risico en willen daar meer rente voor',
           lintOk: 'offtopic false positive: the ECB rule is a plausible misconception',
-          why: 'De spread is de prijs van twijfel: hoe groter de kans op problemen, hoe meer vergoeding een belegger wil.',
+          why: 'Wie bang is zijn geld niet terug te krijgen, leent het pas uit als hij meer rente krijgt. Beleggers vergelijken landen met Duitsland, omdat ze dat als heel veilig zien. Het verschil in rente heet de spread.',
         },
         {
-          q: 'De rente die een land betaalt springt omhoog, terwijl zijn schuldcijfers maar een klein deel van die sprong verklaren. Waar zouden de economen De Grauwe en Ji vooral naar kijken?',
+          q: 'De rente die een land op zijn schuld betaalt, springt ineens omhoog. De schuld zelf is nauwelijks veranderd. Waar zouden de economen De Grauwe en Ji, die zulke sprongen onderzochten, vooral naar kijken?',
           hint: 'Wat kan er bij beleggers veranderen als de cijfers hetzelfde blijven?',
-          options: ['Naar de coupon op de oude leningen', 'Naar een aparte rente die de ECB daar rekent', 'Naar angst onder beleggers die zichzelf voedt', 'Naar de winst van de banken in dat land'],
-          answer: 'Naar angst onder beleggers die zichzelf voedt',
-          why: 'Zij vonden voor 2010 en 2011 dat de schuldcijfers de sprong maar deels verklaarden. Andere onderzoekers leggen meer nadruk op de cijfers zelf.',
+          options: ['Naar de vaste rente op de oude leningen', 'Naar een aparte rente die de ECB daar rekent', 'Naar beleggers die bang worden van elkaars angst', 'Naar de winst van de banken in dat land'],
+          answer: 'Naar beleggers die bang worden van elkaars angst',
+          why: 'Verkopen een paar beleggers uit angst, dan stijgt de rente. Daar schrikken anderen van, en die verkopen ook. De Grauwe en Ji vonden dat de schuldcijfers de sprongen in 2010 en 2011 maar voor een deel verklaarden. Andere onderzoekers leggen meer nadruk op die cijfers.',
         },
         {
-          q: 'De ECB heeft een vangnet, TPI, waarmee ze staatsleningen van een land kan kopen. Welk land maakt volgens de opzet de meeste kans op zulke steun?',
+          q: 'De ECB heeft een noodmiddel, TPI. Daarmee kan ze staatsleningen van een land kopen, zodat de rente daar daalt. Welk land maakt volgens de regels de meeste kans op die steun?',
           hint: 'Weeg twee dingen: hoe de financiën ervoor staan en waarom de rente oploopt.',
-          options: ['Gezonde financiën, maar de rente schiet zonder duidelijke reden omhoog', 'Een oplopende schuld, waardoor beleggers om goede redenen meer rente vragen', 'De hoogste rente van de eurozone, wat daar ook de oorzaak van is', 'Een lege schatkist, waardoor de regering een directe ECB-lening vraagt'],
-          answer: 'Gezonde financiën, maar de rente schiet zonder duidelijke reden omhoog',
-          why: 'TPI is bedoeld tegen ongegronde onrust, voor landen met houdbare financiën. De ECB koopt op de markt en leent niet rechtstreeks aan regeringen.',
+          options: ['Een land met gezonde financiën, waar de rente zonder goede reden omhoogschiet', 'Een land met een oplopende schuld, waar beleggers terecht meer rente vragen', 'Het land met de hoogste rente van de eurozone, wat daar ook de oorzaak van is', 'Een land met een lege schatkist, dat de ECB om een directe lening vraagt'],
+          answer: 'Een land met gezonde financiën, waar de rente zonder goede reden omhoogschiet',
+          why: 'TPI is bedoeld tegen paniek op de markt, voor landen die hun financiën op orde hebben. Is de rente hoog omdat de schuld uit de hand loopt, dan is het daar niet voor. De ECB koopt de leningen van beleggers; rechtstreeks aan een regering lenen mag ze niet.',
         },
         {
           q: 'De EU heeft sinds 2024 nieuwe begrotingsregels. Een land met een schuld van 110 procent van het bbp wil snel veel meer gaan uitgeven. Wat geldt er volgens die regels?',
@@ -1093,14 +1093,14 @@ export default {
           text: 'Italië tegenover Duitsland: de ___.',
           accept: ['spread', 'renteverschil', 'risicopremie'],
           hint: 'Het woord meet de afstand tussen twee rentes.',
-          why: 'De spread is de extra rente die beleggers vragen.',
+          why: 'De spread laat zien hoeveel extra rente beleggers willen om hun geld aan dit land te lenen, en niet aan Duitsland, dat ze als heel veilig zien. Loopt hij op, dan zien ze vaak meer risico.',
         },
         {
           q: 'Een land heeft veel schuld. Dan kan twijfel bij de mensen die het geld lenen zichzelf versterken. Zet de stappen in de goede volgorde.',
           kind: 'order',
           hint: 'Begin bij wat beleggers denken en eindig bij de gevolgen voor de schuld.',
           items: ['Beleggers gaan twijfelen aan het land', 'Ze vragen meer rente of verkopen', 'Nieuw lenen wordt duurder voor de staat', 'De schuld wordt zwaarder en de twijfel groeit'],
-          why: 'Dit is het zelfversterkende verhaal. Of het in een bepaald jaar speelde, is onderwerp van onderzoek.',
+          why: 'Wie twijfelt, wil meer rente of doet zijn lening weg. Daardoor betaalt de staat meer voor elke nieuwe lening, en dat maakt de schuld zwaarder. Dat geeft beleggers weer een reden om te twijfelen. Hoe zwaar dit in een bepaald jaar telde, onderzoeken economen nog.',
         },
       ],
       situation: {
@@ -1218,12 +1218,12 @@ export default {
       said: 'Wat je hoort: “Boven de 90 procent gaat een land failliet, en het nieuwe pensioen is een casino.”',
       recall: [
         {
-          q: 'Twee landen hebben dezelfde schuldquote en verder dezelfde begroting. In land A groeit de economie in geld met 5 procent bij 3 procent rente, in land B is het andersom. Wat verwacht je?',
-          hint: 'Welke van de twee groeit harder, de teller of de noemer?',
-          options: ['In B daalt de quote makkelijker dan in A', 'Beide quotes blijven gelijk, de schuld is dezelfde', 'Het hangt af van het tekort, niet van rente of groei', 'In A daalt de quote makkelijker dan in B'],
-          answer: 'In A daalt de quote makkelijker dan in B',
+          q: 'Twee landen hebben een even grote schuld, gemeten als deel van hun economie, en verder dezelfde begroting. In land A groeit de economie in geld met 5 procent en is de rente 3 procent. In land B is dat andersom. Wat verwacht je?',
+          hint: 'Wat groeit harder: de schuld door de rente, of de economie?',
+          options: ['In B wordt de schuld makkelijker een kleiner deel dan in A', 'In beide blijft het deel gelijk, want de schuld is even groot', 'Dat hangt af van het tekort, niet van de rente of de groei', 'In A wordt de schuld makkelijker een kleiner deel dan in B'],
+          answer: 'In A wordt de schuld makkelijker een kleiner deel dan in B',
           lintOk: 'duplicate and offtopic: the mirrored options are the choice this question tests',
-          why: 'Als de groei boven de rente ligt, wordt de schuld relatief lichter. Bij land B werkt de sneeuwbal tegen het land.',
+          why: 'De rente laat de schuld groeien, de groei maakt de economie groter. In A groeit de economie harder, dus wordt de schuld in verhouding lichter. In B groeit de schuld harder en weegt ze steeds zwaarder. De schuld als deel van de economie heet de schuldquote.',
         },
         {
           q: 'Een manager zegt: “Met zo’n lage rente als in 2020 is schuld voor altijd gratis.” Wat is het beste weerwoord?',
@@ -1280,15 +1280,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Je leest drie bekende, omstreden uitspraken uit de economie. Koppel elke uitspraak aan wie erbij hoort.',
+          q: 'Je leest drie bekende uitspraken uit de economie, waar nog steeds over getwist wordt. Koppel elke uitspraak aan de onderzoeker die erbij hoort.',
           kind: 'match',
           hint: 'Vraag per zin of het over rente, een grens of geld gaat.',
           pairs: [
-            ['Schuld kan weinig kosten als rente onder groei blijft', 'Blanchard in 2019'],
-            ['Boven 90 procent groeit een land duidelijk trager', 'Reinhart en Rogoff'],
-            ['Inflatie is altijd een geldverschijnsel', 'Friedman'],
+            ['Schuld kan weinig kosten als de rente lager blijft dan de groei', 'Blanchard, die in 2019 keek wat staatsschuld kost als lenen goedkoop is'],
+            ['Een land met een schuld boven 90 procent van zijn economie groeit duidelijk trager', 'Reinhart en Rogoff, die landen met veel en weinig schuld vergeleken'],
+            ['Inflatie komt altijd door te veel geld', 'Friedman, die de hoeveelheid geld naast de prijzen legde'],
           ],
-          why: 'Alle drie zijn bekend en betwist. Ze gaan over verschillende vragen: rente, omvang en geld.',
+          why: 'Blanchard waarschuwde zelf dat de rente weer kan stijgen. Bij Reinhart en Rogoff bleek later een rekenfout: de scherpe grens van 90 procent verdween. En bij lage inflatie is het verband tussen geld en prijzen bijna weg. Neem zo’n uitspraak dus nooit over zonder de discussie erbij.',
         },
         {
           q: 'Vul in: het omzetten van oude pensioenaanspraken naar het nieuwe stelsel heet ___.',
@@ -1296,7 +1296,7 @@ export default {
           text: 'Oude aanspraken omzetten: ___.',
           accept: ['invaren', 'ingevaren'],
           hint: 'Het woord gebruik je normaal voor schepen, niet voor geld.',
-          why: 'Bij invaren gaat de opbouw van het oude stelsel mee naar de persoonlijke pot.',
+          why: 'Bij invaren gaat het pensioen dat je al opbouwde mee naar je eigen deel in het nieuwe stelsel. Gebeurt dat niet, dan blijft dat oude pensioen onder de oude regels staan. Werkgevers en vakbonden beslissen erover.',
         },
       ],
       situation: {
@@ -1417,13 +1417,13 @@ export default {
           why: 'De zorg zelf is niet anders, maar nu loopt ze via de markt en krijgt ze een prijs. Het werk van je vader telde niet mee.',
         },
         {
-          q: 'Vul het woord in.',
+          q: 'Was je zelf je ramen, dan telt dat niet mee in het bbp, het cijfer voor de economie van een land. Betaal je een glazenwasser, dan wel. Vul het woord in.',
           kind: 'gap',
           hint: 'Denk aan het verschil tussen zelf koken en uit eten.',
           text: 'Het bbp meet vooral wat via een ___ loopt.',
           accept: ['markt'],
           choices: ['markt', 'gezin', 'vereniging', 'wet'],
-          why: 'Wat wordt gekocht en verkocht, heeft een prijs en laat zich tellen. Werk in huis of voor een club meestal niet.',
+          why: 'Op een markt wordt iets gekocht en verkocht. Het heeft dan een prijs, en die kun je optellen. Werk in je eigen huis of voor een club heeft meestal geen prijs. Daarom valt het buiten het bbp.',
         },
         {
           q: 'Het bbp van een land groeit dit jaar 2 procent en het aantal inwoners 3 procent. Wat gebeurde er per inwoner?',
@@ -1875,7 +1875,7 @@ export default {
           why: 'Files, vuile lucht en een scheve verdeling kunnen samengaan met een hoger totaal. Hogere prijzen zijn er al afgetrokken, en zelf koken duwt het bbp omlaag.',
         },
         {
-          q: 'Koppel elk voorbeeld aan de kant van brede welvaart waar het bij hoort.',
+          q: 'Het CBS meet brede welvaart: hoe goed mensen het hebben, ook los van geld. Dat bekijkt het van drie kanten. Koppel elk voorbeeld aan de kant waar het bij hoort.',
           kind: 'match',
           hint: 'Vraag bij elk: voor wie en wanneer telt dit?',
           pairs: [
@@ -1883,7 +1883,7 @@ export default {
             ['De voorraad natuur voor onze kleinkinderen', 'Later'],
             ['De milieudruk door wat wij invoeren', 'Elders'],
           ],
-          why: 'Hier en nu gaat over de huidige inwoners, later over volgende generaties en elders over de gevolgen buiten Nederland.',
+          why: 'Gezondheid nu gaat over wie hier vandaag leeft. Natuur voor je kleinkinderen telt pas later. En de milieudruk van wat wij invoeren, voelen mensen in andere landen. Zo zie je ook of we het hier goed hebben ten koste van anderen.',
         },
         {
           q: 'Het CBS meet brede welvaart: hoe het met mensen gaat, ook los van geld. Een directeur zegt: “Bijna 85 procent is tevreden, dus met de brede welvaart zit het goed.” Wat ziet hij over het hoofd?',
@@ -1920,18 +1920,18 @@ export default {
       ],
       practice: [
         {
-          q: 'Twee gemeenten hebben evenveel bbp per inwoner. In de ene is de lucht vuil en de wachttijd voor zorg lang. Wat zegt brede welvaart hier extra?',
+          q: 'Twee gemeenten hebben evenveel bbp per inwoner. In de ene is de lucht vuil en wachten mensen lang op zorg. Je kijkt niet alleen naar het bbp, maar naar brede welvaart: hoe goed mensen het hebben. Wat zie je dan extra?',
           hint: 'Kijk welke gegevens in de vraag niet in geld staan.',
           options: ['Dat daar minder wordt geproduceerd dan het lijkt', 'Dat het leven daar op die punten minder goed is', 'Dat de inkomens daar ongelijker zijn verdeeld', 'Dat die gemeente volgend jaar minder zal groeien'],
           answer: 'Dat het leven daar op die punten minder goed is',
-          why: 'Lucht en zorg horen bij brede welvaart, niet bij het bbp. Over verdeling of toekomstige groei zegt dit voorbeeld niets.',
+          why: 'Het bbp telt wat er wordt gemaakt en betaald, dus daarin lijken de gemeenten gelijk. Vuile lucht en lang wachten zie je er niet in, terwijl mensen er wel last van hebben. Over inkomens of latere groei zeggen deze feiten niets.',
         },
         {
           q: 'Een collega moppert op het bbp, het bekende cijfer voor de economie van een land: “Schaf het maar af.” Wat is een sterke reden om het te houden?',
           hint: 'Waar is de maat wel voor gemaakt?',
-          options: ['Het meet hoe tevreden mensen met hun leven zijn', 'Het houdt al rekening met schade aan het milieu', 'Het meet productie volgens internationale afspraken', 'Het laat zien hoe inkomens in een land verdeeld zijn'],
-          answer: 'Het meet productie volgens internationale afspraken',
-          why: 'Daarvoor is het goed en vergelijkbaar. Tevredenheid, milieuschade en verdeling meet het niet, en daarvoor zijn aanvullende cijfers nodig.',
+          options: ['Het meet hoe tevreden mensen met hun leven zijn', 'Het houdt al rekening met schade aan het milieu', 'Je kunt er de productie van landen goed mee vergelijken', 'Het laat zien hoe inkomens in een land verdeeld zijn'],
+          answer: 'Je kunt er de productie van landen goed mee vergelijken',
+          why: 'Landen berekenen het bbp volgens dezelfde internationale afspraken. Daarom kun je hun productie naast elkaar zetten en zien hoe die verandert. Tevredenheid, milieuschade en verdeling zitten er niet in. Daarvoor heb je er andere cijfers bij nodig.',
         },
       ],
       situation: {
@@ -2047,16 +2047,16 @@ export default {
         {
           q: 'Priya schrijft een offerte in 1 uur en een analyse in 4 uur, Tom in 3 en 5 uur. Ze willen samen zo veel mogelijk afkrijgen door het werk te verdelen. Wie doet de analyses?',
           hint: 'Reken voor ieder uit hoeveel offertes er in de tijd van één analyse passen.',
-          options: ['Priya, want zij is bij de analyse een uur sneller dan Tom', 'Priya, want zij is bij beide taken de snelste van de twee', 'Geen van beiden, Priya doet ze beter zelf erbij', 'Tom, want zijn analyse kost hem minder offertes'],
-          answer: 'Tom, want zijn analyse kost hem minder offertes',
-          why: 'Een analyse kost Priya 4 offertes en Tom nog geen 2. Tom laat er minder voor liggen, ook al is hij in uren trager.',
+          options: ['Priya, want zij is bij de analyse een uur sneller dan Tom', 'Priya, want zij is bij beide taken de snelste van de twee', 'Geen van beiden, Priya doet ze beter zelf erbij', 'Tom, want hij laat er minder offertes voor liggen'],
+          answer: 'Tom, want hij laat er minder offertes voor liggen',
+          why: 'In de 4 uur voor één analyse had Priya 4 offertes kunnen schrijven. Tom doet 5 uur over een analyse en schrijft in die tijd nog geen 2 offertes. Doet Tom de analyses, dan blijft er dus minder werk liggen, ook al is hij trager. Dit heet comparatief voordeel.',
         },
         {
-          q: 'Twee mogelijke klantlanden voor een Nederlandse machinebouwer zijn even groot. Het ene grenst aan Nederland, het andere ligt aan de andere kant van de wereld. Wat voorspelt het zwaartekrachtmodel?',
+          q: 'Een model voorspelt hoeveel landen met elkaar handelen. Het kijkt naar de grootte van hun economieën en naar de afstand. Twee landen zijn even groot: het ene grenst aan Nederland, het andere ligt aan de andere kant van de wereld. Hoeveel handelt Nederland met die twee, volgens het model?',
           hint: 'Twee dingen tellen in het model. Eén is hier gelijk.',
           options: ['Met beide landen evenveel, want hun economieën zijn even groot', 'Met het verre land meer, want daar is minder aanbod uit de buurt', 'Met het buurland meer, want de afstand remt de handel af', 'Met beide weinig, want het model geldt niet voor kleine landen'],
           answer: 'Met het buurland meer, want de afstand remt de handel af',
-          why: 'Bij gelijke grootte beslist de afstand. Vervoer, tijd en verschillen in taal of regels maken ver weg duurder.',
+          why: 'De economieën zijn even groot, dus beslist de afstand. Vervoer is duurder en duurt langer, en taal en regels verschillen vaak meer. Het heet het zwaartekrachtmodel: grote landen trekken elkaar aan, en afstand maakt die kracht kleiner.',
         },
         {
           q: 'Welke uitspraken over winst en verlies door handel kloppen? Kies alle juiste.',
@@ -2206,15 +2206,15 @@ export default {
           why: 'De verkoper vraagt hetzelfde, dus de heffing komt erbovenop binnen de VS. Dat de staatskas het geld krijgt, maakt het voor de koper niet gratis.',
         },
         {
-          q: 'Koppel elke vorm aan wat de leden afspreken.',
+          q: 'Landen kunnen op drie manieren afspreken om makkelijker met elkaar te handelen. Het gaat vaak over tarieven: heffingen op spullen die de grens over komen. Koppel elke vorm aan wat de leden afspreken.',
           kind: 'match',
           hint: 'Ga per vorm na: wat doen de leden onderling, en wat doen ze tegenover de rest?',
           pairs: [
-            ['Vrijhandelszone', 'Onderling geen tarief, ieder een eigen tarief voor buiten'],
-            ['Douane-unie', 'Onderling geen tarief, samen één tarief voor buiten'],
+            ['Vrijhandelszone', 'Onderling geen tarief, ieder een eigen tarief voor andere landen'],
+            ['Douane-unie', 'Onderling geen tarief, samen één tarief voor andere landen'],
             ['Interne markt', 'Ook regels voor producten en diensten gelijktrekken'],
           ],
-          why: 'De stappen stapelen: eerst tarieven weg tussen de leden, dan één buitenmuur, dan ook gelijke regels.',
+          why: 'Elke vorm gaat een stap verder. Eerst verdwijnen de heffingen tussen de leden. In een douane-unie vragen ze ook samen hetzelfde tarief aan de rest van de wereld. In een interne markt, zoals die van de EU, gelden bovendien dezelfde regels voor producten en diensten.',
         },
         {
           q: 'De EU zette in 2024 een extra heffing op elektrische auto’s uit China. Hoe legde de Europese Commissie dat uit?',
@@ -2231,11 +2231,11 @@ export default {
           why: 'Doorvoer blijft buitenlands eigendom. Zodra een Nederlands bedrijf eigenaar is en niets verandert, is het wederuitvoer.',
         },
         {
-          q: 'Een wethouder juicht: “Onze regio exporteert voor een miljard, dus we verdienen een miljard.” Het blijkt vooral wederuitvoer. Wat is er mis?',
+          q: 'Een wethouder juicht: “Onze regio exporteert voor een miljard, dus we verdienen een miljard.” Het blijkt vooral te gaan om spullen die bedrijven in het buitenland kopen en zonder bewerking weer aan het buitenland verkopen. Wat is er mis?',
           hint: 'Denk aan wat een winkel overhoudt van wat er in de kassa komt.',
-          options: ['Niets, want wat de regio uitvoert, heeft ze daar verdiend', 'Wederuitvoer telt nergens mee in de cijfers van het CBS', 'Wederuitvoer levert per euro meer op dan eigen maaksel', 'Het meeste van dat bedrag is eerst aan inkoop betaald'],
+          options: ['Niets, want wat de regio uitvoert, heeft ze daar verdiend', 'Uitvoer van zulke spullen telt niet mee in de cijfers van het CBS', 'Zulke doorverkoop levert per euro meer op dan eigen maaksel', 'Het meeste van dat bedrag is eerst aan inkoop betaald'],
           answer: 'Het meeste van dat bedrag is eerst aan inkoop betaald',
-          why: 'Volgens het CBS houdt Nederland aan wederuitvoer 13 cent per euro over, tegen 53 cent aan eigen goederen. De omzet is geen verdienste.',
+          why: 'Wie iets doorverkoopt, moet het eerst zelf betalen. Volgens het CBS houdt Nederland aan zulke wederuitvoer 13 cent per euro over, tegen 53 cent aan eigen goederen. Een miljard aan verkoop is dus lang geen miljard aan inkomen.',
         },
         {
           q: 'Een onderdeel kost €300 buiten de EU en €320 binnen de EU. Stel dat het invoerrecht 4 procent over de €300 is. Je klant kiest meteen de EU-leverancier, “want buiten de EU komt er tarief bij”. Wat zeg je?',
@@ -2254,12 +2254,12 @@ export default {
           why: 'Na de buitengrens beweegt het vrij door de douane-unie. Italië heft niets extra.',
         },
         {
-          q: 'Een regering wil een tarief invoeren. Welke doelen kan ze daarmee dienen? Kies alle juiste.',
+          q: 'Een regering wil een invoertarief: een heffing op spullen uit het buitenland. Welke doelen kan ze daarmee dienen? Kies alle juiste.',
           kind: 'all',
           hint: 'Een tarief maakt invoer duurder. Wat kun je daarmee willen bereiken?',
           options: ['Eigen banen beschermen', 'Goederen voor kopers goedkoper maken', 'Geld voor de overheid ophalen', 'Reageren op staatssteun elders'],
           answers: ['Eigen banen beschermen', 'Geld voor de overheid ophalen', 'Reageren op staatssteun elders'],
-          why: 'Een tarief maakt invoer juist duurder. De andere drie zijn redenen die voorstanders noemen.',
+          why: 'Buitenlandse spullen worden duurder, dus kopers kiezen eerder iets van eigen bodem. Dat kan banen beschermen. De heffing is ook inkomen voor de overheid. En ze kan een voorsprong wegnemen die een buitenlandse fabriek door staatssteun heeft. Kopers betalen juist meer.',
         },
       ],
       situation: {
@@ -2364,15 +2364,15 @@ export default {
           why: 'Zonder buffer en zonder tweede adres wacht de hele lijn op het kleinste onderdeel. Een nieuwe leverancier keuren kost tijd.',
         },
         {
-          q: 'Koppel elke maatregel aan wat je ermee koopt.',
+          q: 'Een fabriek krijgt een onderdeel van één leverancier in Azië en is bang dat de levering een keer stokt. Ze bekijkt drie maatregelen. Koppel elke maatregel aan wat die oplevert.',
           kind: 'match',
           hint: 'Vraag per maatregel welk probleem hij kleiner maakt.',
           pairs: [
             ['Vier weken extra voorraad', 'Tijd om een storing uit te zitten'],
             ['Een tweede leverancier keuren', 'Een ander adres als de eerste wegvalt'],
-            ['Productie verplaatsen naar Polen', 'Een kortere weg en minder lang onderweg'],
+            ['Het onderdeel in Polen laten maken', 'Een kortere weg en minder lang onderweg'],
           ],
-          why: 'Voorraad is tijd, een tweede leverancier is keus, dichterbij is afstand. Geen van de drie helpt tegen alles.',
+          why: 'Met extra voorraad werk je vier weken door terwijl de levering stilligt. Een tweede leverancier neemt het over als de eerste wegvalt. Polen verkort de reis, maar met één fabriek daar blijf je kwetsbaar. Geen van de drie helpt tegen alles.',
         },
         {
           q: 'Een schroefje kost bijna niets, maar je fabriek staat stil zonder en er is maar één leverancier. Kraljic deelt inkoop in vakken in, naar belang voor de winst en risico van levering. In welk vak hoort het schroefje, en wat doe je?',
@@ -2389,12 +2389,12 @@ export default {
           why: 'Dichterbij verkort de weg, maar één leverancier blijft één leverancier. Een brand daar raakt je even hard.',
         },
         {
-          q: 'Sancties, zoals een handelsverbod, moeten een land van koers doen veranderen. Onderzoekers kijken of dat lukt. Welke uitspraken over dat onderzoek kloppen? Kies alle juiste.',
+          q: 'Sancties, zoals een handelsverbod, moeten een land iets anders laten doen. Een bekende studie telde hoe vaak dat lukte. Wat klopt over zulke studies? Kies alle juiste.',
           kind: 'all',
-          hint: 'Let op wat de studie telde en waar de kritiek op gericht was.',
-          options: ['Een grote studie telde succes in ongeveer een derde van de gevallen', 'Onderzoekers zijn het eens over hoeveel sancties bijdragen', 'Een criticus vindt het optimisme van die studie niet terecht', 'Een sanctie die schade doet, heeft daarmee haar doel bereikt'],
-          answers: ['Een grote studie telde succes in ongeveer een derde van de gevallen', 'Een criticus vindt het optimisme van die studie niet terecht'],
-          why: 'Er is juist onenigheid over wat je aan sancties mag toeschrijven. Schade is nog niet hetzelfde als een veranderde keuze.',
+          hint: 'Houd uit elkaar: schade doen, en een land echt iets anders laten doen.',
+          options: ['De studie telde succes in ongeveer een derde van de gevallen', 'Onderzoekers zijn het eens over hoeveel sancties bijdragen', 'Een criticus vindt dat de studie te positief is over sancties', 'Een sanctie die schade doet, heeft daarmee haar doel bereikt'],
+          answers: ['De studie telde succes in ongeveer een derde van de gevallen', 'Een criticus vindt dat de studie te positief is over sancties'],
+          why: 'Een sanctie slaagt als het land zijn keuze verandert, niet als het schade heeft. De studie zag in ongeveer een derde van de gevallen dat sancties daaraan bijdroegen. Volgens criticus Pape werken ze niet. Onderzoekers zijn het er dus niet over eens.',
         },
         {
           q: 'Een jaar na sancties is de economie van het doelland gekrompen, maar het regeringsbeleid is niet veranderd. Wat mag je daaruit opmaken?',
@@ -2534,14 +2534,14 @@ export default {
             ['Het Nederlandse kabinet, 2023', 'Nationale veiligheid, en onze regeling noemt geen land'],
             ['Het Chinese handelsministerie, 2023', 'De VS rekken veiligheid op en zetten bondgenoten onder druk'],
           ],
-          why: 'Elke speler legt de maatregel anders uit. Wie het gesprek voert, hoort alle drie te kunnen weergeven.',
+          why: 'Amerika wees op wapens en mensenrechten in China. Nederland noemde veiligheid, zonder een land te noemen. China vindt dat Amerika het woord veiligheid misbruikt om de Chinese chipsector klein te houden. Het gaat om dezelfde regels, maar wie één verhaal hoort, kent er twee niet.',
         },
         {
-          q: 'China stelde in 2023 een vergunning in voor gallium en germanium. Een collega zegt: “China geeft zelf toe dat het een wraakactie is.” Wat klopt?',
+          q: 'Sinds 2023 heb je in China een vergunning nodig om gallium en germanium uit te voeren, metalen voor onder meer chips. Een collega zegt: “China geeft zelf toe dat het een wraakactie is.” Wat klopt?',
           hint: 'Houd uit elkaar wat een regering zegt en wat anderen erin lezen.',
-          options: ['Beijing zei dat het een tegenzet tegen de VS was', 'Beijing zei dat het om de prijs van de metalen ging', 'Beijing zei veiligheid, niet tegen één land gericht', 'Beijing gaf zelf geen reden voor de vergunning'],
-          answer: 'Beijing zei veiligheid, niet tegen één land gericht',
-          why: 'Velen zagen het als antwoord op de chipbeperkingen, en daar is reden voor. Toegegeven heeft Beijing dat niet: het noemde veiligheid.',
+          options: ['Beijing zei dat het een tegenzet tegen de VS was', 'Beijing zei dat het om de prijs van de metalen ging', 'Beijing noemde veiligheid en zei geen land te bedoelen', 'Beijing gaf zelf geen reden voor de nieuwe vergunning'],
+          answer: 'Beijing noemde veiligheid en zei geen land te bedoelen',
+          why: 'Eerder had Amerika de uitvoer van chips en chipmachines naar China beperkt, dus velen zagen dit als antwoord daarop. China zelf zei dat niet: het noemde veiligheid. Houd uit elkaar wat een regering zegt en wat anderen erin lezen.',
         },
         {
           q: 'Een klant koopt 98 procent van een metaal bij één land. Hij wil de risico’s verkleinen zonder de relatie te breken. Welke aanpak past bij wat de EU de-risking noemt?',
@@ -2553,16 +2553,16 @@ export default {
         {
           q: 'Een studie vond dat goedkope invoer in één regio veel banen kostte. Tel je het hele land, met de nieuwe banen door uitvoer erbij, dan is het ongeveer in evenwicht. Wat zie je niet aan dat landelijke cijfer?',
           hint: 'Denk aan waar de nieuwe banen ontstaan en wie ze krijgt.',
-          options: ['Dat verlies op de ene plek niet vanzelf wordt opgevangen op een andere', 'Dat de studie over de regio de uitvoer veel te zwaar heeft meegeteld', 'Dat er in werkelijkheid in het hele land geen banen verloren gingen', 'Dat invoer uit China ook in de regio zelf nieuwe fabrieken meebracht'],
+          options: ['Dat verlies op de ene plek niet vanzelf wordt opgevangen op een andere', 'Dat de studie over de regio de uitvoer veel te zwaar heeft meegeteld', 'Dat er in werkelijkheid in het hele land geen banen verloren gingen', 'Dat goedkope invoer ook in de regio zelf nieuwe fabrieken meebracht'],
           answer: 'Dat verlies op de ene plek niet vanzelf wordt opgevangen op een andere',
-          why: 'Winst van banen ergens anders helpt de man met het dichte fabriekshek niet. Een landtotaal middelt dat weg.',
+          why: 'Een nieuwe baan in een havenstad helpt iemand niet die in een ander dorp zijn werk verloor. Verhuizen of een ander vak leren lukt niet iedereen. In een landelijk totaal vallen verlies en winst tegen elkaar weg, dus dat zie je er niet aan.',
         },
         {
-          q: 'Een regering verbiedt de uitvoer van een machine, voor de veiligheid. Tegenstanders betwijfelen of dat werkt en wijzen op de prijs ervan. Wat is hun argument?',
+          q: 'Een regering verbiedt de uitvoer van een machine, voor de veiligheid. Tegenstanders betwijfelen of dat werkt, en zeggen dat het je eigen land geld kost. Wat is hun argument?',
           hint: 'Denk een paar jaar vooruit, aan beide landen.',
           options: ['Eigen bedrijven verliezen omzet, al kan de ander er niet omheen', 'De ander bouwt het dan zelf, en eigen bedrijven winnen er klanten bij', 'Bondgenoten doen gewoon mee, dus de ander kan het nergens meer kopen', 'De ander kan het zelf gaan bouwen, en eigen bedrijven verliezen omzet'],
           answer: 'De ander kan het zelf gaan bouwen, en eigen bedrijven verliezen omzet',
-          why: 'Dit raakt zowel de werking als de kosten. Voorstanders antwoorden dat vertraging ook telt. Wie gelijk krijgt, hangt af van tijd, bondgenoten en de ernst van het risico.',
+          why: 'Bouwt de ander de machine na een paar jaar zelf, dan heeft het verbod maar even gewerkt. Intussen raakt de eigen fabriek klanten kwijt. Voorstanders antwoorden dat ook uitstel iets waard is. Wie gelijk krijgt, hangt af van tijd, bondgenoten en de ernst van het gevaar.',
         },
       ],
       practice: [

@@ -236,11 +236,11 @@ export default {
       said: 'Wat je hoort: “De inflatie is maar 3 procent? Bij mij voelt het als veel meer.”',
       recall: [
         {
-          q: 'Benzine stijgt dit jaar 10 procent en kappersbezoek ook 10 procent. Huishoudens geven veel meer uit aan benzine dan aan de kapper. Wat doet dat in de CPI?',
+          q: 'Benzine stijgt dit jaar 10 procent en kappersbezoek ook 10 procent. Huishoudens geven veel meer uit aan benzine dan aan de kapper. Wat doet dat met de CPI, het cijfer voor de inflatie?',
           hint: 'Kijk naar wat naast de prijsstijging nodig is om het gemiddelde te berekenen.',
           options: ['Beide tellen even zwaar, want de stijging is gelijk', 'De kapper telt zwaarder, want dat is arbeid', 'Benzine duwt het gemiddelde harder omhoog dan de kapper', 'Geen van beide telt, want losse prijzen wegen niet mee'],
           answer: 'Benzine duwt het gemiddelde harder omhoog dan de kapper',
-          why: 'Het gewicht volgt uit wat huishoudens samen uitgeven. Bij dezelfde stijging trekt de grotere post het gemiddelde harder.',
+          why: 'De CPI is een gemiddelde waarin een uitgave zwaarder telt als huishoudens er meer geld aan kwijt zijn. Bij dezelfde stijging trekt benzine het cijfer dus harder omhoog dan de kapper.',
         },
         {
           q: 'Stel: de hypotheekrente stijgt fors, terwijl huren en huizenprijzen gelijk blijven. De CPI is het cijfer dat de inflatie meet. Wat gebeurt er door die hogere rente rechtstreeks met de CPI?',
@@ -250,11 +250,11 @@ export default {
           why: 'De toegerekende huur volgt de huren van huurwoningen, niet de hypotheek. Indirect kan hogere rente wel prijzen drukken, door minder vraag.',
         },
         {
-          q: 'Over 2022 was de CPI-inflatie 10,0 procent en die volgens de HICP 11,6. Een collega zegt: “Dan is één van de twee dus fout.” Wat klopt?',
+          q: 'Over 2022 had Nederland twee inflatiecijfers: 10,0 procent volgens de CPI van het CBS en 11,6 procent volgens de HICP, de Europese maat. Een collega zegt: “Dan is één van de twee dus fout.” Wat klopt?',
           hint: 'Vergelijk welke uitgaven in de twee metingen zitten.',
-          options: ['De CPI is een voorlopige raming en de HICP het definitieve cijfer', 'Ze meten niet hetzelfde: de HICP laat het toegerekende wonen weg', 'De HICP telt de brandstoffen niet mee en de CPI doet dat wel', 'De CPI gaat over de eurozone en de HICP over Nederland'],
-          answer: 'Ze meten niet hetzelfde: de HICP laat het toegerekende wonen weg',
-          why: 'Beide kloppen, met een andere kar. De HICP is er om landen te vergelijken en heeft brandstoffen wel gewoon erin.',
+          options: ['De CPI is een voorlopige raming, en de HICP het definitieve cijfer', 'Ze meten niet hetzelfde: de HICP laat wonen in een eigen huis weg', 'De HICP telt de brandstoffen niet mee en de CPI doet dat wel', 'De CPI gaat over heel de eurozone, en de HICP over Nederland'],
+          answer: 'Ze meten niet hetzelfde: de HICP laat wonen in een eigen huis weg',
+          why: 'Beide kloppen. De CPI rekent voor een eigen huis een huurbedrag mee, de HICP niet. Daardoor telt energie in de HICP zwaarder, en die werd in 2022 juist heel duur. De HICP is er om landen met elkaar te vergelijken.',
         },
         {
           q: 'Waardoor stijgt de prijs? Koppel elk voorbeeld aan de oorzaak.',
@@ -262,7 +262,7 @@ export default {
           hint: 'Vraag per geval wat er als eerste veranderde.',
           pairs: [
             ['Iedereen wil ineens een nieuwe e-bike en winkels hebben er te weinig', 'Meer vraag'],
-            ['Gas wordt duur, dus de oven van de bakker kost meer', 'Duurdere inkoop'],
+            ['Gas wordt duur, dus een kas met tomaten verwarmen kost meer', 'Duurdere inkoop'],
             ['Een misoogst halveert de hoeveelheid cacao op de markt', 'Minder aanbod'],
           ],
           why: 'Bij de e-bike drijven de kopers de prijs op. Bij het gas worden de kosten hoger en bij de cacao is er gewoon minder. Die laatste twee zijn allebei een schok in het aanbod.',
@@ -275,11 +275,11 @@ export default {
           why: 'Zonder energie bleef 6,5 procent over, dat is veel. Het verschil komt van energie. Het officiële cijfer is de 14,5.',
         },
         {
-          q: 'In een contract staat: “aanpassen met de CPI-inflatie van november”. De inkoper van je klant rekent met de HICP, want die is dit jaar lager. Wat doe je?',
+          q: 'In een contract staat: “prijs aanpassen met de CPI-inflatie van november”. De inkoper van je klant rekent met een ander inflatiecijfer, de Europese HICP, want dat is dit jaar lager. Wat doe je?',
           hint: 'Wat hebben jullie samen ondertekend?',
           options: ['Je neemt het gemiddelde van de CPI en de HICP van november', 'Je gaat mee met de HICP, want dat is de Europese norm', 'Je neemt de CPI van januari, want dan gaat de prijs in', 'Je houdt je aan de CPI van november, zoals het er staat'],
           answer: 'Je houdt je aan de CPI van november, zoals het er staat',
-          why: 'Een contract geldt zoals het er staat. De HICP is een goede maat, maar niet de maat die jullie afspraken. Wil iemand een andere, dan regel je dat in het volgende contract.',
+          why: 'Een contract geldt zoals het er staat, ook in een jaar waarin een ander cijfer voordeliger is. De HICP is een goede maat, maar niet de maat die jullie afspraken. Wil iemand die liever, dan regel je dat in het volgende contract.',
         },
       ],
       practice: [
@@ -292,11 +292,11 @@ export default {
           why: 'Verbruik telt: huur, kapper en toegerekende huur. Een huis kopen is vermogen en rente is de prijs van een lening.',
         },
         {
-          q: 'Een contract indexeert op de CPI van november. Zet de stappen in volgorde.',
+          q: 'Volgens een contract gaat je prijs elk jaar mee omhoog met de inflatie. Je gaat de nieuwe prijs voor je klant bepalen. Zet de stappen in de goede volgorde.',
           kind: 'order',
           hint: 'Begin bij de tekst van het contract, niet bij de rekenmachine.',
-          items: ['Lees in het contract welke maat en welke maand gelden', 'Zoek het cijfer van die maat en maand op', 'Vermenigvuldig het oude bedrag met het nieuwe percentage', 'Leg de klant het oude en nieuwe bedrag voor'],
-          why: 'Eerst weten wat afgesproken is, dan het juiste cijfer, dan rekenen en dan pas delen. Andersom reken je mogelijk met de verkeerde maat.',
+          items: ['Lees in het contract welk inflatiecijfer en welke maand gelden', 'Zoek dat cijfer voor die maand op', 'Verhoog het oude bedrag met dat percentage', 'Leg de klant het oude en het nieuwe bedrag voor'],
+          why: 'Er is meer dan één inflatiecijfer, en elke maand komt er een nieuw. Lees je het contract niet eerst, dan zoek je misschien het verkeerde op. Zonder percentage kun je niet rekenen, en zonder berekening heb je de klant niets te laten zien.',
         },
       ],
       situation: {
@@ -386,16 +386,16 @@ export default {
         {
           q: 'De prijzen in Nederland stijgen harder dan elders in de eurozone. Een collega vraagt waarom Nederland de rente niet zelf verhoogt. Wat klopt?',
           hint: 'Bedenk welke munt je in je portemonnee hebt.',
-          options: ['De rente geldt voor het hele eurogebied tegelijk', 'DNB mag dat zelf, maar wil de huizenmarkt niet raken', 'DNB mag dat pas als de inflatie een jaar boven 2 procent ligt', 'Het kabinet bepaalt de rente via de rijksbegroting'],
+          options: ['De rente geldt voor het hele eurogebied tegelijk', 'De Nederlandsche Bank mag dat zelf, maar wil de huizenmarkt niet raken', 'De Nederlandsche Bank mag dat pas na een jaar te hoge inflatie', 'Het kabinet bepaalt de rente via de rijksbegroting'],
           answer: 'De rente geldt voor het hele eurogebied tegelijk',
-          why: 'De ECB beslist voor alle eurolanden samen. DNB denkt mee in de ECB, maar kiest geen eigen rente. Het kabinet heeft er geen knop voor.',
+          why: 'De ECB beslist voor alle eurolanden samen. De Nederlandsche Bank (DNB) denkt mee in de ECB, maar kiest geen eigen rente. Het kabinet heeft er geen knop voor.',
         },
         {
           q: 'De Europese Centrale Bank (ECB) verhoogt de rente die ze zelf voor banken vaststelt. Wat is de eerste schakel op weg naar een hogere rente voor jouw hypotheek?',
-          hint: 'Begin bij wie die depositorente als eerste krijgt.',
+          hint: 'Begin bij wie die rente van de ECB als eerste krijgt.',
           options: ['De ECB stuurt banken een nieuw tarief voor hypotheken', 'Winkels passen hun prijzen aan de nieuwe rente aan', 'Geld stallen levert banken meer op, dus lenen wordt duurder', 'Werkgevers verhogen de lonen, dus lenen wordt duurder'],
           answer: 'Geld stallen levert banken meer op, dus lenen wordt duurder',
-          why: 'De rente bij de centrale bank is de bodem onder de geldmarkt. Van daaruit stelt elke bank zelf haar tarieven bij; de ECB schrijft geen hypotheekrente voor.',
+          why: 'Een bank kan haar geld nu tegen meer rente bij de ECB laten staan. Ze leent het dan pas aan jou uit als dat ook meer opbrengt. Zo gaat de hypotheekrente omhoog. Elke bank bepaalt die zelf: de ECB schrijft geen hypotheekrente voor.',
         },
         {
           q: 'Zet de keten van een renteverhoging in volgorde.',
@@ -436,18 +436,18 @@ export default {
           text: 'Banken krijgen op geld bij de centrale bank de ___.',
           accept: ['depositorente', 'deposito', 'depositofaciliteit'],
           hint: 'Het woord beschrijft wat een bank met dat geld doet: ze zet het weg.',
-          why: 'Met de depositorente stuurt de ECB haar beleid vooral.',
+          why: 'Dit is de rente waarmee de ECB vooral stuurt. Gaat de depositorente omhoog, dan verdienen banken meer aan geld dat ze laten staan. Lenen wordt voor hun klanten dan ook duurder.',
         },
         {
           q: 'Koppel elke situatie aan de weg waarlangs een renteverhoging werkt.',
           kind: 'match',
           hint: 'Vraag per geval: wat verandert voor wie, lenen, sparen of de munt?',
           pairs: [
-            ['Een bakker stelt een nieuwe oven op krediet uit', 'Lenen wordt duurder'],
+            ['Een sportschool stelt nieuwe toestellen op krediet uit', 'Lenen wordt duurder'],
             ['Een student laat zijn geld staan in plaats van een scooter te kopen', 'Sparen loont meer'],
             ['De euro wordt sterker en spullen uit het buitenland goedkoper', 'De wisselkoers'],
           ],
-          why: 'De oven gaat over krediet, de student over sparen en de invoer over de waarde van de euro. Alle drie verlagen de druk op prijzen.',
+          why: 'De toestellen gaan over krediet, de student over sparen en de invoer over de waarde van de euro. Alle drie verlagen de druk op prijzen.',
         },
       ],
       situation: {
@@ -474,7 +474,7 @@ export default {
           hint: 'Er waren slechte jaren en inhaaljaren. Kijk naar de hele periode, niet naar één jaar.',
           options: ['Ze stegen veel minder, ongeveer half zo hard', 'Ze stegen iets minder hard dan de prijzen', 'Ze stegen vrijwel even hard als de prijzen', 'Ze stegen duidelijk harder dan de prijzen'],
           answer: 'Ze stegen vrijwel even hard als de prijzen',
-          why: 'Volgens het CBS stegen de cao-lonen 25,1 procent en de prijzen 25,0. Over vijf jaar dus gelijk, al voelde 2022 heel anders: toen 3,2 procent loon erbij en 10,0 procent inflatie.',
+          why: 'Volgens het CBS stegen de cao-lonen, het loon dat per bedrijfstak is afgesproken, 25,1 procent en de prijzen 25,0. Eerst bleven de lonen ver achter, daarna haalden ze het in.',
         },
       ],
       parts: [
@@ -567,11 +567,11 @@ export default {
           why: 'Wie een vaste schuld heeft, betaalt terug in goedkopere euro’s. Wie een vast bedrag ontvangt of spaart, kan er minder mee kopen.',
         },
         {
-          q: 'Een collega stelt voor: “Mik op nul procent, dan blijft alles even duur.” Wat is een sterke reden van de ECB daartegen?',
+          q: 'De ECB wil dat de prijzen met ongeveer 2 procent per jaar stijgen. Een collega zegt: “Mik op nul procent, dan blijft alles even duur.” Wat is een sterke reden van de ECB daartegen?',
           hint: 'Een doel raak je zelden precies.',
-          options: ['Bij nul krijgen spaarders geen rente meer van hun bank', 'Bij nul mogen werkgevers de lonen niet meer verhogen', 'Bij nul groeit de hoeveelheid geld in omloop niet meer', 'Bij nul zit je na een kleine tegenvaller al in deflatie'],
-          answer: 'Bij nul zit je na een kleine tegenvaller al in deflatie',
-          why: 'Een kleine inflatie houdt ruimte tussen het doel en dalende prijzen. Rente, loonsverhoging en geldgroei kunnen bij nul procent inflatie gewoon bestaan.',
+          options: ['Bij nul krijgen spaarders geen rente meer van hun bank', 'Bij nul mogen werkgevers de lonen niet meer verhogen', 'Bij nul groeit de hoeveelheid geld in omloop niet meer', 'Bij nul gaan de prijzen na een kleine tegenvaller al dalen'],
+          answer: 'Bij nul gaan de prijzen na een kleine tegenvaller al dalen',
+          why: 'Dalende prijzen (deflatie) zijn moeilijk te bestrijden, want de rente kan niet onbeperkt omlaag. Met een doel van 2 procent blijf je daar verder vandaan. Rente, loonsverhoging en meer geld in omloop kunnen bij nul procent inflatie gewoon bestaan.',
         },
         {
           q: 'De inflatie is hoog. Een manager zegt: “Laat de ECB haar inflatiedoel van 2 naar 3 procent verhogen, dan is het probleem opgelost.” Wat is volgens tegenstanders het beste argument daartegen?',
@@ -597,21 +597,21 @@ export default {
           why: 'Nieuwe tarieven schoten omhoog, maar wie een vast contract had, betaalde nog het oude. Voor hen kwam de klap later. Het cijfer liep dus eerder voor op hun rekening dan achter.',
         },
         {
-          q: 'In een sector stijgen de cao-lonen 5 procent na twee jaar achterlopen, bij 3 procent inflatie. Iemand noemt het een loon-prijsspiraal. Wat is de beste reactie?',
+          q: 'In een bedrijfstak bleven de lonen twee jaar achter bij de prijzen. Nu stijgen ze 5 procent, bij 3 procent inflatie. Iemand zegt: “Dit is een loon-prijsspiraal: lonen en prijzen jagen elkaar omhoog.” Wat is de beste reactie?',
           hint: 'Denk aan wat er nodig is voor een rondje dat zichzelf voedt.',
           options: ['Dat klopt, want het loon stijgt harder dan de prijzen', 'Dat kan niet zolang bedrijven in die sector winst maken', 'Dat klopt, want loon hoort gelijk op te gaan met inflatie', 'Dat hangt ervan af of de prijzen hierdoor weer harder stijgen'],
           answer: 'Dat hangt ervan af of de prijzen hierdoor weer harder stijgen',
-          why: 'Eerder verlies goedmaken is iets anders dan een rondje dat doorgaat. Pas als bedrijven de loonkosten in hun prijzen zetten en dat weer looneisen oproept, is er een spiraal.',
+          why: 'Hier halen werknemers eerst in wat ze verloren. Dat is nog geen spiraal. Die ontstaat pas als bedrijven de hogere lonen in hun prijzen doorrekenen, en werknemers daarna opnieuw meer loon vragen.',
         },
       ],
       practice: [
         {
-          q: 'Vul in: als de eerste prijsschok via lonen en prijzen doorwerkt, heet dat een ___effect.',
+          q: 'Energie wordt plotseling duur. Daarom vragen mensen meer loon, en daardoor verhogen bedrijven ook hun andere prijzen. Hoe heet het dat zo’n eerste klap doorwerkt? Vul het woord in.',
           kind: 'gap',
-          text: 'De schok werkt door: een ___effect.',
+          text: 'De eerste klap werkt door: een ___effect.',
           accept: ['tweederonde', 'tweede-ronde'],
           hint: 'De eerste klap is de energieprijs zelf. En daarna?',
-          why: 'Een tweederonde-effect maakt van een eenmalige schok blijvende inflatie. Daarom let de ECB op lonen en op verwachtingen.',
+          why: 'De dure energie is de eerste ronde, de hogere lonen en andere prijzen zijn de tweede. Zo kan een klap die één keer valt, blijvende inflatie worden. Daarom let de ECB op lonen en op wat mensen van de prijzen verwachten.',
         },
         {
           q: 'De ECB mikt op 2 procent inflatie. Niet iedereen vindt dat het beste doel. Koppel elk standpunt aan zijn argument.',
@@ -620,9 +620,9 @@ export default {
           pairs: [
             ['Verhoog het doel naar 3 procent', 'Dan is er later meer ruimte om de rente te verlagen'],
             ['Houd vast aan 2 procent', 'Verplaatsen kost vertrouwen in het doel'],
-            ['Werk met een bandbreedte', 'Precies op een punt sturen lukt toch niet'],
+            ['Werk met een bandbreedte, zoals 1 tot 3 procent', 'Precies op een punt sturen lukt toch niet'],
           ],
-          why: 'Alle drie zijn verdedigbaar. Ze wegen verschillend wat zwaarder is: ruimte, vertrouwen of eerlijkheid over wat de bank kan.',
+          why: 'Bij een hoger doel ligt de rente meestal ook hoger, dus kan ze later verder omlaag. Verplaats je het doel, dan gaan mensen denken dat het nog eens kan schuiven. En omdat inflatie niet op de komma te sturen is, willen anderen een marge. Alle drie zijn verdedigbaar.',
         },
       ],
       situation: {
