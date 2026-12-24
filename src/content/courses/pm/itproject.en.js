@@ -143,7 +143,7 @@ export default {
           why: 'Only this one gives a measurable result under stated conditions, so a test can say pass or fail.',
         },
         {
-          q: 'Why do you describe the to-be process before writing requirements?',
+          q: 'For a new system you first describe how the work should run from then on (the to-be process). Why do you do that before you write the requirements?',
           options: [
             'Because the vendor needs the to-be process to calculate the licence price',
             'So the requirements support the new way of working, not the old screens',
@@ -177,7 +177,7 @@ export default {
             'Describe the to-be process, step by step',
             'Ask for each step what the system must do',
             'Write the requirement so that you can test it',
-            'Give the requirement a number and a source',
+            'Give the testable requirement a number and a source',
           ],
           why: 'First it must be clear how the work runs, then comes what the system must do for each step. After that you make the requirement testable and give it a number and a source, so you can later trace where it came from.',
         },
@@ -338,7 +338,7 @@ export default {
         },
         {
           lintOk: 'What is already in the package feels like a safe Must; the lesson asks what a missing item does to the go-live.',
-          q: 'What is the test question for a Must have?',
+          q: 'You sort the wishes for a new system into Must, Should, Could and Won’t have. Which question tests whether a wish really is a Must have?',
           hint: 'Ask of each answer: could something that scores yes here still be left out?',
           options: [
             'If it is missing, do we postpone go-live?',
@@ -350,7 +350,7 @@ export default {
           why: 'If you would go live anyway with a workaround, it is a Should or Could, not a Must.',
         },
         {
-          q: 'Why does a Won’t have this time still go on the list?',
+          q: 'You sort wishes into Must, Should, Could and Won’t have. Why do you still put a wish on the list when it is not coming this time (Won’t have this time)?',
           hint: 'Think about what the list is for, besides telling the builders what to make.',
           options: [
             'Because the vendor bills per line on the requirements list',
@@ -397,7 +397,7 @@ export default {
           why: 'The Must test is whether go-live has to wait. A Should has a workaround, a Could is the first to drop, and a Won’t have is deliberately left out but still on the list.',
         },
         {
-          q: 'An MES team sorts its list and draws a line under the last item that must be ready for go-live. What is that line?',
+          q: 'An MES team ranks its requirements by importance and draws a line under the last one that must be ready for go-live. What is that line called and what does it mean?',
           options: [
             'The MVP line: what is above it must be ready for go-live',
             'The Won’t-have line: what is below it is written off',
@@ -619,7 +619,7 @@ export default {
           why: 'The question turns from “what do you want?” to “why couldn’t you work like this?”',
         },
         {
-          q: 'After the fit-to-standard workshops a metal company reviews 15 gaps that ask for customisation. Which gap is most likely a legitimate reason for that?',
+          q: 'A metal company holds a new software package against its work and finds 15 points where it does not fit. For which point is own code (customisation) most likely justified?',
           options: [
             'The planners make the weekly plan in their own Excel sheet',
             'The controller has calculated the cost price in his own way for years',
@@ -631,7 +631,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A plastics processor finds a gap in its new SaaS ERP when approving a work order. Which answers from the fit-gap analysis are possible? Select all that apply.',
+          q: 'A new SaaS ERP approves work orders differently from how a plastics processor does it now. Such a difference is called a gap. Which answers to a gap does the fit-gap analysis have? Select all that apply.',
           options: [
             'Leave the gap and give the users a paper workaround',
             'Adapt its own process to the standard of the package',
@@ -649,7 +649,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each term to what it means.',
+          q: 'A team is setting up a new software package for its company. Match each term to what it means.',
           pairs: [
             [
               'Configuration',
@@ -665,7 +665,7 @@ export default {
             ],
             [
               'Design authority',
-              'A small group that decides on gaps, with the lifetime cost in mind',
+              'A small group that decides where the package does not fit, with the lifetime cost in mind',
             ],
           ],
           why: 'Configuration is a setting the vendor supports and so it survives updates; customisation is your own code that has to be retested again and again. The sandbox is the practice system where users see the standard working, and the design authority weighs the cost over the whole lifetime.',
@@ -727,7 +727,7 @@ export default {
       title: 'Fixed date, flexible scope',
       pre: [
         {
-          q: 'The old ERP of a grid operator loses support on 31 December, so go-live must be before then. Halfway through, the vendor is four weeks behind. What is usually the most sensible lever?',
+          q: 'A grid operator’s old ERP loses support on 31 December, so go-live must come before then. Halfway through, the vendor is four weeks behind. What is usually the best thing to do?',
           options: [
             'Moving go-live to March anyway and paying the old vendor for extra support',
             'Adding more consultants to the team so that it still fits in time',
@@ -877,7 +877,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'A grid operator explains the chain for its work-order system. Match each measure to what it means.',
+          q: 'A grid operator is bringing in a new work-order system. Match each example from that project to the term that fits it.',
           pairs: [
             [
               'The go-live of the new system',
@@ -900,7 +900,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A project has a fixed date and a fixed budget and is four weeks behind. Which measures fit the DSDM approach? Select all that apply.',
+          q: 'A project has a fixed date and budget and is four weeks behind. The requirements are split into Must, Should and Could. Which measures fit the agile approach DSDM? Select all that apply.',
           options: [
             'Take the Coulds out of the plan',
             'Drop the Shoulds if the Coulds are not enough',
@@ -916,14 +916,14 @@ export default {
           why: 'DSDM fixes time and cost and lets the scope flex: first the Coulds drop, then the Shoulds. A follow-up release makes that credible. Moving the date or raising the budget turns the approach around.',
         },
         {
-          q: 'A grid operator must by law send a report to the regulator every quarter. The project is four weeks behind. How do you treat that report in the scope?',
+          q: 'By law a grid operator must send a report to the regulator every quarter. The new system has to produce it, but the project is four weeks behind. What place does the report get in the scope?',
           options: [
-            'As fixed core: a Must outside the reserve',
-            'As a Could: the reserve is meant for this kind of setback',
+            'As a Must that stays, even when you drop other requirements',
+            'As a Could, because those drop first when there is a setback',
             'As a Should: a workaround can do for the first months',
             'As Won’t have: the report can come in a follow-up release',
           ],
-          answer: 'As fixed core: a Must outside the reserve',
+          answer: 'As a Must that stays, even when you drop other requirements',
           why: 'What the law or the regulator demands cannot flex and is therefore never a Could. The reserve consists of the Coulds, the part that can drop without consequences.',
         },
       ],
@@ -975,7 +975,7 @@ export default {
       title: 'Build, buy or rent: SaaS and who does what',
       pre: [
         {
-          q: 'A bakery group chooses a SaaS ERP. The subscription is about €137,000 a year. The implementation partner quotes €350,000 to set it up. Which is the usual pattern?',
+          q: 'A bakery group chooses a SaaS ERP. The subscription is about €137,000 a year and the implementation partner quotes €350,000 to set it up. How does set-up usually compare with the subscription?',
           options: [
             'Setting it up costs about as much as several years of subscription',
             'Setting it up costs a small fraction of one year’s subscription',
@@ -1363,7 +1363,7 @@ export default {
           why: 'Weights chosen after seeing the scores tend to favour the option someone already wanted.',
         },
         {
-          q: 'Which question is most useful on a reference visit?',
+          q: 'Before you choose a software package, you visit a company that already uses it. Which question gets you the most there?',
           options: [
             'How many users and sites do you have on the system today?',
             'Are you satisfied with the software and with the vendor?',
@@ -1386,7 +1386,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A food company chooses an MES vendor. Which situations turn the scoring matrix into decoration? Select all that apply.',
+          q: 'A food company chooses an MES vendor with a scoring table of criteria and weights. In which situations is that table only for show? Select all that apply.',
           options: [
             'The criteria and weights are fixed before the proposals are opened',
             'The IT director already has a favourite before the scores are in',
@@ -1572,7 +1572,7 @@ export default {
           hint: 'First turn the part-time hours of all key users into full-time months.',
         },
         {
-          q: 'A director compares two ERP quotes and looks only at the price of the licence or subscription. Which measure fits better?',
+          q: 'A director compares two ERP quotes and looks only at the price of the licence or subscription. What should the comparison be based on instead?',
           options: [
             'The licence price per user per month, multiplied by the users',
             'The cost of the implementation partner, including travel',
@@ -1623,7 +1623,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'A metal fabricator works out the total cost of a SaaS ERP. Match each cost item to what it is.',
+          q: 'A metal fabricator works out what a SaaS ERP will cost in total. Match each term from that calculation to what it is.',
           pairs: [
             [
               'Backfill',
@@ -2069,7 +2069,7 @@ export default {
           why: 'Old and new systems must talk to each other for a while, and the project takes longer. That is the price of a smaller risk.',
         },
         {
-          q: 'What is the lesson of Hershey’s go-live in 1999?',
+          q: 'Chocolate maker Hershey went live with new systems in 1999 and then had serious trouble delivering. What lesson about planning a go-live does this teach?',
           options: [
             'Always use a big bang to keep the pain short',
             'Never use one system for orders and stock',
@@ -2081,7 +2081,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'A dairy group prepares an implementation. Match each description to the term.',
+          q: 'A dairy group is bringing in new software. Match the two systems and the two project phases to their descriptions.',
           pairs: [
             [
               'The business system for orders, purchasing, stock and costs',
@@ -2309,7 +2309,7 @@ export default {
           why: 'IT can show what is wrong, but only purchasing, engineering and planning know which data is correct.',
         },
         {
-          q: 'What do you do in reconciliation?',
+          q: 'After you load data into a new system comes reconciliation. What do you do then?',
           hint: 'Think about what the business needs to see before it trusts the new data.',
           options: [
             'Load the data a second time to be sure that it all arrived',
@@ -2411,7 +2411,7 @@ export default {
       title: 'The cutover weekend',
       pre: [
         {
-          q: 'On a go-live weekend, the old system is restored in 10 hours if needed. The first shift starts on Monday at 06:00. Why does the cutover plan name a moment after which you no longer go back?',
+          q: 'You switch to another system over a weekend. Going back to the old one takes 10 hours, and the first shift starts on Monday at 06:00. Why do you agree in advance on a time after which you no longer go back?',
           options: [
             'After it, a restore would not finish in time and new work would be lost',
             'Because the vendor charges a large extra fee for the work after that moment',
@@ -2503,7 +2503,7 @@ export default {
       said: 'What you hear at 02:00 on a cutover night: “We’re too far in to stop now. Let’s just push through.”',
       recall: [
         {
-          q: 'Saturday’s go/no-go says no. Some lines ran that morning and noted their output on paper. The plan says how to switch the old system back on. What is still missing?',
+          q: 'On Saturday it is decided that the new system will not go live. Some lines ran that morning and wrote their output on paper. The plan already says how to switch the old system back on. What is still missing?',
           options: [
             'Who enters the weekend’s paper records into the new system, and by when',
             'Who keeps the old system frozen until a new date is set, and how',
@@ -2537,7 +2537,7 @@ export default {
           why: 'Against criteria agreed in advance. The partner has an interest in going ahead, so it advises but does not decide.',
         },
         {
-          q: 'The plan calls Sunday 08:00 the point of no return. What does that mean for a problem that appears after it?',
+          q: 'The plan for the go-live weekend calls Sunday 08:00 the point of no return. What does that mean for a problem that appears after it?',
           options: [
             'You restore the old system, even if it costs the first shift on Monday',
             'You pause the new system until the vendor has found the cause',
@@ -2572,7 +2572,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'On Saturday the go/no-go of a snack manufacturer is planned. Which items belong in the criteria or in the discussion? Select all that apply.',
+          q: 'On Saturday a snack maker decides whether the new system really goes live (the go/no-go). Which of these are sound grounds for saying yes or no? Select all that apply.',
           options: [
             'The reconciliation of stock and open orders is within tolerance',
             'The weekend has begun, so we are too far in to stop now',
@@ -3044,7 +3044,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A plastics processor chooses testers for the UAT. Which statements about key users are right? Select all that apply.',
+          q: 'A plastics processor needs testers for the user acceptance test (UAT) of a new system and asks the key users. What is true about key users? Select all that apply.',
           options: [
             'They are experienced employees of a department',
             'They come from the partner and know the configuration',
@@ -3228,7 +3228,7 @@ export default {
           why: 'Priority usually follows severity, but a date, such as a customer launch, can raise it.',
         },
         {
-          q: 'Why run a regression test after a fix?',
+          q: 'A defect found in testing has been fixed. Why do you then run a regression test as well?',
           hint: 'Compare it with the retest of the defect itself: why would a team need both?',
           options: [
             'To check that the fix itself really works for the defect that was logged',
@@ -3240,7 +3240,7 @@ export default {
           why: 'The retest checks the fix; the regression test checks the rest.',
         },
         {
-          q: 'Who should have the last word on the severity of a defect?',
+          q: 'A key user finds a defect in the user acceptance test. Partner and client disagree on how severe it is. Who should have the last word on that?',
           options: [
             'The partner, because it has to build the fix',
             'The process owner on the client side',
@@ -3482,11 +3482,11 @@ export default {
           hint: 'Picture a training after go-live, when the real system is running. Which reasons would still hold?',
           options: [
             'Because the real system is too slow when many people log in at once',
-            'So practice orders never mix with real ones, on data reset each session',
+            'So practice orders stay apart and the data can be reset each session',
             'Because the vendor charges a fee per training session on the live system',
             'Because the real system is not switched on until the go-live weekend',
           ],
-          answer: 'So practice orders never mix with real ones, on data reset each session',
+          answer: 'So practice orders stay apart and the data can be reset each session',
           why: 'A copy with your own data gives meaning without risk, and resetting gives every group the same start.',
         },
         {
@@ -3724,7 +3724,7 @@ export default {
           why: 'As long as the old system is writable, some people will go back to it. After the period, archive.',
         },
         {
-          q: 'What is the best way to deal with users who do not use the new system?',
+          q: 'After go-live some users still do not work in the new system. What is the best approach?',
           options: [
             'Block the old system on the very first day, whatever their reasons may be',
             'Find them in the data, ask why, fix the top reasons, then set an end date',
@@ -3736,7 +3736,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A cable factory looks at usage data eight weeks after go-live. Which data belong to it? Select all that apply.',
+          q: 'Eight weeks after go-live a cable factory wants to know whether people really use the new system. Which data show that? Select all that apply.',
           options: [
             'The share of production confirmed within the shift',
             'The satisfaction of the board with the system',
