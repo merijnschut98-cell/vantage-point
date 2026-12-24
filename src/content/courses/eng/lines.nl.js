@@ -2655,7 +2655,7 @@ export default {
           why: 'Het gewogen gemiddelde telt de mix, de floater vangt pieken, de volgorderegel spreidt zwaar werk en de kit brengt alleen wat nodig is.',
         },
         {
-          q: 'Een fabriek verdeelt het werk over de stations van een lijn die meerdere modellen door elkaar bouwt. Welke uitspraken kloppen? Kies alles wat past.',
+          q: 'Een fabriek verdeelt het werk over de stations van een lijn die meerdere modellen door elkaar bouwt. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Het gewogen gemiddelde zegt op zich genoeg over of de lijn het bijhoudt', 'Varianten tellen mee naar hun aandeel in het gewogen gemiddelde', 'De langste variant kan op een station nog boven de takt uitkomen', 'Een goed gemiddelde maakt de volgorde van producten onbelangrijk', 'Variantwerk naar een sub-assembly verplaatsen brengt een zware variant dichter bij de takt'],
           answers: ['Varianten tellen mee naar hun aandeel in het gewogen gemiddelde', 'De langste variant kan op een station nog boven de takt uitkomen', 'Variantwerk naar een sub-assembly verplaatsen brengt een zware variant dichter bij de takt'],
