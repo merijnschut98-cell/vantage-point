@@ -22,6 +22,13 @@ Read `k1.txt` from top to bottom. Do not open `key.json`. Mark each question at 
 - **S** you had to read it again, or guess what a word, "it" or an option points to.
 - **V** vague: you still do not know what is meant, or you need the lesson for it.
 
+**C is not "the sentences are easy".** Merijn, 24 December, 22:00, on pm.run.scope#r3 ("Je project staat op groen, maar je werkt ’s avonds door. Welk teken wijst het sterkst op scope creep?", key "Nieuwe mensen aan tafel en een doelzin die verschuift"), which two readers had marked clear: "Snap jij zelf deze vraag en het antwoord?" So before you write C, do these four checks:
+
+1. **Link.** Say in one sentence what the scene has to do with what is asked. A fact that does nothing, or whose link you have to fill in yourself, makes it S.
+2. **Picture.** For the right answer and every other option: can you say what you would see or hear happen? A label, a shorthand or an image from the lesson ("doelzin", "aan tafel", "op groen") makes it S.
+3. **Term.** Is every professional word on the card explained there, unless the word itself is what is asked? You know the jargon; the reader does not have to. If not: S.
+4. **Why.** Cover the feedback and explain in one sentence why the right answer follows from the scene. If you need the lesson for that, or if the feedback itself does not explain it, it is S.
+
 In doubt between C and S: S. Write `$S/k1/marks.json`: `{ "1": "C", "2": "S", ... }`, every number once. Then:
 
 ```

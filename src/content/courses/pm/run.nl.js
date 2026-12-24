@@ -931,10 +931,10 @@ export default {
           why: 'Je blokkeert niet; je laat zien wat je opgeeft om iets anders te krijgen, en de sponsor kiest. Zelf beslissen over scope doe je nooit alleen.',
         },
         {
-          q: 'Je project staat op groen, maar je werkt ’s avonds door. Welk teken wijst het sterkst op scope creep?',
-          options: ['De sponsor stelt in de stuurgroep kritische vragen over de voortgang', 'Het team bespreekt de risico’s wekelijks in het teamoverleg', 'Een leverancier levert een week later dan afgesproken', 'Nieuwe mensen aan tafel en een doelzin die verschuift'],
-          answer: 'Nieuwe mensen aan tafel en een doelzin die verschuift',
-          why: 'Nieuwe stakeholders brengen nieuwe wensen en een verschuivend doel laat zien dat het project verandert. Kritische vragen of wekelijkse risico’s horen bij een gezond project, en een late levering is een issue, geen groei van de scope.',
+          q: 'Volgens de planning loopt je project op schema, maar je komt elke week uren tekort. Je vermoedt scope creep: er komt ongemerkt werk bij dat niemand heeft afgesproken. Wat wijst daar het sterkst op?',
+          options: ['De sponsor stelt in de stuurgroep kritische vragen over de voortgang', 'Het team bespreekt de risico’s wekelijks in het teamoverleg', 'Een leverancier levert een week later dan afgesproken', 'Er schuiven nieuwe mensen aan met wensen, en het doel wordt ruimer'],
+          answer: 'Er schuiven nieuwe mensen aan met wensen, en het doel wordt ruimer',
+          why: 'Elke nieuwe wens kost uren, en als het doel ruimer wordt, groeit het werk mee zonder dat iemand dat besloot. Kritische vragen en elke week risico’s bespreken horen bij een gezond project. Een late levering is vervelend, maar maakt je project niet groter.',
         },
         {
           q: 'Je team bouwt een extra rapportage in het dashboard omdat het mooi is. Niemand vroeg erom. Wat is dit?',
