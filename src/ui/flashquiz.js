@@ -21,7 +21,7 @@ import { ico } from './icons.js';
 import { startCard, tryCard, answerOnce, revealCard, cardXp, cardFirstTry, canReveal, againOrder } from '../core/cards.js';
 import { questionHint } from '../core/hint.js';
 import { kindOf, shuffled, valueText, judge } from '../core/questionkinds.js';
-import { CONFIRM_MS, flipTo, slideOff, buzz, markWrongOption, backFace, selectAll } from './flashcard.js';
+import { CONFIRM_MS, flipTo, slideOff, slideBack, buzz, markWrongOption, backFace, selectAll } from './flashcard.js';
 import { answerNode, guessSteps, hintLines, KIND_LABEL } from './quiz.js';
 import { hasBody, kindBody } from './quizkinds.js';
 import { questionChart, chartAgain } from './chart.js';
@@ -338,19 +338,11 @@ export function renderFlashQuiz(app, {
 
   // The next face on the same card of the deck: it rises ('card-rise'), or comes back from the left ('card-return').
   function draw(face = front(), motion = 'card-rise') {
-    const off = motion === 'card-rise' && slideOff(host);
+    const moved = motion === 'card-rise' ? slideOff(host) : slideBack(host);
     host.replaceChildren(face);
     for (const sel of ['.reel-card', '.reel']) { const n = typeof host.closest === 'function' ? host.closest(sel) : null; if (n) n.scrollTop = 0; }
     host.classList.remove('card-rise');
-    if (off) return; // the whole card came up
-    const card = motion === 'card-return' && typeof host.closest === 'function' ? host.closest('.reel-card') : null;
-    if (card) { // the whole card comes back, as in the pager
-      for (const k of ['card-rise', 'deck-back', 'card-turn-in']) card.classList.remove(k);
-      if (card.style && card.style.removeProperty) card.style.removeProperty('--from');
-      void card.offsetWidth;
-      card.classList.add('deck-back');
-      return;
-    }
+    if (moved || motion !== 'card-rise') return; // the whole card moves; less motion: it is simply there
     void host.offsetWidth;
     host.classList.add('card-rise');
   }

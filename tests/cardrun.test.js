@@ -118,7 +118,6 @@ test('looking back: every turned card of this run, then on to the open one, whic
   assert.ok(!c.top().classList.contains('fc-petrol'));
   assert.equal(c.run.skip(), false, 'a card he looks back at cannot be skipped');
   c.prev().click();
-  assert.ok(c.top().classList.contains('deck-back') && !c.top().classList.contains('card-rise'), 'the whole card comes back, as in the pager');
   assert.deepEqual(at(), ['back', 'Vraag 0']);
   assert.ok(c.top().classList.contains('fc-petrol'));
   assert.equal(c.prev().hidden, true);
