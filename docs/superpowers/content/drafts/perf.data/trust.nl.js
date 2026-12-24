@@ -95,14 +95,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Wat past bij een vaste afwijking? Kies alle juiste antwoorden.',
+          q: 'Een weegschaal of een manier van noteren kan steeds dezelfde kant op fout zitten, bijvoorbeeld altijd wat te laag. Dat heet een vaste afwijking. Wat klopt daarover? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Over een maand middelt de afwijking vanzelf uit', 'Meer gegevens laten hem niet verdwijnen', 'De afwijking gaat telkens dezelfde kant op', 'Hij ontstaat als iemand met opzet iets wegstreept', 'Je pakt hem aan waar genoteerd wordt'],
           answers: ['Meer gegevens laten hem niet verdwijnen', 'De afwijking gaat telkens dezelfde kant op', 'Je pakt hem aan waar genoteerd wordt'],
           why: 'Een vaste afwijking blijft staan hoeveel je ook verzamelt, en opzet is er meestal niet bij. Je verandert iets aan het noteren.',
         },
         {
-          q: 'Koppel elk voorbeeld aan de zwakke plek.',
+          q: 'Operators schrijven zelf op wanneer en waarom de machine stilstond. Dat kan op drie manieren misgaan: iets vergeten, schatten of verkeerd kiezen. Koppel elk voorbeeld aan wat er misgaat.',
           kind: 'match',
           pairs: [
             ['Een stop van twee minuten staat nergens', 'Vergeten'],
@@ -152,7 +152,7 @@ export default {
       title: 'Een cijfer in twee richtingen controleren',
       pre: [
         {
-          q: 'Je gaat steeds meer regels uit het systeem na bij het werk zelf. Wat vind je zo nooit, hoeveel regels je ook pakt?',
+          q: 'Je controleert of het systeem klopt. Je pakt regels uit het systeem en gaat bij elke regel na wat er echt is gebeurd. Welke fout vind je zo nooit, hoeveel regels je ook nakijkt?',
           options: ['Dat een klus per ongeluk twee keer in het systeem is gezet', 'Dat de eindtijd van een klus verkeerd is ingevoerd', 'Dat een klus gereed staat terwijl er nog aan gewerkt wordt', 'Dat er werk is gedaan dat nooit in het systeem is gekomen'],
           answer: 'Dat er werk is gedaan dat nooit in het systeem is gekomen',
           why: 'Je begint steeds bij een regel. Werk dat er nooit in kwam, heeft geen regel om bij te beginnen.',
@@ -247,7 +247,7 @@ export default {
           why: 'Richting en aard van de fout zijn wat hij nodig heeft. Fouten tegen elkaar wegstrepen verbergt dat korte stops ontbreken.',
         },
         {
-          q: 'Na je controle van maart komt er een nieuwe ploeg met een ander formulier. Wat doe je met de uitkomst van toen?',
+          q: 'In maart heb je nagekeken of de tijden die een ploeg noteert kloppen. Daarna komt er een nieuwe ploeg, met een ander formulier. Wat doe je met de uitkomst van maart?',
           options: ['Die uitkomst blijft gelden, want de controle is al gedaan', 'Die vervalt, en het cijfer gaat tot volgend jaar van het bord', 'Je controleert opnieuw, want de manier van noteren is anders', 'Je telt de fout van maart voortaan bij de nieuwe cijfers op'],
           answer: 'Je controleert opnieuw, want de manier van noteren is anders',
           why: 'Een andere ploeg en een ander formulier kunnen andere fouten geven. De oude uitkomst zegt daar niets over.',
@@ -255,13 +255,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Je controleert van vloer naar systeem. Zet de stappen in volgorde.',
+          q: 'Je wilt weten of alles wat op de werkplek gebeurt ook in het systeem komt. Zet de stappen van die controle in de goede volgorde.',
           kind: 'order',
-          items: ['Zeggen wat je gaat doen en waarom', 'Een halve dienst meekijken en noteren wat er gebeurt', 'De genoteerde gevallen opzoeken in het systeem', 'Opschrijven wat ontbreekt en welke kant het cijfer op wijkt'],
+          items: ['Vertel de ploeg wat je gaat doen en waarom', 'Kijk een halve dienst mee en noteer wat er gebeurt', 'Zoek wat je noteerde op in het systeem', 'Schrijf op wat daar ontbreekt en welke kant het cijfer op wijkt'],
           why: 'Eerst uitleg, dan kijken, dan opzoeken. De richting weet je pas als je hebt opgezocht.',
         },
         {
-          q: 'Koppel elke vondst aan wat die met het cijfer doet.',
+          q: 'Je maakt cijfers over klussen en stilstand en vindt drie soorten fouten in de gegevens. Koppel elke fout aan wat die met het cijfer doet.',
           kind: 'match',
           pairs: [
             ['Een klus staat twee keer in het systeem', 'Het aantal klussen is te hoog'],
@@ -271,7 +271,7 @@ export default {
           why: 'Dubbel telt op, gemist haalt weg, en schatten gaat beide kanten op.',
         },
         {
-          q: 'Waarmee kun je vinden wat niet in het systeem staat? Kies alle juiste antwoorden.',
+          q: 'Je vermoedt dat niet alle storingen en klussen in het onderhoudssysteem staan. Waarmee kun je vinden wat erin ontbreekt? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Meekijken op de werkplek', 'Het logboek van de storingsdienst', 'Een grafiek van het systeem over een jaar', 'De papieren werkbonnen van een dag', 'Een uitdraai uit hetzelfde systeem'],
           answers: ['Meekijken op de werkplek', 'Het logboek van de storingsdienst', 'De papieren werkbonnen van een dag'],
@@ -421,7 +421,7 @@ export default {
           why: 'Die zin zegt wat mist en welke kant het op wijkt. De andere drie zeggen niet hoe je het cijfer moet lezen.',
         },
         {
-          q: 'Een engineer levert maten van een onderdeel, en jullie beslissen op een krappe marge. Welke vraag stel je hem?',
+          q: 'Een engineer neemt de maten van een onderdeel op. De marge is krap, want één maat ligt vlak bij de grens van afkeuren, en bij elke meting zit een kleine fout. Welke vraag stel je hem?',
           options: ['Kun je de maten nog eens nemen tot ze binnen de marge vallen?', 'Is de meetfout klein genoeg om bij die marge goed van fout te scheiden?', 'Kunnen we de marge wat ruimer zetten, zodat de maten die je nu hebt erin passen?', 'Weet je zeker dat de operator de maten van dit onderdeel wel goed heeft genomen?'],
           answer: 'Is de meetfout klein genoeg om bij die marge goed van fout te scheiden?',
           why: 'Dat legt de fout naast het besluit. Opnieuw meten tot het past, de marge oprekken of iemand verdenken helpt niet.',
@@ -435,14 +435,14 @@ export default {
       ],
       practice: [
         {
-          q: 'De grens is 90. Hieronder staat steeds waar de echte waarde van een cijfer kan liggen. Bij welke doet de fout ertoe? Kies alle juiste antwoorden.',
+          q: 'Een cijfer mag niet onder de 90 komen, anders moet er iets gebeuren. Door meetfouten weet je alleen tussen welke waarden het echte cijfer ligt. Bij welke uitkomsten maakt die fout uit voor het besluit? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['67 tot 73', '85 tot 91', '89 tot 95', '94 tot 100', '88 tot 94'],
           answers: ['85 tot 91', '89 tot 95', '88 tot 94'],
           why: 'In die drie ligt de grens van 90 binnen wat mogelijk is. De andere liggen er in hun geheel onder of boven.',
         },
         {
-          q: 'Koppel elke toestand aan de keuze die erbij past.',
+          q: 'Een cijfer waar een team op stuurt blijkt niet helemaal te kloppen. Wat je met het cijfer doet, hangt af van hoe erg dat is. Koppel elke toestand aan de juiste keuze.',
           kind: 'match',
           pairs: [
             ['De afwijking verandert het besluit niet', 'Gebruiken'],
@@ -590,7 +590,7 @@ export default {
           why: 'Het verschil vertelt dat de omschrijving ruimte laat. Een gemiddelde verstopt dat, en het volgende verschil komt terug.',
         },
         {
-          q: 'Na een wissel van auditor springen de scores van de afdelingen tegelijk een punt omhoog. Welke lezing is het voorzichtigst?',
+          q: 'Sinds kort geeft een andere auditor de netheidsscores van de werkplekken. Meteen liggen de scores van alle afdelingen een punt hoger. Welke uitleg is het voorzichtigst?',
           options: ['De nieuwe auditor scoort mogelijk ruimer, dus vergelijk niet zomaar', 'De afdelingen hebben tegelijk opgeruimd, dus dat mag gevierd worden', 'De oude auditor was te streng, dus tel bij zijn scores een punt op', 'De sprong is toeval en zal volgende maand vanzelf weer verdwijnen'],
           answer: 'De nieuwe auditor scoort mogelijk ruimer, dus vergelijk niet zomaar',
           why: 'Een sprong bij de hele groep tegelijk past bij een andere beoordelaar. Zeker weet je het pas als beide dezelfde plekken scoren.',

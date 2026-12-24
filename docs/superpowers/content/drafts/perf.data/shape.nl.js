@@ -74,7 +74,7 @@ export default {
       said: 'Wat je hoort bij de klant: “Gemiddeld doen we er 20 dagen over.”',
       recall: [
         {
-          q: 'Op een bord staat alleen “gemiddelde doorlooptijd 12 dagen”. Wat kun je met zekerheid niet uit dat ene getal halen?',
+          q: 'Op een bord staat alleen “gemiddelde doorlooptijd 12 dagen”, gemeten van bestelling tot levering. Welk van deze dingen kun je niet uit dat ene getal halen?',
           options: [
             'Dat de doorlooptijd in dagen is geteld en niet in uren',
             'Hoe lang de orders samen gemiddeld hebben geduurd',
@@ -123,7 +123,7 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Koppel elke beschrijving aan de vorm die erbij past.',
+          q: 'Je zet voor een soort werk op een rij hoe lang elke klus duurde. Koppel elke beschrijving van die tijden aan de naam van de vorm.',
           pairs: [
             ['Vrijwel alle gevallen liggen vlak bij elkaar', 'Dicht bijeen'],
             ['De meeste zijn kort, een paar zijn heel lang', 'Lange staart'],
@@ -266,7 +266,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Je schrijft een weekregel over levertijden. Wat zet je erbij? Kies alle juiste antwoorden.',
+          q: 'Je stuurt elke week één regel aan je manager: welk percentage van de orders op tijd is geleverd. Wat zet je erbij, zodat hij niet te snel tevreden is? Kies alle juiste antwoorden.',
           options: [
             'Hoeveel orders achter het percentage zitten',
             'Of open orders al over de beloofde tijd zijn',
@@ -412,7 +412,7 @@ export default {
       said: 'Wat je hoort bij de klant: “Het percentage is gezakt, dus de ploeg doet het slechter.”',
       recall: [
         {
-          q: 'Beide soorten werk verbeterden, maar het totaal daalde. Wat is de meest waarschijnlijke verklaring om na te kijken?',
+          q: 'Een ploeg doet makkelijke en moeilijke klussen. Bij allebei ging het percentage op tijd omhoog, maar het percentage over alle klussen samen ging omlaag. Wat is de meest waarschijnlijke verklaring om na te kijken?',
           options: [
             'Het aandeel van het moeilijke werk is flink toegenomen',
             'De beide soorten zijn stiekem allebei slechter geworden',
@@ -424,7 +424,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een manager wijst op een gedaald totaalpercentage. Wat vraag je op? Kies alle juiste antwoorden.',
+          q: 'Een manager zegt: “Van al onze klussen samen was een kleiner deel op tijd dan vorige maand.” Er zijn verschillende soorten werk. Wat vraag je op om dat te begrijpen? Kies alle juiste antwoorden.',
           options: [
             'Het percentage per soort werk in beide periodes',
             'Het aantal gevallen per soort werk in beide periodes',
@@ -447,7 +447,7 @@ export default {
           why: 'Ploeg A heeft vijf keer zoveel klussen en weegt dus zwaarder. Het gemiddelde van 90 en 50 doet alsof ze even groot zijn.',
         },
         {
-          q: 'Twee ploegen hebben elk een 90e percentiel van hun doorlooptijd. Hoe krijg je er één voor beide ploegen samen?',
+          q: 'Elke ploeg weet binnen hoeveel dagen 90 procent van haar klussen klaar is. Die grens heet het 90e percentiel. Hoe bereken je die grens voor twee ploegen samen?',
           options: [
             'Je neemt het gemiddelde van de twee percentielen',
             'Je telt de ploeg met de meeste klussen zwaarder mee',
@@ -459,7 +459,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke situatie aan wat je doet om het eerlijk te tonen.',
+          q: 'Je wilt cijfers over twee soorten werk of twee ploegen eerlijk op het bord zetten. Koppel elk geval aan wat je dan doet.',
           pairs: [
             ['Het totaal daalt terwijl beide soorten stijgen', 'De mix per soort laten zien'],
             ['Twee percentages van ongelijk grote groepen', 'De aantallen optellen en dan delen'],
@@ -471,7 +471,7 @@ export default {
       practice: [
         {
           kind: 'best',
-          q: 'De directie vraagt één cijfer voor op tijd, maar de mix verschuift elke maand. Wat is het beste voorstel?',
+          q: 'De directie vraagt één cijfer: welk deel van alle klussen was op tijd. Het aandeel makkelijke en moeilijke klussen verschuift elke maand. Wat is het beste voorstel?',
           options: [
             'Het totaal los, omdat de directie daar om vraagt',
             'Het totaal met de groepen en de aantallen ernaast',
@@ -635,7 +635,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Na een wissel van samenvatting wil je een eerlijk bord. Wat hoort erop? Kies alle juiste antwoorden.',
+          q: 'Op het bord stond steeds de gemiddelde levertijd. Vanaf deze maand staat er de mediaan, de middelste waarde. Wat zet je erbij, zodat het eerlijk blijft? Kies alle juiste antwoorden.',
           options: [
             'Het gemiddelde en de mediaan naast elkaar voor een tijd',
             'Een markering bij de maand waarin is gewisseld',
@@ -651,7 +651,7 @@ export default {
           why: 'Beide samenvattingen, de markering en de reden laten zien waar de sprong vandaan komt. Zonder de oude maanden, of met één samenvatting, ziet niemand dat.',
         },
         {
-          q: 'Je denkt dat een manager de wissel bewust koos om beter te lijken. Met wie bespreek je dat?',
+          q: 'Een manager van de klant liet op het bord het gemiddelde vervangen door de mediaan, waardoor zijn levertijd korter lijkt. Je vermoedt dat hij dat bewust deed. Met wie bespreek je dat?',
           options: [
             'Met niemand; je laat het bord zoals het nu is',
             'Met de ploeg van de manager, om steun te verzamelen',
@@ -671,7 +671,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'De directeur wil alleen het nieuwe, mooiere getal tonen. Wat is het beste voorstel?',
+          q: 'Sinds juli wordt de levertijd anders berekend en daardoor lijkt die korter. De directeur wil voortaan alleen het nieuwe getal tonen. Wat is het beste voorstel?',
           options: [
             '“Zet drie maanden het oude ernaast, met de reden erbij.”',
             '“Goed, het nieuwe getal is duidelijk genoeg, meer is niet nodig.”',
