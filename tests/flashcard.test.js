@@ -39,6 +39,23 @@ test('flipTo in the deck: the whole card turns, and is unmarked at the end; a ca
   assert.ok(!a.card.classList.contains('card-turn-in'));
   assert.ok(!a.host.children[0].classList.contains('fc-in'), 'the face does not turn once more on its own');
 });
+test('flipTo in the deck: a turn ends how the card came up, a second turn keeps its marks, a card under the finger is not marked', async () => {
+  setReduce(false);
+  const mk = (cls) => { const host = h('div', { class: 'fc' }, h('div', { class: 'fc-face' })); return { host, card: h('div', { class: `reel-card ${cls}` }, host) }; };
+  const a = mk('card-rise deck-back'); const b = mk('');
+  flipTo(a.host, h('div', { class: 'fc-face' }), { confirm: false });
+  flipTo(b.host, h('div', { class: 'fc-face' }), { confirm: false });
+  await sleep(40);
+  assert.ok(!a.card.classList.contains('card-rise') && !a.card.classList.contains('deck-back'), 'they would win from the turn, or play again after it');
+  b.card.classList.remove('card-turn-out'); b.card.classList.add('deck-drag'); // the pager takes the card over
+  await sleep(FLIP_MS + 40); // the back is in: turned again at once
+  assert.ok(!b.card.classList.contains('card-turn-in'));
+  flipTo(a.host, h('div', { class: 'fc-face' }), { confirm: false });
+  await sleep(FLIP_MS - 40);
+  assert.ok(a.card.classList.contains('card-turn-out'), 'the end of the first turn leaves the second alone');
+  await sleep(2 * FLIP_MS + 80);
+  assert.ok(!/card-turn/.test(a.card.getAttribute('class') || a.card.className));
+});
 test('flipTo, reduced motion: the back is there at once with the fade, and no timer was set', () => {
   setReduce(true);
   const real = globalThis.setTimeout; let timers = 0; globalThis.setTimeout = (...a) => { timers += 1; return real(...a); };

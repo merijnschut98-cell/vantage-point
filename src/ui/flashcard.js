@@ -9,6 +9,7 @@ export const CONFIRM_MS = 150;
 export const FLIP_MS = 300; // half a turn: the front goes out, then the back comes in
 
 let titleSeq = 0;
+const turns = new WeakMap(); // deck card -> its latest turn: an older turn's timers leave the marks of a newer one alone
 
 const later = (fn, ms) => {
   const id = setTimeout(fn, ms);
@@ -42,14 +43,20 @@ export function flipTo(host, back, { confirm = true, onShown = null } = {}) {
   const front = host.children[0];
   // In the deck the whole card turns, not only what is on it. Once it has left the top it turns no more.
   const card = typeof host.closest === 'function' ? host.closest('.reel-card') : null;
+  const me = {};
   const mark = (cls) => {
-    if (!card) return;
+    if (!card || turns.get(card) !== me) return;
     card.classList.remove('card-turn-out');
     card.classList.remove('card-turn-in');
-    if (cls && !card.classList.contains('card-off')) card.classList.add(cls);
+    if (!cls || card.classList.contains('card-off') || card.classList.contains('deck-drag')) return; // gone, or under his finger
+    // how it came up is over: that animation would win from the turn, or start again after it
+    card.classList.remove('card-rise');
+    card.classList.remove('deck-back');
+    card.classList.add(cls);
   };
   later(() => {
     if (front) front.classList.add('fc-out');
+    if (card) turns.set(card, me);
     mark('card-turn-out');
     later(() => {
       finish('fc-in');
