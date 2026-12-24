@@ -19,8 +19,8 @@ import { runExplain, runExplainBack } from '../core/coursecoach.js';
 import { figureFrame } from './figure.js';
 import { filmStep, filmButton, closeFilms } from './film.js';
 import { partFinish } from './partfinish.js';
-import { reelOn, reelCards, firstCardOf, gated } from '../core/reel.js';
-import { reelPager } from './reelpager.js';
+import { reelOn, reelCards, firstCardOf, gated, CARD_ROOM, roomClass } from '../core/reel.js';
+import { reelPager, roomHeader, showPanel } from './reelpager.js';
 import { levelUpStep, noteLevelUp } from './levelup.js';
 import { trailModel, lessonTrail } from './lessontrail.js';
 import { sceneFor, FALLBACK_SCENE } from '../core/scenes.js';
@@ -82,11 +82,13 @@ export function whyBlock(t, part, k) {
   const more = Array.isArray(part.whyMore) ? part.whyMore[k] : null;
   const id = `why-more-${part.id}-${k}`;
   const panel = h('div', { class: 'why-more', id, hidden: true }, paraNodes(text), more ? paraNodes(more) : null);
-  const btn = h('button', { type: 'button', class: 'why-btn', 'aria-expanded': 'false', 'aria-controls': id }, t('whyLabel'), ' ', ico('chevron-down'));
+  const [word, ...rest] = t('whyLabel').split(' '); // the bottom row of a card (CARD_ROOM B) shows the first word only
+  const btn = h('button', { type: 'button', class: 'why-btn', 'aria-expanded': 'false', 'aria-controls': id }, word, h('span', { class: 'why-rest' }, ` ${rest.join(' ')}`), ' ', ico('chevron-down'));
   btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') !== 'true';
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     panel.hidden = !open;
+    if (open && roomClass()) showPanel(panel);
   });
   return h('div', { class: 'why' }, btn, panel);
 }
@@ -114,6 +116,7 @@ export function helpBlock(app, lesson, part, k, { terms = [], extra = null } = {
     const open = btn.getAttribute('aria-expanded') !== 'true';
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     panel.hidden = !open;
+    if (open && roomClass()) showPanel(panel);
     if (!hasUnclear(app.state, key)) app.setState(markUnclear(app.state, key, !!simpler, Date.now()));
   });
   return h('div', { class: 'help' }, btn, panel, extra);
@@ -194,11 +197,10 @@ export function renderLesson(app, params, root) {
   let voiceLive = null; // the voice part on screen: its microphone and recording go when the screen changes
   let reelStop = null; // the lesson reel's pager and listeners
   let closeAct = null; // what the header cross does: on a reel card it returns to the trail, else it leaves
-  root.append(
-    h('header', { class: 'top round-top' },
-      h('button', { class: 'icon-btn', 'aria-label': t('close'), onclick: () => (closeAct ? closeAct() : exit()) }, ico('x')),
-      title, h('div', {})),
-    main);
+  const header = h('header', { class: 'top round-top' },
+    h('button', { class: 'icon-btn', 'aria-label': t('close'), onclick: () => (closeAct ? closeAct() : exit()) }, ico('x')),
+    title, h('div', {}));
+  root.append(header, main);
 
   const fail = () => {
     if (seq !== app.navSeq) return;
@@ -549,13 +551,18 @@ export function renderLesson(app, params, root) {
         first && filmHere && !filmAtEnd(lesson) ? filmButton(app, lesson.film, level, { video: true }) : null,
         prose('teach-text', it.text, terms),
         tail ? picturesOf(it.g) : null,
-        tail ? whyBlock(t, part, it.k) : null,
-        tail ? helpBlock(app, lesson, part, it.k, { terms }) : null,
+        ...(tail ? foldsOf(whyBlock(t, part, it.k), helpBlock(app, lesson, part, it.k, { terms })) : []),
         last && filmHere && filmAtEnd(lesson) ? filmLink(level) : null,
         ...(last && lastPart ? endExtras() : []),
       ];
     }
 
+
+    // The two folds under a block: under each other, or side by side in one row (CARD_ROOM).
+    const foldsOf = (...folds) => {
+      const list = folds.filter(Boolean);
+      return roomClass() && list.length ? [h('div', { class: 'folds' }, list)] : list;
+    };
 
     // The lesson's painting (deck): its own, else the module's, else the mountain; when all fail the image goes,
     // its box was never in the way of the text (alt is empty: decoration).
@@ -577,7 +584,7 @@ export function renderLesson(app, params, root) {
       if (reelStop) { reelStop(); reelStop = null; }
       closeFilms();
       if (voiceLive) { voiceLive.cleanup(); voiceLive = null; }
-      main.classList.remove('reel-on');
+      main.className = 'screen lesson';
       window.scrollTo(0, 0);
       const rec = lessonsNow()[lesson.id] || {};
       const pending = rec.passed ? seriesOf(rec, charted(lessonCards(lesson, { earlier: earlierOf(lesson, mod) }))).length : 0;
@@ -650,7 +657,12 @@ export function renderLesson(app, params, root) {
         return i == null || doneSet().has(partIds[i]) ? null : i;
       };
       // One line above the bar: where the lesson sits and how many micro lessons are done.
-      const placeLine = () => { const c = t('partLine', doneSet().size, parts.length); return placeText ? `${placeText} · ${c}` : c; };
+      // In the header (CARD_ROOM) a long topic name is cut short, the count never is.
+      const placeLine = () => {
+        const c = t('partLine', doneSet().size, parts.length);
+        if (!placeText) return [c];
+        return roomClass() ? [h('span', { class: 'place-name' }, placeText), h('span', { class: 'place-count' }, ` · ${c}`)] : [`${placeText} · ${c}`];
+      };
       let placeEl = null;
       const makeBar = (grewFrom = null) => partBar(t, parts, doneSet(), curPart(), (i) => pager.go(firstCardOf(cards, i)), { grewFrom, quietLabel: true });
       const refreshBar = () => {
@@ -660,7 +672,7 @@ export function renderLesson(app, params, root) {
         barDone = now;
         barEl.replaceWith(n);
         barEl = n;
-        if (placeEl) { placeEl.textContent = placeLine(); measure(); }
+        if (placeEl) { placeEl.replaceChildren(...placeLine()); measure(); }
       };
       // The deck's first read card: the lesson's painting on top, Ken peeking up over its bottom edge.
       const firstRead = cards.findIndex((c) => c.kind === 'teach' || c.kind === 'film');
@@ -869,6 +881,12 @@ export function renderLesson(app, params, root) {
           const wolf = guide(app.state, { mood: 'peek', size: 72, motion: 'peek-up' }); // never with flip (guide.js)
           if (wolf) peek = h('div', { class: 'deck-peek' }, wolf);
         }
+        // CARD_ROOM B: the folds' buttons go down to the bottom row, between the arrows; what they open stays in the text
+        if (CARD_ROOM === 'B' && c.kind === 'teach' && row) {
+          const folds = body.flat(Infinity).find((n) => n && n.classList && n.classList.contains('folds'));
+          const btns = folds ? ['.why-btn', '.help-btn'].map((sel) => folds.querySelector(sel)).filter(Boolean) : [];
+          if (btns.length) row.replaceChildren(...[...row.children].slice(0, -1), h('div', { class: 'row-folds' }, btns), nextBtns[i]);
+        }
         el.replaceChildren(...body.flat(Infinity).filter(Boolean), ...(peek ? [peek] : []), ...(row ? [row] : [])); // picturesOf gives lists
         if (strips[i]) attachStrip(i);
       }
@@ -907,19 +925,20 @@ export function renderLesson(app, params, root) {
       function measure() {
         if (!pager || typeof pager.el.getBoundingClientRect !== 'function' || !main.style || typeof main.style.setProperty !== 'function') return;
         const top = pager.el.getBoundingClientRect().top + (window.scrollY || 0);
-        main.style.setProperty('--reel-offset', `${Math.round(top + 16)}px`);
+        main.style.setProperty('--reel-offset', `${Math.round(top + (roomClass() ? 0 : 16))}px`);
       }
-      main.classList.add('reel-on');
+      main.className = `screen lesson reel-on ${roomClass()}`.trim();
       window.scrollTo(0, 0);
       placeEl = h('p', { class: 'lesson-place reel-place muted small' }, placeLine());
-      main.replaceChildren(placeEl, barEl, reelEl);
+      const headBack = roomClass() ? roomHeader(header, title, [placeEl, barEl]) : null;
+      main.replaceChildren(...(headBack ? [] : [placeEl, barEl]), reelEl);
       measure();
       // Begin or Verder came from the trail, which is gone: focus goes to the start card, card 0 too (going to the
       // card the pager is on enters nothing), and only now that it is in the page.
       if (typeof els[start].focus === 'function') els[start].focus({ preventScroll: true });
       const canListen = typeof window.addEventListener === 'function';
       if (canListen) window.addEventListener('resize', measure);
-      reelStop = () => { pager.destroy(); if (canListen) window.removeEventListener('resize', measure); };
+      reelStop = () => { pager.destroy(); if (headBack) headBack(); if (canListen) window.removeEventListener('resize', measure); };
     }
 
     // A part's questions are answered: record it, then the finish moment, or the lesson's done card after the last.

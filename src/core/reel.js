@@ -5,6 +5,12 @@ import { metaOf } from '../content/courses/index.js';
 // The rule: a module whose lessons are split into micro lessons shows them as a deck of cards; a lesson
 // without parts keeps the step-by-step flow. This list is the one place to switch a module off again.
 export const DECK_OFF = [];
+// How much room the text of a card gets (Merijn chooses, 24 Dec): 'now' is the look of v798, 'A' has the title, the
+// place and the progress line together in the header, smaller spacing and the two folds in one row, 'B' is A with those
+// folds in the card's bottom row between the arrows. This constant is the one place to switch.
+export const CARD_ROOM = 'A';
+export const roomClass = (room = CARD_ROOM) => ({ A: 'room', B: 'room room-b' })[room] || '';
+
 export const reelOn = (moduleId) => !DECK_OFF.includes(moduleId) && !!(metaOf(moduleId) || {}).parts;
 
 const wordCount = (s) => (s.match(/\S+/g) || []).length;

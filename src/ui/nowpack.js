@@ -3,6 +3,7 @@
 import { h, rowCard } from './dom.js';
 import { ico } from './icons.js';
 import { reelPager } from './reelpager.js';
+import { roomClass } from '../core/reel.js';
 import { swipeSeen, markSwipeSeen } from './guide.js';
 import { helpBlock } from './lesson.js';
 import { MODULES, isComing } from '../content/courses/index.js';
@@ -102,7 +103,7 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
   }
 
   function deck(packs, pack, items, at) {
-    main.className = 'screen lesson reel-on now-screen';
+    main.className = `screen lesson reel-on now-screen ${roomClass()}`.trim();
     main.setAttribute('data-step', '1'); // back goes to the list first
     // The pager of the lesson cards, with their one-time hint of the swipe.
     pager = reelPager(app, {
@@ -113,7 +114,7 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
     pager.go(at, { instant: true });
     main.append(h('p', { class: 'now-age muted small' }, ageLine(app, pack)), ...[oldLine(app, packs, pack)].filter(Boolean), pager.el);
     if (typeof pager.el.getBoundingClientRect === 'function' && main.style && typeof main.style.setProperty === 'function') {
-      main.style.setProperty('--reel-offset', `${Math.round(pager.el.getBoundingClientRect().top + (window.scrollY || 0) + 16)}px`);
+      main.style.setProperty('--reel-offset', `${Math.round(pager.el.getBoundingClientRect().top + (window.scrollY || 0) + (roomClass() ? 0 : 16))}px`);
     }
   }
 

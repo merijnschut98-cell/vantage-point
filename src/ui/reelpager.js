@@ -50,6 +50,26 @@ function typing(doc, e) {
 // Restart a CSS animation class: off, a reflow, on again.
 const restart = (c, cls) => { c.classList.remove(cls); void c.offsetWidth; c.classList.add(cls); };
 
+// The roomy card (CARD_ROOM): the lines about where he is go into the header, under the title. Returns the way back.
+export function roomHeader(header, title, nodes) {
+  const box = h('div', { class: 'round-head' });
+  title.replaceWith(box);
+  box.append(title, ...nodes);
+  header.classList.add('room-top');
+  return () => { header.classList.remove('room-top'); box.replaceWith(title); };
+}
+
+// How far a card scrolls to show a panel that just opened (p) above its bottom row: all of it, or its top when it is
+// taller than the card. Both { top, bottom } in screen pixels.
+export const panelScroll = (p, view) => (p.bottom <= view.bottom ? 0 : Math.max(0, Math.min(p.bottom - view.bottom, p.top - view.top)));
+export function showPanel(panel) {
+  const card = typeof panel.closest === 'function' ? panel.closest('.reel-card') : null;
+  if (!card || typeof card.getBoundingClientRect !== 'function') return;
+  const row = card.querySelector('.reel-row');
+  const by = panelScroll(panel.getBoundingClientRect(), { top: card.getBoundingClientRect().top + 8, bottom: (row ? row.getBoundingClientRect().top : card.getBoundingClientRect().bottom) - 8 });
+  if (by) card.scrollTop += by;
+}
+
 export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip, surface = null, tip = null } = {}) {
   const t = app.t;
   const reduced = reducedMotion();
