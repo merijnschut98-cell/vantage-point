@@ -1994,9 +1994,9 @@ export default {
             'De afspraken met de sponsor over wat een sessie moet opleveren',
             'Het onderzoek van Edmondson naar hoe veilig mensen zich in een team voelen',
             'De verdeling van een sessie in begeleider, eigenaar en schrijver',
-            'De lijst van een beroepsvereniging met wat een begeleider moet kunnen',
+            'De lijst van een beroepsvereniging met wat je moet kunnen',
           ],
-          answer: 'De lijst van een beroepsvereniging met wat een begeleider moet kunnen',
+          answer: 'De lijst van een beroepsvereniging met wat je moet kunnen',
           why: 'De IAF, de beroepsvereniging van begeleiders, beschrijft zes gebieden waarin een begeleider goed moet zijn. Daarmee kun je jezelf langslopen. De afspraken met de sponsor zeggen of één sessie is gelukt, niet waar jij beter in kunt worden.',
         },
         {
@@ -2964,12 +2964,12 @@ export default {
         {
           q: 'Je nodigt 20 medewerkers uit om mee te denken over een nieuw rooster. De directie leest wat eruit komt en neemt daarna zelf het besluit. Wat schrijf je daarover in de uitnodiging?',
           options: [
-            'Dat zij advies geven, en dat de directie daarna de knoop doorhakt',
+            'Dat zij adviseren en dat de directie daarna beslist',
             'Dat zij samen beslissen, zodat ze zich serieus genomen voelen',
             'Dat het onderwerp het rooster is, en dat er een agenda volgt',
             'Dat zij worden bijgepraat, zodat de directie niets hoeft te beloven',
           ],
-          answer: 'Dat zij advies geven, en dat de directie daarna de knoop doorhakt',
+          answer: 'Dat zij adviseren en dat de directie daarna beslist',
           why: 'Wie weet dat hij advies geeft, is niet boos als de directie iets anders kiest. Beloof je dat de groep beslist, dan voelen mensen zich later bedrogen. Noem je het bijpraten, dan denkt niemand mee. Dit heet het mandaat van de sessie.',
         },
         {
@@ -3480,11 +3480,11 @@ export default {
           q: 'Je sprak twaalf collega’s over hun werk. Nu laat je de hele groep in een uur zien wat je hoorde. Een manager wil de drie grootste problemen meteen oplossen. Wat doe je?',
           options: [
             'Meegaan in het voorstel, want de groep is nu toch bij elkaar',
-            'Zijn idee opschrijven, en eerst vragen wat de groep herkent en mist',
+            'Zijn idee opschrijven en eerst vragen wat de groep herkent',
             'De manager vragen zijn voorstel op papier naar de sponsor te sturen',
             'De groep laten stemmen over welk probleem als eerste aan de beurt is',
           ],
-          answer: 'Zijn idee opschrijven, en eerst vragen wat de groep herkent en mist',
+          answer: 'Zijn idee opschrijven en eerst vragen wat de groep herkent',
           why: 'Twaalf gesprekken geven een beeld, maar misschien heb je iets verkeerd begrepen. Klopt het niet, dan los je iets op wat er niet is. Stemmen is ook al kiezen. Zo’n bijeenkomst heet een terugkoppelsessie. Met oplossingen begin je pas daarna.',
         },
         {
@@ -3860,9 +3860,9 @@ export default {
             'Hoeveel geld de verbetering aan het eind van de week moet besparen',
             'Wie de week gaat begeleiden en of die persoon dan tijd heeft',
             'In welke ruimte het team werkt en hoe de dagen eruitzien',
-            'Wie de mensen vrijgeeft, en wie daarna de losse punten afmaakt',
+            'Wie mensen vrijgeeft, en wie de losse punten afmaakt',
           ],
-          answer: 'Wie de mensen vrijgeeft, en wie daarna de losse punten afmaakt',
+          answer: 'Wie mensen vrijgeeft, en wie de losse punten afmaakt',
           why: 'Na een week is er altijd iets niet af. Zonder iemand die dat overneemt, werkt de lijn binnen een maand weer op de oude manier. En geeft niemand de mensen vrij, dan lopen ze halverwege weg. Een doel, begeleider en zaal regel je daarna.',
         },
       ],
