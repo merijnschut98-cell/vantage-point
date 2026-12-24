@@ -686,10 +686,10 @@ export default {
             text: 'Je vroeg de sponsor net of het geld voor fase twee er is. Dit zegt ze.',
             lines: [
               'Goede vraag. We zitten in een drukke periode, dus daar wil ik nu niet op vooruitlopen.',
-              'Kijk, tot de zomer loopt het gewoon door. Wat daarna komt, ligt bij het bestuur.',
+              'Kijk, de eerste twee flats kunnen we betalen. De rest ligt bij het bestuur.',
             ],
             earFirst: true,
-            after: 'De eerste zin klonk als een antwoord, maar er zat er geen in. De tweede was half: tot de zomer loopt het door. Open bleef wat er daarna komt, en wanneer het bestuur dat beslist.',
+            after: 'De eerste zin klonk als een antwoord, maar er zat er geen in. De tweede was half: voor twee flats is er geld. Open bleef hoe het met de rest gaat, en wanneer het bestuur dat beslist.',
             seconds: 45,
             measure: ['pauses', 'pace'],
             check: ['oneOpen', 'thenQuiet'],

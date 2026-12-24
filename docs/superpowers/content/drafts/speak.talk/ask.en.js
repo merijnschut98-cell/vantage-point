@@ -686,10 +686,10 @@ export default {
             text: 'You have just asked the sponsor whether the money for phase two is there. This is what she says.',
             lines: [
               'Good question. We’re in a busy spell, so I don’t want to get ahead of that now.',
-              'Look, it just runs on until the summer. What comes after that sits with the board.',
+              'Look, we can pay for the first two blocks of flats. The rest is up to the board.',
             ],
             earFirst: true,
-            after: 'The first line sounded like an answer, but there was none in it. The second was half: it runs on until the summer. Still open: what comes after that, and when the board decides.',
+            after: 'The first line sounded like an answer, but there was none in it. The second was half: there is money for two blocks. Still open: what happens to the rest, and when the board decides.',
             seconds: 45,
             measure: ['pauses', 'pace'],
             check: ['oneOpen', 'thenQuiet'],

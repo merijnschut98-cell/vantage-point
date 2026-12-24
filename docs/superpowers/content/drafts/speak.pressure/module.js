@@ -71,7 +71,7 @@ export default {
         en: 'Some objections are simply right. At Advanced you choose which point you grant and which you answer. After that you come back to what you think.',
       },
       4: {
-        nl: 'Je bent het oneens met iemand die hoger zit dan jij. Op Expert bepaal je vooraf wat je van gedachten zou doen veranderen, en je laat de ander zijn gezicht houden. Een bevinding die waar is, geef je niet weg.',
+        nl: 'Je bent het oneens met iemand die hoger zit dan jij. Op Expert bepaal je vooraf waardoor je van gedachten zou veranderen, en je laat de ander zijn gezicht houden. Een bevinding die waar is, geef je niet weg.',
         en: 'You disagree with someone who ranks above you. At Expert you decide beforehand what would change your mind, and you let the other person save face. A finding that is true, you don’t give away.',
       },
     },
