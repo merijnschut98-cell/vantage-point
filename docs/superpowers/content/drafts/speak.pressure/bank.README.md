@@ -71,4 +71,4 @@ By script outside the repo, against the lessons on this branch and the reviewed 
 - Four items are about the hockey team (b3, b20, b23, b32), one in ten, as he asked.
 - In several items most wrong options are moves from the same lesson at the wrong moment (b6, b7, b13, b18, b25).
 - b10 and b16: the wording does not give the order or the pairs away. The four questions of b16 have the same subject.
-- Not reviewed yet, and nobody has answered it blind.
+- Reviewed and answered blind on 24 December: `../../reviews/speak-pressure-bank-review.md`.
