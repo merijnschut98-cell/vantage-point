@@ -188,7 +188,7 @@ export default {
       topic: 'people',
       level: 2,
       source: { lesson: 'pm.intake.start', quote: 'Schrijf tijden en aantallen op, niet alleen indrukken' },
-      q: 'Je hebt twee dagen aan de lijn gestaan en een operator zag 40 meter lopen voor een stuk gereedschap. Wat noteer je?',
+      q: 'Je hebt twee dagen aan de lijn gestaan en een operator 40 meter zien lopen voor een stuk gereedschap. Wat noteer je?',
       options: ['Het aantal keren en de tijd die het kost, naast je indruk', 'Een eerste lijst met oplossingen voor de ploegleider', 'De namen van de operators die gereedschap kwijtraken', 'Wat de operators vertellen over de planning, zo letterlijk mogelijk'],
       answer: 'Het aantal keren en de tijd die het kost, naast je indruk',
       why: 'Wat je op de vloer ziet verslaat elk rapport, maar alleen als je tijden en aantallen opschrijft. Een indruk zonder getal laat zich niet vergelijken met de nulmeting.',
