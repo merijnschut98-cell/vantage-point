@@ -31,3 +31,24 @@ Kinds: 1 two places differ; 2 a sum that does not add up; 3 an explanation that 
 | bank b15 | Option: "The time constant of the loop halves, so the controller reacts too slowly" | Explanation spoke of "a slower time constant" | 3 | Done, nl and en: a loop whose time constant halves reacts faster, not slower |
 | **eng.fluids** | | | | |
 | steam, recall 4 against bank b32 | Steam at 3 bar(g) condenses at about 144 °C | "about 143 °C" | 1 | Done, nl and en: 144 °C in both |
+
+## Review (24 December)
+
+**Repairs:** all 15 are correct. Sums redone, one right answer each, nl says what en says, no other place in the content still gives the old value.
+
+Sources opened this session, 24 December:
+- Saturated steam at 4 bar absolute is 143.6 °C (3 bar gauge, so 144 °C): https://en.wikiversity.org/wiki/Thermodynamics/Tables/Saturated_Steam_-_Properties_v.s._Pressure_-_Bar
+- HSS 20 to 30 m/min in steel, so about 30 is the top of that range: https://aimsindustrial.com.au/blogs/product-guides/carbide-vs-hss-end-mill (search result)
+- Polycarbonate dried to about 0.02 percent moisture: https://solutions.covestro.com/-/media/covestro/solution-center/brochures/pdf/cov-206_processing-information-for-automotive-lens.pdf (search result)
+
+The compressed air sum was recalculated (5.5 litres per cycle). Its 0.11 kWh per m³ was not changed and not checked against a source.
+
+**Dutch read in full:** eng.power, eng.machining, eng.moulding, eng.safety, eng.fluids, lessons and banks. The English was read next to it for the first part of eng.power and elsewhere at doubtful places only, so a fluent Dutch sentence that says something else than the English can still be there.
+
+| Place | Was | Now |
+|---|---|---|
+| banks/eng.machining.nl, drill item | "dwaalt af de lange boor" | "dwaalt de lange boor af" |
+| banks/eng.safety.nl, 5 whys item | "de wielblok", "de blok" | "het wielblok", "het blok" |
+| banks/eng.fluids.nl, 90 °C water item | "een heetere bron" | "een hetere bron" |
+
+No sentence was found that changes the meaning.
