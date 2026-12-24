@@ -1083,7 +1083,7 @@ export default {
           why: 'Hetere vloeistof heeft een hogere dampspanning, en die gaat er bij NPSHa af.',
         },
         {
-          q: 'Je controleert of een pomp onder een open tank gaat caviteren (dampbellen vormen). Welke voorwaarde moet gelden?',
+          q: 'Een pomp staat onder een open tank. Je wilt zeker weten dat hij niet gaat caviteren (dampbellen vormen). Welke voorwaarde moet dan gelden?',
           options: ['De dampspanning van de vloeistof moet boven de druk bij de pompinlaat blijven', 'NPSHa boven NPSHr, met marge', 'NPSHr moet boven NPSHa blijven', 'De zuigleiding moet zo nauw mogelijk zijn, zodat de vloeistof sneller binnenkomt'],
           answer: 'NPSHa boven NPSHr, met marge',
           why: 'De installatie moet meer zuigmarge bieden dan de pomp bij dat debiet nodig heeft, en NPSHr zit al op 3% verlies aan opvoerhoogte.',
@@ -1267,7 +1267,7 @@ export default {
         {
           q: 'Je wilt het energieverbruik van een pompsysteem omlaag brengen. Zet de stappen in de gebruikelijke volgorde.',
           kind: 'order',
-          items: ['Uitzetten wat niet hoeft te draaien, zoals open bypassleidingen', 'In wat blijft draaien de weerstand weghalen: kleppen open, filters schoon', 'De pomp passend maken voor die lagere weerstand: kleiner of afgedraaid', 'Wat daarna nog wisselt in de vraag volgen met toerenregeling', 'De pomp die je overhoudt reviseren om zijn rendement te herstellen'],
+          items: ['Uitzetten wat niet hoeft te draaien, zoals open bypassleidingen', 'In wat blijft draaien de weerstand weghalen: kleppen open, filters schoon', 'De pomp passend maken voor die lagere weerstand: kleiner of afgedraaid', 'Wat daarna nog wisselt in de vraag volgen met toerenregeling', 'De geregelde pomp die overblijft reviseren om zijn rendement te herstellen'],
           why: 'Eerst voorkom je dat je energie verspilt, dan maak je wat blijft zuiniger. Een toerenregeling op een pomp die te groot is of door een dichte klep smoort, verbergt het probleem in plaats van het op te lossen.',
         },
         {
@@ -1727,7 +1727,7 @@ export default {
           q: 'Voor een warmtewisselaar rekent een engineer met het logaritmisch gemiddelde temperatuurverschil (LMTD). Aan het ene eind is het verschil 40 °C, aan het andere 10 °C. Hoe verhoudt de LMTD zich tot het gewone gemiddelde, 25 °C?',
           options: ['Hoger dan 25 °C: het logaritmisch gemiddelde leunt naar het grote verschil', 'Lager dan 25 °C: het logaritmisch gemiddelde leunt naar het kleine verschil', 'Gelijk aan 25 °C: het logaritmisch gemiddelde is het gewone gemiddelde', 'Gelijk aan 10 °C: het logaritmisch gemiddelde volgt het kleinste verschil'],
           answer: 'Lager dan 25 °C: het logaritmisch gemiddelde leunt naar het kleine verschil',
-          why: 'De LMTD is hier zo’n 21,6 °C. Hij ligt onder het gewone gemiddelde van 25 °C, net als in het voorbeeld van de les (18,2 tegenover 20).',
+          why: 'De LMTD is hier zo’n 21,6 °C. Hij ligt onder het gewone gemiddelde van 25 °C, want het logaritmisch gemiddelde leunt naar het kleine verschil.',
         },
         {
           q: 'Welke veranderingen vergroten het benodigde oppervlak van een warmtewisselaar bij dezelfde warmtelast? Kies alles wat past.',
@@ -2073,8 +2073,8 @@ export default {
         {
           q: 'Bij een stoominstallatie zie je soms wolkjes damp die flashstoom zijn. Welke uitspraken over flashstoom kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['Flashstoom betekent dat een condenspot openstaat', 'Het ontstaat als heet condensaat naar een lagere druk zakt en deels kookt', 'Bij flashstoom zie je de eerste paar centimeter na de uitlaat niets', 'Flashstoom ontstaat bij stoom boven 20 bar', 'Een ontluchting op een condensaattank laat vaak wat zien'],
-          answers: ['Het ontstaat als heet condensaat naar een lagere druk zakt en deels kookt', 'Een ontluchting op een condensaattank laat vaak wat zien'],
+          options: ['Flashstoom betekent dat een condenspot openstaat', 'Het ontstaat als heet condensaat naar een lagere druk zakt en deels kookt', 'Bij flashstoom zie je de eerste paar centimeter na de uitlaat niets', 'Flashstoom ontstaat bij stoom boven 20 bar', 'Uit de ontluchting van een condensaattank komt er vaak wat van'],
+          answers: ['Het ontstaat als heet condensaat naar een lagere druk zakt en deels kookt', 'Uit de ontluchting van een condensaattank komt er vaak wat van'],
           why: 'Van 7 bar(g) naar de buitenlucht kookt zo’n 13% van het condensaat op. Experts zien het verschil aan de vorm: verse stoom uit een kapotte pot is eerst helder, flashstoom is meteen wit, lui en nat.',
         },
         {
@@ -2221,7 +2221,7 @@ export default {
         },
         {
           q: 'Een koeltoren kan water hooguit afkoelen tot de natteboltemperatuur, vandaag 21 °C. Volgens het ontwerp blijft hij daar 4 °C boven, maar hij levert water van 30 °C. Wat concludeer je?',
-          options: ['Normaal voor een koeltoren op een warme dag', 'De toren is prima, maar de indikkingsfactor is te hoog ingesteld', 'De waterbehandeling doseert veel te veel chemicaliën', 'Slechte toren: check vulling, ventilatoren en sproeiers'],
+          options: ['Normaal voor een koeltoren op een warme dag', 'De toren is prima, maar het water erin is veel te zout', 'De waterbehandeling doseert veel te veel chemicaliën', 'Slechte toren: check vulling, ventilatoren en sproeiers'],
           answer: 'Slechte toren: check vulling, ventilatoren en sproeiers',
           why: 'Een nadering van 9 °C tegen een ontwerp van 4 °C betekent dat de toren zijn werk niet doet: vervuilde vulling, een kapotte ventilator of slechte waterverdeling zijn typische oorzaken.',
         },

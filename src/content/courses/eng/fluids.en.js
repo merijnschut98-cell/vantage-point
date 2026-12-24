@@ -1083,7 +1083,7 @@ export default {
           why: 'Hotter liquid has a higher vapour pressure, which is subtracted in NPSHa.',
         },
         {
-          q: 'You check whether a pump below an open tank will cavitate (form vapour bubbles). Which condition must hold?',
+          q: 'A pump sits below an open tank. You want to be sure that it will not cavitate (form vapour bubbles). Which condition must then hold?',
           options: ['The vapour pressure of the liquid must stay above the pressure at the pump inlet', 'NPSHa above NPSHr, with a margin', 'NPSHr must stay above NPSHa', 'The suction pipe must be as narrow as possible so the liquid enters faster'],
           answer: 'NPSHa above NPSHr, with a margin',
           why: 'The installation must offer more suction head than the pump needs at that flow, and NPSHr already includes a 3% head loss.',
@@ -1267,7 +1267,7 @@ export default {
         {
           q: 'You want to bring down the energy use of a pump system. Put the steps in the usual order.',
           kind: 'order',
-          items: ['Switch off what does not need to run, such as open bypass lines', 'Take out resistance in what keeps running: valves open, strainers clean', 'Fit the pump to that lower resistance: smaller, or trim the impeller', 'Follow whatever still varies in demand with speed control', 'Refurbish the pump you are left with to restore its efficiency'],
+          items: ['Switch off what does not need to run, such as open bypass lines', 'Take out resistance in what keeps running: valves open, strainers clean', 'Fit the pump to that lower resistance: smaller, or trim the impeller', 'Follow whatever still varies in demand with speed control', 'Refurbish the speed-controlled pump that remains, to restore its efficiency'],
           why: 'First you stop wasting energy, then you make what remains more efficient. A speed drive on a pump that is oversized or throttled through a closed valve hides the problem instead of solving it.',
         },
         {
@@ -1727,7 +1727,7 @@ export default {
           q: 'For a heat exchanger an engineer works with the log mean temperature difference (LMTD). At one end the difference is 40 °C, at the other 10 °C. How does the LMTD compare with the simple average, 25 °C?',
           options: ['Higher than 25 °C: the log mean leans toward the large gap', 'Lower than 25 °C: the log mean leans toward the small gap', 'Equal to 25 °C: the log mean is the simple average', 'Equal to 10 °C: the log mean follows the smallest gap'],
           answer: 'Lower than 25 °C: the log mean leans toward the small gap',
-          why: 'The LMTD here is about 21.6 °C. It lies below the simple average of 25 °C, as in the lesson’s example of 18.2 against 20.',
+          why: 'The LMTD here is about 21.6 °C. It lies below the simple average of 25 °C, because the log mean leans toward the small difference.',
         },
         {
           q: 'Which changes increase the area a heat exchanger needs at the same heat duty? Choose all that apply.',
@@ -2073,8 +2073,8 @@ export default {
         {
           q: 'At a steam system you sometimes see puffs of vapour that are flash steam. Which statements about flash steam are right? Choose all that apply.',
           kind: 'all',
-          options: ['Flash steam means a steam trap is stuck open', 'It forms when hot condensate drops to a lower pressure and partly boils', 'With flash steam you see nothing for the first few centimetres', 'Flash steam forms with steam above 20 bar, not below', 'A vent on a condensate tank often shows some'],
-          answers: ['It forms when hot condensate drops to a lower pressure and partly boils', 'A vent on a condensate tank often shows some'],
+          options: ['Flash steam means a steam trap is stuck open', 'It forms when hot condensate drops to a lower pressure and partly boils', 'With flash steam you see nothing for the first few centimetres', 'Flash steam forms with steam above 20 bar, not below', 'Some often comes out of the vent of a condensate tank'],
+          answers: ['It forms when hot condensate drops to a lower pressure and partly boils', 'Some often comes out of the vent of a condensate tank'],
           why: 'From 7 bar(g) to the open air about 13% of the condensate boils off. Experts tell them apart by the look: live steam from a failed trap is clear at first, flash steam is white from the start, lazy and wet.',
         },
         {
@@ -2221,7 +2221,7 @@ export default {
         },
         {
           q: 'A cooling tower can cool water at best to the wet-bulb temperature, 21 °C today. By design it stays 4 °C above that, but it delivers water at 30 °C. What do you conclude?',
-          options: ['Normal for a cooling tower on a warm day', 'The tower is fine, but the cycles of concentration are set too high', 'The water treatment is dosing far too many chemicals', 'The tower performs badly: check fill, fans and spray'],
+          options: ['Normal for a cooling tower on a warm day', 'The tower is fine, but its water has become far too salty', 'The water treatment is dosing far too many chemicals', 'The tower performs badly: check fill, fans and spray'],
           answer: 'The tower performs badly: check fill, fans and spray',
           why: 'An approach of 9 °C against a design of 4 °C means the tower is not doing its job: fouled fill, a failed fan or poor water distribution are typical causes.',
         },
