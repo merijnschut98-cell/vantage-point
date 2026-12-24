@@ -1199,3 +1199,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Pilot: sharper practice test pm.negotiate, blind tool | opus | 27 | 20 min | 308k | 35 to 31 of 40 for a blind reader; small effect, on hold |
 | 2026-12-24 | Two blind readers | haiku | 2+2 | 2 min | 207k | - |
 | 2026-12-24 | "Structuren": app parts, hidden wiring, open script | opus | - | - | - | 3261 pass; final review opens it on the branch |
+| 2026-12-24 | "Onder druk" topic quick | sonnet | 46 | 19 min | 261k | draft; module review follows |
