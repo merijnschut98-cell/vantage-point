@@ -27,7 +27,7 @@ Drafts: `docs/superpowers/content/drafts/speak.structure/`, four topics, 16 less
 
 ## Serious, fixed
 
-1. **`check` p0, nl and en.** The explanation spoke of "the third and fourth sentence"; the third was the right answer. Four other explanations pointed to an option by its place or quoted an old option text (`check` r0 and r3, `tradeoff` r4, `turn` r4, `bridge` r0). All now quote the option itself.
+1. **`check` p0, nl and en.** The explanation spoke of "the third and fourth sentence"; the third was the right answer. Five other explanations pointed to an option by its place or quoted an old option text (`check` r0 and r3, `tradeoff` r4, `turn` r4, `bridge` r0). All now quote the option itself.
 2. **`check` against `first`.** One says "answer in sentence one", the other "ask first". The card now says when: she wants an answer, give it; she wants to understand it, ask first. The question says which of the two it is.
 3. **STAR came twice, in the wrong order.** `star` (level 2) introduces the term; `pick` (level 3) refers. Contract corrected.
 4. **`cut` had two orders.** Question r1 put the request first, r5 last. Both hold, and the stems now say why: not asked yet, then ask first; already in your first sentence, then it is your close.
@@ -54,7 +54,7 @@ What was repaired: questions that repeated their card or example (`mt` r5, `pict
 
 Not repaired: many wrong options are still recognisable because they are vague or evasive, mainly at levels 1 and 2. Good enough for a lesson, too easy for the practice test.
 
-`lintOk`: 16 marks with one general reason. 14 options are rewritten or needed no mark. Two questions keep one, each with its own reason, in both languages: `picture` r3 (the jargon is the point) and `check` r4 (hockey rules).
+`lintOk`: 16 marks with one general reason. Twelve are gone: the options are rewritten. Two questions keep one, each with its own reason, in both languages: `picture` r3 (the jargon is the point) and `check` r4 (hockey rules).
 
 ## Sources, opened again on 24 December 2026
 
@@ -78,7 +78,7 @@ Not opened again: Abrahams, Borton, Minto, the control chart sources. No claim i
 
 ## What the app needs
 
-1. `endPoint` and `decisionSaid`, as in the contract. Without them the validator rejects six parts.
+1. `endPoint` and `decisionSaid`, as in the contract. Without them the validator rejects seven parts.
 2. Useful, not needed: let a `reply` or `free` voice part carry a short `text`. `src/ui/voicepart.js` already draws it; `checkVoice` in `validate.js` refuses it. Then the facts can stay on screen.
 3. Useful, not needed: a lesson that starts a `frame` round could skip the choice of frame. From drill level 3 that choice gives nothing right after `star`.
 
