@@ -2118,7 +2118,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Team meeting at a grid operator. You’ve just shown the plan. A senior work preparer, who gets drawings, permits and material ready for each job, says loudly: “We did a project like this three years ago. Nothing changed, we just got more forms.” The room goes quiet and everyone looks at you.\n\nMood: tense, so you don’t meet it with defensiveness. Reflect: “So you’ve seen this before, and it gave you more work.” Silence: you wait five seconds.\n\nOpen question: “What happened then? What made it end in forms?” Paraphrase their answer: “So the problem was that the preparers weren’t asked, and the forms came from head office.”\n\nEmpathy: “I get why you’re sceptical.” Then you commit: “I’d like you to tell me when you see this one heading the same way. Could you look at the check with me on Thursday?”',
+            text: 'Team meeting at a grid operator. You’ve just shown the plan. A senior work preparer, who gets drawings, permits and material ready for each job, says loudly: “We did a project like this three years ago. Nothing changed, we just got more forms.” The room goes quiet and everyone looks at you.\n\nYou answer the work preparer. Mood: tense, so you don’t meet it with defensiveness. Reflect: “So you’ve seen this before, and it gave you more work.” Silence: you wait five seconds.\n\nOpen question: “What happened then? What made it end in forms?” Paraphrase their answer: “So the problem was that the preparers weren’t asked, and the forms came from head office.”\n\nEmpathy: “I get why you’re sceptical.” Then you commit: “I’d like you to tell me when you see this one heading the same way. Could you look at the check with me on Thursday?”',
+            split: 'You answer',
           },
           ask: [
             'r3',

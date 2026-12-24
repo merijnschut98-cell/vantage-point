@@ -49,7 +49,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "At a grid operator, the company that runs the regional power grid, you want every job checked for readiness two days before it starts: are permits, materials and the switching plan in place? The head of execution, who runs the field crews, says: “Your readiness check adds a day to every job. My crews won’t do it.”\n\nStep by step: His position is “no extra day”. Ask for the interest: “What would that day cost you?” Say it turns out he worries that crews sit idle and planners then blame them.\n\nYour interest is fewer wasted crew trips. An option that serves both: the planners do the check, and crews only get jobs that pass it. Propose a pilot, a four-week trial in one region, and agree on a fair standard to judge it: the number of wasted trips before and after."
+            "text": "At a grid operator, the company that runs the regional power grid, you want every job checked for readiness two days before it starts: are permits, materials and the switching plan in place? The head of execution, who runs the field crews, says: “Your readiness check adds a day to every job. My crews won’t do it.”\n\nStep by step with the head of execution: his position is “no extra day”. Ask for the interest: “What would that day cost you?” Say it turns out he worries that crews sit idle and planners then blame them.\n\nYour interest is fewer wasted crew trips. An option that serves both: the planners do the check, and crews only get jobs that pass it. Propose a pilot, a four-week trial in one region, and agree on a fair standard to judge it: the number of wasted trips before and after.",
+            "split": "Step by step"
           },
           "ask": [
             "r1"
@@ -2786,7 +2787,8 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "Thursday, 16:00. Your engagement manager, your boss on this client, asks you to rework the steering committee deck tonight, for 08:00 tomorrow. The steering committee is the group of client directors who oversee the project.\n\nYou have promised the client’s planning lead an analysis by Friday noon, which he needs for a capacity decision. You can’t do both well tonight.\n\nStep by step: Yes to the shared goal: “I want the steering deck to be strong too.” A clear no: “I can’t do both properly tonight.”\n\nThen a yes with options: “I can fix the three key slides tonight and keep the planning analysis on time. Or, if the deck has priority, I’ll tell the planning lead today that his analysis moves to Monday. Which do you prefer?” The person who sets the priorities makes the choice, with the cost visible."
+            "text": "Thursday, 16:00. Your engagement manager, your boss on this client, asks you to rework the steering committee deck tonight, for 08:00 tomorrow. The steering committee is the group of client directors who oversee the project.\n\nYou have promised the client’s planning lead an analysis by Friday noon, which he needs for a capacity decision. You can’t do both well tonight.\n\nStep by step, you answer your engagement manager. Yes to the shared goal: “I want the steering deck to be strong too.” A clear no: “I can’t do both properly tonight.”\n\nThen a yes with options: “I can fix the three key slides tonight and keep the planning analysis on time. Or, if the deck has priority, I’ll tell the planning lead today that his analysis moves to Monday. Which do you prefer?” The person who sets the priorities makes the choice, with the cost visible.",
+            "split": "Step by step"
           },
           "ask": [
             "r2",
