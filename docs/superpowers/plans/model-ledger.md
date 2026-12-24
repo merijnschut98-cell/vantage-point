@@ -1171,3 +1171,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-23 | Spoken gold check, microphone off when hidden | sonnet | - | - | - | 3041 pass; opus review running |
 | 2026-12-23 | "Wereld nu" review | opus | 52 | 69 min | 322k | four high points fixed (a pack could run code; withdrawn items stayed); merged hidden |
 | 2026-12-23 | Spoken gold review | opus | 39 | 22 min | 252k | live after fixes (recorder stayed on; rating could disappear) |
+| 2026-12-24 | Hard cases: screens, storage, sync | sonnet | 81 | 88 min | 143k | 3065 pass; opus review running |
+| 2026-12-24 | Phone back gesture | sonnet | 52 | 58 min | 288k | 3026 pass; opus review running |
+| 2026-12-24 | Playful touches, second 20 | sonnet | - | - | - | 3110 pass; review running |
