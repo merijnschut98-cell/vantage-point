@@ -10,14 +10,15 @@ There are two primers. Use a separate Gemini chat for each.
 
 1. Open a new Gemini chat and paste **primer 1**. You do not need the wolf picture. Optional: attach [one earlier painting](../../specs/look-and-feel/scenes/eng.process.scheduling.jpg), so the style stays the same.
 2. Wait for "Ready".
-3. Send the requests of one set, one at a time. **Next: the 8 left in perf.data, then perf.kpis.**
+3. Send the requests of one set, one at a time. **Next: the 11 subject cards, then the 8 left in perf.data, then perf.kpis.**
 4. Send me the pictures. The order does not matter.
 
 **Pictures of Ken** (none needed now): use **primer 2** in its own chat, with [wolf-sit.png](../../specs/look-and-feel/wolf-sit.png) attached.
 
 | Set | Paintings |
 |---|---|
-| **perf.data (next)** | 8 |
+| **Subject cards (next)** | 11 |
+| perf.data | 8 |
 | perf.kpis | 16 |
 | perf.goals | 20 |
 | perf.variation | 12 |
@@ -59,6 +60,24 @@ There are two primers. Use a separate Gemini chat for each.
 ## Paintings to make
 
 All with primer 1. Name each one "Scene – <set>.<lesson>", for example "Scene – perf.data.record".
+
+### Subject cards (11, new)
+
+The new page of each subject has big cards with a painting. These eleven still show a plain icon, so each picture is seen every day. The card cuts a little off the sides: keep the main object in the middle. Name each "Scene – <name>".
+
+| Name | Card | Request |
+|---|---|---|
+| pm.field.people | Projects: People and influence | A long wooden table in a bright meeting room of an old town hall, chairs pushed back at different angles, two coffee cups and an open notebook, afternoon light through tall windows. |
+| pm.field.portfolio | Projects: Portfolio and consulting | A large drawing table seen at an angle with several rolled and unrolled project plans, a few weighted down with stones, one pulled to the front; a window onto a small harbour. |
+| pm.field.it | Projects: IT and agile | A plain wall with a large board covered in blank paper cards in three columns, a low bench below it with a closed laptop and a pot of pencils. |
+| speak.words | Speaking: What you say | A writing desk by a window with blank index cards laid out in a row, a pencil and a glass of water. |
+| speak.voice | Speaking: How you say it | A single old microphone on a stand on an empty wooden stage, a soft beam of light from a high window. |
+| speak.structure | Speaking: How you build it | A half-built dry stone wall with its foundation stones set and more stones sorted by size beside it, on a grassy slope. |
+| speak.talk | Speaking: In conversation | Two wooden garden chairs turned towards each other on a small terrace, a round table with two cups between them. |
+| speak.pressure | Speaking: Under pressure | A small wooden boat held on its rope against a choppy river by a stone quay, wind in the reeds, a clearing sky. |
+| eng.field.digital | Engineering: Automation and IT | A control room corner in an old brick factory: a grey steel cabinet with its door open showing neat rows of cables and small controllers, one cable tray running through the wall towards the machines seen through a window. |
+| perf.field.direction | Performance: Direction | A wooden signpost with blank boards at a fork of two dike paths in Dutch polder land, a church tower far off, early morning. |
+| perf.field.people | Performance: People and rhythm | The inside of a small farm cooperative hall in the early morning: a half circle of simple chairs before a blank chalkboard, a wall clock, one window open. |
 
 ### perf.data (8 left of 16)
 

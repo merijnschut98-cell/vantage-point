@@ -295,12 +295,27 @@ const step = async (name, fn) => {
     opening = before ? { state: before } : { fresh: false };
   }
 };
-// The next step opens its own track (breadth-first by level), so a module row in
-// another track may sit in a closed fold: open it, then tap the row.
-const clickModuleRow = async (p, text) => {
-  await p.evaluate((t) => { const r = [...document.querySelectorAll('.module-row')].find((e) => e.textContent.includes(t)); const d = r && r.closest('details.track'); if (d) d.open = true; }, text);
-  await p.locator('.module-row', { hasText: text }).click();
+// The subject page is cards (24 Dec): a module's row lies on the back of its theme's card. Turn that card when the
+// row is not there yet. Takes a module title or a module id.
+const turnTo = async (p, key) => {
+  await p.locator('.subject-page').waitFor();
+  const hit = await p.evaluate(async (k) => {
+    const [{ MODULES }, { themesOf }] = await Promise.all([import('/src/content/courses/index.js'), import('/src/ui/subjectpage.js')]);
+    const a = window.__app;
+    const own = MODULES.filter((m) => m.subject === a.subject);
+    const m = own.find((x) => x.id === k) || own.find((x) => (x.title[a.lang] || x.title.en) === k) || own.find((x) => (x.title[a.lang] || x.title.en).includes(k));
+    const theme = m && themesOf(a.subject).find((x) => x.modules.some((y) => y.id === m.id));
+    return theme && { id: m.id, theme: theme.id };
+  }, key);
+  if (!hit) throw new Error(`no module ${key} on this subject`);
+  if (!(await p.locator(`.theme-row[data-module="${hit.id}"]`).count())) {
+    if (await p.locator('.theme-turn').count()) await p.locator('.theme-turn').click();
+    await p.locator(`.theme-card[data-theme-id="${hit.theme}"]`).click();
+    await p.locator(`.theme-row[data-module="${hit.id}"]`).waitFor(); // the card turns first
+  }
+  return p.locator(`.theme-row[data-module="${hit.id}"]`);
 };
+const clickModuleRow = async (p, key) => (await turnTo(p, key)).click();
 const shot = async (n) => {
   const text = await page.evaluate(() => document.body.innerText);
   // No word boundary on the right: "nullnull" must be caught too.
@@ -327,6 +342,7 @@ await step('first run: three short screens (subjects, a day, start or look aroun
 await step('home renders', async () => { await openPage(); await page.locator('.btn-hero').waitFor(); await shot('01-home'); });
 
 // Exactly one filled button in view on a screen (the one next thing).
+const SPEAK_TALL = 2.6; // screens of 390x844 with every drill group closed (as before the module cards, 24 Dec)
 const onePrimary = async (pg, where) => {
   const n = await pg.locator('.btn-primary:visible').count();
   if (n !== 1) throw new Error(`${where}: ${n} visible .btn-primary, expected 1`);
@@ -409,7 +425,7 @@ await step('start screen: the next lesson on its painting, one button, the subje
   await p5.waitForFunction(() => (JSON.parse(localStorage.getItem('spraakwater:v1')).ui.drillGroups || []).includes('basics'), null, { timeout: 3000 });
   for (const g of ['Basis', 'Structuur', 'Gesprek en luisteren', 'Onder druk']) await p5.locator('.group-name', { hasText: g }).waitFor();
   await p5.locator('.group-basics .drill-minute').waitFor();
-  await onePrimary(p5, 'speaking home with a drill group open');
+  await noPrimary(p5, 'speaking home with a drill group open');
   await shot5('82-more-practice');
   await p5.reload();
   await p5.locator('details.practice-fold[open] details.group-basics[open]').waitFor();
@@ -472,10 +488,11 @@ await step('speaking home: one next round on top, quests and practice collapsed,
   const snap = async (n) => { await pg.screenshot({ path: `${out}/${n}.png`, fullPage: true, animations: 'disabled' }); };
   await pg.goto(BASE);
   await pg.locator('.today-card .today-go').waitFor();
-  // The next round is the first card and the only filled button.
-  const first = await pg.evaluate(() => document.querySelector('.speak-home .band .card, .speak-home .band .btn').className);
-  if (!/today-card/.test(first)) throw new Error(`first card is not the next round: ${first}`);
-  await onePrimary(pg, 'speaking home, folds closed');
+  // The next round is the strip on top, above the module cards and the bands.
+  const top = await pg.evaluate(() => [...document.querySelector('.speak-home').children].map((e) => e.className));
+  const at = (re) => top.findIndex((c) => re.test(c));
+  if (!(at(/today-card/) >= 0 && at(/today-card/) < at(/theme-stage/) && at(/today-card/) < at(/^bands/))) throw new Error(`the next round is not on top: ${top.join(' | ')}`);
+  await noPrimary(pg, 'speaking home, folds closed');
   if (await pg.locator('details.speak-fold[open]').count()) throw new Error('quests and practice should start closed');
   // Closed, each fold says what is inside in one line.
   const q = (await pg.locator('details.quest-card > summary').innerText()).replace(/\s+/g, ' ');
@@ -509,7 +526,7 @@ await step('speaking home: one next round on top, quests and practice collapsed,
   await pg.keyboard.press('Enter');
   await pg.locator('.quest-card .quest').first().waitFor({ state: 'visible' });
   await pg.waitForFunction(() => (JSON.parse(localStorage.getItem('spraakwater:v1')).ui.speakOpen || []).includes('quests'), null, { timeout: 3000 });
-  await onePrimary(pg, 'speaking home, quests open');
+  await noPrimary(pg, 'speaking home, quests open');
   await pg.reload();
   await pg.locator('details.quest-card[open]').waitFor();
   if (await pg.locator('details.practice-fold[open]').count()) throw new Error('practice should still be closed');
@@ -520,7 +537,7 @@ await step('speaking home: one next round on top, quests and practice collapsed,
   await pg.locator('details.practice-fold[open]').waitFor();
   const ui = await pg.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).ui.speakOpen);
   if (ui.join() !== 'quests,practice') throw new Error(`speakOpen: ${ui}`);
-  await onePrimary(pg, 'speaking home, quests and practice open');
+  await noPrimary(pg, 'speaking home, quests and practice open');
   const wide = await pg.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   if (wide) throw new Error('horizontal scroll with the folds open');
   await snap('speak-home-open');
@@ -544,10 +561,10 @@ await step('one filled button per screen: speaking home, course home, every less
   // Later steps expect untouched course progress: put it back afterwards.
   const saved = await page.evaluate(() => localStorage.getItem('spraakwater:v1'));
   await page.locator('.btn-hero').waitFor();
-  await onePrimary(page, 'speaking home');
+  await noPrimary(page, 'speaking home'); // cards and the strip: nothing filled (24 Dec)
   await page.locator('.subject-tab', { hasText: 'Engineering' }).click();
   await page.locator('.course-today .today-go').waitFor();
-  await onePrimary(page, 'course home');
+  await noPrimary(page, 'course home');
   await page.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.flow' }));
   await page.locator('.module-screen .module-next').waitFor();
   await noPrimary(page, 'module screen');
@@ -571,8 +588,11 @@ await step('one filled button per screen: speaking home, course home, every less
   await page.locator('.screen.due .quiz-card').waitFor();
   await questionPrimary(page, 'due', '.screen.due .quiz-card');
   await answerQ(page, oee.recall[0], { wrong: true, scope: '.screen.due .quiz-card' });
-  await page.locator('.screen.due .quiz-review').waitFor();
-  await onePrimary(page, 'due review');
+  if (await page.locator('.screen.due .fc-back').count()) throw new Error('a wrong answer turned the card');
+  await answerQ(page, oee.recall[0], { scope: '.screen.due .quiz-card' });
+  await dueNext(page);
+  await page.locator('.due-done.deck-top').waitFor();
+  if (await page.locator('.btn-primary:visible').count()) throw new Error('due: a filled button where a swipe does it');
   await page.evaluate((v) => localStorage.setItem('spraakwater:v1', v), saved);
   await page.goto(BASE);
   await page.locator('.btn-hero').waitFor();
@@ -581,47 +601,49 @@ await step('one filled button per screen: speaking home, course home, every less
 await step('subject bar switches to Engineering and Projects and back; speaking home unchanged', async () => {
   await page.locator('.subject-bar .subject-tab[aria-pressed="true"]', { hasText: 'Spreken' }).waitFor();
   await page.locator('.subject-tab', { hasText: 'Engineering' }).click();
-  await page.locator('.course-home .track').first().waitFor();
-  await page.locator('.course-today .today-go', { hasText: 'Verder met Takt' }).waitFor();
+  await page.locator('.course-eng .theme-grid').waitFor();
+  await page.locator('.course-today[data-lesson^="eng.flow.takt"] .today-go').waitFor();
   await shot('60-course-home');
-  await clickModuleRow(page, 'Capaciteit en flow'); // the tracks stay closed under the map
+  await clickModuleRow(page, 'Capaciteit en flow');
   await page.locator('.module-screen .topic-row').nth(3).waitFor();
   await shot('60b-module-open');
   await page.locator('.module-screen .lesson-back').click();
-  await page.locator('.course-home .track').first().waitFor();
+  // Back on the card he left from, still turned over.
+  await page.locator('.course-eng .theme-row[data-module="eng.flow"]').waitFor();
   await page.locator('.subject-tab', { hasText: 'Projecten' }).click();
-  await page.locator('.course-pm .track').first().waitFor();
+  await page.locator('.course-pm .theme-grid').waitFor();
   await page.reload();
   await page.locator('.course-pm').waitFor();
   await page.locator('.subject-tab', { hasText: 'Spreken' }).click();
   await page.locator('.btn-hero').waitFor();
 });
 
-await step('Projects home: the map is the first thing; tapping Planning opens its module screen; the field film entry is there; Engineering has its map too', async () => {
+await step('Projects home: the themes are cards that turn over to their modules; Planning opens its module screen; the field film entry is there; Engineering has its cards too', async () => {
   await page.locator('.subject-tab', { hasText: 'Projecten' }).click();
-  await page.locator('.course-pm .map-card .subject-map').waitFor();
-  // "Your next step" is the first block, directly below the Andon; the map the second (12 Dec)
-  const order = await page.evaluate(() => [...document.querySelector('.course-pm').children].map((e) => e.className.split(' ')[1] || e.className).slice(0, 3));
-  if (!/course-today/.test(await page.locator('.course-pm > :nth-child(3)').getAttribute('class'))) throw new Error(`next step is not first: ${order}`);
-  if (!/map-card/.test(await page.locator('.course-pm > :nth-child(4)').getAttribute('class'))) throw new Error(`the map is not second: ${order}`);
-  // every place is a button, 44 px at 390, the next module marked, tracks closed, no sideways scroll
-  const places = await page.locator('.course-pm .map-place').evaluateAll((gs) => gs.map((g) => {
-    const r = g.querySelector('.map-hit').getBoundingClientRect();
-    return { role: g.getAttribute('role'), tab: g.getAttribute('tabindex'), label: g.getAttribute('aria-label'), w: r.width, h: r.height };
-  }));
-  // one place per Projects module of the index (18 since pm.approach and pm.formats, 15 Nov)
-  const pmModules = await page.evaluate(async () => (await import('/src/content/courses/index.js')).MODULES.filter((m) => m.subject === 'pm').length);
-  if (places.length !== pmModules) throw new Error(`${places.length} places, ${pmModules} modules`);
-  const bad = places.filter((p) => p.role !== 'button' || p.tab !== '0' || !p.label || p.w < 43.5 || p.h < 43.5);
-  if (bad.length) throw new Error(`places not buttons of 44 px: ${JSON.stringify(bad.slice(0, 2))}`);
-  if (await page.locator('.course-pm .map-place.is-next').count() !== 1) throw new Error('the next module is not marked once');
-  if (await page.locator('.course-pm details.track[open]').count() !== 0) throw new Error('a track is open on a subject with a map');
+  await page.locator('.course-pm .theme-grid').waitFor();
+  const kids = () => page.evaluate(() => [...document.querySelector('.subject-page').children].map((e) => e.classList[0]));
+  if ((await kids()).slice(0, 3).join() !== 'subject-head,course-today,theme-stage') throw new Error(`order: ${await kids()}`);
+  // one card per theme, each a button of 44 px at 390, no sideways scroll, no field film list
+  const cards = await page.locator('.course-pm button.theme-card').evaluateAll((bs) => bs.map((b) => { const r = b.getBoundingClientRect(); return { w: r.width, h: r.height }; }));
+  if (cards.length !== 4 || cards.some((c) => c.w < 43.5 || c.h < 43.5)) throw new Error(`theme cards: ${JSON.stringify(cards)}`);
   if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) throw new Error('sideways scroll');
-  // the fields are listed once (the cards below); the list of field films is gone from the home
   if (await page.locator('.course-pm .field-film').count()) throw new Error('the home still lists field films');
-  await shot('map-home-pm');
+  await shot('cards-home-pm');
+  // every Projects module of the index lies on one of the backs, and the next one is marked once
+  const pmModules = await page.evaluate(async () => (await import('/src/content/courses/index.js')).MODULES.filter((m) => m.subject === 'pm').length);
+  let rows = 0; let next = 0;
+  for (let i = 0; i < cards.length; i++) {
+    await page.locator('.course-pm .theme-card').nth(i).click();
+    await page.locator('.course-pm .theme-back').waitFor();
+    rows += await page.locator('.course-pm .theme-row').count();
+    next += await page.locator('.course-pm .theme-row.is-next').count();
+    await page.locator('.course-pm .theme-turn').click();
+    await page.locator('.course-pm .theme-grid').waitFor();
+  }
+  if (rows !== pmModules) throw new Error(`${rows} rows, ${pmModules} modules`);
+  if (next !== 1) throw new Error(`the next module is marked ${next} times`);
   // the field film lives inside the field: on the module screen of its modules, under the field name.
-  await page.locator('.course-pm .map-place[data-module="pm.plan"]').click();
+  await clickModuleRow(page, 'pm.plan');
   await openAbout(page.locator('.module-screen'));
   await page.locator('.module-screen .module-about .field-film .film-btn').waitFor();
   if (await page.locator('.module-screen .module-about .field-film .film-btn').count() !== 1) throw new Error('not exactly one field film button on the module screen');
@@ -632,44 +654,34 @@ await step('Projects home: the map is the first thing; tapping Planning opens it
   await page.locator('.module-about .field-film .film-btn').click();
   if (await page.locator('.module-about .field-film .film-step').count()) throw new Error('the field film did not close');
   await page.locator('.module-screen .lesson-back').click();
-  await page.locator('.course-pm .map-card').waitFor();
+  await page.locator('.course-pm .theme-row[data-module="pm.plan"]').waitFor();
   // dark
   await page.evaluate(() => window.__app.updateSettings({ theme: 'dark' }));
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
-  await shot('map-home-pm-dark');
+  await shot('cards-home-pm-dark');
   await page.evaluate(() => window.__app.updateSettings({ theme: 'auto' }));
   await page.waitForFunction(() => !document.documentElement.dataset.theme);
-  // keyboard: Enter on a focused place opens its module; a tap on Planning does too
-  await page.locator('.course-pm .map-place[data-module="pm.run"]').focus();
+  // keyboard: Turn back, then Enter on a card turns it and Enter on a row opens the module
+  await page.locator('.course-pm .theme-turn').focus();
+  await page.keyboard.press('Enter');
+  await page.locator('.course-pm .theme-grid').waitFor();
+  await page.locator('.course-pm .theme-card').first().focus();
+  await page.keyboard.press('Enter');
+  await page.locator('.course-pm .theme-row').first().focus();
   await page.keyboard.press('Enter');
   await page.locator('.module-screen').waitFor();
   await page.locator('.module-screen .lesson-back').click();
-  await page.locator('.course-pm .map-card').waitFor();
-  await page.locator('.course-pm .map-place[data-module="pm.plan"]').click();
-  await page.locator('.module-screen').waitFor();
-  await page.locator('.module-screen', { hasText: 'Plannen' }).waitFor();
-  await page.locator('.module-screen .lesson-back').click();
-  await page.locator('.course-pm .map-card').waitFor();
-  // Engineering (Task 13): the map first, 26 buttons, four zones, a field film entry per field that has one, the tracks closed; Enter and a tap open the module
   await page.locator('.subject-tab', { hasText: 'Engineering' }).click();
-  await page.locator('.course-eng .map-card .subject-map').waitFor();
+  await page.locator('.course-eng .theme-grid').waitFor();
   if (await page.locator('.course-eng .field-film').count()) throw new Error('Engineering home still lists field films');
-  if (!/course-today/.test(await page.locator('.course-eng > :nth-child(3)').getAttribute('class'))) throw new Error('Engineering: the next step is not first');
-  if (!/map-card/.test(await page.locator('.course-eng > :nth-child(4)').getAttribute('class'))) throw new Error('Engineering: the map is not second');
-  if (await page.locator('.course-eng .map-place[role="button"]').count() !== 26) throw new Error('Engineering: not 26 places');
-  if (await page.locator('.course-eng .map-zone').count() !== 5) throw new Error('Engineering: not 5 zones');
-  if (await page.locator('.course-eng .map-place.is-next').count() !== 1) throw new Error('Engineering: the next place is not marked once');
-  if (await page.locator('.course-eng details.track[open]').count() !== 0) throw new Error('Engineering: the tracks should be closed under a map');
-  await page.locator('.course-eng .map-place[data-module="eng.machining"]').focus();
-  await page.keyboard.press('Enter');
-  await page.locator('.module-screen').waitFor();
+  if ((await kids()).slice(0, 3).join() !== 'subject-head,course-today,theme-stage') throw new Error(`Engineering order: ${await kids()}`);
+  if (await page.locator('.course-eng button.theme-card').count() !== 5) throw new Error('Engineering: not 5 theme cards');
+  await clickModuleRow(page, 'eng.machining');
   await page.locator('.module-screen', { hasText: 'Verspanen' }).waitFor();
   await page.locator('.module-screen .lesson-back').click();
-  await page.locator('.course-eng .map-card').waitFor();
-  await page.locator('.course-eng .map-place[data-module="eng.flow"]').click();
+  await clickModuleRow(page, 'eng.flow');
   await page.locator('.module-screen', { hasText: 'Capaciteit en flow' }).waitFor();
   await page.locator('.module-screen .lesson-back').click();
-  await page.locator('.course-eng .map-card').waitFor();
   await page.locator('.subject-tab', { hasText: 'Spreken' }).click();
   await page.locator('.btn-hero').waitFor();
 });
@@ -698,7 +710,7 @@ await step('offline (video and page not cached): Projects home field film falls 
   // step shows "video" first, until the video fails); returns the mode it has.
   const openField = async (want) => {
     await page.locator('.subject-tab', { hasText: 'Projecten' }).click();
-    await page.locator('.course-pm .map-place[data-module="pm.plan"]').click();
+    await clickModuleRow(page, 'pm.plan');
     await openAbout(page.locator('.module-screen'));
     await life().locator('.film-btn').waitFor({ timeout: 4000 });
     await life().locator('.film-btn').click();
@@ -809,6 +821,11 @@ async function questionPrimary(pg, where, scope = '.quiz-card') {
   const plain = await pg.locator(`${scope} .opt`).count() && !(await pg.locator(`${scope} [class*="kind-"]:not(.quiz-kind)`).count());
   if (!plain) await onePrimary(pg, where);
   else if (await pg.locator('.btn-primary:visible').count()) throw new Error(`${where}: filled button next to the options`);
+}
+// Ophalen: the right answer turns the card; the small arrow goes on.
+async function dueNext(pg) {
+  await pg.locator('.screen.due .deck-top .fc-back').waitFor();
+  await pg.locator('.screen.due .deck-top .reel-next').click();
 }
 // The guess at the start: the first option, or 1. Returns the guesses as the app keeps them.
 async function playPre(pg, lesson, { onScreen = async () => {} } = {}) {
@@ -968,14 +985,13 @@ await step('where you left off: a lesson left before the end comes back on top o
   const saved = await page.evaluate(() => localStorage.getItem('spraakwater:v1'));
   await page.locator('.subject-tab', { hasText: 'Engineering' }).click();
   await page.locator('.course-today .today-go').waitFor();
-  // The card names the topic of the lesson: a fresh course starts with takt, in Capaciteit en flow. The lesson
-  // left open is in another module: inside the suggested module the next lesson would be it anyway.
-  await page.locator('.course-today .today-go', { hasText: 'Verder met Takt' }).waitFor();
+  // A fresh course starts with takt, in Capaciteit en flow. The lesson left open is in another module: inside the
+  // suggested module the next lesson would be it anyway.
+  await page.locator('.course-today[data-lesson^="eng.flow.takt"]').waitFor();
   await page.evaluate(() => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.machining', lessonId: 'eng.machining.processes' }));
   await page.locator('.pre-card').waitFor();
   await page.locator('.round-top .icon-btn').first().click();
-  await page.locator('.course-today .today-go', { hasText: 'Verder met Draaien' }).waitFor();
-  await page.locator('.course-today .guide-say', { hasText: 'microlessen in deze les' }).waitFor();
+  await page.locator('.course-today[data-lesson="eng.machining.processes"] .strip-kicker', { hasText: 'Verspanen' }).waitFor();
   await page.evaluate((s) => localStorage.setItem('spraakwater:v1', s), saved);
   await page.reload();
   await page.locator('.subject-tab', { hasText: 'Spreken' }).click();
@@ -1002,7 +1018,7 @@ await step('a full lesson: guess, read, example, quiz with one miss, review, pas
   const scheduled = Object.keys(st.courseReviews).sort().join();
   if (scheduled !== lesson.recall.map((_, i) => `nl|eng.flow.takt#r${i}`).sort().join()) throw new Error(`scheduled: ${scheduled}`);
   await page.locator('.lesson-done .btn', { hasText: 'Terug naar de cursus' }).click();
-  await page.locator('.course-today .today-go', { hasText: 'Verder met Bottleneck' }).waitFor();
+  await page.locator('.course-today[data-lesson^="eng.flow.bottleneck"] .today-go').waitFor();
   await page.locator('.subject-tab', { hasText: 'Spreken' }).click();
   await page.locator('.btn-hero').waitFor();
 });
@@ -1024,9 +1040,9 @@ await step('due session: 4 due questions, answered, XP and boxes move', async ()
     const q = lesson.recall.find((x) => x.q === text);
     if ('number' in q) { await page.locator('.quiz-card .quiz-num').fill(String(q.number)); await page.locator('.quiz-card .btn-primary').click(); }
     else await page.locator('.quiz-card .opt', { hasText: q.answer }).first().click();
+    await dueNext(page);
   }
-  await page.locator('.quiz-review .btn-primary').click();
-  await page.locator('.due-done').waitFor();
+  await page.locator('.due-done.deck-top').waitFor();
   await shot('62-due-done');
   const st = await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   if (![0, 1, 2, 3].every((i) => st.courseReviews[`nl|eng.flow.takt#r${i}`].box === 3)) throw new Error('boxes did not move to 3');
@@ -1860,13 +1876,13 @@ await step('boss card shows on a Friday', async () => {
   await p2.clock.setFixedTime(new Date(2026, 9, 30, 10, 0));
   await p2.goto(BASE);
   await p2.locator('.boss-card').waitFor({ timeout: 5000 });
-  // The next round stays the only filled button: the boss card is outlined like the lesson card, in both themes.
-  await onePrimary(p2, 'speaking home with the boss card');
+  // Nothing is filled: the boss card has the card colour of the next round's strip, in both themes.
+  await noPrimary(p2, 'speaking home with the boss card');
   for (const theme of ['light', 'dark']) {
     await p2.evaluate((th) => window.__app.updateSettings({ theme: th }), theme);
     await p2.locator('.boss-card').waitFor();
     // Colours ease between themes: compare once they have settled.
-    const bg = () => p2.evaluate(() => [getComputedStyle(document.querySelector('.boss-card')).backgroundColor, getComputedStyle(document.querySelector('.today-card')).backgroundColor]);
+    const bg = () => p2.evaluate(() => [getComputedStyle(document.querySelector('.boss-card')).backgroundColor, getComputedStyle(document.querySelector('.today-card .today-go')).backgroundColor]);
     let [boss, card] = await bg();
     for (let i = 0; i < 20 && boss !== card; i++) { await p2.waitForTimeout(100); [boss, card] = await bg(); }
     if (boss !== card) throw new Error(`${theme}: boss card is filled (${boss}), expected the card colour ${card}`);
@@ -1924,7 +1940,7 @@ await step('4-week programme: start plays the baseline, Today shows the week, st
   const prog = await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).programme);
   if (!prog || !prog.baseline || !prog.baseline.promptId) throw new Error('baseline not stored');
   await page.goto(BASE);
-  await page.locator('.today-label', { hasText: 'Week 1 van 4' }).waitFor();
+  await page.locator('.today-card .strip-kicker', { hasText: 'Week 1 van 4' }).waitFor();
   await page.locator('.programme-card', { hasText: 'helderheid en structuur' }).scrollIntoViewIfNeeded();
   await shot('25c-programme-on');
   await page.getByRole('button', { name: 'Stop het programma' }).click();
@@ -1974,7 +1990,7 @@ await step('dark theme: home, course home and a lesson', async () => {
   await page.locator('.btn-hero').waitFor();
   await shot('70-dark-home');
   await page.locator('.subject-tab', { hasText: 'Engineering' }).click();
-  await page.locator('.course-home .track').first().waitFor();
+  await page.locator('.subject-page .theme-grid').waitFor();
   await shot('71-dark-course');
   await page.evaluate(() => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.flow', lessonId: 'eng.flow.oee' }));
   await page.locator('.pre-card').waitFor();
@@ -3038,7 +3054,7 @@ await step('use it this week: plan at lesson end, check back two days later', as
   await p.locator('.start-next').waitFor();
   if (await p.locator('.start-next', { hasText: 'Je wilde dit gebruiken' }).count()) throw new Error('the start screen shows the follow-up');
   await p.locator('.start-tile-eng').click();
-  await p.locator('.course-eng .course-today[data-reason="apply"]', { hasText: 'Je wilde dit gebruiken' }).waitFor();
+  await p.locator('.course-eng .course-today[data-reason="apply"] .strip-kicker', { hasText: 'Je wilde dit gebruiken' }).waitFor();
   await p.locator('.course-eng .today-go').click();
   await p.locator('.screen.apply .plan-text', { hasText: 'Als de planner' }).waitFor();
   if (await p.locator('.btn-primary:visible').count()) throw new Error('apply: filled button next to the choices');
@@ -3111,7 +3127,7 @@ await step('before the meeting: event with a topic offers a refresh', async () =
   await p.locator('.course-today .today-go').click();
   await p.locator('.screen.due .quiz-card').waitFor();
   // The prep set is up to five questions (every recall question of the lesson counts, not just the four seeded ones).
-  for (let i = 0; i < 5 && !(await p.locator('.screen.due .quiz-review').count()); i++) {
+  for (let i = 0; i < 5 && !(await p.locator('.due-done').count()); i++) {
     await p.locator('.screen.due .quiz-card').waitFor();
     // The prep set draws from every recall question of the lesson, so it holds the new kinds (select all,
     // match pairs, ...) too: those have options AND a Controleer button by design (v18 F1). Only a plain
@@ -3120,14 +3136,13 @@ await step('before the meeting: event with a topic offers a refresh', async () =
     if (!(await p.locator('.screen.due .opt').count()) || kind) await onePrimary(p, 'prep due screen');
     else if (await p.locator('.btn-primary:visible').count()) throw new Error('prep: filled button next to the options');
     await answerRight(p, lesson, '.screen.due .quiz-card');
+    await dueNext(p);
   }
-  await p.locator('.screen.due .quiz-review .btn-primary').click();
-  await p.locator('.due-done').waitFor();
-  await onePrimary(p, 'prep done');
+  await p.locator('.due-done.deck-top').waitFor();
   const st = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   if (JSON.stringify(st.courses.eng.prepped) !== JSON.stringify([st.events[0].id])) throw new Error(`prepped: ${JSON.stringify(st.courses.eng.prepped)}`);
   if (Object.values(st.days).reduce((a, b) => a + b, 0) !== 1) throw new Error('a prep session counts once');
-  await p.locator('.due-done ~ .btn-primary').click();
+  await p.locator('.due-done .due-back').click();
   await p.locator('.course-today').waitFor();
   if ((await p.locator('.course-today').innerText()).includes('Voor Netcongestie')) throw new Error('Today still offers the refresh');
   await c.close();
@@ -3201,66 +3216,66 @@ await step('layout: each home at 390 px in light and dark, one primary, bands, t
   // The weekend boss card (Fri-Sun, one per week) adds about 100 px, so the Spreken height is measured with this week's
   // boss round done (the same on every weekday) and, separately, with the card showing when the day allows it.
   const { c, p, shotP, dark } = await v9Context({ ui: { subject: 'start' }, history: [{ drill: 'boss', ts: Date.now() }] });
-  const ready = { start: '.start-next', speak: '.band-today .today-go', eng: '.course-eng .track', pm: '.course-pm .track' };
+  const ready = { start: '.start-next', speak: '.today-card .today-go', eng: '.course-eng .theme-grid', pm: '.course-pm .theme-grid' };
   for (const sub of ['start', 'speak', 'eng', 'pm']) {
     const redraw = async () => { await p.evaluate((x) => window.__app.setSubject(x), sub); await p.locator(ready[sub]).first().waitFor(); };
     await redraw();
-    await onePrimary(p, `${sub} home`);
+    const filled = sub === 'start' ? onePrimary : noPrimary; // a subject page is cards: nothing filled
+    await filled(p, `${sub} home`);
     const wide = await p.evaluate(() => document.documentElement.scrollWidth > 390);
     if (wide) throw new Error(`${sub} home scrolls sideways at 390 px`);
     await shotP(`98-home-${sub}`);
     await dark(`98-home-${sub}-dark`, redraw);
-    await onePrimary(p, `${sub} home (dark)`);
+    await filled(p, `${sub} home (dark)`);
   }
-  // Spreken with every group closed: at most about 2.5 screens.
+  // Spreken with every group closed: the strip, the five module cards and the bands.
   await p.evaluate(() => window.__app.setSubject('speak'));
-  await p.locator('.band-today .today-go').waitFor();
+  await p.locator('.today-card .today-go').waitFor();
   if (await p.locator('details.drill-group[open]').count()) throw new Error('groups open by default');
   const tall = await p.evaluate(() => document.documentElement.scrollHeight / window.innerHeight);
-  if (tall > 2.6) throw new Error(`Spreken home is ${tall.toFixed(2)} screens tall`);
+  if (tall > SPEAK_TALL) throw new Error(`Spreken home is ${tall.toFixed(2)} screens tall`);
   // Fri-Sun with the boss card still open: that one extra card may add at most 0.2 screen.
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('spraakwater:v1')); s.history = []; localStorage.setItem('spraakwater:v1', JSON.stringify(s)); });
   await p.reload();
-  await p.locator('.band-today .today-go').waitFor();
+  await p.locator('.today-card .today-go').waitFor();
   const tallBoss = await p.evaluate(() => document.documentElement.scrollHeight / window.innerHeight);
-  if (tallBoss > 2.8) throw new Error(`Spreken home with the boss card is ${tallBoss.toFixed(2)} screens tall`);
+  if (tallBoss > SPEAK_TALL + 0.2) throw new Error(`Spreken home with the boss card is ${tallBoss.toFixed(2)} screens tall`);
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('spraakwater:v1')); s.history = [{ drill: 'boss', ts: Date.now() }]; localStorage.setItem('spraakwater:v1', JSON.stringify(s)); });
   await p.reload();
-  await p.locator('.band-today .today-go').waitFor();
-  // The next round is on top, then the lesson; the quests fold comes last in Vandaag. Terugluisteren is in the last band.
+  await p.locator('.today-card .today-go').waitFor();
+  // The next round is on top, then the module cards; the quests fold comes last in Vandaag. Terugluisteren is in the last band.
+  const top = await p.evaluate(() => [...document.querySelector('.speak-home').children].map((e) => e.className));
+  const at = (re) => top.findIndex((c) => re.test(c));
+  if (!(at(/today-card/) < at(/theme-stage/) && at(/theme-stage/) < at(/^bands/))) throw new Error(`Spreken order: ${top.join(' | ')}`);
   const order = await p.locator('.band-today > *').evaluateAll((els) => els.map((e) => e.className));
-  if (!order[1].includes('today-card') || !order[2].includes('btn-hero') || !order[order.length - 1].includes('quest-card')) throw new Error(`Vandaag order: ${order.join(' | ')}`);
+  if (!order[order.length - 1].includes('quest-card')) throw new Error(`Vandaag order: ${order.join(' | ')}`);
   await p.locator('.band-real .lb-entry').waitFor();
-  // Course homes: exactly one track open, the one with the next step; Begrippen and the real week in one row.
-  await p.evaluate(() => window.__app.setSubject('eng'));
-  await p.locator('.course-eng .track').first().waitFor();
-  // Engineering has a map now, like Projecten. UI phase 5 (F6): under the map one closed row, "Alle modules als lijst",
-  // not a fold per zone; open, it lists the map's zones in the map's order, each with its field's modules.
-  if (await p.locator('.course-eng details.track[open]').count() !== 0) throw new Error('expected no open track under the map');
-  const zoneList = async (subject) => {
+  // Course homes: one card per zone of the map, in the order of the fields; turned, it lists that field's modules.
+  const themeCards = async (subject) => {
+    await p.evaluate((x) => window.__app.setSubject(x), subject);
+    await p.locator(`.course-${subject} .theme-grid`).waitFor();
     const want = await p.evaluate(async (s) => { const [{ mapFor }, { FIELDS }] = await Promise.all([import('/src/content/courses/maps/index.js'), import('/src/content/courses/index.js')]);
-      return mapFor(s).zones.map((z) => ({ name: z.label.nl, n: FIELDS.find((f) => f.id === z.field).modules.length })); }, subject);
-    if (await p.locator(`.course-${subject} details.track`).count() !== 1 || await p.locator(`.course-${subject} details.track-zone`).count()) throw new Error(`${subject}: expected one list row under the map, no zone folds`);
-    const row = p.locator(`.course-${subject} details.all-modules`);
-    if (!/^Alle modules als lijst$/.test((await row.locator('summary h2').innerText()).trim())) throw new Error(`${subject}: list row title ${await row.locator('summary h2').innerText()}`);
-    const got = await row.locator('.zone-list').evaluateAll((ss) => ss.map((z) => ({ name: z.querySelector('.topic-title').textContent, n: z.querySelectorAll('.module-row').length })));
-    if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${subject} zone list ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
+      const zones = mapFor(s).zones.map((z) => z.field);
+      return FIELDS.filter((f) => zones.includes(f.id)).map((f) => ({ id: f.id, n: f.modules.length })); }, subject);
+    const got = [];
+    for (let i = 0; i < want.length; i++) {
+      const card = p.locator(`.course-${subject} .theme-card`).nth(i);
+      const id = await card.getAttribute('data-theme-id');
+      await card.click();
+      await p.locator(`.course-${subject} .theme-back`).waitFor();
+      got.push({ id, n: await p.locator(`.course-${subject} .theme-row`).count() });
+      await p.locator(`.course-${subject} .theme-turn`).click();
+      await p.locator(`.course-${subject} .theme-grid`).waitFor();
+    }
+    if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${subject} cards ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
   };
-  await zoneList('eng');
-  await p.locator('.course-eng details.all-modules > summary').click();
-  await p.locator('.course-eng details.all-modules[open] .module-row', { hasText: 'Capaciteit en flow' }).waitFor();
-  await p.locator('.quick-row .glossary-entry').waitFor();
-  if (await p.locator('.quick-row .rw-entry').count()) throw new Error('My real week is still in the quick row');
-  const tiers = await p.locator('.course-eng details.track[open] .module-meta .tier').allInnerTexts();
-  if (!tiers.length || tiers.some((x) => !/^(INSTAP|VERDIEPING|SPECIALIST)$/i.test(x.trim()))) throw new Error(`module tiers: ${[...new Set(tiers)]}`);
-  if (await p.locator('.course-eng .module-meta', { hasText: /Werkkennis|Gevorderd/i }).count()) throw new Error('a module label uses a topic level name');
-  // Projecten: the map's zones too, a collapsed one opens on tap.
-  await p.evaluate(() => window.__app.setSubject('pm'));
-  await p.locator('.course-pm .track').first().waitFor();
-  await zoneList('pm');
-  await p.locator('.course-pm details.all-modules > summary').click();
-  await p.locator('.course-pm details.all-modules[open] .zone-list').last().locator('.module-row').first().waitFor();
-  await shotP('98-home-pm-agile-open');
+  await themeCards('eng');
+  await p.locator('.subject-quiet .glossary-entry').waitFor();
+  if (await p.locator('.subject-page .rw-entry').count()) throw new Error('My real week is still on the subject page');
+  await themeCards('pm');
+  await p.locator('.course-pm .theme-card').last().click();
+  await p.locator('.course-pm .theme-back').waitFor();
+  await shotP('98-home-pm-card-turned');
   await c.close();
 });
 
@@ -3283,7 +3298,7 @@ await step('polish: the real week from Settings only; welcome text; settings ord
     await p.evaluate((x) => window.__app.setSubject(x), sub);
     await p.locator(`.course-${sub} .glossary-entry`).waitFor();
     if (await p.locator(`.course-${sub} .rw-entry`).count()) throw new Error(`My real week is still on the ${sub} home`);
-    await onePrimary(p, `course home ${sub}`);
+    await noPrimary(p, `course home ${sub}`);
   }
   await shotP('97-course-quick-row');
   // Settings: sync above the coach and the key.
@@ -3494,23 +3509,13 @@ const openTopicModule = async (p) => {
 group('path map');
 await step('topics: the path map in a module (fixture)', async () => {
   const { c, p, shotP } = await topicContext(topicSeed());
-  // The row on the course home keeps its progress line; the topics are on the module screen.
-  await p.locator('.course-home').waitFor();
-  if (!(await p.locator('.module-row', { hasText: 'Verspanen' }).locator('.module-meta', { hasText: '2/4 niveaus' }).count())) throw new Error('no levels count in the module row');
-  // v17 Task 12: the title is one line and the English name sits small under it, not inline.
-  const rowGeo = await p.evaluate(() => [...document.querySelectorAll('.module-row')].map((r) => {
-    const t = r.querySelector('.module-title').getBoundingClientRect();
-    const e = r.querySelector('.module-en-line');
-    const eb = e && e.getBoundingClientRect();
-    const tEl = r.querySelector('.module-title');
-    return { clipped: tEl.scrollWidth > tEl.clientWidth, h: t.height, lh: parseFloat(getComputedStyle(r.querySelector('.module-title')).lineHeight) || 24, under: eb ? eb.top >= t.bottom - 1 : null, enH: eb ? eb.height : 0, hasInline: !!r.querySelector('.module-en') };
-  }));
-  if (!rowGeo.length) throw new Error('no module rows');
-  for (const g of rowGeo) {
-    if (g.clipped) throw new Error(`a module title is cut off with an ellipsis at 390 px: ${JSON.stringify(g)}`);
-    if (g.h > g.lh * 1.6) throw new Error(`a module title wraps: ${JSON.stringify(g)}`);
-    if (g.under === false || g.hasInline) throw new Error(`English name not under the title: ${JSON.stringify(g)}`);
-  }
+  // The row on the card's back keeps the module's progress; the topics are on the module screen.
+  const row = await turnTo(p, 'eng.machining');
+  const counted = await p.evaluate(() => window.__app.t('subjectCountSr', 2, 4));
+  if (!(await row.locator('.sr', { hasText: counted }).count())) throw new Error('no count of passed lessons in the module row');
+  // No title is cut off at 390 px.
+  const cut = await p.locator('.theme-row-name').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+  if (cut.length) throw new Error(`module titles cut off: ${cut.join(', ')}`);
   if (await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) throw new Error('module rows scroll sideways');
   if (await p.locator('.course-home .topic-row').count()) throw new Error('the course home still unfolds topics');
   const mod = await openTopicModule(p);
@@ -3562,7 +3567,7 @@ await step('topics: the path map in a module (fixture)', async () => {
 // modules) before the next lesson. The two steps below turn the offer off to check the lesson pick.
 await step('topics: finishing a level offers its practice test as the next step (fixture)', async () => {
   const { c, p } = await topicContext(topicSeed());
-  await p.locator('.course-today[data-reason="test"] .guide-say', { hasText: 'Net open: toets wat je weet' }).waitFor();
+  await p.locator('.course-today[data-reason="test"] .strip-kicker', { hasText: 'Net open: toets wat je weet' }).waitFor();
   await c.close();
 });
 
@@ -3587,8 +3592,8 @@ await step('topics: where you are (fixture)', async () => {
   // v17 Task 6b: a lesson opened from the module screen returns to it; the course home is one tap away.
   await p.locator('.module-screen .module-next').waitFor();
   await p.locator('.module-screen .lesson-back').click();
-  await p.locator('.course-today .today-go', { hasText: 'Verder met Takt en lijnbalans' }).waitFor();
-  await onePrimary(p, 'course home after a topic lesson');
+  await p.locator('.course-today[data-lesson^="eng.flow.takt"] .today-go').waitFor();
+  await noPrimary(p, 'course home after a topic lesson');
   await shotP('114-today-topic');
   await p.getByRole('button', { name: 'Overzicht' }).click();
   await p.locator('.start-next[data-subject="eng"][data-lesson^="eng.flow."] .start-module', { hasText: 'Module Capaciteit en flow' }).waitFor();
@@ -3654,16 +3659,18 @@ await step('breadth-first: the last Basis lesson of Intake leads to Measure\'s f
   // Approach and tools (first on the road) has its four Basis lessons passed too, so Intake is next.
   const lessons = Object.fromEntries(['pm.approach.route', 'pm.approach.families', 'pm.approach.toolfamilies', 'pm.approach.systems', 'pm.intake.ask', 'pm.intake.stakeholders', 'pm.intake.done'].map((id, i) => [id, { read: 1000 + i, passed: 1000 + i }]));
   const { c, p, shotP } = await topicContext(testedTodaySeed({ courses: { pm: { lessons, sessions: [] } }, ui: { subject: 'pm', andonIntro: true } }, 'pm'));
-  await p.locator('.course-pm .course-today .today-go', { hasText: 'Verder met Businesscase en voorstel' }).waitFor();
-  if (await p.locator('.course-pm .map-place.is-next[data-module="pm.intake"]').count() !== 1) throw new Error('the map does not mark Intake');
+  await p.locator('.course-pm .course-today[data-lesson="pm.intake.value"] .today-go').waitFor();
+  await turnTo(p, 'pm.intake');
+  if (await p.locator('.course-pm .theme-row.is-next[data-module="pm.intake"]').count() !== 1) throw new Error('the card does not mark Intake');
   await p.locator('.course-today .today-go').click();
   await playLesson(p, 'pm', 'intake', 'pm.intake.value');
   const next = p.locator('.lesson-done .btn-primary');
   if ((await next.innerText()).trim() !== 'Volgende les: Meten · Het huidige proces zien · Basis') throw new Error(`next: ${await next.innerText()}`);
   await shotP('116-breadth-next-module');
   await p.getByRole('button', { name: 'Terug naar de cursus' }).click();
-  await p.locator('.course-pm .course-today .today-go', { hasText: 'Verder met Het huidige proces zien' }).waitFor();
-  if (await p.locator('.course-pm .map-place.is-next[data-module="pm.measure"]').count() !== 1) throw new Error('the map does not mark Meten');
+  await p.locator('.course-pm .course-today[data-module="pm.measure"] .today-go').waitFor();
+  await turnTo(p, 'pm.measure');
+  if (await p.locator('.course-pm .theme-row.is-next[data-module="pm.measure"]').count() !== 1) throw new Error('the card does not mark Meten');
   await c.close();
 });
 
@@ -3906,20 +3913,14 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
     await p.evaluate(() => window.__app.updateSettings({ theme: 'light' }));
     await p.waitForFunction(() => document.documentElement.dataset.theme === 'light');
   };
-  // On a course home Ken is in the card with the next step (14 Dec): one wolf, one bubble, and the button names the step.
-  const inCard = async (where, main) => {
-    const card = p.locator(`${main} .course-today`);
-    if (await p.locator(`${main} .guide`).count() !== 1 || await card.locator('img.guide').count() !== 1) throw new Error(`${where}: not one Ken, in the card with the next step`);
-    if (await card.locator('.bubble').count() !== 1 || !(await card.locator('.guide-say').innerText()).trim()) throw new Error(`${where}: not one bubble with a line`);
-    const h = await card.locator('.guide').evaluate((e) => e.getBoundingClientRect().height);
-    if (Math.abs(h - 72) > 1) throw new Error(`${where}: Ken ${h}px, expected 72`);
-    if (await card.locator('.guide-says button, .guide-says a').count()) throw new Error(`${where}: Ken is interactive`);
-    if (await p.locator(`${main} .guide-greeting`).count()) throw new Error(`${where}: a second greeting`);
-    if (/hieronder/.test(await card.locator('.guide-say').innerText())) throw new Error(`${where}: Ken points below`);
+  // A subject page is cards and the strip (24 Dec, design D): no Ken on it.
+  const noKen = async (where, main) => {
+    if (await p.locator(`${main} .guide, ${main} .guide-says, ${main} .guide-greeting`).count()) throw new Error(`${where}: Ken on a subject page`);
+    if (!(await p.locator(`${main} .course-today .strip-title`).innerText()).trim()) throw new Error(`${where}: the next step has no title`);
     if (await sideways()) throw new Error(`${where}: sideways scroll`);
   };
-  await inCard('Engineering home', '.course-eng');
-  await onePrimary(p, 'Engineering home with Ken');
+  await noKen('Engineering home', '.course-eng');
+  await noPrimary(p, 'Engineering home');
   await both('andon-eng');
   // Speaking home: above the first band; the one filled button stays.
   await p.locator('.subject-tab', { hasText: 'Spreken' }).click();
@@ -3930,30 +3931,21 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   await p.locator('.speak-home .guide-greeting .goal-line').waitFor();
   if (await p.locator('.speak-home .guide-say, .speak-home [data-line="intro"]').count()) throw new Error('speaking home: a bubble or an introduction');
   await p.evaluate(() => { const a = window.__app; a.setState({ ...a.state, xpDays: {} }); a.go('home'); });
-  await onePrimary(p, 'speaking home with Andon');
+  await noPrimary(p, 'speaking home with Andon');
   await both('andon-home');
-  // Projects home: Ken in "Your next step", which comes right under the standing and above the map.
+  // Projects home: no Ken either; with the daily goal half done the XP left is a small line at the bottom.
   await p.locator('.subject-tab', { hasText: 'Projecten' }).click();
-  await p.locator('.course-pm .map-card').waitFor();
-  await inCard('Projects home', '.course-pm');
-  if (!/course-today/.test(await p.locator('.course-pm > :nth-child(3)').getAttribute('class'))) throw new Error('the next step is not the first block under the standing');
+  await p.locator('.course-pm .theme-grid').waitFor();
+  await noKen('Projects home', '.course-pm');
   await both('andon-pm');
-  // One Ken and one guide line per screen: with the daily goal half done the XP left is a
-  // small line of its own at the bottom, not something he says.
   const guidesOn = (main) => p.evaluate((m) => {
     const el = document.querySelector(m);
     return { andons: el.querySelectorAll('.guide').length, lines: el.querySelectorAll('.guide-say, .guide-line').length };
   }, main);
   await p.evaluate(() => { const a = window.__app; a.setState({ ...a.state, xpDays: { ...a.state.xpDays, [a.today()]: 5 } }); a.go('home'); });
   await p.locator('.course-pm > .goal-line').waitFor();
-  const half = await guidesOn('.course-pm');
-  if (half.andons !== 1 || half.lines !== 1) throw new Error(`Projects home with the goal half done: ${JSON.stringify(half)}`);
   if ((await p.locator('.course-pm > .goal-line').innerText()).trim() !== 'Nog 25 XP tot je dagdoel.') throw new Error('the goal line (XP left)');
-  await inCard('Projects home with the goal half done', '.course-pm');
-  if (/XP/.test(await p.locator('.course-pm .course-today .guide-say').innerText())) throw new Error('Ken still carries the XP left');
-  // The button names the step; the map marks one place.
-  if (!/^Verder met \S/.test((await p.locator('.course-pm .today-go').innerText()).trim())) throw new Error('the button does not name the step');
-  if (await p.locator('.course-pm .map-place.is-next').count() !== 1) throw new Error('the map does not mark the next step');
+  await noKen('Projects home with the goal half done', '.course-pm');
   // Start screen: a new visitor gets his introduction, small, under the subjects; not the next day.
   await p.evaluate(() => { const a = window.__app; const { andonIntro, ...ui } = a.state.ui || {}; a.setState({ ...a.state, ui }); a.setSubject('start'); });
   await p.locator('.home.start .start-go').waitFor();
@@ -3970,7 +3962,7 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   await p.locator('.home.start .start-go').waitFor();
   if (await p.locator('.home.start .guide').count()) throw new Error('Ken introduces himself twice');
   await p.evaluate(() => window.__app.setSubject('pm'));
-  await p.locator('.course-pm .map-card').waitFor();
+  await p.locator('.course-pm .theme-grid').waitFor();
 
   // Module screen with an intro: Andon beside the heading, idle, one line.
   await p.locator('.subject-tab', { hasText: 'Engineering' }).click();
@@ -4036,19 +4028,18 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
     const m = document.querySelector('.course-eng');
     const card = m.querySelector('.course-today');
     const prev = card.previousElementSibling;
-    return { n: m.querySelectorAll('.guide, .guide-says, .guide-greeting').length, why: (card.querySelector('.today-why') || {}).textContent, gap: card.getBoundingClientRect().top - prev.getBoundingClientRect().bottom, second: [...m.children].filter((e) => !e.classList.contains('sr')).indexOf(card) };
+    return { n: m.querySelectorAll('.guide, .guide-says, .guide-greeting').length, why: (card.querySelector('.strip-kicker') || {}).textContent, gap: card.getBoundingClientRect().top - prev.getBoundingClientRect().bottom, second: [...m.children].filter((e) => !e.classList.contains('sr')).indexOf(card) };
   });
   if (off.n) throw new Error('Ken on the Engineering home with the guide off');
   if (!off.why) throw new Error('the reason for the next step is gone with the guide off');
-  if (off.second !== 1) throw new Error(`the next step is not right under the standing with the guide off: ${off.second}`);
+  if (off.second !== 1) throw new Error(`the next step is not right under the head with the guide off: ${off.second}`);
   if (off.gap > 40) throw new Error(`a gap of ${off.gap}px above the next step with the guide off`);
   await p.locator('.subject-tab', { hasText: 'Spreken' }).click();
   await p.locator('.speak-home').waitFor();
   if (await p.locator('.speak-home .guide, .speak-home .guide-greeting').count()) throw new Error('Andon on the speaking home with the guide off');
   await p.locator('.subject-tab', { hasText: 'Projecten' }).click();
-  await p.locator('.course-pm .map-card').waitFor();
+  await p.locator('.course-pm .theme-grid').waitFor();
   if (await p.locator('.course-pm .guide, .course-pm .guide-greeting').count()) throw new Error('Andon on the Projects home with the guide off');
-  if (!/course-today/.test(await p.locator('.course-pm > :nth-child(3)').getAttribute('class'))) throw new Error('the next step is not first with the guide off');
   await both('andon-home-off');
   await c.close();
 });
@@ -4458,8 +4449,7 @@ await step('flair: start ring and title, path map with the bronze seal, an old c
   await p.locator('.start-tile-eng').click();
   await p.locator('.course-home').waitFor();
   if (!(await p.locator('.top .title-tag', { hasText: 'Leerling' }).count())) throw new Error('no title on the Engineering home');
-  await p.locator('details.all-modules > summary').click(); // the list row stays closed under the map
-  const row = p.locator('.module-row', { hasText: 'Capaciteit en flow' });
+  const row = await turnTo(p, 'eng.flow');
   await row.locator('.medal-bronze', { hasText: 'Brons' }).waitFor();
   await shotP('flair-02-course-home-390');
   await row.click();
@@ -4487,7 +4477,7 @@ await step('flair: start ring and title, path map with the bronze seal, an old c
   await p.evaluate(() => window.__app.go('check', {}));
   await p.locator('main').first().waitFor();
   if (await p.evaluate(() => document.getElementById('app').dataset.screen) !== 'home') throw new Error('an old check route without a module did not land on home');
-  // Andon in a review: a miss lights the middle ochre, with one line.
+  // Ken on the back of a card in a review.
   await p.evaluate(() => window.__app.go('due', { subject: 'eng', questionIds: ['eng.flow.takt#r0', 'eng.flow.takt#r1'] }));
   const dueQs = await p.evaluate(async () => {
     const mod = await window.__app.openModule('eng', 'eng.flow');
@@ -4495,12 +4485,12 @@ await step('flair: start ring and title, path map with the bronze seal, an old c
     return [l.recall[0], l.recall[1]];
   });
   for (const [i, q] of dueQs.entries()) {
-    await p.locator('.quiz-card .quiz-progress', { hasText: `${i + 1}/2` }).waitFor();
-    if ('number' in q) { await p.locator('.quiz-card .quiz-num').fill(String(i === 0 ? q.number + 1000 : q.number).replace('.', ',')); await p.locator('.quiz-card .btn-primary').click(); }
-    else await optExact(p, '.quiz-card', i === 0 ? q.options.find((o) => o !== q.answer) : q.answer).click();
+    await p.locator('.quiz-card .fc-count', { hasText: `Vraag ${i + 1} van 2` }).waitFor();
+    if (i === 0) await answerQ(p, q, { wrong: true });
+    await answerQ(p, q);
+    if (i === 0) await dueNext(p);
   }
-  await p.locator('.quiz-review img.guide').waitFor();
-  if (await p.locator('.quiz-review .bubble').count() !== 1) throw new Error('Ken says one line on a miss');
+  await p.locator('.fc-back img.guide').waitFor();
   await shotP('flair-05-andon-review-390');
   await dark(true);
   await shotP('flair-05-andon-review-390-dark');

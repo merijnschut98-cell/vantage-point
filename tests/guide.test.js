@@ -235,9 +235,9 @@ test('every home shows at most one Andon and one guide line, also with the daily
       const c = guideCount(renderHomeOf(subject, st));
       // Speaking (unslop phase 4): Andon is there only with the goal line, and has no bubble.
       const quiet = subject === 'speak';
-      const start = subject === 'start';
-      assert.equal(c.andons, start ? 0 : quiet ? (Object.keys(st.xpDays).length ? 1 : 0) : 1, `${subject}: ${c.andons} Andons`);
-      assert.equal(c.lines, quiet || start ? 0 : 1, `${subject}: ${c.lines} guide lines`);
+      // Subject pages (24 Dec, design D): cards and a strip, no wolf; Speaking keeps the goal line beside him.
+      assert.equal(c.andons, quiet ? (Object.keys(st.xpDays).length ? 1 : 0) : 0, `${subject}: ${c.andons} Andons`);
+      assert.equal(c.lines, 0, `${subject}: ${c.lines} guide lines`);
     }
     const st = halfDone();
     const off = guideCount(renderHomeOf(subject, { ...st, settings: { ...st.settings, guide: false } }));
@@ -246,38 +246,29 @@ test('every home shows at most one Andon and one guide line, also with the daily
   }
 });
 
-// Look Task 6: on a course home Ken sits in the Continue card.
-const sayEl = (root) => root.querySelector('.course-today .guide-say');
-const sayOf = (root) => sayEl(root).textContent;
+// The strip of a subject page (24 Dec): the reason and the next step in words, no wolf.
+const strip = (root) => root.querySelector('.course-today .today-go').textContent;
 
-test('every subject home with the goal half done: a separate small goal line under the bubble; the bubble is never the XP left', () => {
+test('every subject home with the goal half done: a separate small goal line, and the XP left is nowhere else', () => {
   for (const subject of ['speak', 'pm', 'eng']) {
     const root = renderHomeOf(subject, halfDone());
     const line = root.querySelector('.goal-line');
     assert.ok(line, `${subject}: goal line`);
     assert.equal(line.textContent, 'Nog 12 XP tot je dagdoel.');
     assert.equal(renderHomeOf(subject, stOn()).querySelector('.goal-line'), null, 'nothing done yet: no goal line');
-    if (subject === 'speak') {
-      // Speaking: only the goal line, small beside the wolf; no bubble to compare with.
-      assert.equal(root.querySelector('.guide-say'), null);
-      continue;
-    }
-    assert.equal(line.tagName, 'P');
-    assert.notEqual(line, sayEl(root), 'not Andon\'s sentence');
-    assert.doesNotMatch(sayOf(root), /XP/, `${subject}: Ken does not carry the XP left`);
-    assert.ok(sayOf(root).length > 3);
-    assert.equal(renderHomeOf(subject, { ...stOn(), xpDays: { '2026-11-02': 30 } }).querySelector('.goal-line'), null, 'goal reached: no goal line');
+    assert.equal(root.querySelector('.guide-say'), null);
+    assert.doesNotMatch(strip(root), /XP tot/);
+    if (subject !== 'speak') assert.equal(renderHomeOf(subject, { ...stOn(), xpDays: { '2026-11-02': 30 } }).querySelector('.goal-line'), null, 'goal reached: no goal line');
   }
   // the start screen shows the goal as the ring only
   assert.equal(renderHomeOf('start', halfDone()).querySelector('.goal-line'), null);
 });
 
-test('Andon names the step instead of pointing below (Projects and Engineering homes)', () => {
+test('the strip names the step (Projects and Engineering)', () => {
   for (const subject of ['pm', 'eng']) {
     const root = renderHomeOf(subject, stOn());
-    // the Continue card's button names the step; Ken's bubble says why and never points below
-    assert.match(root.querySelector('.course-today .today-go').textContent, /Verder met \S/, subject);
-    assert.doesNotMatch(sayOf(root), /hieronder/);
+    assert.match(strip(root), /Volgende les · \S/, subject);
+    assert.doesNotMatch(strip(root), /hieronder/);
   }
 });
 
@@ -296,7 +287,7 @@ test('the step name is final on first paint: the topic from the index, no module
   assert.equal(loads, 0);
 });
 
-test('everything done on the Projects home: the done sentence is said once (Andon), not again in the card under him', () => {
+test('everything done on the Projects home: the done sentence is said once, and nothing is left to tap', () => {
   const lessons = Object.fromEntries(MODULES.filter((m) => m.subject === 'pm').flatMap((m) => m.lessons)
     .map((id) => [id, { passed: 1, situation: { ts: 1 }, sayIt: 1 }]));
   // v18: with every lesson done the next step is a practice test, one a day; one done today leaves nothing.
@@ -306,8 +297,9 @@ test('everything done on the Projects home: the done sentence is said once (Ando
   const root = renderHomeOf('pm', st);
   assert.equal(root.querySelector('.course-today').getAttribute('data-reason'), 'done');
   assert.equal(count(root), 1);
-  assert.equal(root.querySelectorAll('.map-place.is-next').length, 0, 'the map marks nothing');
-  // with the guide off the card keeps the sentence
+  assert.equal(root.querySelector('.course-today button'), null);
+  assert.equal(root.querySelectorAll('.theme-row.is-next').length, 0, 'no module is marked');
+  // the guide makes no difference here
   assert.equal(count(renderHomeOf('pm', { ...st, settings: { ...st.settings, guide: false } })), 1);
 });
 
@@ -372,11 +364,9 @@ test('introduction: a visit to a subject ends it', () => {
   assert.equal(back.querySelector('.guide'), null);
 });
 
-test('introduction: one Andon and one line on a first start, on the start screen and the course homes; the speaking home never introduces him', () => {
-  for (const subject of ['start', 'pm', 'eng']) {
-    assert.deepEqual(guideCount(renderHomeOf(subject, stNew())), { andons: 1, lines: 1 }, subject);
-  }
-  assert.deepEqual(guideCount(renderHomeOf('speak', stNew())), { andons: 0, lines: 0 }, 'speak');
+test('introduction: one Andon and one line on a first start, on the start screen; the subject pages never introduce him', () => {
+  assert.deepEqual(guideCount(renderHomeOf('start', stNew())), { andons: 1, lines: 1 }, 'start');
+  for (const subject of ['speak', 'pm', 'eng']) assert.deepEqual(guideCount(renderHomeOf(subject, stNew())), { andons: 0, lines: 0 }, subject);
 });
 
 test('storage keeps ui.andonIntro only as true; css has the wolf, the bubble and its tail', async () => {

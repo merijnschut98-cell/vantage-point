@@ -15,7 +15,7 @@ import engMap from '../src/content/courses/maps/eng.js';
 import { mapSvg } from '../src/ui/subjectmap.js';
 
 installFakeDom();
-const { mapProgress, allModulesRow } = await import('../src/ui/coursehome.js');
+const { mapProgress } = await import('./fixtures/mapprogress.js');
 const { renderModule } = await import('../src/ui/modulescreen.js');
 const { testRows } = await import('../src/ui/practicetest.js');
 const CSS = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
@@ -35,19 +35,19 @@ const app = (state = defaultState(), lang = 'nl') => {
 test('mapProgress: a count of passed levels for every place and every zone, from the state alone', () => {
   const flow = MODULES.find((m) => m.id === 'eng.flow');
   const two = flow.lessons.slice(0, 2);
-  const p = mapProgress(passedState(two), 'eng', engMap, translator('nl'));
+  const p = mapProgress(passedState(two), 'eng', engMap, 'nl');
   assert.deepEqual([p.places['eng.flow'].done, p.places['eng.flow'].total], [2, flow.lessons.length]);
   assert.equal(p.places['eng.quality'].done, 0);
   assert.equal(Object.keys(p.places).length, 26);
   assert.deepEqual(p.zones['eng.field.run'].done, 2);
   assert.equal(Object.keys(p.zones).length, 5);
   assert.match(p.places['eng.flow'].label, /2 van 16 niveaus/);
-  assert.match(mapProgress(passedState(two), 'eng', engMap, translator('en')).places['eng.flow'].label, /2 of 16 levels/);
+  assert.match(mapProgress(passedState(two), 'eng', engMap, 'en').places['eng.flow'].label, /2 of 16 levels/);
 });
 
 test('mapSvg with progress: a gauge in every place (phone and wide) and a "done/total" count on every zone', () => {
   const flow = MODULES.find((m) => m.id === 'eng.flow');
-  const progress = mapProgress(passedState(flow.lessons.slice(0, 4)), 'eng', engMap, translator('nl'));
+  const progress = mapProgress(passedState(flow.lessons.slice(0, 4)), 'eng', engMap, 'nl');
   for (const layout of [null, 'phone']) {
     const svg = mapSvg(engMap, { lang: 'nl', progress, layout, interactive: true });
     assert.equal((svg.match(/class="map-prog( is-done)?"/g) || []).length, 26, `${layout} gauges`);
@@ -67,12 +67,12 @@ test('mapSvg without progress is what it was (the films and the pins rely on it)
 
 test('a finished module shows its gauge full and marked done', () => {
   const m = MODULES.find((x) => x.id === 'eng.machining');
-  const svg = mapSvg(engMap, { lang: 'nl', progress: mapProgress(passedState(m.lessons), 'eng', engMap, translator('nl')), layout: 'phone' });
+  const svg = mapSvg(engMap, { lang: 'nl', progress: mapProgress(passedState(m.lessons), 'eng', engMap, 'nl'), layout: 'phone' });
   assert.match(svg, /class="map-prog is-done"/);
 });
 
 test('the gauge finds a free spot: under the title on the wide map, a corner on the phone, under the title where the corners are taken', () => {
-  const progress = mapProgress(defaultState(), 'pm', pmMap, translator('nl'));
+  const progress = mapProgress(defaultState(), 'pm', pmMap, 'nl');
   const spot = (svg, id) => {
     const g = svg.slice(svg.indexOf(`data-module="${id}"`));
     const [, y] = g.match(/class="map-prog-track" x="[^"]+" y="([^"]+)"/);
@@ -106,39 +106,6 @@ test('the gauge and count rules start with .subject-map-wrap, so the film kit do
     assert.ok(rules.length, sel);
     for (const r of rules) assert.match(r.trim(), /^\.subject-map-wrap /, r.trim());
   }
-});
-
-// ---- one list row under the map ----
-test('allModulesRow: one fold titled "Alle modules als lijst", with every module of the subject listed in the map\'s zones', () => {
-  for (const [subject, map, n] of [['eng', engMap, 26], ['pm', pmMap, 20]]) {
-    const a = app();
-    const row = allModulesRow(a, subject, map);
-    assert.equal(row.tagName, 'DETAILS');
-    assert.match(row.className, /all-modules/);
-    assert.match(row.querySelector('summary').textContent, /Alle modules als lijst/);
-    assert.equal(row.querySelectorAll('.module-row').length, n);
-    assert.equal(row.querySelectorAll('.zone-list').length, map.zones.length);
-    assert.equal(row.querySelectorAll('details.track').length, 0, 'no folds inside: one fold, one list');
-    row.querySelectorAll('.module-row')[0].click();
-    assert.equal(a.calls[0][0], 'module');
-  }
-  assert.match(allModulesRow(app(defaultState(), 'en'), 'eng', engMap).querySelector('summary').textContent, /All modules as a list/);
-});
-
-test('allModulesRow: the summary carries the subject\'s progress, and a zone head its own', () => {
-  const row = allModulesRow(app(passedState(MODULES.find((m) => m.id === 'eng.flow').lessons.slice(0, 3))), 'eng', engMap);
-  assert.match(row.querySelector('summary').textContent, /3\/\d+ klaar/);
-  assert.match(row.querySelectorAll('.zone-list')[0].textContent, /3\/64 klaar/);
-});
-
-test('the course home no longer builds the zone folds under the map', () => {
-  const src = fs.readFileSync(new URL('../src/ui/coursehome.js', import.meta.url), 'utf8');
-  assert.doesNotMatch(src, /function zoneSection/);
-  assert.match(src, /allModulesRow\(app, subject, map\)/);
-});
-
-test('words for the map home exist in both languages', () => {
-  for (const lang of ['nl', 'en']) for (const k of ['allModules', 'mapPlaceProgress', 'testsLockedLine']) assert.ok(STRINGS[lang][k], `${lang}: ${k}`);
 });
 
 // ---- the module screen ----

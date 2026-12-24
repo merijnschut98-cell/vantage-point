@@ -1310,3 +1310,11 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Review nine Projects banks | sonnet | - | - | - | approved; 13 near copies replaced |
 | 2026-12-24 | Clear questions: five power grid modules | sonnet | - | - | - | 159 rewritten; strict review running |
 | 2026-12-24 | Review moulding, lines, cost and the cyber law correction | sonnet | - | - | - | approved after repairs; law checked in Stb. 2026, 187 |
+| 2026-12-24 | Build the subject page (design D) | sonnet | 166 | - | 305k | built; opus review running |
+| 2026-12-24 | Strict reader of the grid lesson questions | opus | - | - | - | 36 repaired, safety points, merged in next-810 |
+| 2026-12-24 | Clear questions: Speaking and Engineering test banks (10 of 11) | sonnet | - | - | - | about 132 changed; own marks not recorded; strict second reader runs |
+| 2026-12-24 | Ophalen swipe back + practice tests in cards | opus | 131 | - | 191k | piece 1 in next-810; piece 2 (cards-2) to opus review |
+| 2026-12-24 | Clear questions: eight Engineering test banks | sonnet | - | - | - | 123 changed, 4 near copies replaced; strict reader runs |
+| 2026-12-24 | Second stricter round: pm.run, intake, plan, stuck, lead | opus | - | - | - | 227 of 649 rewritten (35%), 45 feedback only; fresh reader runs |
+| 2026-12-24 | Strict reader: eight Engineering test banks | opus | - | - | - | 66 questions + 37 feedbacks repaired; crane-hook item replaced; merged in next-811 |
+| 2026-12-24 | Strict review of the subject page | opus | 71 | - | 362k | ready; own turn replaced by flipTo, scroll place, tests restored; merged in next-811 |
