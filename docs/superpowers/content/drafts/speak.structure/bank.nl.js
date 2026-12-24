@@ -280,7 +280,7 @@ export default {
       source: {"lesson":"speak.structure.turn","quote":"Begin op een plek en een moment, vlak voor er iets gebeurt"},
       kind: "mc",
       q: "Na de training vertel je het team over zaterdag: jullie stonden 2-0 voor, zakten in en het werd 2-2. Met welke zin begin je?",
-      options: ["“Tien minuten voor tijd stonden we met z’n allen op onze eigen kopcirkel.”","“Zaterdag stonden we na twintig minuten al met 2-0 voor en liep alles.”","“Ik vind dat we veel te diep gaan staan zodra we voorstaan.”","“Dit seizoen hebben we al drie keer met het team een voorsprong weggegeven.”"],
+      options: ["“Tien minuten voor tijd stonden we met z’n allen op onze eigen kopcirkel.”","“Zaterdag stonden we na twintig minuten met 2-0 voor en liep het lekker.”","“Ik vind dat we veel te diep gaan staan zodra we voorstaan.”","“Dit seizoen hebben we al drie keer met het team een voorsprong weggegeven.”"],
       answer: "“Tien minuten voor tijd stonden we met z’n allen op onze eigen kopcirkel.”",
       why: "Begin op een plek en een moment vlak voor de draai. Na twintig minuten is te vroeg: dan komt de draai pas veel later. Een mening of het seizoenscijfer is een goed punt, maar dan is het verhaal al verteld voor het begint.",
       hint: "Waar sta je vlak voordat het misgaat?",

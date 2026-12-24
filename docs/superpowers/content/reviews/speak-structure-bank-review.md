@@ -46,3 +46,13 @@ A second blind score by the same reviewer means nothing, so this is an estimate,
 ## Not checked
 
 The items in the app, and on a phone: several options run to three short sentences.
+
+## Second review: a fresh reader (24 December)
+
+Answered first in Dutch from question and options only, shuffled, before any lesson, README or review was opened. **38 of 40 right:** 21 by common sense, 16 by knowledge of the subject, 1 guess (b14), no tell. The estimate of 8 above was far too low. Common sense above Basis: b4, b6, b8, b16, b18, b19, b20, b26, b27, b28, b29, b30, b34, b37. The two misses were b7 (the other frame was defensible from the question) and b12 (“of safety stock” looked harmless).
+
+Second answers and copies: b7 was open to a second frame; b33 had the sentence of a lesson option (“Zoveel uitval dus. Alleen:”); b29 had a lesson sentence as a wrong option; b40 carried on with the lesson's own case (dock, fixed loading times); b14 offered two facts that contradict each other without saying why. b17 has a weaker second (asking why), which the explanation covers.
+
+Repairs, nl and en: the question now settles it in b7 (you want his yes) and b14 (who measures differs per line). A wrong option that sounds sensible and breaks a rule of the lesson in b18, b19, b20, b23, b26, b27, b28, b34 and b37. New stem in b29, so that someone else's bigger story is the temptation. New sentence in b33, new case in b40. English: small fixes in b2, b4, b9, b10, b14, b15, b17, b18, b25.
+
+**Verdict: ready to wire in; the goal of at most 10 by common sense is probably just not met, and nobody has measured it.** Estimate: Basis b1, b2, b3, b21, b22, b23, b31 and above it b4, b6, b8, b30 (11), with b16, b26 and b29 doubtful. Questions on whose story it is and on what counts as a fitting example stay close to good manners. The lint keeps a few “offtopic” notes on wrong options; they are meant that way.

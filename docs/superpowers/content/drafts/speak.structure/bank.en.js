@@ -280,7 +280,7 @@ export default {
       source: {"lesson":"speak.structure.turn","quote":"Start in a place and at a moment, just before something happens"},
       kind: "mc",
       q: "After training you tell the team about Saturday: you were 2-0 up, dropped back and it ended 2-2. Which sentence do you start with?",
-      options: ["“With ten minutes left we were all standing on the edge of our own circle.”","“On Saturday we were 2-0 up after twenty minutes and all was going well.”","“I think our team drops far too deep as soon as we are ahead.”","“This season our team has already given away a lead three times.”"],
+      options: ["“With ten minutes left we were all standing on the edge of our own circle.”","“On Saturday we were 2-0 up after twenty minutes and it was going well.”","“I think our team drops far too deep as soon as we are ahead.”","“This season our team has already given away a lead three times.”"],
       answer: "“With ten minutes left we were all standing on the edge of our own circle.”",
       why: "Start in a place and at a moment just before the turn. Twenty minutes in is too early: the turn only comes much later. An opinion or the season figure may be a fine point, but then the story is told before it starts.",
       hint: "Where are you just before it goes wrong?",
