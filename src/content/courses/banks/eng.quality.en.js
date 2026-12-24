@@ -171,7 +171,7 @@ export default {
       text: "A process has a Cp of 1.6 and a Cpk of exactly 1.6. Then the mean sits in the ___ of the tolerance band.",
       accept: ["middle","centre","center"],
       choices: ["middle","upper third","outer quarter","lower limit"],
-      why: "Cpk is the distance from the mean to the nearest spec limit divided by 3σ, so it equals Cp only when the mean is exactly halfway between the limits. Any shift towards a limit lowers Cpk below Cp, while Cp stays the same.",
+      why: "Cp looks just at the spread, Cpk also at the distance to the nearest limit. If the mean is exactly in the middle, there is equal room on both sides and the two are the same. If it moves towards a limit, Cpk drops and Cp stays 1.6.",
     },
     {
       id: "b17",
@@ -318,7 +318,7 @@ export default {
       topic: "spc",
       level: 4,
       source: { lesson: "eng.quality.spcpractice", quote: "with a mediocre Cpk it leads to adjusting on noise" },
-      q: "A chart has a green zone in the middle of what the customer allows, with yellow at the edges and red outside. The process does not quite fit within those limits (Cpk 0.9). Operators adjust the machine several times a shift. Why does that happen?",
+      q: "Operators measure a part now and then and put it on a chart. Green is the middle of what the customer allows, yellow the edges, red is outside. The sizes vary so much that they do not quite fit within those limits (Cpk 0.9). The operators often adjust. Why?",
       options: ["The zones follow the spread of the process, so a wide spread widens the yellow zone and the adjustments follow","Even without a real change, parts often land in yellow because this process varies so widely, and they react to that","A chart like this is for counting and not for measuring, so on measured data it gives a false alarm at nearly any point","The chart makes the machine stop at a point in the green zone, so the operators adjust it to restart"],
       answer: "Even without a real change, parts often land in yellow because this process varies so widely, and they react to that",
       why: "The zones come from the customer’s requirement, not from the process. If the process varies as widely as that requirement, an ordinary part often lands in yellow. The operator adjusts although nothing has changed, and so makes the spread bigger. This chart (pre-control) suits only a process that stays well within the requirement.",

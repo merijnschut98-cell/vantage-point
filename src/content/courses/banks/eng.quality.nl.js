@@ -171,7 +171,7 @@ export default {
       text: "Een proces heeft een Cp van 1,6 en een Cpk van precies 1,6. Dan ligt het gemiddelde in het ___ van het tolerantieveld.",
       accept: ["midden","centrum"],
       choices: ["midden","bovenste derde","buitenste kwart","ondergrens"],
-      why: "Cpk is de afstand van het gemiddelde tot de dichtstbijzijnde specgrens gedeeld door 3σ, dus hij is alleen gelijk aan Cp als het gemiddelde precies halverwege de grenzen zit. Elke verschuiving naar een grens verlaagt Cpk onder Cp, terwijl Cp gelijk blijft.",
+      why: "De Cp kijkt alleen naar de spreiding, de Cpk ook naar de afstand tot de dichtstbijzijnde grens. Ligt het gemiddelde precies in het midden, dan is er naar beide kanten evenveel ruimte en zijn ze gelijk. Schuift het naar een grens toe, dan zakt de Cpk en blijft de Cp 1,6.",
     },
     {
       id: "b17",
@@ -318,7 +318,7 @@ export default {
       topic: "spc",
       level: 4,
       source: { lesson: "eng.quality.spcpractice", quote: "bij een matige Cpk leidt het tot bijsturen op ruis" },
-      q: "Een kaart heeft een groene zone in het midden van wat de klant toelaat, met geel aan de randen en rood erbuiten. Het proces past net niet binnen die grenzen (Cpk 0,9). Operators stellen de machine meerdere keren per ploeg bij. Waarom gebeurt dat?",
+      q: "Operators meten af en toe een deel en zetten het op een kaart. Groen is het midden van wat de klant toelaat, geel de randen, rood valt erbuiten. De maten lopen zo ver uiteen dat ze net niet binnen die grenzen passen (Cpk 0,9). De operators stellen vaak bij. Waarom?",
       options: ["De zones volgen de spreiding van het proces, dus een brede spreiding maakt de gele zone breder en dan volgt het bijstellen","Ook zonder echte verandering vallen er vaak delen in geel, omdat dit proces zo breed varieert, en daar reageren ze op","Zo’n kaart is voor tellen en niet voor meten, dus bij meetwaarden geeft hij bij bijna ieder punt loos alarm","De kaart laat de machine stoppen bij een punt in de groene zone, dus de operators stellen bij om te herstarten"],
       answer: "Ook zonder echte verandering vallen er vaak delen in geel, omdat dit proces zo breed varieert, en daar reageren ze op",
       why: "De zones komen uit de eis van de klant, niet uit het proces. Varieert het proces zo breed als die eis, dan komt een gewoon deel vaak in geel. De operator stelt bij terwijl er niets veranderd is, en maakt de spreiding zo groter. Deze kaart (pre-control) past alleen bij een proces dat ruim binnen de eis blijft.",
