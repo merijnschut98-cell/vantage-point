@@ -156,7 +156,7 @@ export default {
             ['Doen ze het een week later op de werkplek?', 'Gedrag'],
             ['Zijn er minder fouten in het eindproduct?', 'Resultaat'],
           ],
-          why: 'Reactie is de smiley, leren is wat ze weten, gedrag is wat ze op de werkplek doen en resultaat is wat het werk daardoor oplevert.',
+          why: 'Een leuke sessie zegt niet dat mensen iets leerden, en wie het kan uitleggen, doet het nog niet. Daarom kijk je ook op de werkplek en naar de fouten. Zo zie je waar het stokt: weten mensen het niet, of weten ze het wel en doen ze het niet?',
         },
       ],
       situation: {
@@ -358,7 +358,7 @@ export default {
             ['De vaste volgorde van de stappen, het lopen inbegrepen', 'Werkvolgorde'],
             ['Het kleinste aantal stuks dat in het proces moet liggen', 'Standaard onderhanden werk'],
           ],
-          why: 'De takt komt van de klant, de cyclustijd meet je op de vloer, de werkvolgorde legt de stappen vast en het onderhanden werk telt de stuks onderweg.',
+          why: 'De takttijd komt van de klant, de cyclustijd meet je op de vloer. Duurt een rondje langer dan de takttijd, dan loop je achter op de vraag. Met een vaste volgorde werken alle ploegen hetzelfde. Liggen er te weinig stuks in het proces, dan staat er iemand te wachten.',
         },
         {
           q: 'Voor één station op een inpaklijn leg je de beste manier van werken vast die je nu kent (standaardwerk). Zet de stappen in de juiste volgorde.',
@@ -560,7 +560,7 @@ export default {
             ['Haalt ook de standaardtijd en lost gewone problemen op', 'U'],
             ['Kan het anderen leren', 'O'],
           ],
-          why: 'I is nog in opleiding, L kan het alleen, U haalt ook tijd en problemen en alleen O kan het door anderen laten leren.',
+          why: 'Tussen L en U zit het tempo en het oplossen van problemen. Tussen U en O zit het uitleggen: iemand kan snel en goed werken en het toch nog niet aan een ander kunnen leren. Zo zie je op het bord wie een nieuwe collega kan inwerken.',
         },
         {
           q: 'Een cel houdt op een bord bij wie welk station kan (de vaardigheidsmatrix). Station 4 kan alleen Kees zelfstandig, en hij is met vakantie. Je wilt dat dit niet meer kan gebeuren. Kies alle juiste antwoorden.',
@@ -945,7 +945,7 @@ export default {
             'Kotter gaat over weerstand en ADKAR over de communicatie',
           ],
           answer: 'Kotter heeft acht stappen voor de organisatie, ADKAR vijf stappen die één persoon doorloopt',
-          why: 'Kotter kijkt naar de organisatie als geheel, ADKAR naar wat één persoon doorloopt. De andere opties wisselen de aantallen of de doelgroep om.',
+          why: 'Met Kotter plan je de verandering voor een hele organisatie: wie haar leidt en wanneer je de eerste resultaten laat zien. Met ADKAR kijk je waar één persoon vastloopt: weet die waarom het moet, wil die het en kan die het? Je kunt ze dus naast elkaar gebruiken.',
         },
       ],
       practice: [
@@ -1147,7 +1147,7 @@ export default {
             ['Iedereen knikt in het overleg, maar niemand vult het bord in', 'Passieve weerstand'],
             ['Een planner blijft stiekem de oude spreadsheet bijhouden', 'Verborgen weerstand'],
           ],
-          why: 'Hardop bezwaar maken is open, instemmen zonder handelen is passief en de oude manier in leven houden zonder het te zeggen is verborgen.',
+          why: 'Met open weerstand kun je het snelst iets: je weet wat iemand denkt en kunt erover praten. Bij de andere twee lijkt het of mensen het eens zijn. Passief is niets doen, verborgen is stil de oude manier blijven gebruiken. Dat merk je pas als je bij het werk gaat kijken.',
         },
         {
           q: 'Een insteller raakt door het nieuwe planbord echt zijn zaterdagse overwerkgeld kwijt en is boos. Kies alle goede reacties.',
@@ -1384,15 +1384,15 @@ export default {
       title: 'Overdragen aan de lijn',
       pre: [
         {
-          q: 'Wanneer is een overdracht aan de lijnorganisatie echt klaar?',
+          q: 'Je project levert een nieuwe werkwijze op. Een teamleider wordt daar de eigenaar van en gaat zonder jou verder. Wanneer is die overdracht echt klaar?',
           options: [
             'Als de eindpresentatie aan de stuurgroep en de plantmanager is gegeven',
-            'Als de documentatie en het KPI-blad naar de eigenaar zijn gestuurd',
+            'Als de documentatie en de cijfers naar de eigenaar zijn gestuurd',
             'Als de sponsor het eindrapport heeft getekend en de laatste factuur van het project is betaald',
-            'Als de eigenaar het enkele cycli zelfstandig draaide en zelf een probleem oploste',
+            'Als de eigenaar er een paar weken zelf mee werkte en zelf een probleem oploste',
           ],
-          answer: 'Als de eigenaar het enkele cycli zelfstandig draaide en zelf een probleem oploste',
-          why: 'Eigenaarschap bewijs je met doen, niet met documenten, presentaties of handtekeningen.',
+          answer: 'Als de eigenaar er een paar weken zelf mee werkte en zelf een probleem oploste',
+          why: 'Zolang jij meehelpt, weet je niet of het zonder jou ook loopt. Dat blijkt pas als er iets misgaat en de eigenaar het zelf oplost. Een presentatie, een document of een handtekening laat zien dat je iets hebt gegeven, niet dat de ander ermee kan werken.',
         },
       ],
       parts: [
@@ -1693,7 +1693,7 @@ export default {
           q: 'Bij een gelaagde procesaudit controleren drie niveaus van leidinggevenden of het werk volgens afspraak gaat. Koppel elk niveau aan hoe vaak het controleert.',
           kind: 'match',
           pairs: [['Teamleiders', 'Dagelijks'], ['Managers', 'Wekelijks'], ['De plantmanager', 'Maandelijks']],
-          why: 'Lagere lagen checken vaak, hogere lagen minder vaak: teamleiders dagelijks, managers wekelijks en de plantmanager maandelijks.',
+          why: 'Een teamleider staat dicht bij het werk en kan een fout dezelfde dag herstellen. Een manager ziet elke week of de teamleiders echt controleren. De plantmanager kijkt eens per maand mee, zodat mensen merken dat het ook daar belangrijk is.',
         },
         {
           q: 'Bij de follow-up is de KPI na het project gezakt. Welke reacties van jou passen? Kies alle juiste antwoorden.',
@@ -1878,7 +1878,7 @@ export default {
             ['Korte overleggen waarin acties worden afgesproken en nagelopen', 'Dagelijkse verantwoording'],
             ['Dat leidinggevenden het volhouden, ook in drukke weken', 'Leiderschapsdiscipline'],
           ],
-          why: 'De lijst is het leiderstandaardwerk, de borden zijn de visuele sturing, de korte overleggen zijn de dagelijkse verantwoording en het volhouden is de discipline.',
+          why: 'Op de borden zie je waar het werk achterloopt, en in het korte overleg spreek je af wie er iets aan doet. De vaste lijst zorgt dat een leidinggevende ook echt gaat kijken. Zonder discipline valt dat in een drukke week weg, en dan zakt de rest mee.',
         },
         {
           q: 'Een afdelingsleider gaat zelf langs de lijn kijken hoe het werk loopt (in Lean een gembawalk genoemd). Wat hoort daarbij? Kies alle juiste antwoorden.',
@@ -2023,27 +2023,27 @@ export default {
           why: 'Problemen ontstaan op de vloer; van onder naar boven komen ze dezelfde ochtend bij wie er middelen voor heeft. Van boven naar beneden geeft doelen door, maar laat problemen liggen.',
         },
         {
-          q: 'Een dagstart duurt 25 minuten omdat het team alle KPI’s van het bord voorleest, ook de groene. Waarom bespreek je alleen de rode vakjes?',
+          q: 'Een dagstart duurt 25 minuten, omdat het team alle cijfers van het bord voorleest, ook die op groen staan. Waarom bespreek je alleen de rode vakjes?',
           options: [
             'Omdat het team zich anders te veel op successen richt',
             'Omdat het management de groene cijfers al in het rapport ziet',
-            'Omdat groene vakjes pas in tier 2 besproken worden',
+            'Omdat groene vakjes pas in het volgende overleg aan de beurt zijn',
             'Omdat het overleg kort moet blijven en over afwijkingen gaat',
           ],
           answer: 'Omdat het overleg kort moet blijven en over afwijkingen gaat',
-          why: 'Groen loopt volgens plan; aandacht hoort bij wat afwijkt. Zo blijft de dagstart kort, een stuurmoment en geen rapportageronde.',
+          why: 'Bij groen loopt het volgens plan, dus daar hoeft nu niemand iets aan te doen. Bij rood moet het team vandaag iets beslissen. Lees je alles voor, dan is de tijd op voordat je bij de problemen bent.',
         },
         {
-          q: 'Het team meldt een materiaalprobleem, maar er is geen afspraak over wanneer iets omhoog moet. Wat maakt een escalatieregel compleet?',
+          q: 'Een team meldt een probleem met materiaal. Er is geen afspraak over wanneer zo’n probleem naar een hogere leidinggevende gaat. Jullie maken daar een regel voor. Wat moet er zeker in staan?',
           hint: 'Stel je een teamlid voor met een tekort aan de lijn. Wat heeft die persoon aan de regel nodig?',
           options: [
-            'Een lijst met de managers per tier en hun plaatsvervangers bij afwezigheid',
+            'Welke leidinggevende wanneer dienst heeft, en wie er dan invalt',
             'Wanneer het omhoog gaat, en dat het antwoord terugkomt op het teambord',
             'Een maximum aan het aantal problemen dat het team per week mag melden',
             'Een schriftelijke goedkeuring van de afdelingsleider voor een melding omhoog',
           ],
           answer: 'Wanneer het omhoog gaat, en dat het antwoord terugkomt op het teambord',
-          why: 'Zonder weg terug leert het team dat melden geen zin heeft. Een nummerlijst of een goedkeuringsstap regelt de route, maar niet het antwoord.',
+          why: 'Hoort het team niets terug, dan denkt het dat melden geen zin heeft en stopt het ermee. Een rooster zegt naar wie het gaat, maar niet wanneer iets omhoog moet of wat er daarna gebeurt. Goedkeuring of een maximum maakt melden juist moeilijker.',
         },
         {
           kind: 'best',
@@ -2246,7 +2246,7 @@ export default {
             ['Een vraag over een kernpunt, met ja of nee te beantwoorden door te kijken', 'Auditvraag'],
             ['Audits die een ritueel zijn geworden en waar niemand iets mee doet', 'Auditmoeheid'],
           ],
-          why: 'Direct herstellen haalt het risico weg, de uitvoeringsgraad telt de gedane audits, de auditvraag gaat over een kernpunt en auditmoeheid is de audit als ritueel.',
+          why: 'Een fout herstel je meteen, anders gaat het volgende stuk ook verkeerd. De uitvoeringsgraad laat zien of geplande audits echt gebeuren. Een vraag die je met kijken beantwoordt, geeft bij twee mensen hetzelfde antwoord. Gebeurt er niets met de uitkomst, dan vullen mensen de lijst op den duur zonder te kijken in.',
         },
         {
           q: 'De audits op de laslijn zijn groen, maar de klachten stijgen. Zet de stappen om de audit opnieuw in te richten in de juiste volgorde.',
@@ -2424,7 +2424,7 @@ export default {
             ['De planners werken elke dag volgens het bord', 'Uitkomst'],
             ['Twee procentpunt minder te late leveringen', 'Baat'],
           ],
-          why: 'Wat het project oplevert is output, het andere werken is de uitkomst, en de meetbare verbetering die daaruit volgt is de baat.',
+          why: 'Een bord aan de muur verandert nog niets. Pas als de planners ermee werken, kunnen er minder leveringen te laat komen. Vraag dus na een project niet alleen of het bord er hangt, maar ook of het gebruikt wordt en wat dat opleverde.',
         },
         {
           q: 'Je wilt na je project kunnen laten zien dat de winst er maanden later nog steeds is. Zet de stappen in de juiste volgorde.',
@@ -2616,7 +2616,7 @@ export default {
             ['Een machine die je niet hoeft te kopen', 'Vermeden kosten'],
             ['Uren op een machine die vrijkomen maar nog niets opleveren', 'Vrijgespeelde capaciteit'],
           ],
-          why: 'Wat uit de kosten verdwijnt is hard, wat je niet hoeft uit te geven zijn vermeden kosten en wat vrijkomt maar niet gebruikt wordt is vrijgespeelde capaciteit.',
+          why: 'Vraag je af of er straks echt minder geld uitgaat dan nu. Bij minder overwerk wel, en dat zie je in de boeken. Een machine die je niet koopt, verlaagt de kosten van nu niet. Vrije uren leveren pas iets op als je er extra werk mee doet.',
         },
         {
           q: 'Je project heeft vijf dingen opgeleverd. De controller telt iets pas als harde besparing als het bedrijf er minder geld aan uitgeeft dan vorig jaar. Welke tellen mee? Kies alle juiste antwoorden.',
@@ -2808,7 +2808,7 @@ export default {
             ['De kar stond niet klaar, dus we zochten materiaal', 'Waarom was er verschil?'],
             ['Voortaan staat de kar in de checklist', 'Wat houden we vast en wat doen we anders?'],
           ],
-          why: 'De vier vragen lopen van plan naar werkelijkheid, naar de reden van het verschil en tot slot naar wat je verandert.',
+          why: 'Eerst leg je het plan naast wat er gebeurde: 30 tegen 70 minuten. Dan weet je welk verschil je moet verklaren. De kar stond niet klaar, dus die zet je voortaan op de checklist. Begin je meteen met de reden, dan heeft ieder het over iets anders.',
         },
         {
           q: 'Na een lijnstop wil de teamleider leren. Zet de stappen van een korte review in de juiste volgorde.',
@@ -2985,7 +2985,7 @@ export default {
             ['Een lijn waar de nieuwe manier stabiel draait, als voorbeeld', 'Modellijn'],
             ['Een lokale eigenaar, een nulmeting en tijd voor training', 'Uitrolgereedheid'],
           ],
-          why: 'Kopiëren en verbeteren draait om het denken, de modellijn is het stabiele voorbeeld en de uitrolgereedheid zegt of een lijn klaar is om mee te doen.',
+          why: 'Neem je een oplossing over zonder te weten waarom ze werkt, dan past ze vaak niet, want geen lijn is hetzelfde. Op een modellijn kunnen mensen gaan kijken en vragen stellen. En zonder eigenaar of tijd voor training zakt een nieuwe lijn snel terug, dus dat check je vooraf.',
         },
         {
           q: 'Op lijn 1 controleren ze vóór elke klus met een korte checklist of alles klaarligt, en dat gaat al maanden goed. Je wilt dit nu op een tweede lijn invoeren. Zet de stappen in de juiste volgorde.',
