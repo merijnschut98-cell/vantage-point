@@ -899,7 +899,7 @@ export default {
           kind: 'all',
           options: ['What the job costs the customer', 'Which switch, in which station', 'Whether it has to be open or closed', 'What to check afterwards'],
           answers: ['Which switch, in which station', 'Whether it has to be open or closed', 'What to check afterwards'],
-          why: 'Each step names the switch and the station, open or close, by whom and in what order, and what to check afterwards. The cost to the customer is not in the switching plan. And why it gets checked: on 4 November 2006 a German grid operator switched off a 380 kV line over the river Ems so the new cruise ship Norwegian Pearl could pass. More than 15 million European households then lost power. The effects had not been properly calculated.',
+          why: 'Each step names the switch and the station, open or close, by whom and in what order, and what to check afterwards. The cost to the customer is not in the switching plan. And if the time moves, everyone has to be able to check again. On 4 November 2006 a German grid operator switched off a 380 kV line over the river Ems more than three hours earlier than planned, so the cruise ship Norwegian Pearl could pass. The neighbouring operators heard late. More than 15 million European households lost power.',
         },
       ],
       practice: [
