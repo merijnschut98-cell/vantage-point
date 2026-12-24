@@ -24,7 +24,7 @@ export default {
           id: 'but',
           title: 'What “yes, but” does',
           teach: [
-            'Corrie runs the filling line at an ice cream factory. “Could the shifts take turns inventing the flavour of the month?” You say: “Yes, but you’ll get liquorice ice.”\n\nShe hears no. The rest of the talk is about liquorice, or it is over.\n\nIn “Acknowledge first, then your view” you disagreed with an opinion. Here you don’t disagree. You just spotted a problem straight away.',
+            'Corrie runs the filling line at an ice cream factory. “Could the shifts take turns inventing the flavour of the month?” You say: “Yes, but you’ll get liquorice ice.”\n\nShe hears no. The rest of the talk is about liquorice, or it is over.\n\nIn “First acknowledge, then your view” you disagreed with an opinion. Here you don’t disagree. You just spotted a problem straight away.',
           ],
           why: [
             'From practice: after three times “yes, but”, people take the fourth idea to the canteen instead of to you.',
@@ -143,7 +143,7 @@ export default {
             '“Go ahead and tell them, we’ll see later if it works.”',
           ],
           answer: '“I’m happy to think along. Whether it’s on isn’t my call.”',
-          why: 'You keep your interest and say honestly what you can’t give. “I said it for your enthusiasm” takes her idea back after all. Letting it run seems kind, until the shift counts on it.',
+          why: 'You keep your interest and say honestly what you can’t give. “My yes was for your keenness” takes her idea back after all. Letting it run seems kind, until the shift counts on it.',
         },
         {
           q: 'In the practice round the voice says something you think is nonsense, and you have fifteen seconds. What do you do?',
@@ -353,6 +353,7 @@ export default {
           ],
           answer: '“The council bans fires this summer. What were you after?”',
           why: 'He knows why, and his wish stays on the table. “I’ll put it to head office” leaves him waiting for something that won’t come. A new name does not make the fire less open.',
+          lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
         },
         {
           q: 'Someone wants to put a gas heater in the camp shop tent against the cold. It can give off carbon monoxide and make people ill. What do you do first?',
@@ -447,7 +448,7 @@ export default {
             'Erik and Saskia each head a department. They both want the same meeting room, every Monday, for a whole year. You chair the meeting. They talk over each other.\n\nDon’t get louder. Speak slower and lower than they do, and hand out the turn: “Saskia, finish your sentence. Erik, you after that.”\n\nDon’t say “calm down now”. From practice: it sounds like a slap on the wrist.',
           ],
           why: [
-            'As with “Let me just finish my sentence”: a plain sentence in a plain voice. Whoever talks louder to get above them is joining in.',
+            'As with “Let me just finish this”: a plain sentence in a plain voice. Whoever talks louder to get above them is joining in.',
           ],
           ask: ['r0'],
         },

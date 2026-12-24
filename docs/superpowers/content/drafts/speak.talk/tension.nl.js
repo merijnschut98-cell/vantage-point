@@ -579,7 +579,7 @@ export default {
             '“Tien minuten pauze. Om elf uur verder, neem je dagen mee.”',
           ],
           answer: '“Tien minuten pauze. Om elf uur verder, neem je dagen mee.”',
-          why: 'De tijd en de opdracht staan erin. Koffie zonder afspraak loopt vaak uit op niets. Met “we zien wel” hoeft niemand iets mee te nemen.',
+          why: 'De tijd en de opdracht staan erin. Koffie zonder afspraak loopt vaak uit op niets. Met “we zien elkaar wel” hoeft niemand iets mee te nemen.',
         },
         {
           q: 'Tijdens het overleg zegt de ene collega tegen de andere: “Als je dit doorzet, wacht ik je vanavond op de parkeerplaats op.” Wat doe je?',
