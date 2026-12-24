@@ -208,7 +208,7 @@ export default {
       source: { lesson: "eng.ot.integration", quote: "het systeem waar dat gegeven officieel ontstaat en gewijzigd wordt" },
       kind: "best",
       q: "Voor hetzelfde product staat de cyclustijd op 14 s in de ERP-routing, 11 s in het MES en 12 s in het PLC-recept. Twee jaar geleden zijn de drie na een meting gelijkgezet. Wat is de beste eerste stap?",
-      options: ["De drie waarden houden en het verschil elke dag aan de planning melden","Een week de echte cyclustijd aan de machine meten en die naast de drie leggen","Afspreken in welk systeem de standaardtijd wordt gewijzigd; de rest neemt over","De PLC-waarde in ERP en MES overnemen, omdat de machine het dichtst bij het werk staat"],
+      options: ["De drie waarden houden en het verschil dagelijks aan de planning melden","Een week de echte cyclustijd aan de machine meten en die naast de drie leggen","Afspreken in welk systeem de standaardtijd wordt gewijzigd; de rest neemt over","De PLC-waarde in ERP en MES overnemen, omdat de machine het dichtst bij het werk staat"],
       answer: "Afspreken in welk systeem de standaardtijd wordt gewijzigd; de rest neemt over",
       close: "Een week de echte cyclustijd aan de machine meten en die naast de drie leggen",
       why: "Na de vorige meting waren de drie gelijk, en toch lopen ze weer uiteen: iedereen kan zijn eigen getal wijzigen. Spreek dus eerst af waar de tijd gewijzigd wordt. Was dat al geregeld en twijfelde je alleen aan de waarde, dan was meten de eerste stap.",

@@ -74,7 +74,7 @@ Blind: a second reader answered all 23 from the Dutch text, options shuffled, be
 A lesson question or example came back:
 
 - machining b47: the metrology lesson asks this as a recall question and has the same bore with a Cpk of 0.9 as its situation. Now the gauge R&R is the runner-up: the Cpk fell right after new clamps while the gauge stayed the same, so look at the clamps first. New source quote from the same lesson.
-- moulding b7: "measure on your own products" is the key of a lesson question and the answer to the lesson's situation. Best and runner-up have changed places: the purchase is settled and the supplier wants to know tomorrow which press goes. The question now says that the old presses are hydraulic. New source quote.
+- moulding b7: "measure on your own products" is the key of a lesson question and the answer to the lesson's situation. Best and runner-up have changed places: the purchase is settled and the supplier wants to know tomorrow which press goes. The question now says that the old presses are hydraulic.
 
 The runner-up went against a rule or was not the only one:
 

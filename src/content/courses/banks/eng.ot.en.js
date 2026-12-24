@@ -208,7 +208,7 @@ export default {
       source: { lesson: "eng.ot.integration", quote: "the system where it officially arises and is changed" },
       kind: "best",
       q: "For the same product the cycle time is 14 s in the ERP routing, 11 s in the MES and 12 s in the PLC recipe. Two years ago the three were set equal after a measurement. What is the best first step?",
-      options: ["Keep the three values and report the difference to planning every day","Measure the real cycle time at the machine for a week and compare the three","Agree in which system the standard time is changed; the others copy it","Copy the PLC value into the ERP and MES, because the machine is closest to the work"],
+      options: ["Keep the three values and report the difference to planning daily","Measure the real cycle time at the machine for a week and compare the three","Agree in which system the standard time is changed; the others copy it","Copy the PLC value into the ERP and MES, because the machine is closest to the work"],
       answer: "Agree in which system the standard time is changed; the others copy it",
       close: "Measure the real cycle time at the machine for a week and compare the three",
       why: "After the last measurement the three were equal, yet they have drifted apart again: everyone can change their own figure. So first agree where the time is changed. If that were already settled and you only doubted the value, measuring would be the first step.",

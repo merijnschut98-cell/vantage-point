@@ -72,7 +72,7 @@ export default {
       id: "b7",
       topic: "machine",
       level: 4,
-      source: { lesson: "eng.moulding.electric", quote: "dus het verschil zit vooral in de pauzes van de cyclus" },
+      source: { lesson: "eng.moulding.electric", quote: "Hij gebruikt alleen stroom als hij beweegt" },
       kind: "best",
       q: "Een spuitgieter vervangt één oude hydraulische pers door een volelektrische; de koop staat vast. De pers in vestiging A staat in elke cyclus lang te koelen, die in vestiging B beweegt bijna voortdurend. Beide verwerken evenveel kilo’s. Morgen wil de leverancier weten welke pers eruit gaat. Wat is het beste advies?",
       options: ["De pers in vestiging B vervangen, omdat de assen daar het vaakst bewegen","De oudste van de twee vervangen, want een oudere pers verbruikt meer stroom","De pers in vestiging A vervangen, omdat de pomp daar lang doordraait tijdens het koelen","Eerst op beide persen de kWh per kg op de eigen producten meten en dan pas kiezen"],
