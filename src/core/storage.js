@@ -71,7 +71,7 @@ const count = (v, max) => (typeof v === 'number' && Number.isFinite(v) ? Math.mi
 export const cleanXp = (v) => count(v, XP_MAX);
 export const cleanFreezes = (v) => count(v, FREEZES_MAX);
 export const cleanStreak = (v) => (isObject(v) && isDay(v.lastDay) ? { count: count(v.count, XP_MAX), lastDay: v.lastDay } : { count: 0, lastDay: null });
-export const validRound = (e) => isObject(e) && isMoment(e.ts) && isObject(e.metrics);
+export const validRound = (e) => isObject(e) && isMoment(e.ts) && isObject(e.metrics) && (e.transcript == null || typeof e.transcript === 'string');
 export const cleanXpDays = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([d, n]) => isDay(d) && typeof n === 'number' && Number.isFinite(n) && n >= 0));
 export const cleanGoal = (v) => (isObject(v) && GOAL_XP.includes(v.xp) && isTs(v.ts) ? { xp: v.xp, ts: v.ts } : { xp: 30, ts: 0 });
 const validMedal = (m) => isObject(m) && MEDAL_TIERS.includes(m.tier) && isTs(m.ts);

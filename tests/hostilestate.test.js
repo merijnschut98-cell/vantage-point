@@ -40,6 +40,7 @@ const HOSTILE = {
   'more streak freezes than there are days': { streak: { count: 3, lastDay: '0001-01-01' }, freezes: 1e30 },
   'a round at a moment no calendar has': { history: [round({ ts: 1e30 })] },
   'a round without numbers, and no round at all': { history: [null, 'x', { ts: now }, round()] },
+  'a round whose words are no text': { history: [round({ transcript: 7 }), round({ ts: now, transcript: [null] })] },
   'a badge and a medal at a moment no calendar has': { badges: { curious: 1e30 }, kenMedal: { ts: 1e30 } },
   'a session that is nothing': course({ sessions: [null, 'x', { toString: 1 }] }),
   'level checks of the wrong shape': course({ levelChecks: { ['__proto__']: { day: 'x' }, 'eng.flow/1': { day: '2026-12-24', n: 1e30, items: 'x' }, 'eng.flow/2': null } }),
