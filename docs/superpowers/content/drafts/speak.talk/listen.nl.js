@@ -16,7 +16,7 @@ export default {
             'Je wacht een paar tellen, misschien komt er nog iets',
           ],
           answer: 'Je wacht een paar tellen, misschien komt er nog iets',
-          why: 'Twee zinnen zijn vaak de aanloop. Je idee kan goed zijn, maar je weet nog niet of het bij zijn probleem past. In deze les hoor je wat er na die stilte kan komen.',
+          why: 'Twee zinnen zijn vaak nog maar het begin. Je idee kan goed zijn, maar je weet nog niet of het bij zijn probleem past. Wacht je even, dan vertelt hij vaak uit zichzelf verder.',
         },
       ],
       parts: [
@@ -222,7 +222,7 @@ export default {
             'Dat hij boos is op jou om de machine',
           ],
           answer: 'Dat het hem moeite heeft gekost',
-          why: 'Dat hoor je aan “eindelijk” en “rotding”. Een andere machine wil hij misschien ook, maar daar zei hij niets over. In deze les geef je zo’n tweede boodschap terug.',
+          why: '“Eindelijk” en “rotding” zeg je niet over iets wat vanzelf ging. Of hij een andere machine wil of boos op jou is, weet je niet: daar zei hij niets over.',
         },
       ],
       parts: [
@@ -426,7 +426,7 @@ export default {
             'Je noemt nog eens rustig wat de proef hem oplevert',
           ],
           answer: 'Je vraagt wat er voor hem niet mag misgaan bij deze proef',
-          why: 'Twee goede antwoorden hielpen niet, dus het gaat waarschijnlijk om iets wat hij nog niet noemde. Dat hij niet wil meedoen, is een gok, en geen aardige. In deze les leer je hoe je ernaar vraagt.',
+          why: 'Twee goede antwoorden hielpen niet, dus het gaat waarschijnlijk om iets wat hij nog niet noemde. Met een open vraag kan hij dat alsnog zeggen. Dat hij niet wil meedoen, is een gok, en geen aardige.',
         },
       ],
       parts: [
@@ -648,7 +648,7 @@ export default {
             'Dat vijf van de zes akkoord zijn, dus dat het plan door kan',
           ],
           answer: 'Dat hij niets zei, en dat je nog niet weet waarom',
-          why: 'Zwijgen kan ja zijn, nee, of “ik was er even niet bij”. Vijf keer knikken is mooi, maar juist hij moet ermee werken. In deze les leer je hoe je het vraagt zonder dat hij in het licht van zes koplampen staat.',
+          why: 'Zwijgen kan ja zijn, nee, of “ik was er even niet bij”. Vijf keer knikken zegt niets over de zesde, en juist hij moet ermee werken. Vraag het hem dus, liefst rustig met z’n tweeën.',
         },
       ],
       parts: [
@@ -743,7 +743,7 @@ export default {
           why: 'Juist omdat hij altijd praat, valt zijn stilte op. Wat het is, weet je nog niet, dus aan Loes valt er niets te vertellen. En vraag je de groep om een klacht, dan moet hij de enige zijn die er een heeft.',
         },
         {
-          q: 'Een projectgroep praat een half uur over nieuwe stellingen. Niemand zegt dat ze worden geplaatst in de drukste week voor Sinterklaas. De directeur die de week koos, zit erbij. De datum kan tot volgende maand nog schuiven. Wat is het beste?',
+          q: 'Een projectgroep praat een half uur over nieuwe stellingen in het magazijn. Niemand zegt dat ze worden geplaatst in de drukste week voor Sinterklaas. De directeur die de week koos, zit erbij. De datum kan tot volgende maand nog schuiven. Wat is het beste?',
           hint: 'Wie moet dit horen, en wie hoeft daar niet bij te zijn?',
           options: [
             'Je zegt het nu, dan hoort iedereen het tegelijk',

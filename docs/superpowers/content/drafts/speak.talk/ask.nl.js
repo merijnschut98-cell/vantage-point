@@ -16,7 +16,7 @@ export default {
             '“Heb je de klant al kunnen bellen?”',
           ],
           answer: '“Hoe is die ochtend voor jou verlopen?”',
-          why: 'Op de andere drie kan hij met ja of nee antwoorden, en dan is het gesprek weer van jou. In deze les leer je dat horen aan je eigen vraag, voordat je hem stelt.',
+          why: 'Op de andere drie kan hij met ja of nee antwoorden, en dan moet jij weer iets bedenken. Bij een vraag met “hoe” gaat hij vertellen, ook over dingen waar jij niet aan had gedacht.',
         },
       ],
       parts: [
@@ -213,7 +213,7 @@ export default {
             '“Een ramp? Zou een andere naald daar iets aan doen?”',
           ],
           answer: '“Wat maakt die nieuwe stof zo’n ramp voor je?”',
-          why: 'Haar woord “ramp” wil uitgepakt worden. Bij die andere naald hoor je het woord ook, maar dan met jouw oplossing erachter. De overige twee komen van je lijst. In deze les leer je zo een haak te kiezen.',
+          why: '“Ramp” is een sterk woord, en je weet nog niet wat ze ermee bedoelt. Met die andere naald geef je al een oplossing voordat je het probleem kent. De overige twee vragen komen van je lijst en gaan niet over wat haar dwarszit.',
         },
       ],
       parts: [
@@ -407,7 +407,7 @@ export default {
             '“Dus het ging fout bij het wegen, klopt dat?”',
           ],
           answer: '“Wat viel je vanochtend op aan het voer?”',
-          why: 'Je weet nog niets. Begin breed, dan vertelt hij wat hij zag. De andere drie vragen over één ding waar je zelf op gokt. In deze les zie je de volgorde.',
+          why: 'Je weet nog niets, dus laat je hem eerst vertellen wat hij zag. De andere drie vragen gaan over één ding waar je zelf op gokt. Gok je mis, dan zegt hij nee, en weet je nog steeds bijna niets.',
         },
       ],
       parts: [
@@ -555,9 +555,9 @@ export default {
           why: 'Iemand kan gewond raken: plaats, mensen en melden. Een brede vraag, een samenvatting of een denkvraag kost tijd die er niet is.',
         },
         {
-          q: 'Je vroeg breed wat er speelt. Stefan vertelt: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Nu is hij stil. Met welke zinnen ga je goed verder over de vogels? Kies alle juiste antwoorden.',
+          q: 'Stefan maakt in een dierentuin het voer klaar. Hij vertelt je: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Met welke zinnen ga je goed verder over de vogels? Kies alle juiste antwoorden.',
           kind: 'all',
-          hint: 'Waar in de trechter ben je nu?',
+          hint: 'Wat weet je nog niet precies over de vogels?',
           options: [
             '“Wat speelt er verder nog allemaal in de keuken?”',
             '“Hoe laat kregen de vogels gisteren hun voer?”',
@@ -569,7 +569,7 @@ export default {
             '“Hoe laat kregen de vogels gisteren hun voer?”',
             '“Welke kar komt als laatste bij de vogels aan?”',
           ],
-          why: 'Het brede stuk heb je. Nu één ding precies: hoe laat, of welke kar. Controleren doe je met wat hij zei, en over terugzetten zei hij niets. Een eigen kar is jouw oplossing, en je weet nog niet eens hoe laat “te laat” is.',
+          why: 'Je weet nu wat er allemaal speelt, dus vraag je door op één ding: hoe laat, of welke kar. Dat de koelcel terug moet, zei hij niet, dus dat kun je ook niet samenvatten. Een eigen kar is jouw oplossing, en je weet nog niet eens hoe laat “te laat” is.',
         },
       ],
       practice: [
@@ -618,7 +618,7 @@ export default {
             '“Het team vraagt het me: wat is er met het budget?”',
           ],
           answer: '“Het team vraagt het me: wat is er met het budget?”',
-          why: 'Zij hoort waarom je vraagt, en dan de vraag zelf. In deze les leer je wat je daarna doet, ook als ze niet antwoordt.',
+          why: 'Ze hoort eerst waarom je het vraagt, en dan de vraag zelf. “Geschrapt of niet?” klinkt als een aanval. Zeg je dat mensen zich zorgen maken, dan vraag je niets, en krijg je misschien ook geen antwoord.',
         },
       ],
       parts: [

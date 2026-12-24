@@ -16,7 +16,7 @@ export default {
             '“Good idea. Just put it on the list for now.”',
           ],
           answer: '“Yes, and we could start by the door, with a few.”',
-          why: 'The watering is a real question, and it will come. If it comes first, the idea has shrunk before you know it. This lesson shows how to add something first, without promising that it will happen.',
+          why: 'With “yes, and” you think along, and he goes on about his plants. Who will water them is a good question, but ask it first and he has to defend his idea at once. “Put it on the list” closes the conversation.',
         },
       ],
       parts: [
@@ -228,7 +228,7 @@ export default {
             'With the part of his idea that you can use',
           ],
           answer: 'With the part of his idea that you can use',
-          why: 'An idea that can’t be done often holds a wish that is sound. Start with the reason against, and that is all he hears. This lesson also covers saying an honest no when it really can’t be done.',
+          why: 'In an idea that can’t be done there is often something that is right. Name that first, and he notices that it pays to think along. Start with why it can’t be done, and that is mostly what he remembers. You give the reason afterwards, honestly.',
         },
       ],
       parts: [
@@ -438,7 +438,7 @@ export default {
             'You talk more slowly yourself and ask for turns',
           ],
           answer: 'You talk more slowly yourself and ask for turns',
-          why: 'Your own pace is something you can choose. Shouting “calm down” adds a third loud voice. This lesson shows what can follow that first sentence, and when calming is no longer the job.',
+          why: 'If you talk more slowly, others often follow by themselves. And when they take turns they can hear each other again. Shouting “calm down” adds a third loud voice. If you pick a winner, the other one stops listening.',
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
         },
       ],
@@ -670,7 +670,7 @@ export default {
             'You promise that you will sort the clothes out yourself today',
           ],
           answer: 'You honour the point, say who picks it up and ask today’s question',
-          why: 'Someone who knows the point won’t vanish can let go of it. This lesson also has you weigh first whether the side track may be the real subject.',
+          why: 'Once they know who picks up the point, they can let go of it. If you only say it isn’t on the agenda, someone feels cut off. Sorting out the clothes yourself sounds kind, but you may be promising something that isn’t yours to decide.',
         },
       ],
       parts: [
@@ -819,7 +819,7 @@ export default {
         },
         {
           q: 'You are chairing a meeting about the stock count. A colleague has drifted off to the Christmas hamper. Which one sentence best brings you all back?',
-          hint: 'Lay each sentence beside the three steps. What is missing?',
+          hint: 'What does he want to hear before he lets go of the hamper?',
           options: [
             '“That hamper matters, I’ll ask on Friday. Now: who counts hall two?”',
             '“That hamper really matters. But for now: who counts hall two?”',

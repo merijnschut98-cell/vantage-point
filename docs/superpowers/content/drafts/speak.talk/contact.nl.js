@@ -17,7 +17,7 @@ export default {
           ],
           answer: 'Je zegt iets gewoons over wat jullie allebei zien, zoals de rij',
           lintOk: 'de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen',
-          why: 'Slim hoeft niet. Een gewone zin zegt al: ik zie je staan. In deze les hoor je wat er na die zin kan komen, en wat je doet als er niets komt.',
+          why: 'Slim hoeft niet. Met een gewone zin over de rij laat je merken dat je haar ziet, en ze kan er makkelijk iets op terugzeggen. Vragen hoe haar hele afdeling in elkaar zit, is veel voor bij de koffie.',
         },
       ],
       parts: [
@@ -211,7 +211,7 @@ export default {
           ],
           answer: 'Je zegt dat je de trein moet halen en dat je het leuk vond',
           lintOk: 'de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen',
-          why: 'Eén eerlijke zin, en hij hoeft niets te raden. In deze les leer je hoe je een gesprek eerst op gang houdt, en het daarna zo afsluit.',
+          why: 'Met één eerlijke zin weet hij waarom je gaat, en dat het niet aan hem ligt. Blijf je weg na een drankje, of kijk je steeds op je telefoon, dan moet hij raden wat er is.',
         },
       ],
       parts: [
@@ -413,7 +413,7 @@ export default {
             'Zodra je naast hem staat, hard genoeg om over de band te komen',
           ],
           answer: 'Als hij even opkijkt of de band stilstaat, en dan kort',
-          why: 'Een knik kan altijd, een gesprek niet. In deze les lees je eerst de plek, en kijk je daarna wat je er vraagt.',
+          why: 'Hij heeft zijn ogen en handen nodig voor de flessen, dus een gesprek stoort hem nu. Staat de band stil of kijkt hij op, dan heeft hij even tijd. Aan het eind van zijn dienst wil hij waarschijnlijk naar huis.',
         },
       ],
       parts: [
@@ -642,7 +642,7 @@ export default {
             'Een richtprijs noemen, zodat ze weet waar ze aan toe is',
           ],
           answer: 'Uitzoeken of ze er hier en nu over verder wil praten',
-          why: 'Een probleem noemen is nog geen vraag om hulp. Jij kunt gelijk hebben dat je het kunt oplossen, en zij toch gewoon stoom afblazen. In deze les leer je het verschil te zien, en wat je dan doet.',
+          why: 'Wie een probleem noemt, vraagt nog niet om hulp. Misschien wil ze gewoon even klagen. Begin je meteen over wat jullie doen of wat het kost, dan voelt het voor haar alsof je iets wilt verkopen.',
         },
       ],
       parts: [

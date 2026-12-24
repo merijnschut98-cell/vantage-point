@@ -16,7 +16,7 @@ export default {
       "You wait a few counts, there may be something more to come"
      ],
      "answer": "You wait a few counts, there may be something more to come",
-     "why": "Two sentences are often just the run-up. Your idea may be good, but you do not know yet whether it fits his problem. In this lesson you hear what can come after that silence."
+     "why": "Two sentences are often just the beginning. Your idea may be good, but you don’t know yet whether it fits his problem. If you wait a moment, he will often go on by himself."
     }
    ],
    "parts": [
@@ -249,7 +249,7 @@ export default {
       "That he blames you for that thing"
      ],
      "answer": "That it cost him a lot of trouble",
-     "why": "You hear that in “finally” and “wretched”. He may want another machine too, but he said nothing about that. In this lesson you give back a second message like this one."
+     "why": "You don’t say “finally” and “wretched” about something that went smoothly. Whether he wants another machine or blames you, you don’t know: he said nothing about that."
     }
    ],
    "parts": [
@@ -489,7 +489,7 @@ export default {
       "You calmly repeat what the trial will bring him"
      ],
      "answer": "You ask what must not go wrong for him in this trial",
-     "why": "Two good answers did not help, so it is probably about something he has not mentioned yet. That he does not want to join in is a guess, and not a kind one. In this lesson you learn how to ask about it."
+     "why": "Two good answers did not help, so it is probably about something he has not mentioned yet. With an open question he can still say it. That he does not want to join in is a guess, and not a kind one."
     }
    ],
    "parts": [
@@ -749,7 +749,7 @@ export default {
       "That five out of six agree, so that the plan can go ahead"
      ],
      "answer": "That he kept quiet, and that you don’t know why yet",
-     "why": "Silence can be yes, no, or “I was miles away”. Five nods are nice, but he is the one who has to work with it. In this lesson you learn how to ask without putting him in the beam of six headlights."
+     "why": "Silence can be yes, no, or “I was miles away”. Five nods say nothing about the sixth person, and he is the one who has to work with it. So ask him, preferably calmly and just the two of you."
     }
    ],
    "parts": [
@@ -864,7 +864,7 @@ export default {
      "why": "Precisely because he always talks, his silence stands out. What it is, you do not know yet, so there is nothing to tell Loes. And if you ask the group for a complaint, he has to be the one person who has one."
     },
     {
-     "q": "A project group talks for half an hour about new racks. Nobody says they will be put up in the busiest week before Christmas. The director who chose the week is there. The date can still move until next month. What is best?",
+     "q": "A project group talks for half an hour about new racks in the warehouse. Nobody says they will be put up in the busiest week before Christmas. The director who chose the week is there. The date can still move until next month. What is best?",
      "hint": "Who has to hear this, and who does not need to be there?",
      "options": [
       "You say it now, so that everyone hears it at once",
@@ -994,7 +994,7 @@ export default {
       "“Have you been able to ring the customer?”"
      ],
      "answer": "“How did that whole morning go for you?”",
-     "why": "He can answer the other three with yes or no, and then the talking is yours again. In this lesson you learn to hear that in your own question, before you ask it."
+     "why": "He can answer the other three with yes or no, and then you have to think of something again. With a question that starts with “how” he tells the story, also about things you had not thought of."
     }
    ],
    "parts": [
@@ -1222,7 +1222,7 @@ export default {
       "“A disaster? Would a different needle help with that?”"
      ],
      "answer": "“What makes that new fabric such a disaster for you?”",
-     "why": "Her word “disaster” wants unpacking. The needle question uses the word too, but with your solution behind it. The other two come from your list. This lesson shows how to pick a hook like that."
+     "why": "“Disaster” is a strong word, and you don’t know yet what she means by it. With the different needle you already offer a solution before you know the problem. The other two questions come from your list and are not about what bothers her."
     }
    ],
    "parts": [
@@ -1461,7 +1461,7 @@ export default {
       "“So it went wrong this morning at the scales, right?”"
      ],
      "answer": "“What did you notice about the feed this morning?”",
-     "why": "You know nothing yet. Start wide, and he tells you what he saw. The other three ask about one thing you are guessing at. This lesson shows the order."
+     "why": "You know nothing yet, so you let him tell you first what he saw. The other three questions are about one thing you are guessing at. Guess wrong, and he says no, and you still know next to nothing."
     }
    ],
    "parts": [
@@ -1631,9 +1631,9 @@ export default {
      "why": "Someone can get hurt: place, people and report. A wide question, a summary or a thinking question takes time that isn’t there."
     },
     {
-     "q": "You asked wide what is going on. Stefan tells you: the cold room has moved, the carts bump into each other in the corridor and the birds get their feed too late. Now he is quiet. Which sentences take you further on the birds? Choose every right answer.",
+     "q": "Stefan prepares the feed in a zoo. He tells you: the cold room has moved, the carts bump into each other in the corridor and the birds get their feed too late. Which sentences take you further on the birds? Select all that apply.",
      "kind": "all",
-     "hint": "Where in the funnel are you now?",
+     "hint": "What do you not know exactly yet about the birds?",
      "options": [
       "“What else is going on in the kitchen?”",
       "“What time did the birds get their feed yesterday?”",
@@ -1645,7 +1645,7 @@ export default {
       "“What time did the birds get their feed yesterday?”",
       "“Which cart gets to the birds last?”"
      ],
-     "why": "You have the wide part. Now one thing, narrow: what time, or which cart. You check with what he said, and he said nothing about moving it back. A separate cart is your solution, and you don’t even know yet how late “too late” is."
+     "why": "You now know what is going on, so you ask further about one thing: what time, or which cart. He didn’t say the cold room has to go back, so you can’t sum that up either. A separate cart is your solution, and you don’t even know yet how late “too late” is."
     }
    ],
    "practice": [
@@ -1700,7 +1700,7 @@ export default {
       "“The team keeps asking: where’s the budget?”"
      ],
      "answer": "“The team keeps asking: where’s the budget?”",
-     "why": "She hears why you are asking, then the question itself. This lesson shows what you do next, also if she doesn’t answer."
+     "why": "She first hears why you are asking, and then the question itself. “Scrapped or not?” sounds like an attack. If you say that people are worried, you ask nothing, and you may get no answer either."
     }
    ],
    "parts": [
@@ -1931,7 +1931,7 @@ export default {
       "You nod and take out your phone, so she need not do anything"
      ],
      "answer": "You say something ordinary about what you can both see, like the queue",
-     "why": "It does not have to be clever. An ordinary sentence already says: I see you there. In this lesson you hear what can come after it, and what you do when nothing comes."
+     "why": "It does not have to be clever. An ordinary sentence about the queue shows that you have noticed her, and it is easy to say something back. Asking how her whole department is organised is a lot at the coffee machine."
     }
    ],
    "parts": [
@@ -2159,7 +2159,7 @@ export default {
       "You look at your phone a few times, so he gets the idea"
      ],
      "answer": "You say you have a train to catch and that you enjoyed it",
-     "why": "One honest sentence, and he has nothing to guess. In this lesson you first learn to keep a chat going, and then to end it like this."
+     "why": "With one honest sentence he knows why you are leaving, and that it isn’t about him. If you don’t come back with your drink, or keep looking at your phone, he has to guess what is wrong."
     }
    ],
    "parts": [
@@ -2388,7 +2388,7 @@ export default {
      ],
      "answer": "When he looks up or the belt stops, and then briefly",
      "lintOk": "the word list misses the link; every option is something a colleague would really say",
-     "why": "A nod is always possible, a conversation is not. In this lesson you read the place first, and then look at what you ask there."
+     "why": "He needs his eyes and hands for the bottles, so a conversation disturbs him now. When the belt stops or he looks up, he has a moment. At the end of his shift he probably wants to go home."
     }
    ],
    "parts": [
@@ -2658,7 +2658,7 @@ export default {
       "Name a rough price, so she knows where she stands"
      ],
      "answer": "Find out whether she wants to go on about it here and now",
-     "why": "Naming a problem is not yet asking for help. You may be right that you can solve it, and she may still just be letting off steam. In this lesson you learn to tell the two apart, and what you do then."
+     "why": "Someone who mentions a problem is not asking for help yet. Maybe she just wants to complain for a moment. If you start at once on what you do or what it costs, it feels to her as if you want to sell something."
     }
    ],
    "parts": [
@@ -2905,7 +2905,7 @@ export default {
       "“Good idea. Just put it on the list for now.”"
      ],
      "answer": "“Yes, and we could start by the door, with a few.”",
-     "why": "The watering is a real question, and it will come. If it comes first, the idea has shrunk before you know it. This lesson shows how to add something first, without promising that it will happen."
+     "why": "With “yes, and” you think along, and he goes on about his plants. Who will water them is a good question, but ask it first and he has to defend his idea at once. “Put it on the list” closes the conversation."
     }
    ],
    "parts": [
@@ -3145,7 +3145,7 @@ export default {
       "With the part of his idea that you can use"
      ],
      "answer": "With the part of his idea that you can use",
-     "why": "An idea that can’t be done often holds a wish that is sound. Start with the reason against, and that is all he hears. This lesson also covers saying an honest no when it really can’t be done."
+     "why": "In an idea that can’t be done there is often something that is right. Name that first, and he notices that it pays to think along. Start with why it can’t be done, and that is mostly what he remembers. You give the reason afterwards, honestly."
     }
    ],
    "parts": [
@@ -3392,7 +3392,7 @@ export default {
       "You talk more slowly yourself and ask for turns"
      ],
      "answer": "You talk more slowly yourself and ask for turns",
-     "why": "Your own pace is something you can choose. Shouting “calm down” adds a third loud voice. This lesson shows what can follow that first sentence, and when calming is no longer the job.",
+     "why": "If you talk more slowly, others often follow by themselves. And when they take turns they can hear each other again. Shouting “calm down” adds a third loud voice. If you pick a winner, the other one stops listening.",
      "lintOk": "a natural wrong answer from real life; it happens to share no word with the lesson"
     }
    ],
@@ -3663,7 +3663,7 @@ export default {
       "You promise that you will sort the clothes out yourself today"
      ],
      "answer": "You honour the point, say who picks it up and ask today’s question",
-     "why": "Someone who knows the point won’t vanish can let go of it. This lesson also has you weigh first whether the side track may be the real subject."
+     "why": "Once they know who picks up the point, they can let go of it. If you only say it isn’t on the agenda, someone feels cut off. Sorting out the clothes yourself sounds kind, but you may be promising something that isn’t yours to decide."
     }
    ],
    "parts": [
@@ -3835,7 +3835,7 @@ export default {
     },
     {
      "q": "You are chairing a meeting about the stock count. A colleague has drifted off to the Christmas hamper. Which one sentence best brings you all back?",
-     "hint": "Lay each sentence beside the three steps. What is missing?",
+     "hint": "What does he want to hear before he lets go of the hamper?",
      "options": [
       "“That hamper matters, I’ll ask on Friday. Now: who counts hall two?”",
       "“That hamper really matters. But for now: who counts hall two?”",

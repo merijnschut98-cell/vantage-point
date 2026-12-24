@@ -16,7 +16,7 @@ export default {
       "Je wacht een paar tellen, misschien komt er nog iets"
      ],
      "answer": "Je wacht een paar tellen, misschien komt er nog iets",
-     "why": "Twee zinnen zijn vaak de aanloop. Je idee kan goed zijn, maar je weet nog niet of het bij zijn probleem past. In deze les hoor je wat er na die stilte kan komen."
+     "why": "Twee zinnen zijn vaak nog maar het begin. Je idee kan goed zijn, maar je weet nog niet of het bij zijn probleem past. Wacht je even, dan vertelt hij vaak uit zichzelf verder."
     }
    ],
    "parts": [
@@ -249,7 +249,7 @@ export default {
       "Dat hij boos is op jou om de machine"
      ],
      "answer": "Dat het hem moeite heeft gekost",
-     "why": "Dat hoor je aan “eindelijk” en “rotding”. Een andere machine wil hij misschien ook, maar daar zei hij niets over. In deze les geef je zo’n tweede boodschap terug."
+     "why": "“Eindelijk” en “rotding” zeg je niet over iets wat vanzelf ging. Of hij een andere machine wil of boos op jou is, weet je niet: daar zei hij niets over."
     }
    ],
    "parts": [
@@ -489,7 +489,7 @@ export default {
       "Je noemt nog eens rustig wat de proef hem oplevert"
      ],
      "answer": "Je vraagt wat er voor hem niet mag misgaan bij deze proef",
-     "why": "Twee goede antwoorden hielpen niet, dus het gaat waarschijnlijk om iets wat hij nog niet noemde. Dat hij niet wil meedoen, is een gok, en geen aardige. In deze les leer je hoe je ernaar vraagt."
+     "why": "Twee goede antwoorden hielpen niet, dus het gaat waarschijnlijk om iets wat hij nog niet noemde. Met een open vraag kan hij dat alsnog zeggen. Dat hij niet wil meedoen, is een gok, en geen aardige."
     }
    ],
    "parts": [
@@ -749,7 +749,7 @@ export default {
       "Dat vijf van de zes akkoord zijn, dus dat het plan door kan"
      ],
      "answer": "Dat hij niets zei, en dat je nog niet weet waarom",
-     "why": "Zwijgen kan ja zijn, nee, of “ik was er even niet bij”. Vijf keer knikken is mooi, maar juist hij moet ermee werken. In deze les leer je hoe je het vraagt zonder dat hij in het licht van zes koplampen staat."
+     "why": "Zwijgen kan ja zijn, nee, of “ik was er even niet bij”. Vijf keer knikken zegt niets over de zesde, en juist hij moet ermee werken. Vraag het hem dus, liefst rustig met z’n tweeën."
     }
    ],
    "parts": [
@@ -864,7 +864,7 @@ export default {
      "why": "Juist omdat hij altijd praat, valt zijn stilte op. Wat het is, weet je nog niet, dus aan Loes valt er niets te vertellen. En vraag je de groep om een klacht, dan moet hij de enige zijn die er een heeft."
     },
     {
-     "q": "Een projectgroep praat een half uur over nieuwe stellingen. Niemand zegt dat ze worden geplaatst in de drukste week voor Sinterklaas. De directeur die de week koos, zit erbij. De datum kan tot volgende maand nog schuiven. Wat is het beste?",
+     "q": "Een projectgroep praat een half uur over nieuwe stellingen in het magazijn. Niemand zegt dat ze worden geplaatst in de drukste week voor Sinterklaas. De directeur die de week koos, zit erbij. De datum kan tot volgende maand nog schuiven. Wat is het beste?",
      "hint": "Wie moet dit horen, en wie hoeft daar niet bij te zijn?",
      "options": [
       "Je zegt het nu, dan hoort iedereen het tegelijk",
@@ -994,7 +994,7 @@ export default {
       "“Heb je de klant al kunnen bellen?”"
      ],
      "answer": "“Hoe is die ochtend voor jou verlopen?”",
-     "why": "Op de andere drie kan hij met ja of nee antwoorden, en dan is het gesprek weer van jou. In deze les leer je dat horen aan je eigen vraag, voordat je hem stelt."
+     "why": "Op de andere drie kan hij met ja of nee antwoorden, en dan moet jij weer iets bedenken. Bij een vraag met “hoe” gaat hij vertellen, ook over dingen waar jij niet aan had gedacht."
     }
    ],
    "parts": [
@@ -1222,7 +1222,7 @@ export default {
       "“Een ramp? Zou een andere naald daar iets aan doen?”"
      ],
      "answer": "“Wat maakt die nieuwe stof zo’n ramp voor je?”",
-     "why": "Haar woord “ramp” wil uitgepakt worden. Bij die andere naald hoor je het woord ook, maar dan met jouw oplossing erachter. De overige twee komen van je lijst. In deze les leer je zo een haak te kiezen."
+     "why": "“Ramp” is een sterk woord, en je weet nog niet wat ze ermee bedoelt. Met die andere naald geef je al een oplossing voordat je het probleem kent. De overige twee vragen komen van je lijst en gaan niet over wat haar dwarszit."
     }
    ],
    "parts": [
@@ -1461,7 +1461,7 @@ export default {
       "“Dus het ging fout bij het wegen, klopt dat?”"
      ],
      "answer": "“Wat viel je vanochtend op aan het voer?”",
-     "why": "Je weet nog niets. Begin breed, dan vertelt hij wat hij zag. De andere drie vragen over één ding waar je zelf op gokt. In deze les zie je de volgorde."
+     "why": "Je weet nog niets, dus laat je hem eerst vertellen wat hij zag. De andere drie vragen gaan over één ding waar je zelf op gokt. Gok je mis, dan zegt hij nee, en weet je nog steeds bijna niets."
     }
    ],
    "parts": [
@@ -1631,9 +1631,9 @@ export default {
      "why": "Iemand kan gewond raken: plaats, mensen en melden. Een brede vraag, een samenvatting of een denkvraag kost tijd die er niet is."
     },
     {
-     "q": "Je vroeg breed wat er speelt. Stefan vertelt: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Nu is hij stil. Met welke zinnen ga je goed verder over de vogels? Kies alle juiste antwoorden.",
+     "q": "Stefan maakt in een dierentuin het voer klaar. Hij vertelt je: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Met welke zinnen ga je goed verder over de vogels? Kies alle juiste antwoorden.",
      "kind": "all",
-     "hint": "Waar in de trechter ben je nu?",
+     "hint": "Wat weet je nog niet precies over de vogels?",
      "options": [
       "“Wat speelt er verder nog allemaal in de keuken?”",
       "“Hoe laat kregen de vogels gisteren hun voer?”",
@@ -1645,7 +1645,7 @@ export default {
       "“Hoe laat kregen de vogels gisteren hun voer?”",
       "“Welke kar komt als laatste bij de vogels aan?”"
      ],
-     "why": "Het brede stuk heb je. Nu één ding precies: hoe laat, of welke kar. Controleren doe je met wat hij zei, en over terugzetten zei hij niets. Een eigen kar is jouw oplossing, en je weet nog niet eens hoe laat “te laat” is."
+     "why": "Je weet nu wat er allemaal speelt, dus vraag je door op één ding: hoe laat, of welke kar. Dat de koelcel terug moet, zei hij niet, dus dat kun je ook niet samenvatten. Een eigen kar is jouw oplossing, en je weet nog niet eens hoe laat “te laat” is."
     }
    ],
    "practice": [
@@ -1700,7 +1700,7 @@ export default {
       "“Het team vraagt het me: wat is er met het budget?”"
      ],
      "answer": "“Het team vraagt het me: wat is er met het budget?”",
-     "why": "Zij hoort waarom je vraagt, en dan de vraag zelf. In deze les leer je wat je daarna doet, ook als ze niet antwoordt."
+     "why": "Ze hoort eerst waarom je het vraagt, en dan de vraag zelf. “Geschrapt of niet?” klinkt als een aanval. Zeg je dat mensen zich zorgen maken, dan vraag je niets, en krijg je misschien ook geen antwoord."
     }
    ],
    "parts": [
@@ -1933,7 +1933,7 @@ export default {
      ],
      "answer": "Je zegt iets gewoons over wat jullie allebei zien, zoals de rij",
      "lintOk": "de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen",
-     "why": "Slim hoeft niet. Een gewone zin zegt al: ik zie je staan. In deze les hoor je wat er na die zin kan komen, en wat je doet als er niets komt."
+     "why": "Slim hoeft niet. Met een gewone zin over de rij laat je merken dat je haar ziet, en ze kan er makkelijk iets op terugzeggen. Vragen hoe haar hele afdeling in elkaar zit, is veel voor bij de koffie."
     }
    ],
    "parts": [
@@ -2163,7 +2163,7 @@ export default {
      ],
      "answer": "Je zegt dat je de trein moet halen en dat je het leuk vond",
      "lintOk": "de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen",
-     "why": "Eén eerlijke zin, en hij hoeft niets te raden. In deze les leer je hoe je een gesprek eerst op gang houdt, en het daarna zo afsluit."
+     "why": "Met één eerlijke zin weet hij waarom je gaat, en dat het niet aan hem ligt. Blijf je weg na een drankje, of kijk je steeds op je telefoon, dan moet hij raden wat er is."
     }
    ],
    "parts": [
@@ -2392,7 +2392,7 @@ export default {
       "Zodra je naast hem staat, hard genoeg om over de band te komen"
      ],
      "answer": "Als hij even opkijkt of de band stilstaat, en dan kort",
-     "why": "Een knik kan altijd, een gesprek niet. In deze les lees je eerst de plek, en kijk je daarna wat je er vraagt."
+     "why": "Hij heeft zijn ogen en handen nodig voor de flessen, dus een gesprek stoort hem nu. Staat de band stil of kijkt hij op, dan heeft hij even tijd. Aan het eind van zijn dienst wil hij waarschijnlijk naar huis."
     }
    ],
    "parts": [
@@ -2662,7 +2662,7 @@ export default {
       "Een richtprijs noemen, zodat ze weet waar ze aan toe is"
      ],
      "answer": "Uitzoeken of ze er hier en nu over verder wil praten",
-     "why": "Een probleem noemen is nog geen vraag om hulp. Jij kunt gelijk hebben dat je het kunt oplossen, en zij toch gewoon stoom afblazen. In deze les leer je het verschil te zien, en wat je dan doet."
+     "why": "Wie een probleem noemt, vraagt nog niet om hulp. Misschien wil ze gewoon even klagen. Begin je meteen over wat jullie doen of wat het kost, dan voelt het voor haar alsof je iets wilt verkopen."
     }
    ],
    "parts": [
@@ -2910,7 +2910,7 @@ export default {
       "“Goed idee. Zet het maar even op de lijst.”"
      ],
      "answer": "“Ja, en dan beginnen we bij de ingang, met een paar.”",
-     "why": "Het water is een echte vraag, en die komt nog. Komt hij als eerste, dan is het idee al klein voordat je het kent. In deze les leer je hoe je eerst iets toevoegt, zonder te beloven dat het gebeurt."
+     "why": "Met “ja, en” denk je mee, en praat hij verder over zijn planten. Wie ze water geeft is een goede vraag, maar stel je die als eerste, dan moet hij zijn idee meteen verdedigen. “Zet het op de lijst” sluit het gesprek af."
     }
    ],
    "parts": [
@@ -3149,7 +3149,7 @@ export default {
       "Met het deel van zijn idee waar je iets aan hebt"
      ],
      "answer": "Met het deel van zijn idee waar je iets aan hebt",
-     "why": "In een idee dat niet kan, zit vaak een wens die wel klopt. Begin je met de reden tegen, dan hoort hij alleen dat. In deze les leer je ook eerlijk nee zeggen als het echt niet kan.",
+     "why": "In een idee dat niet kan, zit vaak iets wat wel klopt. Noem je dat eerst, dan merkt hij dat meedenken zin heeft. Begin je met waarom het niet kan, dan onthoudt hij vooral dat. De reden vertel je daarna, eerlijk.",
      "lintOk": "een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les"
     }
    ],
@@ -3397,7 +3397,7 @@ export default {
       "Je praat zelf langzamer en vraagt om de beurt"
      ],
      "answer": "Je praat zelf langzamer en vraagt om de beurt",
-     "why": "Jouw tempo is iets wat je kunt kiezen. “Rustig” roepen voegt een derde harde stem toe. In deze les leer je wat er na die eerste zin kan komen, en wanneer kalmeren niet meer de bedoeling is."
+     "why": "Praat jij langzamer, dan gaan anderen vaak vanzelf mee. En om de beurt kunnen ze elkaar weer verstaan. “Rustig” roepen voegt een derde harde stem toe. Kies je een winnaar, dan luistert de ander niet meer."
     }
    ],
    "parts": [
@@ -3667,7 +3667,7 @@ export default {
      ],
      "answer": "Je erkent het punt, zegt wie het oppakt en stelt de vraag van nu",
      "lintOk": "een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les",
-     "why": "Wie weet dat zijn punt niet verdwijnt, kan het loslaten. In deze les leer je ook eerst wegen of het zijspoor misschien het echte onderwerp is."
+     "why": "Weten ze wie het punt oppakt, dan kunnen ze het loslaten. Zeg je alleen dat het niet op de agenda staat, dan voelt iemand zich afgekapt. De kleding zelf gaan regelen klinkt aardig, maar dan beloof je misschien iets wat niet aan jou is."
     }
    ],
    "parts": [
@@ -3839,7 +3839,7 @@ export default {
     },
     {
      "q": "Je leidt een overleg over de voorraadtelling. Een collega is afgedwaald naar het kerstpakket. Welke ene zin brengt jullie het best terug?",
-     "hint": "Leg elke zin naast de drie stappen. Wat mist er?",
+     "hint": "Wat wil hij horen voordat hij het kerstpakket loslaat?",
      "options": [
       "“Dat pakket leeft, ik vraag het vrijdag na. Nu: wie telt hal twee?”",
       "“Dat pakket leeft echt, zeg. Maar nu even: wie telt hal twee?”",

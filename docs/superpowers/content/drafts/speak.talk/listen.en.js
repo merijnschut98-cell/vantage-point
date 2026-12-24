@@ -16,7 +16,7 @@ export default {
             'You wait a few counts, there may be something more to come',
           ],
           answer: 'You wait a few counts, there may be something more to come',
-          why: 'Two sentences are often just the run-up. Your idea may be good, but you do not know yet whether it fits his problem. In this lesson you hear what can come after that silence.',
+          why: 'Two sentences are often just the beginning. Your idea may be good, but you don’t know yet whether it fits his problem. If you wait a moment, he will often go on by himself.',
         },
       ],
       parts: [
@@ -222,7 +222,7 @@ export default {
             'That he blames you for that thing',
           ],
           answer: 'That it cost him a lot of trouble',
-          why: 'You hear that in “finally” and “wretched”. He may want another machine too, but he said nothing about that. In this lesson you give back a second message like this one.',
+          why: 'You don’t say “finally” and “wretched” about something that went smoothly. Whether he wants another machine or blames you, you don’t know: he said nothing about that.',
         },
       ],
       parts: [
@@ -426,7 +426,7 @@ export default {
             'You calmly repeat what the trial will bring him',
           ],
           answer: 'You ask what must not go wrong for him in this trial',
-          why: 'Two good answers did not help, so it is probably about something he has not mentioned yet. That he does not want to join in is a guess, and not a kind one. In this lesson you learn how to ask about it.',
+          why: 'Two good answers did not help, so it is probably about something he has not mentioned yet. With an open question he can still say it. That he does not want to join in is a guess, and not a kind one.',
         },
       ],
       parts: [
@@ -648,7 +648,7 @@ export default {
             'That five out of six agree, so that the plan can go ahead',
           ],
           answer: 'That he kept quiet, and that you don’t know why yet',
-          why: 'Silence can be yes, no, or “I was miles away”. Five nods are nice, but he is the one who has to work with it. In this lesson you learn how to ask without putting him in the beam of six headlights.',
+          why: 'Silence can be yes, no, or “I was miles away”. Five nods say nothing about the sixth person, and he is the one who has to work with it. So ask him, preferably calmly and just the two of you.',
         },
       ],
       parts: [
@@ -743,7 +743,7 @@ export default {
           why: 'Precisely because he always talks, his silence stands out. What it is, you do not know yet, so there is nothing to tell Loes. And if you ask the group for a complaint, he has to be the one person who has one.',
         },
         {
-          q: 'A project group talks for half an hour about new racks. Nobody says they will be put up in the busiest week before Christmas. The director who chose the week is there. The date can still move until next month. What is best?',
+          q: 'A project group talks for half an hour about new racks in the warehouse. Nobody says they will be put up in the busiest week before Christmas. The director who chose the week is there. The date can still move until next month. What is best?',
           hint: 'Who has to hear this, and who does not need to be there?',
           options: [
             'You say it now, so that everyone hears it at once',

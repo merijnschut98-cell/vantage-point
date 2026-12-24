@@ -16,7 +16,7 @@ export default {
             '“Goed idee. Zet het maar even op de lijst.”',
           ],
           answer: '“Ja, en dan beginnen we bij de ingang, met een paar.”',
-          why: 'Het water is een echte vraag, en die komt nog. Komt hij als eerste, dan is het idee al klein voordat je het kent. In deze les leer je hoe je eerst iets toevoegt, zonder te beloven dat het gebeurt.',
+          why: 'Met “ja, en” denk je mee, en praat hij verder over zijn planten. Wie ze water geeft is een goede vraag, maar stel je die als eerste, dan moet hij zijn idee meteen verdedigen. “Zet het op de lijst” sluit het gesprek af.',
         },
       ],
       parts: [
@@ -227,7 +227,7 @@ export default {
             'Met het deel van zijn idee waar je iets aan hebt',
           ],
           answer: 'Met het deel van zijn idee waar je iets aan hebt',
-          why: 'In een idee dat niet kan, zit vaak een wens die wel klopt. Begin je met de reden tegen, dan hoort hij alleen dat. In deze les leer je ook eerlijk nee zeggen als het echt niet kan.',
+          why: 'In een idee dat niet kan, zit vaak iets wat wel klopt. Noem je dat eerst, dan merkt hij dat meedenken zin heeft. Begin je met waarom het niet kan, dan onthoudt hij vooral dat. De reden vertel je daarna, eerlijk.',
           lintOk: 'een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les',
         },
       ],
@@ -438,7 +438,7 @@ export default {
             'Je praat zelf langzamer en vraagt om de beurt',
           ],
           answer: 'Je praat zelf langzamer en vraagt om de beurt',
-          why: 'Jouw tempo is iets wat je kunt kiezen. “Rustig” roepen voegt een derde harde stem toe. In deze les leer je wat er na die eerste zin kan komen, en wanneer kalmeren niet meer de bedoeling is.',
+          why: 'Praat jij langzamer, dan gaan anderen vaak vanzelf mee. En om de beurt kunnen ze elkaar weer verstaan. “Rustig” roepen voegt een derde harde stem toe. Kies je een winnaar, dan luistert de ander niet meer.',
         },
       ],
       parts: [
@@ -669,7 +669,7 @@ export default {
           ],
           answer: 'Je erkent het punt, zegt wie het oppakt en stelt de vraag van nu',
           lintOk: 'een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les',
-          why: 'Wie weet dat zijn punt niet verdwijnt, kan het loslaten. In deze les leer je ook eerst wegen of het zijspoor misschien het echte onderwerp is.',
+          why: 'Weten ze wie het punt oppakt, dan kunnen ze het loslaten. Zeg je alleen dat het niet op de agenda staat, dan voelt iemand zich afgekapt. De kleding zelf gaan regelen klinkt aardig, maar dan beloof je misschien iets wat niet aan jou is.',
         },
       ],
       parts: [
@@ -818,7 +818,7 @@ export default {
         },
         {
           q: 'Je leidt een overleg over de voorraadtelling. Een collega is afgedwaald naar het kerstpakket. Welke ene zin brengt jullie het best terug?',
-          hint: 'Leg elke zin naast de drie stappen. Wat mist er?',
+          hint: 'Wat wil hij horen voordat hij het kerstpakket loslaat?',
           options: [
             '“Dat pakket leeft, ik vraag het vrijdag na. Nu: wie telt hal twee?”',
             '“Dat pakket leeft echt, zeg. Maar nu even: wie telt hal twee?”',

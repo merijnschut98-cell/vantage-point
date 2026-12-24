@@ -16,7 +16,7 @@ export default {
             'You nod and take out your phone, so she need not do anything',
           ],
           answer: 'You say something ordinary about what you can both see, like the queue',
-          why: 'It does not have to be clever. An ordinary sentence already says: I see you there. In this lesson you hear what can come after it, and what you do when nothing comes.',
+          why: 'It does not have to be clever. An ordinary sentence about the queue shows that you have noticed her, and it is easy to say something back. Asking how her whole department is organised is a lot at the coffee machine.',
         },
       ],
       parts: [
@@ -208,7 +208,7 @@ export default {
             'You look at your phone a few times, so he gets the idea',
           ],
           answer: 'You say you have a train to catch and that you enjoyed it',
-          why: 'One honest sentence, and he has nothing to guess. In this lesson you first learn to keep a chat going, and then to end it like this.',
+          why: 'With one honest sentence he knows why you are leaving, and that it isn’t about him. If you don’t come back with your drink, or keep looking at your phone, he has to guess what is wrong.',
         },
       ],
       parts: [
@@ -410,7 +410,7 @@ export default {
           ],
           answer: 'When he looks up or the belt stops, and then briefly',
           lintOk: 'the word list misses the link; every option is something a colleague would really say',
-          why: 'A nod is always possible, a conversation is not. In this lesson you read the place first, and then look at what you ask there.',
+          why: 'He needs his eyes and hands for the bottles, so a conversation disturbs him now. When the belt stops or he looks up, he has a moment. At the end of his shift he probably wants to go home.',
         },
       ],
       parts: [
@@ -639,7 +639,7 @@ export default {
             'Name a rough price, so she knows where she stands',
           ],
           answer: 'Find out whether she wants to go on about it here and now',
-          why: 'Naming a problem is not yet asking for help. You may be right that you can solve it, and she may still just be letting off steam. In this lesson you learn to tell the two apart, and what you do then.',
+          why: 'Someone who mentions a problem is not asking for help yet. Maybe she just wants to complain for a moment. If you start at once on what you do or what it costs, it feels to her as if you want to sell something.',
         },
       ],
       parts: [
