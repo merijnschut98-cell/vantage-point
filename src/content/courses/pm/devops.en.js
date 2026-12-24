@@ -244,7 +244,7 @@ export default {
             'A test that sends an order through the whole system',
           ],
           answer: 'A test of one small piece of code, without the rest',
-          why: 'Such a test does not have to start anything up: no database, no screen, no other system. That is why you can run thousands after a change. Tests of a whole system keep waiting for all those parts. A test of one piece is called a unit test.',
+          why: 'Such a test does not have to start anything up: no database, no screen, no other system. That is why you can run thousands after every change. Tests of a whole system keep waiting for all those parts. A test of one piece is called a unit test.',
         },
       ],
       parts: [
@@ -334,7 +334,7 @@ export default {
           ],
           answer: '“It is needed: it also notices when a later change breaks the date.”',
           hint: 'A year from now, what will a check you do by hand today still tell you?',
-          why: 'Her check was good, but holds for that day. Months later someone changes something nearby and nobody checks the date any more. An automatic test (unit test) looks again after a change, without anybody having to think of it.',
+          why: 'Her check was good, but holds for that day. Months later someone changes something nearby and nobody checks the date any more. An automatic test (unit test) looks again after every change, without anybody having to think of it.',
         },
         {
           q: 'The order system and the database each work well on their own. Yet orders sometimes end up wrong in the database. Which kind of test finds such a fault?',
@@ -384,7 +384,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A team tests its software partly automatically and partly by hand, in one fixed week a month. It is talking about better tests. Which statements are true? Select all that apply.',
+          q: 'A team wants to test better. Now it tests partly automatically and partly by hand, in one fixed week a month. Which statements are true? Select all that apply.',
           options: [
             'With a fixed test week a change waits until that week begins',
             'Professionals disagree about how many tests you need between systems',
@@ -846,7 +846,7 @@ export default {
             'The tests are then so good that no faults are left in the software',
           ],
           answer: 'The result of the tests is kept automatically per version',
-          why: 'By hand someone forgets a form or fills it in afterwards. The computer notes for a version which tests ran, when and with what result. The inspector reads that later. Demonstrable testing by fixed rules is called validation.',
+          why: 'By hand someone forgets a form or fills it in afterwards. For every version the computer notes which tests ran, when and with what result. The inspector can read that later. Demonstrable testing by fixed rules is called validation.',
         },
         {
           kind: 'match',
@@ -1077,7 +1077,7 @@ export default {
           why: 'Before Wednesday it is about choosing and planning; that differs per company and is hard to measure. From saving (the commit) a system records the time. So you see how fast finished work reaches the customer. This is called change lead time.',
         },
         {
-          q: 'DORA, a big study of software teams, measures how fast teams deliver new versions and how stable that is. Which two figures are about stable?',
+          q: 'DORA, a big study of software teams, measures how fast teams deliver new versions and how stable that is. Which two figures show how stable it is?',
           options: [
             'How often a new version comes, and how long a change is on its way',
             'How often a new version goes wrong, and how fast that is repaired',
@@ -2035,7 +2035,7 @@ export default {
             'The contract with the supplier does not cover that place',
           ],
           answer: 'A setting is wrong, such as the name of the printer',
-          why: 'The same program has to know in a place which printer and which database to use. That is in settings you fill in per place. If one name is wrong there, good code still does not work. So keep settings as carefully as code.',
+          why: 'The same program has to know which printer and which database to use in every place. That is in settings you fill in per place. If one name is wrong there, good code still does not work. So keep settings as carefully as code.',
         },
         {
           q: 'Before you change software in a factory, you want to test it on an exact copy of the factory. Why does that usually fail?',
@@ -3544,7 +3544,7 @@ export default {
             'It makes no difference, not even to the speed',
           ],
           answer: 'It takes time, without proof that less goes wrong',
-          why: 'Someone who does not know the technology does not spot a fault either. Meanwhile changes pile up into one big package, and that goes wrong sooner. Better: a colleague reads along and automatic tests check after a change.',
+          why: 'Someone who does not know the technology does not spot a fault either. Meanwhile changes pile up into one big package, and that is more likely to go wrong. Better: a colleague reads along and automatic tests check after every change.',
         },
       ],
       parts: [

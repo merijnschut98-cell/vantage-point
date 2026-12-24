@@ -384,7 +384,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een team test zijn software deels automatisch en deels met de hand, in één vaste week per maand. Het praat over betere tests. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Een team wil beter testen. Nu test het deels automatisch en deels met de hand, in één vaste week per maand. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
           options: [
             'Met een vaste testweek wacht een wijziging tot die week begint',
             'Vakmensen verschillen van mening over hoeveel tests je tussen systemen nodig hebt',
@@ -1077,7 +1077,7 @@ export default {
           why: 'Voor woensdag gaat het om kiezen en plannen; dat verschilt per bedrijf en is lastig te meten. Vanaf het opslaan (de commit) legt een systeem de tijd vast. Je ziet dus hoe snel klaar werk bij de klant komt. Dit heet change lead time.',
         },
         {
-          q: 'DORA, een groot onderzoek onder softwareteams, meet hoe snel teams nieuwe versies leveren en hoe stabiel dat gaat. Welke twee cijfers gaan over stabiel?',
+          q: 'DORA, een groot onderzoek onder softwareteams, meet hoe snel teams nieuwe versies leveren en hoe stabiel dat gaat. Welke twee cijfers laten zien hoe stabiel het gaat?',
           options: [
             'Hoe vaak er een nieuwe versie komt, en hoe lang een wijziging onderweg is',
             'Hoe vaak een nieuwe versie misgaat, en hoe snel dat hersteld is',
