@@ -119,6 +119,7 @@ Measured 24 December, by one reader, in Dutch. "To repair" is S plus V.
 | pm.land | 114 | 36 | 4 | done, 36 rewritten |
 | pm.close | 131 | 28 | 3 | done, 28 rewritten |
 | pm.stuck | 138 | 28 | 4 | done, 32 rewritten |
+| pm.lead | 135 | 33 | 6 | done, 34 rewritten |
 
 To do, in this order (number of questions):
 

@@ -407,7 +407,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each principle to what it says.',
+          q: 'Cialdini described principles that make people open to persuasion. Match each principle to what it says.',
           pairs: [
             [
               'Social proof',
@@ -1133,7 +1133,7 @@ export default {
           why: 'Behaviour is observable; the others are interpretations people will defend against.',
         },
         {
-          q: 'What do you do right after giving the SBI?',
+          q: 'You give a colleague feedback with SBI. You name the situation, their behaviour and what it caused. What do you do right after?',
           options: [
             'Ask a question about how they saw it, and listen',
             'Give your solution, so they know what to change',
@@ -1167,7 +1167,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each situation to the conclusion.',
+          q: 'You want your feedback and praise to a colleague to achieve something. Match each moment or compliment to what you can expect from it.',
           pairs: [
             [
               'Just before the other person must present',
@@ -1430,7 +1430,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each box of the model to what it lacks.',
+          q: 'Kim Scott sorts feedback into four boxes, by whether you care about someone and whether you dare to challenge them. Match each box to what it lacks.',
           pairs: [
             [
               'Obnoxious aggression',
@@ -1634,7 +1634,7 @@ export default {
       said: 'What you hear in projects: “I’d like to talk about Monday. I don’t think we see it the same way, and I want to hear how you look at it.”',
       recall: [
         {
-          q: 'A conversation stalls because you keep getting defensive. Which of the three conversations is usually at play?',
+          q: 'A conversation stalls because you keep getting defensive. Stone and Heen say three conversations then run through each other. Which one is mainly at play?',
           options: [
             'The what-happened conversation: who is right about the facts',
             'The agenda conversation: what gets discussed first',
@@ -1695,7 +1695,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put the close of the conversation in the right order.',
+          q: 'You had a difficult conversation with a colleague and want to close it well. Put the steps in the right order.',
           items: [
             'Agree who does what by when',
             'Agree how you will check it',
@@ -1875,7 +1875,7 @@ export default {
       said: 'What you hear in projects: “Thanks. Can you give me an example, so I know what to change?”',
       recall: [
         {
-          q: 'You get feedback and think: “Who are they to tell me that? They’re never on the floor.” Which trigger is this?',
+          q: 'You get feedback and think: “Who are they to tell me that? They’re never on the floor.” Stone and Heen name reasons (triggers) why you reject feedback. Which one is at play?',
           options: [
             'The truth trigger',
             'The identity trigger',
@@ -2170,7 +2170,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each letter of MORE to what you do.',
+          q: 'MORE is a memory aid for listening well in a conversation. Match each part to what you do.',
           pairs: [
             [
               'Mood',
@@ -2196,7 +2196,7 @@ export default {
           q: 'Put in order what you do when someone attacks you under pressure.',
           items: [
             'Reflect or paraphrase what you heard',
-            'Ask an open question',
+            'Then ask an open question about what you played back',
             'Only then give your own answer',
           ],
           why: 'Defending or fixing shuts the other person out. Giving back, then asking, and only then answering keeps the conversation open.',
@@ -2373,7 +2373,7 @@ export default {
       said: 'What you hear in projects: “What did you expect, and what actually happened?”',
       recall: [
         {
-          q: 'What is a target condition?',
+          q: 'In Toyota Kata you work towards a target condition with small experiments. What is a target condition?',
           hint: 'Compare it with a goal: what could you see with your own eyes once you are there?',
           options: [
             'The long-term challenge the board sets for the plant for the next three years',
@@ -2385,7 +2385,7 @@ export default {
           why: 'It is the next step towards the challenge, close enough to experiment towards.',
         },
         {
-          q: 'Which is the fourth coaching question?',
+          q: 'In Toyota Kata the coach asks five fixed questions, from where you want to go to when you will see what you learned. Which question is the fourth?',
           options: [
             'What is the actual condition now?',
             'What obstacles do you think are preventing you from reaching the target condition?',
@@ -2397,7 +2397,7 @@ export default {
         },
         {
           lintOk: 'The coach handing out his own answer is the pitfall the card names; only the words differ.',
-          q: 'The learner says the trolley saved 6 minutes, not the 10 she expected. What do you ask next?',
+          q: 'You coach an employee who is learning to improve. Her trial with a trolley saved 6 minutes on a changeover, not the 10 she expected. What do you ask?',
           options: [
             'What did you learn from the difference?',
             'How do we still get those other 4 minutes?',
@@ -2408,7 +2408,7 @@ export default {
           why: 'The gap between expected and actual is where the learning is. The missing minutes get their turn in the next step.',
         },
         {
-          q: 'What does the coach own in Toyota Kata?',
+          q: 'In Toyota Kata a coach guides someone who is learning to improve their own process. What is the coach responsible for?',
           options: [
             'The process and its results, because that is what they are judged on',
             'The choice of the next experiment, so no time is wasted',
@@ -2420,7 +2420,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'What fits a kata? Select all that apply.',
+          q: 'For improvement Toyota uses a “kata”, a word from martial arts. What fits such a kata? Select all that apply.',
           options: [
             'A small routine you practise until it comes naturally',
             'A project with a start and an end',
@@ -2435,7 +2435,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each concept to an example.',
+          q: 'A team leader wants to get faster at changeovers in small steps. Match each concept to an example.',
           pairs: [
             [
               'Current condition',
@@ -2454,7 +2454,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Which questions belong to the five coaching questions? Select all that apply.',
+          q: 'In Toyota Kata a coach teaches an employee to improve with five fixed questions. Which ones belong to them? Select all that apply.',
           options: [
             'Who caused the current breakdown?',
             'What is the current condition?',
@@ -2657,14 +2657,14 @@ export default {
           why: 'Without a prediction you can’t compare expected with actual, so there is nothing to learn from.',
         },
         {
-          q: 'A learner has run one experiment in two weeks. What is the most likely problem?',
+          q: 'A team leader is learning from a coach to improve through small experiments. In two weeks they ran only one. What is the most likely problem?',
           options: [
-            'The learner is too slow and needs replacing',
+            'The team leader is too slow and needs replacing',
             'The target condition is too easy',
-            'The steps are too big',
+            'The steps they take are too big',
             'The coach asks too many questions',
           ],
-          answer: 'The steps are too big',
+          answer: 'The steps they take are too big',
           why: 'Small steps just past the threshold of knowledge allow several experiments a week.',
         },
         {
@@ -2692,7 +2692,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each part of the storyboard to what it holds.',
+          q: 'Someone learning to improve with Toyota Kata keeps track of a few fixed things. Match each part to what it holds.',
           pairs: [
             [
               'Storyboard',
@@ -2711,21 +2711,21 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put in order how a consultant steps out gradually.',
+          q: 'As a consultant you coached a team leader in daily improvement and want it to continue after you leave. Put in order how you step out gradually.',
           items: [
             'Coach the team leader yourself',
-            'Become second coach to the team leader’s manager',
+            'Teach the team leader’s manager to coach and watch along',
             'Step out and let the factory run it',
           ],
           why: 'You start by teaching the team leader the habit, then you teach the manager to coach. After that the habit stays without you.',
         },
         {
           kind: 'mc',
-          q: 'A beginner is given a starter kata with a fixed format for the experiment record. Why do they follow it strictly at first?',
+          q: 'Someone who records improvement experiments for the first time gets a fixed form for it (a starter kata). Why do they stick to it exactly at first?',
           hint: 'Think about what a beginner cannot yet judge.',
           options: [
             'The core gets practised before anything is adapted',
-            'Following strictly stops the learner from deviating',
+            'Following strictly stops the beginner from deviating',
             'The record gets filled in faster that way',
             'The coach no longer has to ask questions then',
           ],
@@ -2930,7 +2930,7 @@ export default {
           why: 'Thompson and Vecchio (2009) found little support, apart from more structure helping newer employees.',
         },
         {
-          q: 'In GROW, which step comes just before deciding what you will do?',
+          q: 'GROW is a fixed structure for a coaching conversation. Which step comes just before you decide what you will do?',
           options: [
             'Options',
             'Goal',
@@ -2953,7 +2953,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each style to what you do.',
+          q: 'Situational leadership has four ways of guiding someone with a task. Match each style to what you do.',
           pairs: [
             [
               'Directing',
@@ -3226,18 +3226,18 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each concept to what it means.',
+          q: 'A young colleague asks you what impostor syndrome is. Match each part to the sentence that goes with it.',
           pairs: [
             [
               'Impostor syndrome',
               'You feel like a fraud, even though you perform well',
             ],
             [
-              'The remedy',
+              'What helps against it',
               'Acting on evidence instead of waiting for confidence',
             ],
             [
-              'Where it is common',
+              'Who often has it',
               'In high performers and in people just starting out',
             ],
           ],
@@ -3422,7 +3422,7 @@ export default {
       said: 'What you hear in projects: “Week three, and suddenly everyone has an opinion. Good, now we’re getting somewhere.”',
       recall: [
         {
-          q: 'In which stage do disagreements about goals and methods come out?',
+          q: 'According to Tuckman a team goes through a few stages. In which one do disagreements about goals and methods come out?',
           options: [
             'Forming',
             'Norming',
@@ -3446,7 +3446,7 @@ export default {
         },
         {
           lintOk: 'A believable criticism of a well-known management model; the card says Tuckman built it on a review of research.',
-          q: 'What is a fair criticism of Tuckman’s model?',
+          q: 'Bruce Tuckman described the stages a team goes through. What is a fair criticism of his model?',
           options: [
             'It rests mainly on therapy, training and lab groups, not work teams',
             'It was invented by a consultant and not tested in research',
@@ -3457,7 +3457,7 @@ export default {
           why: 'Tuckman said so himself; Gersick’s project teams showed a different pattern.',
         },
         {
-          q: 'A new member joins a team that works well. What often happens?',
+          q: 'A team that works well together gets a new member. What often happens according to Tuckman’s model?',
           options: [
             'Nothing: a performing team simply absorbs the new person without any change',
             'The team moves straight on to adjourning',
@@ -3469,7 +3469,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each stage to what happens then.',
+          q: 'According to Tuckman a team goes through a few stages. Match each stage to what happens then.',
           pairs: [
             [
               'Forming',
@@ -3679,7 +3679,7 @@ export default {
       said: 'What you hear in projects: “Everyone nodded on Tuesday. By Thursday, nobody remembered agreeing.”',
       recall: [
         {
-          q: 'In Lencioni’s model, what comes first: the base the rest builds on?',
+          q: 'Patrick Lencioni draws what a team needs to work well together as a pyramid. What lies at the bottom, for the rest to build on?',
           options: [
             'Accountability',
             'Trust',
@@ -3725,7 +3725,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each part of the model to what it means.',
+          q: 'Patrick Lencioni described what a team needs to work well together. Match each part to what it means.',
           pairs: [
             [
               'Trust',
@@ -3744,9 +3744,9 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Which statements about Lencioni and Edmondson are correct? Select all that apply.',
+          q: 'For a training someone wants to use Lencioni or Edmondson, two well-known names on teamwork. Which statements are correct? Select all that apply.',
           options: [
-            'Project Aristotle was peer-reviewed research',
+            'Google’s Project Aristotle was peer-reviewed research',
             'Lencioni’s pyramid is a business fable with little hard research',
             'Lencioni is the source of psychological safety',
             'There is more research behind Edmondson’s work',
@@ -3956,7 +3956,7 @@ export default {
       said: 'What you hear in projects: “Nobody reports anything here. Either we’re perfect, or people are scared.”',
       recall: [
         {
-          q: 'On Edmondson’s 1–7 scale, an operator scores three negatively worded statements 3, 5 and 2. What is the operator’s average on these three, scored as the survey intends?',
+          q: 'Edmondson measures whether people dare to speak up with statements scored 1 to 7. On three negative ones, such as “mistakes are held against you here”, an operator scores 3, 5 and 2. What is their average on these, scored as intended?',
           options: [
             '3.33',
             '3.67',
@@ -4003,7 +4003,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each zone to what belongs to it.',
+          q: 'Edmondson sorts teams by how safe people feel to speak up and how high the bar is. Match each combination to the name of the zone.',
           pairs: [
             [
               'Low safety, low standards',
@@ -4022,7 +4022,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put the three parts of Edmondson’s toolkit in the right order.',
+          q: 'Edmondson names three things a leader does so that people dare to speak up. Put them in the right order.',
           items: [
             'Set the stage',
             'Invite participation',
@@ -4032,7 +4032,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'What can you do as an outsider or team captain? Select all that apply.',
+          q: 'You want people in a team to dare to say what goes wrong, but you are not their boss. You are for example a consultant or captain. What can you do? Select all that apply.',
           options: [
             'Be the first to say you got something wrong',
             'Announce that this is a safe space',

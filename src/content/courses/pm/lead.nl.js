@@ -407,7 +407,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk principe aan wat het zegt.',
+          q: 'Cialdini beschreef principes waardoor mensen zich laten overtuigen. Koppel elk principe aan wat het zegt.',
           pairs: [
             [
               'Sociaal bewijs',
@@ -1133,7 +1133,7 @@ export default {
           why: 'Gedrag is waarneembaar; de rest zijn interpretaties waar mensen zich tegen verdedigen.',
         },
         {
-          q: 'Wat doe je direct nadat je de SBI hebt gegeven?',
+          q: 'Je geeft een collega feedback met SBI. Je noemt de situatie, zijn gedrag en wat dat teweegbracht. Wat doe je direct daarna?',
           options: [
             'Vragen hoe hij het zag, en luisteren',
             'Je oplossing geven, zodat hij weet wat hij moet veranderen',
@@ -1167,7 +1167,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke situatie aan de conclusie.',
+          q: 'Je wilt dat je feedback en complimenten aan een collega iets opleveren. Koppel elk moment of compliment aan wat ervan te verwachten is.',
           pairs: [
             [
               'Vlak voordat de ander moet presenteren',
@@ -1430,7 +1430,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk vak van het model aan wat erin ontbreekt.',
+          q: 'Kim Scott deelt feedback in vier vakken in, naar of je om iemand geeft en of je hem durft uit te dagen. Koppel elk vak aan wat erin ontbreekt.',
           pairs: [
             [
               'Botte agressie',
@@ -1634,7 +1634,7 @@ export default {
       said: 'Wat je hoort in projecten: “Ik wil het even over maandag hebben. Volgens mij zien we het niet hetzelfde, en ik wil horen hoe jij ernaar kijkt.”',
       recall: [
         {
-          q: 'Een gesprek loopt vast omdat jij steeds in de verdediging schiet. Welk van de drie gesprekken speelt dan meestal?',
+          q: 'Een gesprek loopt vast omdat jij steeds in de verdediging schiet. Stone en Heen zeggen dat er dan drie gesprekken door elkaar lopen. Welk speelt hier vooral?',
           options: [
             'Het gesprek over wat er gebeurde: wie gelijk heeft over de feiten',
             'Het agendagesprek: wat er eerst besproken wordt',
@@ -1695,7 +1695,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Zet de afsluiting van het gesprek in de goede volgorde.',
+          q: 'Je had een lastig gesprek met een collega en wilt het goed afronden. Zet de stappen in de juiste volgorde.',
           items: [
             'Spreek af wie wat wanneer doet',
             'Spreek af hoe je het controleert',
@@ -1875,7 +1875,7 @@ export default {
       said: 'Wat je hoort in projecten: “Dank je. Heb je een voorbeeld, zodat ik weet wat ik moet veranderen?”',
       recall: [
         {
-          q: 'Je krijgt feedback en denkt: “Wie is hij om mij dat te vertellen? Hij staat nooit op de vloer.” Welke trigger is dit?',
+          q: 'Je krijgt feedback en denkt: “Wie is hij om mij dat te vertellen? Hij staat nooit op de vloer.” Stone en Heen noemen redenen (triggers) waarom je feedback afwijst. Welke speelt hier?',
           options: [
             'De waarheidstrigger',
             'De identiteitstrigger',
@@ -2169,7 +2169,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke letter van MORE aan wat je doet.',
+          q: 'MORE is een ezelsbruggetje voor goed luisteren in een gesprek. Koppel elk onderdeel aan wat je doet.',
           pairs: [
             [
               'Mood',
@@ -2195,7 +2195,7 @@ export default {
           q: 'Zet in volgorde wat je doet als iemand je onder druk aanvalt.',
           items: [
             'Reflecteer of parafraseer wat je hoorde',
-            'Stel een open vraag',
+            'Stel dan een open vraag over wat je teruggaf',
             'Geef pas dan je eigen antwoord',
           ],
           why: 'Verdedigen of oplossen sluit de ander af. Eerst teruggeven, dan vragen en pas dan antwoorden houdt het gesprek open.',
@@ -2372,7 +2372,7 @@ export default {
       said: 'Wat je hoort in projecten: “Wat verwachtte je, en wat gebeurde er echt?”',
       recall: [
         {
-          q: 'Wat is een doeltoestand?',
+          q: 'Bij Toyota Kata werk je met kleine experimenten naar een doeltoestand toe. Wat is een doeltoestand?',
           hint: 'Vergelijk met een doel: wat kun je met eigen ogen zien als je er bent?',
           options: [
             'De uitdaging voor de lange termijn die de directie voor de fabriek voor drie jaar stelt',
@@ -2384,7 +2384,7 @@ export default {
           why: 'Het is de volgende stap richting de uitdaging, dichtbij genoeg om ernaartoe te experimenteren.',
         },
         {
-          q: 'Wat is de vierde coachingsvraag?',
+          q: 'Bij Toyota Kata stelt de coach vijf vaste vragen, van waar je heen wilt tot wanneer je gaat kijken wat je leerde. Welke vraag is de vierde?',
           options: [
             'Wat is de huidige toestand?',
             'Welke obstakels houden je volgens jou tegen om de doeltoestand te bereiken?',
@@ -2395,7 +2395,7 @@ export default {
           why: 'Doeltoestand, huidige toestand, obstakels, volgende stap met een voorspelling, dan wanneer we gaan kijken.',
         },
         {
-          q: 'De leerling zegt dat het karretje 6 minuten scheelde, niet de 10 die ze verwachtte. Wat vraag je dan?',
+          q: 'Je coacht een medewerkster die leert verbeteren. Haar proef met een karretje scheelde bij het omstellen 6 minuten, niet de 10 die ze verwachtte. Wat vraag je dan?',
           options: [
             'Wat heb je van het verschil geleerd?',
             'Hoe halen we die andere 4 minuten er alsnog uit?',
@@ -2407,7 +2407,7 @@ export default {
         },
         {
           lintOk: 'Een coach die de obstakellijst beheert is een geloofwaardig misverstand: volgens de les is het proces van de leerling.',
-          q: 'Waar is de coach bij Toyota Kata eigenaar van?',
+          q: 'Bij Toyota Kata begeleidt een coach iemand die leert zijn eigen proces te verbeteren. Waarvoor is de coach verantwoordelijk?',
           options: [
             'Het proces en de resultaten, want daarvoor wordt hij afgerekend',
             'De keuze van het volgende experiment, zodat er geen tijd verloren gaat',
@@ -2419,7 +2419,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Wat past bij een kata? Kies alle juiste antwoorden.',
+          q: 'Toyota gebruikt voor verbeteren een “kata”, een woord uit de vechtsport. Wat past bij zo’n kata? Kies alle juiste antwoorden.',
           options: [
             'Een kleine routine die je oefent tot ze vanzelf gaat',
             'Een project met een begin en een eind',
@@ -2434,7 +2434,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk begrip aan een voorbeeld.',
+          q: 'Een teamleider wil met kleine stappen sneller leren omstellen. Koppel elk begrip aan een voorbeeld.',
           pairs: [
             [
               'Huidige toestand',
@@ -2453,7 +2453,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Welke vragen horen bij de vijf coachingsvragen? Kies alle juiste antwoorden.',
+          q: 'Bij Toyota Kata leert een coach een medewerker verbeteren met vijf vaste vragen. Welke horen daarbij? Kies alle juiste antwoorden.',
           options: [
             'Wie heeft de huidige storing veroorzaakt?',
             'Wat is de huidige toestand?',
@@ -2656,14 +2656,14 @@ export default {
           why: 'Zonder voorspelling kun je verwacht en werkelijk niet vergelijken, en valt er niks te leren.',
         },
         {
-          q: 'Een leerling heeft in twee weken één experiment gedaan. Wat is het meest waarschijnlijke probleem?',
+          q: 'Een teamleider leert met een coach verbeteren door kleine experimenten te doen. In twee weken deed hij er maar één. Wat is het meest waarschijnlijke probleem?',
           options: [
-            'De leerling is te traag en moet vervangen worden',
+            'De teamleider is te traag en moet vervangen worden',
             'De doeltoestand is te makkelijk',
-            'De stappen zijn te groot',
+            'De stappen die hij zet zijn te groot',
             'De coach stelt te veel vragen',
           ],
-          answer: 'De stappen zijn te groot',
+          answer: 'De stappen die hij zet zijn te groot',
           why: 'Kleine stappen net over de kennisgrens maken meerdere experimenten per week mogelijk.',
         },
         {
@@ -2691,7 +2691,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk onderdeel van het storyboard aan wat erin staat.',
+          q: 'Wie met Toyota Kata leert verbeteren, houdt een paar vaste dingen bij. Koppel elk onderdeel aan wat erin staat.',
           pairs: [
             [
               'Storyboard',
@@ -2710,21 +2710,21 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Zet in volgorde hoe je als consultant stapsgewijs uitstapt.',
+          q: 'Je begeleidde als consultant een teamleider bij dagelijks verbeteren en wilt dat het doorgaat als je weg bent. Zet in volgorde hoe je stapsgewijs uitstapt.',
           items: [
             'Coach de teamleider zelf',
-            'Word tweede coach van de manager van de teamleider',
+            'Leer de manager van de teamleider coachen en kijk daarbij mee',
             'Stap uit en laat de fabriek het zelf doen',
           ],
           why: 'Eerst leer je de teamleider de gewoonte, dan leer je de manager coachen. Daarna blijft de gewoonte bestaan zonder jou.',
         },
         {
           kind: 'mc',
-          q: 'Een beginner krijgt een starterkata met een vast format voor het experimentenlogboek. Waarom volgt die het eerst strikt?',
+          q: 'Iemand die voor het eerst zelf verbeterexperimenten bijhoudt, krijgt daarvoor een vast formulier (een starterkata). Waarom houdt hij zich daar eerst precies aan?',
           hint: 'Bedenk wat een beginner nog niet kan beoordelen.',
           options: [
             'De kern wordt geoefend voordat er wordt aangepast',
-            'Strikt volgen voorkomt dat de leerling afwijkt',
+            'Strikt volgen voorkomt dat de beginner afwijkt',
             'Het logboek wordt dan sneller ingevuld',
             'De coach hoeft dan geen vragen meer te stellen',
           ],
@@ -2930,7 +2930,7 @@ export default {
           why: 'Thompson en Vecchio (2009) vonden weinig steun, behalve dat meer structuur nieuwe medewerkers hielp.',
         },
         {
-          q: 'Welke stap komt in GROW vlak voordat je besluit wat je gaat doen?',
+          q: 'GROW is een vaste opbouw voor een coachgesprek. Welke stap komt vlak voordat je besluit wat je gaat doen?',
           options: [
             'Options',
             'Goal',
@@ -2953,7 +2953,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke stijl aan wat je dan doet.',
+          q: 'Situationeel leiderschap kent vier manieren om iemand bij een taak te begeleiden. Koppel elke stijl aan wat je dan doet.',
           pairs: [
             [
               'Instrueren',
@@ -3225,18 +3225,18 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk begrip aan wat het betekent.',
+          q: 'Een jonge collega vraagt je wat het impostersyndroom is. Koppel elk onderdeel aan de zin die erbij hoort.',
           pairs: [
             [
               'Impostersyndroom',
               'Je voelt je een bedrieger, ook al presteer je goed',
             ],
             [
-              'Het medicijn',
+              'Wat ertegen helpt',
               'Handelen op bewijs in plaats van wachten op zelfvertrouwen',
             ],
             [
-              'Waar het veel voorkomt',
+              'Bij wie het veel voorkomt',
               'Bij mensen die hoog presteren en bij starters',
             ],
           ],
@@ -3422,7 +3422,7 @@ export default {
       said: 'Wat je hoort in projecten: “Week drie, en ineens heeft iedereen een mening. Mooi, nu komen we ergens.”',
       recall: [
         {
-          q: 'In welke fase komt onenigheid over doelen en aanpak naar boven?',
+          q: 'Volgens Tuckman doorloopt een team een paar fases. In welke komt onenigheid over doelen en aanpak naar boven?',
           options: [
             'Forming',
             'Norming',
@@ -3445,7 +3445,7 @@ export default {
           hint: 'Tel de eigen tijd van het team, van de eerste week tot de deadline.',
         },
         {
-          q: 'Wat is terechte kritiek op het model van Tuckman?',
+          q: 'Bruce Tuckman beschreef de fases die een team doorloopt. Wat is terechte kritiek op zijn model?',
           options: [
             'Het rust vooral op therapie-, trainings- en laboratoriumgroepen, niet op werkteams',
             'Het is bedacht door een consultant en niet in onderzoek getoetst',
@@ -3456,7 +3456,7 @@ export default {
           why: 'Tuckman zei dat zelf; de projectteams van Gersick lieten een ander patroon zien.',
         },
         {
-          q: 'Er komt een nieuw lid bij een team dat goed draait. Wat gebeurt er vaak?',
+          q: 'Een team dat goed op elkaar is ingespeeld krijgt een nieuw lid. Wat gebeurt er vaak volgens het model van Tuckman?',
           options: [
             'Niks: een team in performing neemt de nieuwe persoon gewoon op, zonder verandering',
             'Het team gaat meteen door naar adjourning',
@@ -3468,7 +3468,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke fase aan wat er dan gebeurt.',
+          q: 'Volgens Tuckman doorloopt een team een paar fases. Koppel elke fase aan wat er dan gebeurt.',
           pairs: [
             [
               'Forming',
@@ -3678,7 +3678,7 @@ export default {
       said: 'Wat je hoort in projecten: “Dinsdag knikte iedereen. Donderdag wist niemand meer dat we het hadden afgesproken.”',
       recall: [
         {
-          q: 'Wat komt in het model van Lencioni eerst: de basis waar de rest op bouwt?',
+          q: 'Patrick Lencioni tekent als een piramide wat een team nodig heeft om goed samen te werken. Wat ligt onderaan, waar de rest op bouwt?',
           options: [
             'Aanspreken',
             'Vertrouwen',
@@ -3723,7 +3723,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk onderdeel van het model aan wat het inhoudt.',
+          q: 'Patrick Lencioni beschreef wat een team nodig heeft om goed samen te werken. Koppel elk onderdeel aan wat het inhoudt.',
           pairs: [
             [
               'Vertrouwen',
@@ -3742,9 +3742,9 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Welke uitspraken over Lencioni en Edmondson kloppen? Kies alle juiste antwoorden.',
+          q: 'Voor een training wil iemand Lencioni of Edmondson gebruiken, twee bekende namen over samenwerken in teams. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
           options: [
-            'Project Aristotle was wetenschappelijk getoetst onderzoek',
+            'Project Aristotle van Google was wetenschappelijk getoetst onderzoek',
             'De piramide van Lencioni is een managementfabel met weinig hard onderzoek',
             'Lencioni is de bron van psychologische veiligheid',
             'Er is meer onderzoek naar het werk van Edmondson',
@@ -3954,7 +3954,7 @@ export default {
       said: 'Wat je hoort in projecten: “Hier meldt niemand iets. Of we zijn perfect, of mensen zijn bang.”',
       recall: [
         {
-          q: 'Op Edmondsons schaal van 1 tot 7 scoort een operator drie negatief geformuleerde stellingen met 3, 5 en 2. Welk gemiddelde krijgt de operator op deze drie, als je ze verwerkt zoals Edmondsons vragenlijst bedoeld is?',
+          q: 'Edmondson meet of mensen durven spreken met stellingen van 1 tot 7. Op drie negatieve stellingen, zoals “fouten worden je hier nagedragen”, scoort een operator 3, 5 en 2. Wat is zijn gemiddelde hierop, gerekend zoals bedoeld?',
           options: [
             '3,33',
             '3,67',
@@ -4000,7 +4000,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke zone aan wat erbij hoort.',
+          q: 'Edmondson deelt teams in naar hoe veilig mensen zich voelen om te spreken en hoe hoog de lat ligt. Koppel elke combinatie aan de naam van de zone.',
           pairs: [
             [
               'Weinig veiligheid, lage normen',
@@ -4019,7 +4019,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Zet de drie delen van Edmondsons gereedschapskist in de goede volgorde.',
+          q: 'Edmondson noemt drie dingen die een leider doet zodat mensen zich durven uit te spreken. Zet ze in de goede volgorde.',
           items: [
             'Schets het kader',
             'Nodig uit tot meedoen',
@@ -4029,7 +4029,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Wat kun je als buitenstaander of teamcaptain doen? Kies alle juiste antwoorden.',
+          q: 'Je wilt dat mensen in een team durven zeggen wat misgaat, maar je bent niet hun baas. Je bent bijvoorbeeld consultant of aanvoerder. Wat kun je doen? Kies alle juiste antwoorden.',
           options: [
             'Zelf als eerste zeggen dat je iets fout deed',
             'Aankondigen dat dit een veilige ruimte is',
