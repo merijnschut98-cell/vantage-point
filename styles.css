@@ -1749,10 +1749,12 @@ button.module-next { cursor: pointer; transition: border-color var(--motion-fast
 .module-book > :not(.chapter):not(.chapters) { margin: 0; padding: 16px 4px; border-top: 1px solid var(--border-subtle); }
 /* The level tests two by two, the topic tests one below the other; the tick stands behind the name. */
 .module-book .test-chip { width: 100%; justify-content: flex-start; padding: 8px 0; border: 0; background: none; color: var(--accent-dark); text-align: left; white-space: normal; }
-.module-book .test-chip.locked { color: var(--muted); }
+.module-book .test-chip.locked { display: block; padding: 12px 0; color: var(--muted); }
 .module-book .test-chip .ico { order: 1; }
 .module-book .test-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
 .module-book .topic-tests { grid-template-columns: minmax(0, 1fr); }
+/* The hard cases stand on the page like the rest, not in a card around a card. */
+.module-book > .case-block.case-block { background: none; border-width: 1px 0 0; border-radius: 0; box-shadow: none; }
 /* The check's button comes when its questions are counted: its room is kept. */
 .module-book .known-item:empty { display: block; min-height: 44px; }
 
