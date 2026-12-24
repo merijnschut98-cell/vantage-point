@@ -34,3 +34,34 @@
 3. eng.mechanics.forces: the apple line helps to remember 1 N, but sits in an explanation about kg against kN; the apple story itself is Newton in old age, via Stukeley.
 4. speak.words.spot: "weather forecast" suggests forecasters hedge for nothing.
 5. pm.intake.sipoc: the wallpaper line is mild, and the explanation already says the detailed map comes later.
+
+## Review (2026-12-24)
+
+The table above shows the writer's text; where a verdict says "changed" or "cut", the lesson files (and the perf.data and speak.words drafts) hold the new text.
+
+| touch | verdict | reason |
+|---|---|---|
+| eng.mechanics.forces (apple) | changed | "Newton chose well" made no sense: he chose neither apple nor unit. Now "a fitting fruit" |
+| eng.lines.errors (baka-yoke) | changed | holds as Shingo's own telling (leanblog, quoting Zero Quality Control; other retellings differ in detail), so it now says "vertelt hij" |
+| eng.gridbasics.balance (clocks) | changed | ENTSO-E 6-3-2018 confirms close to six minutes since mid January; "op het net meetellen" was unclear; en trimmed to 60 words |
+| eng.gridplanning.demand (penalty) | changed | 2,800 MW confirmed (neso.energy, "EURO 2020 and the TV pick-up effect"; drax.com press release). "mostly kettles" was not measured for that night; Drax gives an equivalent of 1,120,000 kettles. Now opens on the lesson's point: unless everyone does the same thing |
+| eng.reliability.mtbf | keep | |
+| eng.process.diagrams (junk drawer) | keep | |
+| eng.spc.measerror | changed | "his own patience" read as translated; now ends on the borderline part passing |
+| eng.itbasics.backup (Schrödinger) | keep | well known, but it is the card's "a hope, not a certainty" |
+| eng.industry40.alerts | keep | |
+| pm.approach.takeover (file name) | changed | "hij" clashed with "haar" just before; now "het bestand" |
+| pm.intake.sipoc (wallpaper) | changed | a detail map is not yet measuring; now "you are already in Measure" |
+| pm.analyse.pareto | cut | not playful, and it gives away the higher level's lesson and question on a large "other" bar |
+| pm.formats.diverge (BBDO) | changed | holds (Wikipedia BBDO and Osborn, Hagley finding aid via search); "handel", "merchandise" unnatural |
+| pm.perform.gaming (Hanoi) | keep | 1902, per tail, tail-less rats: Wikipedia citing Vann; Atlas Obscura and Saigoneer via search |
+| pm.itproject.requirements | changed | "and the question remains" was vague |
+| pm.itproject.uat | changed | second button joke in the same module; now the loose paving slab |
+| perf.data.mix (Simpson) | keep | Stanford Encyclopedia via search: Pearson 1899, Yule 1903, Simpson 1951 |
+| perf.data.record | keep | |
+| perf.data.twoway (sock) | changed | "Zo vind je ook ... niet door de la na te kijken" was stiff |
+| speak.words.core | keep | |
+| speak.words.spot (weather forecast) | keep | dry; the forecaster is not the butt |
+| speak.words.ask | changed | en only: "gets everything" had no subject |
+
+The writer's speak.words drafts held every touch twice (and the en ask sentence); repaired. perf.data/wiring.json sizes redone with perfwire. Not looked at on screen.
