@@ -6,7 +6,7 @@ import { guide } from './guide.js';
 import { reducedMotion, MOVE_MS } from './motion.js';
 
 export const CONFIRM_MS = 150;
-export const FLIP_MS = 300; // half a turn: the front goes out, then the back comes in
+export const FLIP_MS = 360; // half a turn: the front goes out, then the back comes in
 
 let titleSeq = 0;
 const turns = new WeakMap(); // deck card -> its latest turn: an older turn's timers leave the marks of a newer one alone
