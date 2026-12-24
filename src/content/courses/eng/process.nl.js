@@ -15,7 +15,7 @@ export default {
             'De brouwerij werkt in batches; de raffinaderij draait non-stop',
           ],
           answer: 'De brouwerij werkt in batches; de raffinaderij draait non-stop',
-          why: 'Een batch is een vaste hoeveelheid die stap voor stap wordt bewerkt; in een continue installatie stroomt het product de hele tijd in en uit.',
+          why: 'Een brouwsel gaat als één hoeveelheid door alle stappen, en dan begint het volgende. Dat is een batch. In de toren van de raffinaderij stroomt er de hele tijd olie in en komt er de hele tijd product uit. Dat heet een continu proces.',
         },
       ],
       parts: [
@@ -94,20 +94,20 @@ export default {
           why: 'Verblijftijd is het volume van de tank gedeeld door het debiet erdoor. Bij een vast volume betekent meer debiet minder tijd voor elke liter, dus een minimale heethoudtijd moet bij het nieuwe debiet opnieuw worden gecontroleerd.',
         },
         {
-          q: 'Engineers zien een fabriek als een rij vaste bouwstenen, de unit operations. Welke hiervan is er een?',
+          q: 'Bijna elke fabriek bestaat uit dezelfde soort bouwstenen: stappen die iets met het product zelf doen (unit operations). Welke van deze vier is zo’n stap?',
           options: ['Plannen', 'Indampen', 'Auditen', 'Registreren'],
           answer: 'Indampen',
-          why: 'Unit operations zijn fysische processtappen; indampen kookt water weg om een vloeistof in te dikken. Plannen, auditen en registreren gaan over de organisatie eromheen.',
+          why: 'Bij indampen kook je water weg, dus het product zelf verandert. Plannen, auditen en registreren gaan over het werk eromheen: het product blijft daarbij hetzelfde. Andere unit operations zijn filteren, mengen en drogen.',
         },
         {
-          q: 'Waarom doen continue installaties er alles aan om niet te stoppen?',
+          q: 'Een olieraffinaderij draait maanden of jaren door zonder te stoppen. Waarom doet ze zoveel moeite om een stop te voorkomen?',
           options: [
-            'Opstarten en stoppen duurt uren en levert product buiten spec op',
+            'Opstarten duurt lang en levert intussen slecht product op',
             'Na een stop moet de toezichthouder de installatie opnieuw goedkeuren',
-            'Bij een stop raakt het product zijn tijdsgebonden traceerbaarheid kwijt',
-            'Een stop maakt de grondstoffen voor het volgende uur onbruikbaar',
+            'Na een stop kun je het product niet meer terugzoeken',
+            'Een stop maakt de grondstof voor het volgende uur onbruikbaar',
           ],
-          answer: 'Opstarten en stoppen duurt uren en levert product buiten spec op',
+          answer: 'Opstarten duurt lang en levert intussen slecht product op',
           why: 'Een continue installatie maakt pas goed product als temperatuur, druk en stroom stabiel zijn. Na elke stop duurt het uren voordat dat weer zo is, en wat er in die tijd uitkomt voldoet niet aan de eisen.',
         },
         {
@@ -200,7 +200,7 @@ export default {
             'De P&ID, het leiding- en instrumentatieschema',
           ],
           answer: 'De P&ID, het leiding- en instrumentatieschema',
-          why: 'Alleen de P&ID toont elke leiding, afsluiter en elk instrument met zijn code. Een blokschema toont stappen, een PFD de hoofdapparatuur en een stroomtabel getallen.',
+          why: 'Een P&ID tekent elke leiding met alle afsluiters en meters en hun codes. Een processchema laat kleinere leidingen en afsluiters weg, een blokschema toont alleen stappen en een stroomtabel alleen getallen. Hoe preciezer je vraag, hoe gedetailleerder de tekening.',
         },
       ],
       parts: [
@@ -273,7 +273,7 @@ export default {
       recall: [
         {
           q: 'Een manager wil weten welke hoofdapparaten en hoofdleidingen een nieuwe lijn krijgt, met de ontwerpdebieten en -temperaturen, maar zonder de afsluiters. Welke tekening past daarbij?',
-          why: 'Een PFD zit tussen het blokschema en de P&ID in: hoofdapparatuur, hoofdleidingen en ontwerpwaarden. Het blokschema is te grof en de P&ID te fijn.',
+          why: 'Het processchema zit ertussenin. Een blokschema toont alleen de stappen, dus geen apparaten. De P&ID toont elke kleine afsluiter en meter, en daar zoekt een manager zich suf. Een processchema laat precies de grote apparaten zien, met de bedoelde debieten en temperaturen.',
           options: [
             'Het blokschema, met de stappen en de hoofdstromen ertussen',
             'De P&ID, met de leidingen, afsluiters en instrumenten van de lijn',
@@ -509,13 +509,13 @@ export default {
         {
           q: 'Een bedrijf wil een buffertank voor een gepasteuriseerd product ‘voor de zekerheid’ twee keer zo groot maken. Wat is het belangrijkste nadeel om op tafel te leggen?',
           options: [
-            'Het product kan langer wachten dan de maximale wachttijd, en bij het reinigen moet er meer weg',
-            'De vuller erachter krijgt een minder gelijkmatige stroom product, omdat een grote tank slechter dempt',
-            'De vuller kan bij een storing aan de batchkant korter doordraaien dan met de kleinere tank',
-            'Het bruikbaar volume wordt kleiner, omdat het minimumniveau van de pomp meegroeit',
+            'Het product kan te lang wachten, en bij het reinigen gaat er meer weg',
+            'De vuller krijgt een minder gelijkmatige stroom uit een tank die groter is',
+            'De vuller kan bij een storing korter doordraaien dan met de kleine tank',
+            'Er blijft minder bruikbaar product in de tank over, omdat de pomp meer nodig heeft',
           ],
-          answer: 'Het product kan langer wachten dan de maximale wachttijd, en bij het reinigen moet er meer weg',
-          why: 'Een buffer is ook wachttijd: product veroudert, kan de maximale wachttijd uit het voedselveiligheidsplan overschrijden, en bij het reinigen zit er meer product in de tank.',
+          answer: 'Het product kan te lang wachten, en bij het reinigen gaat er meer weg',
+          why: 'Gepasteuriseerd product mag niet eindeloos staan: na een vaste tijd moet het verwerkt of weggegooid zijn. In een grotere tank staat het gemiddeld langer. En bij elke reiniging spoel je weg wat er nog in de tank en langs de wand zit.',
         },
       ],
       practice: [
@@ -681,15 +681,15 @@ export default {
           why: 'Elke start kost 2,5 uur slecht poeder, dus het aantal starts bepaalt het verlies. Draai je langer hetzelfde product (een langere campagne), dan start je minder vaak. Je betaalt daarvoor met meer voorraad van elk product.',
         },
         {
-          q: 'Medicijnen worden per batch getraceerd, maar een continu proces draait door zonder losse partijen. Hoe mag zo’n proces volgens de farmarichtlijn ICH Q13 toch een batch afbakenen?',
+          q: 'Medicijnen moet je per batch kunnen terugzoeken. Maar uit een continu proces stroomt het product zonder pauze. Hoe mag je daar volgens de farmarichtlijn ICH Q13 toch een batch afbakenen?',
           options: [
             'Als de inhoud van één vat, net zoals dat bij batchproductie gaat',
             'Met de gemiddelde verblijftijd van het product in de installatie',
             'Dat kan niet: een continu proces heeft volgens de richtlijn geen batches',
-            'Met een hoeveelheid materiaal of met looptijd bij vast debiet',
+            'Met een aantal kilo’s, of met een aantal uren bij vaste stroom',
           ],
-          answer: 'Met een hoeveelheid materiaal of met looptijd bij vast debiet',
-          why: 'ICH Q13 laat een continu proces een batch definiëren met de hoeveelheid in- of uitgaand materiaal, of met de looptijd bij een vastgelegd massadebiet, zodat partijen toch te traceren en vrij te geven zijn.',
+          answer: 'Met een aantal kilo’s, of met een aantal uren bij vaste stroom',
+          why: 'Je zet zelf een streep: na zoveel kilo’s, of na zoveel uren bij een bekende stroom, begint een nieuwe batch. Gaat er iets mis, dan weet je zo welk deel je moet tegenhouden. Een vat dat leeg en vol gaat, is daar niet voor nodig.',
         },
         {
           q: 'Een fabriek overweegt een nieuwe continue lijn. Voor welk van deze producten zou je die eerder bouwen dan een batchlijn?',
@@ -773,7 +773,7 @@ export default {
             'Ongeveer 1,4 bar',
           ],
           answer: 'Ongeveer 0,6 bar',
-          why: 'Absolute druk = overdruk + ongeveer 1 bar atmosferische druk = −0,4 + 1 = ongeveer 0,6 bar. Een negatieve overdruk betekent onder de buitenlucht, niet onder nul.',
+          why: 'De meter zegt: 0,4 bar minder dan de lucht buiten. Die lucht drukt met 1 bar, dus binnen is het 1 − 0,4 = 0,6 bar. Lager dan nul absoluut bestaat niet: dan is er helemaal geen gas meer over.',
         },
       ],
       parts: [
@@ -869,10 +869,10 @@ export default {
           why: 'Alleen in de Coriolismeter bepaalt de massa het signaal: hoe meer kilo’s er per seconde langskomen, hoe meer de buis verdraait. De andere drie meten hoe snel de stroom gaat. Daar moet je nog met de dichtheid rekenen, en die wisselt hier.',
         },
         {
-          q: 'Een product wordt verwarmd van 20 °C naar 80 °C. Hoe groot is het temperatuurverschil, in kelvin?',
-          options: ['60 K', '333 K', '353 K', '80 K'],
-          answer: '60 K',
-          why: 'Een verschil van 1 °C is 1 K, dus 60 °C erbij is 60 K erbij. (353 K is de eindtemperatuur zelf op de kelvinschaal.)',
+          q: 'Een product gaat van 20 naar 80 °C. Een berekening vraagt om het verschil in kelvin (K). Die schaal heeft even grote stappen als Celsius, maar begint 273 lager. Een collega telt er dus 273 bij op. Wat zeg je?',
+          options: ['Niet doen: het verschil is gewoon 60 K', 'Goed: het verschil is dan 333 K', 'Goed, maar tel op bij 80: het is 353 K', 'Niet doen: het verschil is 80 K'],
+          answer: 'Niet doen: het verschil is gewoon 60 K',
+          why: 'In kelvin is het begin 293 en het eind 353, en daartussen zit weer 60. Bij een verschil valt de 273 dus weg. Alleen bij een temperatuur zelf tel je hem op.',
         },
       ],
       practice: [
@@ -1014,16 +1014,16 @@ export default {
       said: 'Wat engineers zeggen: “Die kring is niet slecht ingesteld, de sensor zit dertig meter verderop. Verplaats de sensor voordat je aan de PID zit.”',
       recall: [
         {
-          q: 'De sensor van een temperatuurkring zit ver achter de stoomklep in de leiding. Wat is de dode tijd van die kring?',
-          hint: 'Eerst gebeurt er op de meter niets, daarna beweegt hij. Welk stuk is de dode tijd, en waardoor ontstaat het hier?',
-          why: 'Dode tijd is de vertraging voordat de meting iets ziet, hier de reistijd van het product tussen klep en sensor. De tijdconstante is iets anders: de tijd om 63% van de verandering te maken.',
+          q: 'Een stoomklep verwarmt een product dat door een leiding stroomt. De temperatuursensor zit een eind verderop. Als de klep opengaat, ziet de sensor een tijdje niets: de dode tijd. Waar komt die hier vandaan?',
+          hint: 'Volg het warmere product vanaf de klep. Waar moet het zijn voordat de sensor iets merkt?',
+          why: 'Pas als het warmere product bij de sensor is, kan die iets meten. Zet de sensor dichterbij en de dode tijd wordt korter. Daarna stijgt de meting nog geleidelijk; hoe lang dat duurt, beschrijf je met een ander getal, de tijdconstante.',
           options: [
-            'De tijd die de stoomklep nodig heeft om helemaal open te gaan',
-            'De tijd die het product nodig heeft om van de klep naar de sensor te stromen',
-            'De tijd die de temperatuur nodig heeft om 63% van haar eindverandering te maken',
-            'De tijd waarin de operator de kring in handbediening heeft staan',
+            'De klep heeft tijd nodig om helemaal open te gaan',
+            'Het warmere product moet eerst naar de sensor stromen',
+            'De temperatuur stijgt bij de sensor maar langzaam',
+            'De operator moet de regeling eerst inschakelen',
           ],
-          answer: 'De tijd die het product nodig heeft om van de klep naar de sensor te stromen',
+          answer: 'Het warmere product moet eerst naar de sensor stromen',
         },
         {
           q: 'Een regelaar stuurt een stoomklep bij om een product op temperatuur te houden. Na elke beweging van de klep duurt het lang voordat de sensor er iets van merkt. Hoe stel je die regelaar in?',
@@ -1048,15 +1048,15 @@ export default {
           why: 'Duizenden liters opwarmen kost veel energie, en die moet eerst door de wand heen. Dat duurt minuten tot uren. Een klep verandert een debiet of een druk in seconden, omdat er weinig massa hoeft te veranderen.',
         },
         {
-          q: 'Op een rondgang zie je dat een derde van de regelkringen op het scherm in handbediening staat. Wat vraag je eerst?',
+          q: 'Een derde van de regelaars in een fabriek staat uit: operators bedienen die kleppen zelf (handbediening). Wat vraag je eerst?',
           options: [
-            'Waarom elke kring in hand ging: slingeren, een hangende klep, een slechte sensor',
-            'Of de operators extra training nodig hebben in het met de hand bedienen van kleppen',
-            'Of het hele besturingssysteem door een nieuwer merk vervangen kan worden',
-            'Of de kringen gewoon in handbediening kunnen blijven zolang niemand klaagt',
+            'Waarom ze zijn uitgezet: iets kapot of slecht ingesteld?',
+            'Of de operators meer training nodig hebben in het bedienen',
+            'Of er een nieuwer besturingssysteem in de fabriek kan komen',
+            'Of de operators deze kleppen zelf willen blijven bedienen',
           ],
-          answer: 'Waarom elke kring in hand ging: slingeren, een hangende klep, een slechte sensor',
-          why: 'Een kring gaat met een reden in handbediening, meestal hardware of instelling. Los je die oorzaak op, dan gaat hij terug naar automatisch en haal je de variatie bij de operators weg.',
+          answer: 'Waarom ze zijn uitgezet: iets kapot of slecht ingesteld?',
+          why: 'Operators zetten een regelaar meestal uit omdat hij onrustig werd, bijvoorbeeld door een klep die hangt of een sensor die fout meet. Los je dat op, dan kan hij weer aan. Een nieuw systeem met dezelfde klep geeft hetzelfde probleem.',
         },
       ],
       practice: [
@@ -1072,15 +1072,15 @@ export default {
           why: 'Hoe meer massa er moet opwarmen of vullen, hoe trager de kring. Een buffertank wil juist traag zijn, zodat hij schokken opvangt.',
         },
         {
-          q: 'Een kring slingert en staat in handbediening. Zet de stappen in een verstandige volgorde.',
+          q: 'Een regelaar houdt een temperatuur op peil, maar de temperatuur gaat steeds op en neer. De operator heeft de regelaar uitgezet en bedient de klep zelf. Hoe los je dat op? Zet de stappen op volgorde.',
           kind: 'order',
           items: [
-            'Zie dat de kring in handbediening staat',
-            'Vraag waarom hij in hand ging',
-            'Controleer klep, sensorplek en dode tijd',
-            'Stel pas daarna de regelaar opnieuw in',
+            'Zie op het scherm dat de regelaar uit staat',
+            'Vraag de operator waarom hij hem heeft uitgezet',
+            'Kijk of klep en sensor goed werken en goed zitten',
+            'Stel daarna pas de regelaar opnieuw in',
           ],
-          why: 'Eerst de oorzaak: een hangende klep, een te grote klep of een sensor op de verkeerde plek. Een nieuwe instelling op kapotte hardware lost niets op.',
+          why: 'De operator weet vaak wat er misging, en dat stuurt je zoektocht. Hangt de klep of zit de sensor op een slechte plek, dan helpt een nieuwe instelling niet. Daarom komt het instellen als laatste.',
         },
       ],
       situation: {
@@ -1238,15 +1238,15 @@ export default {
           why: 'Komt er ineens meer of koudere melk binnen, dan gaat de stoom meteen mee. Dat heet voorwaartskoppeling. De oude regeling (terugkoppeling) wacht tot de melk al afwijkt, maar blijft nodig om kleine fouten te herstellen.',
         },
         {
-          q: 'Een split-range-regelaar stuurt een koelklep met uitgang 0 tot 50% (open bij 0%, dicht bij 50%) en een stoomklep met uitgang 50 tot 100% (dicht bij 50%, helemaal open bij 100%). De uitgang staat op 80%. Wat gebeurt er?',
+          q: 'Eén regelaar bedient twee kleppen op een vat. Van 0 tot 50% van zijn signaal gaat de koelklep langzaam dicht. Van 50 tot 100% gaat de stoomklep langzaam open. Het signaal staat op 80%. Wat gebeurt er in het vat?',
           options: [
-            'De koelklep is dicht en de stoomklep staat deels open',
-            'Beide kleppen staan tegelijk open, dus je verwarmt en koelt tegelijk',
-            'De koelklep staat helemaal open en de stoomklep is dicht',
-            'De stoomklep staat helemaal open en de koelklep deels open',
+            'Het wordt verwarmd: de koelklep is dicht, de stoomklep deels open',
+            'Het wordt verwarmd en gekoeld: beide kleppen staan deels open',
+            'Het wordt gekoeld: de koelklep is open, de stoomklep dicht',
+            'Het wordt vol verwarmd: de stoomklep staat helemaal open',
           ],
-          answer: 'De koelklep is dicht en de stoomklep staat deels open',
-          why: 'Van 0 tot 50% beweegt alleen de koelklep; van 50 tot 100% alleen de stoomklep. Bij 80% is de koelklep dicht en staat de stoomklep deels open.',
+          answer: 'Het wordt verwarmd: de koelklep is dicht, de stoomklep deels open',
+          why: 'Bij 50% is de koelklep helemaal dicht. Daarboven gaat de stoomklep open, en bij 80% is die ruim halverwege. Pas bij 100% staat hij helemaal open. Door de verdeling staan de kleppen niet tegelijk open, en dat scheelt energie.',
         },
       ],
       practice: [
@@ -1262,21 +1262,21 @@ export default {
           why: 'Cascade helpt als een proces traag is: de snelle kring lost storingen vroeg op. Een verhouding past bij mengen. Voorwaartskoppeling is snel maar corrigeert haar eigen fouten niet, dus zet je er terugkoppeling naast.',
         },
         {
-          q: 'Een vat moet soms warmer en soms kouder worden. De regeling daarvoor heet split-range. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',
+          q: 'Een vat moet soms warmer en soms kouder worden. Er zit een stoomklep op en een koelklep, en één regelaar bedient ze allebei (split-range). Hoe werkt dat? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Eén regelaar stuurt twee kleppen',
-            'Er zijn twee regelaars nodig, één per klep',
-            'Het signaal van de regelaar wordt over de kleppen verdeeld',
-            'Beide kleppen mogen tegelijk helemaal open staan',
-            'Het splitspunt zorgt dat de kleppen niet tegelijk open zijn',
+            'Bij een laag signaal beweegt de ene klep, bij een hoog de andere',
+            'Er is een tweede regelaar nodig, die de koelklep bedient',
+            'Zo verwarmt en koelt de regelaar niet tegelijk',
+            'Beide kleppen staan het liefst tegelijk helemaal open',
+            'Ergens halverwege het signaal wisselen de kleppen van beurt',
           ],
           answers: [
-            'Eén regelaar stuurt twee kleppen',
-            'Het signaal van de regelaar wordt over de kleppen verdeeld',
-            'Het splitspunt zorgt dat de kleppen niet tegelijk open zijn',
+            'Bij een laag signaal beweegt de ene klep, bij een hoog de andere',
+            'Zo verwarmt en koelt de regelaar niet tegelijk',
+            'Ergens halverwege het signaal wisselen de kleppen van beurt',
           ],
-          why: 'Bij split-range verdeelt één regelaar zijn signaal over twee kleppen, een om te verwarmen en een om te koelen. Het splitspunt is de waarde waar de ene klep het van de andere overneemt. Tegelijk verwarmen en koelen is verspilling.',
+          why: 'Het signaal loopt van 0 tot 100%. De onderste helft is bijvoorbeeld voor koelen, de bovenste voor verwarmen. Halverwege, op het splitspunt, zijn allebei de kleppen dicht. Tegelijk verwarmen en koelen kost twee keer energie en levert niets op.',
         },
       ],
       situation: {
@@ -1419,7 +1419,7 @@ export default {
             'De 15 g valt binnen de weegfout van de weegschaal, dus niemand telt hem mee',
           ],
           answer: 'De zakken zijn goed product, dus de overvulling wordt ongezien weggegeven',
-          why: 'Weggeefproduct is goed product dat gratis de deur uitgaat, dus het komt nooit op een afkeurrapport. Bij 15 g per zak en 50.000 zakken per dag is dat 750 kg per dag.',
+          why: 'Elke zak voldoet, dus niemand keurt hem af. Toch geeft de fabriek met elke zak 15 g gratis weg. Bij 50.000 zakken per dag is dat 750 kg. Je ziet het pas als je verbruikte grondstof naast verkochte kilo’s legt.',
         },
         {
           q: 'Een operator moet bij elk alarm kijken wat er is, ingrijpen en nagaan of het hielp. Welk tempo noemt de alarmrichtlijn EEMUA 191 bij normaal bedrijf zeer waarschijnlijk acceptabel?',
@@ -1608,18 +1608,18 @@ export default {
             'De nachtdienst om uitleg vragen, want verliezen ontstaan meestal ’s nachts',
           ],
           answer: 'De meters, de voorraadverandering en kleine stromen zoals spoelwater controleren',
-          why: 'De meeste gaten komen uit meten, voorraadverschillen of vergeten stromen; pas daarna is het echt verlies.',
+          why: 'Een gat in de balans is vaak een gat in de meting. Een meter wijst scheef, de tank staat voller dan vorige week of spoelwater is niet meegeteld. Dat controleer je snel en goedkoop. Klopt dat allemaal, dan zoek je naar echt verlies.',
         },
         {
-          q: 'Waarom rekenen procesengineers balansen in massa en niet in volume?',
+          q: 'Een engineer telt op wat er een vat in gaat en wat eruit komt. Waarom rekent hij in kilo’s en niet in liters?',
           options: [
-            'Massa blijft behouden; volume verandert met temperatuur en menging',
+            'Kilo’s raken niet weg, liters krimpen of groeien bij warmte en mengen',
             'Massa is makkelijker en goedkoper te meten dan volume',
             'Volume meten is in een procesfabriek te onnauwkeurig om bruikbaar te zijn',
             'Klanten betalen per kg product, dus de boeken moeten in kg',
           ],
-          answer: 'Massa blijft behouden; volume verandert met temperatuur en menging',
-          why: 'Alleen massa telt gegarandeerd op; volumes kunnen krimpen of uitzetten, zoals water plus ethanol laat zien.',
+          answer: 'Kilo’s raken niet weg, liters krimpen of groeien bij warmte en mengen',
+          why: 'Meng je een liter water met een liter alcohol, dan krijg je minder dan twee liter. De kilo’s tellen wel precies op. In liters lijkt er dus iets te missen terwijl alles er nog is. Meten in liters mag, maar reken het daarna om.',
         },
       ],
       practice: [
@@ -1701,7 +1701,7 @@ export default {
             'Verdampen, ongeveer zeven keer zoveel',
           ],
           answer: 'Verdampen, ongeveer zeven keer zoveel',
-          why: 'Verwarmen kost ongeveer 4,2 kJ per kg per °C × 80 °C = 336 kJ; verdampen ongeveer 2.260 kJ, bijna zeven keer zoveel.',
+          why: 'Om water damp te laten worden, moet je de moleculen helemaal uit elkaar trekken, en dat kost ongeveer 2.260 kJ per kg. Opwarmen van 20 naar 100 °C kost maar zo’n 336 kJ. Daarom is drogen en indampen zo duur.',
         },
       ],
       parts: [
@@ -1773,7 +1773,7 @@ export default {
       recall: [
         {
           q: 'Je verwarmt 500 kg water met 60 °C. Verwaarloos verliezen. Wat gebeurt er met de benodigde energie als je 1.000 kg water met dezelfde 60 °C verwarmt?',
-          why: 'Q = m × cp × ΔT: bij dezelfde cp en dezelfde stijging is de energie evenredig met de massa. Dubbel zoveel water kost dubbel zoveel energie.',
+          why: 'Elke kilo water vraagt evenveel warmte om 60 °C warmer te worden. Twee keer zoveel kilo’s vraagt dus twee keer zoveel energie. Hoe snel je verwarmt, maakt voor de hoeveelheid niet uit: dat bepaalt alleen hoeveel vermogen je nodig hebt.',
           options: [
             'Ze blijft gelijk, want de temperatuurstijging is gelijk',
             'Ze halveert, want de warmte wordt over meer water verdeeld',
@@ -1829,7 +1829,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke situatie aan het soort warmte.',
+          q: 'Warmte maakt een product warmer (voelbare warmte), of laat het van vloeistof naar damp gaan of terug (latente warmte). Wat gebeurt er in elke situatie?',
           kind: 'match',
           pairs: [
             ['Melk van 4 naar 72 °C verwarmen', 'Voelbare warmte: de temperatuur stijgt'],
@@ -1840,7 +1840,7 @@ export default {
               'Latente warmte: de stoom geeft energie af bij gelijke temperatuur',
             ],
           ],
-          why: 'Verandert de temperatuur, dan is het voelbare warmte. Verandert alleen de fase, dan is het latente warmte, en dan blijft de temperatuur gelijk.',
+          why: 'Kijk of de temperatuur verandert. Bij verwarmen en afkoelen merk je het aan de thermometer. Bij koken blijft water 100 °C, terwijl alle warmte in de damp gaat zitten. Slaat die damp weer neer, dan komt die warmte vrij. Daarom is stoom zo handig om mee te verwarmen.',
         },
         {
           q: 'Je wilt weten of een verwarmer groot genoeg is voor de productstroom. Zet de stappen in de goede volgorde.',
@@ -1902,7 +1902,7 @@ export default {
             'Een vetbalans samen met een totale massabalans',
           ],
           answer: 'Een vetbalans samen met een totale massabalans',
-          why: 'Twee onbekenden, de hoeveelheid room en ondermelk, vragen twee vergelijkingen: één voor de totale massa en één voor het vet.',
+          why: 'Je zoekt twee dingen: hoeveel room en hoeveel ondermelk. Dan heb je ook twee sommen nodig. De ene zegt dat room en ondermelk samen de melk zijn, de andere dat al het vet uit die twee moet komen. Samen hebben ze één antwoord.',
         },
       ],
       parts: [
@@ -2006,7 +2006,7 @@ export default {
             'Omdat zouten en vuil zich anders elke ronde ophopen',
           ],
           answer: 'Omdat zouten en vuil zich anders elke ronde ophopen',
-          why: 'Wat de lus niet kan verwijderen hoopt zich op; de spuistroom tapt zoveel af als er binnenkomt, zodat de concentratie niet blijft stijgen.',
+          why: 'Bij elke ronde komt er wat zout en vuil bij, en dat kan de lus nergens anders uit. Zonder spuistroom wordt het water steeds vuiler, zoals badwater dat je blijft hergebruiken. De spuistroom neemt vuil mee naar buiten en er komt schoon water bij.',
         },
         {
           q: 'Een lijn maakt 1.000 kg. 900 kg is in één keer goed, 80 kg wordt herbewerkt tot goed product en 20 kg gaat verloren. Wat is het first-time-right-percentage?',
@@ -2288,7 +2288,7 @@ export default {
             'Winst op opwarmen telt het zwaarst, want opwarmen kost energie',
           ],
           answer: 'Elke 20 minuten die je in de cyclus wint, levert hetzelfde op',
-          why: 'De output hangt af van de totale cyclustijd, hier 300 minuten; elke minuut telt even zwaar.',
+          why: 'De hele cyclus duurt 300 minuten, en pas daarna kan de volgende batch beginnen. Het maakt voor het vat niet uit welke stap korter wordt: het is 20 minuten eerder vrij. Kies dus de stap waar je die 20 minuten het makkelijkst en veiligst haalt.',
         },
       ],
       parts: [
@@ -2371,15 +2371,15 @@ export default {
           answer: 'Ze daalt, want er passen minder batches in een dag',
         },
         {
-          q: 'Een vat wacht elke batch op een labuitslag. Wat versnelt de cyclus zonder de reactie aan te raken?',
-          why: 'Het wachten op het lab zit in de cyclus maar is geen reactietijd. Een snellere test of inline meting haalt die wachttijd weg, en elke minuut daarvan is een minuut extra capaciteit.',
+          q: 'In een vat staat elke batch na de reactie te wachten op een uitslag van het lab. Hoe maak je de cyclus korter zonder iets aan de reactie te veranderen?',
+          why: 'Zolang het vat wacht, kan er geen nieuwe batch in. Komt de uitslag eerder, dan is het vat eerder vrij. Meet je in de leiding zelf, dan hoeft er geen monster naar het lab. Langer reinigen houdt het vat juist langer bezet.',
           options: [
             'Een kortere reactie door een hogere temperatuur',
-            'Een langer CIP-programma voor schonere tanks',
+            'Een langere reiniging, zodat de tanks schoner zijn',
             'Minder vaak monsters nemen, zodat het lab minder werk heeft',
-            'Een snellere labtest of een meting direct in de leiding',
+            'Een snellere labtest of een meting in de leiding zelf',
           ],
-          answer: 'Een snellere labtest of een meting direct in de leiding',
+          answer: 'Een snellere labtest of een meting in de leiding zelf',
         },
         {
           q: 'Twee stappen achter elkaar, zelfde batchgrootte: één reactor van 6 uur per batch, daarna één filter van 2,5 uur per batch. Er komt een tweede, identieke reactor bij; beide delen het filter. Hoe vaak verlaat er nu op z’n best een batch de fabriek?',
@@ -2388,14 +2388,14 @@ export default {
           why: 'Twee reactoren geven één batch per 6 / 2 = 3 uur; het filter met 2,5 uur houdt dat bij, dus de reactorstap blijft de bottleneck.',
         },
         {
-          q: 'Wat is de beste eerste databron om verborgen capaciteit in een batchfabriek te vinden?',
+          q: 'Een batchfabriek wil meer maken zonder nieuwe vaten te kopen. Waar kijk je het best eerst om te zien of er nog ruimte in de vaten zit?',
           options: [
             'De typeplaatjes van de vaten, met hun inhoud en drukklasse',
-            'Batchrapporten met de echte fasetijden over veel batches',
+            'De batchrapporten, met de echte tijd per stap',
             'De oorspronkelijke ontwerpstudie waarvoor de vaten zijn gekocht',
             'De onderhoudslogboeken van de vaten, met storingen en reparaties',
           ],
-          answer: 'Batchrapporten met de echte fasetijden over veel batches',
+          answer: 'De batchrapporten, met de echte tijd per stap',
           why: 'In de batchrapporten staat hoe lang vullen, wachten en reinigen echt duurden. Is de ene batch veel sneller dan de andere, dan zit in dat verschil je verborgen capaciteit. Een ontwerpstudie of typeplaatje zegt alleen wat er ooit bedoeld was.',
         },
       ],
@@ -2473,7 +2473,7 @@ export default {
           q: 'Een geroerd vat wordt in elke maat twee keer zo groot gemaakt, met dezelfde vorm. Het volume wordt 8 keer zo groot. Hoeveel keer zo groot wordt het wandoppervlak, dat voor koeling wordt gebruikt?',
           options: ['2 keer', '4 keer', '8 keer', '16 keer'],
           answer: '4 keer',
-          why: 'Oppervlak groeit met de maat in het kwadraat (2 × 2 = 4), volume met de maat tot de derde (2 × 2 × 2 = 8).',
+          why: 'Een oppervlak is lengte maal breedte, en die worden allebei twee keer zo groot: 2 × 2 = 4. De inhoud groeit in drie richtingen: 2 × 2 × 2 = 8. Er is dus twee keer zoveel product per stukje wand, en dat maakt koelen lastiger.',
         },
       ],
       parts: [
@@ -2544,20 +2544,20 @@ export default {
       said: 'Wat engineers zeggen: “In het lab is menging hooguit de beperking. In de fabriek is het de warmte, dus de mantel bepaalt hoe snel we doseren.”',
       recall: [
         {
-          q: 'Een vat wordt in elke maat groter gemaakt, met dezelfde vorm. Wat groeit het snelst met de schaal?',
-          options: ['De hoogte, recht evenredig met de schaal', 'Het volume, met de schaal tot de derde macht', 'Het wandoppervlak, met de schaal tot de tweede macht', 'De drie groeien even snel, want de vorm blijft gelijk'],
-          answer: 'Het volume, met de schaal tot de derde macht',
+          q: 'Een vat wordt in elke maat twee keer zo groot nagebouwd, met dezelfde vorm. Wat neemt daarbij het sterkst toe?',
+          options: ['De hoogte van het vat', 'De inhoud van het vat', 'Het oppervlak van de wand', 'Niets: hoogte, wand en inhoud groeien gelijk'],
+          answer: 'De inhoud van het vat',
           hint: 'Een lengte telt één keer, een oppervlak twee keer en een volume drie keer.',
-          why: 'De hoogte groeit met de schaal, het wandoppervlak met het kwadraat en het volume met de derde macht. Dezelfde vorm zorgt er niet voor dat ze even snel groeien, en daarom daalt het koeloppervlak per kg product bij opschaling.',
+          why: 'De hoogte wordt 2 keer zo groot, de wand 2 × 2 = 4 keer en de inhoud 2 × 2 × 2 = 8 keer. Er komt dus veel meer product bij dan wand. Omdat je door de wand koelt, wordt een groot vat moeilijker te koelen.',
         },
         {
           q: 'Hetzelfde vat, in elke maat 3 keer zo groot: wat gebeurt er met het wandoppervlak per m³ volume?',
           options: ['Dat blijft gelijk', 'Dat wordt een derde', 'Dat verdrievoudigt', 'Dat wordt negen keer zo groot'],
           answer: 'Dat wordt een derde',
-          why: 'Oppervlak × 9, volume × 27: oppervlak per volume = 9 / 27 = een derde.',
+          why: 'De wand groeit met 3 × 3 = 9, de inhoud met 3 × 3 × 3 = 27. Per m³ blijft er dus 9 van de 27 over, een derde. Door die wand koel of verwarm je, dus in een groot vat gaat dat veel trager.',
         },
         {
-          q: 'Waarom kan een reactie die warmte afgeeft in het lab prima lopen en in de fabriek oververhitten?',
+          q: 'Bij een reactie komt warmte vrij. In een glazen kolf in het lab gaat dat prima, maar in een groot fabrieksvat wordt het te heet. Waarom?',
           options: [
             'De grondstoffen voor de fabriek zijn minder zuiver dan die voor het lab',
             'Het koeloppervlak per kg product daalt als het vat groter wordt',
@@ -2565,17 +2565,17 @@ export default {
             'Operators in de fabriek doseren meestal sneller dan labchemici',
           ],
           answer: 'Het koeloppervlak per kg product daalt als het vat groter wordt',
-          why: 'De warmteproductie groeit met het volume, de koeling met het oppervlak; het gat wordt groter met de schaal.',
+          why: 'De warmte ontstaat in al het product, maar kan er alleen via de wand uit. Een groot vat heeft veel meer product en maar iets meer wand. Per kilo is er dus minder plek om warmte kwijt te raken. Een kop thee koelt ook sneller af dan een volle emmer.',
         },
         {
-          q: 'In een grote tank loopt een reactie sneller dan de menging. Wat is het typische gevolg?',
+          q: 'In een grote tank reageert een grondstof al voordat de roerder hem heeft verdeeld. Wat is het gevolg?',
           options: [
-            'Een snellere en schonere reactie, omdat de grondstof geconcentreerd is',
-            'Plaatselijk een overmaat grondstof en hete plekken, dus meer bijproducten',
-            'Een tragere reactie, omdat de grondstof zich over de tank verdunt',
+            'Een snellere reactie, die zuiverder product geeft',
+            'Op één plek te veel grondstof en hitte, dus ongewenste stoffen',
+            'Een tragere reactie, omdat de tank de grondstof verdunt',
             'Minder energieverbruik, omdat de roerder langzamer kan draaien',
           ],
-          answer: 'Plaatselijk een overmaat grondstof en hete plekken, dus meer bijproducten',
+          answer: 'Op één plek te veel grondstof en hitte, dus ongewenste stoffen',
           why: 'Waar de grondstof het vat in stroomt, reageert hij al voordat hij verdeeld is. Daar is er even te veel van en komt de warmte op één plek vrij. Dat geeft reacties die je niet wilt. In het lab is een klein vat bijna meteen gemengd.',
         },
         {
@@ -2592,15 +2592,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Een vat wordt in elke maat groter, met dezelfde vorm. Koppel elke grootheid aan wat ermee gebeurt.',
+          q: 'Een vat wordt in elke maat twee keer zo groot, met dezelfde vorm. Wat gebeurt er met elk van deze dingen?',
           kind: 'match',
           pairs: [
-            ['Volume', 'Groeit met de maat tot de derde'],
-            ['Wandoppervlak', 'Groeit met de maat in het kwadraat'],
-            ['Koeloppervlak per kg product', 'Wordt kleiner'],
+            ['Volume', 'Wordt 8 keer zo groot'],
+            ['Wandoppervlak', 'Wordt 4 keer zo groot'],
+            ['Koeloppervlak per kg product', 'Wordt half zo groot'],
             ['Mengtijd', 'Wordt langer'],
           ],
-          why: 'Het volume groeit sneller dan het oppervlak, dus per kg product is er minder wand om te koelen. Een grotere tank heeft ook een langere weg om te mengen.',
+          why: 'Inhoud groeit met 2 × 2 × 2, oppervlak met 2 × 2. Er is dus 8 keer zoveel product en maar 4 keer zoveel wand om het te koelen: per kg nog de helft. En in een groter vat moet de vloeistof verder reizen om te mengen.',
         },
         {
           q: 'In een grote reactor slaat een reactie op hol. Zet de gebeurtenissen op volgorde: elke gebeurtenis veroorzaakt de volgende.',
@@ -2864,7 +2864,7 @@ export default {
             'Ze daalt, want het filter moet nu twee reactoren bedienen',
           ],
           answer: 'Ze blijft gelijk, want het filter bepaalt nog steeds het tempo',
-          why: 'Het filter heeft 5 uur per batch nodig, langer dan elke andere stap, dus het bepaalt het tempo. Een snellere reactorstap laat batches alleen langer op het filter wachten.',
+          why: 'Het filter heeft per batch de meeste tijd nodig, dus er komt hooguit elke 5 uur een batch uit. Extra reactoren maken de rij voor het filter alleen langer. Pas als het filter sneller wordt, komt er meer uit de fabriek.',
         },
       ],
       parts: [
@@ -2950,7 +2950,7 @@ export default {
         },
         {
           q: 'Een fabriek vergelijkt twee opties die voor een verschillend bedrag een verschillend aantal extra tonnen per jaar opleveren. Welk getal zet de twee als eerste naast elkaar?',
-          why: 'Een optie die veel kost maar ook veel oplevert, kan goedkoper per ton zijn dan een kleine optie. Alleen de kosten per extra ton zetten ze op gelijke voet.',
+          why: 'De ene optie kost meer maar levert ook meer op, dus de prijs alleen zegt niets. Deel je door de extra tonnen, dan zie je wat elke ton kost. Daarna kijk je nog of de klant die extra tonnen ook echt wil kopen.',
           options: [
             'De totale investering van de duurste van de twee opties',
             'Het aantal operators dat een optie nodig heeft',
@@ -2960,16 +2960,16 @@ export default {
           answer: 'De investering gedeeld door de extra tonnen per jaar',
         },
         {
-          q: 'Een manager wil weten hoeveel de fabriek echt kan halen voor een nieuwe order. Wat is de aangetoonde capaciteit?',
-          hint: 'Let op het woord aangetoond. Wat zou je de manager als bewijs op tafel kunnen leggen?',
+          q: 'Een manager wil een klant beloven hoeveel de fabriek per maand kan maken. Welk getal is daarvoor het veiligst?',
+          hint: 'Een belofte moet je waarmaken, ook in een maand met storingen. Welk getal kun je bewijzen?',
           options: [
-            'De capaciteit die op de typeplaatjes van de apparatuur staat',
-            'De capaciteit waarvoor de fabriek ooit oorspronkelijk ontworpen en gebouwd is',
-            'De capaciteit die nodig is om het verkoopplan van volgend jaar te halen',
-            'Het beste tempo dat de fabriek echt heeft volgehouden, zeg over een maand',
+            'Wat de apparaten volgens hun typeplaatjes kunnen maken',
+            'Waarvoor de fabriek ooit is ontworpen en gebouwd',
+            'Wat er nodig is om het verkoopplan te halen',
+            'Wat de fabriek in haar beste maand echt heeft gehaald',
           ],
-          answer: 'Het beste tempo dat de fabriek echt heeft volgehouden, zeg over een maand',
-          why: 'Aangetoonde capaciteit is in de praktijk bewezen; ontwerp- en typeplaatjescijfers zijn beloftes.',
+          answer: 'Wat de fabriek in haar beste maand echt heeft gehaald',
+          why: 'In een echte maand zitten ook storingen, wissels en reinigingen. Een ontwerp of typeplaatje gaat uit van ideale omstandigheden. Wat de fabriek echt heeft volgehouden, heet de aangetoonde capaciteit. Een goede dag is te kort om iets op te beloven.',
         },
         {
           q: 'De reactoren hielden een fabriek tegen en zijn daarom sneller gemaakt. Het team zet de capaciteit van elke stap nu opnieuw naast de vraag. Wat wil het daaruit vooral weten?',

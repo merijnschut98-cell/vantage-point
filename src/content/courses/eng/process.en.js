@@ -15,7 +15,7 @@ export default {
             'The brewery works in batches; the refinery runs non-stop',
           ],
           answer: 'The brewery works in batches; the refinery runs non-stop',
-          why: 'A batch is one fixed amount processed step by step; a continuous plant has material flowing in and out all the time.',
+          why: 'One brew goes through all the steps as one amount, and then the next one starts. That is a batch. In the tower of the refinery oil flows in all the time and product comes out all the time. That is called a continuous process.',
         },
       ],
       parts: [
@@ -94,20 +94,20 @@ export default {
           why: 'Residence time is the tank volume divided by the flow through it. With the volume fixed, more flow means less time for every litre, so a minimum hold time has to be checked again at the new flow.',
         },
         {
-          q: 'Engineers see a plant as a row of standard building blocks, the unit operations. Which of these is one?',
+          q: 'Almost any plant is made of the same kind of building blocks: steps that do something to the product itself (unit operations). Which of these four is such a step?',
           options: ['Planning', 'Evaporating', 'Auditing', 'Record keeping'],
           answer: 'Evaporating',
-          why: 'Unit operations are physical process steps; evaporation boils off water to concentrate a liquid. Planning, auditing and record keeping are about the organisation around it.',
+          why: 'In evaporating you boil off water, so the product itself changes. Planning, auditing and record keeping are about the work around it: the product stays the same. Other unit operations are filtering, mixing and drying.',
         },
         {
-          q: 'Why do continuous plants try hard to avoid stopping?',
+          q: 'An oil refinery runs for months or years without stopping. Why does it go to so much trouble to avoid a stop?',
           options: [
-            'Start-ups and shutdowns take hours and make off-spec product',
+            'Starting up takes long and gives bad product meanwhile',
             'After a stop the regulator must approve the plant again',
-            'A stop makes the product lose its traceability to a time period',
-            'A stop makes the raw materials for the next hour unusable',
+            'After a stop you can no longer trace the product',
+            'A stop makes the raw material for the next hour unusable',
           ],
-          answer: 'Start-ups and shutdowns take hours and make off-spec product',
+          answer: 'Starting up takes long and gives bad product meanwhile',
           why: 'A continuous plant makes good product only once temperature, pressure and flow are stable. After every stop it takes hours to get back there, and what comes out meanwhile does not meet the requirements.',
         },
         {
@@ -200,7 +200,7 @@ export default {
             'The P&ID, the piping and instrumentation diagram',
           ],
           answer: 'The P&ID, the piping and instrumentation diagram',
-          why: 'Only the P&ID shows every pipe, valve and instrument with its code. A block flow diagram shows steps, a PFD the main equipment and a stream table numbers.',
+          why: 'A P&ID draws every pipe with all its valves and meters and their codes. A process flow diagram leaves out smaller pipes and valves, a block diagram shows just steps and a stream table just numbers. The more precise your question, the more detailed the drawing.',
         },
       ],
       parts: [
@@ -273,7 +273,7 @@ export default {
       recall: [
         {
           q: 'A manager wants to know which main equipment and main lines a new line gets, with design flows and temperatures, but without every valve. Which diagram fits?',
-          why: 'A PFD sits between the block flow diagram and the P&ID: main equipment, main lines and design values. The block diagram is too coarse and the P&ID too fine.',
+          why: 'The process flow diagram sits in between. A block diagram shows just the steps, so no equipment. The P&ID shows every small valve and meter, far more than a manager needs. A process flow diagram shows exactly the big equipment, with the intended flows and temperatures.',
           options: [
             'The block flow diagram, with the steps and the streams between them',
             'The P&ID, with the pipes, valves and instruments on the line',
@@ -509,13 +509,13 @@ export default {
         {
           q: 'A plant wants to double the size of a buffer tank for a pasteurised product “for safety”. What is the main downside to raise?',
           options: [
-            'The product may wait past its hold time limit, and more must be cleaned out',
-            'The filler after it gets a less steady flow of product, because a big tank smooths worse',
-            'The filler can run for a shorter time when the batch side fails than with the smaller tank',
-            'The usable volume gets smaller, because the pump’s minimum level grows with the tank',
+            'The product may wait too long, and more is lost at each clean',
+            'The filler gets a less even stream of product from a tank that is bigger',
+            'In a breakdown the filler can run on for less time than with the small tank',
+            'Less usable product is left in the tank, because the pump needs more',
           ],
-          answer: 'The product may wait past its hold time limit, and more must be cleaned out',
-          why: 'A buffer is also waiting time: product ages, may exceed the hold time limit in the food safety plan, and more product sits in the tank at cleaning time.',
+          answer: 'The product may wait too long, and more is lost at each clean',
+          why: 'Pasteurised product may not stand for ever: after a set time it must be used or thrown away. In a bigger tank it stands longer on average. And at every clean you rinse away what is still in the tank and on its wall.',
         },
       ],
       practice: [
@@ -681,15 +681,15 @@ export default {
           why: 'Every start costs 2.5 hours of bad powder, so the number of starts drives the loss. If you make the same product for longer (a longer campaign), you start less often. You pay for it with more stock of each product.',
         },
         {
-          q: 'Medicines are traced per batch, but a continuous process runs on without separate lots. How may such a process still mark off a batch, according to the pharma guideline ICH Q13?',
+          q: 'You must be able to trace medicines per batch. But in a continuous process the product flows out without a break. How may you still mark off a batch there, according to the pharma guideline ICH Q13?',
           options: [
             'As the contents of one vessel, just as in batch production',
             'By the average residence time of the product in the plant',
             'It cannot: under the guideline a continuous process has no batches',
-            'By a quantity of material or by run time at a set flow',
+            'By a number of kilos, or by a number of hours at a set flow',
           ],
-          answer: 'By a quantity of material or by run time at a set flow',
-          why: 'ICH Q13 lets a continuous process define a batch by the quantity of input or output, or by run time at a defined mass flow, so lots can still be traced and released.',
+          answer: 'By a number of kilos, or by a number of hours at a set flow',
+          why: 'You draw a line yourself: after so many kilos, or so many hours at a known flow, a new batch starts. If something goes wrong, you know which part to hold back. You do not need a vessel that fills and empties for that.',
         },
         {
           q: 'A plant is considering a new continuous line. For which of these products would you build one rather than a batch line?',
@@ -773,7 +773,7 @@ export default {
             'About 1.4 bar',
           ],
           answer: 'About 0.6 bar',
-          why: 'Absolute pressure = gauge pressure + about 1 bar of atmospheric pressure = −0.4 + 1 = about 0.6 bar. A negative gauge reading means below the outside air, not below zero.',
+          why: 'The gauge says: 0.4 bar less than the air outside. That air presses with 1 bar, so inside it is 1 − 0.4 = 0.6 bar. Below zero absolute does not exist: then there is no gas left at all.',
         },
       ],
       parts: [
@@ -869,10 +869,10 @@ export default {
           why: 'Only in the Coriolis meter does the mass set the signal: the more kilos pass per second, the more the tube twists. The other three measure how fast the stream moves. There you still need the density, and here that varies.',
         },
         {
-          q: 'A product is heated from 20 °C to 80 °C. What is the temperature difference, in kelvin?',
-          options: ['60 K', '333 K', '353 K', '80 K'],
-          answer: '60 K',
-          why: 'A difference of 1 °C equals 1 K, so a 60 °C rise is a 60 K rise. (353 K is the end temperature itself on the kelvin scale.)',
+          q: 'A product goes from 20 to 80 °C. A calculation asks for the difference in kelvin (K). That scale has steps as big as Celsius, but starts 273 lower. So a colleague adds 273. What do you say?',
+          options: ['Do not: the difference is simply 60 K', 'Good: the difference is then 333 K', 'Good, but add it to 80: it is 353 K', 'Do not: the difference is 80 K'],
+          answer: 'Do not: the difference is simply 60 K',
+          why: 'In kelvin the start is 293 and the end 353, and between them is 60 again. So in a difference the 273 drops out. Only for a temperature itself do you add it.',
         },
       ],
       practice: [
@@ -1014,16 +1014,16 @@ export default {
       said: 'What engineers say: “That loop isn’t badly tuned, the sensor is thirty metres away. Move the sensor before you touch the PID.”',
       recall: [
         {
-          q: 'The sensor of a temperature loop sits far downstream of the steam valve in the pipe. What is the dead time of that loop?',
-          hint: 'First the reading does nothing, then it moves. Which piece is the dead time, and what causes it here?',
-          why: 'Dead time is the delay before the measurement sees anything, here the travel time of product between valve and sensor. The time constant is something else: the time to make 63% of the change.',
+          q: 'A steam valve heats a product flowing through a pipe. The temperature sensor sits some way further on. When the valve opens, the sensor sees nothing for a while: the dead time. Where does it come from here?',
+          hint: 'Follow the warmer product from the valve. Where must it be before the sensor notices anything?',
+          why: 'Only when the warmer product reaches the sensor can it measure anything. Put the sensor closer and the dead time gets shorter. After that the reading still rises gradually; how long that takes is described by another number, the time constant.',
           options: [
-            'The time the steam valve needs to open fully',
-            'The time the product needs to travel from the valve to the sensor',
-            'The time the temperature needs to make 63% of its final change',
-            'The time the operator keeps the loop in manual mode',
+            'The valve needs time to open completely',
+            'The warmer product first has to flow to the sensor',
+            'The temperature rises just slowly at the sensor',
+            'The operator first has to switch the control on',
           ],
-          answer: 'The time the product needs to travel from the valve to the sensor',
+          answer: 'The warmer product first has to flow to the sensor',
         },
         {
           q: 'A controller moves a steam valve to keep a product at temperature. After every move of the valve it takes long before the sensor notices anything. How do you set that controller?',
@@ -1041,22 +1041,22 @@ export default {
           options: [
             'The flow loop on a dosing pump for a liquid',
             'The pressure loop on a long compressed air line',
-            'The temperature loop of a vessel of many tonnes',
+            'The temperature loop of a vessel of thousands of litres',
             'The steam pressure loop for a small heat exchanger',
           ],
-          answer: 'The temperature loop of a vessel of many tonnes',
+          answer: 'The temperature loop of a vessel of thousands of litres',
           why: 'Heating thousands of litres takes a lot of energy, and it must first pass through the wall. That takes minutes to hours. A valve changes a flow or a pressure in seconds, because little mass has to change.',
         },
         {
-          q: 'On a tour you see that a third of the control loops on the screen are in manual. What do you ask first?',
+          q: 'A third of the controllers in a plant are off: operators work those valves themselves (manual). What do you ask first?',
           options: [
-            'Why each loop went to manual: oscillation, a sticking valve, a bad sensor',
-            'Whether the operators need extra training in working all the valves by hand',
-            'Whether the whole control system can be replaced by a newer brand',
-            'Whether the loops can simply stay in manual as long as nobody complains',
+            'Why they were switched off: something broken or badly tuned?',
+            'Whether the operators need more training in working them',
+            'Whether the plant can get a newer control system',
+            'Whether the operators want to keep working these valves by hand',
           ],
-          answer: 'Why each loop went to manual: oscillation, a sticking valve, a bad sensor',
-          why: 'A loop goes to manual for a reason, usually hardware or tuning. Fixing that cause gets it back into automatic and takes the variation off the operators.',
+          answer: 'Why they were switched off: something broken or badly tuned?',
+          why: 'Operators usually switch a controller off because it became unsteady, for example through a valve that sticks or a sensor that reads wrong. Fix that and it can go on again. A new system with the same valve gives the same problem.',
         },
       ],
       practice: [
@@ -1072,15 +1072,15 @@ export default {
           why: 'The more mass has to heat up or fill, the slower the loop. A buffer tank wants to be slow, so that it absorbs shocks.',
         },
         {
-          q: 'A loop oscillates and sits in manual mode. Put the steps in a sensible order.',
+          q: 'A controller keeps a temperature steady, but the temperature goes up and down all the time. The operator has switched the controller off and works the valve himself. How do you solve that? Put the steps in order.',
           kind: 'order',
           items: [
-            'See that the loop is in manual mode',
-            'Ask why it went to manual',
-            'Check the valve, the sensor position and the dead time',
-            'Only then retune the controller',
+            'See on the screen that the controller is off',
+            'Ask the operator why he switched it off',
+            'Check that valve and sensor work well and sit in the right place',
+            'Only after that retune the controller',
           ],
-          why: 'The cause first: a sticking valve, an oversized valve or a sensor in the wrong place. A new tuning on faulty hardware solves nothing.',
+          why: 'The operator often knows what went wrong, and that guides your search. If the valve sticks or the sensor is in a bad place, a new setting does not help. That is why the tuning comes last.',
         },
       ],
       situation: {
@@ -1238,15 +1238,15 @@ export default {
           why: 'If more or colder milk suddenly comes in, the steam follows at once. That is called feedforward. The old control (feedback) waits until the milk is already off, but you still need it to correct small errors.',
         },
         {
-          q: 'A split-range controller drives a cooling valve with output 0 to 50% (open at 0%, closed at 50%) and a steam valve with output 50 to 100% (closed at 50%, fully open at 100%). The output is 80%. What is happening?',
+          q: 'One controller works two valves on a vessel. From 0 to 50% of its signal the cooling valve slowly closes. From 50 to 100% the steam valve slowly opens. The signal is at 80%. What happens in the vessel?',
           options: [
-            'The cooling valve is closed and the steam valve is partly open',
-            'Both valves are open at once, so you heat and cool together',
-            'The cooling valve is fully open and the steam valve is shut',
-            'The steam valve is fully open and the cooling valve partly open',
+            'It is heated: the cooling valve is closed, the steam valve partly open',
+            'It is heated and cooled: both valves are partly open',
+            'It is cooled: the cooling valve is open, the steam valve closed',
+            'It is fully heated: the steam valve is completely open',
           ],
-          answer: 'The cooling valve is closed and the steam valve is partly open',
-          why: 'From 0 to 50% only the cooling valve moves; from 50 to 100% only the steam valve moves. At 80% the cooling valve is closed and the steam valve is partly open.',
+          answer: 'It is heated: the cooling valve is closed, the steam valve partly open',
+          why: 'At 50% the cooling valve is completely closed. Above that the steam valve opens, and at 80% it is well past halfway. Only at 100% is it fully open. Because of this split the valves are not open together, and that saves energy.',
         },
       ],
       practice: [
@@ -1262,21 +1262,21 @@ export default {
           why: 'Cascade helps when a process is slow: the fast loop deals with disturbances early. A ratio suits mixing. Feedforward is quick but does not correct its own errors, so you put feedback next to it.',
         },
         {
-          q: 'A vessel sometimes has to get warmer and sometimes colder. The control for that is called split range. Which statements about it are true? Select all that apply.',
+          q: 'A vessel sometimes has to get warmer and sometimes colder. It has a steam valve and a cooling valve, and one controller works them both (split range). How does that work? Select all that apply.',
           kind: 'all',
           options: [
-            'One controller drives two valves',
-            'Two controllers are needed, one per valve',
-            'The controller’s signal is divided over the valves',
-            'Both valves may be fully open at the same time',
-            'The split point keeps the valves from being open together',
+            'At a low signal one valve moves, at a high signal the other',
+            'A second controller is needed, which works the cooling valve',
+            'This way the controller does not heat and cool at once',
+            'Both valves are preferably fully open at the same time',
+            'Somewhere halfway the signal the valves take turns',
           ],
           answers: [
-            'One controller drives two valves',
-            'The controller’s signal is divided over the valves',
-            'The split point keeps the valves from being open together',
+            'At a low signal one valve moves, at a high signal the other',
+            'This way the controller does not heat and cool at once',
+            'Somewhere halfway the signal the valves take turns',
           ],
-          why: 'In split range one controller divides its signal over two valves, one for heating and one for cooling. The split point is the value where one valve takes over from the other. Heating and cooling at once is waste.',
+          why: 'The signal runs from 0 to 100%. The lower half is for cooling, for example, the upper half for heating. Halfway, at the split point, both valves are closed. Heating and cooling at once costs energy twice and brings nothing.',
         },
       ],
       situation: {
@@ -1419,7 +1419,7 @@ export default {
             'The 15 g is within the weighing error of the scale, so nobody counts it',
           ],
           answer: 'The bags are good product, so the overfill is given away unseen',
-          why: 'Giveaway is good product handed out for free, so it never appears in a scrap report. At 15 g per bag and 50,000 bags a day that is 750 kg a day.',
+          why: 'Every bag is good enough, so nobody rejects it. Yet the plant gives away 15 g for free with every bag. At 50,000 bags a day that is 750 kg. You only see it when you put the raw material used next to the kilos sold.',
         },
         {
           q: 'For every alarm an operator must see what is wrong, act and check that it helped. What rate does the alarm guideline EEMUA 191 treat as very likely acceptable in normal running?',
@@ -1608,18 +1608,18 @@ export default {
             'Ask the night shift to explain the gap, since losses usually happen at night',
           ],
           answer: 'Check the meters, the stock change and small streams such as rinse water',
-          why: 'Most gaps come from measurement, stock changes or forgotten streams; only then is it a real loss.',
+          why: 'A gap in the balance is often a gap in the measuring. A meter is off, the tank is fuller than last week or rinse water was not counted. Checking that is quick and cheap. If all of it is right, you look for a real loss.',
         },
         {
-          q: 'Why do process engineers balance in mass rather than in volume?',
+          q: 'An engineer adds up what goes into a vessel and what comes out. Why does he work in kilos and not in litres?',
           options: [
-            'Mass is conserved; volume changes with temperature and mixing',
-            'Mass is easier and cheaper to measure than volume',
+            'Kilos do not get lost, litres shrink or grow with heat and mixing',
+            'What goes into a vessel is cheaper to weigh than to measure in litres',
             'Measuring volume is too inaccurate in a process plant to be useful',
             'Customers pay per kg of product, so the books have to be kept in kg',
           ],
-          answer: 'Mass is conserved; volume changes with temperature and mixing',
-          why: 'Only mass is guaranteed to add up; volumes can shrink or grow, as water plus ethanol shows.',
+          answer: 'Kilos do not get lost, litres shrink or grow with heat and mixing',
+          why: 'Mix a litre of water with a litre of alcohol and you get less than two litres. The kilos do add up exactly. So in litres something seems to be missing while it is all still there. Measuring in litres is fine, but convert it afterwards.',
         },
       ],
       practice: [
@@ -1701,7 +1701,7 @@ export default {
             'Turning it into steam, by about seven times',
           ],
           answer: 'Turning it into steam, by about seven times',
-          why: 'Heating takes about 4.2 kJ per kg per °C × 80 °C = 336 kJ; evaporating takes about 2,260 kJ, almost seven times more.',
+          why: 'To turn water into vapour you must pull the molecules completely apart, and that takes about 2,260 kJ per kg. Heating from 20 to 100 °C takes just about 336 kJ. That is why drying and evaporating are so expensive.',
         },
       ],
       parts: [
@@ -1773,7 +1773,7 @@ export default {
       recall: [
         {
           q: 'You heat 500 kg of water by 60 °C. Ignore losses. What happens to the energy needed if you heat 1,000 kg of water by the same 60 °C?',
-          why: 'Q = m × cp × ΔT: with the same cp and the same rise, the energy is proportional to the mass. Twice the water takes twice the energy.',
+          why: 'Every kilo of water needs the same heat to get 60 °C warmer. So twice as many kilos need twice as much energy. How fast you heat does not matter for the amount: that only decides how much power you need.',
           options: [
             'It stays the same, because the temperature rise is the same',
             'It halves, because the heat is shared over more water',
@@ -1829,7 +1829,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each situation with the kind of heat.',
+          q: 'Heat makes a product warmer (sensible heat), or takes it from liquid to vapour or back (latent heat). What happens in each situation?',
           kind: 'match',
           pairs: [
             ['Heating milk from 4 to 72 °C', 'Sensible heat: the temperature goes up'],
@@ -1837,7 +1837,7 @@ export default {
             ['Cooling a product in a chiller', 'Sensible heat: the temperature goes down'],
             ['Steam condensing on a hot surface', 'Latent heat: the steam gives up energy at constant temperature'],
           ],
-          why: 'If the temperature changes, it is sensible heat. If only the phase changes, it is latent heat, and the temperature stays the same.',
+          why: 'Look at whether the temperature changes. In heating and cooling you see it on the thermometer. In boiling, water stays at 100 °C while all the heat goes into the vapour. When that vapour condenses again, the heat comes free. That is why steam is so handy for heating.',
         },
         {
           q: 'You want to know whether a heater is big enough for the product stream. Put the steps in the right order.',
@@ -1899,7 +1899,7 @@ export default {
             'A fat balance together with a total mass balance',
           ],
           answer: 'A fat balance together with a total mass balance',
-          why: 'Two unknowns, the amounts of cream and skim, need two equations: one for total mass and one for fat.',
+          why: 'You are looking for two things: how much cream and how much skim milk. Then you also need two sums. One says that cream and skim milk together make up the milk, the other that all the fat must come from those two. Together they have one answer.',
         },
       ],
       parts: [
@@ -2003,7 +2003,7 @@ export default {
             'Because salts and dirt build up every round otherwise',
           ],
           answer: 'Because salts and dirt build up every round otherwise',
-          why: 'What the loop cannot remove accumulates; the purge bleeds off as much as comes in, so the concentration stops rising.',
+          why: 'With every round some salt and dirt is added, and it has no other way out of the loop. Without a purge the water gets dirtier and dirtier, like bath water you keep reusing. The purge carries dirt out and clean water is added.',
         },
         {
           q: 'A line makes 1,000 kg. 900 kg is right the first time, 80 kg is reworked into good product and 20 kg is lost. What is the first-pass yield?',
@@ -2285,7 +2285,7 @@ export default {
             'A saving on heating counts the most, because heating uses energy',
           ],
           answer: 'Any 20 minutes saved in the cycle gives the same gain',
-          why: 'Output depends on the total cycle time, here 300 minutes; every minute counts the same.',
+          why: 'The whole cycle takes 300 minutes, and only then can the next batch start. For the vessel it does not matter which step gets shorter: it is free 20 minutes sooner. So choose the step where you win those 20 minutes most easily and safely.',
         },
       ],
       parts: [
@@ -2368,15 +2368,15 @@ export default {
           answer: 'It falls, because fewer batches fit in a day',
         },
         {
-          q: 'A vessel waits for a lab result every batch. What speeds up the cycle without touching the reaction?',
-          why: 'The wait for the lab is part of the cycle but is not reaction time. A faster test or inline measurement removes that wait, and every minute of it is a minute of extra capacity.',
+          q: 'In a vessel, every batch waits after the reaction for a result from the lab. How do you shorten the cycle without changing anything about the reaction?',
+          why: 'As long as the vessel waits, no new batch can go in. If the result comes sooner, the vessel is free sooner. If you measure in the pipe itself, no sample has to go to the lab. A longer clean keeps the vessel occupied even longer.',
           options: [
             'A shorter reaction through a higher temperature',
-            'A longer CIP programme to get the tanks cleaner',
+            'A longer clean, so that the tanks are cleaner',
             'Sampling less often, so the lab has less work',
-            'A faster lab test or a measurement in the pipe',
+            'A faster lab test or a measurement in the pipe itself',
           ],
-          answer: 'A faster lab test or a measurement in the pipe',
+          answer: 'A faster lab test or a measurement in the pipe itself',
         },
         {
           q: 'Two stages in a row, same batch size: one reactor taking 6 hours per batch, then one filter taking 2.5 hours per batch. A second identical reactor is added; both share the filter. How often does a batch now leave the plant, at best?',
@@ -2385,14 +2385,14 @@ export default {
           why: 'Two reactors give one batch per 6 / 2 = 3 hours; the filter at 2.5 hours keeps up, so the reactor stage is still the bottleneck.',
         },
         {
-          q: 'What is the best first data source to find hidden capacity in a batch plant?',
+          q: 'A batch plant wants to make more without buying new vessels. Where do you best look first to see whether the vessels still have room?',
           options: [
             'The nameplates on the vessels, with their volume and rating',
-            'Batch reports with actual phase times over many batches',
+            'The batch reports, with the real time per step',
             'The original design study that the vessels were bought for',
             'The maintenance logs of the vessels, with failures and repairs',
           ],
-          answer: 'Batch reports with actual phase times over many batches',
+          answer: 'The batch reports, with the real time per step',
           why: 'Batch reports show how long filling, waiting and cleaning really took. If one batch is much faster than another, your hidden capacity sits in that difference. A design study or nameplate only says what was once intended.',
         },
       ],
@@ -2470,7 +2470,7 @@ export default {
           q: 'A stirred vessel is made twice as large in every dimension, same shape. Its volume rises 8 times. By how much does its wall area, which is used for cooling, rise?',
           options: ['2 times', '4 times', '8 times', '16 times'],
           answer: '4 times',
-          why: 'Area grows with size squared (2 × 2 = 4), volume with size cubed (2 × 2 × 2 = 8).',
+          why: 'An area is length times width, and both get twice as big: 2 × 2 = 4. The volume grows in three directions: 2 × 2 × 2 = 8. So there is twice as much product per bit of wall, and that makes cooling harder.',
         },
       ],
       parts: [
@@ -2541,20 +2541,20 @@ export default {
       said: 'What engineers say: “In the lab it’s mixing-limited at worst. In the plant it’s heat-limited, so the dosing rate is set by the jacket.”',
       recall: [
         {
-          q: 'A vessel is made larger in every dimension, with the same shape. Which of these grows fastest with size?',
-          options: ['Its height, in direct proportion to the size', 'Its volume, with the size to the third power', 'Its wall area, with the size to the second power', 'The three grow equally fast, because the shape stays the same'],
-          answer: 'Its volume, with the size to the third power',
+          q: 'A vessel is rebuilt twice as big in every dimension, with the same shape. What increases the most?',
+          options: ['The height of the vessel', 'The contents of the vessel', 'The area of the wall', 'Nothing: height, wall and content grow alike'],
+          answer: 'The contents of the vessel',
           hint: 'A length counts once, an area twice and a volume three times.',
-          why: 'Height grows with the size, wall area with its square and volume with its cube. The same shape does not make them grow equally, and that is why the cooling surface per kg of product falls at scale.',
+          why: 'The height becomes 2 times as big, the wall 2 × 2 = 4 times and the contents 2 × 2 × 2 = 8 times. So far more product is added than wall. Because you cool through the wall, a big vessel is harder to cool.',
         },
         {
           q: 'The same vessel, scaled up 3 times in every dimension: what happens to the wall area per m³ of volume?',
           options: ['It stays the same', 'It becomes one third', 'It triples', 'It grows nine times'],
           answer: 'It becomes one third',
-          why: 'Area × 9, volume × 27: area per volume = 9 / 27 = one third.',
+          why: 'The wall grows by 3 × 3 = 9, the volume by 3 × 3 × 3 = 27. So per m³ there is 9 out of 27 left, a third. You cool or heat through that wall, so in a big vessel it goes much more slowly.',
         },
         {
-          q: 'Why can a heat-releasing reaction run fine in the lab but overheat in the plant?',
+          q: 'A reaction gives off heat. In a glass flask in the lab that goes fine, but in a big plant vessel it gets too hot. Why?',
           options: [
             'Raw materials for the plant are less pure than those for the lab',
             'The cooling surface per kg of product falls as the vessel grows',
@@ -2562,17 +2562,17 @@ export default {
             'Operators in a plant tend to dose faster than lab chemists do',
           ],
           answer: 'The cooling surface per kg of product falls as the vessel grows',
-          why: 'Heat release grows with volume, cooling with area; the gap widens with size.',
+          why: 'The heat arises in all of the product, but can only leave through the wall. A big vessel has much more product and just a bit more wall. So per kilo there is less room to lose heat. A cup of tea also cools faster than a full bucket.',
         },
         {
-          q: 'In a large tank, a reaction runs faster than the mixing. What is the typical result?',
+          q: 'In a large tank a raw material already reacts before the stirrer has spread it. What is the result?',
           options: [
-            'A faster and cleaner reaction, because the reagent is concentrated',
-            'Local excess of a reagent and hot spots, so more by-products',
-            'A slower reaction, because the reagent is diluted across the tank',
+            'A faster reaction that gives a purer product',
+            'Too much raw material and heat in one spot, so unwanted substances',
+            'A slower reaction, because the tank dilutes the raw material',
             'Lower energy use, because the stirrer can run more slowly',
           ],
-          answer: 'Local excess of a reagent and hot spots, so more by-products',
+          answer: 'Too much raw material and heat in one spot, so unwanted substances',
           why: 'Where the raw material enters the vessel, it reacts before it has spread. For a moment there is too much of it there and the heat is released in one spot. That causes reactions you do not want. In the lab a small vessel is mixed almost at once.',
         },
         {
@@ -2589,15 +2589,15 @@ export default {
       ],
       practice: [
         {
-          q: 'A vessel gets bigger in every dimension, with the same shape. Match each quantity with what happens to it.',
+          q: 'A vessel gets twice as big in every dimension, with the same shape. What happens to each of these things?',
           kind: 'match',
           pairs: [
-            ['Volume', 'Grows with size to the third power'],
-            ['Wall area', 'Grows with the square of the size'],
-            ['Cooling surface per kg of product', 'Gets smaller'],
+            ['Volume', 'Becomes 8 times as big'],
+            ['Wall area', 'Becomes 4 times as big'],
+            ['Cooling surface per kg of product', 'Becomes half as big'],
             ['Mixing time', 'Gets longer'],
           ],
-          why: 'Volume grows faster than area, so per kg of product there is less wall to cool through. A larger tank also has a longer way to mix.',
+          why: 'Volume grows by 2 × 2 × 2, area by 2 × 2. So there is 8 times as much product and just 4 times as much wall to cool it: half per kg. And in a bigger vessel the liquid has to travel further to mix.',
         },
         {
           q: 'In a large reactor a reaction runs away. Put the events in order: each event causes the next.',
@@ -2861,7 +2861,7 @@ export default {
             'It falls, because the filter must now serve two reactors',
           ],
           answer: 'It stays the same, because the filter still sets the pace',
-          why: 'The filter needs 5 hours per batch, longer than any other stage, so it sets the pace. A faster reactor stage only makes batches wait for the filter.',
+          why: 'The filter needs the most time per batch, so a batch comes out every 5 hours at most. Extra reactors only make the queue for the filter longer. The plant only makes more once the filter gets faster.',
         },
       ],
       parts: [
@@ -2947,7 +2947,7 @@ export default {
         },
         {
           q: 'A plant compares two options that give a different number of extra tonnes per year for a different amount of money. Which figure do you put side by side first?',
-          why: 'An option that costs a lot but also gives a lot can be cheaper per tonne than a small one. Only the cost per added tonne puts them on equal footing.',
+          why: 'One option costs more but also brings more, so the price alone says nothing. Divide by the extra tonnes and you see what each tonne costs. After that you still check whether customers really want to buy those extra tonnes.',
           options: [
             'The total investment of the most expensive option',
             'The number of extra operators an option needs',
@@ -2957,16 +2957,16 @@ export default {
           answer: 'The investment divided by the extra tonnes per year',
         },
         {
-          q: 'A manager wants to know how much the plant can really deliver for a new order. What is the demonstrated capacity?',
-          hint: 'Look at the word demonstrated. What could you put on the manager’s table as proof?',
+          q: 'A manager wants to promise a customer how much the plant can make per month. Which figure is the safest for that?',
+          hint: 'You have to keep a promise, also in a month with breakdowns. Which figure can you prove?',
           options: [
-            'The capacity stated on the nameplates of the equipment',
-            'The capacity the plant was originally designed and built for',
-            'The capacity needed to meet next year’s sales plan in full',
-            'The best rate the plant has really kept up, say over a month',
+            'What the nameplates of the equipment say',
+            'What the plant was once designed and built for',
+            'What is needed to meet the sales plan',
+            'What the plant really achieved in its best month',
           ],
-          answer: 'The best rate the plant has really kept up, say over a month',
-          why: 'Demonstrated capacity is proven in practice; design and nameplate figures are promises.',
+          answer: 'What the plant really achieved in its best month',
+          why: 'A real month also contains breakdowns, changeovers and cleans. A design or nameplate assumes ideal conditions. What the plant has really kept up is called the demonstrated capacity. One good day is too short to base a promise on.',
         },
         {
           q: 'The reactors held a plant back, so they were made faster. The team now puts the capacity of every step next to the demand again. What does it mainly want to learn from that?',
@@ -3012,7 +3012,7 @@ export default {
             ['Change control', 'A formal review of risk, documents and tests'],
             ['Capacity profile', 'The capacity of each step beside the demand'],
           ],
-          why: 'Base a promise to a customer on the demonstrated capacity, because that has really been reached. The profile shows which step gets too tight first. Management of change checks before a modification whether it is safe.',
+          why: 'Base a promise to a customer on the demonstrated capacity, because that has really been reached. The profile shows which step gets too tight first. Change control checks before a modification whether it is safe.',
         },
       ],
       situation: {
