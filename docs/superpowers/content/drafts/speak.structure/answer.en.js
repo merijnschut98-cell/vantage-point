@@ -609,13 +609,14 @@ export default {
           id: 'reply',
           title: 'Two minutes, with an interruption',
           teach: [
-            'Now out loud. In spring the leaks in the compressed air were repaired, and consumption went down. Since the summer it has been rising again, because no one looks for new leaks.\n\nRemember your decision, because you won’t see this card in a moment: a mechanic looks for leaks half a day a month, from January.\n\nUpdate the management team in a minute at most and ask for that decision. Then someone cuts in. Answer him first, and then go back to your decision.',
+            'Now out loud. In spring the leaks in the compressed air were repaired, and consumption went down. Since the summer it has been rising again, because no one looks for new leaks.\n\nThis is the decision you want: a mechanic looks for leaks half a day a month, from January.\n\nThe facts stay on screen. Update the management team in a minute at most and ask for that decision. Then someone cuts in. Answer him first, and then go back to your decision.',
           ],
           why: [
             'You can practise an update in front of the mirror. Getting back to your decision after someone pulls you out of your story takes a round like this.',
           ],
           voice: {
             kind: 'reply',
+            text: 'Spring: leaks repaired, consumption down. Since the summer: consumption up, no one looks for new leaks. Decision: a mechanic looks for leaks half a day a month, from January.',
             lines: [
               'You had something on the compressed air. The leaks were repaired in spring, and still we’re using more again. You’ve got two minutes.',
               'Hang on. A mechanic looking for leaks every month? They were repaired, weren’t they? So why are we back here?',

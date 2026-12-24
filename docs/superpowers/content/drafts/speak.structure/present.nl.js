@@ -430,12 +430,12 @@ export default {
           id: 'say',
           title: 'Jouw pitch, op de klok',
           teach: [
-            'Nu een ronde Spreekstructuren: je pitcht een verbetering op de werkvloer. Vraagt de app welke volgorde past, kies die dan zelf.\n\nBeslis vóór de klok loopt twee dingen: wie er tegenover je staat, en waar hij na afloop ja op zegt. De rest bouw je daartussen.',
+            'Nu een ronde Spreekstructuren: je pitcht een verbetering op de werkvloer. De stappen staan erbij.\n\nBeslis vóór de klok loopt twee dingen: wie er tegenover je staat, en waar hij na afloop ja op zegt. De rest bouw je daartussen.',
           ],
           why: [
             'Weet je voor wie je praat en waar je wilt uitkomen, dan hoef je onder de klok alleen het stuk ertussen te maken.',
           ],
-          drill: { id: 'frame', promptId: 'frame:f10' },
+          drill: { id: 'frame', promptId: 'frame:f10', frameKnown: true },
           ask: ['r4'],
         },
       ],

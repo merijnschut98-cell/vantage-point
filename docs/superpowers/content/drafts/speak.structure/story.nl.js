@@ -228,12 +228,12 @@ export default {
           id: 'say',
           title: 'Vertel het hardop',
           teach: [
-            'Nu een ronde Spreekstructuren, over een keer dat je iemand moest overtuigen. Kies iets wat echt gebeurd is, ook als het klein is. Vraagt de app welke volgorde past, dan weet je die al: de vier stappen van deze les.\n\nBedenk eerst je laatste zin: wat was er daarna anders? Houd het begin op twee zinnen.',
+            'Nu een ronde Spreekstructuren, over een keer dat je iemand moest overtuigen. Kies iets wat echt gebeurd is, ook als het klein is. De vier stappen van deze les staan erbij.\n\nBedenk eerst je laatste zin: wat was er daarna anders? Houd het begin op twee zinnen.',
           ],
           why: [
             'Een klein verhaal dat echt is, kun je bij elke doorvraag aanvullen. Bij een opgepoetst verhaal moet je onder het praten onthouden wat je erbij deed.',
           ],
-          drill: { id: 'frame', promptId: 'frame:f02' },
+          drill: { id: 'frame', promptId: 'frame:f02', frameKnown: true },
           ask: ['r5', 'c0'],
         },
       ],

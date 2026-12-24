@@ -609,13 +609,14 @@ export default {
           id: 'reply',
           title: 'Twee minuten, met een onderbreking',
           teach: [
-            'Nu hardop. In het voorjaar zijn de lekken in de perslucht gerepareerd, en het verbruik daalde. Sinds de zomer stijgt het weer, want niemand zoekt nog naar nieuwe lekken.\n\nOnthoud je besluit, want deze kaart zie je straks niet: een monteur zoekt elke maand een halve dag naar lekken, vanaf januari.\n\nPraat het MT in hooguit een minuut bij en vraag dat besluit. Daarna komt er iemand tussen. Geef hem antwoord, en ga dan terug naar je besluit.',
+            'Nu hardop. In het voorjaar zijn de lekken in de perslucht gerepareerd, en het verbruik daalde. Sinds de zomer stijgt het weer, want niemand zoekt nog naar nieuwe lekken.\n\nDit besluit wil je: een monteur zoekt elke maand een halve dag naar lekken, vanaf januari.\n\nDe feiten blijven straks in beeld. Praat het MT in hooguit een minuut bij en vraag dat besluit. Daarna komt er iemand tussen. Geef hem antwoord, en ga dan terug naar je besluit.',
           ],
           why: [
             'Een update oefenen lukt ook voor de spiegel. Terugkomen bij je besluit nadat iemand je uit je verhaal haalt, oefen je alleen zo.',
           ],
           voice: {
             kind: 'reply',
+            text: 'Voorjaar: lekken gerepareerd, verbruik omlaag. Sinds de zomer: verbruik omhoog, niemand zoekt nog naar nieuwe lekken. Besluit: een monteur zoekt elke maand een halve dag, vanaf januari.',
             lines: [
               'Jij had iets over de perslucht. De lekken zijn in het voorjaar gerepareerd, en toch stijgt het verbruik weer. Je hebt twee minuten.',
               'Wacht even. Elke maand een monteur die lekken zoekt? Ze waren toch gerepareerd? Waarom zitten we hier dan weer?',

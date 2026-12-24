@@ -49,6 +49,6 @@ The uncle and his caravan (`turn`, practice); the friend who starts his holiday 
 ## Still unsure
 
 - `turn` why: the meta-analysis compared whole texts, not a spoken work anecdote against a spoken explanation.
-- The `frame` drill for `f02` may let him choose the frame at a higher drill level; just after this lesson that choice is easy.
+- The `frame` drill for `f02` has `frameKnown: true`: the round shows STAR at once, on every drill level.
 - The `real` round with `c36` asks for a pep talk (what, why, one thing). The part makes the "why" a story of his own: his first training session at the club.
 - The group in `move` is mostly his team; a junior consultant may want one more work group (`repair`, `r2`, `r3` and `r4` are at work).

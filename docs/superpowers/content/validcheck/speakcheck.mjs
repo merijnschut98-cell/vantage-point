@@ -44,7 +44,7 @@ for (const t of topics) {
   say('lint', lint);
 
   const q = (x) => [x.kind || 'mc', x.options?.length, x.options?.indexOf(x.answer), x.options?.indexOf(x.close), (x.answers || []).map((a) => x.options.indexOf(a)), x.items?.length, x.pairs?.length, !!x.hint];
-  const shape = (l) => JSON.stringify([l.id, ['pre', 'recall', 'practice'].map((k) => (l[k] || []).map(q)), l.parts.map((p) => [p.id, p.ask, (p.teach || []).length, (p.why || []).length, !!p.whyMore, p.simpler?.length, p.voice && [p.voice.kind, p.voice.seconds, p.voice.check, (p.voice.text || '').split('|').length], p.drill, p.example?.kind]), l.terms.length]);
+  const shape = (l) => JSON.stringify([l.id, ['pre', 'recall', 'practice'].map((k) => (l[k] || []).map(q)), l.parts.map((p) => [p.id, p.ask, (p.teach || []).length, (p.why || []).length, !!p.whyMore, p.simpler?.length, p.voice && [p.voice.kind, p.voice.seconds, p.voice.check, (p.voice.text || '').split('|').length, 'text' in p.voice], p.drill, p.example?.kind]), l.terms.length]);
   say('nl and en differ in shape', f.nl.flatMap((l, i) => (f.en[i] && shape(l) === shape(f.en[i]) ? [] : [`${l.id}\n    ${shape(l)}\n    ${f.en[i] && shape(f.en[i])}`])));
 
   const len = []; const long = [];

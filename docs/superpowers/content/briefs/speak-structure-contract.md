@@ -56,7 +56,7 @@ Micro lessons are a proposal; between 3 and 8 per lesson. **Bold** is said out l
 
 `topic:t35` is taken by `speak.words.trim`.
 
-**The last out-loud part comes after its theory, and the answer to a drill prompt is never in a card before the drill.** From level 3 the `frame` drill asks him to choose the frame before the clock starts. So do not name the frame of that prompt just before the round.
+**The last out-loud part comes after its theory, and the answer to a drill prompt is never in a card before the drill.** From level 3 the `frame` drill asks him to choose the frame before the clock starts. So do not name the frame of that prompt just before the round. Exception: `star`, `tradeoff` and `pitch` have just taught their frame; their drill has `frameKnown: true` and the round shows the frame at once.
 
 ## The frames: use these names
 
@@ -122,7 +122,9 @@ None of the frames was found to be tested for work updates. Say "from practice" 
 
 ## What the app needs
 
-One thing: **two self-check items** (`VOICE_CHECKS` in `src/content/courses/validate.js`, texts in `src/i18n.js`, one test).
+Built on 24 December: the two items below; a `text` of at most 40 words on a `reply` or `free` voice part, on screen while he speaks; `frameKnown: true` on a `frame` drill.
+
+**Two self-check items** (`VOICE_CHECKS` in `src/content/courses/validate.js`, texts in `src/i18n.js`, one test).
 
 | Id | nl | en | Used by |
 |---|---|---|---|
@@ -144,6 +146,6 @@ Not needed: a new exercise, a new drill or new prompts. Gold uses what exists: `
 7. **Two right answers.** With frames this happens fast: news with a proposal in it fits two. Let the question say what the listener wants to know.
 8. **The frame as a goal.** Nobody at work says "now my reason". A frame is for the speaker; example sentences sound like talk.
 
-9. **Facts he cannot see while he talks.** A take or Reply is a screen of its own after the card. Give few facts, and let the lines of a Reply give the facts themselves. The card asks him to remember one thing at most.
+9. **Facts he cannot see while he talks.** A take or Reply is a screen of its own after the card. Give few facts, and let the lines of a Reply give them, or put them in the `text` of the voice part (at most 40 words, on screen while he speaks). The card asks him to remember one thing at most.
 
 English is written from the situation, not from the Dutch. Links to other lessons are plain text with the exact title.

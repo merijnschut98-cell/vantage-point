@@ -228,12 +228,12 @@ export default {
           id: 'say',
           title: 'Tell it out loud',
           teach: [
-            'Now a round of Structure frames, about a time you had to convince someone. Pick something that really happened, even if it’s small. If the app asks which order fits, you know it already: the four steps of this lesson.\n\nThink of your last sentence first: what was different afterwards? Keep the beginning to two sentences.',
+            'Now a round of Structure frames, about a time you had to convince someone. Pick something that really happened, even if it’s small. The four steps of this lesson are on the screen.\n\nThink of your last sentence first: what was different afterwards? Keep the beginning to two sentences.',
           ],
           why: [
             'A small story that is real can be filled out whatever they ask next. With a polished one you have to remember, while talking, what you added.',
           ],
-          drill: { id: 'frame', promptId: 'frame:f02' },
+          drill: { id: 'frame', promptId: 'frame:f02', frameKnown: true },
           ask: ['r5', 'c0'],
         },
       ],

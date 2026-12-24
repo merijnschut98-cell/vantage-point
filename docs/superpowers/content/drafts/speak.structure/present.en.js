@@ -430,12 +430,12 @@ export default {
           id: 'say',
           title: 'Your pitch, on the clock',
           teach: [
-            'Now a round of Structure frames: you pitch an improvement on the shop floor. If the app asks which order fits, pick it yourself.\n\nDecide two things before the clock runs: who is in front of you, and what he should say yes to at the end. Build the rest between those.',
+            'Now a round of Structure frames: you pitch an improvement on the shop floor. The steps are on the screen.\n\nDecide two things before the clock runs: who is in front of you, and what he should say yes to at the end. Build the rest between those.',
           ],
           why: [
             'If you know whom you are talking to and where you want to end up, you only have to make the middle while the clock runs.',
           ],
-          drill: { id: 'frame', promptId: 'frame:f10' },
+          drill: { id: 'frame', promptId: 'frame:f10', frameKnown: true },
           ask: ['r4'],
         },
       ],

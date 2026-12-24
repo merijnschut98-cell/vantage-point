@@ -411,13 +411,14 @@ export default {
           id: 'reply',
           title: 'Zij vraagt, jij legt uit',
           teach: [
-            'Nu hardop. Op je grafiek staan het vulgewicht per zak en twee lijnen. De klant eist ook iets, en dat is wat anders. De getallen noemt Fatma zelf.\n\nOnthoud één ding, want deze kaart zie je straks niet: de lijnen zijn berekend uit de metingen van vorige maand.\n\nLeg het haar uit en eindig met een vraag waarin ze het moet gebruiken. Daarna reageert ze nog een keer.',
+            'Nu hardop. Op je grafiek staan het vulgewicht per zak en twee lijnen. Die lijnen zijn berekend uit de metingen van vorige maand. De klant eist ook iets, en dat is wat anders.\n\nWat je van de grafiek moet weten, blijft straks in beeld. Leg het haar uit en eindig met een vraag waarin ze het moet gebruiken. Daarna reageert ze nog een keer.',
           ],
           why: [
             'In je hoofd leg je dit vlot uit. Hardop merk je waar je zin begint te zweven, en of je nog een vraag over hebt.',
           ],
           voice: {
             kind: 'reply',
+            text: 'Vulgewicht per zak. Twee lijnen, op 247 en 253 gram, berekend uit de metingen van vorige maand.',
             lines: [
               'Je grafiek van het vulgewicht heeft twee lijnen, op 247 en 253 gram. Leg eens uit? Statistiek doe ik elke dag, maar zo’n kaart ken ik niet.',
               'Oké. Maar de klant eist 245 tot 255 gram. Dan zijn die lijnen toch gewoon de eis?',
@@ -611,7 +612,7 @@ export default {
           why: [
             'Aan een keuze die je niet eerst hebt gewogen, begin je met het argument dat je het eerst te binnen schiet. Dat is zelden het zwaarste.',
           ],
-          drill: { id: 'frame', promptId: 'frame:f51' },
+          drill: { id: 'frame', promptId: 'frame:f51', frameKnown: true },
           ask: ['r5'],
         },
         {

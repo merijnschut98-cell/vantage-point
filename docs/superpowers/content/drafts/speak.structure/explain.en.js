@@ -411,13 +411,14 @@ export default {
           id: 'reply',
           title: 'She asks, you explain',
           teach: [
-            'Now out loud. Your chart shows the fill weight per bag and two lines. The customer has a requirement too, and that is something else. Fatma gives you the numbers herself.\n\nRemember one thing, because you won’t see this card in a moment: the lines were worked out from last month’s measurements.\n\nExplain it to her and end with a question where she has to use it. After that she responds once more.',
+            'Now out loud. Your chart shows the fill weight per bag and two lines. Those lines were worked out from last month’s measurements. The customer has a requirement too, and that is something else.\n\nWhat you need to know about the chart stays on screen. Explain it to her and end with a question where she has to use it. After that she responds once more.',
           ],
           why: [
             'In your head you explain it smoothly. Out loud you find out where your sentence starts to drift, and whether you still have a question left.',
           ],
           voice: {
             kind: 'reply',
+            text: 'Fill weight per bag. Two lines, at 247 and 253 grams, worked out from last month’s measurements.',
             lines: [
               'Your fill-weight chart has two lines, at 247 and 253 grams. Can you explain? I do statistics every day, but I don’t know this kind of chart.',
               'Right. But the customer requires 245 to 255 grams. So those lines are just the requirement, aren’t they?',
@@ -611,7 +612,7 @@ export default {
           why: [
             'With a choice you haven’t weighed first, you start with whatever argument comes to mind. That is rarely the weightiest one.',
           ],
-          drill: { id: 'frame', promptId: 'frame:f51' },
+          drill: { id: 'frame', promptId: 'frame:f51', frameKnown: true },
           ask: ['r5'],
         },
         {
