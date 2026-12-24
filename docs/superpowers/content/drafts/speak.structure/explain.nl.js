@@ -549,16 +549,16 @@ export default {
       title: 'Een keuze uitleggen',
       pre: [
         {
-          q: 'Een directeur vraagt of er één gespecialiseerde ploeg of twee regionale ploegen moeten komen. Iemand zegt: “Eén ploeg is goedkoper, twee ploegen zijn sneller.” Waarom kan de directeur hiermee nog niet kiezen?',
+          q: 'Een directeur vraagt of er één gespecialiseerde ploeg of twee regionale ploegen moeten komen. Iemand zegt: “Eén ploeg kost 600.000 euro per jaar. Twee ploegen zijn in 40 minuten bij de storing.” Waarom kan de directeur hiermee nog niet kiezen?',
           hint: 'Leg de twee zinnen naast elkaar: waarover gaan ze?',
           options: [
             'Elke optie wordt op een ander punt beoordeeld',
-            'Er staat niet bij hoeveel goedkoper en hoeveel sneller',
+            'Er staat niet bij hoe zeker die twee getallen zijn',
             'Er ontbreekt een derde optie om mee te vergelijken',
             'Er zit geen advies bij van iemand die het werk kent',
           ],
           answer: 'Elke optie wordt op een ander punt beoordeeld',
-          why: 'Hij weet niet wat de goedkope ploeg met de snelheid doet, of andersom. Getallen helpen, maar twee losse winnaars met cijfers kun je nog steeds niet naast elkaar leggen. Een advies komt pas ná die vergelijking.',
+          why: 'Van de ene optie hoort hij de kosten, van de andere de rijtijd. Wat twee ploegen kosten en hoe snel die ene er is, weet hij niet. Hoe zeker de getallen zijn, is een goede vraag als er iets te vergelijken valt. Een advies komt pas ná die vergelijking.',
         },
       ],
       parts: [

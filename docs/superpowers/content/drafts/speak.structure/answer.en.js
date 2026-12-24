@@ -279,7 +279,7 @@ export default {
           why: 'Here you see the reason happen: they count for themselves, and the doubt has gone. Fewer rejects is the best news, but it goes with another reason: that counting helps. Whether they trust the number, you still don’t know.',
         },
         {
-          q: 'You tell people about an order that was entered twice. A colleague says: “Yes, well, that happened once.” You don’t know if it happens more often. What is the best answer?',
+          q: 'You tell people about an order that was entered twice. A colleague says: “Yes, but that happened once. Does it happen more often?” You don’t know. What is the best answer?',
           kind: 'best',
           hint: 'He has a point. What do you know, and what don’t you know yet?',
           options: [
@@ -463,7 +463,7 @@ export default {
           why: 'First what is happening, then what it means, then what you do and what he can do. Start with the request, and he will ask at once: why?',
         },
         {
-          q: 'You spent a day with the cleaning team. The facilities manager asks: “So, do I need to change the schedule?” What is the best first sentence?',
+          q: 'You spent a day with the cleaning team and saw that the bins are still empty at the midday round. The facilities manager asks: “So, do I need to change the schedule?” What is the best first sentence?',
           kind: 'best',
           hint: 'What kind of question is this: what you saw, or what you make of it?',
           options: [
@@ -506,12 +506,12 @@ export default {
           q: 'At her birthday your gran asks: “So what do you actually do all day?” Which answer do you give?',
           hint: 'Tomorrow she wants to be able to tell the neighbour.',
           options: [
-            '“I watch the work in factories and, with the people there, find handier ways.”',
+            '“I look at the work in factories and find handier ways with the people there.”',
             '“I’m a junior consultant. I help clients with Lean.”',
             '“I help clients to make their processes run better.”',
             '“The situation was that a client missed its delivery times, and my task was…”',
           ],
-          answer: '“I watch the work in factories and, with the people there, find handier ways.”',
+          answer: '“I look at the work in factories and find handier ways with the people there.”',
           why: 'She can pass this on. “Processes” sounds ordinary enough, but then the neighbour asks: what processes? And save STAR for a job interview, not for over the birthday cake.',
         },
       ],
@@ -669,7 +669,7 @@ export default {
           why: 'They have known for a month that there is something to choose, so the advice can go first. The sentence about last month is better when there are new people at the table: they would miss the reason. Cheaper and closer are your reasons, for afterwards.',
         },
         {
-          q: 'Since September there has been a dedicated mechanic at night, as a trial. The management team knows that. You have two minutes and want the trial to go on. Which sentences do you keep? Pick every correct answer.',
+          q: 'Since September there has been a dedicated mechanic at night, as a trial. The management team approved it then, but has heard nothing about it since. You have two minutes and want the trial to go on. Which sentences do you keep? Pick every correct answer.',
           kind: 'all',
           hint: 'Cut a sentence and see if they can still choose.',
           options: [
@@ -687,7 +687,7 @@ export default {
           why: 'One sentence on what they know, one on where it rubs, and your decision. Looking at three ways was solid work, but that choice has been made. The compliment is deserved, but give it to the shift leaders themselves.',
         },
         {
-          q: 'At your second sentence the finance director asks: “And what will that cost?” You have one quote of 8,000 euros. The second comes on Friday. What do you say?',
+          q: 'At your second sentence the finance director asks: “And what will that cost?” All you have is one quote of 8,000 euros. The second comes on Friday. What do you say?',
           hint: 'What does she write on her notepad after your answer?',
           options: [
             '“Around 8,000 euros. I’ll have the second quote on Friday.”',

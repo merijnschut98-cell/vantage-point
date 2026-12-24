@@ -279,7 +279,7 @@ export default {
           why: 'Hier zie je de reden gebeuren: ze tellen zelf, en de twijfel is weg. Minder uitval is het mooiste nieuws, maar het hoort bij een andere reden: dat tellen helpt. Of ze het cijfer vertrouwen, weet je dan nog niet.',
         },
         {
-          q: 'Je vertelt over een bestelling die twee keer was ingevoerd. Een collega zegt: “Ja, dat is één keer gebeurd.” Je weet niet of het vaker voorkomt. Wat is het beste antwoord?',
+          q: 'Je vertelt over een bestelling die twee keer was ingevoerd. Een collega zegt: “Ja, maar dat is één keer gebeurd. Gebeurt het vaker?” Je weet het niet. Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Hij heeft een punt. Wat weet je wel, en wat weet je nog niet?',
           options: [
@@ -463,7 +463,7 @@ export default {
           why: 'Eerst wat er is, dan wat het betekent, dan wat jij doet en wat hij kan doen. Begin je met de vraag, dan vraagt hij meteen: hoezo?',
         },
         {
-          q: 'Je hebt een dag meegelopen met de schoonmaak. Het hoofd facilitair vraagt: “En, moet ik iets aan het rooster doen?” Wat is de beste eerste zin?',
+          q: 'Je hebt een dag meegelopen met de schoonmaak en gezien dat de bakken bij de middagronde nog leeg zijn. Het hoofd facilitair vraagt: “En, moet ik iets aan het rooster doen?” Wat is de beste eerste zin?',
           kind: 'best',
           hint: 'Welk soort vraag stelt hij: wat je zag, of wat je ervan vindt?',
           options: [
@@ -669,7 +669,7 @@ export default {
           why: 'Ze weten al een maand dat er iets te kiezen valt, dus het advies kan voorop. De zin over vorige maand is beter als er nieuwe mensen aan tafel zitten: die missen anders de aanleiding. Goedkoper en dichterbij zijn je redenen voor daarna.',
         },
         {
-          q: 'Er staat sinds september ’s nachts een eigen monteur, als proef. Het MT weet dat. Je hebt twee minuten en wilt dat de proef doorloopt. Welke zinnen houd je? Kies alle juiste antwoorden.',
+          q: 'Er staat sinds september ’s nachts een eigen monteur, als proef. Het MT keurde dat toen goed, maar hoorde er sindsdien niets over. Je hebt twee minuten en wilt dat de proef doorloopt. Welke zinnen houd je? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Schrap een zin en kijk of ze nog kunnen kiezen.',
           options: [
@@ -687,7 +687,7 @@ export default {
           why: 'Eén zin over wat ze weten, één over wat er schuurt, en je besluit. Dat je drie manieren bekeek is degelijk werk, maar die keuze is al gemaakt. Het compliment is terecht, maar geef dat aan de ploegleiders zelf.',
         },
         {
-          q: 'Bij je tweede zin vraagt de financieel directeur: “En wat gaat dat kosten?” Je hebt één offerte van 8.000 euro. De tweede komt vrijdag. Wat zeg je?',
+          q: 'Bij je tweede zin vraagt de financieel directeur: “En wat gaat dat kosten?” Het enige wat je hebt is één offerte van 8.000 euro. De tweede komt vrijdag. Wat zeg je?',
           hint: 'Wat schrijft ze na jouw antwoord op haar blaadje?',
           options: [
             '“Rond de 8.000 euro. Vrijdag heb ik de tweede offerte.”',

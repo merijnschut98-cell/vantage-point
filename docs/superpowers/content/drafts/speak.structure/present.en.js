@@ -114,7 +114,7 @@ export default {
           q: 'You have told fitters your three points about the digital job sheet. Which close can they act on this week?',
           hint: 'Pick one and ask yourself: who does something differently tomorrow?',
           options: [
-            '“So: with the digital job sheet you have less paper to handle.”',
+            '“So: with the digital job sheet you have less paper and searching.”',
             '“Get to work on it this week, and ring me if it won’t work.”',
             '“Those were my three points. Who has something to add?”',
             '“Tomorrow, log your first job by phone; I’ll ring on Friday.”',
