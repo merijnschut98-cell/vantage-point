@@ -8,7 +8,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
 const [R, id, ...topics] = process.argv.slice(2);
 if (!R || !id || !topics.length) { console.error('usage: node speakcheck.mjs <repoRoot> <module> <topic> [topic...]'); process.exit(2); }
-const WAITING = ['endPoint', 'decisionSaid', 'calmerThanFelt', 'cameBack', 'namedAssumption', 'knowThink'];
+const WAITING = ['endPoint', 'decisionSaid', 'calmerThanFelt', 'cameBack', 'namedAssumption', 'knowThink', 'gaveBack', 'noFix', 'oneOpen', 'hisWord'];
 const at = (...p) => pathToFileURL(path.resolve(R, ...p));
 const V = await import(at('src/content/courses/validate.js'));
 const L = await import(at('src/core/questionlint.js'));
