@@ -65,11 +65,6 @@ const ONE = [
   ["dueMoreWait", [1], "1 more waits for tomorrow", "1 wacht tot morgen"],
   ["dueLimitHit", [1], "Enough recall for today · 1 waiting", "Genoeg herhaald voor vandaag · 1 wacht"],
   ["dueSkippedLeft", [1], "1 skipped: it stays due, no penalty.", "1 overgeslagen: die blijft openstaan, zonder straf."],
-  ["deckNext", [2, 1], "Micro lesson 2 · 1 min left", "Microles 2 · nog 1 minuut"],
-  ["mapPlaceProgress", [0, 1], "0 of 1 level passed", "0 van 1 niveau gehaald"],
-  ["moduleLessons", [0, 1], "0/1 lesson", "0/1 les"],
-  ["moduleLevels", [0, 1], "0/1 level", "0/1 niveau"],
-  ["standLine", ["A", "B", 0, 1], "You stand at A in B. 0 of 1 lesson walked.", "Je staat op A in B. 0 van 1 les gelopen."],
 ];
 
 test('a counter of one is singular, in Dutch and English', () => {

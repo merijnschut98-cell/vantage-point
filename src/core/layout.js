@@ -1,8 +1,5 @@
-// Home layout, pure: the speaking home's bands and drill groups, and the
-// course homes' track progress, open track and module difficulty.
+// Home layout, pure: the speaking home's bands and drill groups.
 import { masteryOf } from './mastery.js';
-import { recommendedModule, levelsDone } from './course.js';
-import { MODULES, TRACKS, trackOf } from '../content/courses/index.js';
 
 // The speaking home, top to bottom. Items are rendered by ui/home.js.
 export const SPEAK_BANDS = [
@@ -85,23 +82,4 @@ export function toggleGroup(ui, id, open) {
   const cur = new Set(openGroups(ui));
   if (open) cur.add(id); else cur.delete(id);
   return { ...(ui || {}), drillGroups: GROUP_IDS.filter((g) => cur.has(g)) };
-}
-
-// Module difficulty, named apart from the topic levels (Basis … Expert).
-export const moduleTier = (level) => (level >= 3 ? 'specialist' : level === 2 ? 'deeper' : 'intro');
-
-// Passed lessons over all modules of a track (a topic level is one lesson).
-export function trackProgress(state, metas) {
-  return metas.reduce((acc, m) => {
-    const { done, total } = levelsDone(state, m);
-    return { done: acc.done + done, total: acc.total + total };
-  }, { done: 0, total: 0 });
-}
-
-// The track that opens first: where the next step lives.
-export function openTrack(state, subject, pick, modules = MODULES, tracks = TRACKS[subject]) {
-  const id = (pick && pick.moduleId) || recommendedModule(state, subject, modules);
-  const track = id ? trackOf(id) : null;
-  if (track && tracks.includes(track)) return track;
-  return tracks.find((tr) => modules.some((m) => m.subject === subject && m.track === tr)) || tracks[0];
 }

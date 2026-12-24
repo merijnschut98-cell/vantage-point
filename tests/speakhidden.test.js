@@ -101,7 +101,7 @@ test('hidden: tour, real week and the word list do not name it', { skip }, async
 test('hidden: the Speaking map and home show the place as still to come, nothing to tap', { skip }, () => {
   for (const s of Object.values(STATES)) {
     for (const layout of [null, 'phone']) {
-      const svg = mapSvg(mapFor('speak'), { lang: 'nl', layout, interactive: true, progress: mapProgress(s, 'speak', mapFor('speak'), translator('nl')) });
+      const svg = mapSvg(mapFor('speak'), { lang: 'nl', layout, interactive: true, progress: mapProgress(s, 'speak', mapFor('speak'), 'nl') });
       const place = svg.match(new RegExp(`<g class="map-place[^"]*"[^>]*data-module="${ID}"[^>]*>`))[0];
       assert.match(place, /map-place coming/);
       assert.doesNotMatch(place, /tabindex|role="button"/);

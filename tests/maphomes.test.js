@@ -35,19 +35,19 @@ const app = (state = defaultState(), lang = 'nl') => {
 test('mapProgress: a count of passed levels for every place and every zone, from the state alone', () => {
   const flow = MODULES.find((m) => m.id === 'eng.flow');
   const two = flow.lessons.slice(0, 2);
-  const p = mapProgress(passedState(two), 'eng', engMap, translator('nl'));
+  const p = mapProgress(passedState(two), 'eng', engMap, 'nl');
   assert.deepEqual([p.places['eng.flow'].done, p.places['eng.flow'].total], [2, flow.lessons.length]);
   assert.equal(p.places['eng.quality'].done, 0);
   assert.equal(Object.keys(p.places).length, 26);
   assert.deepEqual(p.zones['eng.field.run'].done, 2);
   assert.equal(Object.keys(p.zones).length, 5);
   assert.match(p.places['eng.flow'].label, /2 van 16 niveaus/);
-  assert.match(mapProgress(passedState(two), 'eng', engMap, translator('en')).places['eng.flow'].label, /2 of 16 levels/);
+  assert.match(mapProgress(passedState(two), 'eng', engMap, 'en').places['eng.flow'].label, /2 of 16 levels/);
 });
 
 test('mapSvg with progress: a gauge in every place (phone and wide) and a "done/total" count on every zone', () => {
   const flow = MODULES.find((m) => m.id === 'eng.flow');
-  const progress = mapProgress(passedState(flow.lessons.slice(0, 4)), 'eng', engMap, translator('nl'));
+  const progress = mapProgress(passedState(flow.lessons.slice(0, 4)), 'eng', engMap, 'nl');
   for (const layout of [null, 'phone']) {
     const svg = mapSvg(engMap, { lang: 'nl', progress, layout, interactive: true });
     assert.equal((svg.match(/class="map-prog( is-done)?"/g) || []).length, 26, `${layout} gauges`);
@@ -67,12 +67,12 @@ test('mapSvg without progress is what it was (the films and the pins rely on it)
 
 test('a finished module shows its gauge full and marked done', () => {
   const m = MODULES.find((x) => x.id === 'eng.machining');
-  const svg = mapSvg(engMap, { lang: 'nl', progress: mapProgress(passedState(m.lessons), 'eng', engMap, translator('nl')), layout: 'phone' });
+  const svg = mapSvg(engMap, { lang: 'nl', progress: mapProgress(passedState(m.lessons), 'eng', engMap, 'nl'), layout: 'phone' });
   assert.match(svg, /class="map-prog is-done"/);
 });
 
 test('the gauge finds a free spot: under the title on the wide map, a corner on the phone, under the title where the corners are taken', () => {
-  const progress = mapProgress(defaultState(), 'pm', pmMap, translator('nl'));
+  const progress = mapProgress(defaultState(), 'pm', pmMap, 'nl');
   const spot = (svg, id) => {
     const g = svg.slice(svg.indexOf(`data-module="${id}"`));
     const [, y] = g.match(/class="map-prog-track" x="[^"]+" y="([^"]+)"/);

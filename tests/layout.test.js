@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
   SPEAK_BANDS, DRILL_GROUPS, groupProgress, openGroups, toggleGroup,
-  moduleTier, trackProgress, openTrack, cleanOpenGroups,
+  cleanOpenGroups,
   speakLayout, cleanSpeakOpen, toggleSpeak,
 } from '../src/core/layout.js';
 import { DRILLS } from '../src/core/progress.js';
@@ -70,37 +70,6 @@ test('toggling a group keeps the others and leaves the rest of ui alone', () => 
 test('stored open groups are cleaned on load', () => {
   assert.deepEqual(cleanOpenGroups(['basics', 3, 'x', 'basics']), ['basics']);
   assert.equal(cleanOpenGroups('basics'), null);
-});
-
-test('module difficulty: Instap / Verdieping / Specialist, never the topic level names', () => {
-  assert.equal(moduleTier(1), 'intro');
-  assert.equal(moduleTier(2), 'deeper');
-  assert.equal(moduleTier(3), 'specialist');
-  assert.equal(moduleTier(4), 'specialist');
-  assert.equal(moduleTier(undefined), 'intro');
-});
-
-test('track progress sums passed lessons and levels over the modules of a track', () => {
-  const metas = [{ subject: 'eng', lessons: ['a', 'b'] }, { subject: 'eng', lessons: ['c', 'd', 'e', 'f'] }];
-  const s = { ...defaultState(), courses: { ...defaultState().courses, eng: { lessons: { a: { passed: 1 }, c: { passed: 1 }, d: { read: 1 } } } } };
-  assert.deepEqual(trackProgress(s, metas), { done: 2, total: 6 });
-  assert.deepEqual(trackProgress(defaultState(), []), { done: 0, total: 0 });
-});
-
-test('the open track is the one with the next step', () => {
-  const s = defaultState();
-  // A pick that names a module opens its track.
-  assert.equal(openTrack(s, 'eng', { reason: 'lesson', moduleId: 'eng.gridops' }), 'grid');
-  assert.equal(openTrack(s, 'pm', { reason: 'apply', moduleId: 'pm.agile' }), 'agile');
-  // Without a module (due questions, done): the recommended module's track.
-  assert.equal(openTrack(s, 'eng', { reason: 'due' }), 'basics');
-  // Started in Manufacturing:
-  const started = { ...s, courses: { ...s.courses, eng: { ...s.courses.eng, lessons: { [MODULES.find((m) => m.id === 'eng.machining').lessons[0]]: { passed: 1 } } } } };
-  // Breadth-first: Basis of every module comes first, so one lesson in Manufacturing does not pull the next step there.
-  assert.equal(openTrack(started, 'eng', { reason: 'due' }), 'basics');
-  // Everything passed: the first track.
-  const all = Object.fromEntries(MODULES.filter((m) => m.subject === 'pm').flatMap((m) => m.lessons).map((id) => [id, { passed: 1 }]));
-  assert.equal(openTrack({ ...s, courses: { ...s.courses, pm: { ...s.courses.pm, lessons: all } } }, 'pm', { reason: 'done' }), TRACKS.pm[0]);
 });
 
 test('Projecten has two tracks: projects and agile', () => {
