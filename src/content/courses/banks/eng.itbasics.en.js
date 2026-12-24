@@ -89,7 +89,7 @@ export default {
       q: "The IT manager says: “Our production network is safe, because it is not connected to the internet.” What do you ask?",
       options: ["Whether the firewall at the border with the internet has been replaced in the past five years","Whether the office PCs that sit next to production are protected with up-to-date virus scanners and a firewall of their own","Which other routes lead into it: suppliers’ laptops, USB sticks, wireless access points and remote-access tools","Whether the production network could also be connected to the internet, so that updates arrive faster"],
       answer: "Which other routes lead into it: suppliers’ laptops, USB sticks, wireless access points and remote-access tools",
-      why: "A network without an internet link can still be reached through whatever people and equipment bring in: laptops, sticks, wireless links and maintenance tools. Controlling those routes, and segmenting inside, is what protects it. The missing internet link closes only one of the ways in.",
+      why: "A network without an internet link can still be reached through whatever people and equipment bring in: laptops, sticks, wireless links and maintenance tools. You protect it by controlling those routes and by splitting the network itself into shielded parts (segmentation). The missing internet link closes only one of the ways in.",
     },
     {
       id: "b9",
@@ -131,10 +131,10 @@ export default {
       level: 1,
       source: { lesson: "eng.itbasics.server", quote: "Systems that drive the line directly therefore usually still sit on-prem." },
       kind: "all",
-      q: "A plant moves systems to a cloud provider and keeps its internet line as it is. For which of these would the line stall within minutes if the connection dropped, so that a local fallback must exist? Select all that apply.",
-      options: ["The login check for the line terminals, which asks a cloud directory whenever an operator signs in","The service that releases the next work order to the packaging line when the current one ends","The what-if scheduling tool the planner uses to prepare next week’s production plan for the line","The cloud storage that keeps photos of the line for audits","The spare-parts catalogue that maintenance uses when ordering parts"],
-      answers: ["The login check for the line terminals, which asks a cloud directory whenever an operator signs in","The service that releases the next work order to the packaging line when the current one ends"],
-      why: "What the line needs for its next step has to be there when the connection is not: nobody can start work without a login, and the line stops when the next work order does not arrive. A planning tool, audit photos and a parts catalogue can wait for an hour without stopping anything.",
+      q: "A plant moves systems to a cloud provider and keeps its internet line as it is. For which of these does the production line stop within minutes if the connection drops, so that the plant itself needs an emergency solution? Select all that apply.",
+      options: ["The login check for the line terminals, which looks up a list in the cloud whenever an operator signs in","The service that releases the next work order to the packaging line when the current one ends","The planning program the planner uses to prepare next week’s plan for the line","The cloud storage that keeps photos of the line for audits","The spare-parts catalogue that maintenance uses when ordering parts"],
+      answers: ["The login check for the line terminals, which looks up a list in the cloud whenever an operator signs in","The service that releases the next work order to the packaging line when the current one ends"],
+      why: "What the line needs for its next step has to be there when the connection is not: nobody can start work without a login, and the line stops when the next work order does not arrive. A planning program, audit photos and a parts catalogue can wait for an hour without stopping anything.",
     },
     {
       id: "b13",
@@ -164,7 +164,7 @@ export default {
       kind: "mc",
       q: "A plant moves the database with its quality data to a cloud service. The provider looks after the server and Windows (PaaS). The quality software is the plant’s own. Then a serious security hole is found in Windows. Who has to do what?",
       options: ["The provider closes the hole; the plant looks after its own software, accounts and data","The maker of the quality software decides when the hole in Windows is closed","The provider closes the hole and from now on also looks after the plant’s software","The plant closes the hole itself, because the data in the database belongs to it"],
-      answer: "The provider closes the hole and from now on also looks after the plant’s software",
+      answer: "The provider closes the hole; the plant looks after its own software, accounts and data",
       why: "With PaaS the provider does everything up to and including Windows, so also its updates. What the plant puts on top remains its own job: the software, who may log in and which data goes in. So a hole in its own software it does have to close itself.",
     },
     {
@@ -208,7 +208,7 @@ export default {
       q: "Two providers both promise 99.9% availability for a cloud MES. Provider A measures it per month, provider B per year. One month the MES is down for a single stretch of five hours. What does that mean for the promises?",
       options: ["Provider B has missed its promise, because five hours is a long stretch compared with a whole year","Both have missed it, because 99.9% leaves room for minutes of outage, not for hours","Provider A has missed its promise for that month; provider B can still meet its yearly figure","Neither has missed it, because five hours is within what 99.9% allows"],
       answer: "Provider A has missed its promise for that month; provider B can still meet its yearly figure",
-      why: "99.9% of a month allows about 45 minutes of outage, so five hours misses it. 99.9% of a year allows almost 9 hours, so the same five hours still fits. The period a provider measures over decides how long a single outage may be before it counts as a miss, which is why it is worth reading in the SLA.",
+      why: "99.9% of a month allows about 45 minutes of outage, so five hours misses it. 99.9% of a year allows almost 9 hours, so the same five hours still fits. The period a provider measures over therefore decides how long a single outage may be. Look that up in the contract (the SLA).",
     },
     {
       id: "b20",
@@ -217,8 +217,8 @@ export default {
       source: { lesson: "eng.itbasics.availability", quote: "Store-and-forward means a machine or edge computer keeps its data locally and sends it on as soon as the connection is back." },
       kind: "all",
       q: "A central server keeps the measurement data of a plant. The link to it drops for an hour. From which devices do you lose nothing in that hour? Select all that apply.",
-      options: ["A temperature logger that writes to its own memory card, which the historian reads out once the link is back","A sensor that sends one value per second to the historian and keeps no copy itself","A weighing scale that keeps its last 500 results in memory and uploads them after the outage","A camera that streams its images straight to the cloud, with no recording at the line","A handheld scanner that stores its scans in memory and synchronises when it is put back in the dock"],
-      answers: ["A temperature logger that writes to its own memory card, which the historian reads out once the link is back","A weighing scale that keeps its last 500 results in memory and uploads them after the outage","A handheld scanner that stores its scans in memory and synchronises when it is put back in the dock"],
+      options: ["A temperature logger that writes to its own memory card, which the server reads out once the link is back","A sensor that sends one value per second to the server and keeps no copy itself","A weighing scale that keeps its last 500 results in memory and uploads them after the outage","A camera that streams its images straight to the cloud, with no recording at the line","A handheld scanner that stores its scans in memory and synchronises when it is put back in the dock"],
+      answers: ["A temperature logger that writes to its own memory card, which the server reads out once the link is back","A weighing scale that keeps its last 500 results in memory and uploads them after the outage","A handheld scanner that stores its scans in memory and synchronises when it is put back in the dock"],
       why: "Data survives an outage only when something at the source keeps it and sends it on later (store-and-forward). A value that is sent and not kept, and a live stream without a local recording, are gone for that hour.",
     },
     // ---- data: databases and SQL ----
@@ -405,7 +405,7 @@ export default {
       kind: "mc",
       q: "A weighing station has to stop a pallet at once if the ERP says the batch is blocked. What is the best way to let the station and the ERP talk to each other?",
       options: ["The station asks the ERP and waits for the answer before the pallet may go on","The station puts the question in a queue and lets the pallet go on in the meantime","The station gets an hourly list with the batches that are blocked at that time","The station tells the ERP afterwards which pallets have been let through"],
-      answer: "The station tells the ERP afterwards which pallets have been let through",
+      answer: "The station asks the ERP and waits for the answer before the pallet may go on",
       why: "The station must have the answer before the pallet goes on, so it has to wait for it. That is called synchronous. In a queue no message gets lost, but the pallet has gone by the time the answer comes. In an hourly list, a batch that has just been blocked is missing.",
     },
     {
@@ -438,9 +438,9 @@ export default {
       source: { lesson: "eng.itbasics.releases", quote: "Plan it before you start: how long does it take, what happens to the data entered in the new version, and who decides?" },
       kind: "all",
       q: "A plant gets five plans for an update of its production system. For which ones would you ask to wait? Select all that apply.",
-      options: ["It happens on Sunday night, and the one person who knows the system is out of reach until Monday noon","The update fixes typing errors on screens and was tried in a test system first","The update converts the database, and no copy of the old one was made beforehand","The update has been tested, and someone timed how long going back to the old version takes","It is a large new version, and the old one gets two more years of support"],
+      options: ["It happens on Sunday night, and the one person who knows the system is out of reach until Monday noon","The update fixes typing errors on screens and was tried in a test system first","The update converts the database, and no copy of the old one was made beforehand","The update has been tested, and someone timed how long going back to the old version takes","It is a large new version, and IT and production tested it together for weeks"],
       answers: ["It happens on Sunday night, and the one person who knows the system is out of reach until Monday noon","The update converts the database, and no copy of the old one was made beforehand"],
-      why: "If something goes wrong, you need a way back and someone who can decide. Without a copy of the database you cannot go back. Without the expert everyone stands still on Monday morning. A large new version is not in itself a reason to wait: there is plenty of time to test it calmly.",
+      why: "If something goes wrong, you need a way back and someone who can decide. Without a copy of the database you cannot go back. Without the expert everyone stands still on Monday morning. A large new version is not in itself a reason to wait, if it has been tested well first.",
     },
   ],
 };

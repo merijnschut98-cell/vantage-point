@@ -89,7 +89,7 @@ export default {
       q: "De IT-manager zegt: “Ons productienetwerk is veilig, want het is niet met internet verbonden.” Wat vraag je?",
       options: ["Of de firewall aan de grens met internet in de afgelopen vijf jaar is vervangen","Of de kantoor-pc’s die naast de productie staan beveiligd zijn met actuele virusscanners en een firewall","Welke andere wegen erheen leiden: laptops van leveranciers, USB-sticks, wifi en onderhoudstools","Of het productienetwerk ook met internet verbonden zou kunnen worden, zodat updates sneller binnenkomen"],
       answer: "Welke andere wegen erheen leiden: laptops van leveranciers, USB-sticks, wifi en onderhoudstools",
-      why: "Een netwerk zonder internetverbinding is nog steeds bereikbaar via wat mensen en apparatuur meenemen: laptops, sticks, draadloze verbindingen en onderhoudstools. Die wegen beheersen, en binnen het netwerk segmenteren, is wat het beschermt. De ontbrekende internetverbinding sluit maar één van de toegangen af.",
+      why: "Een netwerk zonder internetverbinding is nog steeds bereikbaar via wat mensen en apparatuur meenemen: laptops, sticks, draadloze verbindingen en onderhoudstools. Je beschermt het door die wegen te beheersen en het netwerk zelf in afgeschermde delen te splitsen (segmenteren). De ontbrekende internetverbinding sluit maar één van de toegangen af.",
     },
     {
       id: "b9",
@@ -131,10 +131,10 @@ export default {
       level: 1,
       source: { lesson: "eng.itbasics.server", quote: "Systemen die de lijn direct sturen, staan daarom meestal nog on-prem." },
       kind: "all",
-      q: "Een fabriek verhuist systemen naar een cloudaanbieder en laat haar internetlijn zoals die is. Bij welke hiervan zou de lijn binnen minuten stilvallen als de verbinding wegviel, zodat er een lokale terugval moet zijn? Kies alle juiste antwoorden.",
-      options: ["De inlogcontrole voor de terminals op de lijn, die bij het inloggen van een operator een cloudmap raadpleegt","De dienst die de volgende werkorder vrijgeeft aan de verpakkingslijn als de huidige afloopt","De what-if-planningstool die de planner gebruikt om het productieplan voor de lijn van volgende week voor te bereiden","De cloudopslag die foto’s van de lijn bewaart voor audits","De onderdelencatalogus die onderhoud gebruikt bij het bestellen van onderdelen"],
-      answers: ["De inlogcontrole voor de terminals op de lijn, die bij het inloggen van een operator een cloudmap raadpleegt","De dienst die de volgende werkorder vrijgeeft aan de verpakkingslijn als de huidige afloopt"],
-      why: "Wat de lijn nodig heeft voor de volgende stap moet er zijn als de verbinding er niet is: zonder inlog kan niemand aan het werk, en de lijn stopt als de volgende werkorder niet binnenkomt. Een planningstool, auditfoto’s en een onderdelencatalogus kunnen een uur wachten zonder dat er iets stilvalt.",
+      q: "Een fabriek verhuist systemen naar een cloudaanbieder en laat haar internetlijn zoals die is. Bij welke hiervan valt de productielijn binnen minuten stil als de verbinding wegvalt, zodat er in de fabriek zelf een noodoplossing moet zijn? Kies alle juiste antwoorden.",
+      options: ["De inlogcontrole voor de terminals op de lijn, die bij het inloggen van een operator een lijst in de cloud opvraagt","De dienst die de volgende werkorder vrijgeeft aan de verpakkingslijn als de huidige afloopt","Het planningsprogramma waarmee de planner het plan voor de lijn van volgende week voorbereidt","De cloudopslag die foto’s van de lijn bewaart voor audits","De onderdelencatalogus die onderhoud gebruikt bij het bestellen van onderdelen"],
+      answers: ["De inlogcontrole voor de terminals op de lijn, die bij het inloggen van een operator een lijst in de cloud opvraagt","De dienst die de volgende werkorder vrijgeeft aan de verpakkingslijn als de huidige afloopt"],
+      why: "Wat de lijn nodig heeft voor de volgende stap moet er zijn als de verbinding er niet is: zonder inlog kan niemand aan het werk, en de lijn stopt als de volgende werkorder niet binnenkomt. Een planningsprogramma, auditfoto’s en een onderdelencatalogus kunnen een uur wachten zonder dat er iets stilvalt.",
     },
     {
       id: "b13",
@@ -164,7 +164,7 @@ export default {
       kind: "mc",
       q: "Een fabriek verhuist de database met haar kwaliteitsgegevens naar een clouddienst. De aanbieder beheert de server en Windows (PaaS). De kwaliteitssoftware is van de fabriek zelf. Dan wordt er een ernstig lek in Windows ontdekt. Wie moet wat doen?",
       options: ["De aanbieder dicht het lek; de fabriek zorgt zelf voor haar software, accounts en gegevens","De maker van de kwaliteitssoftware bepaalt wanneer het lek in Windows wordt gedicht","De aanbieder dicht het lek en zorgt voortaan ook voor de software van de fabriek","De fabriek dicht het lek zelf, omdat de gegevens in de database van haar zijn"],
-      answer: "De aanbieder dicht het lek en zorgt voortaan ook voor de software van de fabriek",
+      answer: "De aanbieder dicht het lek; de fabriek zorgt zelf voor haar software, accounts en gegevens",
       why: "Bij PaaS doet de aanbieder alles tot en met Windows, dus ook de updates ervan. Wat de fabriek erop zet, blijft haar werk: de software, wie er mag inloggen en welke gegevens erin gaan. Een lek in de eigen software moet ze dus wél zelf dichten.",
     },
     {
@@ -208,7 +208,7 @@ export default {
       q: "Twee aanbieders beloven allebei 99,9% beschikbaarheid voor een cloud-MES. Aanbieder A meet dat per maand, aanbieder B per jaar. In één maand ligt het MES één aaneengesloten stuk van vijf uur plat. Wat betekent dat voor de beloften?",
       options: ["Aanbieder B heeft zijn belofte gemist, omdat vijf uur een lange periode is in verhouding tot een heel jaar","Beiden hebben hem gemist, want 99,9% laat ruimte voor minuten uitval, niet voor uren","Aanbieder A heeft zijn belofte voor die maand gemist; aanbieder B kan zijn jaarcijfer nog halen","Geen van beiden heeft hem gemist, want vijf uur valt binnen wat 99,9% toestaat"],
       answer: "Aanbieder A heeft zijn belofte voor die maand gemist; aanbieder B kan zijn jaarcijfer nog halen",
-      why: "99,9% van een maand staat zo’n 45 minuten uitval toe, dus vijf uur is te veel. 99,9% van een jaar staat bijna 9 uur toe, dus dezelfde vijf uur past nog. De periode waarover een aanbieder meet bepaalt hoe lang één storing mag duren voordat hij als gemist telt, en daarom loont het om dat in de SLA te lezen.",
+      why: "99,9% van een maand staat zo’n 45 minuten uitval toe, dus vijf uur is te veel. 99,9% van een jaar staat bijna 9 uur toe, dus dezelfde vijf uur past nog. De periode waarover een aanbieder meet bepaalt dus hoe lang één storing mag duren. Lees dat na in het contract (de SLA).",
     },
     {
       id: "b20",
@@ -217,8 +217,8 @@ export default {
       source: { lesson: "eng.itbasics.availability", quote: "Store-and-forward betekent dat een machine of edge-computer zijn data lokaal bewaart en doorstuurt zodra de verbinding terug is." },
       kind: "all",
       q: "Een centrale server bewaart de meetgegevens van een fabriek. De verbinding ermee valt een uur uit. Van welke apparaten raak je in dat uur niets kwijt? Kies alle juiste antwoorden.",
-      options: ["Een temperatuurlogger die naar zijn eigen geheugenkaart schrijft, die de historian uitleest zodra de verbinding terug is","Een sensor die één waarde per seconde naar de historian stuurt en zelf geen kopie bewaart","Een weegschaal die zijn laatste 500 resultaten in het geheugen houdt en na de storing uploadt","Een camera die zijn beelden rechtstreeks naar de cloud streamt, zonder opname bij de lijn","Een handscanner die zijn scans in het geheugen bewaart en synchroniseert als hij weer in de dock staat"],
-      answers: ["Een temperatuurlogger die naar zijn eigen geheugenkaart schrijft, die de historian uitleest zodra de verbinding terug is","Een weegschaal die zijn laatste 500 resultaten in het geheugen houdt en na de storing uploadt","Een handscanner die zijn scans in het geheugen bewaart en synchroniseert als hij weer in de dock staat"],
+      options: ["Een temperatuurlogger die naar zijn eigen geheugenkaart schrijft, die de server uitleest zodra de verbinding terug is","Een sensor die één waarde per seconde naar de server stuurt en zelf geen kopie bewaart","Een weegschaal die zijn laatste 500 resultaten in het geheugen houdt en na de storing uploadt","Een camera die zijn beelden rechtstreeks naar de cloud streamt, zonder opname bij de lijn","Een handscanner die zijn scans in het geheugen bewaart en synchroniseert als hij weer in de dock staat"],
+      answers: ["Een temperatuurlogger die naar zijn eigen geheugenkaart schrijft, die de server uitleest zodra de verbinding terug is","Een weegschaal die zijn laatste 500 resultaten in het geheugen houdt en na de storing uploadt","Een handscanner die zijn scans in het geheugen bewaart en synchroniseert als hij weer in de dock staat"],
       why: "Gegevens overleven een storing alleen als iets bij de bron ze bewaart en later doorstuurt (store-and-forward). Een waarde die is verstuurd en niet bewaard, en een livestream zonder lokale opname, zijn voor dat uur weg.",
     },
     // ---- data: databases and SQL ----
@@ -382,7 +382,7 @@ export default {
       source: { lesson: "eng.itbasics.api", quote: "Met GET vraag je iets op, met POST stuur je iets nieuws." },
       kind: "match",
       q: "Twee systemen praten met elkaar via een API: het ene stuurt een verzoek, het andere antwoordt. Koppel elke situatie aan wat erbij hoort.",
-      pairs: [["Het etiketsysteem vraagt het MES welk product er nu op lijn 4 draait","Een GET-verzoek"],["Een weegschaal stuurt een nieuw weegresultaat naar het MES, dat het moet opslaan","Een POST-verzoek"],["Het MES vraagt het ERP naar order 99999, die niet bestaat, en krijgt een 404 terug","Een foutcode die met een 4 begint"]],
+      pairs: [["Het etiketsysteem vraagt het MES welk product er nu op lijn 4 draait","Een GET-verzoek"],["Een weegschaal stuurt een nieuw weegresultaat naar het MES, dat het moet opslaan","Een POST-verzoek"],["Het MES vraagt het ERP naar order 99999, die niet bestaat","Een foutcode die met een 4 begint"]],
       why: "Met GET vraag je iets op, met POST lever je iets nieuws aan om op te slaan. Een code die met een 4 begint, zegt dat er iets mis is met het verzoek zelf. Hier bestaat het ordernummer niet, dus je zoekt de fout bij het MES dat ernaar vroeg, en niet bij het ERP.",
     },
     {
@@ -405,7 +405,7 @@ export default {
       kind: "mc",
       q: "Een weegstation moet een pallet meteen tegenhouden als het ERP zegt dat de batch geblokkeerd is. Hoe laat je het station en het ERP het beste met elkaar praten?",
       options: ["Het station vraagt het aan het ERP en wacht op antwoord voordat de pallet door mag","Het station zet de vraag in een wachtrij en laat de pallet intussen vast doorgaan","Het station krijgt om het uur een lijst met de batches die dan geblokkeerd zijn","Het station meldt na afloop aan het ERP welke pallets er zijn doorgelaten"],
-      answer: "Het station meldt na afloop aan het ERP welke pallets er zijn doorgelaten",
+      answer: "Het station vraagt het aan het ERP en wacht op antwoord voordat de pallet door mag",
       why: "Het station moet het antwoord hebben voordat de pallet verder gaat, dus het moet erop wachten. Dat heet synchroon. In een wachtrij gaat geen bericht verloren, maar de pallet is al weg als het antwoord komt. In een lijst per uur ontbreekt een batch die net geblokkeerd is.",
     },
     {
@@ -438,9 +438,9 @@ export default {
       source: { lesson: "eng.itbasics.releases", quote: "Plan de rollback voordat je begint: hoe lang duurt het, wat gebeurt er met de data die in de nieuwe versie is ingevoerd, en wie beslist?" },
       kind: "all",
       q: "Een fabriek krijgt vijf plannen voor een update van haar productiesysteem. Bij welke zou jij vragen om te wachten? Kies alle juiste antwoorden.",
-      options: ["Het gebeurt zondagnacht, en de enige die het systeem kent, is tot maandagmiddag onbereikbaar","De update verbetert typefouten op schermen en is eerst in een testsysteem geprobeerd","De update zet de database om, en er is vooraf geen kopie van de oude gemaakt","De update is getest, en er is gemeten hoe lang teruggaan naar de oude versie duurt","Het is een grote nieuwe versie, en de oude krijgt nog twee jaar ondersteuning"],
+      options: ["Het gebeurt zondagnacht, en de enige die het systeem kent, is tot maandagmiddag onbereikbaar","De update verbetert typefouten op schermen en is eerst in een testsysteem geprobeerd","De update zet de database om, en er is vooraf geen kopie van de oude gemaakt","De update is getest, en er is gemeten hoe lang teruggaan naar de oude versie duurt","Het is een grote nieuwe versie, en IT en productie hebben die samen wekenlang getest"],
       answers: ["Het gebeurt zondagnacht, en de enige die het systeem kent, is tot maandagmiddag onbereikbaar","De update zet de database om, en er is vooraf geen kopie van de oude gemaakt"],
-      why: "Gaat er iets mis, dan heb je een weg terug nodig en iemand die kan beslissen. Zonder kopie van de database kun je niet terug. Zonder de kenner staat iedereen maandagochtend stil. Een grote nieuwe versie is op zich geen reden om te wachten: er is tijd genoeg om die rustig te testen.",
+      why: "Gaat er iets mis, dan heb je een weg terug nodig en iemand die kan beslissen. Zonder kopie van de database kun je niet terug. Zonder de kenner staat iedereen maandagochtend stil. Een grote nieuwe versie is op zich geen reden om te wachten, als die eerst goed is getest.",
     },
   ],
 };
