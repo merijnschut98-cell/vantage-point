@@ -2193,10 +2193,10 @@ export default {
           why: 'Zonder oplossing via flexibiliteit blijft alleen verzwaren over, en het rapport moet dat onderbouwen.',
         },
         {
-          q: 'Wanneer krijgen klanten een gereguleerde vergoeding in plaats van hun eigen prijs?',
-          options: ['Als ze verplicht deelnemen', 'Als ze een aansluiting onder 1 MW hebben', 'Als hun aanbod na de deadline uit de aankondiging binnenkomt', 'Als de aangeboden prijzen onredelijk hoog zijn'],
+          q: 'Bij een congestieonderzoek vragen klanten zelf een prijs voor het vermogen dat ze kunnen verschuiven. Wanneer krijgen ze in plaats daarvan een vaste, wettelijk bepaalde vergoeding?',
+          options: ['Als ze maar een paar uur per jaar hoeven te verschuiven', 'Als ze een aansluiting onder 1 MW hebben', 'Als hun aanbod na de deadline uit de aankondiging binnenkomt', 'Als de aangeboden prijzen onredelijk hoog zijn'],
           answer: 'Als de aangeboden prijzen onredelijk hoog zijn',
-          why: 'Dan werkt de markt niet meer, en zet de netbeheerder een vaste vergoeding in.',
+          why: 'Bij onredelijk hoge prijzen werkt de markt niet meer: er zijn te weinig aanbieders om uit te kiezen. Dan geldt een gereguleerde vergoeding, een vaste prijs in plaats van het eigen bod.',
         },
         {
           q: 'Welke vormen van flexibel vermogen kan een klant op afroep verschuiven of verlagen? Kies alles wat past.',
@@ -2220,7 +2220,7 @@ export default {
             'Het onderzoek wordt aangekondigd en klanten worden om flexibel vermogen gevraagd',
             'Klanten met een aansluiting boven 500 kW bieden vrijwillig aan',
             'Bij te weinig aanbod volgt verplichte deelname',
-            'Het rapport zegt of dat vermogen samen genoeg ruimte geeft, en tot wanneer',
+            'Met het vrijwillige en het verplichte vermogen samen zegt het rapport of er ruimte komt, en tot wanneer',
           ],
           why: 'Eerst kondigt de netbeheerder het onderzoek aan en bieden klanten vrijwillig aan. Pas bij te weinig aanbod volgt verplichte deelname, en het rapport zegt wat er uitkomt.',
         },

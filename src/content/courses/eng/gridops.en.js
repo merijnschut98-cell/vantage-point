@@ -270,8 +270,8 @@ export default {
         },
         {
           q: 'You want to know why connection orders take so long, and you follow ten of them through every step. What do you note at each step?',
-          options: ['Cost and deviation from budget of the step', 'Who did the step and when it was finished', 'End date and whether the step finished on time', 'How long it waited and how long work was done'],
-          answer: 'How long it waited and how long work was done',
+          options: ['Cost and deviation from budget of the step', 'Who did the step and when it was finished', 'End date and whether the step finished on time', 'How long it waited and how long it was worked on'],
+          answer: 'How long it waited and how long it was worked on',
           why: 'Lead time is mostly waiting; you only see that if you measure it per step.',
         },
         {
@@ -1069,11 +1069,11 @@ export default {
           kind: 'order',
           items: [
             'Annual plan with projects and budgets',
-            'Quarter plan that allocates capacity and switching slots',
+            'Quarterly plan that allocates capacity and switching slots',
             'Rolling plan of about six weeks',
             'Weekly plan: which crew does which job on which day',
           ],
-          why: 'The annual plan is the coarsest, followed by the quarter plan, the rolling plan of about six weeks and the weekly plan. The frozen week applies to the weekly plan.',
+          why: 'The annual plan is the coarsest, followed by the quarterly plan, the rolling plan of about six weeks and the weekly plan. The frozen week applies to the weekly plan.',
         },
       ],
       situation: {
@@ -1370,7 +1370,7 @@ export default {
         },
         {
           q: 'After a cable fault the damaged section has been isolated and the ring has been switched over. Which customers are now still waiting for the repair?',
-          options: ['All customers on the feeder, until the repair', 'Customers on the neighbouring ring', 'Nobody, once the switching is done', 'Only those inside the isolated section'],
+          options: ['All customers on the feeder, until the repair is done', 'Customers on the neighbouring ring where the open point was closed', 'Nobody, once the switching is done', 'Only those inside the isolated section'],
           answer: 'Only those inside the isolated section',
           why: 'Everything outside the two open switches can be fed from one side or the other.',
         },
@@ -2193,10 +2193,10 @@ export default {
           why: 'Without a solution through flexibility only reinforcement is left, and the report must back that up.',
         },
         {
-          q: 'When do customers get a regulated fee instead of their own price?',
-          options: ['When they take part on a mandatory basis', 'When they have a connection under 1 MW', 'When their offer arrives after the deadline in the announcement', 'When the prices offered are unreasonably high'],
+          q: 'In a congestion study customers name their own price for the capacity they can shift. When do they get a fixed fee set by law instead?',
+          options: ['When they need to shift for just a few hours a year', 'When they have a connection under 1 MW', 'When their offer arrives after the deadline in the announcement', 'When the prices offered are unreasonably high'],
           answer: 'When the prices offered are unreasonably high',
-          why: 'Then the market no longer works, and the operator uses a fixed fee.',
+          why: 'With unreasonably high prices the market no longer works: there are too few offers to choose from. Then a regulated fee applies, a fixed price instead of their own bid.',
         },
         {
           q: 'Which forms of flexible capacity can a customer shift or reduce on call? Select all that apply.',
@@ -2220,7 +2220,7 @@ export default {
             'The study is announced and customers are asked for flexible capacity',
             'Customers with a connection above 500 kW offer voluntarily',
             'If the offer is too small, mandatory participation follows',
-            'The report says whether all that capacity gives enough room, and until when',
+            'With the voluntary and mandatory capacity together, the report says whether there is room, and until when',
           ],
           why: 'First the operator announces the study and customers offer voluntarily. Only if the offer is too small does mandatory participation follow, and the report says what comes out.',
         },
@@ -2382,7 +2382,7 @@ export default {
             ['Baseline', 'What the customer would have consumed or fed in without a call-off'],
             ['Delivery rate', 'Delivered flexibility divided by ordered flexibility'],
             ['Call-off', 'The request to stay below the agreed limit for a period'],
-            ['Inc-dec', 'Being paid to solve a bottleneck you caused yourself'],
+            ['Inc-dec', 'Being paid for a bottleneck you caused yourself'],
           ],
           why: 'The baseline is the yardstick for delivery, the delivery rate divides delivered by ordered, a call-off is the request itself and inc-dec is being paid for a bottleneck you caused yourself.',
         },
