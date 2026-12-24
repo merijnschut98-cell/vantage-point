@@ -1449,6 +1449,8 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .round-head .lesson-place { margin: 0; font-size: var(--text-xs); line-height: 1.4; display: flex; min-width: 0; }
 .round-head .place-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .round-head .place-count { flex: none; white-space: pre; }
+@media (min-height: 700px) { .round-head .round-title { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } } /* one title in three needs a second line at 360 px */
+.round-head.open .round-title { display: block; }
 .round-head.open .round-title, .round-head.open .place-name { white-space: normal; overflow: visible; }
 .round-head .part-bar-wrap { margin: 0; }
 .round-head .part-bar { height: 12px; }

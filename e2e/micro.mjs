@@ -528,7 +528,7 @@ const deckSection = (width) => async ({ browser, server, out }) => {
     check(over.words === 0, `the progress line takes taps on the words above it (${over.words} points)`);
     check(over.high >= 24 && over.inCard <= 1, `the tap area of the line is 24 px or more and ends at the card (${JSON.stringify(over)})`);
     await page.locator('.round-title').click();
-    const open = await page.evaluate(() => { const t = document.querySelector('.round-title'); const c = document.querySelector('.reel-card:not([aria-hidden])').getBoundingClientRect(); return { cut: t.scrollWidth > t.clientWidth + 1, below: innerHeight - c.bottom, page: document.documentElement.scrollHeight - innerHeight }; });
+    const open = await page.evaluate(() => { const t = document.querySelector('.round-title'); const c = document.querySelector('.reel-card:not([aria-hidden])').getBoundingClientRect(); return { cut: t.scrollWidth > t.clientWidth + 1 || t.scrollHeight > t.clientHeight + 1, below: innerHeight - c.bottom, page: document.documentElement.scrollHeight - innerHeight }; });
     check(!open.cut && open.below >= 8 && open.page <= 0, `a tap shows the whole title and the card still fits (${JSON.stringify(open)})`);
     check(await reelIndex(page) === 3, 'a tap on the title stays on this card');
     await page.locator('.round-title').click();
