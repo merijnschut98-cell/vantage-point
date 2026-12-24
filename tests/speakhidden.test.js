@@ -1,4 +1,4 @@
-// While "Structuren" is hidden nobody notices it: every list that offers, counts, tests, searches or rewards lessons,
+// While "Onder druk" is hidden nobody notices it: every list that offers, counts, tests, searches or rewards lessons,
 // for somebody who has done everything that is open, and for a phone that got progress on it from a newer version.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,9 +24,9 @@ const { renderPiece, spokenRow } = await import('../src/ui/spokencheck.js');
 const { renderLesson } = await import('../src/ui/lesson.js');
 const { standing } = await import('../src/ui/standing.js');
 const { mem } = await import('./fixtures/perf-gen.js');
-const text = (await import('../src/content/courses/speak/structure.nl.js')).default;
+const text = (await import('../src/content/courses/speak/pressure.nl.js')).default;
 
-const ID = 'speak.structure';
+const ID = 'speak.pressure';
 const META = C.metaOf(ID);
 const DAY = '2026-12-24';
 const NOW = Date.parse('2026-12-24T12:00:00Z');
@@ -47,7 +47,7 @@ const STATES = {
     return reload(setSpoken(s, ID, 5, 1));
   })(),
 };
-const clean = (x, what) => assert.ok(!/speak\.structure[.#/]/.test(JSON.stringify(x) || ''), `${what}: ${JSON.stringify(x)}`);
+const clean = (x, what) => assert.ok(!/speak\.pressure[.#/]/.test(JSON.stringify(x) || ''), `${what}: ${JSON.stringify(x)}`);
 const app = (state, calls = []) => ({ state, lang: 'nl', t: translator('nl'), today: () => DAY, go: (...a) => calls.push(['go', ...a]), setSubject: (s) => calls.push(['subject', s]), setState(s) { this.state = s; }, openModule: (s, m, l = 'nl') => C.loadModule(s, m, l), openModuleTerms: (s, m) => C.loadModule(s, m, 'nl'), startDrill() {}, dueReviews: () => [], toast() {} });
 
 for (const [name, s] of Object.entries(STATES)) test(`hidden, ${name}: no lesson, test, count, medal or title of it`, { skip }, () => {
@@ -93,20 +93,20 @@ test('hidden: tour, real week and the word list do not name it', { skip }, async
   // the search in the word list reads every module of the subject the way the app loads it
   const mods = await Promise.all(C.MODULES.filter((m) => m.subject === 'speak').map((m) => C.loadModule('speak', m.id, 'nl')));
   const have = JSON.stringify(course.glossary(mods));
-  for (const term of ['SCQA', 'toepassingsvraag', 'kernversie', 'het dragende detail']) assert.ok(!have.includes(term), term);
+  for (const term of ['transparantie-illusie', 'noodzin', 'kapstok', 'omslagpunt']) assert.ok(!have.includes(term), term);
 });
 
 test('hidden: the Speaking map and home show the place as still to come, nothing to tap', { skip }, () => {
   for (const s of Object.values(STATES)) {
     for (const layout of [null, 'phone']) {
       const svg = mapSvg(mapFor('speak'), { lang: 'nl', layout, interactive: true, progress: mapProgress(s, 'speak', mapFor('speak'), translator('nl')) });
-      const place = svg.match(/<g class="map-place[^"]*"[^>]*data-module="speak\.structure"[^>]*>/)[0];
+      const place = svg.match(/<g class="map-place[^"]*"[^>]*data-module="speak\.pressure"[^>]*>/)[0];
       assert.match(place, /map-place coming/);
       assert.doesNotMatch(place, /tabindex|role="button"/);
     }
     const root = document.createElement('div');
     root.append(...[courseHome(app(s), 'speak')].flat().filter((x) => x && typeof x === 'object'));
-    assert.ok(root.textContent.includes('Structuren'), 'the place itself is listed');
+    assert.ok(root.textContent.includes('Onder druk'), 'the place itself is listed');
     for (const l of text.lessons) assert.ok(!root.textContent.includes(l.title), l.title);
   }
 });
