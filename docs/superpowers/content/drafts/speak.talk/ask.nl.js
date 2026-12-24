@@ -8,7 +8,7 @@ export default {
       pre: [
         {
           q: 'Een planner zegt: “De hele ochtend ging op aan één levering.” Je wilt weten wat er gebeurde. Welke vraag levert het meeste verhaal op?',
-          hint: 'Met welke vraag kan hij niet in één woord klaar zijn?',
+          hint: 'Hoe lang wordt zijn antwoord bij elke vraag?',
           options: [
             '“Was de chauffeur soms te laat vertrokken?”',
             '“Ging het om de levering voor de grote bouw?”',
@@ -94,7 +94,7 @@ export default {
       recall: [
         {
           q: 'Een monteur zegt: “Ik heb de stelling maar half opgebouwd gekregen.” Welke vraag is open?',
-          hint: 'Welke zin kun je niet met ja of nee afdoen?',
+          hint: 'Bedenk bij elke vraag het kortste antwoord dat hij kan geven.',
           options: [
             '“Wat liep er bij het opbouwen anders dan gepland?”',
             '“Kwam dat doordat er onderdelen ontbraken?”',
@@ -107,7 +107,7 @@ export default {
         {
           q: 'Een collega vertelt dat een inspectie streng was. Welke van deze vragen zijn gesloten? Kies alle juiste antwoorden.',
           kind: 'all',
-          hint: 'Welke zinnen kun je met één woord beantwoorden?',
+          hint: 'Kijk bij elke vraag naar het eerste woord.',
           options: [
             '“Vond je de inspecteur streng?”',
             '“Waar lette de inspectie het meeste op?”',
@@ -115,7 +115,11 @@ export default {
             '“Hoe reageerde de werkplaats?”',
             '“Ging het ook om de leuningen?”',
           ],
-          answers: ['“Vond je de inspecteur streng?”', '“Heb je alles kunnen laten zien?”', '“Ging het ook om de leuningen?”'],
+          answers: [
+            '“Vond je de inspecteur streng?”',
+            '“Heb je alles kunnen laten zien?”',
+            '“Ging het ook om de leuningen?”',
+          ],
           why: 'Vond, heb en ging beginnen met een werkwoord: ja of nee is genoeg. “Waar lette hij op” en “Hoe reageerde de werkplaats” vragen om een verhaal.',
         },
         {
@@ -132,7 +136,7 @@ export default {
         },
         {
           q: 'Je denkt dat de voorman de werkbrief te laat krijgt. Je wilt eerlijk zijn over wat je denkt, en weten hoe het zit. Wat zeg je?',
-          hint: 'In welke zin staat jouw mening als mening, niet als vraag?',
+          hint: 'Wat kan de voorman op elke zin antwoorden?',
           options: [
             '“Zou het niet fijner zijn als je de werkbrief eerder kreeg?”',
             '“Ik denk dat de werkbrief laat komt. Wanneer krijg jij hem?”',
@@ -167,7 +171,7 @@ export default {
       practice: [
         {
           q: 'Een collega komt terug van een klantbezoek. Je vraagt: “Ging het goed?” “Ja.” “Hebben jullie de planning besproken?” “Ja.” Welke vraag krijgt het verhaal op gang?',
-          hint: 'Met welke vraag moet er meer dan één woord komen?',
+          hint: 'Wat kreeg je tot nu toe terug, en hoe kwam dat?',
           options: [
             '“Vond de klant het ook een prettig bezoek?”',
             '“Waar bleef het gesprek het langst hangen?”',
@@ -206,10 +210,10 @@ export default {
             '“Wat maakt die nieuwe stof zo’n ramp voor je?”',
             '“Hoeveel mensen werken hier in het atelier?”',
             '“Hoe ziet een gewone week met die stof eruit?”',
-            '“Zou een andere naald daarvoor iets helpen?”',
+            '“Een ramp? Zou een andere naald daar iets aan doen?”',
           ],
           answer: '“Wat maakt die nieuwe stof zo’n ramp voor je?”',
-          why: 'Haar woord “ramp” wil uitgepakt worden. De andere vragen komen van jouw lijst of jouw idee. In deze les leer je zo een haak te kiezen.',
+          why: 'Haar woord “ramp” wil uitgepakt worden. Bij die andere naald hoor je het woord ook, maar dan met jouw oplossing erachter. De overige twee komen van je lijst. In deze les leer je zo een haak te kiezen.',
         },
       ],
       parts: [
@@ -289,35 +293,35 @@ export default {
       recall: [
         {
           q: 'Een kleermaker vertelt: “De nieuwe jassen zijn prima. Alleen de knopen, daar ben ik klaar mee.” Jij hebt op je lijst staan: “Wat gaat goed?” Wat vraag je?',
-          hint: 'Waar zit haar stem, en waar die van je lijst?',
+          hint: 'Waar zit zijn stem, en waar die van je lijst?',
           options: [
             '“Wat gaat er goed aan de nieuwe jassen?”',
             '“Hoeveel jassen zijn er vorige week gemaakt?”',
-            '“Waar ben je klaar mee bij die knopen?”',
+            '“Klaar mee, zei je. Wat doen die knopen?”',
             '“Hoe lang werk je al aan deze jassen?”',
           ],
-          answer: '“Waar ben je klaar mee bij die knopen?”',
-          why: 'Zij gaf de knopen zelf als haak. “Wat gaat goed” staat op je lijst en kan later nog; nu vertelt zij over iets anders.',
+          answer: '“Klaar mee, zei je. Wat doen die knopen?”',
+          why: 'Hij gaf de knopen zelf als haak. “Wat gaat goed” staat op je lijst en kan later nog; nu vertelt hij over iets anders.',
         },
         {
-          q: 'Een naaister zegt: “De levering van de stof is steeds een drama.” Welke vraag houdt haar woord vast?',
-          hint: 'Welke zin gebruikt niets van jezelf?',
+          q: 'Een naaister zegt: “De levering van de stof is steeds een drama.” Met welke vraag kan zij zelf zeggen wat er in dat woord zit?',
+          hint: 'In welke zinnen heb jij al iets ingevuld?',
           options: [
-            '“Wat is het risico van die levering voor de planning?”',
+            '“Dus dat drama is een risico voor de planning?”',
             '“Hoe groot is de achterstand met de stof?”',
-            '“Is de kwaliteit van de stof dan niet goed?”',
+            '“Is dat drama erger dan bij de vorige leverancier?”',
             '“Wat maakt die levering voor jou zo’n drama?”',
           ],
           answer: '“Wat maakt die levering voor jou zo’n drama?”',
-          why: '“Risico”, “achterstand” en “kwaliteit” zijn jouw woorden. Zij zei drama, en alleen zij weet wat erin zit: wachten, uitleggen aan de klant, of overwerken.',
+          why: 'Drie zinnen vullen het al in: een risico, een achterstand, een vergelijking. Haar woord herhalen is dus niet genoeg. Alleen zij weet wat erin zit: wachten, uitleggen aan de klant, of overwerken.',
         },
         {
-          q: 'Vera zegt: “Gisteren gingen er weer zes broeken terug naar de klant, met eerlijk gezegd een andere maat.” Welke woorden zijn goede haken? Kies alle juiste antwoorden.',
+          q: 'Vera zegt: “Gisteren kwamen er zes broeken terug van de klant. Nog steeds de zoom. Ik zeg er maar niks meer van.” Welke woorden zijn goede haken? Kies alle juiste antwoorden.',
           kind: 'all',
-          hint: 'Zoek een herhaling, een iets dat niet af is, of een oordeel.',
-          options: ['weer', 'gisteren', 'eerlijk gezegd', 'zes', 'de klant'],
-          answers: ['weer', 'eerlijk gezegd'],
-          why: '“Weer” wijst op een geschiedenis en “eerlijk gezegd” op iets dat volgt. “Gisteren”, “zes” en “de klant” zijn feiten die je later kunt vragen.',
+          hint: 'Bij welke woorden wil je weten wat eraan voorafging?',
+          options: ['nog steeds', 'gisteren', 'ik zeg er maar niks meer van', 'zes', 'de klant'],
+          answers: ['nog steeds', 'ik zeg er maar niks meer van'],
+          why: '“Nog steeds” wijst op een geschiedenis, en bij “niks meer” heeft ze het dus eerder wel gezegd. “Gisteren”, “zes” en “de klant” zijn feiten die je later kunt vragen.',
         },
         {
           q: 'Je hoort één zin: “Ik heb de hele cursus gedaan en eigenlijk weet ik nog niet of ik het ga gebruiken.” Welke vraag pakt het woord met het meeste erin?',
@@ -427,7 +431,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Dit voorbeeld is verzonnen. Stefan: “Die bezorger van de vis is een probleem.” Jij: “Wat gebeurt er met de vis?” Hij: “Hij komt te laat, en dan moet ik de zeehonden uitstellen.”',
+            text: 'Dit voorbeeld is verzonnen. Stefan: “Die bezorger van de vis is een probleem.” Jij: “Wat gebeurt er met de vis?” Hij: “Hij komt te laat, en dan moeten de zeehonden wachten.”',
             ask: 'Wat vraag je nu precies, en wat controleer je daarna?',
             reveal: 'Precies: “Hoe laat komt hij meestal?” of “Welke voedertijd schuift dan op?” Eén van de twee, niet allebei tegelijk.\n\nControle: “Dus hij komt na tienen, en dan schuift de voeding van de zeehonden. Klopt dat?”\n\nWat je niet deed: meteen een andere leverancier voorstellen.',
           },
@@ -493,15 +497,15 @@ export default {
           hint: 'Wat weet je al, en wat nog niet?',
           options: [
             '“Wat gaat er sinds de verbouwing anders?”',
-            '“Is sinds de verbouwing de koelcel te ver weg?”',
-            '“Dus het komt door de indeling, klopt dat?”',
-            '“Hoeveel meter loop je in de keuken met een kar?”',
+            '“Wat is er mis met de nieuwe indeling?”',
+            '“Dus het komt door de verbouwing. Klopt dat?”',
+            '“Hoe ver moet je nu lopen met een kar?”',
           ],
           answer: '“Wat gaat er sinds de verbouwing anders?”',
-          why: 'Breed eerst. Koelcel, indeling en meters zijn jouw gok, en de controlevraag komt pas als je iets gehoord hebt om te controleren.',
+          why: 'Breed eerst, zonder gok erin. “Wat is er mis met de indeling” begint ook met wat, maar over de indeling zei hij niets. Lopen is ook jouw idee. En controleren kan pas als je iets gehoord hebt.',
         },
         {
-          q: 'Zet deze vier stappen van de trechter in de goede volgorde.',
+          q: 'Je loopt met Stefan de trechter door. Zet jouw zinnen in de goede volgorde.',
           kind: 'order',
           hint: 'Waarmee eindig je, en waarom niet daarmee beginnen?',
           items: [
@@ -517,12 +521,12 @@ export default {
           hint: 'Welke vraag kan alleen hij zelf beantwoorden?',
           options: [
             '“Hoe laat begint de eerste ronde bij jullie?”',
-            '“Zou je de voerrondes niet beter eerder starten?”',
-            '“Wat wil jij dat er na een goede ronde anders is?”',
-            '“Wie heeft bij de voerrondes de kar verkeerd gevuld?”',
+            '“Wat vind je ervan om de rondes eerder te starten?”',
+            '“Waaraan merk jij straks dat een ronde goed ging?”',
+            '“Wie vult de kar voor de eerste ronde?”',
           ],
-          answer: '“Wat wil jij dat er na een goede ronde anders is?”',
-          why: 'Een begintijd of wie de kar vulde zijn feiten. “Zou het niet handiger zijn” heeft je antwoord al in zich. Alleen de vraag naar wat hij anders wil, laat hem zelf denken.',
+          answer: '“Waaraan merk jij straks dat een ronde goed ging?”',
+          why: 'De begintijd en wie de kar vult zijn feiten: handig voor jou, maar hij hoeft er niet bij na te denken. “Wat vind je ervan om eerder te starten” klinkt open, en jouw antwoord zit er al in.',
         },
         {
           q: 'Je leidinggevende vraagt: “Hoeveel kilo vis ging er vandaag doorheen?” Je weet het niet, Stefan wel. Welke vraag aan Stefan past?',
@@ -549,15 +553,21 @@ export default {
           why: 'Iemand kan gewond raken: plaats, mensen en melden. Een brede vraag, een samenvatting of een denkvraag kost tijd die er niet is.',
         },
         {
-          q: 'Koppel elke vraag aan zijn plek in de trechter.',
-          kind: 'match',
-          hint: 'Welke vraag laat alles open, welke maar één ding?',
-          pairs: [
-            ['“Hoe loopt het sinds de nieuwe lijsten?”', 'breed'],
-            ['“Welk lijstje miste vanochtend?”', 'precies'],
-            ['“Dus alleen de vogels, niet de vissen. Klopt dat?”', 'controle'],
+          q: 'Je vroeg breed wat er speelt. Stefan vertelt: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Nu is hij stil. Met welke zinnen ga je goed verder over de vogels? Kies alle juiste antwoorden.',
+          kind: 'all',
+          hint: 'Waar in de trechter ben je nu?',
+          options: [
+            '“Wat speelt er verder nog allemaal in de keuken?”',
+            '“Hoe laat kregen de vogels gisteren hun voer?”',
+            '“Dus de koelcel moet terug naar zijn oude plek. Klopt dat?”',
+            '“Welke kar komt als laatste bij de vogels aan?”',
+            '“Zullen we voor de vogels een eigen kar regelen?”',
           ],
-          why: 'Breed laat hem kiezen, precies wijst één ding aan, en de controle herhaalt wat je hoorde en laat hem verbeteren.',
+          answers: [
+            '“Hoe laat kregen de vogels gisteren hun voer?”',
+            '“Welke kar komt als laatste bij de vogels aan?”',
+          ],
+          why: 'Het brede stuk heb je. Nu één ding precies: hoe laat, of welke kar. Controleren doe je met wat hij zei, en over terugzetten zei hij niets. Een eigen kar is jouw oplossing, en je weet nog niet eens hoe laat “te laat” is.',
         },
       ],
       practice: [
@@ -625,7 +635,7 @@ export default {
           id: 'place',
           title: 'Alleen of in het overleg',
           teach: [
-            'Kies de plek naar wat je nodig hebt.\n\nHeeft iedereen aan tafel het antwoord nodig, en kan zij het daar geven? Dan in het overleg.\n\nGaat het over iets wat ze zelf nog moet beslissen, of kan ze er tegenover anderen lastig door komen te staan? Dan onder vier ogen.\n\nHeeft ze je net iets in vertrouwen verteld, dan breng je het niet zelf in de groep.',
+            'Kies de plek naar wat je nodig hebt.\n\nHeeft iedereen aan tafel het antwoord nodig, en kan zij het daar geven? Dan in het overleg.\n\nGaat het over iets wat ze zelf nog moet beslissen, of brengt het haar in verlegenheid waar anderen bij zijn? Dan onder vier ogen.\n\nHeeft ze je net iets in vertrouwen verteld, dan breng je het niet zelf in de groep.',
           ],
           why: [
             'Voor een publiek moet iemand zijn gezicht houden. Dan krijg je eerder het veilige antwoord dan het echte.',
@@ -701,20 +711,24 @@ export default {
         {
           q: 'Jouw directeur zit vanmiddag in het teamoverleg. Welke vragen bewaar je voor onder vier ogen? Kies alle juiste antwoorden.',
           kind: 'all',
-          hint: 'Wie mag het nog niet horen, en wie kan er lastig van komen te staan?',
+          hint: 'Wie mag het nog niet horen, en wie kan er lastig door komen te staan?',
           options: [
             'Wanneer de samenvoeging ingaat die ze je gisteren in vertrouwen noemde',
             'Waarom haar eigen budgetvoorstel is afgewezen',
             'Op welke dag de aannemer dit voorjaar begint',
             'Wie in de zomer de telefoon van het team aanneemt',
-            'Wat er in het overleg besproken is over de vrije dag',
+            'Of het team vrij is op de dag na Hemelvaart',
           ],
-          answers: ['Wanneer de samenvoeging ingaat die ze je gisteren in vertrouwen noemde', 'Waarom haar eigen budgetvoorstel is afgewezen'],
-          why: 'Wat in vertrouwen is verteld, breng je niet in de groep. Een afgewezen voorstel kan haar lastig staan. De aannemer, de telefoon en de vrije dag heeft het team nodig, en ze kan er gewoon antwoord op geven.',
+          answers: [
+            'Wanneer de samenvoeging ingaat die ze je gisteren in vertrouwen noemde',
+            'Waarom haar eigen budgetvoorstel is afgewezen',
+          ],
+          lintOk: 'een gewone teamvraag over een vrije dag; de woordlijst mist het verband',
+          why: 'Wat in vertrouwen is verteld, breng je niet in de groep. Over een afgewezen voorstel praat ze liever niet waar iedereen bij is. De aannemer, de telefoon en de vrije dag zijn voor het hele team, en ze kan er gewoon antwoord op geven.',
         },
         {
           q: 'Je vraagt: “Krijgen we de extra persoon in januari?” Ze kijkt uit het raam, vijf tellen stil. Wat doe je?',
-          hint: 'Wiens denktijd is dit?',
+          hint: 'Wat gebeurt er met haar antwoord als jij nu praat?',
           options: [
             'Je voegt toe dat de persoon ook in februari kan komen',
             'Je wacht en blijft haar aankijken tot ze iets zegt',
@@ -725,30 +739,30 @@ export default {
           why: 'Ze denkt na. Februari en “ik snap het” geven haar een uitweg die je niet wilde geven. Nog eens uitleggen vult haar denktijd met jouw stem.',
         },
         {
-          q: 'Je vraagt naar het budget. Antwoord: “Daar wil ik nu niet op vooruitlopen.” Wat is de beste volgende zin?',
+          q: 'Je vraagt de directeur naar het budget. Zij zegt: “Daar wil ik nu niet op vooruitlopen.” Wat is de beste volgende zin?',
           kind: 'best',
           hint: 'Wat kun je wél van haar krijgen?',
           options: [
             '“Ik begrijp het. Dan vraag ik het in het volgende overleg weer.”',
             '“Kom op, u weet toch wel of het doorgaat of niet?”',
             '“Geef dan maar aan of het vermoedelijk ja of nee wordt.”',
-            '“Wanneer weet u het wel, zodat ik het team iets kan zeggen?”',
+            '“Wanneer kan ik er bij u op terugkomen? Het team vraagt ernaar.”',
           ],
-          answer: '“Wanneer weet u het wel, zodat ik het team iets kan zeggen?”',
+          answer: '“Wanneer kan ik er bij u op terugkomen? Het team vraagt ernaar.”',
           close: '“Ik begrijp het. Dan vraag ik het in het volgende overleg weer.”',
-          why: 'Je vraagt kleiner: een moment in plaats van het antwoord. “Ik vraag het weer” is netjes, maar je weet dan nog niet wanneer, en je team ook niet. Drukken geeft een muur.',
+          why: 'Je vraagt kleiner: een moment in plaats van het antwoord, en zij kiest het. “Dan vraag ik het weer” is netjes, maar misschien weet ze het dan nog steeds niet. Aandringen maakt haar alleen voorzichtiger.',
         },
         {
-          q: 'Antwoord: “Tot de zomer loopt het contract gewoon door.” Je vroeg of het na de zomer doorgaat. Welke zin neemt dit mee en vraagt de rest?',
+          q: 'Je vroeg de directeur of de extra monteur er in maart én in mei is. Antwoord: “Maart is geregeld.” Welke zin neemt dit mee en vraagt de rest?',
           hint: 'Wat heeft ze wel gezegd, en wat niet?',
           options: [
-            '“Tot de zomer dus. Wie besluit wat er daarna komt?”',
-            '“Fijn, dan kan ik het team vertellen dat het doorgaat.”',
-            '“Jammer, dan stopt het contract dus in juli.”',
-            '“Kunt u dan toch zeggen of u zelf voor doorgaan bent?”',
+            '“Maart staat dus. Wat is er nog nodig voor mei?”',
+            '“Fijn, dan plan ik hem in voor maart en mei.”',
+            '“Jammer, dan doen we mei zonder extra monteur.”',
+            '“Duidelijk. Dan zeg ik het team dat het geregeld is.”',
           ],
-          answer: '“Tot de zomer dus. Wie besluit wat er daarna komt?”',
-          why: 'Zij zei alleen tot de zomer. Doorgaan en stoppen heeft ze niet gezegd: dat vul jij in. Haar eigen mening is weer een andere vraag.',
+          answer: '“Maart staat dus. Wat is er nog nodig voor mei?”',
+          why: 'Over mei zei ze niets: geen ja en geen nee. Wie een van de twee invult, belooft het team iets wat zij niet zei. En met “duidelijk” loop je weg met een half antwoord.',
         },
         {
           q: 'Zet een lastige vraag naar boven in de goede volgorde.',
@@ -765,16 +779,16 @@ export default {
       ],
       practice: [
         {
-          q: 'De directeur heeft nieuwe software voor het rooster gekozen. Niemand weet waarom. Jij moet de ploeg erin wegwijs maken en staat naast haar in de rij. Wat vraag je?',
-          hint: 'Wat heb jij nodig, en mag zij dat weten?',
+          q: 'Met kerst komt je schoonmoeder eten. Vorig jaar vond ze de kalkoen droog. Morgen doe jij de boodschappen. Wat vraag je haar?',
+          hint: 'Na welke zin weet zij wat jij met haar antwoord doet?',
           options: [
-            '“Was dit nou echt de goedkoopste die er te krijgen was?”',
-            '“Weet u dat de ploeg hier echt niet blij mee gaat zijn?”',
-            '“Ik moet het de ploeg uitleggen. Wat gaf de doorslag?”',
-            '“Zullen we het oude rooster er toch nog maar naast houden?”',
+            '“Ze zeggen dat kalkoen dit jaar nogal duur is.”',
+            '“U vindt kalkoen toch eigenlijk ook niet zo lekker?”',
+            '“Ik doe morgen de boodschappen. Wat eet u dit jaar graag?”',
+            '“Ik maak wel weer kalkoen, dan weet u wat u krijgt.”',
           ],
-          answer: '“Ik moet het de ploeg uitleggen. Wat gaf de doorslag?”',
-          why: 'Eerst waarvoor je het nodig hebt, dan één open vraag. Met “de goedkoopste” en “niet blij” moet ze zich verdedigen, en het oude rooster ernaast houden is een voorstel, geen vraag naar haar reden.',
+          answer: '“Ik doe morgen de boodschappen. Wat eet u dit jaar graag?”',
+          why: 'Eerst waarvoor je het nodig hebt, dan één vraag. De prijs is een hint waar ze maar uit moet komen, “toch eigenlijk ook niet” is een nepvraag, en met “weer kalkoen” heb jij al gekozen. Zegt ze “doe maar gewoon”? Dat is een half antwoord.',
         },
       ],
       situation: {

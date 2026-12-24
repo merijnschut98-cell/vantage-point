@@ -1,6 +1,6 @@
 # speak.talk, topic `ask` (Doorvragen)
 
-Draft in `ask.nl.js` and `ask.en.js`, 24 December 2026. Not reviewed, not wired in. It follows `listen` and the contract `docs/superpowers/content/briefs/speak-talk-contract.md`.
+Draft in `ask.nl.js` and `ask.en.js`, 24 December 2026. Reviewed and repaired (`docs/superpowers/content/reviews/speak-talk-review.md`), not wired in. It follows `listen` and the contract `docs/superpowers/content/briefs/speak-talk-contract.md`.
 
 ## For the integrator
 
@@ -40,11 +40,11 @@ Everything else: the closed question that starts with a verb, the fake question,
 
 ## Playful touches
 
-The uncle's 1978 caravan (`hook`) and the penguin that only eats from the left tub (`funnel`).
+The uncle's 1978 caravan (`hook`), the penguin that only eats from the left tub (`funnel`) and the mother-in-law's dry turkey (`upward`).
 
 ## Still unsure
 
-- The `say` take has three closed questions on screen, while `oneOpen` asks "did you ask one question, and was it open". The card says to take them one by one. The reviewer may prefer another self-check item.
+- Settled in the review: `oneOpen` now asks "one question at a time", which fits the three questions in `open` and `funnel`.
 - `work:w05` already states what to ask, so the funnel round practises the order more than finding the question.
 - `followUp:u02` allows 20 seconds and checks whether a detail word comes back ("job", "wind"); that fits `hook`, but the drill judges it, not the lesson.
 - `upward` uses `text` on a Reply; without it he does not know what he just asked, though the card says it too.

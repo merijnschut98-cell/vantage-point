@@ -8,7 +8,7 @@ export default {
       pre: [
         {
           q: 'A planner says: “The whole morning went on one delivery.” You want to know what happened. Which question gets you the most story?',
-          hint: 'Which question can he not finish off in one word?',
+          hint: 'How long will his answer be to each question?',
           options: [
             '“Did the driver leave late, by any chance?”',
             '“Was this the delivery for the big site?”',
@@ -94,7 +94,7 @@ export default {
       recall: [
         {
           q: 'A fitter says: “I only got the scaffold half up.” Which question is open?',
-          hint: 'Which one can’t be dealt with by yes or no?',
+          hint: 'For each question, think of the shortest answer he could give.',
           options: [
             '“What went differently from plan while building?”',
             '“Was that because some parts were missing?”',
@@ -107,7 +107,7 @@ export default {
         {
           q: 'A colleague says an inspection was strict. Which of these questions are closed? Choose every right answer.',
           kind: 'all',
-          hint: 'Which sentences can you answer with one word?',
+          hint: 'Look at the first word of each question.',
           options: [
             '“Did you find the inspector strict?”',
             '“What did the inspection look at most?”',
@@ -115,7 +115,11 @@ export default {
             '“How did the workshop react?”',
             '“Was it about the guard rails too?”',
           ],
-          answers: ['“Did you find the inspector strict?”', '“Were you able to show everything?”', '“Was it about the guard rails too?”'],
+          answers: [
+            '“Did you find the inspector strict?”',
+            '“Were you able to show everything?”',
+            '“Was it about the guard rails too?”',
+          ],
           why: '“Did”, “were” and “was” start with a verb: yes or no is enough. “What did they look at” and “How did the workshop react” ask for a story.',
         },
         {
@@ -132,7 +136,7 @@ export default {
         },
         {
           q: 'You think the foreman gets the job sheet too late. You want to be honest about what you think, and find out how it is. What do you say?',
-          hint: 'In which sentence is your opinion given as an opinion, not a question?',
+          hint: 'What can the foreman answer to each sentence?',
           options: [
             '“Wouldn’t it be nicer for you to get the job sheet earlier?”',
             '“I think the job sheet is late. When do you get it?”',
@@ -157,17 +161,17 @@ export default {
         {
           q: 'Turn “Have you rung the builder yet?” into an open question. Fill in one word.',
           kind: 'gap',
+          hint: 'Which first word stops a yes or no?',
+          why: 'With “What” he can’t say yes or no. With “Did” it stays a closed question.',
           text: '___ did you discuss with the builder?',
           accept: ['What'],
           choices: ['What', 'Or', 'Have', 'So'],
-          hint: 'Which first word stops a yes or no?',
-          why: 'With “What” he can’t say yes or no. With “Have” or “Or” it stays a closed question.',
         },
       ],
       practice: [
         {
           q: 'A colleague is back from a customer visit. You ask: “Did it go well?” “Yes.” “Did you talk about the schedule?” “Yes.” Which question gets the story going?',
-          hint: 'Which question needs more than one word?',
+          hint: 'What have you got back so far, and why?',
           options: [
             '“Did the customer find it a pleasant visit too?”',
             '“Where did the conversation stick the longest?”',
@@ -206,10 +210,10 @@ export default {
             '“What makes that new fabric such a disaster for you?”',
             '“How many people work here in the workshop?”',
             '“What does a normal week with that fabric look like?”',
-            '“Would a different needle help with that?”',
+            '“A disaster? Would a different needle help with that?”',
           ],
           answer: '“What makes that new fabric such a disaster for you?”',
-          why: 'Her word “disaster” wants unpacking. The other questions come from your list or your own idea. This lesson shows how to pick a hook like that.',
+          why: 'Her word “disaster” wants unpacking. The needle question uses the word too, but with your solution behind it. The other two come from your list. This lesson shows how to pick a hook like that.',
         },
       ],
       parts: [
@@ -289,35 +293,35 @@ export default {
       recall: [
         {
           q: 'A tailor says: “The new coats are fine. Just the buttons, I’ve had it with those.” Your list says: “What is going well?” What do you ask?',
-          hint: 'Where is her voice, and where is your list’s?',
+          hint: 'Where is his voice, and where is your list’s?',
           options: [
             '“What is going well about the new coats?”',
             '“How many coats were made last week?”',
-            '“What have you had it with on those buttons?”',
+            '“You’ve had it, you said. What do those buttons do?”',
             '“How long have you been working on these coats?”',
           ],
-          answer: '“What have you had it with on those buttons?”',
-          why: 'She offered the buttons as a hook herself. “What is going well” is on your list and can wait; right now she is telling you something else.',
+          answer: '“You’ve had it, you said. What do those buttons do?”',
+          why: 'He offered the buttons as a hook himself. “What is going well” is on your list and can wait; right now he is telling you something else.',
         },
         {
-          q: 'A seamstress says: “The fabric delivery is always a drama.” Which question keeps her word?',
-          hint: 'Which sentence uses nothing of your own?',
+          q: 'A seamstress says: “The fabric delivery is always a drama.” Which question lets her say for herself what is in that word?',
+          hint: 'In which sentences have you filled something in already?',
           options: [
-            '“What is the risk of that delivery for the schedule?”',
-            '“How big is the backlog with that fabric?”',
-            '“So the quality of the fabric isn’t good then?”',
+            '“So that drama is a risk for the schedule?”',
+            '“How big is the backlog with the fabric?”',
+            '“Is that drama worse than with the last supplier?”',
             '“What makes that delivery such a drama for you?”',
           ],
           answer: '“What makes that delivery such a drama for you?”',
-          why: '“Risk”, “backlog” and “quality” are your words. She said drama, and only she knows what is in it: waiting, explaining to the customer, or overtime.',
+          why: 'Three of them fill it in already: a risk, a backlog, a comparison. So repeating her word is not enough. Only she knows what is in it: waiting, explaining to the customer, or overtime.',
         },
         {
-          q: 'Vera says: “Yesterday six pairs of trousers went back to the customer again, to be honest in the wrong size.” Which words are good hooks? Choose every right answer.',
+          q: 'Vera says: “Six pairs of trousers came back from the customer yesterday. Still the hem. I’ve stopped saying anything about it.” Which words are good hooks? Choose every right answer.',
           kind: 'all',
-          hint: 'Look for a repeat, something unfinished, or a judgement.',
-          options: ['again', 'yesterday', 'to be honest', 'six', 'the customer'],
-          answers: ['again', 'to be honest'],
-          why: '“Again” points to a history and “to be honest” to something that follows. “Yesterday”, “six” and “the customer” are facts you can ask later.',
+          hint: 'Which words make you want to know what came before?',
+          options: ['still', 'yesterday', 'stopped saying anything', 'six', 'the customer'],
+          answers: ['still', 'stopped saying anything'],
+          why: '“Still” points to a history, and if she has stopped, she did say something before. “Yesterday”, “six” and “the customer” are facts you can ask later.',
         },
         {
           q: 'You hear one line: “I did the whole course and actually I still don’t know if I’m going to use it.” Which question takes the word with the most in it?',
@@ -360,10 +364,10 @@ export default {
           q: 'At a birthday an uncle says: “I bought a caravan. From 1978.” You have no idea what to do with a caravan. What do you ask?',
           hint: 'Which bit of his sentence sounds the proudest?',
           options: [
-            '“Isn’t an old caravan like that very dear to keep?”',
+            '“Isn’t an old caravan like that expensive to keep up?”',
             '“Are you still taking the caravan to France this year?”',
             '“From 1978! What has it got that a new one hasn’t?”',
-            '“I know someone with a new caravan, know those makes?”',
+            '“I know someone with a new caravan, do you know those makes?”',
           ],
           answer: '“From 1978! What has it got that a new one hasn’t?”',
           lintOk: 'a light case; the key repeats his year on purpose, that is the hook',
@@ -427,7 +431,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'This example is made up. Stefan: “That fish delivery man is a problem.” You: “What happens with the fish?” He: “He’s late, and then I have to put the seals back.”',
+            text: 'This example is made up. Stefan: “That fish delivery man is a problem.” You: “What happens with the fish?” He: “He’s late, and then the seals have to wait.”',
             ask: 'What do you ask narrow now, and what do you check after?',
             reveal: 'Narrow: “What time does he usually come?” or “Which feeding time shifts then?” One of the two, not both at once.\n\nCheck: “So he comes after ten, and then the seals’ feeding moves. Is that right?”\n\nWhat you did not do: suggest another supplier straight away.',
           },
@@ -492,16 +496,16 @@ export default {
           q: 'Stefan says: “Since the rebuild the kitchen hasn’t been running right.” There is no rush. What is your first question?',
           hint: 'What do you know already, and what not yet?',
           options: [
-            '“What goes differently since the rebuild?”',
-            '“Since the rebuild, is the cold room too far away?”',
-            '“So it comes down to the layout, is that right?”',
-            '“How many metres do you walk in the kitchen with a cart?”',
+            '“What has been different since the rebuild?”',
+            '“What is wrong with the new kitchen layout?”',
+            '“So it’s because of the rebuild. Is that right?”',
+            '“How far do you have to walk with a cart now?”',
           ],
-          answer: '“What goes differently since the rebuild?”',
-          why: 'Wide first. Cold room, layout and metres are your guesses, and the check only comes once you have heard something to check.',
+          answer: '“What has been different since the rebuild?”',
+          why: 'Wide first, with no guess in it. “What is wrong with the layout” starts with what too, but he said nothing about the layout. The walking is your idea as well. And you can only check once you have heard something.',
         },
         {
-          q: 'Put these four steps of the funnel in the right order.',
+          q: 'You go through the funnel with Stefan. Put your sentences in the right order.',
           kind: 'order',
           hint: 'What do you end with, and why not start there?',
           items: [
@@ -517,12 +521,12 @@ export default {
           hint: 'Which question can only he himself answer?',
           options: [
             '“What time does your first round start?”',
-            '“Wouldn’t you be better off starting your rounds earlier?”',
-            '“What do you want to be different after a good round?”',
-            '“Who loaded the cart wrongly on the feeding rounds?”',
+            '“How would you feel about starting the rounds earlier?”',
+            '“How will you be able to tell that a round went well?”',
+            '“Who fills the cart for the first round?”',
           ],
-          answer: '“What do you want to be different after a good round?”',
-          why: 'A start time or who loaded the cart are facts. “Wouldn’t you be better off” has your answer in it. Only the question about what he wants different lets him think.',
+          answer: '“How will you be able to tell that a round went well?”',
+          why: 'The start time and who fills the cart are facts: useful for you, but he doesn’t have to think about them. “How would you feel about starting earlier” sounds open, and your answer is already in it.',
         },
         {
           q: 'Your supervisor asks: “How many kilos of fish went through today?” You don’t know, Stefan does. Which question to Stefan fits?',
@@ -549,15 +553,21 @@ export default {
           why: 'Someone can get hurt: place, people and report. A wide question, a summary or a thinking question takes time that isn’t there.',
         },
         {
-          q: 'Match each question to its place in the funnel.',
-          kind: 'match',
-          hint: 'Which question leaves everything open, which only one thing?',
-          pairs: [
-            ['“How is it going since the new lists?”', 'wide'],
-            ['“Which list was missing this morning?”', 'narrow'],
-            ['“So only the birds, not the fish. Is that right?”', 'check'],
+          q: 'You asked wide what is going on. Stefan tells you: the cold room has moved, the carts bump into each other in the corridor and the birds get their feed too late. Now he is quiet. Which sentences take you further on the birds? Choose every right answer.',
+          kind: 'all',
+          hint: 'Where in the funnel are you now?',
+          options: [
+            '“What else is going on in the kitchen?”',
+            '“What time did the birds get their feed yesterday?”',
+            '“So the cold room has to go back where it was. Is that right?”',
+            '“Which cart gets to the birds last?”',
+            '“Shall we arrange a separate cart for the birds?”',
           ],
-          why: 'Wide lets him choose, narrow points at one thing, and the check repeats what you heard and lets him correct you.',
+          answers: [
+            '“What time did the birds get their feed yesterday?”',
+            '“Which cart gets to the birds last?”',
+          ],
+          why: 'You have the wide part. Now one thing, narrow: what time, or which cart. You check with what he said, and he said nothing about moving it back. A separate cart is your solution, and you don’t even know yet how late “too late” is.',
         },
       ],
       practice: [
@@ -696,7 +706,7 @@ export default {
             '“Wouldn’t it be better to turn the hours back?”',
           ],
           answer: '“I have to explain it to residents. What is the reason?”',
-          why: 'First what you need it for, then one question. “Why” with no reason sounds like criticism, and what people think or what you want to undo is something other than asking.',
+          why: 'First what you need it for, then one question. “Why” with no reason sounds like criticism. Saying what people think, or what you want undone, isn’t asking.',
         },
         {
           q: 'Your director is in the team meeting this afternoon. Which questions do you save for a private moment? Choose every right answer.',
@@ -707,14 +717,17 @@ export default {
             'Why her own budget proposal was turned down',
             'Which day the builder starts this spring',
             'Who answers the team phone in summer',
-            'What the meeting said about the day off after Ascension',
+            'Whether the team gets a day off after Ascension Day',
           ],
-          answers: ['When the merger starts that she told you about in confidence yesterday', 'Why her own budget proposal was turned down'],
-          why: 'What was told in confidence you don’t bring into the group. A rejected proposal can put her on the spot. The builder, the phone and the day off are things the team needs, and she can simply answer them there.',
+          answers: [
+            'When the merger starts that she told you about in confidence yesterday',
+            'Why her own budget proposal was turned down',
+          ],
+          why: 'What was told in confidence you don’t bring into the group. She would rather not discuss a rejected proposal with everyone there. The builder, the phone and the day off are for the whole team, and she can simply answer them.',
         },
         {
           q: 'You ask: “Do we get the extra person in January?” She looks out of the window, five counts of silence. What do you do?',
-          hint: 'Whose thinking time is this?',
+          hint: 'What happens to her answer if you talk now?',
           options: [
             'You add that the person could also start in February',
             'You wait and keep looking at her until she speaks',
@@ -725,30 +738,30 @@ export default {
           why: 'She is thinking. February and “I quite understand” give her a way out you didn’t mean to give. Explaining again fills her thinking time with your voice.',
         },
         {
-          q: 'You ask about the budget. Answer: “I don’t want to get ahead of that now.” What is the best next sentence?',
+          q: 'You ask the director about the budget. She says: “I don’t want to get ahead of that now.” What is the best next sentence?',
           kind: 'best',
           hint: 'What can you still get from her?',
           options: [
             '“I understand. I’ll ask again at the next meeting, then.”',
             '“Come on, you must know whether it’s going ahead or not?”',
             '“Just tell me whether it will probably be yes or no.”',
-            '“When will you know, so I can tell the team something?”',
+            '“When can I come back to you on it? The team keeps asking.”',
           ],
-          answer: '“When will you know, so I can tell the team something?”',
+          answer: '“When can I come back to you on it? The team keeps asking.”',
           close: '“I understand. I’ll ask again at the next meeting, then.”',
-          why: 'You ask smaller: a moment instead of the answer. “I’ll ask again” is polite, but you still don’t know when, and neither does your team. Pushing gets you a wall.',
+          why: 'You ask smaller: a moment instead of the answer, and she picks it. “I’ll ask again” is polite, but she may still not know by then. Pushing only makes her more careful.',
         },
         {
-          q: 'Answer: “The contract just runs on until the summer.” You asked whether it carries on after the summer. Which sentence takes this in and asks the rest?',
+          q: 'You asked the director whether the extra fitter will be there in March and in May. Answer: “March is sorted.” Which sentence takes this in and asks the rest?',
           hint: 'What did she say, and what didn’t she?',
           options: [
-            '“Until the summer, then. Who decides what comes after?”',
-            '“Great, then I can tell the team the contract carries on.”',
-            '“Shame, so the contract stops in July, then.”',
-            '“Can you at least say whether you are for carrying on?”',
+            '“So March is settled. What is still needed for May?”',
+            '“Great, then I’ll put him down for March and May.”',
+            '“Shame, then we’ll do May without an extra fitter.”',
+            '“Clear. Then I’ll tell the team it’s sorted.”',
           ],
-          answer: '“Until the summer, then. Who decides what comes after?”',
-          why: 'She only said until the summer. Carrying on and stopping she didn’t say: you are filling that in. Her own opinion is yet another question.',
+          answer: '“So March is settled. What is still needed for May?”',
+          why: 'She said nothing about May: no yes and no no. Fill in either one and you promise the team something she didn’t say. And with “clear” you walk off with a half answer.',
         },
         {
           q: 'Put a hard question upwards in the right order.',
@@ -765,16 +778,16 @@ export default {
       ],
       practice: [
         {
-          q: 'The director has picked new rota software. Nobody knows why. You have to show the crew how it works, and you are next to her in the queue. What do you ask?',
-          hint: 'What do you need, and may she know that?',
+          q: 'Your mother-in-law is coming for Christmas dinner. Last year she found the turkey dry. You are doing the shopping tomorrow. What do you ask her?',
+          hint: 'After which sentence does she know what you will do with her answer?',
           options: [
-            '“Was this really the cheapest one there was to be had?”',
-            '“Do you know the crew really won’t be happy with it?”',
-            '“I have to explain it to the crew. What tipped it?”',
-            '“Shall we keep the old rota going next to it for now?”',
+            '“They say turkey is rather expensive this year.”',
+            '“You don’t really like turkey that much either, do you?”',
+            '“I’m doing the shopping tomorrow. What would you like to eat?”',
+            '“I’ll just do turkey again, then you know what you’re getting.”',
           ],
-          answer: '“I have to explain it to the crew. What tipped it?”',
-          why: 'First what you need it for, then one open question. “Cheapest” and “not happy” make her defend herself, and keeping the old rota is a proposal, not a question about her reason.',
+          answer: '“I’m doing the shopping tomorrow. What would you like to eat?”',
+          why: 'First what you need it for, then one question. The price is a hint she has to work out, “you don’t really like it either” is a fake question, and with “turkey again” you have already chosen. If she says “oh, anything”: that is a half answer.',
         },
       ],
       situation: {
