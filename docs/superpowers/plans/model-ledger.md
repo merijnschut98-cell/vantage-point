@@ -1182,3 +1182,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | "Structuren": contract and first topic | opus | - | - | - | pattern for three writers |
 | 2026-12-24 | Long cards: measured, twenty examples shortened | sonnet | - | - | - | 3241 pass; layout around the text is the larger gain |
 | 2026-12-24 | "Structuren" topic story | sonnet | - | - | - | draft; review with the other three |
+| 2026-12-24 | "Structuren" topic explain | sonnet | 54 | 19 min | 252k | draft |
+| 2026-12-24 | "Structuren" topic present | sonnet | - | - | - | draft |
