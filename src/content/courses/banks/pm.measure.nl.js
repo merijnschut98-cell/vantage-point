@@ -226,34 +226,14 @@ export default {
       "why": "De nulmeting is de huidige waarde van de projectmaat, gemeten vóór elke verandering. De streefwaarde is waar de projectopdracht naartoe wil."
     },
     {
-      "id": "b12",
-      "topic": "baseline",
-      "level": 1,
-      "source": {
-        "lesson": "pm.measure.baseline",
-        "quote": "Maak het exact met een operationele definitie: wat telt mee, hoe wordt het gemeten, wanneer en uit welke bron."
-      },
-      "kind": "match",
-      "q": "Koppel elke term aan wat hij betekent.",
-      "pairs": [
-        [
-          "Projectmaat",
-          "De ene maat in het doel van de projectopdracht"
-        ],
-        [
-          "Nulmeting",
-          "De huidige waarde, gemeten vóór elke verandering"
-        ],
-        [
-          "Operationele definitie",
-          "Wat meetelt, hoe, wanneer en uit welke bron"
-        ],
-        [
-          "Meetperiode",
-          "De periode die de normale schommeling laat zien"
-        ]
-      ],
-      "why": "De projectmaat is waar het doel over gaat en de nulmeting is de waarde van vandaag. De definitie maakt het herhaalbaar en de meetperiode maakt het representatief."
+      id: 'b12',
+      topic: 'baseline',
+      level: 1,
+      source: { lesson: 'pm.measure.baseline', quote: 'Maak het exact met een operationele definitie: wat telt mee, hoe wordt het gemeten, wanneer en uit welke bron.' },
+      q: 'Twee planners tellen de orders die vorige maand te laat waren. De ene komt op 42, de andere op 57. Wat ontbreekt er vooral?',
+      options: ['Een langere meetperiode, zodat de verschillen tussen de planners uitmiddelen', 'Een streefwaarde in de projectopdracht, zodat ze weten waar ze op sturen', 'Een afspraak wat als te laat telt, hoe je het meet en uit welke bron', 'De mediaan in plaats van het totaal, omdat die minder last heeft van uitschieters'],
+      answer: 'Een afspraak wat als te laat telt, hoe je het meet en uit welke bron',
+      why: 'Verschillende uitkomsten bij dezelfde orders wijzen op een ontbrekende operationele definitie: wat telt mee, hoe en wanneer meet je, en uit welke bron. Langer meten of anders rekenen helpt niet zolang ze iets anders tellen.',
     },
     {
       "id": "b13",
