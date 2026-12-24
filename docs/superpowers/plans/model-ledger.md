@@ -1224,3 +1224,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | "Onder druk" and "Gesprek" wired in, hidden | opus | 52 | 49 min | 336k | hear first, cut-in, "Dit zat erin"; 3305 pass; final review started |
 | 2026-12-24 | Long cards batch 3 review (Engineering) | sonnet | 30 | 10 min | 216k | 37 of 93 repaired, some said the reverse |
 | 2026-12-24 | Design of the cheat sheet per module (Spiekkaart) | fable | - | - | - | design with checked examples; four choices for Merijn |
+| 2026-12-24 | Long cards batch 2 review (Projecten) | sonnet | - | - | - | 33 of 111 repaired; no numbers lost |
+| 2026-12-24 | Weak wrong options, Engineering and Projecten | sonnet x2 | - | - | - | started |
