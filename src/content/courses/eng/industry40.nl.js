@@ -121,7 +121,7 @@ export default {
           "answer": "Zo’n 87%: het aandeel stops met een reden"
         },
         {
-          "q": "In de data duikt een cyclustijd van −3 seconden op. Welke dimensie controleert een simpele bereikregel hier?",
+          "q": "In de data staat een cyclustijd van −3 seconden. Een simpele regel controleert of een waarde binnen de grenzen ligt. Welke dimensie van datakwaliteit toetst die regel?",
           "options": [
             "Tijdigheid",
             "Uniciteit",
@@ -144,7 +144,7 @@ export default {
           "why": "Een verkeerde stopreden komt door elke formaatregel. Je vindt hem alleen door te vergelijken met wat er gebeurde, bijvoorbeeld door mee te kijken op de lijn."
         },
         {
-          "q": "Het MES toont 9.800 goede stuks voor een order, ERP 9.500. Welke dimensie is als eerste in het geding?",
+          "q": "Het productiesysteem (MES) toont 9.800 goede stuks voor een order, het administratiesysteem (ERP) 9.500. Aan welke dimensie van datakwaliteit twijfel je als eerste?",
           "options": [
             "Consistentie",
             "Uniciteit",
@@ -155,37 +155,37 @@ export default {
           "why": "Hetzelfde feit verschilt tussen twee systemen. Dat kan een fout zijn, of twee verschillende telregels."
         },
         {
-          "q": "Een fabriek gebruikt hetzelfde stoplog voor een pareto-diagram per maand en voor een live scherm bij de lijn. Welke beweringen kloppen? Kies alle juiste.",
+          "q": "Een fabriek gebruikt hetzelfde stoplog voor een pareto-diagram per maand en voor een live scherm bij de lijn. Welke beweringen over de kwaliteit van die data kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Het log kan goed genoeg zijn voor het maanddiagram en te slecht voor het live scherm",
             "Datakwaliteit is hetzelfde, waarvoor je de data ook gebruikt",
-            "De zes dimensies geven je woorden om te benoemen wat tekortschiet",
+            "De zes dimensies van datakwaliteit geven je woorden voor wat tekortschiet",
             "Een goede score op één dimensie bewijst dat de data voor ieder gebruik deugen",
             "Kwaliteit meet je aan de taak die de data moeten doen"
           ],
           "answers": [
             "Het log kan goed genoeg zijn voor het maanddiagram en te slecht voor het live scherm",
-            "De zes dimensies geven je woorden om te benoemen wat tekortschiet",
+            "De zes dimensies van datakwaliteit geven je woorden voor wat tekortschiet",
             "Kwaliteit meet je aan de taak die de data moeten doen"
           ],
           "why": "Kwaliteit is geschiktheid voor het gebruik, dus één log kan slagen voor een maanddiagram en falen voor een live scherm. De zes dimensies benoemen wat precies tekortschiet, en één goede dimensie zegt niets over de andere."
         },
         {
-          "q": "Een collega zegt: “de stopdata zijn slecht”. Wat is de nuttigste vervolgstap?",
+          "q": "Een collega zegt over het log met machinestops: “die data zijn slecht”. Wat is de nuttigste vervolgstap?",
           "options": [
             "De stopdata vervangen door een nieuwe export en doorgaan",
             "De records die vreemd lijken verwijderen en doorgaan als eerst",
-            "Meten welk aandeel records door een regel komt, per dimensie",
+            "Per dimensie meten welk deel van de records een controle doorstaat",
             "Wachten tot de juistheid van de stops één voor één is gecontroleerd"
           ],
-          "answer": "Meten welk aandeel records door een regel komt, per dimensie",
+          "answer": "Per dimensie meten welk deel van de records een controle doorstaat",
           "why": "“Slecht” is een gevoel. Een slagingspercentage per dimensie laat zien om welk probleem het gaat en geeft je iets om te verbeteren; records verwijderen verbergt de oorzaak."
         }
       ],
       "practice": [
         {
-          "q": "Koppel elke dimensie aan de vraag die hij stelt.",
+          "q": "Datakwaliteit kent meerdere dimensies. Welke vraag hoort bij elke?",
           "kind": "match",
           "pairs": [
             [
@@ -366,7 +366,7 @@ export default {
         },
         {
           hint: 'Er komen kale getallen binnen van een machine die je niet kent. Wat wil je geregeld hebben voordat een ander systeem ermee werkt?',
-          "q": "Wat voegt OPC UA toe ten opzichte van een kale lijst waarden?",
+          "q": "Machines kunnen hun data aan andere systemen geven via de standaard OPC UA. Wat voegt die toe vergeleken met een kale lijst waarden?",
           "options": [
             "Een hogere samplesnelheid dan andere industriële protocollen",
             "Een ingebouwde historian die de waarden jarenlang bewaart",
@@ -656,7 +656,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan zijn betekenis.",
+          "q": "Deze termen horen bij een productiesysteem (MES). Wat betekent elke?",
           "kind": "match",
           "pairs": [
             [
@@ -835,14 +835,14 @@ export default {
         },
         {
           hint: 'Hij kijkt naar een cijfer in het rapport en twijfelt. Wat zou hij over de data erachter willen weten?',
-          "q": "Een manager twijfelt of hij een Power BI-rapport kan vertrouwen. Wat laat de scorekaart datakwaliteit hem zien?",
+          "q": "Een manager twijfelt of hij een Power BI-rapport kan vertrouwen. Bij het rapport staat een scorekaart datakwaliteit. Wat ziet hij daarop?",
           "options": [
-            "De slagingspercentages van de regels, bij het rapport",
+            "Welk deel van de records elke controleregel doorstaat",
             "Het aantal supporttickets over het MES deze maand",
             "Een lijst van de Power BI-rapporten en wie ze geopend heeft",
             "Hoe vaak het rapport de afgelopen maand is vernieuwd"
           ],
-          "answer": "De slagingspercentages van de regels, bij het rapport",
+          "answer": "Welk deel van de records elke controleregel doorstaat",
           "why": "Gebruikers zien hoeveel ze een rapport kunnen vertrouwen, en eigenaren zien welke regel aandacht nodig heeft."
         },
         {
@@ -900,13 +900,13 @@ export default {
       ],
       "practice": [
         {
-          "q": "Een rapport toont een getal dat fout lijkt. Zet deze stappen op volgorde, van eerst naar laatst.",
+          "q": "Een rapport toont een getal dat fout lijkt. Zet de stappen om dat te verbeteren in volgorde.",
           "kind": "order",
           "items": [
-            "Het slagingspercentage van een regel op de records meten",
-            "Uitzoeken waarom de foute records ontstaan",
-            "De oorzaak bij de bron oplossen",
-            "Zien dat het slagingspercentage stijgt"
+            "Meten welk deel van de records een controleregel doorstaat",
+            "Uitzoeken hoe de afgekeurde records zo zijn ontstaan",
+            "Die oorzaak wegnemen waar de records worden gemaakt",
+            "Zien dat nu meer records de regel doorstaan"
           ],
           "why": "Je meet eerst, zodat je de omvang van het probleem kent. Dan zoek je de oorzaak, los je hem op waar de records worden gemaakt, en controleer je of het slagingspercentage stijgt."
         }
@@ -1087,7 +1087,7 @@ export default {
         },
         {
           hint: 'Denk aan het dashboard in een auto. Hoe lang kijk je ernaar terwijl je rijdt, en waarom?',
-          "q": "Waar is een dashboard volgens Few vooral voor?",
+          "q": "Stephen Few, een bekende schrijver over dashboardontwerp, zegt waar een dashboard vooral voor dient. Waarvoor?",
           "options": [
             "Data diepgaand verkennen om nieuwe oorzaken van verlies te vinden",
             "Het dagelijkse overleg op de vloer vervangen",
@@ -1309,11 +1309,11 @@ export default {
           "why": "Een meting rekent voor wat je filtert; een berekende kolom ligt per rij vast zodra de data laden."
         },
         {
-          "q": "Een Pro-werkruimte vernieuwt om 06:00. Om 15:00 noemt de productiemanager het rapport “live”. Wat zeg je tegen de manager?",
+          "q": "Een Power BI-rapport wordt elke dag om 06:00 vernieuwd. Om 15:00 noemt de productiemanager het “live”. Wat zeg je tegen hem?",
           "options": [
             "Het is live, want Power BI streamt de data",
-            "Het toont gisteren, want Pro vernieuwt één keer per dag",
-            "Het is live voor de lijnen met een gateway",
+            "Het toont gisteren, want een vernieuwing loopt een dag achter",
+            "Het is live voor de lijnen die rechtstreeks gekoppeld zijn",
             "De stand van 06:00, de laatste vernieuwing"
           ],
           "answer": "De stand van 06:00, de laatste vernieuwing",
@@ -1331,7 +1331,7 @@ export default {
           "why": "Power Query verbindt, schoont op en voegt samen; DAX rekent in het model; de gateway geeft data alleen door."
         },
         {
-          "q": "Welke beweringen beschrijven een goed semantisch model voor een prestatierapport? Kies alle juiste.",
+          "q": "Onder een Power BI-rapport zit een semantisch model: de tabellen, relaties en berekeningen. Welke beweringen beschrijven een goed model voor een prestatierapport? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Een feitentabel met gebeurtenissen zoals stops of geproduceerde stuks",
@@ -1589,14 +1589,14 @@ export default {
           "q": "Welke beweringen over automatische schermen en handgeschreven borden kloppen? Kies alle juiste.",
           "kind": "all",
           "options": [
-            "Een scherm blijft actueel zonder dat iemand schrijft",
+            "Een automatisch scherm werkt zichzelf bij, zonder dat iemand schrijft",
             "Een scherm kan de andon-oproep zelf vervangen",
             "Met de hand schrijven laat het team nadenken over het uur",
             "OEE is een goed getal voor een scherm waarop het team dit uur moet handelen",
             "Veel fabrieken automatiseren de telling en houden de redenen met de hand"
           ],
           "answers": [
-            "Een scherm blijft actueel zonder dat iemand schrijft",
+            "Een automatisch scherm werkt zichzelf bij, zonder dat iemand schrijft",
             "Met de hand schrijven laat het team nadenken over het uur",
             "Veel fabrieken automatiseren de telling en houden de redenen met de hand"
           ],
@@ -2005,7 +2005,7 @@ export default {
           "why": "Een historian is gebouwd om grote hoeveelheden tijdreeksdata uit de besturingslaag op te slaan."
         },
         {
-          "q": "Waarom patcht OT zijn systemen veel minder vaak dan IT?",
+          "q": "Besturingssystemen van machines (OT) krijgen veel minder vaak updates dan kantoorcomputers (IT). Waarom?",
           "options": [
             "OT-systemen zijn van buiten de fabriek niet te hacken",
             "Leveranciers brengen geen beveiligingspatches uit voor OT-systemen",
@@ -2016,14 +2016,14 @@ export default {
           "why": "OT zet beschikbaarheid en veiligheid voorop, dus elke wijziging wordt gepland en getest."
         },
         {
-          "q": "Een dataproject wil signalen direct uit de PLC van een machine lezen. Wie moet er eerst bij?",
+          "q": "Een dataproject wil signalen direct uit de besturing (PLC) van een machine lezen. Wie moet je er als eerste bij halen?",
           "options": [
             "De IT-helpdesk van kantoor, die laptops en e-mail beheert",
-            "De besturingsengineer of OEM, en OT-security",
+            "De besturingsengineer of machinebouwer, en de OT-beveiliging",
             "De key user van het ERP, die de machines in het systeem heeft staan",
             "De leverancier van het dataplatform, want die kent de signalen"
           ],
-          "answer": "De besturingsengineer of OEM, en OT-security",
+          "answer": "De besturingsengineer of machinebouwer, en de OT-beveiliging",
           "why": "Zij zijn eigenaar van de PLC en het netwerk; een onzorgvuldige koppeling kan de PLC belasten of een beveiligingsgat openen."
         },
         {
@@ -2230,7 +2230,7 @@ export default {
         },
         {
           hint: 'Let op de volgorde van de letters. Wat is er bij elk van de twee al met de data gebeurd op het moment van opslaan?',
-          "q": "Wat is het grootste voordeel van ELT boven ETL?",
+          "q": "Data gaan naar een platform via ETL of ELT: ophalen (E), omvormen (T) en laden (L), in de volgorde van de letters. Wat is het grootste voordeel van ELT?",
           "options": [
             "Het heeft geen opslag nodig, want data blijven in de bron",
             "Het slaat minder data op dan ETL, dus het is goedkoper",
@@ -2263,14 +2263,14 @@ export default {
           "why": "Lineage volgt een getal van bron tot scherm, zodat je vindt waar het misging."
         },
         {
-          "q": "Zet de lagen van een dataplatform op volgorde waarin de data erdoorheen gaan.",
+          "q": "Een dataplatform brengt machinedata tot in een rapport. Zet de lagen in de volgorde waarin de data erdoorheen gaan.",
           "kind": "order",
           "items": [
             "Bronnen zoals de PLC, historian, MES en ERP",
-            "Ingestie die de data binnenkopieert",
-            "Opslag",
-            "Transformatie die opschoont en combineert",
-            "Het semantische model dat Power BI leest"
+            "Inname (ingestie) die de data onbewerkt binnenkopieert",
+            "Opslag van die onbewerkte kopie",
+            "Transformatie die de opgeslagen data opschoont en combineert",
+            "Het semantische model dat het opgeschoonde resultaat aan Power BI geeft"
           ],
           "why": "Data beginnen bij de bronnen, worden binnengekopieerd, opgeslagen, opgeschoond en gecombineerd, en pas dan gelezen door het semantische model dat het rapport voedt."
         }
@@ -2444,7 +2444,7 @@ export default {
       "said": "Wat de IT-manager zegt: “Wij draaien de database. Wat een stopreden betekent, beslist productie.”",
       "recall": [
         {
-          "q": "Een datacontract belooft dat de nachtelijke MES-feed op minstens 98% van de nachten om 05:00 binnen is. In 90 nachten was hij 4 keer te laat. Wat zegt dat de rapporteigenaren?",
+          "q": "Een datacontract (afspraak over een dataset) belooft dat de nachtelijke gegevens uit het productiesysteem op minstens 98% van de nachten om 05:00 binnen zijn. In 90 nachten waren ze 4 keer te laat. Wat betekent dat voor de rapporteigenaren?",
           "why": "86 van de 90 nachten op tijd is zo’n 95,6%, onder de beloofde 98%. Het contract bestaat zodat een misser als deze tot actie leidt en zichtbaar is voor de gebruikers.",
           "options": [
             "De belofte houdt, want de meeste nachten waren op tijd",
@@ -2478,14 +2478,14 @@ export default {
           "why": "Het is de opgeschreven specificatie van een koppeling, zodat wijzigingen rapporten niet meer ongemerkt breken."
         },
         {
-          "q": "Stopdata laten zien welke operator elke stop registreerde. Een manager wil operators daarop rangschikken. Wat moet er eerst gebeuren?",
+          "q": "Het stoplog van een fabriek laat zien welke operator elke stop invoerde. Een manager wil operators daarop rangschikken. Wat moet er eerst gebeuren?",
           "options": [
             "Niets; de data staan al in het MES",
             "IT vragen de manager leesrechten op het MES te geven",
             "De ranglijst publiceren om de teams te motiveren",
-            "De AVG checken en de OR erbij halen"
+            "De privacywet en de ondernemingsraad erbij halen"
           ],
-          "answer": "De AVG checken en de OR erbij halen",
+          "answer": "De privacywet en de ondernemingsraad erbij halen",
           "why": "Personeel volgen met persoonsgegevens vraagt een rechtsgrond, en in Nederland de instemming van de ondernemingsraad."
         },
         {
@@ -2519,7 +2519,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke rol of term aan wat hij doet.",
+          "q": "Bij het beheer van data kom je deze rollen en termen tegen. Wat doet elk?",
           "kind": "match",
           "pairs": [
             [
@@ -2752,7 +2752,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan zijn betekenis.",
+          "q": "Bij een project met machinedata hoor je deze termen. Wat betekent elke?",
           "kind": "match",
           "pairs": [
             [
@@ -3414,7 +3414,7 @@ export default {
         },
         {
           hint: 'Vaste regels werken als je goed en fout precies kunt opschrijven. Bij welke taak lukt dat?',
-          "q": "Een fabriek wil een inspectietaak automatiseren. Welke taak past beter bij regelgebaseerde vision dan bij AI?",
+          "q": "Een camera kan producten controleren met vaste regels, of met AI die van voorbeeldbeelden leert. Welke taak past beter bij vaste regels?",
           "options": [
             "Checken of een boringdiameter binnen de tolerantie valt",
             "Onregelmatige krassen vinden op geborsteld staal",
@@ -3437,24 +3437,24 @@ export default {
         },
         {
           hint: 'Je wilt het op de echte lijn proberen, maar vertrouwt het nog niet. Wat vraagt elk van die twee van de opstelling?',
-          "q": "Een leverancier stelt voor het visionsysteem eerst in shadow mode op de lijn te laten draaien. Wat gebeurt er dan met zijn oordelen?",
+          "q": "Een leverancier wil zijn camera-inspectie eerst in “shadow mode” op de lijn laten draaien. Wat gebeurt er dan met de oordelen van het systeem?",
           "options": [
-            "Hij wordt ’s nachts getest, als de lijn langzaam loopt",
-            "Hij beoordeelt echte delen, maar niemand handelt erop",
-            "Hij beoordeelt foto’s van oude delen op een aparte testcomputer",
-            "Hij beoordeelt de delen die keurders al hebben afgekeurd"
+            "Het wordt ’s nachts getest, als de lijn langzaam loopt",
+            "Het beoordeelt echte delen, maar niemand handelt erop",
+            "Het beoordeelt foto’s van oude delen op een aparte testcomputer",
+            "Het beoordeelt de delen die keurders al hebben afgekeurd"
           ],
-          "answer": "Hij beoordeelt echte delen, maar niemand handelt erop",
+          "answer": "Het beoordeelt echte delen, maar niemand handelt erop",
           "why": "In shadow mode vergelijk je het systeem met de bestaande inspectie op echte productie, zonder risico op escapes."
         },
         {
-          "q": "Welke van deze dingen zijn beperkingen van een visionsysteem? Kies alle juiste.",
+          "q": "Een visionsysteem keurt producten met een camera. Welke van deze zijn beperkingen ervan? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Het kan de verborgen zijde van een stuk niet zien",
             "Een beter algoritme maakt onstabiel licht goed",
             "Een gebrek kleiner dan de resolutie kan gemist worden",
-            "Inwendige fouten verschijnen als het algoritme goed genoeg is",
+            "Inwendige fouten worden zichtbaar als het algoritme goed genoeg is",
             "Slecht licht kan een project meer breken dan de software"
           ],
           "answers": [
@@ -3484,7 +3484,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke term aan zijn betekenis.",
+          "q": "Bij inspectie met camera’s hoor je deze termen. Wat betekent elke?",
           "kind": "match",
           "pairs": [
             [
@@ -3702,7 +3702,7 @@ export default {
           "why": "Je vindt logicafouten voordat de echte machine klaar is, en de opstart op locatie gaat sneller."
         },
         {
-          "q": "Welke beweringen over replicaties en het melden van een simulatieresultaat kloppen? Kies alle juiste.",
+          "q": "Je laat een simulatie van een lijn draaien; elke herhaling heet een replicatie. Welke beweringen over herhalen en het melden van het resultaat kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Eén run met toevallige storingen geeft één mogelijke uitkomst",
