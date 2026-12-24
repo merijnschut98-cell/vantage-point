@@ -73,7 +73,7 @@ export default {
       said: 'What a director may say after a meeting: “Nice that I could just ask something.”',
       recall: [
         {
-          q: 'Gijs cuts in: “We haven’t got the people for that second table.” You think today’s team can manage it. Which opening shows you heard him, without saying he is right?',
+          q: 'You propose a second checking table for the returns. Gijs, the team lead, cuts in: “We haven’t got the people for that.” You think today’s team can manage it. Which opening shows you heard him, without saying he is right?',
           hint: 'Which opening names his worry and doesn’t yet say who is right?',
           options: [
             '“Staff, yes. I think it works with the people you have.”',
@@ -307,16 +307,16 @@ export default {
           why: 'A new fact, a question from the director and someone who is angry come first. The busy Tuesday can follow your sentence, and a coffee joke asks for a smile at most.',
         },
         {
-          q: 'Gijs has finished about a printer who is off sick. You were on the second cause: the files arrive late. Which sentence takes the floor back?',
+          q: 'Gijs has finished about the press that leaves smudges. You were on the second cause: the files arrive late. Which sentence takes the floor back?',
           hint: 'What does Gijs hear about his point, and the room about where you are?',
           options: [
             '“As I was in the middle of saying: the files come in late.”',
-            '“Noted, your sick printer. Back to cause two: the files.”',
+            '“Noted, the smudging press. Back to cause two: the files.”',
             '“Are you done? Then I can finally get to the files.”',
             '“Strong point. Maybe we should talk about that first.”',
           ],
-          answer: '“Noted, your sick printer. Back to cause two: the files.”',
-          why: 'His point stays on the table and you are back on yours. “As I was in the middle of saying” sounds like a rap on the knuckles. And suggesting the sick printer comes first gives your whole story away.',
+          answer: '“Noted, the smudging press. Back to cause two: the files.”',
+          why: 'His point stays on the table and you are back on yours. “As I was in the middle of saying” sounds like a rap on the knuckles. And suggesting the press comes first gives your whole story away.',
         },
         {
           q: 'Gijs cuts in for the third time, about the machine again. Carla has just stepped into the corridor to take a call. What is the best thing to say?',
@@ -628,7 +628,7 @@ export default {
             '“It’s a leak, you can see that from the use at night.”',
             '“That it’s rising, we can see. A leak is my suspicion.”',
             '“About the night use I can’t say anything yet, sorry.”',
-            '“It could be the weather or a leak in West, no idea.”',
+            '“Could be the summer, could be a leak, I have no idea.”',
           ],
           answer: '“That it’s rising, we can see. A leak is my suspicion.”',
           why: 'You give what you have and say how sure it is. “It’s a leak” turns your suspicion into a fact. Saying nothing is safe, but then the room starts guessing for itself.',

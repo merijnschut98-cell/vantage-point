@@ -73,7 +73,7 @@ export default {
       said: 'Wat een directeur na een overleg kan zeggen: “Fijn dat ik gewoon even iets kon vragen.”',
       recall: [
         {
-          q: 'Gijs onderbreekt je: “Voor die tweede tafel hebben wij geen mensen.” Jij denkt dat het met de ploeg van nu wel kan. Met welk begin laat je horen dat het aankwam, zonder hem gelijk te geven?',
+          q: 'Je stelt een tweede controletafel voor de retouren voor. Gijs, de ploegleider, valt in: “Daar hebben wij geen mensen voor.” Jij denkt dat het met de ploeg van nu wel kan. Met welk begin laat je horen dat het aankwam, zonder hem gelijk te geven?',
           hint: 'Welk begin noemt zijn zorg, en zegt nog niet wie er gelijk heeft?',
           options: [
             '“De mensen, ja. Volgens mij kan het met wie er nu is.”',
@@ -307,16 +307,16 @@ export default {
           why: 'Een nieuw feit, een vraag van de directeur en iemand die boos is, gaan voor. De drukke dinsdag kan na je zin, en een grapje over de koffie vraagt hooguit een glimlach.',
         },
         {
-          q: 'Gijs is klaar over een zieke drukker. Jij was bij de tweede oorzaak: de bestanden komen laat. Met welke zin neem je het woord terug?',
+          q: 'Gijs is klaar over de pers die vlekken geeft. Jij was bij de tweede oorzaak: de bestanden komen laat. Met welke zin neem je het woord terug?',
           hint: 'Wat hoort Gijs over zijn punt, en wat hoort de rest over waar je bent?',
           options: [
             '“Zoals ik al aan het zeggen was: de bestanden komen laat.”',
-            '“Die zieke drukker noteer ik. Terug naar oorzaak twee: de bestanden.”',
+            '“De pers noteer ik. Terug naar oorzaak twee: de bestanden.”',
             '“Ben je klaar? Dan kan ik nu eindelijk naar de bestanden.”',
             '“Sterk punt. Misschien moeten we daar maar eerst over praten.”',
           ],
-          answer: '“Die zieke drukker noteer ik. Terug naar oorzaak twee: de bestanden.”',
-          why: 'Zijn punt blijft staan en jij bent weer bij het jouwe. “Zoals ik al aan het zeggen was” klinkt als een tik op de vingers. En wie voorstelt eerst over de zieke te praten, geeft het hele verhaal weg.',
+          answer: '“De pers noteer ik. Terug naar oorzaak twee: de bestanden.”',
+          why: 'Zijn punt blijft staan en jij bent weer bij het jouwe. “Zoals ik al aan het zeggen was” klinkt als een tik op de vingers. En wie voorstelt eerst over de pers te praten, geeft het hele verhaal weg.',
         },
         {
           q: 'Gijs onderbreekt je voor de derde keer, weer over de machine. Carla is net de gang op gelopen voor een telefoontje. Wat is het beste?',
@@ -628,7 +628,7 @@ export default {
             '“Het is een lek, dat zie je aan het verbruik ’s nachts.”',
             '“Dat het stijgt, zien we. Een lek is mijn vermoeden.”',
             '“Daar kan ik op dit moment nog niets over zeggen.”',
-            '“Het kan het weer zijn of een lek in West, geen idee.”',
+            '“Dat kan aan de zomer of aan een lek liggen, geen idee.”',
           ],
           answer: '“Dat het stijgt, zien we. Een lek is mijn vermoeden.”',
           why: 'Zo geef je wat je hebt en zegt je erbij hoe zeker het is. “Het is een lek” maakt van je vermoeden een feit. Niets zeggen is veilig, maar dan gaat de zaal zelf raden.',
