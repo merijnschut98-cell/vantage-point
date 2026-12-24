@@ -2,7 +2,7 @@
 
 ## What really happens
 
-- A laundry for care homes; a sixteen week project raised on-time departure of trolleys from 84 to 94 percent. The assignment ends Friday; no budget after it; the consultant starts elsewhere on Monday.
+- A laundry for care homes; a sixteen week project raised on-time departure of trolleys from 84 to 94 percent; the target was 92. The assignment ends Friday; no budget after it; the consultant starts elsewhere on Monday.
 - Marieke, the process owner, is not ready for three reasons: she never chaired the weekly review (the consultant always did); the Excel planning sheet can only be changed by the consultant; she still works two days a week as a shift leader and Thomas has forgotten.
 - A new nursing home starts in three weeks and has to go into the sheet.
 - Eight weeks later, after any aftercare has ended, on-time departure is 88 percent two weeks in a row. The causes: a new driver and two cancelled reviews.
@@ -21,6 +21,7 @@
 
 | Flag | Set by | Used |
 |---|---|---|
+| nazorg | s3 a (best) | line at s5 only, no ending |
 | bellen | s1 c (risky) | line at s2 and s5, ending |
 | klaar | s3 d (harm) | ending |
 | map | s3 c (risky) | ending |
@@ -32,6 +33,7 @@
 | Option | Writer | Against |
 |---|---|---|
 | s1 d go to Thomas today | ok | "Best: the sponsor first." Kept ok: nothing concrete to ask yet. |
+| s2 b has she chaired it | ok | "Best: doing is the proof." The opening says you chaired it, so it is half answered; her time is not. |
 | s3 b two more weeks | ok | "Best: never leave an owner who is not ready." Named as a split. |
 | s3 a close with aftercare | best | "Risky: she cannot do it yet." The aftercare and her freed time are what make it best; without them it would be risky. |
 | s4 c simple list | ok | Could be best if the sheet is beyond the team; rebuilding on Thursday is the doubt. |

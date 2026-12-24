@@ -33,6 +33,7 @@
 |---|---|---|
 | s1 b let them try the filter | ok | "Best: keep them in, it is cheap." Kept ok: no prediction, the figures left lying. |
 | s1 c show the Monday figures | risky | "Best: facts first." Kept risky: it sets his observation aside untested. |
+| s2 a which hour | ok | "Best: it separates the ideas." It does not: water that stood all weekend also gives a bad start. Best are the two questions that could each sink one idea (water, bath log). |
 | s3 a bath in the trial, air on a rag | best | Named as a split against s3 b, the team's idea first. |
 | s3 b filter first with a prediction | ok | "Best in a team that has been ignored for years." Named as a split. |
 | s3 c both at once | risky | "Fine if all that counts is this month." The result cannot be read. |
