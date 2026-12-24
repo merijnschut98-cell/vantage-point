@@ -1239,7 +1239,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 @keyframes deck-wobble { 0%, 100% { transform: none; } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
 @keyframes deck-sheet-up { from { transform: translateY(calc(100% + 120px)); } to { transform: translateY(0); } }
 @keyframes deck-card-off { from { transform: var(--from, none); opacity: 1; } 65% { opacity: 1; } }
-@keyframes deck-card-rise { from { transform: translateY(12px) scale(var(--wait, .93)); } to { transform: none; } }
+@keyframes deck-card-rise { from { transform: translateY(18px) scale(var(--wait, .9)); } to { transform: none; } }
 @keyframes deck-draw { from { stroke-dashoffset: var(--draw-from, 100); } }
 @keyframes deck-ring-fill { from { stroke-dashoffset: 100; } }
 @keyframes deck-beat { from { transform: scale(1); opacity: .6; } }
@@ -1250,8 +1250,8 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .ok-glow { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--card)); transition: background 260ms cubic-bezier(.2,.8,.2,1), border-color 260ms cubic-bezier(.2,.8,.2,1); }
 .sheet { transform: translateY(calc(100% + 120px)); transition: transform 450ms cubic-bezier(.2,.8,.2,1); }
 .sheet.up { transform: translateY(0); }
-.card-off { transform: translateX(-125%) rotate(-8deg); opacity: 0; animation: deck-card-off 600ms cubic-bezier(.4,.1,.3,1); }
-.card-rise { animation: deck-card-rise 600ms cubic-bezier(.4,.1,.3,1); }
+.card-off { transform: translateX(-125%) rotate(-11deg); opacity: 0; animation: deck-card-off 750ms cubic-bezier(.4,.1,.3,1); }
+.card-rise { animation: deck-card-rise 750ms cubic-bezier(.4,.1,.3,1); }
 .draw { stroke-dashoffset: 0; animation: deck-draw 1200ms cubic-bezier(.2,.8,.2,1); }
 .pulse2 { transform: scale(1.5); opacity: 0; transform-box: fill-box; transform-origin: center; animation: deck-beat 1200ms cubic-bezier(.2,.8,.2,1) 2; }
 .flame { display: inline-flex; align-items: center; gap: 4px; transform-origin: center; }
@@ -1302,17 +1302,17 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .fc { perspective: 1200px; display: flex; flex-direction: column; }
 .fc-buzz { animation: deck-buzz 260ms cubic-bezier(.2,.8,.2,1); }
 .fc-face { display: flex; flex-direction: column; gap: 8px; transform-origin: 50% 50%; }
-.fc-face.fc-out { transform: rotateY(90deg); animation: deck-fc-out 300ms cubic-bezier(.5,0,.9,.6); }
-.fc-face.fc-in { animation: deck-fc-in 300ms cubic-bezier(.1,.4,.4,1); }
+.fc-face.fc-out { transform: rotateY(90deg); animation: deck-fc-out 360ms cubic-bezier(.5,0,.9,.6); }
+.fc-face.fc-in { animation: deck-fc-in 360ms cubic-bezier(.1,.4,.4,1); }
 /* The near edge of a turning card grows with its width: a wide card gets more depth, or its corners fall outside the reel. */
 .reel-x { --card-depth: 1800px; }
 @media (min-width: 480px) { .reel-x { --card-depth: 5000px; } }
 /* In the deck the whole card turns, frame and all (flipTo marks it); its face lies still on it. The card under it would
    give away the next question while the top one stands on its side, so it waits out of sight. */
 @keyframes deck-turn-out { from { transform: perspective(var(--card-depth)) rotateY(0); } }
-@keyframes deck-turn-in { from { transform: perspective(var(--card-depth)) scale(.9) rotateY(-90deg); } to { transform: perspective(var(--card-depth)) rotateY(0); } }
-.reel-x .reel-card.card-turn-out { transform: perspective(var(--card-depth)) scale(.9) rotateY(90deg); transition: none; animation: deck-turn-out 300ms cubic-bezier(.5,0,.9,.6); }
-.reel-x .reel-card.card-turn-in { animation: deck-turn-in 300ms cubic-bezier(.1,.4,.4,1); }
+@keyframes deck-turn-in { from { transform: perspective(var(--card-depth)) scale(.86) rotateY(-90deg); } to { transform: perspective(var(--card-depth)) rotateY(0); } }
+.reel-x .reel-card.card-turn-out { transform: perspective(var(--card-depth)) scale(.86) rotateY(90deg); transition: none; animation: deck-turn-out 360ms cubic-bezier(.5,0,.9,.6); }
+.reel-x .reel-card.card-turn-in { animation: deck-turn-in 360ms cubic-bezier(.1,.4,.4,1); }
 .reel-x .reel-card.card-turn-out .fc-face, .reel-x .reel-card.card-turn-in .fc-face { transform: none; animation: none; }
 .reel-x .card-copy * { animation: none; } /* a copy that slides off (slideOff) plays nothing again */
 .reel-x .reel-card.card-copy { animation-timing-function: cubic-bezier(.25,.4,.3,1); } /* on from the finger, like .deck-flung */
@@ -1415,7 +1415,7 @@ button.trail-stop { cursor: pointer; }
    The top card is swiped sideways; while the finger drags it follows (inline transform, .deck-drag), on release it
    springs back on the transition or flies off from where it was let go (.deck-flung). Every class rests at its end
    state and the keyframes only run from the start, so reduced motion shows the end at once. */
-@keyframes deck-pg-back { from { transform: var(--from, translateX(-125%) rotate(-8deg)); } }
+@keyframes deck-pg-back { from { transform: var(--from, translateX(-125%) rotate(-11deg)); } }
 @keyframes deck-pg-lift { from, to { box-shadow: var(--shadow-lift); } }
 @keyframes deck-pg-grow { from { transform: scaleX(var(--grow-from, 0)); } }
 .reel-x { touch-action: pan-y; }
@@ -1429,16 +1429,16 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .reel-x .deck-sheet { position: absolute; inset: 12px 8px; border-radius: var(--radius-lg); border: 1px solid var(--hairline); background: var(--card); transform: rotate(3deg); z-index: 0; }
 .reel-x .reel-card { position: absolute; inset: 12px 8px; height: auto; border-radius: var(--radius-lg); touch-action: pan-y; transition: transform 260ms cubic-bezier(.2,.8,.2,1); }
 .reel-x .reel-card.deck-later, .reel-x .reel-card.deck-gone { visibility: hidden; }
-.reel-x .reel-card.deck-under, .reel-x .reel-card.deck-later { transform: translateY(12px) scale(var(--wait, .93)); } /* it waits a little lower and smaller, and comes up when the top card leaves */
-.reel-x .reel-card.deck-under { z-index: 1; transition-duration: 600ms; }
+.reel-x .reel-card.deck-under, .reel-x .reel-card.deck-later { transform: translateY(18px) scale(var(--wait, .9)); } /* it waits a little lower and smaller, and comes up when the top card leaves */
+.reel-x .reel-card.deck-under { z-index: 1; transition-duration: 750ms; }
 .reel-x .reel-card.deck-top { z-index: 2; }
 .reel-x .reel-card.card-off { z-index: 3; pointer-events: none; }
 .reel-x .reel-card.deck-drag { transition: none; }
 /* a card that moves lies loose: a soft shadow lifts it off the stack. The shadow itself does not change while the card moves: that would
    paint the card anew at every frame. */
 .reel-x .reel-card.deck-drag, .reel-x .reel-card.card-off, .reel-x .reel-card.card-turn-out, .reel-x .reel-card.card-turn-in { box-shadow: var(--shadow-lift); }
-.reel-x .reel-card.card-off.deck-flung { animation: none; transition: transform 600ms cubic-bezier(.25,.4,.3,1), opacity 200ms linear 400ms; }
-.reel-x .reel-card.deck-back { animation: deck-pg-back 600ms cubic-bezier(.25,.4,.3,1), deck-pg-lift 600ms; }
+.reel-x .reel-card.card-off.deck-flung { animation: none; transition: transform 750ms cubic-bezier(.25,.4,.3,1), opacity 220ms linear 530ms; }
+.reel-x .reel-card.deck-back { animation: deck-pg-back 750ms cubic-bezier(.25,.4,.3,1), deck-pg-lift 750ms; }
 /* the done card is a card in the stack too: the sheet must not show through it */
 .reel-x .reel-card.reel-done { background: var(--card); border: 1px solid var(--hairline); padding: 16px 16px 0; }
 /* A film card stays a card of the stack (a phone takes a film card's frame away on the canvas) and is as wide as the

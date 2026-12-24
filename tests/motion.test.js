@@ -116,5 +116,5 @@ test('a swiped card is seen going: it stays solid for most of its way, and the n
   assert.match(css, /@keyframes deck-card-off \{[^\n]*65% \{ opacity: 1; \}/);
   assert.doesNotMatch(css.match(/@keyframes deck-card-rise [^\n]*/)[0], /opacity/);
   assert.doesNotMatch(css.match(/@keyframes deck-pg-back [^\n]*/)[0], /opacity/);
-  assert.match(css, /\.deck-flung \{[^}]*opacity 200ms linear 400ms/);
+  assert.match(css, /\.deck-flung \{[^}]*opacity 220ms linear 530ms/);
 });
