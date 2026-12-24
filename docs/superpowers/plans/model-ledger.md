@@ -1185,3 +1185,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | "Structuren" topic explain | sonnet | 54 | 19 min | 252k | draft |
 | 2026-12-24 | "Structuren" topic present | sonnet | - | - | - | draft |
 | 2026-12-24 | Long cards review | sonnet | - | - | - | 18 of 20 repaired; all twenty need a second card |
+| 2026-12-24 | World opening review | opus | 55 | 63 min | 314k | ready for Merijn's yes; three important findings fixed |
+| 2026-12-24 | "Structuren" review of sixteen lessons | opus | 39 | 10 min | 354k | good after repairs; questions easy: sharpened after |
