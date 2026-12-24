@@ -901,7 +901,6 @@ details.finder summary::-webkit-details-marker { display: none; }
 p.lesson-grown { margin: 8px 0 0; }
 /* Topic modules: one row per topic, four level chips. State is an icon plus a
    tint, never colour alone; the suggested chip gets a ring, not a fill. */
-.module > .module-continue { margin-left: 20px; }
 .topics { display: flex; flex-direction: column; gap: 12px; margin: 8px 0 8px; }
 .topic-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .topic-title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--text-base); color: var(--heading); }
