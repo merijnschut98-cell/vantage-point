@@ -8,10 +8,10 @@ export default {
       title: 'Turning, milling, drilling, grinding',
       pre: [
         {
-          lintOk: 'A surface grinder is one of the four machines of the lesson; the why says what it makes instead.', q: 'You need a round steel shaft with two shoulders (places where the diameter steps up or down) and a groove around it. Which machine makes it?',
-          options: ['A milling machine', 'A drill press', 'A lathe', 'A surface grinder'],
+          lintOk: 'A grinder for round parts is a real rival for a shaft; the question starts from a rough bar and the why says what the grinder is for.', q: 'You need a round steel shaft with two shoulders (places where the diameter steps up or down) and a groove around it. Which machine makes it from a rough bar?',
+          options: ['A milling machine', 'A drill press', 'A lathe', 'A cylindrical grinder'],
           answer: 'A lathe',
-          why: 'Round parts come from turning on a lathe: the part spins and a fixed cutting tool shapes it. A milling machine spins the tool instead, a drill press only makes holes, and a surface grinder makes flat faces very accurately.',
+          why: 'Round parts come from turning on a lathe: the part spins and a fixed cutting tool shapes it. A milling machine spins the tool instead, a drill press only makes holes, and a cylindrical grinder only takes the last bit off a shaft that is already round.',
         },
       ],
       parts: [
@@ -1159,10 +1159,10 @@ export default {
           why: 'Two rotary axes set the angle, three linear axes mill. The rotary axes stay locked while milling.',
         },
         {
-          lintOk: 'A flat plate is one of the four parts the shop looks at, and a believable "simple but large" candidate for the new machine.', q: 'A shop with a five-axis machine looks at four parts. Which part really needs simultaneous five-axis milling?',
-          options: ['The blades of a pump impeller', 'A rectangular block with four holes', 'A flat plate', 'A shaft with a keyway'],
+          lintOk: 'A shaft with a keyway is the one plain part beside two real 3+2 candidates.', q: 'A shop with a five-axis machine looks at four parts. Which part really needs simultaneous five-axis milling?',
+          options: ['The blades of a pump impeller', 'A block with angled holes on five sides', 'A part with a flat, sloping wall', 'A shaft with a keyway'],
           answer: 'The blades of a pump impeller',
-          why: 'Curved free-form shapes need a cutter that keeps changing its angle; a block is fine with 3+2.',
+          why: 'Curved free-form shapes need a cutter that keeps changing its angle. Angled holes and a flat, sloping wall each have one fixed angle, so they are fine with 3+2.',
         },
         {
           q: 'Why do dimensions between two sides get more accurate when the part stays in one setup?',
@@ -1630,7 +1630,7 @@ export default {
           q: 'A hole must be 40 × D deep and very straight. What do you think of?',
           options: ['A much longer twist drill without pecking', 'A gun drill with high-pressure coolant', 'A carbide twist drill with extra feed', 'Pre-drilling, then boring with a long bar'],
           answer: 'A gun drill with high-pressure coolant',
-          why: '40 × D is beyond what most twist drills reach; a gun drill is made for very deep, straight holes.',
+          why: '40 × D is beyond what most twist drills reach; a gun drill is made for very deep, straight holes. A boring bar of that length bends and vibrates.',
         },
         {
           q: 'A customer orders a small series with the same deep hole, on a machine without through-spindle coolant. What is usually the smartest move?',
@@ -1794,9 +1794,9 @@ export default {
         },
         {
           q: 'A hole sits just outside the position tolerance. Which question gives the manager the most?',
-          options: ['Who last sharpened the drill for this hole, and on which machine?', 'Why is the position tolerance not simply much bigger?', 'What does a new CMM with a better probe cost?', 'How much tolerance do we use, and does heat move the holes?'],
+          options: ['Who last sharpened the drill for this hole, and on which machine?', 'Can engineering widen this position tolerance to what we can hold?', 'Should we measure more holes per order on the CMM from now on?', 'How much tolerance do we use, and does heat move the holes?'],
           answer: 'How much tolerance do we use, and does heat move the holes?',
-          why: 'That question points to the room in the process and to heat as a cause. The other questions look for someone to blame or for another tolerance, but do not tackle the cause.',
+          why: 'That question points to the room in the process and to heat as a cause. The other questions look for someone to blame, a wider tolerance or more checking, but do not tackle the cause.',
         },
         {
           q: 'A new supplier sends CMM reports in which every hole is exactly half of what your own measurement gives. What is the most likely explanation?',
@@ -2741,9 +2741,9 @@ export default {
         },
         {
           q: 'Which signs point to a worn tool?',
-          options: ['Spindle load rising and sizes drifting', 'Spindle load dropping at the same cut and speed', 'A quieter cut', 'Shinier chips'],
+          options: ['Spindle load rising and sizes drifting', 'Spindle load dropping at the same cut and speed', 'A longer cycle time with the same program', 'Chips that become shinier'],
           answer: 'Spindle load rising and sizes drifting',
-          why: 'A dull edge needs more force and cuts slightly differently as it wears.',
+          why: 'A dull edge needs more force and cuts slightly differently as it wears. The cycle time does not change: the feed is fixed in the program.',
         },
         {
           q: 'Why do shops preset tools, measuring them outside the machine?',
@@ -2811,7 +2811,7 @@ export default {
       pre: [
         {
           lintOk: '"Down by 25 %, in step" is the linear intuition that the Taylor lesson is meant to correct.', q: 'A shop raises the cutting speed by 25 %. What happens to the tool life of a carbide insert, roughly?',
-          options: ['It drops in step, by about 25 %', 'It stays the same', 'It drops by more than half', 'It rises'],
+          options: ['It drops in step, by about 25 %', 'It drops a little, by about 10 %', 'It drops by more than half', 'It rises along with the speed'],
           answer: 'It drops by more than half',
           why: 'With a typical Taylor exponent of 0.25: tool life × 0.8⁴ = 0.41, so about 59 % shorter.',
         },
@@ -3718,9 +3718,9 @@ export default {
         },
         {
           q: 'Cpk falls from 1.6 in the morning to 1.0 in the afternoon, while the spread stays the same. What changed?',
-          options: ['The measuring system', 'The process average drifted, from heat or wear', 'The tolerance on the drawing', 'The operator, after the change of shift'],
+          options: ['The measuring system', 'The process average drifted, from heat or wear', 'The tolerance on the drawing', 'The parts have started to vary more among themselves'],
           answer: 'The process average drifted, from heat or wear',
-          why: 'Same spread, lower Cpk: the average has moved towards a limit.',
+          why: 'Same spread, lower Cpk: the average has moved towards a limit. If the parts varied more among themselves, the spread would have grown.',
         },
         {
           q: 'A machining centre has a probe and runs a closed loop. What does in-machine probing do there?',

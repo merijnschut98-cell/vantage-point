@@ -8,10 +8,10 @@ export default {
       title: 'Draaien, frezen, boren, slijpen',
       pre: [
         {
-          q: 'Je hebt een ronde stalen as nodig met twee kragen (plekken waar de diameter een stap omhoog of omlaag maakt) en een groef rondom. Welke machine maakt die?',
-          options: ['Een freesmachine', 'Een kolomboormachine', 'Een draaibank', 'Een vlakslijpmachine'],
+          q: 'Je hebt een ronde stalen as nodig met twee kragen (plekken waar de diameter een stap omhoog of omlaag maakt) en een groef rondom. Welke machine maakt die uit een ruwe staaf?',
+          options: ['Een freesmachine', 'Een kolomboormachine', 'Een draaibank', 'Een rondslijpmachine'],
           answer: 'Een draaibank',
-          why: 'Ronde delen komen van draaien op een draaibank: het werkstuk draait en een stilstaande beitel geeft het vorm. Een freesmachine laat juist het gereedschap draaien, een kolomboormachine maakt alleen gaten, en een vlakslijpmachine maakt vlakke kanten heel nauwkeurig.',
+          why: 'Ronde delen komen van draaien op een draaibank: het werkstuk draait en een stilstaande beitel geeft het vorm. Een freesmachine laat juist het gereedschap draaien, een kolomboormachine maakt alleen gaten, en een rondslijpmachine haalt alleen het laatste beetje van een as die al rond is.',
         },
       ],
       parts: [
@@ -1160,9 +1160,9 @@ export default {
         },
         {
           q: 'Een werkplaats met een vijfassige machine bekijkt vier werkstukken. Voor welk werkstuk heb je echt simultaan vijfassig frezen nodig?',
-          options: ['De schoepen van een pompwaaier', 'Een rechthoekig blok met vier gaten', 'Een vlakke plaat', 'Een as met een spiebaan'],
+          options: ['De schoepen van een pompwaaier', 'Een blok met schuine gaten aan vijf kanten', 'Een deel met een vlakke, schuine wand', 'Een as met een spiebaan'],
           answer: 'De schoepen van een pompwaaier',
-          why: 'Gekromde vrije vormen vragen een frees die steeds van hoek verandert; een blok kan prima met 3+2.',
+          why: 'Gekromde vrije vormen vragen een frees die steeds van hoek verandert. Schuine gaten en een vlakke, schuine wand hebben elk één vaste hoek, dus die kunnen prima met 3+2.',
         },
         {
           q: 'Waarom worden maten tussen twee kanten nauwkeuriger als het werkstuk in één opspanning blijft?',
@@ -1630,7 +1630,7 @@ export default {
           q: 'Een gat moet 40 × D diep en heel recht worden. Waar denk je aan?',
           options: ['Een langere spiraalboor zonder pikken', 'Een kanonboor met hogedrukkoeling', 'Een hardmetalen spiraalboor met extra voeding', 'Voorboren en kotteren met een lange staaf'],
           answer: 'Een kanonboor met hogedrukkoeling',
-          why: '40 × D is voorbij wat de meeste spiraalboren halen; een kanonboor is gemaakt voor heel diepe, rechte gaten.',
+          why: '40 × D is voorbij wat de meeste spiraalboren halen; een kanonboor is gemaakt voor heel diepe, rechte gaten. Een kotterstaaf van die lengte buigt en trilt.',
         },
         {
           q: 'Een klant bestelt een kleine serie met hetzelfde diepe gat, op een machine zonder koeling door de spil. Wat is meestal het slimste?',
@@ -1792,11 +1792,10 @@ export default {
           answer: 'Fout: als diameter is dat 0,14, meer dan 0,1',
           why: 'De positie is 2 × de afstand: 2 × 0,07 = 0,14, buiten Ø0,1.',
         },
-        {
-          lintOk: 'Blaming the measurement and buying a better CMM is a real manager reflex; the why answers it.', q: 'Een gat zit net buiten de positietolerantie. Welke vraag levert de manager het meeste op?',
-          options: ['Wie heeft de boor van dit gat het laatst geslepen, en op welke machine?', 'Waarom is de positietolerantie niet gewoon veel groter gemaakt?', 'Wat kost een nieuwe CMM met een betere taster?', 'Hoeveel tolerantie gebruiken we, en schuiven de gaten door warmte?'],
+        { q: 'Een gat zit net buiten de positietolerantie. Welke vraag levert de manager het meeste op?',
+          options: ['Wie heeft de boor van dit gat het laatst geslepen, en op welke machine?', 'Kan engineering deze positietolerantie verruimen tot wat wij halen?', 'Moeten we voortaan meer gaten per order op de CMM nameten?', 'Hoeveel tolerantie gebruiken we, en schuiven de gaten door warmte?'],
           answer: 'Hoeveel tolerantie gebruiken we, en schuiven de gaten door warmte?',
-          why: 'Die vraag wijst naar de ruimte in het proces en naar warmte als oorzaak. De andere vragen zoeken een schuldige of een andere tolerantie, maar lossen de oorzaak niet op.',
+          why: 'Die vraag wijst naar de ruimte in het proces en naar warmte als oorzaak. De andere vragen zoeken een schuldige, een ruimere tolerantie of meer controle, maar lossen de oorzaak niet op.',
         },
         {
           q: 'Een nieuwe leverancier levert CMM-rapporten waarin elk gat precies de helft is van wat jouw eigen meting geeft. Wat is de waarschijnlijkste verklaring?',
@@ -2740,10 +2739,10 @@ export default {
           why: 'De besturing telt snijminuten of stuks mee. Op de grens grijpt hij in, zodat er geen afkeur of breuk van komt.',
         },
         {
-          q: 'Welke signalen wijzen op versleten gereedschap?',
-          options: ['Stijgende spilbelasting en verlopende maten', 'Een lagere spilbelasting bij dezelfde snede', 'Een stillere snede', 'Glanzender spanen'],
+          lintOk: 'A worn tool taken for a slower cycle is a real mix-up; the why says that the feed is fixed in the program.', q: 'Welke signalen wijzen op versleten gereedschap?',
+          options: ['Stijgende spilbelasting en verlopende maten', 'Een lagere spilbelasting bij dezelfde snede', 'Een langere cyclustijd bij hetzelfde programma', 'Spanen die glanzender worden'],
           answer: 'Stijgende spilbelasting en verlopende maten',
-          why: 'Een botte snijkant heeft meer kracht nodig en snijdt iets anders naarmate hij slijt.',
+          why: 'Een botte snijkant heeft meer kracht nodig en snijdt iets anders naarmate hij slijt. De cyclustijd verandert niet: de voeding staat vast in het programma.',
         },
         {
           q: 'Waarom stellen bedrijven gereedschap voor, dus meten ze het buiten de machine?',
@@ -2811,7 +2810,7 @@ export default {
       pre: [
         {
           lintOk: '"Down by 25 %, in step" is the linear intuition that the Taylor lesson is meant to correct.', q: 'Een bedrijf zet de snijsnelheid 25 % hoger. Wat gebeurt er ongeveer met de standtijd van een hardmetalen wisselplaat?',
-          options: ['Die daalt zo’n 25 %, evenredig', 'Die blijft gelijk', 'Die daalt meer dan de helft', 'Die stijgt'],
+          options: ['Die daalt zo’n 25 %, evenredig', 'Die daalt een beetje, zo’n 10 %', 'Die daalt meer dan de helft', 'Die stijgt met de snelheid mee'],
           answer: 'Die daalt meer dan de helft',
           why: 'Met een gangbare Taylor-exponent van 0,25: standtijd × 0,8⁴ = 0,41, dus zo’n 59 % korter.',
         },
@@ -3716,11 +3715,10 @@ export default {
           answer: 'Het gemiddelde ligt minstens vier standaardafwijkingen van een grens',
           why: 'Cpk 1,33 is de afstand tot de dichtstbijzijnde grens gedeeld door drie standaardafwijkingen. Dus de afstand is vier standaardafwijkingen.',
         },
-        {
-          lintOk: 'Suspecting the operator of the afternoon shift is the usual first reaction to a drop in the afternoon.', q: 'De Cpk zakt van 1,6 ’s ochtends naar 1,0 ’s middags, terwijl de spreiding gelijk blijft. Wat is er veranderd?',
-          options: ['Het meetsysteem', 'Het gemiddelde is verschoven, door warmte of slijtage', 'De tolerantie op de tekening', 'De operator, na de wissel van de ploeg'],
+        { q: 'De Cpk zakt van 1,6 ’s ochtends naar 1,0 ’s middags, terwijl de spreiding gelijk blijft. Wat is er veranderd?',
+          options: ['Het meetsysteem', 'Het gemiddelde is verschoven, door warmte of slijtage', 'De tolerantie op de tekening', 'De stukken zijn onderling meer gaan verschillen'],
           answer: 'Het gemiddelde is verschoven, door warmte of slijtage',
-          why: 'Zelfde spreiding, lagere Cpk: het gemiddelde is naar een grens geschoven.',
+          why: 'Zelfde spreiding, lagere Cpk: het gemiddelde is naar een grens geschoven. Als de stukken onderling meer verschilden, was de spreiding juist gegroeid.',
         },
         {
           q: 'Een bewerkingscentrum heeft een taster en werkt met een gesloten lus. Wat doet het meten in de machine daarbij?',
