@@ -3183,7 +3183,7 @@ export default {
      "hint": "What does he need in order to say yes or no in a moment?",
      "options": [
       "You go on to your solution and explain it step by step",
-      "You first give the figure that took longest to work out",
+      "You first give the figure behind your idea that took longest",
       "You say what he will notice and then what you ask of him",
       "You ask whether he would rather carry on some other time"
      ],
