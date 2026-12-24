@@ -35,6 +35,17 @@ export function splitBlock(text, maxWords = 90) {
   return [...splitBlock(cut.left, maxWords), ...splitBlock(cut.right, maxWords)];
 }
 
+// The most words of one example card (scripts/cardwords.mjs and the validator read it).
+export const EXAMPLE_WORDS = 120;
+
+// A long example is two cards: `split` holds the first words of the second. The text stays one string, so
+// everything else reads it whole. Without a split that stands in the text, the whole text is the one piece.
+export function splitExample(ex) {
+  const text = String((ex && ex.text) || '');
+  const at = ex && typeof ex.split === 'string' && ex.split ? text.indexOf(ex.split) : -1;
+  return at > 0 ? [text.slice(0, at).trimEnd(), text.slice(at)] : [text];
+}
+
 // The cards of a lesson. Card = { kind, part, k?, g?, text?, piece?, pieces?, faded? }.
 // Lessons without parts have no reel: they get the pre card (if any), one teach card per block and the done card.
 export function reelCards(lesson, { filmMain = false } = {}) {
@@ -54,7 +65,13 @@ export function reelCards(lesson, { filmMain = false } = {}) {
       });
       if (part.voice) cards.push({ kind: 'voice', part: i });
       if (part.drill) cards.push({ kind: 'drill', part: i });
-      if (part.example) cards.push({ kind: 'example', part: i, faded: part.example.kind === 'faded' });
+      if (part.example) {
+        const faded = part.example.kind === 'faded';
+        const halves = splitExample(part.example);
+        // of a split faded example the first card only reads; the second asks
+        if (halves.length > 1) halves.forEach((text, piece) => cards.push({ kind: 'example', part: i, faded: faded && piece === 1, text, piece, pieces: 2 }));
+        else cards.push({ kind: 'example', part: i, faded });
+      }
     }
     cards.push({ kind: 'quiz', part: i });
   });

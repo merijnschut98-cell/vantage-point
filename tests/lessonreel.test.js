@@ -1143,3 +1143,33 @@ test('deck: a swipe that starts on the header turns the card, once; leaving the 
   touch(root, 300, 200, title);
   assert.equal(root.querySelector('.reel'), null);
 });
+
+// ---- A long example on two cards (split:) ----
+const splitMod = (extra = {}) => normaliseModule(sampleModule('nl', (l) => {
+  l.parts[3].example = { kind: 'worked', text: 'Een gezin kookt om zes uur. Dan piekt het net.', split: 'Dan piekt', ...extra };
+}));
+test('split example: two cards in a row, then the question; the first holds only its half', async () => {
+  const root = await open(fakeApp(withParts(done('push', 'kwh', 'phases')), splitMod()).app);
+  const first = cur(root);
+  const i = at(root);
+  assert.equal(first.querySelector('.teach-text').textContent, 'Een gezin kookt om zes uur.');
+  assert.ok(!first.textContent.includes(lessonNl.said));
+  key('PageDown');
+  assert.equal(at(root), i + 1);
+  assert.equal(cur(root).querySelector('.teach-text').textContent, 'Dan piekt het net.');
+  assert.ok(cur(root).textContent.includes(lessonNl.said), 'the second closes the lesson');
+  key('PageDown');
+  assert.ok(cur(root).querySelector('.fc-front .quiz-q'));
+});
+test('split faded example: the first card turns freely, the second asks and locks', async () => {
+  const root = await open(fakeApp(withParts(done('push', 'kwh', 'phases')), splitMod({ kind: 'faded', ask: 'Wat vraag je?', reveal: 'Vraag naar de piek.' })).app);
+  const i = at(root);
+  assert.equal(cur(root).querySelector('textarea'), null);
+  key('PageDown');
+  assert.equal(at(root), i + 1);
+  assert.ok(cur(root).querySelector('textarea.fc-grow'));
+  key('PageDown');
+  assert.equal(at(root), i + 1, 'locked');
+  still(() => cur(root).querySelector('.fc-turn').click());
+  assert.ok(cur(root).querySelector('.fc-open-back').textContent.includes('Vraag naar de piek.'));
+});
