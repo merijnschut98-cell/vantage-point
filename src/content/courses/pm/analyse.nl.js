@@ -645,7 +645,7 @@ export default {
               "Een eis waar de nieuwe oplossing niet aan voldoet zoals geleverd"
             ]
           ],
-          "why": "Een risico is iets wat kan misgaan en een afhankelijkheid is iets wat eerst klaar moet zijn. Fit-gap is de vergelijking, en een gat is de eis die daarbij niet past."
+          "why": "Een risico gebeurt misschien, een afhankelijkheid staat vast: zonder de eerste taak kan de tweede niet beginnen. Met een fit-gap vergelijk je de nieuwe oplossing met wat jullie nodig hebben. Wat daar niet past, is een gat, en daarover moet iemand een besluit nemen."
         }
       ],
       "situation": {
@@ -1463,13 +1463,13 @@ export default {
           "kind": "best",
           "options": [
             "De onvolledige formulieren, want die komen het vaakst voor en je kunt er zelf iets aan doen",
-            "Wat de sponsor kiest uit één lijst waarin je aantallen en dagen bij elkaar hebt gezet",
+            "Wat de sponsor kiest, nadat je hem een lijst met aantallen en dagen liet zien",
             "Het tekort aan ontwerpers, en de vergunning vraag je voortaan eerder aan",
             "De vergunning van de gemeente, want daar gaan de meeste dagen verloren"
           ],
           "answer": "Het tekort aan ontwerpers, en de vergunning vraag je voortaan eerder aan",
           "close": "De onvolledige formulieren, want die komen het vaakst voor en je kunt er zelf iets aan doen",
-          "why": "Het doel is minder dagen, dus kies je op dagen: het tekort aan ontwerpers is de grootste waar je zelf iets aan kunt doen. De formulieren zijn een goede keuze als het doel minder klachten of minder dubbel werk was."
+          "why": "De sponsor heeft al gezegd waar het om gaat: minder dagen. Dus kies je op dagen, en het tekort aan ontwerpers is de grootste oorzaak waar je zelf iets aan kunt doen. De formulieren zijn een goede keuze als het doel minder klachten of minder dubbel werk was."
         },
         {
           "q": "Monteurs komen soms voor niets bij een klant. 40 keer konden ze er niet in: 4 dagen verlies per keer. 20 keer ontbrak een vergunning: 9 dagen per keer. 60 keer klopte het telefoonnummer niet: 1 dag per keer. Welk deel van alle verloren dagen komt door de vergunning?",
@@ -1708,12 +1708,12 @@ export default {
           "q": "Je vond zeven oorzaken van een probleem. Ze zijn bijna even groot: elk 10 tot 18%. De sponsor vraagt om een verbeterplan per oorzaak. Wat is je antwoord?",
           "options": [
             "“Goed, en de grootste drie krijgen de meeste tijd.”",
-            "“Het zit in het hele proces: opnieuw ontwerpen, een lager doel of stoppen.”",
+            "“Dan kunnen we beter het hele proces opnieuw bekijken, of het doel verlagen.”",
             "“Dan is er iets mis met de telling. We gaan eerst opnieuw meten.”",
             "“Dat kan, maar met zeven plannen halen we het doel later dan afgesproken.”"
           ],
-          "answer": "“Het zit in het hele proces: opnieuw ontwerpen, een lager doel of stoppen.”",
-          "why": "Als geen enkele oorzaak eruit springt, levert elke reparatie maar een klein beetje op en ben je zeven keer aan het werk. Dan is het verstandiger om het hele proces te bekijken. Dat er niets uitspringt, betekent niet dat de meting fout is."
+          "answer": "“Dan kunnen we beter het hele proces opnieuw bekijken, of het doel verlagen.”",
+          "why": "Als geen enkele oorzaak eruit springt, levert elke reparatie maar een klein beetje op en ben je zeven keer aan het werk. Dan kun je beter het hele proces anders inrichten, of een doel kiezen dat wel haalbaar is. Dat er niets uitspringt, betekent niet dat de meting fout is."
         },
         {
           "q": "Je presenteert een grafiek van redenen waarom aanvragen te laat zijn. De grootste staaf gaat over de ontwerpafdeling, want daar stapelt het werk zich op. De manager van die afdeling zit in de zaal. Hoe noem je de staaf?",
@@ -2417,16 +2417,16 @@ export default {
             "Iets anders dat beide laat stijgen, zoals drukte",
             "De lijn die iemand in de grafiek heeft getekend",
             "Toeval, omdat er maar een paar weken gemeten zijn",
-            "Een extreme week, waarna cijfers vanzelf weer gewoner worden",
+            "Een start in een heel rustige week, waarna beide vanzelf weer gewoon worden",
             "Een periode die is uitgekozen omdat het daarin zo leek"
           ],
           "answers": [
             "Iets anders dat beide laat stijgen, zoals drukte",
             "Toeval, omdat er maar een paar weken gemeten zijn",
-            "Een extreme week, waarna cijfers vanzelf weer gewoner worden",
+            "Een start in een heel rustige week, waarna beide vanzelf weer gewoon worden",
             "Een periode die is uitgekozen omdat het daarin zo leek"
           ],
-          "why": "Drukte kan mensen ziek maken en ook fouten geven. Bij weinig weken, één extreme week of een handig gekozen periode lijkt er al snel een verband. Kijk dus naar meer weken voordat je een oorzaak noemt. Een getekende lijn verandert niets aan de cijfers."
+          "why": "Drukte kan mensen ziek maken en ook fouten geven. Begint de grafiek in een heel rustige week, dan gaan beide lijnen daarna vanzelf omhoog, terug naar normaal. Ook bij weinig weken of een handig gekozen periode lijkt er snel een verband. Kijk dus naar meer weken voordat je een oorzaak noemt. Een getekende lijn verandert de cijfers niet."
         },
         {
           "q": "Je wilt weten of iets echt de oorzaak van een probleem is. Koppel elk begrip aan wat het betekent.",
@@ -2893,7 +2893,7 @@ export default {
               "De tijd van aanvraag tot klaar, wachten inbegrepen"
             ]
           ],
-          "why": "Waarde toevoegend is wat de klant wil, noodzakelijk is wat een eis oplegt en verspilling is de rest. De doorlooptijd is de hele tijd, ook het wachten."
+          "why": "Vraag bij een stap eerst of de klant ervoor zou betalen. Zo niet, vraag dan of een wet of contract hem eist. Is het antwoord twee keer nee, dan is het verspilling en kan de stap weg. De doorlooptijd gaat niet over één stap, maar over de hele aanvraag van begin tot eind."
         }
       ],
       "situation": {

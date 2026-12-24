@@ -645,7 +645,7 @@ export default {
               "A requirement the new solution does not meet as delivered"
             ]
           ],
-          "why": "A risk is something that can go wrong and a dependency is something that must be ready first. Fit-gap is the comparison, and a gap is the requirement that does not fit in it."
+          "why": "A risk may or may not happen, while a dependency is certain: without the first task the second cannot start. With a fit-gap you compare the new solution with what you need. Whatever does not fit is a gap, and somebody has to decide what to do about it."
         }
       ],
       "situation": {
@@ -1463,13 +1463,13 @@ export default {
           "kind": "best",
           "options": [
             "The incomplete forms, because they occur most often and you can do something about them",
-            "Whatever the sponsor picks from one list in which you put counts and days together",
+            "Whatever the sponsor chooses, after you show them a list of counts and days",
             "The shortage of designers, and from now on you apply for the permit earlier",
             "The municipality’s permit, because that is where the most days are lost"
           ],
           "answer": "The shortage of designers, and from now on you apply for the permit earlier",
           "close": "The incomplete forms, because they occur most often and you can do something about them",
-          "why": "The goal is fewer days, so you choose by days: the shortage of designers is the largest one you can do something about. The forms are a good choice if the goal had been fewer complaints or less rework."
+          "why": "The sponsor has already said what matters: fewer days. So you choose by days, and the shortage of designers is the largest cause you can do something about. The forms would be a good choice if the goal were fewer complaints or less rework."
         },
         {
           "q": "Technicians sometimes visit a customer in vain. 40 times they could not get in: 4 days lost each time. 20 times a permit was missing: 9 days each time. 60 times the phone number was wrong: 1 day each time. What share of all lost days comes from the permit?",
@@ -1708,12 +1708,12 @@ export default {
           "q": "You found seven causes of a problem. They are almost equally large: 10 to 18% each. The sponsor asks for an improvement plan per cause. What is your answer?",
           "options": [
             "“Fine, and the largest three get the most time.”",
-            "“It is the whole way of working: redesign it, lower the goal or stop.”",
+            "“Then we had better rethink the whole process, or lower the goal.”",
             "“Then something is wrong with the count. We will measure again first.”",
             "“We can, but with seven plans we reach the goal later than agreed.”"
           ],
-          "answer": "“It is the whole way of working: redesign it, lower the goal or stop.”",
-          "why": "If no single cause stands out, each repair brings only a little and you do the work seven times. Then it is wiser to look at the whole process. That nothing stands out does not mean the measurement is wrong."
+          "answer": "“Then we had better rethink the whole process, or lower the goal.”",
+          "why": "If no single cause stands out, each repair brings only a little and you do the work seven times. Then you had better set up the whole process differently, or choose a goal you can reach. That nothing stands out does not mean the measurement is wrong."
         },
         {
           "q": "You present a chart of reasons why requests are late. The largest bar is about the design department, because that is where the work piles up. The manager of that department is in the room. What do you call the bar?",
@@ -2417,16 +2417,16 @@ export default {
             "Something else that pushes both up, such as a heavy workload",
             "The line that someone drew in the chart",
             "Chance, because just a few weeks were measured",
-            "An extreme week, after which figures return to normal by themselves",
+            "A start in a very quiet week, after which both go back to normal by themselves",
             "A period that was picked because it looked that way there"
           ],
           "answers": [
             "Something else that pushes both up, such as a heavy workload",
             "Chance, because just a few weeks were measured",
-            "An extreme week, after which figures return to normal by themselves",
+            "A start in a very quiet week, after which both go back to normal by themselves",
             "A period that was picked because it looked that way there"
           ],
-          "why": "A heavy workload can make people ill and also cause errors. With few weeks, one extreme week or a handily chosen period, a link soon seems to appear. So look at more weeks before you name a cause. A drawn line changes nothing in the figures."
+          "why": "A heavy workload can make people ill and also cause errors. If the chart starts in a very quiet week, both lines then rise by themselves, back to normal. With few weeks or a handily chosen period, a link soon appears too. So look at more weeks before you name a cause. A drawn line changes nothing in the figures."
         },
         {
           "q": "You want to know whether something really is the cause of a problem. Match each term to what it means.",
@@ -2893,7 +2893,7 @@ export default {
               "The time from request to finished, waiting included"
             ]
           ],
-          "why": "Value-adding is what the customer wants, necessary is what a requirement imposes and waste is the rest. Lead time is the whole time, waiting included."
+          "why": "For a step, first ask whether the customer would pay for it. If not, ask whether a law or contract demands it. If the answer is no twice, it is waste and the step can go. Lead time is not about one step but about the whole request, from start to finish."
         }
       ],
       "situation": {
