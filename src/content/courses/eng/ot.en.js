@@ -124,7 +124,7 @@ export default {
           "why": "The centre of gravity of ISA-95 is the boundary between level 3 (MES) and level 4 (ERP): which data goes back and forth there."
         },
         {
-          "q": "The ERP is down for an hour. What usually happens on the line?",
+          "q": "The business system (ERP) is down for an hour. What usually happens on the production line?",
           "options": [
             "The machines stop at once, because they get no more instructions",
             "The PLCs switch to half speed until the ERP is back",
@@ -312,7 +312,7 @@ export default {
         },
         {
           hint: 'The question is about the task, not the place. What does an MES do, wherever the server stands?',
-          "q": "An MES runs as a service in the cloud. At which ISA-95 level does it belong functionally?",
+          "q": "A production system (MES) runs as a service in the cloud. The ISA-95 standard sorts tasks into levels. At which level does this system belong by its task?",
           "options": [
             "Level 5, because it runs in the cloud",
             "Level 3, because it runs production",
@@ -346,7 +346,7 @@ export default {
           "why": "Layers on paper prove nothing. Only the rules between the network zones show whether the separation is real."
         },
         {
-          "q": "Which questions does the Purdue model, as security people use it, help you answer?",
+          "q": "Security people work with the Purdue model. Which questions can you answer with it? Select all that apply.",
           "kind": "all",
           "options": [
             "Which network zone a system sits in",
@@ -508,7 +508,7 @@ export default {
       "said": "What the data engineer says: “First the list of names, then the dashboards. Otherwise I build a translation table for every site.”",
       "recall": [
         {
-          "q": "Put the layers of the ISA-95 equipment hierarchy in order, from the largest to the smallest.",
+          "q": "The ISA-95 standard divides a company and its equipment into layers. Put them in order, from the largest to the smallest.",
           "kind": "order",
           "items": [
             "Enterprise",
@@ -521,7 +521,7 @@ export default {
         },
         {
           "lintOk": "These are tasks of the levels below the MES; levels 2 and 3 are often mixed up.",
-          "q": "Which four operations areas does ISA-95 distinguish within MOM at level 3?",
+          "q": "ISA-95 divides the work of running production (level 3) into four areas. Which are they?",
           "options": [
             "Production, quality, maintenance and inventory",
             "Production, purchasing, sales and inventory",
@@ -554,20 +554,20 @@ export default {
           "why": "With the same layers in the same order you find the same machine in the same place in the path everywhere."
         },
         {
-          "q": "A supplier says its MES package “does everything”. Which question shows what you really get?",
+          "q": "A supplier says its production system (MES) “does everything”. Which question shows what you really get?",
           "options": [
             "How many other sites already use this package in daily production",
-            "Which of the four areas are standard and which are custom work",
+            "Which areas, like quality, are standard and which are custom",
             "Which database and operating system the package needs to run on",
             "How many PLC brands the package can read on the plant floor"
           ],
-          "answer": "Which of the four areas are standard and which are custom work",
+          "answer": "Which areas, like quality, are standard and which are custom",
           "why": "MOM has four areas: production, quality, maintenance and inventory. Packages are often strong in production and weak in the others, so you ask per area."
         }
       ],
       "practice": [
         {
-          "q": "Match each kind of work center to what it makes or does.",
+          "q": "The ISA-95 standard names a group of equipment in a plant after what it makes. What goes together?",
           "kind": "match",
           "pairs": [
             [
@@ -626,7 +626,7 @@ export default {
       "title": "Where the pyramid creaks: cloud, edge and IIoT",
       "pre": [
         {
-          "q": "A supplier says: “With our cloud platform the automation pyramid is dead.” What is the best response?",
+          "q": "A supplier says: “With our cloud platform the automation pyramid, the layered build-up of plant systems, is dead.” What is the best response?",
           "options": [
             "Agree: the ISA-95 levels are no longer needed with the cloud",
             "Refuse: a plant may not send any data to the cloud",
@@ -747,31 +747,31 @@ export default {
           "why": "It is a requirement on the architecture, for example being able to run for eight hours without the cloud."
         },
         {
-          "q": "A plant moves to a cloud MES. What role does the edge layer play between the machines and that cloud?",
+          "q": "A plant moves its production system (MES) to the cloud. Between the machines and the cloud comes a so-called edge layer. What does it do?",
           "options": [
             "It replaces the PLCs of the machines on the line",
             "It translates PLC data into the format of the ERP",
-            "It buffers data and runs critical tasks locally",
+            "It keeps data a while and runs critical tasks locally",
             "It makes the internet line faster and cheaper"
           ],
-          "answer": "It buffers data and runs critical tasks locally",
+          "answer": "It keeps data a while and runs critical tasks locally",
           "why": "The edge layer absorbs a loss of connection: data is kept and the most important tasks carry on."
         },
         {
-          "q": "A supplier demonstrates a cloud MES with impressive dashboards. Which request tests the design best?",
+          "q": "A supplier demonstrates a production system in the cloud (cloud MES) with fine dashboards. What do you ask for to test the design best?",
           "options": [
             "A list of the dashboard features, per site and per line",
             "A price per site that holds for the first years of the contract",
-            "What the operator sees when the internet is gone for a whole shift",
+            "A demo of what the operator sees with the internet gone for a shift",
             "A reference visit at a plant in the same country that uses the same cloud"
           ],
-          "answer": "What the operator sees when the internet is gone for a whole shift",
+          "answer": "A demo of what the operator sees with the internet gone for a shift",
           "why": "Dashboards show the good days. The plant lives or dies by what the operator can still do when the line to the cloud is cut."
         }
       ],
       "practice": [
         {
-          "q": "Which of these decide where a task belongs: in the PLC, at the edge or in the cloud?",
+          "q": "For each task you choose where it runs: in the machine controller (PLC), on a computer in the plant (edge) or in the cloud. What decides that choice? Select all that apply.",
           "kind": "all",
           "options": [
             "How fast the task has to respond",
@@ -788,16 +788,16 @@ export default {
           "why": "Response time, the effect of a lost connection and a local owner decide where a task belongs. The brand of cloud and the number of dashboards do not."
         },
         {
-          "q": "Match each task to the place where it belongs.",
+          "q": "Not every task in a plant belongs in the same place. What belongs where?",
           "kind": "match",
           "pairs": [
             [
               "Stopping a press within milliseconds",
-              "The PLC at the machine"
+              "The controller (PLC) at the machine"
             ],
             [
-              "Keeping orders and recipes available when the cloud line drops",
-              "The edge layer"
+              "Keeping orders and recipes available when the internet connection drops",
+              "A computer in the plant (edge layer)"
             ],
             [
               "Comparing results of five sites in one report",
@@ -970,14 +970,14 @@ export default {
           "why": "The HMI is the operating screen. The PLC controls the machine, but the operator looks at and taps on the HMI. SCADA monitors the whole installation and the MES distributes the orders."
         },
         {
-          "q": "The master data says 10 seconds cycle time; the machine manages 12. What do you see in the reports?",
+          "q": "The fixed data of a product says 10 seconds per part. In reality the machine cannot go faster than 12 seconds. What do you see in the reports?",
           "options": [
             "Every shift seems to perform better than it does",
             "The machine is automatically set to run faster",
             "The MES adjusts the master data to the real time automatically",
-            "Every shift seems slower than it really is"
+            "Every shift looks too slow, even when nothing is wrong"
           ],
-          "answer": "Every shift seems slower than it really is",
+          "answer": "Every shift looks too slow, even when nothing is wrong",
           "why": "The standard is too tight, so every actual time looks like a loss. Wrong master data distorts every figure after it."
         },
         {
@@ -1141,7 +1141,7 @@ export default {
       "said": "What the logistics manager says: “According to SAP we have three bags left. In the warehouse there’s nothing.”",
       "recall": [
         {
-          "q": "The ERP sends a production order to the MES. What does the MES turn it into?",
+          "q": "The business system (ERP) sends a production order to the production system (MES). What does the MES turn it into?",
           "options": [
             "A goods receipt that puts the parts into stock",
             "A recipe with the temperatures and speeds",
@@ -1153,7 +1153,7 @@ export default {
         },
         {
           hint: 'The ERP asked for something to be made. What does it want to hear back to update its books?',
-          "q": "What goes up from MES to ERP according to ISA-95?",
+          "q": "The ISA-95 standard describes what the business system (ERP) and the production system (MES) send each other. What goes up, from MES to ERP?",
           "options": [
             "The production schedule with this week’s orders",
             "The recipes with the settings of the machines",
@@ -1164,7 +1164,7 @@ export default {
           "why": "Schedule and master data go down; performance goes up: made, scrapped, consumed, hours."
         },
         {
-          "q": "What is a recipe in this chain?",
+          "q": "An order goes from the office system through the production system to the machine controller. What is a recipe there?",
           "options": [
             "The set of machine settings for one product",
             "The list of materials that go into the product",
@@ -1176,7 +1176,7 @@ export default {
         },
         {
           hint: 'Nobody at the line counts how much material each part used. Yet stock has to be right. How might the system solve that?',
-          "q": "What is backflush?",
+          "q": "The business system (ERP) keeps track of stock. What does ‘backflush’ mean there?",
           "options": [
             "Sending an order back to the ERP when it does not fit",
             "Flushing a machine after a product change",
@@ -1211,18 +1211,18 @@ export default {
           "why": "The count starts at the PLC, the MES collects and reports it, and the ERP books it."
         },
         {
-          "q": "Which of these can make the stock in the ERP drift from the stock on the shelf?",
+          "q": "What can make the stock in the business system (ERP) differ from what is really on the shelf? Select all that apply.",
           "kind": "all",
           "options": [
-            "Backflush on a bill of materials that is out of date",
+            "Automatic booking (backflush) on an old bill of materials",
             "A recipe sent to the PLC at the start",
-            "A confirmation sent in the wrong unit",
+            "A completion report in the wrong unit",
             "A PLC that counts the cycles",
             "A work order planned in a good sequence"
           ],
           "answers": [
-            "Backflush on a bill of materials that is out of date",
-            "A confirmation sent in the wrong unit"
+            "Automatic booking (backflush) on an old bill of materials",
+            "A completion report in the wrong unit"
           ],
           "why": "Backflush uses the bill of materials and the confirmation to book material, so an old bill or a wrong unit makes the stock drift. A recipe, counting and sequencing do not touch the stock."
         }
@@ -1267,7 +1267,7 @@ export default {
       "title": "The link between machine and MES",
       "pre": [
         {
-          "q": "A PLC counter can count up to 65,535 and then jumps back to 0. At 10:00 it reads 65,000, at 11:00 it reads 300. What does a naive interface calculate?",
+          "q": "The counter in a machine controller (PLC) counts up to 65,535 and then jumps to 0. At 10:00 it reads 65,000, at 11:00 300. An interface subtracts the first reading from the second and knows nothing of that jump. What comes out?",
           "options": [
             "An output of 835 parts in that hour",
             "A negative output, or an error message",
@@ -1410,7 +1410,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Put the steps of a handshake in order.",
+          "q": "A machine controller (PLC) passes each finished part to the production system (MES) and waits for confirmation, a handshake. Put the steps in order.",
           "kind": "order",
           "items": [
             "The PLC sets “new part ready” and the data",
@@ -1421,11 +1421,11 @@ export default {
           "why": "The PLC offers a part, the MES reads and confirms it, and only then does the PLC move on to the next part."
         },
         {
-          "q": "Match each situation to the rule a good interface applies.",
+          "q": "An interface takes counts and readings from a machine controller. What does a good interface do in each situation?",
           "kind": "match",
           "pairs": [
             [
-              "A reading lower than the one before",
+              "A counter reading lower than the one before",
               "Treat it as a rollover or reset"
             ],
             [
@@ -1566,7 +1566,7 @@ export default {
       "said": "What the SAP consultant says: “The ERP calculates with what is confirmed. If the MES sends nothing, I can book nothing.”",
       "recall": [
         {
-          "q": "Which of these belong in a plan for outages of the MES–ERP interface?",
+          "q": "The production system (MES), the business system (ERP) or the interface between them can fail. What belongs in a plan for that? Select all that apply.",
           "kind": "all",
           "options": [
             "Parts are sent to the ERP one by one",
@@ -1596,7 +1596,7 @@ export default {
         {
           hint: 'Ask what the ERP plans and books with. Does it need every single part for that?',
           "lintOk": "An hourly figure is what production steers on, so it tempts; the ERP needs it per order or shift.",
-          "q": "At what granularity does the ERP usually want to hear what was made?",
+          "q": "The production system (MES) reports to the business system (ERP) what has been made. When does the ERP usually want to hear that?",
           "options": [
             "Per part, straight after the cycle",
             "Per order or per shift of the line",
@@ -1770,7 +1770,7 @@ export default {
       "said": "What the process engineer says: “I want that pressure raw. Compress the tank temperatures by all means, nothing happens fast there anyway.”",
       "recall": [
         {
-          "q": "Which of these reduce the number of values a historian has to store?",
+          "q": "Which of these mean the database for machine readings (historian) has to store fewer values? Select all that apply.",
           "kind": "all",
           "options": [
             "A deadband on a slow temperature tag",
@@ -1788,7 +1788,7 @@ export default {
         },
         {
           hint: 'A steady temperature still wobbles a little. What would you rather not do with those small wobbles?',
-          "q": "What does a deadband of 0.5 °C on a temperature tag do?",
+          "q": "In the historian, the database for machine readings, a temperature measurement has a deadband of 0.5 °C. What does it do?",
           "options": [
             "The temperature may never deviate by more than 0.5 °C",
             "The value is from now on read every 0.5 seconds",
@@ -1811,7 +1811,7 @@ export default {
           "why": "Without a time you do not know when; without a quality you do not know whether to trust the value."
         },
         {
-          "q": "Why do you often give a critical pressure tag in a quality process no deadband, or a small one?",
+          "q": "With a deadband you do not store small changes. Why do you often set none, or only a small one, on an important pressure measurement in a quality process?",
           "options": [
             "The standard says pressure tags may never be compressed",
             "A short spike is exactly what you look for in a problem",
@@ -1822,7 +1822,7 @@ export default {
           "why": "Filtering too loosely can remove the brief deviation that explains a quality problem."
         },
         {
-          "q": "Which of these tags needs the shortest sample interval?",
+          "q": "Which of these measurements has to be read most often?",
           "options": [
             "The wall temperature of an oven that heats up slowly",
             "The pressure in a filter, where spikes last milliseconds",
@@ -1835,7 +1835,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each term to what it means.",
+          "q": "You talk with the technical department about storing machine readings. What does each term mean?",
           "kind": "match",
           "pairs": [
             [
@@ -1898,7 +1898,7 @@ export default {
       "title": "OPC UA: machine data with meaning",
       "pre": [
         {
-          "q": "A machine builder supplies a list: “register 40001 = counter, register 40002 = status”. What is mainly missing?",
+          "q": "For the interface a machine builder supplies a list of memory locations: “register 40001 = counter, register 40002 = status”. What is mainly missing?",
           "options": [
             "A faster network cable from the cabinet to the machine",
             "An encrypted connection between the machine and the MES",
@@ -1983,7 +1983,7 @@ export default {
       "recall": [
         {
           hint: 'Picture a list with nothing but numbers. What else do you need to know before you can use it?',
-          "q": "What does the OPC UA information model add to a list of values?",
+          "q": "OPC UA is a standard by which machines share data. One part of it is the information model. What does that add to a bare list of values?",
           "options": [
             "A faster connection than plain Ethernet can deliver",
             "Names, units and relations, so meaning",
@@ -1995,7 +1995,7 @@ export default {
         },
         {
           hint: 'The base standard cannot know what is special about a moulding machine or a robot. What is then still missing?',
-          "q": "What is a companion specification?",
+          "q": "OPC UA is a standard by which machines share data. What is a companion specification there?",
           "options": [
             "An agreed information model for one kind of machine",
             "A second OPC server that runs alongside the first as a spare",
@@ -2018,7 +2018,7 @@ export default {
         },
         {
           hint: 'Compare asking every minute whether there is mail with having a doorbell. What difference does it make?',
-          "q": "What is the advantage of a subscription over polling?",
+          "q": "A system gets machine data through OPC UA. It can keep asking (polling) or take a subscription. What is the advantage of a subscription?",
           "options": [
             "The client then needs no certificate or password",
             "The data is then booked into the ERP automatically at once",
@@ -2065,7 +2065,7 @@ export default {
           "why": "The client asks, the server offers, the information model gives the data meaning and certificates prove who is who."
         },
         {
-          "q": "Which of these are built into OPC UA?",
+          "q": "Machines often share data through the OPC UA standard. What is built into it? Select all that apply.",
           "kind": "all",
           "options": [
             "Signed and encrypted connections",
@@ -2225,7 +2225,7 @@ export default {
         },
         {
           hint: 'MQTT has two wildcards that behave differently. Look at where this one sits: what comes before it and what comes after it?',
-          "q": "A dashboard subscribes to plant/line1/+/status. What does the wildcard + mean in that subscription?",
+          "q": "With MQTT, a way of sending messages, every message has a layered address (topic). A dashboard subscribes to plant/line1/+/status. What does the + in it mean?",
           "options": [
             "Exactly one layer of the topic",
             "All layers below, however deep",
@@ -2236,7 +2236,7 @@ export default {
           "why": "+ replaces one layer; # replaces all layers below."
         },
         {
-          "q": "Two machine builders send MQTT messages in their own layout. What does Sparkplug add to MQTT?",
+          "q": "With MQTT, machines send messages through a central point. Two machine builders each lay out their messages differently. What does Sparkplug add to MQTT?",
           "options": [
             "A faster connection over satellite or 4G",
             "A fixed structure for topics, messages and status",
@@ -2258,7 +2258,7 @@ export default {
           "why": "The broker keeps the last message on the topic and hands it to a new reader at once."
         },
         {
-          "q": "A plant uses both OPC UA and MQTT. Which split makes sense?",
+          "q": "A plant uses OPC UA and MQTT, two ways of sharing machine data. Which split makes sense?",
           "options": [
             "MQTT at the machine and OPC UA for the ERP",
             "The same protocol at the machine, in the cloud and at the ERP",
@@ -2294,7 +2294,7 @@ export default {
           "why": "A publisher sends, a subscriber asks, the broker passes messages on and the topic says where a message belongs."
         },
         {
-          "q": "A plant wants all senders on its broker to follow the same rules. Which of these does Sparkplug fix on top of MQTT?",
+          "q": "Machines send messages through MQTT to a central point, the broker. You want them all to follow the same rules. What does Sparkplug fix for that on top of MQTT? Select all that apply.",
           "kind": "all",
           "options": [
             "The speed of a satellite link",
@@ -2355,7 +2355,7 @@ export default {
       "title": "Unified namespace: promise and limits",
       "pre": [
         {
-          "q": "A supplier says: “With a unified namespace you no longer need interfaces.” How much of that is true?",
+          "q": "A supplier says: “With a unified namespace, a central hub for plant data, you no longer need interfaces.” How much of that is true?",
           "options": [
             "Completely: interfaces disappear once there is a broker",
             "Nothing: a unified namespace is another name for ERP",
@@ -2441,7 +2441,7 @@ export default {
       "said": "What the architect says: “The UNS shows how things are now. What has to happen, like an order, still goes through an interface with acknowledgement.”",
       "recall": [
         {
-          "q": "All plant data now flows through one MQTT broker. What does that make the broker?",
+          "q": "All plant data now flows through one central relay for messages, the MQTT broker. What does that mean for the broker?",
           "options": [
             "A spare part that can be added later on in the project",
             "A critical system that needs backup and access rules",
@@ -2453,7 +2453,7 @@ export default {
         },
         {
           hint: 'Ask yourself: which body would have laid this down, with a number and a text? Do you know one?',
-          "q": "A supplier calls the unified namespace a standard. What is the unified namespace formally?",
+          "q": "A supplier calls the unified namespace, a central place for plant data, a standard. What is it formally?",
           "options": [
             "An official ISO standard since 2016, just like MQTT itself",
             "A product of one particular supplier",
@@ -2466,7 +2466,7 @@ export default {
         {
           hint: 'Think of what a scoreboard is for, and what you would rather look up in an archive or a mailbox.',
           "lintOk": "Fast raw values seem to fit the place where all data meets; the lesson keeps them out of the namespace.",
-          "q": "A plant sets up a unified namespace. Which data fits it best?",
+          "q": "A plant sets up a unified namespace: a central place where systems share data. Which data fits it best?",
           "options": [
             "The current state, such as a machine status",
             "Orders that must reach the MES without duplicates",
@@ -2477,7 +2477,7 @@ export default {
           "why": "A UNS shares how things are now. History belongs in a historian, transactions in an interface with acknowledgement."
         },
         {
-          "q": "A plant builds a unified namespace. What usually turns out to be the hardest part in practice?",
+          "q": "A plant builds a unified namespace, a central place where systems share data. What usually turns out to be the hardest part in practice?",
           "options": [
             "Installing an MQTT broker on its own server in the plant",
             "Data governance: agreements on names and ownership",
@@ -2488,7 +2488,7 @@ export default {
           "why": "The technology is up in a day. Without agreements and someone guarding them, it becomes a junk attic."
         },
         {
-          "q": "A manager wants to start a unified namespace project. What should come first?",
+          "q": "A manager wants to start a project for a unified namespace, a central place for plant data. What should come first?",
           "options": [
             "Buying the largest broker on the market",
             "Naming the problem and the systems to start with",
@@ -2501,7 +2501,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "A plant sets up a unified namespace on an MQTT broker. Which of these fit it badly?",
+          "q": "A plant sets up a unified namespace on an MQTT broker: a central place where systems share data. What fits it badly? Select all that apply.",
           "kind": "all",
           "options": [
             "The current status of press 2 in the press shop",
@@ -2517,7 +2517,7 @@ export default {
           "why": "A UNS shares how things are now. Transactions need acknowledgement and history belongs in a historian."
         },
         {
-          "q": "Match each term to what it means.",
+          "q": "You are discussing how plant systems share data. What does each term mean?",
           "kind": "match",
           "pairs": [
             [
@@ -2904,7 +2904,7 @@ export default {
         },
         {
           hint: 'Not every update from the software maker may go straight onto a machine. Who has to look first, and what do they do?',
-          "q": "What is a qualified patch?",
+          "q": "About the computer of a machine you hear the words “qualified patch”. What kind of update is that?",
           "options": [
             "An update anyone can download for free",
             "An update installed automatically overnight",
@@ -2951,11 +2951,11 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each situation to the measure that fits.",
+          "q": "On the shop floor you cannot just update computers. Which measure fits which situation?",
           "kind": "match",
           "pairs": [
             [
-              "A PC the builder no longer patches",
+              "A PC the machine builder no longer patches",
               "A compensating control, such as its own network zone"
             ],
             [
@@ -2970,7 +2970,7 @@ export default {
           "why": "A PC that cannot be patched needs a compensating control, a restart belongs in a planned window, and an untested patch could break the software, which is why only qualified patches are installed."
         },
         {
-          "q": "Which of these are lifecycle statuses of a system?",
+          "q": "For every system in the plant, such as a PLC, you keep track of the lifecycle status. Which of these are such statuses? Select all that apply.",
           "kind": "all",
           "options": [
             "Active",
@@ -3117,14 +3117,14 @@ export default {
       "said": "What the head of automation says: “Online changes are allowed during a fault. But if it’s not in the log, it didn’t happen, and tomorrow everyone searches for hours.”",
       "recall": [
         {
-          "q": "Four plants describe their change control for PLCs. Which description gives the best sign that it really works?",
+          "q": "Four plants describe how they manage changes to their machine controllers (PLCs). Which description gives the best sign that it really works?",
           "options": [
-            "A one-page form, and someone who goes through the PLC differences each week",
+            "A one-page form, and someone who checks each week what has changed in the PLCs",
             "A detailed procedure, and the board’s signature under its latest version",
             "A thick form, and a tool that saves the PLC differences to a folder at night",
             "A one-page form, and a backup of the PLCs taken on the day of commissioning"
           ],
-          "answer": "A one-page form, and someone who goes through the PLC differences each week",
+          "answer": "A one-page form, and someone who checks each week what has changed in the PLCs",
           "hint": "Think about how you would find out what is in a PLC today.",
           "why": "Paper shows what should happen. Someone who regularly checks where the PLCs differ finds what did happen, whether the form is short or long."
         },
@@ -3175,19 +3175,19 @@ export default {
       ],
       "practice": [
         {
-          "q": "Put these steps of management of change in order.",
+          "q": "Someone wants to change the program of a machine controller. Put the steps of management of change in order.",
           "kind": "order",
           "items": [
-            "A request with a reason",
-            "An assessment of the risks",
-            "Approval",
-            "A test",
-            "Implementation"
+            "Someone requests the change and gives the reason",
+            "The risks of that request are assessed",
+            "On the basis of those risks someone approves it",
+            "What has been approved is first tested",
+            "What passes the test goes into the machine"
           ],
           "why": "A change starts with a request, then comes the assessment and the approval, and only after a test is it carried out."
         },
         {
-          "q": "Match each term to what it means.",
+          "q": "You want a grip on changes to the programs of machine controllers. What does each term mean?",
           "kind": "match",
           "pairs": [
             [
@@ -3250,14 +3250,14 @@ export default {
       "title": "Organising IT/OT convergence",
       "pre": [
         {
-          "q": "A group with three plants is unsure whether OT should sit under the IT director or under engineering. What is the best starting point?",
+          "q": "A group with three plants is unsure whether the technology on the shop floor (OT) should sit under the IT director or under engineering. What is the best starting point?",
           "options": [
             "OT belongs under IT, because that is the standard",
             "OT belongs under engineering, because it is pure technology",
             "It does not matter which model, as long as the machines run",
-            "Agreements on tasks and standards outweigh reporting lines"
+            "Agreements on tasks and standards matter more than who is the boss"
           ],
-          "answer": "Agreements on tasks and standards outweigh reporting lines",
+          "answer": "Agreements on tasks and standards matter more than who is the boss",
           "why": "No single model works everywhere. What is needed everywhere: who decides, which standards apply and who holds the budget."
         }
       ],
@@ -3382,7 +3382,7 @@ export default {
           "why": "OT lasts a long time; without a yearly reserve a large bill suddenly arrives, usually at the worst moment."
         },
         {
-          "q": "A steering group wants to know whether its agreements are followed. Which figure shows progress in IT/OT governance?",
+          "q": "A steering group wants to know whether the agreements between IT and plant technology (OT) are kept. Which figure shows that?",
           "options": [
             "The percentage of PLCs with a recent backup",
             "The number of meetings that the group held",
