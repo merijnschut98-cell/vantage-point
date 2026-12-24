@@ -13,4 +13,4 @@ Picks per step s1 to s5 (option letters). Figures from the app's own scoring.
 | Gambler | c ae c c c | 40 | learning | doorgedraaid, zelfde | jaarlijks |
 | Mixed | a be b d b | 60 | learning | verhuld | |
 
-All 1920 paths: mean 58, strong 2.7 percent, better than "learning" 31 percent. Always the longest or the shortest option stays under 61 in both languages.
+All 1920 paths: mean 58, strong 2.7 percent, better than "learning" 31 percent. Always the longest option scores 50 (nl) and 36 (en), always the shortest 50 and 56. The cap hides `jaarlijks` in 12.5 percent of all paths, the others in 1 to 3. Played again after the review of 24 December: same shares.
