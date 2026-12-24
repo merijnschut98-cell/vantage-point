@@ -46,6 +46,7 @@ export default {
           ],
           why: ['Een maatregel bij de bron werkt ook als mensen moe of gehaast zijn. Hoe meer een maatregel op gedrag leunt, hoe vaker de maatregel faalt, en daarom staan procedures en PBM onderaan.'],
           simpler: ['Denk aan een lekkende kraan in de badkamer. Het sterkst is de watertoevoer dichtdraaien of de kraan vervangen. Een lekbak eronder helpt ook. Een briefje op de vloer of laarzen aantrekken verzacht het hooguit. Hoe verder van het lek, hoe zwakker de oplossing.'],
+          model: { id: 'eng.safety.risk.strategy', after: 0 },
           ask: ['r0', 'c0'],
         },
         {

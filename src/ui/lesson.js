@@ -8,7 +8,7 @@ import { renderFlashQuiz } from './flashquiz.js';
 import { flipTo, autoGrow } from './flashcard.js';
 import { celebration, ledByResult, goalRing } from './flairui.js';
 import { applyLesson, applyPart, applyTopUp, lessonCards, seriesOf, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, newQuestions, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, listRuns, glossary } from '../core/course.js';
-import { metaOf, placeOf, loadOpeners, loadPictures } from '../content/courses/index.js';
+import { metaOf, placeOf, loadOpeners, loadPictures, loadModels } from '../content/courses/index.js';
 import { pictureSvg } from './picture.js';
 import { chartFigure } from './chart.js';
 import { hasChart, withCharts } from '../core/chart.js';
@@ -19,12 +19,12 @@ import { runExplain, runExplainBack } from '../core/coursecoach.js';
 import { figureFrame } from './figure.js';
 import { filmStep, filmButton, closeFilms } from './film.js';
 import { partFinish } from './partfinish.js';
-import { reelOn, reelCards, firstCardOf, gated } from '../core/reel.js';
+import { reelOn, reelCards, firstCardOf, gated, isLastRead, onlyModels } from '../core/reel.js';
 import { reelPager } from './reelpager.js';
 import { levelUpStep, noteLevelUp } from './levelup.js';
 import { trailModel, lessonTrail } from './lessontrail.js';
 import { sceneFor, FALLBACK_SCENE } from '../core/scenes.js';
-import { guide, swipeSeen, markSwipeSeen } from './guide.js';
+import { guide, swipeSeen, markSwipeSeen, turnSeen, markTurnSeen } from './guide.js';
 import { badgeName } from '../core/badges.js';
 import { goalProgress } from '../core/flair.js';
 import { CARD_XP, pendingAgain } from '../core/micro.js';
@@ -176,6 +176,16 @@ export function partBar(t, parts, doneSet, current, onJump = null, { grewFrom = 
     h('p', { class: `part-bar-label small muted${quietLabel ? ' sr' : ''}`, 'aria-live': 'polite' }, t('partLine', done, parts.length)));
 }
 
+// The model cards of a lesson and the code that draws them, loaded only for a lesson that has one: { cards, ui }, or null
+// when there is none or it cannot be loaded; the lesson then runs without them.
+async function modelsFor(app, moduleId, lesson) {
+  if (!(lesson.parts || []).some((p) => p.model)) return null;
+  try {
+    const [cards, ui] = await Promise.all([(app.loadModels || loadModels)(moduleId), import('./modelcard.js')]);
+    return { cards, ui };
+  } catch { return null; }
+}
+
 // How long the lesson waits for the level openers to load before it starts without one.
 export const OPENER_WAIT = 2500;
 
@@ -217,11 +227,15 @@ export function renderLesson(app, params, root) {
     title.textContent = lesson.title;
     // v18 G1: the pictures load only for a lesson that lists them; without them the reading stands alone
     const pics = (lesson.pictures && lesson.pictures.length) || (lesson.practice || []).some(hasChart) ? loadPictures(moduleId).catch(() => ({})) : Promise.resolve({});
-    return pics.then((pictures) => { if (seq === app.navSeq) run(lesson, meta, glossary([{ ...mod, id: moduleId }]), mod, pictures); });
+    return Promise.all([pics, modelsFor(app, moduleId, lesson)]).then(([pictures, models]) => {
+      if (seq !== app.navSeq) return;
+      const shown = onlyModels(lesson, (id) => !!models && models.ui.canDraw(models.cards[id]));
+      run(shown, meta, glossary([{ ...mod, id: moduleId }]), mod, pictures, models);
+    });
   }).catch(fail);
   return () => { closeFilms(); if (voiceLive) { voiceLive.cleanup(); voiceLive = null; } if (reelStop) { reelStop(); reelStop = null; } if (onLeave) onLeave(); };
 
-  function run(lesson, meta, terms = [], mod = { lessons: [] }, pictures = {}) {
+  function run(lesson, meta, terms = [], mod = { lessons: [] }, pictures = {}, models = null) {
     // The pictures that sit after a teach block (or 'example'): figure with the drawing, alt text on the svg.
     const picturesOf = (after) => picturesAfter(lesson, after).filter((p) => pictures[p.id]).map((p) => pictureFigure(t, pictures[p.id], app.lang, p.alt));
     const charted = (questions) => withCharts(questions, pictures); // a question whose chart did not load is not asked
@@ -614,6 +628,7 @@ export function renderLesson(app, params, root) {
       const nextBtns = {};
       const strips = {}; // card index -> a badge or the goal the micro lesson before it reached
       const ctl = {}; // card index -> what renderFlashQuiz returned ({ next() })
+      const tapTips = []; // "Tap to turn" on the model cards, until he has turned one on this device
       const lives = {}; // card index -> the part-done line of its question card
       let runXp = 0; // XP earned since this reel opened
       const replayMisses = []; // questions below full card XP, answered on a replay
@@ -640,7 +655,7 @@ export function renderLesson(app, params, root) {
       };
       const unlock = (i) => setGate(i, true);
       // The last read card of its micro lesson: the question card follows.
-      const lastRead = (i) => !!cards[i + 1] && cards[i + 1].kind === 'quiz' && cards[i].kind !== 'quiz' && cards[i].kind !== 'pre';
+      const lastRead = (i) => isLastRead(cards, i);
       const isLastPart = (i) => cards[i].part === parts.length - 1;
 
       const curPart = () => {
@@ -712,7 +727,10 @@ export function renderLesson(app, params, root) {
           const prevBtn = i > 0 ? h('button', { type: 'button', class: 'btn btn-quiet reel-prev', 'aria-label': t('reelPrevCard'), onclick: () => pager.prev() }, ico('chevron-left')) : null;
           const nextBtn = h('button', { type: 'button', class: 'btn btn-quiet reel-next', 'aria-label': t('reelNextCard'), hidden: locked, onclick: () => { if (ctl[i] && ctl[i].next()) return; pager.next(); } }, ico('chevron-right'));
           nextBtns[i] = nextBtn;
-          row = h('div', { class: 'reel-row' }, prevBtn, nextBtn);
+          // The turn sign says it to a reader; one hint at a time: this one goes before the deck's own (tip below).
+          const tapTip = c.kind === 'model' ? h('p', { class: 'mc-tip', hidden: turnSeen(app.state), 'aria-hidden': 'true' }, t('modelTap')) : null;
+          if (tapTip) tapTips.push(tapTip);
+          row = h('div', { class: 'reel-row' }, prevBtn, tapTip, nextBtn);
         }
         if (c.kind === 'pre') {
           el.classList.add('pre-card');
@@ -774,6 +792,14 @@ export function renderLesson(app, params, root) {
         } else if (c.kind === 'teach') {
           el.classList.add('teach-card');
           body.push(...teachNodes(c.part, { k: c.k, g: c.g, text: c.text }, { first: i === firstCardOf(cards, c.part), last: lastRead(i), tail: c.piece === c.pieces - 1 }));
+        } else if (c.kind === 'model') {
+          el.classList.add('model-card');
+          body.push(models.ui.modelCard(app, models.cards[c.id], { surface: el, onTurn: () => {
+            if (turnSeen(app.state)) return;
+            app.setState(markTurnSeen(app.state));
+            for (const tip of tapTips) tip.hidden = true;
+            pager.lock(i, false); // the pager looks at its own hint again
+          } }));
         } else if (c.kind === 'film') {
           el.classList.add('film-card');
           body.push(...filmNodes(c.part));
@@ -880,7 +906,7 @@ export function renderLesson(app, params, root) {
       pager = reelPager(app, {
         axis: 'x',
         surface: root, // a swipe that starts on the header or beside the card turns the card too
-        tip: { text: t('deckSwipe'), due: () => !swipeSeen(app.state), done: () => app.setState(markSwipeSeen(app.state)) },
+        tip: { text: t('deckSwipe'), due: () => !swipeSeen(app.state) && (turnSeen(app.state) || !pager || cards[pager.index()].kind !== 'model'), done: () => app.setState(markSwipeSeen(app.state)) },
         skip: (i) => i === ai && !built.has(ai) && seriesNow().length === 0,
         beforeNext: (i) => !!(ctl[i] && ctl[i].next()),
         onLeave(i) {

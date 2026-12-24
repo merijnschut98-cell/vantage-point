@@ -1,0 +1,232 @@
+// The model cards in the lessons (design 2026-12-23): a card with the picture of a model that a tap turns around.
+import { test, afterEach } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { installFakeDom } from './fixtures/fakedom.js';
+import { defaultState, load } from '../src/core/storage.js';
+import { translator } from '../src/i18n.js';
+import { MODULES, loadModule, loadModels } from '../src/content/courses/index.js';
+import { reelCards, firstCardOf, gated, isLastRead, onlyModels } from '../src/core/reel.js';
+import { flatLesson } from '../src/core/micro.js';
+import { filmIsMain } from '../src/core/course.js';
+import { allModels, checkModelData, checkModuleModels } from '../src/content/courses/validatemodels.js';
+import { drawing } from '../src/ui/modelshapes.js';
+
+installFakeDom();
+const { renderLesson } = await import('../src/ui/lesson.js');
+const { trailModel } = await import('../src/ui/lessontrail.js');
+
+const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.three', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon'];
+const kinds = (cards, part) => cards.filter((c) => c.part === part).map((c) => c.kind).join(' ');
+const card = (after) => ({ id: 'x.y.z.a', after });
+const lessonOf = (part) => flatLesson({ id: 'x.y.z', said: 'Said.', parts: [{ id: 'a', title: 'A', ask: [], ...part }] });
+
+test('a model card stands after its block, after the example or after the film, before the questions', () => {
+  const teach = ['One.', 'Two.'];
+  const example = { kind: 'worked', text: 'Ex.' };
+  assert.equal(kinds(reelCards(lessonOf({ teach, model: card(0) })), 0), 'teach model teach quiz');
+  assert.equal(kinds(reelCards(lessonOf({ teach, example, model: card(1) })), 0), 'teach teach model example quiz');
+  assert.equal(kinds(reelCards(lessonOf({ teach, example, model: card('example') })), 0), 'teach teach example model quiz');
+  assert.equal(kinds(reelCards(lessonOf({ teach, film: true, model: card(1) }), { filmMain: true }), 0), 'film model quiz');
+  const long = Array.from({ length: 12 }, () => 'Ten words stand in this sentence to make it long.').join(' ');
+  assert.equal(kinds(reelCards(lessonOf({ teach: [long], model: card(0) })), 0), 'teach teach model quiz', 'after the last piece of a split text');
+});
+
+test('a model card asks nothing, and the text card before it stays the last read card', () => {
+  const cards = reelCards(lessonOf({ teach: ['One.', 'Two.'], model: card(1) }));
+  assert.deepEqual(cards.map((c, i) => isLastRead(cards, i)), [false, true, false, false, false, false]);
+  assert.equal(cards[2].kind, 'model');
+  assert.equal(gated(cards[2]), false);
+});
+
+test('a card that cannot be shown leaves the lesson as it was without it', () => {
+  const l = lessonOf({ teach: ['One.'], model: card(0) });
+  assert.equal(onlyModels(l, () => true), l);
+  assert.equal(kinds(reelCards(onlyModels(l, () => false)), 0), 'teach quiz');
+  assert.ok(l.parts[0].model, 'the lesson itself is not touched');
+});
+
+test('the thirteen cards are each in one lesson, nl and en; every other lesson has the cards it had', async () => {
+  for (const lang of ['nl', 'en']) {
+    const found = [];
+    for (const m of MODULES.filter((x) => !x.coming)) {
+      for (const lesson of (await loadModule(m.subject, m.id, lang)).lessons) {
+        const filmMain = filmIsMain(lesson);
+        const cards = reelCards(lesson, { filmMain });
+        const mine = cards.filter((c) => c.kind === 'model');
+        found.push(...mine.map((c) => c.id));
+        assert.deepEqual(cards.filter((c) => c.kind !== 'model'), reelCards(onlyModels(lesson, () => false), { filmMain }), lesson.id);
+        // half way: whatever is done, he comes back at the first card of the next micro lesson, never on a model card
+        const parts = lesson.parts || [];
+        if (mine.length) for (let k = 0; k <= parts.length; k += 1) {
+          const rec = { opened: 1, parts: Object.fromEntries(parts.slice(0, k).map((p) => [p.id, { ts: 1, ok: true }])), ...(k === parts.length ? { passed: 1 } : {}) };
+          const state = { courses: { [m.subject]: { lessons: { [lesson.id]: rec } } } };
+          const trail = trailModel(state, m, lesson, { filmMain });
+          assert.equal(trail.start, k && k < parts.length ? firstCardOf(cards, k) : 0);
+          assert.notEqual(cards[trail.start].kind, 'model');
+          assert.equal(trail.stops.filter((s) => s.state === 'done').length, k, 'nothing finished becomes unfinished');
+        }
+      }
+    }
+    assert.deepEqual(found.sort(), [...LIVE].sort());
+  }
+});
+
+test('every card file is in the shell, and draws only safe attributes', async () => {
+  const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  for (const f of ['src/ui/modelcard.js', 'src/ui/modelshapes.js']) assert.ok(sw.includes(`'${f}'`), f);
+  for (const [mod, cards] of Object.entries(await allModels(fs))) {
+    assert.ok(sw.includes(`'src/content/courses/models/${mod}.js'`), mod);
+    for (const [id, m] of Object.entries(cards)) for (const lang of ['nl', 'en']) {
+      const walk = (n) => { assert.ok(/^(g|path|line|polygon|rect|circle|ellipse|text)$/.test(n.tag), n.tag); assert.ok(!Object.keys(n.attrs).some((k) => k === 'style' || k === 'href' || k.startsWith('on')), id); (n.kids || []).forEach(walk); };
+      drawing(m, lang)[0].forEach(walk);
+    }
+  }
+});
+
+test('the lesson screen loads the card code only when a lesson has a card', () => {
+  const src = fs.readFileSync(new URL('../src/ui/lesson.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /^import[^;]*modelcard\.js/m);
+  assert.match(src, /import\('\.\/modelcard\.js'\)/);
+});
+
+// ---- the checker
+const L = (nl, en = nl) => ({ nl, en });
+const good = () => ({
+  shape: 'loop', name: L('Kring', 'Ring'), by: L('Naar X', 'After X'), source: 'https://example.org/x', alt: L('Kring van drie.', 'Ring of three.'),
+  draw: { steps: [L('een', 'one'), L('twee', 'two'), L('drie', 'three')] },
+  parts: [[L('Een', 'One'), L('Eerst dit.', 'This first.')], [L('Twee', 'Two'), L('Dan dit.', 'Then this.')], [L('Drie', 'Three'), L('En dit.', 'And this.')]],
+  work: L('Probeer het.', 'Try it.'),
+});
+const errsOf = (change) => { const m = good(); change(m); const errs = []; checkModelData(m, 'card', errs); return errs.join('\n'); };
+const words = (n) => Array.from({ length: n }, () => 'woord').join(' ');
+
+test('the checker: a broken card stops the push', () => {
+  assert.equal(errsOf(() => {}), '');
+  assert.match(errsOf((m) => { m.shape = 'spiral'; }), /shape must be one of/);
+  assert.match(errsOf((m) => { m.name.en = ''; }), /both languages: name/);
+  assert.match(errsOf((m) => { delete m.draw.steps[1].nl; }), /both languages: label/);
+  assert.match(errsOf((m) => { delete m.parts[2][1].en; }), /both languages: part 2/);
+  assert.match(errsOf((m) => { delete m.work; }), /both languages: work/);
+  assert.match(errsOf((m) => { delete m.by; }), /no maker/);
+  assert.equal(errsOf((m) => { delete m.by; delete m.source; m.own = true; }), '');
+  assert.match(errsOf((m) => { delete m.source; }), /without a source/);
+  assert.match(errsOf((m) => { m.parts.pop(); }), /2 parts/);
+  assert.match(errsOf((m) => { m.parts[0][1] = L(words(19)); }), /19 words \(max 18\)/);
+  assert.match(errsOf((m) => { m.work = L(words(36)); }), /36 words \(max 35\)/);
+  assert.match(errsOf((m) => { m.alt = L(words(31)); }), /31 words \(max 30\)/);
+  assert.match(errsOf((m) => { m.draw.steps = Array.from({ length: 11 }, (_, i) => L(`s${i}`)); }), /11 labels/);
+  assert.match(errsOf((m) => { m.draw = { stepz: m.draw.steps }; }), /does not fit/);
+  assert.match(errsOf((m) => { m.draw.link = { from: 0, label: L('band') }; }), /does not fit/);
+  assert.match(errsOf((m) => { m.draw.title = L('kop', 'head'); }), /"kop" is not drawn/);
+});
+
+test('the checker: a card and its lesson belong together', () => {
+  const file = (model, extra = {}) => ({ lessons: [{ id: 'm.n.a', teach: [], parts: [{ id: 'p', teach: ['Een, twee, drie. One, two, three.'], ...(model ? { model } : {}), ...extra }] }] });
+  const at = { id: 'm.n.a.p', after: 0 };
+  const run = (nl, en = nl, models = { 'm.n.a.p': good() }) => checkModuleModels(en, nl, models, 'm.n').join('\n');
+  assert.equal(run(file(at)), '');
+  assert.match(run(file(at), file(null)), /differ between en and nl/);
+  assert.match(run(file(at), file({ ...at, after: 'example' }, { example: { text: 'x' } })), /differ between en and nl/);
+  assert.match(run(file({ ...at, id: 'm.n.b' })), /m\.n\.b is not in models\/m\.n\.js/);
+  assert.match(run(file({ ...at, after: 1 })), /model\.after/);
+  assert.match(run(file(null)), /no lesson shows it/);
+  assert.match(run(file(at, { seeModel: ['m.n.zz'] })), /seeModel m\.n\.zz does not exist/);
+  const two = file(at); two.lessons.push({ ...two.lessons[0], id: 'm.n.b' });
+  assert.match(run(two), /2 micro lessons own it/);
+  const other = good(); other.draw.steps[0] = L('vier', 'four');
+  assert.match(run(file(at), file(at), { 'm.n.a.p': other }), /"vier" occurs neither/);
+});
+
+test('the cards in the app pass', async () => {
+  const models = await allModels(fs);
+  const known = new Set(Object.values(models).flatMap(Object.keys));
+  for (const m of MODULES.filter((x) => models[x.id])) assert.deepEqual(checkModuleModels(await loadModule(m.subject, m.id, 'en'), await loadModule(m.subject, m.id, 'nl'), models[m.id], m.id, known), []);
+});
+
+// ---- in the lesson
+const stops = [];
+afterEach(() => { while (stops.length) stops.pop()(); });
+const tick = (ms = 0) => new Promise((r) => setTimeout(r, ms));
+const media = async (re, fn) => { const mm = window.matchMedia; window.matchMedia = (q) => ({ matches: re.test(q) }); try { return await fn(); } finally { window.matchMedia = mm; } };
+const cur = (root) => [...root.querySelectorAll('.reel-card')].find((c) => c.getAttribute('aria-hidden') == null);
+async function open({ state = defaultState(), lang = 'nl', extra = {} } = {}) {
+  const mod = await loadModule('eng', 'eng.maintenance', lang);
+  const app = { t: translator(lang), lang, state, navSeq: 1, today: () => '2026-12-24', go() {}, setSubject() {}, setState(s) { this.state = s; }, openModuleTerms: async () => mod, startSayIt() {}, ...extra };
+  const root = document.createElement('div');
+  stops.push(renderLesson(app, { subject: 'eng', moduleId: 'eng.maintenance', lessonId: 'eng.maintenance.failure' }, root));
+  for (let i = 0; i < 50 && !root.querySelector('.trail-go'); i++) await tick(5);
+  root.querySelector('.trail-go').click();
+  return { app, root };
+}
+// The lesson has parts done: straight to a card by the arrow buttons.
+const seen = () => { const s = defaultState(); s.courses.eng.lessons = { 'eng.maintenance.failure': { opened: 1, parts: { bathtub: { ts: 1, ok: true } } } }; return s; };
+const toModel = (root) => { for (let i = 0; i < 9 && !cur(root).classList.contains('model-card'); i++) { const b = cur(root).querySelector('.reel-prev'); assert.ok(b); b.click(); } return cur(root); };
+
+test('a tap turns the card and turns it back; the arrows, a double tap and nothing else do that', () => media(/reduce/, async () => {
+  const { root } = await open({ state: seen() });
+  const c = toModel(root);
+  assert.ok(c.querySelector('.mc-front'));
+  assert.equal(c.querySelector('.mc-svg').getAttribute('role'), 'img');
+  assert.ok(c.querySelector('.mc-svg').getAttribute('aria-label').startsWith('Lijn in de vorm'));
+  assert.equal(c.querySelector('.reel-next').hidden, false, 'never locked');
+  assert.equal(c.querySelector('.mc-turn').getAttribute('aria-label'), 'Draai om: wat betekent het?');
+  assert.equal(c.querySelector('.fc-title').textContent, 'Badkuipkromme: de tekening');
+  c.click();
+  assert.ok(c.querySelector('.mc-back'));
+  assert.equal(c.querySelector('.mc-front'), null, 'the side that is not showing is not in the page');
+  assert.ok(c.textContent.includes('Op je werk'));
+  assert.equal(c.querySelector('.fc-title').textContent, 'Badkuipkromme: wat het betekent');
+  assert.equal(c.querySelector('.mc-turn').getAttribute('aria-label'), 'Terug naar de tekening');
+  c.dispatch('click', { target: c.querySelector('.reel-prev') });
+  assert.ok(c.querySelector('.mc-back'), 'an arrow does not turn');
+  c.querySelector('.mc-turn').click();
+  assert.ok(c.querySelector('.mc-front'));
+}));
+
+test('with motion the front goes out first, and a second tap during the turn does nothing', async () => {
+  const { root } = await open({ state: seen() });
+  const c = toModel(root);
+  c.click();
+  await tick(10);
+  assert.ok(c.querySelector('.mc-front').classList.contains('fc-out'));
+  c.click();
+  await tick(300);
+  assert.ok(c.querySelector('.mc-back').classList.contains('fc-in'));
+});
+
+test('one hint at a time: tap first, the swipe after the first turn, and never again on this phone', () => media(/reduce|coarse/, async () => {
+  const { root, app } = await open({ state: seen() });
+  const c = toModel(root);
+  const tip = c.querySelector('.mc-tip');
+  assert.equal(tip.hidden, false);
+  assert.equal(tip.textContent, 'Tik om te draaien');
+  assert.equal(root.querySelector('.swipe-tip').hidden, true);
+  c.click();
+  assert.equal(app.state.ui.turnSeen, true);
+  assert.equal(tip.hidden, true);
+  assert.equal(root.querySelector('.swipe-tip').hidden, false);
+  const again = await open({ state: { ...app.state, courses: seen().courses } });
+  assert.equal(toModel(again.root).querySelector('.mc-tip').hidden, true);
+}));
+
+test('without the card file the lesson runs as before', async () => {
+  const counts = [];
+  for (const extra of [{}, { loadModels: async () => { throw new Error('offline'); } }, { loadModels: async () => ({ 'eng.maintenance.failure.bathtub': { shape: 'later' } }) }]) {
+    const { root } = await open({ state: seen(), extra });
+    counts.push([...root.querySelectorAll('.reel-card')].length);
+    stops.pop()();
+  }
+  assert.equal(counts[1], counts[0] - 1);
+  assert.equal(counts[2], counts[0] - 1, 'a drawing this version does not know');
+});
+
+test('only the value true of the hint mark survives in storage', () => {
+  const from = (turnSeen) => load({ getItem: () => JSON.stringify({ ...defaultState(), ui: { turnSeen } }), setItem() {} }).ui;
+  assert.equal(from(true).turnSeen, true);
+  assert.equal('turnSeen' in from('<b>'), false);
+});
+
+test('loadModels gives the cards of a module', async () => {
+  assert.deepEqual(Object.keys(await loadModels('speak.words')), ['speak.words.tone.build']);
+});

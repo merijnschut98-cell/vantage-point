@@ -3128,12 +3128,7 @@ export default {
             "Denk aan een krant. De kop zegt wat er gebeurde, de openingsalinea geeft de belangrijkste feiten en onderaan staan de details. Wie na de kop stopt, weet al het belangrijkste.",
             "Denk aan een vakantieverhaal: we wilden naar het strand, de weg was afgesloten, we namen de trein en kwamen er toch. Dat onthoud je beter dan een lijstje met plaatsen en tijden."
           ],
-          "pictures": [
-            {
-              "id": "pm.close.report.pyramid",
-              "alt": "Boom van het piramideprincipe: bovenaan de hoofdboodschap, daaronder een stuk of drie onderbouwende punten en daaronder het bewijs."
-            }
-          ],
+          "model": { "id": "pm.close.report.pyramid", "after": 0 },
           "ask": [
             "r4",
             "c0"

@@ -172,12 +172,7 @@ export default {
           ],
           why: ['A new part can hide defects or be fitted badly, so early failures are common; after that, chance and wear take over. Plotting the failure rate against age shows these three phases as a bath-shaped curve.'],
           simpler: ['Think of a new pair of shoes. In the early days a bad seam or a loose sole shows up. Then they last a long time without trouble, until the soles finally wear thin. A life has early trouble, a calm stretch and a worn-out end.'],
-          pictures: [
-            {
-              id: 'eng.maintenance.failure.bathtub',
-              alt: 'The bathtub curve in age order: infant mortality, random failure, wear-out.',
-            },
-          ],
+          model: { id: 'eng.maintenance.failure.bathtub', after: 0 },
           ask: ['r4'],
         },
         {

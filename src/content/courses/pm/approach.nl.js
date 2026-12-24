@@ -31,6 +31,7 @@ export default {
           simpler: [
             'Denk aan een arts die je niet meteen een medicijn geeft. Eerst vraagt hij wat er is, dan meet hij, dan zoekt hij de oorzaak, dan behandelt hij en daarna controleert hij of het helpt. De vijf fasen van de route lopen precies zo.',
           ],
+          model: { id: 'pm.approach.route.phases', after: 0 },
           ask: ['r4'],
         },
         {

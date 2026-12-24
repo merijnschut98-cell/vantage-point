@@ -49,7 +49,8 @@ export function splitExample(ex) {
   return [text.slice(0, at).trimEnd(), text.slice(at)];
 }
 
-// The cards of a lesson. Card = { kind, part, k?, g?, text?, piece?, pieces?, faded? }.
+// The cards of a lesson. Card = { kind, part, k?, g?, text?, piece?, pieces?, faded?, id? }.
+// A part's model card (design 2026-12-23) stands right after the block or the example it belongs to, or after the film.
 // Lessons without parts have no reel: they get the pre card (if any), one teach card per block and the done card.
 export function reelCards(lesson, { filmMain = false } = {}) {
   const cards = [];
@@ -57,13 +58,16 @@ export function reelCards(lesson, { filmMain = false } = {}) {
   let g = 0;
   (lesson.parts || []).forEach((part, i) => {
     const blocks = part.teach || [];
+    const model = (at) => { if (part.model && part.model.after === at) cards.push({ kind: 'model', part: i, id: part.model.id }); };
     if (filmMain && part.film) {
       cards.push({ kind: 'film', part: i });
+      if (part.model) model(part.model.after);
       g += blocks.length;
     } else {
       blocks.forEach((text, k) => {
         const pieces = splitBlock(text);
         pieces.forEach((p, piece) => cards.push({ kind: 'teach', part: i, k, g, text: p, piece, pieces: pieces.length }));
+        model(k);
         g += 1;
       });
       if (part.voice) cards.push({ kind: 'voice', part: i });
@@ -74,6 +78,7 @@ export function reelCards(lesson, { filmMain = false } = {}) {
         // of a split faded example the first card only reads; the second asks
         if (halves.length > 1) halves.forEach((text, piece) => cards.push({ kind: 'example', part: i, faded: faded && piece === 1, text, piece, pieces: 2 }));
         else cards.push({ kind: 'example', part: i, faded });
+        model('example');
       }
     }
     cards.push({ kind: 'quiz', part: i });
@@ -86,6 +91,21 @@ export function reelCards(lesson, { filmMain = false } = {}) {
 // The index of a part's first card after the pre card (its first read card, or its question card when it has none).
 export function firstCardOf(cards, part) {
   return cards.findIndex((c) => c.part === part && c.kind !== 'pre');
+}
+
+// The last card of a micro lesson that carries its text (a block, an example, a film, a voice take or a drill): only a model
+// card may stand between it and the questions. What closes the reading (the film link, the said line) sits on it.
+export function isLastRead(cards, i) {
+  if (['pre', 'quiz', 'model', 'again', 'done'].includes(cards[i].kind)) return false;
+  let n = i + 1;
+  while (cards[n] && cards[n].kind === 'model') n += 1;
+  return !!cards[n] && cards[n].kind === 'quiz';
+}
+
+// The lesson without the model cards that cannot be shown (their file did not load, or this version cannot draw them).
+export function onlyModels(lesson, ok) {
+  if (!(lesson.parts || []).some((p) => p.model && !ok(p.model.id))) return lesson;
+  return { ...lesson, parts: lesson.parts.map((p) => { if (!p.model || ok(p.model.id)) return p; const { model, ...rest } = p; return rest; }) };
 }
 
 // A gated card keeps the forward swipe locked until the learner has done what it asks.

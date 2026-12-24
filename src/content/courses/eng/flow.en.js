@@ -1355,6 +1355,7 @@ export default {
           simpler: [
             'Think of the car trip to the campsite. You lose time to traffic jams and breakdowns, to driving slower than allowed, and to the wrong turn. Those are very different kinds of loss.',
           ],
+          model: { id: 'eng.flow.oee.three', after: 0 },
           ask: ['r3', 'c0'],
         },
         {
@@ -2020,6 +2021,7 @@ export default {
           simpler: [
             'Think of the refit of a shop at night. Everything that can be done beforehand is done during the day, so the shop is closed as briefly as possible. Only then do you speed up the work in the night itself.',
           ],
+          model: { id: 'eng.flow.changeover.smed', after: 0 },
           ask: ['r1', 'c0'],
         },
         {

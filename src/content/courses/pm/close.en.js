@@ -3128,12 +3128,7 @@ export default {
             "Think of a newspaper. The headline says what happened, the opening paragraph gives the key facts and the details are at the bottom. Whoever stops after the headline already knows the most important thing.",
             "Think of a holiday story: we wanted to go to the beach, the road was closed, we took the train and got there anyway. You remember that better than a list of places and times."
           ],
-          "pictures": [
-            {
-              "id": "pm.close.report.pyramid",
-              "alt": "Tree of the pyramid principle: the main message on top, about three supporting points under it and the evidence under those."
-            }
-          ],
+          "model": { "id": "pm.close.report.pyramid", "after": 0 },
           "ask": [
             "r4",
             "c0"

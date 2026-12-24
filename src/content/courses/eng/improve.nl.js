@@ -225,6 +225,7 @@ export default {
             "Denk aan de gereedschapskist met gelabelde laden. Voor je gaat zoeken, loop je elke la langs, zodat je geen la overslaat die je zelden gebruikt. De groepen op de graten werken net zo.",
             "Denk aan het prikbord van de rechercheur met foto’s van verdachten. Iedereen met motief komt op het bord, maar op het bord staan geen vonnissen. Alleen bewijs bepaalt wie blijft hangen.",
           ],
+          model: { id: "eng.improve.fishbone.bones", after: 1 },
           ask: ["r2", "r4"],
         },
         {
@@ -1588,6 +1589,7 @@ export default {
             "Denk aan het stemmen van de gitaar. Je bedenkt hoeveel je de stemschroef draait, draait ze beetje bij beetje, luistert naar het resultaat, vergelijkt met de toon die je wilde en houdt het of stelt bij.",
             "Denk aan het opschrijven van je voorspelde uitslag voordat de wedstrijd begint. Na afloop laat het verschil tussen je voorspelling en de uitslag zien wat je verkeerd inschatte. Zonder opgeschreven voorspelling zeg je dat je het wel wist.",
           ],
+          model: { id: "eng.improve.pdca.cycle", after: 0 },
           ask: ["r1", "r3"],
         },
         {
@@ -2604,6 +2606,7 @@ export default {
           simpler: [
             "Denk aan de metrokaart. Stippen vormen stations, gekleurde lijnen vormen routes, en dezelfde tekens werken in elke stad, dus reizigers lezen ze zonder te vragen.",
           ],
+          model: { id: "eng.improve.vsm.symbols", after: 0 },
           ask: ["r4"],
         },
         {

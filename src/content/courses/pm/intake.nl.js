@@ -959,12 +959,7 @@ export default {
             'Denk aan een school. De directeur kan veel bepalen, maar het schoolplein raakt hem weinig. De conciërge bepaalt weinig, maar het plein raakt hem elke dag. Met de eerste praat je kort en vaak bij, met de tweede over de details.',
             'Denk aan een buurtfeest. De gemeente die het kan verbieden krijgt een kort, beleefd bericht. De buren die de muziek horen krijgen de details en mogen meedenken. Mensen aan de andere kant van de stad hoeven niets. De map sorteert mensen op dezelfde manier.',
           ],
-          pictures: [
-            {
-              id: 'pm.intake.stakeholders.grid',
-              alt: 'Raster van invloed en belang: beide veel wekelijks betrekken, veel invloed en weinig belang tevreden houden, weinig invloed en veel belang goed informeren, beide weinig in de gaten houden.',
-            },
-          ],
+          model: { id: 'pm.intake.stakeholders.map', after: 1 },
           example: {
             kind: 'worked',
             text: 'Bij een netbeheerder: een project om de doorlooptijd (lead time, de weken van aanvraag tot werkende aansluiting) van aansluitingen voor kleinzakelijke klanten te verkorten. Sponsor: directeur klantaansluitingen. Proceseigenaar: hoofd werkvoorbereiding (het team dat vergunningen, materiaal en ploegen klaarzet voor een klus). Gebruikers: 12 werkvoorbereiders en 40 monteurs.\n\nInvloedrijk en stil: de IT-eigenaar van het planningssysteem en de regionale teamleiders die de ploegen indelen. Op je map staan de teamleiders hoog op invloed en belang, maar niemand heeft ze uitgenodigd. Je plant in week één drie één-op-ééntjes.\n\nEén teamleider vertelt dat ploegen 30% van de tijd naar storingen worden gehaald. Dat wordt cruciale data.',
@@ -2308,6 +2303,7 @@ export default {
             'Denk aan een plattegrond van een stad op één kaart: de aanvoerroutes, het centrum en de uitvalswegen. Je ziet wat erbij hoort en wat niet. SIPOC doet dat voor een proces: wie levert, wat gebeurt er, en wie krijgt het.',
             'Denk aan een verhuizing: eerst bepaal je welke kamers meegaan, daarna pak je in. Anders pak je de tuinset in terwijl hij blijft staan. SIPOC bepaalt de grens, de detailkaart pakt de kamer in.',
           ],
+          model: { id: 'pm.intake.sipoc.whatis', after: 1 },
           ask: ['r0', 'r5'],
         },
         {

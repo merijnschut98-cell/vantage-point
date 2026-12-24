@@ -225,6 +225,7 @@ export default {
             "Think of a toolbox with labelled drawers. Before you start rummaging you open every drawer in turn, so you do not overlook a drawer you rarely use. The groups on the bones work the same way.",
             "Think of a detective’s wall with photos of suspects. Everybody with a motive gets a photo, but a photo is not a verdict. Only evidence decides who stays on the wall.",
           ],
+          model: { id: "eng.improve.fishbone.bones", after: 1 },
           ask: ["r2", "r4"],
         },
         {
@@ -1591,6 +1592,7 @@ export default {
             "Think of tuning a guitar. You decide how far to turn the peg, turn it a little, listen to the result, compare it with the note you wanted, and then keep it or adjust.",
             "Think of writing down your score guess before the match kicks off. Afterwards the gap between your guess and the result shows what you misjudged. Without the written guess you would say you knew it all along.",
           ],
+          model: { id: "eng.improve.pdca.cycle", after: 0 },
           ask: ["r1", "r3"],
         },
         {
@@ -2601,6 +2603,7 @@ export default {
           simpler: [
             "Think of a metro map. Dots are stations, coloured lines are routes, and the same signs work in every city, so a traveller reads them without asking.",
           ],
+          model: { id: "eng.improve.vsm.symbols", after: 0 },
           ask: ["r4"],
         },
         {

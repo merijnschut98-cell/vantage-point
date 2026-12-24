@@ -776,6 +776,7 @@ export default {
           why: [
             'Over een feit worden jullie het snel eens. Begin je met je oordeel, dan gaat het gesprek eerst over de vraag of dat oordeel klopt, en komt je verzoek niet meer aan de beurt.',
           ],
+          model: { id: 'speak.words.tone.build', after: 0 },
           ask: ['r1', 'c0'],
         },
         {

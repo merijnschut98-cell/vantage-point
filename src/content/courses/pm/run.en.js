@@ -52,6 +52,7 @@ export default {
             'Think of a flat tyre you ignore for a week because you hope it passes and nobody wants to be the one to say it. From outside the car looks fine, while inside the tyre gets flatter.',
             'Think of cancelling a hotel booking. A month ahead you get your money back and can still rebook. On the day itself the room is gone, and every choice has gone with it.',
           ],
+          model: { id: 'pm.run.status.melon', after: 1 },
           ask: ['r1'],
         },
         {

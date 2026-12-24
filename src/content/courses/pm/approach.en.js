@@ -31,6 +31,7 @@ export default {
           simpler: [
             'Think of a doctor who does not hand you a pill straight away. First they ask what is wrong, then they measure, then they look for the cause, then they treat it and afterwards check that it helped. The five phases of the route run exactly like that.',
           ],
+          model: { id: 'pm.approach.route.phases', after: 0 },
           ask: ['r4'],
         },
         {
