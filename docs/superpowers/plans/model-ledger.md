@@ -1226,3 +1226,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Design of the cheat sheet per module (Spiekkaart) | fable | - | - | - | design with checked examples; four choices for Merijn |
 | 2026-12-24 | Long cards batch 2 review (Projecten) | sonnet | - | - | - | 33 of 111 repaired; no numbers lost |
 | 2026-12-24 | Weak wrong options, Engineering and Projecten | sonnet x2 | - | - | - | started |
+| 2026-12-24 | Weak wrong options, Projecten (5 modules) | sonnet | 33 | 11 min | 236k | too lenient: 92 of 95 only marked; blind check by opus |
+| 2026-12-24 | Weak wrong options, Engineering (5 modules) | sonnet | - | - | - | too lenient: 122 of 150 only marked; blind check by opus |
+| 2026-12-24 | Weld cell film in 3D, Dutch | main | - | - | - | rendered, closing card repaired, sent |
