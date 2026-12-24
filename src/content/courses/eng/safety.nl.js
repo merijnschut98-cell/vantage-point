@@ -258,7 +258,7 @@ export default {
           hint: 'Vraag je af wie ziet hoe het er op dat moment echt uitziet, en wie gevaar loopt.',
           options: ['De veiligheidskundige, bij de weekplanning van de klussen', 'De ploeg die de klus doet, ter plaatse, vlak ervoor', 'De planner, bij het opstellen van de werkorder', 'De klant, bij de overdracht als de hele klus klaar is'],
           answer: 'De ploeg die de klus doet, ter plaatse, vlak ervoor',
-          why: 'Alleen zij zien de echte situatie op dat moment.',
+          why: 'Alleen de ploeg ziet de echte situatie op dat moment.',
         },
         {
           q: 'Vlak voor een klus loopt de ploeg de vragen van de LMRA langs, een korte veiligheidscheck. Op één vraag is het antwoord onduidelijk. Wat doe je?',
@@ -303,7 +303,7 @@ export default {
             ['Een stop wordt bedankt in plaats van gestraft', 'Mensen blijven stoppen'],
             ['Ploegen worden per klus betaald', 'De LMRA wordt als eerste overgeslagen'],
           ],
-          why: 'Elk antwoord volgt uit de tekst: onduidelijk is stoppen, ernstig gevaar geeft het recht om stil te leggen, bedanken houdt het stoppen levend, en tijdsdruk zet de LMRA onder druk.',
+          why: 'Is iets onduidelijk, dan zoek je dat eerst uit. Ernstig gevaar geeft het recht om het werk stil te leggen, bedanken houdt het stoppen levend, en tijdsdruk zet de LMRA onder druk.',
         },
       ],
       situation: {
@@ -371,7 +371,7 @@ export default {
           id: 'barrier',
           title: 'Wat een echte barrière is',
           teach: [
-            'Niet elke lijn op een bowtie is een echte barrière. Een goede barrière hoort bij één oorzaak, staat los van de andere barrières, is te testen en heeft een eigenaar. “Training” en “bewustzijn” ondersteunen barrières; op zichzelf zijn het zelden barrières.\n\nEen escalatiefactor is een omstandigheid waardoor een barrière faalt: een overbrugde beveiliging, een sensor die niet gekalibreerd is, een nachtdienst met één persoon. Die krijgt eigen barrières, zoals een register van overbruggingen met een einddatum.',
+            'Niet elke lijn op een bowtie is een echte barrière. Een goede barrière is gericht op één oorzaak of één gevolg, staat los van de andere barrières, is te testen en heeft een eigenaar. “Training” en “bewustzijn” ondersteunen barrières; op zichzelf zijn het zelden barrières.\n\nEen escalatiefactor is een omstandigheid waardoor een barrière faalt: een overbrugde beveiliging, een sensor die niet gekalibreerd is, een nachtdienst met één persoon. Die krijgt eigen barrières, zoals een register van overbruggingen met een einddatum.',
           ],
           why: ['Een barrière die van een andere afhangt of aan niemand toebehoort, faalt ongemerkt. Onafhankelijk, testbaar en met een eigenaar maakt een barrière betrouwbaar.'],
           simpler: ['Denk aan een reservesleutel onder de bloempot. Is niet afgesproken dat iemand de sleutel bijhoudt en uitprobeert, dan merk je pas bij de dichte deur dat hij niet past. Een echte barrière heeft zo iemand en kan worden getest.'],
@@ -431,7 +431,7 @@ export default {
           why: 'Gedeelde onderdelen laten barrières samen falen, dus het vermenigvuldigen van faalkansen klopt dan niet meer.',
         },
         {
-          q: 'Welke van deze situaties op de vloer is een escalatiefactor in een bowtie?',
+          q: 'Een bowtie tekent één risico met de maatregelen (barrières) die een ongeval of de gevolgen ervan moeten tegenhouden. Welke situatie op de vloer is daarin een escalatiefactor?',
           hint: 'Een escalatiefactor tast een barrière zelf aan. In welke situatie doet iets wat je beschermt het niet meer?',
           options: ['Een beveiliging die maanden is overbrugd', 'Een overdrukventiel dat jaarlijks wordt getest', 'Een afscherming met een geteste beveiliging', 'Een alarm met een getrainde reactie van de operator'],
           answer: 'Een beveiliging die maanden is overbrugd',
@@ -460,9 +460,9 @@ export default {
         {
           q: 'Een bowtie tekent één risico: oorzaken, gevolgen en daartussen maatregelen. Wanneer is zo’n maatregel een echte barrière, en niet alleen ondersteuning? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Hij staat in de procedure', 'Hij hoort bij één oorzaak', 'De ploeg is erop getraind', 'Hij staat los van de andere barrières', 'Hij is te testen', 'Hij heeft een eigenaar'],
-          answers: ['Hij hoort bij één oorzaak', 'Hij staat los van de andere barrières', 'Hij is te testen', 'Hij heeft een eigenaar'],
-          why: 'Specifiek, onafhankelijk, testbaar en met een eigenaar: dat maakt een barrière echt. Een procedure of training ondersteunt hooguit.',
+          options: ['Hij staat in de procedure', 'Hij is gericht op één oorzaak of één gevolg', 'De ploeg is erop getraind', 'Hij staat los van de andere barrières', 'Hij is te testen', 'Hij heeft een eigenaar'],
+          answers: ['Hij is gericht op één oorzaak of één gevolg', 'Hij staat los van de andere barrières', 'Hij is te testen', 'Hij heeft een eigenaar'],
+          why: 'Een echte barrière houdt één oorzaak tegen of beperkt één gevolg, staat los van de andere, is te testen en heeft een eigenaar. Een procedure of training ondersteunt hooguit.',
         },
       ],
       situation: {
@@ -917,9 +917,9 @@ export default {
         },
         {
           q: 'Je bent bij een netstation, een gebouwtje waar stroom wordt geschakeld, om schakeltijden op te nemen. In de pauze is de schakelruimte leeg en de deur staat open. Wat doe je?',
-          options: ['Even naar binnen kijken, er wordt nu toch niet geschakeld', 'Met je helm op naar binnen lopen om een paar foto’s te maken', 'Buiten blijven en je vragen aan de werkverantwoordelijke stellen', 'De deur dichtdoen zodat niemand naar binnen kan'],
+          options: ['Even naar binnen kijken, er wordt nu toch niet geschakeld', 'Met je helm op naar binnen lopen om een paar foto’s te maken', 'Buiten blijven en je vragen aan de werkverantwoordelijke stellen', 'De deur van de schakelruimte dichtdoen, zodat niemand naar binnen kan'],
           answer: 'Buiten blijven en je vragen aan de werkverantwoordelijke stellen',
-          why: 'Als leek kom je niets aan en ga je alleen met een aangewezen persoon naar binnen. Ook een deur sluiten is aanraken; je waarde zit in je vragen.',
+          why: 'Als leek kom je niets aan en ga je alleen met een aangewezen persoon naar binnen. Ook een deur sluiten is aanraken: meld de werkverantwoordelijke dat hij openstaat. Jouw waarde zit in je vragen.',
         },
         {
           q: 'Een ploeg wil aan een verdeelkast beginnen. De werkverantwoordelijke (WV), die de klus leidt, is er. Niemand heeft aan de installatieverantwoordelijke (IV) gevraagd of de installatie is vrijgegeven. Wat klopt?',
@@ -1113,7 +1113,7 @@ export default {
         {
           q: 'Een klus met een werkvergunning loopt ten einde. In welke volgorde gaat het afsluiten?',
           kind: 'order',
-          items: ['Het werk is klaar', 'De houder brengt de vergunning persoonlijk terug', 'De afgever loopt het gebied van die vergunning na', 'De afgever sluit de vergunning, nu het gebied in orde is', 'De scheidingen worden opgeheven'],
+          items: ['Het werk is klaar', 'De houder brengt de vergunning persoonlijk terug', 'De afgever loopt het gebied van die vergunning na', 'De afgever sluit de vergunning, nu het gebied in orde is', 'De scheidingen (kleppen dicht, stroom eraf) gaan eraf, nu de vergunning gesloten is'],
           why: 'Pas als het gebied is gecontroleerd en de vergunning is gesloten, gaan de scheidingen eraf. Zo staat nergens iets onder spanning of druk terwijl iemand nog bezig is.',
         },
       ],
@@ -1415,9 +1415,9 @@ export default {
         },
         {
           q: 'Bij elke ombouw van een machine halen operators een afscherming weg, en iemand wil hen allemaal nog een keer waarschuwen. Welke vraag brengt je verder?',
-          options: ['Welke operator zet de afscherming het vaakst uit?', 'Hoe vaak moet de afscherming per dienst open, en waarvoor?', 'Wanneer werd de operator voor het laatst getraind in afschermingen?', 'Hoeveel borden hangen er bij de machine?'],
+          options: ['Welke operator haalt de afscherming het vaakst weg, en in welke dienst?', 'Hoe vaak moet de afscherming per dienst open, en waarvoor?', 'Wanneer zijn de operators voor het laatst getraind in het gebruik van afschermingen?', 'Hoeveel borden en waarschuwingslabels hangen er bij de machine?'],
           answer: 'Hoe vaak moet de afscherming per dienst open, en waarvoor?',
-          why: 'Omzeilen vertelt dat de afscherming het werk in de weg zit. Wie dat ontwerpprobleem vindt, kan het oplossen, en dat werkt beter dan opnieuw waarschuwen.',
+          why: 'Omzeilen vertelt dat de afscherming het werk in de weg zit. Wie dat ontwerpprobleem vindt, kan het oplossen, en dat werkt beter dan opnieuw waarschuwen. Tot die tijd geldt: afscherming eraf is machine uit.',
         },
         {
           q: 'Na een layoutwijziging is een lichtscherm bij een pers dichterbij gezet om vloerruimte te winnen. Wat is het risico?',
@@ -1722,10 +1722,10 @@ export default {
           why: 'Categorie 4 is die waarin fouten zich niet kunnen opstapelen; categorieën B, 1 en 2 hebben één kanaal.',
         },
         {
-          q: 'Een ontwerper noemt de diagnostische dekking van een veiligheidsfunctie hoog. Wat betekent dat?',
+          q: 'Een veiligheidsfunctie, zoals een hek dat bij openen de machine stopt, heeft volgens de ontwerper een hoge diagnostische dekking. Wat is die dekking?',
           hint: 'Het woord diagnose gaat over ontdekken. Wat moet het systeem ontdekken, en bij wie?',
-          options: ['Het deel van de gevaarlijke fouten dat het ontdekt', 'Het aantal veiligheidsfuncties dat op één machine draait', 'De tijd tot er een gevaarlijk falen optreedt, in jaren', 'Het deel van de machine dat achter afschermingen zit'],
-          answer: 'Het deel van de gevaarlijke fouten dat het ontdekt',
+          options: ['Het deel van de gevaarlijke fouten dat ze zelf ontdekt', 'Het aantal veiligheidsfuncties dat op één machine draait', 'De tijd tot er een gevaarlijk falen optreedt, in jaren', 'Het deel van de machine dat achter afschermingen zit'],
+          answer: 'Het deel van de gevaarlijke fouten dat ze zelf ontdekt',
           why: 'De tijd tot een gevaarlijk falen is MTTFd; diagnostische dekking gaat over fouten ontdekken.',
         },
         {
@@ -2021,7 +2021,7 @@ export default {
           id: 'duty',
           title: 'Meldplicht en verzuimcijfers',
           teach: [
-            'De wet kent een meldplicht: de werkgever moet een arbeidsongeval met dodelijke afloop, blijvend letsel of een ziekenhuisopname direct melden bij de Nederlandse Arbeidsinspectie (Arbowet, artikel 9).\n\nDaarnaast houdt hij een lijst bij van die ongevallen en van ongevallen die tot meer dan drie werkdagen verzuim leidden. Binnen het bedrijf: zorg voor de mensen, stel de plek veilig, onderzoek het samen met de betrokkenen, pas het systeem aan, en deel wat je hebt geleerd.',
+            'De wet kent een meldplicht: de werkgever moet een arbeidsongeval met dodelijke afloop, blijvend letsel of een ziekenhuisopname direct melden bij de Nederlandse Arbeidsinspectie (Arbowet, artikel 9).\n\nDaarnaast houdt hij een lijst bij van die ongevallen en van ongevallen die tot meer dan drie werkdagen verzuim leidden. Binnen het bedrijf: maak eerst de plek veilig, ook voor jezelf, help wie gewond is, onderzoek het samen met de betrokkenen, pas het systeem aan, en deel wat je hebt geleerd.',
             'Het klassieke veiligheidscijfer is het verzuimongeval (lost-time injury): letsel waardoor iemand na de dag van het ongeval niet kan werken. Het telt schade achteraf, en je kunt het mooier maken door gewonde mensen licht werk te geven.\n\nDeskundigen pleiten ervoor ook te tellen wat schade voorkomt: gemelde bijna-ongevallen, afgeronde acties, aangepakte ernstige risico’s.\n\nEen scherpe vraag: “Welke van onze incidenten vorig jaar hadden iemand het leven kunnen kosten, en wat hebben we na elk ervan veranderd?”',
           ],
           why: [
@@ -2057,7 +2057,7 @@ export default {
           q: 'Waarom bewijzen lage cijfers voor licht letsel niet dat er geen ernstige ongevallen gaan gebeuren?',
           options: ['Omdat licht letsel per afdeling telt, ernstig letsel per site', 'Omdat ernstige ongevallen vaak andere oorzaken hebben', 'Omdat letselcijfers pas na een jaar worden bekeken', 'Omdat ernstige ongevallen niet te voorkomen zijn'],
           answer: 'Omdat ernstige ongevallen vaak andere oorzaken hebben',
-          why: 'Texas City had goede cijfers voor persoonlijk letsel. Ernstige risico’s vragen hun eigen aandacht.',
+          why: 'De raffinaderij in Texas City had goede cijfers voor persoonlijk letsel, en toch kwam er in 2005 een zware explosie. Ernstige risico’s vragen hun eigen aandacht.',
         },
         {
           q: 'Welk arbeidsongeval moet een werkgever in Nederland direct melden bij de Nederlandse Arbeidsinspectie?',
@@ -2089,13 +2089,13 @@ export default {
             ['SIF', 'Ernstig letsel en dodelijke ongevallen'],
             ['De raffinaderij in Texas City (2005)', 'Goede letselcijfers vóór een zware explosie'],
           ],
-          why: 'Elk begrip volgt uit de tekst: een bijna-ongeval is een gratis les, de piramide is een verhouding, SIF vraagt eigen aandacht, en Texas City liet zien dat goede letselcijfers niet genoeg zeggen.',
+          why: 'Een bijna-ongeval is een gratis les, de piramide is een verhouding, SIF vraagt eigen aandacht, en Texas City liet zien dat goede letselcijfers niet genoeg zeggen.',
         },
         {
           q: 'Er is in het bedrijf een incident geweest. In welke volgorde pak je het aan?',
           kind: 'order',
-          items: ['Zorg voor de mensen en stel de plek veilig', 'Onderzoek met de betrokkenen wat er gebeurde', 'Pas het systeem aan op wat dat onderzoek laat zien', 'Vertel anderen wat er is aangepast en waarom'],
-          why: 'De mensen en de plek komen eerst. Het onderzoek doe je samen met wie erbij waren, want de aanpassing van het systeem volgt uit wat zij laten zien. Daarna deel je de les, zodat ook anderen ervan leren.',
+          items: ['Maak de plek veilig, ook voor jezelf, en help wie gewond is', 'Onderzoek met de betrokkenen wat er gebeurde', 'Pas het systeem aan op wat dat onderzoek laat zien', 'Vertel anderen wat er is aangepast en waarom'],
+          why: 'Eerst de plek veilig (machine uit, stroom eraf), anders vallen er meer slachtoffers; dan meteen de gewonden. Het onderzoek doe je met wie erbij waren, want daaruit volgt wat er aan het systeem moet veranderen. Daarna deel je de les.',
         },
       ],
       situation: {
@@ -2149,7 +2149,7 @@ export default {
           id: 'start',
           title: 'Snel beginnen',
           teach: [
-            'Een incidentonderzoek vraagt wat er gebeurde, waarom het voor de betrokkenen op dat moment logisch was, en wat er in het systeem moet veranderen. Het vraagt niet wie de schuld krijgt.\n\nBegin snel: zorg voor de mensen, maak de plek veilig, bewaar bewijs zoals foto’s, machine-instellingen en logboeken, en praat met de betrokkenen, het liefst binnen een dag, voordat herinneringen vervagen en door elkaar lopen. Na een ernstig ongeval kan ook de Nederlandse Arbeidsinspectie onderzoeken; je eigen onderzoek loopt daarnaast.',
+            'Een incidentonderzoek vraagt wat er gebeurde, waarom het voor de betrokkenen op dat moment logisch was, en wat er in het systeem moet veranderen. Het vraagt niet wie de schuld krijgt.\n\nBegin snel: maak de plek veilig, ook voor jezelf, help de gewonden, bewaar bewijs zoals foto’s, machine-instellingen en logboeken, en praat met de betrokkenen, liefst binnen een dag, voordat herinneringen vervagen. Na een ernstig ongeval kan ook de Nederlandse Arbeidsinspectie onderzoeken; kom tot die tijd zo min mogelijk aan de plek. Je eigen onderzoek loopt daarnaast.',
           ],
           why: ['Wie na een incident naar schuld zoekt, krijgt zwijgende mensen. Door snel bewijs vast te leggen en te praten voordat herinneringen vervagen, blijft het verhaal dicht bij wat er echt gebeurde.'],
           simpler: ['Denk aan een kelder die onder water is gelopen. Wie meteen foto’s maakt van het waterpeil, de natte muren en de afvoer, kan later laten zien wat er gebeurde. Wacht je een week, dan is alles opgeruimd en weet niemand het nog goed.'],
@@ -2232,10 +2232,10 @@ export default {
           why: 'Oorzaken snap je pas tegen wat mensen op elk moment wisten, niet tegen wat jij nu weet. Zoek je wie er afweek of stop je bij de laatste gebeurtenis, dan mis je waarom het logisch leek.',
         },
         {
-          q: 'Na een ernstig ongeval wil de fabriek de plek snel opruimen om door te kunnen produceren. Wat moet vastliggen voordat de plek wordt vrijgegeven?',
-          options: ['De betrokkenen hebben het conceptrapport al ondertekend', 'De verzekeraar heeft de schade van het incident vastgesteld', 'De Arbeidsinspectie heeft het onderzoek overgenomen', 'Foto’s, machine-instellingen en logboeken zijn vastgelegd'],
+          q: 'Na een ernstig ongeval heeft de Arbeidsinspectie de plek vrijgegeven. De fabriek wil opruimen en weer produceren. Wat moet er voor je eigen onderzoek eerst geregeld zijn?',
+          options: ['De betrokkenen hebben het conceptrapport al ondertekend', 'De verzekeraar heeft de schade van het incident vastgesteld', 'De Arbeidsinspectie heeft haar eigen rapport afgerond', 'Foto’s, machine-instellingen en logboeken zijn vastgelegd'],
           answer: 'Foto’s, machine-instellingen en logboeken zijn vastgelegd',
-          why: 'Bewijs verdwijnt zodra de plek wordt opgeruimd en herinneringen vervagen. Het onderzoek van de fabriek loopt naast dat van de inspectie, dus je neemt het niet over.',
+          why: 'Bewijs verdwijnt zodra de plek wordt opgeruimd. Je eigen onderzoek loopt naast dat van de inspectie, dus wacht niet op haar rapport. Tot de inspecteur is geweest, kom je zo min mogelijk aan de plek.',
         },
         {
           q: 'Een schoonmaker werd ’s nachts geraakt door een sluitende rolpoort. In het concept staat “zonder te kijken doorgelopen”. Welke vraag brengt het onderzoek verder?',
@@ -2253,8 +2253,8 @@ export default {
         {
           q: 'Er is een ernstig ongeval geweest en jij helpt het onderzoeken. In welke volgorde gaat dat?',
           kind: 'order',
-          items: ['Help de gewonden en maak de plek veilig', 'Bewaar het bewijs en hoor de betrokkenen, liefst binnen een dag', 'Zet wat je zag en hoorde op een tijdlijn', 'Zoek in die tijdlijn wat in taak, machine en organisatie meespeelde'],
-          why: 'Eerst de mensen en de plek. Daarna leg je vast wat er nog is en praat je, voordat herinneringen vervagen. Daarmee maak je een tijdlijn, en die laat zien welke factoren meespeelden.',
+          items: ['Maak de plek veilig, ook voor jezelf, en help de gewonden', 'Bewaar het bewijs en hoor de betrokkenen, liefst binnen een dag', 'Zet wat je zag en hoorde op een tijdlijn', 'Zoek in die tijdlijn wat in taak, machine en organisatie meespeelde'],
+          why: 'Eerst de plek veilig (machine uit, stroom eraf), anders vallen er meer slachtoffers; dan meteen de gewonden. Daarna leg je bewijs vast en praat je, voordat herinneringen vervagen. Daarmee maak je een tijdlijn, en die laat zien welke factoren meespeelden.',
         },
         {
           q: 'Het onderzoek naar een ongeval is bijna klaar. Welke punten horen bij het goed afronden? Kies alle juiste antwoorden.',
@@ -2389,8 +2389,8 @@ export default {
         {
           q: 'TRIR en LTIF zijn twee cijfers over letsel per gewerkt uur. Wat telt de TRIR anders dan de LTIF?',
           hint: 'Kijk naar de letters: de R in TRIR en LT in LTIF. Welke letsels vallen onder elk?',
-          options: ['De TRIR telt bijna-ongevallen in plaats van letsel', 'De TRIR telt letsel per jaar, de LTIF per kwartaal', 'De TRIR telt ook zwaarder letsel zonder verzuim mee', 'De TRIR telt de uren van de ploeg die gewond raakte'],
-          answer: 'De TRIR telt ook zwaarder letsel zonder verzuim mee',
+          options: ['De TRIR telt bijna-ongevallen in plaats van letsel', 'De TRIR telt letsel per jaar, de LTIF per kwartaal', 'De TRIR telt ook letsel mee dat geen verzuim geeft', 'De TRIR telt de uren van de ploeg die gewond raakte'],
+          answer: 'De TRIR telt ook letsel mee dat geen verzuim geeft',
           why: 'De TRIR telt registreerbare letsels die meer dan EHBO vragen, met of zonder verzuim. De LTIF telt alleen letsel dat verzuim geeft.',
         },
         {
@@ -2401,15 +2401,15 @@ export default {
         },
         {
           q: 'Het managementteam geeft locatiedirecteuren een bonus als het aantal verzuimongevallen per gewerkt uur (de LTIF) daalt. Wat gebeurt er dan het meest waarschijnlijk?',
-          options: ['De LTIF wordt met de tijd een nauwkeuriger maat', 'Ernstige ongevallen dalen sneller', 'Locaties gaan eerlijker melden, omdat de LTIF nu telt', 'Letsel wordt verzwegen; het werk raakt vervormd'],
-          answer: 'Letsel wordt verzwegen; het werk raakt vervormd',
+          options: ['De LTIF wordt met de tijd een nauwkeuriger maat', 'Ernstige ongevallen dalen sneller', 'Locaties gaan eerlijker melden, omdat de LTIF nu telt', 'Letsel wordt verzwegen, want dat houdt het cijfer laag'],
+          answer: 'Letsel wordt verzwegen, want dat houdt het cijfer laag',
           why: 'Hoe meer een cijfer over beloning beslist, hoe meer het wordt vervalst en hoe meer het het werk verbuigt dat het volgt. Dit heet de wet van Campbell.',
         },
         {
-          q: 'Een locatie heeft al jaren een lage LTIF. Wat zegt dat over het risico op dodelijke ongevallen daar?',
+          q: 'Een locatie heeft al jaren weinig verzuimongevallen per gewerkt uur: een lage LTIF. Wat zegt dat over het risico op dodelijke ongevallen daar?',
           options: ['Weinig, want de LTIF telt vooral licht letsel', 'Dat risico is klein, want de cijfers zijn goed', 'Dat risico is even klein als bij een locatie met meer ongevallen', 'Dat risico daalt vanzelf zolang de LTIF blijft dalen'],
           answer: 'Weinig, want de LTIF telt vooral licht letsel',
-          why: 'Texas City had goede cijfers voor persoonlijk letsel en toch een zware explosie. Ernstige risico’s vragen hun eigen indicatoren.',
+          why: 'De raffinaderij in Texas City had goede cijfers voor persoonlijk letsel en toch in 2005 een zware explosie. Ernstige risico’s vragen hun eigen indicatoren.',
         },
         {
           q: 'Een afdeling van dertig mensen had twee jaar lang nul verzuimongevallen. Wat is de verstandigste conclusie?',

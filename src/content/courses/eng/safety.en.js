@@ -258,7 +258,7 @@ export default {
           hint: 'Ask yourself who sees what it really looks like at that moment, and who could get hurt.',
           options: ['The safety manager, at the weekly planning of the jobs', 'The crew doing the job, at the spot, just before', 'The planner, while writing the work order', 'The client, at the handover after the job is finished'],
           answer: 'The crew doing the job, at the spot, just before',
-          why: 'Only they see the actual situation at that moment.',
+          why: 'Only the crew sees the actual situation at that moment.',
         },
         {
           q: 'Just before a job the crew goes through the questions of the LMRA, a short safety check. The answer to one question is unclear. What do you do?',
@@ -303,7 +303,7 @@ export default {
             ['A stop is thanked rather than punished', 'People keep stopping'],
             ['Crews are paid per job', 'The LMRA is skipped first'],
           ],
-          why: 'Each answer follows from the text: unclear means stop, serious danger gives the right to stop work, thanking keeps stopping alive, and time pressure puts the LMRA under strain.',
+          why: 'If something is unclear, you find out first. Serious danger gives the right to stop work, thanking keeps stopping alive, and time pressure puts the LMRA under strain.',
         },
       ],
       situation: {
@@ -371,7 +371,7 @@ export default {
           id: 'barrier',
           title: 'What makes a real barrier',
           teach: [
-            'Not every line on a bow-tie is a real barrier. A good barrier is specific to one threat, independent of the other barriers, testable, and has an owner. “Training” and “awareness” support barriers; they are rarely barriers on their own.\n\nAn escalation factor is a condition that makes a barrier fail: a bypassed interlock, a sensor out of calibration, a night shift with one person. It gets its own barriers, such as a register of bypasses with an end date.',
+            'Not every line on a bow-tie is a real barrier. A good barrier is specific to one threat or one consequence, independent of the other barriers, testable, and has an owner. “Training” and “awareness” support barriers; they are rarely barriers on their own.\n\nAn escalation factor is a condition that makes a barrier fail: a bypassed interlock, a sensor out of calibration, a night shift with one person. It gets its own barriers, such as a register of bypasses with an end date.',
           ],
           why: ['A barrier that depends on another one or belongs to nobody fails unnoticed. Being independent, testable and having an owner is what makes a barrier dependable.'],
           simpler: ['Think of a spare key under the flowerpot. If nobody has agreed to keep it up and try it out, you only find out at the locked door that it does not fit. A real barrier has such a person and can be tested.'],
@@ -431,10 +431,10 @@ export default {
           why: 'Shared parts make barriers fail together, so the multiplication of failure chances no longer holds.',
         },
         {
-          q: 'Which of these situations on the floor is an escalation factor in a bow-tie?',
+          q: 'A bow-tie draws one risk with the measures (barriers) that should stop an accident or its consequences. Which situation on the floor is an escalation factor in it?',
           hint: 'An escalation factor weakens a barrier itself. In which situation does something that protects you no longer work?',
-          options: ['An interlock bypassed with a wire for months', 'A pressure relief valve that is tested annually', 'A guard with a tested interlock', 'An alarm with a trained and drilled operator response'],
-          answer: 'An interlock bypassed with a wire for months',
+          options: ['An interlock that has been bypassed for months', 'A pressure relief valve that is tested annually', 'A guard with a tested interlock', 'An alarm with a trained and drilled operator response'],
+          answer: 'An interlock that has been bypassed for months',
           why: 'An escalation factor is a condition that makes a barrier fail. The other three are barriers that work.',
         },
         {
@@ -460,9 +460,9 @@ export default {
         {
           q: 'A bowtie draws one risk: threats, consequences and measures in between. When is such a measure a real barrier, and not just support? Select all that apply.',
           kind: 'all',
-          options: ['It is in the procedure', 'It belongs to one threat', 'The crew is trained on it', 'It stands apart from the other barriers', 'It can be tested', 'It has an owner'],
-          answers: ['It belongs to one threat', 'It stands apart from the other barriers', 'It can be tested', 'It has an owner'],
-          why: 'Specific, independent, testable and with an owner: that makes a barrier real. A procedure or training at most supports.',
+          options: ['It is in the procedure', 'It targets one threat or one consequence', 'The crew is trained on it', 'It stands apart from the other barriers', 'It can be tested', 'It has an owner'],
+          answers: ['It targets one threat or one consequence', 'It stands apart from the other barriers', 'It can be tested', 'It has an owner'],
+          why: 'A real barrier stops one threat or limits one consequence, stands apart from the others, can be tested and has an owner. A procedure or training at most supports.',
         },
       ],
       situation: {
@@ -573,7 +573,7 @@ export default {
           lintOk: 'Reporting to the Labour Authority is a real legal duty after serious accidents, easily carried over to changes.', q: 'Under article 5 of the Arbowet, a change in the way of working can oblige an employer to do something. What is it?',
           options: ['A new work instruction for the operators involved', 'A new ISO 45001 certificate', 'A report to the Labour Authority', 'An updated risk assessment (RI&E)'],
           answer: 'An updated risk assessment (RI&E)',
-          why: 'The RI&E must keep up with the work. MOC is the routine that makes sure it does, before the change.',
+          why: 'The RI&E must keep up with the work. Management of change (MOC) is the routine that makes sure it does, before the change.',
         },
         {
           q: 'Why are temporary changes in a plant especially risky, compared with permanent ones?',
@@ -909,9 +909,9 @@ export default {
         },
         {
           q: 'You are at a substation, a small building where power is switched, to record switching times. During the break the switch room is empty and the door is open. What do you do?',
-          options: ['Take a quick look inside, nothing is being switched now', 'Walk in with your helmet on to take a few photos', 'Stay outside and ask the work responsible person', 'Close the door of the switch room'],
+          options: ['Take a quick look inside, nothing is being switched now', 'Walk in with your helmet on to take a few photos', 'Stay outside and ask the work responsible person', 'Close the door of the switch room, so that nobody can go in'],
           answer: 'Stay outside and ask the work responsible person',
-          why: 'As a layperson you touch nothing and only go in with an appointed person. Even closing a door is touching; your value lies in your questions.',
+          why: 'As a layperson you touch nothing and only go in with an appointed person. Even closing a door is touching: tell the work responsible person that it is open. Your value lies in your questions.',
         },
         {
           q: 'A crew wants to start on a distribution board. The work responsible person (WV), who leads the job, is there. Nobody has asked the installation responsible person (IV) whether the installation is released. What is true?',
@@ -1100,7 +1100,7 @@ export default {
         {
           q: 'A job with a work permit is coming to an end. In what order does the closing go?',
           kind: 'order',
-          items: ['The work is finished', 'The holder brings the permit back in person', 'The issuer walks the area of that permit', 'The issuer closes the permit, now that the area is in order', 'The isolations are removed'],
+          items: ['The work is finished', 'The holder brings the permit back in person', 'The issuer walks the area of that permit', 'The issuer closes the permit, now that the area is in order', 'The isolations (valves shut, power off) are removed, now that the permit is closed'],
           why: 'Only when the area is checked and the permit is closed do the isolations come off. That way nothing is live or under pressure while somebody is still busy.',
         },
       ],
@@ -1404,7 +1404,7 @@ export default {
           q: 'At every changeover of a machine, operators take a guard off, and somebody wants to warn them all once more. Which question gets you further?',
           options: ['Which operator takes the guard off most often, and on which shift?', 'How often does the guard have to open per shift, and for what?', 'When were the operators last trained on how guards must be used?', 'How many signs and warning labels hang by the machine?'],
           answer: 'How often does the guard have to open per shift, and for what?',
-          why: 'Defeating tells you the guard gets in the way of the work. Finding that design problem lets you solve it, which works better than warning again.',
+          why: 'Defeating tells you the guard gets in the way of the work. Finding that design problem lets you solve it, which works better than warning again. Until then: guard off means machine off.',
         },
         {
           q: 'After a layout change a light curtain at a press was moved closer to win floor space. What is the risk?',
@@ -1709,7 +1709,7 @@ export default {
           why: 'Category 4 is the one in which faults can’t build up; categories B, 1 and 2 have one channel.',
         },
         {
-          q: 'A designer calls the diagnostic coverage of a safety function high. What does that mean?',
+          q: 'A safety function, such as a gate that stops the machine when opened, has a high diagnostic coverage according to the designer. What is that coverage?',
           hint: 'The word diagnostic is about finding things out. What does the system need to find, and where?',
           options: ['The share of dangerous faults it detects itself', 'The number of safety functions running on one machine', 'The time until a dangerous failure occurs, in years', 'The share of the machine that is covered by guards'],
           answer: 'The share of dangerous faults it detects itself',
@@ -2005,7 +2005,7 @@ export default {
           id: 'duty',
           title: 'Reporting duty and counting',
           teach: [
-            'Dutch law sets a reporting duty: the employer must report a work accident that causes death, permanent injury or a hospital admission to the Netherlands Labour Authority immediately (Arbowet, article 9).\n\nThe employer also keeps a list of those accidents and of accidents that led to more than three working days of absence. Inside the company: care for the people, secure the scene, investigate with those involved, fix the system, and share what you learned.',
+            'Dutch law sets a reporting duty: the employer must report a work accident that causes death, permanent injury or a hospital admission to the Netherlands Labour Authority immediately (Arbowet, article 9).\n\nThe employer also keeps a list of those accidents and of accidents that led to more than three working days of absence. Inside the company: first make the scene safe, also for yourself, help anyone injured, investigate with those involved, fix the system, and share what you learned.',
             'The classic safety number is the lost-time injury: an injury that keeps someone off work after the day it happened. It counts harm after the fact, and it can be gamed by moving injured people to light work.\n\nExperts argue for counting what prevents harm too: near misses reported, actions closed, serious risks fixed.\n\nA sharp question: “Which of our incidents last year could have killed someone, and what did we change after each one?”',
           ],
           why: [
@@ -2041,7 +2041,7 @@ export default {
           q: 'Why are low minor-injury numbers no proof that serious accidents won’t happen?',
           options: ['Because minor injuries count per department, serious ones per site', 'Because serious accidents often have other causes', 'Because injury figures are not reviewed until a year later', 'Because serious accidents cannot be prevented'],
           answer: 'Because serious accidents often have other causes',
-          why: 'Texas City had good personal injury figures. Serious risks need their own attention.',
+          why: 'The Texas City refinery had good personal injury figures, and still had a major explosion in 2005. Serious risks need their own attention.',
         },
         {
           q: 'Which work accident must an employer in the Netherlands report to the Netherlands Labour Authority immediately?',
@@ -2073,13 +2073,13 @@ export default {
             ['SIF', 'Serious injuries and fatalities'],
             ['The Texas City refinery (2005)', 'Good injury figures before a major explosion'],
           ],
-          why: 'Each term follows from the text: a near miss is a free lesson, the pyramid is a ratio, SIF needs its own attention, and Texas City showed that good injury figures do not say enough.',
+          why: 'A near miss is a free lesson, the pyramid is a ratio, SIF needs its own attention, and Texas City showed that good injury figures do not say enough.',
         },
         {
           q: 'There has been an incident in the company. In what order do you handle it?',
           kind: 'order',
-          items: ['Care for the people and secure the scene', 'Investigate with those involved what happened', 'Change the system based on what that investigation shows', 'Tell others what has been changed and why'],
-          why: 'The people and the scene come first. You investigate together with those who were there, because the fix to the system follows from what they show. Then you share the lesson, so others learn from it too.',
+          items: ['Make the scene safe, also for yourself, and help anyone injured', 'Investigate with those involved what happened', 'Change the system based on what that investigation shows', 'Tell others what has been changed and why'],
+          why: 'First make the scene safe (machine off, power off), or more people get hurt; then help the injured at once. You investigate with those who were there, because that shows what has to change in the system. Then you share the lesson.',
         },
       ],
       situation: {
@@ -2133,7 +2133,7 @@ export default {
           id: 'start',
           title: 'Starting fast',
           teach: [
-            'An incident investigation asks what happened, why it made sense to the people at the time, and what in the system has to change. It does not ask who to blame.\n\nStart fast: care for the people, make the scene safe, keep evidence such as photos, machine settings and logbooks, and talk to those involved, ideally within a day, before memories fade and blend. After a serious accident the Netherlands Labour Authority may investigate too; your own investigation runs alongside.',
+            'An incident investigation asks what happened, why it made sense to the people at the time, and what in the system has to change. It does not ask who to blame.\n\nStart fast: make the scene safe, also for yourself, help the injured, keep evidence such as photos, machine settings and logbooks, and talk to those involved, ideally within a day, before memories fade. After a serious accident the Netherlands Labour Authority may investigate too; until then, touch the scene as little as possible. Your own investigation runs alongside.',
           ],
           why: ['Anyone who looks for blame after an incident gets silent people. Recording evidence quickly and talking before memories fade keeps the story close to what really happened.'],
           simpler: ['Think of a cellar that has flooded. Whoever takes photos at once of the water level, the wet walls and the drain can show later what happened. Wait a week and everything is cleared up and nobody remembers it well.'],
@@ -2216,10 +2216,10 @@ export default {
           why: 'Causes only make sense against what people knew at each moment, not against what you know now. If you look for who deviated or stop at the last event, you miss why it seemed logical.',
         },
         {
-          q: 'After a serious accident the plant wants to clear the spot quickly so production can continue. What must be on record before the spot is released?',
-          options: ['The people involved have already signed the draft report', 'The insurer has assessed the size of the damage', 'The Labour Authority has taken over the investigation', 'Photos, machine settings and logbooks have been recorded'],
+          q: 'After a serious accident the Labour Authority has released the scene. The plant wants to clear up and produce again. What must be arranged first for your own investigation?',
+          options: ['The people involved have already signed the draft report', 'The insurer has assessed the size of the damage', 'The Labour Authority has finished its own report', 'Photos, machine settings and logbooks have been recorded'],
           answer: 'Photos, machine settings and logbooks have been recorded',
-          why: 'Evidence disappears once the spot is cleared and memories fade. The plant’s investigation runs alongside the inspectorate’s, so you do not hand it over.',
+          why: 'Evidence disappears once the scene is cleared. Your own investigation runs alongside the inspectorate’s, so do not wait for its report. Until the inspector has been, you touch the scene as little as possible.',
         },
         {
           q: 'A cleaner was hit by a closing roller door at night. The draft report says “walked through without looking”. Which question moves the investigation forward?',
@@ -2232,8 +2232,8 @@ export default {
         {
           q: 'There has been a serious accident and you are helping to investigate it. In what order does that go?',
           kind: 'order',
-          items: ['Help the injured and make the scene safe', 'Keep the evidence and hear those involved, ideally within a day', 'Put what you saw and heard on a timeline', 'Search that timeline for factors in the task, machine and organisation'],
-          why: 'First the people and the scene. Then you record what is still there and talk to people before memories fade. From that you build a timeline, and it shows which factors played a part.',
+          items: ['Make the scene safe, also for yourself, and help the injured', 'Keep the evidence and hear those involved, ideally within a day', 'Put what you saw and heard on a timeline', 'Search that timeline for factors in the task, machine and organisation'],
+          why: 'First make the scene safe (machine off, power off), or more people get hurt; then help the injured at once. Then you record evidence and talk to people before memories fade. From that you build a timeline, and it shows which factors played a part.',
         },
         {
           q: 'The investigation of an accident is nearly done. Which points belong to closing it properly? Select all that apply.',
@@ -2368,8 +2368,8 @@ export default {
         {
           q: 'TRIR and LTIF are two figures for injuries per hour worked. What does the TRIR count differently from the LTIF?',
           hint: 'Look at the letters: the R in TRIR and the LT in LTIF. Which injuries fall under each?',
-          options: ['The TRIR counts near misses instead of injuries', 'The TRIR counts injuries per year, the LTIF per quarter', 'The TRIR also counts serious injuries without lost time', 'The TRIR counts the hours of the crew who got hurt'],
-          answer: 'The TRIR also counts serious injuries without lost time',
+          options: ['The TRIR counts near misses instead of injuries', 'The TRIR counts injuries per year, the LTIF per quarter', 'The TRIR also counts injuries without lost time', 'The TRIR counts the hours of the crew who got hurt'],
+          answer: 'The TRIR also counts injuries without lost time',
           why: 'The TRIR counts recordable injuries that need more than first aid, with or without lost time. The LTIF only counts injuries that cause lost time.',
         },
         {
@@ -2379,16 +2379,16 @@ export default {
           why: 'It measures whether the barrier against that serious risk works, before anyone gets hurt.',
         },
         {
-          q: 'The management team gives site directors a bonus when the LTIF, the number of accidents causing time off per million hours, falls. What is then most likely to happen?',
-          options: ['LTIF becomes a more accurate measure over time', 'Serious accidents will drop faster', 'Sites will report more honestly, because LTIF now counts', 'Injuries get hidden; the work gets distorted'],
-          answer: 'Injuries get hidden; the work gets distorted',
+          q: 'The management team gives site directors a bonus when the number of accidents causing time off per hour worked (the LTIF) falls. What is then most likely to happen?',
+          options: ['LTIF becomes a more accurate measure over time', 'Serious accidents will drop faster', 'Sites will report more honestly, because LTIF now counts', 'Injuries get hidden, because that keeps the figure low'],
+          answer: 'Injuries get hidden, because that keeps the figure low',
           why: 'The more a number decides rewards, the more it is corrupted and the more it bends the work it watches. This is known as Campbell’s law.',
         },
         {
-          q: 'A site has had a low LTIF for years. What does that say about the risk of fatal accidents there?',
+          q: 'A site has had few accidents causing time off per hour worked for years: a low LTIF. What does that say about the risk of fatal accidents there?',
           options: ['Little, because the LTIF mostly counts minor injuries', 'That risk is small, because the figures are good', 'That risk is as small as at a site with more accidents', 'That risk falls by itself as long as the LTIF keeps falling'],
           answer: 'Little, because the LTIF mostly counts minor injuries',
-          why: 'Texas City had good figures for personal injuries and still suffered a major explosion. Serious risks need their own indicators.',
+          why: 'The Texas City refinery had good figures for personal injuries and still suffered a major explosion in 2005. Serious risks need their own indicators.',
         },
         {
           q: 'A department of thirty people had no lost-time injuries for two years. What is the wisest conclusion?',
