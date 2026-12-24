@@ -68,7 +68,7 @@ export default {
       options: ['Plan job X and tell the customers, then swap in job Y if the permit turns out late', 'Leave the crew without a job until the permit for job X arrives, to keep the priority order', 'Plan job X and have the crew prepare the cable route already, so the permit can follow', 'Plan job Y on those days, and let job X enter the schedule once its permit is in hand'],
       answer: 'Plan job Y on those days, and let job X enter the schedule once its permit is in hand',
       close: 'Plan job X and tell the customers, then swap in job Y if the permit turns out late',
-      why: 'A job enters the schedule only when everything is ready, the permit included. Job Y is ready and keeps the crew at work. Announcing job X and swapping later is fine when the permit is almost certain to arrive on Monday; here it may be Wednesday, and then 80 customers get a second letter.',
+      why: 'A job enters the schedule only when everything is ready, the permit included. Job Y is ready and keeps the crew at work. Announcing job X and swapping later is defensible only when the permit is almost certain to arrive in time; here it may be Wednesday, and then 80 customers get a second letter.',
     },
     {
       id: 'b7',

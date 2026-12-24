@@ -192,7 +192,7 @@ export default {
       ],
       answer: 'Build the parallel line: the flow splits over two lines, so the friction drop falls to a fraction and no production is lost',
       close: 'Replace the line by a larger diameter: the drop falls the most and the pump needs the least energy for years to come',
-      why: 'Two equal lines each carry half of the flow. The pressure drop then falls to about a quarter and the plant keeps running. A larger line works too, but costs ten days of production here; it wins when the plant is down anyway. A stronger pump keeps paying for the high friction, which rises with the square of the flow.'
+      why: 'Two equal lines each carry half of the flow. The pressure drop then falls to less than half, even at the higher flow, and the plant keeps running. A larger line works too, but costs ten days of production here; it wins when the plant is down anyway. A stronger pump keeps paying for the high friction.'
     },
     // ---- pumps: Pumps ----
     {

@@ -3523,14 +3523,14 @@ export default {
           q: 'Twee beugels van hetzelfde hogesterktestaal moeten goedkoop worden verbonden en dragen een zware last. Ze hoeven nooit uit elkaar en hoeven niet af te dichten. Wat is de beste gebruikelijke keuze?',
           kind: 'best',
           options: [
-            'Lassen: dat is sterk en de laagste prijs',
+            'Lassen: dat is sterk en kost weinig',
             'Lijm met klinknagels als hybride verbinding',
             'Bouten met een lage voorspanning in de verbinding',
             'De platen clinchen zonder las',
           ],
-          answer: 'Lassen: dat is sterk en de laagste prijs',
+          answer: 'Lassen: dat is sterk en kost weinig',
           close: 'De platen clinchen zonder las',
-          why: 'De verbinding wordt zwaar belast, en voor hetzelfde hogesterktestaal geeft lassen de sterkste verbinding tegen de laagste kosten. Clinchen kost ook weinig, maar draagt minder: dat wint bij dunne, gelakte plaat met een lage belasting. Lijm met nagels en bouten lossen problemen op die deze verbinding niet heeft.',
+          why: 'De verbinding wordt zwaar belast, en voor hetzelfde hogesterktestaal geeft lassen een sterke verbinding voor weinig geld. Clinchen kan nog minder kosten, maar draagt ook minder: dat wint bij dunne, gelakte plaat met een lage belasting. Lijm met nagels en bouten lossen problemen op die deze verbinding niet heeft.',
         },
       ],
       practice: [
@@ -4586,6 +4586,7 @@ export default {
         },
         {
           q: 'Een bedrijf last lange liggers in één keer van het ene eind naar het andere, en elke ligger komt even krom uit. Wat is de beste wijziging?',
+          kind: 'best',
           options: [
             'Eerst hechten, dan vanuit het midden naar buiten lassen',
             'Sneller lassen zodat de warmte minder tijd heeft om te verspreiden',
@@ -4593,7 +4594,8 @@ export default {
             'De liggers achteraf rechtrekken met een pers',
           ],
           answer: 'Eerst hechten, dan vanuit het midden naar buiten lassen',
-          why: 'Lassen in één richting trekt de krimpkrachten één kant op, dus de ligger buigt. Hechten en vanuit het midden naar buiten lassen laat de krachten aan beide kanten elkaar opheffen. Achteraf richten bestrijdt alleen het symptoom, bij elke ligger opnieuw.',
+          close: 'Sneller lassen zodat de warmte minder tijd heeft om te verspreiden',
+          why: 'Elke ligger wordt in één richting gelast en komt even krom uit: de krimp trekt steeds één kant op. Hechten en vanuit het midden lassen laat de krachten elkaar opheffen. Sneller lassen helpt ook tegen vervorming, en is de goede volgende stap als de volgorde al klopt. Achteraf richten bestrijdt alleen het symptoom.',
         },
       ],
       practice: [

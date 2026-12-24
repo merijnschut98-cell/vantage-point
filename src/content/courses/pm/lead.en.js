@@ -1466,6 +1466,7 @@ export default {
       practice: [
         {
           q: 'A colleague hands in a report with a clear calculation error on the summary page. What is the best way to say so?',
+          kind: 'best',
           options: [
             'Say you care, point to the error specifically and ask what would help',
             'Quietly fix the error, so the colleague need not worry',
@@ -1473,7 +1474,8 @@ export default {
             'Point to the error specifically, but without saying you mean well by the colleague',
           ],
           answer: 'Say you care, point to the error specifically and ask what would help',
-          why: 'Care and a specific pointer together are Radical Candor. Only naming the error lacks the care, staying silent lacks the challenge, and “sloppy” is a label.',
+          close: 'Point to the error specifically, but without saying you mean well by the colleague',
+          why: 'An error on the summary page is painful. If you add that you mean well, the colleague can hear it and act on it: that is Radical Candor. Only pointing to the error is enough when the colleague already knows you are on their side. Staying silent does not help, and “sloppy” is a label.',
         },
       ],
       situation: {

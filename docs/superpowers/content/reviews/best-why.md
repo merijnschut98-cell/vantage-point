@@ -28,7 +28,7 @@ Others: fluids cavitation r5 (a very small NPSH margin called safe), transformer
 
 | Module | Lessons | Bank | Label removed | Explanation rewritten | Gevorderd/Expert |
 |---|---|---|---|---|---|
-| eng.joining | 15 to 4 | 2 to 2 | spot r5, spotlobe r4, inspection r5, ndt r5, bolts r5, bolting r7, jointdesign r5, rivets r5, weldcell r5, fixturing r5, weldsystem r5 | defects r5, weldrca r5, bonding r6*, arcon r6; b1 | 2 + 0 |
+| eng.joining | 15 to 5 | 2 to 2 | spot r5, spotlobe r4, inspection r5, ndt r5, bolts r5, bolting r7, jointdesign r5, rivets r5, weldcell r5, weldsystem r5 | defects r5, weldrca r5, bonding r6*, arcon r6; b1 | 2 + 0 |
 | eng.switchgear | 1 to 1 | 3 to 2 | b30 | - | 1 + 2 |
 | eng.transformers | 15 to 8 | 2 to 2 | principle p0, losses p0, dga p0, cables p0, faults p0, connections p0, standard p0 | voltage p0, ageing p0*, loading p0, health p0, diagnostics p0, rating p0, procurement p0*, wave p0*; b26 | 6 + 2 |
 | eng.gridops | 4 to 3 | 4 to 4 | fieldlean r0 | crews r0, control r5, assets r0; b6*, b24, b38 | 2 + 2 |
@@ -63,7 +63,7 @@ Others: fluids cavitation r5 (a very small NPSH margin called safe), transformer
 | pm.formats | 7 to 7 | 3 to 3 | - | system r3; b16, b20 | 7 + 3 |
 | pm.scaled | 9 to 8 | 7 to 7 | epics r0 | b6, b26, b29, b36, b40 | 8 + 7 |
 | pm.agile | 0 to 0 | 3 to 3 | - | b8, b25, b33 | 0 + 1 |
-| pm.lead | 16 to 8 | 8 to 8 | power p0, persuade p0, influence p0, coalition p0, candor p0, triggers p0, self p0, safety p0 | feedback p0, difficult p0, listen p0, kata p0, cycle p0, situational p0, stages p0, teams p0; b7, b9 | 4 + 6 |
+| pm.lead | 16 to 9 | 8 to 8 | power p0, persuade p0, influence p0, coalition p0, triggers p0, self p0, safety p0 | feedback p0, difficult p0, listen p0, kata p0, cycle p0, situational p0, stages p0, teams p0; b7, b9 | 4 + 6 |
 | pm.stuck | 0 to 0 | 3 to 3 | - | b2, b22 | 0 + 1 |
 | pm.negotiate | 0 to 0 | 1 to 1 | - | - | 0 + 0 |
 | pm.outside | 0 to 0 | 2 to 2 | - | b3 | 0 + 0 |
@@ -95,3 +95,35 @@ In eng.safety a second-best answer is often simply unsafe; there the choice shou
 
 - speak.voice went from 24 to 5. Most runner-ups there were habits the lesson advises against.
 - Many "it is right when ..." clauses are plain reasoning from the lesson, not from a source. For engineering a subject expert could look at gridops b6 and transformers ageing p0, procurement p0 and wave p0, where a fact was added to the question.
+
+## Review (24 December 2026)
+
+Verdict: merge. A second reader read all 176 new explanations in nl and en, the eight changed questions with their lessons, and all 108 removed labels.
+
+### The eight questions with a new fact
+
+All eight facts are plausible, decide the question, stand in nl and en, and agree with the lesson. Sources opened on 24 December 2026:
+
+- gridops b6: the benchmark of the Last Planner System (Ballard and Tommelein 2016, p2sl.berkeley.edu) lets work into the week plan only when its constraints are gone, and allows a "reasonable bet" by exception. So planning job X is defensible only when the permit is almost certain; the explanation now says "only".
+- joining bonding r6: TWI (twi-global.com, clinching and self-piercing riveting compared with spot welding) rates clinching lower than spot welding in shear and peel, and lower in cost per joint. So "welding has the lowest cost" was wrong; the explanation and the Dutch option are repaired.
+- transformers wave p0: Alliander (annual report 2025, circular economy) has stations from the grid checked and refurbished, and says demand for them stays behind supply. Enough spares in stock is therefore a normal situation.
+- transformers ageing p0 and procurement p0: checked against the lesson and search results only (IEC 60076-7 on heat and ageing; lead times). No source opened gives the exact ranking rule or the lead time for Dutch grid operators.
+- gridplanning prioritise r1, pm.analyse b39, voice stress r1: the fact is a situation, not a claim; the lesson agrees.
+
+### Repaired
+
+- fluids b10: the pressure drop falls to a quarter only at the same flow; here the flow rises by a quarter (0.625 squared is about 0.4). Now "less than half".
+- gridplanning investment p0: it said that station B is needed in one scenario and that its permits help in every scenario. Now it says why starting the permits is safe.
+- pm.formats b20: the runner-up was called right in exactly the situation of the question. Now: when something below the chart is still open.
+- mechanics b39: names the fact that decides (this member pulls). gridops b24: Dutch grammar. pm.land b17, pm.intake b4 and b40, pm.agile b25: nl and en said different things or a quote was unclear. machining b19: was over 60 words.
+- Two labels back, with a new explanation. joining fixturing r5: welding faster does help against distortion (TWI, job knowledge 36: high welding speeds). pm.lead candor p0: only naming the error is enough when the colleague knows you are on their side, as the lesson says itself.
+
+The totals are now 393 `best` questions (186 in lessons, 207 in banks) and 106 removed labels.
+
+### Removed labels
+
+The other 106 are rightly gone. In speak.voice all 19 were read again: the runner-up is false (melody r0), unsafe (breath r3, voiceday r2) or the very habit the lesson advises against (comparing with a colleague, talking louder, apologising). None comes back; more choice there needs new questions.
+
+### Spoilers
+
+None found. The check was a word comparison, per module and in Dutch, of every new explanation with the answers of the other questions; the hits were read by hand. It does not catch an answer given away in other words.

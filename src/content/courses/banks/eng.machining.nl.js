@@ -202,7 +202,7 @@ export default {
       q: "In een serie blinde M6-gaten in stalen beugels breekt ongeveer één tap op de 200, steeds vlak bij de bodem van het gat. Het geboorde gat is precies zo diep als de draad. Wat is de beste eerste aanpassing?",
       options: ["Boor het kerngat dieper dan de draad, zodat de spanen ruimte onder de tap hebben in plaats van vast te lopen","Laat de tap iets langzamer lopen, zodat de draad zachter wordt gesneden","Gebruik een groter kerngat, dat de draad makkelijker te snijden maakt","Maak de ingang van het gat ruimer afgeschuind, zodat de tap rechter begint en de eerste gangen van de draad schoon snijdt"],
       answer: "Boor het kerngat dieper dan de draad, zodat de spanen ruimte onder de tap hebben in plaats van vast te lopen",
-      why: "In een blind gat kunnen de spanen nergens heen: ze stapelen zich op tegen de bodem en klemmen de tap vast, en daarom breken taps daar. Het kerngat dieper boren geeft de spanen ruimte onder de tap. Een tragere tap laat de oorzaak bestaan, een groter kerngat laat minder draad over, en een betere ingang heeft niets met de bodem te maken.",
+      why: "In een blind gat kunnen de spanen nergens heen: ze stapelen zich op tegen de bodem en klemmen de tap vast. Het kerngat dieper boren geeft de spanen ruimte onder de tap. Een tragere tap laat de oorzaak bestaan, een groter kerngat laat minder draad over, en een betere ingang heeft niets met de bodem te maken.",
     },
     {
       id: "b20",

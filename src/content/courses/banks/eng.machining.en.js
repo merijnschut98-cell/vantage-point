@@ -202,7 +202,7 @@ export default {
       q: "In a series of M6 blind holes in steel brackets, one tap in about 200 breaks, always close to the bottom of the hole. The drilled hole is exactly as deep as the thread. What is the best change to try first?",
       options: ["Drill the core hole deeper than the thread, so the chips have room below the tap instead of jamming","Slow the tap down a little, so that the thread is cut more gently","Use a larger core hole, which makes the thread easier to cut","Chamfer the entrance of the hole more, so that the tap starts straighter and cuts the first turns of the thread cleanly"],
       answer: "Drill the core hole deeper than the thread, so the chips have room below the tap instead of jamming",
-      why: "In a blind hole the chips have nowhere to go: they pile up against the bottom and jam the tap, and that is why taps break there. Drilling the hole deeper gives the chips room below the tap. A slower tap leaves the cause in place, a larger hole leaves less thread, and a better entry has nothing to do with the bottom.",
+      why: "In a blind hole the chips have nowhere to go: they pile up against the bottom and jam the tap. Drilling the hole deeper gives the chips room below the tap. A slower tap leaves the cause in place, a larger hole leaves less thread, and a better entry has nothing to do with the bottom.",
     },
     {
       id: "b20",

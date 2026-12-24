@@ -225,7 +225,7 @@ export default {
       options: ['Ask what is still open; if everything is fixed, call it a presentation', 'Run it as asked, but say in the invitation that the chart is fixed', 'Run it as asked, because the feeling of being involved is what counts here', 'Turn down the workshop and leave it to another facilitator'],
       answer: 'Ask what is still open; if everything is fixed, call it a presentation',
       close: 'Run it as asked, but say in the invitation that the chart is fixed',
-      why: 'The chart is already fixed, so first ask what is still open. If that is nothing, it is not a workshop but a presentation, and you call it that. With a warning in the invitation it is still called a workshop. That fits when the sponsor cannot change anything any more and you still want to tell the employees honestly.',
+      why: 'The chart is already fixed, so first ask what is still open. If that is nothing, it is not a workshop but a presentation, and you call it that. With a warning in the invitation it is still called a workshop. That fits when something below the chart is really still open, such as who takes on which task.',
     },
     {
       id: 'b21',

@@ -1633,7 +1633,7 @@ export default {
           options: ['Het hele station nu bouwen, omdat het hoge scenario kan komen', 'Vergunningen starten op de eigen locatie en later beslissen over bouwen', 'B uit het plan halen, omdat hij niet in het lage scenario nodig is', 'Wachten tot de vraag zeker is en dan de locatie zoeken'],
           answer: 'Vergunningen starten op de eigen locatie en later beslissen over bouwen',
           close: 'Het hele station nu bouwen, omdat het hoge scenario kan komen',
-          why: 'B is alleen in het hoge scenario nodig. Vergunningen aanvragen duurt lang en helpt in elk scenario, dus dat doe je nu. Het hele station nu bouwen is veel geld voor iets wat misschien niet nodig is; dat is goed als B ook in het lage scenario over zijn grens gaat.',
+          why: 'B is alleen in het hoge scenario nodig. Vergunningen duren lang, dus start je ze nu, dan ben je op tijd als dat scenario komt. Blijft het uit, dan heb je nog niets gebouwd. Het hele station nu bouwen is goed als B ook in het lage scenario over zijn grens gaat.',
         },
       ],
       situation: {

@@ -3519,7 +3519,7 @@ export default {
           ],
           answer: 'A weld: same steel, strong and cheap',
           close: 'Clinching the sheets without a weld',
-          why: 'The joint carries a heavy load, and for the same high-strength steel welding gives the strongest joint at the lowest cost. Clinching is cheap too, but carries less: it wins for thin, painted sheet under a low load. Adhesive with rivets and bolts solve problems that this joint does not have.',
+          why: 'The joint carries a heavy load, and for the same high-strength steel welding gives a strong joint for little money. Clinching can cost even less, but also carries less: it wins for thin, painted sheet under a low load. Adhesive with rivets and bolts solve problems that this joint does not have.',
         },
       ],
       practice: [
@@ -4577,6 +4577,7 @@ export default {
         },
         {
           q: 'A shop welds long beams from one end to the other in one go, and every beam comes out bent the same way. What is the best change?',
+          kind: 'best',
           options: [
             'Tack first, then weld from the middle outward',
             'Weld faster so that the heat has less time to spread',
@@ -4584,7 +4585,8 @@ export default {
             'Straighten the beams afterwards with a press',
           ],
           answer: 'Tack first, then weld from the middle outward',
-          why: 'Welding in one direction pulls the shrinkage forces one way, so the beam bends. Tacking and welding from the middle outward lets the forces on both sides cancel. Straightening afterwards only treats the symptom, on every beam again.',
+          close: 'Weld faster so that the heat has less time to spread',
+          why: 'Every beam is welded in one direction and comes out bent the same way: the shrinkage keeps pulling one way. Tacking and welding from the middle lets the forces cancel. Welding faster helps against distortion too, and is the right next step once the sequence is right. Straightening afterwards only treats the symptom.',
         },
       ],
       practice: [

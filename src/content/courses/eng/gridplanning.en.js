@@ -1631,7 +1631,7 @@ export default {
           options: ['Build the whole station now, because the high scenario may come', 'Start permits on the owned site and decide on building later', 'Take B out of the plan, because it is not needed in the low scenario', 'Wait until demand is certain and then look for a site'],
           answer: 'Start permits on the owned site and decide on building later',
           close: 'Build the whole station now, because the high scenario may come',
-          why: 'B is needed only in the high scenario. Applying for permits takes long and helps in every scenario, so you do that now. Building the whole station now is a lot of money for something that may not be needed; it is right if B also goes over its limit in the low scenario.',
+          why: 'B is needed only in the high scenario. Permits take long, so if you start them now, you are in time when that scenario comes. If it does not, you have not built anything yet. Building the whole station now is right if B also goes over its limit in the low scenario.',
         },
       ],
       situation: {

@@ -411,7 +411,7 @@ export default {
       options: ["De winst is echt bij een balk op buiging, dus controleer eerst of dit element echt een trekstaaf is en niet ook op buiging wordt belast","Op trek verdwijnt de winst: E gedeeld door dichtheid is bijna gelijk, dus gelijke stijfheid betekent ongeveer gelijk gewicht","Titaan is sterker dan staal, dus een dunnere staaf geeft dezelfde stijfheid en weegt veel minder","De winst is zo’n 40%, het verschil in dichtheid, want het gewicht van een staaf volgt zijn dichtheid"],
       answer: "Op trek verdwijnt de winst: E gedeeld door dichtheid is bijna gelijk, dus gelijke stijfheid betekent ongeveer gelijk gewicht",
       close: "De winst is echt bij een balk op buiging, dus controleer eerst of dit element echt een trekstaaf is en niet ook op buiging wordt belast",
-      why: "Voor dezelfde rek heeft een materiaal met een lagere E een groter oppervlak nodig, en de lagere dichtheid gaat op aan dat grotere volume. Omdat E gedeeld door dichtheid voor staal, aluminium en titaan bijna gelijk is, is er geen gewichtswinst. Alleen bij buiging, waar de dikte tot de derde telt, kan een lichter materiaal winnen.",
+      why: "Voor dezelfde rek heeft een materiaal met een lagere E een groter oppervlak nodig, en de lagere dichtheid gaat op aan dat grotere volume. Omdat E gedeeld door dichtheid voor staal, aluminium en titaan bijna gelijk is, is er geen gewichtswinst. Een lichter materiaal wint alleen bij buiging, waar de dikte tot de derde telt; dit element trekt.",
     },
     {
       id: "b40",
