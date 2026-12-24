@@ -590,3 +590,12 @@ test('what counts lessons counts these: today\'s step, the refresh before an eve
   assert.equal(prep.length, 5);
   assert.ok(prep.every((id) => asked.has(id)));
 });
+
+test('a question rewritten to stand on its own is off the list and can be asked', async () => {
+  const data = MODULES.find((m) => m.id === 'perf.data');
+  for (const lang of ['nl', 'en']) {
+    const content = await loadModule(data.subject, data.id, lang);
+    const q = recallQuestions(content.lessons.find((l) => l.id === 'perf.data.blindspot')).find((x) => x.id === 'perf.data.blindspot#r4');
+    assert.ok(standsAlone(q), lang);
+  }
+});

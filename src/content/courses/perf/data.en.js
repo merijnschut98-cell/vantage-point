@@ -693,7 +693,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "You are choosing how to collect data: record everything, take a sample, pull it from the system, or collect for a while until an end date. What fits each purpose?",
+     "q": "You are choosing how to collect data: record everything, take a sample, pull it from the system, or collect for a while until an end date. Which way fits which situation?",
      "pairs": [
       [
        "Every leak must be followed up the same day",
@@ -939,7 +939,7 @@ export default {
        "Commit only to what you can keep"
       ],
       [
-       "The record tracks individuals",
+       "Your list tracks what each person does",
        "Check works council and privacy first"
       ]
      ],
@@ -1597,7 +1597,7 @@ export default {
      "why": "That sentence says what is missing and which way it leans. The other three do not say how to read the number."
     },
     {
-     "q": "An engineer takes the dimensions of a part. The margin is tight, as one is very close to the reject line, and every measurement has some error. Which question do you ask him?",
+     "q": "An engineer takes the dimensions of a part. You are deciding on a tight margin: one dimension is very close to the reject line. Which question do you ask him?",
      "options": [
       "Can you take the dimensions again until they fall within the margin?",
       "Is the measurement error small enough to tell good from bad here?",
@@ -2101,7 +2101,7 @@ export default {
       "Find out which sum gives the board its 42",
       "Open the records that are in that sum",
       "Ask the operator how and when he filled in those records",
-      "Find out what happened on the line at the times he gave"
+      "Test what he tells you against what happened on the line at those times"
      ],
      "why": "Walking back starts at the result and ends at what happened on the floor."
     }
@@ -2612,8 +2612,8 @@ export default {
      "items": [
       "Check that both lists use the same period and the same filter",
       "Bring together the lines in both lists that have the same job number",
-      "After linking, split the lines into: only left, only right, equal, different",
-      "Find the causes in each group and count them"
+      "Then split the lines into four piles: equal, different, only in one list, only in the other",
+      "Find the causes in each pile and count them"
      ],
      "why": "First rule out the rough difference, then link, then sort, and only then explain."
     }
@@ -3468,11 +3468,11 @@ export default {
        "Show the mix per kind"
       ],
       [
-       "Two percentages of groups of unequal size",
+       "One percentage for two groups of unequal size",
        "Add up the counts, then divide"
       ],
       [
-       "Two percentiles of two crews",
+       "One percentile for two crews together",
        "Work it out again on the single cases"
       ]
      ],

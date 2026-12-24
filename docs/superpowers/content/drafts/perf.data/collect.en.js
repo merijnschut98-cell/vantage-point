@@ -481,7 +481,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'You are choosing how to collect data: record everything, take a sample, pull it from the system, or collect for a while until an end date. What fits each purpose?',
+          q: 'You are choosing how to collect data: record everything, take a sample, pull it from the system, or collect for a while until an end date. Which way fits which situation?',
           pairs: [
             ['Every leak must be followed up the same day', 'Record everything'],
             ['Knowing roughly where the waiting time is', 'Take a sample'],
@@ -650,7 +650,7 @@ export default {
             ['A technician asks who sees his lines', 'Name who has access'],
             ['He asks why you want to know this', 'Name the question it answers'],
             ['He asks whether it goes into his review', 'Commit only to what you can keep'],
-            ['The record tracks individuals', 'Check works council and privacy first'],
+            ['Your list tracks what each person does', 'Check works council and privacy first'],
           ],
           why: 'Each worry asks for a concrete answer. General reassurance takes nothing away.',
         },

@@ -421,7 +421,7 @@ export default {
           why: 'Die zin zegt wat mist en welke kant het op wijkt. De andere drie zeggen niet hoe je het cijfer moet lezen.',
         },
         {
-          q: 'Een engineer neemt de maten van een onderdeel op. De marge is krap, want één maat ligt vlak bij de grens van afkeuren, en bij elke meting zit een kleine fout. Welke vraag stel je hem?',
+          q: 'Een engineer neemt de maten van een onderdeel op. Jullie beslissen op een krappe marge: één maat ligt vlak bij de grens van afkeuren. Welke vraag stel je hem?',
           options: ['Kun je de maten nog eens nemen tot ze binnen de marge vallen?', 'Is de meetfout klein genoeg om bij die marge goed van fout te scheiden?', 'Kunnen we de marge wat ruimer zetten, zodat de maten die je nu hebt erin passen?', 'Weet je zeker dat de operator de maten van dit onderdeel wel goed heeft genomen?'],
           answer: 'Is de meetfout klein genoeg om bij die marge goed van fout te scheiden?',
           why: 'Dat legt de fout naast het besluit. Opnieuw meten tot het past, de marge oprekken of iemand verdenken helpt niet.',

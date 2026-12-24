@@ -453,8 +453,8 @@ export default {
           q: 'You want to put figures about two kinds of work or two crews on the board fairly. Match each case to what you do.',
           pairs: [
             ['The total falls while both kinds rise', 'Show the mix per kind'],
-            ['Two percentages of groups of unequal size', 'Add up the counts, then divide'],
-            ['Two percentiles of two crews', 'Work it out again on the single cases'],
+            ['One percentage for two groups of unequal size', 'Add up the counts, then divide'],
+            ['One percentile for two crews together', 'Work it out again on the single cases'],
           ],
           why: 'With a shifted mix you show the counts, percentages you do not simply add, and a percentile comes from all cases together.',
         },

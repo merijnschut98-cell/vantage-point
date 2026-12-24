@@ -693,7 +693,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Je kiest hoe je gegevens verzamelt: alles vastleggen, een steekproef, uit het systeem halen, of tijdelijk verzamelen tot een einddatum. Wat past bij elk doel?",
+     "q": "Je kiest hoe je gegevens verzamelt: alles vastleggen, een steekproef, uit het systeem halen, of tijdelijk verzamelen tot een einddatum. Welke manier past bij welke situatie?",
      "pairs": [
       [
        "Elke lekkage moet dezelfde dag worden opgevolgd",
@@ -939,7 +939,7 @@ export default {
        "Zeg alleen toe wat je kunt waarmaken"
       ],
       [
-       "De registratie volgt personen",
+       "Je lijst houdt per persoon bij wat iemand doet",
        "Eerst ondernemingsraad en privacyregels nagaan"
       ]
      ],
@@ -1597,7 +1597,7 @@ export default {
      "why": "Die zin zegt wat mist en welke kant het op wijkt. De andere drie zeggen niet hoe je het cijfer moet lezen."
     },
     {
-     "q": "Een engineer neemt de maten van een onderdeel op. De marge is krap, want één maat ligt vlak bij de grens van afkeuren, en bij elke meting zit een kleine fout. Welke vraag stel je hem?",
+     "q": "Een engineer neemt de maten van een onderdeel op. Jullie beslissen op een krappe marge: één maat ligt vlak bij de grens van afkeuren. Welke vraag stel je hem?",
      "options": [
       "Kun je de maten nog eens nemen tot ze binnen de marge vallen?",
       "Is de meetfout klein genoeg om bij die marge goed van fout te scheiden?",
@@ -2101,7 +2101,7 @@ export default {
       "Zoek uit met welke optelling het bord aan 42 komt",
       "Open de regels die in die optelling zitten",
       "Vraag de operator hoe en wanneer hij die regels invulde",
-      "Ga na wat er op de genoemde tijden op de lijn gebeurde"
+      "Toets wat hij vertelt aan wat er op die tijden op de lijn gebeurde"
      ],
      "why": "Teruglopen begint bij de uitkomst en eindigt bij wat er op de vloer is gebeurd."
     }
@@ -2612,8 +2612,8 @@ export default {
      "items": [
       "Kijk of beide lijsten dezelfde periode en hetzelfde filter hebben",
       "Zoek in beide lijsten de regels met hetzelfde klusnummer bij elkaar",
-      "Verdeel na dat koppelen de regels over: alleen links, alleen rechts, gelijk, anders",
-      "Zoek per groep de oorzaken en tel ze"
+      "Verdeel de regels daarna in vier stapels: gelijk, verschillend, alleen in de ene lijst, alleen in de andere",
+      "Zoek per stapel de oorzaken en tel ze"
      ],
      "why": "Eerst het grove verschil uitsluiten, dan koppelen, dan sorteren en pas dan verklaren."
     }
@@ -3468,11 +3468,11 @@ export default {
        "De mix per soort laten zien"
       ],
       [
-       "Twee percentages van ongelijk grote groepen",
+       "Eén percentage voor twee ongelijk grote groepen",
        "De aantallen optellen en dan delen"
       ],
       [
-       "Twee percentielen van twee ploegen",
+       "Eén percentiel voor twee ploegen samen",
        "Opnieuw rekenen op de losse gevallen"
       ]
      ],

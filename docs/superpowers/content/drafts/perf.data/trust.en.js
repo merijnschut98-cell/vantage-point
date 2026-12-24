@@ -421,7 +421,7 @@ export default {
           why: 'That sentence says what is missing and which way it leans. The other three do not say how to read the number.',
         },
         {
-          q: 'An engineer takes the dimensions of a part. The margin is tight, as one is very close to the reject line, and every measurement has some error. Which question do you ask him?',
+          q: 'An engineer takes the dimensions of a part. You are deciding on a tight margin: one dimension is very close to the reject line. Which question do you ask him?',
           options: ['Can you take the dimensions again until they fall within the margin?', 'Is the measurement error small enough to tell good from bad here?', 'Could we widen the margin a little, so that the dimensions fit inside?', 'Are you sure the operator has taken these dimensions correctly?'],
           answer: 'Is the measurement error small enough to tell good from bad here?',
           why: 'It puts the error next to the decision. Measuring again until it fits, widening the margin or suspecting someone does not help.',

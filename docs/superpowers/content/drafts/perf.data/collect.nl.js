@@ -481,7 +481,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Je kiest hoe je gegevens verzamelt: alles vastleggen, een steekproef, uit het systeem halen, of tijdelijk verzamelen tot een einddatum. Wat past bij elk doel?',
+          q: 'Je kiest hoe je gegevens verzamelt: alles vastleggen, een steekproef, uit het systeem halen, of tijdelijk verzamelen tot een einddatum. Welke manier past bij welke situatie?',
           pairs: [
             ['Elke lekkage moet dezelfde dag worden opgevolgd', 'Alles vastleggen'],
             ['Ongeveer weten waar de wachttijd zit', 'Een steekproef nemen'],
@@ -650,7 +650,7 @@ export default {
             ['Een monteur vraagt wie zijn regels ziet', 'Noem wie er toegang heeft'],
             ['Hij vraagt waarom je dit wilt weten', 'Noem de vraag die je ermee beantwoordt'],
             ['Hij vraagt of het in zijn beoordeling komt', 'Zeg alleen toe wat je kunt waarmaken'],
-            ['De registratie volgt personen', 'Eerst ondernemingsraad en privacyregels nagaan'],
+            ['Je lijst houdt per persoon bij wat iemand doet', 'Eerst ondernemingsraad en privacyregels nagaan'],
           ],
           why: 'Elke zorg vraagt een concreet antwoord. Algemene geruststelling neemt niets weg.',
         },

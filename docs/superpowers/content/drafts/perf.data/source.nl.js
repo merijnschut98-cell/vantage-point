@@ -94,7 +94,7 @@ export default {
         {
           q: 'Op het bord staat dat een lijn in één dienst 42 minuten stillag. Je wilt weten of dat klopt en waar het getal vandaan komt. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Zoek uit met welke optelling het bord aan 42 komt', 'Open de regels die in die optelling zitten', 'Vraag de operator hoe en wanneer hij die regels invulde', 'Ga na wat er op de genoemde tijden op de lijn gebeurde'],
+          items: ['Zoek uit met welke optelling het bord aan 42 komt', 'Open de regels die in die optelling zitten', 'Vraag de operator hoe en wanneer hij die regels invulde', 'Toets wat hij vertelt aan wat er op die tijden op de lijn gebeurde'],
           why: 'Teruglopen begint bij de uitkomst en eindigt bij wat er op de vloer is gebeurd.',
         },
       ],
@@ -451,7 +451,7 @@ export default {
         {
           q: 'Het planningssysteem en de lijst van de teamleider tellen niet evenveel klussen. Je wilt weten waar het verschil vandaan komt. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Kijk of beide lijsten dezelfde periode en hetzelfde filter hebben', 'Zoek in beide lijsten de regels met hetzelfde klusnummer bij elkaar', 'Verdeel na dat koppelen de regels over: alleen links, alleen rechts, gelijk, anders', 'Zoek per groep de oorzaken en tel ze'],
+          items: ['Kijk of beide lijsten dezelfde periode en hetzelfde filter hebben', 'Zoek in beide lijsten de regels met hetzelfde klusnummer bij elkaar', 'Verdeel de regels daarna in vier stapels: gelijk, verschillend, alleen in de ene lijst, alleen in de andere', 'Zoek per stapel de oorzaken en tel ze'],
           why: 'Eerst het grove verschil uitsluiten, dan koppelen, dan sorteren en pas dan verklaren.',
         },
       ],

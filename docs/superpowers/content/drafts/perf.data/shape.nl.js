@@ -462,8 +462,8 @@ export default {
           q: 'Je wilt cijfers over twee soorten werk of twee ploegen eerlijk op het bord zetten. Koppel elk geval aan wat je dan doet.',
           pairs: [
             ['Het totaal daalt terwijl beide soorten stijgen', 'De mix per soort laten zien'],
-            ['Twee percentages van ongelijk grote groepen', 'De aantallen optellen en dan delen'],
-            ['Twee percentielen van twee ploegen', 'Opnieuw rekenen op de losse gevallen'],
+            ['Eén percentage voor twee ongelijk grote groepen', 'De aantallen optellen en dan delen'],
+            ['Eén percentiel voor twee ploegen samen', 'Opnieuw rekenen op de losse gevallen'],
           ],
           why: 'Bij een verschoven mix toon je de aantallen, percentages tel je niet zomaar op en een percentiel haal je uit alle gevallen samen.',
         },

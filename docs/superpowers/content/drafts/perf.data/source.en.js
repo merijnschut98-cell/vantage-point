@@ -94,7 +94,7 @@ export default {
         {
           q: 'The board says a line stood still for 42 minutes in one shift. You want to know whether that is right and where the number comes from. Put the steps in the right order.',
           kind: 'order',
-          items: ['Find out which sum gives the board its 42', 'Open the records that are in that sum', 'Ask the operator how and when he filled in those records', 'Find out what happened on the line at the times he gave'],
+          items: ['Find out which sum gives the board its 42', 'Open the records that are in that sum', 'Ask the operator how and when he filled in those records', 'Test what he tells you against what happened on the line at those times'],
           why: 'Walking back starts at the result and ends at what happened on the floor.',
         },
       ],
@@ -451,7 +451,7 @@ export default {
         {
           q: 'The planning system and the team leader’s list do not count the same number of jobs. You want to know where the gap comes from. Put the steps in the right order.',
           kind: 'order',
-          items: ['Check that both lists use the same period and the same filter', 'Bring together the lines in both lists that have the same job number', 'After linking, split the lines into: only left, only right, equal, different', 'Find the causes in each group and count them'],
+          items: ['Check that both lists use the same period and the same filter', 'Bring together the lines in both lists that have the same job number', 'Then split the lines into four piles: equal, different, only in one list, only in the other', 'Find the causes in each pile and count them'],
           why: 'First rule out the rough difference, then link, then sort, and only then explain.',
         },
       ],
