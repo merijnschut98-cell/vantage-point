@@ -13,4 +13,4 @@ Picks per step s1 to s5 (option letters). Figures from the app's own scoring.
 | Gambler | c ae c c c | 40 | learning | papier, toch | kaal |
 | Mixed | a be b c b | 66 | defensible | papier | |
 
-All 1920 paths: mean 58, strong 2.7 percent, better than "learning" 31 percent. Always the longest or the shortest option stays at 60 or under.
+All 1920 paths: mean 58, strong 2.7 percent, better than "learning" 31 percent. Always the longest option scores 46 in both languages, always the shortest 46 (nl) and 53 (en). The cap hides `kaal` in 12.5 percent of all paths, the others in 1 to 3. Played again after the review of 24 December: same shares.

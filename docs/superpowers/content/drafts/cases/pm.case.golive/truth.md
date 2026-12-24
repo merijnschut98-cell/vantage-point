@@ -5,10 +5,12 @@
 - Go-live of a new order and warehouse system at a garden furniture maker. Agreed criteria: no open blocking defects, at most five major ones with a workaround. Four major ones are open; since Wednesday the label for the biggest customer prints a wrong barcode.
 - The customer refuses a pallet without a scannable code. 40 pallets a day, 5 minutes a hand label: more than 3 hours a day. A hand label was not tested at the customer before Friday.
 - Going back is possible until Sunday 14:00 and was never rehearsed.
-- Ruben can repair the label on Wednesday at the earliest; whether he makes it, nobody knows on Friday.
-- The busiest season starts in six weeks; the next possible weekend is in three weeks, about 25,000 euros extra.
+- Ruben says the label is repaired on Wednesday; nobody can know on Friday. It takes two weeks, in every path.
+- The busiest season starts in six weeks; the next possible weekend is in three weeks, about 25,000 euros extra. The four weeks of support then run into the peak: that is the real price of waiting.
 - Ingrid decides to go in every path (one storyline); the advice colours what she and the others remember.
-- Four weeks later the label works; none of the three exit criteria is met.
+- In the go/no-go Ruben does not mention the label. Only the learner knows Sjoerd's verdict, so Ingrid can hear about it for the first time on Monday.
+- On Monday a hand label takes twice as long as thought, so the dock fills up.
+- Four weeks later the label works and the peak is a week and a half away. One of the three exit criteria is met (the queue); an urgent failure yesterday, month-end close next week.
 
 ## People
 
@@ -40,6 +42,6 @@
 | s4 b fewer orders | ok | "Best for the warehouse": possible. Named as a split. |
 | s5 b one consultant two days | ok | Could be best when money is tight; the month end is the gap. |
 
-## Not yet done
+## Reviewed
 
-No blind tier check and no domain review (design 5.1). Both are needed before the case goes into src/content/cases.
+Blind tier check and domain review on 24 December 2026: `docs/superpowers/content/reviews/cases-next-review.md`.
