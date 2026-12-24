@@ -582,7 +582,7 @@ export default {
           why: 'Literally so in the Scrum Guide: deciding on observation, and removing waste.',
         },
         {
-          q: 'Which software waste matches inventory in the factory, according to the Poppendiecks?',
+          q: 'Mary and Tom Poppendieck translated the Lean wastes into software. Which software waste is like inventory in the factory?',
           options: [
             'Defects: work that has to be redone',
             'Handoffs: work passed from one person to the next',
@@ -1061,10 +1061,10 @@ export default {
           options: [
             'It costs too much, because you pay two salaries for one job',
             'The Scrum Guide forbids it and certification bodies check it',
-            'Nobody holds up a mirror to whoever decides what is built',
+            'Nobody challenges the person who decides what gets built',
             'There are twice as many meetings to attend',
           ],
-          answer: 'Nobody holds up a mirror to whoever decides what is built',
+          answer: 'Nobody challenges the person who decides what gets built',
           why: 'The roles pull in different directions: value and speed against a healthy process. Combined, the process usually loses.',
         },
         {
@@ -1088,7 +1088,7 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Match each accountability to what sets it apart.',
+          q: 'You explain to a new team how Scrum divides the work. Match each term to what goes with it.',
           pairs: [
             [
               'Product Owner',
@@ -1964,7 +1964,7 @@ export default {
       said: 'What you hear in teams: “That story is too vague. What exactly does the planner mean by ‘overview’?”',
       recall: [
         {
-          q: 'What is the most important part of “As a [role] I want [something], so that [value]”?',
+          q: 'A user story often has the form “As a [role] I want [something], so that [value]”. What is the most important part of it?',
           options: [
             'The role: who wants it',
             'The “I want”: what gets built',
@@ -1975,7 +1975,7 @@ export default {
           why: 'The why helps the team choose between solutions and drop what doesn’t contribute.',
         },
         {
-          q: 'What do Ron Jeffries’s three Cs stand for?',
+          q: 'Ron Jeffries summed up a good user story in three Cs. What do they stand for?',
           options: [
             'Card, Conversation, Confirmation',
             'Card, Conversation, Contract',
@@ -2188,7 +2188,7 @@ export default {
       recall: [
         {
           lintOk: 'Specific comes from SMART, a memory aid almost everyone knows, which makes the mix-up believable.',
-          q: 'What does the S in INVEST stand for?',
+          q: 'INVEST is a memory aid for checking whether a user story is good. What does the S stand for?',
           options: [
             'Small: fits easily in a sprint',
             'Specific: clearly described',
@@ -2466,7 +2466,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each situation to what is going on.',
+          q: 'Teams measure their velocity, the number of story points finished per sprint. Match each situation to the explanation that fits it.',
           pairs: [
             [
               'Velocity rises, but nothing more is done',
@@ -3661,7 +3661,7 @@ export default {
           why: 'A thicker band means more items at once in that step: more goes in than comes out.',
         },
         {
-          q: 'You coach a Kanban team that looks at the board every day. Why do you steer daily by work item age?',
+          q: 'You coach a Kanban team that looks at the board every day. Why do you watch work item age daily, the time an open item has been under way?',
           options: [
             'It reassures the manager that everyone is busy',
             'Cycle time comes only at the end; age warns earlier',
@@ -3674,7 +3674,7 @@ export default {
         {
           kind: 'all',
           lintOk: 'Full scheduling and ranking people are the utilisation habits the lesson sets against managing flow.',
-          q: 'Which questions make you credible when managing flow? Select all that apply.',
+          q: 'You help a team manage the flow of work, not how busy people are. The team has an SLE, the time within which an item is usually done. Which questions do you ask then? Select all that apply.',
           options: [
             'How do we schedule everybody fully?',
             'What is our SLE and how many items are above half of it?',
@@ -3691,7 +3691,7 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'Put the steps for getting an SLE from your own data in the right order.',
+          q: 'A service level expectation (SLE) says within what time a work item will probably be done. Put the steps for getting one from your own data in the right order.',
           items: [
             'Measure the cycle times of finished items',
             'Find the 85th percentile of those times',

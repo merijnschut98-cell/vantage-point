@@ -116,14 +116,14 @@ export default {
           why: 'A new build from newer code is a new package. Test results belong to the package that was tested, so the edits go through the belt first.',
         },
         {
-          q: 'What happens in a pipeline when an automated test fails?',
+          q: 'A pipeline takes new code automatically from the developer to the user. On the way an automated test fails. What happens then?',
           options: [
             'The change goes through and the test is repeated later',
-            'The conveyor stops and the team is told at once',
+            'The change stops here and the team is told at once',
             'The test is skipped if the build did succeed',
             'The artefact goes ahead to the test environment',
           ],
-          answer: 'The conveyor stops and the team is told at once',
+          answer: 'The change stops here and the team is told at once',
           why: 'Like jidoka in Lean: stop at a fault, so you don’t pass it on to the next step.',
         },
         {
@@ -174,7 +174,7 @@ export default {
           items: [
             'Build the code (build)',
             'Run the automated tests',
-            'Keep the result as an artefact',
+            'Keep the tested result as an artefact',
             'Install the artefact on the test environment',
           ],
           why: 'There must be something that runs first, then you test it, then you keep exactly what was tested, and that package goes to the test environment next.',
@@ -387,15 +387,15 @@ export default {
           q: 'A test team discusses how to set up its tests. What is true? Pick all the right answers.',
           options: [
             'Some argue for more integration tests, because most faults sit between systems',
-            'A team that tests everything by hand in the acceptance week has its delay there',
+            'If a team tests by hand in an acceptance week, changes wait for that week',
             'You fix a flaky test by simply running it again and again',
-            'There is no argument about the direction: many fast tests, few slow ones',
+            'People agree on the main line: many fast tests, few slow ones',
             'Adding more end-to-end tests makes the pipeline faster',
           ],
           answers: [
             'Some argue for more integration tests, because most faults sit between systems',
-            'A team that tests everything by hand in the acceptance week has its delay there',
-            'There is no argument about the direction: many fast tests, few slow ones',
+            'If a team tests by hand in an acceptance week, changes wait for that week',
+            'People agree on the main line: many fast tests, few slow ones',
           ],
           why: 'The direction stays many fast and few slow tests, and testing by hand in an acceptance week is where the waiting sits. Rerunning a flaky test hides the problem, and more slow tests make the pipeline slower.',
         },
@@ -583,7 +583,7 @@ export default {
           why: 'CI is a habit. Whoever has a CI server but works apart for weeks is not integrating continuously.',
         },
         {
-          q: 'A team wants to work towards the DORA signs of trunk-based development. Which sign belongs to it?',
+          q: 'A team works with trunk-based development and looks at the DORA research. Which way of working belongs to it according to that research?',
           options: [
             'Three or fewer active branches, merging at least daily',
             'A short code freeze before the release, to be safe',
@@ -850,7 +850,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each term to what it is.',
+          q: 'A team makes software for a factory. Match each term from that work to what it is.',
           pairs: [
             [
               'Continuous delivery',
@@ -877,7 +877,7 @@ export default {
           options: [
             'Update in the middle of a production run, because a PLC can take changes while it runs',
             'Update in an agreed maintenance window, for example at a shift change or planned stop',
-            'Put the version live without a button as soon as the tests pass',
+            'Put the version live automatically as soon as the tests pass',
             'Have the new version tested and ready when the window starts',
             'Test after the update is on the machine, not before',
           ],
@@ -1053,7 +1053,7 @@ export default {
       said: 'What an IT manager says: “We hit every deadline, so why would I track DORA numbers?”',
       recall: [
         {
-          q: 'In one week a deployment broke the order screen and the team rolled it back. Two days later the internet provider had an outage and no orders came in. What counts towards failed deployment recovery time?',
+          q: 'A deployment broke the order screen and the team rolled it back. Later that week the internet provider went down and no orders came in. What counts towards failed deployment recovery time?',
           options: [
             'The order screen outage, since it followed from something the team put live',
             'The provider outage, since users could not place orders during that time',
@@ -1292,7 +1292,7 @@ export default {
       said: 'What you hear in a meeting: “Our average lead time is over three days, so we’re slow.” And then it turns out to be one change that waited two weeks for a signature.',
       recall: [
         {
-          q: 'A team often repairs a broken deployment after a quick message in the group chat, and nobody opens an incident. What happens to the change fail rate you read from the systems?',
+          q: 'A team often repairs a broken deployment after a quick message in the group chat, and nobody opens an incident. What happens to the share of failed deployments (change fail rate) you read from the systems?',
           options: [
             'It looks better than it is, since the system skips a failure when its repair was quick',
             'It looks better than it is, since repairs missing from the system are not counted',
@@ -1339,7 +1339,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Which system gives you which data? Match them.',
+          q: 'A team wants to get its DORA numbers from its own systems. Which system gives which data?',
           pairs: [
             [
               'The moment of the commit',
@@ -1561,7 +1561,7 @@ export default {
           why: 'That makes them a direction, not a yardstick. An OT team in a factory is in a different context.',
         },
         {
-          q: 'A team counts reliability as a delivery metric. What does DORA itself now say about reliability?',
+          q: 'A team counts reliability as one of its numbers for software delivery. What does DORA itself now say about reliability?',
           hint: 'Compare reliability with the other metrics: what must happen before you can measure each one?',
           options: [
             'That it is the most important of the delivery metrics',
@@ -1574,7 +1574,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A supplier says: “We are a DORA elite team.” Which questions are fair? Pick all the right answers.',
+          q: 'A supplier says its team is in the elite, the best group in the DORA research on software delivery. Which questions are fair? Pick all the right answers.',
           options: [
             'By the thresholds of which year?',
             'How many teams work on this product at your company?',
@@ -1791,7 +1791,7 @@ export default {
           why: 'The metrics are the outcome; the capabilities are what you work on.',
         },
         {
-          q: 'A team automates its tests and is shocked by the numbers after three months. What does the J-curve say about what to expect?',
+          q: 'A team starts automating its tests and after three months is shocked by its delivery numbers. What can you expect according to the J-curve?',
           hint: 'Three months is just one point on a line. Ask what each option says about the months after it.',
           options: [
             'The numbers improve at once and then level off',
@@ -1815,7 +1815,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each term to what it is.',
+          q: 'A team wants to improve its software delivery and follows the DORA numbers. Match each term to what it is.',
           pairs: [
             [
               'Capability',
@@ -1838,7 +1838,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A team wants to push up its DORA numbers. Which approaches are gaming? Pick all the right answers.',
+          q: 'A manager wants a team’s DORA numbers to go up. Which approaches lead to a nicer number without better work (gaming)? Pick all the right answers.',
           options: [
             'Write more tests to really lower the fail rate',
             'Deploy text changes separately to push up the frequency',
@@ -1851,7 +1851,7 @@ export default {
             'Call a failed deployment a planned change',
             'Compare developers on their number of deployments',
           ],
-          why: 'Gaming is hitting the number without anything improving, such as fake deployments or a new name for a failure. More tests and a faster approval improve the real work.',
+          why: 'Gaming is hitting the number without anything improving, such as fake deployments or a new name for a failure. Comparing developers on deployments invites it. More tests and a faster approval improve the real work.',
         },
       ],
       situation: {
@@ -2026,7 +2026,7 @@ export default {
           why: 'The more faithful the copy, the more an approval on acceptance says about what happens in production.',
         },
         {
-          q: 'What is configuration?',
+          q: 'A software team says an outage was caused by the configuration. What is configuration?',
           hint: 'Ask for each option who would change it, and whether the software then behaves differently.',
           options: [
             'The code of the software itself',
@@ -2265,19 +2265,19 @@ export default {
           why: 'That way you compare, for example, a new calculation with the old one, without users relying on it.',
         },
         {
-          q: 'Which kind of flag deliberately stays in the code for a long time?',
+          q: 'With a feature flag a team turns a function on or off. Which kind of flag deliberately stays in the code for a long time?',
           options: [
             'A release flag, until the next major version of the software',
             'An ops flag, as an emergency button for problems',
             'A test flag, so testers can choose the feature',
-            'Not one of them, they should go within a week',
+            'There is no such flag, they should go within a week',
           ],
           answer: 'An ops flag, as an emergency button for problems',
           why: 'Release flags are temporary and should go once the feature is on for everyone. A release flag still in the code a year later is Christmas lights in June.',
         },
         {
           kind: 'match',
-          q: 'Match each term to what it is.',
+          q: 'A team is bringing new software to its users. Match each term from that work to what it is.',
           pairs: [
             [
               'Deploy',
@@ -2482,7 +2482,7 @@ export default {
           why: 'A canary works by comparing old and new under the same conditions. If the old version shows the same errors in that hour, the cause lies elsewhere.',
         },
         {
-          q: 'A team chooses blue-green deployment over a rolling update. What is the biggest advantage of that?',
+          q: 'With blue-green two production environments stand side by side, with a rolling update you replace the servers one after another. A team chooses blue-green. What is its biggest advantage?',
           hint: 'Picture the two set-ups, blue and green, and compare that with replacing servers one by one.',
           options: [
             'You need one production environment',
@@ -2505,7 +2505,7 @@ export default {
           why: 'Every strategy tries to keep that radius small: a small group, one line, or a fast way back.',
         },
         {
-          q: 'Why does a canary release work badly for an MES with 40 users?',
+          q: 'In a canary release a small part of the users gets the new version first. Why does that work badly for an MES with 40 users?',
           options: [
             'MES software can run just one version at a time',
             'With so few users canary is too expensive',
@@ -2517,7 +2517,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each strategy to how it works.',
+          q: 'There are several ways to put a new version live. Match each way to how it works.',
           pairs: [
             [
               'Blue-green',
@@ -2713,18 +2713,18 @@ export default {
           why: 'Rollback leans on a proven version; roll forward on a fast pipeline and a small, clear fault.',
         },
         {
-          q: 'A team applies a database migration and wants to be able to go back. Why does expand-contract help?',
+          q: 'A team changes the database with expand-contract. It first extends and only later removes the old part. Why in those two steps?',
           options: [
             'Because it is finished faster in one step',
             'Because the database gets smaller from it',
-            'So old and new code work and you can go back',
+            'So old and new code both work and you can go back',
             'Because the GDPR prescribes small steps for personal data',
           ],
-          answer: 'So old and new code work and you can go back',
+          answer: 'So old and new code both work and you can go back',
           why: 'Only when everything is stable do you remove the old part. Until then you can go back.',
         },
         {
-          q: 'A trading firm lost hundreds of millions in minutes in August 2012. What went wrong at Knight Capital?',
+          q: 'The trading firm Knight Capital lost hundreds of millions of dollars in less than an hour in August 2012. What went wrong?',
           options: [
             'A network fault stopped the trading firm’s servers',
             'A hacker used a leak to switch on a hidden feature in the trading software',
@@ -2748,7 +2748,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each term to what it is.',
+          q: 'A team prepares for an update that could go wrong. Match each term to what it is.',
           pairs: [
             [
               'Rollback',
@@ -3006,7 +3006,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each term to what it is in ITIL.',
+          q: 'A factory runs its IT according to ITIL. Match each ITIL term to the example that fits it.',
           pairs: [
             [
               'Incident',
@@ -3213,7 +3213,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each term to what it means.',
+          q: 'A factory makes agreements about its IT services. Match each term from those agreements to what it means.',
           pairs: [
             [
               'SLA',
@@ -3457,7 +3457,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A team writes the document after a major outage. What belongs in it according to this approach? Pick all the right answers.',
+          q: 'After a major outage a team writes a blameless post-mortem. What belongs in that report? Pick all the right answers.',
           options: [
             'The name of the person who made the mistake',
             'A timeline of what happened',
@@ -3474,7 +3474,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put the steps of a post-mortem in the right order.',
+          q: 'After a major outage a team does a post-mortem, a review to learn from it. Put the steps in the right order.',
           items: [
             'Write down the timeline of what happened',
             'Look for causes, for example with the 5 Whys',
@@ -3662,7 +3662,7 @@ export default {
           why: 'Making more changes standard, with tests and a way back, is where the gain of change enablement lies.',
         },
         {
-          q: 'A team introduces an andon system, as at Toyota. What is the condition for a working system, in the factory and in IT?',
+          q: 'At Toyota an operator can raise an alarm when something goes wrong (andon). An IT team wants this too. What does it need to work well, in the factory and in IT?',
           options: [
             'Few false alarms, and someone who really comes',
             'As many alarms as possible, so nothing is missed',
@@ -3686,7 +3686,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A company sends every change through a heavyweight weekly CAB. What can be expected according to the research? Pick all the right answers.',
+          q: 'At one company every change goes through a heavyweight weekly meeting of managers (CAB). What can be expected according to the DORA research? Pick all the right answers.',
           options: [
             'The fail rate demonstrably drops',
             'Changes are bundled into bigger packages',

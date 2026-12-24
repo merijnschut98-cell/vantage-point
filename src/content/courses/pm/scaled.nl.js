@@ -141,7 +141,7 @@ export default {
           why: 'IP staat voor Innovation and Planning: terugkijken in Inspect and Adapt, verbeteren en samen de volgende PI plannen. Een beetje speling geeft de ronde ook, maar wie hem vast als uitloop inplant, verliest de ruimte om te verbeteren en te plannen.',
         },
         {
-          q: 'Hoe groot is een trein volgens SAFe meestal?',
+          q: 'In SAFe werken meerdere teams samen in een trein (Agile Release Train). Hoe groot is zo’n trein meestal?',
           options: [
             'Tot 10 mensen',
             '50 tot 125 mensen',
@@ -388,7 +388,7 @@ export default {
           why: 'De Business Owners geven met hun waarde aan wat zwaarder weegt. Wat past en de meeste waarde heeft, belooft het team; wat daarna niet meer past, wordt uncommitted. Grootte of plek in de PI zegt niets over wat de Business Owners het belangrijkst vinden.',
         },
         {
-          q: 'Het team Koppelvlakken kan een koppeling pas in iteratie 3 leveren en de trein besluit daarmee te leven. Welke letter van ROAM past?',
+          q: 'Bij PI Planning blijkt dat een team een koppeling pas in iteratie 3 kan leveren. De trein besluit met dat risico te leven. Welke letter van ROAM, de indeling van risico’s, past?',
           options: [
             'R: Resolved',
             'O: Owned',
@@ -418,8 +418,8 @@ export default {
           kind: 'order',
           q: 'Zet de onderdelen van PI Planning in de goede volgorde.',
           items: [
-            'Marloes legt uit wat het net de komende periode nodig heeft',
-            'Joost en Fatima presenteren de belangrijkste features',
+            'De business legt uit wat het net de komende periode nodig heeft',
+            'Product Management presenteert de belangrijkste features',
             'De teams maken een eerste plan per iteratie',
             'De managers bekijken de conceptplannen',
             'De teams passen hun plan aan en presenteren het',
@@ -483,11 +483,11 @@ export default {
       title: 'Tijdens de PI: wie beslist, en hoe weet je of het werkt',
       pre: [
         {
-          q: 'Product Management van Digitaal Net wil dat het portaalteam eerst “Aanvraagstatus volgen” doet. De Product Owner van dat team ziet dat de Capaciteitscheck door een afhankelijkheid eerst moet. Wie beslist normaal over de volgorde van die twee features?',
+          q: 'In een SAFe-trein wil Product Management dat een team eerst feature A doet. De Product Owner van dat team ziet dat feature B door een afhankelijkheid eerst moet. Wie beslist normaal over de volgorde van die twee features?',
           options: [
             'De Product Owner, want het is de backlog van het eigen team',
             'De Release Train Engineer, omdat die de planning bewaakt',
-            'Het portaalteam zelf, met een stemming in de Daily Scrum',
+            'Het team zelf, met een stemming in de Daily Scrum',
             'Product Management, zodra het gevolg zichtbaar is',
           ],
           answer: 'Product Management, zodra het gevolg zichtbaar is',
@@ -599,19 +599,19 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Fatima (Product Management) en Ahmed (Product Owner) willen verschillende dingen met de volgorde van features. Wat is de beste eerste stap van Sanne?',
+          q: 'In een SAFe-trein willen Product Management en een Product Owner de features in een andere volgorde. De Product Owner wijst op een afhankelijkheid, en Product Management betwist die niet. Jij bent de Release Train Engineer en bewaakt de planning. Wat is je beste eerste stap?',
           options: [
-            'Zelf beslissen wat de volgorde wordt, omdat ze de planning bewaakt',
+            'Zelf beslissen wat de volgorde wordt, omdat je de planning bewaakt',
             'Het gevolg van beide volgordes zichtbaar maken voor Product Management',
-            'Fatima en Ahmed met Pieter laten uitzoeken of de afhankelijkheid echt is',
+            'Die twee met de System Architect laten uitzoeken of de afhankelijkheid echt is',
             'De Business Owners een stemming laten houden over de volgorde',
           ],
           answer: 'Het gevolg van beide volgordes zichtbaar maken voor Product Management',
-          close: 'Fatima en Ahmed met Pieter laten uitzoeken of de afhankelijkheid echt is',
-          why: 'De RTE beslist niet over de inhoud, maar zorgt dat Product Management met het gevolg voor ogen kan kiezen. Pieter erbij halen is goed als niemand weet of de afhankelijkheid technisch echt bestaat; is die al duidelijk, dan vertraagt het alleen het besluit.',
+          close: 'Die twee met de System Architect laten uitzoeken of de afhankelijkheid echt is',
+          why: 'De RTE beslist niet over de inhoud, maar zorgt dat Product Management met het gevolg voor ogen kan kiezen. De System Architect erbij halen is goed als niemand weet of de afhankelijkheid technisch echt bestaat; is die al duidelijk, dan vertraagt het alleen het besluit.',
         },
         {
-          q: 'Een trein scoort drie PI’s achter elkaar precies 100% op de ART predictability measure en haalt nooit een uncommitted objective. Wat vermoed je als RTE het eerst?',
+          q: 'Een SAFe-trein haalt drie PI’s achter elkaar precies 100% op haar voorspelbaarheidsmeting en haalt nooit een extra, niet beloofd doel (uncommitted objective). Jij bent de Release Train Engineer. Wat vermoed je het eerst?',
           options: [
             'De trein werkt goed genoeg en heeft weinig te verbeteren',
             'De Business Owners geven te lage waarden aan de objectives',
@@ -846,7 +846,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Een klant toont alle vier lagen op de plaat, maar niemand kan zeggen welk probleem de portfoliolaag oplost. Wat is de beste volgende stap?',
+          q: 'Een klant laat een plaat met alle vier de lagen van SAFe zien, maar niemand kan zeggen welk probleem de portfoliolaag oplost. Wat is de beste volgende stap?',
           options: [
             'Per laag samen het probleem benoemen; zonder probleem schrappen',
             'De laag stilleggen totdat het probleem duidelijk is',
@@ -1067,7 +1067,7 @@ export default {
       said: 'Wat je hoort van een afdelingshoofd: “Ik heb een goed idee, maar ik kan pas in het najaar budget aanvragen. Dus wacht ik maar.”',
       recall: [
         {
-          q: 'Wie ordent bij Digitaal Net de ART Backlog, de lijst met features voor de hele trein?',
+          q: 'Wie ordent in een SAFe-trein de ART Backlog, de lijst met features voor de hele trein?',
           options: [
             'De Epic Owner',
             'De Product Owners samen',
@@ -1078,15 +1078,15 @@ export default {
           why: 'Product Management beheert en ordent de ART Backlog. De Product Owners ordenen de stories in de backlog van hun eigen team.',
         },
         {
-          q: 'Welke van deze vier is bij Digitaal Net een feature?',
+          q: 'Een netbeheerder deelt het werk aan zijn aanvraagportaal op in epics, features, stories en taken. Welke van deze vier is een feature?',
           options: [
-            'Aansluiten in weken, niet in maanden',
-            'De koppeling met het netmodel testen',
-            'Aanvrager ziet capaciteit bij het eigen adres',
-            'Capaciteitscheck op adres',
+            'Aansluiten in weken, niet in maanden (een jaar werk)',
+            'De koppeling met het netmodel testen (twee uur werk)',
+            'Aanvrager ziet capaciteit bij het eigen adres (drie dagen werk)',
+            'Capaciteitscheck op het eigen adres (zes weken werk)',
           ],
-          answer: 'Capaciteitscheck op adres',
-          why: 'Een feature is een stuk functionaliteit dat een gebruiker merkt en dat in één PI klaar kan zijn. “Aansluiten in weken” is een epic, “Aanvrager ziet capaciteit” een story en het testen van een koppeling een taak.',
+          answer: 'Capaciteitscheck op het eigen adres (zes weken werk)',
+          why: 'Een story is werk voor één team binnen een iteratie van twee weken. Een feature is groter, maar kan in één PI (8 tot 12 weken) klaar zijn. Een epic loopt over meerdere PI’s en een taak duurt uren.',
         },
         {
           q: 'Wat verandert er aan de wachttijd van een idee als het naar een trein met vast budget gaat in plaats van naar een eigen project?',
@@ -1112,20 +1112,20 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Wat hoort volgens de les bij projectfinanciering? Kies alle juiste antwoorden.',
+          q: 'Een bedrijf betaalt elk nieuw idee als een los project (projectfinanciering). Wat hoort daarbij? Kies alle juiste antwoorden.',
           options: [
             'Het werk komt via de ART Backlog naar vaste teams',
-            'Ieder idee schrijft een eigen businesscase',
+            'Voor ieder idee komt er een eigen businesscase',
             'Het budget wordt in de jaarronde toegekend',
             'De trein heeft een vast budget en vaste teams',
             'Het projectteam wordt na afloop opgeheven',
           ],
           answers: [
-            'Ieder idee schrijft een eigen businesscase',
+            'Voor ieder idee komt er een eigen businesscase',
             'Het budget wordt in de jaarronde toegekend',
             'Het projectteam wordt na afloop opgeheven',
           ],
-          why: 'Bij een project schrijft elk idee een businesscase, komt het budget uit de jaarronde en wordt het team na afloop opgeheven. Vaste teams en een vast budget horen bij de trein.',
+          why: 'Bij een project krijgt elk idee een eigen businesscase, komt het budget uit de jaarronde en wordt het team na afloop opgeheven. Vaste teams en een vast budget horen bij de trein.',
         },
         {
           kind: 'order',
@@ -1336,7 +1336,7 @@ export default {
           why: 'WSJF deelt de kosten van uitstel door de grootte: 18 / 3 = 6 tegen 20 / 5 = 4. Alleen naar de kosten van uitstel kijken geeft A, maar B levert per week werk meer op.',
         },
         {
-          q: 'Stationsdata heeft al 400.000 euro besteed aan een uitbreiding van het platform. Die feature heeft WSJF 1,2, een andere feature heeft 3,0. Wat doe je met het uitgegeven bedrag?',
+          q: 'Er is al 400.000 euro uitgegeven aan een uitbreiding van het platform. Die feature heeft WSJF 1,2, een andere feature heeft 3,0. Wat doe je bij het kiezen met het uitgegeven bedrag?',
           options: [
             'Het telt mee, zodat de investering niet verloren is',
             'Het weegt mee als extra waarde, want het is al betaald',
@@ -1375,7 +1375,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Zet de stappen van het relatief scoren van één kolom in de goede volgorde.',
+          q: 'Bij WSJF geeft het team features relatieve cijfers, één kolom tegelijk, bijvoorbeeld de kolom waarde. Zet de stappen voor zo’n kolom in de goede volgorde.',
           items: [
             'In de kolom bepalen welk item het kleinst is',
             'Dat kleinste item een 1 geven',
@@ -1542,7 +1542,7 @@ export default {
       said: 'Wat je hoort in een portfolio-overleg: “Het heet nu een epic, maar het is nog steeds ons oude project met een nieuw label.”',
       recall: [
         {
-          q: 'De Epic Owner meldt dat het MVP van de epic “Aanvraagstatus volgen” 62% haalde tegenover 60% in de hypothese. Wat is het beste advies aan de portfolioleiding?',
+          q: 'Voor een epic was de hypothese dat 60% van de aanvragers de stand van hun aanvraag zelf online bekijkt. De eerste, kleinste versie (MVP) haalt 62%. Wat is het beste advies van de Epic Owner aan de portfolioleiding?',
           options: [
             'Nog een MVP draaien, tot het getal veel hoger ligt dan de hypothese',
             'Stoppen, want het getal ligt dicht bij de hypothese',
@@ -1564,7 +1564,7 @@ export default {
           why: 'De limiet voorkomt dat het portfolio meer analyseert dan het kan uitvoeren. Meer analisten verplaatst het probleem, en wachten tot een jaarronde brengt de oude wachttijd terug.',
         },
         {
-          q: 'De capaciteitscheck gebruikt data uit de stations, maar die data komt onbetrouwbaar binnen. Welke epic moet dan eerst door de Portfolio Kanban?',
+          q: 'Een netbeheerder wil op zijn aanvraagportaal een capaciteitscheck. Die gebruikt data uit de stations, maar die komt onbetrouwbaar binnen. Welke epic moet dan eerst door de Portfolio Kanban?',
           options: [
             'De business epic “Aansluiten in weken”, om de klant snel iets te laten zien',
             'De enabler epic “Eén datalaag voor het net”, die de basis legt',
@@ -1604,7 +1604,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Zet deze vakken van de Portfolio Kanban in de goede volgorde.',
+          q: 'Grote initiatieven (epics) gaan in SAFe over een eigen bord, de Portfolio Kanban. Zet deze vakken van dat bord in de goede volgorde.',
           items: [
             'Funnel',
             'Reviewing',
@@ -1666,7 +1666,7 @@ export default {
       title: 'Geld per waardestroom: Lean budgets en spelregels',
       pre: [
         {
-          q: 'Digitaal Net krijgt een vast budget voor een halfjaar. Een directielid vraagt wat voorkomt dat dit geld aan van alles wordt uitgegeven. Wat is het beste antwoord van een portfolio-adviseur?',
+          q: 'Een SAFe-trein krijgt een vast budget voor een halfjaar. Een directielid vraagt wat voorkomt dat dit geld aan van alles wordt uitgegeven. Wat is het beste antwoord van een portfolio-adviseur?',
           options: [
             'Niets: dat risico neem je bewust met een vast budget',
             'Vooraf de taken voor het hele halfjaar vastleggen',
@@ -1777,7 +1777,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'De controller wil terug naar een jaarlijkse projectronde, omdat dan vooraf vaststaat wat Maasveld krijgt. Digitaal Net draait twee PI’s op een Lean budget. Wat is de beste reactie van een portfolio-adviseur?',
+          q: 'De controller wil terug naar een jaarlijkse projectronde, omdat dan vooraf vaststaat wat Maasveld krijgt. De trein Digitaal Net draait nu twee PI’s op een Lean budget. Wat is de beste reactie van een portfolio-adviseur?',
           options: [
             'Een jaarronde voorstellen voor epics boven het miljoen, daaronder vrij',
             'Teruggaan naar de projectronde, want zekerheid vooraf weegt zwaarder',
@@ -1789,7 +1789,7 @@ export default {
           why: 'Eerst de vraag achter de wens: wat mist de controller aan zekerheid? Het compromis kan goed zijn als de drempel hoog genoeg ligt, maar het begint bij het gesprek, niet bij een regel.',
         },
         {
-          q: 'Ruud zet de drempel voor een epic langs de portfolioleiding op 200.000 euro. De epics van Digitaal Net kosten meestal tussen 300.000 en 700.000 euro. Wat is het gevolg?',
+          q: 'In een organisatie met SAFe moet elk groot initiatief (epic) boven 200.000 euro langs de portfolioleiding. De epics van een trein kosten meestal 300.000 tot 700.000 euro. Wat is het gevolg van die drempel?',
           options: [
             'De trein beslist zelf over bijna alle epics, dus de guardrail doet niets',
             'Bijna elke epic gaat weer langs de portfolioleiding, zoals vroeger',
@@ -1811,7 +1811,7 @@ export default {
           why: 'De horizons bewaken dat er ook geld naar nieuwe kansen gaat, niet alleen naar wat er nu al draait. Wie alleen het bestaande benut, wordt ingehaald. Capaciteitsverdeling gaat over soorten werk in de trein, niet over de keuze tussen nu verdienen en later verdienen.',
         },
         {
-          q: 'Drie PI’s lang gaat 85% van de capaciteit naar nieuwe features en 5% naar enablers. De stationsdata komt steeds onbetrouwbaarder binnen. Welke aanpassing lost de oorzaak het best op?',
+          q: 'Drie PI’s lang gaat 85% van de capaciteit van een SAFe-trein naar nieuwe features en 5% naar enablers, het werk aan de technische basis. De data uit de stations komt steeds onbetrouwbaarder binnen. Welke aanpassing lost de oorzaak het best op?',
           options: [
             'Meer capaciteit naar enablers, besproken met de Business Owners',
             'Een extra team toevoegen dat zich op de stationsdata richt',
@@ -1853,7 +1853,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Welke van deze maatregelen zijn volgens de les guardrails van een Lean budget? Kies alle juiste antwoorden.',
+          q: 'Een Lean budget geeft een trein vrijheid binnen spelregels (guardrails). Welke van deze maatregelen zijn zulke spelregels? Kies alle juiste antwoorden.',
           options: [
             'Een jaarlijkse projectronde per idee',
             'Investeringshorizons',
@@ -2051,7 +2051,7 @@ export default {
           why: 'Een poort is een beslismoment op grond van wat er ligt. De bestelling volgt pas na dat besluit, en een PI loopt los van de poorten van de hardware.',
         },
         {
-          q: 'Het geleverde station met de regelaar wordt bij de leverancier in de fabriek getest voordat het vertrekt. Hoe heet die test?',
+          q: 'Een nieuw station met zijn regelaar wordt bij de leverancier in de fabriek getest, voordat het naar de locatie gaat. Hoe heet die test?',
           options: [
             'SAT, de site acceptance test',
             'De typetest op één exemplaar van het ontwerp',
@@ -2085,7 +2085,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk begrip aan wat het betekent.',
+          q: 'Een netbeheerder laat een nieuw station ontwerpen en rolt het daarna uit. Koppel elk begrip uit dat werk aan wat het betekent.',
           pairs: [
             [
               'Typetest',
@@ -2104,7 +2104,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Waar raken de softwaretrein en de poorten van het station elkaar? Kies alle juiste antwoorden.',
+          q: 'De software van een nieuw station wordt in PI’s gebouwd, het station zelf gaat langs vaste poorten. Op welke momenten wordt de software samen met het station zelf getest? Kies alle juiste antwoorden.',
           options: [
             'De typetest',
             'Het ontwerpdossier voor de volgende poort',
@@ -2117,7 +2117,7 @@ export default {
             'De FAT in de fabriek',
             'De SAT op locatie',
           ],
-          why: 'De trein en de poorten raken elkaar bij de typetest, de FAT en de SAT. Een dossier voor de poort of het besluit golf vrijgegeven is hardwarebesluitvorming zonder softwaretest.',
+          why: 'De trein en de poorten raken elkaar bij de typetest, de FAT en de SAT: dan draait de software op het echte station. Een ontwerpdossier is papier en golf vrijgegeven is een besluit, daar wordt niets getest.',
         },
       ],
       situation: {
@@ -2176,7 +2176,7 @@ export default {
       title: 'Terugplannen vanaf de uitrol',
       pre: [
         {
-          q: 'De leverancier zegt dat de schakelinstallatie voor de MS-ruimte 16 weken levertijd heeft. Het team wil het ontwerp daarvan nog drie iteraties open houden. Wat moet je eerst weten?',
+          q: 'De schakelinstallatie voor een nieuw middenspanningsstation heeft 16 weken levertijd. Het team wil het ontwerp ervan nog drie iteraties open houden. Wat moet je eerst weten?',
           options: [
             'Hoeveel story points het team gemiddeld per iteratie haalt',
             'Welke afwerking de schakelinstallatie van de leverancier krijgt',
@@ -2284,7 +2284,7 @@ export default {
       said: 'Wat je hoort van een inkoper: “Ze willen de schakelinstallatie volgende maand bestellen. Maar de leverancier heeft een vaste plek in zijn planning pas ver na de zomer.”',
       recall: [
         {
-          q: 'De eerste golf start in week 46. Transport en plaatsing duren 4 weken, de FAT 3 weken, de bouw van de serie 10 weken, de levertijd van de transformator 22 weken en bestellen 2 weken. In welke week moet de design freeze uiterlijk zijn?',
+          q: 'De eerste golf van een uitrol start in week 46. Transport en plaatsing duren 4 weken, de FAT 3 weken, de bouw van de serie 10 weken, de levertijd van de transformator 22 weken en bestellen 2 weken. In welke week moet de design freeze uiterlijk zijn?',
           options: [
             'Week 27',
             'Week 7',
@@ -2295,7 +2295,7 @@ export default {
           why: '46 − 4 − 3 − 10 − 22 − 2 = 5. Na week 5 ligt het ontwerp van de transformator vast.',
         },
         {
-          q: 'Welk onderdeel van de MS-ruimte zet je als vaste mijlpaal op de ART Planning Board?',
+          q: 'Een trein werkt aan een nieuw middenspanningsstation. Welk onderdeel zet je als vaste mijlpaal op de ART Planning Board, het planbord van de hele trein?',
           options: [
             'De software van de regelaar, die je per PI bijwerkt',
             'De planning van de monteurs per wijk, die per golf volgt',
@@ -2317,7 +2317,7 @@ export default {
           why: 'Set-based design houdt opties open tot er genoeg kennis is. Een vroege gok moet je daarna steeds repareren, en een extra poort geeft geen kennis.',
         },
         {
-          q: 'De design freeze van de schakelinstallatie is geweest. Wat gebeurt er met de software van de regelaar?',
+          q: 'Het ontwerp van de schakelinstallatie in een nieuw station ligt vast (design freeze). Wat gebeurt er met de software van de regelaar in dat station?',
           options: [
             'Die ligt ook vast, zodat er niets meer verandert',
             'Die blijft veranderen, zolang de koppelvlakken kloppen',
@@ -2359,7 +2359,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Welke dingen leg je bij de MS-ruimte vroeg vast? Kies alle juiste antwoorden.',
+          q: 'Bij het ontwerp van een nieuw middenspanningsstation leg je sommige dingen vroeg vast, ook al blijft veel nog open. Welke dingen? Kies alle juiste antwoorden.',
           options: [
             'De afmetingen van de kast',
             'De software binnen in de regelaar',
@@ -2533,7 +2533,7 @@ export default {
       said: 'Wat je hoort van een besturingstechnicus: “Op mijn laptop werkt alles. Maar het echte station zie ik pas in week 22.”',
       recall: [
         {
-          q: 'Je bent RTE. Koppelvlakken en Stationsdata willen hun delen pas in iteratie 4 samenvoegen, omdat elke tussentijdse koppeling op de simulator een dag kost. Wat adviseer je?',
+          q: 'Je bent Release Train Engineer. Twee teams willen hun delen pas in iteratie 4 samenvoegen, omdat elke tussentijdse koppeling op de simulator een dag kost. Wat adviseer je?',
           options: [
             'Elke iteratie samenvoegen op de simulator, met de System Demo',
             'In iteratie 4 samenvoegen, dan test je het geheel maar één keer',
@@ -2557,7 +2557,7 @@ export default {
           why: 'De koppeling is software tegen software: de simulator vindt fouten daarin elke iteratie. Was de grootste zorg warmte of het gedrag aan het net, dan won het proefstation, want dat laat alleen een fysiek station zien.',
         },
         {
-          q: 'Je bent RTE. Het pilotstation staat in week 22, twee weken na het einde van PI 2 in week 20. Zo plant de trein PI 3 zonder de uitkomst van de pilot. Wat is een verstandige aanpassing?',
+          q: 'Je bent Release Train Engineer. PI 2 duurt tien weken, maar het pilotstation staat er pas in week 22, twee weken na het einde. Daardoor plant de trein PI 3 zonder de uitkomst van de pilot. Wat is een verstandige aanpassing?',
           options: [
             'De pilot naar voren schuiven, ook al is het station dan niet klaar',
             'Inspect and Adapt van PI 2 overslaan tot de pilot er is',
@@ -2784,7 +2784,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Bij de SAT van het pilotstation in week 22 blijft één fout in de firmware open; de andere tests slagen. Herstel duurt twee weken, maar de bestelling van de serie moet nu de deur uit om golf 1 in week 40 te halen. Wat is de beste beslissing bij poort 3?',
+          q: 'Bij de test van het eerste proefstation op locatie (SAT) slaagt alles, op één fout in de firmware na. Herstel duurt twee weken, maar de serie moet nu besteld worden om in week 40 de eerste uitrolgolf te halen. Wat is de beste beslissing bij deze poort?',
           options: [
             'Een voorwaardelijke go: de serie bestellen, met de fix vóór golf 1 aangetoond',
             'De poort aanhouden tot de firmwarefout is hersteld en de SAT opnieuw is gedaan',
@@ -2819,7 +2819,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'De Business Owners willen golf 3, dertig weken verder, nu al in detail plannen om zekerheid te hebben. De trein plant tien weken per keer. Wat is de beste reactie?',
+          q: 'Nieuwe stations worden in golven uitgerold. De Business Owners willen golf 3, dertig weken verder, nu al in detail plannen voor de zekerheid. De trein plant tien weken per keer. Wat is de beste reactie?',
           options: [
             'Golf 3 nu al tot op de dag in detail plannen en per PI bijwerken',
             'Golf 3 als mijlpaal met criteria vastleggen, detail volgt per PI',
@@ -2832,7 +2832,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk soort poort aan hoe die werkt.',
+          q: 'Bij een poort besluit het management of een project door mag. Koppel elk begrip over zo’n poort aan wat erbij hoort.',
           pairs: [
             [
               'Poort op documenten',
@@ -2851,7 +2851,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Bij de poort van een goede hybride meet je bewijs. Welke maten horen daarbij? Kies alle juiste antwoorden.',
+          q: 'In een hybride project werken de teams agile en blijven er poorten. Een goede poort meet bewijs. Welke maten horen daarbij? Kies alle juiste antwoorden.',
           options: [
             'Het percentage afgeronde documenten',
             'Weggenomen risico’s',
@@ -3010,7 +3010,7 @@ export default {
       said: 'Wat je hoort in de koffiehoek bij Maasveld: “Moeten we nu ook nog een andere methode kiezen, of is dat SAFe gewoon het enige?”',
       recall: [
         {
-          q: 'Welke aanpak voegt een klein integratieteam toe dat elke sprint één werkend geheel bewaakt?',
+          q: 'Meerdere Scrum-teams bouwen samen één product. Welke aanpak zet daar een klein integratieteam bij dat elke sprint één werkend geheel bewaakt?',
           options: [
             'LeSS',
             'Nexus',
@@ -3142,7 +3142,7 @@ export default {
       title: 'Één backlog, één sprint: LeSS en Nexus in de praktijk',
       pre: [
         {
-          q: 'De drie teams van het aanvraagportaal willen één wens bouwen, “Aanvrager krijgt een melding bij congestie”, die langs alle drie loopt. Hoeveel overdrachten tussen teams zijn er als elk een eigen stuk bouwt?',
+          q: 'Drie teams bouwen samen aan één wens. Elk team bouwt zijn eigen stuk en geeft het dan door aan het volgende. Hoeveel overdrachten tussen teams zijn er?',
           options: [
             '4',
             '2',
@@ -3249,10 +3249,10 @@ export default {
       said: 'Wat je hoort van een ontwikkelaar van Koppelvlakken: “Ik ben specialist in de koppeling met het netmodel. Moet ik nu ook schermen gaan bouwen?”',
       recall: [
         {
-          q: 'Na een sprint blijkt dat de melding bij congestie bleef hangen tussen Koppelvlakken en Aansluitproces. Elk team heeft zijn eigen retrospective al gehouden. Waar bespreek je dit in LeSS?',
+          q: 'Drie teams bouwen samen één product met LeSS. Na de sprint blijkt dat een functie in de overdracht tussen twee teams is blijven hangen. Elk team hield al zijn eigen retrospective. Waar bespreek je dit?',
           options: [
             'In de Overall Retrospective, na de teamretrospectives',
-            'In de retrospective van Koppelvlakken, waar het misging',
+            'In de retrospective van het team waar het misging',
             'In Sprint Planning Two van de twee teams samen',
             'In de Sprint Review, met de belanghebbenden erbij',
           ],
@@ -3385,9 +3385,9 @@ export default {
       title: 'Eerst minder afhankelijkheden, dan pas coördineren',
       pre: [
         {
-          q: 'Digitaal Net heeft veel overleg nodig omdat bijna elke wens langs het team Koppelvlakken loopt. Wat pakt de oorzaak aan in plaats van het gevolg?',
+          q: 'In een SAFe-trein loopt bijna elke wens langs het ene team dat de koppelingen bouwt, dus is er veel overleg nodig. Wat pakt de oorzaak aan in plaats van het gevolg?',
           options: [
-            'Een extra overleg per week tussen de teams en Koppelvlakken',
+            'Een extra overleg per week tussen de teams en dat ene team',
             'Een tweede RTE die de afhankelijkheden bewaakt',
             'De koppelingen laten bouwen door de teams die ze nodig hebben',
             'Een groter bord om de afhankelijkheden op te plakken',
@@ -3496,15 +3496,15 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Koppelvlakken is een knelpunt voor de teams van Digitaal Net. De Product Owners willen de specialisten bij elkaar houden voor de kwaliteit. Wat is de beste eerste stap om het knelpunt aan te pakken?',
+          q: 'Het team dat alle koppelingen bouwt, is een knelpunt voor de andere teams. De Product Owners willen die specialisten bij elkaar houden voor de kwaliteit. Wat is de beste eerste stap tegen het knelpunt?',
           options: [
             'Een proef: één team bouwt zijn eigen koppeling zelf',
             'Een extra planningsbord met de koppelingen erop',
-            'De specialisten over de teams verdelen en Koppelvlakken opheffen',
+            'De specialisten over de teams verdelen en hun team opheffen',
             'Een SAFe-laag toevoegen die de koppelingen coördineert',
           ],
           answer: 'Een proef: één team bouwt zijn eigen koppeling zelf',
-          close: 'De specialisten over de teams verdelen en Koppelvlakken opheffen',
+          close: 'De specialisten over de teams verdelen en hun team opheffen',
           why: 'Een proef verlaagt de afhankelijkheid en laat zien wat het specialisme kost. Meteen opheffen kan als het bewijs er al ligt, maar het versnippert de specialisten voordat je weet of dat werkt.',
         },
         {
@@ -3530,7 +3530,7 @@ export default {
           why: 'Het artikel noemde zichzelf een momentopname, en volgens Lee was het model ook bij Spotify zelf meer ideaal dan praktijk. Over de grootte van squads of verplichte guilds zeggen ze niets.',
         },
         {
-          q: 'Een collega zegt dat de trein elke afhankelijkheid zichtbaar maakt en dat descaling dus overbodig is. Wat is het sterkste tegenargument?',
+          q: 'In SAFe maak je bij de planning zichtbaar welk team op welk team wacht. Een collega zegt dat je die afhankelijkheden daarom niet meer hoeft te verminderen (descaling). Wat is het sterkste tegenargument?',
           options: [
             'Zichtbaar maken haalt de wacht niet weg, verminderen wel',
             'SAFe staat descaling niet toe, dus het past er niet in',
@@ -3542,7 +3542,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Zet de stappen van descaling in de goede volgorde.',
+          q: 'Een trein wil dat teams minder op elkaar hoeven te wachten (descaling). Zet de stappen in de goede volgorde.',
           items: [
             'Afhankelijkheden vinden',
             'Ze verminderen',
@@ -3770,7 +3770,7 @@ export default {
           why: 'De vormen zijn gekopieerd zonder de werking: een cargo cult. De vraag of het plan verandert op wat er geleerd is, toetst de werking. De andere begrippen gaan over poorten, afhankelijkheden en gezag.',
         },
         {
-          q: 'Wanneer helpen een vast ritme en gezamenlijke planning het meest volgens de eerlijke tegenkant?',
+          q: 'Ook wie kritisch is op SAFe, kan zien wanneer een vast ritme en gezamenlijke planning helpen. Wanneer helpen die het meest?',
           options: [
             'Bij een klein team dat software bouwt zonder leveranciers',
             'Bij een organisatie die managers buiten het werk wil houden',
@@ -3782,7 +3782,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke bron aan wat die liet zien.',
+          q: 'Er is kritiek op SAFe en er is onderzoek naar gedaan. Koppel elke bron aan wat die liet zien.',
           pairs: [
             [
               'Ken Schwaber',
@@ -3801,7 +3801,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Welke vragen toetsen of er sprake is van een cargo cult? Kies alle juiste antwoorden.',
+          q: 'Je wilt weten of een organisatie alleen de vormen van agile heeft overgenomen, zonder de werking (cargo cult). Welke vragen helpen daarbij? Kies alle juiste antwoorden.',
           options: [
             'Hoeveel borden hangen er in de teamruimte?',
             'Komen de teams zelf tot hun plan?',
