@@ -903,6 +903,9 @@ details.finder summary::-webkit-details-marker { display: none; }
 .card-run .hand-in { text-align: center; }
 .card-run .run-on .btn-primary { margin: 8px 0; }
 .card-run .test-done .test-see { margin-bottom: 4px; }
+/* the numbers of the questions on the hand-in card: small and quiet, with room for a finger */
+.test-jump { display: flex; flex-wrap: wrap; justify-content: center; max-width: 330px; margin: 0 auto; }
+.test-jump .btn { min-width: 44px; min-height: 44px; padding: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
 .reel-card.can-turn { cursor: pointer; }
 .answer-turn, .answer-turn + .quiz-flag { min-height: 44px; }
 /* no arrow to show (an open question on the first card): no empty band over the answers */

@@ -2,7 +2,8 @@
 // level tests on the module screen, the chip of one test, and the screen itself, one stack of cards (cardrun.js):
 // the intro, the questions, the hand-in card, the result, and then every question again as an answer card, the misses
 // first. Nothing tells whether an answer is right before he hands in (Merijn, 24 Dec), and until then he can go back
-// and change it. The score is stored when he hands in; a test he leaves before that is not scored.
+// and change it. The score is stored when he hands in; a test he leaves before that is not scored. When every question
+// has an answer the answers stay on the device, and the test opens at its hand-in card the next time.
 import { exitTarget, FROM_MODULE } from '../core/moduleexit.js';
 import { h, aiErrorText } from './dom.js';
 import { ico } from './icons.js';
@@ -18,7 +19,7 @@ import {
   EXTRA_SIZE, extraAvailable, generateExtra, readSets, saveSet, setKey, addFlag, applyExtra, extraScore,
 } from '../core/testgen.js';
 import {
-  specOf, testOpen, testRecord, testStatus, levelTests, topicTests, testPool, composeTest, shownOrder, applyTest, weakestTopic, topicTitleOf, parseTestId, PASS_PCT, GOLD_PCT,
+  specOf, testOpen, testRecord, testStatus, levelTests, topicTests, testPool, composeTest, shownOrder, applyTest, weakestTopic, keepTest, readKept, dropKept, topicTitleOf, parseTestId, PASS_PCT, GOLD_PCT,
 } from '../core/practicetest.js';
 
 const MIN_ITEMS = 4;
@@ -155,6 +156,8 @@ export function renderTest(app, params, root) {
   if (!testOpen(app.state, meta, spec)) return closed('', spec.type === 'topic' ? t('testLockedTopic') : t('testLockedLevel', t(`level_${spec.level}`)));
 
   // ---- one run: the questions, the hand-in card, the result, the answer cards
+  let asked = []; // the questions of the run on screen
+  let was = false; // finished an earlier time
   function run(intro, result) {
     if (deck) deck.stop();
     const mine = cardRun(app, {
@@ -163,9 +166,11 @@ export function renderTest(app, params, root) {
         name: t('testHandTitle'), hint: t('testHandHint'),
         nodes: () => [
           h('h2', { class: 'card-title' }, t('testHandTitle')),
+          was ? h('p', {}, t('testHandKept')) : null,
           h('p', {}, t('testHandLine')),
           h('p', { class: 'small muted' }, t('testHandCounts')),
-          h('div', { class: 'run-on' }, h('button', { type: 'button', class: 'btn btn-primary btn-big test-hand', onclick: () => mine.handIn() }, t('testHandBtn')))],
+          h('div', { class: 'run-on' }, h('button', { type: 'button', class: 'btn btn-primary btn-big test-hand', onclick: () => mine.handIn() }, t('testHandBtn'))),
+          h('div', { class: 'test-jump', role: 'group', 'aria-label': t('testJump') }, asked.map((_, i) => h('button', { type: 'button', class: 'btn btn-quiet', 'aria-label': t('testJumpTo', i + 1), onclick: () => mine.to(i) }, `${i + 1}`)))].filter(Boolean),
       },
     });
     deck = mine;
@@ -189,6 +194,7 @@ export function renderTest(app, params, root) {
   const intro = h('p', { 'aria-live': 'polite' });
   const note = h('div', { 'aria-live': 'polite' });
   let scored = null; // what applyTest gave
+  let begun = false; // he is at the questions of the bank test
   run({
     name: `${title}. ${t('testTitle')}`,
     nodes: [
@@ -218,11 +224,19 @@ export function renderTest(app, params, root) {
       // Not a failed load: the bank simply has too few questions for this test yet.
       if (questions.length < MIN_ITEMS) { note.replaceChildren(h('p', { class: 'note test-too-few' }, t('testTooFew'))); return; }
       intro.textContent = introText(questions.length);
+      if (seq !== app.navSeq || deck !== own) return; // he left, or an extra test took its place
+      asked = questions;
+      const kept = readKept(storage(), testId, questions);
+      was = !!kept;
       own.open({
         questions,
+        kept,
+        onStart: () => { begun = true; },
+        onKeep: (values) => keepTest(storage(), testId, questions, values),
         onDone: ({ firstTry }) => {
           scored = applyTest(app.state, { subject, testId, questions, results: firstTry, lang: app.lang }, app.today(), Date.now());
           app.setState(scored.state);
+          if (app.state === scored.state) dropKept(storage()); // not when the device changes hands at this moment
         },
         after: answerCards(null),
       });
@@ -271,7 +285,11 @@ export function renderTest(app, params, root) {
         });
         if (!res.ok) throw res;
         saveSet(storage(), key, res);
-        if (seq === app.navSeq) beginExtra(res, mod.lessons);
+        if (seq !== app.navSeq) return;
+        if (!begun) { beginExtra(res, mod.lessons); return; }
+        // He started the test meanwhile: that one stays, and the new one waits here on the first card.
+        go.disabled = false;
+        msg.replaceChildren(h('button', { type: 'button', class: 'btn btn-ghost small', onclick: () => retake(res) }, t('testExtraSetLabel', when(res.ts), res.items.length)));
       } catch (res) {
         go.disabled = false;
         const code = res && res.error;
@@ -302,6 +320,8 @@ export function renderTest(app, params, root) {
   function beginExtra(set, lessons) {
     // Select-all options are shuffled as in a bank test; a set keeps its order when it is taken again.
     const questions = set.items.map((q) => shownOrder(q, `${set.ts}|${q.id}`));
+    asked = questions;
+    was = false;
     const flagged = new Set();
     let results = {};
     const score = h('div', { class: 'test-extra-score' });

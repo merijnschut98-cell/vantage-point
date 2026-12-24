@@ -350,3 +350,124 @@ test('text from a set goes in as text, on the questions and on the answer cards'
     s.leave();
   } finally { SET.items = had; }
 }));
+
+// ---- the hand-in card, and a finished test that is not handed in
+const finish = (s, questions, value = right) => { s.next(); for (const q of questions) answer(s.top(), q, value(q)); };
+test('from an early question the cross comes to a whole hand-in card, never an empty one', async () => {
+  const testId = finalTestId(META.id);
+  const questions = drawOf(seed(), testId, 'nl');
+  const s = await open(makeApp(seed()), testId);
+  finish(s, questions);
+  for (let i = 0; i < 6; i++) s.prev();
+  assert.equal(s.asked(), questions[questions.length - 6].q);
+  s.cross();
+  assert.ok(s.top().classList.contains('hand-in'));
+  assert.ok(s.top().querySelector('.test-hand'), 'the button is there');
+  s.hand();
+  assert.equal(s.app.state.courses.pm.tests[testId].last, 100);
+  s.leave();
+});
+
+test('a number on the hand-in card goes to that question, and the way on from there comes back to the card', async () => {
+  const testId = finalTestId(META.id);
+  const questions = drawOf(seed(), testId, 'nl');
+  const s = await open(makeApp(seed()), testId);
+  finish(s, questions);
+  const nr = (i) => s.top().querySelectorAll('.test-jump button')[i];
+  assert.equal(s.top().querySelectorAll('.test-jump button').length, questions.length);
+  assert.equal(nr(0).getAttribute('aria-label'), 'Vraag 1');
+  const at = questions.findIndex((q, i) => i > 0 && i < questions.length - 2 && taps(q));
+  nr(at).click();
+  assert.equal(s.asked(), questions[at].q);
+  s.key('ArrowRight');
+  assert.ok(s.top().classList.contains('hand-in'), 'looked only');
+  nr(at).click();
+  answer(s.top(), questions[at], wrong(questions[at]));
+  assert.ok(s.top().classList.contains('hand-in'), 'changed');
+  nr(at).click();
+  s.prev();
+  assert.equal(s.asked(), questions[at - 1].q);
+  s.next();
+  assert.equal(s.asked(), questions[at].q);
+  s.next();
+  assert.equal(s.asked(), questions[at + 1].q, 'after a step back it is the plain row of questions again');
+  s.cross();
+  s.hand();
+  assert.equal(s.app.state.courses.pm.sessions[0].correct, questions.length - 1);
+  s.leave();
+});
+
+test('random runs: a finished test he left comes back at the hand-in card with every answer, and stores the same as handed in at once', () => frozen(() => withStorage(async (store) => {
+  const rng = seededRng(31);
+  const ids = [levelTestId(META.id, 2), finalTestId(META.id), topicTestId(META.id, topicsOf(META)[1].id)];
+  for (let n = 0; n < 24; n++) {
+    const lang = n % 2 ? 'en' : 'nl';
+    const testId = ids[n % 3];
+    const state = seed(n % 4 ? {} : { [testId]: { best: 60, last: 60, attempts: 1 + n, lastDay: '2026-12-20', byTopic: {}, items: [] } });
+    const questions = drawOf(state, testId, lang);
+    const values = questions.map((q) => (rng() < 0.6 ? right(q) : wrong(q)));
+    const first = await open(makeApp(state, lang), testId);
+    first.next();
+    questions.forEach((q, i) => { answer(first.top(), q, values[i]); if (i === questions.length - 2) assert.equal(store.getItem('vp:test:kept'), null, 'not finished: not kept'); });
+    first.leave(); // the app closed, or back twice
+    assert.equal(first.app.state, state);
+    const s = await open(makeApp(state, lang), testId);
+    assert.ok(s.top().classList.contains('hand-in'));
+    assert.match(s.top().textContent, /nog niet ingeleverd|not handed it in yet/);
+    if (n % 3 === 1) { // one more change, on a card built from what was kept
+      const i = Math.floor(rng() * questions.length);
+      values[i] = judge(questions[i], values[i]) ? wrong(questions[i]) : right(questions[i]);
+      s.top().querySelectorAll('.test-jump button')[i].click();
+      answer(s.top(), questions[i], values[i]);
+    } else if (n % 3 === 2) for (let i = questions.length - 1; i >= 0; i--) { s.prev(); assert.equal(s.asked(), questions[i].q); }
+    if (n % 3 === 2) s.cross();
+    s.hand();
+    assert.deepEqual(s.app.state, oldTest(state, testId, lang, values).state, `run ${n}`);
+    assert.equal(store.getItem('vp:test:kept'), null, 'handed in: gone');
+    s.leave();
+  }
+})));
+
+test('kept answers that do not fit are left alone: another attempt, another language, another test, damaged text', () => withStorage(async (store) => {
+  const testId = finalTestId(META.id);
+  const questions = drawOf(seed(), testId, 'nl');
+  const s = await open(makeApp(seed()), testId);
+  finish(s, questions);
+  s.leave();
+  const good = store.getItem('vp:test:kept');
+  const fresh = async (app, id = testId) => { const x = await open(app, id); assert.ok(x.top().classList.contains('test-intro')); x.leave(); };
+  await fresh(makeApp(seed(), 'en'));
+  await fresh(makeApp(seed({ [testId]: { best: 50, last: 50, attempts: 1, lastDay: TODAY, byTopic: {}, items: [] } })));
+  await fresh(makeApp(seed()), levelTestId(META.id, 1));
+  const bad = (fn) => { const k = JSON.parse(good); fn(k); return JSON.stringify(k); };
+  for (const text of ['', '{', 'null', '[]', bad((k) => { k.values = null; }), bad((k) => { k.values.pop(); }), bad((k) => { k.values[0] = { x: 1 }; }), bad((k) => { k.values = k.values.map(() => '<img src=x>'); }), bad((k) => { k.values = k.values.map(() => [[1]]); })]) {
+    store.setItem('vp:test:kept', text);
+    await fresh(makeApp(seed()));
+  }
+  store.setItem('vp:test:kept', good);
+  const again = await open(makeApp(seed()), testId);
+  assert.ok(again.top().classList.contains('hand-in'));
+  again.leave();
+}));
+
+test('a double tap on an answer does not answer the next question or hand in', async () => {
+  const testId = finalTestId(META.id);
+  const s = await open(makeApp(seed()), testId);
+  s.next();
+  const stopped = (detail) => { let n = 0; s.root.querySelector('main').dispatch('click', { detail, stopPropagation() { n += 1; } }); return n > 0; };
+  assert.ok(stopped(2), 'right after the card changed');
+  assert.ok(!stopped(1), 'a tap of its own');
+  assert.ok(!stopped(0), 'a key');
+  s.leave();
+});
+
+test('the words to choose from for a gap do not start with the right one: a test shows them shuffled', () => {
+  const at = [0, 0, 0, 0];
+  for (let i = 0; i < 200; i++) {
+    const q = { id: `b${i}`, kind: 'gap', text: 'a ___', q: 'x', choices: ['goed', 'fout', 'mis'], accept: ['goed'] };
+    const shown = shownOrder(q, `t|${q.id}`);
+    assert.deepEqual([...shown.choices].sort(), ['fout', 'goed', 'mis']);
+    at[shown.choices.indexOf('goed')] += 1;
+  }
+  assert.ok(at[0] < 100 && at[1] > 40 && at[2] > 40, at.join());
+});

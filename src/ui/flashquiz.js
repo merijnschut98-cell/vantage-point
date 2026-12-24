@@ -11,6 +11,8 @@
 // kind that needs one) gives the answer and the next question comes; prev() goes back to any question, where he can change
 // it. What a card shows is his answer: a swipe on takes it as it stands, and an answer he empties again is open again.
 // onFace({ face, index, last, ready, given }): ready = complete on screen, given = he gave it. onEnd() after the last one.
+// to(i): straight to one question; from there the way on is the end again, until he goes back a question. kept: answers he
+// gave in an earlier run (values() of a complete one); it opens on the last question with everything filled in.
 // skip() passes over a question for good (skipText stands in its place). complete(): every question has an answer or was
 // passed over; given(): { firstTry, given: [{ q, value, ok, skipped }] }, for the caller to score. onDone is not called.
 // The returned next() and prev(): prev shows the cards he turned before, one by one, exactly as they were; next goes
@@ -32,7 +34,7 @@ const WRONG = 'fc-wrong-part';
 
 export function renderFlashQuiz(app, {
   questions, termsOf = () => [], stakeOf = () => 'earn', comesBack = false, series = false, intro = '', once = false, from = 0,
-  silent = false, skipText = '', onEnd = null, skippable = false, quiet = null, onFirst = null, onSkip = null, onCard = null, onFace = null, onDone,
+  silent = false, kept = null, skipText = '', onEnd = null, skippable = false, quiet = null, onFirst = null, onSkip = null, onCard = null, onFace = null, onDone,
 }, box) {
   const t = app.t;
   const total = questions.length;
@@ -56,6 +58,8 @@ export function renderFlashQuiz(app, {
   const stands = [];
   const gave = [];
   const over = new Set();
+  let direct = false; // he came to this question from the end (to), so the end is next
+  if (silent && kept) { kept.forEach((v, i) => { stands[i] = v; gave[i] = v; }); index = total - 1; }
 
   // Saying the same text twice must still be announced: alternate a trailing no-break space.
   const say = (s) => {
@@ -160,7 +164,8 @@ export function renderFlashQuiz(app, {
   }
 
   // ---- silent
-  const report = () => fire(onFace, { face: 'front', index, last: index === total - 1, ready: stands[index] != null || over.has(index), given: gave[index] != null || over.has(index) });
+  const atEnd = () => direct || index >= total - 1;
+  const report = () => fire(onFace, { face: 'front', index, last: atEnd(), ready: stands[index] != null || over.has(index), given: gave[index] != null || over.has(index) });
   function change(i, value) {
     stands[i] = value;
     if (gave[i] != null) gave[i] = value;
@@ -175,7 +180,7 @@ export function renderFlashQuiz(app, {
     focusQuestion();
   }
   function onward() {
-    if (index < total - 1) { show(index + 1, 'card-rise'); return; }
+    if (!atEnd()) { show(index + 1, 'card-rise'); return; }
     report();
     fire(onEnd);
   }
@@ -193,16 +198,25 @@ export function renderFlashQuiz(app, {
       if (flipping) return true;
       if (stands[index] != null) gave[index] = stands[index];
       else if (!over.has(index)) return false;
-      if (index >= total - 1) { report(); return false; }
+      if (atEnd()) { report(); return false; }
       show(index + 1, 'card-rise');
       return true;
     },
     prev() {
       if (flipping) return true;
       if (index < 1) return false;
+      direct = false;
       show(index - 1, 'card-return');
       return true;
     },
+    to(i) {
+      if (flipping || !(i >= 0 && i < total)) return false;
+      direct = true;
+      show(i, 'still');
+      return true;
+    },
+    report,
+    values: () => questions.map((q, i) => (gave[i] == null ? null : gave[i])),
     before: () => index,
     skip() {
       if (flipping || over.has(index)) return false;
@@ -231,6 +245,7 @@ export function renderFlashQuiz(app, {
     showing = 'front';
     const kind = kindOf(q);
     const hasGuess = 'guess' in q && q.guess != null && q.guess !== '?';
+    const had = silent && gave[at] != null ? gave[at] : null; // kept from an earlier run
     const guessLine = 'guess' in q
       ? h('p', { class: 'quiz-guess muted small' }, ico('repeat'), ' ', hasGuess ? t('quizGuessWas', valueText(q, q.guess)) : t('quizGuessBack'))
       : null;
@@ -255,7 +270,7 @@ export function renderFlashQuiz(app, {
 
     if (kind === 'num') {
       const input = h('input', { type: 'text', inputmode: 'decimal', class: 'text-input quiz-num', 'aria-label': t('numericPh') });
-      if (hasGuess) input.value = String(q.guess);
+      if (hasGuess || had != null) input.value = String(had != null ? had : q.guess);
       const submit = () => {
         const v = input.value.trim();
         if (!v) return;
@@ -271,7 +286,7 @@ export function renderFlashQuiz(app, {
       const shuffle = series ? (items, seed) => againOrder(items, shuffled(items, seed), q.id) : undefined;
       let body = null;
       const submit = (value) => (silent ? give(at, value) : attempt(q, value, (g) => body.markWrong(g), offerReveal));
-      body = kindBody(kind, bq, { t, prev: hasGuess ? q.guess : null, submit, shuffle, ...(silent ? { label: t('quizNext'), onChange: (v) => change(at, v) } : {}) });
+      body = kindBody(kind, bq, { t, prev: hasGuess ? q.guess : had, submit, shuffle, ...(silent ? { label: t('quizNext'), onChange: (v) => change(at, v) } : {}) });
       applyHint = (hnt) => body.applyHint(hnt);
       actions = body.el.querySelector('.quiz-actions');
       main = [body.el];
@@ -279,7 +294,8 @@ export function renderFlashQuiz(app, {
       const btns = new Map();
       const list = series && !lettered(q) ? againOrder(q.options, q.options, q.id) : q.options;
       main = [h('div', { class: 'quiz-opts' }, list.map((o) => {
-        const b = h('button', { type: 'button', class: `opt${hasGuess && o === q.guess ? ' chosen' : ''}`, 'aria-pressed': hasGuess && o === q.guess ? 'true' : null }, o);
+        const was = (hasGuess && o === q.guess) || (had != null && o === had);
+        const b = h('button', { type: 'button', class: `opt${was ? ' chosen' : ''}`, 'aria-pressed': was ? 'true' : null }, o);
         btns.set(o, b);
         b.addEventListener('click', () => {
           if (flipping || card.done || showing !== 'front') return;
@@ -336,9 +352,10 @@ export function renderFlashQuiz(app, {
       quietBtns.length ? h('div', { class: 'quiet-row' }, quietBtns) : null);
   }
 
-  // The next face on the same card of the deck: it rises ('card-rise'), or comes back from the left ('card-return').
+  // The next face on the same card of the deck: it rises ('card-rise'), comes back from the left ('card-return'), or is
+  // simply there ('still': the pager itself brings the card).
   function draw(face = front(), motion = 'card-rise') {
-    const moved = motion === 'card-rise' ? slideOff(host) : slideBack(host);
+    const moved = motion === 'still' ? false : motion === 'card-rise' ? slideOff(host) : slideBack(host);
     host.replaceChildren(face);
     for (const sel of ['.reel-card', '.reel']) { const n = typeof host.closest === 'function' ? host.closest(sel) : null; if (n) n.scrollTop = 0; }
     host.classList.remove('card-rise');
@@ -394,7 +411,7 @@ export function renderFlashQuiz(app, {
   }
 
   if (!total) {
-    if (silent) return { ...silentRun, next: () => false, prev: () => false, before: () => 0, skip: () => false };
+    if (silent) return { ...silentRun, next: () => false, prev: () => false, to: () => false, before: () => 0, skip: () => false };
     fire(onDone, { firstTry: {}, sure: {}, cards: [] });
     return { next: () => false, prev: () => false, before: () => 0, skip: () => false };
   }
@@ -403,7 +420,7 @@ export function renderFlashQuiz(app, {
   live = h('p', { class: 'sr fc-live', 'aria-live': 'polite' });
   box.replaceChildren(host, live);
   host.replaceChildren(front());
-  if (silent) { faces[0] = host.children[0]; return silentRun; }
+  if (silent) { faces[index] = host.children[0]; return silentRun; }
 
   return {
     next() {

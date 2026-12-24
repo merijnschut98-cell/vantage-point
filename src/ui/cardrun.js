@@ -14,6 +14,9 @@
 //            silent: a test (see flashquiz.js). handIn is the card behind the last question: what he gave can be changed until
 //            run.handIn() is called there; then onDone({ firstTry, given }), the result, and the cards of after(given) behind it
 //     handIn   { name, nodes: () => [...], hint }: the hand-in card, only with silent. hint: what a swipe on says there
+//              run.to(i), only from that card: back to question i, and after it to the hand-in card again
+//     kept, onKeep  (in open, a test) onKeep(values) hears the answers whenever every question has one; kept: such values
+//              from an earlier run. It then opens on the hand-in card
 //     after    (in open) (given) => [{ name, fill(el) }]: the cards behind the result; nothing before the result comes back
 //   run.skip()       past the open question without an answer (a quiet button of the caller, see `quiet` in flashquiz.js)
 //   run.close(exit)  what the cross does: a result that waits behind the last card is shown first, else exit()
@@ -23,6 +26,8 @@ import { ico } from './icons.js';
 import { renderFlashQuiz } from './flashquiz.js';
 import { reelPager } from './reelpager.js';
 import { swipeSeen, markSwipeSeen } from './guide.js';
+
+const DOUBLE_MS = 500;
 
 export function cardRun(app, { root, main, name, intro = null, handIn = null, result }) {
   const t = app.t;
@@ -46,15 +51,20 @@ export function cardRun(app, { root, main, name, intro = null, handIn = null, re
   let passed = false; // the last question was skipped: there is no turned card to go back to
   let skippedLast = false; // the same, but an earlier one was turned: back from the result shows that one
   let sent = false; // handed in: the questions are behind him for good
+  let changed = 0; // when a card of a test last made way for another
   let heading = null;
 
   // A test: every question has its answer and he is not at the hand-in card: the cross and back go there first.
   const toHandIn = () => !!handIn && !sent && !!quiz && quiz.complete() && pager.index() !== HAND;
   const markStep = () => { if (toHandIn()) main.setAttribute('data-step', '1'); else main.removeAttribute('data-step'); };
 
+  const fillHand = () => { if (!cards.handIn.children.length) cards.handIn.replaceChildren(...handIn.nodes(), row(arrow('prev', () => pager.prev()))); };
+  // A double tap on an answer: the second tap would answer the next question, or hand in, without him seeing it.
+  const onDouble = (e) => { if (e.detail > 1 && Date.now() - changed < DOUBLE_MS) { e.stopPropagation(); e.preventDefault(); } };
+
   function build() {
     if (quiz || !opts) return;
-    const { onStart, onDone, onFace, onSkip, after, ...rest } = opts;
+    const { onStart, onDone, onFace, onSkip, after, onKeep, ...rest } = opts;
     const lookBack = !!opts.lookBack || !!handIn;
     if (onStart) onStart();
     const box = h('div', { class: 'quiz-box' });
@@ -74,12 +84,14 @@ export function cardRun(app, { root, main, name, intro = null, handIn = null, re
         next.hidden = f.face === 'front';
         if (lookBack && !cards.intro) prev.hidden = quiz.before() < 1;
         if (handIn) {
+          changed = Date.now();
           next.hidden = !f.given;
           pager.lock(QUIZ, !f.ready);
           // the card under the last question; under the others it would tell him he is done
           if (!f.last) cards.handIn.replaceChildren();
-          else if (!cards.handIn.children.length) cards.handIn.replaceChildren(...handIn.nodes(), row(arrow('prev', () => pager.prev())));
+          else fillHand();
           markStep();
+          if (onKeep && quiz.complete()) onKeep(quiz.values());
         }
         if (onFace) onFace(f);
       },
@@ -115,7 +127,8 @@ export function cardRun(app, { root, main, name, intro = null, handIn = null, re
       if (i === QUIZ) build();
       if (i === QUIZ && skippedLast) { skippedLast = false; quiz.prev(); }
       if (i === RESULT) finish();
-      if (handIn) markStep();
+      if (i === HAND) fillHand(); // the cross comes here from any question
+      if (handIn) { changed = Date.now(); markStep(); }
       els[i].scrollTop = 0;
       const to = (i === RESULT && heading) || els[i];
       if (typeof to.focus === 'function') to.focus({ preventScroll: true });
@@ -134,6 +147,7 @@ export function cardRun(app, { root, main, name, intro = null, handIn = null, re
   main.classList.add('reel-on', 'card-run');
   main.replaceChildren(pager.el);
   measure();
+  if (handIn) main.addEventListener('click', onDouble, true);
   if (canListen) window.addEventListener('resize', measure);
   if (typeof els[0].focus === 'function') els[0].focus({ preventScroll: true });
 
@@ -145,7 +159,12 @@ export function cardRun(app, { root, main, name, intro = null, handIn = null, re
       if (!cards.intro) { build(); return; }
       toQuiz.hidden = false;
       pager.lock(0, false);
+      if (!handIn || !opts.kept) return;
+      build();
+      quiz.report();
+      pager.go(HAND);
     },
+    to(i) { if (!sent && pager.index() === HAND && quiz.to(i)) pager.go(QUIZ); },
     skip: () => !!quiz && quiz.skip(),
     handIn() {
       if (sent || !handIn || !quiz || !quiz.complete()) return;
@@ -169,6 +188,7 @@ export function cardRun(app, { root, main, name, intro = null, handIn = null, re
       stopped = true;
       pager.destroy();
       main.classList.remove('reel-on', 'card-run');
+      if (handIn) main.removeEventListener('click', onDouble, true);
       if (canListen) window.removeEventListener('resize', measure);
     },
   };
