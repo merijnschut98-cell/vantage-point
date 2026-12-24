@@ -259,8 +259,8 @@ export default {
       level: 2,
       source: { lesson: "eng.drawings.plc", quote: "A safety function protects people and is designed separately" },
       q: "On a new mixer, the designer wants to save a safety relay: the emergency stop button will go to an ordinary PLC input, and the PLC program will stop the motor. “It is only a stop button, a good PLC can do that,” they say. What is the best first question?",
-      options: ["Which PLC brand and software version will run the stop routine, and has the routine been tested on a simulator yet?","How fast does the PLC scan its inputs, since that decides how quickly the motor stops?","Which performance level does the risk assessment require for this stop, and does a standard PLC input reach it?","Who wrote the stop routine, and is there a backup copy of the program on the server?"],
-      answer: "Which performance level does the risk assessment require for this stop, and does a standard PLC input reach it?",
+      options: ["Which PLC brand and software version will run the stop routine, and has the routine been tested on a simulator yet?","How fast does the PLC scan its inputs, since that decides how quickly the motor stops?","How reliable does the risk assessment say this stop must be (performance level), and can a PLC input do that?","Who wrote the stop routine, and is there a backup copy of the program on the server?"],
+      answer: "How reliable does the risk assessment say this stop must be (performance level), and can a PLC input do that?",
       why: "An emergency stop protects people, so it is a safety function, designed and validated separately for a required performance level (ISO 13849) or SIL. An ordinary PLC input and program are not rated for that. The first question is what level the risk assessment demands; if a standard PLC cannot give it, the stop goes through a safety relay or a safety PLC.",
     },
     {
