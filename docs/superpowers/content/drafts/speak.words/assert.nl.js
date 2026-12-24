@@ -148,7 +148,7 @@ export default {
           why: 'Het verwijt zit in hoe je het zegt. Haal je de dag weg of zet je er “sorry” voor, dan klinkt het misschien zachter, maar weet de ander ook minder goed wat je wilt.',
         },
         {
-          q: 'Je wilt een collega die het ochtendoverleg opent, aanspreken. In je proefopname hoor je: “Het overleg begon drie keer te laat. We komen niet meer aan de acties toe. Dit moet echt beter.” Wat verbeter je?',
+          q: 'Je wilt de collega aanspreken die het ochtendoverleg opent. In je proefopname hoor je: “Het overleg begon drie keer te laat. We komen niet meer aan de acties toe. Dit moet echt beter.” Wat verbeter je?',
           hint: 'Loop de drie zinnen langs. Bij welke zin weet de ander morgen nog niet wat hij moet doen?',
           options: [
             'De laatste zin: vraag om iets concreets, zoals “Open jij het morgen om half negen?”',
@@ -715,10 +715,10 @@ export default {
           hint: 'Welke stap heeft geen zin zolang je een andere nog niet hebt gedaan?',
           items: [
             'Vragen hoe het bij hem aankwam',
-            'Zeggen wat je deed, zonder “maar”',
+            'Erkennen wat hij vertelt, zonder “maar”',
             'Zeggen wat je de volgende keer anders doet',
           ],
-          why: 'Misschien viel het mee, dus vraag het eerst. Pas als je zegt wat je deed, betekent je belofte voor de volgende keer iets.',
+          why: 'Misschien viel het mee, dus vraag het eerst. Dan erken je wat hij zegt, en pas daarna weet je wat je de volgende keer anders moet doen.',
         },
       ],
       practice: [

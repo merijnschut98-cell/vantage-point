@@ -303,7 +303,7 @@ export default {
           items: [
             'Schrap de woorden die de ander niets nieuws vertellen',
             'Is het dan nog te veel? Schrap je zwakste punt',
-            'Neem op wat na het schrappen overblijft',
+            'Neem op wat na al het schrappen overblijft',
             'Luister terug of de ander nu iets mist',
           ],
           why: 'Eerst gaat weg wat de luisteraar niets kost, dan pas inhoud. Of je te veel schrapte, hoor je pas in de opname. Inkorten kost tijd. Blaise Pascal schreef al, ruim 350 jaar geleden, dat hij een brief alleen zo lang had gemaakt omdat hij geen tijd had om hem korter te maken. Schrap dus vóór de stand-up, niet tijdens.',
@@ -884,7 +884,7 @@ export default {
           why: 'Het verwijt zit in hoe je het zegt. Haal je de dag weg of zet je er “sorry” voor, dan klinkt het misschien zachter, maar weet de ander ook minder goed wat je wilt.',
         },
         {
-          q: 'Je wilt een collega die het ochtendoverleg opent, aanspreken. In je proefopname hoor je: “Het overleg begon drie keer te laat. We komen niet meer aan de acties toe. Dit moet echt beter.” Wat verbeter je?',
+          q: 'Je wilt de collega aanspreken die het ochtendoverleg opent. In je proefopname hoor je: “Het overleg begon drie keer te laat. We komen niet meer aan de acties toe. Dit moet echt beter.” Wat verbeter je?',
           hint: 'Loop de drie zinnen langs. Bij welke zin weet de ander morgen nog niet wat hij moet doen?',
           options: [
             'De laatste zin: vraag om iets concreets, zoals “Open jij het morgen om half negen?”',
@@ -1451,10 +1451,10 @@ export default {
           hint: 'Welke stap heeft geen zin zolang je een andere nog niet hebt gedaan?',
           items: [
             'Vragen hoe het bij hem aankwam',
-            'Zeggen wat je deed, zonder “maar”',
+            'Erkennen wat hij vertelt, zonder “maar”',
             'Zeggen wat je de volgende keer anders doet',
           ],
-          why: 'Misschien viel het mee, dus vraag het eerst. Pas als je zegt wat je deed, betekent je belofte voor de volgende keer iets.',
+          why: 'Misschien viel het mee, dus vraag het eerst. Dan erken je wat hij zegt, en pas daarna weet je wat je de volgende keer anders moet doen.',
         },
       ],
       practice: [
@@ -1986,8 +1986,8 @@ export default {
           q: 'Je schat dat een nieuwe looproute 6 tot 10 uur per week scheelt. De teamleider zegt: “Ik moet vandaag één getal in het rooster zetten.” Wat is het beste antwoord?',
           kind: 'best',
           hint: 'Wat merkt de teamleider als het straks anders uitvalt?',
-          options: ['Eén getal kan ik niet geven, het blijft een bereik.', 'Zet er 8 uur in, het midden tussen mijn twee grenzen.', 'Zet er 6 uur in; de 14e heb ik gemeten en stel ik bij.', 'Zet er 10 uur in, dan haalt het rooster er het meeste uit.'],
-          answer: 'Zet er 6 uur in; de 14e heb ik gemeten en stel ik bij.',
+          options: ['Eén getal kan ik niet geven, het blijft een bereik.', 'Zet er 8 uur in, het midden tussen mijn twee grenzen.', 'Zet er 6 uur in. Op de 14e meet ik en stel ik bij.', 'Zet er 10 uur in, dan haalt het rooster er het meeste uit.'],
+          answer: 'Zet er 6 uur in. Op de 14e meet ik en stel ik bij.',
           close: 'Zet er 8 uur in, het midden tussen mijn twee grenzen.',
           why: 'Zes uur haal je waarschijnlijk wel, dus het rooster klopt ook als het tegenvalt, en de datum zegt wanneer je bijstelt. Het midden is te verdedigen als mee- en tegenvallers even zwaar wegen, maar zeg dat er dan bij.',
         },
@@ -2161,7 +2161,7 @@ export default {
           ],
           answer: '“Ik zou met één gangpad beginnen, want dan zien we maandag al of het werkt.”',
           close: '“Ik zou nog een week wachten, want de avondploeg weet nog van niets.”',
-          why: 'Beide geven jouw kijk met een reden. De beste laat zijn doel heel: dit weekend wordt er al iets beter. Wachten is beter als de avondploeg maandag anders niets kan vinden.',
+          why: 'Met een reden geef je je kijk, ook als je wilt wachten. Eén gangpad is het beste, want dat laat zijn doel heel: dit weekend wordt er al iets beter. Wachten is beter als de avondploeg maandag anders niets kan vinden.',
         },
         {
           q: 'Je oefent een reactie op het plan van een collega en hoort in je opname: “Je wilt sneller omstellen, dat wil ik ook. Ik zie dit niet zitten.” Wat mist de ander het meest?',
@@ -2176,7 +2176,7 @@ export default {
           why: 'Zonder reden en zonder andere weg kan hij alleen vragen “waarom niet?” of zijn plan herhalen. Een compliment of excuus geeft hem niets om mee te werken.',
         },
         {
-          q: 'Een collega doet een voorstel voor de afdeling en jij reageert. Wat doe je met elk van deze zinnen?',
+          q: 'Een collega doet een voorstel voor de afdeling en jij reageert. Wat doet elk van deze zinnen?',
           kind: 'match',
           hint: 'Lees elke zin helemaal uit. Wat weet de ander daarna wat hij eerst niet wist?',
           pairs: [
@@ -2551,7 +2551,7 @@ export default {
           why: 'Je wisselt openlijk van zeggen naar vragen, en op elk antwoord kun je door. Nog eens zeggen levert nog eens verdedigen op, en weglopen lost de krappe planning niet op.',
         },
         {
-          q: 'Een leerling wil een uur lang aan één werkbank zijn handelingen in een andere volgorde doen. Jij verwacht dat het niet werkt, maar stelt een vraag, zodat hij ervan leert. Wanneer zou je het wél gewoon zeggen?',
+          q: 'Je coacht een leerling. Hij wil een uur lang aan één werkbank zijn handelingen in een andere volgorde doen. Jij verwacht dat het niet werkt, maar stelt een vraag, zodat hij ervan leert. Wanneer zou je het wél gewoon zeggen?',
           hint: 'Zoek wat er in de situatie zelf verandert, en niet alleen in het gesprek.',
           options: [
             'Als een tweede coach ook denkt dat zijn volgorde niet gaat werken',

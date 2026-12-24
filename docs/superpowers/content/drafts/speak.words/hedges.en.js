@@ -345,8 +345,8 @@ export default {
           q: 'You are talking with colleagues. Sometimes you leave something open because that is honest, sometimes you weaken your sentence for nothing. In which sentences is it honest? Pick all that apply.',
           kind: 'all',
           hint: 'For each one, ask what the speaker does not yet know, or what they want from the other person.',
-          options: ['“I don’t know yet if the valve is the cause.”', '“Sorry, I maybe just want to say something.”', '“This is a first draft, please add to it.”', '“I think I took that measurement myself.”', '“I think it goes differently. What did you see?”'],
-          answers: ['“I don’t know yet if the valve is the cause.”', '“This is a first draft, please add to it.”', '“I think it goes differently. What did you see?”'],
+          options: ['“I don’t know yet if the valve is the cause.”', '“Sorry, I maybe just want to say something.”', '“This is a first draft, please add to it.”', '“I think I took that measurement myself.”', '“I think it works differently. What did you see?”'],
+          answers: ['“I don’t know yet if the valve is the cause.”', '“This is a first draft, please add to it.”', '“I think it works differently. What did you see?”'],
           why: 'Those three say something true: you do not know, you want input, or you keep the talk open. So “I think” is not wrong in itself. You do know whether you measured it, and the sorry adds nothing.',
         },
         {

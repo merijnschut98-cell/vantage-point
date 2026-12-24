@@ -306,7 +306,7 @@ export default {
           items: [
             'Cut the words that tell the listener nothing new',
             'Is it still too much? Drop your weakest point',
-            'Record what is left after cutting',
+            'Record what is left after all the cutting',
             'Listen back for anything the listener now misses',
           ],
           why: 'First goes what costs the listener nothing, and only then content. You hear whether you cut too much in the recording. Cutting takes time. More than 350 years ago Blaise Pascal wrote that he had only made a letter so long because he had no time to make it shorter. So cut before the stand-up, not during it.',
@@ -887,7 +887,7 @@ export default {
           why: 'The accusation is in how you say it. Take out the day or put “sorry” in front, and it may sound softer, but the other person is also less sure what you want.',
         },
         {
-          q: 'You want to speak to a colleague who opens the morning meeting. In your practice recording you hear: “The meeting started late three times. We no longer get to the actions. This really has to improve.” What do you improve?',
+          q: 'You want to take something up with the colleague who opens the morning meeting. In your practice recording you hear: “The meeting started late three times. We no longer get to the actions. This really has to improve.” What do you improve?',
           hint: 'Go through the three sentences. After which one does he still not know what to do tomorrow?',
           options: [
             'The last sentence: ask for something concrete, like “Will you open it at half past eight?”',
@@ -1454,10 +1454,10 @@ export default {
           hint: 'Which step makes no sense as long as you haven’t done another one?',
           items: [
             'Ask how it came across to him',
-            'Say what you did, without a “but”',
+            'Acknowledge what he tells you, without a “but”',
             'Say what you will do differently next time',
           ],
-          why: 'It may not have been that bad, so ask first. Only once you have said what you did does your promise for next time mean anything.',
+          why: 'It may not have been that bad, so ask first. Then you acknowledge what he says, and only after that do you know what to do differently next time.',
         },
       ],
       practice: [
@@ -1836,8 +1836,8 @@ export default {
           q: 'You are talking with colleagues. Sometimes you leave something open because that is honest, sometimes you weaken your sentence for nothing. In which sentences is it honest? Pick all that apply.',
           kind: 'all',
           hint: 'For each one, ask what the speaker does not yet know, or what they want from the other person.',
-          options: ['“I don’t know yet if the valve is the cause.”', '“Sorry, I maybe just want to say something.”', '“This is a first draft, please add to it.”', '“I think I took that measurement myself.”', '“I think it goes differently. What did you see?”'],
-          answers: ['“I don’t know yet if the valve is the cause.”', '“This is a first draft, please add to it.”', '“I think it goes differently. What did you see?”'],
+          options: ['“I don’t know yet if the valve is the cause.”', '“Sorry, I maybe just want to say something.”', '“This is a first draft, please add to it.”', '“I think I took that measurement myself.”', '“I think it works differently. What did you see?”'],
+          answers: ['“I don’t know yet if the valve is the cause.”', '“This is a first draft, please add to it.”', '“I think it works differently. What did you see?”'],
           why: 'Those three say something true: you do not know, you want input, or you keep the talk open. So “I think” is not wrong in itself. You do know whether you measured it, and the sorry adds nothing.',
         },
         {
@@ -2164,7 +2164,7 @@ export default {
           ],
           answer: '“I’d start with one aisle, because then we’ll see on Monday if it works.”',
           close: '“I’d wait another week, because the evening shift hasn’t been told yet.”',
-          why: 'Both give your view with a reason. The best one keeps his aim whole: something already gets better this weekend. Waiting is better if the evening shift would otherwise find nothing on Monday.',
+          why: 'With a reason you give your view, also when you want to wait. One aisle is best, because it keeps his aim whole: something already gets better this weekend. Waiting is better if the evening shift would otherwise find nothing on Monday.',
         },
         {
           q: 'You practise a reply to a colleague’s plan and hear in your recording: “You want faster changeovers, so do I. I don’t like this.” What does the other person miss most?',
@@ -2179,7 +2179,7 @@ export default {
           why: 'Without a reason and another route he can only ask “why not?” or repeat his plan. A compliment or an apology gives him nothing to work with.',
         },
         {
-          q: 'A colleague makes a proposal for the department and you respond. What are you doing with each of these sentences?',
+          q: 'A colleague makes a proposal for the department and you respond. What does each of these sentences do?',
           kind: 'match',
           hint: 'Read each sentence right to the end. What does the other person know then that they didn’t before?',
           pairs: [
@@ -2554,7 +2554,7 @@ export default {
           why: 'You switch openly from telling to asking, and you can follow up any answer. Telling again gets another defence, and walking away leaves the schedule tight.',
         },
         {
-          q: 'A learner wants to spend an hour at one workbench doing his steps in a different order. You expect it to fail, but you ask a question so that he learns from it. When would you simply tell him?',
+          q: 'You are coaching a learner who wants to spend an hour at one workbench doing his steps in a different order. You expect it to fail, but you ask a question so that he learns from it. When would you simply tell him?',
           hint: 'Look for what changes in the situation itself, and not just in the conversation.',
           options: [
             'If a second coach also thinks that his sequence won’t work',
@@ -2757,7 +2757,7 @@ export default {
           why: 'Both keep three weeks. The best one shows you heard what he wants and gives a next moment. The short answer fits when he asks a third time and nothing is left to discuss.',
         },
         {
-          q: 'You have to tell someone that the handover will be late. You practise out loud and hear: “The good news first: the tests are going fine. Just the handover will be a bit later.” What is the problem?',
+          q: 'You have to tell someone that the handover will be late. You practise out loud and hear: “The good news first: the tests are going fine. It’s just that the handover will be a bit later.” What is the problem?',
           hint: 'Write down what the other person knows for sure after these sentences, and what not yet.',
           options: [
             'The news comes after something good, and it sounds small and vague',
@@ -2766,7 +2766,7 @@ export default {
             'You don’t say that you are sorry about it for the other person',
           ],
           answer: 'The news comes after something good, and it sounds small and vague',
-          why: '“Just” and “a bit later” make it small, and he doesn’t know how much later. You may mention the tests, after the news.',
+          why: '“It’s just” and “a bit later” make it small, and he doesn’t know how much later. You may mention the tests, after the news.',
         },
       ],
       practice: [

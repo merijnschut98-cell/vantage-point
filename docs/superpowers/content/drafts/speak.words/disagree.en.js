@@ -134,7 +134,7 @@ export default {
           ],
           answer: '“I’d start with one aisle, because then we’ll see on Monday if it works.”',
           close: '“I’d wait another week, because the evening shift hasn’t been told yet.”',
-          why: 'Both give your view with a reason. The best one keeps his aim whole: something already gets better this weekend. Waiting is better if the evening shift would otherwise find nothing on Monday.',
+          why: 'With a reason you give your view, also when you want to wait. One aisle is best, because it keeps his aim whole: something already gets better this weekend. Waiting is better if the evening shift would otherwise find nothing on Monday.',
         },
         {
           q: 'You practise a reply to a colleague’s plan and hear in your recording: “You want faster changeovers, so do I. I don’t like this.” What does the other person miss most?',
@@ -149,7 +149,7 @@ export default {
           why: 'Without a reason and another route he can only ask “why not?” or repeat his plan. A compliment or an apology gives him nothing to work with.',
         },
         {
-          q: 'A colleague makes a proposal for the department and you respond. What are you doing with each of these sentences?',
+          q: 'A colleague makes a proposal for the department and you respond. What does each of these sentences do?',
           kind: 'match',
           hint: 'Read each sentence right to the end. What does the other person know then that they didn’t before?',
           pairs: [
@@ -524,7 +524,7 @@ export default {
           why: 'You switch openly from telling to asking, and you can follow up any answer. Telling again gets another defence, and walking away leaves the schedule tight.',
         },
         {
-          q: 'A learner wants to spend an hour at one workbench doing his steps in a different order. You expect it to fail, but you ask a question so that he learns from it. When would you simply tell him?',
+          q: 'You are coaching a learner who wants to spend an hour at one workbench doing his steps in a different order. You expect it to fail, but you ask a question so that he learns from it. When would you simply tell him?',
           hint: 'Look for what changes in the situation itself, and not just in the conversation.',
           options: [
             'If a second coach also thinks that his sequence won’t work',
@@ -727,7 +727,7 @@ export default {
           why: 'Both keep three weeks. The best one shows you heard what he wants and gives a next moment. The short answer fits when he asks a third time and nothing is left to discuss.',
         },
         {
-          q: 'You have to tell someone that the handover will be late. You practise out loud and hear: “The good news first: the tests are going fine. Just the handover will be a bit later.” What is the problem?',
+          q: 'You have to tell someone that the handover will be late. You practise out loud and hear: “The good news first: the tests are going fine. It’s just that the handover will be a bit later.” What is the problem?',
           hint: 'Write down what the other person knows for sure after these sentences, and what not yet.',
           options: [
             'The news comes after something good, and it sounds small and vague',
@@ -736,7 +736,7 @@ export default {
             'You don’t say that you are sorry about it for the other person',
           ],
           answer: 'The news comes after something good, and it sounds small and vague',
-          why: '“Just” and “a bit later” make it small, and he doesn’t know how much later. You may mention the tests, after the news.',
+          why: '“It’s just” and “a bit later” make it small, and he doesn’t know how much later. You may mention the tests, after the news.',
         },
       ],
       practice: [

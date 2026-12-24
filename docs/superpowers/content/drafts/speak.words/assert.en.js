@@ -148,7 +148,7 @@ export default {
           why: 'The accusation is in how you say it. Take out the day or put “sorry” in front, and it may sound softer, but the other person is also less sure what you want.',
         },
         {
-          q: 'You want to speak to a colleague who opens the morning meeting. In your practice recording you hear: “The meeting started late three times. We no longer get to the actions. This really has to improve.” What do you improve?',
+          q: 'You want to take something up with the colleague who opens the morning meeting. In your practice recording you hear: “The meeting started late three times. We no longer get to the actions. This really has to improve.” What do you improve?',
           hint: 'Go through the three sentences. After which one does he still not know what to do tomorrow?',
           options: [
             'The last sentence: ask for something concrete, like “Will you open it at half past eight?”',
@@ -715,10 +715,10 @@ export default {
           hint: 'Which step makes no sense as long as you haven’t done another one?',
           items: [
             'Ask how it came across to him',
-            'Say what you did, without a “but”',
+            'Acknowledge what he tells you, without a “but”',
             'Say what you will do differently next time',
           ],
-          why: 'It may not have been that bad, so ask first. Only once you have said what you did does your promise for next time mean anything.',
+          why: 'It may not have been that bad, so ask first. Then you acknowledge what he says, and only after that do you know what to do differently next time.',
         },
       ],
       practice: [

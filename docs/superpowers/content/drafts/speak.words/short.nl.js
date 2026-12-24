@@ -301,7 +301,7 @@ export default {
           items: [
             'Schrap de woorden die de ander niets nieuws vertellen',
             'Is het dan nog te veel? Schrap je zwakste punt',
-            'Neem op wat na het schrappen overblijft',
+            'Neem op wat na al het schrappen overblijft',
             'Luister terug of de ander nu iets mist',
           ],
           why: 'Eerst gaat weg wat de luisteraar niets kost, dan pas inhoud. Of je te veel schrapte, hoor je pas in de opname.',

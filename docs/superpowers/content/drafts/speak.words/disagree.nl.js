@@ -134,7 +134,7 @@ export default {
           ],
           answer: '“Ik zou met één gangpad beginnen, want dan zien we maandag al of het werkt.”',
           close: '“Ik zou nog een week wachten, want de avondploeg weet nog van niets.”',
-          why: 'Beide geven jouw kijk met een reden. De beste laat zijn doel heel: dit weekend wordt er al iets beter. Wachten is beter als de avondploeg maandag anders niets kan vinden.',
+          why: 'Met een reden geef je je kijk, ook als je wilt wachten. Eén gangpad is het beste, want dat laat zijn doel heel: dit weekend wordt er al iets beter. Wachten is beter als de avondploeg maandag anders niets kan vinden.',
         },
         {
           q: 'Je oefent een reactie op het plan van een collega en hoort in je opname: “Je wilt sneller omstellen, dat wil ik ook. Ik zie dit niet zitten.” Wat mist de ander het meest?',
@@ -149,7 +149,7 @@ export default {
           why: 'Zonder reden en zonder andere weg kan hij alleen vragen “waarom niet?” of zijn plan herhalen. Een compliment of excuus geeft hem niets om mee te werken.',
         },
         {
-          q: 'Een collega doet een voorstel voor de afdeling en jij reageert. Wat doe je met elk van deze zinnen?',
+          q: 'Een collega doet een voorstel voor de afdeling en jij reageert. Wat doet elk van deze zinnen?',
           kind: 'match',
           hint: 'Lees elke zin helemaal uit. Wat weet de ander daarna wat hij eerst niet wist?',
           pairs: [
@@ -524,7 +524,7 @@ export default {
           why: 'Je wisselt openlijk van zeggen naar vragen, en op elk antwoord kun je door. Nog eens zeggen levert nog eens verdedigen op, en weglopen lost de krappe planning niet op.',
         },
         {
-          q: 'Een leerling wil een uur lang aan één werkbank zijn handelingen in een andere volgorde doen. Jij verwacht dat het niet werkt, maar stelt een vraag, zodat hij ervan leert. Wanneer zou je het wél gewoon zeggen?',
+          q: 'Je coacht een leerling. Hij wil een uur lang aan één werkbank zijn handelingen in een andere volgorde doen. Jij verwacht dat het niet werkt, maar stelt een vraag, zodat hij ervan leert. Wanneer zou je het wél gewoon zeggen?',
           hint: 'Zoek wat er in de situatie zelf verandert, en niet alleen in het gesprek.',
           options: [
             'Als een tweede coach ook denkt dat zijn volgorde niet gaat werken',

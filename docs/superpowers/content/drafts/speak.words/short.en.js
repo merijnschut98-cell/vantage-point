@@ -304,7 +304,7 @@ export default {
           items: [
             'Cut the words that tell the listener nothing new',
             'Is it still too much? Drop your weakest point',
-            'Record what is left after cutting',
+            'Record what is left after all the cutting',
             'Listen back for anything the listener now misses',
           ],
           why: 'First goes what costs the listener nothing, and only then content. You hear whether you cut too much in the recording.',
