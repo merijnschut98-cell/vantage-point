@@ -127,7 +127,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk proces aan wat het vooral maakt.',
+          q: 'Een werkplaats kan een stuk metaal op vier manieren bewerken. Wat maak je vooral met elk?',
           kind: 'match',
           pairs: [
             ['Draaien', 'Ronde delen zoals assen en bussen'],
@@ -270,7 +270,7 @@ export default {
           why: 'Hoe sneller het metaal langs de snijkant gaat, hoe heter die wordt, en heet materiaal slijt snel. De snedediepte en de voeding tellen ook mee, maar veel minder. Daarom draai je bij te veel slijtage eerst de snijsnelheid terug.',
         },
         {
-          q: 'Wat gebeurt er met het oppervlak als je de voeding verhoogt?',
+          q: 'Je draait een as en laat de beitel per omwenteling een groter stukje opschuiven. Je verhoogt dus de voeding. Wat gebeurt er met het oppervlak?',
           options: ['Het wordt gladder', 'De spaanvorm verandert, het oppervlak niet', 'Het wordt ruwer', 'Dat hangt van de snijsnelheid af'],
           answer: 'Het wordt ruwer',
           why: 'De beitel laat een fijne schroefgroef achter, zoals een naald op een plaat. Schuift hij verder per omwenteling, dan liggen de groeven verder uit elkaar en worden ze dieper. Daarom kies je voor de laatste snede juist weinig voeding.',
@@ -558,11 +558,11 @@ export default {
       said: 'Wat engineers zeggen: “Op uurtarief verliest hij altijd. Je koopt hem voor de nachten met de staafaanvoer, en omdat de gaten dan eindelijk goed zitten ten opzichte van de draaimaat.”',
       recall: [
         {
-          q: 'Waarin verschilt een draaifreescentrum van een gewone CNC-draaibank bij het bewerken van een werkstuk?',
+          q: 'Op een gewone draaibank draait het werkstuk en staat de beitel stil. Wat kan een draaifreescentrum extra?',
           hint: 'Denk aan een gat dwars in de zijkant. Een draaibeitel kan dat niet maken: wat ontbreekt een gewone draaibank dan?',
-          options: ['Het werkstuk staat stil en het gereedschap draait eromheen', 'De hoofdspil draait veel sneller dan bij een gewone draaibank', 'De revolver heeft aangedreven gereedschap: frezen en boren met een motor', 'Hij heeft een tweede revolver die sneller werkt dan een gewone draaibank'],
-          answer: 'De revolver heeft aangedreven gereedschap: frezen en boren met een motor',
-          why: 'De revolver draagt gereedschap met een eigen motor. Daardoor kan de machine frezen en boren terwijl het werkstuk in de spil blijft zitten.',
+          options: ['Het laat het gereedschap om een stilstaande as draaien', 'Het laat de hoofdspil veel sneller draaien', 'Het heeft ook gereedschap met een eigen motor, zoals frezen', 'Het heeft een tweede houder die sneller wisselt'],
+          answer: 'Het heeft ook gereedschap met een eigen motor, zoals frezen',
+          why: 'Een frees of boor moet zelf draaien om te snijden. Met een eigen motor in de gereedschapshouder kan dat, terwijl het werkstuk in de spil blijft zitten. Je krijgt dus ronde vormen, vlakken en gaten zonder het stuk over te zetten.',
         },
         {
           q: 'Een draaibank heeft ook een boor met een eigen motor. Er moet een gat in de zijkant van een ronde as, op één vaste plek. Wat doet de C-as van de machine daarbij?',
@@ -577,10 +577,10 @@ export default {
           why: 'De staafaanvoer levert het materiaal; korte spanen voorkomen vastlopen; bewaakte standtijd met zustergereedschap voorkomt een kapotte snijkant midden in de nacht.',
         },
         {
-          q: 'Een draaifreescentrum kost per uur veel meer dan een gewone draaibank. Welke vraag helpt het meest om te beslissen?',
-          options: ['Wat kost de tweede opspanning nu aan wachten en afkeur?', 'Welke machine heeft de mooiste besturing?', 'Hoeveel gereedschappen passen er in de revolver?', 'Wat kost de goedkoopste machine van de leverancier per uur?'],
-          answer: 'Wat kost de tweede opspanning nu aan wachten en afkeur?',
-          why: 'Het hogere uurtarief is pas fout of goed te beoordelen naast wat de tweede opspanning nu kost aan wachten en afkeur. De andere vragen gaan niet over de kosten van de overdracht.',
+          q: 'Een bedrijf draait een stuk op de ene machine en freest het daarna op een andere. Eén machine die allebei kan, kost per uur veel meer. Welke vraag helpt het meest bij de keuze?',
+          options: ['Wat kost het overzetten nu aan wachten en afkeur?', 'Welke machine heeft de mooiste besturing?', 'Hoeveel gereedschappen passen er in de revolver?', 'Wat kost de goedkoopste machine van de leverancier per uur?'],
+          answer: 'Wat kost het overzetten nu aan wachten en afkeur?',
+          why: 'De nieuwe machine bespaart het overzetten: wachten, opnieuw vastzetten en stukken die daardoor scheef zitten. Pas als je weet wat dat nu kost, kun je zien of het hogere uurtarief loont. De besturing en het aantal gereedschappen zeggen daar niets over.',
         },
         {
           q: 'Een werkstuk moet ook aan de achterkant bewerkt worden, zonder dat iemand het met de hand omdraait. Wat heeft de machine nodig?',
@@ -722,16 +722,16 @@ export default {
           why: 'Een vlakfrees is een brede schijf met wisselplaten rondom, gemaakt om vlakken te frezen.',
         },
         {
-          q: 'Wat doet de Z-as op een verticaal bewerkingscentrum?',
-          options: ['Tafel links-rechts', 'Tafel voor-achter', 'Spil op en neer', 'Draait het werkstuk rond'],
-          answer: 'Spil op en neer',
-          why: 'X en Y bewegen meestal de tafel; Z beweegt de spil, en dus het gereedschap, op en neer.',
+          q: 'Een freesmachine met een staande spil beweegt langs drie assen. X en Y verschuiven meestal de tafel: links-rechts en voor-achter. Wat doet Z?',
+          options: ['De tafel schuin kantelen', 'De tafel laten ronddraaien', 'De spil op en neer bewegen', 'Het werkstuk omdraaien'],
+          answer: 'De spil op en neer bewegen',
+          why: 'Het gereedschap zit in de spil, dus Z bepaalt hoe diep je in het werkstuk snijdt. Daarom let een insteller extra op Z: een fout getal daar laat het gereedschap te diep zakken, en dat geeft een botsing.',
         },
         {
-          q: 'Wat is een kamer bij frezen?',
-          options: ['De ruimte achter de machinedeur', 'Een gat dwars door het werkstuk', 'De buitenomtrek van het werkstuk', 'Een uitsparing met een bodem, gefreesd in het werkstuk'],
-          answer: 'Een uitsparing met een bodem, gefreesd in het werkstuk',
-          why: 'Een kamer is een bakje in het werkstuk; de buitenomtrek heet de contour.',
+          q: 'Op de tekening van een blok staat dat er een kamer in gefreesd moet worden. Wat komt er dan in het blok?',
+          options: ['Een opstaande rand boven op het blok', 'Een gat dwars door het blok heen', 'Een ronding langs de buitenkant', 'Een uitsparing met een bodem erin'],
+          answer: 'Een uitsparing met een bodem erin',
+          why: 'Een kamer is als een bakje: wanden rondom en een bodem. De frees moet er van boven in, dus de spanen kunnen moeilijker weg. En omdat de frees rond is, houden de binnenhoeken een ronding.',
         },
         {
           q: 'Een klant wil in een uitgefreesde holte (kamer) een messcherpe binnenhoek. Een frees is rond, dus ook de kleinste laat daar een ronding achter. Wat is de verstandigste reactie?',
@@ -871,11 +871,11 @@ export default {
           why: 'De frees maakt twee keer zoveel hapjes over dezelfde weg, dus elk hapje is half zo dik. Een te dunne spaan wordt niet gesneden maar weggeduwd: de snijkant schuurt, wordt heet en slijt. Verhoog bij meer toeren dus ook de tafelvoeding.',
         },
         {
-          q: 'Bij frezen rekenen engineers met voeding per tand (fz), niet alleen met de F in het programma, de voeding in mm per minuut. Waarom?',
+          q: 'Een catalogus geeft bij een frees de voeding per tand (fz). Hij geeft niet hoe snel de tafel moet schuiven, in mm per minuut (F). Waarom?',
           hint: 'Neem twee frezen met een verschillend aantal tanden en dezelfde F. Wat is er dan anders in de snede?',
-          options: ['Omdat fz de spaandikte per snijkant is, en die bepaalt de snede', 'Omdat de F in het programma op welke machine ook hetzelfde is', 'Omdat fz een vast getal is voor welke frees en welk materiaal ook', 'Omdat een tafelvoeding in mm/min de cyclustijd niet beïnvloedt'],
-          answer: 'Omdat fz de spaandikte per snijkant is, en die bepaalt de snede',
-          why: 'De F hangt af van toerental en aantal tanden; de fz is wat de snijkant echt voelt, en wat de leverancier opgeeft.',
+          options: ['Omdat fz zegt hoe dik het hapje van een tand wordt', 'Omdat de voeding F op welke machine ook hetzelfde is', 'Omdat fz voor welk materiaal ook hetzelfde is', 'Omdat de F niets zegt over de voeding van de tafel'],
+          answer: 'Omdat fz zegt hoe dik het hapje van een tand wordt',
+          why: 'Een te dik hapje breekt de snijkant, een te dun hapje schuurt. Daar gaat het om, en dat kan de leverancier opgeven. De F hangt ook af van je toerental en het aantal tanden, dus die reken je zelf uit.',
         },
         {
           q: 'Een programmeur verdubbelt de tafelvoeding om tijd te winnen en laat het toerental staan. Wat gebeurt er met de voeding per tand?',
@@ -1005,11 +1005,11 @@ export default {
           why: 'Bij een kleine snedebreedte is de echte spaan dunner dan de voeding per tand. Verhoog je de voeding per tand, dan wordt de echte spaan weer zoals bedoeld en schraapt de frees niet.',
         },
         {
-          q: 'Je frest een sleuf en kiest tussen mee- en tegenlopend frezen. Wat kenmerkt meelopend frezen?',
+          q: 'Je freest de zijkant van een blok. Bij meelopend frezen draait de tand met de beweging van het werkstuk mee, bij tegenlopend ertegenin. Hoe snijdt een tand bij meelopend frezen?',
           hint: 'Kijk waar een tand het materiaal in gaat als hij met de voeding meedraait. Hoeveel staat daar voor hem klaar?',
-          options: ['De tand begint op nul spaandikte en eindigt dik', 'De tand begint dik en eindigt dun', 'Het geeft meer wrijving en warmte aan het begin van de snede', 'De frees draait tegen de aanvoerrichting in'],
-          answer: 'De tand begint dik en eindigt dun',
-          why: 'Meelopend: dik erin, dun eruit. Daardoor minder schuren bij het aansnijden, minder warmte en een beter oppervlak.',
+          options: ['Hij begint heel dun en eindigt dik', 'Hij begint dik en eindigt heel dun', 'Hij schuurt eerst en wordt daardoor heet', 'Hij snijdt van begin tot eind even dik'],
+          answer: 'Hij begint dik en eindigt heel dun',
+          why: 'Bij meelopend hapt de tand meteen in het volle metaal en loopt hij er dun uit. Bij tegenlopend begint hij op nul en schuurt hij eerst. Meelopend geeft dus minder hitte, een gladder vlak en een frees die langer meegaat.',
         },
         {
           q: 'Je freest een diepe sleuf in staal in kleine rondjes, zodat de frees telkens maar een smal strookje meeneemt (trochoïdaal). Waarom helpt dat?',
@@ -1081,7 +1081,7 @@ export default {
           hint: 'Tel de vlakken die bewerkt moeten worden en bedenk hoeveel er in de eerste opspanning al klaar zijn.',
           options: ['Niet één keer', 'Eén keer', 'Vier keer', 'Twee keer'],
           answer: 'Vier keer',
-          why: 'Vijf kanten, en per opspanning is er één bereikbaar: de eerste opspanning plus vier keer omspannen. In de praktijk kan een simpele kant soms van bovenaf mee; de behuizing in het voorbeeld kost zo 4 opspanningen.',
+          why: 'Per keer vastzetten is er één kant bereikbaar. De eerste keer is de bovenkant aan de beurt, en voor de andere vier kanten moet het blok telkens om. Een vijfassige machine kantelt het blok zelf en doet dit in één keer.',
         },
       ],
       parts: [
@@ -1149,14 +1149,14 @@ export default {
           q: 'Een behuizing gaat van vier opspanningen naar één. Waar zit de winst vooral?',
           options: ['Een hogere snijsnelheid van de frees zelf', 'Minder omspannen en minder positiefouten', 'Goedkopere opspanning dan op een drieassige machine', 'Een kleinere spil die minder vermogen vraagt'],
           answer: 'Minder omspannen en minder positiefouten',
-          why: 'Elke opspanning die wegvalt scheelt ombouwtijd en handelingen per stuk, en haalt een kans op een positiefout tussen kenmerken op verschillende kanten weg.',
+          why: 'Elke keer omspannen kost tijd: losmaken, schoonmaken, vastzetten en uitlijnen. En het stuk ligt daarna nooit precies hetzelfde, dus gaten aan verschillende kanten verschuiven ten opzichte van elkaar. In één opspanning valt dat allebei weg.',
         },
         {
           q: 'Een leverancier biedt een 3+2-bewerking aan op een vijfassige machine. Wat betekent dat voor de manier van frezen?',
           hint: 'Lees de naam als twee groepen assen. Welke groep beweegt tijdens het snijden, en wat doet de andere?',
           options: ['Drie gereedschappen die in twee slagen snijden', 'De vijf assen bewegen tegelijk tijdens het snijden van het werkstuk', 'Het werkstuk kantelt naar een vaste hoek, dan frees je op 3 assen', 'Drie opspanningen op een machine met twee spillen'],
           answer: 'Het werkstuk kantelt naar een vaste hoek, dan frees je op 3 assen',
-          why: 'Twee draaiassen zetten de hoek, drie lineaire assen frezen. De draaiassen staan vast tijdens het frezen.',
+          why: 'De 2 staat voor twee bewegingen die het stuk schuin zetten en dan vastgaan. De 3 staat voor X, Y en Z, waarmee je daarna gewoon freest. Voor schuine gaten en vlakken is dat genoeg, en het programma blijft eenvoudig.',
         },
         {
           q: 'Een werkplaats met een vijfassige machine bekijkt vier werkstukken. Voor welk werkstuk heb je echt simultaan vijfassig frezen nodig?',
@@ -1168,18 +1168,18 @@ export default {
           q: 'Waarom worden maten tussen twee kanten nauwkeuriger als het werkstuk in één opspanning blijft?',
           options: ['Omdat de machine in één opspanning sneller snijdt', 'Omdat het gereedschap in één opspanning scherper blijft', 'Omdat de koeling elke kant beter bereikt', 'Omdat elke keer omspannen een positiefout toevoegt'],
           answer: 'Omdat elke keer omspannen een positiefout toevoegt',
-          why: 'In één opspanning delen alle kenmerken hetzelfde nulpunt; bij omspannen telt elke kleine verschuiving op.',
+          why: 'Zet je een stuk opnieuw vast, dan ligt het nooit precies zoals daarvoor. De ene kant is dan net verschoven ten opzichte van de andere. Blijft het stuk zitten, dan meet de machine beide kanten vanaf hetzelfde punt.',
         },
         {
-          q: 'Een bedrijf kocht een vijfassige machine, maar kantelt het werkstuk meestal eerst vast en freest dan op drie assen (3+2). Welke vraag stel je?',
-          options: ['Hoeveel opspanningen sparen we, en bewegen we vijf assen tegelijk?', 'Waarom draaien we niet gewoon simultaan?', 'Welke leverancier heeft nu de goedkoopste vijfassige machine?', 'Welke operator kan de ingewikkeldste onderdelen programmeren?'],
-          answer: 'Hoeveel opspanningen sparen we, en bewegen we vijf assen tegelijk?',
-          why: 'De goede vraag zet de winst van minder opspanningen naast het echte gebruik van simultaan bewegen. De andere vragen gaan uit van een uitkomst of gaan niet over de kosten en baten.',
+          q: 'Een bedrijf kocht een dure machine die vijf assen tegelijk kan bewegen. Meestal zet het een stuk schuin vast en freest het daarna met drie assen. Is de machine haar geld waard? Welke vraag helpt daarbij het meest?',
+          options: ['Hoeveel keer omspannen scheelt het, en hoe vaak zijn vijf assen nodig?', 'Waarom laten we de vijf assen niet gewoon vaker tegelijk bewegen?', 'Welke leverancier heeft nu de goedkoopste machine met vijf assen?', 'Welke operator maakt de ingewikkeldste stukken op de machine?'],
+          answer: 'Hoeveel keer omspannen scheelt het, en hoe vaak zijn vijf assen nodig?',
+          why: 'Ook schuin vastzetten verdient geld terug, want je spant minder vaak om. Vijf assen tegelijk betaal je mee in de prijs, dus kijk hoe vaak je dat echt gebruikt. De andere vragen zeggen niets over wat de machine oplevert.',
         },
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan wat het betekent.',
+          q: 'Op een vijfassige freesmachine kan het werkstuk ook kantelen en draaien. Deze woorden horen daarbij. Wat betekent elk?',
           kind: 'match',
           pairs: [
             ['Draai-kanteltafel', 'Een tafel die kantelt en ronddraait'],
@@ -1305,11 +1305,11 @@ export default {
           why: 'Een dikke boor heeft een grotere omtrek en snijdt bij hetzelfde toerental veel sneller, dus hij wordt te heet. Een dunne boor snijdt dan te langzaam en schraapt.',
         },
         {
-          q: 'Waarom zet je eerst een centreerboor of NC-aanboorder voordat je boort?',
+          q: 'Voordat je met een spiraalboor een gat boort, maak je met een korte, stijve boor een klein kuiltje. Waarom?',
           hint: 'Stel je de punt van een lange boor voor op een glad vlak. Wat doet die op het eerste moment?',
-          options: ['Om de spiraalboor bij het uitkomen te beschermen', 'Zodat de spiraalboor bij het aansnijden niet wegloopt', 'Om bij de eerste slag minder koelvloeistof te gebruiken', 'Omdat de boor anders te heet wordt'],
-          answer: 'Zodat de spiraalboor bij het aansnijden niet wegloopt',
-          why: 'Het kuiltje geeft de punt van de boor meteen een plek, zodat hij niet opzij glijdt.',
+          options: ['Om de spiraalboor bij het uitkomen te beschermen', 'Zodat de spiraalboor bij het begin niet opzij glijdt', 'Om bij de eerste slag minder koelvloeistof te gebruiken', 'Omdat de boor anders te heet wordt'],
+          answer: 'Zodat de spiraalboor bij het begin niet opzij glijdt',
+          why: 'De punt van een spiraalboor is in het midden niet scherp, en de boor is lang en buigzaam. Op een glad vlak zoekt hij dus zijn eigen weg. In het kuiltje ligt de punt meteen vast, en komt het gat op de goede plek.',
         },
         {
           q: 'De punt van een spiraalboor is een kegel. Een heel spitse punt slijt snel in staal, een vlakke punt glijdt weg. Welke hoek heeft de punt van een gewone boor van snelstaal (HSS)?',
@@ -1332,7 +1332,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan wat het is.',
+          q: 'Je ziet een collega een gat boren en hoort deze vier woorden. Wat betekent elk?',
           kind: 'match',
           pairs: [
             ['Spiraalboor', 'Twee snijkanten aan de punt en spiraalvormige groeven'],
@@ -1474,17 +1474,17 @@ export default {
           why: 'De pen die erin moet, rekent op minstens 10,000 mm. Is het gat kleiner, dan klemt hij. Bij een hoofdletter H is de genoemde maat de ondergrens. Een te klein gat kun je vaak nog redden met een ruimer.',
         },
         {
-          lintOk: 'A 40 mm twist drill at low speed is what many would try first for a 40 mm hole; the why says a big drill is too inaccurate.', q: 'Hoe maak je een passend gat van Ø40 H7 voor een lager in een behuizing?',
-          options: ['Met een tap, want die snijdt een nauwkeurig gat', 'Voorboren en kotteren met een verstelbare kotterkop', 'Met een spiraalboor van Ø40 op een laag toerental', 'Met een aanboorder en een goede koelvloeistofstroom'],
-          answer: 'Voorboren en kotteren met een verstelbare kotterkop',
-          why: 'Een grote boor is te onnauwkeurig voor 0,025 mm. Een kotterkop draait het gat uit met een fijn instelbare snijkant.',
+          lintOk: 'A 40 mm twist drill at low speed is what many would try first for a 40 mm hole; the why says a big drill is too inaccurate.', q: 'In een huis komt een lager. Het gat moet 40 mm wijd zijn en mag hooguit 0,025 mm te groot uitvallen (Ø40 H7). Hoe maak je zo’n gat?',
+          options: ['Met een tap, want die snijdt een nauwkeurig gat', 'Kleiner boren en dan uitdraaien met een verstelbare snijkant', 'Met een spiraalboor van Ø40 op een laag toerental', 'Met een centreerboor en een goede stroom koelvloeistof'],
+          answer: 'Kleiner boren en dan uitdraaien met een verstelbare snijkant',
+          why: 'Een grote boor zit er al gauw een tiende naast, veel meer dan 0,025 mm. Daarom boor je eerst te klein. Daarna haalt een snijkant die je heel fijn kunt verstellen het laatste randje weg. Dat heet kotteren.',
         },
         {
-          q: 'Wat is een passing?',
+          q: 'Je wilt een pen in een gat steken. Op de tekening staat bij het gat H7 en bij de pen g6. Wat weet je pas als je die twee codes samen leest?',
           hint: 'Denk aan het gewone woord: kleding die past. Wat wordt daarbij met wat vergeleken?',
-          options: ['De tolerantie van het gat zelf, zoals H7', 'Het bereik van maten dat één boor kan maken', 'Gat- en astoleranties samen: ze bepalen schuiven of persen', 'De manier waarop een werkstuk voor het boren wordt gespannen'],
-          answer: 'Gat- en astoleranties samen: ze bepalen schuiven of persen',
-          why: 'H7/g6 schuift, H7/p6 moet erin geperst worden. De twee codes samen vormen de passing.',
+          options: ['Hoe ruim het gat zelf mag uitvallen', 'Met welke boor je het gat maakt', 'Of de pen straks schuift of klem zit', 'Hoe je het werkstuk vastzet bij het boren'],
+          answer: 'Of de pen straks schuift of klem zit',
+          why: 'H7 zegt iets over het gat, g6 over de pen. Pas samen weet je hoeveel ruimte ertussen blijft. Met g6 schuift de pen, met p6 moet je hem erin persen. Zo’n combinatie heet een passing.',
         },
         {
           q: 'Een pen moet vrij in een gat schuiven en er makkelijk weer uit komen. Een passing zegt hoe de maten van pen en gat bij elkaar horen. Welke kies je?',
@@ -1543,7 +1543,7 @@ export default {
           q: 'Waarom is een gat van 20 mm diep met Ø2 veel lastiger dan een gat van 20 mm diep met Ø20?',
           options: ['Omdat dunne boren meer kosten en de machine daardoor langzamer moet', 'Omdat de koelvloeistof in kleine gaten dunner is', 'Omdat de spil bij dunne boren langzamer moet draaien', 'Omdat het dunne gat tien keer zo diep als breed is, kunnen de spanen er niet uit'],
           answer: 'Omdat het dunne gat tien keer zo diep als breed is, kunnen de spanen er niet uit',
-          why: '20 / 2 = 10 × D tegenover 20 / 20 = 1 × D. De verhouding diepte tot diameter beslist, niet de diepte zelf.',
+          why: 'Het dunne gat is 20 / 2 = 10 keer zo diep als breed, het dikke maar één keer. In een smalle, diepe schacht lopen de groeven van de boor vol met spanen. Dan wordt hij heet en breekt hij. De diepte in millimeters zegt dus weinig.',
         },
       ],
       parts: [
@@ -1608,10 +1608,10 @@ export default {
       said: 'Wat engineers zeggen: “Vijftien keer D met een HSS-boor, dan sta je de hele dag te pikken. Zet er een boor met interne koeling in, dan gaat hij er in één keer doorheen.”',
       recall: [
         {
-          q: 'Waarom maakt pikboren een diep gat trager dan boren zonder pikken?',
+          q: 'Bij een diep gat trek je de boor steeds even terug om de spanen los te laten. Dat heet pikken. Waarom duurt het boren daardoor langer?',
           options: ['De boor draait bij het pikken veel langzamer', 'Elke keer terugtrekken en insteken kost tijd zonder snijden', 'De spanen worden bij het pikken dikker en zwaarder en blijven haken', 'Pikken vraagt een zwaardere spil en meer vermogen'],
           answer: 'Elke keer terugtrekken en insteken kost tijd zonder snijden',
-          why: 'Tijdens elke terugtrekking snijdt de boor niet. Bij een diep gat zijn dat veel pikken, en al die stilstand tikt aan.',
+          why: 'Zolang de boor omhoog en weer omlaag gaat, haalt hij geen metaal weg. Hoe dieper het gat, hoe vaker en hoe verder hij heen en weer moet. Koelvloeistof door de boor spoelt de spanen weg terwijl hij doorsnijdt, en dat scheelt die tijd.',
         },
         {
           q: 'De groeven van een gewone spiraalboor voeren de spanen goed af tot zo’n 3 à 5 keer de diameter. Je moet een gat van 10 mm breed en 30 mm diep boren. Wat heeft de boor nodig?',
@@ -1624,7 +1624,7 @@ export default {
           hint: 'Denk aan de onderkant van het gat. Wat maakt boren daar lastiger dan vlak onder het oppervlak?',
           options: ['De machinetafel schoonhouden na de snede', 'De boor op een hogere snijsnelheid laten draaien', 'De punt koelen en de spanen het gat uit spoelen', 'Het werkstuk koel houden, zodat het niet uitzet'],
           answer: 'De punt koelen en de spanen het gat uit spoelen',
-          why: 'De druk duwt de vloeistof tot aan de punt en de spanen langs de groeven naar buiten.',
+          why: 'Van buitenaf komt vloeistof niet tot onder in een diep gat. Door de boor heen wel: ze komt precies bij de punt uit, waar de hitte ontstaat. Op de weg terug neemt ze de spanen mee door de groeven, zodat die niet vastlopen.',
         },
         {
           q: 'Een gat moet kaarsrecht worden en 40 keer zo diep als het breed is. Welk gereedschap past daar het best bij?',
@@ -1641,7 +1641,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke techniek aan wat hij doet.',
+          q: 'Bij een diep gat raken de spanen moeilijk weg en dwaalt een lange boor snel af. Wat doet elk van deze middelen daaraan?',
           kind: 'match',
           pairs: [
             ['Pikboren', 'De boor trekt terug om spanen te lossen'],
@@ -1684,10 +1684,10 @@ export default {
       title: 'Gatkwaliteit: positie en haaksheid',
       pre: [
         {
-          q: 'Een gat zit 0,03 mm naar rechts en 0,04 mm naar boven van zijn exacte plek. Hoe ver zit het hart van het gat van die plek af?',
-          options: ['0,07 mm', '0,05 mm', '0,01 mm', '0,12 mm'],
-          answer: '0,05 mm',
-          why: 'Pythagoras: √(0,03² + 0,04²) = √0,0025 = 0,05 mm.',
+          q: 'Een gat zit 0,03 mm te ver naar rechts en 0,04 mm te hoog. Een collega telt op: “Dan zit het hart 0,07 mm van de goede plek.” Wat zeg je?',
+          options: ['Dat klopt, want je telt de twee afwijkingen op', 'Dat is te veel, want schuin is de weg korter', 'Dat is te weinig, want schuin is de weg langer', 'Dat is te veel, want de grootste van de twee telt'],
+          answer: 'Dat is te veel, want schuin is de weg korter',
+          why: 'Eerst opzij en dan omhoog is een omweg. De rechte lijn van de goede plek naar het hart is korter: hier 0,05 mm. Dat reken je uit met de stelling van Pythagoras, of de meetmachine doet het voor je.',
         },
       ],
       parts: [
@@ -1790,7 +1790,7 @@ export default {
           q: 'Een gat heeft op de tekening een positietolerantie van Ø0,1. De meetmachine meldt dat het hart van het gat 0,07 mm van de exacte plek ligt. Goed of fout?',
           options: ['Goed, 0,07 mm is minder dan de tolerantie van 0,1', 'Goed, positie telt niet bij boutgaten', 'Dat kun je niet zeggen zonder de maat van het gat', 'Fout: als diameter is dat 0,14, meer dan 0,1'],
           answer: 'Fout: als diameter is dat 0,14, meer dan 0,1',
-          why: 'De positie is 2 × de afstand: 2 × 0,07 = 0,14, buiten Ø0,1.',
+          why: 'Ø0,1 is een rondje van 0,1 mm breed om de goede plek. Van het midden tot de rand is dat maar 0,05 mm. Het hart zit er 0,07 mm vandaan, dus buiten het rondje. Als diameter uitgedrukt: 2 × 0,07 = 0,14.',
         },
         { q: 'Een gat zit net te ver van de plek die de tekening aangeeft. Een manager wil dat het niet weer gebeurt. Met welke vraag vindt hij het snelst de oorzaak?',
           options: ['Wie heeft de boor het laatst geslepen, en op welke machine?', 'Kan de eis op de tekening ruimer worden?', 'Moeten we voortaan meer gaten per order nameten?', 'Hoe dicht zitten we meestal bij de grens, en speelt warmte mee?'],
@@ -1976,7 +1976,7 @@ export default {
         {
           q: 'Zet in de goede volgorde wat een zorgvuldige insteller na een omstelling doet.',
           kind: 'order',
-          items: ['Nulpunt en gereedschapscorrecties meten en invoeren', 'Het programma in enkelregel draaien met trage ijlgang', 'Het eerste stuk volledig meten', 'De serie starten'],
+          items: ['Nulpunt en lengte van het gereedschap meten en invoeren', 'Het programma regel voor regel en langzaam laten lopen', 'Het eerste stuk volledig meten', 'De serie starten'],
           why: 'Met foute nulpunten botst het gereedschap al bij de eerste beweging, dus die komen voor het proefdraaien. Pas daarna is er een stuk om te meten. En pas als dat stuk goed is, weet je dat de rest van de serie ook goed kan worden.',
         },
       ],
@@ -2097,10 +2097,10 @@ export default {
           why: 'G00 en G01 zeggen allebei hoe het gereedschap beweegt, dus de nieuwe vervangt de oude. G90 zegt waar je vandaan meet, en dat is een andere soort. X50 is dus nog steeds 50 mm vanaf het nulpunt.',
         },
         {
-          q: 'De besturing staat in G91 (incrementeel). Een regel zegt X20. Wat gebeurt er?',
-          options: ['Het gereedschap gaat naar 20 mm vanaf het nulpunt', 'Het gereedschap gaat 20 mm verder vanaf nu', 'De machine wisselt naar gereedschap 20', 'De spil draait 20 omw/min'],
-          answer: 'Het gereedschap gaat 20 mm verder vanaf nu',
-          why: 'Incrementeel is een coördinaat een afstand vanaf de huidige positie, niet vanaf het nulpunt.',
+          q: 'Een frees staat op X30. De besturing staat in G91: elke maat telt vanaf de plek waar het gereedschap nu is. De volgende regel zegt X20. Waar komt de frees uit?',
+          options: ['Op X20: 20 mm vanaf het nulpunt', 'Op X50: 20 mm verder dan nu', 'Op X10: 20 mm terug vanaf nu', 'Op X30: hij blijft gewoon staan'],
+          answer: 'Op X50: 20 mm verder dan nu',
+          why: 'In G91 tel je op bij waar je bent: 30 + 20 = 50. In G90 telt een maat vanaf het nulpunt, en dan was het X20 geworden. Vergeet iemand terug te schakelen naar G90, dan gaat het gereedschap naar een plek die niemand verwacht.',
         },
         {
           q: 'Het gereedschap staat vlak boven het werkstuk. In welke regel van het programma is een fout dan het gevaarlijkst?',
@@ -2170,7 +2170,7 @@ export default {
           lintOk: 'Ignoring 0.02 mm as too small is a real shop-floor thought about exactly this measured cutter.', q: 'Een insteller meet een nieuwe vingerfrees van 10 mm op 9,98 mm. Waar voert hij dat in, zodat het programma hetzelfde kan blijven?',
           options: ['Hij past de coördinaten in het programma aan', 'In de radiuscorrectie van dat gereedschap, zodat de baan opschuift', 'Hij vraagt de programmeur het programma te herschrijven', 'Nergens: 0,02 mm is te weinig om uit te maken'],
           answer: 'In de radiuscorrectie van dat gereedschap, zodat de baan opschuift',
-          why: 'Het programma beschrijft het werkstuk; de tabellen beschrijven het gereedschap. De besturing combineert ze.',
+          why: 'De straal is nu 4,99 in plaats van 5 mm. Met dat getal schuift de machine de baan 0,01 mm dichter naar het werkstuk, en klopt de maat weer. Het programma beschrijft het werkstuk, en dat is niet veranderd.',
         },
       ],
       parts: [
@@ -2264,10 +2264,10 @@ export default {
           why: 'De machine denkt dat de punt 40 mm hoger zit dan in het echt. Om het werkstuk te bereiken zakt de spil dus 40 mm te ver. De besturing merkt dat niet, want zij kent alleen het getal. Controleer daarom het nummer achter de H.',
         },
         {
-          q: 'Waarom gebruikt de programmeur radiuscorrectie (G41/G42) in plaats van het hart van het gereedschap te programmeren?',
-          options: ['Het laat het gereedschap met een hogere voeding door het materiaal snijden', 'Eén programma blijft goed als de gereedschapsstraal afwijkt', 'Het voorkomt dat het gereedschap in de hoeken trilt', 'De besturing kan zonder niet langs een baan bewegen'],
-          answer: 'Eén programma blijft goed als de gereedschapsstraal afwijkt',
-          why: 'De insteller voert de echte straal in; de besturing verschuift de baan. Geen nieuw programma nodig.',
+          q: 'Een programmeur beschrijft de vorm van het werkstuk. De straal van de frees typt de insteller apart in, en de machine schuift de baan zelf zoveel op (radiuscorrectie). Wat is daar handig aan?',
+          options: ['Het laat het gereedschap met een hogere voeding door het materiaal snijden', 'Het programma blijft goed, ook als de frees iets dunner is', 'Het voorkomt dat het gereedschap in de hoeken trilt', 'De besturing kan zonder niet langs een baan bewegen'],
+          answer: 'Het programma blijft goed, ook als de frees iets dunner is',
+          why: 'Een frees die is geslepen, is iets dunner. De insteller typt dan de nieuwe straal in en de machine schuift de baan op. Zonder deze correctie moest iemand het hele programma opnieuw maken.',
         },
         {
           q: 'Waarom helpt een voorinstelapparaat dat gereedschapslengtes elektronisch naar de besturing doorstuurt tegen crashes?',
@@ -2276,10 +2276,10 @@ export default {
           why: 'Een ingetypt getal is een kans op een tikfout. Een apparaat dat de lengte meet en doorstuurt, haalt die kans weg.',
         },
         {
-          q: 'Midden in een serie komt er een nieuw gereedschap in het magazijn. Welke stap vangt een verkeerde lengte op vóór de eerste snede?',
-          options: ['Een taster zet het werkstuknulpunt G54 opnieuw in de machine', 'Het eerste stuk wordt na de serie gemeten', 'Een gereedschapsmeter in de machine controleert de lengte na de wissel', 'De radiuscorrectie wordt aangezet'],
-          answer: 'Een gereedschapsmeter in de machine controleert de lengte na de wissel',
-          why: 'Een gereedschapsmeter in de machine meet het gereedschap na elke wissel en werkt de lengte zelf bij, dus er wordt niets ingetypt. Een taster op het nulpunt of de radiuscorrectie zegt niets over de gereedschapslengte.',
+          q: 'Midden in een serie komt er een nieuw gereedschap in de machine. Klopt de ingevoerde lengte niet, dan kan het te diep zakken. Welke stap vangt dat op voor de eerste snede?',
+          options: ['Een taster zoekt het nulpunt van het werkstuk opnieuw op', 'Het eerste stuk wordt na de serie gemeten', 'Een meter in de machine tast de punt van het gereedschap af', 'De machine rekent met de dikte van het gereedschap'],
+          answer: 'Een meter in de machine tast de punt van het gereedschap af',
+          why: 'De meter voelt waar de punt echt zit en zet dat getal zelf in de tabel. Zo hoeft niemand iets over te typen. Het nulpunt en de dikte zeggen niets over de lengte, en meten na de serie is te laat.',
         },
       ],
       practice: [
@@ -2417,13 +2417,13 @@ export default {
           hint: 'Let op het woord post: wat komt er na het werk in CAM, en wat heeft de machine dan nodig?',
           options: ['Hij meet het eerste stuk op de machine', 'Hij vertaalt de CAM-baan naar G-code voor één machine', 'Hij controleert het programma op botsingen met de mal', 'Hij bewaart de gereedschapslengtes van de machine'],
           answer: 'Hij vertaalt de CAM-baan naar G-code voor één machine',
-          why: 'Elke besturing spreekt zijn eigen dialect; de post maakt van één baan de code voor die machine.',
+          why: 'CAM berekent waar het gereedschap langs moet. Maar elke machine schrijft haar codes net iets anders, zoals dialecten van één taal. De postprocessor zet de baan om in het dialect van jouw machine. Met de verkeerde kan de machine iets anders doen dan je bedoelt.',
         },
         {
           q: 'De simulatie toonde geen botsing, maar de machine raakte een klem. Wat is de waarschijnlijkste oorzaak?',
           options: ['De besturing maakte een fout bij het lezen van het programma', 'De opspanning in het model wijkt af van de echte situatie', 'De voeding in het programma stond te hoog', 'De simulatie draaide op een andere snelheid dan de machine'],
           answer: 'De opspanning in het model wijkt af van de echte situatie',
-          why: 'Een simulatie controleert tegen zijn modellen; een fout model geeft een vals groen licht.',
+          why: 'De computer ziet alleen wat iemand heeft getekend. Staat een klem in het echt hoger of op een andere plek dan in het model, dan lijkt de baan vrij terwijl dat niet zo is. Vergelijk dus voor de start het model met de echte tafel.',
         },
         {
           q: 'Een programma is op de computer gemaakt in CAM-software. Een insteller verbetert een fout aan de machine zelf. In CAM verandert niemand iets. Wat gebeurt er als dezelfde order terugkomt?',
@@ -2438,21 +2438,21 @@ export default {
           why: 'Wie een programma vertrouwt, laat het vlot lopen. Uren stapje voor stapje betekent dat fouten pas aan de dure machine gevonden worden. Beter simuleren en vaste sjablonen halen dat werk naar de computer.',
         },
         {
-          q: 'Een loonbedrijf maakt vooral kleine series, met veel nieuwe onderdelen. Welke maatregel verlaagt de kosten per programma het meest?',
-          options: ['De operators sneller laten lopen met het programma op de machine', 'De spil sneller laten draaien tijdens het frezen', 'Sjablonen voor terugkerende vormen en een vertrouwde post', 'De simulatie uitzetten bij kleine programma’s'],
-          answer: 'Sjablonen voor terugkerende vormen en een vertrouwde post',
-          why: 'Bij kleine series wegen programmeren en proefdraaien het zwaarst. Hergebruik van wat al werkt halveert vaak die uren, anders dan een snellere spil.',
+          q: 'Een werkplaats maakt vooral kleine series, met steeds nieuwe onderdelen. Voor elk moet iemand een programma maken en voorzichtig proefdraaien. Wat maakt dat per programma het meest goedkoper?',
+          options: ['De operators sneller laten lopen met het programma op de machine', 'De spil sneller laten draaien tijdens het frezen', 'Vaste voorbeelden gebruiken voor vormen die vaak terugkomen', 'De simulatie uitzetten bij kleine programma’s'],
+          answer: 'Vaste voorbeelden gebruiken voor vormen die vaak terugkomen',
+          why: 'Bij kleine series kosten het programmeren en proefdraaien meer dan het frezen zelf. Wat al eens goed heeft gelopen, hoef je niet opnieuw te bedenken en te testen. Sneller laten lopen of de simulatie overslaan vergroot juist de kans op een botsing.',
         },
       ],
       practice: [
         {
           q: 'Van tekening naar machine: zet de stappen van een nieuw programma in de goede volgorde.',
           kind: 'order',
-          items: ['De baan maken in CAM', 'Posten naar de G-code van de machine', 'Die G-code controleren op een digitaal model', 'Proefdraaien op de echte machine'],
+          items: ['De baan maken in CAM', 'De baan omzetten naar de G-code van de machine', 'Die G-code controleren op een digitaal model', 'Proefdraaien op de echte machine'],
           why: 'Zonder baan is er niets om te vertalen. Je simuleert pas na het vertalen, omdat je dan de code controleert die de machine echt krijgt. En proefdraaien is het laatst: een botsing op het scherm is gratis, op de machine niet.',
         },
         {
-          q: 'Koppel elk begrip aan wat het is.',
+          q: 'Een programma voor een CNC-machine maak je vaak op de computer, met CAM-software. Deze woorden kom je daarbij tegen. Wat betekent elk?',
           kind: 'match',
           pairs: [
             ['Gereedschapsbaan', 'De route van het gereedschap uit CAM'],
@@ -2586,17 +2586,17 @@ export default {
           why: 'De afronding staat in tienden van een millimeter: 08 is 0,8 mm. Een kleinere, zoals 04, past in een scherp hoekje. Een grotere is sterker en geeft een gladder oppervlak, dus het getal helpt je kiezen.',
         },
         {
-          q: 'Je gaat een as van gewoon staal draaien en zoekt een doosje wisselplaten. Op elk doosje staat met een letter en een kleur voor welk soort metaal het is. Welk doosje pak je?',
-          options: ['P, blauw', 'M, geel', 'K, rood', 'N, groen'],
-          answer: 'P, blauw',
-          why: 'P met blauw is voor gewoon staal. M met geel is voor roestvast staal, K met rood voor gietijzer en N met groen voor aluminium en andere metalen zonder ijzer. Met de verkeerde soort snijd je wel, maar de plaat slijt snel.',
+          q: 'Drie dozen wisselplaten hebben dezelfde maat en vorm. Op de ene staat een P met blauw, op de tweede een M met geel en op de derde een K met rood. Wat is het verschil?',
+          options: ['Voor welk metaal ze zijn', 'In welke houder ze passen', 'Hoe vaak je ze kunt draaien', 'Hoe dik de wisselplaten zijn'],
+          answer: 'Voor welk metaal ze zijn',
+          why: 'P met blauw is voor gewoon staal, M met geel voor roestvast staal en K met rood voor gietijzer. Elk metaal belast de snijkant anders. Pak je de verkeerde doos, dan snijdt de plaat wel, maar hij slijt veel sneller. Kijk dus eerst welk metaal je hebt.',
         },
         {
           q: 'Waarom wordt HSS nog gebruikt voor kleine boren en tappen?',
           hint: 'Denk aan wat er met een heel dunne boor gebeurt als je hem scheef houdt. Waarom is de hardste keus dan niet vanzelf de beste?',
           options: ['Ze behouden hun hardheid beter bij hitte', 'Ze zijn taai en goedkoop, en breken minder snel', 'Ze slijten veel langzamer dan hardmetaal', 'Ze zijn het enige materiaal dat in een boorhouder past'],
           answer: 'Ze zijn taai en goedkoop, en breken minder snel',
-          why: 'Hardmetaal is bros; een dunne hardmetalen tap of boor knapt sneller als er iets misgaat.',
+          why: 'Een dun gereedschap buigt en krijgt klappen, vooral bij tappen. HSS geeft dan een beetje mee. Hardmetaal is harder maar bros: het knapt meteen af, en het stuk blijft in het gat zitten. Voor grotere gaten in serie wint hardmetaal wel, want dat boort veel sneller.',
         },
         {
           q: 'Een insteller moet een serie roestvast staal draaien, maar vindt alleen wisselplaten van groep P, bedoeld voor gewoon staal. Wat doet hij?',
@@ -2607,7 +2607,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk materiaal aan zijn eigenschap.',
+          q: 'Snijgereedschap is gemaakt van verschillende materialen en delen. HSS is een staalsoort, hardmetaal een veel harder materiaal. Wat hoort bij elk?',
           kind: 'match',
           pairs: [
             ['HSS', 'Taai en goedkoop, voor kleine boren en tappen'],
@@ -2733,10 +2733,10 @@ export default {
       said: 'Wat engineers zeggen: “Stop met die wisselplaten oprekken. We besparen zeven vijftig aan hardmetaal per duizend stuks en verliezen negentig euro elke keer dat er eentje knapt.”',
       recall: [
         {
-          q: 'Wat doet de besturing als een gereedschap zijn ingestelde standtijd bereikt?',
-          options: ['Hij gaat gewoon door tot het gereedschap breekt', 'Hij roept het zustergereedschap op of stopt voor een wissel', 'Hij telt de snijminuten opnieuw vanaf nul zonder wissel', 'Hij verlaagt de spilbelasting van het gereedschap'],
-          answer: 'Hij roept het zustergereedschap op of stopt voor een wissel',
-          why: 'De besturing telt snijminuten of stuks mee. Op de grens grijpt hij in, zodat er geen afkeur of breuk van komt.',
+          q: 'Een CNC-machine telt hoeveel minuten een gereedschap heeft gesneden. De werkplaats heeft een grens ingesteld. Wat doet de machine als die grens bereikt is?',
+          options: ['Doorgaan totdat het gereedschap breekt', 'Een reservegereedschap pakken of stoppen voor een wissel', 'Opnieuw vanaf nul tellen, zonder iets te wisselen', 'Met hetzelfde gereedschap langzamer verder snijden'],
+          answer: 'Een reservegereedschap pakken of stoppen voor een wissel',
+          why: 'De grens ligt met opzet iets voor het moment waarop de snijkant meestal opraakt. Zo wissel je op tijd, en niet pas als er een stuk is afgekeurd of een gereedschap is gebroken. Staat er een reservegereedschap klaar, dan draait de machine gewoon door.',
         },
         {
           lintOk: 'A worn tool taken for a slower cycle is a real mix-up; the why says that the feed is fixed in the program.', q: 'Welke signalen wijzen op versleten gereedschap?',
@@ -2748,7 +2748,7 @@ export default {
           q: 'Veel bedrijven meten de lengte en straal van gereedschap vooraf op een apart apparaat (voorinstellen). Waarom?',
           options: ['Het gereedschap slijt er langzamer door in de snede', 'De machine blijft snijden terwijl gereedschap wordt gemeten', 'Klanten eisen dat gereedschap buiten de machine wordt gemeten', 'Het vervangt de eerste-stukcontrole op het eerste stuk'],
           answer: 'De machine blijft snijden terwijl gereedschap wordt gemeten',
-          why: 'Meten in de machine is verloren spiltijd; een voorinstelapparaat haalt dat werk naar buiten.',
+          why: 'Meet je een gereedschap in de machine, dan staat die zolang stil, en dat is dure tijd. Op een apart apparaat meet iemand het terwijl de machine aan de vorige order werkt. Het gereedschap slijt er niet minder door.',
         },
         {
           q: 'De concentratie van de emulsie (het aandeel olie in het water) is gezakt naar 2%, terwijl 5 tot 8% de norm is. Wat verwacht je?',
@@ -2765,7 +2765,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke slijtagevorm aan hoe hij eruitziet.',
+          q: 'Je bekijkt een gebruikte snijkant onder een loep. Er zijn vier soorten slijtage. Hoe ziet elke soort eruit?',
           kind: 'match',
           pairs: [
             ['Vrijloopslijtage', 'Een dof randje langs de kant'],
@@ -2893,10 +2893,10 @@ export default {
       said: 'Wat engineers zeggen: “Je bent van tweehonderd naar tweeëntwintig gegaan en snapt niet waarom de snijkanten een derde korter meegaan? Dat is Taylor, niet de leverancier.”',
       recall: [
         {
-          q: 'Een operator draait de snelheid een tikje terug. Wat gebeurt er met standtijd en cyclustijd?',
+          q: 'Een operator laat het metaal iets langzamer langs de snijkant gaan. Wat gebeurt er met hoelang die meegaat (de standtijd) en met de tijd per stuk (de cyclustijd)?',
           options: ['De standtijd stijgt licht, de cyclustijd stijgt sterk', 'De standtijd en de cyclustijd veranderen nauwelijks', 'De standtijd stijgt sterk, de cyclustijd maar licht', 'De standtijd daalt, de cyclustijd daalt ook'],
           answer: 'De standtijd stijgt sterk, de cyclustijd maar licht',
-          why: 'De standtijd reageert sterk op snelheid, de tijd per stuk maar evenredig. Een tikje langzamer wint dus veel standtijd tegen een beetje cyclustijd.',
+          why: 'Langzamer snijden geeft minder hitte, en juist hitte laat de snijkant slijten. Ga je bij hardmetaal 10% langzamer, dan gaat hij al zo’n anderhalf keer zo lang mee. Het snijden zelf duurt dan maar zo’n 11% langer.',
         },
         {
           q: 'Een getal n zegt hoe een snijkant op snelheid reageert. Snijd je twee keer zo snel, dan verlies je bij n = 0,5 driekwart van de standtijd, en bij n = 0,25 ruim 90%. Jouw wisselplaat heeft een nog kleinere n. Wat merk je?',
@@ -2911,10 +2911,10 @@ export default {
           why: 'Het afgesleten randje (vrijloopslijtage) groeit geleidelijk, dus je kunt het bij elke plaat op hetzelfde punt meten. Breuk is toeval en geeft geen eerlijke vergelijking. De 0,3 mm komt uit de norm ISO 3685.',
         },
         {
-          lintOk: 'Running slower at night is a real habit; it only moves the moment the limit is reached and changes no tool.', q: 'Een machine draait ’s nachts onbemand. Wat voorkomt een stilstand als een snijkant om 2 uur ’s nachts zijn grens haalt?',
-          options: ['Een hogere voeding zodat de serie vóór 2 uur klaar is', 'Een zustergereedschap in het magazijn dat overneemt als de teller afloopt', 'Een lager toerental voor de gereedschappen in het programma', 'Een langer programma dat hetzelfde stuk twee keer maakt'],
-          answer: 'Een zustergereedschap in het magazijn dat overneemt als de teller afloopt',
-          why: 'De besturing schakelt zelf over op het reservegereedschap; er hoeft niemand bij te zijn.',
+          lintOk: 'Running slower at night is a real habit; it only moves the moment the limit is reached and changes no tool.', q: '’s Nachts draait een machine zonder mensen. Een snijkant is om 2 uur aan het eind van zijn ingestelde tijd. Hoe voorkom je dat de machine dan stopt?',
+          options: ['Een hogere voeding zodat de serie vóór 2 uur klaar is', 'Met een tweede, gelijk gereedschap dat het dan overneemt', 'Een lager toerental voor de gereedschappen in het programma', 'Een langer programma dat hetzelfde stuk twee keer maakt'],
+          answer: 'Met een tweede, gelijk gereedschap dat het dan overneemt',
+          why: 'De machine telt hoelang een gereedschap snijdt. Is de tijd om, dan pakt zij zelf het reservegereedschap uit het magazijn. Dat heet een zustergereedschap. Een hoger tempo laat de snijkant juist eerder opraken.',
         },
         {
           q: 'De planner wil kortere cycli en verhoogt de snelheid iets. Wat is het gevolg voor de wissels?',
@@ -2971,7 +2971,7 @@ export default {
           q: 'Snijgereedschap is vaak maar zo’n 3 % van de kostprijs van een verspaand onderdeel. Betekent dat dat de gereedschapskeuze nauwelijks uitmaakt voor de kosten?',
           options: ['Ja, 3 % is te weinig om aandacht aan te besteden', 'Nee: gereedschap bepaalt snelheid en stops, en dus de machinetijd', 'Ja, behalve als het gereedschap tijdens de klus breekt', 'Nee, want gereedschap is in werkelijkheid 30 % van de totale kosten'],
           answer: 'Nee: gereedschap bepaalt snelheid en stops, en dus de machinetijd',
-          why: 'Machinetijd is het grote deel van de kostprijs, en het gereedschap bepaalt hoe snel en hoe lang de machine kan verspanen.',
+          why: 'De snijkant zelf is goedkoop, maar hij bepaalt hoe snel de machine kan snijden en hoe vaak zij stilstaat voor een wissel. Machinetijd is een veel groter deel van de prijs. Een duurdere snijkant die sneller werkt, kan het stuk dus goedkoper maken.',
         },
       ],
       parts: [
@@ -3059,11 +3059,11 @@ export default {
           why: 'Een dure snijkant is zijn prijs alleen waard als hij langer snijdt, dus de goedkoopste standtijd wordt langer.',
         },
         {
-          q: 'Een werkplaats voert gereedschapsstandaardisatie in voor al haar machines. Wat levert dat vooral op?',
+          q: 'In een werkplaats heeft elke machine haar eigen soorten gereedschap. Voortaan gebruiken ze zoveel mogelijk dezelfde. Wat levert dat vooral op?',
           hint: 'Stel je de gereedschapskast voor nadat iedereen dezelfde keuze gebruikt. Wat is er anders voor wie de volgende klus klaarzet?',
-          options: ['Hogere snijsnelheden voor de hele werkplaats', 'Minder soorten, minder wissels tussen klussen en bewezen snijdata', 'Een langere standtijd per snijkant in de snede', 'Het presetten van gereedschap is niet meer nodig'],
-          answer: 'Minder soorten, minder wissels tussen klussen en bewezen snijdata',
-          why: 'De winst zit in voorraad, inkoop, omstellen en kennis, niet in de snede zelf.',
+          options: ['Hogere snijsnelheden voor de hele werkplaats', 'Minder voorraad, minder ombouwen en bekende instellingen', 'Een langere standtijd per snijkant in de snede', 'Het presetten van gereedschap is niet meer nodig'],
+          answer: 'Minder voorraad, minder ombouwen en bekende instellingen',
+          why: 'Met minder soorten hoef je minder in te kopen en te bewaren. Tussen twee orders kan gereedschap blijven zitten, en iedereen kent de instellingen die goed werken. De snijkant zelf gaat er niet sneller of langer door.',
         },
         {
           q: 'De goedkoopste snijsnelheid is uitgerekend op 200 meter per minuut. De planner draait voor de zekerheid 190. Wat doet dat met de totale prijs per stuk?',
@@ -3074,7 +3074,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk kostendeel aan hoe het met de snijsnelheid verandert.',
+          q: 'Je laat een machine sneller snijden. Wat gebeurt er dan met elk deel van de kosten per stuk?',
           kind: 'match',
           pairs: [
             ['Machinetijd per stuk', 'Wordt kleiner bij sneller snijden'],
@@ -3082,7 +3082,7 @@ export default {
             ['Gereedschapskosten per stuk', 'Worden groter, want snijkanten gaan sneller op'],
             ['Het totaal', 'Heeft een laagste punt ertussenin'],
           ],
-          why: 'Alleen de machinetijd daalt met de snelheid, wissels en gereedschap stijgen en het totaal heeft daardoor een minimum.',
+          why: 'Het snijden duurt korter, maar de snijkant slijt sneller. Je betaalt dus meer snijkanten en meer stilstand om te wisselen. Tel je alles op, dan daalt het totaal eerst en stijgt het daarna. Ergens ertussenin zit de goedkoopste snelheid.',
         },
         {
           q: 'Sneller snijden verslijt het gereedschap sneller, dus je wisselt vaker. Wat zorgt ervoor dat sneller snijden toch eerder loont? Kies alle juiste antwoorden.',
@@ -3228,7 +3228,7 @@ export default {
           lintOk: 'A wrong program is a standard first suspect for an out-of-shape part, though it would also show in the machine.', q: 'Een dunwandig werkstuk meet rond in de machine, maar ovaal na het lossen. Wat is de waarschijnlijke oorzaak?',
           options: ['Gereedschapsslijtage', 'Vervorming door het opspannen', 'Een fout programma', 'De temperatuur van de koeling'],
           answer: 'Vervorming door het opspannen',
-          why: 'De klem buigt het werkstuk tijdens het verspanen; na het lossen veert het terug.',
+          why: 'Een dunne wand buigt mee als de klem erop drukt. In die gebogen stand maakt de machine hem mooi rond. Maak je hem los, dan veert de wand terug en is hij ovaal. Klem dus zachter of verdeel de druk rondom.',
         },
         {
           q: 'Vier werkstukken staan elk in hun eigen klem op één plaat en worden met hetzelfde programma en gereedschap bewerkt. Die uit klem 3 zijn telkens slechter. Waar kijk je eerst?',
@@ -3252,7 +3252,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke opspanning aan waarvoor hij dient.',
+          q: 'Tijdens het bewerken moet een werkstuk muurvast zitten. Waarvoor gebruik je elk van deze houders?',
           kind: 'match',
           pairs: [
             ['Bankschroef', 'Blokken op een freesmachine'],
@@ -3389,7 +3389,7 @@ export default {
           q: 'Een deel komt warm uit de machine en wordt meteen gemeten. Waarom is dat een risico?',
           options: ['De meetmachine raakt oververhit van het warme deel', 'Het deel is warm groter dan op 20 °C en krimpt later, waardoor de maat verandert', 'Het deel is koud groter dan warm, dus de meting valt hoger uit', 'De ruwheid van het oppervlak is warm hoger dan koud'],
           answer: 'Het deel is warm groter dan op 20 °C en krimpt later, waardoor de maat verandert',
-          why: 'Metaal zet uit met warmte. Een maat die binnen tolerantie meet op 30 °C, kan op 20 °C te klein zijn.',
+          why: 'Metaal zet uit als het warm is, en de maat op een tekening geldt bij 20 °C. Meet je warm, dan lijkt een stuk groter dan het straks is. Het kan nu goed lijken en na afkoelen te klein zijn. Laat het dus eerst afkoelen.',
         },
         {
           q: 'Op een gedraaide as zie je een regelmatig golfpatroon, als een wasbord. Tijdens het snijden hoorde je een hoge toon. Wat is de waarschijnlijkste oorzaak?',
@@ -3402,7 +3402,7 @@ export default {
           q: 'Een as heeft een tolerantie van ±0,01 mm. Welk meetmiddel gebruik je bij de machine?',
           options: ['Een schuifmaat', 'Een stalen liniaal', 'Een micrometer', 'Een rolmaat'],
           answer: 'Een micrometer',
-          why: 'Een micrometer leest 0,001 mm af; een schuifmaat is te grof voor ±0,01.',
+          why: 'Je meetmiddel moet veel fijner zijn dan de tolerantie. Een micrometer leest 0,001 mm af. Een schuifmaat zit er zelf al gauw 0,02 mm naast, dus dan weet je niet of het stuk goed is of niet.',
         },
         {
           q: 'Op een tekening staat bij een vlak “Ra 0,8”. In de nieuwe versie is dat “Ra 0,4” geworden. Ra meet hoe hoog de bultjes en putjes gemiddeld zijn. Wat vraagt de klant nu?',
@@ -3434,15 +3434,15 @@ export default {
           why: 'Je hebt iets nodig dat in het gat past en fijn genoeg is. Een gatmeter geeft een getal, een doorn alleen goed of fout, en dat is genoeg in een serie. Een liniaal is te grof, en een micrometer met bek past om een pen, niet in een gat.',
         },
         {
-          q: 'Koppel elke fout aan zijn gebruikelijke oorzaak.',
+          q: 'Een serie stukken is niet goed. Aan het soort fout zie je vaak waar het vandaan komt. Welke oorzaak past het best bij elke fout?',
           kind: 'match',
           pairs: [
-            ['Maatverloop', 'Gereedschapsslijtage of een machine die opwarmt'],
-            ['Chatter', 'Trilling door uitsteeklengte of dunne wanden'],
-            ['Bramen', 'Versleten gereedschap of een uitlooprand'],
-            ['Onrondheid', 'Opspanning'],
+            ['Maten die langzaam weglopen', 'De machine warmt in de loop van de dag op'],
+            ['Golfjes in het oppervlak (chatter)', 'Een lange beitel of dunne wand die trilt'],
+            ['Bramen: scherpe randjes die blijven staan', 'Een botte snijkant, die metaal wegduwt'],
+            ['Een rond stuk dat ovaal is', 'Te hard of scheef vastgeklemd'],
           ],
-          why: 'Het patroon wijst naar de oorzaak: verlopende maat naar slijtage en warmte, golfpatroon naar trilling, bramen naar slijtage en onrondheid naar de opspanning.',
+          why: 'Langzaam weglopen past bij iets wat langzaam verandert, zoals warmte. Trilling laat een golfpatroon na. Een botte kant duwt metaal over de rand in plaats van het af te snijden. En een klem die te hard drukt, buigt het stuk; los veert het terug.',
         },
       ],
       situation: {
@@ -3724,7 +3724,7 @@ export default {
           q: 'Een bewerkingscentrum heeft een taster (meetpen) en regelt zichzelf bij, een gesloten lus. Wat doet het meten in de machine dan?',
           options: ['Het vervangt voorgoed de eerste-stukcontrole', 'Het meet een maat in de machine en past de correctie aan', 'Het meet het gereedschap op een presetter buiten de machine', 'Het meldt een afwijkende maat met een alarm, zonder correctie'],
           answer: 'Het meet een maat in de machine en past de correctie aan',
-          why: 'Meten, corrigeren, snijden: het gemiddelde wordt teruggetrokken voordat stukken buiten de tolerantie raken.',
+          why: 'Een maat loopt langzaam weg door slijtage of warmte. Als de machine na het snijden zelf meet, ziet zij dat verloop op tijd. Zij schuift dan een klein beetje op voor het volgende stuk, voordat er een buiten de grens valt.',
         },
         {
           q: 'Een machine start maandagochtend koud. Wat doet een opwarmcyclus vóór het eerste stuk?',
@@ -3759,9 +3759,9 @@ export default {
           why: 'Een machine groeit als zij warm wordt. In het begin is dat haar eigen warmte, dus laat je haar vooraf warmlopen. Later is het de hal. Wat dan nog overblijft, rekent de besturing uit of vind je door te meten.',
         },
         {
-          q: 'Zet de stappen van meten in de machine in de goede volgorde.',
+          q: 'Een machine meet elk stuk zelf met een taster en stuurt zichzelf daarna bij. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['De taster meet de kritische maat', 'De besturing vergelijkt met de nominale maat', 'De besturing past de slijtagecorrectie aan', 'Het volgende stuk wordt gesneden'],
+          items: ['De taster meet de maat van het stuk', 'De besturing vergelijkt die meting met de tekening', 'De besturing past met dat verschil haar instelling aan', 'Het volgende stuk wordt met de nieuwe instelling gesneden'],
           why: 'Zonder meting is er niets om te vergelijken, en zonder vergelijking weet de besturing niet hoeveel ze moet bijstellen. Dat moet klaar zijn voor het volgende stuk, want anders krijgt dat dezelfde afwijking.',
         },
       ],
