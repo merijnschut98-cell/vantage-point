@@ -57,6 +57,14 @@ These rules hold for every change:
 10. A figure stays the same figure. Reckon a calculation again after you change its text.
 11. Not the same scene as a question in `src/content/courses/banks/<module>.nl.js`.
 
+Order questions: never put the order in the stem ("kijk eerst naar X, dan naar Y"). Make each step use the result of the one before ("Deel die uren door 168: dat is de kalenderbezetting"), and merge two steps that can be swapped.
+Only when no such chain exists, change the kind (match, select all) at the same place, after checking that progress and the tests do not depend on the kind.
+
+Engineering, questions about a term (goed-in-één-keer, extern werk, DPMO):
+- The question asks what the term means or which example fits it: say only what it belongs to ("SMED, een aanpak om sneller om te bouwen, splitst het werk in intern en extern werk"), and give the meaning in the feedback.
+- The question asks what you do or conclude with it: say on the card what the term means in a few words ("throughput (prijs min materiaal)").
+- Every other term, also in an option, goes into ordinary words; the feedback may name it.
+
 An example with everything (pm.approach.toolchoice#r5):
 
 - Before: "Je legt je keuzematrix voor aan de IT van de klant. Waar gaat het gesprek over?" Right: "Welke eis de keuze heeft beslist".
