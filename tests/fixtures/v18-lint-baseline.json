@@ -4,9 +4,7 @@
   "eng.mechanics": {
     "offtopic": 25
   },
-  "eng.maintenance": {
-    "offtopic": 17
-  },
+  "eng.maintenance": {},
   "eng.drawings": {},
   "eng.safety": {
     "offtopic": 29

@@ -314,6 +314,7 @@ export default {
       title: 'Condition monitoring',
       pre: [
         {
+          lintOk: 'The last warning sign, on purpose next to touch and sound: the question ranks four ways to notice by how early they are.',
           q: 'Which of these methods usually detects a developing defect in a rolling bearing earliest?',
           options: ['Feeling the housing for heat', 'Hearing a new noise', 'Vibration analysis', 'Seeing smoke rise'],
           answer: 'Vibration analysis',
@@ -545,10 +546,11 @@ export default {
           why: 'Twelve runs a year become four, so two thirds of the hours are freed: 480 of the 720 hours.',
         },
         {
+          lintOk: 'A fixed yearly swap sounds like something to leave alone; the lesson puts such a replacement up for review.',
           q: 'Which task stays in the plan even if it has found nothing for years?',
-          options: ['The statutory crane inspection', 'A monthly visual check of a conveyor guard', 'A yearly swap of a frequency inverter fan', 'A weekly clean of a packing table'],
+          options: ['The statutory crane inspection', 'A wear check from the manual', 'A yearly swap of a cooling fan', 'An inspection added after a breakdown'],
           answer: 'The statutory crane inspection',
-          why: 'The law requires it, so its find rate does not decide whether it stays.',
+          why: 'The law requires it, so its find rate does not decide whether it stays. A task from a manual or from after a breakdown has to prove its worth in the review.',
         },
         {
           q: 'When is a full RCM analysis worth its cost rather than a PMO review?',
@@ -557,6 +559,7 @@ export default {
           why: 'RCM is thorough but slow; PMO is fast but starts from existing tasks, so RCM pays where failure hurts most or no tasks exist yet.',
         },
         {
+          lintOk: 'Written like a real line from a PM plan; it lacks a place, a tool and a limit, which is what the question tests.',
           q: 'Which of these task lines are specific enough to carry out and to judge? Select all that apply.',
           kind: 'all',
           options: ['Inspect the pump and report oddities to the shift lead', 'Measure vibration on both motor bearings, act above 4.5 mm/s', 'Check the gearbox regularly for wear and leaks', 'Measure bearing temperature with a thermal camera on both motor ends, act above 80 °C', 'Walk along the conveyor and adjust it if needed'],
@@ -568,11 +571,11 @@ export default {
           options: [
             'Write down why each task changed and watch breakdowns on those assets for some months',
             'Announce the freed hours as savings and cut the maintenance budget at once',
-            'Remove the old task history so that the debate cannot be reopened',
-            'Hand the deleted tasks to the operators without any training',
+            'Ask the machine builder to approve each task and then freeze the new plan',
+            'Move the deleted tasks to the operators, so that they still get done',
           ],
           answer: 'Write down why each task changed and watch breakdowns on those assets for some months',
-          why: 'Deleting feels risky and nobody is blamed for too much PM, so a written reason per task and a few months of watching breakdowns make a wrong call visible before it gets expensive.',
+          why: 'Deleting feels risky and nobody is blamed for too much PM. A written reason per task and a few months of watching breakdowns make a wrong call visible before it gets expensive. The builder’s approval does not show that.',
         },
       ],
       practice: [
@@ -626,7 +629,7 @@ export default {
       pre: [
         {
           q: 'In TPM (Total Productive Maintenance, a Japanese approach to equipment care), who does the daily cleaning, inspection, lubrication and tightening of a machine?',
-          options: ['The operator', 'The maintenance technician', 'An external contractor', 'The team leader'],
+          options: ['The operator', 'The maintenance technician', 'A dedicated lubrication crew', 'The team leader'],
           answer: 'The operator',
           why: 'Autonomous maintenance gives basic care to the people who run the machine every day.',
         },
@@ -860,9 +863,9 @@ export default {
         {
           q: 'What belongs on one line of a CILT standard? Select all that apply.',
           kind: 'all',
-          options: ['The price of the part', 'What good looks like', 'How often and how long', 'The name of the supplier'],
+          options: ['How often it failed last year', 'What good looks like', 'How often and how long', 'What the last round found'],
           answers: ['What good looks like', 'How often and how long'],
-          why: 'A CILT line names what to check and where, the method, what good looks like, how often, how long and who. Price and supplier belong to purchasing.',
+          why: 'A CILT line names what to check and where, the method, what good looks like, how often, how long and who. A deviation goes on a tag, a breakdown in the maintenance system.',
         },
       ],
       practice: [
@@ -911,6 +914,7 @@ export default {
       title: 'The seven AM steps and the step audit',
       pre: [
         {
+          lintOk: 'Teaching operators maintenance is often read as doing overhauls; this step is about understanding and checking.',
           q: 'In step 4 of autonomous maintenance, general inspection, what do operators learn?',
           options: ['How to rebuild the gearbox and the main drive', 'How to set up a new product in the machine', 'How the machine’s systems work', 'How to book their own spare parts in the CMMS'],
           answer: 'How the machine’s systems work',
@@ -1636,10 +1640,11 @@ export default {
           why: 'Squirrel stores grow when the store is often empty or slow; they also make the inventory less accurate. Walking distance is solved in the open, with booked stock close to the work; hiding parts in a locker points to distrust.',
         },
         {
+          lintOk: 'Preparing a job also covers permits, so it seems part of the kit; kitting is about parts.',
           q: 'For a planned job the planner reserves the parts and the store packs them in a labelled bag before the job starts. What does this take out of the job?',
-          options: ['The walk to the store and the search for parts', 'The permit and the safety steps of the job', 'The need to book the parts out of stock', 'The technician’s checks at the end of the job'],
+          options: ['The walk to the store and the search for parts', 'The permit and the safety steps of the job', 'The need to book the parts out of stock', 'The planner’s work of looking up the part numbers'],
           answer: 'The walk to the store and the search for parts',
-          why: 'Kitting removes the walk to the store and the search from the job, so the technician starts with everything at hand.',
+          why: 'Kitting removes the walk to the store and the search from the job, so the technician starts with everything at hand. The planner still looks up the part numbers, but beforehand.',
         },
       ],
       practice: [

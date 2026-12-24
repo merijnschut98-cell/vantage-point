@@ -273,6 +273,7 @@ export default {
       ],
       practice: [
         {
+          lintOk: 'Veel mensen denken dat elektronica ook met de jaren slijt; de les zegt dat die meestal willekeurig faalt.',
           q: 'Welke van deze onderdelen slijten meestal met de leeftijd, zodat de leeftijd helpt voorspellen wanneer ze falen? Selecteer alles wat past.',
           kind: 'all',
           options: ['Een remblok', 'Een elektronische besturingskaart', 'Een snijgereedschap', 'Een riem die slijt'],
@@ -553,10 +554,11 @@ export default {
           why: 'Twaalf keer per jaar wordt vier keer, dus twee derde van de uren komt vrij: 480 van de 720 uur.',
         },
         {
+          lintOk: 'Een vaste jaarlijkse wissel klinkt als iets dat je laat staan; de les zet zo’n vervanging bij een doorlichting juist ter discussie.',
           q: 'Welke taak blijft in het plan, ook als hij al jaren niets vindt?',
-          options: ['De wettelijke kraankeuring', 'Een maandelijkse visuele check van een bandafscherming', 'Een jaarlijkse wissel van een ventilator in een frequentieregelaar', 'Een wekelijkse schoonmaak van een inpaktafel'],
+          options: ['De wettelijke kraankeuring', 'Een slijtagecheck uit de handleiding', 'Een jaarlijkse wissel van een ventilator', 'Een inspectie die na een storing is toegevoegd'],
           answer: 'De wettelijke kraankeuring',
-          why: 'De wet verplicht hem, dus zijn bevindingspercentage bepaalt niet of hij blijft.',
+          why: 'De wet verplicht hem, dus zijn bevindingspercentage bepaalt niet of hij blijft. Een taak uit een handleiding of van na een storing moet zich bij de doorlichting gewoon bewijzen.',
         },
         {
           q: 'Wanneer is een volledige RCM-analyse zijn kosten waard, in plaats van een PMO?',
@@ -572,15 +574,16 @@ export default {
           why: 'Een goede taak noemt wat je meet, waar, met welk gereedschap en de waarde die zegt dat je moet handelen. “Bijzonderheden melden” en de andere vage regels laten dat alles open.',
         },
         {
+          lintOk: 'De winst meteen incasseren is wat een directie vaak vraagt; het laat niet zien of er een verkeerde taak is geschrapt.',
           q: 'Een doorlichting heeft een stuk PM-taken geschrapt. Wat houdt de verandering veilig?',
           options: [
             'Per taak vastleggen waarom hij veranderde en de storingen op die assets een tijd volgen',
             'De vrijgekomen uren als besparing melden en het onderhoudsbudget meteen verlagen',
-            'De oude taakhistorie wissen zodat de discussie niet opnieuw kan beginnen',
-            'De geschrapte taken zonder training aan de operators geven',
+            'De machinebouwer per taak om akkoord vragen en het nieuwe plan daarna vastzetten',
+            'De geschrapte taken naar de operators verplaatsen, zodat ze toch nog gebeuren',
           ],
           answer: 'Per taak vastleggen waarom hij veranderde en de storingen op die assets een tijd volgen',
-          why: 'Schrappen voelt riskant en niemand krijgt de schuld van te veel PM, dus een vastgelegde reden per taak en een tijd storingen volgen maken een verkeerde keuze zichtbaar voordat die duur wordt.',
+          why: 'Schrappen voelt riskant en niemand krijgt de schuld van te veel PM. Een vastgelegde reden per taak en een tijd storingen volgen maken een verkeerde keuze zichtbaar voordat die duur wordt. Akkoord van de bouwer laat dat niet zien.',
         },
       ],
       practice: [
@@ -633,8 +636,9 @@ export default {
       title: 'TPM en autonoom onderhoud',
       pre: [
         {
+          lintOk: 'Fabrieken hebben vaak iemand die alle smeerpunten doet, dus het lijkt logisch; TPM legt het bij de operator.',
           q: 'Wie doet bij TPM (Total Productive Maintenance, een Japanse aanpak voor machinezorg) het dagelijkse schoonmaken, inspecteren, smeren en aandraaien van een machine?',
-          options: ['De operator', 'De onderhoudsmonteur', 'Een externe partij', 'De teamleider'],
+          options: ['De operator', 'De onderhoudsmonteur', 'Een vaste smeerploeg', 'De teamleider'],
           answer: 'De operator',
           why: 'Autonoom onderhoud legt de basiszorg bij de mensen die de machine elke dag bedienen.',
         },
@@ -704,6 +708,7 @@ export default {
           why: 'Stilstand is het aantal storingen maal de duur van elke storing, dus de besparing is de afname van het aantal storingen maal de gemiddelde uren per storing.',
         },
         {
+          lintOk: 'Engelse werkwoorden met dezelfde beginletters als CILT: wie de afkorting niet kent kan ze niet uitsluiten.',
           q: 'Waar staat CILT voor?',
           options: ['Check, Inform, Log, Track', 'Clean, Inspect, Lubricate, Tighten', 'Check, Isolate, Lubricate, Troubleshoot', 'Clean, Isolate, Lock, Test'],
           answer: 'Clean, Inspect, Lubricate, Tighten',
@@ -871,9 +876,9 @@ export default {
         {
           q: 'Wat hoort op een regel van een CILT-standaard? Selecteer alles wat past.',
           kind: 'all',
-          options: ['De prijs van het onderdeel', 'Hoe een goede uitkomst eruitziet', 'Hoe vaak en hoe lang', 'De naam van de leverancier'],
+          options: ['Hoe vaak het punt vorig jaar een storing gaf', 'Hoe een goede uitkomst eruitziet', 'Hoe vaak en hoe lang', 'Welke afwijking de vorige ronde vond'],
           answers: ['Hoe een goede uitkomst eruitziet', 'Hoe vaak en hoe lang'],
-          why: 'Een CILT-regel noemt wat je controleert en waar, de methode, hoe een goede uitkomst eruitziet, hoe vaak, hoe lang en wie. Prijs en leverancier horen bij inkoop.',
+          why: 'Een CILT-regel noemt wat je controleert en waar, de methode, hoe een goede uitkomst eruitziet, hoe vaak, hoe lang en wie. Een gevonden afwijking komt op een label, een storing in het onderhoudssysteem.',
         },
       ],
       practice: [
@@ -925,6 +930,7 @@ export default {
       title: 'De zeven AM-stappen en de stapaudit',
       pre: [
         {
+          lintOk: 'Dat operators onderhoudswerk leren wordt vaak opgevat als reviseren; de stap gaat over begrijpen en controleren.',
           q: 'Wat leren operators in stap 4 van autonoom onderhoud, de algemene inspectie (general inspection)?',
           options: ['Hoe ze de tandwielkast en hoofdaandrijving reviseren', 'Hoe ze een nieuw product in de machine instellen', 'Hoe de systemen van de machine werken', 'Hoe ze zelf reservedelen in het CMMS boeken'],
           answer: 'Hoe de systemen van de machine werken',
@@ -1656,9 +1662,9 @@ export default {
         },
         {
           q: 'Voor een voorbereide klus reserveert de werkvoorbereider de onderdelen en pakt het magazijn ze in een zak met label voordat de klus begint. Wat haalt dit uit de klus?',
-          options: ['De loop naar het magazijn en het zoeken naar onderdelen', 'De vergunning en de veiligheidsstappen van de klus', 'De noodzaak om de onderdelen uit voorraad te boeken', 'De controles van de monteur aan het eind van de klus'],
+          options: ['De loop naar het magazijn en het zoeken naar onderdelen', 'De vergunning en de veiligheidsstappen van de klus', 'De noodzaak om de onderdelen uit voorraad te boeken', 'Het opzoeken van de artikelnummers door de werkvoorbereider'],
           answer: 'De loop naar het magazijn en het zoeken naar onderdelen',
-          why: 'Kitting haalt de loop naar het magazijn en het zoeken uit de klus, zodat de monteur begint met alles bij de hand.',
+          why: 'Kitting haalt de loop naar het magazijn en het zoeken uit de klus, zodat de monteur begint met alles bij de hand. De werkvoorbereider zoekt de artikelnummers nog steeds op, maar vooraf.',
         },
       ],
       practice: [
@@ -1716,6 +1722,7 @@ export default {
       title: 'Geplande stilstanden',
       pre: [
         {
+          lintOk: 'Bevriezen klinkt als geld vastzetten; de les koppelt het aan delen, vergunningen en aannemers.',
           q: 'Waarom bevriezen shutdownplanners de scope (de lijst met klussen) weken of maanden voor de stilstand?',
           options: ['Zodat delen, vergunningen en aannemers bij een vaste lijst passen', 'Zodat monteurs tijdens de stop geen verlof kunnen opnemen', 'Zodat het onderhoudsbudget van dat jaar niet meer omhoog kan', 'Zodat productie al maanden vooraf weet wanneer de lijn herstart'],
           answer: 'Zodat delen, vergunningen en aannemers bij een vaste lijst passen',
@@ -1955,6 +1962,7 @@ export default {
           why: 'MTBF en MTTR gaan alleen over storingen. De beschikbaarheid in de OEE telt ook omstellingen en wachten op materiaal mee, dus die is meestal lager.',
         },
         {
+          lintOk: 'Vaker vervangen verlaagt het aantal storingen, dus de MTBF; het verwarren met de MTTR is wat deze vraag test.',
           q: 'Een fabriek wil kortere reparaties aan een kritische machine. Welke actie verlaagt de MTTR het meest direct?',
           options: ['Een langere garantie op de machine van de bouwer', 'De machine langzamer laten draaien dan zijn nominale snelheid', 'Kritische reservedelen bij de machine', 'De slijtdelen vaker vervangen'],
           answer: 'Kritische reservedelen bij de machine',
@@ -2288,6 +2296,7 @@ export default {
           why: 'Een paar bad actors veroorzaken de meeste stilstand; een fabrieksgemiddelde smeert ze uit tot één getal waar niemand op kan handelen.',
         },
         {
+          lintOk: 'Handleidingen geven wel onderhoudsgegevens, dus het lijkt een bron; definities voor KPI’s staan er niet in.',
           q: 'Een concern wil de onderhouds-KPI’s van haar fabrieken vergelijken. Waar vindt ze kant-en-klare definities?',
           options: ['In het CMMS van de grootste fabriek', 'In een nieuwe set onderhouds-KPI’s die de concerndirecteur zelf schrijft', 'In EN 15341 of SMRP, met een notitie welke is gebruikt', 'In de leveranciershandleidingen van de machines'],
           answer: 'In EN 15341 of SMRP, met een notitie welke is gebruikt',
