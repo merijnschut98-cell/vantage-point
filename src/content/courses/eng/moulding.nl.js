@@ -597,9 +597,9 @@ export default {
         },
         {
           lintOk: 'A crate with a lid is the near miss of two-component moulding: two parts, but one material and no joint in the mould.', q: 'Een fabriek wil twee materialen in één matrijs combineren. Welk product is typisch werk voor tweecomponenten-spuitgieten?',
-          options: ['Een eenkleurig PP-krat met een deksel erop', 'Een glasgevulde nylon motorbeugel', 'Een heldere PC-lens voor een lamp', 'Een tandenborstel met een zachte grip'],
+          options: ['Een eenkleurig PP-krat met een deksel erop', 'Een glasgevulde nylon motorbeugel', 'Een kunststof deel rond een metalen pen', 'Een tandenborstel met een zachte grip'],
           answer: 'Een tandenborstel met een zachte grip',
-          why: '2K spuit twee kunststoffen tot één product op één pers, hier hard en zacht.',
+          why: '2K spuit twee kunststoffen tot één product op één pers, hier hard en zacht. Kunststof om een metalen pen is omspuiten, en glasvezel zit al in de korrel.',
         },
         {
           q: 'Een nieuwe medische spuitgieterij kiest tussen hydraulische en volelektrische persen. Waarom kiezen veel medische spuitgieters voor volelektrisch?',
@@ -926,9 +926,9 @@ export default {
         },
         {
           q: 'Het water komt veel warmer uit de matrijs dan het erin ging. Waar wijst dat op?',
-          options: ['Te weinig doorstroming, door kalk of een knik', 'De matrijstemperatuur staat te laag ingesteld', 'De nadruktijd staat te kort ingesteld', 'De sluitkracht staat te hoog ingesteld'],
+          options: ['Te weinig doorstroming, door kalk of een knik', 'De matrijstemperatuur staat te laag ingesteld', 'De koeling werkt goed en neemt veel warmte mee', 'De smelttemperatuur staat te hoog ingesteld'],
           answer: 'Te weinig doorstroming, door kalk of een knik',
-          why: 'Bij genoeg doorstroming warmt het water maar een paar graden op; een grote stijging betekent dat het te langzaam stroomt om de warmte mee te nemen.',
+          why: 'Bij genoeg doorstroming warmt het water maar een paar graden op. Een grote stijging lijkt op goede koeling, maar betekent dat het water te langzaam stroomt om de warmte weg te krijgen.',
         },
         {
           q: 'Waarom geven databladen voor PA een vrij warme matrijstemperatuur?',
@@ -2576,10 +2576,10 @@ export default {
           why: 'Veranderen volgens een plan vergelijkt alle combinaties. Een interactie zie je alleen als je instellingen samen verandert.',
         },
         {
-          lintOk: 'Moulds that rarely run are a believable wish for monitoring, since nobody remembers their settings.', q: 'Waar loont een kostbaar bewakingssysteem voor een matrijs het eerst terug?',
-          options: ['Bij medische of veiligheidsdelen', 'Bij goedkope producten, ook zonder bewakingssysteem', 'Bij producten die niemand meet', 'Bij matrijzen die zelden draaien'],
+          lintOk: 'A mould that rarely runs is the one easy option beside large numbers and press breakdowns.', q: 'Waar loont een kostbaar bewakingssysteem voor een matrijs het eerst terug?',
+          options: ['Bij medische of veiligheidsdelen', 'Bij goedkope producten in heel grote aantallen', 'Bij de pers met de meeste storingen', 'Bij matrijzen die zelden draaien'],
           answer: 'Bij medische of veiligheidsdelen',
-          why: 'Waar een slecht product duur is, verdient het systeem zich snel terug. Bij goedkope producten kost de bewaking meer dan de afkeur.',
+          why: 'Waar een slecht product duur is, verdient het systeem zich snel terug. Bij goedkope producten kost de bewaking al snel meer dan de afkeur, en storingen aan de pers lost het niet op.',
         },
         {
           q: 'Waarom vangt een holtedruksensor problemen op die de eigen machinesignalen van de pers missen?',
@@ -2655,9 +2655,9 @@ export default {
       pre: [
         {
           q: 'Welke instelling bepaalt wanneer de machine stopt met vullen en gaat nadrukken om de krimp op te vangen?',
-          options: ['De koeltijd', 'Het omschakelpunt', 'De sluitkracht', 'De smelttemperatuur'],
+          options: ['De koeltijd', 'Het omschakelpunt', 'De inspuitsnelheid', 'De nadruktijd'],
           answer: 'Het omschakelpunt',
-          why: 'Op het omschakelpunt stopt de machine met vullen op snelheid en schakelt ze over naar nadruk.',
+          why: 'Op het omschakelpunt stopt de machine met vullen op snelheid en schakelt ze over naar nadruk. De inspuitsnelheid zegt hoe snel ze vult, de nadruktijd hoe lang ze daarna nadrukt.',
         },
       ],
       parts: [
@@ -3090,11 +3090,10 @@ export default {
       ],
       said: 'Wat engineers zeggen: “We zitten op het vlakke stuk van de curve op negentig millimeter per seconde, en de gate bevriest op drie seconden, dus we drukken drieënhalf na.”',
       recall: [
-        {
-          lintOk: 'Part weight and metering stroke are the measurements of the other studies, so a real mix-up.', q: 'Welke twee metingen heb je per snelheid nodig voor de relatieve viscositeit?',
-          options: ['Het productgewicht en de doseerslag', 'De nadruktijd en de koeltijd', 'De sluitkracht en de snelheid van de pers', 'De piekdruk en de vultijd'],
+        { q: 'Welke twee metingen heb je per snelheid nodig voor de relatieve viscositeit?',
+          options: ['De nadruk en het productgewicht', 'De nadruktijd en de koeltijd', 'De smelttemperatuur en de inspuitsnelheid', 'De piekdruk en de vultijd'],
           answer: 'De piekdruk en de vultijd',
-          why: 'Relatieve viscositeit is piekdruk maal drukverhouding maal vultijd. Per snelheid heb je dus de druk en de tijd nodig.',
+          why: 'Relatieve viscositeit is piekdruk maal drukverhouding maal vultijd. De snelheid stel je zelf in; druk en tijd meet je. Het productgewicht hoort bij de gate-freeze-studie.',
         },
         {
           q: 'Het proces heeft bijna de volle drukcapaciteit van de pers nodig. Wat is het gevolg?',
@@ -3443,10 +3442,10 @@ export default {
           why: 'De kunststof in het verdeelblok blijft vloeibaar, dus er hoeft geen aanspuiting af te koelen of uitgeworpen te worden.',
         },
         {
-          q: 'Welk getal vertelt je wanneer een matrijs onderhoud nodig heeft?',
-          options: ['De leeftijd in weken', 'De cyclustijd', 'Het aantal holtes', 'De shotteller'],
+          q: 'Welk getal vertelt je wanneer het preventief onderhoud van een matrijs aan de beurt is?',
+          options: ['De leeftijd in weken', 'De afkeur in %', 'Het aantal wissels', 'De shotteller'],
           answer: 'De shotteller',
-          why: 'Onderhoud wordt gepland op het aantal shots sinds de laatste beurt.',
+          why: 'Onderhoud wordt gepland op het aantal shots sinds de laatste beurt. Wacht je tot de afkeur stijgt, dan ben je te laat.',
         },
         {
           q: 'Welke SMED-stap bespaart de meeste opwarmtijd bij een matrijswissel?',
@@ -3956,10 +3955,10 @@ export default {
           why: 'Een wijziging is op papier goedkoop. Na het bewerken van het staal kost dezelfde wijziging tijd en geld.',
         },
         {
-          lintOk: 'Steel grade and press cost are sensible questions about a mould, only not the risk of a cheap one far away.', q: 'Een goedkopere matrijs van ver weg lokt. Welke vraag hoort een manager te stellen?',
-          options: ['Is deze offerte lager dan de vorige?', 'Welk staalmerk gebruikt de matrijsmaker?', 'Hoeveel operators staan er bij de pers?', 'Wie betaalt de correcties na T1?'],
+          lintOk: 'The steel is a sensible question about a mould, only it does not show the cost of corrections far away.', q: 'Een goedkopere matrijs van ver weg lokt. Welke vraag laat het best zien wat hij echt gaat kosten?',
+          options: ['Wat kost het transport naar ons?', 'Welk staalmerk gebruikt de matrijsmaker?', 'Hoeveel operators staan er bij de pers?', 'Wie betaalt de correcties na T1?'],
           answer: 'Wie betaalt de correcties na T1?',
-          why: 'Een lage prijs kan meer correctierondes en reparaties op afstand betekenen. Die kosten tellen mee in wat de matrijs echt kost.',
+          why: 'Een lage prijs kan meer correctierondes en reparaties op afstand betekenen. Die kosten tellen mee in wat de matrijs echt kost. Transport is een post die je vooraf kent.',
         },
         {
           q: 'Het totale volume van het product blijkt maar 200.000 stuks te zijn. Offerte A is een matrijs in klasse 103 voor € 45.000, offerte B een matrijs in klasse 101 voor € 75.000. Welke heeft je voorkeur?',

@@ -597,9 +597,9 @@ export default {
         },
         {
           lintOk: 'A crate with a lid is the near miss of two-component moulding: two parts, but one material and no joint in the mould.', q: 'A factory wants to combine two materials in one mould. Which part is a typical job for two-component moulding?',
-          options: ['A single-colour PP crate with a lid', 'A glass-filled nylon motor bracket', 'A clear PC lens for a lamp', 'A toothbrush with a soft grip'],
+          options: ['A single-colour PP crate with a lid', 'A glass-filled nylon motor bracket', 'A plastic part around a metal pin', 'A toothbrush with a soft grip'],
           answer: 'A toothbrush with a soft grip',
-          why: '2K moulds two plastics into one part in one press, here hard and soft.',
+          why: '2K moulds two plastics into one part in one press, here hard and soft. Plastic around a metal pin is overmoulding, and glass fibre is already in the granule.',
         },
         {
           q: 'A new medical moulder chooses between hydraulic and all-electric presses. Why do many medical moulders choose all-electric?',
@@ -924,11 +924,10 @@ export default {
           answer: 'They still shrink and distort while cooling',
           why: 'A warm part has not finished shrinking. The dimension you measure at once does not match the one the customer gets.',
         },
-        {
-          lintOk: 'The options run over the other settings on the screen; clamp force is one of them.', q: 'Water leaves the mould much warmer than it went in. What does that suggest?',
-          options: ['Too little flow, from scale or a kink', 'The mould temperature is set too low', 'The holding time is set too short', 'The clamp force is set too high'],
+        { q: 'Water leaves the mould much warmer than it went in. What does that suggest?',
+          options: ['Too little flow, from scale or a kink', 'The mould temperature is set too low', 'The cooling works well and carries much heat away', 'The melt temperature is set too high'],
           answer: 'Too little flow, from scale or a kink',
-          why: 'With enough flow the water warms only a few degrees; a big rise means it moves too slowly to carry the heat away.',
+          why: 'With enough flow the water warms only a few degrees. A big rise looks like good cooling, but means the water moves too slowly to get the heat out.',
         },
         {
           q: 'Why do datasheets for PA give a fairly warm mould temperature?',
@@ -2577,9 +2576,9 @@ export default {
         },
         {
           q: 'Where does an expensive monitoring system for a mould pay off first?',
-          options: ['On medical or safety parts', 'On cheap parts without a monitoring system', 'On parts that nobody measures', 'On moulds that rarely run'],
+          options: ['On medical or safety parts', 'On cheap parts in very large numbers', 'On the press with the most breakdowns', 'On moulds that rarely run'],
           answer: 'On medical or safety parts',
-          why: 'Where a bad part is costly, the system pays itself back quickly. On cheap parts the monitoring costs more than the scrap.',
+          why: 'Where a bad part is costly, the system pays itself back quickly. On cheap parts the monitoring soon costs more than the scrap, and it does not solve breakdowns of the press.',
         },
         {
           q: 'Why does a cavity pressure sensor catch problems that machine signals miss?',
@@ -2653,11 +2652,10 @@ export default {
       figure: 'eng.moulding.window',
       title: 'The five settings',
       pre: [
-        {
-          lintOk: 'Clamp force is one of the press settings a learner may connect with filling the mould.', q: 'Which setting decides when the machine stops filling the mould and starts pushing to make up for shrinkage?',
-          options: ['The cooling time', 'The switchover point', 'The clamp force', 'The melt temperature'],
+        { q: 'Which setting decides when the machine stops filling the mould and starts pushing to make up for shrinkage?',
+          options: ['The cooling time', 'The switchover point', 'The injection speed', 'The holding time'],
           answer: 'The switchover point',
-          why: 'At the switchover point the machine stops filling on speed and switches to holding pressure.',
+          why: 'At the switchover point the machine stops filling on speed and switches to holding pressure. The injection speed says how fast it fills, the holding time how long it holds after that.',
         },
       ],
       parts: [
@@ -3092,9 +3090,9 @@ export default {
       recall: [
         {
           q: 'Which two measurements do you need at each speed for the relative viscosity?',
-          options: ['The part weight and the dosing stroke', 'The holding time and the cooling time', 'The clamp force and the mould temperature', 'The peak pressure and the fill time'],
+          options: ['The holding pressure and the part weight', 'The holding time and the cooling time', 'The melt temperature and the injection speed', 'The peak pressure and the fill time'],
           answer: 'The peak pressure and the fill time',
-          why: 'Relative viscosity is peak pressure times pressure ratio times fill time. So at each speed you need the pressure and the time.',
+          why: 'Relative viscosity is peak pressure times pressure ratio times fill time. You set the speed yourself; pressure and time are what you measure. The part weight belongs to the gate freeze study.',
         },
         {
           q: 'The process needs almost the full pressure capacity of the press. What is the result?',
@@ -3443,10 +3441,10 @@ export default {
           why: 'The plastic in the manifold stays molten, so no runner has to cool or be ejected.',
         },
         {
-          q: 'Which number tells you when a mould is due for maintenance?',
-          options: ['The age in weeks', 'The cycle time', 'The cavity count', 'The shot counter'],
+          q: 'Which number tells you when preventive maintenance on a mould is due?',
+          options: ['The age in weeks', 'The scrap rate', 'The number of changeovers', 'The shot counter'],
           answer: 'The shot counter',
-          why: 'Maintenance is planned on the number of shots since the last service.',
+          why: 'Maintenance is planned on the number of shots since the last service. If you wait until scrap rises, you are too late.',
         },
         {
           q: 'Which SMED step saves the most heat-up time during a mould change?',
@@ -3956,10 +3954,10 @@ export default {
           why: 'A change is cheap on paper. After the steel is machined, the same change costs time and money.',
         },
         {
-          q: 'A cheaper mould from far away is tempting. Which question should a manager ask?',
-          options: ['Is this quote lower than the previous one?', 'Which steel grade does the mould maker use?', 'How many operators stand at the press?', 'Who pays for the corrections after T1?'],
+          q: 'A cheaper mould from far away is tempting. Which question best shows what it will really cost?',
+          options: ['What does shipping to us cost?', 'Which steel grade does the mould maker use?', 'How many operators stand at the press?', 'Who pays for the corrections after T1?'],
           answer: 'Who pays for the corrections after T1?',
-          why: 'A low price can mean more rounds of corrections and repairs at a distance. Those costs count in what the mould really costs.',
+          why: 'A low price can mean more rounds of corrections and repairs at a distance. Those costs count in what the mould really costs. Shipping is a cost you know beforehand.',
         },
         {
           q: 'The life volume of the product turns out to be only 200,000 parts. Quote A is a class 103 mould at €45,000, quote B a class 101 mould at €75,000. Which do you favour?',
