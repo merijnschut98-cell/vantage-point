@@ -676,7 +676,7 @@ export default {
           options: [
             '“Wim always stays calm, whatever happens.”',
             '“Last Tuesday Wim stayed at the machine until I got it.”',
-            '“Wim is good at looking after people.”',
+            '“Wim has built up a lot of knowledge over the years.”',
             '“On Friday Wim let me start the oven up myself.”',
             '“Wim is someone you can build on.”',
           ],
