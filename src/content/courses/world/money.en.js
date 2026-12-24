@@ -583,7 +583,7 @@ export default {
           why: 'A little inflation keeps room between the target and falling prices. Interest, pay rises and money growth can all exist at zero percent inflation.',
         },
         {
-          q: 'A manager says: “Make the target 3 percent and the problem is solved.” What do opponents see as the best argument against it?',
+          q: 'Inflation is high. A manager says: “Let the ECB raise its inflation target from 2 to 3 percent and the problem is solved.” What do opponents see as the best argument against it?',
           kind: 'best',
           hint: 'Why does a target work in the first place?',
           options: ['Moving the target in the middle of the fight costs trust', 'At 3 percent savings lose their value faster', 'At 3 percent the central bank may not cut the rate', 'The European treaty literally fixes the target at 2 percent'],
@@ -1255,12 +1255,12 @@ export default {
           why: 'There is a personal pot, and the payout depends more strongly on the investments. Old accrual is usually converted, not wiped.',
         },
         {
-          q: 'During the move to the new Dutch pension system it was proposed that each person chooses whether their old pension moves across, known as converting. Which statements about that debate are right? Pick all that apply.',
+          q: 'In 2025 the Dutch lower house voted on a proposal: each person may choose whether their built-up pension moves to the new pension system. Which statements about that debate are right? Pick all that apply.',
           kind: 'all',
           hint: 'For each line, ask which side would say it and whether it fits the proposal.',
-          options: ['Supporters of own choice pointed to more investment risk', 'The proposal wanted to keep everyone in the old system', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that it weakens solidarity', 'Converting means old entitlements are wiped'],
+          options: ['Supporters of own choice pointed to more investment risk', 'The proposal wanted to keep everyone in the old system', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that it weakens solidarity', 'Anyone who did not want to switch would lose their built-up pension'],
           answers: ['Supporters of own choice pointed to more investment risk', 'Opponents of own choice pointed to the cost of two systems', 'Opponents of own choice held that it weakens solidarity'],
-          why: 'The proposal gave each person a choice; it did not keep everyone in the old system. Converting turns old entitlements into a personal pot.',
+          why: 'Under the proposal you could move across or stay in the old system, without losing what you had built up. Moving across is called converting: old entitlements then become a personal pot.',
         },
         {
           q: 'An acquaintance suggests: “Just let the ECB pay for the state’s new spending directly.” What holds in the euro area?',
@@ -1722,7 +1722,7 @@ export default {
           why: 'The first divides by hours, the second by total income and the third by the number of unemployed.',
         },
         {
-          q: 'A colleague says: “One study says pay keeps up, another says it falls behind. So one is wrong.” What is the best reply?',
+          q: 'A colleague says: “One study says pay keeps up with what we make per hour, another says it falls behind. So one is wrong.” What is the best reply?',
           kind: 'best',
           hint: 'What has to be the same before two results can contradict each other?',
           options: ['Average the pay figures from the two studies', 'First see which pay and which years each measures', 'First see who paid for each piece of research', 'Take the newest research, it replaces the older'],
@@ -1885,11 +1885,11 @@ export default {
           why: 'Here and now is about today’s residents, later about coming generations and elsewhere about effects outside the Netherlands.',
         },
         {
-          q: 'CBS measures broad prosperity: how people are doing, apart from money too. A director says about 2025: “Almost 85 percent are satisfied, so all is fine.” What else did that measurement show?',
-          hint: 'Satisfaction is one part. Look at the other side of the picture.',
-          options: ['That Dutch incomes are low compared with the rest of the EU', 'That nature, contact and trust are under pressure', 'That satisfaction is not part of broad prosperity', 'That the monitor mainly measures GDP per head'],
-          answer: 'That nature, contact and trust are under pressure',
-          why: 'The monitor on 2025 showed both sides. Satisfaction does count, and incomes are in fact high.',
+          q: 'CBS measures broad prosperity: how people are doing, apart from money too. A director says: “Almost 85 percent are satisfied, so broad prosperity is fine.” What is he overlooking?',
+          hint: 'Satisfaction is one part. Which others belong to it?',
+          options: ['That Dutch incomes are low compared with the rest of the EU', 'That nature and trust can still be under pressure', 'That satisfaction is not part of broad prosperity', 'That the monitor mainly measures GDP per head'],
+          answer: 'That nature and trust can still be under pressure',
+          why: 'One good figure says nothing about the other parts. The CBS monitor on 2025 found much satisfaction, but also too much nitrogen and less social contact and trust. Satisfaction does count, and incomes are in fact high.',
         },
         {
           q: 'A small country reports that its economy grew 20 percent in one year. Pay and the number of jobs hardly changed. What is the best first question?',
@@ -2374,7 +2374,7 @@ export default {
           why: 'Stock is time, a second supplier is choice, closer is distance. None of the three helps against everything.',
         },
         {
-          q: 'A small screw costs next to nothing, but your factory stops without it and there is only one supplier. Kraljic sorts purchasing into boxes, by money and by risk. Which box is the screw in, and what do you do?',
+          q: 'A small screw costs next to nothing, but your factory stops without it and there is only one supplier. Kraljic sorts purchasing into boxes, by weight for profit and supply risk. Which box is the screw in, and what do you do?',
           hint: 'Put the screw on the money axis first and then on the risk axis.',
           options: ['Leverage: negotiate hard on the price', 'Routine: order it as simply as possible', 'Strategic: plan years ahead with the supplier', 'Bottleneck: build stock and find a second supplier'],
           answer: 'Bottleneck: build stock and find a second supplier',
@@ -2388,7 +2388,7 @@ export default {
           why: 'Closer shortens the road, but one supplier is still one supplier. A fire there hits you just as hard.',
         },
         {
-          q: 'Researchers look at whether sanctions, such as a trade ban, make a country change course. Which statements about that research are correct? Choose all that apply.',
+          q: 'Sanctions, such as a trade ban, are meant to make a country change course. Researchers look at whether that works. Which statements about that research are correct? Choose all that apply.',
           kind: 'all',
           hint: 'Note what the study counted and what the criticism aimed at.',
           options: ['A large study counted success in about a third of cases', 'Researchers agree on how much sanctions contribute', 'A critic finds that study’s optimism unjustified', 'A sanction that does damage has thereby reached its goal'],
@@ -2519,7 +2519,7 @@ export default {
       said: 'What you hear: “As long as we make that machine, we just hold China back.”',
       recall: [
         {
-          q: 'Farrell and Newman described how countries can use trade as a weapon. A country is the only supplier of a lubricant that every turbine needs. Following their idea, when does that work as pressure?',
+          q: 'Farrell and Newman described how countries can use mutual dependence as a weapon. A country is the only supplier of a lubricant that every turbine needs. Following their idea, when does that work as pressure?',
           hint: 'Picture the day the deliveries stop.',
           options: ['When the lubricant costs more than the other parts', 'When the lubricant is also used a lot at home', 'When the buyer has the raw material in its own soil', 'When the buyer cannot quickly find another address'],
           answer: 'When the buyer cannot quickly find another address',

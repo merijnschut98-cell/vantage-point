@@ -583,7 +583,7 @@ export default {
           why: 'Een kleine inflatie houdt ruimte tussen het doel en dalende prijzen. Rente, loonsverhoging en geldgroei kunnen bij nul procent inflatie gewoon bestaan.',
         },
         {
-          q: 'Een manager zegt: “Maak het doel 3 procent, dan is het probleem opgelost.” Wat is volgens tegenstanders het beste argument daartegen?',
+          q: 'De inflatie is hoog. Een manager zegt: “Laat de ECB haar inflatiedoel van 2 naar 3 procent verhogen, dan is het probleem opgelost.” Wat is volgens tegenstanders het beste argument daartegen?',
           kind: 'best',
           hint: 'Waarom werkt een doel eigenlijk?',
           options: ['Wie het doel verschuift tijdens de strijd, verliest vertrouwen', 'Met 3 procent verliest spaargeld sneller zijn waarde', 'Met 3 procent mag de centrale bank de rente niet verlagen', 'Het Europese verdrag legt het doel letterlijk vast op 2 procent'],
@@ -1256,12 +1256,12 @@ export default {
           why: 'Er is een eigen pot, en de uitkering hangt sterker af van de beleggingen. Oude opbouw wordt meestal omgezet, niet gewist.',
         },
         {
-          q: 'Bij de overstap op het nieuwe pensioenstelsel is voorgesteld dat ieder zelf mag kiezen of zijn oude pensioen meegaat, het zogeheten invaren. Welke uitspraken over dat debat kloppen? Kies alle juiste.',
+          q: 'In 2025 stemde de Tweede Kamer over een voorstel: ieder mag zelf kiezen of zijn opgebouwde pensioen meegaat naar het nieuwe pensioenstelsel. Welke uitspraken over dat debat kloppen? Kies alle juiste.',
           kind: 'all',
           hint: 'Vraag per zin welke kant zoiets zou zeggen, en of het bij het voorstel past.',
-          options: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Het voorstel wilde iedereen in het oude stelsel houden', 'Tegenstanders van eigen keuze wezen op de kosten van twee stelsels', 'Tegenstanders van eigen keuze vonden dat die solidariteit aantast', 'Invaren betekent dat oude aanspraken worden gewist'],
+          options: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Het voorstel wilde iedereen in het oude stelsel houden', 'Tegenstanders van eigen keuze wezen op de kosten van twee stelsels', 'Tegenstanders van eigen keuze vonden dat die solidariteit aantast', 'Wie niet wilde overstappen, zou zijn opgebouwde pensioen kwijtraken'],
           answers: ['Voorstanders van eigen keuze wezen op het hogere beleggingsrisico', 'Tegenstanders van eigen keuze wezen op de kosten van twee stelsels', 'Tegenstanders van eigen keuze vonden dat die solidariteit aantast'],
-          why: 'Het voorstel gaf ieder een eigen keuze, het hield niet iedereen in het oude stelsel. Invaren zet oude aanspraken om naar een persoonlijk vermogen.',
+          why: 'Met het voorstel kon je meegaan of in het oude stelsel blijven, zonder je opbouw kwijt te raken. Meegaan heet invaren: oude aanspraken worden dan een persoonlijk vermogen.',
         },
         {
           q: 'Een kennis stelt voor: “Laat de ECB de nieuwe uitgaven van de overheid gewoon zelf betalen.” Wat klopt voor de eurozone?',
@@ -1723,7 +1723,7 @@ export default {
           why: 'De eerste deelt door uren, de tweede door het totale inkomen en de derde door het aantal werklozen.',
         },
         {
-          q: 'Een collega zegt: “De ene studie zegt dat lonen meegaan, de andere dat ze achterblijven. Eentje is dus fout.” Wat is de beste reactie?',
+          q: 'Een collega zegt: “De ene studie zegt dat de lonen gelijk opgaan met wat we per uur maken, de andere dat ze achterblijven. Eentje is dus fout.” Wat is de beste reactie?',
           kind: 'best',
           hint: 'Wat moet hetzelfde zijn voordat twee uitkomsten elkaar kunnen tegenspreken?',
           options: ['Neem voor het loon het gemiddelde van de twee', 'Kijk eerst welk loon en welke jaren elk meet', 'Kijk eerst wie voor elk onderzoek betaalde', 'Neem het nieuwste onderzoek, dat vervangt het oude'],
@@ -1886,11 +1886,11 @@ export default {
           why: 'Hier en nu gaat over de huidige inwoners, later over volgende generaties en elders over de gevolgen buiten Nederland.',
         },
         {
-          q: 'Het CBS meet brede welvaart: hoe het met mensen gaat, ook los van geld. Een directeur zegt over 2025: “Bijna 85 procent is tevreden, dus het zit goed.” Wat liet die meting ook zien?',
-          hint: 'Tevredenheid is één onderdeel. Kijk naar de andere kant van het beeld.',
-          options: ['Dat de inkomens in Nederland laag zijn binnen de EU', 'Dat natuur, contact en vertrouwen onder druk staan', 'Dat tevredenheid geen onderdeel is van brede welvaart', 'Dat de monitor vooral het bbp per inwoner meet'],
-          answer: 'Dat natuur, contact en vertrouwen onder druk staan',
-          why: 'De monitor over 2025 liet beide zien. Tevredenheid telt wel mee, en de inkomens zijn juist hoog.',
+          q: 'Het CBS meet brede welvaart: hoe het met mensen gaat, ook los van geld. Een directeur zegt: “Bijna 85 procent is tevreden, dus met de brede welvaart zit het goed.” Wat ziet hij over het hoofd?',
+          hint: 'Tevredenheid is één onderdeel. Welke andere horen erbij?',
+          options: ['Dat de inkomens in Nederland laag zijn binnen de EU', 'Dat natuur en vertrouwen toch onder druk kunnen staan', 'Dat tevredenheid geen onderdeel is van brede welvaart', 'Dat de monitor vooral het bbp per inwoner meet'],
+          answer: 'Dat natuur en vertrouwen toch onder druk kunnen staan',
+          why: 'Eén goed cijfer zegt niets over de andere delen. De CBS-monitor over 2025 zag veel tevredenheid, maar ook te veel stikstof en minder sociaal contact en vertrouwen. Tevredenheid telt wel mee, en de inkomens zijn juist hoog.',
         },
         {
           q: 'Een klein land meldt dat zijn economie in één jaar 20 procent is gegroeid. De lonen en het aantal banen veranderden nauwelijks. Wat is de beste eerste vraag?',
@@ -2375,7 +2375,7 @@ export default {
           why: 'Voorraad is tijd, een tweede leverancier is keus, dichterbij is afstand. Geen van de drie helpt tegen alles.',
         },
         {
-          q: 'Een schroefje kost bijna niets, maar je fabriek staat stil zonder en er is maar één leverancier. Kraljic deelt inkoop in vakken in, op geld en op risico. In welk vak hoort het schroefje, en wat doe je?',
+          q: 'Een schroefje kost bijna niets, maar je fabriek staat stil zonder en er is maar één leverancier. Kraljic deelt inkoop in vakken in, naar belang voor de winst en risico van levering. In welk vak hoort het schroefje, en wat doe je?',
           hint: 'Zet het schroefje eerst op de as van het geld en dan op de as van het risico.',
           options: ['Hefboom: hard onderhandelen over de prijs', 'Routine: zo eenvoudig mogelijk bestellen', 'Strategisch: met de leverancier jaren vooruit plannen', 'Knelpunt: voorraad opbouwen en een tweede adres zoeken'],
           answer: 'Knelpunt: voorraad opbouwen en een tweede adres zoeken',
@@ -2389,7 +2389,7 @@ export default {
           why: 'Dichterbij verkort de weg, maar één leverancier blijft één leverancier. Een brand daar raakt je even hard.',
         },
         {
-          q: 'Onderzoekers kijken of sancties, zoals een handelsverbod, een land van koers doen veranderen. Welke uitspraken over dat onderzoek kloppen? Kies alle juiste.',
+          q: 'Sancties, zoals een handelsverbod, moeten een land van koers doen veranderen. Onderzoekers kijken of dat lukt. Welke uitspraken over dat onderzoek kloppen? Kies alle juiste.',
           kind: 'all',
           hint: 'Let op wat de studie telde en waar de kritiek op gericht was.',
           options: ['Een grote studie telde succes in ongeveer een derde van de gevallen', 'Onderzoekers zijn het eens over hoeveel sancties bijdragen', 'Een criticus vindt het optimisme van die studie niet terecht', 'Een sanctie die schade doet, heeft daarmee haar doel bereikt'],
@@ -2519,7 +2519,7 @@ export default {
       said: 'Wat je hoort: “Zolang wij die machine maken, houden we China gewoon tegen.”',
       recall: [
         {
-          q: 'Farrell en Newman beschreven hoe landen handel als wapen kunnen gebruiken. Een land is de enige leverancier van een smeermiddel dat elke turbine nodig heeft. Wanneer werkt dat volgens hun idee als drukmiddel?',
+          q: 'Farrell en Newman beschreven hoe landen onderlinge afhankelijkheid als wapen kunnen gebruiken. Een land is de enige leverancier van een smeermiddel dat elke turbine nodig heeft. Wanneer werkt dat volgens hun idee als drukmiddel?',
           hint: 'Stel je de dag voor dat de levering stopt.',
           options: ['Als het smeermiddel duurder is dan de andere onderdelen', 'Als het smeermiddel in eigen land ook veel gebruikt wordt', 'Als de afnemer de grondstof zelf in de grond heeft', 'Als de afnemer niet snel een ander adres kan vinden'],
           answer: 'Als de afnemer niet snel een ander adres kan vinden',
