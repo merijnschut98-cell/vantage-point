@@ -478,7 +478,7 @@ export default {
       options: ['“Wat gaan jullie met de uitkomst doen?”', '“Welk besluit helpt dit je nemen?”', '“Wie krijgt het rapport als eerste te zien?”', '“Is er een reorganisatie gepland?”'],
       answer: '“Welk besluit helpt dit je nemen?”',
       close: '“Wat gaan jullie met de uitkomst doen?”',
-      why: '“Welk besluit helpt dit je nemen?” is direct en vriendelijk en nodigt uit tot een eerlijk antwoord. “Wat gaan jullie met de uitkomst doen” is ook goed en wint als je de vraag zachter wilt openen; vragen wie het rapport als eerste ziet of of er een reorganisatie komt, beschuldigt of verraadt je vermoeden.',
+      why: '“Welk besluit helpt dit je nemen?” is direct en vriendelijk en nodigt uit tot een eerlijk antwoord. “Wat gaan jullie met de uitkomst doen” is ook goed en wint als je de vraag zachter wilt openen; vragen of er een reorganisatie komt of wie het rapport als eerste ziet, beschuldigt of verraadt je vermoeden.',
     },
     {
       id: 'b41',

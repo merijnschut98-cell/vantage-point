@@ -3650,7 +3650,7 @@ export default {
           id: 'outsider',
           title: 'Making disagreement safe',
           teach: [
-            'As an outsider you’re not the boss, but you shape the meeting. Make disagreement safe: “What would go wrong with this?” “Who sees it differently?” Go round the table and let the quietest people speak first.\n\nA pre-mortem helps: “It’s three months from now and this has failed. Why?” Gary Klein, who developed it, cites (2007) a study by Mitchell, Russo and Pennington (1989) in which people who imagined an event had already happened came up with about 30% more reasons for it. Then use the reasons to adjust the plan.',
+            'As an outsider you’re not the boss, but you shape the meeting. Make disagreement safe: “What would go wrong with this?” “Who sees it differently?” Go round the table and let the quietest people speak first.\n\nA pre-mortem helps: “It’s three months from now and this has failed. Why?” Gary Klein, who developed it, cites (2007) a study by Mitchell, Russo and Pennington (1989) in which people who imagined an event had already happened came up with about 30% more reasons. Then use the reasons to adjust the plan.',
           ],
           why: [
             'As an outsider you have no authority, but you shape how the meeting runs. Letting the quiet people start stops them from adapting to the louder voices. A pre-mortem makes criticism safe because it is about an imagined failure.',
