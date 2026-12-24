@@ -644,7 +644,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Solar panel inverters are switching themselves off. The complaints come from homes at the ends of long street cables. What is the best first question?',
+          q: 'In a village with many solar panels, homes at the ends of long street cables have power problems on sunny afternoons. A colleague wants to lay thicker cables straight away. What is the best first question?',
           kind: 'best',
           options: [
             'How many solar panels does the village have in total?',
@@ -1013,10 +1013,10 @@ export default {
         {
           q: 'An operator converts a medium-voltage grid from 10 kV to 20 kV. The same power goes over the same cables. What happens to the cable losses?',
           options: [
-            'They halve, because the voltage doubles and the losses fall along with the current',
-            'They stay the same, because the power stays the same',
+            'They halve, because the losses follow the current, which halves',
+            'They stay the same, because the power and the cables stay the same',
             'They fall to about a quarter, because losses follow the current squared',
-            'They double, because the voltage doubles and so does the power',
+            'They double, because the voltage becomes twice as high',
           ],
           answer: 'They fall to about a quarter, because losses follow the current squared',
           hint: 'Work it in two steps: first what happens to the current for the same power, then how the heat in a cable follows the current.',
@@ -1071,7 +1071,7 @@ export default {
           q: 'Greenhouse growers want 20 MW more between them. You work for the regional operator, and a colleague says the 150/20 kV transformer at the substation is full. What is the best first question?',
           options: [
             'Whose is it: does the limit sit on TenneT’s side or on ours?',
-            'Can the greenhouses simply lay thicker cables in their own street?',
+            'Can the growers lay thicker cables in their own street themselves?',
             'Can TenneT build a new 380 kV station next to the greenhouses?',
             'Can the supplier buy more kWh for the area?',
           ],
@@ -1990,7 +1990,7 @@ export default {
           why: 'The Energy Act replaced the Electricity Act of 1998 and the Gas Act, so a rule from an old document has to be checked against it. Many rules carry over, but you cannot assume it.',
         },
         {
-          q: 'A document from 2025 says agreements about a full grid follow “the Grid Code”, an old set of rules. Since 2026 those rules sit in new codes. In which do you look now? The names are English renderings of the Dutch titles.',
+          q: 'A document from 2025 says agreements about a full grid follow “the Grid Code”, an old set of rules. Since 2026 those rules sit in new codes (the names here are translated from Dutch). In which do you look now?',
           options: ['Electricity Tariff Code 2026', 'Electricity Definitions Code 2026', 'Electricity System Code 2026', 'Electricity Connection Code 2026'],
           answer: 'Electricity System Code 2026',
           why: 'The rules for connection, transport and congestion management are now in the System Code. The Tariff Code is about tariffs and the Definitions Code about technical terms.',
@@ -2195,7 +2195,7 @@ export default {
           options: [
             'Talk to the warehouse about a lower CTC, which can free capacity for the factory',
             'Give the factory its 1 MW now, because the cable can carry it',
-            'Take back the warehouse’s CTC at once, without a conversation',
+            'Take back the warehouse’s CTC at once and give it to the factory, without a conversation',
             'Fine the warehouse for the 1.5 MW it leaves unused',
           ],
           answer: 'Talk to the warehouse about a lower CTC, which can free capacity for the factory',
@@ -2204,19 +2204,19 @@ export default {
         {
           q: 'The grid in an area is full. From which customers can the operator ask back part of their CTC, the capacity their contract lets them draw? Select all that apply.',
           kind: 'all',
-          options: ['A hospital that used a third of its CTC', 'A warehouse that used at most half of its CTC over twelve months', 'A distribution centre that used about 80% of its CTC over twelve months', 'A plant that left 1 MW or more of its CTC unused over twelve months', 'A customer connected for twenty years that used at most half of its CTC over twelve months'],
+          options: ['A new supermarket that used half of its CTC in its first three months', 'A warehouse that used at most half of its CTC over twelve months', 'A distribution centre that used about 80% of its CTC over twelve months', 'A plant that left 1 MW or more of its CTC unused over twelve months', 'A customer connected for twenty years that used at most half of its CTC over twelve months'],
           answers: ['A warehouse that used at most half of its CTC over twelve months', 'A plant that left 1 MW or more of its CTC unused over twelve months', 'A customer connected for twenty years that used at most half of its CTC over twelve months'],
-          why: 'The criterion is at most half over twelve months, or 1 MW or more unused, and it also covers customers connected for years. Hospitals, among others, can be exempt, and a customer that really uses its CTC has nothing to give back.',
+          why: 'It is about at most half over twelve months, or 1 MW or more unused, also for customers connected for years. Three months says too little, and a customer that uses 80% really uses its CTC. Hospitals and other vital functions can be exempt.',
         },
         {
           q: 'The grid around a cold store is full. Its contract allows 600 kW and it peaked at 480 kW last year. A new freezer line needs 150 kW more. The manager wants to apply for 1,100 kW “to be safe”. What is the best advice?',
           options: [
-            'Apply for what the profile shows, about 650 kW: the peak plus the new line, with a small margin',
+            'Apply for about 650 kW: the peak plus the new line, with a small margin',
             'Apply for 1,100 kW anyway, and give back later what proves too much',
             'Do not apply: in a congested area there is no room',
             'Wait until the operator has built more capacity, then apply',
           ],
-          answer: 'Apply for what the profile shows, about 650 kW: the peak plus the new line, with a small margin',
+          answer: 'Apply for about 650 kW: the peak plus the new line, with a small margin',
           why: 'The conversation is about the profile: the peak plus the new line comes to about 630 kW, so a small step up is enough. Asking for 1,100 kW to be safe lengthens the waiting list, and waiting or not applying only loses time.',
         },
         {
@@ -2819,10 +2819,10 @@ export default {
           options: [
             'Approval from the ACM, the regulator, for this one application',
             'A new capacity map of the area before the application is handled',
-            'A published study of whether customers can lower their peak to make room',
+            'A published study of whether other customers can lower their peak',
             'A check that the bakery has first asked TenneT for capacity',
           ],
-          answer: 'A published study of whether customers can lower their peak to make room',
+          answer: 'A published study of whether other customers can lower their peak',
           why: 'Before an operator says no, it must study whether customers willing to limit their peak can create room. Only if that does not yield enough does the application go on the queue.',
         },
         {

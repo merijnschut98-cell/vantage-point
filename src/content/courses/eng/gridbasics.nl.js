@@ -644,7 +644,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Omvormers van zonnepanelen schakelen zichzelf uit. De klachten komen van huizen aan het eind van lange straatkabels. Wat is de beste eerste vraag?',
+          q: 'In een dorp met veel zonnepanelen hebben huizen aan het eind van lange straatkabels storingen op zonnige middagen. Een collega wil meteen dikkere kabels leggen. Wat is de beste eerste vraag?',
           kind: 'best',
           options: [
             'Hoeveel zonnepanelen liggen er in totaal in het dorp?',
@@ -2199,8 +2199,8 @@ export default {
           q: 'Op een plek waar het net vol is, wacht een fabriek op 1 MW extra gecontracteerd vermogen (GTV), hoewel de kabel het aankan. Het magazijn ernaast gebruikt het hele jaar 1,5 MW van zijn GTV niet. Wat kan de netbeheerder doen?',
           options: [
             'Met het magazijn praten over een lager GTV, wat ruimte kan vrijmaken voor de fabriek',
-            'De fabriek het 1 MW nu geven, want de kabel kan het aan',
-            'Het GTV van het magazijn meteen terugnemen, zonder gesprek',
+            'De fabriek het 1 MW nu geven, want de kabel kan het gemakkelijk aan',
+            'Het GTV van het magazijn meteen terugnemen en aan de fabriek geven, zonder gesprek',
             'Het magazijn een boete geven voor de ongebruikte 1,5 MW',
           ],
           answer: 'Met het magazijn praten over een lager GTV, wat ruimte kan vrijmaken voor de fabriek',
@@ -2209,19 +2209,19 @@ export default {
         {
           q: 'Het net in een gebied is vol. Van welke klanten kan de netbeheerder een deel van hun GTV terugvragen, het vermogen dat ze volgens contract mogen afnemen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een ziekenhuis dat een derde van zijn GTV gebruikt', 'Een magazijn dat twaalf maanden hooguit de helft van zijn GTV gebruikte', 'Een distributiecentrum dat twaalf maanden ongeveer 80% van zijn GTV gebruikte', 'Een fabriek die twaalf maanden 1 MW of meer van zijn GTV liet liggen', 'Een klant die al twintig jaar is aangesloten en twaalf maanden hooguit de helft van zijn GTV gebruikte'],
+          options: ['Een nieuwe supermarkt die in de eerste drie maanden de helft van zijn GTV gebruikte', 'Een magazijn dat twaalf maanden hooguit de helft van zijn GTV gebruikte', 'Een distributiecentrum dat twaalf maanden ongeveer 80% van zijn GTV gebruikte', 'Een fabriek die twaalf maanden 1 MW of meer van zijn GTV liet liggen', 'Een klant die al twintig jaar is aangesloten en twaalf maanden hooguit de helft van zijn GTV gebruikte'],
           answers: ['Een magazijn dat twaalf maanden hooguit de helft van zijn GTV gebruikte', 'Een fabriek die twaalf maanden 1 MW of meer van zijn GTV liet liggen', 'Een klant die al twintig jaar is aangesloten en twaalf maanden hooguit de helft van zijn GTV gebruikte'],
-          why: 'Het criterium is hooguit de helft over twaalf maanden, of 1 MW of meer ongebruikt, en het geldt ook voor klanten die al jaren zijn aangesloten. Ziekenhuizen kunnen onder meer worden uitgezonderd, en wie zijn GTV echt gebruikt, hoeft niets terug te geven.',
+          why: 'Het gaat om hooguit de helft over twaalf maanden, of 1 MW of meer ongebruikt, ook bij klanten die al jaren zijn aangesloten. Drie maanden zegt te weinig, en wie 80% gebruikt, gebruikt zijn GTV echt. Ziekenhuizen en andere vitale functies kunnen worden uitgezonderd.',
         },
         {
           q: 'Het net rond een koelhuis is vol. Het koelhuis mag volgens contract 600 kW afnemen en piekte vorig jaar op 480 kW. Een nieuwe vrieslijn vraagt 150 kW extra. De bedrijfsleider wil 1.100 kW aanvragen “voor de zekerheid”. Wat is het beste advies?',
           options: [
-            'Vraag aan wat het profiel laat zien, ongeveer 650 kW: de piek plus de nieuwe lijn, met een kleine marge',
+            'Vraag ongeveer 650 kW aan: de piek plus de nieuwe lijn, met een kleine marge',
             'Vraag toch 1.100 kW aan en geef later terug wat te veel blijkt',
             'Vraag niets aan: in een congestiegebied is er geen ruimte',
             'Wacht tot de netbeheerder meer capaciteit heeft gebouwd en vraag dan pas aan',
           ],
-          answer: 'Vraag aan wat het profiel laat zien, ongeveer 650 kW: de piek plus de nieuwe lijn, met een kleine marge',
+          answer: 'Vraag ongeveer 650 kW aan: de piek plus de nieuwe lijn, met een kleine marge',
           why: 'Het gesprek gaat over het profiel: de piek plus de nieuwe lijn komt op ongeveer 630 kW, dus een kleine stap omhoog is genoeg. 1.100 kW aanvragen voor de zekerheid maakt de wachtrij langer, en wachten of niets aanvragen kost alleen tijd.',
         },
         {
@@ -2414,12 +2414,12 @@ export default {
         {
           q: 'De kosten van één netbeheerder liggen ruim boven die van de andere netbeheerders. Wat kan de ACM, de toezichthouder, doen?',
           options: [
-            'De bedrijfsvoeringsprocessen toetsen, een verbeterplan eisen en evident inefficiënte kosten niet vergoeden',
+            'De werkprocessen toetsen, een verbeterplan eisen en inefficiënte kosten niet vergoeden',
             'Zijn tarief vastzetten op het sectorgemiddelde, zoals bij de oude maatstafmethode',
             'De toegestane inkomsten van de hele sector met een vast percentage verlagen',
             'Laat het zo: bij kostengebaseerde regulering worden werkelijke kosten toch terugbetaald',
           ],
-          answer: 'De bedrijfsvoeringsprocessen toetsen, een verbeterplan eisen en evident inefficiënte kosten niet vergoeden',
+          answer: 'De werkprocessen toetsen, een verbeterplan eisen en inefficiënte kosten niet vergoeden',
           why: 'Bij kostengebaseerde regulering wordt efficiëntie anders bewaakt: de ACM toetst processen en kosten, kan een verbeterplan eisen en vergoedt niet wat ze evident inefficiënt vindt.',
         },
         {
@@ -2824,10 +2824,10 @@ export default {
           options: [
             'Goedkeuring van de ACM, de toezichthouder, voor deze ene aanvraag',
             'Een nieuwe capaciteitskaart van het gebied voordat de aanvraag wordt behandeld',
-            'Een openbaar onderzoek of klanten met een lagere piek ruimte maken',
+            'Een openbaar onderzoek of andere klanten hun piek kunnen verlagen',
             'Een controle of de bakkerij eerst capaciteit bij TenneT heeft gevraagd',
           ],
-          answer: 'Een openbaar onderzoek of klanten met een lagere piek ruimte maken',
+          answer: 'Een openbaar onderzoek of andere klanten hun piek kunnen verlagen',
           why: 'Voordat een netbeheerder nee zegt, moet hij onderzoeken of klanten die hun piek willen verlagen ruimte kunnen maken. Pas als dat niet genoeg oplevert, komt de aanvraag op de wachtrij.',
         },
         {
