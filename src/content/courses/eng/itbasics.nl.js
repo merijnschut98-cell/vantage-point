@@ -133,12 +133,12 @@ export default {
         {
           "q": "In de instellingen van een machine staat het IP-adres van een server ingetypt, niet de naam van die server. Waarom is dat een risico?",
           "options": [
-            "Ze maken het netwerk merkbaar trager bij veel verkeer",
-            "Ze werken niet meer na een firmware-update van de machine",
-            "Ze zijn vanaf internet zichtbaar voor iedereen die zoekt",
-            "Het stopt ongemerkt als de server een nieuw adres krijgt"
+            "Het netwerk wordt er merkbaar trager van bij veel verkeer",
+            "De koppeling werkt niet meer na een firmware-update van de machine",
+            "Het adres is vanaf internet zichtbaar voor iedereen die zoekt",
+            "De verbinding stopt ongemerkt als de server een nieuw adres krijgt"
           ],
-          "answer": "Het stopt ongemerkt als de server een nieuw adres krijgt",
+          "answer": "De verbinding stopt ongemerkt als de server een nieuw adres krijgt",
           "why": "Met een naam pas je bij een verhuizing alleen het DNS-record aan. Met een hard adres moet je elke machine langs, en je vergeet er altijd één."
         },
         {
@@ -149,12 +149,12 @@ export default {
             "Een PLC heeft meestal een vast adres (static IP)",
             "Twee apparaten in dezelfde netwerkkast zitten daardoor in hetzelfde subnet",
             "Een laptop krijgt meestal automatisch een adres van een DHCP-server",
-            "Een overzicht van de subnetten laat zien hoe volwassen het netwerkbeheer is"
+            "Of IT een overzicht van de subnetten heeft, zegt veel over hoe goed het netwerk wordt beheerd"
           ],
           "answers": [
             "Een PLC heeft meestal een vast adres (static IP)",
             "Een laptop krijgt meestal automatisch een adres van een DHCP-server",
-            "Een overzicht van de subnetten laat zien hoe volwassen het netwerkbeheer is"
+            "Of IT een overzicht van de subnetten heeft, zegt veel over hoe goed het netwerk wordt beheerd"
           ],
           "why": "Een PLC heeft meestal een vast adres en een laptop krijgt er automatisch een van een DHCP-server. Een overzicht van de subnetten zegt veel over het beheer. Een privéadres werkt niet op internet, en dezelfde netwerkkast zegt niets over het subnet."
         }
@@ -355,10 +355,10 @@ export default {
           "options": [
             "Het verkeer wordt daardoor streng gecontroleerd door de firewall",
             "Het productie-VLAN krijgt daardoor voorrang op het kantoorverkeer",
-            "De scheiding bestaat daardoor alleen op papier",
+            "De scheiding tussen de twee bestaat daardoor alleen op papier",
             "Het verkeer tussen kantoor en productie wordt daardoor versleuteld"
           ],
-          "answer": "De scheiding bestaat daardoor alleen op papier",
+          "answer": "De scheiding tussen de twee bestaat daardoor alleen op papier",
           "why": "Een VLAN zonder strenge regels ertussen houdt niets tegen: al het verkeer mag de grens over."
         },
         {
@@ -797,11 +797,11 @@ export default {
           "q": "De database voor machinewaarden (historian) krijgt elke seconde een waarde van 3.000 meetpunten, samen zo’n 0,5 Mbit/s. De netwerkkabel kan 1.000 Mbit/s aan. Wat is de juiste conclusie?",
           "options": [
             "De netwerkkabel zit bijna vol, dus er is een snellere nodig",
-            "De netwerkkabel is net groot genoeg: meer tags passen er niet bij",
+            "De netwerkkabel is net groot genoeg: meer meetpunten passen er niet bij",
             "Het verkeer is te klein om iets te betekenen, dus bandbreedte hoeft niet bekeken te worden",
-            "De tagdata vult een klein deel van de kabel; camerabeelden zijn zwaarder"
+            "De meetwaarden vullen maar een klein deel van de kabel; camerabeelden zijn zwaarder"
           ],
-          "answer": "De tagdata vult een klein deel van de kabel; camerabeelden zijn zwaarder",
+          "answer": "De meetwaarden vullen maar een klein deel van de kabel; camerabeelden zijn zwaarder",
           "why": "Zo’n 0,5 Mbit/s is een fractie van 1.000 Mbit/s. Machinedata is klein; camerabeelden voor kwaliteitscontrole kunnen een verbinding wel vullen."
         },
         {
@@ -1815,9 +1815,9 @@ export default {
             "Een snellere database op een nieuwe server",
             "Meer kolommen in de tabel met stilstanden",
             "Een dagelijkse back-up van de hele database",
-            "Een uniek nummer per machine"
+            "Een eigen, uniek nummer voor elke machine"
           ],
-          "answer": "Een uniek nummer per machine",
+          "answer": "Een eigen, uniek nummer voor elke machine",
           "why": "Namen kunnen dubbel voorkomen en veranderen. Een uniek nummer, de primaire sleutel, wijst altijd precies één machine aan."
         }
       ],
@@ -2132,7 +2132,7 @@ export default {
       "said": "Wat de data-analist zegt: “Het staat in de WHERE: alleen ongeplande stops. Daarom mis je de omstellingen in dat rapport.”",
       "recall": [
         {
-          "q": "Welk deel van een SQL-query filtert de rijen?",
+          "q": "Een analist haalt cijfers uit een database met een SQL-query. Welk deel van zo’n query bepaalt welke rijen meedoen?",
           "options": [
             "SELECT",
             "FROM",
@@ -2143,7 +2143,7 @@ export default {
           "why": "SELECT kiest kolommen, FROM de tabel, WHERE de rijen, GROUP BY maakt groepen."
         },
         {
-          "q": "Welke functie geeft het totaal aantal minuten stilstand van een dienst?",
+          "q": "In een databasetabel is elke stilstand een rij met een aantal minuten. Een analist gebruikt SQL. Welke functie geeft het totaal aantal minuten stilstand van een dienst?",
           "options": [
             "COUNT(minuten): telt het aantal stops, niet de minuten",
             "SUM(minuten): telt alle minuten bij elkaar op",
@@ -2177,7 +2177,7 @@ export default {
           "why": "Rapporten draaien op een kopie, zodat de lijn er geen last van heeft."
         },
         {
-          "q": "Welke uitspraken over SQL kloppen? Selecteer alles wat klopt.",
+          "q": "Rapporten halen hun cijfers vaak met SQL uit een database. Welke uitspraken over SQL kloppen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "SQL is sinds 1986 een standaard",
@@ -2197,7 +2197,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke functie of opdracht aan wat die doet.",
+          "q": "Rapporten halen hun cijfers vaak uit een database met de taal SQL. Wat doet elk van deze woorden uit die taal?",
           "kind": "match",
           "pairs": [
             [
@@ -2834,7 +2834,7 @@ export default {
           "why": "De applicatielaag bevat de bedrijfsregels. Het scherm toont, de database bewaart."
         },
         {
-          "q": "De enige MES-server is uitgevallen. De terminals aan de lijn branden nog, maar er komt niets door. Een manager zegt: deel de reservetablets uit, die zijn opgeladen en openen hetzelfde MES in de browser. Komt het melden zo weer op gang?",
+          "q": "De enige server van het productiesysteem (MES) is uitgevallen. De terminals aan de lijn branden nog, maar er komt niets door. Een manager zegt: deel de reservetablets uit, die zijn opgeladen en openen hetzelfde MES in de browser. Komt het melden zo weer op gang?",
           "options": [
             "Ja: een opgeladen tablet bevat een kopie van het MES en kan zo zelf meldingen aannemen",
             "Ja: de oude terminals zijn vastgelopen, en een nieuw apparaat begint weer schoon",
@@ -3304,9 +3304,9 @@ export default {
             "Het ERP stuurt het bericht voor de zekerheid nogmaals door",
             "Het herhaalde bericht wordt versleuteld verstuurd tegen meelezen",
             "Het ERP wacht en verwerkt herhaalde berichten in groepjes van 100",
-            "Het resultaat is gelijk aan dat van één bericht"
+            "Het resultaat is hetzelfde als wanneer het één keer kwam"
           ],
-          "answer": "Het resultaat is gelijk aan dat van één bericht",
+          "answer": "Het resultaat is hetzelfde als wanneer het één keer kwam",
           "why": "Zo is een retry veilig: een dubbel bericht leidt niet tot een dubbele boeking."
         },
         {
@@ -3325,18 +3325,18 @@ export default {
           "q": "In de foutwachtrij van de koppeling MES-ERP staan 300 berichten van de afgelopen maand. Wat zegt dat?",
           "options": [
             "Niets bijzonders: een foutwachtrij is een archief van oude meldingen",
-            "Er gaat iets mis en niemand lost het op",
+            "Er komen meldingen niet aan en niemand lost dat op",
             "De koppeling werkt goed, want die vangt fouten netjes op",
             "De server van de koppeling heeft meer geheugen nodig"
           ],
-          "answer": "Er gaat iets mis en niemand lost het op",
+          "answer": "Er komen meldingen niet aan en niemand lost dat op",
           "why": "Elk bericht in de foutwachtrij is een melding die het ERP niet bereikte. Zonder eigenaar groeit het verschil."
         },
         {
           "q": "De koppeling tussen het productiesysteem (MES) en het bedrijfssysteem (ERP) gaat binnenkort live. Wat hoort bij het testen vooraf? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Tien nette berichten sturen is genoeg bewijs",
+            "Na tien nette berichten het testen afronden",
             "Wat er gebeurt als het ERP een uur plat ligt",
             "Wat er gebeurt als hetzelfde bericht twee keer komt",
             "Wat er gebeurt als een order al gesloten is",
@@ -3588,7 +3588,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk onderdeel van het versienummer of de documentatie aan wat het betekent.",
+          "q": "Een versienummer zoals 4.7.2 heeft drie delen: MAJOR, MINOR en PATCH. Bij een nieuwe versie horen ook release notes. Wat betekent elk?",
           "kind": "match",
           "pairs": [
             [

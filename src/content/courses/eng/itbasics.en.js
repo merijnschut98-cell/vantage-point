@@ -133,12 +133,12 @@ export default {
         {
           "q": "A machine’s settings hold the typed-in IP address of a server, not the name of that server. Why is that a risk?",
           "options": [
-            "They make the network noticeably slower under heavy traffic",
-            "They stop working after a firmware update of the machine",
-            "They are visible from the internet to anyone who searches",
-            "It stops unnoticed when the server gets a new address"
+            "The network gets noticeably slower under heavy traffic",
+            "The link stops working after a firmware update of the machine",
+            "The address is visible from the internet to anyone who searches",
+            "The link stops without notice when the server gets a new address"
           ],
-          "answer": "It stops unnoticed when the server gets a new address",
+          "answer": "The link stops without notice when the server gets a new address",
           "why": "With a name you only change the DNS record when a server moves. With a hard-coded address you have to visit every machine, and you always miss one."
         },
         {
@@ -149,12 +149,12 @@ export default {
             "A PLC usually has a fixed address (static IP)",
             "Two devices in the same network cabinet are therefore in the same subnet",
             "A laptop usually gets an address automatically from a DHCP server",
-            "An overview of the subnets shows how mature the network management is"
+            "Whether IT has an overview of the subnets says a lot about how well the network is managed"
           ],
           "answers": [
             "A PLC usually has a fixed address (static IP)",
             "A laptop usually gets an address automatically from a DHCP server",
-            "An overview of the subnets shows how mature the network management is"
+            "Whether IT has an overview of the subnets says a lot about how well the network is managed"
           ],
           "why": "A PLC usually has a fixed address and a laptop gets one automatically from a DHCP server. An overview of the subnets says a lot about the management. A private address does not work on the internet, and the same cabinet says nothing about the subnet."
         }
@@ -355,10 +355,10 @@ export default {
           "options": [
             "The traffic is strictly checked by the firewall because of it",
             "The production VLAN gets priority over the office traffic because of it",
-            "The separation exists only on paper because of it",
+            "The separation between the two now exists only on paper",
             "The traffic between office and production is encrypted because of it"
           ],
-          "answer": "The separation exists only on paper because of it",
+          "answer": "The separation between the two now exists only on paper",
           "why": "A VLAN without strict rules in between stops nothing: all traffic may cross the border."
         },
         {
@@ -797,11 +797,11 @@ export default {
           "q": "The database for machine readings (historian) receives a value from 3,000 measuring points every second, about 0.5 Mbit/s in total. The network cable can carry 1,000 Mbit/s. What is the right conclusion?",
           "options": [
             "The network cable is nearly full, so a faster one is needed",
-            "The network cable is just big enough: no more tags will fit",
+            "The network cable is just big enough: no more measuring points will fit",
             "The traffic is too small to matter, so bandwidth need not be looked at",
-            "The tag data fills a small part of the cable; camera images are heavier"
+            "The readings fill only a small part of the cable; camera images are heavier"
           ],
-          "answer": "The tag data fills a small part of the cable; camera images are heavier",
+          "answer": "The readings fill only a small part of the cable; camera images are heavier",
           "why": "About 0.5 Mbit/s is a fraction of 1,000 Mbit/s. Machine data is small; camera images for quality inspection can fill a connection."
         },
         {
@@ -1146,9 +1146,9 @@ export default {
             "Your own IT department, on a planned weekend",
             "The operators on the line themselves",
             "The machine builder, during the yearly maintenance on the line",
-            "The provider of the service"
+            "The provider that supplies the service"
           ],
-          "answer": "The provider of the service",
+          "answer": "The provider that supplies the service",
           "why": "With SaaS the provider runs the whole software. You use it and manage your own data and users."
         }
       ],
@@ -1711,10 +1711,10 @@ export default {
           "options": [
             "The machine stops until the connection to the server is back",
             "The data is averaged at the source into one value per hour",
-            "The data is kept locally and sent on later",
+            "The readings are stored locally and sent on afterwards",
             "The system switches automatically to a second data centre"
           ],
-          "answer": "The data is kept locally and sent on later",
+          "answer": "The readings are stored locally and sent on afterwards",
           "why": "That way a short outage loses no data. Switching to a standby system is failover."
         },
         {
@@ -1815,9 +1815,9 @@ export default {
             "A faster database on a new server",
             "More columns in the downtime table",
             "A daily backup of the whole database",
-            "A unique number per machine"
+            "A unique number for each machine"
           ],
-          "answer": "A unique number per machine",
+          "answer": "A unique number for each machine",
           "why": "Names can repeat and change. A unique number, the primary key, always points to exactly one machine."
         }
       ],
@@ -2132,7 +2132,7 @@ export default {
       "said": "What the data analyst says: “It’s in the WHERE: unplanned stops only. That’s why you’re missing the changeovers in that report.”",
       "recall": [
         {
-          "q": "Which part of a SQL query filters the rows?",
+          "q": "An analyst gets figures out of a database with a SQL query. Which part of such a query decides which rows are included?",
           "options": [
             "SELECT",
             "FROM",
@@ -2143,7 +2143,7 @@ export default {
           "why": "SELECT picks columns, FROM the table, WHERE the rows, GROUP BY makes groups."
         },
         {
-          "q": "Which function gives the total minutes of downtime of a shift?",
+          "q": "In a database table every stop is a row with a number of minutes. An analyst uses SQL. Which function gives the total minutes of downtime of a shift?",
           "options": [
             "COUNT(minutes): counts the number of stops, not the minutes",
             "SUM(minutes): adds all the minutes together",
@@ -2177,7 +2177,7 @@ export default {
           "why": "Reports run on a copy, so the line isn’t affected."
         },
         {
-          "q": "Which statements about SQL are true? Select all that apply.",
+          "q": "Reports often get their figures from a database with SQL. Which statements about SQL are true? Select all that apply.",
           "kind": "all",
           "options": [
             "SQL has been a standard since 1986",
@@ -2197,7 +2197,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each function or clause to what it does.",
+          "q": "Reports often get their figures from a database with the language SQL. What does each of these words of that language do?",
           "kind": "match",
           "pairs": [
             [
@@ -2834,7 +2834,7 @@ export default {
           "why": "The application layer holds the business rules. The screen shows, the database stores."
         },
         {
-          "q": "The only MES server has failed. The line terminals still light up, but nothing gets through. A manager says: hand out the spare tablets, they are charged and open the same MES in their browser. Will that get reporting going?",
+          "q": "The only server of the production system (MES) has failed. The line terminals still light up, but nothing gets through. A manager says: hand out the spare tablets, they are charged and open the same MES in their browser. Will that get reporting going?",
           "options": [
             "Yes: a charged tablet holds a copy of the MES, so it can take in reports without help",
             "Yes: the old terminals are stuck on a dead link, and a fresh device starts clean",
@@ -3336,7 +3336,7 @@ export default {
           "q": "The interface between the production system (MES) and the business system (ERP) goes live soon. What belongs to the testing beforehand? Select all that apply.",
           "kind": "all",
           "options": [
-            "Sending ten tidy messages is proof enough",
+            "Stop testing after ten tidy messages",
             "What happens if the ERP is down for an hour",
             "What happens if the same message arrives twice",
             "What happens if an order is already closed",
@@ -3588,7 +3588,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each part of the version number or documentation to what it means.",
+          "q": "A version number such as 4.7.2 has three parts: MAJOR, MINOR and PATCH. A new version also comes with release notes. What does each mean?",
           "kind": "match",
           "pairs": [
             [
