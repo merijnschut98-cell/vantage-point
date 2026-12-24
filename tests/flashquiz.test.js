@@ -527,3 +527,32 @@ test('from: the quiz starts at a later question and counts on', () => {
   still(() => opt(box, 'juist').click());
   assert.deepEqual(Object.keys(seen.done[0].firstTry), ['eng.fx.b#r0']);
 });
+
+test('skippable: a quiet button until his first try; a skipped question is in no result', () => {
+  const skipped = [];
+  const { box, ctl, seen } = run({ skippable: true, onSkip: ({ q, last }) => skipped.push([q.id, last]) });
+  const skip = box.querySelector('.quiet-row .quiz-skip');
+  assert.ok(skip.classList.contains('btn-quiet'));
+  skip.click();
+  assert.equal(text(box, '.quiz-q'), 'Vraag twee');
+  opt(box, 'fout').click();
+  assert.equal(box.querySelector('.quiz-skip'), null, 'tried is not skipped');
+  still(() => opt(box, 'juist').click());
+  assert.equal(ctl.skip(), false, 'nothing to skip on the back');
+  assert.deepEqual(skipped, [['eng.fx.a#r0', false]]);
+  assert.deepEqual(seen.done[0].firstTry, { 'eng.fx.b#r0': false });
+  assert.equal(run().box.querySelector('.quiz-skip'), null, 'only where it is asked for');
+});
+
+test('onFirst: his first try, once per question, at the moment he makes it; a hint after it changes nothing', () => {
+  const firsts = [];
+  const { box, ctl } = run({ onFirst: ({ q, ok, sure }) => firsts.push([q.id, ok, sure]), termsOf: () => [{ term: 'juist', def: 'wat klopt' }] });
+  opt(box, 'fout').click();
+  assert.deepEqual(firsts, [['eng.fx.a#r0', false, true]], 'before the card is done');
+  box.querySelector('.quiz-hint-btn').click();
+  still(() => opt(box, 'juist').click());
+  ctl.next();
+  box.querySelector('.quiz-hint-btn').click();
+  still(() => opt(box, 'juist').click());
+  assert.deepEqual(firsts, [['eng.fx.a#r0', false, true], ['eng.fx.b#r0', true, false]]);
+});

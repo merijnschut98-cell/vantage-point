@@ -4,6 +4,9 @@
 // once: one answer counts (a level check, a test). The first answer turns the card, right or wrong, and the back
 // shows which: his answer beside the right one when it was wrong. No second try, no hint, no reveal.
 // from: the questions before this index were answered earlier (a check he goes on with): it starts at this one.
+// skippable: a quiet "Overslaan" under a question he has not tried yet; the next card comes, nothing is answered.
+// quiet(q, face): a quiet button of the caller, on the front beside the hint and on the back below the why, or null.
+// onFirst({ q, ok, sure }): his first try on a question, when he makes it; sure = without a hint. onSkip({ q, last }).
 // No innerHTML: every content string goes in as a text node. Runs on the fake DOM (one selector per call).
 import { h } from './dom.js';
 import { ico } from './icons.js';
@@ -20,7 +23,7 @@ const WRONG = 'fc-wrong-part';
 
 export function renderFlashQuiz(app, {
   questions, termsOf = () => [], stakeOf = () => 'earn', comesBack = false, series = false, intro = '', once = false, from = 0,
-  onCard = null, onFace = null, onDone,
+  skippable = false, quiet = null, onFirst = null, onSkip = null, onCard = null, onFace = null, onDone,
 }, box) {
   const t = app.t;
   const total = questions.length;
@@ -50,7 +53,20 @@ export function renderFlashQuiz(app, {
     return total >= 2 ? t('fcCount', index + 1, total) : '';
   };
 
-  const attemptOne = once ? answerOnce : tryCard;
+  let skipBtn = null;
+  const attemptOne = (c, q, value) => {
+    const r = (once ? answerOnce : tryCard)(c, q, value);
+    if (r.grade && r.card.tries === 1) {
+      if (skipBtn) { skipBtn.remove(); skipBtn = null; }
+      fire(onFirst, { q, ok: r.ok, sure: !hinted });
+    }
+    return r;
+  };
+  const finish = () => {
+    if (doneFired) return;
+    doneFired = true;
+    fire(onDone, { firstTry: { ...firstTry }, sure: { ...sure }, cards: results.slice() });
+  };
 
   function backFor(q, c, value) {
     const stake = stakeOf(q);
@@ -88,12 +104,11 @@ export function renderFlashQuiz(app, {
     results.push({ id: q.id, xp });
     const last = index === total - 1;
     fire(onCard, { q, card, xp, firstTry: first, last });
-    if (last && !doneFired) {
-      doneFired = true;
-      fire(onDone, { firstTry: { ...firstTry }, sure: { ...sure }, cards: results.slice() });
-    }
+    if (last) finish();
     const myIndex = index;
     const back = backFor(q, card, value);
+    const own = quiet ? quiet(q, 'back') : null;
+    if (own) back.append(h('div', { class: 'quiet-row' }, own));
     flipTo(host, back, {
       onShown: ({ focused }) => {
         if (!attached() || myIndex !== index) return;
@@ -217,6 +232,8 @@ export function renderFlashQuiz(app, {
         hintBtn.remove();
       });
     }
+    skipBtn = skippable ? h('button', { type: 'button', class: 'btn btn-quiet small quiz-skip', onclick: skip }, t('quizSkip')) : null;
+    const quietBtns = [hintBtn, quiet ? quiet(q, 'front') : null, skipBtn].filter(Boolean);
     const count = countText();
     return h('div', { class: 'fc-face fc-front quiz-card' },
       count ? h('p', { class: 'fc-count' }, count) : null,
@@ -227,7 +244,7 @@ export function renderFlashQuiz(app, {
       KIND_LABEL[kind] ? h('p', { class: 'quiz-kind muted small' }, t(KIND_LABEL[kind])) : null,
       panel,
       ...main,
-      hintBtn ? h('div', { class: 'quiet-row' }, hintBtn) : null);
+      quietBtns.length ? h('div', { class: 'quiet-row' }, quietBtns) : null);
   }
 
   function draw() {
@@ -250,9 +267,27 @@ export function renderFlashQuiz(app, {
     q.focus({ preventScroll: true });
   }
 
+  function toNext() {
+    index += 1;
+    draw();
+    say('');
+    fire(onFace, { face: 'front' });
+    focusQuestion(); // after onFace: that is where Verder gets hidden
+  }
+
+  // Past an open question: it is not an answer, so it is in no result.
+  function skip() {
+    if (flipping || showing !== 'front' || card.done) return false;
+    const q = questions[index];
+    const last = index === total - 1;
+    if (last) { showing = 'none'; finish(); } else toNext();
+    fire(onSkip, { q, last });
+    return true;
+  }
+
   if (!total) {
     fire(onDone, { firstTry: {}, sure: {}, cards: [] });
-    return { next: () => false };
+    return { next: () => false, skip: () => false };
   }
 
   host = h('div', { class: 'fc' });
@@ -264,12 +299,9 @@ export function renderFlashQuiz(app, {
     next() {
       if (flipping) return true;
       if (showing !== 'back' || index >= total - 1) return false;
-      index += 1;
-      draw();
-      say('');
-      fire(onFace, { face: 'front' });
-      focusQuestion(); // after onFace: that is where Verder gets hidden
+      toNext();
       return true;
     },
+    skip,
   };
 }
