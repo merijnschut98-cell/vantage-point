@@ -3374,10 +3374,10 @@ export default {
           options: [
             'De zinklaag op het staal houdt de stroom tegen',
             'Aluminium is te zacht voor een laslens van staal',
-            'Ze vormen een brosse laag en smelten ver uiteen',
+            'Brosse menglaag, en de smeltpunten liggen ver uiteen',
             'Aluminium geleidt slecht, dus het punt wordt niet warm',
           ],
-          answer: 'Ze vormen een brosse laag en smelten ver uiteen',
+          answer: 'Brosse menglaag, en de smeltpunten liggen ver uiteen',
           why: 'Aluminium smelt rond 660 °C, staal rond 1.500 °C, en waar ze mengen ontstaan brosse ijzer-aluminiumkristallen. Aluminium geleidt stroom juist goed, en zink ook.',
         },
       ],

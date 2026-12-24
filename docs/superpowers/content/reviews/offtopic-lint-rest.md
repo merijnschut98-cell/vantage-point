@@ -53,3 +53,20 @@ eng.joining: tightening#p0, bonding#p0, defects#r0 (Dutch wording of one option)
 eng.power: energy#p0, energy#r2, reactive#r3, air#r3, airsystem#r2
 pm.itproject: fitgap#r3
 pm.devops: cdflow#r3
+
+## Fresh reader (24 December)
+
+Blind, all 31 matched the keys; no wrong option could be defended as a second right answer after reading the lessons.
+
+Repaired: joining.defects#r0 had a different option B in English (gas flow, while the question says the gas is fine) than in Dutch (arc voltage); joining.bonding#p0 had a right answer that was not natural Dutch ("smelten ver uiteen").
+
+Left open: switchgear.bei#r1 and its lesson say "op een bedieningslessenaar op afstand"; the KIVI brochure says only "op een bedieningslessenaar". joining.defects#r0 keeps "wire too thick", which the question already rules out.
+
+Sources for the doubts, opened or searched 24 December 2026:
+- reactive#r3: capacitor current follows voltage, and the voltage rise is about bank kvar / short-circuit kVA, a few percent (search summary of https://industrialmonitordirect.com/blogs/knowledgebase/diagnosing-capacitor-bank-over-correction-on-4160v-feeders, a secondary source); harmonics first for blown fuses: https://www.ecmweb.com/content/article/20886147/ask-the-experts
+- airsystem#r2: heatless dryers purge 15 to 20% of rating, match the dew point to the users: https://airbestpractices.com/system-assessments/air-treatmentn2/desiccant-dryers-ten-lessons-learned
+- installations#r2: air-insulated switchgear is sold up to 40 kA breaking current: https://assets.new.siemens.com/siemens/assets/api/uuid:e8fb6cbc-9887-4533-939c-9d67a3a130ff/NXAIR-40kA-EN.pdf
+- stores#r4: the planner still lists the parts (search results, vendor pages, among them https://limblecmms.com/?p=8894)
+- fitgap#r3: overhead and costing are set in Customizing: https://learning.sap.com/courses/configuring-core-product-cost-planning/applying-overhead-costing_c028a623-5c8a-4542-ab87-58239d4cc29a (search summary)
+- bonding#p0: resistivity aluminium 2.8, zinc 5.9, carbon steel 14 (10^-8 ohm m): https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity
+- storage#r3: full transport right at least 85% of the time, on TenneT's grid: https://www.acm.nl/nl/publicaties/codebesluit-operationalisering-tdtr-tijdsduurgebonden-transportrecht

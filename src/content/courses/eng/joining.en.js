@@ -1730,7 +1730,7 @@ export default {
           q: 'Ultrasonic testing finds lack of fusion on the side wall in the welds of one welder, while gas and wire are fine. Which cause fits best?',
           options: [
             'The torch was angled away from the side wall',
-            'The shielding gas flow was set much too high',
+            'The arc voltage was set too high',
             'The wire was too thick for the torch',
             'The plates were preheated too much',
           ],
@@ -3362,10 +3362,10 @@ export default {
           options: [
             'The zinc coating on the steel blocks the current',
             'Aluminium is too soft to hold a weld nugget',
-            'They form a brittle compound and melt far apart',
+            'Brittle compound, and melting points far apart',
             'Aluminium conducts poorly, so the spot does not heat up',
           ],
-          answer: 'They form a brittle compound and melt far apart',
+          answer: 'Brittle compound, and melting points far apart',
           why: 'Aluminium melts around 660 °C, steel around 1,500 °C, and where they mix they form brittle iron-aluminium crystals. Aluminium in fact conducts current well, and so does zinc.',
         },
       ],
