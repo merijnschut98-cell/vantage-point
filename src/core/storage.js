@@ -233,6 +233,16 @@ export function save(backend, state) {
   }
 }
 
+// The text of the backup file: everything, without the API key (Merijn, 24 Dec). A file gets mailed, shared or lost.
+// raw is what is stored, which may hold fields of a newer version; damaged, the state in memory is used.
+export function exportText(state, raw = null) {
+  let all = state;
+  try { const stored = JSON.parse(raw); if (isObject(stored)) all = stored; } catch { /* the state in memory */ }
+  if (!isObject(all.settings)) return JSON.stringify(all);
+  const { apiKey: _key, ...settings } = all.settings;
+  return JSON.stringify({ ...all, settings });
+}
+
 // Checks an exported backup. Returns the state load() would make of it, folded with the same table.
 export function parseBackup(text, modules = MODULES, waves = ALIAS_WAVES) {
   let parsed;
@@ -281,14 +291,14 @@ export const mergesOnRestore = (device, backup) => !!device.settings.syncOn && s
 // A backup file does not decide whether this device syncs or for which account: these stay as they are here. It does
 // bring whose progress it holds. That is read from the file and written down first: an older backup has no owner, and
 // with this device's sync switch on it ownerOf() would call the file this device's, and A's backup would land in B's
-// row. A backup also never starts a clean-up here (leftovers), and never stops one that is not done yet.
+// row. The API key is this device's too: a file never brings one and never takes it away. A backup also never starts a clean-up here (leftovers), and never stops one that is not done yet.
 function keepSyncChoice(state, device) {
   const keep = (from, to, keys) => {
     const out = { ...to };
     for (const k of keys) { if (k in from) out[k] = from[k]; else delete out[k]; }
     return out;
   };
-  return { ...state, settings: keep(device.settings, { ...state.settings, syncOwner: ownerOf(state) }, ['syncOn', 'syncEmail', 'leftovers', 'leaving']), ui: keep(device.ui || {}, state.ui, ['syncPending']) };
+  return { ...state, settings: keep(device.settings, { ...state.settings, syncOwner: ownerOf(state) }, ['syncOn', 'syncEmail', 'leftovers', 'leaving', 'apiKey']), ui: keep(device.ui || {}, state.ui, ['syncPending']) };
 }
 
 // Replaces the stored state with a backup, keeping the previous value aside. finish(backup) gives the state to

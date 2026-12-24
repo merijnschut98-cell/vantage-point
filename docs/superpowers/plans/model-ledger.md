@@ -1254,3 +1254,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Playful touches, fourth batch (20 lessons) | sonnet | 54 | 114 min | 259k | reviewed by the integrator, three wordings changed, merged |
 | 2026-12-24 | Switchgear interlock sentence, review of 27 grid and IT repairs | opus | 57 | 56 min | 313k | merged; film re-render by the integrator, upload by Merijn |
 | 2026-12-24 | "Dit ken ik al" as cards, 30 XP, all levels | opus | 98 | 115 min | 353k | built; opus review running |
+| 2026-12-24 | Review of the storage and sync hardening | opus | 49 | 75 min | 284k | merge; four small gaps repaired; healthy states proved identical |
+| 2026-12-24 | Best-answer questions: 499 read, 391 stay, 176 explanations say why the best wins | opus | 56 | 24 min | 205k | review next |
