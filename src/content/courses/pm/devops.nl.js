@@ -174,7 +174,7 @@ export default {
           items: [
             'De code bouwen (build)',
             'De automatische tests draaien',
-            'Het resultaat bewaren als artefact',
+            'Het geteste resultaat bewaren als artefact',
             'Het artefact installeren op de testomgeving',
           ],
           why: 'Er moet eerst iets draaiends zijn, dan test je dat, dan bewaar je precies wat getest is, en dat pakket gaat daarna naar de testomgeving.',
@@ -387,14 +387,14 @@ export default {
           q: 'Een testteam bespreekt hoe het zijn tests moet inrichten. Wat is waar? Kies alle juiste antwoorden.',
           options: [
             'Sommigen pleiten voor meer integratietests, omdat de meeste fouten tussen systemen zitten',
-            'Een team dat de tests in de acceptatieweek met de hand doet, heeft daar zijn vertraging',
+            'Test een team met de hand in een acceptatieweek, dan wachten wijzigingen op die week',
             'Een wankele test los je op door hem gewoon opnieuw te draaien',
             'Over de hoofdlijn is men het eens: veel snelle tests, weinig trage',
             'Wie meer end-to-end-tests toevoegt, maakt de pipeline sneller',
           ],
           answers: [
             'Sommigen pleiten voor meer integratietests, omdat de meeste fouten tussen systemen zitten',
-            'Een team dat de tests in de acceptatieweek met de hand doet, heeft daar zijn vertraging',
+            'Test een team met de hand in een acceptatieweek, dan wachten wijzigingen op die week',
             'Over de hoofdlijn is men het eens: veel snelle tests, weinig trage',
           ],
           why: 'De richting blijft veel snelle en weinig trage tests, en handmatig testen in een acceptatieweek is waar de wachttijd zit. Een wankele test opnieuw draaien verbergt het probleem, en meer trage tests maken de pipeline trager.',
@@ -1851,7 +1851,7 @@ export default {
             'Een mislukte deploy een geplande wijziging noemen',
             'Ontwikkelaars vergelijken op aantal deploys',
           ],
-          why: 'Gamen is het getal halen zonder dat er iets verbetert, zoals nep-deploys of een andere naam voor een mislukking. Meer tests en een snellere goedkeuring verbeteren het echte werk.',
+          why: 'Gamen is het getal halen zonder dat er iets verbetert, zoals nep-deploys of een andere naam voor een mislukking. Wie ontwikkelaars op deploys vergelijkt, lokt dat uit. Meer tests en een snellere goedkeuring verbeteren het echte werk.',
         },
       ],
       situation: {
@@ -2482,7 +2482,7 @@ export default {
           why: 'Een canary werkt door oud en nieuw onder dezelfde omstandigheden te vergelijken. Geeft de oude versie in dat uur dezelfde fouten, dan ligt de oorzaak ergens anders.',
         },
         {
-          q: 'Een team kiest voor blue-green deployment boven een rolling update. Wat is het grootste voordeel daarvan?',
+          q: 'Bij blue-green staan er twee productieomgevingen naast elkaar, bij een rolling update vervang je de servers na elkaar. Een team kiest blue-green. Wat is daarvan het grootste voordeel?',
           hint: 'Stel je de twee opstellingen voor, blauw en groen, en vergelijk dat met servers één voor één vervangen.',
           options: [
             'Je hebt maar één productieomgeving nodig',
@@ -2505,7 +2505,7 @@ export default {
           why: 'Elke strategie probeert die straal klein te houden: een kleine groep, één lijn, of een snelle weg terug.',
         },
         {
-          q: 'Waarom werkt een canary release slecht bij een MES met 40 gebruikers?',
+          q: 'Bij een canary release krijgt eerst een klein deel van de gebruikers de nieuwe versie. Waarom werkt dat slecht bij een MES met 40 gebruikers?',
           options: [
             'MES-software kan maar één versie tegelijk draaien',
             'Bij zo weinig gebruikers is canary te duur',

@@ -174,7 +174,7 @@ export default {
           items: [
             'Build the code (build)',
             'Run the automated tests',
-            'Keep the result as an artefact',
+            'Keep the tested result as an artefact',
             'Install the artefact on the test environment',
           ],
           why: 'There must be something that runs first, then you test it, then you keep exactly what was tested, and that package goes to the test environment next.',
@@ -387,14 +387,14 @@ export default {
           q: 'A test team discusses how to set up its tests. What is true? Pick all the right answers.',
           options: [
             'Some argue for more integration tests, because most faults sit between systems',
-            'A team that tests everything by hand in the acceptance week has its delay there',
+            'If a team tests by hand in an acceptance week, changes wait for that week',
             'You fix a flaky test by simply running it again and again',
             'People agree on the main line: many fast tests, few slow ones',
             'Adding more end-to-end tests makes the pipeline faster',
           ],
           answers: [
             'Some argue for more integration tests, because most faults sit between systems',
-            'A team that tests everything by hand in the acceptance week has its delay there',
+            'If a team tests by hand in an acceptance week, changes wait for that week',
             'People agree on the main line: many fast tests, few slow ones',
           ],
           why: 'The direction stays many fast and few slow tests, and testing by hand in an acceptance week is where the waiting sits. Rerunning a flaky test hides the problem, and more slow tests make the pipeline slower.',
@@ -1851,7 +1851,7 @@ export default {
             'Call a failed deployment a planned change',
             'Compare developers on their number of deployments',
           ],
-          why: 'Gaming is hitting the number without anything improving, such as fake deployments or a new name for a failure. More tests and a faster approval improve the real work.',
+          why: 'Gaming is hitting the number without anything improving, such as fake deployments or a new name for a failure. Comparing developers on deployments invites it. More tests and a faster approval improve the real work.',
         },
       ],
       situation: {
@@ -2270,7 +2270,7 @@ export default {
             'A release flag, until the next major version of the software',
             'An ops flag, as an emergency button for problems',
             'A test flag, so testers can choose the feature',
-            'Not one of them, they should go within a week',
+            'There is no such flag, they should go within a week',
           ],
           answer: 'An ops flag, as an emergency button for problems',
           why: 'Release flags are temporary and should go once the feature is on for everyone. A release flag still in the code a year later is Christmas lights in June.',
@@ -2482,7 +2482,7 @@ export default {
           why: 'A canary works by comparing old and new under the same conditions. If the old version shows the same errors in that hour, the cause lies elsewhere.',
         },
         {
-          q: 'A team chooses blue-green deployment over a rolling update. What is the biggest advantage of that?',
+          q: 'With blue-green two production environments stand side by side, with a rolling update you replace the servers one after another. A team chooses blue-green. What is its biggest advantage?',
           hint: 'Picture the two set-ups, blue and green, and compare that with replacing servers one by one.',
           options: [
             'You need one production environment',
@@ -2505,7 +2505,7 @@ export default {
           why: 'Every strategy tries to keep that radius small: a small group, one line, or a fast way back.',
         },
         {
-          q: 'Why does a canary release work badly for an MES with 40 users?',
+          q: 'In a canary release a small part of the users gets the new version first. Why does that work badly for an MES with 40 users?',
           options: [
             'MES software can run just one version at a time',
             'With so few users canary is too expensive',
