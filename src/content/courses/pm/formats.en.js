@@ -943,7 +943,7 @@ export default {
           q: 'You do not want meetings to keep people from their work. Four weekly meetings are proposed. Which one weighs most heavily on the people in it?',
           options: [
             'Two hours with six trainees who are still waiting for their first real task',
-            'One hour with eight staff who have little to do until the new system arrives',
+            'One hour for eight staff with little to do until the new system arrives',
             'One hour with the two planners that replaces their older one-hour meeting',
             'One hour with the only two planners, who are behind on next week’s schedule',
           ],

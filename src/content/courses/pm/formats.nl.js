@@ -399,7 +399,7 @@ export default {
             'Doornemen in welke volgorde de agenda de blokken opsomt',
             'Doornemen waarom ieder van hen is uitgenodigd',
             'Doornemen wie het werk overneemt als een teamlid ziek is',
-            'Doornemen hoe de doelzin op die pagina tot stand is gekomen',
+            'Doornemen hoe de doelzin van die pagina is ontstaan',
           ],
           answer: 'Doornemen wie het werk overneemt als een teamlid ziek is',
           why: 'Het doel, de scope, de genodigden en de agenda kun je vooraf lezen. Wie voor wie invalt is een werkafspraak: die bestaat pas als de mensen in de zaal het erover eens zijn.',
@@ -943,7 +943,7 @@ export default {
           q: 'Je wilt niet dat overleg mensen van hun werk houdt. Er zijn vier wekelijkse overleggen voorgesteld. Welk daarvan belast de deelnemers het meest?',
           options: [
             'Twee uur met zes stagiairs die nog wachten op hun allereerste opdracht',
-            'Een uur met acht mensen die weinig te doen hebben tot het nieuwe systeem er is',
+            'Een uur met acht mensen die weinig te doen hebben tot het systeem er is',
             'Een uur met de twee planners dat hun oude overleg van een uur vervangt',
             'Een uur met de enige twee planners, die al achterlopen op hun weekschema',
           ],
