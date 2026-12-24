@@ -1175,3 +1175,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | Phone back gesture | sonnet | 52 | 58 min | 288k | 3026 pass; opus review running |
 | 2026-12-24 | Playful touches, second 20 | sonnet | - | - | - | 3110 pass; review running |
 | 2026-12-24 | Back gesture review | opus | 57 | 66 min | 281k | live after fixes (session ended silently; back and cross now agree); merged for the next release |
+| 2026-12-24 | World knowledge opening prepared | sonnet | 90 | 141 min | 346k | waits for Merijn's yes; opus review running |
+| 2026-12-24 | Security part c brought up to date | opus | - | - | - | 3178 pass; small update 0.17 MB instead of 30; waits for the phone check |
