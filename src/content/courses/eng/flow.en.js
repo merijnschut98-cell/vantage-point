@@ -2583,7 +2583,7 @@ export default {
         },
         {
           q: 'A planner wants to drop the fixed order of products on a machine and plan purely on customers’ due dates, to be more flexible. What does the plant usually get?',
-          options: ['Smaller batches, with less stock and fewer changeovers in total', 'Random sequences, with more long cleanings between products', 'The same changeover time, spread in a different order', 'A shorter round of all products, because orders run on their due dates'],
+          options: ['Smaller batches, with less stock and fewer changeovers in total', 'Random sequences, with more long cleanings between products', 'The same changeover time, spread in a different order', 'A shorter round of the products, because orders run on their due dates'],
           answer: 'Random sequences, with more long cleanings between products',
           why: 'Due dates take no account of cleaning, so a dark colour comes before a light one and the long cleanings come back. A fixed order, a product wheel, keeps the short changes together.',
         },
