@@ -101,6 +101,9 @@ export function renderLevelCheck(app, params, root) {
   const speakNote = () => (meta.subject === 'speak' ? h('p', { class: 'small known-speak' }, t('knownSpeak')) : null);
   const els = [INTRO, QUIZ, RESULT].map(() => h('section', { class: 'card', tabindex: '-1' }));
   els[QUIZ].classList.add('quiz-pane');
+  // Focus lands on these two cards: without a name a screen reader has nothing to say there.
+  els[INTRO].setAttribute('aria-label', `${title.textContent}. ${t('knownName')}`);
+  els[QUIZ].setAttribute('aria-label', t('knownBtn', name));
   els[RESULT].classList.add('known-done');
   const arrow = (dir, onclick, hidden = false) => h('button', { type: 'button', class: `btn btn-quiet reel-${dir}`, 'aria-label': t(dir === 'prev' ? 'reelPrevCard' : 'reelNextCard'), hidden, onclick }, ico(dir === 'prev' ? 'chevron-left' : 'chevron-right'));
   const row = (...btns) => h('div', { class: 'reel-row' }, ...btns);

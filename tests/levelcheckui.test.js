@@ -219,3 +219,29 @@ test('questions about the lesson itself stay out of the check of speak.words', a
     assert.ok(ids.includes('speak.words.tone#r2'));
   }
 });
+
+test('a day change halfway: he finishes what is on screen, once, and the XP and the day are of the day he finished', () => still(async () => {
+  const { app } = fakeApp();
+  const { el } = await open(app);
+  nextOn(el).click();
+  for (let i = 0; i < 8; i++) {
+    if (i === 3) app.today = () => '2026-12-24';
+    tapAnswer(el, mod, false);
+    nextOn(el).click();
+  }
+  assert.ok(el.querySelector('.known-done').className.includes('passed'));
+  assert.equal(app.state.xp, 30);
+  assert.deepEqual(app.state.xpDays, { '2026-12-24': 30 });
+  assert.deepEqual(app.state.days, { '2026-12-24': 1 });
+  assert.equal(app.state.courses.eng.levelChecks['eng.flow/1'].n, 1);
+  assert.equal('knownRuns' in app.state.ui, false);
+}));
+
+test('each card of the check has a name for a screen reader: the focus lands on it', () => still(async () => {
+  const { app } = fakeApp();
+  const { el } = await open(app);
+  const name = () => el.querySelector('.deck-top').getAttribute('aria-label');
+  assert.ok(name().includes('Basis'), 'the intro');
+  nextOn(el).click();
+  assert.equal(name(), app.t('knownBtn', 'Basis'), 'the questions');
+}));
