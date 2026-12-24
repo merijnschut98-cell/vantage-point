@@ -94,7 +94,7 @@ export default {
           why: 'Residence time is the tank volume divided by the flow through it. With the volume fixed, more flow means less time for every litre, so a minimum hold time has to be checked again at the new flow.',
         },
         {
-          q: 'Which of these is a unit operation?',
+          q: 'Engineers see a plant as a row of standard building blocks, the unit operations. Which of these is one?',
           options: ['Production planning', 'Evaporation', 'A quality audit', 'Checking a batch record'],
           answer: 'Evaporation',
           why: 'Unit operations are physical process steps; evaporation boils off water to concentrate a liquid. Planning, audits and checking records are organisational.',
@@ -283,7 +283,7 @@ export default {
           answer: 'The process flow diagram (PFD), with the main equipment and lines',
         },
         {
-          q: 'What does the stream table next to a PFD give you?',
+          q: 'A process flow diagram (PFD), the drawing with the equipment and main pipes, comes with a stream table. What do you read in that table?',
           hint: 'Note the name: a table per stream. Is it about the hardware, about operating it, or about what runs through it?',
           options: [
             'The tag number and type of every valve and instrument on the line',
@@ -343,7 +343,7 @@ export default {
           why: 'Product lines are drawn thick, utilities thin. The letter of a tag gives the type: P for pump, E for heat exchanger.',
         },
         {
-          q: 'A juice line is said to lose capacity. Put the diagrams in the order you use them, from overview to detail.',
+          q: 'A juice line is said to make less than it can. You look for the reason, going from overview to detail: first know where things are, then look up the figures. Put the drawings and tables in order.',
           kind: 'order',
           items: [
             'Block flow diagram: which steps are in the line',
@@ -485,7 +485,7 @@ export default {
           answer: 'That helps for a while: on average the supply must at least match the draw',
         },
         {
-          q: 'A buffer tank holds 14 m³ right now, but below 2 m³ the pump would suck air. A filler draws 3 m³ per hour. Which volume do you divide by the draw to know how long the filler keeps running if the batch side stops?',
+          q: 'A buffer tank holds 14 m³ now, and below 2 m³ the pump sucks air. A filler draws 3 m³ per hour, and the supply stops. Which volume do you use to work out how long the filler keeps running?',
           options: [
             'The 14 m³ in the tank right now',
             'The 12 m³ above the minimum level',
@@ -520,7 +520,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term with what it means.',
+          q: 'You follow the level in a buffer tank, the tank that keeps two process steps apart. What does each of these words mean?',
           kind: 'match',
           pairs: [
             ['Swing', 'What the level does within one cycle'],
@@ -681,7 +681,7 @@ export default {
           why: 'Every start costs about 2.5 hours of off-spec powder, so the number of starts drives the loss. A longer campaign means fewer starts and changes, at the price of more stock of each product.',
         },
         {
-          q: 'How can a continuous pharma process define a batch, according to the guideline ICH Q13?',
+          q: 'Medicines are traced per batch, but a continuous process runs on without separate lots. How may such a process still mark off a batch, according to the pharma guideline ICH Q13?',
           options: [
             'As the contents of one vessel, just as in batch production',
             'By the average residence time of the product in the plant',
@@ -1026,7 +1026,7 @@ export default {
           answer: 'The time the product needs to travel from the valve to the sensor',
         },
         {
-          q: 'A control engineer says a loop has a dead time that is large compared with its time constant. What does that mean for how you tune it?',
+          q: 'After a move, a control loop takes long before anything shows (the dead time), compared with how fast it then changes (the time constant). How do you tune that controller?',
           options: [
             'It can be tuned as aggressively as any loop without dead time',
             'It needs a bigger valve, because the product reacts too slowly',
@@ -1037,7 +1037,7 @@ export default {
           why: 'While the effect of a move is still on its way, a fast controller keeps pushing and then overshoots. Tuning slower gives the delay time to show before the next move.',
         },
         {
-          q: 'Which loop is usually the slowest?',
+          q: 'A control loop measures something and corrects it, with a valve for example. Which of these loops usually responds the slowest?',
           options: [
             'The flow loop on a dosing pump for a liquid',
             'The pressure loop on a long compressed air line',
@@ -1061,7 +1061,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each loop with how fast it usually responds.',
+          q: 'A control loop measures something and corrects it. How fast does each of these loops usually respond?',
           kind: 'match',
           pairs: [
             ['Flow loop', 'In seconds'],
@@ -1204,7 +1204,7 @@ export default {
       said: 'What engineers say: “Put the syrup on ratio to the water. Then a dip in water pressure doesn’t end up in the bottle.”',
       recall: [
         {
-          q: 'A reactor has cascade control on product temperature, but the inner jacket temperature loop is in manual mode. What does the cascade then do?',
+          q: 'A reactor is controlled with a cascade: two linked loops, one for product temperature and one for the temperature of the jacket around it. The jacket loop is in manual. What does the cascade do then?',
           why: 'The outer loop only gives a setpoint to the inner loop. If that is in manual, it ignores it, and nothing changes at the valve.',
           options: [
             'It keeps working: the outer loop controls the product directly',
@@ -1215,7 +1215,7 @@ export default {
           answer: 'It does nothing: the order of the outer loop arrives nowhere',
         },
         {
-          q: 'A jacketed reactor uses cascade control on product temperature. Which loop is the inner loop?',
+          q: 'A reactor has a jacket with steam or water running through it. Product temperature is controlled with a cascade: one loop inside another. Which is the inner one?',
           options: [
             'The product temperature loop inside the reactor',
             'The pressure loop on the vent line of the reactor',
@@ -1251,7 +1251,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each control structure with what it does.',
+          q: 'A control engineer names four ways of controlling a process. What does each one do?',
           kind: 'match',
           pairs: [
             ['Cascade', 'An outer loop gives the setpoint to a fast inner loop'],
@@ -1422,7 +1422,7 @@ export default {
           why: 'Giveaway is good product handed out for free, so it never appears in a scrap report. At 15 g per bag and 50,000 bags a day that is 750 kg a day.',
         },
         {
-          q: 'What alarm rate does the guideline EEMUA 191 treat as very likely acceptable for one operator in normal running?',
+          q: 'Operators get alarms on their screens. What rate does the alarm guideline EEMUA 191 treat as very likely acceptable for one operator in normal running?',
           options: [
             'About one alarm per minute',
             'About ten alarms per minute',
@@ -1433,7 +1433,7 @@ export default {
           why: 'EEMUA 191 treats about one alarm per 10 minutes as very likely acceptable; more than 10 in 10 minutes is a flood.',
         },
         {
-          q: 'A vendor offers a model predictive control package and quotes large gains from its own case studies. On your site most of the base loops sit in manual. What do you expect?',
+          q: 'A vendor offers software that uses a process model to adjust several things at once, and quotes large gains from its own case studies. On your site most base loops, the ordinary control loops, are in manual. What do you expect?',
           options: [
             'Much of the promised gain will not appear while the base loops stay in manual',
             'The package switches the base loops back to automatic and delivers the full gain',
@@ -1457,7 +1457,7 @@ export default {
           why: 'First reduce the spread, because that gives the room. Then move the setpoint, because that gives the money, and finally check that the limit stays safe.',
         },
         {
-          q: 'Match each term with what it means.',
+          q: 'You discuss with a control engineer why a plant runs unsteadily. What does he mean by each of these words?',
           kind: 'match',
           pairs: [
             ['Base layer', 'Valves, sensors and tuning of the loops'],
@@ -1840,7 +1840,7 @@ export default {
           why: 'If the temperature changes, it is sensible heat. If only the phase changes, it is latent heat, and the temperature stays the same.',
         },
         {
-          q: 'You want to know whether a heater is big enough. Put the steps in a sensible order.',
+          q: 'You want to know whether a heater is big enough for the product stream. Start from how much flows through, not from the temperature. Put the steps in a sensible order.',
           kind: 'order',
           items: [
             'Find how much product flows through per second',
@@ -2014,7 +2014,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You want to know how much cream and skim milk a blend needs. Put the steps in a sensible order.',
+          q: 'You want to know how much cream and skim milk a blend needs. Of the two balances you write the one for the total first, then the one for fat. Put the steps in a sensible order.',
           kind: 'order',
           items: [
             'Choose the fat content you aim at',
@@ -2174,7 +2174,7 @@ export default {
           answer: 'How many tonnes each plant made: compare the energy per tonne',
         },
         {
-          q: 'A hot stream enters a counterflow exchanger at 70 °C and a cold stream with the same flow and specific heat at 15 °C. ΔTmin is 10 K. What can you say about the temperature the cold stream leaves at?',
+          q: 'In a heat exchanger two equal liquids flow against each other at the same rate. The hot one enters at 70 °C, the cold one at 15 °C. The smallest gap allowed (ΔTmin) is 10 K. How hot can the cold one leave?',
           options: [
             'It can reach the hot inlet temperature in a counterflow exchanger',
             'It can come within ΔTmin of the hot inlet temperature',
@@ -2185,7 +2185,7 @@ export default {
           why: 'With equal flows and specific heat the gap is the same all along, so the cold outlet meets the hot inlet. It can come within ΔTmin of it (70 − 10 = 60 °C), no closer.',
         },
         {
-          q: 'A team redesigns a heat exchanger network with pinch analysis. Which of these rules applies?',
+          q: 'A team redesigns the heat exchangers of a plant with pinch analysis, a method for reusing heat. Which of these rules applies?',
           options: [
             'Choose the smallest ΔTmin you can buy',
             'Cool with cooling water above the pinch where you can',
@@ -2209,7 +2209,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term with what it means.',
+          q: 'An energy study of a plant uses these words. What does each one mean?',
           kind: 'match',
           pairs: [
             ['Sankey diagram', 'Arrows as wide as each energy stream'],
@@ -2220,7 +2220,7 @@ export default {
           why: 'A Sankey diagram shows where the energy goes. Specific consumption makes plants comparable, ΔTmin limits the exchanger and the pinch is the bottleneck of the network.',
         },
         {
-          q: 'You design a heat exchanger network with pinch analysis. Which actions follow the pinch rules? Select all that apply.',
+          q: 'You plan heat reuse with pinch analysis. The pinch is the temperature where hot and cold streams come closest; you look above and below it separately. Which actions follow the rules? Select all that apply.',
           kind: 'all',
           options: [
             'Heating a stream below the pinch with steam',
@@ -2416,7 +2416,7 @@ export default {
           why: 'The cycle time is everything between two starts, waiting too. A budget meeting does not keep the vessel busy.',
         },
         {
-          q: 'Match each term with what it is.',
+          q: 'You follow one batch through a plant and hear these words. What does each one mean?',
           kind: 'match',
           pairs: [
             ['QC release', 'The lab’s approval before a batch may move on'],
@@ -2733,7 +2733,7 @@ export default {
       said: 'What engineers say: “Nuts go last on Friday. One deep clean a week instead of four.”',
       recall: [
         {
-          q: 'A vessel takes at most 8 m³ per batch and an order of 20 m³ comes in. What does that order do to the vessel’s capacity?',
+          q: 'A vessel takes at most 8 m³ per batch and an order of 20 m³ comes in. What does that order mean for how much of the vessel gets booked?',
           options: [
             'It needs two batches; the last 4 m³ is made with the next order',
             'It needs 2.5 batches, so capacity is used in proportion',
@@ -2791,7 +2791,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each term with what it is.',
+          q: 'You are helping a planner make better use of the vessels. What does each of these terms mean?',
           kind: 'match',
           pairs: [
             ['Gantt chart', 'Per vessel the batches and cleans along a time line'],
@@ -2980,7 +2980,7 @@ export default {
           why: 'Once one bottleneck goes, the next stage or utility sets the limit; knowing which and how much tells you what the fix is really worth.',
         },
         {
-          q: 'A team makes a reactor 30% faster. Which utility question do you ask before you are pleased?',
+          q: 'A team makes a reactor 30% faster. Which question about the rest of the installation do you ask before you are pleased?',
           options: [
             'Is there enough room in the warehouse for the extra raw material?',
             'Can the chiller remove enough heat at the peak for the reaction?',
@@ -3004,7 +3004,7 @@ export default {
           why: 'Winning time costs the least and a new line the most. Every cheaper step that gives enough makes the more expensive one unnecessary.',
         },
         {
-          q: 'Match each term with what it is.',
+          q: 'You talk with a plant about how much more it can make. What does each of these terms mean?',
           kind: 'match',
           pairs: [
             ['Design capacity', 'What the plant was built for'],

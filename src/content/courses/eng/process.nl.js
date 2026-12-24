@@ -94,7 +94,7 @@ export default {
           why: 'Verblijftijd is het volume van de tank gedeeld door het debiet erdoor. Bij een vast volume betekent meer debiet minder tijd voor elke liter, dus een minimale heethoudtijd moet bij het nieuwe debiet opnieuw worden gecontroleerd.',
         },
         {
-          q: 'Welke hiervan is een unit operation?',
+          q: 'Engineers zien een fabriek als een rij vaste bouwstenen, de unit operations. Welke hiervan is er een?',
           options: ['Productieplanning', 'Indampen', 'Een kwaliteitsaudit', 'Een batchregistratie controleren'],
           answer: 'Indampen',
           why: 'Unit operations zijn fysische processtappen; indampen kookt water weg om een vloeistof in te dikken. Planning, audits en het controleren van registraties zijn organisatie.',
@@ -283,7 +283,7 @@ export default {
           answer: 'Het processchema (PFD), met de hoofdapparatuur en hoofdleidingen',
         },
         {
-          q: 'Wat geeft de stroomtabel naast een PFD je?',
+          q: 'Bij een processchema (PFD), de tekening met de apparaten en hoofdleidingen, hoort een stroomtabel. Wat lees je in die tabel?',
           hint: 'Let op de naam: een tabel per stroom. Gaat die over de onderdelen, over het bedienen of over wat er loopt?',
           options: [
             'De code en het type van elke afsluiter en elk instrument op de lijn',
@@ -343,7 +343,7 @@ export default {
           why: 'Productleidingen tekent men dik, utilities dun. De letter van een apparaatcode zegt het type: P voor pomp, E voor warmtewisselaar.',
         },
         {
-          q: 'Een saplijn zou capaciteit verliezen. Zet de tekeningen in de volgorde waarin je ze gebruikt, van overzicht naar detail.',
+          q: 'Een saplijn zou minder halen dan ze kan. Je zoekt waarom en gaat van overzicht naar detail: eerst weten waar iets zit, dan pas de getallen erbij. Zet de tekeningen en tabellen op volgorde.',
           kind: 'order',
           items: [
             'Blokschema: welke stappen zitten in de lijn',
@@ -485,7 +485,7 @@ export default {
           answer: 'Dat helpt maar een tijd: gemiddeld moet de aanvoer minstens de afname halen',
         },
         {
-          q: 'Een buffertank bevat nu 14 m³, maar onder 2 m³ zou de pomp lucht zuigen. Een vuller neemt 3 m³ per uur af. Door welk volume deel je de afname om te weten hoe lang de vuller doordraait als de batchkant stilvalt?',
+          q: 'Een buffertank bevat nu 14 m³ en onder 2 m³ zuigt de pomp lucht. Een vuller haalt er 3 m³ per uur uit, en de aanvoer valt stil. Met welk volume reken je uit hoe lang de vuller nog doordraait?',
           options: [
             'De 14 m³ die er nu in zit',
             'De 12 m³ boven het minimumniveau',
@@ -520,7 +520,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Je volgt het niveau in een buffertank, de tank die twee processtappen uit elkaar houdt. Wat betekent elk van deze woorden?',
           kind: 'match',
           pairs: [
             ['Schommeling', 'Wat het niveau doet binnen één cyclus'],
@@ -681,7 +681,7 @@ export default {
           why: 'Elke start kost ongeveer 2,5 uur poeder buiten spec, dus het aantal starts bepaalt het verlies. Een langere campagne betekent minder starts en wissels, tegen meer voorraad van elk product.',
         },
         {
-          q: 'Hoe kan een continu farmaceutisch proces volgens de richtlijn ICH Q13 een batch definiëren?',
+          q: 'Medicijnen worden per batch getraceerd, maar een continu proces draait door zonder losse partijen. Hoe mag zo’n proces volgens de farmarichtlijn ICH Q13 toch een batch afbakenen?',
           options: [
             'Als de inhoud van één vat, net zoals dat bij batchproductie gaat',
             'Met de gemiddelde verblijftijd van het product in de installatie',
@@ -1026,7 +1026,7 @@ export default {
           answer: 'De tijd die het product nodig heeft om van de klep naar de sensor te stromen',
         },
         {
-          q: 'Een regeltechnicus zegt dat een kring een dode tijd heeft die groot is ten opzichte van zijn tijdconstante. Wat betekent dat voor hoe je hem instelt?',
+          q: 'Na een ingreep duurt het bij een regelkring lang voor je iets ziet (de dode tijd), vergeleken met hoe snel het daarna verandert (de tijdconstante). Hoe stel je die regelaar dan in?',
           options: [
             'Hij kan net zo scherp worden ingesteld als een kring zonder dode tijd',
             'Hij heeft een grotere klep nodig, want het product reageert te traag',
@@ -1037,7 +1037,7 @@ export default {
           why: 'Zolang het effect van een stap nog onderweg is, blijft een snelle regelaar duwen en schiet dan door. Trager instellen geeft de vertraging de tijd om zichtbaar te worden voordat de volgende stap komt.',
         },
         {
-          q: 'Welke kring is meestal het traagst?',
+          q: 'Een regelkring meet iets en stuurt bij, bijvoorbeeld met een klep. Welke van deze kringen reageert meestal het traagst?',
           options: [
             'De debietkring op een doseerpomp voor een vloeistof',
             'De drukkring op een lange persluchtleiding',
@@ -1061,7 +1061,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke kring aan hoe snel hij meestal reageert.',
+          q: 'Een regelkring meet iets en stuurt bij. Hoe snel reageert elk van deze kringen meestal?',
           kind: 'match',
           pairs: [
             ['Debietkring', 'In seconden'],
@@ -1204,7 +1204,7 @@ export default {
       said: 'Wat engineers zeggen: “Zet de siroop in verhouding op het water. Dan komt een dip in de waterdruk niet in de fles terecht.”',
       recall: [
         {
-          q: 'Een reactor heeft cascaderegeling op de producttemperatuur, maar de binnenste manteltemperatuurkring staat in handbediening. Wat doet de cascade dan?',
+          q: 'Een reactor wordt geregeld met cascade: twee gekoppelde regelkringen, voor de producttemperatuur en voor de temperatuur van de mantel eromheen. De mantelkring staat in handbediening. Wat doet de cascade dan?',
           why: 'De buitenste kring geeft alleen een setpoint aan de binnenste kring. Staat die in hand, dan luistert hij daar niet naar, en er verandert niets aan de klep.',
           options: [
             'Hij werkt gewoon door: de buitenste kring regelt het product rechtstreeks',
@@ -1215,7 +1215,7 @@ export default {
           answer: 'Hij doet niets: de opdracht van de buitenste kring komt nergens aan',
         },
         {
-          q: 'Een reactor met mantel gebruikt cascaderegeling op de producttemperatuur. Welke kring is de binnenste?',
+          q: 'Een reactor heeft een mantel waar stoom of water doorheen loopt. De producttemperatuur wordt met cascade geregeld: twee kringen in elkaar. Welke is de binnenste?',
           options: [
             'De producttemperatuurkring in de reactor zelf',
             'De drukkring op de ontluchtingsleiding van de reactor',
@@ -1251,7 +1251,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke regelstructuur aan wat hij doet.',
+          q: 'Een regeltechnicus noemt vier manieren om een proces te regelen. Wat doet elke manier?',
           kind: 'match',
           pairs: [
             ['Cascade', 'Een buitenste kring geeft het setpoint aan een snelle binnenste kring'],
@@ -1422,7 +1422,7 @@ export default {
           why: 'Weggeefproduct is goed product dat gratis de deur uitgaat, dus het komt nooit op een afkeurrapport. Bij 15 g per zak en 50.000 zakken per dag is dat 750 kg per dag.',
         },
         {
-          q: 'Welk alarmtempo noemt de richtlijn EEMUA 191 zeer waarschijnlijk acceptabel voor één operator bij normaal bedrijf?',
+          q: 'Operators krijgen alarmen op hun scherm. Welk tempo noemt de alarmrichtlijn EEMUA 191 zeer waarschijnlijk acceptabel voor één operator bij normaal bedrijf?',
           options: [
             'Ongeveer één alarm per minuut',
             'Ongeveer tien alarmen per minuut',
@@ -1433,7 +1433,7 @@ export default {
           why: 'EEMUA 191 noemt ongeveer één alarm per 10 minuten zeer waarschijnlijk acceptabel; meer dan 10 in 10 minuten is een vloed.',
         },
         {
-          q: 'Een leverancier biedt een pakket modelgebaseerde regeling aan en noemt grote winsten uit zijn eigen praktijkvoorbeelden. Op jouw locatie staan de meeste basiskringen in handbediening. Wat verwacht je?',
+          q: 'Een leverancier biedt software aan die met een procesmodel meerdere dingen tegelijk bijstuurt, en noemt grote winsten uit eigen praktijkvoorbeelden. Bij jullie staan de meeste basiskringen, de gewone regelkringen, in handbediening. Wat verwacht je?',
           options: [
             'Een groot deel van de winst blijft uit zolang de basiskringen in hand staan',
             'Het pakket zet de basiskringen zelf terug naar automatisch en levert de volle winst',
@@ -1457,7 +1457,7 @@ export default {
           why: 'Eerst de spreiding verkleinen, want die geeft de ruimte. Daarna het setpoint opschuiven, want dat geeft het geld, en tot slot controleren of de grens veilig blijft.',
         },
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Je bespreekt met een regeltechnicus waarom een fabriek onrustig draait. Wat bedoelt hij met elk van deze woorden?',
           kind: 'match',
           pairs: [
             ['Basislaag', 'Kleppen, sensoren en instelling van de kringen'],
@@ -1843,7 +1843,7 @@ export default {
           why: 'Verandert de temperatuur, dan is het voelbare warmte. Verandert alleen de fase, dan is het latente warmte, en dan blijft de temperatuur gelijk.',
         },
         {
-          q: 'Je wilt weten of een verwarmer groot genoeg is. Zet de stappen in een verstandige volgorde.',
+          q: 'Je wilt weten of een verwarmer groot genoeg is voor de productstroom. Begin bij hoeveel er doorheen gaat, niet bij de temperatuur. Zet de stappen in een verstandige volgorde.',
           kind: 'order',
           items: [
             'Bepaal hoeveel product er per seconde doorheen gaat',
@@ -2017,7 +2017,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je wilt weten hoeveel room en ondermelk er in een mengsel moeten. Zet de stappen in een verstandige volgorde.',
+          q: 'Je wilt weten hoeveel room en ondermelk er in een mengsel moeten. Van de twee balansen schrijf je eerst die van het totaal op, dan die van het vet. Zet de stappen in een verstandige volgorde.',
           kind: 'order',
           items: [
             'Kies het vetgehalte waar je op mikt',
@@ -2177,7 +2177,7 @@ export default {
           answer: 'Hoeveel ton elke fabriek maakte: vergelijk de energie per ton',
         },
         {
-          q: 'Een hete stroom komt een tegenstroomwisselaar binnen op 70 °C en een koude stroom met hetzelfde debiet en dezelfde soortelijke warmte op 15 °C. ΔTmin is 10 K. Wat kun je zeggen over de temperatuur waarmee de koude stroom vertrekt?',
+          q: 'In een warmtewisselaar stromen twee gelijke vloeistoffen tegen elkaar in, even veel per uur. De hete komt binnen op 70 °C, de koude op 15 °C. Het kleinste toegestane verschil (ΔTmin) is 10 K. Hoe warm kan de koude eruit komen?',
           options: [
             'Hij kan de hete inlaattemperatuur halen in een tegenstroomwisselaar',
             'Hij kan tot op ΔTmin van de hete inlaattemperatuur komen',
@@ -2188,7 +2188,7 @@ export default {
           why: 'Bij gelijk debiet en gelijke soortelijke warmte is het verschil overal hetzelfde, dus de koude uitlaat ontmoet de hete inlaat. Hij kan tot op ΔTmin komen (70 − 10 = 60 °C), niet dichterbij.',
         },
         {
-          q: 'Een team ontwerpt een warmtewisselaarnetwerk opnieuw met pinch-analyse. Welke van deze regels geldt daarbij?',
+          q: 'Een team ontwerpt de warmtewisselaars van een fabriek opnieuw met pinch-analyse, een methode om warmte te hergebruiken. Welke van deze regels geldt daarbij?',
           options: [
             'Kies de kleinste ΔTmin die je kunt kopen',
             'Koel boven de pinch met koelwater waar het kan',
@@ -2212,7 +2212,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Een energiestudie van een fabriek gebruikt deze woorden. Wat betekent elk?',
           kind: 'match',
           pairs: [
             ['Sankey-diagram', 'Pijlen zo breed als elke energiestroom'],
@@ -2223,7 +2223,7 @@ export default {
           why: 'Een Sankey-diagram toont waar de energie heen gaat. Het specifiek verbruik maakt fabrieken vergelijkbaar, ΔTmin begrenst de wisselaar en de pinch is het knelpunt van het netwerk.',
         },
         {
-          q: 'Je ontwerpt een warmtewisselaarnetwerk met pinch-analyse. Welke acties volgen de pinchregels? Kies alle juiste antwoorden.',
+          q: 'Je plant warmtehergebruik met pinch-analyse. De pinch is de temperatuur waar warme en koude stromen elkaar het dichtst naderen; je kijkt apart erboven en eronder. Welke acties volgen de regels? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Een stroom onder de pinch verwarmen met stoom',
@@ -2419,7 +2419,7 @@ export default {
           why: 'De cyclustijd is alles tussen twee starts, ook het wachten. Een budgetoverleg houdt het vat niet bezet.',
         },
         {
-          q: 'Koppel elke term aan wat het is.',
+          q: 'Je volgt één batch door een fabriek en hoort deze woorden. Wat betekent elk?',
           kind: 'match',
           pairs: [
             ['QC-vrijgave', 'De goedkeuring van het lab voordat een batch door mag'],
@@ -2736,7 +2736,7 @@ export default {
       said: 'Wat engineers zeggen: “Noten gaan vrijdag als laatste. Eén grote reiniging per week in plaats van vier.”',
       recall: [
         {
-          q: 'Een vat kan hooguit 8 m³ per batch aan en er komt een order van 20 m³ binnen. Wat doet die order met de capaciteit van het vat?',
+          q: 'Een vat kan hooguit 8 m³ per batch aan en er komt een order van 20 m³ binnen. Wat betekent die order voor de bezetting van het vat?',
           options: [
             'Er zijn twee batches nodig; de laatste 4 m³ gaat mee met de volgende order',
             'Er zijn 2,5 batches nodig, dus de capaciteit wordt naar verhouding benut',
@@ -2794,7 +2794,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk begrip aan wat het is.',
+          q: 'Je helpt een planner om de vaten beter te benutten. Wat betekent elk van deze begrippen?',
           kind: 'match',
           pairs: [
             ['Gantt-diagram', 'Per vat de batches en reinigingen langs een tijdlijn'],
@@ -2983,7 +2983,7 @@ export default {
           why: 'Is één bottleneck weg, dan bepaalt de volgende stap of utility de grens; weten welke en hoeveel vertelt je wat de oplossing echt waard is.',
         },
         {
-          q: 'Een team maakt een reactor 30% sneller. Welke utility-vraag stel je voordat je blij bent?',
+          q: 'Een team maakt een reactor 30% sneller. Welke vraag over de rest van de installatie stel je voordat je blij bent?',
           options: [
             'Is er genoeg ruimte in het magazijn voor de extra hoeveelheid grondstof?',
             'Haalt de koelmachine op de piek genoeg warmte weg voor de reactie?',
@@ -3007,7 +3007,7 @@ export default {
           why: 'Tijd winnen kost het minst en een nieuwe lijn het meest. Elke goedkopere stap die genoeg oplevert, maakt de duurdere onnodig.',
         },
         {
-          q: 'Koppel elk begrip aan wat het is.',
+          q: 'Je praat met een fabriek over hoeveel meer ze kan maken. Wat betekent elk van deze begrippen?',
           kind: 'match',
           pairs: [
             ['Ontwerpcapaciteit', 'Waarvoor de fabriek is gebouwd'],
