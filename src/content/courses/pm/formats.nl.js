@@ -110,7 +110,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een project van zes maanden (24 weken) bij een maakbedrijf: de werkvoorbereiding van een assemblagelijn verbeteren. De overlegkalender per maand.\n\nMaand 1: kick-off in week 1 (60 minuten, opbrengst: doel, rollen, eerste stappen), werksessie over de huidige situatie in week 3 (3 uur, opbrengst: een kaart), vanaf week 1 elke week een weekoverleg van 30 minuten en om de twee weken een sponsorgesprek.\nMaand 2 en 3: eerste stuurgroep in week 8, demo van de pilot in week 10.\nMaand 4 en 5: stuurgroep in week 16, tweede demo in week 18, werksessie over de overdracht aan de beheerder in week 19.\nMaand 6: terugblik in week 23, laatste stuurgroep in week 24.\nElke regel heeft een opbrengst; het weekoverleg en het sponsorgesprek lopen door.',
+            text: 'Een project van zes maanden (24 weken) bij een maakbedrijf: de werkvoorbereiding van een assemblagelijn verbeteren. De overlegkalender per maand.\n\nMaand 1: kick-off in week 1 (60 minuten, opbrengst: doel, rollen, eerste stappen), werksessie over de huidige situatie in week 3 (3 uur, opbrengst: een kaart), vanaf week 1 elke week een weekoverleg van 30 minuten en om de twee weken een sponsorgesprek.\nMaand 2 en 3: eerste stuurgroep in week 8, demo van de pilot in week 10.\nDe rest van de kalender van zes maanden. Maand 4 en 5: stuurgroep in week 16, tweede demo in week 18, werksessie over de overdracht aan de beheerder in week 19.\nMaand 6: terugblik in week 23, laatste stuurgroep in week 24.\nElke regel heeft een opbrengst; het weekoverleg en het sponsorgesprek lopen door.',
+            split: 'De rest van de kalender',
           },
           ask: [
             'r3',

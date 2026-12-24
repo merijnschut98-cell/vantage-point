@@ -1366,7 +1366,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij een netbeheerder leid je een project om een gereedheidscheck (controle dat vergunningen, materiaal en ploeg geregeld zijn) in te voeren voordat klussen in de weekplanning komen. Niemand weet precies welke checks ertoe doen.\n\nPlanning voor de stuurgroep: nulmeting klaar week 4, pilot live week 8, go/no-go voor uitrol (het besluit om door te gaan of te stoppen) week 16. Daarbinnen: rondes van twee weken.\n\nRonde 1: een papieren checklist met vijf checks, gebruikt door twee planners. Review: “check 4 kost te veel tijd en valt nooit af”, dus die gaat eruit. Ronde 2: de schakelplancheck erbij waar het bedrijfsvoeringscentrum (de meldkamer die het net op afstand bedient) om vroeg.\n\nIn week 8 is de checklist op 60 echte klussen getest, en de planners hebben hem mee vormgegeven, dus ze verdedigen hem.',
+            text: 'Bij een netbeheerder leid je een project om een gereedheidscheck (controle dat vergunningen, materiaal en ploeg geregeld zijn) in te voeren voordat klussen in de weekplanning komen. Niemand weet precies welke checks ertoe doen.\n\nPlanning voor de stuurgroep: nulmeting klaar week 4, pilot live week 8, go/no-go voor uitrol (het besluit om door te gaan of te stoppen) week 16. Daarbinnen: rondes van twee weken.\n\nRonde 1 van de gereedheidscheck: een papieren checklist met vijf checks, gebruikt door twee planners. Review: “check 4 kost te veel tijd en valt nooit af”, dus die gaat eruit. Ronde 2: de schakelplancheck erbij waar het bedrijfsvoeringscentrum (de meldkamer die het net op afstand bedient) om vroeg.\n\nIn week 8 is de checklist op 60 echte klussen getest, en de planners hebben hem mee vormgegeven, dus ze verdedigen hem.',
+            split: 'Ronde 1 van de',
           },
           ask: [
             'r2',
@@ -2143,7 +2144,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Je plant een data-analyse van storingen bij een verpakkingsbedrijf. De onderhoudsengineer zegt: “Drie dagen.” Je vraagt naar het beste en slechtste geval.\n\nBest: 2 dagen, als de export werkt. Slechtst: 10 dagen, want het onderhoudssysteem is gemigreerd (alle data is naar een nieuw systeem overgezet) en de oude data is misschien rommelig.\n\nDriepunts: (2 + 4 × 3 + 10) / 6 = 4 dagen werk. Hij kan er naast zijn gewone werk één dag per week aan besteden, dus de doorlooptijd is ongeveer 4 weken, geen 3 dagen. Je zet “data-analyse: 2 tot 10 weken, waarschijnlijk zo’n 4” in de planning en vertelt de sponsor, de manager die het project betaalt, dat je na de eerste export weet aan welke kant het uitkomt.',
+            text: 'Je plant een data-analyse van storingen bij een verpakkingsbedrijf. De onderhoudsengineer zegt: “Drie dagen.” Je vraagt naar het beste en slechtste geval.\n\nBest: 2 dagen, als de export werkt. Slechtst: 10 dagen, want het onderhoudssysteem is gemigreerd (alle data is naar een nieuw systeem overgezet) en de oude data is misschien rommelig.\n\nDe driepuntsschatting voor de data-analyse: (2 + 4 × 3 + 10) / 6 = 4 dagen werk. De engineer kan er naast zijn gewone werk één dag per week aan besteden, dus de doorlooptijd is ongeveer 4 weken, geen 3 dagen. Je zet “data-analyse: 2 tot 10 weken, waarschijnlijk zo’n 4” in de planning en vertelt de sponsor, de manager die het project betaalt, dat je na de eerste export weet aan welke kant het uitkomt.',
+            split: 'De driepuntsschatting',
           },
           ask: [
             'r1',

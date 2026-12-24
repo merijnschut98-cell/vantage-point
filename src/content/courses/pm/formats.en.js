@@ -110,7 +110,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A six-month project (24 weeks) at a manufacturer: improving work preparation on an assembly line. The meeting calendar by month.\n\nMonth 1: kick-off in week 1 (60 minutes, output: goal, roles, first steps), a workshop on the current situation in week 3 (3 hours, output: a map), from week 1 a 30-minute weekly every week and a sponsor check-in every two weeks.\nMonths 2 and 3: first steering group in week 8, demo of the pilot in week 10.\nMonths 4 and 5: steering group in week 16, second demo in week 18, a workshop on the handover to operations in week 19.\nMonth 6: retrospective in week 23, final steering group in week 24.\nEvery line has an output; the weekly and the sponsor check-in run throughout.',
+            text: 'A six-month project (24 weeks) at a manufacturer: improving work preparation on an assembly line. The meeting calendar by month.\n\nMonth 1: kick-off in week 1 (60 minutes, output: goal, roles, first steps), a workshop on the current situation in week 3 (3 hours, output: a map), from week 1 a 30-minute weekly every week and a sponsor check-in every two weeks.\nMonths 2 and 3: first steering group in week 8, demo of the pilot in week 10.\nThe rest of the six-month calendar. Months 4 and 5: steering group in week 16, second demo in week 18, a workshop on the handover to operations in week 19.\nMonth 6: retrospective in week 23, final steering group in week 24.\nEvery line has an output; the weekly and the sponsor check-in run throughout.',
+            split: 'The rest of the six-month',
           },
           ask: [
             'r3',

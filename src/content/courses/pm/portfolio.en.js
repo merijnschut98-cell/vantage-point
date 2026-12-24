@@ -1415,7 +1415,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At a packaging plant the engineering manager proposes a palletising robot for €320k. Approval authority: plant manager up to €50k, site management team up to €250k, the group board above that. So this goes to the board.\n\nGate check. Must-meet: the safety risk assessment for the robot cell is done, and the project fits the automation theme in the strategy. Should-meet: the robot saves two operators per shift on the end-of-line work, which the controller values at €110k a year after maintenance costs. Payback is 320 ÷ 110 = 2.9 years, within the plant’s hurdle of 3 years.\n\nOne item is open: a floor-load study for the new position. Decision: conditional go. The board approves the €320k; the order is only released once the study is in, by week 12. A review 12 months after start-up compares the actual saving with the €110k.',
+            text: 'At a packaging plant the engineering manager proposes a palletising robot for €320k. Approval authority: plant manager up to €50k, site management team up to €250k, the group board above that. So this goes to the board.\n\nGate check for the robot. Must-meet: the safety risk assessment for the robot cell is done, and the project fits the automation theme in the strategy. Should-meet: the robot saves two operators per shift on the end-of-line work, which the controller values at €110k a year after maintenance costs. Payback is 320 ÷ 110 = 2.9 years, within the plant’s hurdle of 3 years.\n\nOne item is open: a floor-load study for the new position. Decision: conditional go. The board approves the €320k; the order is only released once the study is in, by week 12. A review 12 months after start-up compares the actual saving with the €110k.',
+            split: 'Gate check for the robot',
           },
           ask: ['r3'],
         },

@@ -371,7 +371,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A metalworking company with 120 people wants shorter delivery times. Together with the operations manager you write the page.\n\nGoal: the lead time from order release to finished product in the CNC department from an average of 15 to 8 working days, within four months. Deliverables: baseline, value stream map (a drawing of the flow of material and information), new planning rules, trained planners. Out of scope: paint line, warehouse, new machines. Assumptions: MES data usable from January; the planner has one day a week. Acceptance: an average of at most 8 working days, four weeks in a row, measured in the MES, accepted by the operations manager.\n\nIn week 5 the director asks: “What about the paint line?” You point to the line and note it as a follow-up.',
+            text: 'A 120-person metalworking company wants shorter delivery times. You write the page with the operations manager.\n\nGoal: the lead time from order release to finished product in CNC from an average of 15 to 8 working days, within four months. Deliverables: baseline, value stream map (a drawing of material and information flow), new planning rules, trained planners. Out of scope: paint line, warehouse, new machines. Assumptions: MES data usable from January; the planner has one day a week. Acceptance: average at most 8 working days, four weeks running, measured in the MES, accepted by the operations manager.\n\nIn week 5 the director asks: “What about the paint line?” You point to the line and note it as a follow-up.',
           },
           ask: [
             'r2',
@@ -1366,7 +1366,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At a grid operator you lead a project to introduce a readiness check (a check that permits, materials and crew are arranged) before jobs enter the weekly schedule. Nobody knows exactly which checks matter.\n\nSchedule for the steering group: baseline ready week 4, pilot live week 8, go/no-go for rollout (the decision to continue or stop) week 16. Inside that: rounds of two weeks.\n\nRound 1: a paper checklist with five checks, used by two planners. Review: “check 4 takes too much time and never drops anything”, so it goes. Round 2: the switching plan check added, which the operations control centre (the control room that runs the grid remotely) asked for.\n\nBy week 8 the checklist has been tested on 60 real jobs, and the planners helped shape it, so they defend it.',
+            text: 'At a grid operator you lead a project to introduce a readiness check (a check that permits, materials and crew are arranged) before jobs enter the weekly schedule. Nobody knows exactly which checks matter.\n\nSchedule for the steering group: baseline ready week 4, pilot live week 8, go/no-go for rollout (the decision to continue or stop) week 16. Inside that: rounds of two weeks.\n\nRound 1 of the readiness check: a paper checklist with five checks, used by two planners. Review: “check 4 takes too much time and never drops anything”, so it goes. Round 2: the switching plan check added, which the operations control centre (the control room that runs the grid remotely) asked for.\n\nBy week 8 the checklist has been tested on 60 real jobs, and the planners helped shape it, so they defend it.',
+            split: 'Round 1 of the readiness',
           },
           ask: [
             'r2',
@@ -2143,7 +2144,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'You plan a data analysis of breakdowns at a packaging company. The maintenance engineer says: “Three days.” You ask for the best and worst case.\n\nBest: 2 days, if the export works. Worst: 10 days, because the maintenance system was migrated (all data moved to a new system) and the old data may be messy.\n\nThree-point: (2 + 4 × 3 + 10) / 6 = 4 days of work. Next to their normal work they can spend one day a week on it, so the duration is about 4 weeks, not 3 days. You put “data analysis: 2 to 10 weeks, probably about 4” in the plan and tell the sponsor, the manager who pays for the project, that after the first export you will know which side it lands on.',
+            text: 'You plan a data analysis of breakdowns at a packaging company. The maintenance engineer says: “Three days.” You ask for the best and worst case.\n\nBest: 2 days, if the export works. Worst: 10 days, because the maintenance system was migrated (all data moved to a new system) and the old data may be messy.\n\nThe three-point estimate for the breakdown analysis: (2 + 4 × 3 + 10) / 6 = 4 days of work. Next to their normal work the engineer can spend one day a week on it, so the duration is about 4 weeks, not 3 days. You put “data analysis: 2 to 10 weeks, probably about 4” in the plan and tell the sponsor, the manager who pays for the project, that after the first export you will know which side it lands on.',
+            split: 'The three-point estimate',
           },
           ask: [
             'r1',
