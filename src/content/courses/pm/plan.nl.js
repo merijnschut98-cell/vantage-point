@@ -148,7 +148,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Je maakt de opdeling met je team in plaats van alleen. Wat is daarvan de beste reden?',
+          q: 'Je deelt het werk van je project op in pakketten, samen met je team in plaats van alleen. Wat is daarvan de beste reden?',
           options: [
             'De opdeling is sneller klaar, want het team schrijft de pakketten uit',
             'Het team schat de uren zelf, dus de schattingen worden realistischer',
@@ -265,7 +265,7 @@ export default {
       title: 'Scope vastleggen: wat wel en wat niet',
       pre: [
         {
-          q: 'Je project moet de doorlooptijd van de CNC-afdeling verkorten. Welke regel op de scope-A4 is goed geformuleerd?',
+          q: 'Op één A4 zet je de grenzen van je project. Het project moet de doorlooptijd van de CNC-afdeling verkorten. Welke regel op dat blad is goed geformuleerd?',
           options: [
             '“Doel: de doorlooptijd van de afdeling flink verbeteren”',
             '“Buiten scope: de lakstraat, het magazijn en nieuwe machines”',
@@ -434,7 +434,7 @@ export default {
             'Het budget dat de directie heeft vrijgegeven',
             'De data klopt vanaf januari',
             'De zomerstop van de fabriek',
-            'De ploegleiders hebben 4 uur per week',
+            'De ploegleiders maken 4 uur per week vrij',
             'De leverancier levert op tijd',
           ],
           answers: [
@@ -452,7 +452,7 @@ export default {
               'Buiten scope',
             ],
             [
-              'De planner heeft één dag per week',
+              'De planner maakt één dag per week vrij',
               'Aanname',
             ],
             [
@@ -668,7 +668,7 @@ export default {
             'Als product van buiten, met een eigenaar daar en een uiterste datum',
           ],
           answer: 'Als product van buiten, met een eigenaar daar en een uiterste datum',
-          why: 'Je team maakt het niet zelf, dus zet je het als extern product neer, met wie het daar levert en wanneer je het uiterlijk nodig hebt. Als eigen werk doe je alsof je het in de hand hebt.',
+          why: 'Je team maakt het niet zelf, dus zet je het als extern product neer, met wie het daar levert en wanneer je het uiterlijk nodig hebt. Zet je het als eigen werk neer, dan doe je alsof je het in de hand hebt.',
         },
         {
           kind: 'best',
@@ -917,7 +917,7 @@ export default {
           why: 'Zie je aankomen dat je buiten de afgesproken marge komt, dan meld je dat meteen, zodat de stuurgroep nog kan kiezen. Zelf de planning aanpassen mag niet. Overwerk is een optie om voor te leggen, geen vervanging van de melding.',
         },
         {
-          q: 'Een wijzigingsverzoek geeft 9 weken extra werk op het kritieke pad. De projectbuffer is 4 weken. De stuurgroep zegt ja en verder verschuift niets. Hoeveel schuift de einddatum op?',
+          q: 'Een wijzigingsverzoek geeft 9 weken extra werk op het kritieke pad. De stuurgroep zegt ja en laat je daarvoor de hele projectbuffer van 4 weken gebruiken. Hoeveel schuift de einddatum op?',
           options: [
             '4 weken',
             '5 weken',
@@ -991,7 +991,7 @@ export default {
             'De komende weken zijn werkpakketten met eigenaar en schatting',
             'De taken tot het eind staan op dag één vast',
             'Verder weg staan grove blokken met doel, omvang en budget',
-            'De stuurgroep krijgt een einddatum aan het eind',
+            'De stuurgroep krijgt een einddatum als het werk klaar is',
             'Aan het begin van een nieuwe fase werk je die uit',
           ],
           answers: [
@@ -1926,7 +1926,7 @@ export default {
       said: 'Wat je hoort in projecten: “Zet er gewoon twee man extra op, dan zijn we zo klaar.”',
       recall: [
         {
-          q: 'Je voorbereiding duurt 20 weken, maar over 17 weken begint de zomerstop. Je kunt taken deels tegelijk doen (fast-tracking) of extra mensen en geld inzetten (crashing). Welke maatregel is fast-tracking?',
+          q: 'Je bouwt een nieuwe productielijn. De voorbereiding duurt 20 weken, maar over 17 weken begint de zomerstop. Je kunt taken deels tegelijk doen (fast-tracking) of extra mensen en geld inzetten (crashing). Welke maatregel is fast-tracking?',
           options: [
             'De transportband bestellen vóór de laatste tekeningrevisie',
             'Een extra trainer inzetten bij de operators van de nieuwe lijn',
@@ -2009,7 +2009,7 @@ export default {
               'Crashing',
             ],
             [
-              'De band bestellen voordat de tekening definitief is',
+              'De transportband bestellen voordat de tekening definitief is',
               'Fast-tracking',
             ],
             [
@@ -2507,7 +2507,7 @@ export default {
           why: 'Bottom-up mist vaak het wachten tussen pakketten, en iedereen schat het beste geval. Daarom leg je er een tweede methode naast, zoals analoog, en bespreek je het verschil.',
         },
         {
-          q: 'Een ervaren collega schat een ombouw op 10 weken. Je vindt acht vergelijkbare, afgeronde ombouwen: die liepen gemiddeld 40% uit. Je wilt naar die eerdere projecten kijken. Wat doe je?',
+          q: 'Een ervaren collega schat een ombouw op 10 weken. Je vindt acht vergelijkbare, afgeronde ombouwen: die liepen gemiddeld 40% uit. Wat doe je?',
           options: [
             'Je vraagt hem om een driepuntsschatting en neemt het PERT-gemiddelde',
             'Je laat hem zijn eigen plan stap voor stap opnieuw uitwerken en toelichten',
@@ -2535,7 +2535,7 @@ export default {
             'Iedereen stopt stilletjes reserve in zijn eigen pakket',
             'De schatting is te grof omdat hij snel klaar is',
             'Het wachten tussen pakketten wordt vergeten',
-            'Pakketten zonder eigenaar worden niet geschat',
+            'De schatting leunt op één eerder, vergelijkbaar project',
             'Iedereen schat het beste geval',
           ],
           answers: [
@@ -2997,7 +2997,7 @@ export default {
       said: 'Wat je hoort in projecten: “We hebben overal een beetje marge ingebouwd, dus het komt wel goed.”',
       recall: [
         {
-          q: 'Vier taken stonden gepland op 50 weken, omdat iedereen marge inbouwde. Zonder marge zijn het 34 weken. Je zet de helft van de weggehaalde tijd als één buffer achteraan. Hoeveel weken plan je dan in totaal?',
+          q: 'Vier taken na elkaar stonden gepland op 50 weken, omdat iedereen marge inbouwde. Zonder marge zijn het 34 weken. Je zet de helft van de weggehaalde tijd als één buffer achteraan. Hoeveel weken plan je dan in totaal?',
           options: [
             '8 weken',
             '34 weken',
@@ -3272,10 +3272,10 @@ export default {
           options: [
             'Je zet het letterlijk in de lijst, want een risicolijst moet eerlijk zijn',
             'Je laat het weg uit de lijst en let er zelf op',
-            'Je zet het als thema in de lijst en bespreekt het echte punt één op één',
+            'Je zet het neutraal in de lijst en bespreekt het echte punt één op één',
             'Je vertelt het de sponsor, zodat hij de plantmanager zelf overtuigt',
           ],
-          answer: 'Je zet het als thema in de lijst en bespreekt het echte punt één op één',
+          answer: 'Je zet het neutraal in de lijst en bespreekt het echte punt één op één',
           why: 'Formuleer het als thema (“sponsorschap en zichtbare steun”) en bespreek het echte punt één op één met wie er iets aan kan doen. Letterlijk opschrijven kost je zijn steun; weglaten maakt het risico onzichtbaar. De sponsor laten overtuigen kan deel zijn van dat gesprek, maar dan staat het risico nergens.',
         },
         {

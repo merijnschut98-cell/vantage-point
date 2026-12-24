@@ -148,14 +148,14 @@ export default {
         },
         {
           kind: 'best',
-          q: 'You build the breakdown with your team instead of alone. What is the best reason?',
+          q: 'You break the work of your project into packages with your team rather than alone. What is the best reason?',
           options: [
             'The breakdown is finished sooner, because the team writes out the packages',
             'The team estimates the hours itself, so the estimates become more realistic',
             'The sponsor no longer has to approve the deliverables afterwards',
-            'People feel bound to it and see work that you forgot',
+            'People feel committed to it and spot work that you would have forgotten',
           ],
-          answer: 'People feel bound to it and see work that you forgot',
+          answer: 'People feel committed to it and spot work that you would have forgotten',
           close: 'The team estimates the hours itself, so the estimates become more realistic',
           why: 'Commitment and completeness: people carry out what they helped break down, and they spot packages such as data access or training the night shift. More realistic estimates is also true, but it belongs to estimating itself; it would be the best reason if the breakdown already existed and you asked the team for hours.',
         },
@@ -265,7 +265,7 @@ export default {
       title: 'Fixing the scope: what’s in and what’s out',
       pre: [
         {
-          q: 'Your project must shorten the lead time of the CNC department. Which line on the scope page is well written?',
+          q: 'On one page you set the limits of your project. It must shorten the lead time of the CNC department. Which line on that page is well written?',
           options: [
             '“Goal: improve the department’s lead time considerably”',
             '“Out of scope: the paint line, the warehouse and new machines”',
@@ -419,7 +419,7 @@ export default {
         {
           q: 'The planner says: “The data from the production system is reliable from January, I am counting on that.” Nobody has checked it. How do you put this on the one page that sets the limits of your project?',
           options: [
-            'As a result the project delivers, with an owner in the tree of work',
+            'Put it down as a result the project delivers, with an owner in the tree of work',
             'Write it down as a constraint, because data quality can’t be changed by the project',
             'Write it down as an acceptance criterion, so the sponsor signs for it',
             'Write it down as an assumption and put the important ones on the risk register',
@@ -434,7 +434,7 @@ export default {
             'The budget the board has released',
             'The data is correct from January',
             'The summer shutdown of the factory',
-            'The shift leaders have 4 hours a week',
+            'The shift leaders will free up 4 hours a week',
             'The supplier delivers on time',
           ],
           answers: [
@@ -452,7 +452,7 @@ export default {
               'Out of scope',
             ],
             [
-              'The planner has one day a week',
+              'The planner will free up one day a week',
               'Assumption',
             ],
             [
@@ -668,7 +668,7 @@ export default {
             'As a product from outside, with an owner there and a latest date',
           ],
           answer: 'As a product from outside, with an owner there and a latest date',
-          why: 'Your team does not make it, so you put it down as an external product, with who delivers it there and the latest date you need it. As your own work you pretend you control it.',
+          why: 'Your team does not make it, so you put it down as an external product, with who delivers it there and the latest date you need it. List it as your own work and you pretend you control it.',
         },
         {
           kind: 'best',
@@ -917,7 +917,7 @@ export default {
           why: 'When you see that you will go outside the agreed margin, you report it at once, so the steering group can still choose. You may not adjust the schedule yourself. Overtime is an option to put to them, not a replacement for the report.',
         },
         {
-          q: 'A change request adds 9 weeks of work on the critical path. The project buffer is 4 weeks. The steering group says yes and nothing else moves. How far does the end date move?',
+          q: 'A change request adds 9 weeks of work on the critical path. The steering group says yes and lets you use the whole project buffer of 4 weeks for it. How far does the end date move?',
           options: [
             '4 weeks',
             '5 weeks',
@@ -991,7 +991,7 @@ export default {
             'The coming weeks are work packages with an owner and an estimate',
             'The tasks up to the end are fixed on day one',
             'Far ahead there are rough blocks with goal, size and budget',
-            'The steering group gets an end date at the end',
+            'The steering group gets an end date when the work is finished',
             'At the start of a new phase you work it out',
           ],
           answers: [
@@ -1926,7 +1926,7 @@ export default {
       said: 'What you hear in projects: “Just put two more people on it and we’ll be done in no time.”',
       recall: [
         {
-          q: 'Your preparation takes 20 weeks, but the summer shutdown starts in 17. You can do tasks partly at the same time (fast-tracking) or add people and money (crashing). Which measure is fast-tracking?',
+          q: 'You are setting up a new production line. The preparation takes 20 weeks, but the summer shutdown starts in 17. You can do tasks partly at the same time (fast-tracking) or add people and money (crashing). Which measure is fast-tracking?',
           options: [
             'Ordering the conveyor before the last drawing revision',
             'Adding an extra trainer for the operators of the new line',
@@ -2507,7 +2507,7 @@ export default {
           why: 'Bottom-up often misses the waiting between packages, and everyone estimates the best case. That’s why you put a second method next to it, such as analogous, and discuss the difference.',
         },
         {
-          q: 'An experienced colleague estimates a changeover project at 10 weeks. You find eight comparable, finished ones: they overran by 40% on average. You want to look at those earlier projects. What do you do?',
+          q: 'An experienced colleague estimates a changeover project at 10 weeks. You find eight comparable, finished ones: they overran by 40% on average. What do you do?',
           options: [
             'Ask them for a three-point estimate and take the PERT average',
             'Have them work out their own plan step by step again and explain it',
@@ -2535,7 +2535,7 @@ export default {
             'Everyone quietly puts reserve into their own package',
             'The estimate is too rough because it is done quickly',
             'The waiting between packages is forgotten',
-            'Packages without an owner are not estimated',
+            'The estimate leans on one earlier, similar project',
             'Everyone estimates the best case',
           ],
           answers: [
@@ -2997,7 +2997,7 @@ export default {
       said: 'What you hear in projects: “We’ve built in a bit of margin everywhere, so it’ll be fine.”',
       recall: [
         {
-          q: 'Four tasks were planned at 50 weeks, because everyone built in margin. Without margin they take 34 weeks. You put half of the time removed as one buffer at the end. How many weeks do you plan in total?',
+          q: 'Four tasks in a row were planned at 50 weeks, because everyone built in margin. Without margin they take 34 weeks. You put half of the time removed as one buffer at the end. How many weeks do you plan in total?',
           options: [
             '8 weeks',
             '34 weeks',
@@ -3272,10 +3272,10 @@ export default {
           options: [
             'You write it literally in the register, because a register must be honest',
             'You leave it out of the register and watch it yourself',
-            'You list it as a theme and discuss the real point one-on-one',
+            'You word it neutrally in the register and discuss the real point one-on-one',
             'You tell the sponsor, so they convince the plant manager themselves',
           ],
-          answer: 'You list it as a theme and discuss the real point one-on-one',
+          answer: 'You word it neutrally in the register and discuss the real point one-on-one',
           why: 'Word it as a theme (“sponsorship and visible support”) and discuss the real point one-on-one with whoever can act. Writing it literally costs you their support; leaving it out makes the risk invisible. Having the sponsor persuade them can be part of that conversation, but then the risk is recorded nowhere.',
         },
         {
