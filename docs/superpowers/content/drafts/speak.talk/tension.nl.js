@@ -38,7 +38,7 @@ export default {
             '“Ja, en” heeft twee helften. Met “ja” neem je haar idee serieus. Met “en” komt er iets van jou bij: een eerste stap, een persoon, een voorbeeld.\n\n“Ja, en de nachtploeg mag beginnen, die proeft toch al alles.”\n\nDat toevoegen heet aanvullen. Alleen “ja, leuk” is te weinig: dan moet zij het weer alleen dragen. Eén ding erbij is genoeg. Vijf dingen, en het is jouw plan geworden.',
           ],
           why: [
-            '“Ja, en” komt uit het improvisatietheater. Wie het eerst zei, is niet duidelijk. Volgens de auteur Jeffery Sweet vat het een uitgangspunt van theaterdocent Viola Spolin samen: ontken nooit de werkelijkheid van de ander.',
+            '“Ja, en” komt uit het improvisatietheater. Wie het eerst zei, is niet duidelijk. Volgens de auteur Jeffrey Sweet vat het een uitgangspunt van theaterdocent Viola Spolin samen: ontken nooit de werkelijkheid van de ander.',
           ],
           example: {
             kind: 'worked',
@@ -48,7 +48,7 @@ export default {
         },
         {
           id: 'mean',
-          title: 'Ernstig nemen is geen toezegging',
+          title: 'Serieus nemen is geen toezegging',
           teach: [
             '“Ja, en” betekent: ik neem je idee serieus. Het betekent niet: ik ben het ermee eens, of: we gaan het doen.\n\nMerk je dat Corrie al aan het bestellen slaat, zeg het dan: “Ik denk graag mee. Of het kan, weet ik nog niet.”\n\nHeb je echt een bezwaar, verstop het dan niet achter een “en”. En kan het idee iemand pijn doen, dan zeg je dat direct, zonder “ja” ervoor.',
           ],
@@ -139,23 +139,23 @@ export default {
           options: [
             '“Ja, en zeg er vooral bij dat ze zelf mogen kiezen.”',
             '“Ho, ik zei ja om je enthousiasme, niet om het plan.”',
-            '“Ik denk graag mee. Of het doorgaat, beslis ik niet.”',
+            '“Wacht nog even. Ik denk graag mee, maar de chef beslist.”',
             '“Vertel het maar, dan zien we later wel of het lukt.”',
           ],
-          answer: '“Ik denk graag mee. Of het doorgaat, beslis ik niet.”',
+          answer: '“Wacht nog even. Ik denk graag mee, maar de chef beslist.”',
           why: 'Je houdt je interesse vast en zegt eerlijk wat je niet kunt geven. Met “ik zei ja om je enthousiasme” neem je haar idee alsnog terug. Laten lopen lijkt aardig, tot de ploeg erop rekent.',
         },
         {
-          q: 'In de oefenronde zegt de stem iets wat je onzin vindt, en je hebt vijftien seconden. Wat doe je?',
-          hint: 'Wat oefen je hier: oordelen of iets anders?',
+          q: 'Een collega wil het weekoverleg voortaan staand op de trap houden, want dan duurt het minder lang. Welke zin is hier een goede “ja, en”?',
+          hint: 'Van wie is het idee na elke zin?',
           options: [
-            'Je zegt eerlijk dat je het onzin vindt en legt uit waarom',
-            'Je begint met “ja, en” en voegt één stap of voorbeeld toe',
-            'Je bedenkt eerst een beter idee en zet dat ervoor in de plaats',
-            'Je herhaalt het idee met “ja, en dat lijkt me heel leuk”',
+            '“Ja, en dat lijkt me echt een heel leuk idee.”',
+            '“Ja, en wie aan het woord is, staat een tree hoger.”',
+            '“Ja, en dan houden we het op dinsdag, buiten, met koffie.”',
+            '“Ja, en wie neemt er dan intussen de telefoon op?”',
           ],
-          answer: 'Je begint met “ja, en” en voegt één stap of voorbeeld toe',
-          why: 'In de ronde oefen je het aanvullen, niet je oordeel. Een eigen beter idee vervangt het andere. “Lijkt me leuk” klinkt positief, maar er komt niets bij.',
+          answer: '“Ja, en wie aan het woord is, staat een tree hoger.”',
+          why: 'Die tree is één ding erbij, en het blijft zijn trap. Dinsdag, buiten, koffie: dan is het jouw plan geworden. “Heel leuk” voegt niets toe, en de telefoon is een rem met “ja, en” ervoor.',
         },
         {
           q: 'Een monteur wil de afscherming van de vulmachine weghalen, dan gaat schoonmaken sneller. Iemand kan dan met zijn hand in de machine komen. Wat zeg je?',
@@ -303,7 +303,7 @@ export default {
           ask: ['r5', 'c0', 'c1'],
         },
       ],
-      said: 'Wat een beheerder kan zeggen na een goed gesprek: “Als jij die telefoons regelt, weet ik nog wel iets.”',
+      said: 'Wat een beheerder kan zeggen na een goed gesprek: “Als jij die telefoons regelt, heb ik er nog een.”',
       recall: [
         {
           q: 'Een receptionist zegt: “Geef elke gast een plattegrond op papier, dan bellen ze niet meer waar de winkel is.” Wat is het bruikbare deel?',
@@ -319,16 +319,16 @@ export default {
         },
         {
           q: 'Een schoonmaker wil de douches op een ander uur poetsen, om de drukte te mijden. Welke toevoeging hangt aan haar doel?',
-          hint: 'Wat wil ze niet meer meemaken?',
+          hint: 'Wat verandert er na elke zin voor haar?',
           options: [
-            '“Ja, en dan krijgen de douches ook meteen nieuwe haakjes.”',
-            '“Ja, en we tellen een week wanneer het er het drukst is.”',
-            '“Ja, en ze kunnen ook nog een keer geschilderd worden.”',
-            '“Ja, en ik vraag of de poetskar een nieuwe kleur krijgt.”',
+            '“Ja, en dan nemen we meteen de wc’s mee in dezelfde ronde.”',
+            '“Ja, en we schrijven een week op wanneer er niemand staat.”',
+            '“Ja, en dan proberen we ook een ander schoonmaakmiddel uit.”',
+            '“Ja, en ik hang een bordje op dat de douches schoon zijn.”',
           ],
-          answer: '“Ja, en we tellen een week wanneer het er het drukst is.”',
-          why: 'Met een week tellen kan ze haar uur kiezen. Haakjes, verf en een kar zijn niet verkeerd, maar ze doen niets aan de drukte. Dan praat je beleefd langs haar heen.',
+          answer: '“Ja, en we schrijven een week op wanneer er niemand staat.”',
           lintOk: 'een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les',
+          why: 'Na die week kan ze haar uur kiezen. De wc’s, het middel en het bordje zijn nuttig genoeg, maar ze staat nog steeds tussen de gasten te poetsen. Dan praat je beleefd langs haar heen.',
         },
         {
           q: 'Je hebt het bruikbare deel genoemd en aangevuld. Nu zie je een probleem: de slagboomcode werkt niet als de stroom uitvalt. Welke zin maakt er iets van dat jullie samen oplossen?',
@@ -347,12 +347,12 @@ export default {
           hint: 'Wat kan hij doen met elk van deze antwoorden?',
           options: [
             '“Mooi idee, ik leg het boven neer en dan zien we wel.”',
-            '“Kan niet, de gemeente wil geen open vuur. Jammer.”',
-            '“Vuur mag deze zomer niet van de gemeente. Wat zocht je ermee?”',
+            '“Kan niet, de gemeente wil op de camping geen open vuur. Jammer.”',
+            '“Vuur mag deze zomer niet van de gemeente. Wat had je voor ogen?”',
             '“We noemen het een barbecueplek, dan mag het vast wel.”',
           ],
-          answer: '“Vuur mag deze zomer niet van de gemeente. Wat zocht je ermee?”',
-          why: 'Hij weet waarom, en zijn wens blijft op tafel. “Ik leg het boven neer” laat hem wachten op iets wat niet komt. Een andere naam maakt het vuur niet minder open.',
+          answer: '“Vuur mag deze zomer niet van de gemeente. Wat had je voor ogen?”',
+          why: 'Hij weet waarom, en zijn wens blijft op tafel. “Kan niet, jammer” is eerlijk, maar daar houdt het gesprek op. “Ik leg het boven neer” laat hem wachten op iets wat niet komt, en een andere naam maakt het vuur niet minder open.',
         },
         {
           q: 'Iemand wil een gaskachel in de tent van de kampwinkel zetten voor de kou. Dat kan koolmonoxide geven en mensen ziek maken. Wat doe je eerst?',
@@ -455,7 +455,7 @@ export default {
           id: 'name',
           title: 'Geef terug wat je hoort',
           teach: [
-            'Zeg in gewone woorden wat je van allebei hoort, ook wat het met ze doet: dat is het gevoel teruggeven. “Erik, jij voelt je overvallen, zo te horen. Saskia, jij wilt weten waar je aan toe bent. Klopt dat?”\n\nHerhaal de scherpe woorden niet. “Volgeboekt” en “nooit op tijd” laat je liggen, anders klinken ze nu ook uit jouw mond.',
+            'Zeg in gewone woorden wat je van allebei hoort, ook wat het met ze doet: dat is het gevoel teruggeven. “Erik, jij voelt je overvallen, zo te horen. Saskia, jij wilt weten waar je aan toe bent. Klopt dat?”\n\nHerhaal de scherpe woorden niet. Zegt Erik “achterbaks”, dan laat je dat woord liggen. Anders klinkt het nu ook uit jouw mond.',
           ],
           why: [
             'Hetzelfde als bij een vraag met een aanname: noem het ding, niet het geladen woord. En één kant teruggeven en de andere vergeten is partij kiezen.',
@@ -558,7 +558,7 @@ export default {
           why: 'Deze twee houden haar punt en haar gevoel vast en laten de beschuldiging liggen. “Inpikt” zet jouw stem onder haar verwijt. Ontkennen kiest partij.',
         },
         {
-          q: 'Een inkoper en een verkoper ruziën over een levertijd die je aan de klant beloofde. Welke zin zoekt het gezamenlijk belang, zonder het te verzinnen?',
+          q: 'Een inkoper en een verkoper ruziën over een levertijd die aan de klant is beloofd. Welke zin zoekt het gezamenlijk belang, zonder het te verzinnen?',
           hint: 'Kun je bij de zin nee zeggen, en heeft de zin inhoud?',
           options: [
             '“Jullie willen allebei dat de klant niet voor niets wacht. Toch?”',
@@ -576,9 +576,9 @@ export default {
             '“Zo gaat het niet, we houden ermee op en zien elkaar wel.”',
             '“Laten we even koffie halen, dan kijken we daarna wel.”',
             '“We gaan nog vijf minuten door, dan beslis ik het zelf.”',
-            '“Tien minuten pauze. Om elf uur verder, neem je dagen mee.”',
+            '“Tien minuten pauze. Om elf uur verder, met je lijstje dagen.”',
           ],
-          answer: '“Tien minuten pauze. Om elf uur verder, neem je dagen mee.”',
+          answer: '“Tien minuten pauze. Om elf uur verder, met je lijstje dagen.”',
           why: 'De tijd en de opdracht staan erin. Koffie zonder afspraak loopt vaak uit op niets. Met “we zien elkaar wel” hoeft niemand iets mee te nemen.',
         },
         {
@@ -599,13 +599,13 @@ export default {
           hint: 'Heeft Ruben iets opgelost, of is hij gestopt?',
           options: [
             '“Mooi, dat lost het op. Dan maakt Iris het rooster voortaan.”',
-            '“Ruben, zo klinkt het niet als ja. Wat moet er voor jou in?”',
+            '“Ruben, dat klinkt niet als een ja. Wat moet er voor jou in staan?”',
             '“We stoppen hier even. Om twee uur verder, ieder met zijn wensen.”',
-            '“Kom op Ruben, niet zo, dat maakt het voor ons erger.”',
+            '“Kom op Ruben, nog vijf minuten, dan zijn we eruit.”',
           ],
-          answer: '“Ruben, zo klinkt het niet als ja. Wat moet er voor jou in?”',
+          answer: '“Ruben, dat klinkt niet als een ja. Wat moet er voor jou in staan?”',
           close: '“We stoppen hier even. Om twee uur verder, ieder met zijn wensen.”',
-          why: 'Hij haakt af met zijn zorg nog open, dus eerst zijn behoefte. Schorsen is goed als het daarna weer rondgaat. “Mooi” neemt opgeven als akkoord.',
+          why: 'Hij haakt af met zijn zorg nog open, dus vraag eerst wat hij nodig heeft. Schorsen is goed als het daarna weer rondgaat. “Mooi” neemt opgeven als akkoord, en na “nog vijf minuten” weet je nog steeds niet wat hem dwarszit.',
         },
       ],
       practice: [
@@ -637,7 +637,7 @@ export default {
       situation: {
         scene: 'Een overleg op een uitgeverij. Twee afdelingshoofden willen allebei de enige grote printer op dinsdag. Zij zegt: “Ik heb dit nu drie keer gezegd!” Hij zegt: “En ik luister nu al drie keer.”',
         ask: 'Wat zeg je, als voorzitter?',
-        model: '“We doen het even rustiger. Jij hebt het drie keer gezegd en wilt horen dat het aankomt. Jij hebt drie keer geluisterd en zoekt een weg. Klopt dat?”',
+        model: '“Jij hebt het drie keer gezegd en wilt merken dat het aankomt. En jij luistert al drie keer en bent het wachten zat, zo te horen. Klopt dat?”',
         rubric: [
           'Je praatte niet harder dan zij',
           'Je gaf van allebei iets terug, zonder scherpe woorden',
@@ -656,17 +656,17 @@ export default {
       title: 'De groep terugbrengen',
       pre: [
         {
-          q: 'Een overleg over verhuiskisten gaat al tien minuten over de koffieautomaat. Jij leidt het. Wat doe je, zonder dat iemand zich afgekapt voelt?',
-          hint: 'Wat heeft hij nodig om de automaat los te laten?',
+          q: 'Een overleg over verhuiskisten gaat al tien minuten over de nieuwe werkkleding. Jij leidt het. Wat doe je, zonder dat iemand zich afgekapt voelt?',
+          hint: 'Wat heeft hij nodig om de kleding los te laten?',
           options: [
             'Je zegt dat dit niet op de agenda staat en gaat verder',
-            'Je zegt wat telt, waar het heen gaat en de vraag nu',
+            'Je erkent het punt, zegt wie het oppakt en stelt de vraag van nu',
             'Je laat het uitrazen, dan is het vanzelf een keer klaar',
-            'Je belooft dat je de automaat zelf vandaag nog regelt',
+            'Je belooft dat je de nieuwe kleding zelf vandaag nog voor ze regelt',
           ],
-          answer: 'Je zegt wat telt, waar het heen gaat en de vraag nu',
-          why: 'Wie weet dat zijn punt niet verdwijnt, kan het loslaten. In deze les leer je ook eerst wegen of het zijspoor misschien het echte onderwerp is.',
+          answer: 'Je erkent het punt, zegt wie het oppakt en stelt de vraag van nu',
           lintOk: 'een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les',
+          why: 'Wie weet dat zijn punt niet verdwijnt, kan het loslaten. In deze les leer je ook eerst wegen of het zijspoor misschien het echte onderwerp is.',
         },
       ],
       parts: [
@@ -688,7 +688,7 @@ export default {
             'Is het een zijspoor, onderbreek dan zo: eerst zijn naam, wacht op een ademhaling, en praat niet harder.\n\nErken daarna het punt zelf, niet in het algemeen: “Jeroen, die rolpoort die hapert, dat kost je elke dag tijd.” Niet “goed punt, maar”.\n\nIn “Je zin afmaken” nam je het woord terug. Hier geef je iemand eerst krediet voor wat hij zei, dan pas de grens.',
           ],
           why: [
-            'Een erkenning met zijn eigen woorden kost je vijf tellen. Een algemene “goed punt” hoort hij als: nu kap ik je af.',
+            'Een erkenning met zijn eigen woorden kost je vijf tellen. Een algemeen “goed punt” hoort hij als: nu kap ik je af.',
           ],
           ask: ['r1'],
         },
@@ -707,10 +707,10 @@ export default {
           id: 'question',
           title: 'Noem de vraag van nu',
           teach: [
-            'Sluit af met de vraag waar het om ging, in één zin: “De vraag nu: welk rek krijgt de grootste kist?” Stel hem aan iemand, dan is er direct een beurt.\n\nZonder die zin blijft er stilte, en de eerste die daarin praat, pakt de automaat weer op.',
+            'Sluit af met de vraag waar het om ging, in één zin: “De vraag nu: welk rek krijgt de grootste kist?” Stel hem aan iemand, dan is er direct een beurt.\n\nZonder die zin blijft er stilte, en de eerste die daarin praat, begint weer over de rolpoort.',
           ],
           why: [
-            '“Laten we verder gaan” zegt niet waarheen. De vraag zelf geeft het gesprek een plek om te landen.',
+            '“Laten we verder gaan” zegt niet waarheen. Uit de vraag zelf hoort iedereen waar het antwoord over moet gaan.',
           ],
           example: {
             kind: 'faded',
@@ -724,7 +724,7 @@ export default {
           id: 'round',
           title: 'Een ronde: in de kleedkamer',
           teach: [
-            'Nu een ronde Echte situaties, met je aanvoerdersband om. Iemand moet het gesprek terugbrengen.\n\nDe opdracht vraagt één zin. Zet er alle drie in: wat eraan telt, waar het naartoe gaat met wie en wanneer, en waar het nu wel over moet. Kies zelf die naam, dag en vraag. Zeg de zin staand en rustig.',
+            'Nu een ronde Echte situaties, met je aanvoerdersband om. Iemand moet het gesprek terugbrengen.\n\nDe opdracht vraagt één zin. Zet er alle drie in, met een paar woorden per stap: wat eraan telt, op welke dag het terugkomt, en waar het nu over gaat. Wie het oppakt, mag er in een korte zin achteraan. Kies zelf die dag en die vraag. Zeg het staand en rustig.',
           ],
           why: [
             'Eén zin dwingt je te kiezen. Een alinea over waarom het nu niet kan, is zelf weer een zijspoor.',
@@ -750,7 +750,7 @@ export default {
             ],
             seconds: 60,
             measure: ['pauses', 'pace'],
-            check: ['coreFirst', 'calmPace'],
+            check: ['gaveBack', 'calmPace'],
             compare: 'none',
           },
           ask: ['r5', 'c0', 'c1'],
@@ -763,27 +763,27 @@ export default {
           hint: 'Wat gebeurt er als dit tot vrijdag wacht?',
           options: [
             'Je erkent het, parkeert het tot vrijdag en gaat door',
-            'Je legt de zaalteksten stil en handelt het lek eerst af',
+            'Je legt de zaalteksten stil en regelt eerst het lek',
             'Je zegt dat het een ander overleg is en houdt de agenda',
             'Je vraagt hoe lang het lek er al is en gaat dan verder',
           ],
-          answer: 'Je legt de zaalteksten stil en handelt het lek eerst af',
-          why: 'Dit is geen zijspoor: het kan de collectie beschadigen en kan niet wachten. Parkeren is prima voor de koffie, niet voor water boven een schilderij.',
+          answer: 'Je legt de zaalteksten stil en regelt eerst het lek',
+          why: 'Dit is geen zijspoor: het kan de collectie beschadigen en kan niet wachten. Parkeren is prima voor een klemmende deur, niet voor water boven een schilderij.',
         },
         {
-          q: 'Jeroen praat vijf minuten over de haperende rolpoort, terwijl jullie over de agenda van de zomer gaan. Welke zinnen erkennen het punt zelf? Kies alle juiste antwoorden.',
+          q: 'Een collega praat vijf minuten over de bordjes in de gang die steeds loslaten, terwijl jullie de zomer plannen. Welke zinnen erkennen het punt zelf? Kies alle juiste antwoorden.',
           kind: 'all',
-          hint: 'In welke zinnen zit iets wat hij herkent als zijn verhaal?',
+          hint: 'In welke zinnen herkent hij zijn eigen verhaal?',
           options: [
-            '“Jeroen, ik hoor je, maar we moeten door met de zomer.”',
-            '“Jeroen, die poort die hapert kost je elke dag tijd.”',
-            '“Jeroen, iedereen heeft wel eens zo’n klacht.”',
-            '“Dus je staat bij die poort steeds te wachten, Jeroen.”',
-            '“Zo, Jeroen, dat was weer een heel verhaal.”',
+            '“Ik hoor je, maar we moeten nu echt door met de zomer.”',
+            '“Jij plakt die bordjes dus elke week opnieuw vast.”',
+            '“Iedereen heeft hier wel eens zo’n klacht over iets.”',
+            '“Vervelend, een bordje dat er de volgende dag weer ligt.”',
+            '“Zo, dat was weer een heel verhaal over die bordjes.”',
           ],
           answers: [
-            '“Jeroen, die poort die hapert kost je elke dag tijd.”',
-            '“Dus je staat bij die poort steeds te wachten, Jeroen.”',
+            '“Jij plakt die bordjes dus elke week opnieuw vast.”',
+            '“Vervelend, een bordje dat er de volgende dag weer ligt.”',
           ],
           why: 'Zijn eigen verhaal komt terug en de ernst klopt. Na “ik hoor je, maar” onthoudt hij de maar. De andere twee maken het klein.',
         },
@@ -814,7 +814,7 @@ export default {
         },
         {
           q: 'Het overleg gaat over de voorraadtelling en een collega is bij het kerstpakket beland. Welke ene zin brengt jullie terug zonder dat er iets ontbreekt?',
-          hint: 'Leg elke zin naast de drie stappen. Welke mist er nergens een?',
+          hint: 'Leg elke zin naast de drie stappen. Wat mist er?',
           options: [
             '“Dat pakket leeft, ik vraag het vrijdag na. Nu: wie telt hal twee?”',
             '“Dat pakket leeft echt, zeg. Maar nu even: wie telt hal twee?”',
@@ -825,13 +825,13 @@ export default {
           why: 'Hij hoort dat het telt, wanneer jij het navraagt en waar het nu over gaat. Zonder dag is het punt kwijt, zonder erkenning voelt hij zich afgekapt, en “we gaan door” geeft niemand de beurt.',
         },
         {
-          q: 'Je hebt de kapotte verwarming in de loods geparkeerd. Jeroen begint weer: “Maar die doet het al twee weken niet.” Wat is de beste reactie?',
+          q: 'Jullie overleg gaat over de sleutels. De kapotte printer heb je net geparkeerd: die bespreek je donderdag met facilitair. Jeroen begint weer: “Maar hij doet het al twee weken niet.” Wat is de beste reactie?',
           kind: 'best',
           hint: 'Wat is er nieuw in zijn tweede zin?',
           options: [
             '“Jeroen, die had ik toch al geparkeerd? We gaan verder.”',
             '“Twee weken? Dat meld ik er donderdag bij. Nu de sleutels.”',
-            '“Twee weken is lang. Laten we eerst de verwarming regelen.”',
+            '“Twee weken is lang. Laten we eerst de printer regelen.”',
             '“Vertel dan je hele verhaal maar, we hebben de tijd.”',
           ],
           answer: '“Twee weken? Dat meld ik er donderdag bij. Nu de sleutels.”',
@@ -856,17 +856,17 @@ export default {
           q: 'Aan tafel bij je ouders gaat het al een kwartier over ananas op pizza, terwijl de pizza besteld moet worden. Welke zin brengt jullie terug?',
           hint: 'Welke zin houdt iedereen vriendelijk en komt bij de bestelling?',
           options: [
-            '“Ananas, groot onderwerp. Dessert zondag, nu: wat bestel ik?”',
+            '“Ananas, groot onderwerp. Zondag verder. Nu: wat bestel ik?”',
             '“Jullie kletsen maar door, ik bestel wel gewoon iets.”',
             '“Kunnen we alsjeblieft ooit over iets anders praten?”',
             '“Laten we er een keer goed over stemmen, met z’n allen.”',
           ],
-          answer: '“Ananas, groot onderwerp. Dessert zondag, nu: wat bestel ik?”',
-          why: 'Erkennen, parkeren op zondag, en de vraag van nu. Ananas op pizza wordt dan een dessertkwestie, en dat is misschien de enige echte oplossing.',
+          answer: '“Ananas, groot onderwerp. Zondag verder. Nu: wat bestel ik?”',
+          why: 'Erkennen, parkeren tot zondag, en de vraag van nu. Zondag heeft iedereen zijn argumenten klaar, en jij vanavond gewoon pizza.',
         },
       ],
       situation: {
-        scene: 'Het museumdepot. De vraag is wie de sleutel van de nieuwe kast krijgt. Een collega begint over de vakantieplanning, en zij blijft doorpraten.',
+        scene: 'Het museumdepot. De vraag is wie de sleutel van de nieuwe kast krijgt. Je collega Lieke begint over de vakantieplanning en blijft doorpraten.',
         ask: 'Wat zeg je?',
         model: '“Lieke, die vakantieweken moeten rond, dat snap ik. Ik zet het woensdag op de lijst van het teamoverleg. Nu: wie krijgt de sleutel?”',
         rubric: [

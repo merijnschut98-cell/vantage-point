@@ -38,7 +38,7 @@ export default {
             '“Yes, and” has two halves. With “yes” you take her idea seriously. With “and” you bring something of your own: a first step, a person, an example.\n\n“Yes, and the night shift can go first, they taste everything anyway.”\n\nThat is adding to it. “Yes, nice” alone is too little: she has to carry it by herself again. One thing is enough. Five things, and it has become your plan.',
           ],
           why: [
-            '“Yes, and” comes from improvised theatre. Who said it first is unclear. Author Jeffery Sweet calls it a summary of a principle of the theatre teacher Viola Spolin: never deny someone’s reality.',
+            '“Yes, and” comes from improvised theatre. Who said it first is unclear. Author Jeffrey Sweet calls it a summary of a principle of the theatre teacher Viola Spolin: never deny someone’s reality.',
           ],
           example: {
             kind: 'worked',
@@ -139,23 +139,23 @@ export default {
           options: [
             '“Yes, and do tell them that they get to choose.”',
             '“Whoa, my yes was for your keenness, not for the plan.”',
-            '“I’m happy to think along. Whether it’s on isn’t my call.”',
+            '“Hold on. I’m happy to think along, but the boss decides.”',
             '“Go ahead and tell them, we’ll see later if it works.”',
           ],
-          answer: '“I’m happy to think along. Whether it’s on isn’t my call.”',
+          answer: '“Hold on. I’m happy to think along, but the boss decides.”',
           why: 'You keep your interest and say honestly what you can’t give. “My yes was for your keenness” takes her idea back after all. Letting it run seems kind, until the shift counts on it.',
         },
         {
-          q: 'In the practice round the voice says something you think is nonsense, and you have fifteen seconds. What do you do?',
-          hint: 'What are you practising here: judging or something else?',
+          q: 'A colleague wants to hold the weekly meeting standing on the stairs from now on, because then it won’t take so long. Which sentence is a good “yes, and” here?',
+          hint: 'Whose idea is it after each sentence?',
           options: [
-            'You say honestly that you think it’s nonsense and explain why',
-            'You start with “yes, and” and add one step or example',
-            'You first think of a better idea and put that in its place',
-            'You repeat the idea with “yes, and that sounds great fun”',
+            '“Yes, and that really sounds like a great idea.”',
+            '“Yes, and whoever is talking stands one step up.”',
+            '“Yes, and we move the meeting to Tuesday, outside, with coffee.”',
+            '“Yes, and who answers the phone in the meantime?”',
           ],
-          answer: 'You start with “yes, and” and add one step or example',
-          why: 'In the round you practise adding, not judging. A better idea of your own replaces theirs. “Sounds great fun” is positive, but nothing gets added.',
+          answer: '“Yes, and whoever is talking stands one step up.”',
+          why: 'That step up is one thing added, and it is still his staircase. Tuesday, outside, coffee: now it has become your plan. “Great idea” adds nothing, and the phone is a brake with “yes, and” in front.',
         },
         {
           q: 'A fitter wants to take the guard off the filling machine, so that cleaning goes faster. Then someone can get a hand in the machine. What do you say?',
@@ -319,16 +319,16 @@ export default {
         },
         {
           q: 'A cleaner wants to clean the showers at a different hour, to avoid the crowds. Which addition is tied to her goal?',
-          hint: 'What does she not want to go through any more?',
+          hint: 'What changes for her after each sentence?',
           options: [
-            '“Yes, and then the showers get new hooks while we’re at it.”',
-            '“Yes, and we count for a week when it is busiest.”',
-            '“Yes, and they could be painted again as well.”',
-            '“Yes, and I’ll ask for the cleaning cart in a new colour.”',
+            '“Yes, and we do the toilets in the same round while we’re at it.”',
+            '“Yes, and for a week we write down when nobody is in there.”',
+            '“Yes, and then we try out a different cleaning product too.”',
+            '“Yes, and I’ll put up a sign that the showers are clean.”',
           ],
-          answer: '“Yes, and we count for a week when it is busiest.”',
-          why: 'With a week of counting she can pick her hour. Hooks, paint and a cart are not wrong, but they do nothing about the crowd. Then you politely talk past her.',
+          answer: '“Yes, and for a week we write down when nobody is in there.”',
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
+          why: 'After that week she can pick her hour. The toilets, the product and the sign are useful enough, but she is still scrubbing among the guests. Then you politely talk past her.',
         },
         {
           q: 'You have named the useful part and added to it. Now you see a problem: the barrier code fails in a power cut. Which sentence makes it something you solve together?',
@@ -348,12 +348,12 @@ export default {
           options: [
             '“Nice idea, I’ll put it to head office and we’ll see.”',
             '“Can’t be done, the council wants no open fire. Shame.”',
-            '“The council bans fires this summer. What were you after?”',
+            '“The council bans fires this summer. What did you have in mind?”',
             '“We’ll call it a barbecue spot, then the ban won’t count.”',
           ],
-          answer: '“The council bans fires this summer. What were you after?”',
-          why: 'He knows why, and his wish stays on the table. “I’ll put it to head office” leaves him waiting for something that won’t come. A new name does not make the fire less open.',
+          answer: '“The council bans fires this summer. What did you have in mind?”',
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
+          why: 'He knows why, and his wish stays on the table. “Can’t be done, shame” is honest, but the talk ends there. “I’ll put it to head office” leaves him waiting for something that won’t come, and a new name does not make the fire less open.',
         },
         {
           q: 'Someone wants to put a gas heater in the camp shop tent against the cold. It can give off carbon monoxide and make people ill. What do you do first?',
@@ -456,7 +456,7 @@ export default {
           id: 'name',
           title: 'Give back what you hear',
           teach: [
-            'Say in ordinary words what you hear from each of them, including what it does to them: that is giving the feeling back. “Erik, you feel caught off guard, by the sound of it. Saskia, you want to know where you stand. Is that right?”\n\nDon’t repeat the sharp words. Leave “booked out” and “never on time” lying, or they come from your mouth too.',
+            'Say in ordinary words what you hear from each of them, including what it does to them: that is giving the feeling back. “Erik, you feel caught off guard, by the sound of it. Saskia, you want to know where you stand. Is that right?”\n\nDon’t repeat the sharp words. If Erik says “sneaky”, leave that word lying. Otherwise it comes from your mouth too.',
           ],
           why: [
             'As with a question that carries an assumption: name the thing, not the loaded word. And giving back one side and forgetting the other is taking sides.',
@@ -560,7 +560,7 @@ export default {
           why: 'These two keep her point and her feeling and leave the accusation lying. “Grabbing” puts your voice behind her blame. Denying it takes a side.',
         },
         {
-          q: 'A buyer and a salesperson quarrel about a delivery date you promised the customer. Which sentence seeks the common interest without making one up?',
+          q: 'A buyer and a salesperson quarrel about a delivery date that the customer was promised. Which sentence seeks the common interest without making one up?',
           hint: 'Can they say no to the sentence, and does it say anything?',
           options: [
             '“You both want the customer not to wait for nothing. Right?”',
@@ -578,9 +578,9 @@ export default {
             '“This isn’t working, we’ll stop here and talk some other time.”',
             '“Let’s get some coffee, and then we’ll see after that.”',
             '“We’ll go on for five more minutes and then I decide.”',
-            '“Ten minutes. Back at eleven, and bring your days with you.”',
+            '“Ten-minute break. Back at eleven, with your list of days.”',
           ],
-          answer: '“Ten minutes. Back at eleven, and bring your days with you.”',
+          answer: '“Ten-minute break. Back at eleven, with your list of days.”',
           why: 'The time and the task are in it. Coffee without an agreement often fizzles out. With “some other time” nobody has to bring anything.',
         },
         {
@@ -603,11 +603,11 @@ export default {
             '“Great, that settles it then. Iris makes the rota from now on.”',
             '“Ruben, that doesn’t sound like a yes. What has to be in it for you?”',
             '“We’ll stop here. Back at two, both with your wishes.”',
-            '“Come on Ruben, don’t be like that, it makes it worse.”',
+            '“Come on Ruben, five more minutes and we’ll be there.”',
           ],
           answer: '“Ruben, that doesn’t sound like a yes. What has to be in it for you?”',
           close: '“We’ll stop here. Back at two, both with your wishes.”',
-          why: 'He is dropping out with his worry still open, so his need comes first. A break is right if it starts going round again. “Great” treats giving up as agreeing.',
+          why: 'He is dropping out with his worry still open, so first ask what he needs. A break is right if it starts going round again. “Great” treats giving up as agreeing, and after “five more minutes” you still don’t know what is bothering him.',
         },
       ],
       practice: [
@@ -639,7 +639,7 @@ export default {
       situation: {
         scene: 'A meeting at a publishing house. Two heads of department both want the only large printer on Tuesdays. She says: “I’ve said this three times now!” He says: “And I’ve listened three times now.”',
         ask: 'What do you say, as chair?',
-        model: '“Let’s take it a bit slower. You’ve said it three times and want to hear that it lands. You’ve listened three times and are looking for a way. Is that right?”',
+        model: '“You’ve said it three times and want to see that it lands. And you’ve been listening three times over and are tired of waiting, by the sound of it. Is that right?”',
         rubric: [
           'You did not talk louder than they did',
           'You gave something back from both, without sharp words',
@@ -658,15 +658,15 @@ export default {
       title: 'Bringing the group back',
       pre: [
         {
-          q: 'A meeting about moving crates has been on the coffee machine for ten minutes. You lead it. What do you do, without anyone feeling cut off?',
-          hint: 'What does he need in order to let the machine go?',
+          q: 'A meeting about moving crates has been on the new work clothes for ten minutes. You lead it. What do you do, without anyone feeling cut off?',
+          hint: 'What does he need in order to let the clothes go?',
           options: [
             'You say it isn’t on the agenda and you carry on',
-            'You say the point counts, where it goes and what the question is',
+            'You honour the point, say who picks it up and ask today’s question',
             'You let it run its course, it will end by itself',
-            'You promise that you will sort the machine out yourself today',
+            'You promise that you will sort the clothes out yourself today',
           ],
-          answer: 'You say the point counts, where it goes and what the question is',
+          answer: 'You honour the point, say who picks it up and ask today’s question',
           why: 'Someone who knows the point won’t vanish can let go of it. This lesson also has you weigh first whether the side track may be the real subject.',
         },
       ],
@@ -708,10 +708,10 @@ export default {
           id: 'question',
           title: 'Name the question at hand',
           teach: [
-            'Close with the question you were on, in one sentence: “The question now: which rack takes the biggest crate?” Put it to someone, so that a turn starts straight away.\n\nWithout that sentence there is silence, and the first to speak in it picks the machine up again.',
+            'Close with the question you were on, in one sentence: “The question now: which rack takes the biggest crate?” Put it to someone, so that a turn starts straight away.\n\nWithout that sentence there is silence, and the first to speak in it is back on the roller door.',
           ],
           why: [
-            '“Let’s move on” doesn’t say where to. The question itself gives the talk a place to land.',
+            '“Let’s move on” doesn’t say where to. From the question itself everyone hears what the answer should be about.',
           ],
           example: {
             kind: 'faded',
@@ -725,7 +725,7 @@ export default {
           id: 'round',
           title: 'A round: in the changing room',
           teach: [
-            'Now a round of Real situations, with your captain’s armband on. Someone has to bring the talk back.\n\nThe task asks for one sentence. Put all three in it: what counts about it, where it goes, with whom and when, and what you are on now. Pick that name, day and question yourself. Say the sentence standing and calmly.',
+            'Now a round of Real situations, with your captain’s armband on. Someone has to bring the talk back.\n\nThe task asks for one sentence. Put all three in it, with a few words for each step: what counts about it, which day it comes back, and what you are on now. Who picks it up can follow in a short sentence. Choose that day and that question yourself. Say it standing and calmly.',
           ],
           why: [
             'One sentence forces you to choose. A paragraph on why it can’t be now is a side track of its own.',
@@ -751,7 +751,7 @@ export default {
             ],
             seconds: 60,
             measure: ['pauses', 'pace'],
-            check: ['coreFirst', 'calmPace'],
+            check: ['gaveBack', 'calmPace'],
             compare: 'none',
           },
           ask: ['r5', 'c0', 'c1'],
@@ -769,22 +769,22 @@ export default {
             'You ask how long the leak has been there and go on',
           ],
           answer: 'You stop the wall texts and deal with the leak first',
-          why: 'This is no side track: it can damage the collection and it can’t wait. Parking is fine for the coffee, not for water above a painting.',
+          why: 'This is no side track: it can damage the collection and it can’t wait. Parking is fine for a door that sticks, not for water above a painting.',
         },
         {
-          q: 'Jeroen talks for five minutes about the sticking roller door, while you are on the summer agenda. Which sentences honour the point itself? Choose all that are right.',
+          q: 'A colleague talks for five minutes about the signs in the corridor that keep coming loose, while you are planning the summer. Which sentences honour the point itself? Choose all that are right.',
           kind: 'all',
-          hint: 'In which sentences is there something he recognises as his story?',
+          hint: 'In which sentences does he recognise his own story?',
           options: [
-            '“Jeroen, I hear you, but we have to get on with summer.”',
-            '“Jeroen, that sticking door costs you time every day.”',
-            '“Jeroen, everyone has a complaint like that now and then.”',
-            '“So you keep standing waiting at that door, Jeroen.”',
-            '“Well, Jeroen, that was quite a story again.”',
+            '“I hear you, but we really have to get on with summer.”',
+            '“So you stick those signs back up every single week.”',
+            '“Everyone here has a complaint like that now and then.”',
+            '“Annoying, a sign that is on the floor again the next day.”',
+            '“Well, that was quite a story about those signs again.”',
           ],
           answers: [
-            '“Jeroen, that sticking door costs you time every day.”',
-            '“So you keep standing waiting at that door, Jeroen.”',
+            '“So you stick those signs back up every single week.”',
+            '“Annoying, a sign that is on the floor again the next day.”',
           ],
           why: 'His own story comes back and the seriousness fits. After “I hear you, but” he remembers the but. The other two shrink it.',
         },
@@ -815,7 +815,7 @@ export default {
         },
         {
           q: 'The meeting is about the stock count and a colleague has landed on the Christmas hamper. Which single sentence brings you back with nothing missing?',
-          hint: 'Lay each sentence beside the three steps. Which one lacks none?',
+          hint: 'Lay each sentence beside the three steps. What is missing?',
           options: [
             '“That hamper matters, I’ll ask on Friday. Now: who counts hall two?”',
             '“That hamper really matters. But for now: who counts hall two?”',
@@ -826,16 +826,16 @@ export default {
           why: 'He hears that it counts, when you will ask and what you are on now. Without a day the point is lost, without credit he feels cut off, and “let’s go on” gives nobody the turn.',
         },
         {
-          q: 'You have parked the broken heating in the storage shed. Jeroen starts again: “But it has been off for two weeks.” What is the best reaction?',
+          q: 'Your meeting is about the keys. You have just parked the broken printer: you will take it up with facilities on Thursday. Jeroen starts again: “But it hasn’t worked for two weeks.” What is the best reaction?',
           kind: 'best',
           hint: 'What is new in his second sentence?',
           options: [
             '“Jeroen, I had already parked that one, hadn’t I? Moving on.”',
-            '“Two weeks, I didn’t know. I’ll add that on Thursday. Now the keys.”',
-            '“Two weeks is long. Let’s sort out the heating first, then the keys.”',
+            '“Two weeks? I’ll add that on Thursday. Now the keys.”',
+            '“Two weeks is long. Let’s sort out the printer first.”',
             '“Tell us your full story then, we have the time.”',
           ],
-          answer: '“Two weeks, I didn’t know. I’ll add that on Thursday. Now the keys.”',
+          answer: '“Two weeks? I’ll add that on Thursday. Now the keys.”',
           close: '“Tell us your full story then, we have the time.”',
           why: 'You take the new fact to Thursday and keep your tone. Letting him talk it out fits if it really gets to him; here there is no need. Turning the meeting round is too much.',
         },
@@ -857,18 +857,18 @@ export default {
           q: 'At your parents’ table the talk has been about pineapple on pizza for fifteen minutes, while the pizza still has to be ordered. Which sentence brings you back?',
           hint: 'Which sentence stays friendly and gets to the order?',
           options: [
-            '“Big subject. Pudding on Sunday. Now: what do I order?”',
+            '“Pineapple, big subject. More on Sunday. Now: what do I order?”',
             '“You just carry on chatting, I’ll order something anyway.”',
             '“Could we please talk about something else for once?”',
             '“Let’s have a proper vote on it, the three of us.”',
           ],
-          answer: '“Big subject. Pudding on Sunday. Now: what do I order?”',
-          why: 'Honour, park until Sunday, and the question at hand. Pineapple on pizza then becomes a pudding matter, which may be the only real solution.',
+          answer: '“Pineapple, big subject. More on Sunday. Now: what do I order?”',
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
+          why: 'Honour, park until Sunday, and the question at hand. By Sunday everyone will have their arguments ready, and tonight you simply have pizza.',
         },
       ],
       situation: {
-        scene: 'The museum depot. The question is who gets the key of the new cabinet. A colleague starts on the holiday rota, and she keeps talking.',
+        scene: 'The museum depot. The question is who gets the key of the new cabinet. Your colleague Lieke starts on the holiday rota and keeps talking.',
         ask: 'What do you say?',
         model: '“Lieke, those holiday weeks have to be settled, I get that. I’ll put it on Wednesday’s team meeting. Now: who gets the key?”',
         rubric: [
