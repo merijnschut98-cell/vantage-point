@@ -1751,6 +1751,7 @@ button.module-next { cursor: pointer; transition: border-color var(--motion-fast
 .module-book .test-chip { padding: 8px 0; margin-right: 12px; border: 0; background: none; color: var(--accent-dark); text-align: left; white-space: normal; }
 .module-book .test-chip.locked { color: var(--muted); }
 .module-book .test-rows { gap: 0 8px; }
+.module-book .test-chip { min-width: 44px; }
 .module-book .topic-tests { flex-direction: column; }
 /* The check's button comes when its questions are counted: its room is kept. */
 .module-book .known-item:empty { display: block; min-height: 44px; }

@@ -3708,6 +3708,7 @@ await step('module screen: open Verspanen from the Engineering list, the intro b
   if (!(await ms.locator('.look-back-open.btn-primary').count())) throw new Error('the look back does not hold the filled button');
   await ms.locator('.look-back-later').click();
   await openAbout(ms);
+  await ms.locator('.module-field').waitFor(); // the row unfolds first
   if (!/^dingen maken$/i.test((await ms.locator('.module-field').innerText()).trim())) throw new Error('an Engineering module shows its field (Dingen maken)');
   const video = ms.locator('.module-intro video.film-video');
   await video.waitFor({ timeout: 8000 });
@@ -3722,6 +3723,8 @@ await step('module screen: open Verspanen from the Engineering list, the intro b
   await shotP('ms-module-nl');
   await p.evaluate(() => window.__app.updateSettings({ theme: 'dark' }));
   await p.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+  // Next time the row stands below the chapters, and the film is still there.
+  await p.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }));
   await openAbout(ms);
   await ms.locator('.module-intro video').waitFor();
   if (!(await ms.evaluate((el) => el.querySelector('.module-about').getBoundingClientRect().top > el.querySelector('.topics').getBoundingClientRect().top))) throw new Error('a seen introduction is still above the chapters');
