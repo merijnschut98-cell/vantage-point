@@ -64,11 +64,11 @@ Kinds: 19 mc, 12 best, 7 select-all (b3, b8, b19, b23, b27, b30, b31), 1 match (
 
 ## Checks
 
-By script outside the repo, against the lessons (flattened with `flatLesson`): `checkBank` (with the copy check) and `lintBank`, nl and en: 0 errors, 0 lint findings, 2 warnings (no num and no gap item), no `lintOk`. Right answer positions 1-4 (mc and best): 8, 8, 8, 7. No right answer is more than 12 percent longer than the longest other option or shorter than the shortest. Explanations at most 60 words. `validate.js` does not read drafts.
+By script outside the repo, against the lessons on this branch and the reviewed lessons on `speak-pressure` (2f72cee80), flattened with `flatLesson`: `checkBank` (with the copy check) and `lintBank`, nl and en: 0 errors, 0 lint findings, 2 warnings (no num and no gap item), no `lintOk`. Right answer positions 1-4 (mc and best): 8, 8, 8, 7. No right answer is more than 12 percent longer than the longest other option or shorter than the shortest. Explanations at most 60 words. `validate.js` does not read drafts.
 
 ## Choices
 
 - Four items are about the hockey team (b3, b20, b23, b32), one in ten, as he asked.
-- In several items every wrong option is a move from the same lesson at the wrong moment (b6, b7, b13, b18, b25).
+- In several items most wrong options are moves from the same lesson at the wrong moment (b6, b7, b13, b18, b25).
 - b10 and b16: the wording does not give the order or the pairs away. The four questions of b16 have the same subject.
 - Not reviewed yet, and nobody has answered it blind.
