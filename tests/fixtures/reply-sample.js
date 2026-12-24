@@ -7,8 +7,11 @@ export const REPLY_LINES = {
   en: ['Can you finish that report today? The customer is waiting for it and I have already told them it is coming.', 'I see, but it really has to be today.', 'So what do you suggest?'],
 };
 
-export const replyModule = (lang) => ({
+// About the longest text a reply may keep on screen.
+export const REPLY_FACTS = 'Voorjaar: lekken gerepareerd, verbruik omlaag. Sinds de zomer: verbruik omhoog, niemand zoekt nog naar nieuwe lekken. Besluit: een monteur zoekt elke maand een halve dag, vanaf januari.';
+
+export const replyModule = (lang, text = null) => ({
   lessons: [sampleLesson(lang, (l) => {
-    l.parts[0].voice = { kind: 'reply', lines: REPLY_LINES[lang], seconds: 60, measure: ['pauses', 'pace'], check: ['heldLine', 'thenQuiet'], compare: 'none' };
+    l.parts[0].voice = { kind: 'reply', ...(text ? { text } : {}), lines: REPLY_LINES[lang], seconds: 60, measure: ['pauses', 'pace'], check: ['heldLine', 'thenQuiet'], compare: 'none' };
   })],
 });

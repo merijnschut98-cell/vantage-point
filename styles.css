@@ -2187,7 +2187,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .reply-who { margin: 0; font-size: var(--text-sm); font-weight: 600; color: var(--accent-dark); }
 .reply-turn .reply-who { text-align: right; }
 .reply-text { margin: 4px 0; }
-.voice-notes { border-left: 3px solid var(--hairline); padding: 4px 12px; margin: 12px 0; overflow-wrap: break-word; }
+.voice-notes { border: 1px solid var(--hairline); border-radius: var(--radius-lg); padding: 8px 12px; margin: 12px 0; overflow-wrap: break-word; }
 .voice-notes p { margin: 0; }
 .reply-state { margin: 4px 0 0; color: var(--muted); }
 .reply-on .reply-state { color: var(--ink); }

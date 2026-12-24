@@ -335,7 +335,6 @@ export default {
       sayIt: 'Kies iets wat je deze week aan een collega op de vloer moet uitleggen. Zeg het in drie zinnen: wat, waar, vandaag. Wat takttijd is, staat ook in Engineering, in “Takt, cyclustijd en doorlooptijd”.',
       terms: [
         { term: 'eigen werk als voorbeeld', def: 'Je legt uit met iets uit zijn dag: zijn machine, zijn rek of zijn dienst.' },
-        { term: 'verandering voor vandaag', def: 'Wat hij vandaag anders doet, of de zin dat er voor hem niets verandert.' },
       ],
     },
     {

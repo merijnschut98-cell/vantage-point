@@ -335,7 +335,6 @@ export default {
       sayIt: 'Pick something you have to explain to a colleague on the floor this week. Say it in three sentences: what, where, today. Takt time is also in Engineering, in “Takt, cycle and lead time”.',
       terms: [
         { term: 'own work as the example', def: 'You explain with something from his day: his machine, his rack or his shift.' },
-        { term: 'today’s change', def: 'What he does differently today, or the sentence that nothing changes for him.' },
       ],
     },
     {

@@ -1207,9 +1207,10 @@ const endExtrasSection = (width) => async ({ browser, server, out }) => {
 // and for the echo tail after it, the next line in a live region, the two sides apart, one take with numbers
 // only, no network request, the microphone off afterwards and when the app is hidden; no sideways scroll,
 // also with all text at 150%.
-const replySection = (width, { scheme = 'light', reduced = false, big = false, denied = false } = {}) => async ({ browser, server, out }) => {
+const replySection = (width, { scheme = 'light', reduced = false, big = false, denied = false, facts = false } = {}) => async ({ browser, server, out }) => {
   const errors = [];
-  const tag = `[reply ${width}${big ? ' 150%' : ''}${scheme === 'dark' ? ' dark' : ''}${denied ? ' no mic' : ''}]`;
+  const scale = facts ? 1.3 : 1.5;
+  const tag = `[reply ${width}${big ? ` ${scale * 100}%` : ''}${facts ? ' facts' : ''}${scheme === 'dark' ? ' dark' : ''}${denied ? ' no mic' : ''}]`;
   const check = (ok, msg) => { if (!ok) errors.push(`${tag} ${msg}`); };
   const mic = await browser.browserType().launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
   try {
@@ -1232,14 +1233,14 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
     page.on('pageerror', (e) => errors.push(`${tag} ${e.message}`));
     await page.goto(server.base);
     await page.waitForFunction(() => window.__app);
-    await page.evaluate(async () => {
-      const { replyModule } = await import('/tests/fixtures/reply-sample.js');
+    await page.evaluate(async (withFacts) => {
+      const { replyModule, REPLY_FACTS } = await import('/tests/fixtures/reply-sample.js');
       const { normaliseModule } = await import('/src/content/courses/index.js');
-      const mod = normaliseModule(replyModule('nl'));
+      const mod = normaliseModule(replyModule('nl', withFacts ? REPLY_FACTS : null));
       window.__app.openModuleTerms = () => Promise.resolve(mod);
       window.__app.openModule = () => Promise.resolve(mod);
       window.__app.go('lesson', { subject: 'speak', moduleId: 'speak.voice', lessonId: 'eng.sample.grid' });
-    });
+    }, facts);
     await page.locator('.screen.lesson .card').first().waitFor();
     for (let i = 0; i < 8 && !(await page.locator('.voice-reply').count()); i++) {
       await page.evaluate(() => (document.querySelector('.screen.lesson .opt:not([disabled])') || [...document.querySelectorAll('.screen.lesson .btn-primary:not([disabled])')].at(-1))?.click());
@@ -1247,18 +1248,19 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
     }
     const enlarge = async () => {
       if (!big) return;
-      await page.evaluate(() => {
+      await page.evaluate((by) => {
         const all = [...document.querySelectorAll('body, body *')].filter((e) => !e.dataset.big);
         const sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize));
-        all.forEach((e, i) => { e.dataset.big = '1'; e.style.setProperty('font-size', `${sizes[i] * 1.5}px`, 'important'); });
-      });
+        all.forEach((e, i) => { e.dataset.big = '1'; e.style.setProperty('font-size', `${sizes[i] * by}px`, 'important'); });
+      }, scale);
     };
     const look = async (where, name) => {
       await enlarge();
+      check(await page.locator('.voice-notes').count() === (facts ? 1 : 0), `${where}: the facts are on the screen only when the part has them`);
       await noOverflow(page, where, check);
       const cut = await page.evaluate(() => [...document.querySelectorAll('.voice-reply *')].filter((e) => !e.closest('.sr-only, svg') && e.getBoundingClientRect().right > document.documentElement.clientWidth + 1).map((e) => e.className || e.tagName));
       check(!cut.length, `${where}: past the right edge: ${cut.join(', ')}`);
-      if (name) await page.screenshot({ path: `${out}/reply-${width}-${name}${big ? '-150' : ''}${scheme === 'dark' ? '-dark' : ''}.png`, fullPage: true });
+      if (name) await page.screenshot({ path: `${out}/reply-${width}-${name}${facts ? '-facts' : ''}${big ? `-${scale * 100}` : ''}${scheme === 'dark' ? '-dark' : ''}.png`, fullPage: true });
     };
     const btn = (name) => page.locator('.voice-reply').getByRole('button', { name, exact: true });
     check(await page.locator('.reply-text').count() === 1, 'the first line is on the screen before he starts');
@@ -1573,6 +1575,7 @@ export const microSections = [
   { name: 'Snap ik niet in dark mode with reduced motion', run: helpSection(390, { scheme: 'dark', reduced: true, shot: true }) },
   ...[320, 390].map((w) => ({ name: `reply at ${w} px: lines, muted while read, one take, numbers only, off when hidden`, run: replySection(w) })),
   { name: 'reply at 320 px with text at 150 percent', run: replySection(320, { big: true }) },
+  { name: 'reply at 360 px with the facts on screen, text at 130 percent', run: replySection(360, { big: true, facts: true }) },
   { name: 'reply in dark mode with reduced motion', run: replySection(390, { scheme: 'dark', reduced: true }) },
   { name: 'reply without a microphone at 320 px', run: replySection(320, { denied: true }) },
   ...['light', 'dark'].flatMap((scheme) => [

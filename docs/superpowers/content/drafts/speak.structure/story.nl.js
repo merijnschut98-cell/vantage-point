@@ -552,7 +552,7 @@ export default {
       },
       sayIt: 'Neem een verhaal dat je vaker vertelt. Welk detail kan eruit? Vertel het eens zonder.',
       terms: [
-        { term: 'dragend detail', def: 'Het detail waar je punt op rust: zonder dat detail valt het om.' },
+        { term: 'het dragende detail', def: 'Het detail waar je punt op rust: zonder dat detail valt het om.' },
         { term: 'bijzaak', def: 'Iets in je verhaal dat je kunt weghalen zonder dat je punt verandert.' },
       ],
     },

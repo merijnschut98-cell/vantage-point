@@ -750,7 +750,7 @@ export default {
       sayIt: 'Take the next presentation in your diary and write its core version on half a card: request, strongest reason, one number.',
       terms: [
         { term: 'core version', def: 'The short form you have ready in advance: your request, your strongest reason and the one number.' },
-        { term: 'overrun', def: 'A meeting takes longer than planned, so your time shrinks.' },
+        { term: 'run over', def: 'Of a meeting: take longer than planned, so your time shrinks.' },
       ],
     },
   ],

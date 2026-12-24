@@ -1,0 +1,3513 @@
+// speak.structure, written by scripts/speakwire.mjs from docs/superpowers/content/drafts/speak.structure/: change it there and run the script.
+export default {
+ "lessons": [
+  {
+   "id": "speak.structure.first",
+   "gist": "Geef in je eerste zin antwoord op wat de ander wil weten, dan één reden, en stop.",
+   "title": "Je antwoord in de eerste zin",
+   "pre": [
+    {
+     "q": "Op de trap vraagt je manager: “Halen we vrijdag?” Je weet dat het dinsdag wordt. Waarmee begin je?",
+     "hint": "Ze is over tien treden boven. Wat wil ze dan weten?",
+     "options": [
+      "“We wachten nog op gegevens van de leverancier.”",
+      "“Goede vraag, voor vrijdag moet er nog veel af.”",
+      "“Nee, vrijdag lukt niet. Het wordt dinsdag.”",
+      "“Het zit zo: vorige week ging er iets mis.”"
+     ],
+     "answer": "“Nee, vrijdag lukt niet. Het wordt dinsdag.”",
+     "why": "Ze vroeg of het vrijdag wordt, en dat weet ze nu. De leverancier is een goede reden, maar die hoort erachter. Begin je daarmee, dan moet ze zelf raden of het ja of nee is."
+    }
+   ],
+   "parts": [
+    {
+     "id": "sentence",
+     "title": "Eerst ja of nee",
+     "teach": [
+      "“Halen we vrijdag?” Jij begint: “Nou, de leverancier zou gisteren sturen, en toen belde hij dat…” Je manager wacht. Is dat nu ja of nee?\n\nDraai het om: antwoord eerst, dan één reden. “Nee, het wordt dinsdag. De leverancier stuurt maandag pas.” Klaar. Wil ze meer weten, dan vraagt ze het.\n\nVoor een heel verhaal ken je dit al uit Projecten, uit “Communiceren met stakeholders”. Hier gaat het om die ene zin op de trap."
+     ],
+     "why": [
+      "Lezers van een vage tekst onthielden meer als ze vooraf een titel of plaatje kregen (Long en Spooner, 2010). Dat was lezen, geen gesprek. Uit de praktijk: ken je het antwoord, dan snap je ook de reden sneller."
+     ],
+     "example": {
+      "kind": "worked",
+      "text": "Dit voorbeeld is verzonnen. Ruud, hoofd planning, vraagt aan Iris: “Kan het nieuwe rooster maandag in?”\n\nEerste poging: “We hebben het met twee afdelingen getest, en bij inkoop zagen we…” Ruud weet nog niets.\nTweede poging: “Ja hoor.” Ruud plant het in, en bij inkoop loopt het vast.\nDerde poging: “Ja, voor twee van de drie afdelingen. Inkoop volgt een week later, want daar kloppen de werktijden nog niet.”\n\nRuud zegt: “Dan bel ik inkoop.”"
+     },
+     "ask": [
+      "r0"
+     ]
+    },
+    {
+     "id": "behind",
+     "title": "De vraag achter de vraag",
+     "teach": [
+      "“Heb je het druk?” Dat klinkt als belangstelling. Vaak wil je collega weten of er nog iets bij kan.\n\nHoor je zo’n vraag achter de vraag, geef dan daar antwoord op: “Deze week kan er nog één kleine klus bij.” Twijfel je, zeg dan wat je denkt te horen: “Bedoel je of ik iets kan overnemen?”\n\nGa niet te lang zitten raden. Vraagt iemand ja of nee, zeg dan eerst ja of nee."
+     ],
+     "why": [
+      "Antwoord je netjes op de letterlijke woorden, dan moet hij alsnog met zijn echte vraag komen. Vraag je even wat hij bedoelt, dan kost dat één zin."
+     ],
+     "ask": [
+      "r1",
+      "c0"
+     ]
+    },
+    {
+     "id": "unknown",
+     "title": "Als je het nog niet weet",
+     "teach": [
+      "Je weet nog niet of vrijdag lukt. Dan is dat je antwoord: “Dat weet ik nog niet. Ik bel de leverancier om drie uur, daarna hoor je het.”\n\nZeg geen ja omdat ze dat graag hoort. Begin ook niet met alles wat je wél weet. Dan luistert ze een minuut lang naar een antwoord dat niet komt."
+     ],
+     "why": [
+      "Met een tijdstip erbij kan ze verder: ze weet wanneer ze iets hoort en hoeft je niet achterna te lopen."
+     ],
+     "ask": [
+      "r2"
+     ]
+    },
+    {
+     "id": "say",
+     "title": "Zeg het in vijftien seconden",
+     "teach": [
+      "Denk aan iets wat deze week af moet. Je manager vraagt: “Halen we vrijdag, ja of nee?”\n\nZeg ja, nee, of wanneer je het weet. Dan één reden. Stop.\n\nLuister terug en let op het stukje vóór je antwoord. Neem het daarna nog een keer op, zonder dat stukje."
+     ],
+     "why": [
+      "“Nou”, “kijk”, “het zit zo”: tijdens het praten merk je zulke woorden amper. In je opname wel."
+     ],
+     "voice": {
+      "kind": "free",
+      "seconds": 15,
+      "measure": [
+       "pauses",
+       "pace",
+       "phrases"
+      ],
+      "check": [
+       "coreFirst",
+       "thenQuiet"
+      ],
+      "compare": "previous"
+     },
+     "ask": [
+      "r3",
+      "r4"
+     ]
+    }
+   ],
+   "said": "Wat je managers hoort zeggen: “Ja of nee? De rest hoor ik zo wel.”",
+   "recall": [
+    {
+     "q": "Een collega van verkoop vraagt: “Kan mijn klant woensdag bij de lijn komen kijken?” Die dag is er onderhoud. Wat zeg je?",
+     "hint": "Hij heeft de klant aan de andere lijn. Wat kan hij na jouw eerste woorden doorgeven?",
+     "options": [
+      "“Nee, woensdag niet. Donderdag draait de lijn weer.”",
+      "“Woensdag is er onderhoud, dat stond al een tijd gepland.”",
+      "“Leuk dat hij komt! Met hoeveel mensen is hij dan?”",
+      "“Daar moet ik even naar kijken, het is een drukke week.”"
+     ],
+     "answer": "“Nee, woensdag niet. Donderdag draait de lijn weer.”",
+     "why": "Hij vroeg of het kan, en hij hoort meteen van niet. Het onderhoud is waar, maar dan moet hij zelf bedenken of de klant toch mag komen."
+    },
+    {
+     "q": "Je staat al een uur met een stopwatch aan de lijn. De ploegleider vraagt: “Hoe lang blijf je nog?” Je weet niet waarom hij dat vraagt. Wat is het beste antwoord?",
+     "kind": "best",
+     "hint": "Er kunnen twee dingen spelen. Met welke zin kom je achter allebei?",
+     "options": [
+      "“Dat hangt af van wat er vanmiddag nog aan de lijn gebeurt.”",
+      "“Tot een uur of drie, dan heb ik genoeg metingen.”",
+      "“Ik ben zo klaar, je hebt bijna geen last meer van me.”",
+      "“Tot een uur of drie. Sta ik jullie hier in de weg?”"
+     ],
+     "answer": "“Tot een uur of drie. Sta ik jullie hier in de weg?”",
+     "close": "“Tot een uur of drie, dan heb ik genoeg metingen.”",
+     "why": "Hij krijgt zijn tijd, en hij kan zeggen wat er speelt. Met je metingen als reden is het ook een goed antwoord, als hij alleen de tijd wil weten. Maar dat weet je hier niet."
+    },
+    {
+     "q": "Je manager belt: “Passen die nieuwe pallets in ons rek?” Je hebt het nog niet gemeten. Wat zeg je?",
+     "hint": "Ze moet straks iets tegen de leverancier zeggen. Waar heeft ze dan iets aan?",
+     "options": [
+      "“Ik denk het wel. Volgens de leverancier is het een gewone maat.”",
+      "“Weet ik nog niet. Ik meet het morgen en bel je voor twaalf uur.”",
+      "“Het rek is al wat ouder en de pallets zijn nieuw, dus het kan allebei.”",
+      "“Daar kan ik nog weinig over zeggen, ze zijn er pas sinds gisteren.”"
+     ],
+     "answer": "“Weet ik nog niet. Ik meet het morgen en bel je voor twaalf uur.”",
+     "why": "Nu weet ze waar ze aan toe is, en wanneer ze meer hoort. “Ik denk het wel” klinkt behulpzaam, maar ze kan het doorgeven alsof het vaststaat."
+    },
+    {
+     "q": "De klant vraagt: “Is de presentatie af?” In welke antwoorden hoort hij dat in de eerste zin? Kies alle juiste antwoorden.",
+     "kind": "all",
+     "hint": "Stel dat de verbinding na elke eerste zin wegvalt. Weet hij het dan?",
+     "options": [
+      "“Op één pagina na. Die krijg ik vanmiddag van Ruud.”",
+      "“Ik heb er gisteravond nog lang aan gezeten. Hij is mooi.”",
+      "“Nee, de cijfers van mei ontbreken nog. Morgen wel.”",
+      "“Het is een lastig verhaal om kort te houden. Bijna klaar.”",
+      "“Ja, hij staat in de projectmap. Kijk maar even.”"
+     ],
+     "answers": [
+      "“Op één pagina na. Die krijg ik vanmiddag van Ruud.”",
+      "“Nee, de cijfers van mei ontbreken nog. Morgen wel.”",
+      "“Ja, hij staat in de projectmap. Kijk maar even.”"
+     ],
+     "why": "Ja, nee en “op één pagina na” zijn alle drie een antwoord. Bij de andere twee gaat de eerste zin over jou of over het verhaal, en moet hij nog even wachten."
+    },
+    {
+     "q": "In je opname hoor je: “Nou, kijk, het zit zo: we halen het, want de laatste test is gelukt.” Wat laat je de tweede keer weg?",
+     "hint": "Haal steeds één stukje weg. Wanneer mist je manager niets?",
+     "options": [
+      "De reden, want daar vroeg ze eigenlijk niet naar",
+      "“De laatste”, want ze weet niet hoeveel testen er waren",
+      "Het stukje vóór “we halen het”, want daar staat nog niets",
+      "Niets, want zo’n begin klinkt gewoon wat vriendelijker"
+     ],
+     "answer": "Het stukje vóór “we halen het”, want daar staat nog niets",
+     "why": "Zonder “nou, kijk, het zit zo” begint je zin bij het antwoord. De reden mag blijven: die is kort en ze kan er iets mee."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Welke vraag zit er waarschijnlijk achter? Koppel.",
+     "kind": "match",
+     "hint": "Denk bij elke vraag aan het moment waarop iemand hem stelt. Waar maakt hij zich zorgen over?",
+     "pairs": [
+      [
+       "“Wat kost zo’n dag met jullie eigenlijk?”",
+       "Krijg ik hier genoeg voor terug?"
+      ],
+      [
+       "“Hebben jullie dit vaker gedaan?”",
+       "Kan ik dit aan jullie overlaten?"
+      ],
+      [
+       "“Hoe lang duurt jullie project nog?”",
+       "Wie doet dit als jullie weg zijn?"
+      ]
+     ],
+     "why": "Zeker weet je het niet. Geef dus eerst kort antwoord op de vraag zelf, en check dan wat je denkt te horen."
+    }
+   ],
+   "situation": {
+    "scene": "In de kantine vraagt de plantmanager: “Is dat onderzoek van jullie nou klaar?” Het rapport heeft ze woensdag, want twee grafieken kloppen nog niet. De uitkomst staat al vast. Ze praat vanmiddag met haar directeur.",
+    "ask": "Wat zeg je?",
+    "model": "“Nee, het rapport heb je woensdag, want twee grafieken kloppen nog niet. De uitkomst staat al wel vast. Heb je die vanmiddag nodig?”",
+    "rubric": [
+     "Je eerste zin zegt of het klaar is, of wanneer",
+     "Je geeft hooguit één reden",
+     "Je gaat in op haar gesprek van vanmiddag"
+    ]
+   },
+   "sayIt": "Welke vraag kreeg je vandaag op je werk? Zeg je antwoord nog eens, nu in één zin met één reden.",
+   "terms": [
+    {
+     "term": "antwoord eerst",
+     "def": "Je eerste zin beantwoordt de vraag; je reden komt erachter."
+    },
+    {
+     "term": "vraag achter de vraag",
+     "def": "Wat iemand eigenlijk wil weten als hij iets anders vraagt."
+    }
+   ]
+  },
+  {
+   "id": "speak.structure.prep",
+   "gist": "Met PREP geef je een mening in vier stappen: punt, reden, een voorbeeld dat die reden laat zien, en weer je punt.",
+   "title": "Dertig seconden met PREP",
+   "pre": [
+    {
+     "q": "In een overleg vraagt iemand of nieuwe planners eerst een week op de vloer moeten meelopen. Jij zegt: “Ja, dat vind ik gewoon belangrijk.” Wat mist de ander het meest?",
+     "hint": "Stel dat je het zelf hoort en je twijfelt. Wat zou je dan terugvragen?",
+     "options": [
+      "Een inleiding, zodat hij weet waar het over gaat",
+      "Een waarom, met iets wat je zelf hebt gezien",
+      "Een voorbehoud, want een ander denkt er anders over",
+      "Een rustiger toon, want nu klinkt het wat streng"
+     ],
+     "answer": "Een waarom, met iets wat je zelf hebt gezien",
+     "why": "Hij weet nu wat je vindt, maar hij kan er niets mee. Met een reden en iets wat echt gebeurd is, kan hij meedenken of tegenspreken."
+    }
+   ],
+   "parts": [
+    {
+     "id": "steps",
+     "title": "Punt, reden, voorbeeld, punt",
+     "teach": [
+      "“Moeten nieuwe planners eerst een week op de vloer meelopen?” Iedereen kijkt naar jou. Eén zin is nu wat weinig.\n\nPREP geeft je een volgorde: punt, reden, voorbeeld, punt (point, reason, example, point). Je zegt wat je vindt en waarom. Dan iets wat echt gebeurd is. En je eindigt waar je begon.\n\nDe stappen zelf noem je niet. Niemand zegt in een overleg: “En nu mijn reden.”"
+     ],
+     "why": [
+      "Ligt de volgorde vast, dan hoef je onder het praten niet te bedenken wat er nu komt. Dat is ervaring van trainers, geen onderzoek. Wie PREP bedacht, is ons niet bekend."
+     ],
+     "example": {
+      "kind": "worked",
+      "text": "Dit voorbeeld is verzonnen. Iris zegt in dat overleg:\n\n“Ja, laat ze eerst een week meelopen. (punt)\nDan snappen ze waarom een order soms niet kan. (reden)\nIn mijn eerste maand plande ik twee orders na elkaar die dezelfde mal nodig hadden. Op mijn scherm klopte het. Aan de lijn stond iedereen te wachten. (voorbeeld)\nDus: eerst een week de vloer op, dan pas plannen.” (punt)\n\nDat past ruim in dertig seconden."
+     },
+     "ask": [
+      "r0"
+     ]
+    },
+    {
+     "id": "proof",
+     "title": "Laat je voorbeeld je reden zien?",
+     "teach": [
+      "Iris had ook dit kunnen zeggen: “Vorig jaar liep Ruud een week mee, en hij vond het hartstikke leuk.” Fijn voor Ruud, maar haar reden was dat planners dan snappen waarom een order niet kan.\n\nIn een passend voorbeeld zie je de reden gebeuren. Plak je reden er in gedachten achter: “…en toen snapte hij waarom die order niet kon.” Klinkt dat raar? Zoek dan een ander voorbeeld.\n\nMaak het ook niet groter dan het is. Eén keer is één keer."
+     ],
+     "why": [
+      "Gaat je voorbeeld over iets anders, dan praat de ander daarop door. Voor je het weet, heeft het overleg het over Ruud."
+     ],
+     "ask": [
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "id": "round",
+     "title": "Een ronde PREP",
+     "teach": [
+      "Nu jij, in een ronde PREP. De vraag: moeten managers het grootste deel van hun tijd op de werkvloer zijn?\n\nKies een kant, ook als je twijfelt. Zoek dan eerst je voorbeeld: iets wat je bij een klant of op kantoor hebt gezien. Vaak weet je dan ook je reden."
+     ],
+     "why": [
+      "Een reden zonder voorbeeld verzin je zo, en dan blijf je bij grote woorden. Begin je bij iets wat je zag, dan heb je al iets te vertellen."
+     ],
+     "drill": {
+      "id": "prep",
+      "promptId": "opinion:o03"
+     },
+     "ask": [
+      "r3"
+     ]
+    },
+    {
+     "id": "thirty",
+     "title": "Rond af met je punt",
+     "teach": [
+      "“Dus ja… dat is het een beetje.” Zo eindigen veel meningen. Zeg liever je punt nog een keer, in bijna dezelfde woorden, en wees dan stil.\n\nNeem jezelf op. De vraag: is een half uur genoeg voor de meeste overleggen? Je hebt dertig seconden.\n\nLuister terug. Hoor je in je laatste zin hetzelfde punt als in je eerste?"
+     ],
+     "why": [
+      "Met je punt aan het eind hoort iedereen dat je klaar bent. Zonder die zin wachten ze nog op de rest, of blijft je voorbeeld hangen in plaats van je mening."
+     ],
+     "voice": {
+      "kind": "free",
+      "seconds": 30,
+      "measure": [
+       "pauses",
+       "pace",
+       "phrases"
+      ],
+      "check": [
+       "coreFirst",
+       "endPoint",
+       "clearEnd"
+      ],
+      "compare": "previous"
+     },
+     "ask": [
+      "r4",
+      "c0"
+     ]
+    }
+   ],
+   "said": "Wat je in een overleg hoort: “Oké, dat vind je. Maar waar heb je dat dan gezien?”",
+   "recall": [
+    {
+     "q": "Iemand vraagt: “Moeten we de klant echt elke week bellen?” Zet het antwoord in de volgorde van PREP.",
+     "kind": "order",
+     "hint": "Zoek eerst de zin die ook zonder de andere een antwoord is.",
+     "items": [
+      "“Ja, bel hem elke week, ook als er niets speelt.”",
+      "“Dan hoort hij het van ons en niet van een ander.”",
+      "“In april las hij in een mail van de vervoerder dat zijn order later kwam.”",
+      "“Dus: elke week bellen, al is het twee minuten.”"
+     ],
+     "why": "Eerst wat je vindt, dan waarom, dan de keer dat het misging. Met “dus” kom je terug bij je punt."
+    },
+    {
+     "q": "Je vindt dat operators hun uitval zelf moeten tellen. Je reden: wie zelf telt, vertrouwt het cijfer. Welk voorbeeld past daarbij?",
+     "hint": "Plak achter elk voorbeeld: “…en daarom vertrouwen ze het cijfer.”",
+     "options": [
+      "“Op lijn 2 tellen ze zelf. Dat kost ze vijf minuten per dienst.”",
+      "“Op lijn 2 hangt het cijfer groot naast de machine, bij de koffie.”",
+      "“Op lijn 2 is de uitval gedaald sinds ze een nieuwe mal hebben.”",
+      "“Op lijn 2 tellen ze zelf. Daar zegt niemand nog: dat klopt nooit.”"
+     ],
+     "answer": "“Op lijn 2 tellen ze zelf. Daar zegt niemand nog: dat klopt nooit.”",
+     "why": "Hier zie je de reden gebeuren: ze tellen zelf, en de twijfel is weg. Vijf minuten per dienst is ook een mooi voorbeeld, maar dan voor een andere reden: dat het weinig tijd kost."
+    },
+    {
+     "q": "Je vertelt over een bestelling die twee keer was ingevoerd. Een collega zegt: “Ja, dat is één keer gebeurd.” Je weet niet of het vaker voorkomt. Wat is het beste antwoord?",
+     "kind": "best",
+     "hint": "Hij heeft een punt. Wat weet je wel, en wat weet je nog niet?",
+     "options": [
+      "“Klopt. Je ziet hoe het misgaat; hoe vaak, ga ik na.”",
+      "“Klopt, maar die ene keer kostte ons wel een halve dag.”",
+      "“Ik hoor er ook anderen over, dus het zal wel vaker zijn.”",
+      "“Het gaat me om het idee, niet om die ene bestelling.”"
+     ],
+     "answer": "“Klopt. Je ziet hoe het misgaat; hoe vaak, ga ik na.”",
+     "close": "“Klopt, maar die ene keer kostte ons wel een halve dag.”",
+     "why": "Je geeft hem gelijk en je zegt wat je voorbeeld wel laat zien. De halve dag is een sterk antwoord als één keer al te veel is. Hier wil hij weten of het vaker gebeurt."
+    },
+    {
+     "q": "Je vindt dat managers vaker op de vloer moeten zijn. Je voorbeeld: een manager zag tijdens een rondje een plas water waar iedereen al een week omheen liep. Welke reden hoort daarbij?",
+     "hint": "Wat laat die plas zien wat je op kantoor niet had gehoord?",
+     "options": [
+      "“Dan leren ze de mensen op de vloer kennen.”",
+      "“Dan zien managers wat niemand nog meldt.”",
+      "“Dan durven mensen sneller iets te vragen.”",
+      "“Dan hoeven managers minder rapporten te lezen.”"
+     ],
+     "answer": "“Dan zien managers wat niemand nog meldt.”",
+     "why": "Iedereen liep eromheen en niemand zei iets: dat is wat de plas laat zien. De andere redenen kunnen best kloppen, maar daar heb je een ander voorbeeld voor nodig."
+    },
+    {
+     "q": "Je begon met: “Hang de instructie op de machine, niet in een map.” Met welke zinnen kom je terug bij dat punt? Kies alle juiste antwoorden.",
+     "kind": "all",
+     "hint": "Stel dat iemand pas bij je laatste zin binnenkomt. Weet hij dan wat je wilt?",
+     "options": [
+      "“Nou ja, zo kijk ik er een beetje tegenaan.”",
+      "“Dus: ophangen, daar waar je hem nodig hebt.”",
+      "“En die map is trouwens ook al drie jaar oud.”",
+      "“Maar misschien zien jullie dat heel anders.”",
+      "“Daarom zou ik hem op de machine hangen.”"
+     ],
+     "answers": [
+      "“Dus: ophangen, daar waar je hem nodig hebt.”",
+      "“Daarom zou ik hem op de machine hangen.”"
+     ],
+     "why": "In deze twee hoor je weer wat je wilt. De oude map is een nieuw punt, en de andere twee gaan over jouw twijfel. Meningen van anderen vraag je liever ná je punt, in een aparte zin."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Je neefje van zestien kent PREP ook: “Ik wil tot één uur blijven. Dan kan ik met de rest mee terugfietsen. Vorige keer moest ik om elf uur weg en fietste ik alleen.” Welke zin maakt het af?",
+     "hint": "Zijn vader heeft zijn mond al open. Wat moet hij als laatste horen?",
+     "options": [
+      "“En in mijn klas mag iedereen het, vraag maar na.”",
+      "“En om elf uur wordt het daar net een beetje leuk.”",
+      "“Dus mag ik tot één uur? Dan fiets ik met de rest.”",
+      "“Dus wat vind jij eigenlijk een normale tijd, pap?”"
+     ],
+     "answer": "“Dus mag ik tot één uur? Dan fiets ik met de rest.”",
+     "why": "Hij komt terug bij wat hij wil. De klas en de gezelligheid zijn nieuwe redenen, en die lokken een nieuwe discussie uit. Met “wat vind jij een normale tijd” geeft hij zijn punt weg."
+    }
+   ],
+   "situation": {
+    "scene": "In een teamoverleg vraagt je projectleider: “Moet er altijd een tweede naar een rapport kijken voordat het naar de klant gaat?” Vorige maand stond er 4,5 procent in je rapport waar 45 hoorde. Een collega zag het op tijd.",
+    "ask": "Geef je mening in ongeveer dertig seconden, met PREP.",
+    "model": "“Ja, laat er een tweede naar kijken. In je eigen tekst lees je makkelijk over een fout heen, omdat je weet wat er had moeten staan. Vorige maand stond er bij mij 4,5 procent waar 45 hoorde. Ik had het drie keer gelezen; een collega zag het meteen. Dus: eerst een tweede paar ogen, dan pas versturen.”",
+    "rubric": [
+     "Je mening zit in je eerste zin",
+     "Je voorbeeld laat jouw reden zien, en niet iets anders",
+     "In je laatste zin hoor je weer je punt"
+    ]
+   },
+   "sayIt": "Waar was je het deze week op je werk mee eens of oneens? Zeg het in vier zinnen: punt, reden, voorbeeld, punt.",
+   "terms": [
+    {
+     "term": "PREP",
+     "def": "Een volgorde voor een mening: punt, reden, voorbeeld, punt."
+    },
+    {
+     "term": "passend voorbeeld",
+     "def": "Een voorbeeld waarin je de reden ziet gebeuren die je net gaf."
+    }
+   ]
+  },
+  {
+   "id": "speak.structure.pick",
+   "gist": "Kies de volgorde van je verhaal op wat de ander wil weten, en laat hem los als één zin genoeg is.",
+   "title": "Welk raamwerk past?",
+   "pre": [
+    {
+     "q": "Een teamleider vraagt: “Wat is er bij de poort aan de hand?” Jij begint: “Ik vind dat we met vaste tijden moeten werken, want…” Waarom raakt hij je kwijt?",
+     "hint": "Leg zijn vraag en jouw eerste zin naast elkaar.",
+     "options": [
+      "Je geeft een mening, en hij weet nog niet wat er speelt",
+      "Je begint met jezelf, en dat klinkt een beetje eigenwijs",
+      "Je noemt een oplossing die misschien nog niet haalbaar is",
+      "Je geeft een reden voordat hij daar zelf om gevraagd heeft"
+     ],
+     "answer": "Je geeft een mening, en hij weet nog niet wat er speelt",
+     "why": "Voor een mening is dit een prima begin. Alleen vroeg hij naar nieuws. Hij moet eerst weten wat er bij de poort gebeurt, en pas dan kan hij iets met jouw idee."
+    }
+   ],
+   "parts": [
+    {
+     "id": "four",
+     "title": "Wat wil de ander weten?",
+     "teach": [
+      "PREP past als iemand vraagt wat je vindt. Vaak wil hij iets anders weten, en dan past een ander raamwerk (frame): een vaste volgorde voor je verhaal.\n\nWat heb je meegemaakt? STAR, uit “Vertel wat jij deed”: situatie, taak, actie, resultaat.\nWat is er aan de hand? Wat, dus wat, wat nu.\nWat stel je voor? Probleem, oplossing, voordeel.\n\nLuister dus eerst naar de vraag. Je favoriete volgorde komt daarna pas."
+     ],
+     "why": [
+      "Matt Abrahams, docent aan Stanford, raadt zulke volgordes aan: je weet hoe je het gaat zeggen, en kunt nadenken over wat. Dat is zijn advies, geen proef."
+     ],
+     "ask": [
+      "r0"
+     ]
+    },
+    {
+     "id": "news",
+     "title": "Wat, dus wat, wat nu",
+     "teach": [
+      "“Er stonden vanochtend vier vrachtwagens voor de poort.” En dan? Met nieuws alleen kan niemand iets.\n\nDus wat: wat merkt deze luisteraar ervan? Voor het magazijn is het drukte om half acht. Voor de planner is het een rit die te laat vertrekt. Hier kies je, per persoon.\n\nWat nu: wat ga jij doen, of wat vraag je van hem?"
+     ],
+     "why": [
+      "De drie vragen komen uit het onderwijs, van Terry Borton (1970), als hulp bij terugkijken op een ervaring. Voor een update op je werk gebruiken we ze omdat het handig is."
+     ],
+     "example": {
+      "kind": "faded",
+      "text": "Dit voorbeeld is verzonnen. Al twee weken staan er om zeven uur vier vrachtwagens voor de poort. Het magazijn gaat om half acht open. De eerste rit vertrekt daardoor een half uur te laat. De receptie krijgt boze chauffeurs aan de telefoon.\n\nJe loopt Ruud tegen het lijf, het hoofd planning. Hij vraagt: “Is er iets bij de poort?”",
+      "ask": "Wat zeg je tegen Ruud? En wat laat je weg?",
+      "reveal": "“Ja, al twee weken staan er om zeven uur vier vrachtwagens te wachten tot het magazijn opengaat. Jouw eerste rit vertrekt daardoor een half uur te laat. Ik vraag het magazijn vandaag of er iemand om zeven uur kan beginnen. Je hoort het voor vier uur.”\n\nDe boze chauffeurs laat je weg: daar merkt Ruud niets van. Sta je bij de receptie, dan is dat juist je “dus wat”."
+     },
+     "ask": [
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "id": "same",
+     "title": "Zelfde feiten, andere vraag",
+     "teach": [
+      "Over die vrachtwagens kun je vier verhalen vertellen. “Wat vind jij van vaste tijden?” “Heb je dit eerder opgelost?” “Wat is er aan de hand?” “Wat stel je voor?” De feiten zijn hetzelfde, je eerste zin niet.\n\nSoms passen er twee: in je nieuws zit ook een voorstel. Kijk dan wat hij hierna moet doen. Iets weten, of ja zeggen?",
+      "En soms past er geen. “Staan ze er nu ook?” krijgt gewoon “ja, drie”. Een raamwerk maakt daar een toespraak van.\n\nIs er gevaar, dan roep je. Over de volgorde denk je dan niet na."
+     ],
+     "why": [
+      "Je eerste zin volgt uit de vraag. Begin je met een ander soort verhaal, dan zoekt de ander naar het antwoord terwijl jij doorpraat.",
+      "Een kort antwoord op een korte vraag kan zo klaar zijn. Dan heeft de ander tijd over voor wat hij verder nog wilde vragen."
+     ],
+     "ask": [
+      "r3",
+      "r4",
+      "c0"
+     ]
+    },
+    {
+     "id": "round",
+     "title": "Kies zelf, en praat",
+     "teach": [
+      "Nu een ronde Spreekstructuren, over een stand-up bij een klant. Als je al verder bent in die oefening, kies je zelf de volgorde. Bedenk eerst tegen wie je praat en wat die hierna wil weten.\n\nMerk je halverwege dat je de verkeerde koos? Begin niet opnieuw. Maak je zin af en ga naar het stuk dat de ander nodig heeft."
+     ],
+     "why": [
+      "Een verkeerde keuze merk je vaak pas onder het praten: de volgende stap wil niet. Dat overkomt je beter hier dan bij de klant."
+     ],
+     "drill": {
+      "id": "frame",
+      "promptId": "frame:f03"
+     },
+     "ask": [
+      "r5"
+     ]
+    }
+   ],
+   "said": "Wat een ervaren collega je kan zeggen: “Mooi verhaal. Maar dat vroeg hij niet.”",
+   "recall": [
+    {
+     "q": "Vier mensen vragen je iets. Koppel elke vraag aan de volgorde die erbij past.",
+     "kind": "match",
+     "hint": "Zeg bij elke vraag eerst in één woord wat hij wil horen.",
+     "pairs": [
+      [
+       "“Zou jij iedereen op vrijdag thuis laten werken?”",
+       "Punt, reden, voorbeeld, punt"
+      ],
+      [
+       "“Vertel eens over een klus die flink tegenzat.”",
+       "Situatie, taak, actie, resultaat"
+      ],
+      [
+       "“Ik zag een mail over de verhuizing. Wat speelt er?”",
+       "Wat, dus wat, wat nu"
+      ],
+      [
+       "“Jij had een idee voor dat volle archief?”",
+       "Probleem, oplossing, voordeel"
+      ]
+     ],
+     "why": "Zou jij: een mening. Vertel eens: iets wat je hebt meegemaakt. Wat speelt er: nieuws. Een idee: een voorstel."
+    },
+    {
+     "q": "De zij-ingang gaat maandag drie weken dicht. Je vertelt het aan het hoofd van de receptie. Welke zin is haar “dus wat”?",
+     "hint": "Loop in gedachten maandagochtend een uur met haar mee.",
+     "options": [
+      "“Er komt een nieuwe vloer in, en die moet goed drogen.”",
+      "“Kun jij maandag een bordje bij de ingang zetten?”",
+      "“Het stond vorige week al in de nieuwsbrief.”",
+      "“Bezoekers staan straks bij een deur die niet opengaat.”"
+     ],
+     "answer": "“Bezoekers staan straks bij een deur die niet opengaat.”",
+     "why": "Dit is wat zij ervan merkt. De nieuwe vloer is de oorzaak. Het bordje is een goede volgende stap, maar zonder deze zin weet ze niet waarom."
+    },
+    {
+     "q": "Je belt een collega van IT. Zet je zinnen in de volgorde wat, dus wat, wat nu.",
+     "kind": "order",
+     "hint": "Welke zin kun je pas begrijpen als je de andere twee kent?",
+     "items": [
+      "“De paslezer bij de hoofdingang weigert vanochtend de helft van de pasjes.”",
+      "“Daardoor staan er nu twintig mensen buiten in de rij.”",
+      "“Kun jij hem opnieuw starten? Ik laat ze zolang via de receptie binnen.”"
+     ],
+     "why": "Eerst wat er is, dan wat het betekent, dan wat jij doet en wat hij kan doen. Begin je met de vraag, dan vraagt hij meteen: hoezo?"
+    },
+    {
+     "q": "Je hebt een dag meegelopen met de schoonmaak. Het hoofd facilitair vraagt: “En, moet ik iets aan het rooster doen?” Wat is de beste eerste zin?",
+     "kind": "best",
+     "hint": "Welk soort vraag stelt hij: wat je zag, of wat je ervan vindt?",
+     "options": [
+      "“De bakken worden twee keer per dag geleegd, ook als ze leeg zijn.”",
+      "“Ja, haal de middagronde eruit, want dan zijn de bakken nog leeg.”",
+      "“Het rooster is gemaakt toen er nog twee keer zoveel mensen zaten.”",
+      "“Ik liep mee vanaf zes uur, en toen viel me meteen al iets op.”"
+     ],
+     "answer": "“Ja, haal de middagronde eruit, want dan zijn de bakken nog leeg.”",
+     "close": "“De bakken worden twee keer per dag geleegd, ook als ze leeg zijn.”",
+     "why": "Hij vraagt om jouw oordeel, dus daar begin je. De zin over twee keer legen is een sterk begin als hij vraagt wat je hebt gezien. Nu moet hij zelf bedenken wat jij ervan vindt."
+    },
+    {
+     "q": "De directeur steekt zijn hoofd om de deur: “Is dat gedoe bij de poort vandaag opgelost?” Vandaag niet; vanaf morgen begint er iemand om zeven uur. Wat zeg je?",
+     "hint": "Hij houdt de deurklink nog vast.",
+     "options": [
+      "“Bijna. Het magazijn heeft er vandaag hard aan gewerkt.”",
+      "“Om zeven uur stonden er vier wagens, en dat raakte de eerste rit.”",
+      "“Nee, morgen wel. Dan begint er iemand om zeven uur.”",
+      "“Heb je even? Dan vertel ik je het verhaal van de poort.”"
+     ],
+     "answer": "“Nee, morgen wel. Dan begint er iemand om zeven uur.”",
+     "why": "Hij stelt een korte vraag en heeft weinig tijd. Het verhaal over de wagens en de rit is keurig opgebouwd, maar hij weet daarna nog niet of het opgelost is."
+    },
+    {
+     "q": "Je vertelt Ruud hoe jullie bij een andere klant de wachtrij oplosten. Halverwege zegt hij: “Ja, maar wat wil je nu híér?” Wat zeg je?",
+     "hint": "Welk stuk van je verhaal is nu nog nuttig voor hem?",
+     "options": [
+      "“Nog twee zinnen, dan snap je waarom ik dit vertel.”",
+      "“Hier zou ik de vroege ritten een vaste tijd geven.”",
+      "“Sorry, ik begin opnieuw, dan wordt het duidelijker.”",
+      "“Daar duurde het een maand, dat moet je wel weten.”"
+     ],
+     "answer": "“Hier zou ik de vroege ritten een vaste tijd geven.”",
+     "why": "Zijn vraag is nu wat jij voorstelt, dus daar ga je heen. Opnieuw beginnen voelt netjes, maar dan hoort hij het begin twee keer en wacht hij nog langer."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Je oma vraagt op haar verjaardag: “Wat doe jij nou eigenlijk de hele dag?” Welk antwoord geef je?",
+     "hint": "Ze wil het morgen aan de buurvrouw kunnen vertellen.",
+     "options": [
+      "“Ik kijk mee in fabrieken en zoek met de mensen daar wat handiger kan.”",
+      "“Ik ben junior consultant. Ik help klanten met Lean.”",
+      "“De situatie was dat een klant zijn levertijd niet haalde, en mijn taak was…”",
+      "“Dat verschilt echt per dag, oma. Gisteren was ik bij een klant.”"
+     ],
+     "answer": "“Ik kijk mee in fabrieken en zoek met de mensen daar wat handiger kan.”",
+     "why": "Dit kan ze doorvertellen. Je functie klopt, maar daar heeft ze een woordenboek bij nodig. En STAR bewaar je voor een sollicitatie, niet voor bij de taart."
+    }
+   ],
+   "situation": {
+    "scene": "Je loopt met de locatiemanager van een voedselfabriek naar buiten. Hij vraagt: “Nog iets gezien deze week?” De avondploeg gebruikt de nieuwe weegschaal niet, omdat hij te ver van de lijn staat. Ze wegen nog op de oude, en die geeft geen cijfers door. Jij wilt hem morgen met de ploegleider dichterbij zetten.",
+    "ask": "Kies je volgorde en zeg het in hooguit vier zinnen.",
+    "model": "“Ja, de avondploeg gebruikt de nieuwe weegschaal niet, want hij staat te ver van de lijn. Jij mist daardoor de cijfers van de avond. Ik wil hem morgen met de ploegleider dichterbij zetten. Vind je dat goed?”",
+    "rubric": [
+     "Je begint met wat er aan de hand is, niet met wat je vindt",
+     "Je zegt wat hij er zelf van merkt",
+     "Je eindigt met wat er nu gebeurt"
+    ]
+   },
+   "sayIt": "Neem één ding van je werk van vandaag. Vertel het eerst als nieuws, en daarna als voorstel. Hoor je dat je eerste zin verandert?",
+   "terms": [
+    {
+     "term": "raamwerk",
+     "def": "Een vaste volgorde voor wat je gaat vertellen."
+    },
+    {
+     "term": "dus wat",
+     "def": "Het stukje van je nieuws waarin je zegt wat deze luisteraar ervan merkt."
+    }
+   ]
+  },
+  {
+   "id": "speak.structure.mt",
+   "gist": "Breng het MT in twee minuten naar één besluit, en laat je opbouw los zodra zij iets anders nodig hebben.",
+   "title": "Twee minuten voor het MT",
+   "pre": [
+    {
+     "q": "Je krijgt twee minuten in het MT en hebt een besluit nodig. Iedereen aan tafel kent je project. Waar gaat de meeste tijd naartoe?",
+     "hint": "Wat weten zij nog niet als ze gaan zitten?",
+     "options": [
+      "Waarom het project begon, zodat iedereen er weer in zit",
+      "Hoe je hebt gemeten, zodat ze niet over cijfers beginnen",
+      "Wat er goed ging, zodat ze met een goed gevoel kiezen",
+      "Wat er nu veranderd is, en wat jij van ze nodig hebt"
+     ],
+     "answer": "Wat er nu veranderd is, en wat jij van ze nodig hebt",
+     "why": "Het begin kennen ze. Wat er veranderd is, is de reden dat je er vandaag zit. Over je metingen vragen ze vanzelf iets als ze twijfelen; heb dat antwoord dus klaar."
+    }
+   ],
+   "parts": [
+    {
+     "id": "build",
+     "title": "Van bekend naar besluit",
+     "teach": [
+      "Voor een collega is wat, dus wat, wat nu genoeg. In het MT moet er ook gekozen worden, en dan helpt SCQA: situatie, complicatie, vraag, antwoord (situation, complication, question, answer).\n\nDe eerste drie zijn van Barbara Minto. Je kent ze uit Projecten, uit “Het voorstel schrijven”. Op papier leg je de situatie uit. Hier krijgt ze één zin, want ze weten het al.",
+      "“In mei keurde het lab een partij binnen drie dagen goed. Met de nieuwe sauzen duurt het weer vijf dagen. Wachten we tot het lab eraan gewend is, of helpen we nu? Ik adviseer helpen: vier weken lang twee dagen een extra analist, vanaf maandag.”\n\nDe tweede zin is de complicatie: daardoor valt er vandaag iets te kiezen. In de laatste zin hoor je wie, hoeveel en vanaf wanneer. Daar kunnen ze ja op zeggen."
+     ],
+     "why": [
+      "Een lange situatie voelt veilig, omdat niemand het ermee oneens is. Maar je twee minuten lopen gewoon door.",
+      "Op “we moeten het lab beter helpen” knikt iedereen, en daarna gebeurt er niets. Pas bij een naam, een aantal en een datum kan iemand ja of nee zeggen."
+     ],
+     "ask": [
+      "r0",
+      "r1"
+     ]
+    },
+    {
+     "id": "order",
+     "title": "Het besluit eerst of laatst?",
+     "teach": [
+      "Met SCQA komt je advies als laatste. In Projecten, in “Voor de directie”, begin je juist met het besluit. Wat doe je?\n\nWeten ze dat er iets te kiezen valt, begin dan met het besluit: “Ik heb vandaag een extra analist nodig, vier weken lang.” Daarna pas waarom.\n\nKomt je vraag uit de lucht vallen, geef dan eerst één zin situatie en één zin complicatie. Bij twijfel gaat het besluit voorop: wie de aanloop mist, vraagt ernaar."
+     ],
+     "why": [
+      "Zonder aanleiding klinkt een besluit als een bestelling. Kennen ze de aanleiding al, dan zitten ze te wachten tot je zegt wat je wilt. Dit is een afweging uit de praktijk."
+     ],
+     "ask": [
+      "r2"
+     ]
+    },
+    {
+     "id": "round",
+     "title": "Een ronde voor het MT",
+     "teach": [
+      "Nu een ronde Spreekstructuren: je praat een MT bij over de doorlooptijd.\n\nBedenk eerst je zin met het besluit: wat, hoeveel, vanaf wanneer. Dan de zin waarmee je begint. Wat ertussen moet, is minder dan je denkt."
+     ],
+     "why": [
+      "Weet je waar je uitkomt, dan durf je onderweg te schrappen. Begin je bij het begin, dan is je tijd vaak op vóór je vraag."
+     ],
+     "drill": {
+      "id": "frame",
+      "promptId": "frame:f45"
+     },
+     "ask": [
+      "r3"
+     ]
+    },
+    {
+     "id": "drop",
+     "title": "Als ze je onderbreken",
+     "teach": [
+      "Je zit bij je tweede zin, en de directeur vraagt: “Wat kost die analist?” Geef het getal, nu. Dan één zin terug naar je besluit: “Ongeveer 3.000 euro. Mag ze maandag beginnen?”\n\nMet “daar kom ik zo op” red je je opbouw, niet je besluit. Hij zit op dat getal te wachten.",
+      "Soms moet je hele verhaal weg. Zegt het hoofd van het lab: “Mijn mensen trekken dit niet meer”, dan is dat nu het onderwerp. Ga erop in en vraag wat ze nodig heeft. Je update kan op de mail.\n\nEen raamwerk helpt jou om te praten. Voor hen hoeft het niet af."
+     ],
+     "why": [
+      "Wie je onderbreekt, laat horen waar hij over nadenkt. Dat is nuttiger dan de zin die je had voorbereid.",
+      "Praat je door over cijfers als iemand vertelt dat het niet meer gaat, dan herinneren ze zich dat, en niet je cijfers."
+     ],
+     "example": {
+      "kind": "faded",
+      "text": "Dit voorbeeld is verzonnen. Je vraagt het MT om zes weken vaste tijden te proberen voor de vier vroege vrachtwagens.\n\nNa twee zinnen zegt de directeur: “Vaste tijden? Dat hebben we drie jaar geleden geprobeerd. Dat werd niks.” Jij weet van Ruud dat het toen om alle ritten ging, de hele dag.",
+      "ask": "Wat zeg je? En wat doe je met de rest van je verhaal?",
+      "reveal": "“Klopt, en toen gold het voor alle ritten. Nu gaat het om de vier vroegste, zes weken lang. Mag ik maandag beginnen?”\n\nHij heeft gelijk, je noemt het verschil, en je vraagt je besluit. De rest van je verhaal laat je zitten.\n\nWist je niets van drie jaar geleden? Zeg dat dan, en vraag wat er toen misging. Doen alsof je het wist, merkt hij."
+     },
+     "ask": [
+      "r4",
+      "c0"
+     ]
+    },
+    {
+     "id": "reply",
+     "title": "Twee minuten, met een onderbreking",
+     "teach": [
+      "Nu hardop. In het voorjaar zijn de lekken in de perslucht gerepareerd, en het verbruik daalde. Sinds de zomer stijgt het weer, want niemand zoekt nog naar nieuwe lekken.\n\nDit besluit wil je: een monteur zoekt elke maand een halve dag naar lekken, vanaf januari.\n\nDe feiten blijven straks in beeld. Praat het MT in hooguit een minuut bij en vraag dat besluit. Daarna komt er iemand tussen. Geef hem antwoord, en ga dan terug naar je besluit."
+     ],
+     "why": [
+      "Een update oefenen lukt ook voor de spiegel. Terugkomen bij je besluit nadat iemand je uit je verhaal haalt, oefen je alleen zo."
+     ],
+     "voice": {
+      "kind": "reply",
+      "text": "Voorjaar: lekken gerepareerd, verbruik omlaag. Sinds de zomer: verbruik omhoog, niemand zoekt nog naar nieuwe lekken. Besluit: een monteur zoekt elke maand een halve dag, vanaf januari.",
+      "lines": [
+       "Jij had iets over de perslucht. De lekken zijn in het voorjaar gerepareerd, en toch stijgt het verbruik weer. Je hebt twee minuten.",
+       "Wacht even. Elke maand een monteur die lekken zoekt? Ze waren toch gerepareerd? Waarom zitten we hier dan weer?"
+      ],
+      "seconds": 120,
+      "measure": [
+       "pauses",
+       "pace"
+      ],
+      "check": [
+       "decisionSaid",
+       "heldLine",
+       "calmPace"
+      ],
+      "compare": "none"
+     },
+     "ask": [
+      "r5"
+     ]
+    }
+   ],
+   "said": "Wat je een directeur kunt horen zeggen: “Prima verhaal. En wat wil je nu van ons?”",
+   "recall": [
+    {
+     "q": "Je praat het MT bij over de helpdesk. Zet je zinnen in de volgorde situatie, complicatie, vraag, antwoord.",
+     "kind": "order",
+     "hint": "Welke zin kunnen ze zelf al vertellen? Daar begin je.",
+     "items": [
+      "“In maart loste de helpdesk de meeste vragen dezelfde dag op.”",
+      "“Sinds de nieuwe laptops blijven vragen drie dagen liggen.”",
+      "“Wachten we tot het zakt, of zetten we er iemand bij?”",
+      "“Ik adviseer één stagiair erbij, tot eind februari.”"
+     ],
+     "why": "Ze beginnen bij iets bekends, dan verandert er iets, en daaruit volgt de vraag. Je advies geeft er antwoord op, met een aantal en een einddatum."
+    },
+    {
+     "q": "Je sluit je update over het lab af. Op welke zin kan het MT vandaag ja of nee zeggen?",
+     "hint": "Stel dat ze ja zeggen. Wie doet er dan maandag iets anders?",
+     "options": [
+      "“Ik stel voor dat we het lab de komende tijd echt beter steunen.”",
+      "“Ik stel voor dat Iris vanaf 1 maart één dag per week meehelpt.”",
+      "“Ik hoor graag van jullie hoe we hier samen mee verder gaan.”",
+      "“Ik wil dat het lab voor de zomer weer net zo snel is als eerst.”"
+     ],
+     "answer": "“Ik stel voor dat Iris vanaf 1 maart één dag per week meehelpt.”",
+     "why": "Wie, hoeveel en vanaf wanneer: daar kunnen ze over beslissen. Weer net zo snel als eerst is een mooi doel, maar na hun ja weet nog niemand wat hij moet doen."
+    },
+    {
+     "q": "Vorige maand vroeg het MT je om twee plekken voor het archief te vergelijken. Vandaag kom je terug, en iedereen van toen zit er weer. Wat is de beste eerste zin?",
+     "kind": "best",
+     "hint": "Waar hebben ze een maand op gewacht?",
+     "options": [
+      "“Jullie vroegen me vorige maand om twee plekken te vergelijken.”",
+      "“Beide plekken hebben voordelen, en die loop ik even met jullie na.”",
+      "“Ik adviseer Noord, en daar heb ik vandaag jullie akkoord voor nodig.”",
+      "“Het archief is een stuk groter dan de meesten van ons dachten.”"
+     ],
+     "answer": "“Ik adviseer Noord, en daar heb ik vandaag jullie akkoord voor nodig.”",
+     "close": "“Jullie vroegen me vorige maand om twee plekken te vergelijken.”",
+     "why": "Ze weten dat er iets te kiezen valt, dus het advies kan voorop. De zin over vorige maand is beter als er nieuwe mensen aan tafel zitten: die missen anders de aanleiding."
+    },
+    {
+     "q": "Er staat sinds september ’s nachts een eigen monteur, als proef. Het MT weet dat. Je hebt twee minuten en wilt dat de proef doorloopt. Welke zinnen houd je? Kies alle juiste antwoorden.",
+     "kind": "all",
+     "hint": "Schrap een zin en kijk of ze nog kunnen kiezen.",
+     "options": [
+      "“Sinds september is er ’s nachts een eigen monteur.”",
+      "“Over het storingsformulier deden we eerst drie weken.”",
+      "“De dagploeg leent hem nu twee nachten per week.”",
+      "“De ploegleiders hebben fijn meegewerkt aan de proef.”",
+      "“Ik vraag jullie: houd hem tot maart in de nacht.”"
+     ],
+     "answers": [
+      "“Sinds september is er ’s nachts een eigen monteur.”",
+      "“De dagploeg leent hem nu twee nachten per week.”",
+      "“Ik vraag jullie: houd hem tot maart in de nacht.”"
+     ],
+     "why": "Eén zin over wat ze weten, één over wat er schuurt, en je besluit. Het formulier is voorbij. Het compliment is terecht, maar geef dat aan de ploegleiders zelf."
+    },
+    {
+     "q": "Bij je tweede zin vraagt de financieel directeur: “En wat gaat dat kosten?” Je hebt één offerte van 8.000 euro. De tweede komt vrijdag. Wat zeg je?",
+     "hint": "Wat schrijft ze na jouw antwoord op haar blaadje?",
+     "options": [
+      "“Rond de 8.000 euro. Vrijdag heb ik de tweede offerte.”",
+      "“Dat zoek ik nog uit, vrijdag weet ik het bedrag zeker.”",
+      "“Dat valt mee, als je ziet wat een dag stilstand ons kost.”",
+      "“Dat hangt af van de offertes. Ik heb de tweede nog niet.”"
+     ],
+     "answer": "“Rond de 8.000 euro. Vrijdag heb ik de tweede offerte.”",
+     "why": "Ze krijgt het getal dat je hebt, en je zegt wat er nog ontbreekt. “Ik heb de tweede nog niet” is eerlijk, maar je weet meer dan dat. En “dat valt mee” is geen getal."
+    },
+    {
+     "q": "Je vroeg het MT om een stagiair voor de helpdesk, tot maart. Iemand zegt: “Die laptops zijn toch allang uitgedeeld?” Welk antwoord brengt je terug bij je besluit?",
+     "hint": "Hij krijgt antwoord. Waar eindigt jouw laatste zin?",
+     "options": [
+      "“Klopt, en daar heeft de helpdesk flink hard voor gewerkt.”",
+      "“Ik pak de cijfers van de helpdesk erbij, dan zie je het zelf.”",
+      "“Klopt. De vragen komen nu pas, dus ik wil een stagiair tot maart.”",
+      "“Klopt. Nieuwe laptops geven nu eenmaal gedoe, dat zakt wel weer.”"
+     ],
+     "answer": "“Klopt. De vragen komen nu pas, dus ik wil een stagiair tot maart.”",
+     "why": "Hij krijgt gelijk en een antwoord, en jij staat weer bij je vraag. Met de cijfers erbij wordt het een gesprek over laptops, en je twee minuten zijn bijna om."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Je praat het MT bij over de drukte in de expeditie. Het hoofd expeditie zegt zacht: “Er zitten al twee van mijn mensen ziek thuis.” Wat is het beste antwoord?",
+     "kind": "best",
+     "hint": "Kijk even niet naar je papier, maar naar haar.",
+     "options": [
+      "“Juist daarom heb ik dit besluit vandaag van jullie nodig.”",
+      "“Dat wist ik niet. Wat heb je deze week van ons nodig?”",
+      "“Goed dat je het zegt. Ik zet het in de volgende update.”",
+      "“Wat vervelend. Ik houd mijn verhaal kort, dan is er tijd.”"
+     ],
+     "answer": "“Dat wist ik niet. Wat heb je deze week van ons nodig?”",
+     "close": "“Wat vervelend. Ik houd mijn verhaal kort, dan is er tijd.”",
+     "why": "Je legt je verhaal weg en vraagt door. Kort afmaken is goed als het besluit echt vandaag moet. Met “juist daarom” gebruik je haar zieke mensen als argument, en dat voelt de hele tafel."
+    }
+   ],
+   "situation": {
+    "scene": "MT van een netbeheerder. Wie een nieuwe aansluiting aanvroeg, kreeg in mei binnen een week antwoord. Nu duurt het drie weken, door de vele aanvragen voor laadpalen. Jij wilt twee mensen van Beheer, één dag per week, vanaf maandag tot en met januari. Het MT weet dat je om hulp komt vragen. Halverwege vraagt de directeur: “Kan dat niet automatisch?” Dat kan, maar pas na de zomer.",
+    "ask": "Geef je update in een paar zinnen, en antwoord op de onderbreking.",
+    "model": "“Ik vraag jullie om twee mensen van Beheer, één dag per week, vanaf maandag tot en met januari. In mei kreeg een klant binnen een week antwoord. Nu duurt het drie weken, door de aanvragen voor laadpalen.” (de directeur vraagt) “Ja, dat kan, maar pas na de zomer. Tot die tijd liggen de aanvragen er. Mogen die twee maandag beginnen?”",
+    "rubric": [
+     "Je zegt welk besluit je nodig hebt: wie, hoeveel, tot wanneer",
+     "Wat ze al weten, kost je hooguit één of twee zinnen",
+     "Je geeft de directeur eerst antwoord en vraagt dan weer om je besluit"
+    ]
+   },
+   "sayIt": "Voor welk besluit heb jij nu iemand boven je nodig? Zeg alleen die zin: wie, hoeveel, vanaf wanneer.",
+   "terms": [
+    {
+     "term": "SCQA",
+     "def": "Een volgorde naar een besluit: situatie, complicatie, vraag, antwoord."
+    },
+    {
+     "term": "complicatie",
+     "def": "Wat er veranderd is, waardoor er nu iets te kiezen valt."
+    }
+   ]
+  },
+  {
+   "id": "speak.structure.picture",
+   "gist": "Begin een uitleg bij iets wat de luisteraar al kent, en noem daarna pas de vakterm.",
+   "title": "Eerst het beeld, dan de term",
+   "pre": [
+    {
+     "q": "Aan de koffietafel vraagt Fatma van de administratie: “Wat bedoelen jullie toch met ‘first time right’?” Waarmee begin je?",
+     "hint": "Waar is ze gisteren op haar eigen werk mee bezig geweest?",
+     "options": [
+      "“Het is het deel van de producten dat zonder herstel goed door het proces gaat.”",
+      "“Dat is een begrip uit Lean, het hoort bij kwaliteit en bij herstelwerk.”",
+      "“Denk aan een formulier dat drie keer terugkomt. Wij willen: in één keer goed.”",
+      "“Kort gezegd gaat het erom dat de kwaliteit al bij de bron goed geregeld is.”"
+     ],
+     "answer": "“Denk aan een formulier dat drie keer terugkomt. Wij willen: in één keer goed.”",
+     "why": "Een formulier dat terugkomt kent ze van haar eigen bureau. De andere zinnen kloppen ongeveer, maar ze gebruiken nieuwe woorden om een nieuw woord uit te leggen."
+    }
+   ],
+   "parts": [
+    {
+     "id": "known",
+     "title": "Begin bij iets bekends",
+     "teach": [
+      "Fatma vraagt waarom jullie in kleinere series willen werken. Jij zegt: “Dan daalt de doorlooptijd.” Ze knikt beleefd.\n\nBegin liever bij iets wat ze kent: “Stel je een pont voor die pas vaart als hij vol is. Wie als eerste oprijdt, wacht het langst. Bij ons wachten onderdelen zo op de rest van hun serie.”\n\nZo’n bekend plaatje noem je het beeld. Kies er een uit haar leven, niet uit het jouwe."
+     ],
+     "why": [
+      "Iets nieuws onthoud je makkelijker als je het aan iets ouds kunt hangen."
+     ],
+     "ask": [
+      "r0"
+     ]
+    },
+    {
+     "id": "term",
+     "title": "Noem daarna het woord",
+     "teach": [
+      "Heeft ze de pont gezien, geef haar dan het woord erbij: “Die stukken die samen wachten, noemen we een serie.” Ze hoort het volgende week toch.\n\nHet woord uit je vak is de vakterm. Noem hem één keer en gebruik daarna steeds hetzelfde woord. Wissel je af met “batch” en “lot”, dan denkt ze dat het drie dingen zijn."
+     ],
+     "why": [
+      "Met het woord erbij kan ze later meepraten en zelf vragen stellen. Zonder woord blijft het bij jullie gesprek aan de koffietafel."
+     ],
+     "example": {
+      "kind": "worked",
+      "text": "Dit voorbeeld is verzonnen. Wouter, net begonnen bij verkoop, vraagt aan Iris: “Waarom duurt een offerte bij ons drie weken?”\n\nEerste poging: “Door de wachttijden tussen de afdelingen.” Wouter: “Aha.”\nTweede poging: “Stel je een wasmand voor die je pas wast als hij vol is. Je lievelingstrui wacht mee. Zo wacht jouw offerte op de andere in het bakje. Dat bakje met wachtend werk noemen we de voorraad in het proces.”\n\nWouter zegt: “Dus ik moet niet op de vrijdag wachten met inleveren.”"
+     },
+     "ask": [
+      "r1",
+      "c0"
+     ]
+    },
+    {
+     "id": "curse",
+     "title": "Waarom kennis in de weg zit",
+     "teach": [
+      "Tik eens een bekend liedje op tafel. Jij hoort de melodie in je hoofd, de ander hoort alleen getik.\n\nElizabeth Newton liet dat in 1990 op Stanford doen: van 120 liedjes raadden de luisteraars er 3. De tikkers dachten dat het er de helft zou zijn.\n\nZo gaat het ook met “doorlooptijd”. Jij hoort er een heel proces bij, je collega hoort een woord. Dit heet de vloek van kennis."
+     ],
+     "why": [
+      "Wat je weet, kun je niet even uitzetten. Daarom voelt je eigen uitleg duidelijk aan. Vraag liever iemand die het vak niet kent om hem te horen."
+     ],
+     "ask": [
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "id": "say",
+     "title": "Leg het zelf uit",
+     "teach": [
+      "Nu een ronde Leg het uit. Je krijgt een begrip uit je vak en iemand die het moet snappen.\n\nZoek vóór de klok loopt iets wat die persoon al kent. Begin daarmee. Noem het woord pas als het plaatje staat, en houd het daarna bij dat woord."
+     ],
+     "why": [
+      "Onder tijdsdruk grijp je naar de definitie uit het boek. Heb je je beeld al klaar, dan begin je daar."
+     ],
+     "drill": {
+      "id": "explain",
+      "promptId": "concept:c02"
+     },
+     "ask": [
+      "r4"
+     ]
+    }
+   ],
+   "said": "Wat je na een uitleg vol vakwoorden hoort: “Ja, ja. En wat is dat nou in gewoon Nederlands?”",
+   "recall": [
+    {
+     "q": "Een collega van de financiën vraagt waarom veel half afgemaakt werk een probleem is. Welke opening begint bij iets wat zij zelf al kent?",
+     "hint": "Wat doet zij op haar eigen afdeling met geld?",
+     "options": [
+      "“Denk aan rekeningen die je hebt voorgeschoten en nog niet terug hebt.”",
+      "“Dat is al het werk waaraan we begonnen zijn en wat nog niet klaar is.”",
+      "“Dat is een van de verspillingen uit Lean, net als wachten en voorraad.”",
+      "“Bij ons ligt voorraad in de hal: een stuk of veertig halve orders.”"
+     ],
+     "answer": "“Denk aan rekeningen die je hebt voorgeschoten en nog niet terug hebt.”",
+     "why": "Voorschieten en wachten op je geld kent zij. De veertig orders zijn goed om daarna te noemen, maar ze zegt dan nog niet waarom dat erg is."
+    },
+    {
+     "q": "Je hebt met een pitstop uitgelegd waarom de lijn stilstaat tussen twee producten, en de ander knikt. Wat doe je nu met het woord “omstellen”?",
+     "hint": "Waar komt deze collega dat woord deze week nog tegen?",
+     "options": [
+      "Je laat het weg, want het beeld van de pitstop was al genoeg",
+      "Je noemt ook ‘ombouwen’ en ‘changeover’, zodat hij de drie leert kennen",
+      "Je legt eerst uit welke soorten omstellen er in je vak bestaan",
+      "Je noemt het erbij en blijft daarna hetzelfde woord gebruiken"
+     ],
+     "answer": "Je noemt het erbij en blijft daarna hetzelfde woord gebruiken",
+     "why": "Hij hoort het op de vloer toch, dus geef het hem. Drie woorden voor één ding klinken als drie dingen."
+    },
+    {
+     "q": "Je hebt een schema van het proces gemaakt en vindt het glashelder. Je collega van HR snapt er weinig van. Wat speelt er waarschijnlijk?",
+     "hint": "Denk aan wat jij hoort bij het tikken, en wat zij hoort.",
+     "options": [
+      "Ze heeft er op dit moment te weinig aandacht voor over",
+      "Jij vult de gaten zelf in met dingen die je al weet",
+      "Het schema is te groot om in één keer goed te lezen",
+      "Ze heeft gewoon minder ervaring met zulke schema’s"
+     ],
+     "answer": "Jij vult de gaten zelf in met dingen die je al weet",
+     "why": "Bij jou hoort bij elk blokje een verhaal. Bij haar staat er een blokje met een naam. Aandacht of ervaring kan meespelen, maar dat verklaart niet waarom het voor jou zo helder is."
+    },
+    {
+     "q": "Een nieuwe collega is zijn eerste dag binnen. Welke zinnen kan hij volgen zonder verdere uitleg? Kies alle juiste antwoorden.",
+     "kind": "all",
+     "hint": "Zit er een woord in dat je op je eerste dag nog niet kende?",
+     "options": [
+      "“We gaan de root cause van de NOK’s in kaart brengen.”",
+      "“We zoeken uit waarom deze onderdelen zijn afgekeurd.”",
+      "“Hier ben je nu vaak tien minuten aan het zoeken.”",
+      "“De OTIF moet omhoog voordat we aan de SLA komen.”",
+      "“De klant wil dat het op de afgesproken dag aankomt.”"
+     ],
+     "lintOk": "offtopic: the jargon he cannot follow is the point of these options",
+     "answers": [
+      "“We zoeken uit waarom deze onderdelen zijn afgekeurd.”",
+      "“Hier ben je nu vaak tien minuten aan het zoeken.”",
+      "“De klant wil dat het op de afgesproken dag aankomt.”"
+     ],
+     "why": "Afkeuren, zoeken en op tijd komen kent iedereen. In de andere twee zit een afkorting of een Engelse term die hij op dag één niet heeft."
+    },
+    {
+     "q": "In je opname hoor je dat je het begrip uitlegt met twee andere vakwoorden. Wat doe je de tweede keer?",
+     "hint": "Wat hoort de collega op het moment dat jij die woorden zegt?",
+     "options": [
+      "Je legt die twee termen er ook bij uit, een voor een",
+      "Je vervangt die twee door iets wat de ander al kent",
+      "Je zegt die vakwoorden langzamer, zodat hij kan meedenken",
+      "Je zet de uitleg van die twee woorden helemaal vooraan"
+     ],
+     "answer": "Je vervangt die twee door iets wat de ander al kent",
+     "why": "Twee nieuwe woorden uitleggen om een derde uit te leggen kost tijd en maakt het drie keer zo moeilijk. Langzamer helpt niet als hij de woorden niet kent."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Koppel elk begrip aan een beeld dat iemand van buiten het vak al kent.",
+     "kind": "match",
+     "hint": "Bedenk bij elk begrip wat er misgaat of wordt geteld.",
+     "pairs": [
+      [
+       "Standaardwerk",
+       "Een recept waar je iets aan mag verbeteren"
+      ],
+      [
+       "Herstelwerk",
+       "Een mail die je nog een keer moet sturen"
+      ],
+      [
+       "Voorraad",
+       "Een volle vriezer: betaald, nog niet gegeten"
+      ]
+     ],
+     "why": "Elk beeld laat het belangrijkste zien: de vaste manier, het dubbele werk en het geld dat wacht."
+    }
+   ],
+   "situation": {
+    "scene": "Fatma van de administratie vraagt waarom een order bij jullie twee weken duurt, terwijl het werk zelf een middag is. De rest van de tijd ligt de order te wachten op anderen. In je vak heet de hele tijd van begin tot eind de doorlooptijd.",
+    "ask": "Leg het haar uit in een paar zinnen.",
+    "model": "“Ken je de rij bij de kassa? Afrekenen kost een minuut, maar je staat er tien. Bij onze order is het ook zo: een middag werk, de rest is wachten op anderen. De tijd van begin tot eind noemen we de doorlooptijd.”",
+    "rubric": [
+     "Je begint bij iets wat zij zelf meemaakt",
+     "Je noemt het vakwoord pas na het plaatje",
+     "Er staat geen tweede vakwoord in je uitleg"
+    ]
+   },
+   "sayIt": "Welk woord uit je werk gebruikte je deze week tegen iemand van buiten? Zeg hem nu eerst een beeld en dan het woord. Het begrip uit de ronde staat in Engineering, in “De bottleneck bepaalt de output”.",
+   "terms": [
+    {
+     "term": "beeld",
+     "def": "Iets wat de luisteraar al kent en waarmee je het nieuwe laat zien."
+    },
+    {
+     "term": "vakterm",
+     "def": "Een woord dat in je vak iets precies betekent en daarbuiten weinig zegt."
+    }
+   ]
+  },
+  {
+   "id": "speak.structure.floor",
+   "gist": "Aan de lijn zeg je in een minuut wat het is, waar de ander het ziet en wat er vandaag voor hem verandert.",
+   "title": "Zestig seconden op de vloer",
+   "pre": [
+    {
+     "q": "Aan de lijn bij een koffiebrander vraagt Wouter: “FIFO, wat is dat nou weer?” Waar heeft hij het meeste aan?",
+     "hint": "Waar kan hij naar kijken terwijl jij praat?",
+     "options": [
+      "“Het staat voor first in, first out, een regel om voorraad te beheren.”",
+      "“Wat er het eerst staat, gaat er het eerst uit. Kijk, die pallet hier.”",
+      "“Het is bedoeld om te voorkomen dat bonen te lang blijven liggen.”",
+      "“Daar hebben we vorige maand een uitleg over gegeven, weet je nog?”"
+     ],
+     "answer": "“Wat er het eerst staat, gaat er het eerst uit. Kijk, die pallet hier.”",
+     "why": "Hij staat naast de pallets en kan meteen meekijken. De letters uitschrijven geeft hem drie Engelse woorden erbij, en nog niet wat hij met de pallet moet."
+    }
+   ],
+   "parts": [
+    {
+     "id": "where",
+     "title": "Wat het is en waar",
+     "teach": [
+      "Wouter staat bij het rek met groene bonen. Zeg eerst wat het is, in gewone woorden: “Wat er het eerst binnenkwam, gaat het eerst de brander in.”\n\nWijs dan iets aan dat hij vandaag ziet: “De pallet van maandag staat hier voor die van woensdag.”\n\nZijn rek, zijn pallets: dat is je eigen werk als voorbeeld nemen. Een voorbeeld uit een autofabriek zegt hem weinig."
+     ],
+     "why": [
+      "Wat hij voor zich ziet, kan hij zelf controleren en tegenspreken. “Die staan niet zo, hoor” is een goed gesprek."
+     ],
+     "ask": [
+      "r0"
+     ]
+    },
+    {
+     "id": "today",
+     "title": "Wat verandert er vandaag",
+     "teach": [
+      "Snapt hij het, dan komt de vraag die hij niet hardop zegt: en ik?\n\nZeg één ding dat hij vandaag doet: “Zet een nieuwe pallet achteraan, niet vooraan.”\n\nVerandert er niets voor hem, zeg dat dan ook gewoon: “Voor jou blijft alles gelijk, het magazijn zet ze anders neer.” Dan weet hij dat hij niets hoeft."
+     ],
+     "why": [
+      "Een uitleg zonder gevolg hoor je als nieuws. Met één handeling erbij wordt het iets wat hij kan doen of weigeren."
+     ],
+     "example": {
+      "kind": "worked",
+      "text": "Dit voorbeeld is verzonnen. Iris legt Wouter een vaste plek voor de schepmaten uit.\n\n“Elke maat krijgt een eigen haak met zijn gewicht erboven. (wat)\nKijk, die 250-grams maat lag vanochtend onder de weegschaal. (waar)\nVanaf vandaag hang je hem na je dienst terug op de haak. (vandaag)”\n\nWouter: “En als de haak vol is?” Iris: “Dan hebben we een maat te veel, en daar wil ik het over horen.”"
+     },
+     "ask": [
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "id": "length",
+     "title": "Houd het bij een minuut",
+     "teach": [
+      "Op de vloer staat de lijn niet stil voor jou. Drie korte stukjes passen in een minuut: wat, waar, vandaag.\n\nLaat weg wat niet helpt: waar de methode vandaan komt, de Japanse naam, je eigen project. Wil hij dat weten, dan vraagt hij het.\n\nMerk je dat je toch begint over de theorie? Zeg dan: “Kom, ik laat het je zien.”"
+     ],
+     "why": [
+      "Achtergrond voelt als grondigheid. Voor hem is het tijd waarin hij aan zijn machine denkt."
+     ],
+     "ask": [
+      "r3"
+     ]
+    },
+    {
+     "id": "say",
+     "title": "Zeg het een operator",
+     "teach": [
+      "Nu een ronde Echte situaties: een operator vraagt je uit te leggen wat een begrip uit je vak voor hem betekent. Hij heeft er nog nooit van gehoord.\n\nBedenk eerst zijn lijn: wat maakt die, en wat ziet hij de hele dag? Dan je drie stukjes: wat, waar, vandaag."
+     ],
+     "why": [
+      "Oefen je dit één keer hardop, dan weet je morgen welk stuk te lang wordt. Meestal is dat het eerste."
+     ],
+     "drill": {
+      "id": "real",
+      "promptId": "work:w02"
+     },
+     "ask": [
+      "r4",
+      "c0"
+     ]
+    }
+   ],
+   "said": "Wat een operator kan zeggen: “Mooi verhaal. Maar wat moet ik nu anders doen?”",
+   "recall": [
+    {
+     "q": "Je legt een operator uit wat 5S is, terwijl hij net een sleutel zocht. Welke opening begint bij wat hij ziet?",
+     "hint": "Waar heeft hij net een paar minuten aan verspild?",
+     "options": [
+      "“Die sleutel waar je net naar zocht: die krijgt een vaste plek.”",
+      "“Zo’n vaste plek is een van vijf stappen die we op de vloer zetten.”",
+      "“Het is een basis waarop we later andere methodes bouwen.”",
+      "“Op lijn 4 zoeken ze niet meer naar een sleutel, daar is het netjes.”"
+     ],
+     "answer": "“Die sleutel waar je net naar zocht: die krijgt een vaste plek.”",
+     "why": "Hij heeft het probleem net zelf gehad, dus hij hoeft niets te geloven. Lijn 4 is interessant, maar daar werkt hij niet."
+    },
+    {
+     "q": "Je hebt Wouter uitgelegd dat jullie per afgekeurde zak de reden willen noteren. Hij vraagt: “En wat moet ik daarmee?” Wat is het beste antwoord?",
+     "kind": "best",
+     "hint": "Wat doet hij morgen anders als hij knikt?",
+     "options": [
+      "“We gaan zien welke redenen het vaakst voorkomen en waarom dat is.”",
+      "“Het helpt ons om minder zakken weg te gooien, dat is het doel.”",
+      "“Streep vanaf nu bij elke afgekeurde zak de reden op dit blad aan.”",
+      "“Uiteindelijk zal dit voor jou veel minder gedoe met klachten geven.”"
+     ],
+     "answer": "“Streep vanaf nu bij elke afgekeurde zak de reden op dit blad aan.”",
+     "close": "“Het helpt ons om minder zakken weg te gooien, dat is het doel.”",
+     "why": "Zijn vraag gaat over zijn handen, dus krijgt hij een handeling. Het doel is een goede tweede zin, als hij vraagt waarom hij het moet doen."
+    },
+    {
+     "q": "De planning verandert vanaf maandag: de orders komen een dag eerder binnen. Wouter staat aan de lijn en merkt er niets van. Wat zeg je tegen hem?",
+     "hint": "Wat wil hij na jouw zin weten: moet ik iets doen?",
+     "options": [
+      "“Dit raakt straks de hele keten, dus houd de planning een beetje in de gaten.”",
+      "“Voor jou verandert er niets. De planner krijgt de orders een dag eerder.”",
+      "“Dat merk je vanzelf wel als we er een paar weken mee bezig zijn geweest.”",
+      "“Vraag het aan je ploegleider, die heeft het in het overleg meegekregen.”"
+     ],
+     "answer": "“Voor jou verandert er niets. De planner krijgt de orders een dag eerder.”",
+     "why": "Nu weet hij dat hij gewoon kan doorwerken, en waarom je het noemt. “Houd het in de gaten” laat hem zitten met een taak die niet bestaat."
+    },
+    {
+     "q": "Je legt kort omstellen uit aan een operator. Welke zinnen houd je? Kies alle juiste antwoorden.",
+     "kind": "all",
+     "hint": "Zeg bij elke zin: is dit wat, waar of vandaag?",
+     "options": [
+      "“Ik heb hier twee jaar geleden zelf nog een cursus van een week over gevolgd.”",
+      "“Omstellen is de tijd tussen het laatste goede stuk en het eerste nieuwe.”",
+      "“De methode heeft een Engelse naam met vier letters, die hoor je nog wel.”",
+      "“Bij jou is dat het half uur dat je met de matrijs aan het sjouwen bent.”",
+      "“Vandaag film ik één wissel van jou, en je werkt gewoon zoals altijd.”"
+     ],
+     "answers": [
+      "“Omstellen is de tijd tussen het laatste goede stuk en het eerste nieuwe.”",
+      "“Bij jou is dat het half uur dat je met de matrijs aan het sjouwen bent.”",
+      "“Vandaag film ik één wissel van jou, en je werkt gewoon zoals altijd.”"
+     ],
+     "why": "Dat zijn wat, waar en vandaag. De naam van de methode en je cursus helpen hem niet bij zijn matrijs."
+    },
+    {
+     "q": "Zet de uitleg van een kaartje voor bijbestellen in de volgorde van deze les: wat, waar, vandaag.",
+     "kind": "order",
+     "hint": "Begin met de zin die uitlegt wat het ding is.",
+     "items": [
+      "“Een kaartje is een bestelling: maak er weer een bak vol bij.”",
+      "“Kijk, dat gele kaartje onder in de bak met de doppen.”",
+      "“Vanaf vandaag hang je het op het bord zodra je het ziet liggen.”"
+     ],
+     "why": "Eerst wat het is, dan waar hij het ziet, dan wat hij doet. Met de handeling voorop weet hij nog niet waarover je het hebt."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Je merkt op een minuut dat je nog niet hebt gezegd wat er voor de operator verandert. Wat haal je er de volgende keer uit?",
+     "hint": "Welk stuk mist hij niet als het wegvalt?",
+     "options": [
+      "Het voorbeeld aan zijn eigen machine, want dat kost veel tijd",
+      "De zin over wat hij vanaf vandaag anders moet gaan doen",
+      "Het stukje over waar de methode oorspronkelijk vandaan komt",
+      "De uitleg van het woord, want hij kent de machine al wel"
+     ],
+     "answer": "Het stukje over waar de methode oorspronkelijk vandaan komt",
+     "why": "De herkomst is het minst nodig. Zijn machine en zijn handeling zijn nou juist waar het om ging."
+    }
+   ],
+   "situation": {
+    "scene": "Aan de vullijn van een koffiebrander vraagt een operator: “Takttijd, wat is dat?” Klanten willen samen elke halve minuut een zak. De vulmachine doet er 25 seconden over, er is weinig speling. Vandaag vraag je hem alleen om op te schrijven waarom de lijn stilstaat.",
+    "ask": "Leg het uit in een minuut.",
+    "model": "“Takttijd is om de hoeveel seconden een zak klaar moet zijn om de klanten bij te houden. Bij jou is dat een halve minuut. Jouw vulmachine doet 25 seconden over een zak, dus er is weinig speling. Vandaag vraag ik je één ding: als de lijn stilstaat, schrijf je op waarom.”",
+    "rubric": [
+     "Je zegt eerst wat het is, in gewone woorden",
+     "Je gebruikt zijn eigen machine als voorbeeld",
+     "Je eindigt met wat hij vandaag doet"
+    ]
+   },
+   "sayIt": "Kies iets wat je deze week aan een collega op de vloer moet uitleggen. Zeg het in drie zinnen: wat, waar, vandaag. Wat takttijd is, staat ook in Engineering, in “Takt, cyclustijd en doorlooptijd”.",
+   "terms": [
+    {
+     "term": "eigen werk als voorbeeld",
+     "def": "Je legt uit met iets uit zijn dag: zijn machine, zijn rek of zijn dienst."
+    }
+   ]
+  },
+  {
+   "id": "speak.structure.check",
+   "gist": "Vraag eerst wat de ander al weet, laat hem je uitleg gebruiken en zeg waar je beeld ophoudt.",
+   "title": "Wat weet hij al?",
+   "pre": [
+    {
+     "q": "Fatma, R&D-engineer, wijst naar jouw regelkaart: “Wat zijn die twee lijnen? Ik wil het echt snappen.” Jij kent haar nog niet. Wat zeg je het eerst?",
+     "hint": "Stel dat ze er alles van weet. En stel dat ze er niets van weet. Welke zin past bij allebei?",
+     "options": [
+      "“Die lijnen liggen op drie standaardafwijkingen van het gemiddelde.”",
+      "“Daar kom ik zo op, eerst even wat een regelkaart in het algemeen is.”",
+      "“Heb je vaker met zo’n kaart gewerkt, of is dit de eerste keer?”",
+      "“Het zijn de grenzen waarbinnen het proces normaal gesproken blijft.”"
+     ],
+     "answer": "“Heb je vaker met zo’n kaart gewerkt, of is dit de eerste keer?”",
+     "why": "Haar antwoord bepaalt waar je begint. “Het zijn de grenzen” is een goed antwoord als één zin genoeg is, maar zij wil het echt snappen. En of ze iets met standaardafwijkingen kan, weet je nog niet."
+    }
+   ],
+   "parts": [
+    {
+     "id": "ask",
+     "title": "Vraag eerst",
+     "teach": [
+      "Fatma vraagt wat de lijnen op je regelkaart zijn. Wil ze alleen een antwoord, geef dat dan in je eerste zin. Wil ze het snappen, dan moet je weten wat ze al kent.\n\nStel dan eerst één vraag: “Heb je vaker met zo’n kaart gewerkt?” of “Wat lees jij er nu in?” Dit is de instapvraag.\n\nLuister echt naar het antwoord. Vraag je het alleen voor de vorm, dan vertel je toch weer je oude verhaal."
+     ],
+     "why": [
+      "Met één vraag weet je of je kunt overslaan of moet opbouwen. Zonder vraag gok je, en dat gaat meestal richting je eigen niveau."
+     ],
+     "ask": [
+      "r0"
+     ]
+    },
+    {
+     "id": "depth",
+     "title": "Kies hoe diep",
+     "teach": [
+      "“Statistiek doe ik elke dag, maar zo’n kaart ken ik niet.” Dan sla je de spreiding over en begin je bij het verschil: de lijnen komen uit wat het proces zelf doet, niet uit de tekening.\n\n“Nooit gezien”? Neem dan een beeld: “Je rit naar je werk duurt 25 tot 35 minuten. Duurt hij 55, dan is er iets aan de hand.” Daarna pas de lijnen."
+     ],
+     "why": [
+      "Te diep verliest ze de draad, te ondiep voelt ze zich klein gemaakt. Haar antwoord op de instapvraag kiest voor je."
+     ],
+     "ask": [
+      "r1"
+     ]
+    },
+    {
+     "id": "breaks",
+     "title": "Waar het beeld ophoudt",
+     "teach": [
+      "Elk beeld houdt ergens op. Bij de rit naar je werk zit niet hoe laat je er moet zijn. Op de kaart is het net zo: de lijnen laten zien wat gewoon is, niet wat de klant eist.\n\nZeg er dus zelf bij waar het ophoudt, voordat ze het verder trekt dan jij bedoelde: “Alleen: de tijd waarop je er moet zijn, staat er niet op.”"
+     ],
+     "why": [
+      "Een beeld dat niet klopt op het belangrijkste punt, blijft ook hangen. Met één zin erbij voorkom je dat ze het verkeerd onthoudt."
+     ],
+     "ask": [
+      "r4",
+      "c0"
+     ]
+    },
+    {
+     "id": "apply",
+     "title": "Laat haar het gebruiken",
+     "teach": [
+      "“Is dat duidelijk?” Bijna iedereen zegt ja. Laat haar iets doen met wat je zei: “Stel dat morgen een punt boven de bovenste lijn ligt. Wat zou jij dan doen?” Zo’n vraag is een toepassingsvraag.\n\nDoet ze het verkeerd, dan is dat jouw signaal. Zeg: “Dan heb ik het niet goed gezegd”, en probeer het anders."
+     ],
+     "why": [
+      "In de zorg heet dit teach-back: vraag iemand in eigen woorden terug te zeggen wat je uitlegde, zonder dat het als een overhoring voelt. Dat advies komt onder meer van NHS Scotland."
+     ],
+     "example": {
+      "kind": "faded",
+      "text": "Dit voorbeeld is verzonnen. Je hebt Fatma de twee lijnen uitgelegd: ze komen uit de metingen van vorige maand. Ze knikt en zegt: “Oké, dus als een punt erbinnen ligt, voldoet het aan onze eis.”",
+      "ask": "Wat zeg je? En welke vraag stel je haar daarna?",
+      "reveal": "“Niet helemaal, dan heb ik iets te kort door de bocht gezegd. Binnen de lijnen betekent: het proces doet wat het gewoonlijk doet. De eis van de klant is een aparte grens. Stel dat alle punten binnen de lijnen liggen, maar de eis is strenger. Wat zeg je dan tegen verkoop?”\n\nJe zegt wat er misging, en ze mag het meteen gebruiken."
+     },
+     "ask": [
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "id": "reply",
+     "title": "Zij vraagt, jij legt uit",
+     "teach": [
+      "Nu hardop. Op je grafiek staan het vulgewicht per zak en twee lijnen. Die lijnen zijn berekend uit de metingen van vorige maand. De klant eist ook iets, en dat is wat anders.\n\nWat je van de grafiek moet weten, blijft straks in beeld. Leg het haar uit en eindig met een vraag waarin ze het moet gebruiken. Daarna reageert ze nog een keer."
+     ],
+     "why": [
+      "In je hoofd leg je dit vlot uit. Hardop merk je waar je zin begint te zweven, en of je nog een vraag over hebt."
+     ],
+     "voice": {
+      "kind": "reply",
+      "text": "Vulgewicht per zak. Twee lijnen, op 247 en 253 gram, berekend uit de metingen van vorige maand.",
+      "lines": [
+       "Je grafiek van het vulgewicht heeft twee lijnen, op 247 en 253 gram. Leg eens uit? Statistiek doe ik elke dag, maar zo’n kaart ken ik niet.",
+       "Oké. Maar de klant eist 245 tot 255 gram. Dan zijn die lijnen toch gewoon de eis?"
+      ],
+      "seconds": 90,
+      "measure": [
+       "pauses",
+       "pace"
+      ],
+      "check": [
+       "coreFirst",
+       "heldLine",
+       "calmPace"
+      ],
+      "compare": "none"
+     },
+     "ask": [
+      "r5"
+     ]
+    }
+   ],
+   "said": "Wat je na “Is dat duidelijk?” vaak hoort: “Ja hoor.” En een week later dezelfde vraag.",
+   "recall": [
+    {
+     "q": "Een teamleider wil weten wat een kanbanbord is. Welke instapvraag laat je het beste zien waar je moet beginnen?",
+     "kind": "best",
+     "hint": "Welke vraag levert een verhaal op in plaats van een ja of nee?",
+     "options": [
+      "“Hoe regel je nu zelf dat er op tijd wordt bijbesteld?”",
+      "“Heb je weleens van een kanbanbord gehoord of niet?”",
+      "“Is het goed als ik bij het allereerste begin begin?”",
+      "“Weet je al hoe je met kaartjes kunt bijbestellen?”"
+     ],
+     "answer": "“Hoe regel je nu zelf dat er op tijd wordt bijbesteld?”",
+     "close": "“Heb je weleens van een kanbanbord gehoord of niet?”",
+     "why": "Zijn antwoord laat horen wat hij al doet en welke woorden hij gebruikt. Zegt hij ja op “heb je er weleens van gehoord”, dan weet je nog niet wat hij ervan kent."
+    },
+    {
+     "q": "Wouter zegt: “Voorraad is mijn dagelijks werk, maar die kaartjes ken ik niet.” Waar begin je?",
+     "hint": "Wat hoef je hem niet meer te leren?",
+     "options": [
+      "Bij wat voorraad kost, zodat de basis goed vastligt",
+      "Bij een bedrijf waar het goed werkt, als voorbeeld",
+      "Bij wat een kaartje anders doet dan zijn bestellijst",
+      "Bij een oefening met kaartjes, de uitleg volgt wel"
+     ],
+     "answer": "Bij wat een kaartje anders doet dan zijn bestellijst",
+     "why": "Voorraad kent hij beter dan jij. Het nieuwe is wat de kaartjes veranderen, dus begin je daar."
+    },
+    {
+     "q": "Welke vragen laten de ander de uitleg gebruiken? Kies alle juiste antwoorden.",
+     "kind": "all",
+     "hint": "Kan hij erop antwoorden met alleen “ja”?",
+     "options": [
+      "“Stel dat deze bak leeg is. Wat doe jij dan?”",
+      "“Is het zo voor je duidelijk geworden?”",
+      "“Welk kaartje hang jij morgen als eerste op?”",
+      "“Heb je nog vragen voor ik verder ga?”",
+      "“Snap je nu waarom we dit zo doen?”"
+     ],
+     "answers": [
+      "“Stel dat deze bak leeg is. Wat doe jij dan?”",
+      "“Welk kaartje hang jij morgen als eerste op?”"
+     ],
+     "why": "Op deze twee kan hij alleen antwoorden met iets wat hij doet. Op de andere drie past een beleefd ja."
+    },
+    {
+     "q": "Na je uitleg zegt Fatma: “Dus bij een punt boven de lijn keur ik die partij af.” Wat is het beste antwoord?",
+     "kind": "best",
+     "hint": "Wiens fout is het dat ze dit nu denkt, en wat heeft ze nodig?",
+     "options": [
+      "“Nee, dat klopt niet, de lijn en de eis zijn twee andere dingen.”",
+      "“Kijk nog even naar de eis, die staat ergens anders op het blad.”",
+      "“Bijna. Doe dat pas bij twee punten achter elkaar boven de lijn.”",
+      "“Dan zei ik het niet goed: de lijn zegt dat er iets veranderde.”"
+     ],
+     "answer": "“Dan zei ik het niet goed: de lijn zegt dat er iets veranderde.”",
+     "close": "“Nee, dat klopt niet, de lijn en de eis zijn twee andere dingen.”",
+     "why": "Je houdt het bij jouw uitleg en geeft haar de goede gedachte. “Nee, dat klopt niet” is ook waar, maar dan hoort ze vooral dat ze het fout had."
+    },
+    {
+     "q": "Een vriend die alleen voetbal kent vraagt langs de lijn wat een strafcorner is. Je zegt: “Zoiets als een corner, vanaf de achterlijn.” Wat voeg je toe, omdat het anders is dan bij voetbal?",
+     "hint": "Wat mag je bij een voetbalcorner direct proberen?",
+     "options": [
+      "“De aanvallers mogen met vijf man in de cirkel gaan staan wachten.”",
+      "“Je mag pas scoren als de bal eerst buiten de cirkel is geweest.”",
+      "“De verdedigers staan met zijn vijven op de kop van de cirkel.”",
+      "“Je mag de bal meteen zo hard en hoog op doel slaan als je wilt.”"
+     ],
+     "lintOk": "offtopic: the wrong options are hockey rules, the one question about his team",
+     "answer": "“Je mag pas scoren als de bal eerst buiten de cirkel is geweest.”",
+     "why": "Bij een voetbalcorner kan er direct gescoord worden, hier niet. De aanvallers wachten buiten de cirkel, de vijf verdedigers staan achter de achterlijn, en een hoge harde klap als eerste schot mag niet."
+    },
+    {
+     "q": "Zet de stappen van een uitleg aan een collega in de volgorde van deze les.",
+     "kind": "order",
+     "hint": "Wat moet je weten voordat je een beeld kiest?",
+     "items": [
+      "“Vraag wat ze er al van weet.”",
+      "“Leg uit op het niveau dat bij haar antwoord past.”",
+      "“Zeg erbij waar je beeld ophoudt.”",
+      "“Laat haar het gebruiken op een nieuw geval.”"
+     ],
+     "why": "Eerst weten waar ze staat, dan uitleggen, het beeld begrenzen en pas dan laten gebruiken. Andersom gebruikt ze een beeld dat nog niet klopt."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Koppel elk beeld aan de zin die zegt waar het ophoudt.",
+     "kind": "match",
+     "hint": "Wat doe je in het echt wel, maar niet in je beeld?",
+     "pairs": [
+      [
+       "“Een werkinstructie is als een recept.”",
+       "“Stiekem iets anders doen mag niet, je stelt het voor.”"
+      ],
+      [
+       "“Een dashboard is als in je auto.”",
+       "“In de auto kijk je elke minuut, hier één keer per week.”"
+      ],
+      [
+       "“Een bottleneck is als een smalle brug.”",
+       "“De brug blijft op zijn plek, een bottleneck kan verschuiven.”"
+      ]
+     ],
+     "why": "Elk beeld helpt een stuk, en de zin erbij houdt tegen dat de ander het verder trekt."
+    }
+   ],
+   "situation": {
+    "scene": "Een R&D-engineer vraagt wat die lijnen op je grafiek van de vultijd zijn. Ze zegt dat ze veel met statistiek werkt. De lijnen komen uit de metingen van vorige week, de klant eist niets van de vultijd.",
+    "ask": "Leg het uit en controleer of ze het kan gebruiken.",
+    "model": "“Die lijnen komen uit de metingen zelf, niet uit een eis. Ze laten zien wat de vultijd gewoonlijk doet. Komt er een punt buiten, dan is er iets veranderd. Stel dat maandag drie punten ver boven de bovenste lijn liggen. Waar zou jij dan als eerste gaan kijken?”",
+    "rubric": [
+     "Je begint niet bij standaardafwijkingen, want die kent ze al",
+     "Je zegt dat de lijnen geen eis zijn",
+     "Je eindigt met een vraag waarin ze het moet gebruiken"
+    ]
+   },
+   "sayIt": "Welke collega legde je deze week iets uit? Stel de volgende keer eerst een instapvraag, en eindig met een toepassingsvraag. Over het terugvertalen van vakwoorden van anderen gaat “Jargon terugvertalen” in Projecten.",
+   "terms": [
+    {
+     "term": "instapvraag",
+     "def": "Een vraag vóór je uitleg die laat horen wat de ander al weet."
+    },
+    {
+     "term": "toepassingsvraag",
+     "def": "Een vraag waarbij de ander je uitleg moet gebruiken op een nieuw geval."
+    }
+   ]
+  },
+  {
+   "id": "speak.structure.tradeoff",
+   "gist": "Zet twee of drie opties langs dezelfde maatstaven, noem wat elke optie kost en geef eerlijk je advies.",
+   "title": "Een keuze uitleggen",
+   "pre": [
+    {
+     "q": "Een directeur vraagt of er één gespecialiseerde ploeg of twee regionale ploegen moeten komen. Iemand zegt: “Eén ploeg is goedkoper, twee ploegen zijn sneller.” Wat mist de directeur het meest?",
+     "hint": "Leg de twee zinnen naast elkaar: waarover gaan ze?",
+     "options": [
+      "Elke optie wordt op iets anders beoordeeld, dus vergelijken kan niet",
+      "De volgorde is verkeerd: het nadeel hoort voor het voordeel te staan",
+      "Er ontbreekt een derde optie, want met twee voelt het als dwang",
+      "Er zit geen getal in, en zonder cijfers valt er niets te kiezen"
+     ],
+     "answer": "Elke optie wordt op iets anders beoordeeld, dus vergelijken kan niet",
+     "why": "Hij weet niet wat de goedkope ploeg doet met snelheid, of andersom. Getallen helpen, maar twee losse winnaars met cijfers zijn nog steeds niet te vergelijken."
+    }
+   ],
+   "parts": [
+    {
+     "id": "measures",
+     "title": "Zelfde maatstaven",
+     "teach": [
+      "Je netbeheerder moet kiezen: één gespecialiseerde ploeg voor kabelstoringen, of twee regionale ploegen. Kies eerst twee of drie punten waarop de directeur let: hoe lang klanten zonder stroom zitten, de kosten per jaar, hoe goed de monteurs het werk blijven kunnen.\n\nEen punt waarop je vergelijkt, noem je een maatstaf. Zet beide opties op elke maatstaf, in dezelfde volgorde."
+     ],
+     "why": [
+      "Zonder gelijke punten wint elke optie haar eigen wedstrijd. Met dezelfde maatstaven ziet de directeur zelf waar de keuze om draait."
+     ],
+     "ask": [
+      "r0",
+      "r1"
+     ]
+    },
+    {
+     "id": "fair",
+     "title": "Eerlijk over de andere",
+     "teach": [
+      "Je wilt twee ploegen. Zeg dan ook waar één ploeg beter in is, zoals een voorstander het zou zeggen: “Die ploeg doet dit werk elke week en wordt er heel goed in.”\n\nEn zeg wat jouw keuze kost: dat is de prijs van een keuze. “Twee ploegen kosten twee monteurs meer.”\n\nToets: zou de voorstander van de andere optie knikken?"
+     ],
+     "why": [
+      "Aan tafel zit vaak iemand die de andere optie steunt. Doe je die tekort, dan gaat het gesprek daarover en niet over de keuze."
+     ],
+     "ask": [
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "id": "advice",
+     "title": "Geef je advies",
+     "teach": [
+      "Na de vergelijking komt je advies, in één zin met de reden en wat je ervoor inlevert: “Ik adviseer twee ploegen, omdat klanten dan eerder stroom hebben. Dat kost ons twee monteurs extra.”\n\nWeet de directeur al dat er gekozen moet worden, dan mag het advies voorop. Weet je iets nog niet, zeg dan wat je advies zou veranderen.\n\nDat je met opties én een advies komt, ken je uit “Besluiten voor elkaar krijgen” in Projecten."
+     ],
+     "why": [
+      "Een lijst zonder advies legt het werk weer bij de directeur. Een advies zonder prijs voelt als verkopen."
+     ],
+     "example": {
+      "kind": "faded",
+      "text": "Dit voorbeeld is verzonnen. Eén ploeg: 4 monteurs, gemiddeld 70 minuten rijden, doet dit werk elke week. Twee ploegen: samen 6 monteurs, 40 minuten rijden, elk doet het werk half zo vaak. De twee extra monteurs kosten ongeveer 150.000 euro per jaar. De directeur vroeg vorige week naar lange storingen.",
+      "ask": "Wat zeg je? Begin met je advies.",
+      "reveal": "“Ik adviseer twee regioploegen: we zijn dan gemiddeld een half uur eerder bij de kabel. Eén ploeg doet dit werk vaker en blijft er beter in, en kost 150.000 euro per jaar minder. Die prijs betalen we voor de kortere rit. Is een half uur u dat waard?”"
+     },
+     "ask": [
+      "r4"
+     ]
+    },
+    {
+     "id": "round",
+     "title": "Een ronde over een keuze",
+     "teach": [
+      "Nu een ronde Spreekstructuren. Je plantmanager legt je een keuze voor over de productie.\n\nBedenk vóór de klok loopt: waar let hij op, wat levert elke kant op, wat kost elke kant, en wat raad je aan? Dan pas praten."
+     ],
+     "why": [
+      "Aan een keuze die je niet eerst hebt gewogen, begin je met het argument dat je het eerst te binnen schiet. Dat is zelden het zwaarste."
+     ],
+     "drill": {
+      "id": "frame",
+      "promptId": "frame:f51",
+      "frameKnown": true
+     },
+     "ask": [
+      "r5"
+     ]
+    },
+    {
+     "id": "take",
+     "title": "Anderhalve minuut, een andere keuze",
+     "teach": [
+      "Kies een keuze die nu speelt op je werk. Heb je die niet? Neem dan de ploegen van hierboven en adviseer nu juist die ene ploeg.\n\nNeem negentig seconden op. Zeg welke maatstaven tellen, wat beide opties kosten, wat je adviseert en welk besluit je nodig hebt."
+     ],
+     "why": [
+      "Een optie verdedigen die niet de jouwe is, laat je voelen of je eerlijk vergelijkt. Hoor je jezelf alleen voordelen noemen, dan is dat je huiswerk."
+     ],
+     "voice": {
+      "kind": "free",
+      "seconds": 90,
+      "measure": [
+       "pauses",
+       "pace",
+       "phrases"
+      ],
+      "check": [
+       "coreFirst",
+       "decisionSaid",
+       "clearEnd"
+      ],
+      "compare": "previous"
+     },
+     "ask": [
+      "r6",
+      "c0"
+     ]
+    }
+   ],
+   "said": "Wat een beslisser kan vragen: “En wat lever ik in als ik dit kies?”",
+   "recall": [
+    {
+     "q": "Je vergelijkt twee onderhoudssystemen. De directeur let op kosten per jaar en op trainingstijd. Welke zin vergelijkt ze eerlijk?",
+     "hint": "Krijgen beide systemen dezelfde twee vragen?",
+     "options": [
+      "“A kost 20.000 per jaar, en B vraagt maar een halve dag aan training.”",
+      "“A vraagt twee dagen training en B een halve dag, en B is ook betrouwbaar.”",
+      "“A kost 20.000 per jaar en B 35.000, en B heeft een prettiger scherm.”",
+      "“A kost 20.000 per jaar en twee dagen training, B 35.000 en een halve dag.”"
+     ],
+     "answer": "“A kost 20.000 per jaar en twee dagen training, B 35.000 en een halve dag.”",
+     "why": "Beide systemen krijgen dezelfde twee punten. In de andere zinnen ontbreekt steeds iets waar de directeur op let: de kosten, de training, of een van de twee per systeem."
+    },
+    {
+     "q": "De directeur zei vorige week: “Ik wil geen klant meer die vier uur zonder stroom zit.” Je vergelijkt één ploeg met twee. Welke maatstaf kun je het beste voorop zetten?",
+     "kind": "best",
+     "hint": "Welk getal beantwoordt precies zijn zorg?",
+     "options": [
+      "“Hoe vaak een storing langer dan vier uur duurt, per optie.”",
+      "“De gemiddelde rijtijd van de ploeg naar een storing, per optie.”",
+      "“Hoe prettig de monteurs de verschillende diensten vinden.”",
+      "“Het totale aantal storingen dat het gebied per jaar telt.”"
+     ],
+     "answer": "“Hoe vaak een storing langer dan vier uur duurt, per optie.”",
+     "close": "“De gemiddelde rijtijd van de ploeg naar een storing, per optie.”",
+     "why": "Zijn zorg is de lange storing. Een gemiddelde rijtijd verstopt juist die uitschieters, en het totale aantal storingen is voor beide opties gelijk."
+    },
+    {
+     "q": "Jij wilt twee ploegen. Welke zin over de ene ploeg zou haar voorstander herkennen?",
+     "hint": "Wat zegt de voorstander zelf als argument?",
+     "options": [
+      "“Die ploeg is goedkoop, maar de klanten wachten dan wel langer op stroom.”",
+      "“Die ploeg doet dit werk elke week en ziet dus sneller wat er mis is.”",
+      "“Die ploeg is vooral wat we hier al jaren gewend zijn om zo te doen.”",
+      "“Die ploeg kan ook, als we de lange rijtijd op de koop toe nemen.”"
+     ],
+     "answer": "“Die ploeg doet dit werk elke week en ziet dus sneller wat er mis is.”",
+     "why": "Zo zou hij zijn eigen voorstel uitleggen. De andere zinnen beginnen met een nadeel of maken van zijn voorstel een gewoonte."
+    },
+    {
+     "q": "Je adviseert twee ploegen. Welke zinnen noemen de prijs van jouw advies? Kies alle juiste antwoorden.",
+     "kind": "all",
+     "hint": "Welke zinnen gaan over wat je moet inleveren?",
+     "options": [
+      "“Dit kost ons twee monteurs extra.”",
+      "“Elke monteur doet het bijzondere werk minder vaak.”",
+      "“Klanten in het noorden wachten korter.”",
+      "“We moeten twee roosters naast elkaar gaan maken.”",
+      "“De monteurs zien dit plan wel zitten.”"
+     ],
+     "answers": [
+      "“Dit kost ons twee monteurs extra.”",
+      "“Elke monteur doet het bijzondere werk minder vaak.”",
+      "“We moeten twee roosters naast elkaar gaan maken.”"
+     ],
+     "why": "Geld, ervaring en roosterwerk zijn wat je ervoor inlevert. Korter wachten is de winst, en wat de monteurs ervan vinden is geen prijs."
+    },
+    {
+     "q": "De directeur weet dat er gekozen moet worden en heeft twee minuten. Wat is de beste eerste zin?",
+     "kind": "best",
+     "hint": "Wat wil hij horen voordat hij op de klok kijkt?",
+     "options": [
+      "“Ik adviseer twee ploegen: meer kosten, maar eerder bij de klant.”",
+      "“Er zijn twee opties, en beide hebben duidelijke voor- en nadelen.”",
+      "“Het is uw keuze, ik zet de cijfers voor u even op een rij.”",
+      "“Laat me eerst uitleggen hoe ik de rijtijden heb berekend.”"
+     ],
+     "answer": "“Ik adviseer twee ploegen: meer kosten, maar eerder bij de klant.”",
+     "close": "“Er zijn twee opties, en beide hebben duidelijke voor- en nadelen.”",
+     "why": "Hij krijgt het advies met de prijs erbij. Dat beide opties voor- en nadelen hebben is eerlijk, maar hij weet daarna nog niet wat je wilt."
+    },
+    {
+     "q": "Je luistert je ronde terug. Voor je eigen optie noem je drie voordelen, voor de andere twee nadelen. Wat doe je de tweede keer?",
+     "hint": "Hoe zou de voorstander van de andere optie dit horen?",
+     "options": [
+      "Je noemt bij beide opties wat ze opleveren en wat ze kosten",
+      "Je voegt aan het eind nog een voordeel van de andere optie toe",
+      "Je haalt een van je drie voordelen weg, dan lijkt het eerlijker",
+      "Je zegt vooraf dat je zelf een voorkeur hebt voor de eerste"
+     ],
+     "answer": "Je noemt bij beide opties wat ze opleveren en wat ze kosten",
+     "why": "Alleen dan vergelijk je langs dezelfde punten. Een voorkeur melden is netjes, maar maakt het verhaal niet eerlijker."
+    },
+    {
+     "q": "Je neemt je advies op en hoort aan het eind: “Dus ja, dat zijn zo’n beetje de twee kanten.” Hoe eindig je de tweede keer?",
+     "hint": "Wat moet de beslisser na je laatste zin doen?",
+     "options": [
+      "“Dus: beide kanten hebben hun voordelen en hun nadelen.”",
+      "“Heeft u nog vragen over een van de twee opties?”",
+      "“Mag ik twee ploegen gaan inroosteren vanaf 1 maart?”",
+      "“Het kan natuurlijk ook anders, u bent de baas.”"
+     ],
+     "answer": "“Mag ik twee ploegen gaan inroosteren vanaf 1 maart?”",
+     "why": "Daar kan hij ja of nee op zeggen. Een samenvatting of een vraag om vragen klinkt netjes, maar dan weet hij niet welk besluit je nodig hebt."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Koppel elke keuze aan de prijs die erbij hoort.",
+     "kind": "match",
+     "hint": "Wat moet je inleveren om de keuze te krijgen?",
+     "pairs": [
+      [
+       "Elke week de klant bellen",
+       "Tijd van de planner"
+      ],
+      [
+       "Een reservemachine kopen",
+       "Geld dat stilstaat tot de storing"
+      ],
+      [
+       "Onderhoud uitbesteden",
+       "Kennis die het bedrijf verlaat"
+      ]
+     ],
+     "why": "Elke keuze heeft iets wat je ervoor opgeeft. Zeg het er zelf bij, dan hoeft niemand ernaar te vragen."
+    }
+   ],
+   "situation": {
+    "scene": "Een koffiebrander: de oude brander opknappen voor 40.000 euro, met een week stilstand en nog zo’n drie jaar levensduur, of een nieuwe voor 200.000 euro, met drie weken stilstand en vijftien jaar. De directeur wil in december kunnen leveren. Nu is het november.",
+    "ask": "Leg de keuze uit en geef je advies.",
+    "model": "“Ik adviseer nu opknappen en in het voorjaar over een nieuwe beslissen. Opknappen kost 40.000 euro en een week stil, en geeft zo’n drie jaar. Nieuw kost 200.000 euro en drie weken stil, maar gaat vijftien jaar mee. Met drie weken stil halen we december niet. Mag ik de week van opknappen inplannen?”",
+    "rubric": [
+     "Beide opties staan op geld, stilstand en levensduur",
+     "Je zegt wat je advies kost",
+     "Je vraagt om een besluit"
+    ]
+   },
+   "sayIt": "Welke keuze ligt er bij jou? Zeg in drie zinnen: waar de beslisser op let, wat elke kant kost, en wat je aanraadt.",
+   "terms": [
+    {
+     "term": "maatstaf",
+     "def": "Een punt waarop je elke optie op dezelfde manier beoordeelt."
+    },
+    {
+     "term": "prijs van een keuze",
+     "def": "Wat je inlevert door deze keuze te maken in plaats van de andere."
+    }
+   ]
+  },
+  {
+   "id": "speak.structure.turn",
+   "gist": "Een verhaal heeft een moment waarop iets verandert en een reden om het te vertellen; kies die reden voor je begint.",
+   "title": "Begin, draai, punt",
+   "pre": [
+    {
+     "q": "Een collega vraagt hoe je eerste dag bij de nieuwe klant was. Je vertelt over de reistijd, je pasje, de rondleiding en de lunch. Na een minuut kijkt hij op zijn telefoon. Wat miste hij?",
+     "hint": "Wat zou hij vanavond aan iemand kunnen doorvertellen?",
+     "options": [
+      "Meer over de klant, zodat hij de plek voor zich kan zien",
+      "Een overzicht vooraf, zodat hij weet waar je heen gaat",
+      "Een moment waarop iets anders liep dan je had verwacht",
+      "Een hoger tempo, zodat de hele dag in de minuut past"
+     ],
+     "answer": "Een moment waarop iets anders liep dan je had verwacht",
+     "why": "Hij hoorde een rij dingen die na elkaar kwamen. Er veranderde niets, dus hij kon niet raden waar het heen ging. Met meer over de klant wordt de rij alleen langer."
+    }
+   ],
+   "parts": [
+    {
+     "id": "turn",
+     "title": "Er moet iets veranderen",
+     "teach": [
+      "“En hoe was je eerste dag daar?” Je kunt alles op volgorde vertellen. Dat is een agenda.\n\nEen verhaal heeft een draai: een moment waarop iets anders loopt dan je dacht. “Ik dacht dat de rij voor de inpakmachine door de machine kwam. Toen zag ik de operator tien minuten zoeken naar de sleutel van de foliekast.”\n\nBij die tweede zin kijkt iemand op. Zoek dus eerst dat moment."
+     ],
+     "why": [
+      "In onderzoeken begrepen en onthielden mensen een verhaal gemiddeld beter dan een uitleggende tekst (Mar en collega’s, 2021). Het ging om lezen en luisteren in een proef. Of dat na weken nog zo is, is nauwelijks onderzocht."
+     ],
+     "ask": [
+      "r0"
+     ]
+    },
+    {
+     "id": "point",
+     "title": "Weet waarom je het vertelt",
+     "teach": [
+      "Een draai alleen is nog een anekdote. Er moet ook een punt bij: wat de ander ervan moet onthouden of ermee kan.\n\nTest het vóór je begint. Maak in je hoofd deze zin af: “Ik vertel dit omdat…”\n\nBij de sleutel: “…omdat we de wachttijd bij de verkeerde oorzaak zochten.” Komt er niets, of alleen “omdat het grappig was”? Dat mag aan de borreltafel. In een overleg wacht je er dan mee."
+     ],
+     "why": [
+      "Weet je het punt niet, dan weet je ook niet wat eruit kan. Je vertelt dan maar alles en hoopt dat er onderweg een reden opduikt. Met het punt in je hoofd kies je onder het praten."
+     ],
+     "ask": [
+      "r1",
+      "c0"
+     ]
+    },
+    {
+     "id": "start",
+     "title": "Begin vlak voor de draai",
+     "teach": [
+      "Begin niet bij hoe het project startte. Begin op een plek en een moment, vlak voor er iets gebeurt: “Dinsdag stond ik in het magazijn toen er een doos terugkwam.”\n\nDan de draai, en daarna je punt in één zin."
+     ],
+     "why": [
+      "Met een plek en een moment ziet de ander iets voor zich. Bij een aanloop van vier zinnen weet hij nog niet of dit het verhaal al is."
+     ],
+     "example": {
+      "kind": "worked",
+      "text": "Dit voorbeeld is verzonnen. Hanneke vertelt in het magazijnoverleg:\n\n“Dinsdag kwam er een doos retour. Bovenop lag een briefje van de klant: ‘Mooie lamp. Jammer dat de stekker ontbreekt.’ (begin)\nIk wilde al een nieuwe sturen. Toen vond ik de stekker, onder twee lagen karton. (draai)\nWij pakken in zodat niets breekt. De klant moet het ook kunnen vinden.” (punt)"
+     },
+     "ask": [
+      "r2"
+     ]
+    },
+    {
+     "id": "say",
+     "title": "Houd je punt vast",
+     "teach": [
+      "Nu een ronde Verhalenketting. Je krijgt een beginzin, en om de paar seconden komt er iets geks bij. Hier mag je alles verzinnen.\n\nKijk eerst naar de beginzin en kies waar je wilt uitkomen. Komt er iets tussen, gebruik het als draai of als detail, en loop door naar je punt."
+     ],
+     "why": [
+      "Op je werk komt er ook iets tussen: een vraag, een telefoon, iemand die binnenloopt. Weet je je punt, dan kun je een omweg maken en toch aankomen."
+     ],
+     "drill": {
+      "id": "story",
+      "promptId": "story:st02"
+     },
+     "ask": [
+      "r3",
+      "r4"
+     ]
+    }
+   ],
+   "said": "Wat een collega je kan zeggen na een lang verhaal: “Ja… en toen?”",
+   "recall": [
+    {
+     "q": "Vier collega’s vertellen over hun ochtend. Wie vertelt een verhaal met een draai? Kies alle juiste antwoorden.",
+     "kind": "all",
+     "hint": "Waar had de spreker zelf iets anders verwacht?",
+     "options": [
+      "“Ik reed om zeven uur weg, stond in de file en was om negen uur binnen.”",
+      "“Ik kwam klagen over te laat materiaal. Het lag er al sinds zes uur.”",
+      "“Eerst de stand-up, toen twee metingen en daarna koffie met inkoop.”",
+      "“Ik ging melden dat de printer stuk was, en de receptionist zat hem al te repareren.”"
+     ],
+     "answers": [
+      "“Ik kwam klagen over te laat materiaal. Het lag er al sinds zes uur.”",
+      "“Ik ging melden dat de printer stuk was, en de receptionist zat hem al te repareren.”"
+     ],
+     "why": "Bij deze twee liep iets anders dan de spreker dacht. De file is ook vervelend, maar daarin gebeurt wat je van een file verwacht, en de stand-up is een lijstje."
+    },
+    {
+     "q": "Dennis wachtte een uur bij de poort van een klant, omdat zijn naam niet op de bezoekerslijst stond. Hij vertelt het aan de planner van zijn eigen team. Welke zin is zijn punt?",
+     "hint": "Wat kan de planner na het verhaal anders doen?",
+     "options": [
+      "“Meld bezoek een dag eerder aan, dan staat er niemand een uur te wachten.”",
+      "“Het gaat over de poort bij die klant en hoe streng ze daar zijn.”",
+      "“Het mooiste moment: de portier die drie keer vergeefs zat te bellen.”",
+      "“Ik heb me in die auto een uur lang zitten opvreten, niet normaal.”"
+     ],
+     "answer": "“Meld bezoek een dag eerder aan, dan staat er niemand een uur te wachten.”",
+     "why": "Hier kan de planner iets mee. “Het gaat over de poort” is het onderwerp, niet het punt. De portier is een detail."
+    },
+    {
+     "q": "Je wilt in een overleg vertellen hoe een klant belde over een pakket dat bij de buren lag. Wat is de beste eerste zin?",
+     "kind": "best",
+     "hint": "Met welke zin staat de ander meteen ergens?",
+     "options": [
+      "“Misschien is het goed om eerst te vertellen hoe wij verzenden.”",
+      "“Ik heb iets grappigs meegemaakt, dat moet je echt even horen.”",
+      "“Vorige maand hadden we al eens iets met de vervoerder, weet je nog?”",
+      "“Vrijdag om vijf uur nam ik de telefoon op: een klant zocht zijn pakket.”"
+     ],
+     "answer": "“Vrijdag om vijf uur nam ik de telefoon op: een klant zocht zijn pakket.”",
+     "close": "“Ik heb iets grappigs meegemaakt, dat moet je echt even horen.”",
+     "why": "Tijd, plek en iemand die iets zoekt: je staat er meteen in. “Iets grappigs” maakt nieuwsgierig en werkt aan de keukentafel, maar belooft een lach in plaats van een punt."
+    },
+    {
+     "q": "Zet dit verhaal in de volgorde begin, draai, punt.",
+     "kind": "order",
+     "hint": "Welke zin kun je pas zeggen als de andere twee gebeurd zijn?",
+     "items": [
+      "“Maandag stond ik bij de receptie te wachten op de teamleider.”",
+      "“Toen bleek dat de bezoeker naast mij er al sinds acht uur zat, voor dezelfde man.”",
+      "“Sindsdien stuur ik de ochtend zelf nog een berichtje dat ik kom.”"
+     ],
+     "why": "Eerst waar je bent, dan wat er anders liep, dan wat jij ervan meeneemt."
+    },
+    {
+     "q": "Je vertelt op het werk over een gemiste levering, met als punt dat je de leverancier de dag ervoor belt. Halverwege vraagt iemand: “Was dat die met de blauwe vrachtwagen?” Wat doe je?",
+     "hint": "Hij krijgt antwoord. Waar wil jij daarna uitkomen?",
+     "options": [
+      "“Ja, die. Over die leverancier heb ik trouwens nog een verhaal.”",
+      "“Ja, die. En daarom bel ik hem nu de dag ervoor.”",
+      "“Daar kom ik straks op, laat me even bij het begin.”",
+      "“Ik weet niet meer waar ik was. Zal ik het verhaal overdoen?”"
+     ],
+     "answer": "“Ja, die. En daarom bel ik hem nu de dag ervoor.”",
+     "why": "Kort antwoord en door naar je punt. Nog een verhaal over die leverancier brengt je verder van je punt, en opnieuw beginnen kost het geduld dat je nog had."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Je oom is op een verjaardag bij “en toen” nummer zeven over zijn caravan. Welke vraag redt hem, vriendelijk?",
+     "hint": "Hij weet zelf misschien ook niet meer waar hij heen ging.",
+     "options": [
+      "“Wacht, hoe oud was die caravan nou eigenlijk ongeveer?”",
+      "“Wacht, via welke weg zijn jullie toen dan gereden?”",
+      "“Wacht, wie wil er intussen nog een stukje taart?”",
+      "“Wacht, wat was het moment dat je dacht: dit gaat mis?”"
+     ],
+     "answer": "“Wacht, wat was het moment dat je dacht: dit gaat mis?”",
+     "why": "Daarmee spring je naar de draai, en het punt volgt vaak vanzelf. Vragen naar leeftijd of route leveren nog meer “en toen” op."
+    }
+   ],
+   "situation": {
+    "scene": "Bij de koffie vraagt een collega: “En, die eerste week bij die klant?” Dinsdag had je een afspraak met de manager. Die viel uit. Een operator nam je mee en liet een stuk karton zien waarop ze zelf de storingen bijhoudt. In het systeem staan die niet.",
+    "ask": "Vertel het in een paar zinnen: begin, draai, punt.",
+    "model": "“Dinsdag stond ik klaar voor de manager, en die kwam niet. Een operator nam me mee en liet een stuk karton zien: daarop houdt ze zelf de storingen bij, en die staan niet in het systeem. Dus voor ik daar cijfers uit haal, vraag ik eerst aan de lijn wat eraan ontbreekt.”",
+    "rubric": [
+     "Je begint op een moment, niet bij de aanleiding van het project",
+     "Er is een moment waarop iets anders liep",
+     "Je eindigt met één zin die zegt waarom je dit vertelt"
+    ]
+   },
+   "sayIt": "Wat liep er deze week anders dan je dacht? Vertel het in drie zinnen: waar je was, wat er gebeurde, wat je ervan meeneemt.",
+   "terms": [
+    {
+     "term": "draai",
+     "def": "Het moment in je verhaal waarop iets anders loopt dan verwacht."
+    },
+    {
+     "term": "punt",
+     "def": "Wat de ander van je verhaal moet onthouden of ermee kan."
+    }
+   ]
+  },
+  {
+   "id": "speak.structure.star",
+   "gist": "Vertel over je eigen werk in vier stappen, zeg “ik” waar jij het deed en noem eerlijk wat het opleverde.",
+   "title": "Vertel wat jij deed",
+   "pre": [
+    {
+     "q": "Je manager vraagt wat jij bij de laatste klant hebt gedaan. Jij zegt: “We hebben de planning aangepakt en we hebben veel met de mensen gepraat.” Wat weet ze nu nog niet?",
+     "hint": "Ze wil weten wat ze jou de volgende keer kan laten doen.",
+     "options": [
+      "Hoe groot het team was en hoe lang jullie daar hebben gezeten",
+      "Welk deel van dat werk van jou was, en wat het opleverde",
+      "Welke methode het team gebruikte en waarom juist die methode",
+      "Wat de klant ervoor betaalde en of daar nog ruimte in zat"
+     ],
+     "answer": "Welk deel van dat werk van jou was, en wat het opleverde",
+     "why": "Ze hoort dat er iets is gebeurd, maar niet wat jij kunt. De methode kan interessant zijn, maar ook daarvan weet ze niet of jij hem koos."
+    }
+   ],
+   "parts": [
+    {
+     "id": "steps",
+     "title": "Situatie, taak, actie, resultaat",
+     "teach": [
+      "“Wat heb jij daar gedaan?” Voor zo’n vraag is er STAR, vier stukken op een vaste volgorde.\n\nSituatie: waar en wat speelde er, in een of twee zinnen. Taak: wat jij moest doen. Actie: wat je deed, stap voor stap. Resultaat: wat er daarna anders was.\n\nDe meeste tijd gaat naar de actie. Daar hoort de ander hoe jij werkt."
+     ],
+     "why": [
+      "Een lange situatie is makkelijk te vertellen, want die ken je goed. Alleen blijft er dan weinig tijd over voor het stuk waar de vraag over ging."
+     ],
+     "example": {
+      "kind": "worked",
+      "text": "Dit voorbeeld is verzonnen. Dennis vertelt:\n\n“Bij een netbeheerder vulden monteurs na elke klus twee keer hetzelfde formulier in. (situatie)\nIk moest uitzoeken waarom. (taak)\nIk reed een dag mee en legde de twee formulieren naast elkaar. Het tweede was er voor de afdeling facturen. Ik heb daar gevraagd welke velden ze echt nodig hadden, en met twee monteurs één formulier gemaakt. (actie)\nDrie van de vier ploegen vullen het nu één keer in. De vierde volgt, hun tablets moeten nog vervangen worden.” (resultaat)"
+     },
+     "ask": [
+      "r0",
+      "r1"
+     ]
+    },
+    {
+     "id": "i",
+     "title": "Ik of wij",
+     "teach": [
+      "“We hebben een nieuw formulier gemaakt.” Wie is we? Zeg “ik” waar jij het deed en “wij” waar het team het deed. Dus: “Ik heb de velden naast elkaar gelegd. De monteurs hebben getest wat overbleef.”\n\nDat is geen opscheppen. Je geeft de ander ook hun eigen werk terug."
+     ],
+     "why": [
+      "DDI, een bureau dat STAR zegt te hebben bedacht, raadt interviewers aan te vragen wat de kandidaat zelf deed, en niet wat het team deed. Zeg je alleen “wij”, dan kan een luisteraar jouw deel niet vinden."
+     ],
+     "ask": [
+      "r2"
+     ]
+    },
+    {
+     "id": "result",
+     "title": "Het resultaat, ook half",
+     "teach": [
+      "Eindig met wat er nu anders is. Heb je een getal dat je kunt uitleggen, noem het. Heb je dat niet, zeg wat je ziet.\n\nIs het half gelukt, zeg dat: “Twee lijnen doen het zo, de derde nog niet.” Of: “Of het zo blijft, weet ik nog niet.”"
+     ],
+     "why": [
+      "Wie bij de klant navraagt, hoort hoe het echt zit. Een half resultaat dat klopt, overleeft die vraag. Een mooi afgerond verhaal niet."
+     ],
+     "ask": [
+      "r3",
+      "r4"
+     ]
+    },
+    {
+     "id": "say",
+     "title": "Vertel het hardop",
+     "teach": [
+      "Nu een ronde Spreekstructuren, over een keer dat je iemand moest overtuigen. Kies iets wat echt gebeurd is, ook als het klein is. De vier stappen van deze les staan erbij.\n\nBedenk eerst je laatste zin: wat was er daarna anders? Houd het begin op twee zinnen."
+     ],
+     "why": [
+      "Een klein verhaal dat echt is, kun je bij elke doorvraag aanvullen. Bij een opgepoetst verhaal moet je onder het praten onthouden wat je erbij deed."
+     ],
+     "drill": {
+      "id": "frame",
+      "promptId": "frame:f02",
+      "frameKnown": true
+     },
+     "ask": [
+      "r5",
+      "c0"
+     ]
+    }
+   ],
+   "said": "Wat je in een gesprek over je werk hoort: “Leuk project. Maar wat heb jíj nou gedaan?”",
+   "recall": [
+    {
+     "q": "Zet dit antwoord in de volgorde situatie, taak, actie, resultaat.",
+     "kind": "order",
+     "hint": "Zoek eerst de zin die de plek neerzet, en dan de zin over wat van jou werd gevraagd.",
+     "items": [
+      "“Bij een groothandel stonden bezoekers soms een kwartier te wachten bij de balie.”",
+      "“Mij werd gevraagd uit te zoeken waar die wachttijd zat.”",
+      "“Ik telde een week lang wie er kwam en zette een bel bij de tweede balie.”",
+      "“Sindsdien springt er iemand bij, en de rij is korter.”"
+     ],
+     "why": "Eerst de plek, dan wat jij moest doen, dan wat je deed, dan wat er daarna anders was."
+    },
+    {
+     "q": "Je vertelt over een verhuizing van het archief. Welke zin is jouw taak?",
+     "hint": "Wat stond er op jouw bord voordat je ook maar iets had gedaan?",
+     "options": [
+      "“Ik moest zorgen dat niemand een dag zonder dossiers zat.”",
+      "“Het archief stond op drie plekken in het gebouw.”",
+      "“Ik heb met de afdelingen om de beurt een verhuisdag afgesproken.”",
+      "“Na twee weken stond het archief op één plek bij elkaar.”"
+     ],
+     "answer": "“Ik moest zorgen dat niemand een dag zonder dossiers zat.”",
+     "why": "Dit is wat van jou werd gevraagd. De afspraken per afdeling zijn al wat je deed om dat voor elkaar te krijgen."
+    },
+    {
+     "q": "In een beoordelingsgesprek vertel je over een nieuw schoonmaakschema. Jij schreef de eerste versie, de ploeg heeft hem verbeterd. Wat zeg je het beste?",
+     "kind": "best",
+     "hint": "In welke zin kan ze jouw werk en dat van de ploeg uit elkaar houden?",
+     "options": [
+      "“We hebben met z’n allen een nieuw schema gemaakt en dat verbeterd.”",
+      "“Ik heb een nieuw schema gemaakt, dat nu aan de lijn gebruikt wordt.”",
+      "“Ik heb de eerste versie geschreven; de ploeg haalde er vier regels uit.”",
+      "“Er hangt nu een nieuw schema aan de lijn en de ploeg is er blij mee.”"
+     ],
+     "answer": "“Ik heb de eerste versie geschreven; de ploeg haalde er vier regels uit.”",
+     "close": "“We hebben met z’n allen een nieuw schema gemaakt en dat verbeterd.”",
+     "why": "Ze weet nu wat jij deed en wat de ploeg deed. “We” is een goed antwoord als iemand naar het project vraagt, maar hier gaat het gesprek over jou."
+    },
+    {
+     "q": "Je hielp een team met het magazijn voor reserveonderdelen. Welke zinnen zijn een resultaat? Kies alle juiste antwoorden.",
+     "kind": "all",
+     "hint": "Stel dat iemand vraagt wat er nu anders is dan voor jij kwam.",
+     "options": [
+      "“Ik heb drie dagen meegekeken en aantekeningen gemaakt.”",
+      "“Monteurs zien nu zelf of een onderdeel op voorraad is.”",
+      "“Het was een lastig team, maar uiteindelijk werkten ze mee.”",
+      "“Een onderdeel zoeken duurt nu vijf minuten; het was een half uur.”"
+     ],
+     "answers": [
+      "“Monteurs zien nu zelf of een onderdeel op voorraad is.”",
+      "“Een onderdeel zoeken duurt nu vijf minuten; het was een half uur.”"
+     ],
+     "why": "Deze twee zeggen wat er veranderd is, met of zonder getal. Meekijken is actie, en “een lastig team” zegt hoe het voelde."
+    },
+    {
+     "q": "Je manager vraagt of je voorstel voor de orderintake werkt. Twee van de drie verkopers gebruiken het, de derde niet. Wat zeg je?",
+     "hint": "Ze komt die derde verkoper volgende week zelf tegen.",
+     "options": [
+      "“Ja, het loopt. De verkopers zijn er goed over te spreken.”",
+      "“Bij twee van de drie wel. Met de derde zit ik maandag.”",
+      "“Dat is lastig te zeggen, het resultaat hangt af van de persoon.”",
+      "“Nee, niet echt, want niet iedereen doet er nog aan mee.”"
+     ],
+     "answer": "“Bij twee van de drie wel. Met de derde zit ik maandag.”",
+     "why": "Ze weet hoe ver het is en wat jij nog doet. “Het loopt” klopt niet meer zodra ze de derde spreekt, en “nee” gooit weg wat wel lukte."
+    },
+    {
+     "q": "Je luistert je opname van een minuut terug. Na veertig seconden ben je nog bij hoe de klant eraan toe was. Wat verander je?",
+     "hint": "Over welk van de vier stukken ging de vraag?",
+     "options": [
+      "Ik praat sneller, zodat de vier stukken er nog in passen",
+      "Ik laat het resultaat weg, want dat kan de ander zelf bedenken",
+      "Ik vraag om twee minuten, zodat het hele verhaal erin kan",
+      "Ik knip de situatie in tot twee zinnen en geef actie de ruimte"
+     ],
+     "answer": "Ik knip de situatie in tot twee zinnen en geef actie de ruimte",
+     "why": "De ander wil weten wat jij deed. Sneller praten houdt de lange aanloop in stand, en zonder resultaat weet hij niet of het iets opleverde."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Je krijgt de vraag: “Vertel eens over iets wat mislukte.” Kan dat met dezelfde vier stukken?",
+     "hint": "Wat zou je als resultaat kunnen noemen als het niet lukte?",
+     "options": [
+      "Nee, want bij een mislukking valt er niets als resultaat te noemen",
+      "Ja, als je het resultaat zo vertelt dat het toch gelukt lijkt",
+      "Ja, met als resultaat wat er gebeurde en wat je nu anders doet",
+      "Nee, dan begin je met je excuses en vertel je daarna de rest"
+     ],
+     "answer": "Ja, met als resultaat wat er gebeurde en wat je nu anders doet",
+     "why": "Een resultaat is wat er daarna was, ook als dat tegenviel. Het mooier maken valt op bij de eerste doorvraag."
+    }
+   ],
+   "situation": {
+    "scene": "In een gesprek vraagt je manager: “Noem eens iets wat jij zelf hebt opgelost.” Bij een voedselfabriek lagen drie versies van dezelfde werkinstructie. Jij haalde ze op, koos met de teamleider de juiste en hing die aan de lijn. Na twee weken lag er nog één oude in een la.",
+    "ask": "Antwoord in vier stappen, in ongeveer een halve minuut.",
+    "model": "“Bij een voedselfabriek lagen er drie versies van dezelfde werkinstructie. Ik moest zorgen dat er één overbleef. Ik heb ze alle drie opgehaald, met de teamleider de juiste gekozen en die aan de lijn gehangen. Daar werkt iedereen nu mee, al vond ik na twee weken nog een oude in een la.”",
+    "rubric": [
+     "De situatie kost je hooguit twee zinnen",
+     "Je zegt “ik” bij wat jij deed",
+     "Je noemt het resultaat zoals het is, ook wat nog niet klopt"
+    ]
+   },
+   "sayIt": "Wat heb jij deze week gedaan dat zonder jou niet was gebeurd? Zeg het in vier zinnen, een per stap.",
+   "terms": [
+    {
+     "term": "STAR",
+     "def": "Een volgorde voor iets wat je hebt meegemaakt: situatie, taak, actie, resultaat."
+    },
+    {
+     "term": "taak",
+     "def": "Wat jij in die situatie moest doen of voor elkaar moest krijgen."
+    },
+    {
+     "term": "resultaat",
+     "def": "Wat er daarna anders was, ook als dat maar half is."
+    }
+   ]
+  },
+  {
+   "id": "speak.structure.detail",
+   "gist": "Kies het ene detail dat je punt draagt voor deze luisteraar, schrap de rest, en geef een cijfer als hij dat nodig heeft.",
+   "title": "Eén detail, één punt",
+   "pre": [
+    {
+     "q": "In een kaaspakhuis stond ’s nachts de keermachine vier uur stil. De lamp die dat meldt, hangt bij de ingang; de nachtmedewerker werkt achterin. Je vertelt het de technische dienst. Welk detail moet erin?",
+     "hint": "Wat moet hij weten om iets te kunnen veranderen?",
+     "options": [
+      "Dat de lamp bij de ingang hangt en de man achterin werkt",
+      "Dat de kazen die nacht al zeven weken op de plank lagen",
+      "Dat de medewerker al twintig jaar ’s nachts in dat pakhuis werkt",
+      "Dat het buiten vroor en de deur daarom de hele nacht dicht bleef"
+     ],
+     "answer": "Dat de lamp bij de ingang hangt en de man achterin werkt",
+     "why": "Daarin ziet de technische dienst het gat: de melding bereikt hem niet. De twintig jaar maken de man echt, maar veranderen niets aan wat er moet gebeuren."
+    }
+   ],
+   "parts": [
+    {
+     "id": "choose",
+     "title": "Kies het detail per luisteraar",
+     "teach": [
+      "In Projecten, in “Lessen die reizen”, vertel je een les als verhaal. Hier kies je wat erin blijft.\n\nEén verhaal heeft tien details. Je houdt het dragende detail: haal je het weg, dan valt je punt om.\n\nDat hangt af van wie luistert. De technische dienst hoort waar de lamp hangt. De plantmanager hoort dat niemand het vier uur lang wist."
+     ],
+     "why": [
+      "Een luisteraar onthoudt niet alles. Geef je vijf details, dan kiest hij zelf, en misschien kiest hij de vorst in plaats van de lamp."
+     ],
+     "ask": [
+      "r0",
+      "r1"
+     ]
+    },
+    {
+     "id": "cut",
+     "title": "Wat kan eruit?",
+     "teach": [
+      "Doe de proef per detail: haal het weg en zeg je punt. Klopt het nog net zo goed, dan was het bijzaak.\n\nVaak sneuvelt juist wat jij het leukst vond, zoals wat jij zelf allemaal moest doen om het te ontdekken."
+     ],
+     "why": [
+      "Wat jou de meeste moeite kostte, voelt belangrijk. De ander was er niet bij en heeft die moeite niet nodig om je punt te snappen."
+     ],
+     "example": {
+      "kind": "faded",
+      "text": "Dit voorbeeld is verzonnen. Hanneke wil de plantmanager over die nacht vertellen:\n\n“Om twee uur stopte de machine. Het vroor, dus alle deuren zaten dicht. Kees werkt er al twintig jaar. De lamp ging aan bij de ingang. Ik ben er zelf om zes uur naartoe gefietst. Kees merkte het om zes uur.”",
+      "ask": "Haar punt: een storing kan vier uur ongezien blijven. Wat houdt ze?",
+      "reveal": "“Om twee uur stopte de keermachine. De lamp ging aan bij de ingang, Kees werkte achterin, en hij zag het om zes uur. Zo kan een storing bij ons vier uur ongezien blijven.”\n\nDe vorst, de twintig jaar en de fiets gaan eruit."
+     },
+     "ask": [
+      "r2",
+      "c0"
+     ]
+    },
+    {
+     "id": "figure",
+     "title": "Wanneer een cijfer beter is",
+     "teach": [
+      "Een verhaal laat zien hoe het een keer ging. Vraagt iemand hoe vaak, hoeveel of wat het kost, geef dan het cijfer. “Vier keer sinds september” vertelt geen verhaal.\n\nHeb je allebei, dan kan dat samen: eerst het cijfer, dan die ene nacht, of andersom. Heb je het cijfer niet, zeg dat je het nog gaat tellen."
+     ],
+     "why": [
+      "In onderzoek naar gezondheidscampagnes veranderden cijfers meer wat mensen geloofden en vonden, en verhalen meer wat ze van plan waren te doen (Zebregs en collega’s, 2015). Dat ging niet over werk."
+     ],
+     "ask": [
+      "r3"
+     ]
+    },
+    {
+     "id": "first",
+     "title": "Zestig seconden, eerste keer",
+     "teach": [
+      "Kies iets wat je op je werk zag, en één luisteraar met zijn naam. Schrijf niets uit.\n\nVertel het in een minuut: waar je was, wat er veranderde, je punt. Kies vooraf het ene detail dat moet blijven. Luister terug en tel wat eromheen hing."
+     ],
+     "why": [
+      "Terugluisteren laat zien wat je onder het praten niet merkte: een tweede voorbeeld, een uitleg die niemand vroeg, een punt dat twee keer van vorm veranderde."
+     ],
+     "voice": {
+      "kind": "free",
+      "seconds": 60,
+      "measure": [
+       "pauses",
+       "pace",
+       "phrases"
+      ],
+      "check": [
+       "endPoint",
+       "clearEnd"
+      ],
+      "compare": "previous"
+     },
+     "ask": [
+      "r4"
+     ]
+    },
+    {
+     "id": "again",
+     "title": "Nog een keer, met minder",
+     "teach": [
+      "Vertel hetzelfde verhaal opnieuw, aan dezelfde persoon. Haal er één ding uit dat je de eerste keer noemde.\n\nJe mag korter uitkomen dan een minuut. Luister daarna: hoor je je punt aan het eind duidelijker?"
+     ],
+     "why": [
+      "De tweede keer ken je de draai al. Dan durf je de aanloop los te laten, omdat je weet dat je er toch komt."
+     ],
+     "voice": {
+      "kind": "free",
+      "seconds": 60,
+      "measure": [
+       "pauses",
+       "pace",
+       "phrases"
+      ],
+      "check": [
+       "endPoint",
+       "clearEnd"
+      ],
+      "compare": "previous"
+     },
+     "ask": [
+      "r5"
+     ]
+    }
+   ],
+   "said": "Wat je kunt horen na een verhaal vol details: “En wat wil je daar nou mee zeggen?”",
+   "recall": [
+    {
+     "q": "Een monteur stond voor een leeg huis: de klant was in april verhuisd. Koppel elke luisteraar aan het detail dat je voor hem houdt.",
+     "kind": "match",
+     "hint": "Wat kan ieder na het verhaal zelf doen?",
+     "pairs": [
+      [
+       "De planner van de monteurs",
+       "Hij reed anderhalf uur voor niets"
+      ],
+      [
+       "De beheerder van het klantsysteem",
+       "In het systeem stond nog het oude adres"
+      ],
+      [
+       "Het hoofd van de klantenservice",
+       "De klant had er een vrije dag voor genomen"
+      ]
+     ],
+     "why": "De planner is de rit kwijt, de beheerder kan het adres laten bijwerken, en de klantenservice heeft iets goed te maken met de klant."
+    },
+    {
+     "q": "De plantmanager heeft één minuut en wil weten waarom de ochtend uitliep. Wat is de beste zin om mee te beginnen?",
+     "kind": "best",
+     "hint": "Welk detail raakt zijn vraag, en welk detail raakt de oplossing?",
+     "options": [
+      "“Vannacht stond de keermachine vier uur stil zonder dat iemand het wist.”",
+      "“De storingslamp van de keermachine hangt bij de ingang van het pakhuis.”",
+      "“Ik heb vanochtend van de nachtmedewerker het hele verhaal gehoord.”",
+      "“De keermachine heeft al langer kuren, hoor ik van de nachtmedewerker.”"
+     ],
+     "answer": "“Vannacht stond de keermachine vier uur stil zonder dat iemand het wist.”",
+     "close": "“De storingslamp van de keermachine hangt bij de ingang van het pakhuis.”",
+     "why": "Hij vraagt waarom de ochtend uitliep: vier uur stilstand is het antwoord. De lamp komt erachter; die zin past voorop als hij vraagt hoe je het voorkomt."
+    },
+    {
+     "q": "Je punt: de klant kan de handleiding niet vinden, omdat die onder in de doos ligt. Welke details kunnen eruit? Kies alle juiste antwoorden.",
+     "kind": "all",
+     "hint": "Haal er steeds één weg en zeg het punt opnieuw.",
+     "options": [
+      "Het briefje van de klant: “Waar is de handleiding?”",
+      "Dat je die retour vlak voor de lunch openmaakte",
+      "Dat de handleiding onder het vulkarton bleek te liggen",
+      "Dat de doos met een andere vervoerder terugkwam",
+      "Dat jij eerst drie collega’s hebt moeten zoeken"
+     ],
+     "answers": [
+      "Dat je die retour vlak voor de lunch openmaakte",
+      "Dat de doos met een andere vervoerder terugkwam",
+      "Dat jij eerst drie collega’s hebt moeten zoeken"
+     ],
+     "why": "Het briefje en de plek van de handleiding dragen het punt. Lunch, vervoerder en jouw zoektocht kun je weghalen zonder dat er iets omvalt."
+    },
+    {
+     "q": "Je vertelde over die nacht. De plantmanager vraagt: “Is dat nou een keer of gebeurt dat vaker?” Je hebt vier meldingen sinds september geteld. Wat zeg je?",
+     "hint": "Wat moet hij kunnen vergelijken met zijn andere problemen?",
+     "options": [
+      "“Kees had het er vorige winter ook al eens over, toen.”",
+      "“Die ene nacht zegt genoeg: vier uur is echt veel.”",
+      "“Vier keer sinds september. Drie daarvan in de nacht.”",
+      "“Ik kan je nog vertellen hoe het de tweede keer ging.”"
+     ],
+     "answer": "“Vier keer sinds september. Drie daarvan in de nacht.”",
+     "why": "Hij vraagt hoe vaak, dus daar hoort een telling. Een tweede verhaal laat hem nog steeds gissen."
+    },
+    {
+     "q": "Je vertelt over een bezoeker die in de regen liep te zoeken: er hangt geen bord bij de ingang. In je eerste opname noem je ook zijn dure auto en jouw drukke ochtend. Wat doe je in de tweede?",
+     "hint": "Wat kun je weghalen zonder dat iemand iets mist?",
+     "options": [
+      "Het verhaal zo laten en aan het eind zeggen dat het om het bord ging",
+      "Het bord houden en de rest tot een halve zin of niets terugbrengen",
+      "Het bord pas aan het eind noemen, als verrassing na al het andere",
+      "Je drukke ochtend houden, want zo hoort hij dat jij erbij was"
+     ],
+     "answer": "Het bord houden en de rest tot een halve zin of niets terugbrengen",
+     "why": "Het dragende detail krijgt de ruimte. Zeg je pas aan het eind dat het om het bord ging, dan moet de ander de auto en jouw ochtend weer vergeten."
+    },
+    {
+     "q": "Je luistert je twee opnames na elkaar terug. De tweede is twintig seconden korter. Hoe weet je of hij ook beter is?",
+     "hint": "Waarvoor vertelde je het verhaal?",
+     "options": [
+      "Kijk of je in de tweede sneller praatte dan in de eerste",
+      "Tel of er in de tweede minder zinnen zitten dan eerst",
+      "Kijk of je in de tweede nergens meer stil bent gevallen",
+      "Speel hem voor iemand en vraag wat hij ervan onthoudt"
+     ],
+     "answer": "Speel hem voor iemand en vraag wat hij ervan onthoudt",
+     "why": "Noemt hij jouw punt, dan werkt het. Korter, sneller of zonder stiltes kan ook betekenen dat het punt is meegegaan."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Je vriend vertelt over zijn vakantie en begint bij de wekker op dag één. Zijn punt blijkt: de beste maaltijd was bij een tankstation. Wat mag blijven?",
+     "hint": "Er zijn nog negen vakantiedagen onderweg. Red jezelf.",
+     "options": [
+      "De wekker, de files en het uitzicht vanaf de camping",
+      "Het weer per dag, zodat je de sfeer goed begrijpt",
+      "De honger, het tankstation en de eerste hap daar",
+      "De prijs van de benzine en hoe zijn vakantie verder ging"
+     ],
+     "answer": "De honger, het tankstation en de eerste hap daar",
+     "why": "Die drie dragen het punt: je verwachtte niets van een tankstation. De rest is een fotoalbum."
+    }
+   ],
+   "situation": {
+    "scene": "Je wilt de IT-manager van een netbeheerder overtuigen om naar de werkbon te kijken. Een monteur, dertig jaar in dienst, vulde hem vorige week in een kelder in. Zonder bereik was alles weg, en in de bus tikte hij het opnieuw, twintig minuten. Zijn koffie was koud.",
+    "ask": "Vertel het in drie zinnen, met één detail dat je punt draagt.",
+    "model": "“Vorige week vulde een monteur zijn werkbon in een kelder in. Er was geen bereik, alles was weg, en in de bus tikte hij twintig minuten lang hetzelfde nog eens. Dus zonder bereik moet de bon bewaard blijven, en daar wil ik met je naar kijken.”",
+    "rubric": [
+     "Je houdt het detail waar de IT-manager iets mee kan",
+     "Koffie en dienstjaren zijn eruit",
+     "Je laatste zin zegt wat je van hem wilt"
+    ]
+   },
+   "sayIt": "Neem een verhaal dat je vaker vertelt. Welk detail kan eruit? Vertel het eens zonder.",
+   "terms": [
+    {
+     "term": "het dragende detail",
+     "def": "Het detail waar je punt op rust: zonder dat detail valt het om."
+    },
+    {
+     "term": "bijzaak",
+     "def": "Iets in je verhaal dat je kunt weghalen zonder dat je punt verandert."
+    }
+   ]
+  },
+  {
+   "id": "speak.structure.move",
+   "gist": "Wil je dat een groep iets gaat doen, vertel dan een verhaal dat je mag vertellen, zonder opsmuk, en vraag één ding.",
+   "title": "Een verhaal dat iets in beweging zet",
+   "pre": [
+    {
+     "q": "Je teamgenoot Dennis stond zaterdag in zijn eentje een jeugdwedstrijd te fluiten. Hij mopperde er tegen jou over. Je wilt donderdag het team vragen om afzeggingen eerder te melden. Wat doe je eerst?",
+     "hint": "Van wie is dit verhaal?",
+     "options": [
+      "Het donderdag zonder zijn naam vertellen, dan kan niemand klagen",
+      "Uitzoeken wie er niet kwam, zodat je die persoon kunt aanspreken",
+      "Het wat aanzetten, zodat het team voelt hoe vervelend het was",
+      "Dennis vragen of je het mag vertellen, en met of zonder naam"
+     ],
+     "answer": "Dennis vragen of je het mag vertellen, en met of zonder naam",
+     "why": "Hij vertelde het jou, niet het team. Zonder naam lijkt veilig, maar in een team weet men snel wie zaterdag moest fluiten."
+    }
+   ],
+   "parts": [
+    {
+     "id": "whose",
+     "title": "Van wie is het verhaal?",
+     "teach": [
+      "Een verhaal over jezelf mag jij vertellen. Zit er iemand anders in, dan is het ook van hem.\n\nVraag je af: wie herkent zichzelf? Kan hij er last van hebben? Vertelde hij het jou in vertrouwen? In dat laatste geval geef je het niet door zonder te vragen.\n\nVaak kun je ook je eigen kant nemen: wat jij zag of zelf een keer deed."
+     ],
+     "why": [
+      "In een team of op een afdeling is “iemand” zelden anoniem. Hoort hij zijn eigen dag terug zonder dat hij het wist, dan vertelt hij je de volgende keer minder."
+     ],
+     "ask": [
+      "r0"
+     ]
+    },
+    {
+     "id": "group",
+     "title": "Wat moeten ze hierna doen?",
+     "teach": [
+      "Een verhaal voor een groep eindigt met een uitnodiging: één ding dat ze kunnen doen, wanneer, en waar.\n\n“Kun je niet fluiten? Zet het uiterlijk donderdagavond in de app, dan zoek ik een ander.”\n\n“We moeten er met z’n allen beter op letten” klinkt goed, en niemand weet wat hij zaterdag anders moet doen."
+     ],
+     "why": [
+      "Na het verhaal is er even aandacht. Geef je dan iets kleins en duidelijks, dan kan iemand meteen ja zeggen. Een les over verantwoordelijkheid roept eerder verdediging op."
+     ],
+     "ask": [
+      "r1"
+     ]
+    },
+    {
+     "id": "ask",
+     "title": "Vraag toestemming",
+     "teach": [
+      "Vraag het vooraf en onder vier ogen: “Donderdag wil ik vertellen over zaterdag. Mag dat, met je naam? Nee is ook goed.”\n\nZeg er ook bij wat je gaat zeggen. Toestemming voor “iets over zaterdag” is geen toestemming voor zijn gemopper over een ander.\n\nBij nee vertel je het niet, ook niet half."
+     ],
+     "why": [
+      "Zonder “nee is ook goed” zegt iemand al snel ja omdat jij aanvoerder bent of de consultant. Dan heb je een ja die hij niet meende."
+     ],
+     "example": {
+      "kind": "faded",
+      "text": "Dit voorbeeld is verzonnen. Dennis zei zaterdag: “Twee helften alleen, en de coach van de tegenpartij had overal commentaar op.”\n\nJe wilt donderdag je team om hulp vragen. In je hoofd wordt het al: “Dennis werd uitgescholden en de kinderen stonden te huilen.”",
+      "ask": "Wat vraag je Dennis, en wat zeg je donderdag?",
+      "reveal": "Aan Dennis: “Mag ik donderdag zeggen dat je zaterdag alleen stond te fluiten?”\n\nDonderdag: “Zaterdag floot Dennis een jeugdwedstrijd alleen, twee helften lang. Kun je niet, zet het uiterlijk donderdag in de app.”\n\nGehuil en schelden heeft niemand verteld. Het commentaar van de coach had je niet nodig."
+     },
+     "ask": [
+      "r2",
+      "c0"
+     ]
+    },
+    {
+     "id": "say",
+     "title": "Zeg het tegen het team",
+     "teach": [
+      "Nu een ronde Echte situaties: een korte toespraak voor je team, met veel nieuwe spelers. De kaart vraagt: wat, waarom, en één ding dat iedereen nu doet.\n\nJe waarom is een verhaal van jezelf: jouw eerste training hier. Eén moment, niet groter dan het was. Vertel het eerst. Eindig met je uitnodiging en wees stil."
+     ],
+     "why": [
+      "Een groep merkt het als je er een schepje bovenop doet. Een gewoon moment dat klopt, met een datum en een plek erin, kun je later ook nog eens zeggen."
+     ],
+     "drill": {
+      "id": "real",
+      "promptId": "captain:c36"
+     },
+     "ask": [
+      "r3"
+     ]
+    },
+    {
+     "id": "repair",
+     "title": "Als het niet klopt",
+     "teach": [
+      "Ook op je werk vertel je zo’n verhaal. In de dagstart zei je dat een monteur drie keer terug moest naar het magazijn. Na afloop hoor je van hem dat het één keer was.\n\nZet het recht bij dezelfde mensen: “Ik zei drie keer. Het was er één. Mijn vraag blijft: kijk in je tas voor je wegrijdt.”\n\nGeen lang verhaal over hoe het kwam."
+     ],
+     "why": [
+      "Komt een ander er eerst achter, dan gaat het gesprek over jouw verhaal in plaats van over je vraag. Zet je het zelf recht, dan kan je verzoek blijven staan."
+     ],
+     "ask": [
+      "r4"
+     ]
+    }
+   ],
+   "said": "Wat een teamgenoot kan zeggen: “Had je mij dat niet even kunnen vragen?”",
+   "recall": [
+    {
+     "q": "Je wilt donderdag iets vertellen. Koppel elk verhaal aan wat je eerst doet.",
+     "kind": "match",
+     "hint": "Kijk bij elk verhaal wie erin zit en wat die al heeft gezegd.",
+     "pairs": [
+      [
+       "Jij vergat zelf de shirts",
+       "Vertellen, het is jouw verhaal"
+      ],
+      [
+       "Een teamgenoot mopperde tegen jou over zijn zaterdag",
+       "Hem eerst vragen of het mag"
+      ],
+      [
+       "Een speler zei nee toen je het vroeg",
+       "Niet vertellen, ook niet zonder naam"
+      ]
+     ],
+     "why": "Je eigen fout is van jou. Het gemopper is van hem, dus je vraagt het. Na een nee is zonder naam geen uitweg, want in een team herkennen ze hem."
+    },
+    {
+     "q": "Je vertelde het team hoe er vorige week twee ballen op het veld bleven liggen, omdat jij ze niet had geteld. Wat is de beste laatste zin?",
+     "kind": "best",
+     "hint": "Bij welke zin weet iedereen wat hij zaterdag doet?",
+     "options": [
+      "“Wie zaterdag als laatste van het veld gaat, telt even de ballen.”",
+      "“Laten we er met z’n allen wat beter op gaan letten dit seizoen.”",
+      "“Ik vind dat we hier als team echt volwassen in moeten worden.”",
+      "“Volgende keer tel ik de ballen zelf wel goed, geen probleem.”"
+     ],
+     "answer": "“Wie zaterdag als laatste van het veld gaat, telt even de ballen.”",
+     "close": "“Laten we er met z’n allen wat beter op gaan letten dit seizoen.”",
+     "why": "Eén ding, met een moment en een persoon. “Beter letten” klinkt prettig en kan als je alleen de sfeer wilt zetten, maar niemand weet wat hij moet doen."
+    },
+    {
+     "q": "Een operator vertelde je over een fout die ze zelf maakte. Je wilt het in de teamstart gebruiken. Welke zinnen vragen haar echt om toestemming? Kies alle juiste antwoorden.",
+     "kind": "all",
+     "hint": "Bij welke zin kan ze nee zeggen, en weet ze waar ze ja op zegt?",
+     "options": [
+      "“Ik ga het morgen even noemen, je vindt dat vast niet erg.”",
+      "“Mag ik morgen vertellen hoe die order verkeerd ging, met je naam?”",
+      "“Ik heb het al aan je chef verteld, is dat goed achteraf?”",
+      "“Zal ik het morgen noemen zonder jou? Nee zeggen mag ook.”"
+     ],
+     "answers": [
+      "“Mag ik morgen vertellen hoe die order verkeerd ging, met je naam?”",
+      "“Zal ik het morgen noemen zonder jou? Nee zeggen mag ook.”"
+     ],
+     "why": "Vooraf, met wat je gaat zeggen, en met ruimte voor nee. “Vast niet erg” vult haar antwoord al in, en achteraf is het geen vraag meer."
+    },
+    {
+     "q": "Je vertelt nieuwe collega’s hoe een levering misging. Dit weet je: één bestelling bleef een dag liggen, en de klant belde er twee keer over. Welke zin houd je?",
+     "hint": "Wat kun je nog volhouden als de planner erbij zit?",
+     "options": [
+      "“Er bleven die week bestellingen liggen, en klanten bleven bellen.”",
+      "“Een bestelling lag een dag stil, en de klant moest er twee keer over bellen.”",
+      "“Er bleef een bestelling een dag liggen, en de klant was echt woest.”",
+      "“Die ene bestelling had ons bijna de klant gekost, dat scheelde weinig.”"
+     ],
+     "answer": "“Een bestelling lag een dag stil, en de klant moest er twee keer over bellen.”",
+     "why": "Twee keer bellen is gebeurd. Dat de klant woest was of bijna wegging, maak jij ervan. En met “bestellingen” en “klanten” wordt één geval een hele week."
+    },
+    {
+     "q": "In het overleg vertelde je over een kapotte lamp: de doos was te leeg, dus vul ze beter. Na afloop zegt Hanneke: “Die doos is gevallen bij de vervoerder.” Wat doe je?",
+     "hint": "Wie heeft nu nog het verkeerde beeld?",
+     "options": [
+      "Het tegen Hanneke toegeven en het daar verder bij laten",
+      "Uitleggen dat het verzoek goed was, dus het voorbeeld ook",
+      "Wachten tot iemand ernaar vraagt, dan leg je het uit",
+      "In hetzelfde overleg rechtzetten wat er niet klopte"
+     ],
+     "answer": "In hetzelfde overleg rechtzetten wat er niet klopte",
+     "why": "Iedereen die het hoorde, denkt nu dat de doos slecht gevuld was. Alleen met Hanneke praten helpt haar, maar niet dat beeld."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Dennis zegt: “Vertel het maar, maar niet met mijn naam.” Je hele team weet dat hij zaterdag moest fluiten. Wat zeg je tegen hem?",
+     "hint": "Kun je beloven wat hij vraagt?",
+     "options": [
+      "“Ze weten dat jij floot. Zo nog goed, of laat ik het zitten?”",
+      "“Prima, ik noem je niet, dan weet echt niemand dat jij het was.”",
+      "“Maak je geen zorgen, het team vindt het juist stoer dat je floot.”",
+      "“Dan zeg ik dat het bij een ander team is gebeurd, goed zo?”"
+     ],
+     "answer": "“Ze weten dat jij floot. Zo nog goed, of laat ik het zitten?”",
+     "why": "Je belooft niet wat je niet kunt waarmaken en laat de keuze bij hem. Een ander team verzinnen is geen waar verhaal meer."
+    }
+   ],
+   "situation": {
+    "scene": "Je wilt dat je team na de training zelf de doelen terugzet. Vorige week deed de terreinman dat alleen en kwam hij te laat thuis. Hij vertelde het je en vindt het goed dat je het noemt.",
+    "ask": "Zeg het tegen je team, met het verhaal en je vraag.",
+    "model": "“Vorige week sleepte de terreinman na onze training de doelen alleen terug, en daardoor was hij te laat thuis. Ik mag het van hem vertellen. Vanaf donderdag zetten we ze met z’n vieren terug voor we gaan douchen. Wie doet er deze week mee?”",
+    "rubric": [
+     "Je vertelt wat er gebeurde, zonder het groter te maken",
+     "De ander in het verhaal heeft het goedgevonden",
+     "Je eindigt met één ding, met een moment erbij"
+    ]
+   },
+   "sayIt": "Van wie is het verhaal dat jij deze week wilde vertellen? Vraag het, voor je het doet.",
+   "terms": [
+    {
+     "term": "toestemming",
+     "def": "Ja van degene over wie het gaat, vooraf, op wat je echt gaat zeggen."
+    },
+    {
+     "term": "uitnodiging",
+     "def": "Het ene ding dat je de groep na je verhaal vraagt te doen."
+    }
+   ]
+  },
+  {
+   "id": "speak.structure.shape",
+   "gist": "Zeg eerst wat ze krijgen, geef hooguit drie punten en sluit met iets wat ze kunnen doen.",
+   "title": "Openen, drie punten, sluiten",
+   "pre": [
+    {
+     "q": "Aan het eind van een workshop op de facturatieafdeling krijg jij drie minuten. Met welke zin open je?",
+     "hint": "Ze willen naar huis. Wat moeten ze na je eerste zin weten?",
+     "options": [
+      "“Voor ik begin: fijn dat jullie er de hele middag bij waren.”",
+      "“We begonnen vanmiddag met een rondje langs de facturen.”",
+      "“Ik vertel wat we vonden en wat ik van jullie nodig heb.”",
+      "“Het was een volle middag, met veel om over na te denken.”"
+     ],
+     "answer": "“Ik vertel wat we vonden en wat ik van jullie nodig heb.”",
+     "why": "Nu weten ze wat er komt en dat er iets van ze gevraagd wordt. Een bedankje of een terugblik mag later, maar daarmee weet niemand nog waar je heen gaat."
+    }
+   ],
+   "parts": [
+    {
+     "id": "open",
+     "title": "Zeg wat ze krijgen",
+     "teach": [
+      "Het is kwart voor vijf. De workshop op de facturatieafdeling zit erop, iemand kijkt op zijn telefoon, en jij krijgt drie minuten.\n\nBegin met wat ze krijgen: “Ik vertel wat we vonden, en daarna vraag ik jullie één ding.” Dat is je opening. Nu weten ze waarvoor ze nog even opletten.\n\nConclusie eerst ken je uit Projecten, uit “Eindrapport en eindpresentatie”. Hier sta je het zelf te zeggen."
+     ],
+     "why": [
+      "Wie niet weet waar een verhaal heen gaat, moet elke zin vasthouden tot het duidelijk wordt."
+     ],
+     "example": {
+      "kind": "worked",
+      "text": "Dit voorbeeld is verzonnen. Yvonne sluit de workshop af.\n\n“Drie dingen die we vonden, en dan een vraag. Eén: facturen zonder bestelnummer liggen het langst. Twee: niemand weet wie ze uitzoekt. Drie: op vrijdag stapelt het op. Mijn vraag: schrijf deze week op bij welke factuur je vastliep. Dinsdag leggen we de briefjes naast elkaar.”\n\nTom, het hoofd van de afdeling, knikt. Hij weet wat er van zijn mensen gevraagd wordt."
+     },
+     "ask": [
+      "r0"
+     ]
+    },
+    {
+     "id": "three",
+     "title": "Hooguit drie punten",
+     "teach": [
+      "Op de flap staan zeven bevindingen. Noem je ze alle zeven, dan weet niemand welke telt.\n\nKies er hooguit drie: de punten die bij je vraag horen. De rest mag je gewoon noemen als rest: “De andere vier mail ik vrijdag.”\n\nDrie is een vuistregel uit de praktijk, geen wet. Heb je er twee, dan zijn het er twee."
+     ],
+     "why": [
+      "Kiezen is jouw werk. Klinkt alles even zwaar, dan kiest de luisteraar zelf wat hij onthoudt, en dat is misschien het kleinste punt."
+     ],
+     "ask": [
+      "r1",
+      "c0"
+     ]
+    },
+    {
+     "id": "close",
+     "title": "Een slot dat iets vraagt",
+     "teach": [
+      "“Nou, dat was het wel. Nog vragen?” Zo loopt een presentatie leeg. Je slot zegt wat er nu gebeurt, wie iets doet en wanneer.\n\n“Schrijf deze week op waar je vastloopt. Dinsdag kijken we samen.”\n\nWil je vragen ophalen? Doe dat vóór je slot. Dan is de laatste zin van de middag van jou."
+     ],
+     "why": [
+      "Na je laatste zin staan mensen op. Eindig je op een open rondje vragen, dan kan het kleinste detail mee de gang op gaan."
+     ],
+     "ask": [
+      "r2",
+      "r3"
+     ]
+    },
+    {
+     "id": "read",
+     "title": "Lees een toolbox voor",
+     "teach": [
+      "Nu hardop. Je leest een korte toolbox voor de monteurs van een netbeheerder. Bij elke streep ben je een tel stil.\n\nLuister terug en let op drie plekken. Weet je na de opening wat er komt? Kun je de drie punten meetellen? Hoor je aan het eind wat er van je gevraagd wordt, en wanneer?"
+     ],
+     "why": [
+      "Met een tekst hoef je niets te bedenken. Zo hoor je hoe een opening, drie punten en een slot klinken als jij ze rustig zegt."
+     ],
+     "voice": {
+      "kind": "read",
+      "text": "Drie minuten over achteruitrijden op ons terrein. | Daarna vraag ik jullie één ding. | Eén: vorige week raakte een bus bijna een fietser. | Twee: dat was bij de poort, waar je fietsers slecht ziet. | Drie: vanaf maandag parkeren we met de neus naar buiten. | Mijn vraag: doe het vandaag al, | en zeg vrijdag waar het niet lukt.",
+      "seconds": 45,
+      "measure": [
+       "pauses",
+       "phrases",
+       "pace"
+      ],
+      "check": [
+       "pauseAtMarks",
+       "calmPace",
+       "clearEnd"
+      ],
+      "compare": "previous"
+     },
+     "ask": [
+      "r4"
+     ]
+    }
+   ],
+   "said": "Wat je na een goede afsluiting hoort: “Duidelijk. Dinsdag dus.”",
+   "recall": [
+    {
+     "q": "Je legt monteurs in vijf minuten een nieuw meldformulier uit. Welke eerste zin zegt wat ze krijgen?",
+     "hint": "Een monteur met haast hoort de eerste zin. Wat kan hij daarna verwachten?",
+     "options": [
+      "“Over dat nieuwe formulier is de laatste weken veel gezegd.”",
+      "“Ik ben Yvonne, en ik werk sinds de zomer aan dit formulier.”",
+      "“Het formulier kwam er na klachten van monteurs en planning.”",
+      "“Twee dingen: wat er verandert, en wat je maandag anders doet.”"
+     ],
+     "answer": "“Twee dingen: wat er verandert, en wat je maandag anders doet.”",
+     "why": "Ze weten nu wat er komt en wat het van ze vraagt. Je naam en de voorgeschiedenis zijn waar, maar daaraan hoort niemand waarom hij moet opletten."
+    },
+    {
+     "q": "Bezoekers gaan zo de sorteerhal in en jij hebt drie minuten. Wat hoort erin, omdat ze er straks in de hal iets mee moeten? Kies alle juiste antwoorden.",
+     "kind": "all",
+     "hint": "Stel je voor dat ze over een minuut binnen staan. Wat moet dan al bekend zijn?",
+     "options": [
+      "Waar ze mogen lopen en waar niet",
+      "Hoeveel pakjes er per minuut door de sorteerhal gaan",
+      "Dat de oordoppen in de hal in moeten",
+      "Wanneer het gebouw is neergezet",
+      "Waar ze verzamelen als het alarm gaat",
+      "Welk systeem in de sorteerhal de route kiest"
+     ],
+     "answers": [
+      "Waar ze mogen lopen en waar niet",
+      "Dat de oordoppen in de hal in moeten",
+      "Waar ze verzamelen als het alarm gaat"
+     ],
+     "why": "Looproute, oordoppen en verzamelplek hebben ze binnen nodig. Aantallen, bouwjaar en systeem zijn leuk om onderweg te vertellen, bij de machine zelf."
+    },
+    {
+     "q": "Je hebt monteurs drie punten over de digitale werkbon verteld. Welk slot kunnen ze deze week uitvoeren?",
+     "hint": "Kies er een uit en vraag je af: wie doet er morgen iets anders?",
+     "options": [
+      "“Dat waren mijn drie punten. Wie wil er nog iets kwijt?”",
+      "“Ik hoop dat jullie hier de komende tijd mee aan de slag gaan.”",
+      "“Bedankt voor jullie energie, we hebben echt stappen gezet.”",
+      "“Vul morgen je eerste bon op je telefoon in; vrijdag bel ik.”"
+     ],
+     "answer": "“Vul morgen je eerste bon op je telefoon in; vrijdag bel ik.”",
+     "why": "Wie iets doet, wat en wanneer: dat kan morgen beginnen. De hoop dat ze ermee aan de slag gaan klinkt vriendelijk, maar niemand weet dan wat hij moet doen."
+    },
+    {
+     "q": "Zet de zinnen van een korte presentatie over de ontvangstbalie in volgorde.",
+     "kind": "order",
+     "hint": "Welke zin kondigt aan, en na welke zin staat iedereen op?",
+     "items": [
+      "“Ik vertel wat ik aan de balie zag, en dan vraag ik iets.”",
+      "“Tussen twaalf en één staat er een rij tot bij de deur.”",
+      "“Is daar iets onduidelijk aan? Dan hoor ik het nu.”",
+      "“Mijn vraag: probeer volgende week de pauzes te spreiden.”"
+     ],
+     "why": "Eerst wat ze krijgen, dan het punt, dan ruimte voor vragen en als laatste je vraag. Zo is de zin die blijft hangen de jouwe."
+    },
+    {
+     "q": "In je opname van de toolbox hoor je na het derde punt: “Ja, eh, dus dat. Vragen?” Wat doe je de tweede keer anders?",
+     "hint": "Waar gaan de monteurs straks mee naar buiten?",
+     "options": [
+      "Eindigen op je vraag, met wie iets doet en wanneer",
+      "De drie punten nog eens herhalen, wat langzamer dan eerst",
+      "De groep bedanken en zeggen dat je voor vragen klaarstaat",
+      "Met de vragen beginnen, zodat er geen slot meer nodig is"
+     ],
+     "answer": "Eindigen op je vraag, met wie iets doet en wanneer",
+     "why": "“Dus dat” vraagt niets. Herhalen kan helpen onthouden, maar zonder vraag weet de ploeg nog niet wat er vandaag anders moet."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Welk stuk van de afsluiting is elke zin? Koppel.",
+     "kind": "match",
+     "hint": "Lees elke zin en bedenk of hij vooruitkijkt, iets vertelt, iets bewaart of iets vraagt.",
+     "pairs": [
+      [
+       "“Ik laat zien waar bezoekers vastlopen, en vraag dan iets.”",
+       "Opening"
+      ],
+      [
+       "“Aan de balie staat maar één stoel voor wie wacht.”",
+       "Een van de punten"
+      ],
+      [
+       "“Wat ik op de parkeerplaats zag, mail ik vrijdag.”",
+       "Wat je bewaart"
+      ],
+      [
+       "“Stuur bezoekers maandag via de zij-ingang en meld hoe het ging.”",
+       "Slot"
+      ]
+     ],
+     "why": "De opening kondigt aan, een punt vertelt wat je vond, de rest gaat in de mail en het slot vraagt iets met een moment erbij."
+    }
+   ],
+   "situation": {
+    "scene": "Tien bezoekers staan bij de deur van een sorteerhal. Jij opent de rondleiding. Ze gaan de inpakstraat, de sorteerband en het laadperron zien. In de hal moeten oordoppen in en blijven ze binnen de gele lijnen.",
+    "ask": "Open in ongeveer een halve minuut.",
+    "model": "“Welkom. Ik laat jullie drie plekken zien: inpakken, sorteren en laden. In de hal is het hard, dus oordoppen in, en blijf binnen de gele lijnen. Vragen? Stel ze bij elke stop. Doe nu je oordoppen in, dan gaan we naar binnen.”",
+    "rubric": [
+     "Je eerste zinnen zeggen wat ze gaan zien",
+     "Je noemt hooguit drie punten of regels tegelijk",
+     "Je laatste zin zegt wat ze nu doen"
+    ]
+   },
+   "sayIt": "Denk aan het eerstvolgende moment waarop je iets moet vertellen. Zeg hardop je openingszin en je laatste zin.",
+   "terms": [
+    {
+     "term": "opening",
+     "def": "Je eerste zin of twee, waarin je zegt wat de luisteraar krijgt."
+    },
+    {
+     "term": "slot",
+     "def": "Het einde van je praatje: wat er nu gebeurt, wie iets doet en wanneer."
+    }
+   ]
+  },
+  {
+   "id": "speak.structure.bridge",
+   "gist": "Zet tussen twee punten een brugzin die zegt wat je net had en wat er nu komt.",
+   "title": "Van punt naar punt",
+   "pre": [
+    {
+     "q": "Je leidt bezoekers rond en bent klaar met het verhaal bij de sorteerband. Nu loop je naar het laadperron. Wat zeg je onderweg?",
+     "hint": "Iemand loopt achteraan en heeft even niet geluisterd. Waaraan heeft hij het meest?",
+     "options": [
+      "“Goed, dan lopen we nu even die kant op, volg mij maar.”",
+      "“Dat was het sorteren. Nu zie je hoe een pakje de deur uit gaat.”",
+      "“Is het tot hier een beetje te volgen, of gaat het te snel?”",
+      "“Over die sorteerband nog: hij draait ’s nachts ook door.”"
+     ],
+     "answer": "“Dat was het sorteren. Nu zie je hoe een pakje de deur uit gaat.”",
+     "why": "Je sluit het vorige af en zegt wat er komt. “Die kant op” zegt waar ze lopen, niet waar je verhaal is."
+    }
+   ],
+   "parts": [
+    {
+     "id": "sentence",
+     "title": "De brugzin",
+     "teach": [
+      "Je hebt over de sorteerband verteld en je wilt naar het laadperron. “Eh, ja, en dan nog iets.” De bezoekers weten niet of het vorige klaar is.\n\nEen brugzin zegt twee dingen: wat was dit, en wat komt nu. “Dat was het sorteren. Nu zie je hoe een pakje de deur uit gaat.”\n\nEén zin is genoeg. Daarna begin je gewoon aan het nieuwe punt."
+     ],
+     "why": [
+      "Een luisteraar kan niet terugbladeren. Aan de brugzin hoort hij dat er een nieuw stuk begint, en waar hij het moet opbergen."
+     ],
+     "example": {
+      "kind": "worked",
+      "text": "Dit voorbeeld is verzonnen. Tom geeft een rondleiding.\n\nBij de inpaktafels vertelt hij hoe een doos gevuld wordt. Dan: “Nu is de doos dicht. De vraag is bij welke vrachtwagen hij hoort.” Bij de sorteerband legt hij dat uit. Dan: “Zo weet elke doos zijn deur. Kom mee, dan zie je die deuren.”\n\nEen bezoeker die even naar zijn telefoon keek, pikt de draad bij elke brug weer op."
+     },
+     "ask": [
+      "r0"
+     ]
+    },
+    {
+     "id": "why",
+     "title": "Laat het verband horen",
+     "teach": [
+      "“En punt twee” mag, maar een brug met een verband zegt meer: “De dozen zijn dus gesorteerd. Alleen: hoe laat moeten ze weg?”\n\nZo houd je een rode draad: elk punt hangt aan het vorige of aan je opening.\n\nVind je geen verband tussen twee punten, kijk dan of het ene wel in dit praatje hoort."
+     ],
+     "why": [
+      "Het verband zit in jouw hoofd. Zeg je het niet, dan moet de ander het zelf maken, of hij onthoudt twee losse feiten."
+     ],
+     "ask": [
+      "r1",
+      "r2",
+      "c1"
+     ]
+    },
+    {
+     "id": "round",
+     "title": "Een ronde Woordbrug",
+     "teach": [
+      "Nu een ronde Woordbrug. Je krijgt een onderwerp en drie woorden die weinig met elkaar te maken hebben. Doe alsof het je drie punten zijn. Zeg ertussen wat je net had en hoe je bij het volgende komt: “Dat was de koffie. En wie koffie haalt, komt langs de trap.”\n\nEen echte presentatie is dit niet, die komt hierna. Stokt het, wees dan even stil. Zeg daarna wat je net vertelde, dan wat er nu komt, en ga door."
+     ],
+     "why": [
+      "Met zulke vreemde woorden kun je niet op de inhoud leunen. Wat je verhaal bij elkaar houdt is de zin ertussen, en die oefen je hier."
+     ],
+     "drill": {
+      "id": "bridge",
+      "promptId": "topic:t13"
+     },
+     "ask": [
+      "r3"
+     ]
+    },
+    {
+     "id": "say",
+     "title": "Anderhalve minuut, drie punten",
+     "teach": [
+      "Neem jezelf anderhalve minuut op. Kies drie dingen die een nieuwe collega over jouw project moet weten. Noem ze in je opening en zet ertussen een brugzin.\n\nEen gat is niet erg: een stilte van een paar tellen, en dan de brug. Meer over stil durven zijn staat in “Stilte als instrument”."
+     ],
+     "why": [
+      "Een pauze klinkt pas als verdwalen wanneer er daarna niets verbindends komt. De brugzin laat horen dat je weet waar je bent."
+     ],
+     "voice": {
+      "kind": "free",
+      "seconds": 90,
+      "measure": [
+       "pauses",
+       "pace",
+       "phrases"
+      ],
+      "check": [
+       "wholePhrases",
+       "fewFillers",
+       "clearEnd"
+      ],
+      "compare": "previous"
+     },
+     "ask": [
+      "r4",
+      "c0"
+     ]
+    }
+   ],
+   "said": "Wat bezoekers na een goede rondleiding zeggen: “Ik wist steeds waar we waren.”",
+   "recall": [
+    {
+     "q": "Je vertelt monteurs eerst hoe een nieuw formulier werkt en dan wanneer het ingaat. Welke zin is de brug?",
+     "hint": "Zoek de zin die twee kanten op kijkt.",
+     "options": [
+      "“Oké, en dan komt nu mijn tweede punt voor jullie ploeg.”",
+      "“Zo vul je het in. Nu: wanneer het voor jouw ploeg begint.”",
+      "“Het formulier is echt niet moeilijk, dat merk je straks wel.”",
+      "“Wie heeft er tot nu toe nog een vraag over wat ik zei?”"
+     ],
+     "answer": "“Zo vul je het in. Nu: wanneer het voor jouw ploeg begint.”",
+     "why": "Deze zin sluit het invullen af en opent de startdatum. Bij “nu mijn tweede punt” weet je dat er iets komt, maar niet wat."
+    },
+    {
+     "q": "Welke brugzinnen laten horen wat het ene punt met het andere te maken heeft? Kies alle juiste antwoorden.",
+     "kind": "all",
+     "hint": "Kun je na de zin uitleggen waarom het tweede punt na het eerste komt?",
+     "options": [
+      "“Zo groot is de uitval dus. Alleen: wie pakt hem op?”",
+      "“Dat was punt twee, dan komt nu punt drie van mijn lijstje.”",
+      "“Dat wachten kost ons een rit. Daarom kijk ik nu naar de planning.”",
+      "“Nu iets heel anders: de fietsenstalling achter de hal.”",
+      "“Dan heb ik hier nog een paar dingen op mijn briefje staan.”"
+     ],
+     "answers": [
+      "“Zo groot is de uitval dus. Alleen: wie pakt hem op?”",
+      "“Dat wachten kost ons een rit. Daarom kijk ik nu naar de planning.”"
+     ],
+     "why": "In deze twee volgt het tweede uit het eerste. “Punt drie” en “iets heel anders” zijn helder, maar ze zeggen niet waarom dit nu komt."
+    },
+    {
+     "q": "Je praatje opent met de wachtrij bij de kassa van de kantine. Punt twee is de wachttijd, punt drie de nieuwe stoelen. Je vindt geen brug. Wat is het beste wat je doet?",
+     "kind": "best",
+     "hint": "Leg je derde punt naast je eerste zin.",
+     "options": [
+      "Kijken of de stoelen bij je opening horen, en ze anders weglaten",
+      "Zeggen: “Iets anders nog”, en kort over de stoelen vertellen",
+      "Een langere brugzin maken die de twee toch aan elkaar knoopt",
+      "De volgorde omdraaien, zodat de stoelen vooraan komen te staan"
+     ],
+     "answer": "Kijken of de stoelen bij je opening horen, en ze anders weglaten",
+     "close": "Zeggen: “Iets anders nog”, en kort over de stoelen vertellen",
+     "why": "Geen brug is vaak een teken dat het punt er niet bij hoort. “Iets anders nog” is eerlijk en werkt als ze het echt vandaag moeten weten, maar kijk dat eerst na."
+    },
+    {
+     "q": "Halverwege je praatje weet je even niet meer hoe het verder gaat. Zet in volgorde wat je doet.",
+     "kind": "order",
+     "hint": "Eerst tijd winnen, dan terugkijken, dan vooruit.",
+     "items": [
+      "Je bent even stil en kijkt de groep aan",
+      "Je zegt in één zin wat je net vertelde",
+      "Je zegt wat er nu komt",
+      "Je begint aan dat punt"
+     ],
+     "why": "De stilte geeft je lucht, de terugblik brengt jou en hen op dezelfde plek, en de vooruitblik haalt het volgende punt terug."
+    },
+    {
+     "q": "In je opname hoor je na het eerste punt vier tellen stilte, en dan: “Dat was de aanmelding. Nu de wachtruimte.” Wat vind je ervan?",
+     "hint": "Wat weet iemand die luistert na die tweede zin?",
+     "options": [
+      "Mis: vul zo’n stilte de volgende keer met “even kijken hoor”",
+      "Mis: begin na een lange stilte opnieuw bij je eerste punt",
+      "Matig: je had sorry moeten zeggen voor die stille tellen",
+      "Prima: na de stilte weet de luisteraar meteen waar je bent"
+     ],
+     "answer": "Prima: na de stilte weet de luisteraar meteen waar je bent",
+     "why": "De brugzin vangt de stilte op. “Even kijken hoor” vult de tijd, maar de luisteraar wordt er niet wijzer van."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Welke brug past bij welke overgang? Koppel.",
+     "kind": "match",
+     "hint": "Welke zin kijkt terug naar iets wat je ziet, welke naar iets wat je weet?",
+     "pairs": [
+      [
+       "Van het probleem naar de oorzaak",
+       "“Zo ziet het eruit. Waar komt het door?”"
+      ],
+      [
+       "Van de oorzaak naar je voorstel",
+       "“Dat weten we nu. Wat doen we eraan?”"
+      ],
+      [
+       "Van je laatste punt naar je slot",
+       "“Dat waren de drie. Nu mijn vraag.”"
+      ]
+     ],
+     "why": "Elke brug noemt wat af is en opent wat komt: van zien naar verklaren, van verklaren naar doen, van doen naar vragen."
+    },
+    {
+     "q": "Een vriend laat zijn nieuwe huis zien. In de keuken zegt hij: “Hier wordt dus niet gekookt.” Welke zin brengt je met een brug naar boven?",
+     "hint": "Een goede brug neemt iets mee van de ene kamer naar de andere.",
+     "options": [
+      "“Nou, dan gaan we de kamers boven zien, pas op het opstapje.”",
+      "“Koken doe ik niet, slapen wel. Kom, dan zie je waar.”",
+      "“Boven ligt trouwens nieuw laminaat, dat was nog een klus.”",
+      "“Willen jullie koffie, of zal ik eerst de rest laten zien?”"
+     ],
+     "answer": "“Koken doe ik niet, slapen wel. Kom, dan zie je waar.”",
+     "why": "Van niet koken naar wel slapen: het vorige en het volgende zitten in één zin. Het opstapje en het laminaat zijn nuttig om te weten, maar de draad is weg."
+    }
+   ],
+   "situation": {
+    "scene": "Je leidt bezoekers door een distributiecentrum. Bij de inpaktafels heb je verteld hoe een doos op maat wordt gemaakt. Nu loop je naar het laadperron, waar de dozen per regio de vrachtwagens in gaan.",
+    "ask": "Wat zeg je onderweg?",
+    "model": "“Zo krijgt elke bestelling zijn eigen doos. Alleen is een volle doos nog geen geleverde doos. Kom mee naar het perron, dan zie je hoe hij in de juiste vrachtwagen komt.”",
+    "rubric": [
+     "Je zegt wat er net was",
+     "Je zegt wat er nu komt",
+     "Je hoort waarom het een na het ander komt"
+    ]
+   },
+   "sayIt": "Vertel vanavond aan iemand twee dingen over je dag, met een brugzin ertussen die het verband noemt.",
+   "terms": [
+    {
+     "term": "brugzin",
+     "def": "Een zin tussen twee punten: wat was dit, en wat komt nu."
+    },
+    {
+     "term": "rode draad",
+     "def": "Wat je punten met elkaar en met je opening verbindt."
+    }
+   ]
+  },
+  {
+   "id": "speak.structure.pitch",
+   "gist": "Zeg wat deze luisteraar moet horen om ja te zeggen: zijn probleem, jouw oplossing, wat het hem geeft en één stap.",
+   "title": "Een voorstel pitchen",
+   "pre": [
+    {
+     "q": "Kleine orders gaan in te grote dozen. Je wilt dat Tom, hoofd van de inpakafdeling, ja zegt op een kleiner formaat. Met welke zin begin je?",
+     "hint": "Waar ergert Tom zich zelf aan, los van jouw idee?",
+     "options": [
+      "“Ik heb een idee voor een nieuwe doosmaat, met tekening erbij.”",
+      "“Te grote dozen zijn tegenwoordig een groot thema in de sector.”",
+      "“Je mensen proppen de halve dag papier in te grote dozen.”",
+      "“Ik heb twee weken gemeten en wil je de opzet laten zien.”"
+     ],
+     "answer": "“Je mensen proppen de halve dag papier in te grote dozen.”",
+     "why": "Dit is zijn afdeling en zijn last. Je idee, je metingen en de sector zijn stof voor daarna, als hij al luistert."
+    }
+   ],
+   "parts": [
+    {
+     "id": "problem",
+     "title": "Begin bij zijn probleem",
+     "teach": [
+      "Je loopt Tom tegen het lijf en begint over doosmaten. Hij knikt beleefd en kijkt over je schouder.\n\nBegin bij wat hij zelf lastig vindt, in zijn woorden: “Je mensen staan de halve dag papier in dozen te proppen.” Nu gaat het over zijn afdeling.\n\nDan pas komt jouw idee, en kort: “Voor kleine orders wil ik een kleinere maat.”"
+     ],
+     "why": [
+      "Iemand zegt eerder ja op een oplossing voor iets wat hij zelf vervelend vindt. Jouw mooiste detail is dat zelden."
+     ],
+     "example": {
+      "kind": "faded",
+      "text": "Dit voorbeeld is verzonnen. Tom is hoofd inpak. Kleine orders gaan in te grote dozen: zijn mensen vullen ze met papier, en de rol is steeds leeg. Jij wilt twee weken een kleinere maat proberen op tafel drie. Tom heeft twee minuten.",
+      "ask": "Hoe begin je, en wat vraag je van hem?",
+      "reveal": "“Je mensen vullen de halve doos met papier, en dan is de rol weer leeg. Met een kleinere maat hoeft dat bij kleine orders veel minder. Dan hoeft er minder vaak iemand een nieuwe rol te halen. Mag ik het twee weken op tafel drie proberen, vanaf maandag?”"
+     },
+     "ask": [
+      "r0"
+     ]
+    },
+    {
+     "id": "benefit",
+     "title": "Wat merkt hij ervan?",
+     "teach": [
+      "“Een kleinere doos bespaart karton.” Fijn voor de inkoper. Maar wat merkt Tom?\n\nNoem het voordeel voor hem: wat hij straks anders ziet op zijn eigen vloer. “Er hoeft minder vaak iemand een rol papier te halen.”\n\nWeet je het niet zeker, zeg dan dat je het in de proef telt. Beloof geen getal dat je niet hebt."
+     ],
+     "why": [
+      "Hetzelfde idee levert ieder iets anders op. Wie het voordeel van een ander hoort, moet zelf uitzoeken waarom het hem raakt."
+     ],
+     "ask": [
+      "r1",
+      "c0",
+      "c1"
+     ]
+    },
+    {
+     "id": "step",
+     "title": "Vraag één volgende stap",
+     "teach": [
+      "Tom zegt: “Interessant.” En er gebeurt niets, want je vroeg niets.\n\nVraag één volgende stap, klein genoeg om nu ja op te zeggen, met wat en wanneer: “Mag ik het twee weken op tafel drie proberen, vanaf maandag?”\n\nDe geschreven versie ken je uit Projecten, uit “Het voorstel schrijven”. Hier heb je twee minuten en geen papier."
+     ],
+     "why": [
+      "Over een heel plan moet iemand eerst nadenken en rondvragen. Op een proef aan één tafel kan hij vaak meteen antwoorden."
+     ],
+     "ask": [
+      "r2"
+     ]
+    },
+    {
+     "id": "objection",
+     "title": "Als hij tegenwerpt",
+     "teach": [
+      "Tom zegt: “Nog een maat? Dan moeten mijn mensen weer kiezen.” Dat is nog geen nee. Het is wat hij moet horen voor hij ja zegt.\n\nGeef hem gelijk waar het klopt, zeg wat je ermee doet en vraag je stap opnieuw: “Klopt. Daarom proberen we één extra maat, op één tafel. Mag dat?”"
+     ],
+     "why": [
+      "Een bezwaar laat zien waar hij mee zit. Praat je eroverheen, dan blijft het staan, en komt het later terug als nee."
+     ],
+     "ask": [
+      "r3"
+     ]
+    },
+    {
+     "id": "say",
+     "title": "Jouw pitch, op de klok",
+     "teach": [
+      "Nu een ronde Spreekstructuren: je pitcht een verbetering op de werkvloer. De stappen staan erbij.\n\nBeslis vóór de klok loopt twee dingen: wie er tegenover je staat, en waar hij na afloop ja op zegt. De rest bouw je daartussen."
+     ],
+     "why": [
+      "Weet je voor wie je praat en waar je wilt uitkomen, dan hoef je onder de klok alleen het stuk ertussen te maken."
+     ],
+     "drill": {
+      "id": "frame",
+      "promptId": "frame:f10",
+      "frameKnown": true
+     },
+     "ask": [
+      "r4"
+     ]
+    }
+   ],
+   "said": "Wat je na een goede pitch hoort: “Oké, en wat heb je van mij nodig?” Heb je het al gezegd, dan hoor je: “Doe maar.”",
+   "recall": [
+    {
+     "q": "Je wilt bij een netbeheerder een digitale werkbon proberen. Je praat met het hoofd administratie, die elke maand te laat de uren binnen heeft. Wat is de beste eerste zin?",
+     "kind": "best",
+     "hint": "Wie staat er tegenover je, en waar heeft zij last van?",
+     "options": [
+      "“Jij wacht elke maand op de uren van de monteurs.”",
+      "“De monteurs vinden die papieren bon erg onhandig.”",
+      "“Ik wil graag een proef doen met een digitale bon.”",
+      "“Papier is niet meer van deze tijd, zeggen velen.”"
+     ],
+     "answer": "“Jij wacht elke maand op de uren van de monteurs.”",
+     "close": "“De monteurs vinden die papieren bon erg onhandig.”",
+     "why": "Zij zit met de late uren, dus daar luistert ze naar. Het ongemak van de monteurs is een goede eerste zin tegen hun ploegleider."
+    },
+    {
+     "q": "Je stelt Tom voor de dozen in het rek op maat te zetten. Welke zin noemt het voordeel voor hem?",
+     "hint": "Tom loopt morgen over zijn eigen afdeling. Wat ziet hij?",
+     "options": [
+      "“Het rek ziet er dan netjes uit, zoals bij 5S is afgesproken.”",
+      "“Je nieuwe mensen pakken dan minder vaak de verkeerde doos.”",
+      "“Ik kan het zelf in een middag doen, met een rol stickers.”",
+      "“De inkoper ziet dan sneller wat hij moet bijbestellen.”"
+     ],
+     "answer": "“Je nieuwe mensen pakken dan minder vaak de verkeerde doos.”",
+     "why": "Dit raakt Toms mensen en zijn werk. Dat de inkoper sneller kan bestellen is waar, maar dat is zijn voordeel, niet dat van Tom."
+    },
+    {
+     "q": "Je wilt bij het laadperron een vast vak voor lege pallets. De chef daar vindt het wel wat. Welke laatste zin vraagt iets waar ze nu ja op kan zeggen?",
+     "hint": "Stel dat ze ja zegt. Weet je dan allebei wat er dinsdag gebeurt?",
+     "options": [
+      "“Denk er rustig over na en laat maar weten wat je ervan vindt.”",
+      "“Zullen we een keer met iedereen om de tafel over het geheel?”",
+      "“Mag ik bij deur vier een week lang een vak afplakken, vanaf dinsdag?”",
+      "“Kun jij vandaag voor het hele laadperron vakken goedkeuren?”"
+     ],
+     "answer": "“Mag ik bij deur vier een week lang een vak afplakken, vanaf dinsdag?”",
+     "why": "Eén vak, een week, een startdag: dat is te overzien. Vakken voor het hele perron goedkeuren is ook een vraag, maar een te grote voor een kort gesprek."
+    },
+    {
+     "q": "De chef van het perron zegt: “Zo’n vak kost me ruimte.” Je wilt de proef bij deur vier. Wat is het beste antwoord?",
+     "kind": "best",
+     "hint": "Ze krijgt eerst iets terug op haar zorg. Waar eindig je daarna?",
+     "options": [
+      "“Klopt. Daarom is het één vak, bij één deur. Mag het bij vier?”",
+      "“Klopt, dat snap ik. Zal ik de ruimte eerst nog eens opmeten?”",
+      "“Dat valt mee, je mensen lopen er na een paar dagen omheen.”",
+      "“Daar kom ik zo op, eerst even hoeveel tijd je mensen winnen.”"
+     ],
+     "answer": "“Klopt. Daarom is het één vak, bij één deur. Mag het bij vier?”",
+     "close": "“Klopt, dat snap ik. Zal ik de ruimte eerst nog eens opmeten?”",
+     "why": "Je neemt haar zorg serieus, maakt de proef klein en vraagt je stap. Eerst opmeten is netjes als je echt geen antwoord hebt, maar hier heb je er een."
+    },
+    {
+     "q": "Na twintig seconden van je pitch merk je dat je nog vertelt hoe je alles hebt uitgezocht. De ander kijkt op zijn horloge. Wat doe je?",
+     "hint": "Wat heeft hij nodig om straks ja of nee te kunnen zeggen?",
+     "options": [
+      "Je uitzoekwerk eerst netjes afronden, dan klopt het verhaal",
+      "Sneller praten, zodat de rest van je pitch er nog in past",
+      "Naar wat hij ervan merkt, en daarna naar wat je van hem vraagt",
+      "Stoppen en zeggen dat je het liever een andere keer uitlegt"
+     ],
+     "answer": "Naar wat hij ervan merkt, en daarna naar wat je van hem vraagt",
+     "why": "Hoe je het uitzocht kan wachten tot hij ernaar vraagt. Afronden voelt netjes, maar kost de tijd die je voor zijn voordeel en je vraag nodig hebt."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Je stelt voor om tussen twee vestigingen herbruikbare kratten te gebruiken. Welke zinnen zeggen wat de magazijnchef er zelf van merkt? Kies alle juiste antwoorden.",
+     "kind": "all",
+     "hint": "Waar staat de chef morgen bij, met zijn eigen mensen?",
+     "options": [
+      "“Je mensen hoeven minder lege dozen plat te maken.”",
+      "“Onze CO2-cijfers zien er volgend jaar beter uit.”",
+      "“Je kartoncontainer zit minder snel vol.”",
+      "“De leverancier van de kratten is heel enthousiast.”"
+     ],
+     "answers": [
+      "“Je mensen hoeven minder lege dozen plat te maken.”",
+      "“Je kartoncontainer zit minder snel vol.”"
+     ],
+     "why": "Minder platmaken en een minder volle container ziet hij zelf. De CO2-cijfers tellen ook, maar die merkt iemand anders."
+    },
+    {
+     "q": "Wie krijgt welke eerste zin? Koppel.",
+     "kind": "match",
+     "hint": "Denk bij elke persoon aan wat er deze week op zijn bureau ligt.",
+     "pairs": [
+      [
+       "Het hoofd inpak",
+       "“Je mensen halen de hele dag nieuwe rollen papier.”"
+      ],
+      [
+       "De inkoper",
+       "“Je bestelt vulpapier dat in de afvalbak eindigt.”"
+      ],
+      [
+       "De klantenservice",
+       "“Klanten mailen jou over halflege reuzendozen.”"
+      ]
+     ],
+     "why": "Het idee is steeds hetzelfde: een kleinere doos. De eerste zin volgt uit waar deze persoon last van heeft."
+    }
+   ],
+   "situation": {
+    "scene": "Op de retourafdeling gaan hele dozen in de container, terwijl de inpaktafels er nieuwe pakken. Jij wilt een week proef: goede dozen apart stapelen. Fatma, de chef van retour, laat haar container twee keer per dag legen. Ze zegt meteen: “Dat is extra werk voor ons.”",
+    "ask": "Pitch in een paar zinnen en geef antwoord op haar bezwaar.",
+    "model": "“Je container zit twee keer per dag vol met dozen die nog goed zijn. Ik wil ze apart stapelen voor de inpaktafels, dan hoeft die container minder vaak geleegd. (bezwaar) Klopt, stapelen is extra. Daarom eerst één week, en we kijken of het minder of meer werk is. Mag dat vanaf maandag?”",
+    "rubric": [
+     "Je begint bij wat haar nu last geeft",
+     "Je noemt wat zij ervan merkt, zonder getal dat je niet hebt",
+     "Je geeft haar gelijk waar het klopt en vraagt één stap met een moment"
+    ]
+   },
+   "sayIt": "Welk idee heb je nu op je werk? Zeg hardop wie ja moet zeggen, wat die ervan merkt en welke ene stap je vraagt.",
+   "terms": [
+    {
+     "term": "voordeel voor hem",
+     "def": "Wat de luisteraar zelf anders merkt als hij ja zegt."
+    },
+    {
+     "term": "volgende stap",
+     "def": "Iets kleins, met wat en wanneer, waar de ander nu ja op kan zeggen."
+    }
+   ]
+  },
+  {
+   "id": "speak.structure.cut",
+   "gist": "Krijg je minder tijd, houd dan je vraag en je sterkste reden, praat niet sneller en geef de rest mee.",
+   "title": "Als je tijd gehalveerd wordt",
+   "pre": [
+    {
+     "q": "Je hebt tien minuten in de stuurgroep van een vervoerder. De voorzitter zegt: “We lopen uit, je krijgt er drie.” Wat doe je als eerste?",
+     "hint": "Wat moet er vandaag in die kamer gebeuren, ook als je niets anders haalt?",
+     "options": [
+      "De slides sneller doorlopen, zodat ze het hele verhaal zien",
+      "Om de volle tien minuten vragen, want het is te belangrijk",
+      "Gewoon bij het begin beginnen en stoppen als de tijd om is",
+      "Bepalen wat ze vandaag moeten beslissen, en daar beginnen"
+     ],
+     "answer": "Bepalen wat ze vandaag moeten beslissen, en daar beginnen",
+     "why": "Het besluit is waar je tijd voor was. Wie bij het begin begint, is vaak nog bij de achtergrond als de drie minuten om zijn."
+    }
+   ],
+   "parts": [
+    {
+     "id": "stays",
+     "title": "Wat blijft er staan",
+     "teach": [
+      "“We hebben uitloop: jij krijgt drie minuten in plaats van tien.” Je had acht slides.\n\nWat blijft: je vraag, de sterkste reden en het ene getal of voorbeeld dat die reden draagt. Dat is je kernversie. Maak die vooraf, op een half kaartje, ook als niemand erom vraagt.\n\nDe achtergrond, de meting en het tweede idee gaan niet mee."
+     ],
+     "why": [
+      "Onder druk houd je makkelijk wat vooraan staat of waar je het meest aan werkte. Een keuze die je thuis maakte, hoef je dan alleen uit te voeren."
+     ],
+     "example": {
+      "kind": "faded",
+      "text": "Dit voorbeeld is verzonnen. Je verhaal voor de stuurgroep: hoe je hebt gemeten, drie oorzaken van wachten bij het dock, een voorstel voor vaste laadtijden en de planning. Chauffeurs wachten nu vaak 40 minuten. De voorzitter: “Het loopt uit. Drie minuten.”",
+      "ask": "Wat houd je, en wat zeg je als eerste?",
+      "reveal": "“Ik vraag vandaag een proef met vaste laadtijden, vier weken lang. Chauffeurs wachten nu vaak 40 minuten bij het dock. De meting en de oorzaken krijgen jullie vanmiddag op één pagina. Mag de proef maandag beginnen?”"
+     },
+     "ask": [
+      "r0"
+     ]
+    },
+    {
+     "id": "say",
+     "title": "Niet sneller praten",
+     "teach": [
+      "Praat niet sneller. Tien minuten in drie persen geeft een verhaal dat niemand volgt en dat toch niet klaar komt.\n\nZeg ook niet drie keer dat je het kort houdt. Zeg één keer: “Dan geef ik de vraag en de reden.” En begin.\n\nSorry zeggen voor de agenda hoeft niet. Die heb je niet zelf gemaakt."
+     ],
+     "why": [
+      "Elke zin over de tijd gaat van je tijd af. En wie hoort dat je haast hebt, let op je haast en minder op je punt."
+     ],
+     "ask": [
+      "r1",
+      "r2"
+     ]
+    },
+    {
+     "id": "slot",
+     "title": "De rest meegeven",
+     "teach": [
+      "Past het besluit niet in drie minuten, prop het er dan niet in. Geef wat je kunt en vraag een nieuw moment: “Dit vraagt tien minuten met vragen. Mag dat dinsdag?”\n\nStuur de rest vandaag mee: één pagina, met wie ze kunnen bellen.\n\nMeer daarover staat in Projecten, in “Voor de directie”."
+     ],
+     "why": [
+      "Een ja uit haast kan later worden teruggedraaid. Een nieuw moment kost een week; een besluit dat over moet, kost meestal meer."
+     ],
+     "ask": [
+      "r3"
+     ]
+    },
+    {
+     "id": "long",
+     "title": "Eerst de lange versie",
+     "teach": [
+      "Neem een voorstel van je eigen werk. Je hebt anderhalve minuut.\n\nZeg in je eerste zin wat je vraagt. Dan twee of drie redenen, met brugzinnen ertussen. Eindig met je vraag.\n\nOnthoud je eerste zin en je sterkste reden. Die heb je zo weer nodig, op de klok."
+     ],
+     "why": [
+      "Staat je vraag in de eerste zin, dan mag iemand je overal afbreken zonder dat het belangrijkste ontbreekt."
+     ],
+     "voice": {
+      "kind": "free",
+      "seconds": 90,
+      "measure": [
+       "pauses",
+       "pace",
+       "phrases"
+      ],
+      "check": [
+       "coreFirst",
+       "endPoint",
+       "clearEnd"
+      ],
+      "compare": "previous"
+     },
+     "ask": [
+      "r4"
+     ]
+    },
+    {
+     "id": "short",
+     "title": "Kappen terwijl je praat",
+     "teach": [
+      "Zelfde voorstel, nu dertig seconden. Begin gewoon aan je lange versie.\n\nZodra je aan je derde zin begint, zegt de voorzitter in je hoofd: “Rond af.” Niet opnieuw beginnen. Maak je zin af en adem. Noem je sterkste reden, zeg wat je nastuurt en stel je vraag nog een keer. Daarna stil.\n\nLukt het niet? Nog een opname."
+     ],
+     "why": [
+      "Thuis kort je in met een pen. In het overleg moet het midden in je verhaal, en dat gaat beter als je het een keer hardop hebt gedaan."
+     ],
+     "voice": {
+      "kind": "free",
+      "seconds": 30,
+      "measure": [
+       "pauses",
+       "pace",
+       "phrases"
+      ],
+      "check": [
+       "endPoint",
+       "calmPace",
+       "clearEnd"
+      ],
+      "compare": "previous"
+     },
+     "ask": [
+      "r5",
+      "c0"
+     ]
+    }
+   ],
+   "said": "Wat een voorzitter kan zeggen na een goede korte versie: “Helder. Stuur die pagina, dan beslissen we.”",
+   "recall": [
+    {
+     "q": "Je had tien minuten over halflege retourritten en krijgt er drie. Je vraagt een proef van vier weken. Wat hoort in je kernversie? Kies alle juiste antwoorden.",
+     "kind": "all",
+     "hint": "Wat moet iemand weten om ja te zeggen? De rest kan op papier.",
+     "options": [
+      "Dat je vier weken retourritten wilt combineren",
+      "Hoe je die retourritten hebt uitgezocht",
+      "Dat de wagens nu vaak halfleeg terugkomen",
+      "Wie er aan de voorbereiding van de proef heeft gewerkt",
+      "Hoeveel ritten dat vorige week waren",
+      "Welke twee andere ideeën je hebt laten vallen"
+     ],
+     "answers": [
+      "Dat je vier weken retourritten wilt combineren",
+      "Dat de wagens nu vaak halfleeg terugkomen",
+      "Hoeveel ritten dat vorige week waren"
+     ],
+     "why": "Vraag, reden en het ene getal. Hoe je aan de gegevens kwam en wie meehielp, is voor de pagina die je nastuurt, of voor als iemand ernaar vraagt."
+    },
+    {
+     "q": "Je bent bij de tweede van drie oorzaken, en je vraag heb je nog niet gesteld. Dan zegt de voorzitter: “Nog een halve minuut.” Wat is het beste vervolg?",
+     "kind": "best",
+     "hint": "Wat moet er in die dertig seconden in elk geval gezegd zijn?",
+     "options": [
+      "“Dan mijn vraag: een proef van vier weken. De rest mail ik.”",
+      "“Goed, ik maak deze oorzaak nog af en kom dan bij mijn vraag.”",
+      "“Sorry, ik had te veel voorbereid, ik probeer het snel te doen.”",
+      "“Kan het nog vijf minuten worden? Dit is echt belangrijk.”"
+     ],
+     "answer": "“Dan mijn vraag: een proef van vier weken. De rest mail ik.”",
+     "close": "“Goed, ik maak deze oorzaak nog af en kom dan bij mijn vraag.”",
+     "why": "Je vraag staat er, ook als je nu wordt afgebroken. Eerst de oorzaak afmaken kan als het een halve zin is, maar in een halve minuut loop je daarmee het risico je vraag te missen."
+    },
+    {
+     "q": "Tom hoort dat hij half zoveel tijd krijgt en wil alles houden door sneller te praten. Wat raad je hem aan?",
+     "hint": "Wat heeft de luisteraar aan een verhaal dat hij niet kan volgen?",
+     "options": [
+      "Sneller praten mag, als hij na iedere slide even stil is",
+      "Eerst de slides laten zien en daarna kiezen wat telt",
+      "Schrappen tot de vraag, de reden en het getal overblijven",
+      "Vooraf zeggen dat hij snel gaat, zodat ze goed opletten"
+     ],
+     "answer": "Schrappen tot de vraag, de reden en het getal overblijven",
+     "why": "Minder zeggen is iets anders dan sneller zeggen. Stiltes tussen de slides helpen weinig als de stof dezelfde blijft."
+    },
+    {
+     "q": "Je krijgt drie minuten voor een keuze tussen twee magazijnindelingen, waar nog veel vragen over zijn. Wat doe je?",
+     "hint": "Kan iemand in drie minuten verantwoord kiezen? En zo niet, wat heb je dan nodig?",
+     "options": [
+      "Om een snel ja vragen, want daarvoor zit je vandaag aan tafel",
+      "Je advies en de sterkste reden geven en een nieuw moment vragen",
+      "De vraag stellen zonder reden en de uitleg later nasturen",
+      "Beide indelingen kort laten zien en hen zelf laten kiezen"
+     ],
+     "answer": "Je advies en de sterkste reden geven en een nieuw moment vragen",
+     "why": "Ze horen waar je staat en krijgen de tijd om te kiezen. Een snel ja op een keuze met veel open vragen komt vaak terug."
+    },
+    {
+     "q": "Je lange versie bouwt op en stelt de vraag pas in de laatste zin. Halverwege zegt de voorzitter: “Rond af, je tijd is om.” Wat heeft de stuurgroep dan gehoord?",
+     "hint": "Denk je verhaal in tweeën. Wat zit in de tweede helft?",
+     "options": [
+      "De belangrijkste redenen, dus de meeste winst is al binnen",
+      "Een aanloop, maar nog niet wat je van ze nodig hebt",
+      "De vraag ook, want die volgt vanzelf uit je redenen",
+      "Een rustig opgebouwd beeld, omdat je bij het begin begon"
+     ],
+     "answer": "Een aanloop, maar nog niet wat je van ze nodig hebt",
+     "why": "Staat de vraag achteraan, dan sneuvelt die als eerste. Redenen zonder vraag laten de stuurgroep raden wat je wilt."
+    },
+    {
+     "q": "Je vraag zat al in je eerste zin. Midden in je verhaal hoor je: “Rond af.” Zet in volgorde wat je dan doet.",
+     "kind": "order",
+     "hint": "Eerst je lopende zin, als laatste de stilte.",
+     "items": [
+      "Je maakt je zin af en haalt adem",
+      "Je noemt je sterkste reden",
+      "Je zegt wat je vandaag nastuurt",
+      "Je stelt je vraag en bent stil"
+     ],
+     "why": "Je reden komt vóór de rest, voor als ze je weer afbreken. Je vraag kennen ze al; nu is het je slot, en daarna zeg je niets meer."
+    }
+   ],
+   "practice": [
+    {
+     "q": "Je telefoon heeft nog 3 procent en je staat zonder sleutel voor je eigen deur. Je belt je huisgenoot. Wat zeg je eerst?",
+     "hint": "Stel dat de telefoon na je eerste zin uitvalt.",
+     "options": [
+      "“Hé, met mij. Raad eens wat er met mijn telefoon gebeurde.”",
+      "“Even snel, mijn telefoon is bijna leeg, dus luister goed.”",
+      "“Weet je nog dat ik vanochtend haastig de deur uit ging?”",
+      "“Ik sta buiten zonder sleutel, kom je alsjeblieft opendoen?”"
+     ],
+     "answer": "“Ik sta buiten zonder sleutel, kom je alsjeblieft opendoen?”",
+     "why": "Valt de telefoon nu uit, dan weet je huisgenoot genoeg. “Luister goed” is goed bedoeld, maar kost het laatste procent."
+    }
+   ],
+   "situation": {
+    "scene": "Toolbox bij een netbeheerder. Je had tien minuten over drie dingen: vanaf maandag rijdt iedereen via de zijpoort, er is een nieuwe meldknop in de app, en de kerstpakketten komen. Er komt een storing binnen: de ploeg moet over twee minuten weg.",
+    "ask": "Wat zeg je, en wat doe je met de rest?",
+    "model": "“Eén ding voor nu: vanaf maandag rijd je via de zijpoort, de hoofdpoort gaat dicht. De meldknop en de kerstpakketten zet ik vanmiddag in de app. Vragen over de poort kunnen nu, de rest morgen. Dus maandag: zijpoort.”",
+    "rubric": [
+     "Je eerste zin is het ene ding dat niet kan wachten",
+     "Je zegt waar de rest te vinden is",
+     "Je laatste zin herhaalt wat ze moeten doen"
+    ]
+   },
+   "sayIt": "Neem de eerstvolgende presentatie in je agenda en schrijf haar kernversie op een half kaartje: vraag, sterkste reden, één getal.",
+   "terms": [
+    {
+     "term": "kernversie",
+     "def": "De korte vorm die je vooraf klaar hebt: je vraag, je sterkste reden en het ene getal."
+    },
+    {
+     "term": "uitloop",
+     "def": "Een overleg duurt langer dan gepland, en daardoor krimpt jouw tijd."
+    }
+   ]
+  }
+ ],
+ "setPiece": {
+  "task": "Praat het MT in ongeveer anderhalve minuut bij over iets waar je nu aan werkt en waarvoor je een besluit nodig hebt. Ze weten al dat er iets te kiezen valt, dus begin met dat besluit. Vertel daarna alleen wat ze moeten weten om ja of nee te zeggen, en eindig met wat je van ze vraagt.",
+  "voice": {
+   "kind": "free",
+   "seconds": 105,
+   "measure": [
+    "pauses",
+    "pace",
+    "phrases"
+   ],
+   "check": [
+    "coreFirst",
+    "decisionSaid",
+    "clearEnd"
+   ],
+   "compare": "none"
+  }
+ }
+};
