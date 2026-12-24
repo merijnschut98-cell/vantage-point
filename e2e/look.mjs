@@ -159,9 +159,11 @@ const SCREENS = [
       let soon = 0; let open = 0;
       for (let i = 0; i < await page.locator('.theme-card').count(); i++) {
         await page.locator('.theme-card').nth(i).click();
+        await page.locator('.theme-back').waitFor(); // half a turn later
         soon += await page.locator('div.theme-row.is-soon').count();
         open += await page.locator('button.theme-row').count();
         await page.locator('.theme-turn').click();
+        await page.locator('.theme-grid').waitFor();
       }
       check(soon === 7 && open === 1, `the seven coming modules are rows without a button, perf.data is the one button (${soon}, ${open})`);
       const size = page.viewportSize();
@@ -806,7 +808,50 @@ async function beginCheck(page, lang, check) {
   }
 }
 
+// The subject pages, front and every turned card, at 320, 360 and 412 px, plain and with large text: nothing sticks out,
+// no title is cut, every control is 44 px high, and a turned card is not wider than the grid was.
+async function subjectCheck(page, lang, check) {
+  const look = (what) => page.evaluate((w) => {
+    const out = [];
+    const W = innerWidth;
+    if (document.documentElement.scrollWidth > W) out.push(`${w}: sideways scroll ${document.documentElement.scrollWidth - W}`);
+    const main = document.querySelector('.subject-page');
+    for (const e of main.querySelectorAll('h1, h2, .theme-name, .theme-row-name, .strip-title, .strip-kicker, .theme-count, .theme-coming')) {
+      const r = e.getBoundingClientRect();
+      if (r.width && (r.left < 0 || r.right > W + 0.5 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')) out.push(`${w}: "${e.textContent.slice(0, 30)}" is cut`);
+    }
+    for (const b of main.querySelectorAll('.theme-stage button, .subject-next button, .subject-quiet button')) {
+      const r = b.getBoundingClientRect();
+      if (r.height && r.height < 43.5) out.push(`${w}: ${b.className} is ${Math.round(r.height)} px high`);
+    }
+    return [...new Set(out)];
+  }, what);
+  for (const subject of ['eng', 'pm', 'perf', 'world', 'speak']) {
+    await seed(page, { onboarded: true, ui: { subject }, settings: { lang } });
+    for (const k of [1, 1.3]) for (const w of [320, 360, 412]) {
+      await page.setViewportSize({ width: w, height: 740 });
+      await page.evaluate(() => { window.__app.subjectView = null; window.__app.go('home'); });
+      if (!(await page.locator('.subject-page').count())) { check(subject === 'world', `${subject}: no subject page`); continue; } // World knowledge is still hidden
+      if (k !== 1) await scaleText(page, k);
+      const at = `${subject} ${w} px text ${k}`;
+      for (const b of await look(at)) check(false, b);
+      if (subject === 'speak') continue;
+      for (let i = 0; i < await page.locator('.theme-card').count(); i++) {
+        await page.locator('.theme-card').nth(i).click();
+        await page.locator('.theme-back').waitFor();
+        if (k !== 1) await page.evaluate((x) => { for (const e of document.querySelectorAll('.theme-back *')) e.dataset.fs = parseFloat(getComputedStyle(e).fontSize) * x; for (const e of document.querySelectorAll('.theme-back *')) e.style.setProperty('font-size', `${e.dataset.fs}px`, 'important'); }, k);
+        await page.waitForFunction(() => !document.querySelector('.theme-stage.is-turning'));
+        for (const b of await look(`${at}, card ${i + 1} turned`)) check(false, b);
+        await page.locator('.theme-turn').click();
+        await page.locator('.theme-grid').waitFor();
+        await page.waitForFunction(() => !document.querySelector('.theme-stage.is-turning'));
+      }
+    }
+  }
+}
+
 const PHONE_CHECKS = [
+  { name: 'subject pages fit, front and back', run: subjectCheck },
   { name: 'begin button on screen', run: beginCheck },
   { name: 'subject header fits', run: headerCheck },
   { name: 'settings text 150%', run: settingsCheck },

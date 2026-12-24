@@ -21,6 +21,8 @@ import { sceneImg, shelfItems } from './deckhome.js';
 import { caseBlock } from './caseblock.js';
 import { nowCard } from './nowpack.js';
 import { standing } from './standing.js';
+import { flipTo, FLIP_MS } from './flashcard.js';
+import { reducedMotion } from './motion.js';
 
 const titleOf = (app, x) => x.title[app.lang] || x.title.en;
 
@@ -161,52 +163,75 @@ function themeRow(app, meta, { next, review }) {
     review ? h('button', { type: 'button', class: 'btn btn-quiet small theme-due', 'data-module': meta.id, 'aria-label': t('deckShelfLabel', titleOf(app, meta), review.due), onclick: () => review.onOpen() }, t('themeDue', review.due)) : null);
 }
 
-// The stage: the grid, and behind it the back of one card. A turned card takes the grid's place.
+// The stage holds one face: the grid, or the back of one card in its place. It turns like every other card (flipTo).
+// What is open is settled at the tap, so back works at once; the picture follows. A tap during a turn does nothing, and
+// back during a turn lets it end and then turns the card back.
 function themeStage(app, subject, themes, view, { nextModule, reviews }, main) {
   const t = app.t;
-  const back = h('section', { class: 'theme-back' });
-  const stage = h('div', { class: 'theme-stage' });
   const buttons = new Map();
   const grid = cardGrid(app, themes.map((theme) => {
     const count = countOf(app.state, theme.modules);
-    const btn = h('button', { type: 'button', class: `theme-card${count.soon ? ' is-soon' : ''}`, 'data-theme-id': theme.id, onclick: () => turn(theme, true) },
+    const btn = h('button', { type: 'button', class: `theme-card${count.soon ? ' is-soon' : ''}`, 'data-theme-id': theme.id, onclick: () => tap(theme.id) },
       cardFace(app, theme.id, titleOf(app, theme), count));
     buttons.set(theme.id, btn);
     return btn;
   }));
-  const hide = (el, on) => { el.hidden = on; if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); };
-  function turn(theme, moved) {
-    const from = view.theme;
-    view.theme = theme ? theme.id : null;
-    if (theme) {
-      const heading = h('h2', { tabindex: '-1' }, titleOf(app, theme));
-      back.replaceChildren(heading,
+  grid.classList.add('fc-face');
+  const backOf = (theme) => {
+    const id = 'theme-back-title';
+    // As on every card with a back: a tap beside the modules turns it over again. A tap in the list never does.
+    const beside = (e) => { if (!['button', '.theme-rows'].some((sel) => e.target.closest(sel))) tap(null); };
+    return h('section', { class: 'theme-back fc-face', 'aria-labelledby': id, onclick: beside },
+      themePicture(theme.id),
+      h('div', { class: 'theme-back-text' },
+        h('h2', { class: 'fc-title', id, tabindex: '-1' }, titleOf(app, theme)),
         h('ul', { class: 'theme-rows' }, theme.modules.map((m) => themeRow(app, m, { next: m.id === nextModule, review: reviews.get(m.id) }))),
-        h('button', { type: 'button', class: 'btn btn-quiet small theme-turn', 'data-back': '', onclick: () => turn(null, true) }, t('themeBack')));
-      // The back takes the grid's place, at least as high, so what is under it does not jump up. The height is kept:
-      // coming back to a turned card the page is as long as he left it, so his scroll place still exists.
-      if (moved && grid.offsetHeight) view.height = grid.offsetHeight;
-      if (view.height) back.style.minHeight = `${view.height}px`;
-      hide(grid, true);
-      hide(back, false);
-      main.setAttribute('data-step', '1');
-      if (moved) {
-        stage.classList.add('is-moving');
-        if (heading.focus) heading.focus({ preventScroll: true });
-        if (back.getBoundingClientRect && back.getBoundingClientRect().top < 0) back.scrollIntoView({ block: 'start' });
-      }
-    } else {
-      back.replaceChildren();
-      hide(back, true);
-      hide(grid, false);
-      main.removeAttribute('data-step');
-      const btn = buttons.get(from);
-      if (moved && btn) btn.focus({ preventScroll: true });
-    }
+        h('button', { type: 'button', class: 'btn btn-quiet small theme-turn', onclick: () => tap(null) }, t('themeBack'))));
+  };
+  const themeOf = (id) => themes.find((x) => x.id === id) || null;
+  const stage = h('div', { class: 'theme-stage fc' });
+  let shown = null; // the theme whose back lies up, or null: the grid
+  let turning = false;
+  const faceOf = (id) => {
+    const face = id ? backOf(themeOf(id)) : grid;
+    for (const c of ['fc-out', 'fc-in', 'fc-fade']) face.classList.remove(c);
+    face.removeAttribute('inert');
+    return face;
+  };
+  // What the phone's back button goes by (ui/backnav.js): one step deeper, and the stage itself takes the step back.
+  const settle = (id) => {
+    view.theme = id;
+    if (id) { main.setAttribute('data-step', '1'); stage.setAttribute('data-back', ''); } else { main.removeAttribute('data-step'); stage.removeAttribute('data-back'); }
+  };
+  stage.vpBack = () => turn(null);
+  const tap = (id) => { if (!turning) turn(id); };
+  function turn(id) {
+    settle(id);
+    if (!turning) follow();
   }
-  stage.append(grid, back);
-  const open = themes.find((x) => x.id === view.theme) || null;
-  turn(open, false);
+  function follow() {
+    const id = view.theme;
+    if (id === shown || (id && !themeOf(id))) return;
+    const from = shown;
+    const old = stage.children[0];
+    shown = id;
+    turning = true;
+    stage.classList.add('is-turning');
+    flipTo(stage, faceOf(id), { confirm: false, onShown: () => {
+      const target = id ? stage.querySelector('.fc-title') : buttons.get(from);
+      if (target && target.focus) target.focus({ preventScroll: true });
+      // The back starts at its top; the grid shows the card he came from.
+      if (id && stage.getBoundingClientRect && stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
+      if (!id && target && target.scrollIntoView) target.scrollIntoView({ block: 'nearest' });
+      // The second tap of a quick double one falls on nothing, also with less motion, where the back is there at once.
+      if (reducedMotion()) turning = false;
+      setTimeout(() => { turning = false; stage.classList.remove('is-turning'); follow(); }, FLIP_MS);
+    } });
+    if (turning && stage.children[0] === old) old.setAttribute('inert', ''); // on its way out: no second tap, no Enter
+  }
+  settle(themeOf(view.theme) ? view.theme : null);
+  shown = view.theme;
+  stage.append(faceOf(shown));
   return stage;
 }
 
@@ -233,18 +258,19 @@ export function viewOf(app, subject) {
   return app.subjectView;
 }
 
-// Remember where he was at every tap on the page, and put him back there after a redraw.
-export function keepPlace(app, subject, main) {
+// Put him back where he was on this page: after a module, and when a sync redraws it. The place itself is read when the
+// page is left, however that happens (leavePlace is what renderHome hands to app.go).
+export function keepPlace(app, subject) {
   const view = viewOf(app, subject);
-  main.addEventListener('click', () => { view.y = (globalThis.window && window.scrollY) || 0; }, true);
   const y = view.y;
   if (y) queueMicrotask(() => window.scrollTo(0, y)); // after app.go has put the page at the top
   return view;
 }
+export const leavePlace = (app, subject) => () => { viewOf(app, subject).y = (globalThis.window && window.scrollY) || 0; };
 
 export function courseHome(app, subject) {
   const main = h('main', { class: `screen home course-home subject-page course-${subject}` });
-  const view = keepPlace(app, subject, main);
+  const view = keepPlace(app, subject);
   const today = app.today();
   const pick = courseTodayPick(app.state, subject, app.lang, today);
   const themes = themesOf(subject);

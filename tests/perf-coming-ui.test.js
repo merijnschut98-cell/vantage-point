@@ -24,7 +24,7 @@ const TODAY = '2026-12-23';
 // perf.data as it will be once wired: live, with two lessons.
 const LIVE = ['perf.data.collect.basis', 'perf.data.trust.basis'];
 const oneLive = MODULES.map((m) => (m.id === 'perf.data' ? { ...m, coming: false, comingTopics: undefined, topics: undefined, lessons: LIVE, questions: {} } : m));
-const progressFor = (modules = MODULES, lang = 'nl') => mapProgress(defaultState(), 'perf', perf, translator(lang), modules);
+const progressFor = (modules = MODULES, lang = 'nl') => mapProgress(defaultState(), 'perf', perf, lang, modules);
 const groups = (svg) => [...svg.matchAll(/<g class="map-place[^"]*"[^>]*>/g)].map((m) => m[0]);
 const appOf = (state, went = []) => ({ state, lang: 'nl', t: translator('nl'), today: () => TODAY, go: (...a) => went.push(a), setState() {}, openModule: async () => ({ lessons: [] }) });
 
@@ -38,7 +38,7 @@ test('the other maps are drawn byte for byte as before, in the film and in the a
     const [s, lang, l] = key.split(' ');
     const layout = l === 'null' ? null : l;
     assert.equal(sha(mapSvg(mapFor(s), { lang, layout })), plain, `${key} plain`);
-    assert.equal(sha(mapSvg(mapFor(s), { lang, layout, interactive: true, progress: mapProgress(defaultState(), s, mapFor(s), translator(lang)) })), app, `${key} app`);
+    assert.equal(sha(mapSvg(mapFor(s), { lang, layout, interactive: true, progress: mapProgress(defaultState(), s, mapFor(s), lang) })), app, `${key} app`);
   }
   // The film drawing (not interactive) never changes, not even for a map with coming modules.
   assert.equal(sha(mapSvg(mapFor('speak'), { lang: 'nl' })), 'e88d4445e27e03e8');
@@ -95,9 +95,11 @@ test('the zones count live modules only; a zone with none has no count', () => {
 });
 
 test('the subject page shows a coming module muted on its card back, with its topics, never a button', () => {
+  globalThis.window.matchMedia = (q) => ({ matches: /reduce/.test(q) }); // a card turns at once
   const el = courseHome(appOf(defaultState()), 'perf');
   let soon = 0;
   for (const card of [...el.querySelectorAll('.theme-card')]) {
+    if (el.querySelector('.theme-turn')) el.querySelector('.theme-turn').click();
     card.click();
     for (const row of [...el.querySelectorAll('.theme-row.is-soon')]) {
       soon += 1;

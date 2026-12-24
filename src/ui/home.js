@@ -21,7 +21,7 @@ import { makePrompt } from '../core/lesson.js';
 import { subjectBar, SUBJECT_TABS } from './subjectbar.js';
 import { dueSignal } from '../core/course.js';
 import { planRow } from './coursehome.js';
-import { courseHome, subjectHead, stripCard, moduleCard, cardGrid, keepPlace } from './subjectpage.js';
+import { courseHome, subjectHead, stripCard, moduleCard, cardGrid, keepPlace, leavePlace } from './subjectpage.js';
 import { listenEntry } from './listenback.js';
 import { streakFlame, sceneImg } from './deckhome.js';
 import { SUBJECT_PICTURES } from '../core/scenes.js';
@@ -429,23 +429,23 @@ export function renderHome(app, _params, root) {
   const s = app.state;
   const today = app.today();
   // A level-up he left without seeing (the cross on the done card, back, the app closed) shows once, first.
-  if (levelUpAtHome(app, root)) return;
+  if (levelUpAtHome(app, root)) return undefined;
   // Gentle, once a day: the streak broke, but the total never resets. And,
   // on the start screen, the one-time flair line. Decided before drawing.
   const once = homeNotices(s, today, { broke: app.broke, onStart: app.subject === 'start' });
   const { showBreak, note, ken } = once;
   if (once.state !== s) app.setState(once.state);
 
-  if (app.subject === 'start') { app.subjectView = null; renderStart(app, root, showBreak, note, ken); return; }
+  if (app.subject === 'start') { app.subjectView = null; renderStart(app, root, showBreak, note, ken); return undefined; }
   leaveAndonIntro(app); // into a subject: the start screen's introduction is over
   // A course subject: its own home under the same header and bar.
   if (app.subject !== 'speak') {
     root.append(subjectHeader(app), subjectBar(app), courseHome(app, app.subject), navBar(app, 'home'));
-    return;
+    return leavePlace(app, app.subject);
   }
   // Speaking, as the other subject pages: the next round as the strip, the modules as cards, then the bands.
   const main = h('main', { class: 'screen home subject-page speak-home' });
-  keepPlace(app, 'speak', main);
+  keepPlace(app, 'speak');
   main.append(...[
     subjectHead(app, 'speak'),
     breakCard(app, showBreak),
@@ -456,4 +456,5 @@ export function renderHome(app, _params, root) {
     navigator.onLine ? null : h('p', { class: 'note' }, t('offline')),
   ].filter(Boolean));
   root.append(subjectHeader(app), subjectBar(app), main, navBar(app, 'home'));
+  return leavePlace(app, 'speak');
 }

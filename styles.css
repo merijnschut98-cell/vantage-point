@@ -763,7 +763,6 @@ details[open] > summary::before { transform: rotate(45deg); }
 .row-meta { font-size: var(--text-sm); line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
 .row-chev { display: inline-flex; color: var(--muted); }
 .row-chev .ico { width: 16px; height: 16px; }
-/* The modules: one card holding a row per module; a module still to come is one quiet line. */
 /* Andon on a subject home: small, beside the goal line, no bubble. */
 .guide-greeting.guide-quiet { flex-wrap: nowrap; gap: 8px; margin: 0; }
 .guide-greeting.guide-quiet .goal-line { flex: 1; margin: 0; }
@@ -789,8 +788,6 @@ details[open] > summary::before { transform: rotate(45deg); }
 .group-meta { font-family: var(--font-mono); font-size: var(--text-xs); justify-self: end; }
 .group-head .pbar { grid-column: 2 / 4; }
 .drill-group > .drill-grid { padding: 0 8px 8px; }
-/* Course homes: tracks fold open, with progress in the header. */
-/* Begrippen and Mijn echte week: one compact row under the next step. */
 
 /* Micro-lessons and situation finder */
 details.tip { margin: 8px 0 0; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--tint); border: 1px solid var(--border-subtle); text-align: left; }
@@ -826,8 +823,6 @@ details.finder summary::-webkit-details-marker { display: none; }
 /* Selected subject: outlined, tinted, bold and underlined, so it is clear without colour; the screen's one filled button stays the only fill. */
 .subject-tab.on { border-color: var(--accent); background: var(--tint); color: var(--heading); font-weight: 600; box-shadow: inset 0 -3px 0 var(--accent-dark); }
 .subject-tab.on .ico { color: var(--accent-dark); }
-/* A title is never cut off: phones get a slightly smaller title (fits one line at 390 px),
-   and below 375 px a title or its English line may take a second line, balanced, never a third. */
 .module-blurb { margin: 8px 0; }
 /* v17: the module screen */
 .module-screen { display: flex; flex-direction: column; gap: 16px; }
@@ -1326,12 +1321,6 @@ button.trail-stop { cursor: pointer; }
    row's spare room above and below, so the row keeps its 84px step and the stop stays on the drawn path. */
 .trail-row.trail-now .trail-label { margin-block: -8px; }
 /* Deck home */
-/* The next lesson as a fanned stack, the shelf of small stacks. The back sheets rest at their fanned angle on the
-   rule itself; the keyframes only start them flat, so reduced motion (animation: none) shows the fan at once. */
-@keyframes deck-home-fan-a { from { transform: none; } }
-@keyframes deck-home-fan-b { from { transform: none; } }
-.deck-stack { --deck-lift: 0 4px 0 var(--hairline); --deck-lift-sm: 0 2px 0 var(--hairline); }
-.deck-stack { margin: 16px 0; }
 .streak .flame { color: inherit; }
 /* A flame that grew today stays larger: it grows away from the label, not over it. */
 .streak .flame-grow { transform-origin: right center; }
@@ -1599,7 +1588,6 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .subject-map-wrap .map-soon { fill: var(--heading); font: 500 13px/1 var(--font-body, system-ui, sans-serif); pointer-events: none; }
 .subject-map-wrap .subject-map-phone .map-soon { font-size: 11px; }
 
-/* v17: the map first on a subject home, and the field films under the next step */
 .gold-note { margin: 8px 0 0; flex: 1 1 100%; }
 /* The map sits inside the card's content box at every width, with the same inset
    as the card's text. (It once bled to the screen edge with margin 0 -33px, which
@@ -1713,9 +1701,13 @@ button.module-next { cursor: pointer; transition: border-color var(--motion-fast
 
 /* The subject page (24 Dec, design D): a head with the count, the next step as a low strip, the themes as painted cards
    that turn over to their modules, and quiet under them the rest. Speaking: its modules are the cards. */
+.screen.subject-page { padding-top: 20px; }
 .subject-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .subject-head h1 { flex: 1; margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl); line-height: 1.2; }
 .subject-head h1:focus, .theme-back h2:focus { outline: none; }
+/* These bars stand on their own, without a line of text at the same height: thicker, and an empty one can be seen, dark too. */
+.subject-page { --bar-track: color-mix(in srgb, var(--ink) 22%, var(--card)); }
+.theme-text .pbar, .theme-row .pbar { height: 4px; border-radius: 2px; background: var(--bar-track); }
 .subject-count { margin: 0; font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
 .next-strip { display: flex; align-items: stretch; gap: 12px; width: 100%; min-height: 84px; padding: 0; overflow: hidden; text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-card); }
 button.next-strip { cursor: pointer; transition: border-color var(--motion-fast) var(--ease-standard); }
@@ -1728,14 +1720,15 @@ button.next-strip { cursor: pointer; transition: border-color var(--motion-fast)
 /* A lesson's title arrives from its file: its two lines are kept, so the cards under it do not move. */
 .subject-next[data-lesson] .strip-title { min-height: 2.5em; }
 
-.theme-stage { perspective: 1400px; }
+.theme-stage.is-turning { pointer-events: none; }
 .theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.theme-grid[hidden], .theme-back[hidden] { display: none; }
 .theme-card { display: flex; flex-direction: column; min-width: 0; padding: 0; overflow: hidden; text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-card); }
 button.theme-card { cursor: pointer; transition: border-color var(--motion-fast) var(--ease-standard); }
 @media (hover: hover) { button.theme-card:hover { border-color: var(--accent); } }
 .theme-pic { position: relative; display: flex; flex: none; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--tint); }
-.theme-pic .ico { width: 40px; height: 40px; color: var(--accent-dark); }
+/* No painting yet: the icon as a round seal on the tinted field. */
+.theme-pic .ico { box-sizing: border-box; width: 72px; height: 72px; padding: 20px; border: 1px solid var(--border-subtle); border-radius: 50%; background: var(--card); color: var(--accent-dark); }
+.theme-card:last-child:nth-child(odd) .theme-pic .ico, .theme-back .theme-pic .ico, .speak-home .theme-pic .ico { width: 56px; height: 56px; padding: 16px; }
 .theme-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .theme-pic img[hidden] { display: none; }
 .theme-text { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 12px 8px; }
@@ -1749,7 +1742,9 @@ button.theme-card { cursor: pointer; transition: border-color var(--motion-fast)
 .theme-grid > .theme-card:last-child:nth-child(odd) .theme-pic { aspect-ratio: 3 / 1; }
 .speak-home .theme-pic, .speak-home .theme-grid > .theme-card:last-child:nth-child(odd) .theme-pic { aspect-ratio: 5 / 2; }
 
-.theme-back { display: flex; flex-direction: column; padding: 16px 16px 4px; background: var(--card); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-card); }
+.theme-back { gap: 0; overflow: hidden; background: var(--card); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-card); }
+.theme-back .theme-pic { aspect-ratio: 3 / 1; }
+.theme-back-text { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 12px 16px 4px; }
 .theme-back h2 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); line-height: 1.2; overflow-wrap: break-word; }
 .theme-rows { list-style: none; margin: 0; padding: 0; }
 .theme-rows li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; border-top: 1px solid var(--border-subtle); break-inside: avoid; }
@@ -1763,9 +1758,6 @@ button.theme-row { cursor: pointer; }
 .theme-due { flex: none; width: auto; margin: 0 0 0 auto; }
 .theme-coming { flex-basis: 100%; margin: -4px 0 8px; font-size: var(--text-sm); color: var(--muted); }
 .theme-turn { align-self: center; width: auto; margin-top: auto; }
-.theme-stage.is-moving > :not([hidden]) { animation: vp-theme-turn var(--motion-slow) var(--ease-entrance) both; }
-@keyframes vp-theme-turn { from { opacity: 0; transform: rotateY(-70deg); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .theme-stage.is-moving > :not([hidden]) { animation: none; } }
 
 .subject-quiet, .subject-quiet .due-wrap, .subject-quiet .due-quiet { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 16px; }
 .subject-quiet .btn { width: auto; margin: 0; min-height: 44px; }
@@ -1811,7 +1803,11 @@ button.theme-row { cursor: pointer; }
   /* Three plus two: the two wider ones get lower pictures, so both rows are about as high. */
   .theme-grid[data-count="5"] > .theme-card.theme-card:nth-child(n+4) .theme-pic { aspect-ratio: 2 / 1; }
   .speak-home .theme-grid[data-count="5"] > .theme-card.theme-card:nth-child(n+4):nth-child(n) .theme-pic { aspect-ratio: 4 / 1; }
-  .theme-rows { columns: 2; column-gap: 32px; }
+  .theme-stage.fc { perspective: 5000px; } /* a wide card: more depth, as in the deck */
+  /* The back: its painting on the left, the modules beside it. */
+  .theme-back { flex-direction: row; min-height: 264px; }
+  .theme-back .theme-pic { width: 36%; aspect-ratio: auto; }
+  .theme-back-text { padding: 20px 24px 8px; }
   .subject-page > .subject-quiet, .subject-page > .case-block, .subject-page > .now-home { width: 100%; max-width: 672px; margin-left: auto; margin-right: auto; }
   /* The tour page: three subject cards in a row, the film below at a size that stays inside the column. */
   .screen.tour { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
@@ -2065,7 +2061,6 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .subject-map-wrap .map-prog.is-done .map-prog-fill { fill: var(--ok-text); }
 .subject-map-wrap .map-zone-count { fill: var(--heading); font: 500 14px/1 var(--font-body, system-ui, sans-serif); }
 .subject-map-wrap .subject-map-phone .map-zone-count { font-size: 12.4px; }
-/* "All modules as a list": the one row under the map, and the list it opens, grouped by the map's zones. */
 /* Locked tests are one muted line. */
 .tests-locked { margin: 0; }
 
@@ -2160,8 +2155,6 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
   .look-back-wolf { align-self: flex-start; }
 }
 
-/* Look Task 6: where you stand */
-/* The mountain as a framed picture: rounded corners and a hairline, so it reads as a picture on every ground. */
 .goal-line { margin: 8px 0 0; }
 /* Look Task 5: the view */
 .lesson-view { text-align: left; margin: -16px -16px 0; }

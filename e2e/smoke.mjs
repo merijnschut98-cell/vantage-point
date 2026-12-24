@@ -311,6 +311,7 @@ const turnTo = async (p, key) => {
   if (!(await p.locator(`.theme-row[data-module="${hit.id}"]`).count())) {
     if (await p.locator('.theme-turn').count()) await p.locator('.theme-turn').click();
     await p.locator(`.theme-card[data-theme-id="${hit.theme}"]`).click();
+    await p.locator(`.theme-row[data-module="${hit.id}"]`).waitFor(); // the card turns first
   }
   return p.locator(`.theme-row[data-module="${hit.id}"]`);
 };
@@ -630,9 +631,11 @@ await step('Projects home: the themes are cards that turn over to their modules;
   let rows = 0; let next = 0;
   for (let i = 0; i < cards.length; i++) {
     await page.locator('.course-pm .theme-card').nth(i).click();
+    await page.locator('.course-pm .theme-back').waitFor();
     rows += await page.locator('.course-pm .theme-row').count();
     next += await page.locator('.course-pm .theme-row.is-next').count();
     await page.locator('.course-pm .theme-turn').click();
+    await page.locator('.course-pm .theme-grid').waitFor();
   }
   if (rows !== pmModules) throw new Error(`${rows} rows, ${pmModules} modules`);
   if (next !== 1) throw new Error(`the next module is marked ${next} times`);
@@ -658,7 +661,7 @@ await step('Projects home: the themes are cards that turn over to their modules;
   // keyboard: Turn back, then Enter on a card turns it and Enter on a row opens the module
   await page.locator('.course-pm .theme-turn').focus();
   await page.keyboard.press('Enter');
-  await page.locator('.course-pm .theme-grid:not([hidden])').waitFor();
+  await page.locator('.course-pm .theme-grid').waitFor();
   await page.locator('.course-pm .theme-card').first().focus();
   await page.keyboard.press('Enter');
   await page.locator('.course-pm .theme-row').first().focus();
@@ -3252,8 +3255,10 @@ await step('layout: each home at 390 px in light and dark, one primary, bands, t
       const card = p.locator(`.course-${subject} .theme-card`).nth(i);
       const id = await card.getAttribute('data-theme-id');
       await card.click();
+      await p.locator(`.course-${subject} .theme-back`).waitFor();
       got.push({ id, n: await p.locator(`.course-${subject} .theme-row`).count() });
       await p.locator(`.course-${subject} .theme-turn`).click();
+      await p.locator(`.course-${subject} .theme-grid`).waitFor();
     }
     if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${subject} cards ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
   };
@@ -3262,6 +3267,7 @@ await step('layout: each home at 390 px in light and dark, one primary, bands, t
   if (await p.locator('.subject-page .rw-entry').count()) throw new Error('My real week is still on the subject page');
   await themeCards('pm');
   await p.locator('.course-pm .theme-card').last().click();
+  await p.locator('.course-pm .theme-back').waitFor();
   await shotP('98-home-pm-card-turned');
   await c.close();
 });
