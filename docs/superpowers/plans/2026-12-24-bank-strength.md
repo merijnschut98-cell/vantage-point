@@ -1,6 +1,6 @@
 # How much is a pass on a practice test worth? (24 December)
 
-**Answer: in most sampled modules, not much.** Of 120 live items, 102 can be answered by common sense or a tell, so without the lessons. A pass (80%) is within reach without the lessons in five of the six modules; only `eng.switchgear` mostly holds. Nothing in `src/` was changed.
+**Answer: in most sampled modules, not much.** Of 120 live items, 101 were answered right on common sense or a tell alone, so without the lessons. A pass (80%) is within reach without the lessons in five of the six modules; only `eng.switchgear` mostly holds. Nothing in `src/` was changed.
 
 ## Method
 Six open modules, 20 items each, 5 per level, Dutch, seeded sample: `pm.negotiate` (the people subject), `pm.intake`, `pm.run`, `eng.quality`, `eng.switchgear`, `speak.words`. A script wrote stem and shuffled options only; keys went to a separate file, opened after all 120 were answered. Each item got one reason: **C** common sense, **T** a tell (length, tone, the one concrete option, echo, absurd others), **K** real knowledge needed, **G** guess. No lesson or bank text was read before answering.
