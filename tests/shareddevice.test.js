@@ -33,7 +33,7 @@ function world({ state, rows = {}, session = null }) {
   const server = { rows: Object.fromEntries(Object.entries(rows).map(([k, v], i) => [k, { state: v, updated_at: `t${i}` }])), n: 100, offline: false, hold: null, writes: [] };
   const adapter = memoryAdapter();
   const recordings = createRecordings(adapter);
-  const w = { store, server, recordings, adapter, asked: [], confirmed: [], said: [], restarts: 0, answer: 'fresh', yes: true, crash: null };
+  const w = { store, server, recordings, adapter, asked: [], confirmed: [], said: [], restarts: 0, now: 5000, answer: 'fresh', yes: true, crash: null };
   const down = { data: null, error: { message: 'fetch failed' } };
   const client = {
     auth: {
@@ -83,7 +83,7 @@ function world({ state, rows = {}, session = null }) {
       store, getState: () => app.state, write, cloud, syncer: w.syncer, sync: () => w.syncer.syncNow(), recordings,
       askWhose: async (q) => { w.asked.push(q); return typeof w.answer === 'function' ? w.answer(q) : w.answer; },
       confirmAccount: async (e) => { w.confirmed.push(e); return w.yes; },
-      say: (k) => w.said.push(k), restart: () => { w.restarts += 1; }, now: () => 5000, wait: () => new Promise(() => {}),
+      say: (k) => w.said.push(k), restart: () => { w.restarts += 1; }, now: () => w.now, wait: () => new Promise(() => {}),
     });
     w.booted = w.accounts.boot();
     return w;
@@ -451,6 +451,40 @@ test('a recording B makes before the cleaning is done survives it', async () => 
   await w.recordings.save({ id: 3, ts: 3 }, 'old'); await w.recordings.save({ id: 6000, ts: 6000 }, 'new');
   w.start(); await w.booted;
   assert.deepEqual((await w.recordings.list()).map((r) => r.id), [6000]);
+});
+
+test('a page that fell asleep during the change of hands does not remove what B recorded in another tab since', async () => {
+  const w = world({ state: stateA({ syncOwner: A }) });
+  await w.recordings.save({ id: 3, ts: 3 }, 'audio of A');
+  const read = w.adapter.allMeta;
+  let wake;
+  w.adapter.allMeta = async () => { await new Promise((r) => { wake = r; }); return read(); };
+  const going = w.accounts.erase();
+  while (!wake) await new Promise((r) => setTimeout(r, 0));
+  w.now += 3600000;
+  await w.adapter.putMeta({ id: w.now - 1000, ts: w.now - 1000 });
+  w.adapter.allMeta = read;
+  save(w.store, { ...w.app.state, xp: 40 }); // what B did in the other tab
+  wake(); await going;
+  assert.equal(load(w.store).xp, 40);
+  w.start(); await w.booted;
+  assert.deepEqual((await w.recordings.list()).map((r) => r.id), [w.now - 1000]);
+});
+
+test('at a start, a list of recordings that cannot be read is no empty list: nothing goes, and the next start cleans', async () => {
+  const w = world({ state: { ...rowB(), settings: { ...defaultState().settings, syncOwner: B, syncEmail: B, leftovers: { at: 5000 } } } });
+  await w.booted;
+  save(w.store, { ...w.app.state, settings: { ...w.app.state.settings, leftovers: { at: 5000 } } });
+  await w.recordings.save({ id: 3, ts: 3 }, 'old'); await w.recordings.save({ id: 6000, ts: 6000 }, 'new');
+  const read = w.adapter.allMeta;
+  w.adapter.allMeta = async () => { throw new Error('not now'); };
+  w.start(); await w.booted;
+  w.adapter.allMeta = read;
+  assert.deepEqual((await w.recordings.list()).map((r) => r.id), [6000, 3]);
+  assert.deepEqual(w.app.state.settings.leftovers, { at: 5000 });
+  w.start(); await w.booted;
+  assert.deepEqual((await w.recordings.list()).map((r) => r.id), [6000]);
+  assert.equal(w.app.state.settings.leftovers, undefined);
 });
 
 test('the fingerprint: same after a save and a load, another key order and a new day; other after a round', () => {
