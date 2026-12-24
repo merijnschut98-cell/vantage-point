@@ -23,7 +23,7 @@ Draft in `story.nl.js` and `story.en.js`, 24 December 2026. Not reviewed, not wi
 | Zebregs, van den Putte, Neijens and de Graaf (2015), meta-analysis of statistical and narrative evidence, abstract via https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24836931%20AND%20SRC:MED&resultType=core | `detail`, why of `figure`: figures moved beliefs and attitude more, stories intention more | Abstract only. Health campaigns; the lesson says it was not about work |
 | DDI, https://www.ddi.com/solutions/behavioral-interviewing/star-method | `star`: the four steps; why of `i`: interviewers are told to ask what the candidate did, not the team | DDI's own account of inventing STAR (1974); the lesson says "says it". Maker and year are for the card |
 
-Opened and not used: nothing else. Search results about Martin and Powers (stories against figures) were not opened at the source, so that study is not named.
+Search results about Martin and Powers (stories against figures) were not opened at the source, so that study is not named.
 
 ## Craft, not research
 
@@ -44,7 +44,7 @@ The uncle and his caravan (`turn`, practice); the friend who starts his holiday 
 - The contract says not to explain the choice of STAR again because `pick` names it. `pick` is level 3 and `star` level 2, and the subject goes level by level, so `star` comes first for most learners. It introduces the four steps without pointing back.
 - About his team: the whole of `move`. Its examples (umpiring, balls, goals) stay away from the season opening, which is the drill's.
 - `say` in `turn` comes after its theory; the story-chain round is made up, the lesson says so.
-- Situations: the first week at a client (`turn`), the fitters' double form (`star`, `detail`), the returned box (`turn`), the cheese warehouse at night (`detail`). No danger in any of them.
+- Situations: the first week at a client (`turn`), the fitters' double form (`star`, `detail`), the returned box (`turn`), the cheese warehouse at night (`detail`); small ones of our own besides (archive move, spare-parts store, a cleaning schedule, an order left lying). No danger in any of them.
 
 ## Still unsure
 
