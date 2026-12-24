@@ -123,7 +123,7 @@ export default {
           why: 'De opening laat zien dat je het probleem kent, in de getallen van de klant. De andere drie gaan over jou en je methode, en daarover beslist een sponsor pas later.',
         },
         {
-          q: 'Je schrijft een offerte voor een klant die veel te laat levert. Zet de onderdelen in de volgorde waarin je ze opschrijft.',
+          q: 'Je schrijft een offerte voor een klant die veel te laat levert. In welke volgorde zet je de onderdelen erin?',
           kind: 'order',
           items: ['Het probleem van de klant, in zijn getallen', 'De uitkomst en de maatstaf met de nulmeting', 'De aanpak, in fases', 'Wat je voor die aanpak van de klant nodig hebt', 'De prijs, in twee of drie opties om uit te kiezen'],
           why: 'Eerst het probleem, dan de uitkomst met de maatstaf, dan de aanpak in fases, dan wat je daarvoor van de klant nodig hebt, en tot slot de opties met hun prijs.',
@@ -854,12 +854,12 @@ export default {
         {
           q: 'De manager die je inhuurde, vertelt je in vertrouwen dat ze twijfelt aan haar plantmanager. Wat doe je, zodat ze je ook de volgende keer iets durft te vertellen?',
           options: [
-            'Het aan de baas van de sponsor doorgeven, zodat die kan ingrijpen',
+            'Het aan haar baas doorgeven, zodat die kan ingrijpen',
             'Het tegen de plantmanager zeggen zodat hij kan verbeteren',
             'Het bij de plantmanager navragen, zodat je weet of ze gelijk heeft',
-            'Het voor je houden en er alleen zelf rekening mee houden',
+            'Het voor je houden en alleen meenemen in je eigen aanpak',
           ],
-          answer: 'Het voor je houden en er alleen zelf rekening mee houden',
+          answer: 'Het voor je houden en alleen meenemen in je eigen aanpak',
           why: 'Een vertrouwen dat je bewaart, maakt het volgende vertrouwen mogelijk. Zo groeit nabijheid: de klant durft je te vertellen wat er speelt.',
         },
         {
@@ -1319,7 +1319,7 @@ export default {
       title: 'Nederig adviseren: een relatie op niveau 2',
       pre: [
         {
-          q: 'Edgar Schein deelt werkrelaties in niveaus in, van een waarin de een de ander gebruikt tot een heel hechte band. Hoe ziet niveau 1 eruit?',
+          q: 'Edgar Schein deelt werkrelaties in niveaus in: hoe hoger het niveau, hoe hechter de band. Hoe ziet niveau 1 eruit?',
           hint: 'Schein kent ook een niveau onder 1 en niveaus erboven. Wat past daartussen?',
           options: ['Een persoonlijke band waarin je privézorgen deelt', 'Een relatie waarin de ene kant de andere uitbuit', 'Een rolgebonden, zakelijke relatie op afstand', 'Een langlopend raamcontract met een klant'],
           answer: 'Een rolgebonden, zakelijke relatie op afstand',
@@ -1811,7 +1811,7 @@ export default {
           why: 'Persoonsgegevens zijn herkenbare gegevens over een persoon, de AVG is de privacywet, de verwerkersovereenkomst regelt wat je met de data mag, en een NDA houdt informatie geheim.',
         },
         {
-          q: 'Een fabriek vraagt je drie maanden machinestops te analyseren “per operator, zodat we zien wie traag is”. In het bestand staan namen. Wat doe je goed om eerst te doen? Kies alle juiste antwoorden.',
+          q: 'Een fabriek vraagt je drie maanden machinestops te analyseren “per operator, zodat we zien wie traag is”. In het bestand staan namen. Wat is verstandig om te doen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Vooraf een verwerkersovereenkomst tekenen', 'Een ranglijst per operator met naam bouwen', 'In de eigen omgeving van de klant werken', 'Het bestand op je eigen laptop meenemen'],
           answers: ['Vooraf een verwerkersovereenkomst tekenen', 'In de eigen omgeving van de klant werken'],
@@ -2743,7 +2743,7 @@ export default {
           why: 'Je wilt weten of het je praktijk helpt, en werk komt van klanten. Wie uit zichzelf over je artikel begint, is al met je in gesprek. Uitnodigingen om te spreken tonen dat vakgenoten je kennen; dat is de beste maat als je vooral bekendheid in je vak zoekt.',
         },
         {
-          q: 'Je hebt drie cases achter de rug. Over welke bewering kun je verantwoord schrijven?',
+          q: 'Je hebt drie cases, afgeronde projecten, en wilt er een artikel over schrijven. Welke bewering kun je dan verantwoord doen?',
           options: ['Een algemene theorie van prestatiemanagement', 'Een uitspraak over cases die je nog niet hebt gedaan', 'Wat je in die cases zag, met de grenzen', 'Een garantie dat je methode ook bij anderen werkt'],
           answer: 'Wat je in die cases zag, met de grenzen',
           why: 'Beweer niet meer dan je bewijs draagt; zo blijf je geloofwaardig.',
@@ -2937,7 +2937,7 @@ export default {
           why: 'Lang werk onder leiding, ingebed bij één klant, lijkt op een dienstverband.',
         },
         {
-          q: 'Een soort werk wordt steeds bekender in de markt. Wat gebeurt er met dat werk en de prijzen, meestal?',
+          q: 'David Maister onderscheidt denkwerk (nieuw) en procedurewerk (routine). Steeds meer bureaus bieden dezelfde analyse aan en klanten kennen haar goed. Wat gebeurt er meestal met dat werk en de prijs?',
           options: [
             'Het schuift van procedure- naar denkwerk, en prijzen stijgen',
             'Het schuift van denkwerk naar procedurewerk, en de prijzen dalen',
@@ -2968,13 +2968,13 @@ export default {
             'Die ene klant is zo’n 56% van je omzet, meer dan de helft',
             'Zo werken lijkt op schijnzelfstandigheid',
             'Eén grote klant is veilig, dus nog een jaar tekenen is vanzelfsprekend',
-            'Het gewone planningswerk kan een ingehuurde collega overnemen',
+            'Een ingehuurde collega kan het routinewerk doen, zodat jij dagen vrij krijgt',
             'Vrijgekomen dagen kun je vullen met een diagnose als vast product',
           ],
           answers: [
             'Die ene klant is zo’n 56% van je omzet, meer dan de helft',
             'Zo werken lijkt op schijnzelfstandigheid',
-            'Het gewone planningswerk kan een ingehuurde collega overnemen',
+            'Een ingehuurde collega kan het routinewerk doen, zodat jij dagen vrij krijgt',
             'Vrijgekomen dagen kun je vullen met een diagnose als vast product',
           ],
           why: 'Zo’n 56% bij één klant maakt nee zeggen lastig, zo werken lijkt op schijnzelfstandigheid en routinewerk kun je aan een associate overdragen. Dat die klant € 95.000 betaalt, is juist een risico, geen veiligheid.',

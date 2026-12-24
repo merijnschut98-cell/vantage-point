@@ -123,7 +123,7 @@ export default {
           why: 'The opening shows you know the problem, in the client’s numbers. The other three are about you and your method, and a sponsor decides on that later.',
         },
         {
-          q: 'You write a proposal for a client whose deliveries are often late. Put the parts in the order in which you write them.',
+          q: 'You write a proposal for a client whose deliveries are often late. In which order do you put the parts in it?',
           kind: 'order',
           items: ['The client’s problem, in their numbers', 'The outcome and the measure with its baseline', 'The approach, in phases', 'What you need from the client for that approach', 'The price, as two or three options to choose from'],
           why: 'First the problem, then the outcome with its measure, then the approach in phases, then what you need from the client for it, and finally the options with their price.',
@@ -688,7 +688,7 @@ export default {
         {
           q: 'You build a fixed price for a proposal, from your first estimate to the payment. Put the steps in the right order.',
           kind: 'order',
-          items: ['Make the base estimate: days times rate', 'Estimate chance and extra days per risk', 'Add chance times days up to the risk allowance', 'Take out of that allowance what the client can carry better', 'Agree in which parts the client pays the final amount'],
+          items: ['Make the base estimate: days times rate', 'Estimate chance and extra days per risk', 'Add up chance times days into a risk allowance', 'Move out of that allowance what the client is better placed to carry', 'Agree in which parts the client pays the final amount'],
           why: 'First the base estimate, then the risks with chance and days, then the allowance. Then you use assumptions to leave with the client what they can carry better, and finally you agree the payment.',
         },
         {
@@ -834,20 +834,20 @@ export default {
       said: 'What you hear in projects: “He’s clever, but I’m never quite sure whose side he’s on.”',
       recall: [
         {
-          q: 'An adviser knows a lot and does what they say, but the client notices that they mainly think about their own gain. What happens to trust?',
+          q: 'An adviser knows a lot and does what he says, but the client notices that he mainly thinks about his own gain. What happens to trust?',
           options: [
             'It rises, because self-confidence adds to his credibility',
-            'It falls, because self-interest also drags down their strong points',
+            'It falls, because self-interest also drags down his strong points',
             'It stays the same, because this counts mainly in sales meetings',
             'It depends mostly on his expertise in the client’s own field',
           ],
-          answer: 'It falls, because self-interest also drags down their strong points',
+          answer: 'It falls, because self-interest also drags down his strong points',
           why: 'In the trust equation self-orientation sits below the line: it divides everything else. A client who senses you work for yourself holds back, however good you are.',
         },
         {
           q: 'The manager who hired you tells you in confidence that she doubts her plant manager. What do you do, so that she dares to tell you things next time too?',
-          options: ['Passing it on to her manager so they can step in', 'Mentioning it to the plant manager so they can improve', 'Checking with the plant manager whether she is right', 'Keep it to yourself and only take it into account yourself'],
-          answer: 'Keep it to yourself and only take it into account yourself',
+          options: ['Pass it on to her own manager, so they can step in', 'Mention it to the plant manager, so he can improve', 'Check with the plant manager whether she is right', 'Keep it to yourself and only use it in your own approach'],
+          answer: 'Keep it to yourself and only use it in your own approach',
           why: 'A confidence kept is what makes the next confidence possible. That is how intimacy grows: the client dares to tell you what is going on.',
         },
         {
@@ -1294,7 +1294,7 @@ export default {
       title: 'Humble consulting: a Level 2 relationship',
       pre: [
         {
-          q: 'Edgar Schein sorts working relationships into levels, from one where one side uses the other up to a very close bond. What does level 1 look like?',
+          q: 'Edgar Schein sorts working relationships into levels: the higher the level, the closer the bond. What does level 1 look like?',
           hint: 'Schein also has a level below 1 and levels above it. What fits in between?',
           options: ['A personal bond where you share private worries', 'A relationship where one side exploits the other', 'A role-based, transactional relation at a distance', 'A long-term retainer contract with a client'],
           answer: 'A role-based, transactional relation at a distance',
@@ -1777,7 +1777,7 @@ export default {
           why: 'Personal data is identifiable data about a person, the GDPR is the privacy law, the processor agreement sets what you may do with the data, and an NDA keeps information secret.',
         },
         {
-          q: 'A factory asks you to analyse three months of machine stops “per operator, so we see who is slow”. The file contains names. Which of these are good things to do? Select all that apply.',
+          q: 'A factory asks you to analyse three months of machine stops “per operator, so we see who is slow”. The file contains names. What is wise to do? Select all that apply.',
           kind: 'all',
           options: ['Sign a processor agreement beforehand', 'Build a ranking per named operator', 'Work in the client’s own environment', 'Take the file on your own laptop'],
           answers: ['Sign a processor agreement beforehand', 'Work in the client’s own environment'],
@@ -2466,10 +2466,10 @@ export default {
           options: [
             'Subcontracting is not allowed by law',
             'You would work for a large firm instead of a small one',
-            'Together that is 160 days, more than the 120 to 140 you can bill',
+            'Together that is 160 days; you can bill 120 to 140',
             'Days as a subcontractor cannot be billed',
           ],
-          answer: 'Together that is 160 days, more than the 120 to 140 you can bill',
+          answer: 'Together that is 160 days; you can bill 120 to 140',
           why: 'Together that is 160 days within about a year, more than the 120 to 140 you can bill, and then there is no time left for acquisition or cases.',
         },
       ],
@@ -2655,7 +2655,7 @@ export default {
           why: 'You want to know whether it helps your practice, and work comes from clients. Whoever brings up your article unprompted is already talking with you. Invitations to speak show that peers know you; that is the best measure when you mainly want to be known in your field.',
         },
         {
-          q: 'With three cases behind you, what is a sound claim to write about?',
+          q: 'You have three cases, finished projects, and want to write an article about them. Which claim can you fairly make?',
           options: ['A general theory of performance management', 'A claim about cases you have not yet done', 'What you saw in those cases, and its limits', 'A guarantee that your method works for others too'],
           answer: 'What you saw in those cases, and its limits',
           why: 'Claim no more than your evidence supports; it keeps you credible.',
@@ -2845,7 +2845,7 @@ export default {
           why: 'Long, directed work embedded in one client looks like employment.',
         },
         {
-          q: 'A type of work becomes better and better known in the market. What usually happens to that work and its prices?',
+          q: 'David Maister separates brains work (new) from procedure work (routine). More and more firms offer the same analysis and clients know it well. What usually happens to that work and its price?',
           options: ['It moves from procedure towards brains, and prices rise', 'It moves from brains towards procedure, and prices fall', 'It stays brains work for as long as clients pay', 'It then mainly stays with large firms'],
           answer: 'It moves from brains towards procedure, and prices fall',
           why: 'Known work can be repeated by more people, so clients pay for efficiency.',
@@ -2868,13 +2868,13 @@ export default {
             'That one client is about 56% of your turnover, more than half',
             'Working this way resembles false self-employment',
             'One large client is safe, so signing another year is a given',
-            'A colleague you hire in can take over the routine planning',
+            'A hired colleague can do the routine work, which frees days for you',
             'You can fill freed-up days with a diagnosis as a fixed product',
           ],
           answers: [
             'That one client is about 56% of your turnover, more than half',
             'Working this way resembles false self-employment',
-            'A colleague you hire in can take over the routine planning',
+            'A hired colleague can do the routine work, which frees days for you',
             'You can fill freed-up days with a diagnosis as a fixed product',
           ],
           why: 'About 56% with one client makes saying no hard, this way of working looks like false self-employment and routine work can go to an associate. That this client pays €95,000 is a risk, not safety.',
