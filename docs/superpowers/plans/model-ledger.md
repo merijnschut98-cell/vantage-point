@@ -1207,3 +1207,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-24 | "Onder druk" practice test, blind review | sonnet | - | - | - | 38 of 40; five with a second right answer repaired |
 | 2026-12-24 | Split examples review | opus | - | - | - | live; 79 of 80 cards fit his phone with layout A, 62 today |
 | 2026-12-24 | "Gesprek en luisteren": contract and first topic | opus | - | - | - | pattern for three writers |
+| 2026-12-24 | "Gesprek" topic contact | sonnet | 44 | 18 min | 283k | draft |
+| 2026-12-24 | "Gesprek" topic tension | sonnet | - | - | - | draft |
