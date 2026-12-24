@@ -48,7 +48,7 @@ export default {
       options: ["You explain that the picture is coming and make small talk","You ask what they hope for this morning, until it works","You say your first sentence while plugging the cable in again","You let go of the cable, look at someone and say your first sentence"],
       answer: "You let go of the cable, look at someone and say your first sentence",
       close: "You say your first sentence while plugging the cable in again",
-      why: "Your start works without a picture, as long as you stand still with empty hands. The same sentence with the cable in your hand is a good second: they hear it, but you are talking to a plug. Small talk or a question means you have to begin again later.",
+      why: "Your start works without a picture, as long as you stand still with empty hands. The same sentence with the cable in your hand is a good second, and fits if you can’t go on without the picture. Here you would be talking to a plug. Small talk or a question means you have to begin again later.",
       hint: "Look at your hands and eyes, not just at your words.",
     },
     {
@@ -85,7 +85,7 @@ export default {
       options: ["“So on a Tuesday a driver soon ends up waiting.”","“One moment, I’ll check my sheet to see where I was.”","“What matters is this: on Tuesdays we need one more door.”","“That was the first point. Any questions so far?”"],
       answer: "“So on a Tuesday a driver soon ends up waiting.”",
       close: "“One moment, I’ll check my sheet to see where I was.”",
-      why: "You say your last point in other words, and the rest often follows by itself. Checking your sheet is a good second, but here you point at something nobody saw. Your core sentence is for when your last point is gone too. Questions give you time, not your thread.",
+      why: "You say your last point in other words, and the rest often follows by itself. Checking your sheet is a good second, and fits if the silence has been noticed. Here you point at something nobody saw. Your core sentence is for when your last point is gone too. Questions give you time, not your thread.",
       hint: "What can you build on, and what have the others noticed?",
     },
     {
@@ -110,7 +110,7 @@ export default {
       options: ["You prepare both equally well tonight and keep the afternoon free","You see after ten tomorrow whether your colleague should take the update","You ask today if the association can move a day, and give your reason","You ask today if your colleague can do the update, and give your reason"],
       answer: "You ask today if your colleague can do the update, and give your reason",
       close: "You ask today if the association can move a day, and give your reason",
-      why: "The update comes round again next week; the association’s decision doesn’t. So you hand over the update, and you do it today: tomorrow it is a cancellation. Moving the association is sometimes possible, but then you are shifting the one moment you can’t do over.",
+      why: "The update comes round again next week; the association’s decision doesn’t. So you hand over the update, and you do it today: tomorrow it is a cancellation. Moving the association fits if nobody can take the update. Here your colleague can, and you would be shifting the one moment you can’t do over.",
       hint: "Which of the two can you miss, and until when is asking fair?",
     },
     {
@@ -170,7 +170,7 @@ export default {
       options: ["You help him along: “Is it the time, or is it the cost?”","You sum up the trial again, so he knows what he’d say yes to","You say he can answer tomorrow, and you round off the talk","You look at him calmly and leave it quiet a few seconds more"],
       answer: "You look at him calmly and leave it quiet a few seconds more",
       close: "You help him along: “Is it the time, or is it the cost?”",
-      why: "You asked an open question, so now it is his turn. He may be doing the sums. “Is it the time or the cost” is kind and can still come later, but now he may grab an objection that you made up. Summing up or rounding off answers a doubt you don’t know yet.",
+      why: "You asked an open question, so now it is his turn. He may be doing the sums. “Is it the time or the cost” is kind, and fits if he is still stuck after another silence. Now he may grab an objection that you made up. Summing up or rounding off answers a doubt you don’t know yet.",
       hint: "Whose turn is it now?",
     },
     {
@@ -315,7 +315,7 @@ export default {
       options: ["“I haven’t spoken to the night shift yet, true. I have spoken to four on days. Thursday I’m working a night with you.”","“We do listen, you know: I’ve spoken to four people from days. And on Thursday I’m working a night with you.”","“I see, it can feel like that on nights. On Thursday I’m working a night with you, then I’ll hear from you.”","“I haven’t spoken to the night shift yet, true. I should have done that sooner, and I really am sorry about it.”"],
       answer: "“I haven’t spoken to the night shift yet, true. I have spoken to four on days. Thursday I’m working a night with you.”",
       close: "“I see, it can feel like that on nights. On Thursday I’m working a night with you, then I’ll hear from you.”",
-      why: "He hears which part is right, which part isn’t, and what you do now. “We do listen” repeats his reproach in your voice. “It can feel like that” is friendly and you are coming, so a good second. But you don’t grant that for the night shift it is simply true. Being sorry alone is no answer.",
+      why: "He hears which part is right, which part isn’t, and what you do now. “It can feel like that” is friendly and a good second; it fits if you had already spoken to nights. But here his reproach is simply true for the night shift. “We do listen” contradicts him. Being sorry alone is no answer.",
       hint: "Which part of his question is true?",
     },
     {
@@ -352,7 +352,7 @@ export default {
       options: ["“Probably, yes. We’re testing it on Thursday, then we’ll know.”","“You didn’t hear me say that. It could be something quite different.”","“The drop is measured. The cable is what I think; we test it Thursday.”","“We’re assuming so for now. We’re still busy measuring.”"],
       answer: "“The drop is measured. The cable is what I think; we test it Thursday.”",
       close: "“Probably, yes. We’re testing it on Thursday, then we’ll know.”",
-      why: "This keeps measured apart from thought, and the room knows when more is coming. “Probably, yes, we’re testing it” is honest and a good second, but the room mostly hears “yes” and goes home with a broken cable. “You didn’t hear me say that” makes her look foolish and makes your measurement wobble too.",
+      why: "This keeps measured apart from thought, and the room knows when more is coming. “Probably, yes” is honest, and fits if she asks what you expect. But she is already drawing a conclusion, and the room mostly hears “yes”. “You didn’t hear me say that” makes her look foolish and makes your measurement wobble too.",
       hint: "What will the neighbourhood chat say tomorrow, after each of these?",
     },
     {
@@ -413,7 +413,7 @@ export default {
       options: ["“My people want to know the evening before where they’re going.”","“At seven the system is sometimes still busy for a quarter of an hour.”","“Urgent jobs hardly ever come in during the night here.”","“Sending the route a day ahead has worked here for years.”"],
       answer: "“Urgent jobs hardly ever come in during the night here.”",
       close: "“At seven the system is sometimes still busy for a quarter of an hour.”",
-      why: "If it is true that hardly anything comes in at night, your whole plan gains nothing. The slow system is a real problem too, but you solve it by sending at a quarter past seven. That people like to know the evening before is what you will hear most. It doesn’t knock out your reason.",
+      why: "If it is true that hardly anything comes in at night, your whole plan gains nothing. The slow system you solve by sending at a quarter past seven; it comes first if seven really can’t be later. That people like to know the evening before is what you will hear most, but it doesn’t knock out your reason.",
       hint: "Suppose each objection is true. What is left of your plan?",
     },
     {
@@ -426,7 +426,7 @@ export default {
       options: ["“No, but now I know what matters to you. May I put my side next to it?”","“For the most part, yes. There’s one small thing I see differently.”","“I didn’t say that. I summed up what you said, to see if I had it right.”","“I’ll leave that open for now. I’d like your objection to sink in first.”"],
       answer: "“No, but now I know what matters to you. May I put my side next to it?”",
       close: "“I didn’t say that. I summed up what you said, to see if I had it right.”",
-      why: "His side is now down properly, so it is your side’s turn, and your no is honest. “I didn’t say that” is true as well, but it sounds like a retreat and he still doesn’t know what you think. Turning a real difference into “one small thing” comes back later.",
+      why: "His side is now down properly, so it is your side’s turn, and your no is honest. “I didn’t say that” is true as well, and enough if he already knows your view. Here he asks for it, and then it sounds like a retreat. Turning a real difference into “one small thing” comes back later.",
       hint: "What does he know by now, and what not yet?",
     },
     {

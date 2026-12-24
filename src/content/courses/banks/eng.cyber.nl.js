@@ -112,7 +112,7 @@ export default {
       options: ["Een persoonlijk account per persoon, en alleen de twee die PLC-programma’s mogen wijzigen krijgen die rol","Een papieren logboek naast het werkstation waarin iedereen opschrijft wanneer hij een wijziging doet","Een slot op de ruimte van het werkstation en een bezoekerslijst bij de deur, zodat buitenstaanders niet bij de login kunnen","Een regel dat twee mensen samen bij het werkstation staan tijdens wijzigingen"],
       answer: "Een persoonlijk account per persoon, en alleen de twee die PLC-programma’s mogen wijzigen krijgen die rol",
       close: "Een regel dat twee mensen samen bij het werkstation staan tijdens wijzigingen",
-      why: "Persoonlijke accounts maken wijzigingen herleidbaar, en met rollen kan niet iedereen zomaar PLC-programma’s wijzigen. Een papieren logboek is te omzeilen en laat de rechten gelijk, een slot houdt buitenstaanders uit de ruimte maar niet de negen gebruikers, en een tweede persoon helpt alleen als die er echt bij staat.",
+      why: "Er zijn twee problemen: niemand weet wie het deed, en alle negen kunnen het. Eigen accounts lossen het eerste op, rollen het tweede. Met zijn tweeën wijzigen is een goede maatregel tot die accounts er zijn, maar werkt alleen als de tweede er echt bij staat. Een logboek is te omzeilen, en een slot houdt de negen niet tegen.",
     },
     {
       id: "b41",
@@ -369,7 +369,7 @@ export default {
       options: ["Het plan samen hardop doorlezen, zodat het hele team weet wat erin staat en wie erin genoemd wordt","Een steekproef van de back-ups terugzetten op een testserver en de tijd opnemen","De IT-leverancier een penetratietest op het fabrieksnetwerk laten uitvoeren in dit kwartaal","Een realistisch ransomware-scenario aan tafel doorpraten, om te zien wie wat beslist"],
       answer: "Een realistisch ransomware-scenario aan tafel doorpraten, om te zien wie wat beslist",
       close: "Een steekproef van de back-ups terugzetten op een testserver en de tijd opnemen",
-      why: "Een plan dat niemand heeft geprobeerd zit vol aannames. Een scenario met het hele crisisteam doorpraten brengt aan het licht wie beslist, wie wie belt en welke keuzes moeilijk zijn, in een halve dag en zonder risico voor de productie. Hardop voorlezen toetst niets, en de andere twee zijn waardevol maar toetsen techniek, niet het plan.",
+      why: "Het plan is nog nooit geprobeerd, dus niemand weet of het werkt. Een scenario met het hele crisisteam laat in een halve dag zien wie beslist en wie wie belt. Een back-up terugzetten is ook waardevol, en de beste keuze als het team al geoefend heeft; het toetst de techniek, niet de beslissingen.",
     },
     {
       id: "b34",

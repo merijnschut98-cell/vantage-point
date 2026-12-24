@@ -754,7 +754,7 @@ export default {
           ],
           answer: '“Wanneer kan ik er bij u op terugkomen? Het team vraagt ernaar.”',
           close: '“Ik begrijp het. Dan vraag ik het in het volgende overleg weer.”',
-          why: 'Je vraagt kleiner: een moment in plaats van het antwoord, en zij kiest het. “Dan vraag ik het weer” is netjes, maar misschien weet ze het dan nog steeds niet. Aandringen maakt haar alleen voorzichtiger.',
+          why: 'Je vraagt kleiner: een moment in plaats van het antwoord, en zij kiest het. “Dan vraag ik het weer” is netjes, en genoeg als je weet dat het er dan ligt. Nu weet ze het dan misschien nog steeds niet. Aandringen maakt haar alleen voorzichtiger.',
         },
         {
           q: 'Je vroeg de directeur of de extra monteur er in maart én in mei is. Antwoord: “Maart is geregeld.” Welke zin neemt dit mee en vraagt de rest?',

@@ -566,7 +566,7 @@ export default {
       ],
       answer: 'The pass rate rose from 78% to 91%, while results in an independent national test stayed flat',
       close: 'The pass rate rose from 78% to 91%, and teachers say they now spend less time on topics that are not examined',
-      why: 'Campbell’s law says that a number used for important decisions gets corrupted and distorts the work it monitors. A pass rate that rises while an independent test stays flat shows that the number moved without the learning. Teachers’ remarks point the same way but are anecdote, and the other two observations show no sign of distortion.',
+      why: 'Campbell’s law predicts that the figure moves without the real result moving along. To see that you need a second measurement with no money attached, and the national test is one. What teachers say points the same way, and is the best evidence when there is no independent test.',
     },
     {
       id: 'b29',

@@ -149,7 +149,7 @@ export default {
       options: ["Maak de ronde onderdeel van de dienstoverdracht, zodat de leidinggevende ziet dat hij elke dag gedaan en afgetekend is","Geef de hele controle aan de monteurs, die het gereedschap en de opleiding hebben om het goed te doen","Zet een merkstreep over elke bout en moer, zodat een losse bout in één blik opvalt zonder momentsleutel","Train alle operators in het gebruik van de momentsleutel, zodat elke controle sneller gaat"],
       answer: "Zet een merkstreep over elke bout en moer, zodat een losse bout in één blik opvalt zonder momentsleutel",
       close: "Maak de ronde onderdeel van de dienstoverdracht, zodat de leidinggevende ziet dat hij elke dag gedaan en afgetekend is",
-      why: "Een controle van 12 minuten met gereedschap wordt overgeslagen als de lijn achterloopt. Een merkstreep maakt een losse bout in seconden zichtbaar, zodat de controle in de dienst past en een nieuwe operator hem op dag één kan doen. Aandacht van de leidinggevende helpt een beetje maar laat de controle even lang. De controle aan monteurs geven haalt de zorg weg bij de operators, en meer training op de sleutel maakt de controle maar weinig korter.",
+      why: "Operators slaan de controle over omdat hij 12 minuten kost. Een merkstreep brengt dat terug tot seconden, en ook een nieuwe operator ziet meteen of een bout los zit. Aftekenen bij de overdracht is goed als een korte controle gewoon vergeten wordt; hier blijft hij te lang, en dan krijg je handtekeningen zonder controle.",
     },
     {
       id: "b15",
@@ -234,7 +234,7 @@ export default {
       options: ["Kan het doel nu omlaag naar één week, nu het team heeft laten zien wat het kan?","Hoeveel overuren zijn er gedraaid, want extra uren zijn de gebruikelijke manier waarop een backlog zo snel daalt?","Is de PM-compliance ook gestegen, want een lagere backlog telt pas als preventieve klussen op tijd gedaan worden?","Wat is er met de klussen gebeurd: zijn ze gedaan, of geannuleerd, samengevoegd of gesloten zonder het werk?"],
       answer: "Wat is er met de klussen gebeurd: zijn ze gedaan, of geannuleerd, samengevoegd of gesloten zonder het werk?",
       close: "Is de PM-compliance ook gestegen, want een lagere backlog telt pas als preventieve klussen op tijd gedaan worden?",
-      why: "Een backlog is goedgekeurd werk dat nog niet gedaan is, in weken ploegcapaciteit. Een daling van vijf weken naar anderhalve in een maand met dezelfde ploeg gaat sneller dan de ploeg kan werken, dus de eerste vraag is waar de klussen gebleven zijn. Een te lage backlog kan ook betekenen dat werk niet gevonden of niet gemeld wordt. Overuren en PM-compliance zijn daarna het bekijken waard, en een lager doel voordat het getal begrepen is nodigt alleen uit tot meer van hetzelfde.",
+      why: "Van vijf weken naar anderhalve in één maand, met dezelfde ploeg: zo snel kan die niet werken. Vraag dus eerst waar de klussen gebleven zijn. PM-compliance is de goede vraag zodra je weet dat het werk echt gedaan is. Een lager doel, voordat het getal begrepen is, nodigt uit tot meer van hetzelfde.",
     },
     {
       id: "b23",
@@ -350,7 +350,7 @@ export default {
       options: ["Het beschikbaarheidscijfer moet fout zijn, want een machine die zo vaak stopt kan geen 97% scoren","Operators merken microstops op, terwijl de 97% de stops telt die de fabriek als storing definieert; de twee meten dus iets anders","Stops zijn frequent maar zeer kort: MTBF is laag terwijl MTTR zo klein is dat de beschikbaarheid hoog blijft","Beschikbaarheid meet gepland onderhoud, dus ongeplande stops komen in het cijfer niet voor"],
       answer: "Stops zijn frequent maar zeer kort: MTBF is laag terwijl MTTR zo klein is dat de beschikbaarheid hoog blijft",
       close: "Operators merken microstops op, terwijl de 97% de stops telt die de fabriek als storing definieert; de twee meten dus iets anders",
-      why: "Beschikbaarheid is MTBF gedeeld door MTBF plus MTTR. Met een looptijd van twee uur en een stop van ongeveer vier minuten is de beschikbaarheid nog steeds 97%, ook al stopt de machine voortdurend. Daarom moet beschikbaarheid naast MTBF worden gelezen. De definitie van een storing kan ook meespelen, maar het cijfer zelf kan kloppen en toch het probleem verbergen.",
+      why: "Bij twee uur draaien en vier minuten stilstand is de beschikbaarheid gewoon 97%. Het cijfer kan dus kloppen terwijl de machine steeds stopt; daarom lees je MTBF ernaast. Dat korte stops niet als storing tellen, komt ook voor, en is de beste verklaring als het stoplog minder stops laat zien dan de operators noemen.",
     },
     {
       id: "b34",
@@ -403,7 +403,7 @@ export default {
       options: ["Eens, en stop met de planningsinspanning: resultaten tellen, en de MTBF laat zien of het onderhoud echt werkt in de fabriek","Het geplande aandeel loopt voor en de MTBF achter: controleer of het reactieve aandeel ook daalt en volg de trend","Wacht nog één kwartaal, want een vertraging van ongeveer een kwartaal is hoe lang zulke effecten duren","Controleer eerst of spoedwerk als gepland is geboekt, want dat kan het aandeel kunstmatig optillen"],
       answer: "Het geplande aandeel loopt voor en de MTBF achter: controleer of het reactieve aandeel ook daalt en volg de trend",
       close: "Controleer eerst of spoedwerk als gepland is geboekt, want dat kan het aandeel kunstmatig optillen",
-      why: "Een voorlopende indicator beweegt eerst en het resultaat volgt later: plannen voorkomt storingen pas over maanden, dus de MTBF verbetert als de voorkomen storingen niet meer binnenkomen. Een dalend reactief aandeel naast het geplande aandeel is het teken dat het werkt. Controleren hoe spoedwerk is geboekt is een goede aanvulling maar geen reden om intussen te oordelen, en niemand kan zeggen dat de vertraging precies een kwartaal is.",
+      why: "Plannen voorkomt storingen pas over maanden, dus na één kwartaal zegt een gelijke MTBF nog weinig. Daalt het reactieve aandeel ook, dan werkt het. Nagaan hoe spoedwerk is geboekt, is de beste eerste stap als het reactieve aandeel niet meedaalt: dan is er iets mis met het tellen.",
     },
     {
       id: "b39",

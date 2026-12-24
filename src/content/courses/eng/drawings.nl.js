@@ -864,7 +864,6 @@ export default {
         },
         {
           q: 'Een maat staat twee keer op de tekening, met twee verschillende waarden. Wat is de beste eerste stap?',
-          kind: 'best',
           options: [
             'De tekenkamer vragen welke waarde klopt',
             'De ruimste van de twee waarden aanhouden',
@@ -872,7 +871,6 @@ export default {
             'Het gemiddelde van de twee waarden nemen',
           ],
           answer: 'De tekenkamer vragen welke waarde klopt',
-          close: 'De ruimste van de twee waarden aanhouden',
           why: 'Een dubbele maat met twee waarden is een tekenfout. Alleen de tekenkamer weet welke maat functioneel is en welke waarde klopt; zelf de ruimste kiezen is ook gokken. Check ook altijd de eenheid: mm, tenzij de tekening iets anders zegt. In 1999 ging NASA’s onbemande Mars Climate Orbiter verloren doordat Engelse eenheden niet naar metrisch waren omgerekend.',
         },
       ],
@@ -1768,7 +1766,6 @@ export default {
       recall: [
         {
           q: 'Een wachtstap overslaan op een lijn scheelt 2 seconden op een cyclus van 20 seconden, en de lijn draait de hele dag. Wat is de beste manier om te beoordelen of dat de moeite waard is?',
-          kind: 'best',
           options: [
             'Vraag de operators of de lijn sneller aanvoelt dan eerst',
             'Kijk naar de winst per cyclus in procenten, als aandeel van de cyclus',
@@ -1776,7 +1773,6 @@ export default {
             'Wacht tot de volgende revisie en beslis dan, als de lijn toch stilstaat',
           ],
           answer: 'Tel de extra cycli per dag en weeg ze tegen wat de stap beschermt',
-          close: 'Kijk naar de winst per cyclus in procenten, als aandeel van de cyclus',
           why: 'Een kleine winst per cyclus loopt op over een hele dag, dus tel de cycli. Maar die winst weeg je tegen wat de overgeslagen stap beschermt.',
         },
         {

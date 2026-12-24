@@ -191,7 +191,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'A shift lead who does not report to you thinks your measurement is pointless. What is the best way to win their commitment?',
           options: [
             'Show them their own breakdowns in your measurement and ask them to look with you',
@@ -200,7 +199,6 @@ export default {
             'Praise them warmly for their work and let the subject rest for a good while afterwards',
           ],
           answer: 'Show them their own breakdowns in your measurement and ask them to look with you',
-          close: 'Ask the sponsor to make the measurement compulsory for the crew, so nobody can skip it',
           why: 'Their own figures and their own question build commitment. Via the sponsor you get compliance at best and spend authority that runs out.',
         },
       ],
@@ -450,7 +448,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'A maintenance technician is unsure about using the new breakdown card. What is the best way to persuade them honestly?',
           options: [
             'Let them talk to a technician on another line who already uses the card',
@@ -459,7 +456,6 @@ export default {
             'Give them one compliment after another until they finally say yes to the card',
           ],
           answer: 'Let them talk to a technician on another line who already uses the card',
-          close: 'Let them hear that the director expects the technician to use the card',
           why: 'A colleague who really uses it is true and can be checked. The director’s authority buys compliance, scarcity without grounds and compliments to get a yes are manipulation.',
         },
       ],
@@ -712,7 +708,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'You want a planner to back a proposal in the group meeting, but they are still unsure. What is the best preparation?',
           options: [
             'Ask them in private beforehand what saying yes gives them and fit your proposal to that',
@@ -721,7 +716,6 @@ export default {
             'Mail the proposal round beforehand with a request for any objections',
           ],
           answer: 'Ask them in private beforehand what saying yes gives them and fit your proposal to that',
-          close: 'Ask the sponsor to back the proposal in the meeting, so the planner sees the support',
           why: 'Alone, the planner can voice doubts and think along; in the group the planner will defend their position. The sponsor’s authority buys compliance at best and borrows credit.',
         },
       ],
@@ -958,7 +952,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Your sponsor cancels a meeting for the third time and lets a deputy run the steering committee. What is the best next step?',
           options: [
             'Ask whether this project is still in their top three and agree anew',
@@ -967,7 +960,6 @@ export default {
             'Ask the deputy to take over the sponsor’s role on the project',
           ],
           answer: 'Ask whether this project is still in their top three and agree anew',
-          close: 'Replace the sponsor with a second senior backer straight away',
           why: 'First find out whether the attention is really gone, then make agreements. A second backer is good as an addition, but replacing the sponsor at once skips that question and damages the relationship you still need.',
         },
       ],
@@ -1219,7 +1211,7 @@ export default {
           ],
           answer: 'What should I do differently next session?',
           close: 'What went well in your view, and what less well?',
-          why: 'A tip for next time is concrete and safe to give. Asking for a verdict or for good and bad invites a polite answer.',
+          why: 'Being honest about someone else is hard. A tip for next time does not have to be a judgement, so you get one more easily, and you can use it at once. Asking what went well and less well suits someone who knows you well and speaks freely; otherwise you often get a polite answer.',
         },
       ],
       situation: {
@@ -1473,7 +1465,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'A colleague hands in a report with a clear calculation error on the summary page. What is the best way to say so?',
           options: [
             'Say you care, point to the error specifically and ask what would help',
@@ -1482,7 +1473,6 @@ export default {
             'Point to the error specifically, but without saying you mean well by the colleague',
           ],
           answer: 'Say you care, point to the error specifically and ask what would help',
-          close: 'Point to the error specifically, but without saying you mean well by the colleague',
           why: 'Care and a specific pointer together are Radical Candor. Only naming the error lacks the care, staying silent lacks the challenge, and “sloppy” is a label.',
         },
       ],
@@ -1724,7 +1714,7 @@ export default {
           ],
           answer: '“You sound frustrated. What’s going on?”',
           close: '“I understand it is busy, but I really need the data.”',
-          why: 'You name a visible emotion, so the other feels heard. Making your own point at once leaves the frustration standing, and so does pretending you heard nothing.',
+          why: 'The sigh says something is going on, and you do not know yet what. If you name it, the planner feels heard and you hear the reason. Showing understanding and repeating your request is fine when you already know it is only a busy day; now you fill it in yourself and the rest stays unsaid.',
         },
       ],
       situation: {
@@ -1965,7 +1955,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'After an evaluation talk you want to know what you can concretely improve. What is the best next step?',
           options: [
             'Ask on another day for the coaching part: what would you do differently next time?',
@@ -1974,7 +1963,6 @@ export default {
             'Wait for the next evaluation and see whether it turns out better by itself',
           ],
           answer: 'Ask on another day for the coaching part: what would you do differently next time?',
-          close: 'Ask straight away whether the grade can go up if you take on the points',
           why: 'An evaluation drowns out the coaching, so ask for the tips on another day. Discussing the grade or waiting leaves your question unanswered.',
         },
       ],
@@ -2224,7 +2212,7 @@ export default {
           ],
           answer: '“That sounds frustrating: your people are busy already.”',
           close: '“What would make it workable for your people?”',
-          why: 'Giving the feeling back first lets the anger settle, so a question afterwards is heard. A question without reflection can sound like a retort, and explaining or defending shuts the other person out.',
+          why: 'He is angry, and someone who is angry soon hears a question as a rebuttal. So first reflect the feeling back. Asking what would make it workable is a very good question, and the best one once the anger has settled. Explaining or defending shuts him off.',
         },
       ],
       situation: {
@@ -2492,7 +2480,7 @@ export default {
           ],
           answer: 'Ask back what the team leader expected, what happened and what it taught',
           close: 'Move straight on and ask which obstacle the team leader will work on now',
-          why: 'The gap between expectation and outcome is the lesson. Picking a new obstacle straight away skips it, and a proposal or verdict from the coach takes the thinking over.',
+          why: 'The team leader says the step achieved nothing. But the difference between what was expected and what happened is the lesson, and it has not been discussed yet. Asking for the next obstacle is the right question once that lesson is on the table. Proposing a step yourself takes over the thinking.',
         },
       ],
       situation: {
@@ -2755,7 +2743,7 @@ export default {
           ],
           answer: '“What would we see if that were better?”',
           close: '“Which obstacle do you think is the biggest?”',
-          why: 'An obstacle has to be something observable to be testable. A proposal is an answer disguised as a question, and picking the biggest need not give the right obstacle.',
+          why: 'You cannot see or measure “more motivation”, so you cannot test it either. Asking what you would see then turns it into something observable. Asking which obstacle is the biggest is right when the obstacles on the board are already concrete. Suggesting a reward is an answer dressed up as a question.',
         },
       ],
       situation: {
@@ -3012,7 +3000,7 @@ export default {
           ],
           answer: 'Supporting: think along and leave the decision with the planner',
           close: 'Coaching: explain why first, then ask questions',
-          why: 'The skill is there, only the confidence wobbles, so helping to decide fits. Directing tells the planner what they already know, and delegating leaves the doubt without support.',
+          why: 'The planner can do the work; only the confidence wavers. Thinking along and leaving the decision with them gives that back. Coaching with explanation is the best style when someone still lacks the skill too; here you would tell them what they already know. Delegating leaves them alone with the doubt.',
         },
       ],
       situation: {
@@ -3266,7 +3254,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'A senior says in the meeting that your proposal comes too early, and you disagree. What is the best reaction?',
           options: [
             'Acknowledge the point, say what the data shows and ask how the senior sees it',
@@ -3275,7 +3262,6 @@ export default {
             'Ask whether a more experienced colleague can present the rest',
           ],
           answer: 'Acknowledge the point, say what the data shows and ask how the senior sees it',
-          close: 'Go over the data again at length until the senior is convinced',
           why: 'Acknowledging and asking keeps the conversation calm and leaves your facts standing. Only repeating feels like contradicting, and withdrawing or handing over gives away your position.',
         },
       ],
@@ -3526,7 +3512,7 @@ export default {
           ],
           answer: 'Discuss the clash openly and keep it about the work',
           close: 'Let them settle the clash in private, outside the meeting',
-          why: 'A clash over goals and roles belongs to the team’s work, so it has to become visible. Outside the meeting, dropping it or leaving it to the sponsor lets it carry on underground.',
+          why: 'The clash is about who decides what, and that affects the whole team. If you discuss it openly, everyone knows where they stand afterwards. In private is the best way when it is something personal between the two. Dropping the subject lets the clash go on underground.',
         },
       ],
       situation: {
@@ -3808,7 +3794,7 @@ export default {
           ],
           answer: 'Summarise it with an owner and a date, then ask the operators by name if they can live with it',
           close: 'Summarise the decision with an owner and a date, and ask whether anyone has objections',
-          why: 'Silence is not a yes, so you ask the quiet people by name. A general question about objections leaves the silence standing, and taking silence as yes or only e-mailing leaves doubt invisible.',
+          why: 'The operators have said nothing, and silence is not a yes. If you ask them by name, you get an answer. A general question about objections is enough in a group where everyone has already joined in; here it will probably stay silent again.',
         },
       ],
       situation: {
@@ -4060,7 +4046,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'A new employee reports one of their own mistakes in the meeting. What is the best reaction from the team leader?',
           options: [
             '“Thanks for reporting this. What did you see?” and then look together at what can improve',
@@ -4069,7 +4054,6 @@ export default {
             'Pass the incident on to the HR department for follow-up',
           ],
           answer: '“Thanks for reporting this. What did you see?” and then look together at what can improve',
-          close: 'Say first that it is no big deal, then discuss the mistake with the person',
           why: 'Thanking and asking makes reporting worth the effort and yields information. Playing it down yields no information, and punishing or passing it on teaches the team to stay silent.',
         },
       ],

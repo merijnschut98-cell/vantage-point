@@ -262,7 +262,7 @@ export default {
       options: ['Send the technician to fault B, and let the control room restore fault A by remote switching', 'Send the technician to fault A first, because it has the most customers without power', 'Keep the technician at the depot until the control room has finished fault A, then send them to the largest fault', 'Send the technician to fault A, because remote switching is less reliable on a cold evening'],
       answer: 'Send the technician to fault B, and let the control room restore fault A by remote switching',
       close: 'Send the technician to fault A first, because it has the most customers without power',
-      why: 'After danger, size and vulnerable customers set the order, but only for work that needs the technician. Fault A is restored from the control room in minutes, so the technician\'s time is worth most at fault B, where a care home sits without power on a cold evening. If fault A needed a technician on site, its 1,100 customers would weigh heavily and the order could flip.',
+      why: 'Fault A is restored from the control room in minutes, so the technician\'s time is worth most at fault B, where a care home sits without power on a cold evening. If fault A needed a technician on site, its 1,100 customers would weigh heavily and the order could flip.',
     },
     {
       id: 'b25',
@@ -412,7 +412,7 @@ export default {
       options: ['Raise it in the weekly planning meeting and move the job to the weekend if that is cheaper than buying 5 MW of flexibility', 'Keep the job on Tuesday and Wednesday and buy 5 MW of flexibility through GOPACS for those evenings, to keep the plan stable', 'Keep the job and ask the control room to accept a load of 118% on those two evenings, as the forecast suggests', 'Cancel the job until the reinforcement of the station is finished, so that the limit is not lowered'],
       answer: 'Raise it in the weekly planning meeting and move the job to the weekend if that is cheaper than buying 5 MW of flexibility',
       close: 'Keep the job on Tuesday and Wednesday and buy 5 MW of flexibility through GOPACS for those evenings, to keep the plan stable',
-      why: 'Planned work and the congestion desk touch each other, which is why the desk sits in the weekly meeting. The cheapest answer may be to avoid the shortfall by moving the job to a low-forecast weekend, and the comparison is simple: extra crew cost against the cost of 5 MW of flexibility. Buying the 5 MW (33 − 28) is a sound second choice when the job cannot move. Accepting 118% asks for an overload, and cancelling the job delays the reinforcement.',
+      why: 'On a low-forecast weekend there may be no shortfall. The comparison is simple: extra crew cost against the cost of 5 MW of flexibility. Buying the 5 MW (33 − 28) is a sound second choice when the job cannot move. Accepting 118% asks for an overload, and cancelling the job delays the reinforcement.',
     },
     {
       id: 'b39',

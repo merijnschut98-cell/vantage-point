@@ -317,7 +317,6 @@ export default {
         },
         {
           q: 'After your advice the client stays silent for five seconds. You feel turned down and want to water your advice down. What is best now?',
-          kind: 'best',
           hint: 'What do you know about their view right now?',
           options: [
             'You say: “Of course we could make the advice smaller”',
@@ -326,7 +325,6 @@ export default {
             'You say nothing and wrap up the meeting quickly',
           ],
           answer: 'You say: “What do you see as the main risk?”',
-          close: 'You calmly explain your advice again, at length',
           why: 'You don’t know yet that they mean no. One open question finds out. Explaining again sounds careful, but it answers an objection nobody named. Making it smaller gives something away for no reason.',
         },
       ],

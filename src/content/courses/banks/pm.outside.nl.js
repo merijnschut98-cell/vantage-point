@@ -31,7 +31,7 @@ export default {
       options: ['Waarom hebben jullie voor deze opzet gekozen, en kan een eenvoudigere niet hetzelfde doen voor minder geld?', 'Zodat ik erop kan plannen: wat ziet de verpleging op de afdeling als de reserve niet overneemt, en hoe lang?', 'Kun je stap voor stap uitleggen hoe het overnemen werkt, zodat ik het ontwerp kan volgen en de risico’s kan beoordelen?', 'Kun je het overnemen in een korte notitie voor me opschrijven, zodat ik het kan lezen en met vragen terugkom?'],
       answer: 'Zodat ik erop kan plannen: wat ziet de verpleging op de afdeling als de reserve niet overneemt, en hoe lang?',
       close: 'Kun je stap voor stap uitleggen hoe het overnemen werkt, zodat ik het ontwerp kan volgen en de risico’s kan beoordelen?',
-      why: 'Zeggen waarom je het vraagt en vragen naar gevolgen in plaats van mechanismen levert op wat je nodig hebt, zonder dat het als controle klinkt. Een uitleg stap voor stap is een redelijke vraag, maar mikt op het mechanisme. Het ontwerp ter discussie stellen klinkt als wantrouwen, en een notitie stelt het leren alleen uit.',
+      why: 'Jij moet plannen, niet het ontwerp keuren. Dan telt wat de afdeling merkt als het misgaat, en hoe lang. Een uitleg stap voor stap gaat over de techniek en laat dat antwoord nog open; die vraag is de beste als je zelf het ontwerp moet beoordelen. Het ontwerp ter discussie stellen klinkt als wantrouwen.',
     },
     {
       id: 'b4',

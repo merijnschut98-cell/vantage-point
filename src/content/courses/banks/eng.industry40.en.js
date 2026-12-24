@@ -687,7 +687,7 @@ export default {
       ],
       "answer": "Check on the floor, for a sample, how well the booked scrap matches what really happened",
       "close": "Let an unsupervised method group the batches by itself, and name the groups with the operators afterwards",
-      "why": "A supervised model copies its labels, mistakes included, and a test set built from the same bookings will not expose them. Better labels come first. Unsupervised grouping may help later but does not tell which batches really scrapped, and leaving out the zero-scrap batches throws away the good examples."
+      "why": "A model copies its labels, errors included, and a test set from the same bookings does not show that. So first look on the floor how bad it is. Letting the model group the batches itself is fine when there are no labels at all; here it does not say which batches were really scrapped."
     },
     {
       "id": "b34",

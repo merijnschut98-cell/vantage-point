@@ -1542,7 +1542,6 @@ export default {
       said: 'What you hear in a portfolio meeting: “It is called an epic now, but it is still our old project with a new label.”',
       recall: [
         {
-          kind: 'best',
           q: 'The Epic Owner reports that the MVP of the epic “Follow application status” reached 62% against 60% in the hypothesis. What is the best advice to the portfolio leadership?',
           options: [
             'Run another MVP until the figure is far above the hypothesis',
@@ -1551,7 +1550,6 @@ export default {
             'Raise the hypothesis to 62%, so the MVP succeeds',
           ],
           answer: 'Go on (persevere): the measurement supports the hypothesis',
-          close: 'Run another MVP until the figure is far above the hypothesis',
           why: 'The figure meets the hypothesis, so persevere. Another MVP costs time without changing the decision. Raising the hypothesis afterwards puts the figure ahead of the work.',
         },
         {

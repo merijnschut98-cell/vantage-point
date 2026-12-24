@@ -681,7 +681,7 @@ export default {
           ],
           answer: 'Een overleg in de zaal, waar je toon en reacties direct ziet',
           close: 'Een hybride overleg waarin iedereen thuis op een eigen scherm zit',
-          why: 'Bij een conflict kies je liever de zaal: je ziet toon en reactie. Een scherm volstaat voor afstemming en asynchroon werkt voor informatie en eenvoudige keuzes, niet voor een conflict.',
+          why: 'Het gesprek is al scherp, dus toon en gezicht tellen. In de zaal zie je meteen dat iemand dichtklapt en kun je ingrijpen; op een scherm mis je dat snel. Een schermoverleg is de beste keuze als de twee niet bij elkaar kunnen komen. Schrijven werkt voor informatie en eenvoudige keuzes, niet voor een conflict.',
         },
         {
           q: 'Koppel elk overleg aan wat het in het systeem doet.',

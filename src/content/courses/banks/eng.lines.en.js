@@ -292,7 +292,7 @@ export default {
       options: ["Add two more people to the mould change so that the clamping and the cleaning go faster","Shorten the trial run by accepting the first shots once the mould is warm","Buy a stronger heater for the machine so the mould warms up in 20 minutes","Preheat the new mould on a stand beside the machine while the old one is still running"],
       answer: "Preheat the new mould on a stand beside the machine while the old one is still running",
       close: "Add two more people to the mould change so that the clamping and the cleaning go faster",
-      why: "SMED first separates work that needs the machine stopped from work that can happen while it runs. Heating a mould needs the mould, not the machine, so it can leave the stop: 35 minutes gone without touching the clamping. More people or a stronger heater only shorten internal work, which comes later.",
+      why: "For 35 of the 90 minutes the machine only waits for heat. That can also happen while the old mould is still running, so you take it out of the stop. Extra people make the clamping shorter, but do not warm the mould any faster; that is a good step once the heating already happens outside the stop.",
     },
     {
       id: "b28",
@@ -467,7 +467,7 @@ export default {
       options: ["Halve the saving to allow for the ramp-up months and check whether the payback is still under two years","Ask for a reference customer with the same figure, because paybacks under two years are rare","Accept it: the robot arm is the main cost and the other parts are small items","Ask for the price of the whole cell, with grippers, guarding and integration, and for the running costs"],
       answer: "Ask for the price of the whole cell, with grippers, guarding and integration, and for the running costs",
       close: "Halve the saving to allow for the ramp-up months and check whether the payback is still under two years",
-      why: "Payback is the investment in the whole cell divided by the net saving after running costs. The robot arm is often a quarter to a third of the cell, so a payback based on the arm alone is far too short. An allowance for the ramp-up is useful, but it does not repair the missing costs.",
+      why: "The salesperson counts only the robot. The arm is often a quarter to a third of the whole cell, so the real payback time is much longer. A lower saving for the start-up phase is wise once the investment is complete; now you would be halving a sum in which the biggest costs are still missing.",
     },
     {
       id: "b44",

@@ -292,7 +292,7 @@ export default {
       options: ["Twee extra mensen op de matrijswissel zetten zodat het vastzetten en het schoonmaken sneller gaat","De proefrun verkorten door de eerste shots te accepteren zodra de matrijs warm is","Een krachtiger verwarming voor de machine kopen zodat de matrijs in 20 minuten warm is","De nieuwe matrijs voorverwarmen op een standaard naast de machine terwijl de oude nog draait"],
       answer: "De nieuwe matrijs voorverwarmen op een standaard naast de machine terwijl de oude nog draait",
       close: "Twee extra mensen op de matrijswissel zetten zodat het vastzetten en het schoonmaken sneller gaat",
-      why: "SMED scheidt eerst werk dat de machine stilgezet nodig heeft van werk dat kan terwijl hij draait. Een matrijs verwarmen heeft de matrijs nodig, niet de machine, dus het kan uit de stilstand: 35 minuten weg zonder het vastzetten aan te raken. Meer mensen of een krachtiger verwarming verkorten alleen intern werk, dat komt later.",
+      why: "35 van de 90 minuten staat de machine alleen te wachten op warmte. Dat kan ook terwijl de oude matrijs nog draait, dus haal je het uit de stilstand. Extra mensen maken het vastzetten korter, maar de matrijs wordt er niet sneller warm van; dat is een goede stap als het verwarmen al buiten de stilstand gebeurt.",
     },
     {
       id: "b28",
@@ -467,7 +467,7 @@ export default {
       options: ["De besparing halveren voor de opstartfase en kijken of de terugverdientijd nog onder twee jaar blijft","Een referentieklant met hetzelfde cijfer vragen, want terugverdientijden onder twee jaar zijn zeldzaam","Het accepteren: de robotarm is de hoofdkostenpost en de rest zijn maar kleine posten","Vraag de prijs van de hele cel, met grijpers, hekwerk en integratie, en de lopende kosten"],
       answer: "Vraag de prijs van de hele cel, met grijpers, hekwerk en integratie, en de lopende kosten",
       close: "De besparing halveren voor de opstartfase en kijken of de terugverdientijd nog onder twee jaar blijft",
-      why: "Terugverdientijd is de investering in de hele cel gedeeld door de netto besparing na lopende kosten. De robotarm is vaak een kwart tot een derde van de cel, dus een terugverdientijd op basis van alleen de arm is veel te kort. Een toeslag voor de opstartfase is nuttig, maar herstelt de ontbrekende kosten niet.",
+      why: "De verkoper rekent met alleen de robot. De arm is vaak een kwart tot een derde van de hele cel, dus de echte terugverdientijd is veel langer. De besparing lager inschatten voor de opstartfase is verstandig zodra de investering compleet is; nu halveer je een som waarin de grootste kosten nog ontbreken.",
     },
     {
       id: "b44",

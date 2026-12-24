@@ -48,7 +48,7 @@ export default {
       options: ['Give a short presentation of your firm’s approach first, so they see at once what you can do for them', 'Open with a list of questions and tell them you will ask them one after the other, in a fixed order', 'Say that you mainly want to listen and end with a concrete next step, and ask whether that is okay', 'Say that you are here to listen and leave the shape of the hour open, so that the talk stays free'],
       answer: 'Say that you mainly want to listen and end with a concrete next step, and ask whether that is okay',
       close: 'Say that you are here to listen and leave the shape of the hour open, so that the talk stays free',
-      why: 'Say the shape at the start: you mainly want to listen and end with a concrete next step, and is that okay? Then the client knows what is coming and that you are not there to sell, which calms things. Leaving the shape open also shows you will listen, but they do not know that a next step is coming. A pitch makes it a sales talk, and a fixed list of questions an interrogation.',
+      why: 'He expects a sales pitch. If you say at once that you want to listen and how the hour will end, he knows that nothing is being sold. Leaving the structure open is fine with someone you already know; now he keeps waiting for the pitch. A fixed list of questions feels like an interrogation.',
     },
     {
       id: 'b5',
@@ -478,7 +478,7 @@ export default {
       options: ['“What will you do with the result once it is ready?”', '“What decision will this help you make?”', '“Who gets the report first?”', '“Is a reorganisation planned?”'],
       answer: '“What decision will this help you make?”',
       close: '“What will you do with the result once it is ready?”',
-      why: '“What decision will this help you make?” is direct and kind and invites an honest answer. “What will you do with the result” is also good and wins when you want to open more softly; asking who sees the report first or whether a reorganisation is planned accuses or gives away your suspicion.',
+      why: 'With a decision he has to name something concrete, and that is where a reorganisation comes up by itself. “What will you do with the result” is good too, but leaves room for “read it first”; it wins when you hardly know him yet and want to start more gently. Asking straight about a reorganisation gives away your suspicion.',
     },
     {
       id: 'b41',
@@ -521,7 +521,7 @@ export default {
       options: ['“Expect 3 years, at the limit; with 25% lower benefits 4 years. First convert one machine and measure for three months.”', '“A certain 3 years: the production manager knows the benefits of their department best and has done it before.”', '“A range of low, expected and high; the controller works out the net present value, and then we decide together with the sponsor.”', '“Estimated a bit more optimistically it is well under the 3-year limit, so we can start now without a pilot.”'],
       answer: '“Expect 3 years, at the limit; with 25% lower benefits 4 years. First convert one machine and measure for three months.”',
       close: '“A range of low, expected and high; the controller works out the net present value, and then we decide together with the sponsor.”',
-      why: '“Expect 3 years, at the limit” is honest about the limit, says what happens if benefits fall short and turns an uncertain yes into a small, smart step. The range with NPV is also good and wins when the director already agrees with the approach and only wants to see the calculation; here it lacks the step that reduces the risk.',
+      why: '“Expect 3 years, at the limit” is honest about the limit, says what happens if benefits fall short and turns an uncertain yes into a small, smart step. The range with NPV wins when the director already agrees with the approach and only wants to see the calculation; here it lacks the step that reduces the risk.',
     },
   ],
 };

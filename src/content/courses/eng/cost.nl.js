@@ -1746,7 +1746,7 @@ export default {
           ],
           answer: "Grotere afroepen of een toeslag op spoedorders afspreken",
           close: "De klant niet meer leveren aan het eind van het huidige contract",
-          why: "Het bestelpatroon veranderen verlaagt de cost-to-serve en houdt de dekkingsbijdrage; de klant laten gaan of een botte prijsverhoging riskeert die kwijt te raken.",
+          why: "De kosten komen van de kleine partijen en de spoed, dus dat patroon pak je aan: dan daalt de cost-to-serve en blijft de dekkingsbijdrage. Niet meer leveren is goed als de klant niets wil veranderen en er ook dan geld op hem verloren gaat. Een botte prijsverhoging kan hem zomaar kosten.",
         },
         {
           q: "Koppel elke cost-to-serve-oorzaak aan de verandering die erbij past.",

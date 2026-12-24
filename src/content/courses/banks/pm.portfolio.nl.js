@@ -133,7 +133,7 @@ export default {
       ],
       answer: 'Een nepversie van het systeem van de vervoerder bouwen die de afgesproken antwoorden geeft, en je eigen kant daar nu al tegen testen',
       close: 'De hele testfase verplaatsen naar nadat de omgeving van de vervoerder in het derde kwartaal open is, en de livegang daarop aanpassen',
-      why: 'Een nepversie (teststub) ontkoppelt de twee kanten: de jouwe wordt nu getest en de echte koppeling wordt gecontroleerd zodra de omgeving van de vervoerder open is. De testfase verplaatsen koopt zekerheid ten koste van de datum. Testen op een live systeem brengt echte boekingen in gevaar, en handmatig invoeren haalt de zin van de koppeling weg.',
+      why: 'Met een nepversie test je jouw kant nu al, en blijft de livegang staan. De echte koppeling controleer je zodra de testomgeving open is. Alles verplaatsen geeft meer zekerheid, maar kost je de datum; dat is goed als die datum niet vastligt. Testen op het live systeem brengt echte boekingen in gevaar.',
     },
     {
       id: 'b9',

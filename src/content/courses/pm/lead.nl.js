@@ -191,7 +191,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Een ploegleider die niet aan jou rapporteert vindt je meting overbodig. Wat is de beste manier om zijn commitment te krijgen?',
           options: [
             'Zijn eigen storingen in je meting laten zien en hem vragen mee te kijken',
@@ -200,7 +199,6 @@ export default {
             'Hem uitgebreid prijzen om zijn werk en het onderwerp daarna een tijd laten rusten',
           ],
           answer: 'Zijn eigen storingen in je meting laten zien en hem vragen mee te kijken',
-          close: 'De sponsor vragen om de meting verplicht te stellen voor de hele ploeg, zodat niemand eronderuit kan',
           why: 'Zijn eigen cijfers en zijn eigen vraag geven commitment. Via de sponsor krijg je hooguit meegaandheid en leen je gezag dat opraakt.',
         },
       ],
@@ -450,7 +448,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Een onderhoudsmonteur twijfelt of hij de nieuwe storingskaart wil gebruiken. Wat is de beste manier om hem eerlijk te overtuigen?',
           options: [
             'Hem laten praten met een monteur van een andere lijn die de kaart al gebruikt',
@@ -459,7 +456,6 @@ export default {
             'Hem het ene compliment na het andere geven tot hij uiteindelijk ja zegt op de kaart',
           ],
           answer: 'Hem laten praten met een monteur van een andere lijn die de kaart al gebruikt',
-          close: 'Hem laten horen dat de directeur wil dat monteurs de kaart gebruiken',
           why: 'Een vakgenoot die het echt gebruikt is waar en na te vragen. Het gezag van de directeur geeft meegaandheid, schaarste zonder grond en complimenten om een ja zijn manipulatie.',
         },
       ],
@@ -711,7 +707,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Je wilt dat een planner een voorstel in het groepsoverleg steunt, maar die twijfelt nog. Wat is de beste voorbereiding?',
           options: [
             'Vooraf onder vier ogen vragen wat ja zeggen oplevert en je voorstel daarop afstemmen',
@@ -720,7 +715,6 @@ export default {
             'Het voorstel vooraf per mail rondsturen met een vraag om eventuele tegenwerpingen',
           ],
           answer: 'Vooraf onder vier ogen vragen wat ja zeggen oplevert en je voorstel daarop afstemmen',
-          close: 'De sponsor vragen het voorstel in het overleg te steunen, zodat de planner de steun ziet',
           why: 'Alleen kan de planner twijfels uiten en meedenken, in de groep gaat de planner zich verdedigen. Gezag van de sponsor geeft hooguit meegaandheid en leent krediet.',
         },
       ],
@@ -957,7 +951,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Je sponsor zegt voor de derde keer een afspraak af en laat de stuurgroep door een plaatsvervanger doen. Wat is de beste volgende stap?',
           options: [
             'Vragen of dit project nog in zijn top drie staat en dan nieuwe afspraken maken',
@@ -966,7 +959,6 @@ export default {
             'De plaatsvervanger vragen de rol van sponsor over te nemen in het project',
           ],
           answer: 'Vragen of dit project nog in zijn top drie staat en dan nieuwe afspraken maken',
-          close: 'De sponsor meteen vervangen door een tweede senior steunpilaar',
           why: 'Eerst weten of de aandacht echt weg is, en dan afspraken maken. Een tweede steunpilaar is goed als aanvulling, maar de sponsor meteen vervangen slaat die vraag over en raakt de relatie die je nog nodig hebt.',
         },
       ],
@@ -1219,7 +1211,7 @@ export default {
           ],
           answer: 'Wat moet ik de volgende sessie anders doen?',
           close: 'Wat ging er volgens jou goed en wat minder goed?',
-          why: 'Een tip voor de volgende keer is concreet en veilig te geven. Naar een oordeel vragen of naar goed en slecht nodigt uit tot beleefd antwoorden.',
+          why: 'Eerlijk zijn over een ander is lastig. Een tip voor de volgende keer hoeft geen oordeel te zijn, dus die krijg je makkelijker, en je kunt er meteen iets mee. Vragen wat goed en minder goed ging, past bij iemand die je goed kent en vrijuit praat; anders krijg je vaak een beleefd antwoord.',
         },
       ],
       situation: {
@@ -1473,7 +1465,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Een collega levert een rapport met een duidelijke rekenfout op de samenvattingspagina. Wat is de beste manier om het te zeggen?',
           options: [
             'Je belangstelling noemen, de fout concreet aanwijzen en vragen wat zou helpen',
@@ -1482,7 +1473,6 @@ export default {
             'De fout concreet aanwijzen, maar zonder te zeggen dat je het goed met de collega voorhebt',
           ],
           answer: 'Je belangstelling noemen, de fout concreet aanwijzen en vragen wat zou helpen',
-          close: 'De fout concreet aanwijzen, maar zonder te zeggen dat je het goed met de collega voorhebt',
           why: 'Betrokkenheid en een concrete aanwijzing samen zijn Radical Candor. Alleen de fout noemen mist de betrokkenheid, zwijgen mist de uitdaging, en “slordig” is een etiket.',
         },
       ],
@@ -1724,7 +1714,7 @@ export default {
           ],
           answer: '“Je klinkt gefrustreerd. Wat speelt er?”',
           close: '“Ik snap dat het druk is, maar ik heb de data echt nodig.”',
-          why: 'Een zichtbare emotie benoem je, zodat de ander zich gehoord voelt. Meteen je eigen punt maken laat de frustratie liggen, en doen alsof je niets hoorde ook.',
+          why: 'De zucht zegt dat er iets speelt, en je weet nog niet wat. Benoem je dat, dan voelt de planner zich gehoord en hoor je de reden. Begrip tonen en je vraag herhalen is goed als je al weet dat het alleen drukte is; nu vul je het zelf in en blijft de rest liggen.',
         },
       ],
       situation: {
@@ -1965,7 +1955,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Na een beoordelingsgesprek wil je weten wat je concreet kunt verbeteren. Wat is de beste volgende stap?',
           options: [
             'Op een andere dag om het coachingsdeel vragen: wat zou je volgende keer anders doen?',
@@ -1974,7 +1963,6 @@ export default {
             'Wachten tot de volgende beoordeling en dan kijken of het vanzelf beter is gegaan',
           ],
           answer: 'Op een andere dag om het coachingsdeel vragen: wat zou je volgende keer anders doen?',
-          close: 'Direct vragen of het cijfer omhoog kan als je de punten oppakt',
           why: 'Een beoordeling overstemt de coaching, dus vraag op een andere dag om de tips. Het cijfer bespreken of afwachten laat je vraag onbeantwoord.',
         },
       ],
@@ -2223,7 +2211,7 @@ export default {
           ],
           answer: '“Dat klinkt frustrerend: je mensen hebben het al druk.”',
           close: '“Wat zou het werkbaar maken voor je mensen?”',
-          why: 'Eerst het gevoel teruggeven laat de boosheid zakken, zodat een vraag daarna wordt gehoord. Een vraag zonder reflectie kan als weerwoord klinken, en uitleg of verdediging sluit de ander af.',
+          why: 'Hij is boos, en een boos iemand hoort een vraag al snel als weerwoord. Geef daarom eerst het gevoel terug. Vragen wat het werkbaar zou maken is een heel goede vraag, en de beste zodra de boosheid gezakt is. Uitleg of verdediging sluit hem af.',
         },
       ],
       situation: {
@@ -2491,7 +2479,7 @@ export default {
           ],
           answer: 'Terugvragen wat de teamleider verwachtte, wat er gebeurde en wat het leerde',
           close: 'Meteen doorgaan en vragen welk obstakel de teamleider nu aanpakt',
-          why: 'Het verschil tussen verwachting en uitkomst is de les. Direct een nieuw obstakel kiezen slaat die over, en een voorstel of oordeel van de coach neemt het denken over.',
+          why: 'De teamleider zegt dat de stap niets opleverde. Maar het verschil tussen wat hij verwachtte en wat er gebeurde ís de les, en die is nog niet besproken. Vragen naar het volgende obstakel is de goede vraag zodra die les op tafel ligt. Zelf een stap voorstellen neemt het denken over.',
         },
       ],
       situation: {
@@ -2754,7 +2742,7 @@ export default {
           ],
           answer: '“Wat zouden we zien als dat beter was?”',
           close: '“Welk obstakel is volgens jou het grootste?”',
-          why: 'Een obstakel moet iets waarneembaars zijn om te kunnen testen. Een voorstel is een antwoord vermomd als vraag, en het grootste kiezen hoeft niet het goede obstakel op te leveren.',
+          why: '“Meer motivatie” kun je niet zien of meten, dus ook niet testen. De vraag wat je dan zou zien, maakt er iets waarneembaars van. Vragen welk obstakel het grootste is, is goed als de obstakels op het bord al concreet zijn. Een beloning voorstellen is een antwoord vermomd als vraag.',
         },
       ],
       situation: {
@@ -3012,7 +3000,7 @@ export default {
           ],
           answer: 'Steunen: samen nadenken en het besluit bij de planner laten',
           close: 'Coachen: eerst uitleggen waarom, dan vragen stellen',
-          why: 'De kunde is er, alleen het zelfvertrouwen wankelt, dus helpen besluiten past. Instrueren vertelt wat de planner al weet, en delegeren laat de twijfel zonder steun.',
+          why: 'De planner kan het werk, alleen het zelfvertrouwen wankelt. Samen nadenken en het besluit bij hem laten, geeft dat terug. Coachen met uitleg is de beste stijl als iemand ook de kunde nog mist; hier vertel je wat hij al weet. Delegeren laat hem met de twijfel alleen.',
         },
       ],
       situation: {
@@ -3265,7 +3253,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Een senior zegt in het overleg dat je voorstel te vroeg komt, en jij vindt van niet. Wat is de beste reactie?',
           options: [
             'Het punt erkennen, zeggen wat de data laat zien en vragen hoe de senior ernaar kijkt',
@@ -3274,7 +3261,6 @@ export default {
             'Vragen of een collega met meer ervaring de rest wil presenteren',
           ],
           answer: 'Het punt erkennen, zeggen wat de data laat zien en vragen hoe de senior ernaar kijkt',
-          close: 'De data nog eens uitgebreid toelichten tot de senior overtuigd is',
           why: 'Erkennen en vragen houdt het gesprek rustig en laat jouw feiten staan. Alleen herhalen voelt als tegenspreken, en inbinden of doorschuiven geeft je positie weg.',
         },
       ],
@@ -3525,7 +3511,7 @@ export default {
           ],
           answer: 'De botsing openlijk bespreken en bij het werk houden',
           close: 'De botsing onder vier ogen laten oplossen, buiten het overleg',
-          why: 'Een botsing over doelen en rollen hoort bij het werk van het team, dus hij moet zichtbaar worden. Buiten het overleg, schrappen of het aan de sponsor overlaten laat hem ondergronds doorgaan.',
+          why: 'De botsing gaat over wie wat besluit, en dat raakt het hele team. Bespreek je het openlijk, dan weet iedereen daarna waar hij aan toe is. Onder vier ogen is de beste weg als het iets persoonlijks tussen die twee is. Het onderwerp schrappen laat de botsing ondergronds doorgaan.',
         },
       ],
       situation: {
@@ -3806,7 +3792,7 @@ export default {
           ],
           answer: 'Samenvatten met eigenaar en datum, en de operators bij naam vragen of ze ermee kunnen leven',
           close: 'Het besluit samenvatten met eigenaar en datum en vragen of er nog bezwaren zijn',
-          why: 'Stilte is geen ja, dus je vraagt de stille mensen bij naam. Een algemene vraag naar bezwaren laat de stilte staan, en stilte opvatten als ja of alleen mailen laat twijfel onzichtbaar.',
+          why: 'De operators hebben niets gezegd, en stilte is geen ja. Vraag je ze bij naam, dan krijg je een antwoord. Een algemene vraag naar bezwaren is genoeg in een groep waar iedereen al heeft meegepraat; hier blijft het waarschijnlijk weer stil.',
         },
       ],
       situation: {
@@ -4057,7 +4043,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Een nieuwe medewerker meldt in het overleg een fout van zichzelf. Wat is de beste reactie van de teamleider?',
           options: [
             '“Dank dat je dit meldt. Wat zag je?” en daarna samen kijken wat er te verbeteren valt',
@@ -4066,7 +4051,6 @@ export default {
             'De medewerker doorverwijzen naar de personeelsafdeling, zodat die het afhandelt',
           ],
           answer: '“Dank dat je dit meldt. Wat zag je?” en daarna samen kijken wat er te verbeteren valt',
-          close: 'Eerst zeggen dat het niet erg is en dan de fout met de medewerker bespreken',
           why: 'Bedanken en vragen maakt melden de moeite waard en levert informatie op. Het bagatelliseren geeft geen informatie, en straffen of doorgeven leert het team te zwijgen.',
         },
       ],

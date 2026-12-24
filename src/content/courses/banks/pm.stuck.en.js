@@ -21,7 +21,7 @@ export default {
       options: ['Have the team test the scanners in one aisle and see whether picking errors fall', 'Ask the team to write out the next three steps in more detail, so everybody sees them', 'Put the two goal sentences side by side and ask the sponsor to choose between them', 'Talk to the scanner supplier’s contact to check that they are behind the project'],
       answer: 'Put the two goal sentences side by side and ask the sponsor to choose between them',
       close: 'Have the team test the scanners in one aisle and see whether picking errors fall',
-      why: 'The first of the four questions already gets a “no”: sponsor and team do not write the same goal, so start there. A small test of the scanners can follow once the goal is chosen, but it would answer a question nobody has settled. The steps are clear and nobody is withholding support, so the other two moves fix what is not broken.',
+      why: 'The first of the four questions already gets a “no”: sponsor and team do not write the same goal, so start there. A small test of the scanners can follow once the goal is chosen, but it would answer a question nobody has settled. The other two moves fix what is not broken.',
     },
     {
       id: 'b3',
@@ -228,7 +228,7 @@ export default {
       options: ['Whether he is afraid that the project will make his warehouse look bad in last quarter’s figures', 'Whether he has the hours: how booked his two pickers already are with their normal work', 'Whether the sponsor can instruct him, so that you know what escalating would take', 'Whether he has understood the goal, by explaining it to him once more with the numbers and the plan'],
       answer: 'Whether he has the hours: how booked his two pickers already are with their normal work',
       close: 'Whether he is afraid that the project will make his warehouse look bad in last quarter’s figures',
-      why: 'Before you look for fear, a misunderstanding or a push from above, rule out plain capacity: a head who keeps checking the roster may simply have no free hours. Fear and unclear goals can come next, and escalating comes last.',
+      why: 'He keeps saying himself that he has to check the roster. So first see whether his pickers have any hours to spare; that is quick to find out and blames him for nothing. Fear of poor figures is the best next explanation if the roster turns out to have room. Escalating comes last.',
     },
     {
       id: 'b23',

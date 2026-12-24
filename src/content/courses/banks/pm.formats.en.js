@@ -178,7 +178,7 @@ export default {
       options: ['Two sessions of nine people in one room, on two different days', 'One brown paper session with the eighteen around one wall', 'One online session of three hours with the eighteen', 'Three local sessions of six, then one online session to compare'],
       answer: 'Three local sessions of six, then one online session to compare',
       close: 'Two sessions of nine people in one room, on two different days',
-      why: 'Six to twelve people work around one wall, so you hold local sessions of six. Travel between the sites is long and a remote block lasts at most 90 minutes, so the sites meet online only to lay the maps side by side. Two sessions of nine in one room would win if the sites were close and nobody had to travel two hours.',
+      why: 'Six to twelve people work around one wall, so you hold local sessions of six. Travel between the sites is long and a remote block lasts at most 90 minutes, so the sites meet online only to lay the maps side by side. Two sessions of nine in one room would win if the sites were close.',
     },
     {
       id: 'b17',
@@ -225,7 +225,7 @@ export default {
       options: ['Ask what is still open; if everything is fixed, call it a presentation', 'Run it as asked, but say in the invitation that the chart is fixed', 'Run it as asked, because the feeling of being involved is what counts here', 'Turn down the workshop and leave it to another facilitator'],
       answer: 'Ask what is still open; if everything is fixed, call it a presentation',
       close: 'Run it as asked, but say in the invitation that the chart is fixed',
-      why: 'Contract the outcome first: what is fixed, what is open and who decides. If everything is fixed, it is not a workshop but a presentation, and you call it that. A workshop label with a warning in the invitation still invites people to something that is none. That warning is the runner-up: it wins when the sponsor cannot change anything any more and you still want to tell the employees honestly.',
+      why: 'The chart is already fixed, so first ask what is still open. If that is nothing, it is not a workshop but a presentation, and you call it that. With a warning in the invitation it is still called a workshop. That fits when the sponsor cannot change anything any more and you still want to tell the employees honestly.',
     },
     {
       id: 'b21',

@@ -381,7 +381,7 @@ export default {
       options: ["De smelttemperatuur op 230 °C zetten en de operators leren een afwijking te corrigeren zodra ze die op het scherm zien","Zoeken wat het proces kwetsbaar maakt, zoals ontluchting, koeling of het materiaal, en eerst het venster verbreden","De smelttemperatuur verhogen naar 245 °C, waar matrijs A ook goed werkt","Het smalle venster op de instelkaart zetten en het daarbij laten, want de ploegleiders kennen het al"],
       answer: "Zoeken wat het proces kwetsbaar maakt, zoals ontluchting, koeling of het materiaal, en eerst het venster verbreden",
       close: "De smelttemperatuur op 230 °C zetten en de operators leren een afwijking te corrigeren zodra ze die op het scherm zien",
-      why: "Een smal venster betekent dat kleine schommelingen in materiaal, halltemperatuur of slijtage al afkeur geven. In het midden zitten helpt een beetje, maar voortdurend in de gaten houden is een symptoom: iets stroomopwaarts, zoals ontluchting, koeling of het materiaal, maakt het proces kwetsbaar. Het venster verbreden is de blijvende oplossing. Naar de bovenkant van het bereik van matrijs A gaan geldt niet voor matrijs B.",
+      why: "Een venster van 4 °C betekent dat een kleine schommeling in materiaal, halltemperatuur of slijtage al afkeur geeft. Iets maakt het proces kwetsbaar, zoals ontluchting, koeling of het materiaal, en dat neem je weg. In het midden zitten en snel bijstellen is goed zolang je nog zoekt, maar maakt het venster niet breder.",
     },
     {
       id: "b36",
@@ -447,7 +447,7 @@ export default {
       options: ["De bespaarde kunststof en cyclustijd over 800.000 stuks afwegen tegen de extra 15.000 euro","Het heetkanaal kiezen: het haalt 30 procent aanspuitafval weg, dus het past duidelijk beter bij dit product","De prijzen van de twee matrijzen vergelijken: het kanaalafval kan worden gemalen, dus het kost niets extra om het te houden","Het koudkanaal kiezen: de goedkopere matrijs is het kleinere risico"],
       answer: "De bespaarde kunststof en cyclustijd over 800.000 stuks afwegen tegen de extra 15.000 euro",
       close: "Het heetkanaal kiezen: het haalt 30 procent aanspuitafval weg, dus het past duidelijk beter bij dit product",
-      why: "Een heetkanaal bespaart aanspuitmateriaal en vaak cyclustijd, maar de matrijs kost meer en heeft verwarmingszones en een verdeelblok die kunnen falen. Bij een dure kunststof en 800.000 stuks kan de besparing groot zijn, maar de som beslist. Maalgoed is niet gratis: klanten beperken het, en het verzwakt de kunststof.",
+      why: "De kunststof is duur en het zijn 800.000 stuks, dus het heetkanaal kan veel besparen. Maar het kost 15.000 euro meer en heeft onderdelen die kunnen falen, dus de som beslist. Meteen het heetkanaal kiezen is goed als die som al gemaakt is en gunstig uitvalt. Maalgoed is niet gratis: klanten beperken het, en het verzwakt de kunststof.",
     },
     {
       id: "b42",

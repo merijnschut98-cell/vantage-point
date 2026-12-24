@@ -681,7 +681,7 @@ export default {
           ],
           answer: 'A meeting in the room, where you see tone and reactions directly',
           close: 'A hybrid meeting where everyone sits at home on a screen of their own',
-          why: 'For a conflict you prefer the room: you see tone and reaction. A screen is enough for coordination, and asynchronous works for information and simple choices, not for a conflict.',
+          why: 'The conversation is already heated, so tone and faces count. In the room you see at once when someone shuts down and you can step in; on a screen you easily miss that. A meeting on screen is the best choice when the two cannot get together. Writing works for information and simple choices, not for a conflict.',
         },
         {
           q: 'Match each meeting with what it does in the system.',

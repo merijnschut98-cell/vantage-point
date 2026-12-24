@@ -48,7 +48,7 @@ export default {
       options: ['Eerst kort de aanpak van je bedrijf presenteren, zodat hij meteen ziet wat je voor hem kunt doen', 'Beginnen met een lijst vragen en zeggen dat je ze een voor een in een vaste volgorde stelt', 'Zeggen dat je vooral wilt luisteren en eindigen met een concrete volgende stap, en vragen of dat goed is', 'Zeggen dat je er bent om te luisteren en de opbouw van het uur openlaten, zodat het gesprek vrij blijft'],
       answer: 'Zeggen dat je vooral wilt luisteren en eindigen met een concrete volgende stap, en vragen of dat goed is',
       close: 'Zeggen dat je er bent om te luisteren en de opbouw van het uur openlaten, zodat het gesprek vrij blijft',
-      why: 'Vertel de opbouw aan het begin: je wilt vooral luisteren en eindigen met een concrete volgende stap, is dat goed? Dan weet de klant wat er komt en dat jij niets komt verkopen, en dat geeft rust. De opbouw openlaten laat ook zien dat je gaat luisteren, maar hij weet dan niet dat er een volgende stap komt. Een praatje maakt er een verkoopgesprek van en een vaste lijst vragen een verhoor.',
+      why: 'Hij verwacht een verkooppraatje. Zeg je meteen dat je wilt luisteren én hoe het uur eindigt, dan weet hij dat er niets verkocht wordt en dat er wel iets uit komt. De opbouw openlaten is goed bij iemand die je al kent; nu blijft hij wachten op het praatje. Een vaste lijst vragen voelt als een verhoor.',
     },
     {
       id: 'b5',
@@ -478,7 +478,7 @@ export default {
       options: ['“Wat gaan jullie met de uitkomst doen?”', '“Welk besluit helpt dit je nemen?”', '“Wie krijgt het rapport als eerste te zien?”', '“Is er een reorganisatie gepland?”'],
       answer: '“Welk besluit helpt dit je nemen?”',
       close: '“Wat gaan jullie met de uitkomst doen?”',
-      why: '“Welk besluit helpt dit je nemen?” is direct en vriendelijk en nodigt uit tot een eerlijk antwoord. “Wat gaan jullie met de uitkomst doen” is ook goed en wint als je de vraag zachter wilt openen; vragen of er een reorganisatie komt of wie het rapport als eerste ziet, beschuldigt of verraadt je vermoeden.',
+      why: 'Bij een besluit moet hij iets concreets noemen, en daar komt een reorganisatie vanzelf boven. “Wat gaan jullie met de uitkomst doen” is ook goed, maar laat ruimte voor “eerst eens lezen”; die wint als je hem nog nauwelijks kent en zachter wilt beginnen. Rechtstreeks naar een reorganisatie vragen verraadt je vermoeden.',
     },
     {
       id: 'b41',
@@ -521,7 +521,7 @@ export default {
       options: ['“Verwacht 3 jaar, op de grens; bij 25% lagere baten 4 jaar. Eerst één machine ombouwen en drie maanden meten.”', '“Zeker 3 jaar: de productiemanager kent de baten van zijn afdeling het best en heeft het eerder gedaan.”', '“Een bandbreedte van laag, verwacht en hoog; de controller rekent de netto contante waarde uit en dan besluiten we.”', '“Iets optimistischer geschat zit het ruim onder de grens van 3 jaar, dus we kunnen beginnen.”'],
       answer: '“Verwacht 3 jaar, op de grens; bij 25% lagere baten 4 jaar. Eerst één machine ombouwen en drie maanden meten.”',
       close: '“Een bandbreedte van laag, verwacht en hoog; de controller rekent de netto contante waarde uit en dan besluiten we.”',
-      why: '“Verwacht 3 jaar, op de grens” is eerlijk over de grens, noemt wat er gebeurt bij tegenvallende baten en maakt van een onzekere ja een kleine, slimme stap. De bandbreedte met NPV is ook goed en wint als de directeur al akkoord is met de aanpak en alleen de berekening wil zien; hier mist ze de stap die het risico verkleint.',
+      why: '“Verwacht 3 jaar, op de grens” is eerlijk over de grens, noemt wat er gebeurt bij tegenvallende baten en maakt van een onzekere ja een kleine, slimme stap. De bandbreedte met NPV wint als de directeur al akkoord is met de aanpak en alleen de berekening wil zien; hier mist ze de stap die het risico verkleint.',
     },
   ],
 };

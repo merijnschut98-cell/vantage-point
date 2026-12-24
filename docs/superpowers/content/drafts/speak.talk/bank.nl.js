@@ -24,7 +24,7 @@ export default {
       options: ["“Je zou geholpen zijn met een grotere doos, voor twaalf stuks. Klopt dat?”","“De kokers zijn mooi, maar jij loopt je nu suf naar de dozen. Klopt dat?”","“De kokers sluiten goed en er passen er nu acht in een doos. Klopt dat?”","“Je bent niet zo blij met de nieuwe kokers, als ik je goed hoor. Klopt dat?”"],
       answer: "“De kokers zijn mooi, maar jij loopt je nu suf naar de dozen. Klopt dat?”",
       close: "“De kokers sluiten goed en er passen er nu acht in een doos. Klopt dat?”",
-      why: "Haar punt is het lopen, en dat hoort ze hier terug. De zin over acht in een doos klopt ook, maar houdt op vóór haar “dus”. Een grotere doos is een aardig idee, en het is van jou: misschien wil zij de stapel gewoon dichterbij.",
+      why: "Haar punt is het lopen, en dat hoort ze hier terug. De zin over acht in een doos klopt ook, en past als je alleen de aantallen wilt nalopen. Maar hij houdt op vóór haar “dus”. Een grotere doos is een aardig idee, en het is van jou: misschien wil zij de stapel gewoon dichterbij.",
       hint: "Welk stuk van haar verhaal kan er niet uit?",
     },
     {
@@ -182,7 +182,7 @@ export default {
       options: ["“Wat fijn! Zonder jou hadden we echt een probleem.”","“Fijn. Zou je eigenlijk liever in het veld staan?”","“Fijn! Dan hoef ik voorlopig niemand te zoeken.”","“Fijn. Voorlopig, zei je net. Waar hangt het van af?”"],
       answer: "“Fijn. Voorlopig, zei je net. Waar hangt het van af?”",
       close: "“Fijn. Zou je eigenlijk liever in het veld staan?”",
-      why: "Achter “voorlopig” zit iets, en nu mag zij vertellen wat. Vragen of ze liever in het veld staat is ook belangstellend, maar je vult het al in: misschien gaat ze verhuizen. Het compliment is gemeend, en maakt het juist lastiger om te zeggen dat ze twijfelt.",
+      why: "Achter “voorlopig” zit iets, en nu mag zij vertellen wat. Vragen of ze liever in het veld staat past als ze daar zelf ooit over begon. Hier vul je het al in: misschien gaat ze verhuizen. Het compliment is gemeend, en maakt het juist lastiger om te zeggen dat ze twijfelt.",
       hint: "Welk woord had ze ook weg kunnen laten?",
     },
     {
@@ -243,7 +243,7 @@ export default {
       options: ["“U bent dus voor. Wie moet er nog ja zeggen?”","“Wat goed! Dan vertel ik het team dat het mag.”","“Oké. En wanneer weet u het dan wel zeker?”","“Dat klinkt alsof u weinig van de cursus verwacht.”"],
       answer: "“U bent dus voor. Wie moet er nog ja zeggen?”",
       close: "“Oké. En wanneer weet u het dan wel zeker?”",
-      why: "Ze gaf een half antwoord: van haar mag het. Dat zeg je hardop, en je vraagt naar het stuk dat mist. “Wat goed!” is hartelijk, en over een week trek je het misschien in. Naar het moment vragen is netjes, maar op wie je wacht, blijft dan een raadsel.",
+      why: "Ze gaf een half antwoord: van haar mag het. Dat zeg je hardop, en je vraagt naar het stuk dat mist. Naar het moment vragen is netjes, en het beste als zij als enige beslist. Hier blijft dan een raadsel op wie je wacht. “Wat goed!” trek je over een week misschien weer in.",
       hint: "Wat geeft haar zin je, en wat houdt hij open?",
     },
     {
@@ -268,7 +268,7 @@ export default {
       options: ["Laat hem vandaag met rust, want hij heeft duidelijk geen zin","Vertel zelf ook iets kleins, dan heeft hij iets om op te reageren","Stel een open vraag, dan is hij niet met één woord klaar","Vraag naar iets leuks, zoals zijn weekend, dan komt hij wel los"],
       answer: "Vertel zelf ook iets kleins, dan heeft hij iets om op te reageren",
       close: "Stel een open vraag, dan is hij niet met één woord klaar",
-      why: "Hij gaf drie keer antwoord en weet van Imke nog niets. Met “Ik kwam ook op de fiets, tegen de wind in” kan hij iets terugzeggen. Een open vraag helpt ook, maar het blijft vraag vier van een intake. Kort antwoorden is geen teken dat hij geen zin heeft.",
+      why: "Hij gaf drie keer antwoord en weet van Imke nog niets. Met “Ik kwam ook op de fiets, tegen de wind in” kan hij iets terugzeggen. Een open vraag past aan het begin van een gesprek; hier is het vraag vier van een intake. Kort antwoorden is geen teken dat hij geen zin heeft.",
       hint: "Tel wat de een nu van de ander weet, en andersom.",
     },
     {

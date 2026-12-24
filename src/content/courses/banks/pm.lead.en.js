@@ -72,7 +72,7 @@ export default {
       options: ['Offer her a mention in the final report in exchange for the list, plus thanks in the steering group', 'First show which suppliers cause her backlogs, and then ask her for the list', 'Say that the director wants to see the list, so she does not have to worry about her backlogs', 'Ask her what would make the list worth it for her, and shape your help to that'],
       answer: 'First show which suppliers cause her backlogs, and then ask her for the list',
       close: 'Ask her what would make the list worth it for her, and shape your help to that',
-      why: 'You already know her interest: backlogs. Tying your request to her own problem and giving something useful first is trading in currency she values. Asking what it would do for her is also good and wins when you do not know her interest. Borrowing the director’s authority wears down, and a mention is no currency for someone measured on lead time.',
+      why: 'You already know her interest: backlogs. Tying your request to her own problem and giving something useful first is trading in currency she values. Asking what it would do for her wins when you do not know her interest. Borrowing the director’s authority wears down, and a mention is no currency for someone measured on lead time.',
     },
     {
       id: 'b8',
@@ -94,7 +94,7 @@ export default {
       options: ['Go through the figures with them once more, so that they see the pilot is sound', 'Ask their boss to overrule the no, so that the pilot can start on schedule anyway', 'Give their team the audit step in the pilot, with their name under the result', 'Make the coalition behind the pilot visible, so that saying no costs them more'],
       answer: 'Give their team the audit step in the pilot, with their name under the result',
       close: 'Make the coalition behind the pilot visible, so that saying no costs them more',
-      why: 'Their no is about status and an old injury, not about the pilot, so more figures answer a question they did not ask. The first network move is to find their interest and change the plan so that they gain instead of lose: here, ownership and credit for their team. Making the coalition visible can help but is the second move. Going to their boss usually backfires.',
+      why: 'His no is about an old hurt: someone else got the credit. Ownership and his team’s name on the result fix exactly that. Showing the coalition is a good second move, if he still says no after that. More figures answer a question he did not ask, and bringing in his boss usually backfires.',
     },
     {
       id: 'b10',

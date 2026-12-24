@@ -141,7 +141,7 @@ export default {
       options: ["Maak de dagelijkse steekproef groter tot de grenzen van de p-kaart iets gaan laten zien","Stap over op een c-kaart, die sneller reageert op zeldzame gebeurtenissen","Meet de diameter als getal en zet dat uit, bijvoorbeeld op een X-gemiddelde en R-kaart","Teken de specgrenzen op de p-kaart zodat het team de marge ziet"],
       answer: "Meet de diameter als getal en zet dat uit, bijvoorbeeld op een X-gemiddelde en R-kaart",
       close: "Maak de dagelijkse steekproef groter tot de grenzen van de p-kaart iets gaan laten zien",
-      why: "Een goed-fout-telling bij een lage afkeur geeft per onderdeel bijna geen informatie, dus de kaart reageert laat. De diameter als getal toont verloop ruim voordat een pen afvalt. Een grotere steekproef helpt een beetje maar blijft traag, en een c-kaart is voor defecten per eenheid, niet voor afgekeurde pennen.",
+      why: "Goed of fout zegt bij twee afgekeurde pennen op 300 bijna niets. De diameter is hier gewoon te meten, en als getal laat hij verloop zien ruim voordat een pen afvalt. Een grotere steekproef is de beste zet bij iets wat je alleen kunt goed- of afkeuren, maar reageert trager. Een c-kaart telt defecten per eenheid.",
     },
     {
       id: "b14",

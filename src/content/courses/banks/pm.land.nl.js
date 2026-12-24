@@ -69,7 +69,7 @@ export default {
       options: ['Kees leidt voor station 2 en voor station 3 één operator extra op', 'De teamleider houdt de beste operator op station 5, zodat het gat meteen gedekt is', 'Kees leidt twee operators extra op voor station 4, zodat het op drie mensen op L komt', 'De procesengineer leidt twee operators op voor station 5, dat niemand in het team kan draaien'],
       answer: 'Kees leidt twee operators extra op voor station 4, zodat het op drie mensen op L komt',
       close: 'De procesengineer leidt twee operators op voor station 5, dat niemand in het team kan draaien',
-      why: 'Station 4 hangt aan één persoon en heeft een trainer op O klaarstaan: Kees. Station 5 is het grootste gat en wint als de cel niet kan draaien zonder de lekdichtheidstester en de engineer het kan overdragen, maar daar zegt de casus niets over. Station 2 en 3 zijn dun bezet maar minder urgent, en de beste operator op het lastigste station zetten leert niemand anders iets.',
+      why: 'Station 4 hangt aan één persoon en heeft een trainer op O klaarstaan: Kees. Station 5 is het grootste gat en wint als de cel niet kan draaien zonder de lekdichtheidstester en de engineer het kan overdragen, maar daar zegt de casus niets over. De beste operator op het lastigste station zetten leert niemand anders iets.',
     },
     {
       id: 'b7',
@@ -92,7 +92,7 @@ export default {
       options: ['Iedereen nu terug naar het blad en Yusuf zijn volgorde laten voorstellen via de gebruikelijke route', 'De ploegen hun eigen manier laten houden tot de volgende audit laat zien welke beter is', 'Yusufs drie weken meten, dan de eigenaar laten goedkeuren, het blad aanpassen en de ploegen trainen', 'De avondploeg Yusufs manier van hem laten leren en het blad laten zoals het is'],
       answer: 'Yusufs drie weken meten, dan de eigenaar laten goedkeuren, het blad aanpassen en de ploegen trainen',
       close: 'Iedereen nu terug naar het blad en Yusuf zijn volgorde laten voorstellen via de gebruikelijke route',
-      why: 'Een standaard is de beste bekende methode van vandaag, geen wet, en Yusuf heeft zijn manier al drie weken uitgeprobeerd. Na het meten keurt de eigenaar goed, wordt het blad aangepast en worden de ploegen getraind, zodat er één versie overblijft. Terug naar het blad is verdedigbaar en wint als de wijziging kwaliteit raakt, wat via engineering gaat, maar dan stop je een winst van 4 minuten.',
+      why: 'Een standaard is geen wet, en Yusuf heeft zijn manier al drie weken uitgeprobeerd. Na het meten keurt de eigenaar goed, wordt het blad aangepast en worden de ploegen getraind, zodat er één versie overblijft. Terug naar het blad wint als de wijziging kwaliteit raakt, wat via engineering gaat, maar dan stop je een winst van 4 minuten.',
     },
     {
       id: 'b9',
@@ -196,7 +196,7 @@ export default {
       options: ['Eerst de teamleiders met kernboodschappen bijpraten; zij vertellen het dan hun teams', 'Volgende week één town hall voor de drie groepen tegelijk houden, in plaats van een mail', 'Met de aankondiging wachten tot de check helemaal is uitgewerkt en getest', 'De mail vrijdag zoals gepland sturen, maar de vijf teamleiders er vooraf over bellen'],
       answer: 'Eerst de teamleiders met kernboodschappen bijpraten; zij vertellen het dan hun teams',
       close: 'De mail vrijdag zoals gepland sturen, maar de vijf teamleiders er vooraf over bellen',
-      why: 'Leidinggevenden horen het voor hun teams, zodat ze vragen kunnen beantwoorden in plaats van verrast te worden, en een plan per groep zegt wat er verandert, wanneer, waarom, wat er verwacht wordt en waar je terecht kunt. De mail met een belronde vooraf is verdedigbaar en wint als er weinig tijd is, maar dan krijgen de planners en uitvoeringsteamleiders een mail zonder kernboodschappen voor hun vragen.',
+      why: 'Leidinggevenden horen het voor hun teams, zodat ze vragen kunnen beantwoorden. Een plan per groep zegt wat er verandert, wanneer, waarom, wat er verwacht wordt en waar je terecht kunt. De mail met een belronde vooraf wint als er weinig tijd is, maar dan krijgen de teamleiders een mail zonder kernboodschappen voor hun vragen.',
     },
     {
       id: 'b18',
@@ -422,7 +422,7 @@ export default {
       options: ['De evaluatie overslaan en het uur gebruiken om de uitrol in de volgende regio te starten', 'Toch een after-action review van een uur houden, met de lijn en de sponsor', 'Het team twintig leerpunten laten opschrijven en die naar de sponsor sturen', 'Een review van een kwartier bij het bord houden, geleid door de teamleider planning'],
       answer: 'Toch een after-action review van een uur houden, met de lijn en de sponsor',
       close: 'Een review van een kwartier bij het bord houden, geleid door de teamleider planning',
-      why: 'Hansei is kijken naar wat je beter had kunnen doen, ook na een succes, en dat doe je het best met de mensen die erbij waren, de lijn inbegrepen. Een korte review bij het bord met de lijn is verdedigbaar en wint als de sponsor en de anderen niet bij elkaar te krijgen zijn, maar dan hoort de sponsor het verschil tussen wat moest gebeuren en wat er gebeurde niet.',
+      why: 'Hansei is kijken naar wat beter kon, ook na een succes, met de mensen die erbij waren, de lijn inbegrepen. Een korte review bij het bord met de lijn wint als de sponsor en de anderen niet bij elkaar te krijgen zijn, maar dan hoort de sponsor het verschil tussen wat moest gebeuren en wat er gebeurde niet.',
     },
     {
       id: 'b38',

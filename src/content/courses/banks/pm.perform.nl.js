@@ -568,7 +568,7 @@ export default {
       ],
       answer: 'Het slagingspercentage steeg van 78% naar 91%, terwijl de resultaten van een onafhankelijke landelijke toets gelijk bleven',
       close: 'Het slagingspercentage steeg van 78% naar 91%, en docenten zeggen nu minder tijd te besteden aan onderwerpen die niet worden geëxamineerd',
-      why: 'De wet van Campbell zegt dat een cijfer dat voor belangrijke besluiten wordt gebruikt, wordt vervalst en het werk verstoort dat het volgt. Een slagingspercentage dat stijgt terwijl een onafhankelijke toets gelijk blijft, laat zien dat het cijfer bewoog zonder het leren. Opmerkingen van docenten wijzen dezelfde kant op maar zijn anekdotisch, en de andere twee waarnemingen tonen geen vervorming.',
+      why: 'De wet van Campbell voorspelt dat het cijfer beweegt zonder dat het echte resultaat meegaat. Daarvoor heb je een tweede meting nodig waar geen geld aan hangt, en de landelijke toets is dat. Wat docenten vertellen wijst dezelfde kant op, en is het beste bewijs als er geen onafhankelijke toets bestaat.',
     },
     {
       id: 'b29',

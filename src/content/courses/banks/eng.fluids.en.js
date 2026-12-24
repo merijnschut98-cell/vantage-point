@@ -376,7 +376,7 @@ export default {
       ],
       answer: 'Trim the impeller to fit the need: the power falls about as much as with a drive, at a fraction of the cost, and the demand does not vary',
       close: 'Fit a speed drive at the right speed: the same flow at about the same power, and it can follow any later change in demand',
-      why: 'In a friction-only circuit, trimming the impeller or slowing the pump by the same amount gives about the same power. The drive adds about 3% losses and costs about ten times as much; as the demand never changes, there is no part-load variation to pay for. If the demand varied through the year, the drive would win. Throttling burns the surplus in the valve, and trimming far below about 70% of the diameter costs efficiency and cannot give the flow either.'
+      why: 'In a friction-only circuit, trimming the impeller or slowing the pump by the same amount gives about the same power. The drive adds about 3% loss and costs about ten times as much. The demand never changes, so that does not pay back. If the demand varied all year, the drive would win. Throttling burns the surplus in the valve.'
     },
     {
       id: 'b20',

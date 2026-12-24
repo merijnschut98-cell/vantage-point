@@ -195,7 +195,7 @@ export default {
      ],
      "answer": "“Het hout is twee keer veranderd, en vrijdag bleef vrijdag. Klopt dat?”",
      "close": "“De klant koos eerst eiken, daarna teak en nu weer eiken. Klopt dat?”",
-     "why": "Het knelt tussen het wisselen en de vrijdag, en deze zin heeft allebei. De drie soorten hout op een rij klopt ook, maar daar mist de vrijdag. Dat hij het niet redt, heeft hij niet gezegd."
+     "why": "Het knelt tussen het wisselen en de vrijdag, en deze zin heeft allebei. De drie soorten hout op een rij klopt ook, en is de beste als je alleen de bestelling wilt nalopen. Maar daar mist de vrijdag, en daar eindigde hij mee. Dat hij het niet redt, heeft hij niet gezegd."
     }
    ],
    "practice": [
@@ -1854,7 +1854,7 @@ export default {
      ],
      "answer": "“Wanneer kan ik er bij u op terugkomen? Het team vraagt ernaar.”",
      "close": "“Ik begrijp het. Dan vraag ik het in het volgende overleg weer.”",
-     "why": "Je vraagt kleiner: een moment in plaats van het antwoord, en zij kiest het. “Dan vraag ik het weer” is netjes, maar misschien weet ze het dan nog steeds niet. Aandringen maakt haar alleen voorzichtiger."
+     "why": "Je vraagt kleiner: een moment in plaats van het antwoord, en zij kiest het. “Dan vraag ik het weer” is netjes, en genoeg als je weet dat het er dan ligt. Nu weet ze het dan misschien nog steeds niet. Aandringen maakt haar alleen voorzichtiger."
     },
     {
      "q": "Je vroeg de directeur of de extra monteur er in maart én in mei is. Antwoord: “Maart is geregeld.” Welke zin neemt dit mee en vraagt de rest?",
@@ -2096,7 +2096,7 @@ export default {
      "answer": "“Ik zette een kast in elkaar en hield vier schroeven over. Jij nog geklust?”",
      "close": "“Ik heb zaterdag een kast in elkaar gezet en ik hield vier schroeven over.”",
      "lintOk": "de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen",
-     "why": "De schroeven zijn iets om over te lachen, en de vraag geeft hem de beurt. Zonder vraag kan het ook goed gaan, maar dan moet hij zelf bedenken of hij mee mag doen."
+     "why": "De schroeven zijn iets om over te lachen, en de vraag geeft hem de beurt. Zonder vraag gaat het ook goed als jullie elkaar al kennen. Bij iemand van de klant moet hij dan zelf bedenken of hij mee mag doen."
     }
    ],
    "practice": [
@@ -2309,7 +2309,7 @@ export default {
      "answer": "Je zegt: “Om twee uur begint mijn overleg. Succes met klussen.”",
      "close": "Je zegt “Ik moet ervandoor, sorry” en loopt de gang in",
      "lintOk": "de woordlijst mist het verband; elke optie is een zin die een collega echt zou zeggen",
-     "why": "Ze hoort waarom je gaat en dat je luisterde. “Sorry, ervandoor” is eerlijk en beter dan te laat komen, maar dat je luisterde hoort ze er niet in. Achteruit knikken zegt hetzelfde, alleen vager."
+     "why": "Ze hoort waarom je gaat en dat je luisterde, en die drie minuten heb je. “Sorry, ervandoor” is eerlijk, en genoeg als je al te laat bent. Maar dat je luisterde hoort ze er niet in. Achteruit knikken zegt hetzelfde, alleen vager."
     },
     {
      "q": "Iemand vraagt: “Nog iets leuks gedaan?” Bij welke antwoorden krijgt de ander iets in handen om op door te gaan? Kies alle juiste antwoorden.",
@@ -2559,7 +2559,7 @@ export default {
      ],
      "answer": "Leuke mensen, en eerlijk gezegd een wat sombere kantine",
      "close": "Iets over de mensen; de kantine valt buiten je opdracht",
-     "why": "Het is jouw eigen indruk, dus die kun je op beide plekken geven. De kantine weglaten is netjes en mag, maar dan heb je twee verschillende antwoorden. En met “de operators vinden” leg je jouw woorden in hun mond."
+     "why": "Het is jouw eigen indruk, dus die kun je op beide plekken geven. De kantine weglaten is netjes, en prima als je er nog tegen niemand over begon. Hier zijn er dan twee verschillende antwoorden. En met “de operators vinden” leg je jouw woorden in hun mond."
     },
     {
      "q": "Een collega vloekt op de vloer mee en doet alsof hij fan is van de club van de ploeg. Hij houdt niet van voetbal. “Zo gaan ze praten,” zegt hij. Wat is het sterkste bezwaar?",

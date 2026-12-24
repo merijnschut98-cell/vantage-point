@@ -288,7 +288,7 @@ export default {
           options: ['De kleur in de stuurgroep zelf toelichten, daar kan iedereen meteen meedenken', 'De sponsor vandaag persoonlijk bellen, voor ze het in de zaal voor het eerst hoort', 'Het team vragen om vandaag nog een inhaalplan, zodat het oranje kan blijven', 'De kleur op rood zetten als eerste agendapunt, zodat er meteen over besloten wordt'],
           answer: 'De sponsor vandaag persoonlijk bellen, voor ze het in de zaal voor het eerst hoort',
           close: 'De kleur op rood zetten als eerste agendapunt, zodat er meteen over besloten wordt',
-          why: 'De geen-verrassingenregel: slecht nieuws hoort de sponsor vooraf en persoonlijk. Rood als eerste agendapunt is goed voor het besluit, maar zij hoort het dan nog steeds voor het eerst in de zaal; doe dat ná het gesprek.',
+          why: 'De sponsor heeft een stuk met oranje in huis. Hoort zij pas morgen in de zaal dat het rood is, dan is ze verrast waar iedereen bij zit. Bel haar dus vandaag. Rood als eerste agendapunt is daarna een goede stap, en de beste als je haar vandaag echt niet te pakken krijgt.',
         },
         {
           q: 'Je stuurgroep telt acht leden en het stuk kwam pas die ochtend, dus gaan de eerste 15 minuten op aan lezen. Hoeveel persoonsuren kost dat lezen?',

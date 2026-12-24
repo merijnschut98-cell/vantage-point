@@ -776,7 +776,7 @@ export default {
         "quote": "Update the business case before Improve starts."
       },
       "kind": "best",
-      "q": "Analyse is done and the tollgate is in two weeks. The team wants to start a pilot with a faster hand-off at once. What is the best next step?",
+      "q": "Analyse is done and the tollgate is in two weeks. The team wants to start a pilot with a faster hand-off at once. The sponsor does not know about it yet. What is the best next step?",
       "options": [
         "Update the business case with the pareto and the constraint, and start the pilot after the tollgate",
         "Start the pilot now, since it is cheap and reversible",
@@ -785,7 +785,7 @@ export default {
       ],
       "answer": "Update the business case with the pareto and the constraint, and start the pilot after the tollgate",
       "close": "Start the pilot now, since it is cheap and reversible",
-      "why": "Updating the case first lets the tollgate decide on the new facts. Starting the pilot now is the close alternative and wins if it really is cheap and reversible and the sponsor agrees; twelve ideas or waiting does not help."
+      "why": "The sponsor does not know about the pilot yet, and the tollgate is only two weeks away. If you update the case first, she decides on the new facts. Starting the pilot now wins when the sponsor has already agreed: it is cheap and reversible, after all. Drawing twelve ideas or waiting helps nobody."
     },
     {
       "id": "b40",

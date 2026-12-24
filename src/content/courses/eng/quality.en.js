@@ -1062,7 +1062,7 @@ export default {
           ],
           answer: "Look for what has changed, and fix or prevent it",
           close: "Adjust the offset toward the new average",
-          why: "A jump after a concrete event is a special cause: track it down and remove it. Adjusting blindly teaches nothing and can increase the spread.",
+          why: "The jump came just after the new coil of steel, so there is a cause you can point at. You track it down, or it will come back. Adjusting without knowing why can increase the spread. It is right, though, when you know the cause and it stays, for instance because this steel is here to stay.",
         },
       ],
       practice: [
@@ -1706,7 +1706,6 @@ export default {
         },
         {
           q: "A factory reports 98% good at final inspection, while repair work happens daily at that inspection. What is the best first question?",
-          kind: "best",
           options: [
             "How often the final inspection is done per day",
             "Whether the customer accepts 98% good",
@@ -1714,7 +1713,6 @@ export default {
             "How many inspectors work at the final inspection station",
           ],
           answer: "What the first pass yield per step is, with repair",
-          close: "Whether the customer accepts 98% good",
           why: "The repair is in no final figure. Looking per step shows where products drop out.",
         },
       ],
@@ -1918,7 +1916,6 @@ export default {
         },
         {
           q: "A monthly report shows 3% rejects for the whole plant. What is the best response?",
-          kind: "best",
           options: [
             "Ask for the figures per day or per shift",
             "Ask everyone to pay more attention",
@@ -1926,7 +1923,6 @@ export default {
             "Tighten the target for the whole plant",
           ],
           answer: "Ask for the figures per day or per shift",
-          close: "Compare the rejects in the next report with the month before",
           why: "A monthly average hides whether it is in the system or in an event. Per day or shift you see that.",
         },
         {
@@ -2830,7 +2826,6 @@ export default {
         },
         {
           q: "The red cage has been full for weeks with parts waiting for a decision. What is the best question to ask?",
-          kind: "best",
           options: [
             "Who put the parts into the cage on the shop floor",
             "How old the oldest part is, and who decides by when",
@@ -2838,7 +2833,6 @@ export default {
             "Which colour of label would be the best one to use",
           ],
           answer: "How old the oldest part is, and who decides by when",
-          close: "Who put the parts into the cage on the shop floor",
           why: "Waiting parts cost money and space, and their information goes stale. A deadline and an owner make a decision enforceable.",
         },
         {
@@ -3077,7 +3071,6 @@ export default {
         },
         {
           q: "A failure mode scores severity 9, occurrence 3 and detection 8 and is now covered by a visual check. What is the best next step?",
-          kind: "best",
           options: [
             "Leave the failure mode, the chance is low",
             "Train the operators again",
@@ -3085,7 +3078,6 @@ export default {
             "Introduce automatic detection or a poka-yoke",
           ],
           answer: "Introduce automatic detection or a poka-yoke",
-          close: "Train the operators again",
           why: "With high severity the control counts. A poka-yoke or automatic detection does not rely on attention; training is one of the weakest measures.",
         },
       ],
@@ -3256,7 +3248,6 @@ export default {
         },
         {
           q: "A gauge R&R shows that the gauge uses 20% of the tolerance, and a better gauge costs a lot of money. What is the best conclusion?",
-          kind: "best",
           options: [
             "Useless for good/bad decisions",
             "Good, since it is under 30%",
@@ -3264,7 +3255,6 @@ export default {
             "Acceptable, depending on use and cost",
           ],
           answer: "Acceptable, depending on use and cost",
-          close: "Good, since it is under 30%",
           why: "Between 10 and 30% a gauge is acceptable, depending on use and cost. Under 10% it is good, over 30% not acceptable.",
         },
         {
@@ -3307,7 +3297,6 @@ export default {
         },
         {
           q: "A characteristic has a tolerance of 0.10 mm. The proposed gauge reads to 0.05 mm. What is the best response?",
-          kind: "best",
           options: [
             "Choose a finer gauge, since the resolution is too coarse",
             "Repeat the readings and average them",
@@ -3315,7 +3304,6 @@ export default {
             "Accept the gauge, since it reads fine enough for this part",
           ],
           answer: "Choose a finer gauge, since the resolution is too coarse",
-          close: "Repeat the readings and average them",
           why: "A tenth of 0.10 mm is 0.01 mm. A gauge of 0.05 mm is far too coarse; averaging does not make the reading step finer.",
         },
       ],

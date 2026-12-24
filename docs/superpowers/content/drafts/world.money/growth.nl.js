@@ -282,7 +282,7 @@ export default {
           options: ['Hoeveel stuks maken we per week sinds de actie?', 'Wat kost een uur van deze ploeg nu aan loon?', 'Hoe tevreden is de ploeg met de nieuwe werkwijze?', 'Vallen die uren weg, of leveren ze ander werk op?'],
           answer: 'Vallen die uren weg, of leveren ze ander werk op?',
           close: 'Hoeveel stuks maken we per week sinds de actie?',
-          why: 'Productiviteit is productie gedeeld door gewerkte uren. Het aantal stuks hoort erbij, maar zonder te weten wat er met de 10 uur gebeurt, weet je de noemer niet.',
+          why: 'Productiviteit is productie gedeeld door gewerkte uren. Je weet nog niet wat er met de 10 uur gebeurt, dus je weet niet door hoeveel uren je deelt. Het aantal stuks is de beste vraag als je al weet dat die uren wegvallen.',
         },
       ],
       situation: {
@@ -411,7 +411,7 @@ export default {
           options: ['Neem voor het loon het gemiddelde van de twee', 'Kijk eerst welk loon en welke jaren elk meet', 'Kijk eerst wie voor elk onderzoek betaalde', 'Neem het nieuwste onderzoek, dat vervangt het oude'],
           answer: 'Kijk eerst welk loon en welke jaren elk meet',
           close: 'Kijk eerst wie voor elk onderzoek betaalde',
-          why: 'Meet de een loonkosten en de ander cao-lonen, over andere jaren, dan kunnen beide kloppen. De opdrachtgever is goed om te weten, maar verklaart het verschil niet.',
+          why: 'Meet de een loonkosten en de ander cao-lonen, over andere jaren, dan kunnen beide kloppen. Dat kijk je dus eerst na. Wie betaalde is een goede vraag als ze hetzelfde meten en toch verschillen.',
         },
         {
           q: 'Een vakbondslid zegt: “In Amerika is elk verband tussen productiviteit en loon weg.” Wat past bij wat Stansbury en Summers vonden?',
@@ -583,7 +583,7 @@ export default {
           options: ['De weging is een keuze die als feit kan overkomen', 'Sommige onderdelen van welvaart zijn nog slecht gemeten', 'Een samengesteld cijfer mag niet openbaar worden', 'Een gemeente heeft te weinig inwoners voor een cijfer'],
           answer: 'De weging is een keuze die als feit kan overkomen',
           close: 'Sommige onderdelen van welvaart zijn nog slecht gemeten',
-          why: 'Gebrekkige metingen raken een dashboard ook. Het verschil zit in de weging, die in één cijfer verstopt raakt.',
+          why: 'Hij wil één cijfer, en juist daarin raakt de weging verstopt. Gebrekkige metingen raken een dashboard ook, dus daarmee kies je niet tussen de twee. Dat bezwaar is goed als de vraag is of je welvaart al kunt meten.',
         },
         {
           q: 'De totaalscore van je klant stijgt, terwijl de klachten flink toenemen. Wat doe je?',

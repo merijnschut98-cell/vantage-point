@@ -282,7 +282,7 @@ export default {
           options: ['How many units a week have we made since the change?', 'What does an hour of this team cost in wages now?', 'How happy is the team with the new way of working?', 'Do those hours disappear, or produce other work?'],
           answer: 'Do those hours disappear, or produce other work?',
           close: 'How many units a week have we made since the change?',
-          why: 'Productivity is output divided by hours worked. The number of units matters, but without knowing what happens to the 10 hours you do not know the bottom of the division.',
+          why: 'Productivity is output divided by hours worked. You do not know yet what happens to the 10 hours, so you do not know how many hours to divide by. The number of units is the best question if you already know those hours disappear.',
         },
       ],
       situation: {
@@ -411,7 +411,7 @@ export default {
           options: ['Average the pay figures from the two studies', 'First see which pay and which years each measures', 'First see who paid for each piece of research', 'Take the newest research, it replaces the older'],
           answer: 'First see which pay and which years each measures',
           close: 'First see who paid for each piece of research',
-          why: 'If one measures labour costs and the other agreed pay, over other years, both can be right. Who paid is good to know but does not explain the difference.',
+          why: 'If one measures labour costs and the other agreed pay, over other years, both can be right. So you check that first. Who paid is a good question if they measure the same thing and still differ.',
         },
         {
           q: 'A union member says: “In the United States every link between productivity and pay is gone.” What fits what Stansbury and Summers found?',
@@ -583,7 +583,7 @@ export default {
           options: ['The weighting is a choice that can pass for a fact', 'Some parts of prosperity are still measured poorly', 'A composite figure is not allowed to be published', 'A town has too few residents for a single figure'],
           answer: 'The weighting is a choice that can pass for a fact',
           close: 'Some parts of prosperity are still measured poorly',
-          why: 'Weak measurements hurt a dashboard too. The difference lies in the weighting, which gets hidden inside one figure.',
+          why: 'He wants one figure, and that is just where the weighting gets hidden. Weak measurements hurt a dashboard too, so they do not help you choose between the two. That objection is right when the question is whether you can measure prosperity yet.',
         },
         {
           q: 'Your client’s total score rises while complaints go up sharply. What do you do?',

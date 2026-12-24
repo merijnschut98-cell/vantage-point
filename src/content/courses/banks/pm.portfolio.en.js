@@ -133,7 +133,7 @@ export default {
       ],
       answer: 'Build a stand-in for the carrier’s system that returns the agreed responses, and test your own side against it now',
       close: 'Move the whole test phase to after the carrier’s environment opens in the third quarter, and shift the go-live accordingly',
-      why: 'A stand-in (a test stub) decouples the two sides: yours is tested now and the real link is checked when the carrier’s environment opens. Moving the test phase buys safety at the price of the date. Testing on a live system puts real bookings at risk, and manual entry takes away the point of the link.',
+      why: 'With a fake version you test your side now, and the go-live date stands. You check the real link once the test environment opens. Moving everything gives more certainty, but costs you the date; that is right when the date is not fixed. Testing on the live system puts real bookings at risk.',
     },
     {
       id: 'b9',

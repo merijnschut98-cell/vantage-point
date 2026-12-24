@@ -753,7 +753,7 @@ export default {
           ],
           answer: '“When can I come back to you on it? The team keeps asking.”',
           close: '“I understand. I’ll ask again at the next meeting, then.”',
-          why: 'You ask smaller: a moment instead of the answer, and she picks it. “I’ll ask again” is polite, but she may still not know by then. Pushing only makes her more careful.',
+          why: 'You ask smaller: a moment instead of the answer, and she picks it. “I’ll ask again” is polite, and enough if you know it will be settled by then. Here she may still not know. Pushing only makes her more careful.',
         },
         {
           q: 'You asked the director whether the extra fitter will be there in March and in May. Answer: “March is sorted.” Which sentence takes this in and asks the rest?',

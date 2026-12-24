@@ -378,7 +378,7 @@ export default {
       options: ["Keep the spare: the sister mill’s motor may be needed there at the same moment, and then neither mill has one","Recalculate the expected shortage cost with a one-day lead time, and check that the loan motor fits and can be moved","Sell it: a shared spare makes a spare of one’s own unnecessary, and it frees €150,000 of cash for other uses","Sell it and halve the budget for the other spares, since lead times are short now, stock is costly to hold and a loan is quick to arrange"],
       answer: "Recalculate the expected shortage cost with a one-day lead time, and check that the loan motor fits and can be moved",
       close: "Keep the spare: the sister mill’s motor may be needed there at the same moment, and then neither mill has one",
-      why: "The stocking test compares the cost of holding a spare with the expected cost of not having it, and the lead time drives that second figure. A loan within a day shrinks it a lot, but only if the loan motor fits, can be moved quickly, and is not needed in both places at once. That is a calculation and a check, not a reflex either way.",
+      why: "You keep a spare when missing it costs more than holding it. Borrowing within a day changes that sum, so calculate again, and check that the motor really fits and can be moved. Keeping the spare is the right outcome when even one day of standstill costs too much, but you only know that after the sum.",
     },
     {
       id: "b37",

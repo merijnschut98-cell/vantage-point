@@ -137,7 +137,6 @@ export default {
         },
         {
           q: 'Een monteur meldt: “Het lager is kapot, nieuw lager erin.” Wat is de beste vervolgvraag?',
-          kind: 'best',
           options: [
             'Welke schade zie je op het lager, en wat zette die in gang?',
             'Hoeveel lagers van dit type liggen er nog op voorraad in het magazijn?',
@@ -145,7 +144,6 @@ export default {
             'Hoe snel kan de pomp weer draaien?',
           ],
           answer: 'Welke schade zie je op het lager, en wat zette die in gang?',
-          close: 'Hoeveel lagers van dit type liggen er nog op voorraad in het magazijn?',
           why: 'Het schadebeeld laat het mechanisme zien en daarmee de oorzaak. Snel vervangen of een duurder lager bestrijdt alleen het symptoom, en de storing komt terug.',
         },
       ],
@@ -2412,7 +2410,6 @@ export default {
         },
         {
           q: 'Een audit ziet dat een derde van de werkorders in de steekproef niet terug te voeren is op een doel. Wat is de beste reactie?',
-          kind: 'best',
           options: [
             'Een nieuwe procedure schrijven die uitlegt waarom het werk bestaat',
             'Dat werk doorlichten: schrappen of aan een doel koppelen',
@@ -2420,7 +2417,6 @@ export default {
             'De steekproef kleiner maken zodat de uitkomst beter wordt',
           ],
           answer: 'Dat werk doorlichten: schrappen of aan een doel koppelen',
-          close: 'Een nieuwe procedure schrijven die uitlegt waarom het werk bestaat',
           why: 'Werk dat niet naar een doel te herleiden is, verbreekt de line of sight. Doorlichten haalt werk weg dat niets dient of geeft het een doel; een procedure daarover verandert het werk zelf niet.',
         },
         {

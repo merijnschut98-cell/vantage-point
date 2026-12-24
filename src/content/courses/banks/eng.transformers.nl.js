@@ -279,7 +279,7 @@ export default {
       options: ['Een VLF-test met een PD-meting, die losse zwakke plekken zoals een slechte mof of een holte in de isolatie vindt en lokaliseert', 'Een VLF-test met een tan-deltameting, omdat water treeing langs de kabel zich als hoge diëlektrische verliezen laat zien', 'Een reflectiemeting, die laat zien hoe nat de isolatie langs het tracé is', 'De kortsluitverklikkers bij beide stations, die laten zien hoeveel van het tracé zwak is'],
       answer: 'Een VLF-test met een tan-deltameting, omdat water treeing langs de kabel zich als hoge diëlektrische verliezen laat zien',
       close: 'Een VLF-test met een PD-meting, die losse zwakke plekken zoals een slechte mof of een holte in de isolatie vindt en lokaliseert',
-      why: 'De vraag gaat over de kabel als geheel, in natte grond, van een type dat last heeft van water treeing. Tan delta meet de diëlektrische verliezen van de hele isolatie, dus een hoge of stijgende waarde wijst op vocht verspreid over het tracé. PD-metingen zijn beter voor losse zwakke plekken zoals moffen. Een reflectiemeter vindt een fout, geen isolatiekwaliteit, en verklikkers laten alleen zien waar foutstroom langskwam.',
+      why: 'Het gaat om de hele kabel, in natte grond, van een type dat last heeft van water treeing. Tan delta meet de hele isolatie; een hoge of stijgende waarde wijst op vocht verspreid over het tracé. PD-metingen zijn beter voor losse zwakke plekken zoals moffen. Een reflectiemeter vindt een fout, geen isolatiekwaliteit, en verklikkers laten alleen zien waar foutstroom langskwam.',
     },
     {
       id: 'b27',

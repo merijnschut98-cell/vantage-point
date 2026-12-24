@@ -258,11 +258,9 @@ export default {
         },
         {
           q: 'Say the government has a deficit of €20 billion in a year, yet the debt rises by only €14 billion. What is the best first question?',
-          kind: 'best',
           hint: 'Look for money that came in without counting as income for the deficit.',
           options: ['Were taxes raised this year?', 'Did the state lend out money again this year?', 'Did the interest on old loans fall this year?', 'Did the state get back money it had lent out?'],
           answer: 'Did the state get back money it had lent out?',
-          close: 'Were taxes raised this year?',
           why: 'Higher taxes make the deficit smaller and are already counted in it, so they do not explain the gap. A repaid loan lowers the debt and does not count as income.',
         },
         {
@@ -578,11 +576,9 @@ export default {
         },
         {
           q: 'A manager says: “With rates as low as in 2020, debt is free forever.” What is the best reply?',
-          kind: 'best',
           hint: 'What assumption about the future is in that sentence?',
           options: ['Debt is never free, not even at zero', 'A state should never borrow long term', 'Rates can rise later, as after 2020', 'Interest plays no part for a state'],
           answer: 'Rates can rise later, as after 2020',
-          close: 'Debt is never free, not even at zero',
           lintOk: 'absolute: the wrong options are the overclaims this question tests',
           why: 'Blanchard himself named a condition: rate below growth. That can flip, and investors can ask a premium. So “forever” claims too much.',
         },
@@ -625,11 +621,9 @@ export default {
         },
         {
           q: 'A colleague of 50 says: “That switch hits me the same as someone of 25.” What is the best answer?',
-          kind: 'best',
           hint: 'Think of how long a premium still has to earn returns.',
           options: ['You can refuse to have your old pension moved over', 'It is mainly people under 30 who are likely to lose out', 'Your old accrual is wiped, so you start again from zero', 'Around your age you may lose out, so ask about compensation'],
           answer: 'Around your age you may lose out, so ask about compensation',
-          close: 'You can refuse to have your old pension moved over',
           why: 'Between roughly 40 and 55 the switch can work out badly, and sometimes there is compensation. With a pension fund you cannot refuse on your own: employers and unions decide on the move.',
         },
       ],

@@ -82,7 +82,7 @@ export default {
       options: ['Agree: write the best way down first, and let the retrospective improve that standard once the team has used it for a while', 'Partly: flow, pull and improving carry over, but the work differs each time, so improve collaboration and agreements', 'Disagree: agile has no roots in Lean, so Lean ideas do not apply to the team', 'Agree: reduce variation in every story, so that delivery becomes as predictable as on a line, with the same steps each time'],
       answer: 'Partly: flow, pull and improving carry over, but the work differs each time, so improve collaboration and agreements',
       close: 'Agree: write the best way down first, and let the retrospective improve that standard once the team has used it for a while',
-      why: 'Flow, pull and continuous improvement carry over, but a software team does different work each time and has less standard to build on, so the retrospective mostly improves collaboration and agreements. Agreeing completely is close, but it ignores that there is less standard to build on. Agile does have Lean roots, and too much standardising kills the discovery that product development is about.',
+      why: 'Flow, pull and improving work here too. But in the factory the work is the same every time, and in software every feature is different, so no single best way exists. Fixing it first and then improving is right for steps that are the same each time, such as testing and releasing. Agile does have roots in Lean.',
     },
     {
       id: 'b9',
@@ -260,7 +260,7 @@ export default {
       options: ['Record several measurement types for one product, visible to the supervisor in the next sprint review', 'Build the tablet screen with the full set of measurement fields, not yet connected, so the layout can be reviewed', 'Record one measurement type, the thickness, for one product on one tablet, visible to the supervisor', 'Design the database for the complete range of measurement types and products, before building anything'],
       answer: 'Record one measurement type, the thickness, for one product on one tablet, visible to the supervisor',
       close: 'Record several measurement types for one product, visible to the supervisor in the next sprint review',
-      why: 'A good slice is vertical: it goes through all layers for one step, rule or product, so the user gets something that works after one sprint. Recording several measurement types for one product is also vertical, but it is bigger. A screen that is connected to nothing, or a database design, are horizontal layers that give the inspector nothing yet.',
+      why: 'The question asks for the smallest slice that already works from tablet to supervisor. One measurement for one product is that, and the supervisor sees it at once. Several measurements work end to end too, but come later; that is right when one measurement gives the inspector nothing. A loose screen or a database does not work yet.',
     },
     {
       id: 'b26',
@@ -345,7 +345,7 @@ export default {
       options: ['Give a personal limit of three items per person', 'Set one limit of about 8 for the whole system and no limit per column yet, so that the team first sees where the work piles up', 'Set a limit per step at about the number of people in it or slightly fewer, agree what to do when it is full, and adjust later', 'Set the limit at 14, so nothing is blocked, and tighten it later'],
       answer: 'Set a limit per step at about the number of people in it or slightly fewer, agree what to do when it is full, and adjust later',
       close: 'Set one limit of about 8 for the whole system and no limit per column yet, so that the team first sees where the work piles up',
-      why: 'A common start is about the number of people in the step, or slightly fewer, with an agreement on what to do when the column is full, and then you adjust. One limit for the whole system is also a way to start, but 8 is still loose for 4 people. Limits per person miss the point, and a limit at the current number changes nothing.',
+      why: 'A limit per step shows at once where the work gets stuck, and at about one item per person it really bites. One limit for the whole is fine when the board has no fixed steps yet, but 8 is generous for 4 people. A limit at the current number changes nothing.',
     },
     {
       id: 'b34',

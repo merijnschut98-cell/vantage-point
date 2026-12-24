@@ -21,7 +21,7 @@ export default {
       options: ['Het team de scanners in één gang laten testen en kijken of de pickfouten dalen', 'Het team de volgende drie stappen uitgebreider laten opschrijven, zodat iedereen ze ziet', 'De twee doelzinnen naast elkaar leggen en de sponsor vragen daartussen te kiezen', 'Praten met de contactpersoon van de scannerleverancier om te checken of hij erachter staat'],
       answer: 'De twee doelzinnen naast elkaar leggen en de sponsor vragen daartussen te kiezen',
       close: 'Het team de scanners in één gang laten testen en kijken of de pickfouten dalen',
-      why: 'De eerste van de vier vragen krijgt al een “nee”: sponsor en team schrijven niet hetzelfde doel op, dus begin daar. Een kleine test met de scanners kan volgen zodra het doel gekozen is, maar beantwoordt nu een vraag die niemand heeft beslist. De stappen zijn helder en niemand houdt steun achter, dus de andere twee zetten repareren wat niet kapot is.',
+      why: 'De eerste van de vier vragen krijgt al een “nee”: sponsor en team schrijven niet hetzelfde doel op, dus begin daar. Een kleine test met de scanners kan volgen zodra het doel gekozen is, maar beantwoordt nu een vraag die niemand heeft beslist. De andere twee zetten repareren wat niet kapot is.',
     },
     {
       id: 'b3',
@@ -227,7 +227,7 @@ export default {
       options: ['Of hij bang is dat het project zijn magazijn in de cijfers van het afgelopen kwartaal slecht laat uitkomen', 'Of hij wel de uren heeft: hoe vol zijn twee orderpickers al zitten met hun gewone werk', 'Of de sponsor hem kan opdragen het te doen, zodat je weet wat escaleren zou vergen en wie dat zou moeten doen', 'Of hij het doel begrepen heeft, door het hem nog eens met de cijfers uit te leggen'],
       answer: 'Of hij wel de uren heeft: hoe vol zijn twee orderpickers al zitten met hun gewone werk',
       close: 'Of hij bang is dat het project zijn magazijn in de cijfers van het afgelopen kwartaal slecht laat uitkomen',
-      why: 'Voor je zoekt naar angst, een misverstand of een duw van boven, sluit je gewone capaciteit uit: een hoofd dat steeds het rooster checkt, heeft misschien gewoon geen vrije uren. Angst en een onduidelijk doel kunnen daarna komen, en escaleren komt als laatste.',
+      why: 'Hij zegt zelf steeds dat hij het rooster moet checken. Kijk dus eerst of zijn orderpickers wel uren over hebben; dat is snel na te gaan en verwijt hem niets. Angst voor slechte cijfers is de beste volgende verklaring als er in het rooster gewoon ruimte blijkt. Escaleren komt als laatste.',
     },
     {
       id: 'b23',

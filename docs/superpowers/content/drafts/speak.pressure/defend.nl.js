@@ -285,7 +285,7 @@ export default {
           ],
           answer: '“Tot elf uur heb ik iedereen nodig aan de inpaktafels.”',
           close: '“De retourtafel staat ’s ochtends in de tocht van de deur.”',
-          why: 'Klopt het, dan is er ’s ochtends niemand voor je retouren en kan het plan zo niet. De tocht is echt vervelend, maar die los je op met een andere plek voor de tafel.',
+          why: 'Klopt het, dan is er ’s ochtends niemand voor je retouren en kan het plan zo niet. De tocht is echt vervelend, maar die los je op met een andere plek voor de tafel. Zijn er ’s ochtends wel mensen over, dan is de tocht het eerste om op te lossen.',
         },
         {
           q: 'Je wilt een vaste plek voor tape en dozen; de inpakkers kiezen die zelf. Je bewijs: dinsdag, in een rustig uur, zag je één inpakker veertien keer zoeken. Waar zit je zwakke plek?',
@@ -498,7 +498,6 @@ export default {
         },
         {
           q: 'Volgende week beslist de directie. Je weet dat daar leeft: “Kiezen op de dag zelf is duurder.” Je hebt dat nog niet uitgezocht. Wat is het beste?',
-          kind: 'best',
           hint: 'Je hebt een week. Wat heb je nodig voordat je het zelf noemt?',
           options: [
             'Zelf zeggen dat het wat duurder kan zijn, en doorgaan',
@@ -507,7 +506,6 @@ export default {
             'Zeggen dat in een ziekenhuis het geld niet voorop hoort te staan',
           ],
           answer: 'De kosten uitzoeken en het bezwaar met je antwoord noemen',
-          close: 'Afwachten of de directie erover begint, en het dan uitzoeken',
           why: 'Je hebt de tijd, dus je kunt het antwoord meenemen. Afwachten kan goed aflopen, maar begint iemand erover, dan is het besluit misschien genomen voordat je iets weet. Noemen en doorgaan legt de twijfel er zelf in.',
         },
         {

@@ -31,7 +31,7 @@ export default {
       options: ['Why did you choose this setup, and would a simpler one not do the same job at lower cost?', 'So that I can plan for it: what would the nurses see on the ward if the standby did not take over?', 'Could you explain step by step how the take-over works, so that I can follow the design and judge the risks?', 'Could you write the take-over up in a short note for me, so that I can read it and come back with questions?'],
       answer: 'So that I can plan for it: what would the nurses see on the ward if the standby did not take over?',
       close: 'Could you explain step by step how the take-over works, so that I can follow the design and judge the risks?',
-      why: 'Saying why you ask and asking about consequences rather than mechanisms gets you what you need without sounding like a check. A step-by-step explanation is a fair question but it aims at the mechanism. Challenging the setup sounds like distrust, and a note only postpones the learning.',
+      why: 'You have to plan, not approve the design. Then what counts is what the ward notices when it goes wrong, and for how long. A step-by-step explanation is about the technology and leaves that answer open; it is the best question when you have to judge the design yourself. Challenging the design sounds like distrust.',
     },
     {
       id: 'b4',

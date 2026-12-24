@@ -317,7 +317,6 @@ export default {
         },
         {
           q: 'Na jouw advies blijft de klant vijf tellen stil. Je voelt je afgewezen en wilt je advies afzwakken. Wat is nu het beste?',
-          kind: 'best',
           hint: 'Wat weet je nu over zijn mening?',
           options: [
             'Je zegt: “Of we kunnen het natuurlijk ook kleiner doen”',
@@ -326,7 +325,6 @@ export default {
             'Je zegt niets en sluit het overleg snel af',
           ],
           answer: 'Je zegt: “Wat zie jij als grootste bezwaar?”',
-          close: 'Je legt je advies nog eens rustig en uitgebreid uit',
           why: 'Je weet nog niet of hij nee denkt. Eén open vraag levert dat op. Nog eens uitleggen klinkt zorgvuldig, maar je antwoordt op een bezwaar dat niemand noemde. Kleiner maken geeft iets weg zonder reden.',
         },
       ],

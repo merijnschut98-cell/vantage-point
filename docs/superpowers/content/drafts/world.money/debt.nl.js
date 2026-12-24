@@ -258,11 +258,9 @@ export default {
         },
         {
           q: 'Stel: in een jaar heeft de overheid een tekort van €20 miljard, maar de schuld stijgt maar met €14 miljard. Wat is de beste eerste vraag?',
-          kind: 'best',
           hint: 'Zoek geld dat binnenkwam zonder als inkomst voor het tekort te tellen.',
           options: ['Zijn de belastingen dit jaar verhoogd?', 'Heeft de Staat dit jaar opnieuw geld uitgeleend?', 'Is de rente op oude leningen dit jaar gedaald?', 'Heeft de Staat eerder uitgeleend geld teruggekregen?'],
           answer: 'Heeft de Staat eerder uitgeleend geld teruggekregen?',
-          close: 'Zijn de belastingen dit jaar verhoogd?',
           why: 'Hogere belastingen maken het tekort kleiner en tellen daar al in mee, dus ze verklaren het gat niet. Een terugbetaalde lening verlaagt wel de schuld en telt niet als inkomst.',
         },
         {
@@ -579,11 +577,9 @@ export default {
         },
         {
           q: 'Een manager zegt: “Met zo’n lage rente als in 2020 is schuld voor altijd gratis.” Wat is het beste weerwoord?',
-          kind: 'best',
           hint: 'Welke aanname zit er in zijn zin over de toekomst?',
           options: ['Schuld is nooit gratis, ook niet bij nul', 'Een staat mag nooit lenen voor lange tijd', 'De rente kan later stijgen, zoals na 2020', 'Rente speelt bij een staat geen enkele rol'],
           answer: 'De rente kan later stijgen, zoals na 2020',
-          close: 'Schuld is nooit gratis, ook niet bij nul',
           lintOk: 'absolute: the wrong options are the overclaims this question tests',
           why: 'Blanchard zelf noemde voorwaarden: rente onder groei. Die kan omslaan, en ook beleggers kunnen een toeslag eisen. Dat maakt “voor altijd” te stellig.',
         },
@@ -626,11 +622,9 @@ export default {
         },
         {
           q: 'Een collega van 50 zegt: “Die overstap raakt mij net zo als iemand van 25.” Wat is het beste antwoord?',
-          kind: 'best',
           hint: 'Denk aan hoe lang een premie nog kan renderen.',
           options: ['Je kunt zelf weigeren dat je oude pensioen meegaat', 'Vooral mensen onder de 30 gaan er waarschijnlijk op achteruit', 'Je oude opbouw valt weg, dus je begint opnieuw bij nul', 'Rond jouw leeftijd kan er nadeel zijn, vraag naar compensatie'],
           answer: 'Rond jouw leeftijd kan er nadeel zijn, vraag naar compensatie',
-          close: 'Je kunt zelf weigeren dat je oude pensioen meegaat',
           why: 'Tussen ongeveer 40 en 55 kan de overstap nadelig uitpakken, en soms is er compensatie. Bij een pensioenfonds kun je dat niet zelf weigeren: werkgevers en vakbonden beslissen over invaren.',
         },
       ],

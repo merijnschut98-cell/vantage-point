@@ -141,7 +141,7 @@ export default {
       options: ["Make the daily sample larger until the p chart limits start to show something","Switch to a c chart, which responds faster to rare events","Measure the diameter as a number and chart it, for example with X-bar and R","Draw the spec limits on the p chart so the team can see the margin"],
       answer: "Measure the diameter as a number and chart it, for example with X-bar and R",
       close: "Make the daily sample larger until the p chart limits start to show something",
-      why: "A pass-fail count at a low failure rate carries almost no information per part, so the chart reacts late. The diameter as a number shows drift long before a pin fails the gauge. A larger sample helps a little but stays slow, and a c chart is for defects per unit, not for failing pins.",
+      why: "With two failed pins in 300, good or bad says almost nothing. The diameter can simply be measured here, and as a number it shows drift long before a pin fails. A larger sample is the best move for something you can only pass or fail, but it reacts more slowly. A c chart counts defects per unit.",
     },
     {
       id: "b14",

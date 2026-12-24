@@ -376,7 +376,7 @@ export default {
       ],
       answer: 'De waaier afdraaien op de behoefte: het vermogen daalt ongeveer evenveel als met een regelaar, voor een fractie van de kosten, en de vraag blijft gelijk',
       close: 'Een frequentieregelaar op het juiste toerental plaatsen: hetzelfde debiet bij ongeveer hetzelfde vermogen, en hij volgt een latere vraagverandering',
-      why: 'In een circuit met alleen wrijving geeft het afdraaien van de waaier of het even ver terugtoeren van de pomp ongeveer hetzelfde vermogen. De regelaar voegt zo’n 3% verlies toe en kost ongeveer tien keer zoveel; omdat de vraag niet verandert, is er geen deellastvariatie om voor te betalen. Varieerde de vraag door het jaar, dan won de regelaar. Smoren verstookt het overschot in de klep, en ver onder zo’n 70% van de diameter afdraaien kost rendement en geeft ook het debiet niet.'
+      why: 'Met alleen wrijving geeft het afdraaien van de waaier of het even ver terugtoeren van de pomp ongeveer hetzelfde vermogen. De regelaar voegt zo’n 3% verlies toe en kost ongeveer tien keer zoveel. De vraag verandert niet, dus dat verdient zich niet terug. Varieerde de vraag door het jaar, dan won de regelaar. Smoren verstookt het overschot in de klep.'
     },
     {
       id: 'b20',

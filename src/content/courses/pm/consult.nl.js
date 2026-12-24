@@ -1072,7 +1072,7 @@ export default {
           ],
           answer: 'Zeggen dat je het rapport ook samen kunt maken, zodat zij het kunnen draaien als jij weg bent',
           close: 'Eerst vragen wie na afloop met het rapport verder gaat',
-          why: 'Je herkent de vraag naar extra handen, zegt dat hardop en biedt samenwerken aan zodat zij het zelf kunnen draaien. Eerst vragen wie verder gaat met het rapport helpt, maar benoemt de rol nog niet.',
+          why: 'Hij vraagt om extra handen. Zeg je dat je het ook samen kunt maken, dan is je rol meteen besproken en leren zij het zelf te doen. Vragen wie er straks mee verdergaat is een goede vraag, en de beste als al vaststaat dat jullie het samen doen; nu blijft open wat hij van jou verwacht.',
         },
         {
           q: 'Welke uitspraken over het dashboardverzoek kloppen? Kies alle juiste antwoorden.',
@@ -2566,7 +2566,6 @@ export default {
         },
         {
           q: 'Welke zin is de beste positionering voor een nieuwe praktijk?',
-          kind: 'best',
           options: [
             'Ik help netbeheerders het afzegpercentage van hun klussen omlaag te brengen',
             'Ik help industriële bedrijven efficiënter te worden',
@@ -2574,7 +2573,6 @@ export default {
             'Ik ben adviseur en kan veel klanten helpen',
           ],
           answer: 'Ik help netbeheerders het afzegpercentage van hun klussen omlaag te brengen',
-          close: 'Ik help industriële bedrijven efficiënter te worden',
           why: 'De zin over netbeheerders is smal en laat zien voor wie je werkt en welk probleem je oplost, dus is hij makkelijk te onthouden en door te vertellen. Een brede zin blijft vaag.',
         },
         {
@@ -2742,7 +2740,7 @@ export default {
           options: ['Klanten die uit zichzelf over je artikelen beginnen', 'Het aantal nieuwe volgers dat je per maand wint', 'Hoe vaak je gevraagd wordt om op een vakdag te spreken', 'Hoe lang klanten op je website je artikelen blijven lezen'],
           answer: 'Klanten die uit zichzelf over je artikelen beginnen',
           close: 'Hoe vaak je gevraagd wordt om op een vakdag te spreken',
-          why: 'Werk komt uit gesprekken, en wie als klant over je artikel begint, is al met je in gesprek. Uitnodigingen om te spreken zijn ook een goed teken, maar laten nog niet zien dat een koper interesse heeft.',
+          why: 'Je wilt weten of het je praktijk helpt, en werk komt van klanten. Wie uit zichzelf over je artikel begint, is al met je in gesprek. Uitnodigingen om te spreken tonen dat vakgenoten je kennen; dat is de beste maat als je vooral bekendheid in je vak zoekt.',
         },
         {
           q: 'Je hebt drie cases achter de rug. Over welke bewering kun je verantwoord schrijven?',

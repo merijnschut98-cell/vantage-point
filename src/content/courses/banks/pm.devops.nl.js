@@ -46,7 +46,7 @@ export default {
       ],
       answer: 'Maak van het document een script dat de stappen altijd in dezelfde volgorde uitvoert, en laat de pipeline het starten',
       close: 'Laat een tweede beheerder de stappen op het document afvinken terwijl de eerste ze uitvoert, zodat een overgeslagen stap opvalt',
-      why: 'Een handmatige stap is een plek waar fouten ontstaan, en een script in de pipeline laat elke wijziging dezelfde route volgen. Een tweede paar ogen en betere uitleg verkleinen het risico, maar het handwerk blijft. Minder vaak releasen maakt elke release groter en laat de handmatige route zoals die is.',
+      why: 'Een script slaat nooit een stap over en doet elke twee weken hetzelfde. Een tweede beheerder die afvinkt, ziet een fout eerder, maar het blijft handwerk en kost elke keer twee mensen; dat is goed tot het script er is. Minder vaak releasen maakt elke release groter en laat de handmatige route zoals die is.',
     },
     {
       id: 'b4',
@@ -100,7 +100,7 @@ export default {
       ],
       answer: 'De functie in kleine stukken knippen die binnen een dag of twee in de trunk komen, met het onaffe deel uitgezet',
       close: 'Dagelijks de trunk in de feature branch voegen en de branch laten staan tot de functie af is',
-      why: 'De weg naar een kortlevende branch is het werk in stukken knippen die in de trunk kunnen terwijl de functie nog niet af is, en het onaffe deel achter een schakelaar zetten. De trunk in de branch voegen vermindert het afdrijven, maar de branch verbergt nog steeds fouten en levert weken niets op. Een code freeze en meer persoonlijke branches voegen wachttijd en meer losse kopieën toe.',
+      why: 'Zolang de branch openstaat, ziet niemand of het werk past bij de rest. Kleine stukken met het onaffe deel uitgezet komen er wel elke dag in. Dagelijks de trunk ophalen is goed voor een branch die binnen een paar dagen klaar is; na vijf weken stelt het de grote samenvoeging alleen uit.',
     },
     {
       id: 'b7',
